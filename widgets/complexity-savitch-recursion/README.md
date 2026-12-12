@@ -24,8 +24,9 @@ See [`schema.json`](./schema.json) for the authoritative shape. Summary:
 ## Usage
 
 ```json
-{ "type": "widget",        "slug": "complexity-savitch-recursion", "params": { ... } },
-{ "type": "widget-script", "slug": "complexity-savitch-recursion", "params": { ... } }
+{ "type": "widget",        "slug": "complexity-savitch-recursion", "params": { "widgetId": "w-savitch", ... } },
+{ "type": "widget-script", "ref": "w-savitch" }
 ```
 
-Both blocks carry the same `params` object.
+The `widget-script` block names its widget by `params.widgetId`; the script
+is rendered from that widget block's `params`.

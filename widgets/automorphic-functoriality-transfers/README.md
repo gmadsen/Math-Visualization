@@ -24,8 +24,9 @@ See [`schema.json`](./schema.json) for the authoritative shape. Summary:
 ## Usage
 
 ```json
-{ "type": "widget",        "slug": "automorphic-functoriality-transfers", "params": { ... } },
-{ "type": "widget-script", "slug": "automorphic-functoriality-transfers", "params": { ... } }
+{ "type": "widget",        "slug": "automorphic-functoriality-transfers", "params": { "widgetId": "w-functoriality", ... } },
+{ "type": "widget-script", "ref": "w-functoriality" }
 ```
 
-Both blocks carry the same `params` object.
+The `widget-script` block names its widget by `params.widgetId`; the script
+is rendered from that widget block's `params`.

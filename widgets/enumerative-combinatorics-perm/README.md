@@ -24,8 +24,9 @@ See [`schema.json`](./schema.json) for the authoritative shape. Summary:
 ## Usage
 
 ```json
-{ "type": "widget",        "slug": "enumerative-combinatorics-perm", "params": { ... } },
-{ "type": "widget-script", "slug": "enumerative-combinatorics-perm", "params": { ... } }
+{ "type": "widget",        "slug": "enumerative-combinatorics-perm", "params": { "widgetId": "w-perm", ... } },
+{ "type": "widget-script", "ref": "w-perm" }
 ```
 
-Both blocks carry the same `params` object.
+The `widget-script` block names its widget by `params.widgetId`; the script
+is rendered from that widget block's `params`.

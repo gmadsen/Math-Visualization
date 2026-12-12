@@ -102,12 +102,10 @@ Embed in `content/<topic>.json` with a block pair:
 { "type": "widget",        "slug": "declarative-host", "id": "w-foo",
   "params": { "widgetId": "w-foo", "library": "MVPatternInduction",
               "config": { "examples": [[1,1],[2,3]], "testCases": [[3,6]] } } },
-{ "type": "widget-script", "slug": "declarative-host", "forWidget": "w-foo",
-  "params": { "widgetId": "w-foo", "library": "MVPatternInduction",
-              "config": { "examples": [[1,1],[2,3]], "testCases": [[3,6]] } } }
+{ "type": "widget-script", "ref": "w-foo" }
 ```
 
-The `config` object is duplicated between the two blocks (as with every
-other registry entry) so each block is self-contained. Validate with
+The `widget-script` block names its widget by `params.widgetId`; the script
+is rendered from that widget block's `params`. Validate with
 `node scripts/rebuild.mjs --only widget-params`; full round-trip with
 `node scripts/rebuild.mjs`.

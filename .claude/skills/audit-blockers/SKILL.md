@@ -19,8 +19,8 @@ Invoke when the author wants a fast "what's actually broken in CI right now?" re
    node scripts/rebuild.mjs --no-fix
    ```
 
-   This mirrors CI (`.github/workflows/verify.yml`) and bails on the first non-zero exit.
-2. If `--no-fix` fails early on a fix-required step, continue by running the remaining individual validators the pipeline would have hit (in `AGENTS.md` order): `validate-concepts.mjs`, `validate-katex.mjs`, `audit-callbacks.mjs` (no flag), `inject-used-in-backlinks.mjs` (no flag), `smoke-test.mjs`. Collect stderr + non-zero-exit output from each.
+   This is CI's content gate (`.github/workflows/verify.yml`) and bails on the first non-zero exit. CI's other workflow, `site.yml`, also builds the site and runs the real-browser smoke test (`node scripts/test-browser-smoke.mjs --all-pages`); this skill does not cover it unless asked.
+2. If `--no-fix` fails early on a fix-required step, continue by running the remaining individual validators the pipeline would have hit (in the step order listed in `scripts/README.md`): `validate-concepts.mjs`, `validate-katex.mjs`, `audit-callbacks.mjs` (no flag), `inject-used-in-backlinks.mjs` (no flag), `smoke-test.mjs`. Collect stderr + non-zero-exit output from each.
 3. Extract ONLY blocking errors — the things that make `rebuild.mjs` exit non-zero. Ignore advisory audits (color-vars, accessibility warnings, backlink-strength, etc.) unless the user asked.
 4. If a `[topic]` arg was passed, down-rank or drop items that don't mention the slug, `<topic>.html`, `concepts/<topic>.json`, or `quizzes/<topic>.json`.
 
@@ -38,6 +38,6 @@ End with a one-line summary: total blocker count and whether the repo would pass
 
 ## Guardrails
 
-- Pass `--no-fix` — never mutate files. This is a read-only audit.
+- Pass `--no-fix` — it never modifies a tracked file (it only writes the untracked build outputs). This is a read-only audit.
 - Do not run non-gating advisory audits unless explicitly asked.
 - Do not propose speculative fixes. If the cause is unclear, say so and point to the file that needs human eyes.

@@ -24,7 +24,9 @@
 //      `body[data-section="<slugify(title)>"] { --section-accent: var(--<color>) }`
 //      whose color matches the section's letter — the topic-page <h2> tint map.
 // Plus a stale-title scan: meta pages must not use the pre-rename section
-// titles ('Foundations', 'Algebra') as JS map keys or string fallbacks.
+// titles ('Foundations', 'Algebra') as JS map keys or string fallbacks, and
+// a level-badge check: every index.html topic card's badge matches the
+// topic's level in concepts/index.json `levels`.
 //
 // Bespoke raw-byte reader by design (like inject-index-stats): the surfaces
 // validated here are index.html internals the content model doesn't expose.
@@ -173,7 +175,7 @@ for (const page of META_PAGES) {
 // That 13-row map hand-mirrors sections.json's title+color, so guard it here:
 // a rename or recolor that isn't reflected in the CSS would silently drop a
 // section's tint to the neutral default. slugify(title) matches the attribute
-// value inject-page-metadata.mjs stamps.
+// value scripts/lib/topic-shell.mjs renders.
 const COLOR_NAME = { b: 'blue', y: 'yellow', p: 'pink', v: 'violet', g: 'green', c: 'cyan', o: 'orange' };
 const notebookCssPath = join(repoRoot, 'css/notebook.css');
 if (!existsSync(notebookCssPath)) {
@@ -201,10 +203,33 @@ if (!existsSync(notebookCssPath)) {
   }
 }
 
+// ----- 8. index-card level badges vs concepts/index.json `levels` -----
+// `levels` is the source of truth for a topic's level (pathway.html and
+// mindmap.html colour and filter by it). The index card shows it as a badge
+// — `<span class="level <level>"><level></span>` in the card title — for
+// prereq / advanced / capstone, and no badge for standard. Section landing
+// pages copy the cards, so they follow.
+{
+  const levels = JSON.parse(readFileSync(join(repoRoot, 'concepts/index.json'), 'utf8')).levels || {};
+  const cardRe = /<a\s+class="card\s+[a-z]"[^>]*href="\.\/([A-Za-z0-9-]+)\.html[^"]*"[^>]*>([\s\S]*?)<\/a>/g;
+  for (const m of indexHtml.matchAll(cardRe)) {
+    const [, topic, inner] = m;
+    if (!(topic in levels)) continue; // capstone stories etc. are not topics
+    const badges = [...inner.matchAll(/<span class="level ([a-z]+)">([a-z]+)<\/span>/g)];
+    const want = levels[topic] === 'standard' ? null : levels[topic];
+    const got = badges.length ? badges.map((b) => b[1]).join('+') : null;
+    const line = indexHtml.slice(0, m.index).split('\n').length;
+    if (badges.length > 1 || got !== want || (badges[0] && badges[0][1] !== badges[0][2])) {
+      issues.push(`index.html:${line}: ${topic} card shows ${got ? `level badge "${got}"` : 'no level badge'} but concepts/index.json levels says "${levels[topic]}" — ` +
+        (want ? `the card title needs <span class="level ${want}">${want}</span>` : 'standard topics carry no badge'));
+    }
+  }
+}
+
 // ----- report -----
 if (issues.length) {
   console.error(`validate-meta-pages: ${issues.length} issue(s)`);
   for (const i of issues) console.error(`  [!] ${i}`);
   process.exit(1);
 }
-console.log(`validate-meta-pages: ok (${sections.length} sections × 5 index surfaces + per-section accent map in css/notebook.css + ${META_PAGES.length} pages scanned for stale titles)`);
+console.log(`validate-meta-pages: ok (${sections.length} sections × 5 index surfaces + per-section accent map in css/notebook.css + ${META_PAGES.length} pages scanned for stale titles + index-card level badges)`);

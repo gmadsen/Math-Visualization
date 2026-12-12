@@ -453,7 +453,7 @@ for (const section of doc.sections) {
         let idx = 0;
         while ((idx = s.indexOf(idTok, idx)) !== -1) { hits++; idx += idTok.length; }
       };
-      scan(doc.rawHead); scan(doc.rawBodyPrefix); scan(doc.rawBodySuffix);
+      scan(doc.helpers); scan(doc.hero); scan(doc.intro); scan(doc.afterMain);
       for (const sec of doc.sections) for (const b of sec.blocks) {
         scan(b.html);
         // Cover bodyScript too: a verbatim driver may build `<div id="X">` via

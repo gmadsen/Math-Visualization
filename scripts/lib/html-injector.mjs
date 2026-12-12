@@ -209,21 +209,6 @@ export function insertBeforeAnchorKeepingIndent(html, anchorRe, block, blockInde
   );
 }
 
-/**
- * If `html`'s <style> block already contains text matching `presenceRe`,
- * return `html` unchanged. Otherwise splice `cssRules` in just before the
- * first </style>, followed by a single newline. Returns the new HTML.
- *
- * Used by inject-* scripts that each ship their own scoped CSS block and
- * want to ensure it's present exactly once.
- */
-export function ensureCss(html, presenceRe, cssRules) {
-  if (presenceRe.test(html)) return html;
-  const m = /<\/style>/i.exec(html);
-  if (!m) return html;
-  return html.slice(0, m.index) + cssRules + '\n' + html.slice(m.index);
-}
-
 // ---------------------------------------------------------------------------
 // Disk I/O.
 // ---------------------------------------------------------------------------

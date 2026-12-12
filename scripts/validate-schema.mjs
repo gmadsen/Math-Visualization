@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 // JSON-schema validation for the portable data model.
 //
-// Validates every concepts/<topic>.json against schemas/concept.schema.json
-// and every quizzes/<topic>.json against schemas/quiz-bank.schema.json, using
-// Ajv (draft 2020-12). Complements validate-concepts.mjs, which handles the
+// Validates every concepts/<topic>.json against schemas/concept.schema.json,
+// every quizzes/<topic>.json against schemas/quiz-bank.schema.json, and every
+// content/<topic>.json against schemas/topic-content.schema.json, using Ajv
+// (draft 2020-12). Complements validate-concepts.mjs, which handles the
 // cross-file invariants schemas can't express (prereq resolution, cycles).
 //
 // Exit 0 if every file validates. Exit 1 on the first validation failure(s),
@@ -25,6 +26,7 @@ const repoRoot = resolve(scriptsDir, '..');
 const schemasDir = join(repoRoot, 'schemas');
 const conceptsDir = join(repoRoot, 'concepts');
 const quizzesDir = join(repoRoot, 'quizzes');
+const contentDir = join(repoRoot, 'content');
 
 const errors = [];
 const err = (m) => errors.push(m);
@@ -51,6 +53,14 @@ try {
   validateQuiz = ajv.compile(quizSchema);
 } catch (e) {
   console.error(`validate-schema: cannot compile quiz-bank schema: ${e.message}`);
+  process.exit(1);
+}
+
+let validateContent;
+try {
+  validateContent = ajv.compile(readJson(join(schemasDir, 'topic-content.schema.json')));
+} catch (e) {
+  console.error(`validate-schema: cannot compile topic-content schema: ${e.message}`);
   process.exit(1);
 }
 
@@ -116,12 +126,18 @@ for (const f of quizFiles) {
   if (validateFile(abs, `quizzes/${f}`, validateQuiz)) quizOk++;
 }
 
+const contentFiles = listJsonFiles(contentDir);
+let contentOk = 0;
+for (const f of contentFiles) {
+  if (validateFile(join(contentDir, f), `content/${f}`, validateContent)) contentOk++;
+}
+
 if (errors.length > 0) {
   console.log(`validate-schema: ${errors.length} error(s):`);
   for (const m of errors) console.log(`  - ${m}`);
-  console.log(`FAIL: concepts ${conceptOk}/${conceptFiles.length} ok, quizzes ${quizOk}/${quizFiles.length} ok`);
+  console.log(`FAIL: concepts ${conceptOk}/${conceptFiles.length} ok, quizzes ${quizOk}/${quizFiles.length} ok, content ${contentOk}/${contentFiles.length} ok`);
   process.exit(1);
 }
 
-console.log(`validate-schema: concepts ${conceptOk}/${conceptFiles.length} ok, quizzes ${quizOk}/${quizFiles.length} ok`);
+console.log(`validate-schema: concepts ${conceptOk}/${conceptFiles.length} ok, quizzes ${quizOk}/${quizFiles.length} ok, content ${contentOk}/${contentFiles.length} ok`);
 process.exit(0);

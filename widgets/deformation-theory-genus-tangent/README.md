@@ -27,6 +27,6 @@ See [`schema.json`](./schema.json) for the authoritative shape.
 Embed by adding two blocks to the relevant `content/<topic>.json`:
 
 ```json
-{ "type": "widget",        "slug": "deformation-theory-genus-tangent", "params": { "widgetId": "...", "bodyMarkup": "...", "bodyScript": "..." } },
-{ "type": "widget-script", "slug": "deformation-theory-genus-tangent", "params": { "widgetId": "...", "bodyMarkup": "...", "bodyScript": "..." } }
+{ "type": "widget",        "slug": "deformation-theory-genus-tangent", "params": { "widgetId": "w-genus-tangent", "bodyMarkup": "...", "bodyScript": "..." } },
+{ "type": "widget-script", "ref": "w-genus-tangent" }
 ```

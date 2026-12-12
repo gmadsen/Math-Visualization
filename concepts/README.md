@@ -10,7 +10,7 @@ Every entry in `concepts/<topic>.json`'s `concepts` array must carry exactly the
 
 - **`id`** — unique concept id across the whole notebook, kebab-case (e.g. `sato-tate-measure`). Other concepts' `prereqs` reference this id, possibly across topic files. Duplicates are a hard validation failure.
 - **`title`** — short human-readable title shown on `pathway.html` nodes and in the concept detail panel.
-- **`anchor`** — matches an `id="..."` attribute on the corresponding `<section>` in the topic HTML. See "Anchor contract" below.
+- **`anchor`** — matches an `id="..."` attribute on the corresponding `<section>` of the topic page (its markup lives in `content/<topic>.json`). See "Anchor contract" below.
 - **`prereqs`** — array of concept ids (may reference concepts from other topic files). Drives the `locked → ready → mastered` state machine on `pathway.html`. Cycles are a hard validation failure.
 - **`blurb`** — 1–2 sentence summary, rendered in the pathway detail panel.
 
@@ -18,7 +18,7 @@ JSON Schema lives at `schemas/concept.schema.json` and is enforced by `scripts/v
 
 ## Anchor contract
 
-`pathway.html` builds the "open page →" link as `<topic>.html#<anchor>`, so the `<section>` for that concept on the HTML page must carry an `id="<anchor>"`:
+`pathway.html` builds the "open page →" link as `<topic>.html#<anchor>`, so the `<section>` for that concept (in `content/<topic>.json`) must carry an `id="<anchor>"`:
 
 ```html
 <section id="measure">
@@ -33,38 +33,40 @@ JSON Schema lives at `schemas/concept.schema.json` and is enforced by `scripts/v
 
 A mismatch (missing `id=`, typo, moved section) is a **silent 404** on the deep link — the page opens but doesn't jump to the right section. `scripts/smoke-test.mjs` is the gate: it refuses to exit 0 if any concept's `anchor` has no matching `id="<anchor>"` in `<topic>.html`.
 
-Common pitfall: when renaming an HTML section, the `id` attribute and the JSON `anchor` field must stay in sync. Run `scripts/smoke-test.mjs` after any rename.
+Common pitfall: when renaming a section, its `id` attribute and the concept's `anchor` field must stay in sync. Run `node scripts/rebuild.mjs` (which includes `smoke-test.mjs`) after any rename.
 
 ## Topic registration
 
 A new topic file must be registered in two places:
 
 - **`concepts/index.json`** — the master list of topics. Drives bundle generation, `pathway.html`, and `search.html`.
-- **`concepts/sections.json`** — maps each topic to one of the 11 subjects (Logic & Foundations, Algebra & homological, Higher categories & toposes, Analysis, Probability & statistics, Geometry & topology, Number theory, Modular forms & L-functions, Algebraic geometry, Combinatorics & graph theory, Mathematical physics). `validate-concepts.mjs` fails if a registered topic is missing from `sections.json`.
+- **`concepts/sections.json`** — maps each topic to one of the 13 subjects (Logic & Foundations, Algebra & homological, Higher categories & toposes, Analysis, Probability & statistics, Geometry & topology, Number theory, Modular forms & L-functions, Algebraic geometry, Combinatorics & graph theory, Mathematical physics, Control theory & optimization, Learning theory & data science). `validate-concepts.mjs` fails if a registered topic is missing from `sections.json`; the page template also reads it for the page's `data-section`.
 
-If the new page is a **capstone**, also extend `concepts/capstones.json` with a capstone entry. Each capstone entry needs a `section` field (one of the 11 subject names) — `pathway.html` uses it to group the capstone dropdown via `<optgroup>`.
+`node scripts/new-topic.mjs <slug> <section>` does both registrations.
+
+If the new page is a **capstone**, also extend `concepts/capstones.json` with a capstone entry. Each capstone entry needs a `section` field (one of the subject names) — `pathway.html` uses it to group the capstone dropdown via `<optgroup>`.
 
 ## After editing anything under `concepts/`
 
 Run these three checks in order:
 
 ```bash
-node scripts/build-concepts-bundle.mjs   # regenerate concepts/bundle.js so file:// opens still work
+node scripts/build-concepts-bundle.mjs   # regenerate concepts/bundle.js so pages see the change
 node scripts/validate-concepts.mjs       # duplicate ids, broken prereqs, cycles, missing anchor/blurb
 node scripts/smoke-test.mjs              # anchor contract — every concept's anchor resolves on its topic page
 ```
 
-Or just run `node scripts/rebuild.mjs`, which subsumes all three (and 30 other steps). The bundle rebuild is critical for the `file://` flow — `pathway.html` falls back to `fetch()` under a dev server but breaks silently on double-click if the bundle is stale.
+Or just run `node scripts/rebuild.mjs`, which runs all three plus the rest of the chain. The bundle rebuild matters for every page that reads the graph — `pathway.html` falls back to `fetch()` under a dev server but fails on double-click if the bundle is missing, and shows stale data if it is old.
 
 ## Why a separate bundle?
 
 Browsers block `fetch()` of local JSON over `file://` to prevent same-origin tricks. The "double-click an HTML file" flow is non-negotiable for this notebook (workshop / offline / no-server contexts), so every `concepts/*.json` is flattened into `concepts/bundle.js` — a single file that assigns the union onto `window.__MVConcepts`. `pathway.html` reads this first and falls back to `fetch()` only when the bundle isn't present.
 
-Same pattern for `quizzes/bundle.js` (see [`../quizzes/README.md`](../quizzes/README.md)) and `widgets/bundle.js`.
+`concepts/bundle.js` is an untracked build output: `node scripts/rebuild.mjs` (or `--build-outputs`) generates it, and a fresh clone needs that before pages work. Same pattern for the per-topic `quizzes/<topic>.js` (see [`../quizzes/README.md`](../quizzes/README.md)) and `widgets/bundle.js`.
 
 ## Cross-topic edges and callbacks
 
-A `prereqs` entry that references a concept owned by another topic is a **cross-topic edge**. These are the spine of `pathway.html` and require a forward "See also" callback aside in the topic HTML:
+A `prereqs` entry that references a concept owned by another topic is a **cross-topic edge**. These are the spine of `pathway.html` and require a forward "See also" callback aside in the consuming concept's section:
 
 ```html
 <aside class="callback">
@@ -72,7 +74,7 @@ A `prereqs` entry that references a concept owned by another topic is a **cross-
 </aside>
 ```
 
-Mechanically inserted by `node scripts/audit-callbacks.mjs --fix` (idempotent via `<!-- callback-auto-begin -->` / `<!-- callback-auto-end -->` fences). The reverse direction — "Used in" backlinks on the prereq side — is handled by `node scripts/inject-used-in-backlinks.mjs --fix`. Both injectors are wired into `rebuild.mjs`.
+Mechanically inserted into `content/<topic>.json` by `node scripts/audit-callbacks.mjs --fix` (idempotent via `<!-- callback-auto-begin -->` / `<!-- callback-auto-end -->` fences). The reverse direction — "Used in" backlinks on the prereq side — is handled by `node scripts/inject-used-in-backlinks.mjs --fix`. Both injectors are wired into `rebuild.mjs`.
 
 ## Mastery and gating
 

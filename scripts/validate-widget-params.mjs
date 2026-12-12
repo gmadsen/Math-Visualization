@@ -122,8 +122,8 @@ function matchedPatternFor(s) {
   return 'unknown';
 }
 // Param keys that are documented passthrough escape-hatches: the legacy
-// passthrough widgets (extract-topic.mjs splits a topic's existing inline
-// markup + script into bodyMarkup + bodyScript artifact strings) intentionally
+// passthrough widgets (a topic's original inline markup + script, split into
+// bodyMarkup + bodyScript artifact strings when it moved to the registry) intentionally
 // store opaque pre-extracted HTML and JS, so the lint would always trip on
 // them. They are produced from real topic HTML, not contributor-authored
 // fresh markup.

@@ -24,8 +24,9 @@ See [`schema.json`](./schema.json) for the authoritative shape. Summary:
 ## Usage
 
 ```json
-{ "type": "widget",        "slug": "voa-axiom-map", "params": { ... } },
-{ "type": "widget-script", "slug": "voa-axiom-map", "params": { ... } }
+{ "type": "widget",        "slug": "voa-axiom-map", "params": { "widgetId": "w-ax", ... } },
+{ "type": "widget-script", "ref": "w-ax" }
 ```
 
-Both blocks carry the same `params` object.
+The `widget-script` block names its widget by `params.widgetId`; the script
+is rendered from that widget block's `params`.

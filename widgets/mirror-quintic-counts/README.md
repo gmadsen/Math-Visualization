@@ -24,8 +24,9 @@ See [`schema.json`](./schema.json) for the authoritative shape. Summary:
 ## Usage
 
 ```json
-{ "type": "widget",        "slug": "mirror-quintic-counts", "params": { ... } },
-{ "type": "widget-script", "slug": "mirror-quintic-counts", "params": { ... } }
+{ "type": "widget",        "slug": "mirror-quintic-counts", "params": { "widgetId": "quintic-table-widget", ... } },
+{ "type": "widget-script", "ref": "quintic-table-widget" }
 ```
 
-Both blocks carry the same `params` object.
+The `widget-script` block names its widget by `params.widgetId`; the script
+is rendered from that widget block's `params`.

@@ -24,8 +24,9 @@ See [`schema.json`](./schema.json) for the authoritative shape. Summary:
 ## Usage
 
 ```json
-{ "type": "widget",        "slug": "lie-algebras-root-vis", "params": { ... } },
-{ "type": "widget-script", "slug": "lie-algebras-root-vis", "params": { ... } }
+{ "type": "widget",        "slug": "lie-algebras-root-vis", "params": { "widgetId": "root-vis", ... } },
+{ "type": "widget-script", "ref": "root-vis" }
 ```
 
-Both blocks carry the same `params` object.
+The `widget-script` block names its widget by `params.widgetId`; the script
+is rendered from that widget block's `params`.

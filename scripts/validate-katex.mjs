@@ -16,8 +16,9 @@
 //     aligned env; `\sqrt` with no argument).
 //   - Macro-aware warning pass: tokenizes each math span for `\<letters>`
 //     usages, classifies them against a large whitelist of KaTeX built-ins
-//     (plus any user-project macros declared in the KaTeX loader of
-//     `category-theory.html`), and emits WARNINGS for unknown macros. These
+//     (plus the macros the page template defines — KATEX_MACROS in
+//     scripts/lib/topic-shell.mjs — and the page's own `katexMacros`), and
+//     emits WARNINGS for unknown macros. These
 //     warnings do NOT gate the exit code — they're advisory only, meant to
 //     surface typos (`\foozlez`) or macros KaTeX doesn't ship without a
 //     matching `macros:` config.
@@ -50,6 +51,7 @@ import { fileURLToPath } from 'node:url';
 import { loadContentModel } from './lib/content-model.mjs';
 import { loadTopicContent } from './lib/json-block-writer.mjs';
 import { escapedAt, extractSpans } from './lib/math-spans.mjs';
+import { KATEX_MACROS as SHELL_KATEX_MACROS, topicMacros as pageMacros } from './lib/topic-shell.mjs';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -174,28 +176,19 @@ function checkTypoHeuristics(body) {
 // Macro-aware warning pass.
 //
 // Tokenizes each math span for `\<letters>` uses and emits a warning for any
-// macro name that is neither a KaTeX built-in nor a user-project macro
-// declared in `category-theory.html`'s KaTeX loader `macros:` block.
+// macro name that is neither a KaTeX built-in nor a macro the page's KaTeX
+// loader defines (topic-shell.mjs's KATEX_MACROS plus the topic's own
+// `katexMacros`), so adding a macro there propagates here automatically.
 //
 // The whitelist is deliberately generous. False negatives (letting a real
 // typo through) are cheap; false positives (nagging about legitimate KaTeX
 // macros) train authors to ignore the warnings. When in doubt, include.
 //
-// User-project macros: grep the canonical style template for a `macros:`
-// entry in the KaTeX loader. There is none today, so this set is empty;
-// keeping the hook in place so adding `\N`, `\Z`, `\defeq`, etc. to the
-// loader automatically propagates to the validator.
-//
 // The whitelist draws from KaTeX's documented "Supported Functions" list
 // (https://katex.org/docs/supported), de-duplicated and normalized.
 
-const USER_MACROS = new Set([
-  // Mirror of the KaTeX loader's `macros:` block in every topic page's rawHead.
-  // Defined via `\X = \operatorname{X}` so each renders the operator name in
-  // upright Roman with proper spacing. Adding more here propagates the
-  // recognition to this validator.
-  'Spec', 'Gal', 'Hom', 'tr', 'ad', 'ind',
-]);
+// The macros every topic page's KaTeX loader defines (scripts/lib/topic-shell.mjs).
+const USER_MACROS = new Set(Object.keys(SHELL_KATEX_MACROS).map((m) => m.slice(1)));
 
 const KATEX_MACROS = new Set([
   // Greek lowercase
@@ -507,23 +500,17 @@ function validateString(s, file, path) {
 const model = await loadContentModel();
 
 // ─────────────────────────────────────────────────────────────────────────
-// Per-page KaTeX macros (issue #196). Each topic's loader declares macros like
-// \Sha, \GL, \Spec in its rawHead `macros:{ '\\Sha':'\\text{Ш}', … }`. Build a
+// Per-page KaTeX macros (issue #196). A topic's loader adds macros like \Sha
+// or \GL from its content JSON `katexMacros` to the shared set. Build a
 // per-topic name set so a macro USED on the page where it's DECLARED is not a
 // false "unknown" warning, while a page using e.g. \Sha WITHOUT declaring it
 // still warns. This replaces the bogus global 'Sha' whitelist entry — \Sha is
 // a per-page macro, not a KaTeX built-in.
-const MACRO_DECL_RE = /['"]\\\\([a-zA-Z]+)['"]\s*:/g;
 const topicMacros = new Map();
 for (const topicId of model.topicIds) {
   let doc;
   try { doc = loadTopicContent(topicId, repoRoot); } catch { continue; }
-  const head = doc && typeof doc.rawHead === 'string' ? doc.rawHead : '';
-  const names = new Set();
-  MACRO_DECL_RE.lastIndex = 0;
-  let mm;
-  while ((mm = MACRO_DECL_RE.exec(head))) names.add(mm[1]);
-  if (names.size) topicMacros.set(topicId, names);
+  topicMacros.set(topicId, new Set(Object.keys(pageMacros(doc)).map((m) => m.slice(1))));
 }
 
 // ─────────────────────────────────────────────────────────────────────────

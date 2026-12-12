@@ -24,8 +24,9 @@ See [`schema.json`](./schema.json) for the authoritative shape. Summary:
 ## Usage
 
 ```json
-{ "type": "widget",        "slug": "pde-poisson-disk", "params": { ... } },
-{ "type": "widget-script", "slug": "pde-poisson-disk", "params": { ... } }
+{ "type": "widget",        "slug": "pde-poisson-disk", "params": { "widgetId": "w-laplace", ... } },
+{ "type": "widget-script", "ref": "w-laplace" }
 ```
 
-Both blocks carry the same `params` object.
+The `widget-script` block names its widget by `params.widgetId`; the script
+is rendered from that widget block's `params`.

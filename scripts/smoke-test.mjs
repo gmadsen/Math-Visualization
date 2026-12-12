@@ -8,7 +8,7 @@
 //   - js/progress.js included (mastery store)
 //   - If the page has <div class="quiz" data-concept="..."> placeholders:
 //       * js/quiz.js included
-//       * quizzes/bundle.js included
+//       * quizzes/<topic>.js (the page's own quiz bundle) included
 //       * MVQuiz.init('<topic>') called
 //       * quizzes/<topic>.json bank exists on disk
 //       * every placeholder's data-concept resolves to a key in the bank
@@ -56,8 +56,8 @@ function hasProgressJs(html) {
 function hasQuizJs(html) {
   return /<script[^>]+src="\.?\/?js\/quiz\.js"/i.test(html);
 }
-function hasQuizBundle(html) {
-  return /<script[^>]+src="\.?\/?quizzes\/bundle\.js"/i.test(html);
+function hasQuizBundle(html, topic) {
+  return html.includes(`<script src="./quizzes/${topic}.js"></script>`);
 }
 function mvQuizInitTopic(html) {
   const m = html.match(/MVQuiz\.init\(\s*['"]([a-zA-Z0-9_\-]+)['"]\s*\)/);
@@ -188,7 +188,7 @@ for (const file of htmlFiles) {
   if (placeholders.length > 0) {
     if (!hasProgressJs(html)) fail('has quiz placeholders but missing js/progress.js include');
     if (!hasQuizJs(html))     fail('has quiz placeholders but missing js/quiz.js include');
-    if (!hasQuizBundle(html)) fail('has quiz placeholders but missing quizzes/bundle.js include');
+    if (!hasQuizBundle(html, topic)) fail(`has quiz placeholders but missing quizzes/${topic}.js include`);
     if (!initTopic)           fail('has quiz placeholders but no MVQuiz.init(...) call');
     if (initTopic && initTopic !== topic) {
       fail(`MVQuiz.init('${initTopic}') does not match topic '${topic}'`);
@@ -207,12 +207,13 @@ for (const file of htmlFiles) {
     if (initTopic) fail(`MVQuiz.init('${initTopic}') present but page has no .quiz placeholders`);
   }
 
-  // Changelog footer guard — every topic page should have exactly one
-  // <details class="changelog"> block, seeded/rebuilt by
-  // scripts/insert-changelog-footer.mjs.
-  const changelogCount = (html.match(/<details\s+class=["']changelog["']/gi) || []).length;
-  if (changelogCount === 0) fail('missing <details class="changelog"> footer — run scripts/insert-changelog-footer.mjs');
-  if (changelogCount > 1) fail(`found ${changelogCount} <details class="changelog"> footers — expected exactly 1`);
+  // Changelog footer guard — every topic page loads its own changelog rows
+  // (the build output changelogs/<topic>.js) and the script that renders
+  // them; the template emits both, so a miss means the shell regressed.
+  if (!html.includes(`<script src="./changelogs/${topic}.js"></script>\n<script src="./js/changelog.js"></script>`)) {
+    fail(`missing changelog loader (changelogs/${topic}.js + js/changelog.js)`);
+  }
+  if (/<details\s+class=["']changelog["']/i.test(html)) fail('static <details class="changelog"> in the page — the footer is rendered by js/changelog.js');
 
   // Callback guard — pages whose concepts have cross-topic prereqs should
   // carry at least one <aside class="callback"> block. Specific anchor checks

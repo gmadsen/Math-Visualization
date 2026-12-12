@@ -81,10 +81,11 @@ export function buildAnchorHtml(concept, phrase) {
  * findCandidatesInPage. Returns `(globalIdx, length) => bool`.
  *
  * The predicate is true iff the byte range `[globalIdx, globalIdx+length)`
- * lies wholly inside a raw or quiz block (or the rawHead/rawBodyPrefix/
- * rawBodySuffix frames) — i.e., somewhere applyFixToJson can splice an
+ * lies wholly inside a raw or quiz block or a per-topic markup field
+ * (hero / intro / afterMain) — i.e., somewhere applyFixToJson can splice an
  * anchor without violating render-from-params byte-identity. Matches
- * inside widget/widget-script renders return false, which lets
+ * inside widget/widget-script renders or the shared template shell
+ * (scripts/lib/topic-shell.mjs) return false, which lets
  * findCandidatesInPage skip past them WITHOUT consuming the per-page
  * dedupe slot (so a later raw-block mention of the same concept can
  * still wrap).
@@ -99,7 +100,7 @@ export function makeIsWritable(ranges, findRangeAt) {
       return (b.type === 'raw' || b.type === 'quiz') &&
              typeof b.html === 'string';
     }
-    return true;
+    return r.kind === 'field';
   };
 }
 

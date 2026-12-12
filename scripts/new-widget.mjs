@@ -270,7 +270,7 @@ Embed the widget by adding two blocks to \`content/<topic>.json\`:
 
 \`\`\`json
 { "type": "widget",        "slug": "${slug}", "params": { "widgetId": "w-${slug}", "title": "${humanTitle}" } },
-{ "type": "widget-script", "slug": "${slug}", "params": { "widgetId": "w-${slug}", "title": "${humanTitle}" } }
+{ "type": "widget-script", "ref": "w-${slug}" }
 \`\`\`
 
 Then run \`node scripts/rebuild.mjs --only widget-params\` to AJV-validate the

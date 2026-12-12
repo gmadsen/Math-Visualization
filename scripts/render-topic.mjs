@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
- * render-topic.mjs — phase 1 pilot inverse of extract-topic.mjs.
+ * render-topic.mjs — content/<topic>.json -> <topic>.html.
  *
- * Reads content/<topic>.json and prints the reconstructed HTML to stdout.
- * The output must be byte-identical to the source HTML so that the round
- * trip (html -> json -> html) is lossless; callers redirect stdout to a
- * file if they want to persist.
+ * Reads content/<topic>.json and prints the page HTML to stdout: the shared
+ * shell from scripts/lib/topic-shell.mjs around the topic's sections.
+ * test-roundtrip.mjs compares this output with the on-disk <topic>.html;
+ * callers redirect stdout to a file if they want to persist.
  *
  * Usage: node scripts/render-topic.mjs <topic-slug>  > path/to/out.html
  *

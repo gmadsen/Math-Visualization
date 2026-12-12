@@ -24,8 +24,9 @@ See [`schema.json`](./schema.json) for the authoritative shape. Summary:
 ## Usage
 
 ```json
-{ "type": "widget",        "slug": "mirror-hodge-diamond", "params": { ... } },
-{ "type": "widget-script", "slug": "mirror-hodge-diamond", "params": { ... } }
+{ "type": "widget",        "slug": "mirror-hodge-diamond", "params": { "widgetId": "hodge-swap-widget", ... } },
+{ "type": "widget-script", "ref": "hodge-swap-widget" }
 ```
 
-Both blocks carry the same `params` object.
+The `widget-script` block names its widget by `params.widgetId`; the script
+is rendered from that widget block's `params`.

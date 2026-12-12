@@ -68,9 +68,9 @@ See [`schema.json`](./schema.json) for the authoritative shape.
 ## Usage
 
 ```json
-{ "type": "widget",        "slug": "aca-quasiconformal-warp", "params": { ... } },
-{ "type": "widget-script", "slug": "aca-quasiconformal-warp", "params": { ... } }
+{ "type": "widget",        "slug": "aca-quasiconformal-warp", "params": { "widgetId": "w-qc-warp", ... } },
+{ "type": "widget-script", "ref": "w-qc-warp" }
 ```
 
-Both blocks carry the same `params` object (per the current registry
-duplication — see widgets/README.md and the open infra task).
+The `widget-script` block names its widget by `params.widgetId`; the script
+is rendered from that widget block's `params`.
