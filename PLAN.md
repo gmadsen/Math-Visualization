@@ -62,10 +62,6 @@ Open rollout ideas (one PR each; ship only where not duplicative — an existing
 - `eigenvector-explorer-2d` → quadratic-form principal axes, PCA/covariance, linearization invariant directions.
 - **Close the 5 span-gaps** (see Corpus snapshot) with a correspondence/dictionary widget; `surface-3d` (5 instances) remains under-adopted for 3D landscapes.
 
-## Build and test follow-ups
-
-- **"Recently updated" and changelogs still count batch commits under the sweep threshold** (`SWEEP_MIN_PAGES` = 10 in `scripts/lib/page-history.mjs`): the 9-topic widget-normalization commit (#385) is the latest update for 7 topics.
-
 ## Three.js / Pyodide / alt frontends (long-running)
 
 - **Three.js adoption decision.** `examples/threejs-prototype/` validates the ceiling-raise for 3D-heavy topics. Would converge with `surface-viewer`. Requires AGENTS.md amendment on dependency policy.
