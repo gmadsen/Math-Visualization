@@ -9,8 +9,9 @@
 //
 // Run `node scripts/rebuild.mjs` first: the tool serves whatever is on disk,
 // including the generated data bundles (concepts/bundle.js, quizzes/bundle.js,
-// search-index.json, …), which may be untracked build outputs. Needs network
-// access to cdn.jsdelivr.net (KaTeX).
+// search-index.json, …), which may be untracked build outputs. Needs no
+// network: KaTeX is served from the pinned package (scripts/lib/offline-katex.mjs)
+// and any other non-local request is recorded as an error and exits non-zero.
 //
 // Usage:
 //   node scripts/visual-snapshot.mjs capture <outDir> [--only a,b] [--concurrency N]
@@ -46,6 +47,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { chromium } from 'playwright';
+import { routeOffline } from './lib/offline-katex.mjs';
 import { startStaticServer } from './lib/static-server.mjs';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -60,7 +62,6 @@ const NAV_TIMEOUT_MS = 60000;
 // time can schedule its timers before the second half runs.
 const CLOCK_RUN_MS = 1500;
 const DEFAULT_CONCURRENCY = 6;
-const NETWORK_ATTEMPTS = 3;
 // Bump when the fingerprint format or capture procedure changes.
 const FORMAT_VERSION = 1;
 
@@ -239,7 +240,7 @@ function fingerprintInPage({ styleProps, blankGlobals }) {
 // ---------------------------------------------------------------------------
 // capture
 
-async function newDeterministicContext(browser) {
+async function newDeterministicContext(browser, origin) {
   const context = await browser.newContext({
     viewport: VIEWPORT,
     deviceScaleFactor: 1,
@@ -252,7 +253,8 @@ async function newDeterministicContext(browser) {
   // clock explicitly, so frame counts don't depend on load speed.
   await context.clock.pauseAt(FIXED_TIME);
   await context.addInitScript(frameShimInitScript);
-  return context;
+  const external = origin ? await routeOffline(context, origin) : [];
+  return { context, external };
 }
 
 // document.fonts.ready only covers loads already requested, and a face is
@@ -270,7 +272,7 @@ async function settleFonts(page) {
 }
 
 async function blankGlobalsOf(browser) {
-  const context = await newDeterministicContext(browser);
+  const { context } = await newDeterministicContext(browser);
   const page = await context.newPage();
   await page.setContent('<!doctype html><html><head></head><body></body></html>');
   const names = await page.evaluate(() => Object.getOwnPropertyNames(window));
@@ -279,14 +281,12 @@ async function blankGlobalsOf(browser) {
 }
 
 async function capturePage(browser, origin, pageName, outDir, blankGlobals) {
-  const context = await newDeterministicContext(browser);
+  const { context, external } = await newDeterministicContext(browser, origin);
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
   page.on('console', (m) => { if (m.type() === 'error') errors.push(`console.error: ${m.text()}`); });
-  let networkFailure = false;
   page.on('requestfailed', (r) => {
-    if (!r.url().startsWith(origin)) networkFailure = true;
     errors.push(`request failed: ${r.url().replace(origin, '')} (${r.failure()?.errorText})`);
   });
   page.on('response', (r) => { if (r.status() >= 400) errors.push(`HTTP ${r.status()}: ${r.url().replace(origin, '')}`); });
@@ -322,10 +322,11 @@ async function capturePage(browser, origin, pageName, outDir, blankGlobals) {
     errors.push(`screenshot: ${err.message.split('\n')[0]}`);
   });
   await context.close();
+  errors.push(...external);
 
   const record = { version: FORMAT_VERSION, page: pageName, styleProps: STYLE_PROPS, errors, ...fp };
   writeFileSync(join(outDir, `${name}.json.gz`), gzipSync(JSON.stringify(record)));
-  return { page: pageName, ms: Date.now() - t0, elements: fp.elements.length, errors: errors.length, networkFailure };
+  return { page: pageName, ms: Date.now() - t0, elements: fp.elements.length, errors: errors.length, external: external.length };
 }
 
 function gitHead() {
@@ -352,27 +353,13 @@ async function capture(outDir, { only, concurrency }) {
   await Promise.all(Array.from({ length: concurrency }, async () => {
     while (queue.length) {
       const p = queue.shift();
-      // A failed CDN request (KaTeX) is the network, not the page: retry,
-      // since a capture without KaTeX would differ from any baseline.
-      let r;
-      for (let attempt = 1; attempt <= NETWORK_ATTEMPTS; attempt++) {
-        r = await capturePage(browser, server.origin, p, outDir, blankGlobals);
-        if (!r.networkFailure) break;
-        console.log(`    ${p}: cross-origin request failed (attempt ${attempt}/${NETWORK_ATTEMPTS})`);
-      }
+      const r = await capturePage(browser, server.origin, p, outDir, blankGlobals);
       done.push(r);
       const flag = r.errors ? `  (${r.errors} error event(s) recorded)` : '';
       console.log(`[${String(done.length).padStart(3)}/${pages.length}] ${p}  ${r.elements} elements, ${r.ms} ms${flag}`);
     }
   }));
 
-  // `--only` into an existing capture directory refreshes those pages and
-  // keeps the rest (e.g. recapturing pages hit by a network failure).
-  const manifestPath = join(outDir, 'manifest.json');
-  const previous = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')) : null;
-  const allPages = previous?.version === FORMAT_VERSION && only
-    ? [...new Set([...previous.pages, ...pages])].sort()
-    : pages;
   const manifest = {
     version: FORMAT_VERSION,
     capturedAt: new Date().toISOString(),
@@ -381,15 +368,17 @@ async function capture(outDir, { only, concurrency }) {
     viewport: VIEWPORT,
     fixedTime: new Date(FIXED_TIME).toISOString(),
     randomSeed: RANDOM_SEED,
-    pages: allPages,
+    pages,
   };
-  writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
+  writeFileSync(join(outDir, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
   await browser.close();
   await server.close();
   console.log(`\ncaptured ${pages.length} pages to ${outDir} in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
-  const tainted = done.filter((r) => r.networkFailure).map((r) => r.page);
-  if (tainted.length) {
-    console.log(`WARNING: ${tainted.length} page(s) still had failed CDN requests after ${NETWORK_ATTEMPTS} attempts — recapture them: ${tainted.join(', ')}`);
+  // A page that reached for the network renders differently from one that
+  // didn't, so its fingerprint can't be trusted for comparison.
+  const external = done.filter((r) => r.external).map((r) => r.page);
+  if (external.length) {
+    console.log(`ERROR: ${external.length} page(s) made blocked non-local requests (see their recorded errors): ${external.join(', ')}`);
     process.exitCode = 1;
   }
 }

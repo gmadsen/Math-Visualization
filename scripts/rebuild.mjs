@@ -23,7 +23,7 @@
 //   --build-outputs   Run only the `output: true` steps: build every
 //                     untracked, gitignored output (bundles, search index,
 //                     recent-updates manifest, coverage report) and nothing
-//                     else. Used by the Pages deploy workflow and after a
+//                     else. Used by build-site.mjs (CI's site build) and after a
 //                     fresh clone.
 //   --only <step>     Run just one step. The valid step names are the
 //                     `name` fields of each entry in `STEPS` below.
@@ -106,6 +106,7 @@ const STEPS = [
   { name: 'recent-updates-unit', script: 'test-build-recent-updates.mjs', fix: false },
   { name: 'plan-snapshot-unit', script: 'test-inject-plan-snapshot.mjs', fix: false },
   { name: 'tour-anchors-unit', script: 'test-validate-tour-anchors.mjs', fix: false },
+  { name: 'built-site-unit', script: 'test-validate-built-site.mjs', fix: false },
   { name: 'a11y-unit',  script: 'test-audit-accessibility.mjs', fix: false },
   { name: 'slider-svg-2d-unit', script: 'test-slider-svg-2d.mjs', fix: false },
   { name: 'inline-links-detect-unit', script: 'test-inline-links-detect.mjs', fix: false },

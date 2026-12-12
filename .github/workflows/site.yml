@@ -1,0 +1,88 @@
+# ABOUTME: Builds, validates, browser-tests and packages the site on every PR and push to main, then — on main
+# ABOUTME: only — deploys to GitHub Pages exactly the artifact that passed those checks.
+name: site
+
+# One definition of build → check → package (the `build` job), shared by PR
+# checks and the real deploy, so a PR run exercises everything the deploy does
+# except the final publish. Reproduce it locally with:
+#
+#   npm ci --prefix scripts
+#   (cd scripts && npx playwright install chromium)
+#   node scripts/build-site.mjs /tmp/site            # must not exist yet
+#   node scripts/test-browser-smoke.mjs --root /tmp/site --all-pages
+#
+# build-site.mjs runs `rebuild.mjs --build-outputs` (the untracked bundles,
+# search index, recent-updates manifest, coverage report), copies the served
+# files (tracked files minus repo tooling, plus those outputs) into a fresh
+# directory, and runs validate-built-site.mjs on it. The browser test then
+# serves that directory with no network access (KaTeX comes from the pinned
+# npm package), and the same directory is what gets uploaded. Topic HTML is
+# committed and gated by the round-trip check in verify.yml, so it is served
+# as-is. No Jekyll: the legacy builder choked on KaTeX `{{` in topic HTML.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Runs that can deploy (push / dispatch) share the `pages` group so deploys are
+# serialized in trigger order; cancel-in-progress:false queues a second deploy
+# behind the first instead of colliding (the legacy builder's failure mode).
+# Job-level concurrency on `deploy` alone would not keep that order: a later
+# push whose build finished first could be overwritten by an earlier one.
+# PR runs get a group per PR so they never wait on a deploy.
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('site-{0}', github.ref) || 'pages' }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          # Full history: build-recent-updates.mjs dates each topic from
+          # `git log`, which a shallow clone would collapse to one commit.
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install script dependencies
+        run: npm ci --prefix scripts
+      - name: Install Chromium for Playwright
+        working-directory: scripts
+        run: npx playwright install --with-deps chromium
+      - name: Build and validate the site
+        run: node scripts/build-site.mjs "$RUNNER_TEMP/site"
+      - name: Browser smoke test against the built site
+        run: node scripts/test-browser-smoke.mjs --root "$RUNNER_TEMP/site" --all-pages
+      - name: Package the Pages artifact
+        # Runs on PRs too (a plain workflow artifact, fine with a fork's
+        # read-only token), so packaging is exercised before it matters.
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ runner.temp }}/site
+
+  deploy:
+    # needs: a failed build, validation or smoke test means no deploy.
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure Pages
+        uses: actions/configure-pages@v6
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

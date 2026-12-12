@@ -10,27 +10,36 @@
 //
 // It is a deliberately chosen sample (see PAGES / META_PAGES below), not the
 // whole corpus — the whole-corpus before/after tool is visual-snapshot.mjs.
+// `--all-pages` adds a load-only pass over every other served page (root and
+// sections/), failing any page that throws, logs a console error, or has a
+// failed/external request at load; CI runs with it.
 //
 // Prerequisites:
 //   - `npm ci --prefix scripts` (Playwright is a devDependency there) and
 //     `npx playwright install chromium` (run from scripts/) once per machine.
 //   - The data bundles (concepts/bundle.js, quizzes/bundle.js, …) must exist
 //     on disk: run `node scripts/rebuild.mjs` (or the build-* scripts) first.
-//   - Network access to cdn.jsdelivr.net: pages load KaTeX from the CDN.
+//   - No network: the pages' jsdelivr KaTeX URLs are served from the pinned
+//     katex devDependency (scripts/lib/offline-katex.mjs), and any other
+//     non-local request fails the page.
 //
 // Usage:
 //   node scripts/test-browser-smoke.mjs                 run everything
 //   node scripts/test-browser-smoke.mjs --only a,b      only these pages (file names or slugs)
+//   node scripts/test-browser-smoke.mjs --all-pages     also load every other served page (errors only)
+//   node scripts/test-browser-smoke.mjs --root <dir>    serve <dir> (a build-site.mjs output) instead of the repo
 //   node scripts/test-browser-smoke.mjs --headed        show the browser (debugging)
 //
 // Deliberately NOT part of scripts/rebuild.mjs: the rebuild chain stays
-// browser-free. CI runs this as its own job (.github/workflows/verify.yml).
+// browser-free. CI runs it on the built site (.github/workflows/site.yml).
 
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
+import { routeOffline } from './lib/offline-katex.mjs';
 import { startStaticServer } from './lib/static-server.mjs';
+import { servedPages } from './validate-built-site.mjs';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -259,8 +268,7 @@ const META_PAGES = [
 // the page. Keep this EMPTY unless a sampled page has a real, tracked bug —
 // an entry here is a debt, not a fix. None of the sampled pages currently
 // needs one. (Bugs found outside the sample when this test was written:
-// probabilistic-method.html logs SVG "attribute y1: Expected length, NaN"
-// console errors on load; algebra/galois/schemes show raw `$…$` in the
+// algebra/galois/schemes show raw `$…$` in the
 // js/topic-lineage.js pill strip; updates.html renders commit subjects that
 // contain literal `$$` — not math, but it would trip the raw-TeX check.)
 // ---------------------------------------------------------------------------
@@ -287,12 +295,14 @@ function topicSlugs() {
 }
 
 function parseArgs(argv) {
-  const out = { only: null, headed: false };
+  const out = { only: null, headed: false, allPages: false, root: repoRoot };
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--only') out.only = argv[++i].split(',').map((s) => s.trim().replace(/\.html$/, ''));
     else if (argv[i] === '--headed') out.headed = true;
+    else if (argv[i] === '--all-pages') out.allPages = true;
+    else if (argv[i] === '--root') out.root = resolve(argv[++i]);
     else if (argv[i] === '--help' || argv[i] === '-h') {
-      console.log('usage: node scripts/test-browser-smoke.mjs [--only page1,page2] [--headed]');
+      console.log('usage: node scripts/test-browser-smoke.mjs [--only page1,page2] [--all-pages] [--root dir] [--headed]');
       process.exit(0);
     } else {
       console.error(`unknown argument: ${argv[i]}`);
@@ -300,21 +310,6 @@ function parseArgs(argv) {
     }
   }
   return out;
-}
-
-// A clear failure up front beats 23 confusing navigation timeouts.
-async function checkCdn() {
-  const html = readFileSync(join(repoRoot, 'category-theory.html'), 'utf8');
-  const m = html.match(/https:\/\/cdn\.jsdelivr\.net\/[^"']*katex\.min\.js/);
-  if (!m) return;
-  try {
-    const r = await fetch(m[0], { method: 'HEAD', signal: AbortSignal.timeout(10000) });
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
-  } catch (err) {
-    console.error(`test-browser-smoke: cannot reach the KaTeX CDN (${m[0]}): ${err.message || err}`);
-    console.error('The pages load KaTeX from cdn.jsdelivr.net, so this test needs network access.');
-    process.exit(1);
-  }
 }
 
 async function dismissOnboarding(page) {
@@ -348,6 +343,8 @@ function collectErrors(page, origin) {
     // Aborted requests on navigation/reload are the browser's own doing.
     const why = r.failure()?.errorText || '';
     if (why === 'net::ERR_ABORTED') return;
+    // Our own route handler blocked it; routeOffline() reports the URL.
+    if (why === 'net::ERR_BLOCKED_BY_CLIENT') return;
     errors.push(`request failed: ${r.url().replace(origin, '')} (${why})`);
   });
   page.on('response', (r) => {
@@ -515,13 +512,14 @@ async function checkMasteryPersisted(page, conceptId) {
 
 async function runPage(browser, origin, spec) {
   const context = await browser.newContext({ viewport: VIEWPORT, deviceScaleFactor: 1 });
+  const external = await routeOffline(context, origin);
   const page = await context.newPage();
   const errors = collectErrors(page, origin);
   const failures = [];
   const isTopic = !spec.meta;
   try {
     await load(page, `${origin}/${spec.page}`);
-    await commonChecks(page, { topic: isTopic, katex: spec.katex });
+    if (!spec.loadOnly) await commonChecks(page, { topic: isTopic, katex: spec.katex });
     if (spec.check) await spec.check(page);
     for (const step of spec.interact || []) {
       try {
@@ -541,6 +539,7 @@ async function runPage(browser, origin, spec) {
     failures.push(err instanceof AssertionFailure ? err.message : `${err.name}: ${err.message.split('\n')[0]}`);
   }
   await context.close();
+  errors.push(...external);
 
   const allowed = KNOWN_FAILURES[spec.page] || [];
   const isKnown = (s) => allowed.some((re) => re.test(s));
@@ -553,15 +552,18 @@ async function runPage(browser, origin, spec) {
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   let specs = [...PAGES, ...META_PAGES.map((m) => ({ ...m, meta: true }))];
+  if (args.allPages) {
+    const sampled = new Set(specs.map((s) => s.page));
+    specs.push(...servedPages(args.root).filter((p) => !sampled.has(p)).map((page) => ({ page, loadOnly: true })));
+  }
   if (args.only) specs = specs.filter((s) => args.only.includes(s.page.replace(/\.html$/, '')));
   if (!specs.length) {
     console.error('test-browser-smoke: no pages selected');
     process.exit(2);
   }
 
-  await checkCdn();
   const t0 = Date.now();
-  const server = await startStaticServer(repoRoot);
+  const server = await startStaticServer(args.root);
   let browser;
   try {
     browser = await chromium.launch({ headless: !args.headed });
