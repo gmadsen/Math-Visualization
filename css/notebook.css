@@ -1,16 +1,16 @@
 /*
  * notebook.css — global typography + interaction polish, shared by every page.
  *
- * Loaded via @import from theme-light.css (which is linked on 143 of 148 pages),
- * and via direct <link> on the five pages that don't load theme-light.css.
+ * Loaded via @import from theme-light.css, or by a direct <link> on pages
+ * that don't load theme-light.css.
  *
  * Cascade-order note: topic pages (rendered by scripts/lib/topic-shell.mjs)
- * load this stylesheet AFTER css/topic.css and the per-topic <style>, but
- * landing pages place their inline <style> where they like. So
- * same-specificity overrides are NOT safe — selectors that need to win
- * regardless of cascade order use a leading `html` to bump specificity from
- * (0,0,1) to (0,0,2). Bare `body`/`h3` etc. rules tolerate the cascade tie
- * because per-page CSS doesn't fight them.
+ * load this stylesheet AFTER css/topic.css and the per-topic <style>, so on
+ * topic pages it wins every tie and owns the facts it states (font stacks,
+ * h3 color, widget-title caption, narrow-screen sidetoc drawer); topic.css
+ * does not restate them. Meta pages place their inline <style> where they
+ * like, so selectors that must win there regardless of cascade order use a
+ * leading `html` to bump specificity from (0,0,1) to (0,0,2).
  *
  * Implements audit findings:
  *   #1  prose serif + display sans (KaTeX's CM-serif harmonizes with body)
@@ -37,13 +37,13 @@
   gap: 0.5rem;
 }
 
-/* The widget-hide toggle (📖) sets html[data-hide-widgets], and per-page CSS
+/* The widget-hide toggle (📖) sets html[data-hide-widgets], and css/topic.css
  * declares `html[data-hide-widgets] .widget { display: none !important; }`.
  * Quiz hosts get the .widget class added by js/quiz.js's renderQuiz so they
  * inherit the widget chrome — but that means hiding widgets ALSO hides every
  * rendered quiz, which is wrong (quizzes are toggled separately). Restore
  * quiz visibility — but only when the user hasn't *also* asked to hide
- * quizzes. Without the :not() guard, this override beats the per-page
+ * quizzes. Without the :not() guard, this override beats topic.css's
  * `html[data-hide-quizzes] .quiz` hide rule by specificity (0,1,2 vs 0,1,1)
  * and the quiz hider silently fails whenever both flags are set. */
 html[data-hide-widgets]:not([data-hide-quizzes]) .widget.quiz {
@@ -108,7 +108,8 @@ html[data-hide-widgets]:not([data-hide-quizzes]) .widget.quiz {
  * lives in notebook.css (rather than theme-light.css) because EVERY themed page
  * loads notebook.css — directly, or via theme-light.css's @import — whereas a
  * few pages (e.g. search.html) link notebook.css and not theme-light.css.
- * Overrides the per-page inline :root palette via attribute-selector specificity. */
+ * Overrides the :root palette (css/topic.css, or a meta page's inline :root)
+ * via attribute-selector specificity. */
 html[data-theme="contrast"] {
   --bg: #000000;
   --panel: #0b0b0b;
@@ -135,7 +136,7 @@ html[data-theme="contrast"] main a[href]:not(.nav-link):not(.card):not(.mtb-btn)
 }
 
 /* ----- Reading-column width knob (js/display-prefs.js, <html data-reading-
- * width>). Topic pages set main{max-width:880px} inline; these attribute-keyed
+ * width>). css/topic.css sets main{max-width:880px}; these attribute-keyed
  * rules out-specify that. 'normal' carries no attribute (the page default). */
 /* 'narrow' just moves main's edges inward, away from the fixed sidetoc — safe
  * at any width. */
@@ -176,7 +177,7 @@ body[data-section="control-theory-and-optimization"]  { --section-accent: var(--
 body[data-section="learning-theory-and-data-science"] { --section-accent: var(--blue); }
 /* Soften the accent toward the neutral divider color so a page of section
  * headers reads as a gentle subject tint, not a row of saturated rules. The
- * attribute-prefixed selector out-specifies the per-page inline `h2 {
+ * attribute-prefixed selector out-specifies css/topic.css's `h2 {
  * border-bottom: 1px solid var(--line) }`. */
 body[data-section] main h2 {
   border-bottom-color: color-mix(in srgb, var(--section-accent) 55%, var(--line));
@@ -209,8 +210,9 @@ code, pre, kbd, samp, .readout {
 
 /* ---------- 2. Heading hierarchy fix ---------- */
 
-/* Per-page CSS sets `h3 { color: var(--yellow); }`, which outshouts white h2.
- * Restore the order: h2 = section accent + line, h3 = ink with weight only. */
+/* A yellow h3 would outshout the white h2 (several meta pages still declare
+ * `h3 { color: var(--yellow); }` inline). Keep the order: h2 = white + section
+ * accent underline, h3 = ink with weight only. */
 h3 {
   color: var(--ink);
   font-weight: 600;
@@ -225,13 +227,6 @@ h3 {
   font-weight: 600;
   font-size: 1rem;
 }
-
-/* h2 underline coloring intentionally NOT set per-section in this file —
- * `concepts/sections.json` is the canonical section→color map and duplicating
- * 11 entries here invites drift (and an earlier draft did drift on 4 of 11).
- * Per-page CSS keeps its existing neutral border-bottom; the section accent
- * shows up on cards, lineage strip, callbacks, and other surfaces that read
- * from the data model rather than from a parallel CSS dictionary. */
 
 
 /* ---------- 11. Global :focus-visible ring + skip link ---------- */
@@ -331,26 +326,25 @@ input[type="range"]:focus-visible::-moz-range-thumb {
 
 /* ---------- 7. Mobile TOC drawer (≤1180px) ---------- */
 
-/* Above 1180px: existing per-page CSS shows aside.sidetoc as a fixed left rail
- * and hides the in-page-anchor links from nav.toc. Drawer chrome stays out of
+/* Above 1180px: css/topic.css shows aside.sidetoc as a fixed left rail and
+ * hides the in-page-anchor links from nav.toc. Drawer chrome stays out of
  * the way.
  *
- * At ≤1180px: per-page CSS hides aside.sidetoc and surfaces the in-page
- * anchors inline in nav.toc — which becomes a 4-5-line wall on long topic
- * pages. Replace that with a drawer triggered by a hamburger button. */
+ * At ≤1180px: the in-page anchors inline in nav.toc would be a 4-5-line wall
+ * on long topic pages. Hide them and show the sidetoc as a drawer triggered
+ * by a hamburger button instead. */
 
 .sidetoc-drawer-toggle { display: none; }
 
 @media (max-width: 1180px) {
   /* Hide the inline anchor flood entirely at small widths. The `html` prefix
-   * bumps specificity from (0,0,1) to (0,0,2) so this wins over the per-page
-   * rule regardless of cascade order — 44 of 142 topic pages load
-   * theme-light.css BEFORE their inline <style> block. */
+   * bumps specificity from (0,0,1) to (0,0,2) so this wins over a meta page's
+   * inline rule regardless of cascade order. */
   html nav.toc a[href^="#"] { display: none; }
 
-  /* Promote the sidetoc into a slide-in drawer. The `html` prefix beats the
-   * per-page `aside.sidetoc { display: none }` even when notebook.css is
-   * loaded earlier than the inline block (specificity 0,0,2 > 0,0,1). */
+  /* Promote the sidetoc into a slide-in drawer. The `html` prefix beats a
+   * meta page's inline `aside.sidetoc` rules even when notebook.css is loaded
+   * earlier than the inline block (specificity 0,0,2 > 0,0,1). */
   html aside.sidetoc {
     display: block;
     position: fixed;
@@ -368,7 +362,7 @@ input[type="range"]:focus-visible::-moz-range-thumb {
     z-index: 110;
     overflow-y: auto;
     overscroll-behavior: contain;
-    /* Re-establish dimensions in case per-page CSS sized it for desktop. */
+    /* Undo the desktop rail's left offset from css/topic.css. */
     left: auto;
   }
   html aside.sidetoc.is-drawer-open {
@@ -427,7 +421,7 @@ input[type="range"]:focus-visible::-moz-range-thumb {
 /* Honour the OS/browser "reduce motion" preference site-wide. notebook.css is
  * loaded by every page (topic pages via theme-light.css's @import, meta pages
  * directly), so this one rule neutralises CSS animations, transitions, and
- * smooth-scroll everywhere — previously only index.html carried the blanket.
+ * smooth-scroll everywhere.
  * (JS-driven motion is guarded separately: program scroll in topic-hotkeys.js,
  * the index hero, history pulses; user-initiated widget "play" is left alone.) */
 @media (prefers-reduced-motion: reduce) {
