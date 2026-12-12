@@ -87,10 +87,10 @@
     window.addEventListener('scroll', schedule, {passive: true});
     window.addEventListener('resize', schedule, {passive: true});
 
-    // Below 1180px viewport, per-page CSS hides aside.sidetoc and lets the
-    // top-nav inline anchor list take over. That flood is unusable on
-    // long topics. notebook.css promotes the sidetoc to a slide-in drawer;
-    // we wire the toggle here so any topic page picks it up automatically.
+    // Below 1180px viewport there is no room for the side rail, and the
+    // top-nav inline anchor list is unusable on long topics, so notebook.css
+    // hides the anchors and promotes the sidetoc to a slide-in drawer; we
+    // wire the toggle here so any topic page picks it up automatically.
     setupDrawer(aside);
   }
 
