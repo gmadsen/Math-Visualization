@@ -87,7 +87,7 @@ window.MVRenderMath = function(el){
     border-color:var(--cyan)}
 
   .hero{margin:1.5rem 0 1.4rem}
-  .hero h1{font-size:2.2rem;letter-spacing:-0.01em;margin:0 0 0.5rem;color:#fff}
+  .hero h1{font-size:2.2rem;letter-spacing:-0.01em;margin:0 0 0.5rem;color:var(--heading)}
   .hero p.sub{color:var(--mute);margin:0;font-size:1.02rem;max-width:64ch}
 
   /* Tag-grid: one card per tag in the controlled vocabulary. The card body
@@ -125,7 +125,7 @@ window.MVRenderMath = function(el){
   .tag-detail.shown{display:block}
   .tag-detail .td-head{display:flex;align-items:baseline;justify-content:space-between;
     gap:1rem;margin:0 0 0.6rem;flex-wrap:wrap}
-  .tag-detail .td-head h2{margin:0;color:#fff;font-size:1.3rem;letter-spacing:-0.01em}
+  .tag-detail .td-head h2{margin:0;color:var(--heading);font-size:1.3rem;letter-spacing:-0.01em}
   .tag-detail .td-head .td-count{font-family:ui-monospace,Menlo,monospace;font-size:0.8rem;
     color:var(--mute)}
   .tag-detail .td-head .td-close{background:transparent;border:1px solid var(--line);
@@ -196,17 +196,17 @@ window.MVRenderMath = function(el){
     padding-top:2rem;border-top:1px solid var(--line)}
   details.changelog{
     margin:2rem 0 1rem;padding:.6rem .9rem;
-    background:rgba(0,0,0,0.22);
+    background:var(--sunken);
     border-radius:6px;
     font-size:.85rem;
   }
   details.changelog summary{
     cursor:pointer;letter-spacing:.1em;text-transform:uppercase;
-    font-size:.7rem;color:var(--mute,#8c9aa6);
+    font-size:.7rem;color:var(--mute);
   }
   details.changelog table{margin-top:.5rem;border-collapse:collapse;width:100%;font-size:.82rem}
-  details.changelog td{padding:.2rem .6rem;border-bottom:1px dashed rgba(255,255,255,0.07);vertical-align:top}
-  details.changelog td:first-child{color:var(--mute,#8c9aa6);white-space:nowrap;font-variant-numeric:tabular-nums}
+  details.changelog td{padding:.2rem .6rem;border-bottom:1px dashed var(--hairline);vertical-align:top}
+  details.changelog td:first-child{color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body data-page="tags">

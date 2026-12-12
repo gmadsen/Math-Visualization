@@ -1,7 +1,7 @@
 {
   "topic": "algebra",
   "title": "Abstract algebra — interactive intro",
-  "css": "  table.cayley{border-collapse:collapse;margin:.5rem auto}\n  table.cayley td{border:1px solid var(--line);padding:.25rem .45rem;text-align:center;\n    min-width:2.2em;font-family:ui-monospace,monospace;font-size:.88rem;cursor:pointer;user-select:none}\n  table.cayley td.hdr{background:#0b0f16;color:var(--yellow);font-weight:600;cursor:default}\n  table.cayley td.identity-row,table.cayley td.identity-col{background:#1a1f2c}",
+  "css": "  /* page colours beyond the shared tokens; light values on the next line */\n  :root{--cayley-identity:#1a1f2c;}\n  html[data-theme=\"light\"]{--cayley-identity:#ece7de;}\n  table.cayley{border-collapse:collapse;margin:.5rem auto}\n  table.cayley td{border:1px solid var(--line);padding:.25rem .45rem;text-align:center;\n    min-width:2.2em;font-family:ui-monospace,monospace;font-size:.88rem;cursor:pointer;user-select:none}\n  table.cayley td.hdr{background:var(--inset);color:var(--yellow);font-weight:600;cursor:default}\n  table.cayley td.identity-row,table.cayley td.identity-col{background:var(--cayley-identity)}",
   "helpers": "function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a}\nfunction mod(a,n){return ((a%n)+n)%n}\nfunction isPrime(n){ if(n<2) return false; for(let i=2;i*i<=n;i++) if(n%i===0) return false; return true; }\nfunction euler(n){let c=0;for(let i=1;i<n;i++) if(gcd(i,n)===1) c++;return c}",
   "hero": "<section class=\"hero\">\n  <h1>Abstract algebra</h1>\n  <p class=\"sub\">Groups, rings, fields — the three ways a set can carry \"arithmetic,\" with one interactive widget per section to build intuition.</p>\n</section>",
   "sections": [

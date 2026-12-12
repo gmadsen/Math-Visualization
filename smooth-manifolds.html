@@ -36,14 +36,17 @@
 </script>
 <link rel="stylesheet" href="./css/topic.css">
 <style>
+  /* page colours beyond the shared tokens; light values on the next line */
+  :root{--tag-good-ink:#c6e6b3;--tag-good-line:#34502a;--tag-bad-ink:#f0c7ba;--tag-bad-line:#5a2e25;}
+  html[data-theme="light"]{--tag-good-ink:var(--ok-ink);--tag-good-line:#a9d39a;--tag-bad-ink:var(--bad-ink);--tag-bad-line:#e8b3a5;}
   .panels3{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
   @media (max-width:820px){ .panels3{grid-template-columns:1fr} }
   .panels2{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
   @media (max-width:700px){ .panels2{grid-template-columns:1fr} }
   .tag{display:inline-block;padding:1px 7px;border-radius:4px;
     font-size:.78rem;border:1px solid var(--line);color:var(--mute);margin-right:4px}
-  .tag.good{color:#c6e6b3;border-color:#34502a;background:#1a2418}
-  .tag.bad{color:#f0c7ba;border-color:#5a2e25;background:#2a1a18}
+  .tag.good{color:var(--tag-good-ink);border-color:var(--tag-good-line);background:var(--ok-bg)}
+  .tag.bad{color:var(--tag-bad-ink);border-color:var(--tag-bad-line);background:var(--bad-bg)}
 </style>
 <script src="./js/section-map.js"></script>
 <script src="./js/breadcrumb.js"></script>

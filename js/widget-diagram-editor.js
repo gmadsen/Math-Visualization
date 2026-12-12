@@ -235,8 +235,8 @@
           svg.removeChild(ch);
         });
         // Markers per color used
-        ensureArrowMarker(svg, 'mv-arr-base', '#58c4dd');      // blue fallback color
-        ensureArrowMarker(svg, 'mv-arr-hot',  '#ffd866');      // yellow fallback color
+        ensureArrowMarker(svg, 'mv-arr-base', 'var(--blue)');
+        ensureArrowMarker(svg, 'mv-arr-hot',  'var(--yellow)');
 
         // Draw morphisms first so circles overlay
         morphisms.forEach((m, i) => {
@@ -334,7 +334,7 @@
         div.setAttribute('style',
           'display:flex;align-items:center;justify-content:center;' +
           'height:100%;font-size:14px;font-weight:600;' +
-          'color:#fff;text-align:center;line-height:1;');
+          'color:var(--heading);text-align:center;line-height:1;');
         const lbl = o.label;
         const katexExpr = /[$\\]/.test(lbl) ? lbl : `$${lbl}$`;
         div.textContent = katexExpr;

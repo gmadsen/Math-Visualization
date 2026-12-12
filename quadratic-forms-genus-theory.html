@@ -36,14 +36,17 @@
 </script>
 <link rel="stylesheet" href="./css/topic.css">
 <style>
+  /* page colours beyond the shared tokens; light values on the next line */
+  :root{--genus-violet:#2a1830;--genus-green:#1a2818;--genus-pink:#2a1818;}
+  html[data-theme="light"]{--genus-violet:#f1e6f6;--genus-green:#e6f3e2;--genus-pink:#fae6e6;}
   .form-chip{display:inline-block;background:var(--panel2);border:1px solid var(--line);
     border-radius:4px;padding:2px 8px;font-family:ui-monospace,monospace;font-size:.88rem;margin:1px;color:var(--yellow)}
   .genus-chip{display:inline-flex;align-items:center;gap:4px;
     border-radius:6px;padding:3px 10px;font-size:.87rem;margin:2px}
-  .genus-0{background:#1a2030;border:1px solid var(--blue);color:var(--blue)}
-  .genus-1{background:#2a1830;border:1px solid var(--violet);color:var(--violet)}
-  .genus-2{background:#1a2818;border:1px solid var(--green);color:var(--green)}
-  .genus-3{background:#2a1818;border:1px solid var(--pink);color:var(--pink)}
+  .genus-0{background:var(--tint-blue);border:1px solid var(--blue);color:var(--blue)}
+  .genus-1{background:var(--genus-violet);border:1px solid var(--violet);color:var(--violet)}
+  .genus-2{background:var(--genus-green);border:1px solid var(--green);color:var(--green)}
+  .genus-3{background:var(--genus-pink);border:1px solid var(--pink);color:var(--pink)}
 </style>
 <script src="./js/section-map.js"></script>
 <script src="./js/breadcrumb.js"></script>

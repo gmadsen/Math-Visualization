@@ -432,9 +432,9 @@
       const eraColor = era ? era.color : 'var(--mute)';
       const range = (person.birth ? fmtYear(person.birth) : '?') + '–' + (person.death ? fmtYear(person.death) : 'present');
       detail.innerHTML =
-        `<div><span class="ev-year" style="color:${eraColor};border-color:${eraColor}">${htmlEscape(range)}</span>`+
+        `<div><span class="ev-year" style="color:color-mix(in srgb, ${eraColor} var(--accent-text-mix), var(--ink));border-color:${eraColor}">${htmlEscape(range)}</span>`+
         `<span class="ev-title">${htmlEscape(person.name)}</span></div>`+
-        `<div class="ev-meta"><span class="pill">${htmlEscape(person.place || '')}</span>${era ? `<span class="pill" style="border-color:${eraColor};color:${eraColor}">${htmlEscape(era.label)}</span>` : ''}</div>`+
+        `<div class="ev-meta"><span class="pill">${htmlEscape(person.place || '')}</span>${era ? `<span class="pill" style="border-color:${eraColor};color:color-mix(in srgb, ${eraColor} var(--accent-text-mix), var(--ink))">${htmlEscape(era.label)}</span>` : ''}</div>`+
         `<div class="ev-summary">${htmlEscape(person.blurb || '')}</div>`+
         topicsRowFor(person.id);
       if(typeof window.renderMathInElement === 'function'){

@@ -238,13 +238,13 @@
       if (c.pass) {
         row.icon.textContent = '✓';
         row.icon.style.background = 'color-mix(in srgb, var(--green) 18%, var(--panel2))';
-        row.icon.style.color = 'var(--green)';
+        row.icon.style.color = 'color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))';
         row.icon.style.border = '1px solid var(--green)';
         row.li.style.borderLeftColor = 'var(--green)';
       } else {
         row.icon.textContent = '✗';
         row.icon.style.background = 'color-mix(in srgb, var(--pink) 18%, var(--panel2))';
-        row.icon.style.color = 'var(--pink)';
+        row.icon.style.color = 'color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))';
         row.icon.style.border = '1px solid var(--pink)';
         row.li.style.borderLeftColor = 'var(--pink)';
       }

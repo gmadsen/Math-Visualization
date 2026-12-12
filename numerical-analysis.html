@@ -967,7 +967,7 @@ The <strong>stiffness matrix</strong> $K_{ij} = \int\nabla\varphi_i\cdot\nabla\v
     const femPts = u.map((v, i) => [X(i*h), Y(v)]);
     svg.appendChild(SVG("path",{d:"M"+femPts.map(p=>p.join(",")).join(" L"),
       fill:"none",stroke:"var(--cyan)","stroke-width":2.2}));
-    femPts.forEach(([px,py]) => svg.appendChild(SVG("circle",{cx:px,cy:py,r:3.5,fill:"var(--yellow)",stroke:"#0b0f16","stroke-width":1})));
+    femPts.forEach(([px,py]) => svg.appendChild(SVG("circle",{cx:px,cy:py,r:3.5,fill:"var(--yellow)",stroke:"var(--inset)","stroke-width":1})));
     // hat function illustration: highlight one
     if(N <= 16 && N >= 4){
       const j = Math.floor(N/2);

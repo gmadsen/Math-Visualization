@@ -37,7 +37,7 @@
     border-radius:6px;padding:.4rem .55rem;font-family:inherit;font-size:.9rem;cursor:pointer}
   input[type="text"]{cursor:text}
   input[type="range"]{padding:0;width:90px}
-  button:hover{background:#242c3e}
+  button:hover{background:var(--hover)}
   button[disabled]{opacity:.5;cursor:not-allowed}
   button[disabled]:hover{background:var(--panel2)}
   .group{display:inline-flex;align-items:center;gap:.35rem;
@@ -103,7 +103,7 @@
   .node.dim text.lbl{opacity:.18}
   .node.focus circle.bg{stroke:var(--yellow);stroke-width:calc(2.6px / var(--zk, 1));filter:drop-shadow(0 0 4px rgba(255,216,102,0.6))}
   .node.match circle.bg{stroke:var(--yellow);stroke-width:calc(2px / var(--zk, 1))}
-  .node.mastered circle.bg{fill:rgba(131,193,103,0.32)}
+  .node.mastered circle.bg{fill:color-mix(in srgb, var(--green) 32%, transparent)}
   .node.ready circle.bg{stroke:var(--yellow)}
   .stats-row{display:flex;flex-wrap:wrap;gap:.7rem .9rem;margin-bottom:.7rem;
     color:var(--mute);font-size:.85rem}
@@ -246,17 +246,17 @@
   }
   details.changelog{
     margin:2rem 0 1rem;padding:.6rem .9rem;
-    background:rgba(0,0,0,0.22);
+    background:var(--sunken);
     border-radius:6px;
     font-size:.85rem;
   }
   details.changelog summary{
     cursor:pointer;letter-spacing:.1em;text-transform:uppercase;
-    font-size:.7rem;color:var(--mute,#8c9aa6);
+    font-size:.7rem;color:var(--mute);
   }
   details.changelog table{margin-top:.5rem;border-collapse:collapse;width:100%;font-size:.82rem}
-  details.changelog td{padding:.2rem .6rem;border-bottom:1px dashed rgba(255,255,255,0.07);vertical-align:top}
-  details.changelog td:first-child{color:var(--mute,#8c9aa6);white-space:nowrap;font-variant-numeric:tabular-nums}
+  details.changelog td{padding:.2rem .6rem;border-bottom:1px dashed var(--hairline);vertical-align:top}
+  details.changelog td:first-child{color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>

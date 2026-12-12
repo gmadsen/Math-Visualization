@@ -535,7 +535,7 @@ Furthermore $\tau$ is a homomorphism from the smooth knot concordance group $\ma
     nodes.forEach(n=>{
       const isA = n.id===active;
       svg.appendChild(SVG('rect',{x:n.x-50,y:n.y-22,width:100,height:44,rx:8,
-        fill:isA?'var(--panel)':'#0b0f16',
+        fill:isA?'var(--panel)':'var(--inset)',
         stroke:n.color,'stroke-width':isA?3:1.6,style:'cursor:pointer','data-id':n.id}));
       const t = SVG('text',{x:n.x,y:n.y+6,'text-anchor':'middle','font-size':16,fill:n.color,'font-weight':600,style:'cursor:pointer','data-id':n.id});
       t.textContent = n.label; svg.appendChild(t);
@@ -604,7 +604,7 @@ Furthermore $\tau$ is a homomorphism from the smooth knot concordance group $\ma
       const x = cx + (a-Amin)*cw, y = cy - (m-Mmin)*rh;
       const color = m%2===0 ? 'var(--violet)' : 'var(--cyan)';
       svg.appendChild(SVG('rect',{x:x-12,y:y-12,width:24,height:24,rx:4,fill:color,opacity:0.85,stroke:'#fff','stroke-width':1.2}));
-      const t = SVG('text',{x:x,y:y+4,'text-anchor':'middle','font-size':12,fill:'#0b0f16','font-weight':700});
+      const t = SVG('text',{x:x,y:y+4,'text-anchor':'middle','font-size':12,fill:'var(--inset)','font-weight':700});
       t.textContent = String(r); svg.appendChild(t);
     });
     // Title
@@ -704,7 +704,7 @@ Furthermore $\tau$ is a homomorphism from the smooth knot concordance group $\ma
         // Three nodes labeled by Y, Y_0, Y_1
         const nodes = [{x:200,y:120,l:'Y',c:'var(--yellow)'}, {x:520,y:120,l:'Y₀(K)',c:'var(--cyan)'}, {x:360,y:220,l:'Y₁(K)',c:'var(--green)'}];
         nodes.forEach(n=>{
-          svg.appendChild(SVG('rect',{x:n.x-50,y:n.y-22,width:100,height:44,rx:8,fill:'#0b0f16',stroke:n.c,'stroke-width':2}));
+          svg.appendChild(SVG('rect',{x:n.x-50,y:n.y-22,width:100,height:44,rx:8,fill:'var(--inset)',stroke:n.c,'stroke-width':2}));
           const t = SVG('text',{x:n.x,y:n.y+6,'text-anchor':'middle','font-size':14,fill:n.c,'font-weight':600}); t.textContent=n.l; svg.appendChild(t);
         });
         const lg = SVG('text',{x:360,y:60,'text-anchor':'middle','font-size':12,fill:'var(--mute)'}); lg.textContent='three slopes pairwise distance 1'; svg.appendChild(lg);
@@ -717,7 +717,7 @@ Furthermore $\tau$ is a homomorphism from the smooth knot concordance group $\ma
         ensureArrow(svg, 'arr-st', 'var(--cyan)');
         const nodes = [{x:200,y:120,l:'Y',c:'var(--yellow)'}, {x:520,y:120,l:'Y₀(K)',c:'var(--cyan)'}, {x:360,y:220,l:'Y₁(K)',c:'var(--green)'}];
         nodes.forEach(n=>{
-          svg.appendChild(SVG('rect',{x:n.x-50,y:n.y-22,width:100,height:44,rx:8,fill:'#0b0f16',stroke:n.c,'stroke-width':2}));
+          svg.appendChild(SVG('rect',{x:n.x-50,y:n.y-22,width:100,height:44,rx:8,fill:'var(--inset)',stroke:n.c,'stroke-width':2}));
           const t = SVG('text',{x:n.x,y:n.y+6,'text-anchor':'middle','font-size':14,fill:n.c,'font-weight':600}); t.textContent=n.l; svg.appendChild(t);
         });
         drawArrow(svg, [nodes[0].x,nodes[0].y], [nodes[1].x,nodes[1].y], {color:'var(--cyan)',markerId:'arr-st',label:'W₀',pad1:55,pad2:55});
@@ -732,7 +732,7 @@ Furthermore $\tau$ is a homomorphism from the smooth knot concordance group $\ma
         ensureArrow(svg, 'arr-st', 'var(--yellow)');
         const nodes = [{x:200,y:120,l:'̂HF(Y)',c:'var(--yellow)'}, {x:520,y:120,l:'̂HF(Y₀)',c:'var(--cyan)'}, {x:360,y:220,l:'̂HF(Y₁)',c:'var(--green)'}];
         nodes.forEach(n=>{
-          svg.appendChild(SVG('rect',{x:n.x-58,y:n.y-22,width:116,height:44,rx:8,fill:'#0b0f16',stroke:n.c,'stroke-width':2}));
+          svg.appendChild(SVG('rect',{x:n.x-58,y:n.y-22,width:116,height:44,rx:8,fill:'var(--inset)',stroke:n.c,'stroke-width':2}));
           const t = SVG('text',{x:n.x,y:n.y+6,'text-anchor':'middle','font-size':14,fill:n.c,'font-weight':600}); t.textContent=n.l; svg.appendChild(t);
         });
         drawArrow(svg, [nodes[0].x,nodes[0].y], [nodes[1].x,nodes[1].y], {color:'var(--yellow)',markerId:'arr-st',label:'F_{W₀}',pad1:62,pad2:62});
@@ -749,7 +749,7 @@ Furthermore $\tau$ is a homomorphism from the smooth knot concordance group $\ma
         items.forEach((s,i)=>{
           const x = 30 + i*w;
           if(s !== '…'){
-            svg.appendChild(SVG('rect',{x:x,y:120,width:w-15,height:36,rx:6,fill:'#0b0f16',stroke:'var(--violet)','stroke-width':1.5}));
+            svg.appendChild(SVG('rect',{x:x,y:120,width:w-15,height:36,rx:6,fill:'var(--inset)',stroke:'var(--violet)','stroke-width':1.5}));
           }
           const t = SVG('text',{x:x+(w-15)/2,y:142,'text-anchor':'middle','font-size':13,fill:s==='…'?'var(--mute)':'var(--violet)','font-weight':600}); t.textContent = s; svg.appendChild(t);
           if(i<items.length-1){
