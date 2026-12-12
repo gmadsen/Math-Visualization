@@ -1,9 +1,12 @@
 #!/usr/bin/env node
-// Generates `recent-updates.js` (and a sibling `.json` mirror) by inspecting
-// git log on a topic's `content/<slug>.json` AND `quizzes/<slug>.json` — the
-// most recent commit touching either that is not a corpus sweep is the "last
-// update" date (datingCommit in lib/page-history.mjs, which also defines the
-// sweep rule and the per-page changelog rows, so the two always agree).
+// ABOUTME: Writes recent-updates.js (+ a .json mirror) for the home page's "Recently updated" rail: each
+// ABOUTME: topic dated by the newest row of its changelog, read from the built changelogs/<slug>.js.
+//
+// A topic's last update is its changelog's newest row (datingCommit in
+// lib/page-history.mjs: the newest commit that changed what a reader of the
+// page can read, else its creation). Reading the rows build-changelogs.mjs
+// wrote, rather than reading git again, keeps the two outputs one definition
+// and the history pass to one per build; rebuild.mjs runs `changelogs` first.
 //
 // The browser consumes `recent-updates.js`, which exposes
 //   window.MV_RECENT_UPDATES = { generated, entries: [...] };
@@ -17,7 +20,7 @@
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { datingCommit, parsePageHistories, readGitLog, requireGitCheckout, topicOf } from './lib/page-history.mjs';
+import { readChangelog } from './build-changelogs.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const repoRoot = resolve(dirname(__filename), '..');
@@ -66,26 +69,22 @@ function loadCardMeta() {
 }
 
 function main() {
-  requireGitCheckout(repoRoot, 'build-recent-updates');
   const cardMeta = loadCardMeta();
   const quizDir = join(repoRoot, 'quizzes');
   const files = readdirSync(quizDir).filter((f) => f.endsWith('.json') && f !== 'bundle.js');
-  const histories = parsePageHistories(readGitLog(repoRoot, ['content', 'quizzes'], 'build-recent-updates'), topicOf);
   const entries = [];
   for (const f of files) {
     const slug = f.replace(/\.json$/, '');
     const meta = cardMeta.get(slug);
     if (!meta) continue; // topics without an index card are not surfaced
-    const log = datingCommit(histories.get(slug) || []);
-    if (!log) continue;
-    entries.push({
-      slug,
-      title: meta.title,
-      color: meta.color,
-      tag: meta.tag,
-      date: log.date,
-      message: log.message,
-    });
+    const rows = readChangelog(slug);
+    if (!rows) {
+      console.error(`build-recent-updates: changelogs/${slug}.js is missing — run scripts/build-changelogs.mjs first.`);
+      process.exit(1);
+    }
+    if (!rows.length) continue;
+    const [date, message] = rows[0];
+    entries.push({ slug, title: meta.title, color: meta.color, tag: meta.tag, date, message });
   }
   entries.sort((a, b) => {
     if (a.date !== b.date) return a.date < b.date ? 1 : -1;
