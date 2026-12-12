@@ -322,9 +322,12 @@ function renderToursAside(tours) {
   return `<aside class="tours-featured"><span class="ttl">Featured in ${n} guided tour${n === 1 ? '' : 's'}:</span> ${links}</aside>`;
 }
 
+// Rows past the fifth go behind a nested "Show N earlier commits" <details>.
 const VISIBLE_CHANGELOG_ROWS = 5;
 
-function renderChangelog(rows) {
+// rows: [[date, message], …] newest first. Also used by
+// scripts/inject-changelog-footer.mjs for pages without content JSON.
+export function renderChangelog(rows) {
   if (!rows || rows.length === 0) return '';
   const tr = (indent) => ([date, message]) =>
     `${indent}<tr><td>${escapeAttr(date)}</td><td>${escapeAttr(message)}</td></tr>`;
