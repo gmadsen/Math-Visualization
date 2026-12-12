@@ -48,8 +48,8 @@
 //     commutative-algebra/flatness-ca — no example block detected
 //   ...
 //
-// Groups by index.html section ("Foundations", "Algebra", …) derived via the
-// same kebab-casing as `scripts/lib/topic-shell.mjs`. Within a section,
+// Groups by subject section (concepts/sections.json), kebab-cased by
+// `scripts/lib/topic-shell.mjs`'s kebabSection. Within a section,
 // entries are sorted by `<topic-slug>/<concept-id>` for stable diffs.
 //
 // CLI
@@ -67,6 +67,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadContentModel } from './lib/content-model.mjs';
+import { kebabSection } from './lib/topic-shell.mjs';
 
 const argv = process.argv.slice(2);
 const VERBOSE = argv.includes('--verbose');
@@ -97,57 +98,11 @@ for (const topic of topics) {
   topicData.set(topic, { concepts: conceptObjs, page: t.page });
 }
 
-// ────────────────────────────────────────────────────────────────────────
-// Derive topic -> section slug from index.html.
-//
-// Mirrors kebabSection in scripts/lib/topic-shell.mjs so section
-// groupings match data-section attributes elsewhere in the pipeline.
-
-function kebabSection(raw) {
-  const decoded = raw.replace(/&amp;/g, '&');
-  return decoded
-    .toLowerCase()
-    .replace(/&/g, 'and')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/-+/g, '-')
-    .replace(/^-|-$/g, '');
-}
-
-function decodeEntities(s) {
-  return s.replace(/&amp;/g, '&');
-}
-
-const indexHtmlPath = join(repoRoot, 'index.html');
-const indexHtml = existsSync(indexHtmlPath)
-  ? readFileSync(indexHtmlPath, 'utf8')
-  : '';
-
-const slugSection = new Map();   // topic slug -> section kebab
-const slugSectionLabel = new Map(); // topic slug -> section display label
-{
-  const secRe = /<div\s+class=["']sec["'][^>]*>([\s\S]*?)<\/div>/g;
-  const cardRe =
-    /<a\s+class=["'][^"']*\bcard\b[^"']*["']\s+href=["']\.\/([^"']+)\.html["']/g;
-  const events = [];
-  let m;
-  while ((m = secRe.exec(indexHtml)) !== null) {
-    events.push({ pos: m.index, kind: 'sec', raw: m[1].trim() });
-  }
-  while ((m = cardRe.exec(indexHtml)) !== null) {
-    events.push({ pos: m.index, kind: 'card', slug: m[1] });
-  }
-  events.sort((a, b) => a.pos - b.pos);
-  let currentLabel = null;
-  let currentSlug = null;
-  for (const ev of events) {
-    if (ev.kind === 'sec') {
-      currentLabel = decodeEntities(ev.raw);
-      currentSlug = kebabSection(ev.raw);
-    } else if (currentSlug) {
-      slugSection.set(ev.slug, currentSlug);
-      slugSectionLabel.set(ev.slug, currentLabel);
-    }
-  }
+// Topic -> subject section (concepts/sections.json), kebab-cased exactly as
+// the page template renders <body data-section>.
+function sectionSlugOf(topic) {
+  const sec = model.sectionOf(topic);
+  return sec ? kebabSection(sec.title) : '<unsectioned>';
 }
 
 // ────────────────────────────────────────────────────────────────────────
@@ -367,7 +322,7 @@ function classify(body) {
 // ────────────────────────────────────────────────────────────────────────
 // Walk every concept and classify.
 
-const flagged = []; // { topic, conceptId, sectionSlug, sectionLabel, proseLen }
+const flagged = []; // { topic, conceptId, sectionSlug, proseLen }
 let totalConcepts = 0;
 let missingPage = 0;
 let missingAnchor = 0;
@@ -400,8 +355,7 @@ for (const topic of topics) {
     flagged.push({
       topic,
       conceptId: c.id,
-      sectionSlug: slugSection.get(topic) || '<unsectioned>',
-      sectionLabel: slugSectionLabel.get(topic) || '<unsectioned>',
+      sectionSlug: sectionSlugOf(topic),
       proseLen: prosePlainText(body).length,
     });
   }
@@ -421,22 +375,9 @@ if (missingAnchor > 0) {
 }
 console.log('');
 
-// Group by section slug, sorted in index.html section order.
-const sectionOrder = [];
-{
-  const seen = new Set();
-  for (const topic of topics) {
-    const s = slugSection.get(topic);
-    if (s && !seen.has(s)) {
-      seen.add(s);
-      sectionOrder.push(s);
-    }
-  }
-  // Append any unsectioned bucket last, if any.
-  if (flagged.some((f) => f.sectionSlug === '<unsectioned>')) {
-    sectionOrder.push('<unsectioned>');
-  }
-}
+// Group by section slug, in concepts/sections.json order.
+const sectionOrder = model.sections.map((sec) => kebabSection(sec.title));
+if (flagged.some((f) => f.sectionSlug === '<unsectioned>')) sectionOrder.push('<unsectioned>');
 
 const bySection = new Map();
 for (const f of flagged) {

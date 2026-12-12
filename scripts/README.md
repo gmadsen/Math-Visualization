@@ -76,11 +76,11 @@ Outputs marked *(untracked)* are gitignored build outputs, never committed.
 |---|---|
 | [`validate-concepts.mjs`](./validate-concepts.mjs) | Concept graph: duplicate ids, broken prereqs, cycles, missing fields, `concepts/index.json` ↔ `concepts/sections.json` coverage. |
 | [`audit-concept-latex.mjs`](./audit-concept-latex.mjs) | Concept-data sanity: every `\foo` / `^{...}` / `_{...}` in concept titles + blurbs (incl. `concepts/capstones.json`) is enclosed in `$…$`, `$$…$$`, `\(…\)`, or `\[…\]`. Catches authoring mistakes before they leak into nav strips, pathway SVG nodes, or the capstone dropdown. |
-| [`validate-schema.mjs`](./validate-schema.mjs) | `concepts/*.json` + `quizzes/*.json` against `schemas/*.json` via AJV 2020-12. |
+| [`validate-schema.mjs`](./validate-schema.mjs) | `concepts/*.json`, `quizzes/*.json` and `content/*.json` against `schemas/*.json` via AJV 2020-12. |
 | [`validate-meta-pages.mjs`](./validate-meta-pages.mjs) | Meta pages stay in sync with `concepts/sections.json`: every section has its `sections/<slug>.html` (slugified *title*, mirrors `build-section-indexes.mjs`), an index.html footer link, jump-bar link, fallback-map entry (id + accent), and `.sec` header; no orphan files in `sections/`; no stale pre-rename section titles (`'Foundations'`/`'Algebra'`) used as JS keys/fallbacks on any meta page. The "added a section, some page silently didn't notice" gate from PR #512. |
 | [`inject-meta-nav.mjs`](./inject-meta-nav.mjs) | Canonical cross-page nav row (Pathway · Tours · History · Who's who · Open problems · Themes · Mindmap · Search, current page accented) on every secondary meta page. Anchors on the "← Notebook" backlink and maximal-munch-strips whatever old nav follows (span and/or loose `./x.html` links, any container), preserving the theme-slot + in-page `#anchor` links, then inserts the canonical row — normalizes the 3 historical markup variants in one pass. `--fix` writes meta-page HTML directly (not topic pages → no round-trip); audit mode byte-compares against canonical to gate drift/duplication. |
 | [`validate-tour-anchors.mjs`](./validate-tour-anchors.mjs) | Gates every internal `./<page>.html#<anchor>` link in `tours.html` (stop links + bridge cross-refs + footnotes): the page must exist and, when an anchor is present, some `id="<anchor>"` must exist on it. Topic pages regenerate from JSON, so a renamed section id silently strands a tour stop at the top of the page (the `L-functions#elliptic` rot the PLAN cited). Pure core (`findUnresolvedLinks`) exported for the unit test. |
-| [`validate-built-site.mjs`](./validate-built-site.mjs) | `<siteDir>`: gates an assembled site (the `build-site.mjs` output). Every build output in `.gitignore`'s generated-outputs block exists and is non-empty; every root/`sections/` page's local `<script src>`, `<link href>` and relative `<a href>` resolves in the tree; the only allowed external script/stylesheet is the pinned jsdelivr KaTeX. Pre-existing dead `<a>` links are listed in a shrink-only `KNOWN_DEAD_LINKS`. Needs no `node_modules`. |
+| [`validate-built-site.mjs`](./validate-built-site.mjs) | `<siteDir>`: gates an assembled site (the `build-site.mjs` output). Every build output in `.gitignore`'s generated-outputs block exists and is non-empty; every root/`sections/` page's local `<script src>`, `<link href>` and relative `<a href>` resolves in the tree; the only allowed external script/stylesheet is the pinned jsdelivr KaTeX. Needs no `node_modules`. |
 | [`validate-widget-params.mjs`](./validate-widget-params.mjs) | `slug`-bearing widget blocks in `content/*.json` validate against `widgets/<slug>/schema.json`. |
 | [`test-widget-renderers.mjs`](./test-widget-renderers.mjs) | Unit tests (built-in `node:test`) for every widget slug: schema sanity, renderMarkup/renderScript purity, every content/ instance renders non-empty markup containing its widgetId. |
 | [`test-widget-hydration.mjs`](./test-widget-hydration.mjs) | jsdom-backed hydration test: for every widget that has a `js/widget-<slug>.js` runtime library, boots the lib, runs the rendered `<script>`, and asserts the host div ends up with ≥1 child element (no script errors). Per-instance fixtures from `content/*.json` + `widgets/<slug>/example.json`. |
@@ -98,7 +98,7 @@ Outputs marked *(untracked)* are gitignored build outputs, never committed.
 | [`test-progress.mjs`](./test-progress.mjs) | Unit tests for `js/progress.js` loaded under a localStorage stub: `masteredSet()` membership across every historical storage shape (legacy `true`/`{at}`/`{}`, tiered `{v1,hard,expert}`, `{hard:true}` without a v1 key), tier filtering, default-arg, Set-ness, and agreement with `isMastered()` per id (the equivalence the six migrated meta pages rely on). |
 | [`test-build-recent-updates.mjs`](./test-build-recent-updates.mjs) | Unit tests for `build-recent-updates.mjs`: drives the pure `datingCommit()` decision with synthetic per-topic histories (a sweep over a real edit, creation in a multi-topic PR, sweeps-only history, a sweep under a feature title, the `SWEEP_MIN_TOPICS` boundary) and checks `parseTopicHistories()` footprint counting. |
 | [`test-validate-tour-anchors.mjs`](./test-validate-tour-anchors.mjs) | Unit tests for `validate-tour-anchors.mjs`. Drives the pure core (`findUnresolvedLinks`) with synthetic tours markup + a stub id-resolver, so the failure paths (missing file, missing anchor, dedupe, external-link skip) are verified — CI only ever sees the live, clean `tours.html`. |
-| [`test-validate-built-site.mjs`](./test-validate-built-site.mjs) | Unit tests for `validate-built-site.mjs`: synthetic pages for each reference kind (missing targets, disallowed external URLs, other KaTeX versions, root-absolute paths, inline-script false positives, dead-link exemptions) plus a temporary fixture site for missing/empty build outputs. |
+| [`test-validate-built-site.mjs`](./test-validate-built-site.mjs) | Unit tests for `validate-built-site.mjs`: synthetic pages for each reference kind (missing targets, disallowed external URLs, other KaTeX versions, root-absolute paths, inline-script false positives) plus a temporary fixture site for missing/empty build outputs. |
 | [`test-inject-plan-snapshot.mjs`](./test-inject-plan-snapshot.mjs) | Unit tests for `inject-plan-snapshot.mjs`. Forks the real script with `MV_REPO_ROOT` pointing at tmpdir fixtures; covers in-sync exit 0, drift exit 1, fix-mode round-trip, three `SCHEMA DRIFT` exit-2 paths (missing verbatim-renderer, malformed capstones, zero-widget sanity gate), and the anchored-regex isolation against prose decoys elsewhere in PLAN.md. |
 | [`test-audit-accessibility.mjs`](./test-audit-accessibility.mjs) | Unit tests for `audit-accessibility.mjs:checkSvgViewbox()` — bare-svg violation, viewBox skip, tiny-icon skip, `<defs>`/thumb skip, `<script>`/`<pre>`/comment skip, mixed, unbalanced-`<script>` boundary. |
 | [`test-slider-svg-2d.mjs`](./test-slider-svg-2d.mjs) | Unit tests for `widgets/slider-svg-2d/index.mjs` — renderer output shape, SVG `<title>` HTML-escaping, readout suffix invariant, plus a coupling assertion that `'bodyScript' ∈ XSS_LINT_SKIP_KEYS` in `validate-widget-params.mjs` so a future rename of the allowlist constant can't silently break every migrated slider widget. |
@@ -125,7 +125,6 @@ Outputs marked *(untracked)* are gitignored build outputs, never committed.
 | [`audit-math-rendering-leaks.mjs`](./audit-math-rendering-leaks.mjs) | Math-rendering hazards the structural validators miss: CLASS A — raw `<letter` inside `$…$` (HTML tag-open → swallows prose, reader-visible content loss); CLASS B — `renderMathInElement()` lacking a single-`$` delimiter (silent no-op, advisory); CLASS C — LaTeX inside SVG `<text>` (can't render, reader sees raw source). Scans CLASS A prose + CLASS B inline scripts across **every** top-level `*.html` (topics + `index`/`pathway`/`updates`/capstone-story pages), CLASS B also across the shared `js/*.js` runtime, plus CLASS A in quiz banks + concept/capstone title+blurb; CLASS C is topic-scoped. Also flags fields whose unbalanced delimiters could leave the CLASS A scan incomplete (advisory). `--strict` exits 1 on any CLASS A **or** CLASS C hit — both are reader-visible bugs swept to zero across PRs #392–#399, so the gate locks them in (CLASS B stays advisory); `--write` dumps `audits/math-rendering-leaks.md`. |
 | [`audit-widget-interactivity.mjs`](./audit-widget-interactivity.mjs) | Static vs. interactive widget classifier. |
 | [`audit-accessibility.mjs`](./audit-accessibility.mjs) | Heading order, SVG a11y + `viewBox`, form wiring, color-only prose, viewport, `<html lang>`. |
-| [`audit-cross-page-consistency.mjs`](./audit-cross-page-consistency.mjs) | `<head>` + sidetoc + body-attr consistency across topic HTML. |
 | [`audit-canvas-stub.mjs`](./audit-canvas-stub.mjs) | Cross-checks canvas 2D method calls in the corpus against the explicit stub list in `test-topic-jsdom.mjs`. Flags any methods that would silently hit the Proxy noop fallback at runtime — boot test passes, but a `undefined` return from an unstubbed method can break a real widget. |
 | [`audit-widget-runtime.mjs`](./audit-widget-runtime.mjs) | jsdom runtime audit: loads each topic, exercises every widget's sliders/buttons/selects, and reports interaction errors, empty widgets, control throws, and inert controls. Catches the class of bug where widget code throws on certain user actions but boots cleanly. Always exits 0 (advisory). |
 | [`audit-draft-index-cards.mjs`](./audit-draft-index-cards.mjs) | Flags `index.html` cards still in `new-topic.mjs` placeholder state — literal "draft" text in thumb SVG, placeholder `.desc`, or unfilled TODO comment. Advisory; gates nothing. |
@@ -133,13 +132,13 @@ Outputs marked *(untracked)* are gitignored build outputs, never committed.
 
 ## Browser tests and offline
 
-Not in the rebuild chain. The browser tests need `(cd scripts && npx playwright install chromium)` once and the build outputs on disk; they serve the tree from a local static server and need no network (KaTeX comes from the pinned `katex` package via `lib/offline-katex.mjs`).
+The browser tests are not in the rebuild chain. They need `(cd scripts && npx playwright install chromium)` once and the build outputs on disk; they serve the tree from a local static server and need no network (KaTeX comes from the pinned `katex` package via `lib/offline-katex.mjs`).
 
 | Script | What it does |
 |---|---|
 | [`test-browser-smoke.mjs`](./test-browser-smoke.mjs) | Real headless Chromium over a curated 23-page sample: no page/console errors or failed/external requests, KaTeX and sidetoc rendered, widgets driven with real mouse input, quizzes answered and mastery checked across a reload. `--all-pages` adds a load-only pass over every served page; `--only a,b` filters (from the sample, or from all pages with `--all-pages`); `--root <dir>` serves a `build-site.mjs` output. CI (`site.yml`) runs `--root <site> --all-pages`. |
 | [`visual-snapshot.mjs`](./visual-snapshot.mjs) | Whole-corpus before/after regression check. `capture <outDir>` fingerprints every served page (layout boxes, computed styles, text, SVG content, globals, errors, first-viewport PNG) deterministically; `compare <before> <after>` reports per-page differences and exits non-zero on any. Use it for any change to the page template, shared CSS, or shared helpers. Takes minutes. |
-| [`test-offline-bundle.mjs`](./test-offline-bundle.mjs) | Smoke test for `math-viz-notebook.zip`. |
+| [`test-offline-bundle.mjs`](./test-offline-bundle.mjs) | Builds `math-viz-notebook.zip` via `package-offline.mjs`, extracts and checks it, then removes it. A rebuild step; needs `zip` (and `unzip` for the structure checks). |
 | [`test-mobile-perf.mjs`](./test-mobile-perf.mjs) | Playwright FPS check at mobile viewport on 3D drag + SVG rotation. |
 
 ## Shared libraries
@@ -152,7 +151,8 @@ Not in the rebuild chain. The browser tests need `(cd scripts && npx playwright 
 | [`lib/ajv.mjs`](./lib/ajv.mjs) | `makeAjv(opts?)` — fresh Ajv2020 instance with `ajv-formats` registered. Defaults `{ allErrors: true, strict: true }`; pass `{ strict: false }` for the widget-params/test-renderers callers. |
 | [`lib/widget-instances.mjs`](./lib/widget-instances.mjs) | `listRegisteredSlugs()`, `walkWidgetBlocks()`, `contentInstancesBySlug()`, `fixtureInstances(slug)`, `loadInstances(slug)`, `loadInstancesPerSlug()` — every `{type:"widget", slug, params}` block across `content/*.json` plus the `widgets/<slug>/example.json` / `examples/*.json` test fixtures. Returns raw `params` (deliberately *not* the normalized content model) for the widget test suite (`test-widget-renderers`, `test-widget-hydration`, `test-gesture-engines`). |
 | [`lib/script-scan.mjs`](./lib/script-scan.mjs) | `findScripts(html)`, `referencedIdsInScript(scriptInner)` — used by `repair-widget-scripts` for widget-script auto-pairing. |
-| [`lib/topic-shell.mjs`](./lib/topic-shell.mjs) | The topic-page template: `shellParts(doc, sectionsHtml, ctx)` renders everything around a topic's sections (head, nav + TOC, quiz wiring, changelog) from the doc's per-topic fields plus `concepts/sections.json`, `index.html` and `tours.html` (`loadShellContext`). Also `KATEX_MACROS`, `topicMacros`, `renderToc`, `MARKUP_FIELDS`. |
+| [`lib/topic-shell.mjs`](./lib/topic-shell.mjs) | The topic-page template: `shellParts(doc, sectionsHtml, ctx)` renders everything around a topic's sections (head, nav + TOC, quiz wiring, changelog) from the doc's per-topic fields plus `concepts/sections.json` and `tours.html` (`loadShellContext`). Also `KATEX_MACROS`, `topicMacros`, `renderToc`, `renderChangelog` (shared with `inject-changelog-footer`), `MARKUP_FIELDS`. |
+| [`lib/site-nav.mjs`](./lib/site-nav.mjs) | `SITE_NAV`, `TOPIC_NAV` — the one list of cross-page nav links; meta pages (via `inject-meta-nav`) and the topic template both render from it. |
 | [`lib/json-block-writer.mjs`](./lib/json-block-writer.mjs) | `loadTopicContent`, `saveTopicContent`, `findSection`, `upsertFencedBlock`, `stripFencedBlock` — JSON-source-of-truth equivalent of `lib/html-injector.mjs`. |
 | [`lib/html-injector.mjs`](./lib/html-injector.mjs) | Shared idempotent inserter; used by the `inject-*` scripts when their target is HTML. |
 | [`lib/render-doc.mjs`](./lib/render-doc.mjs) | `renderDoc(doc)` — content JSON → full page HTML (rendered sections inside the `lib/topic-shell` template); used by `render-topic` and `new-topic`. |
@@ -182,7 +182,7 @@ CI: [`.github/workflows/verify.yml`](../.github/workflows/verify.yml) runs `rebu
 2. `build-quizzes-bundle.mjs`
 3. `build-widgets-bundle.mjs`
 4. `build-search-index.mjs`
-5. `build-section-indexes.mjs`
+5. `build-section-indexes.mjs --fix`
 6. `validate-meta-pages.mjs`
 7. `inject-meta-nav.mjs --fix`
 8. `build-recent-updates.mjs`
@@ -194,45 +194,47 @@ CI: [`.github/workflows/verify.yml`](../.github/workflows/verify.yml) runs `rebu
 14. `test-gesture-engines.mjs`
 15. `test-multi-iife-split.mjs`
 16. `test-html-walk.mjs`
-17. `test-ajv.mjs`
-18. `test-doc-drift.mjs`
-19. `test-progress.mjs`
-20. `test-build-recent-updates.mjs`
-21. `test-inject-plan-snapshot.mjs`
-22. `test-validate-tour-anchors.mjs`
-23. `test-validate-built-site.mjs`
-24. `test-audit-accessibility.mjs`
-25. `test-slider-svg-2d.mjs`
-26. `test-inline-links-detect.mjs`
-27. `validate-concepts.mjs`
-28. `audit-concept-latex.mjs`
-29. `validate-katex.mjs`
-30. `audit-no-inline-widgets.mjs`
-31. `audit-callbacks.mjs --fix`
-32. `inject-used-in-backlinks.mjs --fix`
-33. `build-section-map.mjs --fix`
-34. `inject-index-stats.mjs --fix`
-35. `inject-plan-snapshot.mjs --fix`
-36. `fix-a11y.mjs --fix`
-37. `audit-inline-links.mjs --fix --strict`
-38. `test-roundtrip.mjs --fix`
-39. `smoke-test.mjs`
-40. `validate-tour-anchors.mjs`
-41. `test-topic-jsdom.mjs`
-42. `stats-coverage.mjs`
-43. `audit-notation.mjs`
-44. `audit-draft-index-cards.mjs`
-45. `audit-slug-flavored-titles.mjs`
-46. `audit-starter-concepts.mjs`
-47. `audit-worked-examples.mjs`
-48. `audit-blurb-question-alignment.mjs`
-49. `audit-hint-leakage.mjs`
-50. `audit-widget-interactivity.mjs --strict`
-51. `audit-math-rendering-leaks.mjs --strict`
-52. `audit-doc-drift.mjs`
+17. `test-json-block-writer.mjs`
+18. `test-ajv.mjs`
+19. `test-doc-drift.mjs`
+20. `test-progress.mjs`
+21. `test-build-recent-updates.mjs`
+22. `test-inject-plan-snapshot.mjs`
+23. `test-validate-tour-anchors.mjs`
+24. `test-validate-built-site.mjs`
+25. `test-audit-accessibility.mjs`
+26. `test-slider-svg-2d.mjs`
+27. `test-inline-links-detect.mjs`
+28. `validate-concepts.mjs`
+29. `audit-concept-latex.mjs`
+30. `validate-katex.mjs --strict`
+31. `audit-no-inline-widgets.mjs`
+32. `audit-callbacks.mjs --fix --strict`
+33. `inject-used-in-backlinks.mjs --fix`
+34. `build-section-map.mjs --fix`
+35. `inject-index-stats.mjs --fix`
+36. `inject-plan-snapshot.mjs --fix`
+37. `fix-a11y.mjs --fix`
+38. `audit-inline-links.mjs --fix --strict`
+39. `test-roundtrip.mjs --fix`
+40. `smoke-test.mjs`
+41. `validate-tour-anchors.mjs`
+42. `test-topic-jsdom.mjs`
+43. `test-offline-bundle.mjs`
+44. `stats-coverage.mjs`
+45. `audit-notation.mjs`
+46. `audit-draft-index-cards.mjs`
+47. `audit-slug-flavored-titles.mjs`
+48. `audit-starter-concepts.mjs`
+49. `audit-worked-examples.mjs`
+50. `audit-blurb-question-alignment.mjs`
+51. `audit-hint-leakage.mjs`
+52. `audit-widget-interactivity.mjs --strict`
+53. `audit-math-rendering-leaks.mjs --strict`
+54. `audit-doc-drift.mjs`
 
 Round-trip is intentionally first among the post-injector steps so that smoke and topic-jsdom check the regenerated HTML, not stale on-disk HTML — otherwise a content/json edit that broke a topic page would pass its first rebuild and only fail the next one.
 
-`--only <step>` runs one step. Valid names: `concepts`, `quizzes`, `widgets-bundle`, `search`, `section-indexes`, `meta-pages`, `meta-nav`, `recent-updates`, `tours-data`, `schema`, `widget-params`, `widget-renderers`, `widget-hydration`, `gesture-engines`, `multi-iife-split`, `html-walk`, `ajv`, `doc-drift-unit`, `progress-unit`, `recent-updates-unit`, `plan-snapshot-unit`, `tour-anchors-unit`, `built-site-unit`, `a11y-unit`, `slider-svg-2d-unit`, `inline-links-detect-unit`, `validate`, `concept-latex`, `katex`, `no-inline-widgets`, `callbacks`, `backlinks`, `section-map`, `index-stats`, `plan-snapshot`, `a11y`, `inline-links`, `roundtrip`, `smoke`, `tour-anchors`, `topic-jsdom`, `stats`, `notation`, `draft-cards`, `slug-titles`, `starter`, `worked-examples`, `blurb-question`, `hint-leakage`, `widget-interactivity`, `math-leaks`, `doc-drift`.
+`--only <step>` runs one step. Valid names: `concepts`, `quizzes`, `widgets-bundle`, `search`, `section-indexes`, `meta-pages`, `meta-nav`, `recent-updates`, `tours-data`, `schema`, `widget-params`, `widget-renderers`, `widget-hydration`, `gesture-engines`, `multi-iife-split`, `html-walk`, `json-block-writer-unit`, `ajv`, `doc-drift-unit`, `progress-unit`, `recent-updates-unit`, `plan-snapshot-unit`, `tour-anchors-unit`, `built-site-unit`, `a11y-unit`, `slider-svg-2d-unit`, `inline-links-detect-unit`, `validate`, `concept-latex`, `katex`, `no-inline-widgets`, `callbacks`, `backlinks`, `section-map`, `index-stats`, `plan-snapshot`, `a11y`, `inline-links`, `roundtrip`, `smoke`, `tour-anchors`, `topic-jsdom`, `offline-bundle`, `stats`, `notation`, `draft-cards`, `slug-titles`, `starter`, `worked-examples`, `blurb-question`, `hint-leakage`, `widget-interactivity`, `math-leaks`, `doc-drift`.
 
 `inject-changelog-footer.mjs` is intentionally **not** in the rebuild chain — its output references "latest commit touching this page", but the commit that refreshes the changelog can't reference itself, so every post-commit audit would flag one-commit-behind drift forever. Run it manually (`node scripts/inject-changelog-footer.mjs`) before publishing or cutting a release; `--audit` mode reports stale pages without writing.

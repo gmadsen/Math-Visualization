@@ -63,16 +63,7 @@ const exists = (rel) => FILES.has(rel);
   check('extract skips inline/comment', refs.length === 2 && refs.every((r) => !r.url.includes('slug') && r.url !== './old.js'), JSON.stringify(refs));
 }
 
-// 6. A known dead link is exempt, but a stale exemption is reported.
-{
-  check('known dead exempt', checkPageReferences('index.html', '<a href="./gone.html">g</a>', exists, ['gone.html']).length === 0);
-  const p = checkPageReferences('index.html', '<a href="./a.html">a</a>', exists, ['gone.html']);
-  check('stale exemption', p.length === 1 && /no dead link to it remains/.test(p[0]), JSON.stringify(p));
-  const s = checkPageReferences('index.html', '<script src="./gone.html"></script>', exists, ['gone.html']);
-  check('exemption is <a>-only', s.length === 2, JSON.stringify(s));
-}
-
-// 7. Whole-site check: missing and empty build outputs, missing index.html.
+// 6. Whole-site check: missing and empty build outputs, missing index.html.
 {
   const dir = mkdtempSync(join(tmpdir(), 'validate-built-site-'));
   try {
@@ -80,7 +71,7 @@ const exists = (rel) => FILES.has(rel);
     writeFileSync(join(dir, 'bundle.js'), '');
     writeFileSync(join(dir, 'quizzes', 'a.js'), 'x');
     writeFileSync(join(dir, 'page.html'), '<script src="./bundle.js"></script>');
-    const { problems, pages } = validateSite(dir, { outputPatterns: ['bundle.js', 'quizzes/*.js', 'search-index.json', 'none/*.js'], knownDeadLinks: {} });
+    const { problems, pages } = validateSite(dir, { outputPatterns: ['bundle.js', 'quizzes/*.js', 'search-index.json', 'none/*.js'] });
     check('site pages', pages === 1, String(pages));
     const want = [/output is empty: bundle\.js/, /output missing: search-index\.json/, /output missing: none\/\*\.js/, /no index\.html/];
     for (const re of want) check(`site ${re}`, problems.some((p) => re.test(p)), JSON.stringify(problems));

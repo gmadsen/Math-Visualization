@@ -1,7 +1,7 @@
 {
   "topic": "schemes",
   "title": "Schemes — an interactive tour",
-  "css": "  :root{--accent:#ffd866}\n  code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;\n    background:#0b0f16;padding:1px 6px;border-radius:4px;color:#f0c987;font-size:0.92em}\n  .caution{border-left-color:var(--pink);background:#2a1a18;color:#f4d2c7}\n  .k{color:var(--yellow)}",
+  "css": "  :root{--accent:#ffd866}\n  .caution{border-left-color:var(--pink);background:#2a1a18;color:#f4d2c7}\n  .k{color:var(--yellow)}",
   "helpers": "const PRIMES = [2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97];\nfunction factorize(n){\n  n = Math.abs(n);\n  if(n===0) return [[0,1]];\n  if(n===1) return [];\n  const out = [];\n  for(const p of PRIMES){\n    if(p*p>n){break}\n    let e=0;\n    while(n%p===0){n=n/p;e++}\n    if(e>0) out.push([p,e]);\n  }\n  if(n>1) out.push([n,1]);\n  return out;\n}\nfunction gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a}\nfunction mod(a,n){return ((a%n)+n)%n}",
   "hero": "<section class=\"hero\">\n  <h1>Schemes, visually</h1>\n  <p class=\"sub\">An interactive tour of Grothendieck's geometry: every commutative ring is a space, and every space is made of rings glued together.</p>\n</section>",
   "sections": [

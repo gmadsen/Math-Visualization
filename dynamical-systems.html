@@ -52,48 +52,10 @@
 <script src="./js/sidetoc.js"></script>
 <script src="./js/display-prefs.js"></script>
 </head>
-<body data-section="analysis" data-level="advanced">
+<body data-section="analysis">
 <script src="./js/page-helpers.js"></script>
 <script src="./js/page-helpers-3d.js"></script>
 <script>
-function make3DDraggable(svg, draw, opts={}){
-  const state = { yaw: opts.yaw ?? 0.75, pitch: opts.pitch ?? 0.55, dragging: false };
-  const sens = opts.sensitivity ?? 0.01;
-  const pitchMin = opts.pitchMin ?? -Math.PI/2 + 0.05;
-  const pitchMax = opts.pitchMax ??  Math.PI/2 - 0.05;
-  let start = null, pending = false;
-  const schedule = () => {
-    if(pending) return;
-    pending = true;
-    requestAnimationFrame(() => { pending = false; draw(); });
-  };
-  svg.style.cursor = 'grab';
-  svg.style.touchAction = 'none';
-  svg.addEventListener('pointerdown', e => {
-    start = { x: e.clientX, y: e.clientY, yaw: state.yaw, pitch: state.pitch };
-    state.dragging = true;
-    svg.style.cursor = 'grabbing';
-    try { svg.setPointerCapture(e.pointerId); } catch(_) {}
-    e.preventDefault();
-  });
-  svg.addEventListener('pointermove', e => {
-    if(!state.dragging || !start) return;
-    state.yaw   = start.yaw   + (e.clientX - start.x) * sens;
-    let p = start.pitch + (e.clientY - start.y) * sens;
-    state.pitch = Math.max(pitchMin, Math.min(pitchMax, p));
-    schedule();
-  });
-  const end = e => {
-    if(!state.dragging) return;
-    state.dragging = false;
-    svg.style.cursor = 'grab';
-    try { svg.releasePointerCapture(e.pointerId); } catch(_) {}
-    schedule();
-  };
-  svg.addEventListener('pointerup', end);
-  svg.addEventListener('pointercancel', end);
-  return state;
-}
 /* RK4 integrator for a vector field f: (t,y)->ydot */
 function rk4Step(f, t, y, h){
   const k1 = f(t, y);

@@ -24,21 +24,6 @@ import { buildOutputPatterns, matchOutputPattern } from './lib/site-files.mjs';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
-// Dead same-site <a> links that predate this check, keyed by page → missing
-// targets. Each is a real 404 on the live site (the target pages were never
-// written or were merged away) and needs an editorial decision about where it
-// should point. This list may only shrink: an entry that no longer fails is
-// reported, so a fixed link can't leave a stale exemption behind.
-export const KNOWN_DEAD_LINKS = {
-  'capstone-hodge-arc-story.html': ['complex-geometry.html', 'algebraic-cycles.html'],
-  'capstone-millennium-prizes-story.html': ['computability.html', 'proof-theory.html', 'harmonic-analysis.html'],
-  'capstone-sets-to-topoi-story.html': ['grothendieck-topologies.html', 'derived-algebraic-geometry.html'],
-  'modular-forms.html': ['sums-of-squares.html'],
-  'p-adic-numbers.html': ['sums-of-squares.html'],
-  'partitions-generating-functions.html': ['sums-of-squares.html'],
-  'theta-functions.html': ['sums-of-squares.html'],
-};
-
 /** Served HTML pages, site-relative: root-level and sections/. */
 export function servedPages(siteDir) {
   const html = (dir) => (existsSync(join(siteDir, dir))
@@ -78,9 +63,8 @@ function decodeEntities(s) {
  * Problems with one page's references. `exists(siteRel)` answers whether a
  * site-relative file exists (directory URLs resolve to their index.html).
  */
-export function checkPageReferences(pageRel, src, exists, knownDead = []) {
+export function checkPageReferences(pageRel, src, exists) {
   const problems = [];
-  const deadSeen = new Set();
   for (const { tag, url: rawUrl } of extractReferences(src)) {
     const url = decodeEntities(rawUrl.trim());
     const where = `${pageRel}: <${tag}> ${url}`;
@@ -102,19 +86,14 @@ export function checkPageReferences(pageRel, src, exists, knownDead = []) {
     if (target.startsWith('..') || target.startsWith(sep)) {
       problems.push(`${where} — points outside the site`);
     } else if (!exists(target.split(sep).join('/'))) {
-      const t = target.split(sep).join('/');
-      if (tag === 'a' && knownDead.includes(t)) deadSeen.add(t);
-      else problems.push(`${where} — target ${t} does not exist in the site`);
+      problems.push(`${where} — target ${target.split(sep).join('/')} does not exist in the site`);
     }
-  }
-  for (const t of knownDead) {
-    if (!deadSeen.has(t)) problems.push(`${pageRel}: KNOWN_DEAD_LINKS lists ${t}, but no dead link to it remains — delete the entry`);
   }
   return problems;
 }
 
 /** Every problem with the site at `siteDir`, as human-readable strings. */
-export function validateSite(siteDir, { outputPatterns = buildOutputPatterns(repoRoot), knownDeadLinks = KNOWN_DEAD_LINKS } = {}) {
+export function validateSite(siteDir, { outputPatterns = buildOutputPatterns(repoRoot) } = {}) {
   const problems = [];
   for (const pattern of outputPatterns) {
     const hits = matchOutputPattern(siteDir, pattern);
@@ -127,7 +106,7 @@ export function validateSite(siteDir, { outputPatterns = buildOutputPatterns(rep
   const pages = servedPages(siteDir);
   if (!pages.includes('index.html')) problems.push('no index.html at the site root');
   for (const page of pages) {
-    problems.push(...checkPageReferences(page, readFileSync(join(siteDir, page), 'utf8'), exists, knownDeadLinks[page]));
+    problems.push(...checkPageReferences(page, readFileSync(join(siteDir, page), 'utf8'), exists));
   }
   return { problems, pages: pages.length };
 }
@@ -151,6 +130,5 @@ if (isMain) {
     if (problems.length > 50) console.error(`  … ${problems.length - 50} more`);
     process.exit(1);
   }
-  const dead = Object.values(KNOWN_DEAD_LINKS).flat().length;
-  console.log(`validate-built-site: ${pages} pages, all references resolve (${dead} known dead link target(s) exempted — see KNOWN_DEAD_LINKS), all build outputs present`);
+  console.log(`validate-built-site: ${pages} pages, all references resolve, all build outputs present`);
 }

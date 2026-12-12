@@ -33,7 +33,11 @@
 //
 // Scan scope:
 //   - Audit mode: every .html at the repo root.
-//   - Fix mode (attrs): every .html at the repo root.
+//   - Fix mode (attrs): every .html at the repo root. Topic pages are
+//     rendered from content/<topic>.json + css/topic.css, so a rewrite of
+//     their HTML would be overwritten by the next rebuild: --fix refuses to
+//     touch them, lists what it would have rewritten, and exits 1 so the
+//     edit is made in the source instead.
 //   - Fix mode (style blocks): every .html at the repo root EXCEPT the
 //     SPECIAL-ish pages (index, pathway, progress, latex-cheatsheet) where
 //     CSS is bespoke.
@@ -46,7 +50,7 @@
 // Idempotent: after --fix, a second run finds 0 rewritable candidates
 // (hex literals are gone). Audit after --fix reports whatever remains.
 
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -67,21 +71,13 @@ function argValue(flag) {
 }
 const PATTERN_STR = argValue('--pattern');
 
-// Canonical palette — mirrors the :root block in css/topic.css. Keep in sync.
-const PALETTE = {
-  '--bg':     '#0f1218',
-  '--panel':  '#161b24',
-  '--panel2': '#1c2230',
-  '--ink':    '#e8ecf1',
-  '--mute':   '#9aa4b2',
-  '--line':   '#2a3242',
-  '--yellow': '#ffd866',
-  '--blue':   '#58c4dd',
-  '--green':  '#83c167',
-  '--pink':   '#e07a5f',
-  '--violet': '#b39ddb',
-  '--cyan':   '#7de0d6',
-};
+// Canonical palette: the :root block of css/topic.css, in declaration order.
+const PALETTE = Object.fromEntries(
+  [...readFileSync(join(repoRoot, 'css', 'topic.css'), 'utf8')
+    .match(/:root\s*\{([^}]*)\}/)[1]
+    .matchAll(/(--[a-z0-9]+)\s*:\s*(#[0-9a-fA-F]{6})/g)]
+    .map((m) => [m[1], m[2].toLowerCase()]),
+);
 
 function printHelp() {
   console.log(`color-vars — unified hex → var(--…) auditor/fixer.
@@ -456,6 +452,10 @@ const STYLE_SKIP_FILES = new Set([
   'latex-cheatsheet.html',
 ]);
 
+function isTopicPage(file) {
+  return existsSync(join(repoRoot, 'content', file.replace(/\.html$/, '.json')));
+}
+
 const htmlFiles = readdirSync(repoRoot)
   .filter((f) => f.endsWith('.html'))
   .sort();
@@ -470,6 +470,7 @@ if (FIX) {
   let totalStyleSubs = 0;
   const attrPerFile = [];
   const stylePerFile = [];
+  const refused = [];
 
   for (const file of htmlFiles) {
     const abs = join(repoRoot, file);
@@ -490,6 +491,10 @@ if (FIX) {
     // Apply both substitution sets in one right-to-left pass (offsets are
     // from the ORIGINAL html, so merging the lists is safe).
     const combined = [...attrSubs, ...styleSubs];
+    if (combined.length > 0 && isTopicPage(file)) {
+      refused.push({ file, html, subs: combined });
+      continue;
+    }
     if (combined.length > 0) {
       const patched = applySubstitutions(html, combined);
       writeFileSync(abs, patched, 'utf8');
@@ -523,6 +528,18 @@ if (FIX) {
     for (const p of stylePerFile.sort((a, b) => b.count - a.count)) {
       console.log(`  ${p.file.padEnd(40)} ${String(p.count).padStart(4)}`);
     }
+  }
+  if (refused.length > 0) {
+    console.error('');
+    console.error(`color-vars [FIX]: refused to rewrite ${refused.length} topic page(s) — their HTML is`);
+    console.error('rendered from content/<topic>.json (sections, `css`, `helpers`) and css/topic.css,');
+    console.error('so make these edits there, then run node scripts/rebuild.mjs:');
+    for (const { file, html, subs } of refused) {
+      for (const sub of subs.slice().sort((a, b) => a.start - b.start)) {
+        console.error(`  ${file}:L${lineAt(html, sub.start)}  ${html.slice(sub.start, sub.end)} -> ${sub.replacement}`);
+      }
+    }
+    process.exit(1);
   }
   process.exit(0);
 }

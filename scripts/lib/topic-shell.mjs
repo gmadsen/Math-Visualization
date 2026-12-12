@@ -8,8 +8,6 @@
 // time instead of being stored per topic:
 //
 //   - data-section   concepts/sections.json (kebab-cased section title)
-//   - data-level     index.html card badge (`<span class="level …">`), the
-//                    only place a topic's level is recorded
 //   - tour stops     tours.html (the "Featured in tours" aside and the
 //                    tour-banner loader)
 //   - auto-TOC       the page's own section headings
@@ -35,6 +33,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseTours } from '../build-tours-data.mjs';
+import { TOPIC_NAV } from './site-nav.mjs';
 
 // Macros every topic page defines. A topic's `katexMacros` adds to these
 // (and wins on a name clash). scripts/validate-katex.mjs resolves page prose
@@ -62,7 +61,6 @@ export function loadShellContext(repoRoot) {
   if (contexts.has(repoRoot)) return contexts.get(repoRoot);
   const ctx = {
     sectionOf: readSections(repoRoot),
-    levelOf: readLevels(repoRoot),
     toursOf: readTourStops(repoRoot),
     widgetRuntimes: readWidgetRuntimes(repoRoot),
   };
@@ -85,21 +83,6 @@ function readSections(repoRoot) {
   const out = new Map();
   for (const s of sections) {
     for (const t of s.topics) out.set(t, kebabSection(s.title));
-  }
-  return out;
-}
-
-// Level badges live only on the index.html cards: `<a class="card" href=
-// "./<slug>.html">…<div class="tt">Title <span class="level advanced">`.
-// No badge means intermediate.
-function readLevels(repoRoot) {
-  const html = readFileSync(join(repoRoot, 'index.html'), 'utf8');
-  const cardRe = /<a\s+class=["'][^"']*\bcard\b[^"']*["']\s+href=["']\.\/([^"']+)\.html["'][\s\S]*?<div\s+class=["']tt["'][^>]*>([\s\S]*?)<\/div>/g;
-  const out = new Map();
-  let m;
-  while ((m = cardRe.exec(html))) {
-    const badge = m[2].match(/<span\s+class=["']level\s+(prereq|advanced|capstone)["']/i);
-    if (!out.has(m[1])) out.set(m[1], badge ? badge[1].toLowerCase() : 'intermediate');
   }
   return out;
 }
@@ -302,22 +285,15 @@ function renderHead(doc, ctx, bodyText, isTourStop) {
   return lines.join('\n') + '\n';
 }
 
-const NAV_LINKS = [
-  ['pathway', 'Pathway'], ['tours', 'Tours'], ['history', 'History'],
-  ['tags', 'Themes'], ['mindmap', 'Mindmap'], ['search', 'Search'],
-];
-
 // <body> through the opening <main>. The helper script(s) must stay
 // synchronous and come before every widget script: widget scripts call
 // $ / SVG / drawArrow while the page is still parsing.
 function renderBodyOpen(doc, ctx, bodyText) {
   const section = ctx.sectionOf.get(doc.topic);
   if (!section) throw new Error(`${doc.topic}: not listed in concepts/sections.json`);
-  const level = ctx.levelOf.get(doc.topic);
-  if (!level) throw new Error(`${doc.topic}: no <a class="card" href="./${doc.topic}.html"> in index.html`);
-  const navLinks = NAV_LINKS.map(([page, label]) => `<a class="nav-link" href="./${page}.html">${label}</a>`).join('');
+  const navLinks = TOPIC_NAV.map(([page, label]) => `<a class="nav-link" href="./${page}">${label}</a>`).join('');
   return [
-    `<body data-section="${section}" data-level="${level}">`,
+    `<body data-section="${section}">`,
     '<script src="./js/page-helpers.js"></script>',
     ...(/\bmake3DDraggable\b/.test(bodyText) ? ['<script src="./js/page-helpers-3d.js"></script>'] : []),
     ...(doc.helpers ? [`<script>\n${doc.helpers}\n</script>`] : []),
@@ -342,9 +318,12 @@ function renderToursAside(tours) {
   return `<aside class="tours-featured"><span class="ttl">Featured in ${n} guided tour${n === 1 ? '' : 's'}:</span> ${links}</aside>`;
 }
 
+// Rows past the fifth go behind a nested "Show N earlier commits" <details>.
 const VISIBLE_CHANGELOG_ROWS = 5;
 
-function renderChangelog(rows) {
+// rows: [[date, message], …] newest first. Also used by
+// scripts/inject-changelog-footer.mjs for pages without content JSON.
+export function renderChangelog(rows) {
   if (!rows || rows.length === 0) return '';
   const tr = (indent) => ([date, message]) =>
     `${indent}<tr><td>${escapeAttr(date)}</td><td>${escapeAttr(message)}</td></tr>`;
@@ -396,7 +375,9 @@ function renderQuizInit(topic) {
  */
 export function shellParts(doc, sectionsHtml, ctx) {
   const tours = ctx.toursOf.get(`${doc.topic}.html`) || null;
-  const bodyText = [doc.helpers, doc.intro, sectionsHtml, doc.afterMain].join('\n');
+  // Everything in <body> a script could live in: which runtimes and helper
+  // files the page loads is decided by scanning it.
+  const bodyText = [doc.helpers, sectionsHtml, ...MARKUP_FIELDS.map((f) => doc[f])].join('\n');
   const parts = [
     { kind: 'shell', content: renderHead(doc, ctx, bodyText, !!tours) + renderBodyOpen(doc, ctx, bodyText) },
     { kind: 'field', field: 'hero', content: doc.hero },

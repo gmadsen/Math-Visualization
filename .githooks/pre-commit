@@ -21,11 +21,13 @@
 
 set -eu
 
-# Only run if a topic .html, its content/*.json, or an input of the shared
-# page template (scripts/lib/topic-shell.mjs reads concepts/sections.json,
-# index.html and tours.html) is staged. Otherwise no roundtrip risk — skip.
-CHANGED=$(git diff --cached --name-only --diff-filter=ACMR \
-  | grep -E '^(content/[^/]+\.json|[^/]+\.html|scripts/lib/(topic-shell|render-doc)\.mjs|concepts/sections\.json)$' \
+# The render reads far more than the topic's own JSON: the page template and
+# its libs, every widgets/*/index.mjs, js/widget-*.js (scanned for runtime
+# globals), tours.html, concepts/sections.json, … An allowlist of those inputs
+# goes stale silently whenever the template grows a new one, so run on every
+# commit except documentation-only ones (Markdown can't feed the render).
+CHANGED=$(git diff --cached --name-only --diff-filter=ACMRD \
+  | grep -vE '\.md$' \
   || true)
 
 if [ -z "$CHANGED" ]; then
