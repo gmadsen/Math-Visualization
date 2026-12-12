@@ -221,11 +221,10 @@
     return a;
   }
 
-  // Show/hide is controlled by js/display-prefs.js now — it owns the
-  // `mvnb.display.lineageHidden` flag and toggles the `data-hide-lineage`
-  // attribute on <html>, which CSS uses to show/hide .lineage-strip. That
-  // replaces the old per-widget `mvnb.lineage.hidden` key, the in-strip ×
-  // close button, and the "show concept lineage" placeholder text link.
+  // Show/hide is controlled by js/display-prefs.js — it owns the
+  // `lineageHidden` field of the mvnb.display record and toggles the
+  // `data-hide-lineage` attribute on <html>, which CSS uses to show/hide
+  // .lineage-strip.
 
   function render() {
     var mount = document.getElementById('mv-lineage-mount');

@@ -21,6 +21,7 @@ import {
   computeCorpusTruth,
   detectSnapshotDrift,
   extractRebuildProseList,
+  findStorageKeyDrift,
 } from './audit-doc-drift.mjs';
 
 const failures = [];
@@ -205,6 +206,31 @@ const TRUTH_FAKE = {
     names ? names[names.length - 1] : 'null');
   check('prose-list stops at the first non-numbered line (no trailing-prose bleed)',
     !!names && names.every((n) => n.startsWith('script-')));
+}
+
+// ─────────────────────────────────────────────────────────────────────────
+// findStorageKeyDrift: every quoted mvnb.* key in code must be listed in
+// AGENTS.md; prefix keys match a placeholder-suffixed doc entry.
+{
+  const codeFiles = [
+    { path: 'js/a.js', text: `var KEY = 'mvnb.listed.v1'; localStorage.getItem("mvnb.unlisted");` },
+    { path: 'b.html', text: `<script>const k = 'mvnb.layout.v5.' + hash; const u = 'mvnb.unlisted';</script>` },
+    { path: 'js/c.js', text: `// prose mentioning mvnb.unquoted.key is not a key` },
+  ];
+  const agentsText = 'Keys: `mvnb.listed.v1` (x), `mvnb.layout.v5.<hash>` (y), `mvnb.stale` (z).';
+  const { undocumented, unused } = findStorageKeyDrift({ codeFiles, agentsText });
+  check('storage keys: the one unlisted key is reported',
+    undocumented.length === 1 && undocumented[0].key === 'mvnb.unlisted', JSON.stringify(undocumented));
+  check('storage keys: report names every file using it',
+    undocumented[0] && undocumented[0].files.join(',') === 'b.html,js/a.js', JSON.stringify(undocumented[0]));
+  check('storage keys: prefix key matches a `<placeholder>`-suffixed doc entry',
+    !undocumented.some((u) => u.key === 'mvnb.layout.v5.'));
+  check('storage keys: unquoted mention is not treated as a key',
+    !undocumented.some((u) => u.key === 'mvnb.unquoted.key'));
+  check('storage keys: a listed key no code uses is reported as unused',
+    unused.length === 1 && unused[0] === 'mvnb.stale', JSON.stringify(unused));
+  const clean = findStorageKeyDrift({ codeFiles: codeFiles.slice(0, 1), agentsText: agentsText + ' `mvnb.unlisted`' });
+  check('storage keys: fully listed code reports nothing undocumented', clean.undocumented.length === 0);
 }
 
 console.log('');

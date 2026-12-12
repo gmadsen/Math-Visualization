@@ -59,17 +59,19 @@
 //      from `concepts/`, `quizzes/`, and reports any disagreement. It does
 //      NOT auto-fix; the user updates the prose.
 //
+//   7. Browser-storage keys vs. AGENTS.md.
+//      Every quoted `mvnb.*` key in js/*.js and the served pages must appear
+//      in AGENTS.md (the Storage convention); a listed key no code uses warns.
+//
 // CLI:
 //   node scripts/audit-doc-drift.mjs            — default report.
 //   node scripts/audit-doc-drift.mjs --verbose  — extra per-finding context
 //                                                 (matched commit subjects,
 //                                                 step-list diff detail).
 //
-// Exit codes: 0 if no `level: 'fail'` findings exist in the `corpus` group
-// (the load-bearing structural-prevention layer for PLAN.md / README.md /
-// AGENTS.md numerical drift), otherwise 1. Advisory checks 1–5 keep the
-// historical exit-0 contract — they're meant for editorial drift, not CI
-// gating. Only the corpus-snapshot gate (check 6) fails the build.
+// Exit codes: 0 unless check 6 (numerical drift in PLAN.md / README.md /
+// AGENTS.md) or check 7 (an unlisted storage key) finds a failure, then 1.
+// Checks 1–5 are advisory and always exit 0.
 //
 // Zero external dependencies. Falls back gracefully if `git` is unavailable.
 
@@ -583,6 +585,64 @@ function checkCorpusSnapshot() {
 }
 
 // ─────────────────────────────────────────────────────────────────────────
+// Check 7: browser-storage keys in code vs AGENTS.md's Storage convention.
+//
+// AGENTS.md is the inventory of every `mvnb.*` localStorage/sessionStorage
+// key; agents are told not to add keys outside it. The list rotted (six keys
+// in use went unlisted), so the inventory is derived from code and gated.
+// A key is a quoted string literal starting `mvnb.`; a prefix key built by
+// concatenation ('mvnb.mindmap.layout.v5.' + hash) ends in '.', and AGENTS.md
+// writes it with a placeholder suffix (`mvnb.mindmap.layout.v5.<hash>`).
+// Comments that quote a key are scanned too — harmless when the key is real.
+
+const STORAGE_KEY_LITERAL_RE = /['"](mvnb\.[A-Za-z0-9_.\-]+)['"]/g;
+const DOC_STORAGE_KEY_RE = /`(mvnb\.[A-Za-z0-9_.\-]+)(?:<[^>`]*>)?`/g;
+
+// Pure core, exported for scripts/test-doc-drift.mjs.
+// codeFiles: [{ path, text }]. Returns { undocumented: [{ key, files }], unused: [key] }.
+export function findStorageKeyDrift({ codeFiles, agentsText }) {
+  const used = new Map(); // key -> Set(path)
+  for (const { path, text } of codeFiles) {
+    for (const m of text.matchAll(STORAGE_KEY_LITERAL_RE)) {
+      if (!used.has(m[1])) used.set(m[1], new Set());
+      used.get(m[1]).add(path);
+    }
+  }
+  const documented = new Set([...agentsText.matchAll(DOC_STORAGE_KEY_RE)].map((m) => m[1]));
+  const undocumented = [...used]
+    .filter(([key]) => !documented.has(key))
+    .map(([key, files]) => ({ key, files: [...files].sort() }))
+    .sort((a, b) => a.key.localeCompare(b.key));
+  const unused = [...documented].filter((key) => !used.has(key)).sort();
+  return { undocumented, unused };
+}
+
+function storageCodeFiles() {
+  const files = [];
+  const add = (rel) => files.push({ path: rel, text: readFileSync(join(repoRoot, rel), 'utf8') });
+  for (const f of readdirSync(join(repoRoot, 'js'))) if (f.endsWith('.js')) add(`js/${f}`);
+  for (const f of readdirSync(repoRoot)) if (f.endsWith('.html')) add(f);
+  const sectionsDir = join(repoRoot, 'sections');
+  if (existsSync(sectionsDir)) {
+    for (const f of readdirSync(sectionsDir)) if (f.endsWith('.html')) add(`sections/${f}`);
+  }
+  return files;
+}
+
+function checkStorageKeys() {
+  const agentsText = readOrNull(join(repoRoot, 'AGENTS.md'));
+  if (!agentsText) return; // check 2 already warns
+  const { undocumented, unused } = findStorageKeyDrift({ codeFiles: storageCodeFiles(), agentsText });
+  for (const { key, files } of undocumented) {
+    push('storage-keys', 'fail',
+      `code uses storage key "${key}" that AGENTS.md § House conventions → Storage doesn't list (${files.slice(0, 3).join(', ')}${files.length > 3 ? ', …' : ''})`);
+  }
+  for (const key of unused) {
+    push('storage-keys', 'warn', `AGENTS.md lists storage key "${key}" but no js/ or page code uses it`);
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────
 // Run all checks. Guarded so test imports of computeCorpusTruth /
 // detectSnapshotDrift don't fire the side effects + process.exit.
 
@@ -597,6 +657,7 @@ checkAgentsVsScripts();
 checkRebuildStepList();
 checkScriptsReadme();
 checkCorpusSnapshot();
+checkStorageKeys();
 
 // ─────────────────────────────────────────────────────────────────────────
 // Report.
@@ -629,16 +690,18 @@ for (const [group, items] of byGroup) {
   }
 }
 
-// Gate only the corpus-snapshot group; everything else stays advisory.
-const corpusFailures = findings.filter((f) => f.group === 'corpus' && f.level === 'fail');
+// Gate the corpus-snapshot and storage-key groups; everything else stays advisory.
+const corpusFailures = findings.filter(
+  (f) => (f.group === 'corpus' || f.group === 'storage-keys') && f.level === 'fail'
+);
 const prosaFailures = findings.filter(
   (f) => f.level === 'fail' && f.group !== 'corpus' && f.msg && f.msg.includes('drift:')
 );
 const gating = [...corpusFailures, ...prosaFailures];
 if (gating.length > 0) {
-  console.log(`\n(${gating.length} numerical-drift finding(s) — exiting 1)`);
+  console.log(`\n(${gating.length} gating finding(s) — exiting 1)`);
   process.exit(1);
 }
-console.log('\n(other findings advisory; exits 0 unless corpus-snapshot drifts)');
+console.log('\n(other findings advisory; exits 1 only on numerical drift or an unlisted storage key)');
 process.exit(0);
 }  // end runMain
