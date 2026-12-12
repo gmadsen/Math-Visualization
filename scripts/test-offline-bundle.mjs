@@ -1,15 +1,17 @@
 #!/usr/bin/env node
-// test-offline-bundle.mjs
+// ABOUTME: Smoke test for scripts/package-offline.mjs: the zip must hold what a reader needs to open
+// ABOUTME: pages by double-click and none of the repo tooling (node_modules, .git, scripts/).
 // ---------------------------------------------------------------------------
-// Smoke test for scripts/package-offline.mjs.
 //
 // Flow:
 //   1. Run `node scripts/package-offline.mjs` (unless --skip-generate).
 //   2. Locate math-viz-notebook.zip in the repo root and size-check it.
 //   3. Extract to a temp dir via `unzip -q`.
-//   4. Verify the extracted tree has the scaffolding we expect (index.html,
-//      pathway.html, progress.html, concepts/bundle.js, quizzes/category-theory.js,
-//      js/progress.js, serve.sh, and ≥ 40 root-level *.html files).
+//   4. Verify the extracted tree has what double-click reading needs
+//      (index.html, pathway.html, progress.html, serve.sh, a topic page and
+//      every local file it loads — its quizzes/<topic>.js, concepts/bundle.js,
+//      shared css/js — and ≥ 40 root-level *.html files), and that no entry
+//      is repo tooling (a node_modules or .git path segment, or scripts/).
 //   5. If --serve, spin up `python3 -m http.server 8765` against the extracted
 //      dir and fetch index.html + concepts/bundle.js to confirm they load.
 //   6. Clean up the temp dir (unless --keep) and the generated zip (unless
@@ -36,6 +38,7 @@ import { spawn, spawnSync, execFileSync } from 'node:child_process';
 import {
   existsSync,
   mkdtempSync,
+  readFileSync,
   readdirSync,
   rmSync,
   statSync,
@@ -200,15 +203,20 @@ try {
 if (extractOk) {
   console.log('\n[5/6] structure check');
 
-  const mustExist = [
-    'index.html',
-    'pathway.html',
-    'progress.html',
-    'concepts/bundle.js',
-    'quizzes/category-theory.js',
-    'js/progress.js',
-    'serve.sh',
-  ];
+  // A topic page plus every local script/stylesheet it loads: if any of
+  // these is missing, the page opens without quizzes, styling, or widgets.
+  const TOPIC_PAGE = 'category-theory.html';
+  const mustExist = ['index.html', 'pathway.html', 'progress.html', 'serve.sh', TOPIC_PAGE];
+  const topicAbs = join(extractDir, TOPIC_PAGE);
+  if (existsSync(topicAbs)) {
+    const html = readFileSync(topicAbs, 'utf8');
+    for (const m of html.matchAll(/(?:src|href)="\.\/([^"#?]+\.(?:js|css))"/g)) {
+      if (!mustExist.includes(m[1])) mustExist.push(m[1]);
+    }
+  }
+  for (const rel of ['concepts/bundle.js', 'quizzes/category-theory.js', 'js/progress.js', 'js/quiz.js']) {
+    if (!mustExist.includes(rel)) fail(`${TOPIC_PAGE} no longer loads ${rel}; update this test`);
+  }
   for (const rel of mustExist) {
     const abs = join(extractDir, rel);
     if (!existsSync(abs)) {
@@ -220,12 +228,23 @@ if (extractOk) {
       fail(`${rel} exists but is not a regular file`);
       continue;
     }
-    // bundle.js files must be non-empty to actually feed MVQuizBank / pathway.
-    if (rel.endsWith('bundle.js') && st.size === 0) {
-      fail(`${rel} is empty (size 0) — bundle builder likely didn't run`);
+    if (st.size === 0) {
+      fail(`${rel} is empty (size 0) — its builder likely didn't run`);
       continue;
     }
     ok(`${rel} present (${formatBytes(st.size)})`);
+  }
+
+  // The zip is the served site, not the working tree: build tooling must not
+  // ride along (scripts/node_modules alone is thousands of files).
+  const entries = execFileSync('unzip', ['-Z1', ZIP_PATH], { encoding: 'utf8', maxBuffer: 1 << 28 })
+    .split('\n').filter(Boolean);
+  const tooling = entries.filter((e) => e.startsWith('scripts/')
+    || e.split('/').some((seg) => seg === 'node_modules' || seg === '.git'));
+  if (tooling.length) {
+    fail(`${tooling.length} repo-tooling entries in the zip, e.g. ${tooling.slice(0, 3).join(', ')}`);
+  } else {
+    ok(`${entries.length} entries, none under node_modules/, .git/, or scripts/`);
   }
 
   // At least MIN_ROOT_HTML_COUNT root-level *.html files (topic pages).
