@@ -33,6 +33,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseTours } from '../build-tours-data.mjs';
+import { TOPIC_NAV } from './site-nav.mjs';
 
 // Macros every topic page defines. A topic's `katexMacros` adds to these
 // (and wins on a name clash). scripts/validate-katex.mjs resolves page prose
@@ -284,18 +285,13 @@ function renderHead(doc, ctx, bodyText, isTourStop) {
   return lines.join('\n') + '\n';
 }
 
-const NAV_LINKS = [
-  ['pathway', 'Pathway'], ['tours', 'Tours'], ['history', 'History'],
-  ['tags', 'Themes'], ['mindmap', 'Mindmap'], ['search', 'Search'],
-];
-
 // <body> through the opening <main>. The helper script(s) must stay
 // synchronous and come before every widget script: widget scripts call
 // $ / SVG / drawArrow while the page is still parsing.
 function renderBodyOpen(doc, ctx, bodyText) {
   const section = ctx.sectionOf.get(doc.topic);
   if (!section) throw new Error(`${doc.topic}: not listed in concepts/sections.json`);
-  const navLinks = NAV_LINKS.map(([page, label]) => `<a class="nav-link" href="./${page}.html">${label}</a>`).join('');
+  const navLinks = TOPIC_NAV.map(([page, label]) => `<a class="nav-link" href="./${page}">${label}</a>`).join('');
   return [
     `<body data-section="${section}">`,
     '<script src="./js/page-helpers.js"></script>',
