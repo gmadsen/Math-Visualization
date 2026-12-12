@@ -16,7 +16,9 @@
 //     `npx playwright install chromium` (run from scripts/) once per machine.
 //   - The data bundles (concepts/bundle.js, quizzes/bundle.js, …) must exist
 //     on disk: run `node scripts/rebuild.mjs` (or the build-* scripts) first.
-//   - Network access to cdn.jsdelivr.net: pages load KaTeX from the CDN.
+//   - No network: the pages' jsdelivr KaTeX URLs are served from the pinned
+//     katex devDependency (scripts/lib/offline-katex.mjs), and any other
+//     non-local request fails the page.
 //
 // Usage:
 //   node scripts/test-browser-smoke.mjs                 run everything
@@ -30,6 +32,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
+import { routeOffline } from './lib/offline-katex.mjs';
 import { startStaticServer } from './lib/static-server.mjs';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -302,21 +305,6 @@ function parseArgs(argv) {
   return out;
 }
 
-// A clear failure up front beats 23 confusing navigation timeouts.
-async function checkCdn() {
-  const html = readFileSync(join(repoRoot, 'category-theory.html'), 'utf8');
-  const m = html.match(/https:\/\/cdn\.jsdelivr\.net\/[^"']*katex\.min\.js/);
-  if (!m) return;
-  try {
-    const r = await fetch(m[0], { method: 'HEAD', signal: AbortSignal.timeout(10000) });
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
-  } catch (err) {
-    console.error(`test-browser-smoke: cannot reach the KaTeX CDN (${m[0]}): ${err.message || err}`);
-    console.error('The pages load KaTeX from cdn.jsdelivr.net, so this test needs network access.');
-    process.exit(1);
-  }
-}
-
 async function dismissOnboarding(page) {
   const root = page.locator('#mv-onboarding-root');
   if (await root.isVisible().catch(() => false)) {
@@ -348,6 +336,8 @@ function collectErrors(page, origin) {
     // Aborted requests on navigation/reload are the browser's own doing.
     const why = r.failure()?.errorText || '';
     if (why === 'net::ERR_ABORTED') return;
+    // Our own route handler blocked it; routeOffline() reports the URL.
+    if (why === 'net::ERR_BLOCKED_BY_CLIENT') return;
     errors.push(`request failed: ${r.url().replace(origin, '')} (${why})`);
   });
   page.on('response', (r) => {
@@ -515,6 +505,7 @@ async function checkMasteryPersisted(page, conceptId) {
 
 async function runPage(browser, origin, spec) {
   const context = await browser.newContext({ viewport: VIEWPORT, deviceScaleFactor: 1 });
+  const external = await routeOffline(context, origin);
   const page = await context.newPage();
   const errors = collectErrors(page, origin);
   const failures = [];
@@ -541,6 +532,7 @@ async function runPage(browser, origin, spec) {
     failures.push(err instanceof AssertionFailure ? err.message : `${err.name}: ${err.message.split('\n')[0]}`);
   }
   await context.close();
+  errors.push(...external);
 
   const allowed = KNOWN_FAILURES[spec.page] || [];
   const isKnown = (s) => allowed.some((re) => re.test(s));
@@ -559,7 +551,6 @@ async function main() {
     process.exit(2);
   }
 
-  await checkCdn();
   const t0 = Date.now();
   const server = await startStaticServer(repoRoot);
   let browser;
