@@ -54,11 +54,12 @@ alone.
 Embed the widget by adding two blocks to `content/<topic>.json`:
 
 ```json
-{ "type": "widget",        "slug": "expanders-vertex-expansion", "params": { ... } },
-{ "type": "widget-script", "slug": "expanders-vertex-expansion", "params": { ... } }
+{ "type": "widget",        "slug": "expanders-vertex-expansion", "params": { "widgetId": "w-expand", ... } },
+{ "type": "widget-script", "ref": "w-expand" }
 ```
 
-Both blocks carry the **same** `params` object.
+The `widget-script` block names its widget by `params.widgetId`; the script
+is rendered from that widget block's `params`.
 
 Then run `node scripts/rebuild.mjs --only widget-params` to AJV-validate the
 params, and `node scripts/rebuild.mjs` for the full chain (including the

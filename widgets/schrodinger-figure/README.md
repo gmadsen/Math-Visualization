@@ -69,11 +69,12 @@ field.
 Embed by adding two blocks to `content/schrodinger-equation.json`:
 
 ```json
-{ "type": "widget",        "slug": "schrodinger-figure", "params": { … } },
-{ "type": "widget-script", "slug": "schrodinger-figure", "params": { … } }
+{ "type": "widget",        "slug": "schrodinger-figure", "params": { "widgetId": "w-figure-time-dep", … } },
+{ "type": "widget-script", "ref": "w-figure-time-dep" }
 ```
 
-Both blocks carry the **same** `params` object.
+The `widget-script` block names its widget by `params.widgetId`; the script
+is rendered from that widget block's `params`.
 
 Then run `node scripts/validate-widget-params.mjs` to AJV-validate, and
 `node scripts/rebuild.mjs` for the full byte-identical round-trip gate.

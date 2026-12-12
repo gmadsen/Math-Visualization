@@ -24,8 +24,9 @@ See [`schema.json`](./schema.json) for the authoritative shape. Summary:
 ## Usage
 
 ```json
-{ "type": "widget",        "slug": "knot-polynomials-bracket", "params": { ... } },
-{ "type": "widget-script", "slug": "knot-polynomials-bracket", "params": { ... } }
+{ "type": "widget",        "slug": "knot-polynomials-bracket", "params": { "widgetId": "w-bracket", ... } },
+{ "type": "widget-script", "ref": "w-bracket" }
 ```
 
-Both blocks carry the same `params` object.
+The `widget-script` block names its widget by `params.widgetId`; the script
+is rendered from that widget block's `params`.

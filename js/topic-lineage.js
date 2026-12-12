@@ -1,7 +1,7 @@
 // Concept-lineage mini-DAG strip.
 //
 // Rendered near the top of every topic page inside the
-// <div id="mv-lineage-mount"> injected by inject-breadcrumb.mjs. The
+// <div id="mv-lineage-mount"> rendered by scripts/lib/topic-shell.mjs. The
 // strip has three columns:
 //
 //   Prereqs     |   This topic    |   Consumers
@@ -149,7 +149,7 @@
     st.textContent = [
       // Match <main>'s centered 880px column so the banner doesn't bleed
       // sideways into the fixed-position aside.sidetoc on wide viewports
-      // (the mount lives outside <main> — see inject-breadcrumb.mjs — so
+      // (the mount lives outside <main> — see scripts/lib/topic-shell.mjs — so
       // without a max-width it would span the full viewport). GH issue #30.
       '.lineage-strip{position:relative;max-width:880px;',
       '  margin:0.8rem auto 1.2rem;padding:0.7rem 1.5rem;',
@@ -221,11 +221,10 @@
     return a;
   }
 
-  // Show/hide is controlled by js/display-prefs.js now — it owns the
-  // `mvnb.display.lineageHidden` flag and toggles the `data-hide-lineage`
-  // attribute on <html>, which CSS uses to show/hide .lineage-strip. That
-  // replaces the old per-widget `mvnb.lineage.hidden` key, the in-strip ×
-  // close button, and the "show concept lineage" placeholder text link.
+  // Show/hide is controlled by js/display-prefs.js — it owns the
+  // `lineageHidden` field of the mvnb.display record and toggles the
+  // `data-hide-lineage` attribute on <html>, which CSS uses to show/hide
+  // .lineage-strip.
 
   function render() {
     var mount = document.getElementById('mv-lineage-mount');

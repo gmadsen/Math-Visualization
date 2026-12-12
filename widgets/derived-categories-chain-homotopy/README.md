@@ -27,6 +27,6 @@ See [`schema.json`](./schema.json) for the authoritative shape.
 Embed by adding two blocks to the relevant `content/<topic>.json`:
 
 ```json
-{ "type": "widget",        "slug": "derived-categories-chain-homotopy", "params": { "widgetId": "...", "bodyMarkup": "...", "bodyScript": "..." } },
-{ "type": "widget-script", "slug": "derived-categories-chain-homotopy", "params": { "widgetId": "...", "bodyMarkup": "...", "bodyScript": "..." } }
+{ "type": "widget",        "slug": "derived-categories-chain-homotopy", "params": { "widgetId": "w-chain-homotopy", "bodyMarkup": "...", "bodyScript": "..." } },
+{ "type": "widget-script", "ref": "w-chain-homotopy" }
 ```

@@ -1,0 +1,619 @@
+#!/usr/bin/env node
+// ABOUTME: Real-browser (Playwright/Chromium) smoke test over a curated sample of topic + meta pages.
+// ABOUTME: Asserts no JS/console/network errors, KaTeX + sidetoc rendered, widgets react to real input, quizzes persist mastery.
+//
+// Why this exists: every other gate in the rebuild chain is static or jsdom,
+// which cannot see CSS, layout, or real pointer/keyboard interaction. This
+// script loads pages in headless Chromium from a local static server and
+// drives widgets through their actual controls (mouse on range tracks, mouse
+// drags on SVG handles, clicks on buttons and custom KaTeX dropdowns).
+//
+// It is a deliberately chosen sample (see PAGES / META_PAGES below), not the
+// whole corpus — the whole-corpus before/after tool is visual-snapshot.mjs.
+// `--all-pages` adds every other served page (root and sections/): each
+// fails if it throws, logs a console error, or has a failed/external request
+// at load, and each topic page must also pass the checks every topic page
+// passes (KaTeX rendered, no raw TeX, sidetoc and changelog populated); CI
+// runs with it. `--only` picks from all served pages, so any page can be
+// checked on its own.
+//
+// Prerequisites:
+//   - `npm ci --prefix scripts` (Playwright is a devDependency there) and
+//     `npx playwright install chromium` (run from scripts/) once per machine.
+//   - The data bundles (concepts/bundle.js, quizzes/<topic>.js, …) must exist
+//     on disk: run `node scripts/rebuild.mjs` (or the build-* scripts) first.
+//   - No network: the pages' jsdelivr KaTeX URLs are served from the pinned
+//     katex devDependency (scripts/lib/offline-katex.mjs), and any other
+//     non-local request fails the page.
+//
+// Usage:
+//   node scripts/test-browser-smoke.mjs                 run everything
+//   node scripts/test-browser-smoke.mjs --only a,b      only these pages (file names or slugs; any served page)
+//   node scripts/test-browser-smoke.mjs --all-pages     also every other served page (topic checks / errors only)
+//   node scripts/test-browser-smoke.mjs --root <dir>    serve <dir> (a build-site.mjs output) instead of the repo
+//   node scripts/test-browser-smoke.mjs --headed        show the browser (debugging)
+//
+// Deliberately NOT part of scripts/rebuild.mjs: the rebuild chain stays
+// browser-free. CI runs it on the built site (.github/workflows/site.yml).
+
+import { readFileSync, readdirSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright';
+import { routeOffline } from './lib/offline-katex.mjs';
+import { startStaticServer } from './lib/static-server.mjs';
+import { servedPages } from './validate-built-site.mjs';
+
+const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+
+// ---------------------------------------------------------------------------
+// Page sample. Each topic entry lists one or more widget interactions; every
+// interaction must visibly change its widget (readout text or SVG DOM).
+//
+// Interaction kinds (all scoped to `widget`, the .widget container id):
+//   range: sel          mouse-click the range track far from the thumb
+//   click: sel          mouse-click a button / element
+//   kselect: true       open the widget's first katex-select (.ks-button)
+//                       dropdown and pick a different option with the mouse
+//   drag: sel, by       mouse-drag from the centre of `sel` (or from the
+//                       fractional point `at` of its box) by [dx, dy] px
+//   clickAt: sel, at    mouse-click at fractional point `at` of sel's box
+//   code: str           type `str` into the inline-code-cell textarea, Run
+// Optional `expect`: substring the widget's text must contain afterwards.
+//
+// `quiz`: concept id whose v1 tier is answered correctly end-to-end, then the
+// page is reloaded to check mastery persisted. Only concepts whose v1
+// questions are mcq / numeric / multi-select / complex / proof-completion
+// are supported by answerQuiz().
+// ---------------------------------------------------------------------------
+const PAGES = [
+  {
+    // The canonical style example (content/category-theory.json); also
+    // carries katex-select dropdowns (LaTeX inside <option>) and a quiz.
+    page: 'category-theory.html',
+    interact: [
+      { widget: 'w-nat', range: '#nt-f' },
+      { widget: 'w-univ', kselect: true },
+      { widget: 'w-proof', click: '#pf-next' },
+    ],
+    quiz: 'categories-morphisms',
+  },
+  {
+    // Geometry & topology. The 3D helper block (make3DDraggable) — rotating
+    // the Frenet-frame space curve — plus a surface-viewer slider.
+    page: 'differential-geometry.html',
+    interact: [
+      { widget: 'w-space', drag: 'svg', by: [160, 50] },
+      { widget: 'w-defect', range: '#df-lat' },
+    ],
+  },
+  {
+    // Analysis. draggable-points-2d engine: drag the z handle of the Möbius map.
+    page: 'complex-analysis.html',
+    interact: [
+      { widget: 'w-mobius-drag', drag: '#mobdrag-svg circle[style*="grab"]', by: [-60, 40] },
+      { widget: 'w-arithmetic', range: '#w-arithmetic-za' },
+    ],
+  },
+  {
+    // Combinatorics & graph theory. graph-edit-2d engine (click empty space
+    // adds a vertex) plus a mixed-type quiz (numeric + mcq + multi-select).
+    page: 'graph-theory-fundamentals.html',
+    interact: [
+      { widget: 'w-forest', clickAt: '#forest-svg', at: [0.93, 0.88] },
+      { widget: 'w-hand', click: '#hand-add' },
+    ],
+    quiz: 'gtf-basics',
+  },
+  {
+    // Number theory. inline-code-cell (Web Worker sandbox) and the
+    // modular-arithmetic-clock engine.
+    page: 'p-adic-numbers.html',
+    interact: [
+      { widget: 'w-hensel-sandbox', code: '6*7', expect: '⇒ 42' },
+      { widget: 'w-padic-mult-clock', range: 'input[type=range]' },
+    ],
+  },
+  {
+    // Analysis / dynamics. vector-field-flow-2d (click releases a particle)
+    // and recurrence-plotter.
+    page: 'dynamical-systems.html',
+    interact: [
+      { widget: 'w-phase-flow', clickAt: 'svg', at: [0.3, 0.35] },
+      { widget: 'w-logistic-chaos', range: 'input[type=range]' },
+    ],
+  },
+  {
+    // Modular forms & L-functions. lattice-visualizer + matrix-word buttons.
+    page: 'modular-forms.html',
+    interact: [
+      { widget: 'w-modular-lattice', range: 'input[type=range]' },
+      { widget: 'w-gen', click: 'button >> nth=0' },
+    ],
+  },
+  {
+    // Logic & foundations. Button-stepper Cantor diagonal.
+    page: 'naive-set-theory.html',
+    interact: [{ widget: 'w-diag', click: '#diag-next' }],
+  },
+  {
+    // Higher categories & toposes. Scrubber widget driven by its step buttons.
+    page: 'elementary-topos-theory.html',
+    interact: [{ widget: 'w-omega-scrub', click: 'button >> nth=2' }],
+  },
+  {
+    // Mathematical physics. Slider-driven Kepler orbit.
+    page: 'hamiltonians-classical-mechanics.html',
+    interact: [{ widget: 'w-kepler-orbits-applications', range: '#kp-E' }],
+  },
+  {
+    // Control theory & optimization. sketch-curve-2d (draw with the mouse)
+    // and a second inline-code-cell instance.
+    page: 'convex-optimization.html',
+    interact: [
+      { widget: 'w-cvx-sketch', drag: 'svg', at: [0.2, 0.3], by: [300, 120] },
+      { widget: 'cv-w-subgrad', range: '#cv-sub-x' },
+    ],
+  },
+  {
+    // Learning theory & data science. parametric-plot engine.
+    page: 'causal-inference.html',
+    interact: [{ widget: 'w-do', range: 'input[type=range]' }],
+  },
+  {
+    // Geometry. surface-3d engine (rotatable mesh).
+    page: 'riemannian-geometry.html',
+    interact: [{ widget: 'w-curv-3d', drag: 'svg', by: [140, -40] }],
+  },
+  {
+    // Probability & statistics. Slider widget plus a quiz (mcq + numeric +
+    // multi-select).
+    page: 'probability-theory.html',
+    interact: [{ widget: 'w-bayes', range: '#b-prior' }],
+    quiz: 'sample-spaces-events',
+  },
+  {
+    // Algebraic geometry. Second katex-select page (resultant explorer).
+    page: 'bezout.html',
+    interact: [
+      { widget: 'w-res', kselect: true },
+      { widget: 'w-linecircle', range: '#lc-t' },
+    ],
+  },
+  {
+    // Algebraic topology. proof-scrubber engine driven by its step buttons.
+    page: 'algebraic-topology.html',
+    interact: [{ widget: 'w-pi1-s1', click: 'button >> nth=2' }],
+  },
+];
+
+// Meta pages: each `check` asserts the page's main content rendered (and on
+// some, drives one real interaction). `katex: true` additionally requires
+// rendered KaTeX on the page.
+const META_PAGES = [
+  {
+    page: 'index.html',
+    katex: true,
+    check: async (page) => {
+      // First visit shows the onboarding overlay; Escape must dismiss it.
+      await page.locator('#mv-onboarding-root').waitFor({ state: 'visible', timeout: 5000 });
+      await page.keyboard.press('Escape');
+      await page.locator('#mv-onboarding-root').waitFor({ state: 'hidden', timeout: 5000 });
+      const cards = await page.locator('a.card').count();
+      const topics = topicSlugs().length;
+      assert(cards >= topics, `index shows ${cards} topic cards, expected ≥ ${topics}`);
+    },
+  },
+  {
+    page: 'pathway.html',
+    check: async (page) => {
+      await dismissOnboarding(page);
+      await page.locator('g.nodebox').first().waitFor({ timeout: 8000 });
+      const before = await page.locator('#dag').innerHTML();
+      // The capstone picker is a katex-select: choose a different goal.
+      await page.locator('.ks-button').first().click();
+      await page.locator('.ks-popup.ks-open .ks-option:not(.ks-selected)').nth(3).click();
+      await waitForChange(page, () => page.locator('#dag').innerHTML(), before, 'pathway DAG after picking another capstone');
+      assert((await page.locator('g.nodebox').count()) > 0, 'pathway shows no nodes after changing goal');
+    },
+  },
+  {
+    page: 'search.html',
+    check: async (page) => {
+      await page.locator('#q').click();
+      await page.keyboard.type('Yoneda');
+      await page.locator('#results a[href*="category-theory.html"]').first()
+        .waitFor({ timeout: 5000 })
+        .catch(() => { throw new Error('search for "Yoneda" returned no category-theory result'); });
+    },
+  },
+  {
+    page: 'review.html',
+    check: async (page) => {
+      for (const id of ['#w-due', '#w-upcoming', '#w-skip']) {
+        const text = (await page.locator(id).innerText()).trim();
+        assert(text.length > 20, `${id} rendered no content`);
+      }
+    },
+  },
+  {
+    page: 'progress.html',
+    check: async (page) => {
+      await dismissOnboarding(page);
+      const want = JSON.parse(readFileSync(join(repoRoot, 'concepts/sections.json'), 'utf8')).sections.length;
+      const rows = await page.locator('.sec-row').count();
+      assert(rows >= want, `progress shows ${rows} section rows, expected ≥ ${want}`);
+      assert((await page.locator('.ribbon').count()) > 0, 'progress shows no achievement ribbons');
+    },
+  },
+  {
+    page: 'tours.html',
+    katex: true,
+    check: async (page) => {
+      const tours = await page.locator('section[id]').count();
+      assert(tours >= 10, `tours shows ${tours} tour sections, expected ≥ 10`);
+    },
+  },
+  {
+    page: 'mindmap.html',
+    check: async (page) => {
+      await page.locator('#nodes g.node').first().waitFor({ timeout: 8000 });
+      const n = await page.locator('#nodes g.node').count();
+      assert(n > 500, `mindmap drew only ${n} concept nodes`);
+      assert(!(await page.locator('#error-banner').isVisible()), 'mindmap error banner is visible');
+    },
+  },
+];
+
+// ---------------------------------------------------------------------------
+// Known failures on today's tree, keyed by page file name. Each entry is a
+// list of regexes matched against error strings that would otherwise fail
+// the page. Keep this EMPTY unless a page has a real, tracked bug — an entry
+// here is a debt, not a fix. No page currently needs one. (updates.html
+// renders commit subjects that contain literal `$$` — not math, but it would
+// trip the raw-TeX check; meta pages outside the sample are load-only.)
+// ---------------------------------------------------------------------------
+const KNOWN_FAILURES = {};
+
+const VIEWPORT = { width: 1280, height: 900 };
+const CONCURRENCY = 4;
+const NAV_TIMEOUT_MS = 45000;
+const CHANGE_TIMEOUT_MS = 3000;
+
+// ---------------------------------------------------------------------------
+
+class AssertionFailure extends Error {}
+function assert(cond, msg) {
+  if (!cond) throw new AssertionFailure(msg);
+}
+
+let _topicSlugs;
+function topicSlugs() {
+  _topicSlugs ??= readdirSync(join(repoRoot, 'content'))
+    .filter((f) => f.endsWith('.json'))
+    .map((f) => f.slice(0, -5));
+  return _topicSlugs;
+}
+
+function parseArgs(argv) {
+  const out = { only: null, headed: false, allPages: false, root: repoRoot };
+  for (let i = 0; i < argv.length; i++) {
+    if (argv[i] === '--only') out.only = argv[++i].split(',').map((s) => s.trim().replace(/\.html$/, ''));
+    else if (argv[i] === '--headed') out.headed = true;
+    else if (argv[i] === '--all-pages') out.allPages = true;
+    else if (argv[i] === '--root') out.root = resolve(argv[++i]);
+    else if (argv[i] === '--help' || argv[i] === '-h') {
+      console.log('usage: node scripts/test-browser-smoke.mjs [--only page1,page2] [--all-pages] [--root dir] [--headed]');
+      process.exit(0);
+    } else {
+      console.error(`unknown argument: ${argv[i]}`);
+      process.exit(2);
+    }
+  }
+  return out;
+}
+
+async function dismissOnboarding(page) {
+  const root = page.locator('#mv-onboarding-root');
+  if (await root.isVisible().catch(() => false)) {
+    await page.keyboard.press('Escape');
+    await root.waitFor({ state: 'hidden', timeout: 5000 });
+  }
+}
+
+async function waitForChange(page, read, before, what) {
+  const deadline = Date.now() + CHANGE_TIMEOUT_MS;
+  while (Date.now() < deadline) {
+    if ((await read()) !== before) return;
+    await page.waitForTimeout(100);
+  }
+  throw new AssertionFailure(`${what}: no DOM change within ${CHANGE_TIMEOUT_MS} ms`);
+}
+
+// Attach listeners that collect every error-class event for this page.
+function collectErrors(page, origin) {
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
+  page.on('console', (m) => {
+    if (m.type() === 'error') {
+      const loc = m.location();
+      errors.push(`console.error: ${m.text()}${loc?.url ? ` (${loc.url.replace(origin, '')}:${loc.lineNumber})` : ''}`);
+    }
+  });
+  page.on('requestfailed', (r) => {
+    // Aborted requests on navigation/reload are the browser's own doing.
+    const why = r.failure()?.errorText || '';
+    if (why === 'net::ERR_ABORTED') return;
+    // Our own route handler blocked it; routeOffline() reports the URL.
+    if (why === 'net::ERR_BLOCKED_BY_CLIENT') return;
+    errors.push(`request failed: ${r.url().replace(origin, '')} (${why})`);
+  });
+  page.on('response', (r) => {
+    if (r.status() >= 400) errors.push(`HTTP ${r.status()}: ${r.url().replace(origin, '')}`);
+  });
+  page.on('crash', () => errors.push('page crashed'));
+  return errors;
+}
+
+async function load(page, url) {
+  await page.goto(url, { waitUntil: 'load', timeout: NAV_TIMEOUT_MS });
+  // auto-render runs on DOMContentLoaded of a deferred script; give pages a
+  // beat for post-load drawing (sidetoc, quiz mount, widget init).
+  await page.waitForTimeout(400);
+}
+
+// Visible text nodes that still contain TeX delimiters after KaTeX ran.
+// Hidden nodes are skipped on purpose (e.g. quiz hint boxes are typeset only
+// when opened), as are code-ish elements and KaTeX's own MathML annotation.
+async function rawTexLeaks(page) {
+  return page.evaluate(() => {
+    const SKIP = new Set(['SCRIPT', 'STYLE', 'CODE', 'PRE', 'TEXTAREA', 'NOSCRIPT']);
+    const re = /\$\$?[^$\n]+?\$\$?|\\\(|\\\[/;
+    const hits = [];
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let n; (n = walker.nextNode());) {
+      if (!re.test(n.data)) continue;
+      const el = n.parentElement;
+      if (el.closest('.katex')) continue;
+      let skip = false;
+      for (let e = el; e; e = e.parentElement) if (SKIP.has(e.tagName)) { skip = true; break; }
+      if (skip || !el.checkVisibility()) continue;
+      hits.push(`<${el.tagName.toLowerCase()}${el.className ? '.' + String(el.className).split(' ')[0] : ''}> ${n.data.trim().slice(0, 80)}`);
+    }
+    return hits;
+  });
+}
+
+async function commonChecks(page, { topic, katex }) {
+  if (topic || katex) {
+    const n = await page.locator('.katex').count();
+    assert(n > 0, 'no rendered KaTeX (.katex) elements — KaTeX did not load or auto-render did not run');
+  }
+  const katexErrors = await page.locator('.katex-error').count();
+  assert(katexErrors === 0, `${katexErrors} KaTeX render error badge(s) (.katex-error)`);
+  const leaks = await rawTexLeaks(page);
+  assert(leaks.length === 0, `raw TeX delimiters visible in ${leaks.length} text node(s):\n      ${leaks.slice(0, 5).join('\n      ')}`);
+  if (topic) {
+    const links = await page.locator('aside.sidetoc a').count();
+    assert(links > 0, 'sidetoc not populated (aside.sidetoc has no links)');
+    // Rows come from the build output changelogs/<topic>.js (git log); a
+    // built site always has at least the topic's creation commit.
+    const rows = await page.locator('details.changelog tr').count();
+    assert(rows > 0, 'changelog footer shows no rows (details.changelog has no <tr>) — is changelogs/<topic>.js built?');
+  }
+}
+
+async function boxPoint(locator, at) {
+  await locator.scrollIntoViewIfNeeded();
+  const box = await locator.boundingBox();
+  assert(box, `element has no layout box: ${locator}`);
+  const [fx, fy] = at || [0.5, 0.5];
+  return { x: box.x + box.width * fx, y: box.y + box.height * fy };
+}
+
+async function interact(page, step) {
+  const widget = page.locator(`#${step.widget}`);
+  const label = `widget #${step.widget}`;
+  assert((await widget.count()) === 1, `${label} not found`);
+  await widget.scrollIntoViewIfNeeded();
+  // Two reads 300 ms apart must agree, otherwise the widget animates by
+  // itself and "it changed" would prove nothing about the control.
+  const read = () => widget.innerHTML();
+  const before = await read();
+  await page.waitForTimeout(300);
+  assert((await read()) === before, `${label} changes without any input (animated?) — pick a static widget for this check`);
+
+  let what;
+  if (step.range) {
+    // Click the track well away from the thumb: a click that lands on the
+    // thumb itself doesn't move it.
+    const input = widget.locator(step.range).first();
+    const frac = await input.evaluate((e) => (e.value - e.min) / ((e.max - e.min) || 1));
+    const p = await boxPoint(input, [frac > 0.5 ? 0.15 : 0.85, 0.5]);
+    await page.mouse.click(p.x, p.y);
+    what = `range ${step.range}`;
+  } else if (step.click) {
+    await widget.locator(step.click).first().click();
+    what = `click ${step.click}`;
+  } else if (step.kselect) {
+    await widget.locator('.ks-button').first().click();
+    const opt = widget.locator('.ks-popup.ks-open .ks-option:not(.ks-selected)').first();
+    await opt.waitFor({ timeout: 2000 }).catch(() => { throw new AssertionFailure(`${label}: katex-select popup did not open`); });
+    const optLeaks = await opt.evaluate((el) => !el.querySelector('.katex') && /\$/.test(el.textContent));
+    assert(!optLeaks, `${label}: katex-select option shows raw TeX: ${await opt.textContent()}`);
+    await opt.click();
+    what = 'katex-select option';
+  } else if (step.drag) {
+    const from = await boxPoint(widget.locator(step.drag).first(), step.at);
+    const [dx, dy] = step.by;
+    await page.mouse.move(from.x, from.y);
+    await page.mouse.down();
+    for (let i = 1; i <= 12; i++) await page.mouse.move(from.x + (dx * i) / 12, from.y + (dy * i) / 12);
+    await page.mouse.up();
+    what = `drag ${step.drag} by ${dx},${dy}`;
+  } else if (step.clickAt) {
+    const p = await boxPoint(widget.locator(step.clickAt).first(), step.at);
+    await page.mouse.click(p.x, p.y);
+    what = `click at ${step.at} of ${step.clickAt}`;
+  } else if (step.code) {
+    await widget.locator('textarea').fill(step.code);
+    await widget.locator('button', { hasText: 'Run' }).click();
+    what = 'inline code Run';
+  } else {
+    throw new Error(`bad interaction spec: ${JSON.stringify(step)}`);
+  }
+  await waitForChange(page, read, before, `${label} after ${what}`);
+  if (step.expect) {
+    await widget.getByText(step.expect).first().waitFor({ timeout: CHANGE_TIMEOUT_MS })
+      .catch(() => { throw new AssertionFailure(`${label} after ${what}: expected text "${step.expect}" not shown`); });
+  }
+}
+
+function quizBank(slug) {
+  return JSON.parse(readFileSync(join(repoRoot, 'quizzes', `${slug}.json`), 'utf8'));
+}
+
+// Answer every v1 question of `conceptId` correctly through the real DOM,
+// using the answer key from quizzes/<topic>.json.
+async function answerQuiz(page, slug, conceptId) {
+  const quiz = quizBank(slug).quizzes[conceptId];
+  assert(quiz, `no quiz bank entry for ${conceptId}`);
+  const host = page.locator(`.quiz[data-concept="${conceptId}"]`);
+  await host.scrollIntoViewIfNeeded();
+  const qDivs = host.locator('[data-role="v1-tier"] > div');
+  assert((await qDivs.count()) === quiz.questions.length, `quiz ${conceptId}: rendered ${await qDivs.count()} questions, bank has ${quiz.questions.length}`);
+  for (const [i, q] of quiz.questions.entries()) {
+    const qd = qDivs.nth(i);
+    const name = `q-${conceptId}-v1-${i}`;
+    if (q.type === 'mcq' || q.type === 'proof-completion') {
+      await qd.locator(`input[name="${name}"][value="${q.answer}"]`).check();
+    } else if (q.type === 'multi-select') {
+      for (const a of q.answer) await qd.locator(`input[name="${name}"][value="${a}"]`).check();
+    } else if (q.type === 'numeric') {
+      await qd.locator('[data-role="numin"]').fill(String(q.answer));
+    } else if (q.type === 'complex') {
+      await qd.locator('[data-role="re"]').fill(String(q.answer[0]));
+      await qd.locator('[data-role="im"]').fill(String(q.answer[1]));
+    } else {
+      throw new Error(`answerQuiz: unsupported question type "${q.type}" in ${conceptId} — pick another concept`);
+    }
+    await qd.locator('[data-role="check"]').click();
+    const fb = (await qd.locator('[data-role="fb"]').textContent()).trim();
+    assert(fb.includes('✓ correct'), `quiz ${conceptId} Q${i + 1} (${q.type}): feedback "${fb}" instead of ✓ correct`);
+  }
+  const badge = host.locator('[data-role="badge"]');
+  assert((await badge.textContent()).includes('✓ mastered'), `quiz ${conceptId}: no "✓ mastered" badge after answering all v1 questions`);
+}
+
+async function checkMasteryPersisted(page, conceptId) {
+  const stored = await page.evaluate(() => localStorage.getItem('mvnb.progress.v1'));
+  let entry;
+  try { entry = JSON.parse(stored || '{}')[conceptId]; } catch { entry = undefined; }
+  assert(entry && entry.v1 === true, `localStorage mvnb.progress.v1 has no v1 mastery for ${conceptId}: ${stored}`);
+  const badge = page.locator(`.quiz[data-concept="${conceptId}"] [data-role="badge"]`);
+  await badge.getByText('✓ mastered').waitFor({ timeout: 5000 })
+    .catch(() => { throw new AssertionFailure(`quiz ${conceptId}: "✓ mastered" badge missing after reload`); });
+}
+
+async function runPage(browser, origin, spec) {
+  const context = await browser.newContext({ viewport: VIEWPORT, deviceScaleFactor: 1 });
+  const external = await routeOffline(context, origin);
+  const page = await context.newPage();
+  const errors = collectErrors(page, origin);
+  const failures = [];
+  const isTopic = !spec.meta;
+  try {
+    await load(page, `${origin}/${spec.page}`);
+    if (!spec.loadOnly) await commonChecks(page, { topic: isTopic, katex: spec.katex });
+    if (spec.check) await spec.check(page);
+    for (const step of spec.interact || []) {
+      try {
+        await interact(page, step);
+      } catch (err) {
+        failures.push(err.message);
+      }
+    }
+    if (spec.quiz) {
+      const slug = spec.page.replace(/\.html$/, '');
+      await answerQuiz(page, slug, spec.quiz);
+      await page.reload({ waitUntil: 'load', timeout: NAV_TIMEOUT_MS });
+      await page.waitForTimeout(400);
+      await checkMasteryPersisted(page, spec.quiz);
+    }
+  } catch (err) {
+    failures.push(err instanceof AssertionFailure ? err.message : `${err.name}: ${err.message.split('\n')[0]}`);
+  }
+  await context.close();
+  errors.push(...external);
+
+  const allowed = KNOWN_FAILURES[spec.page] || [];
+  const isKnown = (s) => allowed.some((re) => re.test(s));
+  const realErrors = errors.filter((e) => !isKnown(e));
+  const realFailures = failures.filter((f) => !isKnown(f));
+  if (realErrors.length) realFailures.unshift(`${realErrors.length} browser error(s):\n      ${realErrors.slice(0, 10).join('\n      ')}`);
+  return realFailures;
+}
+
+async function main() {
+  const args = parseArgs(process.argv.slice(2));
+  let specs = [...PAGES, ...META_PAGES.map((m) => ({ ...m, meta: true }))];
+  if (args.allPages || args.only) {
+    // Every other served page: topic pages get the checks every topic page
+    // passes (commonChecks); other pages are load-only (errors only).
+    const sampled = new Set(specs.map((s) => s.page));
+    const topics = new Set(topicSlugs().map((t) => `${t}.html`));
+    specs.push(...servedPages(args.root).filter((p) => !sampled.has(p))
+      .map((page) => (topics.has(page) ? { page } : { page, meta: true, loadOnly: true })));
+  }
+  if (args.only) {
+    const name = (s) => s.page.replace(/\.html$/, '');
+    const unknown = args.only.filter((o) => !specs.some((s) => name(s) === o));
+    if (unknown.length) {
+      console.error(`test-browser-smoke: not a served page: ${unknown.join(', ')}`);
+      process.exit(2);
+    }
+    specs = specs.filter((s) => args.only.includes(name(s)));
+  }
+
+  const t0 = Date.now();
+  const server = await startStaticServer(args.root);
+  let browser;
+  try {
+    browser = await chromium.launch({ headless: !args.headed });
+  } catch (err) {
+    console.error(`test-browser-smoke: could not launch Chromium: ${err.message.split('\n')[0]}`);
+    console.error('Install it with: (cd scripts && npx playwright install chromium)');
+    await server.close();
+    process.exit(1);
+  }
+
+  const results = new Map();
+  const queue = [...specs];
+  await Promise.all(Array.from({ length: CONCURRENCY }, async () => {
+    while (queue.length) {
+      const spec = queue.shift();
+      const t = Date.now();
+      const failures = await runPage(browser, server.origin, spec);
+      results.set(spec.page, failures);
+      const ms = Date.now() - t;
+      if (failures.length) {
+        console.log(`FAIL ${spec.page} (${ms} ms)`);
+        for (const f of failures) console.log(`    - ${f}`);
+      } else {
+        console.log(`ok   ${spec.page} (${ms} ms)`);
+      }
+    }
+  }));
+
+  await browser.close();
+  await server.close();
+  const failed = [...results].filter(([, f]) => f.length);
+  const secs = ((Date.now() - t0) / 1000).toFixed(1);
+  if (failed.length) {
+    console.log(`\ntest-browser-smoke: ${failed.length}/${specs.length} page(s) FAILED in ${secs}s: ${failed.map(([p]) => p).join(', ')}`);
+    process.exit(1);
+  }
+  console.log(`\ntest-browser-smoke: all ${specs.length} pages passed in ${secs}s`);
+}
+
+await main();

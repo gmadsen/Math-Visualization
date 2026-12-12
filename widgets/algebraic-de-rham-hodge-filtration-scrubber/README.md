@@ -27,6 +27,6 @@ See [`schema.json`](./schema.json) for the authoritative shape.
 Embed by adding two blocks (or one, when there is no script) to the relevant `content/<topic>.json`:
 
 ```json
-{ "type": "widget",        "slug": "algebraic-de-rham-hodge-filtration-scrubber", "params": { "widgetId": "...", "bodyMarkup": "...", "bodyScript": "..." } },
-{ "type": "widget-script", "slug": "algebraic-de-rham-hodge-filtration-scrubber", "params": { "widgetId": "...", "bodyMarkup": "...", "bodyScript": "..." } }
+{ "type": "widget",        "slug": "algebraic-de-rham-hodge-filtration-scrubber", "params": { "widgetId": "w-hodge-filt-scrub", "bodyMarkup": "...", "bodyScript": "..." } },
+{ "type": "widget-script", "ref": "w-hodge-filt-scrub" }
 ```

@@ -1,7 +1,7 @@
 // Shared script-scanning helpers for the content pipeline.
 //
-// Used by extract-topic.mjs (initial HTML → JSON conversion) and
-// repair-widget-scripts.mjs (post-hoc script-block repair). Both need:
+// Used by repair-widget-scripts.mjs (post-hoc script-block repair), which
+// needs to:
 //   1. Locate every <script>…</script> tag in a string of HTML.
 //   2. Determine which DOM ids a script's body references, so each script
 //      can be paired with its driving widget.

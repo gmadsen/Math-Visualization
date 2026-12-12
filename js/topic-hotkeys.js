@@ -1,6 +1,6 @@
 // Topic-page keyboard shortcuts.
 //
-// Loaded on every topic page via inject-breadcrumb.mjs. Provides three
+// Loaded on every topic page (scripts/lib/topic-shell.mjs). Provides three
 // hotkeys to speed up navigation through a topic:
 //
 //   q   — jump to the next unanswered quiz (first `.quiz` widget whose

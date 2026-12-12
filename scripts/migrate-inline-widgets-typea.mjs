@@ -242,7 +242,7 @@ function migrateTopic(topic) {
         } else {
           // No following script in this raw block — driving script lives
           // elsewhere (typically in a page-bottom <script> bundle inside
-          // rawBodySuffix that handles all widgets together). Migrate just
+          // afterMain that handles all widgets together). Migrate just
           // the markup; bodyScript stays empty for this slug.
           newBlocks.push({
             type: 'widget',

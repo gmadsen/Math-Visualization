@@ -24,8 +24,9 @@ See [`schema.json`](./schema.json) for the authoritative shape. Summary:
 ## Usage
 
 ```json
-{ "type": "widget",        "slug": "symplectic-form-pairing", "params": { ... } },
-{ "type": "widget-script", "slug": "symplectic-form-pairing", "params": { ... } }
+{ "type": "widget",        "slug": "symplectic-form-pairing", "params": { "widgetId": "w-form", ... } },
+{ "type": "widget-script", "ref": "w-form" }
 ```
 
-Both blocks carry the same `params` object.
+The `widget-script` block names its widget by `params.widgetId`; the script
+is rendered from that widget block's `params`.

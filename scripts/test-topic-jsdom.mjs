@@ -20,7 +20,7 @@
 // quiz title host (catches the bug class where `quiz.title` ends up in
 // innerHTML but never reaches typeset()).
 //
-// Local libs (js/*, quizzes/bundle.js, etc.) are loaded by reading them off
+// Local libs (js/*, quizzes/<topic>.js, etc.) are loaded by reading them off
 // disk and replacing matched <script src> tags with inline scripts — jsdom's
 // `resources: 'usable'` would issue real HTTP requests against `file://`
 // which hits jsdom's same-origin restrictions for cross-protocol fetches.
@@ -212,7 +212,7 @@ function readUtf8(absPath) {
   return fileCache.get(absPath);
 }
 
-// Inline every <script src="./js/..."> or <script src="./quizzes/bundle.js">
+// Inline every <script src="./js/..."> or <script src="./quizzes/<topic>.js">
 // (or relative variants) by reading the file off disk. Drop CDN scripts
 // (KaTeX) — we stub their globals.
 const LOCAL_SRC_RE = /<script\b[^>]*\bsrc=["'](\.\/?[^"']+)["'][^>]*>\s*<\/script>/gi;
@@ -480,6 +480,15 @@ for (const file of htmlFiles) {
           typeof w.MVQuiz,
           'object',
           'page has .quiz placeholders but window.MVQuiz is undefined (js/quiz.js missing or failed)',
+        );
+        // The page must load exactly its own per-topic bank script — that is
+        // what makes quizzes work under file://, where quiz.js's fetch()
+        // fallback is blocked.
+        const topic = file.replace(/\.html$/, '');
+        assert.deepEqual(
+          Object.keys(w.MVQuizBank || {}),
+          [topic],
+          `window.MVQuizBank should hold only this page's bank (quizzes/${topic}.js) — run node scripts/build-quizzes-bundle.mjs if it is missing`,
         );
         // MVQuiz.init reads MVQuizBank synchronously when the bundle is loaded
         // (which it is, since we inlined it). After that the placeholders

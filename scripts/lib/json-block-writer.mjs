@@ -8,15 +8,12 @@
 // scripts a way to mutate the JSON instead, so their output survives the
 // round-trip.
 //
-// Scope.  Four idempotent JSON mutations:
+// Scope.  Two idempotent JSON mutations:
 //   - upsertFencedBlock  insert/replace a fenced raw-HTML block inside a
 //                        named section's blocks[]
 //   - stripFencedBlock   remove a fenced raw block by name
-//   - ensureCss          ensure a CSS rule lives inside doc.rawHead's
-//                        <style> block (add-only — see updateCss for an
-//                        update-aware sibling)
-//   - updateCss          insert/replace a fenced CSS region inside
-//                        doc.rawHead's <style> block (rule-update aware)
+// Topic-page CSS lives in css/topic.css (shared) or the doc's `css` field
+// (per topic), not in anything these helpers touch.
 // Plus thin loaders/savers (`loadTopicContent`, `saveTopicContent`) that
 // match the on-disk byte format (`JSON.stringify(doc, null, 2) + '\n'`).
 //
@@ -354,143 +351,4 @@ export function stripFencedBlock(doc, anchor, fenceName) {
   if (idx < 0) return { changed: false };
   section.blocks.splice(idx, 1);
   return { changed: true };
-}
-
-// ---------------------------------------------------------------------------
-// rawHead CSS injection.
-// ---------------------------------------------------------------------------
-
-/**
- * Ensure a CSS rule is present in `doc.rawHead`'s <style> block.
- *
- * If `selectorRegex` already matches anywhere in `doc.rawHead`, no-op.
- * Otherwise splice `cssText` immediately before the first `</style>`,
- * followed by a single newline.  Mutates `doc.rawHead` in place.
- *
- * **This is an add-only convenience.**  If the selector is already
- * present, the existing rule's *content* is left alone — there is no way
- * to update it through this API.  If you need the rule to track an
- * authoritative source (i.e. updates should overwrite an existing rule,
- * not silently no-op), use {@link updateCss} instead, which operates on
- * a CSS-comment-fenced region.
- *
- * Returns `{ changed }`.
- *
- * Throws if `doc.rawHead` is missing a `</style>` tag — that would be a
- * malformed source document, not a writer-input issue.
- */
-export function ensureCss(doc, selectorRegex, cssText) {
-  if (!doc || typeof doc.rawHead !== 'string') {
-    throw new Error('ensureCss: doc.rawHead must be a string');
-  }
-  if (!(selectorRegex instanceof RegExp)) {
-    throw new Error('ensureCss: selectorRegex must be a RegExp');
-  }
-  if (selectorRegex.test(doc.rawHead)) {
-    return { changed: false };
-  }
-  const closeIdx = doc.rawHead.search(/<\/style>/i);
-  if (closeIdx < 0) {
-    throw new Error('ensureCss: doc.rawHead has no </style>');
-  }
-  doc.rawHead =
-    doc.rawHead.slice(0, closeIdx) + cssText + '\n' + doc.rawHead.slice(closeIdx);
-  return { changed: true };
-}
-
-// ---------------------------------------------------------------------------
-// Fenced CSS region — rule-update aware.
-// ---------------------------------------------------------------------------
-
-function cssFenceBegin(name) {
-  return `/* ${name}-auto-begin */`;
-}
-function cssFenceEnd(name) {
-  return `/* ${name}-auto-end */`;
-}
-
-const cssFenceRegionReCache = new Map();
-function cssFenceRegionRe(name) {
-  let re = cssFenceRegionReCache.get(name);
-  if (!re) {
-    re = new RegExp(
-      '/\\*\\s*' + escapeRe(name) + '-auto-begin\\s*\\*/[\\s\\S]*?/\\*\\s*' +
-        escapeRe(name) + '-auto-end\\s*\\*/',
-    );
-    cssFenceRegionReCache.set(name, re);
-  }
-  return re;
-}
-
-/**
- * Insert or update a fenced CSS region inside `doc.rawHead`'s <style>
- * block.  Mirrors {@link upsertFencedBlock} but uses CSS-comment fences
- * (`/* fenceName-auto-begin *​/ … /* fenceName-auto-end *​/`) so the
- * tokens are valid inside a `<style>` element.
- *
- * Behaviour:
- *
- *   - If the fenced region already exists in `doc.rawHead`, replace its
- *     contents with `cssText` (wrapped between the begin/end fence
- *     comments).  Returns action `'updated'` on byte change, `'noop'` on
- *     idempotent re-run.
- *   - If the fenced region is absent, splice the wrapped block in
- *     immediately before the first `</style>`, followed by a newline.
- *     Returns action `'inserted'`.
- *
- * Unlike {@link ensureCss}, callers do NOT pass a selector regex — the
- * fence name itself is the identity, so the rule's selector list and
- * body can change freely between runs without leaving the previous rule
- * orphaned in the head.
- *
- * Returns `{ changed, action }` with `action ∈ 'inserted' | 'updated' |
- * 'noop'` and `changed === false` iff `action === 'noop'`.
- *
- * Throws if `doc.rawHead` is not a string, `fenceName` is empty, or the
- * insert path is taken and `doc.rawHead` has no `</style>` tag.
- */
-export function updateCss(doc, fenceName, cssText) {
-  if (!doc || typeof doc.rawHead !== 'string') {
-    throw new Error('updateCss: doc.rawHead must be a string');
-  }
-  if (typeof fenceName !== 'string' || !fenceName) {
-    throw new Error('updateCss: fenceName must be a non-empty string');
-  }
-  if (typeof cssText !== 'string') {
-    throw new Error('updateCss: cssText must be a string');
-  }
-
-  const wrapped = `${cssFenceBegin(fenceName)}\n${cssText}\n${cssFenceEnd(fenceName)}`;
-
-  const regionRe = cssFenceRegionRe(fenceName);
-  const m = regionRe.exec(doc.rawHead);
-  if (m) {
-    if (m[0] === wrapped) {
-      return { changed: false, action: 'noop' };
-    }
-    doc.rawHead =
-      doc.rawHead.slice(0, m.index) + wrapped + doc.rawHead.slice(m.index + m[0].length);
-    return { changed: true, action: 'updated' };
-  }
-
-  // Detect a malformed/orphan fence: begin token present but no matching end.
-  // Without this guard, the function would silently fall through to the
-  // insert path below and splice a fresh fence pair, leaving the orphan
-  // begin behind — turning a malformed input into corrupt output.
-  // Surface it to the caller so the malformation is visible.
-  const beginRe = new RegExp(`\\/\\*\\s*${escapeRe(fenceName)}-auto-begin\\s*\\*\\/`);
-  const endRe = new RegExp(`\\/\\*\\s*${escapeRe(fenceName)}-auto-end\\s*\\*\\/`);
-  if (beginRe.test(doc.rawHead) || endRe.test(doc.rawHead)) {
-    throw new Error(
-      `updateCss: malformed fence — '${fenceName}' has a begin or end token but not both (or they're out of order). Refusing to write to avoid leaving the orphan token in place. Clean rawHead manually before calling updateCss.`
-    );
-  }
-
-  const closeIdx = doc.rawHead.search(/<\/style>/i);
-  if (closeIdx < 0) {
-    throw new Error('updateCss: doc.rawHead has no </style>');
-  }
-  doc.rawHead =
-    doc.rawHead.slice(0, closeIdx) + wrapped + '\n' + doc.rawHead.slice(closeIdx);
-  return { changed: true, action: 'inserted' };
 }

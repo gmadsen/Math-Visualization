@@ -21,10 +21,13 @@
 
 set -eu
 
-# Only run if a topic .html or its content/*.json is staged. If neither
-# touched, no roundtrip risk — skip the check.
-CHANGED=$(git diff --cached --name-only --diff-filter=ACMR \
-  | grep -E '^(content/[^/]+\.json|[^/]+\.html)$' \
+# The render reads far more than the topic's own JSON: the page template and
+# its libs, every widgets/*/index.mjs, js/widget-*.js (scanned for runtime
+# globals), tours.html, concepts/sections.json, … An allowlist of those inputs
+# goes stale silently whenever the template grows a new one, so run on every
+# commit except documentation-only ones (Markdown can't feed the render).
+CHANGED=$(git diff --cached --name-only --diff-filter=ACMRD \
+  | grep -vE '\.md$' \
   || true)
 
 if [ -z "$CHANGED" ]; then
@@ -45,12 +48,11 @@ if ! node scripts/test-roundtrip.mjs > /tmp/mvnb-precommit-roundtrip.log 2>&1; t
   sed 's/^/  /' /tmp/mvnb-precommit-roundtrip.log
   echo
   echo "If you edited a <topic>.html directly:"
-  echo "  • discard the HTML edits and reapply them as JSON changes, OR"
-  echo "  • run \`node scripts/extract-topic.mjs <topic>\` to backport the HTML into the JSON,"
-  echo "  • then run \`node scripts/rebuild.mjs --fix\` to regenerate the HTML canonically."
+  echo "  • discard the HTML edits and reapply them to content/<topic>.json (section"
+  echo "    markup) or scripts/lib/topic-shell.mjs (anything outside the sections)."
   echo
-  echo "If you edited a content/<topic>.json:"
-  echo "  • run \`node scripts/rebuild.mjs --fix\` to rewrite the HTML, then re-stage both files."
+  echo "If you edited a content/<topic>.json or the page template:"
+  echo "  • run \`node scripts/rebuild.mjs\` to rewrite the HTML, then re-stage the result."
   echo
   echo "If you know the roundtrip is fine and want to override this gate:"
   echo "  git commit --no-verify"

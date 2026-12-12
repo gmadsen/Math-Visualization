@@ -24,8 +24,9 @@ See [`schema.json`](./schema.json) for the authoritative shape. Summary:
 ## Usage
 
 ```json
-{ "type": "widget",        "slug": "pde-sobolev-embedding", "params": { ... } },
-{ "type": "widget-script", "slug": "pde-sobolev-embedding", "params": { ... } }
+{ "type": "widget",        "slug": "pde-sobolev-embedding", "params": { "widgetId": "w-embed", ... } },
+{ "type": "widget-script", "ref": "w-embed" }
 ```
 
-Both blocks carry the same `params` object.
+The `widget-script` block names its widget by `params.widgetId`; the script
+is rendered from that widget block's `params`.

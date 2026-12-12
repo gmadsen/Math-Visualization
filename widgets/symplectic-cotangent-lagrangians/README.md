@@ -24,8 +24,9 @@ See [`schema.json`](./schema.json) for the authoritative shape. Summary:
 ## Usage
 
 ```json
-{ "type": "widget",        "slug": "symplectic-cotangent-lagrangians", "params": { ... } },
-{ "type": "widget-script", "slug": "symplectic-cotangent-lagrangians", "params": { ... } }
+{ "type": "widget",        "slug": "symplectic-cotangent-lagrangians", "params": { "widgetId": "w-lag", ... } },
+{ "type": "widget-script", "ref": "w-lag" }
 ```
 
-Both blocks carry the same `params` object.
+The `widget-script` block names its widget by `params.widgetId`; the script
+is rendered from that widget block's `params`.

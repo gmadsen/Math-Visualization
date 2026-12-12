@@ -27,6 +27,6 @@ See [`schema.json`](./schema.json) for the authoritative shape.
 Embed by adding two blocks to the relevant `content/<topic>.json`:
 
 ```json
-{ "type": "widget",        "slug": "deformation-theory-curve-sandbox", "params": { "widgetId": "...", "bodyMarkup": "...", "bodyScript": "..." } },
-{ "type": "widget-script", "slug": "deformation-theory-curve-sandbox", "params": { "widgetId": "...", "bodyMarkup": "...", "bodyScript": "..." } }
+{ "type": "widget",        "slug": "deformation-theory-curve-sandbox", "params": { "widgetId": "w-curve-sandbox", "bodyMarkup": "...", "bodyScript": "..." } },
+{ "type": "widget-script", "ref": "w-curve-sandbox" }
 ```

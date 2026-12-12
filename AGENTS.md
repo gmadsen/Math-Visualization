@@ -7,9 +7,13 @@ Read this file before making any change to the repository. Read [`PLAN.md`](./PL
 ## First-time setup per clone
 
 ```bash
-git config core.hooksPath .githooks   # enable the pre-commit roundtrip guard
-npm ci --prefix scripts               # install build-time deps (ajv, node-html-parser)
+git config core.hooksPath .githooks          # enable the pre-commit roundtrip guard
+npm ci --prefix scripts                      # build + test deps (ajv, node-html-parser, jsdom, playwright, katex)
+node scripts/rebuild.mjs --build-outputs     # generate the untracked data files every page loads
+(cd scripts && npx playwright install chromium)   # once per machine, for the browser tests
 ```
+
+The generated files (`concepts/bundle.js`, `widgets/bundle.js`, `quizzes/<topic>.js`, `search-index.json`, `recent-updates.{js,json}`, `changelogs/<page>.js`, `audits/coverage-stats.md`) are gitignored build outputs. Until they exist, pages fail to load their concept graph and quizzes — including over `file://`. Any full `node scripts/rebuild.mjs` also builds them.
 
 The hooks directory is versioned, so updates propagate with `git pull`. Bypass a hook with `git commit --no-verify` if you know what you're doing. The `scripts/` lockfile is committed; CI runs the same `npm ci` step.
 
@@ -19,20 +23,20 @@ The hooks directory is versioned, so updates propagate with `git pull`. Bypass a
 
 ```bash
 node scripts/rebuild.mjs              # full chain in fix-mode (writes derived files)
-node scripts/rebuild.mjs --no-fix     # CI mirror — strict, fails on any drift
+node scripts/rebuild.mjs --no-fix     # CI's content gate — strict; never modifies a tracked file, fails on any drift
 ```
 
-Per-step invocation and the full step enumeration are documented under § "Registering a new page" below. Direct edits to `<topic>.html` get overwritten on the next rebuild — to backport a legitimate HTML edit, run `node scripts/extract-topic.mjs <topic>` first to update the JSON.
+Step list and `--only <step>`: [`scripts/README.md`](./scripts/README.md) § "All-in-one verification". Direct edits to `<topic>.html` get overwritten on the next rebuild — make them in `content/<topic>.json`, or in the shared page template [`scripts/lib/topic-shell.mjs`](./scripts/lib/topic-shell.mjs) for anything outside the sections.
 
 Scaffolders for the two common "add a new thing" flows: [`scripts/new-topic.mjs <slug> <section>`](./scripts/new-topic.mjs) (new topic page) and [`scripts/new-widget.mjs <slug>`](./scripts/new-widget.mjs) (new widget registry entry). Prefer them over hand-authoring the multi-step boilerplate.
 
-**Before adding a widget to a page, consult [`widgets/README.md`](./widgets/README.md) § "Choosing a widget when authoring a topic"** as the menu of available shared renderers. The corpus today is heavily skewed toward `button-stepper`; the registry has slug variety (proof-scrubber, parametric-plot, surface-viewer, recurrence-plotter, lattice-visualizer, modular-arithmetic-clock, constraint-bifurcation-explorer, counterexample-explorer, inline-code-cell, etc.) intended to be reached for when the gesture matches. `audits/coverage-stats.md` § "Per-slug registry adoption" shows which slugs are under-adopted, and its § "Gesture-variety watchlist" lists topics that are widget-rich but have **no direct-manipulation gesture** (all scrub/pick) — the active program (see PLAN.md § "Widget-variety program") works that list down by adding one genuine manipulation gesture per topic, either a bespoke registry widget or a `bodyScript` on a shared drag/flow/graph-edit engine (`draggable-points-2d` / `vector-field-flow-2d` / `graph-edit-2d`).
+**Before adding a widget to a page, consult [`widgets/README.md`](./widgets/README.md) § "Choosing a widget when authoring a topic"** as the menu of available shared renderers. The corpus is heavily skewed toward `button-stepper` and `slider-svg-2d`; the registry has slug variety (proof-scrubber, parametric-plot, surface-viewer, recurrence-plotter, lattice-visualizer, modular-arithmetic-clock, constraint-bifurcation-explorer, counterexample-explorer, inline-code-cell, etc.) intended to be reached for when the gesture matches. `audits/coverage-stats.md` (generated locally by `rebuild.mjs`, not committed) § "Per-slug registry adoption" shows which slugs are under-adopted, and its § "Gesture-variety watchlist" lists topics that are widget-rich but have **no direct-manipulation gesture** (all scrub/pick) — see PLAN.md § "Widget-variety program" for which of those are worth a new gesture (one per topic, either a bespoke registry widget or a `bodyScript` on a shared drag/flow/graph-edit engine: `draggable-points-2d` / `vector-field-flow-2d` / `graph-edit-2d`).
 
 ## Project goal
 
-A single-file, interactive graduate-mathematics notebook in the spirit of 3Blue1Brown for aesthetic and Brilliant.org for pedagogy:
+An interactive graduate-mathematics notebook in the spirit of 3Blue1Brown for aesthetic and Brilliant.org for pedagogy:
 
-- Each topic is one self-contained HTML file (embedded CSS + JS, KaTeX from CDN, hand-written SVG widgets).
+- Each topic is one static HTML page rendered from `content/<topic>.json` by a shared template; pages share `css/` and `js/` files and load KaTeX from a CDN. No framework, no runtime build step: after `rebuild.mjs --build-outputs` the repo works from a static server or by double-clicking (`file://`).
 - Every major concept has a toy you can poke: a slider, a clickable diagram, a live computation.
 - Every page ends concepts with a short quiz. Passing the quiz marks the concept *mastered*.
 - Mastery is tracked locally and gates downstream concepts on [`pathway.html`](./pathway.html) (locked → ready → mastered), exactly like Brilliant's progression.
@@ -42,103 +46,100 @@ A single-file, interactive graduate-mathematics notebook in the spirit of 3Blue1
 ```
 index.html                    landing page with section grid
 pathway.html                  capstone prerequisite explorer
-<topic>.html                  one self-contained page per topic
-concepts/                     concept graph JSONs + index.json + sections.json (topic→subject) + capstones.json + bundle.js
-quizzes/                      quiz bank JSONs + bundle.js
-content/                      per-topic block-level JSON (raw / widget / widget-script / quiz)
+<topic>.html                  one page per topic, rendered from content/<topic>.json (never edit by hand)
+content/                      per-topic page source: { topic, title, hero, sections, css?, helpers?, katexMacros?, intro?, afterMain? }
+concepts/                     concept graph JSONs + index.json + sections.json (topic→subject) + capstones.json
+quizzes/                      quiz bank JSONs (quizzes/<topic>.js are generated)
 widgets/                      widget registry: schema.json + index.mjs + README.md per slug
-schemas/                      JSON Schemas for concept graph + quiz banks
-audits/                       generated graph-health reports (TSV + Markdown summary)
-js/                           progress + quiz core (progress.js, quiz.js) plus per-page UX modules (sidetoc, theme-toggle, display-prefs, katex-select, breadcrumb, glossary-popover, onboarding, topic-hotkeys, topic-lineage) and per-widget runtime libraries (widget-*.js)
-scripts/                      validators, audits, bundle builders, packaging
-scripts/lib/                  shared libs: content-model, audit-utils (incl. parseTopicHtmlSafe), html-walk, ajv, widget-instances, script-scan, json-block-writer, html-injector
-.github/workflows/verify.yml  CI entry point
+schemas/                      JSON Schemas for concept graph, quiz banks and content/<topic>.json
+css/                          topic.css (topic-page styles + palette), notebook.css, theme-light.css, print.css
+js/                           page-helpers.js / page-helpers-3d.js (page-global helpers), progress + quiz core (progress.js, quiz.js), per-page UX modules (sidetoc, theme-toggle, display-prefs, katex-select, breadcrumb, glossary-popover, onboarding, topic-hotkeys, topic-lineage, tour-banner, changelog) and per-widget runtime libraries (widget-*.js)
+scripts/                      build, validation, audit and test scripts (the "build system"); not served
+scripts/lib/                  shared libs: topic-shell (page template), render-doc, content-model, audit-utils, html-walk, ajv, widget-instances, site-files, static-server, offline-katex, …
+audits/                       generated reports (graph health, coverage stats) + dated historical audits
+.github/workflows/            verify.yml (content gate) and site.yml (build, browser-test, deploy)
 AGENTS.md                     this file
 PLAN.md                       forward priorities and next tasks
 ```
 
-Vanilla HTML/CSS/JS, no framework. `scripts/` is the "build system": small Node scripts that (a) flatten `concepts/*.json` and `quizzes/*.json` into `*/bundle.js` so `file://` double-click opens still work (browsers block `fetch()` of local JSON), (b) idempotently insert forward/reverse cross-reference asides into topic pages, or (c) validate the concept graph. CI ([`.github/workflows/verify.yml`](./.github/workflows/verify.yml)) runs `node scripts/rebuild.mjs --no-fix` on every push and PR.
+Vanilla HTML/CSS/JS, no framework. `scripts/` is the build system: small Node scripts that render topic pages from `content/*.json`, build the generated data files (`file://` needs them because browsers block `fetch()` of local JSON), insert cross-reference asides into content, and validate everything. CI: [`verify.yml`](./.github/workflows/verify.yml) runs `node scripts/rebuild.mjs --no-fix` on every push and PR; [`site.yml`](./.github/workflows/site.yml) builds the deployable site with `scripts/build-site.mjs`, runs the all-pages browser smoke test against it, and deploys that same artifact from `main`.
 
-**Full script catalog: [`scripts/README.md`](./scripts/README.md)** — one row per `.mjs`, grouped by role (orchestration, builders, repair tools, injectors, validators, advisory audits, tests). The categories at a glance:
+**Full script catalog: [`scripts/README.md`](./scripts/README.md)** — one row per `.mjs`, grouped by role. The categories at a glance:
 
-- **Quality gates** (`validate-concepts`, `validate-katex`, `validate-schema`, `validate-widget-params`, `validate-meta-pages`, `validate-recent-updates`, `audit-concept-latex`, `test-widget-renderers`, `test-widget-hydration`, `test-gesture-engines`, `smoke-test`, `test-roundtrip`, `audit-callbacks`, `audit-starter-concepts`) — non-zero on failure; CI fails.
-- **Injectors / fixers** that mutate content idempotently (`audit-callbacks --fix`, `inject-used-in-backlinks --fix`, `inject-breadcrumb --fix`, `inject-display-prefs --fix`, `inject-index-stats --fix`, `inject-changelog-footer`, `fix-a11y --fix`, `color-vars --fix`, `wire-katex-select --fix`, `repair-widget-scripts`).
-- **Builders** that produce derived files (`build-concepts-bundle`, `build-quizzes-bundle`, `build-widgets-bundle`, `build-search-index`, `build-section-indexes`, `extract-topic`, `render-topic`, `package-offline`, `new-topic`, `new-widget`).
-- **Advisory audits** that exit 0 (most print to stdout; `stats-coverage`, `audit-graph-health`, and `audit-starter-concepts` also write under `audits/`): `audit-stale-blurbs`, `audit-blurb-question-alignment`, `audit-worked-examples`, `audit-cross-topic-prereqs`, `audit-inline-links`, `audit-backlinks`, `audit-notation`, `audit-widget-interactivity`, `audit-accessibility` (now also covers SVG `viewBox`), `audit-cross-page-consistency`, `audit-bundle-staleness`, `audit-draft-index-cards`, `audit-doc-drift`, `audit-canvas-stub`, `audit-slug-flavored-titles`.
-- **Tests** (`test-offline-bundle`, `test-mobile-perf`).
-- **Shared libraries** in `scripts/lib/` — [`content-model.mjs`](./scripts/lib/content-model.mjs) (`loadContentModel()` returns memoized `concepts`, `quizBanks`, `byPrereq`, `crossTopicEdges`, `ownerOf`, etc.); [`audit-utils.mjs`](./scripts/lib/audit-utils.mjs) (regex helpers + `parseTopicHtmlSafe()` and `recoverDroppedNodes()` for the parser silent-drop workaround); [`html-walk.mjs`](./scripts/lib/html-walk.mjs) (`matchClose`, `balancedRange`); [`ajv.mjs`](./scripts/lib/ajv.mjs) (`makeAjv()`); [`widget-instances.mjs`](./scripts/lib/widget-instances.mjs) (registry widget instances + fixtures, raw `params` for the widget test suite); plus `script-scan.mjs`, `json-block-writer.mjs`, `html-injector.mjs`. New audits import these rather than re-parsing JSON.
+- **Quality gates** in the rebuild chain (`validate-concepts`, `validate-katex`, `validate-schema`, `validate-widget-params`, `validate-meta-pages`, `validate-tour-anchors`, `audit-concept-latex`, `test-widget-renderers`, `test-widget-hydration`, `test-gesture-engines`, `test-topic-jsdom`, `smoke-test`, `test-roundtrip`, `audit-callbacks`, `audit-doc-drift`, plus unit tests) — non-zero on failure; CI fails.
+- **Fixers** that write content idempotently (`audit-callbacks --fix`, `inject-used-in-backlinks --fix`, `inject-index-stats --fix`, `fix-a11y --fix`, `color-vars --fix`, `repair-widget-scripts`).
+- **Builders** (`build-concepts-bundle`, `build-quizzes-bundle`, `build-widgets-bundle`, `build-search-index`, `build-recent-updates`, `build-changelogs`, `build-section-indexes`, `build-section-map`, `render-topic`, `build-site`, `package-offline`, `new-topic`, `new-widget`).
+- **Advisory audits** that exit 0 (most print to stdout; `stats-coverage`, `audit-graph-health`, and `audit-starter-concepts` also write under `audits/`), e.g. `audit-stale-blurbs`, `audit-worked-examples`, `audit-cross-topic-prereqs`, `audit-inline-links`, `audit-accessibility`, `audit-draft-index-cards`.
+- **Browser tests**, outside the rebuild chain: `test-browser-smoke` (real Chromium), `visual-snapshot` (whole-corpus before/after diff). (`test-offline-bundle` checks the offline zip as a rebuild step; it needs `zip`.)
+- **Shared libraries** in `scripts/lib/` — [`content-model.mjs`](./scripts/lib/content-model.mjs) (`loadContentModel()` returns memoized `concepts`, `quizBanks`, `byPrereq`, `crossTopicEdges`, `ownerOf`, etc.); [`audit-utils.mjs`](./scripts/lib/audit-utils.mjs) (regex helpers + `parseTopicHtmlSafe()` and `recoverDroppedNodes()` for the parser silent-drop workaround); [`html-walk.mjs`](./scripts/lib/html-walk.mjs) (`matchClose`, `balancedRange`); [`ajv.mjs`](./scripts/lib/ajv.mjs) (`makeAjv()`); [`widget-instances.mjs`](./scripts/lib/widget-instances.mjs) (registry widget instances + fixtures, raw `params` for the widget test suite); [`json-block-writer.mjs`](./scripts/lib/json-block-writer.mjs) (load/save content JSON, fenced-block upsert). New audits import these rather than re-parsing JSON.
 
 One CLI front door: `node scripts/cli.mjs <space-separated-command>` routes by longest-prefix match (`cli.mjs audit backlinks` → `scripts/audit-backlinks.mjs`). Individual scripts remain directly callable; `rebuild.mjs` doesn't go through the CLI so CI stays dependency-free.
 
 ## Structured content pipeline
 
-Alongside the handwritten topic HTML, every topic now has a structured counterpart under `content/<topic>.json`. This is a block-level decomposition of the page — an ordered array of `raw`, `widget`, `widget-script`, and `quiz` blocks. `raw` blocks are HTML strings copied verbatim; `widget` blocks reference an entry in the widget registry by `slug` and carry a `params` object; `widget-script` blocks hold the `<script>` tail that wires a widget up; `quiz` blocks name the concept id whose quiz placeholder belongs at that position. All 211 registered topics are extracted.
+Every topic page is rendered from `content/<topic>.json` (shape enforced by `schemas/topic-content.schema.json` via `validate-schema.mjs`; unknown top-level keys fail). Its per-topic fields are `title`, `hero` (the `<section class="hero">` markup), optional `intro` and `afterMain` markup, optional page-specific `css`, `helpers` (top-of-body JS shared by that page's widget scripts) and `katexMacros`, and `sections`: an ordered array of `{ id, blocks }`, where each block is `raw` (HTML copied verbatim), `widget` (a registry `slug` + `params`), `widget-script` (the `<script>` that drives a widget), or `quiz` (a concept's quiz placeholder).
 
-Two scripts round-trip between HTML and JSON:
+[`scripts/render-topic.mjs`](./scripts/render-topic.mjs) reads `content/<topic>.json` and emits the HTML: the shared page template in [`scripts/lib/topic-shell.mjs`](./scripts/lib/topic-shell.mjs) around the topic's sections. The template renders everything that is the same on every page or derivable from another source — `<head>` and script tags, top nav with auto-generated TOC, sidetoc mount, `<body>` attributes, "Featured in tours" aside, `MVQuiz.init`, changelog loader. **Adding a page-level feature means editing the template (plus shared `css/`/`js/` files) and running `node scripts/rebuild.mjs` — no content edits, no injector.**
 
-- [`scripts/extract-topic.mjs`](./scripts/extract-topic.mjs) — parses `<topic>.html` into the block array and writes `content/<topic>.json`.
-- [`scripts/render-topic.mjs`](./scripts/render-topic.mjs) — the reverse: reads `content/<topic>.json` and emits the HTML bytes.
+The hard invariant is **byte-identical round-trip**: for every topic, `render-topic(<topic>.json)` must equal the on-disk `<topic>.html` exactly. [`scripts/test-roundtrip.mjs`](./scripts/test-roundtrip.mjs) enforces this: `rebuild.mjs` (fix mode) passes `--fix`, which rewrites drifted HTML from the JSON; `rebuild.mjs --no-fix` (CI) fails on drift. HTML is never a source — there is no HTML→JSON tool. The workflow: edit `content/<topic>.json` (or the template), run `node scripts/rebuild.mjs`, commit both.
 
-The hard invariant is **byte-identical round-trip**: for every topic, `render-topic(<topic>.json)` must equal the on-disk `<topic>.html` exactly. [`scripts/test-roundtrip.mjs`](./scripts/test-roundtrip.mjs) enforces this.
-
-As of 2026-04-24 **`content/<topic>.json` is the source of truth.** `rebuild.mjs` (default, fix mode) now passes `--fix` to `test-roundtrip.mjs`, which overwrites `<topic>.html` with the rendered output when drift is detected. `rebuild.mjs --no-fix` (CI) is still strict: any drift fails the build, so a hand-edited HTML without a matching JSON update breaks CI. The practical workflow is: edit `content/<topic>.json`, run `node scripts/rebuild.mjs` (local), commit both. Direct edits to `<topic>.html` get overwritten on the next rebuild — prefer `extract-topic.mjs` to backport legitimate HTML edits into the JSON side when that's actually what you need, but the normal flow is JSON-first.
-
-A pre-commit hook at [`.githooks/pre-commit`](./.githooks/pre-commit) guards this invariant locally: when a topic HTML or its content JSON is staged, it runs `scripts/test-roundtrip.mjs` and fails the commit on drift, printing the exact remediation steps. Enable once per clone with `git config core.hooksPath .githooks` (the hooks directory is versioned so updates propagate with `git pull`). Bypass with `git commit --no-verify` if you know what you're doing.
+A pre-commit hook at [`.githooks/pre-commit`](./.githooks/pre-commit) guards this invariant locally: on every commit that isn't Markdown-only it runs `scripts/test-roundtrip.mjs` and fails the commit on drift, printing the remediation steps.
 
 Widgets live in a registry at `widgets/<slug>/` with three files:
 
 - `schema.json` — JSON Schema 2020-12 for the widget's `params`.
-- `index.mjs` — exports `renderMarkup(params)` and `renderScript(params)`, pure functions that produce the exact bytes a handwritten page would inline.
+- `index.mjs` — exports `renderMarkup(params)` and `renderScript(params)`, pure functions that produce the widget's HTML bytes.
 - `README.md` — param reference.
 
-See [`widgets/README.md`](./widgets/README.md) for the current registry and the rules for adding a new entry. [`scripts/build-widgets-bundle.mjs`](./scripts/build-widgets-bundle.mjs) flattens every `widgets/<slug>/schema.json` into `widgets/bundle.js` for `file://` consumers (mirrors the concepts/quizzes bundle pattern). Because widgets are schema-described, non-HTML frontends can consume the same `content/<topic>.json` — see `examples/react-consumer/` for a proof-of-concept React renderer.
+**What the registry is:** a catalog of mostly bespoke toys with shared chrome and schema-checked parameters — not a data-only abstraction. Most slugs are used once, and about four in five widget instances carry an opaque `bodyScript`/`bodyMarkup` string; new widgets are not required to be script-free. What makes corpus-wide widget changes cheap is the shared page runtime (`js/page-helpers*.js`, `css/topic.css`, the template) and the shared renderers' chrome. So: pick an existing shared renderer or gesture engine first ([`widgets/README.md`](./widgets/README.md)); when none fits, a new slug with a script body is fine. `examples/react-consumer/` renders exactly one structured widget (`composition-explorer`) from its schema + params — a proof that structured slugs are portable, not a second frontend for the corpus.
 
-When a widget's driving `<script>` is inlined in a trailing `rawBodySuffix` block rather than in an adjacent `widget-script` block, [`scripts/repair-widget-scripts.mjs`](./scripts/repair-widget-scripts.mjs) splits it back out by DOM-id reference matching (bail-out safe: only acts when the script references exactly one widget's ids). This preserves byte-identity while exposing the widget ↔ script pairing to the migration pipeline, without the destructive wholesale re-extract.
+[`scripts/build-widgets-bundle.mjs`](./scripts/build-widgets-bundle.mjs) flattens every `widgets/<slug>/schema.json` into the generated `widgets/bundle.js`. [`scripts/repair-widget-scripts.mjs`](./scripts/repair-widget-scripts.mjs) splits a widget's driving `<script>` out of a `raw` block into its own `widget-script` block by DOM-id reference matching (bail-out safe: only acts when the script references exactly one widget's ids).
 
 The canonical way for audit scripts to read content is [`scripts/lib/content-model.mjs`](./scripts/lib/content-model.mjs). A single `loadContentModel()` call returns a memoized normalized model: `concepts`, `quizBanks`, `byPrereq`, `crossTopicEdges`, `ownerOf`, parsed topic HTML, and more. Shared helpers live in [`scripts/lib/audit-utils.mjs`](./scripts/lib/audit-utils.mjs). When walking topic HTML by `<section id>`, prefer `parseTopicHtmlSafe()` over `parseHtml()` directly — `node-html-parser` silently drops two known sections, and the helper plus `recoverDroppedNodes()` close the gap. New audits should consume these rather than re-parsing JSON or HTML.
 
 ## Style reference — always read first
 
-Before drafting a new page or editing widget code, **read [`category-theory.html`](./category-theory.html)** end-to-end. It is the canonical style template:
+Before drafting or editing a page, read **[`content/category-theory.json`](./content/category-theory.json)** — the canonical example of hero, numbered sections, widget blocks and quiz placement — or its prose-only view, `node scripts/read-prose.mjs category-theory`, and look at the rendered `category-theory.html` in a browser. Conventions it shows:
 
-- `<head>` block (KaTeX loader, `:root` CSS variables, widget/readout/note classes, sticky sidebar TOC)
-- Helper `<script>` block at the top of `<body>` with `$`, `$$`, `SVG`, `ensureArrow`, `drawArrow`, `drawNode`
-- `<nav class="toc">` + `<aside class="sidetoc">` pattern
 - `<section class="hero">` with `<h1>` + `<p class="sub">`
-- Numbered `<h2>` sections (`1. …`, `2. …`) each with a worked widget
+- Numbered `<h2>` sections (`1. …`, `2. …`), each a `<section id="…">` with a worked widget and a quiz placeholder
+- Widget chrome (`.widget`, `.hd`, `.readout`, …) and color tokens
 
-When parallelizing: every agent spawned to draft or edit a page must read `category-theory.html` first so tone, markup, and helpers stay consistent across the notebook.
+You do not write the `<head>`, nav, sidetoc, helper scripts or footer — the template supplies them. Shared styles are in [`css/topic.css`](./css/topic.css); page-global helpers in [`js/page-helpers.js`](./js/page-helpers.js).
+
+When parallelizing: every agent spawned to draft or edit a page must read `content/category-theory.json` first so tone and markup stay consistent across the notebook.
 
 ## Common pitfalls — read once, then refer back
 
 Recurring gotchas collected from real fan-outs. Skim this list before editing; revisit after a test failure. Each item has a section below that goes deeper, but this is the pre-flight checklist.
 
 - **Three-tier quiz schema** — each concept entry in `quizzes/<topic>.json` carries a `questions` array (v1 tier) and may carry a `hard` sibling array and/or an `expert` sibling array. `MVProgress` tracks `v1`, `hard`, and `expert` independently; `js/quiz.js` unlocks `hard` after v1 mastery and `expert` after hard mastery. When authoring any higher-tier bank, drop it under the same concept key, not a separate file.
-- **Anchor contract (silent 404)** — every `concepts/<topic>.json` concept's `anchor` must match an `id="…"` on the corresponding `<section>` in the topic HTML. Mismatches don't throw; the deep-link just doesn't jump. `scripts/smoke-test.mjs` refuses to exit 0 if any anchor drifts.
-- **Quiz bundle order** — after editing `quizzes/*.json` or `concepts/*.json`, **always** run both `node scripts/build-quizzes-bundle.mjs` and `node scripts/build-concepts-bundle.mjs`. Browsers block `fetch()` of local JSON over `file://` (the double-click flow); without a fresh bundle, double-click opens "could not load" silently and pathway state desyncs.
-- **Callback idempotency** — `scripts/audit-callbacks.mjs --fix` inserts `<aside class="callback">` blocks bounded by `<!-- callback-auto-begin -->` / `<!-- callback-auto-end -->` fences. Re-run the script after editing any `prereqs`; it strips and re-inserts so duplicate asides never accumulate. Same fence trick for `scripts/inject-used-in-backlinks.mjs` (`aside.related`, `backlinks-auto-*` fences) and `scripts/inject-changelog-footer.mjs` (`<details class="changelog">`).
+- **Anchor contract (silent 404)** — every `concepts/<topic>.json` concept's `anchor` must match an `id="…"` on the corresponding `<section>` in the topic page. Mismatches don't throw; the deep-link just doesn't jump. `scripts/smoke-test.mjs` refuses to exit 0 if any anchor drifts.
+- **Generated data files** — pages read `concepts/bundle.js` and `quizzes/<topic>.js`, not the JSON (browsers block `fetch()` of local JSON over `file://`). They are untracked: after editing `quizzes/*.json` or `concepts/*.json`, run `node scripts/rebuild.mjs` (or `--build-outputs`) before looking at a page, or it shows stale data or "could not load".
+- **Callback idempotency** — `scripts/audit-callbacks.mjs --fix` inserts `<aside class="callback">` blocks into `content/<topic>.json`, bounded by `<!-- callback-auto-begin -->` / `<!-- callback-auto-end -->` fences; re-running strips and re-inserts, so duplicates never accumulate. Same fence trick for `scripts/inject-used-in-backlinks.mjs` (`aside.related`, `backlinks-auto-*` fences). Both run in the rebuild chain.
 - **3D decimation on drag** — any widget using `make3DDraggable` must cut mesh density (`NU`/`NV` or equivalent knob) while `view.dragging` is true, then redraw at full resolution on `pointerup`. Without this, heavy meshes chug visibly on rotation.
 - **Legends in viewport coords, not data coords** — anchor legends at fixed viewport offsets (e.g. `translate(-230, 155)`). Anchoring to `(xmin, ymin+pad)` drifts with rotation because the bounding box shifts.
-- **Changelog re-seed is safe** — `scripts/inject-changelog-footer.mjs` rebuilds each footer from `git log --follow`, so re-running picks up new commits without duplicating rows. Pages with no git history yet retain a `YYYY-MM-DD · initial version` placeholder until the first commit lands.
-- **Cross-topic prereqs need callbacks** — adding a prereq that crosses topic boundaries is incomplete without the callback. Run `scripts/audit-callbacks.mjs --fix` after any `prereqs` edit; the audit mode (no flag) is a CI guard that fails if the forward-direction block is missing.
-- **"Used in" backlinks are the reverse direction** — `scripts/inject-used-in-backlinks.mjs --fix` emits a `<aside class="related">` on the prereq side (downstream consumers of this concept). Audit mode enforces presence; re-run after any `prereqs` edit so both directions stay in sync.
-- **Color tokens, never hex** — inside widget markup, reach for `var(--yellow)`, `var(--cyan)`, `var(--mute)`, etc. The `:root` declarations define the palette; inlining raw hex breaks theme swaps and the color-mix border rules on `.callback` / `.related` / `.changelog`. Run `node scripts/color-vars.mjs` to find offenders (exits 1 if any); `node scripts/color-vars.mjs --fix` does a one-shot hex→`var()` rewrite in SVG paint attrs (exact-match palette hits only), and adding `--pattern '<regex>'` extends the rewrite into `<style>` blocks whose `<selector> { <property>:` context key matches (no blanket style-block sweeps).
+- **Cross-topic prereqs need callbacks** — adding a prereq that crosses topic boundaries is incomplete without the callback. `rebuild.mjs` runs `audit-callbacks.mjs --fix`; in `--no-fix` mode it is a CI guard that fails if the forward-direction block is missing.
+- **"Used in" backlinks are the reverse direction** — `scripts/inject-used-in-backlinks.mjs --fix` emits a `<aside class="related">` on the prereq side (downstream consumers of this concept). Audit mode enforces presence; `rebuild.mjs` keeps both directions in sync.
+- **Color tokens, never hex** — inside widget markup, reach for `var(--yellow)`, `var(--cyan)`, `var(--mute)`, etc. The `:root` declarations define the palette; inlining raw hex breaks theme swaps and the color-mix border rules on `.callback` / `.related` / `.changelog`. Run `node scripts/color-vars.mjs` to find offenders (exits 1 if any). On meta pages, `--fix` rewrites exact palette hits in SVG paint attrs to `var()` (`--pattern '<regex>'` extends it into matching `<style>` rules); on topic pages it refuses, lists the rewrites, and exits 1 — make them in `content/<topic>.json`.
 - **A11y backfill** — `node scripts/fix-a11y.mjs --fix` idempotently backfills SVG `<title>` elements and `<label for=>` wiring. Pair with `node scripts/audit-accessibility.mjs` to see what's still missing.
-- **No ad-hoc localStorage keys** — `MVProgress` owns `mvnb.progress.v1`. Anything else goes in memory for the session. The legacy 2-arg form `setMastered(id, bool)` silently defaults `tier='v1'` for backwards compat, but new code should pass the tier explicitly.
-- **Don't commit scratch verify scripts** — ad-hoc `_verify_*.js` files used for jsdom smoke-testing belong one level up from the repo (e.g. `/sessions/<id>/_verify_<page>.js`), not inside `Math-Visualization/`. The repo is public.
-- **LaTeX inside `<option>` requires `js/katex-select.js`** — native `<select>` popups are drawn by the OS and render `<option>` labels as plain text, so raw `$\omega = dx$` leaks into the dropdown. Any widget with LaTeX-containing options must load `js/katex-select.js` (a hidden-native + custom-popup shim). Run `node scripts/wire-katex-select.mjs` (audit) or `--fix` after adding such options; the script inserts the loader after the `quiz.js` tag idempotently.
-- **Round-trip invariant (JSON is the source)** — every `<topic>.html` is derived from `content/<topic>.json`. `rebuild.mjs` (default fix mode) auto-writes HTML from JSON via `test-roundtrip.mjs --fix`; CI's `rebuild.mjs --no-fix` is strict — any drift fails. **How to apply:** edit `content/<topic>.json`, run `node scripts/rebuild.mjs`, commit both. Direct HTML edits get overwritten on the next rebuild unless you also backport them into the JSON via `extract-topic.mjs <topic>` first.
-- **Widget registry blocks carry `slug + params`** — in `content/<topic>.json`, `widget` blocks reference an entry under `widgets/<slug>/` rather than inlining markup. **Why:** `scripts/validate-widget-params.mjs` validates each block's `params` against `widgets/<slug>/schema.json` so schema violations surface in CI, and non-HTML frontends can render the same widget from the schema alone. **How to apply:** when you add a new interactive widget that you want registry-backed, add an entry under `widgets/` following [`widgets/README.md`](./widgets/README.md); otherwise the block stays as `raw` HTML and nothing changes.
+- **No ad-hoc storage keys** — every browser-storage key is listed under § House conventions → Storage, and `audit-doc-drift.mjs` fails the rebuild if code uses an `mvnb.*` key that isn't. The legacy 2-arg form `setMastered(id, bool)` silently defaults `tier='v1'` for backwards compat, but new code should pass the tier explicitly.
+- **Don't commit scratch verify scripts** — ad-hoc `_verify_*.js` files and screenshots belong outside the repo (session scratch or `/tmp`). The repo is public.
+- **LaTeX inside `<option>`** — native `<select>` popups are drawn by the OS and render `<option>` labels as plain text. `js/katex-select.js` (loaded on every topic page by the template) replaces any select whose options contain math with a custom popup; scan its `.ks-button`, not the `<select>`.
+- **Round-trip invariant (JSON is the source)** — every `<topic>.html` is derived from `content/<topic>.json` + the template. **How to apply:** edit the JSON or the template, run `node scripts/rebuild.mjs`, commit both. Direct HTML edits get overwritten.
+- **Widget registry blocks carry `slug + params`** — in `content/<topic>.json`, `widget` blocks reference an entry under `widgets/<slug>/` rather than inlining markup; `scripts/audit-no-inline-widgets.mjs` fails on new inline `<div class="widget">` markup in `raw` blocks. **Why:** `scripts/validate-widget-params.mjs` validates each block's `params` against `widgets/<slug>/schema.json`, so schema violations surface in CI, and the shared renderers keep chrome consistent. **How to apply:** follow [`widgets/README.md`](./widgets/README.md).
 - **PLAN.md bullets are deleted at ship, not after** — if your work resolves a bullet in [`PLAN.md`](./PLAN.md), the PR isn't "shipped" until that bullet is removed in the same PR. For already-merged work whose bullet was missed, fix it immediately via a doc-only direct-to-main commit. **Why:** stale bullets mislead every future session's "what next" — the agent reads PLAN.md fresh each conversation and has no other signal that the work is done. This has been a recurring failure (e.g. the section-map parallelization fix shipped in PR #185 but its bullet sat at the top of PLAN.md for weeks). **How to apply:** after merging any PR, re-read PLAN.md end-to-end and grep it for keywords from the PR title/scope; if a bullet describes the shipped work, delete it. `git log` is the audit trail — no "Shipped recently" section.
 
 ## House conventions
 
-- **Colors** live in `:root`: `--bg`, `--panel`, `--panel2`, `--ink`, `--mute`, `--line`, plus accents `--yellow --blue --green --pink --violet --cyan --orange`. Use these vars, never hex literals inside widgets. (`--orange` lives in `css/notebook.css`'s `:root` and the light override in `css/theme-light.css`; topic-page inline `<style>` blocks define the original six.)
-- **KaTeX delimiters**: `$…$` inline, `$$…$$` display, plus `\(…\)` and `\[…\]`. Configured in the loader script — don't invent new ones.
+- **Colors** live in `:root`: `--bg`, `--panel`, `--panel2`, `--ink`, `--mute`, `--line`, plus accents `--yellow --blue --green --pink --violet --cyan --orange`. Use these vars, never hex literals inside widgets. (Topic pages get the palette from `css/topic.css`; `--orange` lives in `css/notebook.css`'s `:root`, and light/contrast overrides in `css/theme-light.css` / `css/notebook.css`.)
+- **KaTeX delimiters**: `$…$` inline, `$$…$$` display, plus `\(…\)` and `\[…\]`. Configured in the template's KaTeX loader — don't invent new ones. Shared macros (`\Spec`, `\Gal`, `\Hom`, …) are `KATEX_MACROS` in `scripts/lib/topic-shell.mjs`; page-specific ones go in the topic's `katexMacros`.
 - **Widget chrome**: wrap interactives in `<div class="widget">` with `<div class="hd"><div class="ttl">…</div><div class="hint">…</div></div>`. Use `.readout`, `.row`, `.note`, `.ok`, `.bad` for standard sub-elements.
-- **Level badges** on index cards: `<span class="level prereq">prereq</span>`, `advanced`, or `capstone`. Match the roadmap's classification.
+- **Topic levels**: `concepts/index.json` → `levels` (`prereq` / `standard` / `advanced` / `capstone`) is the one source; pathway and mindmap colour and filter by it. Index cards show it as a badge in the card title — `<span class="level advanced">advanced</span>` for prereq / advanced / capstone, none for standard — and `validate-meta-pages.mjs` fails on any card that disagrees.
 - **SVG**: use the shared helpers, include `viewBox`, let CSS size it. Text inherits `fill:var(--ink)` from the stylesheet.
-- **Storage**: permitted `localStorage` keys are `mvnb.progress.v1` (mastery, `MVProgress`), `mvnb.theme` (dark/light/high-contrast), `mvnb.display` (reader widget/quiz hide), and `mvnb.ui.recentOpen` (index.html "Recently updated" collapse state — `'0'` closed, anything else open; default open), `mvnb.collapsedSections.v1` (index.html per-section collapse state), `mvnb.search.recent.v1` (search.html recent queries), and `mvnb.tours.v1` (tours.html reading position for the resume banner). Don't add other ad-hoc keys, cookies, or IndexedDB — anything else goes in memory for the session. One permitted **`sessionStorage`** key: `mvnb.tourHandoff` (a one-shot `{tour, stop, page}` payload `tours.html` writes when a stop is clicked and `js/tour-banner.js` reads-then-deletes on the destination, so the tour-guide banner knows which tour you entered).
+- **Storage**: the complete list of browser-storage keys; don't add others, cookies, or IndexedDB — anything else goes in memory for the session. A new key must be added here in the same change (`audit-doc-drift.mjs` gates it).
+  - `localStorage`: `mvnb.progress.v1` (mastery, `MVProgress` in `js/progress.js`); `mvnb.theme` (dark/light/contrast, `js/theme-toggle.js`); `mvnb.display` (reader prefs record — widgets/quizzes/lineage hidden, reading width — `js/display-prefs.js`); `mvnb.onboarding.shown` (first-visit tour dismissed, `js/onboarding.js`); `mvnb.ui.recentOpen` (index.html "Recently updated" collapse state — `'0'` closed, anything else open; default open); `mvnb.collapsedSections.v1` (index.html per-section collapse state); `mvnb.jumpBarCollapsed.v1` (index.html section jump-bar collapsed); `mvnb.search.recent.v1` (search.html recent queries); `mvnb.tours.v1` (tours.html reading position for the resume banner); `mvnb.review.skip.v1` (review.html concepts the reader removed from the review queue); `mvnb.mindmap.layout.v5.<hash>` (mindmap.html cached force layout, keyed by a content hash).
+  - `sessionStorage`: `mvnb.tourHandoff` (a one-shot `{tour, stop, page}` payload `tours.html` writes when a stop is clicked and `js/tour-banner.js` reads-then-deletes on the destination, so the tour-guide banner knows which tour you entered).
 - **Reader display preferences**: `js/display-prefs.js` exposes `window.MVDisplay.toggleWidgets()`, `toggleQuizzes()`, `showAll()`, `current()`. Preference surfaces on `<html>` as `data-hide-widgets` / `data-hide-quizzes`. A `📖` button next to the theme toggle: click = widgets, shift-click = quizzes, Escape = restore all. Cross-tab sync via the `storage` event.
 - **Hero-tagline counts in `index.html`**: the two `<span class="tg-num">` values (topics, concepts) are owned by `scripts/inject-index-stats.mjs`. Don't hand-edit — run the script (or just `node scripts/rebuild.mjs`) and the numbers will match the live corpus.
 - **Index sections**: the canonical topic → subject mapping is `concepts/sections.json`. `validate-concepts` fails if a registered topic is missing from it. The 13 sections:
@@ -153,17 +154,15 @@ Recurring gotchas collected from real fan-outs. Skim this list before editing; r
   9. **Algebraic geometry** (green/cyan/violet) — projective plane, Bézout, schemes, sheaves, morphisms, functor of points, elliptic curves, singular cubics, moduli, sheaf cohomology, stacks, étale cohomology, algebraic spaces, Chow, π₁ét, higher-genus curves, group schemes, deformation theory, algebraic de Rham.
   10. **Combinatorics & graph theory** (yellow/green) — spectral graphs, matroids, probabilistic method, extremal, simplicial complexes, expanders, Ramsey, additive NT, knot polynomials, coding theory.
   11. **Mathematical physics** (orange/violet) — classical Hamiltonians, statistical mechanics, Schrödinger, gauge theory.
-  12. **Control theory & optimization** (pink) — linear / convex programming, network flows, dynamic programming, optimal control, stochastic control + mathematical finance. The decision-making half (MDPs, POMDPs, reinforcement learning, game theory) is queued under the breadth-expansion program in PLAN.md.
-  13. **Learning theory & data science** (blue) — statistical learning theory, kernels & RKHS, deep-learning theory, probabilistic graphical models, information geometry, score-based generative models, causal inference. *Empty at section open*; topics queued under the breadth-expansion program in PLAN.md.
-- **Card color palette**: each card uses one of the seven accent colors via the `.y`, `.b`, `.p`, `.g`, `.c`, `.v`, `.o` classes on its thumb SVG. Pick a color that harmonizes with the section rather than strictly matching — variety inside a section is fine. (`--orange` was added in PR #83 to give Mathematical physics its own section accent — Analysis kept `--pink`.)
-- **Cross-page callbacks**: when a concept's `prereqs` reference an id owned by another topic, the section ends with an `<aside class="callback">` listing "See also" links to the target anchors. Insertions are mechanical — run `node scripts/audit-callbacks.mjs --fix` after editing any `concepts/*.json` prereqs. The companion audit (`node scripts/audit-callbacks.mjs`, no flag) and a light smoke-test guard both enforce coverage.
-- **Per-page changelog footers**: every topic HTML ends with a `<details class="changelog">` block seeded from `git log`. New content PRs that touch a topic page should prepend a changelog row via re-running `scripts/inject-changelog-footer.mjs` — it rebuilds the block in place, picking up any new commits to the page.
+  12. **Control theory & optimization** (pink) — optimal control & dynamic programming, combinatorial and convex optimization, mathematical finance, Kalman filtering, MDPs, POMDPs, reinforcement learning, game theory.
+  13. **Learning theory & data science** (blue) — statistical learning theory, kernels & RKHS, deep-learning theory, probabilistic graphical models, information geometry, score-based generative models, causal inference, topological data analysis, spectral methods.
+- **Card color palette**: each card uses one of the seven accent colors via the `.y`, `.b`, `.p`, `.g`, `.c`, `.v`, `.o` classes on its thumb SVG. Pick a color that harmonizes with the section rather than strictly matching — variety inside a section is fine.
+- **Cross-page callbacks**: when a concept's `prereqs` reference an id owned by another topic, the section ends with an `<aside class="callback">` listing "See also" links to the target anchors. Insertions are mechanical — `node scripts/audit-callbacks.mjs --fix` (in the rebuild chain). The audit mode (no flag) and a light smoke-test guard both enforce coverage.
+- **Per-page changelog footers**: every topic page, and every meta page that opts in, ends with a `<details class="changelog">` block that `js/changelog.js` renders from `changelogs/<page>.js`, a build output of `scripts/build-changelogs.mjs`: the page's commits from `git log` minus corpus sweeps, plus its creation. Nothing to run by hand; rows are never stored in content or HTML. A meta page opts in with `<script src="./changelogs/<page>.js"></script>` + `<script src="./js/changelog.js"></script>` where the footer goes (and the `details.changelog` rules in its `<style>`).
 
 ## Page-global helpers
 
-Every topic page has a 2D helper block (`$`, `$$`, `SVG`, `drawArrow`, `drawNode`) at the top of `<body>`. Pages with rotatable 3D widgets add a second block (`vsub`/`vadd`/…, `proj3`, `curvColor`, `make3DDraggable`).
-
-**Copy verbatim** from [`category-theory.html`](./category-theory.html) (2D) and [`differential-geometry.html`](./differential-geometry.html) (3D) — do not rewrite. **Full reference: [`widgets/README.md`](./widgets/README.md) § "Page-global helpers"** (API surface + the `make3DDraggable` usage pattern + the three recurring gotchas: drag decimation, legend coords, readout discoverability).
+Every topic page loads [`js/page-helpers.js`](./js/page-helpers.js) (`$`, `$$`, `SVG`, `ensureArrow`, `drawArrow`, `drawNode`) synchronously before any widget script. Pages whose body uses `make3DDraggable` also get [`js/page-helpers-3d.js`](./js/page-helpers-3d.js) (`vsub`/`vadd`/…, `proj3`, `curvColor`, `make3DDraggable`); the template detects this. Call them from widget scripts; never copy them into a page. Functions only one page's widgets share go in that topic's `helpers` field. Changing a shared helper changes every page — prove it with `visual-snapshot` (§ Verification). **Full reference: [`widgets/README.md`](./widgets/README.md) § "Page-global helpers"** (API surface + the `make3DDraggable` usage pattern + the three recurring gotchas: drag decimation, legend coords, readout discoverability).
 
 ## Quiz + progression (Brilliant-style)
 
@@ -171,10 +170,10 @@ Every new topic ships with a `quizzes/<topic>.json` bank. **Full reference: [`qu
 
 The minimum operational checklist:
 
-- **Page wiring** — `<head>` loads `./js/progress.js`, `./js/quiz.js`, `./quizzes/bundle.js` (in that order); `<body>` ends with an `MVQuiz.init('<topic-id>')` IIFE. Copy from `category-theory.html`.
-- **Placeholders** — `<div class="quiz" data-concept="<concept-id>"></div>` at the end of each concept's section. `data-concept` must match an `id` in `concepts/<topic>.json`.
+- **Page wiring** — the template loads `js/progress.js`, `js/quiz.js` and the generated `quizzes/<topic>.js`, and ends the body with `MVQuiz.init('<topic-id>')`. Nothing to add per page.
+- **Placeholders** — a `quiz` block (`<div class="quiz" data-concept="<concept-id>"></div>`) at the end of each concept's section. `data-concept` must match an `id` in `concepts/<topic>.json`.
 - **Bank** — `quizzes/<topic>.json` keyed by concept id. Each entry has `questions` (v1 tier, required, ~3 questions); optional `hard` (2–3 questions chaining two concepts or probing counterexamples), unlocked after v1 mastery; optional `expert` (2–3 deepest-consequence questions), unlocked after hard.
-- **Bundle rebuild** — after editing any bank, run `node scripts/build-quizzes-bundle.mjs` (or `node scripts/rebuild.mjs`). The `file://` flow reads `quizzes/bundle.js`, not the JSON.
+- **Generated bank** — after editing a bank, run `node scripts/rebuild.mjs` (or `node scripts/build-quizzes-bundle.mjs`). Pages read `quizzes/<topic>.js`, not the JSON.
 - **Mastery API** — `MVProgress` (in [`js/progress.js`](./js/progress.js) — see JSDoc at top) tracks v1/hard/expert tiers under `localStorage.mvnb.progress.v1`. Only **v1** gates downstream concepts on `pathway.html`; hard/expert are visual-only rings.
 
 ## Concept graph
@@ -183,83 +182,74 @@ The minimum operational checklist:
 
 **Full reference: [`concepts/README.md`](./concepts/README.md)** — schema, anchor contract, topic registration (in `concepts/index.json` + `concepts/sections.json`, plus `concepts/capstones.json` for capstones), validation flow, callback semantics.
 
-The operational checklist after editing anything under `concepts/`:
-
-- Run `node scripts/rebuild.mjs` (or at minimum `build-concepts-bundle.mjs` + `validate-concepts.mjs` + `smoke-test.mjs`).
-- The **anchor contract** is a silent 404 if you break it: every concept's `anchor` field must match an `id="…"` on the corresponding `<section>` in the topic HTML. `smoke-test.mjs` is the gate.
-- Adding a cross-topic prereq requires `audit-callbacks.mjs --fix` (forward direction) and `inject-used-in-backlinks.mjs --fix` (reverse). Both are in the rebuild chain.
+After editing anything under `concepts/`, run `node scripts/rebuild.mjs`: it rebuilds `concepts/bundle.js`, validates the graph (`validate-concepts.mjs`), checks the anchor contract (`smoke-test.mjs`), and inserts callbacks (`audit-callbacks.mjs --fix`, forward) and backlinks (`inject-used-in-backlinks.mjs --fix`, reverse) for new cross-topic prereqs.
 
 ## Page scaffolding — required on every topic page
 
-Every topic HTML file must include, in order:
-
-1. **Top-nav backlink** inside `<nav class="toc">`: `<a href="./index.html" style="color:var(--violet);font-weight:500">← Notebook</a>` as the first anchor. Without it there is no way back to the index from a deep link.
-2. **Sidetoc scaffold**: `<aside class="sidetoc" aria-label="Table of contents"></aside>`. The shared helper populates it at page load.
-3. **`MVQuiz.init('<topic-id>')` footer** at the bottom of `<body>`, exactly as shown in the Quiz + progression section below. Without it, quizzes render but do not wire up answer-checking or `MVProgress` calls.
-
-Skipping any of these is a silent break — quizzes appear but do nothing, or the sidebar stays empty. Always copy the scaffolding from `category-theory.html` rather than reconstructing it.
+The template renders the required scaffolding on every topic page: the "← Notebook" backlink as the first anchor of `<nav class="toc">`, the `<aside class="sidetoc">` mount, and the `MVQuiz.init` footer. `smoke-test.mjs` checks the backlink and quiz wiring, `test-topic-jsdom.mjs` that the sidetoc populates. Don't add them to content JSON.
 
 ## Registering a new page
 
-Use the scaffolder: **`node scripts/new-topic.mjs <slug> <section>`**. It creates the stub topic HTML, `concepts/<slug>.json`, `quizzes/<slug>.json`, registers the slug in `concepts/index.json`, and inserts a placeholder `<a class="card">` into `index.html`. The structured `content/<slug>.json` is produced on the first `rebuild.mjs` run via `extract-topic.mjs`.
+Use the scaffolder: **`node scripts/new-topic.mjs <slug> <section>`**. It creates `content/<slug>.json` (the page source: TODO hero, an intro section with a quiz block) and renders the topic HTML from it, writes `concepts/<slug>.json` (one placeholder concept, `<slug>-intro`, owning `#intro`) and `quizzes/<slug>.json` (a one-question bank for it), registers the slug in `concepts/index.json` (with a level) and `concepts/sections.json`, inserts a draft `<a class="card">` into `index.html`, appends a README bullet, and prints the remaining steps.
 
 After scaffolding, you still need to:
 
 1. **Replace the draft index card** — the scaffolder leaves literal "draft" text in the thumb SVG and a placeholder `.desc`. Both are flagged by `audit-draft-index-cards.mjs`. Replace with: (a) a motif SVG matching one of the topic's central diagrams, (b) a 1–2 sentence `.desc`, (c) a `.tag` with 3–4 dot-separated keywords. See `category-theory`'s card as the template.
-2. Confirm the README bullet — `new-topic.mjs` auto-appends one under the matching `###` section in [`README.md`](./README.md); revise the description if the auto-stub is too thin.
+2. Replace the placeholder concept, its question and the TODO markers with real sections, concepts and quiz banks; revise the auto-stub README bullet in [`README.md`](./README.md).
 3. If it's a capstone, add an entry (with `section` field) to [`concepts/capstones.json`](./concepts/capstones.json).
-4. **Run `node scripts/rebuild.mjs`** — the full 49-step chain. Bundles are rebuilt, validators run, HTML is rendered from JSON, and any drift is surfaced. **Step list + `--only` enumeration: [`scripts/README.md`](./scripts/README.md) § "All-in-one verification".**
-
-`rebuild.mjs --no-fix` mirrors CI (read-only). `inject-changelog-footer.mjs` is intentionally outside the chain — run it manually before publishing.
+4. **Run `node scripts/rebuild.mjs`** — generated files are rebuilt, validators run, HTML is rendered from JSON, and any drift is surfaced. Its last step, `audit-doc-drift`, fails on the hand-written concept counts in `README.md` and `PLAN.md` the new concepts changed; update them to the values it prints.
 
 ## Registering a new widget
 
-Quickstart: `node scripts/new-widget.mjs <slug> [--family <f>] [--dimension 2d|3d] [--gesture <g>] [--role <r>]` scaffolds `widgets/<slug>/` with `schema.json` (draft 2020-12, `meta` block, minimal `{ widgetId, title, hint? }` params), `index.mjs` (pure `renderMarkup` + `renderScript` stubs with `TODO(<slug>)` markers), and a short `README.md`. Re-runs are a no-op ("already exists", exit 0); `--force` overwrites. After editing the schema and renderer, add `{ "type": "widget", "slug": "<slug>", "params": {…} }` (plus a matching `widget-script` block) to the relevant `content/<topic>.json`, then run `node scripts/rebuild.mjs --only widget-params` to AJV-validate, and `node scripts/rebuild.mjs` for the full byte-identical round-trip gate. See [`widgets/README.md`](./widgets/README.md) for the registry contract and the 6-step manual reference.
+Quickstart: `node scripts/new-widget.mjs <slug> [--family <f>] [--dimension 2d|3d] [--gesture <g>] [--role <r>]` scaffolds `widgets/<slug>/` with `schema.json` (draft 2020-12, `meta` block, minimal `{ widgetId, title, hint? }` params), `index.mjs` (pure `renderMarkup` + `renderScript` stubs with `TODO(<slug>)` markers), and a short `README.md`. Re-runs are a no-op ("already exists", exit 0); `--force` overwrites. After editing the schema and renderer, add `{ "type": "widget", "slug": "<slug>", "params": { "widgetId": "w-foo", … } }` plus `{ "type": "widget-script", "ref": "w-foo" }` (where its script goes) to the relevant `content/<topic>.json`, then run `node scripts/rebuild.mjs --only widget-params` to AJV-validate, and `node scripts/rebuild.mjs` for the full chain. See [`widgets/README.md`](./widgets/README.md) for the registry contract and the manual reference.
 
 ## Verification (required before claiming done)
 
-Run a local server and exercise the page in a browser — type-checking or file existence is not enough:
+`rebuild.mjs` passing is necessary, not sufficient: it never runs a real browser. For any change a reader can see, also run the browser checks:
 
 ```bash
-python3 -m http.server 8000
-# open http://localhost:8000/<page>.html
+node scripts/test-browser-smoke.mjs                              # curated 23-page sample, real headless Chromium, zero network
+node scripts/test-browser-smoke.mjs --all-pages                  # + every other served page (what CI's site.yml runs)
+node scripts/test-browser-smoke.mjs --only <slug>,…              # just these pages, any served page — check the page you edited
 ```
 
-Check all of:
+Every page fails on a page error, console error, or failed/external request. Pages in the sample (`PAGES` / `META_PAGES` in `scripts/test-browser-smoke.mjs`) are also checked for rendered KaTeX and a populated sidetoc, get widgets driven with real mouse input, and some have a quiz answered and the page reloaded to check persisted mastery. Every other topic page is checked for rendered KaTeX (no error badges, no raw TeX), a populated sidetoc and changelog; every other meta page is load-only. A new page or widget gets no interaction check until you add it to `PAGES` or exercise it by hand.
 
-- **KaTeX**: no raw `$…$` visible; no red error badges from `throwOnError`.
-- **Every widget**: interact with it — sliders, buttons, inputs. Confirm readouts update and SVG redraws.
-- **Quizzes**: answer each question correctly once, confirm the `✓ mastered` badge appears, reload the page and confirm "already mastered" persists.
-- **Links**: the top-nav "← Notebook" link resolves; internal `#anchor` links jump; the sidetoc highlights the active section on scroll.
+**Changing the template, shared CSS, or shared helpers** (`scripts/lib/topic-shell.mjs`, `css/*.css`, `js/page-helpers*.js`, a shared widget renderer) can alter all 211 pages. Prove it altered only what you meant with a whole-corpus before/after diff:
+
+```bash
+node scripts/visual-snapshot.mjs capture /tmp/vs-before        # on the tree before your change
+node scripts/visual-snapshot.mjs capture /tmp/vs-after         # after it (rebuild first)
+node scripts/visual-snapshot.mjs compare /tmp/vs-before /tmp/vs-after
+```
+
+`compare` lists per-page differences in layout boxes, computed styles, text, SVG content, globals and errors, and exits non-zero on any; `--only a,b` restricts either command. A full capture takes minutes.
+
+For a hands-on look, `python3 -m http.server 8000` and open `http://localhost:8000/<page>.html` — or drive it from an agent with a browser MCP; see [`docs/agent-environment.md`](./docs/agent-environment.md). Also check:
+
 - **Index card**: open [`index.html`](./index.html), find the new card in its section, click through.
 - **Pathway**: if the page adds concepts with prereqs from other topics, load [`pathway.html`](./pathway.html) and confirm the new nodes appear in the right state.
-- **Concept graph**: run `node scripts/validate-concepts.mjs` (exit 0 clean, exit 1 on errors) whenever you touch `concepts/*.json`. It catches duplicate ids, broken prereqs, cycles, and missing `anchor`/`blurb` fields.
-- **Concept bundle**: after any edit to `concepts/*.json` or `concepts/capstones.json`, run `node scripts/build-concepts-bundle.mjs`. `pathway.html` will fall back to `fetch()` under a dev server but silently fail when opened by double-click if the bundle is stale.
-- **Quiz bundle**: after any edit to `quizzes/*.json`, run `node scripts/build-quizzes-bundle.mjs`. Topic pages show "could not load ./quizzes/\<topic\>.json" under `file://` if the bundle is missing or stale.
-- **Console**: no errors in the browser devtools console.
 - **PLAN.md bullet check**: if any item in [`PLAN.md`](./PLAN.md) describes work this PR resolves, delete that bullet in the same PR. After merging, re-read PLAN.md and audit nearby bullets — if "the fix shipped in PR #N" is true for any of them, remove them in a doc-only direct-to-main commit. See the "PLAN.md bullets are deleted at ship" pitfall above for why this matters.
 
-### Agent-environment fallback (no browser)
-
-If you're running in an agent sandbox without a real browser, use **jsdom** as a partial substitute — it runs the page's top-of-body helper script and KaTeX and surfaces script errors, but does not exercise CSS layout or user interaction. **Full snippet + assertions: [`docs/agent-environment.md`](./docs/agent-environment.md).** A clean jsdom run is necessary but not sufficient — say so explicitly when reporting. If you can't run even jsdom, say so — do not claim a visual feature works.
+When reporting, say which checks ran. Automated checks don't judge whether a widget teaches well or looks right — say so rather than claiming a visual feature works.
 
 ## Parallelization protocol
 
 You may spawn multiple agents to draft independent pages in parallel. Every such agent must:
 
 1. Read `AGENTS.md` (this file) and `PLAN.md`.
-2. Read `category-theory.html` for style before writing markup.
-3. Read one page with similar subject matter (e.g. drafting `bsd.html` → also read `L-functions.html` and `elliptic-curves.html`) so notation and callbacks match.
-4. Write only the assigned page plus its `concepts/` and `quizzes/` files. Do not touch `index.html`, `README.md`, or `PLAN.md` — the orchestrating session handles registration so edits don't conflict.
+2. Read `content/category-theory.json` for style before writing markup.
+3. Read one page with similar subject matter (e.g. drafting `bsd` → also read `L-functions` and `elliptic-curves`) so notation and callbacks match.
+4. Write only the assigned `content/`, `concepts/` and `quizzes/` files. Do not touch `index.html`, `README.md`, or `PLAN.md` — the orchestrating session handles registration so edits don't conflict.
 
 Side tasks that are safe to parallelize with page drafting: concept-graph validation scripts, concept-map JSON for an already-published page, CSS-only refactors scoped to a single file.
 
 ## What not to do
 
 - Don't create new `.md` files for planning, status, or decisions. Work from conversation context.
-- Don't introduce build tools, bundlers, TypeScript, or frameworks. The notebook is vanilla HTML/CSS/JS by design.
-- Don't add external JS dependencies beyond the KaTeX CDN already in use.
-- Don't rewrite the helper block in a new style — copy from `category-theory.html`.
-- Don't claim a page is done without browser verification.
-- Don't commit scratch verification scripts into the repo. Ad-hoc `_verify_*.js` files used for jsdom smoke-testing belong one level up from the workspace (e.g. `/sessions/<id>/_verify_<page>.js`), not inside `Math-Visualization/`. The repo is public; keep it free of throwaway instrumentation.
-- Don't re-implement concept / quiz / topic-HTML parsing in a new audit script. Import `loadContentModel()` from [`scripts/lib/content-model.mjs`](./scripts/lib/content-model.mjs) — it memoizes a normalized model across all topics (concepts, quiz banks, reverse adjacency, cross-topic edges, parsed HTML). Shared audit helpers live in [`scripts/lib/audit-utils.mjs`](./scripts/lib/audit-utils.mjs). Bespoke `JSON.parse` loops in new audits are a code-smell the reviewer will flag. *Exception: scripts that need raw verbatim JSON bytes with role-specific error semantics — the bundle builders (`build-concepts-bundle`, `build-quizzes-bundle`), `audit-bundle-staleness`, `inject-index-stats`, `audit-starter-concepts`, `validate-meta-pages` (validates index.html/meta-page internals the content model doesn't expose), and `validate-recent-updates` (gates generated browser artifacts) — stay bespoke by design; and for widget-block instances in `content/*.json`, import [`scripts/lib/widget-instances.mjs`](./scripts/lib/widget-instances.mjs) instead (the content model never reads `content/*.json`).*
+- Don't introduce build tools, bundlers, TypeScript, or frameworks. The notebook is vanilla HTML/CSS/JS by design; `scripts/` stays plain Node.
+- Don't add runtime JS dependencies beyond the KaTeX CDN already in use. (`scripts/package.json` dev dependencies are build/test-only and never served.)
+- Don't edit `<topic>.html`, copy shared helpers or shell markup into a page, or write a new `inject-*` script for page-level markup — change the template.
+- Don't claim a page is done without the browser checks in § Verification.
+- Don't commit scratch verification scripts or screenshots into the repo. The repo is public; keep it free of throwaway instrumentation.
+- Don't re-implement concept / quiz / topic-HTML parsing in a new audit script. Import `loadContentModel()` from [`scripts/lib/content-model.mjs`](./scripts/lib/content-model.mjs) — it memoizes a normalized model across all topics (concepts, quiz banks, reverse adjacency, cross-topic edges, parsed HTML). Shared audit helpers live in [`scripts/lib/audit-utils.mjs`](./scripts/lib/audit-utils.mjs). Bespoke `JSON.parse` loops in new audits are a code-smell the reviewer will flag. *Exception: scripts that need raw verbatim JSON bytes with role-specific error semantics — the bundle builders (`build-concepts-bundle`, `build-quizzes-bundle`), `inject-index-stats`, `audit-starter-concepts`, and `validate-meta-pages` (validates index.html/meta-page internals the content model doesn't expose) — stay bespoke by design; and for widget-block instances in `content/*.json`, import [`scripts/lib/widget-instances.mjs`](./scripts/lib/widget-instances.mjs) instead (the content model never reads `content/*.json`).*

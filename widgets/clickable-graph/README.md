@@ -78,13 +78,13 @@ them and regenerates behavior from the structured data alone.
 Embed the widget by adding two blocks to `content/<topic>.json`:
 
 ```json
-{ "type": "widget",        "slug": "clickable-graph", "params": { ... } },
-{ "type": "widget-script", "slug": "clickable-graph", "params": { ... } }
+{ "type": "widget",        "slug": "clickable-graph", "params": { "widgetId": "w-adele", ... } },
+{ "type": "widget-script", "ref": "w-adele" }
 ```
 
-Both blocks carry the **same** `params` object (the markup renderer uses the
-markup-relevant fields, the script renderer uses `bodyScript` /
-`sectionComment`).
+The `widget-script` block names its widget by `params.widgetId`; both
+renderers read that widget block's `params` (the markup renderer the
+markup-relevant fields, the script renderer `bodyScript` / `sectionComment`).
 
 Then run `node scripts/rebuild.mjs --only widget-params` to AJV-validate the
 params against this widget's schema, and `node scripts/rebuild.mjs` for the

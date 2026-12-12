@@ -24,8 +24,9 @@ See [`schema.json`](./schema.json) for the authoritative shape. Summary:
 ## Usage
 
 ```json
-{ "type": "widget",        "slug": "group-cohomology-coboundary-calculator", "params": { ... } },
-{ "type": "widget-script", "slug": "group-cohomology-coboundary-calculator", "params": { ... } }
+{ "type": "widget",        "slug": "group-cohomology-coboundary-calculator", "params": { "widgetId": "w-bar", ... } },
+{ "type": "widget-script", "ref": "w-bar" }
 ```
 
-Both blocks carry the same `params` object.
+The `widget-script` block names its widget by `params.widgetId`; the script
+is rendered from that widget block's `params`.

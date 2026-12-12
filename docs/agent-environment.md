@@ -1,75 +1,43 @@
 # Agent-environment guide
 
-The notebook's verification flow assumes a real browser — see CLAUDE.md § "Verification" for the human checklist (KaTeX rendering, widget interaction, quiz mastery roundtrip, deep-link anchors, console silence). When you're operating in an LLM sandbox without a browser, this file documents the partial-substitute flow.
+How an LLM agent verifies pages without a human at a browser. The checklist and commands live in [`AGENTS.md`](../AGENTS.md) § "Verification"; this file covers the details.
 
-## When you have a real browser
+Prerequisites, once per clone: `npm ci --prefix scripts`, `(cd scripts && npx playwright install chromium)`, and the build outputs (`node scripts/rebuild.mjs --build-outputs`, or any full rebuild). No network is needed for the tests: the pages' jsdelivr KaTeX URLs are served from the pinned `katex` package.
 
-Run a local server, open the page, exercise it. Don't claim a feature works without doing this — type-checking or file existence is not enough.
+## Automated real-browser checks
 
-```bash
-python3 -m http.server 8000
-# open http://localhost:8000/<page>.html
-```
+`scripts/test-browser-smoke.mjs` runs headless Chromium (Playwright) against a local static server. It is the default browser check for an agent:
 
-The full reader-side checklist lives in CLAUDE.md.
+- The curated sample (`PAGES` / `META_PAGES` in the script) gets interaction checks: widgets driven with real mouse input (range tracks, buttons, SVG drags, katex-select popups, code cells) must change their DOM; some pages answer a quiz and reload to check persisted mastery.
+- `--all-pages` adds every other served page: any page error, console error, or failed/external request fails it, and each topic page must also show rendered KaTeX (no error badges, no raw TeX) and a populated sidetoc and changelog.
+- `--only a,b` checks just those pages, sampled or not (any served page).
 
-## Driving the browser from an agent: chrome / Playwright MCP
+To check a page or widget outside the sample interactively, add an entry to `PAGES` (the interaction kinds are documented above it) or drive it yourself (next section).
 
-Both the `chrome-devtools-mcp` and `playwright-mcp` plugins drive a real Chromium against your local dev server, so KaTeX rendering, click handlers, and Web Worker boot all run for real. The agent flow is:
+`scripts/visual-snapshot.mjs capture` / `compare` proves a change to the template, shared CSS, or shared helpers altered nothing else across the corpus — see AGENTS.md § "Verification".
 
-1. Start the local server bound to localhost — `python3 -m http.server 8765 --bind 127.0.0.1 --directory .` in the background.
-2. `mcp__plugin_playwright_playwright__browser_navigate` (or the chrome-devtools equivalent) to `http://127.0.0.1:8765/<page>.html`.
-3. `browser_console_messages` to catch script errors and KaTeX warnings; `browser_evaluate` to assert on the DOM (e.g. count `.widget` children, scan for raw `$…$` text, confirm `MVQuiz` initialised).
-4. `browser_take_screenshot` for any UI you want a visual record of — write into `/tmp/` or session scratch, **not** the repo (`*.png` ending up in repo root is gitignored).
+`scripts/test-topic-jsdom.mjs` (in the rebuild chain) boots every topic in jsdom and catches script errors and empty widgets, but sees no CSS, layout, or real input. A clean jsdom run is not a browser check.
 
-Prerequisite: a working Chromium. On Arch/Manjaro: `sudo pacman -S google-chrome` (or `chromium`). The Playwright MCP looks for `/opt/google/chrome/chrome` by default; if it's missing, `browser_navigate` fails with a clear message. Once installed, the MCP starts the browser on first use — no extra config.
+## Driving the browser yourself: chrome / Playwright MCP
 
-When you're scanning a page for raw KaTeX leakage, the gotcha checklist:
+For a look at a specific interaction, a browser MCP (`chrome-devtools-mcp`, `playwright-mcp`, or Claude in Chrome) drives a real browser against a local server:
+
+1. Start the server in the background: `python3 -m http.server 8765 --bind 127.0.0.1`.
+2. Navigate to `http://127.0.0.1:8765/<page>.html`.
+3. Read the console for script errors and KaTeX warnings; evaluate JS to assert on the DOM (count `.widget` children, scan for raw `$…$` text, confirm `MVQuiz` initialised).
+4. Write screenshots to `/tmp/` or session scratch, **not** the repo.
+
+When you scan a page for raw KaTeX leakage:
 
 - Skip `<option>` text — native `<select>` popups are OS-drawn; `js/katex-select.js` shims this with a hidden native + custom popup. Scan via the `.ks-button` text, not the `<select>`.
 - Skip `<annotation>` / `.katex-mathml` subtrees — KaTeX duplicates the source LaTeX into a hidden MathML annotation for accessibility. A naive `textContent` scan picks them up as false positives.
 - Skip `aria-hidden="true"` subtrees — same false-positive class.
 - SVG `<text>` elements cannot host KaTeX. If a node label needs math, it must live in `<foreignObject>` + `<div>`, then `renderMathInElement(svg)` after the build.
 
-## When you don't have a browser: jsdom
+## Reporting
 
-If you're running in an agent sandbox without a real browser, use jsdom as a **partial substitute**. It won't exercise CSS layout or user interaction, but it *will* run the page's top-of-body helper script and KaTeX, and it *will* surface script errors. Minimum shape:
-
-```js
-const { JSDOM, VirtualConsole } = require('jsdom');
-const errors = [];
-const vc = new VirtualConsole();
-vc.on('jsdomError', e => errors.push('jsdomError: ' + (e && (e.message || e))));
-vc.on('error',      e => errors.push('error: ' + (e && (e.message || e))));
-const dom = new JSDOM(html, {
-  runScripts: 'dangerously',
-  pretendToBeVisual: true,
-  virtualConsole: vc,
-  url: 'file://' + file,
-});
-setTimeout(() => {
-  const { document } = dom.window;
-  // Count: aside.sidetoc a, nav.toc a[href^="#"], .widget, section, .widget svg
-  // Assert: errors.length === 0
-}, 500);
-```
-
-What to count, what to assert:
-
-- `aside.sidetoc a` — sidebar TOC populated.
-- `nav.toc a[href^="#"]` — top-nav anchors present (≥ 1).
-- `.widget` — at least one interactive widget on the page.
-- `section` — concept sections exist.
-- `.widget svg` — every widget that should have an SVG has one.
-
-A clean jsdom run is **necessary but not sufficient**. Say so explicitly when reporting:
-
-> "jsdom smoke ran clean — N widgets, M sections, no script errors. Visual layout, interactivity, and KaTeX final pass not verified — needs human browser check."
-
-Widget interactivity (slider drag, button clicks, the actual DOM updates that result) still has to be verified by a human in a real browser before the page is considered final.
-
-If you can't run even jsdom, **say so explicitly**. Do not claim a visual feature works.
+Say which checks ran ("browser smoke passed for X and Y; widget Z checked by hand via MCP"). Automated checks don't judge whether a widget looks right or teaches well; if nobody looked, say so rather than claiming a visual feature works.
 
 ## Where scratch verification scripts go
 
-Ad-hoc `_verify_*.js` files used for jsdom smoke-testing belong **one level up from the repo** (e.g. `/sessions/<id>/_verify_<page>.js`), not inside `Math-Visualization/`. The repo is public; keep it free of throwaway instrumentation. The "no scratch verify scripts in the repo" rule is in CLAUDE.md's "What not to do" list and the pre-commit hook surfaces it.
+Ad-hoc verification scripts and screenshots belong outside the repo (session scratch or `/tmp`). The repo is public; keep it free of throwaway instrumentation. `.gitignore` catches `_verify*.js` and a few screenshot patterns as a backstop, not a license.

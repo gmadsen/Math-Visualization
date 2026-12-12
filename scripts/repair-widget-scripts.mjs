@@ -4,8 +4,8 @@
  *
  * Phase C follow-up repair pass. Walks every content/<topic>.json and splits
  * existing `raw` blocks whose body contains `<script>` tags that drive a
- * specific widget but were not auto-paired by the original
- * extract-topic.mjs heuristic (which only looked for a script IMMEDIATELY
+ * specific widget but were not paired with it when the page was first
+ * decomposed into blocks (that pass only looked for a script IMMEDIATELY
  * following the widget's </div>).
  *
  * For each script we find inside a raw block, we compute the set of widget
@@ -20,9 +20,9 @@
  * it alone. When a single script references >1 widgets (shared IIFE) we
  * leave the ENTIRE raw block alone — safer than partial splitting.
  *
- * rawBodyPrefix and rawBodySuffix are NOT modified. Some topics have their
- * widget scripts there; repairing those requires data-model changes which
- * are outside the scope of this script.
+ * The `afterMain` field (markup after </main>) is NOT modified: moving a
+ * script from there into a section would move it inside <main>, which this
+ * byte-preserving repair cannot do.
  *
  * Byte-identical round-trip is guaranteed: we only change block BOUNDARIES
  * inside existing raw strings. We verify by re-rendering each topic and
@@ -52,7 +52,7 @@ const __dirname = dirname(__filename);
 const repoRoot = resolve(__dirname, '..');
 const contentDir = join(repoRoot, 'content');
 
-// ----- shared helpers (mirror extract-topic.mjs) ------------------------------
+// ----- shared helpers ----------------------------------------------------------
 
 function widgetIdSet(widgetBlock) {
   const ids = new Set();
@@ -89,8 +89,7 @@ function collectParamIds(obj, out) {
 // Find every <script>...</script> inside an html string. Returns
 // [{start, end, tagEnd, full, inner}].
 // Locate every <script>…</script> on a page; identify the ids each script
-// references. Implementations live in scripts/lib/script-scan.mjs (shared
-// with extract-topic.mjs).
+// references. Implementations live in scripts/lib/script-scan.mjs.
 
 // Try to split a script body that wraps multiple per-widget IIFEs (a pattern
 // seen in older topics: `<script>\n/* SECTION 1 */\n(function(){…})();\n
@@ -303,7 +302,7 @@ function repairRawBlock(rawHtml, idToWidget) {
 
 function repairDoc(doc) {
   const idToWidget = buildIdToWidget(doc);
-  const stats = { pairedScripts: 0, pairedWidgets: [], bailed: 0, suffixRepaired: false };
+  const stats = { pairedScripts: 0, pairedWidgets: [], bailed: 0 };
 
   for (const sec of doc.sections) {
     const outBlocks = [];
@@ -327,35 +326,6 @@ function repairDoc(doc) {
     sec.blocks = outBlocks;
   }
 
-  // rawBodySuffix repair: many topics dump all their widget scripts after
-  // </main>. Since render-topic.mjs renders `sections + rawBodySuffix`
-  // byte-for-byte, we can repartition: move the suffix bytes into new
-  // blocks at the tail of the last section, and empty out rawBodySuffix.
-  // This only fires when the suffix contains at least one pairable script.
-  if (doc.rawBodySuffix && doc.rawBodySuffix.includes('<script')) {
-    const r = repairRawBlock(doc.rawBodySuffix, idToWidget);
-    if (r.kind === 'split' && r.paired.length > 0) {
-      const lastSec = doc.sections[doc.sections.length - 1];
-      lastSec.blocks.push(...r.newBlocks);
-      doc.rawBodySuffix = '';
-      stats.pairedScripts += r.paired.length;
-      stats.pairedWidgets.push(...r.paired);
-      stats.suffixRepaired = true;
-    } else if (r.kind === 'bailed') {
-      stats.bailed += 1;
-    }
-  }
-  // rawBodyPrefix repair: much rarer — most prefixes have no widget scripts.
-  if (doc.rawBodyPrefix && doc.rawBodyPrefix.includes('<script')) {
-    const r = repairRawBlock(doc.rawBodyPrefix, idToWidget);
-    if (r.kind === 'split' && r.paired.length > 0) {
-      const firstSec = doc.sections[0];
-      firstSec.blocks.unshift(...r.newBlocks);
-      doc.rawBodyPrefix = '';
-      stats.pairedScripts += r.paired.length;
-      stats.pairedWidgets.push(...r.paired);
-    }
-  }
   return stats;
 }
 

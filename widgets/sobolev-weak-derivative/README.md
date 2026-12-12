@@ -24,8 +24,9 @@ See [`schema.json`](./schema.json) for the authoritative shape. Summary:
 ## Usage
 
 ```json
-{ "type": "widget",        "slug": "sobolev-weak-derivative", "params": { ... } },
-{ "type": "widget-script", "slug": "sobolev-weak-derivative", "params": { ... } }
+{ "type": "widget",        "slug": "sobolev-weak-derivative", "params": { "widgetId": "w-weakd", ... } },
+{ "type": "widget-script", "ref": "w-weakd" }
 ```
 
-Both blocks carry the same `params` object.
+The `widget-script` block names its widget by `params.widgetId`; the script
+is rendered from that widget block's `params`.

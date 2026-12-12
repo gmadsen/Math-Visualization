@@ -18,8 +18,6 @@ import {
   findSection,
   upsertFencedBlock,
   stripFencedBlock,
-  ensureCss,
-  updateCss,
 } from './lib/json-block-writer.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -258,49 +256,6 @@ console.log('test 4: strip removes the inserted block');
   );
 }
 
-// ----- Test 5: ensureCss noop on existing selector -----
-
-console.log('test 5: ensureCss');
-{
-  const doc = deepClone(loadTopicContent(TOPIC, repoRoot));
-  const headBefore = doc.rawHead;
-
-  const r1 = ensureCss(doc, /aside\.callback\s*\{/, '  aside.callback{}\n');
-  check(
-    'ensureCss with existing selector returns { changed: false }',
-    r1.changed === false,
-    JSON.stringify(r1),
-  );
-  check('rawHead unchanged after no-op ensureCss', doc.rawHead === headBefore);
-
-  // Inject a fresh selector.
-  const novelSelector = 'aside.mv-jbw-test-marker-xyz';
-  const novelRegex = /aside\.mv-jbw-test-marker-xyz\s*\{/;
-  const cssText = '  aside.mv-jbw-test-marker-xyz{display:none}';
-
-  const r2 = ensureCss(doc, novelRegex, cssText);
-  check(
-    'ensureCss with novel selector returns { changed: true }',
-    r2.changed === true,
-    JSON.stringify(r2),
-  );
-  check('rawHead now contains the new rule', doc.rawHead.includes(cssText));
-
-  // Re-run — should be noop now.
-  const r3 = ensureCss(doc, novelRegex, cssText);
-  check(
-    'second ensureCss call (now matching) returns { changed: false }',
-    r3.changed === false,
-  );
-
-  // Live disk untouched.
-  const reloaded = loadTopicContent(TOPIC, repoRoot);
-  check(
-    'live disk file rawHead untouched',
-    !reloaded.rawHead.includes('mv-jbw-test-marker-xyz'),
-  );
-}
-
 // ----- Test 6: position resolution -----
 
 console.log('test 6: position resolution');
@@ -381,7 +336,7 @@ console.log('test 7: before-fence:<other> position');
 //
 // Cover the validation throws that production callers rely on for fail-fast
 // behaviour:  unknown anchor, before-quiz with no quiz block, malformed
-// position, missing </style> in rawHead.
+// position.
 
 console.log('test 8: throw paths');
 {
@@ -472,37 +427,6 @@ console.log('test 8: throw paths');
   check(
     'missing options.position throws',
     threw && /options\.position is required/.test(msg),
-    msg,
-  );
-
-  // ensureCss — missing </style> in rawHead.
-  const noStyleDoc = { rawHead: '<head><title>x</title></head>' };
-  threw = false;
-  msg = '';
-  try {
-    ensureCss(noStyleDoc, /aside\.x\s*\{/, 'aside.x{}');
-  } catch (e) {
-    threw = true;
-    msg = e.message;
-  }
-  check(
-    'ensureCss on rawHead with no </style> throws',
-    threw && /has no <\/style>/.test(msg),
-    msg,
-  );
-
-  // updateCss — missing </style> in rawHead, on the insert path (no fence).
-  threw = false;
-  msg = '';
-  try {
-    updateCss(noStyleDoc, 'no-style-fence', 'aside.x{}');
-  } catch (e) {
-    threw = true;
-    msg = e.message;
-  }
-  check(
-    'updateCss on rawHead with no </style> throws when fence absent',
-    threw && /has no <\/style>/.test(msg),
     msg,
   );
 }
@@ -699,104 +623,6 @@ console.log('test 11: blockHasFence regex anchors on HTML comment form');
     (b) => b.type === 'raw' && b.html === escaped,
   );
   check('HTML-encoded fence prose left untouched', escapedAlive);
-}
-
-// ----- Test 12: updateCss — fenced CSS region -----
-
-console.log('test 12: updateCss');
-{
-  const doc = deepClone(loadTopicContent(TOPIC, repoRoot));
-
-  // Happy path: fence absent → insert.
-  const fenceName = 'jbw-test-css';
-  const r1 = updateCss(doc, fenceName, 'aside.jbw-test{display:none}');
-  check(
-    'updateCss insert path returns { changed: true, action: "inserted" }',
-    r1.changed === true && r1.action === 'inserted',
-    JSON.stringify(r1),
-  );
-  check(
-    'rawHead now contains the begin fence comment',
-    doc.rawHead.includes('/* jbw-test-css-auto-begin */'),
-  );
-  check(
-    'rawHead now contains the end fence comment',
-    doc.rawHead.includes('/* jbw-test-css-auto-end */'),
-  );
-  check(
-    'rawHead now contains the wrapped CSS body',
-    doc.rawHead.includes('aside.jbw-test{display:none}'),
-  );
-
-  // Idempotent re-run: same body → noop.
-  const r2 = updateCss(doc, fenceName, 'aside.jbw-test{display:none}');
-  check(
-    'updateCss re-run with same body returns { changed: false, action: "noop" }',
-    r2.changed === false && r2.action === 'noop',
-    JSON.stringify(r2),
-  );
-
-  // Update path: fence present, body changes → action "updated".
-  const r3 = updateCss(doc, fenceName, 'aside.jbw-test{display:block;color:red}');
-  check(
-    'updateCss with new body returns { changed: true, action: "updated" }',
-    r3.changed === true && r3.action === 'updated',
-    JSON.stringify(r3),
-  );
-  check(
-    'rawHead reflects the updated CSS body',
-    doc.rawHead.includes('aside.jbw-test{display:block;color:red}'),
-  );
-  check(
-    'rawHead no longer contains the previous CSS body',
-    !doc.rawHead.includes('aside.jbw-test{display:none}'),
-  );
-
-  // Re-run after update: noop.
-  const r4 = updateCss(doc, fenceName, 'aside.jbw-test{display:block;color:red}');
-  check(
-    'updateCss re-run after update is noop',
-    r4.changed === false && r4.action === 'noop',
-    JSON.stringify(r4),
-  );
-
-  // Confirm the fence appears exactly once (i.e. updates replace, not append).
-  const beginCount = (doc.rawHead.match(/jbw-test-css-auto-begin/g) || []).length;
-  const endCount = (doc.rawHead.match(/jbw-test-css-auto-end/g) || []).length;
-  check('fence begin token appears exactly once', beginCount === 1, `count=${beginCount}`);
-  check('fence end token appears exactly once', endCount === 1, `count=${endCount}`);
-
-  // Live disk untouched.
-  const reloaded = loadTopicContent(TOPIC, repoRoot);
-  check(
-    'live disk file rawHead untouched by updateCss',
-    !reloaded.rawHead.includes('jbw-test-css-auto-begin'),
-  );
-
-  // Throw on bad inputs.
-  let threw = false;
-  try {
-    updateCss(doc, '', 'foo');
-  } catch {
-    threw = true;
-  }
-  check('updateCss empty fenceName throws', threw);
-
-  threw = false;
-  try {
-    updateCss({ rawHead: 42 }, 'name', 'foo');
-  } catch {
-    threw = true;
-  }
-  check('updateCss non-string rawHead throws', threw);
-
-  threw = false;
-  try {
-    updateCss(doc, 'name', 42);
-  } catch {
-    threw = true;
-  }
-  check('updateCss non-string cssText throws', threw);
 }
 
 // ----- Done -----

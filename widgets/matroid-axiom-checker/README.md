@@ -36,8 +36,9 @@ See [`schema.json`](./schema.json) for the authoritative shape. Summary:
 ## Usage
 
 ```json
-{ "type": "widget",        "slug": "matroid-axiom-checker", "params": { ... } },
-{ "type": "widget-script", "slug": "matroid-axiom-checker", "params": { ... } }
+{ "type": "widget",        "slug": "matroid-axiom-checker", "params": { "widgetId": "w-axioms", ... } },
+{ "type": "widget-script", "ref": "w-axioms" }
 ```
 
-Both blocks carry the same `params` object.
+The `widget-script` block names its widget by `params.widgetId`; the script
+is rendered from that widget block's `params`.

@@ -27,6 +27,6 @@ See [`schema.json`](./schema.json) for the authoritative shape.
 Embed by adding two blocks to the relevant `content/<topic>.json`:
 
 ```json
-{ "type": "widget",        "slug": "infinity-categories-h-construction", "params": { "widgetId": "...", "bodyMarkup": "...", "bodyScript": "..." } },
-{ "type": "widget-script", "slug": "infinity-categories-h-construction", "params": { "widgetId": "...", "bodyMarkup": "...", "bodyScript": "..." } }
+{ "type": "widget",        "slug": "infinity-categories-h-construction", "params": { "widgetId": "w-h-construction", "bodyMarkup": "...", "bodyScript": "..." } },
+{ "type": "widget-script", "ref": "w-h-construction" }
 ```

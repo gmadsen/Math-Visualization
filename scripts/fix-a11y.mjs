@@ -32,6 +32,7 @@ import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { matchClose } from './lib/html-walk.mjs';
+import { MARKUP_FIELDS } from './lib/topic-shell.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const repoRoot = resolve(dirname(__filename), '..');
@@ -540,7 +541,7 @@ function countMissingLabels(html) {
 // Shared a11y backfill core.
 //
 // Both JSON-mode (where html is a fragment from a content/<topic>.json
-// raw-block / rawHead / rawBodyPrefix / etc.) and HTML-mode (where html
+// raw-block / hero / intro / afterMain) and HTML-mode (where html
 // is a whole landing-page file) go through this. Returns the patched
 // html + a normalized stats blob with a single key shape — eliminating
 // the previous two-place report-bookkeeping.
@@ -576,9 +577,10 @@ function applyA11yToText(html, opts = {}) {
 // Topic pages have `content/<topic>.json` as their source of truth; the
 // rebuild chain's `test-roundtrip --fix` step renders HTML from JSON, so
 // any patches applied directly to HTML get wiped on the next rebuild.
-// For topic pages we walk the JSON's html-bearing strings (rawHead,
-// rawBodyPrefix, each section's raw blocks, rawBodySuffix) and patch them
-// in place, then write the JSON back.
+// For topic pages we walk the JSON's html-bearing strings (the hero / intro /
+// afterMain fields and each section's raw blocks) and patch them in place,
+// then write the JSON back. The shell around them comes from
+// scripts/lib/topic-shell.mjs and carries no SVGs or form controls.
 
 function bumpJsonStats(totals, r) {
   totals.svgInserted += r.svgInserted;
@@ -631,8 +633,9 @@ function processContentJson(jsonPath) {
     return r.newHtml;
   };
 
-  data.rawHead = visit(data.rawHead, null);
-  data.rawBodyPrefix = visit(data.rawBodyPrefix, null);
+  for (const field of MARKUP_FIELDS) {
+    if (typeof data[field] === 'string') data[field] = visit(data[field], null);
+  }
   if (Array.isArray(data.sections)) {
     for (const sec of data.sections) {
       if (!sec || !Array.isArray(sec.blocks)) continue;
@@ -651,7 +654,6 @@ function processContentJson(jsonPath) {
       }
     }
   }
-  data.rawBodySuffix = visit(data.rawBodySuffix, null);
 
   let touched = false;
   if (FIX) {

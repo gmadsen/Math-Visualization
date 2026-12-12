@@ -24,8 +24,9 @@ See [`schema.json`](./schema.json) for the authoritative shape. Summary:
 ## Usage
 
 ```json
-{ "type": "widget",        "slug": "lie-algebras-bracket-table", "params": { ... } },
-{ "type": "widget-script", "slug": "lie-algebras-bracket-table", "params": { ... } }
+{ "type": "widget",        "slug": "lie-algebras-bracket-table", "params": { "widgetId": "bracket-table", ... } },
+{ "type": "widget-script", "ref": "bracket-table" }
 ```
 
-Both blocks carry the same `params` object.
+The `widget-script` block names its widget by `params.widgetId`; the script
+is rendered from that widget block's `params`.

@@ -24,8 +24,9 @@ See [`schema.json`](./schema.json) for the authoritative shape. Summary:
 ## Usage
 
 ```json
-{ "type": "widget",        "slug": "gcb-mu2-torsor-visualizer", "params": { ... } },
-{ "type": "widget-script", "slug": "gcb-mu2-torsor-visualizer", "params": { ... } }
+{ "type": "widget",        "slug": "gcb-mu2-torsor-visualizer", "params": { "widgetId": "w-tor", ... } },
+{ "type": "widget-script", "ref": "w-tor" }
 ```
 
-Both blocks carry the same `params` object.
+The `widget-script` block names its widget by `params.widgetId`; the script
+is rendered from that widget block's `params`.

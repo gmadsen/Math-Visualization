@@ -155,7 +155,7 @@
 
   // --------------------------------------------------------------------------
   // 3. Auto-mount into any <span class="mv-theme-slot"></span> placeholders.
-  //    inject-breadcrumb.mjs drops a slot inside nav.toc on every topic page;
+  //    scripts/lib/topic-shell.mjs puts a slot inside nav.toc on every topic page;
   //    shared pages (index/pathway/progress/review/latex-cheatsheet) include
   //    a slot manually in their top-nav. This keeps the per-page HTML edits
   //    to a single empty span regardless of layout.

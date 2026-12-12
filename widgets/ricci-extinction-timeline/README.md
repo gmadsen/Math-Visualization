@@ -24,8 +24,9 @@ See [`schema.json`](./schema.json) for the authoritative shape. Summary:
 ## Usage
 
 ```json
-{ "type": "widget",        "slug": "ricci-extinction-timeline", "params": { ... } },
-{ "type": "widget-script", "slug": "ricci-extinction-timeline", "params": { ... } }
+{ "type": "widget",        "slug": "ricci-extinction-timeline", "params": { "widgetId": "w-extinct", ... } },
+{ "type": "widget-script", "ref": "w-extinct" }
 ```
 
-Both blocks carry the same `params` object.
+The `widget-script` block names its widget by `params.widgetId`; the script
+is rendered from that widget block's `params`.

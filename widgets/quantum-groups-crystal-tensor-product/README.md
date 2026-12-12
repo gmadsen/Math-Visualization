@@ -24,8 +24,9 @@ See [`schema.json`](./schema.json) for the authoritative shape. Summary:
 ## Usage
 
 ```json
-{ "type": "widget",        "slug": "quantum-groups-crystal-tensor-product", "params": { ... } },
-{ "type": "widget-script", "slug": "quantum-groups-crystal-tensor-product", "params": { ... } }
+{ "type": "widget",        "slug": "quantum-groups-crystal-tensor-product", "params": { "widgetId": "crystal-vis", ... } },
+{ "type": "widget-script", "ref": "crystal-vis" }
 ```
 
-Both blocks carry the same `params` object.
+The `widget-script` block names its widget by `params.widgetId`; the script
+is rendered from that widget block's `params`.

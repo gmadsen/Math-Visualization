@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://math-visualization.local/schemas/topic-content.schema.json",
+  "title": "Topic page content (per-topic)",
+  "description": "Shape of content/<topic>.json, the source of truth for <topic>.html. scripts/lib/topic-shell.mjs pours it into the page template; scripts/lib/render-doc.mjs renders the section blocks. Unknown keys are errors: the render silently ignores a misspelled optional field. Widget `params` are validated per slug by validate-widget-params.mjs, not here.",
+  "type": "object",
+  "required": ["topic", "title", "hero", "sections"],
+  "additionalProperties": false,
+  "properties": {
+    "topic": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9-]+$",
+      "description": "Topic slug; matches the filename stem and the concepts/<topic>.json id."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "description": "<title> text (plain text; escaped on output)."
+    },
+    "hero": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The <section class=\"hero\"> markup."
+    },
+    "intro": {
+      "type": "string",
+      "description": "Markup between the hero and the first numbered section."
+    },
+    "afterMain": {
+      "type": "string",
+      "description": "Markup between </main> and the quiz bootstrap."
+    },
+    "css": {
+      "type": "string",
+      "description": "Extra CSS for this page, emitted after css/topic.css."
+    },
+    "helpers": {
+      "type": "string",
+      "description": "Extra top-of-body JS for this page, emitted after js/page-helpers.js."
+    },
+    "katexMacros": {
+      "type": "object",
+      "description": "{ \"\\\\Name\": \"expansion\" }, added to (and overriding) topic-shell.mjs's KATEX_MACROS.",
+      "propertyNames": { "pattern": "^\\\\[A-Za-z]+$" },
+      "additionalProperties": { "type": "string" }
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/section" }
+    }
+  },
+  "$defs": {
+    "section": {
+      "type": "object",
+      "required": ["id", "blocks"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The <section id>, also the #anchor concepts and links target."
+        },
+        "blocks": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/block" }
+        }
+      }
+    },
+    "block": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": { "enum": ["raw", "quiz", "widget", "widget-script"] }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "const": "raw" } } },
+          "then": {
+            "required": ["html"],
+            "additionalProperties": false,
+            "properties": { "type": true, "html": { "type": "string" } }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "quiz" } } },
+          "then": {
+            "required": ["html"],
+            "additionalProperties": false,
+            "properties": {
+              "type": true,
+              "html": { "type": "string" },
+              "concept": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "widget" } } },
+          "then": {
+            "required": ["slug", "params"],
+            "additionalProperties": false,
+            "properties": {
+              "type": true,
+              "slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+              "params": { "type": "object" },
+              "id": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "widget-script" } } },
+          "then": {
+            "additionalProperties": false,
+            "properties": {
+              "type": true,
+              "ref": { "type": "string", "minLength": 1 },
+              "forWidget": { "type": "string", "minLength": 1 },
+              "html": { "type": "string" }
+            },
+            "oneOf": [
+              { "properties": { "ref": true }, "required": ["ref"] },
+              { "properties": { "html": true }, "required": ["html"] }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

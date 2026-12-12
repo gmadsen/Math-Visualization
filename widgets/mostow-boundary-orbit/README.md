@@ -24,8 +24,9 @@ See [`schema.json`](./schema.json) for the authoritative shape. Summary:
 ## Usage
 
 ```json
-{ "type": "widget",        "slug": "mostow-boundary-orbit", "params": { ... } },
-{ "type": "widget-script", "slug": "mostow-boundary-orbit", "params": { ... } }
+{ "type": "widget",        "slug": "mostow-boundary-orbit", "params": { "widgetId": "w-ergodicity", ... } },
+{ "type": "widget-script", "ref": "w-ergodicity" }
 ```
 
-Both blocks carry the same `params` object.
+The `widget-script` block names its widget by `params.widgetId`; the script
+is rendered from that widget block's `params`.
