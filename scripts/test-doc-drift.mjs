@@ -14,9 +14,11 @@
 //   3. The two layers compose into the CI gate; verify both work alone
 //      and the wrapper catches injected drift.
 
+import { spawnSync } from 'node:child_process';
 import { mkdirSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
   computeCorpusTruth,
   detectSnapshotDrift,
@@ -231,6 +233,55 @@ const TRUTH_FAKE = {
     unused.length === 1 && unused[0] === 'mvnb.stale', JSON.stringify(unused));
   const clean = findStorageKeyDrift({ codeFiles: codeFiles.slice(0, 1), agentsText: agentsText + ' `mvnb.unlisted`' });
   check('storage keys: fully listed code reports nothing undocumented', clean.undocumented.length === 0);
+}
+
+// ─────────────────────────────────────────────────────────────────────────
+// Exit code: every finding the report marks a failure ([x]) gates; warnings
+// ([!]) never do. Forks the real script against a fixture tree via
+// MV_REPO_ROOT. A stale step list once printed [x] and exited 0.
+
+{
+  const auditScript = join(dirname(fileURLToPath(import.meta.url)), 'audit-doc-drift.mjs');
+  const STEPS_SRC = `const STEPS = [
+  { name: 'alpha', script: 'build-alpha.mjs', fix: false },
+  { name: 'beta',  script: 'check-beta.mjs',  fix: false },
+];\n`;
+  const readmeFor = (stepLines, onlyNames, rows) =>
+    `# scripts\n\n| Script | What |\n|---|---|\n${rows.map((r) => `| \`${r}\` | x |`).join('\n')}\n\n` +
+    `### All-in-one verification\n\n${stepLines.map((l, i) => `${i + 1}. \`${l}\``).join('\n')}\n\n` +
+    `\`--only <step>\` runs one step. Valid names: ${onlyNames.map((n) => `\`${n}\``).join(', ')}.\n`;
+  const allScripts = ['build-alpha.mjs', 'check-beta.mjs', 'rebuild.mjs'];
+  function fixture(readme, extraScripts = []) {
+    const root = mkdtempSync(join(tmpdir(), 'mvnb-doc-drift-exit-'));
+    mkdirSync(join(root, 'scripts'));
+    mkdirSync(join(root, 'js'));
+    writeFileSync(join(root, 'scripts', 'rebuild.mjs'), STEPS_SRC);
+    for (const f of ['build-alpha.mjs', 'check-beta.mjs', ...extraScripts]) writeFileSync(join(root, 'scripts', f), '');
+    writeFileSync(join(root, 'scripts', 'README.md'), readme);
+    writeFileSync(join(root, 'AGENTS.md'), 'See `rebuild.mjs`.\n');
+    writeFileSync(join(root, 'PLAN.md'), '# Plan\n');
+    return root;
+  }
+  const run = (root) => spawnSync(process.execPath, [auditScript], {
+    env: { ...process.env, MV_REPO_ROOT: root }, encoding: 'utf8',
+  });
+
+  const clean = run(fixture(readmeFor(['build-alpha.mjs', 'check-beta.mjs'], ['alpha', 'beta'], allScripts)));
+  check('exit: in-sync docs exit 0', clean.status === 0, clean.stdout + clean.stderr);
+
+  const staleSteps = run(fixture(readmeFor(['build-alpha.mjs'], ['alpha', 'beta'], allScripts)));
+  check('exit: stale step list exits 1', staleSteps.status === 1, staleSteps.stdout);
+  check('exit: stale step list is reported', /step list mismatch/.test(staleSteps.stdout), staleSteps.stdout);
+
+  const staleOnly = run(fixture(readmeFor(['build-alpha.mjs', 'check-beta.mjs'], ['beta', 'alpha'], allScripts)));
+  check('exit: stale --only list exits 1', staleOnly.status === 1, staleOnly.stdout);
+
+  const ghost = run(fixture(readmeFor(['build-alpha.mjs', 'check-beta.mjs'], ['alpha', 'beta'], [...allScripts, 'gone.mjs'])));
+  check('exit: reference to a missing script exits 1', ghost.status === 1, ghost.stdout);
+
+  const advisory = run(fixture(readmeFor(['build-alpha.mjs', 'check-beta.mjs'], ['alpha', 'beta'], allScripts), ['uncatalogued.mjs']));
+  check('exit: advisory-only findings (a missing catalog row) exit 0',
+    advisory.status === 0 && /\[!\] row missing: uncatalogued\.mjs/.test(advisory.stdout), advisory.stdout);
 }
 
 console.log('');

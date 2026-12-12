@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Cross-check docs (PLAN.md, AGENTS.md, scripts/README.md) against git reality.
 //
-// Advisory audit that catches the drift class this session just exposed:
+// Gating audit (final rebuild step) that catches the drift class this session just exposed:
 // PLAN.md listed "third-tier quiz schema" as near-term after commit 19963ca
 // shipped it, and AGENTS.md's rebuild step list had gone stale vs. the STEPS
 // array in scripts/rebuild.mjs. This probes a fixed set of doc↔code invariants
@@ -69,9 +69,13 @@
 //                                                 (matched commit subjects,
 //                                                 step-list diff detail).
 //
-// Exit codes: 0 unless check 6 (numerical drift in PLAN.md / README.md /
-// AGENTS.md) or check 7 (an unlisted storage key) finds a failure, then 1.
-// Checks 1–5 are advisory and always exit 0.
+// Exit codes: 1 if any check reports a failure ([x] in the report): a doc
+// naming a script that doesn't exist (2, 5), a step list or `--only` list
+// out of step with STEPS (3, 4), numerical drift (6), an unlisted storage
+// key (7). Warnings ([!]) are advisory and never fail: a possibly-shipped
+// PLAN.md bullet (1), a script without a catalog row (5), a stale "N-step
+// chain" in PLAN.md, a listed storage key nothing uses, a check skipped
+// because its input is missing.
 //
 // Zero external dependencies. Falls back gracefully if `git` is unavailable.
 
@@ -80,8 +84,11 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
-const scriptsDir = dirname(__filename);
-const repoRoot = resolve(scriptsDir, '..');
+// `MV_REPO_ROOT` lets scripts/test-doc-drift.mjs run the audit on a fixture tree.
+const repoRoot = process.env.MV_REPO_ROOT
+  ? resolve(process.env.MV_REPO_ROOT)
+  : resolve(dirname(__filename), '..');
+const scriptsDir = join(repoRoot, 'scripts');
 
 const argv = process.argv.slice(2);
 const VERBOSE = argv.includes('--verbose');
@@ -690,18 +697,11 @@ for (const [group, items] of byGroup) {
   }
 }
 
-// Gate the corpus-snapshot and storage-key groups; everything else stays advisory.
-const corpusFailures = findings.filter(
-  (f) => (f.group === 'corpus' || f.group === 'storage-keys') && f.level === 'fail'
-);
-const prosaFailures = findings.filter(
-  (f) => f.level === 'fail' && f.group !== 'corpus' && f.msg && f.msg.includes('drift:')
-);
-const gating = [...corpusFailures, ...prosaFailures];
+const gating = findings.filter((f) => f.level === 'fail');
 if (gating.length > 0) {
-  console.log(`\n(${gating.length} gating finding(s) — exiting 1)`);
+  console.log(`\n(${gating.length} failure(s) [x] — exiting 1; [!] findings are advisory)`);
   process.exit(1);
 }
-console.log('\n(other findings advisory; exits 1 only on numerical drift or an unlisted storage key)');
+console.log('\n([!] findings are advisory)');
 process.exit(0);
 }  // end runMain
