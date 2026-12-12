@@ -29,7 +29,10 @@ function decodeEntities(s) {
     .replace(/&quot;/g, '"');
 }
 
-function parseIndexSections(html) {
+function parseIndexSections(rawHtml) {
+  // Style/script bodies and comments mention markup (e.g. a JS comment quoting
+  // `<a class="card" href="./<topic>.html">`); only real markup is a card.
+  const html = rawHtml.replace(/<style\b[\s\S]*?<\/style>|<script\b[\s\S]*?<\/script>|<!--[\s\S]*?-->/gi, '');
   const secRe = /<div\s+class=["']sec["'](?:\s+[^>]*)?>([\s\S]*?)<\/div>/gi;
   const secs = [];
   let m;
