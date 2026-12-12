@@ -4,12 +4,13 @@
  * Loaded via @import from theme-light.css (which is linked on 143 of 148 pages),
  * and via direct <link> on the five pages that don't load theme-light.css.
  *
- * Cascade-order note: 99 of 142 topic pages load this stylesheet AFTER the
- * inline <style>; on the other 44 (algebra, algebraic-topology, bsd, …) the
- * order is reversed. So same-specificity overrides are NOT safe — selectors
- * that need to win regardless of cascade order use a leading `html` to bump
- * specificity from (0,0,1) to (0,0,2). Bare `body`/`h3` etc. rules tolerate
- * the cascade tie because per-page CSS doesn't fight them.
+ * Cascade-order note: topic pages (rendered by scripts/lib/topic-shell.mjs)
+ * load this stylesheet AFTER css/topic.css and the per-topic <style>, but
+ * landing pages place their inline <style> where they like. So
+ * same-specificity overrides are NOT safe — selectors that need to win
+ * regardless of cascade order use a leading `html` to bump specificity from
+ * (0,0,1) to (0,0,2). Bare `body`/`h3` etc. rules tolerate the cascade tie
+ * because per-page CSS doesn't fight them.
  *
  * Implements audit findings:
  *   #1  prose serif + display sans (KaTeX's CM-serif harmonizes with body)
@@ -52,8 +53,8 @@ html[data-hide-widgets]:not([data-hide-quizzes]) .widget.quiz {
 
 /* ---------- 0b. Cross-page nav-links row ---------- */
 
-/* Topic pages: the breadcrumb-nav-auto block (injected by
- * scripts/inject-breadcrumb.mjs) carries a row of cross-page nav links
+/* Topic pages: the top nav (rendered by scripts/lib/topic-shell.mjs)
+ * carries a row of cross-page nav links
  * (Pathway, Tours, History, Themes, Mindmap, Search) so topic readers can
  * hop directly to any landing page without bouncing back through index.html.
  * Landing pages without their own `.top-nav .nav-links` rules (pathway,
@@ -149,7 +150,7 @@ html[data-reading-width="narrow"] main { max-width: 680px; }
   html[data-reading-width="wide"] aside.sidetoc { left: max(1rem, calc(50% - 560px - 220px)); }
 }
 
-/* ----- Per-section accent tint. inject-page-metadata.mjs already stamps
+/* ----- Per-section accent tint. scripts/lib/topic-shell.mjs already renders
  * <body data-section="<kebab-section-label>"> on every topic page (the section
  * label kebab-cased, e.g. "algebra-and-homological"); we reuse that attribute
  * rather than adding a second one. Each label maps to --section-accent (the
