@@ -12,6 +12,7 @@ export const SITE_NAV = [
   ['history.html', 'History'],
   ['whos-who.html', "Who's who"],
   ['open-problems.html', 'Open problems'],
+  ['counterexamples.html', 'Counterexamples'],
   ['tags.html', 'Themes'],
   ['mindmap.html', 'Mindmap'],
   ['search.html', 'Search'],
@@ -19,5 +20,5 @@ export const SITE_NAV = [
 
 // Topic pages' top nav also holds the breadcrumb, theme slot and the auto-TOC,
 // so it shows only the surfaces that lead into topics.
-const TOPIC_NAV_OMITS = new Set(['whos-who.html', 'open-problems.html']);
+const TOPIC_NAV_OMITS = new Set(['whos-who.html', 'open-problems.html', 'counterexamples.html']);
 export const TOPIC_NAV = SITE_NAV.filter(([page]) => !TOPIC_NAV_OMITS.has(page));
