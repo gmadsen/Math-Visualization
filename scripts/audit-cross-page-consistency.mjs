@@ -16,11 +16,11 @@
 //   6.  <script src=".../quizzes/<topic>.js"> (required only if the page has
 //       quizzes).
 //   7.  <script src=".../concepts/bundle.js"> (needed for glossary popovers).
-//   8.  Breadcrumb injection fence <!-- breadcrumb-head-auto-begin --> present.
+//   8.  <script src="./js/breadcrumb.js"> present.
 //   9.  <meta name="viewport"> present with a content attribute.
 //   10. <html lang="en"> attribute.
-//   11. data-section and data-level attributes on <body> (injected by
-//       scripts/inject-page-metadata.mjs).
+//   11. data-section and data-level attributes on <body> (rendered by
+//       scripts/lib/topic-shell.mjs).
 //
 // Output: a list of pages with gaps and the specific checks they fail, then a
 // summary line. Exit 0 regardless.
@@ -37,7 +37,7 @@ const __filename = fileURLToPath(import.meta.url);
 const repoRoot = resolve(dirname(__filename), '..');
 
 // Topic pages follow a strict head/body contract (KaTeX delimiter config,
-// concepts/bundle.js, breadcrumb fence, data-section/data-level on <body>,
+// concepts/bundle.js, breadcrumb.js, data-section/data-level on <body>,
 // progress.js for quizzes). Non-topic pages (index, pathway, mindmap,
 // progress, tours, capstone-*-story) legitimately deviate, so we scope to
 // just the registered topic list from concepts/index.json.
@@ -95,8 +95,8 @@ function hasConceptsBundle(head) {
   return /<script[^>]+src="\.?\/?concepts\/bundle\.js"/i.test(head);
 }
 
-function hasBreadcrumbFence(head) {
-  return /<!--\s*breadcrumb-head-auto-begin\s*-->/i.test(head);
+function hasBreadcrumbScript(head) {
+  return /<script[^>]+src="\.?\/?js\/breadcrumb\.js"/i.test(head);
 }
 
 function hasViewportMeta(head) {
@@ -150,7 +150,7 @@ for (const file of htmlFiles) {
     if (!hasQuizBundle(head, file.replace(/\.html$/, ''))) gaps.push('missing quizzes/<topic>.js script tag (page has quizzes)');
   }
   if (!hasConceptsBundle(head))      gaps.push('missing concepts/bundle.js script tag');
-  if (!hasBreadcrumbFence(head))     gaps.push('missing breadcrumb-head-auto-begin fence');
+  if (!hasBreadcrumbScript(head))    gaps.push('missing js/breadcrumb.js script');
   if (!hasViewportMeta(head))        gaps.push('missing <meta name="viewport">');
   if (!hasHtmlLangEn(htmlOpen))      gaps.push('missing <html lang="en">');
   if (!hasDataSection(bodyOpen))     gaps.push('missing data-section on <body>');

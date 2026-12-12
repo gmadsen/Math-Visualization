@@ -24,7 +24,7 @@
 // driving script in the canonical `<script>\n…\n</script>` shape (emitted by a
 // `widget-script` block found anywhere in the section). Shapes outside that — a
 // no-wrapper-id widget, a non-empty/initial-text readout, a script that lives in
-// rawBodySuffix (empty bodyScript), >1 row, a styled/responsive svg with extra
+// afterMain (empty bodyScript), >1 row, a styled/responsive svg with extra
 // attrs — trip the byte-identity guard and defer. Conservatism is the point.
 
 import { dirname, resolve } from 'node:path';
@@ -232,7 +232,7 @@ function parseVerbatimMarkup(bodyMarkup) {
 // IIFE re-wrap — the whole body is preserved), so scriptBodyLiteral is the exact
 // content between `<script>\n` and `\n</script>`, and leadSep (the inter-block
 // separator, usually "\n") is relocated into a raw block. An empty bodyScript
-// (script lives in rawBodySuffix) doesn't match → defer.
+// (script lives in afterMain) doesn't match → defer.
 function parseVerbatimScript(bodyScript) {
   const m = bodyScript.match(/^(\s*)<script>\n([\s\S]*)\n<\/script>$/);
   if (!m) {

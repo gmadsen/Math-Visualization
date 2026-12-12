@@ -1,8 +1,11 @@
 #!/usr/bin/env node
 // Seed / rebuild per-page <details class="changelog"> footers.
 //
-// For every topic HTML in repo root (excluding index.html / pathway.html):
+// For every HTML page in repo root (excluding index.html / pathway.html):
 //   1. Run  git log --follow --pretty=format:"%ad\t%s" --date=short -- <page>
+//   Topic pages (those with a content/<slug>.json): store the rows in the
+//   JSON's `changelog` field; the page template renders the block. Other
+//   pages:
 //   2. Build a <details class="changelog"><summary>changelog</summary>
 //      <table>...</table></details> block, newest commit first.
 //   3. Ensure the .changelog CSS rule is present in the page's <style>.
@@ -24,6 +27,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execSync } from 'node:child_process';
 import { ensureCss, writeIfChanged } from './lib/html-injector.mjs';
+import { loadTopicContent, saveTopicContent } from './lib/json-block-writer.mjs';
 
 const AUDIT = process.argv.slice(2).includes('--audit');
 
@@ -182,87 +186,19 @@ function insertOrReplaceBlock(html, block) {
   return html.replace(bodyCloseRe, block + '\n\n</body>');
 }
 
-// Topic pages have a content/<slug>.json source-of-truth. The changelog
-// usually lives in `rawBodySuffix`, but on a handful of topics it sits inside
-// the last section's trailing `raw` block — wherever extract-topic happened
-// to land it. Patch whichever container holds it; otherwise no-op.
-function syncJsonChangelog(slug, block) {
-  const jsonPath = join(repoRoot, 'content', `${slug}.json`);
-  if (!existsSync(jsonPath)) return false;
-  let data;
-  try {
-    data = JSON.parse(readFileSync(jsonPath, 'utf8'));
-  } catch {
-    return false;
+// Topic pages render from content/<slug>.json, whose `changelog` field holds
+// the rows ([date, message] pairs, newest first); scripts/lib/topic-shell.mjs
+// builds the <details> block from them. Returns true if the field changed
+// (written unless auditing).
+function syncTopicChangelog(slug, rows, write) {
+  const doc = loadTopicContent(slug, repoRoot);
+  const next = rows.map((r) => [r.date, r.message]);
+  if (JSON.stringify(doc.changelog) === JSON.stringify(next)) return false;
+  if (write) {
+    doc.changelog = next;
+    saveTopicContent(slug, doc, repoRoot);
   }
-
-  // 1. rawBodySuffix path — most topics + nav pages.
-  if (typeof data.rawBodySuffix === 'string') {
-    const found = findChangelogBlock(data.rawBodySuffix);
-    if (found) {
-      const next =
-        data.rawBodySuffix.slice(0, found.start) + block + data.rawBodySuffix.slice(found.end);
-      if (next !== data.rawBodySuffix) {
-        data.rawBodySuffix = next;
-        writeFileSync(jsonPath, JSON.stringify(data, null, 2));
-        return true;
-      }
-      return false;
-    }
-  }
-
-  // 2. Sections path — scan each block.html, swap in place when found.
-  if (Array.isArray(data.sections)) {
-    for (const section of data.sections) {
-      if (!Array.isArray(section.blocks)) continue;
-      for (const blk of section.blocks) {
-        if (typeof blk.html !== 'string') continue;
-        const found = findChangelogBlock(blk.html);
-        if (!found) continue;
-        const next = blk.html.slice(0, found.start) + block + blk.html.slice(found.end);
-        if (next === blk.html) return false;
-        blk.html = next;
-        writeFileSync(jsonPath, JSON.stringify(data, null, 2));
-        return true;
-      }
-    }
-  }
-
-  return false;
-}
-
-// Audit-mode helper: would syncJsonChangelog write anything? Mirrors the
-// container-search logic without mutating disk.
-function jsonChangelogIsStale(slug, block) {
-  const jsonPath = join(repoRoot, 'content', `${slug}.json`);
-  if (!existsSync(jsonPath)) return false;
-  let data;
-  try {
-    data = JSON.parse(readFileSync(jsonPath, 'utf8'));
-  } catch {
-    return false;
-  }
-  if (typeof data.rawBodySuffix === 'string') {
-    const found = findChangelogBlock(data.rawBodySuffix);
-    if (found) {
-      const next =
-        data.rawBodySuffix.slice(0, found.start) + block + data.rawBodySuffix.slice(found.end);
-      return next !== data.rawBodySuffix;
-    }
-  }
-  if (Array.isArray(data.sections)) {
-    for (const section of data.sections) {
-      if (!Array.isArray(section.blocks)) continue;
-      for (const blk of section.blocks) {
-        if (typeof blk.html !== 'string') continue;
-        const found = findChangelogBlock(blk.html);
-        if (!found) continue;
-        const next = blk.html.slice(0, found.start) + block + blk.html.slice(found.end);
-        return next !== blk.html;
-      }
-    }
-  }
-  return false;
+  return true;
 }
 
 // ----- Main -----
@@ -278,10 +214,6 @@ const stalePages = [];
 const staleJsons = [];
 
 for (const f of files) {
-  const p = join(repoRoot, f);
-  const before = readFileSync(p, 'utf8');
-  let html = before;
-
   let rows = gitLogRows(f);
   if (rows.length === 0) {
     rows = [{ date: todayIso(), message: 'initial version' }];
@@ -289,22 +221,23 @@ for (const f of files) {
   }
   seededRows += rows.length;
 
-  const block = buildBlock(rows);
-  html = ensureChangelogCss(html);
-  html = insertOrReplaceBlock(html, block);
-
   const slug = f.replace(/\.html$/, '');
-  if (html !== before) {
-    if (AUDIT) stalePages.push(f);
-    else if (writeIfChanged(p, before, html)) {
-      pagesTouched++;
+  if (existsSync(join(repoRoot, 'content', `${slug}.json`))) {
+    // The HTML follows on the next rebuild (test-roundtrip --fix).
+    if (syncTopicChangelog(slug, rows, !AUDIT)) {
+      if (AUDIT) staleJsons.push(`content/${slug}.json`);
+      else jsonsTouched++;
     }
+    continue;
   }
 
-  if (AUDIT) {
-    if (jsonChangelogIsStale(slug, block)) staleJsons.push(`content/${slug}.json`);
-  } else {
-    if (syncJsonChangelog(slug, block)) jsonsTouched++;
+  const p = join(repoRoot, f);
+  const before = readFileSync(p, 'utf8');
+  let html = ensureChangelogCss(before);
+  html = insertOrReplaceBlock(html, buildBlock(rows));
+  if (html !== before) {
+    if (AUDIT) stalePages.push(f);
+    else if (writeIfChanged(p, before, html)) pagesTouched++;
   }
 }
 
@@ -323,6 +256,6 @@ if (AUDIT) {
 
 console.log(`insert-changelog-footer: ${files.length} page(s)`);
 console.log(`  pages touched: ${pagesTouched}`);
-console.log(`  content/json synced: ${jsonsTouched}`);
+console.log(`  content/<topic>.json changelog fields updated: ${jsonsTouched} (run node scripts/rebuild.mjs to regenerate the HTML)`);
 console.log(`  rows seeded: ${seededRows}`);
 console.log(`  placeholder rows (no git history): ${placeholderPages}`);

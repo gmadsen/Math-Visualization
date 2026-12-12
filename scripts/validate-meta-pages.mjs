@@ -172,7 +172,7 @@ for (const page of META_PAGES) {
 // That 13-row map hand-mirrors sections.json's title+color, so guard it here:
 // a rename or recolor that isn't reflected in the CSS would silently drop a
 // section's tint to the neutral default. slugify(title) matches the attribute
-// value inject-page-metadata.mjs stamps.
+// value scripts/lib/topic-shell.mjs renders.
 const COLOR_NAME = { b: 'blue', y: 'yellow', p: 'pink', v: 'violet', g: 'green', c: 'cyan', o: 'orange' };
 const notebookCssPath = join(repoRoot, 'css/notebook.css');
 if (!existsSync(notebookCssPath)) {

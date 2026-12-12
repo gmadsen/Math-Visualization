@@ -49,21 +49,16 @@ const { JSDOM, VirtualConsole } = await import(
 
 // ---------------------------------------------------------------------------
 // Canonical page-global helpers ($, SVG, ensureArrow, drawArrow, drawNode):
-// the first <script> inside <body> of category-theory.html. Engines and
-// author bodyScripts assume these globals; failing loudly here beats a
-// confusing ReferenceError inside every widget test.
+// js/page-helpers.js, which every topic page loads at the top of <body>.
+// Engines and author bodyScripts assume these globals; failing loudly here
+// beats a confusing ReferenceError inside every widget test.
 // ---------------------------------------------------------------------------
 const HELPERS = (() => {
-  const page = readFileSync(join(repoRoot, 'category-theory.html'), 'utf8');
-  const bodyAt = page.indexOf('<body');
-  const m = bodyAt >= 0 && page.slice(bodyAt).match(/<script>([\s\S]*?)<\/script>/);
-  if (!m || !m[1].includes('const SVG')) {
-    throw new Error(
-      'test-gesture-engines: could not extract the page-global helper block ' +
-        '(first <body> <script> defining `const SVG`) from category-theory.html'
-    );
+  const src = readFileSync(join(jsDir, 'page-helpers.js'), 'utf8');
+  if (!src.includes('const SVG')) {
+    throw new Error('test-gesture-engines: js/page-helpers.js no longer defines `const SVG`');
   }
-  return m[1];
+  return src;
 })();
 
 // ---------------------------------------------------------------------------

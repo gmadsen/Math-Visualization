@@ -416,7 +416,7 @@ function stepNameToScript(name) {
     katex:      'validate-katex.mjs',
     callbacks:  'audit-callbacks.mjs',
     backlinks:  'inject-used-in-backlinks.mjs',
-    breadcrumb: 'inject-breadcrumb.mjs',
+    'section-map': 'build-section-map.mjs',
     a11y:       'fix-a11y.mjs',
     smoke:      'smoke-test.mjs',
   };

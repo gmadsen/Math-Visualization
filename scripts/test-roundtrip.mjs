@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // Round-trip smoke test: for each content/<topic>.json, render it via
-// render-topic.mjs and verify the output is byte-identical to <topic>.html.
+// render-topic.mjs (the shared shell template in scripts/lib/topic-shell.mjs
+// plus the topic's sections) and verify the output is byte-identical to
+// <topic>.html.
 //
 // Enforces the invariant that structured content and its rendered form do
 // not drift. Under the content-as-source-of-truth flip (2026-04-24), the
@@ -91,8 +93,8 @@ if (errors.length) {
       '\n  content/*.json is the source of truth — the on-disk HTML is\n' +
       '  out of date. Run `node scripts/rebuild.mjs` locally (default\n' +
       '  fix mode regenerates HTML from JSON), then commit the result.\n' +
-      '  If you intended a hand-edit on HTML, run `node scripts/extract-topic.mjs <topic>`\n' +
-      '  first to backport the change into the JSON.',
+      '  A hand-edit to <topic>.html is lost on rebuild: make it in\n' +
+      '  content/<topic>.json (sections) or scripts/lib/topic-shell.mjs (the shell).',
     );
   }
   process.exit(1);

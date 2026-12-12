@@ -79,7 +79,7 @@ function printHelp() {
   console.log('  node scripts/cli.mjs rebuild --no-fix');
   console.log('  node scripts/cli.mjs audit backlinks');
   console.log('  node scripts/cli.mjs validate concepts');
-  console.log('  node scripts/cli.mjs inject breadcrumb --fix');
+  console.log('  node scripts/cli.mjs inject used-in-backlinks --fix');
   console.log('  node scripts/cli.mjs render topic category-theory > /tmp/out.html');
 }
 

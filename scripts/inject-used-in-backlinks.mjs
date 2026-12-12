@@ -41,7 +41,6 @@ import {
   saveTopicContent,
   upsertFencedBlock,
   stripFencedBlock,
-  ensureCss,
 } from './lib/json-block-writer.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -173,23 +172,6 @@ function renderRelatedInner(consumers) {
     `</aside>`
   );
 }
-
-// CSS rule injected once per page if absent. Uses --mute via color-mix so it
-// sits visually beside aside.callback (which is cyan) without colliding.
-const RELATED_CSS = `  aside.related{
-    margin:1.2rem 0;padding:.7rem 1rem;
-    background:color-mix(in srgb, var(--mute) 6%, transparent);
-    border-left:3px solid color-mix(in srgb, var(--mute) 55%, transparent);
-    border-radius:0 6px 6px 0;
-    font-size:.93rem;
-  }
-  aside.related .ttl{
-    font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--mute,#8c9aa6);margin-bottom:.3rem;font-weight:600;
-  }
-  aside.related > div{margin:.15rem 0}
-  aside.related .more{color:var(--mute);font-style:italic}
-  aside.related a{color:inherit}`;
 
 // ----- Find section in HTML (audit-only) -----
 // `conceptAnchors` (optional) restricts the boundary scan to ids that are
@@ -404,20 +386,6 @@ for (const [hostTopic, d] of topicData) {
     }
 
     if (!pageHadJobs) pagesSkipped++;
-
-    // Ensure aside.related CSS lives in rawHead, but only when the page
-    // currently carries at least one fenced block.
-    const pageHasRelated = (doc.sections || []).some(
-      (s) =>
-        (s.blocks || []).some(
-          (b) =>
-            b && b.type === 'raw' && typeof b.html === 'string' &&
-            b.html.includes('<!-- backlinks-auto-begin -->'),
-        ),
-    );
-    if (pageHasRelated) {
-      ensureCss(doc, /aside\.related\s*\{/, RELATED_CSS);
-    }
 
     // saveTopicContent byte-compares before writing.
     const wrote = saveTopicContent(hostTopic, doc, repoRoot);

@@ -55,6 +55,7 @@ import { fileURLToPath } from 'node:url';
 import { loadContentModel } from './lib/content-model.mjs';
 import { extractSpans } from './lib/math-spans.mjs';
 import { loadTopicContent, saveTopicContent } from './lib/json-block-writer.mjs';
+import { MARKUP_FIELDS } from './lib/topic-shell.mjs';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const STRICT = process.argv.includes('--strict');
@@ -209,8 +210,8 @@ function fixSpans(str, token) {
   return { out, n };
 }
 
-// CLASS A fix for raw HTML strings (content/<topic>.json rawHead / rawBody* /
-// raw blocks): apply `fixSpans` ONLY outside <script>/<style> regions. Those
+// CLASS A fix for raw HTML strings (content/<topic>.json hero / intro /
+// afterMain fields and raw blocks): apply `fixSpans` ONLY outside <script>/<style> regions. Those
 // bodies are script/style-data to the tokenizer — the SCAN strips them for the
 // same reason — and hold JS (`1<<n` bit-shifts, `` `${…}` `` template literals
 // with embedded `<strong>…</strong>`) that `fixSpans` would otherwise mangle.
@@ -290,7 +291,8 @@ async function runFix(model) {
     let doc;
     try { doc = loadTopicContent(topicId, repoRoot); } catch { continue; }
     let n = 0;
-    for (const key of ['rawHead', 'rawBodyPrefix', 'rawBodySuffix']) {
+    for (const key of MARKUP_FIELDS) {
+      if (typeof doc[key] !== 'string') continue;
       const r = fixProse(doc[key]);
       doc[key] = r.out; n += r.n;
     }

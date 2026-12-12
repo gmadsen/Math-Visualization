@@ -123,10 +123,10 @@ function makeFixture(overrides = {}) {
       join(root, 'content', `${t}.json`),
       JSON.stringify({
         topic: t,
-        rawHead: '',
-        rawBodyPrefix: '',
+        title: t,
+        hero: '',
         sections: [{ id: `${t}-s1`, blocks }],
-        rawBodySuffix: '',
+        changelog: [],
       })
     );
   }

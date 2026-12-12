@@ -16,6 +16,7 @@
 
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { loadShellContext, shellParts } from './topic-shell.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const repoRoot = resolve(dirname(__filename), '..', '..');
@@ -70,19 +71,24 @@ async function renderBlock(block, widgetById) {
   return block.html;
 }
 
+async function renderSections(doc, widgetById) {
+  const ranges = [];
+  for (let si = 0; si < doc.sections.length; si++) {
+    const section = doc.sections[si];
+    for (let bi = 0; bi < section.blocks.length; bi++) {
+      const block = section.blocks[bi];
+      ranges.push({ kind: 'block', sectionIdx: si, blockIdx: bi, block, render: await renderBlock(block, widgetById) });
+    }
+  }
+  return ranges;
+}
+
 /**
  * Render an in-memory content/<topic>.json doc to its full HTML string.
  * Byte-identical to render-topic.mjs's stdout.
  */
 export async function renderDoc(doc) {
-  const widgetById = buildWidgetById(doc);
-  const parts = [];
-  for (const section of doc.sections) {
-    for (const block of section.blocks) {
-      parts.push(await renderBlock(block, widgetById));
-    }
-  }
-  return doc.rawHead + doc.rawBodyPrefix + parts.join('') + doc.rawBodySuffix;
+  return (await renderDocWithRanges(doc)).html;
 }
 
 /**
@@ -90,9 +96,9 @@ export async function renderDoc(doc) {
  * byte offset in the rendered HTML back to its source location.
  *
  * Each range entry is one of:
- *   { kind: 'rawHead',       start, end, content }
- *   { kind: 'rawBodyPrefix', start, end, content }
- *   { kind: 'rawBodySuffix', start, end, content }
+ *   { kind: 'shell', start, end, content }         template output (topic-shell.mjs)
+ *   { kind: 'field', field, start, end, content }  a per-topic string field
+ *                                                  (hero / intro / afterMain)
  *   { kind: 'block', sectionIdx, blockIdx, block, start, end, render }
  *
  * Ranges are returned in ascending start order, contiguous, with
@@ -100,51 +106,20 @@ export async function renderDoc(doc) {
  * length.
  */
 export async function renderDocWithRanges(doc) {
-  const widgetById = buildWidgetById(doc);
+  const blockRanges = await renderSections(doc, buildWidgetById(doc));
+  const sectionsHtml = blockRanges.map((r) => r.render).join('');
   const ranges = [];
-  let offset = 0;
-
-  ranges.push({
-    kind: 'rawHead',
-    start: offset,
-    end: offset + doc.rawHead.length,
-    content: doc.rawHead,
-  });
-  offset += doc.rawHead.length;
-
-  ranges.push({
-    kind: 'rawBodyPrefix',
-    start: offset,
-    end: offset + doc.rawBodyPrefix.length,
-    content: doc.rawBodyPrefix,
-  });
-  offset += doc.rawBodyPrefix.length;
-
-  for (let si = 0; si < doc.sections.length; si++) {
-    const section = doc.sections[si];
-    for (let bi = 0; bi < section.blocks.length; bi++) {
-      const block = section.blocks[bi];
-      const render = await renderBlock(block, widgetById);
-      ranges.push({
-        kind: 'block',
-        sectionIdx: si,
-        blockIdx: bi,
-        block,
-        start: offset,
-        end: offset + render.length,
-        render,
-      });
-      offset += render.length;
-    }
+  for (const part of shellParts(doc, sectionsHtml, loadShellContext(repoRoot))) {
+    if (part.kind === 'sections') ranges.push(...blockRanges);
+    else ranges.push({ ...part });
   }
-
-  ranges.push({
-    kind: 'rawBodySuffix',
-    start: offset,
-    end: offset + doc.rawBodySuffix.length,
-    content: doc.rawBodySuffix,
-  });
-
+  let offset = 0;
+  for (const r of ranges) {
+    const len = (r.content ?? r.render).length;
+    r.start = offset;
+    r.end = offset + len;
+    offset += len;
+  }
   return { ranges, html: ranges.map((r) => r.content ?? r.render).join('') };
 }
 

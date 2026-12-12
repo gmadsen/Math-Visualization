@@ -100,7 +100,6 @@ const STEPS = [
   { name: 'gesture-engines', script: 'test-gesture-engines.mjs', fix: false },
   { name: 'multi-iife-split', script: 'test-multi-iife-split.mjs', fix: false },
   { name: 'html-walk',  script: 'test-html-walk.mjs',           fix: false },
-  { name: 'find-matching-div', script: 'test-find-matching-div.mjs', fix: false },
   { name: 'ajv',        script: 'test-ajv.mjs',                 fix: false },
   { name: 'doc-drift-unit', script: 'test-doc-drift.mjs',       fix: false },
   { name: 'progress-unit', script: 'test-progress.mjs',         fix: false },
@@ -130,21 +129,11 @@ const STEPS = [
   { name: 'callbacks',  script: 'audit-callbacks.mjs',          fix: true,
     extraArgs: ['--strict'] },
   { name: 'backlinks',  script: 'inject-used-in-backlinks.mjs', fix: true  },
-  { name: 'breadcrumb', script: 'inject-breadcrumb.mjs',        fix: true  },
-  // tour-banner adds js/tour-banner.js to each tour-stop page. It anchors its
-  // loader fence ABOVE the display-prefs head fence (which must stay
-  // immediately before </head> for that injector's byte-exact audit), so the
-  // two don't fight regardless of order.
-  { name: 'tour-banner', script: 'inject-tour-banner.mjs',       fix: true  },
-  { name: 'display-prefs', script: 'inject-display-prefs.mjs',  fix: true  },
+  // js/section-map.js (section, title, prev/next per topic) feeds the
+  // breadcrumb on every topic page; derived from the index.html cards.
+  { name: 'section-map', script: 'build-section-map.mjs',       fix: true  },
   { name: 'index-stats', script: 'inject-index-stats.mjs',      fix: true  },
   { name: 'plan-snapshot', script: 'inject-plan-snapshot.mjs',  fix: true  },
-  { name: 'page-metadata', script: 'inject-page-metadata.mjs',  fix: true  },
-  // toc must run AFTER any step that mutates section structure (none currently
-  // do, but this leaves room) and BEFORE roundtrip so the regenerated TOC
-  // propagates to HTML. In --no-fix mode the audit fails the moment a topic's
-  // TOC diverges from the auto-generated form, making drift impossible.
-  { name: 'toc',         script: 'inject-toc.mjs',              fix: true  },
   // Note: inject-changelog-footer.mjs is deliberately NOT in the chain —
   // its output references "most recent commit", but the commit that *adds*
   // the refreshed changelog can't reference itself, so every post-commit
@@ -158,11 +147,9 @@ const STEPS = [
   // nonzero on any leftover candidate or stale data-concept-id wrap,
   // turning the audit into a real gate.
   { name: 'inline-links', script: 'audit-inline-links.mjs',     fix: true, extraArgs: ['--strict'] },
-  // "Featured in guided tours" reverse-index aside on each tour-stop topic.
-  // --fix mutates content/<topic>.json (rawBodyPrefix aside + rawHead CSS) so
-  // roundtrip below propagates to HTML; audit mode (CI) verifies presence.
-  // Runs before roundtrip, like the other content-JSON injectors.
-  { name: 'featured-in-tours', script: 'inject-featured-in-tours.mjs', fix: true },
+  // roundtrip renders every page through scripts/lib/topic-shell.mjs, so the
+  // shell (head, nav, auto-TOC, tour aside, body attributes) is regenerated
+  // from its sources of truth here; no per-feature injector precedes it.
   // roundtrip runs FIRST in fix mode so smoke + topic-jsdom check the
   // regenerated HTML. Reversed order would let a content/json edit pass
   // smoke against stale HTML, leaving the failure to be caught only on

@@ -49,7 +49,7 @@
 //   ...
 //
 // Groups by index.html section ("Foundations", "Algebra", …) derived via the
-// same mechanism as `scripts/inject-page-metadata.mjs`. Within a section,
+// same kebab-casing as `scripts/lib/topic-shell.mjs`. Within a section,
 // entries are sorted by `<topic-slug>/<concept-id>` for stable diffs.
 //
 // CLI
@@ -100,7 +100,7 @@ for (const topic of topics) {
 // ────────────────────────────────────────────────────────────────────────
 // Derive topic -> section slug from index.html.
 //
-// Mirrors the mechanism in scripts/inject-page-metadata.mjs so section
+// Mirrors kebabSection in scripts/lib/topic-shell.mjs so section
 // groupings match data-section attributes elsewhere in the pipeline.
 
 function kebabSection(raw) {

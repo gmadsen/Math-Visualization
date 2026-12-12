@@ -45,7 +45,6 @@ import {
   loadTopicContent,
   saveTopicContent,
   upsertFencedBlock,
-  updateCss,
   findSection as findJsonSection,
 } from './lib/json-block-writer.mjs';
 
@@ -410,14 +409,12 @@ ${lines.join('\n')}
 </aside>`;
 }
 
-// CSS rule injected once per page into <style> block.
+// CSS rule injected once per page into <style> block (pages without a
+// content/<topic>.json; topic pages get the same rule from css/topic.css).
 //
 // Note: the border-left color uses `color-mix(in srgb, var(--cyan) 45%,
-// transparent)` rather than the older `rgba(88,196,221,0.55)` literal.
-// 69 of 73 topics already store this form in their JSON rawHead; the four
-// outliers (algebra, naive-set-theory, point-set-topology, real-analysis)
-// get normalized to this canonical form on the first --fix run after the
-// CSS-fence migration.
+// transparent)` rather than an `rgba(88,196,221,0.55)` literal so it follows
+// theme swaps.
 const CALLBACK_CSS = `  aside.callback{
     margin:1.2rem 0;padding:.7rem 1rem;
     background:rgba(88,196,221,0.05);
@@ -509,7 +506,6 @@ function insertCallback(topic, html, anchor, links, conceptAnchors) {
 //   2. For each section that needs callbacks, upsertFencedBlock() with the
 //      canonical link list.  Position 'before-quiz' when a quiz block exists,
 //      else 'before-section-end'.
-//   3. ensureCss() guarantees the aside.callback rule is present in rawHead.
 //
 // Returns true iff the JSON document was mutated (i.e. needs to be saved).
 // --------------------------------------------------------------------------
@@ -583,20 +579,6 @@ function findExistingCallbackAsideHtml(section) {
   return null;
 }
 
-// CSS that lives in rawHead's <style> block.  Same bytes as the HTML path so
-// the two write paths produce equivalent styling.
-const CALLBACK_CSS_RULE = CALLBACK_CSS;
-
-// Migration regex (one-shot, first --fix run only).  Matches the canonical
-// un-fenced `aside.callback` block previously emitted by this script — i.e.
-// the rule body that runs from `aside.callback { … }` through the
-// `aside.callback a{color:inherit}` terminator.  After the migration each
-// page's rawHead carries the rule wrapped in a `/* callback-css-auto-begin
-// */ … /* callback-css-auto-end */` fence, after which `updateCss` becomes
-// the source of truth and the migration regex no longer matches anything.
-const UNFENCED_CALLBACK_CSS_RE =
-  /aside\.callback\s*\{[\s\S]*?\}\s*aside\.callback a\{color:inherit\}/;
-
 // Mutate `doc` (in place) to apply the canonical fenced-callback regeneration
 // for `hostKeys`. `hostKeys` is the same shape as the HTML path:
 // [{ anchor, id, links }].
@@ -625,12 +607,8 @@ const UNFENCED_CALLBACK_CSS_RE =
 //            is no longer required — the writer preserves every surrounding
 //            byte (backlinks fence, </section>, prose) verbatim.
 //
-//   Pass 3.  updateCss('callback-css', CALLBACK_CSS_RULE) — wraps the
-//            aside.callback rule in a CSS-comment fence and idempotently
-//            maintains it.  On the first --fix run, a one-shot migration
-//            detects the canonical un-fenced rule previously written by
-//            this script and replaces it in-place with the fenced form so
-//            updateCss has something to update.
+//
+//   The aside.callback CSS lives in css/topic.css, shared by every topic page.
 function applyJsonFix(doc, hostKeys) {
   let stripped = 0;
   let inserted = 0;
@@ -684,55 +662,16 @@ function applyJsonFix(doc, hostKeys) {
     else if (r.action === 'replaced') replaced++;
   }
 
-  // Pass 3: maintain the aside.callback CSS rule inside a CSS-comment
-  // fence in `doc.rawHead`.  Two-stage:
+  // Pass 3: stale-aside drift detection.
   //
-  //   3a. One-shot migration.  If the rule is currently un-fenced (the
-  //       canonical block previously emitted by this script), replace
-  //       it in-place with the fenced equivalent so updateCss can target
-  //       it.  This preserves the rule's existing position relative to
-  //       the display-prefs CSS fence (which the display-prefs injector
-  //       requires to remain the LAST rule before </style>); without
-  //       this in-place migration step, updateCss would splice a fresh
-  //       fence at the </style> boundary, triggering a permanent
-  //       ping-pong between the two injectors.
-  //   3b. updateCss('callback-css', CALLBACK_CSS_RULE).  Idempotent on
-  //       subsequent runs — the fence already exists in the spot 3a
-  //       chose, and updateCss replaces only the inner CSS body.
-  if (typeof doc.rawHead === 'string') {
-    const cssFenceBegin = '/* callback-css-auto-begin */';
-    const m = UNFENCED_CALLBACK_CSS_RE.exec(doc.rawHead);
-    const alreadyFenced = doc.rawHead.indexOf(cssFenceBegin) >= 0;
-    if (m && !alreadyFenced) {
-      // 3a: wrap-in-place. Build the same byte sequence updateCss would
-      // produce so step 3b is a no-op on the same run.
-      const wrapped =
-        `${cssFenceBegin}\n${CALLBACK_CSS_RULE}\n/* callback-css-auto-end */`;
-      doc.rawHead =
-        doc.rawHead.slice(0, m.index) + wrapped +
-        doc.rawHead.slice(m.index + m[0].length);
-    }
-    // 3b: idempotent maintenance.  Skip when rawHead has neither a fence
-    // nor an un-fenced rule (e.g. the rare topic with no aside.callback
-    // CSS at all) so we don't spuriously splice it before </style>.
-    if (
-      doc.rawHead.indexOf(cssFenceBegin) >= 0 ||
-      UNFENCED_CALLBACK_CSS_RE.test(doc.rawHead)
-    ) {
-      updateCss(doc, 'callback-css', CALLBACK_CSS_RULE);
-    }
-  }
-
-  // Pass 4: stale-aside drift detection.
-  //
-  //   4a. Whole-section drift — sections NOT in hostKeys (no current
+  //   3a. Whole-section drift — sections NOT in hostKeys (no current
   //       cross-topic prereqs requiring a callback) that nonetheless
   //       carry an <aside class="callback">.  Possible causes: a prereq
   //       edge was deleted but the aside wasn't cleaned up, or a
   //       sub-anchor concept (paths, simply-connected, discriminant)
   //       lives inside a parent section whose id won't match any
   //       hostKey anchor — usually the latter and ignorable.
-  //   4b. Per-href drift — sections that DO have a hostKey entry but
+  //   3b. Per-href drift — sections that DO have a hostKey entry but
   //       whose existing callback aside still carries `<li>` items
   //       linking to hrefs that aren't in the current prereq set.
   //       Heuristic: a `<li><a href="…">title</a></li>` with no prose

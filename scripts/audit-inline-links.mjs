@@ -92,6 +92,7 @@ import {
   saveTopicContent,
 } from './lib/json-block-writer.mjs';
 import { renderDocWithRanges, findRangeAt } from './lib/render-doc.mjs';
+import { MARKUP_FIELDS } from './lib/topic-shell.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const repoRoot = resolve(dirname(__filename), '..');
@@ -267,7 +268,7 @@ function applyFixToHtml(html, pageTopic, pageName) {
 }
 
 // ─────────────────────────────────────────────────────────────────────────
-// JSON-aware --fix: strip auto-links from rawHead/rawBodyPrefix/rawBodySuffix
+// JSON-aware --fix: strip auto-links from the hero/intro/afterMain fields
 // and from each raw/quiz block's html, then render the doc, find candidates
 // against the rendered HTML, and splice each candidate back into its source
 // block via offset mapping.
@@ -287,7 +288,7 @@ function stripAutoLinksFromDoc(doc, pageName) {
   function stripIn(label, s) {
     if (typeof s !== 'string') return s;
     const next = stripAutoLinks(s);
-    if (next !== s && label !== 'raw-block' && label !== 'quiz-block') {
+    if (next !== s && label !== 'raw-block' && label !== 'quiz-block' && !MARKUP_FIELDS.includes(label)) {
       console.warn(
         `audit-inline-links: ${pageName || '?'} — stripped auto-link anchor(s) from ` +
         `unexpected location "${label}". If this anchor was hand-authored, ` +
@@ -296,9 +297,9 @@ function stripAutoLinksFromDoc(doc, pageName) {
     }
     return next;
   }
-  doc.rawHead = stripIn('rawHead', doc.rawHead);
-  doc.rawBodyPrefix = stripIn('rawBodyPrefix', doc.rawBodyPrefix);
-  doc.rawBodySuffix = stripIn('rawBodySuffix', doc.rawBodySuffix);
+  for (const field of MARKUP_FIELDS) {
+    if (typeof doc[field] === 'string') doc[field] = stripIn(field, doc[field]);
+  }
   for (const section of doc.sections) {
     for (const block of section.blocks) {
       // raw / quiz: html is verbatim.
@@ -340,8 +341,8 @@ async function applyFixToJson(doc, pageTopic, pageName) {
 
   // isWritable above already filtered out widget-byte / boundary-span /
   // out-of-range matches, so every surviving candidate's range is one of
-  // the writable kinds (raw/quiz block, rawHead, rawBodyPrefix,
-  // rawBodySuffix). The branches below are mutually exhaustive of those
+  // the writable kinds (raw/quiz block, per-topic markup field). The
+  // branches below are mutually exhaustive of those
   // kinds; an unexpected range kind would mean isWritable and applyFix
   // disagree, which is a programmer error worth surfacing.
   let applied = 0;
@@ -363,14 +364,9 @@ async function applyFixToJson(doc, pageTopic, pageName) {
       const html = block.html;
       block.html = html.slice(0, offsetInRange) + anchor + html.slice(offsetInRange + cand.length);
       applied++;
-    } else if (range.kind === 'rawHead') {
-      doc.rawHead = doc.rawHead.slice(0, offsetInRange) + anchor + doc.rawHead.slice(offsetInRange + cand.length);
-      applied++;
-    } else if (range.kind === 'rawBodyPrefix') {
-      doc.rawBodyPrefix = doc.rawBodyPrefix.slice(0, offsetInRange) + anchor + doc.rawBodyPrefix.slice(offsetInRange + cand.length);
-      applied++;
-    } else if (range.kind === 'rawBodySuffix') {
-      doc.rawBodySuffix = doc.rawBodySuffix.slice(0, offsetInRange) + anchor + doc.rawBodySuffix.slice(offsetInRange + cand.length);
+    } else if (range.kind === 'field') {
+      const text = doc[range.field];
+      doc[range.field] = text.slice(0, offsetInRange) + anchor + text.slice(offsetInRange + cand.length);
       applied++;
     } else {
       console.warn(

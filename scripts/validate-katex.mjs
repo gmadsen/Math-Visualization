@@ -50,6 +50,7 @@ import { fileURLToPath } from 'node:url';
 import { loadContentModel } from './lib/content-model.mjs';
 import { loadTopicContent } from './lib/json-block-writer.mjs';
 import { escapedAt, extractSpans } from './lib/math-spans.mjs';
+import { KATEX_MACROS as SHELL_KATEX_MACROS, topicMacros as pageMacros } from './lib/topic-shell.mjs';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -189,13 +190,8 @@ function checkTypoHeuristics(body) {
 // The whitelist draws from KaTeX's documented "Supported Functions" list
 // (https://katex.org/docs/supported), de-duplicated and normalized.
 
-const USER_MACROS = new Set([
-  // Mirror of the KaTeX loader's `macros:` block in every topic page's rawHead.
-  // Defined via `\X = \operatorname{X}` so each renders the operator name in
-  // upright Roman with proper spacing. Adding more here propagates the
-  // recognition to this validator.
-  'Spec', 'Gal', 'Hom', 'tr', 'ad', 'ind',
-]);
+// The macros every topic page's KaTeX loader defines (scripts/lib/topic-shell.mjs).
+const USER_MACROS = new Set(Object.keys(SHELL_KATEX_MACROS).map((m) => m.slice(1)));
 
 const KATEX_MACROS = new Set([
   // Greek lowercase
@@ -507,23 +503,17 @@ function validateString(s, file, path) {
 const model = await loadContentModel();
 
 // ─────────────────────────────────────────────────────────────────────────
-// Per-page KaTeX macros (issue #196). Each topic's loader declares macros like
-// \Sha, \GL, \Spec in its rawHead `macros:{ '\\Sha':'\\text{Ш}', … }`. Build a
+// Per-page KaTeX macros (issue #196). A topic's loader adds macros like \Sha
+// or \GL from its content JSON `katexMacros` to the shared set. Build a
 // per-topic name set so a macro USED on the page where it's DECLARED is not a
 // false "unknown" warning, while a page using e.g. \Sha WITHOUT declaring it
 // still warns. This replaces the bogus global 'Sha' whitelist entry — \Sha is
 // a per-page macro, not a KaTeX built-in.
-const MACRO_DECL_RE = /['"]\\\\([a-zA-Z]+)['"]\s*:/g;
 const topicMacros = new Map();
 for (const topicId of model.topicIds) {
   let doc;
   try { doc = loadTopicContent(topicId, repoRoot); } catch { continue; }
-  const head = doc && typeof doc.rawHead === 'string' ? doc.rawHead : '';
-  const names = new Set();
-  MACRO_DECL_RE.lastIndex = 0;
-  let mm;
-  while ((mm = MACRO_DECL_RE.exec(head))) names.add(mm[1]);
-  if (names.size) topicMacros.set(topicId, names);
+  topicMacros.set(topicId, new Set(Object.keys(pageMacros(doc)).map((m) => m.slice(1))));
 }
 
 // ─────────────────────────────────────────────────────────────────────────
