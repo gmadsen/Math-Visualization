@@ -50,8 +50,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
         with:
-          # Full history: build-recent-updates.mjs dates each topic from
-          # `git log`, which a shallow clone would collapse to one commit.
+          # Full history: build-changelogs.mjs reads every page's changelog
+          # (and so each topic's "Recently updated" date) from `git log`,
+          # which a shallow clone would collapse to one commit.
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
