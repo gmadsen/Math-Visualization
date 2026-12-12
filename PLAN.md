@@ -65,7 +65,6 @@ Open rollout ideas (one PR each; ship only where not duplicative — an existing
 ## Build and test follow-ups
 
 - **"Recently updated" and changelogs still count batch commits under the sweep threshold** (`SWEEP_MIN_PAGES` = 10 in `scripts/lib/page-history.mjs`): the 9-topic widget-normalization commit (#385) is the latest update for 7 topics.
-- **`site.yml`'s `deploy` job has never run** — it first executes on the first push to `main` after this workflow lands; watch that run.
 
 ## Three.js / Pyodide / alt frontends (long-running)
 
