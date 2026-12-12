@@ -14,7 +14,7 @@
 //
 // Usage:
 //   node scripts/visual-snapshot.mjs capture <outDir> [--only a,b] [--concurrency N]
-//   node scripts/visual-snapshot.mjs compare <baselineDir> <candidateDir> [--max N]
+//   node scripts/visual-snapshot.mjs compare <baselineDir> <candidateDir> [--max N] [--only a,b]
 //
 // Pages captured: every topic (content/<slug>.json → <slug>.html), every other
 // root-level *.html (meta pages, capstone stories), and sections/*.html.
@@ -60,6 +60,8 @@ const NAV_TIMEOUT_MS = 60000;
 // time can schedule its timers before the second half runs.
 const CLOCK_RUN_MS = 1500;
 const DEFAULT_CONCURRENCY = 6;
+const NETWORK_ATTEMPTS = 3;
+// Bump when the fingerprint format or capture procedure changes.
 const FORMAT_VERSION = 1;
 
 // Computed styles recorded per element. Chosen to catch a lost or changed CSS
@@ -282,7 +284,11 @@ async function capturePage(browser, origin, pageName, outDir, blankGlobals) {
   const errors = [];
   page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
   page.on('console', (m) => { if (m.type() === 'error') errors.push(`console.error: ${m.text()}`); });
-  page.on('requestfailed', (r) => errors.push(`request failed: ${r.url().replace(origin, '')} (${r.failure()?.errorText})`));
+  let networkFailure = false;
+  page.on('requestfailed', (r) => {
+    if (!r.url().startsWith(origin)) networkFailure = true;
+    errors.push(`request failed: ${r.url().replace(origin, '')} (${r.failure()?.errorText})`);
+  });
   page.on('response', (r) => { if (r.status() >= 400) errors.push(`HTTP ${r.status()}: ${r.url().replace(origin, '')}`); });
 
   const t0 = Date.now();
@@ -319,7 +325,7 @@ async function capturePage(browser, origin, pageName, outDir, blankGlobals) {
 
   const record = { version: FORMAT_VERSION, page: pageName, styleProps: STYLE_PROPS, errors, ...fp };
   writeFileSync(join(outDir, `${name}.json.gz`), gzipSync(JSON.stringify(record)));
-  return { page: pageName, ms: Date.now() - t0, elements: fp.elements.length, errors: errors.length };
+  return { page: pageName, ms: Date.now() - t0, elements: fp.elements.length, errors: errors.length, networkFailure };
 }
 
 function gitHead() {
@@ -346,13 +352,27 @@ async function capture(outDir, { only, concurrency }) {
   await Promise.all(Array.from({ length: concurrency }, async () => {
     while (queue.length) {
       const p = queue.shift();
-      const r = await capturePage(browser, server.origin, p, outDir, blankGlobals);
+      // A failed CDN request (KaTeX) is the network, not the page: retry,
+      // since a capture without KaTeX would differ from any baseline.
+      let r;
+      for (let attempt = 1; attempt <= NETWORK_ATTEMPTS; attempt++) {
+        r = await capturePage(browser, server.origin, p, outDir, blankGlobals);
+        if (!r.networkFailure) break;
+        console.log(`    ${p}: cross-origin request failed (attempt ${attempt}/${NETWORK_ATTEMPTS})`);
+      }
       done.push(r);
       const flag = r.errors ? `  (${r.errors} error event(s) recorded)` : '';
       console.log(`[${String(done.length).padStart(3)}/${pages.length}] ${p}  ${r.elements} elements, ${r.ms} ms${flag}`);
     }
   }));
 
+  // `--only` into an existing capture directory refreshes those pages and
+  // keeps the rest (e.g. recapturing pages hit by a network failure).
+  const manifestPath = join(outDir, 'manifest.json');
+  const previous = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')) : null;
+  const allPages = previous?.version === FORMAT_VERSION && only
+    ? [...new Set([...previous.pages, ...pages])].sort()
+    : pages;
   const manifest = {
     version: FORMAT_VERSION,
     capturedAt: new Date().toISOString(),
@@ -361,12 +381,17 @@ async function capture(outDir, { only, concurrency }) {
     viewport: VIEWPORT,
     fixedTime: new Date(FIXED_TIME).toISOString(),
     randomSeed: RANDOM_SEED,
-    pages,
+    pages: allPages,
   };
-  writeFileSync(join(outDir, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
+  writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
   await browser.close();
   await server.close();
   console.log(`\ncaptured ${pages.length} pages to ${outDir} in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
+  const tainted = done.filter((r) => r.networkFailure).map((r) => r.page);
+  if (tainted.length) {
+    console.log(`WARNING: ${tainted.length} page(s) still had failed CDN requests after ${NETWORK_ATTEMPTS} attempts — recapture them: ${tainted.join(', ')}`);
+    process.exitCode = 1;
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -480,11 +505,16 @@ function diffPage(a, b) {
   return diffs;
 }
 
-function compare(baseDir, candDir, { max }) {
+function compare(baseDir, candDir, { max, only }) {
   const base = loadCapture(baseDir);
   const cand = loadCapture(candDir);
+  // Captures from different fingerprint formats would differ everywhere.
+  if (base.manifest.version !== cand.manifest.version) {
+    throw new Error(`capture format mismatch: baseline v${base.manifest.version}, candidate v${cand.manifest.version} — recapture with the same script`);
+  }
   const pagesA = new Set(base.manifest.pages), pagesB = new Set(cand.manifest.pages);
-  const all = [...new Set([...pagesA, ...pagesB])].sort();
+  let all = [...new Set([...pagesA, ...pagesB])].sort();
+  if (only) all = all.filter((p) => only.includes(p) || only.includes(p.replace(/\.html$/, '')));
   let identical = 0;
   const different = [];
   for (const page of all) {
@@ -510,7 +540,7 @@ function usage(code) {
   console.log([
     'usage:',
     '  node scripts/visual-snapshot.mjs capture <outDir> [--only a,b] [--concurrency N]',
-    '  node scripts/visual-snapshot.mjs compare <baselineDir> <candidateDir> [--max N]',
+    '  node scripts/visual-snapshot.mjs compare <baselineDir> <candidateDir> [--max N] [--only a,b]',
     '',
     'Run `node scripts/rebuild.mjs` first so generated bundles on disk are fresh.',
   ].join('\n'));
