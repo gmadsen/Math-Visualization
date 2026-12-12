@@ -12,7 +12,8 @@
 //      js/progress.js, serve.sh, and ≥ 40 root-level *.html files).
 //   5. If --serve, spin up `python3 -m http.server 8765` against the extracted
 //      dir and fetch index.html + concepts/bundle.js to confirm they load.
-//   6. Clean up the temp dir (unless --keep).
+//   6. Clean up the temp dir (unless --keep) and the generated zip (unless
+//      --skip-generate, which reuses an existing one).
 //
 // CLI flags:
 //   --skip-generate   reuse an existing zip (faster local iteration)
@@ -122,6 +123,9 @@ function formatBytes(bytes) {
 if (SKIP_GENERATE) {
   console.log('\n[1/6] generate: skipped (--skip-generate)');
 } else {
+  // The zip this run generates is a test artifact: don't leave an untracked
+  // file in the working tree (rebuild.mjs runs this test).
+  process.on('exit', () => rmSync(ZIP_PATH, { force: true }));
   console.log('\n[1/6] generate: running scripts/package-offline.mjs');
   const pkg = spawnSync(
     process.execPath,
