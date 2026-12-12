@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Color-variable audit + fix for hex literals in topic HTML.
+// ABOUTME: Colour-literal audit/fixer for page HTML, plus --gate: the rebuild step that fails on theme-insensitive
+// ABOUTME: colour literals in shared CSS, meta-page <style>/style="" and topic `css` fields (scripts/lib/theme-literals.mjs).
 //
 // House rule (AGENTS.md "Color tokens, never hex"): widget markup and embedded
 // CSS must reach for var(--yellow), var(--blue), var(--cyan), etc., not raw
@@ -28,6 +29,17 @@
 //     Same as --fix plus style-block substitutions whose "context key"
 //     (`<selector> { <property>:`) matches <regex>, case-insensitive.
 //
+//   node scripts/color-vars.mjs --gate
+//     The rebuild-chain gate. Fails on any colour literal used for text,
+//     background, border or SVG paint (see scripts/lib/theme-literals.mjs for
+//     what is deliberately allowed) in: css/*.css except print.css, every
+//     meta page's <style> blocks and style="" attributes (root pages that are
+//     not topics, plus sections/*.html), and each content/<topic>.json `css`
+//     field. It leaves alone widget markup and scripts inside topic content
+//     (hundreds of literals, most of them harmless curve colours); the
+//     browser contrast check in test-browser-smoke.mjs covers what those make
+//     unreadable.
+//
 //   node scripts/color-vars.mjs --help
 //     Print usage + palette + caveats.
 //
@@ -53,6 +65,7 @@
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { themeLiterals } from './lib/theme-literals.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const repoRoot = resolve(dirname(__filename), '..');
@@ -62,6 +75,7 @@ const repoRoot = resolve(dirname(__filename), '..');
 
 const args = process.argv.slice(2);
 const FIX = args.includes('--fix');
+const GATE = args.includes('--gate');
 const HELP = args.includes('--help') || args.includes('-h');
 
 function argValue(flag) {
@@ -459,6 +473,58 @@ function isTopicPage(file) {
 const htmlFiles = readdirSync(repoRoot)
   .filter((f) => f.endsWith('.html'))
   .sort();
+
+
+// ─────────────────────────────────────────────────────────────────────────
+// GATE: theme-insensitive colour literals in CSS the themes must reach.
+
+function runGate() {
+  const offenders = [];
+  const report = (file, text, base, css) => {
+    for (const h of themeLiterals(css)) {
+      offenders.push(`${file}:${lineAt(text, base + h.offset)}  ${h.selector} { ${h.property}: ${h.literal} }`);
+    }
+  };
+  for (const f of readdirSync(join(repoRoot, 'css')).filter((f) => f.endsWith('.css') && f !== 'print.css').sort()) {
+    const text = readFileSync(join(repoRoot, 'css', f), 'utf8');
+    report(`css/${f}`, text, 0, text);
+  }
+  const metaPages = [
+    ...htmlFiles.filter((f) => !isTopicPage(f)),
+    ...readdirSync(join(repoRoot, 'sections')).filter((f) => f.endsWith('.html')).sort().map((f) => `sections/${f}`),
+  ];
+  for (const f of metaPages) {
+    const text = readFileSync(join(repoRoot, f), 'utf8');
+    // One leftmost pass over both kinds of block: a <style> comment may
+    // mention "<script>" and a script string may hold "<style>".
+    let markup = text;
+    for (const m of text.matchAll(/(<(script|style)\b[^>]*>)([\s\S]*?)<\/\2>/gi)) {
+      if (m[2].toLowerCase() === 'style') report(f, text, m.index + m[1].length, m[3]);
+      markup = markup.slice(0, m.index) + m[0].replace(/[^\n]/g, ' ') + markup.slice(m.index + m[0].length);
+    }
+    for (const m of markup.matchAll(/\sstyle="([^"]*)"/gi)) {
+      report(f, text, m.index + m[0].indexOf('"') + 1 - 2, `x{${m[1]}}`);
+    }
+  }
+  for (const f of readdirSync(join(repoRoot, 'content')).filter((f) => f.endsWith('.json')).sort()) {
+    const css = JSON.parse(readFileSync(join(repoRoot, 'content', f), 'utf8')).css;
+    if (!css) continue;
+    for (const h of themeLiterals(css)) {
+      offenders.push(`content/${f} (css)  ${h.selector} { ${h.property}: ${h.literal} }`);
+    }
+  }
+  if (offenders.length) {
+    console.error(`color-vars --gate: ${offenders.length} theme-insensitive colour literal(s). They render the same in`);
+    console.error('the dark, light and high-contrast themes; use a palette or role token (css/notebook.css :root,');
+    console.error('AGENTS.md § House conventions → Colors) or a color-mix() of tokens instead:');
+    for (const o of offenders) console.error(`  ${o}`);
+    process.exit(1);
+  }
+  console.log('color-vars --gate: OK (no theme-insensitive colour literals in shared CSS, meta-page styles or topic css)');
+  process.exit(0);
+}
+
+if (GATE) runGate();
 
 // ─────────────────────────────────────────────────────────────────────────
 // Main.
