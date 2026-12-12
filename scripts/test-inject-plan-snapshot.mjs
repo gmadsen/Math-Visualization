@@ -126,7 +126,6 @@ function makeFixture(overrides = {}) {
         title: t,
         hero: '',
         sections: [{ id: `${t}-s1`, blocks }],
-        changelog: [],
       })
     );
   }

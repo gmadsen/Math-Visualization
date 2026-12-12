@@ -22,9 +22,9 @@
 //                     end, so unrelated uncommitted work is not a failure.
 //   --build-outputs   Run only the `output: true` steps: build every
 //                     untracked, gitignored output (bundles, search index,
-//                     recent-updates manifest, coverage report) and nothing
-//                     else. Used by build-site.mjs (CI's site build) and after a
-//                     fresh clone.
+//                     recent-updates manifest, changelogs, coverage report)
+//                     and nothing else. Used by build-site.mjs (CI's site
+//                     build) and after a fresh clone.
 //   --only <step>     Run just one step. The valid step names are the
 //                     `name` fields of each entry in `STEPS` below.
 //                     Running `node scripts/rebuild.mjs --only <bogus>`
@@ -90,6 +90,9 @@ const STEPS = [
   // Dates entries from `git log`, so it needs full history to be accurate
   // (the deploy workflow checks out with fetch-depth: 0).
   { name: 'recent-updates', script: 'build-recent-updates.mjs',  fix: false, output: true },
+  // changelogs/<page>.js, the rows of every page's changelog footer; also from
+  // `git log`, so a build output rather than committed page content.
+  { name: 'changelogs', script: 'build-changelogs.mjs',          fix: false, output: true },
   // Generate tours-data.js from tours.html for the tour-guide banner. --fix
   // writes; --no-fix audits drift (the banner data must track tours.html).
   { name: 'tours-data', script: 'build-tours-data.mjs',          fix: true  },
@@ -104,7 +107,7 @@ const STEPS = [
   { name: 'ajv',        script: 'test-ajv.mjs',                 fix: false },
   { name: 'doc-drift-unit', script: 'test-doc-drift.mjs',       fix: false },
   { name: 'progress-unit', script: 'test-progress.mjs',         fix: false },
-  { name: 'recent-updates-unit', script: 'test-build-recent-updates.mjs', fix: false },
+  { name: 'page-history-unit', script: 'test-page-history.mjs', fix: false },
   { name: 'plan-snapshot-unit', script: 'test-inject-plan-snapshot.mjs', fix: false },
   { name: 'tour-anchors-unit', script: 'test-validate-tour-anchors.mjs', fix: false },
   { name: 'built-site-unit', script: 'test-validate-built-site.mjs', fix: false },
@@ -137,12 +140,6 @@ const STEPS = [
   { name: 'section-map', script: 'build-section-map.mjs',       fix: true  },
   { name: 'index-stats', script: 'inject-index-stats.mjs',      fix: true  },
   { name: 'plan-snapshot', script: 'inject-plan-snapshot.mjs',  fix: true  },
-  // Note: inject-changelog-footer.mjs is deliberately NOT in the chain —
-  // its output references "most recent commit", but the commit that *adds*
-  // the refreshed changelog can't reference itself, so every post-commit
-  // audit would report one-commit-behind drift forever. Run manually:
-  //   node scripts/inject-changelog-footer.mjs
-  // before publishing, or wire into a pre-release hook.
   { name: 'a11y',       script: 'fix-a11y.mjs',                 fix: true  },
   // inline-links runs BEFORE roundtrip so its JSON-aware --fix writes
   // land in content/<topic>.json; roundtrip then re-renders HTML to

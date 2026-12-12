@@ -28,7 +28,7 @@ Math rendering loads KaTeX from a CDN, so the first visit needs a network connec
 
 Each topic is one `<topic>.html` file, plus a concept-graph entry under `concepts/<topic>.json` and a quiz bank under `quizzes/<topic>.json`. The concept graph (`concepts/index.json` + per-topic files + `concepts/capstones.json`) drives [`pathway.html`](./pathway.html); the quiz banks drive the in-page quizzes.
 
-Each `<topic>.html` is generated from `content/<topic>.json` — the page's hero, numbered sections (prose, widgets, widget scripts, quiz placeholders) and changelog — poured into one shared page template by `scripts/render-topic.mjs`. Edit the JSON, never the HTML. Widgets come from a registry under `widgets/<slug>/` (a JSON Schema for the parameters plus a renderer); see [`widgets/README.md`](./widgets/README.md).
+Each `<topic>.html` is generated from `content/<topic>.json` — the page's hero, numbered sections (prose, widgets, widget scripts, quiz placeholders) — poured into one shared page template by `scripts/render-topic.mjs`. Edit the JSON, never the HTML. Widgets come from a registry under `widgets/<slug>/` (a JSON Schema for the parameters plus a renderer); see [`widgets/README.md`](./widgets/README.md).
 
 ## Learning pathways
 

@@ -230,7 +230,7 @@ function slugToTitle(s) {
 const humanTitle = slugToTitle(slug);
 
 // ----- Build content/<slug>.json -----
-// The page shell (head, nav, TOC, quiz wiring, changelog markup) comes from
+// The page shell (head, nav, TOC, quiz wiring, changelog loader) comes from
 // scripts/lib/topic-shell.mjs; the content JSON holds only per-topic data.
 // The scaffold is a valid page from the start: one placeholder concept owns
 // the intro section, with a quiz placeholder backed by a one-question bank,
@@ -262,8 +262,8 @@ Format: <li><a href="./<other-topic>.html#<anchor>">Other topic — concept</a> 
 </section>
 `;
 
-// The real changelog is rebuilt from `git log --follow` by
-// scripts/inject-changelog-footer.mjs once the page has commit history.
+// The changelog footer is a build output from `git log`
+// (scripts/build-changelogs.mjs); it appears once the page has commits.
 const topicDoc = {
   topic: slug,
   title: humanTitle,
@@ -279,7 +279,6 @@ const topicDoc = {
     ] },
     { id: 'connections', blocks: [{ type: 'raw', html: CONNECTIONS_SECTION }] },
   ],
-  changelog: [[new Date().toISOString().slice(0, 10), 'initial version']],
 };
 
 // ----- Register the slug in concepts/sections.json -----

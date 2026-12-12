@@ -395,6 +395,10 @@ async function commonChecks(page, { topic, katex }) {
   if (topic) {
     const links = await page.locator('aside.sidetoc a').count();
     assert(links > 0, 'sidetoc not populated (aside.sidetoc has no links)');
+    // Rows come from the build output changelogs/<topic>.js (git log); a
+    // built site always has at least the topic's creation commit.
+    const rows = await page.locator('details.changelog tr').count();
+    assert(rows > 0, 'changelog footer shows no rows (details.changelog has no <tr>) — is changelogs/<topic>.js built?');
   }
 }
 

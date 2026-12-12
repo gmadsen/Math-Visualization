@@ -1,5 +1,5 @@
 // ABOUTME: The single template for everything on a topic page outside the section bodies:
-// ABOUTME: <head>, top nav + auto-TOC, hero frame, tour aside, quiz bootstrap, changelog.
+// ABOUTME: <head>, top nav + auto-TOC, hero frame, tour aside, quiz bootstrap, changelog loader.
 //
 // A topic page is `content/<topic>.json` (the per-topic data) poured into
 // this template. Anything that is the same on every page lives here or in a
@@ -12,6 +12,7 @@
 //                    tour-banner loader)
 //   - auto-TOC       the page's own section headings
 //   - script needs   the rendered section HTML (3D helpers, widget runtimes)
+//   - changelog      `git log`, as the build output changelogs/<topic>.js
 //
 // Per-topic fields read here (all optional except topic/title/hero/sections):
 //
@@ -23,8 +24,6 @@
 //   hero         the <section class="hero"> markup
 //   intro        markup between the hero and the first numbered section
 //   afterMain    markup between </main> and the quiz bootstrap
-//   changelog    [[date, message], …] newest first, written by
-//                scripts/inject-changelog-footer.mjs from `git log`
 //
 // Adding a page-level feature (a <meta>, a script every page loads, a body
 // attribute) means editing this file and running `node scripts/rebuild.mjs`;
@@ -318,40 +317,11 @@ function renderToursAside(tours) {
   return `<aside class="tours-featured"><span class="ttl">Featured in ${n} guided tour${n === 1 ? '' : 's'}:</span> ${links}</aside>`;
 }
 
-// Rows past the fifth go behind a nested "Show N earlier commits" <details>.
-const VISIBLE_CHANGELOG_ROWS = 5;
-
-// rows: [[date, message], …] newest first. Also used by
-// scripts/inject-changelog-footer.mjs for pages without content JSON.
-export function renderChangelog(rows) {
-  if (!rows || rows.length === 0) return '';
-  const tr = (indent) => ([date, message]) =>
-    `${indent}<tr><td>${escapeAttr(date)}</td><td>${escapeAttr(message)}</td></tr>`;
-  const visible = rows.slice(0, VISIBLE_CHANGELOG_ROWS);
-  const rest = rows.slice(VISIBLE_CHANGELOG_ROWS);
-  const lines = [
-    '<details class="changelog">',
-    '  <summary>changelog</summary>',
-    '  <table>',
-    '    <tbody>',
-    ...visible.map(tr('      ')),
-    '    </tbody>',
-    '  </table>',
-  ];
-  if (rest.length) {
-    lines.push(
-      '  <details class="changelog-rest">',
-      `    <summary>Show ${rest.length} earlier ${rest.length === 1 ? 'commit' : 'commits'}</summary>`,
-      '    <table>',
-      '      <tbody>',
-      ...rest.map(tr('        ')),
-      '      </tbody>',
-      '    </table>',
-      '  </details>',
-    );
-  }
-  lines.push('</details>');
-  return lines.join('\n') + '\n';
+// The changelog footer's rows come from `git log`, so they are a build output
+// (changelogs/<topic>.js, scripts/build-changelogs.mjs) that js/changelog.js
+// renders in place, not part of the committed page.
+function renderChangelogLoader(topic) {
+  return `<script src="./changelogs/${topic}.js"></script>\n<script src="./js/changelog.js"></script>\n`;
 }
 
 function renderQuizInit(topic) {
@@ -393,7 +363,7 @@ export function shellParts(doc, sectionsHtml, ctx) {
   }
   parts.push({
     kind: 'shell',
-    content: renderQuizInit(doc.topic) + renderChangelog(doc.changelog) + '\n</body>\n</html>\n',
+    content: renderQuizInit(doc.topic) + renderChangelogLoader(doc.topic) + '\n</body>\n</html>\n',
   });
   return parts;
 }
