@@ -18,8 +18,8 @@
 // in neither tier, so the 8th multi-home engine can't ship untested.
 //
 // The jsdom boots with the canonical page-global helper block ($ / SVG /
-// drawArrow …, extracted from category-theory.html so the test exercises the
-// real helpers). jsdom has no SVG geometry, so getScreenCTM/createSVGPoint
+// drawArrow …, read from js/page-helpers.js so the test exercises the real
+// helpers). jsdom has no SVG geometry, so getScreenCTM/createSVGPoint
 // are polyfilled — with a NON-identity affine map (client = S·viewBox + E),
 // and the ptr() dispatcher converts driver viewBox coordinates to client
 // coordinates through the same map. An engine that forgets .inverse() or

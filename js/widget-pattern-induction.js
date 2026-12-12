@@ -38,7 +38,7 @@
 //   None. This widget does not call MVProgress; it is purely formative.
 //
 // Dependencies
-//   Only the helper block ($, SVG) from category-theory.html. KaTeX autorender
+//   Only the page helpers ($, SVG) from js/page-helpers.js. KaTeX autorender
 //   re-runs after a successful submit if KaTeX is loaded.
 
 (function(global){

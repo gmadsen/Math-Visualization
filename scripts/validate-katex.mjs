@@ -16,8 +16,9 @@
 //     aligned env; `\sqrt` with no argument).
 //   - Macro-aware warning pass: tokenizes each math span for `\<letters>`
 //     usages, classifies them against a large whitelist of KaTeX built-ins
-//     (plus any user-project macros declared in the KaTeX loader of
-//     `category-theory.html`), and emits WARNINGS for unknown macros. These
+//     (plus the macros the page template defines — KATEX_MACROS in
+//     scripts/lib/topic-shell.mjs — and the page's own `katexMacros`), and
+//     emits WARNINGS for unknown macros. These
 //     warnings do NOT gate the exit code — they're advisory only, meant to
 //     surface typos (`\foozlez`) or macros KaTeX doesn't ship without a
 //     matching `macros:` config.
@@ -175,17 +176,13 @@ function checkTypoHeuristics(body) {
 // Macro-aware warning pass.
 //
 // Tokenizes each math span for `\<letters>` uses and emits a warning for any
-// macro name that is neither a KaTeX built-in nor a user-project macro
-// declared in `category-theory.html`'s KaTeX loader `macros:` block.
+// macro name that is neither a KaTeX built-in nor a macro the page's KaTeX
+// loader defines (topic-shell.mjs's KATEX_MACROS plus the topic's own
+// `katexMacros`), so adding a macro there propagates here automatically.
 //
 // The whitelist is deliberately generous. False negatives (letting a real
 // typo through) are cheap; false positives (nagging about legitimate KaTeX
 // macros) train authors to ignore the warnings. When in doubt, include.
-//
-// User-project macros: grep the canonical style template for a `macros:`
-// entry in the KaTeX loader. There is none today, so this set is empty;
-// keeping the hook in place so adding `\N`, `\Z`, `\defeq`, etc. to the
-// loader automatically propagates to the validator.
 //
 // The whitelist draws from KaTeX's documented "Supported Functions" list
 // (https://katex.org/docs/supported), de-duplicated and normalized.
