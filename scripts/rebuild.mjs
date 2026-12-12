@@ -100,6 +100,7 @@ const STEPS = [
   { name: 'gesture-engines', script: 'test-gesture-engines.mjs', fix: false },
   { name: 'multi-iife-split', script: 'test-multi-iife-split.mjs', fix: false },
   { name: 'html-walk',  script: 'test-html-walk.mjs',           fix: false },
+  { name: 'json-block-writer-unit', script: 'test-json-block-writer.mjs', fix: false },
   { name: 'ajv',        script: 'test-ajv.mjs',                 fix: false },
   { name: 'doc-drift-unit', script: 'test-doc-drift.mjs',       fix: false },
   { name: 'progress-unit', script: 'test-progress.mjs',         fix: false },
@@ -167,6 +168,10 @@ const STEPS = [
   // exit green with the break caught only on the next run.
   { name: 'tour-anchors', script: 'validate-tour-anchors.mjs',  fix: false },
   { name: 'topic-jsdom', script: 'test-topic-jsdom.mjs',        fix: false },
+  // Packages math-viz-notebook.zip (needs the `zip` binary; extraction checks
+  // skip with a warning without `unzip`) and checks its structure, then
+  // deletes the zip. ~5 s.
+  { name: 'offline-bundle', script: 'test-offline-bundle.mjs',  fix: false },
   // Writes audits/coverage-stats.md (nothing reads it back; docs link to it).
   { name: 'stats',      script: 'stats-coverage.mjs',           fix: false, output: true },
   { name: 'notation',   script: 'audit-notation.mjs',           fix: false },
