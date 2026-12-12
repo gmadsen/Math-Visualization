@@ -9,8 +9,8 @@ Prerequisites, once per clone: `npm ci --prefix scripts`, `(cd scripts && npx pl
 `scripts/test-browser-smoke.mjs` runs headless Chromium (Playwright) against a local static server. It is the default browser check for an agent:
 
 - The curated sample (`PAGES` / `META_PAGES` in the script) gets interaction checks: widgets driven with real mouse input (range tracks, buttons, SVG drags, katex-select popups, code cells) must change their DOM; some pages answer a quiz and reload to check persisted mastery.
-- `--all-pages` adds a load-only pass over every served page: any page error, console error, or failed/external request fails it.
-- `--all-pages --only a,b` checks just those pages; `--only` alone selects only from the sample.
+- `--all-pages` adds every other served page: any page error, console error, or failed/external request fails it, and each topic page must also show rendered KaTeX (no error badges, no raw TeX) and a populated sidetoc and changelog.
+- `--only a,b` checks just those pages, sampled or not (any served page).
 
 To check a page or widget outside the sample interactively, add an entry to `PAGES` (the interaction kinds are documented above it) or drive it yourself (next section).
 

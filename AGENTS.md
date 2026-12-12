@@ -209,11 +209,11 @@ Quickstart: `node scripts/new-widget.mjs <slug> [--family <f>] [--dimension 2d|3
 
 ```bash
 node scripts/test-browser-smoke.mjs                              # curated 23-page sample, real headless Chromium, zero network
-node scripts/test-browser-smoke.mjs --all-pages                  # + load-only pass over every served page (what CI's site.yml runs)
-node scripts/test-browser-smoke.mjs --all-pages --only <slug>,…  # just these pages (--only alone selects only from the sample)
+node scripts/test-browser-smoke.mjs --all-pages                  # + every other served page (what CI's site.yml runs)
+node scripts/test-browser-smoke.mjs --only <slug>,…              # just these pages, any served page — check the page you edited
 ```
 
-Every page fails on a page error, console error, or failed/external request. Pages in the sample (`PAGES` / `META_PAGES` in `scripts/test-browser-smoke.mjs`) are also checked for rendered KaTeX and a populated sidetoc, get widgets driven with real mouse input, and some have a quiz answered and the page reloaded to check persisted mastery. Every other page is load-only: a new page or widget gets no interaction check until you add it to `PAGES` or exercise it by hand.
+Every page fails on a page error, console error, or failed/external request. Pages in the sample (`PAGES` / `META_PAGES` in `scripts/test-browser-smoke.mjs`) are also checked for rendered KaTeX and a populated sidetoc, get widgets driven with real mouse input, and some have a quiz answered and the page reloaded to check persisted mastery. Every other topic page is checked for rendered KaTeX (no error badges, no raw TeX), a populated sidetoc and changelog; every other meta page is load-only. A new page or widget gets no interaction check until you add it to `PAGES` or exercise it by hand.
 
 **Changing the template, shared CSS, or shared helpers** (`scripts/lib/topic-shell.mjs`, `css/*.css`, `js/page-helpers*.js`, a shared widget renderer) can alter all 211 pages. Prove it altered only what you meant with a whole-corpus before/after diff:
 

@@ -10,9 +10,12 @@
 //
 // It is a deliberately chosen sample (see PAGES / META_PAGES below), not the
 // whole corpus — the whole-corpus before/after tool is visual-snapshot.mjs.
-// `--all-pages` adds a load-only pass over every other served page (root and
-// sections/), failing any page that throws, logs a console error, or has a
-// failed/external request at load; CI runs with it.
+// `--all-pages` adds every other served page (root and sections/): each
+// fails if it throws, logs a console error, or has a failed/external request
+// at load, and each topic page must also pass the checks every topic page
+// passes (KaTeX rendered, no raw TeX, sidetoc and changelog populated); CI
+// runs with it. `--only` picks from all served pages, so any page can be
+// checked on its own.
 //
 // Prerequisites:
 //   - `npm ci --prefix scripts` (Playwright is a devDependency there) and
@@ -25,8 +28,8 @@
 //
 // Usage:
 //   node scripts/test-browser-smoke.mjs                 run everything
-//   node scripts/test-browser-smoke.mjs --only a,b      only these pages (file names or slugs)
-//   node scripts/test-browser-smoke.mjs --all-pages     also load every other served page (errors only)
+//   node scripts/test-browser-smoke.mjs --only a,b      only these pages (file names or slugs; any served page)
+//   node scripts/test-browser-smoke.mjs --all-pages     also every other served page (topic checks / errors only)
 //   node scripts/test-browser-smoke.mjs --root <dir>    serve <dir> (a build-site.mjs output) instead of the repo
 //   node scripts/test-browser-smoke.mjs --headed        show the browser (debugging)
 //
@@ -265,12 +268,10 @@ const META_PAGES = [
 // ---------------------------------------------------------------------------
 // Known failures on today's tree, keyed by page file name. Each entry is a
 // list of regexes matched against error strings that would otherwise fail
-// the page. Keep this EMPTY unless a sampled page has a real, tracked bug —
-// an entry here is a debt, not a fix. None of the sampled pages currently
-// needs one. (Bugs found outside the sample when this test was written:
-// algebra/galois/schemes show raw `$…$` in the
-// js/topic-lineage.js pill strip; updates.html renders commit subjects that
-// contain literal `$$` — not math, but it would trip the raw-TeX check.)
+// the page. Keep this EMPTY unless a page has a real, tracked bug — an entry
+// here is a debt, not a fix. No page currently needs one. (updates.html
+// renders commit subjects that contain literal `$$` — not math, but it would
+// trip the raw-TeX check; meta pages outside the sample are load-only.)
 // ---------------------------------------------------------------------------
 const KNOWN_FAILURES = {};
 
@@ -556,14 +557,22 @@ async function runPage(browser, origin, spec) {
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   let specs = [...PAGES, ...META_PAGES.map((m) => ({ ...m, meta: true }))];
-  if (args.allPages) {
+  if (args.allPages || args.only) {
+    // Every other served page: topic pages get the checks every topic page
+    // passes (commonChecks); other pages are load-only (errors only).
     const sampled = new Set(specs.map((s) => s.page));
-    specs.push(...servedPages(args.root).filter((p) => !sampled.has(p)).map((page) => ({ page, loadOnly: true })));
+    const topics = new Set(topicSlugs().map((t) => `${t}.html`));
+    specs.push(...servedPages(args.root).filter((p) => !sampled.has(p))
+      .map((page) => (topics.has(page) ? { page } : { page, meta: true, loadOnly: true })));
   }
-  if (args.only) specs = specs.filter((s) => args.only.includes(s.page.replace(/\.html$/, '')));
-  if (!specs.length) {
-    console.error('test-browser-smoke: no pages selected');
-    process.exit(2);
+  if (args.only) {
+    const name = (s) => s.page.replace(/\.html$/, '');
+    const unknown = args.only.filter((o) => !specs.some((s) => name(s) === o));
+    if (unknown.length) {
+      console.error(`test-browser-smoke: not a served page: ${unknown.join(', ')}`);
+      process.exit(2);
+    }
+    specs = specs.filter((s) => args.only.includes(name(s)));
   }
 
   const t0 = Date.now();
