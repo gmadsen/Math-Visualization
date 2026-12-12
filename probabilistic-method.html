@@ -264,14 +264,16 @@
     // axes
     const W=720, H=220, ml=60, mr=20, mt=20, mb=40;
     const plotW = W - ml - mr, plotH = H - mt - mb;
-    // sample n from 3 to nMax
-    const nMax = Math.max(2 * Math.ceil(Math.pow(2, k/2)), 12);
+    // sample n from k to nMax: for n < k there are no k-subsets, the bound is
+    // exactly 0 and its log is -Infinity, which would make yMin infinite and
+    // every plotted coordinate NaN. The range always reaches the chosen n.
+    const nMax = Math.max(2 * Math.ceil(Math.pow(2, k/2)), 12, n);
     const xs = [];
-    for(let v=3; v<=nMax; v++) xs.push(v);
+    for(let v=k; v<=nMax; v++) xs.push(v);
     const ys = xs.map(v => logBound(v, k));
     const yMin = Math.min(...ys, 0) - 1;
     const yMax = Math.max(...ys, 0) + 1;
-    function X(v){ return ml + (v - 3) / (nMax - 3) * plotW; }
+    function X(v){ return ml + (v - k) / (nMax - k) * plotW; }
     function Y(lv){ return mt + plotH - (lv - yMin) / (yMax - yMin) * plotH; }
     // gridlines
     svg.appendChild(SVG('rect',{x:ml,y:mt,width:plotW,height:plotH,fill:'var(--bg)',stroke:'var(--line)'}));
@@ -284,11 +286,13 @@
     // curve
     const d = xs.map((v,i)=>`${i?'L':'M'}${X(v)} ${Y(ys[i])}`).join(' ');
     svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--cyan)','stroke-width':2}));
-    // current n marker
-    const cx = X(n), cy = Y(logBound(n, k));
-    svg.appendChild(SVG('circle',{cx,cy,r:5,fill:'var(--yellow)',stroke:'#000','stroke-width':1}));
+    // current n marker (off the log-scale plot when n < k: the bound is 0)
+    if(n >= k){
+      const cx = X(n), cy = Y(logBound(n, k));
+      svg.appendChild(SVG('circle',{cx,cy,r:5,fill:'var(--yellow)',stroke:'#000','stroke-width':1}));
+    }
     // x-axis labels
-    [3, Math.ceil(nMax/3), Math.ceil(2*nMax/3), nMax].forEach(v=>{
+    [k, Math.round(k + (nMax-k)/3), Math.round(k + 2*(nMax-k)/3), nMax].forEach(v=>{
       const t = SVG('text',{x:X(v),y:H-mb+16,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});
       t.textContent = String(v);
       svg.appendChild(t);
