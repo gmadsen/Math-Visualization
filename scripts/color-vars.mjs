@@ -67,7 +67,7 @@ function argValue(flag) {
 }
 const PATTERN_STR = argValue('--pattern');
 
-// Canonical palette — mirrors category-theory.html :root. Keep in sync.
+// Canonical palette — mirrors the :root block in css/topic.css. Keep in sync.
 const PALETTE = {
   '--bg':     '#0f1218',
   '--panel':  '#161b24',

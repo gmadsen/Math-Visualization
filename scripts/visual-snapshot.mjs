@@ -8,8 +8,8 @@
 // then `compare`. Not part of CI or the rebuild chain — it takes minutes.
 //
 // Run `node scripts/rebuild.mjs` first: the tool serves whatever is on disk,
-// including the generated data bundles (concepts/bundle.js, quizzes/bundle.js,
-// search-index.json, …), which may be untracked build outputs. Needs no
+// including the generated data bundles (concepts/bundle.js, quizzes/<topic>.js,
+// search-index.json, …), which are untracked build outputs. Needs no
 // network: KaTeX is served from the pinned package (scripts/lib/offline-katex.mjs)
 // and any other non-local request is recorded as an error and exits non-zero.
 //

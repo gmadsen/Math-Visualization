@@ -187,7 +187,7 @@ After editing anything under `concepts/`, run `node scripts/rebuild.mjs`: it reb
 
 ## Page scaffolding — required on every topic page
 
-The template renders the required scaffolding on every topic page: the "← Notebook" backlink as the first anchor of `<nav class="toc">`, the `<aside class="sidetoc">` mount, and the `MVQuiz.init` footer. `smoke-test.mjs` gates them. Don't add them to content JSON.
+The template renders the required scaffolding on every topic page: the "← Notebook" backlink as the first anchor of `<nav class="toc">`, the `<aside class="sidetoc">` mount, and the `MVQuiz.init` footer. `smoke-test.mjs` checks the backlink and quiz wiring, `test-topic-jsdom.mjs` that the sidetoc populates. Don't add them to content JSON.
 
 ## Registering a new page
 

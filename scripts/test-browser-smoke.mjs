@@ -17,7 +17,7 @@
 // Prerequisites:
 //   - `npm ci --prefix scripts` (Playwright is a devDependency there) and
 //     `npx playwright install chromium` (run from scripts/) once per machine.
-//   - The data bundles (concepts/bundle.js, quizzes/bundle.js, …) must exist
+//   - The data bundles (concepts/bundle.js, quizzes/<topic>.js, …) must exist
 //     on disk: run `node scripts/rebuild.mjs` (or the build-* scripts) first.
 //   - No network: the pages' jsdelivr KaTeX URLs are served from the pinned
 //     katex devDependency (scripts/lib/offline-katex.mjs), and any other
@@ -65,7 +65,7 @@ const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 // ---------------------------------------------------------------------------
 const PAGES = [
   {
-    // The canonical style template every page copies its shell from; also
+    // The canonical style example (content/category-theory.json); also
     // carries katex-select dropdowns (LaTeX inside <option>) and a quiz.
     page: 'category-theory.html',
     interact: [
