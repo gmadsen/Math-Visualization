@@ -65,9 +65,6 @@ Open rollout ideas (one PR each; ship only where not duplicative — an existing
 ## Build and test follow-ups
 
 - **"Recently updated" and changelogs still count batch commits under the sweep threshold** (`SWEEP_MIN_PAGES` = 10 in `scripts/lib/page-history.mjs`): the 9-topic widget-normalization commit (#385) is the latest update for 7 topics.
-- **Search index is one rebuild behind in fix mode.** `build-search-index` reads topic HTML early in the chain, before `test-roundtrip --fix` regenerates it.
-- **`package-offline.mjs` ships `scripts/node_modules`** — it excludes `node_modules` only at the repo root; reuse `scripts/lib/site-files.mjs` (what `build-site.mjs` serves).
-- **`test-mobile-perf.mjs` runs nowhere automatically** (not in the rebuild chain or CI).
 - **`site.yml`'s `deploy` job has never run** — it first executes on the first push to `main` after this workflow lands; watch that run.
 
 ## Three.js / Pyodide / alt frontends (long-running)

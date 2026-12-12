@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// package-offline.mjs
+// ABOUTME: Packages the built site (exactly what build-site.mjs deploys) plus a serve.sh helper
+// ABOUTME: into math-viz-notebook.zip at the repo root, for readers who open pages offline.
 // ---------------------------------------------------------------------------
-// Packages this repository as a standalone offline notebook bundle.
 //
 // Usage:
 //   node scripts/package-offline.mjs
@@ -10,16 +10,14 @@
 //   <repo-root>/math-viz-notebook.zip
 //
 // Contents:
-//   - The untracked build outputs (bundles, search index, …), built first via
-//     `node scripts/rebuild.mjs --build-outputs` so a fresh clone packages a
-//     working notebook.
-//   - All repo files EXCEPT: .git/, node_modules/, .github/, and the output
-//     zip itself.
+//   - The site as `node scripts/build-site.mjs` assembles and validates it
+//     (scripts/lib/site-files.mjs is the one definition of the served files),
+//     so build tooling like scripts/ and its node_modules never ships.
 //   - A small `serve.sh` helper that wraps `python3 -m http.server 8000`
 //     with a Windows fallback note.
 //
 // Requirements:
-//   - Node.js (uses only Node's standard library — no npm deps).
+//   - Node.js, plus `npm ci --prefix scripts` (build-site's build steps).
 //   - The `zip` command-line utility must be available on PATH. This is
 //     standard on macOS and most Linux distributions (including GitHub
 //     Actions ubuntu-latest and macos-latest runners). On Windows, install
@@ -30,7 +28,7 @@
 //   1  failure (missing `zip`, I/O error, etc.)
 // ---------------------------------------------------------------------------
 
-import { execSync, execFileSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import { mkdtempSync, rmSync, writeFileSync, statSync, chmodSync, existsSync, unlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve, dirname } from 'node:path';
@@ -41,16 +39,6 @@ const __dirname = dirname(__filename);
 const REPO_ROOT = resolve(__dirname, '..');
 const ZIP_NAME = 'math-viz-notebook.zip';
 const ZIP_PATH = join(REPO_ROOT, ZIP_NAME);
-
-const EXCLUDES = [
-  '.git',
-  '.git/*',
-  'node_modules',
-  'node_modules/*',
-  '.github',
-  '.github/*',
-  ZIP_NAME,
-];
 
 const SERVE_SH_CONTENTS = `#!/usr/bin/env bash
 # serve.sh — tiny local static server for the math-viz notebook bundle.
@@ -113,14 +101,6 @@ function formatBytes(bytes) {
 function main() {
   ensureZipAvailable();
 
-  try {
-    execFileSync(process.execPath, [join(__dirname, 'rebuild.mjs'), '--build-outputs'],
-      { cwd: REPO_ROOT, stdio: ['ignore', 'ignore', 'inherit'] });
-  } catch (err) {
-    fail('`node scripts/rebuild.mjs --build-outputs` failed', err);
-  }
-
-  // Remove any stale zip so it isn't accidentally re-included.
   if (existsSync(ZIP_PATH)) {
     try {
       unlinkSync(ZIP_PATH);
@@ -129,11 +109,19 @@ function main() {
     }
   }
 
-  // Stage serve.sh in a temp dir, then include it into the zip alongside repo.
+  // build-site wants a fresh directory outside the repo; the zip is made from
+  // inside it so archive paths are site-relative.
   const stageDir = mkdtempSync(join(tmpdir(), 'math-viz-pkg-'));
-  const serveShPath = join(stageDir, 'serve.sh');
-
+  const siteDir = join(stageDir, 'site');
   try {
+    try {
+      execFileSync(process.execPath, [join(__dirname, 'build-site.mjs'), siteDir],
+        { cwd: REPO_ROOT, stdio: ['ignore', 'ignore', 'inherit'] });
+    } catch (err) {
+      fail('`node scripts/build-site.mjs` failed', err);
+    }
+
+    const serveShPath = join(siteDir, 'serve.sh');
     writeFileSync(serveShPath, SERVE_SH_CONTENTS, { encoding: 'utf8' });
     try {
       chmodSync(serveShPath, 0o755);
@@ -141,33 +129,11 @@ function main() {
       // non-fatal on filesystems that don't support chmod
     }
 
-    // Build exclude args for `zip -r`.
-    const excludeArgs = [];
-    for (const pat of EXCLUDES) {
-      excludeArgs.push('-x', pat);
-    }
-
-    // 1) Zip the repo contents (excluding the unwanted dirs / zip itself).
-    //    Run from REPO_ROOT so paths inside the zip are relative.
     try {
-      execFileSync(
-        'zip',
-        ['-r', ZIP_PATH, '.', ...excludeArgs],
-        { cwd: REPO_ROOT, stdio: ['ignore', 'ignore', 'inherit'] },
-      );
+      execFileSync('zip', ['-r', '-q', ZIP_PATH, '.'],
+        { cwd: siteDir, stdio: ['ignore', 'ignore', 'inherit'] });
     } catch (err) {
-      fail('`zip -r` failed while archiving repo contents', err);
-    }
-
-    // 2) Append serve.sh into the zip at the top level.
-    try {
-      execFileSync(
-        'zip',
-        ['-j', ZIP_PATH, serveShPath],
-        { stdio: ['ignore', 'ignore', 'inherit'] },
-      );
-    } catch (err) {
-      fail('`zip -j` failed while adding serve.sh', err);
+      fail('`zip -r` failed while archiving the built site', err);
     }
   } finally {
     try {

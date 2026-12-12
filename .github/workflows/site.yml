@@ -42,7 +42,10 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # Pinned image, not ubuntu-latest: the Playwright version pinned in
+    # scripts/package.json only installs Chromium on OS releases it knows, so
+    # the image and that pin move together.
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v6

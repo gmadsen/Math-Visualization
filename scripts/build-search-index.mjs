@@ -3,7 +3,9 @@
 //
 // Walks:
 //   • each registered topic (from concepts/index.json) — extracts <title> and every
-//     <section id="..."> heading from its HTML
+//     <section id="..."> heading from its HTML, rendered from content/<topic>.json
+//     rather than read from <topic>.html: rebuild.mjs runs this builder before
+//     the roundtrip step rewrites the HTML, so the on-disk page can be stale.
 //   • concepts/<topic>.json — one record per concept (title + blurb + anchor)
 //   • quizzes/<topic>.json — one record per question (v1, hard, expert tiers)
 //
@@ -18,6 +20,7 @@
 import { readFileSync, writeFileSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { renderDoc } from './lib/render-doc.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const repoRoot = resolve(dirname(__filename), '..');
@@ -86,14 +89,7 @@ const records = [];
 let topicCount = 0, sectionCount = 0, conceptCount = 0, questionCount = 0;
 
 for (const topic of topicList) {
-  const htmlPath = join(repoRoot, `${topic}.html`);
-  let html = '';
-  try {
-    html = readFileSync(htmlPath, 'utf8');
-  } catch (e) {
-    console.warn(`build-search-index: missing ${topic}.html — skipping`);
-    continue;
-  }
+  const html = await renderDoc(JSON.parse(readFileSync(join(repoRoot, 'content', `${topic}.json`), 'utf8')));
 
   const pageUrl = `${topic}.html`;
   const pageTitleRaw = extractTitle(html);
