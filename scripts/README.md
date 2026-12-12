@@ -83,7 +83,6 @@ Longest-prefix match, so multi-word names work either `inject used-in-backlinks`
 | [`validate-meta-pages.mjs`](./validate-meta-pages.mjs) | Meta pages stay in sync with `concepts/sections.json`: every section has its `sections/<slug>.html` (slugified *title*, mirrors `build-section-indexes.mjs`), an index.html footer link, jump-bar link, fallback-map entry (id + accent), and `.sec` header; no orphan files in `sections/`; no stale pre-rename section titles (`'Foundations'`/`'Algebra'`) used as JS keys/fallbacks on any meta page. The "added a section, some page silently didn't notice" gate from PR #512. |
 | [`inject-meta-nav.mjs`](./inject-meta-nav.mjs) | Canonical cross-page nav row (Pathway · Tours · History · Who's who · Open problems · Themes · Mindmap · Search, current page accented) on every secondary meta page. Anchors on the "← Notebook" backlink and maximal-munch-strips whatever old nav follows (span and/or loose `./x.html` links, any container), preserving the theme-slot + in-page `#anchor` links, then inserts the canonical row — normalizes the 3 historical markup variants in one pass. `--fix` writes meta-page HTML directly (not topic pages → no round-trip); audit mode byte-compares against canonical to gate drift/duplication. |
 | [`validate-tour-anchors.mjs`](./validate-tour-anchors.mjs) | Gates every internal `./<page>.html#<anchor>` link in `tours.html` (stop links + bridge cross-refs + footnotes): the page must exist and, when an anchor is present, some `id="<anchor>"` must exist on it. Topic pages regenerate from JSON, so a renamed section id silently strands a tour stop at the top of the page (the `L-functions#elliptic` rot the PLAN cited). Pure core (`findUnresolvedLinks`) exported for the unit test. |
-| [`validate-recent-updates.mjs`](./validate-recent-updates.mjs) | Gates the **committed** `recent-updates.{js,json}` (the bytes GitHub Pages serves) against git conflict markers, JS syntax errors, and JSON parse errors — the #518 near-miss where index.html loads the .js as a plain `<script>` but nothing parsed it. Runs *before* build-recent-updates so it sees the committed artifact, not the builder's fresh output. Asserts the .js assigns `window.MV_RECENT_UPDATES.entries` and the two mirrors agree on count. |
 | [`validate-widget-params.mjs`](./validate-widget-params.mjs) | `slug`-bearing widget blocks in `content/*.json` validate against `widgets/<slug>/schema.json`. |
 | [`test-widget-renderers.mjs`](./test-widget-renderers.mjs) | Unit tests (built-in `node:test`) for every widget slug: schema sanity, renderMarkup/renderScript purity, every content/ instance renders non-empty markup containing its widgetId. |
 | [`test-widget-hydration.mjs`](./test-widget-hydration.mjs) | jsdom-backed hydration test: for every widget that has a `js/widget-<slug>.js` runtime library, boots the lib, runs the rendered `<script>`, and asserts the host div ends up with ≥1 child element (no script errors). Per-instance fixtures from `content/*.json` + `widgets/<slug>/example.json`. |
@@ -178,59 +177,58 @@ CI ([`.github/workflows/verify.yml`](../.github/workflows/verify.yml)) runs `reb
 5. `build-section-indexes.mjs`
 6. `validate-meta-pages.mjs`
 7. `inject-meta-nav.mjs --fix`
-8. `validate-recent-updates.mjs`
-9. `build-recent-updates.mjs`
-10. `build-tours-data.mjs --fix`
-11. `validate-schema.mjs`
-12. `validate-widget-params.mjs`
-13. `test-widget-renderers.mjs`
-14. `test-widget-hydration.mjs`
-15. `test-gesture-engines.mjs`
-16. `test-multi-iife-split.mjs`
-17. `test-html-walk.mjs`
-18. `test-find-matching-div.mjs`
-19. `test-ajv.mjs`
-20. `test-doc-drift.mjs`
-21. `test-progress.mjs`
-22. `test-inject-plan-snapshot.mjs`
-23. `test-validate-tour-anchors.mjs`
-24. `test-audit-accessibility.mjs`
-25. `test-slider-svg-2d.mjs`
-26. `test-inline-links-detect.mjs`
-27. `validate-concepts.mjs`
-28. `audit-concept-latex.mjs`
-29. `validate-katex.mjs`
-30. `audit-no-inline-widgets.mjs`
-31. `audit-callbacks.mjs --fix`
-32. `inject-used-in-backlinks.mjs --fix`
-33. `inject-breadcrumb.mjs --fix`
-34. `inject-tour-banner.mjs --fix`
-35. `inject-display-prefs.mjs --fix`
-36. `inject-index-stats.mjs --fix`
-37. `inject-plan-snapshot.mjs --fix`
-38. `inject-page-metadata.mjs --fix`
-39. `inject-toc.mjs --fix`
-40. `fix-a11y.mjs --fix`
-41. `audit-inline-links.mjs --fix --strict`
-42. `inject-featured-in-tours.mjs --fix`
-43. `test-roundtrip.mjs --fix`
-44. `smoke-test.mjs`
-45. `validate-tour-anchors.mjs`
-46. `test-topic-jsdom.mjs`
-47. `stats-coverage.mjs`
-48. `audit-notation.mjs`
-49. `audit-draft-index-cards.mjs`
-50. `audit-slug-flavored-titles.mjs`
-51. `audit-starter-concepts.mjs`
-52. `audit-worked-examples.mjs`
-53. `audit-blurb-question-alignment.mjs`
-54. `audit-hint-leakage.mjs`
-55. `audit-widget-interactivity.mjs --strict`
-56. `audit-math-rendering-leaks.mjs --strict`
-57. `audit-doc-drift.mjs`
+8. `build-recent-updates.mjs`
+9. `build-tours-data.mjs --fix`
+10. `validate-schema.mjs`
+11. `validate-widget-params.mjs`
+12. `test-widget-renderers.mjs`
+13. `test-widget-hydration.mjs`
+14. `test-gesture-engines.mjs`
+15. `test-multi-iife-split.mjs`
+16. `test-html-walk.mjs`
+17. `test-find-matching-div.mjs`
+18. `test-ajv.mjs`
+19. `test-doc-drift.mjs`
+20. `test-progress.mjs`
+21. `test-inject-plan-snapshot.mjs`
+22. `test-validate-tour-anchors.mjs`
+23. `test-audit-accessibility.mjs`
+24. `test-slider-svg-2d.mjs`
+25. `test-inline-links-detect.mjs`
+26. `validate-concepts.mjs`
+27. `audit-concept-latex.mjs`
+28. `validate-katex.mjs`
+29. `audit-no-inline-widgets.mjs`
+30. `audit-callbacks.mjs --fix`
+31. `inject-used-in-backlinks.mjs --fix`
+32. `inject-breadcrumb.mjs --fix`
+33. `inject-tour-banner.mjs --fix`
+34. `inject-display-prefs.mjs --fix`
+35. `inject-index-stats.mjs --fix`
+36. `inject-plan-snapshot.mjs --fix`
+37. `inject-page-metadata.mjs --fix`
+38. `inject-toc.mjs --fix`
+39. `fix-a11y.mjs --fix`
+40. `audit-inline-links.mjs --fix --strict`
+41. `inject-featured-in-tours.mjs --fix`
+42. `test-roundtrip.mjs --fix`
+43. `smoke-test.mjs`
+44. `validate-tour-anchors.mjs`
+45. `test-topic-jsdom.mjs`
+46. `stats-coverage.mjs`
+47. `audit-notation.mjs`
+48. `audit-draft-index-cards.mjs`
+49. `audit-slug-flavored-titles.mjs`
+50. `audit-starter-concepts.mjs`
+51. `audit-worked-examples.mjs`
+52. `audit-blurb-question-alignment.mjs`
+53. `audit-hint-leakage.mjs`
+54. `audit-widget-interactivity.mjs --strict`
+55. `audit-math-rendering-leaks.mjs --strict`
+56. `audit-doc-drift.mjs`
 
 Round-trip is intentionally first among the post-injector steps so that smoke and topic-jsdom check the regenerated HTML, not stale on-disk HTML — otherwise a content/json edit that broke a topic page would pass its first rebuild and only fail the next one.
 
-`--only <step>` runs one step. Valid names: `concepts`, `quizzes`, `widgets-bundle`, `search`, `section-indexes`, `meta-pages`, `meta-nav`, `recent-updates-gate`, `recent-updates`, `tours-data`, `schema`, `widget-params`, `widget-renderers`, `widget-hydration`, `gesture-engines`, `multi-iife-split`, `html-walk`, `find-matching-div`, `ajv`, `doc-drift-unit`, `progress-unit`, `plan-snapshot-unit`, `tour-anchors-unit`, `a11y-unit`, `slider-svg-2d-unit`, `inline-links-detect-unit`, `validate`, `concept-latex`, `katex`, `no-inline-widgets`, `callbacks`, `backlinks`, `breadcrumb`, `tour-banner`, `display-prefs`, `index-stats`, `plan-snapshot`, `page-metadata`, `toc`, `a11y`, `inline-links`, `featured-in-tours`, `roundtrip`, `smoke`, `tour-anchors`, `topic-jsdom`, `stats`, `notation`, `draft-cards`, `slug-titles`, `starter`, `worked-examples`, `blurb-question`, `hint-leakage`, `widget-interactivity`, `math-leaks`, `doc-drift`.
+`--only <step>` runs one step. Valid names: `concepts`, `quizzes`, `widgets-bundle`, `search`, `section-indexes`, `meta-pages`, `meta-nav`, `recent-updates`, `tours-data`, `schema`, `widget-params`, `widget-renderers`, `widget-hydration`, `gesture-engines`, `multi-iife-split`, `html-walk`, `find-matching-div`, `ajv`, `doc-drift-unit`, `progress-unit`, `plan-snapshot-unit`, `tour-anchors-unit`, `a11y-unit`, `slider-svg-2d-unit`, `inline-links-detect-unit`, `validate`, `concept-latex`, `katex`, `no-inline-widgets`, `callbacks`, `backlinks`, `breadcrumb`, `tour-banner`, `display-prefs`, `index-stats`, `plan-snapshot`, `page-metadata`, `toc`, `a11y`, `inline-links`, `featured-in-tours`, `roundtrip`, `smoke`, `tour-anchors`, `topic-jsdom`, `stats`, `notation`, `draft-cards`, `slug-titles`, `starter`, `worked-examples`, `blurb-question`, `hint-leakage`, `widget-interactivity`, `math-leaks`, `doc-drift`.
 
 `inject-changelog-footer.mjs` is intentionally **not** in the rebuild chain — its output references "latest commit touching this page", but the commit that refreshes the changelog can't reference itself, so every post-commit audit would flag one-commit-behind drift forever. Run it manually (`node scripts/inject-changelog-footer.mjs`) before publishing or cutting a release; `--audit` mode reports stale pages without writing.

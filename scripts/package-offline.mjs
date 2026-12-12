@@ -10,6 +10,9 @@
 //   <repo-root>/math-viz-notebook.zip
 //
 // Contents:
+//   - The untracked build outputs (bundles, search index, …), built first via
+//     `node scripts/rebuild.mjs --build-outputs` so a fresh clone packages a
+//     working notebook.
 //   - All repo files EXCEPT: .git/, node_modules/, .github/, and the output
 //     zip itself.
 //   - A small `serve.sh` helper that wraps `python3 -m http.server 8000`
@@ -109,6 +112,13 @@ function formatBytes(bytes) {
 
 function main() {
   ensureZipAvailable();
+
+  try {
+    execFileSync(process.execPath, [join(__dirname, 'rebuild.mjs'), '--build-outputs'],
+      { cwd: REPO_ROOT, stdio: ['ignore', 'ignore', 'inherit'] });
+  } catch (err) {
+    fail('`node scripts/rebuild.mjs --build-outputs` failed', err);
+  }
 
   // Remove any stale zip so it isn't accidentally re-included.
   if (existsSync(ZIP_PATH)) {

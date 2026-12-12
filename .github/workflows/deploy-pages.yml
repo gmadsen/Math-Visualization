@@ -3,9 +3,15 @@ name: Deploy to GitHub Pages
 # Publishes the site to GitHub Pages on every push to main. Replaces the legacy
 # Jekyll build, which (a) choked on KaTeX `{{` in topic HTML (Liquid parse error
 # → whole-site build failure) and (b) could not serialize concurrent builds, so
-# a PR merge plus the recent-updates auto-commit landing seconds apart collided
-# and errored. This workflow uploads the already-committed static files verbatim
-# — no Jekyll, no rebuild step — so "what's in the repo is what's served".
+# two pushes landing seconds apart collided and errored.
+#
+# What's served = the committed tree + the untracked build outputs (concepts /
+# widgets / per-topic quiz bundles, search index, recent-updates manifest,
+# coverage report), which this workflow builds with
+# `node scripts/rebuild.mjs --build-outputs` — the same STEPS-driven entry
+# point a fresh clone uses. Topic HTML and sections/*.html are committed (and
+# gated by the round-trip check in verify.yml), so they are served as-is; only
+# the gitignored outputs are generated here. No Jekyll.
 
 on:
   push:
@@ -32,10 +38,23 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v6
+        with:
+          # Full history: build-recent-updates.mjs dates each topic from
+          # `git log`, which a shallow clone would collapse to one commit.
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install script dependencies
+        run: npm ci --prefix scripts
+      - name: Build untracked outputs
+        run: node scripts/rebuild.mjs --build-outputs
       - name: Drop files that should not be served
-        # .git would expose the full repo on the static host; CLAUDE.md is a
-        # symlink (→ AGENTS.md) and serves no purpose on the live site.
-        run: rm -rf .git && rm -f CLAUDE.md
+        # Must run after the build, which reads git history and node_modules.
+        # .git would expose the full repo on the static host; scripts/node_modules
+        # is build tooling; CLAUDE.md is a symlink (→ AGENTS.md) and serves no
+        # purpose on the live site.
+        run: rm -rf .git scripts/node_modules && rm -f CLAUDE.md
       - name: Configure Pages
         uses: actions/configure-pages@v6
       - name: Upload site artifact
