@@ -8,7 +8,7 @@
 //   2. Locate math-viz-notebook.zip in the repo root and size-check it.
 //   3. Extract to a temp dir via `unzip -q`.
 //   4. Verify the extracted tree has the scaffolding we expect (index.html,
-//      pathway.html, progress.html, concepts/bundle.js, quizzes/bundle.js,
+//      pathway.html, progress.html, concepts/bundle.js, quizzes/category-theory.js,
 //      js/progress.js, serve.sh, and ≥ 40 root-level *.html files).
 //   5. If --serve, spin up `python3 -m http.server 8765` against the extracted
 //      dir and fetch index.html + concepts/bundle.js to confirm they load.
@@ -201,7 +201,7 @@ if (extractOk) {
     'pathway.html',
     'progress.html',
     'concepts/bundle.js',
-    'quizzes/bundle.js',
+    'quizzes/category-theory.js',
     'js/progress.js',
     'serve.sh',
   ];

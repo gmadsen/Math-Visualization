@@ -1,6 +1,6 @@
 # Quiz banks
 
-Each topic page has a quiz bank under `quizzes/<topic>.json`. Banks are loaded by `js/quiz.js` (via `quizzes/bundle.js` for `file://` and a `fetch()` fallback for dev servers) and wired into the page by an `MVQuiz.init('<topic>')` call at the bottom of the topic HTML.
+Each topic page has a quiz bank under `quizzes/<topic>.json`. Banks are loaded by `js/quiz.js` (via the per-topic `quizzes/<topic>.js` for `file://` and a `fetch()` fallback for dev servers) and wired into the page by an `MVQuiz.init('<topic>')` call at the bottom of the topic HTML.
 
 This file documents the bank schema, the ten question types, the three-tier mastery model, and the integration touchpoints. CLAUDE.md only carries the operational checklist — full reference lives here.
 
@@ -11,10 +11,10 @@ In the topic page `<head>`:
 ```html
 <script src="./js/progress.js"></script>
 <script src="./js/quiz.js"></script>
-<script src="./quizzes/bundle.js"></script>
+<script src="./quizzes/<topic>.js"></script>
 ```
 
-The bundle assigns `window.MVQuizBank = { <topic>: {...}, ... }`. `MVQuiz.init` reads it first and falls back to `fetch('./quizzes/<topic>.json')` for dev servers. Without the bundle tag, opening the page via `file://` shows "could not load" because browsers block local-file `fetch()`.
+`quizzes/<topic>.js` is an untracked build output (built by `node scripts/build-quizzes-bundle.mjs`, or `node scripts/rebuild.mjs --build-outputs` for every output); it sets `window.MVQuizBank["<topic>"]` to that page's bank only. `MVQuiz.init` reads it first and falls back to `fetch('./quizzes/<topic>.json')` for dev servers. Without the bundle tag, opening the page via `file://` shows "could not load" because browsers block local-file `fetch()`.
 
 At the bottom of `<body>`:
 
@@ -195,4 +195,4 @@ After v1 mastery on a concept, the quiz widget renders a small "Next up" block l
 
 ## After editing a bank
 
-Always run `node scripts/build-quizzes-bundle.mjs` (or `node scripts/rebuild.mjs`) — `quizzes/bundle.js` is what the `file://` flow reads.
+Always run `node scripts/build-quizzes-bundle.mjs` (or `node scripts/rebuild.mjs`) — `quizzes/<topic>.js` is what the `file://` flow reads.

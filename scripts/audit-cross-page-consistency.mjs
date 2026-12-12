@@ -13,7 +13,7 @@
 //   4.  <script src=".../js/progress.js"> present.
 //   5.  <script src=".../js/quiz.js"> present (required only if the page has
 //       any <div class="quiz">).
-//   6.  <script src=".../quizzes/bundle.js"> (required only if the page has
+//   6.  <script src=".../quizzes/<topic>.js"> (required only if the page has
 //       quizzes).
 //   7.  <script src=".../concepts/bundle.js"> (needed for glossary popovers).
 //   8.  Breadcrumb injection fence <!-- breadcrumb-head-auto-begin --> present.
@@ -87,8 +87,8 @@ function hasQuizJs(head) {
   return /<script[^>]+src="\.?\/?js\/quiz\.js"/i.test(head);
 }
 
-function hasQuizBundle(head) {
-  return /<script[^>]+src="\.?\/?quizzes\/bundle\.js"/i.test(head);
+function hasQuizBundle(head, topic) {
+  return head.includes(`<script src="./quizzes/${topic}.js"></script>`);
 }
 
 function hasConceptsBundle(head) {
@@ -147,7 +147,7 @@ for (const file of htmlFiles) {
   if (!hasProgressJs(head))          gaps.push('missing js/progress.js script tag');
   if (hasQuizzes) {
     if (!hasQuizJs(head))            gaps.push('missing js/quiz.js script tag (page has quizzes)');
-    if (!hasQuizBundle(head))        gaps.push('missing quizzes/bundle.js script tag (page has quizzes)');
+    if (!hasQuizBundle(head, file.replace(/\.html$/, ''))) gaps.push('missing quizzes/<topic>.js script tag (page has quizzes)');
   }
   if (!hasConceptsBundle(head))      gaps.push('missing concepts/bundle.js script tag');
   if (!hasBreadcrumbFence(head))     gaps.push('missing breadcrumb-head-auto-begin fence');

@@ -1022,13 +1022,13 @@
   async function init(topicId){
     const placeholders = document.querySelectorAll('.quiz[data-concept]');
     if(placeholders.length === 0) return;
-    // Prefer the precompiled bundle (works from file://); fall back to fetch for dev servers.
+    // Prefer the page's precompiled quizzes/<topic>.js (works from file://); fall back to fetch for dev servers.
     let bank = global.MVQuizBank?.[topicId];
     if(!bank){
       try { bank = await fetch(`./quizzes/${topicId}.json`).then(r=>r.json()); }
       catch(e){
         placeholders.forEach(ph => ph.innerHTML =
-          `<div class="bad">could not load ./quizzes/${topicId}.json — run <code>node scripts/build-quizzes-bundle.mjs</code> or serve over http://</div>`);
+          `<div class="bad">could not load ./quizzes/${topicId}.json — run <code>node scripts/rebuild.mjs --build-outputs</code> or serve over http://</div>`);
         return;
       }
     }

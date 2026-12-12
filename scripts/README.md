@@ -26,7 +26,7 @@ Longest-prefix match, so multi-word names work either `inject used-in-backlinks`
 | Script | What it does |
 |---|---|
 | [`build-concepts-bundle.mjs`](./build-concepts-bundle.mjs) | `concepts/*.json` → `concepts/bundle.js` for `file://` use. |
-| [`build-quizzes-bundle.mjs`](./build-quizzes-bundle.mjs) | `quizzes/*.json` → `quizzes/bundle.js`. |
+| [`build-quizzes-bundle.mjs`](./build-quizzes-bundle.mjs) | `quizzes/<topic>.json` → `quizzes/<topic>.js` (one per topic). |
 | [`build-widgets-bundle.mjs`](./build-widgets-bundle.mjs) | `widgets/<slug>/schema.json` → `widgets/bundle.js` (registry snapshot for `file://` consumers, React POC, stats). |
 | [`build-search-index.mjs`](./build-search-index.mjs) | Concepts + sections + quizzes → `search-index.json` for `search.html`. |
 | [`build-section-indexes.mjs`](./build-section-indexes.mjs) | Generate `sections/<id>.html` per subject group. |
@@ -128,7 +128,6 @@ Longest-prefix match, so multi-word names work either `inject used-in-backlinks`
 | [`audit-widget-interactivity.mjs`](./audit-widget-interactivity.mjs) | Static vs. interactive widget classifier. |
 | [`audit-accessibility.mjs`](./audit-accessibility.mjs) | Heading order, SVG a11y + `viewBox`, form wiring, color-only prose, viewport, `<html lang>`. |
 | [`audit-cross-page-consistency.mjs`](./audit-cross-page-consistency.mjs) | `<head>` + sidetoc + body-attr consistency across topic HTML. |
-| [`audit-bundle-staleness.mjs`](./audit-bundle-staleness.mjs) | Fast check of `concepts/bundle.js` + `quizzes/bundle.js` vs source. |
 | [`audit-canvas-stub.mjs`](./audit-canvas-stub.mjs) | Cross-checks canvas 2D method calls in the corpus against the explicit stub list in `test-topic-jsdom.mjs`. Flags any methods that would silently hit the Proxy noop fallback at runtime — boot test passes, but a `undefined` return from an unstubbed method can break a real widget. |
 | [`audit-widget-runtime.mjs`](./audit-widget-runtime.mjs) | jsdom runtime audit: loads each topic, exercises every widget's sliders/buttons/selects, and reports interaction errors, empty widgets, control throws, and inert controls. Catches the class of bug where widget code throws on certain user actions but boots cleanly. Always exits 0 (advisory). |
 | [`audit-draft-index-cards.mjs`](./audit-draft-index-cards.mjs) | Flags `index.html` cards still in `new-topic.mjs` placeholder state — literal "draft" text in thumb SVG, placeholder `.desc`, or unfilled TODO comment. Advisory; gates nothing. |

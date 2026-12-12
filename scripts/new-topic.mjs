@@ -319,6 +319,12 @@ html = html.replace(
   `MVQuiz.init('${slug}')`
 );
 
+// Point the quiz bank <script> at the new slug's per-topic bundle.
+html = html.replace(
+  /<script src="\.\/quizzes\/[^"]+\.js"><\/script>/,
+  `<script src="./quizzes/${slug}.js"></script>`
+);
+
 // Reset the changelog footer to a single placeholder row. The real changelog
 // is rebuilt from `git log --follow` by scripts/insert-changelog-footer.mjs
 // once the page has commit history.

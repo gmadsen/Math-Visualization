@@ -14,8 +14,8 @@
 //   3. Page-load timing on index.html, pathway.html, progress.html on a
 //      mobile viewport (time-to-interactive ≈ domContentLoaded, plus total
 //      blocking time approximated from Long Task entries). Informational.
-//   4. Bundle size on the wire for concepts/bundle.js and quizzes/bundle.js
-//      (Content-Length as served). Heuristic warn threshold: > 500 KiB each.
+//   4. Bundle size on the wire for concepts/bundle.js and one topic's quiz
+//      bundle, quizzes/category-theory.js (Content-Length as served). Heuristic warn threshold: > 500 KiB each.
 //
 // All results are advisory — exit code is always 0 unless the script itself
 // crashes. Targets are printed so a reader can eyeball regressions.
@@ -99,8 +99,8 @@ const TARGETS = [
     target: `warn if > ${Math.round(BUNDLE_WARN_BYTES / 1024)} KiB`,
   },
   {
-    name: 'Wire size: quizzes/bundle.js',
-    page: 'quizzes/bundle.js',
+    name: 'Wire size: quizzes/category-theory.js',
+    page: 'quizzes/category-theory.js',
     kind: 'bundle',
     target: `warn if > ${Math.round(BUNDLE_WARN_BYTES / 1024)} KiB`,
   },
@@ -579,7 +579,7 @@ try {
   }
 
   console.log('\n[4] Bundle size on the wire');
-  for (const p of ['concepts/bundle.js', 'quizzes/bundle.js']) {
+  for (const p of ['concepts/bundle.js', 'quizzes/category-theory.js']) {
     // eslint-disable-next-line no-await-in-loop
     const r = await measureBundleSize(p);
     if (r.bytes == null) {

@@ -8,7 +8,7 @@
 //   - js/progress.js included (mastery store)
 //   - If the page has <div class="quiz" data-concept="..."> placeholders:
 //       * js/quiz.js included
-//       * quizzes/bundle.js included
+//       * quizzes/<topic>.js (the page's own quiz bundle) included
 //       * MVQuiz.init('<topic>') called
 //       * quizzes/<topic>.json bank exists on disk
 //       * every placeholder's data-concept resolves to a key in the bank
@@ -56,8 +56,8 @@ function hasProgressJs(html) {
 function hasQuizJs(html) {
   return /<script[^>]+src="\.?\/?js\/quiz\.js"/i.test(html);
 }
-function hasQuizBundle(html) {
-  return /<script[^>]+src="\.?\/?quizzes\/bundle\.js"/i.test(html);
+function hasQuizBundle(html, topic) {
+  return html.includes(`<script src="./quizzes/${topic}.js"></script>`);
 }
 function mvQuizInitTopic(html) {
   const m = html.match(/MVQuiz\.init\(\s*['"]([a-zA-Z0-9_\-]+)['"]\s*\)/);
@@ -188,7 +188,7 @@ for (const file of htmlFiles) {
   if (placeholders.length > 0) {
     if (!hasProgressJs(html)) fail('has quiz placeholders but missing js/progress.js include');
     if (!hasQuizJs(html))     fail('has quiz placeholders but missing js/quiz.js include');
-    if (!hasQuizBundle(html)) fail('has quiz placeholders but missing quizzes/bundle.js include');
+    if (!hasQuizBundle(html, topic)) fail(`has quiz placeholders but missing quizzes/${topic}.js include`);
     if (!initTopic)           fail('has quiz placeholders but no MVQuiz.init(...) call');
     if (initTopic && initTopic !== topic) {
       fail(`MVQuiz.init('${initTopic}') does not match topic '${topic}'`);
