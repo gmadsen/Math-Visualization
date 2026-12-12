@@ -14,30 +14,23 @@
 // Modes:
 //   default           Scan + print a report; exit 1 if any missing callback.
 //   --fix             Regenerate canonical fenced <aside class="callback"> blocks
-//                     in `content/<topic>.json` (the source of truth) for topics
-//                     that have one, falling back to direct HTML mutation for
-//                     the 15 legacy HTML-only topics.  Idempotent.
+//                     in `content/<topic>.json` (the source of truth).
+//                     Idempotent.
 //   --dry-run         Alias for default (scan-only).
 //
 // Re-runnable: safe to run repeatedly. Treats the union of existing
 // <a href="other.html#anchor"> inside the section as covered.
 //
-// Source-of-truth flip (2026-04-24): every <topic>.html is regenerated from
-// its `content/<topic>.json` by `test-roundtrip.mjs --fix` later in the
-// rebuild chain. Mutating HTML for those topics is a no-op (the next
-// roundtrip overwrites it). Therefore the --fix path mutates JSON when a
-// `content/<slug>.json` exists, falling back to HTML for the 15 unmigrated
-// topics.
+// Every <topic>.html is rendered from its `content/<topic>.json` by
+// `test-roundtrip.mjs --fix` later in the rebuild chain, so --fix mutates
+// the JSON; the audit reads the rendered HTML.
 //
 // Consumes the shared content model (scripts/lib/content-model.mjs) to avoid
 // re-parsing concept JSON and HTML pages. Section-element lookup uses the
-// pre-parsed DOM (sections map / getElementById); host-range offsets are
-// derived from element `.range` metadata so the HTML --fix writer can still
-// do byte-identical raw-HTML string splicing.
+// pre-parsed DOM (sections map / getElementById).
 
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
-import { parse as parseHtml } from 'node-html-parser';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { escapeRe } from './lib/audit-utils.mjs';
 import { loadContentModel } from './lib/content-model.mjs';
 import { matchClose } from './lib/html-walk.mjs';
@@ -262,20 +255,6 @@ function findEnclosingSection(el) {
   return null;
 }
 
-// Build an ad-hoc topic-like view ({ html, sections }) from a raw HTML string.
-// Used after --fix mutates a page so findSection() gets fresh element offsets
-// aligned with the new rawHtml.
-function reparseTopicView(rawHtml) {
-  const root = parseHtml(rawHtml, {
-    blockTextElements: { script: true, noscript: true, style: true, pre: true },
-  });
-  const sections = new Map();
-  for (const sec of root.querySelectorAll('section[id]')) {
-    if (sec.id) sections.set(sec.id, sec);
-  }
-  return { html: root, sections };
-}
-
 // Extract every <li>...</li> from an existing callback aside, keyed by
 // the href in its first <a>. Used so the regenerator can re-emit them
 // verbatim — preserving both the link target AND any "— context" prose
@@ -409,94 +388,8 @@ ${lines.join('\n')}
 </aside>`;
 }
 
-// CSS rule injected once per page into <style> block (pages without a
-// content/<topic>.json; topic pages get the same rule from css/topic.css).
-//
-// Note: the border-left color uses `color-mix(in srgb, var(--cyan) 45%,
-// transparent)` rather than an `rgba(88,196,221,0.55)` literal so it follows
-// theme swaps.
-const CALLBACK_CSS = `  aside.callback{
-    margin:1.2rem 0;padding:.7rem 1rem;
-    background:rgba(88,196,221,0.05);
-    border-left:3px solid color-mix(in srgb, var(--cyan) 45%, transparent);
-    border-radius:0 6px 6px 0;
-    font-size:.93rem;
-  }
-  aside.callback .ttl{
-    font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--mute,#8c9aa6);margin-bottom:.3rem;font-weight:600;
-  }
-  aside.callback ul{margin:0;padding-left:1.1rem}
-  aside.callback ul li{margin:.15rem 0}
-  aside.callback a{color:inherit}`;
-
-function ensureCallbackCss(html) {
-  if (/aside\.callback\s*\{/.test(html)) return html;
-  // insert just before </style> of the first <style> block
-  const styleCloseRe = /<\/style>/i;
-  const m = styleCloseRe.exec(html);
-  if (!m) return html;
-  return html.slice(0, m.index) + CALLBACK_CSS + '\n' + html.slice(m.index);
-}
-
-// Insert callback block inside a section's body at the best spot:
-//   - if a <div class="quiz" data-concept="..."> is present, insert BEFORE it
-//   - else, insert right before </section>
-function insertCallback(topic, html, anchor, links, conceptAnchors) {
-  const sec = findSection(topic, html, anchor, conceptAnchors);
-  if (!sec) return { html, note: `section #${anchor} not found` };
-  const body = sec.body;
-
-  // already-present links? filter out anything already linked inside this section.
-  const presentHrefs = new Set();
-  for (const hm of body.matchAll(/<a[^>]+href=["']([^"']+)["']/g)) {
-    presentHrefs.add(hm[1]);
-  }
-  const missingLinks = links.filter((l) => {
-    const target = `./${l.page}#${l.anchor}`;
-    const bare = `${l.page}#${l.anchor}`;
-    return !presentHrefs.has(target) && !presentHrefs.has(bare);
-  });
-
-  // Also: if the section already has an <aside class="callback">, merge with it
-  const existingAsideRe = /<aside\s+class=["']callback["'][^>]*>([\s\S]*?)<\/aside>/i;
-  const asideMatch = body.match(existingAsideRe);
-
-  if (missingLinks.length === 0) return { html, note: 'already covered' };
-
-  if (asideMatch) {
-    // Merge into existing aside: append missing <li>s before </ul>
-    const asideStart = sec.innerStart + asideMatch.index;
-    const asideEnd = asideStart + asideMatch[0].length;
-    const asideHtml = asideMatch[0];
-    const ulCloseIdx = asideHtml.lastIndexOf('</ul>');
-    if (ulCloseIdx < 0) return { html, note: `malformed existing aside in #${anchor}` };
-    const newLis = missingLinks
-      .map((l) => `    <li><a href="./${l.page}#${l.anchor}">${l.title}</a></li>`)
-      .join('\n');
-    const newAside = asideHtml.slice(0, ulCloseIdx) + newLis + '\n  ' + asideHtml.slice(ulCloseIdx);
-    const newHtml = html.slice(0, asideStart) + newAside + html.slice(asideEnd);
-    return { html: newHtml, note: `merged ${missingLinks.length} link(s) into existing aside` };
-  }
-
-  // Find insertion point: the position of the first <div class="quiz" data-concept=...
-  // inside the section body, else position of </section>.
-  const quizRe = /<div[^>]*class=["'][^"']*\bquiz\b[^"']*["'][^>]*\bdata-concept=["'][^"']+["'][^>]*>[^<]*<\/div>/;
-  const qm = body.match(quizRe);
-  let insertAt;
-  if (qm) {
-    insertAt = sec.innerStart + qm.index;
-  } else {
-    insertAt = sec.innerEnd;
-  }
-
-  const callback = buildCallbackHtml(missingLinks) + '\n\n';
-  const newHtml = html.slice(0, insertAt) + callback + html.slice(insertAt);
-  return { html: newHtml, note: `inserted ${missingLinks.length} link(s)` };
-}
-
 // --------------------------------------------------------------------------
-// JSON-mutation path (preferred when content/<topic>.json exists).
+// JSON-mutation path.
 //
 // Strategy:
 //   1. Strip every un-fenced <aside class="callback">…</aside> from raw blocks
@@ -806,8 +699,6 @@ function computeMissing(view, html, hostKeys, conceptAnchors) {
 
 // ----- Main -----
 let pagesTouched = 0;
-let jsonPagesTouched = 0;
-let htmlPagesTouched = 0;
 let hadMissing = false;
 const pagesWithMissing = new Set();
 // Surfaced as warnings in audit-mode only (--fix already strips these
@@ -878,82 +769,41 @@ for (const topic of topics.values()) {
   }
 
   if (FIX) {
-    // Prefer the JSON-mutation path when content/<topic>.json exists.
-    // Otherwise fall back to the HTML path for the legacy HTML-only topics.
-    const jsonPath = resolve(repoRoot, 'content', `${topic.id}.json`);
-    if (existsSync(jsonPath)) {
-      // JSON path.
-      const doc = loadTopicContent(topic.id, repoRoot);
-      const result = applyJsonFix(doc, hostKeys);
-      insertedCount += result.inserted + result.replaced;
-      // Sub-anchor concepts (3 in the corpus today: paths, simply-connected,
-      // discriminant) carry their `anchor` field as an <h3 id> nested inside
-      // a parent <section id> whose JSON section.id is the parent. There's
-      // no clean way to write the canonical fenced block at the sub-anchor
-      // level inside the JSON model, so the existing un-fenced aside on the
-      // parent section is left in place — it still renders the callback
-      // links in the produced HTML. Surface as a warning, not a hard fail:
-      // the audit-only path (which scans HTML, not JSON) catches genuine
-      // missing-link regressions, so CI's `rebuild --no-fix` is still strict.
-      for (const anchor of result.missingSections) {
-        console.warn(`  ⚠ ${page}: skipping sub-anchor #${anchor} — JSON has no matching section, existing HTML aside on parent section preserved`);
-      }
-      // Drift signal: section has a callback aside but its concept no
-      // longer requires one. Could be (a) a prereq edge was deleted but
-      // the aside wasn't cleaned up, (b) a sub-anchor concept whose
-      // parent section is rendering both — usually case (b) and
-      // ignorable. Don't auto-strip; just surface the list.
-      if (result.staleAsides && result.staleAsides.length > 0) {
-        console.warn(`  ⚠ ${page}: section(s) with callback aside but no current cross-topic prereqs: ${result.staleAsides.join(', ')} — review whether to remove`);
-      }
-      if (result.fidelityWarnings && result.fidelityWarnings.length > 0) {
-        for (const w of result.fidelityWarnings) {
-          console.warn(`  ⚠ ${page} ${w}`);
-        }
-      }
-      const wrote = saveTopicContent(topic.id, doc, repoRoot);
-      if (wrote) {
-        jsonPagesTouched++;
-        pagesTouched++;
-      }
-      // No need to re-audit HTML — the rendered HTML is produced by the
-      // later test-roundtrip --fix step.  We trust the JSON mutation: the
-      // canonical fenced block contains exactly the links we want.
-    } else {
-      // HTML path (legacy / unmigrated topics).
-      if (hostKeys.length > 0) html = ensureCallbackCss(html);
-      // Iterate in reverse anchor order so later-doc inserts don't shift
-      // earlier-doc anchors. Re-parse the DOM whenever `html` has been
-      // mutated so element ranges stay aligned with the current `html`
-      // string.
-      let view = html === origHtml ? topic : reparseTopicView(html);
-      let viewHtml = html;
-      for (const { anchor, links } of hostKeys.slice().reverse()) {
-        if (viewHtml !== html) { view = reparseTopicView(html); viewHtml = html; }
-        const r = insertCallback(view, html, anchor, links, conceptAnchors);
-        html = r.html;
-        const m = r.note && r.note.match(/^(inserted|merged) (\d+)/);
-        if (m) insertedCount += parseInt(m[2], 10);
-      }
-      if (html !== origHtml) {
-        writeFileSync(pagePath, html);
-        htmlPagesTouched++;
-        pagesTouched++;
-      }
-      // Re-audit after fix.
-      const afterView = html === origHtml ? topic : reparseTopicView(html);
-      for (const { anchor, id, missing } of computeMissing(afterView, html, hostKeys, conceptAnchors)) {
-        if (missing === null) {
-          missingReport.push(`${page}: section #${anchor} (concept "${id}") not found`);
-          hadMissing = true;
-          pagesWithMissing.add(page);
-        } else if (missing.length > 0) {
-          hadMissing = true;
-          pagesWithMissing.add(page);
-          missingReport.push(`${page}: section #${anchor} (concept "${id}") still missing ${missing.length} link(s) after --fix`);
-        }
+    const doc = loadTopicContent(topic.id, repoRoot);
+    const result = applyJsonFix(doc, hostKeys);
+    insertedCount += result.inserted + result.replaced;
+    // Sub-anchor concepts (3 in the corpus today: paths, simply-connected,
+    // discriminant) carry their `anchor` field as an <h3 id> nested inside
+    // a parent <section id> whose JSON section.id is the parent. There's
+    // no clean way to write the canonical fenced block at the sub-anchor
+    // level inside the JSON model, so the existing un-fenced aside on the
+    // parent section is left in place — it still renders the callback
+    // links in the produced HTML. Surface as a warning, not a hard fail:
+    // the audit-only path (which scans HTML, not JSON) catches genuine
+    // missing-link regressions, so CI's `rebuild --no-fix` is still strict.
+    for (const anchor of result.missingSections) {
+      console.warn(`  ⚠ ${page}: skipping sub-anchor #${anchor} — JSON has no matching section, existing HTML aside on parent section preserved`);
+    }
+    // Drift signal: section has a callback aside but its concept no
+    // longer requires one. Could be (a) a prereq edge was deleted but
+    // the aside wasn't cleaned up, (b) a sub-anchor concept whose
+    // parent section is rendering both — usually case (b) and
+    // ignorable. Don't auto-strip; just surface the list.
+    if (result.staleAsides && result.staleAsides.length > 0) {
+      console.warn(`  ⚠ ${page}: section(s) with callback aside but no current cross-topic prereqs: ${result.staleAsides.join(', ')} — review whether to remove`);
+    }
+    if (result.fidelityWarnings && result.fidelityWarnings.length > 0) {
+      for (const w of result.fidelityWarnings) {
+        console.warn(`  ⚠ ${page} ${w}`);
       }
     }
+    const wrote = saveTopicContent(topic.id, doc, repoRoot);
+    if (wrote) {
+      pagesTouched++;
+    }
+    // No need to re-audit HTML — the rendered HTML is produced by the
+    // later test-roundtrip --fix step.  We trust the JSON mutation: the
+    // canonical fenced block contains exactly the links we want.
   } else if (localMissing.length > 0) {
     hadMissing = true;
     pagesWithMissing.add(page);
@@ -985,7 +835,7 @@ for (const topic of topics.values()) {
 // ----- Report -----
 console.log(`audit-callbacks: ${topics.size} topic(s), ${totalEdges} cross-topic edge(s)`);
 if (FIX) {
-  console.log(`  pages touched: ${pagesTouched} (json: ${jsonPagesTouched}, html: ${htmlPagesTouched})`);
+  console.log(`  pages touched: ${pagesTouched}`);
   console.log(`  links inserted/replaced: ${insertedCount}`);
 }
 console.log(`  links already present: ${existingCount}`);
