@@ -19,10 +19,11 @@
 //                               rendered from it (scripts/lib/topic-shell.mjs
 //                               supplies the shell) and concepts/sections.json
 //                               gains the slug, which the shell needs.
-//   2. concepts/<slug>.json   — stub { topic, title, page, concepts: [] }.
-//   3. quizzes/<slug>.json    — stub { topic, quizzes: {} }.
+//   2. concepts/<slug>.json   — one placeholder concept owning #intro.
+//   3. quizzes/<slug>.json    — a one-question bank for that concept.
 //   4. concepts/index.json    — append <slug> under the matching section, in
-//                               the existing formatted layout. Idempotent:
+//                               the existing formatted layout, and give it a
+//                               "standard" entry in `levels`. Idempotent:
 //                               bails non-zero if <slug> is already listed.
 //   5. index.html             — append a draft <a class="card"> block under
 //                               the matching <div class="sec"> header, in
@@ -232,13 +233,16 @@ const humanTitle = slugToTitle(slug);
 // ----- Build content/<slug>.json -----
 // The page shell (head, nav, TOC, quiz wiring, changelog markup) comes from
 // scripts/lib/topic-shell.mjs; the content JSON holds only per-topic data.
-const INTRO_SECTION = `<section id="intro">
+// The scaffold is a valid page from the start: one placeholder concept owns
+// the intro section, with a quiz placeholder backed by a one-question bank,
+// so the full rebuild chain passes before any real content is written.
+const INTRO_CONCEPT = `${slug}-intro`;
+const INTRO_OPEN = `<section id="intro">
 <h2>1. Intro</h2>
-<!-- TODO: content goes here — prose, widgets, and a quiz placeholder:
-     <div class="quiz" data-concept="<concept-id>"></div>
--->
-</section>
+<!-- TODO: content goes here — prose and widgets. Each concept section ends
+     with its quiz placeholder, like the one below. -->
 `;
+const INTRO_QUIZ = `<div class="quiz" data-concept="${INTRO_CONCEPT}"></div>`;
 
 // Connections outro: strong-corpus topics (measure-theory, functional-analysis,
 // elliptic-curves, commutative-algebra) all end with a short "where this
@@ -269,7 +273,11 @@ const topicDoc = {
   <p class="sub"><!-- TODO: one-sentence tagline. --></p>
 </section>`,
   sections: [
-    { id: 'intro', blocks: [{ type: 'raw', html: INTRO_SECTION }] },
+    { id: 'intro', blocks: [
+      { type: 'raw', html: INTRO_OPEN },
+      { type: 'quiz', concept: INTRO_CONCEPT, html: INTRO_QUIZ },
+      { type: 'raw', html: '\n</section>\n' },
+    ] },
     { id: 'connections', blocks: [{ type: 'raw', html: CONNECTIONS_SECTION }] },
   ],
   changelog: [[new Date().toISOString().slice(0, 10), 'initial version']],
@@ -301,11 +309,28 @@ const conceptStub = {
   topic: slug,
   title: humanTitle,
   page: `${slug}.html`,
-  concepts: [],
+  concepts: [{
+    id: INTRO_CONCEPT,
+    title: `${humanTitle}: intro`,
+    anchor: 'intro',
+    prereqs: [],
+    blurb: `Placeholder concept for the intro section of ${humanTitle}; replace it with the topic's first real concept.`,
+  }],
 };
 const quizStub = {
   topic: slug,
-  quizzes: {},
+  quizzes: {
+    [INTRO_CONCEPT]: {
+      title: `${humanTitle}: intro`,
+      questions: [{
+        type: 'mcq',
+        q: 'Placeholder question: replace this bank with about three real questions.',
+        choices: ['Replace me', 'Not this one'],
+        answer: 0,
+        explain: 'Scaffolded by scripts/new-topic.mjs.',
+      }],
+    },
+  },
 };
 
 // ----- Update concepts/index.json idempotently, preserving its formatting -----
@@ -372,7 +397,18 @@ function appendToIndexJson(raw, targetSection, newSlug) {
   }
 
   const newInner = groups.join('\n\n');
-  return raw.slice(0, bracketIdx + 1) + newInner + raw.slice(closeIdx);
+  return addLevel(raw.slice(0, bracketIdx + 1) + newInner + raw.slice(closeIdx), newSlug);
+}
+
+// Every registered topic needs a `levels` entry (validate-concepts.mjs).
+// Scaffold the default tier; NEW_TOPIC_LEVEL is printed in the next steps.
+const NEW_TOPIC_LEVEL = 'standard';
+function addLevel(raw, newSlug) {
+  const levelsIdx = raw.indexOf('"levels": {');
+  if (levelsIdx === -1) throw new Error('no "levels" map in index.json');
+  const closeIdx = raw.indexOf('\n  }', levelsIdx);
+  if (closeIdx === -1) throw new Error('malformed "levels" map');
+  return raw.slice(0, closeIdx) + `,\n    "${newSlug}": "${NEW_TOPIC_LEVEL}"` + raw.slice(closeIdx);
 }
 
 let newIndexRaw;
@@ -694,14 +730,16 @@ if (indexHtmlResult.status === 'inserted') {
   console.log(`     (match the <a class="card"> shape of a neighbor).`);
 }
 console.log(`  2. Draft concept sections in content/${slug}.json — replace the "TODO" markers`);
-console.log('     with numbered sections, widgets, and quiz placeholders:');
-console.log('       <div class="quiz" data-concept="<concept-id>"></div>');
-console.log(`  3. Populate concepts/${slug}.json with concept entries`);
-console.log(`     (id, title, anchor, prereqs, blurb) and quizzes/${slug}.json`);
-console.log('     with the matching quiz banks.');
+console.log('     with numbered sections, widgets, and quiz placeholders like the intro\'s.');
+console.log(`  3. Replace the placeholder concept "${INTRO_CONCEPT}" in concepts/${slug}.json`);
+console.log(`     with real entries (id, title, anchor, prereqs, blurb) and its placeholder`);
+console.log(`     question in quizzes/${slug}.json with the matching quiz banks.`);
+console.log(`     The topic's level in concepts/index.json is "${NEW_TOPIC_LEVEL}"; change it if needed.`);
 console.log('  4. If this is a capstone, add an entry (with "section") to concepts/capstones.json.');
 console.log('  5. Run:  node scripts/rebuild.mjs');
-console.log('     (bundles + validates + audits + smoke-tests everything.)');
+console.log('     (bundles + validates + audits + smoke-tests everything.) Its last step,');
+console.log('     audit-doc-drift, names the hand-written concept counts in README.md and');
+console.log('     PLAN.md that the new concepts changed; update them to the values it prints.');
 
 // Non-fatal warning prefix on stderr for the skip case so it's visible in CI
 // logs even when stdout is muted. The script still exits 0 in this case.
