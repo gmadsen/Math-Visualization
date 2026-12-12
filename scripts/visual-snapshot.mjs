@@ -28,18 +28,18 @@
 //   - for every element in <body> (script/style/template/noscript subtrees
 //     skipped): a structural path, tag, id, classes, bounding box (px,
 //     rounded), a fixed set of computed styles, its own direct text (long
-//     text as a prefix + digest), href for links, and for <svg> a digest of its serialized children
-//     (so script-drawn widget content is covered).
+//     text as a prefix + digest), href for links, and for <svg> a digest of
+//     its serialized children (so script-drawn widget content is covered).
 //
 // Determinism: every page runs with a fixed viewport (1280×900, DPR 1), dark
 // colour scheme, prefers-reduced-motion: reduce, CSS animations/transitions
-// disabled, a seeded Math.random, and Playwright's fake clock (Date,
-// performance.now, timers and requestAnimationFrame) paused at a fixed
-// instant and advanced by a fixed amount after load — so rAF/timer-driven
-// animations stop in the same state every run. What still varies is listed
+// disabled, a seeded Math.random, every declared web font loaded, and
+// Playwright's fake clock (Date, performance.now, timers; rAF re-based onto
+// fake timeouts) paused at a fixed instant and advanced by a fixed amount
+// after load — so rAF/timer-driven animations stop in the same state every
+// run. What still varies is listed
 // in NOISE_MASK below; two captures of an unmodified tree must compare clean.
 
-import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -79,11 +79,29 @@ const STYLE_PROPS = [
   'fill', 'stroke', 'stroke-width',
 ];
 
-// Residual nondeterminism, as narrow as possible. Each entry ignores
-// differences on elements whose page matches `page` and whose structural path
-// matches `path` (and, with `subtree: true`, everything beneath it). Never
-// mask a whole page. Populated from repeated captures of an unmodified tree.
-const NOISE_MASK = [];
+// Residual nondeterminism, as narrow as possible, found by capturing an
+// unmodified tree repeatedly. An entry applies to an element when the page
+// matches `page`, the structural path matches `path` (if given; `subtree:
+// true` extends it to descendants) and `when(el, cap)` holds (if given).
+// `only` lists the properties to ignore ('box', 'class', 'style', 'text',
+// 'href', 'svg'); without it the element is skipped entirely. Never mask a
+// whole page.
+const NOISE_MASK = [
+  {
+    // KaTeX auto-render wraps each formula in a bare <span> (no class, no
+    // text of its own; the span.katex is its first child). For the same
+    // layout — parent and sibling boxes unchanged — Chromium reports that
+    // wrapper's getBoundingClientRect() height as either its own font's
+    // content area or its child's (16 vs 18 px, y shifted by 1), seemingly at
+    // random, on ~1 in 10 loads, even without the fake clock. The wrapper
+    // paints nothing itself, and the .katex inside it is still compared.
+    why: 'KaTeX auto-render wrapper span: unstable inline box height',
+    page: /./,
+    only: ['box'],
+    when: (el, cap) => el[1] === '' && el[7] === '' && cap.style(el, 'display') === 'inline'
+      && cap.classOf(`${el[0]}>span:1`) === 'katex',
+  },
+];
 
 // ---------------------------------------------------------------------------
 // Page discovery
@@ -120,6 +138,20 @@ function seedRandomInitScript(seed) {
   };
 }
 
+// Replaces requestAnimationFrame with a 16 ms fake-clock timeout. Playwright's
+// fake rAF fires on absolute 16 ms tick boundaries, and the fake clock's tick
+// count at document start includes real milliseconds that elapsed before the
+// page first touched it (Playwright replays the clock lazily) — so the phase
+// of frames relative to page scripts varied run to run, and rAF-driven
+// simulations (three-body-problem) drew different states. A timeout is
+// scheduled relative to the caller, so frame times relative to the page's
+// own start are identical every run. Must run after the clock's own init
+// script (register it after the first clock call), or the clock overwrites it.
+function frameShimInitScript() {
+  window.requestAnimationFrame = (cb) => window.setTimeout(() => cb(performance.now()), 16);
+  window.cancelAnimationFrame = (id) => window.clearTimeout(id);
+}
+
 const KILL_MOTION_CSS = `*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}`;
 
 // Collects the fingerprint inside the page. Must be self-contained.
@@ -136,6 +168,10 @@ function fingerprintInPage({ styleProps, blankGlobals }) {
   const styles = [];
   const styleIndex = new Map();
   const elements = [];
+  // An id names a path segment only when it is unique on the page; a
+  // duplicated id would make two elements share one path.
+  const idCount = new Map();
+  for (const el of document.querySelectorAll('[id]')) idCount.set(el.id, (idCount.get(el.id) || 0) + 1);
 
   function walk(el, path) {
     // Per-tag sibling counters, kept in one pass: plotting widgets can hold
@@ -147,7 +183,7 @@ function fingerprintInPage({ styleProps, blankGlobals }) {
       const nth = (seen.get(tag) || 0) + 1;
       seen.set(tag, nth);
       if (SKIP.has(child.tagName)) continue;
-      const p = `${path}>${child.id ? `${tag}#${child.id}` : `${tag}:${nth}`}`;
+      const p = `${path}>${child.id && idCount.get(child.id) === 1 ? `${tag}#${child.id}` : `${tag}:${nth}`}`;
       const cs = getComputedStyle(child);
       const styleKey = styleProps.map((k) => cs.getPropertyValue(k)).join('\u0001');
       let si = styleIndex.get(styleKey);
@@ -210,7 +246,22 @@ async function newDeterministicContext(browser) {
   // Paused before navigation: no timer or rAF fires until we advance the
   // clock explicitly, so frame counts don't depend on load speed.
   await context.clock.pauseAt(FIXED_TIME);
+  await context.addInitScript(frameShimInitScript);
   return context;
+}
+
+// document.fonts.ready only covers loads already requested, and a face is
+// requested when layout first needs it, so when it resolves can race late
+// rendering (e.g. KaTeX typeset by a widget timer) — rarely, but enough to
+// shift inline boxes by 1-2 px between captures. Loading every declared face
+// up front makes the font state the same on every run; faces a page never
+// uses change nothing on screen.
+async function settleFonts(page) {
+  await page.evaluate(async () => {
+    document.body.getBoundingClientRect();
+    await Promise.all([...document.fonts].map((f) => f.load().catch(() => {})));
+    await document.fonts.ready;
+  }).catch(() => {});
 }
 
 async function blankGlobalsOf(browser) {
@@ -240,13 +291,14 @@ async function capturePage(browser, origin, pageName, outDir, blankGlobals) {
     errors.push(`navigation: ${navError}`);
   }
   await page.addStyleTag({ content: KILL_MOTION_CSS }).catch(() => {});
-  await page.evaluate(() => document.fonts.ready).catch(() => {});
+  await settleFonts(page);
   await page.clock.runFor(CLOCK_RUN_MS / 2);
   await page.waitForTimeout(250);
-  await page.evaluate(() => document.fonts.ready).catch(() => {});
+  await settleFonts(page);
   await page.clock.runFor(CLOCK_RUN_MS / 2);
-  await page.evaluate(() => document.fonts.ready).catch(() => {});
+  await settleFonts(page);
   await page.waitForTimeout(150);
+  await settleFonts(page);
 
   let fp;
   try {
@@ -328,8 +380,29 @@ function masksFor(page) {
   return NOISE_MASK.filter((m) => (typeof m.page === 'string' ? m.page === page : m.page.test(page)));
 }
 
-function isMasked(masks, path) {
-  return masks.some((m) => m.path.test(path) || (m.subtree && [...path.matchAll(/>/g)].some((x) => m.path.test(path.slice(0, x.index)))));
+// Lookup helpers a mask's `when` can use against one capture of a page.
+function captureView(rec) {
+  const byPath = new Map(rec.elements.map((e) => [e[0], e]));
+  return {
+    classOf: (path) => byPath.get(path)?.[1],
+    style: (el, prop) => rec.styles[el[6]].split('\u0001')[rec.styleProps.indexOf(prop)],
+  };
+}
+
+function pathMatches(m, path) {
+  if (!m.path) return true;
+  return m.path.test(path) || (m.subtree && [...path.matchAll(/>/g)].some((x) => m.path.test(path.slice(0, x.index))));
+}
+
+// Properties to ignore for this element: null = none, 'all' = skip it.
+function maskedProps(masks, el, cap) {
+  let props = null;
+  for (const m of masks) {
+    if (!pathMatches(m, el[0]) || (m.when && !m.when(el, cap))) continue;
+    if (!m.only) return 'all';
+    props = new Set([...(props || []), ...m.only]);
+  }
+  return props;
 }
 
 function diffPage(a, b) {
@@ -349,45 +422,50 @@ function diffPage(a, b) {
   for (const e of errA) if (!errB.has(e)) diffs.push(`error gone: ${e}`);
 
   const props = a.styleProps;
+  const capA = captureView(a), capB = captureView(b);
   const mapB = new Map(b.elements.map((e) => [e[0], e]));
   const seenA = new Set();
   let elementDiffs = 0;
   for (const ea of a.elements) {
     const path = ea[0];
     seenA.add(path);
-    if (isMasked(masks, path)) continue;
     const eb = mapB.get(path);
+    const maskA = maskedProps(masks, ea, capA);
+    if (maskA === 'all') continue;
     if (!eb) {
       diffs.push(`${path}: element missing in candidate`);
       elementDiffs++;
       continue;
     }
+    // A mask must hold on both sides, so a real change can't hide behind it.
+    const maskB = maskedProps(masks, eb, capB);
+    const ignored = (p) => maskA?.has(p) && (maskB === 'all' || maskB?.has(p));
     const local = [];
-    if (ea[1] !== eb[1]) local.push(`class: "${ea[1]}" → "${eb[1]}"`);
-    if (ea[2] !== eb[2] || ea[3] !== eb[3] || ea[4] !== eb[4] || ea[5] !== eb[5]) {
+    if (ea[1] !== eb[1] && !ignored('class')) local.push(`class: "${ea[1]}" → "${eb[1]}"`);
+    if ((ea[2] !== eb[2] || ea[3] !== eb[3] || ea[4] !== eb[4] || ea[5] !== eb[5]) && !ignored('box')) {
       local.push(`box: (${ea.slice(2, 6).join(',')}) → (${eb.slice(2, 6).join(',')})`);
     }
-    if (ea[6] !== eb[6] || a.styles[ea[6]] !== b.styles[eb[6]]) {
+    if ((ea[6] !== eb[6] || a.styles[ea[6]] !== b.styles[eb[6]]) && !ignored('style')) {
       const sa = a.styles[ea[6]].split('\u0001'), sb = b.styles[eb[6]].split('\u0001');
       props.forEach((p, i) => { if (sa[i] !== sb[i]) local.push(`${p}: ${sa[i]} → ${sb[i]}`); });
     }
-    if (ea[7] !== eb[7]) local.push(`text: ${JSON.stringify(ea[7])} → ${JSON.stringify(eb[7])}`);
-    if (ea[8] !== eb[8]) local.push(`href: ${ea[8]} → ${eb[8]}`);
-    if (ea[9] !== eb[9]) local.push('svg content changed');
+    if (ea[7] !== eb[7] && !ignored('text')) local.push(`text: ${JSON.stringify(ea[7])} → ${JSON.stringify(eb[7])}`);
+    if (ea[8] !== eb[8] && !ignored('href')) local.push(`href: ${ea[8]} → ${eb[8]}`);
+    if (ea[9] !== eb[9] && !ignored('svg')) local.push('svg content changed');
     if (local.length) {
       elementDiffs++;
       for (const l of local) diffs.push(`${path}: ${l}`);
     }
   }
   for (const eb of b.elements) {
-    if (!seenA.has(eb[0]) && !isMasked(masks, eb[0])) {
+    if (!seenA.has(eb[0]) && maskedProps(masks, eb, capB) !== 'all') {
       diffs.push(`${eb[0]}: element added in candidate`);
       elementDiffs++;
     }
   }
   // The page-wide text digest also covers text that moved between elements;
   // only report it when no element-level difference already explains it.
-  if (a.textDigest !== b.textDigest && elementDiffs === 0 && masks.length === 0) diffs.push('page text (body.innerText) changed');
+  if (a.textDigest !== b.textDigest && elementDiffs === 0) diffs.push('page text (body.innerText) changed');
   return diffs;
 }
 
