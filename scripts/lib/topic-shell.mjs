@@ -8,8 +8,6 @@
 // time instead of being stored per topic:
 //
 //   - data-section   concepts/sections.json (kebab-cased section title)
-//   - data-level     index.html card badge (`<span class="level …">`), the
-//                    only place a topic's level is recorded
 //   - tour stops     tours.html (the "Featured in tours" aside and the
 //                    tour-banner loader)
 //   - auto-TOC       the page's own section headings
@@ -62,7 +60,6 @@ export function loadShellContext(repoRoot) {
   if (contexts.has(repoRoot)) return contexts.get(repoRoot);
   const ctx = {
     sectionOf: readSections(repoRoot),
-    levelOf: readLevels(repoRoot),
     toursOf: readTourStops(repoRoot),
     widgetRuntimes: readWidgetRuntimes(repoRoot),
   };
@@ -85,21 +82,6 @@ function readSections(repoRoot) {
   const out = new Map();
   for (const s of sections) {
     for (const t of s.topics) out.set(t, kebabSection(s.title));
-  }
-  return out;
-}
-
-// Level badges live only on the index.html cards: `<a class="card" href=
-// "./<slug>.html">…<div class="tt">Title <span class="level advanced">`.
-// No badge means intermediate.
-function readLevels(repoRoot) {
-  const html = readFileSync(join(repoRoot, 'index.html'), 'utf8');
-  const cardRe = /<a\s+class=["'][^"']*\bcard\b[^"']*["']\s+href=["']\.\/([^"']+)\.html["'][\s\S]*?<div\s+class=["']tt["'][^>]*>([\s\S]*?)<\/div>/g;
-  const out = new Map();
-  let m;
-  while ((m = cardRe.exec(html))) {
-    const badge = m[2].match(/<span\s+class=["']level\s+(prereq|advanced|capstone)["']/i);
-    if (!out.has(m[1])) out.set(m[1], badge ? badge[1].toLowerCase() : 'intermediate');
   }
   return out;
 }
@@ -313,11 +295,9 @@ const NAV_LINKS = [
 function renderBodyOpen(doc, ctx, bodyText) {
   const section = ctx.sectionOf.get(doc.topic);
   if (!section) throw new Error(`${doc.topic}: not listed in concepts/sections.json`);
-  const level = ctx.levelOf.get(doc.topic);
-  if (!level) throw new Error(`${doc.topic}: no <a class="card" href="./${doc.topic}.html"> in index.html`);
   const navLinks = NAV_LINKS.map(([page, label]) => `<a class="nav-link" href="./${page}.html">${label}</a>`).join('');
   return [
-    `<body data-section="${section}" data-level="${level}">`,
+    `<body data-section="${section}">`,
     '<script src="./js/page-helpers.js"></script>',
     ...(/\bmake3DDraggable\b/.test(bodyText) ? ['<script src="./js/page-helpers-3d.js"></script>'] : []),
     ...(doc.helpers ? [`<script>\n${doc.helpers}\n</script>`] : []),

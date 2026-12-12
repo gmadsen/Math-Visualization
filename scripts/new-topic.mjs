@@ -650,8 +650,8 @@ if (newReadmeRaw !== null) {
   writeFileSync(readmePath, newReadmeRaw);
 }
 
-// Render the page last: the template needs the sections.json entry and the
-// index.html card (for <body data-level>) written above.
+// Render the page last: the template needs the sections.json entry written
+// above (for <body data-section>).
 let htmlWritten = false;
 try {
   writeFileSync(htmlPath, await renderDoc(topicDoc));
