@@ -82,24 +82,27 @@ const STYLE_PROPS = [
 // Residual nondeterminism, as narrow as possible, found by capturing an
 // unmodified tree repeatedly. An entry applies to an element when the page
 // matches `page`, the structural path matches `path` (if given; `subtree:
-// true` extends it to descendants) and `when(el, cap)` holds (if given).
+// true` extends it to descendants) and `when(el, cap)` holds (if given) — on
+// both sides of the comparison, so a real change can't hide behind it.
 // `only` lists the properties to ignore ('box', 'class', 'style', 'text',
-// 'href', 'svg'); without it the element is skipped entirely. Never mask a
-// whole page.
+// 'href', 'svg'); without it the element is skipped entirely. `boxIf(a, b)`
+// further restricts a 'box' mask to particular before/after boxes ([x, y,
+// w, h]). Never mask a whole page.
 const NOISE_MASK = [
   {
-    // KaTeX auto-render wraps each formula in a bare <span> (no class, no
-    // text of its own; the span.katex is its first child). For the same
-    // layout — parent and sibling boxes unchanged — Chromium reports that
-    // wrapper's getBoundingClientRect() height as either its own font's
-    // content area or its child's (16 vs 18 px, y shifted by 1), seemingly at
-    // random, on ~1 in 10 loads, even without the fake clock. The wrapper
-    // paints nothing itself, and the .katex inside it is still compared.
-    why: 'KaTeX auto-render wrapper span: unstable inline box height',
+    // An inline element containing a KaTeX formula (auto-render's bare
+    // wrapper <span>, or e.g. a <strong> around text + math): for the same
+    // layout — parent and sibling boxes unchanged — Chromium reports its
+    // getBoundingClientRect() height either from its own font (16 px) or
+    // stretched to the formula's (18 px), with y shifting by 1, on roughly 1
+    // in 10 loads, even without the fake clock. Only that vertical wobble of
+    // the inline's own box is ignored; x and width must match, and the .katex
+    // boxes inside are still compared exactly.
+    why: 'inline element around KaTeX: unstable reported box height',
     page: /./,
     only: ['box'],
-    when: (el, cap) => el[1] === '' && el[7] === '' && cap.style(el, 'display') === 'inline'
-      && cap.classOf(`${el[0]}>span:1`) === 'katex',
+    when: (el, cap) => cap.style(el, 'display') === 'inline' && cap.hasKatexInside(el[0]),
+    boxIf: (a, b) => a[0] === b[0] && a[2] === b[2] && Math.abs(a[1] - b[1]) <= 2 && Math.abs(a[3] - b[3]) <= 2,
   },
 ];
 
@@ -383,8 +386,19 @@ function masksFor(page) {
 // Lookup helpers a mask's `when` can use against one capture of a page.
 function captureView(rec) {
   const byPath = new Map(rec.elements.map((e) => [e[0], e]));
+  let katexAncestors;
   return {
     classOf: (path) => byPath.get(path)?.[1],
+    hasKatexInside: (path) => {
+      if (!katexAncestors) {
+        katexAncestors = new Set();
+        for (const e of rec.elements) {
+          if (!e[1].split(' ').includes('katex')) continue;
+          for (const x of e[0].matchAll(/>/g)) katexAncestors.add(e[0].slice(0, x.index));
+        }
+      }
+      return katexAncestors.has(path);
+    },
     style: (el, prop) => rec.styles[el[6]].split('\u0001')[rec.styleProps.indexOf(prop)],
   };
 }
@@ -394,15 +408,11 @@ function pathMatches(m, path) {
   return m.path.test(path) || (m.subtree && [...path.matchAll(/>/g)].some((x) => m.path.test(path.slice(0, x.index))));
 }
 
-// Properties to ignore for this element: null = none, 'all' = skip it.
-function maskedProps(masks, el, cap) {
-  let props = null;
-  for (const m of masks) {
-    if (!pathMatches(m, el[0]) || (m.when && !m.when(el, cap))) continue;
-    if (!m.only) return 'all';
-    props = new Set([...(props || []), ...m.only]);
-  }
-  return props;
+// Masks covering this element: null = none, 'all' = skip it entirely.
+function applicableMasks(masks, el, cap) {
+  const hits = masks.filter((m) => pathMatches(m, el[0]) && (!m.when || m.when(el, cap)));
+  if (hits.some((m) => !m.only)) return 'all';
+  return hits.length ? hits : null;
 }
 
 function diffPage(a, b) {
@@ -430,16 +440,17 @@ function diffPage(a, b) {
     const path = ea[0];
     seenA.add(path);
     const eb = mapB.get(path);
-    const maskA = maskedProps(masks, ea, capA);
+    const maskA = applicableMasks(masks, ea, capA);
     if (maskA === 'all') continue;
     if (!eb) {
       diffs.push(`${path}: element missing in candidate`);
       elementDiffs++;
       continue;
     }
-    // A mask must hold on both sides, so a real change can't hide behind it.
-    const maskB = maskedProps(masks, eb, capB);
-    const ignored = (p) => maskA?.has(p) && (maskB === 'all' || maskB?.has(p));
+    const maskB = applicableMasks(masks, eb, capB);
+    const boxA = ea.slice(2, 6), boxB = eb.slice(2, 6);
+    const ignored = (p) => Array.isArray(maskA) && Array.isArray(maskB) && maskA.some((m) =>
+      maskB.includes(m) && m.only.includes(p) && (p !== 'box' || !m.boxIf || m.boxIf(boxA, boxB)));
     const local = [];
     if (ea[1] !== eb[1] && !ignored('class')) local.push(`class: "${ea[1]}" → "${eb[1]}"`);
     if ((ea[2] !== eb[2] || ea[3] !== eb[3] || ea[4] !== eb[4] || ea[5] !== eb[5]) && !ignored('box')) {
@@ -458,7 +469,7 @@ function diffPage(a, b) {
     }
   }
   for (const eb of b.elements) {
-    if (!seenA.has(eb[0]) && maskedProps(masks, eb, capB) !== 'all') {
+    if (!seenA.has(eb[0]) && applicableMasks(masks, eb, capB) !== 'all') {
       diffs.push(`${eb[0]}: element added in candidate`);
       elementDiffs++;
     }
