@@ -376,7 +376,9 @@ function renderQuizInit(topic) {
  */
 export function shellParts(doc, sectionsHtml, ctx) {
   const tours = ctx.toursOf.get(`${doc.topic}.html`) || null;
-  const bodyText = [doc.helpers, doc.intro, sectionsHtml, doc.afterMain].join('\n');
+  // Everything in <body> a script could live in: which runtimes and helper
+  // files the page loads is decided by scanning it.
+  const bodyText = [doc.helpers, sectionsHtml, ...MARKUP_FIELDS.map((f) => doc[f])].join('\n');
   const parts = [
     { kind: 'shell', content: renderHead(doc, ctx, bodyText, !!tours) + renderBodyOpen(doc, ctx, bodyText) },
     { kind: 'field', field: 'hero', content: doc.hero },
