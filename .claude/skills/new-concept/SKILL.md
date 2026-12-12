@@ -1,6 +1,6 @@
 ---
 name: new-concept
-description: One-shot scaffold for a new concept — concept JSON entry, matching HTML section stub with anchor + quiz placeholder, and a quiz bank stub.
+description: One-shot scaffold for a new concept — concept JSON entry, matching section stub (in content/<topic>.json) with anchor + quiz placeholder, and a quiz bank stub.
 ---
 
 ## When to use this skill
@@ -9,16 +9,16 @@ Invoke when adding a new concept to a topic that already has a live HTML page. U
 
 ## Arguments
 
-- `<topic-id>` — topic slug (e.g. `category-theory`). Must have existing `<topic>.html`, `concepts/<topic>.json`, `quizzes/<topic>.json`.
+- `<topic-id>` — topic slug (e.g. `category-theory`). Must have existing `content/<topic>.json`, `concepts/<topic>.json`, `quizzes/<topic>.json`.
 - `<concept-id>` — new concept id, kebab-case, globally unique across the whole notebook (check all `concepts/*.json`).
 - `<title>` — short human-readable title. Quote if it contains spaces.
 
 ## What to do
 
 1. **Preflight**
-   - Verify `<topic>.html`, `concepts/<topic-id>.json`, `quizzes/<topic-id>.json` exist.
+   - Verify `content/<topic-id>.json`, `concepts/<topic-id>.json`, `quizzes/<topic-id>.json` exist.
    - Scan every `concepts/*.json` for duplicate `id` → abort if `<concept-id>` is taken.
-   - Derive `anchor` from `<concept-id>` (often the concept id itself works; if the id is long, use the last kebab segment). If an `id="<anchor>"` already exists on `<topic>.html`, suffix `-2` until unique.
+   - Derive `anchor` from `<concept-id>` (often the concept id itself works; if the id is long, use the last kebab segment). If an `id="<anchor>"` already exists in `content/<topic>.json`'s markup, suffix `-2` until unique.
 
 2. **Update `concepts/<topic-id>.json`** — append to the `concepts` array:
 
@@ -34,7 +34,7 @@ Invoke when adding a new concept to a topic that already has a live HTML page. U
 
    Preserve existing 2-space indentation and trailing newline.
 
-3. **Update `<topic-id>.html`** — insert a new numbered `<section>` after the current last numbered section (find max N from `<h2>N. …</h2>`; use N+1):
+3. **Update `content/<topic-id>.json`** — the page source (`<topic-id>.html` is regenerated from it). Insert a new entry into its `sections` array after the current last numbered section (find max N from `<h2>N. …</h2>`; use N+1): `{ "id": "<anchor>", "blocks": [{ "type": "raw", "html": "<the markup below>\n" }] }`. The top-nav TOC entry is generated from it automatically.
 
    ```html
    <section id="<anchor>">
@@ -73,5 +73,5 @@ Report, concisely:
 
 - Abort on duplicate concept id (silent conflicts poison the concept graph).
 - Abort on anchor collision that can't be resolved automatically.
-- Edit only the three target files. Never touch `index.html`, `concepts/index.json`, `concepts/capstones.json`, or any bundle.
+- Edit only the three target files. Never touch `<topic-id>.html` (overwritten on rebuild), `index.html`, `concepts/index.json`, `concepts/capstones.json`, or any bundle.
 - Preserve existing JSON formatting — match the surrounding indentation and trailing comma / newline conventions.

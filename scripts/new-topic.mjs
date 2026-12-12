@@ -14,9 +14,11 @@
 //                  "Algebraic geometry".
 //
 // Produces:
-//   1. <slug>.html            — copy of category-theory.html with title, <h1>,
-//                               top-nav, hero sub, sections, and MVQuiz.init
-//                               reset to TODO placeholders.
+//   1. content/<slug>.json    — the page source: title, a TODO hero, an intro
+//                               and a connections stub section. <slug>.html is
+//                               rendered from it (scripts/lib/topic-shell.mjs
+//                               supplies the shell) and concepts/sections.json
+//                               gains the slug, which the shell needs.
 //   2. concepts/<slug>.json   — stub { topic, title, page, concepts: [] }.
 //   3. quizzes/<slug>.json    — stub { topic, quizzes: {} }.
 //   4. concepts/index.json    — append <slug> under the matching section, in
@@ -44,6 +46,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { renderDoc } from './lib/render-doc.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const scriptsDir = dirname(__filename);
@@ -191,18 +194,15 @@ const conceptPath = join(repoRoot, 'concepts', `${slug}.json`);
 const quizPath = join(repoRoot, 'quizzes', `${slug}.json`);
 const indexPath = join(repoRoot, 'concepts', 'index.json');
 const indexHtmlPath = join(repoRoot, 'index.html');
-const templatePath = join(repoRoot, 'category-theory.html');
+const contentPath = join(repoRoot, 'content', `${slug}.json`);
+const sectionsPath = join(repoRoot, 'concepts', 'sections.json');
 
 // ----- Preflight: refuse to overwrite -----
-for (const p of [htmlPath, conceptPath, quizPath]) {
+for (const p of [htmlPath, contentPath, conceptPath, quizPath]) {
   if (existsSync(p)) {
     console.error(`new-topic: refusing to overwrite existing file: ${p}`);
     process.exit(1);
   }
-}
-if (!existsSync(templatePath)) {
-  console.error(`new-topic: template not found at ${templatePath}`);
-  process.exit(1);
 }
 if (!existsSync(indexPath)) {
   console.error(`new-topic: concepts/index.json not found at ${indexPath}`);
@@ -229,73 +229,22 @@ function slugToTitle(s) {
 }
 const humanTitle = slugToTitle(slug);
 
-// ----- Build HTML from template -----
-let html = readFileSync(templatePath, 'utf8');
-
-// <title>...</title>
-html = html.replace(
-  /<title>[^<]*<\/title>/,
-  `<title>${humanTitle}</title>`
-);
-
-// <body data-section="..." ...> — set data-section so the home-page filter
-// (see index.html) knows which group the page belongs to. Keep data-level alone.
-html = html.replace(
-  /<body\s+data-section="[^"]*"([^>]*)>/,
-  `<body data-section="${sectionName}"$1>`
-);
-
-// Replace the top-nav block (keep the ← Notebook backlink; drop the per-section
-// anchor list — the authoring agent adds these as sections land).
-html = html.replace(
-  /<nav class="toc">[\s\S]*?<\/nav>/,
-  `<nav class="toc"><a href="./index.html" style="color:var(--violet);font-weight:500">← Notebook</a>
-  <!-- TODO: per-section anchor links (e.g. <a href="#intro">1&nbsp;Intro</a>) -->
-</nav>`
-);
-
-// Replace the hero section (first <section class="hero">).
-html = html.replace(
-  /<section class="hero">[\s\S]*?<\/section>/,
-  `<section class="hero">
-  <h1>${humanTitle}</h1>
-  <p class="sub"><!-- TODO: one-sentence tagline. --></p>
-</section>`
-);
-
-// Replace the content sections (everything between the hero and the closing
-// </main>). We rebuild from scratch with a single TODO section — the authoring
-// agent fills in numbered sections as they go.
-// To locate the span, anchor on the hero close and the first </main>.
-{
-  const heroCloseIdx = html.indexOf('</section>', html.indexOf('<section class="hero">'));
-  const mainCloseIdx = html.indexOf('</main>', heroCloseIdx);
-  if (heroCloseIdx === -1 || mainCloseIdx === -1) {
-    console.error('new-topic: template structure changed — could not locate hero/main bounds.');
-    process.exit(1);
-  }
-  const before = html.slice(0, heroCloseIdx + '</section>'.length);
-  const after = html.slice(mainCloseIdx);
-  const stubSections = `
-
-<section id="intro">
+// ----- Build content/<slug>.json -----
+// The page shell (head, nav, TOC, quiz wiring, changelog markup) comes from
+// scripts/lib/topic-shell.mjs; the content JSON holds only per-topic data.
+const INTRO_SECTION = `<section id="intro">
 <h2>1. Intro</h2>
 <!-- TODO: content goes here — prose, widgets, and a quiz placeholder:
      <div class="quiz" data-concept="<concept-id>"></div>
 -->
 </section>
+`;
 
-
-<!-- ═══════════════════════════════════════════════════════════════════
-     Connections outro — pedagogy reviewer's templated closure pattern.
-     Strong-corpus topics (measure-theory, functional-analysis, elliptic-
-     curves, commutative-algebra) all end with a short "where this leads"
-     section. Bottom-quartile topics tend to skip it; the scaffolder now
-     emits this stub so the no-closure habit doesn't recur on new topics.
-     Authoring agents: replace the bullet list with 3-5 real cross-topic
-     pointers and write 1-2 sentences naming open frontiers.
-═══════════════════════════════════════════════════════════════════ -->
-<section id="connections">
+// Connections outro: strong-corpus topics (measure-theory, functional-analysis,
+// elliptic-curves, commutative-algebra) all end with a short "where this
+// leads" section, and topics that skip it read as unfinished, so every new
+// page starts with the stub.
+const CONNECTIONS_SECTION = `<section id="connections">
 <h2>Connections</h2>
 
 <p><!-- TODO: 1-2 sentences naming the open frontier this topic opens onto.
@@ -308,37 +257,44 @@ Format: <li><a href="./<other-topic>.html#<anchor>">Other topic — concept</a> 
 -->
 </ul>
 </section>
-
 `;
-  html = before + stubSections + after;
+
+// The real changelog is rebuilt from `git log --follow` by
+// scripts/inject-changelog-footer.mjs once the page has commit history.
+const topicDoc = {
+  topic: slug,
+  title: humanTitle,
+  hero: `<section class="hero">
+  <h1>${humanTitle}</h1>
+  <p class="sub"><!-- TODO: one-sentence tagline. --></p>
+</section>`,
+  sections: [
+    { id: 'intro', blocks: [{ type: 'raw', html: INTRO_SECTION }] },
+    { id: 'connections', blocks: [{ type: 'raw', html: CONNECTIONS_SECTION }] },
+  ],
+  changelog: [[new Date().toISOString().slice(0, 10), 'initial version']],
+};
+
+// ----- Register the slug in concepts/sections.json -----
+// The page template reads <body data-section> from this file, so the topic
+// must be listed before its HTML can render. Text-level insertion keeps the
+// file's existing formatting (it escapes non-ASCII, unlike JSON.stringify).
+function appendToSectionsJson(raw, targetSection, newSlug) {
+  const titleIdx = raw.indexOf(`"title": ${JSON.stringify(targetSection)}`);
+  if (titleIdx === -1) throw new Error(`no section titled "${targetSection}"`);
+  const topicsIdx = raw.indexOf('"topics": [', titleIdx);
+  const closeIdx = raw.indexOf(']', topicsIdx);
+  if (topicsIdx === -1 || closeIdx === -1) throw new Error('malformed topics array');
+  const inner = raw.slice(topicsIdx + '"topics": ['.length, closeIdx);
+  const lastLine = inner.trimEnd();
+  const indent = (inner.match(/\n(\s*)"/) || [null, '        '])[1];
+  const closingWs = inner.slice(lastLine.length);
+  const head = raw.slice(0, topicsIdx + '"topics": ['.length);
+  const body = lastLine.trim() === ''
+    ? `\n${indent}"${newSlug}"`
+    : `${lastLine},\n${indent}"${newSlug}"`;
+  return head + body + closingWs + raw.slice(closeIdx);
 }
-
-// Reset MVQuiz.init('<topic>') to the new slug.
-html = html.replace(
-  /MVQuiz\.init\(\s*['"][^'"]+['"]\s*\)/,
-  `MVQuiz.init('${slug}')`
-);
-
-// Point the quiz bank <script> at the new slug's per-topic bundle.
-html = html.replace(
-  /<script src="\.\/quizzes\/[^"]+\.js"><\/script>/,
-  `<script src="./quizzes/${slug}.js"></script>`
-);
-
-// Reset the changelog footer to a single placeholder row. The real changelog
-// is rebuilt from `git log --follow` by scripts/insert-changelog-footer.mjs
-// once the page has commit history.
-html = html.replace(
-  /<details class="changelog">[\s\S]*?<\/details>/,
-  `<details class="changelog">
-  <summary>changelog</summary>
-  <table>
-    <tbody>
-      <tr><td>${new Date().toISOString().slice(0, 10)}</td><td>initial version</td></tr>
-    </tbody>
-  </table>
-</details>`
-);
 
 // ----- Concept + quiz stubs -----
 const conceptStub = {
@@ -670,8 +626,20 @@ try {
   process.exit(1);
 }
 
+const newSectionsRaw = appendToSectionsJson(readFileSync(sectionsPath, 'utf8'), sectionName, slug);
+try {
+  const parsed = JSON.parse(newSectionsRaw);
+  if (!parsed.sections.some((sec) => sec.topics.includes(slug))) {
+    throw new Error('post-edit sections.json did not contain new slug');
+  }
+} catch (e) {
+  console.error(`new-topic: post-edit concepts/sections.json failed to parse: ${e.message}`);
+  process.exit(1);
+}
+
 // ----- Write everything -----
-writeFileSync(htmlPath, html);
+writeFileSync(contentPath, JSON.stringify(topicDoc, null, 2) + '\n');
+writeFileSync(sectionsPath, newSectionsRaw);
 writeFileSync(conceptPath, JSON.stringify(conceptStub, null, 2) + '\n');
 writeFileSync(quizPath, JSON.stringify(quizStub, null, 2) + '\n');
 writeFileSync(indexPath, newIndexRaw);
@@ -682,11 +650,25 @@ if (newReadmeRaw !== null) {
   writeFileSync(readmePath, newReadmeRaw);
 }
 
+// Render the page last: the template needs the sections.json entry and the
+// index.html card (for <body data-level>) written above.
+let htmlWritten = false;
+try {
+  writeFileSync(htmlPath, await renderDoc(topicDoc));
+  htmlWritten = true;
+} catch (e) {
+  console.error(`new-topic: could not render ${slug}.html yet: ${e.message}`);
+}
+
 // ----- Report -----
 console.log(`new-topic: scaffolded "${slug}" in section "${sectionName}".`);
 console.log('  wrote:');
-console.log(`    ${htmlPath.replace(repoRoot + '/', '')}`);
+console.log(`    content/${slug}.json   (the page's source of truth)`);
+console.log(htmlWritten
+  ? `    ${slug}.html          (rendered from content/${slug}.json)`
+  : `    ${slug}.html          (NOT written — fix the error above, then run node scripts/rebuild.mjs)`);
 console.log(`    concepts/${slug}.json`);
+console.log(`    concepts/sections.json (appended "${slug}" under ${sectionName})`);
 console.log(`    quizzes/${slug}.json`);
 console.log(`    concepts/index.json  (appended "${slug}" under ${sectionName})`);
 if (indexHtmlResult.status === 'inserted') {
@@ -711,7 +693,7 @@ if (indexHtmlResult.status === 'inserted') {
   console.log(`  1. Add a card to index.html under the "${sectionName}" section header`);
   console.log(`     (match the <a class="card"> shape of a neighbor).`);
 }
-console.log(`  2. Draft concept sections in ${slug}.html — replace the "TODO" markers`);
+console.log(`  2. Draft concept sections in content/${slug}.json — replace the "TODO" markers`);
 console.log('     with numbered sections, widgets, and quiz placeholders:');
 console.log('       <div class="quiz" data-concept="<concept-id>"></div>');
 console.log(`  3. Populate concepts/${slug}.json with concept entries`);
