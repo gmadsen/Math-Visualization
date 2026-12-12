@@ -103,6 +103,7 @@ const STEPS = [
   { name: 'ajv',        script: 'test-ajv.mjs',                 fix: false },
   { name: 'doc-drift-unit', script: 'test-doc-drift.mjs',       fix: false },
   { name: 'progress-unit', script: 'test-progress.mjs',         fix: false },
+  { name: 'recent-updates-unit', script: 'test-build-recent-updates.mjs', fix: false },
   { name: 'plan-snapshot-unit', script: 'test-inject-plan-snapshot.mjs', fix: false },
   { name: 'tour-anchors-unit', script: 'test-validate-tour-anchors.mjs', fix: false },
   { name: 'a11y-unit',  script: 'test-audit-accessibility.mjs', fix: false },
