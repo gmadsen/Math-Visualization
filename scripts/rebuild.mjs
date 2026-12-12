@@ -87,12 +87,14 @@ const STEPS = [
   // mode gates drift/duplication). Writes meta-page HTML directly — these
   // aren't topic pages, so they're outside the content round-trip.
   { name: 'meta-nav',   script: 'inject-meta-nav.mjs',           fix: true  },
-  // Dates entries from `git log`, so it needs full history to be accurate
-  // (the deploy workflow checks out with fetch-depth: 0).
-  { name: 'recent-updates', script: 'build-recent-updates.mjs',  fix: false, output: true },
-  // changelogs/<page>.js, the rows of every page's changelog footer; also from
-  // `git log`, so a build output rather than committed page content.
+  // changelogs/<page>.js, the rows of every page's changelog footer, from
+  // `git log`, so a build output rather than committed page content. Needs
+  // full history to be accurate (the deploy workflow checks out with
+  // fetch-depth: 0).
   { name: 'changelogs', script: 'build-changelogs.mjs',          fix: false, output: true },
+  // Dates each topic by its newest changelog row, read from changelogs/, so
+  // it runs after `changelogs`.
+  { name: 'recent-updates', script: 'build-recent-updates.mjs',  fix: false, output: true },
   // Generate tours-data.js from tours.html for the tour-guide banner. --fix
   // writes; --no-fix audits drift (the banner data must track tours.html).
   { name: 'tours-data', script: 'build-tours-data.mjs',          fix: true  },
