@@ -1,17 +1,11 @@
 #!/usr/bin/env node
 // Generates `recent-updates.js` (and a sibling `.json` mirror) by inspecting
 // git log on a topic's `content/<slug>.json` AND `quizzes/<slug>.json` — the
-// most recent commit touching either is the "last update" date. Mechanical
-// churn (injector / rebuild / auto commits that rewrite content JSON without a
-// real authoring change) is excluded by subject pattern, so the timestamp
-// stays a faithful proxy for "last meaningful update to this topic" while still
-// catching widget deploys, prose edits, and quiz edits.
-//
-// (Previously this keyed only off `quizzes/<slug>.json`, on the assumption that
-// quiz banks are the one file no injector touches. That made the feed blind to
-// widget/content work — a topic that gained an interactive widget but no quiz
-// edit never resurfaced. Querying content too, with the mechanical-commit
-// filter, fixes that without reintroducing injector-churn noise.)
+// most recent commit touching either that is not a corpus sweep is the "last
+// update" date (see SWEEP_MIN_TOPICS / datingCommit). Both files count because
+// widget and prose work lands only in content/, quiz work only in quizzes/;
+// injector churn, which rewrites content/ for many topics at once, is what the
+// sweep rule filters out.
 //
 // The browser consumes `recent-updates.js`, which exposes
 //   window.MV_RECENT_UPDATES = { generated, entries: [...] };
@@ -73,56 +67,69 @@ function loadCardMeta() {
   return map;
 }
 
-// Commit-subject patterns that mark mechanical churn (injectors, rebuild,
-// auto-commits) rather than a real authoring change. The latest commit whose
-// SUBJECT matches any of these is skipped when dating a topic, so a
-// `chore(auto): refresh …` or an `inject-…`/`re-extract` sweep doesn't
-// masquerade as a fresh update.
-const MECHANICAL_GREPS = [
-  'chore', 'recent-updates', 'inject', 're-extract', 'roundtrip',
-  'changelog', 'Refresh every', 'a11y', 'color-var',
-];
+// A commit that touches the content/quiz files of this many topics or more is
+// a corpus sweep (an injector run, a batch normalization, a page-shell refactor
+// squash-merged as one PR), not an update to any one of them, so it never
+// dates a topic. The footprint decides, not the subject line: sweeps routinely
+// land under feature titles, and nobody should have to word a merge title to
+// keep the strip honest. In this repo's history, edits to existing topics (a
+// new topic plus its neighbours' callback asides, a quiz pass over a few banks)
+// touch at most 9 topics, and every commit touching 10 or more is a batch pass
+// or sweep. Wide PRs that add many topics at once exceed this; datingCommit
+// still credits them to the topics they create. The subject line is ignored
+// entirely: a small commit titled `chore`/`a11y` still dates its topics, which
+// costs little next to making titles matter again.
+export const SWEEP_MIN_TOPICS = 10;
 
-// Match the mechanical patterns against the commit SUBJECT only. We deliberately
-// do NOT use `git log --grep`, which matches the entire message (subject + body):
-// a squash-merge folds subordinate commit subjects into the body, so a feature
-// commit whose body happens to mention e.g. "recent-updates" (a perfectly normal
-// thing to note in a fixup line) would be misclassified as mechanical and the
-// topic would silently fall back to an unrelated older cross-touch. Filtering on
-// the subject line is what "mechanical churn" actually means.
-const MECHANICAL_RE = new RegExp(
-  MECHANICAL_GREPS.map((g) => g.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'),
-  'i'
-);
-
-function recentCommits(paths, n = 40) {
-  const pathArgs = paths.map((p) => `"${p}"`).join(' ');
-  const out = execSync(
-    `git log -n ${n} --format=%ad%x09%s --date=short -- ${pathArgs}`,
-    { cwd: repoRoot, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }
-  ).trim();
-  if (!out) return [];
-  return out.split('\n').map((line) => {
-    const tab = line.indexOf('\t');
-    return tab < 0
-      ? { date: line, message: '' }
-      : { date: line.slice(0, tab), message: line.slice(tab + 1) };
-  });
+// The commit that dates a topic, given its commits newest first, each carrying
+// `topicCount` (its footprint). That is the newest non-sweep commit, or else
+// the topic's oldest commit: its creation, which counts even when it was a
+// wide PR (several new topics plus cross-links), because a topic that only
+// sweeps have touched since was last really updated when it was created.
+// In a shallow clone each topic's only visible commit is the grafted tip,
+// which this treats as the creation, so every topic gets the tip's date.
+export function datingCommit(commits) {
+  if (!commits.length) return null;
+  return commits.find((c) => c.topicCount < SWEEP_MIN_TOPICS) || commits[commits.length - 1];
 }
 
-function lastCommitFor(paths) {
-  // Most recent *meaningful* commit touching any of `paths`: the newest whose
-  // subject isn't mechanical churn. If every commit in the window is mechanical
-  // (a topic whose only recent history is sweeps), we fall back to the latest so
-  // the topic still surfaces. No history returns null; a git failure logs a
-  // warning and returns null so we don't emit a silent gap.
+const TOPIC_FILE_RE = /^(?:content|quizzes)\/([A-Za-z0-9-]+)\.json$/;
+
+// Split `git log --format=%x00%ad%x09%s --name-only` output into per-topic
+// histories (newest first), each commit annotated with its footprint.
+export function parseTopicHistories(log) {
+  const histories = new Map();
+  for (const record of log.split('\0').slice(1)) {
+    const [header, ...paths] = record.split('\n');
+    const tab = header.indexOf('\t');
+    const date = tab < 0 ? header : header.slice(0, tab);
+    const message = tab < 0 ? '' : header.slice(tab + 1);
+    const topics = new Set();
+    for (const p of paths) {
+      const m = p.match(TOPIC_FILE_RE);
+      if (m) topics.add(m[1]);
+    }
+    const commit = { date, message, topicCount: topics.size };
+    for (const slug of topics) {
+      if (!histories.has(slug)) histories.set(slug, []);
+      histories.get(slug).push(commit);
+    }
+  }
+  return histories;
+}
+
+// One `git log` pass over every topic's files: per-commit footprints need the
+// whole file list anyway, and one subprocess replaces one per topic.
+function loadTopicHistories() {
   try {
-    const commits = recentCommits(paths);
-    if (!commits.length) return null;
-    return commits.find((c) => !MECHANICAL_RE.test(c.message)) || commits[0];
+    const log = execSync(
+      'git log --format=%x00%ad%x09%s --date=short --name-only -- content quizzes',
+      { cwd: repoRoot, encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'pipe'] }
+    );
+    return parseTopicHistories(log);
   } catch (err) {
-    console.warn(`build-recent-updates: git log failed for ${paths.join(', ')}: ${err.message}`);
-    return null;
+    console.warn(`build-recent-updates: git log failed: ${err.message}`);
+    return new Map();
   }
 }
 
@@ -145,12 +152,13 @@ function main() {
   const cardMeta = loadCardMeta();
   const quizDir = join(repoRoot, 'quizzes');
   const files = readdirSync(quizDir).filter((f) => f.endsWith('.json') && f !== 'bundle.js');
+  const histories = loadTopicHistories();
   const entries = [];
   for (const f of files) {
     const slug = f.replace(/\.json$/, '');
     const meta = cardMeta.get(slug);
     if (!meta) continue; // topics without an index card are not surfaced
-    const log = lastCommitFor([`content/${slug}.json`, `quizzes/${f}`]);
+    const log = datingCommit(histories.get(slug) || []);
     if (!log) continue;
     entries.push({
       slug,
@@ -184,4 +192,4 @@ function main() {
   );
 }
 
-main();
+if (process.argv[1] === __filename) main();

@@ -99,6 +99,7 @@ Longest-prefix match, so multi-word names work either `inject used-in-backlinks`
 | [`test-ajv.mjs`](./test-ajv.mjs) | Unit tests for `lib/ajv.mjs:makeAjv()` — defaults, caller overrides (spread order), `addFormats` interop, end-to-end compile/validate. |
 | [`test-doc-drift.mjs`](./test-doc-drift.mjs) | Unit tests for `audit-doc-drift.mjs:computeCorpusTruth()` (synthetic concepts/+quizzes/ tree, all 10 truth fields) and `detectSnapshotDrift()` (regex-matching layer; clean / fully-drifted / partial / no-snapshot-line cases). |
 | [`test-progress.mjs`](./test-progress.mjs) | Unit tests for `js/progress.js` loaded under a localStorage stub: `masteredSet()` membership across every historical storage shape (legacy `true`/`{at}`/`{}`, tiered `{v1,hard,expert}`, `{hard:true}` without a v1 key), tier filtering, default-arg, Set-ness, and agreement with `isMastered()` per id (the equivalence the six migrated meta pages rely on). |
+| [`test-build-recent-updates.mjs`](./test-build-recent-updates.mjs) | Unit tests for `build-recent-updates.mjs`: drives the pure `datingCommit()` decision with synthetic per-topic histories (a sweep over a real edit, creation in a multi-topic PR, sweeps-only history, a sweep under a feature title, the `SWEEP_MIN_TOPICS` boundary) and checks `parseTopicHistories()` footprint counting. |
 | [`test-validate-tour-anchors.mjs`](./test-validate-tour-anchors.mjs) | Unit tests for `validate-tour-anchors.mjs`. Drives the pure core (`findUnresolvedLinks`) with synthetic tours markup + a stub id-resolver, so the failure paths (missing file, missing anchor, dedupe, external-link skip) are verified — CI only ever sees the live, clean `tours.html`. |
 | [`test-inject-plan-snapshot.mjs`](./test-inject-plan-snapshot.mjs) | Unit tests for `inject-plan-snapshot.mjs`. Forks the real script with `MV_REPO_ROOT` pointing at tmpdir fixtures; covers in-sync exit 0, drift exit 1, fix-mode round-trip, three `SCHEMA DRIFT` exit-2 paths (missing verbatim-renderer, malformed capstones, zero-widget sanity gate), and the anchored-regex isolation against prose decoys elsewhere in PLAN.md. |
 | [`test-audit-accessibility.mjs`](./test-audit-accessibility.mjs) | Unit tests for `audit-accessibility.mjs:checkSvgViewbox()` — bare-svg violation, viewBox skip, tiny-icon skip, `<defs>`/thumb skip, `<script>`/`<pre>`/comment skip, mixed, unbalanced-`<script>` boundary. |
@@ -190,45 +191,46 @@ CI ([`.github/workflows/verify.yml`](../.github/workflows/verify.yml)) runs `reb
 18. `test-ajv.mjs`
 19. `test-doc-drift.mjs`
 20. `test-progress.mjs`
-21. `test-inject-plan-snapshot.mjs`
-22. `test-validate-tour-anchors.mjs`
-23. `test-audit-accessibility.mjs`
-24. `test-slider-svg-2d.mjs`
-25. `test-inline-links-detect.mjs`
-26. `validate-concepts.mjs`
-27. `audit-concept-latex.mjs`
-28. `validate-katex.mjs`
-29. `audit-no-inline-widgets.mjs`
-30. `audit-callbacks.mjs --fix`
-31. `inject-used-in-backlinks.mjs --fix`
-32. `inject-breadcrumb.mjs --fix`
-33. `inject-tour-banner.mjs --fix`
-34. `inject-display-prefs.mjs --fix`
-35. `inject-index-stats.mjs --fix`
-36. `inject-plan-snapshot.mjs --fix`
-37. `inject-page-metadata.mjs --fix`
-38. `inject-toc.mjs --fix`
-39. `fix-a11y.mjs --fix`
-40. `audit-inline-links.mjs --fix --strict`
-41. `inject-featured-in-tours.mjs --fix`
-42. `test-roundtrip.mjs --fix`
-43. `smoke-test.mjs`
-44. `validate-tour-anchors.mjs`
-45. `test-topic-jsdom.mjs`
-46. `stats-coverage.mjs`
-47. `audit-notation.mjs`
-48. `audit-draft-index-cards.mjs`
-49. `audit-slug-flavored-titles.mjs`
-50. `audit-starter-concepts.mjs`
-51. `audit-worked-examples.mjs`
-52. `audit-blurb-question-alignment.mjs`
-53. `audit-hint-leakage.mjs`
-54. `audit-widget-interactivity.mjs --strict`
-55. `audit-math-rendering-leaks.mjs --strict`
-56. `audit-doc-drift.mjs`
+21. `test-build-recent-updates.mjs`
+22. `test-inject-plan-snapshot.mjs`
+23. `test-validate-tour-anchors.mjs`
+24. `test-audit-accessibility.mjs`
+25. `test-slider-svg-2d.mjs`
+26. `test-inline-links-detect.mjs`
+27. `validate-concepts.mjs`
+28. `audit-concept-latex.mjs`
+29. `validate-katex.mjs`
+30. `audit-no-inline-widgets.mjs`
+31. `audit-callbacks.mjs --fix`
+32. `inject-used-in-backlinks.mjs --fix`
+33. `inject-breadcrumb.mjs --fix`
+34. `inject-tour-banner.mjs --fix`
+35. `inject-display-prefs.mjs --fix`
+36. `inject-index-stats.mjs --fix`
+37. `inject-plan-snapshot.mjs --fix`
+38. `inject-page-metadata.mjs --fix`
+39. `inject-toc.mjs --fix`
+40. `fix-a11y.mjs --fix`
+41. `audit-inline-links.mjs --fix --strict`
+42. `inject-featured-in-tours.mjs --fix`
+43. `test-roundtrip.mjs --fix`
+44. `smoke-test.mjs`
+45. `validate-tour-anchors.mjs`
+46. `test-topic-jsdom.mjs`
+47. `stats-coverage.mjs`
+48. `audit-notation.mjs`
+49. `audit-draft-index-cards.mjs`
+50. `audit-slug-flavored-titles.mjs`
+51. `audit-starter-concepts.mjs`
+52. `audit-worked-examples.mjs`
+53. `audit-blurb-question-alignment.mjs`
+54. `audit-hint-leakage.mjs`
+55. `audit-widget-interactivity.mjs --strict`
+56. `audit-math-rendering-leaks.mjs --strict`
+57. `audit-doc-drift.mjs`
 
 Round-trip is intentionally first among the post-injector steps so that smoke and topic-jsdom check the regenerated HTML, not stale on-disk HTML — otherwise a content/json edit that broke a topic page would pass its first rebuild and only fail the next one.
 
-`--only <step>` runs one step. Valid names: `concepts`, `quizzes`, `widgets-bundle`, `search`, `section-indexes`, `meta-pages`, `meta-nav`, `recent-updates`, `tours-data`, `schema`, `widget-params`, `widget-renderers`, `widget-hydration`, `gesture-engines`, `multi-iife-split`, `html-walk`, `find-matching-div`, `ajv`, `doc-drift-unit`, `progress-unit`, `plan-snapshot-unit`, `tour-anchors-unit`, `a11y-unit`, `slider-svg-2d-unit`, `inline-links-detect-unit`, `validate`, `concept-latex`, `katex`, `no-inline-widgets`, `callbacks`, `backlinks`, `breadcrumb`, `tour-banner`, `display-prefs`, `index-stats`, `plan-snapshot`, `page-metadata`, `toc`, `a11y`, `inline-links`, `featured-in-tours`, `roundtrip`, `smoke`, `tour-anchors`, `topic-jsdom`, `stats`, `notation`, `draft-cards`, `slug-titles`, `starter`, `worked-examples`, `blurb-question`, `hint-leakage`, `widget-interactivity`, `math-leaks`, `doc-drift`.
+`--only <step>` runs one step. Valid names: `concepts`, `quizzes`, `widgets-bundle`, `search`, `section-indexes`, `meta-pages`, `meta-nav`, `recent-updates`, `tours-data`, `schema`, `widget-params`, `widget-renderers`, `widget-hydration`, `gesture-engines`, `multi-iife-split`, `html-walk`, `find-matching-div`, `ajv`, `doc-drift-unit`, `progress-unit`, `recent-updates-unit`, `plan-snapshot-unit`, `tour-anchors-unit`, `a11y-unit`, `slider-svg-2d-unit`, `inline-links-detect-unit`, `validate`, `concept-latex`, `katex`, `no-inline-widgets`, `callbacks`, `backlinks`, `breadcrumb`, `tour-banner`, `display-prefs`, `index-stats`, `plan-snapshot`, `page-metadata`, `toc`, `a11y`, `inline-links`, `featured-in-tours`, `roundtrip`, `smoke`, `tour-anchors`, `topic-jsdom`, `stats`, `notation`, `draft-cards`, `slug-titles`, `starter`, `worked-examples`, `blurb-question`, `hint-leakage`, `widget-interactivity`, `math-leaks`, `doc-drift`.
 
 `inject-changelog-footer.mjs` is intentionally **not** in the rebuild chain — its output references "latest commit touching this page", but the commit that refreshes the changelog can't reference itself, so every post-commit audit would flag one-commit-behind drift forever. Run it manually (`node scripts/inject-changelog-footer.mjs`) before publishing or cutting a release; `--audit` mode reports stale pages without writing.
