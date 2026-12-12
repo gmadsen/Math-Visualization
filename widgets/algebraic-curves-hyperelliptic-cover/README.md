@@ -27,6 +27,6 @@ See [`schema.json`](./schema.json) for the authoritative shape.
 Embed by adding two blocks (or one, when there is no script) to the relevant `content/<topic>.json`:
 
 ```json
-{ "type": "widget",        "slug": "algebraic-curves-hyperelliptic-cover", "params": { "widgetId": "...", "bodyMarkup": "...", "bodyScript": "..." } },
-{ "type": "widget-script", "slug": "algebraic-curves-hyperelliptic-cover", "params": { "widgetId": "...", "bodyMarkup": "...", "bodyScript": "..." } }
+{ "type": "widget",        "slug": "algebraic-curves-hyperelliptic-cover", "params": { "widgetId": "w-hyper-cover", "bodyMarkup": "...", "bodyScript": "..." } },
+{ "type": "widget-script", "ref": "w-hyper-cover" }
 ```

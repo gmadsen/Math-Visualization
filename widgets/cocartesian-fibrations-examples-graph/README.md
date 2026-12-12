@@ -27,6 +27,6 @@ See [`schema.json`](./schema.json) for the authoritative shape.
 Embed by adding two blocks (or one, when there is no script) to the relevant `content/<topic>.json`:
 
 ```json
-{ "type": "widget",        "slug": "cocartesian-fibrations-examples-graph", "params": { "widgetId": "...", "bodyMarkup": "...", "bodyScript": "..." } },
-{ "type": "widget-script", "slug": "cocartesian-fibrations-examples-graph", "params": { "widgetId": "...", "bodyMarkup": "...", "bodyScript": "..." } }
+{ "type": "widget",        "slug": "cocartesian-fibrations-examples-graph", "params": { "widgetId": "w-examples-graph", "bodyMarkup": "...", "bodyScript": "..." } },
+{ "type": "widget-script", "ref": "w-examples-graph" }
 ```

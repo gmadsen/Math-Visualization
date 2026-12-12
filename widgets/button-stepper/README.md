@@ -61,7 +61,7 @@ Embed the widget with a paired block-pair in `content/<topic>.json`:
 
 ```json
 { "type": "widget",        "slug": "button-stepper", "id": "w-my", "params": { "widgetId": "w-my", "title": "…", "layout": [ … ], "bodyScript": "…" } },
-{ "type": "widget-script", "slug": "button-stepper", "forWidget": "w-my", "params": { "widgetId": "w-my", "title": "…", "layout": [ … ], "bodyScript": "…" } }
+{ "type": "widget-script", "ref": "w-my" }
 ```
 
 Then run `node scripts/rebuild.mjs --only widget-params` to AJV-validate

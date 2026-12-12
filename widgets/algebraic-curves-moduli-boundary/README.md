@@ -27,6 +27,6 @@ See [`schema.json`](./schema.json) for the authoritative shape.
 Embed by adding two blocks (or one, when there is no script) to the relevant `content/<topic>.json`:
 
 ```json
-{ "type": "widget",        "slug": "algebraic-curves-moduli-boundary", "params": { "widgetId": "...", "bodyMarkup": "...", "bodyScript": "..." } },
-{ "type": "widget-script", "slug": "algebraic-curves-moduli-boundary", "params": { "widgetId": "...", "bodyMarkup": "...", "bodyScript": "..." } }
+{ "type": "widget",        "slug": "algebraic-curves-moduli-boundary", "params": { "widgetId": "w-mg-boundary", "bodyMarkup": "...", "bodyScript": "..." } },
+{ "type": "widget-script", "ref": "w-mg-boundary" }
 ```

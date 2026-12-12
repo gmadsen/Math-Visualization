@@ -25,8 +25,9 @@ See [`schema.json`](./schema.json) for the authoritative shape. Summary:
 ## Usage
 
 ```json
-{ "type": "widget",        "slug": "matroid-graph-forests", "params": { ... } },
-{ "type": "widget-script", "slug": "matroid-graph-forests", "params": { ... } }
+{ "type": "widget",        "slug": "matroid-graph-forests", "params": { "widgetId": "w-graph", ... } },
+{ "type": "widget-script", "ref": "w-graph" }
 ```
 
-Both blocks carry the same `params` object.
+The `widget-script` block names its widget by `params.widgetId`; the script
+is rendered from that widget block's `params`.

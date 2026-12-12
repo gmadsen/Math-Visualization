@@ -24,8 +24,9 @@ See [`schema.json`](./schema.json) for the authoritative shape. Summary:
 ## Usage
 
 ```json
-{ "type": "widget",        "slug": "group-cohomology-c2-extensions", "params": { ... } },
-{ "type": "widget-script", "slug": "group-cohomology-c2-extensions", "params": { ... } }
+{ "type": "widget",        "slug": "group-cohomology-c2-extensions", "params": { "widgetId": "w-h2", ... } },
+{ "type": "widget-script", "ref": "w-h2" }
 ```
 
-Both blocks carry the same `params` object.
+The `widget-script` block names its widget by `params.widgetId`; the script
+is rendered from that widget block's `params`.

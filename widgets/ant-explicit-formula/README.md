@@ -24,8 +24,9 @@ See [`schema.json`](./schema.json) for the authoritative shape. Summary:
 ## Usage
 
 ```json
-{ "type": "widget",        "slug": "ant-explicit-formula", "params": { ... } },
-{ "type": "widget-script", "slug": "ant-explicit-formula", "params": { ... } }
+{ "type": "widget",        "slug": "ant-explicit-formula", "params": { "widgetId": "w-explicit", ... } },
+{ "type": "widget-script", "ref": "w-explicit" }
 ```
 
-Both blocks carry the same `params` object.
+The `widget-script` block names its widget by `params.widgetId`; the script
+is rendered from that widget block's `params`.

@@ -24,8 +24,9 @@ See [`schema.json`](./schema.json) for the authoritative shape. Summary:
 ## Usage
 
 ```json
-{ "type": "widget",        "slug": "quantum-groups-qsl2-deformation-slider", "params": { ... } },
-{ "type": "widget-script", "slug": "quantum-groups-qsl2-deformation-slider", "params": { ... } }
+{ "type": "widget",        "slug": "quantum-groups-qsl2-deformation-slider", "params": { "widgetId": "qsl2-deform", ... } },
+{ "type": "widget-script", "ref": "qsl2-deform" }
 ```
 
-Both blocks carry the same `params` object.
+The `widget-script` block names its widget by `params.widgetId`; the script
+is rendered from that widget block's `params`.

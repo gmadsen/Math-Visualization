@@ -24,8 +24,9 @@ See [`schema.json`](./schema.json) for the authoritative shape. Summary:
 ## Usage
 
 ```json
-{ "type": "widget",        "slug": "gcb-hasse-counterexample-gallery", "params": { ... } },
-{ "type": "widget-script", "slug": "gcb-hasse-counterexample-gallery", "params": { ... } }
+{ "type": "widget",        "slug": "gcb-hasse-counterexample-gallery", "params": { "widgetId": "w-app", ... } },
+{ "type": "widget-script", "ref": "w-app" }
 ```
 
-Both blocks carry the same `params` object.
+The `widget-script` block names its widget by `params.widgetId`; the script
+is rendered from that widget block's `params`.
