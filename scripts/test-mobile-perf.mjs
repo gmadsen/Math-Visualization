@@ -26,20 +26,19 @@
 //   node scripts/test-mobile-perf.mjs --help   usage
 //
 // Graceful degradation:
-//   If the `playwright` npm module cannot be resolved, OR if a Chromium
+//   If the `playwright` npm module cannot be imported, OR if a Chromium
 //   browser binary is not installed on this machine, the script prints a
 //   clear "skipped" message with install instructions and exits 0. It
 //   mirrors the style of test-offline-bundle.mjs (which similarly skips
 //   when `unzip` / `python3` are absent).
 //
-// Playwright is otherwise a one-off exception to the zero-deps convention:
-// it is NOT added to a package.json. Run `npx playwright install chromium`
-// locally to enable the tests; CI is expected to skip this script.
+// Playwright is a devDependency in scripts/package.json (shared with
+// test-browser-smoke.mjs). Run `(cd scripts && npx playwright install
+// chromium)` once to fetch the browser. This script is not run in CI.
 // ---------------------------------------------------------------------------
 
 import { spawn, execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { setTimeout as delay } from 'node:timers/promises';
@@ -118,8 +117,8 @@ if (args.has('--help') || args.has('-h')) {
       '  --help, -h        show this help',
       '',
       'Advisory only — always exits 0.',
-      'Requires Playwright: run `npx playwright install chromium` once,',
-      'then `npm i --no-save playwright` (or similar) so the module resolves.',
+      'Requires Playwright: `npm ci --prefix scripts`, then',
+      '`(cd scripts && npx playwright install chromium)` once per machine.',
     ].join('\n'),
   );
   process.exit(0);
@@ -134,43 +133,15 @@ if (args.has('--list')) {
 
 // --- Playwright availability probe ----------------------------------------
 
-function locatePlaywright() {
-  // Try repo-local node_modules first, then the user's global install, then
-  // the fallback npx cache the `npx playwright` driver unpacks into. If we
-  // can resolve the module, we can drive a browser from this script. The
-  // separate CLI-only path (`npx playwright` with no module) doesn't let
-  // us run Node-side code in-process, so treat it as "not installed".
-  const require = createRequire(import.meta.url);
-  const candidates = [
-    () => require.resolve('playwright', { paths: [REPO_ROOT] }),
-    () => require.resolve('playwright'),
-  ];
-  for (const probe of candidates) {
-    try {
-      return probe();
-    } catch {
-      /* keep trying */
-    }
-  }
-  return null;
-}
-
-const playwrightPath = locatePlaywright();
-if (!playwrightPath) {
-  console.log(
-    'test-mobile-perf: skipped — Playwright not installed. ' +
-      'Run `npx playwright install chromium` first (and make the `playwright` ' +
-      'npm module resolvable, e.g. via `npm i --no-save playwright`).',
-  );
-  process.exit(0);
-}
-
+// Playwright is a devDependency in scripts/package.json; the dynamic import
+// keeps the advisory "skip" when `npm ci --prefix scripts` hasn't been run.
 let chromium;
 try {
-  ({ chromium } = await import(playwrightPath));
+  ({ chromium } = await import('playwright'));
 } catch (err) {
   console.log(
-    `test-mobile-perf: skipped — could not import Playwright at ${playwrightPath}: ${err.message || err}`,
+    `test-mobile-perf: skipped — could not import Playwright (${err.message || err}). ` +
+      'Run `npm ci --prefix scripts` and `(cd scripts && npx playwright install chromium)`.',
   );
   process.exit(0);
 }
