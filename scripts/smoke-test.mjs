@@ -209,9 +209,9 @@ for (const file of htmlFiles) {
 
   // Changelog footer guard — every topic page should have exactly one
   // <details class="changelog"> block, seeded/rebuilt by
-  // scripts/insert-changelog-footer.mjs.
+  // scripts/inject-changelog-footer.mjs.
   const changelogCount = (html.match(/<details\s+class=["']changelog["']/gi) || []).length;
-  if (changelogCount === 0) fail('missing <details class="changelog"> footer — run scripts/insert-changelog-footer.mjs');
+  if (changelogCount === 0) fail('missing <details class="changelog"> footer — run scripts/inject-changelog-footer.mjs');
   if (changelogCount > 1) fail(`found ${changelogCount} <details class="changelog"> footers — expected exactly 1`);
 
   // Callback guard — pages whose concepts have cross-topic prereqs should

@@ -8,7 +8,7 @@ You scaffold the body of a topic page after `scripts/new-topic.mjs` has produced
 
 You MUST read, before writing anything:
 - `AGENTS.md` — authoring conventions, Common pitfalls, concept/anchor contract, three-tier quiz schema.
-- `category-theory.html` — canonical style template: hero, numbered `<h2>` sections, widget chrome. (The head, helper scripts, nav and sidetoc come from the shared template in `scripts/lib/topic-shell.mjs`; you do not write them.)
+- `content/category-theory.json` — canonical style example: hero, numbered `<h2>` sections, widget blocks, quiz placement. (The head, helper scripts, nav and sidetoc come from the shared template in `scripts/lib/topic-shell.mjs`; you do not write them.)
 - The target topic's current `content/<slug>.json`, `concepts/<slug>.json`, and `quizzes/<slug>.json` (so you never clobber prior work).
 
 File fence — you may ONLY touch:

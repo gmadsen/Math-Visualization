@@ -1,25 +1,34 @@
 # Interactive Mathematics Notebook
 
-A library of single-page, interactive explainers for graduate-level mathematics. Each topic is a self-contained HTML file with a dark 3Blue1Brown-style aesthetic, KaTeX for math, and hand-written SVG + JavaScript widgets.
+A library of single-page, interactive explainers for graduate-level mathematics. Each topic is one static HTML page with a dark 3Blue1Brown-style aesthetic, KaTeX for math, and hand-written SVG + JavaScript widgets.
 
 Topics are grouped into thirteen sections: Logic & Foundations · Algebra & homological · Higher categories & toposes · Analysis · Probability & statistics · Geometry & topology · Number theory · Modular forms & L-functions · Algebraic geometry · Combinatorics & graph theory · Mathematical physics · Control theory & optimization · Learning theory & data science. Open [`index.html`](./index.html) in any modern browser and start wherever you like.
 
-Vanilla HTML/CSS/JS — no build step, no framework, no install.
+Vanilla HTML/CSS/JS — no framework, nothing to install to read it. A small set of Node scripts generates the pages and data files.
 
 ## How to use
 
-Open the files in a browser — either by double-clicking `index.html` or serving the folder locally:
+The data files the pages load (concept graph, quiz banks, search index) are generated, not committed. In a fresh clone, build them once (Node ≥ 20):
+
+```bash
+npm ci --prefix scripts
+node scripts/rebuild.mjs --build-outputs
+```
+
+Then open the files in a browser — either by double-clicking `index.html` or serving the folder locally:
 
 ```bash
 python3 -m http.server 8000      # Python 3
 npx serve .                      # Node
 ```
 
+Math rendering loads KaTeX from a CDN, so the first visit needs a network connection.
+
 ## How the notebook is organized
 
 Each topic is one `<topic>.html` file, plus a concept-graph entry under `concepts/<topic>.json` and a quiz bank under `quizzes/<topic>.json`. The concept graph (`concepts/index.json` + per-topic files + `concepts/capstones.json`) drives [`pathway.html`](./pathway.html); the quiz banks drive the in-page quizzes.
 
-Alongside each handwritten `<topic>.html`, the repo also carries a structured `content/<topic>.json` — a block-level decomposition of the page (prose, widgets, widget scripts, quizzes) that round-trips byte-identically to the HTML via `scripts/render-topic.mjs`. Widgets are described by JSON Schemas under `widgets/<slug>/`, so alternate frontends can consume the same content without touching the HTML. See `examples/react-consumer/` for a proof-of-concept React renderer and [`widgets/README.md`](./widgets/README.md) for the registry.
+Each `<topic>.html` is generated from `content/<topic>.json` — the page's hero, numbered sections (prose, widgets, widget scripts, quiz placeholders) and changelog — poured into one shared page template by `scripts/render-topic.mjs`. Edit the JSON, never the HTML. Widgets come from a registry under `widgets/<slug>/` (a JSON Schema for the parameters plus a renderer); see [`widgets/README.md`](./widgets/README.md).
 
 ## Learning pathways
 
@@ -89,8 +98,8 @@ Each concept carries up to three quiz tiers — v1 (required), hard (unlocked af
 - [Semigroup theory & evolution equations](./semigroup-theory-evolution-equations.html) — $C_0$ semigroups, Hille–Yosida, analytic semigroups, abstract Cauchy problems, applications to nonlinear PDE / control / stochastic flows
 - [Several complex variables](./several-complex-variables.html) — Hartogs phenomenon, plurisubharmonic functions and the Levi form, the $\bar\partial$-equation with Hörmander's $L^2$ estimates, Levi pseudoconvexity, Stein manifolds + Cartan's Theorems A and B, Cousin problems
 - [Mathematical chaos](./mathematical-chaos.html) — Lyapunov exponents (Oseledec), Feigenbaum universality of period-doubling, strange attractors + Smale's horseshoe, symbolic dynamics + topological entropy, ergodic theory + SRB measures, KAM + Chirikov standard map, Sharkovsky's order
-- [Optimal transport](./optimal-transport.html) — draft — fill in once the page has real content
-- [Ergodic theory](./ergodic-theory.html) — draft — fill in once the page has real content
+- [Optimal transport](./optimal-transport.html) — moving mass at least cost: the Monge and Kantorovich problems, Kantorovich duality, Wasserstein distances, Brenier maps, displacement geodesics, and diffusion as a gradient flow.
+- [Ergodic theory](./ergodic-theory.html) — the long-run statistics of measure-preserving dynamics: Poincaré recurrence, ergodicity and Birkhoff's theorem, the mixing hierarchy, Kolmogorov–Sinai entropy, and Weyl equidistribution.
 
 ### Probability & statistics
 - [Probability theory](./probability-theory.html) — measure-theoretic foundations, expectation, independence, limit theorems, characteristic functions
@@ -101,7 +110,7 @@ Each concept carries up to three quiz tiers — v1 (required), hard (unlocked af
 - [Large deviations](./large-deviations.html) — Cramér, Sanov, Varadhan's lemma, rate functions
 - [Mathematical statistics](./mathematical-statistics.html) — sufficiency, MLE, Cramér–Rao, asymptotic normality, hypothesis tests
 - [High-dimensional geometry](./high-dimensional-geometry.html) — concentration of measure, Johnson–Lindenstrauss, isoperimetry, random projections
-- [Random matrix theory](./random-matrix-theory.html) — draft — fill in once the page has real content
+- [Random matrix theory](./random-matrix-theory.html) — eigenvalue statistics of large random matrices: Wigner's semicircle, Marchenko–Pastur, Tracy–Widom universality, Voiculescu's free probability, and the Katz–Sarnak dictionary between $L$-function families and random-matrix ensembles.
 - [Computational molecular biology](./computational-molecular-biology.html) — sequence alignment (Needleman–Wunsch, Smith–Waterman), suffix arrays and the Burrows–Wheeler transform, HMMs and Viterbi, phylogenetic inference (UPGMA, neighbor-joining, Felsenstein pruning), the coalescent in inference, RNA secondary-structure DP, and protein contact maps
 
 ### Geometry & topology
@@ -126,9 +135,9 @@ Each concept carries up to three quiz tiers — v1 (required), hard (unlocked af
 - [Homotopy theory](./homotopy-theory.html) — higher homotopy groups, Hurewicz/Whitehead, Eilenberg–MacLane spaces, stable homotopy and spectra, loop spaces, Bott periodicity
 - [Kähler geometry](./kahler-geometry.html) — almost complex structures, Hermitian metrics, Kähler identities and Hodge decomposition, hard Lefschetz, Calabi conjecture, K-stability
 - [Mapping class groups & 4-manifolds](./mapping-class-groups.html) — $\mathrm{Mod}(S)$ and Dehn twists, Nielsen–Thurston classification, Teichmüller space and Fenchel–Nielsen coordinates, smooth vs topological 4-manifolds and intersection forms, Casson invariant
-- [Khovanov homology](./khovanov-homology.html) — draft — fill in once the page has real content
-- [Surgery theory](./surgery-theory.html) — draft — fill in once the page has real content
-- [Heegaard floer](./heegaard-floer.html) — draft — fill in once the page has real content
+- [Khovanov homology](./khovanov-homology.html) — a categorification of the Jones polynomial: each cube-of-resolutions vertex becomes a Frobenius-algebra tensor, edges become module maps, and the bigraded chain complex recovers $V_K(q)$ as Euler characteristic — plus the Rasmussen slice-genus bound.
+- [Surgery theory](./surgery-theory.html) — cut out a solid torus and glue it back via a different diffeomorphism: the surgery exact sequence + Wall obstructions classify smooth/PL/TOP manifold structures, with Casson, Browder–Quinn, and the Kirby calculus at the technical core.
+- [Heegaard Floer homology](./heegaard-floer.html) — cut a 3-manifold along a Heegaard surface, count holomorphic disks between two Lagrangian tori in the symmetric product, and out drops $\widehat{HF}$, $HF^\pm$, the $d$-invariant, and a smooth slice-genus bound for knots.
 - [Topological data analysis](./topological-data-analysis.html) — point clouds and Vietoris–Rips filtrations, simplicial homology as a tool, persistent homology and barcodes, the Cohen-Steiner–Edelsbrunner–Harer stability theorem, structure theorem for persistence modules, Mapper, persistent cohomology + zigzag + software ecosystem
 
 ### Number theory
@@ -171,7 +180,7 @@ Each concept carries up to three quiz tiers — v1 (required), hard (unlocked af
 - [Langlands program](./langlands-program.html) — capstone of modular forms / L-functions: arithmetic side (Galois reps from cohomology) and analytic side (cuspidal automorphic reps of $\mathrm{GL}_n$) bridged by L-function matching. CFT as the proven $\mathrm{GL}_1$ case, modularity + Sato-Tate as proven $\mathrm{GL}_2$ corners, functoriality and the Langlands group $L_F$, universal reciprocity
 - [Maass forms](./maass-forms.html) — Maass forms and the hyperbolic Laplacian, spectral decomposition of $L^2(\Gamma\backslash\mathbb{H})$, Selberg eigenvalue conjecture, Eisenstein series, Selberg trace formula, Weyl law
 - [Half-integral weight forms](./half-integral-weight-forms.html) — metaplectic group and theta cocycle, Shimura's lift, Kohnen's plus space, Waldspurger's formula, Tunnell and the congruent number problem
-- [Shimura varieties](./shimura-varieties.html) — draft — fill in once the page has real content
+- [Shimura varieties](./shimura-varieties.html) — higher-dimensional generalizations of modular curves: each parametrizes abelian varieties with polarization, endomorphism, and level structure — and sits at the geometric core of Langlands, where Galois representations, automorphic forms, and $L$-functions meet.
 
 ### Algebraic geometry
 - [Projective plane](./projective-plane.html) — homogeneous coordinates, points at infinity, affine patches
@@ -204,7 +213,7 @@ Each concept carries up to three quiz tiers — v1 (required), hard (unlocked af
 - [MMP & birational geometry](./mmp-and-birational-geometry.html) — Kodaira dimension, the cone theorem, surface MMP (Castelnuovo / Enriques), threefold MMP and flips, singularities of pairs, Mori fibre spaces and Sarkisov
 - [D-modules & the Riemann–Hilbert correspondence](./d-modules.html) — the Weyl algebra, $\mathcal{D}_X$-modules, holonomicity and characteristic varieties, hypergeometric systems, the Bernstein–Sato polynomial
 - [Crystalline cohomology](./crystalline-cohomology.html) — the $\ell=p$ gap, divided powers and the crystalline site, comparison with de Rham of a lift, Frobenius and Katz–Messing, F-isocrystals, period rings $B_{\mathrm{cris}} / B_{\mathrm{dR}}$
-- [Tropical geometry](./tropical-geometry.html) — draft — fill in once the page has real content
+- [Tropical geometry](./tropical-geometry.html) — $(\min, +)$ in place of $(+, \cdot)$: algebraic geometry collapses to piecewise-linear combinatorics, and Bézout, Riemann–Roch, and Gromov–Witten survive as mixed volumes, chip-firing, and Mikhalkin's lattice counts.
 - [Geometric invariant theory](./geometric-invariant-theory.html) — invariants of group actions, reductive groups + the Reynolds operator, GIT quotients $X/\!/G$, Hilbert–Mumford numerical criterion, Kempf–Ness as symplectic reduction, VGIT wall-crossing, moduli applications ($M_g$, quiver moduli, $\mathrm{Bun}_G$)
 - [Brill–Noether theory](./brill-noether.html) — special divisors and linear series, Riemann–Roch as the dimension-counting tool, the Brill–Noether number $\rho(g,r,d)$, the determinantal locus $W^r_d(C)$, existence (Kempf / Kleiman–Laksov), Petri's smoothness theorem, Brill–Noether divisors in $\overline{\mathcal{M}}_g$ and limit linear series
 
@@ -235,13 +244,13 @@ Each concept carries up to three quiz tiers — v1 (required), hard (unlocked af
 - [Klein–Gordon equation](./klein-gordon-equation.html) — from $E^2=p^2+m^2$ to a wave operator, plane-wave solutions, negative-energy / antiparticle interpretation, conserved current, non-relativistic limit
 - [Dirac equation](./dirac-equation.html) — first-order operator from $E^2=p^2+m^2$, covariant form, spin-½, positive-definite probability current, Dirac sea & antimatter, Pauli equation as the non-relativistic limit
 - [Quantum field theory](./quantum-field-theory.html) — operator-valued distributions, Fock space, Feynman path integral, Feynman diagrams, renormalization and running couplings, gauge fields and the Standard Model
-- [Quantum information](./quantum-information.html) — draft — fill in once the page has real content
-- [Integrable systems](./integrable-systems.html) — draft — fill in once the page has real content
+- [Quantum information](./quantum-information.html) — computing with vectors in ℂ²: qubits and the Bloch sphere, unitary gates, entanglement and Bell states, the Born rule and no-cloning, Grover interference, and stabilizer error correction.
+- [Integrable systems](./integrable-systems.html) — exactly solvable nonlinearity: Liouville integrability and action-angle tori, KdV solitons, Lax pairs and isospectral flow, the inverse scattering transform, the Toda lattice, and the soliton zoo.
 
 ### Control theory & optimization
 - [Optimal control and dynamic programming](./optimal-control-and-dynamic-programming.html) — Pontryagin's maximum principle, Hamilton–Jacobi–Bellman PDE, linear-quadratic regulator and the Riccati equation, discrete-time Bellman equation with value/policy iteration, stochastic dynamic programming and the Merton portfolio problem.
 - [Convex optimization](./convex-optimization.html) — convex sets/functions and the Legendre–Fenchel transform, subgradients and the constrained first-order condition, Lagrangian duality with Slater + KKT, conic programming (LP/QP/SOCP/SDP) and the Goemans–Williamson MAX-CUT relaxation, gradient and proximal methods (Nesterov acceleration, ISTA/FISTA), interior-point methods and self-concordance, stochastic and online convex optimization (SGD, mirror descent).
-- [Kalman filtering and state estimation](./kalman-filtering-and-state-estimation.html) — draft — fill in once the page has real content
+- [Kalman filtering and state estimation](./kalman-filtering-and-state-estimation.html) — tracking a hidden state through noisy measurements: Bayesian fusion of two Gaussians, the predict/update cycle, the Kalman gain as a precision-weighted compromise, and 2D target tracking with covariance ellipses.
 - [Markov decision processes](./markov-decision-processes.html) — sequential decision-making under uncertainty: the MDP model, Bellman expectation/optimality equations, the γ-contraction behind value iteration, policy iteration, and discounted/finite/average-reward horizons.
 - [Game theory](./game-theory.html) — normal-form games and dominance, Nash equilibrium (existence via Kakutani), the von Neumann minimax theorem and its equivalence to LP duality, mixed strategies and the indifference principle, cooperative games (core, Shapley value), and mechanism design (second-price/Vickrey auctions).
 - [Reinforcement learning](./reinforcement-learning.html) — learning to act when the MDP's dynamics and rewards are unknown: Monte Carlo and temporal-difference prediction, the TD error, Q-learning and SARSA, function approximation and the deadly triad, and the policy-gradient theorem (REINFORCE, actor–critic).

@@ -44,7 +44,7 @@ Per section of `<topic-id>.html`:
 At the end:
 
 - Summary count.
-- Reminder: "This skill does not edit files. If you want these live, add a prereq to `concepts/<topic-id>.json` and run `node scripts/audit-callbacks.mjs --fix` — or paste the block manually."
+- Reminder: "This skill does not edit files. If you want these live, add a prereq to `concepts/<topic-id>.json` and run `node scripts/rebuild.mjs` (it runs `audit-callbacks.mjs --fix`) — or paste the block into the section's markup in `content/<topic-id>.json` (never into `<topic-id>.html`, which is regenerated)."
 
 ## Guardrails
 

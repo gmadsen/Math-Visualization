@@ -1,6 +1,6 @@
 # Widget registry
 
-A widget is a framework-agnostic interactive element. Each entry under `widgets/` ships a JSON Schema describing its parameters, a vanilla-JS reference renderer, and a README. Any frontend — the existing hand-written HTML, a React app, a presentation mode, anything — can consume the same schema and render its own component.
+Each entry under `widgets/` ships a JSON Schema describing its parameters, a renderer, and a README. The registry is a **catalog of mostly bespoke toys with shared chrome and schema-checked parameters**, not a data-only abstraction: most slugs are used by exactly one widget, and about four in five widget instances carry an opaque `bodyScript` / `bodyMarkup` string (even many `button-stepper` instances are mostly script). That is accepted — new widgets are not required to be script-free. What makes corpus-wide widget changes cheap is the shared page runtime (`js/page-helpers*.js`, `css/topic.css`, the page template in `scripts/lib/topic-shell.mjs`) and the shared renderers' chrome, so reach for an existing shared renderer or gesture engine first (§ "Choosing a widget").
 
 ## Directory layout
 
@@ -13,11 +13,11 @@ widgets/
     README.md      what the widget does + param reference
 ```
 
-Both `renderMarkup` and `renderScript` are **pure functions of params**. They produce exactly the bytes that would appear in a handwritten topic HTML file if the widget were inlined there. The current vanilla-HTML site uses these functions via `scripts/render-topic.mjs`; a React consumer ignores `index.mjs` entirely and renders its own component from the schema + params (see `examples/react-consumer/`).
+Both `renderMarkup` and `renderScript` are **pure functions of params** producing the widget's HTML bytes; `scripts/render-topic.mjs` calls them when rendering a topic page. Only structured slugs (data in params, no script body) can be rendered by another frontend from schema + params alone — `examples/react-consumer/` does this for one widget, `composition-explorer`.
 
 ## Shared and bespoke generic slugs
 
-The table below covers the registry's **shared** modules (one renderer for many widgets via a `oneOf` on `interaction`) and the **bespoke generic** modules (one renderer for one widget that's deliberately reusable). Topic-specific artifact slugs — one renderer per concrete widget on a single topic page, named like `algebraic-curves-jacobian-lattice` — are the long tail and aren't enumerated here. The full per-slug instance count is in [`audits/coverage-stats.md`](../audits/coverage-stats.md) § "Per-slug registry adoption" (466 directories on disk, 463 in active use across 921 widget blocks). Authors choosing a widget for a new section should pick from this table first; reach for an artifact slug only when the gesture genuinely doesn't fit any of the shared families.
+The table below covers the registry's **shared** modules (one renderer for many widgets via a `oneOf` on `interaction`) and the **bespoke generic** modules (one renderer for one widget that's deliberately reusable). Topic-specific artifact slugs — one renderer per concrete widget on a single topic page, named like `algebraic-curves-jacobian-lattice` — are the long tail (most of the registry) and aren't enumerated here. The per-slug instance count is in `audits/coverage-stats.md` § "Per-slug registry adoption" (generated locally by `node scripts/rebuild.mjs`; not committed). Authors choosing a widget for a new section should pick from this table first; reach for an artifact slug only when the gesture genuinely doesn't fit any of the shared families.
 
 | slug | kind | what it covers |
 |---|---|---|
@@ -27,6 +27,8 @@ The table below covers the registry's **shared** modules (one renderer for many 
 | `clickable-graph` | shared | click-on-SVG widgets whose interaction reads graph structure (nodes + edges) rather than a fixed diagram — covers the 9-widget cluster that `clickable-diagram` didn't fit. |
 | `parametric-plot` | shared | slider-driven 2D plots. Single-mode (one plot) and multi-mode (select + plots) branches via `oneOf`; `labelWraps` flag handles the `<label>text <input></label>` markup variant. |
 | `button-stepper` | shared | SVG + button-only widgets (no sliders) — step through a sequence of states. |
+| `slider-svg-2d` | shared | the standard controls row (sliders / buttons / selects / number inputs) + SVG + readout chrome, with a typed `controls` list and the drawing in `bodyScript`. |
+| gesture engines | shared | self-contained direct-manipulation engines, one gesture each: `draggable-points-2d` (drag), `graph-edit-2d` (build a graph), `vector-field-flow-2d` (click to seed trajectories), `sketch-curve-2d` (draw), `xy-parameter-pad` (two-parameter scrub), `animated-svg-2d` (play), `surface-3d` (rotate a surface), and more — see each `widgets/<slug>/README.md` and PLAN.md § "Widget-variety program". |
 | `input-form` | shared | text/number form inputs driving a readout. `labelWraps` flag available. |
 | `surface-viewer` | shared | 3D parametric-surface / polyhedron / trajectory viewers built on the page-global `make3DDraggable` + `proj3` helpers. `standard` interaction for the common header-controls-svg-readout layout; `bare` interaction carries idiosyncratic layouts as a `bodyMarkup` artifact. |
 | `svg-illustration` | shared | static SVG figures with no driving script. Registered for `meta` + portability (alternate frontends can pick an illustration-appropriate rendering strategy). `renderScript` always returns `''`. |
@@ -43,9 +45,10 @@ See each slug's `README.md` for its param reference and alternate-frontend porti
 
 ## Choosing a widget when authoring a topic
 
-**Read this section before defaulting to button-stepper.** Today's corpus
-is heavily skewed (~77% of widgets are `button-stepper`); new topics
-reach for it because it's familiar, not because it's the best fit.
+**Read this section before defaulting to button-stepper.** The corpus
+is heavily skewed (`button-stepper` and `slider-svg-2d` together are ~40%
+of all widgets); new topics reach for them because they're familiar, not
+because they're the best fit.
 Variety in the registry is there to be used — match the slug to the
 pedagogical move.
 
@@ -73,19 +76,16 @@ parameter space; a code cell verifies a special case numerically).
 
 When nothing in the table fits, **don't extend `button-stepper` to
 absorb it** — register a new slug via `node scripts/new-widget.mjs <slug>`
-and add it to this table. The 7 newest slugs (proof-scrubber,
-recurrence-plotter, modular-arithmetic-clock, lattice-visualizer,
-constraint-bifurcation-explorer, counterexample-explorer,
-inline-code-cell) all came from this rule. See `audits/coverage-stats.md`
-§ "Per-slug registry adoption" for the live instance count per slug —
-slugs at zero are infrastructure waiting for content.
+and, if it is meant for reuse, add it to this table. See
+`audits/coverage-stats.md` § "Per-slug registry adoption" for the live
+instance count per slug.
 
 ## Bespoke vs. shared
 
 - **Bespoke** (`composition-explorer`, `natural-transformation-explorer`): one module per widget. Cheap to write, schema matches one widget's shape, no cross-widget abstraction. Use when the widget is irreducibly idiosyncratic.
 - **Shared** (everything else): one module driving multiple widgets via a `oneOf` on an `interaction` param. Higher upfront design cost; pays off when three or more widgets share structure. The shared module's schema must fit every absorbed widget, with artifact fields (`bodyScript`, `bodyMarkup`, `sectionComment`) carrying per-widget bytes that don't generalize.
 
-Empirical rule of thumb post-migration: every `widget` block in `content/*.json` now carries a `slug + params` pointing at a `widgets/<slug>/` registry entry — 0 inline widget blocks remain corpus-wide as of PR #45. The corpus skews hard toward `button-stepper` (~340 instances); slug variety beyond that is concentrated in roughly eight shared families (`clickable-diagram`, `parametric-plot`, `surface-viewer`, `lattice-visualizer`, `modular-arithmetic-clock`, `recurrence-plotter`, `counterexample-explorer`, `inline-code-cell`). Bespoke-per-topic slugs (artifact-style, exact byte preservation of one widget) make up the long tail; see `audits/coverage-stats.md` § "Per-slug registry adoption" for the full per-slug instance count.
+Every `widget` block in `content/*.json` carries a `slug + params` pointing at a `widgets/<slug>/` registry entry; `audit-no-inline-widgets.mjs` fails the rebuild on new inline `<div class="widget">` markup in `raw` blocks. Instances concentrate in a few shared renderers (`button-stepper`, `slider-svg-2d`, `parametric-plot`, `clickable-diagram`); bespoke-per-topic slugs make up the long tail.
 
 ## Adding a widget
 
@@ -93,17 +93,14 @@ Quickstart: `node scripts/new-widget.mjs <slug> [--family <f>] [--dimension 2d|3
 
 1. Read two or three existing `widgets/<slug>/index.mjs` files to pattern-match.
 2. Write `widgets/<new-slug>/schema.json`. Required fields: `widgetId` and whatever structural ids the widget needs (`svgId`, `outputId`, etc.). Then the "data" fields the widget actually renders.
-3. Write `widgets/<new-slug>/index.mjs` with `renderMarkup(params)` and `renderScript(params)` as pure functions. The output must be byte-identical to the widget as it currently appears in the handwritten topic HTML.
-4. Replace the widget block in `content/<topic>.json`:
-   - From `{ type: "widget", id: "w-foo", html: "…inline…" }`
-   - To `{ type: "widget", slug: "<new-slug>", params: { … } }`
-   - And the matching script block from `{ type: "widget-script", forWidget: "w-foo", html: "<script>…</script>" }` to `{ type: "widget-script", slug: "<new-slug>", params: { … } }` (same params object).
-5. Verify round-trip: `node scripts/render-topic.mjs <topic> | md5sum` must match `md5sum <topic>.html`. The `roundtrip` step in `rebuild.mjs` gates this automatically.
-6. `rebuild.mjs`'s `widget-params` step (via `scripts/validate-widget-params.mjs`) AJV-validates every slug-referenced params block against its schema on every run. Breaking the schema or omitting a required field is a hard CI failure.
+3. Write `widgets/<new-slug>/index.mjs` with `renderMarkup(params)` and `renderScript(params)` as pure functions.
+4. Add two blocks to the section in `content/<topic>.json`: `{ "type": "widget", "slug": "<new-slug>", "params": { "widgetId": "w-foo", … } }` and, where the script should go, `{ "type": "widget-script", "ref": "w-foo" }` — the renderer emits `renderScript` of the widget whose `params.widgetId` matches `ref`.
+5. Run `node scripts/rebuild.mjs`: it renders the page (the `roundtrip` step rewrites `<topic>.html`), and its `widget-params` step (`scripts/validate-widget-params.mjs`) AJV-validates every slug-referenced params block against its schema. Breaking the schema or omitting a required field is a hard CI failure.
+6. Exercise the widget in a real browser (AGENTS.md § "Verification").
 
 ## Presentational "artifact" params
 
-Some fields exist purely to preserve byte-identical output from the current handwritten source (whitespace alignment inside script bodies, comment banners, inline style attributes that one widget uses but others don't). Mark them clearly in the schema and README as artifacts so a React / Three.js / any-frontend consumer knows to ignore them. Every other field is fundamental data that any renderer needs.
+Some fields carry per-widget bytes that don't generalize (script bodies, markup, comment banners, inline style attributes one widget uses but others don't). Mark them in the schema and README as artifacts (`x-artifact: true`). Every other field is fundamental data that any renderer needs.
 
 ### Structured vs. artifact-style adoption
 
@@ -112,7 +109,7 @@ Two distinct levels of "registry adoption" exist in the corpus, each appropriate
 - **Structured** slugs — `composition-explorer`, `declarative-host`, `natural-transformation-explorer`, etc. Their schemas describe the widget's *data* (objects, morphisms, presets, axes). An alternate frontend can re-render the widget purely from the params, ignoring `renderScript`. These are the highest-portability shape.
 - **Artifact-style** slugs — `<topic>-<widgetname>` slugs whose schemas carry `bodyMarkup` and/or `bodyScript` as opaque verbatim strings (annotated `x-artifact: true` plus a `description` explaining the rationale). The outer chrome (`<div class="widget">` + `.hd` header + widgetId) is structured, but everything inside the markup or the driving IIFE is opaque. AJV still validates the outer wrapper.
 
-**Artifact-style is the legitimate default for a one-off widget** (one slug, one topic, one gesture). The corpus today is one-off-dominated by design — most concepts get a bespoke figure, not a reused widget — and forcing every one-off into a sharp typed schema would either invent fake abstractions or block shipping. The wrapping pattern (slug + widgetId + artifact bytes) is enough to schema-gate the outer params, drive the round-trip pipeline, and surface the slug in registry audits.
+**Artifact-style is the legitimate default for a one-off widget** (one slug, one topic, one gesture). The corpus today is one-off-dominated by design — most concepts get a bespoke figure, not a reused widget — and forcing every one-off into a sharp typed schema would either invent fake abstractions or block shipping. The wrapping pattern (slug + widgetId + artifact bytes) is enough to schema-gate the outer params, share the chrome, and surface the slug in registry audits.
 
 **Promote to structured when:**
 
@@ -123,7 +120,7 @@ If neither applies, leave the slug artifact-style and move on. **Mark every arti
 
 ## Page-global helpers
 
-Topic pages keep two helper blocks at the top of `<body>`. Copy the blocks verbatim from `category-theory.html` (2D) and `differential-geometry.html` (3D) — don't rewrite. They are shared code, not per-page snowflakes.
+The page template loads [`js/page-helpers.js`](../js/page-helpers.js) on every topic page, synchronously before any widget script, and [`js/page-helpers-3d.js`](../js/page-helpers-3d.js) on pages whose body uses `make3DDraggable`. Call these globals from widget scripts; never copy them into a page. A change to either file affects every page — check it with `node scripts/visual-snapshot.mjs` (AGENTS.md § "Verification").
 
 ### 2D helpers (every page)
 
@@ -131,13 +128,14 @@ Topic pages keep two helper blocks at the top of `<body>`. Copy the blocks verba
 $(selector, root?)              // querySelector
 $$(selector, root?)             // querySelectorAll → array
 SVG(tag, attrs)                 // create namespaced SVG element
+ensureArrow(svg, id, color)     // define an arrowhead marker once per svg
 drawArrow(svg, p1, p2, opts)    // curved arrow with optional label, marker auto-defed
 drawNode(svg, x, y, label, opts) // circle + centered label
 ```
 
 ### 3D helpers (pages with rotatable 3D widgets)
 
-Pages that render 3D surfaces or curves (`differential-geometry.html`, `smooth-manifolds.html`, anything using the `surface-viewer` widget) include this second block:
+Loaded automatically on pages that use `make3DDraggable` (3D surfaces or curves, e.g. `differential-geometry`, anything using `surface-viewer`):
 
 ```js
 vsub, vadd, vscl, vdot, vlen, vnorm, vcross   // basic 3-vector ops (arrays of 3)
@@ -175,6 +173,6 @@ For widgets that previously had `yaw`/`pitch` sliders, **remove the slider** —
 
 ## Consumers
 
-- Vanilla site: `scripts/render-topic.mjs` resolves `slug` via dynamic `import("./widgets/<slug>/index.mjs")` and calls `renderMarkup` / `renderScript`. Used by every topic that has a `content/<topic>.json` entry.
-- React POC: `examples/react-consumer/` — `ReactDOMServer.renderToString` of a React component that takes params as props. Reads `schema.json` at runtime; AJV-validates; renders.
+- Vanilla site: `scripts/render-topic.mjs` (via `scripts/lib/render-doc.mjs`) resolves `slug` via dynamic `import("./widgets/<slug>/index.mjs")` and calls `renderMarkup` / `renderScript`, for every topic page.
+- React POC: `examples/react-consumer/` — `ReactDOMServer.renderToString` of a hand-written React component for the one structured `composition-explorer` widget, from its params as props. Reads `schema.json` at runtime; AJV-validates; renders. Artifact-style slugs can't be rendered this way.
 - Three.js (evaluation): `examples/threejs-prototype/` is not registry-integrated yet; it's a prototype comparing Three.js rendering to the current SVG approach for a new fiber-bundle widget.

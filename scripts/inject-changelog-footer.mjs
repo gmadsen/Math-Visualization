@@ -20,7 +20,7 @@
 //   (none) | --fix   Rewrite changelog footers in place.
 //   --audit          Read-only; exit 1 if any page's changelog block is stale
 //                    (rebuilt block differs from the one currently on disk).
-//                    Used by CI and `rebuild.mjs --no-fix`.
+//                    Not in the rebuild chain or CI (see scripts/README.md).
 
 import { readFileSync, readdirSync, existsSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -246,15 +246,15 @@ if (AUDIT) {
     for (const f of stalePages) console.error(`  ${f}: changelog stale vs git log`);
     for (const j of staleJsons) console.error(`  ${j}: changelog stale vs git log (content JSON)`);
     console.error(
-      `insert-changelog-footer: ${stalePages.length} HTML + ${staleJsons.length} JSON page(s) have stale changelog footers — re-run without --audit to refresh`
+      `inject-changelog-footer: ${stalePages.length} HTML + ${staleJsons.length} JSON page(s) have stale changelog footers — re-run without --audit to refresh`
     );
     process.exit(1);
   }
-  console.log(`insert-changelog-footer: ${files.length} page(s) (HTML + JSON) — all changelog footers in sync`);
+  console.log(`inject-changelog-footer: ${files.length} page(s) (HTML + JSON) — all changelog footers in sync`);
   process.exit(0);
 }
 
-console.log(`insert-changelog-footer: ${files.length} page(s)`);
+console.log(`inject-changelog-footer: ${files.length} page(s)`);
 console.log(`  pages touched: ${pagesTouched}`);
 console.log(`  content/<topic>.json changelog fields updated: ${jsonsTouched} (run node scripts/rebuild.mjs to regenerate the HTML)`);
 console.log(`  rows seeded: ${seededRows}`);
