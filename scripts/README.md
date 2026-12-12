@@ -133,7 +133,6 @@ Longest-prefix match, so multi-word names work either `inject used-in-backlinks`
 | Script | What it does |
 |---|---|
 | [`test-offline-bundle.mjs`](./test-offline-bundle.mjs) | Smoke test for `math-viz-notebook.zip`. |
-| [`test-mobile-perf.mjs`](./test-mobile-perf.mjs) | Playwright FPS check at mobile viewport on 3D drag + SVG rotation. |
 
 ## Shared libraries
 
