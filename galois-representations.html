@@ -36,6 +36,35 @@ window.MVKatexMacros={
 })();
 </script>
 <link rel="stylesheet" href="./css/topic.css">
+<style>
+/* Widget 8: the local-factor derivation, one typeset row per step */
+.lf-rows{display:grid;gap:.45rem;margin:.2rem 0 .6rem}
+.lf-row{border-left:3px solid var(--line);background:var(--panel2);border-radius:0 6px 6px 0;
+  padding:.4rem .8rem;overflow-x:auto}
+.lf-blue{border-left-color:var(--blue)}
+.lf-violet{border-left-color:var(--violet)}
+.lf-yellow{border-left-color:var(--yellow)}
+.lf-mute{color:var(--mute)}
+/* §8 semisimplification: plane picture beside the typeset matrices */
+.ss-grid{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:center;justify-content:center;margin:.4rem 0 .6rem}
+.ss-grid svg{flex:0 1 300px;margin:0}
+.ss-panel{flex:1 1 240px;display:grid;gap:.55rem}
+.ss-fixed{color:color-mix(in srgb,var(--green) var(--accent-text-mix),var(--ink))}
+/* §9 conductor table */
+.gc-wrap{overflow-x:auto;margin:.4rem 0}
+.gc-table{border-collapse:collapse;width:100%;font-size:.95rem}
+.gc-table caption{caption-side:top;text-align:left;color:var(--mute);font-size:.88rem;padding-bottom:.3rem}
+.gc-table th,.gc-table td{padding:.35rem .6rem;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+.gc-table th{color:var(--mute);font-weight:600}
+.gc-table td:nth-child(2){text-align:left}
+.gc-mult td:first-child{box-shadow:inset 3px 0 var(--cyan)}
+.gc-add td:first-child{box-shadow:inset 3px 0 var(--violet)}
+.gc-wild td:first-child{box-shadow:inset 3px 0 var(--pink)}
+.gc-total{margin:.5rem 0;font-size:1.05rem}
+.gc-ok{color:color-mix(in srgb,var(--green) var(--accent-text-mix),var(--ink))}
+.gc-bad{color:color-mix(in srgb,var(--pink) var(--accent-text-mix),var(--ink))}
+
+</style>
 <script src="./js/section-map.js"></script>
 <script src="./js/breadcrumb.js"></script>
 <script src="./js/glossary-popover.js" defer></script>
@@ -70,6 +99,50 @@ function primesUpTo(N){
   return out;
 }
 function mod(a,n){ return ((a%n)+n)%n; }
+
+/* SVG <text> cannot hold KaTeX, so a label with sub- or superscripts is built
+   from tspans: in s, "_{…}" lowers and "^{…}" raises the braced run, at 80%
+   size. A superscript straight after a subscript is pulled back over it, so
+   "ℤ_{ℓ}^{×}" stacks the way TeX sets it. Returns the appended <text>. */
+function svgMath(svg, attrs, s){
+  const t = SVG('text', attrs);
+  svg.appendChild(t);
+  const fs = parseFloat(attrs['font-size']) || 12;
+  let shift = 0, prevSub = null;
+  const add = (str, kind) => {
+    if(!str) return;
+    const target = kind === 'sub' ? 0.3*fs : kind === 'sup' ? -0.4*fs : 0;
+    const sp = SVG('tspan', {dy: (target - shift).toFixed(2)});
+    if(kind) sp.setAttribute('font-size', (0.8*fs).toFixed(1));
+    if(kind === 'sup' && prevSub && prevSub.getComputedTextLength){
+      const w = prevSub.getComputedTextLength();
+      if(w > 0) sp.setAttribute('dx', (-w).toFixed(2));
+    }
+    sp.textContent = str;
+    t.appendChild(sp);
+    shift = target;
+    prevSub = kind === 'sub' ? sp : null;
+  };
+  const re = /([_^])\{([^}]*)\}/g;
+  let i = 0, m;
+  while((m = re.exec(s))){
+    add(s.slice(i, m.index), null);
+    add(m[2], m[1] === '_' ? 'sub' : 'sup');
+    i = re.lastIndex;
+  }
+  add(s.slice(i), null);
+  return t;
+}
+/* "+ 2x", "− x", "" — a coefficient written the way a person would, for the
+   middle of a formula. minus is "−" for SVG text and "-" inside TeX. */
+function signedTerm(c, x, minus='−'){
+  if(c === 0) return '';
+  const mag = Math.abs(c) === 1 && x ? '' : String(Math.abs(c));
+  return (c < 0 ? ' ' + minus + ' ' : ' + ') + mag + x;
+}
+/* An integer with a real minus sign, for SVG text. */
+function fmtInt(n){ return n < 0 ? '−' + Math.abs(n) : String(n); }
+
 </script>
 
 <nav class="toc"><a href="./index.html" style="color:var(--violet);font-weight:500">← Notebook</a><div class="breadcrumb"></div><span class="nav-links"><a class="nav-link" href="./pathway.html">Pathway</a><a class="nav-link" href="./tours.html">Tours</a><a class="nav-link" href="./history.html">History</a><a class="nav-link" href="./tags.html">Themes</a><a class="nav-link" href="./mindmap.html">Mindmap</a><a class="nav-link" href="./search.html">Search</a></span><span class="mv-theme-slot"></span>
@@ -113,7 +186,7 @@ $$ \mathrm{Frob}_p \in \Gal(K/\mathbb{Q}) \big/ I_p, \qquad \mathrm{Frob}_p: x \
 <p>Different choices of embedding give conjugate $\mathrm{Frob}_p$'s, so $\mathrm{Frob}_p$ is well-defined as a <em>conjugacy class</em> in $\Gal(K/\mathbb{Q})$ for any finite Galois $K/\mathbb{Q}$ unramified at $p$ (equivalently, in the maximal-unramified-at-$p$ quotient $G_\mathbb{Q}/\langle I_p\rangle$, where $\langle I_p\rangle$ is the normal closure — the bare $I_p$ itself is not normal in $G_\mathbb{Q}$, since changing the embedding conjugates it).</p>
 
 <div class="widget" id="w-profinite">
-  <div class="hd"><span class="ttl">Widget 1 · Profinite cartoon of $G_\mathbb{Q}$</span><span class="hint">finite quotients fan out; $G_\mathbb{Q}$ sits at the top</span></div>
+  <div class="hd"><span class="ttl">Widget 1 · Profinite cartoon of $G_\mathbb{Q}$</span><span class="hint">pick a zoom level: every arrow is a surjection, and $G_\mathbb{Q}$ maps onto everything below it</span></div>
   <svg id="svg-profinite" viewBox="0 0 820 340" width="820" height="340"><title>Widget 1 · Profinite cartoon of $G_\mathbb{Q}$</title></svg>
   <div class="row">
     <label>zoom to:</label>
@@ -146,10 +219,10 @@ $$ \rho \colon G_\mathbb{Q} \;\to\; \mathrm{GL}_n(K) $$
 <p>A Galois representation is the $\ell$-adic (or complex) analog of a representation of a finite group. For finite groups, characters classify representations, and characters are determined by conjugacy classes. For $G_\mathbb{Q}$, the <em>trace of Frobenius</em> at each unramified prime plays the role of the character — and the astonishing fact is that this finite amount of data really does determine $\rho$ (up to semisimplification).</p>
 
 <div class="widget" id="w-diagram">
-  <div class="hd"><span class="ttl">Widget 2 · The representation map</span><span class="hint">pick a coefficient field</span></div>
+  <div class="hd"><span class="ttl">Widget 2 · The representation map</span><span class="hint">pick a coefficient field: the target group changes, and with it whether the image can be infinite</span></div>
   <svg id="svg-diagram" viewBox="0 0 720 240" width="720" height="240"><title>Widget 2 · The representation map</title></svg>
   <div class="row">
-    <label>ℓ-adic target:</label>
+    <label>target:</label>
     <button data-field="C">$\mathrm{GL}_n(\mathbb{C})$ (Artin)</button>
     <button data-field="Ql" class="active">$\mathrm{GL}_n(\bar{\mathbb{Q}}_\ell)$</button>
     <button data-field="Fl">$\mathrm{GL}_n(\bar{\mathbb{F}}_\ell)$ (mod ℓ)</button>
@@ -197,14 +270,14 @@ $$ \chi \colon G_\mathbb{Q} \;\to\; \varprojlim_n\, (\mathbb{Z}/\ell^n)^\times \
 <p>This is a 1-dimensional $\ell$-adic Galois representation. At an unramified prime $p \neq \ell$, $\chi(\mathrm{Frob}_p) = p$.</p>
 
 <div class="widget" id="w-cyclo">
-  <div class="hd"><span class="ttl">Widget 3 · Cyclotomic action on $\mu_{\ell^n}$</span><span class="hint">slide $n$; Galois elements act by multiplication in $(\mathbb{Z}/\ell^n)^\times$</span></div>
+  <div class="hd"><span class="ttl">Widget 3 · Cyclotomic action on $\mu_{\ell^n}$</span><span class="hint">set $\chi(\sigma)$ and slide $n$: primitive roots only ever go to primitive roots</span></div>
   <svg id="svg-cyclo" viewBox="0 0 720 300" width="720" height="300"><title>Widget 3 · Cyclotomic action on $\mu_{\ell^n}$</title></svg>
   <div class="row">
     <label for="cy-ell">$\ell$ =</label>
     <select id="cy-ell"><option>2</option><option selected>3</option><option>5</option></select>
     <label for="cy-n">$n$ =</label>
     <input type="range" id="cy-n" min="1" max="3" step="1" value="2">
-    <span id="cy-nlab" class="small">n=2</span>
+    <span id="cy-nlab" class="small">2</span>
   </div>
   <div class="row">
     <label for="cy-a">$\chi(\sigma)$ =</label>
@@ -241,7 +314,7 @@ $$ \rho_{E,\ell} \colon G_\mathbb{Q} \;\to\; \mathrm{GL}_2(\mathbb{Z}_\ell). $$
 <p>Tensoring with $\mathbb{Q}_\ell$ gives a representation on a 2-dimensional $\mathbb{Q}_\ell$-vector space $V_\ell E = T_\ell E \otimes \mathbb{Q}_\ell$.</p>
 
 <div class="widget" id="w-tate">
-  <div class="hd"><span class="ttl">Widget 4 · The Tate-module tower $\cdots \to E[\ell^3] \to E[\ell^2] \to E[\ell]$</span><span class="hint">click a level to see the $(\mathbb{Z}/\ell^n)^2$ lattice it represents</span></div>
+  <div class="hd"><span class="ttl">Widget 4 · The Tate-module tower $\cdots \to E[\ell^3] \to E[\ell^2] \to E[\ell]$</span><span class="hint">pick $\ell$ and a level: each level is an $\ell^n \times \ell^n$ grid, and $[\ell]$ maps it onto the one to its left</span></div>
   <svg id="svg-tate" viewBox="0 0 780 340" width="780" height="340"><title>Widget 4 · The Tate-module tower $\cdots \to E[\ell^3] \to E[\ell^2] \to E[\ell]$</title></svg>
   <div class="row">
     <label for="tt-ell">$\ell$ =</label>
@@ -271,21 +344,21 @@ $$ |a_p| \;=\; |\alpha_p + \beta_p| \;\le\; 2\sqrt{p}. $$
 <p>This is the Riemann hypothesis for elliptic curves over $\mathbb{F}_p$. The eigenvalues land on a circle of radius $\sqrt{p}$.</p>
 
 <div class="widget" id="w-matrix">
-  <div class="hd"><span class="ttl">Widget 5 · The Frobenius matrix dial</span><span class="hint">slide $a_p$ within $[-2\sqrt{p},\,2\sqrt{p}]$; eigenvalues move on a circle of radius $\sqrt{p}$</span></div>
+  <div class="hd"><span class="ttl">Widget 5 · The Frobenius matrix dial</span><span class="hint">slide $a_p$: the matrix and its polynomial change, but the eigenvalues stay on the circle of radius $\sqrt{p}$</span></div>
   <svg id="svg-matrix" viewBox="0 0 760 340" width="760" height="340"><title>Widget 5 · The Frobenius matrix dial</title></svg>
   <div class="row">
     <label for="mx-p">$p$ =</label>
     <select id="mx-p"><option>5</option><option>7</option><option selected>11</option><option>13</option><option>17</option><option>23</option><option>37</option><option>53</option></select>
     <label for="mx-a">$a_p$ =</label>
     <input type="range" id="mx-a" min="-14" max="14" step="1" value="-2">
-    <span id="mx-alab" class="small">a=-2</span>
+    <span id="mx-alab" class="small">−2</span>
   </div>
   <div class="readout" id="mx-text"></div>
 </div>
 
 <div class="widget" id="w-apbar">
-  <div class="hd"><span class="ttl">Widget 6 · $a_p$ bar chart for $E: y^2 = x^3 - x$, primes $p \le 100$</span><span class="hint">bars obey the Hasse bound; half are zero (the CM symmetry)</span></div>
-  <svg id="svg-apbar" viewBox="0 0 820 300" width="820" height="300"><title>Widget 6 · $a_p$ bar chart for $E: y^2 = x^3 - x$, primes $p \le 100$</title></svg>
+  <div class="hd"><span class="ttl">Widget 6 · $a_p$ for three elliptic curves, primes $p \le 100$</span><span class="hint">pick a curve: every bar stays inside the dashed envelope $\pm 2\sqrt{p}$; the CM curve has $a_p = 0$ whenever $p \equiv 3 \bmod 4$</span></div>
+  <svg id="svg-apbar" viewBox="0 0 820 300" width="820" height="300"><title>Widget 6 · $a_p$ for three elliptic curves, primes $p \le 100$</title></svg>
   <div class="row">
     <label for="ap-curve">curve:</label>
     <select id="ap-curve">
@@ -300,14 +373,14 @@ $$ |a_p| \;=\; |\alpha_p + \beta_p| \;\le\; 2\sqrt{p}. $$
 </div>
 
 <div class="widget" id="w-hasse">
-  <div class="hd"><span class="ttl">Widget 7 · Hasse disk — eigenvalues of $\mathrm{Frob}_p$</span><span class="hint">the $\sqrt{p}$-circle; conjugate eigenvalues as two dots</span></div>
+  <div class="hd"><span class="ttl">Widget 7 · Hasse disk — eigenvalues of $\mathrm{Frob}_p$</span><span class="hint">slide $a_p$: the two eigenvalues slide along the circle of radius $\sqrt{p}$ and never leave it</span></div>
   <svg id="svg-hasse" viewBox="0 0 640 340" width="640" height="340"><title>Widget 7 · Hasse disk — eigenvalues of $\mathrm{Frob}_p$</title></svg>
   <div class="row">
     <label for="hs-p">$p$ =</label>
     <select id="hs-p"><option>5</option><option>7</option><option selected>11</option><option>13</option><option>17</option><option>23</option><option>37</option><option>53</option></select>
     <label for="hs-a">$a_p$ =</label>
     <input type="range" id="hs-a" min="-14" max="14" step="1" value="-2">
-    <span id="hs-alab" class="small">a=-2</span>
+    <span id="hs-alab" class="small">−2</span>
   </div>
   <div class="readout" id="hs-text"></div>
 </div>
@@ -350,14 +423,14 @@ $$ L(E,s) \;=\; \prod_p L_p(E,s). $$
 <p>The local factor packages <em>all</em> the local information at $p$: how many points the reduction has, and whether reduction is good/multiplicative/additive. Different Galois representations $\rho$ give different $L$-functions — and conversely, $L(\rho,s)$ nearly determines $\rho$ (strong multiplicity one).</p>
 
 <div class="widget" id="w-lfac">
-  <div class="hd"><span class="ttl">Widget 8 · Local $L$-factor from Frobenius characteristic polynomial</span><span class="hint">for an elliptic curve, the matrix has characteristic polynomial $t^2 - a_p t + p$</span></div>
-  <svg id="svg-lfac" viewBox="0 0 720 260" width="720" height="260"><title>Widget 8 · Local $L$-factor from Frobenius characteristic polynomial</title></svg>
+  <div class="hd"><span class="ttl">Widget 8 · Local $L$-factor from Frobenius characteristic polynomial</span><span class="hint">slide $a_p$: watch which coefficient of the local factor moves and which stay fixed</span></div>
+  <div class="lf-rows" id="lf-rows"></div>
   <div class="row">
     <label for="lf-p">$p$ =</label>
     <select id="lf-p"><option>5</option><option>7</option><option selected>11</option><option>13</option><option>17</option><option>23</option></select>
     <label for="lf-a">$a_p$ =</label>
     <input type="range" id="lf-a" min="-12" max="12" step="1" value="-2">
-    <span id="lf-alab" class="small">a=-2</span>
+    <span id="lf-alab" class="small">−2</span>
   </div>
   <div class="readout" id="lf-text"></div>
 </div>
@@ -376,7 +449,7 @@ $$ \tr\rho_{f,\lambda}(\mathrm{Frob}_p) \;=\; a_p(f), \qquad \det\rho_{f,\lambda
 <p>When $f$ has weight 2 and rational coefficients, $\rho_{f,\ell}$ lives in $\mathrm{GL}_2(\mathbb{Z}_\ell)$. Comparing $\tr\rho_{f,\ell}(\mathrm{Frob}_p) = a_p(f)$ to the $a_p$ of an elliptic curve, one is led to ask whether every elliptic curve arises this way. That question has an answer — but you'll find it in <a href="./modular-forms.html">its own discussion</a>, not here.</p>
 
 <div class="widget" id="w-deligne">
-  <div class="hd"><span class="ttl">Widget 9 · Eigenform $\to$ Galois representation</span><span class="hint">three prototypical examples; $a_p$ becomes $\tr\rho(\mathrm{Frob}_p)$</span></div>
+  <div class="hd"><span class="ttl">Widget 9 · Eigenform $\to$ Galois representation</span><span class="hint">pick an eigenform: its coefficients $a_p$ on the left become the Frobenius traces on the right</span></div>
   <svg id="svg-deligne" viewBox="0 0 820 320" width="820" height="320"><title>Widget 9 · Eigenform $\to$ Galois representation</title></svg>
   <div class="row">
     <label for="de-f">eigenform:</label>
@@ -420,17 +493,27 @@ $$ \tr\rho_{f,\lambda}(\mathrm{Frob}_p) \;=\; a_p(f), \qquad \det\rho_{f,\lambda
 <h2>8. Irreducibility and semisimplification</h2>
 <p>A Galois representation $\rho: G_\mathbb{Q} \to \mathrm{GL}_n(K)$ is <strong>irreducible</strong> if $K^n$ has no proper non-zero $G_\mathbb{Q}$-stable subspace, and <strong>semisimple</strong> if it decomposes as a direct sum of irreducibles. As with finite-group representations, not every representation is semisimple — an upper-triangular $\rho = \begin{pmatrix}\chi_1 & *\\ 0 & \chi_2\end{pmatrix}$ with non-zero extension class is reducible but not a direct sum. The <strong>semisimplification</strong> $\rho^{\mathrm{ss}} = \chi_1 \oplus \chi_2$ is obtained by throwing away the off-diagonal cocycle.</p>
 <p>Because traces are additive on short <a href="./homological.html#exact" data-auto-inline-link="1" data-concept-id="exact-sequences" data-blurb="Exactness at B means im f = ker g; short exact sequences 0→A→B→C→0 are the atomic building blocks of homological algebra.">exact sequences</a>, $\tr\rho(\mathrm{Frob}_p) = \tr\rho^{\mathrm{ss}}(\mathrm{Frob}_p)$ at every unramified prime. So <em>Frobenius traces only ever see the semisimplification</em>. By the <strong>Brauer–Nesbitt / Chebotarev</strong> combination, two semisimple $\ell$-adic representations of $G_\mathbb{Q}$ are isomorphic iff their traces of Frobenius agree at a density-one set of primes — a dramatic rigidity statement. For $\rho_{E,\ell}$ from a <strong>non-CM</strong> elliptic curve, Serre's open-image theorem guarantees irreducibility (in fact surjectivity onto $\mathrm{GL}_2(\mathbb{Z}_\ell)$) for all but finitely many $\ell$, so the semisimplification is just $\rho_{E,\ell}$ itself. For CM curves the picture is different: $\rho_{E,\ell}$ becomes reducible after restriction to $G_K$ (where $K$ is the CM field) at every $\ell$ that splits in $K$, decomposing as a sum of two Hecke characters.</p>
+<p>The widget below is the smallest case: one matrix $\rho(\mathrm{Frob}_p) = \begin{pmatrix}a & b\\ 0 & a\end{pmatrix}$ with a repeated eigenvalue $a = 1$ and an off-diagonal entry $b$ that you control. Before you move $b$, predict which of these change with it: the matrix, its invariant lines, its trace, its determinant.</p>
 
 <div class="widget" id="w-ssrep">
-  <div class="hd"><div class="ttl">Semisimplification: Frobenius traces don’t see the off-diagonal</div><div class="hint">slide the extension b; trace and det are unchanged, so ρ and ρ^ss are trace-equal</div></div>
+  <div class="hd"><div class="ttl">Semisimplification: Frobenius traces don’t see the off-diagonal</div><div class="hint">drag $b$: the matrix and its invariant lines change, but trace and determinant do not</div></div>
   <div class="row">
     <label for="w-ssrep-b">extension class $b$ (off-diagonal)</label>
     <input type="range" id="w-ssrep-b" min="-4" max="4" value="2" step="0.1">
     <span class="pill" id="w-ssrep-bv">b = …</span>
   </div>
-  <svg id="w-ssrep-svg" viewBox="0 0 560 320" width="560" height="320" role="img" aria-label="A 2x2 upper-triangular Galois representation with a repeated eigenvalue, its only invariant line, and its semisimplification; trace and determinant are independent of the off-diagonal"><title>An upper-triangular rho(Frob_p)=[[a,b],[0,a]] with a repeated eigenvalue is reducible for all b but semisimple only at b=0 (where it is the scalar a times I); for b nonzero it is a Jordan block whose only invariant line is the span of e1, so there is no invariant complement. Its trace 2a and determinant a squared do not depend on b, so Frobenius traces see only the semisimplification diag(a,a)</title></svg>
+  <div class="ss-grid">
+    <svg id="w-ssrep-svg" viewBox="0 0 300 250" width="300" height="250" role="img" aria-label="The plane with basis e1, e2: rho fixes the line spanned by e1 and sends e2 to b e1 + e2"><title>The action of rho(Frob_p) = [[1, b], [0, 1]] on the plane: e1 is fixed, e2 goes to b e1 + e2, so the span of e1 is invariant for every b and, when b is nonzero, it is the only invariant line</title></svg>
+    <div class="ss-panel" id="w-ssrep-panel">
+      <div id="w-ssrep-mat"></div>
+      <div id="w-ssrep-trace" class="ss-fixed"></div>
+      <div id="w-ssrep-ss"></div>
+    </div>
+  </div>
   <div class="readout" id="w-ssrep-out"></div>
 </div>
+<p>The line $\langle e_1\rangle$ is invariant for every $b$, so $\rho$ is always reducible. For $b \neq 0$ it is the <em>only</em> invariant line: the matrix is a Jordan block, there is no invariant complement, and $\rho$ is <strong>indecomposable</strong> without being irreducible. With a repeated eigenvalue the only semisimple matrices are the scalars $a\cdot I$, which the slider reaches exactly at $b = 0$. The trace $2a$ and determinant $a^2$ never move, because the trace is additive on $0 \to \langle e_1\rangle \to \rho \to \rho/\langle e_1\rangle \to 0$, so Frobenius cannot tell $\rho$ from $\rho^{\mathrm{ss}} = \operatorname{diag}(a,a)$.</p>
+<p>One matrix with a repeated eigenvalue is the cleanest picture, but non-semisimplicity belongs to the whole family $\{\rho(g)\}$. A non-split extension $0 \to \chi_1 \to \rho \to \chi_2 \to 0$ of distinct characters, with class in $\operatorname{Ext}^1(\chi_2,\chi_1) = H^1(G_\mathbb{Q}, \chi_1\chi_2^{-1})$, is reducible and indecomposable too: each $\rho(g)$ with $\chi_1(g) \neq \chi_2(g)$ is diagonalizable on its own, but no one basis diagonalizes them all, and $\rho$ has exactly the traces of $\chi_1 \oplus \chi_2$. Brauer–Nesbitt (a semisimple representation is determined by its characteristic polynomials) and Chebotarev (Frobenius elements at unramified primes are dense) are what turn this blindness into the rigidity statement above.</p>
 
 <!-- callback-auto-begin -->
 <aside class="callback">
@@ -448,19 +531,30 @@ $$ \tr\rho_{f,\lambda}(\mathrm{Frob}_p) \;=\; a_p(f), \qquad \det\rho_{f,\lambda
 <h2>9. Inertia, ramification, and the conductor</h2>
 <p>Fix a prime $p$ and an embedding $\bar{\mathbb{Q}} \hookrightarrow \bar{\mathbb{Q}}_p$. Inside the decomposition group $D_p \subset G_\mathbb{Q}$ sits the <strong>inertia subgroup</strong> $I_p$, the kernel of $D_p \twoheadrightarrow \Gal(\bar{\mathbb{F}}_p/\mathbb{F}_p)$. A representation $\rho: G_\mathbb{Q} \to \mathrm{GL}_n(K)$ is <strong>unramified at $p$</strong> when $\rho(I_p) = 1$; only in that case does $\rho(\mathrm{Frob}_p)$ make sense as a well-defined conjugacy class, so the Frobenius machinery of §5 only applies at unramified primes.</p>
 <p>For the bad primes, the <strong>Artin conductor exponent</strong> $f_p(\rho) = \dim(V) - \dim(V^{I_p}) + \text{(wild term)}$ quantifies how badly $\rho$ is ramified at $p$: the first piece counts missing inertia invariants (the tame drop), the wild term measures higher ramification. The global <strong>conductor</strong> is the product $N(\rho) = \prod_p p^{f_p(\rho)}$, supported on the finitely many ramified primes. For an elliptic curve $E/\mathbb{Q}$ the conductor $N_E$ satisfies $f_p = 1$ at primes of multiplicative reduction and $f_p \ge 2$ at primes of additive reduction, matching the conductor that appears in the $L$-function of $E$.</p>
+<p>In the widget, each button is an elliptic curve, labelled by its conductor; the table rebuilds that number from the bad primes. Before you open 27a and 32a, predict whether the drop $2 - \dim V^{I_p}$ alone accounts for their exponents.</p>
 
 <div class="widget" id="w-grcond">
-  <div class="hd"><div class="ttl">Inertia and the conductor: f_p = dim V − dim V^{I_p} + wild</div><div class="hint">pick a curve; reduction type at each bad prime fixes f_p and the conductor N</div></div>
+  <div class="hd"><div class="ttl">Inertia and the conductor: $f_p = \dim V - \dim V^{I_p} + \delta_p$</div><div class="hint">pick a curve: where $f_p$ exceeds $2 - \dim V^{I_p}$, the gap is the wild term $\delta_p$</div></div>
   <div class="row" id="w-grcond-btns">
+    <label>curve:</label>
     <button type="button" data-c="11a" class="active" aria-pressed="true">11a</button>
     <button type="button" data-c="14a" class="" aria-pressed="false">14a</button>
     <button type="button" data-c="20a" class="" aria-pressed="false">20a</button>
     <button type="button" data-c="27a" class="" aria-pressed="false">27a</button>
     <button type="button" data-c="32a" class="" aria-pressed="false">32a</button>
   </div>
-  <svg id="w-grcond-svg" viewBox="0 0 560 320" width="560" height="320" role="img" aria-label="Bad primes of an elliptic curve with their reduction type, inertia-invariant dimension, and conductor exponent, multiplying to the conductor N"><title>For each elliptic curve, a table of its bad primes p with reduction type, dim V to the I_p, conductor exponent f_p = 2 minus dim V to the I_p plus a wild term, and the product N = prod p to the f_p</title></svg>
+  <div class="gc-wrap">
+    <table class="gc-table" id="w-grcond-table">
+      <caption>Bad primes of $E$, for $V = V_\ell E$ ($\dim V = 2$, $\ell \neq p$): tame part $\varepsilon_p = 2 - \dim V^{I_p}$, wild part $\delta_p$, exponent $f_p = \varepsilon_p + \delta_p$</caption>
+      <thead><tr><th>$p$</th><th>reduction</th><th>$\dim V^{I_p}$</th><th>$\varepsilon_p$</th><th>$\delta_p$</th><th>$f_p$</th></tr></thead>
+      <tbody id="w-grcond-rows"></tbody>
+    </table>
+  </div>
+  <div class="gc-total" id="w-grcond-total"></div>
   <div class="readout" id="w-grcond-out"></div>
 </div>
+<p>Here $V = V_\ell E$ has dimension 2, so the tame part of the exponent is $\varepsilon_p = 2 - \dim V^{I_p}$, and the reduction type of $E$ at $p$ decides it (for $\ell \neq p$). Good reduction means $I_p$ acts trivially and $f_p = 0$. Multiplicative reduction means inertia acts through a single non-trivial unipotent block, fixing a line, so $f_p = 1$. Additive reduction means inertia fixes no vector, so $\varepsilon_p = 2$. The Swan term $\delta_p$ is non-zero only when the ramification is <em>wild</em>, that is, when the wild inertia subgroup $P_p \subset I_p$ (its pro-$p$ part) acts non-trivially. For elliptic curves that can happen only at $p = 2$ and $p = 3$, which is why 27a and 32a are the curves whose exponent exceeds 2; at $p \ge 5$ additive reduction always gives exactly $f_p = 2$.</p>
+<p>The exponent is computable, not folklore: Ogg's formula $f_p = v_p(\Delta_{\min}) + 1 - m_p$ ties it to the minimal discriminant and the number $m_p$ of irreducible components of the special fibre of the minimal regular model. The product $N(E) = \prod_p p^{f_p}$ is the level of $L(E,s)$ and, by modularity, the level of the weight-2 newform attached to $E$.</p>
 
 <!-- callback-auto-begin -->
 <aside class="callback">
@@ -479,18 +573,17 @@ $$ \tr\rho_{f,\lambda}(\mathrm{Frob}_p) \;=\; a_p(f), \qquad \det\rho_{f,\lambda
   const text = root.querySelector('#pf-text');
   const btns = root.querySelectorAll('button[data-pf]');
   let mode = 'all';
-  const TX = s => String(s).replace(/[$]/g,'').replace(/\\mu/g,'μ').replace(/\\ell/g,'ℓ').replace(/\\to/g,'→').replace(/\\times/g,'×').replace(/\\widehat\\{([^{}]*)\\}/g,'$1').replace(/\\widehat/g,'').replace(/\\mathbb\\{([A-Za-z])\\}/g,function(m,c){return ({N:'ℕ',Z:'ℤ',Q:'ℚ',R:'ℝ',C:'ℂ',H:'ℍ',P:'ℙ',F:'𝔽',A:'𝔸',G:'𝔾'})[c]||c;}).replace(/\\(?:mathrm|mathcal|mathfrak|text|operatorname)\\{([^}]*)\\}/g,'$1').replace(/\\([A-Za-z]+)/g,'$1').replace(/[{}]/g,'').replace(/ {2,}/g,' ');
 
   const layouts = {
     all: {
       text: "$G_\\mathbb{Q}$ surjects onto every finite Galois group $\\Gal(K/\\mathbb{Q})$. Reading the diagram downward is a tower of quotients; reading upward is the inverse limit.",
       nodes: [
-        {id:'G', x:410, y:40, label:'G_Q', big:true},
-        {id:'A', x:180, y:140, label:'Gal(Q(ζ₃)/Q)'},
-        {id:'B', x:410, y:140, label:'Gal(Q(√2)/Q)'},
-        {id:'C', x:640, y:140, label:'Gal(splitting x³−2)/Q)'},
-        {id:'D', x:260, y:240, label:'Z/2'},
-        {id:'E', x:410, y:240, label:'Z/2'},
+        {id:'G', x:410, y:40, label:'G_{ℚ}', big:true},
+        {id:'A', x:180, y:140, label:'Gal(ℚ(ζ₃)/ℚ)'},
+        {id:'B', x:410, y:140, label:'Gal(ℚ(√2)/ℚ)'},
+        {id:'C', x:640, y:140, label:'Gal(ℚ(∛2, ζ₃)/ℚ)'},
+        {id:'D', x:260, y:240, label:'ℤ/2'},
+        {id:'E', x:410, y:240, label:'ℤ/2'},
         {id:'F', x:560, y:240, label:'S₃'},
         {id:'tr', x:410, y:300, label:'{1}'}
       ],
@@ -499,22 +592,22 @@ $$ \tr\rho_{f,\lambda}(\mathrm{Frob}_p) \;=\; a_p(f), \qquad \det\rho_{f,\lambda
     abelian: {
       text: "The maximal abelian quotient $G_\\mathbb{Q}^{ab}$ is $\\widehat{\\mathbb{Z}}^\\times$, via the cyclotomic tower (Kronecker–Weber). Every 1-d Galois representation factors through this quotient.",
       nodes: [
-        {id:'G', x:410, y:40, label:'G_Q', big:true},
-        {id:'Gab', x:410, y:140, label:'G_Q^ab ≅ Ẑ^×'},
-        {id:'A1', x:220, y:240, label:'(Z/5)^×'},
-        {id:'A2', x:400, y:240, label:'(Z/7)^×'},
-        {id:'A3', x:580, y:240, label:'(Z/11)^×'}
+        {id:'G', x:410, y:40, label:'G_{ℚ}', big:true},
+        {id:'Gab', x:410, y:140, label:'Gal(ℚ^{ab}/ℚ) ≅ ℤ̂^{×}'},
+        {id:'A1', x:220, y:240, label:'(ℤ/5)^{×}'},
+        {id:'A2', x:400, y:240, label:'(ℤ/7)^{×}'},
+        {id:'A3', x:580, y:240, label:'(ℤ/11)^{×}'}
       ],
       edges: [['G','Gab'],['Gab','A1'],['Gab','A2'],['Gab','A3']]
     },
     cyclo: {
       text: "The cyclotomic tower $\\mathbb{Q}(\\mu_{\\ell^n})$ has $\\Gal = (\\mathbb{Z}/\\ell^n)^\\times$. Taking the limit gives the cyclotomic character $G_\\mathbb{Q} \\to \\mathbb{Z}_\\ell^\\times$.",
       nodes: [
-        {id:'G', x:410, y:40, label:'G_Q', big:true},
-        {id:'Z', x:410, y:140, label:'Z_ℓ^×'},
-        {id:'n3', x:410, y:210, label:'(Z/ℓ³)^×'},
-        {id:'n2', x:410, y:260, label:'(Z/ℓ²)^×'},
-        {id:'n1', x:410, y:310, label:'(Z/ℓ)^×'}
+        {id:'G', x:410, y:40, label:'G_{ℚ}', big:true},
+        {id:'Z', x:410, y:140, label:'ℤ_{ℓ}^{×}'},
+        {id:'n3', x:410, y:210, label:'(ℤ/ℓ³)^{×}'},
+        {id:'n2', x:410, y:260, label:'(ℤ/ℓ²)^{×}'},
+        {id:'n1', x:410, y:310, label:'(ℤ/ℓ)^{×}'}
       ],
       edges: [['G','Z'],['Z','n3'],['n3','n2'],['n2','n1']]
     }
@@ -523,21 +616,21 @@ $$ \tr\rho_{f,\lambda}(\mathrm{Frob}_p) \;=\; a_p(f), \qquad \det\rho_{f,\lambda
   function render(){
     svg.innerHTML = '';
     const L = layouts[mode];
-    text.textContent = TX(L.text);
+    setMathHTML(text, L.text);
     for(const [from, to] of L.edges){
       const a = L.nodes.find(n=>n.id===from), b = L.nodes.find(n=>n.id===to);
       drawArrow(svg, [a.x, a.y+18], [b.x, b.y-18], {markerId:'pf-arr', color:'var(--line)', pad1:2, pad2:2});
     }
     for(const n of L.nodes){
-      const r = n.big ? 26 : 18;
-      const w = Math.max(n.label.length*7+18, r*2+4);
-      svg.appendChild(SVG('rect', {x:n.x-w/2, y:n.y-r*0.7, width:w, height:r*1.4, rx:6,
+      const r = n.big ? 28 : 20;
+      // label first, so the box can be sized to the label's rendered width
+      const t = svgMath(svg, {x:n.x, y:n.y+5, 'text-anchor':'middle', 'font-size':n.big?20:16,
+        fill: n.big?'var(--yellow)':'var(--ink)', 'font-weight':600}, n.label);
+      const tw = t.getBBox ? t.getBBox().width : n.label.length*8;
+      const w = Math.max(tw+20, r*2+4);
+      svg.insertBefore(SVG('rect', {x:n.x-w/2, y:n.y-r*0.7, width:w, height:r*1.4, rx:6,
         fill: n.big ? 'var(--panel2)' : 'var(--panel)',
-        stroke: n.big ? 'var(--yellow)' : 'var(--blue)', 'stroke-width':1.5}));
-      const t = SVG('text', {x:n.x, y:n.y+4, 'text-anchor':'middle', 'font-size':n.big?15:12,
-        fill: n.big?'var(--yellow)':'var(--ink)', 'font-weight':600});
-      t.textContent = n.label;
-      svg.appendChild(t);
+        stroke: n.big ? 'var(--yellow)' : 'var(--blue)', 'stroke-width':1.5}), t);
     }
   }
 
@@ -561,12 +654,12 @@ $$ \tr\rho_{f,\lambda}(\mathrm{Frob}_p) \;=\; a_p(f), \qquad \det\rho_{f,\lambda
   let field = 'Ql';
 
   const info = {
-    C:  {target:'GL_n(C)', label:'Artin', color:'var(--violet)',
-         note:"Classical (complex) representation. Factors through a finite quotient. Image is finite. Conjectural Artin L-functions."},
-    Ql: {target:'GL_n(Q̄_ℓ)', label:'ℓ-adic', color:'var(--yellow)',
-         note:"The workhorse. Comes from ℓ-adic étale cohomology of algebraic varieties. Image need NOT be finite. Used for elliptic curves, modular forms."},
-    Fl: {target:'GL_n(F̄_ℓ)', label:'mod ℓ', color:'var(--pink)',
-         note:"Reduction of an ℓ-adic representation mod ℓ. Image always finite. Serre's conjecture (now Khare–Wintenberger's theorem): every odd, absolutely irreducible, 2-d mod-ℓ representation of G_Q is modular."}
+    C:  {target:'GL_{n}(ℂ)', label:'Artin', color:'var(--violet)',
+         note:"An Artin representation factors through a finite quotient $\\Gal(L/\\mathbb{Q})$, so its image is finite."},
+    Ql: {target:'GL_{n}(ℚ̄_{ℓ})', label:'ℓ-adic', color:'var(--yellow)',
+         note:"An $\\ell$-adic representation, the kind étale cohomology produces (Tate modules, modular forms); its image can be infinite."},
+    Fl: {target:'GL_{n}(𝔽̄_{ℓ})', label:'mod ℓ', color:'var(--pink)',
+         note:"A mod-$\\ell$ representation, such as the reduction of an $\\ell$-adic one; its image is always finite. Serre's conjecture, now the Khare–Wintenberger theorem, says every odd, absolutely irreducible 2-dimensional one is modular."}
   };
 
   function render(){
@@ -574,10 +667,8 @@ $$ \tr\rho_{f,\lambda}(\mathrm{Frob}_p) \;=\; a_p(f), \qquad \det\rho_{f,\lambda
     // G_Q box
     svg.appendChild(SVG('rect', {x:60, y:90, width:160, height:60, rx:8,
       fill:'var(--panel2)', stroke:'var(--blue)', 'stroke-width':1.6}));
-    const t1 = SVG('text', {x:140, y:115, 'text-anchor':'middle', 'font-size':18, fill:'var(--ink)', 'font-weight':600});
-    t1.textContent = 'G_Q';
-    svg.appendChild(t1);
-    const t1s = SVG('text', {x:140, y:138, 'text-anchor':'middle', 'font-size':11, fill:'var(--mute)'});
+    svgMath(svg, {x:140, y:115, 'text-anchor':'middle', 'font-size':18, fill:'var(--ink)', 'font-weight':600}, 'G_{ℚ}');
+    const t1s = SVG('text', {x:140, y:138, 'text-anchor':'middle', 'font-size':12, fill:'var(--mute)'});
     t1s.textContent = 'absolute Galois group';
     svg.appendChild(t1s);
 
@@ -585,15 +676,13 @@ $$ \tr\rho_{f,\lambda}(\mathrm{Frob}_p) \;=\; a_p(f), \qquad \det\rho_{f,\lambda
     // target box
     svg.appendChild(SVG('rect', {x:460, y:90, width:220, height:60, rx:8,
       fill:'var(--panel2)', stroke:I.color, 'stroke-width':1.6}));
-    const t2 = SVG('text', {x:570, y:115, 'text-anchor':'middle', 'font-size':18, fill:'var(--ink)', 'font-weight':600});
-    t2.textContent = I.target;
-    svg.appendChild(t2);
-    const t2s = SVG('text', {x:570, y:138, 'text-anchor':'middle', 'font-size':11, fill:'var(--mute)'});
+    svgMath(svg, {x:570, y:115, 'text-anchor':'middle', 'font-size':18, fill:'var(--ink)', 'font-weight':600}, I.target);
+    const t2s = SVG('text', {x:570, y:138, 'text-anchor':'middle', 'font-size':12, fill:'var(--mute)'});
     t2s.textContent = I.label + ' representation';
     svg.appendChild(t2s);
 
     drawArrow(svg, [220, 120], [460, 120], {markerId:'rep-'+field, color:I.color, label:'ρ', width:2, pad1:4, pad2:4});
-    text.textContent = I.note;
+    setMathHTML(text, I.note);
   }
 
   btns.forEach(b => b.addEventListener('click', () => {
@@ -624,20 +713,18 @@ $$ \tr\rho_{f,\lambda}(\mathrm{Frob}_p) \;=\; a_p(f), \qquad \det\rho_{f,\lambda
     svg.innerHTML = '';
     const ell = parseInt(elSel.value,10);
     const n = parseInt(nRng.value,10);
-    nLab.textContent = 'n=' + n;
+    nLab.textContent = String(n);
     const N = Math.pow(ell,n);
     let a = parseInt(aIn.value,10);
     if(!Number.isFinite(a)) a = 1;
     // nearest valid a (coprime to ell)
     if(a % ell === 0){ a = a+1; aIn.value = a; }
     const amod = mod(a, N);
-    aHint.textContent = "σ acts by ζ ↦ ζ^" + a + " (must be coprime to " + ell + "; mod " + N + " → " + amod + ")";
+    setMathHTML(aHint, "$\\sigma\\colon \\zeta \\mapsto \\zeta^{" + amod + "}$ (an integer prime to $" + ell + "$, read mod $" + N + "$)");
 
     const cx = 360, cy = 150, R = 110;
     // outer title
-    const tt = SVG('text',{x:cx, y:28, 'text-anchor':'middle', 'font-size':14, fill:'var(--yellow)'});
-    tt.textContent = 'μ_'+N+' : '+N+' points';
-    svg.appendChild(tt);
+    svgMath(svg, {x:cx, y:28, 'text-anchor':'middle', 'font-size':15, fill:'var(--yellow)'}, 'μ_{'+N+'}: the '+N+' roots of unity of order dividing '+N);
 
     // circle
     svg.appendChild(SVG('circle',{cx, cy, r:R, fill:'none', stroke:'var(--line)', 'stroke-width':1}));
@@ -662,17 +749,12 @@ $$ \tr\rho_{f,\lambda}(\mathrm{Frob}_p) \;=\; a_p(f), \qquad \det\rho_{f,\lambda
         fill: prim ? 'var(--yellow)' : 'var(--mute)', stroke:'var(--bg)', 'stroke-width':1}));
     }
     // center label
-    const c1 = SVG('text',{x:cx, y:cy-6, 'text-anchor':'middle', 'font-size':13, fill:'var(--mute)'});
-    c1.textContent = 'ζ ↦ ζ^'+amod;
-    svg.appendChild(c1);
-    const c2 = SVG('text',{x:cx, y:cy+12, 'text-anchor':'middle', 'font-size':12, fill:'var(--mute)'});
-    c2.textContent = '(Z/'+N+')^× has φ('+N+')='+phi(N)+' units';
-    svg.appendChild(c2);
+    svgMath(svg, {x:cx, y:cy-6, 'text-anchor':'middle', 'font-size':15, fill:'var(--ink)', class:'halo'}, 'ζ ↦ ζ^{'+amod+'}');
+    svgMath(svg, {x:cx, y:cy+16, 'text-anchor':'middle', 'font-size':14, fill:'var(--mute)', class:'halo'}, '(ℤ/'+N+')^{×} has φ('+N+') = '+phi(N)+' units');
 
-    const isUnit = (gcd(amod, N) === 1);
-    text.textContent = isUnit
-      ? "Valid χ(σ) = "+amod+" ∈ (Z/"+N+")^×. On the "+N+"-th roots of unity, σ permutes ζ^k to ζ^("+amod+"·k mod "+N+"). Yellow dots are primitive roots; gray dots are higher-order fixed loci."
-      : "NOT a unit: "+amod+" shares a factor with "+N+", so this is not a Galois action on μ_"+N+".";
+    // a was nudged off multiples of ell above, so amod is always a unit mod N
+    setMathHTML(text, "$\\chi(\\sigma) = " + amod + " \\in (\\mathbb{Z}/" + N + ")^\\times$ sends $\\zeta^k \\mapsto \\zeta^{" + amod + "k}$: the " + phi(N)
+      + " primitive roots (yellow) are permuted among themselves, and so are the " + (N - phi(N)) + " roots of smaller order (grey).");
   }
 
   function phi(n){
@@ -720,9 +802,13 @@ $$ \tr\rho_{f,\lambda}(\mathrm{Frob}_p) \;=\; a_p(f), \qquad \det\rho_{f,\lambda
       svg.appendChild(SVG('rect',{x:cx-80, y:cy-80, width:160, height:160, rx:6,
         fill: isActive ? 'var(--panel2)' : 'var(--panel)',
         stroke: isActive ? 'var(--yellow)' : 'var(--line)', 'stroke-width':isActive?2:1}));
-      // lattice of Ni × Ni
+      // lattice of Ni × Ni; past 27 × 27 the dots would merge into a solid block,
+      // so the panel says how many points there are instead of drawing them
       const step = 140/(Ni);
-      for(let a=0;a<Ni;a++) for(let b=0;b<Ni;b++){
+      if(Ni > 27){
+        svg.appendChild(SVG('text',{x:cx, y:cy-6, 'text-anchor':'middle', 'font-size':14, fill:'var(--ink)'})).textContent = (Ni*Ni) + ' points:';
+        svg.appendChild(SVG('text',{x:cx, y:cy+14, 'text-anchor':'middle', 'font-size':14, fill:'var(--mute)'})).textContent = 'too dense to draw';
+      } else for(let a=0;a<Ni;a++) for(let b=0;b<Ni;b++){
         const x = cx - 70 + step*a + step/2;
         const y = cy - 70 + step*b + step/2;
         const r = isActive ? 2.5 : 1.8;
@@ -733,8 +819,8 @@ $$ \tr\rho_{f,\lambda}(\mathrm{Frob}_p) \;=\; a_p(f), \qquad \det\rho_{f,\lambda
         fill: isActive ? 'var(--yellow)' : 'var(--ink)', 'font-weight':600});
       t.textContent = labels[i] + ' (' + Ni + '×' + Ni + ')';
       svg.appendChild(t);
-      const t2 = SVG('text',{x:cx, y:cy+118, 'text-anchor':'middle', 'font-size':11, fill:'var(--mute)'});
-      t2.textContent = '≅ (Z/' + Ni + ')²';
+      const t2 = SVG('text',{x:cx, y:cy+120, 'text-anchor':'middle', 'font-size':13, fill:'var(--mute)'});
+      t2.textContent = '≅ (ℤ/' + Ni + ')²';
       svg.appendChild(t2);
     }
 
@@ -745,18 +831,15 @@ $$ \tr\rho_{f,\lambda}(\mathrm{Frob}_p) \;=\; a_p(f), \qquad \det\rho_{f,\lambda
       {color:'var(--cyan)', markerId:'tt-2', pad1:2, pad2:2, label:'[ℓ]', width:1.8});
 
     // limit label
-    const lim = SVG('text',{x:390, y:40, 'text-anchor':'middle', 'font-size':15, fill:'var(--violet)', 'font-weight':600});
-    lim.textContent = 'T_ℓ E = lim← E[ℓⁿ] ≅ Z_ℓ²';
-    svg.appendChild(lim);
-    const lim2 = SVG('text',{x:390, y:60, 'text-anchor':'middle', 'font-size':12, fill:'var(--mute)'});
-    lim2.textContent = 'ρ_{E,ℓ}: G_Q → GL₂(Z_ℓ)';
-    svg.appendChild(lim2);
-    const lim3 = SVG('text',{x:720, y:45, 'text-anchor':'middle', 'font-size':12, fill:'var(--mute)'});
+    // "lim" with a left arrow beneath it is the plain-text form of the inverse limit
+    svgMath(svg, {x:390, y:40, 'text-anchor':'middle', 'font-size':16, fill:'var(--violet)', 'font-weight':600}, 'T_{ℓ}E = lim_{⟵} E[ℓⁿ] ≅ ℤ_{ℓ}^{2}');
+    svgMath(svg, {x:390, y:64, 'text-anchor':'middle', 'font-size':14, fill:'var(--mute)'}, 'ρ_{E,ℓ} : G_{ℚ} → GL₂(ℤ_{ℓ})');
+    const lim3 = SVG('text',{x:720, y:45, 'text-anchor':'middle', 'font-size':13, fill:'var(--mute)'});
     lim3.textContent = '···';
     svg.appendChild(lim3);
 
-    text.textContent = "Level " + lvl + ": E[ℓ^" + lvl + "] ≅ (Z/" + N + ")² has " + (N*N)
-      + " torsion points. Galois acts linearly, giving a continuous ρ: G_Q → GL₂(Z/" + N + "). Taking the inverse limit over all levels recovers ρ_{E,ℓ}.";
+    setMathHTML(text, "$E[" + ell + "^" + lvl + "] \\cong (\\mathbb{Z}/" + N + ")^2$ has " + (N*N)
+      + " points, and $G_\\mathbb{Q}$ acts on them through $\\mathrm{GL}_2(\\mathbb{Z}/" + N + ")$. The inverse limit over all levels is $\\rho_{E," + ell + "}$.");
   }
 
   btns.forEach(b => b.addEventListener('click', () => {
@@ -797,20 +880,18 @@ $$ \tr\rho_{f,\lambda}(\mathrm{Frob}_p) \;=\; a_p(f), \qquad \det\rho_{f,\lambda
     const p = parseInt(pSel.value,10);
     updateRange();
     const a = clampA(parseInt(aR.value,10), p);
-    aLab.textContent = 'a='+a;
+    aLab.textContent = fmtInt(a);
 
     // LEFT: matrix box
     const mx = 170, my = 170;
     svg.appendChild(SVG('rect',{x:mx-120, y:my-90, width:240, height:180, rx:8,
       fill:'var(--panel2)', stroke:'var(--yellow)', 'stroke-width':1.5}));
-    const tt = SVG('text',{x:mx, y:my-60, 'text-anchor':'middle', 'font-size':13, fill:'var(--mute)'});
-    tt.textContent = 'representative of ρ(Frob_p)';
-    svg.appendChild(tt);
+    svgMath(svg, {x:mx, y:my-60, 'text-anchor':'middle', 'font-size':14, fill:'var(--mute)'}, 'a representative of ρ(Frob_{p})');
     // choose rational conjugacy-class representative with tr=a, det=p
     // use companion matrix [[0,-p],[1,a]] so tr = a, det = p
     const rows = [
-      ['0', String(-p)],
-      ['1', String(a)]
+      ['0', fmtInt(-p)],
+      ['1', fmtInt(a)]
     ];
     for(let r=0;r<2;r++) for(let c=0;c<2;c++){
       const x = mx - 55 + c*70, y = my - 20 + r*42;
@@ -830,23 +911,18 @@ $$ \tr\rho_{f,\lambda}(\mathrm{Frob}_p) \;=\; a_p(f), \qquad \det\rho_{f,\lambda
     // RIGHT: characteristic polynomial + eigenvalues
     const rx = 550, ry = 80;
     const chrt = SVG('text',{x:rx, y:ry, 'text-anchor':'middle', 'font-size':16, fill:'var(--yellow)', 'font-weight':600});
-    chrt.textContent = "char poly: t² − "+a+"t + "+p;
+    chrt.textContent = 'char poly: t²' + signedTerm(-a, 't') + ' + ' + p;
     svg.appendChild(chrt);
 
-    // eigenvalues
+    // eigenvalues: |a| ≤ ⌊2√p⌋ < 2√p because 4p is never a square, so the
+    // discriminant a² − 4p is always negative and the roots a/2 ± i√(4p − a²)/2
+    // are complex conjugates
     const disc = a*a - 4*p;
-    let ev = '';
-    let complex = false;
-    if(disc >= 0){
-      const s = Math.sqrt(disc);
-      ev = 'α = ' + ((a+s)/2).toFixed(3) + ', β = ' + ((a-s)/2).toFixed(3);
-    } else {
-      const s = Math.sqrt(-disc);
-      ev = 'α = ' + (a/2).toFixed(3) + ' + ' + (s/2).toFixed(3) + 'i,  β = conj';
-      complex = true;
-    }
-    const ep = SVG('text',{x:rx, y:ry+26, 'text-anchor':'middle', 'font-size':13, fill:'var(--ink)', 'font-family':'ui-monospace,monospace'});
-    ep.textContent = ev;
+    const im = Math.sqrt(-disc)/2;
+    const re = a/2;
+    const reTxt = (re < 0 ? '−' : '') + Math.abs(re).toFixed(1) + ' ';
+    const ep = SVG('text',{x:rx, y:ry+28, 'text-anchor':'middle', 'font-size':15, fill:'var(--ink)'});
+    ep.textContent = 'α, ᾱ = ' + (re === 0 ? '±' : reTxt + '± ') + im.toFixed(2) + 'i';
     svg.appendChild(ep);
 
     // circle of radius √p
@@ -854,31 +930,21 @@ $$ \tr\rho_{f,\lambda}(\mathrm{Frob}_p) \;=\; a_p(f), \qquad \det\rho_{f,\lambda
     svg.appendChild(SVG('circle',{cx, cy, r:R, fill:'none', stroke:'var(--line)', 'stroke-width':1, 'stroke-dasharray':'4 4'}));
     svg.appendChild(SVG('line',{x1:cx-R-10, y1:cy, x2:cx+R+10, y2:cy, stroke:'var(--line)', 'stroke-width':0.5}));
     svg.appendChild(SVG('line',{x1:cx, y1:cy-R-10, x2:cx, y2:cy+R+10, stroke:'var(--line)', 'stroke-width':0.5}));
-    const rlab = SVG('text',{x:cx+R+14, y:cy+4, 'text-anchor':'start', 'font-size':11, fill:'var(--mute)'});
-    rlab.textContent = '|α|=√p='+Math.sqrt(p).toFixed(2);
+    const rlab = SVG('text',{x:cx+R+14, y:cy+4, 'text-anchor':'start', 'font-size':13, fill:'var(--mute)'});
+    rlab.textContent = '|α| = √p = '+Math.sqrt(p).toFixed(2);
     svg.appendChild(rlab);
 
     // plot eigenvalues
     const sp = Math.sqrt(p);
-    let a1, a2;
-    if(complex){
-      const s = Math.sqrt(-disc)/2;
-      a1 = {re: a/2, im: s};
-      a2 = {re: a/2, im: -s};
-    } else {
-      const s = Math.sqrt(disc);
-      a1 = {re: (a+s)/2, im:0};
-      a2 = {re: (a-s)/2, im:0};
-    }
+    const a1 = {re, im}, a2 = {re, im:-im};
     for(const pt of [a1,a2]){
       const sx = cx + R * pt.re / sp;
       const sy = cy - R * pt.im / sp;
       svg.appendChild(SVG('circle',{cx:sx, cy:sy, r:5, fill:'var(--yellow)', stroke:'var(--bg)', 'stroke-width':1.5}));
     }
 
-    text.textContent = "Representative matrix with trace " + a + " and determinant " + p + ". Characteristic polynomial t² − " + a + "t + " + p + ". "
-      + (complex ? "Complex-conjugate eigenvalues, both of modulus √p." : "Real eigenvalues (only possible when a² = 4p, i.e. on the boundary).")
-      + "  |a| ≤ 2√p = " + (2*Math.sqrt(p)).toFixed(2) + ".";
+    setMathHTML(text, "Trace $" + a + "$ and determinant $" + p + "$ give $t^2" + signedTerm(-a, 't', '-') + " + " + p
+      + "$, with roots $\\alpha, \\bar\\alpha = " + (re === 0 ? "" : re.toFixed(1) + " ") + "\\pm " + im.toFixed(2) + "i$ on the circle $|z| = \\sqrt{" + p + "}$.");
   }
 
   pSel.addEventListener('change', render);
@@ -911,7 +977,6 @@ $$ \tr\rho_{f,\lambda}(\mathrm{Frob}_p) \;=\; a_p(f), \qquad \det\rho_{f,\lambda
     return n;
   }
 
-  // detect discriminant zero by a crude scan: if point count matches degenerate pattern, skip
   const curves = {
     A: {label:'y² = x³ − x', coeffs:{a4:-1}, badPrimes:[2]},
     B: {label:'y² + y = x³ − x²', coeffs:{a2:-1, a3:1}, badPrimes:[11]},
@@ -932,15 +997,13 @@ $$ \tr\rho_{f,\lambda}(\mathrm{Frob}_p) \;=\; a_p(f), \qquad \det\rho_{f,\lambda
     let maxAbs = 0;
     for(const p of ps){
       if(cur.badPrimes.includes(p)){ vals.push({p, ap:null}); continue; }
-      if(p>50){ vals.push({p, ap:null, skip:true}); continue; } // avoid slow point-count at large p in browser
       const np = countPts(p, cur.coeffs);
       const ap = p + 1 - np;
       vals.push({p, ap});
       if(Math.abs(ap) > maxAbs) maxAbs = Math.abs(ap);
     }
-    // for p>50 use Hasse bound as placeholder
-    for(const v of vals) if(v.skip) maxAbs = Math.max(maxAbs, 2*Math.sqrt(v.p));
-    if(maxAbs < 4) maxAbs = 4;
+    // scale to the Hasse envelope at the largest prime, so bars and envelope share an axis
+    maxAbs = Math.max(maxAbs, 2*Math.sqrt(ps[ps.length-1]));
 
     // axes
     const y0 = marT + plotH/2;
@@ -953,22 +1016,21 @@ $$ \tr\rho_{f,\lambda}(\mathrm{Frob}_p) \;=\; a_p(f), \qquad \det\rho_{f,\lambda
     for(let i=0;i<n;i++){
       const v = vals[i];
       const x = marL + plotW*(i+0.5)/n;
-      if(v.ap === null && !v.skip){
+      if(v.ap === null){
         // bad prime
-        svg.appendChild(SVG('rect',{x:x-bw/2, y:marT, width:bw, height:plotH, fill:'rgba(224,122,95,0.12)'}));
+        svg.appendChild(SVG('rect',{x:x-bw/2, y:marT, width:bw, height:plotH, fill:'var(--pink)', 'fill-opacity':0.15}));
         continue;
       }
-      if(v.skip) continue;
       const h = plotH/2 * (v.ap / maxAbs);
       svg.appendChild(SVG('rect',{x:x-bw/2, y: v.ap>=0 ? y0-h : y0, width:bw, height:Math.abs(h),
         fill: v.ap===0 ? 'var(--mute)' : (v.ap>0 ? 'var(--green)' : 'var(--pink)')}));
     }
     // selected prime labels
-    const pickLabels = [2,7,17,31,47];
+    const pickLabels = [2,13,31,53,73,97];
     for(let i=0;i<n;i++){
       if(!pickLabels.includes(ps[i])) continue;
       const x = marL + plotW*(i+0.5)/n;
-      const t = SVG('text',{x, y:H-marB+14, 'text-anchor':'middle', 'font-size':10, fill:'var(--mute)'});
+      const t = SVG('text',{x, y:H-marB+18, 'text-anchor':'middle', 'font-size':13, fill:'var(--mute)'});
       t.textContent = ps[i];
       svg.appendChild(t);
     }
@@ -990,14 +1052,16 @@ $$ \tr\rho_{f,\lambda}(\mathrm{Frob}_p) \;=\; a_p(f), \qquad \det\rho_{f,\lambda
     }
 
     // title
-    const tt = SVG('text',{x:W/2, y:20, 'text-anchor':'middle', 'font-size':13, fill:'var(--yellow)'});
-    tt.textContent = 'a_p for ' + cur.label + ' (red shade = bad reduction)';
-    svg.appendChild(tt);
+    svgMath(svg, {x:W/2, y:22, 'text-anchor':'middle', 'font-size':15, fill:'var(--yellow)'}, 'a_{p} for ' + cur.label + '   (shaded: bad reduction)');
 
-    // readout: list first few ap
-    const first = vals.filter(v=>v.ap!==null && !v.skip).slice(0, 10)
-      .map(v => 'a_'+v.p+'='+v.ap).join(', ');
-    text.textContent = first + '.  Dashed violet lines are the Hasse envelope ±2√p.';
+    // readout: the first values, and how close the curve comes to the Hasse bound
+    const good = vals.filter(v=>v.ap!==null);
+    const first = good.slice(0, 6).map(v => 'a_{' + v.p + '} = ' + v.ap).join(',\\ ');
+    let worst = good[0];
+    for(const v of good) if(Math.abs(v.ap)/Math.sqrt(v.p) > Math.abs(worst.ap)/Math.sqrt(worst.p)) worst = v;
+    const ratio = Math.abs(worst.ap)/(2*Math.sqrt(worst.p));
+    setMathHTML(text, '$' + first + ',\\ \\dots$ Every bar is inside $\\pm 2\\sqrt{p}$; the closest is $a_{' + worst.p + '} = ' + worst.ap
+      + '$, at ' + Math.round(100*ratio) + '% of the bound.');
   }
 
   curSel.addEventListener('change', render);
@@ -1032,30 +1096,25 @@ $$ \tr\rho_{f,\lambda}(\mathrm{Frob}_p) \;=\; a_p(f), \qquad \det\rho_{f,\lambda
     const p = parseInt(pSel.value,10);
     updateRange();
     const a = clampA(parseInt(aR.value,10), p);
-    aLab.textContent = 'a='+a;
+    aLab.textContent = fmtInt(a);
     const sp = Math.sqrt(p);
 
     const cx = 320, cy = 170, R = 120;
     // disk
-    svg.appendChild(SVG('circle',{cx, cy, r:R, fill:'rgba(88,196,221,0.06)', stroke:'var(--blue)', 'stroke-width':1.5, 'stroke-dasharray':'5 3'}));
+    svg.appendChild(SVG('circle',{cx, cy, r:R, fill:'var(--blue)', 'fill-opacity':0.06, stroke:'var(--blue)', 'stroke-width':1.5, 'stroke-dasharray':'5 3'}));
     // axes
     svg.appendChild(SVG('line',{x1:cx-R-30, y1:cy, x2:cx+R+30, y2:cy, stroke:'var(--line)', 'stroke-width':1}));
     svg.appendChild(SVG('line',{x1:cx, y1:cy-R-30, x2:cx, y2:cy+R+30, stroke:'var(--line)', 'stroke-width':1}));
-    svg.appendChild(SVG('text',{x:cx+R+20, y:cy+16, 'font-size':11, fill:'var(--mute)'}))
+    svg.appendChild(SVG('text',{x:cx+R+12, y:cy+18, 'font-size':13, fill:'var(--mute)'}))
       .textContent = 'Re';
+    svg.appendChild(SVG('text',{x:cx+8, y:cy-R-16, 'font-size':13, fill:'var(--mute)'}))
+      .textContent = 'Im';
 
-    // eigenvalues
+    // eigenvalues: |a| ≤ ⌊2√p⌋ < 2√p (4p is never a square), so a² − 4p < 0
+    // and they are always the complex-conjugate pair a/2 ± i√(4p − a²)/2
     const disc = a*a - 4*p;
-    let a1, a2;
-    if(disc >= 0){
-      const s = Math.sqrt(disc);
-      a1 = {re:(a+s)/2, im:0};
-      a2 = {re:(a-s)/2, im:0};
-    } else {
-      const s = Math.sqrt(-disc)/2;
-      a1 = {re:a/2, im:s};
-      a2 = {re:a/2, im:-s};
-    }
+    const s = Math.sqrt(-disc)/2;
+    const a1 = {re:a/2, im:s}, a2 = {re:a/2, im:-s};
     // mapping: unit circle of radius sp maps to radius R
     for(const [pt, col] of [[a1,'var(--yellow)'],[a2,'var(--pink)']]){
       const sx = cx + R * pt.re / sp;
@@ -1066,32 +1125,26 @@ $$ \tr\rho_{f,\lambda}(\mathrm{Frob}_p) \;=\; a_p(f), \qquad \det\rho_{f,\lambda
     }
 
     // label radius
-    const rlab = SVG('text',{x:cx+R*0.70, y:cy-R*0.70-6, 'text-anchor':'middle', 'font-size':11, fill:'var(--mute)'});
-    rlab.textContent = '|α|=√p='+sp.toFixed(2);
+    const rlab = SVG('text',{x:cx+R*0.72+4, y:cy+R*0.72+18, 'text-anchor':'start', 'font-size':13, fill:'var(--mute)'});
+    rlab.textContent = '|α| = √p = '+sp.toFixed(2);
     svg.appendChild(rlab);
 
     // text box on right
     const tx = 480;
     let ty = 70;
-    const add = (s, col='var(--ink)', sz=13) => {
-      const t = SVG('text',{x:tx, y:ty, 'font-size':sz, fill:col});
-      t.textContent = s; svg.appendChild(t); ty += sz+5;
+    const add = (str, col='var(--ink)', sz=14) => {
+      svgMath(svg, {x:tx, y:ty, 'font-size':sz, fill:col}, str);
+      ty += sz+8;
     };
-    add('p = ' + p, 'var(--yellow)', 14);
-    add('a_p = ' + a);
-    add('disc = a² − 4p = ' + disc);
+    add('p = ' + p, 'var(--yellow)', 15);
+    add('a_{p} = ' + fmtInt(a));
+    add('a_{p}^{2} − 4p = ' + fmtInt(disc));
     add('|α| = |β| = √p = ' + sp.toFixed(3));
-    add('α + β = ' + a);
-    add('α · β = ' + p);
-    if(disc < 0){
-      add('eigenvalues: complex conjugate', 'var(--cyan)', 12);
-    } else if(disc === 0){
-      add('repeated root (a²=4p; no integer solution for prime p)', 'var(--pink)', 12);
-    } else {
-      add('real eigenvalues — on circle boundary', 'var(--pink)', 12);
-    }
+    add('α + β = ' + fmtInt(a));
+    add('αβ = ' + p);
+    add('β = ᾱ (complex conjugates)', 'var(--cyan)', 13);
 
-    text.textContent = "The two Frobenius eigenvalues sit on the circle of radius √p in C. They are complex conjugates exactly when disc = a² − 4p < 0, which is the generic case.";
+    setMathHTML(text, "$a_p^2 - 4p = " + disc + " < 0$, so the eigenvalues are complex conjugates $\\alpha, \\bar\\alpha$, both on the circle $|z| = \\sqrt{" + p + "}$.");
   }
 
   pSel.addEventListener('change', render);
@@ -1104,7 +1157,6 @@ $$ \tr\rho_{f,\lambda}(\mathrm{Frob}_p) \;=\; a_p(f), \qquad \det\rho_{f,\lambda
 /* =================== Widget 8 — Local L-factor =================== */
 (function(){
   const root = document.getElementById('w-lfac');
-  const svg = root.querySelector('svg');
   const pSel = root.querySelector('#lf-p');
   const aR = root.querySelector('#lf-a');
   const aLab = root.querySelector('#lf-alab');
@@ -1121,30 +1173,22 @@ $$ \tr\rho_{f,\lambda}(\mathrm{Frob}_p) \;=\; a_p(f), \qquad \det\rho_{f,\lambda
     aR.value = clampA(parseInt(aR.value,10), p);
   }
 
+  const rowsEl = root.querySelector('#lf-rows');
+
   function render(){
-    svg.innerHTML = '';
     const p = parseInt(pSel.value,10);
     updateRange();
     const a = clampA(parseInt(aR.value,10), p);
-    aLab.textContent = 'a='+a;
-
-    const rows = [
-      {y:40,  col:'var(--blue)',   txt:'ρ(Frob_p)  ~  '+(a>=0?'[[α,0],[0,β]]':'[[α,0],[0,β]]')+'   with tr=α+β='+a+', αβ='+p},
-      {y:80,  col:'var(--violet)', txt:'1 − ρ(Frob_p)·p^(−s)  acts on V_ℓ E ⊗ C'},
-      {y:120, col:'var(--yellow)', txt:'det(1 − ρ(Frob_p)·p^(−s))  =  1 − a_p·p^(−s) + p·p^(−2s)'},
-      {y:160, col:'var(--green)',  txt:'L_p(E,s)  =  1 / (1 − '+a+'·p^(−s) + p^(1−2s))'}
-    ];
-    for(const r of rows){
-      svg.appendChild(SVG('rect',{x:20, y:r.y-18, width:680, height:32, rx:4, fill:'var(--panel2)', stroke:r.col, 'stroke-width':1}));
-      const t = SVG('text',{x:40, y:r.y+4, 'font-size':13, fill:r.col, 'font-family':'ui-monospace,monospace'});
-      t.textContent = r.txt;
-      svg.appendChild(t);
-    }
-    const tt = SVG('text',{x:360, y:220, 'text-anchor':'middle', 'font-size':13, fill:'var(--mute)'});
-    tt.textContent = 'L(E,s) = ∏_p L_p(E,s)   (Euler product, valid for Re(s) > 3/2 by Hasse)';
-    svg.appendChild(tt);
-
-    text.textContent = "The local L-factor at a good prime is the reciprocal of the characteristic polynomial of Frobenius, evaluated at t = p^(−s). The global L-function is the product over all primes.";
+    aLab.textContent = fmtInt(a);
+    // 1 − a·p^{−s} + p^{1−2s} with the numbers in, the a-term written as a person writes it
+    const c = -a, mid = c === 0 ? '' : (c < 0 ? ' - ' : ' + ') + (Math.abs(c) === 1 ? '' : Math.abs(c) + '\\cdot ') + p + '^{-s}';
+    const factor = '1' + mid + ' + ' + p + '^{1-2s}';
+    setMathHTML(rowsEl,
+      '<div class="lf-row lf-blue">$\\rho(\\mathrm{Frob}_{' + p + '}) \\sim \\begin{pmatrix}\\alpha & 0\\\\ 0 & \\beta\\end{pmatrix}$, with $\\alpha + \\beta = a_{' + p + '} = ' + a + '$ and $\\alpha\\beta = ' + p + '$</div>'
+      + '<div class="lf-row lf-violet">$1 - \\rho(\\mathrm{Frob}_{' + p + '})\\,' + p + '^{-s} \\sim \\begin{pmatrix}1 - \\alpha\\,' + p + '^{-s} & 0\\\\ 0 & 1 - \\beta\\,' + p + '^{-s}\\end{pmatrix}$</div>'
+      + '<div class="lf-row lf-yellow">$\\det\\big(1 - \\rho(\\mathrm{Frob}_{' + p + '})\\,' + p + '^{-s}\\big) = 1 - (\\alpha+\\beta)\\,' + p + '^{-s} + \\alpha\\beta\\,' + p + '^{-2s} = ' + factor + '$</div>'
+      + '<div class="lf-row lf-mute">$L(E,s) = \\prod_p L_p(E,s)$, an Euler product converging for $\\operatorname{Re}(s) > 3/2$ (by Hasse).</div>');
+    setMathHTML(text, '$L_{' + p + '}(E,s) = \\dfrac{1}{' + factor + '}$: only the middle coefficient moves with $a_{' + p + '}$; the $' + p + '^{1-2s}$ term is fixed by $\\det = ' + p + '$.');
   }
 
   pSel.addEventListener('change', render);
@@ -1164,25 +1208,28 @@ $$ \tr\rho_{f,\lambda}(\mathrm{Frob}_p) \;=\; a_p(f), \qquad \det\rho_{f,\lambda
   // curated first Fourier coefficients
   const forms = {
     N11: {
-      label:'f_{11} on Γ_0(11), weight 2',
+      label:'f_{11} on Γ_{0}(11), weight 2',
+      qexp:'f = q + Σ_{n≥2} a_{n} qⁿ',
       weight:2, N:11,
-      // a_p for p = 2,3,5,7,11,13,... (well-known)
+      // a_p for p = 2,3,5,7,13,... (well-known)
       ap:{2:-2, 3:-1, 5:1, 7:-2, 13:4, 17:-2, 19:0, 23:-1, 29:0, 31:7, 37:3, 41:-8, 43:-6, 47:8},
-      note:'Same a_p as the elliptic curve y² + y = x³ − x².'
+      note:'$f_{11}$ has the same $a_p$ as the elliptic curve $y^2 + y = x^3 - x^2$ of conductor 11, so their Galois representations have the same Frobenius traces.'
     },
     D12: {
       label:'Δ = η(τ)^{24}, weight 12, level 1',
+      qexp:'Δ = q + Σ_{n≥2} τ(n) qⁿ',
       weight:12, N:1,
       // Ramanujan τ function values
       ap:{2:-24, 3:252, 5:4830, 7:-16744, 11:534612, 13:-577738},
-      note:"Ramanujan's τ. Deligne proved |τ(p)| ≤ 2 p^(11/2)."
+      note:"Ramanujan's $\\tau(p)$ are the Frobenius traces of $\\rho_{\\Delta,\\ell}$, and Deligne's proof of the Weil conjectures gives $|\\tau(p)| \\le 2p^{11/2}$."
     },
     E4: {
-      label:'E_4 (Eisenstein, NOT cuspidal) weight 4, level 1',
+      label:'E_{4} (Eisenstein, not cuspidal), weight 4',
+      qexp:'E_{4}/240 = 1/240 + Σ_{n≥1} σ_{3}(n) qⁿ',
       weight:4, N:1,
-      // a_p(E_4) = 1 + p^3 if normalized that way; this is reducible
+      // normalized so a_1 = 1: a_p = σ_3(p) = 1 + p^3
       ap:{2:9, 3:28, 5:126, 7:344, 11:1332},
-      note:'Eisenstein series are not cuspidal — the attached Galois representation is REDUCIBLE, a sum of two 1-d characters.'
+      note:'$E_4$ is not a cusp form: its Galois representation is the reducible sum $1 \\oplus \\chi^3$ of two characters, with trace $1 + p^3 = \\sigma_3(p)$.'
     }
   };
 
@@ -1193,48 +1240,36 @@ $$ \tr\rho_{f,\lambda}(\mathrm{Frob}_p) \;=\; a_p(f), \qquad \det\rho_{f,\lambda
 
     // left: q-expansion
     svg.appendChild(SVG('rect',{x:30, y:30, width:330, height:260, rx:8, fill:'var(--panel2)', stroke:'var(--blue)', 'stroke-width':1.5}));
-    const t1 = SVG('text',{x:195, y:56, 'text-anchor':'middle', 'font-size':14, fill:'var(--yellow)', 'font-weight':600});
-    t1.textContent = F.label;
-    svg.appendChild(t1);
-    const t1b = SVG('text',{x:195, y:76, 'text-anchor':'middle', 'font-size':11, fill:'var(--mute)'});
-    t1b.textContent = 'f(q) = q + Σ a_n q^n';
-    svg.appendChild(t1b);
+    svgMath(svg, {x:195, y:56, 'text-anchor':'middle', 'font-size':14, fill:'var(--yellow)', 'font-weight':600}, F.label);
+    svgMath(svg, {x:195, y:82, 'text-anchor':'middle', 'font-size':15, fill:'var(--mute)'}, F.qexp);
 
     let y = 100;
     for(const [p, ap] of Object.entries(F.ap).slice(0, 8)){
-      const t = SVG('text',{x:60, y, 'font-size':13, fill:'var(--ink)', 'font-family':'ui-monospace,monospace'});
-      t.textContent = 'a_' + p + ' = ' + ap;
-      svg.appendChild(t);
+      svgMath(svg, {x:60, y, 'font-size':15, fill:'var(--ink)'}, 'a_{' + p + '} = ' + fmtInt(ap));
       y += 22;
     }
 
     // arrow to right
-    drawArrow(svg, [370, 160], [470, 160], {label:'ρ_f', color:'var(--yellow)', markerId:'de-arr', width:2, pad1:4, pad2:4});
+    drawArrow(svg, [370, 160], [470, 160], {label:'ρ', color:'var(--yellow)', markerId:'de-arr', width:2, pad1:4, pad2:4});
 
     // right: Galois rep box
     svg.appendChild(SVG('rect',{x:480, y:30, width:320, height:260, rx:8, fill:'var(--panel2)', stroke:'var(--pink)', 'stroke-width':1.5}));
-    const r1 = SVG('text',{x:640, y:56, 'text-anchor':'middle', 'font-size':14, fill:'var(--pink)', 'font-weight':600});
-    r1.textContent = 'ρ_{f,ℓ}: G_Q → GL_2';
-    svg.appendChild(r1);
-    const r1b = SVG('text',{x:640, y:76, 'text-anchor':'middle', 'font-size':11, fill:'var(--mute)'});
-    r1b.textContent = 'unramified outside Nℓ';
-    svg.appendChild(r1b);
+    svgMath(svg, {x:640, y:56, 'text-anchor':'middle', 'font-size':15, fill:'var(--pink)', 'font-weight':600}, 'ρ_{f,λ} : G_{ℚ} → GL₂(K_{f,λ})');
+    svgMath(svg, {x:640, y:82, 'text-anchor':'middle', 'font-size':15, fill:'var(--mute)'}, 'unramified outside Nℓ');
 
     const rules = [
-      'tr ρ(Frob_p) = a_p(f)',
-      'det ρ(Frob_p) = p^{k−1}',
+      'tr ρ(Frob_{p}) = a_{p}',
+      'det ρ(Frob_{p}) = p^{k−1}' + (F.weight === 2 ? ' = p' : ' = p^{' + (F.weight-1) + '}'),
       'weight k = ' + F.weight,
       'level N = ' + F.N
     ];
     let ry = 110;
     for(const r of rules){
-      const t = SVG('text',{x:500, y:ry, 'font-size':13, fill:'var(--ink)', 'font-family':'ui-monospace,monospace'});
-      t.textContent = r;
-      svg.appendChild(t);
-      ry += 24;
+      svgMath(svg, {x:500, y:ry, 'font-size':15, fill:'var(--ink)'}, r);
+      ry += 28;
     }
 
-    text.textContent = F.note + " Continuity and compatibility across primes ℓ is part of Deligne's construction.";
+    setMathHTML(text, F.note);
   }
 
   fSel.addEventListener('change', render);
@@ -1247,40 +1282,37 @@ $$ \tr\rho_{f,\lambda}(\mathrm{Frob}_p) \;=\; a_p(f), \qquad \det\rho_{f,\lambda
 (function(){
   var svg=document.getElementById('w-ssrep-svg'), out=document.getElementById('w-ssrep-out');
   var sb=document.getElementById('w-ssrep-b'), bv=document.getElementById('w-ssrep-bv');
-  if(!svg||!out||!sb||!bv) return;
+  var mat=document.getElementById('w-ssrep-mat'), tr=document.getElementById('w-ssrep-trace');
+  var ssEl=document.getElementById('w-ssrep-ss');
+  if(!svg||!out||!sb||!bv||!mat||!tr||!ssEl) return;
   var NS='http://www.w3.org/2000/svg';
   function mk(tag,attrs,text){ var e=document.createElementNS(NS,tag); for(var k in attrs){ e.setAttribute(k,attrs[k]); } if(text!=null) e.textContent=text; return e; }
-  function txt(x,y,s,opt){ opt=opt||{}; svg.appendChild(mk('text',{x:x,y:y,'text-anchor':opt.anchor||'start','font-size':opt.size||12,fill:opt.fill||'var(--ink)','font-weight':opt.weight||'normal','font-family':opt.mono?'monospace':'inherit'},s)); }
-  var A=1;
-  var CX=150, CY=180, U=34;
+  function txt(x,y,s,opt){ opt=opt||{}; var t=mk('text',{x:x,y:y,'text-anchor':opt.anchor||'start','font-size':opt.size||14,fill:opt.fill||'var(--ink)'},s); if(opt.halo) t.setAttribute('class','halo'); svg.appendChild(t); }
+  var A=1;                  // the single repeated eigenvalue: trace 2, det 1
+  var CX=150, CY=120, U=32; // plane for the basis-vector action
+  function fmt(b){ return (b<0?'-':'')+Math.abs(b).toFixed(1); }
   function draw(){
     while(svg.firstChild) svg.removeChild(svg.firstChild);
-    var b=parseFloat(sb.value); if(!isFinite(b)) b=0; bv.textContent='b = '+b.toFixed(1); sb.setAttribute('aria-valuetext','b = '+b.toFixed(1));
+    var b=parseFloat(sb.value); if(!isFinite(b)) b=0;
+    var bs=(b<0?'−':'')+Math.abs(b).toFixed(1);
+    bv.textContent='b = '+bs; sb.setAttribute('aria-valuetext','b = '+bs);
     var ss=(Math.abs(b)<1e-9);
-    // matrix display (right column)
-    txt(300, 60, '\u03c1(Frob_p) =', {size:13, fill:'var(--ink)'});
-    txt(432, 52, 'a   b', {size:13, mono:true, fill:'var(--ink)'}); txt(432, 72, '0   a', {size:13, mono:true, fill:'var(--ink)'});
-    svg.appendChild(mk('line',{x1:420,y1:38,x2:420,y2:78,stroke:'var(--ink)','stroke-width':1.4})); svg.appendChild(mk('line',{x1:502,y1:38,x2:502,y2:78,stroke:'var(--ink)','stroke-width':1.4}));
-    txt(300, 96, '= [['+A+', '+b.toFixed(1)+'], [0, '+A+']]', {size:12, mono:true, fill:'var(--cyan)'});
-    txt(300, 124, 'trace = 2a = '+(2*A)+'   (constant in b)', {size:12, fill:'var(--green)', weight:700});
-    txt(300, 146, 'det = a\u00b2 = '+(A*A)+'   (constant in b)', {size:12, fill:'var(--green)', weight:700});
-    txt(300, 176, ss?'b = 0:  scalar a\u00b7I  \u2192  SEMISIMPLE':'b \u2260 0:  Jordan block  \u2192  NOT semisimple', {size:12, fill: ss?'var(--green)':'var(--pink)', weight:700});
-    txt(300, 196, '\u03c1\u02e2\u02e2 = diag(a, a) = diag('+A+', '+A+')', {size:11, fill:'var(--violet)'});
-    txt(300, 230, 'same trace '+(2*A)+' for every b \u21d2', {size:10, fill:'var(--mute)'});
-    txt(300, 246, 'Frobenius can\u2019t tell \u03c1 from \u03c1\u02e2\u02e2.', {size:10, fill:'var(--mute)'});
-    // basis-vector action picture (left): e1 stable, e2 -> (b, a)
-    svg.appendChild(mk('line',{x1:CX-3.2*U,y1:CY,x2:CX+3.2*U,y2:CY,stroke:'var(--line)','stroke-width':1}));
-    svg.appendChild(mk('line',{x1:CX,y1:CY-2.4*U,x2:CX,y2:CY+1.6*U,stroke:'var(--line)','stroke-width':1}));
-    txt(CX+3.2*U+2, CY+4, 'e\u2081', {size:9, fill:'var(--mute)'}); txt(CX+4, CY-2.4*U+2, 'e\u2082', {size:9, fill:'var(--mute)'});
-    // stable line span(e1) highlighted
-    svg.appendChild(mk('line',{x1:CX-3.2*U,y1:CY,x2:CX+3.2*U,y2:CY,stroke:'var(--green)','stroke-width':2.5,'stroke-opacity':0.5}));
-    txt(CX-3.2*U, CY+18, 'invariant line \u27e8e\u2081\u27e9 (always)', {size:8, fill:'var(--green)'});
+    // plane: axes, the invariant line, e1 and its image, e2 and its image
+    svg.appendChild(mk('line',{x1:CX-4.4*U,y1:CY,x2:CX+4.4*U,y2:CY,stroke:'var(--green)','stroke-width':3,'stroke-opacity':0.5}));
+    svg.appendChild(mk('line',{x1:CX,y1:CY-3*U,x2:CX,y2:CY+0.8*U,stroke:'var(--line)','stroke-width':1}));
+    txt(CX, CY+60, '⟨e₁⟩ is invariant for every b', {anchor:'middle', size:14, fill:'var(--green)'});
     var defs=mk('defs',{}); var m=mk('marker',{id:'w-ssrep-ar',viewBox:'0 0 10 10',refX:8,refY:5,markerWidth:6,markerHeight:6,orient:'auto'}); m.appendChild(mk('path',{d:'M0 0 L10 5 L0 10 z',fill:'var(--ink)'})); defs.appendChild(m); svg.appendChild(defs);
-    function vec(vx,vy,col,lab,dy){ var x2=CX+vx*U, y2=CY-vy*U; svg.appendChild(mk('line',{x1:CX,y1:CY,x2:x2,y2:y2,stroke:col,'stroke-width':2,'marker-end':'url(#w-ssrep-ar)'})); var lx=Math.max(30,Math.min(286,x2)); txt(lx, y2+dy, lab, {anchor:'middle', size:9, fill:col}); }
-    vec(A,0,'var(--cyan)','\u03c1(e\u2081)=(a,0)', 16);
-    vec(b,A,'var(--pink)','\u03c1(e\u2082)=(b,a)', -7);
-    txt(CX, CY+2.6*U+10, ss?'every line is invariant \u2192 \u2102\u00b2=\u27e8e\u2081\u27e9\u2295\u27e8e\u2082\u27e9':'\u27e8e\u2081\u27e9 is the only invariant line \u2192 no complement', {anchor:'middle', size:9, fill: ss?'var(--green)':'var(--pink)'});
-    out.textContent='A Galois representation \u03c1: G_\u211a \u2192 GL\u2099(K) is IRREDUCIBLE if K\u207f has no proper non-zero G_\u211a-stable subspace, and SEMISIMPLE if it is a direct sum of irreducibles. Not every reducible representation is semisimple. Take the upper-triangular \u03c1(Frob_p) = [[a, b],[0, a]] with a REPEATED eigenvalue a: it always fixes the line \u27e8e\u2081\u27e9 (so it is REDUCIBLE), but for b \u2260 0 it is a non-trivial Jordan block whose ONLY invariant line is \u27e8e\u2081\u27e9 itself \u2014 there is no invariant complement, so \u03c1 is INDECOMPOSABLE and not semisimple. (With a repeated eigenvalue the only semisimple matrices are the scalars a\u00b7I, reached here exactly at b = 0.) Its SEMISIMPLIFICATION is \u03c1\u02e2\u02e2 = diag(a, a), which discards the off-diagonal extension class b. The crucial point: trace = 2a and det = a\u00b2 do NOT depend on b (the picture: 2a = '+(2*A)+' and a\u00b2 = '+(A*A)+' at every slider position), because the trace is ADDITIVE on the short exact sequence 0 \u2192 \u27e8e\u2081\u27e9 \u2192 \u03c1 \u2192 \u03c1/\u27e8e\u2081\u27e9 \u2192 0. So tr \u03c1(Frob_p) = tr \u03c1\u02e2\u02e2(Frob_p) at every unramified prime \u2014 Frobenius traces only ever see the semisimplification. (The same trace-blindness holds for DISTINCT characters \u03c7\u2081 \u2260 \u03c7\u2082: a non-split extension 0 \u2192 \u03c7\u2081 \u2192 \u03c1 \u2192 \u03c7\u2082 \u2192 0, with class in Ext\u00b9(\u03c7\u2082,\u03c7\u2081) = H\u00b9(G_\u211a, \u03c7\u2081\u03c7\u2082\u207b\u00b9), is reducible but indecomposable \u2014 there each single \u03c1(g) is diagonalizable, yet no one basis diagonalizes the whole family, and \u03c1 still shares all traces with \u03c7\u2081 \u2295 \u03c7\u2082.) Combined with BRAUER\u2013NESBITT (a semisimple representation is determined by its characteristic polynomials) and CHEBOTAREV (Frobenius classes are equidistributed), this gives a dramatic rigidity: two semisimple \u2113-adic representations of G_\u211a are ISOMORPHIC iff their Frobenius traces agree on a density-one set of primes. (For \u03c1_{E,\u2113} from a non-CM elliptic curve, Serre\u2019s open-image theorem makes \u03c1 irreducible \u2014 in fact surjective onto GL\u2082(\u2124_\u2113) for all but finitely many \u2113 \u2014 so there is no off-diagonal to discard.)';
+    function vec(vx,vy,col,lab,lx,ly){ var x2=CX+vx*U, y2=CY-vy*U; svg.appendChild(mk('line',{x1:CX,y1:CY,x2:x2,y2:y2,stroke:col,'stroke-width':2.5,'marker-end':'url(#w-ssrep-ar)'})); txt(lx, ly, lab, {anchor:'middle', size:14, fill:col, halo:true}); }
+    vec(A,0,'var(--cyan)','ρ(e₁) = e₁', CX+U, CY+24);
+    vec(b,A,'var(--pink)', ss ? 'ρ(e₂) = e₂' : 'ρ(e₂) = '+bs+'e₁ + e₂', Math.max(75,Math.min(225,CX+b*U)), CY-A*U-12);
+    txt(CX, CY+90, ss ? 'every line is invariant' : '⟨e₁⟩ is the only invariant line', {anchor:'middle', size:14, fill: ss?'var(--green)':'var(--pink)'});
+    // panel: the matrix (changes), trace and det (do not), the semisimplification
+    setMathHTML(mat, '$\\rho(\\mathrm{Frob}_p) = \\begin{pmatrix} a & b \\\\ 0 & a \\end{pmatrix} = \\begin{pmatrix} '+A+' & '+fmt(b)+' \\\\ 0 & '+A+' \\end{pmatrix}$');
+    setMathHTML(tr, '$\\operatorname{tr} = 2a = '+(2*A)+',\\quad \\det = a^2 = '+(A*A)+'$');
+    setMathHTML(ssEl, '$\\rho^{\\mathrm{ss}} = \\begin{pmatrix} '+A+' & 0 \\\\ 0 & '+A+' \\end{pmatrix}$');
+    setMathHTML(out, ss
+      ? '$b = 0$: $\\rho(\\mathrm{Frob}_p)$ is the scalar $I$, so it is semisimple and equals $\\rho^{\\mathrm{ss}}$. Trace $'+(2*A)+'$, determinant $'+(A*A)+'$.'
+      : '$b = '+fmt(b)+'$: a Jordan block, reducible but not semisimple. Trace $'+(2*A)+'$ and determinant $'+(A*A)+'$ are the same as at $b = 0$.');
   }
   sb.addEventListener('input', draw);
   draw();
@@ -1290,47 +1322,38 @@ $$ \tr\rho_{f,\lambda}(\mathrm{Frob}_p) \;=\; a_p(f), \qquad \det\rho_{f,\lambda
 <script>
 /* galois-representations-conductor widget: w-grcond */
 (function(){
-  var svg=document.getElementById('w-grcond-svg'), out=document.getElementById('w-grcond-out');
-  var btns=document.getElementById('w-grcond-btns');
-  if(!svg||!out||!btns) return;
-  var NS='http://www.w3.org/2000/svg';
-  function mk(tag,attrs,text){ var e=document.createElementNS(NS,tag); for(var k in attrs){ e.setAttribute(k,attrs[k]); } if(text!=null) e.textContent=text; return e; }
-  function txt(x,y,s,opt){ opt=opt||{}; svg.appendChild(mk('text',{x:x,y:y,'text-anchor':opt.anchor||'start','font-size':opt.size||12,fill:opt.fill||'var(--ink)','font-weight':opt.weight||'normal','font-family':opt.mono?'monospace':'inherit'},s)); }
+  var rows=document.getElementById('w-grcond-rows'), total=document.getElementById('w-grcond-total');
+  var out=document.getElementById('w-grcond-out'), btns=document.getElementById('w-grcond-btns');
+  if(!rows||!total||!out||!btns) return;
+  // t: reduction type; dv: dim V^{I_p}; w: Swan (wild) term
   var CURVES={
     '11a':{N:11, bad:[{p:11,t:'split multiplicative',dv:1,w:0}]},
     '14a':{N:14, bad:[{p:2,t:'multiplicative',dv:1,w:0},{p:7,t:'multiplicative',dv:1,w:0}]},
     '20a':{N:20, bad:[{p:2,t:'additive',dv:0,w:0},{p:5,t:'multiplicative',dv:1,w:0}]},
-    '27a':{N:27, bad:[{p:3,t:'additive (wild)',dv:0,w:1}]},
-    '32a':{N:32, bad:[{p:2,t:'additive (wild)',dv:0,w:3}]}
+    '27a':{N:27, bad:[{p:3,t:'additive, wild',dv:0,w:1}]},
+    '32a':{N:32, bad:[{p:2,t:'additive, wild',dv:0,w:3}]}
   };
   var cur='11a';
+  function why(b){
+    if(b.dv===1) return 'multiplicative reduction at $'+b.p+'$, where inertia fixes a line, so $f_{'+b.p+'} = 1$';
+    if(b.w===0) return 'additive reduction at $'+b.p+'$, where inertia fixes no vector, so $f_{'+b.p+'} = 2$';
+    return 'additive, wild reduction at $'+b.p+'$: no inertia invariants plus a Swan term $\\delta_{'+b.p+'} = '+b.w+'$, so $f_{'+b.p+'} = '+(2+b.w)+'$';
+  }
   function draw(){
-    while(svg.firstChild) svg.removeChild(svg.firstChild);
-    var C=CURVES[cur];
-    txt(20, 32, 'E = '+cur+',   \u2113-adic Tate module representation \u03c1_{E,\u2113}: G_\u211a \u2192 GL\u2082(\u2124_\u2113)', {size:12, fill:'var(--ink)', weight:700});
-    txt(20, 52, 'good primes p \u2224 N: \u03c1(I_p) = 1 (unramified), f_p = 0 \u2014 only the bad primes below contribute', {size:10, fill:'var(--mute)'});
-    txt(28, 84, 'p', {size:10, fill:'var(--mute)', weight:700, mono:true});
-    txt(62, 84, 'reduction type', {size:10, fill:'var(--mute)', weight:700});
-    txt(250, 84, 'dim V^{I_p}', {size:10, fill:'var(--mute)', weight:700});
-    txt(340, 84, '\u03b5=2\u2212dim V^{I_p}', {size:10, fill:'var(--mute)', weight:700});
-    txt(452, 84, '\u03b4', {size:10, fill:'var(--mute)', weight:700});
-    txt(486, 84, 'f_p', {size:10, fill:'var(--mute)', weight:700});
-    var y=110, prod=1, parts=[];
-    C.bad.forEach(function(b){ var eps=2-b.dv, f=eps+b.w, pf=Math.pow(b.p,f); prod*=pf; parts.push(b.p+'^'+f);
-      var col = b.w>0?'var(--pink)':(b.dv===1?'var(--cyan)':'var(--violet)');
-      txt(28, y, ''+b.p, {size:11, fill:col, mono:true, weight:700});
-      txt(62, y, b.t, {size:11, fill:col});
-      txt(262, y, ''+b.dv, {size:11, fill:col, mono:true});
-      txt(372, y, ''+eps, {size:11, fill:col, mono:true});
-      txt(452, y, ''+b.w, {size:11, fill:col, mono:true});
-      txt(486, y, ''+f, {size:11, fill:col, mono:true, weight:700});
-      txt(512, y, '(p^'+f+'='+pf+')', {size:9, fill:'var(--mute)', mono:true});
-      y+=26; });
-    svg.appendChild(mk('line',{x1:20,y1:y-6,x2:540,y2:y-6,stroke:'var(--line)','stroke-width':1})); y+=18;
-    txt(28, y, 'N = \u220f_p p^{f_p} = '+parts.join(' \u00b7 ')+' = '+prod, {size:13, fill:'var(--green)', weight:700, mono:true}); y+=24;
-    txt(28, y, 'conductor of E = '+C.N+'   '+(prod===C.N?'\u2713 matches':'\u2260'), {size:12, fill: prod===C.N?'var(--green)':'var(--pink)', weight:700, mono:true}); y+=26;
-    txt(28, y, 'f_p = 1 \u21d4 multiplicative (tame);   f_p \u2265 2 \u21d4 additive  (\u03b4>0 only at p=2,3, wild)', {size:10, fill:'var(--mute)'});
-    out.textContent='At a prime p, the decomposition group D_p \u2282 G_\u211a (the Galois group of the local field \u211a_p) contains the INERTIA group I_p, and the quotient D_p / I_p is generated by Frobenius. A representation \u03c1 is UNRAMIFIED at p when \u03c1(I_p) = 1 \u2014 then \u03c1(Frob_p) is a well-defined conjugacy class, which is what the Euler factor at p sees. The ARTIN CONDUCTOR EXPONENT f_p = (dim V \u2212 dim V^{I_p}) + \u03b4_p measures the failure (here dim V = 2, the rank of the \u2113-adic Tate module, so the table\u2019s tame column is \u03b5 = 2 \u2212 dim V^{I_p}): the first (TAME) part counts the coordinates inertia moves, and the SWAN term \u03b4_p (non-zero only in WILD ramification, where p divides the order of \u03c1(I_p), so only at p = 2, 3 for elliptic curves) counts higher inertia. For \u03c1_{E,\u2113} (\u2113 \u2260 p) the reduction type of E at p reads it off directly: GOOD reduction \u2192 unramified, V^{I_p} = V, f_p = 0; MULTIPLICATIVE reduction \u2192 inertia acts by a single unipotent block, dim V^{I_p} = 1, f_p = 1 (tame); ADDITIVE reduction \u2192 dim V^{I_p} = 0, f_p = 2 (tame, p \u2265 5) or f_p \u2265 2 with a wild term (p = 2, 3). The global conductor N(E) = \u220f_p p^{f_p} is exactly the level appearing in the curve\u2019s L-function and \u2014 by modularity \u2014 the level of its weight-2 newform; for E = '+cur+' the bad primes multiply to N = '+prod+'. (Ogg\u2019s formula f_p = v_p(\u0394_min) + 1 \u2212 m_p ties \u03b4_p to the minimal discriminant and the number of components of the N\u00e9ron special fibre, so this is computable, not folklore.)';
+    var C=CURVES[cur], prod=1, parts=[], html='';
+    C.bad.forEach(function(b){
+      var eps=2-b.dv, f=eps+b.w; prod*=Math.pow(b.p,f); parts.push(b.p+'^{'+f+'}');
+      var cls = b.w>0 ? 'gc-wild' : (b.dv===1 ? 'gc-mult' : 'gc-add');
+      html+='<tr class="'+cls+'"><td>$'+b.p+'$</td><td>'+b.t+'</td><td>$'+b.dv+'$</td><td>$'+eps+'$</td><td>$'+b.w+'$</td><td><strong>$'+f+'$</strong></td></tr>';
+    });
+    setMathHTML(rows, html);
+    // write p^1 as p, and skip the factored form when it is just the number
+    var factored=parts.join(' \\cdot ').replace(/\^\{1\}/g,'');
+    var ok = prod===C.N;
+    setMathHTML(total, '$N = \\prod_p p^{f_p} = '+(factored===String(prod) ? '' : factored+' = ')+prod+'$'
+      + (ok ? ' <span class="gc-ok">= the conductor of '+cur+' ✓</span>' : ' <span class="gc-bad">≠ the conductor '+C.N+'</span>'));
+    var whys=C.bad.map(why);
+    setMathHTML(out, cur+' has '+whys.join('; and ')+'. Every other prime is good, with $f_p = 0$.');
   }
   btns.addEventListener('click', function(e){ var b=e.target.closest('button'); if(!b) return; cur=b.getAttribute('data-c');
     Array.prototype.forEach.call(btns.querySelectorAll('button'), function(x){ var on=x===b; x.classList.toggle('active', on); x.setAttribute('aria-pressed', on?'true':'false'); });
