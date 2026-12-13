@@ -207,9 +207,13 @@ export function renderToc(doc) {
 
 function katexLoader(doc) {
   const macros = Object.entries(topicMacros(doc))
-    .map(([name, value]) => `        ${jsString(name)}:${jsString(value)}`)
+    .map(([name, value]) => `  ${jsString(name)}:${jsString(value)}`)
     .join(',\n');
+  // MVKatexMacros is also what js/katex-select.js renders option labels with.
   return `<script>
+window.MVKatexMacros={
+${macros}
+};
 (function(){
   function renderAll(){
     if(typeof renderMathInElement!=='function'){ return setTimeout(renderAll,50); }
@@ -222,9 +226,7 @@ function katexLoader(doc) {
       ],
       throwOnError:false,
       strict:(c)=>c==='unicodeTextInMathMode'?'ignore':'warn',
-      macros:{
-${macros}
-      }
+      macros:window.MVKatexMacros
     });
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',renderAll);
