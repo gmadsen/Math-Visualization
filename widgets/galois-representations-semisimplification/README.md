@@ -21,11 +21,13 @@ $\rho^{\mathrm{ss}}=\operatorname{diag}(a,a)$.
 The repeated eigenvalue is deliberate: it makes the single on-screen matrix genuinely
 non-diagonalizable for $b\neq 0$. (With *distinct* eigenvalues a single matrix is always
 diagonalizable, and non-semisimplicity is only visible at the level of the whole homomorphism
-$g\mapsto\rho(g)$ — the readout notes that distinct-character case too.) The trace $2a$ and
+$g\mapsto\rho(g)$; the section prose covers that distinct-character case.) The trace $2a$ and
 determinant $a^2$ are independent of $b$, so the non-semisimple $\rho$ and its
 semisimplification have **identical** Frobenius traces.
 
-The readout draws the consequence: traces are additive on short exact sequences, so
+Beside the plane, a KaTeX-typeset panel shows the matrix (which changes with $b$), its trace and
+determinant (which do not) and $\rho^{\mathrm{ss}}$; the readout states in two sentences whether
+$\rho$ is semisimple at the current $b$. The section prose draws the consequence: traces are additive on short exact sequences, so
 $\operatorname{tr}\rho(\mathrm{Frob}_p)=\operatorname{tr}\rho^{\mathrm{ss}}(\mathrm{Frob}_p)$;
 by **Brauer–Nesbitt** $+$ **Chebotarev**, two semisimple $\ell$-adic representations of
 $G_\mathbb{Q}$ are isomorphic iff their Frobenius traces agree on a density-one set of primes.
@@ -36,7 +38,7 @@ See [`schema.json`](./schema.json) for the authoritative shape. Required fields:
 
 | field | type | purpose |
 |---|---|---|
-| `widgetId` | string | DOM id for the outer `<div class="widget">` wrapper (and the `-svg`/`-out`/`-b` children). |
+| `widgetId` | string | DOM id for the outer `<div class="widget">` wrapper (and the `-b`/`-svg`/`-mat`/`-trace`/`-ss`/`-out` children). |
 | `title`    | string | Display title rendered in the header. |
 | `hint`     | string (optional) | Short hint rendered next to the title. |
 
@@ -48,7 +50,7 @@ off-diagonal $b\in[-4,4]$.
 Add a `widget` block plus its `widget-script` block to `content/galois-representations.json`:
 
 ```json
-{ "type": "widget",        "slug": "galois-representations-semisimplification", "params": { "widgetId": "w-ssrep", "title": "Semisimplification: Frobenius traces don't see the off-diagonal", "hint": "slide the extension b; trace and det are unchanged, so ρ and ρˢˢ are trace-equal" } },
+{ "type": "widget",        "slug": "galois-representations-semisimplification", "params": { "widgetId": "w-ssrep", "title": "Semisimplification: Frobenius traces don't see the off-diagonal", "hint": "drag $b$: the matrix and its invariant lines change, but trace and determinant do not" } },
 { "type": "widget-script", "ref": "w-ssrep" }
 ```
 

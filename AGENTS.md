@@ -164,7 +164,7 @@ Recurring gotchas collected from real fan-outs. Skim this list before editing; r
 
 ## Page-global helpers
 
-Every topic page loads [`js/page-helpers.js`](./js/page-helpers.js) (`$`, `$$`, `SVG`, `ensureArrow`, `drawArrow`, `drawNode`) synchronously before any widget script. Pages whose body uses `make3DDraggable` also get [`js/page-helpers-3d.js`](./js/page-helpers-3d.js) (`vsub`/`vadd`/…, `proj3`, `curvColor`, `make3DDraggable`); the template detects this. Call them from widget scripts; never copy them into a page. Functions only one page's widgets share go in that topic's `helpers` field. Changing a shared helper changes every page — prove it with `visual-snapshot` (§ Verification). **Full reference: [`widgets/README.md`](./widgets/README.md) § "Page-global helpers"** (API surface + the `make3DDraggable` usage pattern + the three recurring gotchas: drag decimation, legend coords, readout discoverability).
+Every topic page loads [`js/page-helpers.js`](./js/page-helpers.js) (`$`, `$$`, `SVG`, `ensureArrow`, `drawArrow`, `drawNode`, `setMathHTML`) synchronously before any widget script. A script that rewrites a readout or label containing maths writes it with `setMathHTML(el, html)`, which typesets the `$…$` with the page's KaTeX macros; `textContent` leaves the TeX raw. Pages whose body uses `make3DDraggable` also get [`js/page-helpers-3d.js`](./js/page-helpers-3d.js) (`vsub`/`vadd`/…, `proj3`, `curvColor`, `make3DDraggable`); the template detects this. Call them from widget scripts; never copy them into a page. Functions only one page's widgets share go in that topic's `helpers` field. Changing a shared helper changes every page — prove it with `visual-snapshot` (§ Verification). **Full reference: [`widgets/README.md`](./widgets/README.md) § "Page-global helpers"** (API surface + the `make3DDraggable` usage pattern + the three recurring gotchas: drag decimation, legend coords, readout discoverability).
 
 ## Quiz + progression (Brilliant-style)
 
@@ -210,7 +210,7 @@ Quickstart: `node scripts/new-widget.mjs <slug> [--family <f>] [--dimension 2d|3
 `rebuild.mjs` passing is necessary, not sufficient: it never runs a real browser. For any change a reader can see, also run the browser checks:
 
 ```bash
-node scripts/test-browser-smoke.mjs                              # curated 23-page sample, real headless Chromium, zero network
+node scripts/test-browser-smoke.mjs                              # curated 24-page sample, real headless Chromium, zero network
 node scripts/test-browser-smoke.mjs --all-pages                  # + every other served page (what CI's site.yml runs)
 node scripts/test-browser-smoke.mjs --only <slug>,…              # just these pages, any served page — check the page you edited
 ```

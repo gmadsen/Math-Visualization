@@ -191,7 +191,7 @@
         }
 
         const cycleSummary = isUnit
-          ? `every non-zero cycle has length ${lengths[0]} = \\operatorname{ord}_{${p.n}}(${a})`
+          ? `every non-zero cycle has length $${lengths[0]} = \\operatorname{ord}_{${p.n}}(${a})$`
           : `cycle lengths: ${lengths.join(', ')}`;
         return {
           readoutHTML:

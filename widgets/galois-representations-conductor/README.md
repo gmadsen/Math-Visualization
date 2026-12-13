@@ -20,9 +20,11 @@ finitely many bad primes. Buttons pick an elliptic curve ($11a$, $14a$, $20a$, $
 the widget tabulates each bad prime with its **reduction type** — good (unramified, $f=0$),
 multiplicative (tame, $\dim V^{I_p}=1$, $f=1$), additive ($\dim V^{I_p}=0$, $f=2$ plus a wild
 term at $p=2,3$) — the inertia-invariant dimension, the exponent $f_p$, and the product
-$N=\prod p^{f_p}$, matching the conductor in the curve's $L$-function. The readout defines the
-decomposition and inertia groups, the unramified condition, the conductor exponent, and the
-multiplicative-vs-additive dichotomy ($f_p=1$ multiplicative, $f_p\ge2$ additive).
+$N=\prod p^{f_p}$, matching the conductor in the curve's $L$-function. The table is HTML, typeset
+by KaTeX through the page-global `setMathHTML`, so it reflows on a narrow screen. The readout
+says in a sentence or two why each bad prime contributes its exponent; the definitions
+(decomposition and inertia groups, the unramified condition, wild ramification) live in the
+section prose.
 
 ## Params
 
@@ -30,7 +32,7 @@ See [`schema.json`](./schema.json) for the authoritative shape. Required fields:
 
 | field | type | purpose |
 |---|---|---|
-| `widgetId` | string | DOM id for the outer `<div class="widget">` wrapper (and the `-svg`/`-out`/`-btns` children). |
+| `widgetId` | string | DOM id for the outer `<div class="widget">` wrapper (and the `-btns`/`-rows`/`-total`/`-out` children). |
 | `title`    | string | Display title rendered in the header. |
 | `hint`     | string (optional) | Short hint rendered next to the title. |
 
