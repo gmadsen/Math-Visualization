@@ -73,9 +73,9 @@
 
   // A dot's label, o = {sx, sy, gap, w, h}: right of the dot, else left. With
   // `force` (the focused concept and its direct links, which must always be
-  // named) it may also go above or below the dot or slide along, and as a
-  // last resort overlap other labels — never a control. Null when the dot is
-  // off the stage or no whole placement exists.
+  // named when there is room) it may also go above or below the dot, slide
+  // along, or move rows away. Null when the dot is off the stage or no whole,
+  // unobstructed placement exists.
   function placeLabel(o, bounds, hard, soft, force) {
     if (o.sx < bounds.x0 || o.sx > bounds.x1 || o.sy < bounds.y0 || o.sy > bounds.y1) return null;
     var h2 = o.h / 2;
@@ -88,15 +88,21 @@
     var below = { x0: o.sx - w2, y0: o.sy + o.gap, x1: o.sx + w2, y1: o.sy + o.gap + o.h };
     var cands = [above, below];
     [right, left, above, below].forEach(function (c) { cands.push(clampInto(c, bounds)); });
-    // Then a row or more above or below the dot, beside it, before ever
-    // letting two must-show labels overlap.
-    [1, -1, 2, -2, 3, -3, 4, -4].forEach(function (row) {
-      var dy = row * (o.h + 2);
-      [right, left].forEach(function (c) {
-        cands.push(clampInto({ x0: c.x0, y0: c.y0 + dy, x1: c.x1, y1: c.y1 + dy }, bounds));
+    // Then rows further up or down, nearest first, as far as the stage goes:
+    // a name a few rows from its dot (its link line still leads there) beats
+    // two names printed over each other.
+    var rows = Math.ceil((bounds.y1 - bounds.y0) / (o.h + 2));
+    for (var row = 1; row <= rows; row++) {
+      [row, -row].forEach(function (rw) {
+        var dy = rw * (o.h + 2);
+        [right, left, above].forEach(function (c) {
+          var base = c === above ? o.sy - h2 : c.y0;
+          cands.push(clampInto({ x0: c.x0, y0: base + dy, x1: c.x1, y1: base + dy + o.h }, bounds));
+        });
       });
-    });
-    return firstFree(cands, bounds, [hard, soft]) || firstFree(cands, bounds, [hard]);
+    }
+    // No overlap fallback: two names printed over each other name neither.
+    return firstFree(cands, bounds, [hard, soft]);
   }
 
   // A name centred on (cx, cy), o = {cx, cy, w, h}: slid inside the stage and,
@@ -253,7 +259,7 @@
   };
   var BB = { Q: 'ℚ', Z: 'ℤ', R: 'ℝ', C: 'ℂ', N: 'ℕ', P: 'ℙ', H: 'ℍ', F: '𝔽', A: '𝔸', O: '𝕆' };
   var SUP = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹',
-    '+': '⁺', '-': '⁻', 'n': 'ⁿ', 'i': 'ⁱ', '*': '*', '•': '•', '×': '×' };
+    '+': '⁺', '-': '⁻', 'n': 'ⁿ', 'i': 'ⁱ', 'o': 'ᵒ', 'p': 'ᵖ', '*': '*', '•': '•', '×': '×' };
   var SUB = { '0': '₀', '1': '₁', '2': '₂', '3': '₃', '4': '₄', '5': '₅', '6': '₆', '7': '₇', '8': '₈', '9': '₉',
     '+': '₊', '-': '₋', 'a': 'ₐ', 'e': 'ₑ', 'h': 'ₕ', 'i': 'ᵢ', 'j': 'ⱼ', 'k': 'ₖ', 'l': 'ₗ', 'm': 'ₘ',
     'n': 'ₙ', 'o': 'ₒ', 'p': 'ₚ', 'r': 'ᵣ', 's': 'ₛ', 't': 'ₜ', 'u': 'ᵤ', 'v': 'ᵥ', 'x': 'ₓ', '*': '*' };

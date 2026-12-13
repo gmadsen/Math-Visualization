@@ -86,6 +86,7 @@ test('texToText turns title math into readable plain text', () => {
   assert.equal(M.texToText('The Hodge filtration $F^\\bullet$'), 'The Hodge filtration F•');
   assert.equal(M.texToText('Local Langlands for $\\GL_n$'), 'Local Langlands for GLₙ');
   assert.equal(M.texToText('$L^2(\\Gamma\\backslash\\mathbb{H})$'), 'L²(Γ\\ℍ)');
+  assert.equal(M.texToText('Presheaf toposes $\\hat{C} = [C^{\\mathrm{op}}, \\mathbf{Set}]$'), 'Presheaf toposes C = [Cᵒᵖ, Set]');
   assert.equal(M.texToText('Young tableaux and irreps of S_n'), 'Young tableaux and irreps of S_n'); // no $: untouched
 });
 
@@ -185,7 +186,7 @@ test('placeLabel with force keeps a must-show label whole and clear of controls'
     { sx: 200, sy: 45, gap: 5, w: 80, h: 14 },    // sides clipped by the toolbar
   ];
   for (const o of cases) {
-    const r = M.placeLabel(o, B, [zoom, bar], [{ x0: 0, y0: 0, x1: 1, y1: 1 }], true);
+    const r = M.placeLabel(o, B, [zoom, bar], [], true);
     assert.ok(r, 'forced label placed');
     assert.ok(inside(r, B), `inside stage: ${JSON.stringify(r)}`);
     assert.ok(!overlaps(r, zoom) && !overlaps(r, bar), `clear of controls: ${JSON.stringify(r)}`);
@@ -224,6 +225,17 @@ test('placeLabel with force stacks crowded must-show labels instead of overlappi
   // than the four spots beside, above and below one dot.
   for (let i = 0; i < 6; i++) {
     const r = M.placeLabel({ sx: 150 + i, sy: 150 + i, gap: 5, w: 180, h: 14 }, B, [], placed, true);
+    assert.ok(r && inside(r, B));
+    assert.ok(!placed.some((p) => overlaps(p, r)), `label ${i} overlaps another`);
+    placed.push(r);
+  }
+});
+
+test('placeLabel with force uses any free row before overlapping', () => {
+  const placed = [];
+  // Twelve must-show labels around one spot: more than four rows either side.
+  for (let i = 0; i < 12; i++) {
+    const r = M.placeLabel({ sx: 200, sy: 150, gap: 5, w: 220, h: 14 }, B, [], placed, true);
     assert.ok(r && inside(r, B));
     assert.ok(!placed.some((p) => overlaps(p, r)), `label ${i} overlaps another`);
     placed.push(r);

@@ -321,7 +321,7 @@
     #search-results{width:calc(100vw - .9rem)}
     .mm-pop,.mm-pop.right{left:.45rem;right:.45rem;width:auto;top:5.9rem;max-height:calc(100% - 6.4rem)}
     /* Details become a bottom sheet so the focused concept stays in view above it. */
-    .focus-card{top:auto;left:0;right:0;bottom:0;width:auto;max-width:none;max-height:52%;height:auto;
+    .focus-card{top:auto;left:0;right:0;bottom:0;width:auto;max-width:none;max-height:45%;height:auto;
       border-radius:14px 14px 0 0;border-bottom:0;padding:.9rem 1rem 1.2rem}
     .has-panel .mm-zoom{display:none}
     .landmark{font-size:.74rem;padding:.2rem .5rem .2rem .4rem;border-left-width:3px}
@@ -1063,10 +1063,10 @@
 
   // The part of the stage not covered by the toolbar or the details panel:
   // where a camera move should put what the reader asked for.
-  function viewRect(){
+  function viewRect(withPanel = true){
     const top = chrome().toolbarBottom + 6;
     let right = 0, bottom = 0;
-    if(!focusCard.hidden){
+    if(withPanel && !focusCard.hidden){
       if(isNarrow()) bottom = focusCard.offsetHeight;
       else right = focusCard.offsetWidth + 20;
     }
@@ -1076,6 +1076,9 @@
     return Core.boxOf(nodes.map(n => ({ x: n.dx, y: n.dy })));
   }
   function fitAllView(){ return Core.fitView(displayBox(), viewRect(), 16); }
+  // The label tiers are relative to the whole-map zoom with no panel open: a
+  // resize while the phone's bottom sheet is up must not move the thresholds.
+  const wholeMapK = () => Core.fitView(displayBox(), viewRect(false), 16).k;
 
   // Animated camera move. Interpolates the display point at the centre of
   // the screen and log(zoom), which reads as one smooth glide instead of a
@@ -1175,7 +1178,7 @@
   // where it is whole, clear of the controls and of labels already placed,
   // or skipped. Concept titles appear at the "concepts" zoom tier; the
   // focused concept, its neighbours and search hits at any zoom. The focused
-  // concept and its direct links are always named (Core.placeLabel's force).
+  // concept and its direct links are named wherever there is room (Core.placeLabel's force).
   // Dimmed nodes are never labelled.
   function labelPriority(i){
     if(i === focusIdx) return 0;
@@ -1189,7 +1192,17 @@
     const k = viewT.k;
     const showAll = tier() === 'concepts';
     const ns = Core.nodeScale(k);
-    const bounds = stageBounds(), hard = chrome().boxes;
+    const bounds = stageBounds();
+    // Besides the controls, no label may cover the focused concept's dot, its
+    // direct links' dots, or (below) the focused concept's own label.
+    const hard = chrome().boxes.slice();
+    if(focusIdx !== null){
+      for(const i of [focusIdx, ...focusDirect]){
+        const n = nodes[i], r = (i === focusIdx ? nodeRadius(n) * 1.5 : nodeRadius(n) * ns) + 1;
+        const sx = n.dx * k + viewT.x, sy = n.dy * k + viewT.y;
+        hard.push({ x0: sx - r, y0: sy - r, x1: sx + r, y1: sy + r });
+      }
+    }
     const cands = [];
     for(let i = 0; i < nodes.length; i++){
       const el = nodeEls[i];
@@ -1208,6 +1221,7 @@
       const r = Core.placeLabel({ sx: o.sx, sy: o.sy, gap, w: labelWidth(o.i), h: LABEL_H }, bounds, hard, placed, o.pri <= 1);
       if(!r){ nodeEls[o.i].classList.remove('show-lbl'); continue; }
       placed.push(r);
+      if(o.i === focusIdx) hard.push(r);
       nodeEls[o.i].classList.add('show-lbl');
       const t = lblEls[o.i];
       t.setAttribute('x', ((r.x0 + 2.5 - o.sx) / k).toFixed(2));
@@ -2254,10 +2268,10 @@
       syncNodePositions();
       recomputeGroups();
       if(first !== true) restyle();
-      kFit = fitAllView().k;
+      kFit = wholeMapK();
       viewT = focusIdx !== null ? focusView() : fitAllView();
     } else {
-      kFit = fitAllView().k;
+      kFit = wholeMapK();
       viewT = { ...viewT, x: viewT.x + (w - oldW) / 2, y: viewT.y + (h - oldH) / 2 };
     }
     requestView();
