@@ -1174,7 +1174,8 @@
         const sx = g.cx * viewT.k + viewT.x, sy = g.cy * viewT.k + viewT.y;
         const w = el.textContent.length * 8.2 + 8, h = 16;
         const r = { x0: sx - w / 2, y0: sy - h / 2, x1: sx + w / 2, y1: sy + h / 2 };
-        if(r.x1 < 0 || r.x0 > stageW || r.y1 < 0 || r.y0 > stageH) show = false;
+        // Only whole names: a centred name cut by the screen edge reads as a different word.
+        if(r.x0 < 2 || r.x1 > stageW - 2 || r.y0 < 0 || r.y1 > stageH) show = false;
         else if(placed.some(p => r.x0 < p.x1 && r.x1 > p.x0 && r.y0 < p.y1 && r.y1 > p.y0)) show = false;
         else { placed.push(r); el.setAttribute('x', g.cx); el.setAttribute('y', g.cy); }
       }
