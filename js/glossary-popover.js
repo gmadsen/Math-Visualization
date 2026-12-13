@@ -60,7 +60,7 @@
       '  opacity:0;pointer-events:none;',
       '  transition:opacity 120ms ease}',
       '.mv-glossary-popover.open{opacity:1;pointer-events:auto}',
-      '.mv-glossary-popover .mvgp-title{font-weight:600;color:#fff;',
+      '.mv-glossary-popover .mvgp-title{font-weight:600;color:var(--heading);',
       '  font-size:0.95rem;margin:0 0 0.35rem;line-height:1.3}',
       '.mv-glossary-popover .mvgp-blurb{margin:0 0 0.6rem;color:var(--mute);',
       '  font-size:0.84rem;line-height:1.45}',

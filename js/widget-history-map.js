@@ -266,7 +266,8 @@
         x, y, 'text-anchor':'middle',
         'font-size': cl.small ? 10 : 13,
         'font-weight': cl.small ? 400 : 600,
-        fill:'var(--mute)', opacity: cl.small ? 0.45 : 0.7,
+        // --map-small-label-opacity: history.html :root (fainter in dark than paper allows)
+        fill:'var(--mute)', opacity: cl.small ? 'var(--map-small-label-opacity, 0.45)' : 0.7,
         'letter-spacing': '0.08em'
       });
       t.textContent = cl.name;

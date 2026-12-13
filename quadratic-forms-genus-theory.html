@@ -37,8 +37,8 @@
 <link rel="stylesheet" href="./css/topic.css">
 <style>
   /* page colours beyond the shared tokens; light values on the next line */
-  :root{--genus-violet:#2a1830;--genus-green:#1a2818;--genus-pink:#2a1818;}
-  html[data-theme="light"]{--genus-violet:#f1e6f6;--genus-green:#e6f3e2;--genus-pink:#fae6e6;}
+  :root{--heatmap-label-opacity:0.7;--genus-violet:#2a1830;--genus-green:#1a2818;--genus-pink:#2a1818;}
+  html[data-theme="light"]{--heatmap-label-opacity:1;--genus-violet:#f1e6f6;--genus-green:#e6f3e2;--genus-pink:#fae6e6;}
   .form-chip{display:inline-block;background:var(--panel2);border:1px solid var(--line);
     border-radius:4px;padding:2px 8px;font-family:ui-monospace,monospace;font-size:.88rem;margin:1px;color:var(--yellow)}
   .genus-chip{display:inline-flex;align-items:center;gap:4px;
@@ -193,7 +193,7 @@ The sign of $D$ determines the character of $f$: if $D < 0$ and $a > 0$ then $f(
         const px=SVG('circle',{cx:cx+ix*sc,cy:cy-iy*sc,r:6,fill,opacity:'0.85'});
         svg.appendChild(px);
         if(v!==0){
-          const lab=SVG('text',{x:cx+ix*sc,y:cy-iy*sc+4,'text-anchor':'middle','font-size':8,fill:'#fff',opacity:'0.7'});
+          const lab=SVG('text',{x:cx+ix*sc,y:cy-iy*sc+4,'text-anchor':'middle','font-size':8,fill:'#fff',opacity:'var(--heatmap-label-opacity)'});
           lab.textContent=String(v); svg.appendChild(lab);
         }
       }

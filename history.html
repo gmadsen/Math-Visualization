@@ -51,6 +51,7 @@
     --yellow:#ffd866; --blue:#58c4dd; --green:#83c167;
     --pink:#e07a5f; --violet:#b39ddb; --cyan:#7de0d6;
     --scrub-hover:#fff09a;   /* timeline scrubber under the pointer; light value below */
+    --map-small-label-opacity:0.45;  /* small world-map region labels */
     /* era palette — derived from accents but distinct enough to be readable as bands */
     --era-prehistory:#c19a5a;
     --era-ancient:#d8a657;
@@ -69,6 +70,7 @@
        or below the last (lineage / further). */
     --current-era-color: var(--yellow);
   }
+  html[data-theme="light"]{--scrub-hover:#e0ad1f;--map-small-label-opacity:0.85;}
   /* The 4-px left stripe under the body that picks up --current-era-color.
      Scoped to the era sections; we don't bleed the wash into hero / further. */
   body::before{
