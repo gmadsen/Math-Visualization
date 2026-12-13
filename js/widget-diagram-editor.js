@@ -253,7 +253,6 @@
 
       function drawMorphism(m, i, a, b){
         const hot = selected.includes(i);
-        const color = hot ? '#ffd866' : '#58c4dd';
         const strokeVar = hot ? 'var(--yellow)' : 'var(--blue)';
         const markerId = hot ? 'mv-arr-hot' : 'mv-arr-base';
 
