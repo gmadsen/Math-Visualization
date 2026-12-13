@@ -86,6 +86,7 @@ test('texToText turns title math into readable plain text', () => {
   assert.equal(M.texToText('The Hodge filtration $F^\\bullet$'), 'The Hodge filtration F•');
   assert.equal(M.texToText('Local Langlands for $\\GL_n$'), 'Local Langlands for GLₙ');
   assert.equal(M.texToText('$L^2(\\Gamma\\backslash\\mathbb{H})$'), 'L²(Γ\\ℍ)');
+  assert.equal(M.texToText('Presheaf toposes $\\hat{C} = [C^{\\mathrm{op}}, \\mathbf{Set}]$'), 'Presheaf toposes C = [Cᵒᵖ, Set]');
   assert.equal(M.texToText('Young tableaux and irreps of S_n'), 'Young tableaux and irreps of S_n'); // no $: untouched
 });
 
@@ -135,4 +136,108 @@ test('searchConcepts on the real concept graph puts the obvious hit first', () =
   assert.equal(first('yoneda lemma'), 'yoneda-lemma');
   assert.equal(first('Yoneda'), 'yoneda-lemma');
   assert.equal(first('quadratic reciprocity'), items.find((c) => /^quadratic reciprocity/i.test(c.title)).id);
+});
+
+test('tierBand gives a zoom range that lands in the named tier', () => {
+  for (const kFit of [0.25, 0.55, 1.2]) {
+    for (const t of ['topics', 'concepts']) {
+      const [lo, hi] = M.tierBand(t, kFit);
+      assert.ok(lo < hi, `${t} band empty at kFit ${kFit}`);
+      assert.equal(M.labelTier(lo, kFit), t);
+      assert.equal(M.labelTier(hi, kFit), t);
+    }
+  }
+  // A section that would fit at concept zoom on a big screen is capped to topics.
+  const [, hi] = M.tierBand('topics', 0.5);
+  assert.ok(hi < M.CONCEPT_K);
+});
+
+const B = { x0: 0, y0: 0, x1: 400, y1: 300 };
+const inside = (r, b) => r.x0 >= b.x0 && r.y0 >= b.y0 && r.x1 <= b.x1 && r.y1 <= b.y1;
+const overlaps = (a, b) => a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0;
+
+test('placeLabel puts a label right of its dot, flipping left at the edge', () => {
+  const r = M.placeLabel({ sx: 100, sy: 100, gap: 5, w: 80, h: 14 }, B, [], [], false);
+  assert.deepEqual([r.x0, r.x1], [105, 185]);
+  const l = M.placeLabel({ sx: 380, sy: 100, gap: 5, w: 80, h: 14 }, B, [], [], false);
+  assert.deepEqual([l.x0, l.x1], [295, 375]);
+});
+
+test('placeLabel never returns a box cut by the stage or under a control', () => {
+  // Dot near the left edge with a long name: whole name fits neither side.
+  assert.equal(M.placeLabel({ sx: 20, sy: 100, gap: 5, w: 390, h: 14 }, B, [], [], false), null);
+  // Off-screen dot: no label.
+  assert.equal(M.placeLabel({ sx: -30, sy: 100, gap: 5, w: 40, h: 14 }, B, [], [], false), null);
+  // Both sides blocked by a toolbar box: no label.
+  const bar = { x0: 0, y0: 0, x1: 400, y1: 40 };
+  assert.equal(M.placeLabel({ sx: 200, sy: 20, gap: 5, w: 60, h: 14 }, B, [bar], [], false), null);
+  // Blocked by an already placed label on the right: goes left.
+  const placed = { x0: 100, y0: 90, x1: 200, y1: 110 };
+  const r = M.placeLabel({ sx: 95, sy: 100, gap: 5, w: 50, h: 14 }, B, [], [placed], false);
+  assert.ok(r && r.x1 <= 90 && !overlaps(r, placed));
+});
+
+test('placeLabel with force keeps a must-show label whole and clear of controls', () => {
+  const zoom = { x0: 350, y0: 200, x1: 400, y1: 300 };
+  const bar = { x0: 0, y0: 0, x1: 400, y1: 40 };
+  const cases = [
+    { sx: 20, sy: 100, gap: 5, w: 300, h: 14 },   // too long for either side: shifted
+    { sx: 330, sy: 250, gap: 5, w: 200, h: 14 },  // right side under the zoom buttons
+    { sx: 200, sy: 45, gap: 5, w: 80, h: 14 },    // sides clipped by the toolbar
+  ];
+  for (const o of cases) {
+    const r = M.placeLabel(o, B, [zoom, bar], [], true);
+    assert.ok(r, 'forced label placed');
+    assert.ok(inside(r, B), `inside stage: ${JSON.stringify(r)}`);
+    assert.ok(!overlaps(r, zoom) && !overlaps(r, bar), `clear of controls: ${JSON.stringify(r)}`);
+  }
+  // A forced label still needs its dot on screen.
+  assert.equal(M.placeLabel({ sx: -10, sy: 100, gap: 5, w: 40, h: 14 }, B, [], [], true), null);
+});
+
+test('placeBox keeps a centred name inside the stage and off the controls', () => {
+  // Centred at the right edge: shifted inward, whole.
+  const r = M.placeBox({ cx: 395, cy: 150, w: 120, h: 24 }, B, [], []);
+  assert.ok(r && inside(r, B));
+  // Under the toolbar: moved below it.
+  const bar = { x0: 0, y0: 0, x1: 400, y1: 40 };
+  const s = M.placeBox({ cx: 200, cy: 20, w: 120, h: 24 }, B, [bar], []);
+  assert.ok(s && inside(s, B) && !overlaps(s, bar));
+  // Wider than the stage: nothing.
+  assert.equal(M.placeBox({ cx: 200, cy: 150, w: 500, h: 24 }, B, [], []), null);
+});
+
+test('placeBox finds a nearby free spot when names crowd the same place', () => {
+  const placed = [];
+  for (let i = 0; i < 6; i++) {
+    const r = M.placeBox({ cx: 200, cy: 150, w: 150, h: 24 }, B, [], placed);
+    assert.ok(r && inside(r, B), `name ${i} placed`);
+    assert.ok(!placed.some((p) => overlaps(p, r)), `name ${i} clear of the others`);
+    placed.push(r);
+  }
+  // The first one stays where it was asked to be.
+  assert.deepEqual([placed[0].x0, placed[0].y0], [125, 138]);
+});
+
+test('placeLabel with force stacks crowded must-show labels instead of overlapping them', () => {
+  const placed = [];
+  // Six focus neighbours whose dots sit almost on top of each other: more
+  // than the four spots beside, above and below one dot.
+  for (let i = 0; i < 6; i++) {
+    const r = M.placeLabel({ sx: 150 + i, sy: 150 + i, gap: 5, w: 180, h: 14 }, B, [], placed, true);
+    assert.ok(r && inside(r, B));
+    assert.ok(!placed.some((p) => overlaps(p, r)), `label ${i} overlaps another`);
+    placed.push(r);
+  }
+});
+
+test('placeLabel with force uses any free row before overlapping', () => {
+  const placed = [];
+  // Twelve must-show labels around one spot: more than four rows either side.
+  for (let i = 0; i < 12; i++) {
+    const r = M.placeLabel({ sx: 200, sy: 150, gap: 5, w: 220, h: 14 }, B, [], placed, true);
+    assert.ok(r && inside(r, B));
+    assert.ok(!placed.some((p) => overlaps(p, r)), `label ${i} overlaps another`);
+    placed.push(r);
+  }
 });

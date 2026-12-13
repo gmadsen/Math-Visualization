@@ -54,8 +54,8 @@ porting the SVG version's screen-space label culler.
 ## Not integrated / next steps
 
 Deliberately standalone, like the tangent-bundle prototype. If this direction is
-adopted, obvious follow-ups: a screen-space label layer for the focused
-neighborhood (the one feature `mindmap.html` has that this omits), the SVG
-version's filters (section / level / mastery) and "suspected gaps" panel, a real
+adopted, obvious follow-ups: the SVG version's labels (section, topic and
+concept names by zoom level), search, details panel with prerequisite and
+"leads to" lists, filters (section / level / mastery) and "suspected gaps" panel, a real
 `UnrealBloomPass` instead of the cheap glow sprite, and self-hosting Three.js so
 it works fully offline (`file://` without a network).
