@@ -71,6 +71,8 @@ const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 //   clickAt: sel, at    mouse-click at fractional point `at` of sel's box
 //   code: str           type `str` into the inline-code-cell textarea, Run
 // Optional `expect`: substring the widget's text must contain afterwards.
+// Optional `capture(widget)` / `verify(widget, captured)`: read some state
+// before the action, then assert on it afterwards (throw AssertionFailure).
 //
 // `quiz`: concept id whose v1 tier is answered correctly end-to-end, then the
 // page is reloaded to check mastery persisted. Only concepts whose v1
@@ -196,7 +198,51 @@ const PAGES = [
     page: 'algebraic-topology.html',
     interact: [{ widget: 'w-pi1-s1', click: 'button >> nth=2' }],
   },
+  {
+    // Modular forms & L-functions. Readouts rewritten through setMathHTML must
+    // come out typeset (a hand-rolled TeX-to-text helper once printed
+    // "mathbbQ" here); the semisimplification slider moves the matrix but
+    // not the trace.
+    page: 'galois-representations.html',
+    interact: [
+      { widget: 'w-profinite', click: 'button[data-pf="abelian"]', verify: typesetReadout('#pf-text') },
+      { widget: 'w-profinite', click: 'button[data-pf="cyclo"]', verify: typesetReadout('#pf-text') },
+      { widget: 'w-profinite', click: 'button[data-pf="all"]', verify: typesetReadout('#pf-text') },
+      {
+        widget: 'w-ssrep', range: 'input[type=range]',
+        capture: (w) => texOf(w, ['#w-ssrep-mat', '#w-ssrep-trace']),
+        verify: async (w, [mat, trace]) => {
+          const [mat2, trace2] = await texOf(w, ['#w-ssrep-mat', '#w-ssrep-trace']);
+          assert(trace2 === trace, `trace/det changed with b: "${trace}" → "${trace2}"`);
+          assert(mat2 !== mat, `matrix did not change with b: "${mat}"`);
+        },
+      },
+    ],
+  },
 ];
+
+// TeX source of the first typeset formula in each of `sels` (inside widget w).
+function texOf(w, sels) {
+  return Promise.all(sels.map((sel) => w.locator(`${sel} .katex annotation`).first().textContent()));
+}
+
+// The readout `sel` shows typeset maths and none of the words a TeX command
+// leaves behind when its backslash is stripped.
+function typesetReadout(sel) {
+  return async (w) => {
+    const r = w.locator(sel);
+    assert((await r.locator('.katex').count()) > 0, `${sel} has no typeset maths`);
+    const visible = await r.evaluate((el) => {
+      const c = el.cloneNode(true);
+      c.querySelectorAll('.katex').forEach((k) => k.remove());
+      return c.textContent;
+    });
+    // The command words are glued to what followed them ("mathbbQ"), so no
+    // trailing word boundary; frac and text only count before a capital or brace.
+    const leak = visible.match(/\$|\\[a-zA-Z]+|\b(mathbb|mathrm|mathcal|mathfrak|operatorname|widehat)|\b(frac|text)(?=[A-Z{])/);
+    assert(!leak, `${sel} shows raw TeX "${leak && leak[0]}": ${visible.trim().slice(0, 120)}`);
+  };
+}
 
 // Meta pages: each `check` asserts the page's main content rendered (and on
 // some, drives one real interaction). `katex: true` additionally requires
@@ -571,6 +617,7 @@ async function interact(page, step) {
   // itself and "it changed" would prove nothing about the control.
   const read = () => widget.innerHTML();
   const before = await read();
+  const captured = step.capture ? await step.capture(widget) : undefined;
   await page.waitForTimeout(300);
   assert((await read()) === before, `${label} changes without any input (animated?) — pick a static widget for this check`);
 
@@ -614,6 +661,7 @@ async function interact(page, step) {
     throw new Error(`bad interaction spec: ${JSON.stringify(step)}`);
   }
   await waitForChange(page, read, before, `${label} after ${what}`);
+  if (step.verify) await step.verify(widget, captured);
   if (step.expect) {
     await widget.getByText(step.expect).first().waitFor({ timeout: CHANGE_TIMEOUT_MS })
       .catch(() => { throw new AssertionFailure(`${label} after ${what}: expected text "${step.expect}" not shown`); });

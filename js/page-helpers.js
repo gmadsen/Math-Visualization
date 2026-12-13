@@ -44,6 +44,27 @@ function drawArrow(svg, p1, p2, opts={}){
   }
   return path;
 }
+// Set el's HTML and typeset the $…$ maths in it with the page's KaTeX setup —
+// for readouts and labels a widget rewrites after load. A widget's first
+// render runs while the page is still parsing, before the deferred KaTeX
+// scripts arrive; then the TeX is left in place and the template's page-wide
+// render pass (scripts/lib/topic-shell.mjs, katexLoader) typesets it. Keep the
+// delimiters and options in step with that pass.
+function setMathHTML(el, html){
+  el.innerHTML = html;
+  if(typeof renderMathInElement !== 'function') return;
+  renderMathInElement(el, {
+    delimiters:[
+      {left:'$$',right:'$$',display:true},
+      {left:'$',right:'$',display:false},
+      {left:'\\(',right:'\\)',display:false},
+      {left:'\\[',right:'\\]',display:true}
+    ],
+    throwOnError:false,
+    strict:(c)=>c==='unicodeTextInMathMode'?'ignore':'warn',
+    macros:window.MVKatexMacros
+  });
+}
 function drawNode(svg, x, y, label, opts={}){
   const {r=18, fill='var(--panel2)', stroke='var(--blue)', textColor='var(--ink)', fontSize=14} = opts;
   svg.appendChild(SVG('circle',{cx:x,cy:y,r,fill,stroke,'stroke-width':1.5}));
