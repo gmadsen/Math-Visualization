@@ -2,6 +2,8 @@
 
 Read this file before making any change to the repository. Read [`PLAN.md`](./PLAN.md) immediately after to know what work is actually wanted — it defines current priorities, concrete next tasks, and the dependency spine.
 
+Before writing or changing anything a reader sees — prose, a widget, a navigation surface — read [`docs/design-principles.md`](./docs/design-principles.md): the rules a page, a widget and the notebook's structure are held to, with ids (`P3`, `W4`, `S2`) to cite in reviews and PRs.
+
 `CLAUDE.md` is a symlink to this file — Claude and any other LLM agent that consults a name-specific entry point lands here.
 
 ## First-time setup per clone
