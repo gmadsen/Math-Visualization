@@ -8,6 +8,14 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>
+window.MVKatexMacros={
+  '\\Spec':'\\operatorname{Spec}',
+  '\\Gal':'\\operatorname{Gal}',
+  '\\Hom':'\\operatorname{Hom}',
+  '\\tr':'\\operatorname{tr}',
+  '\\ad':'\\operatorname{ad}',
+  '\\ind':'\\operatorname{ind}'
+};
 (function(){
   function renderAll(){
     if(typeof renderMathInElement!=='function'){ return setTimeout(renderAll,50); }
@@ -20,14 +28,7 @@
       ],
       throwOnError:false,
       strict:(c)=>c==='unicodeTextInMathMode'?'ignore':'warn',
-      macros:{
-        '\\Spec':'\\operatorname{Spec}',
-        '\\Gal':'\\operatorname{Gal}',
-        '\\Hom':'\\operatorname{Hom}',
-        '\\tr':'\\operatorname{tr}',
-        '\\ad':'\\operatorname{ad}',
-        '\\ind':'\\operatorname{ind}'
-      }
+      macros:window.MVKatexMacros
     });
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',renderAll);
@@ -148,7 +149,7 @@ Conditional on the present, the past tells you nothing extra about the future. T
       svg.appendChild(SVG('circle',{cx:pos[i][0],cy:pos[i][1],r:cur?28:22,
         fill:cur?'var(--yellow)':'var(--panel2)',stroke:cur?'var(--yellow)':'var(--blue)','stroke-width':2}));
       const t=SVG('text',{x:pos[i][0],y:pos[i][1]+5,'text-anchor':'middle',
-        'font-size':16,fill:cur?'#111':'#fff','font-weight':600});
+        'font-size':16,fill:cur?'var(--on-accent)':'var(--ink)','font-weight':600});
       t.textContent=labels[i]; svg.appendChild(t);
       // empirical freq label
       const lf=SVG('text',{x:pos[i][0],y:pos[i][1]+50,'text-anchor':'middle',
@@ -256,7 +257,7 @@ Conditional on the present, the past tells you nothing extra about the future. T
       svg.appendChild(SVG('rect',{x:x0+j*cell,y:y0+i*cell,width:cell-3,height:cell-3,
         fill, stroke:'var(--line)','stroke-width':1}));
       const t=SVG('text',{x:x0+j*cell+(cell-3)/2,y:y0+i*cell+(cell-3)/2+5,
-        'text-anchor':'middle','font-size':13,fill:'#111','font-weight':600});
+        'text-anchor':'middle','font-size':13,fill:(0.10+0.85*v>0.5?'var(--on-accent)':'var(--ink)'),'font-weight':600});
       t.textContent=v.toFixed(3);
       svg.appendChild(t);
     }
@@ -268,7 +269,7 @@ Conditional on the present, the past tells you nothing extra about the future. T
       svg.appendChild(SVG('rect',{x:x0+j*cell,y:yPi,width:cell-3,height:32,
         fill:`rgba(125,224,214,${0.18+0.7*pi[j]})`, stroke:'var(--cyan)','stroke-width':1.2}));
       const t=SVG('text',{x:x0+j*cell+(cell-3)/2,y:yPi+22,
-        'text-anchor':'middle','font-size':13,fill:'#062825','font-weight':700});
+        'text-anchor':'middle','font-size':13,fill:(0.18+0.7*pi[j]>0.5?'var(--on-accent)':'var(--ink)'),'font-weight':700});
       t.textContent=pi[j].toFixed(3);
       svg.appendChild(t);
     }
@@ -551,7 +552,7 @@ where $\pi_{\min}=\min_i\pi_i$. Big gap ⇒ fast mixing; tiny gap ⇒ either a n
     function paintNodes(rOf,inB){
       g.nodes.forEach(function(n){
         G.appendChild(SVG('circle',{cx:n.x,cy:n.y,r:rOf?rOf(n.id):g.R,fill:(inB&&inB[n.id])?'var(--pink)':'var(--cyan)','fill-opacity':0.8,stroke:'var(--bg)','stroke-width':2}));
-        const t=SVG('text',{x:n.x,y:n.y+4,'font-size':11,fill:'var(--bg)','text-anchor':'middle','font-weight':'bold','pointer-events':'none'});
+        const t=SVG('text',{x:n.x,y:n.y+4,'font-size':11,fill:'var(--on-accent)','text-anchor':'middle','font-weight':'bold','pointer-events':'none'});
         t.textContent=String(n.id); G.appendChild(t);
       });
     }
@@ -840,7 +841,7 @@ is the workhorse of mixing-time upper bounds: design a coupling under which meet
       svg.appendChild(SVG('circle',{cx:pos[k][0],cy:pos[k][1],r:isMeet?16:(isX||isY?14:10),
         fill,stroke,'stroke-width':1.5}));
       const lbl=SVG('text',{x:pos[k][0],y:pos[k][1]+4,'text-anchor':'middle',
-        'font-size':11,fill:isMeet||isX||isY?'#111':'var(--mute)','font-weight':600});
+        'font-size':11,fill:isMeet||isX||isY?'var(--on-accent)':'var(--mute)','font-weight':600});
       lbl.textContent=k; svg.appendChild(lbl);
     }
     // legend

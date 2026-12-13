@@ -86,7 +86,7 @@ export function renderScript(params) {
     `    txt((PX0+PX1)/2, PYB+30, 'i  (coefficient index)', {size:10, fill:'var(--mute)', anchor:'middle'});\n` +
     `    txt(PX0-30, PY0-8, 'v_p(a_i)', {size:10, fill:'var(--mute)', anchor:'start'});\n` +
     // all finite points
-    `    for(i=0;i<=n;i++){ if(isFinite(val[i])){ svg.appendChild(mk('circle',{cx:X(i),cy:Y(val[i]),r:3.5,fill:'var(--mute)'})); } else { txt(X(i), PY0-2, '\\u221e', {size:11, fill:'var(--line)', anchor:'middle'}); } }\n` +
+    `    for(i=0;i<=n;i++){ if(isFinite(val[i])){ svg.appendChild(mk('circle',{cx:X(i),cy:Y(val[i]),r:3.5,fill:'var(--mute)'})); } else { txt(X(i), PY0-2, '\\u221e', {size:11, fill:'var(--mute)', anchor:'middle'}); } }\n` +
     // lower hull
     `    var hull=lowerHull(pts);\n` +
     `    var d=''; for(var hI=0;hI<hull.length;hI++){ d+=(hI?'L ':'M ')+X(hull[hI][0])+' '+Y(hull[hI][1])+' '; }\n` +

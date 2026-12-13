@@ -8,6 +8,14 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>
+window.MVKatexMacros={
+  '\\Spec':'\\operatorname{Spec}',
+  '\\Gal':'\\operatorname{Gal}',
+  '\\Hom':'\\operatorname{Hom}',
+  '\\tr':'\\operatorname{tr}',
+  '\\ad':'\\operatorname{ad}',
+  '\\ind':'\\operatorname{ind}'
+};
 (function(){
   function renderAll(){
     if(typeof renderMathInElement!=='function'){ return setTimeout(renderAll,50); }
@@ -20,14 +28,7 @@
       ],
       throwOnError:false,
       strict:(c)=>c==='unicodeTextInMathMode'?'ignore':'warn',
-      macros:{
-        '\\Spec':'\\operatorname{Spec}',
-        '\\Gal':'\\operatorname{Gal}',
-        '\\Hom':'\\operatorname{Hom}',
-        '\\tr':'\\operatorname{tr}',
-        '\\ad':'\\operatorname{ad}',
-        '\\ind':'\\operatorname{ind}'
-      }
+      macros:window.MVKatexMacros
     });
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',renderAll);
@@ -279,21 +280,21 @@ the KL distance from the joint to the product of marginals. So mutual informatio
     svg.appendChild(SVG("circle",{cx:cx2,cy,r:rY,
       fill:"var(--pink)","fill-opacity":0.32, stroke:"var(--pink)","stroke-width":1.5}));
     // labels
-    const lx = SVG("text",{x:cx1 - rX*0.55, y:cy - rX*0.55,"text-anchor":"middle","font-size":13,fill:"var(--blue)","font-weight":600});
+    const lx = SVG("text",{x:cx1 - rX*0.55, y:cy - rX*0.55,"text-anchor":"middle","font-size":13,fill:"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))","font-weight":600});
     lx.textContent = "H(X)";
     svg.appendChild(lx);
-    const ly = SVG("text",{x:cx2 + rY*0.55, y:cy - rY*0.55,"text-anchor":"middle","font-size":13,fill:"var(--pink)","font-weight":600});
+    const ly = SVG("text",{x:cx2 + rY*0.55, y:cy - rY*0.55,"text-anchor":"middle","font-size":13,fill:"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))","font-weight":600});
     ly.textContent = "H(Y)";
     svg.appendChild(ly);
     // crescents
-    const lcx = SVG("text",{x:cx1 - rX*0.35, y:cy + 5,"text-anchor":"middle","font-size":11,fill:"var(--blue)"});
+    const lcx = SVG("text",{x:cx1 - rX*0.35, y:cy + 5,"text-anchor":"middle","font-size":11,fill:"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))"});
     lcx.textContent = `H(X|Y) = ${hcond_xy.toFixed(2)}`;
     svg.appendChild(lcx);
-    const lcy = SVG("text",{x:cx2 + rY*0.35, y:cy + 5,"text-anchor":"middle","font-size":11,fill:"var(--pink)"});
+    const lcy = SVG("text",{x:cx2 + rY*0.35, y:cy + 5,"text-anchor":"middle","font-size":11,fill:"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))"});
     lcy.textContent = `H(Y|X) = ${hcond_yx.toFixed(2)}`;
     svg.appendChild(lcy);
     // overlap label
-    const lo = SVG("text",{x:W/2, y:cy + 5,"text-anchor":"middle","font-size":13,fill:"var(--yellow)","font-weight":700});
+    const lo = SVG("text",{x:W/2, y:cy + 5,"text-anchor":"middle","font-size":13,fill:"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))","font-weight":700});
     lo.textContent = `I(X;Y) = ${mi.toFixed(2)}`;
     svg.appendChild(lo);
     // overall H(X,Y) caption
@@ -516,7 +517,7 @@ with conventions $0\log 0 = 0$ and $p_i\log(p_i/0)=\infty$ when $p_i>0$ and $q_i
     // mark p (the basin)
     const [px,py] = bary(p1,p2,p3);
     svg.appendChild(SVG("circle",{cx:px,cy:py,r:7,fill:"none",stroke:"var(--cyan)","stroke-width":2}));
-    const lp = SVG("text",{x:px+11,y:py-9,"font-size":12,fill:"var(--cyan)","font-weight":600});
+    const lp = SVG("text",{x:px+11,y:py-9,"font-size":12,fill:"var(--cyan)","font-weight":600,class:"halo"});
     lp.textContent = "p (D = 0)";
     svg.appendChild(lp);
     // title
@@ -667,7 +668,7 @@ and there exist codes with $\mathbb{E}[\ell] < H(X) + 1$. Block-coding $n$ symbo
         // leaf as box
         svg.appendChild(SVG("rect",{x:px(n)-22,y:py(n)-12,width:44,height:24,
           fill:"var(--yellow)","fill-opacity":0.85,stroke:"var(--yellow)",rx:4}));
-        const lt = SVG("text",{x:px(n),y:py(n)+4,"text-anchor":"middle","font-size":11,fill:"#111","font-weight":700});
+        const lt = SVG("text",{x:px(n),y:py(n)+4,"text-anchor":"middle","font-size":11,fill:"var(--on-accent)","font-weight":700});
         lt.textContent = n.label;
         svg.appendChild(lt);
         const wt = SVG("text",{x:px(n),y:py(n)+25,"text-anchor":"middle","font-size":10,fill:"var(--mute)"});

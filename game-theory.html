@@ -8,6 +8,14 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>
+window.MVKatexMacros={
+  '\\Spec':'\\operatorname{Spec}',
+  '\\Gal':'\\operatorname{Gal}',
+  '\\Hom':'\\operatorname{Hom}',
+  '\\tr':'\\operatorname{tr}',
+  '\\ad':'\\operatorname{ad}',
+  '\\ind':'\\operatorname{ind}'
+};
 (function(){
   function renderAll(){
     if(typeof renderMathInElement!=='function'){ return setTimeout(renderAll,50); }
@@ -20,14 +28,7 @@
       ],
       throwOnError:false,
       strict:(c)=>c==='unicodeTextInMathMode'?'ignore':'warn',
-      macros:{
-        '\\Spec':'\\operatorname{Spec}',
-        '\\Gal':'\\operatorname{Gal}',
-        '\\Hom':'\\operatorname{Hom}',
-        '\\tr':'\\operatorname{tr}',
-        '\\ad':'\\operatorname{ad}',
-        '\\ind':'\\operatorname{ind}'
-      }
+      macros:window.MVKatexMacros
     });
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',renderAll);
@@ -163,7 +164,7 @@
     // cell entries (Row, Col)
     for(let i=0;i<2;i++) for(let j=0;j<2;j++){
       const cx=x0+cw*j+cw/2, cy=y0+ch*i+ch/2;
-      const tr=SVG('text',{x:cx,y:cy-4,'text-anchor':'middle','font-size':18,fill:'var(--yellow)','font-weight':700}); tr.textContent='('+R[i][j]+', '+C[i][j]+')'; svg.appendChild(tr);
+      const tr=SVG('text',{x:cx,y:cy-4,'text-anchor':'middle','font-size':18,fill:'color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))','font-weight':700}); tr.textContent='('+R[i][j]+', '+C[i][j]+')'; svg.appendChild(tr);
       const sub=SVG('text',{x:cx,y:cy+18,'text-anchor':'middle','font-size':10,fill:'var(--mute)'}); sub.textContent='row, col'; svg.appendChild(sub);
     }
     let msg='';

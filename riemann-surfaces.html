@@ -8,6 +8,14 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>
+window.MVKatexMacros={
+  '\\Spec':'\\operatorname{Spec}',
+  '\\Gal':'\\operatorname{Gal}',
+  '\\Hom':'\\operatorname{Hom}',
+  '\\tr':'\\operatorname{tr}',
+  '\\ad':'\\operatorname{ad}',
+  '\\ind':'\\operatorname{ind}'
+};
 (function(){
   function renderAll(){
     if(typeof renderMathInElement!=='function'){ return setTimeout(renderAll,50); }
@@ -20,14 +28,7 @@
       ],
       throwOnError:false,
       strict:(c)=>c==='unicodeTextInMathMode'?'ignore':'warn',
-      macros:{
-        '\\Spec':'\\operatorname{Spec}',
-        '\\Gal':'\\operatorname{Gal}',
-        '\\Hom':'\\operatorname{Hom}',
-        '\\tr':'\\operatorname{tr}',
-        '\\ad':'\\operatorname{ad}',
-        '\\ind':'\\operatorname{ind}'
-      }
+      macros:window.MVKatexMacros
     });
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',renderAll);
@@ -932,7 +933,7 @@ Equivalently, $\chi(X) = n\,\chi(Y) - \sum(e_p - 1)$: each ramification eats one
     // corners coloured + labelled by vertex class
     for(var i=0;i<m;i++){ var c=corner(i,m), vc=info.cls[i];
       G.appendChild(SVG('circle',{cx:c[0],cy:c[1],r:7,fill:VCOL[vc%VCOL.length],stroke:'var(--bg)','stroke-width':1.5,'pointer-events':'none'}));
-      var ct=SVG('text',{x:c[0],y:c[1]+3.5,'font-size':9,fill:'var(--bg)','text-anchor':'middle','font-weight':700,'pointer-events':'none'}); ct.textContent=vc; G.appendChild(ct);
+      var ct=SVG('text',{x:c[0],y:c[1]+3.5,'font-size':9,fill:'var(--on-accent)','text-anchor':'middle','font-weight':700,'pointer-events':'none'}); ct.textContent=vc; G.appendChild(ct);
     }
     // readout
     var wstr=word.map(function(e){return e.L+(e.s<0?'\u207b\u00b9':'');}).join(' ');

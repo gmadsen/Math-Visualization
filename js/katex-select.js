@@ -55,7 +55,7 @@
   function renderTexInto(el, tex){
     if(global.katex && typeof global.katex.render === 'function'){
       try {
-        global.katex.render(tex, el, { throwOnError: false, displayMode: false });
+        global.katex.render(tex, el, { throwOnError: false, displayMode: false, macros: global.MVKatexMacros || {} });
         return;
       } catch(_){}
     }

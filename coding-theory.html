@@ -8,6 +8,14 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>
+window.MVKatexMacros={
+  '\\Spec':'\\operatorname{Spec}',
+  '\\Gal':'\\operatorname{Gal}',
+  '\\Hom':'\\operatorname{Hom}',
+  '\\tr':'\\operatorname{tr}',
+  '\\ad':'\\operatorname{ad}',
+  '\\ind':'\\operatorname{ind}'
+};
 (function(){
   function renderAll(){
     if(typeof renderMathInElement!=='function'){ return setTimeout(renderAll,50); }
@@ -20,14 +28,7 @@
       ],
       throwOnError:false,
       strict:(c)=>c==='unicodeTextInMathMode'?'ignore':'warn',
-      macros:{
-        '\\Spec':'\\operatorname{Spec}',
-        '\\Gal':'\\operatorname{Gal}',
-        '\\Hom':'\\operatorname{Hom}',
-        '\\tr':'\\operatorname{tr}',
-        '\\ad':'\\operatorname{ad}',
-        '\\ind':'\\operatorname{ind}'
-      }
+      macros:window.MVKatexMacros
     });
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',renderAll);
@@ -341,7 +342,7 @@ Codes meeting this bound with equality are <strong>maximum distance separable</s
       const s=slot[i];
       const isParity=(i===0||i===1||i===3);
       svg.appendChild(SVG('circle',{cx:s.x,cy:s.y,r:18,fill:y[i]?'var(--yellow)':'var(--panel2)',stroke:isParity?'var(--violet)':'var(--line)','stroke-width':isParity?2:1.2}));
-      const t=SVG('text',{x:s.x,y:s.y+5,'text-anchor':'middle','font-size':15,fill:y[i]?'#111':'var(--ink)','font-weight':600});
+      const t=SVG('text',{x:s.x,y:s.y+5,'text-anchor':'middle','font-size':15,fill:y[i]?'var(--on-accent)':'var(--ink)','font-weight':600});
       t.textContent=String(y[i]); svg.appendChild(t);
       const lab=SVG('text',{x:s.x,y:s.y+34,'text-anchor':'middle','font-size':10,fill:'var(--mute)'});
       lab.textContent='y'+(i+1)+(isParity?' (p)':'');
@@ -744,7 +745,7 @@ the least common multiple of the minimal polynomials of $\delta-1$ <em>consecuti
     for(let n=0;n<N;n++){
       const yV=yTopV+n*yGapV;
       svg.appendChild(SVG('circle',{cx:xL,cy:yV,r:15,fill:y[n]?'var(--yellow)':'var(--panel2)',stroke:'var(--ink)','stroke-width':1.4,cursor:'pointer'}));
-      const t=SVG('text',{x:xL,y:yV+4,'text-anchor':'middle','font-size':12,fill:y[n]?'#111':'var(--ink)','font-weight':600}); t.textContent=y[n]; svg.appendChild(t);
+      const t=SVG('text',{x:xL,y:yV+4,'text-anchor':'middle','font-size':12,fill:y[n]?'var(--on-accent)':'var(--ink)','font-weight':600}); t.textContent=y[n]; svg.appendChild(t);
       const lab=SVG('text',{x:xL-26,y:yV+4,'text-anchor':'end','font-size':11,fill:'var(--mute)'}); lab.textContent='v'+(n+1); svg.appendChild(lab);
       const hit=SVG('circle',{cx:xL,cy:yV,r:20,fill:'transparent',cursor:'pointer'});
       hit.addEventListener('click',()=>{ y[n]^=1; draw(); });
@@ -754,7 +755,7 @@ the least common multiple of the minimal polynomials of $\delta-1$ <em>consecuti
     for(let m=0;m<M;m++){
       const yC=yTopC+m*yGapC;
       svg.appendChild(SVG('rect',{x:xR-14,y:yC-14,width:28,height:28,fill:c[m]?'var(--pink)':'var(--panel2)',stroke:'var(--ink)','stroke-width':1.4}));
-      const t=SVG('text',{x:xR,y:yC+5,'text-anchor':'middle','font-size':14,fill:c[m]?'#fff':'var(--ink)','font-weight':600}); t.textContent='='; svg.appendChild(t);
+      const t=SVG('text',{x:xR,y:yC+5,'text-anchor':'middle','font-size':14,fill:c[m]?'var(--ink)':'var(--ink)','font-weight':600}); t.textContent='='; svg.appendChild(t);
       const lab=SVG('text',{x:xR+30,y:yC+5,'font-size':11,fill:c[m]?'var(--pink)':'var(--mute)'}); lab.textContent='c'+(m+1)+'='+c[m]; svg.appendChild(lab);
     }
     // legend / title strip

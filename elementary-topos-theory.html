@@ -8,6 +8,14 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>
+window.MVKatexMacros={
+  '\\Spec':'\\operatorname{Spec}',
+  '\\Gal':'\\operatorname{Gal}',
+  '\\Hom':'\\operatorname{Hom}',
+  '\\tr':'\\operatorname{tr}',
+  '\\ad':'\\operatorname{ad}',
+  '\\ind':'\\operatorname{ind}'
+};
 (function(){
   function renderAll(){
     if(typeof renderMathInElement!=='function'){ return setTimeout(renderAll,50); }
@@ -20,14 +28,7 @@
       ],
       throwOnError:false,
       strict:(c)=>c==='unicodeTextInMathMode'?'ignore':'warn',
-      macros:{
-        '\\Spec':'\\operatorname{Spec}',
-        '\\Gal':'\\operatorname{Gal}',
-        '\\Hom':'\\operatorname{Hom}',
-        '\\tr':'\\operatorname{tr}',
-        '\\ad':'\\operatorname{ad}',
-        '\\ind':'\\operatorname{ind}'
-      }
+      macros:window.MVKatexMacros
     });
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',renderAll);
@@ -282,7 +283,7 @@
         render();
       });
       svg.appendChild(c);
-      const t = SVG('text',{x:cx,y:48,'text-anchor':'middle','font-size':12,fill:sel?'#111':'var(--ink)','font-weight':600,'pointer-events':'none'});
+      const t = SVG('text',{x:cx,y:48,'text-anchor':'middle','font-size':12,fill:sel?'var(--on-accent)':'var(--ink)','font-weight':600,'pointer-events':'none'});
       t.textContent = String(n); svg.appendChild(t);
     });
     // Ω targets: ⊤ at (300,150), ⊥ at (420,150)
@@ -505,7 +506,7 @@
       });
       svg.appendChild(c);
       const t = SVG('text',{x:n.x,y:n.y+5,'text-anchor':'middle','font-size':14,
-        fill: inDown ? '#111' : 'var(--ink)','font-weight':600,'pointer-events':'none'});
+        fill: inDown ? 'var(--on-accent)' : 'var(--ink)','font-weight':600,'pointer-events':'none'});
       t.textContent = n.label; svg.appendChild(t);
     }
     // poset name
@@ -668,7 +669,7 @@
       svg.appendChild(c);
       const labText = s.label.length > 6 ? '·' : s.label.replace(/⟨|⟩/g,'').substring(0,3);
       const t = SVG('text',{x:pos.x,y:pos.y+5,'text-anchor':'middle','font-size':10,
-        fill: isSel ? '#111' : 'var(--ink)','font-weight':600,'pointer-events':'none'});
+        fill: isSel ? 'var(--on-accent)' : 'var(--ink)','font-weight':600,'pointer-events':'none'});
       t.textContent = labText; svg.appendChild(t);
       // floating label below
       const tlab = SVG('text',{x:pos.x,y:pos.y+34,'text-anchor':'middle','font-size':10,fill:'var(--mute)','pointer-events':'none'});
@@ -697,7 +698,7 @@
         stroke: colored ? fill : 'var(--mute)',
         'stroke-width':1.5}));
       const t = SVG('text',{x:cx,y:cy+5,'text-anchor':'middle','font-size':12,
-        fill: colored ? '#111' : 'var(--ink)','font-weight':600});
+        fill: colored ? 'var(--on-accent)' : 'var(--ink)','font-weight':600});
       t.textContent = e; svg.appendChild(t);
     });
     // readout

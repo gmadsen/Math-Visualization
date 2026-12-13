@@ -50,7 +50,15 @@ button.active{background:var(--yellow);color:var(--on-accent);border-color:var(-
 .bad{border-left:3px solid var(--pink);padding:.3rem .9rem;color:var(--bad-ink);background:var(--bad-bg);
   margin:1rem 0;border-radius:0 6px 6px 0}
 svg{display:block;margin:0 auto;max-width:100%}
-svg text{fill:var(--ink);font-family:inherit}
+/* An SVG label follows the theme's ink unless its author chose a colour: a
+   CSS rule beats a fill="…" presentation attribute, so the ink rule must skip
+   text that has one, on itself or on an enclosing <g>. :where keeps the rule
+   at (0,0,2), so a page's class rules (.lbl{fill:…}) still win over it. */
+svg text{font-family:inherit}
+svg text:where(:not([fill], [fill] *)){fill:var(--ink)}
+/* A label drawn over a mark smaller than itself (the dot it names, a line):
+   a halo in the panel colour keeps every glyph on a known background. */
+svg text.halo{paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-linejoin:round}
 nav.toc{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(8px);
   border-bottom:1px solid var(--line);padding:.6rem 1rem;z-index:10;
   display:flex;gap:1rem;flex-wrap:wrap;font-size:.9rem}

@@ -8,6 +8,14 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>
+window.MVKatexMacros={
+  '\\Spec':'\\operatorname{Spec}',
+  '\\Gal':'\\operatorname{Gal}',
+  '\\Hom':'\\operatorname{Hom}',
+  '\\tr':'\\operatorname{tr}',
+  '\\ad':'\\operatorname{ad}',
+  '\\ind':'\\operatorname{ind}'
+};
 (function(){
   function renderAll(){
     if(typeof renderMathInElement!=='function'){ return setTimeout(renderAll,50); }
@@ -20,14 +28,7 @@
       ],
       throwOnError:false,
       strict:(c)=>c==='unicodeTextInMathMode'?'ignore':'warn',
-      macros:{
-        '\\Spec':'\\operatorname{Spec}',
-        '\\Gal':'\\operatorname{Gal}',
-        '\\Hom':'\\operatorname{Hom}',
-        '\\tr':'\\operatorname{tr}',
-        '\\ad':'\\operatorname{ad}',
-        '\\ind':'\\operatorname{ind}'
-      }
+      macros:window.MVKatexMacros
     });
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',renderAll);
@@ -289,7 +290,7 @@ has radius $R=1$. Already inside the disk we can <em>re-expand</em> it around an
     // current position marker
     const ct = pathAt(t), pct = toPx(ct);
     svg.appendChild(SVG('circle',{cx:pct[0],cy:pct[1],r:5,fill:'var(--green)',stroke:'#000','stroke-width':1}));
-    const tx = SVG('text',{x:pct[0]+8,y:pct[1]+16,'font-size':12,fill:'var(--green)'}); tx.textContent='γ(t)'; svg.appendChild(tx);
+    const tx = SVG('text',{x:pct[0]+8,y:pct[1]+16,'font-size':12,fill:'color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))'}); tx.textContent='γ(t)'; svg.appendChild(tx);
     // readout
     tout.textContent = 't = ' + t.toFixed(2);
     const lastC = centers[centers.length-1];

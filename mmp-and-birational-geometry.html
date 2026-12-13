@@ -8,6 +8,14 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>
+window.MVKatexMacros={
+  '\\Spec':'\\operatorname{Spec}',
+  '\\Gal':'\\operatorname{Gal}',
+  '\\Hom':'\\operatorname{Hom}',
+  '\\tr':'\\operatorname{tr}',
+  '\\ad':'\\operatorname{ad}',
+  '\\ind':'\\operatorname{ind}'
+};
 (function(){
   function renderAll(){
     if(typeof renderMathInElement!=='function'){ return setTimeout(renderAll,50); }
@@ -20,14 +28,7 @@
       ],
       throwOnError:false,
       strict:(c)=>c==='unicodeTextInMathMode'?'ignore':'warn',
-      macros:{
-        '\\Spec':'\\operatorname{Spec}',
-        '\\Gal':'\\operatorname{Gal}',
-        '\\Hom':'\\operatorname{Hom}',
-        '\\tr':'\\operatorname{tr}',
-        '\\ad':'\\operatorname{ad}',
-        '\\ind':'\\operatorname{ind}'
-      }
+      macros:window.MVKatexMacros
     });
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',renderAll);
@@ -399,7 +400,7 @@ $$\overline{NE}(X) \;=\; \overline{NE}(X)_{K_X \ge 0} \;+\; \sum_{i \in I} \math
       state.curves.forEach((c) => {
         const isExc = c.kind === "exceptional";
         svg.appendChild(SVG("circle", {cx: c.x, cy: c.y, r: 26, fill: "var(--yellow)", opacity: .85, stroke: "var(--ink)", "stroke-width": 1.2, style:"cursor:pointer"}));
-        const ttxt = SVG("text", {x: c.x, y: c.y + 5, "text-anchor":"middle", "font-size": 12, fill: "var(--bg)", "font-weight": 600, style:"cursor:pointer"});
+        const ttxt = SVG("text", {x: c.x, y: c.y + 5, "text-anchor":"middle", "font-size": 12, fill: "var(--on-accent)", "font-weight": 600, style:"cursor:pointer"});
         ttxt.textContent = c.name;
         const click = () => contract(c.name);
         svg.lastChild.addEventListener("click", click);
@@ -517,7 +518,7 @@ $$\overline{NE}(X) \;=\; \overline{NE}(X)_{K_X \ge 0} \;+\; \sum_{i \in I} \math
       svg.appendChild(SVG("ellipse", {cx, cy, rx: 90, ry: 60, fill, opacity: .35, stroke: "var(--ink)", "stroke-width": 1}));
       const t1 = SVG("text", {x: cx, y: cy - 6, "text-anchor": "middle", "font-size": 18, fill: "var(--ink)", "font-weight": 600});
       t1.textContent = label; svg.appendChild(t1);
-      const t2 = SVG("text", {x: cx, y: cy + 14, "text-anchor": "middle", "font-size": 11, fill: "var(--mute)"});
+      const t2 = SVG("text", {x: cx, y: cy + 14, "text-anchor": "middle", "font-size": 11, fill: "var(--ink)"});
       t2.textContent = sub; svg.appendChild(t2);
     };
     blob(120, 160, "var(--cyan)", "X", "smooth");
@@ -528,7 +529,7 @@ $$\overline{NE}(X) \;=\; \overline{NE}(X)_{K_X \ge 0} \;+\; \sum_{i \in I} \math
     const opR = Math.max(0, 2*t - 1);
     if(opL > 0){
       svg.appendChild(SVG("ellipse", {cx: 120, cy: 195, rx: 35, ry: 8, fill: "none", stroke: "var(--yellow)", "stroke-width": 2.5, opacity: opL}));
-      const cl = SVG("text", {x: 120, y: 222, "text-anchor": "middle", "font-size": 12, fill: "var(--yellow)", opacity: opL});
+      const cl = SVG("text", {x: 120, y: 222, "text-anchor": "middle", "font-size": 12, fill: "color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))", opacity: opL});
       cl.textContent = "C  (K·C < 0)"; svg.appendChild(cl);
     }
     // singular point in Y — visible 0 < t < 1

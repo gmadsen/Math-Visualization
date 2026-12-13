@@ -8,6 +8,14 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>
+window.MVKatexMacros={
+  '\\Spec':'\\operatorname{Spec}',
+  '\\Gal':'\\operatorname{Gal}',
+  '\\Hom':'\\operatorname{Hom}',
+  '\\tr':'\\operatorname{tr}',
+  '\\ad':'\\operatorname{ad}',
+  '\\ind':'\\operatorname{ind}'
+};
 (function(){
   function renderAll(){
     if(typeof renderMathInElement!=='function'){ return setTimeout(renderAll,50); }
@@ -20,14 +28,7 @@
       ],
       throwOnError:false,
       strict:(c)=>c==='unicodeTextInMathMode'?'ignore':'warn',
-      macros:{
-        '\\Spec':'\\operatorname{Spec}',
-        '\\Gal':'\\operatorname{Gal}',
-        '\\Hom':'\\operatorname{Hom}',
-        '\\tr':'\\operatorname{tr}',
-        '\\ad':'\\operatorname{ad}',
-        '\\ind':'\\operatorname{ind}'
-      }
+      macros:window.MVKatexMacros
     });
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',renderAll);
@@ -756,7 +757,7 @@
       mn.textContent = i===0?'y^'+n : (n-i===0?'x^'+n : (i===n?'x^'+n:'x^'+i+' y^'+(n-i)));
       svg.appendChild(mn);
       // weight label
-      const wt=SVG('text',{x:cx, y:yRow+18,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});
+      const wt=SVG('text',{x:cx, y:yRow+18,'text-anchor':'middle','font-size':12,fill: on?'var(--ink)':'var(--mute)'});
       wt.textContent = 'w = ' + (w>=0?'+'+w:w);
       svg.appendChild(wt);
     }
@@ -1220,10 +1221,10 @@
     // Quiver diagram (left)
     const v1x=180, v1y=120, v2x=380, v2y=120;
     svg.appendChild(SVG('circle',{cx:v1x,cy:v1y,r:24,fill:'var(--panel2)',stroke:'var(--cyan)','stroke-width':1.5}));
-    const t1=SVG('text',{x:v1x,y:v1y+5,'text-anchor':'middle','font-size':14,fill:'#fff','font-weight':600});
+    const t1=SVG('text',{x:v1x,y:v1y+5,'text-anchor':'middle','font-size':14,fill:'var(--ink)','font-weight':600});
     t1.textContent='1'; svg.appendChild(t1);
     svg.appendChild(SVG('circle',{cx:v2x,cy:v2y,r:24,fill:'var(--panel2)',stroke:'var(--cyan)','stroke-width':1.5}));
-    const t2=SVG('text',{x:v2x,y:v2y+5,'text-anchor':'middle','font-size':14,fill:'#fff','font-weight':600});
+    const t2=SVG('text',{x:v2x,y:v2y+5,'text-anchor':'middle','font-size':14,fill:'var(--ink)','font-weight':600});
     t2.textContent='2'; svg.appendChild(t2);
     // arrows
     drawArrow(svg,[v1x+24,v1y-12],[v2x-24,v2y-12],{color:a1?'var(--pink)':'var(--mute)',curve:-18,label:'a₁='+a1,markerId:'q-a1',width:a1?2:1});

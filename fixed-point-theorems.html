@@ -8,6 +8,14 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>
+window.MVKatexMacros={
+  '\\Spec':'\\operatorname{Spec}',
+  '\\Gal':'\\operatorname{Gal}',
+  '\\Hom':'\\operatorname{Hom}',
+  '\\tr':'\\operatorname{tr}',
+  '\\ad':'\\operatorname{ad}',
+  '\\ind':'\\operatorname{ind}'
+};
 (function(){
   function renderAll(){
     if(typeof renderMathInElement!=='function'){ return setTimeout(renderAll,50); }
@@ -20,14 +28,7 @@
       ],
       throwOnError:false,
       strict:(c)=>c==='unicodeTextInMathMode'?'ignore':'warn',
-      macros:{
-        '\\Spec':'\\operatorname{Spec}',
-        '\\Gal':'\\operatorname{Gal}',
-        '\\Hom':'\\operatorname{Hom}',
-        '\\tr':'\\operatorname{tr}',
-        '\\ad':'\\operatorname{ad}',
-        '\\ind':'\\operatorname{ind}'
-      }
+      macros:window.MVKatexMacros
     });
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',renderAll);
@@ -610,7 +611,7 @@ Each $C_i$ is closed by continuity. To check the KKM covering condition, pick an
       const p = bary([i/n,j/n,k/n]);
       const L = lab[`${i}_${j}_${k}`];
       svg.appendChild(SVG("circle",{cx:p.x,cy:p.y,r:5.5,fill:labelColors[L],stroke:"var(--bg)","stroke-width":1}));
-      const t = SVG("text",{x:p.x,y:p.y+3.5,"text-anchor":"middle","font-size":9,fill:"var(--bg)","font-weight":700});
+      const t = SVG("text",{x:p.x,y:p.y+3.5,"text-anchor":"middle","font-size":9,fill:"var(--on-accent)","font-weight":700});
       t.textContent = L; svg.appendChild(t);
     }
     // legend

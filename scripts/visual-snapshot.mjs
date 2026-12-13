@@ -48,6 +48,7 @@ import { fileURLToPath } from 'node:url';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { chromium } from 'playwright';
 import { routeOffline } from './lib/offline-katex.mjs';
+import { RANDOM_SEED, seedRandomInitScript } from './lib/seeded-random.mjs';
 import { startStaticServer } from './lib/static-server.mjs';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -55,7 +56,6 @@ const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const VIEWPORT = { width: 1280, height: 900 };
 // Arbitrary but fixed: every capture sees the same "now".
 const FIXED_TIME = Date.parse('2026-01-15T12:00:00Z');
-const RANDOM_SEED = 0x9e3779b9;
 const NAV_TIMEOUT_MS = 60000;
 // Fake-clock time advanced after load, in two halves with a real-time pause
 // between them so async work (fetches, fonts, workers) that resolves in real
@@ -131,18 +131,6 @@ const fileNameFor = (page) => page.replace(/\//g, '__').replace(/\.html$/, '');
 
 // ---------------------------------------------------------------------------
 // In-page code
-
-// Runs before any page script: deterministic Math.random (mulberry32).
-function seedRandomInitScript(seed) {
-  let a = seed >>> 0;
-  Math.random = function random() {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 // Replaces requestAnimationFrame with a 16 ms fake-clock timeout. Playwright's
 // fake rAF fires on absolute 16 ms tick boundaries, and the fake clock's tick

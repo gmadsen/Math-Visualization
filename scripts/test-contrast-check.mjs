@@ -43,10 +43,16 @@ const FIXTURE = `<!DOCTYPE html><html><head><style>
     <foreignObject x="10" y="10" width="80" height="40"><div id="fo-ok-on-rect" style="color:#fff">node A</div></foreignObject>
     <foreignObject x="110" y="10" width="80" height="40"><div id="fo-bad-on-page" style="color:#fff">node B</div></foreignObject>
   </svg>
+  <svg viewBox="0 0 400 60" width="400" height="60" style="background:#0f1218">
+    <circle cx="200" cy="30" r="5" fill="#ffd866"/>
+    <text id="svg-ok-caption-over-dot" x="200" y="34" text-anchor="middle" font-size="14" fill="#e8ecf1">a long caption whose centre sits on a dot</text>
+    <rect x="0" y="40" width="400" height="20" fill="#ffd866"/>
+    <text id="svg-bad-on-wide-cell" x="200" y="55" text-anchor="middle" font-size="12" fill="#e8ecf1">a caption across a bright cell</text>
+  </svg>
 </body></html>`;
 
-const EXPECT_FLAGGED = ['bad-white', 'bad-dark-on-dark', 'bad-on-alpha', 'bad-faded', 'svg-bad-on-page', 'svg-bad-on-circle', 'fo-bad-on-page'];
-const EXPECT_CLEAN = ['ok-ink', 'ok-on-dark', 'skip-hidden', 'skip-sr', 'skip-emoji', 'skip-sep', 'ok-on-gradient', 'svg-ok-on-rect', 'svg-ok-halo', 'fo-ok-on-rect'];
+const EXPECT_FLAGGED = ['bad-white', 'bad-dark-on-dark', 'bad-on-alpha', 'bad-faded', 'svg-bad-on-page', 'svg-bad-on-circle', 'fo-bad-on-page', 'svg-bad-on-wide-cell'];
+const EXPECT_CLEAN = ['ok-ink', 'ok-on-dark', 'skip-hidden', 'skip-sr', 'skip-emoji', 'skip-sep', 'ok-on-gradient', 'svg-ok-on-rect', 'svg-ok-halo', 'fo-ok-on-rect', 'svg-ok-caption-over-dot'];
 
 const browser = await chromium.launch();
 const page = await browser.newPage();

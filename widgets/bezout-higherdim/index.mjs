@@ -66,7 +66,7 @@ export function renderScript(params) {
     `    nB.forEach(function(b,i){ var on=(i+2===N); b.classList.toggle('active',on); b.setAttribute('aria-pressed',on?'true':'false'); });\n` +
     // active/dim the degree rows, gather degrees
     `    var degs=[];\n` +
-    `    for(var i=0;i<MAXN;i++){ var active=(i<N); dRow[i].style.opacity=active?'1':'0.35'; dS[i].disabled=!active; var di=parseInt(dS[i].value,10)||1; dV[i].textContent='d'+'\\u2081\\u2082\\u2083\\u2084\\u2085'.charAt(i)+' = '+di; if(active) degs.push(di); }\n` +
+    `    for(var i=0;i<MAXN;i++){ var active=(i<N); dRow[i].style.color=active?'':'var(--mute)'; dS[i].style.opacity=active?'1':'0.35'; dS[i].disabled=!active; var di=parseInt(dS[i].value,10)||1; dV[i].textContent='d'+'\\u2081\\u2082\\u2083\\u2084\\u2085'.charAt(i)+' = '+di; if(active) degs.push(di); }\n` +
     `    var prod=degs.reduce(function(a,b){return a*b;},1);\n` +
     // visual: one bar per factor, width proportional to degree
     `    var bx=40, by=44, bw=22, gap=10, unit=26;\n` +

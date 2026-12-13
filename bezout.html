@@ -8,6 +8,14 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>
+window.MVKatexMacros={
+  '\\Spec':'\\operatorname{Spec}',
+  '\\Gal':'\\operatorname{Gal}',
+  '\\Hom':'\\operatorname{Hom}',
+  '\\tr':'\\operatorname{tr}',
+  '\\ad':'\\operatorname{ad}',
+  '\\ind':'\\operatorname{ind}'
+};
 (function(){
   function renderAll(){
     if(typeof renderMathInElement!=='function'){ return setTimeout(renderAll,50); }
@@ -20,14 +28,7 @@
       ],
       throwOnError:false,
       strict:(c)=>c==='unicodeTextInMathMode'?'ignore':'warn',
-      macros:{
-        '\\Spec':'\\operatorname{Spec}',
-        '\\Gal':'\\operatorname{Gal}',
-        '\\Hom':'\\operatorname{Hom}',
-        '\\tr':'\\operatorname{tr}',
-        '\\ad':'\\operatorname{ad}',
-        '\\ind':'\\operatorname{ind}'
-      }
+      macros:window.MVKatexMacros
     });
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',renderAll);
@@ -1131,7 +1132,7 @@ The intersection pairing on Chow classes reproduces Bézout without mentioning p
     while(svg.firstChild) svg.removeChild(svg.firstChild);
     nB.forEach(function(b,i){ var on=(i+2===N); b.classList.toggle('active',on); b.setAttribute('aria-pressed',on?'true':'false'); });
     var degs=[];
-    for(var i=0;i<MAXN;i++){ var active=(i<N); dRow[i].style.opacity=active?'1':'0.35'; dS[i].disabled=!active; var di=parseInt(dS[i].value,10)||1; dV[i].textContent='d'+'\u2081\u2082\u2083\u2084\u2085'.charAt(i)+' = '+di; if(active) degs.push(di); }
+    for(var i=0;i<MAXN;i++){ var active=(i<N); dRow[i].style.color=active?'':'var(--mute)'; dS[i].style.opacity=active?'1':'0.35'; dS[i].disabled=!active; var di=parseInt(dS[i].value,10)||1; dV[i].textContent='d'+'\u2081\u2082\u2083\u2084\u2085'.charAt(i)+' = '+di; if(active) degs.push(di); }
     var prod=degs.reduce(function(a,b){return a*b;},1);
     var bx=40, by=44, bw=22, gap=10, unit=26;
     txt(bx, by-14, N+' hypersurfaces H\u2081,\u2026,H_'+N+' in \u2119^'+N+'  (meeting properly)', {size:12, fill:'var(--ink)', weight:600});

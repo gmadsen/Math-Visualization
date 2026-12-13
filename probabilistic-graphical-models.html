@@ -8,6 +8,14 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>
+window.MVKatexMacros={
+  '\\Spec':'\\operatorname{Spec}',
+  '\\Gal':'\\operatorname{Gal}',
+  '\\Hom':'\\operatorname{Hom}',
+  '\\tr':'\\operatorname{tr}',
+  '\\ad':'\\operatorname{ad}',
+  '\\ind':'\\operatorname{ind}'
+};
 (function(){
   function renderAll(){
     if(typeof renderMathInElement!=='function'){ return setTimeout(renderAll,50); }
@@ -20,14 +28,7 @@
       ],
       throwOnError:false,
       strict:(c)=>c==='unicodeTextInMathMode'?'ignore':'warn',
-      macros:{
-        '\\Spec':'\\operatorname{Spec}',
-        '\\Gal':'\\operatorname{Gal}',
-        '\\Hom':'\\operatorname{Hom}',
-        '\\tr':'\\operatorname{tr}',
-        '\\ad':'\\operatorname{ad}',
-        '\\ind':'\\operatorname{ind}'
-      }
+      macros:window.MVKatexMacros
     });
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',renderAll);
@@ -330,7 +331,7 @@
       G.appendChild(SVG('circle',{cx:n.x,cy:n.y,r:g.R,
         fill:isA?'var(--cyan)':(isB?'var(--yellow)':(inSep?'var(--pink)':'var(--violet)')),
         'fill-opacity':0.85,stroke:(isBlanket?'var(--cyan)':'var(--bg)'),'stroke-width':isBlanket?3:2}));
-      const t=SVG('text',{x:n.x,y:n.y+4,'font-size':12,fill:'var(--bg)','text-anchor':'middle','font-weight':'bold','pointer-events':'none'});
+      const t=SVG('text',{x:n.x,y:n.y+4,'font-size':12,fill:'var(--on-accent)','text-anchor':'middle','font-weight':'bold','pointer-events':'none'});
       t.textContent=isA?'A':(isB?'B':String(n.id)); G.appendChild(t);
     }
     // edges first (under nodes)
@@ -503,7 +504,7 @@
     for(let i=0;i<N;i++){
       const gone = i < elimStep;
       const isQuery = i===N-1;
-      drawNode(svg, xs[i], y, 'X'+(i+1), {r:24, fill: gone?'var(--panel)':(isQuery?'var(--yellow)':'var(--panel2)'), stroke: gone?'var(--line)':(isQuery?'var(--yellow)':'var(--cyan)'), textColor: gone?'var(--mute)':'#fff'});
+      drawNode(svg, xs[i], y, 'X'+(i+1), {r:24, fill: gone?'var(--panel)':(isQuery?'var(--yellow)':'var(--panel2)'), stroke: gone?'var(--line)':(isQuery?'var(--yellow)':'var(--cyan)'), textColor: gone?'var(--mute)':(isQuery?'var(--on-accent)':'var(--ink)')});
       if(gone){ const x=SVG('text',{x:xs[i],y:y-32,'text-anchor':'middle','font-size':16,fill:'var(--pink)'}); x.textContent='Σ'; svg.appendChild(x); }
     }
     const lbl=SVG('text',{x:xs[N-1],y:y+44,'text-anchor':'middle','font-size':12,fill:'var(--yellow)'}); lbl.textContent='query'; svg.appendChild(lbl);

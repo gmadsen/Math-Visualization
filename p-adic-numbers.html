@@ -8,6 +8,15 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>
+window.MVKatexMacros={
+  '\\Spec':'\\operatorname{Spec}',
+  '\\Gal':'\\operatorname{Gal}',
+  '\\Hom':'\\operatorname{Hom}',
+  '\\tr':'\\operatorname{tr}',
+  '\\ad':'\\operatorname{ad}',
+  '\\ind':'\\operatorname{ind}',
+  '\\Sha':'\\text{Ш}'
+};
 (function(){
   function renderAll(){
     if(typeof renderMathInElement!=='function'){ return setTimeout(renderAll,50); }
@@ -20,15 +29,7 @@
       ],
       throwOnError:false,
       strict:(c)=>c==='unicodeTextInMathMode'?'ignore':'warn',
-      macros:{
-        '\\Spec':'\\operatorname{Spec}',
-        '\\Gal':'\\operatorname{Gal}',
-        '\\Hom':'\\operatorname{Hom}',
-        '\\tr':'\\operatorname{tr}',
-        '\\ad':'\\operatorname{ad}',
-        '\\ind':'\\operatorname{ind}',
-        '\\Sha':'\\text{Ш}'
-      }
+      macros:window.MVKatexMacros
     });
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',renderAll);
@@ -495,7 +496,7 @@ That is why $\mathbb{Z}_p$ is homeomorphic to a Cantor set: its leaves at infini
       const circ = SVG('circle',{cx:n.x,cy:n.y,r, fill:'var(--panel2)', stroke:color,'stroke-width':1.8, style:'cursor:pointer'});
       svg.appendChild(circ);
       const label = isRoot ? '\u2124_p' : String(valueOf(n.digits));
-      const t = SVG('text',{x:n.x,y:n.y+4,'text-anchor':'middle','font-size':isRoot?13:11, fill:'#fff','font-weight':600, style:'cursor:pointer;pointer-events:none'});
+      const t = SVG('text',{x:n.x,y:n.y+4,'text-anchor':'middle','font-size':isRoot?13:11, fill:'var(--ink)','font-weight':600, style:'cursor:pointer;pointer-events:none'});
       t.textContent = label;
       svg.appendChild(t);
       // interactions
@@ -859,7 +860,7 @@ Since $f'(x_n)$ is a unit mod $p$, this is well-defined in $\mathbb{Z}_p$; a Tay
     for(var gv=0;gv<=maxv;gv++){ txt(PX0-8, Y(gv)+3, ''+gv, {size:9, fill:'var(--mute)', anchor:'end'}); svg.appendChild(mk('line',{x1:PX0-3,y1:Y(gv),x2:PX0,y2:Y(gv),stroke:'var(--line)','stroke-width':1})); }
     txt((PX0+PX1)/2, PYB+30, 'i  (coefficient index)', {size:10, fill:'var(--mute)', anchor:'middle'});
     txt(PX0-30, PY0-8, 'v_p(a_i)', {size:10, fill:'var(--mute)', anchor:'start'});
-    for(i=0;i<=n;i++){ if(isFinite(val[i])){ svg.appendChild(mk('circle',{cx:X(i),cy:Y(val[i]),r:3.5,fill:'var(--mute)'})); } else { txt(X(i), PY0-2, '\u221e', {size:11, fill:'var(--line)', anchor:'middle'}); } }
+    for(i=0;i<=n;i++){ if(isFinite(val[i])){ svg.appendChild(mk('circle',{cx:X(i),cy:Y(val[i]),r:3.5,fill:'var(--mute)'})); } else { txt(X(i), PY0-2, '\u221e', {size:11, fill:'var(--mute)', anchor:'middle'}); } }
     var hull=lowerHull(pts);
     var d=''; for(var hI=0;hI<hull.length;hI++){ d+=(hI?'L ':'M ')+X(hull[hI][0])+' '+Y(hull[hI][1])+' '; }
     svg.appendChild(mk('path',{d:d, fill:'none', stroke:'var(--cyan)','stroke-width':2.4}));

@@ -55,7 +55,7 @@ export function renderScript(params) {
     `    var sx0=24, cw=Math.min(22, 480/ad), cy=52, ch=22;\n` +
     `    for(r=0;r<ad;r++){ var x=sx0+r*cw, c=chi[r]; var col=c>0?'var(--green)':(c<0?'var(--pink)':'var(--line)');\n` +
     `      svg.appendChild(mk('rect',{x:x.toFixed(1), y:cy, width:(cw-1).toFixed(1), height:ch, fill:col, 'fill-opacity':c?0.8:0.3}));\n` +
-    `      if(ad<=24){ txt(x+cw/2, cy+ch+10, ''+r, {anchor:'middle', size:7, fill:'var(--mute)'}); txt(x+cw/2, cy+14, c>0?'+':(c<0?'\\u2212':'0'), {anchor:'middle', size:9, fill:'var(--bg)', weight:700}); } }\n` +
+    `      if(ad<=24){ txt(x+cw/2, cy+ch+10, ''+r, {anchor:'middle', size:7, fill:'var(--mute)'}); txt(x+cw/2, cy+14, c>0?'+':(c<0?'\\u2212':'0'), {anchor:'middle', size:9, fill:c?'var(--on-accent)':'var(--ink)', weight:700}); } }\n` +
     `    txt(sx0, cy+ch+(ad<=24?24:14), '\\u03c7_d(n) = (d / n) Kronecker symbol; +1 green, \\u22121 pink, 0 grey \\u2014 a real character mod |d|', {size:8, fill:'var(--mute)'});\n` +
     `    // L-value comparison\n` +
     `    var ly=148;\n` +

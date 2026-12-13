@@ -8,6 +8,14 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>
+window.MVKatexMacros={
+  '\\Spec':'\\operatorname{Spec}',
+  '\\Gal':'\\operatorname{Gal}',
+  '\\Hom':'\\operatorname{Hom}',
+  '\\tr':'\\operatorname{tr}',
+  '\\ad':'\\operatorname{ad}',
+  '\\ind':'\\operatorname{ind}'
+};
 (function(){
   function renderAll(){
     if(typeof renderMathInElement!=='function'){ return setTimeout(renderAll,50); }
@@ -20,14 +28,7 @@
       ],
       throwOnError:false,
       strict:(c)=>c==='unicodeTextInMathMode'?'ignore':'warn',
-      macros:{
-        '\\Spec':'\\operatorname{Spec}',
-        '\\Gal':'\\operatorname{Gal}',
-        '\\Hom':'\\operatorname{Hom}',
-        '\\tr':'\\operatorname{tr}',
-        '\\ad':'\\operatorname{ad}',
-        '\\ind':'\\operatorname{ind}'
-      }
+      macros:window.MVKatexMacros
     });
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',renderAll);
@@ -599,16 +600,16 @@ function euler(n){let c=0;for(let i=1;i<n;i++) if(gcd(i,n)===1) c++;return c}
       const [x,y] = pts[j];
       const col = j===0?'#ffd866':(j===1?'var(--green)':'#58c4dd');
       svg.appendChild(SVG('circle',{cx:x,cy:y,r:7,fill:col,stroke:'#fff','stroke-width':1.5}));
-      const t = SVG('text',{x,y:y+0.5,'font-size':12,'text-anchor':'middle','dominant-baseline':'central',fill:'#111','font-weight':700});
+      const t = SVG('text',{x,y:y+0.5,'font-size':12,'text-anchor':'middle','dominant-baseline':'central',fill:'var(--on-accent)','font-weight':700});
       t.textContent = j+1;
       svg.appendChild(t);
     }
     // word + element display
     const elTxt = b? (a===0?'s':`r${a===1?'':sup(a)}s`) : (a===0?'e':`r${a===1?'':sup(a)}`);
-    const elLbl = SVG('text',{x:30,y:30,'font-size':15,fill:'#fff'});
+    const elLbl = SVG('text',{x:30,y:30,'font-size':15,fill:'var(--ink)'});
     elLbl.textContent = `current element g = ${elTxt}`;
     svg.appendChild(elLbl);
-    const wLbl = SVG('text',{x:30,y:55,'font-size':12,fill:'#9aa4b2'});
+    const wLbl = SVG('text',{x:30,y:55,'font-size':12,fill:'var(--mute)'});
     wLbl.textContent = `word applied: ${word||'(identity)'}`;
     svg.appendChild(wLbl);
     // permutation
@@ -730,7 +731,7 @@ function euler(n){let c=0;for(let i=1;i<n;i++) if(gcd(i,n)===1) c++;return c}
       const color = k===0? '#9aa4b2' : (isUnit? 'var(--green)' : '#e07a5f');
       const dot = SVG('circle',{cx:x,cy:y,r:10,fill:color,stroke:'#fff','stroke-width':1});
       svg.appendChild(dot);
-      const t = SVG('text',{x,y:y+4,'font-size':12,'text-anchor':'middle',fill:'#111','font-weight':700});
+      const t = SVG('text',{x,y:y+4,'font-size':12,'text-anchor':'middle',fill:'var(--on-accent)','font-weight':700});
       t.textContent = k; svg.appendChild(t);
       dots.push({x,y,k,color});
     }
@@ -764,15 +765,15 @@ function euler(n){let c=0;for(let i=1;i<n;i++) if(gcd(i,n)===1) c++;return c}
     const boxX = 470, boxY=40;
     const lh = 26;
     const pairs = [
-      ['a', `${a}`, '#58c4dd'],
+      ['a', `${a}`, 'var(--blue)'],
       ['b', `${b}`, 'var(--green)'],
-      ['a + b mod n', `${mod(a+b,n)}`, '#ffd866'],
-      ['a · b mod n', `${mod(a*b,n)}`, '#e07a5f'],
-      ['gcd(a,n)', `${gcd(a,n)}  ⇒  a is ${a===0?'zero':gcd(a,n)===1?'a unit':'a zero divisor'}`, gcd(a,n)===1&&a!==0?'var(--green)':(a===0?'#9aa4b2':'#e07a5f')],
+      ['a + b mod n', `${mod(a+b,n)}`, 'var(--yellow)'],
+      ['a · b mod n', `${mod(a*b,n)}`, 'var(--pink)'],
+      ['gcd(a,n)', `${gcd(a,n)}  ⇒  a is ${a===0?'zero':gcd(a,n)===1?'a unit':'a zero divisor'}`, gcd(a,n)===1&&a!==0?'var(--green)':(a===0?'var(--mute)':'var(--pink)')],
     ];
     let y = boxY;
     for(const [k,v,c] of pairs){
-      const t1 = SVG('text',{x:boxX,y,'font-size':14,fill:'#9aa4b2'});
+      const t1 = SVG('text',{x:boxX,y,'font-size':14,fill:'var(--mute)'});
       t1.textContent = k;
       const t2 = SVG('text',{x:boxX+150,y,'font-size':15,fill:c,'font-weight':600});
       t2.textContent = v;
@@ -782,7 +783,7 @@ function euler(n){let c=0;for(let i=1;i<n;i++) if(gcd(i,n)===1) c++;return c}
     if(a!==0 && gcd(a,n)===1){
       let inv=-1;
       for(let i=1;i<n;i++) if(mod(a*i,n)===1){inv=i;break}
-      const t1 = SVG('text',{x:boxX,y,'font-size':14,fill:'#9aa4b2'}); t1.textContent='a⁻¹ mod n';
+      const t1 = SVG('text',{x:boxX,y,'font-size':14,fill:'var(--mute)'}); t1.textContent='a⁻¹ mod n';
       const t2 = SVG('text',{x:boxX+150,y,'font-size':15,fill:'var(--green)','font-weight':600}); t2.textContent=inv;
       svg.appendChild(t1); svg.appendChild(t2); y+=lh;
     }
@@ -790,16 +791,16 @@ function euler(n){let c=0;for(let i=1;i<n;i++) if(gcd(i,n)===1) c++;return c}
       // find b' with a*b' ≡ 0
       let zd=-1;
       for(let i=1;i<n;i++) if(mod(a*i,n)===0){zd=i;break}
-      const t1 = SVG('text',{x:boxX,y,'font-size':14,fill:'#9aa4b2'}); t1.textContent='a · ? ≡ 0';
-      const t2 = SVG('text',{x:boxX+150,y,'font-size':15,fill:'#e07a5f','font-weight':600}); t2.textContent=`a · ${zd} = ${a*zd} ≡ 0`;
+      const t1 = SVG('text',{x:boxX,y,'font-size':14,fill:'var(--mute)'}); t1.textContent='a · ? ≡ 0';
+      const t2 = SVG('text',{x:boxX+150,y,'font-size':15,fill:'var(--pink)','font-weight':600}); t2.textContent=`a · ${zd} = ${a*zd} ≡ 0`;
       svg.appendChild(t1); svg.appendChild(t2); y+=lh;
     }
     // multiplication order of a (if unit): smallest k with a^k ≡ 1
     if(a!==0 && gcd(a,n)===1){
       let ord=1, v=a;
       while(v!==1){v=mod(v*a,n);ord++;if(ord>n){ord=-1;break}}
-      const t1 = SVG('text',{x:boxX,y,'font-size':14,'font-size':14,fill:'#9aa4b2'}); t1.textContent='ord(a) in (ℤ/nℤ)ˣ';
-      const t2 = SVG('text',{x:boxX+150,y,'font-size':15,fill:'#ffd866','font-weight':600}); t2.textContent=`${ord} (divides ${euler(n)})`;
+      const t1 = SVG('text',{x:boxX,y,'font-size':14,'font-size':14,fill:'var(--mute)'}); t1.textContent='ord(a) in (ℤ/nℤ)ˣ';
+      const t2 = SVG('text',{x:boxX+150,y,'font-size':15,fill:'var(--yellow)','font-weight':600}); t2.textContent=`${ord} (divides ${euler(n)})`;
       svg.appendChild(t1); svg.appendChild(t2); y+=lh;
     }
 
@@ -1205,9 +1206,9 @@ function euler(n){let c=0;for(let i=1;i<n;i++) if(gcd(i,n)===1) c++;return c}
     // zero
     const zDot = SVG('circle',{cx:100,cy:60,r:8,fill:'#6c7787',stroke:'#fff','stroke-width':1,style:'cursor:pointer','data-idx':0});
     svg.appendChild(zDot);
-    const zLbl = SVG('text',{x:115,y:64,'font-size':13,fill:'#9aa4b2'}); zLbl.textContent='0'; svg.appendChild(zLbl);
+    const zLbl = SVG('text',{x:115,y:64,'font-size':13,fill:'var(--mute)'}); zLbl.textContent='0'; svg.appendChild(zLbl);
     // labeled cycle
-    const cycleLbl = SVG('text',{x:cx,y:30,'font-size':13,'text-anchor':'middle',fill:'#fff'});
+    const cycleLbl = SVG('text',{x:cx,y:30,'font-size':13,'text-anchor':'middle',fill:'var(--ink)'});
     cycleLbl.textContent = `multiplicative group 𝔽×${sup(q)} ≅ ℤ/${q-1}ℤ`;
     svg.appendChild(cycleLbl);
 
@@ -1221,7 +1222,7 @@ function euler(n){let c=0;for(let i=1;i<n;i++) if(gcd(i,n)===1) c++;return c}
       dots.push({idx,x,y,i});
       const d = SVG('circle',{cx:x,cy:y,r:8,fill:'#58c4dd',stroke:'#fff','stroke-width':1,style:'cursor:pointer','data-idx':idx});
       svg.appendChild(d);
-      const lab = SVG('text',{x:x+ (Math.cos(θ)*14), y:y+(Math.sin(θ)*14)+4, 'font-size':11,'text-anchor':Math.cos(θ)>0.1?'start':(Math.cos(θ)<-0.1?'end':'middle'), fill:'#cbd5e1'});
+      const lab = SVG('text',{x:x+ (Math.cos(θ)*14), y:y+(Math.sin(θ)*14)+4, 'font-size':11,'text-anchor':Math.cos(θ)>0.1?'start':(Math.cos(θ)<-0.1?'end':'middle'), fill:'var(--readout-ink)'});
       lab.textContent = i===0? '1' : (i===1?'g':`g${sup(i)}`);
       svg.appendChild(lab);
     }

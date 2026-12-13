@@ -8,6 +8,14 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>
+window.MVKatexMacros={
+  '\\Spec':'\\operatorname{Spec}',
+  '\\Gal':'\\operatorname{Gal}',
+  '\\Hom':'\\operatorname{Hom}',
+  '\\tr':'\\operatorname{tr}',
+  '\\ad':'\\operatorname{ad}',
+  '\\ind':'\\operatorname{ind}'
+};
 (function(){
   function renderAll(){
     if(typeof renderMathInElement!=='function'){ return setTimeout(renderAll,50); }
@@ -20,14 +28,7 @@
       ],
       throwOnError:false,
       strict:(c)=>c==='unicodeTextInMathMode'?'ignore':'warn',
-      macros:{
-        '\\Spec':'\\operatorname{Spec}',
-        '\\Gal':'\\operatorname{Gal}',
-        '\\Hom':'\\operatorname{Hom}',
-        '\\tr':'\\operatorname{tr}',
-        '\\ad':'\\operatorname{ad}',
-        '\\ind':'\\operatorname{ind}'
-      }
+      macros:window.MVKatexMacros
     });
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',renderAll);
@@ -799,7 +800,7 @@ $$\boxed{\;i\partial_t\tilde\varphi \;=\; \biggl[\,\frac{(\vec p - e\vec A)^2}{2
     svg.appendChild(hd);
     svg.appendChild(SVG('rect',{x:-W,y:-70,width:W*2*1.0,height:30,fill:'var(--cyan)','fill-opacity':'0.5',stroke:'var(--cyan)','stroke-width':1.4}));
     const tphi = SVG('text',{x:-W-6,y:-50,'text-anchor':'end','font-size':11,fill:'var(--cyan)'}); tphi.textContent='|φ| (upper)'; svg.appendChild(tphi);
-    const tphiv = SVG('text',{x:-W+6,y:-50,'font-size':11,fill:'var(--cyan)'}); tphiv.textContent='1.000'; svg.appendChild(tphiv);
+    const tphiv = SVG('text',{x:-W+6,y:-50,'font-size':11,fill:'var(--ink)'}); tphiv.textContent='1.000'; svg.appendChild(tphiv);
     svg.appendChild(SVG('rect',{x:-W,y:-26,width:W*2*ratio,height:30,fill:'var(--pink)','fill-opacity':'0.5',stroke:'var(--pink)','stroke-width':1.4}));
     const tchi = SVG('text',{x:-W-6,y:-6,'text-anchor':'end','font-size':11,fill:'var(--pink)'}); tchi.textContent='|χ| (lower)'; svg.appendChild(tchi);
     const tchiv = SVG('text',{x:-W+6+W*2*ratio+4,y:-6,'font-size':11,fill:'var(--pink)'}); tchiv.textContent=ratio.toFixed(3); svg.appendChild(tchiv);

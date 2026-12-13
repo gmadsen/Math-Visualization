@@ -8,6 +8,14 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>
+window.MVKatexMacros={
+  '\\Spec':'\\operatorname{Spec}',
+  '\\Gal':'\\operatorname{Gal}',
+  '\\Hom':'\\operatorname{Hom}',
+  '\\tr':'\\operatorname{tr}',
+  '\\ad':'\\operatorname{ad}',
+  '\\ind':'\\operatorname{ind}'
+};
 (function(){
   function renderAll(){
     if(typeof renderMathInElement!=='function'){ return setTimeout(renderAll,50); }
@@ -20,14 +28,7 @@
       ],
       throwOnError:false,
       strict:(c)=>c==='unicodeTextInMathMode'?'ignore':'warn',
-      macros:{
-        '\\Spec':'\\operatorname{Spec}',
-        '\\Gal':'\\operatorname{Gal}',
-        '\\Hom':'\\operatorname{Hom}',
-        '\\tr':'\\operatorname{tr}',
-        '\\ad':'\\operatorname{ad}',
-        '\\ind':'\\operatorname{ind}'
-      }
+      macros:window.MVKatexMacros
     });
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',renderAll);
@@ -1106,7 +1107,8 @@ which follows from <a href="./complex-analysis.html#analytic-continuation" data-
     for(let i=0;i<nmax;i++){
       const x=X(i), y=Y(means[i]), y0=Y(0), col=Math.abs(means[i])<0.05?'var(--green)':'var(--blue)';
       svg.appendChild(SVG('rect',{x:x-12,y:Math.min(y,y0),width:24,height:Math.abs(y-y0),fill:col,opacity:0.75}));
-      const t=SVG('text',{x,y:y0+16,'text-anchor':'middle','font-size':11,fill:'var(--mute)'}); t.textContent=String(i+1); svg.appendChild(t);
+      // Below the plot, not under the zero line, where a negative moment's bar would cover it.
+      const t=SVG('text',{x,y:H-pad.b+18,'text-anchor':'middle','font-size':11,fill:'var(--mute)'}); t.textContent=String(i+1); svg.appendChild(t);
     }
     const mmax=Math.max(...means.map(v=>Math.abs(v)));
     out.textContent=`Estimated moments m_n = (1/M) Σ U_n(cos θ_j), 1≤n≤${nmax}:

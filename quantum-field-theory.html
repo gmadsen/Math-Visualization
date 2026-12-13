@@ -8,6 +8,14 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>
+window.MVKatexMacros={
+  '\\Spec':'\\operatorname{Spec}',
+  '\\Gal':'\\operatorname{Gal}',
+  '\\Hom':'\\operatorname{Hom}',
+  '\\tr':'\\operatorname{tr}',
+  '\\ad':'\\operatorname{ad}',
+  '\\ind':'\\operatorname{ind}'
+};
 (function(){
   function renderAll(){
     if(typeof renderMathInElement!=='function'){ return setTimeout(renderAll,50); }
@@ -20,14 +28,7 @@
       ],
       throwOnError:false,
       strict:(c)=>c==='unicodeTextInMathMode'?'ignore':'warn',
-      macros:{
-        '\\Spec':'\\operatorname{Spec}',
-        '\\Gal':'\\operatorname{Gal}',
-        '\\Hom':'\\operatorname{Hom}',
-        '\\tr':'\\operatorname{tr}',
-        '\\ad':'\\operatorname{ad}',
-        '\\ind':'\\operatorname{ind}'
-      }
+      macros:window.MVKatexMacros
     });
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',renderAll);
@@ -282,13 +283,13 @@ $$a_p^\dagger a_q^\dagger|0\rangle = +a_q^\dagger a_p^\dagger|0\rangle\ \text{(b
     if(sameSlot){
       svg.appendChild(SVG('circle',{cx:slot1-9,cy:slotY,r:9,fill:colA,stroke:'var(--bg)','stroke-width':1.5}));
       svg.appendChild(SVG('circle',{cx:slot1+9,cy:slotY,r:9,fill:colB,stroke:'var(--bg)','stroke-width':1.5}));
-      const lbl = SVG('text',{x:slot1-9,y:slotY+4,'text-anchor':'middle','font-size':10,fill:'var(--bg)','font-weight':700}); lbl.textContent='1'; svg.appendChild(lbl);
-      const lbl2 = SVG('text',{x:slot1+9,y:slotY+4,'text-anchor':'middle','font-size':10,fill:'var(--bg)','font-weight':700}); lbl2.textContent='2'; svg.appendChild(lbl2);
+      const lbl = SVG('text',{x:slot1-9,y:slotY+4,'text-anchor':'middle','font-size':10,fill:'var(--on-accent)','font-weight':700}); lbl.textContent='1'; svg.appendChild(lbl);
+      const lbl2 = SVG('text',{x:slot1+9,y:slotY+4,'text-anchor':'middle','font-size':10,fill:'var(--on-accent)','font-weight':700}); lbl2.textContent='2'; svg.appendChild(lbl2);
     } else {
       svg.appendChild(SVG('circle',{cx:slot1,cy:slotY,r:11,fill:colA,stroke:'var(--bg)','stroke-width':1.5}));
       svg.appendChild(SVG('circle',{cx:slot2,cy:slotY,r:11,fill:colB,stroke:'var(--bg)','stroke-width':1.5}));
-      const lbl1 = SVG('text',{x:slot1,y:slotY+4,'text-anchor':'middle','font-size':11,fill:'var(--bg)','font-weight':700}); lbl1.textContent='1'; svg.appendChild(lbl1);
-      const lbl2 = SVG('text',{x:slot2,y:slotY+4,'text-anchor':'middle','font-size':11,fill:'var(--bg)','font-weight':700}); lbl2.textContent='2'; svg.appendChild(lbl2);
+      const lbl1 = SVG('text',{x:slot1,y:slotY+4,'text-anchor':'middle','font-size':11,fill:'var(--on-accent)','font-weight':700}); lbl1.textContent='1'; svg.appendChild(lbl1);
+      const lbl2 = SVG('text',{x:slot2,y:slotY+4,'text-anchor':'middle','font-size':11,fill:'var(--on-accent)','font-weight':700}); lbl2.textContent='2'; svg.appendChild(lbl2);
     }
     const titleText = stat === 'bose' ? 'Symmetric (boson)' : 'Antisymmetric (fermion)';
     const tT = SVG('text',{x:0,y:-95,'text-anchor':'middle','font-size':13,fill:'var(--ink)','font-weight':600}); tT.textContent=titleText; svg.appendChild(tT);

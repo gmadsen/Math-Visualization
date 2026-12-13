@@ -59,7 +59,7 @@ export function renderScript(params) {
     `    // nodes\n` +
     `    for(p=0;p<N;p++) for(q=0;q<N;q++){ var on=(p+q===n);\n` +
     `      svg.appendChild(mk('circle', {cx:PX(p), cy:PY(q), r:on?15:12, fill: on?'color-mix(in srgb, var(--yellow) 30%, transparent)':'var(--panel2)', stroke: on?'var(--yellow)':'var(--line)', 'stroke-width':on?2:1}));\n` +
-    `      svg.appendChild(mk('text', {x:PX(p), y:PY(q)+4, 'text-anchor':'middle', 'font-size':10, fill: on?'var(--yellow)':'var(--mute)'}, p+','+q)); }\n` +
+    `      svg.appendChild(mk('text', {x:PX(p), y:PY(q)+4, 'text-anchor':'middle', 'font-size':10, fill: on?'color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))':'var(--mute)'}, p+','+q)); }\n` +
     `    // axis labels\n` +
     `    svg.appendChild(mk('text', {x:PX(N-1)+24, y:PY(0)+4, 'font-size':10, fill:'var(--mute)'}, 'p \\u2192  (d^h)'));\n` +
     `    svg.appendChild(mk('text', {x:PX(0)-4, y:PY(N-1)-16, 'text-anchor':'middle', 'font-size':10, fill:'var(--mute)'}, 'q \\u2191 (d^v)'));\n` +

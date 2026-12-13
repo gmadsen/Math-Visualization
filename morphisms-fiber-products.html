@@ -8,6 +8,14 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>
+window.MVKatexMacros={
+  '\\Spec':'\\operatorname{Spec}',
+  '\\Gal':'\\operatorname{Gal}',
+  '\\Hom':'\\operatorname{Hom}',
+  '\\tr':'\\operatorname{tr}',
+  '\\ad':'\\operatorname{ad}',
+  '\\ind':'\\operatorname{ind}'
+};
 (function(){
   function renderAll(){
     if(typeof renderMathInElement!=='function'){ return setTimeout(renderAll,50); }
@@ -20,14 +28,7 @@
       ],
       throwOnError:false,
       strict:(c)=>c==='unicodeTextInMathMode'?'ignore':'warn',
-      macros:{
-        '\\Spec':'\\operatorname{Spec}',
-        '\\Gal':'\\operatorname{Gal}',
-        '\\Hom':'\\operatorname{Hom}',
-        '\\tr':'\\operatorname{tr}',
-        '\\ad':'\\operatorname{ad}',
-        '\\ind':'\\operatorname{ind}'
-      }
+      macros:window.MVKatexMacros
     });
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',renderAll);
@@ -402,7 +403,7 @@ $$\Spec(\varphi)\colon \mathfrak{q}\longmapsto \varphi^{-1}(\mathfrak{q}).$$
     const W=820, H=360;
 
     // title
-    const tt = SVG('text',{x:20,y:22,'font-size':13,fill:'#fff','font-weight':600});
+    const tt = SVG('text',{x:20,y:22,'font-size':13,fill:'var(--ink)','font-weight':600});
     tt.textContent = cfg.title; svg.appendChild(tt);
 
     // Draw two columns: Spec B on the left, Spec A on the right (so arrows go from B → A, left → right)
@@ -470,7 +471,7 @@ $$\Spec(\varphi)\colon \mathfrak{q}\longmapsto \varphi^{-1}(\mathfrak{q}).$$
       const hit = p.hit? 'var(--yellow)':'var(--green)';
       svg.appendChild(SVG('circle',{cx:x,cy:y,r:5.5,fill:hit,stroke:'#111','stroke-width':1}));
     }
-    const lab = SVG('text',{x:x+14,y:y+4,'font-size':12,fill:'#e8ecf1'});
+    const lab = SVG('text',{x:x+14,y:y+4,'font-size':12,fill:'var(--ink)'});
     lab.textContent = p.name + (p.annot?'  ['+p.annot+']':'');
     svg.appendChild(lab);
   }
@@ -595,7 +596,7 @@ a homeomorphism onto $V(I)=\{\mathfrak{p}\supseteq I\}$.</p>
     while(svg.firstChild) svg.removeChild(svg.firstChild);
     const cfg = CASES[k];
     const W=820, H=200;
-    const tt = SVG('text',{x:20,y:22,'font-size':13,fill:'#fff','font-weight':600}); tt.textContent=cfg.title; svg.appendChild(tt);
+    const tt = SVG('text',{x:20,y:22,'font-size':13,fill:'var(--ink)','font-weight':600}); tt.textContent=cfg.title; svg.appendChild(tt);
     cfg.draw(svg,W,H);
     ro.innerHTML = `<b>${cfg.ring}</b><br>${cfg.descr}`;
   }
@@ -699,7 +700,7 @@ a homeomorphism onto $V(I)=\{\mathfrak{p}\supseteq I\}$.</p>
       }
       lines.forEach((ln, i) => {
         const tt = SVG('text',{x, y:y + (i - (lines.length-1)/2)*16, 'text-anchor':'middle',
-          'font-size':14, fill:'#fff', 'font-weight':600});
+          'font-size':14, fill:'var(--ink)', 'font-weight':600});
         tt.textContent = ln;
         svg.appendChild(tt);
       });
@@ -835,7 +836,7 @@ where $A$ and $B$ are viewed as $R$-algebras via the maps $R\to A$ and $R\to B$ 
       svg.appendChild(g);
       const r = SVG('rect',{x:x-70,y:y-22,width:140,height:38,rx:8,fill:'var(--panel2)',stroke:color,'stroke-width':1.5});
       g.appendChild(r);
-      const tt = SVG('text',{x,y:y+5,'text-anchor':'middle','font-size':13,fill:'#fff','font-weight':600});
+      const tt = SVG('text',{x,y:y+5,'text-anchor':'middle','font-size':13,fill:'var(--ink)','font-weight':600});
       tt.textContent = txt;
       g.appendChild(tt);
     }
@@ -1029,7 +1030,7 @@ It's a scheme over the field $\kappa(\mathfrak{p})$ — possibly with non-reduce
     while(svg.firstChild) svg.removeChild(svg.firstChild);
 
     // title
-    const t = SVG('text',{x:20,y:22,'font-size':13,fill:'#fff','font-weight':600});
+    const t = SVG('text',{x:20,y:22,'font-size':13,fill:'var(--ink)','font-weight':600});
     t.textContent = cfg.title; svg.appendChild(t);
 
     // Draw the base (Spec ℤ schematically as a horizontal line)
@@ -1072,7 +1073,7 @@ It's a scheme over the field $\kappa(\mathfrak{p})$ — possibly with non-reduce
     // fiber label
     const fl = SVG('text',{x:selX,y:fiberY-45,'text-anchor':'middle','font-size':12,fill:'var(--pink)','font-weight':600});
     fl.textContent = 'fiber X_y ='; svg.appendChild(fl);
-    const fl2 = SVG('text',{x:selX,y:fiberY-30,'text-anchor':'middle','font-size':12,fill:'#fff'});
+    const fl2 = SVG('text',{x:selX,y:fiberY-30,'text-anchor':'middle','font-size':12,fill:'var(--ink)'});
     fl2.textContent = selPt.fiber; svg.appendChild(fl2);
 
     ro.innerHTML = `<b>${selPt.label}</b> · κ(y) = ${selPt.kappa||'—'}<br>${selPt.expl}<br><br><i>${cfg.discussion}</i>`;
@@ -1323,7 +1324,7 @@ $$\Spec\bigl(\mathbb{F}_p[x]/(x^2-a_0)\bigr).$$</p>
     const W=820, H=360;
 
     // Title
-    const t = SVG('text',{x:W/2,y:24,'text-anchor':'middle','font-size':14,fill:'#fff','font-weight':700});
+    const t = SVG('text',{x:W/2,y:24,'text-anchor':'middle','font-size':14,fill:'var(--ink)','font-weight':700});
     t.textContent = info.title; svg.appendChild(t);
 
     // Layout: base line at bottom (a-axis), fiber at top
@@ -1365,7 +1366,7 @@ $$\Spec\bigl(\mathbb{F}_p[x]/(x^2-a_0)\bigr).$$</p>
     // fiber header
     const fh = SVG('text',{x:W/2,y:60,'text-anchor':'middle','font-size':13,fill:'var(--pink)','font-weight':600});
     fh.textContent = 'fiber over (a = a₀) in residue field '+info.k; svg.appendChild(fh);
-    const fr = SVG('text',{x:W/2,y:82,'text-anchor':'middle','font-size':12,fill:'#fff'});
+    const fr = SVG('text',{x:W/2,y:82,'text-anchor':'middle','font-size':12,fill:'var(--ink)'});
     fr.textContent = 'Spec ' + info.ring; svg.appendChild(fr);
 
     // draw the fiber
@@ -1569,7 +1570,7 @@ $$\Spec\bigl(\mathbb{F}_p[x]/(x^2-a_0)\bigr).$$</p>
     drawBox(x, y, w, h, 'var(--panel2)', color);
     lines.forEach((ln, i) => {
       const tt = SVG('text',{x, y:y + (i - (lines.length-1)/2)*16 + 5, 'text-anchor':'middle',
-        'font-size':13, fill:'#fff', 'font-weight':600});
+        'font-size':13, fill:'var(--ink)', 'font-weight':600});
       tt.textContent = ln; svg.appendChild(tt);
     });
   }

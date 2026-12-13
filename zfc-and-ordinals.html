@@ -8,6 +8,14 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>
+window.MVKatexMacros={
+  '\\Spec':'\\operatorname{Spec}',
+  '\\Gal':'\\operatorname{Gal}',
+  '\\Hom':'\\operatorname{Hom}',
+  '\\tr':'\\operatorname{tr}',
+  '\\ad':'\\operatorname{ad}',
+  '\\ind':'\\operatorname{ind}'
+};
 (function(){
   function renderAll(){
     if(typeof renderMathInElement!=='function'){ return setTimeout(renderAll,50); }
@@ -20,14 +28,7 @@
       ],
       throwOnError:false,
       strict:(c)=>c==='unicodeTextInMathMode'?'ignore':'warn',
-      macros:{
-        '\\Spec':'\\operatorname{Spec}',
-        '\\Gal':'\\operatorname{Gal}',
-        '\\Hom':'\\operatorname{Hom}',
-        '\\tr':'\\operatorname{tr}',
-        '\\ad':'\\operatorname{ad}',
-        '\\ind':'\\operatorname{ind}'
-      }
+      macros:window.MVKatexMacros
     });
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',renderAll);
@@ -627,7 +628,7 @@ $\mathbb{R} \hookrightarrow \mathcal{P}(\mathbb{Q})$ via Dedekind cuts $r\mapsto
           style:'cursor:pointer',
           'data-bin': String(i), 'data-elt': String(j)}));
         const lbl = SVG('text',{x:cx, y:cy+4,'text-anchor':'middle','font-size':12,
-          fill: chosen ? '#0b0d10' : 'var(--ink)','font-weight':700,
+          fill: chosen ? 'var(--on-accent)' : 'var(--ink)','font-weight':700,
           'pointer-events':'none'});
         lbl.textContent = `${i+1}${'abc'[j]}`;
         svg.appendChild(lbl);
@@ -715,7 +716,7 @@ picked so far: ${pick.filter(p=>p>=0).length}/${N}.
         stroke: c.ok?'var(--green)':'var(--pink)','stroke-width':2,
         style:'cursor:pointer','data-i':String(i)}));
       const t = SVG('text',{x:c.x, y:125,'text-anchor':'middle','font-size':13,
-        fill: chosen===i? '#0b0d10':'var(--ink)','font-weight':700,'pointer-events':'none'});
+        fill: chosen===i? 'var(--on-accent)':'var(--ink)','font-weight':700,'pointer-events':'none'});
       t.textContent = c.label; svg.appendChild(t);
     }
     // headline

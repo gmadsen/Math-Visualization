@@ -8,6 +8,14 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>
+window.MVKatexMacros={
+  '\\Spec':'\\operatorname{Spec}',
+  '\\Gal':'\\operatorname{Gal}',
+  '\\Hom':'\\operatorname{Hom}',
+  '\\tr':'\\operatorname{tr}',
+  '\\ad':'\\operatorname{ad}',
+  '\\ind':'\\operatorname{ind}'
+};
 (function(){
   function renderAll(){
     if(typeof renderMathInElement!=='function'){ return setTimeout(renderAll,50); }
@@ -20,14 +28,7 @@
       ],
       throwOnError:false,
       strict:(c)=>c==='unicodeTextInMathMode'?'ignore':'warn',
-      macros:{
-        '\\Spec':'\\operatorname{Spec}',
-        '\\Gal':'\\operatorname{Gal}',
-        '\\Hom':'\\operatorname{Hom}',
-        '\\tr':'\\operatorname{tr}',
-        '\\ad':'\\operatorname{ad}',
-        '\\ind':'\\operatorname{ind}'
-      }
+      macros:window.MVKatexMacros
     });
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',renderAll);
@@ -327,7 +328,7 @@ the localisation of $\hat{\mathbb{Z}}$ at all primes simultaneously.</p>
 
       // ℤ_p compact subring indicator
       if(!isSel){
-        const zi = SVG('text',{x:px,y:py+22,'text-anchor':'middle','font-size':8,fill:'rgba(179,157,219,0.5)'});
+        const zi = SVG('text',{x:px,y:py+22,'text-anchor':'middle','font-size':8,fill:'var(--violet)'});
         zi.textContent = `⊃ℤ${p}`; svg.appendChild(zi);
       }
 
@@ -531,7 +532,7 @@ It is a locally compact abelian group. Its connected component $C_\mathbb{Q}^0$ 
         svg.appendChild(SVG('rect',{x:x+2,y:y,width:cellW-4,height:30,rx:4,
           fill:isRes?cols[i]:'var(--panel2)',stroke:cols[i],'stroke-width':1,opacity:isRes?0.9:0.4}));
         const nt=SVG('text',{x:x+cellW/2,y:y+19,'text-anchor':'middle','font-size':14,
-          fill:isRes?'#111':cols[i],'font-weight':isRes?'bold':'normal'});
+          fill:isRes?'var(--on-accent)':cols[i],'font-weight':isRes?'bold':'normal'});
         nt.textContent=String(k); svg.appendChild(nt);
       }
     });

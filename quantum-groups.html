@@ -8,6 +8,14 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>
+window.MVKatexMacros={
+  '\\Spec':'\\operatorname{Spec}',
+  '\\Gal':'\\operatorname{Gal}',
+  '\\Hom':'\\operatorname{Hom}',
+  '\\tr':'\\operatorname{tr}',
+  '\\ad':'\\operatorname{ad}',
+  '\\ind':'\\operatorname{ind}'
+};
 (function(){
   function renderAll(){
     if(typeof renderMathInElement!=='function'){ return setTimeout(renderAll,50); }
@@ -20,14 +28,7 @@
       ],
       throwOnError:false,
       strict:(c)=>c==='unicodeTextInMathMode'?'ignore':'warn',
-      macros:{
-        '\\Spec':'\\operatorname{Spec}',
-        '\\Gal':'\\operatorname{Gal}',
-        '\\Hom':'\\operatorname{Hom}',
-        '\\tr':'\\operatorname{tr}',
-        '\\ad':'\\operatorname{ad}',
-        '\\ind':'\\operatorname{ind}'
-      }
+      macros:window.MVKatexMacros
     });
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',renderAll);
@@ -779,7 +780,7 @@
   allNodes.forEach((n, i) => {
     const g = SVG("g",{class:"app-node","data-i":i,style:"cursor:pointer"});
     g.appendChild(SVG("circle",{cx:n.x,cy:n.y,r:30,fill:"var(--panel2)",stroke:n.color,"stroke-width":2}));
-    const t = SVG("text",{x:n.x,y:n.y+4,"text-anchor":"middle","font-size":11,fill:"#fff","font-weight":600});
+    const t = SVG("text",{x:n.x,y:n.y+4,"text-anchor":"middle","font-size":11,fill:"var(--ink)","font-weight":600});
     t.textContent = n.label;
     g.appendChild(t);
     g.addEventListener("click", () => { out.textContent = n.info; });
