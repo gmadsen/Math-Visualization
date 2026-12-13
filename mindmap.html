@@ -18,7 +18,11 @@
     --ink:#e8ecf1; --mute:#9aa4b2; --line:#2a3242;
     --yellow:#ffd866; --blue:#58c4dd; --green:#83c167;
     --pink:#e07a5f; --violet:#b39ddb; --cyan:#7de0d6;
+    /* The details panel's primary button. In the light theme the gold accent
+       under dark text reads as muddy, so it turns to deep gold under paper. */
+    --mm-primary:var(--yellow); --mm-on-primary:var(--on-accent);
   }
+  html[data-theme="light"]{--mm-primary:var(--yellow-soft); --mm-on-primary:var(--panel)}
   *{box-sizing:border-box}
   html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
@@ -97,10 +101,6 @@
     paint-order:stroke;stroke:var(--bg);stroke-width:calc(3.5px / var(--zk, 1));stroke-linejoin:round}
   .node.show-lbl text.lbl{display:inline}
   .node.focus text.lbl{font-weight:700;font-size:calc(14px / var(--zk, 1))}
-  .node.flip text.lbl{text-anchor:end}
-  .tlbl{fill:var(--ink);font-size:calc(12px / var(--zk, 1));font-weight:650;letter-spacing:.06em;
-    text-transform:uppercase;text-anchor:middle;dominant-baseline:central;pointer-events:none;
-    paint-order:stroke;stroke:var(--bg);stroke-width:calc(4px / var(--zk, 1));stroke-linejoin:round}
 
   /* ---------- section landmarks (HTML over the map, overview zoom) ---------- */
   .landmarks{position:absolute;inset:0;pointer-events:none;z-index:2}
@@ -114,6 +114,14 @@
   .landmark:hover{border-color:var(--c)}
   .landmark:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
   .landmark.other{color:var(--mute);font-weight:500}
+  /* Topic names at the middle zoom: buttons too, so a click (or Enter) zooms
+     on to that topic's concepts. Quieter than the section names. */
+  .tname{position:absolute;left:0;top:0;pointer-events:auto;touch-action:none;white-space:nowrap;
+    padding:.12rem .45rem;border-radius:6px;border:1px solid transparent;
+    background:color-mix(in srgb, var(--bg) 85%, transparent);
+    color:var(--ink);font-size:.8rem;font-weight:600;line-height:1.2}
+  .tname:hover{border-color:var(--line);background:var(--panel)}
+  .tname:focus-visible{outline:2px solid var(--yellow);outline-offset:1px}
 
   /* ---------- overlay chrome (anything with .mm-ui is not the map) ---------- */
   .mm-ui{z-index:5}
@@ -214,7 +222,7 @@
   .fstate.ready{color:var(--yellow-soft);border-color:var(--yellow)}
   .focus-card .fblurb{margin:0 0 .8rem;line-height:1.5}
   .mm-read{display:flex;align-items:center;justify-content:center;gap:.4rem;text-decoration:none;font-weight:650;
-    background:var(--yellow);color:var(--on-accent);border-radius:8px;padding:.6rem .8rem;margin-bottom:.9rem}
+    background:var(--mm-primary);color:var(--mm-on-primary);border-radius:8px;padding:.6rem .8rem;margin-bottom:.9rem}
   .mm-read:hover{filter:brightness(1.08)}
   .mm-scope{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:.4rem}
   .mm-scope button{flex:1;background:none;border:0;padding:.45rem .4rem;color:var(--mute);font-size:.82rem}
@@ -301,19 +309,26 @@
   @media (max-width: 720px){
     .mm-head{padding:.3rem .6rem .25rem}
     .mm-title .sub .sub-how{display:none}
-    .mm-toolbar{top:.45rem;left:.45rem;right:.45rem;gap:.3rem}
-    .mm-search{flex:1 1 auto}
+    /* The search field takes its own row so a typed query stays readable;
+       the buttons sit on the row below. */
+    .mm-toolbar{top:.45rem;left:.45rem;right:.45rem;gap:.3rem;flex-wrap:wrap}
+    .mm-search{flex:1 1 100%}
+    .mm-search:focus-within{z-index:6}
     .mm-btn{padding:0 .6rem}
     .mm-btn .wide{display:none}
     .mm-btn .narrow{display:inline}
     .mm-search .slash{display:none}
     #search-results{width:calc(100vw - .9rem)}
-    .mm-pop,.mm-pop.right{left:.45rem;right:.45rem;width:auto;top:3.2rem}
+    .mm-pop,.mm-pop.right{left:.45rem;right:.45rem;width:auto;top:5.9rem;max-height:calc(100% - 6.4rem)}
     /* Details become a bottom sheet so the focused concept stays in view above it. */
     .focus-card{top:auto;left:0;right:0;bottom:0;width:auto;max-width:none;max-height:52%;height:auto;
       border-radius:14px 14px 0 0;border-bottom:0;padding:.9rem 1rem 1.2rem}
     .has-panel .mm-zoom{display:none}
     .landmark{font-size:.74rem;padding:.2rem .5rem .2rem .4rem;border-left-width:3px}
+  }
+  /* The narrowest phones: thirteen section names must still fit beside each other. */
+  @media (max-width: 360px){
+    .landmark{font-size:.68rem;padding:.16rem .4rem .16rem .32rem}
   }
   @media (prefers-reduced-motion: reduce){
     .mm-toast{transition:none}
@@ -323,7 +338,8 @@
     .mm-screen{height:auto}
     .stage{height:80vh;flex:none}
     body{background:#fff !important;color:#000 !important}
-    .node text.lbl,.tlbl{fill:#000 !important;stroke:#fff !important}
+    .node text.lbl{fill:#000 !important;stroke:#fff !important}
+    .tname,.landmarks{display:none !important}
   }
 </style>
 </head>
@@ -402,7 +418,7 @@
       <dl>
         <dt>Move around</dt><dd>Drag the map. On a phone, drag with one finger.</dd>
         <dt>Zoom</dt><dd>The <b>+</b> and <b>−</b> buttons, a pinch, or <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + scroll. Zooming in shows topic names, then concept names.</dd>
-        <dt>Go to an area</dt><dd>Click its name on the map, or pick it under <b>Sections</b>.</dd>
+        <dt>Go to an area</dt><dd>Click a section's name on the map (or pick it under <b>Sections</b>), then a topic's name.</dd>
         <dt>A concept</dt><dd>Click its dot or find it with the search box. You'll see what it needs first (<span class="line-key"></span> solid) and what it leads to (<span class="line-key lead"></span> dashed); arrows point toward what builds on it.</dd>
         <dt>Clear</dt><dd>Click empty space or press <kbd>Esc</kbd>.</dd>
       </dl>
@@ -423,6 +439,7 @@
     </div>
 
     <div class="landmarks" id="landmarks"></div>
+    <div class="landmarks" id="topic-names"></div>
     <div class="mm-zoom mm-ui" role="group" aria-label="Zoom">
       <button id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
       <button id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
@@ -919,7 +936,6 @@
   const edgeLayer = document.createElementNS(NS, 'g'); edgeLayer.setAttribute('id','edges'); root.appendChild(edgeLayer);
   const focusLayer = document.createElementNS(NS, 'g'); focusLayer.setAttribute('id','focus-edges'); root.appendChild(focusLayer);
   const nodeLayer = document.createElementNS(NS, 'g'); nodeLayer.setAttribute('id','nodes'); root.appendChild(nodeLayer);
-  const topicLayer = document.createElementNS(NS, 'g'); topicLayer.setAttribute('id','topic-labels'); root.appendChild(topicLayer);
 
   const nodeEls = new Array(nodes.length);
   const lblEls = new Array(nodes.length);
@@ -1017,14 +1033,6 @@
       g.cy = pts.reduce((s, p) => s + p.y, 0) / Math.max(1, pts.length);
     }
   }
-  const topicLblEls = topicGroups.map(g => {
-    const t = document.createElementNS(NS, 'text');
-    t.setAttribute('class', 'tlbl');
-    t.textContent = plainTitle(g.title);
-    t.style.display = 'none';
-    topicLayer.appendChild(t);
-    return t;
-  });
 
   // ---------- camera ----------
   let viewT = { x: 0, y: 0, k: 1 };
@@ -1056,7 +1064,7 @@
   // The part of the stage not covered by the toolbar or the details panel:
   // where a camera move should put what the reader asked for.
   function viewRect(){
-    const top = 56;
+    const top = chrome().toolbarBottom + 6;
     let right = 0, bottom = 0;
     if(!focusCard.hidden){
       if(isNarrow()) bottom = focusCard.offsetHeight;
@@ -1100,21 +1108,75 @@
     viewT = Core.zoomAbout(viewT, px, py, factor);
     requestView();
   }
-  function flyToSection(title){
-    const g = sectionByTitle.get(title);
-    if(!g) return;
+  // A section click lands on its topic names and a topic click on its
+  // concept titles, whatever the screen size: one level of the map at a time.
+  function flyToGroup(box, toTier){
     // Labels hang to the right of their dots: leave room for them.
     const r = viewRect();
     r.w = Math.max(100, r.w - Math.min(160, r.w * 0.2));
-    flyTo(Core.fitView(g.trimmed, r, 24), 520);
+    const [kMin, kMax] = Core.tierBand(toTier, kFit);
+    flyTo(Core.fitView(box, r, 24, kMin, kMax), 520);
+  }
+  function flyToSection(title){
+    const g = sectionByTitle.get(title);
+    if(g) flyToGroup(g.trimmed, 'topics');
   }
 
   // ---------- labels ----------
-  // Greedy screen-space decimation: highest-priority labels first, skipping
-  // any whose box would overlap one already placed. Concept titles appear at
-  // the "concepts" zoom tier; the focused concept, its neighbours and search
-  // hits are labelled at any zoom. Dimmed nodes are never labelled.
-  const LABEL_PX = 12.5;
+  // Boxes (stage px) of the page's own controls over the map: no label or
+  // name is drawn under them. Cached; restyle(), renderPanel() and resizes
+  // invalidate it, since those are what show, hide or resize a control.
+  let chromeCache = null;
+  const toolbarEl = document.querySelector('.mm-toolbar');
+  function chrome(){
+    if(chromeCache) return chromeCache;
+    const sr = stage.getBoundingClientRect();
+    const els = [...toolbarEl.querySelectorAll(':scope > .mm-ui'), document.querySelector('.mm-zoom'), focusCard];
+    const boxes = [];
+    let toolbarBottom = 0;
+    for(const el of els){
+      if(el.hidden || !el.offsetParent) continue;
+      const r = el.getBoundingClientRect();
+      if(!r.width || !r.height) continue;
+      const b = { x0: r.left - sr.left - 3, y0: r.top - sr.top - 3, x1: r.right - sr.left + 3, y1: r.bottom - sr.top + 3 };
+      boxes.push(b);
+      if(toolbarEl.contains(el)) toolbarBottom = Math.max(toolbarBottom, r.bottom - sr.top);
+    }
+    chromeCache = { boxes, toolbarBottom: toolbarBottom || 50 };
+    return chromeCache;
+  }
+  const stageBounds = () => ({ x0: 2, y0: 2, x1: stageW - 2, y1: stageH - 2 });
+
+  // Label widths, measured once per title from the real font (a canvas
+  // measure costs no layout); the focused concept's bold label is measured
+  // fresh. Without OffscreenCanvas (jsdom) an average glyph width stands in.
+  const LABEL_PX = 12.5, LABEL_H = 17;
+  const lblW = new Float32Array(nodes.length);
+  let measureCtx;
+  function labelWidth(i){
+    const focus = i === focusIdx;
+    if(!focus && lblW[i]) return lblW[i];
+    if(measureCtx === undefined){
+      measureCtx = typeof OffscreenCanvas === 'function' ? new OffscreenCanvas(1, 1).getContext('2d') : null;
+      if(measureCtx) measureCtx.fam = getComputedStyle(svg).fontFamily;
+    }
+    const txt = lblEls[i].textContent;
+    let w;
+    if(measureCtx){
+      measureCtx.font = focus ? `700 14px ${measureCtx.fam}` : `${LABEL_PX}px ${measureCtx.fam}`;
+      w = measureCtx.measureText(txt).width;
+    } else w = txt.length * (focus ? 14 : LABEL_PX) * 0.56;
+    w += 5;   // the halo stroke on both ends
+    if(!focus) lblW[i] = w;
+    return w;
+  }
+
+  // Greedy screen-space decimation: highest-priority labels first, each put
+  // where it is whole, clear of the controls and of labels already placed,
+  // or skipped. Concept titles appear at the "concepts" zoom tier; the
+  // focused concept, its neighbours and search hits at any zoom. The focused
+  // concept and its direct links are always named (Core.placeLabel's force).
+  // Dimmed nodes are never labelled.
   function labelPriority(i){
     if(i === focusIdx) return 0;
     if(focusDirect.has(i)) return 1;
@@ -1127,15 +1189,15 @@
     const k = viewT.k;
     const showAll = tier() === 'concepts';
     const ns = Core.nodeScale(k);
+    const bounds = stageBounds(), hard = chrome().boxes;
     const cands = [];
     for(let i = 0; i < nodes.length; i++){
       const el = nodeEls[i];
       const pri = labelPriority(i);
       const wanted = (showAll || pri < 4) && !dimmed[i];
-      if(!wanted){ el.classList.remove('show-lbl'); continue; }
       const n = nodes[i];
       const sx = n.dx * k + viewT.x, sy = n.dy * k + viewT.y;
-      if(sx < -150 || sx > stageW + 10 || sy < -20 || sy > stageH + 20){ el.classList.remove('show-lbl'); continue; }
+      if(!wanted || sx < bounds.x0 || sx > bounds.x1 || sy < bounds.y0 || sy > bounds.y1){ el.classList.remove('show-lbl'); continue; }
       cands.push({ i, sx, sy, pri, deg: n.degIn + n.degOut });
     }
     cands.sort((a, b) => a.pri - b.pri || b.deg - a.deg || a.i - b.i);
@@ -1143,62 +1205,81 @@
     for(const o of cands){
       const n = nodes[o.i];
       const gap = (o.i === focusIdx ? nodeRadius(n) * 1.5 : nodeRadius(n) * ns) + 4;
-      const w = lblEls[o.i].textContent.length * LABEL_PX * 0.56;
-      // A label that would run off the right edge goes on the dot's left.
-      const flip = o.sx + gap + w > stageW - 4 && o.sx - gap - w > 4;
-      const x0 = flip ? o.sx - gap - w : o.sx + gap, y0 = o.sy - LABEL_PX * 0.65, x1 = x0 + w, y1 = o.sy + LABEL_PX * 0.65;
-      let hit = false;
-      for(const r of placed){
-        if(x0 < r.x1 + 6 && x1 + 6 > r.x0 && y0 < r.y1 + 2 && y1 + 2 > r.y0){ hit = true; break; }
-      }
-      // The focused concept's own label is always shown.
-      if(hit && o.pri > 0){ nodeEls[o.i].classList.remove('show-lbl'); continue; }
-      placed.push({ x0, y0, x1, y1 });
+      const r = Core.placeLabel({ sx: o.sx, sy: o.sy, gap, w: labelWidth(o.i), h: LABEL_H }, bounds, hard, placed, o.pri <= 1);
+      if(!r){ nodeEls[o.i].classList.remove('show-lbl'); continue; }
+      placed.push(r);
       nodeEls[o.i].classList.add('show-lbl');
-      nodeEls[o.i].classList.toggle('flip', flip);
-      lblEls[o.i].setAttribute('x', ((flip ? -gap : gap) / k).toFixed(2));
+      const t = lblEls[o.i];
+      t.setAttribute('x', ((r.x0 + 2.5 - o.sx) / k).toFixed(2));
+      t.setAttribute('y', (((r.y0 + r.y1) / 2 - o.sy) / k).toFixed(2));
     }
     labelBoxes = placed;
   }
   let labelBoxes = [];
 
-  // Topic names at the middle zoom tier, biggest topics first, never on top
-  // of a concept label already placed for the focus or a search hit.
+  // A press that starts on a section or topic name and then drags pans the
+  // map (on a phone the names cover a good part of it), and must not then
+  // count as a click on the name.
+  const NAME_SEL = '.landmark, .tname';
+  let suppressNameClick = false;
+  function nameButton(cls, text, title, onClick){
+    const b = document.createElement('button');
+    b.className = cls;
+    b.type = 'button';
+    b.textContent = text;
+    b.title = title;
+    b.addEventListener('click', () => {
+      if(suppressNameClick) return;
+      hideTooltip();
+      onClick();
+    });
+    return b;
+  }
+
+  // Topic names at the middle zoom tier: buttons that zoom on to the topic's
+  // concepts. Biggest topics first; each is whole, clear of the controls and
+  // of the concept labels already placed for the focus or a search hit.
+  const topicNameWrap = document.getElementById('topic-names');
+  const topicNameEls = topicGroups.map(g => {
+    const b = nameButton('tname', plainTitle(g.title), `${plainTitle(g.title)}: ${g.idx.length} concepts — click to zoom in`,
+      () => flyToGroup(g.box, 'concepts'));
+    topicNameWrap.appendChild(b);
+    return b;
+  });
+  let topicNameSizes = null;
   function placeTopicLabels(){
-    const on = tier() === 'topics';
+    // Hidden while a concept is focused, like the section names: the focus
+    // view is about that concept's own links.
+    const on = tier() === 'topics' && focusIdx === null;
+    topicNameWrap.style.display = on ? '' : 'none';
+    if(!on) return;
+    if(!topicNameSizes){
+      topicNameEls.forEach(b => { b.style.display = ''; });
+      topicNameSizes = topicNameEls.map(b => ({ w: b.offsetWidth, h: b.offsetHeight }));
+    }
+    const bounds = stageBounds(), hard = chrome().boxes;
     const placed = labelBoxes.slice();
     topicGroups.forEach((g, ti) => {
-      const el = topicLblEls[ti];
-      let show = on && topicLit[ti];
-      if(show){
-        const sx = g.cx * viewT.k + viewT.x, sy = g.cy * viewT.k + viewT.y;
-        const w = el.textContent.length * 8.2 + 8, h = 16;
-        const r = { x0: sx - w / 2, y0: sy - h / 2, x1: sx + w / 2, y1: sy + h / 2 };
-        // Only whole names: a centred name cut by the screen edge reads as a different word.
-        if(r.x0 < 2 || r.x1 > stageW - 2 || r.y0 < 0 || r.y1 > stageH) show = false;
-        else if(placed.some(p => r.x0 < p.x1 && r.x1 > p.x0 && r.y0 < p.y1 && r.y1 > p.y0)) show = false;
-        else { placed.push(r); el.setAttribute('x', g.cx); el.setAttribute('y', g.cy); }
-      }
-      el.style.display = show ? '' : 'none';
+      const b = topicNameEls[ti], sz = topicNameSizes[ti];
+      const sx = g.cx * viewT.k + viewT.x, sy = g.cy * viewT.k + viewT.y;
+      // A topic whose middle is off screen keeps its name off screen too:
+      // sliding it inward would put it over another topic's dots.
+      const spot = topicLit[ti] && sx >= bounds.x0 && sx <= bounds.x1 && sy >= bounds.y0 && sy <= bounds.y1
+        ? Core.placeBox({ cx: sx, cy: sy, w: sz.w, h: sz.h }, bounds, hard, placed) : null;
+      if(!spot){ b.style.display = 'none'; return; }
+      placed.push(spot);
+      b.style.display = '';
+      b.style.transform = `translate(${Math.round(spot.x0)}px, ${Math.round(spot.y0)}px)`;
     });
   }
 
   // Section names over the overview: real buttons (keyboard and screen
-  // reader reachable) positioned at each island's centroid. Sized once; a
-  // name that would collide is nudged up or down before giving up.
+  // reader reachable) at each island's centroid, kept whole inside the
+  // stage and clear of the controls; nudged up or down to avoid each other.
   const landmarkWrap = document.getElementById('landmarks');
   const landmarkEls = sectionGroups.map(g => {
-    const b = document.createElement('button');
-    b.className = 'landmark';
-    b.type = 'button';
+    const b = nameButton('landmark', g.title, `${g.title}: ${g.idx.length} concepts — click to zoom in`, () => flyToSection(g.title));
     b.style.setProperty('--c', g.color);
-    b.textContent = g.title;
-    b.title = `${g.title}: ${g.idx.length} concepts — click to zoom in`;
-    b.addEventListener('click', () => {
-      if(suppressLandmarkClick) return;
-      hideTooltip();
-      flyToSection(g.title);
-    });
     landmarkWrap.appendChild(b);
     return b;
   });
@@ -1207,17 +1288,18 @@
     const on = tier() === 'sections' && focusIdx === null;
     landmarkWrap.style.display = on ? '' : 'none';
     if(!on) return;
-    if(!landmarkSizes) landmarkSizes = landmarkEls.map(b => ({ w: b.offsetWidth, h: b.offsetHeight }));
+    if(!landmarkSizes){
+      landmarkEls.forEach(b => { b.style.display = ''; });
+      landmarkSizes = landmarkEls.map(b => ({ w: b.offsetWidth, h: b.offsetHeight }));
+    }
+    const bounds = stageBounds(), hard = chrome().boxes;
     const placed = [];
     const order = sectionGroups.map((g, i) => i).sort((a, b) => sectionGroups[b].idx.length - sectionGroups[a].idx.length);
     for(const i of order){
       const g = sectionGroups[i], b = landmarkEls[i], sz = landmarkSizes[i];
       const sx = g.cx * viewT.k + viewT.x, sy = g.cy * viewT.k + viewT.y;
-      let spot = null;
-      for(const dy of [0, -(sz.h + 4), sz.h + 4, -2 * (sz.h + 4), 2 * (sz.h + 4)]){
-        const r = { x0: sx - sz.w / 2, y0: sy + dy - sz.h / 2, x1: sx + sz.w / 2, y1: sy + dy + sz.h / 2 };
-        if(!placed.some(p => r.x0 < p.x1 + 4 && r.x1 + 4 > p.x0 && r.y0 < p.y1 + 2 && r.y1 + 2 > p.y0)){ spot = r; break; }
-      }
+      const spot = sx >= bounds.x0 && sx <= bounds.x1 && sy >= bounds.y0 && sy <= bounds.y1
+        ? Core.placeBox({ cx: sx, cy: sy, w: sz.w, h: sz.h }, bounds, hard, placed) : null;
       if(!spot){ b.style.display = 'none'; continue; }
       placed.push(spot);
       b.style.display = '';
@@ -1321,6 +1403,7 @@
     }
     drawFocusEdges(req, lead);
     updateClearAll();
+    chromeCache = null;
     requestView();
   }
 
@@ -1455,7 +1538,8 @@
     focusCard.hidden = false;
     focusCard.scrollTop = 0;
     stage.classList.add('has-panel');
-    whenKatexReady(() => renderKatex(focusCard));
+    chromeCache = null;
+    whenKatexReady(() => { renderKatex(focusCard); chromeCache = null; requestView(); });
   }
   focusCard.addEventListener('click', (ev) => {
     const t = ev.target.closest('[data-focus],[data-scope],[data-action]');
@@ -1529,13 +1613,9 @@
   let lastTap = { t: 0, node: null };
   const slopFor = (ev) => (ev.pointerType === 'mouse' ? 10 : 22);
   const onChrome = (ev) => !!ev.target.closest('.mm-ui');
-  // A drag that starts on a section name pans the map like the map around
-  // it (on a phone the names cover a good part of it), and must not then
-  // count as a click on the name.
-  let suppressLandmarkClick = false;
 
   stage.addEventListener('pointerdown', (ev) => {
-    const fromLandmark = !!ev.target.closest('.landmark');
+    const fromLandmark = !!ev.target.closest(NAME_SEL);
     if(onChrome(ev) || !(fromLandmark || ev.target.closest('svg'))) return;
     if(ev.pointerType === 'mouse' && ev.button !== 0) return;
     stopFlight();
@@ -1543,7 +1623,7 @@
     hideTooltip();
     const p = stagePoint(ev);
     pointers.set(ev.pointerId, p);
-    // No capture for a press on a landmark: capture would retarget its click.
+    // No capture for a press on a name: capture would retarget its click.
     if(!fromLandmark) try { stage.setPointerCapture(ev.pointerId); } catch {}
     if(pointers.size === 2){
       const [a, b] = [...pointers.values()];
@@ -1627,8 +1707,8 @@
     const g = gesture; gesture = null;
     if(!g || cancelled) return;
     if(g.fromLandmark){
-      // Released over a landmark after a drag: its click must not fly.
-      if(g.moved){ suppressLandmarkClick = true; setTimeout(() => { suppressLandmarkClick = false; }, 0); }
+      // Released over a name after a drag: its click must not fly.
+      if(g.moved){ suppressNameClick = true; setTimeout(() => { suppressNameClick = false; }, 0); }
       return;
     }
     if(g.moved){
@@ -2163,6 +2243,8 @@
     stageW = w; stageH = h;
     svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
     landmarkSizes = null;
+    topicNameSizes = null;
+    chromeCache = null;
     lastK = null;
     const wantPortrait = h > w * 1.1;
     if(first === true || wantPortrait !== portrait){

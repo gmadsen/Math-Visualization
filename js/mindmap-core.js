@@ -1,5 +1,5 @@
 // ABOUTME: Pure helpers behind mindmap.html (no DOM): ranked concept search, fitting and zooming the camera,
-// ABOUTME: which label tier a zoom level shows, prerequisite closure, and the portrait rotation of the map.
+// ABOUTME: which label tier a zoom level shows, where labels fit on screen, prerequisite closure and the portrait rotation.
 //
 // Kept apart from the page so the parts with real logic are unit-tested
 // (scripts/test-mindmap-core.mjs) instead of only exercised through a browser.
@@ -26,6 +26,94 @@
     if (k >= CONCEPT_K) return 'concepts';
     if (k >= Math.min(TOPIC_K, (kFit || Infinity) * 1.5)) return 'topics';
     return 'sections';
+  }
+
+  // [kMin, kMax] for a camera move meant to show `tier`: a section click lands
+  // on topic names, a topic click on concept titles, on any screen size. The
+  // margins keep a landing clear of a threshold, where a pixel of rounding
+  // would flip the tier.
+  function tierBand(tier, kFit) {
+    var topicStart = Math.min(TOPIC_K, (kFit || Infinity) * 1.5);
+    if (tier === 'concepts') return [CONCEPT_K * 1.08, CONCEPT_K * 2];
+    if (tier === 'topics') return [topicStart * 1.04, CONCEPT_K * 0.92];
+    return [K_MIN, topicStart * 0.96];
+  }
+
+  // ---- label placement (stage pixels; boxes are {x0, y0, x1, y1}) ----
+  // `hard` boxes are the page's own controls (never covered); `soft` boxes are
+  // labels already placed (covered only as a last resort for a must-show
+  // label). Every returned box is wholly inside `bounds`: a name cut by the
+  // stage edge reads as a different word.
+  function hits(r, list, mx, my) {
+    for (var i = 0; i < list.length; i++) {
+      var p = list[i];
+      if (r.x0 < p.x1 + mx && r.x1 + mx > p.x0 && r.y0 < p.y1 + my && r.y1 + my > p.y0) return true;
+    }
+    return false;
+  }
+  function isInside(r, b) {
+    return r.x0 >= b.x0 && r.y0 >= b.y0 && r.x1 <= b.x1 && r.y1 <= b.y1;
+  }
+  function firstFree(cands, bounds, lists) {
+    for (var i = 0; i < cands.length; i++) {
+      var c = cands[i];
+      if (!isInside(c, bounds)) continue;
+      var ok = true;
+      for (var j = 0; j < lists.length && ok; j++) if (hits(c, lists[j], 6, 2)) ok = false;
+      if (ok) return c;
+    }
+    return null;
+  }
+  // Slide a box the least distance that puts it inside `b` (if it can fit).
+  function clampInto(r, b) {
+    var dx = r.x0 < b.x0 ? b.x0 - r.x0 : r.x1 > b.x1 ? b.x1 - r.x1 : 0;
+    var dy = r.y0 < b.y0 ? b.y0 - r.y0 : r.y1 > b.y1 ? b.y1 - r.y1 : 0;
+    return { x0: r.x0 + dx, y0: r.y0 + dy, x1: r.x1 + dx, y1: r.y1 + dy };
+  }
+
+  // A dot's label, o = {sx, sy, gap, w, h}: right of the dot, else left. With
+  // `force` (the focused concept and its direct links, which must always be
+  // named) it may also go above or below the dot or slide along, and as a
+  // last resort overlap other labels — never a control. Null when the dot is
+  // off the stage or no whole placement exists.
+  function placeLabel(o, bounds, hard, soft, force) {
+    if (o.sx < bounds.x0 || o.sx > bounds.x1 || o.sy < bounds.y0 || o.sy > bounds.y1) return null;
+    var h2 = o.h / 2;
+    var right = { x0: o.sx + o.gap, y0: o.sy - h2, x1: o.sx + o.gap + o.w, y1: o.sy + h2 };
+    var left = { x0: o.sx - o.gap - o.w, y0: o.sy - h2, x1: o.sx - o.gap, y1: o.sy + h2 };
+    var hit = firstFree([right, left], bounds, [hard, soft]);
+    if (hit || !force) return hit;
+    var w2 = o.w / 2;
+    var above = { x0: o.sx - w2, y0: o.sy - o.gap - o.h, x1: o.sx + w2, y1: o.sy - o.gap };
+    var below = { x0: o.sx - w2, y0: o.sy + o.gap, x1: o.sx + w2, y1: o.sy + o.gap + o.h };
+    var cands = [above, below];
+    [right, left, above, below].forEach(function (c) { cands.push(clampInto(c, bounds)); });
+    // Then a row or more above or below the dot, beside it, before ever
+    // letting two must-show labels overlap.
+    [1, -1, 2, -2, 3, -3, 4, -4].forEach(function (row) {
+      var dy = row * (o.h + 2);
+      [right, left].forEach(function (c) {
+        cands.push(clampInto({ x0: c.x0, y0: c.y0 + dy, x1: c.x1, y1: c.y1 + dy }, bounds));
+      });
+    });
+    return firstFree(cands, bounds, [hard, soft]) || firstFree(cands, bounds, [hard]);
+  }
+
+  // A name centred on (cx, cy), o = {cx, cy, w, h}: slid inside the stage and,
+  // to clear controls and other names, nudged up to five rows up or down and
+  // up to its width sideways, nearest spot first. On a narrow phone the
+  // section names crowd the middle of the map; this keeps all of them.
+  var NUDGES = (function () {
+    var list = [];
+    for (var r = -5; r <= 5; r++) for (var c = -2; c <= 2; c++) list.push([c, r]);
+    return list.sort(function (a, b) { return (a[0] * a[0] * 2 + a[1] * a[1]) - (b[0] * b[0] * 2 + b[1] * b[1]); });
+  })();
+  function placeBox(o, bounds, hard, soft) {
+    var cands = NUDGES.map(function (n) {
+      var cx = o.cx + n[0] * o.w / 2, cy = o.cy + n[1] * (o.h + 4);
+      return clampInto({ x0: cx - o.w / 2, y0: cy - o.h / 2, x1: cx + o.w / 2, y1: cy + o.h / 2 }, bounds);
+    });
+    return firstFree(cands, bounds, [hard, soft]);
   }
 
   // Dots keep a constant on-screen size while zooming in, but shrink when the
@@ -204,7 +292,7 @@
 
   var api = {
     TOPIC_K: TOPIC_K, CONCEPT_K: CONCEPT_K, K_MIN: K_MIN, K_MAX: K_MAX,
-    labelTier: labelTier, nodeScale: nodeScale, clampK: clampK,
+    labelTier: labelTier, tierBand: tierBand, placeLabel: placeLabel, placeBox: placeBox, nodeScale: nodeScale, clampK: clampK,
     fitView: fitView, zoomAbout: zoomAbout, boxOf: boxOf,
     toDisplay: toDisplay, displayDeltaToData: displayDeltaToData,
     prerequisiteClosure: prerequisiteClosure, fold: fold, searchConcepts: searchConcepts,

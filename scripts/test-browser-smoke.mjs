@@ -301,6 +301,25 @@ const META_PAGES = [
         return inside / total;
       });
       assert(ntShown > 0.8, `after the landmark click only ${(ntShown * 100).toFixed(0)}% of Number theory is on screen`);
+      assert(await tier() === 'topics', `a section click landed on the "${await tier()}" tier, expected topic names`);
+
+      // Topic name: a drag that starts on it pans and is not a click; a click
+      // flies to that topic's concepts.
+      const tname = page.locator('.tname:visible').first();
+      const topicTitle = (await tname.textContent()).trim();
+      const view = () => page.locator('#viewport').getAttribute('transform');
+      const before = await view();
+      const tb = await tname.boundingBox();
+      await page.mouse.move(tb.x + tb.width / 2, tb.y + tb.height / 2);
+      await page.mouse.down();
+      await page.mouse.move(tb.x + tb.width / 2 + 60, tb.y + tb.height / 2 + 30, { steps: 6 });
+      await page.mouse.up();
+      await page.waitForTimeout(300);
+      assert(await view() !== before && await tier() === 'topics',
+        `a drag starting on the topic name "${topicTitle}" did not just pan the map`);
+      await page.locator('.tname:visible', { hasText: topicTitle }).first().click();
+      await waitForChange(page, tier, 'topics', `clicking the topic name "${topicTitle}"`);
+      assert(await tier() === 'concepts', `a topic click landed on the "${await tier()}" tier, expected concept titles`);
       await page.getByRole('button', { name: 'Show the whole map' }).click();
       await page.waitForTimeout(700);
       assert(await tier() === 'sections', 'the fit button did not return to the whole map');
