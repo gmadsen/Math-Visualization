@@ -51,6 +51,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { findUnreadableText } from './lib/contrast-check.mjs';
 import { routeOffline } from './lib/offline-katex.mjs';
+import { RANDOM_SEED, seedRandomInitScript } from './lib/seeded-random.mjs';
 import { startStaticServer } from './lib/static-server.mjs';
 import { servedPages } from './validate-built-site.mjs';
 
@@ -564,6 +565,9 @@ async function checkMasteryPersisted(page, conceptId) {
 async function runPage(browser, origin, spec) {
   const context = await browser.newContext({ viewport: VIEWPORT, deviceScaleFactor: 1 });
   const external = await routeOffline(context, origin);
+  // Several widgets randomise at load; a fixed seed keeps every check, the
+  // contrast gate included, from depending on the draw.
+  await context.addInitScript(seedRandomInitScript, RANDOM_SEED);
   const page = await context.newPage();
   const errors = collectErrors(page, origin);
   const failures = [];
