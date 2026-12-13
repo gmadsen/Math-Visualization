@@ -1,0 +1,154 @@
+// ABOUTME: Pure helpers behind mindmap.html (no DOM): ranked concept search, fitting and zooming the camera,
+// ABOUTME: which label tier a zoom level shows, prerequisite closure, and the portrait rotation of the map.
+//
+// Kept apart from the page so the parts with real logic are unit-tested
+// (scripts/test-mindmap-core.mjs) instead of only exercised through a browser.
+// Coordinates: the force layout lives in a fixed 2600×1560 "data" space; the
+// page draws it in "display" space (the same, or rotated a quarter turn on a
+// portrait screen); the camera {x, y, k} maps display space to stage pixels:
+// screen = display * k + (x, y).
+(function (global) {
+  'use strict';
+
+  // Zoom thresholds, in stage pixels per display unit. They are absolute,
+  // not relative to the fitted view, because what decides whether labels fit
+  // is how many concepts share a screenful.
+  var TOPIC_K = 0.85;   // below: section names; from here: topic names
+  var CONCEPT_K = 1.6;  // from here: concept titles
+  var K_MIN = 0.08;
+  var K_MAX = 12;
+
+  function labelTier(k) {
+    if (k >= CONCEPT_K) return 'concepts';
+    if (k >= TOPIC_K) return 'topics';
+    return 'sections';
+  }
+
+  // Dots keep a constant on-screen size while zooming in, but shrink when the
+  // whole map is squeezed onto a phone so 1,400 dots don't merge into a blob.
+  function nodeScale(k) {
+    return Math.max(0.45, Math.min(1, k / 0.45));
+  }
+
+  function clampK(k) {
+    return Math.max(K_MIN, Math.min(K_MAX, k));
+  }
+
+  // Camera that shows `box` (display coords) centred in `rect` (stage px)
+  // with `pad` px to spare on every side, zoom clamped to [kMin, kMax].
+  function fitView(box, rect, pad, kMin, kMax) {
+    var w = Math.max(1, box.x1 - box.x0);
+    var h = Math.max(1, box.y1 - box.y0);
+    var k = Math.min((rect.w - 2 * pad) / w, (rect.h - 2 * pad) / h);
+    if (kMin != null) k = Math.max(kMin, k);
+    if (kMax != null) k = Math.min(kMax, k);
+    k = clampK(k);
+    return {
+      x: rect.x + rect.w / 2 - (box.x0 + w / 2) * k,
+      y: rect.y + rect.h / 2 - (box.y0 + h / 2) * k,
+      k: k,
+    };
+  }
+
+  // Zoom by `factor` keeping the display point under stage pixel (px, py)
+  // where it is.
+  function zoomAbout(view, px, py, factor) {
+    var k = clampK(view.k * factor);
+    var dx = (px - view.x) / view.k;
+    var dy = (py - view.y) / view.k;
+    return { x: px - dx * k, y: py - dy * k, k: k };
+  }
+
+  function boxOf(points) {
+    var b = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
+    for (var i = 0; i < points.length; i++) {
+      var p = points[i];
+      if (p.x < b.x0) b.x0 = p.x;
+      if (p.x > b.x1) b.x1 = p.x;
+      if (p.y < b.y0) b.y0 = p.y;
+      if (p.y > b.y1) b.y1 = p.y;
+    }
+    return b;
+  }
+
+  // Portrait screens show the landscape layout turned a quarter clockwise, so
+  // the map fills a phone held upright instead of a thin strip across it.
+  function toDisplay(x, y, portrait, dataH) {
+    return portrait ? { x: dataH - y, y: x } : { x: x, y: y };
+  }
+  function displayDeltaToData(dx, dy, portrait) {
+    return portrait ? { x: dy, y: -dx } : { x: dx, y: dy };
+  }
+
+  // Every concept `start` rests on: the transitive closure over prerequisite
+  // edges (inAdj[i] lists i's prerequisites). Excludes `start`.
+  function prerequisiteClosure(inAdj, start) {
+    var seen = new Set([start]);
+    var queue = [start];
+    for (var q = 0; q < queue.length; q++) {
+      var list = inAdj[queue[q]];
+      for (var j = 0; j < list.length; j++) {
+        if (!seen.has(list[j])) { seen.add(list[j]); queue.push(list[j]); }
+      }
+    }
+    seen.delete(start);
+    return seen;
+  }
+
+  // Lower-case, accents folded, TeX delimiters and commands dropped, so
+  // "kahler" finds "Kähler" and "infty categories" finds "$\infty$-categories".
+  function fold(s) {
+    return String(s || '')
+      .normalize('NFD').replace(/[̀-ͯ]/g, '')
+      .replace(/\$/g, ' ').replace(/\\([a-zA-Z]+)/g, '$1').replace(/[{}^_\\]/g, ' ')
+      .toLowerCase().replace(/[^a-z0-9Ͱ-Ͽ]+/g, ' ').trim();
+  }
+
+  // Ranked search over items {title, topicTitle, id}. Every query word must
+  // appear in the title, topic or id. Rank: exact title, title prefix, a title
+  // word starting with the query, query inside the title, all words in the
+  // title, matched only through topic or id; ties go to the shorter title.
+  // A leading "The"/"A"/"An" is ignored for ranking.
+  // Returns { total, results: [index, …] } with at most `limit` results.
+  function searchConcepts(items, query, limit) {
+    var q = fold(query);
+    if (!q) return { total: 0, results: [] };
+    var words = q.split(' ');
+    var scored = [];
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      var title = it._ft != null ? it._ft : fold(it.title);
+      var hay = title + ' ' + fold(it.topicTitle) + ' ' + fold(String(it.id).replace(/-/g, ' '));
+      var all = true;
+      for (var w = 0; w < words.length; w++) if (hay.indexOf(words[w]) < 0) { all = false; break; }
+      if (!all) continue;
+      // Rank on the title without a leading article: "The Yoneda lemma" is a
+      // prefix hit for "yoneda".
+      title = title.replace(/^(the|a|an) /, '');
+      var score;
+      if (title === q) score = 0;
+      else if (title.indexOf(q) === 0) score = 1;
+      else if ((' ' + title).indexOf(' ' + q) >= 0) score = 2;
+      else if (title.indexOf(q) >= 0) score = 3;
+      else {
+        var inTitle = true;
+        for (var v = 0; v < words.length; v++) if (title.indexOf(words[v]) < 0) { inTitle = false; break; }
+        score = inTitle ? 4 : 5;
+      }
+      scored.push({ i: i, score: score, len: title.length, title: title });
+    }
+    scored.sort(function (a, b) {
+      return a.score - b.score || a.len - b.len || (a.title < b.title ? -1 : a.title > b.title ? 1 : a.i - b.i);
+    });
+    return { total: scored.length, results: scored.slice(0, limit || 8).map(function (s) { return s.i; }) };
+  }
+
+  var api = {
+    TOPIC_K: TOPIC_K, CONCEPT_K: CONCEPT_K, K_MIN: K_MIN, K_MAX: K_MAX,
+    labelTier: labelTier, nodeScale: nodeScale, clampK: clampK,
+    fitView: fitView, zoomAbout: zoomAbout, boxOf: boxOf,
+    toDisplay: toDisplay, displayDeltaToData: displayDeltaToData,
+    prerequisiteClosure: prerequisiteClosure, fold: fold, searchConcepts: searchConcepts,
+  };
+  global.MVMindmapCore = api;
+})(typeof window !== 'undefined' ? window : globalThis);
