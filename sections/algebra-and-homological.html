@@ -51,6 +51,9 @@
      in light, thumbs use a darker step of each accent and full-opacity text. */
   html[data-theme="light"] .thumb{--on-accent:#fff;--yellow:#7a5a00;--green:#185a22;--blue:#155f80;--pink:#b02a55;
     --violet:#5f3aa6;--cyan:#075c72;--orange:#9a4614}
+  /* The closed drawer sits just off-screen, and its shadow falls back into
+     the viewport: invisible on the dark page, a grey band on paper. */
+  html[data-theme="light"] .mvdrawer:not(.open){box-shadow:none}
   html[data-theme="light"] .thumb svg text[opacity],
   html[data-theme="light"] .thumb svg g[opacity]:has(> text){opacity:1}
   *{box-sizing:border-box}
