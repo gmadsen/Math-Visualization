@@ -11,363 +11,484 @@
 <script src="./js/theme-toggle.js"></script>
 <script defer src="./concepts/bundle.js"></script>
 <script defer src="./js/progress.js"></script>
+<script defer src="./js/mindmap-core.js"></script>
 <style>
   :root{
     --bg:#0f1218; --panel:#161b24; --panel2:#1c2230;
     --ink:#e8ecf1; --mute:#9aa4b2; --line:#2a3242;
     --yellow:#ffd866; --blue:#58c4dd; --green:#83c167;
     --pink:#e07a5f; --violet:#b39ddb; --cyan:#7de0d6;
+    /* The details panel's primary button. In the light theme the gold accent
+       under dark text reads as muddy, so it turns to deep gold under paper. */
+    --mm-primary:var(--yellow); --mm-on-primary:var(--on-accent);
   }
+  html[data-theme="light"]{--mm-primary:var(--yellow-soft); --mm-on-primary:var(--panel)}
   *{box-sizing:border-box}
   html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
     font-size:16px;line-height:1.55}
   a{color:var(--blue)}
-  main{max-width:1280px;margin:0 auto;padding:2rem 1.2rem 4rem}
-  h1{font-size:1.85rem;margin:0 0 .25rem;color:var(--ink);letter-spacing:-0.01em}
-  .sub{color:var(--mute);margin:0 0 1.2rem;max-width:880px}
-  .back{display:inline-block;color:var(--mute);text-decoration:none;margin-bottom:1rem;font-size:.9rem}
+  button,select,input{font-family:inherit;font-size:.9rem;color:var(--ink)}
+  button{cursor:pointer}
+  kbd{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+    background:var(--panel2);border:1px solid var(--line);border-radius:3px;
+    padding:.02rem .32rem;font-size:.78rem;color:var(--ink)}
+  .sw{width:11px;height:11px;border-radius:3px;display:inline-block;flex:none;border:1px solid var(--line)}
+
+  /* ---------- the map fills the first screen ---------- */
+  .mm-screen{display:flex;flex-direction:column;height:100vh;height:100dvh;min-height:420px}
+  .mm-head{flex:none;padding:.35rem .9rem .3rem;border-bottom:1px solid var(--line);background:var(--bg)}
+  /* The nav row (scripts/inject-meta-nav.mjs) stays on one line and scrolls
+     sideways on a phone instead of wrapping into three rows above the map. */
+  .mm-nav{display:flex;align-items:center;gap:.2rem;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+  .mm-nav::-webkit-scrollbar{display:none}
+  .mm-nav .nav-links{flex-wrap:nowrap;margin:0 .3rem}
+  .back{color:var(--mute);text-decoration:none;font-size:.85rem;flex:none}
   .back:hover{color:var(--yellow)}
-  .bar{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;
-    background:var(--panel);border:1px solid var(--line);border-radius:8px;
-    padding:.65rem .8rem;margin-bottom:.9rem;position:relative}
-  .bar label{color:var(--mute);font-size:.86rem}
-  select,button,input[type="text"],input[type="range"]{
-    background:var(--panel2);color:var(--ink);border:1px solid var(--line);
-    border-radius:6px;padding:.4rem .55rem;font-family:inherit;font-size:.9rem;cursor:pointer}
-  input[type="text"]{cursor:text}
-  input[type="range"]{padding:0;width:90px}
-  button:hover{background:var(--hover)}
-  button[disabled]{opacity:.5;cursor:not-allowed}
-  button[disabled]:hover{background:var(--panel2)}
-  .group{display:inline-flex;align-items:center;gap:.35rem;
-    border-right:1px solid var(--line);padding-right:.7rem;margin-right:.05rem}
-  .group:last-of-type{border-right:none}
-  #search{min-width:160px;max-width:240px}
-  .match-info{color:var(--mute);font-size:.82rem;min-width:84px}
-  .legend{display:flex;gap:.7rem;flex-wrap:wrap;color:var(--mute);font-size:.83rem;margin-left:auto}
-  .legend span{display:inline-flex;align-items:center;gap:.32rem}
-  .sw{width:11px;height:11px;border-radius:3px;display:inline-block;border:1px solid var(--line)}
-  .sw.cap{border-radius:50%;border-width:2px}
-  .help-btn{padding:.32rem .55rem;font-weight:600;line-height:1}
-  .help-panel{position:absolute;top:100%;right:.4rem;margin-top:.3rem;z-index:20;
-    background:var(--panel);border:1px solid var(--line);border-radius:8px;
-    padding:.8rem 1rem;min-width:280px;box-shadow:0 8px 24px rgba(0,0,0,.5);
-    font-size:.86rem;color:var(--ink)}
-  .help-panel h2{margin:0 0 .4rem;color:var(--yellow);font-size:.9rem;font-weight:600;letter-spacing:normal}
-  .help-panel dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.25rem .6rem}
-  .help-panel dt{color:var(--mute);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
-    font-size:.8rem;white-space:nowrap}
-  .help-panel dd{margin:0;color:var(--ink)}
-  .stage{background:var(--panel);border:1px solid var(--line);border-radius:10px;
-    padding:0;overflow:hidden;position:relative;cursor:grab;
-    user-select:none;-webkit-user-select:none;height:820px}
+  .mm-nav .mv-theme-slot{margin-left:auto;flex:none}
+  .mm-title{display:flex;align-items:baseline;gap:.7rem;min-width:0;margin-top:.1rem}
+  .mm-title h1{font-size:1.15rem;margin:0;letter-spacing:-0.01em;flex:none}
+  .mm-title .sub{margin:0;color:var(--mute);font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .mm-title .sub b{color:var(--ink);font-weight:600}
+
+  .stage{flex:1;min-height:0;position:relative;overflow:hidden;background:var(--bg);
+    user-select:none;-webkit-user-select:none;cursor:grab}
   .stage.dragging{cursor:grabbing}
-  svg.map{display:block;width:100%;height:100%;background:transparent;touch-action:none}
-  /* Faint webbing at rest so the 1446-node graph reads as separated section
-     islands, not a hairball; cross-topic "spine" edges stay a touch brighter. */
-  .edge{stroke:var(--line);stroke-width:.6;fill:none;opacity:.30;pointer-events:none}
-  .edge.cross{stroke:var(--mute);stroke-width:.8;opacity:.42}
-  .edge.dim{opacity:.07}
-  .edge.near{stroke:var(--cyan);stroke-width:1.0;opacity:.55}
-  .edge.focus{stroke:var(--yellow);stroke-width:1.4;opacity:.95}
-  .edge.focus.in{stroke:var(--blue)}
-  .edge.focus.out{stroke:var(--pink)}
-  .node{cursor:pointer}
-  /* Counter-scale radius + stroke by the zoom factor --zk (set on the stage in
-     applyView) so nodes hold a constant on-screen size at any zoom — semantic
-     zoom matching the labels below. --r0 (the base radius in px) is set per
-     circle in buildNodes; the `r` presentation attribute stays as a fallback
-     for browsers without CSS geometry-property support. */
-  .node circle.bg{stroke:var(--line);
-    r:calc(var(--r0, 5px) / var(--zk, 1));
-    stroke-width:calc(1.2px / var(--zk, 1));
-    transition:stroke 120ms ease}
-  /* Labels are inside the panned/zoomed <g>, so SVG font-size is multiplied
-     by the stage's `scale(k)`. To keep labels visually at ~13px on screen
-     regardless of zoom, font-size is divided by --zk (set on the stage in
-     applyView). At k=4, SVG font-size = 13/4 = 3.25px → 4·3.25 = 13px on
-     screen. */
-  .node text.lbl{fill:var(--ink);font-size:calc(13px / var(--zk, 1));
-    pointer-events:none;font-family:inherit;dominant-baseline:central;
-    text-anchor:start}
-  /* Default rule: hide all labels. The cullLabels() pass in JS toggles
-     `.show-lbl` on the nodes whose labels are large enough on screen AND
-     don't overlap a higher-priority neighbor. Capstones get
-     priority-zero so they always make the cut as long as space allows.
-     Without this, ~1050 labels at high zoom paint as a wall of overlap. */
-  .node text.lbl{display:none}
-  .node.show-lbl text.lbl{display:initial}
-  .node.cap circle.bg{stroke-width:calc(2.2px / var(--zk, 1))}
-  .node.dim circle.bg{opacity:.18}
-  .node.dim text.lbl{opacity:.18}
-  .node.focus circle.bg{stroke:var(--yellow);stroke-width:calc(2.6px / var(--zk, 1));filter:drop-shadow(0 0 4px rgba(255,216,102,0.6))}
-  .node.match circle.bg{stroke:var(--yellow);stroke-width:calc(2px / var(--zk, 1))}
-  .node.mastered circle.bg{fill:color-mix(in srgb, var(--green) 32%, transparent)}
-  .node.ready circle.bg{stroke:var(--yellow)}
-  .stats-row{display:flex;flex-wrap:wrap;gap:.7rem .9rem;margin-bottom:.7rem;
-    color:var(--mute);font-size:.85rem}
+  .stage.over-node{cursor:pointer}
+  .stage:focus-visible{outline:2px solid var(--yellow);outline-offset:-3px}
+  svg.map{display:block;width:100%;height:100%;touch-action:none}
+
+  /* ---------- edges ---------- */
+  /* Hairlines at a constant on-screen width; faint at rest so the sections
+     read as islands, the cross-topic "bridges" a touch brighter. */
+  .edge{stroke:var(--line);stroke-width:.7;vector-effect:non-scaling-stroke;fill:none;opacity:.45;pointer-events:none}
+  .edge.cross{stroke:var(--mute);opacity:.28}
+  .edge.dim{opacity:.06}
+  .has-focus .edge{opacity:.06}
+  /* The focused concept's links are redrawn on top with an arrow at the
+     midpoint pointing from a concept to what builds on it: solid for what it
+     needs, dashed for what it leads to, so direction never rests on colour. */
+  .fedge{fill:none;stroke-width:calc(2px / var(--zk, 1));pointer-events:none;stroke-linecap:round}
+  .fedge.req{stroke:var(--blue)}
+  .fedge.lead{stroke:var(--orange);stroke-dasharray:calc(7px / var(--zk, 1)) calc(5px / var(--zk, 1))}
+  .fedge.chain{stroke:var(--blue);stroke-width:calc(1.3px / var(--zk, 1));opacity:.7}
+  .arrow-req{fill:var(--blue)}
+  .arrow-lead{fill:var(--orange)}
+
+  /* ---------- nodes ---------- */
+  /* Radius and stroke are divided by the zoom (--zk, set in applyView) so
+     dots keep their on-screen size while zooming; --ns shrinks them when the
+     whole map is squeezed onto a small screen. --r0 is set per circle. */
+  .node circle.bg{stroke:var(--line);fill-opacity:.6;
+    r:calc(var(--r0, 5px) * var(--ns, 1) / var(--zk, 1));
+    stroke-width:calc(1px / var(--zk, 1))}
+  .node.cap circle.bg{stroke:var(--ink);stroke-width:calc(2px / var(--zk, 1))}
+  .node.mastered circle.bg{fill:var(--green) !important;fill-opacity:.85}
+  .node.ready circle.bg{stroke:var(--yellow);stroke-width:calc(2px / var(--zk, 1))}
+  .node.match circle.bg{stroke:var(--yellow);stroke-width:calc(2.5px / var(--zk, 1))}
+  .node.req circle.bg{stroke:var(--blue);stroke-width:calc(2.5px / var(--zk, 1));fill-opacity:.9}
+  .node.lead circle.bg{stroke:var(--orange);stroke-width:calc(2.5px / var(--zk, 1));fill-opacity:.9}
+  .node.chain circle.bg{stroke:var(--blue);stroke-width:calc(1.5px / var(--zk, 1));fill-opacity:.85}
+  .node.focus circle.bg{stroke:var(--yellow);fill-opacity:1;
+    r:calc(var(--r0, 5px) * 1.5 / var(--zk, 1));stroke-width:calc(3px / var(--zk, 1))}
+  .node.dim circle.bg{opacity:.16}
+  /* Labels: hidden unless cullLabels() picks them (big enough and not
+     overlapping a higher-priority label). Dimmed nodes never get one, so no
+     faded text is left on the map. A halo in the stage colour keeps them
+     readable over edges and dots in every theme. */
+  .node text.lbl{display:none;fill:var(--ink);font-size:calc(12.5px / var(--zk, 1));
+    pointer-events:none;dominant-baseline:central;text-anchor:start;
+    paint-order:stroke;stroke:var(--bg);stroke-width:calc(3.5px / var(--zk, 1));stroke-linejoin:round}
+  .node.show-lbl text.lbl{display:inline}
+  .node.focus text.lbl{font-weight:700;font-size:calc(14px / var(--zk, 1))}
+
+  /* ---------- section landmarks (HTML over the map, overview zoom) ---------- */
+  .landmarks{position:absolute;inset:0;pointer-events:none;z-index:2}
+  .landmark{position:absolute;left:0;top:0;pointer-events:auto;touch-action:none;
+    display:inline-flex;align-items:center;gap:.4rem;white-space:nowrap;
+    padding:.28rem .7rem .28rem .55rem;border-radius:999px;
+    background:color-mix(in srgb, var(--panel) 90%, transparent);
+    border:1px solid var(--line);border-left:4px solid var(--c);
+    color:var(--ink);font-size:.86rem;font-weight:600;line-height:1.15;text-align:left;
+    box-shadow:0 2px 10px rgba(0,0,0,.35)}
+  .landmark:hover{border-color:var(--c)}
+  .landmark:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+  .landmark.other{color:var(--mute);font-weight:500}
+  /* Topic names at the middle zoom: buttons too, so a click (or Enter) zooms
+     on to that topic's concepts. Quieter than the section names. */
+  .tname{position:absolute;left:0;top:0;pointer-events:auto;touch-action:none;white-space:nowrap;
+    padding:.12rem .45rem;border-radius:6px;border:1px solid transparent;
+    background:color-mix(in srgb, var(--bg) 85%, transparent);
+    color:var(--ink);font-size:.8rem;font-weight:600;line-height:1.2}
+  .tname:hover{border-color:var(--line);background:var(--panel)}
+  .tname:focus-visible{outline:2px solid var(--yellow);outline-offset:1px}
+
+  /* ---------- overlay chrome (anything with .mm-ui is not the map) ---------- */
+  .mm-ui{z-index:5}
+  .mm-toolbar{position:absolute;top:.6rem;left:.6rem;right:.6rem;display:flex;gap:.4rem;align-items:flex-start;
+    pointer-events:none}
+  .mm-toolbar > *{pointer-events:auto}
+  .mm-btn{background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--ink);
+    padding:0 .75rem;height:2.4rem;display:inline-flex;align-items:center;gap:.35rem;white-space:nowrap;
+    box-shadow:0 2px 10px rgba(0,0,0,.3)}
+  .mm-btn[hidden]{display:none}
+  .mm-btn:hover{background:var(--hover)}
+  .mm-btn[aria-expanded="true"],.mm-btn.active{border-color:var(--yellow)}
+  .mm-btn .narrow{display:none}
+  .mm-search{position:relative;flex:0 1 22rem;min-width:0}
+  #search{width:100%;height:2.4rem;background:var(--panel);border:1px solid var(--line);border-radius:8px;
+    padding:0 2.2rem 0 .8rem;font-size:.95rem;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+  #search::placeholder{color:var(--mute)}
+  .mm-search .slash{position:absolute;right:.55rem;top:.55rem;pointer-events:none}
+  .mm-search:focus-within .slash{display:none}
+  button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{
+    outline:2px solid var(--yellow);outline-offset:1px}
+  #search-results{position:absolute;top:calc(100% + .3rem);left:0;width:max(100%, 22rem);max-width:calc(100vw - 1.2rem);
+    margin:0;padding:.3rem;list-style:none;background:var(--panel);border:1px solid var(--line);border-radius:8px;
+    box-shadow:0 10px 30px rgba(0,0,0,.45);max-height:min(60vh, 26rem);overflow-y:auto}
+  #search-results li{padding:.45rem .6rem;border-radius:6px;cursor:pointer;display:flex;flex-direction:column;gap:.05rem}
+  #search-results li[aria-selected="true"],#search-results li[role="option"]:hover{background:var(--hover)}
+  #search-results .sr-t{color:var(--ink);font-size:.93rem}
+  #search-results .sr-m{color:var(--mute);font-size:.78rem}
+  #search-results li.sr-more{cursor:default;color:var(--mute);font-size:.8rem}
+  #search-results li.sr-more:hover{background:none}
+  .mm-spacer{flex:1}
+  .mm-pop{position:absolute;z-index:7;top:3.4rem;left:.6rem;width:min(22rem, calc(100% - 1.2rem));
+    max-height:calc(100% - 4.4rem);overflow-y:auto;overscroll-behavior:contain;
+    background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.8rem .9rem;
+    box-shadow:0 10px 30px rgba(0,0,0,.45);font-size:.88rem}
+  .mm-pop.right{left:auto;right:.6rem}
+  .mm-pop h2{margin:0 0 .45rem;font-size:.95rem;font-weight:650;color:var(--ink)}
+  .mm-pop p{margin:.2rem 0 .6rem;color:var(--mute)}
+  .mm-pop ul{list-style:none;margin:0;padding:0}
+  #sections-panel li button{width:100%;display:flex;align-items:center;gap:.55rem;background:none;
+    border:1px solid transparent;border-radius:6px;padding:.42rem .5rem;text-align:left;color:var(--ink)}
+  #sections-panel li button:hover{background:var(--hover)}
+  #sections-panel li button[aria-pressed="true"]{border-color:var(--yellow);background:var(--panel2)}
+  #sections-panel li button .cnt{margin-left:auto;color:var(--mute);font-size:.78rem;font-variant-numeric:tabular-nums}
+  .mm-pop label{display:block;color:var(--mute);margin:.1rem 0 .7rem}
+  .mm-pop select{display:block;width:100%;margin-top:.25rem;background:var(--panel2);border:1px solid var(--line);
+    border-radius:6px;padding:.45rem .5rem}
+  .mm-key{display:grid;grid-template-columns:auto 1fr;gap:.35rem .6rem;align-items:center;color:var(--ink);margin:.2rem 0 .3rem}
+  .dot{width:13px;height:13px;border-radius:50%;display:inline-block;background:var(--panel2);border:1.5px solid var(--line)}
+  .dot.mastered{background:var(--green);border-color:var(--green)}
+  .dot.ready{border:2.5px solid var(--yellow)}
+  .dot.cap{border:2.5px solid var(--ink)}
+  .line-key{display:inline-block;width:24px;border-top:2.5px solid var(--blue);vertical-align:middle}
+  .line-key.lead{border-top:2.5px dashed var(--orange)}
+  #help-panel dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.35rem .7rem}
+  #help-panel dt{color:var(--mute);white-space:nowrap}
+  #help-panel dd{margin:0;color:var(--ink)}
+  #help-panel h3{font-size:.82rem;color:var(--mute);margin:.8rem 0 .35rem;font-weight:600}
+
+  .mm-zoom{position:absolute;right:.6rem;bottom:.8rem;display:flex;flex-direction:column;
+    border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel);
+    box-shadow:0 2px 10px rgba(0,0,0,.3)}
+  .mm-zoom button{width:2.5rem;height:2.5rem;background:none;border:0;border-bottom:1px solid var(--line);
+    color:var(--ink);font-size:1.25rem;line-height:1;display:flex;align-items:center;justify-content:center}
+  .mm-zoom button:last-child{border-bottom:0;font-size:1.05rem}
+  .mm-zoom button:hover{background:var(--hover)}
+  @media (pointer:coarse){
+    .mm-zoom button{width:2.9rem;height:2.9rem}
+    .mm-search .slash{display:none}
+  }
+  /* Keep the zoom buttons clear of the details panel. */
+  .has-panel .mm-zoom{right:calc(23rem + 1.4rem)}
+
+  .mm-toast{position:absolute;left:50%;bottom:1.2rem;transform:translateX(-50%);
+    background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:.45rem 1rem;
+    color:var(--ink);font-size:.88rem;box-shadow:0 6px 20px rgba(0,0,0,.4);pointer-events:none;
+    transition:opacity 200ms ease}
+  .mm-toast[hidden]{display:block;opacity:0;visibility:hidden}
+
+  /* ---------- details panel ---------- */
+  .focus-card{position:absolute;top:3.4rem;right:.6rem;bottom:4.2rem;width:23rem;max-width:calc(100% - 1.2rem);
+    overflow-y:auto;overscroll-behavior:contain;background:var(--panel);border:1px solid var(--line);
+    border-radius:12px;padding:1rem 1.1rem 1.1rem;box-shadow:0 10px 30px rgba(0,0,0,.45);font-size:.9rem;
+    height:max-content;max-height:calc(100% - 7.6rem)}
+  .mm-close{position:absolute;top:.5rem;right:.5rem;width:2.2rem;height:2.2rem;border-radius:8px;
+    background:none;border:1px solid transparent;color:var(--mute);font-size:1.3rem;line-height:1}
+  .mm-close:hover{color:var(--ink);border-color:var(--line)}
+  .focus-card .fcap{display:flex;align-items:center;gap:.4rem;color:var(--mute);font-size:.78rem;
+    letter-spacing:.06em;text-transform:uppercase;font-weight:600;margin:0 2.2rem .3rem 0}
+  .focus-card h2{margin:0 2rem .15rem 0;font-size:1.15rem;font-weight:650;line-height:1.3;color:var(--ink)}
+  .focus-card h2:focus{outline:none}
+  .focus-card h2:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+  .focus-card .ftopic{color:var(--mute);font-size:.85rem;margin-bottom:.55rem}
+  .focus-card .ftopic b{color:var(--ink);font-weight:600}
+  .fstate{display:inline-block;font-size:.8rem;padding:.15rem .55rem;border-radius:999px;border:1px solid var(--line);
+    color:var(--mute);margin-bottom:.55rem}
+  .fstate.mastered{color:var(--green-soft);border-color:var(--green)}
+  .fstate.ready{color:var(--yellow-soft);border-color:var(--yellow)}
+  .focus-card .fblurb{margin:0 0 .8rem;line-height:1.5}
+  .mm-read{display:flex;align-items:center;justify-content:center;gap:.4rem;text-decoration:none;font-weight:650;
+    background:var(--mm-primary);color:var(--mm-on-primary);border-radius:8px;padding:.6rem .8rem;margin-bottom:.9rem}
+  .mm-read:hover{filter:brightness(1.08)}
+  .mm-scope{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:.4rem}
+  .mm-scope button{flex:1;background:none;border:0;padding:.45rem .4rem;color:var(--mute);font-size:.82rem}
+  .mm-scope button + button{border-left:1px solid var(--line)}
+  .mm-scope button[aria-pressed="true"]{background:var(--panel2);color:var(--ink);font-weight:600}
+  .fchain{color:var(--mute);font-size:.82rem;margin:.1rem 0 .4rem}
+  .focus-card h3{display:flex;align-items:center;gap:.5rem;font-size:.82rem;color:var(--ink);font-weight:650;
+    margin:.9rem 0 .3rem}
+  .focus-card h3 .cnt{color:var(--mute);font-weight:400}
+  .focus-card ul{list-style:none;margin:0;padding:0}
+  .focus-card li button{width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:6px;
+    padding:.35rem .5rem;display:flex;flex-direction:column;color:var(--ink)}
+  .focus-card li button:hover{background:var(--hover);border-color:var(--line)}
+  .focus-card li .lt{font-size:.88rem}
+  .focus-card li .lm{font-size:.75rem;color:var(--mute)}
+  .focus-card .none{color:var(--mute);font-size:.84rem;margin:.1rem 0}
+  .mm-quiet{margin-top:1rem;background:none;border:1px solid var(--line);border-radius:6px;color:var(--mute);
+    padding:.35rem .7rem;font-size:.8rem}
+  .mm-quiet:hover{color:var(--ink);border-color:var(--mute)}
+
+  .tooltip{position:absolute;pointer-events:none;z-index:6;max-width:280px;display:none;
+    background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.4rem .6rem;
+    font-size:.82rem;color:var(--ink);box-shadow:0 4px 12px rgba(0,0,0,.4)}
+  .tooltip .ttitle{font-weight:600}
+  .tooltip .ttopic{color:var(--mute);font-size:.78rem}
+
+  .loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    flex-direction:column;gap:.5rem;color:var(--mute);font-size:.9rem;background:var(--bg);z-index:8}
+  /* A class rule with display:flex beats the user-agent [hidden]{display:none}
+     rule; force it back so a hidden overlay can't sit on top of the map. */
+  .loading[hidden]{display:none}
+  .loading .bar-fill{width:200px;height:4px;background:var(--panel2);border-radius:2px;overflow:hidden}
+  .loading .bar-fill > div{height:100%;background:var(--yellow);width:0;transition:width 80ms linear}
+  .error-banner{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    flex-direction:column;gap:.6rem;color:var(--ink);font-size:.92rem;background:var(--panel);z-index:9;
+    padding:2rem;text-align:center}
+  .error-banner[hidden]{display:none}
+  .error-banner h2{color:var(--pink);margin:0;font-size:1.05rem;font-weight:600}
+  .error-banner p{max-width:480px;color:var(--mute);margin:0;line-height:1.55}
+  .error-banner code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+    font-size:.86rem;background:var(--panel2);padding:.05rem .35rem;border-radius:3px;color:var(--ink)}
+
+  /* ---------- below the map: maintainer diagnostics + changelog ---------- */
+  .mm-below{max-width:1280px;margin:0 auto;padding:1rem 1.2rem 3rem}
+  .mm-diag{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:.2rem .9rem}
+  .mm-diag > summary{cursor:pointer;padding:.55rem 0;color:var(--ink);font-weight:600}
+  .mm-diag > summary span{color:var(--mute);font-weight:400}
+  .mm-diag[open] > summary{border-bottom:1px solid var(--line);margin-bottom:.8rem}
+  .stats-row{display:flex;flex-wrap:wrap;gap:.7rem .9rem;margin-bottom:.7rem;color:var(--mute);font-size:.85rem}
   .stats-row b{color:var(--ink);font-weight:600}
-  .stats-row .stat{padding:.05rem .1rem}
-  .stats-row .gap{color:var(--pink)}
-  .focus-card{position:absolute;top:.7rem;left:.7rem;max-width:340px;
-    background:color-mix(in srgb, var(--panel2) 96%, transparent);
-    border:1px solid var(--line);border-radius:8px;
-    padding:.7rem .9rem;font-size:.88rem;color:var(--ink);
-    backdrop-filter:blur(6px);z-index:5;cursor:grab}
-  .focus-card.dragging{cursor:grabbing;user-select:none}
-  .focus-card a, .focus-card button{cursor:pointer}
-  .focus-card .fcap{color:var(--yellow);font-size:.74rem;letter-spacing:.14em;
-    text-transform:uppercase;font-weight:600;margin-bottom:.25rem}
-  .focus-card h3{margin:0 0 .3rem;font-size:1rem;font-weight:600;color:var(--ink)}
-  .focus-card .ftopic{color:var(--mute);font-size:.82rem;margin-bottom:.4rem}
-  .focus-card .fblurb{color:var(--ink);font-size:.85rem;line-height:1.45;margin-bottom:.5rem}
-  .focus-card .fdeg{display:flex;gap:.6rem;color:var(--mute);font-size:.78rem;margin-bottom:.4rem}
-  .focus-card .fdeg b{color:var(--ink)}
-  .focus-card .factions{display:flex;gap:.5rem;flex-wrap:wrap}
-  .focus-card .factions a, .focus-card .factions button{
-    color:var(--blue);background:transparent;border:1px solid var(--line);
-    padding:.25rem .55rem;border-radius:5px;font-size:.82rem;text-decoration:none;cursor:pointer}
-  .focus-card .factions a:hover, .focus-card .factions button:hover{
-    border-color:var(--yellow);color:var(--yellow)}
-  .tooltip{position:absolute;pointer-events:none;
-    background:color-mix(in srgb, var(--panel2) 96%, transparent);
-    border:1px solid var(--line);border-radius:6px;padding:.4rem .6rem;
-    font-size:.82rem;color:var(--ink);z-index:8;max-width:280px;
-    box-shadow:0 4px 12px rgba(0,0,0,.4);display:none}
-  .tooltip .ttitle{color:var(--ink);font-weight:600;margin-bottom:.15rem}
-  .tooltip .ttopic{color:var(--mute);font-size:.78rem;margin-bottom:.2rem}
-  .tooltip .tdeg{color:var(--mute);font-size:.78rem}
-  .gap-list{background:var(--panel);border:1px solid var(--line);border-radius:8px;
-    padding:.7rem .9rem;margin-top:1rem;font-size:.88rem;color:var(--ink)}
-  .gap-list h3{margin:0 0 .4rem;font-size:.9rem;color:var(--pink);
-    letter-spacing:.04em;text-transform:uppercase;font-weight:600}
-  .gap-list ul{margin:0;padding:0;list-style:none;color:var(--mute)}
-  .gap-list ul li{margin:.18rem 0;padding:.32rem .55rem;border-radius:5px;
-    border:1px solid transparent;cursor:pointer;
-    transition:background 100ms ease, border-color 100ms ease}
-  .gap-list ul li:hover{background:var(--panel2);border-color:var(--line)}
-  .gap-list ul li.active{background:color-mix(in srgb, var(--yellow) 12%, transparent);
-    border-color:color-mix(in srgb, var(--yellow) 50%, transparent)}
-  .gap-list ul li .gtopic{color:var(--ink);font-weight:500}
-  .gap-list ul li code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
-    font-size:.82rem;color:var(--violet)}
-  .gap-list ul li .gopen{color:var(--mute);text-decoration:none;
-    margin-left:.4rem;padding:.05rem .3rem;border-radius:3px;font-size:.78rem}
-  .gap-list ul li .gopen:hover{color:var(--yellow);background:var(--panel2)}
-  .section-stats{background:var(--panel);border:1px solid var(--line);border-radius:8px;
-    padding:.7rem .9rem;margin-top:1rem;font-size:.86rem;color:var(--ink)}
-  .section-stats h3{margin:0 0 .5rem;font-size:.9rem;color:var(--cyan);
-    letter-spacing:.04em;text-transform:uppercase;font-weight:600}
-  .section-stats table{width:100%;border-collapse:collapse;font-size:.82rem;
-    font-variant-numeric:tabular-nums}
-  .section-stats th{text-align:left;color:var(--mute);font-weight:500;
-    padding:.25rem .55rem;border-bottom:1px solid var(--line)}
+  .section-stats,.gap-list{background:var(--panel2);border:1px solid var(--line);border-radius:8px;
+    padding:.7rem .9rem;margin-top:1rem;font-size:.86rem;color:var(--ink);overflow-x:auto}
+  .section-stats h3{margin:0 0 .5rem;font-size:.9rem;color:var(--ink);letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+  .section-stats table{width:100%;border-collapse:collapse;font-size:.82rem;font-variant-numeric:tabular-nums}
+  .section-stats th{text-align:left;color:var(--mute);font-weight:500;padding:.25rem .55rem;border-bottom:1px solid var(--line)}
   .section-stats th.num{text-align:right}
   .section-stats td{padding:.28rem .55rem;border-bottom:1px solid var(--line)}
   .section-stats td.num{text-align:right;color:var(--ink);font-weight:500}
   .section-stats td.num.zero{color:var(--mute);font-weight:400}
   .section-stats td.num.high{color:var(--yellow)}
   .section-stats tr:last-child td{border-bottom:none}
-  .section-stats tr:hover td{background:var(--panel2)}
   .section-stats .swatch{display:inline-block;width:9px;height:9px;border-radius:2px;
     margin-right:.45rem;vertical-align:middle;border:1px solid var(--line)}
-  .section-stats .ratio{color:var(--mute);font-size:.74rem;font-style:italic}
-  .footer-note{color:var(--mute);font-size:.82rem;margin-top:1.2rem;line-height:1.6}
+  .gap-list h3{margin:0 0 .4rem;font-size:.9rem;color:var(--ink);letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+  .gap-list ul{margin:0;padding:0;list-style:none;color:var(--mute)}
+  .gap-list ul li{margin:.18rem 0;padding:.32rem .55rem;border-radius:5px;border:1px solid transparent;cursor:pointer}
+  .gap-list ul li:hover{background:var(--panel);border-color:var(--line)}
+  .gap-list ul li:focus-visible{outline:2px solid var(--yellow);outline-offset:-2px}
+  .gap-list ul li .gtopic{color:var(--ink);font-weight:500}
+  .gap-list ul li code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.82rem;color:var(--violet)}
+  .gap-list ul li .gopen{color:var(--mute);text-decoration:none;margin-left:.4rem;font-size:.78rem}
+  .gap-list ul li .gopen:hover{color:var(--yellow)}
+  .footer-note{color:var(--mute);font-size:.84rem;margin:1rem 0 .6rem;line-height:1.6}
   .footer-note code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
     font-size:.82rem;background:var(--panel2);padding:.05rem .35rem;border-radius:3px}
-  kbd{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
-    background:var(--panel2);border:1px solid var(--line);border-radius:3px;
-    padding:.05rem .35rem;font-size:.78rem;color:var(--ink)}
-  .loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-    flex-direction:column;gap:.5rem;color:var(--mute);font-size:.9rem;background:var(--panel);z-index:6}
-  /* Same defense the .error-banner needed: a class rule with display:flex
-     beats the user-agent [hidden] { display:none } rule, so [hidden] would
-     leave the loading overlay laid out on top of the SVG. Force [hidden]
-     back to display:none. The runtime currently hides via style.display
-     so this is belt-and-suspenders, but cheap insurance. */
-  .loading[hidden]{display:none}
-  .loading .bar-fill{width:200px;height:4px;background:var(--panel2);border-radius:2px;overflow:hidden}
-  .loading .bar-fill > div{height:100%;background:var(--yellow);width:0;transition:width 80ms linear}
-  .error-banner{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-    flex-direction:column;gap:.6rem;color:var(--ink);font-size:.92rem;background:var(--panel);z-index:7;
-    padding:2rem;text-align:center}
-  /* The class rule above sets display:flex so the banner lays out its children
-     correctly when shown. But it also overrode the user-agent [hidden] rule
-     ({display:none}), so the empty banner was sitting on top of the SVG with
-     z-index:7 and a solid panel background — hiding the entire mindmap. Force
-     [hidden] back to display:none. */
-  .error-banner[hidden]{display:none}
-  .error-banner h2{color:var(--pink);margin:0;font-size:1.05rem;font-weight:600}
-  .error-banner p{max-width:480px;color:var(--mute);margin:0;line-height:1.55}
-  .error-banner code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
-    font-size:.86rem;background:var(--panel2);padding:.05rem .35rem;border-radius:3px;color:var(--ink)}
-  /* Visible focus rings — the default browser outline gets overridden by
-     :focus-visible:not(:focus) on some controls; force a yellow ring on
-     keyboard focus so the toolbar is fully keyboard-navigable. */
-  button:focus-visible, select:focus-visible, input:focus-visible{
-    outline:2px solid var(--yellow);outline-offset:1px;border-color:var(--yellow)}
-  .gap-list ul li:focus-visible{outline:2px solid var(--yellow);outline-offset:-2px}
-  .stage:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
-  /* Mobile: a fixed 820px stage steals most of a phone viewport before the
-     toolbar fits. Switch to a viewport-relative stage height, soften the
-     toolbar to wrap rather than overflow, and let the legend drop below the
-     primary controls. Touch pan/zoom already works (touch-action:none on the
-     SVG); these rules only adjust layout. */
-  @media (max-width: 720px) {
-    main { padding: 0 .5rem }
-    .bar { gap:.35rem; padding:.5rem .55rem; flex-wrap:wrap }
-    .group { padding-right:.45rem; margin-right:0 }
-    .group:not(:last-of-type) { border-right:none }
-    #search { min-width:120px; max-width:none; flex:1 1 140px }
-    .match-info { min-width:0; flex-basis:100% }
-    input[type="range"] { width:70px }
-    .legend { margin-left:0; flex-basis:100%; row-gap:.25rem; font-size:.78rem }
-    .help-panel { right:auto; left:.4rem; min-width:0;
-      width:calc(100vw - 1.6rem); max-width:340px }
-    .stage { height:min(70vh, 560px); min-height:360px }
-    .focus-card { left:.5rem; right:.5rem; max-width:none; bottom:.5rem }
-    .gap-list { font-size:.85rem }
-    .stats-row { flex-wrap:wrap; gap:.4rem .9rem }
-  }
-  /* Print: drop the toolbar, gap-list, and pan/zoom affordances. Show the
-     full graph snapshot at its current view, with a caption derived from
-     the stats line so the print is self-explanatory. */
-  @media print {
-    .bar, .help-panel, .focus-card, .tooltip, .footer-note, .gap-list,
-    .section-stats, .back, #help-btn, #reseed-layout, #reset-view { display:none !important; }
-    .stage { height:auto !important; max-height:none; cursor:default !important;
-      page-break-inside:avoid; border-color:#999 !important }
-    body { background:#fff !important; color:#000 !important }
-    h1, .stats-row { color:#000 !important }
-    .edge { opacity:.5 !important }
-    .edge.dim { opacity:.15 !important }
-    .node text.lbl { fill:#000 !important }
-  }
-  details.changelog{
-    margin:2rem 0 1rem;padding:.6rem .9rem;
-    background:var(--sunken);
-    border-radius:6px;
-    font-size:.85rem;
-  }
-  details.changelog summary{
-    cursor:pointer;letter-spacing:.1em;text-transform:uppercase;
-    font-size:.7rem;color:var(--mute);
-  }
+  .mm-reseed{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:.35rem .7rem;margin:0 0 .8rem}
+  details.changelog{margin:2rem 0 1rem;padding:.6rem .9rem;background:var(--sunken);border-radius:6px;font-size:.85rem}
+  details.changelog summary{cursor:pointer;letter-spacing:.1em;text-transform:uppercase;font-size:.7rem;color:var(--mute)}
   details.changelog table{margin-top:.5rem;border-collapse:collapse;width:100%;font-size:.82rem}
   details.changelog td{padding:.2rem .6rem;border-bottom:1px dashed var(--hairline);vertical-align:top}
   details.changelog td:first-child{color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+  /* ---------- phone ---------- */
+  @media (max-width: 720px){
+    .mm-head{padding:.3rem .6rem .25rem}
+    .mm-title .sub .sub-how{display:none}
+    /* The search field takes its own row so a typed query stays readable;
+       the buttons sit on the row below. */
+    .mm-toolbar{top:.45rem;left:.45rem;right:.45rem;gap:.3rem;flex-wrap:wrap}
+    .mm-search{flex:1 1 100%}
+    .mm-search:focus-within{z-index:6}
+    .mm-btn{padding:0 .6rem}
+    .mm-btn .wide{display:none}
+    .mm-btn .narrow{display:inline}
+    .mm-search .slash{display:none}
+    #search-results{width:calc(100vw - .9rem)}
+    .mm-pop,.mm-pop.right{left:.45rem;right:.45rem;width:auto;top:5.9rem;max-height:calc(100% - 6.4rem)}
+    /* Details become a bottom sheet so the focused concept stays in view above it. */
+    .focus-card{top:auto;left:0;right:0;bottom:0;width:auto;max-width:none;max-height:45%;height:auto;
+      border-radius:14px 14px 0 0;border-bottom:0;padding:.9rem 1rem 1.2rem}
+    .has-panel .mm-zoom{display:none}
+    .landmark{font-size:.74rem;padding:.2rem .5rem .2rem .4rem;border-left-width:3px}
+  }
+  /* The narrowest phones: thirteen section names must still fit beside each other. */
+  @media (max-width: 360px){
+    .landmark{font-size:.68rem;padding:.16rem .4rem .16rem .32rem}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .mm-toast{transition:none}
+  }
+  @media print{
+    .mm-toolbar,.mm-pop,.mm-zoom,.mm-toast,.focus-card,.tooltip,.mm-head .mm-nav,.mm-below{display:none !important}
+    .mm-screen{height:auto}
+    .stage{height:80vh;flex:none}
+    body{background:#fff !important;color:#000 !important}
+    .node text.lbl{fill:#000 !important;stroke:#fff !important}
+    .tname,.landmarks{display:none !important}
+  }
 </style>
 </head>
 <body>
-<main>
-  <a class="back" href="./index.html">← Notebook</a><span class="nav-links"><a class="nav-link" href="./pathway.html">Pathway</a><a class="nav-link" href="./tours.html">Tours</a><a class="nav-link" href="./history.html">History</a><a class="nav-link" href="./whos-who.html">Who's who</a><a class="nav-link" href="./open-problems.html">Open problems</a><a class="nav-link" href="./counterexamples.html">Counterexamples</a><a class="nav-link" href="./tags.html">Themes</a><a class="nav-link accent" href="./mindmap.html">Mindmap</a><a class="nav-link" href="./search.html">Search</a></span><h1>Mindmap</h1>
-  <p class="sub">
-    Every concept in the notebook (<span id="sub-summary">…</span>), laid out as one connected graph. Sections cluster by force; cross-section edges are the bridges. Click a node to focus its neighborhood; <kbd>/</kbd> to search; <kbd>?</kbd> for the full key map. The capstone-targeted view lives at <a href="./pathway.html">pathway</a> — this page is for free exploration and for spotting structural gaps.
-  </p>
+<div class="mm-screen">
+  <header class="mm-head">
+    <div class="mm-nav"><a class="back" href="./index.html">← Notebook</a><span class="nav-links"><a class="nav-link" href="./pathway.html">Pathway</a><a class="nav-link" href="./tours.html">Tours</a><a class="nav-link" href="./history.html">History</a><a class="nav-link" href="./whos-who.html">Who's who</a><a class="nav-link" href="./open-problems.html">Open problems</a><a class="nav-link" href="./counterexamples.html">Counterexamples</a><a class="nav-link" href="./tags.html">Themes</a><a class="nav-link accent" href="./mindmap.html">Mindmap</a><a class="nav-link" href="./search.html">Search</a></span><span class="mv-theme-slot"></span></div>
+    <div class="mm-title">
+      <h1>Mindmap</h1>
+      <p class="sub"><span id="sub-summary">Every concept in the notebook</span><span class="sub-how"> — click an area's name to zoom in; click a dot to see what it needs and what it leads to. For a route to one goal, see <a href="./pathway.html">Pathway</a>.</span></p>
+    </div>
+  </header>
 
-  <div class="bar" role="toolbar" aria-label="Mindmap controls">
-    <div class="group" role="search">
-      <input id="search" type="text" placeholder="Search concept… (/)" autocomplete="off" aria-label="Search concepts" />
-      <span class="match-info" id="match-info" aria-live="polite"></span>
+  <div class="stage" id="stage" tabindex="0" role="region" aria-roledescription="map" data-tier="sections"
+       aria-label="Concept map. Arrow keys move the map, plus and minus zoom, 0 shows the whole map; press / to find a concept.">
+    <!-- The viewBox is reset to the stage's pixel size by the script (so one
+         SVG unit is one screen pixel and label sizes are literal); this
+         initial value only matters before it runs. -->
+    <svg class="map" id="map" viewBox="0 0 2600 1560" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMinYMin meet" role="img" aria-labelledby="mindmap-title mindmap-desc">
+      <title id="mindmap-title">Concept dependency graph</title>
+      <desc id="mindmap-desc">Every concept in the notebook as a dot, grouped into islands by section; lines connect each concept to the concepts it needs.</desc>
+      <defs>
+        <marker id="mm-arrow-req" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto" markerUnits="strokeWidth"><path class="arrow-req" d="M0,0 L10,5 L0,10 z"/></marker>
+        <marker id="mm-arrow-lead" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto" markerUnits="strokeWidth"><path class="arrow-lead" d="M0,0 L10,5 L0,10 z"/></marker>
+      </defs>
+    </svg>
+    <div class="mm-toolbar">
+      <div class="mm-search mm-ui" role="search">
+        <input id="search" type="text" role="combobox" aria-expanded="false" aria-controls="search-results"
+               aria-autocomplete="list" autocomplete="off" spellcheck="false"
+               placeholder="Find a concept…" aria-label="Find a concept" />
+        <kbd class="slash" aria-hidden="true">/</kbd>
+        <ul id="search-results" role="listbox" aria-label="Matching concepts" hidden></ul>
+      </div>
+      <button class="mm-btn mm-ui" id="sections-btn" aria-expanded="false" aria-controls="sections-panel">Sections</button>
+      <button class="mm-btn mm-ui" id="filters-btn" aria-expanded="false" aria-controls="filters-panel">Filter</button>
+      <button class="mm-btn mm-ui" id="clear-all" aria-label="Clear all" hidden><span class="wide">Clear all</span><span class="narrow">Clear</span></button>
+      <span class="mm-spacer"></span>
+      <button class="mm-btn mm-ui" id="help-btn" aria-expanded="false" aria-controls="help-panel" aria-label="How to use the map">?</button>
     </div>
-    <div class="group">
-      <label for="section-filter">section:</label>
-      <select id="section-filter" aria-label="Filter by section"><option value="">all</option></select>
+    <span class="match-info" id="match-info" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></span>
+
+    <div class="mm-pop mm-ui" id="sections-panel" hidden>
+      <h2>Sections</h2>
+      <p>Pick one to show only that part of the map.</p>
+      <ul id="sections-list"></ul>
     </div>
-    <div class="group">
-      <label for="level-filter">level:</label>
-      <select id="level-filter" aria-label="Filter by level">
-        <option value="">all</option>
-        <option value="prereq">prereq</option>
-        <option value="standard">standard</option>
-        <option value="advanced">advanced</option>
-        <option value="capstone">capstone</option>
-      </select>
-    </div>
-    <div class="group">
-      <label for="mastery-filter">mastery:</label>
-      <select id="mastery-filter" aria-label="Filter by mastery state">
-        <option value="">all</option>
-        <option value="locked">locked</option>
-        <option value="ready">ready</option>
-        <option value="mastered">mastered</option>
-      </select>
-    </div>
-    <div class="group">
-      <label for="depth">depth:</label>
-      <input id="depth" type="range" min="1" max="5" value="2" aria-label="Focus neighborhood depth (1 to 5 hops)" />
-      <span id="depth-val" class="match-info" style="min-width:32px" aria-live="polite">2</span>
-      <label style="margin-left:.4rem;display:inline-flex;align-items:center;gap:.3rem;cursor:pointer">
-        <input id="full-chain" type="checkbox" style="cursor:pointer" />
-        <span style="color:var(--mute);font-size:.85rem" title="Show every transitive prerequisite of the focused node — the full upstream chain you'd need to know. Consumers (downstream) are not included; they're a separate direction.">full chain</span>
+    <div class="mm-pop mm-ui" id="filters-panel" hidden>
+      <h2>Filter the map</h2>
+      <label>Level
+        <select id="level-filter">
+          <option value="">All levels</option>
+          <option value="prereq">Foundations</option>
+          <option value="standard">Core</option>
+          <option value="advanced">Advanced</option>
+          <option value="capstone">Capstone goals</option>
+        </select>
       </label>
-    </div>
-    <div class="group">
-      <button id="reset-view">reset</button>
-      <button id="reseed-layout" title="Recompute force layout from scratch">reseed</button>
-      <button id="help-btn" class="help-btn" aria-label="Keyboard shortcuts">?</button>
-      <div id="help-panel" class="help-panel" hidden>
-        <h2>Keys & gestures</h2>
-        <dl>
-          <dt>click node</dt><dd>focus neighborhood; click again to clear</dd>
-          <dt>dbl-click node</dt><dd>open the topic page at that concept</dd>
-          <dt>⌘/ctrl+click</dt><dd>toggle v1 mastery (saves to local storage)</dd>
-          <dt>drag bg</dt><dd>pan</dd>
-          <dt>wheel / pinch</dt><dd>zoom</dd>
-          <dt>/</dt><dd>focus search</dd>
-          <dt>esc</dt><dd>clear focus / dismiss</dd>
-          <dt>?</dt><dd>this panel</dd>
-        </dl>
+      <label>Your progress
+        <select id="mastery-filter">
+          <option value="">Everything</option>
+          <option value="mastered">Mastered</option>
+          <option value="ready">Ready to learn</option>
+          <option value="locked">Not unlocked yet</option>
+        </select>
+      </label>
+      <h2>On the map</h2>
+      <div class="mm-key">
+        <span class="dot mastered"></span><span>you've mastered it (pass its quiz)</span>
+        <span class="dot ready"></span><span>ready to learn: you've mastered everything it needs</span>
+        <span class="dot cap"></span><span>a capstone goal</span>
       </div>
     </div>
-  </div>
+    <div class="mm-pop mm-ui right" id="help-panel" hidden>
+      <h2>How to use the map</h2>
+      <dl>
+        <dt>Move around</dt><dd>Drag the map. On a phone, drag with one finger.</dd>
+        <dt>Zoom</dt><dd>The <b>+</b> and <b>−</b> buttons, a pinch, or <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + scroll. Zooming in shows topic names, then concept names.</dd>
+        <dt>Go to an area</dt><dd>Click a section's name on the map (or pick it under <b>Sections</b>), then a topic's name.</dd>
+        <dt>A concept</dt><dd>Click its dot or find it with the search box. You'll see what it needs first (<span class="line-key"></span> solid) and what it leads to (<span class="line-key lead"></span> dashed); arrows point toward what builds on it.</dd>
+        <dt>Clear</dt><dd>Click empty space or press <kbd>Esc</kbd>.</dd>
+      </dl>
+      <h3>Keyboard</h3>
+      <dl>
+        <dt><kbd>/</kbd></dt><dd>find a concept; <kbd>↑</kbd> <kbd>↓</kbd> and <kbd>Enter</kbd> pick a result</dd>
+        <dt>arrow keys</dt><dd>move the map (when the map has focus)</dd>
+        <dt><kbd>+</kbd> <kbd>−</kbd> <kbd>0</kbd></dt><dd>zoom in, zoom out, whole map</dd>
+        <dt><kbd>Esc</kbd></dt><dd>close a panel, then clear the selection</dd>
+        <dt><kbd>?</kbd></dt><dd>this help</dd>
+      </dl>
+      <h3>Also</h3>
+      <dl>
+        <dt>drag a dot</dt><dd>move it if it sits awkwardly (remembered on this device)</dd>
+        <dt><kbd>Ctrl</kbd>/<kbd>⌘</kbd>-click</dt><dd>mark a concept mastered or not</dd>
+        <dt>double-click</dt><dd>open the concept in its topic page</dd>
+      </dl>
+    </div>
 
-  <div class="stats-row" id="stats-row"></div>
-
-  <div class="stage" id="stage" tabindex="0" role="application" aria-label="Concept-graph mindmap. Click a node to focus its neighborhood; pan with drag, zoom with mouse wheel.">
-    <!-- Static viewBox matches STAGE_W × STAGE_H; init JS re-asserts the same
-         value (pan/zoom transforms an inner <g>, not the viewBox). The attribute
-         must exist pre-init so the SVG scales correctly before the layout script
-         runs (and for the a11y audit). -->
-    <svg class="map" id="map" viewBox="0 0 2600 1560" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="mindmap-title mindmap-desc">
-      <title id="mindmap-title">Concept dependency graph</title>
-      <desc id="mindmap-desc">Force-clustered layout of every concept in the notebook, colored by section. Edges connect prereqs to consumers.</desc>
-    </svg>
-    <div class="focus-card" id="focus-card" hidden role="region" aria-label="Focused concept details" aria-live="polite"></div>
-    <div class="loading" id="loading" role="status" aria-live="polite"><div>computing layout…</div><div class="bar-fill"><div id="loading-bar"></div></div></div>
+    <div class="landmarks" id="landmarks"></div>
+    <div class="landmarks" id="topic-names"></div>
+    <div class="mm-zoom mm-ui" role="group" aria-label="Zoom">
+      <button id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
+      <button id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
+      <button id="zoom-fit" aria-label="Show the whole map" title="Show the whole map">⤢</button>
+    </div>
+    <aside class="focus-card mm-ui" id="focus-card" hidden aria-labelledby="fc-title"></aside>
+    <div class="mm-toast mm-ui" id="wheel-hint" hidden role="status">To zoom, hold <kbd>Ctrl</kbd> (<kbd>⌘</kbd> on a Mac) while scrolling, or use + and −</div>
+    <div class="tooltip" id="tooltip"></div>
+    <div class="loading" id="loading" role="status" aria-live="polite"><div>laying out the map…</div><div class="bar-fill"><div id="loading-bar"></div></div></div>
     <div class="error-banner" id="error-banner" hidden role="alert"></div>
   </div>
+</div>
 
-  <div class="tooltip" id="tooltip"></div>
+<main class="mm-below">
+  <details class="mm-diag" id="diagnostics">
+    <summary>Graph statistics <span>— for people maintaining the concept graph</span></summary>
+    <div class="stats-row" id="stats-row"></div>
 
-  <div class="section-stats" id="section-stats">
-    <h3>Per-section structural stats</h3>
-    <table>
-      <thead>
-        <tr>
-          <th>section</th>
-          <th class="num">concepts</th>
-          <th class="num">intra edges</th>
-          <th class="num">cross out</th>
-          <th class="num">cross in</th>
-          <th class="num" title="cross-topic edges out per concept">density</th>
-        </tr>
-      </thead>
-      <tbody id="section-stats-tbody"></tbody>
-    </table>
-  </div>
+    <div class="section-stats" id="section-stats">
+      <h3>Per-section structural stats</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>section</th>
+            <th class="num">concepts</th>
+            <th class="num">intra edges</th>
+            <th class="num">cross out</th>
+            <th class="num">cross in</th>
+            <th class="num" title="cross-topic edges out per concept">density</th>
+          </tr>
+        </thead>
+        <tbody id="section-stats-tbody"></tbody>
+      </table>
+    </div>
 
-  <div class="gap-list" id="gap-list" hidden>
-    <h3 id="gap-orphan-h" hidden>Topics with zero cross-topic prereqs</h3>
-    <ul id="gap-orphan-ul" hidden></ul>
-    <h3 id="gap-cap-h" hidden style="margin-top:.8rem">Capstones with smallest ancestor closures</h3>
-    <ul id="gap-cap-ul" hidden></ul>
-  </div>
+    <div class="gap-list" id="gap-list" hidden>
+      <h3 id="gap-orphan-h" hidden>Topics with zero cross-topic prereqs</h3>
+      <ul id="gap-orphan-ul" hidden></ul>
+      <h3 id="gap-cap-h" hidden style="margin-top:.8rem">Capstones with smallest ancestor closures</h3>
+      <ul id="gap-cap-ul" hidden></ul>
+    </div>
 
-  <p class="footer-note">
-    Layout is force-directed and cached in <code>localStorage</code> (keyed to a content hash) — first visit takes a second, subsequent visits are instant. <b>Reseed</b> drops the cache and recomputes. Faint edges are intra-topic; the stronger ones cross topic boundaries (those are the spine of <a href="./pathway.html">pathway</a>). The "suspected gaps" panel surfaces capstones whose ancestor closure looks suspiciously thin — meant as a guide for cross-topic prereq passes, not a hard signal.
-  </p>
+    <p class="footer-note">
+      The layout is force-directed and cached in <code>localStorage</code> (keyed to a content hash), so only the first visit after the graph changes waits for it. Faint edges are intra-topic; the stronger ones cross topic boundaries (the spine of <a href="./pathway.html">pathway</a>). The "smallest ancestor closures" list surfaces capstones whose prerequisite chain looks suspiciously thin — a guide for cross-topic prereq passes, not a hard signal.
+    </p>
+    <button class="mm-reseed" id="reseed-layout">Recompute the layout from scratch</button>
+  </details>
+  <script src="./changelogs/mindmap.js"></script>
+  <script src="./js/changelog.js"></script>
 </main>
 
 <script>
@@ -513,17 +634,13 @@
     return TOPIC_SECTION[topicId] || 'Logic & Foundations';
   }
 
-  // Map title -> hex from the bundle's `color` field (single source of truth
-  // shared with concepts/sections.json + index.html SECTION_META + tags.html).
-  // Each section's letter maps via PALETTE_HEX below.
-  const PALETTE_HEX = {
-    'b': '#58c4dd',  // blue
-    'y': '#ffd866',  // yellow
-    'p': '#e07a5f',  // pink
-    'v': '#b39ddb',  // violet
-    'g': '#83c167',  // green
-    'c': '#7de0d6',  // cyan
-    'o': '#f4a261',  // orange — added for math-physics (was 'p' pre-PR #83)
+  // Section title -> palette token from the bundle's `color` letter (single
+  // source of truth shared with concepts/sections.json + index.html
+  // SECTION_META + tags.html). Tokens, not hex, so nodes and swatches follow
+  // the light and high-contrast themes.
+  const PALETTE_TOKEN = {
+    'b': 'var(--blue)', 'y': 'var(--yellow)', 'p': 'var(--pink)', 'v': 'var(--violet)',
+    'g': 'var(--green)', 'c': 'var(--cyan)', 'o': 'var(--orange)',
   };
   const SECTION_COLOR = (() => {
     const out = {};
@@ -531,7 +648,7 @@
     // rather than window.__MVConcepts directly — a bundle-less deploy would
     // otherwise leave every node uncolored.
     for (const s of (sectionsData?.sections || [])) {
-      if (s.title) out[s.title] = PALETTE_HEX[s.color || 'b'] || '#8c9aa6';
+      if (s.title) out[s.title] = PALETTE_TOKEN[s.color || 'b'] || 'var(--mute)';
     }
     return out;
   })();
@@ -805,37 +922,41 @@
     progressCb && progressCb(1);
   }
 
+
   // ---------- render ----------
+  const Core = window.MVMindmapCore;
   const stage = document.getElementById('stage');
   const svg = document.getElementById('map');
-  svg.setAttribute('viewBox', `0 0 ${STAGE_W} ${STAGE_H}`);
-
-  // Drawing layers.
   const NS = 'http://www.w3.org/2000/svg';
+  const reducedMotion = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const isNarrow = () => !!(window.matchMedia && matchMedia('(max-width: 720px)').matches);
+
+  // Drawing layers, bottom to top.
   const root = document.createElementNS(NS, 'g'); root.setAttribute('id','viewport'); svg.appendChild(root);
   const edgeLayer = document.createElementNS(NS, 'g'); edgeLayer.setAttribute('id','edges'); root.appendChild(edgeLayer);
+  const focusLayer = document.createElementNS(NS, 'g'); focusLayer.setAttribute('id','focus-edges'); root.appendChild(focusLayer);
   const nodeLayer = document.createElementNS(NS, 'g'); nodeLayer.setAttribute('id','nodes'); root.appendChild(nodeLayer);
 
-  // Per-node + per-edge DOM cache.
   const nodeEls = new Array(nodes.length);
   const lblEls = new Array(nodes.length);
   const edgeEls = new Array(edges.length);
 
   function nodeRadius(n){
-    // Base 5 + log-degree bump; capstones get a min radius bump.
+    // Base 4 + log-degree bump; capstones get a min radius bump.
     const deg = n.degIn + n.degOut;
     let r = 4 + Math.min(7, Math.log(1 + deg) * 1.6);
     if(n.isCap) r = Math.max(r, 8.5);
     return r;
   }
+  // SVG <text> cannot run KaTeX: titles get a plain-text rendering of their
+  // math. HTML surfaces (panel, results, tooltip) typeset it properly.
+  const plainTitle = (t) => Core.texToText(t);
+  const shortTitle = (t) => { const s = plainTitle(t); return s.length > 42 ? s.slice(0, 40) + '…' : s; };
 
   function buildEdges(){
     const frag = document.createDocumentFragment();
     edges.forEach((e, i) => {
-      const a = nodes[e.from], b = nodes[e.to];
       const ln = document.createElementNS(NS, 'line');
-      ln.setAttribute('x1', a.x); ln.setAttribute('y1', a.y);
-      ln.setAttribute('x2', b.x); ln.setAttribute('y2', b.y);
       ln.setAttribute('class', e.cross ? 'edge cross' : 'edge');
       edgeEls[i] = ln; frag.appendChild(ln);
     });
@@ -846,246 +967,359 @@
     nodes.forEach((n, i) => {
       const g = document.createElementNS(NS, 'g');
       g.setAttribute('class', 'node' + (n.isCap ? ' cap' : ''));
-      g.setAttribute('transform', `translate(${n.x},${n.y})`);
       g.dataset.idx = String(i);
-
+      g.dataset.id = n.id;
+      g.dataset.topic = n.topicId;
       const c = document.createElementNS(NS, 'circle');
       c.setAttribute('class', 'bg');
       c.setAttribute('r', nodeRadius(n)); // fallback for browsers without CSS `r`
-      c.style.setProperty('--r0', nodeRadius(n) + 'px'); // CSS counter-scales by --zk
-      c.setAttribute('fill', n.color);
-      c.setAttribute('fill-opacity', '0.55');
+      c.style.setProperty('--r0', nodeRadius(n) + 'px');
+      c.style.fill = n.color;
       g.appendChild(c);
-
-      // Render labels on every node — capstones always show, others are
-      // hidden by CSS at default zoom and revealed when `.stage.zoomed`
-      // is set (viewT.k > 1.6). This keeps the default view readable at
-      // ~1000 concepts AND lets the user pick individual concepts after
-      // zooming in. Hover/focus also shows the title via the focus card.
       const t = document.createElementNS(NS, 'text');
       t.setAttribute('class', 'lbl');
-      t.setAttribute('x', nodeRadius(n) + 3);
       t.setAttribute('y', 0);
-      // Strip KaTeX delimiters from label preview for SVG <text>; the
-      // hover/focus card uses HTML and renders the math properly.
-      t.textContent = n.title.replace(/\$([^$]+)\$/g, '$1');
+      t.textContent = shortTitle(n.title);
       g.appendChild(t);
-
       nodeEls[i] = g; lblEls[i] = t; frag.appendChild(g);
     });
     nodeLayer.appendChild(frag);
   }
 
+  // ---------- display space ----------
+  // A portrait stage shows the layout turned a quarter clockwise (see
+  // js/mindmap-core.js); n.dx / n.dy are display coordinates.
+  let portrait = false;
+  function project(){
+    for(const n of nodes){
+      const d = Core.toDisplay(n.x, n.y, portrait, STAGE_H);
+      n.dx = d.x; n.dy = d.y;
+    }
+  }
   function syncEdgePositions(){
     edges.forEach((e, i) => {
       const a = nodes[e.from], b = nodes[e.to], ln = edgeEls[i];
-      ln.setAttribute('x1', a.x); ln.setAttribute('y1', a.y);
-      ln.setAttribute('x2', b.x); ln.setAttribute('y2', b.y);
+      ln.setAttribute('x1', a.dx); ln.setAttribute('y1', a.dy);
+      ln.setAttribute('x2', b.dx); ln.setAttribute('y2', b.dy);
     });
   }
   function syncNodePositions(){
+    nodes.forEach((n, i) => nodeEls[i].setAttribute('transform', `translate(${n.dx},${n.dy})`));
+  }
+
+  // Section and topic groups: member indices, centroid and box in display
+  // space. Recomputed whenever positions change.
+  const sectionGroups = SECTION_ORDER.map(title => ({ title, color: SECTION_COLOR[title], idx: [] }));
+  const sectionByTitle = new Map(sectionGroups.map(s => [s.title, s]));
+  const topicGroups = [];
+  {
+    const byTopic = new Map();
     nodes.forEach((n, i) => {
-      nodeEls[i].setAttribute('transform', `translate(${n.x},${n.y})`);
+      sectionByTitle.get(n.section)?.idx.push(i);
+      if(!byTopic.has(n.topicId)){
+        const g = { id: n.topicId, title: n.topicTitle, section: n.section, idx: [] };
+        byTopic.set(n.topicId, g); topicGroups.push(g);
+      }
+      byTopic.get(n.topicId).idx.push(i);
     });
+    topicGroups.sort((a, b) => b.idx.length - a.idx.length);
+  }
+  function recomputeGroups(){
+    for(const g of [...sectionGroups, ...topicGroups]){
+      const pts = g.idx.map(i => ({ x: nodes[i].dx, y: nodes[i].dy }));
+      g.box = Core.boxOf(pts);
+      g.trimmed = Core.trimmedBox(pts, 0.05);
+      g.cx = pts.reduce((s, p) => s + p.x, 0) / Math.max(1, pts.length);
+      g.cy = pts.reduce((s, p) => s + p.y, 0) / Math.max(1, pts.length);
+    }
   }
 
-  // ---------- pan + zoom ----------
+  // ---------- camera ----------
   let viewT = { x: 0, y: 0, k: 1 };
-  // Below this zoom we don't even bother considering non-capstone labels —
-  // there are ~1050 nodes and at k<1.6 capstones-plus-decimation already
-  // shows everything that fits.
-  const LABEL_REVEAL_K = 1.6;
-
-  // Greedy screen-space decimation: at any zoom, paint labels for the
-  // highest-priority nodes first (capstone < focused < match < others) and
-  // skip any subsequent label whose screen-space bounding box overlaps an
-  // already-painted one. This is what stops the "wall of text" the
-  // older approach produced (which simply revealed all labels at k>=1.6).
-  // O(N) for sorting + visibility filter, O(M^2) worst case for the
-  // overlap check where M is the count of viewport-visible high-priority
-  // candidates — in practice ~30-200, comfortably under a frame budget.
-  function cullLabels(){
-    const k = viewT.k;
-    const fontPx = 13; // target screen-space size, matches CSS calc()
-    // Visible-on-screen filter using the current stage transform; `vb` is
-    // the SVG viewBox the canvas projects to (STAGE_W × STAGE_H).
-    const visible = [];
-    for (let i = 0; i < nodes.length; i++) {
-      const n = nodes[i];
-      const sx = n.x * k + viewT.x, sy = n.y * k + viewT.y;
-      // Soft margin so labels just off the edge still get a chance.
-      if (sx < -120 || sx > STAGE_W + 60 || sy < -40 || sy > STAGE_H + 40) continue;
-      visible.push({ n, i, sx, sy });
-    }
-    // Below the reveal threshold we still want capstones labeled, but
-    // others stay off — `visible` is filtered to capstones only.
-    const candidates = (k < LABEL_REVEAL_K)
-      ? visible.filter(o => o.n.isCap)
-      : visible;
-    // Priority: lower number wins. Capstones first so they're never
-    // outranked. Focused/match next so the user's current target is
-    // never elided. Then ordinary nodes by index (stable).
-    candidates.sort((a, b) => {
-      // `match` lives on the DOM element (set by applySearch), not on the
-      // data object — read from the class list. This matches the same
-      // mechanism `.match` uses in CSS to highlight search hits.
-      const aMatch = nodeEls[a.i].classList.contains('match');
-      const bMatch = nodeEls[b.i].classList.contains('match');
-      const pa = a.n.isCap ? 0 : (focusIdx === a.i ? 1 : (aMatch ? 2 : 3));
-      const pb = b.n.isCap ? 0 : (focusIdx === b.i ? 1 : (bMatch ? 2 : 3));
-      return pa - pb || a.i - b.i;
-    });
-    const placed = []; // {x0,y0,x1,y1} screen-space rects
-    const labelOffsetX = 6; // matches SVG x-offset = nodeRadius+3 ≈ 6 at k≈1
-    const padX = 4, padY = 3;
-    for (const o of candidates) {
-      const text = o.n.title || '';
-      // Approximate width: 0.55em char width is a reasonable Inter/system
-      // average for an A-Z mix at our font.
-      const w = Math.min(160, text.length * fontPx * 0.55);
-      const h = fontPx;
-      const x0 = o.sx + labelOffsetX, y0 = o.sy - h * 0.5;
-      const x1 = x0 + w, y1 = y0 + h;
-      let collides = false;
-      for (let p = 0; p < placed.length; p++) {
-        const r = placed[p];
-        if (x0 < r.x1 + padX && x1 + padX > r.x0 && y0 < r.y1 + padY && y1 + padY > r.y0) {
-          collides = true;
-          break;
-        }
-      }
-      if (collides) {
-        nodeEls[o.i].classList.remove('show-lbl');
-      } else {
-        placed.push({ x0, y0, x1, y1 });
-        nodeEls[o.i].classList.add('show-lbl');
-        // Counter-scale the label's local x-offset by k so its on-screen gap
-        // from the (constant-size) node stays fixed at all zoom levels.
-        lblEls[o.i].setAttribute('x', ((nodeRadius(o.n) + 3) / k).toFixed(2));
-      }
-    }
-    // Clear `show-lbl` on every node that wasn't in the candidate set
-    // (off-screen, or non-capstone below the reveal threshold) so a
-    // previously-painted label doesn't linger after the user pans/zooms
-    // away from it.
-    const candIdx = new Set(candidates.map(o => o.i));
-    for (let i = 0; i < nodeEls.length; i++) {
-      if (!candIdx.has(i)) nodeEls[i].classList.remove('show-lbl');
-    }
+  let stageW = 0, stageH = 0;
+  let kFit = null;   // zoom that shows the whole map; set on resize
+  const tier = () => Core.labelTier(viewT.k, kFit);
+  let lastK = null;
+  let viewQueued = false;
+  // Coalesce view updates to one per frame: pointer and wheel events can
+  // arrive several times per frame.
+  function requestView(){
+    if(viewQueued) return;
+    viewQueued = true;
+    requestAnimationFrame(() => { viewQueued = false; applyView(); });
   }
-
   function applyView(){
     root.setAttribute('transform', `translate(${viewT.x},${viewT.y}) scale(${viewT.k})`);
-    stage.style.setProperty('--zk', viewT.k);
-    stage.classList.toggle('zoomed', viewT.k >= LABEL_REVEAL_K);
+    if(viewT.k !== lastK){
+      lastK = viewT.k;
+      stage.style.setProperty('--zk', viewT.k);
+      stage.style.setProperty('--ns', Core.nodeScale(viewT.k));
+      stage.dataset.tier = tier();
+    }
     cullLabels();
+    placeTopicLabels();
+    placeLandmarks();
   }
-  (function wirePanZoom(){
-    let dragging = false, sx = 0, sy = 0, ox = 0, oy = 0;
-    // Multi-pointer state for pinch-zoom (touch).
-    const pointers = new Map(); // pointerId -> {x, y}
-    let pinchStartDist = 0, pinchStartK = 1, pinchAnchor = null; // anchor in viewBox coords
-    function activePointers(){ return [...pointers.values()]; }
-    function pointerDist(){
-      const p = activePointers(); if(p.length < 2) return 0;
-      const dx = p[0].x - p[1].x, dy = p[0].y - p[1].y;
-      return Math.hypot(dx, dy);
+
+  // The part of the stage not covered by the toolbar or the details panel:
+  // where a camera move should put what the reader asked for.
+  function viewRect(withPanel = true){
+    const top = chrome().toolbarBottom + 6;
+    let right = 0, bottom = 0;
+    if(withPanel && !focusCard.hidden){
+      if(isNarrow()) bottom = focusCard.offsetHeight;
+      else right = focusCard.offsetWidth + 20;
     }
-    function pointerCenter(){
-      const p = activePointers(); if(p.length < 2) return null;
-      return { x: (p[0].x + p[1].x)/2, y: (p[0].y + p[1].y)/2 };
-    }
-    function clientToViewbox(cx, cy){
-      const rect = stage.getBoundingClientRect();
-      const sxr = STAGE_W / rect.width, syr = STAGE_H / rect.height;
-      return { x: (cx - rect.left) * sxr, y: (cy - rect.top) * syr };
-    }
-    stage.addEventListener('pointerdown', (ev) => {
-      if(ev.target.closest('.node')) return; // node clicks handled separately
-      if(ev.pointerType === 'mouse' && ev.button !== 0) return;
-      pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
-      try { stage.setPointerCapture(ev.pointerId); } catch {}
-      if(pointers.size === 2){
-        // Enter pinch mode: cancel any single-pointer drag, record anchor in viewBox coords.
-        dragging = false;
-        stage.classList.remove('dragging');
-        pinchStartDist = pointerDist();
-        pinchStartK = viewT.k;
-        const c = pointerCenter();
-        if(c){
-          const vb = clientToViewbox(c.x, c.y);
-          pinchAnchor = { vx: (vb.x - viewT.x) / viewT.k, vy: (vb.y - viewT.y) / viewT.k };
-        }
-      } else if(pointers.size === 1){
-        dragging = true; sx = ev.clientX; sy = ev.clientY; ox = viewT.x; oy = viewT.y;
-        stage.classList.add('dragging');
-      }
-    });
-    stage.addEventListener('pointermove', (ev) => {
-      if(!pointers.has(ev.pointerId)) return;
-      pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
-      if(pointers.size === 2 && pinchStartDist > 0 && pinchAnchor){
-        // Pinch: rescale around the initial midpoint in viewBox coords.
-        const dist = pointerDist();
-        if(dist > 0){
-          const newK = Math.min(12, Math.max(0.35, pinchStartK * (dist / pinchStartDist)));
-          const c = pointerCenter();
-          if(c){
-            const vb = clientToViewbox(c.x, c.y);
-            viewT.k = newK;
-            viewT.x = vb.x - pinchAnchor.vx * newK;
-            viewT.y = vb.y - pinchAnchor.vy * newK;
-            applyView();
-          }
-        }
-      } else if(pointers.size === 1 && dragging){
-        viewT.x = ox + (ev.clientX - sx);
-        viewT.y = oy + (ev.clientY - sy);
-        applyView();
-      }
-    });
-    function endPointer(ev){
-      pointers.delete(ev.pointerId);
-      try { stage.releasePointerCapture(ev.pointerId); } catch {}
-      if(pointers.size < 2){ pinchStartDist = 0; pinchAnchor = null; }
-      if(pointers.size === 0){
-        dragging = false; stage.classList.remove('dragging');
-      }
-    }
-    stage.addEventListener('pointerup', endPointer);
-    stage.addEventListener('pointercancel', endPointer);
-    stage.addEventListener('wheel', (ev) => {
-      ev.preventDefault();
-      const rect = stage.getBoundingClientRect();
-      const px = ev.clientX - rect.left, py = ev.clientY - rect.top;
-      // Convert from screen to viewBox coords for zoom anchor.
-      const sxr = STAGE_W / rect.width, syr = STAGE_H / rect.height;
-      const vx = (px * sxr - viewT.x) / viewT.k;
-      const vy = (py * syr - viewT.y) / viewT.k;
-      const factor = Math.exp(-ev.deltaY * 0.0014);
-      const newK = Math.min(12, Math.max(0.35, viewT.k * factor));
-      viewT.x = px * sxr - vx * newK;
-      viewT.y = py * syr - vy * newK;
-      viewT.k = newK;
+    return { x: 0, y: top, w: Math.max(50, stageW - right), h: Math.max(50, stageH - top - bottom) };
+  }
+  function displayBox(){
+    return Core.boxOf(nodes.map(n => ({ x: n.dx, y: n.dy })));
+  }
+  function fitAllView(){ return Core.fitView(displayBox(), viewRect(), 16); }
+  // The label tiers are relative to the whole-map zoom with no panel open: a
+  // resize while the phone's bottom sheet is up must not move the thresholds.
+  const wholeMapK = () => Core.fitView(displayBox(), viewRect(false), 16).k;
+
+  // Animated camera move. Interpolates the display point at the centre of
+  // the screen and log(zoom), which reads as one smooth glide instead of a
+  // swoop; reduced motion jumps straight there.
+  let flight = null;
+  function flyTo(target, ms){
+    if(flight) cancelAnimationFrame(flight.raf);
+    flight = null;
+    if(reducedMotion() || !ms){ viewT = { ...target }; requestView(); return; }
+    const sx = stageW / 2, sy = stageH / 2;
+    const from = { cx: (sx - viewT.x) / viewT.k, cy: (sy - viewT.y) / viewT.k, lk: Math.log(viewT.k) };
+    const to = { cx: (sx - target.x) / target.k, cy: (sy - target.y) / target.k, lk: Math.log(target.k) };
+    const t0 = performance.now();
+    const step = (now) => {
+      const u = Math.min(1, (now - t0) / ms);
+      const e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+      const k = Math.exp(from.lk + (to.lk - from.lk) * e);
+      const cx = from.cx + (to.cx - from.cx) * e, cy = from.cy + (to.cy - from.cy) * e;
+      viewT = { x: sx - cx * k, y: sy - cy * k, k };
       applyView();
-    }, { passive: false });
-  })();
-
-  function resetView(){
-    viewT = { x: 0, y: 0, k: 1 };
-    applyView();
+      if(u < 1) flight.raf = requestAnimationFrame(step);
+      else { viewT = { ...target }; applyView(); flight = null; }
+    };
+    flight = { raf: requestAnimationFrame(step) };
+  }
+  function stopFlight(){ if(flight){ cancelAnimationFrame(flight.raf); flight = null; } }
+  function zoomBy(factor, px, py){
+    stopFlight();
+    if(px == null){ const r = viewRect(); px = r.x + r.w / 2; py = r.y + r.h / 2; }
+    viewT = Core.zoomAbout(viewT, px, py, factor);
+    requestView();
+  }
+  // A section click lands on its topic names and a topic click on its
+  // concept titles, whatever the screen size: one level of the map at a time.
+  function flyToGroup(box, toTier){
+    // Labels hang to the right of their dots: leave room for them.
+    const r = viewRect();
+    r.w = Math.max(100, r.w - Math.min(160, r.w * 0.2));
+    const [kMin, kMax] = Core.tierBand(toTier, kFit);
+    flyTo(Core.fitView(box, r, 24, kMin, kMax), 520);
+  }
+  function flyToSection(title){
+    const g = sectionByTitle.get(title);
+    if(g) flyToGroup(g.trimmed, 'topics');
   }
 
-  // Pan the viewport so a given node's position lands at viewport center.
-  // Doesn't change zoom — preserves the user's current scale.
-  // Used by the gap-list deep-links so clicking a flagged capstone visibly
-  // moves the camera to it.
-  function centerViewOn(idx){
-    const n = nodes[idx];
-    if(!n) return;
-    viewT.x = STAGE_W / 2 - n.x * viewT.k;
-    viewT.y = STAGE_H / 2 - n.y * viewT.k;
-    applyView();
+  // ---------- labels ----------
+  // Boxes (stage px) of the page's own controls over the map: no label or
+  // name is drawn under them. Cached; restyle(), renderPanel() and resizes
+  // invalidate it, since those are what show, hide or resize a control.
+  let chromeCache = null;
+  const toolbarEl = document.querySelector('.mm-toolbar');
+  function chrome(){
+    if(chromeCache) return chromeCache;
+    const sr = stage.getBoundingClientRect();
+    const els = [...toolbarEl.querySelectorAll(':scope > .mm-ui'), document.querySelector('.mm-zoom'), focusCard];
+    const boxes = [];
+    let toolbarBottom = 0;
+    for(const el of els){
+      if(el.hidden || !el.offsetParent) continue;
+      const r = el.getBoundingClientRect();
+      if(!r.width || !r.height) continue;
+      const b = { x0: r.left - sr.left - 3, y0: r.top - sr.top - 3, x1: r.right - sr.left + 3, y1: r.bottom - sr.top + 3 };
+      boxes.push(b);
+      if(toolbarEl.contains(el)) toolbarBottom = Math.max(toolbarBottom, r.bottom - sr.top);
+    }
+    chromeCache = { boxes, toolbarBottom: toolbarBottom || 50 };
+    return chromeCache;
+  }
+  const stageBounds = () => ({ x0: 2, y0: 2, x1: stageW - 2, y1: stageH - 2 });
+
+  // Label widths, measured once per title from the real font (a canvas
+  // measure costs no layout); the focused concept's bold label is measured
+  // fresh. Without OffscreenCanvas (jsdom) an average glyph width stands in.
+  const LABEL_PX = 12.5, LABEL_H = 17;
+  const lblW = new Float32Array(nodes.length);
+  let measureCtx;
+  function labelWidth(i){
+    const focus = i === focusIdx;
+    if(!focus && lblW[i]) return lblW[i];
+    if(measureCtx === undefined){
+      measureCtx = typeof OffscreenCanvas === 'function' ? new OffscreenCanvas(1, 1).getContext('2d') : null;
+      if(measureCtx) measureCtx.fam = getComputedStyle(svg).fontFamily;
+    }
+    const txt = lblEls[i].textContent;
+    let w;
+    if(measureCtx){
+      measureCtx.font = focus ? `700 14px ${measureCtx.fam}` : `${LABEL_PX}px ${measureCtx.fam}`;
+      w = measureCtx.measureText(txt).width;
+    } else w = txt.length * (focus ? 14 : LABEL_PX) * 0.56;
+    w += 5;   // the halo stroke on both ends
+    if(!focus) lblW[i] = w;
+    return w;
+  }
+
+  // Greedy screen-space decimation: highest-priority labels first, each put
+  // where it is whole, clear of the controls and of labels already placed,
+  // or skipped. Concept titles appear at the "concepts" zoom tier; the
+  // focused concept, its neighbours and search hits at any zoom. The focused
+  // concept and its direct links are named wherever there is room (Core.placeLabel's force).
+  // Dimmed nodes are never labelled.
+  function labelPriority(i){
+    if(i === focusIdx) return 0;
+    if(focusDirect.has(i)) return 1;
+    if(matchSet.has(i)) return 2;
+    if(focusChain.has(i)) return 3;
+    if(nodes[i].isCap) return 4;
+    return 5;
+  }
+  function cullLabels(){
+    const k = viewT.k;
+    const showAll = tier() === 'concepts';
+    const ns = Core.nodeScale(k);
+    const bounds = stageBounds();
+    // Besides the controls, no label may cover the focused concept's dot, its
+    // direct links' dots, or (below) the focused concept's own label.
+    const hard = chrome().boxes.slice();
+    if(focusIdx !== null){
+      for(const i of [focusIdx, ...focusDirect]){
+        const n = nodes[i], r = (i === focusIdx ? nodeRadius(n) * 1.5 : nodeRadius(n) * ns) + 1;
+        const sx = n.dx * k + viewT.x, sy = n.dy * k + viewT.y;
+        hard.push({ x0: sx - r, y0: sy - r, x1: sx + r, y1: sy + r });
+      }
+    }
+    const cands = [];
+    for(let i = 0; i < nodes.length; i++){
+      const el = nodeEls[i];
+      const pri = labelPriority(i);
+      const wanted = (showAll || pri < 4) && !dimmed[i];
+      const n = nodes[i];
+      const sx = n.dx * k + viewT.x, sy = n.dy * k + viewT.y;
+      if(!wanted || sx < bounds.x0 || sx > bounds.x1 || sy < bounds.y0 || sy > bounds.y1){ el.classList.remove('show-lbl'); continue; }
+      cands.push({ i, sx, sy, pri, deg: n.degIn + n.degOut });
+    }
+    cands.sort((a, b) => a.pri - b.pri || b.deg - a.deg || a.i - b.i);
+    const placed = [];
+    for(const o of cands){
+      const n = nodes[o.i];
+      const gap = (o.i === focusIdx ? nodeRadius(n) * 1.5 : nodeRadius(n) * ns) + 4;
+      const r = Core.placeLabel({ sx: o.sx, sy: o.sy, gap, w: labelWidth(o.i), h: LABEL_H }, bounds, hard, placed, o.pri <= 1);
+      if(!r){ nodeEls[o.i].classList.remove('show-lbl'); continue; }
+      placed.push(r);
+      if(o.i === focusIdx) hard.push(r);
+      nodeEls[o.i].classList.add('show-lbl');
+      const t = lblEls[o.i];
+      t.setAttribute('x', ((r.x0 + 2.5 - o.sx) / k).toFixed(2));
+      t.setAttribute('y', (((r.y0 + r.y1) / 2 - o.sy) / k).toFixed(2));
+    }
+    labelBoxes = placed;
+  }
+  let labelBoxes = [];
+
+  // A press that starts on a section or topic name and then drags pans the
+  // map (on a phone the names cover a good part of it), and must not then
+  // count as a click on the name.
+  const NAME_SEL = '.landmark, .tname';
+  let suppressNameClick = false;
+  function nameButton(cls, text, title, onClick){
+    const b = document.createElement('button');
+    b.className = cls;
+    b.type = 'button';
+    b.textContent = text;
+    b.title = title;
+    b.addEventListener('click', () => {
+      if(suppressNameClick) return;
+      hideTooltip();
+      onClick();
+    });
+    return b;
+  }
+
+  // Topic names at the middle zoom tier: buttons that zoom on to the topic's
+  // concepts. Biggest topics first; each is whole, clear of the controls and
+  // of the concept labels already placed for the focus or a search hit.
+  const topicNameWrap = document.getElementById('topic-names');
+  const topicNameEls = topicGroups.map(g => {
+    const b = nameButton('tname', plainTitle(g.title), `${plainTitle(g.title)}: ${g.idx.length} concepts — click to zoom in`,
+      () => flyToGroup(g.box, 'concepts'));
+    topicNameWrap.appendChild(b);
+    return b;
+  });
+  let topicNameSizes = null;
+  function placeTopicLabels(){
+    // Hidden while a concept is focused, like the section names: the focus
+    // view is about that concept's own links.
+    const on = tier() === 'topics' && focusIdx === null;
+    topicNameWrap.style.display = on ? '' : 'none';
+    if(!on) return;
+    if(!topicNameSizes){
+      topicNameEls.forEach(b => { b.style.display = ''; });
+      topicNameSizes = topicNameEls.map(b => ({ w: b.offsetWidth, h: b.offsetHeight }));
+    }
+    const bounds = stageBounds(), hard = chrome().boxes;
+    const placed = labelBoxes.slice();
+    topicGroups.forEach((g, ti) => {
+      const b = topicNameEls[ti], sz = topicNameSizes[ti];
+      const sx = g.cx * viewT.k + viewT.x, sy = g.cy * viewT.k + viewT.y;
+      // A topic whose middle is off screen keeps its name off screen too:
+      // sliding it inward would put it over another topic's dots.
+      const spot = topicLit[ti] && sx >= bounds.x0 && sx <= bounds.x1 && sy >= bounds.y0 && sy <= bounds.y1
+        ? Core.placeBox({ cx: sx, cy: sy, w: sz.w, h: sz.h }, bounds, hard, placed) : null;
+      if(!spot){ b.style.display = 'none'; return; }
+      placed.push(spot);
+      b.style.display = '';
+      b.style.transform = `translate(${Math.round(spot.x0)}px, ${Math.round(spot.y0)}px)`;
+    });
+  }
+
+  // Section names over the overview: real buttons (keyboard and screen
+  // reader reachable) at each island's centroid, kept whole inside the
+  // stage and clear of the controls; nudged up or down to avoid each other.
+  const landmarkWrap = document.getElementById('landmarks');
+  const landmarkEls = sectionGroups.map(g => {
+    const b = nameButton('landmark', g.title, `${g.title}: ${g.idx.length} concepts — click to zoom in`, () => flyToSection(g.title));
+    b.style.setProperty('--c', g.color);
+    landmarkWrap.appendChild(b);
+    return b;
+  });
+  let landmarkSizes = null;
+  function placeLandmarks(){
+    const on = tier() === 'sections' && focusIdx === null;
+    landmarkWrap.style.display = on ? '' : 'none';
+    if(!on) return;
+    if(!landmarkSizes){
+      landmarkEls.forEach(b => { b.style.display = ''; });
+      landmarkSizes = landmarkEls.map(b => ({ w: b.offsetWidth, h: b.offsetHeight }));
+    }
+    const bounds = stageBounds(), hard = chrome().boxes;
+    const placed = [];
+    const order = sectionGroups.map((g, i) => i).sort((a, b) => sectionGroups[b].idx.length - sectionGroups[a].idx.length);
+    for(const i of order){
+      const g = sectionGroups[i], b = landmarkEls[i], sz = landmarkSizes[i];
+      const sx = g.cx * viewT.k + viewT.x, sy = g.cy * viewT.k + viewT.y;
+      const spot = sx >= bounds.x0 && sx <= bounds.x1 && sy >= bounds.y0 && sy <= bounds.y1
+        ? Core.placeBox({ cx: sx, cy: sy, w: sz.w, h: sz.h }, bounds, hard, placed) : null;
+      if(!spot){ b.style.display = 'none'; continue; }
+      placed.push(spot);
+      b.style.display = '';
+      b.style.transform = `translate(${Math.round(spot.x0)}px, ${Math.round(spot.y0)}px)`;
+      b.classList.toggle('other', !!sectionFilterValue && sectionFilterValue !== g.title);
+    }
   }
 
   // ---------- mastery ----------
@@ -1105,133 +1339,148 @@
     nodes.forEach((n, i) => {
       const m = masteryClassFor(n.id);
       const el = nodeEls[i];
-      if(!el) return;
       el.classList.remove('mastered','ready');
       if(m) el.classList.add(m);
     });
   }
-
-  // Single toggle entrypoint shared by ⌘-click on a node and the
-  // focus-card "toggle v1 mastery" button. Without the applyFilters()
-  // call, an active mastery dropdown filter would desync from the
-  // visible graph until the user touched another control (Codex
-  // review's P2 finding); the focus card also needs a refresh so its
-  // "ready / mastered / locked" badge stays in sync.
+  // Shared by ⌘/ctrl-click on a node and the panel's button. Restyle after,
+  // so an active "Your progress" filter and the panel's state line follow.
   function toggleMasteryFor(idx){
     if(!window.MVProgress || idx == null || idx < 0) return;
     const id = nodes[idx].id;
-    const cur = MVProgress.isMastered(id, 'v1');
-    MVProgress.setMastered(id, 'v1', !cur);
+    MVProgress.setMastered(id, 'v1', !MVProgress.isMastered(id, 'v1'));
     applyMasteryClasses();
-    applyFilters();
-    // applyFilters can dim the focused node if its new mastery state no
-    // longer matches an active mastery dropdown — so re-apply the focus
-    // overlay AFTER filters so the focused node and its k-hop neighbors
-    // come back from `dim` to `focus`/`near`. Also refresh the focus card
-    // with a fresh neighborhood count.
-    if(focusIdx !== null){
-      applyFocus();
-    }
-    // Refresh the corpus-wide "N mastered" pill in the stats row.
+    restyle();
+    if(focusIdx !== null) renderPanel();
     updateStats();
   }
 
-  // ---------- focus ----------
+  // ---------- selection state ----------
+  // One function decides every node's and edge's class from the current
+  // filters, search and focus, so the three never fight over `dim`.
   let focusIdx = null;
-  let focusDepth = 2;
-  // "Full chain" mode: focus shows every transitive prereq AND every
-  // transitive consumer of the focused node, regardless of `focusDepth`.
-  // Semantically distinct from k-hop undirected: the chain is a directed
-  // closure (in two directions), reflecting "to know this concept you
-  // implicitly know its prereqs, and what it's used for is downstream."
-  let useFullChain = false;
-  const depthSlider = document.getElementById('depth');
-  const depthVal = document.getElementById('depth-val');
-  const fullChainCheckbox = document.getElementById('full-chain');
-  function onDepthChange(){
-    focusDepth = parseInt(depthSlider.value, 10) || 2;
-    depthVal.textContent = String(focusDepth);
-    if(focusIdx !== null) applyFocus();
-  }
-  function onFullChainChange(){
-    useFullChain = !!(fullChainCheckbox && fullChainCheckbox.checked);
-    // Visually grey out the depth slider while full-chain is active so the
-    // user knows the slider value isn't doing anything.
-    if(depthSlider){
-      depthSlider.disabled = useFullChain;
-      depthSlider.style.opacity = useFullChain ? '0.45' : '';
+  let focusScope = 'direct';           // 'direct' | 'chain'
+  let focusDirect = new Set();         // direct prerequisites + consumers
+  let focusChain = new Set();          // everything it builds on (chain scope)
+  let matchSet = new Set();
+  let sectionFilterValue = '';
+  // Mirrors of the `dim` classes, kept by restyle() so the per-frame label
+  // passes don't read the DOM.
+  const dimmed = new Uint8Array(nodes.length);
+  let topicLit = topicGroups.map(() => true);
+  const levelFilter = document.getElementById('level-filter');
+  const masteryFilter = document.getElementById('mastery-filter');
+
+  function passesFilters(n){
+    if(sectionFilterValue && n.section !== sectionFilterValue) return false;
+    if(levelFilter.value && n.level !== levelFilter.value) return false;
+    const m = masteryFilter.value;
+    if(m){
+      const cls = masteryClassFor(n.id);
+      if(m === 'locked' && cls) return false;
+      if(m === 'ready' && cls !== 'ready') return false;
+      if(m === 'mastered' && cls !== 'mastered') return false;
     }
-    if(depthVal){
-      depthVal.style.opacity = useFullChain ? '0.45' : '';
-      depthVal.textContent = useFullChain ? '∞' : String(focusDepth);
-    }
-    if(focusIdx !== null) applyFocus();
-  }
-  // Cover both `input` (live drag) and `change` (commit) — some browser/OS
-  // combinations emit only one of the two reliably for <input type="range">.
-  depthSlider.addEventListener('input', onDepthChange);
-  depthSlider.addEventListener('change', onDepthChange);
-  if(fullChainCheckbox){
-    fullChainCheckbox.addEventListener('change', onFullChainChange);
+    return true;
   }
 
-  // Undirected k-hop BFS: walks the graph treating prereq direction as
-  // bidirectional. The previous version did two independent directed walks
-  // (inAdj-only and outAdj-only) and unioned the keep sets, which made
-  // "depth implies connection" technically true (focus is an articulation
-  // point) but visually wrong: kept nodes from the upstream half had no
-  // rendered edges to kept nodes from the downstream half, so the
-  // neighborhood appeared as discontinuous dust at depth 3+.
-  //
-  // Undirected expansion gives a single connected component whose every
-  // visible edge can be traced back to focus through the kept set.
-  function bfsUndirected(startIdx, k){
-    const hop = new Map(); hop.set(startIdx, 0);
-    let frontier = [startIdx];
-    for(let d = 1; d <= k; d++){
-      const next = [];
-      for(const u of frontier){
-        for(const v of inAdj[u]){
-          if(hop.has(v)) continue;
-          hop.set(v, d); next.push(v);
-        }
-        for(const v of outAdj[u]){
-          if(hop.has(v)) continue;
-          hop.set(v, d); next.push(v);
-        }
-      }
-      frontier = next;
-      if(frontier.length === 0) break;
+  function restyle(){
+    const hasFocus = focusIdx !== null;
+    focusDirect = new Set();
+    focusChain = new Set();
+    const req = new Set(), lead = new Set();
+    if(hasFocus){
+      for(const p of inAdj[focusIdx]){ req.add(p); focusDirect.add(p); }
+      for(const c of outAdj[focusIdx]){ lead.add(c); focusDirect.add(c); }
+      if(focusScope === 'chain') focusChain = Core.prerequisiteClosure(inAdj, focusIdx);
     }
-    return hop;
+    nodes.forEach((n, i) => {
+      const cl = nodeEls[i].classList;
+      const isFocus = i === focusIdx;
+      const isReq = req.has(i), isLead = lead.has(i) && focusScope === 'direct';
+      const inChain = focusChain.has(i) && !isReq;
+      const kept = !hasFocus || isFocus || isReq || isLead || inChain;
+      cl.toggle('focus', isFocus);
+      cl.toggle('req', isReq);
+      cl.toggle('lead', isLead);
+      cl.toggle('chain', inChain);
+      cl.toggle('match', matchSet.has(i));
+      dimmed[i] = hasFocus ? !kept : !passesFilters(n);
+      cl.toggle('dim', !!dimmed[i]);
+    });
+    topicLit = topicGroups.map(g => g.idx.some(i => !dimmed[i]));
+    stage.classList.toggle('has-focus', hasFocus);
+    if(!hasFocus){
+      edges.forEach((e, i) => {
+        edgeEls[i].classList.toggle('dim', !!(dimmed[e.from] || dimmed[e.to]));
+      });
+    }
+    drawFocusEdges(req, lead);
+    updateClearAll();
+    chromeCache = null;
+    requestView();
   }
 
-  // Full upstream dependency chain: every prereq of the focused node,
-  // recursively upstream via inAdj. No depth limit. The graph is a DAG
-  // so the BFS terminates without a cycle guard beyond the visited set.
-  //
-  // Strictly UPSTREAM. Consumers (concepts that depend on the focused
-  // node) are NOT part of "the dependency chain" — they're the reverse
-  // direction. "If you know this concept, you implicitly know every
-  // prereq it rests on" — that's what this returns. What this concept
-  // is USED for is a separate question, surfaced via the
-  // {focus-card.degOut} count and ↗ page link.
-  function bfsFullChain(startIdx){
-    const set = new Map(); set.set(startIdx, 0);
-    const queue = [startIdx];
-    while(queue.length){
-      const u = queue.shift();
-      for(const v of inAdj[u]){
-        if(set.has(v)) continue;
-        set.set(v, 1); queue.push(v);
+  // The focused concept's links, drawn over the faded base edges.
+  function drawFocusEdges(req, lead){
+    while(focusLayer.firstChild) focusLayer.removeChild(focusLayer.firstChild);
+    if(focusIdx === null) return;
+    const frag = document.createDocumentFragment();
+    const add = (from, to, cls, marker) => {
+      const a = nodes[from], b = nodes[to];
+      const p = document.createElementNS(NS, 'path');
+      const mx = (a.dx + b.dx) / 2, my = (a.dy + b.dy) / 2;
+      p.setAttribute('d', `M${a.dx},${a.dy}L${mx},${my}L${b.dx},${b.dy}`);
+      p.setAttribute('class', 'fedge ' + cls);
+      p.setAttribute('marker-mid', `url(#${marker})`);
+      frag.appendChild(p);
+    };
+    if(focusScope === 'chain'){
+      const inSet = new Set([focusIdx, ...focusChain]);
+      for(const e of edges){
+        if(!inSet.has(e.to) || !inSet.has(e.from)) continue;
+        add(e.from, e.to, e.to === focusIdx ? 'req' : 'chain', 'mm-arrow-req');
       }
+    } else {
+      for(const p of req) add(p, focusIdx, 'req', 'mm-arrow-req');
+      for(const c of lead) add(focusIdx, c, 'lead', 'mm-arrow-lead');
     }
-    return set;
+    focusLayer.appendChild(frag);
+  }
+
+  // Camera that shows the focused concept with what it needs and leads to
+  // (or its whole chain), never zoomed in past a comfortable reading level.
+  function focusView(){
+    const set = [focusIdx, ...(focusScope === 'chain' ? focusChain : focusDirect)];
+    const pts = set.map(i => ({ x: nodes[i].dx, y: nodes[i].dy }));
+    const b = Core.boxOf(pts);
+    const n = nodes[focusIdx], half = 90;
+    b.x0 = Math.min(b.x0, n.dx - half); b.x1 = Math.max(b.x1, n.dx + half);
+    b.y0 = Math.min(b.y0, n.dy - half); b.y1 = Math.max(b.y1, n.dy + half);
+    return Core.fitView(b, viewRect(), 50, null, 2.4);
+  }
+
+  function selectNode(idx, { fly = false, focusPanel = false } = {}){
+    focusIdx = idx;
+    restyle();
+    renderPanel();
+    syncFocusToUrl();
+    if(fly) flyTo(focusView(), 560);
+    if(focusPanel) document.getElementById('fc-title')?.focus({ preventScroll: true });
+  }
+  function clearFocus(){
+    if(focusIdx === null) return;
+    focusIdx = null;
+    focusScope = 'direct';
+    focusCard.hidden = true;
+    stage.classList.remove('has-panel');
+    restyle();
+    syncFocusToUrl();
   }
 
   // Reflect the current focus into the URL so a focused state is shareable
-  // and survives reloads. Skipped on file:// (history.replaceState throws
-  // SecurityError there).
+  // and survives reloads — and so Back from the topic page returns to it.
+  // Skipped on file:// (history.replaceState throws SecurityError there).
   function syncFocusToUrl(){
     if(location.protocol === 'file:') return;
     try {
@@ -1241,387 +1490,471 @@
       // captures the state. Drop it here so clearing focus can't leave a stale
       // ?capstone= that would refocus on reload/share (state divergence).
       params.delete('capstone');
-      if(focusIdx === null){
-        params.delete('focus');
-      } else {
-        params.set('focus', nodes[focusIdx].id);
-      }
+      if(focusIdx === null) params.delete('focus');
+      else params.set('focus', nodes[focusIdx].id);
       const qs = params.toString();
-      const url = location.pathname + (qs ? '?' + qs : '') + location.hash;
-      history.replaceState(null, '', url);
+      history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
     } catch(_) { /* sandboxed iframe etc. — ignore */ }
   }
 
-  function applyFocus(){
-    const reachable = useFullChain
-      ? bfsFullChain(focusIdx)
-      : bfsUndirected(focusIdx, focusDepth);
-    const keep = reachable; // Set-like via Map.has
-
-    nodes.forEach((n, i) => {
-      const el = nodeEls[i];
-      el.classList.remove('focus','dim');
-      if(i === focusIdx) el.classList.add('focus');
-      else if(!keep.has(i)) el.classList.add('dim');
-    });
-    edges.forEach((e, i) => {
-      const ln = edgeEls[i];
-      ln.classList.remove('focus','in','out','dim','near');
-      const fromKept = keep.has(e.from);
-      const toKept = keep.has(e.to);
-      if(e.to === focusIdx && fromKept){
-        ln.classList.add('focus','in');
-      } else if(e.from === focusIdx && toKept){
-        ln.classList.add('focus','out');
-      } else if(fromKept && toKept){
-        // Internal neighborhood edge — visible at moderate strength so the
-        // depth-N reach renders as a connected region, not a dust cloud.
-        ln.classList.add('near');
-      } else {
-        ln.classList.add('dim');
-      }
-    });
-    showFocusCard(focusIdx, keep.size - 1);
-    syncFocusToUrl();
-  }
-  function clearFocus(){
-    focusIdx = null;
-    nodes.forEach((_, i) => nodeEls[i].classList.remove('focus','dim'));
-    edges.forEach((_, i) => edgeEls[i].classList.remove('focus','in','out','dim','near'));
-    hideFocusCard();
-    syncFocusToUrl();
-  }
-
+  // ---------- details panel ----------
   const focusCard = document.getElementById('focus-card');
-  function showFocusCard(idx, neighborhoodCount){
-    const n = nodes[idx];
-    const m = masteryClassFor(n.id);
-    const masteryLabel = m === 'mastered' ? '✓ mastered' : m === 'ready' ? 'ready' : 'locked';
-    focusCard.innerHTML = `
-      <div class="fcap">${escHtml(n.section)}${n.isCap ? ' · capstone goal' : ''}</div>
-      <h3>${escHtml(n.title)}</h3>
-      <div class="ftopic">${escHtml(n.topicTitle)} <span style="color:var(--mute)">·</span> <span style="color:var(--${masteryClassFor(n.id) === 'mastered' ? 'green' : masteryClassFor(n.id) === 'ready' ? 'yellow' : 'mute'})">${masteryLabel}</span></div>
-      <div class="fblurb">${escHtml(n.blurb)}</div>
-      <div class="fdeg">
-        <span><b>${n.degIn}</b> prereqs</span>
-        <span><b>${n.degOut}</b> consumers</span>
-        <span><b>${neighborhoodCount}</b> in ${useFullChain ? 'full chain' : focusDepth + '-hop neighborhood'}</span>
-      </div>
-      <div class="factions">
-        <a href="./${escHtml(n.topicPage)}#${escHtml(n.anchor)}" target="_blank" rel="noopener">open ↗</a>
-        <button data-action="toggle-mastery">toggle v1 mastery</button>
-        <button data-action="clear-focus">clear focus</button>
-      </div>
-    `;
-    focusCard.hidden = false;
-    whenKatexReady(() => renderKatex(focusCard));
-  }
-  function hideFocusCard(){ focusCard.hidden = true; }
-
-  focusCard.addEventListener('click', (ev) => {
-    const btn = ev.target.closest('[data-action]');
-    if(!btn) return;
-    if(focusIdx === null) return;
-    if(btn.dataset.action === 'toggle-mastery'){
-      toggleMasteryFor(focusIdx);
-    } else if(btn.dataset.action === 'clear-focus'){
-      clearFocus();
-    }
-  });
-
-  // ---------- tooltip (hover) ----------
-  const tooltip = document.getElementById('tooltip');
-  function showTooltip(idx, ev){
-    const n = nodes[idx];
-    tooltip.innerHTML = `
-      <div class="ttitle">${escHtml(n.title)}</div>
-      <div class="ttopic">${escHtml(n.topicTitle)} · ${escHtml(n.section)}</div>
-      <div class="tdeg"><b>${n.degIn}</b> prereqs · <b>${n.degOut}</b> consumers${n.isCap ? ' · capstone' : ''}</div>
-    `;
-    const rect = stage.getBoundingClientRect();
-    let tx = ev.clientX - rect.left + 14;
-    let ty = ev.clientY - rect.top + 12;
-    tooltip.style.display = 'block';
-    // measure then clamp to stage bounds
-    const tw = tooltip.offsetWidth, th = tooltip.offsetHeight;
-    if(tx + tw > rect.width) tx = ev.clientX - rect.left - tw - 14;
-    if(ty + th > rect.height) ty = ev.clientY - rect.top - th - 12;
-    tooltip.style.left = tx + 'px';
-    tooltip.style.top = ty + 'px';
-    whenKatexReady(() => renderKatex(tooltip));
-  }
-  function hideTooltip(){ tooltip.style.display = 'none'; }
-
-  // ---------- node interactions ----------
   function escHtml(s){
     return String(s == null ? '' : s)
       .replace(/&/g,'&amp;').replace(/</g,'&lt;')
       .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
-
-  nodeLayer.addEventListener('pointerover', (ev) => {
-    const g = ev.target.closest('.node');
-    if(!g) return;
-    showTooltip(parseInt(g.dataset.idx, 10), ev);
-  });
-  nodeLayer.addEventListener('pointermove', (ev) => {
-    const g = ev.target.closest('.node');
-    if(!g) return;
-    // re-position only (tooltip already showing)
-    if(tooltip.style.display === 'block'){
-      const rect = stage.getBoundingClientRect();
-      let tx = ev.clientX - rect.left + 14;
-      let ty = ev.clientY - rect.top + 12;
-      const tw = tooltip.offsetWidth, th = tooltip.offsetHeight;
-      if(tx + tw > rect.width) tx = ev.clientX - rect.left - tw - 14;
-      if(ty + th > rect.height) ty = ev.clientY - rect.top - th - 12;
-      tooltip.style.left = tx + 'px';
-      tooltip.style.top = ty + 'px';
+  function linkList(list, name){
+    if(!list.length) return '';
+    const sorted = list.slice().sort((a, b) => plainTitle(nodes[a].title).localeCompare(plainTitle(nodes[b].title)));
+    return `<ul data-list="${name}">` + sorted.map(i => {
+      const m = nodes[i];
+      const where = m.topicId === nodes[focusIdx].topicId ? 'same topic' : escHtml(m.topicTitle);
+      return `<li><button type="button" data-focus="${i}"><span class="lt">${escHtml(m.title)}</span><span class="lm">${where}</span></button></li>`;
+    }).join('') + '</ul>';
+  }
+  function stateLine(n){
+    const m = masteryClassFor(n.id);
+    if(m === 'mastered') return ['mastered', '✓ You have mastered this'];
+    const ps = inAdj[nodeIndex.get(n.id)];
+    if(m === 'ready') return ['ready', ps.length ? 'Ready to learn — you have mastered everything it needs' : 'Ready to learn — a starting point'];
+    if(!window.MVProgress) return ['', ''];
+    const left = ps.filter(p => !MVProgress.isMastered(nodes[p].id, 'v1')).length;
+    return ['locked', `Not unlocked yet — ${left} of ${ps.length} prerequisite${ps.length === 1 ? '' : 's'} still to master`];
+  }
+  function renderPanel(){
+    const n = nodes[focusIdx];
+    const [stCls, stText] = stateLine(n);
+    const needs = inAdj[focusIdx], leads = outAdj[focusIdx];
+    const mastered = window.MVProgress && MVProgress.isMastered(n.id, 'v1');
+    const chainTopics = new Set([...focusChain].map(i => nodes[i].topicId)).size;
+    focusCard.innerHTML = `
+      <button type="button" class="mm-close" data-action="close" aria-label="Close details">×</button>
+      <div class="fcap"><i class="sw" style="background:${n.color}"></i>${escHtml(n.section)}${n.isCap ? ' · capstone goal' : ''}</div>
+      <h2 id="fc-title" tabindex="-1">${escHtml(n.title)}</h2>
+      <div class="ftopic">in <b>${escHtml(n.topicTitle)}</b></div>
+      ${stText ? `<div class="fstate ${stCls}">${escHtml(stText)}</div>` : ''}
+      <p class="fblurb">${escHtml(n.blurb)}</p>
+      <a class="mm-read" href="./${escHtml(n.topicPage)}#${escHtml(n.anchor)}">Read it in ${escHtml(n.topicTitle)} →</a>
+      <div class="mm-scope" role="group" aria-label="Show on the map">
+        <button type="button" data-scope="direct" aria-pressed="${focusScope === 'direct'}">Direct links</button>
+        <button type="button" data-scope="chain" aria-pressed="${focusScope === 'chain'}">Everything it builds on</button>
+      </div>
+      ${focusScope === 'chain'
+        ? `<p class="fchain">${focusChain.size ? `All ${focusChain.size} concepts it builds on, from ${chainTopics} topic${chainTopics === 1 ? '' : 's'}, are lit up on the map.` : 'It builds on nothing else in the notebook.'}</p>`
+        : ''}
+      <h3><span class="line-key" aria-hidden="true"></span>Needs first <span class="cnt">(${needs.length})</span></h3>
+      ${needs.length ? linkList(needs, 'needs') : '<p class="none">Nothing — it is a starting point.</p>'}
+      <h3><span class="line-key lead" aria-hidden="true"></span>Leads to <span class="cnt">(${leads.length})</span></h3>
+      ${leads.length ? linkList(leads, 'leads') : '<p class="none">Nothing in the notebook builds on it yet.</p>'}
+      ${window.MVProgress ? `<button type="button" class="mm-quiet" data-action="toggle-mastery">${mastered ? 'Unmark as mastered' : 'Mark as mastered'}</button>` : ''}
+    `;
+    focusCard.hidden = false;
+    focusCard.scrollTop = 0;
+    stage.classList.add('has-panel');
+    chromeCache = null;
+    whenKatexReady(() => { renderKatex(focusCard); chromeCache = null; requestView(); });
+  }
+  focusCard.addEventListener('click', (ev) => {
+    const t = ev.target.closest('[data-focus],[data-scope],[data-action]');
+    if(!t || focusIdx === null) return;
+    // Activated from the keyboard (detail 0): keep the reader's place by
+    // moving focus to the new heading; a mouse or tap leaves focus alone.
+    if(t.dataset.focus){
+      selectNode(parseInt(t.dataset.focus, 10), { fly: true, focusPanel: ev.detail === 0 });
+    } else if(t.dataset.scope){
+      focusScope = t.dataset.scope;
+      restyle();
+      renderPanel();
+      flyTo(focusView(), 480);
+      focusCard.querySelector(`[data-scope="${focusScope}"]`)?.focus();
+    } else if(t.dataset.action === 'close'){
+      clearFocus();
+      stage.focus({ preventScroll: true });
+    } else if(t.dataset.action === 'toggle-mastery'){
+      toggleMasteryFor(focusIdx);
     }
   });
-  nodeLayer.addEventListener('pointerout', (ev) => {
-    if(ev.relatedTarget && ev.relatedTarget.closest && ev.relatedTarget.closest('.node')) return;
-    hideTooltip();
-  });
-  nodeLayer.addEventListener('click', (ev) => {
-    const g = ev.target.closest('.node');
-    if(!g) return;
-    // A just-completed drag fires a trailing click — swallow it so dragging a
-    // node to reposition it doesn't also toggle its focus.
-    if(suppressNodeClick){ suppressNodeClick = false; return; }
-    const idx = parseInt(g.dataset.idx, 10);
-    if(ev.metaKey || ev.ctrlKey){
-      toggleMasteryFor(idx);
-      return;
-    }
-    if(focusIdx === idx){ clearFocus(); return; }
-    focusIdx = idx;
-    applyFocus();
-  });
-  nodeLayer.addEventListener('dblclick', (ev) => {
-    const g = ev.target.closest('.node');
-    if(!g) return;
-    const idx = parseInt(g.dataset.idx, 10);
-    const n = nodes[idx];
-    window.open(`./${n.topicPage}#${n.anchor}`, '_blank', 'noopener');
-  });
 
-  // ---------- node drag-to-reposition ----------
-  // The layout is static + cached, so dragging is just: update the node's
-  // data-space x/y, move its <g> and the edges that touch it, and persist to
-  // the layout cache. A small movement threshold distinguishes a drag from a
-  // focus click (the trailing click is swallowed via suppressNodeClick). The
-  // `reseed` button restores a fresh force layout if you want to start over.
+  // ---------- tooltip (mouse hover) ----------
+  const tooltip = document.getElementById('tooltip');
+  let tipIdx = null;
+  function showTooltip(idx, sx, sy){
+    if(tipIdx !== idx){
+      const n = nodes[idx];
+      tooltip.innerHTML = `<div class="ttitle">${escHtml(n.title)}</div>
+        <div class="ttopic">${escHtml(n.topicTitle)} · ${escHtml(n.section)}</div>`;
+      whenKatexReady(() => renderKatex(tooltip));
+      tipIdx = idx;
+    }
+    tooltip.style.display = 'block';
+    let tx = sx + 14, ty = sy + 12;
+    const tw = tooltip.offsetWidth, th = tooltip.offsetHeight;
+    if(tx + tw > stageW) tx = sx - tw - 14;
+    if(ty + th > stageH) ty = sy - th - 12;
+    tooltip.style.left = tx + 'px';
+    tooltip.style.top = ty + 'px';
+  }
+  function hideTooltip(){ tooltip.style.display = 'none'; tipIdx = null; }
+
+  // ---------- pointer input on the map ----------
+  // Every gesture is handled on the stage and nodes are found by distance,
+  // not by hitting the drawn dot: dots are 4–11 px, but a click within
+  // ~12 px (a tap within ~22 px) of one picks it. Pointer events that start
+  // on overlay chrome (.mm-ui, landmarks) are left alone — capturing them
+  // would retarget their clicks to the stage.
+  function stagePoint(ev){
+    const r = stage.getBoundingClientRect();
+    return { x: ev.clientX - r.left, y: ev.clientY - r.top };
+  }
+  function pickNode(sx, sy, slop){
+    const k = viewT.k, ns = Core.nodeScale(k);
+    let best = null, bestD = Infinity;
+    for(let i = 0; i < nodes.length; i++){
+      const n = nodes[i];
+      const dx = n.dx * k + viewT.x - sx, dy = n.dy * k + viewT.y - sy;
+      const d = Math.hypot(dx, dy) - nodeRadius(n) * ns;
+      if(d < bestD){ bestD = d; best = i; }
+    }
+    return bestD <= slop ? best : null;
+  }
   const edgesByNode = nodes.map(() => []);
   edges.forEach((e, i) => { edgesByNode[e.from].push(i); edgesByNode[e.to].push(i); });
-  // Client px → viewBox coords (clientToViewbox is private to wirePanZoom, so
-  // replicate it here from the IIFE-global STAGE_W/STAGE_H + stage rect).
-  function clientToVB(cx, cy){
-    const r = stage.getBoundingClientRect();
-    return { x: (cx - r.left) * STAGE_W / r.width, y: (cy - r.top) * STAGE_H / r.height };
-  }
-  let nodeDrag = null;
-  let suppressNodeClick = false;
-  function moveTouchingEdges(idx){
-    for(const ei of edgesByNode[idx]){
-      const e = edges[ei], a = nodes[e.from], b = nodes[e.to], ln = edgeEls[ei];
-      ln.setAttribute('x1', a.x); ln.setAttribute('y1', a.y);
-      ln.setAttribute('x2', b.x); ln.setAttribute('y2', b.y);
-    }
-  }
-  nodeLayer.addEventListener('pointerdown', (ev) => {
-    const g = ev.target.closest('.node'); if(!g) return;
-    if(ev.pointerType === 'mouse' && ev.button !== 0) return;
-    if(ev.metaKey || ev.ctrlKey) return;          // reserve cmd/ctrl-click for mastery toggle
-    suppressNodeClick = false;                     // fresh interaction — clear any stale flag
-    const idx = parseInt(g.dataset.idx, 10);
-    const vb = clientToVB(ev.clientX, ev.clientY);
-    // cx0/cy0 are the start in CLIENT px so the drag-vs-click threshold is
-    // zoom-invariant; the node itself moves in data space (vbx/vby ÷ k).
-    nodeDrag = { idx, vbx: vb.x, vby: vb.y, nx0: nodes[idx].x, ny0: nodes[idx].y,
-      cx0: ev.clientX, cy0: ev.clientY, moved: false, pid: ev.pointerId };
-    try { g.setPointerCapture(ev.pointerId); } catch {}
-    ev.stopPropagation();                          // don't let the stage start a pan
-  });
-  nodeLayer.addEventListener('pointermove', (ev) => {
-    if(!nodeDrag || ev.pointerId !== nodeDrag.pid) return;
-    if(!nodeDrag.moved && Math.hypot(ev.clientX - nodeDrag.cx0, ev.clientY - nodeDrag.cy0) > 4){
-      nodeDrag.moved = true; stage.classList.add('dragging'); hideTooltip();
-    }
-    if(nodeDrag.moved){
-      const vb = clientToVB(ev.clientX, ev.clientY);
-      const ddx = (vb.x - nodeDrag.vbx) / viewT.k; // viewBox delta → data-space delta
-      const ddy = (vb.y - nodeDrag.vby) / viewT.k;
-      const n = nodes[nodeDrag.idx];
-      n.x = nodeDrag.nx0 + ddx; n.y = nodeDrag.ny0 + ddy;
-      nodeEls[nodeDrag.idx].setAttribute('transform', `translate(${n.x},${n.y})`);
-      moveTouchingEdges(nodeDrag.idx);
-      ev.stopPropagation();
-    }
-  });
-  // Only a pointerUP after a real move suppresses the trailing click. A
-  // pointercancel produces no click, so it must NOT leave the flag set (it
-  // would otherwise eat the user's next legitimate node click).
-  function endNodeDrag(setSuppress){
-    if(!nodeDrag) return;
-    if(nodeDrag.moved){ saveCachedLayout(); cullLabels(); if(setSuppress) suppressNodeClick = true; }
-    stage.classList.remove('dragging');
-    nodeDrag = null;
-  }
-  nodeLayer.addEventListener('pointerup', () => endNodeDrag(true));
-  nodeLayer.addEventListener('pointercancel', () => endNodeDrag(false));
 
-  // ---------- draggable focus card (pin it where you want; desktop) ----------
-  // On mobile the card is a fixed bottom sheet, so dragging is disabled there.
-  let cardDrag = null;
-  focusCard.addEventListener('pointerdown', (ev) => {
-    if(window.matchMedia('(max-width:720px)').matches) return;
-    if(ev.target.closest('a, button, [data-action]')) return;   // leave the controls clickable
+  const pointers = new Map();
+  let gesture = null;      // single-pointer press: { sx, sy, node, moved, view, nodeStart, touch }
+  let pinchState = null;   // { dist, k, anchor }
+  let lastTap = { t: 0, node: null };
+  const slopFor = (ev) => (ev.pointerType === 'mouse' ? 10 : 22);
+  const onChrome = (ev) => !!ev.target.closest('.mm-ui');
+
+  stage.addEventListener('pointerdown', (ev) => {
+    const fromLandmark = !!ev.target.closest(NAME_SEL);
+    if(onChrome(ev) || !(fromLandmark || ev.target.closest('svg'))) return;
     if(ev.pointerType === 'mouse' && ev.button !== 0) return;
-    const r = focusCard.getBoundingClientRect();
-    cardDrag = { dx: ev.clientX - r.left, dy: ev.clientY - r.top, pid: ev.pointerId };
-    focusCard.style.right = 'auto'; focusCard.style.bottom = 'auto';
-    focusCard.classList.add('dragging');
-    try { focusCard.setPointerCapture(ev.pointerId); } catch {}
+    stopFlight();
+    closePopovers();
+    hideTooltip();
+    const p = stagePoint(ev);
+    pointers.set(ev.pointerId, p);
+    // No capture for a press on a name: capture would retarget its click.
+    if(!fromLandmark) try { stage.setPointerCapture(ev.pointerId); } catch {}
+    if(pointers.size === 2){
+      const [a, b] = [...pointers.values()];
+      const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+      pinchState = { dist: Math.hypot(a.x - b.x, a.y - b.y) || 1, k: viewT.k,
+        anchor: { x: (mid.x - viewT.x) / viewT.k, y: (mid.y - viewT.y) / viewT.k } };
+      if(gesture) gesture.moved = true;   // a pinch is never a tap
+    } else if(pointers.size === 1){
+      const node = fromLandmark ? null : pickNode(p.x, p.y, slopFor(ev));
+      // Dragging moves a dot only when the press lands on the dot itself (a
+      // tap's generous slop would make every drag on the dense overview
+      // grab a dot instead of panning), and never on touch, where one finger
+      // must always pan.
+      const onDot = node !== null && pickNode(p.x, p.y, 2) === node;
+      gesture = { sx: p.x, sy: p.y, node, moved: false, view: { ...viewT }, touch: ev.pointerType !== 'mouse', fromLandmark,
+        dragsNode: onDot && ev.pointerType !== 'touch' && !(ev.metaKey || ev.ctrlKey),
+        nodeStart: node !== null ? { x: nodes[node].x, y: nodes[node].y } : null };
+    }
+  });
+  stage.addEventListener('pointermove', (ev) => {
+    const p = stagePoint(ev);
+    if(!pointers.has(ev.pointerId)){
+      // Hover: tooltip + pointer cursor near a dot (mouse only).
+      if(ev.pointerType !== 'mouse' || onChrome(ev) || !ev.target.closest('svg')){ hideTooltip(); stage.classList.remove('over-node'); return; }
+      const idx = pickNode(p.x, p.y, 10);
+      // The pointer cursor promises "click picks this"; grabbing (pan) stays
+      // the cursor elsewhere.
+      stage.classList.toggle('over-node', idx !== null);
+      if(idx !== null) showTooltip(idx, p.x, p.y); else hideTooltip();
+      return;
+    }
+    pointers.set(ev.pointerId, p);
+    if(pointers.size === 2 && pinchState){
+      const [a, b] = [...pointers.values()];
+      const dist = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+      const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+      const k = Core.clampK(pinchState.k * dist / pinchState.dist);
+      viewT = { x: mid.x - pinchState.anchor.x * k, y: mid.y - pinchState.anchor.y * k, k };
+      requestView();
+      return;
+    }
+    if(!gesture || pointers.size !== 1) return;
+    const dx = p.x - gesture.sx, dy = p.y - gesture.sy;
+    if(!gesture.moved && Math.hypot(dx, dy) > (gesture.touch ? 8 : 4)){
+      gesture.moved = true;
+      stage.classList.add('dragging');
+    }
+    if(!gesture.moved) return;
+    if(gesture.dragsNode){
+      // Move the dot: display-space delta → data-space delta (the map may be
+      // shown rotated), then redraw it and its edges.
+      const d = Core.displayDeltaToData(dx / viewT.k, dy / viewT.k, portrait);
+      const i = gesture.node, n = nodes[i];
+      n.x = gesture.nodeStart.x + d.x; n.y = gesture.nodeStart.y + d.y;
+      const pd = Core.toDisplay(n.x, n.y, portrait, STAGE_H);
+      n.dx = pd.x; n.dy = pd.y;
+      nodeEls[i].setAttribute('transform', `translate(${n.dx},${n.dy})`);
+      for(const ei of edgesByNode[i]){
+        const e = edges[ei], a = nodes[e.from], b = nodes[e.to], ln = edgeEls[ei];
+        ln.setAttribute('x1', a.dx); ln.setAttribute('y1', a.dy);
+        ln.setAttribute('x2', b.dx); ln.setAttribute('y2', b.dy);
+      }
+      if(focusIdx !== null && (i === focusIdx || focusDirect.has(i) || focusChain.has(i))) restyle();
+    } else {
+      viewT = { x: gesture.view.x + dx, y: gesture.view.y + dy, k: viewT.k };
+      requestView();
+    }
+  });
+  function endPointer(ev, cancelled){
+    if(!pointers.has(ev.pointerId)) return;
+    pointers.delete(ev.pointerId);
+    try { stage.releasePointerCapture(ev.pointerId); } catch {}
+    if(pointers.size < 2) pinchState = null;
+    if(pointers.size > 0){
+      // One finger lifted from a pinch: carry on panning from here.
+      const p = [...pointers.values()][0];
+      if(gesture) Object.assign(gesture, { sx: p.x, sy: p.y, view: { ...viewT }, dragsNode: false });
+      return;
+    }
+    stage.classList.remove('dragging');
+    const g = gesture; gesture = null;
+    if(!g || cancelled) return;
+    if(g.fromLandmark){
+      // Released over a name after a drag: its click must not fly.
+      if(g.moved){ suppressNameClick = true; setTimeout(() => { suppressNameClick = false; }, 0); }
+      return;
+    }
+    if(g.moved){
+      if(g.dragsNode){ saveCachedLayout(); recomputeGroups(); requestView(); }
+      return;
+    }
+    // A tap or click.
+    if(g.node === null){ clearFocus(); return; }
+    if(ev.metaKey || ev.ctrlKey){ toggleMasteryFor(g.node); return; }
+    const now = performance.now();
+    if(!g.touch && lastTap.node === g.node && now - lastTap.t < 400){
+      const n = nodes[g.node];
+      location.href = `./${n.topicPage}#${n.anchor}`;
+      return;
+    }
+    lastTap = { t: now, node: g.node };
+    if(g.node !== focusIdx) selectNode(g.node);
+  }
+  stage.addEventListener('pointerup', (ev) => endPointer(ev, false));
+  stage.addEventListener('pointercancel', (ev) => endPointer(ev, true));
+  stage.addEventListener('pointerleave', (ev) => { if(ev.pointerType === 'mouse' && !pointers.size){ hideTooltip(); stage.classList.remove('over-node'); } });
+
+  // Wheel: Ctrl/⌘ + wheel (and a trackpad pinch, which the browser reports
+  // as a ctrl-wheel) zooms; a plain wheel scrolls the page as on any other
+  // page, with a hint saying how to zoom. The map fills the window, so a
+  // plain-wheel zoom would leave no way to scroll down to what is below it.
+  const wheelHint = document.getElementById('wheel-hint');
+  let hintTimer = 0;
+  function showWheelHint(){
+    wheelHint.hidden = false;
+    clearTimeout(hintTimer);
+    hintTimer = setTimeout(() => { wheelHint.hidden = true; }, 1800);
+  }
+  stage.addEventListener('wheel', (ev) => {
+    if(onChrome(ev)) return;
+    if(!(ev.ctrlKey || ev.metaKey)){ showWheelHint(); return; }
     ev.preventDefault();
-    ev.stopPropagation();   // the card is a child of .stage — don't also start a background pan
+    const p = stagePoint(ev);
+    const dy = Math.max(-150, Math.min(150, ev.deltaMode === 1 ? ev.deltaY * 33 : ev.deltaY));
+    zoomBy(Math.exp(-dy * 0.0035), p.x, p.y);
+  }, { passive: false });
+
+  document.getElementById('zoom-in').addEventListener('click', () => zoomBy(1.6));
+  document.getElementById('zoom-out').addEventListener('click', () => zoomBy(1 / 1.6));
+  document.getElementById('zoom-fit').addEventListener('click', () => flyTo(fitAllView(), 480));
+
+  // Keyboard on the focused map: arrows pan, + / − zoom, 0 shows everything.
+  stage.addEventListener('keydown', (ev) => {
+    if(ev.target !== stage) return;
+    const step = ev.shiftKey ? 240 : 80;
+    const pan = { ArrowLeft: [step, 0], ArrowRight: [-step, 0], ArrowUp: [0, step], ArrowDown: [0, -step] }[ev.key];
+    if(pan){
+      ev.preventDefault();
+      flyTo({ x: viewT.x + pan[0], y: viewT.y + pan[1], k: viewT.k }, 120);
+    } else if(ev.key === '+' || ev.key === '='){ ev.preventDefault(); zoomBy(1.4); }
+    else if(ev.key === '-' || ev.key === '_'){ ev.preventDefault(); zoomBy(1 / 1.4); }
+    else if(ev.key === '0'){ ev.preventDefault(); flyTo(fitAllView(), 400); }
   });
-  focusCard.addEventListener('pointermove', (ev) => {
-    if(!cardDrag || ev.pointerId !== cardDrag.pid) return;
-    const sr = stage.getBoundingClientRect();
-    let left = ev.clientX - sr.left - cardDrag.dx;
-    let top  = ev.clientY - sr.top  - cardDrag.dy;
-    left = Math.max(4, Math.min(left, sr.width  - focusCard.offsetWidth  - 4));
-    top  = Math.max(4, Math.min(top,  sr.height - focusCard.offsetHeight - 4));
-    focusCard.style.left = left + 'px';
-    focusCard.style.top  = top  + 'px';
-  });
-  function endCardDrag(){ if(cardDrag){ cardDrag = null; focusCard.classList.remove('dragging'); } }
-  focusCard.addEventListener('pointerup', endCardDrag);
-  focusCard.addEventListener('pointercancel', endCardDrag);
 
   // ---------- search ----------
   const searchEl = document.getElementById('search');
+  const resultsEl = document.getElementById('search-results');
   const matchInfo = document.getElementById('match-info');
-  function applySearch(){
-    const q = searchEl.value.trim().toLowerCase();
-    if(!q){
-      nodes.forEach((_, i) => nodeEls[i].classList.remove('match'));
-      matchInfo.textContent = '';
-      cullLabels();
-      return;
-    }
-    // Token-AND across title + id + topic, so "cat geo" finds "categorical
-    // geometry" and word order doesn't matter (the old single-substring match
-    // missed multi-word queries). Each whitespace token must appear somewhere
-    // in the combined haystack.
-    const tokens = q.split(/\s+/).filter(Boolean);
-    let n = 0;
-    nodes.forEach((node, i) => {
-      const hay = (node.title + ' ' + node.id + ' ' + node.topicTitle).toLowerCase();
-      const hit = tokens.every(t => hay.includes(t));
-      nodeEls[i].classList.toggle('match', hit);
-      if(hit) n++;
-    });
-    matchInfo.textContent = n + ' match' + (n === 1 ? '' : 'es');
-    // Re-cull so search hits are prioritised in the label-decimation pass.
-    cullLabels();
+  const searchItems = nodes.map(n => ({ id: n.id, title: n.title, topicTitle: n.topicTitle, _ft: Core.fold(n.title) }));
+  const RESULT_LIMIT = 8;
+  let results = [];
+  let activeResult = -1;
+  function runSearch(){
+    const q = searchEl.value.trim();
+    const all = q ? Core.searchConcepts(searchItems, q, nodes.length) : { total: 0, results: [] };
+    matchSet = new Set(all.results);
+    results = all.results.slice(0, RESULT_LIMIT);
+    activeResult = results.length ? 0 : -1;
+    matchInfo.textContent = q ? `${all.total} match${all.total === 1 ? '' : 'es'}` : '';
+    renderResults(q, all.total);
+    restyle();
   }
-  searchEl.addEventListener('input', applySearch);
-
-  // ---------- filters ----------
-  const sectionFilter = document.getElementById('section-filter');
-  const levelFilter = document.getElementById('level-filter');
-  const masteryFilter = document.getElementById('mastery-filter');
-  // Populate section dropdown.
-  for(const s of SECTION_ORDER){
-    const op = document.createElement('option');
-    op.value = s; op.textContent = s;
-    sectionFilter.appendChild(op);
+  function renderResults(q, total){
+    if(!q){ closeResults(); return; }
+    resultsEl.innerHTML = results.map((i, r) => {
+      const n = nodes[i];
+      return `<li role="option" id="sr-${r}" data-idx="${i}" aria-selected="${r === activeResult}">
+        <span class="sr-t">${escHtml(n.title)}</span><span class="sr-m">${escHtml(n.topicTitle)} · ${escHtml(n.section)}</span></li>`;
+    }).join('') + (total === 0
+      ? `<li class="sr-more" role="presentation">No concept matches “${escHtml(q)}”.</li>`
+      : total > results.length ? `<li class="sr-more" role="presentation">${total - results.length} more lit up on the map — keep typing to narrow it down</li>` : '');
+    resultsEl.hidden = false;
+    searchEl.setAttribute('aria-expanded', 'true');
+    searchEl.setAttribute('aria-activedescendant', activeResult >= 0 ? `sr-${activeResult}` : '');
+    whenKatexReady(() => renderKatex(resultsEl));
   }
-  function applyFilters(){
-    const sec = sectionFilter.value;
-    const lvl = levelFilter.value;
-    const m = masteryFilter.value;
-    nodes.forEach((n, i) => {
-      let pass = true;
-      if(sec && n.section !== sec) pass = false;
-      if(lvl && n.level !== lvl) pass = false;
-      if(m){
-        const cls = masteryClassFor(n.id);
-        if(m === 'locked'   && cls) pass = false;
-        if(m === 'ready'    && cls !== 'ready') pass = false;
-        if(m === 'mastered' && cls !== 'mastered') pass = false;
-      }
-      nodeEls[i].classList.toggle('dim', !pass);
-    });
-    // Edges: dim if either endpoint is filtered out.
-    edges.forEach((e, i) => {
-      const a = nodeEls[e.from], b = nodeEls[e.to];
-      const dim = a.classList.contains('dim') || b.classList.contains('dim');
-      edgeEls[i].classList.toggle('dim', dim);
-    });
+  function closeResults(){
+    resultsEl.hidden = true;
+    searchEl.setAttribute('aria-expanded', 'false');
+    searchEl.removeAttribute('aria-activedescendant');
   }
-  sectionFilter.addEventListener('change', applyFilters);
-  levelFilter.addEventListener('change', applyFilters);
-  masteryFilter.addEventListener('change', applyFilters);
-
-  // ---------- buttons ----------
-  document.getElementById('reset-view').addEventListener('click', () => {
-    resetView();
-    clearFocus();
-    sectionFilter.value = ''; levelFilter.value = ''; masteryFilter.value = '';
-    searchEl.value = ''; applySearch(); applyFilters();
-  });
-  document.getElementById('reseed-layout').addEventListener('click', async () => {
-    clearCachedLayout();
-    document.getElementById('loading').style.display = 'flex';
-    await runLayout(/* forceRecompute */ true);
-    // runLayout mutates n.x / n.y on every node; without these two calls the
-    // SVG keeps the old transforms and reseed visually does nothing until
-    // the next reload. Sync edge endpoints + node transforms with the
-    // freshly-settled positions, then drop the loading overlay.
-    syncEdgePositions();
-    syncNodePositions();
-    if(focusIdx !== null) centerViewOn(focusIdx);
-    document.getElementById('loading').style.display = 'none';
-  });
-
-  // Help panel
-  const helpBtn = document.getElementById('help-btn');
-  const helpPanel = document.getElementById('help-panel');
-  function toggleHelp(force){
-    const next = typeof force === 'boolean' ? force : helpPanel.hidden;
-    helpPanel.hidden = !next;
+  function setActiveResult(r){
+    if(!results.length) return;
+    activeResult = (r + results.length) % results.length;
+    resultsEl.querySelectorAll('[role="option"]').forEach((li, j) => li.setAttribute('aria-selected', String(j === activeResult)));
+    searchEl.setAttribute('aria-activedescendant', `sr-${activeResult}`);
+    document.getElementById(`sr-${activeResult}`)?.scrollIntoView({ block: 'nearest' });
   }
-  helpBtn.addEventListener('click', () => toggleHelp());
-  document.addEventListener('click', (ev) => {
-    if(helpPanel.hidden) return;
-    if(ev.target.closest('#help-panel') || ev.target.closest('#help-btn')) return;
-    toggleHelp(false);
-  });
-
-  // ---------- keyboard ----------
-  document.addEventListener('keydown', (ev) => {
-    // Don't intercept keystrokes the user is typing into a form control —
-    // typing `?` into the search box should produce a literal `?` in the
-    // value, not toggle the help panel. Same logic for `/` (vim-style
-    // focus into search), already excluded below.
-    const ae = document.activeElement;
-    const inEditable = ae && (
-      ae === searchEl ||
-      ae.tagName === 'INPUT' ||
-      ae.tagName === 'TEXTAREA' ||
-      ae.isContentEditable
-    );
-    if(ev.key === '/' && !inEditable){
-      ev.preventDefault(); searchEl.focus();
+  // Choosing a result: the map flies to it, the panel opens and keyboard
+  // focus moves to the panel's heading so Tab continues into its links.
+  function chooseResult(i, viaKeyboard){
+    closeResults();
+    searchEl.value = plainTitle(nodes[i].title);
+    matchSet = new Set();
+    matchInfo.textContent = '';
+    selectNode(i, { fly: true, focusPanel: viaKeyboard });
+    if(!viaKeyboard) searchEl.blur();
+  }
+  searchEl.addEventListener('input', runSearch);
+  searchEl.addEventListener('focus', () => { if(searchEl.value.trim() && matchSet.size) renderResults(searchEl.value.trim(), matchSet.size); });
+  searchEl.addEventListener('keydown', (ev) => {
+    if(ev.key === 'ArrowDown'){ ev.preventDefault(); if(resultsEl.hidden) runSearch(); else setActiveResult(activeResult + 1); }
+    else if(ev.key === 'ArrowUp'){ ev.preventDefault(); setActiveResult(activeResult - 1); }
+    else if(ev.key === 'Enter'){
+      ev.preventDefault();
+      if(resultsEl.hidden) runSearch();
+      if(results.length) chooseResult(results[Math.max(0, activeResult)], true);
     } else if(ev.key === 'Escape'){
-      if(!helpPanel.hidden) toggleHelp(false);
-      else clearFocus();
-      searchEl.blur();
+      ev.preventDefault();
+      ev.stopPropagation();
+      if(!resultsEl.hidden) closeResults();
+      else if(searchEl.value){ searchEl.value = ''; runSearch(); }
+      else searchEl.blur();
+    }
+  });
+  // pointerdown keeps focus in the input so the list survives until click.
+  resultsEl.addEventListener('pointerdown', (ev) => ev.preventDefault());
+  resultsEl.addEventListener('click', (ev) => {
+    const li = ev.target.closest('[role="option"]');
+    if(li) chooseResult(parseInt(li.dataset.idx, 10), false);
+  });
+  searchEl.addEventListener('blur', () => setTimeout(closeResults, 0));
+
+  // ---------- popovers: sections (legend + filter), filters, help ----------
+  const popovers = [
+    ['sections-btn', 'sections-panel'], ['filters-btn', 'filters-panel'], ['help-btn', 'help-panel'],
+  ].map(([b, p]) => ({ btn: document.getElementById(b), panel: document.getElementById(p) }));
+  function closePopovers(except){
+    for(const pp of popovers){
+      if(pp === except) continue;
+      pp.panel.hidden = true;
+      pp.btn.setAttribute('aria-expanded', 'false');
+    }
+  }
+  function togglePopover(pp, force){
+    const open = typeof force === 'boolean' ? force : pp.panel.hidden;
+    closePopovers(pp);
+    pp.panel.hidden = !open;
+    pp.btn.setAttribute('aria-expanded', String(open));
+    if(open) closeResults();
+    return open;
+  }
+  for(const pp of popovers) pp.btn.addEventListener('click', () => togglePopover(pp));
+  document.addEventListener('pointerdown', (ev) => {
+    if(ev.target.closest('.mm-pop, .mm-btn')) return;
+    if(!ev.target.closest('#stage')) closePopovers();
+  });
+
+  const sectionsList = document.getElementById('sections-list');
+  const sectionsBtn = document.getElementById('sections-btn');
+  sectionsList.innerHTML = sectionGroups.map(g =>
+    `<li><button type="button" data-section="${escHtml(g.title)}" aria-pressed="false">
+      <i class="sw" style="background:${g.color}"></i><span>${escHtml(g.title)}</span><span class="cnt">${g.idx.length}</span></button></li>`
+  ).join('');
+  function setSectionFilter(title){
+    sectionFilterValue = title;
+    sectionsList.querySelectorAll('[data-section]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.section === title)));
+    sectionsBtn.textContent = title ? `Sections: ${title}` : 'Sections';
+    sectionsBtn.classList.toggle('active', !!title);
+  }
+  sectionsList.addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-section]');
+    if(!b) return;
+    const title = b.dataset.section === sectionFilterValue ? '' : b.dataset.section;
+    clearFocus();
+    setSectionFilter(title);
+    restyle();
+    closePopovers();
+    if(title) flyToSection(title); else flyTo(fitAllView(), 480);
+  });
+
+  const filtersBtn = document.getElementById('filters-btn');
+  function onFilterChange(){
+    const n = (levelFilter.value ? 1 : 0) + (masteryFilter.value ? 1 : 0);
+    filtersBtn.textContent = n ? `Filter (${n})` : 'Filter';
+    filtersBtn.classList.toggle('active', n > 0);
+    clearFocus();
+    restyle();
+  }
+  levelFilter.addEventListener('change', onFilterChange);
+  masteryFilter.addEventListener('change', onFilterChange);
+
+  const clearAllBtn = document.getElementById('clear-all');
+  function updateClearAll(){
+    clearAllBtn.hidden = !(focusIdx !== null || searchEl.value || sectionFilterValue || levelFilter.value || masteryFilter.value);
+  }
+  clearAllBtn.addEventListener('click', () => {
+    searchEl.value = '';
+    matchSet = new Set();
+    closeResults();
+    matchInfo.textContent = '';
+    levelFilter.value = ''; masteryFilter.value = '';
+    setSectionFilter('');
+    onFilterChange();
+    clearFocus();
+    restyle();
+    flyTo(fitAllView(), 480);
+  });
+
+  // ---------- global keys ----------
+  document.addEventListener('keydown', (ev) => {
+    const ae = document.activeElement;
+    const inEditable = ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT' || ae.isContentEditable);
+    if(ev.key === '/' && !inEditable){
+      ev.preventDefault();
+      searchEl.focus();
+      searchEl.select();
     } else if(ev.key === '?' && !inEditable){
-      toggleHelp();
+      togglePopover(popovers[2]);
+    } else if(ev.key === 'Escape'){
+      const open = popovers.find(pp => !pp.panel.hidden);
+      if(open){ closePopovers(); open.btn.focus(); }
+      else if(focusIdx !== null){
+        const wasInPanel = focusCard.contains(ae);
+        clearFocus();
+        if(wasInPanel) stage.focus({ preventScroll: true });
+      }
     }
   });
 
@@ -1641,8 +1974,9 @@
       <span class="stat"><b>${capCount}</b> capstones</span>
       <span class="stat"><b>${masteredCount}</b> mastered</span>
     `;
-    document.getElementById('sub-summary').textContent =
-      `${totalNodes} across ${topicCount} topics`;
+    document.getElementById('sub-summary').innerHTML =
+      `<b>${totalNodes.toLocaleString('en')}</b> concepts in <b>${topicCount}</b> topics` +
+      (masteredCount ? ` · you've mastered <b>${masteredCount}</b>` : '');
   }
 
   // Surface two structural signals that suggest incomplete prereq wiring:
@@ -1775,20 +2109,19 @@
     if(focusId){
       const idx = nodeIndex.get(focusId);
       if(idx == null) return;
-      focusIdx = idx;
-      applyFocus();
-      centerViewOn(idx);
+      selectNode(idx, { fly: true });
     } else if(topicSearch){
-      // Topic-level cluster: clearer to filter the whole topic via the
-      // search bar than to focus a single representative concept.
-      searchEl.value = topicSearch;
-      applySearch();
+      // Topic-level cluster: clearer to light up the whole topic through the
+      // search box than to focus a single representative concept.
       clearFocus();
+      searchEl.value = topicSearch;
+      runSearch();
+      closeResults();
     } else {
       return;
     }
     activateGapRow(li);
-    document.getElementById('stage').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    stage.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
   }
   (function wireGapListListeners(){
     const gapList = document.getElementById('gap-list');
@@ -1845,19 +2178,6 @@
     tbody.innerHTML = rows.join('');
   }
 
-  // ---------- legend ----------
-  function buildLegend(){
-    const bar = document.querySelector('.bar');
-    const legend = document.createElement('div');
-    legend.className = 'legend';
-    legend.innerHTML =
-      SECTION_ORDER.map(s =>
-        `<span><i class="sw" style="background:${SECTION_COLOR[s]}"></i>${s}</span>`
-      ).join('') +
-      `<span><i class="sw cap" style="background:transparent;border-color:var(--ink)"></i>capstone</span>`;
-    bar.appendChild(legend);
-  }
-
   // After force layout settles, recenter + scale-down (never up) the bbox so
   // every node fits inside the viewBox with `pad` margin on each side. This
   // replaces the previous hard margin-clamp inside the integrator that was
@@ -1911,43 +2231,84 @@
     saveCachedLayout();
   }
 
-  buildLegend();
-  updateStats();
+  // Recompute layout: a maintainer action, so it lives with the statistics.
+  document.getElementById('reseed-layout').addEventListener('click', async () => {
+    clearCachedLayout();
+    document.getElementById('loading').style.display = 'flex';
+    stage.scrollIntoView({ block: 'start' });
+    await runLayout(/* forceRecompute */ true);
+    project();
+    syncEdgePositions();
+    syncNodePositions();
+    recomputeGroups();
+    restyle();
+    flyTo(focusIdx !== null ? focusView() : fitAllView());
+    document.getElementById('loading').style.display = 'none';
+  });
+
+  // ---------- stage size ----------
+  // The SVG viewBox tracks the stage's pixel size, so one SVG unit is one
+  // screen pixel and the label sizes in the CSS are what the reader sees.
+  // Crossing between landscape and portrait re-projects the map.
+  function onResize(first){
+    const w = stage.clientWidth, h = stage.clientHeight;
+    if(!w || !h) return;
+    const oldW = stageW, oldH = stageH;
+    stageW = w; stageH = h;
+    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    landmarkSizes = null;
+    topicNameSizes = null;
+    chromeCache = null;
+    lastK = null;
+    const wantPortrait = h > w * 1.1;
+    if(first === true || wantPortrait !== portrait){
+      portrait = wantPortrait;
+      project();
+      syncEdgePositions();
+      syncNodePositions();
+      recomputeGroups();
+      if(first !== true) restyle();
+      kFit = wholeMapK();
+      viewT = focusIdx !== null ? focusView() : fitAllView();
+    } else {
+      kFit = wholeMapK();
+      viewT = { ...viewT, x: viewT.x + (w - oldW) / 2, y: viewT.y + (h - oldH) / 2 };
+    }
+    requestView();
+  }
+
+  // ---------- run ----------
   buildSectionStats();
   buildGapList();
-
-  // Build the SVG once with placeholder positions; layout fills positions.
+  updateStats();
   buildEdges();
   buildNodes();
 
   await runLayout(false);
-  syncEdgePositions();
-  syncNodePositions();
   applyMasteryClasses();
   document.getElementById('loading').style.display = 'none';
-
-  // Initial label cull — without this, `cullLabels` only runs after the
-  // first user interaction (pan/zoom/click), so the page would load with
-  // every label hidden by the default CSS rule.
-  applyView();
+  onResize(true);
+  if('ResizeObserver' in window) new ResizeObserver(() => onResize(false)).observe(stage);
+  else window.addEventListener('resize', () => onResize(false));
+  restyle();
 
   // Restore deep-link state from the URL:
-  //   ?focus=<concept-id>     — focus a node's neighborhood (shareable focus,
-  //                             written back by syncFocusToUrl). Same
-  //                             "highlight one concept" gesture pathway exposes
-  //                             as ?selected=; names stay page-native because
-  //                             the view models differ (force graph vs. DAG).
+  //   ?focus=<concept-id>     — focus a concept and open its details (written
+  //                             back by syncFocusToUrl, so Back from a topic
+  //                             page and shared links land on it). Pathway
+  //                             exposes the same gesture as ?selected=; names
+  //                             stay page-native because the views differ.
   //   ?capstone=<capstone-id> — focus that capstone's goal node, so the same
   //                             portable capstone link works here as on
   //                             pathway / history.
   //   ?q=<text>               — pre-fill and run the concept search (mirrors
-  //                             search.html / history.html's ?q=). Independent
-  //                             of focus, so ?q= and ?focus= can co-exist.
+  //                             search.html / history.html's ?q=); matches
+  //                             light up on the map. Independent of focus.
   (function restoreFromUrl(){
     try {
       const params = new URLSearchParams(location.search);
       const q = params.get('q');
-      if(q){ searchEl.value = q; applySearch(); }
+      if(q){ searchEl.value = q; runSearch(); closeResults(); }
       let focusId = params.get('focus');
       if(!focusId){
         const cap = params.get('capstone');
@@ -1956,19 +2317,16 @@
       if(!focusId) return;
       const idx = nodeIndex.get(focusId);
       if(idx == null) return;
-      focusIdx = idx;
-      applyFocus();
-      centerViewOn(idx);
+      selectNode(idx);
+      viewT = focusView();
+      requestView();
     } catch(_) { /* ignore */ }
   })();
 
-  whenKatexReady(() => {
-    renderKatex(document.querySelector('main'));
-  });
+  // Diagnostics and other static text with math (the panel, results and
+  // tooltip typeset themselves when they render).
+  whenKatexReady(() => renderKatex(document.querySelector('.mm-below')));
 })();
 </script>
-<script src="./changelogs/mindmap.js"></script>
-<script src="./js/changelog.js"></script>
-
 </body>
 </html>

@@ -694,9 +694,10 @@ if (RUN_EXTRAS) describe('pathway.html jsdom', () => {
 //   - the concept graph renders (≥ 500 edges)
 //   - per-section stats table populates with 13 section rows (one per section)
 //   - gap-list orphan + capstone panels populate
-//   - depth slider's input/change events update focusDepth (it must be live
-//     before the user clicks anything, since clicking with depth=2 vs depth=4
-//     should produce different keep-set sizes)
+//   - Enter in the search box focuses the top result and opens its details
+//     panel, and the "Everything it builds on" control lights up its whole
+//     prerequisite chain (the real-input version of this path, with layout
+//     and camera, is in test-browser-smoke.mjs)
 if (RUN_EXTRAS) describe('mindmap.html jsdom', () => {
   test('boots, layout completes, section-stats and gap-list populate', async () => {
     const file = 'mindmap.html';
@@ -792,19 +793,21 @@ if (RUN_EXTRAS) describe('mindmap.html jsdom', () => {
       `expected smallest-capstone list to have entries; got ${capRows.length}`,
     );
 
-    // Depth slider has both input and change listeners (verified by setting
-    // value + dispatching events and watching focusIdx-tied state — but we
-    // can simpler-assert: the readout updates).
-    const slider = doc.getElementById('depth');
-    const depthVal = doc.getElementById('depth-val');
-    assert.ok(slider && depthVal, 'depth slider or readout missing from DOM');
-    slider.value = '4';
-    slider.dispatchEvent(new w.Event('input', { bubbles: true }));
-    assert.equal(
-      depthVal.textContent,
-      '4',
-      `depth slider input event did not update readout; got "${depthVal.textContent}"`,
-    );
+    // Search → Enter → details panel for the top result.
+    const search = doc.getElementById('search');
+    search.value = 'Yoneda lemma';
+    search.dispatchEvent(new w.Event('input', { bubbles: true }));
+    search.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    const card = doc.getElementById('focus-card');
+    assert.ok(!card.hidden, 'Enter in the search box did not open the details panel');
+    assert.equal(card.querySelector('h2').textContent, 'The Yoneda lemma');
+    assert.equal(doc.querySelector('#nodes g.node.focus')?.dataset.id, 'yoneda-lemma');
+    assert.ok(card.querySelectorAll('[data-list="needs"] button').length >= 1, 'panel lists no prerequisites');
+
+    // "Everything it builds on" lights up the transitive prerequisites.
+    card.querySelector('[data-scope="chain"]').click();
+    const lit = doc.querySelectorAll('#nodes g.node.req, #nodes g.node.chain').length;
+    assert.ok(lit >= 2, `chain scope lit up only ${lit} prerequisite node(s)`);
 
     // A11y: SVG carries title + desc, stage is keyboard-focusable.
     const svgTitle = doc.querySelector('#map title');
