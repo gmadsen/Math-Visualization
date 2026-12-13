@@ -520,7 +520,7 @@ This <strong>rank function</strong> $r : 2^E \to \mathbb{Z}_{\ge 0}$ is the seco
     });
     g.nodes.forEach(function(n){
       G.appendChild(SVG('circle',{cx:n.x,cy:n.y,r:g.R,fill:'var(--cyan)','fill-opacity':0.85,stroke:'var(--bg)','stroke-width':2}));
-      const t=SVG('text',{x:n.x,y:n.y+4,'font-size':12,fill:'var(--bg)','text-anchor':'middle','font-weight':'bold','pointer-events':'none'});
+      const t=SVG('text',{x:n.x,y:n.y+4,'font-size':12,fill:'var(--on-accent)','text-anchor':'middle','font-weight':'bold','pointer-events':'none'});
       t.textContent=String(n.id); G.appendChild(t);
     });
     if(g.n===0){ out.innerHTML='click empty space to add a vertex'; return; }

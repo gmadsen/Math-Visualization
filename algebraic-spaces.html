@@ -222,7 +222,7 @@
       c.addEventListener('click',()=>{ selected = (selected===p.id ? null : p.id); render(); });
       svg.appendChild(c);
       const t=SVG('text',{x:p.x,y:p.y+5,'text-anchor':'middle','font-size':13,
-        fill: inClass ? '#111' : 'var(--ink)','font-weight':600,'pointer-events':'none'});
+        fill: inClass ? 'var(--on-accent)' : 'var(--ink)','font-weight':600,'pointer-events':'none'});
       t.textContent = p.label; svg.appendChild(t);
     }
     // readout

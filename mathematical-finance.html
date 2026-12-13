@@ -760,7 +760,7 @@ with $\mathcal{L}^u V = b\cdot\nabla V + \tfrac{1}{2}\tr\bigl(\sigma\sigma^\top 
         const stroke = filled ? 'var(--ink)' : 'var(--mute)';
         svg.appendChild(SVG('circle',{cx:p.x,cy:p.y,r:14,fill,stroke,'stroke-width':1.0,opacity:0.85}));
         if(filled){
-          const t=SVG('text',{x:p.x,y:p.y+4,'text-anchor':'middle','font-size':10,fill:'var(--ink)','font-weight':600});
+          const t=SVG('text',{x:p.x,y:p.y+4,'text-anchor':'middle','font-size':10,fill:'var(--on-accent)','font-weight':600});
           t.textContent=v.toFixed(2); svg.appendChild(t);
         } else {
           const t=SVG('text',{x:p.x,y:p.y+4,'text-anchor':'middle','font-size':10,fill:'var(--mute)'});

@@ -838,7 +838,7 @@ Easton (1970): every "reasonable" function α ↦ 2^ℵ_α is consistent.`;
         'stroke-width': isHi? 2.4 : 1.6,
         style:'cursor:pointer','data-id':n.id}));
       const t = SVG('text',{x:n.x, y:n.y+4,'text-anchor':'middle','font-size':10,
-        fill: isHi ? '#0b0d10' : n.color,'font-weight':700,'pointer-events':'none'});
+        fill: isHi ? 'var(--on-accent)' : n.color,'font-weight':700,'pointer-events':'none'});
       t.textContent = n.label;
       svg.appendChild(t);
     }

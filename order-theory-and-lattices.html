@@ -414,7 +414,7 @@
     function plain(n){
       G.appendChild(SVG('circle',{cx:n.x,cy:n.y,r:g.R,fill:witSet[n.id]?'var(--pink)':'var(--cyan)','fill-opacity':0.85,
         stroke:pairSet[n.id]?'var(--yellow)':'var(--bg)','stroke-width':pairSet[n.id]?3.5:2}));
-      const t=SVG('text',{x:n.x,y:n.y+4,'font-size':11,fill:'var(--bg)','text-anchor':'middle','font-weight':'bold','pointer-events':'none'});
+      const t=SVG('text',{x:n.x,y:n.y+4,'font-size':11,fill:'var(--on-accent)','text-anchor':'middle','font-weight':'bold','pointer-events':'none'});
       t.textContent=String(n.id); G.appendChild(t);
     }
     g.nodes.forEach(plain);

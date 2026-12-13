@@ -363,7 +363,7 @@ $$\varphi_\beta\circ\varphi_\alpha^{-1}\colon \varphi_\alpha(U_\alpha\cap U_\bet
     if(k>=n) k=Math.max(1,n-1);
     if(D.usesK) sk.value=''+k;
     nv.textContent='n = '+n; kv.textContent='k = '+k;
-    klab.style.opacity = D.usesK?'1':'0.4'; sk.disabled = !D.usesK; kv.style.opacity = D.usesK?'1':'0.4';
+    klab.style.color = D.usesK?'':'var(--mute)'; sk.disabled = !D.usesK; sk.style.opacity = D.usesK?'1':'0.4';
     var dim=D.dim(n,k), o=D.ori(n,k), conn=D.con(n);
     var PX0=60, PX1=300, PYB=250, PY0=50; var ms=[1,2,3,4,5,6,7];
     var vals=ms.map(function(m){ var kk=D.usesK?Math.min(k,m-1<1?1:m-1):k; if(D.usesK&&m<2) return 0; return D.dim(m,kk); });
@@ -945,7 +945,7 @@ $$X = X^i(x)\,\frac{\partial}{\partial x^i},$$
       const nDotCam = -p3[1] + 0.15*p3[2];
       const col = nDotCam < -0.1 ? 'var(--line)' : 'var(--pink)';
       svg.appendChild(SVG('circle',{cx:cx+u*R, cy:cy+v*R, r:6, fill:col, stroke:'#111','stroke-width':1.5}));
-      const t = SVG('text',{x:cx+u*R+9,y:cy+v*R+4,'font-size':12,fill:col});
+      const t = SVG('text',{x:cx+u*R+9,y:cy+v*R+4,'font-size':12,fill:nDotCam < -0.1 ? 'var(--mute)' : col});
       t.textContent = F.zlabel[i] || 'zero'; svg.appendChild(t);
     });
 

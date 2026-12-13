@@ -133,7 +133,7 @@ $$X \ \leftrightarrow\  h_X\big|_{\mathrm{CRing}} : \mathrm{CRing} \to \mathsf{S
     const t1 = SVG('text',{x:150,y:50,'text-anchor':'middle','font-size':13,fill:'var(--mute)'});
     t1.textContent = 'OLD: fix a ring';
     svg.appendChild(t1);
-    const t1b = SVG('text',{x:150,y:80,'text-anchor':'middle','font-size':14,fill:'#fff'});
+    const t1b = SVG('text',{x:150,y:80,'text-anchor':'middle','font-size':14,fill:'var(--ink)'});
     t1b.textContent = 'X(R) for one chosen R';
     svg.appendChild(t1b);
     svg.appendChild(SVG('rect',{x:360,y:20,width:260,height:180,rx:10,
@@ -141,7 +141,7 @@ $$X \ \leftrightarrow\  h_X\big|_{\mathrm{CRing}} : \mathrm{CRing} \to \mathsf{S
     const t2 = SVG('text',{x:490,y:50,'text-anchor':'middle','font-size':13,fill:'var(--mute)'});
     t2.textContent = 'NEW: vary the ring';
     svg.appendChild(t2);
-    const t2b = SVG('text',{x:490,y:80,'text-anchor':'middle','font-size':14,fill:'#fff'});
+    const t2b = SVG('text',{x:490,y:80,'text-anchor':'middle','font-size':14,fill:'var(--ink)'});
     t2b.textContent = 'the functor R \u21a6 X(R)';
     svg.appendChild(t2b);
     RINGS.forEach((r,i)=>{
@@ -609,7 +609,7 @@ $$\mathrm{GL}_n \;\cong\; \Spec\mathbb{Z}[x_{11}, \ldots, x_{nn}, t] \big/ (t \c
     svg.appendChild(SVG('rect',{x:40,y:30,width:W,height:H,fill:'var(--fop-panel)',stroke:'var(--line)',rx:6}));
     const frac = Number(ord) / (total);
     svg.appendChild(SVG('rect',{x:40,y:30,width:W*frac,height:H,fill:'var(--yellow)',rx:6}));
-    const labl = SVG('text',{x:320,y:48,'text-anchor':'middle','font-size':12,fill:'#111'});
+    const labl = SVG('text',{x:320,y:48,'text-anchor':'middle','font-size':12,fill:'var(--ink)',class:'halo'});
     labl.textContent = `|GL_${n}(\ud835\udd3d_${q})| / q^(n\u00b2) = ${ord}/${total}`;
     svg.appendChild(labl);
     // sampled matrix
@@ -689,7 +689,7 @@ $$\mathrm{GL}_n \;\cong\; \Spec\mathbb{Z}[x_{11}, \ldots, x_{nn}, t] \big/ (t \c
     f1.textContent = 'functor'; svg.appendChild(f1);
     const f2 = SVG('text',{x:160,y:90,'text-anchor':'middle','font-size':16,fill:'var(--cyan)'});
     f2.textContent = T.name; svg.appendChild(f2);
-    const f3 = SVG('text',{x:160,y:120,'text-anchor':'middle','font-size':12,fill:'#fff'});
+    const f3 = SVG('text',{x:160,y:120,'text-anchor':'middle','font-size':12,fill:'var(--ink)'});
     f3.textContent = descValue(key, n); svg.appendChild(f3);
     // arrow
     drawArrow(svg, [295,95], [345,95], {color:'var(--yellow)', markerId:'dec-arr', label:'Spec', width:2});
@@ -952,7 +952,7 @@ $$\mathrm{CRing} \to \mathsf{Grpd},$$
       txt(cx, yC+34, c.eq, {size:10, mono:true, fill:'var(--ink)'});
       txt(cx, yC+50, c.j, {size:9, fill:'var(--mute)'});
       if(grpd){ loop(cx, yC-13, col, 'w-grpdtarget-ar'); txt(cx, yC-46, 'Aut = '+c.aut, {size:10, fill:col, weight:700}); }
-      else { txt(cx, yC-30, 'Aut '+c.aut+' forgotten', {size:8.5, fill:'var(--line)'}); }
+      else { txt(cx, yC-30, 'Aut '+c.aut+' forgotten', {size:8.5, fill:'var(--mute)'}); }
     });
     if(grpd){
       txt(280, 222, 'remembering the isomorphisms (and automorphisms) restores DESCENT:', {size:10.5, fill:'var(--green)'});

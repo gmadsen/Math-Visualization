@@ -239,7 +239,7 @@
         stroke: isSel ? 'var(--violet)' : 'var(--blue)',
         'stroke-width': isSel?2.5:1.5}));
       const tx = SVG('text',{x:c.x, y:c.y+4, 'text-anchor':'middle', 'font-size':12,
-        fill: inOrbit ? '#111' : 'var(--ink)', 'font-weight':600, 'pointer-events':'none'});
+        fill: inOrbit ? 'var(--on-accent)' : 'var(--ink)', 'font-weight':600, 'pointer-events':'none'});
       tx.textContent = c.label; grp.appendChild(tx);
       grp.addEventListener('click', ()=>{ selected = (selected===c.id ? null : c.id); render(); });
       svg.appendChild(grp);

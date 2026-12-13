@@ -936,7 +936,7 @@ $$F_A^+ \;=\; \sigma(\phi),\qquad D_A\phi \;=\; 0,$$
     for(const b of data.basic){
       const fill = b.sw > 0 ? 'var(--cyan)' : 'var(--pink)';
       svg.appendChild(SVG('circle',{cx:b.x,cy:b.y,r:12,fill,'stroke':'var(--ink)','stroke-width':1}));
-      const t = SVG('text',{x:b.x,y:b.y+5,'text-anchor':'middle','font-size':12,fill:'var(--bg)','font-weight':600});
+      const t = SVG('text',{x:b.x,y:b.y+5,'text-anchor':'middle','font-size':12,fill:'var(--on-accent)','font-weight':600});
       t.textContent = (b.sw > 0 ? '+' : '') + b.sw; svg.appendChild(t);
       const lt = SVG('text',{x:b.x,y:b.y+30,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});
       lt.textContent = b.label; svg.appendChild(lt);

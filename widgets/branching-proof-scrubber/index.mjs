@@ -261,13 +261,13 @@ export function renderScript(params) {
     `      var fill, stroke, strokeW, textFill, op;\n` +
     `      if (isCur) {\n` +
     `        fill = accent; stroke = accent; strokeW = 2.4;\n` +
-    `        textFill = 'var(--bg)'; op = 1;\n` +
+    `        textFill = 'var(--on-accent)'; op = 1;\n` +
     `      } else if (inHist) {\n` +
     `        fill = 'color-mix(in srgb, ' + accent + ' 30%, var(--panel2))';\n` +
     `        stroke = accent; strokeW = 1.6; textFill = 'var(--ink)'; op = 1;\n` +
     `      } else if (dead) {\n` +
     `        fill = 'var(--panel2)'; stroke = 'var(--mute)'; strokeW = 1;\n` +
-    `        textFill = 'var(--mute)'; op = 0.65;\n` +
+    `        textFill = 'var(--mute)'; op = 0.85;\n` +
     `      } else {\n` +
     `        fill = 'var(--panel)'; stroke = 'var(--line)'; strokeW = 1;\n` +
     `        textFill = 'var(--mute)'; op = 0.85;\n` +

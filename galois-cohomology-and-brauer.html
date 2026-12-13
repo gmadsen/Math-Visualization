@@ -649,7 +649,7 @@ $$0\;\to\;E(K)/nE(K)\;\to\;\mathrm{Sel}_n(E/K)\;\to\;\mathrm{III}(E/K)[n]\;\to\;
         const fill = val === 1 ? "var(--pink)" : "var(--panel2)";
         const isPick = (i === ai && j === bi);
         svg.appendChild(SVG("rect", {x:cx, y:cy, width:cell - 2, height:cell - 2, fill, stroke:isPick ? "var(--yellow)" : "var(--line)", "stroke-width":isPick ? 2.5 : 1}));
-        const txt = SVG("text", {x:cx + (cell-2)/2, y:cy + (cell-2)/2 + 5, "text-anchor":"middle", "font-size":12, fill:val === 1 ? "#fff" : "var(--mute)"});
+        const txt = SVG("text", {x:cx + (cell-2)/2, y:cy + (cell-2)/2 + 5, "text-anchor":"middle", "font-size":12, fill:val === 1 ? "var(--on-accent)" : "var(--mute)"});
         txt.textContent = val === 1 ? "1/2" : "0";
         svg.appendChild(txt);
       }
@@ -751,7 +751,7 @@ $$0\;\to\;E(K)/nE(K)\;\to\;\mathrm{Sel}_n(E/K)\;\to\;\mathrm{III}(E/K)[n]\;\to\;
       const ix = x0 + 130;
       const fill = inv === 0 ? "var(--panel2)" : "var(--pink)";
       svg.appendChild(SVG("rect", {x:ix, y:yy, width:60, height:rowH - 4, fill, stroke:"var(--line)"}));
-      const iv = SVG("text", {x:ix + 30, y:yy + rowH/2 + 3, "text-anchor":"middle", "font-size":12, fill:inv === 0 ? "var(--mute)" : "#fff", "font-weight":inv === 0 ? "normal" : "bold"});
+      const iv = SVG("text", {x:ix + 30, y:yy + rowH/2 + 3, "text-anchor":"middle", "font-size":12, fill:inv === 0 ? "var(--mute)" : "var(--ink)", "font-weight":inv === 0 ? "normal" : "bold"});
       iv.textContent = inv === 0 ? "0" : "1/2";
       svg.appendChild(iv);
       const cm = SVG("text", {x:ix + 80, y:yy + rowH/2 + 3, "font-size":11, fill:"var(--mute)"});

@@ -92,12 +92,12 @@ export function renderScript(params) {
     `    var mapStr=(post[mapi]-mn<1e-9)?'\\u2014 (flat)':fmt(thetaAt(mapi));\n` +
     `    var mpx=bx0+(mean-X0)/(X1-X0)*(bx1-bx0);\n` +
     `    G.appendChild(SVG('line',{x1:mpx,y1:by1,x2:mpx,y2:by0,stroke:'var(--yellow)','stroke-width':2}));\n` +
-    `    var ml=SVG('text',{x:mpx,y:by1+10,'font-size':11,fill:'var(--yellow)','text-anchor':'middle'}); ml.textContent='mean'; G.appendChild(ml);\n` +
+    `    var ml=SVG('text',{x:mpx,y:by1+10,'font-size':11,fill:'var(--yellow)','text-anchor':'middle','class':'halo'}); ml.textContent='mean'; G.appendChild(ml);\n` +
     `    // legend: prior vs posterior\n` +
     `    G.appendChild(SVG('line',{x1:bx1-150,y1:by1+6,x2:bx1-130,y2:by1+6,stroke:'var(--mute)','stroke-width':1.5,'stroke-dasharray':'4 3'}));\n` +
-    `    var pl=SVG('text',{x:bx1-126,y:by1+10,'font-size':11,fill:'var(--mute)'}); pl.textContent='prior'; G.appendChild(pl);\n` +
+    `    var pl=SVG('text',{x:bx1-126,y:by1+10,'font-size':11,fill:'var(--mute)','class':'halo'}); pl.textContent='prior'; G.appendChild(pl);\n` +
     `    G.appendChild(SVG('rect',{x:bx1-86,y:by1+1,width:11,height:9,fill:'var(--cyan)','fill-opacity':0.55,stroke:'var(--cyan)','stroke-width':1}));\n` +
-    `    var ql=SVG('text',{x:bx1-72,y:by1+10,'font-size':11,fill:'var(--cyan)'}); ql.textContent='posterior'; G.appendChild(ql);\n` +
+    `    var ql=SVG('text',{x:bx1-72,y:by1+10,'font-size':11,fill:'var(--cyan)','class':'halo'}); ql.textContent='posterior'; G.appendChild(ql);\n` +
     `    // readout\n` +
     `    var cnt=counts(), tally=ACTS.map(function(a){ return '<span style=\\"color:'+colorOf(a.key)+'\\">'+a.key+'='+cnt[a.key]+'</span>'; }).join(', ');\n` +
     `    var base=PLAB+' posterior: mean = <b style=\\"color:var(--yellow)\\">'+fmt(mean)+'</b> &nbsp;\\u00b7&nbsp; MAP '+(mapStr.charAt(0)==='\\u2014'?'= '+mapStr:'\\u2248 '+mapStr)+' &nbsp;\\u00b7&nbsp; '+data.length+' observation'+(data.length===1?'':'s')+' ('+tally+')';\n` +

@@ -1251,7 +1251,7 @@ Equivalently, $f^{-1}(B_Y(f(x_0),\varepsilon))\supseteq B_X(x_0,\delta)$. The $\
         rect.setAttribute('fill','rgba(131,193,103,0.12)');
       }
       svg.appendChild(rect);
-      const txt = SVG('text',{x:x+10,y:y+16,'font-size':12,fill:t.color,'font-weight':600});
+      const txt = SVG('text',{x:x+10,y:y+16,'font-size':12,fill:t.color==='var(--line)'?'var(--mute)':t.color,'font-weight':600});
       txt.textContent=t.name;
       svg.appendChild(txt);
     });

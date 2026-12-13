@@ -78,7 +78,7 @@ export function renderScript(params) {
     `    if(k>=n) k=Math.max(1,n-1);\n` +
     `    if(D.usesK) sk.value=''+k;\n` +  // sync the clamped k back to the slider thumb
     `    nv.textContent='n = '+n; kv.textContent='k = '+k;\n` +
-    `    klab.style.opacity = D.usesK?'1':'0.4'; sk.disabled = !D.usesK; kv.style.opacity = D.usesK?'1':'0.4';\n` +
+    `    klab.style.color = D.usesK?'':'var(--mute)'; sk.disabled = !D.usesK; sk.style.opacity = D.usesK?'1':'0.4';\n` +
     `    var dim=D.dim(n,k), o=D.ori(n,k), conn=D.con(n);\n` +
     // dim-vs-n plot
     `    var PX0=60, PX1=300, PYB=250, PY0=50; var ms=[1,2,3,4,5,6,7];\n` +

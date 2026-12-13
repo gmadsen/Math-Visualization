@@ -89,10 +89,10 @@ export function renderScript(params) {
     `    // covered cells, as one path\n` +
     `    var cw=2*W/NC, d='', c, rr; for(rr=0;rr<NC;rr++){ for(c=0;c<NC;c++){ if(hit[rr*NC+c]){ var wx0=-W+c*cw, wy0=-W+rr*cw; var x0=WX(wx0), x1=WX(wx0+cw), yb=WY(wy0), yt=WY(wy0+cw); d+='M'+x0.toFixed(1)+' '+yt.toFixed(1)+'H'+x1.toFixed(1)+'V'+yb.toFixed(1)+'H'+x0.toFixed(1)+'Z'; } } }\n` +
     `    if(d) svg.appendChild(mk('path', {d:d, fill:'var(--cyan)', opacity:0.5, stroke:'none'}));\n` +
-    `    svg.appendChild(mk('text', {x:Cx, y:18, 'text-anchor':'middle', 'font-size':11, fill:'var(--mute)', 'font-style':'italic'}, 'values hit in the w-plane (cyan)'));\n` +
+    `    svg.appendChild(mk('text', {x:Cx, y:18, 'text-anchor':'middle', 'font-size':11, fill:'var(--mute)', 'font-style':'italic', class:'halo'}, 'values hit in the w-plane (cyan)'));\n` +
     `    // omitted value marker\n` +
     `    if(g.omit){ var ox=WX(g.omit.re), oy=WY(g.omit.im); svg.appendChild(mk('circle', {cx:ox, cy:oy, r:5, fill:'var(--panel)', stroke:'var(--pink)', 'stroke-width':2}));\n` +
-    `      svg.appendChild(mk('text', {x:ox+9, y:oy+4, 'font-size':10, fill:'var(--pink)'}, 'omitted: ' + omitStr(g.omit))); }\n` +
+    `      svg.appendChild(mk('text', {x:ox+9, y:oy+4, 'font-size':10, fill:'var(--pink)', class:'halo'}, 'omitted: ' + omitStr(g.omit))); }\n` +
     `    // readout\n` +
     `    var domTxt = punctured ? ('the punctured disk 0 < |z| \\u2264 ' + R.toFixed(1)) : ('the disk |z| \\u2264 ' + R.toFixed(1));\n` +
     `    var lines = [];\n` +

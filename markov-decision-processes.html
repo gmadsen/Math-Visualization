@@ -410,8 +410,8 @@
       G.appendChild(SVG('rect',{x:x,y:y,width:CELL,height:CELL,fill:shade,'fill-opacity':op.toFixed(3),stroke:'var(--line)','stroke-width':1,'data-r':r,'data-c':c,style:'cursor:pointer'}));
       var cx=x+CELL/2, cy=y+CELL/2;
       if(t==='G'||t==='P'){
-        var rt=SVG('text',{x:cx,y:cy+6,'font-size':18,'font-weight':700,fill:(t==='G'?'var(--green)':'var(--pink)'),'text-anchor':'middle','pointer-events':'none'}); rt.textContent=(t==='G'?'+':'')+ (t==='G'?GOAL:PIT); G.appendChild(rt);
-        var lt=SVG('text',{x:cx,y:y+15,'font-size':9,fill:'var(--mute)','text-anchor':'middle','pointer-events':'none'}); lt.textContent=(t==='G'?'goal':'pit'); G.appendChild(lt);
+        var rt=SVG('text',{x:cx,y:cy+6,'font-size':18,'font-weight':700,fill:'var(--ink)','text-anchor':'middle','pointer-events':'none'}); rt.textContent=(t==='G'?'+':'')+ (t==='G'?GOAL:PIT); G.appendChild(rt);
+        var lt=SVG('text',{x:cx,y:y+15,'font-size':9,fill:'var(--ink)','text-anchor':'middle','pointer-events':'none'}); lt.textContent=(t==='G'?'goal':'pit'); G.appendChild(lt);
       } else {
         var pa=SVG('text',{x:cx,y:cy+2,'font-size':26,fill:'var(--ink)','text-anchor':'middle','pointer-events':'none'}); pa.textContent=ARR[sol.pol[k]]||''; G.appendChild(pa);
         var vt=SVG('text',{x:cx,y:y+CELL-7,'font-size':11,fill:'var(--ink)','text-anchor':'middle','pointer-events':'none'}); vt.textContent=v.toFixed(2); G.appendChild(vt);

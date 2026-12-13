@@ -423,7 +423,7 @@
           stroke: isCur ? 'var(--yellow)' : 'none', 'stroke-width': isCur ? 2 : 0}));
         if(cellW > 16){
           const tx=SVG('text',{x:px+cellW/2, y:py+cellH/2+4,'text-anchor':'middle','font-size':9,
-            fill: isCur ? 'var(--ink)' : 'var(--mute)'});
+            fill: 'var(--ink)'});
           tx.textContent= v.toString(); svg.appendChild(tx);
         }
       }
@@ -565,7 +565,7 @@
         fill: isActive ? 'color-mix(in srgb,'+colors[r]+' 35%, transparent)' : 'color-mix(in srgb,'+colors[r]+' 12%, transparent)',
         stroke: colors[r],'stroke-width': isActive?2:1}));
       // label
-      const tlbl=SVG('text',{x:cx+rx+4, y:cy + r*5 - 5,'font-size':10, fill:colors[r], 'font-weight': isActive?700:400});
+      const tlbl=SVG('text',{x:cx+rx+4, y:cy + r*5 - 5,'font-size':10, fill:colors[r], 'font-weight': isActive?700:400, class:'halo'});
       tlbl.textContent='W^'+r+'_'+d; svg.appendChild(tlbl);
     }
     // Right side: stratum table
@@ -707,7 +707,7 @@
         fill: i===step ? 'var(--yellow)' : 'var(--panel2)',
         stroke:'var(--line)','stroke-width':0.6}));
       const sx=SVG('text',{x:60+(i-1)*110+45, y:253,'text-anchor':'middle','font-size':10,
-        fill: i===step ? '#111' : 'var(--mute)','font-weight': i===step?700:400});
+        fill: i===step ? 'var(--on-accent)' : 'var(--mute)','font-weight': i===step?700:400});
       sx.textContent='step '+i; svg.appendChild(sx);
     }
     out.textContent = stepText[step];

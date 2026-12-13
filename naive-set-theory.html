@@ -359,7 +359,7 @@ A function from a finite set to itself is injective iff surjective iff bijective
     // dots
     for(let i=0;i<nA;i++){
       svg.appendChild(SVG('circle',{cx:xL, cy:aYs[i], r:7, fill:'var(--blue)'}));
-      const t=SVG('text',{x:xL-20, y:aYs[i]+5,'text-anchor':'end','font-size':13,fill:'#fff'});
+      const t=SVG('text',{x:xL-20, y:aYs[i]+5,'text-anchor':'end','font-size':13,fill:'var(--ink)'});
       t.textContent=aLabel(i); svg.appendChild(t);
     }
     for(let j=0;j<nB;j++){
@@ -368,7 +368,7 @@ A function from a finite set to itself is injective iff surjective iff bijective
         fill:unhit?'var(--panel2)':'var(--yellow)',
         stroke: unhit?'var(--mute)':'var(--yellow)', 'stroke-width':1.5}));
       const t=SVG('text',{x:xR+20, y:bYs[j]+5,'text-anchor':'start','font-size':13,
-        fill: unhit?'var(--mute)':'#fff'});
+        fill: unhit?'var(--mute)':'var(--ink)'});
       t.textContent=bLabel(j); svg.appendChild(t);
     }
     // arrows
@@ -690,7 +690,7 @@ Conversely, every function $g\colon X/{\sim}\to Y$ gives a $\sim$-invariant func
         'stroke-width': isPicked ? 3 : 0,
         style:'cursor:pointer', 'data-idx': String(i)}));
       const t = SVG('text',{x, y:y+5,'text-anchor':'middle','font-size':16,
-        fill:'#0b0d10','font-weight':700,'pointer-events':'none'});
+        fill:'var(--on-accent)','font-weight':700,'pointer-events':'none'});
       t.textContent = String(i+1);
       svg.appendChild(t);
     }
@@ -874,7 +874,7 @@ $$d_n := 1 - s_n(n).$$
         stroke: shown ? 'var(--pink)' : 'var(--line)', 'stroke-width':1.2, rx:3}));
       const t=SVG('text',{x:X0 + j*CELL + CELL/2 - 1, y:dY + CELL/2 + 5,
         'text-anchor':'middle','font-size':14,
-        fill: shown ? '#0b0d10' : 'var(--mute)',
+        fill: shown ? 'var(--on-accent)' : 'var(--mute)',
         'font-family':'ui-monospace, monospace','font-weight':700});
       t.textContent = shown ? String(diagAt(j)) : '?';
       svg.appendChild(t);

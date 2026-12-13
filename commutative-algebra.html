@@ -389,14 +389,14 @@ function allMonicPolysUpToDeg(d,p){
   function draw(){
     const R = DATA[pick.value];
     svg.innerHTML = '';
-    const t = SVG('text',{x:240,y:22,'text-anchor':'middle','font-size':15,fill:'#fff','font-weight':600});
+    const t = SVG('text',{x:240,y:22,'text-anchor':'middle','font-size':15,fill:'var(--ink)','font-weight':600});
     t.textContent = R.title; svg.appendChild(t);
     for(const p of R.primes){
       const g = SVG('g'); g.style.cursor='pointer';
       const is = sel===p.id;
       const r = p.kind==='generic' ? 10 : (p.kind==='max' ? 7 : 8);
       const c = SVG('circle',{cx:p.pos[0],cy:p.pos[1],r: is?r+3:r, fill:colorOf(p.kind), stroke:is?'#fff':'#111','stroke-width':is?2:1});
-      const lab = SVG('text',{x:p.pos[0]+14,y:p.pos[1]+5,'font-size':12,fill:'#e8ecf1'});
+      const lab = SVG('text',{x:p.pos[0]+14,y:p.pos[1]+5,'font-size':12,fill:'var(--ink)'});
       lab.textContent = p.label;
       g.appendChild(c); g.appendChild(lab);
       g.addEventListener('click', ()=>{ sel = p.id; draw(); });
@@ -519,7 +519,7 @@ function allMonicPolysUpToDeg(d,p){
     const inV = new Set(chosen.V || []);
     const inD = new Set(chosen.D || []);
     svg.innerHTML = '';
-    const t = SVG('text',{x:240,y:22,'text-anchor':'middle','font-size':15,fill:'#fff','font-weight':600});
+    const t = SVG('text',{x:240,y:22,'text-anchor':'middle','font-size':15,fill:'var(--ink)','font-weight':600});
     t.textContent = R.title; svg.appendChild(t);
     const sub = SVG('text',{x:240,y:42,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});
     sub.textContent = chosen.label; svg.appendChild(sub);
@@ -528,7 +528,7 @@ function allMonicPolysUpToDeg(d,p){
       const highlighted = inV.has(p.id) || inD.has(p.id);
       const col = inV.has(p.id) ? 'var(--pink)' : (inD.has(p.id) ? 'var(--green)' : 'var(--mute)');
       const c = SVG('circle',{cx:p.pos[0],cy:p.pos[1],r: highlighted?10:7, fill:col, stroke:'#111','stroke-width':1});
-      const lab = SVG('text',{x:p.pos[0]+14,y:p.pos[1]+5,'font-size':12,fill:'#e8ecf1'});
+      const lab = SVG('text',{x:p.pos[0]+14,y:p.pos[1]+5,'font-size':12,fill:'var(--ink)'});
       lab.textContent = p.label;
       g.appendChild(c); g.appendChild(lab);
       svg.appendChild(g);
@@ -973,7 +973,7 @@ $$\mathrm{Jac}(A) = \bigcap_{\mathfrak{m}\text{ maximal}}\mathfrak{m} = \{x\in A
     const W=560, H=420;
     const padT=40, padB=30;
     // draw title
-    const t = SVG('text',{x:W/2,y:24,'text-anchor':'middle','font-size':15,fill:'#fff','font-weight':600});
+    const t = SVG('text',{x:W/2,y:24,'text-anchor':'middle','font-size':15,fill:'var(--ink)','font-weight':600});
     t.textContent = title;
     svg.appendChild(t);
     // position
@@ -1013,7 +1013,7 @@ $$\mathrm{Jac}(A) = \bigcap_{\mathfrak{m}\text{ maximal}}\mathfrak{m} = \{x\in A
       g.style.cursor='pointer';
       const isSel = selectedId===n.id;
       const c = SVG('circle',{cx:x,cy:y,r:isSel?10:7,fill,stroke:isSel?'#fff':'#111','stroke-width':isSel?2:1});
-      const lab = SVG('text',{x:x+12,y:y+4,'font-size':12,fill:'#e8ecf1'});
+      const lab = SVG('text',{x:x+12,y:y+4,'font-size':12,fill:'var(--ink)'});
       lab.textContent = n.label;
       g.appendChild(c); g.appendChild(lab);
       g.addEventListener('click',()=>{ selectedId=n.id; render(); });
@@ -1370,7 +1370,7 @@ Consequence: $\mathbb{Z}/m \otimes_\mathbb{Z} \mathbb{Z}/n \;=\; \mathbb{Z}/\gcd
   }
   function draw(){
     svg.innerHTML = '';
-    const t = SVG('text',{x:240,y:24,'text-anchor':'middle','font-size':15,fill:'#fff','font-weight':600});
+    const t = SVG('text',{x:240,y:24,'text-anchor':'middle','font-size':15,fill:'var(--ink)','font-weight':600});
     t.textContent = 'Art_k — the deformation test rings'; svg.appendChild(t);
     const tower = RINGS.filter(r=>r.kind==='dual' && r.id!=='k');
     for(let i=0;i<tower.length-1;i++){
@@ -1384,7 +1384,7 @@ Consequence: $\mathbb{Z}/m \otimes_\mathbb{Z} \mathbb{Z}/n \;=\; \mathbb{Z}/\gcd
       const is = sel===r.id;
       const rad = 8;
       const c = SVG('circle',{cx:r.pos[0],cy:r.pos[1],r: is?rad+3:rad, fill:colorOf(r.kind), stroke:is?'#fff':'#111','stroke-width':is?2:1});
-      const lab = SVG('text',{x:r.pos[0],y:r.pos[1]+24,'text-anchor':'middle','font-size':11,fill:'#e8ecf1'});
+      const lab = SVG('text',{x:r.pos[0],y:r.pos[1]+24,'text-anchor':'middle','font-size':11,fill:'var(--ink)'});
       lab.textContent = r.label;
       g.appendChild(c); g.appendChild(lab);
       g.addEventListener('click', ()=>{ sel = r.id; draw(); });
@@ -2316,7 +2316,7 @@ $\dim \mathbb{Z} = 1$ (chains $(0)\subsetneq(p)$) · $\dim k = 0$ · $\dim k[x] 
     svg.innerHTML = '';
     const W=640, H=340;
     // title
-    const t = SVG('text',{x:W/2,y:26,'text-anchor':'middle','font-size':15,fill:'#fff','font-weight':600});
+    const t = SVG('text',{x:W/2,y:26,'text-anchor':'middle','font-size':15,fill:'var(--ink)','font-weight':600});
     t.textContent = `Spec(${R.title})   —   Krull dim = ${R.dim}`;
     svg.appendChild(t);
     // group by height
@@ -2351,7 +2351,7 @@ $\dim \mathbb{Z} = 1$ (chains $(0)\subsetneq(p)$) · $\dim k = 0$ · $\dim k[x] 
       const g = SVG('g'); g.style.cursor='pointer';
       const isSel = selectedId===p.id;
       const c = SVG('circle',{cx:x,cy:y,r:isSel?size+3:size, fill:col, stroke:isSel?'#fff':'#111','stroke-width':isSel?2:1});
-      const lab = SVG('text',{x:x+12,y:y+4,'font-size':12,fill:'#e8ecf1'});
+      const lab = SVG('text',{x:x+12,y:y+4,'font-size':12,fill:'var(--ink)'});
       lab.textContent = p.label;
       g.appendChild(c); g.appendChild(lab);
       g.addEventListener('click',()=>{ selectedId=p.id; render(); });

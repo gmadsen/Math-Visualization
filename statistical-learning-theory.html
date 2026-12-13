@@ -461,7 +461,7 @@
     for(const p of pts){
       const fill=p.label===1?'var(--cyan)':'var(--pink)';
       svg.appendChild(SVG('circle',{cx:p.x,cy:p.y,r:11,fill,stroke:'var(--ink)','stroke-width':1.5,style:'cursor:pointer','data-pt':pts.indexOf(p)}));
-      const t=SVG('text',{x:p.x,y:p.y+4,'text-anchor':'middle','font-size':12,fill:'#0b0d10','font-weight':700,'pointer-events':'none'});
+      const t=SVG('text',{x:p.x,y:p.y+4,'text-anchor':'middle','font-size':12,fill:'var(--on-accent)','font-weight':700,'pointer-events':'none'});
       t.textContent=p.label; svg.appendChild(t);
     }
     // legend
@@ -710,7 +710,7 @@ A single integer $d=\mathrm{VC}(\mathcal{H})$ decides learnability and pins the 
       const sUp=signs[i]===1;
       const c=sUp?'var(--cyan)':'var(--pink)';
       svg.appendChild(SVG('circle',{cx:xs[i],cy:yMid,r:9,fill:c,stroke:'var(--ink)','stroke-width':1.3}));
-      const t=SVG('text',{x:xs[i],y:yMid+4,'text-anchor':'middle','font-size':12,fill:'#0b0d10','font-weight':700});
+      const t=SVG('text',{x:xs[i],y:yMid+4,'text-anchor':'middle','font-size':12,fill:'var(--on-accent)','font-weight':700});
       t.textContent=signs[i]===1?'+':'−'; svg.appendChild(t);
       // best-fit hypothesis marker (whether it agrees)
       const agree=h[i]===signs[i];

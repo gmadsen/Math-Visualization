@@ -460,7 +460,7 @@ Combined with Hodge theory this is the source of the <strong>Hodge–Riemann bil
         stroke:isMid?'var(--green)':'var(--violet)','stroke-width':1.5,
         'fill-opacity':isMid?'0.3':'1'}));
       const t = SVG('text',{x,y:Y+4,'text-anchor':'middle','font-size':12,
-        fill:isMid?'var(--green)':'var(--ink)','font-weight':600});
+        fill:isMid?'color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))':'var(--ink)','font-weight':600});
       t.textContent = `H^${j}`;
       svg.appendChild(t);
     }

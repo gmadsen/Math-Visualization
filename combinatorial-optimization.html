@@ -670,7 +670,7 @@ function frame(t){
       G.appendChild(SVG('circle',{cx:n.x,cy:n.y,r:g.R,
         fill:isS?'var(--cyan)':(isT?'var(--yellow)':'var(--violet)'),'fill-opacity':0.85,
         stroke:inS?'var(--cyan)':'var(--bg)','stroke-width':inS?3:2}));
-      const t=SVG('text',{x:n.x,y:n.y+4,'font-size':12,fill:'var(--bg)','text-anchor':'middle','font-weight':'bold','pointer-events':'none'});
+      const t=SVG('text',{x:n.x,y:n.y+4,'font-size':12,fill:'var(--on-accent)','text-anchor':'middle','font-weight':'bold','pointer-events':'none'});
       t.textContent=isS?'s':(isT?'t':String(n.id)); G.appendChild(t);
     }
     if(!hasS||!hasT){

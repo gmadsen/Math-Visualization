@@ -311,7 +311,7 @@ function factorizeInt(n){
     svg.appendChild(SVG('line',{x1:cx,y1:0,x2:cx,y2:H,stroke:'#1c2230'}));
 
     // title
-    const title = SVG('text',{x:20,y:26,'font-size':14,fill:'#fff','font-weight':600});
+    const title = SVG('text',{x:20,y:26,'font-size':14,fill:'var(--ink)','font-weight':600});
     title.textContent = con.title;
     svg.appendChild(title);
 
@@ -400,7 +400,7 @@ function factorizeInt(n){
         }));
         const label = SVG('text',{
           x:tx(o.pos[0])+9, y:ty(o.pos[1])-8,
-          'font-size':13, fill:'#fff', 'font-weight':600,
+          'font-size':13, fill:'var(--ink)', 'font-weight':600,
         });
         label.textContent = n;
         svg.appendChild(label);
@@ -981,7 +981,7 @@ for some $a\ge 0$ and distinct Fermat primes $p_i\in\{3,5,17,257,65537\}$ (no ot
       // choose offset away from origin
       const L = Math.hypot(x,y)||1;
       const ox = x + 16*x/L, oy = y + 16*y/L + 4;
-      const t = SVG('text',{x:ox,y:oy,'text-anchor':'middle','font-size':13,fill:'#e8ecf1'});
+      const t = SVG('text',{x:ox,y:oy,'text-anchor':'middle','font-size':13,fill:'var(--ink)'});
       t.textContent = lab;
       svg.appendChild(t);
     }
@@ -1225,7 +1225,7 @@ reaches the trivial group in finitely many steps, where $G'=[G,G]$ is generated 
       const lab = i===0? LABELS[key] : (`G${"⁽⁾".replace('⁽','')}`);
       const supers = ['','′','″','‴','⁽⁴⁾','⁽⁵⁾','⁽⁶⁾','⁽⁷⁾'];
       const tag = i===0 ? LABELS[key] : (`G${supers[i]||'⁽'+i+'⁾'}`);
-      const t1 = SVG('text',{x:xx,y:yy-14,'text-anchor':'middle','font-size':12,fill:'#e8ecf1'});
+      const t1 = SVG('text',{x:xx,y:yy-14,'text-anchor':'middle','font-size':12,fill:'var(--ink)'});
       t1.textContent = tag;
       svg.appendChild(t1);
       const t2 = SVG('text',{x:xx,y:H-pad+18,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});
@@ -1430,13 +1430,13 @@ reaches the trivial group in finitely many steps, where $G'=[G,G]$ is generated 
       var fill, stroke, strokeW, textFill, op;
       if (isCur) {
         fill = accent; stroke = accent; strokeW = 2.4;
-        textFill = 'var(--bg)'; op = 1;
+        textFill = 'var(--on-accent)'; op = 1;
       } else if (inHist) {
         fill = 'color-mix(in srgb, ' + accent + ' 30%, var(--panel2))';
         stroke = accent; strokeW = 1.6; textFill = 'var(--ink)'; op = 1;
       } else if (dead) {
         fill = 'var(--panel2)'; stroke = 'var(--mute)'; strokeW = 1;
-        textFill = 'var(--mute)'; op = 0.65;
+        textFill = 'var(--mute)'; op = 0.85;
       } else {
         fill = 'var(--panel)'; stroke = 'var(--line)'; strokeW = 1;
         textFill = 'var(--mute)'; op = 0.85;

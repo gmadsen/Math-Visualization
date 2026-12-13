@@ -496,7 +496,7 @@
       const x = gx0+(i-iMin)*cellW;
       const y = gy0+(jMax-j)*cellH;
       svg.appendChild(SVG("rect",{x,y,width:cellW-2,height:cellH-2,fill:"var(--cyan)",opacity:Math.min(0.8, 0.3+v*0.25),stroke:"var(--line)"}));
-      const t = SVG("text",{x:x+cellW/2, y:y+cellH/2+4,"text-anchor":"middle","font-size":12,fill:"var(--inset)","font-weight":700});
+      const t = SVG("text",{x:x+cellW/2, y:y+cellH/2+4,"text-anchor":"middle","font-size":12,fill:"var(--on-accent)","font-weight":700});
       t.textContent = v;
       svg.appendChild(t);
       total += v;
@@ -549,7 +549,7 @@
     for(const [i,j,v] of ranks){
       const x = gx+(i-iMin)*cw, y = gy+(jMax-j)*ch;
       svg.appendChild(SVG("rect",{x,y,width:cw-1,height:ch-1,fill:"var(--cyan)",opacity:0.55}));
-      const t = SVG("text",{x:x+cw/2, y:y+ch/2+3,"text-anchor":"middle","font-size":10,fill:"var(--inset)","font-weight":700});
+      const t = SVG("text",{x:x+cw/2, y:y+ch/2+3,"text-anchor":"middle","font-size":10,fill:"var(--on-accent)","font-weight":700});
       t.textContent = v; svg.appendChild(t);
     }
     // axes mini

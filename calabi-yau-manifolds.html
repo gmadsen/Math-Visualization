@@ -285,7 +285,7 @@
         const op = h[p][q]===0?0.3:1;
         const c = SVG("circle",{cx:x,cy:y,r:18,fill,"fill-opacity":op,stroke:"var(--line)","stroke-width":1});
         svg.appendChild(c);
-        const t = SVG("text",{x:x,y:y+5,"text-anchor":"middle","font-size":13,"font-weight":600,fill:h[p][q]===0?"var(--mute)":"#111"});
+        const t = SVG("text",{x:x,y:y+5,"text-anchor":"middle","font-size":13,"font-weight":600,fill:h[p][q]===0?"var(--mute)":"var(--on-accent)"});
         t.textContent = h[p][q];
         svg.appendChild(t);
         // small superscript label (p,q)
@@ -399,10 +399,10 @@
       rect.style.cursor = "pointer";
       rect.onclick = () => { active = ex.id; draw(); };
       svg.appendChild(rect);
-      const t1 = SVG("text",{x:x+w/2,y:y+22,"text-anchor":"middle","font-size":13,"font-weight":600,fill:"#fff"});
+      const t1 = SVG("text",{x:x+w/2,y:y+22,"text-anchor":"middle","font-size":13,"font-weight":600,fill:"var(--ink)"});
       t1.textContent = ex.name;
       svg.appendChild(t1);
-      const t2 = SVG("text",{x:x+w/2,y:y+42,"text-anchor":"middle","font-size":11,fill:"var(--mute)"});
+      const t2 = SVG("text",{x:x+w/2,y:y+42,"text-anchor":"middle","font-size":11,fill:sel ? "var(--ink)" : "var(--mute)"});
       t2.textContent = ex.eq;
       svg.appendChild(t2);
       const t3 = SVG("text",{x:x+w/2,y:y+66,"text-anchor":"middle","font-size":11,fill:"var(--cyan)"});
@@ -412,7 +412,7 @@
       if(ex.n === 3) bottom = "(h¹¹, h²¹) = (" + ex.h11 + ", " + ex.h21 + ")";
       else if(ex.n === 2) bottom = "h¹¹ = " + ex.h11 + ", χ = " + ex.chi;
       else bottom = "torus C/Λ";
-      const t4 = SVG("text",{x:x+w/2,y:y+88,"text-anchor":"middle","font-size":11,fill:"var(--yellow)"});
+      const t4 = SVG("text",{x:x+w/2,y:y+88,"text-anchor":"middle","font-size":11,fill:"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))"});
       t4.textContent = bottom;
       svg.appendChild(t4);
     });
@@ -632,11 +632,11 @@
         const fill = v === 0 ? "var(--panel2)" : (isCorner ? "var(--yellow)" : color);
         const op = v === 0 ? 0.3 : 0.85;
         svg.appendChild(SVG("circle",{cx:x,cy:y,r:14,fill,"fill-opacity":op,stroke:"var(--line)"}));
-        const tx = SVG("text",{x,y:y+4,"text-anchor":"middle","font-size":11,"font-weight":600,fill:v===0?"var(--mute)":"#111"});
+        const tx = SVG("text",{x,y:y+4,"text-anchor":"middle","font-size":11,"font-weight":600,fill:v===0?"var(--mute)":"var(--on-accent)"});
         tx.textContent = v;
         svg.appendChild(tx);
       });
-      const lab = SVG("text",{x:cx,y:cy+90,"text-anchor":"middle","font-size":13,"font-weight":600,fill:"#fff"});
+      const lab = SVG("text",{x:cx,y:cy+90,"text-anchor":"middle","font-size":13,"font-weight":600,fill:"var(--ink)",class:"halo"});
       lab.textContent = label;
       svg.appendChild(lab);
     }

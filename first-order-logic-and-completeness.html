@@ -721,7 +721,7 @@ plus the inference rules <em>modus ponens</em> ($\varphi,\,\varphi\to\psi \;\Rig
       const isAxiom = i < baseAxioms.length;
       const fill = isSel ? 'var(--yellow)' : (isAxiom ? 'var(--panel2)' : 'rgba(126,224,214,0.10)');
       const stroke = isSel ? 'var(--yellow)' : (isAxiom ? 'var(--violet)' : 'var(--cyan)');
-      const textColor = isSel ? '#0b0d10' : (isAxiom ? '#fff' : 'var(--cyan)');
+      const textColor = isSel ? 'var(--on-accent)' : (isAxiom ? 'var(--ink)' : 'var(--cyan)');
       svg.appendChild(SVG('rect',{x: x - cellW/2 + 6, y: y-14, width: cellW-12, height: 28, rx:6, ry:6,
         fill, stroke, 'stroke-width':1.5, style:'cursor:pointer', 'data-idx':String(i)}));
       const t = SVG('text',{x, y:y+5,'text-anchor':'middle','font-size':13,
@@ -864,7 +864,7 @@ Equivalently: a theory $T$ is consistent (no proof of $\bot$) iff $T$ has a mode
       svg.appendChild(SVG('circle',{cx:x, cy, r:34, fill, stroke, 'stroke-width': isCur?2:1.2,
         style:'cursor:pointer','data-idx':String(i)}));
       const t = SVG('text',{x, y:cy+4,'text-anchor':'middle','font-size':14,
-        fill: isCur ? 'var(--yellow)' : '#fff', 'font-weight':700,
+        fill: isCur ? 'var(--yellow)' : 'var(--ink)', 'font-weight':700,
         'font-family':'ui-monospace, monospace', 'pointer-events':'none'});
       t.textContent = ['T','T*','T^H','A'][i];
       svg.appendChild(t);

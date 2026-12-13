@@ -1164,7 +1164,7 @@ Cassels–Tate: if $\Sha$ is finite then its order is a perfect square. So the p
     for(const r of rows){
       svg.appendChild(SVG('rect',{x:30,y:r.y,width:Math.max(r.w,1),height:28,
         fill:r.col,opacity:0.7,stroke:r.col,rx:4}));
-      const t=SVG('text',{x:40, y:r.y+19,'font-size':13,fill:'#111','font-weight':600});
+      const t=SVG('text',{x:40, y:r.y+19,'font-size':13,fill:'var(--on-accent)','font-weight':600});
       t.textContent=r.label; svg.appendChild(t);
     }
 

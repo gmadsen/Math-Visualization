@@ -1914,7 +1914,7 @@ function decorate(BG){
           fill: b ? 'var(--yellow)' : 'var(--panel2)',
           stroke:'var(--line)','stroke-width':0.5}));
         const tx = SVG('text',{x:cx+(cellW-2)/2, y:cy+cellH-5, 'text-anchor':'middle','font-size':11,
-          fill: b ? '#111' : 'var(--mute)'});
+          fill: b ? 'var(--on-accent)' : 'var(--mute)'});
         tx.textContent = b ? '1' : '0';
         svg.appendChild(tx);
       }

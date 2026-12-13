@@ -301,9 +301,10 @@
     var amk=argmaxCell();
     for(var r=0;r<R;r++)for(var c=0;c<C;c++){ var x=PAD+c*CELL, y=PAD+r*CELL;
       if(wall(r,c)){ Grp.appendChild(SVG('rect',{x:x,y:y,width:CELL,height:CELL,fill:'var(--mute)','fill-opacity':0.55,stroke:'var(--line)','stroke-width':1,'data-r':r,'data-c':c,style:'cursor:pointer'})); continue; }
+      // Past about half opacity the cyan cell is bright enough that dark text reads and light text does not.
       var k=key(r,c), b=belief[k]||0, op=Math.min(0.85, b/mx*0.85);
       Grp.appendChild(SVG('rect',{x:x,y:y,width:CELL,height:CELL,fill:'var(--cyan)','fill-opacity':op.toFixed(3),stroke:'var(--line)','stroke-width':1,'data-r':r,'data-c':c,style:'cursor:pointer'}));
-      var bt=SVG('text',{x:x+CELL/2,y:y+CELL-7,'font-size':10,fill:'var(--ink)','text-anchor':'middle','pointer-events':'none'}); bt.textContent=(b>=0.005?b.toFixed(2):''); Grp.appendChild(bt);
+      var bt=SVG('text',{x:x+CELL/2,y:y+CELL-7,'font-size':10,fill:(op>0.45?'var(--on-accent)':'var(--ink)'),'text-anchor':'middle','pointer-events':'none'}); bt.textContent=(b>=0.005?b.toFixed(2):''); Grp.appendChild(bt);
       if(k===amk){ Grp.appendChild(SVG('rect',{x:x+2,y:y+2,width:CELL-4,height:CELL-4,fill:'none',stroke:'var(--yellow)','stroke-width':2,'pointer-events':'none'})); }
     }
     // true robot position (hidden from the belief, shown for the reader as ground truth)

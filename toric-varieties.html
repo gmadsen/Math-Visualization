@@ -543,7 +543,7 @@ $$X_\Sigma \;=\; \bigcup_{\sigma \in \Sigma} U_\sigma,$$
         fill:isActive?'var(--yellow)':'var(--violet)','fill-opacity':isActive?0.32:0.10,
         stroke:'none'}));
       if(isActive){
-        const tt=SVG('text',{x:cxR, y:cyR+15,'text-anchor':'middle','font-size':12,fill:'var(--yellow)','font-weight':600});
+        const tt=SVG('text',{x:cxR, y:cyR+15,'text-anchor':'middle','font-size':12,fill:'color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))','font-weight':600});
         tt.textContent='T (open dense)'; svg.appendChild(tt);
       }
     }

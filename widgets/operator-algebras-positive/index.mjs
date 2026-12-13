@@ -115,7 +115,7 @@ export function renderScript(params) {
     `      txt(sx(b1)+6, sy(b2)+4, 'b = \\u221aa', {size:10, fill:'var(--cyan)'}); }\n` +
     `    var ac = pos?'var(--green)':(neg?'var(--pink)':'var(--orange)');\n` +
     `    svg.appendChild(mk('circle',{cx:clampX(sx(l1)),cy:clampY(sy(l2)),r:5.5,fill:ac}));\n` +
-    `    txt(clampX(sx(l1))+7, clampY(sy(l2))-7, 'a', {size:13, fill:ac, weight:600});\n` +
+    `    txt(clampX(sx(l1))+7, clampY(sy(l2))-7, 'a', {size:13, fill:'color-mix(in srgb, '+ac+' var(--accent-text-mix), var(--ink))', weight:600});\n` +
     `    var TX=312;\n` +
     `    txt(TX, 52, 'a = (\\u03bb\\u2081, \\u03bb\\u2082) = ('+l1+', '+l2+')', {size:12, fill:'var(--yellow)', weight:600});\n` +
     `    vrow(TX, 78, 'self-adjoint  a* = a  (real values)', true);\n` +

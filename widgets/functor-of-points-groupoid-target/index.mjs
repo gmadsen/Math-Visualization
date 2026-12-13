@@ -60,7 +60,7 @@ export function renderScript(params) {
     `      txt(cx, yC+34, c.eq, {size:10, mono:true, fill:'var(--ink)'});\n` +
     `      txt(cx, yC+50, c.j, {size:9, fill:'var(--mute)'});\n` +
     `      if(grpd){ loop(cx, yC-13, col, '${widgetId}-ar'); txt(cx, yC-46, 'Aut = '+c.aut, {size:10, fill:col, weight:700}); }\n` +
-    `      else { txt(cx, yC-30, 'Aut '+c.aut+' forgotten', {size:8.5, fill:'var(--line)'}); }\n` +
+    `      else { txt(cx, yC-30, 'Aut '+c.aut+' forgotten', {size:8.5, fill:'var(--mute)'}); }\n` +
     `    });\n` +
     `    if(grpd){\n` +
     `      txt(280, 222, 'remembering the isomorphisms (and automorphisms) restores DESCENT:', {size:10.5, fill:'var(--green)'});\n` +

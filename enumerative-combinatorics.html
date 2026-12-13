@@ -292,10 +292,10 @@
     lbl(centres[0][0]-35, centres[0][1]-15, String(onlyA), "var(--ink)");
     lbl(centres[1][0]+35, centres[1][1]-15, String(onlyB), "var(--ink)");
     lbl(centres[2][0],    centres[2][1]+45, String(onlyC), "var(--ink)");
-    lbl(cx,        centres[0][1]-15, String(onlyAB), "var(--mute)");
-    lbl(cx-30,     cy+30, String(onlyAC), "var(--mute)");
-    lbl(cx+30,     cy+30, String(onlyBC), "var(--mute)");
-    lbl(cx,        cy+8,  String(onlyABC), "#fff");
+    lbl(cx,        centres[0][1]-15, String(onlyAB), "var(--ink)");
+    lbl(cx-30,     cy+30, String(onlyAC), "var(--ink)");
+    lbl(cx+30,     cy+30, String(onlyBC), "var(--ink)");
+    lbl(cx,        cy+8,  String(onlyABC), "var(--ink)");
     const union = A + B + C - AB - AC - BC + ABC;
     out.textContent =
       `|A∪B∪C| = |A|+|B|+|C| − |A∩B| − |A∩C| − |B∩C| + |A∩B∩C|\n` +

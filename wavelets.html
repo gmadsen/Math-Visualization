@@ -1247,7 +1247,7 @@ Analysis: $c_{j,k}=\langle f,\tilde\psi_{j,k}\rangle$. Synthesis: $f=\sum_{j,k}c
           stroke: "var(--cyan)", "stroke-width": 1
         }));
         const t = SVG("text",{x: x + aWidth/2, y: y + rowH/2 + 1,
-          "text-anchor":"middle","font-size":11, fill:"var(--ink)"});
+          "text-anchor":"middle","font-size":11, fill:(0.15 + 0.5*intensity > 0.5 ? "var(--on-accent)" : "var(--ink)")});
         t.textContent = v.toFixed(2);
         svg.appendChild(t);
       }
@@ -1265,7 +1265,7 @@ Analysis: $c_{j,k}=\langle f,\tilde\psi_{j,k}\rangle$. Synthesis: $f=\sum_{j,k}c
             stroke: "var(--yellow)", "stroke-width": 1
           }));
           const t = SVG("text",{x: x + dWidth/2, y: y + rowH/2 + 1,
-            "text-anchor":"middle","font-size":11, fill:"var(--ink)"});
+            "text-anchor":"middle","font-size":11, fill:(0.15 + 0.5*intensity > 0.5 ? "var(--on-accent)" : "var(--ink)")});
           t.textContent = v.toFixed(2);
           svg.appendChild(t);
         }

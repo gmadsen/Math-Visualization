@@ -172,8 +172,8 @@ function legendre(a,p){
       const c = COL[st];
       s += '<rect x="'+x+'" y="'+yTop+'" width="'+BW+'" height="'+BH+'" rx="7" fill="'+c+'" fill-opacity="'+(st==='ram'?0.30:0.14)+'" stroke="'+c+'" stroke-width="'+(st==='ram'?2.4:1.2)+'"/>';
       s += '<text x="'+(x+BW/2)+'" y="'+(yTop+34)+'" text-anchor="middle" font-size="23" font-weight="700" fill="var(--ink)">'+p+'</text>';
-      s += '<text x="'+(x+BW/2)+'" y="'+(yTop+57)+'" text-anchor="middle" font-size="11" fill="'+c+'" font-weight="600">'+WORD[st]+'</text>';
-      s += '<text x="'+(x+BW/2)+'" y="'+(yTop+80)+'" text-anchor="middle" font-size="12" fill="var(--mute)">'+SHAPE[st]+'</text>';
+      s += '<text x="'+(x+BW/2)+'" y="'+(yTop+57)+'" text-anchor="middle" font-size="11" fill="color-mix(in srgb, '+c+' var(--accent-text-mix), var(--ink))" font-weight="600">'+WORD[st]+'</text>';
+      s += '<text x="'+(x+BW/2)+'" y="'+(yTop+80)+'" text-anchor="middle" font-size="12" fill="'+(st==='ram'?'var(--ink)':'var(--mute)')+'">'+SHAPE[st]+'</text>';
     });
     // legend
     const ly = yTop+BH+34;

@@ -1254,7 +1254,7 @@ for $n\ge 1$. The base case $n=1$ is just $H_*(S^1)=\{\mathbb{Z},\mathbb{Z},0,\d
         const txt = val===0 ? '0' : `ℤ${val>1?'^'+val:''}`;
         const box = SVG('rect',{x:c.x,y:y-18,width:c.w,height:30,rx:6,fill:val===0?'var(--table-rule)':'var(--at-cell)',stroke:val===0?'#2a3242':c.col,'stroke-width':1.3});
         svg.appendChild(box);
-        const t = SVG('text',{x:c.x+c.w/2,y:y+3,'text-anchor':'middle','font-size':14,fill:val===0?'var(--mute)':'#fff'});
+        const t = SVG('text',{x:c.x+c.w/2,y:y+3,'text-anchor':'middle','font-size':14,fill:val===0?'var(--mute)':'var(--ink)'});
         t.textContent = txt;
         svg.appendChild(t);
       }
