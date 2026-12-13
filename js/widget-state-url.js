@@ -244,9 +244,9 @@
     btn.title = 'Copy link to this widget state';
     btn.style.cssText = [
       'margin-left:auto',
-      'background:var(--panel2,#1c2230)',
-      'color:var(--ink,#e8ecf1)',
-      'border:1px solid var(--line,#2a3242)',
+      'background:var(--panel2)',
+      'color:var(--ink)',
+      'border:1px solid var(--line)',
       'border-radius:6px',
       'padding:0.15rem 0.55rem',
       'font-size:0.85rem',

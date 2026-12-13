@@ -37,7 +37,7 @@
 <link rel="stylesheet" href="./css/topic.css">
 <style>
   :root{--accent:#ffd866}
-  .caution{border-left-color:var(--pink);background:#2a1a18;color:#f4d2c7}
+  .caution{border-left-color:var(--pink);background:var(--bad-bg);color:var(--bad-ink)}
   .k{color:var(--yellow)}
 </style>
 <script src="./js/section-map.js"></script>
@@ -728,7 +728,7 @@ function mod(a,n){return ((a%n)+n)%n}
   crosshair.appendChild(chV); crosshair.appendChild(chH); crosshair.appendChild(chD);
   let mouseMath = {x:0.7,y:0.49}; // start on parabola
 
-  const colorMap = ['#58c4dd','#ffd866','var(--green)','#e07a5f','#b39ddb','#7de0d6','#f78fb3'];
+  const colorMap = ['var(--blue)','var(--yellow)','var(--green)','var(--pink)','var(--violet)','var(--cyan)','#f78fb3'];
 
   function redraw(){
     while(svg.firstChild) svg.removeChild(svg.firstChild);

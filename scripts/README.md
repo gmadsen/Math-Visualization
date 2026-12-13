@@ -68,7 +68,7 @@ Outputs marked *(untracked)* are gitignored build outputs, never committed.
 | [`inject-index-stats.mjs`](./inject-index-stats.mjs) | Keep `index.html` hero-tagline topic/concept counts live. |
 | [`inject-plan-snapshot.mjs`](./inject-plan-snapshot.mjs) | Auto-refresh PLAN.md's "Corpus snapshot" numeric fields (topics/concepts/capstones, widgets, quiz tiers, named-section sizes, verbatim slug count) from source-of-truth JSON. Audit mode exits 1 on drift, 2 on `SCHEMA DRIFT` (regex no longer matches PLAN.md prose, or a sanity-check guard fired). `--fix` rewrites. Wired into rebuild; companion test in `test-inject-plan-snapshot.mjs`. |
 | [`fix-a11y.mjs`](./fix-a11y.mjs) | Backfill SVG `<title>` + `<label for=>` wiring. |
-| [`color-vars.mjs`](./color-vars.mjs) | Audit (default, exits 1 on hits) + `--fix` rewrite for hex in paint attrs; `--fix --pattern '<regex>'` also covers hex inside `<style>` blocks. |
+| [`color-vars.mjs`](./color-vars.mjs) | Audit (default, exits 1 on hits) + `--fix` rewrite for hex in paint attrs; `--fix --pattern '<regex>'` also covers hex inside `<style>` blocks. `--gate` is the rebuild step `theme-literals`: fails on any colour literal (hex, `rgb()`, `hsl()`, named) used for text, backgrounds, borders or SVG paint in `css/*.css` (not `print.css`), meta-page `<style>` blocks and `style=""` attributes (root non-topic pages and `sections/`), and each `content/<topic>.json` `css` field — such a literal renders the same in all three themes. Allowed by design (rules in `lib/theme-literals.mjs`): token blocks (`:root`, any `data-theme` selector), `@media print`, shadows / filters / masks, and black `rgba()` scrims at ≥ 0.3 alpha. Widget markup and scripts in topic content are not scanned; the browser theme check covers what they make unreadable. |
 
 ## Validators (gate CI; non-zero on failure)
 
@@ -101,6 +101,7 @@ Outputs marked *(untracked)* are gitignored build outputs, never committed.
 | [`test-validate-tour-anchors.mjs`](./test-validate-tour-anchors.mjs) | Unit tests for `validate-tour-anchors.mjs`. Drives the pure core (`findUnresolvedLinks`) with synthetic tours markup + a stub id-resolver, so the failure paths (missing file, missing anchor, dedupe, external-link skip) are verified — CI only ever sees the live, clean `tours.html`. |
 | [`test-validate-built-site.mjs`](./test-validate-built-site.mjs) | Unit tests for `validate-built-site.mjs`: synthetic pages for each reference kind (missing targets, disallowed external URLs, other KaTeX versions, root-absolute paths, inline-script false positives) plus a temporary fixture site for missing/empty build outputs. |
 | [`test-inject-plan-snapshot.mjs`](./test-inject-plan-snapshot.mjs) | Unit tests for `inject-plan-snapshot.mjs`. Forks the real script with `MV_REPO_ROOT` pointing at tmpdir fixtures; covers in-sync exit 0, drift exit 1, fix-mode round-trip, three `SCHEMA DRIFT` exit-2 paths (missing verbatim-renderer, malformed capstones, zero-widget sanity gate), and the anchored-regex isolation against prose decoys elsewhere in PLAN.md. |
+| [`test-theme-literals.mjs`](./test-theme-literals.mjs) | Unit tests for `lib/theme-literals.mjs` (the `color-vars --gate` rule): what is flagged (paint properties, `var()` fallbacks, literal custom properties outside token blocks) and what is allowed (token blocks, shadows, print, scrims, `url(#…)`). |
 | [`test-audit-accessibility.mjs`](./test-audit-accessibility.mjs) | Unit tests for `audit-accessibility.mjs:checkSvgViewbox()` — bare-svg violation, viewBox skip, tiny-icon skip, `<defs>`/thumb skip, `<script>`/`<pre>`/comment skip, mixed, unbalanced-`<script>` boundary. |
 | [`test-slider-svg-2d.mjs`](./test-slider-svg-2d.mjs) | Unit tests for `widgets/slider-svg-2d/index.mjs` — renderer output shape, SVG `<title>` HTML-escaping, readout suffix invariant, plus a coupling assertion that `'bodyScript' ∈ XSS_LINT_SKIP_KEYS` in `validate-widget-params.mjs` so a future rename of the allowlist constant can't silently break every migrated slider widget. |
 | [`test-inline-links-detect.mjs`](./test-inline-links-detect.mjs) | Unit tests for `lib/inline-links-detect.mjs` (extracted from `audit-inline-links.mjs` so the algorithm is testable against a synthetic vocabulary). Headline check: `isWritable`-dedupe interaction — when the first match in document order lands on widget bytes, detection must skip past it WITHOUT consuming the per-page dedupe slot (the regression PR #227 fixed). Plus self-link / existing-link / blocklist / escAttr / stripAutoLinks / buildAnchorHtml / makeIsWritable property checks. |
@@ -136,7 +137,8 @@ The browser tests are not in the rebuild chain. They need `(cd scripts && npx pl
 
 | Script | What it does |
 |---|---|
-| [`test-browser-smoke.mjs`](./test-browser-smoke.mjs) | Real headless Chromium over a curated 23-page sample: no page/console errors or failed/external requests, KaTeX and sidetoc rendered, widgets driven with real mouse input, quizzes answered and mastery checked across a reload. Topic pages must also show a populated changelog. `--all-pages` adds every other served page (topic pages get the KaTeX / raw-TeX / sidetoc / changelog checks, other pages are load-only); `--only a,b` runs just those pages, any served page; `--root <dir>` serves a `build-site.mjs` output. CI (`site.yml`) runs `--root <site> --all-pages`. |
+| [`test-browser-smoke.mjs`](./test-browser-smoke.mjs) | Real headless Chromium over a curated 23-page sample: no page/console errors or failed/external requests, KaTeX and sidetoc rendered, widgets driven with real mouse input, quizzes answered and mastery checked across a reload. Topic pages must also show a populated changelog. Every page also gets the theme check: switched in place to the light and the high-contrast theme, it fails on text that `lib/contrast-check.mjs` finds unreadable there but readable in dark (sampled pages are checked at load and again after their interactions). `--all-pages` adds every other served page (topic pages get the KaTeX / raw-TeX / sidetoc / changelog checks, other pages are load-only); `--only a,b` runs just those pages, any served page; `--root <dir>` serves a `build-site.mjs` output. CI (`site.yml`) runs `--root <site> --all-pages`. |
+| [`test-contrast-check.mjs`](./test-contrast-check.mjs) | Unit test for `lib/contrast-check.mjs` in real Chromium: hand-built fixtures with known contrast (HTML text, alpha layers, opacity, gradients, SVG text on shapes and halos, `foreignObject`, hidden / screen-reader / emoji / separator text). Run it after changing the check. |
 | [`visual-snapshot.mjs`](./visual-snapshot.mjs) | Whole-corpus before/after regression check. `capture <outDir>` fingerprints every served page (layout boxes, computed styles, text, SVG content, globals, errors, first-viewport PNG) deterministically; `compare <before> <after>` reports per-page differences and exits non-zero on any. Use it for any change to the page template, shared CSS, or shared helpers. Takes minutes. |
 | [`test-offline-bundle.mjs`](./test-offline-bundle.mjs) | Builds `math-viz-notebook.zip` via `package-offline.mjs`, extracts and checks it, then removes it. A rebuild step; needs `zip` (and `unzip` for the structure checks). |
 
@@ -157,6 +159,8 @@ The browser tests are not in the rebuild chain. They need `(cd scripts && npx pl
 | [`lib/html-injector.mjs`](./lib/html-injector.mjs) | Shared idempotent inserter; used by the `inject-*` scripts when their target is HTML. |
 | [`lib/render-doc.mjs`](./lib/render-doc.mjs) | `renderDoc(doc)` — content JSON → full page HTML (rendered sections inside the `lib/topic-shell` template); used by `render-topic` and `new-topic`. |
 | [`lib/site-files.mjs`](./lib/site-files.mjs) | `siteFiles(repoRoot)`, `isExcluded`, `buildOutputPatterns` — which files make up the deployed site (tracked minus repo-only tooling, plus `.gitignore`'s generated outputs). Shared by `build-site` and `validate-built-site`. |
+| [`lib/contrast-check.mjs`](./lib/contrast-check.mjs) | `findUnreadableText(page, { minRatio })` — Playwright helper: visible text (HTML and SVG `<text>`) whose contrast against the effective background (alpha layers composited; SVG text against the shapes painted under it) is below `MIN_RATIO` (3:1). Returns per-element `{ key, sel, text, fg, bg, ratio }`; `key` is stable across calls on one document. |
+| [`lib/theme-literals.mjs`](./lib/theme-literals.mjs) | `themeLiterals(css)` — the theme-insensitive colour literals in a CSS string, with selector, property and offset. |
 | [`lib/static-server.mjs`](./lib/static-server.mjs) / [`lib/offline-katex.mjs`](./lib/offline-katex.mjs) | `startStaticServer(dir)` and `routeOffline(context, origin)` — the local server and network-free KaTeX routing behind the browser tests. |
 
 **Avoiding the `node-html-parser` silent-drop bug:** new audits that walk topic HTML by `<section id>` should prefer `parseTopicHtmlSafe()` over `parseHtml()` directly. The parser silently drops two known sections (`advanced-complex-analysis#mittag-leffler`, `model-theory-basics#elementary-equivalence`); the helper surfaces every section by raw-HTML scan, and `recoverDroppedNodes()` re-parses dropped bodies in isolation with translated ranges so callers can merge recovered nodes with the main tree.
@@ -204,36 +208,38 @@ CI: [`.github/workflows/verify.yml`](../.github/workflows/verify.yml) runs `rebu
 24. `test-validate-tour-anchors.mjs`
 25. `test-validate-built-site.mjs`
 26. `test-audit-accessibility.mjs`
-27. `test-slider-svg-2d.mjs`
-28. `test-inline-links-detect.mjs`
-29. `validate-concepts.mjs`
-30. `audit-concept-latex.mjs`
-31. `validate-katex.mjs --strict`
-32. `audit-no-inline-widgets.mjs`
-33. `audit-callbacks.mjs --fix --strict`
-34. `inject-used-in-backlinks.mjs --fix`
-35. `build-section-map.mjs --fix`
-36. `inject-index-stats.mjs --fix`
-37. `inject-plan-snapshot.mjs --fix`
-38. `fix-a11y.mjs --fix`
-39. `audit-inline-links.mjs --fix --strict`
-40. `test-roundtrip.mjs --fix`
-41. `smoke-test.mjs`
-42. `validate-tour-anchors.mjs`
-43. `test-topic-jsdom.mjs`
-44. `test-offline-bundle.mjs`
-45. `stats-coverage.mjs`
-46. `audit-notation.mjs`
-47. `audit-draft-index-cards.mjs`
-48. `audit-slug-flavored-titles.mjs`
-49. `audit-starter-concepts.mjs`
-50. `audit-worked-examples.mjs`
-51. `audit-blurb-question-alignment.mjs`
-52. `audit-hint-leakage.mjs`
-53. `audit-widget-interactivity.mjs --strict`
-54. `audit-math-rendering-leaks.mjs --strict`
-55. `audit-doc-drift.mjs`
+27. `test-theme-literals.mjs`
+28. `test-slider-svg-2d.mjs`
+29. `test-inline-links-detect.mjs`
+30. `validate-concepts.mjs`
+31. `audit-concept-latex.mjs`
+32. `validate-katex.mjs --strict`
+33. `audit-no-inline-widgets.mjs`
+34. `color-vars.mjs --gate`
+35. `audit-callbacks.mjs --fix --strict`
+36. `inject-used-in-backlinks.mjs --fix`
+37. `build-section-map.mjs --fix`
+38. `inject-index-stats.mjs --fix`
+39. `inject-plan-snapshot.mjs --fix`
+40. `fix-a11y.mjs --fix`
+41. `audit-inline-links.mjs --fix --strict`
+42. `test-roundtrip.mjs --fix`
+43. `smoke-test.mjs`
+44. `validate-tour-anchors.mjs`
+45. `test-topic-jsdom.mjs`
+46. `test-offline-bundle.mjs`
+47. `stats-coverage.mjs`
+48. `audit-notation.mjs`
+49. `audit-draft-index-cards.mjs`
+50. `audit-slug-flavored-titles.mjs`
+51. `audit-starter-concepts.mjs`
+52. `audit-worked-examples.mjs`
+53. `audit-blurb-question-alignment.mjs`
+54. `audit-hint-leakage.mjs`
+55. `audit-widget-interactivity.mjs --strict`
+56. `audit-math-rendering-leaks.mjs --strict`
+57. `audit-doc-drift.mjs`
 
 Round-trip is intentionally first among the post-injector steps so that smoke and topic-jsdom check the regenerated HTML, not stale on-disk HTML — otherwise a content/json edit that broke a topic page would pass its first rebuild and only fail the next one.
 
-`--only <step>` runs one step. Valid names: `concepts`, `quizzes`, `widgets-bundle`, `search`, `section-indexes`, `meta-pages`, `meta-nav`, `changelogs`, `recent-updates`, `tours-data`, `schema`, `widget-params`, `widget-renderers`, `widget-hydration`, `gesture-engines`, `multi-iife-split`, `html-walk`, `json-block-writer-unit`, `ajv`, `doc-drift-unit`, `progress-unit`, `page-history-unit`, `plan-snapshot-unit`, `tour-anchors-unit`, `built-site-unit`, `a11y-unit`, `slider-svg-2d-unit`, `inline-links-detect-unit`, `validate`, `concept-latex`, `katex`, `no-inline-widgets`, `callbacks`, `backlinks`, `section-map`, `index-stats`, `plan-snapshot`, `a11y`, `inline-links`, `roundtrip`, `smoke`, `tour-anchors`, `topic-jsdom`, `offline-bundle`, `stats`, `notation`, `draft-cards`, `slug-titles`, `starter`, `worked-examples`, `blurb-question`, `hint-leakage`, `widget-interactivity`, `math-leaks`, `doc-drift`.
+`--only <step>` runs one step. Valid names: `concepts`, `quizzes`, `widgets-bundle`, `search`, `section-indexes`, `meta-pages`, `meta-nav`, `changelogs`, `recent-updates`, `tours-data`, `schema`, `widget-params`, `widget-renderers`, `widget-hydration`, `gesture-engines`, `multi-iife-split`, `html-walk`, `json-block-writer-unit`, `ajv`, `doc-drift-unit`, `progress-unit`, `page-history-unit`, `plan-snapshot-unit`, `tour-anchors-unit`, `built-site-unit`, `a11y-unit`, `theme-literals-unit`, `slider-svg-2d-unit`, `inline-links-detect-unit`, `validate`, `concept-latex`, `katex`, `no-inline-widgets`, `theme-literals`, `callbacks`, `backlinks`, `section-map`, `index-stats`, `plan-snapshot`, `a11y`, `inline-links`, `roundtrip`, `smoke`, `tour-anchors`, `topic-jsdom`, `offline-bundle`, `stats`, `notation`, `draft-cards`, `slug-titles`, `starter`, `worked-examples`, `blurb-question`, `hint-leakage`, `widget-interactivity`, `math-leaks`, `doc-drift`.

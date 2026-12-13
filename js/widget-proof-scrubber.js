@@ -234,7 +234,7 @@
       chipEls.forEach((c, k) => {
         if(k === i){
           c.style.background = 'var(--yellow)';
-          c.style.color = '#111';
+          c.style.color = 'var(--on-accent)';
           c.style.borderColor = 'var(--yellow)';
         } else if(k < i){
           c.style.background = 'var(--panel2)';

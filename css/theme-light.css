@@ -37,14 +37,38 @@ html[data-theme="light"] {
   /* Accent colors — the dark-palette versions are tuned for luminosity on a
    * near-black background and wash out on paper. These six replacements keep
    * the same hue identity but crank saturation/darkness so they read on white
-   * without looking radioactive. */
-  --yellow: #c59300;
-  --blue:   #2b90b8;
-  --green:  #3ea74a;
+   * without looking radioactive. Yellow and green are darker than their hue
+   * would suggest because they are also text colours (h3s, labels, active
+   * links, accent chips) and must clear 3:1 on paper and on their own tints. */
+  --yellow: #9a7200;
+  --blue:   #1f7aa3;
+  --green:  #2f8f3b;
   --pink:   #d63a6a;
   --violet: #7a4fc7;
   --cyan:   #0a7794;
   --orange: #c25a1f;
+
+  /* Role tokens (dark values and meanings in notebook.css :root). */
+  --heading: #0d1320;
+  --inset: #f4f1ec;
+  --code-bg: #efeae0; --code-ink: #8a5a00;
+  --readout-ink: #1a2130;
+  --hover: #ebe6dd;
+  --on-accent: #111;
+  --accent-text-mix: 60%;
+  --note-ink: #3a2e5a; --note-bg: #f2eefa;
+  --ok-ink: #24421a;   --ok-bg: #edf6e9;
+  --bad-ink: #6a2a1c;  --bad-bg: #fcefea;
+  --lede-ink: #1a2130;
+  --green-soft: #2d6a1f; --pink-soft: #a3361b; --yellow-soft: #7a5800;
+  --tint-yellow: #faf1d9; --tint-yellow-line: #e3cc8a;
+  --tint-blue: #e6eef8;   --tint-blue-line: #a8bfdc;
+  --tint-violet: #f0e9f8; --tint-violet-line: #c6b3e3;
+  --tint-green-line: #a9d39a;
+  --tint-pink-line: #e8b3a5;
+  --tint-neutral: #eeebe5;
+  --sunken: rgba(26, 33, 48, 0.05);
+  --hairline: rgba(26, 33, 48, 0.10);
 }
 
 /* (The high-contrast palette lives in notebook.css, which EVERY themed page
@@ -84,12 +108,6 @@ html[data-theme="light"] textarea,
 html[data-theme="light"] select {
   background-color: var(--panel2);
   color: var(--ink);
-}
-
-/* `code` blocks often use a near-black inline background — tone it down. */
-html[data-theme="light"] code {
-  background-color: #efeae0;
-  color: #8a5a00;
 }
 
 /* Drawer / overlay chrome — dark theme assumes a dim backdrop, light theme

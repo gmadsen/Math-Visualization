@@ -28,7 +28,7 @@
   main{max-width:980px;margin:0 auto;padding:2.5rem 1.5rem 8rem}
   h1{font-size:2.4rem;letter-spacing:-0.01em;margin:0 0 0.4rem}
   .sub{color:var(--mute);margin-top:0;margin-bottom:1.6rem}
-  nav.toc{position:sticky;top:0;background:rgba(15,18,24,.93);backdrop-filter:blur(8px);
+  nav.toc{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(8px);
     border-bottom:1px solid var(--line);padding:.6rem 1rem;z-index:10;
     display:flex;gap:1rem;flex-wrap:wrap;font-size:.9rem}
   nav.toc a{color:var(--mute);text-decoration:none}
@@ -56,7 +56,7 @@
   .era-head{display:flex;align-items:baseline;gap:.7rem;margin:2.2rem 0 .8rem;
     border-bottom:1px solid color-mix(in srgb, var(--era-color, var(--line)) 45%, transparent);
     padding-bottom:.35rem}
-  .era-head h2{margin:0;font-size:1.15rem;color:var(--era-color, var(--ink))}
+  .era-head h2{margin:0;font-size:1.15rem;color:color-mix(in srgb, var(--era-color, var(--ink)) var(--accent-text-mix), var(--ink))}
   .era-head .era-years{color:var(--mute);font-size:.82rem;font-family:ui-monospace,Menlo,monospace}
   .era-head .era-blurb{color:var(--mute);font-size:.85rem;flex-basis:100%;margin:0}
 
@@ -69,7 +69,7 @@
   .wc-portrait{flex-shrink:0;width:44px;height:44px;border-radius:50%;
     display:flex;align-items:center;justify-content:center;
     background:color-mix(in srgb, var(--era-color, var(--mute)) 22%, var(--panel2));
-    color:var(--era-color, var(--ink));font-weight:700;font-size:1rem;letter-spacing:.02em}
+    color:color-mix(in srgb, var(--era-color, var(--ink)) var(--accent-text-mix), var(--ink));font-weight:700;font-size:1rem;letter-spacing:.02em}
   .wc-body{min-width:0;flex:1}
   .wc-name{font-weight:600;color:var(--ink);line-height:1.3}
   .wc-meta{color:var(--mute);font-size:.78rem;font-family:ui-monospace,Menlo,monospace;margin:.1rem 0 .3rem}
@@ -80,7 +80,7 @@
   .wc-mastery{display:inline-block;margin-left:.35rem;font-size:.72rem;font-weight:600;color:var(--green)}
   .wc-events{margin-top:.35rem;font-size:.78rem;color:var(--mute)}
   .wc-events .ev{display:block}
-  .wc-events .yr{font-family:ui-monospace,Menlo,monospace;color:var(--era-color, var(--mute));margin-right:.4rem}
+  .wc-events .yr{font-family:ui-monospace,Menlo,monospace;color:color-mix(in srgb, var(--era-color, var(--mute)) var(--accent-text-mix), var(--ink));margin-right:.4rem}
   .empty-state{color:var(--mute);padding:1.5rem .2rem;text-align:center;font-style:italic}
   @media (max-width:640px){ .who-grid{grid-template-columns:1fr} }
 </style>

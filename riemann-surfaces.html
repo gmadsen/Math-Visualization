@@ -36,9 +36,12 @@
 </script>
 <link rel="stylesheet" href="./css/topic.css">
 <style>
+  /* page colours beyond the shared tokens; light values on the next line */
+  :root{--rs-disc:#101722;}
+  html[data-theme="light"]{--rs-disc:var(--inset);}
   .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin:1rem 0}
   .card{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:.8rem}
-  .card h4{margin:.2rem 0 .4rem;color:#fff;font-size:.98rem}
+  .card h4{margin:.2rem 0 .4rem;color:var(--heading);font-size:.98rem}
   .card .tag{font-size:.78rem;color:var(--mute);text-transform:uppercase;letter-spacing:.08em}
   @media (max-width:720px){ .cards{grid-template-columns:1fr} }
 </style>
@@ -266,7 +269,7 @@
   planeAy.textContent = 'Im'; svg.appendChild(planeAy);
 
   // sphere
-  svg.appendChild(SVG('circle',{cx:sphX,cy:sphY,r:sphR,fill:'#101722',stroke:'var(--line)','stroke-width':1.2}));
+  svg.appendChild(SVG('circle',{cx:sphX,cy:sphY,r:sphR,fill:'var(--rs-disc)',stroke:'var(--line)','stroke-width':1.2}));
   // equator
   svg.appendChild(SVG('ellipse',{cx:sphX,cy:sphY,rx:sphR,ry:sphR*0.3,fill:'none',stroke:'var(--line)','stroke-dasharray':'3 3'}));
   // meridian
@@ -992,7 +995,7 @@ Hence every Riemann surface $X$ is a quotient $\widetilde X / \Gamma$ where $\Ga
   // card 1: sphere
   const s1 = document.getElementById('svg-un1');
   if(s1){
-    s1.appendChild(SVG('circle',{cx:80,cy:70,r:50,fill:'#101722',stroke:'var(--pink)','stroke-width':1.5}));
+    s1.appendChild(SVG('circle',{cx:80,cy:70,r:50,fill:'var(--rs-disc)',stroke:'var(--pink)','stroke-width':1.5}));
     s1.appendChild(SVG('ellipse',{cx:80,cy:70,rx:50,ry:15,fill:'none',stroke:'var(--line)','stroke-dasharray':'3 3'}));
     s1.appendChild(SVG('ellipse',{cx:80,cy:70,rx:15,ry:50,fill:'none',stroke:'var(--line)','stroke-dasharray':'3 3'}));
     const t = SVG('text',{x:80,y:135,'text-anchor':'middle','font-size':12,fill:'var(--pink)'});
@@ -1044,7 +1047,7 @@ Hence every Riemann surface $X$ is a quotient $\widetilde X / \Gamma$ where $\Ga
   const s3 = document.getElementById('svg-un3');
   if(s3){
     const cx=80, cy=70, R=55;
-    s3.appendChild(SVG('circle',{cx,cy,r:R,fill:'#101722',stroke:'var(--violet)','stroke-width':1.5}));
+    s3.appendChild(SVG('circle',{cx,cy,r:R,fill:'var(--rs-disc)',stroke:'var(--violet)','stroke-width':1.5}));
     // regular octagon at Euclidean scale for the hint
     const n=8;
     const pts=[];
@@ -1120,7 +1123,7 @@ Hence every Riemann surface $X$ is a quotient $\widetilde X / \Gamma$ where $\Ga
 
   const cx = 380, cy = 130, R = 80;
   // draw a torus-shape outline: big ellipse with inner hole ellipse (top-down)
-  svg.appendChild(SVG('ellipse',{cx,cy,rx:R*2.1,ry:R*0.85,fill:'#101722',stroke:'var(--violet)','stroke-width':1.3}));
+  svg.appendChild(SVG('ellipse',{cx,cy,rx:R*2.1,ry:R*0.85,fill:'var(--rs-disc)',stroke:'var(--violet)','stroke-width':1.3}));
   svg.appendChild(SVG('ellipse',{cx,cy,rx:R*0.85,ry:R*0.28,fill:'var(--bg)',stroke:'var(--violet)','stroke-width':1.0,'stroke-dasharray':'3 3'}));
   const title = SVG('text',{x:cx,y:cy-R*0.92-8,'text-anchor':'middle','font-size':13,fill:'var(--mute)'});
   title.textContent = 'a compact Riemann surface (genus 1, top view)';

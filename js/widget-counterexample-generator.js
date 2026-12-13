@@ -373,7 +373,7 @@
         row.style.padding = '.35rem .6rem';
         row.style.borderRadius = '6px';
         row.style.border = '1px solid var(--line)';
-        row.style.background = r.ok ? 'rgba(131,193,103,0.08)' : 'rgba(224,122,95,0.10)';
+        row.style.background = r.ok ? 'color-mix(in srgb, var(--green) 8%, transparent)' : 'color-mix(in srgb, var(--pink) 10%, transparent)';
         row.style.color = r.ok ? 'var(--green)' : 'var(--pink)';
         row.style.fontFamily = 'ui-monospace, monospace';
         row.style.fontSize = '.9rem';

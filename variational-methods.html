@@ -35,6 +35,12 @@
 })();
 </script>
 <link rel="stylesheet" href="./css/topic.css">
+<style>
+  /* page colours beyond the shared tokens; light values on the next line */
+  :root{--landscape-opacity:0.55;}
+  html[data-theme="light"]{--landscape-opacity:0.25;}
+
+</style>
 <script src="./js/section-map.js"></script>
 <script src="./js/breadcrumb.js"></script>
 <script src="./js/glossary-popover.js" defer></script>
@@ -714,7 +720,7 @@ $$J(u) \;=\; \tfrac12\int|\nabla u|^2 - \tfrac1p\int|u|^p$$
         svg.appendChild(SVG("rect",{
           x:sx(x0), y:sy(y0+dy),
           width: sx(x0+dx)-sx(x0), height: sy(y0)-sy(y0+dy),
-          fill: colors[idx], "fill-opacity":0.55, stroke:"none"
+          fill: colors[idx], "fill-opacity":"var(--landscape-opacity)", stroke:"none"
         }));
       }
     }

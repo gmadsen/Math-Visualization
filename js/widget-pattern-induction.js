@@ -392,7 +392,7 @@
       }
       .widget .mvpi-outtab td{padding:.25rem .5rem}
       .widget .mvpi-out{
-        background:#0b0f16;color:var(--ink);border:1px solid var(--line);
+        background:var(--inset);color:var(--ink);border:1px solid var(--line);
         border-radius:6px;padding:.25rem .5rem;font-family:ui-monospace,monospace;
         width:9rem;font-size:.9rem;
       }
@@ -405,7 +405,7 @@
         box-shadow:0 0 0 1px color-mix(in srgb, var(--pink) 40%, transparent);
       }
       .widget .mvpi-formula{
-        background:#0b0f16;color:var(--ink);border:1px solid var(--line);
+        background:var(--inset);color:var(--ink);border:1px solid var(--line);
         border-radius:6px;padding:.3rem .55rem;
         font-family:ui-monospace,monospace;font-size:.95rem;
         min-width:min(360px,70vw);flex:1;

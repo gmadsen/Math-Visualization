@@ -50,6 +50,8 @@
     --ink:#e8ecf1; --mute:#9aa4b2; --line:#2a3242;
     --yellow:#ffd866; --blue:#58c4dd; --green:#83c167;
     --pink:#e07a5f; --violet:#b39ddb; --cyan:#7de0d6;
+    --scrub-hover:#fff09a;   /* timeline scrubber under the pointer; light value below */
+    --map-small-label-opacity:0.45;  /* small world-map region labels */
     /* era palette — derived from accents but distinct enough to be readable as bands */
     --era-prehistory:#c19a5a;
     --era-ancient:#d8a657;
@@ -68,6 +70,7 @@
        or below the last (lineage / further). */
     --current-era-color: var(--yellow);
   }
+  html[data-theme="light"]{--scrub-hover:#e0ad1f;--map-small-label-opacity:0.85;}
   /* The 4-px left stripe under the body that picks up --current-era-color.
      Scoped to the era sections; we don't bleed the wash into hero / further. */
   body::before{
@@ -80,7 +83,7 @@
   /* Sidetoc active link follows the wash. Falls back to yellow when nothing
      is active so the empty state is unchanged. */
   aside.sidetoc a.active{
-    color:var(--current-era-color, var(--yellow));
+    color:color-mix(in srgb, var(--current-era-color, var(--yellow)) var(--accent-text-mix), var(--ink));
     border-left-color:var(--current-era-color, var(--yellow));
   }
   @media (prefers-reduced-motion: reduce){
@@ -92,7 +95,7 @@
     font-size:17px;line-height:1.65}
   a{color:var(--blue)}
   code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-    background:#0b0f16;padding:1px 6px;border-radius:4px;color:#f0c987;font-size:0.92em}
+    background:var(--code-bg);padding:1px 6px;border-radius:4px;color:var(--code-ink);font-size:0.92em}
   main{max-width:880px;margin:0 auto;padding:4rem 1.5rem 8rem}
   h1{font-size:2.4rem;letter-spacing:-0.01em;margin:0 0 0.4rem}
   h2{font-size:1.6rem;margin:3.2rem 0 0.8rem;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:.4rem}
@@ -107,27 +110,27 @@
   .row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:.4rem 0}
   .row label{color:var(--mute);font-size:.88rem}
   input[type="text"],input[type="number"],select{
-    background:#0b0f16;color:var(--ink);border:1px solid var(--line);
+    background:var(--inset);color:var(--ink);border:1px solid var(--line);
     border-radius:6px;padding:.35rem .55rem;font-family:inherit;font-size:.95rem}
   input[type="range"]{accent-color:var(--yellow);flex:1;max-width:260px}
   button{background:var(--panel2);color:var(--ink);border:1px solid var(--line);
     border-radius:6px;padding:.35rem .7rem;cursor:pointer;font:inherit}
-  button:hover{background:#242c3e}
-  button.active{background:var(--yellow);color:#111;border-color:var(--yellow)}
-  .readout{background:#0b0f16;border:1px solid var(--line);border-radius:6px;
-    padding:.6rem .8rem;font-family:ui-monospace,monospace;font-size:.92rem;color:#cbd5e1;
+  button:hover{background:var(--hover)}
+  button.active{background:var(--yellow);color:var(--on-accent);border-color:var(--yellow)}
+  .readout{background:var(--inset);border:1px solid var(--line);border-radius:6px;
+    padding:.6rem .8rem;font-family:ui-monospace,monospace;font-size:.92rem;color:var(--readout-ink);
     min-height:1.6em;white-space:pre-wrap;word-break:break-word}
   .pill{display:inline-block;background:var(--panel2);border:1px solid var(--line);
     border-radius:999px;padding:1px 8px;font-size:.82rem;color:var(--mute);margin-right:4px}
-  .note{border-left:3px solid var(--violet);padding:.3rem .9rem;color:#d8d2ef;background:#1a1828;
+  .note{border-left:3px solid var(--violet);padding:.3rem .9rem;color:var(--note-ink);background:var(--note-bg);
     margin:1rem 0;border-radius:0 6px 6px 0}
-  .ok{border-left:3px solid var(--green);padding:.3rem .9rem;color:#d5ebc8;background:#1a2418;
+  .ok{border-left:3px solid var(--green);padding:.3rem .9rem;color:var(--ok-ink);background:var(--ok-bg);
     margin:1rem 0;border-radius:0 6px 6px 0}
-  .bad{border-left:3px solid var(--pink);padding:.3rem .9rem;color:#f4d2c7;background:#2a1a18;
+  .bad{border-left:3px solid var(--pink);padding:.3rem .9rem;color:var(--bad-ink);background:var(--bad-bg);
     margin:1rem 0;border-radius:0 6px 6px 0}
   svg{display:block;margin:0 auto;max-width:100%}
   svg text{fill:var(--ink);font-family:inherit}
-  nav.toc{position:sticky;top:0;background:rgba(15,18,24,.93);backdrop-filter:blur(8px);
+  nav.toc{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(8px);
     border-bottom:1px solid var(--line);padding:.6rem 1rem;z-index:10;
     display:flex;gap:1rem;flex-wrap:wrap;font-size:.9rem}
   nav.toc a{color:var(--mute);text-decoration:none}
@@ -154,15 +157,15 @@
   /* display-prefs hooks */
   html[data-hide-widgets] .widget { display: none !important; }
   .mv-display-toggles { display: inline-flex; gap: .6rem; align-items: center; }
-  .mv-display-toggle { background: transparent; border: 1px solid var(--line, #333); border-radius: 6px; padding: 5px 10px; cursor: pointer; font-size: 1.05rem; line-height: 1; color: inherit; transition: background 120ms ease, border-color 120ms ease; }
-  .mv-display-toggle:hover { background: var(--panel, rgba(255,255,255,0.06)); border-color: var(--mute, #666); }
+  .mv-display-toggle { background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; cursor: pointer; font-size: 1.05rem; line-height: 1; color: inherit; transition: background 120ms ease, border-color 120ms ease; }
+  .mv-display-toggle:hover { background: var(--panel); border-color: var(--mute); }
   .mv-display-toggle--off { opacity: 0.35; }
 
   /* === Era card cluster (sits next to / inside narrative sections) === */
   .era-card{background:linear-gradient(135deg, color-mix(in srgb, var(--era-color, var(--mute)) 14%, var(--panel)), var(--panel) 60%);
     border:1px solid var(--line);border-radius:10px;padding:1rem 1.1rem;margin:1rem 0 1.4rem;
     border-left:4px solid var(--era-color, var(--mute))}
-  .era-card .era-eyebrow{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--era-color, var(--mute));font-weight:600;margin-bottom:.2rem}
+  .era-card .era-eyebrow{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb, var(--era-color, var(--mute)) var(--accent-text-mix), var(--ink));font-weight:600;margin-bottom:.2rem}
   .era-card .era-range{color:var(--mute);font-size:.86rem;font-variant-numeric:tabular-nums;margin-left:.5rem}
   .era-card h2{margin:.1rem 0 .4rem;border-bottom:none;padding-bottom:0}
   .era-card .era-blurb{color:var(--mute);font-size:.95rem;margin:.3rem 0 .5rem}
@@ -181,7 +184,7 @@
     transition:border-color 150ms ease, background 150ms ease}
   details.era > summary > .era-card::after{
     content:"▾";position:absolute;right:1rem;top:1rem;
-    color:var(--era-color, var(--mute));font-size:1rem;line-height:1;
+    color:color-mix(in srgb, var(--era-color, var(--mute)) var(--accent-text-mix), var(--ink));font-size:1rem;line-height:1;
     transition:transform 200ms ease;
     -webkit-user-select:none;user-select:none;
   }
@@ -203,7 +206,7 @@
   .era-controls button{background:var(--panel2);border:1px solid var(--line);
     color:var(--ink);border-radius:6px;padding:.32rem .7rem;font-size:.85rem;cursor:pointer;
     -webkit-user-select:none;user-select:none}
-  .era-controls button:hover{background:#242c3e}
+  .era-controls button:hover{background:var(--hover)}
   .era-controls button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 
   /* === Cross-widget selection halo (bus-highlight) ===
@@ -256,7 +259,7 @@
     -webkit-user-select:none;user-select:none}
   .timeline-controls .era-chip i{width:9px;height:9px;border-radius:50%;
     background:var(--era-color,var(--mute));display:inline-block}
-  .timeline-controls .era-chip:hover{background:#242c3e}
+  .timeline-controls .era-chip:hover{background:var(--hover)}
   .timeline-controls .era-chip.muted{opacity:.4}
   /* Active chip: a 1px colored border on a dark panel was barely visible.
      Now: a 2px era-color border + a translucent fill in the same hue + a
@@ -278,7 +281,7 @@
   .timeline-controls .era-chip.active i{
     box-shadow:0 0 6px var(--era-color,var(--yellow));
   }
-  .timeline-search{background:#0b0f16;color:var(--ink);border:1px solid var(--line);
+  .timeline-search{background:var(--inset);color:var(--ink);border:1px solid var(--line);
     border-radius:6px;padding:.3rem .55rem;font-size:.85rem;min-width:160px}
   /* Zoom-control trio (added in the timeline + map widget chip row).
      Buttons inherit era-chip styling for visual consistency; the
@@ -288,7 +291,7 @@
   .zoom-controls .zoom-btn{padding:.2rem .5rem;min-width:1.8em;
     font-family:ui-monospace,Menlo,monospace;font-size:.95rem;line-height:1.2}
   .tl-svg-wrap{overflow-x:auto;overflow-y:visible;border-radius:8px;
-    background:#0b0f16;border:1px solid var(--line)}
+    background:var(--inset);border:1px solid var(--line)}
   svg.tl{display:block;background:transparent;width:100%;height:auto}
   @media (max-width:880px){ svg.tl{min-width:880px} }
   /* Default band opacity is .32 so several eras can coexist without the
@@ -306,7 +309,7 @@
   .tl .axis-tick text{fill:var(--mute);font-size:11px;font-variant-numeric:tabular-nums}
   .tl .axis-zero line{stroke:var(--mute);stroke-dasharray:3 3}
   .tl .event-dot{cursor:pointer;outline:none}
-  .tl .event-dot circle{stroke:#0b0f16;stroke-width:1.4;transition:r 120ms ease,filter 120ms ease}
+  .tl .event-dot circle{stroke:var(--inset);stroke-width:1.4;transition:r 120ms ease,filter 120ms ease}
   .tl .event-dot:hover circle{filter:drop-shadow(0 0 6px var(--era-color,var(--yellow)))}
   .tl .event-dot:focus-visible circle{stroke:var(--cyan);stroke-width:2.2;
     stroke-dasharray:3 2;filter:drop-shadow(0 0 6px var(--cyan))}
@@ -323,23 +326,23 @@
      light theme — adjacent to the dark SVG viewport, lets era-coloured pills
      read at the same contrast as the dots. The `color:#fff` text inside is
      paired with that fixed-dark background, not the page --bg. */
-  .tl-detail{margin-top:.7rem;background:#0b0f16;border:1px solid var(--line);border-radius:8px;
-    padding:.7rem .9rem;min-height:4.4em;font-size:.93rem;color:#e8ecf1}
+  .tl-detail{margin-top:.7rem;background:var(--inset);border:1px solid var(--line);border-radius:8px;
+    padding:.7rem .9rem;min-height:4.4em;font-size:.93rem;color:var(--ink)}
   .tl-detail .empty{color:var(--mute);font-style:italic}
-  .tl-detail .ev-title{font-weight:600;color:#fff;margin-left:.6rem}
-  .tl-detail .ev-year{color:var(--era-color,var(--yellow));font-variant-numeric:tabular-nums;font-weight:600;
+  .tl-detail .ev-title{font-weight:600;color:var(--heading);margin-left:.6rem}
+  .tl-detail .ev-year{color:color-mix(in srgb, var(--era-color,var(--yellow)) var(--accent-text-mix), var(--ink));font-variant-numeric:tabular-nums;font-weight:600;
     border:1px solid var(--era-color,var(--yellow));border-radius:6px;padding:1px 8px;font-size:.88rem}
   .tl-detail .ev-meta{color:var(--mute);font-size:.85rem;margin:.3rem 0 .25rem;display:flex;gap:.6rem;flex-wrap:wrap}
   .tl-detail .ev-meta .pill{margin-right:0}
   .tl-detail .ev-summary{color:var(--ink);margin:.3rem 0;line-height:1.5}
   .tl-detail .ev-link{display:inline-block;margin-top:.3rem;color:var(--cyan);
     text-decoration:none;font-size:.88rem;border-bottom:1px dashed var(--cyan)}
-  .tl-detail .ev-link:hover{color:#fff;border-bottom-style:solid}
+  .tl-detail .ev-link:hover{color:var(--heading);border-bottom-style:solid}
 
   /* world map widget */
   .map-wrap{position:relative;background:var(--panel);border:1px solid var(--line);
     border-radius:10px;padding:.6rem .8rem 1rem;margin:1rem 0}
-  .map-svg-wrap{background:#0b0f16;border:1px solid var(--line);border-radius:8px;
+  .map-svg-wrap{background:var(--inset);border:1px solid var(--line);border-radius:8px;
     overflow:hidden;position:relative}
   svg.map{display:block;width:100%;background:transparent;cursor:default}
   .map .graticule{fill:none;stroke:var(--line);stroke-width:.5;opacity:.4}
@@ -411,7 +414,7 @@
   /* Scrubber styling */
   .tl .tl-scrubber{cursor:ew-resize}
   .tl .tl-scrubber rect{transition:fill 120ms ease}
-  .tl .tl-scrubber:hover rect{fill:#fff09a}
+  .tl .tl-scrubber:hover rect{fill:var(--scrub-hover)}
   /* One-time discoverability hint that follows the scrubber until the
      reader interacts with it. Fades on dismiss so the page doesn't
      keep nagging once the gesture has been learned. */
@@ -428,11 +431,11 @@
     .tl .tl-scrubber-hint text{ animation:none; opacity:.7 }
   }
   .map .pin-label{font-size:10px;fill:var(--ink);pointer-events:none;
-    text-shadow:0 0 4px #0b0f16, 0 0 4px #0b0f16}
+    text-shadow:0 0 4px var(--inset), 0 0 4px var(--inset)}
   .map-legend{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.5rem;color:var(--mute);font-size:.78rem}
   .map-legend span{display:inline-flex;align-items:center;gap:.3rem}
   .map-legend i{width:10px;height:10px;border-radius:50%;background:var(--era-color,var(--mute));
-    display:inline-block;border:1px solid #0b0f16}
+    display:inline-block;border:1px solid var(--inset)}
 
   /* lineage tree widget */
   .lineage-wrap{background:var(--panel);border:1px solid var(--line);border-radius:10px;
@@ -440,9 +443,9 @@
   .lineage-pickrow{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin-bottom:.5rem}
   .lineage-pick{background:var(--panel2);border:1px solid var(--line);color:var(--ink);
     border-radius:8px;padding:.32rem .7rem;font-size:.85rem;cursor:pointer}
-  .lineage-pick:hover{background:#242c3e}
-  .lineage-pick.active{background:var(--yellow);color:#111;border-color:var(--yellow)}
-  .lineage-svg-wrap{background:#0b0f16;border:1px solid var(--line);border-radius:8px;overflow-x:auto}
+  .lineage-pick:hover{background:var(--hover)}
+  .lineage-pick.active{background:var(--yellow);color:var(--on-accent);border-color:var(--yellow)}
+  .lineage-svg-wrap{background:var(--inset);border:1px solid var(--line);border-radius:8px;overflow-x:auto}
   svg.lineage{display:block;min-width:760px}
   .lineage .ledge{fill:none;stroke:color-mix(in srgb, var(--line) 60%, var(--ink) 40%);stroke-width:1.2;opacity:.85}
   .lineage .lnode{outline:none}
@@ -451,9 +454,9 @@
   .lineage .lnode:hover rect{filter:drop-shadow(0 0 8px var(--accent, var(--yellow)))}
   .lineage .lnode:focus-visible rect{stroke:var(--cyan);stroke-width:2.5;
     stroke-dasharray:4 2;filter:drop-shadow(0 0 8px var(--cyan))}
-  .lineage .lnode .lname{font-size:12.5px;font-weight:600;fill:#fff;pointer-events:none}
+  .lineage .lnode .lname{font-size:12.5px;font-weight:600;fill:var(--heading);pointer-events:none}
   .lineage .lnode .lyear{font-size:10.5px;fill:var(--mute);font-variant-numeric:tabular-nums;pointer-events:none}
-  .lineage .lroot rect{fill:rgba(255,216,102,0.14);stroke:var(--yellow);stroke-width:2}
+  .lineage .lroot rect{fill:color-mix(in srgb, var(--yellow) 14%, transparent);stroke:var(--yellow);stroke-width:2}
 
   /* === Era toys (the 9 inline interactives in era-bodies) ===
      Promoted from per-toy scratch styling so the row reads as one
@@ -492,20 +495,20 @@
   }
   details.changelog{
     margin:2rem 0 1rem;padding:.6rem .9rem;
-    background:rgba(0,0,0,0.22);
+    background:var(--sunken);
     border-radius:6px;
     font-size:.85rem;
   }
   details.changelog summary{
     cursor:pointer;letter-spacing:.1em;text-transform:uppercase;
-    font-size:.7rem;color:var(--mute,#8c9aa6);
+    font-size:.7rem;color:var(--mute);
   }
   details.changelog table{margin-top:.5rem;border-collapse:collapse;width:100%;font-size:.82rem}
-  details.changelog td{padding:.2rem .6rem;border-bottom:1px dashed rgba(255,255,255,0.07);vertical-align:top}
-  details.changelog td:first-child{color:var(--mute,#8c9aa6);white-space:nowrap;font-variant-numeric:tabular-nums}
+  details.changelog td{padding:.2rem .6rem;border-bottom:1px dashed var(--hairline);vertical-align:top}
+  details.changelog td:first-child{color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
   details.changelog details.changelog-rest{margin:.4rem 0 0;padding:0;background:transparent}
   details.changelog details.changelog-rest > summary{font-size:.66rem;letter-spacing:.14em;
-    text-transform:uppercase;color:var(--mute,#8c9aa6);padding:.25rem 0;list-style:none}
+    text-transform:uppercase;color:var(--mute);padding:.25rem 0;list-style:none}
   details.changelog details.changelog-rest > summary::-webkit-details-marker{display:none}
   details.changelog details.changelog-rest > summary::before{content:"▸ ";display:inline-block;
     transition:transform 150ms ease}

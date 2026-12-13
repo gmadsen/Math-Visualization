@@ -266,7 +266,8 @@
         x, y, 'text-anchor':'middle',
         'font-size': cl.small ? 10 : 13,
         'font-weight': cl.small ? 400 : 600,
-        fill:'var(--mute)', opacity: cl.small ? 0.45 : 0.7,
+        // --map-small-label-opacity: history.html :root (fainter in dark than paper allows)
+        fill:'var(--mute)', opacity: cl.small ? 'var(--map-small-label-opacity, 0.45)' : 0.7,
         'letter-spacing': '0.08em'
       });
       t.textContent = cl.name;
@@ -341,7 +342,7 @@
         g.appendChild(el('text', {
           x:0, y:rOuter + 11, 'text-anchor':'middle',
           'font-size':9, fill:'var(--ink)',
-          'paint-order':'stroke', stroke:'#0b0f16', 'stroke-width':2.5
+          'paint-order':'stroke', stroke:'var(--inset)', 'stroke-width':2.5
         })).textContent = String(cl.events.length);
       }
       g.appendChild(el('title')).textContent = `${cl.city||''} (${cl.events.length} event${cl.events.length>1?'s':''})`;
@@ -389,8 +390,8 @@
         const link = ev.topicAnchor
           ? ` <a class="ev-link" style="display:inline-block;margin-left:.4rem;font-size:.85rem" href="${htmlEscape(ev.topicAnchor)}">→ technical page</a>` : '';
         return `<div style="margin:.45rem 0;padding-left:.6rem;border-left:2px solid ${eraColor}">`+
-          `<span class="pill" style="background:transparent;border-color:${eraColor};color:${eraColor};font-variant-numeric:tabular-nums">${htmlEscape(ev.display||fmtYear(ev.year))}</span> `+
-          `<b style="color:#fff">${htmlEscape(ev.title)}</b><br>`+
+          `<span class="pill" style="background:transparent;border-color:${eraColor};color:color-mix(in srgb, ${eraColor} var(--accent-text-mix), var(--ink));font-variant-numeric:tabular-nums">${htmlEscape(ev.display||fmtYear(ev.year))}</span> `+
+          `<b style="color:var(--heading)">${htmlEscape(ev.title)}</b><br>`+
           `<span style="color:var(--mute);font-size:.9rem">${htmlEscape(ev.summary||'')}</span> `+
           `${peoplePills} ${link}` +
           `</div>`;

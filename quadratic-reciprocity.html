@@ -36,12 +36,15 @@
 </script>
 <link rel="stylesheet" href="./css/topic.css">
 <style>
+  /* page colours beyond the shared tokens; light values on the next line */
+  :root{--qr-residue:#3d3418;--qr-residue-line:#5a4a1e;}
+  html[data-theme="light"]{--qr-residue:#f6ebc8;--qr-residue-line:#d4b866;}
   .chip{display:inline-block;min-width:2.2em;text-align:center;padding:2px 6px;
     border-radius:4px;font-family:ui-monospace,monospace;font-size:.88rem;margin:1px}
-  .chip.qr{background:#3d3418;color:var(--yellow);border:1px solid #5a4a1e}
-  .chip.nonqr{background:#1a1f2b;color:var(--mute);border:1px solid var(--line)}
-  .chip.neg{background:#2a1a18;color:var(--pink);border:1px solid #4a2820}
-  .chip.pos{background:#1a2418;color:var(--green);border:1px solid #2a4a20}
+  .chip.qr{background:var(--qr-residue);color:var(--yellow);border:1px solid var(--qr-residue-line)}
+  .chip.nonqr{background:var(--tint-neutral);color:var(--mute);border:1px solid var(--line)}
+  .chip.neg{background:var(--bad-bg);color:var(--pink);border:1px solid var(--tint-pink-line)}
+  .chip.pos{background:var(--ok-bg);color:var(--green);border:1px solid var(--tint-green-line)}
   .cell{display:inline-flex;align-items:center;justify-content:center;
     width:2.4em;height:2.4em;margin:1px;border-radius:4px;
     font-family:ui-monospace,monospace;font-size:.85rem;border:1px solid var(--line)}

@@ -146,7 +146,7 @@
         '<div class="hint">' + escapeHtml(hint) + '</div>' +
       '</div>' +
       '<textarea class="mv-code-cell-ta" spellcheck="false" rows="' + rows + '" ' +
-        'style="width:100%;background:#0b0f16;color:var(--ink);' +
+        'style="width:100%;background:var(--inset);color:var(--ink);' +
         'border:1px solid var(--line);border-radius:6px;' +
         'font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;' +
         'font-size:.92rem;padding:.55rem .7rem;line-height:1.45;resize:vertical;' +

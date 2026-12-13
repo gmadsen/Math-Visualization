@@ -1,7 +1,7 @@
 {
   "topic": "sheaves",
   "title": "Sheaves — local data, coherent globally",
-  "css": "  input[type=\"text\"],input[type=\"number\"],select,textarea{\n    background:#0b0f16;color:var(--ink);border:1px solid var(--line);\n    border-radius:6px;padding:.35rem .55rem;font-family:inherit;font-size:.95rem}\n  textarea{font-family:ui-monospace,monospace}",
+  "css": "  input[type=\"text\"],input[type=\"number\"],select,textarea{\n    background:var(--inset);color:var(--ink);border:1px solid var(--line);\n    border-radius:6px;padding:.35rem .55rem;font-family:inherit;font-size:.95rem}\n  textarea{font-family:ui-monospace,monospace}",
   "helpers": "/* gcd / number-theoretic helpers used by §9 widget */\nfunction gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1}\nfunction factorize(n){\n  n = Math.abs(n);\n  if(n<=1) return [];\n  const out=[];\n  for(let p=2;p*p<=n;p++){\n    let e=0; while(n%p===0){n=n/p;e++}\n    if(e) out.push([p,e]);\n  }\n  if(n>1) out.push([n,1]);\n  return out;\n}",
   "hero": "<section class=\"hero\">\n  <h1>Sheaves — local data, coherent globally</h1>\n  <p class=\"sub\">A bookkeeping device for \"what can be said locally, and how local pieces glue.\" From the constant presheaf's pathology to the equivalence between $R$-modules and quasi-coherent sheaves on $\\Spec\\,R$.</p>\n</section>",
   "sections": [

@@ -299,7 +299,7 @@
     });
     const scrubGrip = el('rect', {
       x: -8, y: ERA_BAND_TOP - 4, width: 16, height: 12, rx: 3, ry: 3,
-      fill: 'var(--yellow)', stroke: '#0b0f16', 'stroke-width': 1.2,
+      fill: 'var(--yellow)', stroke: 'var(--inset)', 'stroke-width': 1.2,
       cursor: 'ew-resize'
     });
     const scrubLabel = el('text', {
@@ -307,7 +307,7 @@
       'text-anchor':'middle', 'font-size': 11,
       'font-variant-numeric':'tabular-nums', 'font-weight': 600,
       fill: 'var(--yellow)',
-      'paint-order': 'stroke', stroke: '#0b0f16', 'stroke-width': 3,
+      'paint-order': 'stroke', stroke: 'var(--inset)', 'stroke-width': 3,
       'pointer-events': 'none'
     });
     scrubGroup.appendChild(scrubLine);
@@ -325,17 +325,17 @@
     });
     // Place the hint just below the era bands and above the first dot
     // row — above y=ERA_BAND_TOP would be clipped by the SVG viewBox
-    // (top=0), and dots start at PLOT_TOP. Fill uses var(--yellow) to
-    // mirror the scrubber label and stay legible against the timeline's
-    // always-dark inset in either theme; var(--ink) would resolve to
-    // near-black in light theme (dark text on dark bg = invisible).
-    // Halo via paint-order so the text reads cleanly across the dashed
-    // scrubber line and dots.
+    // (top=0), and dots start at PLOT_TOP. history.html's `svg text` rule
+    // overrides the fill attribute with var(--ink), so the halo must be the
+    // inset colour the timeline sits on (var(--inset)), never a fixed dark
+    // value: ink on a dark halo vanishes in the light theme. The halo
+    // (paint-order) keeps the text clean across the dashed scrubber line
+    // and dots.
     const scrubHintText = el('text', {
       x: 0, y: PLOT_TOP - 6,
       'text-anchor':'middle', 'font-size': 10.5,
       'font-weight': 500, fill: 'var(--yellow)',
-      'paint-order': 'stroke', stroke: '#0b0f16', 'stroke-width': 3.5
+      'paint-order': 'stroke', stroke: 'var(--inset)', 'stroke-width': 3.5
     });
     scrubHintText.textContent = '← drag me →';
     scrubHint.appendChild(scrubHintText);
@@ -488,7 +488,7 @@
       const linkHtml = ev.topicAnchor
         ? `<a class="ev-link" href="${htmlEscape(ev.topicAnchor)}">read the technical page →</a>` : '';
       detail.innerHTML =
-        `<div><span class="ev-year" style="color:${eraColor}">${htmlEscape(ev.display || fmtYear(ev.year))}</span>` +
+        `<div><span class="ev-year" style="color:color-mix(in srgb, ${eraColor} var(--accent-text-mix), var(--ink))">${htmlEscape(ev.display || fmtYear(ev.year))}</span>` +
         `<span class="ev-title">${htmlEscape(ev.title)}</span></div>` +
         `<div class="ev-meta">${place ? `<span>${place}</span>`:''}${peopleHtml ? `<span>${peopleHtml}</span>`:''}</div>` +
         `<div class="ev-summary">${htmlEscape(ev.summary || '')}</div>` +

@@ -114,6 +114,7 @@ const STEPS = [
   { name: 'tour-anchors-unit', script: 'test-validate-tour-anchors.mjs', fix: false },
   { name: 'built-site-unit', script: 'test-validate-built-site.mjs', fix: false },
   { name: 'a11y-unit',  script: 'test-audit-accessibility.mjs', fix: false },
+  { name: 'theme-literals-unit', script: 'test-theme-literals.mjs', fix: false },
   { name: 'slider-svg-2d-unit', script: 'test-slider-svg-2d.mjs', fix: false },
   { name: 'inline-links-detect-unit', script: 'test-inline-links-detect.mjs', fix: false },
   { name: 'validate',   script: 'validate-concepts.mjs',        fix: false },
@@ -129,6 +130,11 @@ const STEPS = [
   // baseline lives at audits/inline-widgets-baseline.json and locks in
   // pre-existing legacy widgets so they don't keep accumulating.
   { name: 'no-inline-widgets', script: 'audit-no-inline-widgets.mjs', fix: false },
+  // Theme gate: a colour literal for text, backgrounds, borders or SVG paint
+  // in shared CSS, a meta page's styles or a topic's `css` renders the same
+  // in all three themes (white headings on the light theme's paper). Widget
+  // markup and scripts are left to the browser contrast check.
+  { name: 'theme-literals', script: 'color-vars.mjs', fix: false, extraArgs: ['--gate'] },
   // callbacks --strict promotes the audit-mode WARN on unfenced asides
   // (PR #236) and the fence-mismatch finding (PR-I) into hard failures,
   // mirroring inline-links --strict above. Without --strict in CI, an

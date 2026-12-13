@@ -349,7 +349,7 @@ self.onmessage = function(ev){
       'aria-label': runLabel,
       style: [
         'background:var(--yellow)',
-        'color:#111',
+        'color:var(--on-accent)',
         'border:none',
         'border-radius:6px',
         'padding:.4rem 1rem',

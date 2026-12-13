@@ -475,7 +475,7 @@
       let fill='var(--panel2)', stroke='var(--line)';
       if(inChosen.has(i)){ const idx=chosen.indexOf(i); stroke = chosenCol[idx]===0?RED:BLUE; fill='var(--panel)'; }
       else if(inPool.has(i)){ stroke='var(--violet)'; }
-      else { fill='#0b0f16'; }
+      else { fill='var(--inset)'; }
       drawNode(svg,x,rowY,i,{r:13,fill,stroke,fontSize:12}); }
     // legend in viewport coords
     const lg=SVG('text',{x:70,y:H-40,'font-size':12,fill:'var(--mute)'}); lg.textContent='outlined = pool remaining   colored = chosen (edge color to all later chosen)   dim = discarded'; svg.appendChild(lg);

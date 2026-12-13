@@ -35,7 +35,27 @@
     --ink:#e8ecf1; --mute:#9aa4b2; --line:#2a3242;
     --yellow:#ffd866; --blue:#58c4dd; --green:#83c167;
     --pink:#e07a5f; --violet:#b39ddb; --cyan:#7de0d6;
+    /* Banner washes. Literal rgba stops on purpose: a color-mix() stop paints
+       the gradient one level different, and dark must stay pixel-identical. */
+    --wash-cyan:rgba(125,224,214,0.08); --wash-violet:rgba(179,157,219,0.08);
+    --wash-yellow:rgba(255,216,102,0.08); --tours-tint:rgba(247,143,179,0.08);
+    /* jump-bar label faintness and the zeta-values thumb caption; light values below */
+    --sj-label-opacity:0.75; --zeta-label:#b494ff;
   }
+  html[data-theme="light"]{--sj-label-opacity:1;--zeta-label:var(--violet);
+    --wash-cyan:color-mix(in srgb, var(--cyan) 8%, transparent);
+    --wash-violet:color-mix(in srgb, var(--violet) 8%, transparent);
+    --wash-yellow:color-mix(in srgb, var(--yellow) 8%, transparent);}
+  /* Card thumbnails are tiny and layer accent captions over accent washes and
+     partial opacity, which reads on the dark panel but washes out on paper:
+     in light, thumbs use a darker step of each accent and full-opacity text. */
+  html[data-theme="light"] .thumb{--on-accent:#fff;--yellow:#7a5a00;--green:#185a22;--blue:#155f80;--pink:#b02a55;
+    --violet:#5f3aa6;--cyan:#075c72;--orange:#9a4614}
+  /* The closed drawer sits just off-screen, and its shadow falls back into
+     the viewport: invisible on the dark page, a grey band on paper. */
+  html[data-theme="light"] .mvdrawer:not(.open){box-shadow:none}
+  html[data-theme="light"] .thumb svg text[opacity],
+  html[data-theme="light"] .thumb svg g[opacity]:has(> text){opacity:1}
   *{box-sizing:border-box}
   /* Honour the OS / browser-level reduced-motion preference. The hero auto-
      animation already gates itself in JS; this catches every other transform
@@ -169,7 +189,7 @@
   .section-jump .sj-label{font-size:0.66rem;letter-spacing:0.18em;
     text-transform:uppercase;color:var(--mute);
     font-family:ui-monospace,Menlo,monospace;font-weight:500;
-    margin-right:0.6rem;white-space:nowrap;opacity:0.75}
+    margin-right:0.6rem;white-space:nowrap;opacity:var(--sj-label-opacity)}
   /* Modern chip: muted ink at rest (no accent paint — too much chromatic load
      when 11 chips compete with 130+ colored cards), accent border + glow + wash
      and the colored left-bar stripe only on hover/focus. The :before pseudo-
@@ -267,13 +287,13 @@
     border-radius:12px;padding:1.1rem 1.3rem;margin:0;text-decoration:none;color:inherit;
     transition:transform 150ms ease, border-color 150ms ease}
   .pathway-banner{
-    background:linear-gradient(135deg,rgba(125,224,214,0.08),rgba(179,157,219,0.08));
+    background:linear-gradient(135deg,var(--wash-cyan),var(--wash-violet));
     border:1px solid color-mix(in srgb, var(--cyan) 38%, transparent)}
   .tours-banner{
-    background:linear-gradient(135deg,rgba(255,216,102,0.08),rgba(247,143,179,0.08));
+    background:linear-gradient(135deg,var(--wash-yellow),var(--tours-tint));
     border:1px solid color-mix(in srgb, var(--yellow) 38%, transparent)}
   .history-banner{
-    background:linear-gradient(135deg,rgba(179,157,219,0.08),rgba(125,224,214,0.08));
+    background:linear-gradient(135deg,var(--wash-violet),var(--wash-cyan));
     border:1px solid color-mix(in srgb, var(--violet) 38%, transparent)}
   .pathway-banner:hover{transform:translateY(-2px);border-color:var(--cyan)}
   .tours-banner:hover{transform:translateY(-2px);border-color:var(--yellow)}
@@ -427,7 +447,7 @@
   .card.c:hover{box-shadow:0 6px 18px color-mix(in srgb, var(--cyan)   22%, transparent)}
   .card.coming{opacity:0.55;cursor:not-allowed}
   .card.coming:hover{transform:none;background:var(--panel);border-color:var(--line);box-shadow:none}
-  .thumb{width:90px;height:74px;flex-shrink:0;background:#0b0f16;
+  .thumb{width:90px;height:74px;flex-shrink:0;background:var(--inset);
     border:1px solid var(--line);border-radius:6px;
     display:flex;align-items:center;justify-content:center;overflow:hidden}
   .body{flex:1;min-width:0;display:flex;flex-direction:column}
@@ -448,9 +468,9 @@
   svg{display:block}
   .level{font-size:0.66rem;padding:1px 7px;border-radius:999px;margin-left:8px;vertical-align:middle;
     border:1px solid transparent;text-transform:uppercase;letter-spacing:0.04em;font-family:ui-monospace,Menlo,monospace}
-  .level.prereq{background:rgba(131,193,103,0.16);color:#9fe17e;border-color:rgba(131,193,103,0.5)}
-  .level.advanced{background:rgba(224,122,95,0.16);color:#ffab96;border-color:rgba(224,122,95,0.5)}
-  .level.capstone{background:rgba(255,216,102,0.16);color:#ffe08a;border-color:rgba(255,216,102,0.55)}
+  .level.prereq{background:color-mix(in srgb, var(--green) 16%, transparent);color:var(--green-soft);border-color:color-mix(in srgb, var(--green) 50%, transparent)}
+  .level.advanced{background:color-mix(in srgb, var(--pink) 16%, transparent);color:var(--pink-soft);border-color:color-mix(in srgb, var(--pink) 50%, transparent)}
+  .level.capstone{background:color-mix(in srgb, var(--yellow) 16%, transparent);color:var(--yellow-soft);border-color:color-mix(in srgb, var(--yellow) 55%, transparent)}
   /* mastery chip: small pill that sits in the bottom row of .body next to .tag.
      Shows v1/total on the left (green), hard/total on the right (violet).
      Zero-progress renders muted so the card doesn't feel empty. Injected by the
@@ -3339,7 +3359,7 @@
           <circle cx="56" cy="20" r="2.2"/><circle cx="68" cy="32" r="2.2"/><circle cx="80" cy="40" r="2.2"/>
         </g>
         <text x="56" y="14" text-anchor="middle" font-size="7" fill="var(--yellow)" font-style="italic" font-family="serif">π²/6</text>
-        <text x="50" y="74" text-anchor="middle" font-size="7" fill="#b494ff" font-style="italic" font-family="serif">ζ(n) at integer n</text>
+        <text x="50" y="74" text-anchor="middle" font-size="7" fill="var(--zeta-label)" font-style="italic" font-family="serif">ζ(n) at integer n</text>
       </svg></div>
       <div class="body">
         <div class="tt">Zeta values</div>
@@ -3758,7 +3778,7 @@
   <a class="card c" href="./etale-fundamental-group.html">
       <div class="thumb"><svg viewBox="0 0 100 80" width="90" height="74">
         <circle cx="50" cy="40" r="6" fill="var(--cyan)"/>
-        <text x="50" y="43" text-anchor="middle" font-size="7" fill="#111">x̄</text>
+        <text x="50" y="43" text-anchor="middle" font-size="7" fill="var(--on-accent)">x̄</text>
         <circle cx="22" cy="22" r="2.2" fill="var(--yellow)"/>
         <circle cx="78" cy="22" r="2.2" fill="var(--yellow)"/>
         <circle cx="22" cy="58" r="2.2" fill="var(--yellow)"/>

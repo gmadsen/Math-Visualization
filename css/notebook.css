@@ -99,6 +99,39 @@ html[data-hide-widgets]:not([data-hide-quizzes]) .widget.quiz {
    * variable is available everywhere notebook.css is loaded; theme-light.css
    * provides a desaturated counterpart for the light theme. */
   --orange: #f4a261;
+
+  /* Role tokens: colours the dark design uses beyond the palette, named for
+   * what they colour so the light and high-contrast themes can restate them
+   * (theme-light.css, and the contrast block below). They live here rather
+   * than in css/topic.css because meta pages load this file but not that one.
+   * Never write these colours as literals in a page or widget. */
+  --heading: #fff;                       /* h2 and widget titles: brighter than --ink */
+  --inset: #0b0f16;                      /* sunk fields: inputs, readouts */
+  --code-bg: #0b0f16; --code-ink: #f0c987;
+  --readout-ink: #cbd5e1;
+  --hover: #242c3e;                      /* button hover */
+  --on-accent: #111;                     /* text on an accent-coloured fill */
+  /* A hue used as small TEXT where the plain accent is too faint on paper
+   * (data-driven era colours, an accent glyph on its own tint):
+   * color-mix(in srgb, <hue> var(--accent-text-mix), var(--ink)). 100% is the
+   * hue itself; the light theme pulls it toward its dark ink so it reads. */
+  --accent-text-mix: 100%;
+  --note-ink: #d8d2ef; --note-bg: #1a1828;
+  --ok-ink: #d5ebc8;   --ok-bg: #1a2418;
+  --bad-ink: #f4d2c7;  --bad-bg: #2a1a18;
+  --lede-ink: #dde3ec;                   /* story-page opening paragraph */
+  --green-soft: #9fe17e;                 /* accent text on its own tint (badges) */
+  --pink-soft: #ffab96;
+  --yellow-soft: #ffe08a;
+  /* Tinted chips and table cells: a dark wash of an accent, and its border. */
+  --tint-yellow: #2a241a; --tint-yellow-line: #4a3a20;
+  --tint-blue: #1a2030;   --tint-blue-line: #2a3852;
+  --tint-violet: #221a2a; --tint-violet-line: #3a2a4a;
+  --tint-green-line: #2a4a20;            /* fill: --ok-bg */
+  --tint-pink-line: #4a2820;             /* fill: --bad-bg */
+  --tint-neutral: #1a1f2b;
+  --sunken: rgba(0, 0, 0, 0.22);         /* changelog footer */
+  --hairline: rgba(255, 255, 255, 0.07); /* faint row rules */
 }
 
 /* ----- High-contrast theme (third mvnb.theme value, set by js/theme-toggle.js

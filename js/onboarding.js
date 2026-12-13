@@ -83,10 +83,10 @@
       '.mv-onb-backdrop.mv-show .mv-onb-card{transform:translateY(0) scale(1);opacity:1}' +
       '.mv-onb-eyebrow{font-size:0.7rem;letter-spacing:0.16em;text-transform:uppercase;' +
       'color:var(--cyan);font-family:ui-monospace,Menlo,monospace;margin:0 0 0.5rem}' +
-      '.mv-onb-title{font-size:1.25rem;font-weight:600;color:#fff;margin:0 0 0.55rem;' +
+      '.mv-onb-title{font-size:1.25rem;font-weight:600;color:var(--heading);margin:0 0 0.55rem;' +
       'letter-spacing:-0.01em}' +
       '.mv-onb-body{color:var(--ink);font-size:0.96rem;line-height:1.55;margin:0 0 1.15rem}' +
-      '.mv-onb-body strong{color:#fff}' +
+      '.mv-onb-body strong{color:var(--heading)}' +
       '.mv-onb-body em{color:var(--mute);font-style:normal;' +
       'font-family:ui-monospace,Menlo,monospace;font-size:0.88em}' +
       '.mv-onb-dots{display:flex;gap:6px;justify-content:center;margin:0 0 1rem}' +

@@ -556,7 +556,7 @@ Each term has its own meaning:</p>
       const isA=i===active;
       const color=c.val==='0' ? 'var(--mute)' : (c.val==='Z'?'var(--green)':'var(--yellow)');
       svg.appendChild(SVG('rect',{x:x,y:y,width:cw,height:h,rx:8,
-        fill:isA?'var(--panel)':'#0b0f16',
+        fill:isA?'var(--panel)':'var(--inset)',
         stroke:color,'stroke-width':isA?3:1.4,style:'cursor:pointer','data-i':i}));
       const lab=SVG('text',{x:x+cw/2,y:y+28,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});
       lab.textContent='L_'+c.n; svg.appendChild(lab);

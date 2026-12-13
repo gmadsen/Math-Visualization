@@ -36,11 +36,14 @@
 </script>
 <link rel="stylesheet" href="./css/topic.css">
 <style>
+  /* page colours beyond the shared tokens; light values on the next line */
+  :root{--coset-gold:#f0c987;--cayley-identity:#1a1f2c;}
+  html[data-theme="light"]{--coset-gold:#8a5a00;--cayley-identity:#ece7de;}
   table.cayley{border-collapse:collapse;margin:.5rem auto}
   table.cayley td{border:1px solid var(--line);padding:.25rem .45rem;text-align:center;
     min-width:2.2em;font-family:ui-monospace,monospace;font-size:.88rem;cursor:pointer;user-select:none}
-  table.cayley td.hdr{background:#0b0f16;color:var(--yellow);font-weight:600;cursor:default}
-  table.cayley td.identity-row,table.cayley td.identity-col{background:#1a1f2c}
+  table.cayley td.hdr{background:var(--inset);color:var(--yellow);font-weight:600;cursor:default}
+  table.cayley td.identity-row,table.cayley td.identity-col{background:var(--cayley-identity)}
 </style>
 <script src="./js/section-map.js"></script>
 <script src="./js/breadcrumb.js"></script>
@@ -1642,7 +1645,7 @@ function euler(n){let c=0;for(let i=1;i<n;i++) if(gcd(i,n)===1) c++;return c}
   }
 
   function drawRow(G,blocks,seen){
-    const palette = ['var(--yellow)','var(--blue)','var(--green)','var(--pink)','var(--violet)','var(--cyan)','#f0c987','#9aa4b2'];
+    const palette = ['var(--yellow)','var(--blue)','var(--green)','var(--pink)','var(--violet)','var(--cyan)','var(--coset-gold)','var(--mute)'];
     let html = '<div style="display:flex;flex-wrap:wrap;gap:.35rem;margin:.3rem 0">';
     for(let g=0;g<G.els.length;g++){
       const c = palette[seen[g] % palette.length];
@@ -1829,7 +1832,7 @@ function euler(n){let c=0;for(let i=1;i<n;i++) if(gcd(i,n)===1) c++;return c}
     props.innerHTML = `|G|=${n} · |N|=${N.idx.length} · |G/N|=${k}`;
 
     let html = '<div class="small" style="color:var(--mute);margin:.3rem 0 .1rem">Cosets of N in G:</div>';
-    const palette = ['var(--yellow)','var(--blue)','var(--green)','var(--pink)','var(--violet)','var(--cyan)','#f0c987','#9aa4b2'];
+    const palette = ['var(--yellow)','var(--blue)','var(--green)','var(--pink)','var(--violet)','var(--cyan)','var(--coset-gold)','var(--mute)'];
     for(let i=0;i<k;i++){
       const c = palette[i % palette.length];
       html += `<div class="small" style="margin:.15rem 0"><span style="color:${c};font-weight:600">${cosetName(i)}</span> = {${blocks[i].map(k=>G.els[k]).join(', ')}}</div>`;

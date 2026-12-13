@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // ABOUTME: Real-browser (Playwright/Chromium) smoke test over a curated sample of topic + meta pages.
-// ABOUTME: Asserts no JS/console/network errors, KaTeX + sidetoc rendered, widgets react to real input, quizzes persist mastery.
+// ABOUTME: Asserts no JS/console/network errors, KaTeX + sidetoc rendered, widgets react to real input, quizzes persist mastery,
+// ABOUTME: and no text that reads in the dark theme becomes unreadable in the light or high-contrast theme.
 //
 // Why this exists: every other gate in the rebuild chain is static or jsdom,
 // which cannot see CSS, layout, or real pointer/keyboard interaction. This
@@ -16,6 +17,14 @@
 // passes (KaTeX rendered, no raw TeX, sidetoc and changelog populated); CI
 // runs with it. `--only` picks from all served pages, so any page can be
 // checked on its own.
+//
+// Every page also gets the theme check (themeChecks below): the page is
+// switched in place to the light and the high-contrast theme, and any text
+// scripts/lib/contrast-check.mjs finds unreadable there that is readable in
+// the dark theme fails the page. Dark is the designed theme and the
+// reference; text the check flags in dark too is a dark-theme matter, not a
+// theme regression, and is not reported. Sampled pages are checked at load
+// and again after their widget interactions, because widgets redraw.
 //
 // Prerequisites:
 //   - `npm ci --prefix scripts` (Playwright is a devDependency there) and
@@ -40,6 +49,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
+import { findUnreadableText } from './lib/contrast-check.mjs';
 import { routeOffline } from './lib/offline-katex.mjs';
 import { startStaticServer } from './lib/static-server.mjs';
 import { servedPages } from './validate-built-site.mjs';
@@ -403,6 +413,50 @@ async function commonChecks(page, { topic, katex }) {
   }
 }
 
+// Switch the page in place to each non-default theme (as the toggle does)
+// and report text that is unreadable there but readable in dark. Elements are
+// matched across themes by identity (contrast-check's per-element keys), so
+// this compares exactly the same DOM.
+const THEMES = ['light', 'contrast'];
+// Each theme swap restyles the whole page (about a second on the largest), so
+// dark is only checked when a theme found something to filter, and the swap
+// back to dark is skipped when nothing else runs on the page.
+async function themeChecks(page, when, { restore }) {
+  // Theme swaps animate colours (theme-light.css transitions), so transitions
+  // are switched off in the same style change as the swap itself: one restyle,
+  // not two (emulating reduced motion would cost a whole extra restyle).
+  const setTheme = (mode) => page.evaluate((m) => {
+    if (!document.getElementById('mv-smoke-no-transitions')) {
+      const st = document.createElement('style');
+      st.id = 'mv-smoke-no-transitions';
+      st.textContent = '*,*::before,*::after{transition:none!important}';
+      document.head.appendChild(st);
+    }
+    if (window.MVTheme) window.MVTheme.set(m);
+    else if (m === 'dark') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', m);
+  }, mode);
+  const found = [];
+  for (const theme of THEMES) {
+    await setTheme(theme);
+    const hits = await findUnreadableText(page);
+    if (hits.length) found.push({ theme, hits });
+  }
+  if (!found.length && !restore) return [];
+  await setTheme('dark');
+  if (!found.length) return [];
+  const unreadableInDark = new Set((await findUnreadableText(page)).map((h) => h.key));
+  const problems = [];
+  for (const { theme, hits: all } of found) {
+    const hits = all.filter((h) => !unreadableInDark.has(h.key));
+    if (!hits.length) continue;
+    problems.push(`${hits.length} text element(s) unreadable in the ${theme} theme ${when} (readable in dark):\n      `
+      + hits.slice(0, 8).map((h) => `${h.sel} "${h.text}" ${h.fg} on ${h.bg} = ${h.ratio}:1`).join('\n      ')
+      + (hits.length > 8 ? `\n      … and ${hits.length - 8} more` : ''));
+  }
+  return problems;
+}
+
 async function boxPoint(locator, at) {
   await locator.scrollIntoViewIfNeeded();
   const box = await locator.boundingBox();
@@ -526,6 +580,7 @@ async function runPage(browser, origin, spec) {
     await load(page, `${origin}/${spec.page}`);
     if (!spec.loadOnly) await commonChecks(page, { topic: isTopic, katex: spec.katex });
     if (spec.check) await spec.check(page);
+    failures.push(...await themeChecks(page, 'at load', { restore: !!(spec.interact || spec.quiz) }));
     for (const step of spec.interact || []) {
       try {
         await interact(page, step);
@@ -533,6 +588,7 @@ async function runPage(browser, origin, spec) {
         failures.push(err.message);
       }
     }
+    if (spec.interact) failures.push(...await themeChecks(page, 'after the widget interactions', { restore: !!spec.quiz }));
     if (spec.quiz) {
       const slug = spec.page.replace(/\.html$/, '');
       await answerQuiz(page, slug, spec.quiz);

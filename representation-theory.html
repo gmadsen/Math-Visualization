@@ -36,21 +36,24 @@
 </script>
 <link rel="stylesheet" href="./css/topic.css">
 <style>
+  /* page colours beyond the shared tokens; light values on the next line */
+  :root{--chartbl-hi:#1d2432;--chartbl-cell-hi:#2b3144;}
+  html[data-theme="light"]{--chartbl-hi:#efe9df;--chartbl-cell-hi:#e3dccf;}
   input[type="text"],input[type="number"],select,textarea{
-    background:#0b0f16;color:var(--ink);border:1px solid var(--line);
+    background:var(--inset);color:var(--ink);border:1px solid var(--line);
     border-radius:6px;padding:.35rem .55rem;font-family:inherit;font-size:.95rem}
   textarea{font-family:ui-monospace,monospace}
   table.chartbl{border-collapse:collapse;margin:.6rem auto;font-family:ui-monospace,monospace;font-size:.94rem}
   table.chartbl th,table.chartbl td{border:1px solid var(--line);padding:.35rem .6rem;text-align:center;color:var(--ink)}
-  table.chartbl thead th{background:#0b0f16;color:var(--blue);font-weight:600}
-  table.chartbl tbody th{background:#0b0f16;color:var(--violet);font-weight:600;text-align:right}
-  table.chartbl tr.rowhi td,table.chartbl tr.rowhi th{background:#1d2432}
-  table.chartbl td.colhi,table.chartbl th.colhi{background:#1d2432}
-  table.chartbl td.cellhi{background:#2b3144;color:var(--yellow)}
+  table.chartbl thead th{background:var(--inset);color:var(--blue);font-weight:600}
+  table.chartbl tbody th{background:var(--inset);color:var(--violet);font-weight:600;text-align:right}
+  table.chartbl tr.rowhi td,table.chartbl tr.rowhi th{background:var(--chartbl-hi)}
+  table.chartbl td.colhi,table.chartbl th.colhi{background:var(--chartbl-hi)}
+  table.chartbl td.cellhi{background:var(--chartbl-cell-hi);color:var(--yellow)}
   .legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.85rem;color:var(--mute);margin:.4rem 0}
   .legend span::before{content:'■ ';}
   .sq{width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;
-    border:1px solid var(--line);background:#0b0f16;font-family:ui-monospace,monospace}
+    border:1px solid var(--line);background:var(--inset);font-family:ui-monospace,monospace}
 </style>
 <script src="./js/section-map.js"></script>
 <script src="./js/breadcrumb.js"></script>

@@ -37,14 +37,17 @@
 </script>
 <link rel="stylesheet" href="./css/topic.css">
 <style>
+  /* page colours beyond the shared tokens; light values on the next line */
+  :root{--cft-magenta:#2a1a28;--cft-magenta-line:#4a2840;}
+  html[data-theme="light"]{--cft-magenta:#f8e8f0;--cft-magenta-line:#dcaac4;}
   .chip{display:inline-block;min-width:2em;text-align:center;padding:2px 7px;
     border-radius:4px;font-family:ui-monospace,monospace;font-size:.88rem;margin:1px;
-    background:#0b0f16;border:1px solid var(--line);color:var(--ink)}
-  .chip.cls0{background:#1a2418;color:var(--green);border-color:#2a4a20}
-  .chip.cls1{background:#2a1a28;color:var(--pink);border-color:#4a2840}
-  .chip.cls2{background:#2a241a;color:var(--yellow);border-color:#4a3a20}
-  .chip.cls3{background:#1a2030;color:var(--blue);border-color:#2a3852}
-  .chip.cls4{background:#221a2a;color:var(--violet);border-color:#3a2a4a}
+    background:var(--inset);border:1px solid var(--line);color:var(--ink)}
+  .chip.cls0{background:var(--ok-bg);color:var(--green);border-color:var(--tint-green-line)}
+  .chip.cls1{background:var(--cft-magenta);color:var(--pink);border-color:var(--cft-magenta-line)}
+  .chip.cls2{background:var(--tint-yellow);color:var(--yellow);border-color:var(--tint-yellow-line)}
+  .chip.cls3{background:var(--tint-blue);color:var(--blue);border-color:var(--tint-blue-line)}
+  .chip.cls4{background:var(--tint-violet);color:var(--violet);border-color:var(--tint-violet-line)}
   .dict{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:.5rem 0}
   .dict .cell{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:.55rem .7rem;font-size:.92rem}
   .dict .cell.hd{color:var(--mute);text-transform:uppercase;font-size:.72rem;letter-spacing:.12em;background:transparent;border:none;padding:.1rem .2rem}
@@ -775,7 +778,7 @@ with kernel the connected component of $1$. Finite abelian extensions $L/K$ corr
     for(let i=0;i<cells;i++){
       const x = pad + i*cw;
       const u = (gcd(i, n)===1);
-      const fill = u ? '#2a241a' : 'var(--panel2)';
+      const fill = u ? 'var(--tint-yellow)' : 'var(--panel2)';
       const stroke = u ? 'var(--yellow)' : 'var(--line)';
       svg.appendChild(SVG('rect',{x, y, width:cw-2, height:ch, fill, stroke, 'stroke-width':1}));
       const t = SVG('text',{x:x+cw/2-1, y:y+ch/2+4,'text-anchor':'middle','font-size':11,
