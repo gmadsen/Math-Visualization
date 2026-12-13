@@ -6,24 +6,27 @@
 //     ancestors' (alpha layers blend; a gradient counts as the average of its
 //     stops; a url() background image is unknown, so its text is skipped).
 //   - SVG <text>: the filled shapes painted before it in the same <svg> that
-//     contain the text's centre (isPointInFill, in each shape's own user
-//     space), composited in paint order over the <svg>'s HTML background. A
-//     stroke halo (paint-order: stroke, width >= 1.5px) is the background.
+//     contain a sample point (isPointInFill, in each shape's own user space),
+//     composited in paint order over the <svg>'s HTML background, at five
+//     points along the text's midline; the median sample decides. A stroke
+//     halo (paint-order: stroke, width >= 1.5px) is the background.
 // Opacity on the element and its ancestors fades the text toward that
 // background. Hidden, clipped (screen-reader-only), zero-size, off-page and
 // emoji-only text is skipped: it is not text a reader is asked to read.
 //
 // Known limits (why the threshold is a floor for "unreadable", not WCAG AA):
-// DOM ancestry is not paint order for positioned overlays, a text's centre
-// stands in for its whole box, and canvas/image backgrounds are not sampled.
-// The dark theme, which is designed by hand, is the calibration: it must come
-// out clean, and anything the check flags there is a check bug to fix here.
+// DOM ancestry is not paint order for positioned overlays, five midline
+// samples stand in for a text's whole box, and canvas/image backgrounds are
+// not sampled.
+// test-browser-smoke.mjs fails a page on any hit, in every theme. When the
+// check flags text a reader does not need, the fix is a narrow rule here with
+// a fixture in test-contrast-check.mjs, never an exemption for a page.
 
 export const MIN_RATIO = 3;
 
 /**
  * Unreadable text on the page as loaded right now. Resolves to
- * [{ key, id, sel, text, fg, bg, ratio }], one per element (KaTeX formulas are
+ * [{ id, sel, text, fg, bg, ratio }], one per element (KaTeX formulas are
  * reported once, at their .katex root).
  */
 export function findUnreadableText(page, { minRatio = MIN_RATIO } = {}) {
@@ -217,13 +220,6 @@ function inPage({ minRatio }) {
   const docH = document.documentElement.scrollHeight;
   const seen = new Set();
   const hits = [];
-  // Stable per-element keys across calls on the same document, so a caller can
-  // tell whether text that fails in one theme also fails in another.
-  const keys = (window.__mvContrastKeys ||= { map: new WeakMap(), next: 1 });
-  const keyOf = (el) => {
-    if (!keys.map.has(el)) keys.map.set(el, keys.next++);
-    return keys.map.get(el);
-  };
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n; (n = walker.nextNode());) {
     const raw = n.data;
@@ -253,19 +249,33 @@ function inPage({ minRatio }) {
       fgRaw = parse(cs.webkitTextFillColor || cs.color);
     }
     if (fgRaw.a === 0) continue;
-    const midX = rect.left + rect.width / 2, midY = rect.top + rect.height / 2;
-    let bg = isSvg ? svgBg(el.closest('text') || el, midX, midY) : htmlBg(el);
-    if (!bg) continue;
-    if (isSvg && cs.stroke !== 'none' && parseFloat(cs.strokeWidth) >= 1.5 && /^stroke/.test(cs.paintOrder)) {
-      const st = parse(cs.stroke);
-      bg = over({ ...st, a: st.a * parseFloat(cs.strokeOpacity) }, bg);
+    const midY = rect.top + rect.height / 2;
+    let bgs;
+    if (isSvg) {
+      // A label can straddle shapes (a caption whose centre lands on a dot,
+      // a number spilling out of its cell), so SVG text is sampled at five
+      // points along its midline and judged by the median: the background
+      // behind most of the text.
+      const t = el.closest('text') || el;
+      bgs = [0.1, 0.3, 0.5, 0.7, 0.9].map((f) => svgBg(t, rect.left + rect.width * f, midY));
+      if (bgs.some((b) => !b)) continue;
+      if (cs.stroke !== 'none' && parseFloat(cs.strokeWidth) >= 1.5 && /^stroke/.test(cs.paintOrder)) {
+        const st = parse(cs.stroke);
+        bgs = bgs.map((b) => over({ ...st, a: st.a * parseFloat(cs.strokeOpacity) }, b));
+      }
+    } else {
+      const b = htmlBg(el);
+      if (!b) continue;
+      bgs = [b];
     }
-    const fg = over({ ...fgRaw, a: fgRaw.a * opacityOf(el) }, bg);
-    const r = ratio(fg, bg);
+    const judged = bgs.map((b) => {
+      const f = over({ ...fgRaw, a: fgRaw.a * opacityOf(el) }, b);
+      return { fg: f, bg: b, r: ratio(f, b) };
+    }).sort((x, y) => x.r - y.r);
+    const { fg, bg, r } = judged[(judged.length - 1) >> 1];
     seen.add(report);
     if (r < minRatio) {
       hits.push({
-        key: keyOf(report),
         id: report.id || '',
         sel: describe(report),
         text: (report.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60),
