@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // ABOUTME: Real-browser (Playwright/Chromium) smoke test over a curated sample of topic + meta pages.
 // ABOUTME: Asserts no JS/console/network errors, KaTeX + sidetoc rendered, widgets react to real input, quizzes persist mastery,
-// ABOUTME: and no text that reads in the dark theme becomes unreadable in the light or high-contrast theme.
+// ABOUTME: and no text is unreadable in the dark, light or high-contrast theme.
 //
 // Why this exists: every other gate in the rebuild chain is static or jsdom,
 // which cannot see CSS, layout, or real pointer/keyboard interaction. This
@@ -18,13 +18,13 @@
 // runs with it. `--only` picks from all served pages, so any page can be
 // checked on its own.
 //
-// Every page also gets the theme check (themeChecks below): the page is
-// switched in place to the light and the high-contrast theme, and any text
-// scripts/lib/contrast-check.mjs finds unreadable there that is readable in
-// the dark theme fails the page. Dark is the designed theme and the
-// reference; text the check flags in dark too is a dark-theme matter, not a
-// theme regression, and is not reported. Sampled pages are checked at load
-// and again after their widget interactions, because widgets redraw.
+// Every page also gets the theme check (themeChecks below): text that
+// scripts/lib/contrast-check.mjs finds unreadable fails the page in the dark
+// theme as loaded, and again after the page is switched in place to the light
+// and the high-contrast theme. There is no exemption list: text that should
+// not be measured (hidden, screen-reader-only, separator glyphs) is excluded
+// by the check's own documented rules. Sampled pages are checked at load and
+// again after their widget interactions, because widgets redraw.
 //
 // Prerequisites:
 //   - `npm ci --prefix scripts` (Playwright is a devDependency there) and
@@ -413,14 +413,12 @@ async function commonChecks(page, { topic, katex }) {
   }
 }
 
-// Switch the page in place to each non-default theme (as the toggle does)
-// and report text that is unreadable there but readable in dark. Elements are
-// matched across themes by identity (contrast-check's per-element keys), so
-// this compares exactly the same DOM.
-const THEMES = ['light', 'contrast'];
+// Check the page in each theme: dark as loaded, then switched in place to
+// light and high-contrast (as the toggle does). Any text
+// scripts/lib/contrast-check.mjs finds unreadable, in any theme, fails.
+const THEMES = ['dark', 'light', 'contrast'];
 // Each theme swap restyles the whole page (about a second on the largest), so
-// dark is only checked when a theme found something to filter, and the swap
-// back to dark is skipped when nothing else runs on the page.
+// the swap back to dark is skipped when nothing else runs on the page.
 async function themeChecks(page, when, { restore }) {
   // Theme swaps animate colours (theme-light.css transitions), so transitions
   // are switched off in the same style change as the swap itself: one restyle,
@@ -436,24 +434,18 @@ async function themeChecks(page, when, { restore }) {
     else if (m === 'dark') document.documentElement.removeAttribute('data-theme');
     else document.documentElement.setAttribute('data-theme', m);
   }, mode);
-  const found = [];
-  for (const theme of THEMES) {
-    await setTheme(theme);
-    const hits = await findUnreadableText(page);
-    if (hits.length) found.push({ theme, hits });
-  }
-  if (!found.length && !restore) return [];
-  await setTheme('dark');
-  if (!found.length) return [];
-  const unreadableInDark = new Set((await findUnreadableText(page)).map((h) => h.key));
+  const isDark = () => page.evaluate(() => (document.documentElement.getAttribute('data-theme') || 'dark') === 'dark');
   const problems = [];
-  for (const { theme, hits: all } of found) {
-    const hits = all.filter((h) => !unreadableInDark.has(h.key));
+  for (const theme of THEMES) {
+    // Dark is the default, so it is usually checked with no restyle at all.
+    if (theme !== 'dark' || !(await isDark())) await setTheme(theme);
+    const hits = await findUnreadableText(page);
     if (!hits.length) continue;
-    problems.push(`${hits.length} text element(s) unreadable in the ${theme} theme ${when} (readable in dark):\n      `
+    problems.push(`${hits.length} text element(s) unreadable in the ${theme} theme ${when}:\n      `
       + hits.slice(0, 8).map((h) => `${h.sel} "${h.text}" ${h.fg} on ${h.bg} = ${h.ratio}:1`).join('\n      ')
       + (hits.length > 8 ? `\n      … and ${hits.length - 8} more` : ''));
   }
+  if (restore) await setTheme('dark');
   return problems;
 }
 
