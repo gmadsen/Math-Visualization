@@ -419,28 +419,40 @@ async function commonChecks(page, { topic, katex }) {
 // this compares exactly the same DOM.
 const THEMES = ['light', 'contrast'];
 // Each theme swap restyles the whole page (about a second on the largest), so
-// the swap back to dark is skipped when nothing else runs on the page.
+// dark is only checked when a theme found something to filter, and the swap
+// back to dark is skipped when nothing else runs on the page.
 async function themeChecks(page, when, { restore }) {
-  await page.emulateMedia({ reducedMotion: 'reduce' }); // theme swaps animate colours otherwise
+  // Theme swaps animate colours (theme-light.css transitions), so transitions
+  // are switched off in the same style change as the swap itself: one restyle,
+  // not two (emulating reduced motion would cost a whole extra restyle).
   const setTheme = (mode) => page.evaluate((m) => {
+    if (!document.getElementById('mv-smoke-no-transitions')) {
+      const st = document.createElement('style');
+      st.id = 'mv-smoke-no-transitions';
+      st.textContent = '*,*::before,*::after{transition:none!important}';
+      document.head.appendChild(st);
+    }
     if (window.MVTheme) window.MVTheme.set(m);
     else if (m === 'dark') document.documentElement.removeAttribute('data-theme');
     else document.documentElement.setAttribute('data-theme', m);
   }, mode);
-  const readableInDark = new Set((await findUnreadableText(page)).map((h) => h.key));
+  const found = [];
+  for (const theme of THEMES) {
+    await setTheme(theme);
+    const hits = await findUnreadableText(page);
+    if (hits.length) found.push({ theme, hits });
+  }
+  if (!found.length && !restore) return [];
+  await setTheme('dark');
+  if (!found.length) return [];
+  const unreadableInDark = new Set((await findUnreadableText(page)).map((h) => h.key));
   const problems = [];
-  try {
-    for (const theme of THEMES) {
-      await setTheme(theme);
-      const hits = (await findUnreadableText(page)).filter((h) => !readableInDark.has(h.key));
-      if (hits.length) {
-        problems.push(`${hits.length} text element(s) unreadable in the ${theme} theme ${when} (readable in dark):\n      `
-          + hits.slice(0, 8).map((h) => `${h.sel} "${h.text}" ${h.fg} on ${h.bg} = ${h.ratio}:1`).join('\n      ')
-          + (hits.length > 8 ? `\n      … and ${hits.length - 8} more` : ''));
-      }
-    }
-  } finally {
-    if (restore) await setTheme('dark');
+  for (const { theme, hits: all } of found) {
+    const hits = all.filter((h) => !unreadableInDark.has(h.key));
+    if (!hits.length) continue;
+    problems.push(`${hits.length} text element(s) unreadable in the ${theme} theme ${when} (readable in dark):\n      `
+      + hits.slice(0, 8).map((h) => `${h.sel} "${h.text}" ${h.fg} on ${h.bg} = ${h.ratio}:1`).join('\n      ')
+      + (hits.length > 8 ? `\n      … and ${hits.length - 8} more` : ''));
   }
   return problems;
 }
