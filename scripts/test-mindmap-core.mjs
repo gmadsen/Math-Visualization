@@ -45,10 +45,15 @@ test('zoomAbout keeps the point under the cursor fixed and clamps the zoom', () 
 });
 
 test('label tiers: sections, then topics, then concepts as you zoom in', () => {
-  assert.equal(M.labelTier(0.3), 'sections');
-  assert.equal(M.labelTier(M.TOPIC_K), 'topics');
-  assert.equal(M.labelTier(M.CONCEPT_K - 0.01), 'topics');
-  assert.equal(M.labelTier(M.CONCEPT_K), 'concepts');
+  // Desktop-sized fit (0.6): topics from min(TOPIC_K, 0.9).
+  assert.equal(M.labelTier(0.6, 0.6), 'sections');
+  assert.equal(M.labelTier(M.TOPIC_K, 0.6), 'topics');
+  assert.equal(M.labelTier(M.CONCEPT_K - 0.01, 0.6), 'topics');
+  assert.equal(M.labelTier(M.CONCEPT_K, 0.6), 'concepts');
+  // Phone-sized fit (0.2): any real zoom-in (1.5x) already shows topics.
+  assert.equal(M.labelTier(0.25, 0.2), 'sections');
+  assert.equal(M.labelTier(0.31, 0.2), 'topics');
+  assert.equal(M.labelTier(M.TOPIC_K), 'topics'); // no fit known: absolute threshold
   assert.ok(M.nodeScale(0.1) >= 0.45 && M.nodeScale(0.1) < 1);
   assert.equal(M.nodeScale(2), 1);
 });
@@ -69,6 +74,27 @@ test('prerequisiteClosure walks prerequisites transitively and excludes the star
   assert.deepEqual([...M.prerequisiteClosure(inAdj, 2)].sort(), [0, 1, 3]);
   assert.deepEqual([...M.prerequisiteClosure(inAdj, 0)], []);
   assert.deepEqual([...M.prerequisiteClosure(inAdj, 4)].sort(), [0, 1, 2, 3]);
+});
+
+test('texToText turns title math into readable plain text', () => {
+  assert.equal(M.texToText('$\\pi(x)$ and the prime number theorem'), 'π(x) and the prime number theorem');
+  assert.equal(M.texToText('Liquid $\\mathbb{R}$-vector spaces'), 'Liquid ℝ-vector spaces');
+  assert.equal(M.texToText('The homotopy category $K(\\mathcal{A})$'), 'The homotopy category K(A)');
+  assert.equal(M.texToText('$H^1$, crossed homomorphisms'), 'H¹, crossed homomorphisms');
+  assert.equal(M.texToText('Highest-weight vectors for $\\mathfrak{sl}_2$'), 'Highest-weight vectors for sl₂');
+  assert.equal(M.texToText('Drinfeld–Jimbo $U_q(\\mathfrak{sl}_2)$'), 'Drinfeld–Jimbo U_q(sl₂)');
+  assert.equal(M.texToText('The Hodge filtration $F^\\bullet$'), 'The Hodge filtration F•');
+  assert.equal(M.texToText('Local Langlands for $\\GL_n$'), 'Local Langlands for GLₙ');
+  assert.equal(M.texToText('$L^2(\\Gamma\\backslash\\mathbb{H})$'), 'L²(Γ\\ℍ)');
+  assert.equal(M.texToText('Young tableaux and irreps of S_n'), 'Young tableaux and irreps of S_n'); // no $: untouched
+});
+
+test('trimmedBox ignores far-flung outliers', () => {
+  const pts = Array.from({ length: 20 }, (_, i) => ({ x: i, y: i * 2 }));
+  pts.push({ x: 1000, y: -1000 });
+  const b = M.trimmedBox(pts, 0.05);
+  assert.ok(b.x1 < 100 && b.y0 > -100, JSON.stringify(b));
+  assert.deepEqual(M.trimmedBox(pts, 0), M.boxOf(pts));
 });
 
 test('fold drops accents and TeX markup', () => {

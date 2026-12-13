@@ -18,9 +18,13 @@
   var K_MIN = 0.08;
   var K_MAX = 12;
 
-  function labelTier(k) {
+  // `kFit` is the zoom that shows the whole map. Topic names take over from
+  // section names once the reader zooms in at all (1.5× the fit) — on a phone
+  // that is well below TOPIC_K — while concept titles wait for an absolute
+  // density, because that is what decides whether they fit.
+  function labelTier(k, kFit) {
     if (k >= CONCEPT_K) return 'concepts';
-    if (k >= TOPIC_K) return 'topics';
+    if (k >= Math.min(TOPIC_K, (kFit || Infinity) * 1.5)) return 'topics';
     return 'sections';
   }
 
@@ -143,12 +147,68 @@
     return { total: scored.length, results: scored.slice(0, limit || 8).map(function (s) { return s.i; }) };
   }
 
+  // Plain-text rendering of the TeX inside $…$ in a title, for SVG labels
+  // (which cannot run KaTeX): Greek and common symbols to Unicode, \mathbb
+  // letters to double-struck, font and text wrappers dropped, simple sub- and
+  // superscripts to Unicode where a glyph exists. Text outside $…$ is left
+  // alone, so a literal underscore in plain prose survives.
+  var SYM = {
+    alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε', varepsilon: 'ε', zeta: 'ζ', eta: 'η',
+    theta: 'θ', iota: 'ι', kappa: 'κ', lambda: 'λ', mu: 'μ', nu: 'ν', xi: 'ξ', pi: 'π', rho: 'ρ',
+    sigma: 'σ', tau: 'τ', phi: 'φ', varphi: 'φ', chi: 'χ', psi: 'ψ', omega: 'ω', Gamma: 'Γ',
+    Delta: 'Δ', Theta: 'Θ', Lambda: 'Λ', Xi: 'Ξ', Pi: 'Π', Sigma: 'Σ', Phi: 'Φ', Psi: 'Ψ', Omega: 'Ω',
+    infty: '∞', to: '→', rightarrow: '→', mapsto: '↦', times: '×', cdot: '·', bullet: '•', otimes: '⊗',
+    oplus: '⊕', leq: '≤', le: '≤', geq: '≥', ge: '≥', neq: '≠', cong: '≅', simeq: '≃', in: '∈',
+    subset: '⊂', ell: 'ℓ', partial: '∂', nabla: '∇', hbar: 'ℏ', ldots: '…', dots: '…', natural: '♮',
+    backslash: '\\', sqrt: '√', int: '∫', sum: 'Σ', prod: 'Π',
+    left: '', right: '', big: '', Big: '', displaystyle: '', limits: '', quad: ' ', qquad: ' ',
+  };
+  var BB = { Q: 'ℚ', Z: 'ℤ', R: 'ℝ', C: 'ℂ', N: 'ℕ', P: 'ℙ', H: 'ℍ', F: '𝔽', A: '𝔸', O: '𝕆' };
+  var SUP = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹',
+    '+': '⁺', '-': '⁻', 'n': 'ⁿ', 'i': 'ⁱ', '*': '*', '•': '•', '×': '×' };
+  var SUB = { '0': '₀', '1': '₁', '2': '₂', '3': '₃', '4': '₄', '5': '₅', '6': '₆', '7': '₇', '8': '₈', '9': '₉',
+    '+': '₊', '-': '₋', 'a': 'ₐ', 'e': 'ₑ', 'h': 'ₕ', 'i': 'ᵢ', 'j': 'ⱼ', 'k': 'ₖ', 'l': 'ₗ', 'm': 'ₘ',
+    'n': 'ₙ', 'o': 'ₒ', 'p': 'ₚ', 'r': 'ᵣ', 's': 'ₛ', 't': 'ₜ', 'u': 'ᵤ', 'v': 'ᵥ', 'x': 'ₓ', '*': '*' };
+  function script(map, mark, body) {
+    var out = '';
+    for (var i = 0; i < body.length; i++) {
+      if (!(body[i] in map)) return mark + (body.length > 1 ? '(' + body + ')' : body);
+      out += map[body[i]];
+    }
+    return out;
+  }
+  function mathToText(m) {
+    return m
+      .replace(/\\mathbb\{(\w)\}/g, function (_, c) { return BB[c] || c; })
+      .replace(/\\(?:mathcal|mathrm|mathfrak|mathbf|mathsf|mathscr|mathit|operatorname|text|textrm|textbf|textit|widetilde|tilde|overline|bar|hat)\s*\{([^{}]*)\}/g, '$1')
+      .replace(/\\([A-Za-z]+)/g, function (_, w) { return w in SYM ? SYM[w] : w; })
+      .replace(/\\[,;:! ]/g, ' ')
+      .replace(/([_^])\{([^{}]*)\}/g, function (_, mk, b) { return script(mk === '^' ? SUP : SUB, mk, b); })
+      .replace(/([_^])(\S)/g, function (_, mk, b) { return script(mk === '^' ? SUP : SUB, mk, b); })
+      .replace(/[{}]/g, '')
+      .replace(/\s+/g, ' ');
+  }
+  function texToText(s) {
+    return String(s || '').replace(/\$([^$]+)\$/g, function (_, m) { return mathToText(m).trim(); });
+  }
+
+  // Box around the middle (1 - 2q) of the points on each axis: a section's
+  // few far-flung concepts don't stop the camera from zooming in on it.
+  function trimmedBox(points, q) {
+    if (!points.length) return boxOf(points);
+    var xs = points.map(function (p) { return p.x; }).sort(function (a, b) { return a - b; });
+    var ys = points.map(function (p) { return p.y; }).sort(function (a, b) { return a - b; });
+    var lo = Math.floor(q * (xs.length - 1)), hi = Math.ceil((1 - q) * (xs.length - 1));
+    return { x0: xs[lo], x1: xs[hi], y0: ys[lo], y1: ys[hi] };
+  }
+
   var api = {
     TOPIC_K: TOPIC_K, CONCEPT_K: CONCEPT_K, K_MIN: K_MIN, K_MAX: K_MAX,
     labelTier: labelTier, nodeScale: nodeScale, clampK: clampK,
     fitView: fitView, zoomAbout: zoomAbout, boxOf: boxOf,
     toDisplay: toDisplay, displayDeltaToData: displayDeltaToData,
     prerequisiteClosure: prerequisiteClosure, fold: fold, searchConcepts: searchConcepts,
+    texToText: texToText, trimmedBox: trimmedBox,
   };
   global.MVMindmapCore = api;
 })(typeof window !== 'undefined' ? window : globalThis);

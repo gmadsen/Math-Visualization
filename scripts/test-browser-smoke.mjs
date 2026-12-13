@@ -265,12 +265,97 @@ const META_PAGES = [
     },
   },
   {
+    // A first-time reader's path through the map, with real mouse and keyboard
+    // input: section landmark → whole map → search result → details panel →
+    // refocus from the panel → the topic section it links to → back → filter
+    // to one section → clear. Ends with a concept focused so the theme check
+    // also covers the details panel and the focus labels.
     page: 'mindmap.html',
     check: async (page) => {
       await page.locator('#nodes g.node').first().waitFor({ timeout: 8000 });
+      await page.locator('#loading').waitFor({ state: 'hidden', timeout: 30000 });
       const n = await page.locator('#nodes g.node').count();
       assert(n > 500, `mindmap drew only ${n} concept nodes`);
       assert(!(await page.locator('#error-banner').isVisible()), 'mindmap error banner is visible');
+      const stage = await page.locator('#stage').boundingBox();
+      assert(stage.y < 140 && stage.height > VIEWPORT.height * 0.75,
+        `map does not fill the viewport: top ${stage.y}px, height ${stage.height}px`);
+      const tier = () => page.locator('#stage').getAttribute('data-tier');
+      assert(await tier() === 'sections', `map opens at the "${await tier()}" label tier, expected sections`);
+
+      // Section landmark: click its name on the map, fly there.
+      await page.locator('.landmark', { hasText: 'Number theory' }).click();
+      await waitForChange(page, tier, 'sections', 'clicking the Number theory landmark');
+      await page.waitForTimeout(700);
+      const ntShown = await page.evaluate(() => {
+        const st = document.getElementById('stage').getBoundingClientRect();
+        const ids = new Set(window.__MVConcepts.sections.sections.find((s) => s.title === 'Number theory').topics);
+        let inside = 0, total = 0;
+        for (const g of document.querySelectorAll('#nodes g.node')) {
+          if (!ids.has(g.dataset.topic)) continue;
+          total++;
+          const r = g.getBoundingClientRect();
+          if (r.x > st.left && r.right < st.right && r.y > st.top && r.bottom < st.bottom) inside++;
+        }
+        return inside / total;
+      });
+      assert(ntShown > 0.8, `after the landmark click only ${(ntShown * 100).toFixed(0)}% of Number theory is on screen`);
+      await page.getByRole('button', { name: 'Show the whole map' }).click();
+      await page.waitForTimeout(700);
+      assert(await tier() === 'sections', 'the fit button did not return to the whole map');
+
+      // Search → result → panel.
+      await page.locator('#search').click();
+      await page.keyboard.type('Yoneda lemma', { delay: 20 });
+      const option = page.getByRole('option', { name: /The Yoneda lemma/ });
+      await option.waitFor({ timeout: 3000 });
+      await option.click();
+      const panel = page.locator('#focus-card');
+      const title = panel.locator('h2');
+      await title.getByText('The Yoneda lemma').waitFor({ timeout: 3000 })
+        .catch(() => { throw new AssertionFailure('choosing the search result did not open its details'); });
+      assert((await page.locator('#nodes g.node.focus').getAttribute('data-id')) === 'yoneda-lemma', 'the chosen concept is not focused on the map');
+      assert(page.url().includes('focus=yoneda-lemma'), `focus not reflected in the URL: ${page.url()}`);
+
+      // Refocus from the panel, then back to Yoneda through "Leads to".
+      await panel.locator('[data-list="needs"] button', { hasText: 'Functors' }).first().click();
+      await title.getByText(/Functors/).waitFor({ timeout: 3000 })
+        .catch(() => { throw new AssertionFailure('clicking a prerequisite in the panel did not refocus on it'); });
+      await panel.locator('[data-list="leads"] button', { hasText: 'Yoneda lemma' }).first().click();
+      await title.getByText('The Yoneda lemma').waitFor({ timeout: 3000 });
+
+      // The link lands on the section that teaches it; Back restores the focus.
+      await Promise.all([page.waitForURL(/category-theory\.html#yoneda-deep$/), panel.locator('a.mm-read').click()]);
+      await page.waitForLoadState('load');
+      await page.waitForTimeout(600);
+      const top = await page.evaluate(() => document.getElementById('yoneda-deep').getBoundingClientRect().top);
+      assert(Math.abs(top) < 120, `landed with the #yoneda-deep section ${Math.round(top)}px from the top of the window`);
+      await page.goBack({ waitUntil: 'load' });
+      await page.locator('#focus-card h2').getByText('The Yoneda lemma').waitFor({ timeout: 30000 })
+        .catch(() => { throw new AssertionFailure('coming back from the topic page did not restore the focus'); });
+
+      // Escape clears the focus.
+      await page.locator('#stage').click({ position: { x: 5, y: stage.height - 5 } });
+      await page.keyboard.press('Escape');
+      await panel.waitFor({ state: 'hidden', timeout: 3000 })
+        .catch(() => { throw new AssertionFailure('Escape did not close the details panel'); });
+
+      // Filter to one section from the legend, then clear everything.
+      await page.getByRole('button', { name: /^Sections/ }).click();
+      await page.locator('#sections-panel button', { hasText: 'Number theory' }).click();
+      await page.waitForTimeout(700);
+      const dimmed = await page.locator('#nodes g.node.dim').count();
+      assert(dimmed > n / 2, `filtering to Number theory dimmed only ${dimmed} of ${n} concepts`);
+      await page.getByRole('button', { name: 'Clear all' }).click();
+      await page.waitForTimeout(300);
+      assert((await page.locator('#nodes g.node.dim').count()) === 0, 'Clear all left concepts dimmed');
+
+      // Leave a concept focused for the theme check.
+      await page.locator('#search').click();
+      await page.keyboard.type('Yoneda lemma', { delay: 20 });
+      await page.keyboard.press('Enter');
+      await title.getByText('The Yoneda lemma').waitFor({ timeout: 3000 })
+        .catch(() => { throw new AssertionFailure('Enter in the search box did not open the top result'); });
     },
   },
 ];
