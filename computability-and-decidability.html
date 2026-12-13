@@ -565,16 +565,16 @@ window.MVKatexMacros={
 /* =========================== Rec-vs-RE Venn widget =========================== */
 (function(){
   const svg=$('#venn-svg'), out=$('#venn-out');
-  const TX = s => s.replace(/\$/g,'').replace(/\\overline\s*([A-Za-z0-9])/g,(m,c)=>c+'̅').replace(/\\mathbb\{N\}/g,'ℕ').replace(/\\(?:mathrm|text)\{([^{}]*)\}/g,'$1').replace(/\\langle\s*/g,'⟨').replace(/\\rangle/g,'⟩').replace(/\\emptyset/g,'∅').replace(/\\subseteq/g,'⊆').replace(/\\Pi/g,'Π').replace(/\\ldots/g,'…').replace(/\\([{}])/g,'$1').replace(/[{}]/g,'');
-  // Each problem: id, label, where ('rec','re-only','co-re-only','neither'), blurb
+  // Each problem: id, label (TeX, for the readout), svg (the same label in Unicode for the
+  // SVG, which cannot hold KaTeX; defaults to label), where ('rec','re-only','co-re-only','neither'), blurb
   const problems = [
     {id:'p1', label:'finite sets',          where:'rec',         blurb:'A finite $A\\subseteq\\mathbb{N}$ has a hard-coded decider — list its elements and check.'},
     {id:'p2', label:'primes',               where:'rec',         blurb:'Trial division: bounded primitive-recursive search. Decidable.'},
-    {id:'p3', label:'$L_{\\mathrm{DFA-empty}}$', where:'rec',     blurb:'Does a DFA accept any string? Graph reachability — decidable in linear time.'},
-    {id:'p4', label:'halting $H$',          where:'re-only',     blurb:'Simulate $M$ on $w$; halt if it halts. r.e. but not recursive (Turing).'},
-    {id:'p5', label:'$L_{\\mathrm{TM-nonempty}}$', where:'re-only', blurb:'Dovetail $M$ on $0,1,2,\\ldots$; if any branch accepts, halt. r.e., undecidable by Rice.'},
-    {id:'p6', label:'co-halting $\\overline H$', where:'co-re-only', blurb:'Halts-never is the complement of $H$: not r.e., but its complement is.'},
-    {id:'p7', label:'$\\{\\langle M\\rangle: L(M)=\\emptyset\\}$', where:'co-re-only', blurb:'Co-r.e. by Post: complement is r.e. (search for any accepted string).'},
+    {id:'p3', label:'$L_{\\mathrm{DFA-empty}}$', svg:'DFA emptiness', where:'rec',     blurb:'Does a DFA accept any string? Graph reachability — decidable in linear time.'},
+    {id:'p4', label:'halting $H$', svg:'halting H',          where:'re-only',     blurb:'Simulate $M$ on $w$; halt if it halts. r.e. but not recursive (Turing).'},
+    {id:'p5', label:'$L_{\\mathrm{TM-nonempty}}$', svg:'TM non-emptiness', where:'re-only', blurb:'Dovetail $M$ on $0,1,2,\\ldots$; if any branch accepts, halt. r.e., undecidable by Rice.'},
+    {id:'p6', label:'co-halting $\\overline H$', svg:'co-halting H̄', where:'co-re-only', blurb:'Halts-never is the complement of $H$: not r.e., but its complement is.'},
+    {id:'p7', label:'$\\{\\langle M\\rangle: L(M)=\\emptyset\\}$', svg:'{⟨M⟩ : L(M) = ∅}', where:'co-re-only', blurb:'Co-r.e. by Post: complement is r.e. (search for any accepted string).'},
     {id:'p8', label:'TM-equivalence',        where:'neither',     blurb:'$\\{\\langle M_1,M_2\\rangle: L(M_1)=L(M_2)\\}$ is $\\Pi_2^0$-complete — neither r.e. nor co-r.e.'},
     {id:'p9', label:'totality',              where:'neither',     blurb:'$\\{\\langle M\\rangle: M \\text{ halts on every input}\\}$ — $\\Pi_2^0$, two quantifiers deep.'}
   ];
@@ -629,15 +629,15 @@ window.MVKatexMacros={
       const t = SVG('text',{x:slot.x, y:slot.y+5,'text-anchor':'middle',
         'font-size':12, fill: isHL ? 'var(--violet)' : 'var(--ink)',
         'font-weight': isHL ? 700 : 400, 'pointer-events':'none'});
-      t.textContent = TX(p.label);
+      t.textContent = p.svg || p.label;
       svg.appendChild(t);
     });
 
     // readout
     const sel = problems.find(p=>p.id===highlight);
-    out.textContent = sel
-      ? `${TX(sel.label)}\n\nclassification: ${({rec:'recursive (decidable)','re-only':'r.e., not recursive','co-re-only':'co-r.e., not recursive', neither:'neither r.e. nor co-r.e.'})[sel.where]}\n\n${TX(sel.blurb)}`
-      : `click any label.\n\nrecursive = decidable = r.e. ∩ co-r.e.\nr.e. only  = halt iff true; loop forever on no\nco-r.e. only = halt iff false (so complement is r.e.)\nneither    = needs ≥ two quantifier alternations`;
+    setMathHTML(out, sel
+      ? `${sel.label}\n\nclassification: ${({rec:'recursive (decidable)','re-only':'r.e., not recursive','co-re-only':'co-r.e., not recursive', neither:'neither r.e. nor co-r.e.'})[sel.where]}\n\n${sel.blurb}`
+      : `click any label.\n\nrecursive = decidable = r.e. ∩ co-r.e.\nr.e. only  = halt iff true; loop forever on no\nco-r.e. only = halt iff false (so complement is r.e.)\nneither    = needs ≥ two quantifier alternations`);
   }
 
   svg.addEventListener('click', e=>{
