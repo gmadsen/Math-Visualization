@@ -131,6 +131,9 @@ SVG(tag, attrs)                 // create namespaced SVG element
 ensureArrow(svg, id, color)     // define an arrowhead marker once per svg
 drawArrow(svg, p1, p2, opts)    // curved arrow with optional label, marker auto-defed
 drawNode(svg, x, y, label, opts) // circle + centered label
+setMathHTML(el, html)           // set el's HTML and typeset its $…$ maths with the page's
+                                // KaTeX macros — use it for any readout or label a script
+                                // rewrites (textContent leaves TeX raw)
 ```
 
 ### 3D helpers (pages with rotatable 3D widgets)

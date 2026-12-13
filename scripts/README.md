@@ -97,6 +97,7 @@ Outputs marked *(untracked)* are gitignored build outputs, never committed.
 | [`audit-doc-drift.mjs`](./audit-doc-drift.mjs) | `PLAN.md` / `AGENTS.md` / this `README.md` vs on-disk reality. Fails (`[x]`) on a doc naming a missing script, a step list or `--only` list out of step with `rebuild.mjs`'s `STEPS`, corpus-count drift, and an `mvnb.*` storage key used in `js/` or a page but not listed in `AGENTS.md`; `[!]` findings (a script without a catalog row, a possibly-shipped PLAN bullet) are advisory. Final rebuild step. |
 | [`test-doc-drift.mjs`](./test-doc-drift.mjs) | Unit tests for `audit-doc-drift.mjs:computeCorpusTruth()` (synthetic concepts/+quizzes/ tree, all 10 truth fields) `detectSnapshotDrift()` (regex-matching layer; clean / fully-drifted / partial / no-snapshot-line cases), `extractRebuildProseList()`, `findStorageKeyDrift()` (unlisted / prefix / unused storage keys), and the exit code: forks the audit on fixture trees (`MV_REPO_ROOT`) and requires every `[x]` finding — stale step list, stale `--only` list, missing script — to exit 1 and `[!]`-only output to exit 0. |
 | [`test-progress.mjs`](./test-progress.mjs) | Unit tests for `js/progress.js` loaded under a localStorage stub: `masteredSet()` membership across every historical storage shape (legacy `true`/`{at}`/`{}`, tiered `{v1,hard,expert}`, `{hard:true}` without a v1 key), tier filtering, default-arg, Set-ness, and agreement with `isMastered()` per id (the equivalence the six migrated meta pages rely on). |
+| [`test-page-helpers.mjs`](./test-page-helpers.mjs) | Unit tests for `js/page-helpers.js` in jsdom with the pinned KaTeX auto-render: `setMathHTML()` leaves TeX in place before KaTeX loads (for the template's page-wide pass), typesets it with the page's `MVKatexMacros` once loaded, keeps surrounding HTML, and replaces rather than appends; plus a load check of the other helpers. |
 | [`test-mindmap-core.mjs`](./test-mindmap-core.mjs) | Unit tests for `js/mindmap-core.js`, the DOM-free logic behind `mindmap.html`: ranked concept search (including the obvious hit first on the live concept graph), camera fit and zoom-about-a-point, the section → topic → concept label tiers, prerequisite closure, the portrait quarter-turn and its inverse, title TeX to plain text for SVG labels, and the outlier-trimmed section box. |
 | [`test-page-history.mjs`](./test-page-history.mjs) | Unit tests for `lib/page-history.mjs`: readable text on synthetic before/after pages (widget markup moved into a registry block, fenced and unfenced "See also"/"Used in" asides, aria-label and script-only edits, new prose, a quiz question, a fix below `MIN_CHANGED_WORDS`, the three historical page shapes reading alike, section-wise comparison falling back when a script straddles a section); `changelogCommits()` / `datingCommit()`; `parseGitLog()`; and `readPageHistories()` end to end on a throwaway git repo (HTML-era creation, rows, dating) and its depth-1 clone (one row, the tip). |
 | [`test-validate-tour-anchors.mjs`](./test-validate-tour-anchors.mjs) | Unit tests for `validate-tour-anchors.mjs`. Drives the pure core (`findUnresolvedLinks`) with synthetic tours markup + a stub id-resolver, so the failure paths (missing file, missing anchor, dedupe, external-link skip) are verified — CI only ever sees the live, clean `tours.html`. |
@@ -205,44 +206,45 @@ CI: [`.github/workflows/verify.yml`](../.github/workflows/verify.yml) runs `rebu
 19. `test-ajv.mjs`
 20. `test-doc-drift.mjs`
 21. `test-progress.mjs`
-22. `test-mindmap-core.mjs`
-23. `test-page-history.mjs`
-24. `test-inject-plan-snapshot.mjs`
-25. `test-validate-tour-anchors.mjs`
-26. `test-validate-built-site.mjs`
-27. `test-audit-accessibility.mjs`
-28. `test-theme-literals.mjs`
-29. `test-slider-svg-2d.mjs`
-30. `test-inline-links-detect.mjs`
-31. `validate-concepts.mjs`
-32. `audit-concept-latex.mjs`
-33. `validate-katex.mjs --strict`
-34. `audit-no-inline-widgets.mjs`
-35. `color-vars.mjs --gate`
-36. `audit-callbacks.mjs --fix --strict`
-37. `inject-used-in-backlinks.mjs --fix`
-38. `build-section-map.mjs --fix`
-39. `inject-index-stats.mjs --fix`
-40. `inject-plan-snapshot.mjs --fix`
-41. `fix-a11y.mjs --fix`
-42. `audit-inline-links.mjs --fix --strict`
-43. `test-roundtrip.mjs --fix`
-44. `smoke-test.mjs`
-45. `validate-tour-anchors.mjs`
-46. `test-topic-jsdom.mjs`
-47. `test-offline-bundle.mjs`
-48. `stats-coverage.mjs`
-49. `audit-notation.mjs`
-50. `audit-draft-index-cards.mjs`
-51. `audit-slug-flavored-titles.mjs`
-52. `audit-starter-concepts.mjs`
-53. `audit-worked-examples.mjs`
-54. `audit-blurb-question-alignment.mjs`
-55. `audit-hint-leakage.mjs`
-56. `audit-widget-interactivity.mjs --strict`
-57. `audit-math-rendering-leaks.mjs --strict`
-58. `audit-doc-drift.mjs`
+22. `test-page-helpers.mjs`
+23. `test-mindmap-core.mjs`
+24. `test-page-history.mjs`
+25. `test-inject-plan-snapshot.mjs`
+26. `test-validate-tour-anchors.mjs`
+27. `test-validate-built-site.mjs`
+28. `test-audit-accessibility.mjs`
+29. `test-theme-literals.mjs`
+30. `test-slider-svg-2d.mjs`
+31. `test-inline-links-detect.mjs`
+32. `validate-concepts.mjs`
+33. `audit-concept-latex.mjs`
+34. `validate-katex.mjs --strict`
+35. `audit-no-inline-widgets.mjs`
+36. `color-vars.mjs --gate`
+37. `audit-callbacks.mjs --fix --strict`
+38. `inject-used-in-backlinks.mjs --fix`
+39. `build-section-map.mjs --fix`
+40. `inject-index-stats.mjs --fix`
+41. `inject-plan-snapshot.mjs --fix`
+42. `fix-a11y.mjs --fix`
+43. `audit-inline-links.mjs --fix --strict`
+44. `test-roundtrip.mjs --fix`
+45. `smoke-test.mjs`
+46. `validate-tour-anchors.mjs`
+47. `test-topic-jsdom.mjs`
+48. `test-offline-bundle.mjs`
+49. `stats-coverage.mjs`
+50. `audit-notation.mjs`
+51. `audit-draft-index-cards.mjs`
+52. `audit-slug-flavored-titles.mjs`
+53. `audit-starter-concepts.mjs`
+54. `audit-worked-examples.mjs`
+55. `audit-blurb-question-alignment.mjs`
+56. `audit-hint-leakage.mjs`
+57. `audit-widget-interactivity.mjs --strict`
+58. `audit-math-rendering-leaks.mjs --strict`
+59. `audit-doc-drift.mjs`
 
 Round-trip is intentionally first among the post-injector steps so that smoke and topic-jsdom check the regenerated HTML, not stale on-disk HTML — otherwise a content/json edit that broke a topic page would pass its first rebuild and only fail the next one.
 
-`--only <step>` runs one step. Valid names: `concepts`, `quizzes`, `widgets-bundle`, `search`, `section-indexes`, `meta-pages`, `meta-nav`, `changelogs`, `recent-updates`, `tours-data`, `schema`, `widget-params`, `widget-renderers`, `widget-hydration`, `gesture-engines`, `multi-iife-split`, `html-walk`, `json-block-writer-unit`, `ajv`, `doc-drift-unit`, `progress-unit`, `mindmap-core-unit`, `page-history-unit`, `plan-snapshot-unit`, `tour-anchors-unit`, `built-site-unit`, `a11y-unit`, `theme-literals-unit`, `slider-svg-2d-unit`, `inline-links-detect-unit`, `validate`, `concept-latex`, `katex`, `no-inline-widgets`, `theme-literals`, `callbacks`, `backlinks`, `section-map`, `index-stats`, `plan-snapshot`, `a11y`, `inline-links`, `roundtrip`, `smoke`, `tour-anchors`, `topic-jsdom`, `offline-bundle`, `stats`, `notation`, `draft-cards`, `slug-titles`, `starter`, `worked-examples`, `blurb-question`, `hint-leakage`, `widget-interactivity`, `math-leaks`, `doc-drift`.
+`--only <step>` runs one step. Valid names: `concepts`, `quizzes`, `widgets-bundle`, `search`, `section-indexes`, `meta-pages`, `meta-nav`, `changelogs`, `recent-updates`, `tours-data`, `schema`, `widget-params`, `widget-renderers`, `widget-hydration`, `gesture-engines`, `multi-iife-split`, `html-walk`, `json-block-writer-unit`, `ajv`, `doc-drift-unit`, `progress-unit`, `page-helpers-unit`, `mindmap-core-unit`, `page-history-unit`, `plan-snapshot-unit`, `tour-anchors-unit`, `built-site-unit`, `a11y-unit`, `theme-literals-unit`, `slider-svg-2d-unit`, `inline-links-detect-unit`, `validate`, `concept-latex`, `katex`, `no-inline-widgets`, `theme-literals`, `callbacks`, `backlinks`, `section-map`, `index-stats`, `plan-snapshot`, `a11y`, `inline-links`, `roundtrip`, `smoke`, `tour-anchors`, `topic-jsdom`, `offline-bundle`, `stats`, `notation`, `draft-cards`, `slug-titles`, `starter`, `worked-examples`, `blurb-question`, `hint-leakage`, `widget-interactivity`, `math-leaks`, `doc-drift`.
