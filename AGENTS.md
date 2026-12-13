@@ -210,7 +210,7 @@ Quickstart: `node scripts/new-widget.mjs <slug> [--family <f>] [--dimension 2d|3
 `rebuild.mjs` passing is necessary, not sufficient: it never runs a real browser. For any change a reader can see, also run the browser checks:
 
 ```bash
-node scripts/test-browser-smoke.mjs                              # curated 23-page sample, real headless Chromium, zero network
+node scripts/test-browser-smoke.mjs                              # curated 24-page sample, real headless Chromium, zero network
 node scripts/test-browser-smoke.mjs --all-pages                  # + every other served page (what CI's site.yml runs)
 node scripts/test-browser-smoke.mjs --only <slug>,…              # just these pages, any served page — check the page you edited
 ```
