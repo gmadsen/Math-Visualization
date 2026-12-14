@@ -1,5 +1,6 @@
-/* sidebar TOC builder + active-section highlighting.
- *
+// ABOUTME: Builds the contents rail (aside.sidetoc) from the page's section anchors, marks the section being read
+// ABOUTME: and each section's quiz state, and wires the Contents button (hide the rail; a drawer on narrow screens).
+/*
  * Populates the empty <aside class="sidetoc"> scaffold every page ships with.
  * Two source modes:
  *   1. nav.toc-mirror (default for topic pages, tours, latex-cheatsheet, most
@@ -7,8 +8,10 @@
  *   2. main > section[id] scan (capstone-style story pages without a top-nav
  *      anchor list): walk the section ids directly.
  *
- * The aside's title text defaults to "On this page". Pass data-title="…" on
- * the aside to override (tours.html uses "Tours").
+ * The aside's title is data-title="…" if set (tours.html uses "Tours"), else
+ * the topic's name from js/section-map.js, else "On this page". On a topic
+ * page each entry is number, title, and a mark for the section's quizzes:
+ * a ring until all are passed (MVProgress), then a dot.
  *
  * Self-initializes on DOMContentLoaded — no init call required.
  */
@@ -28,12 +31,64 @@
       a.href = href;
       const clone = src.cloneNode(true);
       clone.querySelectorAll('.katex-mathml').forEach(n => n.remove());
-      a.textContent = clone.textContent.replace(/[\u00a0]/g, ' ').replace(/\s+/g, ' ').trim();
+      const text = clone.textContent.replace(/[\u00a0]/g, ' ').replace(/\s+/g, ' ').trim();
+      // "3 Natural transformations" -> number and title, so the rail can align them.
+      const m = text.match(/^(\d+|·)\s+(.*)$/);
+      if(m){
+        a.appendChild(span('st-num', m[1]));
+        a.appendChild(document.createTextNode(' '));
+        a.appendChild(span('st-title', m[2]));
+      } else {
+        a.textContent = text;
+      }
       li.appendChild(a);
       ol.appendChild(li);
       sectionEntries.push({a, s: target});
     });
     return sectionEntries.length ? { ol, sectionEntries } : null;
+  }
+
+  function span(cls, text){
+    const s = document.createElement('span');
+    s.className = cls;
+    s.textContent = text;
+    return s;
+  }
+
+  function topicTitle(){
+    const map = window.__MV_SECTION_MAP;
+    const m = location.pathname.match(/([^/]+)\.html$/);
+    return (map && m && map[m[1]] && map[m[1]].title) || null;
+  }
+
+  // One mark per section that holds quizzes; refreshed when a quiz is
+  // answered (any click inside a .quiz) or another tab changes progress.
+  function addQuizMarks(entries){
+    const P = window.MVProgress;
+    if(!P) return;
+    const rows = entries.map(({a, s}) => {
+      const ids = [...s.querySelectorAll('.quiz[data-concept]')].map(q => q.getAttribute('data-concept'));
+      if(!ids.length) return null;
+      const mark = span('st-mark', '');
+      a.appendChild(mark);
+      return { mark, ids };
+    }).filter(Boolean);
+    if(!rows.length) return;
+    function refresh(){
+      const done = P.masteredSet ? P.masteredSet('v1') : null;
+      rows.forEach(({mark, ids}) => {
+        const n = ids.filter(id => done ? done.has(id) : P.isMastered(id)).length;
+        mark.classList.toggle('is-done', n === ids.length);
+        mark.classList.toggle('is-part', n > 0 && n < ids.length);
+        mark.title = n === ids.length ? (ids.length === 1 ? 'Quiz passed' : 'All quizzes passed')
+          : `${n} of ${ids.length} ${ids.length === 1 ? 'quiz' : 'quizzes'} passed`;
+      });
+    }
+    refresh();
+    document.addEventListener('click', (e) => {
+      if(e.target.closest && e.target.closest('.quiz')) setTimeout(refresh, 0);
+    });
+    window.addEventListener('storage', (e) => { if(e.key === 'mvnb.progress.v1') refresh(); });
   }
 
   function buildFromSections(aside){
@@ -61,22 +116,30 @@
     const topnav = document.querySelector('nav.toc');
     const built = (topnav && buildFromNav(aside, topnav)) || buildFromSections(aside);
     if(!built) return;
-    const titleText = aside.getAttribute('data-title') || 'On this page';
+    const titleText = aside.getAttribute('data-title') || topicTitle() || 'On this page';
     const title = document.createElement('div');
     title.className = 'sidetoc-title';
     title.textContent = titleText;
     aside.appendChild(title);
     aside.appendChild(built.ol);
-    const links = [...aside.querySelectorAll('a')];
+    const links = [...built.ol.querySelectorAll('a')];
     const sections = built.sectionEntries;
+    addQuizMarks(sections);
     function update(){
       const threshold = 140;
       let activeLink = sections[0].a;
       for(const {a, s} of sections){
         if(s.getBoundingClientRect().top <= threshold) activeLink = a;
       }
+      if(activeLink.classList.contains('active')) return;
       links.forEach(x => x.classList.remove('active'));
       activeLink.classList.add('active');
+      // Keep the entry in view when the rail scrolls on its own (long pages),
+      // without scrolling the page.
+      const ar = activeLink.getBoundingClientRect(), rr = aside.getBoundingClientRect();
+      if(aside.scrollHeight > aside.clientHeight && (ar.top < rr.top || ar.bottom > rr.bottom)){
+        aside.scrollTop += ar.top - rr.top - rr.height / 3;
+      }
     }
     update();
     let raf = 0;
@@ -87,10 +150,10 @@
     window.addEventListener('scroll', schedule, {passive: true});
     window.addEventListener('resize', schedule, {passive: true});
 
-    // Below 1180px viewport there is no room for the side rail, and the
-    // top-nav inline anchor list is unusable on long topics, so notebook.css
-    // hides the anchors and promotes the sidetoc to a slide-in drawer; we
-    // wire the toggle here so any topic page picks it up automatically.
+    // Topic pages render a Contents button in the bar: above 1180px it puts
+    // the rail away and brings it back (MVDisplay's railHidden), below it
+    // opens the rail as a slide-in drawer (notebook.css). Pages without the
+    // button get one injected, for the drawer only.
     setupDrawer(aside);
   }
 
@@ -122,6 +185,14 @@
       document.body.appendChild(backdrop);
     }
 
+    const wide = () => window.innerWidth > 1180;
+    const railShown = () => !document.documentElement.hasAttribute('data-hide-rail');
+    // Pages without the reader's rail preference (meta pages) only use the drawer.
+    const canHide = !!(window.MVDisplay && window.MVDisplay.toggleRail && toggle.hasAttribute('data-rail-toggle'));
+    function syncExpanded(){
+      toggle.setAttribute('aria-expanded', String(wide() && canHide ? railShown() : isOpen()));
+      toggle.setAttribute('aria-label', wide() && canHide ? (railShown() ? 'Hide contents' : 'Show contents') : 'Open contents');
+    }
     let lastFocused = null;
     function open(){
       lastFocused = document.activeElement;
@@ -149,12 +220,15 @@
     function isOpen(){ return aside.classList.contains('is-drawer-open'); }
 
     toggle.addEventListener('click', () => {
+      if(wide() && canHide){ window.MVDisplay.toggleRail(); syncExpanded(); return; }
       if(isOpen()) close(); else open();
     });
+    document.addEventListener('mvdisplay:change', syncExpanded);
+    syncExpanded();
     backdrop.addEventListener('click', close);
     aside.addEventListener('click', (e) => {
       // Close after the user picks a section so they're not staring at the drawer.
-      if(e.target && e.target.tagName === 'A') close();
+      if(e.target && e.target.closest && e.target.closest('a')) close();
     });
     document.addEventListener('keydown', (e) => {
       if(!isOpen()) return;
@@ -180,6 +254,7 @@
           if(isOpen()) close();
           document.body.classList.remove('sidetoc-locked');
         }
+        syncExpanded();
       });
     }
     window.addEventListener('resize', onResize, {passive: true});

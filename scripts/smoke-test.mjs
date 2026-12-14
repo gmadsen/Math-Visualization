@@ -3,7 +3,7 @@
 //
 // For every .html in repo root (minus index/pathway), checks:
 //   - <title> present and non-empty
-//   - "← Notebook" backlink to ./index.html
+//   - a link home to ./index.html naming the Notebook
 //   - KaTeX CSS + auto-render JS included
 //   - js/progress.js included (mastery store)
 //   - If the page has <div class="quiz" data-concept="..."> placeholders:
@@ -63,8 +63,11 @@ function mvQuizInitTopic(html) {
   const m = html.match(/MVQuiz\.init\(\s*['"]([a-zA-Z0-9_\-]+)['"]\s*\)/);
   return m ? m[1] : null;
 }
+// A link home: "← Notebook" on older shells, the notebook's name on the
+// topic template's bar (<a class="toc-home" href="./index.html">…Notebook</a>).
 function hasNotebookBacklink(html) {
-  return /←(?:\s|<[^>]*>)*Notebook/.test(html) || /← Index/.test(html);
+  return /←(?:\s|<[^>]*>)*Notebook/.test(html) || /← Index/.test(html)
+    || /<a\b[^>]*\bhref="\.\/index\.html"[^>]*>(?:(?!<\/a>)[\s\S])*Notebook(?:(?!<\/a>)[\s\S])*<\/a>/.test(html);
 }
 function titleText(html) {
   const m = html.match(/<title>([^<]*)<\/title>/i);

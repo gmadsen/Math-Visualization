@@ -614,16 +614,16 @@ async function phoneBarCheck(page) {
   const first = await page.evaluate(() => ({
     h: document.querySelector('nav.toc').getBoundingClientRect().height,
     sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
-    sections: [...document.querySelectorAll('nav.toc button')].filter((b) => b.offsetParent && /Sections/.test(b.textContent)).length,
+    sections: [...document.querySelectorAll('nav.toc button')].filter((b) => b.offsetParent && /Contents/.test(b.textContent)).length,
   }));
   assert(first.h < 64, `top bar is ${first.h}px tall on a phone, expected under 64`);
   assert(first.sw <= first.cw, `page is ${first.sw}px wide on a ${first.cw}px phone screen`);
-  assert(first.sections === 1, `${first.sections} visible "Sections" buttons in the top bar, expected 1`);
+  assert(first.sections === 1, `${first.sections} visible "Contents" buttons in the top bar, expected 1`);
 
-  // Sections: the drawer opens, and a section link lands its heading just below the bar.
+  // Contents: the drawer opens, and a section link lands its heading just below the bar.
   await page.locator('nav.toc .sidetoc-drawer-toggle').tap();
   await page.locator('aside.sidetoc.is-drawer-open').waitFor({ timeout: 2000 })
-    .catch(() => { throw new AssertionFailure('tapping Sections did not open the section drawer'); });
+    .catch(() => { throw new AssertionFailure('tapping Contents did not open the section drawer'); });
   const link = page.locator('aside.sidetoc a').nth(2);
   const id = (await link.getAttribute('href')).slice(1);
   await link.tap();
