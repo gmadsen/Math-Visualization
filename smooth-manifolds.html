@@ -77,7 +77,7 @@ function fmt(x, p=3){
 }
 </script>
 
-<nav class="toc"><a href="./index.html" style="color:var(--violet);font-weight:500">← Notebook</a><div class="breadcrumb"></div><span class="nav-links"><a class="nav-link" href="./pathway.html">Pathway</a><a class="nav-link" href="./tours.html">Tours</a><a class="nav-link" href="./history.html">History</a><a class="nav-link" href="./tags.html">Themes</a><a class="nav-link" href="./mindmap.html">Mindmap</a><a class="nav-link" href="./search.html">Search</a></span><span class="mv-theme-slot"></span>
+<nav class="toc"><a class="toc-home" href="./index.html" style="color:var(--violet);font-weight:500">←<span class="toc-home-label"> Notebook</span></a><div class="breadcrumb"></div><div class="toc-more" id="toc-more"><span class="nav-links"><a class="nav-link" href="./pathway.html">Pathway</a><a class="nav-link" href="./tours.html">Tours</a><a class="nav-link" href="./history.html">History</a><a class="nav-link" href="./tags.html">Themes</a><a class="nav-link" href="./mindmap.html">Mindmap</a><a class="nav-link" href="./search.html">Search</a></span><span class="mv-theme-slot"></span></div>
   <a href="#intro">1&nbsp;Topological&nbsp;vs&nbsp;smooth&nbsp;manifold</a>
   <a href="#examples">2&nbsp;Examples</a>
   <a href="#maps">3&nbsp;Smooth&nbsp;maps&nbsp;and&nbsp;diffeomorphisms</a>
@@ -89,6 +89,7 @@ function fmt(x, p=3){
   <a href="#partition">9&nbsp;Partitions&nbsp;of&nbsp;unity</a>
   <a href="#orientation">10&nbsp;Orientation</a>
   <a href="#outro">11&nbsp;Connections&nbsp;to&nbsp;the&nbsp;rest&nbsp;of&nbsp;the&nbsp;notebook</a>
+<button type="button" class="toc-more-btn" aria-expanded="false" aria-controls="toc-more" aria-label="More: nearby topics, site pages, theme and display">⋯</button>
 </nav>
 <div id="mv-lineage-mount" class="lineage-strip" hidden></div>
 
@@ -455,7 +456,7 @@ $$\varphi_\beta\circ\varphi_\alpha^{-1}\colon \varphi_\alpha(U_\alpha\cap U_\bet
   }
   svg.addEventListener('pointerdown',function(ev){ ev.preventDefault(); dragging=true; lx=ev.clientX; ly=ev.clientY; svg.style.cursor='grabbing'; });
   window.addEventListener('pointermove',function(ev){ if(!dragging) return; yaw+=(ev.clientX-lx)*0.01; pitch+=(ev.clientY-ly)*0.01; pitch=Math.max(-1.5,Math.min(1.5,pitch)); lx=ev.clientX; ly=ev.clientY; render(); });
-  window.addEventListener('pointerup',function(){ if(dragging){ dragging=false; svg.style.cursor='grab'; render(); } });
+  ['pointerup','pointercancel'].forEach(function(t){ window.addEventListener(t,function(){ if(dragging){ dragging=false; svg.style.cursor='grab'; render(); } }); });
   $('#tr-r').addEventListener('input',render);
   render();
 })();

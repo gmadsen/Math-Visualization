@@ -75,7 +75,7 @@ export function renderMarkup(params) {
     `  <canvas id="${cv}" width="${width}" height="${height}" ` +
       `style="width:100%;max-width:${width}px;height:auto;display:block;` +
       `border:1px solid var(--line);border-radius:6px;cursor:crosshair;` +
-      `image-rendering:pixelated;background:var(--bg)"></canvas>`
+      `image-rendering:pixelated;background:var(--bg);touch-action:none"></canvas>`
   );
   lines.push(`  <div class="row"${cRowsHidden}>`);
   lines.push(`    <label for="${cr}">$\\Re(c)$</label>`);

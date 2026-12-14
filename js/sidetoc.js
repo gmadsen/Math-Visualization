@@ -110,7 +110,8 @@
       toggle.setAttribute('aria-controls', aside.id || 'sidetoc-aside');
       if(!aside.id) aside.id = 'sidetoc-aside';
       toggle.textContent = 'Sections';
-      topnav.appendChild(toggle);
+      // Topic pages end the bar with a "more" button; Sections goes before it.
+      topnav.insertBefore(toggle, topnav.querySelector(':scope > .toc-more-btn'));
     }
 
     // Backdrop element shared with the drawer.
@@ -156,7 +157,14 @@
       if(e.target && e.target.tagName === 'A') close();
     });
     document.addEventListener('keydown', (e) => {
-      if(e.key === 'Escape' && isOpen()) close();
+      if(!isOpen()) return;
+      if(e.key === 'Escape'){ close(); return; }
+      // Keep Tab inside the open drawer (and its toggle).
+      if(e.key !== 'Tab') return;
+      const f = [toggle, ...aside.querySelectorAll('a[href]')];
+      const i = f.indexOf(document.activeElement);
+      e.preventDefault();
+      f[e.shiftKey ? (i <= 0 ? f.length - 1 : i - 1) : (i < 0 || i === f.length - 1 ? 0 : i + 1)].focus();
     });
     // Crossing the breakpoint upward: reset drawer state. Always clear the
     // body lock — even if isOpen() reads false, a stale `sidetoc-locked` from

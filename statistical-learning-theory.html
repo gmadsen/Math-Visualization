@@ -56,7 +56,7 @@ window.MVKatexMacros={
 <body data-section="learning-theory-and-data-science">
 <script src="./js/page-helpers.js"></script>
 
-<nav class="toc"><a href="./index.html" style="color:var(--violet);font-weight:500">← Notebook</a><div class="breadcrumb"></div><span class="nav-links"><a class="nav-link" href="./pathway.html">Pathway</a><a class="nav-link" href="./tours.html">Tours</a><a class="nav-link" href="./history.html">History</a><a class="nav-link" href="./tags.html">Themes</a><a class="nav-link" href="./mindmap.html">Mindmap</a><a class="nav-link" href="./search.html">Search</a></span><span class="mv-theme-slot"></span>
+<nav class="toc"><a class="toc-home" href="./index.html" style="color:var(--violet);font-weight:500">←<span class="toc-home-label"> Notebook</span></a><div class="breadcrumb"></div><div class="toc-more" id="toc-more"><span class="nav-links"><a class="nav-link" href="./pathway.html">Pathway</a><a class="nav-link" href="./tours.html">Tours</a><a class="nav-link" href="./history.html">History</a><a class="nav-link" href="./tags.html">Themes</a><a class="nav-link" href="./mindmap.html">Mindmap</a><a class="nav-link" href="./search.html">Search</a></span><span class="mv-theme-slot"></span></div>
   <a href="#erm">1&nbsp;Empirical&nbsp;risk&nbsp;minimization</a>
   <a href="#pac">2&nbsp;PAC&nbsp;learning&nbsp;&amp;&nbsp;sample&nbsp;complexity</a>
   <a href="#vc">3&nbsp;VC&nbsp;dimension&nbsp;&amp;&nbsp;shattering</a>
@@ -64,6 +64,7 @@ window.MVKatexMacros={
   <a href="#rademacher">5&nbsp;Rademacher&nbsp;complexity&nbsp;&amp;&nbsp;margins</a>
   <a href="#bias-variance">6&nbsp;Bias–variance,&nbsp;regularization&nbsp;&amp;&nbsp;SRM</a>
   <a href="#connections">7&nbsp;Connections</a>
+<button type="button" class="toc-more-btn" aria-expanded="false" aria-controls="toc-more" aria-label="More: nearby topics, site pages, theme and display">⋯</button>
 </nav>
 <div id="mv-lineage-mount" class="lineage-strip" hidden></div>
 
@@ -536,6 +537,7 @@ function realizes(plus,minus){ if(!plus.length||!minus.length) return true; var 
     else if(pts.length<MAXP && Math.abs(d.x)<=R && Math.abs(d.y)<=R){ pts.push({x:d.x,y:d.y}); render(); } });
   window.addEventListener('pointermove',function(ev){ if(drag<0)return; var d=toData(ev); pts[drag].x=Math.max(-R,Math.min(R,d.x)); pts[drag].y=Math.max(-R,Math.min(R,d.y)); if(Math.hypot(d.x-pressX,d.y-pressY)>0.12) moved=true; render(); });
   window.addEventListener('pointerup',function(){ if(drag>=0 && !moved){ pts.splice(drag,1); render(); } drag=-1; });
+  window.addEventListener('pointercancel',function(){ drag=-1; });
   var rb=$('#w-vc-shatter-reset'); if(rb) rb.addEventListener('click',function(){ pts=INIT.map(function(p){ return {x:p[0],y:p[1]}; }); render(); });
   render();
 })();

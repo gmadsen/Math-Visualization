@@ -109,7 +109,7 @@ function matMul(A,B){
 }
 </script>
 
-<nav class="toc"><a href="./index.html" style="color:var(--violet);font-weight:500">← Notebook</a><div class="breadcrumb"></div><span class="nav-links"><a class="nav-link" href="./pathway.html">Pathway</a><a class="nav-link" href="./tours.html">Tours</a><a class="nav-link" href="./history.html">History</a><a class="nav-link" href="./tags.html">Themes</a><a class="nav-link" href="./mindmap.html">Mindmap</a><a class="nav-link" href="./search.html">Search</a></span><span class="mv-theme-slot"></span>
+<nav class="toc"><a class="toc-home" href="./index.html" style="color:var(--violet);font-weight:500">←<span class="toc-home-label"> Notebook</span></a><div class="breadcrumb"></div><div class="toc-more" id="toc-more"><span class="nav-links"><a class="nav-link" href="./pathway.html">Pathway</a><a class="nav-link" href="./tours.html">Tours</a><a class="nav-link" href="./history.html">History</a><a class="nav-link" href="./tags.html">Themes</a><a class="nav-link" href="./mindmap.html">Mindmap</a><a class="nav-link" href="./search.html">Search</a></span><span class="mv-theme-slot"></span></div>
   <a href="#intro">1&nbsp;From&nbsp;shapes&nbsp;to&nbsp;invariants</a>
   <a href="#pi1">2&nbsp;The&nbsp;fundamental&nbsp;group</a>
   <a href="#universal-cover-circle">3&nbsp;The&nbsp;universal&nbsp;cover&nbsp;of&nbsp;S¹</a>
@@ -117,6 +117,7 @@ function matMul(A,B){
   <a href="#homology">5&nbsp;Simplicial&nbsp;and&nbsp;singular&nbsp;homology</a>
   <a href="#mv">6&nbsp;Mayer–Vietoris</a>
   <a href="#chi">7&nbsp;Euler&nbsp;characteristic&nbsp;and&nbsp;a&nbsp;taste&nbsp;of&nbsp;cohomology</a>
+<button type="button" class="toc-more-btn" aria-expanded="false" aria-controls="toc-more" aria-label="More: nearby topics, site pages, theme and display">⋯</button>
 </nav>
 <div id="mv-lineage-mount" class="lineage-strip" hidden></div>
 
@@ -660,7 +661,7 @@ function matMul(A,B){
   // which lifts atan2 continuously across its branch cut. Assumes no single pointermove
   // jumps more than half a turn (true at any real pointer sampling rate).
   window.addEventListener('pointermove',function(ev){ if(!drag)return; var a=ang(ev), dA=a-lastA; while(dA>Math.PI)dA-=TAU; while(dA<-Math.PI)dA+=TAU; Phi+=dA; lastA=a; render(); });
-  window.addEventListener('pointerup',function(){ drag=false; });
+  ['pointerup','pointercancel'].forEach(function(t){ window.addEventListener(t,function(){ drag=false; }); });
   var cb=$('#w-unroll-close'); if(cb) cb.addEventListener('click',function(){ Phi=Math.round(Phi/TAU)*TAU; render(); });
   var rb=$('#w-unroll-reset'); if(rb) rb.addEventListener('click',function(){ Phi=0; render(); });
   render();

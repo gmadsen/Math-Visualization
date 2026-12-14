@@ -57,7 +57,7 @@ window.MVKatexMacros={
 <body data-section="analysis">
 <script src="./js/page-helpers.js"></script>
 
-<nav class="toc"><a href="./index.html" style="color:var(--violet);font-weight:500">← Notebook</a><div class="breadcrumb"></div><span class="nav-links"><a class="nav-link" href="./pathway.html">Pathway</a><a class="nav-link" href="./tours.html">Tours</a><a class="nav-link" href="./history.html">History</a><a class="nav-link" href="./tags.html">Themes</a><a class="nav-link" href="./mindmap.html">Mindmap</a><a class="nav-link" href="./search.html">Search</a></span><span class="mv-theme-slot"></span>
+<nav class="toc"><a class="toc-home" href="./index.html" style="color:var(--violet);font-weight:500">←<span class="toc-home-label"> Notebook</span></a><div class="breadcrumb"></div><div class="toc-more" id="toc-more"><span class="nav-links"><a class="nav-link" href="./pathway.html">Pathway</a><a class="nav-link" href="./tours.html">Tours</a><a class="nav-link" href="./history.html">History</a><a class="nav-link" href="./tags.html">Themes</a><a class="nav-link" href="./mindmap.html">Mindmap</a><a class="nav-link" href="./search.html">Search</a></span><span class="mv-theme-slot"></span></div>
   <a href="#multiresolution">1&nbsp;Multiresolution&nbsp;analysis</a>
   <a href="#haar">2&nbsp;The&nbsp;Haar&nbsp;wavelet</a>
   <a href="#daubechies">3&nbsp;Daubechies&nbsp;wavelets</a>
@@ -67,6 +67,7 @@ window.MVKatexMacros={
   <a href="#lifting-scheme">7&nbsp;The&nbsp;lifting&nbsp;scheme</a>
   <a href="#biorthogonal">8&nbsp;Biorthogonal&nbsp;wavelets</a>
   <a href="#connections">9&nbsp;Connections</a>
+<button type="button" class="toc-more-btn" aria-expanded="false" aria-controls="toc-more" aria-label="More: nearby topics, site pages, theme and display">⋯</button>
 </nav>
 <div id="mv-lineage-mount" class="lineage-strip" hidden></div>
 
@@ -332,7 +333,7 @@ window.MVKatexMacros={
   }
   svg.addEventListener('pointerdown',function(ev){ ev.preventDefault(); drawing=true; lastI=null; try{svg.setPointerCapture(ev.pointerId);}catch(e){} edit(toSvg(ev)); });
   window.addEventListener('pointermove',function(ev){ if(drawing) edit(toSvg(ev)); });
-  window.addEventListener('pointerup',function(){ drawing=false; lastI=null; });
+  ['pointerup','pointercancel'].forEach(function(t){ window.addEventListener(t,function(){ drawing=false; lastI=null; }); });
   const rb=$('#w-dwt-sketch-reset'); if(rb) rb.addEventListener('click',function(){ for(let i=0;i<M;i++) ys[i]=DEFAULT[i]; draw(ys); });
   draw(ys);
 })();

@@ -56,7 +56,7 @@ window.MVKatexMacros={
 <body data-section="algebraic-geometry">
 <script src="./js/page-helpers.js"></script>
 
-<nav class="toc"><a href="./index.html" style="color:var(--violet);font-weight:500">← Notebook</a><div class="breadcrumb"></div><span class="nav-links"><a class="nav-link" href="./pathway.html">Pathway</a><a class="nav-link" href="./tours.html">Tours</a><a class="nav-link" href="./history.html">History</a><a class="nav-link" href="./tags.html">Themes</a><a class="nav-link" href="./mindmap.html">Mindmap</a><a class="nav-link" href="./search.html">Search</a></span><span class="mv-theme-slot"></span>
+<nav class="toc"><a class="toc-home" href="./index.html" style="color:var(--violet);font-weight:500">←<span class="toc-home-label"> Notebook</span></a><div class="breadcrumb"></div><div class="toc-more" id="toc-more"><span class="nav-links"><a class="nav-link" href="./pathway.html">Pathway</a><a class="nav-link" href="./tours.html">Tours</a><a class="nav-link" href="./history.html">History</a><a class="nav-link" href="./tags.html">Themes</a><a class="nav-link" href="./mindmap.html">Mindmap</a><a class="nav-link" href="./search.html">Search</a></span><span class="mv-theme-slot"></span></div>
   <a href="#picard">1&nbsp;Divisors,&nbsp;line&nbsp;bundles,&nbsp;and&nbsp;the&nbsp;Picard&nbsp;group</a>
   <a href="#ample">2&nbsp;Very&nbsp;ample,&nbsp;ample,&nbsp;and&nbsp;Serre's&nbsp;theorem</a>
   <a href="#nakai">3&nbsp;Nakai–Moishezon&nbsp;and&nbsp;the&nbsp;ample&nbsp;cone</a>
@@ -64,6 +64,7 @@ window.MVKatexMacros={
   <a href="#kodaira">5&nbsp;Kodaira&nbsp;embedding&nbsp;theorem</a>
   <a href="#vanishing">6&nbsp;Kodaira&nbsp;and&nbsp;Kawamata–Viehweg&nbsp;vanishing</a>
   <a href="#connections">7&nbsp;Connections</a>
+<button type="button" class="toc-more-btn" aria-expanded="false" aria-controls="toc-more" aria-label="More: nearby topics, site pages, theme and display">⋯</button>
 </nav>
 <div id="mv-lineage-mount" class="lineage-strip" hidden></div>
 
@@ -452,6 +453,7 @@ $$\mathrm{Amp}(X) \;=\; \{\, [L] \in N^1(X)_\mathbb{R} : L \text{ ample}\,\}.$$
 <script>
 (function(){
   const svg = document.getElementById('ac-svg');
+  svg.style.touchAction = 'none'; // a drag target: a touch on it drags, not scrolls
   const out = document.getElementById('ac-out');
 
   // coordinate frame: origin (300,180), x positive right (b), y positive up (a)
@@ -542,6 +544,7 @@ $$\mathrm{Amp}(X) \;=\; \{\, [L] \in N^1(X)_\mathbb{R} : L \text{ ample}\,\}.$$
     render();
   });
   svg.addEventListener('pointerup', (e)=>{ dragging = false; try { svg.releasePointerCapture(e.pointerId); } catch(_){} });
+  svg.addEventListener('pointercancel', ()=>{ dragging = false; });
 
   render();
 })();

@@ -56,7 +56,7 @@ window.MVKatexMacros={
 <body data-section="mathematical-physics">
 <script src="./js/page-helpers.js"></script>
 
-<nav class="toc"><a href="./index.html" style="color:var(--violet);font-weight:500">← Notebook</a><div class="breadcrumb"></div><span class="nav-links"><a class="nav-link" href="./pathway.html">Pathway</a><a class="nav-link" href="./tours.html">Tours</a><a class="nav-link" href="./history.html">History</a><a class="nav-link" href="./tags.html">Themes</a><a class="nav-link" href="./mindmap.html">Mindmap</a><a class="nav-link" href="./search.html">Search</a></span><span class="mv-theme-slot"></span>
+<nav class="toc"><a class="toc-home" href="./index.html" style="color:var(--violet);font-weight:500">←<span class="toc-home-label"> Notebook</span></a><div class="breadcrumb"></div><div class="toc-more" id="toc-more"><span class="nav-links"><a class="nav-link" href="./pathway.html">Pathway</a><a class="nav-link" href="./tours.html">Tours</a><a class="nav-link" href="./history.html">History</a><a class="nav-link" href="./tags.html">Themes</a><a class="nav-link" href="./mindmap.html">Mindmap</a><a class="nav-link" href="./search.html">Search</a></span><span class="mv-theme-slot"></span></div>
   <a href="#spacetime">1&nbsp;Spacetime&nbsp;as&nbsp;a&nbsp;Lorentzian&nbsp;manifold</a>
   <a href="#einstein-eq">2&nbsp;Einstein&nbsp;field&nbsp;equations</a>
   <a href="#schwarzschild">3&nbsp;Schwarzschild&nbsp;&amp;&nbsp;event&nbsp;horizons</a>
@@ -64,6 +64,7 @@ window.MVKatexMacros={
   <a href="#cosmology">5&nbsp;FLRW&nbsp;cosmology&nbsp;&amp;&nbsp;dark&nbsp;energy</a>
   <a href="#gw">6&nbsp;Gravitational&nbsp;waves</a>
   <a href="#connections">7&nbsp;Connections</a>
+<button type="button" class="toc-more-btn" aria-expanded="false" aria-controls="toc-more" aria-label="More: nearby topics, site pages, theme and display">⋯</button>
 </nav>
 <div id="mv-lineage-mount" class="lineage-strip" hidden></div>
 
@@ -95,7 +96,7 @@ $$ds^2 \;=\; -\,dt^2 + dx^2 + dy^2 + dz^2.$$
 
 <div class="widget" id="w-lc">
   <div class="hd"><div class="ttl">Light cones &amp; vector classes</div><div class="hint">drag the vector head; classification is live</div></div>
-  <svg id="lc-svg" viewBox="-160 -160 320 320" width="100%" height="340" role="group" aria-label="Light cones &amp; vector classes"></svg>
+  <svg id="lc-svg" viewBox="-160 -160 320 320" width="100%" height="340" style="touch-action:none" role="group" aria-label="Light cones &amp; vector classes"></svg>
   <div class="readout" id="lc-out">drag the orange tip…</div>
 </div>
 
@@ -426,7 +427,7 @@ $$ds^2 \;=\; -\Big(1-\tfrac{2M}{r}\Big)dt^2 \;+\; \Big(1-\tfrac{2M}{r}\Big)^{-1}
   }
   svg.addEventListener('pointerdown',function(ev){ ev.preventDefault(); dragging=true; lx=ev.clientX; ly=ev.clientY; svg.style.cursor='grabbing'; });
   window.addEventListener('pointermove',function(ev){ if(!dragging) return; yaw+=(ev.clientX-lx)*0.01; pitch+=(ev.clientY-ly)*0.01; pitch=Math.max(-1.5,Math.min(1.5,pitch)); lx=ev.clientX; ly=ev.clientY; render(); });
-  window.addEventListener('pointerup',function(){ if(dragging){ dragging=false; svg.style.cursor='grab'; render(); } });
+  ['pointerup','pointercancel'].forEach(function(t){ window.addEventListener(t,function(){ if(dragging){ dragging=false; svg.style.cursor='grab'; render(); } }); });
   $('#fl-m').addEventListener('input',render);
   render();
 })();

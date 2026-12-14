@@ -88,7 +88,7 @@ export function renderScript(params) {
     `  window.addEventListener('pointermove',function(ev){ if(!mode)return; const pt=toData(ev);\n` +
     `    if(mode==='rim'){ rr=Math.max(0.15,Math.min(2*R,Math.hypot(pt.x-cxv,pt.y-cyv))); }\n` +
     `    else { cxv=Math.max(-R,Math.min(R,pt.x)); cyv=Math.max(-R,Math.min(R,pt.y)); } render(); });\n` +
-    `  window.addEventListener('pointerup',function(){ mode=null; });\n` +
+    `  ['pointerup','pointercancel'].forEach(function(t){ window.addEventListener(t,function(){ mode=null; }); });\n` +
     `  const rb=$('#${widgetId}-reset'); if(rb) rb.addEventListener('click',function(){ cxv=${c0.cx};cyv=${c0.cy};rr=${c0.r}; render(); });\n` +
     `  render();\n` +
     `})();\n` +

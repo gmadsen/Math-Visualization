@@ -89,7 +89,7 @@ export function renderScript(params) {
     `  }\n` +
     `  svg.addEventListener('pointerdown',function(ev){ ev.preventDefault(); drawing=true; lastI=null; try{svg.setPointerCapture(ev.pointerId);}catch(e){} edit(toSvg(ev)); });\n` +
     `  window.addEventListener('pointermove',function(ev){ if(drawing) edit(toSvg(ev)); });\n` +
-    `  window.addEventListener('pointerup',function(){ drawing=false; lastI=null; });\n` +
+    `  ['pointerup','pointercancel'].forEach(function(t){ window.addEventListener(t,function(){ drawing=false; lastI=null; }); });\n` +
     `  const rb=$('#${widgetId}-reset'); if(rb) rb.addEventListener('click',function(){ for(let i=0;i<M;i++) ys[i]=DEFAULT[i]; draw(ys); });\n` +
     `  draw(ys);\n` +
     `})();\n` +

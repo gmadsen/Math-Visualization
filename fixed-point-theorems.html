@@ -56,7 +56,7 @@ window.MVKatexMacros={
 <body data-section="analysis">
 <script src="./js/page-helpers.js"></script>
 
-<nav class="toc"><a href="./index.html" style="color:var(--violet);font-weight:500">← Notebook</a><div class="breadcrumb"></div><span class="nav-links"><a class="nav-link" href="./pathway.html">Pathway</a><a class="nav-link" href="./tours.html">Tours</a><a class="nav-link" href="./history.html">History</a><a class="nav-link" href="./tags.html">Themes</a><a class="nav-link" href="./mindmap.html">Mindmap</a><a class="nav-link" href="./search.html">Search</a></span><span class="mv-theme-slot"></span>
+<nav class="toc"><a class="toc-home" href="./index.html" style="color:var(--violet);font-weight:500">←<span class="toc-home-label"> Notebook</span></a><div class="breadcrumb"></div><div class="toc-more" id="toc-more"><span class="nav-links"><a class="nav-link" href="./pathway.html">Pathway</a><a class="nav-link" href="./tours.html">Tours</a><a class="nav-link" href="./history.html">History</a><a class="nav-link" href="./tags.html">Themes</a><a class="nav-link" href="./mindmap.html">Mindmap</a><a class="nav-link" href="./search.html">Search</a></span><span class="mv-theme-slot"></span></div>
   <a href="#banach">1&nbsp;Banach&nbsp;contraction&nbsp;principle</a>
   <a href="#brouwer">2&nbsp;Brouwer&nbsp;fixed-point&nbsp;theorem</a>
   <a href="#schauder">3&nbsp;Schauder&nbsp;fixed-point&nbsp;theorem</a>
@@ -66,6 +66,7 @@ window.MVKatexMacros={
   <a href="#kkm">7&nbsp;Knaster–Kuratowski–Mazurkiewicz&nbsp;lemma</a>
   <a href="#applications">8&nbsp;Applications&nbsp;across&nbsp;mathematics</a>
   <a href="#connections">9&nbsp;Connections</a>
+<button type="button" class="toc-more-btn" aria-expanded="false" aria-controls="toc-more" aria-label="More: nearby topics, site pages, theme and display">⋯</button>
 </nav>
 <div id="mv-lineage-mount" class="lineage-strip" hidden></div>
 
@@ -124,7 +125,7 @@ window.MVKatexMacros={
 
 <div class="widget">
   <div class="hd"><div class="ttl">No-retraction lemma — the disk</div><div class="hint">Drag the test point to see the ray construction.</div></div>
-  <svg id="br-svg" viewBox="0 0 560 320" width="100%" role="group" aria-label="No-retraction lemma — the disk"></svg>
+  <svg id="br-svg" viewBox="0 0 560 320" width="100%" style="touch-action:none" role="group" aria-label="No-retraction lemma — the disk"></svg>
   <div class="readout" id="br-out">…</div>
   <div class="note">The blue draggable dot is $x$, the violet image dot tracking it is $f(x)$. The ray from $f(x)$ through $x$ hits the boundary at $r(x)$. A fixed-point-free $f$ would make $r$ continuous on all of $D^2$ — the contradiction. Drag $x$ inside the disk.</div>
 </div>
@@ -805,6 +806,7 @@ Each $C_i$ is closed by continuity. To check the KKM covering condition, pick an
     let dragging = false;
     xc.addEventListener("pointerdown", e => { dragging = true; xc.setPointerCapture(e.pointerId); });
     xc.addEventListener("pointerup",   e => { dragging = false; });
+    xc.addEventListener("pointercancel", e => { dragging = false; });
     xc.addEventListener("pointermove", e => {
       if(!dragging) return;
       const rect = svg.getBoundingClientRect();

@@ -56,7 +56,7 @@ window.MVKatexMacros={
 <body data-section="logic-and-foundations">
 <script src="./js/page-helpers.js"></script>
 
-<nav class="toc"><a href="./index.html" style="color:var(--violet);font-weight:500">← Notebook</a><div class="breadcrumb"></div><span class="nav-links"><a class="nav-link" href="./pathway.html">Pathway</a><a class="nav-link" href="./tours.html">Tours</a><a class="nav-link" href="./history.html">History</a><a class="nav-link" href="./tags.html">Themes</a><a class="nav-link" href="./mindmap.html">Mindmap</a><a class="nav-link" href="./search.html">Search</a></span><span class="mv-theme-slot"></span>
+<nav class="toc"><a class="toc-home" href="./index.html" style="color:var(--violet);font-weight:500">←<span class="toc-home-label"> Notebook</span></a><div class="breadcrumb"></div><div class="toc-more" id="toc-more"><span class="nav-links"><a class="nav-link" href="./pathway.html">Pathway</a><a class="nav-link" href="./tours.html">Tours</a><a class="nav-link" href="./history.html">History</a><a class="nav-link" href="./tags.html">Themes</a><a class="nav-link" href="./mindmap.html">Mindmap</a><a class="nav-link" href="./search.html">Search</a></span><span class="mv-theme-slot"></span></div>
   <a href="#judgments">1&nbsp;Judgments&nbsp;and&nbsp;contexts</a>
   <a href="#pi-sigma">2&nbsp;Π&nbsp;and&nbsp;Σ&nbsp;types</a>
   <a href="#identity">3&nbsp;Identity&nbsp;types</a>
@@ -64,6 +64,7 @@ window.MVKatexMacros={
   <a href="#hits">5&nbsp;Higher&nbsp;inductive&nbsp;types</a>
   <a href="#models">6&nbsp;Models&nbsp;of&nbsp;HoTT</a>
   <a href="#outro">7&nbsp;Connections</a>
+<button type="button" class="toc-more-btn" aria-expanded="false" aria-controls="toc-more" aria-label="More: nearby topics, site pages, theme and display">⋯</button>
 </nav>
 <div id="mv-lineage-mount" class="lineage-strip" hidden></div>
 
@@ -441,7 +442,7 @@ $$\mathsf{refl}_a : \mathsf{Id}_A(a,a)$$
     <button id="path-spread">spread apart</button>
     <button id="path-loop">loop a back to itself</button>
   </div>
-  <svg id="path-svg" viewBox="0 0 620 260" width="620" height="260" role="group" aria-label="Path space"></svg>
+  <svg id="path-svg" viewBox="0 0 620 260" width="620" height="260" style="touch-action:none" role="group" aria-label="Path space"></svg>
   <div class="readout" id="path-out"></div>
 </div>
 
@@ -573,6 +574,7 @@ $$\mathsf{refl}_a : \mathsf{Id}_A(a,a)$$
     if(dragging){ svg.releasePointerCapture(e.pointerId); }
     dragging = null;
   });
+  svg.addEventListener('pointercancel', ()=>{ dragging = null; });
 
   $('#path-coincide').addEventListener('click', ()=>{ B.x = A.x; B.y = A.y; render(); });
   $('#path-spread').addEventListener('click', ()=>{ A = {x:180, y:130}; B = {x:440, y:130}; render(); });

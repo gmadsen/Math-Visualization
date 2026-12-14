@@ -380,7 +380,7 @@
     const leftHTML = q.left.map((item, i) =>
       `<li style="margin:.25rem 0;list-style:none;display:flex;align-items:baseline;gap:.5rem">
          <span style="color:var(--violet);font-weight:600;min-width:1.4em">${labels[i]}.</span>
-         <span>${item}</span>
+         <span style="min-width:0">${item}</span>
        </li>`
     ).join('');
     const rightRowsHTML = q.right.map((item, i) => {
@@ -392,16 +392,16 @@
         <select data-role="match-sel" data-right="${i}" name="${nameKey}-${i}"
           style="background:var(--panel);color:var(--ink);border:1px solid var(--line);
           border-radius:6px;padding:.1rem .3rem;font:inherit">${opts}</select>
-        <span style="flex:1">${item}</span>
+        <span style="flex:1;min-width:0">${item}</span>
       </li>`;
     }).join('');
     hostEl.innerHTML = `
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:.3rem">
-        <div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.8rem;margin-top:.3rem">
+        <div style="min-width:0">
           <div style="color:var(--mute);font-size:.85rem;margin-bottom:.25rem">Items</div>
           <ul style="padding:0;margin:0">${leftHTML}</ul>
         </div>
-        <div>
+        <div style="min-width:0">
           <div style="color:var(--mute);font-size:.85rem;margin-bottom:.25rem">
             Pair with (pick a letter)
           </div>

@@ -97,6 +97,8 @@ export function renderScript(params) {
     `    else if(pts.length<MAXP && Math.abs(d.x)<=R && Math.abs(d.y)<=R){ pts.push({x:d.x,y:d.y}); render(); } });\n` +
     `  window.addEventListener('pointermove',function(ev){ if(drag<0)return; var d=toData(ev); pts[drag].x=Math.max(-R,Math.min(R,d.x)); pts[drag].y=Math.max(-R,Math.min(R,d.y)); if(Math.hypot(d.x-pressX,d.y-pressY)>0.12) moved=true; render(); });\n` +
     `  window.addEventListener('pointerup',function(){ if(drag>=0 && !moved){ pts.splice(drag,1); render(); } drag=-1; });\n` +
+    // A cancelled gesture (the browser took the touch) ends the drag without deleting the point.
+    `  window.addEventListener('pointercancel',function(){ drag=-1; });\n` +
     `  var rb=$('#${widgetId}-reset'); if(rb) rb.addEventListener('click',function(){ pts=INIT.map(function(p){ return {x:p[0],y:p[1]}; }); render(); });\n` +
     `  render();\n` +
     `})();\n` +
