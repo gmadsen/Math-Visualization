@@ -127,6 +127,12 @@ html[data-hide-widgets]:not([data-hide-quizzes]) .widget.quiz {
 }
 .site-bar ul a:hover { color: var(--ink); background: var(--panel2); }
 .site-bar ul a[aria-current="page"] { color: var(--ink); }
+/* On a phone the four links and the toggle fit one centred line. */
+@media (max-width: 520px) {
+  .site-bar { padding: 0.6rem 0; }
+  .site-bar ul { margin: 0 auto; gap: 0; justify-content: center; }
+  .site-bar ul a { padding: 0.3rem 0.32rem; font-size: 0.84rem; }
+}
 
 
 /* ---------- 1. Typography ---------- */
