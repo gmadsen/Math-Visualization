@@ -29,7 +29,7 @@ function escapeHtml(s) {
 //     <input type="range" id="{id}" min=… max=… [step=…] value=…>
 //
 // The two forms render identically in the browser but differ at the byte
-// level — preserve per-control so corpus migration roundtrips cleanly.
+// level — preserve per-control so existing pages render as authored.
 // Input attribute order differs too: nested writes `id, type, …`;
 // separate writes `type, id, …` (the corpus convention for sibling
 // inputs). `labelAttrs` is a verbatim attribute string (with leading
@@ -37,7 +37,7 @@ function escapeHtml(s) {
 function renderControl(c) {
   if (c.type === 'slider') {
     // step accepted as number OR string (string preserves `.0` suffix
-    // from source HTML so byte-identical migration roundtrips work).
+    // from source HTML so existing pages render byte for byte).
     // Use `c.step != null` rather than typeof check so both forms emit.
     const stepAttr = (c.step != null && c.step !== '') ? ` step="${c.step}"` : '';
     const labelAttrs = (typeof c.labelAttrs === 'string') ? c.labelAttrs : '';
@@ -73,7 +73,7 @@ function renderControl(c) {
     // Dropdown control: `<label for="ID">LABEL</label>` (when label present)
     // followed by `<select id="ID">{optionsHtml}</select>`. `optionsHtml` is the
     // VERBATIM inner markup (the `<option>` run, exactly as authored — inline or
-    // multi-line/indented) so byte-identical roundtrip holds across the corpus's
+    // multi-line/indented) so pages render byte for byte across the corpus's
     // varied option layouts. The migrate tool allowlists it to `<option>`-only.
     // KaTeX in option labels renders via the page's js/katex-select.js shim
     // (already loaded on pages with working LaTeX-in-<option> selects).
@@ -95,7 +95,7 @@ function renderControl(c) {
     // Typed text/number `<input>` control (NOT a range slider). `inputHtml` is
     // the VERBATIM `<input …>` (or `<input …/>`) tag — the corpus's number/text
     // inputs carry inconsistent attr orders + `style="width:…"`/`min`/`max`/`step`/
-    // `maxlength`, so the verbatim tag is the only byte-exact round-trip (the
+    // `maxlength`, so the verbatim tag is the only byte-exact reproduction (the
     // migrate tool allowlists the attr NAMES). `nested` wraps it in the label;
     // `separate` (default) puts `<label for=ID>` before it.
     const inputHtml = typeof c.inputHtml === 'string' ? c.inputHtml : '';

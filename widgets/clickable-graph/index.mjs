@@ -22,7 +22,7 @@
 // structured `nodes` / `edges` / `readoutMap` / `clickAction` fields are
 // sufficient to reconstruct any highlight/toggle/reveal UX.  The verbatim
 // `bodyScript` artifact exists so that the vanilla-HTML frontend can byte-
-// match the legacy inline source through the round-trip gate.
+// match the legacy inline source, so existing pages render as authored.
 
 function renderTitleTag(title, titleTag) {
   const tag = titleTag === 'span' ? 'span' : 'div';
@@ -71,8 +71,8 @@ export function renderScript(params) {
   const { bodyScript, sectionComment } = params;
   // bodyScript is the verbatim body of the driving IIFE — everything between
   // `(function(){` and `})();`.  Preserving it as an artifact is what lets
-  // renderScript reproduce the legacy inline source byte-for-byte through the
-  // round-trip gate.  The sectionComment, when present, sits on its own line
+  // renderScript reproduce the legacy inline source byte-for-byte, so existing
+  // pages render as authored.  The sectionComment, when present, sits on its own line
   // immediately after `<script>` (matching the legacy convention for
   // multi-widget pages).
   const header = sectionComment !== undefined

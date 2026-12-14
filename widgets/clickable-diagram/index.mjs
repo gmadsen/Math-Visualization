@@ -23,7 +23,7 @@
 //                     Used by w-multcalc, w-res, w-cubic in bezout.
 //
 // Both exports are pure string-returning functions; each widget's absorbed
-// markup/script round-trips byte-identical to the original inline source in
+// markup/script renders byte-identical to the original inline source in
 // category-theory.html.
 //
 //   renderMarkup(params)  -> <div class="widget" id="..."> ... </div>
@@ -303,7 +303,7 @@ function renderSvgDiagramMarkup(params) {
     `  <svg id="${svgId}" viewBox="${svgViewBox}"${widthPart}${heightPart}${extraPart}><title>${svgTitle}</title></svg>`;
   // The <div class="row"> ... </div> block wraps controlsLiteral verbatim so
   // that each widget's bespoke control markup (labels, selects, ranges, spans)
-  // round-trips byte-identical to the original inline HTML. The click-on-svg
+  // renders byte-identical to the original inline HTML. The click-on-svg
   // sub-family has NO controls row (the SVG itself is the control surface): when
   // controlsLiteral is absent, the row block is omitted and the SVG stands alone.
   let middle;
@@ -346,7 +346,7 @@ function renderSvgDiagramScript(params) {
 // The 'table-diagram' sub-family: a static `<table>` (full rows authored inline)
 // that the script wires up for interaction (click a row → readout updates), plus
 // an optional readout. No SVG, no controls row. The table is carried verbatim
-// (tableLiteral) — like controlsLiteral, the rows/cells/KaTeX round-trip exactly.
+// (tableLiteral) — like controlsLiteral, the rows/cells/KaTeX render exactly as authored.
 function renderTableDiagramMarkup(params) {
   const { widgetId, outputId, readoutContent, tableLiteral } = params;
   const readoutBlock = (typeof outputId === 'string')

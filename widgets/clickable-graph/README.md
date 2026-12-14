@@ -88,4 +88,4 @@ markup-relevant fields, the script renderer `bodyScript` / `sectionComment`).
 
 Then run `node scripts/rebuild.mjs --only widget-params` to AJV-validate the
 params against this widget's schema, and `node scripts/rebuild.mjs` for the
-full chain (including the byte-identical round-trip gate).
+full chain.

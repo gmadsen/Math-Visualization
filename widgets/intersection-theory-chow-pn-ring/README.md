@@ -2,8 +2,8 @@
 
 Bespoke registry entry for the `w-pn-ring` widget on
 `intersection-theory-chow.html`. Carries the widget's full `<div class="widget" id="…">…</div>`
-markup and its driving `<script>` tag verbatim as artifact strings so the
-byte-identical round-trip gate passes. The widget closes over topic-specific
+markup and its driving `<script>` tag verbatim as artifact strings so existing
+pages render byte for byte as authored. The widget closes over topic-specific
 data shapes that don't generalize to a shared family slug, so the bytes are
 preserved as-is rather than re-encoded into structured params.
 

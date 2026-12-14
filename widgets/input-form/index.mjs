@@ -5,7 +5,7 @@
 // per-widget computation logic is passed through as a verbatim `bodyScript`
 // artifact string; renderScript wraps it in the canonical
 // `<script>\n(function(){\n…\n})();\n</script>` envelope so the absorbed
-// widget round-trips byte-identical to the legacy inline source.
+// widget renders byte-identical to the legacy inline source.
 //
 // Exports two pure string-returning functions:
 //

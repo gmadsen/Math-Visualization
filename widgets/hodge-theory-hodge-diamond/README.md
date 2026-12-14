@@ -48,4 +48,4 @@ Add a `widget` block plus a ref-based `widget-script` block to
 ```
 
 Then `node scripts/rebuild.mjs --only widget-params` to AJV-validate, and
-`node scripts/rebuild.mjs` for the full byte-identical round-trip gate.
+`node scripts/rebuild.mjs` for the full chain.

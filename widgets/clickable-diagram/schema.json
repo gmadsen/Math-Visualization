@@ -28,7 +28,7 @@
     "tableDiagram": {
       "type": "object",
       "additionalProperties": false,
-      "description": "The 'table-diagram' sub-family: a static `<table>` (all rows authored inline) that the script wires up for interaction (e.g. click a row → readout updates), plus an optional readout div. No SVG and no controls row. The table is carried verbatim (tableLiteral) so its rows/cells/KaTeX round-trip byte-identical; the bespoke draw/compute body is the verbatim scriptBodyLiteral.",
+      "description": "The 'table-diagram' sub-family: a static `<table>` (all rows authored inline) that the script wires up for interaction (e.g. click a row → readout updates), plus an optional readout div. No SVG and no controls row. The table is carried verbatim (tableLiteral) so its rows/cells/KaTeX render byte for byte as authored; the bespoke draw/compute body is the verbatim scriptBodyLiteral.",
       "required": [
         "interaction",
         "widgetId",
@@ -394,7 +394,7 @@
         },
         "svgExtraAttrs": {
           "type": "string",
-          "description": "ARTIFACT. Verbatim trailing attributes on the <svg> open tag AFTER id/viewBox/width/height — e.g. ` style=\"cursor:crosshair\"`, ` role=\"img\" aria-label=\"…\"`. Includes its own leading space. Optional; emitted verbatim so styled/labelled SVGs round-trip byte-identical.",
+          "description": "ARTIFACT. Verbatim trailing attributes on the <svg> open tag AFTER id/viewBox/width/height — e.g. ` style=\"cursor:crosshair\"`, ` role=\"img\" aria-label=\"…\"`. Includes its own leading space. Optional; emitted verbatim so styled/labelled SVGs render byte for byte as authored.",
           "x-artifact": true
         },
         "svgTitle": {
@@ -408,7 +408,7 @@
         },
         "readoutContent": {
           "type": "string",
-          "description": "ARTIFACT. Initial inner HTML/text of the readout div (e.g. \"Click a term in the sequence above.\"), which the script overwrites on interaction. Optional — absent means an empty readout (the common select-diagram case). Carried verbatim so the click-on-svg sub-family (whose readouts ship with prompt text) round-trips byte-identical.",
+          "description": "ARTIFACT. Initial inner HTML/text of the readout div (e.g. \"Click a term in the sequence above.\"), which the script overwrites on interaction. Optional — absent means an empty readout (the common select-diagram case). Carried verbatim so the click-on-svg sub-family (whose readouts ship with prompt text) renders byte for byte as authored.",
           "x-artifact": true
         },
         "layout": {

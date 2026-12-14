@@ -106,5 +106,5 @@ Embed in `content/<topic>.json` with a block pair:
 
 The `widget-script` block names its widget by `params.widgetId`; the script
 is rendered from that widget block's `params`. Validate with
-`node scripts/rebuild.mjs --only widget-params`; full round-trip with
+`node scripts/rebuild.mjs --only widget-params`; the full chain with
 `node scripts/rebuild.mjs`.

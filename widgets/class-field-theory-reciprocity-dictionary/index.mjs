@@ -8,8 +8,8 @@
 // (the original inline block stored `script: null`).
 //
 // The bodyMarkup carries the exact bytes of the widget body — the .hd
-// header, the .dict grid entries, and the trailing .small footnote — so the
-// byte-identical round-trip gate passes. A portable React/Three.js consumer
+// header, the .dict grid entries, and the trailing .small footnote — so existing
+// pages render byte for byte as authored. A portable React/Three.js consumer
 // would parse the bodyMarkup into a structured `{rows: [{lhs, rhs}], note}`
 // shape and re-render in its own component if required.
 

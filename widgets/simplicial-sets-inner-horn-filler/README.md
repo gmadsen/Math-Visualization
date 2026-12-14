@@ -6,7 +6,7 @@ This is a **bespoke** registry entry: the widget's inner markup and script
 body are both irreducibly idiosyncratic (per-step draw closures, custom hit
 geometry, narrative explanation strings), so they are carried as
 `bodyMarkup` and `bodyScript` artifacts. Both are preserved byte-for-byte
-so the round-trip gate passes; a portable React/Three.js consumer would
+so existing pages render as authored; a portable React/Three.js consumer would
 discard the artifacts and re-implement the diagram in its own renderer.
 
 See [../README.md](../README.md) for the registry contract and the

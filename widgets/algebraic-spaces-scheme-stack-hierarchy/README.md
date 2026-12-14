@@ -5,7 +5,7 @@ Clickable hierarchy diagram showing how algebraic spaces sit between schemes and
 This is a **bespoke** registry entry: the widget script is irreducibly
 idiosyncratic (per-widget closures, narrative strings, custom hit geometry)
 and is carried verbatim as the `bodyMarkup` + `bodyScript` artifact pair. Both are
-preserved byte-for-byte so the round-trip gate passes; a portable
+preserved byte-for-byte so existing pages render as authored; a portable
 React/Three.js consumer would discard the artifacts and re-implement
 the widget in its own renderer.
 

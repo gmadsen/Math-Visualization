@@ -4,8 +4,8 @@
 // inline-widget zero-baseline sweep.
 //
 // The slug carries the widget's full markup and script as opaque strings
-// (`params.bodyMarkup`, `params.bodyScript`) so byte-identical round-trip
-// is preserved without rebuilding the markup/script generators per widget.
+// (`params.bodyMarkup`, `params.bodyScript`) so existing pages
+// render byte for byte as authored without rebuilding the markup/script generators per widget.
 // Per-slug schemas constrain the strings minimally — the *registry membership*
 // is what `audit-no-inline-widgets.mjs` and `stats-coverage.mjs` count, and
 // per-slug schemas leave room for a future deeper migration that hoists each

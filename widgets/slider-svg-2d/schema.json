@@ -22,7 +22,7 @@
     "widgetId": {
       "type": "string",
       "pattern": "^[A-Za-z][A-Za-z0-9_-]*$|^$",
-      "description": "DOM id label for the widget. Two semantically distinct uses across the corpus, distinguished by `wrapperHasId`: (1) when `wrapperHasId` is false or omitted, widgetId is metadata-only — used by widget-script `ref` binding (see render-doc.mjs::buildWidgetById) to attach a trailing `<script>` block to its widget. The wrapper carries no id (spectral-theory style). (2) when `wrapperHasId` is true, widgetId IS the wrapper's `id` attribute, emitted as `<div class=\"widget\" id=\"{widgetId}\">` (kahler-geometry style). New widgets typically omit; preserve verbatim through migration so byte-identical roundtrip holds."
+      "description": "DOM id label for the widget. Two semantically distinct uses across the corpus, distinguished by `wrapperHasId`: (1) when `wrapperHasId` is false or omitted, widgetId is metadata-only — used by widget-script `ref` binding (see render-doc.mjs::buildWidgetById) to attach a trailing `<script>` block to its widget. The wrapper carries no id (spectral-theory style). (2) when `wrapperHasId` is true, widgetId IS the wrapper's `id` attribute, emitted as `<div class=\"widget\" id=\"{widgetId}\">` (kahler-geometry style). New widgets typically omit; preserve verbatim so existing pages render byte for byte as authored."
     },
     "wrapperHasId": {
       "type": "boolean",

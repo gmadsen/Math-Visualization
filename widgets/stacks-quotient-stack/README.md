@@ -47,4 +47,4 @@ Add a `widget` block plus its `widget-script` block to `content/stacks.json`:
 ```
 
 Then `node scripts/rebuild.mjs --only widget-params` (AJV) and `node scripts/rebuild.mjs` (full
-round-trip gate).
+chain).
