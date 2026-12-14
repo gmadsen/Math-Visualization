@@ -21,10 +21,10 @@
 //
 // Source-of-truth split:
 //   - Audit mode (no flag) reads <topic>.html and verifies presence.
-//   - --fix mode mutates content/<topic>.json (the JSON SoT) so test-
-//     roundtrip.mjs --fix can propagate to <topic>.html. Direct HTML
-//     mutation is intentionally avoided — the rebuild chain would clobber
-//     it via `test-roundtrip --fix`.
+//   - --fix mode mutates content/<topic>.json (the JSON SoT), which
+//     build-pages.mjs renders to <topic>.html later in the rebuild chain.
+//     Direct HTML mutation is intentionally avoided — that render would
+//     clobber it.
 //
 // Idempotency: inserted blocks are wrapped in a comment fence
 //   <!-- backlinks-auto-begin -->…<!-- backlinks-auto-end -->

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Scaffold a new topic: content JSON (rendered to HTML) + concept stub + quiz stub + index.json entry.
+// Scaffold a new topic: content JSON (rendered to its untracked HTML page) + concept stub + quiz stub + index.json entry.
 //
 // Usage:
 //   node scripts/new-topic.mjs <topic-slug> <section>
@@ -16,8 +16,9 @@
 //   1. content/<slug>.json    — the page source: title, a TODO hero, an intro
 //                               and a connections stub section. <slug>.html is
 //                               rendered from it (scripts/lib/topic-shell.mjs
-//                               supplies the shell) and concepts/sections.json
-//                               gains the slug, which the shell needs.
+//                               supplies the shell), a build output git
+//                               ignores, and concepts/sections.json gains the
+//                               slug, which the shell needs.
 //   2. concepts/<slug>.json   — one placeholder concept owning #intro.
 //   3. quizzes/<slug>.json    — a one-question bank for that concept.
 //   4. concepts/index.json    — append <slug> under the matching section, in
@@ -33,7 +34,7 @@
 //                               step with a warning and does NOT abort the
 //                               overall scaffold — the other four artifacts
 //                               are still written.
-//   6. README.md              — append a `- [Title](./<slug>.html) — blurb`
+//   6. README.md              — append a `- [Title](<site>/<slug>.html) — blurb`
 //                               bullet under the matching `### <Section>`
 //                               header. Same soft-fail / idempotent contract
 //                               as step 5.
@@ -51,6 +52,9 @@ import { renderDoc } from './lib/render-doc.mjs';
 const __filename = fileURLToPath(import.meta.url);
 const scriptsDir = dirname(__filename);
 const repoRoot = resolve(scriptsDir, '..');
+// Topic pages are build outputs, not files in the repository, so the README
+// links each topic at the deployed site, not at a relative path.
+const SITE_URL = 'https://gmadsen.github.io/Math-Visualization';
 
 // ----- Sections: canonical name -> ordered list of existing slugs it owns.
 // These match the 7 groups in AGENTS.md § "Index sections" and the blank-line
@@ -567,7 +571,7 @@ function escapeHtml(s) {
     .replace(/"/g, '&quot;');
 }
 
-// ----- Append a `- [Title](./<slug>.html) — <blurb>` bullet under the
+// ----- Append a `- [Title](<site>/<slug>.html) — <blurb>` bullet under the
 // matching `### <Section>` header in README.md. Same soft-fail / idempotent
 // contract as the topics.html card insertion.
 //
@@ -593,15 +597,15 @@ function appendBulletToReadme(raw, sectionName, newSlug, title, blurb) {
   const sectionBody = raw.slice(afterHeader, sectionEnd);
 
   // Idempotency: bullet already present.
-  if (sectionBody.includes(`(./${newSlug}.html)`)) {
+  if (sectionBody.includes(`(${SITE_URL}/${newSlug}.html)`)) {
     return { text: raw, status: 'duplicate',
-             message: `a bullet with (./${newSlug}.html) already exists under "${sectionName}"` };
+             message: `a bullet with (${SITE_URL}/${newSlug}.html) already exists under "${sectionName}"` };
   }
 
   // Trim trailing blank lines from the section body so the new bullet sits
   // flush with existing siblings, then re-add a single trailing blank.
   const trimmed = sectionBody.replace(/\n+$/, '');
-  const bullet = `- [${title}](./${newSlug}.html) — ${blurb}`;
+  const bullet = `- [${title}](${SITE_URL}/${newSlug}.html) — ${blurb}`;
   const newBody = `${trimmed}\n${bullet}\n${next ? '\n' : ''}`;
 
   const newRaw = raw.slice(0, afterHeader) + newBody + raw.slice(sectionEnd);
@@ -699,7 +703,7 @@ console.log(`new-topic: scaffolded "${slug}" in section "${sectionName}".`);
 console.log('  wrote:');
 console.log(`    content/${slug}.json   (the page's source of truth)`);
 console.log(htmlWritten
-  ? `    ${slug}.html          (rendered from content/${slug}.json)`
+  ? `    ${slug}.html          (rendered from content/${slug}.json; a build output, not committed)`
   : `    ${slug}.html          (NOT written — fix the error above, then run node scripts/rebuild.mjs)`);
 console.log(`    concepts/${slug}.json`);
 console.log(`    concepts/sections.json (appended "${slug}" under ${sectionName})`);
@@ -738,6 +742,8 @@ console.log('  5. Run:  node scripts/rebuild.mjs');
 console.log('     (bundles + validates + audits + smoke-tests everything.) Its last step,');
 console.log('     audit-doc-drift, names the hand-written concept counts in README.md and');
 console.log('     PLAN.md that the new concepts changed; update them to the values it prints.');
+console.log(`  6. Commit content/${slug}.json, concepts/, quizzes/${slug}.json, topics.html and README.md.`);
+console.log(`     ${slug}.html is a build output: git ignores it and every rebuild re-renders it.`);
 
 // Non-fatal warning prefix on stderr for the skip case so it's visible in CI
 // logs even when stdout is muted. The script still exits 0 in this case.

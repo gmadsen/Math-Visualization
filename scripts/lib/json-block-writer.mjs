@@ -1,12 +1,11 @@
 // Shared helpers for mutating `content/<topic>.json` (the JSON-source-of-truth
 // equivalent of html-injector.mjs).
 //
-// Background.  Every `<topic>.html` is regenerated from its sibling
-// `content/<topic>.json` by `scripts/test-roundtrip.mjs --fix`.  Several
-// `inject-*` and `audit-* --fix` scripts still mutate the HTML directly; on
-// the next rebuild that work is silently clobbered.  This module gives those
-// scripts a way to mutate the JSON instead, so their output survives the
-// round-trip.
+// Background.  Every `<topic>.html` is rendered from its sibling
+// `content/<topic>.json` by `scripts/build-pages.mjs`.  A script that
+// mutated the HTML directly would have its work silently clobbered on the
+// next rebuild.  This module gives those scripts a way to mutate the JSON
+// instead, so their output survives the render.
 //
 // Scope.  Two idempotent JSON mutations:
 //   - upsertFencedBlock  insert/replace a fenced raw-HTML block inside a
@@ -58,7 +57,7 @@ export function saveTopicContent(topic, doc, repoRoot) {
   // Atomic write: stage to a sibling tmp file, then rename. Without this,
   // a SIGKILL during a multi-topic --fix loop (e.g. OOM, Ctrl-C) can leave
   // a half-written content/<topic>.json on disk; the next rebuild's
-  // test-roundtrip would then silently propagate the partial state to HTML.
+  // build-pages would then silently propagate the partial state to HTML.
   // rename(2) is atomic within a filesystem, so the file is either the old
   // bytes or the new bytes — never an in-progress prefix.
   const tmp = path + '.tmp';

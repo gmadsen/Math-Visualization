@@ -5,8 +5,9 @@
 // The rows are changelogCommits() of the page's history (lib/page-history.mjs):
 // the commits that changed what a reader of the page can read, plus its
 // creation, newest first, as [date, subject]. A topic is read from its
-// rendered <slug>.html and its quizzes/<slug>.json (its content/<slug>.json
-// only dates its creation); a meta page from its own HTML file.
+// rendered page — the committed <slug>.html while it was tracked, then each
+// commit's content/<slug>.json rendered by today's renderers — and its
+// quizzes/<slug>.json; a meta page from its own HTML file.
 // build-recent-updates.mjs reads the topic files this writes: a topic's date
 // in "Recently updated" is its newest row.
 //

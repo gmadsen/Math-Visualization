@@ -9,26 +9,26 @@ Before writing or changing anything a reader sees — prose, a widget, a navigat
 ## First-time setup per clone
 
 ```bash
-git config core.hooksPath .githooks          # enable the pre-commit roundtrip guard
+git config core.hooksPath .githooks          # rebuild the build outputs after a pull or branch switch
 npm ci --prefix scripts                      # build + test deps (ajv, node-html-parser, jsdom, playwright, katex)
-node scripts/rebuild.mjs --build-outputs     # generate the untracked data files every page loads
+node scripts/rebuild.mjs --build-outputs     # render the topic pages and build the data files they load
 (cd scripts && npx playwright install firefox chromium)   # once per machine, for the browser tests
 ```
 
-The generated files (`concepts/bundle.js`, `widgets/bundle.js`, `quizzes/<topic>.js`, `search-index.json`, `home-index.js`, `recent-updates.{js,json}`, `changelogs/<page>.js`, `audits/coverage-stats.md`) are gitignored build outputs. Until they exist, pages fail to load their concept graph and quizzes — including over `file://`. Any full `node scripts/rebuild.mjs` also builds them.
+The generated files are gitignored build outputs: the 211 topic pages (`<topic>.html`, one per `content/<topic>.json`), `concepts/bundle.js`, `widgets/bundle.js`, `quizzes/<topic>.js`, `search-index.json`, `home-index.js`, `recent-updates.{js,json}`, `changelogs/<page>.js`, `audits/coverage-stats.md`. Until they exist the topic pages are missing and the hand-written pages fail to load their concept graph and quizzes — including over `file://`. Any full `node scripts/rebuild.mjs` also builds them. Only the 27 hand-written pages at the root (home, topics, pathway, tours, the capstone stories, …) are tracked.
 
-The hooks directory is versioned, so updates propagate with `git pull`. Bypass a hook with `git commit --no-verify` if you know what you're doing. The `scripts/` lockfile is committed; CI runs the same `npm ci` step.
+**After a pull or a branch switch the outputs on disk are stale until rebuilt.** The `post-merge`, `post-checkout` and `post-rewrite` (after a rebase, including `git pull --rebase`) hooks in [`.githooks/`](./.githooks/) do it for you: when the commits checked out changed anything the outputs are built from (`content/`, `quizzes/`, `concepts/`, `widgets/`, `scripts/`, `js/` or an HTML page), they run `node scripts/rebuild.mjs --build-outputs` (about 7 s; log in `.git/mvnb-build-outputs.log`) and print one line. Without the hooks, run that command yourself. The hooks directory is versioned, so updates propagate with `git pull`. The `scripts/` lockfile is committed; CI runs the same `npm ci` step.
 
 ## Daily workflow at a glance
 
-`content/<topic>.json` is the source of truth — `<topic>.html` is regenerated from it. Edit JSON, then:
+`content/<topic>.json` is the source of truth — `<topic>.html` is a build output rendered from it, not in git. Edit JSON, then:
 
 ```bash
-node scripts/rebuild.mjs              # full chain in fix-mode (writes derived files)
+node scripts/rebuild.mjs              # full chain in fix-mode: renders the pages, writes derived files, validates
 node scripts/rebuild.mjs --no-fix     # CI's content gate — strict; never modifies a tracked file, fails on any drift
 ```
 
-Step list and `--only <step>`: [`scripts/README.md`](./scripts/README.md) § "All-in-one verification". Direct edits to `<topic>.html` get overwritten on the next rebuild — make them in `content/<topic>.json`, or in the shared page template [`scripts/lib/topic-shell.mjs`](./scripts/lib/topic-shell.mjs) for anything outside the sections.
+and commit the JSON (plus whatever tracked files the fixers changed). `git status` never shows a topic page. Step list and `--only <step>`: [`scripts/README.md`](./scripts/README.md) § "All-in-one verification". Edits to `<topic>.html` are lost on the next rebuild and never reach git — make them in `content/<topic>.json`, or in the shared page template [`scripts/lib/topic-shell.mjs`](./scripts/lib/topic-shell.mjs) for anything outside the sections.
 
 Scaffolders for the two common "add a new thing" flows: [`scripts/new-topic.mjs <slug> <section>`](./scripts/new-topic.mjs) (new topic page) and [`scripts/new-widget.mjs <slug>`](./scripts/new-widget.mjs) (new widget registry entry). Prefer them over hand-authoring the multi-step boilerplate.
 
@@ -49,7 +49,7 @@ An interactive graduate-mathematics notebook in the spirit of 3Blue1Brown for ae
 index.html                    home page: search with typeahead, "something to play with" button, Continue, fields, collections
 topics.html                   all topics: a rail of the fields beside one field's cards, grouped by level, with a filter
 pathway.html                  capstone prerequisite explorer
-<topic>.html                  one page per topic, rendered from content/<topic>.json (never edit by hand)
+<topic>.html                  one page per topic, rendered from content/<topic>.json at build time (untracked; never edit)
 content/                      per-topic page source: { topic, title, hero, sections, css?, helpers?, katexMacros?, intro?, afterMain? }
 concepts/                     concept graph JSONs + index.json + sections.json (topic→subject) + capstones.json
 quizzes/                      quiz bank JSONs (quizzes/<topic>.js are generated)
@@ -71,9 +71,9 @@ Vanilla HTML/CSS/JS, no framework. `scripts/` is the build system: small Node sc
 
 **Full script catalog: [`scripts/README.md`](./scripts/README.md)** — one row per `.mjs`, grouped by role. The categories at a glance:
 
-- **Quality gates** in the rebuild chain (`validate-concepts`, `validate-katex`, `validate-schema`, `validate-widget-params`, `validate-meta-pages`, `validate-tour-anchors`, `audit-concept-latex`, `test-widget-renderers`, `test-widget-hydration`, `test-gesture-engines`, `test-topic-jsdom`, `smoke-test`, `test-roundtrip`, `audit-callbacks`, `audit-doc-drift`, plus unit tests) — non-zero on failure; CI fails.
+- **Quality gates** in the rebuild chain (`validate-concepts`, `validate-katex`, `validate-schema`, `validate-widget-params`, `validate-meta-pages`, `validate-tour-anchors`, `audit-concept-latex`, `test-widget-renderers`, `test-widget-hydration`, `test-gesture-engines`, `test-topic-jsdom`, `smoke-test`, `build-pages --check`, `audit-callbacks`, `audit-doc-drift`, plus unit tests) — non-zero on failure; CI fails.
 - **Fixers** that write content idempotently (`audit-callbacks --fix`, `inject-used-in-backlinks --fix`, `inject-index-stats --fix`, `fix-a11y --fix`, `color-vars --fix`, `repair-widget-scripts`).
-- **Builders** (`build-concepts-bundle`, `build-quizzes-bundle`, `build-widgets-bundle`, `build-search-index`, `build-recent-updates`, `build-changelogs`, `build-section-indexes`, `build-section-map`, `render-topic`, `build-site`, `package-offline`, `new-topic`, `new-widget`).
+- **Builders** (`build-pages`, `build-concepts-bundle`, `build-quizzes-bundle`, `build-widgets-bundle`, `build-search-index`, `build-recent-updates`, `build-changelogs`, `build-section-indexes`, `build-section-map`, `render-topic`, `build-site`, `package-offline`, `new-topic`, `new-widget`).
 - **Advisory audits** that exit 0 (most print to stdout; `stats-coverage`, `audit-graph-health`, and `audit-starter-concepts` also write under `audits/`), e.g. `audit-stale-blurbs`, `audit-worked-examples`, `audit-cross-topic-prereqs`, `audit-inline-links`, `audit-accessibility`, `audit-draft-index-cards`.
 - **Browser tests**, outside the rebuild chain: `test-browser-smoke` (real Firefox; Chromium for the phone check), `visual-snapshot` (whole-corpus before/after diff, in Chromium: it compares a tree against itself). (`test-offline-bundle` checks the offline zip as a rebuild step; it needs `zip`.)
 - **Shared libraries** in `scripts/lib/` — [`content-model.mjs`](./scripts/lib/content-model.mjs) (`loadContentModel()` returns memoized `concepts`, `quizBanks`, `byPrereq`, `crossTopicEdges`, `ownerOf`, etc.); [`audit-utils.mjs`](./scripts/lib/audit-utils.mjs) (regex helpers + `parseTopicHtmlSafe()` and `recoverDroppedNodes()` for the parser silent-drop workaround); [`html-walk.mjs`](./scripts/lib/html-walk.mjs) (`matchClose`, `balancedRange`); [`ajv.mjs`](./scripts/lib/ajv.mjs) (`makeAjv()`); [`widget-instances.mjs`](./scripts/lib/widget-instances.mjs) (registry widget instances + fixtures, raw `params` for the widget test suite); [`json-block-writer.mjs`](./scripts/lib/json-block-writer.mjs) (load/save content JSON, fenced-block upsert). New audits import these rather than re-parsing JSON.
@@ -84,11 +84,11 @@ One CLI front door: `node scripts/cli.mjs <space-separated-command>` routes by l
 
 Every topic page is rendered from `content/<topic>.json` (shape enforced by `schemas/topic-content.schema.json` via `validate-schema.mjs`; unknown top-level keys fail). Its per-topic fields are `title`, `hero` (the `<section class="hero">` markup), optional `intro` and `afterMain` markup, optional page-specific `css`, `helpers` (top-of-body JS shared by that page's widget scripts) and `katexMacros`, and `sections`: an ordered array of `{ id, blocks }`, where each block is `raw` (HTML copied verbatim), `widget` (a registry `slug` + `params`), `widget-script` (the `<script>` that drives a widget), or `quiz` (a concept's quiz placeholder).
 
-[`scripts/render-topic.mjs`](./scripts/render-topic.mjs) reads `content/<topic>.json` and emits the HTML: the shared page template in [`scripts/lib/topic-shell.mjs`](./scripts/lib/topic-shell.mjs) around the topic's sections. The template renders everything that is the same on every page or derivable from another source — `<head>` and script tags, top nav with auto-generated TOC, sidetoc mount, `<body>` attributes, "Featured in tours" aside, `MVQuiz.init`, changelog loader. **Adding a page-level feature means editing the template (plus shared `css/`/`js/` files) and running `node scripts/rebuild.mjs` — no content edits, no injector.**
+[`scripts/build-pages.mjs`](./scripts/build-pages.mjs) renders every `content/<topic>.json` to `<topic>.html` at the root (and [`scripts/render-topic.mjs`](./scripts/render-topic.mjs) prints one to stdout): the shared page template in [`scripts/lib/topic-shell.mjs`](./scripts/lib/topic-shell.mjs) around the topic's sections. The template renders everything that is the same on every page or derivable from another source — `<head>` and script tags, top nav with auto-generated TOC, sidetoc mount, `<body>` attributes, "Featured in tours" aside, `MVQuiz.init`, changelog loader. **Adding a page-level feature means editing the template (plus shared `css/`/`js/` files) and running `node scripts/rebuild.mjs` — no content edits, no injector.**
 
-The hard invariant is **byte-identical round-trip**: for every topic, `render-topic(<topic>.json)` must equal the on-disk `<topic>.html` exactly. [`scripts/test-roundtrip.mjs`](./scripts/test-roundtrip.mjs) enforces this: `rebuild.mjs` (fix mode) passes `--fix`, which rewrites drifted HTML from the JSON; `rebuild.mjs --no-fix` (CI) fails on drift. HTML is never a source — there is no HTML→JSON tool. The workflow: edit `content/<topic>.json` (or the template), run `node scripts/rebuild.mjs`, commit both.
+**The rendered pages are build outputs, not sources.** They are gitignored, never committed, and HTML is never a source — there is no HTML→JSON tool. `rebuild.mjs` renders them as its first step (also under `--build-outputs`, so `build-site.mjs` and a fresh clone get them), and again after the fixers, which may edit content JSON; under `--no-fix` that second render runs with `--check` and must reproduce the first byte for byte, so CI fails if rendering is not deterministic. A topic that fails to render fails the build, naming the topic; a rendered page whose content file is gone is deleted (a hand-written page never is: an untracked root page that is not a topic's fails the build instead, since `.gitignore` ignores every root `*.html` and git would not show it — `git add -f` a new hand-written page). The deployed site gets one page per `content/*.json` (`topicPages` in [`scripts/lib/site-files.mjs`](./scripts/lib/site-files.mjs)), and `validate-built-site.mjs` fails if one is missing. The workflow: edit `content/<topic>.json` (or the template), run `node scripts/rebuild.mjs`, commit the JSON (or the template). A template change is one tracked file in the diff, however many pages it re-renders.
 
-A pre-commit hook at [`.githooks/pre-commit`](./.githooks/pre-commit) guards this invariant locally: on every commit that isn't Markdown-only it runs `scripts/test-roundtrip.mjs` and fails the commit on drift, printing the remediation steps.
+Each page's changelog footer is still read from `git log` (§ House conventions → Per-page changelog footers): history from before the pages were untracked reads the committed pages, and later commits read their `content/<topic>.json` rendered by today's renderers ([`scripts/lib/page-history.mjs`](./scripts/lib/page-history.mjs)).
 
 Widgets live in a registry at `widgets/<slug>/` with three files:
 
@@ -120,7 +120,7 @@ Recurring gotchas collected from real fan-outs. Skim this list before editing; r
 
 - **Three-tier quiz schema** — each concept entry in `quizzes/<topic>.json` carries a `questions` array (v1 tier) and may carry a `hard` sibling array and/or an `expert` sibling array. `MVProgress` tracks `v1`, `hard`, and `expert` independently; `js/quiz.js` unlocks `hard` after v1 mastery and `expert` after hard mastery. When authoring any higher-tier bank, drop it under the same concept key, not a separate file.
 - **Anchor contract (silent 404)** — every `concepts/<topic>.json` concept's `anchor` must match an `id="…"` on the corresponding `<section>` in the topic page. Mismatches don't throw; the deep-link just doesn't jump. `scripts/smoke-test.mjs` refuses to exit 0 if any anchor drifts.
-- **Generated data files** — pages read `concepts/bundle.js` and `quizzes/<topic>.js`, not the JSON (browsers block `fetch()` of local JSON over `file://`). They are untracked: after editing `quizzes/*.json` or `concepts/*.json`, run `node scripts/rebuild.mjs` (or `--build-outputs`) before looking at a page, or it shows stale data or "could not load".
+- **Generated files** — the topic pages themselves, and the data they read: `concepts/bundle.js` and `quizzes/<topic>.js`, not the JSON (browsers block `fetch()` of local JSON over `file://`). All untracked: after editing `content/`, `quizzes/*.json` or `concepts/*.json`, or pulling someone else's edits (the hooks rebuild then), run `node scripts/rebuild.mjs` (or `--build-outputs`) before looking at a page, or it shows stale text, stale data or "could not load".
 - **Callback idempotency** — `scripts/audit-callbacks.mjs --fix` inserts `<aside class="callback">` blocks into `content/<topic>.json`, bounded by `<!-- callback-auto-begin -->` / `<!-- callback-auto-end -->` fences; re-running strips and re-inserts, so duplicates never accumulate. Same fence trick for `scripts/inject-used-in-backlinks.mjs` (`aside.related`, `backlinks-auto-*` fences). Both run in the rebuild chain.
 - **3D decimation on drag** — any widget using `make3DDraggable` must cut mesh density (`NU`/`NV` or equivalent knob) while `view.dragging` is true, then redraw at full resolution on `pointerup`. Without this, heavy meshes chug visibly on rotation.
 - **Legends in viewport coords, not data coords** — anchor legends at fixed viewport offsets (e.g. `translate(-230, 155)`). Anchoring to `(xmin, ymin+pad)` drifts with rotation because the bounding box shifts.
@@ -131,7 +131,7 @@ Recurring gotchas collected from real fan-outs. Skim this list before editing; r
 - **No ad-hoc storage keys** — every browser-storage key is listed under § House conventions → Storage, and `audit-doc-drift.mjs` fails the rebuild if code uses an `mvnb.*` key that isn't. The legacy 2-arg form `setMastered(id, bool)` silently defaults `tier='v1'` for backwards compat, but new code should pass the tier explicitly.
 - **Don't commit scratch verify scripts** — ad-hoc `_verify_*.js` files and screenshots belong outside the repo (session scratch or `/tmp`). The repo is public.
 - **LaTeX inside `<option>`** — native `<select>` popups are drawn by the OS and render `<option>` labels as plain text. `js/katex-select.js` (loaded on every topic page by the template) replaces any select whose options contain math with a custom popup; scan its `.ks-button`, not the `<select>`.
-- **Round-trip invariant (JSON is the source)** — every `<topic>.html` is derived from `content/<topic>.json` + the template. **How to apply:** edit the JSON or the template, run `node scripts/rebuild.mjs`, commit both. Direct HTML edits get overwritten.
+- **Topic pages are build outputs (JSON is the source)** — every `<topic>.html` is rendered from `content/<topic>.json` + the template and is not in git. **How to apply:** edit the JSON or the template, run `node scripts/rebuild.mjs`, commit the JSON or template; there is no page to commit. Direct HTML edits are overwritten and never reach git.
 - **Widget registry blocks carry `slug + params`** — in `content/<topic>.json`, `widget` blocks reference an entry under `widgets/<slug>/` rather than inlining markup; `scripts/audit-no-inline-widgets.mjs` fails on new inline `<div class="widget">` markup in `raw` blocks. **Why:** `scripts/validate-widget-params.mjs` validates each block's `params` against `widgets/<slug>/schema.json`, so schema violations surface in CI, and the shared renderers keep chrome consistent. **How to apply:** follow [`widgets/README.md`](./widgets/README.md).
 - **PLAN.md bullets are deleted at ship, not after** — if your work resolves a bullet in [`PLAN.md`](./PLAN.md), the PR isn't "shipped" until that bullet is removed in the same PR. For already-merged work whose bullet was missed, fix it immediately via a doc-only direct-to-main commit. **Why:** stale bullets mislead every future session's "what next" — the agent reads PLAN.md fresh each conversation and has no other signal that the work is done. This has been a recurring failure (e.g. the section-map parallelization fix shipped in PR #185 but its bullet sat at the top of PLAN.md for weeks). **How to apply:** after merging any PR, re-read PLAN.md end-to-end and grep it for keywords from the PR title/scope; if a bullet describes the shipped work, delete it. `git log` is the audit trail — no "Shipped recently" section.
 
@@ -203,7 +203,7 @@ After scaffolding, you still need to:
 1. **Replace the draft card in `topics.html`** — the scaffolder leaves literal "draft" text in the thumb SVG and a placeholder `.desc`. Both are flagged by `audit-draft-index-cards.mjs`. Replace with: (a) a motif SVG matching one of the topic's central diagrams, (b) a 1–2 sentence `.desc`, (c) a `.tag` with 3–4 dot-separated keywords. See `category-theory`'s card as the template.
 2. Replace the placeholder concept, its question and the TODO markers with real sections, concepts and quiz banks; revise the auto-stub README bullet in [`README.md`](./README.md).
 3. If it's a capstone, add an entry (with `section` field) to [`concepts/capstones.json`](./concepts/capstones.json).
-4. **Run `node scripts/rebuild.mjs`** — generated files are rebuilt, validators run, HTML is rendered from JSON, and any drift is surfaced. Its last step, `audit-doc-drift`, fails on the hand-written concept counts in `README.md` and `PLAN.md` the new concepts changed; update them to the values it prints.
+4. **Run `node scripts/rebuild.mjs`** — the page is rendered from JSON, generated files are rebuilt, validators run, and any drift is surfaced. Its last step, `audit-doc-drift`, fails on the hand-written concept counts in `README.md` and `PLAN.md` the new concepts changed; update them to the values it prints.
 
 ## Registering a new widget
 
@@ -211,7 +211,7 @@ Quickstart: `node scripts/new-widget.mjs <slug> [--family <f>] [--dimension 2d|3
 
 ## Verification (required before claiming done)
 
-`rebuild.mjs` passing is necessary, not sufficient: it never runs a real browser. The reader's browser is desktop Firefox, so a change a reader can see is checked in Firefox:
+`rebuild.mjs` passing is necessary, not sufficient: it never runs a real browser. The reader's browser is desktop Firefox, so a change a reader can see is checked in Firefox. The tests serve the pages on disk, which are build outputs: rebuild first, or they test the last build.
 
 ```bash
 node scripts/test-browser-smoke.mjs                              # curated 24-page sample, real headless Firefox, zero network
@@ -225,7 +225,7 @@ Every page fails on a page error, console error, or failed/external request, and
 **Changing the template, shared CSS, or shared helpers** (`scripts/lib/topic-shell.mjs`, `css/*.css`, `js/page-helpers*.js`, a shared widget renderer) can alter all 211 pages. Prove it altered only what you meant with a whole-corpus before/after diff:
 
 ```bash
-node scripts/visual-snapshot.mjs capture /tmp/vs-before        # on the tree before your change
+node scripts/visual-snapshot.mjs capture /tmp/vs-before        # on the tree before your change (build outputs rebuilt)
 node scripts/visual-snapshot.mjs capture /tmp/vs-after         # after it (rebuild first)
 node scripts/visual-snapshot.mjs compare /tmp/vs-before /tmp/vs-after
 ```

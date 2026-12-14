@@ -106,6 +106,5 @@ same section, not necessarily immediately adjacent):
   "params": { /* same params as above */ } }
 ```
 
-Validate with `node scripts/rebuild.mjs --only widget-params`, and gate on
-byte-identical round-trip with the full `node scripts/rebuild.mjs` chain
-(`test-roundtrip.mjs`).
+Validate with `node scripts/rebuild.mjs --only widget-params`, then run the
+full `node scripts/rebuild.mjs` chain.

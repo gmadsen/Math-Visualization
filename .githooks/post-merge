@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# ABOUTME: After a merge or pull, rebuilds the untracked build outputs if the merged commits changed their sources.
+# ABOUTME: Enabled per clone by `git config core.hooksPath .githooks`; see rebuild-outputs.sh.
+exec "$(git rev-parse --show-toplevel)/.githooks/rebuild-outputs.sh" post-merge ORIG_HEAD HEAD

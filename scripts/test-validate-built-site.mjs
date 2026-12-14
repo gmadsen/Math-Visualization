@@ -63,7 +63,8 @@ const exists = (rel) => FILES.has(rel);
   check('extract skips inline/comment', refs.length === 2 && refs.every((r) => !r.url.includes('slug') && r.url !== './old.js'), JSON.stringify(refs));
 }
 
-// 6. Whole-site check: missing and empty build outputs, missing index.html.
+// 6. Whole-site check: missing and empty build outputs, a missing topic page,
+//    missing index.html.
 {
   const dir = mkdtempSync(join(tmpdir(), 'validate-built-site-'));
   try {
@@ -71,9 +72,12 @@ const exists = (rel) => FILES.has(rel);
     writeFileSync(join(dir, 'bundle.js'), '');
     writeFileSync(join(dir, 'quizzes', 'a.js'), 'x');
     writeFileSync(join(dir, 'page.html'), '<script src="./bundle.js"></script>');
-    const { problems, pages } = validateSite(dir, { outputPatterns: ['bundle.js', 'quizzes/*.js', 'search-index.json', 'none/*.js'] });
+    const { problems, pages } = validateSite(dir, {
+      outputPatterns: ['bundle.js', 'quizzes/*.js', 'search-index.json', 'none/*.js'], topicPages: ['page.html', 'topic.html'],
+    });
     check('site pages', pages === 1, String(pages));
-    const want = [/output is empty: bundle\.js/, /output missing: search-index\.json/, /output missing: none\/\*\.js/, /no index\.html/];
+    const want = [/output is empty: bundle\.js/, /output missing: search-index\.json/, /output missing: none\/\*\.js/,
+      /topic page missing: topic\.html/, /no index\.html/];
     for (const re of want) check(`site ${re}`, problems.some((p) => re.test(p)), JSON.stringify(problems));
     check('site problem count', problems.length === want.length, JSON.stringify(problems));
   } finally {

@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# ABOUTME: After a rebase (also `git pull --rebase`), rebuilds the untracked build outputs if the rebase changed
+# ABOUTME: their sources; post-checkout skips the checkout a rebase starts with, so this is the one rebuild.
+# $1 is "rebase" or "amend"; an amend does not change the working tree. ORIG_HEAD is the pre-rebase HEAD.
+cat > /dev/null
+[ "${1:-}" = rebase ] || exit 0
+exec "$(git rev-parse --show-toplevel)/.githooks/rebuild-outputs.sh" post-rewrite ORIG_HEAD HEAD

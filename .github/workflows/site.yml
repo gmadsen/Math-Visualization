@@ -12,16 +12,17 @@ name: site
 #   node scripts/test-browser-smoke.mjs --root /tmp/site --all-pages
 #   node scripts/test-browser-smoke.mjs --root /tmp/site --browser chromium
 #
-# build-site.mjs runs `rebuild.mjs --build-outputs` (the untracked bundles,
-# search index, recent-updates manifest, coverage report), copies the served
-# files (tracked files minus repo tooling, plus those outputs) into a fresh
+# build-site.mjs runs `rebuild.mjs --build-outputs` (the untracked topic pages,
+# bundles, search index, recent-updates manifest, coverage report), copies the
+# served files (tracked files minus repo tooling, plus those outputs) into a fresh
 # directory, and runs validate-built-site.mjs on it. The browser test then
 # serves that directory with no network access (KaTeX comes from the pinned
 # npm package), and the same directory is what gets uploaded. Every page is
 # checked in Firefox, the reader's browser; Chromium runs the curated sample
-# and the phone check, which Playwright's Firefox cannot emulate. Topic HTML is
-# committed and gated by the round-trip check in verify.yml, so it is served
-# as-is. No Jekyll: the legacy builder choked on KaTeX `{{` in topic HTML.
+# and the phone check, which Playwright's Firefox cannot emulate. The topic
+# pages are rendered from content/*.json here, not checked out, and the
+# validator fails if one is missing. No Jekyll: the legacy builder choked on
+# KaTeX `{{` in topic HTML.
 
 on:
   push:

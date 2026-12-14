@@ -4,8 +4,8 @@
  *
  * Reads content/<topic>.json and prints the page HTML to stdout: the shared
  * shell from scripts/lib/topic-shell.mjs around the topic's sections.
- * test-roundtrip.mjs compares this output with the on-disk <topic>.html;
- * callers redirect stdout to a file if they want to persist.
+ * build-pages.mjs writes the same bytes to <topic>.html for every topic;
+ * this prints one, for a look or a diff.
  *
  * Usage: node scripts/render-topic.mjs <topic-slug>  > path/to/out.html
  *
