@@ -26,9 +26,11 @@
   main.home section.hero{transition:none}
   /* Wider than a topic's column: three fields to a row. */
   body main.home{transition:none;width:auto;max-width:58rem;margin:0 auto;padding:0 1.5rem 2rem}
-  /* The page is the search: the bar's own field would be a second one. */
-  nav.toc .bar-search{display:none}
-  nav.toc .nav-links{margin-left:auto}
+  /* The page is the search: the bar's own field would be a second one. On a
+     wide screen it keeps its place, unseen, so the bar is the same height
+     and its links in the same place as on every other page. */
+  nav.toc .bar-search{visibility:hidden}
+  @media (max-width:700px){ nav.toc .bar-search{display:none} }
 
   /* The centre: name, one sentence, the search field and its two buttons —
      the one bold thing on the page, set in the middle of the first screen. */

@@ -610,7 +610,7 @@ const META_PAGES = [
         .catch(() => { throw new AssertionFailure('Escape did not close the details panel'); });
 
       // Filter to one section from the legend, then clear everything.
-      await page.getByRole('button', { name: /^Sections/ }).click();
+      await page.getByRole('button', { name: /^Fields/ }).click();
       await page.locator('#sections-panel button', { hasText: 'Number theory' }).click();
       await page.waitForTimeout(700);
       const dimmed = await page.locator('#nodes g.node.dim').count();

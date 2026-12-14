@@ -32,6 +32,9 @@ body.page-wide main{width:auto;max-width:none;margin-left:var(--frame-left);marg
    .hero .sub); a page without a .hero gets the same from a bare h1. */
 main > h1{font-size:2.75rem;line-height:1.12;color:var(--heading);margin:0 0 1rem}
 main > h1 + .sub,main > .sub{font-size:1.3rem;line-height:1.55;color:var(--lede-ink);margin:0 0 1.6rem}
+/* A page that is not a topic has no context rows between its opening and
+   its first section: a topic page's full section gap would leave a hole. */
+main > section.hero + section{margin-top:2.8rem}
 /* A short italic line above a title, as the field is on a topic page. */
 .kicker{margin:0 0 .45rem;color:var(--mute);font-size:.95rem;font-style:italic}
 /* Under the lede, how the page relates to others: css/topic.css's
