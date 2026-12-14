@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- ABOUTME: The de Moivre–Laplace widget (probability-theory w-dml) rebuilt on plain D3: scales, axes and a data -->
+<!-- ABOUTME: join for the bars (so they move rather than vanish as n changes); legend placed by hand. -->
+<title>w-dml on D3</title>
+<link rel="stylesheet" href="../../../css/topic.css">
+<link rel="stylesheet" href="../../../css/theme-light.css">
+<link rel="stylesheet" href="cell.css">
+<style>
+  #dml-svg { background: var(--inset); border: 1px solid var(--line); border-radius: 6px; }
+  #dml-svg .axis { color: var(--mute); font-size: 12px; }
+  #dml-svg .axis .grid line { stroke: var(--line); }
+</style>
+<script src="cell.js"></script>
+<script src="../vendor/d3-7.9.2/d3.min.js"></script>
+<script src="dml-math.js"></script>
+<script src="dml-controls.js"></script>
+</head>
+<body>
+<div class="widget" id="w-dml">
+  <div class="hd"><div class="ttl">de Moivre–Laplace: the binomial becomes the bell</div>
+    <div class="hint">press play, or slide n, to grow the number of fair coin flips; watch the bars settle onto the bell</div></div>
+  <svg id="dml-svg" class="fig" viewBox="0 0 640 340"><title>Standardized Binomial(n, 1/2) distribution as bars against the standard normal density</title></svg>
+  <div class="row"><button id="dml-play" type="button" aria-pressed="false">▶ Play</button>
+    <input id="dml-n" type="range" min="2" max="40" step="1" value="2" aria-label="n, the number of coin flips"></div>
+  <div class="readout" id="dml-out"></div>
+</div>
+<script>
+(function () {
+  const W = 640, H = 340, m = { l: 44, r: 14, t: 40, b: 34 };
+  const svg = d3.select('#dml-svg'), out = document.getElementById('dml-out');
+  const x = d3.scaleLinear().domain([-4, 4]).range([m.l, W - m.r]);
+  const y = d3.scaleLinear().domain([0, 0.46]).range([H - m.b, m.t]);
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(8));
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5))
+    .call((g) => g.selectAll('.tick line').clone().attr('class', 'grid').attr('x2', W - m.l - m.r).attr('stroke', 'var(--line)'));
+  svg.append('text').attr('x', W - m.r).attr('y', H - 4).attr('text-anchor', 'end').attr('fill', 'var(--mute)').attr('font-size', 12).text('standardized count z');
+  const barG = svg.append('g');
+  svg.append('path').datum(DML.bell()).attr('fill', 'none').attr('stroke', 'var(--yellow)').attr('stroke-width', 2.5)
+    .attr('d', d3.line().x((p) => x(p.z)).y((p) => y(p.d)));
+  // Legend: D3 has none; placed by hand in the top margin.
+  const lg = svg.append('g').attr('transform', `translate(${m.l + 8},14)`).attr('font-size', 12);
+  lg.append('rect').attr('width', 14).attr('height', 10).attr('fill', 'var(--cyan)').attr('opacity', 0.6);
+  lg.append('text').attr('x', 20).attr('y', 9).attr('fill', 'var(--ink)').text('Binomial(n, ½) standardized');
+  lg.append('line').attr('x1', 220).attr('x2', 240).attr('y1', 5).attr('y2', 5).attr('stroke', 'var(--yellow)').attr('stroke-width', 2.5);
+  lg.append('text').attr('x', 246).attr('y', 9).attr('fill', 'var(--ink)').text('𝒩(0, 1)');
+
+  function draw(n) {
+    barG.selectAll('rect').data(DML.bars(n), (b) => b.k).join('rect')
+      .attr('fill', 'var(--cyan)').attr('opacity', 0.6)
+      .attr('x', (b) => x(b.z - b.w / 2) + 0.5).attr('width', (b) => Math.max(1, x(b.w) - x(0) - 1))
+      .attr('y', (b) => y(b.h)).attr('height', (b) => y(0) - y(b.h));
+    out.textContent = DML.readout(n);
+  }
+  dmlControls(draw);
+  draw(DML.N_MIN);
+})();
+</script>
+</body>
+</html>

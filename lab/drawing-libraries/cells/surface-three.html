@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- ABOUTME: The curvature-heatmap widget (differential-geometry w-khm) rebuilt on Three.js; the source and build are -->
+<!-- ABOUTME: in ../src/ (three-surface.js, build.mjs); this page loads the bundled output. -->
+<title>w-khm on Three.js</title>
+<link rel="stylesheet" href="../../../css/topic.css">
+<link rel="stylesheet" href="../../../css/theme-light.css">
+<link rel="stylesheet" href="../../../css/widget-teach.css">
+<link rel="stylesheet" href="cell.css">
+<style>
+  #kh-view { position: relative; background: var(--inset); border: 1px solid var(--line); border-radius: 6px; touch-action: none; }
+  #kh-view canvas { display: block; }
+  #kh-view canvas:focus-visible { outline: 2px solid var(--yellow); }
+  /* The aiming cross for the prediction, an HTML overlay at the view's centre. */
+  #kh-view .cross { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; pointer-events: none;
+    background: linear-gradient(var(--ink), var(--ink)) center / 2px 100% no-repeat, linear-gradient(var(--ink), var(--ink)) center / 100% 2px no-repeat; }
+  .legend { display: flex; align-items: center; gap: .5rem; color: var(--mute); font-size: .85rem; margin-top: .4rem; }
+  .legend .bar { width: 120px; height: 10px; border: 1px solid var(--line); background: linear-gradient(90deg, rgb(224,122,95), rgb(255,255,255), rgb(131,193,103)); }
+</style>
+<script src="cell.js"></script>
+<script src="../../../js/widget-teach.js"></script>
+<script src="surface-math.js"></script>
+</head>
+<body>
+<div class="widget" id="w-khm">
+  <div class="hd"><div class="ttl">Gaussian curvature heatmap</div>
+    <div class="hint">drag to rotate (or Shift + arrow keys) · green: K &gt; 0 · pink: K &lt; 0 · white: K = 0</div></div>
+  <div class="row"><label for="kh-pick">surface:</label>
+    <select id="kh-pick">
+      <option value="sphere">sphere (K = 1/R², uniform green)</option>
+      <option value="plane">plane (K = 0, uniform white)</option>
+      <option value="cylinder">cylinder (K = 0, uniform white)</option>
+      <option value="torus" selected>torus (mixed — striped)</option>
+      <option value="saddle">saddle (K &lt; 0 at origin)</option>
+      <option value="hyp">hyperboloid (K &lt; 0)</option>
+      <option value="pseudo">pseudosphere (K = −1, uniform pink)</option>
+      <option value="ellipsoid">ellipsoid</option>
+    </select></div>
+  <div id="kh-view" class="fig"><div class="cross"></div></div>
+  <div class="legend"><span>K &lt; 0</span><span class="bar"></span><span>K &gt; 0</span></div>
+  <div class="readout" id="kh-out"></div>
+  <div id="kh-teach"></div>
+</div>
+<script src="../vendor/built/three-surface.js"></script>
+</body>
+</html>

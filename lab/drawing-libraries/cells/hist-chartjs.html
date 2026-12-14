@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- ABOUTME: The de Moivre–Laplace widget (probability-theory w-dml) rebuilt on Chart.js: a bar dataset on a linear -->
+<!-- ABOUTME: axis and a line dataset, drawn to a canvas, with colours resolved from the tokens on every theme switch. -->
+<title>w-dml on Chart.js</title>
+<link rel="stylesheet" href="../../../css/topic.css">
+<link rel="stylesheet" href="../../../css/theme-light.css">
+<link rel="stylesheet" href="cell.css">
+<style>
+  #dml-box { background: var(--inset); border: 1px solid var(--line); border-radius: 6px; padding: 4px; aspect-ratio: 640 / 340; position: relative; }
+</style>
+<script src="cell.js"></script>
+<script src="../vendor/chartjs-4.6.3/chart.umd.min.js"></script>
+<script src="dml-math.js"></script>
+<script src="dml-controls.js"></script>
+</head>
+<body>
+<div class="widget" id="w-dml">
+  <div class="hd"><div class="ttl">de Moivre–Laplace: the binomial becomes the bell</div>
+    <div class="hint">press play, or slide n, to grow the number of fair coin flips; watch the bars settle onto the bell</div></div>
+  <div id="dml-box" class="fig"><canvas id="dml-canvas" role="img" aria-label="Standardized Binomial(n, 1/2) distribution as bars against the standard normal density"></canvas></div>
+  <div class="row"><button id="dml-play" type="button" aria-pressed="false">▶ Play</button>
+    <input id="dml-n" type="range" min="2" max="40" step="1" value="2" aria-label="n, the number of coin flips"></div>
+  <div class="readout" id="dml-out"></div>
+</div>
+<script>
+(function () {
+  const out = document.getElementById('dml-out');
+  // Canvas cannot read var(--token): every colour is resolved here, and again on a theme switch.
+  function colours() {
+    const c = (t) => Lab.color(t);
+    return { ink: c('--ink'), mute: c('--mute'), line: c('--line'), cyan: c('--cyan'), yellow: c('--yellow') };
+  }
+  let C = colours();
+  const chart = new Chart(document.getElementById('dml-canvas'), {
+    data: { datasets: [
+      { type: 'bar', label: 'Binomial(n, ½) standardized', data: [], barPercentage: 1, categoryPercentage: 1, order: 2 },
+      { type: 'line', label: '𝒩(0, 1)', data: DML.bell().map((p) => ({ x: p.z, y: p.d })), pointRadius: 0, borderWidth: 2.5, order: 1 },
+    ] },
+    options: {
+      animation: false, maintainAspectRatio: false, parsing: true,
+      scales: { x: { type: 'linear', min: -4, max: 4, title: { display: true, text: 'standardized count z' } },
+                y: { min: 0, max: 0.46, title: { display: true, text: 'density' } } },
+      plugins: { tooltip: { enabled: true } },
+    },
+  });
+  function paint() {
+    const [bar, line] = chart.data.datasets;
+    bar.backgroundColor = C.cyan.replace('rgb(', 'rgba(').replace(')', ', 0.6)');
+    line.borderColor = line.backgroundColor = C.yellow;
+    for (const ax of ['x', 'y']) {
+      const s = chart.options.scales[ax];
+      s.ticks = { color: C.mute, font: { size: 12 } }; s.grid = { color: C.line }; s.title.color = C.mute;
+    }
+    chart.options.plugins.legend = { labels: { color: C.ink, font: { size: 12 } } };
+  }
+  function draw(n) {
+    // Chart.js has no bar-width option on a linear axis: it sizes bars from its own reading of the data spacing,
+    // and draws them narrower than the 1/sigma the density needs (left visible: see the lab page).
+    chart.data.datasets[0].data = DML.bars(n).map((b) => ({ x: b.z, y: b.h }));
+    chart.update();
+    out.textContent = DML.readout(n);
+  }
+  Lab.onTheme(() => { C = colours(); paint(); chart.update(); });
+  paint();
+  dmlControls(draw);
+  draw(DML.N_MIN);
+})();
+</script>
+</body>
+</html>
