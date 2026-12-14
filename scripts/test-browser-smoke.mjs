@@ -81,13 +81,30 @@ const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 // ---------------------------------------------------------------------------
 const PAGES = [
   {
-    // The canonical style example (content/category-theory.json); also
-    // carries katex-select dropdowns (LaTeX inside <option>) and a quiz.
+    // The canonical style example (content/category-theory.json) and the
+    // pilot for the teaching patterns: one widget per pattern is driven
+    // through its real path, and the figure's state is checked, not just
+    // that something changed.
     page: 'category-theory.html',
     interact: [
-      { widget: 'w-nat', range: '#nt-f' },
-      { widget: 'w-univ', kselect: true },
-      { widget: 'w-proof', click: '#pf-next' },
+      // build to a target: the chain A→B→C→D needs A→C, B→D and A→D.
+      { widget: 'w-cat', click: '.cat-ob >> nth=0' },
+      { widget: 'w-cat', click: '.cat-ob >> nth=2', verify: catGoal('open', 1) },
+      { widget: 'w-cat', click: '.cat-ob >> nth=1' },
+      { widget: 'w-cat', click: '.cat-ob >> nth=3', verify: catGoal('open', 1) },
+      { widget: 'w-cat', click: '.cat-ob >> nth=0' },
+      { widget: 'w-cat', click: '.cat-ob >> nth=3', verify: catGoal('met', 0) },
+      // commit, then reveal: the pullback's cells light only after the reveal.
+      { widget: 'w-pb', click: '.mv-choice >> nth=1', verify: litCells(0) },
+      { widget: 'w-pb', click: '.mv-commit-reveal', verify: litCells(4) },
+      // contrasting cases: with K(1) = 0 every row differs in size.
+      { widget: 'w-kan', click: '.kan-k >> nth=0', verify: diffMarks(6) },
+      // find the boundary: pushing d(A,C) past d(A,B) + d(B,C) = 6.5 breaks it.
+      { widget: 'w-enr', range: '#enr-d', verify: boundaryBroken },
+      // faded worked example: step 3 is withheld until its question is answered.
+      { widget: 'w-proof', click: '.ps-chip >> nth=1' },
+      { widget: 'w-proof', click: '.ps-chip >> nth=2', verify: proofStep(false) },
+      { widget: 'w-proof', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true) },
     ],
     quiz: 'categories-morphisms',
   },
@@ -241,6 +258,41 @@ function typesetReadout(sel) {
     // trailing word boundary; frac and text only count before a capital or brace.
     const leak = visible.match(/\$|\\[a-zA-Z]+|\b(mathbb|mathrm|mathcal|mathfrak|operatorname|widehat)|\b(frac|text)(?=[A-Z{])/);
     assert(!leak, `${sel} shows raw TeX "${leak && leak[0]}": ${visible.trim().slice(0, 120)}`);
+  };
+}
+
+// Figure-state checks for the category-theory teaching patterns.
+function catGoal(state, dashed) {
+  return async (w) => {
+    const got = await w.locator('.mv-targets').getAttribute('data-state');
+    assert(got === state, `w-cat goal state is "${got}", expected "${state}"`);
+    const n = await w.locator('#cat-svg path[stroke-dasharray]').count();
+    assert(n === dashed, `w-cat draws ${n} missing composite(s), expected ${dashed}`);
+  };
+}
+function litCells(n) {
+  return async (w) => {
+    const got = await w.locator('#pb-svg .pb-in').count();
+    assert(got === n, `w-pb lights ${got} pullback cells, expected ${n}`);
+  };
+}
+function diffMarks(n) {
+  return async (w) => {
+    const got = await w.locator('svg .mv-diff').count();
+    assert(got === n, `w-kan marks ${got} differing rows, expected ${n}`);
+  };
+}
+async function boundaryBroken(w) {
+  assert((await w.locator('.mv-boundary').getAttribute('data-state')) === 'fails', 'w-enr: composition still holds after pushing d(A,C) up');
+  assert((await w.locator('#enr-svg path[stroke="var(--pink)"]').count()) === 1, 'w-enr: the violated distance is not marked');
+  assert((await w.locator('#enr-svg path[stroke-dasharray="7 4"]').count()) === 2, 'w-enr: the two-step path is not marked');
+}
+function proofStep(shown) {
+  return async (w) => {
+    const body = (await w.locator('.ps-step-body').textContent()).trim();
+    assert(shown ? body.length > 0 : body === '', `w-proof step 3 body ${shown ? 'still withheld' : 'shown before its question is answered'}`);
+    const next = await w.locator('.ps-chip >> nth=3').isDisabled();
+    assert(next === !shown, `w-proof step 4 chip is ${next ? 'disabled' : 'enabled'} ${shown ? 'after' : 'before'} the answer`);
   };
 }
 

@@ -35,13 +35,27 @@ A widget is one question the reader answers by handling an object.
 - **W5 — All mathematics is typeset.** No `_`, `^`, braces, backslash words, `->`, bracket-matrices or `$` visible to a reader, in any text of a widget. HTML text goes through KaTeX; SVG text uses real Unicode mathematics or an HTML label over the figure. Generated formulas are simplified the way a person would write them.
 - **W6 — Legible everywhere.** No label smaller than about 11 px as rendered; readable at 390 px wide; passes the contrast gate in all three themes.
 - **W7 — No dead controls, no dead start.** Every control visibly changes something. The widget opens in a state that already shows the phenomenon, not in a blank or degenerate one.
-- **W8 — Predict, then reveal, where the concept allows.** When there is a surprising answer, let the reader commit to a guess before the widget shows it.
+- **W8 — Predict, then reveal, where the concept allows.** Wherever the concept has an answer to predict (a count, a value, the next step, whether something can be done), the reader commits to a guess before the widget shows it. Committing is never scored, and the reader can always ask to be shown.
 - **W9 — Handle the object directly.** When the object has a spatial handle (a point, a vector, a curve, a pole), the reader drags it. Buttons and sliders are for parameters with no place in the picture.
-- **W10 — Honest pictures.** What is drawn is computed from the mathematics. A cartoon or schematic is labelled as one.
+- **W10 — Honest pictures.** What is drawn is computed from the mathematics. A cartoon or schematic is labelled as one, in its title or caption, so the reader does not read meaning into its geometry.
 - **W11 — Usable without a mouse or motion.** Controls are keyboard-reachable and labelled; animation respects reduced-motion; the figure has a text alternative.
 - **W12 — Emphasis by markup, never by capitals.** The term being defined is `<strong>` or `<em>`.
+- **W13 — Written to an objective.** Before a widget is built, one sentence says what it is for: "after using this, the reader can …" (count the natural transformations out of a representable; say why a cone that misses a pair cannot factor). The representation (P3), the controls and the readout are chosen to serve that sentence, and a widget whose sentence is "the reader has seen …" is a picture, not a widget.
+- **W14 — The figure shows what the readout says.** Every state the readout reports is visible in the figure: the failing element is marked, the composite is drawn, the lit cells are the pullback. A control that changes only text is a defect.
+- **W15 — A check mark can come out false.** A ✓, "Done" or "holds" is computed from the reader's construction by a check independent of the code that drew it, and some reachable state makes it fail. A ✓ that is true by construction (a square that commutes because the widget built it to) teaches that checking is decoration.
 
-A widget that fails W1, W2 or W7 should be redesigned or replaced by a better representation (P3); failures of W4–W6 and W12 are repairs.
+A widget that fails W1, W2, W7, W13, W14 or W15 should be redesigned or replaced by a better representation (P3); failures of W4–W6 and W12 are repairs.
+
+## Teaching patterns
+
+Five ways a widget can make the reader do the thinking rather than watch. At least half the widgets on a page should use one of the first four; a watch-only widget is acceptable only as an honest animation of something that moves. The shared parts that implement them, and how to use them, are in [`widgets/README.md`](../widgets/README.md) § "Teaching patterns".
+
+- **T1 — Commit, then reveal** (W8). The reader picks an answer, or makes a figure state that is their answer, then asks for the truth. The answer is computed from the figure at that moment. Use it when the concept has an answer the reader can reason towards: a count, an image under a map, the composite of two relations.
+- **T2 — Build to a target.** The reader constructs something (a category, a functor, a natural transformation, a factorisation) to meet a stated goal. The check is real (W15) and says precisely what is still wrong, at which element. At least one goal is impossible, and the reader must say so; the explanation of why is the lesson. Use it for definitions: building is how a definition's clauses become constraints the reader has felt.
+- **T3 — Contrasting cases.** Two or more cases drawn side by side by one drawing function, with the difference marked in the figures, not only described. Use it when a concept is defined by a contrast (left versus right adjoint, limit versus colimit) that one case alone cannot show.
+- **T4 — Find the boundary.** The reader pushes one quantity until a property fails, and the widget records where it broke and why. Use it for inequalities, hypotheses and thresholds: the boundary is the hypothesis made visible.
+- **T5 — Faded worked example.** A worked proof or computation whose first steps are given and whose later steps the reader supplies, each by choosing the next move before it is shown. Wrong options are the moves a careful reader might reach for, not absurdities. Use it for proofs worth knowing by heart, where the reader should end able to reproduce the argument.
+
 
 ## Language and notation
 
@@ -72,7 +86,10 @@ What the rules rest on, and how far it reaches. Most of this research was done w
 | P4, W2, W4 | Multimedia principles — coherence, signalling, spatial contiguity, segmenting (Mayer, *Multimedia Learning*); split-attention effect (Sweller, cognitive load theory) |
 | W3 | Variation theory (Marton & Booth, 1997; Marton, 2015) |
 | W1, W2, W7, W9 | Design research on interactive simulations (Adams et al., 2008; Wieman, Adams & Perkins, 2008; Podolefsky, Moore & Perkins, 2013 on implicit scaffolding) |
-| W8 | Predict–observe–explain (White & Gunstone, 1992) |
-| P3, W9 | ICAP framework: interactive and constructive engagement beat active and passive (Chi & Wylie, 2014) |
+| W8, T1 | Predict–observe–explain (White & Gunstone, 1992); generation effect (Slamecka & Graf, 1978) |
+| T2 | Productive failure (Kapur, 2008): attempting a problem before instruction, including failing at it, prepares learning from the explanation that follows |
+| T3 | Contrasting cases (Schwartz & Bransford, 1998, "A time for telling") |
+| T5 | Fading worked-out steps (Renkl & Atkinson, 2003); worked-example effect (Sweller & Cooper, 1985) |
+| P3, W9, T1–T5 | ICAP framework: interactive and constructive engagement beat active and passive (Chi & Wylie, 2014) |
 | P6, mastery gating | Retrieval practice (Roediger & Karpicke, 2006); mastery learning (Bloom, 1968) |
-| W5, W6, W11, W12, L1–L3, S1–S8 | Convention and engineering judgement, not research findings |
+| W5, W6, W11–W15, T4, L1–L3, S1–S8 | Convention and engineering judgement, not research findings (W14 applies the signalling and contiguity principles above to readouts) |

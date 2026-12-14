@@ -21,8 +21,8 @@ The table below covers the registry's **shared** modules (one renderer for many 
 
 | slug | kind | what it covers |
 |---|---|---|
-| `composition-explorer` | bespoke | category-theory `#cat` — functor-of-sets composition toy. |
-| `natural-transformation-explorer` | bespoke | category-theory `#nat` — side-by-side naturality square. |
+| `composition-explorer` | bespoke | finite-category composition toy; on no page now, kept with `example.json` for `examples/react-consumer/`. |
+| `natural-transformation-explorer` | bespoke | naturality square for Hom functors; on no page now (its ✓ could not fail), kept with `example.json` as a fixture. |
 | `clickable-diagram` | shared | click-on-SVG widgets with readout / proof-stepper / static-diagram branches. Covers category-theory + the broader Phase C corpus. |
 | `clickable-graph` | shared | click-on-SVG widgets whose interaction reads graph structure (nodes + edges) rather than a fixed diagram — covers the 9-widget cluster that `clickable-diagram` didn't fit. |
 | `parametric-plot` | shared | slider-driven 2D plots. Single-mode (one plot) and multi-mode (select + plots) branches via `oneOf`; `labelWraps` flag handles the `<label>text <input></label>` markup variant. |
@@ -33,7 +33,7 @@ The table below covers the registry's **shared** modules (one renderer for many 
 | `surface-viewer` | shared | 3D parametric-surface / polyhedron / trajectory viewers built on the page-global `make3DDraggable` + `proj3` helpers. `standard` interaction for the common header-controls-svg-readout layout; `bare` interaction carries idiosyncratic layouts as a `bodyMarkup` artifact. |
 | `svg-illustration` | shared | static SVG figures with no driving script. Registered for `meta` + portability (alternate frontends can pick an illustration-appropriate rendering strategy). `renderScript` always returns `''`. |
 | `declarative-host` | shared | empty host div + a single `<library>.init('#widgetId', config)` call. Today's libraries: `MVPatternInduction` (rule-induction grid), `MVDiagramEditor` (draggable commutative diagrams). Add a third by extending the schema's `library` enum. |
-| `proof-scrubber` | shared | declarative wrapper over `MVProofScrubber` (`js/widget-proof-scrubber.js`). `steps: [{title, body, svgInner?}]` — slider + play-pause walks through proof steps with synchronized SVG. Per-step state is data, not closures. |
+| `proof-scrubber` | shared | declarative wrapper over `MVProofScrubber` (`js/widget-proof-scrubber.js`). `steps: [{title, body, svgInner?, ask?}]` — slider + play-pause walks through proof steps with synchronized SVG. Per-step state is data, not closures. A step with `ask` is a faded step (§ "Teaching patterns"). |
 | `recurrence-plotter` | shared | declarative wrapper over `MVRecurrencePlotter` (`js/widget-recurrence-plotter.js`). Iterates `x_{n+1} = f(x_n)` (or two-term) for a curated `kind` whitelist (logistic, quadratic, linear-2term); shows trajectory + cobweb. |
 | `modular-arithmetic-clock` | shared | declarative wrapper over `MVModularArithmeticClock` (`js/widget-modular-arithmetic-clock.js`). Z/n on a circular dial; `kind: addition` or `multiplication`; sliders for n, a, b. Highlights cycles and unit/zero-divisor structure. |
 | `lattice-visualizer` | shared | declarative wrapper over `MVLatticeVisualizer` (`js/widget-lattice-visualizer.js`). 2D lattice with basis sliders, fundamental domain, optional sublattice + index `[Λ:Λ′] = │det M│`. |
@@ -65,6 +65,7 @@ Pick by what the reader *does*, not by what's easiest to wire:
 | **type / fill in** a number or expression | `input-form`               | Form-driven probes — "give me an n, I'll factor it" — no slider semantics fits.                     |
 | **browse a curated case library** | `counterexample-explorer`  | "Here are 4 candidates and 4 hypotheses; for each pair, does it pass?" Pure data, no eval.        |
 | **edit and run code** | `inline-code-cell`         | Computational asides — number-theory experiments, lattice searches, sieve playgrounds. JS in a Web Worker. |
+| **predict, build, find a limit, compare** | `MVTeach` / `MVFinSets` in a `button-stepper` body, or `proof-scrubber` with `ask` | The teaching patterns below: commit before a reveal, build to a checked target, push to a boundary, contrast two cases, fill in a worked proof. |
 | **everything else (rare)** | `declarative-host`         | Empty host div + `<library>.init` for `MVPatternInduction` / `MVDiagramEditor` etc. when the page-global library does the work. |
 
 A single concept page generally benefits from **at least two different
@@ -79,6 +80,20 @@ absorb it** — register a new slug via `node scripts/new-widget.mjs <slug>`
 and, if it is meant for reuse, add it to this table. See
 `audits/coverage-stats.md` § "Per-slug registry adoption" for the live
 instance count per slug.
+
+## Teaching patterns
+
+Five shared parts for the moves in `docs/design-principles.md` § "Teaching patterns". They are runtimes, not slugs: use `MVTeach` or `MVFinSets` in a widget's `bodyScript` (usually a `button-stepper`) and the template loads `js/widget-teach.js` / `js/widget-finsets.js` and their stylesheets. All of them work with mouse, touch and keyboard, use colour tokens only, and keep their text in `aria-live` regions. `category-theory` uses every one; read its widgets for worked examples. Unit tests: `scripts/test-teach-patterns.mjs`.
+
+| pattern | part | the author supplies | what the part guarantees |
+|---|---|---|---|
+| commit, then reveal | `MVTeach.commit(host, {prompt, options?, answer(), explain(answer, committed), onReveal, onHide, describe?})` | the question, the options (or a figure gesture that calls `.commit(v)`), and `answer()` computed from the figure's current state | the reveal button stays disabled until the reader commits; "just show me" reveals without one; no score is kept; options are marked "your pick" / "answer" after the reveal |
+| build to a target | `MVTeach.targets(host, {targets: [{goal, check(state) → true \| what is wrong, setup?, impossible?, why}], state()})` | goals and a check that returns `true` or one sentence naming what is still wrong | every goal offers "I think this is impossible"; conceding a possible goal is answered with a hint, not accepted; an impossible goal whose check passes throws; `onSelect` runs after the new goal's check, so a redraw shows its marks |
+| find the boundary | `MVTeach.boundary(host, {label, check(), value(), format?})` | the property's check and the value being pushed | records the last value that held and the first that failed, on the transition only, and keeps it after the reader moves back |
+| contrasting cases | `MVTeach.contrast(host, {cases, viewBox, draw(g, case, i), caption?, title?})` | one `draw` used for every pane; mark what differs with `class="mv-diff"` | panes side by side, stacked below 560 px; one control redraws all panes |
+| faded worked example | `proof-scrubber` step `ask: {prompt, options, answer, why}` | the question for a step and the reasons for its answer | the step's body and diagram are withheld, and later steps unreachable, until the reader picks or asks to be shown |
+
+`MVFinSets.figure(svg, {sets, maps, onEdit})` draws finite sets as boxes of dots and functions as arrows; an editable map is changed by tapping an element, then its new image (the target set decides which map, so several editable maps can leave one set). `fig.mark({elems, arrows})` colours what a check found wrong. Most build-to-target widgets on `category-theory` are this figure plus `MVTeach.targets`.
 
 ## Bespoke vs. shared
 
