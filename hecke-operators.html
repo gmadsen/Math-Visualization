@@ -411,7 +411,8 @@ $$T_p f \;=\; \sum_{n \ge 0} c_n q^n, \qquad c_n \;=\; a_{pn} + p^{k-1} a_{n/p},
     }
 
     // layout: upper row = a_n, lower row = c_n
-    const W = 720, H = 260, m = {l:50, r:20, t:30, b:30};
+    // Left margin wide enough for the row names.
+    const W = 720, H = 260, m = {l:110, r:20, t:30, b:30};
     const rows = 2;
     const rowH = (H - m.t - m.b) / rows;
     // normalize bars by log-scaling absolute value
@@ -423,7 +424,7 @@ $$T_p f \;=\; \sum_{n \ge 0} c_n q^n, \qquad c_n \;=\; a_{pn} + p^{k-1} a_{n/p},
 
     // upper: a_n
     const labA = SVG('text',{x:m.l-8,y:m.t+rowH/2+4,'text-anchor':'end','font-size':12,fill:'var(--blue)'});
-    labA.textContent = 'a_n';
+    labA.textContent = 'aₙ';
     svg.appendChild(labA);
     const barW = (W - m.l - m.r) / (Nmax+1) - 2;
     for(let n=0;n<=Nmax;n++){
@@ -441,7 +442,7 @@ $$T_p f \;=\; \sum_{n \ge 0} c_n q^n, \qquad c_n \;=\; a_{pn} + p^{k-1} a_{n/p},
     }
     // lower: c_n
     const labC = SVG('text',{x:m.l-8,y:m.t+rowH+rowH/2+4,'text-anchor':'end','font-size':12,fill:'var(--yellow)'});
-    labC.textContent = 'c_n (=T_p a)_n';
+    labC.textContent = 'cₙ = (Tₚa)ₙ';
     svg.appendChild(labC);
     const cmax = Math.max(0, ...Object.keys(c).map(k2 => Math.floor(Nmax/p)+0));
     for(let n=0;n<=Math.floor(Nmax/p);n++){
@@ -620,7 +621,8 @@ for any normalized Hecke eigenform. More generally, $a_m a_n = \sum_{d \mid \gcd
   const taup = {2:-24, 3:252, 5:4830, 7:-16744, 11:534612, 13:-577738, 17:-6905934, 19:10661420,
                 23:18643272, 29:128406630, 31:-52843168, 37:-182213314, 41:308120442, 43:-17125708,
                 47:2687348496};
-  const W = 720, H = 240, m = {l:60, r:30, t:40, b:40};
+  // Left margin wide enough for the axis name.
+  const W = 720, H = 240, m = {l:110, r:30, t:40, b:40};
   // Deligne bound: |tau(p)| <= 2 p^{11/2}
   function bound(p){ return 2*Math.pow(p, 11/2); }
   // normalize to [-1,1] scale by dividing by Deligne bound
@@ -630,7 +632,7 @@ for any normalized Hecke eigenform. More generally, $a_m a_n = \sum_{d \mid \gcd
   svg.appendChild(SVG('line',{x1:m.l,y1:midY,x2:W-m.r,y2:midY,stroke:'var(--line)'}));
   // axis label
   const lax = SVG('text',{x:m.l-10, y:midY+4,'text-anchor':'end','font-size':11,fill:'var(--mute)'});
-  lax.textContent = 'τ(p) / 2p^{11/2}';
+  lax.textContent = 'τ(p) / 2p¹¹ᐟ²';
   svg.appendChild(lax);
   const lax2 = SVG('text',{x:m.l-10, y:m.t+8,'text-anchor':'end','font-size':11,fill:'var(--mute)'});
   lax2.textContent = '+1';

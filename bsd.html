@@ -452,7 +452,8 @@ $$\lambda = \frac{3x^2 + A}{2y}, \quad x_{2P} = \lambda^2 - 2x, \quad y_{2P} = \
     const r=+rSl.value,H=+hSl.value; rv.textContent='r = '+r; hv.textContent='H = '+H;
     svg.innerHTML=''; const W=620,Hh=220,pad=30;
     const maxX=80; const X=x=>pad+(W-2*pad)*x/maxX;
-    const scale= r===0?1: 30/Math.pow(20,Math.max(r/2,0.5));
+    // Normalised at the right end (H = 80 → 150 px) so the curve fits for every rank; at r = 4 a fixed scale ran 300 px out of the frame.
+    const scale= r===0?1: 150/Math.pow(maxX,r/2);
     let d='';
     for(let x=1;x<=maxX;x++){
       const y=r===0?1:Math.pow(x,r/2)*scale;
@@ -1158,7 +1159,8 @@ Cassels–Tate: if $\Sha$ is finite then its order is a perfect square. So the p
     while(svg.firstChild) svg.removeChild(svg.firstChild);
     const W=620, H=220;
     // bar A = Sel, bar B = MW part, bar C = Sha[n]
-    const scale = 0.9 * (W-120) / Math.max(S, 8);
+    // Scaled to the longer of the two input bars: the sliders allow |E(ℚ)/nE(ℚ)| > |Sel|, whose bar then ran out of the frame.
+    const scale = 0.9 * (W-120) / Math.max(S, M, 8);
     const rows = [
       {y:40,  w:S*scale, label:'|Sel'+SUB+'(E)| = '+S, col:'var(--cyan)'},
       {y:100, w:M*scale, label:'|E(ℚ)/'+n+'E(ℚ)| = '+M, col:'var(--yellow)'},
