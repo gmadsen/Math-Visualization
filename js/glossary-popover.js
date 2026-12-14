@@ -8,8 +8,8 @@
 // floating mini-card with:
 //   • title           (from window.__MVConcepts if available, else anchor text)
 //   • blurb           (from data-blurb)
-//   • mastery pill    (read via MVProgress; same 5-pip colour scheme as the
-//                      index drawer: locked / ready / v1 / hard / expert)
+//   • mastery pill    (read via MVProgress; 5 pips: locked / ready / v1 /
+//                      hard / expert)
 //   • "Open →" link   (anchor's own href)
 //
 // Interaction model:
@@ -115,7 +115,7 @@
   }
 
   // ───────────────────────────────────────────────────────────────────────
-  // Mastery state → pip class + label. Matches the topics.html drawer legend.
+  // Mastery state → pip class + label.
 
   function stateFor(id) {
     if (!id) return { state: 'locked', v1: false, hard: false, expert: false };
@@ -132,8 +132,7 @@
   // MVProgress.stateOf consults it to compute locked/ready. If the bundle
   // isn't loaded, we pass null — stateOf gracefully returns 'locked' for
   // unknown concepts, which is fine (we still report v1/hard/expert correctly
-  // from storage, and a missing-prereq concept would show as locked, matching
-  // the drawer's behaviour).
+  // from storage, and a missing-prereq concept would show as locked).
   var _conceptsMap = null;
   function getConceptsMap() {
     if (_conceptsMap) return _conceptsMap;

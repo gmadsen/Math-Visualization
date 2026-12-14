@@ -15,10 +15,11 @@
 //      coincide for most sections ("Algebra & homological" has id 'algebra'
 //      but lives at sections/algebra-and-homological.html). Mirrors
 //      build-section-indexes.mjs.
-//   2. index.html (the home page) fields index has a ./sections/<slug>.html link.
-//   3. topics.html jump-to bar (.section-jump) has a #<id> link.
-//   4. topics.html fallback map (computeSectionMeta) carries the section's
-//      exact title with the canonical id and accent letter.
+//   2. index.html (the home page) fields index has a ./topics.html#<id> link.
+//   3. topics.html field links (.section-jump) have a #<id> link with the
+//      section's exact title and accent class s-<letter> (js/topics-page.js
+//      builds the rail from them: id for the hash, title to find the field's
+//      heading, letter for its colour).
 //   5. topics.html has a matching `.sec` header (titles HTML-encode & as &amp;).
 //   6. css/notebook.css carries a per-section accent rule
 //      `body[data-section="<slugify(title)>"] { --section-accent: var(--<color>) }`
@@ -98,43 +99,26 @@ if (!footerMatch) {
   issues.push('index.html: section-links-auto fences not found');
 } else {
   for (const s of sections) {
-    if (!footerMatch[1].includes(`./sections/${slugify(s.title)}.html`)) {
-      issues.push(`index.html fields index: no link to ./sections/${slugify(s.title)}.html ("${s.title}")`);
+    if (!footerMatch[1].includes(`"./topics.html#${s.id}"`)) {
+      issues.push(`index.html fields index: no link to ./topics.html#${s.id} ("${s.title}")`);
     }
   }
 }
 
-// ----- 3. jump-to bar -----
+// ----- 3. field links -----
 const jumpMatch = topicsHtml.match(/<nav class="section-jump"[\s\S]*?<\/nav>/);
 if (!jumpMatch) {
   issues.push('topics.html: <nav class="section-jump"> not found');
 } else {
   for (const s of sections) {
-    if (!jumpMatch[0].includes(`href="#${s.id}"`)) {
-      issues.push(`topics.html jump-to bar: no link to #${s.id} ("${s.title}")`);
+    const m = jumpMatch[0].match(new RegExp(`<a class="sj-link s-([a-z])" href="#${s.id}">([\\s\\S]*?)</a>`));
+    if (!m) {
+      issues.push(`topics.html field links: no link to #${s.id} ("${s.title}")`);
+      continue;
     }
-  }
-}
-
-// ----- 4. fallback map in computeSectionMeta -----
-// The map is plain JS object literal: '<title>': { id: '<id>', color: '<letter>' }
-// (titles contain a literal & in JS strings, not &amp;). Scope the search to
-// the computeSectionMeta function body so a second section-shaped literal
-// elsewhere on the page can't satisfy (or confuse) the check.
-const metaFnStart = topicsHtml.indexOf('function computeSectionMeta');
-const metaRegion = metaFnStart === -1
-  ? '' // missing function reported per-section below
-  : topicsHtml.slice(metaFnStart, topicsHtml.indexOf('function init', metaFnStart));
-for (const s of sections) {
-  const re = new RegExp(
-    `'${s.title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}'\\s*:\\s*\\{\\s*id:\\s*'([^']+)'\\s*,\\s*color:\\s*'([^']+)'`
-  );
-  const m = metaRegion.match(re);
-  if (!m) {
-    issues.push(`topics.html fallback map: no entry for "${s.title}"`);
-  } else {
-    if (m[1] !== s.id) issues.push(`topics.html fallback map: "${s.title}" has id '${m[1]}', sections.json says '${s.id}'`);
-    if (m[2] !== s.color) issues.push(`topics.html fallback map: "${s.title}" has color '${m[2]}', sections.json says '${s.color}'`);
+    const text = m[2].replace(/<[^>]+>/g, '').trim();
+    if (text !== enc(s.title)) issues.push(`topics.html field link #${s.id}: text "${text}", sections.json title "${enc(s.title)}"`);
+    if (m[1] !== s.color) issues.push(`topics.html field link #${s.id}: class s-${m[1]}, sections.json color '${s.color}'`);
   }
 }
 
@@ -280,4 +264,4 @@ if (issues.length) {
   for (const i of issues) console.error(`  [!] ${i}`);
   process.exit(1);
 }
-console.log(`validate-meta-pages: ok (${sections.length} sections × 5 index surfaces + per-section accent map in css/notebook.css + ${META_PAGES.length} pages scanned for stale titles + index-card level badges + ${luckyCount} lucky widgets)`);
+console.log(`validate-meta-pages: ok (${sections.length} sections × 4 index surfaces + per-section accent map in css/notebook.css + ${META_PAGES.length} pages scanned for stale titles + index-card level badges + ${luckyCount} lucky widgets)`);

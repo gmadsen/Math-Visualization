@@ -380,17 +380,56 @@ const META_PAGES = [
       const cards = await page.locator('a.card').count();
       const topics = topicSlugs().length;
       assert(cards >= topics, `topics.html shows ${cards} topic cards, expected ≥ ${topics}`);
-      // A field link scrolls its heading into view; clicking the heading folds the field.
-      await page.locator('.section-jump a[href="#analysis"]').click();
-      await page.waitForTimeout(300);
-      const head = page.locator('#analysis');
-      const top = await head.evaluate((el) => el.getBoundingClientRect().top);
-      assert(top >= 0 && top < 200, `#analysis heading at ${top}px after its jump link, expected near the top`);
-      const grid = page.locator('#analysis + .grid');
-      await head.click();
-      assert(await grid.isHidden(), 'clicking a field heading did not fold its cards');
-      await head.click();
-      assert(await grid.isVisible(), 'clicking a folded field heading did not unfold its cards');
+      // The rail lists every field; the pane shows one, its topics under level headings.
+      const sections = JSON.parse(readFileSync(join(repoRoot, 'concepts/sections.json'), 'utf8')).sections;
+      const levels = JSON.parse(readFileSync(join(repoRoot, 'concepts/index.json'), 'utf8')).levels;
+      const rail = (id) => page.locator(`.tp-rail a.sj-link[href="#${id}"]`);
+      const shown = () => page.locator('.tp-field:not([hidden]) a.card:not([hidden])');
+      assert((await page.locator('.tp-rail a.sj-link').count()) === sections.length, 'the rail does not list every field');
+      const analysis = sections.find((s) => s.id === 'analysis');
+      await rail('analysis').click();
+      await page.waitForFunction(() => location.hash === '#analysis', null, { timeout: 3000 })
+        .catch(() => { throw new AssertionFailure('clicking Analysis in the rail did not set #analysis'); });
+      assert((await rail('analysis').getAttribute('aria-current')) === 'true', 'the rail does not mark Analysis as current');
+      assert((await page.locator('.tp-field:not([hidden])').count()) === 1, 'more than one field is shown');
+      const hrefs = await shown().evaluateAll((as) => as.map((a) => a.getAttribute('href').slice(2, -5)));
+      assert(hrefs.length === analysis.topics.length && hrefs.every((h) => analysis.topics.includes(h)),
+        `Analysis shows ${hrefs.length} cards, expected its ${analysis.topics.length} topics`);
+      const order = ['prereq', 'standard', 'advanced', 'capstone'];
+      const heads = await page.locator('.tp-field:not([hidden]) .tp-level .tp-lv').allTextContents();
+      const want = order.filter((l) => analysis.topics.some((t) => levels[t] === l));
+      assert(heads.join() === want.join(), `Analysis level headings ${heads.join()}, expected ${want.join()}`);
+      // Back and forward move between fields like pages.
+      await rail('number-theory').click();
+      await page.waitForFunction(() => location.hash === '#number-theory', null, { timeout: 3000 });
+      await page.goBack();
+      await page.waitForFunction(() => location.hash === '#analysis', null, { timeout: 3000 });
+      assert((await rail('analysis').getAttribute('aria-current')) === 'true', 'Back did not return the rail to Analysis');
+      // The filter searches every field, by keyboard: "/" focuses it, Escape clears it.
+      await page.keyboard.press('/');
+      await page.keyboard.type('galois');
+      await page.locator('.tp-status').filter({ hasText: 'match' }).waitFor({ timeout: 3000 })
+        .catch(() => { throw new AssertionFailure('filtering "galois" showed no match count'); });
+      const found = await shown().evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+      assert(found.includes('./galois.html') && found.includes('./galois-representations.html'),
+        `filtering "galois" across fields found ${found.join(' ')}`);
+      await page.locator('#tp-q').fill('qqzzqq');
+      await page.locator('.tp-status').filter({ hasText: 'No topic matches' }).waitFor({ timeout: 3000 })
+        .catch(() => { throw new AssertionFailure('a filter with no matches did not say so'); });
+      assert((await shown().count()) === 0, 'a filter with no matches still shows cards');
+      await page.keyboard.press('Escape');
+      assert((await page.locator('#tp-q').inputValue()) === '', 'Escape did not clear the filter');
+      assert((await page.locator('.tp-field:not([hidden])').count()) === 1, 'clearing the filter did not return to one field');
+      // Open a match from another field, come back.
+      await page.locator('#tp-q').fill('galois representations');
+      await Promise.all([page.waitForURL(/galois-representations\.html/, { timeout: NAV_TIMEOUT_MS }),
+        shown().first().click()]);
+      await page.goBack({ waitUntil: 'load' });
+      await page.locator('#tp-q').fill('');
+      // A deep link opens its field.
+      await page.goto(page.url().replace(/#.*$/, '') + '#algebraic-geometry');
+      await page.reload({ waitUntil: 'load' });
+      assert((await rail('algebraic-geometry').getAttribute('aria-current')) === 'true', 'a deep link did not open its field');
     },
   },
   {
