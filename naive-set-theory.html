@@ -341,7 +341,8 @@ A function from a finite set to itself is injective iff surjective iff bijective
     svg.innerHTML='';
     const W=620, H=280;
     const xL=180, xR=440;
-    const spacing=46;
+    // At 5 elements the set box and its letter above it fit the frame.
+    const spacing=42;
     const yMid=H/2;
     const aYs=[]; for(let i=0;i<nA;i++) aYs.push(yMid + (i - (nA-1)/2)*spacing);
     const bYs=[]; for(let j=0;j<nB;j++) bYs.push(yMid + (j - (nB-1)/2)*spacing);
@@ -793,7 +794,7 @@ $$d_n := 1 - s_n(n).$$
 
 <div class="widget" id="w-diag">
   <div class="hd"><div class="ttl">Cantor's diagonal — step through</div><div class="hint">any "complete list" of binary sequences misses at least one</div></div>
-  <svg id="diag-svg" viewBox="0 0 620 320" width="620" height="320" role="img" aria-label="Cantor&#39;s diagonal — step through"></svg>
+  <svg id="diag-svg" viewBox="0 0 620 362" width="620" height="362" role="img" aria-label="Cantor&#39;s diagonal — step through"></svg>
   <div class="row">
     <button id="diag-prev">← back</button>
     <button id="diag-next">next →</button>

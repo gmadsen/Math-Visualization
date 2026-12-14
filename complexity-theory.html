@@ -278,7 +278,7 @@ window.MVKatexMacros={
     <button id="vf-sat">try a satisfying witness</button>
     <button id="vf-bad">try a bad witness</button>
   </div>
-  <svg id="vf-svg" viewBox="0 0 620 240" width="620" height="240" role="img" aria-label="3-SAT verifier"></svg>
+  <svg id="vf-svg" viewBox="0 0 620 256" width="620" height="256" role="img" aria-label="3-SAT verifier"></svg>
   <div class="readout" id="vf-out"></div>
 </div>
 
@@ -330,7 +330,7 @@ window.MVKatexMacros={
       b.classList.toggle('active', w[i]);
     });
     svg.innerHTML='';
-    const W=620, H=240, padL=30, padT=20;
+    const W=620, H=256, padL=30, padT=20;
     const cellH = 42;
     // header
     const h = SVG('text',{x:padL, y:padT,'font-size':12, fill:'var(--mute)'});
@@ -801,7 +801,7 @@ window.MVKatexMacros={
     <input type="range" id="dg-gap" min="2" max="10" value="4" step="1">
     <span class="readout" id="dg-gap-val" style="min-width:5em">×4</span>
   </div>
-  <svg id="dg-svg" viewBox="0 0 620 320" width="620" height="320" role="img" aria-label="Hierarchy diagonal"></svg>
+  <svg id="dg-svg" viewBox="0 0 640 410" width="640" height="410" role="img" aria-label="Hierarchy diagonal"></svg>
   <div class="readout" id="dg-out"></div>
 </div>
 
@@ -818,7 +818,9 @@ window.MVKatexMacros={
     const gap = parseInt(gapIn.value, 10);
     gapVal.textContent = `×${gap}`;
     svg.innerHTML='';
-    const W=620, H=320, padL=120, padT=40, cell=44;
+    // padL fits the longest row label, "D  (g = 10·f budget)", which grows leftward;
+    // H fits the 6 rows, the D row and the legend under it.
+    const W=640, H=410, padL=170, padT=40, cell=44;
     // column headers (input length n_j)
     for(let j=0;j<N;j++){
       const t = SVG('text',{x:padL + cell/2 + j*cell, y:padT-12,'text-anchor':'middle',
@@ -864,17 +866,19 @@ window.MVKatexMacros={
       svg.appendChild(m);
     }
     // dropped-budget annotation
-    const a = SVG('text',{x:padL + N*cell + 16, y:dy+cell/2+5,'font-size':11,
-      fill:'var(--mute)','font-style':'italic'});
-    a.textContent = `D needs ≥ ${gap}× the f budget to simulate M_i + flip`;
-    svg.appendChild(a);
+    [`needs ≥ ${gap}× the f budget`, 'to simulate Mᵢ and flip'].forEach((s, k) => {
+      const a = SVG('text',{x:padL + N*cell + 16, y:dy+cell/2 - 2 + k*15,'font-size':11,
+        fill:'var(--mute)','font-style':'italic'});
+      a.textContent = s;
+      svg.appendChild(a);
+    });
 
     // legend (viewport coords)
     const lY = H - 12;
     const items = [
       ['var(--green)', '1 = accept'],
       ['var(--pink)',  '0 = reject'],
-      ['var(--yellow)','M_i on 〈M_i〉'],
+      ['var(--yellow)','Mᵢ on 〈Mᵢ〉'],
       ['var(--cyan)',  'D = ¬diagonal']
     ];
     items.forEach((p,k) => {
