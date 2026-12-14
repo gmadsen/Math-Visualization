@@ -76,17 +76,19 @@ The notebook is meant to grow from a few hundred topics toward full coverage of 
 - **S7 — Cost per page does not grow with the corpus.** A page loads its own data plus a small index, never the whole graph. Build and test time scale with what changed.
 - **S8 — Coherence is enforced by shared things, not by vigilance.** One template, one notation table, one glossary, one set of widget engines, and gates that check these rules mechanically where they can be checked.
 
-## Live-layer rules: what a server may add
+## Web-app rules: what a server may add
 
-The notebook may grow a server-backed layer on top of the static pages: a record of what the reader has done, review scheduled over time, typed answers checked by computer algebra, proofs checked by a proof assistant, a tutor. The project is its owner's first and has no hosting constraint or existing audience to protect, so the layer is free to be ambitious. These rules are what it may not cost.
+Four words, used the same way everywhere. The **static site** is the notebook built to plain files with no server: the baseline. The **web app** is the same pages with a server switched on. The **service** is that server program. A **live feature** is any one thing that needs the service: a record of what the reader has done, review scheduled over time, typed answers checked by computer algebra, proofs checked by a proof assistant, a tutor. The web app is not a second site with its own content; every page exists in both, and a fix to a page shows in both.
 
-- **A1 — The static notebook is the baseline, and it always builds.** Content is data in the repository. Every page builds from it and works from plain files with no server, with everything P, W and T ask for. The live layer adds to a page; it never becomes the only place a definition, a figure or an exercise lives.
+The project is its owner's first and has no hosting constraint or existing audience to protect, so the web app is free to be ambitious. These rules are what it may not cost.
+
+- **A1 — The static site is the baseline, and it always builds.** Content is data in the repository. Every page builds from it and works from plain files with no server, with everything P, W and T ask for. The web app adds to a page; it never becomes the only place a definition, a figure or an exercise lives.
 - **A2 — Every enhancement falls back to something that still teaches.** When the service is unreachable, slow or switched off, each live feature becomes its static form: a typed answer falls back to the quiz's own check, a live proof to its precomputed states, the tutor to the hint already on the page. No page shows a spinner where content belongs or an error where a widget was.
-- **A3 — Checked, not asserted.** When the live layer tells the reader that something is true (an answer is right, a step is valid, two expressions are equal), the verdict comes from a checker: computer algebra, a proof assistant, a recomputation. Generated text may explain a verdict; it never issues one, and it is labelled as generated. This is W15 for the server.
+- **A3 — Checked, not asserted.** When a live feature tells the reader that something is true (an answer is right, a step is valid, two expressions are equal), the verdict comes from a checker: computer algebra, a proof assistant, a recomputation. Generated text may explain a verdict; it never issues one, and it is labelled as generated. This is W15 for the server.
 - **A4 — A tutor asks before it tells.** A tutor's first move is a question or a hint that leaves the step with the reader. The full answer is always available on request, as in W8: help is paced, never withheld.
 - **A5 — The reader's record is theirs to read and correct.** Whatever the system stores or infers about the reader (what is mastered, what is due for review, where it thinks they are weak) is shown in plain form, and the reader can change it, reset it and export it.
-- **A6 — Reading never waits.** Text and figures render from static files at once. Anything live arrives afterwards, in the place reserved for it, without moving what the reader is looking at.
-- **A7 — Private by default.** The layer is built for one reader on their own server first. Nothing about the reader leaves that server without a visible choice made at the time; there is no analytics. Sharing, when it comes, is something the reader turns on.
+- **A6 — Reading never waits.** Text and figures render from static files at once. Anything live arrives afterwards, in the place reserved for it, without moving what the reader is looking at. Every page says which of the two it is: a small mark shows whether the service is connected, so the static site and the web app can be told apart at a glance.
+- **A7 — Private by default.** The web app is built for one reader on their own server first. Nothing about the reader leaves that server without a visible choice made at the time; there is no analytics. Sharing, when it comes, is something the reader turns on.
 
 ## Evidence
 

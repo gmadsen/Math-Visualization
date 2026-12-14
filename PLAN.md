@@ -30,11 +30,11 @@ Judged sample (2026-12-13; 48 widgets, one per page across all thirteen fields, 
 2. **Rework section by section, by concept.** For each concept decide the representation (P3): keep, repair, redesign on a pattern, or replace with a static figure or worked example. Fewer, better widgets is an acceptable outcome. Presentation repairs (W4, W5, W6, W12, W1) are done on what survives, to the pattern `galois-representations` set. `category-theory` is the worked example: every section reworked on the teaching patterns (design principles T1–T5, shared parts in `widgets/README.md` § "Teaching patterns"). **On hold (decided 2026-12-13) until the textbook reference library is ready**, so that each page's rework checks its mathematics against standard texts in the same pass; no page beyond `category-theory` is to be reworked before then.
 3. **Retire the widget-per-concept metric.** Coverage should ask whether each concept has a representation of a declared kind (P3), not whether a widget exists.
 
-## Live layer (not started)
+## Web app (not started)
 
-A server-backed layer on top of the static notebook, under design principles A1–A7: the static site stays the baseline and every live feature falls back to it. Intended order, each step useful without the next:
+The static site with a server switched on (terms and rules: design principles A1–A7): the static site stays the baseline and every live feature falls back to it. Intended order, each step useful without the next:
 
-1. A single-reader service on the owner's own server, running beside the static site, which holds the reader's history (what was done, when, and how it went) in place of browser storage alone.
+1. A single-reader service on the owner's own server, running beside the static site, which holds the reader's history (what was done, when, and how it went) in place of browser storage alone. From this step on every page shows whether the service is connected (A6), so the static site and the web app can be viewed side by side and told apart.
 2. Review scheduled over time from that history.
 3. Typed answers checked by computer algebra, with the quiz's own check as the fallback.
 4. Proofs the reader steps through with a proof assistant behind them. Lean has no in-browser build, so the first version is build-time: proof states precomputed and shipped as static data on one foundational page; a live Lean service is the later upgrade. The reader is never asked to write or read Lean.
