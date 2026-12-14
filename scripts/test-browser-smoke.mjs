@@ -758,10 +758,12 @@ async function pathwayCheck(page) {
   assert(await page.locator('#pw-erase-confirm').isHidden(), '"Keep it" did not close the question');
 
   // The goal survives a bare visit; ?capstone= picks its goal.
-  await page.goto(page.url().replace(/\?.*$/, ''), { waitUntil: 'load' });
+  // load(), not a bare goto: the contrast check runs when this check returns,
+  // and must not sample the page during its fade-in.
+  await load(page, page.url().replace(/\?.*$/, ''));
   await terminus.waitFor({ timeout: 8000 });
   assert((await title()) === firstGoal, `a bare visit shows "${await title()}", expected the reader's goal "${firstGoal}"`);
-  await page.goto(page.url().replace(/\?.*$/, '') + '?capstone=capstone-residue-theorem', { waitUntil: 'load' });
+  await load(page, page.url().replace(/\?.*$/, '') + '?capstone=capstone-residue-theorem');
   await terminus.waitFor({ timeout: 8000 });
   assert(/residue theorem/i.test(await title()), `?capstone=capstone-residue-theorem shows "${await title()}"`);
   await page.locator('.pw-terminus .pw-row').click();
