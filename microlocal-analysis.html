@@ -439,13 +439,15 @@ $$X_{p_m} \;=\; \sum_j\Bigl(\frac{\partial p_m}{\partial\xi_j}\partial_{x_j} - \
     while(svg.firstChild) svg.removeChild(svg.firstChild);
     const t = +tS.value;
     tO.textContent = `t = ${t.toFixed(2)}`;
-    const cx = 0, cy = 10;
-    const scale = 70;
-    svg.appendChild(SVG('rect',{x:cx-150,y:cy-110,width:300,height:200,fill:'transparent',stroke:'var(--line)','stroke-width':0.8}));
-    svg.appendChild(SVG('line',{x1:cx-150,y1:cy,x2:cx+150,y2:cy,stroke:'var(--mute)','stroke-width':0.6,'stroke-dasharray':'2 3'}));
-    svg.appendChild(SVG('line',{x1:cx,y1:cy-100,x2:cx,y2:cy+100,stroke:'var(--mute)','stroke-width':0.6,'stroke-dasharray':'2 3'}));
-    const lblX = SVG('text',{x:cx+148,y:cy+12,'text-anchor':'end','font-size':10,fill:'var(--mute)'}); lblX.textContent='x'; svg.appendChild(lblX);
-    const lblY = SVG('text',{x:cx-10,y:cy-100,'text-anchor':'end','font-size':10,fill:'var(--mute)'}); lblY.textContent='y'; svg.appendChild(lblY);
+    // Unit speed: scale px per unit of t, small enough that the front at t = 3
+    // (radius 3.18·scale with its arrows) stays inside the frame.
+    const cx = 0, cy = 0;
+    const scale = 38;
+    svg.appendChild(SVG('rect',{x:cx-170,y:cy-130,width:340,height:260,fill:'transparent',stroke:'var(--line)','stroke-width':0.8}));
+    svg.appendChild(SVG('line',{x1:cx-170,y1:cy,x2:cx+170,y2:cy,stroke:'var(--mute)','stroke-width':0.6,'stroke-dasharray':'2 3'}));
+    svg.appendChild(SVG('line',{x1:cx,y1:cy-125,x2:cx,y2:cy+125,stroke:'var(--mute)','stroke-width':0.6,'stroke-dasharray':'2 3'}));
+    const lblX = SVG('text',{x:cx+166,y:cy+14,'text-anchor':'end','font-size':11,fill:'var(--mute)'}); lblX.textContent='x'; svg.appendChild(lblX);
+    const lblY = SVG('text',{x:cx-8,y:cy-114,'text-anchor':'end','font-size':11,fill:'var(--mute)'}); lblY.textContent='y'; svg.appendChild(lblY);
     if(kind === 'pt'){
       svg.appendChild(SVG('circle',{cx,cy,r:t*scale,fill:'transparent',stroke:'var(--cyan)','stroke-width':2.0}));
       const N = 12;
@@ -461,19 +463,14 @@ $$X_{p_m} \;=\; \sum_j\Bigl(\frac{\partial p_m}{\partial\xi_j}\partial_{x_j} - \
       if(showSing){
         svg.appendChild(SVG('circle',{cx,cy,r:t*scale,fill:'var(--green)','stroke':'var(--green)','stroke-width':1.0,opacity:0.18}));
       }
-      const tt = SVG('text',{x:0,y:-128,'text-anchor':'middle','font-size':11,fill:'var(--ink)'});
-      tt.textContent = showSing
-        ? `Singular support (green shaded ring/disk) is just "where u is non-smooth"; the wavefront set (pink arrows) refines this to where × in which direction. Both project to the same circle |x| = t — but only the WF picture exposes that the conormal points radially outward.`
-        : `Initial WF(δ₀) = {(0,0)} × (ℝ²∖0). After flow time t, WF(u_t) sits on the circle |x| = t with conormal pointing radially outward — exactly the cone tips of the spacetime light cone projected to spatial slice {t = const}.`;
-      svg.appendChild(tt);
     } else {
-      const xEdge = -50 + t * 70;
+      const xEdge = -50 + t * scale;
       svg.appendChild(SVG('line',{x1:cx+xEdge,y1:cy-90,x2:cx+xEdge,y2:cy+90,stroke:'var(--cyan)','stroke-width':2.4}));
       for(let k = -3; k <= 3; k++){
         const py = cy + k * 24;
         svg.appendChild(SVG('line',{x1:cx+xEdge,y1:py,x2:cx+xEdge+22,y2:py,stroke:'var(--pink)','stroke-width':1.4}));
       }
-      const xEdgeL = -50 - t * 70;
+      const xEdgeL = -50 - t * scale;
       svg.appendChild(SVG('line',{x1:cx+xEdgeL,y1:cy-90,x2:cx+xEdgeL,y2:cy+90,stroke:'var(--cyan)','stroke-width':2.0,opacity:0.55}));
       for(let k = -3; k <= 3; k++){
         const py = cy + k * 24;
@@ -483,13 +480,11 @@ $$X_{p_m} \;=\; \sum_j\Bigl(\frac{\partial p_m}{\partial\xi_j}\partial_{x_j} - \
         svg.appendChild(SVG('rect',{x:cx+xEdge-2,y:cy-90,width:4,height:180,fill:'var(--green)',opacity:0.35}));
         svg.appendChild(SVG('rect',{x:cx+xEdgeL-2,y:cy-90,width:4,height:180,fill:'var(--green)',opacity:0.35}));
       }
-      const tt = SVG('text',{x:0,y:-128,'text-anchor':'middle','font-size':11,fill:'var(--ink)'});
-      tt.textContent = showSing
-        ? `Singular support (green stripes) marks the two propagating jump locations — "where" only. The pink arrows (wavefront) record the conormal direction, which stays parallel to (1,0) in both pulses: the FIO transports both base point and direction.`
-        : `Initial WF on hyperplane {x = -50}, conormal ξ ‖ (1,0). d'Alembert splits into two pulses moving ±x with conormal preserved: bicharacteristic-flow image of the original WF cone.`;
-      svg.appendChild(tt);
     }
-    out.textContent = `t = ${t.toFixed(2)}    initial datum: ${kind === 'pt' ? 'δ₀ — singular at origin in every direction' : 'edge on hyperplane x = -50, conormal (1,0)'}    Solving □u = 0 with this initial Cauchy data: WF(u_t) is the bicharacteristic-flow image of the initial WF. Edges propagate as conormal+1 sheets travelling at speed 1; the spatial trace at time t is exactly the wavefront drawn here. Hörmander's theorem makes this rigorous, replacing d'Alembert's geometric picture in 1D with a sharp statement on T*ℝⁿ.`;
+    const sing = showSing ? ' Green: the singular support, the same set with no direction attached.' : '';
+    setMathHTML(out, kind === 'pt'
+      ? `At $t = ${t.toFixed(2)}$, $\\mathrm{WF}(u_t)$ is the circle $|x| = t$ with every conormal pointing radially outward (pink).` + sing
+      : `At $t = ${t.toFixed(2)}$, the edge has split into two pulses, each with conormal parallel to $(1, 0)$ (pink).` + sing);
   }
   tS.addEventListener('input', draw);
   bPt.addEventListener('click', setPt);
@@ -593,7 +588,8 @@ $$f\in H^s_{\mathrm{loc}}\;\Longrightarrow\; u\in H^{s+m}_{\mathrm{loc}}.$$
     const eqT = SVG('text',{x:0,y:-100,'text-anchor':'middle','font-size':11,fill:'var(--ink)'});
     eqT.textContent = elliptic
       ? `Pu = f, Q parametrix: u = Qf − R₁u, R₁ smoothing. ⇒ u ∈ H^{s+m} = H^{${(s+m).toFixed(1)}} locally where P is elliptic.`
-      : `Pu = f at (x₀,ξ₀) ∈ Char(P): no parametrix-style ${m}-derivative gain. Regularity at (x₀,ξ₀) is determined by tracing the bicharacteristic of σ_m(P): if it hits a smoothness region of u or f, propagation transports smoothness back to (x₀,ξ₀).`;
+      // The propagation story is told in the readout; the figure keeps the one-line verdict.
+      : `Pu = f at (x₀,ξ₀) ∈ Char(P): no ${m}-derivative gain from a parametrix.`;
     svg.appendChild(eqT);
     out.textContent = `s = ${s.toFixed(1)}    m = ${m}    point: ${elliptic ? 'elliptic' : 'characteristic'}    ${elliptic ? `bootstrap: f ∈ H^${s.toFixed(1)} ⇒ u ∈ H^{${(s+m).toFixed(1)}} (gain of ${m} derivatives, exact for −Δ when m=2)` : `no parametrix-style gain on Char(P): u stays at H^${s.toFixed(1)} locally, but smoothness propagates along bicharacteristics of σ_m(P) — Hörmander transports regularity along the flow rather than improving it pointwise.`}    For −Δu = f on a bounded smooth domain (m=2) the bootstrap iterates: f ∈ C^∞ ⇒ u ∈ C^∞.`;
   }

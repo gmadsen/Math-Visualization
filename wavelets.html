@@ -1038,7 +1038,9 @@ Analysis: $c_{j,k}=\langle f,\tilde\psi_{j,k}\rangle$. Synthesis: $f=\sum_{j,k}c
     jLabel.textContent = j;
     kLabel.textContent = k;
     const xs = (x)=> padL + x * (W-padL-padR);
-    const ys = (y)=> padT + (1.4 - y)/2.6 * (H-padT-padB);
+    // The vertical range grows with ψ's amplitude 2^{j/2}, so the bars stay inside the plot at fine scales.
+    const ampMax = Math.pow(2, j/2), yTop = Math.max(1.4, ampMax + 0.1), yBot = Math.min(-1.2, -ampMax - 0.1);
+    const ys = (y)=> padT + (yTop - y)/(yTop - yBot) * (H-padT-padB);
     // axes
     svg.appendChild(SVG("line",{x1:padL,y1:ys(0),x2:W-padR,y2:ys(0),stroke:"var(--line)"}));
     svg.appendChild(SVG("line",{x1:padL,y1:padT,x2:padL,y2:H-padB,stroke:"var(--line)"}));
@@ -1238,7 +1240,8 @@ Analysis: $c_{j,k}=\langle f,\tilde\psi_{j,k}\rangle$. Synthesis: $f=\sum_{j,k}c
       // approx coefficients
       const aN = row.a.length;
       const cellW = (W - padL - padR) / initial.length;
-      const aWidth = cellW * (1<<idx);
+      // Row idx holds a and d of the idx-th split side by side, each half the signal's width.
+      const aWidth = cellW * (1<<idx) / (row.d.length ? 2 : 1);
       for(let i=0;i<aN;i++){
         const x = padL + i*aWidth;
         const v = row.a[i];
