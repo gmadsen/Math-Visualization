@@ -435,7 +435,14 @@ const META_PAGES = [
       // A deep link opens its field.
       await page.goto(page.url().replace(/#.*$/, '') + '#algebraic-geometry');
       await page.reload({ waitUntil: 'load' });
-      assert((await rail('algebraic-geometry').getAttribute('aria-current')) === 'true', 'a deep link did not open its field');
+      // This step has failed once in CI on a tree that passed before and after,
+      // and not again in 56 local runs: the message says where the page was, so
+      // a recurrence shows whether the address or the rail was wrong.
+      const deep = await page.evaluate(() => ({
+        at: location.pathname.split('/').pop() + location.hash,
+        current: [...document.querySelectorAll('.tp-rail a.sj-link[aria-current]')].map((a) => a.getAttribute('href')).join(' ') || 'no field',
+      }));
+      assert(deep.current === '#algebraic-geometry', `a deep link did not open its field: at ${deep.at} the rail marks ${deep.current}`);
     },
   },
   {
