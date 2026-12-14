@@ -583,10 +583,12 @@ r_G \;=\; \bigcup_{p\in G} p \;\in\; 2^\omega.
     }
     // The bit string at the bottom
     const bs = SVG('text',{x:30, y:baseY+30,'font-size':14,fill:'var(--cyan)','font-family':'ui-monospace,monospace'});
-    bs.textContent = `r_G  =  ${bits.length ? bits : '(empty)'}${bits.length ? '…' : ''}`;
+    // At most the last 56 bits fit the frame in 14 px monospace; older ones become a leading ….
+    const tail = bits.length > 56 ? '…' + bits.slice(-56) : bits;
+    bs.textContent = `r_G  =  ${bits.length ? tail : '(empty)'}${bits.length ? '…' : ''}`;
     svg.appendChild(bs);
     if(ellipsis){
-      const el = SVG('text',{x:30, y:baseY+50,'font-size':10,fill:'var(--mute)'});
+      const el = SVG('text',{x:30, y:baseY+50,'font-size':11,fill:'var(--mute)'});
       el.textContent = `(showing last ${maxShown} of ${bits.length} bits)`;
       svg.appendChild(el);
     }
