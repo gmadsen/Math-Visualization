@@ -325,6 +325,7 @@ $$u_n = v_n - \sum_{k&lt;n}\langle v_n, e_k\rangle e_k,\qquad e_n = u_n/\|u_n\|.
 (function(){
   const svg = $('#gs-svg'), step = $('#gs-step'), stepOut = $('#gs-step-out'),
         out = $('#gs-out'), reset = $('#gs-reset');
+  svg.style.touchAction = 'none'; // a drag target: a touch on it drags, not scrolls
   const W=520, H=360, cx=W/2, cy=H/2, S=55;
   // vector data (in math coords, y up)
   let vs = [ {x:2.6,y:0.6,color:'var(--blue)',lbl:'v₁'},
@@ -413,9 +414,10 @@ $$u_n = v_n - \sum_{k&lt;n}\langle v_n, e_k\rangle e_k,\qquad e_n = u_n/\|u_n\|.
           vs[i].y = Math.max(-3,Math.min(3,p.y));
           render();
         };
-        function up(){ document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', up); }
+        function up(){ document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', up); document.removeEventListener('pointercancel', up); }
         document.addEventListener('pointermove', move);
         document.addEventListener('pointerup', up, {once:true});
+        document.addEventListener('pointercancel', up, {once:true});
       });
       svg.appendChild(h);
     });
@@ -435,6 +437,7 @@ $$u_n = v_n - \sum_{k&lt;n}\langle v_n, e_k\rangle e_k,\qquad e_n = u_n/\|u_n\|.
 /* ============================ §2 projection in ℝ³ widget ============================ */
 (function(){
   const svg = $('#proj-svg'), sel = $('#proj-sub'), out = $('#proj-out');
+  svg.style.touchAction = 'none'; // a drag target: a touch on it drags, not scrolls
   const W=560, H=380, cx=W/2, cy=H*0.58;
   // axonometric projection: ℝ³ → plane
   function proj3(p){
@@ -542,9 +545,10 @@ $$u_n = v_n - \sum_{k&lt;n}\langle v_n, e_k\rangle e_k,\qquad e_n = u_n/\|u_n\|.
         v = [v0[0]+dx, v0[1], v0[2]-dy];
         render();
       };
-      function up(){ document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', up); }
+      function up(){ document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', up); document.removeEventListener('pointercancel', up); }
       document.addEventListener('pointermove', move);
       document.addEventListener('pointerup', up, {once:true});
+      document.addEventListener('pointercancel', up, {once:true});
     });
     svg.appendChild(h);
 

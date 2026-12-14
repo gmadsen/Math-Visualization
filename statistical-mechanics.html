@@ -785,7 +785,7 @@ function decorate(D){
   let drag=false;
   svg.addEventListener('pointerdown',function(ev){ var p=toData(ev); if(p.x>=bx0-12&&p.x<=bx1+12&&p.y>=by1-12&&p.y<=by0+12){ drag=true; ev.preventDefault(); try{svg.setPointerCapture(ev.pointerId);}catch(e){} setFrom(ev); } });
   window.addEventListener('pointermove',function(ev){ if(!drag)return; setFrom(ev); });
-  window.addEventListener('pointerup',function(){ drag=false; });
+  ['pointerup','pointercancel'].forEach(function(t){ window.addEventListener(t,function(){ drag=false; }); });
   var rb=$('#w-ising-pad-reset'); if(rb) rb.addEventListener('click',function(){ px=0.6; py=0; drawDyn(); });
   buildStatic(); drawDyn();
 })();

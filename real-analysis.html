@@ -346,7 +346,7 @@ $$ |x-a|<\delta \;\Longrightarrow\; |f(x)-f(a)|<\varepsilon. $$
   var drag=false;
   svg.addEventListener('pointerdown',function(ev){ drag=true; ev.preventDefault(); try{svg.setPointerCapture(ev.pointerId);}catch(e){} setA(toX(ev)); });
   window.addEventListener('pointermove',function(ev){ if(!drag)return; setA(toX(ev)); });
-  window.addEventListener('pointerup',function(){ drag=false; });
+  ['pointerup','pointercancel'].forEach(function(t){ window.addEventListener(t,function(){ drag=false; }); });
   sel.addEventListener('change',function(){ ci=+sel.value; load(); });
   $('#w-cband-epsup').addEventListener('click',function(){ var c=C(); eps=Math.min((c.y1-c.y0)*0.6,eps*1.4); minD=Infinity; render(); });
   $('#w-cband-epsdn').addEventListener('click',function(){ eps=Math.max((C().y1-C().y0)*0.01,eps/1.4); minD=Infinity; render(); });
@@ -545,7 +545,7 @@ function draw(ys){
   }
   svg.addEventListener('pointerdown',function(ev){ ev.preventDefault(); drawing=true; lastI=null; try{svg.setPointerCapture(ev.pointerId);}catch(e){} edit(toSvg(ev)); });
   window.addEventListener('pointermove',function(ev){ if(drawing) edit(toSvg(ev)); });
-  window.addEventListener('pointerup',function(){ drawing=false; lastI=null; });
+  ['pointerup','pointercancel'].forEach(function(t){ window.addEventListener(t,function(){ drawing=false; lastI=null; }); });
   const rb=$('#w-deriv-sketch-reset'); if(rb) rb.addEventListener('click',function(){ for(let i=0;i<M;i++) ys[i]=DEFAULT[i]; draw(ys); });
   draw(ys);
 })();
@@ -1829,7 +1829,7 @@ function draw(ys){
   }
   svg.addEventListener('pointerdown',function(ev){ ev.preventDefault(); drawing=true; lastI=null; try{svg.setPointerCapture(ev.pointerId);}catch(e){} edit(toSvg(ev)); });
   window.addEventListener('pointermove',function(ev){ if(drawing) edit(toSvg(ev)); });
-  window.addEventListener('pointerup',function(){ drawing=false; lastI=null; });
+  ['pointerup','pointercancel'].forEach(function(t){ window.addEventListener(t,function(){ drawing=false; lastI=null; }); });
   const rb=$('#w-ftc-sketch-reset'); if(rb) rb.addEventListener('click',function(){ for(let i=0;i<M;i++) ys[i]=DEFAULT[i]; draw(ys); });
   draw(ys);
 })();
@@ -2303,7 +2303,7 @@ function draw(ys){
   }
   svg.addEventListener('pointerdown',function(ev){ ev.preventDefault(); drawing=true; lastI=null; try{svg.setPointerCapture(ev.pointerId);}catch(e){} edit(toSvg(ev)); });
   window.addEventListener('pointermove',function(ev){ if(drawing) edit(toSvg(ev)); });
-  window.addEventListener('pointerup',function(){ drawing=false; lastI=null; });
+  ['pointerup','pointercancel'].forEach(function(t){ window.addEventListener(t,function(){ drawing=false; lastI=null; }); });
   const rb=$('#w-bv-sketch-reset'); if(rb) rb.addEventListener('click',function(){ for(let i=0;i<M;i++) ys[i]=DEFAULT[i]; draw(ys); });
   draw(ys);
 })();

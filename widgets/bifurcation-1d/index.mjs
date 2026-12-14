@@ -144,7 +144,7 @@ export function renderScript(params) {
     `  let drag=false;\n` +
     `  svg.addEventListener('pointerdown',function(ev){ const p=toData(ev); if(p.y<=dBot+10){ drag=true; ev.preventDefault(); try{svg.setPointerCapture(ev.pointerId);}catch(e){} setMuFrom(p.x); } });\n` +
     `  window.addEventListener('pointermove',function(ev){ if(!drag)return; setMuFrom(toData(ev).x); });\n` +
-    `  window.addEventListener('pointerup',function(){ drag=false; });\n` +
+    `  ['pointerup','pointercancel'].forEach(function(t){ window.addEventListener(t,function(){ drag=false; }); });\n` +
     `  sel.addEventListener('change',function(){ ci=+sel.value; mu=CASES[ci].muInit; render(); });\n` +
     `  render();\n` +
     `})();\n` +

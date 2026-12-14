@@ -501,6 +501,7 @@ window.MVKatexMacros={
 <script>
 (function(){
   const svg=$('#stab-svg'), out=$('#stab-out');
+  svg.style.touchAction = 'none'; // a drag target: a touch on it drags, not scrolls
   const W=720, H=340;
   const cx=200, cy=160, r=120;
   // four points parametrised by angle (radians)
@@ -635,6 +636,7 @@ window.MVKatexMacros={
     render();
   });
   svg.addEventListener('pointerup', e=>{ if(dragIdx>=0){ svg.releasePointerCapture(e.pointerId); dragIdx=-1; } });
+  svg.addEventListener('pointercancel', ()=>{ dragIdx=-1; });
   $('#stab-distinct').addEventListener('click',()=>{ pts=[0.3,1.4,2.7,4.5]; render(); });
   $('#stab-double').addEventListener('click',()=>{ pts=[0.3,0.3,2.7,4.5]; render(); });
   $('#stab-triple').addEventListener('click',()=>{ pts=[0.3,0.3,0.3,4.5]; render(); });
@@ -861,6 +863,7 @@ window.MVKatexMacros={
 <script>
 (function(){
   const svg=$('#kn-svg'), out=$('#kn-out');
+  svg.style.touchAction = 'none'; // a drag target: a touch on it drags, not scrolls
   const W=720, H=320;
   // left panel: ℂ² visualized as a real plane (cross-section); right panel: moment-map value along the radial orbit
   const cxL=180, cyL=160, scaleL=80;
@@ -953,6 +956,7 @@ window.MVKatexMacros={
     render();
   });
   svg.addEventListener('pointerup', e=>{ if(dragging){ svg.releasePointerCapture(e.pointerId); dragging=false; } });
+  svg.addEventListener('pointercancel', ()=>{ dragging=false; });
   $('#kn-stable').addEventListener('click',()=>{ v=[1.0,0.0]; render(); });
   $('#kn-zero').addEventListener('click',()=>{ v=[0.0,0.0]; render(); });
   $('#kn-large').addEventListener('click',()=>{ v=[2.0,0.3]; render(); });

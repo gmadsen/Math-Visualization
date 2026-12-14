@@ -21,7 +21,7 @@ export function renderMarkup(params) {
     `    <button type="button" id="${widgetId}-coll">make collinear</button>\n` +
     `    <button type="button" id="${widgetId}-reset">reset</button>\n` +
     `  </div>\n` +
-    `  <svg id="${widgetId}-svg" viewBox="0 0 560 320" width="560" height="320" role="img" aria-label="Three draggable points and their polar lines with respect to the unit circle, showing collinear points correspond to concurrent polars"><title>Pole–polar duality: a point maps to its polar line w.r.t. the unit circle; three collinear points have three concurrent polar lines</title></svg>\n` +
+    `  <svg id="${widgetId}-svg" viewBox="0 0 560 320" width="560" height="320" style="touch-action:none" role="img" aria-label="Three draggable points and their polar lines with respect to the unit circle, showing collinear points correspond to concurrent polars"><title>Pole–polar duality: a point maps to its polar line w.r.t. the unit circle; three collinear points have three concurrent polar lines</title></svg>\n` +
     `  <div class="readout" id="${widgetId}-out"></div>\n` +
     `</div>`
   );

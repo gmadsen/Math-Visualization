@@ -125,6 +125,7 @@ window.MVKatexMacros={
 /* =============================== SECTION 1 widget: fan builder =============================== */
 (function(){
   const svg = $('#fan-svg'), out = $('#fan-out'), snapBtn=$('#fan-snap'), resetBtn=$('#fan-reset'), status=$('#fan-status');
+  svg.style.touchAction = 'none'; // a drag target: a touch on it drags, not scrolls
   const W=760, H=320;
   // two panes: left N_R, right M_R
   const padX = 30;

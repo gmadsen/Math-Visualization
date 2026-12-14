@@ -125,7 +125,7 @@ window.MVKatexMacros={
 
 <div class="widget">
   <div class="hd"><div class="ttl">No-retraction lemma — the disk</div><div class="hint">Drag the test point to see the ray construction.</div></div>
-  <svg id="br-svg" viewBox="0 0 560 320" width="100%" role="group" aria-label="No-retraction lemma — the disk"></svg>
+  <svg id="br-svg" viewBox="0 0 560 320" width="100%" style="touch-action:none" role="group" aria-label="No-retraction lemma — the disk"></svg>
   <div class="readout" id="br-out">…</div>
   <div class="note">The blue draggable dot is $x$, the violet image dot tracking it is $f(x)$. The ray from $f(x)$ through $x$ hits the boundary at $r(x)$. A fixed-point-free $f$ would make $r$ continuous on all of $D^2$ — the contradiction. Drag $x$ inside the disk.</div>
 </div>
@@ -806,6 +806,7 @@ Each $C_i$ is closed by continuity. To check the KKM covering condition, pick an
     let dragging = false;
     xc.addEventListener("pointerdown", e => { dragging = true; xc.setPointerCapture(e.pointerId); });
     xc.addEventListener("pointerup",   e => { dragging = false; });
+    xc.addEventListener("pointercancel", e => { dragging = false; });
     xc.addEventListener("pointermove", e => {
       if(!dragging) return;
       const rect = svg.getBoundingClientRect();

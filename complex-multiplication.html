@@ -108,7 +108,7 @@ $$\mathrm{End}(E) \;=\; \mathcal{O} \;\supsetneq\; \mathbb{Z}.$$
 
 <div class="widget" id="cm-tau">
 <div class="hd"><div class="ttl">CM lattice viewer: drag $\tau$ in the upper half-plane</div><div class="hint">$j(\tau)$ updates live; CM points are flagged</div></div>
-<svg id="cm-tau-svg" viewBox="-180 0 360 240" width="100%" height="240" style="cursor:crosshair" role="group" aria-label="Upper half plane lattice viewer with j-invariant readout"></svg>
+<svg id="cm-tau-svg" viewBox="-180 0 360 240" width="100%" height="240" style="touch-action:none;cursor:crosshair" role="group" aria-label="Upper half plane lattice viewer with j-invariant readout"></svg>
 <div class="row" style="justify-content:space-between">
   <div class="readout" id="cm-tau-out" style="flex:1;margin-right:.5rem"></div>
   <button id="cm-tau-i">$\tau = i$</button>
@@ -219,6 +219,7 @@ $$\mathrm{End}(E) \;=\; \mathcal{O} \;\supsetneq\; \mathbb{Z}.$$
   });
   svg.addEventListener('pointermove', e=>{ if(dragging) handleMove(e); });
   svg.addEventListener('pointerup', e=>{ dragging=false; });
+  svg.addEventListener('pointercancel', e=>{ dragging=false; });
   function handleMove(e){
     const r = svg.getBoundingClientRect();
     const xp = (e.clientX - r.left)/r.width * W + X0;

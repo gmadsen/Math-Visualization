@@ -526,7 +526,7 @@ function decorate(BG){
   let drag=false;
   svg.addEventListener('pointerdown',function(ev){ const pt=toData(ev); const vx=Math.cos(th), vy=Math.sin(th); if(Math.hypot(pt.x-vx,pt.y-vy)<0.5){ drag=true; ev.preventDefault(); try{svg.setPointerCapture(ev.pointerId);}catch(e){} } });
   window.addEventListener('pointermove',function(ev){ if(!drag)return; const pt=toData(ev); if(Math.hypot(pt.x,pt.y)>1e-3){ th=Math.atan2(pt.y,pt.x); render(); } });
-  window.addEventListener('pointerup',function(){ drag=false; });
+  ['pointerup','pointercancel'].forEach(function(t){ window.addEventListener(t,function(){ drag=false; }); });
   const rb=$('#w-lin-eig-reset'); if(rb) rb.addEventListener('click',function(){ th=34*Math.PI/180; render(); });
   render();
 })();
@@ -812,7 +812,7 @@ function readout(t,d){
   let drag=false;
   svg.addEventListener('pointerdown',function(ev){ var p=toData(ev); if(p.x>=bx0-12&&p.x<=bx1+12&&p.y>=by1-12&&p.y<=by0+12){ drag=true; ev.preventDefault(); try{svg.setPointerCapture(ev.pointerId);}catch(e){} setFrom(ev); } });
   window.addEventListener('pointermove',function(ev){ if(!drag)return; setFrom(ev); });
-  window.addEventListener('pointerup',function(){ drag=false; });
+  ['pointerup','pointercancel'].forEach(function(t){ window.addEventListener(t,function(){ drag=false; }); });
   var rb=$('#w-trdet-reset'); if(rb) rb.addEventListener('click',function(){ px=-1; py=2; drawDyn(); });
   buildStatic(); drawDyn();
 })();
@@ -1072,7 +1072,7 @@ function decorate(BG){
 
 <div class="widget" id="w-julia-cascade">
   <div class="hd"><div class="ttl">Filled Julia set $K_c$ for $z\mapsto z^2+c$</div><div class="hint">drag $\Re(c)$ / $\Im(c)$ to move $c$ · shift-click to pin · $c=-1$ is the basilica · $c=-3/4$ is the period-doubling bifurcation (cardioid meets period-2 disk) · $c=1/4$ is the cardioid cusp · the real-axis cascade lives at $c\in[-2,\,1/4]$</div></div>
-  <canvas id="w-julia-cascade-canvas" width="520" height="340" style="width:100%;max-width:520px;height:auto;display:block;border:1px solid var(--line);border-radius:6px;cursor:crosshair;image-rendering:pixelated;background:var(--bg)" role="img" aria-label="Filled Julia set K_c for z↦ z^2+c"></canvas>
+  <canvas id="w-julia-cascade-canvas" width="520" height="340" style="width:100%;max-width:520px;height:auto;display:block;border:1px solid var(--line);border-radius:6px;cursor:crosshair;image-rendering:pixelated;background:var(--bg);touch-action:none" role="img" aria-label="Filled Julia set K_c for z↦ z^2+c"></canvas>
   <div class="row">
     <label for="w-julia-cascade-cR">$\Re(c)$</label>
     <input type="range" id="w-julia-cascade-cR" min="-2" max="2" step="0.001" value="-1">
@@ -1555,7 +1555,7 @@ function decorate(BG){
   let drag=false;
   svg.addEventListener('pointerdown',function(ev){ const p=toData(ev); if(p.y<=dBot+10){ drag=true; ev.preventDefault(); try{svg.setPointerCapture(ev.pointerId);}catch(e){} setMuFrom(p.x); } });
   window.addEventListener('pointermove',function(ev){ if(!drag)return; setMuFrom(toData(ev).x); });
-  window.addEventListener('pointerup',function(){ drag=false; });
+  ['pointerup','pointercancel'].forEach(function(t){ window.addEventListener(t,function(){ drag=false; }); });
   sel.addEventListener('change',function(){ ci=+sel.value; mu=CASES[ci].muInit; render(); });
   render();
 })();

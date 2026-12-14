@@ -258,7 +258,7 @@ function draw(ys){
   }
   svg.addEventListener('pointerdown',function(ev){ ev.preventDefault(); drawing=true; lastI=null; try{svg.setPointerCapture(ev.pointerId);}catch(e){} edit(toSvg(ev)); });
   window.addEventListener('pointermove',function(ev){ if(drawing) edit(toSvg(ev)); });
-  window.addEventListener('pointerup',function(){ drawing=false; lastI=null; });
+  ['pointerup','pointercancel'].forEach(function(t){ window.addEventListener(t,function(){ drawing=false; lastI=null; }); });
   const rb=$('#w-cvx-sketch-reset'); if(rb) rb.addEventListener('click',function(){ for(let i=0;i<M;i++) ys[i]=DEFAULT[i]; draw(ys); });
   draw(ys);
 })();

@@ -269,6 +269,7 @@ window.MVKatexMacros={
 </div><script>
 (function(){
   const svg=$('#pick-svg'), out=$('#pick-out');
+  svg.style.touchAction = 'none'; // a drag target: a touch on it drags, not scrolls
   const spinSl=$('#pick-spin'), spinL=$('#pick-spin-lbl'), resetBtn=$('#pick-reset');
   const W=600,H=420;
   // Lattice range shown: x in [0,8], y in [0,5] — all a 600×420 figure fits at 65 px per unit.
@@ -325,6 +326,7 @@ window.MVKatexMacros={
     if(shoelace(verts)<0.4){ verts[dragging]=was; out.textContent='that move would flatten the triangle to zero area'; return; }
     render(); });
   svg.addEventListener('pointerup',()=>{ dragging=-1; });
+  svg.addEventListener('pointercancel',()=>{ dragging=-1; });
   svg.addEventListener('pointerleave',()=>{ dragging=-1; });
   spinSl.addEventListener('input',()=>{ verts=PRESETS[+spinSl.value].map(v=>v.slice()); render(); });
   resetBtn.addEventListener('click',()=>{ verts=PRESETS[+spinSl.value].map(v=>v.slice()); render(); });

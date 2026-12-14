@@ -263,7 +263,7 @@ function heatColor(t){
     <input id="mvp-r" type="range" min="0.2" max="2.0" step="0.05" value="1.0">
     <span class="small" id="mvp-rlabel">1.00</span>
   </div>
-  <svg id="mvp-svg" viewBox="0 0 600 320" width="600" height="320" role="group" aria-label="Mean value property visualizer"></svg>
+  <svg id="mvp-svg" viewBox="0 0 600 320" width="600" height="320" style="touch-action:none" role="group" aria-label="Mean value property visualizer"></svg>
   <div class="readout" id="mvp-readout"></div>
 </div>
 <script>
@@ -365,6 +365,7 @@ function heatColor(t){
   svg.addEventListener("pointerdown", e=>{ dragging=true; const [x,y]=svgPoint(e); cx=x; cy=y; plot(); });
   svg.addEventListener("pointermove", e=>{ if(!dragging) return; const [x,y]=svgPoint(e); cx=x; cy=y; plot(); });
   window.addEventListener("pointerup", ()=>{ dragging=false; });
+  window.addEventListener("pointercancel", ()=>{ dragging=false; });
   document.getElementById("mvp-fn").addEventListener("change", plot);
   document.getElementById("mvp-r").addEventListener("input", plot);
   plot();
@@ -578,7 +579,7 @@ function heatColor(t){
   }
   svg.addEventListener('pointerdown',function(ev){ ev.preventDefault(); dragging=true; lx=ev.clientX; ly=ev.clientY; svg.style.cursor='grabbing'; });
   window.addEventListener('pointermove',function(ev){ if(!dragging) return; yaw+=(ev.clientX-lx)*0.01; pitch+=(ev.clientY-ly)*0.01; pitch=Math.max(-1.5,Math.min(1.5,pitch)); lx=ev.clientX; ly=ev.clientY; render(); });
-  window.addEventListener('pointerup',function(){ if(dragging){ dragging=false; svg.style.cursor='grab'; render(); } });
+  ['pointerup','pointercancel'].forEach(function(t){ window.addEventListener(t,function(){ if(dragging){ dragging=false; svg.style.cursor='grab'; render(); } }); });
   render();
 })();
 </script><div class="quiz" data-concept="hf-maximum-principle"></div><!-- backlinks-auto-begin -->

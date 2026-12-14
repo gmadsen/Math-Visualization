@@ -113,7 +113,7 @@ export function renderScript(params) {
     `    lastI=i; render(); }\n` +
     `  svg.addEventListener('pointerdown',function(ev){ var p=toData(ev); if(p.x>=bx0&&p.x<=bx1&&p.y>=by1-6&&p.y<=by0+6){ drag=true; lastI=-1; ev.preventDefault(); try{svg.setPointerCapture(ev.pointerId);}catch(e){} for(var k=0;k<NB;k++) prior[k]=1e-5; paint(ev); } });\n` +
     `  window.addEventListener('pointermove',function(ev){ if(!drag)return; paint(ev); });\n` +
-    `  window.addEventListener('pointerup',function(){ drag=false; lastI=-1; });\n` +
+    `  ['pointerup','pointercancel'].forEach(function(t){ window.addEventListener(t,function(){ drag=false; lastI=-1; }); });\n` +
     `  // ---- data buttons ----\n` +
     `  ACTS.forEach(function(a){ var b=$('#${widgetId}-act-'+a.key); if(b) b.addEventListener('click',function(){ data.push(a.key); render(); }); });\n` +
     `  var rb=$('#${widgetId}-reset'); if(rb) rb.addEventListener('click',function(){ data=[]; render(); });\n` +

@@ -223,7 +223,7 @@ $$R_{\tilde g} \;=\; e^{-2u}\Bigl(R_g \;-\; 2(n-1)\,\Delta_g u \;-\; (n-1)(n-2)\
   let drag=false;
   svg.addEventListener('pointerdown',function(ev){ const pt=toData(ev); if(Math.hypot(pt.x-zx,pt.y-zy)<18/S){ drag=true; ev.preventDefault(); try{svg.setPointerCapture(ev.pointerId);}catch(e){} } });
   window.addEventListener('pointermove',function(ev){ if(!drag)return; const pt=toData(ev); zx=Math.max(-R,Math.min(R,pt.x)); zy=Math.max(-R,Math.min(R,pt.y)); render(); });
-  window.addEventListener('pointerup',function(){ drag=false; });
+  ['pointerup','pointercancel'].forEach(function(t){ window.addEventListener(t,function(){ drag=false; }); });
   const rb=$('#w-conformal-probe-reset'); if(rb) rb.addEventListener('click',function(){ zx=0.5; zy=0.8; render(); });
   render();
 })();

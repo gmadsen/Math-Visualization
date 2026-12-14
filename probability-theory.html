@@ -381,7 +381,7 @@ function summary(s){ var H=s.counts.H||0, T=s.counts.T||0; return 'with a flat p
     lastI=i; render(); }
   svg.addEventListener('pointerdown',function(ev){ var p=toData(ev); if(p.x>=bx0&&p.x<=bx1&&p.y>=by1-6&&p.y<=by0+6){ drag=true; lastI=-1; ev.preventDefault(); try{svg.setPointerCapture(ev.pointerId);}catch(e){} for(var k=0;k<NB;k++) prior[k]=1e-5; paint(ev); } });
   window.addEventListener('pointermove',function(ev){ if(!drag)return; paint(ev); });
-  window.addEventListener('pointerup',function(){ drag=false; lastI=-1; });
+  ['pointerup','pointercancel'].forEach(function(t){ window.addEventListener(t,function(){ drag=false; lastI=-1; }); });
   // ---- data buttons ----
   ACTS.forEach(function(a){ var b=$('#w-bayes-mass-act-'+a.key); if(b) b.addEventListener('click',function(){ data.push(a.key); render(); }); });
   var rb=$('#w-bayes-mass-reset'); if(rb) rb.addEventListener('click',function(){ data=[]; render(); });
@@ -795,6 +795,7 @@ Applied to $|X-\mu|^2$: <strong>Chebyshev</strong>: $\mathbb{P}(|X-\mu|\ge\varep
 /* =============================== §5 Expectation weighing scale =============================== */
 (function(){
   const svg = $('#scale-svg'), out = $('#scale-out');
+  svg.style.touchAction = 'none'; // a drag target: a touch on it drags, not scrolls
   const W=760, H=260;
   const cy = 160, padx = 70;
   // point masses [x in [-5,5], weight >=0]

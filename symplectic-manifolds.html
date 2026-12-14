@@ -103,7 +103,7 @@ window.MVKatexMacros={
     <button id="f-omega" class="active">$\omega = dx\wedge dy$</button>
     <button id="f-g">$g = dx\otimes dx + dy\otimes dy$</button>
   </div>
-  <svg id="f-svg" viewBox="0 0 760 320" width="100%" role="group" aria-label="Widget · symplectic form vs metric on a tangent plane"></svg>
+  <svg id="f-svg" viewBox="0 0 760 320" width="100%" style="touch-action:none" role="group" aria-label="Widget · symplectic form vs metric on a tangent plane"></svg>
   <div class="readout" id="f-out"></div>
   <p class="small">Drag the heads of $u$ (yellow) and $v$ (cyan). Symplectic mode shades the parallelogram by signed oriented area $\omega(u,v) = u_xv_y - u_yv_x$ — flip $u\leftrightarrow v$ and the sign flips. Metric mode shows $g(u,v) = u_xv_x+u_yv_y$, a symmetric pairing without orientation.</p>
 </div>
@@ -429,6 +429,7 @@ and Floer proved $\partial^2 = 0$ and $HF_*(M;H,J) \cong H_*(M)$.</p>
     draw();
   });
   svg.addEventListener("pointerup", () => { dragging = null; });
+  svg.addEventListener("pointercancel", () => { dragging = null; });
   bOmega.addEventListener("click", () => { mode = "omega"; bOmega.classList.add("active"); bG.classList.remove("active"); draw(); });
   bG.addEventListener("click", () => { mode = "g"; bG.classList.add("active"); bOmega.classList.remove("active"); draw(); });
   draw();

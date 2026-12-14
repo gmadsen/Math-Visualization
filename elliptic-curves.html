@@ -479,7 +479,7 @@ giving $P + Q = (x_3, y_3)$.</p>
   function place(which,pt){ const x=nearestX(pt.x), yc=curveY(x), sg=(pt.y>=0||yc===0)?1:-1; if(which==='P'){Px=x;Psg=sg;} else {Qx=x;Qsg=sg;} }
   svg.addEventListener('pointerdown',function(ev){ const pt=toData(ev); drag=hit(pt); if(drag){ ev.preventDefault(); try{svg.setPointerCapture(ev.pointerId);}catch(e){} } });
   window.addEventListener('pointermove',function(ev){ if(!drag)return; place(drag,toData(ev)); render(); });
-  window.addEventListener('pointerup',function(){ drag=null; });
+  ['pointerup','pointercancel'].forEach(function(t){ window.addEventListener(t,function(){ drag=null; }); });
   const rb=$('#w-gl-drag-reset'); if(rb) rb.addEventListener('click',function(){ Px=-0.6;Psg=1;Qx=1.4;Qsg=1; render(); });
   render();
 })();

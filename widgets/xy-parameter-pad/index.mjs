@@ -110,7 +110,7 @@ export function renderScript(params) {
     `  let drag=false;\n` +
     `  svg.addEventListener('pointerdown',function(ev){ var p=toData(ev); if(p.x>=bx0-12&&p.x<=bx1+12&&p.y>=by1-12&&p.y<=by0+12){ drag=true; ev.preventDefault(); try{svg.setPointerCapture(ev.pointerId);}catch(e){} setFrom(ev); } });\n` +
     `  window.addEventListener('pointermove',function(ev){ if(!drag)return; setFrom(ev); });\n` +
-    `  window.addEventListener('pointerup',function(){ drag=false; });\n` +
+    `  ['pointerup','pointercancel'].forEach(function(t){ window.addEventListener(t,function(){ drag=false; }); });\n` +
     `  var rb=$('#${widgetId}-reset'); if(rb) rb.addEventListener('click',function(){ px=${xInit}; py=${yInit}; drawDyn(); });\n` +
     `  buildStatic(); drawDyn();\n` +
     `})();\n` +

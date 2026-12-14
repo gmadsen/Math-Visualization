@@ -150,6 +150,7 @@ Equivalently, $f^{-1}(B_Y(f(x_0),\varepsilon))\supseteq B_X(x_0,\delta)$. The $\
 /* =============================== SECTION 1 widget =============================== */
 (function(){
   const svg=$('#met-svg'), out=$('#met-out'), eps=$('#met-eps'), epsv=$('#met-epsv');
+  svg.style.touchAction = 'none'; // a drag target: a touch on it drags, not scrolls
   let metric='e';
   let cx=0, cy=0; // in math coords
   const W=640, H=360;

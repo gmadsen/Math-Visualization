@@ -453,6 +453,7 @@ $$\mathrm{Amp}(X) \;=\; \{\, [L] \in N^1(X)_\mathbb{R} : L \text{ ample}\,\}.$$
 <script>
 (function(){
   const svg = document.getElementById('ac-svg');
+  svg.style.touchAction = 'none'; // a drag target: a touch on it drags, not scrolls
   const out = document.getElementById('ac-out');
 
   // coordinate frame: origin (300,180), x positive right (b), y positive up (a)
@@ -543,6 +544,7 @@ $$\mathrm{Amp}(X) \;=\; \{\, [L] \in N^1(X)_\mathbb{R} : L \text{ ample}\,\}.$$
     render();
   });
   svg.addEventListener('pointerup', (e)=>{ dragging = false; try { svg.releasePointerCapture(e.pointerId); } catch(_){} });
+  svg.addEventListener('pointercancel', ()=>{ dragging = false; });
 
   render();
 })();

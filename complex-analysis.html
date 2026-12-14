@@ -539,7 +539,7 @@ function f(x,y){ return [x*x - y*y, 2*x*y]; }
   let drag=false;
   svg.addEventListener('pointerdown',function(ev){ const pt=toData(ev); if(Math.hypot(pt.x-zx,pt.y-zy)<18/S){ drag=true; ev.preventDefault(); try{svg.setPointerCapture(ev.pointerId);}catch(e){} } });
   window.addEventListener('pointermove',function(ev){ if(!drag)return; const pt=toData(ev); zx=Math.max(-R,Math.min(R,pt.x)); zy=Math.max(-R,Math.min(R,pt.y)); render(); });
-  window.addEventListener('pointerup',function(){ drag=false; });
+  ['pointerup','pointercancel'].forEach(function(t){ window.addEventListener(t,function(){ drag=false; }); });
   const rb=$('#w-zmap-reset'); if(rb) rb.addEventListener('click',function(){ zx=1; zy=0.6; render(); });
   render();
 })();
@@ -1930,7 +1930,7 @@ function f(x,y){ return [x*x - y*y, 2*x*y]; }
   window.addEventListener('pointermove',function(ev){ if(!mode)return; const pt=toData(ev);
     if(mode==='rim'){ rr=Math.max(0.15,Math.min(2*R,Math.hypot(pt.x-cxv,pt.y-cyv))); }
     else { cxv=Math.max(-R,Math.min(R,pt.x)); cyv=Math.max(-R,Math.min(R,pt.y)); } render(); });
-  window.addEventListener('pointerup',function(){ mode=null; });
+  ['pointerup','pointercancel'].forEach(function(t){ window.addEventListener(t,function(){ mode=null; }); });
   const rb=$('#w-res-contour-reset'); if(rb) rb.addEventListener('click',function(){ cxv=0;cyv=0;rr=1.5; render(); });
   render();
 })();

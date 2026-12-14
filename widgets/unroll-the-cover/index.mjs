@@ -93,7 +93,7 @@ export function renderScript(params) {
     `  // which lifts atan2 continuously across its branch cut. Assumes no single pointermove\n` +
     `  // jumps more than half a turn (true at any real pointer sampling rate).\n` +
     `  window.addEventListener('pointermove',function(ev){ if(!drag)return; var a=ang(ev), dA=a-lastA; while(dA>Math.PI)dA-=TAU; while(dA<-Math.PI)dA+=TAU; Phi+=dA; lastA=a; render(); });\n` +
-    `  window.addEventListener('pointerup',function(){ drag=false; });\n` +
+    `  ['pointerup','pointercancel'].forEach(function(t){ window.addEventListener(t,function(){ drag=false; }); });\n` +
     `  var cb=$('#${widgetId}-close'); if(cb) cb.addEventListener('click',function(){ Phi=Math.round(Phi/TAU)*TAU; render(); });\n` +
     `  var rb=$('#${widgetId}-reset'); if(rb) rb.addEventListener('click',function(){ Phi=0; render(); });\n` +
     `  render();\n` +

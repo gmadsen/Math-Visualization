@@ -96,7 +96,7 @@ $$ds^2 \;=\; -\,dt^2 + dx^2 + dy^2 + dz^2.$$
 
 <div class="widget" id="w-lc">
   <div class="hd"><div class="ttl">Light cones &amp; vector classes</div><div class="hint">drag the vector head; classification is live</div></div>
-  <svg id="lc-svg" viewBox="-160 -160 320 320" width="100%" height="340" role="group" aria-label="Light cones &amp; vector classes"></svg>
+  <svg id="lc-svg" viewBox="-160 -160 320 320" width="100%" height="340" style="touch-action:none" role="group" aria-label="Light cones &amp; vector classes"></svg>
   <div class="readout" id="lc-out">drag the orange tip…</div>
 </div>
 
@@ -427,7 +427,7 @@ $$ds^2 \;=\; -\Big(1-\tfrac{2M}{r}\Big)dt^2 \;+\; \Big(1-\tfrac{2M}{r}\Big)^{-1}
   }
   svg.addEventListener('pointerdown',function(ev){ ev.preventDefault(); dragging=true; lx=ev.clientX; ly=ev.clientY; svg.style.cursor='grabbing'; });
   window.addEventListener('pointermove',function(ev){ if(!dragging) return; yaw+=(ev.clientX-lx)*0.01; pitch+=(ev.clientY-ly)*0.01; pitch=Math.max(-1.5,Math.min(1.5,pitch)); lx=ev.clientX; ly=ev.clientY; render(); });
-  window.addEventListener('pointerup',function(){ if(dragging){ dragging=false; svg.style.cursor='grab'; render(); } });
+  ['pointerup','pointercancel'].forEach(function(t){ window.addEventListener(t,function(){ if(dragging){ dragging=false; svg.style.cursor='grab'; render(); } }); });
   $('#fl-m').addEventListener('input',render);
   render();
 })();

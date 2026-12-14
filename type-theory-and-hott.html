@@ -442,7 +442,7 @@ $$\mathsf{refl}_a : \mathsf{Id}_A(a,a)$$
     <button id="path-spread">spread apart</button>
     <button id="path-loop">loop a back to itself</button>
   </div>
-  <svg id="path-svg" viewBox="0 0 620 260" width="620" height="260" role="group" aria-label="Path space"></svg>
+  <svg id="path-svg" viewBox="0 0 620 260" width="620" height="260" style="touch-action:none" role="group" aria-label="Path space"></svg>
   <div class="readout" id="path-out"></div>
 </div>
 
@@ -574,6 +574,7 @@ $$\mathsf{refl}_a : \mathsf{Id}_A(a,a)$$
     if(dragging){ svg.releasePointerCapture(e.pointerId); }
     dragging = null;
   });
+  svg.addEventListener('pointercancel', ()=>{ dragging = null; });
 
   $('#path-coincide').addEventListener('click', ()=>{ B.x = A.x; B.y = A.y; render(); });
   $('#path-spread').addEventListener('click', ()=>{ A = {x:180, y:130}; B = {x:440, y:130}; render(); });
