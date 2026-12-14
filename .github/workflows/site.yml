@@ -61,7 +61,12 @@ jobs:
         run: npm ci --prefix scripts
       - name: Install Chromium for Playwright
         working-directory: scripts
-        run: npx playwright install --with-deps chromium
+        # --with-deps runs `apt-get update` over every repository the runner image lists, and an
+        # outage in a third-party one this job never uses (packages.microsoft.com answering 403)
+        # fails the install. Keep only Ubuntu's own archive.
+        run: |
+          sudo find /etc/apt/sources.list.d -type f ! -name 'ubuntu.sources' -print -delete
+          npx playwright install --with-deps chromium
       - name: Build and validate the site
         run: node scripts/build-site.mjs "$RUNNER_TEMP/site"
       - name: Browser smoke test against the built site
