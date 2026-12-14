@@ -3,4 +3,6 @@
 # ABOUTME: Enabled per clone by `git config core.hooksPath .githooks`; see rebuild-outputs.sh.
 # $3 is 1 for a branch checkout and 0 for a file checkout (`git checkout -- path`), which needs no rebuild.
 [ "${3:-0}" = 1 ] || exit 0
+# A rebase checks out its base first and replays commits after; post-rewrite rebuilds once it is done.
+for d in rebase-merge rebase-apply; do [ -d "$(git rev-parse --git-path $d)" ] && exit 0; done
 exec "$(git rev-parse --show-toplevel)/.githooks/rebuild-outputs.sh" post-checkout "$1" "$2"

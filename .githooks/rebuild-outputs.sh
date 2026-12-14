@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ABOUTME: Shared by post-merge and post-checkout: rebuilds the untracked build outputs (topic pages, bundles,
+# ABOUTME: Shared by post-merge, post-checkout and post-rewrite: rebuilds the untracked build outputs (topic pages, bundles,
 # ABOUTME: changelogs, …) when the commits just checked out changed anything they are built from.
 #
 # Usage: .githooks/rebuild-outputs.sh <hook-name> <old-commit> <new-commit>

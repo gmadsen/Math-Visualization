@@ -24,8 +24,9 @@
 //                     untracked, gitignored output (topic pages, bundles,
 //                     search index, recent-updates manifest, changelogs,
 //                     coverage report) and nothing else. Used by
-//                     build-site.mjs (CI's site build), the post-merge and
-//                     post-checkout hooks, and after a fresh clone.
+//                     build-site.mjs (CI's site build), the post-merge,
+//                     post-checkout and post-rewrite hooks, and after a
+//                     fresh clone.
 //   --only <step>     Run just one step. The valid step names are the
 //                     `name` fields of each entry in `STEPS` below.
 //                     Running `node scripts/rebuild.mjs --only <bogus>`
