@@ -115,13 +115,19 @@
     outer.querySelector('.fig-fit-rail').appendChild(btn);
   }
 
-  // A figure with a fixed height (height="300", no height:auto) would keep it
-  // as it widens and be letterboxed back to the same scale, so a widened
-  // figure takes its height from its aspect ratio instead.
+  // A figure with a fixed height (height="300", no height:auto) keeps it as
+  // the column narrows: the drawing is letterboxed into empty bands above and
+  // below, and as it widens it would be letterboxed back to the same scale.
+  // So on a narrow screen every figure takes its height from its aspect ratio.
   function setMinWidth(svg, px) {
     if (!('figFitHeight' in svg)) svg.figFitHeight = svg.style.height;
     svg.style.minWidth = px ? `${px}px` : '';
-    svg.style.height = px ? 'auto' : svg.figFitHeight;
+    svg.style.height = 'auto';
+  }
+  function restore(svg) {
+    if (!('figFitHeight' in svg)) return;
+    svg.style.minWidth = '';
+    svg.style.height = svg.figFitHeight;
   }
 
   function boxOf(el) {
@@ -173,11 +179,8 @@
   function fitWithin(root) {
     if (!NARROW_QUERY.matches) {
       // Back to a wide screen (a phone turned, a window widened): undo.
-      for (const box of document.querySelectorAll('.fig-fit')) {
-        const el = box.firstElementChild.firstElementChild;
-        if (el.tagName.toLowerCase() === 'svg') setMinWidth(el, 0);
-        box.figFitSync();
-      }
+      for (const w of document.querySelectorAll('.widget')) for (const svg of figures(w)) restore(svg);
+      for (const box of document.querySelectorAll('.fig-fit')) box.figFitSync();
       return;
     }
     for (const w of root.matches('.widget') ? [root] : root.querySelectorAll('.widget')) for (const svg of figures(w)) fit(svg);
