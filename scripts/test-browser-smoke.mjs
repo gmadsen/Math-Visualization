@@ -56,6 +56,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium, firefox } from 'playwright';
 import { findUnreadableText } from './lib/contrast-check.mjs';
+import { canvasRecorderInitScript } from './lib/canvas-recorder.mjs';
 import { routeOffline } from './lib/offline-katex.mjs';
 import { RANDOM_SEED, seedRandomInitScript } from './lib/seeded-random.mjs';
 import { startStaticServer } from './lib/static-server.mjs';
@@ -1157,6 +1158,9 @@ async function runPage(browser, origin, spec) {
   // Several widgets randomise at load; a fixed seed keeps every check, the
   // contrast gate included, from depending on the draw.
   await context.addInitScript(seedRandomInitScript, RANDOM_SEED);
+  // Lets the contrast check read canvas pixels (WebGL included) and see the
+  // text drawn on a 2D canvas.
+  await context.addInitScript(canvasRecorderInitScript);
   const page = await context.newPage();
   const errors = collectErrors(page, origin);
   const failures = [];
