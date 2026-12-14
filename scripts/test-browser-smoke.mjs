@@ -396,7 +396,10 @@ const META_PAGES = [
       await rail('analysis').click();
       await page.waitForFunction(() => location.hash === '#analysis', null, { timeout: 3000 })
         .catch(() => { throw new AssertionFailure('clicking Analysis in the rail did not set #analysis'); });
-      assert((await rail('analysis').getAttribute('aria-current')) === 'true', 'the rail does not mark Analysis as current');
+      // The page shows a field on the hashchange event, which the browser fires
+      // after location.hash has already changed: wait for the mark, do not read it at once.
+      await page.locator('.tp-rail a.sj-link[href="#analysis"][aria-current="true"]').waitFor({ timeout: 3000 })
+        .catch(() => { throw new AssertionFailure('the rail does not mark Analysis as current'); });
       assert((await page.locator('.tp-field:not([hidden])').count()) === 1, 'more than one field is shown');
       const hrefs = await shown().evaluateAll((as) => as.map((a) => a.getAttribute('href').slice(2, -5)));
       assert(hrefs.length === analysis.topics.length && hrefs.every((h) => analysis.topics.includes(h)),
@@ -410,7 +413,8 @@ const META_PAGES = [
       await page.waitForFunction(() => location.hash === '#number-theory', null, { timeout: 3000 });
       await page.goBack();
       await page.waitForFunction(() => location.hash === '#analysis', null, { timeout: 3000 });
-      assert((await rail('analysis').getAttribute('aria-current')) === 'true', 'Back did not return the rail to Analysis');
+      await page.locator('.tp-rail a.sj-link[href="#analysis"][aria-current="true"]').waitFor({ timeout: 3000 })
+        .catch(() => { throw new AssertionFailure('Back did not return the rail to Analysis'); });
       // The filter searches every field, by keyboard: "/" focuses it, Escape clears it.
       await page.keyboard.press('/');
       await page.keyboard.type('galois');
