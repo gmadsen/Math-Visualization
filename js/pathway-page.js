@@ -27,7 +27,10 @@
   }
   function typeset(el) {
     if (!el) return;
-    if (typeof window.renderMathInElement !== 'function') { setTimeout(function () { typeset(el); }, 60); return; }
+    if (typeof window.renderMathInElement !== 'function') {
+      setTimeout(function () { typeset(el); scheduleRefit(); }, 60);
+      return;
+    }
     window.renderMathInElement(el, {
       delimiters: [
         { left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false },
@@ -98,7 +101,9 @@
   function tiersOf(id) { stateOf(id); return stateCache.get(id); }
 
   // ---------- page state ----------
-  var S = { goal: null, route: null, open: new Set(), selected: null, query: '' };
+  // fitted: the open topics are still the ones fitRoute chose; once the
+  // reader opens, closes or chooses something, a refit would undo it.
+  var S = { goal: null, route: null, open: new Set(), selected: null, query: '', fitted: false };
 
   function readStoredGoal() { try { return localStorage.getItem(GOAL_KEY); } catch (e) { return null; } }
   function storeGoal(id) { try { localStorage.setItem(GOAL_KEY, id); } catch (e) { /* private mode */ } }
@@ -311,6 +316,17 @@
       renderRoute(next);
     }
   }
+  // The web font and KaTeX arrive after the first fit and change row heights,
+  // as does resizing the window: fit again while the fit is still the page's.
+  var refitTimer = null;
+  function scheduleRefit() {
+    clearTimeout(refitTimer);
+    refitTimer = setTimeout(function () {
+      if (S.fitted && S.route) fitRoute(core.nextStep(S.route.order, stateOf));
+    }, 100);
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleRefit);
+  window.addEventListener('resize', scheduleRefit);
   function goalBottom() {
     var g = document.querySelector('.pw-terminus');
     return g ? g.getBoundingClientRect().bottom + window.scrollY : 0;
@@ -326,6 +342,7 @@
     storeGoal(id);
     var next = render();
     fitRoute(next);
+    S.fitted = true;
     if (S.selected) reveal(S.selected, false);
     updateHistoryLink();
     if (opts.url) syncUrl(opts.url === 'push');
@@ -342,6 +359,7 @@
   function reveal(id, focus) {
     var gi = groupOf(id);
     if (gi >= 0) S.open.add(gi);
+    S.fitted = false;
     S.selected = id;
     if (S.query && !fold(info.get(id).title).includes(fold(S.query))) { S.query = ''; $('pw-find').value = ''; }
     render();
@@ -381,6 +399,7 @@
     var t = ev.target.closest && ev.target.closest('[data-act]');
     if (!t || !$('pw').contains(t)) return;
     var act = t.getAttribute('data-act'), id = t.getAttribute('data-id');
+    S.fitted = false;
     if (act === 'group') {
       var gi = +t.getAttribute('data-group');
       if (S.open.has(gi)) S.open.delete(gi); else S.open.add(gi);
@@ -409,6 +428,7 @@
   });
 
   $('pw-open-all').addEventListener('click', function () {
+    S.fitted = false;
     var all = S.route.groups.every(function (g, i) { return S.open.has(i); });
     S.open = all ? new Set() : new Set(S.route.groups.map(function (g, i) { return i; }));
     renderRoute(core.nextStep(S.route.order, stateOf));
