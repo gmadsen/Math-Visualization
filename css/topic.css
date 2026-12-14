@@ -427,8 +427,9 @@ html[data-view] main .widget.quiz{display:block!important}
 
 /* Quiz beside the text, from 1360px (BESIDE_MIN_PX in js/display-prefs.js):
    the column keeps its width and each section's quizzes hang in a pane right
-   of it, the full height of the section, whose inner box stays in view while
-   the section scrolls. Below 1700px the rail is tucked away (the Contents
+   of it, reaching from the start of the stretch the quiz covers to past the
+   end of its section (js/reading-view.js sets both ends and shows one pane at
+   a time), whose inner box stays in view while that stretch scrolls. Below 1700px the rail is tucked away (the Contents
    button opens it over the page); from 1700px rail, column and pane all fit. */
 @media (min-width:1360px){
   html[data-view="beside"]{
@@ -442,6 +443,7 @@ html[data-view] main .widget.quiz{display:block!important}
   .quiz-pane-inner{position:sticky;top:calc(var(--toc-h,3.2rem) + 1rem);
     max-height:calc(100vh - var(--toc-h,3.2rem) - 2rem);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
   .quiz-pane .widget.quiz{margin:0 0 1rem;font-size:.95rem}
+  .quiz-pane.is-off{visibility:hidden}
 }
 @media (min-width:1360px) and (max-width:1699px){
   html[data-view="beside"] aside.sidetoc{display:none}
@@ -455,13 +457,14 @@ html[data-view] main .widget.quiz{display:block!important}
   html[data-view="beside"]:not([data-hide-rail]) :is(main,.page-end){margin-left:calc(var(--frame-left) + var(--rail-w) + var(--rail-gap))}
 }
 
-/* Quizzes only: the title, then each section's heading, a link back to its
-   text and its quizzes. Nothing else of the section is shown. */
+/* Quizzes only: the title, then each section that owns a quiz: its heading,
+   a link back to its text and its quizzes. Nothing else is shown. */
 .mv-read-link{display:none}
 html[data-view="quiz"] .mv-read-link{display:block;margin:-.6rem 0 1.2rem;font-size:.95rem;font-style:italic}
 html[data-view="quiz"] .mv-read-link a{color:var(--mute)}
 html[data-view="quiz"] .mv-read-link a:hover{color:var(--ink)}
 html[data-view="quiz"] main > :not(section):not(.page-field),
 html[data-view="quiz"] main > .hero > :not(h1),
-html[data-view="quiz"] main > section:not(.hero) > :not(h2):not(.quiz):not(.mv-read-link){display:none!important}
+html[data-view="quiz"] main > section:not(.hero) > :not(h2):not(.quiz):not(.mv-read-link),
+html[data-view="quiz"] main > section:not(.hero):not(:has(.quiz)){display:none!important}
 html[data-view="quiz"] main > section:not(.hero){margin-top:3rem}

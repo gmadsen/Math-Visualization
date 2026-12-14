@@ -79,10 +79,14 @@
       var id = q.getAttribute('data-concept');
       if (!id) continue;
       if (!isMastered(id)) {
+        // In the quiz-beside view a quiz is shown in a pane while the reader
+        // is in the stretch it covers (js/reading-view.js): go to its section.
+        var beside = document.documentElement.getAttribute('data-view') === 'beside';
+        var target = beside ? (q.closest('main > section') || q) : q;
         try {
-          q.scrollIntoView({ behavior: scrollBehavior(), block: 'center' });
+          target.scrollIntoView({ behavior: scrollBehavior(), block: beside ? 'start' : 'center' });
         } catch (_) {
-          q.scrollIntoView();
+          target.scrollIntoView();
         }
         flashHighlight(q);
         return true;

@@ -129,7 +129,9 @@
       const threshold = 140;
       let activeLink = sections[0].a;
       for(const {a, s} of sections){
-        if(s.getBoundingClientRect().top <= threshold) activeLink = a;
+        // A section the view hides (Quizzes only) has an empty box at the top.
+        const r = s.getBoundingClientRect();
+        if(r.height && r.top <= threshold) activeLink = a;
       }
       if(activeLink.classList.contains('active')) return;
       links.forEach(x => x.classList.remove('active'));
