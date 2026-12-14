@@ -137,6 +137,20 @@ html[data-hide-widgets]:not([data-hide-quizzes]) .widget.quiz {
 
 /* ---------- 1. Typography ---------- */
 
+/* KaTeX_Main has no accented letters, so without this a title's "è" (Adèles)
+ * or "ő" (Erdős) comes from whatever serif the machine has, at another size
+ * and weight. These are KaTeX_Main's own letters and accents put together as
+ * TeX's \accent does (scripts/build-display-accents-font.py); the face is
+ * fetched only by a page whose titles use one. */
+@font-face {
+  font-family: 'Notebook Display Accents';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/display-accents/display-accents.woff2) format('woff2');
+  unicode-range: U+00C0-017F;
+}
+
 :root {
   --font-body:    'Iowan Old Style', 'Charter', 'Source Serif 4', 'Source Serif Pro', Georgia, 'Times New Roman', serif;
   --font-display: system-ui, -apple-system, BlinkMacSystemFont, 'Inter', 'Inter Tight', 'Segoe UI', Roboto, sans-serif;
@@ -144,9 +158,10 @@ html[data-hide-widgets]:not([data-hide-quizzes]) .widget.quiz {
   /* Headings in the mathematics' own face. KaTeX_Main is Computer Modern,
    * declared by the KaTeX stylesheet every page already loads, so its font
    * files come from wherever KaTeX's do and offline / file:// behave as the
-   * maths does. The fallbacks are other Computer Modern builds, then a book
-   * serif, for while the font loads or if KaTeX's CSS is unreachable. */
-  --font-math-display: KaTeX_Main, 'Latin Modern Roman', 'CMU Serif', Georgia, 'Times New Roman', serif;
+   * maths does. Its accented letters come from the face above. The fallbacks
+   * are other Computer Modern builds, then a book serif, for while the font
+   * loads or if KaTeX's CSS is unreachable. */
+  --font-math-display: KaTeX_Main, 'Notebook Display Accents', 'Latin Modern Roman', 'CMU Serif', Georgia, 'Times New Roman', serif;
 
   /* 7th accent — disambiguates Mathematical physics from Analysis (which both
    * mapped to --pink in the original 6-color palette). Defined here so the
