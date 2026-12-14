@@ -446,16 +446,14 @@ const META_PAGES = [
     },
   },
   {
+    // The reader's question answered on load, then a reader's path with real
+    // mouse and keyboard: "n" to the next concept, its details, a concept it
+    // needs; marking one mastered and undoing it; the goal picker (a field,
+    // then a goal); Back to the previous goal; the erase confirmation; the
+    // goal kept on a bare visit; a ?capstone= deep link. Ends with a concept
+    // chosen, so the theme check covers its details.
     page: 'pathway.html',
-    check: async (page) => {
-      await page.locator('g.nodebox').first().waitFor({ timeout: 8000 });
-      const before = await page.locator('#dag').innerHTML();
-      // The capstone picker is a katex-select: choose a different goal.
-      await page.locator('.ks-button').first().click();
-      await page.locator('.ks-popup.ks-open .ks-option:not(.ks-selected)').nth(3).click();
-      await waitForChange(page, () => page.locator('#dag').innerHTML(), before, 'pathway DAG after picking another capstone');
-      assert((await page.locator('g.nodebox').count()) > 0, 'pathway shows no nodes after changing goal');
-    },
+    check: pathwayCheck,
   },
   {
     page: 'search.html',
@@ -614,6 +612,7 @@ const META_PAGES = [
 const PHONE_VIEWPORT = { width: 390, height: 844 };
 const PHONE_PAGES = [
   { page: 'quantum-information.html', phone: true, check: phoneBarCheck },
+  { page: 'pathway.html', phone: true, meta: true, check: pathwayPhoneCheck },
 ];
 
 async function phoneBarCheck(page) {
@@ -661,6 +660,133 @@ async function phoneBarCheck(page) {
   await page.touchscreen.tap(8, 600);
   await page.waitForTimeout(100);
   assert(await panel.isHidden(), 'a tap outside did not close the "more" panel');
+}
+
+// pathway.html (see its PAGES entry).
+async function pathwayCheck(page) {
+  const terminus = page.locator('.pw-terminus .pw-row');
+  await terminus.waitFor({ timeout: 8000 });
+  const shown = (sel) => page.evaluate((s) => {
+    const el = document.querySelector(s);
+    if (!el) return false;
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth;
+  }, sel);
+  // On load, without scrolling: the goal, the progress, the next concept with
+  // its link, and the goal at the end of the route.
+  for (const [sel, what] of [['#pw-goal-title', 'the goal'], ['#pw-progress-text', 'the progress'],
+    ['#pw-next-body .pw-primary', 'the link to the next concept'], ['.pw-terminus .pw-row', "the goal's row in the route"]]) {
+    assert(await shown(sel), `${what} is not on screen at load`);
+  }
+  const studyHref = await page.locator('#pw-next-body .pw-primary').getAttribute('href');
+  assert(/^\.\/[a-z0-9-]+\.html#/.test(studyHref), `the next concept's link is ${studyHref}, not a topic page section`);
+  const title = () => page.locator('#pw-goal-title').innerText();
+  const progress = () => page.locator('#pw-progress-text').innerText();
+  const firstGoal = await title();
+  assert(/^0 of \d+ concepts mastered/.test(await progress()), `progress at load reads "${await progress()}"`);
+
+  // "n" chooses the next concept in the route and shows its details.
+  await page.locator('body').click({ position: { x: 5, y: 880 } });
+  await page.keyboard.press('n');
+  const selected = page.locator('.pw-c.is-selected');
+  await selected.locator('.pw-detail:not([hidden])').waitFor({ timeout: 3000 })
+    .catch(() => { throw new AssertionFailure('"n" did not open the next concept\'s details'); });
+  assert(await page.evaluate(() => document.activeElement && document.activeElement.closest('.pw-c.is-selected') !== null),
+    'after "n" focus is not on the chosen concept');
+  // Arrow keys move along the route; Enter chooses.
+  await page.keyboard.press('ArrowDown');
+  const lockedId = await page.evaluate(() => document.activeElement.closest('.pw-c')?.dataset.id || '');
+  assert(lockedId, 'ArrowDown did not move to the next concept row');
+  await page.keyboard.press('Enter');
+  const detail = page.locator(`.pw-c[data-id="${lockedId}"] .pw-detail:not([hidden])`);
+  await detail.waitFor({ timeout: 3000 }).catch(() => { throw new AssertionFailure('Enter on a concept row did not show its details'); });
+  assert((await detail.innerText()).includes('Needs'), 'a concept\'s details do not say what it needs');
+  // A needed concept in the details is chosen with the mouse.
+  const need = detail.locator('.pw-link').first();
+  const needTitle = (await need.innerText()).trim();
+  await need.click();
+  await page.locator('.pw-c.is-selected .pw-ct', { hasText: needTitle }).first().waitFor({ timeout: 3000 })
+    .catch(() => { throw new AssertionFailure(`choosing "${needTitle}" in the details did not select it`); });
+
+  // Marking the next concept mastered without the quiz, then Undo.
+  await page.locator('#pw-next-body [data-act="know"]').click();
+  await waitForChange(page, progress, await progress(), 'progress after "mark it mastered"').catch(() => {});
+  assert(/^1 of /.test(await progress()), `after marking one concept mastered the progress reads "${await progress()}"`);
+  await page.locator('#pw-status [data-act="undo"]').click();
+  await page.waitForTimeout(100);
+  assert(/^0 of /.test(await progress()), `Undo did not restore the progress: "${await progress()}"`);
+
+  // A topic heading opens and closes its concepts.
+  const head = page.locator('.pw-head').first();
+  const was = await head.getAttribute('aria-expanded');
+  await head.click();
+  assert((await page.locator('.pw-head').first().getAttribute('aria-expanded')) !== was, 'clicking a topic did not open or close it');
+
+  // The goal picker: a field (no more than fifteen), then a goal in it.
+  await page.locator('#pw-change').click();
+  const picker = page.locator('#pw-picker');
+  assert(await picker.isVisible(), 'Change goal did not open the goal picker');
+  const nFields = await picker.locator('.pw-pf').count();
+  assert(nFields > 1 && nFields <= 15, `the picker offers ${nFields} fields`);
+  await picker.locator('.pw-pf', { hasText: 'Analysis' }).click();
+  const goals = picker.locator('.pw-pg');
+  const nGoals = await goals.count();
+  assert(nGoals > 0 && nGoals <= 15, `Analysis offers ${nGoals} goals`);
+  const pick = goals.filter({ hasNotText: 'Your goal now' }).first();
+  const pickTitle = (await pick.locator('.pw-pg-t').innerText()).trim();
+  await pick.click();
+  await waitForChange(page, title, firstGoal, 'the goal after picking another');
+  assert((await title()).trim() === pickTitle, `picked "${pickTitle}", the page shows "${await title()}"`);
+  assert(await picker.isHidden(), 'the picker stayed open after choosing a goal');
+  assert(await shown('.pw-terminus .pw-row'), "the new goal's row is not on screen");
+  // Escape closes the picker and returns focus to its button.
+  await page.locator('#pw-change').click();
+  await page.keyboard.press('Escape');
+  assert(await picker.isHidden(), 'Escape did not close the goal picker');
+  assert(await page.locator('#pw-change').evaluate((b) => b === document.activeElement), 'focus did not return to Change goal');
+
+  // Back returns to the previous goal.
+  await page.goBack();
+  await waitForChange(page, title, pickTitle, 'the goal after Back');
+  assert((await title()) === firstGoal, `Back shows "${await title()}", expected "${firstGoal}"`);
+
+  // Erasing progress asks in the page first; "Keep it" leaves everything.
+  await page.locator('#pw-erase').click();
+  assert(await page.locator('#pw-erase-confirm').isVisible(), 'Erase all progress did not ask first');
+  assert(await page.locator('#pw-erase-yes').isHidden(), 'with nothing mastered, the question still offers to erase');
+  await page.locator('#pw-erase-no').click();
+  assert(await page.locator('#pw-erase-confirm').isHidden(), '"Keep it" did not close the question');
+
+  // The goal survives a bare visit; ?capstone= picks its goal.
+  // load(), not a bare goto: the contrast check runs when this check returns,
+  // and must not sample the page during its fade-in.
+  await load(page, page.url().replace(/\?.*$/, ''));
+  await terminus.waitFor({ timeout: 8000 });
+  assert((await title()) === firstGoal, `a bare visit shows "${await title()}", expected the reader's goal "${firstGoal}"`);
+  await load(page, page.url().replace(/\?.*$/, '') + '?capstone=capstone-residue-theorem');
+  await terminus.waitFor({ timeout: 8000 });
+  assert(/residue theorem/i.test(await title()), `?capstone=capstone-residue-theorem shows "${await title()}"`);
+  await page.locator('.pw-terminus .pw-row').click();
+  await page.locator('.pw-terminus .pw-detail:not([hidden])').waitFor({ timeout: 3000 })
+    .catch(() => { throw new AssertionFailure("clicking the goal's row did not show its details"); });
+}
+
+async function pathwayPhoneCheck(page) {
+  await page.locator('.pw-terminus .pw-row').waitFor({ timeout: 8000 });
+  const m = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
+  assert(m.sw <= m.cw, `pathway is ${m.sw}px wide on a ${m.cw}px phone screen`);
+  await page.locator('#pw-next-body .pw-primary').waitFor({ state: 'visible', timeout: 3000 });
+  await page.locator('#pw-change').tap();
+  await page.locator('.pw-pf').nth(2).tap();
+  await page.locator('.pw-pg').first().tap();
+  await page.locator('#pw-picker').waitFor({ state: 'hidden', timeout: 3000 })
+    .catch(() => { throw new AssertionFailure('choosing a goal on a phone did not close the picker'); });
+  const after = await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
+  assert(after, 'pathway is wider than the phone screen after changing goal');
+  await page.locator('.pw-head').first().tap();
+  await page.locator('.pw-row').first().tap();
+  await page.locator('.pw-detail:not([hidden])').first().waitFor({ timeout: 3000 })
+    .catch(() => { throw new AssertionFailure('tapping a concept on a phone did not show its details'); });
 }
 
 // ---------------------------------------------------------------------------

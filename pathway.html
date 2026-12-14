@@ -1,2104 +1,274 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-display="theme">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Pathways — concept DAG</title>
+<title>Pathway — Interactive Mathematics Notebook</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-<!-- katex-select shim: enhances <select> with KaTeX-bearing options (capstone goal picker) -->
-<script defer src="./js/katex-select.js"></script>
-<link rel="stylesheet" href="./css/theme-light.css">
-<script src="./js/theme-toggle.js"></script>
-<script defer src="./concepts/bundle.js"></script>
-<script defer src="./js/progress.js"></script>
+<script>
+// The topic pages' shared macros (scripts/lib/topic-shell.mjs KATEX_MACROS)
+// and the few more that goal and concept titles use.
+window.MVKatexMacros={
+  '\\Spec':'\\operatorname{Spec}', '\\Gal':'\\operatorname{Gal}', '\\Hom':'\\operatorname{Hom}',
+  '\\tr':'\\operatorname{tr}', '\\ad':'\\operatorname{ad}', '\\ind':'\\operatorname{ind}',
+  '\\hom':'\\operatorname{hom}', '\\Sha':'\\text{Ш}', '\\GL':'\\operatorname{GL}',
+  '\\SL':'\\operatorname{SL}', '\\Frob':'\\operatorname{Frob}'
+};
+</script>
+<link rel="preload" href="./fonts/charis-sil/charis-sil-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./css/topic.css">
 <style>
-  :root{
-    --bg:#0f1218; --panel:#161b24; --panel2:#1c2230;
-    --ink:#e8ecf1; --mute:#9aa4b2; --line:#2a3242;
-    --yellow:#ffd866; --blue:#58c4dd; --green:#83c167;
-    --pink:#e07a5f; --violet:#b39ddb; --cyan:#7de0d6;
-    --orange:#f4a261;
+  /* The page: where the reader stands (goal, progress, the next concept) in a
+     column that stays in view, beside the route to the goal. The bar, type,
+     palette and themes are the topic pages' (css/topic.css, notebook.css). */
+  main.pw{display:grid;grid-template-columns:minmax(0,24rem) minmax(0,1fr);column-gap:3.5rem;align-items:start;
+    width:auto;max-width:90rem;margin:0 auto;padding:1.3rem 2rem 4rem}
+  /* Above the route, whose rows are positioned, so the goal picker covers them. */
+  .pw-stand{position:sticky;z-index:5;top:calc(var(--toc-h,3.2rem) + 1.5rem)}
+  main.pw > section{margin-top:0}
+  main.pw p{margin:0}
+  .pw-fail{grid-column:1 / -1;padding:3rem 0;font-size:1.1rem}
+
+  /* ---- Where you stand ---- */
+  main.pw .page-field{padding-top:0;margin-bottom:.5rem}
+  main.pw h1{font-family:var(--font-math-display);font-weight:400;font-size:2.3rem;line-height:1.12;
+    color:var(--heading);margin:0 0 .55rem}
+  .pw-about{margin-top:1.6rem;padding-top:1.1rem;border-top:1px solid var(--line)}
+  .pw-lede{color:var(--lede-ink);font-size:.97rem;line-height:1.5}
+  .pw-goal-row{position:relative;margin:.7rem 0 1.3rem}
+  .pw-label{font-style:italic;color:var(--mute);font-size:.95rem;font-weight:400;margin:0 0 .35rem}
+  .pw-meter{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:.15rem 0 .55rem}
+  .pw-meter::before{content:"";display:block;height:100%;width:var(--done,0%);min-width:0;background:var(--green)}
+  #pw-progress-text{font-size:.98rem;line-height:1.45}
+  #pw-progress-text b{font-weight:700;color:var(--heading)}
+  .pw-status{margin-top:.45rem!important;font-size:.92rem;color:var(--mute)}
+  .pw-status:empty{display:none}
+  .pw-next{margin-top:1.6rem;padding-top:1.1rem;border-top:1px solid var(--line)}
+  .pw-next-title{font-family:var(--font-math-display);font-size:1.5rem;line-height:1.2}
+  .pw-next-title a{color:var(--heading);text-decoration:none}
+  .pw-next-title a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+  .pw-next-where{color:var(--mute);font-style:italic;margin:.2rem 0 .5rem!important;font-size:.95rem}
+  .pw-next-blurb{font-size:.97rem;line-height:1.5}
+  .pw-next-done{font-size:1rem;line-height:1.5}
+  .pw-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem}
+  main.pw .pw-btn{display:inline-flex;align-items:center;background:transparent;color:var(--ink);border:1px solid var(--line);
+    border-radius:6px;padding:.32rem .75rem;font:inherit;font-size:.93rem;line-height:1.3;text-decoration:none;cursor:pointer}
+  main.pw .pw-btn:hover{background:var(--panel2)}
+  main.pw .pw-primary{background:var(--yellow);border-color:var(--yellow);color:var(--bg)}
+  main.pw .pw-primary:hover{background:color-mix(in srgb,var(--yellow) 85%,var(--ink))}
+  main.pw .pw-quiet{border-color:transparent;color:var(--mute);padding-left:.4rem;padding-right:.4rem}
+  main.pw .pw-quiet:hover{color:var(--ink)}
+  .pw-more{margin-top:1.8rem;padding-top:.9rem;border-top:1px solid var(--line);font-size:.92rem}
+  .pw-more ul{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+  main.pw .pw-link-btn{background:none;border:0;padding:0;font:inherit;color:var(--mute);cursor:pointer;
+    text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--mute) 45%,transparent);text-underline-offset:.18em}
+  main.pw .pw-link-btn:hover,.pw-more a:hover{color:var(--ink);background:none}
+  .pw-more a{color:var(--mute);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--mute) 45%,transparent);text-underline-offset:.18em}
+  .pw-status .pw-link-btn{color:var(--ink)}
+  .pw-erase-wrap{margin-top:.9rem}
+  .pw-erase-box{margin-top:.5rem;padding:.7rem .85rem;border-radius:6px;background:var(--bad-bg);color:var(--bad-ink);line-height:1.45}
+  .pw-erase-box .pw-actions{margin-top:.6rem}
+  main.pw .pw-danger{border-color:var(--pink);color:var(--bad-ink)}
+  main.pw .pw-danger:hover{background:color-mix(in srgb,var(--pink) 18%,transparent)}
+
+  /* ---- The goal picker: a field, then a goal in it ---- */
+  .pw-picker{position:absolute;z-index:30;top:calc(100% + .45rem);left:0;width:min(48rem,calc(100vw - 3rem));
+    display:grid;grid-template-columns:17rem minmax(0,1fr);gap:.5rem;padding:.6rem;
+    background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 14px 40px color-mix(in srgb,var(--bg) 70%,transparent)}
+  .pw-picker[hidden], main.pw .pw-btn[hidden]{display:none}
+  .pw-picker ul{list-style:none;margin:0;padding:0}
+  .pw-pick-head{grid-column:1 / -1;margin:.2rem .5rem .3rem!important;color:var(--mute);font-style:italic;font-size:.92rem}
+  main.pw .pw-pf{display:flex;align-items:center;gap:.6rem;width:100%;background:none;border:0;border-radius:6px;
+    padding:.38rem .6rem;font:inherit;font-size:.95rem;color:var(--ink);text-align:left;cursor:pointer}
+  main.pw .pw-pf:hover{background:var(--panel2)}
+  main.pw .pw-pf[aria-pressed="true"]{background:var(--panel2);box-shadow:inset 3px 0 0 var(--accent)}
+  .pw-pf-dot{width:.55rem;height:.55rem;border-radius:50%;background:var(--accent);flex:none}
+  .pw-pf-n{margin-left:auto;color:var(--mute);font-size:.85rem;font-variant-numeric:tabular-nums}
+  .pw-pick-goals{border-left:1px solid var(--line);padding-left:.5rem!important;display:grid;align-content:start;gap:.1rem}
+  main.pw .pw-pg{display:block;width:100%;background:none;border:0;border-radius:6px;padding:.45rem .7rem;
+    font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+  main.pw .pw-pg:hover{background:var(--panel2)}
+  main.pw .pw-pg[aria-current]{background:var(--panel2)}
+  .pw-pg-t{display:block;font-family:var(--font-math-display);font-size:1.08rem;line-height:1.3}
+  .pw-pg-m{display:block;color:var(--mute);font-size:.86rem}
+
+  /* ---- The route: a line of topics ending at the goal ---- */
+  .pw-route-hd{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:1rem;row-gap:.4rem;margin:0 0 .5rem}
+  main.pw .pw-route h2{font-family:var(--font-math-display);font-weight:400;font-size:1.55rem;line-height:1.2;color:var(--heading);margin:0;padding:0;border:0}
+  #pw-route-sum{color:var(--mute)}
+  .pw-tools{margin-left:auto;display:flex;align-items:center;gap:.6rem}
+  main.pw #pw-find{width:12.5rem;background:var(--inset);color:var(--ink);border:1px solid var(--line);border-radius:6px;
+    padding:.3rem .6rem;font:inherit;font-size:.93rem}
+  #pw-find::placeholder{color:var(--mute);opacity:1}
+  #pw-find-count{color:var(--mute);font-size:.9rem}
+  #pw-find-count:empty{display:none}
+  ol.pw-line,ol.pw-concepts{list-style:none;margin:0;padding:0}
+  .pw-stop{position:relative}
+  /* The line runs from each topic's station to the next, and stops at the goal. */
+  .pw-stop:not(.pw-terminus)::before{content:"";position:absolute;left:calc(.65rem - 1px);top:.85rem;bottom:-.85rem;width:2px;background:var(--line)}
+  main.pw .pw-head{position:relative;display:flex;align-items:center;gap:.75rem;width:100%;background:none;border:0;border-radius:6px;
+    padding:.1rem .5rem .1rem 0;font:inherit;font-size:.97rem;line-height:1.25;color:var(--ink);text-align:left;cursor:pointer}
+  main.pw .pw-head:hover{background:var(--panel)}
+  .pw-station{flex:none;width:.9rem;height:.9rem;margin-left:.2rem;border-radius:50%;border:2px solid var(--mute);background:var(--bg)}
+  .pw-station.is-part{background:linear-gradient(90deg,var(--green) 50%,var(--bg) 50%);border-color:var(--green)}
+  .pw-station.is-done{background:var(--green);border-color:var(--green)}
+  .pw-topic{flex:1;min-width:0;font-family:var(--font-math-display);font-size:1.06rem}
+  .pw-cont{font-family:var(--font-body);font-style:italic;color:var(--mute);font-size:.88rem}
+  .pw-marks{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:3px;max-width:13rem}
+  .pw-m{width:8px;height:8px;border-radius:50%;box-sizing:border-box}
+  .pw-m.is-mastered{background:var(--green)}
+  .pw-m.is-ready{border:2px solid var(--yellow)}
+  .pw-m.is-locked{border:1.5px solid var(--mute);transform:scale(.8)}
+  .pw-count{flex:none;min-width:8.4rem;text-align:right;color:var(--mute);font-size:.9rem;font-variant-numeric:tabular-nums}
+  .pw-group{padding:0 0 .35rem 1.75rem}
+  .pw-topic-link{margin:.15rem 0 .2rem .5rem!important;font-size:.88rem;color:var(--mute)}
+  .pw-topic-link a{color:var(--mute)}
+  .pw-topic-link a:hover{color:var(--ink)}
+  main.pw .pw-row{display:flex;align-items:flex-start;gap:.6rem;width:100%;background:none;border:0;border-radius:6px;
+    padding:.2rem .5rem;font:inherit;font-size:.97rem;line-height:1.4;color:var(--ink);text-align:left;cursor:pointer}
+  main.pw .pw-row:hover{background:var(--panel)}
+  .pw-c.is-selected > .pw-row{background:var(--panel2)}
+  .pw-ct{flex:1;min-width:0}
+  .pw-ico{flex:none;width:1rem;height:1rem;margin-top:.18em;overflow:visible}
+  .pw-ico.is-mastered circle{fill:var(--green)}
+  .pw-ico.is-mastered path{fill:none;stroke:var(--on-accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .pw-ico.is-ready circle{fill:none;stroke:var(--yellow);stroke-width:2}
+  .pw-ico.is-ready .dot{fill:var(--yellow);stroke:none}
+  .pw-ico.is-locked :is(rect,path){fill:none;stroke:var(--mute);stroke-width:1.5}
+  .pw-tag{flex:none;font-size:.86rem;font-style:italic;color:var(--mute);white-space:nowrap;margin-top:.08em}
+  .pw-tag.is-mastered{color:color-mix(in srgb,var(--green) var(--accent-text-mix),var(--ink))}
+  .pw-tag.is-ready{color:color-mix(in srgb,var(--yellow) var(--accent-text-mix),var(--ink))}
+  .pw-tag.is-next{font-style:normal;border:1px solid var(--yellow);border-radius:999px;padding:0 .5rem;
+    color:color-mix(in srgb,var(--yellow) var(--accent-text-mix),var(--ink))}
+  .pw-head .pw-tag.is-next{margin-top:0}
+  .pw-terminus{margin-top:.15rem}
+  .pw-terminus .pw-row{padding-left:0;align-items:center}
+  .pw-goal-ico{width:1.3rem;height:1.3rem;margin:0}
+  .pw-goal-ico circle{fill:var(--bg);stroke:var(--heading);stroke-width:1.6}
+  .pw-goal-ico .dot{fill:var(--heading);stroke:none}
+  .pw-goal-label{font-style:italic;color:var(--mute);font-size:.95rem}
+  .pw-terminus .pw-ct{font-family:var(--font-math-display);font-size:1.15rem;color:var(--heading)}
+  .pw-detail{margin:.15rem 0 .7rem 1.6rem;padding:.75rem 1rem .85rem;background:var(--panel);border-radius:0 8px 8px 0;
+    border-left:2px solid var(--line);font-size:.95rem;line-height:1.5}
+  .pw-c.is-ready > .pw-detail{border-left-color:var(--yellow)}
+  .pw-c.is-mastered > .pw-detail{border-left-color:var(--green)}
+  .pw-terminus .pw-detail{margin-left:1.9rem}
+  .pw-d-state{font-style:italic;color:var(--mute);margin-bottom:.3rem!important}
+  .pw-d-lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.4rem 1.5rem;margin-top:.7rem}
+  .pw-d-lists h4{margin:0 0 .15rem;font-family:var(--font-body);font-size:.9rem;font-weight:400;font-style:italic;color:var(--mute)}
+  .pw-d-lists ul{list-style:none;margin:0;padding:0}
+  main.pw .pw-link{display:inline-flex;align-items:flex-start;gap:.45rem;background:none;border:0;padding:.08rem 0;
+    font:inherit;color:var(--ink);text-align:left;cursor:pointer;line-height:1.4}
+  main.pw .pw-link:hover span{text-decoration:underline;text-underline-offset:.18em}
+  .pw-link .pw-ico{width:.85rem;height:.85rem;margin-top:.25em}
+
+  main.pw :is(button,a,input):focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+  .pw-sr,.pw-offscreen{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  html[data-theme="contrast"] .pw-detail{border:1px solid var(--line)}
+
+  @media (max-width:1023px){
+    /* One column: goal, progress and next, then the route, then the rest. */
+    main.pw{display:flex;flex-direction:column;padding:1rem 1.1rem 3rem}
+    .pw-stand{display:contents}
+    .pw-route{order:1;margin-top:2.2rem!important}
+    .pw-about,.pw-more{order:2}
+    .pw-picker{position:static;width:auto;grid-template-columns:1fr;margin-top:.5rem}
+    .pw-pick-goals{border-left:0;border-top:1px solid var(--line);padding:.4rem 0 0!important}
   }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
-    font-size:16px;line-height:1.55}
-  a{color:var(--blue)}
-  main{max-width:1200px;margin:0 auto;padding:2.4rem 1.2rem 5rem}
-  h1{font-size:1.9rem;margin:0 0 .3rem;color:var(--heading);letter-spacing:-0.01em}
-  .sub{color:var(--mute);margin:0 0 1.4rem}
-  .back{display:inline-block;color:var(--mute);text-decoration:none;margin-bottom:1.2rem;font-size:.9rem}
-  .back:hover{color:var(--yellow)}
-  .bar{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;
-    background:var(--panel);border:1px solid var(--line);border-radius:8px;
-    padding:.7rem .9rem;margin-bottom:1.2rem;position:relative}
-  .bar label{color:var(--mute);font-size:.88rem}
-  select,button,input[type="text"]{background:var(--panel2);color:var(--ink);border:1px solid var(--line);
-    border-radius:6px;padding:.4rem .6rem;font-family:inherit;font-size:.92rem;cursor:pointer}
-  input[type="text"]{cursor:text}
-  button:hover{background:var(--hover)}
-  button[disabled]{opacity:.5;cursor:not-allowed}
-  button[disabled]:hover{background:var(--panel2)}
-  .search-wrap{display:inline-flex;align-items:center;gap:.4rem}
-  #search{min-width:140px;max-width:220px}
-  .match-count{color:var(--mute);font-size:.82rem;min-width:70px}
-  .chip{background:var(--panel2);color:var(--ink);border:1px solid var(--line);
-    border-radius:999px;padding:.25rem .7rem;font-size:.82rem;cursor:pointer;
-    display:inline-flex;align-items:center;gap:.35rem}
-  .chip:hover:not([disabled]){background:var(--hover);border-color:var(--yellow)}
-  .chip[disabled]{opacity:.6;cursor:default}
-  .chip b{color:var(--yellow)}
-  .legend{display:flex;gap:.8rem;flex-wrap:wrap;color:var(--mute);font-size:.85rem;margin-left:auto}
-  .legend span{display:inline-flex;align-items:center;gap:.35rem}
-  .sw{width:12px;height:12px;border-radius:3px;display:inline-block;border:1px solid var(--line)}
-  .sw.ready{background:var(--yellow)}
-  .sw.mastered{background:var(--green)}
-  .sw.locked{background:var(--panel2)}
-  .sw.hard{background:var(--violet)}
-  .section-legend{display:flex;gap:.7rem;flex-wrap:wrap;color:var(--mute);font-size:.8rem;
-    width:100%;padding-top:.5rem;border-top:1px dashed var(--line);margin-top:.3rem}
-  .section-legend span{display:inline-flex;align-items:center;gap:.3rem}
-  .section-legend .sw{width:10px;height:10px;border-radius:2px}
-  .zoom-btns{display:inline-flex;gap:.25rem}
-  .zoom-btns button{padding:.3rem .55rem;font-size:.82rem;min-width:32px}
-  .help-btn{padding:.35rem .6rem;font-weight:600;line-height:1}
-  .help-panel{position:absolute;top:100%;right:.4rem;margin-top:.3rem;z-index:10;
-    background:var(--panel);border:1px solid var(--line);border-radius:8px;
-    padding:.8rem 1rem;min-width:260px;box-shadow:0 8px 24px rgba(0,0,0,.5);
-    font-size:.86rem;color:var(--ink)}
-  .help-panel h2{margin:0 0 .4rem;color:var(--yellow);font-size:.9rem;font-weight:600;letter-spacing:normal}
-  .help-panel dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.25rem .6rem}
-  .help-panel dt{color:var(--mute);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
-    font-size:.82rem;white-space:nowrap}
-  .help-panel dd{margin:0;color:var(--ink)}
-  .stage{background:var(--panel);border:1px solid var(--line);border-radius:10px;
-    padding:.6rem;overflow:hidden;position:relative;cursor:grab;
-    user-select:none;-webkit-user-select:none}
-  .stage.dragging{cursor:grabbing}
-  svg.dag{display:block;margin:0 auto;background:transparent;touch-action:none}
-  .nodebox{cursor:pointer}
-  .nodebox rect.node-bg{stroke:var(--line);stroke-width:1.2;fill:var(--panel2);
-    transition:fill 150ms ease, stroke 150ms ease}
-  .nodebox text{fill:var(--ink);font-size:13px;pointer-events:none}
-  .nodebox .sub{fill:var(--mute);font-size:11px}
-  /* Title is rendered into a <foreignObject> so KaTeX inline math (e.g.
-     $\Omega^1$, $\mathcal{P}(C)$) typesets — SVG <text> can't host KaTeX. */
-  .nodebox foreignObject.nodelbl-fo{pointer-events:none}
-  .nodebox .nodelbl{font-size:13px;color:var(--ink);line-height:1.15;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:inherit}
-  .nodebox .nodelbl .katex{font-size:1em}
-  .nodebox.ready rect.node-bg{stroke:var(--yellow)}
-  .nodebox.ready text{fill:var(--yellow)}
-  .nodebox.ready .nodelbl{color:var(--yellow)}
-  .nodebox.mastered rect.node-bg{fill:color-mix(in srgb, var(--green) 18%, transparent);stroke:var(--green)}
-  .nodebox.mastered text{fill:var(--green)}
-  .nodebox.mastered .nodelbl{color:var(--green)}
-  .nodebox.hard rect.node-bg{stroke:var(--violet);stroke-width:2}
-  .nodebox.hard.mastered rect.node-bg{fill:color-mix(in srgb, var(--violet) 18%, transparent)}
-  .nodebox.locked rect.node-bg{opacity:.6}
-  .nodebox.goal rect.node-bg{stroke-width:2.4}
-  .nodebox:hover rect.node-bg{fill:var(--hover)}
-  .nodebox.match rect.node-bg{filter:drop-shadow(0 0 8px var(--yellow))}
-  .nodebox.dim{opacity:.25}
-  /* Keyboard focus ring for nodebox elements (a11y: nodes are tabindex=0
-     role=button so Tab order reaches the DAG and Enter/Space activates a
-     node, mirroring a click). The ring is layered as a separate :focus-visible
-     border (no shadow leak into adjacent nodes) and avoids compounding with
-     `.match`'s drop-shadow or `.goal`'s stroke. */
-  .nodebox:focus{outline:none}
-  .nodebox:focus-visible rect.node-bg{
-    stroke:var(--cyan);stroke-width:2;stroke-dasharray:4 2;
+  @media (max-width:600px){
+    main.pw h1{font-size:1.9rem}
+    .pw-marks{display:none}
+    .pw-count{min-width:0}
+    .pw-tools{margin-left:0;width:100%}
+    main.pw #pw-find{flex:1;width:auto;min-width:0}
+    .pw-group{padding-left:1rem}
+    .pw-detail{margin-left:.4rem}
+    main.pw :is(.pw-head,.pw-row,.pw-pf,.pw-pg){min-height:44px}
   }
-  @keyframes nodepulse{
-    0%   { transform: scale(1); }
-    30%  { transform: scale(1.05); }
-    60%  { transform: scale(1); }
-    100% { transform: scale(1); }
-  }
-  .nodebox.pulse rect.node-bg{
-    animation: nodepulse 0.55s ease-in-out 3;
-    transform-origin:center;transform-box:fill-box;
-    stroke:var(--yellow) !important;stroke-width:3 !important
-  }
-  /* Two mastery rings on the right edge of each node: inner = v1 (green),
-     outer arc = hard (violet). Rendered as SVG circles inside .nodebox. */
-  .ring-v1{fill:none;stroke:var(--line);stroke-width:2}
-  .ring-v1.on{stroke:var(--green)}
-  .ring-hard{fill:none;stroke:var(--line);stroke-width:2;opacity:.55}
-  .ring-hard.on{stroke:var(--violet);opacity:1}
-  /* Outer expert-tier ring (third tier). Drawn only when MVProgress.isMastered
-     (id, 'expert') returns true; gracefully skipped when the API doesn't know
-     about the 'expert' tier yet. */
-  .ring-expert{fill:none;stroke:var(--yellow);stroke-width:2;opacity:.95}
-  /* Section accent stripe on the inside-left edge of each node. */
-  .section-stripe{stroke:none}
-  .edge{fill:none;stroke:color-mix(in srgb, var(--line) 60%, var(--ink) 40%);stroke-width:1.7;opacity:.95}
-  .edge.lit{stroke:var(--violet);stroke-width:2.2;opacity:1}
-  /* Outgoing edges of the selected node — the "this unlocks…" direction. */
-  .edge.lit-out{stroke:var(--cyan);stroke-width:2.2;opacity:1;stroke-dasharray:5 3}
-  .panel-right{background:var(--panel);border:1px solid var(--line);border-radius:10px;
-    padding:1rem 1.1rem;margin-top:1rem}
-  .panel-right h3{margin:.2rem 0 .6rem;color:var(--yellow);font-size:1rem}
-  .panel-right .blurb{color:var(--ink);margin:.3rem 0 .8rem}
-  .panel-right .meta{color:var(--mute);font-size:.85rem;margin:.2rem 0}
-  .pill{display:inline-block;background:var(--panel2);border:1px solid var(--line);
-    border-radius:999px;padding:1px 8px;font-size:.78rem;color:var(--mute);margin-right:4px}
-  /* Clickable pills in the "Unlocks" view — navigate to the dependent concept. */
-  .pill.go{cursor:pointer;margin-bottom:3px;border-color:color-mix(in srgb, var(--cyan) 45%, var(--line));color:var(--ink)}
-  .pill.go:hover,.pill.go:focus-visible{background:color-mix(in srgb, var(--cyan) 16%, var(--panel2));border-color:var(--cyan);outline:none}
-  .row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:.6rem 0}
-  .small{font-size:.85rem;color:var(--mute)}
-  .stats{display:flex;gap:1.2rem;color:var(--mute);font-size:.88rem;flex-wrap:wrap;align-items:center}
-  .stats b{color:var(--heading)}
-  .bytopic{margin-top:.4rem;background:var(--panel);border:1px solid var(--line);
-    border-radius:8px;padding:.4rem .8rem;color:var(--mute);font-size:.85rem}
-  .bytopic summary{cursor:pointer;padding:.2rem 0}
-  .bytopic summary:hover{color:var(--ink)}
-  .bytopic[open] summary{color:var(--ink);margin-bottom:.4rem}
-  .tpbar{display:grid;grid-template-columns:minmax(160px,1fr) 1fr auto;gap:.6rem;
-    align-items:center;padding:.2rem 0;font-size:.84rem}
-  .tpbar .tpname{color:var(--ink)}
-  .tpbar .tpmeter{height:8px;background:var(--panel2);border:1px solid var(--line);
-    border-radius:4px;overflow:hidden;position:relative}
-  .tpbar .tpfill{height:100%;background:var(--green);transition:width 200ms ease}
-  .tpbar .tpcount{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
-  .tpbar.done .tpname{color:var(--green)}
-  @media (max-width: 480px){
-    main{padding:1.4rem .6rem 4rem}
-    .legend{width:100%;margin-left:0}
-    #search{min-width:0;flex:1}
-    .search-wrap{flex:1 1 100%}
-  }
-  /* Mobile drawer: detail panel becomes a bottom sheet on narrow viewports.
-     Desktop layout is untouched (the panel-right rules above still apply). */
-  .drawer-handle{display:none}
-  #detail-backdrop{display:none}
-  @media (max-width: 720px){
-    main{padding-bottom:5.5rem}
-    .panel-right{
-      position:fixed;left:0;right:0;bottom:0;
-      margin:0;border-radius:12px 12px 0 0;
-      border:1px solid var(--line);border-bottom:none;
-      max-height:70vh;overflow-y:auto;
-      transform:translateY(calc(100% - 3rem));
-      transition:transform 260ms ease;
-      z-index:50;box-shadow:0 -8px 24px rgba(0,0,0,.45);
-    }
-    .panel-right.open{transform:translateY(0)}
-    .drawer-handle{
-      display:flex;align-items:center;justify-content:space-between;
-      gap:.6rem;cursor:pointer;margin:-1rem -1.1rem .7rem;padding:.7rem 1.1rem;
-      border-bottom:1px solid var(--line);
-      background:var(--panel);position:sticky;top:0;z-index:1;
-      -webkit-user-select:none;user-select:none;
-    }
-    .drawer-handle .drawer-title{color:var(--yellow);font-weight:600;font-size:.95rem}
-    .drawer-handle .drawer-chevron{color:var(--mute);font-size:1rem;transition:transform 200ms ease}
-    .panel-right.open .drawer-handle .drawer-chevron{transform:rotate(180deg)}
-    #detail-backdrop{
-      display:block;position:fixed;inset:0;background:rgba(0,0,0,.35);
-      opacity:0;pointer-events:none;transition:opacity 200ms ease;z-index:40;
-    }
-    .panel-right.open ~ #detail-backdrop,
-    #detail-backdrop.show{opacity:1;pointer-events:auto}
-  }
-  /* U3: "Why is this locked?" tooltip for locked DAG nodes. Lists up to
-     three unmastered direct prereqs so the learner knows exactly what
-     to tackle next. */
-  .lock-tip{
-    position:fixed;z-index:60;
-    background:var(--panel);border:1px solid var(--line);border-radius:8px;
-    padding:.55rem .7rem;max-width:260px;
-    color:var(--ink);font-size:.84rem;line-height:1.4;
-    box-shadow:0 6px 18px rgba(0,0,0,.45);
-    pointer-events:none;
-  }
-  .lock-tip .lock-tip-hd{
-    color:var(--yellow);font-weight:600;font-size:.82rem;margin-bottom:.25rem;
-    display:flex;align-items:center;gap:.35rem;
-  }
-  .lock-tip .lock-tip-list{color:var(--ink)}
-  .lock-tip .lock-tip-more{color:var(--mute)}
-  /* F1: Filter bar — a collapsible row of section / state / level chips
-     below the main toolbar. Non-active-state chip toggles don't mutate the
-     DOM (avoid re-rendering); they only set CSS classes via applyFilters(). */
-  .filterbar{background:var(--panel);border:1px solid var(--line);border-radius:8px;
-    padding:.5rem .8rem;margin-bottom:1.2rem;position:relative}
-  .filterbar[hidden]{display:none}
-  .filterbar .fb-row{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;
-    padding:.25rem 0}
-  .filterbar .fb-row + .fb-row{border-top:1px dashed var(--line);margin-top:.25rem;padding-top:.45rem}
-  .filterbar .fb-label{color:var(--mute);font-size:.78rem;min-width:68px;
-    text-transform:uppercase;letter-spacing:.04em}
-  .filterbar .fb-reset{margin-left:auto;background:transparent;border:none;
-    color:var(--mute);font-size:.82rem;cursor:pointer;padding:.2rem .4rem}
-  .filterbar .fb-reset:hover{color:var(--yellow)}
-  .filterbar .fb-reset[disabled]{opacity:.4;cursor:default}
-  .fchip{background:var(--panel2);color:var(--ink);border:1px solid var(--line);
-    border-radius:999px;padding:.18rem .6rem;font-size:.8rem;cursor:pointer;
-    display:inline-flex;align-items:center;gap:.3rem;user-select:none;
-    transition:border-color 150ms ease, background 150ms ease}
-  .fchip:hover{background:var(--hover)}
-  .fchip.active{color:var(--bg);font-weight:600}
-  .fchip[data-kind="section"] i{width:8px;height:8px;border-radius:2px;
-    display:inline-block;background:var(--col,var(--mute))}
-  .fchip[data-kind="section"].active{background:var(--col,var(--yellow));
-    border-color:var(--col,var(--yellow))}
-  .fchip[data-kind="state"].active.all    { background:var(--ink);   border-color:var(--ink) }
-  .fchip[data-kind="state"].active.locked { background:var(--mute);  border-color:var(--mute) }
-  .fchip[data-kind="state"].active.ready  { background:var(--yellow);border-color:var(--yellow) }
-  .fchip[data-kind="state"].active.mastered{background:var(--green); border-color:var(--green) }
-  .fchip[data-kind="state"].active.hard   { background:var(--violet);border-color:var(--violet) }
-  .fchip[data-kind="state"].active.expert { background:var(--yellow);border-color:var(--yellow) }
-  .fchip[data-kind="level"].active{background:var(--blue);border-color:var(--blue)}
-  .filter-toggle{background:var(--panel2);border:1px solid var(--line);
-    color:var(--mute);border-radius:6px;padding:.35rem .6rem;font-size:.85rem;
-    cursor:pointer;display:inline-flex;align-items:center;gap:.35rem}
-  .filter-toggle:hover{color:var(--ink);background:var(--hover)}
-  .filter-toggle.has-active{color:var(--yellow);border-color:var(--yellow)}
-  .filter-toggle .fb-chev{transition:transform 150ms ease;font-size:.75rem}
-  .filter-toggle[aria-expanded="true"] .fb-chev{transform:rotate(90deg)}
-  /* F2: Per-section stacked mini-bar inside the stats panel. */
-  .secbars{margin-top:.4rem;background:var(--panel);border:1px solid var(--line);
-    border-radius:8px;padding:.5rem .8rem}
-  .secbars summary{cursor:pointer;padding:.1rem 0;color:var(--mute);font-size:.85rem}
-  .secbars[open] summary{color:var(--ink);margin-bottom:.35rem}
-  .secbar{display:grid;grid-template-columns:minmax(150px,1fr) 1fr auto;
-    gap:.6rem;align-items:center;padding:.2rem 0;font-size:.82rem}
-  .secbar .sbname{color:var(--ink);display:inline-flex;align-items:center;gap:.4rem}
-  .secbar .sbname i{width:9px;height:9px;border-radius:2px;display:inline-block;
-    background:var(--col,var(--mute))}
-  .secbar .sbmeter{height:10px;background:var(--panel2);border:1px solid var(--line);
-    border-radius:4px;overflow:hidden;display:flex}
-  .secbar .sbmeter .seg{height:100%;transition:width 200ms ease}
-  .secbar .sbmeter .seg.m{background:var(--green)}
-  .secbar .sbmeter .seg.r{background:var(--yellow)}
-  .secbar .sbmeter .seg.l{background:var(--panel2)}
-  .secbar .sbcount{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
-  .cap-summary{color:var(--mute);font-size:.85rem;padding:.3rem 0 .1rem;
-    display:flex;gap:.9rem;flex-wrap:wrap}
-  .cap-summary b{color:var(--yellow)}
-  .cap-summary a{color:var(--cyan);text-decoration:none;
-    border-bottom:1px solid color-mix(in srgb, var(--cyan) 40%, transparent)}
-  .cap-summary a:hover{border-bottom-color:var(--cyan)}
-  /* F4: Hover-card — extends the locked-node tooltip to every node. */
-  .hover-card{
-    position:fixed;z-index:60;
-    background:var(--panel);border:1px solid var(--line);border-radius:8px;
-    padding:.55rem .7rem;max-width:290px;
-    color:var(--ink);font-size:.84rem;line-height:1.45;
-    box-shadow:0 6px 18px rgba(0,0,0,.45);
-    pointer-events:none;
-  }
-  .hover-card .hc-title{color:var(--yellow);font-weight:600;font-size:.88rem;
-    margin-bottom:.25rem;display:block}
-  .hover-card .hc-meta{color:var(--mute);font-size:.78rem;margin-bottom:.35rem;
-    display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
-  .hover-card .hc-pill{border:1px solid var(--line);border-radius:999px;
-    padding:0 6px;font-size:.72rem}
-  .hover-card .hc-pill.ready{color:var(--yellow);border-color:var(--yellow)}
-  .hover-card .hc-pill.mastered{color:var(--green);border-color:var(--green)}
-  .hover-card .hc-pill.locked{color:var(--mute)}
-  .hover-card .hc-blurb{color:var(--ink)}
-  .hover-card .hc-locked-hd{color:var(--yellow);font-size:.78rem;
-    margin-top:.4rem;font-weight:600}
-  .hover-card .hc-locked-list{color:var(--ink);font-size:.8rem}
-  /* U4: Prominent "copy study plan" chip on the mobile drawer handle.
-     Hidden on ≥720px since the inline copy-plan button is already visible. */
-  .drawer-plan-chip{display:none}
-  @media (max-width: 720px){
-    .drawer-plan-chip{
-      display:inline-flex;align-items:center;gap:.3rem;
-      background:var(--panel2);color:var(--yellow);
-      border:1px solid var(--yellow);border-radius:999px;
-      padding:.25rem .7rem;font-size:.78rem;font-weight:600;
-      font-family:inherit;cursor:pointer;
-      -webkit-user-select:none;user-select:none;
-    }
-    .drawer-plan-chip:hover{background:var(--hover)}
-    .drawer-plan-chip[disabled]{opacity:.5;cursor:not-allowed}
-    .drawer-handle{gap:.4rem}
-    .drawer-handle .drawer-title{flex:1;min-width:0;
-      overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  @media (prefers-reduced-motion:no-preference){
+    .pw-meter::before{transition:width .3s ease}
   }
 </style>
+<link rel="stylesheet" href="./css/theme-light.css">
+<script src="./js/theme-toggle.js"></script>
+<script src="./js/progress.js"></script>
+<script src="./js/display-prefs.js"></script>
+<script src="./js/breadcrumb.js"></script>
+<script src="./concepts/bundle.js" defer></script>
+<script src="./js/mindmap-core.js" defer></script>
+<script src="./js/pathway-core.js" defer></script>
+<script src="./js/pathway-page.js" defer></script>
 </head>
 <body>
-<main>
-  <a class="back" href="./index.html">← Notebook</a><span class="nav-links"><a class="nav-link accent" href="./pathway.html">Pathway</a><a class="nav-link" href="./tours.html">Tours</a><a class="nav-link" href="./history.html">History</a><a class="nav-link" href="./whos-who.html">Who's who</a><a class="nav-link" href="./open-problems.html">Open problems</a><a class="nav-link" href="./counterexamples.html">Counterexamples</a><a class="nav-link" href="./tags.html">Themes</a><a class="nav-link" href="./mindmap.html">Mindmap</a><a class="nav-link" href="./search.html">Search</a></span><span class="mv-theme-slot" style="margin-left:.6rem"></span>
-  <h1>Concept pathways</h1>
-  <p class="sub">Pick a capstone goal. The DAG shows every concept you need, layered by prerequisite depth. Click a node to jump to the page; ⌘/ctrl-click toggles mastery; hover a node for a quick blurb. Use <b>filters</b> to slice by section, state, or level, and <kbd>/</kbd> to search. For free exploration of the whole concept graph (no goal), see <a href="./mindmap.html">mindmap</a>.</p>
+<nav class="toc" aria-label="Notebook"><a class="toc-home" href="./index.html"><span class="toc-home-mark" aria-hidden="true">←</span><span class="toc-home-label">Interactive Mathematics Notebook</span></a><div class="breadcrumb"><span class="bc-here">Pathway</span></div><div class="toc-more" id="toc-more"><form class="bar-search" role="search" action="./search.html"><input type="search" name="q" placeholder="Search the notebook" aria-label="Search the notebook"></form><span class="nav-links"><a class="nav-link" href="./topics.html">All topics</a><a class="nav-link" href="./pathway.html" aria-current="page">Pathway</a><a class="nav-link" href="./mindmap.html">Mindmap</a><a class="nav-link" href="./progress.html">Your progress</a></span><span class="mv-reader-menu"></span></div>
+<button type="button" class="toc-more-btn" aria-expanded="false" aria-controls="toc-more" aria-label="More: search, site pages and display">⋯</button>
+</nav>
 
-  <div class="bar">
-    <label for="goal-select">Goal:</label>
-    <select id="goal-select"></select>
-    <button id="btn-reset">reset progress</button>
-    <span class="search-wrap">
-      <label for="search">Search:</label>
-      <input type="text" id="search" placeholder="title or id" autocomplete="off" aria-label="Search concepts" />
-      <span class="match-count" id="match-count"></span>
-    </span>
-    <span class="zoom-btns" role="group" aria-label="Zoom controls">
-      <button id="btn-zoom-out" aria-label="Zoom out">−</button>
-      <button id="btn-zoom-reset" aria-label="Reset zoom">0</button>
-      <button id="btn-zoom-in" aria-label="Zoom in">+</button>
-    </span>
-    <button id="btn-filter-toggle" class="filter-toggle" type="button"
-            aria-expanded="false" aria-controls="filterbar" aria-label="Toggle filters">
-      <span>filters</span><span class="fb-chev" aria-hidden="true">▸</span>
-    </button>
-    <button id="btn-help" class="help-btn" aria-label="Keyboard shortcuts" aria-expanded="false">?</button>
-    <div class="legend">
-      <span><i class="sw locked"></i>locked</span>
-      <span><i class="sw ready"></i>ready</span>
-      <span><i class="sw mastered"></i>mastered</span>
-      <span><i class="sw hard"></i>hard-tier</span>
-    </div>
-    <div class="section-legend" id="section-legend"></div>
-    <div class="help-panel" id="help-panel" role="dialog" aria-label="Keyboard shortcuts" hidden>
-      <h2>Keyboard &amp; mouse</h2>
-      <dl id="help-list"></dl>
-    </div>
-  </div>
-
-  <div class="filterbar" id="filterbar" role="group" aria-label="Filter concepts" hidden>
-    <div class="fb-row" id="fb-sections">
-      <span class="fb-label">Sections</span>
-      <!-- section chips injected at runtime -->
-    </div>
-    <div class="fb-row" id="fb-states">
-      <span class="fb-label">State</span>
-      <!-- state chips injected at runtime -->
-    </div>
-    <div class="fb-row" id="fb-levels">
-      <span class="fb-label">Level</span>
-      <!-- level chips injected at runtime -->
-      <button class="fb-reset" id="btn-filter-reset" type="button" disabled>reset filters</button>
-    </div>
-  </div>
-
-  <div class="stats" id="stats"></div>
-  <div class="cap-summary" id="cap-summary" hidden></div>
-  <details class="secbars" id="secbars">
-    <summary>progress by section</summary>
-    <div id="secbars-body"></div>
-  </details>
-  <details class="bytopic" id="bytopic">
-    <summary>by topic</summary>
-    <div id="bytopic-body"></div>
-  </details>
-
-  <div class="stage" id="stage">
-    <svg class="dag" id="dag" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid meet"
-         role="img" aria-labelledby="dag-title dag-desc">
-      <title id="dag-title">Concept prerequisite graph</title>
-      <desc id="dag-desc">Interactive DAG of concepts with mastery state, layered by prerequisite depth. Click a node to see details; ctrl/cmd-click to toggle mastery; drag to pan; wheel to zoom.</desc>
-      <g id="zoom-root"></g>
-    </svg>
-  </div>
-
-  <div class="panel-right" id="detail" aria-label="Concept details">
-    <div class="drawer-handle" id="drawer-handle" role="button" tabindex="0"
-         aria-expanded="false" aria-controls="detail-body" aria-label="Toggle details drawer">
-      <span class="drawer-title" id="drawer-title">details</span>
-      <button class="drawer-plan-chip" id="drawer-plan-chip" type="button"
-              aria-label="Copy study plan as Markdown">prereq plan →</button>
-      <span class="drawer-chevron" aria-hidden="true">▲</span>
-    </div>
-    <div id="detail-body">
-      <div class="small">select a node to see prereqs</div>
-    </div>
-  </div>
-  <div id="detail-backdrop" aria-hidden="true"></div>
-</main>
-
-<script>
-(async function(){
-  function renderKatex(root){
-    if(typeof renderMathInElement !== 'function' || !root) return;
-    renderMathInElement(root, {
-      delimiters: [
-        {left:'$$', right:'$$', display:true},
-        {left:'\\[', right:'\\]', display:true},
-        {left:'$', right:'$', display:false},
-        {left:'\\(', right:'\\)', display:false}
-      ],
-      throwOnError: false,
-      macros: {
-        '\\Spec': '\\operatorname{Spec}',
-        '\\Gal': '\\operatorname{Gal}',
-        '\\Hom': '\\operatorname{Hom}',
-        '\\hom': '\\operatorname{hom}',
-        '\\tr': '\\operatorname{tr}',
-        '\\ad': '\\operatorname{ad}',
-        '\\ind': '\\operatorname{ind}',
-        '\\Sha': '\\text{Ш}',
-        '\\GL': '\\operatorname{GL}',
-        '\\SL': '\\operatorname{SL}',
-        '\\Frob': '\\operatorname{Frob}',
-      }
-    });
-  }
-  // KaTeX auto-render is loaded with `defer` from a CDN; the IIFE that owns
-  // this code runs during parse (before the deferred scripts execute), and
-  // can also reach the first render() call before the CDN responds. Poll
-  // briefly so the first paint of node labels still gets typeset.
-  function whenKatexReady(fn){
-    if(typeof renderMathInElement === 'function'){ fn(); return; }
-    let tries = 0;
-    const t = setInterval(() => {
-      if(typeof renderMathInElement === 'function' || tries++ > 40){
-        clearInterval(t);
-        fn();
-      }
-    }, 50);
-  }
-
-  // ---------- data loading ----------
-  // Prefer the pre-built bundle (loaded via <script src>), which works from
-  // file:// — browsers block fetch() of local JSON there. Fall back to fetch
-  // when the bundle isn't present (e.g. running off a dev server).
-  // The bundle script is defer'd while this inline script's body starts at
-  // parse time, so an immediate window.__MVConcepts check would always miss
-  // and the bundle branch would be dead code (file:// would hard-fail on the
-  // fetch fallback). Wait for DOMContentLoaded — it fires after every
-  // deferred script has executed. Same race class fixed on index.html.
-  if(document.readyState === 'loading'){
-    await new Promise(res => document.addEventListener('DOMContentLoaded', res, {once:true}));
-  }
-  let idx, topics, capstones, sectionsData;
-  if(window.__MVConcepts){
-    idx = window.__MVConcepts.index;
-    topics = idx.topics.map(t => window.__MVConcepts.topics[t]);
-    capstones = window.__MVConcepts.capstones.capstones;
-    sectionsData = window.__MVConcepts.sections;
-  } else {
-    try {
-      idx = await fetch('./concepts/index.json').then(r=>r.json());
-      topics = await Promise.all(idx.topics.map(t =>
-        fetch(`./concepts/${t}.json`).then(r=>r.json())
-      ));
-      capstones = (await fetch('./concepts/capstones.json').then(r=>r.json())).capstones;
-      sectionsData = await fetch('./concepts/sections.json').then(r=>r.json());
-    } catch(e) {
-      document.getElementById('stats').innerHTML =
-        '<span style="color:var(--pink)">Failed to load concept data: ' + e.message +
-        '. If you opened this file via <code>file://</code>, regenerate ' +
-        '<code>concepts/bundle.js</code> with <code>node scripts/build-concepts-bundle.mjs</code>, ' +
-        'or serve the folder (<code>python3 -m http.server</code>).</span>';
-      throw e;
-    }
-  }
-
-  const byId = new Map();
-  for(const t of topics){
-    for(const c of t.concepts){
-      byId.set(c.id, {...c, topicId: t.topic, topicPage: t.page, topicTitle: t.title});
-    }
-  }
-
-  // Global reverse adjacency: for each concept, the concepts that list it as a
-  // direct prerequisite. Powers the detail panel's "Unlocks" view — the mirror
-  // image of the prereq edges. Built once over the whole graph (not the
-  // per-goal subgraph) so it answers "what does mastering this open up?" across
-  // topic boundaries, even for concepts outside the current goal's closure.
-  const unlockedBy = new Map();
-  for(const [id] of byId) unlockedBy.set(id, []);
-  for(const [, c] of byId){
-    for(const p of c.prereqs){
-      if(unlockedBy.has(p)) unlockedBy.get(p).push(c.id);
-    }
-  }
-
-  // ---------- topic → section mapping (built from concepts/sections.json) ----------
-  // Bundled into __MVConcepts.sections by scripts/build-concepts-bundle.mjs.
-  // Previously this map was hand-maintained inline and drifted — at one
-  // point it covered ~30 topics while the corpus had 73, sending every new
-  // arc topic to the "Foundations" fallback bucket.
-  const TOPIC_SECTION = {};
-  const SECTION_ORDER = sectionsData.sections.map(s => s.title);
-  for(const s of sectionsData.sections){
-    for(const t of s.topics) TOPIC_SECTION[t] = s.title;
-  }
-  // SECTION_COLOR is built from sections.json's per-section accent letter
-  // (same source index.html's cards use), so new sections color themselves.
-  // The previous hand-curated inline map had drifted badly: 7 of 13 sections,
-  // two pre-rename titles, and accents that disagreed with the index cards.
-  const ACCENT_VAR = {
-    b:'var(--blue)', y:'var(--yellow)', p:'var(--pink)', v:'var(--violet)',
-    g:'var(--green)', c:'var(--cyan)', o:'var(--orange)'
-  };
-  const SECTION_COLOR = {};
-  for(const s of sectionsData.sections){
-    if(s.title) SECTION_COLOR[s.title] = ACCENT_VAR[s.color || 'b'] || 'var(--mute)';
-  }
-  function sectionFor(id){
-    const c = byId.get(id);
-    if(!c) return 'Logic & Foundations';
-    return TOPIC_SECTION[c.topicId] || 'Logic & Foundations';
-  }
-
-  // ---------- topic → level mapping ----------
-  // Source of truth: concepts/index.json `levels` map, surfaced by
-  // build-concepts-bundle.mjs as window.__MVConcepts.levels. Every topic
-  // listed in concepts/index.json `topics` has an entry; validate-concepts.mjs
-  // flags drift in either direction. Valid values: prereq | standard |
-  // advanced | capstone. Capstone-goal concepts still override their topic's
-  // level via the CAPSTONE_GOAL_IDS branch in levelFor below.
-  const TOPIC_LEVEL = (window.__MVConcepts && window.__MVConcepts.levels) || {};
-  const LEVEL_ORDER = ['prereq','standard','advanced','capstone'];
-  // Set of concept ids that are capstone goals — lets a concept override its
-  // topic's level with "capstone" when it's the actual goal of a capstone.
-  const CAPSTONE_GOAL_IDS = new Set(capstones.map(c => c.goal));
-  function levelFor(id){
-    if(CAPSTONE_GOAL_IDS.has(id)) return 'capstone';
-    const c = byId.get(id);
-    if(!c) return 'standard';
-    return TOPIC_LEVEL[c.topicId] || 'standard';
-  }
-
-  // Populate the section→color legend in the toolbar.
-  (function buildSectionLegend(){
-    const el = document.getElementById('section-legend');
-    el.innerHTML = '<span class="small" style="color:var(--mute)">sections:</span>' +
-      SECTION_ORDER.map(s =>
-        `<span><i class="sw" style="background:${SECTION_COLOR[s]}"></i>${s}</span>`
-      ).join('');
-  })();
-
-  // Validate: every prereq resolves; graph is acyclic.
-  for(const [id, c] of byId){
-    for(const p of c.prereqs){
-      if(!byId.has(p)) console.warn(`[concepts] ${id} references unknown prereq ${p}`);
-    }
-  }
-  (function assertDAG(){
-    const color = new Map();
-    function dfs(id){
-      const s = color.get(id);
-      if(s === 1) throw new Error('cycle at ' + id);
-      if(s === 2) return;
-      color.set(id, 1);
-      for(const p of (byId.get(id)?.prereqs || [])) dfs(p);
-      color.set(id, 2);
-    }
-    for(const id of byId.keys()) dfs(id);
-  })();
-
-  // ---------- subgraph for a goal ----------
-  function ancestors(goalId){
-    const keep = new Set();
-    (function walk(id){
-      if(keep.has(id)) return;
-      keep.add(id);
-      for(const p of (byId.get(id)?.prereqs || [])) walk(p);
-    })(goalId);
-    return keep;
-  }
-
-  // ---------- layered layout ----------
-  function layout(ids){
-    const nodes = [...ids].map(id => ({id, node: byId.get(id)}));
-    const dependents = new Map();
-    for(const id of ids) dependents.set(id, []);
-    for(const id of ids){
-      for(const p of byId.get(id).prereqs){
-        if(dependents.has(p)) dependents.get(p).push(id);
-      }
-    }
-    // layer = 1 + max(layer(prereq)) intersected with ids
-    const layer = new Map();
-    function lyr(id){
-      if(layer.has(id)) return layer.get(id);
-      const ps = byId.get(id).prereqs.filter(p => ids.has(p));
-      const v = ps.length === 0 ? 0 : 1 + Math.max(...ps.map(lyr));
-      layer.set(id, v);
-      return v;
-    }
-    for(const n of nodes) lyr(n.id);
-
-    const layers = [];
-    for(const n of nodes){
-      const L = layer.get(n.id);
-      (layers[L] = layers[L] || []).push(n);
-    }
-
-    // Two-way barycenter sweeps reduce crossings more than a single forward pass.
-    for(let pass=0; pass<4; pass++){
-      for(let L=1; L<layers.length; L++){
-        const prevOrder = new Map();
-        layers[L-1].forEach((n,i)=>prevOrder.set(n.id, i));
-        for(const n of layers[L]){
-          const ps = byId.get(n.id).prereqs.filter(p => prevOrder.has(p));
-          n._bary = ps.length ? ps.reduce((s,p)=>s+prevOrder.get(p),0)/ps.length : 0;
-        }
-        layers[L].sort((a,b)=>a._bary-b._bary);
-      }
-      for(let L=layers.length-2; L>=0; L--){
-        const nextOrder = new Map();
-        layers[L+1].forEach((n,i)=>nextOrder.set(n.id, i));
-        for(const n of layers[L]){
-          const kids = (dependents.get(n.id) || []).filter(id => nextOrder.has(id));
-          n._bary = kids.length ? kids.reduce((s,k)=>s+nextOrder.get(k),0)/kids.length : 0;
-        }
-        layers[L].sort((a,b)=>a._bary-b._bary);
-      }
-    }
-
-    // Assign coordinates.
-    const nodeW = 210, nodeH = 64;
-    const colW = 280, rowGap = 96, padX = 44, padY = 48;
-    const maxRows = Math.max(...layers.map(l => l.length), 1);
-    const svgH = padY*2 + (maxRows - 1) * rowGap + nodeH;
-    const svgW = padX*2 + (layers.length - 1) * colW + nodeW;
-    for(let L=0; L<layers.length; L++){
-      const col = layers[L];
-      const yStart = padY + (maxRows - col.length) * rowGap / 2;
-      col.forEach((n,i)=>{
-        n.x = padX + L*colW;
-        n.y = yStart + i*rowGap;
-        n.w = nodeW;
-        n.h = nodeH;
-      });
-    }
-    // Build a topological order (leaves first) for "next up" cycling.
-    const topo = [];
-    for(let L=0; L<layers.length; L++) for(const n of layers[L]) topo.push(n.id);
-    return {layers, svgW, svgH, nodesById: new Map(nodes.map(n=>[n.id,n])), topo};
-  }
-
-  // ---------- render ----------
-  const svg = document.getElementById('dag');
-  const zoomRoot = document.getElementById('zoom-root');
-  const stage = document.getElementById('stage');
-  const detail = document.getElementById('detail');
-  const detailBody = document.getElementById('detail-body');
-  const drawerHandle = document.getElementById('drawer-handle');
-  const drawerTitle = document.getElementById('drawer-title');
-  const drawerPlanChip = document.getElementById('drawer-plan-chip');
-  const detailBackdrop = document.getElementById('detail-backdrop');
-  const statsEl = document.getElementById('stats');
-  const bytopicBody = document.getElementById('bytopic-body');
-
-  // ---------- expert-tier (third-ring) graceful check ----------
-  // Forward-compatible: if MVProgress later learns about 'expert', we pick it
-  // up; if not, isExpert() returns false silently so no ring is drawn.
-  function isExpert(id){
-    try {
-      const v = MVProgress.isMastered(id, 'expert');
-      return v === true;
-    } catch(_) { return false; }
-  }
-
-  // ---------- mobile drawer ----------
-  // Only meaningful when CSS media query (<720px) activates. On desktop the
-  // panel is always visible inline and toggling does nothing visible.
-  function isNarrow(){ return window.matchMedia('(max-width: 720px)').matches; }
-  function setDrawer(open){
-    if(open){
-      detail.classList.add('open');
-      drawerHandle.setAttribute('aria-expanded', 'true');
-      detailBackdrop.classList.add('show');
-    } else {
-      detail.classList.remove('open');
-      drawerHandle.setAttribute('aria-expanded', 'false');
-      detailBackdrop.classList.remove('show');
-    }
-  }
-  drawerHandle.addEventListener('click', (ev)=>{
-    // Let the plan chip handle its own click without toggling the drawer.
-    if(drawerPlanChip && drawerPlanChip.contains(ev.target)) return;
-    setDrawer(!detail.classList.contains('open'));
-  });
-  // U4: mobile drawer-handle "copy plan" chip — calls the existing helper so
-  // the learner can grab the reading list without opening the drawer.
-  function updateDrawerPlanChip(){
-    if(!drawerPlanChip) return;
-    const target = currentSelection || currentGoal;
-    if(!target){ drawerPlanChip.disabled = true; drawerPlanChip.textContent = 'prereq plan →'; return; }
-    drawerPlanChip.disabled = false;
-    const isCap = capstones.some(cap => cap.goal === target);
-    drawerPlanChip.textContent = isCap ? 'study plan →' : 'prereq plan →';
-  }
-  if(drawerPlanChip){
-    drawerPlanChip.addEventListener('click', (ev)=>{
-      ev.stopPropagation();
-      const target = currentSelection || currentGoal;
-      if(target) copyStudyPlan(target);
-    });
-  }
-  drawerHandle.addEventListener('keydown', (ev)=>{
-    if(ev.key === 'Enter' || ev.key === ' '){
-      ev.preventDefault();
-      setDrawer(!detail.classList.contains('open'));
-    }
-  });
-  detailBackdrop.addEventListener('click', ()=>setDrawer(false));
-
-  // ---------- U3 + F4: hover-card / "why locked" tooltip ----------
-  // Every node gets a hover-card showing title, topic, state pill, and blurb.
-  // Locked nodes additionally show a "Locked — master:" list of unmastered
-  // direct prereqs. Locked-node tap behavior on touch is preserved: first
-  // tap shows the tooltip, second tap navigates.
-  // Auto-dismiss on outside pointerdown, scroll, resize.
-  let lockTipEl = null;
-  let lockTipFor = null;      // id of node currently showing tooltip
-  let lockTipTapArmed = null; // id whose next tap should be treated as dismissal
-  let hoverTimer = null;      // F4 shorter hover delay
-  const HOVER_DELAY_MS = 100;
-  function blockingPrereqs(id){
-    const c = byId.get(id);
-    if(!c) return [];
-    return c.prereqs.filter(p => {
-      if(!byId.has(p)) return false;
-      return !MVProgress.isMastered(p, 'v1');
-    });
-  }
-  function hideLockTip(){
-    clearTimeout(hoverTimer); hoverTimer = null;
-    if(lockTipEl && lockTipEl.parentNode) lockTipEl.parentNode.removeChild(lockTipEl);
-    lockTipEl = null;
-    lockTipFor = null;
-  }
-  // Show a hover-card or locked-tooltip anchored to `anchorRect`. `mode` is
-  // either 'hover' (richer card: title + topic + state pill + blurb, plus
-  // locked-prereqs section if applicable) or 'tap' (compact locked-only form
-  // used by the existing touch-tap handler).
-  function showLockTip(id, anchorRect, mode){
-    hideLockTip();
-    const c = byId.get(id);
-    if(!c) return;
-    mode = mode || 'hover';
-    const info = MVProgress.stateOf(id, conceptsMap);
-    const blocking = blockingPrereqs(id);
-    const tip = document.createElement('div');
-    tip.setAttribute('role', 'tooltip');
-    if(mode === 'tap'){
-      // Legacy compact form for locked-node touch taps — must have blocking
-      // prereqs to render anything.
-      if(blocking.length === 0) return;
-      const shown = blocking.slice(0, 3).map(p => {
-        const pc = byId.get(p);
-        return pc ? pc.title : p;
-      });
-      const more = blocking.length - shown.length;
-      const listText = shown.join(', ') + (more > 0 ? `, +${more} more` : '');
-      tip.className = 'lock-tip';
-      tip.innerHTML =
-        '<div class="lock-tip-hd">Locked — master:</div>' +
-        `<div class="lock-tip-list">${escapeHtml(listText)}</div>`;
-    } else {
-      // Rich hover-card for every node.
-      const section = sectionFor(id);
-      const sColor = SECTION_COLOR[section] || 'var(--mute)';
-      const pillClass = info.state; // 'locked' | 'ready' | 'mastered'
-      const pillExtras = [];
-      if(info.hard)       pillExtras.push('<span class="hc-pill" style="color:var(--violet);border-color:var(--violet)">hard</span>');
-      if(isExpert(id))    pillExtras.push('<span class="hc-pill" style="color:var(--yellow);border-color:var(--yellow)">expert</span>');
-      const blurb = (c.blurb || '').trim();
-      // Blurb may contain KaTeX delimiters; show raw text (KaTeX rendering
-      // would require async render + layout, and hover-cards are supposed to
-      // be quick). Strip $…$ pairs to a placeholder for readability.
-      const blurbTxt = blurb ? blurb.replace(/\$+[^$]*\$+/g, '…') : '';
-      let lockedBlock = '';
-      if(info.state === 'locked' && blocking.length > 0){
-        const shown = blocking.slice(0, 3).map(p => {
-          const pc = byId.get(p);
-          return pc ? pc.title : p;
-        });
-        const more = blocking.length - shown.length;
-        const listText = shown.join(', ') + (more > 0 ? `, +${more} more` : '');
-        lockedBlock =
-          '<div class="hc-locked-hd">Locked — master:</div>' +
-          `<div class="hc-locked-list">${escapeHtml(listText)}</div>`;
-      }
-      tip.className = 'hover-card';
-      tip.innerHTML =
-        `<span class="hc-title">${escapeHtml(c.title)}</span>` +
-        `<div class="hc-meta">` +
-          `<span class="hc-pill" style="color:${sColor};border-color:${sColor}">${escapeHtml(section)}</span>` +
-          `<span class="hc-pill ${pillClass}">${pillClass}</span>` +
-          pillExtras.join('') +
-          `<span>${escapeHtml(c.topicTitle || '')}</span>` +
-        `</div>` +
-        (blurbTxt ? `<div class="hc-blurb">${escapeHtml(blurbTxt)}</div>` : '') +
-        lockedBlock;
-    }
-    document.body.appendChild(tip);
-    // Position near the anchor; clamp to viewport.
-    const pad = 8;
-    const vw = window.innerWidth, vh = window.innerHeight;
-    const tw = tip.offsetWidth, th = tip.offsetHeight;
-    let tx = anchorRect.left + anchorRect.width/2 - tw/2;
-    let ty = anchorRect.bottom + pad;
-    // If it would overflow the bottom, flip above.
-    if(ty + th > vh - pad) ty = anchorRect.top - th - pad;
-    tx = Math.max(pad, Math.min(tx, vw - tw - pad));
-    ty = Math.max(pad, Math.min(ty, vh - th - pad));
-    tip.style.left = tx + 'px';
-    tip.style.top  = ty + 'px';
-    lockTipEl = tip;
-    lockTipFor = id;
-  }
-  // Global dismissers — attach once so we don't leak listeners on re-render.
-  document.addEventListener('pointerdown', (ev)=>{
-    if(!lockTipEl) return;
-    // If the pointerdown is inside a node we've armed for dismiss, let the
-    // node's own handler run and do nothing here.
-    if(ev.target && ev.target.closest && ev.target.closest('.nodebox')) return;
-    hideLockTip();
-    lockTipTapArmed = null;
-  }, true);
-  window.addEventListener('scroll', hideLockTip, true);
-  window.addEventListener('resize', hideLockTip);
-  function el(tag, attrs){
-    const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
-    for(const [k,v] of Object.entries(attrs||{})) e.setAttribute(k, v);
-    return e;
-  }
-  const conceptsMap = new Map([...byId].map(([id,c]) => [id, {prereqs: c.prereqs}]));
-
-  let currentGoal = null;
-  let currentLayout = null;
-  let currentSelection = null;
-  // Zoom + pan state, applied as transform on #zoom-root.
-  let view = { scale: 1, tx: 0, ty: 0 };
-  let nextUpCursor = 0; // index into the ready list for "next up" cycling.
-
-  function applyView(){
-    zoomRoot.setAttribute('transform',
-      `translate(${view.tx} ${view.ty}) scale(${view.scale})`);
-  }
-  function resetView(){
-    view = { scale: 1, tx: 0, ty: 0 };
-    applyView();
-  }
-
-  function render(goalId){
-    currentGoal = goalId;
-    const ids = ancestors(goalId);
-    currentLayout = layout(ids);
-    zoomRoot.innerHTML = '';
-    svg.setAttribute('viewBox', `0 0 ${currentLayout.svgW} ${currentLayout.svgH}`);
-    svg.setAttribute('height', Math.min(currentLayout.svgH, 900));
-    resetView();
-    nextUpCursor = 0;
-
-    // edges first
-    const outIdx = new Map();
-    const inIdx = new Map();
-    for(const [id] of currentLayout.nodesById){ outIdx.set(id, 0); inIdx.set(id, 0); }
-    const outTotals = new Map();
-    const inTotals = new Map();
-    for(const [id] of currentLayout.nodesById){
-      const deps = byId.get(id).prereqs.filter(p => currentLayout.nodesById.has(p));
-      inTotals.set(id, deps.length);
-      for(const p of deps) outTotals.set(p, (outTotals.get(p) || 0) + 1);
-    }
-    function slotOffset(i,total){
-      if(total <= 1) return 0;
-      const span = Math.min(24, (total - 1) * 7.5);
-      return -span/2 + (span * i / (total - 1));
-    }
-    const edgeGroup = el('g', {});
-    for(const [id,n] of currentLayout.nodesById){
-      for(const p of byId.get(id).prereqs){
-        const src = currentLayout.nodesById.get(p);
-        if(!src) continue;
-        const oI = outIdx.get(p) || 0, oT = outTotals.get(p) || 1;
-        const iI = inIdx.get(id) || 0, iT = inTotals.get(id) || 1;
-        outIdx.set(p, oI + 1); inIdx.set(id, iI + 1);
-        const x1 = src.x + src.w, y1 = src.y + src.h/2 + slotOffset(oI, oT);
-        const x2 = n.x, y2 = n.y + n.h/2 + slotOffset(iI, iT);
-        const dx = x2 - x1;
-        const bendCap = Math.max(8, dx/2 - 6);
-        const bend = Math.max(24, Math.min(dx * 0.34, bendCap));
-        const path = el('path', {
-          class: 'edge',
-          d: `M ${x1} ${y1} C ${x1 + bend} ${y1}, ${x2 - bend} ${y2}, ${x2} ${y2}`,
-          'data-from': p, 'data-to': id
-        });
-        edgeGroup.appendChild(path);
-      }
-    }
-    zoomRoot.appendChild(edgeGroup);
-
-    // nodes
-    for(const [id,n] of currentLayout.nodesById){
-      // a11y: tabindex=0 + role=button + aria-label make each node keyboard-
-      // reachable and announceable. Enter/Space activate via the keydown
-      // handler below, which forwards to the existing click code path.
-      const g = el('g', {
-        class: 'nodebox',
-        transform: `translate(${n.x},${n.y})`,
-        'data-id': id,
-        tabindex: '0',
-        role: 'button',
-        'aria-label': n.node.title,
-      });
-      const info = MVProgress.stateOf(id, conceptsMap);
-      g.classList.add(info.state);
-      if(info.hard) g.classList.add('hard');
-      if(id === goalId) g.classList.add('goal');
-      g.appendChild(el('rect', {class: 'node-bg', width: n.w, height: n.h, rx: 8, ry: 8}));
-      // Section accent stripe, 6px wide, rounded left corners only.
-      const section = sectionFor(id);
-      const color = SECTION_COLOR[section] || 'var(--mute)';
-      const stripe = el('path', {
-        class: 'section-stripe',
-        // rounded on the left (radius 8), flat on the right.
-        d: `M 8 0 L 6 0 L 6 ${n.h} L 8 ${n.h} A 8 8 0 0 1 0 ${n.h - 8} L 0 8 A 8 8 0 0 1 8 0 Z`,
-        fill: color
-      });
-      g.appendChild(stripe);
-      // Title goes into a <foreignObject> so inline KaTeX delimiters in the
-      // concept title (e.g. "Modules of Kähler differentials $\Omega^1$") get
-      // typeset by renderMathInElement at the end of this build pass. Width
-      // leaves room for the mastery rings on the right edge (cx = n.w - 16,
-      // outermost ring radius 16 → reserve ~38px).
-      const fo = el('foreignObject', {
-        class: 'nodelbl-fo', x: 12, y: 6, width: Math.max(0, n.w - 38), height: 24,
-      });
-      const lblDiv = document.createElement('div');
-      lblDiv.className = 'nodelbl';
-      lblDiv.textContent = n.node.title;
-      fo.appendChild(lblDiv);
-      g.appendChild(fo);
-      const t2 = el('text', {x: 16, y: 42, class: 'sub'});
-      t2.setAttribute('class','sub');
-      t2.textContent = '#' + id;
-      g.appendChild(t2);
-      // Three mastery rings on the right edge:
-      //   inner  — v1   (green)
-      //   middle — hard (violet)
-      //   outer  — expert (yellow) — only rendered when MVProgress supports it.
-      const cx = n.w - 16, cy = n.h/2;
-      const rV1 = 6, rHard = 11, rExpert = 16;
-      const ringV1 = el('circle', {class: 'ring-v1' + (info.v1 ? ' on' : ''),
-        cx: cx, cy: cy, r: rV1});
-      const ringHard = el('circle', {class: 'ring-hard' + (info.hard ? ' on' : ''),
-        cx: cx, cy: cy, r: rHard});
-      const expertOn = isExpert(id);
-      if(expertOn){
-        const ringExpert = el('circle', {class: 'ring-expert on',
-          cx: cx, cy: cy, r: rExpert});
-        g.appendChild(ringExpert);
-      }
-      g.appendChild(ringHard);
-      g.appendChild(ringV1);
-      g.addEventListener('click', (ev)=>{
-        if(ev.metaKey || ev.ctrlKey){
-          // cmd/ctrl: toggle v1 mastery (primary gate).
-          // shift+cmd/ctrl: toggle hard-tier mastery.
-          if(ev.shiftKey){
-            MVProgress.setMastered(id, 'hard', !MVProgress.isMastered(id, 'hard'));
-          } else {
-            MVProgress.setMastered(id, 'v1', !MVProgress.isMastered(id, 'v1'));
-          }
-          render(currentGoal);
-          return;
-        }
-        // U3: locked-node first-tap on touch devices shows "why locked?"
-        // tooltip and suppresses navigation; a second tap (or tap elsewhere)
-        // is treated normally. Desktop still navigates immediately on click.
-        if(info.state === 'locked' && blockingPrereqs(id).length > 0){
-          const isTouch = (ev.pointerType === 'touch') ||
-            (typeof window.matchMedia === 'function' &&
-              (function(){ try { return window.matchMedia('(hover: none)').matches; } catch(_){ return false; } })());
-          if(isTouch && lockTipTapArmed !== id){
-            lockTipTapArmed = id;
-            showLockTip(id, g.getBoundingClientRect(), 'tap');
-            ev.preventDefault();
-            ev.stopPropagation();
-            return;
-          }
-          // Second tap (or desktop click) — dismiss tooltip and fall through.
-          hideLockTip();
-          lockTipTapArmed = null;
-        }
-        selectNode(id);
-      });
-      // a11y: Enter/Space on a focused node fires the same logic as a click.
-      // Inline the click branches rather than dispatching a synthetic
-      // MouseEvent — that would have undefined `pointerType` and skip the
-      // touch-locked-node branch in subtle ways.
-      g.addEventListener('keydown', (ev)=>{
-        if(ev.key !== 'Enter' && ev.key !== ' ') return;
-        ev.preventDefault();
-        if(ev.metaKey || ev.ctrlKey){
-          if(ev.shiftKey){
-            MVProgress.setMastered(id, 'hard', !MVProgress.isMastered(id, 'hard'));
-          } else {
-            MVProgress.setMastered(id, 'v1', !MVProgress.isMastered(id, 'v1'));
-          }
-          render(currentGoal);
-          return;
-        }
-        // Keyboard activation never fires the touch locked-tap UX (it has no
-        // notion of pointerType=touch); just navigate.
-        selectNode(id);
-      });
-      // F4: Hover-card on every node (desktop only — touch uses click-to-select).
-      // Uses a shorter delay than the locked-tap tooltip (100ms) since this is
-      // the primary mode of exploration.
-      g.addEventListener('pointerenter', (ev)=>{
-        if(ev.pointerType === 'touch') return;  // touch is handled via click
-        clearTimeout(hoverTimer);
-        const rect = g.getBoundingClientRect();
-        hoverTimer = setTimeout(()=>showLockTip(id, rect, 'hover'), HOVER_DELAY_MS);
-      });
-      g.addEventListener('pointerleave', (ev)=>{
-        if(ev.pointerType === 'touch') return;
-        clearTimeout(hoverTimer); hoverTimer = null;
-        if(lockTipFor === id) hideLockTip();
-      });
-      zoomRoot.appendChild(g);
-    }
-
-    // KaTeX-typeset every node label (foreignObject contents) in one pass.
-    // Defer one tick so the deferred CDN scripts are guaranteed to have
-    // exposed renderMathInElement on first render.
-    whenKatexReady(() => renderKatex(zoomRoot));
-
-    updateStats();
-    updateSectionBars();
-    updateCapstoneSummary();
-    updateByTopic();
-    updateNextUpChip();
-    updateDrawerPlanChip();
-    onFiltersChanged();
-    applySearch();
-    // Re-select the prior node if it survives into the new graph; otherwise
-    // drop the selection entirely (clear the id, not just the panel) so the
-    // URL and detail panel can't disagree about what's selected.
-    if(currentSelection && ids.has(currentSelection)) selectNode(currentSelection);
-    else { currentSelection = null; renderDetail(null); }
-  }
-
-  function updateStats(){
-    const ids = [...currentLayout.nodesById.keys()];
-    const total = ids.length;
-    const mastered = ids.filter(id => MVProgress.isMastered(id, 'v1')).length;
-    const hard     = ids.filter(id => MVProgress.isMastered(id, 'hard')).length;
-    const ready    = ids.filter(id => MVProgress.stateOf(id, conceptsMap).state === 'ready').length;
-    const locked   = total - mastered - ready;
-    // Global (entire notebook) totals — a secondary line so the learner can
-    // see overall progress even when focused on one capstone's subgraph.
-    const allIds = [...byId.keys()];
-    const gTotal = allIds.length;
-    const gMast  = allIds.filter(id => MVProgress.isMastered(id, 'v1')).length;
-    const gReady = allIds.filter(id => MVProgress.stateOf(id, conceptsMap).state === 'ready').length;
-    const gLock  = gTotal - gMast - gReady;
-    const chipBody = ready > 0
-      ? `<b>${ready}</b> ready — next up →`
-      : 'all caught up ✓';
-    const chipAttr = ready > 0 ? '' : 'disabled';
-    statsEl.innerHTML =
-      `<span><b>${mastered}</b> / ${total} mastered</span>` +
-      `<span><b>${hard}</b> hard-tier</span>` +
-      `<span><b>${ready}</b> ready to learn</span>` +
-      `<span>${locked} locked</span>` +
-      `<button class="chip" id="chip-next" ${chipAttr} aria-label="cycle to next ready concept">${chipBody}</button>` +
-      `<span class="small" style="flex-basis:100%;margin-top:.2rem">` +
-        `global: <b>${gMast}</b> mastered · <b>${gReady}</b> ready · ${gLock} locked ` +
-        `(of ${gTotal})` +
-      `</span>`;
-    const chip = document.getElementById('chip-next');
-    if(chip && !chip.disabled){
-      chip.addEventListener('click', cycleNextUp);
-    }
-  }
-
-  function updateNextUpChip(){
-    // Called after render to keep the chip in sync; updateStats does the work,
-    // this hook exists for readability / future divergence.
-    // no-op here, updateStats injected the chip above.
-  }
-
-  function readyList(){
-    // Ready concepts in the current goal's ancestry, in topological order
-    // (leaves first) so cycling feels "bottom-up".
-    if(!currentLayout) return [];
-    return currentLayout.topo.filter(id =>
-      MVProgress.stateOf(id, conceptsMap).state === 'ready');
-  }
-
-  function cycleNextUp(){
-    const r = readyList();
-    if(r.length === 0) return;
-    const id = r[nextUpCursor % r.length];
-    nextUpCursor = (nextUpCursor + 1) % r.length;
-    selectNode(id);
-    // Pulse animation on the selected node.
-    const g = zoomRoot.querySelector(`.nodebox[data-id="${cssEscape(id)}"]`);
-    if(g){
-      g.classList.remove('pulse');
-      // force reflow to restart animation
-      void g.getBoundingClientRect();
-      g.classList.add('pulse');
-      setTimeout(()=>g.classList.remove('pulse'), 1800);
-      // also scroll it into view (within the stage)
-      scrollNodeIntoView(g);
-    }
-  }
-
-  function cssEscape(s){
-    // CSS.escape polyfill for selector safety. Concept ids are kebab-case
-    // so this is mostly defensive.
-    if(window.CSS && CSS.escape) return CSS.escape(s);
-    return String(s).replace(/[^a-zA-Z0-9_-]/g, c => '\\' + c);
-  }
-
-  function scrollNodeIntoView(g){
-    // Best-effort: the stage has overflow:hidden now (zoom handles panning),
-    // so instead nudge the view so the node is centered in the viewport.
-    if(!currentLayout) return;
-    const id = g.getAttribute('data-id');
-    const n = currentLayout.nodesById.get(id);
-    if(!n) return;
-    const box = svg.getBoundingClientRect();
-    // Center of node in unscaled SVG coords:
-    const cx = n.x + n.w/2;
-    const cy = n.y + n.h/2;
-    // We want view.tx + cx*scale = box.width/2 (approx) — but svg maintains
-    // its own viewBox, so "center" in viewBox space is svgW/2, svgH/2.
-    // Adjust tx,ty so the node maps to the viewBox center.
-    const cxView = currentLayout.svgW / 2;
-    const cyView = currentLayout.svgH / 2;
-    view.tx = cxView - cx * view.scale;
-    view.ty = cyView - cy * view.scale;
-    applyView();
-  }
-
-  // ---------- by-topic progress ----------
-  function updateByTopic(){
-    const ids = [...currentLayout.nodesById.keys()];
-    const perTopic = new Map(); // topicId -> { title, total, v1, hard }
-    for(const id of ids){
-      const c = byId.get(id);
-      const key = c.topicId;
-      if(!perTopic.has(key)){
-        perTopic.set(key, {title: c.topicTitle || key, total:0, v1:0, hard:0});
-      }
-      const e = perTopic.get(key);
-      e.total++;
-      if(MVProgress.isMastered(id, 'v1'))   e.v1++;
-      if(MVProgress.isMastered(id, 'hard')) e.hard++;
-    }
-    const rows = [...perTopic.values()];
-    rows.sort((a,b)=>{
-      const pa = a.total ? a.v1/a.total : 0;
-      const pb = b.total ? b.v1/b.total : 0;
-      const aDone = pa >= 1, bDone = pb >= 1;
-      if(aDone !== bDone) return aDone ? -1 : 1; // fully-mastered first
-      if(pb !== pa) return pb - pa;              // then higher percentage
-      return a.title.localeCompare(b.title);      // then alpha
-    });
-    if(rows.length === 0){
-      bytopicBody.innerHTML = '<div class="small">no topics in this goal</div>';
-      return;
-    }
-    bytopicBody.innerHTML = rows.map(r => {
-      const pct = r.total ? Math.round(100 * r.v1 / r.total) : 0;
-      const done = r.v1 === r.total;
-      return `<div class="tpbar${done ? ' done' : ''}">
-        <span class="tpname">${escapeHtml(r.title)}</span>
-        <span class="tpmeter"><span class="tpfill" style="width:${pct}%"></span></span>
-        <span class="tpcount">${r.v1}/${r.total}${r.hard ? ` · ${r.hard} hard` : ''}</span>
-      </div>`;
-    }).join('');
-    // Topic titles can carry KaTeX (e.g. "$\infty$-categories"); escapeHtml
-    // preserves the $...$ delimiters so renderMathInElement can find them.
-    whenKatexReady(() => renderKatex(bytopicBody));
-  }
-
-  function escapeHtml(s){
-    return String(s).replace(/[&<>"']/g, c => ({
-      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-    })[c]);
-  }
-
-  // ---------- F2: per-section stacked mini-bars ----------
-  // For each section present in the current goal's ancestry, show a
-  // mastered/ready/locked stacked bar plus count. Scoped to the current
-  // goal's subgraph — the global total already appears in the stats line.
-  function updateSectionBars(){
-    const body = document.getElementById('secbars-body');
-    if(!body || !currentLayout) return;
-    const ids = [...currentLayout.nodesById.keys()];
-    const per = new Map(); // section -> {total, mastered, ready, locked}
-    for(const id of ids){
-      const sec = sectionFor(id);
-      if(!per.has(sec)) per.set(sec, {total:0, mastered:0, ready:0, locked:0});
-      const e = per.get(sec);
-      e.total++;
-      const st = MVProgress.stateOf(id, conceptsMap).state;
-      e[st] = (e[st] || 0) + 1;
-    }
-    // Render in canonical SECTION_ORDER; skip sections with no concepts.
-    const rows = SECTION_ORDER.filter(s => per.has(s)).map(s => [s, per.get(s)]);
-    if(rows.length === 0){
-      body.innerHTML = '<div class="small">no concepts in this goal</div>';
-      return;
-    }
-    body.innerHTML = rows.map(([sec, e]) => {
-      const mPct = e.total ? (100 * e.mastered / e.total).toFixed(1) : 0;
-      const rPct = e.total ? (100 * e.ready    / e.total).toFixed(1) : 0;
-      const lPct = e.total ? (100 * e.locked   / e.total).toFixed(1) : 0;
-      const col = SECTION_COLOR[sec] || 'var(--mute)';
-      return `<div class="secbar">
-        <span class="sbname" style="--col:${col}"><i></i>${escapeHtml(sec)}</span>
-        <span class="sbmeter" aria-label="${e.mastered} mastered, ${e.ready} ready, ${e.locked} locked">
-          <span class="seg m" style="width:${mPct}%"></span>
-          <span class="seg r" style="width:${rPct}%"></span>
-          <span class="seg l" style="width:${lPct}%"></span>
-        </span>
-        <span class="sbcount">${e.mastered}/${e.total}</span>
-      </div>`;
-    }).join('');
-  }
-
-  // ---------- F2: capstone progress summary ----------
-  // Shown above the section bars whenever the current goal is a capstone.
-  // "X ready" — count of ready concepts in the ancestor set.
-  // "Y unlocked next" — concepts currently locked whose only remaining
-  // unmastered prereq is one of the currently ready concepts. (i.e. the
-  // cohort that the learner can unlock by mastering one more concept.)
-  function updateCapstoneSummary(){
-    const el = document.getElementById('cap-summary');
-    if(!el || !currentLayout) return;
-    const isCap = capstones.some(cap => cap.goal === currentGoal);
-    if(!isCap){ el.setAttribute('hidden',''); el.innerHTML=''; return; }
-    const ids = [...currentLayout.nodesById.keys()];
-    let ready = 0, locked = 0, mastered = 0;
-    const readySet = new Set();
-    for(const id of ids){
-      const st = MVProgress.stateOf(id, conceptsMap).state;
-      if(st === 'ready'){ ready++; readySet.add(id); }
-      else if(st === 'locked') locked++;
-      else if(st === 'mastered') mastered++;
-    }
-    // For each locked node, check whether all its still-unmastered prereqs
-    // lie inside readySet. If so, mastering any one of them doesn't yet
-    // unlock it — we need them all. A sharper signal: count locked nodes
-    // that would become ready if their single remaining unmastered prereq
-    // (if only one) gets mastered.
-    let unlockedNext = 0;
-    for(const id of ids){
-      const st = MVProgress.stateOf(id, conceptsMap).state;
-      if(st !== 'locked') continue;
-      const pending = byId.get(id).prereqs.filter(p =>
-        byId.has(p) && !MVProgress.isMastered(p, 'v1'));
-      if(pending.length === 1 && readySet.has(pending[0])) unlockedNext++;
-    }
-    const cap = capstones.find(c => c.goal === currentGoal);
-    const capTitle = cap ? cap.title : currentGoal;
-    el.removeAttribute('hidden');
-    el.innerHTML =
-      `<span>For <b>${escapeHtml(capTitle)}</b>:</span>` +
-      `<span><b>${ready}</b> ready now</span>` +
-      `<span><b>${unlockedNext}</b> unlock next</span>` +
-      `<span><b>${mastered}</b>/${ids.length} mastered</span>` +
-      // Crossover to history.html — its timeline pre-spotlights the figures
-      // behind this capstone's goal-topic (or shows the full timeline when the
-      // topic has no historical events). history.html accepts the capstone id.
-      `<a href="./history.html?capstone=${encodeURIComponent(cap.id)}" title="See this capstone's lineage on the history timeline">Historical timeline →</a>`;
-    // Capstone titles carry KaTeX too — typeset the summary after the
-    // innerHTML pass so $\infty$-topoi etc. render.
-    whenKatexReady(() => renderKatex(el));
-  }
-
-  // ---------- search + filters (F1/F3) ----------
-  // Filters and search interact as AND: a node is visible iff every active
-  // filter passes AND the search substring matches (or search is empty).
-  // When any filter or search is active, non-passing nodes are dimmed
-  // (opacity 0.25) rather than removed — spatial context preserved.
-  const searchInput = document.getElementById('search');
-  const matchCountEl = document.getElementById('match-count');
-  let searchTimer = null;
-
-  // Active filter sets. Empty set means "no filter of this kind" — all pass.
-  const activeFilters = {
-    section: new Set(),   // subset of SECTION_ORDER
-    state:   new Set(),   // subset of {all, locked, ready, mastered, hard, expert}
-    level:   new Set()    // subset of LEVEL_ORDER
-  };
-  // Build chips once.
-  (function buildFilterChips(){
-    const secRow = document.getElementById('fb-sections');
-    for(const s of SECTION_ORDER){
-      const chip = document.createElement('button');
-      chip.className = 'fchip';
-      chip.type = 'button';
-      chip.dataset.kind = 'section';
-      chip.dataset.value = s;
-      chip.style.setProperty('--col', SECTION_COLOR[s] || 'var(--mute)');
-      chip.innerHTML = `<i></i>${escapeHtml(s)}`;
-      chip.setAttribute('aria-pressed', 'false');
-      chip.addEventListener('click', ()=>toggleFilter('section', s, chip));
-      secRow.appendChild(chip);
-    }
-    const stateRow = document.getElementById('fb-states');
-    const states = [
-      ['all',      'all'],
-      ['locked',   'locked'],
-      ['ready',    'ready'],
-      ['mastered', 'mastered'],
-      ['hard',     'hard'],
-      ['expert',   'expert']
-    ];
-    for(const [val,label] of states){
-      const chip = document.createElement('button');
-      chip.className = 'fchip ' + val;
-      chip.type = 'button';
-      chip.dataset.kind = 'state';
-      chip.dataset.value = val;
-      chip.textContent = label;
-      chip.setAttribute('aria-pressed', 'false');
-      chip.addEventListener('click', ()=>{
-        // "all" is mutually exclusive with the other state chips — selecting
-        // it clears the others; selecting another clears "all".
-        if(val === 'all'){
-          if(activeFilters.state.has('all')){
-            activeFilters.state.clear();
-          } else {
-            activeFilters.state.clear();
-            activeFilters.state.add('all');
-          }
-          syncStateChips();
-          onFiltersChanged();
-          return;
-        }
-        activeFilters.state.delete('all');
-        toggleFilter('state', val, chip);
-        syncStateChips();
-      });
-      stateRow.appendChild(chip);
-    }
-    const lvlRow = document.getElementById('fb-levels');
-    // Insert level chips before the existing "reset filters" button.
-    const resetBtn = document.getElementById('btn-filter-reset');
-    for(const lv of LEVEL_ORDER){
-      const chip = document.createElement('button');
-      chip.className = 'fchip';
-      chip.type = 'button';
-      chip.dataset.kind = 'level';
-      chip.dataset.value = lv;
-      chip.textContent = lv;
-      chip.setAttribute('aria-pressed', 'false');
-      chip.addEventListener('click', ()=>toggleFilter('level', lv, chip));
-      lvlRow.insertBefore(chip, resetBtn);
-    }
-    resetBtn.addEventListener('click', ()=>{
-      activeFilters.section.clear();
-      activeFilters.state.clear();
-      activeFilters.level.clear();
-      searchInput.value = '';
-      matchCountEl.textContent = '';
-      document.querySelectorAll('.filterbar .fchip.active').forEach(c => {
-        c.classList.remove('active');
-        c.setAttribute('aria-pressed','false');
-      });
-      onFiltersChanged();
-    });
-  })();
-
-  function toggleFilter(kind, value, chip){
-    const set = activeFilters[kind];
-    if(set.has(value)){
-      set.delete(value);
-      chip.classList.remove('active');
-      chip.setAttribute('aria-pressed','false');
-    } else {
-      set.add(value);
-      chip.classList.add('active');
-      chip.setAttribute('aria-pressed','true');
-    }
-    onFiltersChanged();
-  }
-  function syncStateChips(){
-    document.querySelectorAll('.fchip[data-kind="state"]').forEach(chip => {
-      const v = chip.dataset.value;
-      const on = activeFilters.state.has(v);
-      chip.classList.toggle('active', on);
-      chip.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-  }
-
-  function filterToggleBtn(){ return document.getElementById('btn-filter-toggle'); }
-  function anyFilterActive(){
-    return activeFilters.section.size > 0 || activeFilters.state.size > 0 ||
-      activeFilters.level.size > 0 || (searchInput.value||'').trim() !== '';
-  }
-  function onFiltersChanged(){
-    const btn = filterToggleBtn();
-    const anyChips = activeFilters.section.size > 0 || activeFilters.state.size > 0 ||
-      activeFilters.level.size > 0;
-    if(btn) btn.classList.toggle('has-active', anyChips);
-    document.getElementById('btn-filter-reset').disabled = !anyFilterActive();
-    applySearch();
-  }
-
-  function nodePasses(id){
-    const n = byId.get(id);
-    if(!n) return false;
-    // Section filter: if any section is active, node must be in one of them.
-    if(activeFilters.section.size > 0){
-      if(!activeFilters.section.has(sectionFor(id))) return false;
-    }
-    // State filter: a node can satisfy multiple state labels (e.g. mastered +
-    // hard). "all" forces everything to pass. Match if ANY selected state
-    // applies to the node.
-    if(activeFilters.state.size > 0 && !activeFilters.state.has('all')){
-      const info = MVProgress.stateOf(id, conceptsMap);
-      const isExp = isExpert(id);
-      let ok = false;
-      for(const s of activeFilters.state){
-        if(s === 'locked'   && info.state === 'locked')   { ok = true; break; }
-        if(s === 'ready'    && info.state === 'ready')    { ok = true; break; }
-        if(s === 'mastered' && info.state === 'mastered') { ok = true; break; }
-        if(s === 'hard'     && info.hard)                 { ok = true; break; }
-        if(s === 'expert'   && isExp)                     { ok = true; break; }
-      }
-      if(!ok) return false;
-    }
-    // Level filter.
-    if(activeFilters.level.size > 0){
-      if(!activeFilters.level.has(levelFor(id))) return false;
-    }
-    return true;
-  }
-
-  function applySearch(){
-    if(!currentLayout) return;
-    const q = (searchInput.value || '').trim().toLowerCase();
-    const anyFilters = activeFilters.section.size > 0 || activeFilters.state.size > 0 ||
-      activeFilters.level.size > 0;
-    let matches = 0;
-    let searchMatches = 0;
-    for(const [id,n] of currentLayout.nodesById){
-      const g = zoomRoot.querySelector(`.nodebox[data-id="${cssEscape(id)}"]`);
-      if(!g) continue;
-      // Search (substring over title + id).
-      let hitsSearch = true;
-      if(q !== ''){
-        const hay = (n.node.title + ' ' + id).toLowerCase();
-        hitsSearch = hay.includes(q);
-        if(hitsSearch) searchMatches++;
-      }
-      const passesFilters = nodePasses(id);
-      const visible = hitsSearch && passesFilters;
-      if(visible) matches++;
-      g.classList.toggle('dim', !visible && (q !== '' || anyFilters));
-      g.classList.toggle('match', q !== '' && hitsSearch);
-      if(q === '' && !anyFilters){
-        g.classList.remove('dim');
-        g.classList.remove('match');
-      }
-    }
-    if(q !== ''){
-      matchCountEl.textContent = searchMatches + ' match' + (searchMatches===1?'':'es');
-    } else if(anyFilters){
-      matchCountEl.textContent = matches + ' shown';
-    } else {
-      matchCountEl.textContent = '';
-    }
-  }
-  searchInput.addEventListener('input', ()=>{
-    clearTimeout(searchTimer);
-    searchTimer = setTimeout(()=>{ applySearch(); onFiltersChanged(); }, 120);
-  });
-
-  // Filter bar collapse/expand toggle.
-  (function wireFilterToggle(){
-    const btn = filterToggleBtn();
-    const bar = document.getElementById('filterbar');
-    if(!btn || !bar) return;
-    btn.addEventListener('click', ()=>{
-      const open = !bar.hasAttribute('hidden') ? false : true;
-      if(open){ bar.removeAttribute('hidden'); btn.setAttribute('aria-expanded','true'); }
-      else { bar.setAttribute('hidden',''); btn.setAttribute('aria-expanded','false'); }
-    });
-  })();
-
-  // ---------- help panel ----------
-  const isMac = navigator.platform.includes('Mac');
-  const mod = isMac ? '⌘' : 'ctrl';
-  const shift = isMac ? '⇧' : 'shift';
-  const helpBtn = document.getElementById('btn-help');
-  const helpPanel = document.getElementById('help-panel');
-  const helpList = document.getElementById('help-list');
-  helpList.innerHTML = [
-    ['click',                    'select node / show details'],
-    ['hover',                    'quick-preview card (title, topic, blurb)'],
-    [`${mod}-click`,             'toggle v1 mastery'],
-    [`${shift}+${mod}-click`,    'toggle hard-tier mastery'],
-    ['/',                         'focus search box'],
-    ['f',                         'toggle filter bar'],
-    ['n',                         'cycle to next-up ready concept'],
-    ['+ / − / 0',                 'zoom in / out / reset'],
-    ['drag',                      'pan the DAG'],
-    ['wheel / pinch',             'zoom the DAG'],
-    ['Esc',                       'close this panel']
-  ].map(([k,v]) => `<dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v)}</dd>`).join('');
-  function toggleHelp(open){
-    const willOpen = open === undefined ? helpPanel.hasAttribute('hidden') : open;
-    if(willOpen){ helpPanel.removeAttribute('hidden'); helpBtn.setAttribute('aria-expanded','true'); }
-    else { helpPanel.setAttribute('hidden',''); helpBtn.setAttribute('aria-expanded','false'); }
-  }
-  helpBtn.addEventListener('click', (ev)=>{
-    ev.stopPropagation();
-    toggleHelp();
-  });
-  document.addEventListener('click', (ev)=>{
-    if(helpPanel.hasAttribute('hidden')) return;
-    if(helpPanel.contains(ev.target) || helpBtn.contains(ev.target)) return;
-    toggleHelp(false);
-  });
-  document.addEventListener('keydown', (ev)=>{
-    if(ev.key === 'Escape'){
-      if(!helpPanel.hasAttribute('hidden')){ toggleHelp(false); ev.preventDefault(); }
-      return;
-    }
-    const t = ev.target;
-    const isInput = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable);
-    if(isInput) return;
-    if(ev.metaKey || ev.ctrlKey || ev.altKey) return;
-    if(ev.key === '/'){ ev.preventDefault(); searchInput.focus(); searchInput.select(); }
-    else if(ev.key === 'n' || ev.key === 'N'){ ev.preventDefault(); cycleNextUp(); }
-    else if(ev.key === 'f' || ev.key === 'F'){
-      ev.preventDefault();
-      const btn = document.getElementById('btn-filter-toggle');
-      if(btn) btn.click();
-    }
-  });
-
-  // ---------- zoom + pan ----------
-  const MIN_SCALE = 0.4, MAX_SCALE = 2.5;
-  function zoomAt(clientX, clientY, factor){
-    // Keep the point under the cursor fixed during zoom.
-    const rect = svg.getBoundingClientRect();
-    const vb = svg.viewBox.baseVal;
-    // Map clientX,Y → svg viewBox space (prior to our zoomRoot transform):
-    // the svg has preserveAspectRatio="xMidYMid meet" so there may be letterboxing.
-    const sx = rect.width  / vb.width;
-    const sy = rect.height / vb.height;
-    const s = Math.min(sx, sy);
-    const offX = (rect.width  - vb.width  * s) / 2;
-    const offY = (rect.height - vb.height * s) / 2;
-    const vbX = (clientX - rect.left - offX) / s;
-    const vbY = (clientY - rect.top  - offY) / s;
-    const newScale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, view.scale * factor));
-    const k = newScale / view.scale;
-    // Preserve vbX,vbY under transform: (vb - tx)/scale should match before & after.
-    view.tx = vbX - (vbX - view.tx) * k;
-    view.ty = vbY - (vbY - view.ty) * k;
-    view.scale = newScale;
-    applyView();
-  }
-  // Wheel events: trackpad pinch arrives with ctrlKey=true; keep those.
-  // Plain wheel also zooms (standard for DAG viewers). Click+drag pans.
-  stage.addEventListener('wheel', (ev)=>{
-    ev.preventDefault();
-    const factor = Math.exp(-ev.deltaY * 0.0015);
-    zoomAt(ev.clientX, ev.clientY, factor);
-  }, {passive:false});
-
-  // Pan via pointer drag on the stage background (not on nodes).
-  let panState = null;
-  stage.addEventListener('pointerdown', (ev)=>{
-    if(ev.button !== 0) return;             // only primary button pans
-    if(ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
-    // Don't start a pan when the user click-drags on a node — clicks still
-    // work because a pan only engages after movement.
-    panState = {
-      x: ev.clientX, y: ev.clientY,
-      tx0: view.tx, ty0: view.ty,
-      moved: false, pointerId: ev.pointerId
-    };
-  });
-  stage.addEventListener('pointermove', (ev)=>{
-    if(!panState) return;
-    const dx = ev.clientX - panState.x;
-    const dy = ev.clientY - panState.y;
-    if(!panState.moved && Math.hypot(dx, dy) < 3) return;
-    if(!panState.moved){
-      panState.moved = true;
-      stage.classList.add('dragging');
-      try { stage.setPointerCapture(panState.pointerId); } catch(_) {}
-    }
-    // Convert pixel delta to viewBox units using the current svg scale.
-    const rect = svg.getBoundingClientRect();
-    const vb = svg.viewBox.baseVal;
-    const sx = rect.width  / vb.width;
-    const sy = rect.height / vb.height;
-    const s = Math.min(sx, sy) || 1;
-    view.tx = panState.tx0 + dx / s;
-    view.ty = panState.ty0 + dy / s;
-    applyView();
-  });
-  function endPan(ev){
-    if(!panState) return;
-    const moved = panState.moved;
-    try { stage.releasePointerCapture(panState.pointerId); } catch(_) {}
-    panState = null;
-    stage.classList.remove('dragging');
-    if(moved && ev){
-      // Swallow the trailing click so a drag doesn't also select/deselect.
-      const stop = (e)=>{ e.stopPropagation(); e.preventDefault(); stage.removeEventListener('click', stop, true); };
-      stage.addEventListener('click', stop, true);
-    }
-  }
-  stage.addEventListener('pointerup', endPan);
-  stage.addEventListener('pointercancel', endPan);
-  stage.addEventListener('pointerleave', endPan);
-
-  document.getElementById('btn-zoom-in').addEventListener('click', ()=>{
-    const rect = svg.getBoundingClientRect();
-    zoomAt(rect.left + rect.width/2, rect.top + rect.height/2, 1.2);
-  });
-  document.getElementById('btn-zoom-out').addEventListener('click', ()=>{
-    const rect = svg.getBoundingClientRect();
-    zoomAt(rect.left + rect.width/2, rect.top + rect.height/2, 1/1.2);
-  });
-  document.getElementById('btn-zoom-reset').addEventListener('click', ()=>{
-    resetView();
-  });
-
-  function selectNode(id){
-    currentSelection = id;
-    // Highlight incoming edges (prereqs, violet) and outgoing edges (what this
-    // unlocks, cyan dashed) so the node's two-way role in the DAG is visible.
-    zoomRoot.querySelectorAll('.edge').forEach(e => e.classList.remove('lit', 'lit-out'));
-    zoomRoot.querySelectorAll(`.edge[data-to="${cssEscape(id)}"]`).forEach(e => e.classList.add('lit'));
-    zoomRoot.querySelectorAll(`.edge[data-from="${cssEscape(id)}"]`).forEach(e => e.classList.add('lit-out'));
-    renderDetail(id);
-    updateDrawerPlanChip();
-    syncUrl();
-    // On narrow viewports, open the drawer so the user sees the detail.
-    if(isNarrow()) setDrawer(true);
-  }
-
-  // Navigate to a concept from anywhere (e.g. an "Unlocks" pill). If it's in
-  // the current goal's rendered graph, just select it; otherwise re-root the
-  // view on that concept's own prerequisite closure, then select it.
-  function goTo(id){
-    if(!byId.has(id)) return;
-    if(currentLayout && currentLayout.nodesById.has(id)){
-      selectNode(id);
-    } else {
-      render(id);
-      // Reflect the re-root in the goal picker only when it's a real option
-      // (capstone/goal ids); otherwise leave the picker untouched.
-      if(goalSel && [...goalSel.options].some(o => o.value === id)) goalSel.value = id;
-      selectNode(id);
-    }
-  }
-
-  // Reflect the current goal + selection in the URL so a view is shareable and
-  // bookmarkable. history.replaceState throws on file://, so guard it.
-  function syncUrl(){
-    if(location.protocol === 'file:') return;
-    const qs = new URLSearchParams();
-    if(currentGoal) qs.set('goal', currentGoal);
-    if(currentSelection) qs.set('selected', currentSelection);
-    try { history.replaceState(null, '', '?' + qs.toString()); }
-    catch(_) { /* ignore — e.g. sandboxed iframes */ }
-  }
-
-  function renderDetail(id){
-    if(!id){
-      detailBody.innerHTML = '<div class="small">select a node to see prereqs</div>';
-      if(drawerTitle) drawerTitle.textContent = 'details';
-      return;
-    }
-    const c = byId.get(id);
-    const info = MVProgress.stateOf(id, conceptsMap);
-    const prereqList = c.prereqs.length
-      ? c.prereqs.map(p => {
-          const done = MVProgress.isMastered(p, 'v1') ? '✓' : '·';
-          const pc = byId.get(p);
-          return `<span class="pill">${done} ${pc ? pc.title : p}</span>`;
-        }).join(' ')
-      : '<span class="small">no prerequisites</span>';
-    // Reverse view: concepts that list THIS one as a prereq — "what mastering
-    // this unlocks". Sorted by title and capped so a foundational hub doesn't
-    // flood the panel. Each pill navigates (goTo) to that dependent concept.
-    const deps = (unlockedBy.get(id) || []).slice()
-      .sort((a,b)=> (byId.get(a)?.title||a).localeCompare(byId.get(b)?.title||b));
-    const DEP_CAP = 24;
-    const depPills = deps.slice(0, DEP_CAP).map(d => {
-      const dc = byId.get(d);
-      const done = MVProgress.isMastered(d, 'v1') ? '✓' : '·';
-      return `<span class="pill go" role="button" tabindex="0" data-goto="${escapeHtml(d)}">${done} ${dc ? dc.title : d}</span>`;
-    }).join(' ');
-    const unlocksList = deps.length
-      ? depPills + (deps.length > DEP_CAP ? ` <span class="small">+${deps.length - DEP_CAP} more</span>` : '')
-      : '<span class="small">nothing yet — a frontier concept</span>';
-    const anchor = c.anchor ? `${c.topicPage}#${c.anchor}` : c.topicPage;
-    const expertOn = isExpert(id);
-    const tierLabel = expertOn
-      ? '<span style="color:var(--yellow)">v1 + hard + expert</span>'
-      : (info.hard
-          ? '<span style="color:var(--violet)">v1 + hard</span>'
-          : (info.v1 ? '<span style="color:var(--green)">v1</span>' : '<span class="small">none</span>'));
-    const section = sectionFor(id);
-    const sColor = SECTION_COLOR[section] || 'var(--mute)';
-    // "Copy as study plan" is meaningful for any node, but especially so for
-    // capstones — it emits a topologically-sorted Markdown reading list of
-    // the full prerequisite closure.
-    const isCapstoneNode = capstones.some(cap => cap.goal === id);
-    const copyLabel = isCapstoneNode ? 'copy as study plan' : 'copy prereq study plan';
-    // S2: "Copy as transcript" — disabled until at least one concept is v1-mastered.
-    const masteredCount = countMastered();
-    const transcriptDisabledAttr = masteredCount === 0 ? ' disabled' : '';
-    const transcriptTitle = masteredCount === 0
-      ? 'Disabled — master at least one concept to export a transcript.'
-      : `Copy Markdown transcript of ${masteredCount} mastered concept${masteredCount===1?'':'s'}.`;
-    detailBody.innerHTML = `
-      <h3>${escapeHtml(c.title)}</h3>
-      <div class="meta">${escapeHtml(c.topicTitle)} · <span class="pill" style="border-color:${sColor};color:${sColor}">${escapeHtml(section)}</span> · <a href="${anchor}">open page →</a></div>
-      <div class="blurb">${c.blurb || ''}</div>
-      <div class="meta"><b>Prereqs:</b> ${prereqList}</div>
-      <div class="meta"><b>Unlocks:</b> ${unlocksList}</div>
-      <div class="row">
-        <button id="btn-mastered">${info.v1 ? 'mark v1 unmastered' : 'mark v1 mastered'}</button>
-        <button id="btn-hard">${info.hard ? 'mark hard unmastered' : 'mark hard mastered'}</button>
-        <button id="btn-copy-plan" aria-label="Copy prerequisite reading list as Markdown">${copyLabel}</button>
-        <button id="btn-copy-transcript"${transcriptDisabledAttr} title="${escapeHtml(transcriptTitle)}" aria-label="Copy transcript of mastered concepts as Markdown">copy as transcript</button>
-        <span class="small">state: <b>${info.state}</b> · tiers: ${tierLabel}</span>
-        <span class="small" id="copy-plan-confirm" role="status" aria-live="polite" style="color:var(--green)"></span>
+<main class="pw" id="pw">
+  <div class="pw-stand">
+    <p class="page-field"><a id="pw-field" href="./topics.html"></a></p>
+    <h1 id="pw-goal-title">Pathway</h1>
+    <div class="pw-goal-row">
+      <button type="button" class="pw-btn" id="pw-change" aria-expanded="false" aria-controls="pw-picker">Change goal</button>
+      <div class="pw-picker" id="pw-picker" role="dialog" aria-label="Choose a goal" hidden>
+        <p class="pw-pick-head">Choose a field, then a goal in it.</p>
+        <div id="pw-pick-fields" role="group" aria-label="Fields"></div>
+        <ul class="pw-pick-goals" id="pw-pick-goals"></ul>
       </div>
-    `;
-    if(drawerTitle) drawerTitle.textContent = c.title;
-    renderKatex(detailBody);
-    document.getElementById('btn-mastered').addEventListener('click', ()=>{
-      MVProgress.setMastered(id, 'v1', !MVProgress.isMastered(id, 'v1'));
-      render(currentGoal);
-    });
-    document.getElementById('btn-hard').addEventListener('click', ()=>{
-      MVProgress.setMastered(id, 'hard', !MVProgress.isMastered(id, 'hard'));
-      render(currentGoal);
-    });
-    document.getElementById('btn-copy-plan').addEventListener('click', ()=>{
-      copyStudyPlan(id);
-    });
-    const tBtn = document.getElementById('btn-copy-transcript');
-    if(tBtn && !tBtn.disabled){
-      tBtn.addEventListener('click', copyTranscript);
-    }
-    // "Unlocks" pills navigate to the dependent concept (keyboard-activatable).
-    detailBody.querySelectorAll('.pill.go[data-goto]').forEach(pill => {
-      const target = pill.getAttribute('data-goto');
-      pill.addEventListener('click', ()=> goTo(target));
-      pill.addEventListener('keydown', (ev)=>{
-        if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); goTo(target); }
-      });
-    });
-  }
+    </div>
 
-  // ---------- copy-as-study-plan ----------
-  // Given a concept id, build the full ancestor closure (prerequisites,
-  // transitively), topologically sort it leaves-first (so earlier concepts
-  // come first in the output), group by topic, and emit Markdown.
-  function buildStudyPlan(goalId){
-    const ids = ancestors(goalId);            // Set<id>, includes goalId
-    // Kahn's algorithm restricted to the ancestor set — leaves first.
-    const indeg = new Map();
-    for(const id of ids){
-      const ps = byId.get(id).prereqs.filter(p => ids.has(p));
-      indeg.set(id, ps.length);
-    }
-    const queue = [];
-    for(const id of ids) if(indeg.get(id) === 0) queue.push(id);
-    // Stable ordering within a tier: sort queued ids by section order, then
-    // topic title, then concept title, so the output reads predictably.
-    function rank(id){
-      const c = byId.get(id);
-      const s = sectionFor(id);
-      const sIdx = SECTION_ORDER.indexOf(s);
-      return [sIdx < 0 ? 99 : sIdx, c.topicTitle || '', c.title || '', id];
-    }
-    function cmp(a, b){
-      const ra = rank(a), rb = rank(b);
-      for(let i=0; i<ra.length; i++){
-        if(ra[i] < rb[i]) return -1;
-        if(ra[i] > rb[i]) return 1;
-      }
-      return 0;
-    }
-    queue.sort(cmp);
-    const topo = [];
-    // Reverse dependents within the ancestor set so we can decrement indeg.
-    const dependents = new Map();
-    for(const id of ids) dependents.set(id, []);
-    for(const id of ids){
-      for(const p of byId.get(id).prereqs){
-        if(ids.has(p)) dependents.get(p).push(id);
-      }
-    }
-    while(queue.length){
-      const id = queue.shift();
-      topo.push(id);
-      const newlyReady = [];
-      for(const d of dependents.get(id) || []){
-        const next = indeg.get(d) - 1;
-        indeg.set(d, next);
-        if(next === 0) newlyReady.push(d);
-      }
-      if(newlyReady.length){
-        // Insert in sorted order to keep output stable.
-        queue.push(...newlyReady);
-        queue.sort(cmp);
-      }
-    }
-    // Group consecutive entries by topic while preserving topo order. A topic
-    // can recur if its concepts are interleaved with other topics' concepts.
-    const groups = [];
-    let cur = null;
-    for(const id of topo){
-      const c = byId.get(id);
-      const key = c.topicId;
-      if(!cur || cur.topicId !== key){
-        cur = { topicId: key, topicTitle: c.topicTitle || key,
-                topicPage: c.topicPage, items: [] };
-        groups.push(cur);
-      }
-      cur.items.push(c);
-    }
-    const goal = byId.get(goalId);
-    const header = `# Study plan — ${goal.title}\n\n` +
-      `_Topologically sorted prerequisite closure (${topo.length} concepts)._\n\n`;
-    const body = groups.map(g => {
-      const lines = g.items.map(c => {
-        const href = c.anchor ? `${c.topicPage}#${c.anchor}` : c.topicPage;
-        return `- [${c.title}](${href})`;
-      });
-      return `## ${g.topicTitle}\n\n${lines.join('\n')}\n`;
-    }).join('\n');
-    return header + body;
-  }
+    <section aria-labelledby="pw-progress-h">
+      <h2 class="pw-label" id="pw-progress-h">Your progress on this route</h2>
+      <div class="pw-meter" id="pw-meter" role="progressbar" aria-labelledby="pw-progress-h" aria-valuemin="0"></div>
+      <p id="pw-progress-text"></p>
+      <p class="pw-status" id="pw-status" role="status" aria-live="polite"></p>
+    </section>
 
-  // ---------- S2: copy-as-transcript ----------
-  // Emits Markdown listing every v1-mastered concept across the notebook,
-  // grouped by section header, with each concept's topic title as a subsection
-  // and a one-line blurb. Sections are iterated in index.html order; inside a
-  // section, topics are traversed in topological order (leaves first).
-  function countMastered(){
-    let n = 0;
-    for(const id of byId.keys()) if(MVProgress.isMastered(id, 'v1')) n++;
-    return n;
-  }
-  function buildTranscript(){
-    const masteredIds = [...byId.keys()].filter(id => MVProgress.isMastered(id, 'v1'));
-    // Topological order over the mastered subset: leaves first.
-    const idSet = new Set(masteredIds);
-    const indeg = new Map();
-    for(const id of masteredIds){
-      const ps = byId.get(id).prereqs.filter(p => idSet.has(p));
-      indeg.set(id, ps.length);
-    }
-    const dependents = new Map();
-    for(const id of masteredIds) dependents.set(id, []);
-    for(const id of masteredIds){
-      for(const p of byId.get(id).prereqs){
-        if(idSet.has(p)) dependents.get(p).push(id);
-      }
-    }
-    function rank(id){
-      const c = byId.get(id);
-      const s = sectionFor(id);
-      const sIdx = SECTION_ORDER.indexOf(s);
-      return [sIdx < 0 ? 99 : sIdx, c.topicTitle || '', c.title || '', id];
-    }
-    function cmp(a, b){
-      const ra = rank(a), rb = rank(b);
-      for(let i=0; i<ra.length; i++){
-        if(ra[i] < rb[i]) return -1;
-        if(ra[i] > rb[i]) return 1;
-      }
-      return 0;
-    }
-    const queue = masteredIds.filter(id => indeg.get(id) === 0);
-    queue.sort(cmp);
-    const topo = [];
-    while(queue.length){
-      const id = queue.shift();
-      topo.push(id);
-      const newlyReady = [];
-      for(const d of dependents.get(id) || []){
-        const next = indeg.get(d) - 1;
-        indeg.set(d, next);
-        if(next === 0) newlyReady.push(d);
-      }
-      if(newlyReady.length){
-        queue.push(...newlyReady);
-        queue.sort(cmp);
-      }
-    }
-    // Group: section → topic → [concepts], preserving first-seen order within
-    // each bucket so the output respects the topo sort.
-    const bySection = new Map();
-    for(const id of topo){
-      const c = byId.get(id);
-      const sec = sectionFor(id);
-      if(!bySection.has(sec)) bySection.set(sec, new Map());
-      const topicMap = bySection.get(sec);
-      if(!topicMap.has(c.topicId)){
-        topicMap.set(c.topicId, { title: c.topicTitle || c.topicId, items: [] });
-      }
-      topicMap.get(c.topicId).items.push(c);
-    }
-    // Iterate sections in canonical index.html order; anything else falls at end.
-    const sectionsOrdered = [...SECTION_ORDER.filter(s => bySection.has(s)),
-      ...[...bySection.keys()].filter(s => !SECTION_ORDER.includes(s))];
-    const iso = new Date().toISOString().slice(0, 10);
-    const n = topo.length;
-    const header = `# Transcript\n_Generated ${iso} — ${n} concept${n===1?'':'s'} mastered_\n\n`;
-    const body = sectionsOrdered.map(sec => {
-      const topicMap = bySection.get(sec);
-      const topicBlocks = [...topicMap.values()].map(tp => {
-        const lines = tp.items.map(c => {
-          const blurb = (c.blurb || '').trim();
-          const blurbTxt = blurb ? ' — ' + blurb : '';
-          return `- **${c.title}**${blurbTxt}`;
-        });
-        return `### ${tp.title}\n${lines.join('\n')}`;
-      });
-      return `## ${sec}\n${topicBlocks.join('\n\n')}\n`;
-    }).join('\n');
-    return header + body;
-  }
-  async function copyTranscript(){
-    const md = buildTranscript();
-    let ok = false;
-    try {
-      if(navigator.clipboard && navigator.clipboard.writeText){
-        await navigator.clipboard.writeText(md);
-        ok = true;
-      }
-    } catch(_) { /* fall through */ }
-    if(!ok){
-      try {
-        const ta = document.createElement('textarea');
-        ta.value = md;
-        ta.setAttribute('readonly','');
-        ta.style.position = 'absolute';
-        ta.style.left = '-9999px';
-        document.body.appendChild(ta);
-        ta.select();
-        ok = document.execCommand && document.execCommand('copy');
-        document.body.removeChild(ta);
-      } catch(_) { ok = false; }
-    }
-    const confirm = document.getElementById('copy-plan-confirm');
-    if(confirm){
-      confirm.textContent = ok ? '✓ transcript copied' : '⚠ copy failed';
-      confirm.style.color = ok ? 'var(--green)' : 'var(--pink)';
-      setTimeout(()=>{ if(confirm) confirm.textContent = ''; }, 2200);
-    }
-  }
+    <section class="pw-next" id="pw-next" aria-labelledby="pw-next-h">
+      <h2 class="pw-label" id="pw-next-h" tabindex="-1">Study next</h2>
+      <div id="pw-next-body"></div>
+    </section>
 
-  async function copyStudyPlan(goalId){
-    const md = buildStudyPlan(goalId);
-    let ok = false;
-    try {
-      if(navigator.clipboard && navigator.clipboard.writeText){
-        await navigator.clipboard.writeText(md);
-        ok = true;
-      }
-    } catch(_) { /* fall through to textarea fallback */ }
-    if(!ok){
-      // Fallback for file:// / older browsers: transient textarea + execCommand.
-      try {
-        const ta = document.createElement('textarea');
-        ta.value = md;
-        ta.setAttribute('readonly','');
-        ta.style.position = 'absolute';
-        ta.style.left = '-9999px';
-        document.body.appendChild(ta);
-        ta.select();
-        ok = document.execCommand && document.execCommand('copy');
-        document.body.removeChild(ta);
-      } catch(_) { ok = false; }
-    }
-    const confirm = document.getElementById('copy-plan-confirm');
-    if(confirm){
-      confirm.textContent = ok ? '✓ copied' : '⚠ copy failed';
-      confirm.style.color = ok ? 'var(--green)' : 'var(--pink)';
-      setTimeout(()=>{ if(confirm) confirm.textContent = ''; }, 2200);
-    }
-  }
+    <section class="pw-about" aria-labelledby="pw-about-h">
+      <h2 class="pw-label" id="pw-about-h">About this goal</h2>
+      <p class="pw-lede" id="pw-lede">The concepts a goal needs, in the order to study them, and the next one for you.</p>
+    </section>
 
-  // ---------- capstone picker ----------
-  const goalSel = document.getElementById('goal-select');
-  // Group capstones by section via <optgroup> so the dropdown scales as we
-  // add arithmetic/AG goals. Capstones missing a section fall into "Other".
-  const bySection = new Map();
-  for(const cap of capstones){
-    const s = cap.section || 'Other';
-    if(!bySection.has(s)) bySection.set(s, []);
-    bySection.get(s).push(cap);
-  }
-  for(const [section, caps] of bySection){
-    const group = document.createElement('optgroup');
-    group.label = section;
-    for(const cap of caps){
-      const opt = document.createElement('option');
-      opt.value = cap.goal;
-      opt.textContent = cap.title;
-      group.appendChild(opt);
-    }
-    goalSel.appendChild(group);
-  }
-  // Capstone <option> labels can carry KaTeX (e.g. "$\infty$-topoi (Lurie's
-  // higher topos theory)"). Native <select> popups are drawn by the OS so
-  // the inline $...$ would render as raw source without the shim. The shim
-  // self-bootstraps on DOMContentLoaded but the options were appended just
-  // now, so re-scan explicitly.
-  if(window.KatexSelect && typeof window.KatexSelect.scan === 'function'){
-    window.KatexSelect.scan();
-  }
-  const params = new URLSearchParams(location.search);
-  // Resolve a deep-link target to a goal concept id. Three accepted forms keep
-  // a capstone link portable across the meta pages (mirrors history.html's
-  // ?capstone=): an explicit ?goal=<conceptId>; a ?capstone=<capstoneId>; or a
-  // ?goal= that is actually a capstone id (history accepts that, so pathway
-  // should too — previously it fell through to the default). byId is the
-  // concept graph; capById maps a capstone id to its goal concept. A stale or
-  // mistyped value falls back to the default capstone so layout() never gets a
-  // blank DAG.
-  const capById = new Map(capstones.map(c => [c.id, c.goal]));
-  const urlGoal = params.get('goal');
-  const urlCapstone = params.get('capstone');
-  const initial =
-    (urlGoal && byId.has(urlGoal)) ? urlGoal :
-    (urlGoal && capById.has(urlGoal)) ? capById.get(urlGoal) :
-    (urlCapstone && capById.has(urlCapstone)) ? capById.get(urlCapstone) :
-    capstones[0].goal;
-  goalSel.value = initial;
-  goalSel.addEventListener('change', ()=>{
-    // render() re-selects a surviving node (which syncs the URL) or clears the
-    // selection; the trailing syncUrl() covers the cleared case so the URL
-    // always matches the post-change state. (syncUrl is file:// guarded.)
-    render(goalSel.value);
-    syncUrl();
-  });
+    <div class="pw-more">
+      <ul>
+        <li><button type="button" class="pw-link-btn" id="pw-copy-route">Copy the route as a Markdown list</button></li>
+        <li><button type="button" class="pw-link-btn" id="pw-copy-mastered">Copy what you have mastered</button></li>
+        <li><a id="pw-history" href="./history.html" hidden>The people and history behind this goal</a></li>
+        <li><a href="./mindmap.html">Every concept in the notebook, on the mindmap</a></li>
+      </ul>
+      <div class="pw-erase-wrap">
+        <button type="button" class="pw-link-btn" id="pw-erase" aria-expanded="false" aria-controls="pw-erase-confirm">Erase all progress…</button>
+        <div class="pw-erase-box" id="pw-erase-confirm" role="group" aria-labelledby="pw-erase-count" hidden>
+          <p id="pw-erase-count"></p>
+          <div class="pw-actions">
+            <button type="button" class="pw-btn pw-danger" id="pw-erase-yes">Erase all progress</button>
+            <button type="button" class="pw-btn" id="pw-erase-no">Keep it</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
-  document.getElementById('btn-reset').addEventListener('click', ()=>{
-    if(confirm('Reset all mastery progress?')){ MVProgress.clearAll(); render(currentGoal); }
-  });
-
-  render(initial);
-  // ?selected=<conceptId> deep-link: focus a specific concept after the goal's
-  // graph renders. goTo re-roots the view if the concept lies outside the
-  // initial goal's closure, so a bare ?selected= (no ?goal=) still works.
-  const urlSelected = params.get('selected');
-  if(urlSelected && byId.has(urlSelected)) goTo(urlSelected);
-  renderKatex(document.body);
-})();
-</script>
+  <section class="pw-route" aria-labelledby="pw-route-h">
+    <div class="pw-route-hd">
+      <h2 id="pw-route-h">The route</h2>
+      <p id="pw-route-sum"></p>
+      <div class="pw-tools">
+        <span id="pw-find-count" aria-live="polite"></span>
+        <input type="search" id="pw-find" placeholder="Find a concept" aria-label="Find a concept on the route" autocomplete="off">
+        <button type="button" class="pw-btn" id="pw-open-all">Open all topics</button>
+      </div>
+    </div>
+    <ol class="pw-line" id="pw-line" aria-label="Topics in the order to study them, ending at the goal"></ol>
+  </section>
+</main>
+<noscript><p style="max-width:40rem;margin:2rem auto">The route is drawn by JavaScript. Every concept is also reachable from <a href="./topics.html">All topics</a>.</p></noscript>
 </body>
 </html>

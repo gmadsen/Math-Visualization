@@ -524,13 +524,12 @@ for (const file of htmlFiles) {
 //
 // pathway.html has its own structural shape (no sidetoc, no <section>s, no
 // .quiz placeholders) but is a frequent regression target for KaTeX
-// rendering: capstone titles can carry $\infty$, SVG node labels need
-// foreignObject hosting, and dynamically-built HTML (cap-summary, by-topic
-// bars) needs an explicit typeset pass after each innerHTML write. The
-// generic topic boot test would mis-fire on pathway, so we run a targeted
-// check here.
+// rendering: goal titles can carry $\infty$, and its goal picker, route and
+// details are built as HTML at runtime, so each needs an explicit typeset
+// pass after it is written. The generic topic boot test would mis-fire on
+// pathway, so we run a targeted check here.
 if (RUN_EXTRAS) describe('pathway.html jsdom', () => {
-  test('capstone dropdown enhanced + dynamic HTML typeset + no raw $…$', async () => {
+  test('route and goal picker drawn + dynamic HTML typeset + no raw $…$', async () => {
     const file = 'pathway.html';
     const abs = join(repoRoot, file);
     if (!existsSync(abs)) return;
@@ -601,26 +600,19 @@ if (RUN_EXTRAS) describe('pathway.html jsdom', () => {
         (errors.length > 5 ? `\n…(${errors.length - 5} more)` : ''),
     );
 
-    // Capstone dropdown was enhanced by js/katex-select.js — the shim
-    // mounts a .ks-button next to the hidden native <select>.
-    const ksButton = doc.querySelector('.ks-button');
+    // The route is drawn: topic headings, and the goal as the last row.
     assert.ok(
-      ksButton,
-      'js/katex-select.js shim did not mount on #goal-select — capstone titles ' +
-        'with $\\infty$ etc. would render as raw source in the OS dropdown',
+      doc.querySelectorAll('.pw-head').length > 0 && doc.querySelector('.pw-terminus .pw-ct'),
+      'pathway drew no route (no .pw-head topic headings or no goal row)',
     );
-
-    // SVG node labels live in <foreignObject> so KaTeX can typeset them.
-    // (jsdom does not run our renderMathInElement on SVG-namespaced trees
-    // automatically — pathway calls renderKatex(zoomRoot) explicitly. We
-    // assert that the mechanism is in place: at least one node has a
-    // foreignObject .nodelbl child, and none use the legacy <text> for the
-    // title slot.)
-    const fos = doc.querySelectorAll('.nodebox foreignObject .nodelbl');
+    // The goal picker opens on the goal's field, its goals listed with their
+    // titles ($\infty$-topoi among them) handed to KaTeX like the rest.
+    doc.getElementById('pw-change').click();
+    const picked = [...doc.querySelectorAll('#pw-pick-goals .pw-pg-t')].map((e) => e.textContent);
+    assert.ok(picked.length > 0, 'the goal picker listed no goals');
     assert.ok(
-      fos.length > 0,
-      'no <foreignObject>.nodelbl children on .nodebox elements — ' +
-        'pathway must host node titles in foreignObject so KaTeX can typeset $…$',
+      doc.querySelector('#pw-pick-goals .pw-pg[aria-current]'),
+      'the goal picker does not mark the current goal',
     );
 
     // Visible-text scan: no surviving raw $\foo$ outside <option>, MathML
@@ -668,17 +660,12 @@ if (RUN_EXTRAS) describe('pathway.html jsdom', () => {
       `pathway.html has visible raw \`$…$\` text after KaTeX pass:\n${raw.join('\n')}`,
     );
 
-    // The build pipeline must call renderKatex on the dynamic HTML targets:
-    // - #cap-summary (capstone progress strip)
-    // - #bytopic-body (per-topic progress bars)
-    // - zoomRoot SVG (foreignObject node labels)
-    // Each call increments __renderMathCalls(). With the inlined render(),
-    // we expect ≥ 3 calls.
+    // Each runtime-built part is typeset: the goal's title and description,
+    // the next concept, the route and the picker.
     const calls = w.__renderMathCalls ? w.__renderMathCalls() : 0;
     assert.ok(
-      calls >= 2,
-      `expected renderMathInElement to be called for cap-summary/bytopic/nodes ` +
-        `(≥ 2 times); got ${calls}`,
+      calls >= 4,
+      `expected renderMathInElement on the goal, next concept, route and picker (≥ 4 calls); got ${calls}`,
     );
 
     dom.window.close();

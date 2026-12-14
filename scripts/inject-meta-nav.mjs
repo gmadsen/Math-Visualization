@@ -23,11 +23,18 @@
 // index.html and topics.html are intentionally excluded — index.html is the
 // "Notebook" home the backlink points to, and the two share their own
 // four-link bar (`.site-bar` in css/notebook.css).
+//
+// Pages in TOPIC_BAR_PAGES carry the topic pages' own top bar instead of the
+// row (renderSiteBar in scripts/lib/topic-shell.mjs, the function the topic
+// template calls), so they look like the pages they link to. The same two
+// modes apply: --fix rewrites their <nav class="toc"> from the template, audit
+// mode fails on any difference.
 
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE_NAV } from './lib/site-nav.mjs';
+import { renderSiteBar } from './lib/topic-shell.mjs';
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const FIX = process.argv.includes('--fix');
@@ -35,6 +42,8 @@ const FIX = process.argv.includes('--fix');
 // Canonical order + labels (scripts/lib/site-nav.mjs). Each page that
 // carries the row is also a link in it.
 const NAV = SITE_NAV;
+// page -> the name its bar shows where a topic page shows the topic's.
+const TOPIC_BAR_PAGES = new Map([['pathway.html', 'Pathway']]);
 const PAGES = NAV.map((n) => n[0]);
 
 function rowFor(currentPage) {
@@ -57,6 +66,12 @@ const OLD_NAV_RE = /^(?:\s+|<span class="nav-links">[\s\S]*?<\/span>|<a\b[^>]*\s
 
 // The byte-exact desired state for a page, or null if it has no backlink.
 function desired(html, page) {
+  if (TOPIC_BAR_PAGES.has(page)) {
+    const bar = html.match(/<nav class="toc" aria-label="Notebook">[\s\S]*?<\/nav>/);
+    if (!bar) return null;
+    const want = renderSiteBar({ here: TOPIC_BAR_PAGES.get(page), current: page });
+    return html.slice(0, bar.index) + want + html.slice(bar.index + bar[0].length);
+  }
   const m = html.match(BACKLINK_RE);
   if (!m) return null;
   const at = m.index + m[0].length;
@@ -73,7 +88,12 @@ for (const page of PAGES) {
   if (!existsSync(file)) { issues.push(`${page}: file missing`); continue; }
   const html = readFileSync(file, 'utf8');
   const want = desired(html, page);
-  if (want === null) { issues.push(`${page}: no "← Notebook" backlink to anchor the nav row`); continue; }
+  if (want === null) {
+    issues.push(TOPIC_BAR_PAGES.has(page)
+      ? `${page}: no <nav class="toc" aria-label="Notebook"> for the site's top bar`
+      : `${page}: no "← Notebook" backlink to anchor the nav row`);
+    continue;
+  }
 
   if (FIX) {
     if (want !== html) { writeFileSync(file, want); changed++; }

@@ -77,10 +77,10 @@ Outputs marked *(untracked)* are gitignored build outputs, never committed.
 | Script | What it checks |
 |---|---|
 | [`validate-concepts.mjs`](./validate-concepts.mjs) | Concept graph: duplicate ids, broken prereqs, cycles, missing fields, `concepts/index.json` ↔ `concepts/sections.json` coverage. |
-| [`audit-concept-latex.mjs`](./audit-concept-latex.mjs) | Concept-data sanity: every `\foo` / `^{...}` / `_{...}` in concept titles + blurbs (incl. `concepts/capstones.json`) is enclosed in `$…$`, `$$…$$`, `\(…\)`, or `\[…\]`. Catches authoring mistakes before they leak into nav strips, pathway SVG nodes, or the capstone dropdown. |
+| [`audit-concept-latex.mjs`](./audit-concept-latex.mjs) | Concept-data sanity: every `\foo` / `^{...}` / `_{...}` in concept titles + blurbs (incl. `concepts/capstones.json`) is enclosed in `$…$`, `$$…$$`, `\(…\)`, or `\[…\]`. Catches authoring mistakes before they leak into nav strips, the pathway's route, or its goal picker. |
 | [`validate-schema.mjs`](./validate-schema.mjs) | `concepts/*.json`, `quizzes/*.json` and `content/*.json` against `schemas/*.json` via AJV 2020-12. |
 | [`validate-meta-pages.mjs`](./validate-meta-pages.mjs) | Meta pages stay in sync with `concepts/sections.json`: every section has its `sections/<slug>.html` (slugified *title*, mirrors `build-section-indexes.mjs`), a `topics.html#<id>` link in the home page's fields index, a `topics.html` field link (`#<id>`, exact title, accent class) and `.sec` header; no orphan files in `sections/`; no stale pre-rename section titles (`'Foundations'`/`'Algebra'`) used as JS keys/fallbacks on any meta page; every `topics.html` topic card's level badge matches `concepts/index.json` → `levels` (no badge for `standard`); every `concepts/lucky-widgets.json` entry names a registered topic whose page has a `.widget` with that id. The "added a section, some page silently didn't notice" gate from PR #512. |
-| [`inject-meta-nav.mjs`](./inject-meta-nav.mjs) | Canonical cross-page nav row (Pathway · Tours · History · Who's who · Open problems · Themes · Mindmap · Search, current page accented) on every secondary meta page. Anchors on the "← Notebook" backlink and maximal-munch-strips whatever old nav follows (span and/or loose `./x.html` links, any container), preserving the theme-slot + in-page `#anchor` links, then inserts the canonical row — normalizes the 3 historical markup variants in one pass. `--fix` writes meta-page HTML directly (meta pages are tracked; build-pages renders only topic pages); audit mode byte-compares against canonical to gate drift/duplication. |
+| [`inject-meta-nav.mjs`](./inject-meta-nav.mjs) | Canonical cross-page nav row (Pathway · Tours · History · Who's who · Open problems · Themes · Mindmap · Search, current page accented) on every secondary meta page. Anchors on the "← Notebook" backlink and maximal-munch-strips whatever old nav follows (span and/or loose `./x.html` links, any container), preserving the theme-slot + in-page `#anchor` links, then inserts the canonical row — normalizes the 3 historical markup variants in one pass. `--fix` writes meta-page HTML directly (meta pages are tracked; build-pages renders only topic pages); audit mode byte-compares against canonical to gate drift/duplication. `pathway.html` carries the topic pages' top bar instead, written from `renderSiteBar` in `lib/topic-shell.mjs` under the same two modes. |
 | [`validate-tour-anchors.mjs`](./validate-tour-anchors.mjs) | Gates every internal `./<page>.html#<anchor>` link in `tours.html` (stop links + bridge cross-refs + footnotes): the page must exist and, when an anchor is present, some `id="<anchor>"` must exist on it. Topic pages regenerate from JSON, so a renamed section id silently strands a tour stop at the top of the page (the `L-functions#elliptic` rot the PLAN cited). Pure core (`findUnresolvedLinks`) exported for the unit test. |
 | [`validate-built-site.mjs`](./validate-built-site.mjs) | `<siteDir>`: gates an assembled site (the `build-site.mjs` output). Every build output in `.gitignore`'s generated-outputs block, and the rendered page of every `content/<slug>.json`, exists and is non-empty; every root/`sections/` page's local `<script src>`, `<link href>` and relative `<a href>` resolves in the tree; the only allowed external script/stylesheet is the pinned jsdelivr KaTeX. Needs no `node_modules`. |
 | [`validate-widget-params.mjs`](./validate-widget-params.mjs) | `slug`-bearing widget blocks in `content/*.json` validate against `widgets/<slug>/schema.json`. |
@@ -104,6 +104,7 @@ Outputs marked *(untracked)* are gitignored build outputs, never committed.
 | [`test-page-helpers.mjs`](./test-page-helpers.mjs) | Unit tests for `js/page-helpers.js` in jsdom with the pinned KaTeX auto-render: `setMathHTML()` leaves TeX in place before KaTeX loads (for the template's page-wide pass), typesets it with the page's `MVKatexMacros` once loaded, keeps surrounding HTML, and replaces rather than appends; plus a load check of the other helpers. |
 | [`test-home-core.mjs`](./test-home-core.mjs) | Unit tests for the home page's logic: the titles-index builder (`lib/home-index.mjs`) and `js/home-core.js` — topics-then-concepts typeahead ranking (obvious hits first on the live index, no raw TeX in any display title), next steps from mastery, and a lucky pick that never repeats the last one. |
 | [`test-topics-core.mjs`](./test-topics-core.mjs) | Unit tests for `js/topics-core.js`, the logic behind `topics.html`: grouping a field's topics by level (and, on the live corpus, no level group much over fifteen), the filter's matching across fields, progress counts and their words, and which field opens first. |
+| [`test-pathway-core.mjs`](./test-pathway-core.mjs) | Unit tests for `js/pathway-core.js`, the logic behind `pathway.html`: the route to a goal in study order grouped by topic (prerequisites respected even when topics interleave), the next concept to study, which topics open so the route fits, the goal a visit opens on, and the Markdown the page copies. |
 | [`test-mindmap-core.mjs`](./test-mindmap-core.mjs) | Unit tests for `js/mindmap-core.js`, the DOM-free logic behind `mindmap.html`: ranked concept search (including the obvious hit first on the live concept graph), camera fit and zoom-about-a-point, the section → topic → concept label tiers, prerequisite closure, the portrait quarter-turn and its inverse, title TeX to plain text for SVG labels, and the outlier-trimmed section box. |
 | [`test-widget-design-rules.mjs`](./test-widget-design-rules.mjs) | Unit tests for `lib/widget-design-rules.mjs`, the pure rules behind `audit-widget-design.mjs`: untypeset-maths patterns against TeX hits and prose non-hits, shouted capitals, hint cues, readout change statistics, frame cut-offs (invisible, clipped, `<defs>` and background elements never count; long curves and patterns cropped by the frame are allowed) and per-widget rule failures. |
 | [`test-page-history.mjs`](./test-page-history.mjs) | Unit tests for `lib/page-history.mjs`: readable text on synthetic before/after pages (widget markup moved into a registry block, fenced and unfenced "See also"/"Used in" asides, aria-label and script-only edits, new prose, a quiz question, a fix below `MIN_CHANGED_WORDS`, the three historical page shapes reading alike, section-wise comparison falling back when a script straddles a section); `changelogCommits()` / `datingCommit()`; `parseGitLog()`; and `readPageHistories()` end to end on a throwaway git repo (HTML-era creation, rows, dating) and its depth-1 clone (one row, the tip), and across the cut-over on another (untracking the page is no change; a content-only edit is measured on today's render; content re-plumbing and a template-only commit are not changes; a blob that no longer renders is measured on its JSON text, with a warning). |
@@ -226,47 +227,48 @@ CI: [`.github/workflows/verify.yml`](../.github/workflows/verify.yml) runs `rebu
 26. `test-mindmap-core.mjs`
 27. `test-home-core.mjs`
 28. `test-topics-core.mjs`
-29. `test-widget-design-rules.mjs`
-30. `test-page-history.mjs`
-31. `test-inject-plan-snapshot.mjs`
-32. `test-validate-tour-anchors.mjs`
-33. `test-validate-built-site.mjs`
-34. `test-audit-accessibility.mjs`
-35. `test-figure-a11y.mjs`
-36. `test-theme-literals.mjs`
-37. `test-slider-svg-2d.mjs`
-38. `test-inline-links-detect.mjs`
-39. `test-katex-mathml.mjs`
-40. `validate-concepts.mjs`
-41. `audit-concept-latex.mjs`
-42. `validate-katex.mjs --strict`
-43. `validate-katex-mathml.mjs`
-44. `audit-no-inline-widgets.mjs`
-45. `color-vars.mjs --gate`
-46. `audit-callbacks.mjs --fix --strict`
-47. `inject-used-in-backlinks.mjs --fix`
-48. `build-section-map.mjs --fix`
-49. `inject-index-stats.mjs --fix`
-50. `inject-plan-snapshot.mjs --fix`
-51. `fix-a11y.mjs --fix`
-52. `audit-inline-links.mjs --fix --strict`
-53. `build-pages.mjs` (`--check` under `--no-fix`)
-54. `smoke-test.mjs`
-55. `validate-tour-anchors.mjs`
-56. `test-topic-jsdom.mjs`
-57. `test-offline-bundle.mjs`
-58. `stats-coverage.mjs`
-59. `audit-notation.mjs`
-60. `audit-draft-index-cards.mjs`
-61. `audit-slug-flavored-titles.mjs`
-62. `audit-starter-concepts.mjs`
-63. `audit-worked-examples.mjs`
-64. `audit-blurb-question-alignment.mjs`
-65. `audit-hint-leakage.mjs`
-66. `audit-widget-interactivity.mjs --strict`
-67. `audit-math-rendering-leaks.mjs --strict`
-68. `audit-doc-drift.mjs`
+29. `test-pathway-core.mjs`
+30. `test-widget-design-rules.mjs`
+31. `test-page-history.mjs`
+32. `test-inject-plan-snapshot.mjs`
+33. `test-validate-tour-anchors.mjs`
+34. `test-validate-built-site.mjs`
+35. `test-audit-accessibility.mjs`
+36. `test-figure-a11y.mjs`
+37. `test-theme-literals.mjs`
+38. `test-slider-svg-2d.mjs`
+39. `test-inline-links-detect.mjs`
+40. `test-katex-mathml.mjs`
+41. `validate-concepts.mjs`
+42. `audit-concept-latex.mjs`
+43. `validate-katex.mjs --strict`
+44. `validate-katex-mathml.mjs`
+45. `audit-no-inline-widgets.mjs`
+46. `color-vars.mjs --gate`
+47. `audit-callbacks.mjs --fix --strict`
+48. `inject-used-in-backlinks.mjs --fix`
+49. `build-section-map.mjs --fix`
+50. `inject-index-stats.mjs --fix`
+51. `inject-plan-snapshot.mjs --fix`
+52. `fix-a11y.mjs --fix`
+53. `audit-inline-links.mjs --fix --strict`
+54. `build-pages.mjs` (`--check` under `--no-fix`)
+55. `smoke-test.mjs`
+56. `validate-tour-anchors.mjs`
+57. `test-topic-jsdom.mjs`
+58. `test-offline-bundle.mjs`
+59. `stats-coverage.mjs`
+60. `audit-notation.mjs`
+61. `audit-draft-index-cards.mjs`
+62. `audit-slug-flavored-titles.mjs`
+63. `audit-starter-concepts.mjs`
+64. `audit-worked-examples.mjs`
+65. `audit-blurb-question-alignment.mjs`
+66. `audit-hint-leakage.mjs`
+67. `audit-widget-interactivity.mjs --strict`
+68. `audit-math-rendering-leaks.mjs --strict`
+69. `audit-doc-drift.mjs`
 
 The topic pages are rendered twice. First, so every later step that reads them finds them, even in a fresh clone. Again after the fixers, because they may edit content JSON: smoke and topic-jsdom then check the pages as the fixers left them, not as they were before — otherwise a fixer's edit that broke a page would pass its first rebuild and only fail the next one. Under `--no-fix` nothing edits the JSON, and the second render runs with `--check`: a separate process must produce the same bytes, which is CI's proof that rendering is deterministic.
 
-`--only <step>` runs one step. Valid names: `pages`, `concepts`, `quizzes`, `widgets-bundle`, `search`, `home-index`, `section-indexes`, `meta-pages`, `meta-nav`, `changelogs`, `recent-updates`, `tours-data`, `schema`, `widget-params`, `widget-renderers`, `widget-hydration`, `gesture-engines`, `teach-patterns-unit`, `multi-iife-split`, `html-walk`, `json-block-writer-unit`, `ajv`, `doc-drift-unit`, `progress-unit`, `page-helpers-unit`, `mindmap-core-unit`, `home-core-unit`, `topics-core-unit`, `widget-design-rules-unit`, `page-history-unit`, `plan-snapshot-unit`, `tour-anchors-unit`, `built-site-unit`, `a11y-unit`, `figure-a11y-unit`, `theme-literals-unit`, `slider-svg-2d-unit`, `inline-links-detect-unit`, `katex-mathml-unit`, `validate`, `concept-latex`, `katex`, `katex-mathml`, `no-inline-widgets`, `theme-literals`, `callbacks`, `backlinks`, `section-map`, `index-stats`, `plan-snapshot`, `a11y`, `inline-links`, `rerender`, `smoke`, `tour-anchors`, `topic-jsdom`, `offline-bundle`, `stats`, `notation`, `draft-cards`, `slug-titles`, `starter`, `worked-examples`, `blurb-question`, `hint-leakage`, `widget-interactivity`, `math-leaks`, `doc-drift`.
+`--only <step>` runs one step. Valid names: `pages`, `concepts`, `quizzes`, `widgets-bundle`, `search`, `home-index`, `section-indexes`, `meta-pages`, `meta-nav`, `changelogs`, `recent-updates`, `tours-data`, `schema`, `widget-params`, `widget-renderers`, `widget-hydration`, `gesture-engines`, `teach-patterns-unit`, `multi-iife-split`, `html-walk`, `json-block-writer-unit`, `ajv`, `doc-drift-unit`, `progress-unit`, `page-helpers-unit`, `mindmap-core-unit`, `home-core-unit`, `topics-core-unit`, `pathway-core-unit`, `widget-design-rules-unit`, `page-history-unit`, `plan-snapshot-unit`, `tour-anchors-unit`, `built-site-unit`, `a11y-unit`, `figure-a11y-unit`, `theme-literals-unit`, `slider-svg-2d-unit`, `inline-links-detect-unit`, `katex-mathml-unit`, `validate`, `concept-latex`, `katex`, `katex-mathml`, `no-inline-widgets`, `theme-literals`, `callbacks`, `backlinks`, `section-map`, `index-stats`, `plan-snapshot`, `a11y`, `inline-links`, `rerender`, `smoke`, `tour-anchors`, `topic-jsdom`, `offline-bundle`, `stats`, `notation`, `draft-cards`, `slug-titles`, `starter`, `worked-examples`, `blurb-question`, `hint-leakage`, `widget-interactivity`, `math-leaks`, `doc-drift`.

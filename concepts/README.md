@@ -9,16 +9,16 @@ This file documents the per-concept schema, the anchor contract that links a con
 Every entry in `concepts/<topic>.json`'s `concepts` array must carry exactly these fields:
 
 - **`id`** — unique concept id across the whole notebook, kebab-case (e.g. `sato-tate-measure`). Other concepts' `prereqs` reference this id, possibly across topic files. Duplicates are a hard validation failure.
-- **`title`** — short human-readable title shown on `pathway.html` nodes and in the concept detail panel.
+- **`title`** — short human-readable title shown in `pathway.html`'s route and in a concept's details there.
 - **`anchor`** — matches an `id="..."` attribute on the corresponding `<section>` of the topic page (its markup lives in `content/<topic>.json`). See "Anchor contract" below.
 - **`prereqs`** — array of concept ids (may reference concepts from other topic files). Drives the `locked → ready → mastered` state machine on `pathway.html`. Cycles are a hard validation failure.
-- **`blurb`** — 1–2 sentence summary, rendered in the pathway detail panel.
+- **`blurb`** — 1–2 sentence summary, shown in a concept's details on the pathway.
 
 JSON Schema lives at `schemas/concept.schema.json` and is enforced by `scripts/validate-schema.mjs`.
 
 ## Anchor contract
 
-`pathway.html` builds the "open page →" link as `<topic>.html#<anchor>`, so the `<section>` for that concept (in `content/<topic>.json`) must carry an `id="<anchor>"`:
+`pathway.html` builds the link to a concept's page as `<topic>.html#<anchor>`, so the `<section>` for that concept (in `content/<topic>.json`) must carry an `id="<anchor>"`:
 
 ```html
 <section id="measure">
@@ -44,7 +44,7 @@ A new topic file must be registered in two places:
 
 `node scripts/new-topic.mjs <slug> <section>` does both registrations.
 
-If the new page is a **capstone**, also extend `concepts/capstones.json` with a capstone entry. Each capstone entry needs a `section` field (one of the subject names) — `pathway.html` uses it to group the capstone dropdown via `<optgroup>`.
+If the new page is a **capstone**, also extend `concepts/capstones.json` with a capstone entry. Each capstone entry needs a `section` field (one of the subject names) — `pathway.html`'s goal picker lists goals by it (a field, then a goal in it).
 
 `concepts/lucky-widgets.json` is the curated list the home page's "Show me something to play with" button picks from: `{ "topic", "widget" }` pairs, each a widget id on that topic's page that is playable at once and shows something within seconds. `validate-meta-pages.mjs` fails if a topic or widget id in it stops existing; `build-home-index.mjs` bundles it into `home-index.js`.
 
@@ -58,11 +58,11 @@ node scripts/validate-concepts.mjs       # duplicate ids, broken prereqs, cycles
 node scripts/smoke-test.mjs              # anchor contract — every concept's anchor resolves on its topic page
 ```
 
-Or just run `node scripts/rebuild.mjs`, which runs all three plus the rest of the chain. The bundle rebuild matters for every page that reads the graph — `pathway.html` falls back to `fetch()` under a dev server but fails on double-click if the bundle is missing, and shows stale data if it is old.
+Or just run `node scripts/rebuild.mjs`, which runs all three plus the rest of the chain. The bundle rebuild matters for every page that reads the graph — `pathway.html` says the data did not load if the bundle is missing, and shows stale data if it is old.
 
 ## Why a separate bundle?
 
-Browsers block `fetch()` of local JSON over `file://` to prevent same-origin tricks. The "double-click an HTML file" flow is non-negotiable for this notebook (workshop / offline / no-server contexts), so every `concepts/*.json` is flattened into `concepts/bundle.js` — a single file that assigns the union onto `window.__MVConcepts`. `pathway.html` reads this first and falls back to `fetch()` only when the bundle isn't present.
+Browsers block `fetch()` of local JSON over `file://` to prevent same-origin tricks. The "double-click an HTML file" flow is non-negotiable for this notebook (workshop / offline / no-server contexts), so every `concepts/*.json` is flattened into `concepts/bundle.js` — a single file that assigns the union onto `window.__MVConcepts`. `pathway.html` and the other pages that draw the graph read it.
 
 `concepts/bundle.js` is an untracked build output: `node scripts/rebuild.mjs` (or `--build-outputs`) generates it, and a fresh clone needs that before pages work. Same pattern for the per-topic `quizzes/<topic>.js` (see [`../quizzes/README.md`](../quizzes/README.md)) and `widgets/bundle.js`.
 
@@ -86,4 +86,4 @@ Mechanically inserted into `content/<topic>.json` by `node scripts/audit-callbac
 - **ready** — every `prereqs` entry is v1-mastered (or the concept has no prereqs); v1 itself is not yet mastered.
 - **mastered** — v1 is set.
 
-Hard and expert tiers are visual-only rings on the pathway — they unlock no further concepts. See [`../quizzes/README.md`](../quizzes/README.md) for the bank schema and tier semantics.
+Hard and expert tiers unlock no further concepts; the pathway mentions them only in a concept's details. See [`../quizzes/README.md`](../quizzes/README.md) for the bank schema and tier semantics.
