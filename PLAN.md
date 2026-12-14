@@ -88,9 +88,8 @@ The 2026-06-11 meta-layer audit program (defer-race fixes, validate-meta-pages g
 
 1. **Meta-page candidates (not yet greenlit — ask before building):** syllabus builder (pathway copy-plan grown into a self-checking checklist page), exam mode (timed mixed quiz over mastered concepts — check review.html's role first).
 2. **Themes / display polish:** light-theme widget eyeball pass (dark-tuned `fill-opacity`/glows wash out).
-3. **Owner's decision: the page-end colophon.** 60 topic pages end their content with a `<footer>` (54 identical "Part of the Interactive Mathematics Notebook · open in a browser, no server needed", 6 one-offs); the other 151 have none. Either remove all 60 or put one line in the template.
-4. **Hand-written pages whose structure needs rethinking** (they now share the bar and typeface; nothing else about them changed): the mindmap (draws every concept at low zoom), tours (repeats the stories' prose), the widget catalogue (written for authors, not readers), and the LaTeX cheatsheet's filter chips (heavy in the light theme).
-5. **Maths a widget writes at run time is checked only where a browser test loads it.** The `katex-mathml` step typesets every formula in content and quiz banks with the pinned KaTeX and fails on one it cannot typeset; a formula a widget script builds is seen only by `test-browser-smoke.mjs`, as loaded, which fails on an error badge or a command drawn in red.
+3. **Hand-written pages whose structure needs rethinking** (they now share the bar and typeface; nothing else about them changed): the mindmap (draws every concept at low zoom), tours (repeats the stories' prose), the widget catalogue (written for authors, not readers), and the LaTeX cheatsheet's filter chips (heavy in the light theme).
+4. **Maths a widget writes at run time is checked only where a browser test loads it.** The `katex-mathml` step typesets every formula in content and quiz banks with the pinned KaTeX and fails on one it cannot typeset; a formula a widget script builds is seen only by `test-browser-smoke.mjs`, as loaded, which fails on an error badge or a command drawn in red.
 
 ## Missing-topic candidates
 
