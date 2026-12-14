@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- ABOUTME: The mean-value-theorem widget (real-analysis w-mvt) rebuilt on function-plot: its built-in tangent -->
+<!-- ABOUTME: ("derivative") follows the mouse; it has no draggable point, so the slider stays the keyboard control. -->
+<title>w-mvt on function-plot</title>
+<link rel="stylesheet" href="../../../css/topic.css">
+<link rel="stylesheet" href="../../../css/theme-light.css">
+<link rel="stylesheet" href="cell.css">
+<style>
+  /* function-plot styles its axes and grid through classes; these map them to tokens. */
+  #mvt-plot { background: var(--inset); border: 1px solid var(--line); border-radius: 6px; }
+  #mvt-plot .function-plot .axis path, #mvt-plot .function-plot .axis line { stroke: var(--mute); }
+  #mvt-plot .function-plot .axis text { fill: var(--mute); font-size: 12px; }
+  #mvt-plot .function-plot .grid .tick line { stroke: var(--line); }
+  #mvt-plot .function-plot .title { fill: var(--ink); }
+  #mvt-plot .function-plot .tip { fill: var(--ink); }
+  #mvt-plot .function-plot .annotations text { fill: var(--mute); }
+  /* Derived colours (point fills, text) are computed with d3-color from the datum's colour, which cannot parse
+     var(--token) and falls back to black; CSS on the library's classes overrides them. */
+  #mvt-plot .line { stroke-width: 2; }
+  #mvt-plot g.derivative path { stroke: var(--yellow); }
+  #mvt-plot .fn-text { fill: var(--violet); font-size: 13px; }
+  #mvt-plot circle.scatter, #mvt-plot .graph circle { opacity: 1; r: 5px; stroke: var(--bg); }
+</style>
+<script src="cell.js"></script>
+<script src="../vendor/function-plot-1.26.1/function-plot.js"></script>
+<script src="mvt-math.js"></script>
+</head>
+<body>
+<div class="widget" id="w-mvt">
+  <div class="hd"><div class="ttl">Best linear approximation &amp; mean value theorem</div>
+    <div class="hint">move the mouse over the plot (the tangent follows it) or slide a; compare the tangent slope with the secant slope</div></div>
+  <div id="mvt-plot" class="fig" role="img" aria-label="Graph of f on [0, 3] with the tangent at a, the secant from 0 to 3, and the mean-value point c"></div>
+  <div class="row">
+    <label for="mvt-a">a</label><input type="range" id="mvt-a" min="0.1" max="2.9" step="0.01" value="1.2">
+    <label for="mvt-fn">function</label>
+    <select id="mvt-fn"><option value="sin">f(x) = sin x</option><option value="poly" selected>f(x) = x³/6 − x</option><option value="exp">f(x) = e^(x/2) − 1</option></select>
+  </div>
+  <div class="readout" id="mvt-out"></div>
+</div>
+<script>
+(function () {
+  const { FNS, X0, X1 } = MVT;
+  const slider = document.getElementById('mvt-a'), fnSel = document.getElementById('mvt-fn');
+  const out = document.getElementById('mvt-out'), host = document.getElementById('mvt-plot');
+
+  function draw() {
+    const F = FNS[fnSel.value], a = +slider.value, c = MVT.meanValuePoint(F);
+    let lo = -1.6, hi = 1.6;
+    for (let i = 0; i <= 60; i++) { const v = F.f(X0 + (X1 - X0) * i / 60); lo = Math.min(lo, v - 0.25); hi = Math.max(hi, v + 0.25); }
+    // function-plot sizes the svg in pixels and does not follow its container,
+    // so the width is read here and the plot rebuilt on every change.
+    const w = host.clientWidth, h = Math.round(w * 340 / 640);
+    // Colours go into SVG attributes verbatim, so tokens work.
+    const chart = functionPlot({
+      target: host, width: w, height: h, grid: true, disableZoom: true,
+      xAxis: { domain: [-0.2, 3.2] }, yAxis: { domain: [lo, hi] },
+      tip: { renderer: () => '' },
+      data: [
+        { fn: (s) => F.f(s.x), graphType: 'polyline', range: [X0, X1], color: 'var(--pink)',
+          derivative: { fn: (s) => F.df(s.x), x0: a, updateOnMouseMove: true } },
+        { fnType: 'points', graphType: 'polyline', points: [[X0, F.f(X0)], [X1, F.f(X1)]], color: 'var(--violet)', attr: { 'stroke-dasharray': '5 4' } },
+        { fnType: 'points', graphType: 'scatter', points: [[a, F.f(a)]], color: 'var(--yellow)', attr: { fill: 'var(--yellow)' } },
+        ...(c === null ? [] : [{ fnType: 'points', graphType: 'scatter', points: [[c, F.f(c)]], color: 'var(--green)', attr: { fill: 'var(--green)' } }]),
+        { graphType: 'text', location: [X1 - 0.45, F.f(X1)], text: 'secant', color: 'var(--violet)' },
+      ],
+    });
+    chart.on('mousemove', (p) => {
+      const x = Math.min(MVT.A_MAX, Math.max(MVT.A_MIN, p.x));
+      out.textContent = MVT.readout(fnSel.value, x);
+    });
+    out.textContent = MVT.readout(fnSel.value, a);
+  }
+  slider.addEventListener('input', draw);
+  fnSel.addEventListener('change', draw);
+  addEventListener('resize', draw);
+  draw();
+})();
+</script>
+</body>
+</html>

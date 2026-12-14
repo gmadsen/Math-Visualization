@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- ABOUTME: The mean-value-theorem widget (real-analysis w-mvt) rebuilt on plain D3: scales and axes from d3, the -->
+<!-- ABOUTME: point a dragged with d3-drag (mouse and touch) and moved by arrow keys with our own handler. -->
+<title>w-mvt on D3</title>
+<link rel="stylesheet" href="../../../css/topic.css">
+<link rel="stylesheet" href="../../../css/theme-light.css">
+<link rel="stylesheet" href="cell.css">
+<style>
+  #mvt-svg { background: var(--inset); border: 1px solid var(--line); border-radius: 6px; }
+  #mvt-svg .axis { color: var(--mute); font-size: 12px; }
+  #mvt-svg .handle { cursor: grab; touch-action: none; }
+  #mvt-svg .handle:focus-visible { outline: none; stroke: var(--ink); stroke-width: 3; }
+</style>
+<script src="cell.js"></script>
+<script src="../vendor/d3-7.9.2/d3.min.js"></script>
+<script src="mvt-math.js"></script>
+</head>
+<body>
+<div class="widget" id="w-mvt">
+  <div class="hd"><div class="ttl">Best linear approximation &amp; mean value theorem</div>
+    <div class="hint">drag the point a along the curve (or Tab to it and use the arrow keys); compare the tangent slope with the secant slope</div></div>
+  <svg id="mvt-svg" class="fig" viewBox="0 0 640 340"><title>Graph of f on [0, 3] with the tangent at a, the secant from 0 to 3, and the mean-value point c</title></svg>
+  <div class="row">
+    <label for="mvt-a">a</label><input type="range" id="mvt-a" min="0.1" max="2.9" step="0.01" value="1.2">
+    <label for="mvt-fn">function</label>
+    <select id="mvt-fn"><option value="sin">f(x) = sin x</option><option value="poly" selected>f(x) = x³/6 − x</option><option value="exp">f(x) = e^(x/2) − 1</option></select>
+  </div>
+  <div class="readout" id="mvt-out"></div>
+</div>
+<script>
+(function () {
+  const { FNS, X0, X1, A_MIN, A_MAX } = MVT;
+  const W = 640, H = 340, m = { l: 40, r: 16, t: 14, b: 28 };
+  const slider = document.getElementById('mvt-a'), fnSel = document.getElementById('mvt-fn');
+  const out = document.getElementById('mvt-out');
+  const svg = d3.select('#mvt-svg');
+  const x = d3.scaleLinear().domain([-0.1, 3.1]).range([m.l, W - m.r]);
+  const y = d3.scaleLinear().range([H - m.b, m.t]);
+  // The plot area clips the curve and lines; labels sit outside the clip and
+  // are kept inside the frame by hand (d3 does not place labels).
+  svg.append('clipPath').attr('id', 'mvt-clip').append('rect')
+    .attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b);
+  const gx = svg.append('g').attr('class', 'axis'), gy = svg.append('g').attr('class', 'axis');
+  const plot = svg.append('g').attr('clip-path', 'url(#mvt-clip)');
+  const curve = plot.append('path').attr('fill', 'none').attr('stroke', 'var(--pink)').attr('stroke-width', 2);
+  const secant = plot.append('line').attr('stroke', 'var(--violet)').attr('stroke-width', 2).attr('stroke-dasharray', '5 4');
+  const tangent = plot.append('line').attr('stroke', 'var(--yellow)').attr('stroke-width', 2);
+  const ends = plot.selectAll('circle.end').data([X0, X1]).join('circle').attr('class', 'end').attr('r', 4).attr('fill', 'var(--violet)');
+  const cDot = svg.append('circle').attr('r', 5).attr('fill', 'var(--green)').attr('stroke', 'var(--bg)');
+  const cLab = svg.append('text').attr('class', 'halo').attr('fill', 'var(--green)').attr('font-size', 12).text('c');
+  const handle = svg.append('circle').attr('class', 'handle').attr('r', 7).attr('fill', 'var(--yellow)').attr('stroke', 'var(--bg)')
+    .attr('tabindex', 0).attr('role', 'slider').attr('aria-label', 'point a on the curve')
+    .attr('aria-valuemin', A_MIN).attr('aria-valuemax', A_MAX);
+  const aLab = svg.append('text').attr('class', 'halo').attr('fill', 'var(--yellow)').attr('font-size', 12).text('a');
+
+  let F = FNS[fnSel.value];
+  function setDomain() {
+    let lo = -1.6, hi = 1.6;
+    for (let i = 0; i <= 60; i++) { const v = F.f(X0 + (X1 - X0) * i / 60); lo = Math.min(lo, v - 0.25); hi = Math.max(hi, v + 0.25); }
+    y.domain([lo, hi]).nice();
+    gx.attr('transform', `translate(0,${y(0)})`).call(d3.axisBottom(x).ticks(6));
+    gy.attr('transform', `translate(${x(0)},0)`).call(d3.axisLeft(y).ticks(6));
+    curve.attr('d', d3.line().x((t) => x(t)).y((t) => y(F.f(t)))(d3.range(X0, X1 + 1e-9, 0.01)));
+    secant.attr('x1', x(X0)).attr('y1', y(F.f(X0))).attr('x2', x(X1)).attr('y2', y(F.f(X1)));
+    ends.attr('cx', (t) => x(t)).attr('cy', (t) => y(F.f(t)));
+    const c = MVT.meanValuePoint(F);
+    cDot.attr('display', c === null ? 'none' : null).attr('cx', x(c ?? 0)).attr('cy', y(F.f(c ?? 0)));
+    cLab.attr('display', c === null ? 'none' : null).attr('x', x(c ?? 0) + 7).attr('y', y(F.f(c ?? 0)) - 8);
+  }
+  function setA(a) {
+    a = Math.min(A_MAX, Math.max(A_MIN, a));
+    const fa = F.f(a), s = F.df(a);
+    tangent.attr('x1', x(-0.1)).attr('y1', y(fa + s * (-0.1 - a))).attr('x2', x(3.1)).attr('y2', y(fa + s * (3.1 - a)));
+    handle.attr('cx', x(a)).attr('cy', y(fa)).attr('aria-valuenow', a.toFixed(2));
+    aLab.attr('x', x(a) + 9).attr('y', y(fa) + 16);
+    slider.value = a;
+    out.textContent = MVT.readout(fnSel.value, a);
+  }
+  // d3-drag listens to pointer events, so touch works; the pointer's x picks a.
+  handle.call(d3.drag().on('drag', (ev) => setA(x.invert(ev.x))));
+  handle.on('keydown', (ev) => {
+    const step = ev.shiftKey ? 0.1 : 0.01, a = +slider.value;
+    const next = { ArrowRight: a + step, ArrowUp: a + step, ArrowLeft: a - step, ArrowDown: a - step, Home: A_MIN, End: A_MAX }[ev.key];
+    if (next !== undefined) { ev.preventDefault(); setA(next); }
+  });
+  slider.addEventListener('input', () => setA(+slider.value));
+  fnSel.addEventListener('change', () => { F = FNS[fnSel.value]; setDomain(); setA(+slider.value); });
+  setDomain();
+  setA(+slider.value);
+})();
+</script>
+</body>
+</html>

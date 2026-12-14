@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- ABOUTME: The build-a-category widget (category-theory w-cat) rebuilt on Cytoscape.js: preset node positions, -->
+<!-- ABOUTME: bezier edges with labels and identity loops on a canvas, tap to toggle arrows, MVTeach.targets goals. -->
+<title>w-cat on Cytoscape.js</title>
+<link rel="stylesheet" href="../vendor/katex-0.16.11/katex.min.css">
+<link rel="stylesheet" href="../../../css/topic.css">
+<link rel="stylesheet" href="../../../css/theme-light.css">
+<link rel="stylesheet" href="../../../css/widget-teach.css">
+<link rel="stylesheet" href="cell.css">
+<style>
+  #cat-cy { width: 100%; aspect-ratio: 440 / 320; background: var(--inset); border: 1px solid var(--line); border-radius: 6px; }
+  .obj-keys button[aria-pressed="true"] { background: var(--yellow); color: var(--on-accent); }
+</style>
+<script src="../vendor/katex-0.16.11/katex.min.js"></script>
+<script src="../vendor/katex-0.16.11/auto-render.min.js"></script>
+<script src="katex-boot.js"></script>
+<script src="cell.js"></script>
+<script src="../../../js/page-helpers.js"></script>
+<script src="../../../js/widget-teach.js"></script>
+<script src="../vendor/cytoscape-3.35.1/cytoscape.min.js"></script>
+<script src="cat-logic.js"></script>
+</head>
+<body>
+<div class="widget" id="w-cat">
+  <div class="hd"><div class="ttl">Build a category</div>
+    <div class="hint">tap an object, then another, to add or remove an arrow; look for composites with nowhere to land</div></div>
+  <div id="cat-cy" class="fig" role="img" aria-label="Four objects A, B, C, D at the corners of a square, each with its identity loop, and the arrows the reader has drawn between them."></div>
+  <!-- Cytoscape draws to a canvas with nothing focusable in it: the keyboard path is these buttons. -->
+  <div class="row obj-keys" aria-label="objects (keyboard)"><span>objects:</span></div>
+  <div id="cat-teach"></div>
+  <div class="row"><button id="cat-reset" type="button">start this goal over</button></div>
+</div>
+<script>
+(function () {
+  const P = { A: [90, 82], B: [350, 82], C: [350, 238], D: [90, 238] };
+  let model = null, cy = null;
+  const keys = document.querySelector('.obj-keys');
+  // Canvas: every colour is resolved from the tokens, and the style rebuilt on a theme switch.
+  function style() {
+    const c = (t) => Lab.color(t);
+    return [
+      { selector: 'node', style: { label: 'data(id)', 'text-valign': 'center', 'text-halign': 'center', color: c('--ink'), 'font-size': 18, 'font-weight': 700,
+          'background-color': c('--panel2'), 'border-color': c('--blue'), 'border-width': 2, width: 48, height: 48 } },
+      { selector: 'node.held', style: { 'background-color': c('--yellow'), color: c('--on-accent'), 'border-color': c('--yellow') } },
+      { selector: 'edge', style: { 'curve-style': 'bezier', 'control-point-step-size': 30, width: 2, 'line-color': c('--ink'), 'target-arrow-color': c('--ink'),
+          'target-arrow-shape': 'triangle', label: 'data(label)', 'font-size': 16, 'font-style': 'italic', color: c('--ink'),
+          'text-background-color': c('--inset'), 'text-background-opacity': 1, 'text-background-padding': 2 } },
+      { selector: 'edge.id', style: { 'line-color': c('--mute'), width: 1.4, 'target-arrow-shape': 'none', 'loop-direction': '0deg', 'loop-sweep': '-50deg',
+          color: c('--mute'), 'font-size': 13, 'font-style': 'normal' } },
+      { selector: 'edge.id.low', style: { 'loop-direction': '180deg' } },
+      { selector: 'edge.bad', style: { 'line-color': c('--pink'), 'target-arrow-color': c('--pink'), width: 3 } },
+      { selector: 'edge.ghost', style: { 'line-style': 'dashed', 'line-dash-pattern': [6, 5] } },
+    ];
+  }
+  function redraw() {
+    if (!model || !cy) return;
+    const { st, OB, NAMES } = model;
+    const els = OB.map((o) => ({ group: 'nodes', data: { id: o }, position: { x: P[o][0], y: P[o][1] }, classes: st.held === o ? 'held' : '' }));
+    for (const o of OB) els.push({ group: 'edges', data: { id: 'id' + o, source: o, target: o, label: 'id' }, classes: 'id' + (P[o][1] > 160 ? ' low' : '') });
+    for (const [x, y] of model.arrows()) els.push({ group: 'edges', data: { id: x + y, source: x, target: y, label: NAMES[x + '>' + y] || '' }, classes: model.isBad(x, y) ? 'bad' : '' });
+    if (st.bad) els.push({ group: 'edges', data: { id: 'ghost', source: st.bad[0], target: st.bad[2], label: '' }, classes: 'bad ghost' });
+    cy.json({ elements: els });
+    keys.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', st.held === b.textContent ? 'true' : 'false'));
+  }
+  cy = cytoscape({
+    container: document.getElementById('cat-cy'), style: style(), layout: { name: 'preset', fit: false },
+    userPanningEnabled: false, userZoomingEnabled: false, boxSelectionEnabled: false, autoungrabify: true, autounselectify: true,
+  });
+  // Fit the original's 440 × 320 frame into whatever size the container has.
+  function frame() { cy.resize(); cy.zoom(cy.width() / 440); cy.pan({ x: 0, y: 0 }); }
+  new ResizeObserver(frame).observe(cy.container());
+  cy.on('tap', 'node', (e) => model.tap(e.target.id()));
+  model = catModel('#cat-teach', redraw);
+  for (const o of model.OB) {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = o; b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', () => model.tap(o)); keys.appendChild(b);
+  }
+  document.getElementById('cat-reset').addEventListener('click', () => model.restart());
+  Lab.onTheme(() => cy.style(style()));
+  redraw(); frame();
+})();
+</script>
+</body>
+</html>

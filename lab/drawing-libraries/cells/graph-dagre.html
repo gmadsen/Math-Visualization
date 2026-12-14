@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- ABOUTME: The build-a-category widget (category-theory w-cat) rebuilt on dagre driving our own SVG: dagre places -->
+<!-- ABOUTME: nodes, routes edges and reserves label space on every edit; we draw, handle taps and keys, MVTeach.targets. -->
+<title>w-cat on dagre + SVG</title>
+<link rel="stylesheet" href="../vendor/katex-0.16.11/katex.min.css">
+<link rel="stylesheet" href="../../../css/topic.css">
+<link rel="stylesheet" href="../../../css/theme-light.css">
+<link rel="stylesheet" href="../../../css/widget-teach.css">
+<link rel="stylesheet" href="cell.css">
+<style>
+  #cat-svg { background: var(--inset); border: 1px solid var(--line); border-radius: 6px; max-height: 420px; }
+  #cat-svg .ob { cursor: pointer; }
+  #cat-svg .ob:focus-visible { outline: none; }
+  #cat-svg .ob:focus-visible circle { stroke: var(--ink); stroke-width: 3; }
+</style>
+<script src="../vendor/katex-0.16.11/katex.min.js"></script>
+<script src="../vendor/katex-0.16.11/auto-render.min.js"></script>
+<script src="katex-boot.js"></script>
+<script src="cell.js"></script>
+<script src="../../../js/page-helpers.js"></script>
+<script src="../../../js/widget-teach.js"></script>
+<script src="../vendor/dagre-3.1.5/dagre.min.js"></script>
+<script src="cat-logic.js"></script>
+</head>
+<body>
+<div class="widget" id="w-cat">
+  <div class="hd"><div class="ttl">Build a category</div>
+    <div class="hint">tap an object, then another, to add or remove an arrow; look for composites with nowhere to land</div></div>
+  <svg id="cat-svg" class="fig" viewBox="0 0 440 320"><title>Four objects A, B, C, D, each with its identity loop, and the arrows the reader has drawn between them, laid out by dagre.</title><g id="cat-layer"></g></svg>
+  <div id="cat-teach"></div>
+  <div class="row"><button id="cat-reset" type="button">start this goal over</button></div>
+</div>
+<script>
+(function () {
+  const svg = document.getElementById('cat-svg'), layer = document.getElementById('cat-layer');
+  ensureArrow(svg, 'cat-a-ink', 'var(--ink)');
+  ensureArrow(svg, 'cat-a-bad', 'var(--pink)');
+  let model = null;
+  const path = (pts) => 'M' + pts.map((p) => p.x.toFixed(1) + ' ' + p.y.toFixed(1)).join(' L');
+
+  function redraw() {
+    if (!model) return;
+    const { st, OB, NAMES } = model;
+    // dagre lays the graph out afresh from the current arrows, so objects move
+    // when an arrow is added: the layered layout depends on the edges.
+    const g = new dagre.graphlib.Graph({ multigraph: true });
+    g.setGraph({ rankdir: 'LR', nodesep: 50, ranksep: 70, marginx: 16, marginy: 16 });
+    g.setDefaultEdgeLabel(() => ({}));
+    for (const o of OB) { g.setNode(o, { width: 48, height: 48 }); g.setEdge(o, o, { label: 'id', width: 16, height: 14 }, 'id'); }
+    for (const [x, y] of model.arrows()) g.setEdge(x, y, { label: NAMES[x + '>' + y] || '', width: 14, height: 16 }, 'arrow');
+    if (st.bad) g.setEdge(st.bad[0], st.bad[2], { label: '', ghost: true }, 'ghost');
+    dagre.layout(g);
+    // The viewBox is the layout's own bounding box: nothing dagre places can be outside the frame.
+    const G = g.graph();
+    svg.setAttribute('viewBox', `0 0 ${Math.ceil(G.width)} ${Math.ceil(G.height)}`);
+    layer.replaceChildren();
+    for (const e of g.edges()) {
+      const d = g.edge(e), self = e.v === e.w;
+      const bad = d.ghost || (!self && model.isBad(e.v, e.w));
+      const p = SVG('path', { d: path(d.points), fill: 'none', stroke: self ? 'var(--mute)' : bad ? 'var(--pink)' : 'var(--ink)',
+        'stroke-width': self ? 1.4 : bad ? 3 : 2, 'marker-end': self ? '' : `url(#${bad ? 'cat-a-bad' : 'cat-a-ink'})` });
+      if (d.ghost) p.setAttribute('stroke-dasharray', '6 5');
+      layer.appendChild(p);
+      if (d.label) {
+        const t = SVG('text', { x: d.x, y: d.y + 5, 'text-anchor': 'middle', class: 'halo', 'font-size': self ? 13 : 16,
+          fill: self ? 'var(--mute)' : 'var(--ink)', 'font-style': self ? 'normal' : 'italic' });
+        t.textContent = d.label; layer.appendChild(t);
+      }
+    }
+    for (const o of OB) {
+      const n = g.node(o), held = st.held === o;
+      const grp = SVG('g', { class: 'ob', tabindex: 0, role: 'button', 'aria-pressed': held ? 'true' : 'false',
+        'aria-label': held ? o + ' picked; choose the target of a new arrow' : 'object ' + o });
+      grp.appendChild(SVG('circle', { cx: n.x, cy: n.y, r: 24, fill: held ? 'var(--yellow)' : 'var(--panel2)', stroke: held ? 'var(--yellow)' : 'var(--blue)', 'stroke-width': 2 }));
+      const t = SVG('text', { x: n.x, y: n.y + 6, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 700, fill: held ? 'var(--on-accent)' : 'var(--ink)' });
+      t.textContent = o; grp.appendChild(t);
+      grp.addEventListener('click', () => { model.tap(o); focusOb(o); });
+      grp.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); model.tap(o); focusOb(o); }
+        if (e.key === 'Escape') model.cancel();
+      });
+      layer.appendChild(grp);
+    }
+  }
+  function focusOb(o) { const el = [...layer.querySelectorAll('.ob')].find((g) => g.textContent === o); if (el) el.focus({ preventScroll: true }); }
+  model = catModel('#cat-teach', redraw);
+  document.getElementById('cat-reset').addEventListener('click', () => model.restart());
+  redraw();
+})();
+</script>
+</body>
+</html>

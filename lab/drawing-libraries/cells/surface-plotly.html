@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- ABOUTME: The curvature-heatmap widget (differential-geometry w-khm) rebuilt on Plotly's gl3d bundle: one surface -->
+<!-- ABOUTME: trace coloured by K with Plotly's own rotation, colour bar and hover; WebGL, colours resolved per theme. -->
+<title>w-khm on Plotly (gl3d)</title>
+<link rel="stylesheet" href="../../../css/topic.css">
+<link rel="stylesheet" href="../../../css/theme-light.css">
+<link rel="stylesheet" href="cell.css">
+<style>
+  #kh-plot { width: 100%; aspect-ratio: 4 / 3; background: var(--inset); border: 1px solid var(--line); border-radius: 6px; }
+</style>
+<script src="cell.js"></script>
+<script src="../vendor/plotly-gl3d-4.3.1/plotly-gl3d.min.js"></script>
+<script src="surface-math.js"></script>
+</head>
+<body>
+<div class="widget" id="w-khm">
+  <div class="hd"><div class="ttl">Gaussian curvature heatmap</div>
+    <div class="hint">drag to rotate · green: K &gt; 0 · pink: K &lt; 0 · white: K = 0</div></div>
+  <div class="row"><label for="kh-pick">surface:</label>
+    <select id="kh-pick">
+      <option value="sphere">sphere (K = 1/R², uniform green)</option>
+      <option value="plane">plane (K = 0, uniform white)</option>
+      <option value="cylinder">cylinder (K = 0, uniform white)</option>
+      <option value="torus" selected>torus (mixed — striped)</option>
+      <option value="saddle">saddle (K &lt; 0 at origin)</option>
+      <option value="hyp">hyperboloid (K &lt; 0)</option>
+      <option value="pseudo">pseudosphere (K = −1, uniform pink)</option>
+      <option value="ellipsoid">ellipsoid</option>
+    </select></div>
+  <div id="kh-plot" class="fig" role="img" aria-label="Gaussian curvature heatmap of the chosen surface"></div>
+  <div class="readout" id="kh-out"></div>
+</div>
+<script>
+(function () {
+  const host = document.getElementById('kh-plot'), pick = document.getElementById('kh-pick'), out = document.getElementById('kh-out');
+  const NU = 48, NV = 72;
+  function draw() {
+    const { verts, Kabs } = KH.sample(pick.value, NU, NV);
+    const grid = (f) => Array.from({ length: NU + 1 }, (_, i) => Array.from({ length: NV + 1 }, (_, j) => f(verts[i * (NV + 1) + j])));
+    // Plotly parses colours itself (no var(--token)): resolved here, and again on a theme switch.
+    const c = (t) => Lab.color(t);
+    const trace = {
+      type: 'surface', x: grid((v) => v.P[0]), y: grid((v) => v.P[1]), z: grid((v) => v.P[2]),
+      surfacecolor: grid((v) => v.K / Kabs), cmin: -1, cmax: 1,
+      colorscale: [[0, 'rgb(224,122,95)'], [0.5, 'rgb(255,255,255)'], [1, 'rgb(131,193,103)']],
+      colorbar: { title: { text: 'K / max|K|' }, len: 0.6, thickness: 12, tickfont: { color: c('--mute') } },
+      contours: { x: { highlight: false }, y: { highlight: false }, z: { highlight: false } },
+      hovertemplate: 'K/max|K| = %{surfacecolor:.3f}<extra></extra>',
+    };
+    const axis = { visible: false };
+    Plotly.react(host, [trace], {
+      margin: { l: 0, r: 0, t: 0, b: 0 }, paper_bgcolor: 'rgba(0,0,0,0)', font: { color: c('--ink'), size: 12 },
+      scene: { xaxis: axis, yaxis: axis, zaxis: axis, aspectmode: 'data', camera: { eye: { x: 1.4, y: -1.1, z: 0.9 } } },
+    }, { displaylogo: false, responsive: true, modeBarButtonsToRemove: ['toImage'] });
+    out.textContent = `${KH.SURF[pick.value].label}\nmax |K| on the mesh: ${Kabs.toFixed(4)}`;
+  }
+  pick.addEventListener('change', draw);
+  Lab.onTheme(draw);
+  draw();
+})();
+</script>
+</body>
+</html>

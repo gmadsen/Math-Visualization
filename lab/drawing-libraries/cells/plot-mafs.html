@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- ABOUTME: The mean-value-theorem widget (real-analysis w-mvt) rebuilt on Mafs (React); the component source and -->
+<!-- ABOUTME: its build are in ../src/ (mafs-plot.jsx, build.mjs); this page loads the bundled output. -->
+<title>w-mvt on Mafs</title>
+<link rel="stylesheet" href="../../../css/topic.css">
+<link rel="stylesheet" href="../../../css/theme-light.css">
+<link rel="stylesheet" href="../vendor/built/mafs-plot.css">
+<link rel="stylesheet" href="cell.css">
+<style>
+  /* Mafs themes through its own custom properties; these point them at the notebook's tokens. */
+  .MafsView {
+    --mafs-bg: var(--inset); --mafs-fg: var(--ink); --mafs-origin-color: var(--mute);
+    --mafs-line-color: var(--line); --mafs-yellow: var(--yellow); --mafs-pink: var(--pink); --mafs-violet: var(--violet);
+    border: 1px solid var(--line); border-radius: 6px; font-family: inherit;
+  }
+  .MafsView text { font-size: 13px; }
+</style>
+<script src="cell.js"></script>
+<script src="mvt-math.js"></script>
+</head>
+<body>
+<div class="widget" id="w-mvt">
+  <div class="hd"><div class="ttl">Best linear approximation &amp; mean value theorem</div>
+    <div class="hint">drag the point a along the curve (or Tab to it and use the arrow keys); compare the tangent slope with the secant slope</div></div>
+  <div id="mvt-root"></div>
+</div>
+<script src="../vendor/built/mafs-plot.js"></script>
+</body>
+</html>
