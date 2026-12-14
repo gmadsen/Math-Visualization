@@ -13,8 +13,10 @@ import { join } from 'node:path';
 // (validate-built-site would catch one that did). CLAUDE.md is a symlink to
 // AGENTS.md; upload-pages-artifact archives with --dereference, so serving it
 // would just publish a second copy.
-const EXCLUDED_PREFIXES = ['scripts/'];
-const EXCLUDED_FILES = new Set(['CLAUDE.md']);
+// app/, service/ and compose.yaml are the web-app prototype (app/README.md):
+// its own build and runtime, not part of the static site that is deployed.
+const EXCLUDED_PREFIXES = ['scripts/', 'app/', 'service/'];
+const EXCLUDED_FILES = new Set(['CLAUDE.md', 'compose.yaml']);
 
 export function isExcluded(rel) {
   return EXCLUDED_FILES.has(rel)

@@ -1,0 +1,29 @@
+---
+// ABOUTME: Server side of the pullback island: merges the legacy w-pb block's title and hint with the island's setup,
+// ABOUTME: validates them, typesets every TeX string at build time, and mounts the React component when visible.
+import katex from 'katex';
+import PullbackPredict from './PullbackPredict';
+import { parsePullbackParams } from './params';
+import { texSources } from './pullback';
+import setup from './w-pb.setup.json';
+
+interface Props {
+  /** The legacy widget block's params, the source of the title and hint. */
+  legacy: Record<string, unknown>;
+  macros: Record<string, string>;
+}
+const { legacy, macros } = Astro.props;
+
+// The sets and maps live inside the legacy widget's opaque bodyScript, so the
+// island's copy of them is w-pb.setup.json; a migrated content block would
+// carry them as params and drop the script.
+const params = parsePullbackParams({ ...setup, title: legacy.title, hint: legacy.hint });
+const tex = Object.fromEntries(
+  texSources(params).map((s) => [s, katex.renderToString(s, { throwOnError: true, macros: { ...macros } })]),
+);
+---
+<p class="mv-compare-label" id="w-pb-island-label">
+  <strong>Rebuilt:</strong> the same widget as a typed React island (app/src/islands/pullback).
+  Compare with the legacy version above.
+</p>
+<PullbackPredict client:visible params={params} tex={tex} />

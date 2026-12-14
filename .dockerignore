@@ -1,0 +1,29 @@
+# Build context for compose.yaml's images: only what app/Dockerfile and
+# service/Dockerfile copy. Everything else (the 211 rendered pages, .git, the
+# reader's database, local installs) stays out.
+*
+!app/
+!service/
+!content/
+!concepts/
+!quizzes/
+!css/
+!js/
+!widgets/
+!scripts/lib/
+!scripts/build-tours-data.mjs
+!tours.html
+!changelogs/
+**/node_modules
+app/dist
+app/.astro
+app/test-results
+app/public/css
+app/public/js
+app/public/concepts
+app/public/changelogs
+app/public/vendor
+service/.venv
+service/data
+**/__pycache__
+**/.pytest_cache

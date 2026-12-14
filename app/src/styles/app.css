@@ -1,0 +1,35 @@
+/* ABOUTME: Styles this prototype adds on top of the repo's css/: the service mark, the legacy/rebuilt comparison
+   ABOUTME: labels and the record page. Tokens from css/notebook.css only, so all three themes apply. */
+
+/* Maths is typeset at build time, so the legacy "hide <main> until KaTeX has
+   run" fade (css/notebook.css § 9, driven by js/katex-fouc.js) would only
+   delay text that is already readable (A6). */
+html.katex-pending main,
+html.katex-pending section.hero { opacity: 1 }
+
+/* Fixed in a corner rather than in the top nav: the nav is already full at
+   1440px (in the light theme its wider "Contrast" button made it wrap), and a
+   corner mark never moves what the reader is looking at (A6). */
+.mv-service-mark {
+  position: fixed; right: .75rem; bottom: .75rem; z-index: 50;
+  padding: .15rem .6rem; border-radius: 999px;
+  font-size: .78rem; line-height: 1.4; text-decoration: none; white-space: nowrap;
+  border: 1px solid var(--line); color: var(--mute); background: var(--panel);
+}
+.mv-service-mark[data-state="connected"] { border-color: var(--green); color: var(--ok-ink); background: var(--ok-bg) }
+
+.mv-compare-label {
+  margin: 1.2rem 0 .3rem; padding: .35rem .7rem; border-left: 3px solid var(--violet);
+  background: var(--tint-violet); color: var(--ink); font-size: .92rem;
+}
+
+.mv-record { max-width: 52rem; margin: 2rem auto; padding: 0 1rem }
+.mv-record h1 { color: var(--heading) }
+.mv-record-status { color: var(--mute) }
+.mv-record-acts { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1rem 0 }
+.mv-record table { width: 100%; border-collapse: collapse; font-size: .95rem }
+.mv-record th, .mv-record td { text-align: left; padding: .45rem .4rem; border-bottom: 1px solid var(--line); vertical-align: top }
+.mv-record th { color: var(--mute); font-weight: 500 }
+.mv-record td.when { color: var(--mute); white-space: nowrap }
+.mv-record-empty { color: var(--mute); font-style: italic }
+.mv-record-local { margin-top: 2rem; color: var(--ink) }
