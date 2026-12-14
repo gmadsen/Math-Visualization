@@ -197,7 +197,8 @@ is an honest $1$-category with composition induced by $\Lambda^2_1$-fillers — 
     <line x1="86" y1="146" x2="274" y2="46" stroke="var(--cyan)" stroke-width="1.8" marker-end="url(#hc-arr-c)"/>
     <text x="160" y="100" font-size="13" fill="var(--cyan)">g</text>
     <line x1="280" y1="144" x2="280" y2="50" stroke="var(--mute)" stroke-width="1.4" stroke-dasharray="3 3" marker-end="url(#hc-arr)"/>
-    <text x="290" y="100" font-size="11" fill="var(--mute)">id_y (degenerate)</text>
+    <text x="288" y="94" font-size="11" fill="var(--mute)">id_y</text>
+    <text x="288" y="108" font-size="11" fill="var(--mute)">(degenerate)</text>
     <text x="180" y="195" text-anchor="middle" font-size="11" fill="var(--mute)">σ ∈ C₂ with ∂₂σ = f, ∂₀σ = id_y, ∂₁σ = g  ⇔  f ≃ g</text>
   </svg>
   <div class="row">
@@ -634,8 +635,8 @@ where $\mathcal{C} \times_{\mathcal{D}} \mathcal{D}_{/d}$ is the <em>comma $\inf
       },
       {
         title: "Step 5 — Functoriality and the unit",
-        body: "Varying $d$ assembles $(\\mathrm{Lan}_i F)$ into an $\\infty$-functor $\\mathcal{D} \\to \\mathcal{E}$ — a coherent choice of colimits indexed by the family $\\{\\mathcal{C}/_d\\}_{d \\in \\mathcal{D}}$. The unit $\\eta\\colon F \\to (\\mathrm{Lan}_i F) \\circ i$ at $c$ is the canonical map from $F(c)$ into the colimit defining $(\\mathrm{Lan}_i F)(i(c))$, indexed by the cocone vertex $(c, \\mathrm{id}_{i(c)})$.",
-        svgInner: "<text x='30' y='45' font-size='13' fill='var(--ink)'>η : F → (Lan_i F) ∘ i</text><text x='30' y='85' font-size='12' fill='var(--mute)'>at c ∈ 𝒞:  F(c) → (Lan_i F)(i(c)) = colim_{𝒞/_{i(c)}} F</text><text x='30' y='125' font-size='12' fill='var(--mute)'>via the cocone vertex (c, id_{i(c)}) ∈ 𝒞/_{i(c)}.</text><text x='30' y='170' font-size='12' fill='var(--green)'>When i is fully faithful, η IS an equivalence: (c, id_{i(c)}) is final in 𝒞/_{i(c)}, so the colimit collapses to F(c) (HTT 4.3.2.15). Without that hypothesis, η can fail to be invertible.</text>"
+        body: "Varying $d$ assembles $(\\mathrm{Lan}_i F)$ into an $\\infty$-functor $\\mathcal{D} \\to \\mathcal{E}$ — a coherent choice of colimits indexed by the family $\\{\\mathcal{C}/_d\\}_{d \\in \\mathcal{D}}$. The unit $\\eta\\colon F \\to (\\mathrm{Lan}_i F) \\circ i$ at $c$ is the canonical map from $F(c)$ into the colimit defining $(\\mathrm{Lan}_i F)(i(c))$, indexed by the cocone vertex $(c, \\mathrm{id}_{i(c)})$. When $i$ is fully faithful that vertex is final in $\\mathcal{C}/_{i(c)}$, so the colimit collapses to $F(c)$ and $\\eta$ is an equivalence (HTT 4.3.2.15); without that hypothesis $\\eta$ can fail to be invertible.",
+        svgInner: "<text x='30' y='45' font-size='13' fill='var(--ink)'>η : F → (Lan_i F) ∘ i</text><text x='30' y='85' font-size='12' fill='var(--mute)'>at c ∈ 𝒞:  F(c) → (Lan_i F)(i(c)) = colim_{𝒞/_{i(c)}} F</text><text x='30' y='125' font-size='12' fill='var(--mute)'>via the cocone vertex (c, id_{i(c)}) ∈ 𝒞/_{i(c)}.</text><text x='30' y='170' font-size='12' fill='var(--green)'>i fully faithful ⇒ η is an equivalence (HTT 4.3.2.15)</text>"
       },
       {
         title: "Step 6 — The universal property",
