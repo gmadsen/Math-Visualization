@@ -59,6 +59,28 @@ svg text:where(:not([fill], [fill] *)){fill:var(--ink)}
 /* A label drawn over a mark smaller than itself (the dot it names, a line):
    a halo in the panel colour keeps every glyph on a known background. */
 svg text.halo{paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-linejoin:round}
+/* Narrow screens: js/figure-fit.js wraps a figure whose labels would render
+   under 11 px (W6), or a table wider than the page, in .fig-fit. It scrolls
+   inside .fig-fit-scroll; the rail under it shows where the view is and pans
+   it on press or drag (the touch pan for a figure you drag in), and its
+   button switches to the whole figure. Edge fades say it continues. Nothing
+   shows without .fig-fit-active, which is only ever set on narrow screens. */
+.fig-fit{position:relative;min-width:0;max-width:100%}
+.fig-fit-scroll{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none}
+.fig-fit-scroll::-webkit-scrollbar{display:none}
+.fig-fit-scroll:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+.fig-fit-rail{display:none}
+.fig-fit-active > .fig-fit-rail{display:flex;align-items:center;gap:.6rem;margin-top:.3rem}
+.fig-fit-track{position:relative;flex:1;height:32px;touch-action:none;cursor:pointer}
+.fig-fit-track::before{content:"";position:absolute;left:0;right:0;top:14px;height:4px;border-radius:2px;background:var(--line)}
+.fig-fit-thumb{position:absolute;top:12px;height:8px;border-radius:4px;background:var(--mute)}
+.fig-fit:not(.fig-fit-over) .fig-fit-track{visibility:hidden}
+.fig-fit-toggle{font-size:.8rem;padding:.25rem .6rem;white-space:nowrap}
+.fig-fit-active::before,.fig-fit-active::after{content:"";position:absolute;top:0;bottom:calc(32px + .3rem);width:24px;
+  pointer-events:none;opacity:0;transition:opacity .15s;z-index:1}
+.fig-fit-active::before{left:0;background:linear-gradient(to right,var(--panel),transparent)}
+.fig-fit-active::after{right:0;background:linear-gradient(to left,var(--panel),transparent)}
+.fig-fit-more-left::before,.fig-fit-more-right::after{opacity:1}
 nav.toc{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(8px);
   border-bottom:1px solid var(--line);padding:.6rem 1rem;z-index:10;
   display:flex;gap:1rem;flex-wrap:wrap;font-size:.9rem}
