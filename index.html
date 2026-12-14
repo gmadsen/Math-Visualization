@@ -61,7 +61,8 @@
     border-radius:12px;box-shadow:0 14px 36px color-mix(in srgb, var(--bg) 75%, transparent)}
   #results[hidden]{display:none}
   #results:not([hidden]){animation:results-open 120ms ease-out}
-  @keyframes results-open{from{opacity:0;transform:translateY(-4px)}}
+  /* Slide only: fading the list in makes its text briefly unreadable, and the contrast gate (rightly) fails it. */
+  @keyframes results-open{from{transform:translateY(-4px)}}
   #results .grp-label{padding:0.4rem 0.8rem 0.1rem;font-size:0.82rem;color:var(--mute)}
   #results [role="option"]{display:block;padding:0.45rem 0.8rem;border-radius:8px;
     color:var(--ink);text-decoration:none;cursor:pointer}
