@@ -40,7 +40,7 @@ The target is coverage of whole fields up to the research frontier — an order 
 3. **Bounded page payload (S7).** Today every page loads the whole concept graph (`concepts/bundle.js`, about 1 MB) and search loads a 4.7 MB index; both grow linearly with the corpus. Split into per-topic data plus a small id index.
 4. **Topic packages (S1).** Content, concepts, quiz bank and a topic's own widgets live in four parallel directories keyed by slug; 683 of 712 widget slugs are used by one topic. Move each topic's files into one directory so a topic is added, reviewed and removed as a unit, leaving `widgets/` for shared engines.
 5. **Rendered pages as build output (S7).** The rendered topic HTML is tracked (about 16 MB, rewritten by any template change). Build it at deploy like the other outputs.
-6. **Navigation with bounded choice (S2, S3).** Index shows fields, then areas, then topics; the mindmap draws aggregates at low zoom instead of every concept; search and the reader's own frontier become the main ways in.
+6. **Navigation with bounded choice (S2, S3).** The home page now leads with search, the reader's next steps (Continue) and the thirteen fields; the full card grid lives on `topics.html`. Still to do: an area level between field and topic (so neither `topics.html` nor a section page lists more than about fifteen cards at once), and the mindmap drawing aggregates at low zoom instead of every concept.
 7. **Build and test cost proportional to the change (S7).** The all-pages browser test is about 0.4 s a page; at ten times the corpus it needs sharding or change-scoped runs.
 
 ## Near-term tasks

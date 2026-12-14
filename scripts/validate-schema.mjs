@@ -110,7 +110,7 @@ function validateFile(absPath, fileRel, validator) {
 // the built bundle. These have their own shapes; only topic concept files get
 // validated against schemas/concept.schema.json.
 const conceptFiles = listJsonFiles(conceptsDir, {
-  skip: ['index.json', 'capstones.json', 'sections.json', 'tags.json'],
+  skip: ['index.json', 'capstones.json', 'sections.json', 'tags.json', 'lucky-widgets.json'],
 });
 let conceptOk = 0;
 for (const f of conceptFiles) {

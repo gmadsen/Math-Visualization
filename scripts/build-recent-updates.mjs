@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// ABOUTME: Writes recent-updates.js (+ a .json mirror) for the home page's "Recently updated" rail: each
+// ABOUTME: Writes recent-updates.js (+ a .json mirror) for updates.html, the "Recently updated" page: each
 // ABOUTME: topic dated by the newest row of its changelog, read from the built changelogs/<slug>.js.
 //
 // A topic's last update is its changelog's newest row (datingCommit in
@@ -10,12 +10,12 @@
 //
 // The browser consumes `recent-updates.js`, which exposes
 //   window.MV_RECENT_UPDATES = { generated, entries: [...] };
-// so the home page works under file:// (where fetch() of a local JSON file is
+// so the page works under file:// (where fetch() of a local JSON file is
 // blocked by browsers). The JSON sibling is for non-browser consumers.
 //
-// Per-entry metadata (title, color, tag) is scraped from each topic's index
-// card so the home page can render compact `.ru-card` chips with the right
-// section accent without a second round-trip.
+// Per-entry metadata (title, color, tag) is scraped from each topic's card in
+// topics.html so the page can show each entry with its section accent
+// without a second round-trip.
 
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -44,7 +44,7 @@ function decodeHtmlEntities(s) {
 }
 
 function loadCardMeta() {
-  const html = readFileSync(join(repoRoot, 'index.html'), 'utf8');
+  const html = readFileSync(join(repoRoot, 'topics.html'), 'utf8');
   // Topic cards: <a class="card <color>" href="./<slug>.html"> ... <div class="tt">Title</div> ... <div class="tag">tag1 · tag2</div>
   // [A-Za-z0-9-]+ instead of [a-z0-9-]+ so capitalised slugs like
   // "L-functions" don't silently fall out of the manifest.

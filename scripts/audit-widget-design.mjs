@@ -86,7 +86,6 @@ function inPageLib() {
     } catch { /* non-object receivers */ }
     return orig.call(this, type, fn, opts);
   };
-  try { localStorage.setItem('mvnb.onboarding.shown', '1'); } catch { /* storage blocked */ }
 
   const DOWN = ['pointerdown', 'mousedown', 'touchstart'];
   const hasDown = (el) => {

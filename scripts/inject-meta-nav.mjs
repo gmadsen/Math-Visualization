@@ -20,8 +20,9 @@
 //   - --fix: rewrites the row. Writes meta-page HTML directly (these are NOT
 //     topic pages, so they're outside the content/<topic>.json round-trip).
 //
-// index.html is intentionally excluded — it's the "Notebook" home the backlink
-// points to and carries its own richer nav/footer.
+// index.html and topics.html are intentionally excluded — index.html is the
+// "Notebook" home the backlink points to, and the two share their own
+// four-link bar (`.site-bar` in css/notebook.css).
 
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';

@@ -175,15 +175,15 @@ const PAIRS = [
 const sources = []; // { file, text }
 
 // Topic HTMLs.
-const SPECIAL = new Set(['index.html', 'pathway.html', 'progress.html']);
+const SPECIAL = new Set(['index.html', 'topics.html', 'pathway.html', 'progress.html']);
 for (const f of readdirSync(repoRoot).sort()) {
   if (!f.endsWith('.html')) continue;
   if (SPECIAL.has(f)) continue;
   sources.push({ file: f, text: readFileSync(join(repoRoot, f), 'utf8') });
 }
-// Include index.html and pathway.html too — they have no KaTeX, but if
+// Include index.html, topics.html and pathway.html too — they have no KaTeX, but if
 // they ever grow some we want to catch it. Scanning costs nothing.
-for (const f of ['index.html', 'pathway.html']) {
+for (const f of ['index.html', 'topics.html', 'pathway.html']) {
   const p = join(repoRoot, f);
   if (existsSync(p)) {
     sources.push({ file: f, text: readFileSync(p, 'utf8') });

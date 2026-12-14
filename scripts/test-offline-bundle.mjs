@@ -8,7 +8,7 @@
 //   2. Locate math-viz-notebook.zip in the repo root and size-check it.
 //   3. Extract to a temp dir via `unzip -q`.
 //   4. Verify the extracted tree has what double-click reading needs
-//      (index.html, pathway.html, progress.html, serve.sh, a topic page and
+//      (index.html + home-index.js, topics.html, pathway.html, progress.html, serve.sh, a topic page and
 //      every local file it loads — its quizzes/<topic>.js, concepts/bundle.js,
 //      shared css/js — and ≥ 40 root-level *.html files), and that no entry
 //      is repo tooling (a node_modules or .git path segment, or scripts/).
@@ -206,7 +206,7 @@ if (extractOk) {
   // A topic page plus every local script/stylesheet it loads: if any of
   // these is missing, the page opens without quizzes, styling, or widgets.
   const TOPIC_PAGE = 'category-theory.html';
-  const mustExist = ['index.html', 'pathway.html', 'progress.html', 'serve.sh', TOPIC_PAGE];
+  const mustExist = ['index.html', 'home-index.js', 'topics.html', 'pathway.html', 'progress.html', 'serve.sh', TOPIC_PAGE];
   const topicAbs = join(extractDir, TOPIC_PAGE);
   if (existsSync(topicAbs)) {
     const html = readFileSync(topicAbs, 'utf8');
