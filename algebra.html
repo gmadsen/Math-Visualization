@@ -661,6 +661,8 @@ function euler(n){let c=0;for(let i=1;i<n;i++) if(gcd(i,n)===1) c++;return c}
   btnS.addEventListener('click',applyS);
   btnReset.addEventListener('click',reset);
   nSlider.addEventListener('input',()=>{
+    // Stop a running r/s animation first: its frames index the old n vertices, and the new ones would be drawn at NaN (the SVG origin).
+    if(rafId){ cancelAnimationFrame(rafId); rafId = null; }
     n = parseInt(nSlider.value);
     nLabel.textContent = n;
     a = mod(a,n);
