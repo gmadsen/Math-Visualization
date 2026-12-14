@@ -8,8 +8,8 @@
 // and this topic's title (<span class="bc-here">); css/topic.css shows the
 // title on a desktop and both, stacked, on the one-row phone bar.
 //
-// The previous and next topic go in the page end's <nav class="page-steps">
-// and, on a phone, at the top of the #toc-more panel. They are the adjacent
+// The previous and next topic go in the page end's <nav class="page-steps">.
+// They are the adjacent
 // topics within the same field, in the card order of topics.html; omitted at
 // the field's ends.
 (function () {
@@ -64,16 +64,6 @@
       if (entry.prev) stepsEnd.appendChild(step(entry.prev, 'prev', 'Previous' + field));
       if (entry.next) stepsEnd.appendChild(step(entry.next, 'next', 'Next' + field));
     }
-
-    var panel = document.getElementById('toc-more');
-    var steps = null;
-    if (panel && !panel.querySelector('.toc-more-steps')) {
-      steps = document.createElement('div');
-      steps.className = 'toc-more-steps';
-      panel.insertBefore(steps, panel.firstChild);
-    }
-    if (steps && entry.prev) steps.appendChild(link('./' + entry.prev + '.html', '← ' + ((map[entry.prev] && map[entry.prev].title) || entry.prev)));
-    if (steps && entry.next) steps.appendChild(link('./' + entry.next + '.html', ((map[entry.next] && map[entry.next].title) || entry.next) + ' →'));
   }
 
   // The narrow bar's "more" button opens #toc-more as a panel under the bar.

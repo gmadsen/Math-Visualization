@@ -465,7 +465,7 @@
     var besideNote = document.createElement('p');
     besideNote.className = 'mv-reader-note';
     besideNote.id = 'mv-beside-note-' + n;
-    besideNote.textContent = 'Quiz beside the text needs a window at least ' + BESIDE_MIN_PX + ' px wide.';
+    besideNote.textContent = 'Needs a window at least ' + BESIDE_MIN_PX + ' px wide.';
     viewRadios[1].setAttribute('aria-describedby', besideNote.id);
     viewSet.appendChild(besideNote);
 

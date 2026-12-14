@@ -259,7 +259,7 @@ main section[id]{scroll-margin-top:calc(var(--toc-h,4rem) + .5rem)}
    Wider, #toc-more is display:contents: its search, links and menu sit in the
    bar. */
 .toc-more{display:contents}
-.toc-more-btn,.toc-more-steps{display:none}
+.toc-more-btn{display:none}
 nav.toc .bar-search{margin-left:auto}
 @media (max-width:1300px){
   nav.toc .bar-search input{width:11rem}
@@ -288,9 +288,8 @@ nav.toc .bar-search{margin-left:auto}
     border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
   nav.toc .toc-more > *{display:flex;flex-wrap:wrap;gap:.25rem;margin:0}
   nav.toc .toc-more > * + *{border-top:1px solid var(--line);padding-top:.5rem}
-  nav.toc .toc-more-steps{flex-direction:column}
   nav.toc .toc-more a,nav.toc .toc-more .nav-links a.nav-link{display:flex;align-items:center;min-height:44px;
-    padding:0 .7rem;border-radius:6px;font-size:.95rem;color:var(--ink)}
+    padding:0 .45rem;border-radius:6px;font-size:.95rem;color:var(--ink)}
   nav.toc .bar-search,nav.toc .bar-search input{width:100%}
   nav.toc .bar-search input{min-height:44px;font-size:1rem}
   /* In the panel the display menu is open in place, its controls full-size. */
@@ -300,6 +299,11 @@ nav.toc .bar-search{margin-left:auto}
   nav.toc .toc-more .mv-reader-panel fieldset{display:flex;flex-wrap:wrap;column-gap:1.3rem}
   nav.toc .toc-more .mv-reader-panel legend{float:left;width:100%}
   nav.toc .toc-more .mv-reader-panel label{min-height:44px}
+  /* The unavailable view and its reason go last, together. */
+  nav.toc .toc-more .mv-reader-panel label.is-unavailable{order:1}
+  nav.toc .toc-more .mv-reader-panel .mv-reader-note{order:2;width:100%;margin-top:0}
+  nav.toc .toc-more .nav-links{gap:0;justify-content:space-between}
+  nav.toc .toc-more .nav-links a.nav-link{padding:0 .35rem;font-size:.92rem}
 }
 /* ---------- Contents rail ---------- */
 /* Wide screens: a fixed rail left of the text (notebook.css turns it into a
