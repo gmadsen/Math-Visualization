@@ -31,7 +31,6 @@ forcing the schema to track every option.
 
 - `power-sums-bernoulli/w-faul-triangular` — `MVPatternInduction`, induce $\sum k$.
 - `power-sums-bernoulli/w-faul-cubic` — `MVPatternInduction`, induce $\sum k^3$.
-- `category-theory/w-diagram-editor` — `MVDiagramEditor`, pullback-square editor.
 
 A fourth widget (`galois/w-quintic-scrub`) was initially scoped for this
 family but turned out to carry ~130 lines of bespoke pre-init JS (a shared

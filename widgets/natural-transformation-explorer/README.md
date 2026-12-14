@@ -7,8 +7,11 @@ $\operatorname{Hom}(X,B)$, $\operatorname{Hom}(Y,A)$, $\operatorname{Hom}(Y,B)$ 
 cell grids; the reader drags two sliders (one for the morphism $f\colon A\to B$,
 one for $\varphi\in\operatorname{Hom}(X,A)$) and the widget chases $\varphi$ both
 ways around the square, highlighting the common endpoint in green whenever the
-two routes agree — which is always. First introduced on `category-theory.html`
-section `#nat` as `w-nat`.
+two routes agree — which is always, so the reader has nothing to find out
+(the ✓ cannot come out false; see docs/design-principles.md). It was `w-nat` on
+`category-theory.html` until that section switched to building a natural
+transformation; no page uses it now, and its params live on as `example.json`,
+the fixture the widget tests render.
 
 The `schema.json` describes the params: DOM ids for the widget container, SVG,
 readout, the two sliders and their label/button nodes; display strings `title`,
@@ -23,7 +26,4 @@ between `<script>` and the IIFE, so it can be either empty (w-nat) or a full
 
 `index.mjs` exports two pure string-returning functions: `renderMarkup(params)`
 emits the `<div class="widget">…</div>` HTML, and `renderScript(params)` emits
-the `<script>…</script>` IIFE. Both outputs are byte-identical to the original
-inline source on `category-theory.html` for the w-nat params, which is how the
-round-trip gate (`cmp -s /tmp/ct-rendered.html category-theory.html`) stays
-green.
+the `<script>…</script>` IIFE.

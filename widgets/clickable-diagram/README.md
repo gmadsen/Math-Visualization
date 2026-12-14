@@ -5,20 +5,13 @@ registry entry. Dispatches on the `interaction` field between three modes:
 
 - `"readout-only"` — a `<select>` dropdown over a small list of options, paired
   with a `<div class="readout">`. A DATA dictionary keyed by option value feeds
-  a template-literal formatter. Absorbs:
-  - **w-univ** (§ "Universal properties and representability") — construction
-    → (representing object, represented functor, universal element,
-    factoring property).
-  - **w-mon** (§ "Monoidal categories") — ambient monoidal category → what a
-    monoid object is in it.
+  a template-literal formatter. No page uses this mode at present.
 
 - `"proof-stepper"` — a `<select>` of proof topics plus ◀ back / next ▶ /
   reset buttons, an SVG diagram showing the proof's nodes and arrows (given +
   derived, with identity loops where needed), and two readouts (step caption
   + "established equations" log). A PROOFS dictionary carries the full proof
-  data per option. Absorbs:
-  - **w-proof** (§ "Proof play") — three worked proofs
-    (identity-uniqueness, initial-object uniqueness, product uniqueness).
+  data per option. No page uses this mode at present.
 
 - `"svg-diagram"` — the `select-diagram` family: one or more controls
   (typically a `<select>`, sometimes with range sliders or extra buttons)
@@ -56,7 +49,7 @@ byte-identical legacy output."
 | `title`, `hint`, `pickLabel` | widget-header strings + the `<label>` prefix | fundamental |
 | `options: [{value, label, selected?}]` | `<option>` list | fundamental |
 | `cases: { <value>: { <field>: string } }` | portable data — what each selected option renders | fundamental |
-| `dataLiteral` | **artifact**. Verbatim JS text for the `const DATA = {…};` literal; preserves irregular source alignment (e.g. w-mon has `set:  {` vs `ab:   {` for manual column alignment). A portable renderer should regenerate this from `cases` and ignore the field. | artifact |
+| `dataLiteral` | **artifact**. Verbatim JS text for the `const DATA = {…};` literal; preserves irregular source alignment (e.g. `set:  {` vs `ab:   {` for manual column alignment). A portable renderer should regenerate this from `cases` and ignore the field. | artifact |
 | `templateLiteral` | **artifact**. Verbatim JS text for the backtick-literal chain on the right of `out.textContent = …`. Preserves original newlines and `\n` escapes. | artifact |
 
 ### `"proof-stepper"`
@@ -68,7 +61,7 @@ byte-identical legacy output."
 | `prevLabel`, `nextLabel`, `resetLabel` | button text | fundamental |
 | `options: [{value, label, selected?}]` | `<option>` list for the proof picker | fundamental |
 | `svgViewBox` | SVG viewBox (e.g. `"0 0 560 320"`) | fundamental |
-| `svgWidthAttr`, `svgStyleAttr`, `outputLogStyleAttr` | **artifact**. The w-proof widget uses `width="100%" style="max-width:560px"` on the SVG and `style="margin-top:.4rem;min-height:1.6em"` on the log readout — unusual among the topic's widgets. Exposed as raw string params so the renderer can emit them verbatim. | artifact |
+| `svgWidthAttr`, `svgStyleAttr`, `outputLogStyleAttr` | **artifact**. A proof-stepper may use `width="100%" style="max-width:560px"` on the SVG and `style="margin-top:.4rem;min-height:1.6em"` on the log readout — unusual among the topic's widgets. Exposed as raw string params so the renderer can emit them verbatim. | artifact |
 | `initialKey` | the option value the IIFE starts on (`let key = '…'`) | fundamental |
 | `cases: { <key>: { title, intro, nodes, given, steps } }` | portable proof data | fundamental |
 | `proofsLiteral` | **artifact**. Verbatim JS text for `const PROOFS = {…};`. The original source has irregular alignment (`x: 130, y:  80` with double space to align columns across proofs) and a `// arrows keyed by id` comment inside the `identity` entry — both preserved. A portable consumer should regenerate from `cases`. | artifact |

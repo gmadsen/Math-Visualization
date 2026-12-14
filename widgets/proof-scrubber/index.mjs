@@ -7,7 +7,9 @@
 // at runtime from the config — this module just serializes the config to
 // JS source.
 //
-// `config.steps` is `[{ title, body, svgInner? }]`: pure data, no closures.
+// `config.steps` is `[{ title, body, svgInner?, ask? }]`: pure data, no
+// closures. `ask` turns a step into one the reader must supply first (a
+// faded worked example; see schema.json).
 // The library appends `svgInner` (raw SVG fragments) into its diagram on
 // step change, so a portable frontend (React, etc.) can ignore renderScript
 // and walk the same `steps` array directly.
@@ -38,6 +40,9 @@ function formatStep(step, depth) {
   lines.push(`${inner}body: ${JSON.stringify(step.body)},`);
   if (typeof step.svgInner === 'string') {
     lines.push(`${inner}svgInner: ${JSON.stringify(step.svgInner)},`);
+  }
+  if (step.ask) {
+    lines.push(`${inner}ask: ${JSON.stringify(step.ask)},`);
   }
   lines.push(`${pad}}`);
   return lines.join('\n');
@@ -79,11 +84,14 @@ export function renderMarkup(params) {
 export function renderScript(params) {
   const { widgetId, sectionComment } = params;
   const banner = sectionComment ? `/* ${sectionComment} */\n` : '';
+  // Asked steps (faded worked example) render their options with MVTeach;
+  // naming it in the guard is also what makes the template load it.
+  const needs = params.steps.some((s) => s.ask) ? ' || !window.MVTeach' : '';
   return (
     `<script>\n` +
     banner +
     `(function(){\n` +
-    `  if(!window.MVProofScrubber) return;\n` +
+    `  if(!window.MVProofScrubber${needs}) return;\n` +
     `  MVProofScrubber.init('#${widgetId}', ${formatConfig(params)});\n` +
     `})();\n` +
     `</script>`

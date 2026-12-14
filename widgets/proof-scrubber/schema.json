@@ -43,7 +43,7 @@
     "steps": {
       "type": "array",
       "minItems": 1,
-      "description": "Ordered array of proof steps. The slider walks 0..N-1; each step's title + body show in the readout, and `svgInner` (if present) is appended to the diagram SVG.",
+      "description": "Ordered array of proof steps. The slider walks 0..N-1; each step's title + body show in the readout, and `svgInner` (if present) is appended to the diagram SVG. A step with `ask` is withheld until the reader picks the next move (faded worked example).",
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -63,6 +63,40 @@
           "svgInner": {
             "type": "string",
             "description": "Raw SVG inner HTML appended to the diagram on this step. Use SVG element tags directly (no xmlns needed). Omit for steps that are text-only."
+          },
+          "ask": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "prompt",
+              "options",
+              "answer"
+            ],
+            "description": "Faded worked example: withhold this step until the reader supplies it. The reader sees the title and `prompt` with the previous step's diagram, picks one of `options`, and only then sees `body`, this step's diagram and `why`; navigation cannot pass an unanswered asked step. A 'just show me' link reveals without picking. Put asks on later steps only, so support fades as the proof goes on. Needs MVTeach (js/widget-teach.js), which the renderer's guard makes the page load.",
+            "properties": {
+              "prompt": {
+                "type": "string",
+                "description": "Question shown in place of the step body, e.g. 'Which arrow comes next, and why does it exist?'. KaTeX allowed."
+              },
+              "options": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 5,
+                "items": {
+                  "type": "string"
+                },
+                "description": "Candidate next steps (HTML, KaTeX allowed). Wrong options should be the moves a reader plausibly reaches for."
+              },
+              "answer": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Index into `options` of the step the proof actually takes."
+              },
+              "why": {
+                "type": "string",
+                "description": "One sentence shown after the reader answers: why this is the step, or why the tempting wrong option fails."
+              }
+            }
           }
         }
       }

@@ -1,0 +1,108 @@
+{
+  "widgetId": "w-cat",
+  "svgId": "cat-svg",
+  "outputId": "cat-out",
+  "resetId": "cat-reset",
+  "title": "Composition explorer",
+  "hint": "click arrow 1 then arrow 2 to compose",
+  "viewBox": "0 0 620 280",
+  "width": 620,
+  "height": 280,
+  "initialOutput": "click an arrow to start…",
+  "resetLabel": "reset",
+  "legend": "morphisms: id_A, id_B, id_C, f:A→B, g:B→C, h:A→C.  law: g∘f = h.",
+  "sectionComment": "=============================== SECTION 1 widget ===============================",
+  "objects": [
+    {
+      "id": "A",
+      "x": 120,
+      "y": 200
+    },
+    {
+      "id": "B",
+      "x": 310,
+      "y": 80
+    },
+    {
+      "id": "C",
+      "x": 500,
+      "y": 200
+    }
+  ],
+  "morphisms": [
+    {
+      "id": "idA",
+      "src": "A",
+      "tgt": "A",
+      "label": "id_A",
+      "loop": true
+    },
+    {
+      "id": "idB",
+      "src": "B",
+      "tgt": "B",
+      "label": "id_B",
+      "loop": true
+    },
+    {
+      "id": "idC",
+      "src": "C",
+      "tgt": "C",
+      "label": "id_C",
+      "loop": true
+    },
+    {
+      "id": "f",
+      "src": "A",
+      "tgt": "B",
+      "label": "f"
+    },
+    {
+      "id": "g",
+      "src": "B",
+      "tgt": "C",
+      "label": "g"
+    },
+    {
+      "id": "h",
+      "src": "A",
+      "tgt": "C",
+      "label": "h",
+      "curve": -40
+    }
+  ],
+  "composition": {
+    "idA.idA": "idA",
+    "idB.idB": "idB",
+    "idC.idC": "idC",
+    "idB.f": "f",
+    "f.idA": "f",
+    "idC.g": "g",
+    "g.idB": "g",
+    "idC.h": "h",
+    "h.idA": "h",
+    "g.f": "h"
+  },
+  "compositionLines": [
+    [
+      "idA.idA",
+      "idB.idB",
+      "idC.idC"
+    ],
+    [
+      "idB.f",
+      "f.idA"
+    ],
+    [
+      "idC.g",
+      "g.idB"
+    ],
+    [
+      "idC.h",
+      "h.idA"
+    ],
+    [
+      "g.f"
+    ]
+  ]
+}

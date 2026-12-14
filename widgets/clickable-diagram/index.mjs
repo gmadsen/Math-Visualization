@@ -3,15 +3,14 @@
 // params.interaction to render any of the supported widget shapes:
 //
 //   "readout-only"  — a <select> + <div class="readout"> pair driven by a
-//                     DATA dictionary keyed by option value.  Used by w-univ
-//                     ("Universal property explorer") and w-mon
-//                     ("Monoid-in-a-monoidal-category dictionary").
+//                     DATA dictionary keyed by option value.  No page uses
+//                     this mode at present.
 //
 //   "proof-stepper" — select proof + ◀ back / next ▶ / reset buttons + an
 //                     SVG diagram of objects (nodes) and morphisms (given +
 //                     derived arrows, some as identity loops) + a caption +
-//                     an "established equations" log.  Used by w-proof
-//                     ("Proof stepper").
+//                     an "established equations" log.  No page uses this
+//                     mode at present.
 //
 //   "svg-diagram"   — the 'select-diagram' family: one or more controls
 //                     (typically a <select>) driving a bespoke SVG redraw

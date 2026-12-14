@@ -217,7 +217,9 @@ function inPageLib() {
       if (t) return t;
     }
     if (el.tagName === 'BUTTON' || el.getAttribute('role') === 'button' || (el.tagName === 'INPUT' && /^(button|submit|reset)$/.test(el.type))) {
-      const t = el.tagName === 'INPUT' ? el.value : stateText(el);
+      // stateText reads only rendered text, so a hidden button (a "next goal"
+      // shown later) would look unnamed; its own text is still its name.
+      const t = el.tagName === 'INPUT' ? el.value : (stateText(el) || (visible(el) ? '' : el.textContent));
       if (t && t.trim()) return t.trim();
       const svgTitle = el.querySelector('svg title');
       if (svgTitle && svgTitle.textContent.trim()) return svgTitle.textContent.trim();
@@ -256,7 +258,13 @@ function inPageLib() {
     const walk = (n) => {
       if (n.nodeType === 3) { h = fnv(n.data, h); return; }
       if (n.nodeType !== 1) return;
-      if (n.matches('button, input, select, textarea, .ks-button, .ks-popup, [role=button]')) return;
+      if (n.matches('button, input, select, textarea, .ks-button, .ks-popup, [role=button]')) {
+        // A control's own label and focus styling are noise, but a toggle or
+        // option button announcing its state (picked, pressed) is a change
+        // the reader sees: picking an answer in a button group is not dead.
+        for (const a of ['aria-pressed', 'aria-checked', 'aria-selected']) if (n.hasAttribute(a)) h = fnv(a + '=' + n.getAttribute(a), h);
+        return;
+      }
       h = fnv(n.tagName, h);
       for (const a of n.attributes) if (!a.name.startsWith('data-wda')) h = fnv(a.name + '=' + a.value, h);
       for (const c of n.childNodes) walk(c);
@@ -391,7 +399,9 @@ function inPageLib() {
     if (kind !== 'handle' && kind !== 'figure' && kind !== 'figure-click' && !visible(face || el)) return { status: 'hidden' };
     const fire = () => { el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); };
     if (kind === 'button' || kind === 'checkbox') {
-      el.click();
+      // An SVG <g role="button"> (a tappable dot or node) has no .click().
+      if (typeof el.click === 'function') el.click();
+      else el.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
       return { status: 'done' };
     }
     if (kind === 'range') {

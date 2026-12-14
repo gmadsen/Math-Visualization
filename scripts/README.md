@@ -86,6 +86,7 @@ Outputs marked *(untracked)* are gitignored build outputs, never committed.
 | [`test-widget-renderers.mjs`](./test-widget-renderers.mjs) | Unit tests (built-in `node:test`) for every widget slug: schema sanity, renderMarkup/renderScript purity, every content/ instance renders non-empty markup containing its widgetId. |
 | [`test-widget-hydration.mjs`](./test-widget-hydration.mjs) | jsdom-backed hydration test: for every widget that has a `js/widget-<slug>.js` runtime library, boots the lib, runs the rendered `<script>`, and asserts the host div ends up with ≥1 child element (no script errors). Per-instance fixtures from `content/*.json` + `widgets/<slug>/example.json`. |
 | [`test-gesture-engines.mjs`](./test-gesture-engines.mjs) | Interaction tests for the self-contained gesture engines, which have no `js/widget-*.js` library and so are skipped by the hydration test. Two tiers: the seven multi-home engines (draggable-points-2d, graph-edit-2d, vector-field-flow-2d, sketch-curve-2d, xy-parameter-pad, animated-svg-2d, surface-3d) get gesture drivers — every `content/*.json` instance boots in jsdom with the canonical page helpers + a **non-identity affine** getScreenCTM/createSVGPoint polyfill (catches missing-`.inverse()` bugs), synthetic pointer events drive the gesture, and an observable state change is asserted; the remaining ~23 engines get per-instance boot tests. A guard fails when a self-contained engine adopted by ≥2 topics is in neither tier. |
+| [`test-teach-patterns.mjs`](./test-teach-patterns.mjs) | Unit tests, in jsdom, for the teaching-pattern runtimes: `js/widget-teach.js` (`MVTeach` commit / targets / boundary / contrast / choices), `js/widget-finsets.js` (`MVFinSets` editable finite-set figures) and the faded-worked-example `ask` steps of `js/widget-proof-scrubber.js`. |
 | [`validate-katex.mjs`](./validate-katex.mjs) | Structural + macro-aware KaTeX checks on blurbs, prose, quiz questions. |
 | [`audit-no-inline-widgets.mjs`](./audit-no-inline-widgets.mjs) | Strict gate against regression: counts `<div class="widget">` in `content/*.json` raw blocks and fails CI if any topic exceeds its baseline (`audits/inline-widgets-baseline.json`). New widgets MUST be authored as registry-typed `widget` + `widget-script` blocks referencing `widgets/<slug>/`. The baseline grandfathers 48 pre-existing legacy widgets across 9 topics; entries can drop as those are migrated. Pass `--fix` to rewrite the baseline to the live state (use sparingly, with a code-review explanation). |
 | [`smoke-test.mjs`](./smoke-test.mjs) | Per-page scaffolding: sidebar, nav, quiz wiring, anchors, changelog loader, callback/backlink invariants. |
@@ -208,54 +209,55 @@ CI: [`.github/workflows/verify.yml`](../.github/workflows/verify.yml) runs `rebu
 14. `test-widget-renderers.mjs`
 15. `test-widget-hydration.mjs`
 16. `test-gesture-engines.mjs`
-17. `test-multi-iife-split.mjs`
-18. `test-html-walk.mjs`
-19. `test-json-block-writer.mjs`
-20. `test-ajv.mjs`
-21. `test-doc-drift.mjs`
-22. `test-progress.mjs`
-23. `test-page-helpers.mjs`
-24. `test-mindmap-core.mjs`
-25. `test-home-core.mjs`
-26. `test-widget-design-rules.mjs`
-27. `test-page-history.mjs`
-28. `test-inject-plan-snapshot.mjs`
-29. `test-validate-tour-anchors.mjs`
-30. `test-validate-built-site.mjs`
-31. `test-audit-accessibility.mjs`
-32. `test-figure-a11y.mjs`
-33. `test-theme-literals.mjs`
-34. `test-slider-svg-2d.mjs`
-35. `test-inline-links-detect.mjs`
-36. `validate-concepts.mjs`
-37. `audit-concept-latex.mjs`
-38. `validate-katex.mjs --strict`
-39. `audit-no-inline-widgets.mjs`
-40. `color-vars.mjs --gate`
-41. `audit-callbacks.mjs --fix --strict`
-42. `inject-used-in-backlinks.mjs --fix`
-43. `build-section-map.mjs --fix`
-44. `inject-index-stats.mjs --fix`
-45. `inject-plan-snapshot.mjs --fix`
-46. `fix-a11y.mjs --fix`
-47. `audit-inline-links.mjs --fix --strict`
-48. `test-roundtrip.mjs --fix`
-49. `smoke-test.mjs`
-50. `validate-tour-anchors.mjs`
-51. `test-topic-jsdom.mjs`
-52. `test-offline-bundle.mjs`
-53. `stats-coverage.mjs`
-54. `audit-notation.mjs`
-55. `audit-draft-index-cards.mjs`
-56. `audit-slug-flavored-titles.mjs`
-57. `audit-starter-concepts.mjs`
-58. `audit-worked-examples.mjs`
-59. `audit-blurb-question-alignment.mjs`
-60. `audit-hint-leakage.mjs`
-61. `audit-widget-interactivity.mjs --strict`
-62. `audit-math-rendering-leaks.mjs --strict`
-63. `audit-doc-drift.mjs`
+17. `test-teach-patterns.mjs`
+18. `test-multi-iife-split.mjs`
+19. `test-html-walk.mjs`
+20. `test-json-block-writer.mjs`
+21. `test-ajv.mjs`
+22. `test-doc-drift.mjs`
+23. `test-progress.mjs`
+24. `test-page-helpers.mjs`
+25. `test-mindmap-core.mjs`
+26. `test-home-core.mjs`
+27. `test-widget-design-rules.mjs`
+28. `test-page-history.mjs`
+29. `test-inject-plan-snapshot.mjs`
+30. `test-validate-tour-anchors.mjs`
+31. `test-validate-built-site.mjs`
+32. `test-audit-accessibility.mjs`
+33. `test-figure-a11y.mjs`
+34. `test-theme-literals.mjs`
+35. `test-slider-svg-2d.mjs`
+36. `test-inline-links-detect.mjs`
+37. `validate-concepts.mjs`
+38. `audit-concept-latex.mjs`
+39. `validate-katex.mjs --strict`
+40. `audit-no-inline-widgets.mjs`
+41. `color-vars.mjs --gate`
+42. `audit-callbacks.mjs --fix --strict`
+43. `inject-used-in-backlinks.mjs --fix`
+44. `build-section-map.mjs --fix`
+45. `inject-index-stats.mjs --fix`
+46. `inject-plan-snapshot.mjs --fix`
+47. `fix-a11y.mjs --fix`
+48. `audit-inline-links.mjs --fix --strict`
+49. `test-roundtrip.mjs --fix`
+50. `smoke-test.mjs`
+51. `validate-tour-anchors.mjs`
+52. `test-topic-jsdom.mjs`
+53. `test-offline-bundle.mjs`
+54. `stats-coverage.mjs`
+55. `audit-notation.mjs`
+56. `audit-draft-index-cards.mjs`
+57. `audit-slug-flavored-titles.mjs`
+58. `audit-starter-concepts.mjs`
+59. `audit-worked-examples.mjs`
+60. `audit-blurb-question-alignment.mjs`
+61. `audit-hint-leakage.mjs`
+62. `audit-widget-interactivity.mjs --strict`
+63. `audit-math-rendering-leaks.mjs --strict`
+64. `audit-doc-drift.mjs`
 
 Round-trip is intentionally first among the post-injector steps so that smoke and topic-jsdom check the regenerated HTML, not stale on-disk HTML — otherwise a content/json edit that broke a topic page would pass its first rebuild and only fail the next one.
 
-`--only <step>` runs one step. Valid names: `concepts`, `quizzes`, `widgets-bundle`, `search`, `home-index`, `section-indexes`, `meta-pages`, `meta-nav`, `changelogs`, `recent-updates`, `tours-data`, `schema`, `widget-params`, `widget-renderers`, `widget-hydration`, `gesture-engines`, `multi-iife-split`, `html-walk`, `json-block-writer-unit`, `ajv`, `doc-drift-unit`, `progress-unit`, `page-helpers-unit`, `mindmap-core-unit`, `home-core-unit`, `widget-design-rules-unit`, `page-history-unit`, `plan-snapshot-unit`, `tour-anchors-unit`, `built-site-unit`, `a11y-unit`, `figure-a11y-unit`, `theme-literals-unit`, `slider-svg-2d-unit`, `inline-links-detect-unit`, `validate`, `concept-latex`, `katex`, `no-inline-widgets`, `theme-literals`, `callbacks`, `backlinks`, `section-map`, `index-stats`, `plan-snapshot`, `a11y`, `inline-links`, `roundtrip`, `smoke`, `tour-anchors`, `topic-jsdom`, `offline-bundle`, `stats`, `notation`, `draft-cards`, `slug-titles`, `starter`, `worked-examples`, `blurb-question`, `hint-leakage`, `widget-interactivity`, `math-leaks`, `doc-drift`.
+`--only <step>` runs one step. Valid names: `concepts`, `quizzes`, `widgets-bundle`, `search`, `home-index`, `section-indexes`, `meta-pages`, `meta-nav`, `changelogs`, `recent-updates`, `tours-data`, `schema`, `widget-params`, `widget-renderers`, `widget-hydration`, `gesture-engines`, `teach-patterns-unit`, `multi-iife-split`, `html-walk`, `json-block-writer-unit`, `ajv`, `doc-drift-unit`, `progress-unit`, `page-helpers-unit`, `mindmap-core-unit`, `home-core-unit`, `widget-design-rules-unit`, `page-history-unit`, `plan-snapshot-unit`, `tour-anchors-unit`, `built-site-unit`, `a11y-unit`, `figure-a11y-unit`, `theme-literals-unit`, `slider-svg-2d-unit`, `inline-links-detect-unit`, `validate`, `concept-latex`, `katex`, `no-inline-widgets`, `theme-literals`, `callbacks`, `backlinks`, `section-map`, `index-stats`, `plan-snapshot`, `a11y`, `inline-links`, `roundtrip`, `smoke`, `tour-anchors`, `topic-jsdom`, `offline-bundle`, `stats`, `notation`, `draft-cards`, `slug-titles`, `starter`, `worked-examples`, `blurb-question`, `hint-leakage`, `widget-interactivity`, `math-leaks`, `doc-drift`.
