@@ -86,7 +86,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-mdp">
   <div class="hd"><div class="ttl">The 3-state running MDP</div><div class="hint">choose the action applied everywhere; read off P(s'|s,a) and R(s,a)</div></div>
-  <svg id="mdp-svg" viewBox="0 0 640 320" width="640" height="320"><title>A three-state Markov decision process with transitions and rewards for the chosen action</title></svg>
+  <svg id="mdp-svg" viewBox="0 0 640 320" width="640" height="320" role="img" aria-label="A three-state Markov decision process with transitions and rewards for the chosen action"></svg>
   <div class="row">
     <label for="mdp-action">action applied at every state:</label>
     <select id="mdp-action">
@@ -197,7 +197,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-vf">
   <div class="hd"><div class="ttl">Policy evaluation: $V^\pi$ and $Q^\pi$</div><div class="hint">set π at s0,s1; the Bellman expectation equations are solved exactly</div></div>
-  <svg id="vf-svg" viewBox="0 0 640 300" width="640" height="300"><title>State values under a chosen deterministic policy on the running MDP</title></svg>
+  <svg id="vf-svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-label="State values under a chosen deterministic policy on the running MDP"></svg>
   <div class="row">
     <label for="vf-gamma">discount $\gamma$:</label>
     <input type="range" id="vf-gamma" min="0" max="0.99" step="0.01" value="0.9">
@@ -295,11 +295,11 @@ window.MVKatexMacros={
     <label>noise</label><button id="w-gw-ndn" type="button">−</button><button id="w-gw-nup" type="button">+</button>
     <button id="w-gw-reset" type="button">↺ Reset</button>
   </div>
-  <svg id="gw-svg" viewBox="0 0 312 238" width="312" height="238" style="touch-action:manipulation;width:100%;max-width:312px;height:auto"><title>A grid-world Markov decision process: cells shaded by the optimal value function, with the greedy policy drawn as an arrow in each cell.</title></svg>
+  <svg id="gw-svg" viewBox="0 0 312 238" width="312" height="238" style="touch-action:manipulation;width:100%;max-width:312px;height:auto" role="group" aria-label="A grid-world Markov decision process: cells shaded by the optimal value function, with the greedy policy drawn as an arrow in each cell."></svg>
   <div class="readout" id="gw-out">&nbsp;</div>
 </div><div class="widget" id="w-opt">
   <div class="hd"><div class="ttl">Bellman optimality: V*, Q* and the greedy policy</div><div class="hint">the max-over-actions backup gives V*; greedy(Q*) gives π*</div></div>
-  <svg id="opt-svg" viewBox="0 0 640 300" width="640" height="300"><title>Optimal value function and greedy optimal policy on the running MDP</title></svg>
+  <svg id="opt-svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-label="Optimal value function and greedy optimal policy on the running MDP"></svg>
   <div class="row">
     <label for="opt-gamma">discount $\gamma$:</label>
     <input type="range" id="opt-gamma" min="0" max="0.99" step="0.01" value="0.9">
@@ -447,7 +447,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-vi">
   <div class="hd"><div class="ttl">Value iteration: the γ-contraction</div><div class="hint">each backup V←TV cuts ‖V−V*‖∞ by a factor ≤ γ</div></div>
-  <svg id="vi-svg" viewBox="0 0 640 300" width="640" height="300"><title>Geometric convergence of value iteration error bounded by gamma to the k</title></svg>
+  <svg id="vi-svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-label="Geometric convergence of value iteration error bounded by gamma to the k"></svg>
   <div class="row">
     <label for="vi-gamma">discount $\gamma$:</label>
     <input type="range" id="vi-gamma" min="0.5" max="0.99" step="0.01" value="0.9">
@@ -520,7 +520,7 @@ window.MVKatexMacros={
 </script>
 <div class="widget" id="w-vi-anim">
   <div class="hd"><div class="ttl">Value iteration converging to V*</div><div class="hint">press play — value iteration V ← TV on the §4 worked MDP; bars V_k rise to the fixed point V* (yellow), the sup-error runs 14.56, 13.10, 8.84, … contracting by a factor ≤ γ each sweep</div></div>
-  <svg id="vi-anim-svg" viewBox="0 0 640 360" width="640" height="360"><title>Value iteration converging to V*</title></svg>
+  <svg id="vi-anim-svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Value iteration converging to V*"></svg>
   <div class="row">
     <button id="w-vi-anim-play" type="button" aria-pressed="false">▶ Play</button>
     <input id="w-vi-anim-scrub" type="range" min="0" max="45" value="0" step="1" aria-label="Scrub timeline" style="flex:1">
@@ -609,7 +609,7 @@ function frame(t){
 
 <div class="widget" id="w-pi">
   <div class="hd"><div class="ttl">Policy iteration: evaluate, then improve</div><div class="hint">exact evaluate + greedy improve; converges in finitely many rounds</div></div>
-  <svg id="pi-svg" viewBox="0 0 640 270" width="640" height="270"><title>Policy iteration converging from a lazy seed policy on the running MDP</title></svg>
+  <svg id="pi-svg" viewBox="0 0 640 270" width="640" height="270" role="img" aria-label="Policy iteration converging from a lazy seed policy on the running MDP"></svg>
   <div class="row">
     <label for="pi-gamma">discount $\gamma$:</label>
     <input type="range" id="pi-gamma" min="0" max="0.99" step="0.01" value="0.9">
@@ -691,7 +691,7 @@ function frame(t){
 
 <div class="widget" id="w-hz">
   <div class="hd"><div class="ttl">Discounting & the effective horizon</div><div class="hint">γ^t weights decay; the 1/(1−γ) marker is the effective horizon</div></div>
-  <svg id="hz-svg" viewBox="0 0 640 300" width="640" height="300"><title>Geometric discount weights and the effective horizon one over one minus gamma</title></svg>
+  <svg id="hz-svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-label="Geometric discount weights and the effective horizon one over one minus gamma"></svg>
   <div class="row">
     <label for="hz-gamma">discount $\gamma$:</label>
     <input type="range" id="hz-gamma" min="0.5" max="0.99" step="0.005" value="0.9">

@@ -96,7 +96,7 @@ window.MVKatexMacros={
     </select>
     <button id="exp-clear">clear $S$</button>
   </div>
-  <svg id="exp-svg" viewBox="0 0 720 320" width="720" height="320"><title>Vertex expansion explorer</title></svg>
+  <svg id="exp-svg" viewBox="0 0 720 320" width="720" height="320" role="group" aria-label="Vertex expansion explorer"></svg>
   <div class="readout" id="exp-out">click vertices to add them to $S$.</div>
 </div>
 
@@ -104,7 +104,7 @@ window.MVKatexMacros={
 
 <p>A graph <em>expands</em> when every way to split it cuts many edges. The <strong>edge expansion</strong> $h(G)=\min_{S}\dfrac{|\partial S|}{\min(|S|,|S^c|)}$ counts the crossing edges of the <em>worst</em> bottleneck per vertex of its smaller side — the sparsest cut. (This is the <em>edge</em> expansion, distinct from the <em>vertex</em> expansion $|N(S)|/|S|$ in the explorer above; the Cheeger <em>inequality</em> in §3 uses the degree-normalised conductance $\phi=|\partial S|/(d|S|)$, whereas here we count crossing edges directly.) Build the graph below — drag from one vertex onto another to toggle an edge, click empty space to add a vertex — and the widget finds the sparsest cut (the <span style="color:var(--cyan)">cyan</span> side, its <span style="color:var(--yellow)">crossing edges</span> highlighted) and reports $h(G)$. The starting graph is a <strong>dumbbell</strong>: two triangles joined by one bridge, so $h=\tfrac13$ — cutting the single bridge isolates three vertices cheaply. Add edges across the middle and watch $h$ climb; a good expander has no cheap cut at all.</p><div class="widget" id="w-expand-cheeger">
   <div class="hd"><div class="ttl">Build a graph: the sparsest cut and its expansion</div><div class="hint">h(G) = the worst bottleneck; drag vertex→vertex to add edges</div></div>
-  <svg id="expand-cheeger-svg" viewBox="0 0 460 280" width="460" height="280" style="touch-action:none;cursor:pointer"><title>Editing a graph by direct manipulation while the engine highlights the sparsest cut and reports the edge-expansion Cheeger constant</title></svg>
+  <svg id="expand-cheeger-svg" viewBox="0 0 460 280" width="460" height="280" style="touch-action:none;cursor:pointer" role="group" aria-label="Editing a graph by direct manipulation while the engine highlights the sparsest cut and reports the edge-expansion Cheeger constant"></svg>
   <div class="row">
     <button id="w-expand-cheeger-reset" type="button">↺ Reset</button>
   </div>
@@ -303,7 +303,7 @@ function draw(g){
 
 <div class="widget" id="w-spec">
   <div class="hd"><div class="ttl">Spectrum of $\widehat A$</div><div class="hint">drag the slider · watch $\lambda_2$ collapse for cycles</div></div>
-  <svg id="spec-svg" viewBox="0 0 720 220" width="720" height="220"><title>Spectrum of normalized adjacency</title></svg>
+  <svg id="spec-svg" viewBox="0 0 720 220" width="720" height="220" role="img" aria-label="Spectrum of normalized adjacency"></svg>
   <div class="row">
     <label for="spec-fam">family:</label>
     <select id="spec-fam">
@@ -432,7 +432,7 @@ function draw(g){
 
 <div class="widget" id="w-cheeger">
   <div class="hd"><div class="ttl">Cheeger ratio visualizer</div><div class="hint">slide threshold on the Fiedler vector · watch the cut</div></div>
-  <svg id="ch-svg" viewBox="0 0 720 280" width="720" height="280"><title>Cheeger ratio visualizer</title></svg>
+  <svg id="ch-svg" viewBox="0 0 720 280" width="720" height="280" role="img" aria-label="Cheeger ratio visualizer"></svg>
   <div class="row">
     <label for="ch-graph">graph:</label>
     <select id="ch-graph">
@@ -603,7 +603,7 @@ function draw(g){
     <label for="zz-d">seed degree $d$:</label>
     <input type="number" id="zz-d" min="3" max="8" step="1" value="4" style="width:60px">
   </div>
-  <svg id="zz-svg" viewBox="0 0 720 240" width="720" height="240"><title>Zigzag iteration</title></svg>
+  <svg id="zz-svg" viewBox="0 0 720 240" width="720" height="240" role="img" aria-label="Zigzag iteration"></svg>
   <div class="readout" id="zz-out"></div>
 </div>
 
@@ -690,7 +690,7 @@ function draw(g){
 
 <div class="widget" id="w-mix">
   <div class="hd"><div class="ttl">Mixing on an expander vs. a cycle</div><div class="hint">step the walk · expander forgets fast</div></div>
-  <svg id="mix-svg" viewBox="0 0 720 280" width="720" height="280"><title>Mixing comparison</title></svg>
+  <svg id="mix-svg" viewBox="0 0 720 280" width="720" height="280" role="img" aria-label="Mixing comparison"></svg>
   <div class="row">
     <label for="mix-graph">graph:</label>
     <select id="mix-graph">
@@ -823,7 +823,7 @@ function draw(g){
 
 <div class="widget" id="w-ram">
   <div class="hd"><div class="ttl">Ramanujan eigenvalue check</div><div class="hint">slide $d$ · compare a graph's $\lambda_2$ to $2\sqrt{d-1}$</div></div>
-  <svg id="ram-svg" viewBox="0 0 720 220" width="720" height="220"><title>Ramanujan eigenvalue check</title></svg>
+  <svg id="ram-svg" viewBox="0 0 720 220" width="720" height="220" role="img" aria-label="Ramanujan eigenvalue check"></svg>
   <div class="row">
     <label for="ram-graph">graph:</label>
     <select id="ram-graph">

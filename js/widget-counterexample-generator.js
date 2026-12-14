@@ -361,7 +361,8 @@
       // Topology listing — sort by size, then numerically for stable output.
       const list = [...opens].sort((a,b) => popcount(a)-popcount(b) || a-b)
         .map(m => formatMask(m, space));
-      topoOut.textContent = `τ = { ${list.join(', ')} }   (${opens.size} opens)`;
+      // The chosen count changes even when a toggled set is forced back in by closure.
+      topoOut.textContent = `τ = { ${list.join(', ')} }   (${opens.size} opens, ${seed.size} chosen by you)`;
 
       // Run each requested check.
       checksOut.innerHTML = '';

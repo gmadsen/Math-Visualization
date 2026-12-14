@@ -108,7 +108,7 @@ $$u^*(\cdot) \;=\; \operatorname*{arg\,min}_{u(\cdot)\,\in\,\mathcal{U}_{\rm ad}
     <input type="range" id="reach-U" min="0.2" max="2" step="0.05" value="1">
     <span id="reach-U-out" class="readout">u_max = 1.00</span>
   </div>
-  <svg id="reach-svg" viewBox="0 0 580 320" width="580" height="320"><title>Reachable set in (position, velocity) of a double integrator with bounded control</title></svg>
+  <svg id="reach-svg" viewBox="0 0 580 320" width="580" height="320" role="img" aria-label="Reachable set in (position, velocity) of a double integrator with bounded control"></svg>
   <div class="readout" id="reach-out"></div>
   <p class="small">Plant $\ddot q = u$, $|u|\le u_{\max}$, started at the origin. The reachable set in $(q,\dot q)$ at time $T$ is a parallelogram-like region traced by all admissible inputs. The two extremal corners come from bang-bang controls $u\equiv +u_{\max}$ and $u\equiv -u_{\max}$ (Pontryagin already at work). The yellow filled region is $\mathcal{R}_T(0)$ sampled by random piecewise-constant $u(\cdot)$; the cyan outline is the exact boundary (a quadratic curve in $(q,\dot q)$).</p>
 </div>
@@ -156,7 +156,7 @@ $$\min_{u}\int_0^T L(x,u,t)\,dt \quad\text{s.t.}\quad \dot x = u$$
 
 <div class="widget" id="w-bolza">
   <div class="hd"><div class="ttl">Bolza ↔ Mayer state-augmentation</div><div class="hint">flip the toggle · same trajectory, two costs</div></div>
-  <svg id="bolza-svg" viewBox="0 0 580 280" width="580" height="280"><title>Equivalence of Bolza, Lagrange, and Mayer cost formulations via state augmentation</title></svg>
+  <svg id="bolza-svg" viewBox="0 0 580 280" width="580" height="280" role="img" aria-label="Equivalence of Bolza, Lagrange, and Mayer cost formulations via state augmentation"></svg>
   <div class="row">
     <button id="bolza-mode-bolza" class="active">Bolza</button>
     <button id="bolza-mode-mayer">Mayer (augmented)</button>
@@ -224,7 +224,7 @@ $$\widetilde J = \int_0^T \!\!\bigl[\,L(x,u,t) + \lambda^\top(f(x,u,t)-\dot x)\,
     <button id="pmp-next">next ›</button>
   </div>
   <div class="readout" id="pmp-body" style="min-height:6em"></div>
-  <svg id="pmp-svg" viewBox="0 0 580 200" width="580" height="200"><title>Pontryagin maximum principle: state-costate Hamiltonian flow diagram</title></svg>
+  <svg id="pmp-svg" viewBox="0 0 580 200" width="580" height="200" role="img" aria-label="Pontryagin maximum principle: state-costate Hamiltonian flow diagram"></svg>
   <div class="note small">Steps walk through (1) the augmented cost, (2) integration by parts to expose $H$, (3) the $\delta x$ coefficient giving $\dot\lambda$, (4) the $\delta x(T)$ coefficient giving the transversality condition, (5) pointwise maximisation of $H$ over $U$.</div>
 </div>
 
@@ -279,7 +279,7 @@ $$u^*(x,t) \;=\; \operatorname*{arg\,min}_{u\in U}\Big\{ L(x,u,t) + \partial_x V
     <input type="range" id="hjb-t" min="0" max="1" step="0.02" value="0">
     <span id="hjb-t-out" class="readout">t/T = 0.00</span>
   </div>
-  <svg id="hjb-svg" viewBox="0 0 580 320" width="580" height="320"><title>HJB value function plotted versus state x for various times t</title></svg>
+  <svg id="hjb-svg" viewBox="0 0 580 320" width="580" height="320" role="img" aria-label="HJB value function plotted versus state x for various times t"></svg>
   <div class="readout" id="hjb-out"></div>
   <p class="small">Plant $\dot x=u$, $u\in[-1,1]$. Running cost $L=u^2/2$, terminal cost $\Phi(x)=x^2/2$. The HJB equation $-V_t = \min_u\{L + V_x u\} = -V_x^2/2$ on $|V_x|\le 1$ has closed form $V(x,t)=x^2/(2(1+(T-t)))$. Yellow: $V(x,t)$ at the selected slice. Cyan dashed: $V(x,T)=\Phi(x)$. The curve flattens as $t$ moves away from $T$ — every state becomes cheap when you have more horizon to spend.</p>
 </div>
@@ -337,7 +337,7 @@ $$A^\top \bar P + \bar P A - \bar P B R^{-1}B^\top \bar P + Q = 0,$$
     <input type="range" id="lqr-r" min="0.05" max="5" step="0.05" value="1">
     <span id="lqr-r-out" class="readout">R = 1.0</span>
   </div>
-  <svg id="lqr-svg" viewBox="0 0 580 320" width="580" height="320"><title>Riccati ODE solution and closed-loop pole for 1D LQR</title></svg>
+  <svg id="lqr-svg" viewBox="0 0 580 320" width="580" height="320" role="img" aria-label="Riccati ODE solution and closed-loop pole for 1D LQR"></svg>
   <div class="readout" id="lqr-out"></div>
   <p class="small">Scalar plant $\dot x = Ax + u$, cost $\int (Qx^2 + Ru^2)/2\,dt$. Riccati: $-\dot P = 2AP - P^2/R + Q$. Yellow: backward-integrated $P(t)$ from $P(T)=0$; the curve always converges to the algebraic-Riccati root $\bar P = R(A + \sqrt{A^2+Q/R})$. Cyan: closed-loop pole $A_{\rm cl} = A - \bar P / R$ on the real line (always strictly negative ⇒ stable, as promised).</p>
 </div>
@@ -377,7 +377,7 @@ $$TV(x) - TV'(x) \;\le\; \gamma\bigl(V(f(x,u^*)) - V'(f(x,u^*))\bigr) \;\le\; \g
     <button id="vi-step">step</button>
     <button id="vi-reset">reset</button>
   </div>
-  <svg id="vi-svg" viewBox="0 0 580 320" width="580" height="320"><title>Value iteration on a 5x5 grid world with one goal and one obstacle</title></svg>
+  <svg id="vi-svg" viewBox="0 0 580 320" width="580" height="320" role="img" aria-label="Value iteration on a 5x5 grid world with one goal and one obstacle"></svg>
   <div class="readout" id="vi-out"></div>
   <p class="small">Agent moves N/S/E/W with cost 1, falls off the grid is forbidden (move ignored). The outer yellow square is the goal (reward 0, absorbing); the dark square is an obstacle (cost 10 to enter). Discount $\gamma=0.95$. Click "step" to apply the Bellman operator once: $V_{k+1}(x)\leftarrow\min_u\{c+\gamma V_k(x')\}$. Watch the value front sweep out from the goal, shaped by the obstacle. After ~25 iterations $V$ stabilises; arrows show the greedy policy.</p>
 </div>
@@ -428,7 +428,7 @@ $$u^* \;=\; \frac{\mu - r}{\gamma\,\sigma^2},\qquad c^* = \text{constant fractio
     <input type="range" id="mer-gam" min="0.5" max="6" step="0.1" value="2">
     <span id="mer-gam-out" class="readout">γ = 2.0</span>
   </div>
-  <svg id="merton-svg" viewBox="0 0 580 240" width="580" height="240"><title>Merton optimal risky fraction as function of drift, vol, and risk aversion</title></svg>
+  <svg id="merton-svg" viewBox="0 0 580 240" width="580" height="240" role="img" aria-label="Merton optimal risky fraction as function of drift, vol, and risk aversion"></svg>
   <div class="readout" id="mer-out"></div>
   <p class="small">Yellow curve: simulated wealth path under $u^*=(\mu-r)/(\gamma\sigma^2)$ on $[0,T=5]$ years, 250 steps. Cyan curve: a passive 100%-risky path for comparison. The optimal fraction $u^*$ is the value at upper-right; tweaking $\gamma$ shows the variance-aversion trade-off — high $\gamma$ shrinks the risky position even when the Sharpe is generous.</p>
 </div>

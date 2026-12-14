@@ -95,7 +95,7 @@ Codes meeting this bound with equality are <strong>maximum distance separable</s
     <label>min distance $d$<input id="dist-d" type="range" min="1" max="15" step="1" value="3"></label>
     <span id="dist-d-out" class="pill">d=3</span>
   </div>
-  <svg id="dist-svg" viewBox="0 0 640 220" width="100%" height="220" aria-label="ball-packing schematic"><title>Hamming balls of correction radius around two codewords</title></svg>
+  <svg id="dist-svg" viewBox="0 0 640 220" width="100%" height="220" aria-label="ball-packing schematic" role="img"></svg>
   <div class="readout" id="dist-out"></div>
 </div>
 <script>
@@ -179,7 +179,7 @@ Codes meeting this bound with equality are <strong>maximum distance separable</s
   <div class="hd"><div class="ttl">Syndrome decoder for a $[6,3]$ code</div><div class="hint">flip received bits; watch the syndrome change</div></div>
   <p class="small" style="margin:.2rem 0 .4rem">Parity-check $H$ with three rows; flip any of the six bits to see $Hy^\top$.</p>
   <div id="lin-bits" class="row" style="gap:.4rem;flex-wrap:nowrap"></div>
-  <svg id="lin-svg" viewBox="0 0 640 200" width="100%" height="200" aria-label="parity-check matrix and syndrome"><title>Parity-check matrix and current syndrome</title></svg>
+  <svg id="lin-svg" viewBox="0 0 640 200" width="100%" height="200" aria-label="parity-check matrix and syndrome" role="img"></svg>
   <div id="lin-out" class="readout">syndrome 000 — y is a codeword</div>
 </div>
 <script>
@@ -275,7 +275,7 @@ Codes meeting this bound with equality are <strong>maximum distance separable</s
 
 <div class="widget" id="w-hamming">
   <div class="hd"><div class="ttl">$[7,4,3]$ Hamming code &mdash; click to flip a bit</div><div class="hint">parity bits at positions 1,2,4; syndrome = binary index of flip</div></div>
-  <svg id="ham-svg" viewBox="0 0 640 260" width="100%" height="260" aria-label="seven-bit Hamming codeword with parity-bit Venn diagram"><title>Seven-bit Hamming codeword with three overlapping parity circles</title></svg>
+  <svg id="ham-svg" viewBox="0 0 640 260" width="100%" height="260" aria-label="seven-bit Hamming codeword with parity-bit Venn diagram" role="group"></svg>
   <div id="ham-out" class="readout">— click a bit cell —</div>
   <div class="row" style="margin-top:.4rem">
     <button id="ham-reset">reset codeword</button>
@@ -405,7 +405,7 @@ A codeword is a polynomial of degree $&lt;k$ sampled at $n$ points. Two distinct
     <span class="pill" id="rs-cap">corrects 2 of 8</span>
   </div>
   <div id="rs-noise" class="row" style="gap:.3rem;flex-wrap:wrap"></div>
-  <svg id="rs-svg" viewBox="0 0 640 280" width="100%" height="280" aria-label="reed-solomon encoder/decoder"><title>True polynomial, noisy samples, and recovered polynomial</title></svg>
+  <svg id="rs-svg" viewBox="0 0 640 280" width="100%" height="280" aria-label="reed-solomon encoder/decoder" role="img"></svg>
   <div id="rs-out" class="readout">— corrupt samples with the buttons —</div>
 </div>
 <script>
@@ -574,7 +574,7 @@ the least common multiple of the minimal polynomials of $\delta-1$ <em>consecuti
 <div class="widget" id="w-bch">
   <div class="hd"><div class="ttl">Spectrum of a cyclic code</div><div class="hint">$g(x)$'s zero set $\subset \{\beta^0,\dots,\beta^{n-1}\}$; BCH-designed window highlighted</div></div>
   <p class="small" style="margin:.2rem 0 .4rem">$n=15$, $\beta\in\mathbb{F}_{16}$ primitive 15th root. Click a power $\beta^i$ to include $m_{\beta^i}(x)$ in $g(x)$; the conjugate orbit toggles together.</p>
-  <svg id="bch-svg" viewBox="0 0 640 360" width="100%" height="360" aria-label="powers of the primitive 15th root of unity"><title>Powers of beta on the unit circle, with BCH design distance window</title></svg>
+  <svg id="bch-svg" viewBox="0 0 640 360" width="100%" height="360" aria-label="powers of the primitive 15th root of unity" role="group"></svg>
   <div id="bch-out" class="readout">— click any β^i —</div>
   <div class="row" style="margin-top:.4rem">
     <button id="bch-design-5">design δ=5 (corrects 2)</button>
@@ -694,7 +694,7 @@ the least common multiple of the minimal polynomials of $\delta-1$ <em>consecuti
 <div class="widget" id="w-ldpc">
   <div class="hd"><div class="ttl">Tanner graph of a $(3,6)$-LDPC code</div><div class="hint">click a variable node — toggle its bit, watch parity-violation checks light up</div></div>
   <p class="small" style="margin:.2rem 0 .4rem">$n=12$ variable nodes (left), $n-k=6$ check nodes (right). Each variable connects to 3 checks, each check to 6 variables. Toggle bits to see which parities are violated.</p>
-  <svg id="ldpc-svg" viewBox="0 0 640 460" width="100%" height="460" aria-label="bipartite tanner graph"><title>Bipartite Tanner graph with variable nodes left, check nodes right</title></svg>
+  <svg id="ldpc-svg" viewBox="0 0 640 460" width="100%" height="460" aria-label="bipartite tanner graph" role="group"></svg>
   <div id="ldpc-out" class="readout">— click a variable node —</div>
   <div class="row" style="margin-top:.4rem">
     <button id="ldpc-reset">all-zero codeword</button>
@@ -808,7 +808,7 @@ measures how tightly they pack.</p>
     <button id="lat-square">square</button>
     <button id="lat-hex">hexagonal A₂</button>
   </div>
-  <svg id="lat-svg" viewBox="0 0 640 360" width="100%" height="360" aria-label="2D lattice with packing circles"><title>Two-dimensional lattice with disjoint circles of radius half the shortest vector</title></svg>
+  <svg id="lat-svg" viewBox="0 0 640 360" width="100%" height="360" aria-label="2D lattice with packing circles" role="img"></svg>
   <div class="readout" id="lat-out"></div>
   <p class="small">Square lattice maximises density iff $v_1\perp v_2$ with equal length; the hexagonal $A_2$ at $60^\circ$ is the true 2D optimum.</p>
 </div>

@@ -91,7 +91,7 @@ window.MVKatexMacros={
     <div class="ttl">Phase-space cell</div>
     <div class="hint">Drag the cell — Liouville&#39;s theorem will preserve its area</div>
   </div>
-  <svg id="ps-svg" viewBox="-220 -160 440 320" width="100%" height="320" aria-label="Phase space cell"></svg>
+  <svg id="ps-svg" viewBox="-220 -160 440 320" width="100%" height="320" aria-label="Phase space cell" role="img"></svg>
   <div class="row">
     <button id="ps-play">Evolve under $H = (p^2 + q^2)/2$</button>
     <button id="ps-reset">Reset</button>
@@ -228,7 +228,7 @@ window.MVKatexMacros={
       <option value="free">$H = p^2/2$ (free particle)</option>
     </select>
   </div>
-  <svg id="hf-svg" viewBox="-220 -160 440 320" width="100%" height="320" aria-label="Hamiltonian flow"></svg>
+  <svg id="hf-svg" viewBox="-220 -160 440 320" width="100%" height="320" aria-label="Hamiltonian flow" role="group"></svg>
   <div class="row">
     <button id="hf-step">Step trajectory</button>
     <button id="hf-clear">Clear</button>
@@ -353,7 +353,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-doublewell-flow">
   <div class="hd"><div class="ttl">Click to release a trajectory — the flow rides the level sets of H</div><div class="hint">click in phase space: every streamline coincides with a dashed contour of $H$ (energy is conserved along the flow). Seed inside a lobe for libration, outside the pink separatrix for over-the-barrier flight, on it for the slow saddle crawl. Orbits never escape the well — at most they leave the drawn window</div></div>
-  <svg id="doublewell-flow-svg" viewBox="0 0 640 420" width="640" height="420" style="touch-action:none;cursor:crosshair"><title>Click-seeded phase-space trajectories of the double-well Hamiltonian riding the drawn energy level sets, with the separatrix and fixed points marked</title></svg>
+  <svg id="doublewell-flow-svg" viewBox="0 0 640 420" width="640" height="420" style="touch-action:none;cursor:crosshair" role="group" aria-label="Click-seeded phase-space trajectories of the double-well Hamiltonian riding the drawn energy level sets, with the separatrix and fixed points marked"></svg>
   <div class="row">
     <button id="w-doublewell-flow-reset" type="button">↺ Clear</button>
   </div>
@@ -502,7 +502,7 @@ window.MVKatexMacros={
     <label for="ct-param">parameter:</label>
     <input id="ct-param" type="range" min="0" max="100" value="40" />
   </div>
-  <svg id="ct-svg" viewBox="-220 -160 440 320" width="100%" height="320" aria-label="Canonical transformation"></svg>
+  <svg id="ct-svg" viewBox="-220 -160 440 320" width="100%" height="320" aria-label="Canonical transformation" role="img"></svg>
   <div class="readout" id="ct-readout">$\det J = 1$ — area preserved.</div>
 </div><script>
 /* §3 canonical transformations on a square */
@@ -621,7 +621,7 @@ window.MVKatexMacros={
       <option value="L">$L$ — angular momentum (2D only)</option>
     </select>
   </div>
-  <svg id="nt-svg" viewBox="0 -90 440 180" width="100%" height="220" aria-label="Conserved quantity"></svg>
+  <svg id="nt-svg" viewBox="0 -90 440 180" width="100%" height="220" aria-label="Conserved quantity" role="img"></svg>
   <div class="readout" id="nt-readout">Pick a system, then a quantity to track.</div>
 </div><script>
 /* §4 conserved quantity tracker */
@@ -761,7 +761,7 @@ window.MVKatexMacros={
     <label for="kam-eps">perturb $\varepsilon$:</label>
     <input id="kam-eps" type="range" min="0" max="80" value="0" />
   </div>
-  <svg id="kam-svg" viewBox="-220 -180 440 360" width="100%" height="360" aria-label="KAM tori"></svg>
+  <svg id="kam-svg" viewBox="-220 -180 440 360" width="100%" height="360" aria-label="KAM tori" role="img"></svg>
   <div class="readout" id="kam-readout">$\omega_2/\omega_1 = 1.610$ — irrational, dense winding.</div>
 </div><script>
 /* §5 KAM tori on a 2-torus */
@@ -876,7 +876,7 @@ window.MVKatexMacros={
     <label for="kp-L">Angular momentum $L$:</label>
     <input id="kp-L" type="range" min="20" max="120" value="65" />
   </div>
-  <svg id="kp-svg" viewBox="-220 -160 440 320" width="100%" height="320" aria-label="Kepler orbit"></svg>
+  <svg id="kp-svg" viewBox="-220 -160 440 320" width="100%" height="320" aria-label="Kepler orbit" role="img"></svg>
   <div class="readout" id="kp-readout">Ellipse · eccentricity 0.500 · period 6.28</div>
 </div><script>
 /* §6 Kepler orbit */

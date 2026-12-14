@@ -280,7 +280,6 @@ recovers the $j$-function. The requirement that the Monster acts is then a const
       <option value="4">n = 4</option>
       <option value="5">n = 5</option>
     </select>
-    <button id="w-mck-check">check arithmetic</button>
   </div>
   <div class="readout" id="w-mck-out"></div>
 </div>
@@ -311,7 +310,7 @@ recovers the $j$-function. The requirement that the Monster acts is then a const
    "-1": 1n, "1": 196884n, "2": 21493760n, "3": 864299970n,
     "4": 20245856256n, "5": 333202640600n,
   };
-  const sel = $('#w-mck-n'), btn = $('#w-mck-check'), out = $('#w-mck-out');
+  const sel = $('#w-mck-n'), out = $('#w-mck-out');
   function render(){
     const n = sel.value;
     const mults = DEC[n];
@@ -348,7 +347,6 @@ recovers the $j$-function. The requirement that the Monster acts is then a const
     out.textContent = lines.join('\n');
   }
   sel.addEventListener('change', render);
-  btn.addEventListener('click', render);
   render();
 })();
 </script>
@@ -670,7 +668,6 @@ with integer-coefficient polynomials $\alpha,\beta$ determined by the genus-zero
       <option value="7">N = 7</option>
       <option value="8">N = 8</option>
     </select>
-    <button id="w-rep-rec-run">expand $\Phi_N(J)$ recursion</button>
   </div>
   <div class="readout" id="w-rep-rec-out"></div>
 </div>
@@ -805,14 +802,13 @@ with integer-coefficient polynomials $\alpha,\beta$ determined by the genus-zero
              'so only the *first* coefficient (c(1) = 196884) is free; everything else is forced.'
            ], match: null }; } },
   };
-  const sel = $('#w-rep-rec-N'), btn = $('#w-rep-rec-run'), out = $('#w-rep-rec-out');
+  const sel = $('#w-rep-rec-N'), out = $('#w-rep-rec-out');
   function render(){
     const N = +sel.value;
     const r = RECIPES[N].rhs();
     out.textContent = 'recursion for c(' + N + '):\n\n' + r.lines.join('\n');
   }
   sel.addEventListener('change', render);
-  btn.addEventListener('click', render);
   render();
 })();
 </script>

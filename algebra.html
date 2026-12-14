@@ -122,7 +122,7 @@ function euler(n){let c=0;for(let i=1;i<n;i++) if(gcd(i,n)===1) c++;return c}
     <button type="button" id="w-algebra-structures-s4">$\mathbb{Q}$</button>
     <button type="button" id="w-algebra-structures-s5">$M_2(\mathbb{R})$</button>
   </div>
-  <svg id="w-algebra-structures-svg" viewBox="0 0 560 230" width="560" height="230" role="img" aria-label="Climbing the group, ring, field hierarchy for a chosen set"><title>One, two, three operations: which of group / ring / field a set forms</title></svg>
+  <svg id="w-algebra-structures-svg" viewBox="0 0 560 230" width="560" height="230" role="img" aria-label="Climbing the group, ring, field hierarchy for a chosen set"></svg>
   <div class="readout" id="w-algebra-structures-out"></div>
 </div><script>
 /* algebra-structures widget: w-algebra-structures */
@@ -522,7 +522,7 @@ function euler(n){let c=0;for(let i=1;i<n;i++) if(gcd(i,n)===1) c++;return c}
     <button id="dih-s">apply s</button>
     <button id="dih-reset">reset</button>
   </div>
-  <svg id="dih-svg" viewBox="0 0 820 340" width="820" height="340"><title>Dn — apply r and s</title></svg>
+  <svg id="dih-svg" viewBox="0 0 820 340" width="820" height="340" role="img" aria-label="Dn — apply r and s"></svg>
   <div class="readout" id="dih-readout"></div>
 </div>
 
@@ -696,7 +696,7 @@ function euler(n){let c=0;for(let i=1;i<n;i++) if(gcd(i,n)===1) c++;return c}
     <label style="margin-left:1rem" for="clk-b">b =</label>
     <input type="range" id="clk-b" min="0" max="17" value="4"><span id="clk-bval" style="color:var(--green);min-width:2ch">4</span>
   </div>
-  <svg id="clk-svg" viewBox="0 0 820 360" width="820" height="360"><title>ℤ/nℤ clock</title></svg>
+  <svg id="clk-svg" viewBox="0 0 820 360" width="820" height="360" role="img" aria-label="ℤ/nℤ clock"></svg>
   <div class="readout" id="clk-readout"></div>
 </div><script>
 /* =============================== SECTION 4: Z/nZ clock =============================== */
@@ -1044,7 +1044,7 @@ function euler(n){let c=0;for(let i=1;i<n;i++) if(gcd(i,n)===1) c++;return c}
     <select id="ff-n"><option selected>2</option><option>3</option><option>4</option></select>
     <span class="small" id="ff-info"></span>
   </div>
-  <svg id="ff-svg" viewBox="0 0 820 420" width="820" height="420"><title>Explore 𝔽pⁿ</title></svg>
+  <svg id="ff-svg" viewBox="0 0 820 420" width="820" height="420" role="group" aria-label="Explore 𝔽pⁿ"></svg>
   <div class="readout" id="ff-readout"></div>
 </div>
 
@@ -1360,7 +1360,7 @@ function euler(n){let c=0;for(let i=1;i<n;i++) if(gcd(i,n)===1) c++;return c}
     <input type="range" id="w-algebra-ring-ideals-n" min="0" max="12" value="6" step="1">
     <span class="pill" id="w-algebra-ring-ideals-nval">n = 6</span>
   </div>
-  <svg id="w-algebra-ring-ideals-svg" viewBox="0 0 560 220" width="560" height="220" role="img" aria-label="Classifying the ideal (n) in Z and the quotient Z/n"><title>Ideals in Z: (n) is prime iff n=0 or n is prime; maximal iff n is prime; Z/n is a field iff n is prime</title></svg>
+  <svg id="w-algebra-ring-ideals-svg" viewBox="0 0 560 220" width="560" height="220" role="img" aria-label="Classifying the ideal (n) in Z and the quotient Z/n"></svg>
   <div class="readout" id="w-algebra-ring-ideals-out"></div>
 </div><script>
 /* algebra-ring-ideals widget: w-algebra-ring-ideals */
@@ -1438,7 +1438,7 @@ function euler(n){let c=0;for(let i=1;i<n;i++) if(gcd(i,n)===1) c++;return c}
     <button type="button" id="w-algebra-field-tower-e2">$\mathbb{Q}(\sqrt[3]{2})$</button>
     <button type="button" id="w-algebra-field-tower-e3">$\mathbb{Q}(i)$</button>
   </div>
-  <svg id="w-algebra-field-tower-svg" viewBox="0 0 560 230" width="560" height="230" role="img" aria-label="A field extension over Q drawn as a tower with multiplying degrees"><title>Field extensions: the Tower Law multiplies degrees; degree of a simple extension is the degree of the minimal polynomial</title></svg>
+  <svg id="w-algebra-field-tower-svg" viewBox="0 0 560 230" width="560" height="230" role="img" aria-label="A field extension over Q drawn as a tower with multiplying degrees"></svg>
   <div class="readout" id="w-algebra-field-tower-out"></div>
 </div><script>
 /* algebra-field-tower widget: w-algebra-field-tower */
@@ -2070,7 +2070,6 @@ function euler(n){let c=0;for(let i=1;i<n;i++) if(gcd(i,n)===1) c++;return c}
   <div class="row">
     <label for="sy-n">|G| = n =</label>
     <input type="number" id="sy-n" value="30" min="2" max="200" step="1" style="width:100px">
-    <button id="sy-go">compute</button>
     <span class="small" id="sy-fact"></span>
   </div>
   <div id="sy-out"></div>
@@ -2100,7 +2099,7 @@ function euler(n){let c=0;for(let i=1;i<n;i++) if(gcd(i,n)===1) c++;return c}
     return ds.sort((a,b)=>a-b);
   }
 
-  const nIn = $('#sy-n'), btn = $('#sy-go');
+  const nIn = $('#sy-n');
   const fact = $('#sy-fact'), out = $('#sy-out'), ro = $('#sy-readout');
 
   function draw(){
@@ -2143,8 +2142,7 @@ function euler(n){let c=0;for(let i=1;i<n;i++) if(gcd(i,n)===1) c++;return c}
     ro.innerHTML = msg;
   }
 
-  btn.addEventListener('click',draw);
-  nIn.addEventListener('change',draw);
+  nIn.addEventListener('input',draw);
   draw();
 })();
 </script>
@@ -2162,7 +2160,6 @@ function euler(n){let c=0;for(let i=1;i<n;i++) if(gcd(i,n)===1) c++;return c}
   <div class="row">
     <label for="ab-n">n =</label>
     <input type="number" id="ab-n" value="72" min="1" max="1000" step="1" style="width:100px">
-    <button id="ab-go">list</button>
     <span class="small" id="ab-fact"></span>
   </div>
   <div id="ab-out"></div>
@@ -2193,7 +2190,7 @@ function euler(n){let c=0;for(let i=1;i<n;i++) if(gcd(i,n)===1) c++;return c}
     return out;
   }
 
-  const nIn = $('#ab-n'), btn = $('#ab-go');
+  const nIn = $('#ab-n');
   const fact = $('#ab-fact'), out = $('#ab-out'), ro = $('#ab-readout');
 
   function draw(){
@@ -2276,8 +2273,7 @@ function euler(n){let c=0;for(let i=1;i<n;i++) if(gcd(i,n)===1) c++;return c}
     ro.innerHTML = `Count = ${groups.length} = ${counts}.`;
   }
 
-  btn.addEventListener('click',draw);
-  nIn.addEventListener('change',draw);
+  nIn.addEventListener('input',draw);
   draw();
 })();
 </script>
@@ -2296,7 +2292,6 @@ function euler(n){let c=0;for(let i=1;i<n;i++) if(gcd(i,n)===1) c++;return c}
   <div class="row">
     <label for="pi-coef">coefficients:</label>
     <input type="text" id="pi-coef" value="1 0 0 3 3" style="width:260px">
-    <button id="pi-go">test</button>
     <span class="small" id="pi-disp"></span>
   </div>
   <div class="row">
@@ -2423,7 +2418,7 @@ function euler(n){let c=0;for(let i=1;i<n;i++) if(gcd(i,n)===1) c++;return c}
     return roots;
   }
 
-  const coefIn = $('#pi-coef'), btn = $('#pi-go'), disp = $('#pi-disp');
+  const coefIn = $('#pi-coef'), disp = $('#pi-disp');
   const out = $('#pi-out'), ro = $('#pi-readout');
 
   $$('.pibtn').forEach(b=>b.addEventListener('click',()=>{ coefIn.value = b.dataset.c; draw(); }));
@@ -2479,8 +2474,7 @@ function euler(n){let c=0;for(let i=1;i<n;i++) if(gcd(i,n)===1) c++;return c}
     out.innerHTML = html;
   }
 
-  btn.addEventListener('click',draw);
-  coefIn.addEventListener('change',draw);
+  coefIn.addEventListener('input',draw);
   draw();
 })();
 </script>

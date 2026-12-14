@@ -53,13 +53,15 @@ export function renderScript(params) {
     `  function toSvg(ev){ const q=svg.createSVGPoint(); q.x=ev.clientX; q.y=ev.clientY; return q.matrixTransform(svg.getScreenCTM().inverse()); }\n` +
     `  pts.forEach(function(p){ const r=p.r||7;\n` +
     `    const h=SVG('circle',{cx:p.x,cy:p.y,r:r,fill:(p.color||'var(--cyan)'),stroke:'var(--bg)','stroke-width':1.5});\n` +
-    `    h.style.cursor='grab'; h.style.touchAction='none'; HL.appendChild(h);\n` +
+    `    // A point locked on both axes is a fixed marker, not a handle: no grab cursor, no drag.\n` +
+    `    const pinned=p.lockX&&p.lockY;\n` +
+    `    if(!pinned){ h.style.cursor='grab'; h.style.touchAction='none'; } HL.appendChild(h);\n` +
     `    let lab=null; if(p.label){ lab=SVG('text',{x:p.x+r+5,y:p.y-r-3,'font-size':12,fill:(p.color||'var(--cyan)')}); lab.textContent=p.label; HL.appendChild(lab); }\n` +
     `    handles.push({h:h,lab:lab,p:p,r:r});\n` +
-    `    h.addEventListener('pointerdown',function(ev){ ev.preventDefault(); drag=p; h.style.cursor='grabbing'; try{h.setPointerCapture(ev.pointerId);}catch(e){} });\n` +
+    `    if(!pinned) h.addEventListener('pointerdown',function(ev){ ev.preventDefault(); drag=p; h.style.cursor='grabbing'; try{h.setPointerCapture(ev.pointerId);}catch(e){} });\n` +
     `  });\n` +
     `  window.addEventListener('pointermove',function(ev){ if(!drag) return; const q=toSvg(ev); if(!drag.lockX)drag.x=q.x; if(!drag.lockY)drag.y=q.y; clampPt(drag); render(); });\n` +
-    `  window.addEventListener('pointerup',function(){ drag=null; for(const o of handles) o.h.style.cursor='grab'; });\n` +
+    `  window.addEventListener('pointerup',function(){ drag=null; for(const o of handles) if(!(o.p.lockX&&o.p.lockY)) o.h.style.cursor='grab'; });\n` +
     `  function render(){ draw(); for(const o of handles){ o.h.setAttribute('cx',o.p.x); o.h.setAttribute('cy',o.p.y); if(o.lab){ o.lab.setAttribute('x',o.p.x+o.r+5); o.lab.setAttribute('y',o.p.y-o.r-3); } } }\n` +
     `  pts.forEach(clampPt); render();\n` +
     `})();\n` +

@@ -90,7 +90,7 @@ Conditional on the present, the past tells you nothing extra about the future. T
 
 <div class="widget" id="w-walk-step">
   <div class="hd"><div class="ttl">Random walk on a small graph</div><div class="hint">step the chip · running counts converge to $\pi_i\propto d_i$</div></div>
-  <svg id="walk-svg" viewBox="0 0 720 320" width="720" height="320"><title>Random walk stepper on a 4-node graph</title></svg>
+  <svg id="walk-svg" viewBox="0 0 720 320" width="720" height="320" role="img" aria-label="Random walk stepper on a 4-node graph"></svg>
   <div class="row">
     <button id="walk-step">step</button>
     <button id="walk-step10">×10</button>
@@ -189,7 +189,7 @@ Conditional on the present, the past tells you nothing extra about the future. T
 
 <div class="widget" id="w-power">
   <div class="hd"><div class="ttl">Matrix power animator</div><div class="hint">$P^1, P^2, \ldots$ · rows collapse to $\pi$</div></div>
-  <svg id="power-svg" viewBox="0 0 720 320" width="720" height="320"><title>Matrix powers of a 3-state transition matrix</title></svg>
+  <svg id="power-svg" viewBox="0 0 720 320" width="720" height="320" role="img" aria-label="Matrix powers of a 3-state transition matrix"></svg>
   <div class="row">
     <label for="pow-n">$n$</label>
     <input id="pow-n" type="range" min="1" max="40" value="1" step="1">
@@ -310,7 +310,7 @@ The convention $t_{\mathrm{mix}}=t_{\mathrm{mix}}(1/4)$ is standard (any constan
 
 <div class="widget" id="w-tv">
   <div class="hd"><div class="ttl">Total-variation distance vs.\ time</div><div class="hint">tweak $\varepsilon$, watch $d(t)$ cross the line</div></div>
-  <svg id="tv-svg" viewBox="0 0 720 320" width="720" height="320"><title>TV distance d(t) and the mixing-time threshold</title></svg>
+  <svg id="tv-svg" viewBox="0 0 720 320" width="720" height="320" role="img" aria-label="TV distance d(t) and the mixing-time threshold"></svg>
   <div class="row">
     <label for="tv-eps">$\varepsilon$</label>
     <input id="tv-eps" type="range" min="0.01" max="0.5" step="0.01" value="0.25">
@@ -479,7 +479,7 @@ where $\pi_{\min}=\min_i\pi_i$. Big gap ⇒ fast mixing; tiny gap ⇒ either a n
       <option value="bip33">K₃,₃ (bipartite)</option>
     </select>
   </div>
-  <svg id="eig-svg" viewBox="0 0 720 320" width="720" height="320"><title>Spectrum of the lazy random walk</title></svg>
+  <svg id="eig-svg" viewBox="0 0 720 320" width="720" height="320" role="img" aria-label="Spectrum of the lazy random walk"></svg>
   <div class="readout" id="eig-out"></div>
 </div>
 
@@ -490,7 +490,7 @@ where $\pi_{\min}=\min_i\pi_i$. Big gap ⇒ fast mixing; tiny gap ⇒ either a n
 
 <div class="widget" id="w-mixing-build">
   <div class="hd"><div class="ttl">Build the graph — the spectral gap chases the geometry</div><div class="hint">click empty space to add a vertex, drag vertex&rarr;vertex to toggle an edge, click a vertex to delete it; node area = stationary mass $\pi_i = d_i/2m$, pink = the worst-conductance bottleneck. Squeeze the bridge of a dumbbell and watch $1/\gamma$ explode</div></div>
-  <svg id="mixing-build-svg" viewBox="0 0 640 360" width="640" height="360" style="touch-action:none;cursor:pointer"><title>An editable graph whose lazy-random-walk spectral gap, conductance bottleneck, Cheeger sandwich, and stationary distribution recompute on every edit</title></svg>
+  <svg id="mixing-build-svg" viewBox="0 0 640 360" width="640" height="360" style="touch-action:none;cursor:pointer" role="group" aria-label="An editable graph whose lazy-random-walk spectral gap, conductance bottleneck, Cheeger sandwich, and stationary distribution recompute on every edit"></svg>
   <div class="row">
     <button id="w-mixing-build-reset" type="button">↺ Reset</button>
   </div>
@@ -784,7 +784,7 @@ is the workhorse of mixing-time upper bounds: design a coupling under which meet
 
 <div class="widget" id="w-couple">
   <div class="hd"><div class="ttl">Coupling on the cycle</div><div class="hint">two walkers on $C_n$ · they merge when they meet</div></div>
-  <svg id="cp-svg" viewBox="0 0 720 320" width="720" height="320"><title>Coupling of two random walkers on a cycle</title></svg>
+  <svg id="cp-svg" viewBox="0 0 720 320" width="720" height="320" role="img" aria-label="Coupling of two random walkers on a cycle"></svg>
   <div class="row">
     <button id="cp-step">step</button>
     <button id="cp-step10">×10</button>
@@ -887,7 +887,7 @@ otherwise stay at $x$. Detailed balance holds by construction, so $\pi$ is stati
 
 <div class="widget" id="w-mh">
   <div class="hd"><div class="ttl">Metropolis–Hastings on a bimodal target</div><div class="hint">slide $\sigma$ · watch acceptance and trace</div></div>
-  <svg id="mh-svg" viewBox="0 0 720 320" width="720" height="320"><title>Metropolis acceptance and chain trace on a bimodal target</title></svg>
+  <svg id="mh-svg" viewBox="0 0 720 320" width="720" height="320" role="img" aria-label="Metropolis acceptance and chain trace on a bimodal target"></svg>
   <div class="row">
     <label for="mh-sigma">$\sigma$ (proposal width)</label>
     <input id="mh-sigma" type="range" min="0.1" max="4" step="0.05" value="1">

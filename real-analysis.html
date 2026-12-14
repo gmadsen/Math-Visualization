@@ -109,7 +109,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-sqrt2">
   <div class="hd"><div class="ttl">Rational approximations to $\sqrt 2$</div><div class="hint">drag the slider — every rational leaves a gap</div></div>
-  <svg id="sqrt2-svg" viewBox="0 0 760 210" width="760" height="210"><title>Rational approximations to $\sqrt 2$</title></svg>
+  <svg id="sqrt2-svg" viewBox="0 0 760 210" width="760" height="210" role="img" aria-label="Rational approximations to √ 2"></svg>
   <div class="row">
     <label for="sqrt2-q">rational $p/q$ with $q\le$</label>
     <input type="range" id="sqrt2-q" min="1" max="200" value="1" step="1">
@@ -214,7 +214,7 @@ $$ |x-a|<\delta \;\Longrightarrow\; |f(x)-f(a)|<\varepsilon. $$
 
 <div class="widget" id="w-eps">
   <div class="hd"><div class="ttl">$\varepsilon$–$\delta$ on $f(x)=x^2$ at $a=1$</div><div class="hint">shrink $\delta$ until the $x$-box lands inside the $\varepsilon$-box</div></div>
-  <svg id="eps-svg" viewBox="0 0 560 340" width="560" height="340"><title>$\varepsilon$–$\delta$ on $f(x)=x^2$ at $a=1$</title></svg>
+  <svg id="eps-svg" viewBox="0 0 560 340" width="560" height="340" role="img" aria-label="ε–δ on f(x)=x^2 at a=1"></svg>
   <div class="row">
     <label for="eps-e">$\varepsilon$</label>
     <input type="range" id="eps-e" min="0.1" max="1.2" value="0.4" step="0.02">
@@ -232,7 +232,7 @@ $$ |x-a|<\delta \;\Longrightarrow\; |f(x)-f(a)|<\varepsilon. $$
     <label>ε:</label><button id="w-cband-epsdn" type="button">−</button><button id="w-cband-epsup" type="button">+</button>
     <button id="w-cband-reset" type="button">↺ Reset</button>
   </div>
-  <svg id="cband-svg" viewBox="0 0 600 420" width="600" height="420" style="touch-action:none;cursor:ew-resize;width:100%;max-width:600px;height:auto"><title>Drag the point a along a function; the epsilon-band and the largest matching delta-interval update, illustrating continuity and uniform continuity.</title></svg>
+  <svg id="cband-svg" viewBox="0 0 600 420" width="600" height="420" style="touch-action:none;cursor:ew-resize;width:100%;max-width:600px;height:auto" role="group" aria-label="Drag the point a along a function; the epsilon-band and the largest matching delta-interval update, illustrating continuity and uniform continuity."></svg>
   <div class="readout" id="cband-out">&nbsp;</div>
 </div>
 
@@ -396,7 +396,7 @@ $$ f(a+h) = f(a) + L(h) + r(h),\quad \text{with}\quad \frac{|r(h)|}{|h|}\to 0 \t
 
 <div class="widget" id="w-mvt">
   <div class="hd"><div class="ttl">Best linear approximation & mean value theorem</div><div class="hint">drag $a$; compare tangent slope to secant slope</div></div>
-  <svg id="mvt-svg" viewBox="0 0 640 340" width="640" height="340"><title>Best linear approximation &amp; mean value theorem</title></svg>
+  <svg id="mvt-svg" viewBox="0 0 640 340" width="640" height="340" role="img" aria-label="Best linear approximation &amp; mean value theorem"></svg>
   <div class="row">
     <label for="mvt-a">$a$</label>
     <input type="range" id="mvt-a" min="0.1" max="2.9" value="1.2" step="0.01">
@@ -488,7 +488,7 @@ $$ f(a+h) = f(a) + L(h) + r(h),\quad \text{with}\quad \frac{|r(h)|}{|h|}\to 0 \t
 })();
 </script><div class="widget" id="w-deriv-sketch">
   <div class="hd"><div class="ttl">Draw f, watch its derivative f′</div><div class="hint">drag to sketch $f(x)$ — the dashed yellow curve is its derivative $f'(x)$ (lightly smoothed and rescaled to fit, since slopes can outrun the box). Watch the correspondence live: $f'$ rides above the axis exactly where your curve climbs, dips below where it falls, and crosses zero at every peak and valley. The readout reports the true steepest slope $\max|f'|$.</div></div>
-  <svg id="deriv-sketch-svg" viewBox="0 0 640 380" width="640" height="380" style="touch-action:none;cursor:crosshair"><title>Draw f(x); its derivative f'(x) is shown (smoothed, rescaled), illustrating where f rises and falls.</title></svg>
+  <svg id="deriv-sketch-svg" viewBox="0 0 640 380" width="640" height="380" style="touch-action:none;cursor:crosshair" role="group" aria-label="Draw f(x); its derivative f'(x) is shown (smoothed, rescaled), illustrating where f rises and falls."></svg>
   <div class="row">
     <button id="w-deriv-sketch-reset" type="button">↺ Reset</button>
   </div>
@@ -598,7 +598,7 @@ $$ f(x)=\sum_{k=0}^{n}\frac{f^{(k)}(a)}{k!}(x-a)^k \;+\; \frac{f^{(n+1)}(\xi)}{(
 
 <div class="widget" id="w-unif">
   <div class="hd"><div class="ttl">Pointwise vs uniform convergence</div><div class="hint">x^n on [0,1] is pointwise but not uniform</div></div>
-  <svg id="unif-svg" viewBox="0 0 640 320" width="640" height="320"><title>Pointwise vs uniform convergence</title></svg>
+  <svg id="unif-svg" viewBox="0 0 640 320" width="640" height="320" role="img" aria-label="Pointwise vs uniform convergence"></svg>
   <div class="row">
     <label for="unif-fam">family</label>
     <select id="unif-fam">
@@ -718,7 +718,7 @@ $$ U(f,P)=\sum_{k=1}^n \Big(\sup_{[x_{k-1},x_k]} f\Big)(x_k-x_{k-1}),\qquad L(f,
 
 <div class="widget" id="w-riem">
   <div class="hd"><div class="ttl">Riemann upper/lower sums</div><div class="hint">increase the partition size and watch the gap shrink</div></div>
-  <svg id="riem-svg" viewBox="0 0 640 320" width="640" height="320"><title>Riemann upper/lower sums</title></svg>
+  <svg id="riem-svg" viewBox="0 0 640 320" width="640" height="320" role="img" aria-label="Riemann upper/lower sums"></svg>
   <div class="row">
     <label for="riem-fn">function</label>
     <select id="riem-fn">
@@ -872,7 +872,7 @@ $$ D_v f(a) = \lim_{t\to 0}\frac{f(a+tv)-f(a)}{t} = \nabla f(a)\cdot v. $$
 
 <div class="widget" id="w-grad">
   <div class="hd"><div class="ttl">Gradient field of $f(x,y)$</div><div class="hint">click the heatmap to place the probe</div></div>
-  <svg id="grad-svg" viewBox="0 0 640 360" width="640" height="360"><title>Gradient field of $f(x,y)$</title></svg>
+  <svg id="grad-svg" viewBox="0 0 640 360" width="640" height="360" role="group" aria-label="Gradient field of f(x,y)"></svg>
   <div class="row">
     <label for="grad-fn">function</label>
     <select id="grad-fn">
@@ -1008,7 +1008,7 @@ $$ \int_V f(y)\,dy = \int_U f(\varphi(x))\,|\det J_\varphi(x)|\,dx. $$
 
 <div class="widget" id="w-jac">
   <div class="hd"><div class="ttl">Area scaling by $|\det J_\varphi|$</div><div class="hint">drag $u_0, v_0$; watch the rectangle deform</div></div>
-  <svg id="jac-svg" viewBox="0 0 640 340" width="640" height="340"><title>Area scaling by $|\det J_\varphi|$</title></svg>
+  <svg id="jac-svg" viewBox="0 0 640 340" width="640" height="340" role="img" aria-label="Area scaling by |det J_φ|"></svg>
   <div class="row">
     <label for="jac-fn">map</label>
     <select id="jac-fn">
@@ -1116,7 +1116,7 @@ $$ F(x, g(x)) = 0, \qquad g(a)=b. $$
 
 <div class="widget" id="w-ift">
   <div class="hd"><div class="ttl">Solving $F(x,y)=0$ locally</div><div class="hint">drag $x_0$; the widget solves for $y=g(x_0)$ when possible</div></div>
-  <svg id="ift-svg" viewBox="0 0 640 340" width="640" height="340"><title>Solving $F(x,y)=0$ locally</title></svg>
+  <svg id="ift-svg" viewBox="0 0 640 340" width="640" height="340" role="img" aria-label="Solving F(x,y)=0 locally"></svg>
   <div class="row">
     <label for="ift-fn">$F(x,y) = 0$</label>
     <select id="ift-fn">
@@ -1277,7 +1277,7 @@ $$ F(x, g(x)) = 0, \qquad g(a)=b. $$
 
 <div class="widget" id="w-ratio">
   <div class="hd"><div class="ttl">Ratio-test explorer</div><div class="hint">plot $|a_{n+1}/a_n|$; verdict on convergence</div></div>
-  <svg id="ratio-svg" viewBox="0 0 640 320" width="640" height="320"><title>Ratio-test explorer: $|a_{n+1}/a_n|$ vs $n$</title></svg>
+  <svg id="ratio-svg" viewBox="0 0 640 320" width="640" height="320" role="img" aria-label="Ratio-test explorer: |a_n+1/a_n| vs n"></svg>
   <div class="row">
     <label for="ratio-fam">series</label>
     <select id="ratio-fam">
@@ -1431,7 +1431,7 @@ $$ \frac{1}{R} = \limsup_{n\to\infty} |c_n|^{1/n}. $$
 
 <div class="widget" id="w-pseries">
   <div class="hd"><div class="ttl">Power-series partial sums</div><div class="hint">compare $S_N(x)$ (pink) to the true function (green dashed)</div></div>
-  <svg id="pseries-svg" viewBox="0 0 640 320" width="640" height="320"><title>Power-series partial sums converging on $|x|&lt;R$</title></svg>
+  <svg id="pseries-svg" viewBox="0 0 640 320" width="640" height="320" role="img" aria-label="Power-series partial sums converging on |x|&lt;R"></svg>
   <div class="row">
     <label for="pseries-fn">series</label>
     <select id="pseries-fn">
@@ -1548,7 +1548,7 @@ $$ \frac{1}{R} = \limsup_{n\to\infty} |c_n|^{1/n}. $$
 
 <div class="widget" id="w-baire">
   <div class="hd"><div class="ttl">Baire demo: rationals vs. complete spaces</div><div class="hint">countable unions of nowhere-dense singletons</div></div>
-  <svg id="baire-svg" viewBox="0 0 640 320" width="640" height="320"><title>Baire category: meager rationals in a complete interval</title></svg>
+  <svg id="baire-svg" viewBox="0 0 640 320" width="640" height="320" role="img" aria-label="Baire category: meager rationals in a complete interval"></svg>
   <div class="row">
     <label for="baire-k">enumerate first $k$ rationals with denominator $\le k$</label>
     <input type="range" id="baire-k" min="2" max="40" value="8" step="1">
@@ -1666,7 +1666,7 @@ $$ \frac{1}{R} = \limsup_{n\to\infty} |c_n|^{1/n}. $$
 
 <div class="widget" id="w-ftc">
   <div class="hd"><div class="ttl">FTC diagram: area(left) ↔ $F(x)$(right)</div><div class="hint">drag the slider; watch $F(x)$ track the running area</div></div>
-  <svg id="ftc-svg" viewBox="0 0 680 320" width="680" height="320"><title>Fundamental theorem of calculus: area equals $F(x)$</title></svg>
+  <svg id="ftc-svg" viewBox="0 0 680 320" width="680" height="320" role="img" aria-label="Fundamental theorem of calculus: area equals F(x)"></svg>
   <div class="row">
     <label for="ftc-fn">$f(t)$</label>
     <select id="ftc-fn">
@@ -1770,7 +1770,7 @@ $$ \frac{1}{R} = \limsup_{n\to\infty} |c_n|^{1/n}. $$
 })();
 </script><div class="widget" id="w-ftc-sketch">
   <div class="hd"><div class="ttl">FTC live: draw f, watch its running integral F(x)=∫₀ˣ f</div><div class="hint">drag to sketch f(x) — the dashed yellow curve is the running integral F(x)=∫₀ˣ f(t)dt. This is FTC Part I made visible: the slope of F at each point equals the height of f there (F′=f), so F rises over positive humps, descends over negative ones, and turns exactly where your curve crosses zero. (|f|≤1 and x≤1 keep F in view at true scale — no renormalization.)</div></div>
-  <svg id="ftc-sketch-svg" viewBox="0 0 640 380" width="640" height="380" style="touch-action:none;cursor:crosshair"><title>Draw f(x); the running integral F(x)=∫₀ˣ f is shown at true scale, illustrating F′=f.</title></svg>
+  <svg id="ftc-sketch-svg" viewBox="0 0 640 380" width="640" height="380" style="touch-action:none;cursor:crosshair" role="group" aria-label="Draw f(x); the running integral F(x)=∫₀ˣ f is shown at true scale, illustrating F′=f."></svg>
   <div class="row">
     <button id="w-ftc-sketch-reset" type="button">↺ Reset</button>
   </div>
@@ -1865,7 +1865,7 @@ $$ f_\varepsilon(x) = (f * \eta_\varepsilon)(x) = \int f(y)\,\eta_\varepsilon(x-
 
 <div class="widget" id="w-bump">
   <div class="hd"><div class="ttl">Bump explorer &amp; mollification</div><div class="hint">mollify a rough target with shrinking bumps</div></div>
-  <svg id="bump-svg" viewBox="0 0 640 320" width="640" height="320"><title>Bump function and mollification of a rough target</title></svg>
+  <svg id="bump-svg" viewBox="0 0 640 320" width="640" height="320" role="img" aria-label="Bump function and mollification of a rough target"></svg>
   <div class="row">
     <label for="bump-mode">mode</label>
     <select id="bump-mode">
@@ -2018,7 +2018,7 @@ $$ f_\varepsilon(x) = (f * \eta_\varepsilon)(x) = \int f(y)\,\eta_\varepsilon(x-
 
 <div class="widget" id="w-arz">
   <div class="hd"><div class="ttl">Arzelà–Ascoli: equicontinuous vs not</div><div class="hint">toggle families; watch the modulus of continuity</div></div>
-  <svg id="arz-svg" viewBox="0 0 640 320" width="640" height="320"><title>Arzelà–Ascoli widget: equicontinuous family vs non-equicontinuous family</title></svg>
+  <svg id="arz-svg" viewBox="0 0 640 320" width="640" height="320" role="img" aria-label="Arzelà–Ascoli widget: equicontinuous family vs non-equicontinuous family"></svg>
   <div class="row">
     <label for="arz-fam">family</label>
     <select id="arz-fam">
@@ -2125,7 +2125,7 @@ $$ V_a^b(f) \;=\; \sup_{P} V(f,P), $$
 
 <div class="widget" id="w-bv">
   <div class="hd"><div class="ttl">Total variation: refining the partition</div><div class="hint">switch functions; raise $n$ — finite TV stabilizes, infinite TV blows up</div></div>
-  <svg id="bv-svg" viewBox="0 0 640 320" width="640" height="320"><title>Total variation accumulating along a uniform partition</title></svg>
+  <svg id="bv-svg" viewBox="0 0 640 320" width="640" height="320" role="img" aria-label="Total variation accumulating along a uniform partition"></svg>
   <div class="row">
     <label for="bv-fam">function</label>
     <select id="bv-fam">
@@ -2248,7 +2248,7 @@ $$ V_a^b(f) \;=\; \sup_{P} V(f,P), $$
 })();
 </script><div class="widget" id="w-bv-sketch">
   <div class="hd"><div class="ttl">Total variation: draw a curve, watch its vertical travel</div><div class="hint">drag to sketch f(x) — the dashed curve is the running total variation V(x) = Σ|Δf|, the total up-and-down distance your pen travels; monotone ⇒ V = |f(b) − f(a)|, every wiggle adds more. (V is exact for the 64-point polyline you draw — you can’t sketch an infinite-TV curve like x·sin(1/x).)</div></div>
-  <svg id="bv-sketch-svg" viewBox="0 0 640 380" width="640" height="380" style="touch-action:none;cursor:crosshair"><title>Total variation: draw a curve, watch its vertical travel</title></svg>
+  <svg id="bv-sketch-svg" viewBox="0 0 640 380" width="640" height="380" style="touch-action:none;cursor:crosshair" role="group" aria-label="Total variation: draw a curve, watch its vertical travel"></svg>
   <div class="row">
     <button id="w-bv-sketch-reset" type="button">↺ Reset</button>
   </div>
@@ -2345,7 +2345,7 @@ $$ \text{Lipschitz} \;\subsetneq\; \mathrm{AC} \;\subsetneq\; \mathrm{BV}\cap C 
 
 <div class="widget" id="w-cantor">
   <div class="hd"><div class="ttl">Cantor function: continuous + BV, NOT absolutely continuous</div><div class="hint">shrink $\delta$ on the slider — the Cantor function refuses to make the AC sum shrink</div></div>
-  <svg id="cantor-svg" viewBox="0 0 640 360" width="640" height="360"><title>Devil's staircase with AC test</title></svg>
+  <svg id="cantor-svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Devil's staircase with AC test"></svg>
   <div class="row">
     <label for="cantor-iter">iteration depth $k$</label>
     <input type="range" id="cantor-iter" min="1" max="8" value="6" step="1">
@@ -2484,7 +2484,7 @@ $$ \text{Lipschitz} \;\subsetneq\; \mathrm{AC} \;\subsetneq\; \mathrm{BV}\cap C 
 
 <div class="widget" id="w-vitali">
   <div class="hd"><div class="ttl">Greedy Vitali extraction</div><div class="hint">click <em>extract step</em> to grab the longest remaining interval and discard its overlappers</div></div>
-  <svg id="vitali-svg" viewBox="0 0 640 360" width="640" height="360"><title>Greedy Vitali extraction from a forest of intervals</title></svg>
+  <svg id="vitali-svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Greedy Vitali extraction from a forest of intervals"></svg>
   <div class="row">
     <button id="vitali-step">extract step</button>
     <button id="vitali-all">extract all</button>
@@ -2626,7 +2626,7 @@ $$ |\{x : Mf(x) > \lambda\}| \;\le\; \frac{C}{\lambda}\|f\|_{L^1}, $$
 
 <div class="widget" id="w-ldt">
   <div class="hd"><div class="ttl">Averages converge: Lebesgue differentiation theorem</div><div class="hint">shrink $r$ — averages converge to $f(x)$ except at jumps</div></div>
-  <svg id="ldt-svg" viewBox="0 0 640 360" width="640" height="360"><title>Sliding-window averages of f converging to f as r shrinks</title></svg>
+  <svg id="ldt-svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Sliding-window averages of f converging to f as r shrinks"></svg>
   <div class="row">
     <label for="ldt-fam">function $f$</label>
     <select id="ldt-fam">

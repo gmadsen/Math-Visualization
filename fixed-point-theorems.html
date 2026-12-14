@@ -93,7 +93,7 @@ window.MVKatexMacros={
     <label>$x_0$:<input id="bp-x0" type="range" min="-3" max="6" step="0.1" value="-2"></label>
     <label>steps:<input id="bp-n" type="range" min="1" max="20" step="1" value="8"></label>
   </div>
-  <svg id="bp-svg" viewBox="0 0 560 320" width="100%"><title>Picard iteration trajectory</title></svg>
+  <svg id="bp-svg" viewBox="0 0 560 320" width="100%" role="group" aria-label="Picard iteration trajectory"></svg>
   <div class="readout" id="bp-out"></div>
   <p class="small">The cobweb diagram bounces between $y=f(x)$ and $y=x$. The horizontal step is $x_{n+1}-x_n$; the vertical step is $f(x_n)-x_n$. Slope $|f'|<1$ guarantees the spirals contract.</p>
 </div>
@@ -123,7 +123,7 @@ window.MVKatexMacros={
 
 <div class="widget">
   <div class="hd"><div class="ttl">No-retraction lemma — the disk</div><div class="hint">Drag the test point to see the ray construction.</div></div>
-  <svg id="br-svg" viewBox="0 0 560 320" width="100%"><title>No-retraction lemma — the disk</title></svg>
+  <svg id="br-svg" viewBox="0 0 560 320" width="100%" role="group" aria-label="No-retraction lemma — the disk"></svg>
   <div class="readout" id="br-out">…</div>
   <div class="note">The blue draggable dot is $x$, the violet image dot tracking it is $f(x)$. The ray from $f(x)$ through $x$ hits the boundary at $r(x)$. A fixed-point-free $f$ would make $r$ continuous on all of $D^2$ — the contradiction. Drag $x$ inside the disk.</div>
 </div>
@@ -162,7 +162,7 @@ window.MVKatexMacros={
     <button id="sc-compact" class="active">$T$ compact</button>
     <button id="sc-noncompact">$T$ non-compact</button>
   </div>
-  <svg id="sc-svg" viewBox="0 0 560 320" width="100%"><title>Compact image of a convex set</title></svg>
+  <svg id="sc-svg" viewBox="0 0 560 320" width="100%" role="group" aria-label="Compact image of a convex set"></svg>
   <div class="readout" id="sc-out">…</div>
   <div class="note">The outer yellow square is the domain $C$. The shaded region inside is the image $T(C)$. When $T$ is compact, the image is contained in a small (precompact) set inside $C$ — Schauder forces a fixed point. Without compactness the image can escape any precompact neighborhood.</div>
 </div>
@@ -202,7 +202,7 @@ If $\Lambda(f)\ne 0$, then $f$ has a fixed point. The implication is one-way: $\
       <option value="rot">rotation</option>
     </select></label>
   </div>
-  <svg id="lf-svg" viewBox="0 0 560 240" width="100%"><title>Lefschetz number computation</title></svg>
+  <svg id="lf-svg" viewBox="0 0 560 240" width="100%" role="group" aria-label="Lefschetz number computation"></svg>
   <div class="readout" id="lf-out"></div>
   <p class="small">$\Lambda(f)\ne 0$ forces a fixed point. The torus identity has $\Lambda=0$ but fixes everything — proof that the converse fails.</p>
 </div>
@@ -229,7 +229,7 @@ If $\Lambda(f)\ne 0$, then $f$ has a fixed point. The implication is one-way: $\
   <div class="row">
     <label>threshold $a$:<input id="kk-a" type="range" min="0" max="1" step="0.01" value="0.5"></label>
   </div>
-  <svg id="kk-svg" viewBox="0 0 560 320" width="100%"><title>Set-valued map on $[0,1]$</title></svg>
+  <svg id="kk-svg" viewBox="0 0 560 320" width="100%" role="group" aria-label="Set-valued map on [0,1]"></svg>
   <div class="readout" id="kk-out"></div>
   <p class="small">$\varphi(x)=\{0\}$ for $x\lt a$, $\varphi(a)=[0,1]$, $\varphi(x)=\{1\}$ for $x>a$. The graph is closed, values are closed convex — Kakutani's hypotheses hold. The fixed point $x^*=a$ sits where the graph crosses the diagonal $y=x$, inside the vertical segment.</p>
 </div>
@@ -290,7 +290,7 @@ so Caristi forces a fixed point. (Indeed $0$ is fixed; the orbit from any $x_0\i
   <div class="row">
     <label for="cs-x0">$x_0$: <input type="range" id="cs-x0" min="0.05" max="1" step="0.01" value="0.7"></label>
   </div>
-  <svg id="cs-svg" viewBox="0 0 560 320" width="100%" height="320"><title>Caristi: Lyapunov budget</title></svg>
+  <svg id="cs-svg" viewBox="0 0 560 320" width="100%" height="320" role="img" aria-label="Caristi: Lyapunov budget"></svg>
   <div class="readout" id="cs-out"></div>
 </div><script>
 /* === Caristi: Lyapunov budget === */
@@ -391,7 +391,7 @@ Each $C_i$ is closed by continuity. To check the KKM covering condition, pick an
     <label for="km-t1">$t_1$: <input type="range" id="km-t1" min="0" max="0.6" step="0.01" value="0.25"></label>
     <label for="km-t2">$t_2$: <input type="range" id="km-t2" min="0" max="0.6" step="0.01" value="0.3"></label>
   </div>
-  <svg id="km-svg" viewBox="0 0 560 380" width="100%" height="380"><title>KKM cover on the 2-simplex</title></svg>
+  <svg id="km-svg" viewBox="0 0 560 380" width="100%" height="380" role="img" aria-label="KKM cover on the 2-simplex"></svg>
   <div class="readout" id="km-out"></div>
 </div><script>
 /* === KKM lemma cover on the 2-simplex === */
@@ -510,7 +510,7 @@ Each $C_i$ is closed by continuity. To check the KKM covering condition, pick an
     <label for="sp-n">mesh $n$: <input type="range" id="sp-n" min="2" max="8" step="1" value="5"></label>
     <label for="sp-seed">seed: <input type="range" id="sp-seed" min="1" max="50" step="1" value="7"></label>
   </div>
-  <svg id="sp-svg" viewBox="0 0 560 380" width="100%" height="380"><title>Sperner's lemma — count the rainbow triangles</title></svg>
+  <svg id="sp-svg" viewBox="0 0 560 380" width="100%" height="380" role="img" aria-label="Sperner's lemma — count the rainbow triangles"></svg>
   <div class="readout" id="sp-out"></div>
 </div><script>
 /* === Sperner's lemma on a triangulated 2-simplex === */
@@ -658,7 +658,7 @@ Each $C_i$ is closed by continuity. To check the KKM covering condition, pick an
     <label>iterations:<input id="pl-k" type="range" min="0" max="6" step="1" value="3"></label>
     <label>$x_0$:<input id="pl-x0" type="range" min="-2" max="2" step="0.1" value="1"></label>
   </div>
-  <svg id="pl-svg" viewBox="0 0 560 280" width="100%"><title>Picard–Lindelöf in action</title></svg>
+  <svg id="pl-svg" viewBox="0 0 560 280" width="100%" role="group" aria-label="Picard–Lindelöf in action"></svg>
   <div class="readout" id="pl-out"></div>
   <p class="small">Each iterate $\varphi_{k+1}(t)=x_0+\int_0^t f(s,\varphi_k(s))\,ds$ moves toward the unique solution, which is the contraction's fixed point.</p>
 </div>

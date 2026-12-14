@@ -91,7 +91,7 @@ window.MVKatexMacros={
     <input type="range" id="setup-R" min="0.05" max="3" step="0.05" value="0.7">
     <span id="setup-Rv" class="pill"></span>
   </div>
-  <svg id="setup-svg" viewBox="0 0 760 240" role="img" aria-label="True hidden state and the noisy observations of it"><title>True hidden state and the noisy observations of it</title></svg>
+  <svg id="setup-svg" viewBox="0 0 760 240" role="img" aria-label="True hidden state and the noisy observations of it"></svg>
   <div class="readout" id="setup-out"></div>
 </div>
 
@@ -189,7 +189,7 @@ $$\frac{1}{\sigma^2} = \frac{1}{\sigma_1^2}+\frac{1}{\sigma_2^2},\qquad \mu = \s
     <label for="fus-s2">$\sigma_2$</label>
     <input type="range" id="fus-s2" min="0.2" max="2.5" step="0.05" value="0.6">
   </div>
-  <svg id="fus-svg" viewBox="0 0 720 260" role="img" aria-label="Two Gaussian priors and their Bayesian posterior product"><title>Two Gaussian priors and their Bayesian posterior product</title></svg>
+  <svg id="fus-svg" viewBox="0 0 720 260" role="img" aria-label="Two Gaussian priors and their Bayesian posterior product"></svg>
   <div class="readout" id="fus-out"></div>
 </div>
 
@@ -294,7 +294,7 @@ $$\frac{1}{\sigma^2} = \frac{1}{\sigma_1^2}+\frac{1}{\sigma_2^2},\qquad \mu = \s
     <button id="cyc-step">step</button>
     <button id="cyc-reset">reset</button>
   </div>
-  <svg id="cyc-svg" viewBox="0 0 760 280" role="img" aria-label="Kalman filter tracking a one-dimensional random walk"><title>Kalman filter tracking a one-dimensional random walk</title></svg>
+  <svg id="cyc-svg" viewBox="0 0 760 280" role="img" aria-label="Kalman filter tracking a one-dimensional random walk"></svg>
   <div class="readout" id="cyc-out"></div>
 </div>
 
@@ -412,11 +412,14 @@ $$\frac{1}{\sigma^2} = \frac{1}{\sigma_1^2}+\frac{1}{\sigma_2^2},\qquad \mu = \s
     });
     svg.appendChild(lg);
     const sd = Math.sqrt(state.vars[state.vars.length-1]);
-    const r = parseFloat(rSl.value);
-    const sig2pred = state.vars[state.vars.length-1]; // after current move
-    const K = sig2pred/(sig2pred + r);
+    const q = parseFloat(qSl.value), r = parseFloat(rSl.value);
+    // Preview the coming moves with the current Q and R, so each slider shows its effect before a step.
+    const s2 = state.vars[state.vars.length-1];
+    const s2pred = state.phase==='predict' ? s2 + q : s2;
+    const K = s2pred/(s2pred + r);
     out.textContent = 'next move: '+state.phase+'    t='+state.t+'    σ = '+sd.toFixed(3)+
-      (state.phase==='update'? '    next K ≈ '+K.toFixed(3) : '');
+      (state.phase==='predict' ? '    after predict σ ≈ '+Math.sqrt(s2pred).toFixed(3)+',  then K ≈ '+K.toFixed(3)
+                               : '    K ≈ '+K.toFixed(3)+',  then predict σ ≈ '+Math.sqrt((1-K)*s2pred+q).toFixed(3));
   }
   stepBtn.addEventListener('click', step);
   resetBtn.addEventListener('click', reset);
@@ -457,7 +460,7 @@ $$\Sigma_{t+1\mid t} = F\,\Sigma_{t\mid t}\,F^\top + Q,\qquad \Sigma_{t+1\mid t+
     <button id="ell-step">step</button>
     <button id="ell-reset">reset</button>
   </div>
-  <svg id="ell-svg" viewBox="-180 -180 360 360" role="img" aria-label="Covariance ellipse evolving through predict and update steps"><title>Covariance ellipse evolving through predict and update steps</title></svg>
+  <svg id="ell-svg" viewBox="-180 -180 360 360" role="img" aria-label="Covariance ellipse evolving through predict and update steps"></svg>
   <div class="readout" id="ell-out"></div>
 </div>
 
@@ -624,7 +627,7 @@ $$\Sigma_{t+1\mid t} = F\,\Sigma_{t\mid t}\,F^\top + Q,\qquad \Sigma_{t+1\mid t+
     <input type="range" id="gain-R" min="0.02" max="3" step="0.01" value="0.3">
     <span id="gain-Rv" class="pill"></span>
   </div>
-  <svg id="gain-svg" viewBox="-180 -180 360 360" role="img" aria-label="Prior ellipse and posterior ellipse as observation noise R varies"><title>Prior ellipse and posterior ellipse as observation noise R varies</title></svg>
+  <svg id="gain-svg" viewBox="-180 -180 360 360" role="img" aria-label="Prior ellipse and posterior ellipse as observation noise R varies"></svg>
   <div class="readout" id="gain-out"></div>
 </div>
 
@@ -737,7 +740,7 @@ $$F\Sigma_0 F^\top = \begin{pmatrix}\sigma_p^2 + \Delta t^2\sigma_v^2 & \Delta t
     <button id="trk-play">play</button>
     <button id="trk-reset">reset</button>
   </div>
-  <svg id="trk-svg" viewBox="-200 -130 400 260" role="img" aria-label="Two-dimensional target track with uncertainty ellipses around the filter estimate"><title>Two-dimensional target track with uncertainty ellipses around the filter estimate</title></svg>
+  <svg id="trk-svg" viewBox="-200 -130 400 260" role="img" aria-label="Two-dimensional target track with uncertainty ellipses around the filter estimate"></svg>
   <div class="readout" id="trk-out"></div>
 </div>
 
@@ -854,8 +857,7 @@ $$F\Sigma_0 F^\top = \begin{pmatrix}\sigma_p^2 + \Delta t^2\sigma_v^2 & \Delta t
     const n = Math.hypot(v1[0],v1[1])||1; v1=[v1[0]/n, v1[1]/n];
     return {l1:Math.max(1e-12,l1), l2:Math.max(1e-12,l2), v1};
   }
-  function tick(){
-    if(state.t >= N){ pause(); return; }
+  function step(){
     const q = parseFloat(qSl.value);
     const r = parseFloat(rSl.value);
     let {x, P} = predict(state.x, state.P, q);
@@ -867,9 +869,13 @@ $$F\Sigma_0 F^\top = \begin{pmatrix}\sigma_p^2 + \Delta t^2\sigma_v^2 & \Delta t
     state.obs.push({x:y[0], y:y[1]});
     state.ells.push({P00:P[0][0], P01:P[0][1], P11:P[1][1], px:x[0], py:x[1]});
     state.t += 1;
-    draw();
+  }
+  function tick(){
+    if(state.t >= N){ pause(); return; }
+    step(); draw();
     if(state.playing) raf = requestAnimationFrame(tick);
   }
+  function replay(n){ reset(); while(state.t < n) step(); draw(); }
   function play(){
     if(state.playing){ pause(); return; }
     if(state.t >= N) reset();
@@ -928,8 +934,9 @@ $$F\Sigma_0 F^\top = \begin{pmatrix}\sigma_p^2 + \Delta t^2\sigma_v^2 & \Delta t
   playBtn.addEventListener('click', play);
   resetBtn.addEventListener('click', ()=>{ pause(); reset(); });
   [qSl, rSl].forEach(el=> el.addEventListener('input', ()=>{
-    if(!state.playing) draw();
-    else { /* parameters take effect on next tick */ }
+    // Paused: re-run the filter with the new Q, R up to where it was (the whole track if not started).
+    // Playing: they take effect on the next tick.
+    if(!state.playing) replay(state.t || N);
   }));
   reset();
 })();
@@ -948,7 +955,7 @@ $$F\Sigma_0 F^\top = \begin{pmatrix}\sigma_p^2 + \Delta t^2\sigma_v^2 & \Delta t
 
 <div class="widget" id="w-kf-drag-obs">
   <div class="hd"><div class="ttl">Drag the observations — filter vs smoother</div><div class="hint">drag any $z_t$: the yellow causal filter bends only from $t$ onward (and only by the gain $K$); the violet RTS smoother bends on <em>both</em> sides — hindsight beats causality</div></div>
-  <svg id="kf-drag-obs-svg" viewBox="0 0 640 360" width="640" height="360"><title>Eight draggable observations of a 2D track with the causal Kalman filter estimate and the RTS smoothed estimate recomputed live</title></svg>
+  <svg id="kf-drag-obs-svg" viewBox="0 0 640 360" width="640" height="360" role="group" aria-label="Eight draggable observations of a 2D track with the causal Kalman filter estimate and the RTS smoothed estimate recomputed live"></svg>
   <div class="readout" id="kf-drag-obs-out">&nbsp;</div>
 </div><script>
 (function(){
@@ -1049,13 +1056,15 @@ $$F\Sigma_0 F^\top = \begin{pmatrix}\sigma_p^2 + \Delta t^2\sigma_v^2 & \Delta t
   function toSvg(ev){ const q=svg.createSVGPoint(); q.x=ev.clientX; q.y=ev.clientY; return q.matrixTransform(svg.getScreenCTM().inverse()); }
   pts.forEach(function(p){ const r=p.r||7;
     const h=SVG('circle',{cx:p.x,cy:p.y,r:r,fill:(p.color||'var(--cyan)'),stroke:'var(--bg)','stroke-width':1.5});
-    h.style.cursor='grab'; h.style.touchAction='none'; HL.appendChild(h);
+    // A point locked on both axes is a fixed marker, not a handle: no grab cursor, no drag.
+    const pinned=p.lockX&&p.lockY;
+    if(!pinned){ h.style.cursor='grab'; h.style.touchAction='none'; } HL.appendChild(h);
     let lab=null; if(p.label){ lab=SVG('text',{x:p.x+r+5,y:p.y-r-3,'font-size':12,fill:(p.color||'var(--cyan)')}); lab.textContent=p.label; HL.appendChild(lab); }
     handles.push({h:h,lab:lab,p:p,r:r});
-    h.addEventListener('pointerdown',function(ev){ ev.preventDefault(); drag=p; h.style.cursor='grabbing'; try{h.setPointerCapture(ev.pointerId);}catch(e){} });
+    if(!pinned) h.addEventListener('pointerdown',function(ev){ ev.preventDefault(); drag=p; h.style.cursor='grabbing'; try{h.setPointerCapture(ev.pointerId);}catch(e){} });
   });
   window.addEventListener('pointermove',function(ev){ if(!drag) return; const q=toSvg(ev); if(!drag.lockX)drag.x=q.x; if(!drag.lockY)drag.y=q.y; clampPt(drag); render(); });
-  window.addEventListener('pointerup',function(){ drag=null; for(const o of handles) o.h.style.cursor='grab'; });
+  window.addEventListener('pointerup',function(){ drag=null; for(const o of handles) if(!(o.p.lockX&&o.p.lockY)) o.h.style.cursor='grab'; });
   function render(){ draw(); for(const o of handles){ o.h.setAttribute('cx',o.p.x); o.h.setAttribute('cy',o.p.y); if(o.lab){ o.lab.setAttribute('x',o.p.x+o.r+5); o.lab.setAttribute('y',o.p.y-o.r-3); } } }
   pts.forEach(clampPt); render();
 })();

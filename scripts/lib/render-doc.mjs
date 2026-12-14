@@ -16,7 +16,8 @@
 
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { loadShellContext, shellParts } from './topic-shell.mjs';
+import { MARKUP_FIELDS, loadShellContext, shellParts } from './topic-shell.mjs';
+import { labelFigures } from './figure-a11y.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const repoRoot = resolve(dirname(__filename), '..', '..');
@@ -50,11 +51,35 @@ function buildWidgetById(doc) {
   return map;
 }
 
-async function renderBlock(block, widgetById) {
+// Script bodies not owned by a registry widget: <script>s in the page-level
+// markup fields, raw blocks and inline widget-script blocks. Some older
+// widgets are driven from these.
+function looseScripts(doc) {
+  const html = MARKUP_FIELDS.map((f) => doc[f]);
+  for (const section of doc.sections) {
+    for (const block of section.blocks) {
+      if (block.type === 'raw' || (block.type === 'widget-script' && !block.ref)) html.push(block.html);
+    }
+  }
+  const out = [];
+  for (const h of html) {
+    if (typeof h !== 'string') continue;
+    for (const m of h.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi)) out.push(m[1]);
+  }
+  return out;
+}
+
+async function renderBlock(block, widgetById, loose) {
   if (block.type === 'widget') {
     if (block.slug) {
       const mod = await loadWidgetModule(block.slug);
-      return mod.renderMarkup(block.params);
+      const markup = mod.renderMarkup(block.params);
+      // Figures are named here, for every registry widget at once, rather
+      // than in 700 renderers: see scripts/lib/figure-a11y.mjs. The script
+      // it reads is the widget's own plus any loose script naming its ids.
+      const ids = [...markup.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
+      const script = [mod.renderScript(block.params), ...loose.filter((s) => ids.some((id) => s.includes(id)))].join('\n');
+      return labelFigures(markup, { script });
     }
     return block.html + (block.script || '');
   }
@@ -73,11 +98,12 @@ async function renderBlock(block, widgetById) {
 
 async function renderSections(doc, widgetById) {
   const ranges = [];
+  const loose = looseScripts(doc);
   for (let si = 0; si < doc.sections.length; si++) {
     const section = doc.sections[si];
     for (let bi = 0; bi < section.blocks.length; bi++) {
       const block = section.blocks[bi];
-      ranges.push({ kind: 'block', sectionIdx: si, blockIdx: bi, block, render: await renderBlock(block, widgetById) });
+      ranges.push({ kind: 'block', sectionIdx: si, blockIdx: bi, block, render: await renderBlock(block, widgetById, loose) });
     }
   }
   return ranges;

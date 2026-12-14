@@ -94,7 +94,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-meet">
   <div class="hd"><div class="ttl">Two parallel lines meeting at infinity</div><div class="hint">drag the slider — zoom out toward the horizon</div></div>
-  <svg id="meet-svg" viewBox="0 0 760 320" width="760" height="320"><title>Two parallel lines meeting at infinity</title></svg>
+  <svg id="meet-svg" viewBox="0 0 760 320" width="760" height="320" role="img" aria-label="Two parallel lines meeting at infinity"></svg>
   <div class="row">
     <label for="meet-z">zoom out</label>
     <input type="range" id="meet-z" min="0" max="100" value="0">
@@ -196,7 +196,7 @@ A "point" of $\mathbb{P}^2$ is a 1-dimensional linear subspace of $K^3$. A "line
 
 <div class="widget" id="w-defn">
   <div class="hd"><div class="ttl">A line through the origin = a point of P²</div><div class="hint">drag the line direction</div></div>
-  <svg id="defn-svg" viewBox="0 0 620 300" width="620" height="300"><title>A line through the origin = a point of P²</title></svg>
+  <svg id="defn-svg" viewBox="0 0 620 300" width="620" height="300" role="img" aria-label="A line through the origin = a point of P²"></svg>
   <div class="readout" id="defn-out"></div>
   <div class="row">
     <label for="defn-x">X</label><input type="range" id="defn-x" min="-100" max="100" value="60">
@@ -304,9 +304,9 @@ where $(u,w) = (X/Y, Z/Y)$ on the $Y$-chart and $(x,y) = (X/Z, Y/Z) = (u/w, 1/w)
 <div class="widget" id="w-charts">
   <div class="hd"><div class="ttl">Three-chart viewer · the projective conic X² + Y² = Z²</div><div class="hint">click a chart to highlight</div></div>
   <div class="grid2" style="grid-template-columns:1fr 1fr 1fr">
-    <div class="chartbox" data-c="Z"><div class="lbl">U_Z chart  (Z=1)</div><svg id="ch-z" viewBox="0 0 220 200" width="220" height="200"><title>Three-chart viewer · the projective conic X² + Y² = Z²</title></svg></div>
-    <div class="chartbox" data-c="Y"><div class="lbl">U_Y chart  (Y=1)</div><svg id="ch-y" viewBox="0 0 220 200" width="220" height="200"><title>Three-chart viewer · the projective conic X² + Y² = Z²</title></svg></div>
-    <div class="chartbox" data-c="X"><div class="lbl">U_X chart  (X=1)</div><svg id="ch-x" viewBox="0 0 220 200" width="220" height="200"><title>Three-chart viewer · the projective conic X² + Y² = Z²</title></svg></div>
+    <div class="chartbox" data-c="Z"><div class="lbl">U_Z chart  (Z=1)</div><svg id="ch-z" viewBox="0 0 220 200" width="220" height="200" role="img" aria-label="Three-chart viewer · the projective conic X² + Y² = Z²"></svg></div>
+    <div class="chartbox" data-c="Y"><div class="lbl">U_Y chart  (Y=1)</div><svg id="ch-y" viewBox="0 0 220 200" width="220" height="200" role="img" aria-label="Three-chart viewer · the projective conic X² + Y² = Z²"></svg></div>
+    <div class="chartbox" data-c="X"><div class="lbl">U_X chart  (X=1)</div><svg id="ch-x" viewBox="0 0 220 200" width="220" height="200" role="img" aria-label="Three-chart viewer · the projective conic X² + Y² = Z²"></svg></div>
   </div>
   <div class="readout" id="ch-out" style="margin-top:.6rem">click a chart for its dehomogenized equation and the points "at infinity" relative to that chart.</div>
 </div><script>
@@ -396,7 +396,7 @@ So <em>every line of direction $(a,b)$ passes through the point $[a:b:0]\in\ell_
 
 <div class="widget" id="w-dir">
   <div class="hd"><div class="ttl">Direction in A² ↔ point on ℓ∞</div><div class="hint">drag the arrow</div></div>
-  <svg id="dir-svg" viewBox="0 0 720 300" width="720" height="300"><title>Direction in A² ↔ point on ℓ∞</title></svg>
+  <svg id="dir-svg" viewBox="0 0 720 300" width="720" height="300" role="group" aria-label="Direction in A² ↔ point on ℓ∞"></svg>
   <div class="readout" id="dir-out"></div>
 </div><script>
 /* ============ SECTION 4 widget W6: direction-as-point-at-infinity ============ */
@@ -497,7 +497,6 @@ Each monomial $x^iy^j$ with $i+j\le d$ becomes $X^iY^jZ^{d-i-j}$, restoring tota
   <div class="row">
     <label for="hom-in">f(x,y) =</label>
     <input type="text" id="hom-in" value="y^2 - x^3 - 1" style="width:280px">
-    <button id="hom-go">homogenize</button>
   </div>
   <div class="readout" id="hom-out"></div>
 </div>
@@ -514,7 +513,7 @@ Each monomial $x^iy^j$ with $i+j\le d$ becomes $X^iY^jZ^{d-i-j}$, restoring tota
 <!-- backlinks-auto-end --><script>
 /* ============ SECTION 5 widget: homogenization ============ */
 (function(){
-  const inp = $('#hom-in'), btn = $('#hom-go'), out = $('#hom-out');
+  const inp = $('#hom-in'), out = $('#hom-out');
   // tiny polynomial parser: monomials of form  c * x^i * y^j  separated by + or -
   function parse(s){
     s = s.replace(/\s+/g,'').replace(/-/g,'+-');
@@ -599,7 +598,7 @@ Each monomial $x^iy^j$ with $i+j\le d$ becomes $X^iY^jZ^{d-i-j}$, restoring tota
       out.textContent = 'parse error: ' + err.message + '\n(use monomials like 3*x^2*y or -y^2 separated by + or −.)';
     }
   }
-  btn.addEventListener('click', go);
+  inp.addEventListener('input', go);
   inp.addEventListener('keydown', e => { if(e.key==='Enter') go(); });
   go();
 })();
@@ -726,7 +725,7 @@ and this pairing is perfectly symmetric in the two variables. Fixing a point cut
     <button type="button" id="w-pp-duality-coll">make collinear</button>
     <button type="button" id="w-pp-duality-reset">reset</button>
   </div>
-  <svg id="w-pp-duality-svg" viewBox="0 0 560 320" width="560" height="320" role="img" aria-label="Three draggable points and their polar lines with respect to the unit circle, showing collinear points correspond to concurrent polars"><title>Pole–polar duality: a point maps to its polar line w.r.t. the unit circle; three collinear points have three concurrent polar lines</title></svg>
+  <svg id="w-pp-duality-svg" viewBox="0 0 560 320" width="560" height="320" role="group" aria-label="Three draggable points and their polar lines with respect to the unit circle, showing collinear points correspond to concurrent polars"></svg>
   <div class="readout" id="w-pp-duality-out"></div>
 </div>
 <script>
@@ -830,7 +829,7 @@ For instance $[0,1;2,3] = \dfrac{(-2)(-2)}{(-3)(-1)} = \dfrac{4}{3}$. The cross-
     <input type="range" id="w-pp-crossratio-s" min="-2" max="2" value="0" step="0.1">
     <span class="pill" id="w-pp-crossratio-sv">s = 0.0</span>
   </div>
-  <svg id="w-pp-crossratio-svg" viewBox="0 0 560 300" width="560" height="300" role="img" aria-label="Four points on a projective line and their image under a Möbius map, with the cross-ratio shown equal on both"><title>The cross-ratio of four collinear points is invariant under the projective (Möbius) map: the four images on the second line have the same cross-ratio</title></svg>
+  <svg id="w-pp-crossratio-svg" viewBox="0 0 560 300" width="560" height="300" role="img" aria-label="Four points on a projective line and their image under a Möbius map, with the cross-ratio shown equal on both"></svg>
   <div class="readout" id="w-pp-crossratio-out"></div>
 </div>
 <script>
@@ -910,7 +909,7 @@ For instance $[0,1;2,3] = \dfrac{(-2)(-2)}{(-3)(-1)} = \dfrac{4}{3}$. The cross-
 <p>The <strong>cross-ratio</strong> of four collinear points is the one number that survives every projective transformation. Drag the four points along the line and watch it hold its value under your eye’s own perspective.</p>
 <div class="widget" id="w-cr-drag">
   <div class="hd"><div class="ttl">Cross-ratio of four points</div><div class="hint">drag A, B, C, D along the line</div></div>
-  <svg id="cr-svg" viewBox="0 0 640 200" width="640" height="200"><title>Four draggable collinear points and their cross-ratio</title></svg>
+  <svg id="cr-svg" viewBox="0 0 640 200" width="640" height="200" role="group" aria-label="Four draggable collinear points and their cross-ratio"></svg>
   <div class="readout" id="cr-out">&nbsp;</div>
 </div><script>
 (function(){
@@ -945,13 +944,15 @@ For instance $[0,1;2,3] = \dfrac{(-2)(-2)}{(-3)(-1)} = \dfrac{4}{3}$. The cross-
   function toSvg(ev){ const q=svg.createSVGPoint(); q.x=ev.clientX; q.y=ev.clientY; return q.matrixTransform(svg.getScreenCTM().inverse()); }
   pts.forEach(function(p){ const r=p.r||7;
     const h=SVG('circle',{cx:p.x,cy:p.y,r:r,fill:(p.color||'var(--cyan)'),stroke:'var(--bg)','stroke-width':1.5});
-    h.style.cursor='grab'; h.style.touchAction='none'; HL.appendChild(h);
+    // A point locked on both axes is a fixed marker, not a handle: no grab cursor, no drag.
+    const pinned=p.lockX&&p.lockY;
+    if(!pinned){ h.style.cursor='grab'; h.style.touchAction='none'; } HL.appendChild(h);
     let lab=null; if(p.label){ lab=SVG('text',{x:p.x+r+5,y:p.y-r-3,'font-size':12,fill:(p.color||'var(--cyan)')}); lab.textContent=p.label; HL.appendChild(lab); }
     handles.push({h:h,lab:lab,p:p,r:r});
-    h.addEventListener('pointerdown',function(ev){ ev.preventDefault(); drag=p; h.style.cursor='grabbing'; try{h.setPointerCapture(ev.pointerId);}catch(e){} });
+    if(!pinned) h.addEventListener('pointerdown',function(ev){ ev.preventDefault(); drag=p; h.style.cursor='grabbing'; try{h.setPointerCapture(ev.pointerId);}catch(e){} });
   });
   window.addEventListener('pointermove',function(ev){ if(!drag) return; const q=toSvg(ev); if(!drag.lockX)drag.x=q.x; if(!drag.lockY)drag.y=q.y; clampPt(drag); render(); });
-  window.addEventListener('pointerup',function(){ drag=null; for(const o of handles) o.h.style.cursor='grab'; });
+  window.addEventListener('pointerup',function(){ drag=null; for(const o of handles) if(!(o.p.lockX&&o.p.lockY)) o.h.style.cursor='grab'; });
   function render(){ draw(); for(const o of handles){ o.h.setAttribute('cx',o.p.x); o.h.setAttribute('cy',o.p.y); if(o.lab){ o.lab.setAttribute('x',o.p.x+o.r+5); o.lab.setAttribute('y',o.p.y-o.r-3); } } }
   pts.forEach(clampPt); render();
 })();
@@ -983,11 +984,11 @@ The chosen point $O = [0:1:0]$ is the identity of the group law on $C$. The full
   <div class="grid2">
     <div>
       <div class="lbl small" style="text-align:center;color:var(--mute);text-transform:uppercase;letter-spacing:.05em">U_Z chart  (affine xy-plane)</div>
-      <svg id="we-z" viewBox="0 0 320 280" width="320" height="280"><title>Weierstrass curve, two charts</title></svg>
+      <svg id="we-z" viewBox="0 0 320 280" width="320" height="280" role="img" aria-label="Weierstrass curve, two charts"></svg>
     </div>
     <div>
       <div class="lbl small" style="text-align:center;color:var(--mute);text-transform:uppercase;letter-spacing:.05em">U_Y chart  (Y=1; ∞ becomes finite)</div>
-      <svg id="we-y" viewBox="0 0 320 280" width="320" height="280"><title>Weierstrass curve, two charts</title></svg>
+      <svg id="we-y" viewBox="0 0 320 280" width="320" height="280" role="img" aria-label="Weierstrass curve, two charts"></svg>
     </div>
   </div>
   <div class="readout" id="we-out">in U_Z: the two affine branches running to infinity. in U_Y: those branches return to the finite point [0:1:0], which is the group identity O for the elliptic curve.</div>

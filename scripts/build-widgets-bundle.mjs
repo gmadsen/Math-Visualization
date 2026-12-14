@@ -34,6 +34,7 @@
 import { readFileSync, readdirSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { labelFigures } from './lib/figure-a11y.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const repoRoot = resolve(dirname(__filename), '..');
@@ -139,11 +140,12 @@ for (const slug of entries) {
     if (existsSync(modPath)) {
       try {
         const mod = await import(pathToFileURL(modPath).href);
-        if (typeof mod.renderMarkup === 'function') {
-          exampleMarkup = mod.renderMarkup(exampleParams);
-        }
         if (typeof mod.renderScript === 'function') {
           exampleScript = mod.renderScript(exampleParams);
+        }
+        if (typeof mod.renderMarkup === 'function') {
+          // Figures named as on topic pages (lib/render-doc.mjs).
+          exampleMarkup = labelFigures(mod.renderMarkup(exampleParams), { script: exampleScript || '' });
         }
         exampleCount++;
       } catch (e) {

@@ -165,7 +165,7 @@ function cfmt(a){
     <button type="button" id="w-rep-homomorphism-h4">(1 2 3)</button>
     <button type="button" id="w-rep-homomorphism-h5">(1 3 2)</button>
   </div>
-  <svg id="w-rep-homomorphism-svg" viewBox="0 0 580 300" width="580" height="300" role="img" aria-label="The matrices of a representation of S3, showing that rho of g times rho of h equals rho of gh"><title>A representation is a homomorphism: the matrix product rho(g)rho(h) equals rho(gh), and the character is the trace</title></svg>
+  <svg id="w-rep-homomorphism-svg" viewBox="0 0 580 300" width="580" height="300" role="img" aria-label="The matrices of a representation of S3, showing that rho of g times rho of h equals rho of gh"></svg>
   <div class="readout" id="w-rep-homomorphism-out"></div>
 </div><script>
 /* rep-theory-homomorphism widget: w-rep-homomorphism */
@@ -514,7 +514,7 @@ function cfmt(a){
     <button type="button" id="w-rep-orthogonality-m2">3</button>
     <button type="button" id="w-rep-orthogonality-m3">4</button>
   </div>
-  <svg id="w-rep-orthogonality-svg" viewBox="0 0 580 340" width="580" height="340" role="img" aria-label="A character table and the weighted inner product of two irreducible characters"><title>First orthogonality relation: the inner product of two irreducible characters, weighted by conjugacy-class size, is 1 if the characters agree and 0 otherwise</title></svg>
+  <svg id="w-rep-orthogonality-svg" viewBox="0 0 580 340" width="580" height="340" role="img" aria-label="A character table and the weighted inner product of two irreducible characters"></svg>
   <div class="readout" id="w-rep-orthogonality-out"></div>
 </div><script>
 /* rep-theory-orthogonality widget: w-rep-orthogonality */
@@ -701,7 +701,7 @@ function cfmt(a){
       <option value="s4-pairs">$S_4$ on $2$-element subsets of $\{1,2,3,4\}$</option>
     </select>
   </div>
-  <svg id="ob-svg" viewBox="0 0 820 380" width="820" height="380"><title>orbit–stabilizer visualizer</title></svg>
+  <svg id="ob-svg" viewBox="0 0 820 380" width="820" height="380" role="group" aria-label="orbit–stabilizer visualizer"></svg>
   <div class="readout" id="ob-out"></div>
 </div>
 
@@ -727,7 +727,7 @@ function cfmt(a){
     <label for="rg-pick">group:</label>
     <select id="rg-pick"></select>
   </div>
-  <svg id="rg-svg" viewBox="0 0 820 260" width="820" height="260"><title>regular representation decomposition</title></svg>
+  <svg id="rg-svg" viewBox="0 0 820 260" width="820" height="260" role="img" aria-label="regular representation decomposition"></svg>
   <div class="readout" id="rg-out"></div>
 </div>
 
@@ -963,7 +963,7 @@ function cfmt(a){
     <input id="sl-n" type="range" min="0" max="8" value="3" step="1">
     <span id="sl-nval" class="small"></span>
   </div>
-  <svg id="sl-svg" viewBox="0 0 820 240" width="820" height="240"><title>$\mathfrak{sl}_2$ weight diagram</title></svg>
+  <svg id="sl-svg" viewBox="0 0 820 240" width="820" height="240" role="img" aria-label="sl_2 weight diagram"></svg>
   <div class="readout" id="sl-out"></div>
 </div>
 
@@ -977,7 +977,7 @@ function cfmt(a){
     <input id="slt-n" type="range" min="0" max="6" value="1" step="1">
     <span id="slt-nval" class="small"></span>
   </div>
-  <svg id="slt-svg" viewBox="0 0 820 240" width="820" height="240"><title>$\mathfrak{sl}_2$ tensor decomposer</title></svg>
+  <svg id="slt-svg" viewBox="0 0 820 240" width="820" height="240" role="img" aria-label="sl_2 tensor decomposer"></svg>
   <div class="readout" id="slt-out"></div>
 </div>
 
@@ -1047,7 +1047,7 @@ function cfmt(a){
       <option value="7">7</option>
     </select>
   </div>
-  <svg id="pw-svg" viewBox="0 0 820 300" width="820" height="300"><title>Peter–Weyl matrix coefficients of SU(2)</title></svg>
+  <svg id="pw-svg" viewBox="0 0 820 300" width="820" height="300" role="img" aria-label="Peter–Weyl matrix coefficients of SU(2)"></svg>
   <div class="readout" id="pw-out"></div>
 </div>
 
@@ -1706,7 +1706,7 @@ function innerProd(group, chiA, chiB){
     const rows = lam.length;
     const cols = lam[0];
     const W = cols*sz + 12, H = rows*sz + 12;
-    const svg = SVG('svg',{viewBox:`0 0 ${W} ${H}`, width:W, height:H, style:'display:inline-block;margin:0 1rem 0 0;vertical-align:top'});
+    const svg = SVG('svg',{viewBox:`0 0 ${W} ${H}`, width:W, height:H, style:'display:inline-block;margin:0 1rem 0 0;vertical-align:top', role:'img', 'aria-label':'Young diagram of shape ('+lam.join(', ')+') with each box\'s hook length'});
     let prod = 1;
     for(let i=0;i<rows;i++){
       for(let j=0;j<lam[i];j++){
@@ -1725,7 +1725,7 @@ function innerProd(group, chiA, chiB){
     const rows = lam.length;
     const cols = lam[0];
     const W = cols*sz+6, H = rows*sz+6;
-    const svg = SVG('svg',{viewBox:`0 0 ${W} ${H}`, width:W, height:H});
+    const svg = SVG('svg',{viewBox:`0 0 ${W} ${H}`, width:W, height:H, role:'img', 'aria-label':'Standard Young tableau, rows '+filling.map((r) => r.join(' ')).join(' / ')});
     for(let i=0;i<rows;i++){
       for(let j=0;j<lam[i];j++){
         svg.appendChild(SVG('rect',{x:3+j*sz,y:3+i*sz,width:sz,height:sz,fill:'var(--bg)',stroke:'var(--line)','stroke-width':1}));
@@ -1828,6 +1828,7 @@ function innerProd(group, chiA, chiB){
       gens:[[0,1,2],[1,0,2],[0,2,1],[2,1,0],[1,2,0],[2,0,1]]};
     return null;
   }
+  let averaged = false;
   function run(){
     const c = cfg(sel.value);
     if(!c){ out.textContent=''; return; }
@@ -1850,6 +1851,7 @@ function innerProd(group, chiA, chiB){
     lines.push('Naive projector π_0 = E_{00} (projection onto e_1):');
     lines.push('  π_0(e_1) = e_1,  π_0(e_i) = 0 for i ≠ 1.');
     lines.push('');
+    if(!averaged){ lines.push('π_0 is not G-equivariant. Average it over G to make it so.'); out.textContent = lines.join('\n'); return; }
     lines.push('Averaged π = (1/|G|) Σ_g ρ(g) π_0 ρ(g^{-1}):');
     for(let i=0;i<N;i++){
       const row = [];
@@ -1876,8 +1878,8 @@ function innerProd(group, chiA, chiB){
     lines.push('The averaging trick works because 1/|G| is defined in characteristic coprime to |G|.');
     out.textContent = lines.join('\n');
   }
-  btn.addEventListener('click', run);
-  sel.addEventListener('change', run);
+  btn.addEventListener('click', ()=>{ averaged = true; run(); });
+  sel.addEventListener('change', ()=>{ averaged = false; run(); });
   run();
 })();
 </script>

@@ -82,7 +82,7 @@ window.MVKatexMacros={
 <p>The invariant measure $\mu$ is exactly what makes time averages meaningful. Three running examples: the <em>circle rotation</em> $Tx=x+\alpha\bmod1$, the <em>doubling map</em> $Tx=2x\bmod1$, and the <em>Bernoulli shift</em> on sequences. Linearly, $T$ induces the <strong>Koopman operator</strong> $f\mapsto f\circ T$, a unitary on $L^2(\mu)$ — the bridge to spectral methods.</p>
 <div class="widget" id="w-mpt">
   <div class="hd"><div class="ttl">A circle rotation orbit</div><div class="hint">rational vs irrational α</div></div>
-  <svg id="mpt-svg" viewBox="0 0 640 240" width="640" height="240"><title>Orbit of a circle rotation, periodic for rational alpha and dense for irrational</title></svg>
+  <svg id="mpt-svg" viewBox="0 0 640 240" width="640" height="240" role="img" aria-label="Orbit of a circle rotation, periodic for rational alpha and dense for irrational"></svg>
   <div class="row">
     <label for="mpt-a">rotation $\alpha$</label>
     <input type="range" id="mpt-a" min="0" max="1" step="0.001" value="0.618">
@@ -143,7 +143,7 @@ window.MVKatexMacros={
 <p>The proof is a one-liner. Let $B\subseteq A$ be the points that never return. Then $B, T^{-1}B, T^{-2}B,\dots$ are pairwise disjoint and all have measure $\mu(B)$; infinitely many disjoint sets of equal measure cannot fit in a space of total measure $1$ unless $\mu(B)=0$. The conclusion is dramatic — a gas in a box must return arbitrarily close to its initial state — but it controls neither the recurrence time (astronomically long) nor anything topological.</p>
 <div class="widget" id="w-rec">
   <div class="hd"><div class="ttl">Returns to a set A</div><div class="hint">count the comebacks</div></div>
-  <svg id="rec-svg" viewBox="0 0 640 240" width="640" height="240"><title>Orbit points returning to a marked arc of the circle</title></svg>
+  <svg id="rec-svg" viewBox="0 0 640 240" width="640" height="240" role="img" aria-label="Orbit points returning to a marked arc of the circle"></svg>
   <div class="row">
     <label for="rec-a">rotation $\alpha$</label>
     <input type="range" id="rec-a" min="0" max="1" step="0.001" value="0.618">
@@ -192,7 +192,7 @@ window.MVKatexMacros={
 <p>The <em>time average</em> along a single orbit equals the <em>space average</em> over the whole system — a dynamical strong law of large numbers, and the rigorous form of the physicists’ ergodic hypothesis. For the irrational rotation with $f$ the indicator of an arc, the running time average converges to the arc’s length.</p>
 <div class="widget" id="w-birk">
   <div class="hd"><div class="ttl">Time average → space average</div><div class="hint">grow N, vary the arc</div></div>
-  <svg id="birk-svg" viewBox="0 0 640 210" width="640" height="210"><title>Birkhoff time average converging to the space average</title></svg>
+  <svg id="birk-svg" viewBox="0 0 640 210" width="640" height="210" role="img" aria-label="Birkhoff time average converging to the space average"></svg>
   <div class="row">
     <label for="birk-b">arc length $b$</label>
     <input type="range" id="birk-b" min="0.05" max="0.95" step="0.01" value="0.3">
@@ -245,7 +245,7 @@ window.MVKatexMacros={
     <button id="w-torb-step" type="button">+ steps</button>
     <button id="w-torb-reset" type="button">↺ Reset</button>
   </div>
-  <svg id="torb-svg" viewBox="0 0 360 384" width="360" height="384" style="touch-action:manipulation;width:100%;max-width:360px;height:auto"><title>A forward orbit under a measure-preserving map of the 2-torus, equidistributing for an ergodic map and staying periodic for a rational rotation</title></svg>
+  <svg id="torb-svg" viewBox="0 0 360 384" width="360" height="384" style="touch-action:manipulation;width:100%;max-width:360px;height:auto" role="group" aria-label="A forward orbit under a measure-preserving map of the 2-torus, equidistributing for an ergodic map and staying periodic for a rational rotation"></svg>
   <div class="readout" id="torb-out">&nbsp;</div>
 </div><script>
 (function(){
@@ -316,7 +316,7 @@ window.MVKatexMacros={
 <p>so any set, evolved forward, becomes asymptotically independent of every other — a drop of dye spreads to uniform grey. Mixing implies ergodic but not conversely: the irrational rotation is ergodic yet an arc stays an arc, never spreading. The full hierarchy is Bernoulli $\Rightarrow$ Kolmogorov $\Rightarrow$ mixing $\Rightarrow$ weak mixing $\Rightarrow$ ergodic. Arnold’s cat map $T(x,y)=(2x+y,\,x+y)\bmod1$ sits near the top — watch a clustered blob shred and fill the torus.</p>
 <div class="widget" id="w-mix">
   <div class="hd"><div class="ttl">Arnold’s cat map mixes the torus</div><div class="hint">iterate and watch it spread</div></div>
-  <svg id="mix-svg" viewBox="0 0 640 260" width="640" height="260"><title>A clustered set spreading over the torus under the cat map</title></svg>
+  <svg id="mix-svg" viewBox="0 0 640 260" width="640" height="260" role="img" aria-label="A clustered set spreading over the torus under the cat map"></svg>
   <div class="row">
     <label for="mix-n">iterations $n$</label>
     <input type="range" id="mix-n" min="0" max="10" step="1" value="0">
@@ -357,7 +357,7 @@ window.MVKatexMacros={
 <p>built from the Shannon entropy $H$. It measures how fast initially-indistinguishable orbits separate as the partition is refined. The Bernoulli$(p_1,\dots,p_m)$ shift has $h=-\sum p_i\log p_i$, maximal for the uniform distribution. Entropy is a conjugacy invariant — and by <strong>Ornstein’s theorem</strong> a <em>complete</em> one for Bernoulli shifts: equal entropy forces isomorphism.</p>
 <div class="widget" id="w-ent">
   <div class="hd"><div class="ttl">Entropy of the Bernoulli(p) shift</div><div class="hint">drag p</div></div>
-  <svg id="ent-svg" viewBox="0 0 640 210" width="640" height="210"><title>Binary entropy function, maximal at p = 1/2</title></svg>
+  <svg id="ent-svg" viewBox="0 0 640 210" width="640" height="210" role="img" aria-label="Binary entropy function, maximal at p = 1/2"></svg>
   <div class="row">
     <label for="ent-p">probability $p$</label>
     <input type="range" id="ent-p" min="0.01" max="0.99" step="0.01" value="0.5">
@@ -406,7 +406,7 @@ window.MVKatexMacros={
 <p>The modern theory lives on homogeneous spaces $G/\Gamma$: <strong>Ratner’s theorems</strong> classify the invariant measures and orbit closures of unipotent flows, an astonishing rigidity that resolved the Oppenheim conjecture on values of quadratic forms and now drives much of analytic number theory.</p>
 <div class="widget" id="w-equi">
   <div class="hd"><div class="ttl">Weyl equidistribution of {nα}</div><div class="hint">irrational fills, rational clumps</div></div>
-  <svg id="equi-svg" viewBox="0 0 640 210" width="640" height="210"><title>Histogram of fractional parts of n alpha approaching uniform</title></svg>
+  <svg id="equi-svg" viewBox="0 0 640 210" width="640" height="210" role="img" aria-label="Histogram of fractional parts of n alpha approaching uniform"></svg>
   <div class="row">
     <label for="equi-a">$\alpha$</label>
     <input type="range" id="equi-a" min="0" max="1" step="0.001" value="0.618">

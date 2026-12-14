@@ -92,7 +92,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-scm">
   <div class="hd"><div class="ttl">A linear SCM: equations entail the joint</div><div class="hint">set the structural coefficients; the arrows are mechanisms, the joint is what they produce</div></div>
-  <svg id="scm-svg" viewBox="0 0 640 300" width="640" height="300"><title>A three-node structural causal model with confounder Z, treatment X and outcome Y; sliders set the structural coefficients and the entailed joint statistics are read off</title></svg>
+  <svg id="scm-svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-label="A three-node structural causal model with confounder Z, treatment X and outcome Y; sliders set the structural coefficients and the entailed joint statistics are read off"></svg>
   <div class="row">
     <label for="scm-a">$Z\to X$ coefficient $a$:</label>
     <input type="range" id="scm-a" min="-2" max="2" step="0.1" value="1.2">
@@ -187,7 +187,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-do">
   <div class="hd"><div class="ttl">Observe X vs do(X): two different worlds</div><div class="hint">the strength of confounding sets how far conditioning drifts from intervening</div></div>
-  <svg id="do-svg" viewBox="0 0 640 320" width="640" height="320"><title>A confounded graph with Z causing X and Y; a toggle switches between conditioning on X equals 1 and intervening with do of X equals 1, comparing the two outcome distributions</title></svg>
+  <svg id="do-svg" viewBox="0 0 640 320" width="640" height="320" role="img" aria-label="A confounded graph with Z causing X and Y; a toggle switches between conditioning on X equals 1 and intervening with do of X equals 1, comparing the two outcome distributions"></svg>
   <div class="row">
     <label for="do-conf">confounding strength (how much $Z$ drives $X$):</label>
     <input type="range" id="do-conf" min="0" max="1" step="0.05" value="0.7">
@@ -299,7 +299,7 @@ The drug helps in <em>both</em> strata (+0.06 and +0.04). But if the treated gro
 
 <div class="widget" id="w-simpson">
   <div class="hd"><div class="ttl">Simpson's paradox: pooled vs adjusted</div><div class="hint">the same per-stratum numbers; only the allocation changes — adjusting recovers the truth</div></div>
-  <svg id="simpson-svg" viewBox="0 0 640 320" width="640" height="320"><title>Bars comparing the within-stratum treatment effect, the pooled naive effect, and the confounder-adjusted effect as the treatment allocation across risk strata is varied</title></svg>
+  <svg id="simpson-svg" viewBox="0 0 640 320" width="640" height="320" role="img" aria-label="Bars comparing the within-stratum treatment effect, the pooled naive effect, and the confounder-adjusted effect as the treatment allocation across risk strata is varied"></svg>
   <div class="row">
     <label for="simp-alloc">allocation skew (fraction of treated who are high-risk):</label>
     <input type="range" id="simp-alloc" min="0.1" max="0.9" step="0.05" value="0.75">
@@ -366,7 +366,7 @@ The drug helps in <em>both</em> strata (+0.06 and +0.04). But if the treated gro
 
 <div class="widget" id="w-backdoor-dag">
   <div class="hd"><div class="ttl">Build the DAG — backdoor paths and the adjustment set</div><div class="hint">click empty space to add a node, drag node&rarr;node to toggle an edge, click a node to delete it (delete and re-add to move one); arrows always point left&rarr;right — position is causal order. Build $X\leftarrow A\rightarrow C\leftarrow B\rightarrow Y$ with $C$ rightmost (new nodes are numbered — $A,B,C$ just name the roles) and watch the collider warning</div></div>
-  <svg id="backdoor-dag-svg" viewBox="0 0 640 360" width="640" height="360" style="touch-action:none;cursor:pointer"><title>An editable causal DAG with treatment X and outcome Y; backdoor paths, the minimal admissible adjustment set, and collider warnings recompute on every edit</title></svg>
+  <svg id="backdoor-dag-svg" viewBox="0 0 640 360" width="640" height="360" style="touch-action:none;cursor:pointer" role="group" aria-label="An editable causal DAG with treatment X and outcome Y; backdoor paths, the minimal admissible adjustment set, and collider warnings recompute on every edit"></svg>
   <div class="row">
     <button id="w-backdoor-dag-reset" type="button">↺ Reset</button>
   </div>
@@ -570,7 +570,7 @@ The drug helps in <em>both</em> strata (+0.06 and +0.04). But if the treated gro
 
 <div class="widget" id="w-frontdoor">
   <div class="hd"><div class="ttl">Front-door: identify through the mediator</div><div class="hint">the unobserved U corrupts the naive estimate; the front-door formula is immune</div></div>
-  <svg id="fd-svg" viewBox="0 0 640 320" width="640" height="320"><title>The smoking-tar-cancer front-door graph with an unobserved confounder U; a slider varies the confounding and compares the naive association, the front-door estimate, and the true causal effect</title></svg>
+  <svg id="fd-svg" viewBox="0 0 640 320" width="640" height="320" role="img" aria-label="The smoking-tar-cancer front-door graph with an unobserved confounder U; a slider varies the confounding and compares the naive association, the front-door estimate, and the true causal effect"></svg>
   <div class="row">
     <label for="fd-u">unobserved confounding $U$ (corrupts the naive estimate):</label>
     <input type="range" id="fd-u" min="0" max="0.45" step="0.05" value="0.3">
@@ -681,7 +681,7 @@ The drug helps in <em>both</em> strata (+0.06 and +0.04). But if the treated gro
 
 <div class="widget" id="w-cf">
   <div class="hd"><div class="ttl">Counterfactual on an SCM: abduct, act, predict</div><div class="hint">the abducted noise is held fixed — that's what makes it about THIS unit</div></div>
-  <svg id="cf-svg" viewBox="0 0 640 300" width="640" height="300"><title>A linear structural causal model with a factual observation; sliders set the factual treatment and the counterfactual treatment, and the three-step computation of the counterfactual outcome is shown</title></svg>
+  <svg id="cf-svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-label="A linear structural causal model with a factual observation; sliders set the factual treatment and the counterfactual treatment, and the three-step computation of the counterfactual outcome is shown"></svg>
   <div class="row">
     <label for="cf-xfact">factual treatment $X$ (what actually happened):</label>
     <input type="range" id="cf-xfact" min="0" max="4" step="0.5" value="1">
@@ -764,7 +764,7 @@ The drug helps in <em>both</em> strata (+0.06 and +0.04). But if the treated gro
 
 <div class="widget" id="w-ate">
   <div class="hd"><div class="ttl">Estimating the ATE: naive vs adjustment vs IPW</div><div class="hint">stronger confounding ⇒ bigger naive bias; adjustment and IPW stay near the truth</div></div>
-  <svg id="ate-svg" viewBox="0 0 640 300" width="640" height="300"><title>Bars comparing the true ATE, the naive difference in means, the covariate-adjusted estimate, and the inverse-propensity-weighted estimate as confounding strength and sample size vary</title></svg>
+  <svg id="ate-svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-label="Bars comparing the true ATE, the naive difference in means, the covariate-adjusted estimate, and the inverse-propensity-weighted estimate as confounding strength and sample size vary"></svg>
   <div class="row">
     <label for="ate-conf">confounding strength (how much $Z$ drives treatment):</label>
     <input type="range" id="ate-conf" min="0" max="0.45" step="0.05" value="0.35">

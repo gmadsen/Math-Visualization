@@ -101,7 +101,7 @@ $$\lambda = \frac{3x^2 + A}{2y}, \quad x_{2P} = \lambda^2 - 2x, \quad y_{2P} = \
     <button id="mw-double">compute 2P</button>
     <button id="mw-reset">reset</button>
   </div>
-  <svg id="mw-svg" viewBox="0 0 620 320" width="620" height="320"><title>Mordell–Weil explorer</title></svg>
+  <svg id="mw-svg" viewBox="0 0 620 320" width="620" height="320" role="img" aria-label="Mordell–Weil explorer"></svg>
   <div class="readout" id="mw-out">pick a curve…</div>
 </div>
 
@@ -242,7 +242,7 @@ $$\lambda = \frac{3x^2 + A}{2y}, \quad x_{2P} = \lambda^2 - 2x, \quad y_{2P} = \
     <button id="ct-step">next step</button>
     <button id="ct-reset">reset</button>
   </div>
-  <svg id="ct-svg" viewBox="0 0 620 340" width="620" height="340"><title>Chord-tangent iteration on $y^2 = x^3 - 2$</title></svg>
+  <svg id="ct-svg" viewBox="0 0 620 340" width="620" height="340" role="img" aria-label="Chord-tangent iteration on y^2 = x^3 - 2"></svg>
   <div class="readout" id="ct-out"></div>
   <div class="small">Exact rational coordinates from the chord-tangent law. Denominators of $x(nP)$ are perfect squares (Mazur–Tate); the log-denominator grows like $\hat h(P)\cdot n^2$, making $P$ of infinite order and generating a rank-$1$ subgroup.</div>
 </div>
@@ -440,7 +440,7 @@ $$\lambda = \frac{3x^2 + A}{2y}, \quad x_{2P} = \lambda^2 - 2x, \quad y_{2P} = \
     <label>rank r <input id="ht-r" type="range" min="0" max="4" step="1" value="2"></label><span id="ht-rv" class="small">r = 2</span>
     <label>H cutoff <input id="ht-h" type="range" min="1" max="80" step="1" value="25"></label><span id="ht-hv" class="small">H = 25</span>
   </div>
-  <svg id="ht-svg" viewBox="0 0 620 220" width="620" height="220"><title>Height-growth heuristic</title></svg>
+  <svg id="ht-svg" viewBox="0 0 620 220" width="620" height="220" role="img" aria-label="Height-growth heuristic"></svg>
   <div class="readout" id="ht-out"></div>
 </div>
 
@@ -528,7 +528,7 @@ where $r = \operatorname{rank} E(\mathbb{Q})$ and $c > 0$ is a constant dependin
     <input type="range" id="pc-X" min="10" max="2000" value="500" step="10">
     <span class="readout" id="pc-xval" style="min-width:100px">X = 500</span>
   </div>
-  <svg id="pc-svg" viewBox="0 0 620 300" width="620" height="300"><title>Point-counting product</title></svg>
+  <svg id="pc-svg" viewBox="0 0 620 300" width="620" height="300" role="img" aria-label="Point-counting product"></svg>
   <div class="readout" id="pc-out">computing…</div>
 </div>
 
@@ -700,7 +700,7 @@ where $\Omega$ is the real period, $R$ the regulator (determinant of the Néron�
     <button class="rk active" data-r="1">rank 1</button>
     <button class="rk" data-r="2">rank 2</button>
   </div>
-  <svg id="Lz-svg" viewBox="0 0 620 280" width="620" height="280"><title>BSD L-function zero</title></svg>
+  <svg id="Lz-svg" viewBox="0 0 620 280" width="620" height="280" role="img" aria-label="BSD L-function zero"></svg>
   <div class="readout" id="Lz-out"></div>
 </div>
 
@@ -811,7 +811,7 @@ Order r=${r} controls zero multiplicity; Ω,R mostly rescale the first nonzero c
     <label for="zoo-pick">curve</label>
     <select id="zoo-pick"></select>
   </div>
-  <svg id="zoo-svg" viewBox="0 0 620 300" width="620" height="300"><title>Rank-vs-L curve zoo</title></svg>
+  <svg id="zoo-svg" viewBox="0 0 620 300" width="620" height="300" role="img" aria-label="Rank-vs-L curve zoo"></svg>
   <div class="readout" id="zoo-out"></div>
   <div class="small">Analytic rank from sampling a truncated Euler product near $s=1$ (schematic — exact $L$-values require modular-symbol integration). Algebraic rank and generators from LMFDB / Cremona tables.</div>
 </div>
@@ -1026,7 +1026,7 @@ It is the squared covolume of the Mordell–Weil lattice, and it is the factor o
     <label>⟨P₁,P₂⟩ <input id="reg-c" type="range" min="-1" max="1" step="0.01" value="0.2"></label>
     <span id="reg-cv" class="small">0.20</span>
   </div>
-  <svg id="reg-svg" viewBox="0 0 620 260" width="620" height="260"><title>Regulator from a basis</title></svg>
+  <svg id="reg-svg" viewBox="0 0 620 260" width="620" height="260" role="img" aria-label="Regulator from a basis"></svg>
   <div class="readout" id="reg-out"></div>
 </div>
 
@@ -1136,7 +1136,7 @@ Cassels–Tate: if $\Sha$ is finite then its order is a perfect square. So the p
     <span id="sha-mwv" class="small">4</span>
     <label>n <select id="sha-n"><option>2</option><option>3</option><option>5</option><option>7</option></select></label>
   </div>
-  <svg id="sha-svg" viewBox="0 0 620 220" width="620" height="220"><title>Selmer / Ш bookkeeping</title></svg>
+  <svg id="sha-svg" viewBox="0 0 620 220" width="620" height="220" role="img" aria-label="Selmer / Ш bookkeeping"></svg>
   <div class="readout" id="sha-out"></div>
 </div>
 
@@ -1149,6 +1149,7 @@ Cassels–Tate: if $\Sha$ is finite then its order is a perfect square. So the p
 
   function draw(){
     const S=+sel.value, M=+mw.value, n=+nSel.value;
+    const SUB={2:'₂',3:'₃',5:'₅',7:'₇'}[n];
     selv.textContent=S; mwv.textContent=M;
     const divides = (S%M===0);
     const shaN = divides ? Math.round(S/M) : NaN;
@@ -1158,9 +1159,9 @@ Cassels–Tate: if $\Sha$ is finite then its order is a perfect square. So the p
     // bar A = Sel, bar B = MW part, bar C = Sha[n]
     const scale = 0.9 * (W-120) / Math.max(S, 8);
     const rows = [
-      {y:40,  w:S*scale, label:'|Sel_n(E)| = '+S, col:'var(--cyan)'},
-      {y:100, w:M*scale, label:'|E(Q)/nE| = '+M, col:'var(--yellow)'},
-      {y:160, w:(divides?shaN*scale:0), label:divides?('|Ш(E/Q)[n]| = '+shaN):'size not consistent (|Sel_n| must be a multiple of |E(Q)/nE|)', col:'var(--pink)'},
+      {y:40,  w:S*scale, label:'|Sel'+SUB+'(E)| = '+S, col:'var(--cyan)'},
+      {y:100, w:M*scale, label:'|E(ℚ)/'+n+'E(ℚ)| = '+M, col:'var(--yellow)'},
+      {y:160, w:(divides?shaN*scale:0), label:divides?('|Ш(E/ℚ)['+n+']| = '+shaN):'size not consistent (|Sel'+SUB+'| must be a multiple of |E(ℚ)/'+n+'E(ℚ)|)', col:'var(--pink)'},
     ];
     for(const r of rows){
       svg.appendChild(SVG('rect',{x:30,y:r.y,width:Math.max(r.w,1),height:28,
@@ -1170,8 +1171,8 @@ Cassels–Tate: if $\Sha$ is finite then its order is a perfect square. So the p
     }
 
     const lines=[];
-    lines.push('0 → E(Q)/nE → Sel_n(E) → Ш(E/Q)[n] → 0');
-    lines.push('so  |Ш[n]| = |Sel_n| / |E(Q)/nE|  when the quotient is an integer');
+    lines.push('0 → E(ℚ)/'+n+'E(ℚ) → Sel'+SUB+'(E) → Ш(E/ℚ)['+n+'] → 0');
+    lines.push('so  |Ш['+n+']| = |Sel'+SUB+'| / |E(ℚ)/'+n+'E(ℚ)|  when the quotient is an integer');
     if(divides){
       lines.push('here  |Ш['+n+']| = '+S+' / '+M+' = '+shaN);
       const sq = Math.sqrt(shaN);

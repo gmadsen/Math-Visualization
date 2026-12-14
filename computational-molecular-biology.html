@@ -102,7 +102,7 @@ window.MVKatexMacros={
     <input type="range" id="nw-g" min="0" max="4" step="1" value="1">
     <span id="nw-gv" class="pill">1</span>
   </div>
-  <svg id="nw-svg" viewBox="0 0 720 420" width="720" height="420"><title>Needleman–Wunsch dynamic programming table</title></svg>
+  <svg id="nw-svg" viewBox="0 0 720 420" width="720" height="420" role="img" aria-label="Needleman–Wunsch dynamic programming table"></svg>
   <div class="readout" id="nw-out"></div>
   <p class="small">Match $+1$, mismatch $-1$, gap $-g$. The yellow path is one optimal traceback; ties are broken in favour of diagonal (substitution) steps. With $g=1$, $\mathtt{GATTACA}$ vs $\mathtt{GCATGCU}$ scores $0$ — four matches and four penalties.</p>
 </div>
@@ -233,7 +233,7 @@ window.MVKatexMacros={
     <button id="bwt-mode-rot" class="active">show rotations</button>
     <button id="bwt-mode-lf">show LF-mapping</button>
   </div>
-  <svg id="bwt-svg" viewBox="0 0 720 360" width="720" height="360"><title>BWT cyclic rotations</title></svg>
+  <svg id="bwt-svg" viewBox="0 0 720 360" width="720" height="360" role="img" aria-label="BWT cyclic rotations"></svg>
   <div class="readout" id="bwt-out"></div>
   <p class="small">Sort cyclic rotations of $T\$$ lexicographically. The first column $F$ is the sorted alphabet; the last column $L$ is the BWT. LF-mapping links them: arrows pair the $k$-th occurrence of each letter on the right with its mate on the left. Iterating LF starting from $\$$ reconstructs $T$ one letter at a time.</p>
 </div>
@@ -348,7 +348,7 @@ window.MVKatexMacros={
     <input type="range" id="hmm-a" min="0.01" max="0.40" step="0.01" value="0.10">
     <button id="hmm-resample">resample sequence</button>
   </div>
-  <svg id="hmm-svg" viewBox="0 0 720 280" width="720" height="280"><title>HMM Viterbi most-likely-path</title></svg>
+  <svg id="hmm-svg" viewBox="0 0 720 280" width="720" height="280" role="img" aria-label="HMM Viterbi most-likely-path"></svg>
   <div class="readout" id="hmm-out"></div>
   <p class="small">Top row: the true hidden chain (cyan H, violet L). Middle row: the observed letters $\mathtt{A,C,G,T}$, with $\mathtt{C}$ and $\mathtt{G}$ filled yellow. Bottom row: the Viterbi maximum-likelihood reconstruction. When emissions overlap badly ($e_H \approx e_L$), Viterbi smooths the run-lengths but loses short islands.</p>
 </div>
@@ -510,7 +510,7 @@ window.MVKatexMacros={
       <option value="ACGT">A,C,G,T (four-way)</option>
     </select>
   </div>
-  <svg id="phy-svg" viewBox="0 0 720 360" width="720" height="360"><title>Felsenstein pruning on a four-leaf phylogeny</title></svg>
+  <svg id="phy-svg" viewBox="0 0 720 360" width="720" height="360" role="img" aria-label="Felsenstein pruning on a four-leaf phylogeny"></svg>
   <div class="readout" id="phy-out"></div>
   <p class="small">Four-leaf rooted tree with topology $((L_1,L_2),(L_3,L_4))$. Branch lengths in expected substitutions per site are shown beside each edge. Under Jukes–Cantor, $P_{ii}(t)=\tfrac{1}{4}+\tfrac{3}{4}e^{-4t/3}$, $P_{ij}(t)=\tfrac{1}{4}-\tfrac{1}{4}e^{-4t/3}$. The readout shows the partial likelihood vector at each internal node — note that it is a length-$4$ vector even though each leaf is a single character.</p>
 </div>
@@ -633,7 +633,7 @@ window.MVKatexMacros={
     <input type="range" id="cl-th" min="1" max="40" step="1" value="10">
     <button id="cl-resample">resample 1 sample of $n$ genes</button>
   </div>
-  <svg id="cl-svg" viewBox="0 0 720 320" width="720" height="320"><title>Site-frequency spectrum from a coalescent simulation</title></svg>
+  <svg id="cl-svg" viewBox="0 0 720 320" width="720" height="320" role="img" aria-label="Site-frequency spectrum from a coalescent simulation"></svg>
   <div class="readout" id="cl-out"></div>
   <p class="small">Bars (yellow) are the empirical site-frequency spectrum from one coalescent simulation: $\xi_i$ = number of segregating sites at which the derived allele appears in exactly $i$ of $n$ chromosomes. The cyan overlay curve is the neutral expectation $\mathbb{E}[\xi_i] = \theta/i$ (drawn over the bars). A flatter empirical curve (excess of intermediate frequencies) drives Tajima's $D$ positive; a steeper one (excess of rare alleles) drives it negative.</p>
 </div>
@@ -794,7 +794,7 @@ window.MVKatexMacros={
     <input type="text" id="rna-x" value="GCGCAUACGCGC" maxlength="20" style="width:14em;font-family:ui-monospace,monospace">
     <button id="rna-rand">randomise length 16</button>
   </div>
-  <svg id="rna-svg" viewBox="0 0 720 360" width="720" height="360"><title>Nussinov DP dot plot</title></svg>
+  <svg id="rna-svg" viewBox="0 0 720 360" width="720" height="360" role="img" aria-label="Nussinov DP dot plot"></svg>
   <div class="readout" id="rna-out"></div>
   <p class="small">Left: the Nussinov DP triangle $(i,j)$ with $i\lt j$, coloured by $W_{ij}$ (deeper cyan = more pairs achievable in $x[i..j]$). Yellow dots mark base-pairs in one optimal traceback. Right: the dot-bracket secondary-structure string and the lower-triangular dot plot of $W$. Watson–Crick + wobble pairs are allowed.</p>
 </div>
@@ -923,7 +923,7 @@ window.MVKatexMacros={
     <label for="pr-J">coupling strength $|J|$: <span id="pr-Jv">0.80</span></label>
     <input type="range" id="pr-J" min="0.1" max="2.0" step="0.1" value="0.8">
   </div>
-  <svg id="pr-svg" viewBox="0 0 720 320" width="720" height="320"><title>Toy contact map with mutual information and direct coupling signals</title></svg>
+  <svg id="pr-svg" viewBox="0 0 720 320" width="720" height="320" role="img" aria-label="Toy contact map with mutual information and direct coupling signals"></svg>
   <div class="readout" id="pr-out"></div>
   <p class="small">Toy protein of length $L=16$ with a planted set of direct contacts (highlighted yellow on the left). The middle panel shows what naive mutual information detects: it lights up the direct contacts plus any chain $i\!-\!k\!-\!j$ as a third (spurious) pair. The right panel shows the recovered $|J|$ matrix from inverse covariance, which removes the chain artefact. Notice how mutual information falsely flags $(0,2)$ when $(0,1)$ and $(1,2)$ are both real.</p>
 </div>

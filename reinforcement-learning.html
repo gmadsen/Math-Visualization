@@ -86,7 +86,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-setup">
   <div class="hd"><div class="ttl">An ε-greedy agent on a 5-state chain</div><div class="hint">high ε explores; low ε exploits the current best guess</div></div>
-  <svg id="setup-svg" viewBox="0 0 640 230" width="640" height="230"><title>An epsilon-greedy agent taking sampled steps along a five-state chain toward a goal</title></svg>
+  <svg id="setup-svg" viewBox="0 0 640 230" width="640" height="230" role="img" aria-label="An epsilon-greedy agent taking sampled steps along a five-state chain toward a goal"></svg>
   <div class="row">
     <label for="setup-eps">exploration $\varepsilon$:</label>
     <input type="range" id="setup-eps" min="0" max="1" step="0.05" value="0.3">
@@ -182,7 +182,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-mc">
   <div class="hd"><div class="ttl">Monte Carlo: averaging sampled returns</div><div class="hint">each dot is a return Gₜ; the running mean → V^π</div></div>
-  <svg id="mc-svg" viewBox="0 0 640 300" width="640" height="300"><title>Sampled Monte Carlo returns and their running average converging to the true state value</title></svg>
+  <svg id="mc-svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-label="Sampled Monte Carlo returns and their running average converging to the true state value"></svg>
   <div class="row">
     <label for="mc-gamma">discount $\gamma$:</label>
     <input type="range" id="mc-gamma" min="0" max="0.99" step="0.01" value="0.9">
@@ -269,7 +269,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-td">
   <div class="hd"><div class="ttl">TD(0) vs Monte Carlo on a chain</div><div class="hint">TD bootstraps off V(s′); MC waits for the full return</div></div>
-  <svg id="td-svg" viewBox="0 0 640 300" width="640" height="300"><title>Value-estimate error under TD(0) versus Monte Carlo updates on a five-state chain</title></svg>
+  <svg id="td-svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-label="Value-estimate error under TD(0) versus Monte Carlo updates on a five-state chain"></svg>
   <div class="row">
     <label for="td-method">learning method:</label>
     <select id="td-method">
@@ -376,7 +376,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-ql">
   <div class="hd"><div class="ttl">Q-learning / SARSA on the chain</div><div class="hint">off-policy max vs on-policy actual next action</div></div>
-  <svg id="ql-svg" viewBox="0 0 640 240" width="640" height="240"><title>Q-learning and SARSA converging to the greedy optimal policy on a five-state chain</title></svg>
+  <svg id="ql-svg" viewBox="0 0 640 240" width="640" height="240" role="img" aria-label="Q-learning and SARSA converging to the greedy optimal policy on a five-state chain"></svg>
   <div class="row">
     <label for="ql-algo">algorithm:</label>
     <select id="ql-algo">
@@ -468,7 +468,7 @@ window.MVKatexMacros={
     <label>γ</label><button id="w-qlg-gdn" type="button">−</button><button id="w-qlg-gup" type="button">+</button>
     <label>noise</label><button id="w-qlg-ndn" type="button">−</button><button id="w-qlg-nup" type="button">+</button>
   </div>
-  <svg id="qlg-svg" viewBox="0 0 312 238" width="312" height="238" style="touch-action:manipulation;width:100%;max-width:312px;height:auto"><title>A tabular Q-learning agent learning the optimal policy on an editable grid-world from sampled episodes</title></svg>
+  <svg id="qlg-svg" viewBox="0 0 312 238" width="312" height="238" style="touch-action:manipulation;width:100%;max-width:312px;height:auto" role="group" aria-label="A tabular Q-learning agent learning the optimal policy on an editable grid-world from sampled episodes"></svg>
   <div class="readout" id="qlg-out">&nbsp;</div>
 </div><script>
 (function(){
@@ -603,7 +603,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-fa">
   <div class="hd"><div class="ttl">Linear function approximation by semi-gradient TD</div><div class="hint">one weight vector w generalizes across all states</div></div>
-  <svg id="fa-svg" viewBox="0 0 640 300" width="640" height="300"><title>A linear value function fit to the true chain values by semi-gradient temporal-difference updates</title></svg>
+  <svg id="fa-svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-label="A linear value function fit to the true chain values by semi-gradient temporal-difference updates"></svg>
   <div class="row">
     <label for="fa-alpha">step size $\alpha$:</label>
     <input type="range" id="fa-alpha" min="0.01" max="0.4" step="0.01" value="0.08">
@@ -694,7 +694,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-pg">
   <div class="hd"><div class="ttl">REINFORCE: policy-gradient ascent</div><div class="hint">a baseline cuts variance without bias</div></div>
-  <svg id="pg-svg" viewBox="0 0 640 300" width="640" height="300"><title>Expected return increasing under REINFORCE policy-gradient ascent on a toy softmax policy</title></svg>
+  <svg id="pg-svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-label="Expected return increasing under REINFORCE policy-gradient ascent on a toy softmax policy"></svg>
   <div class="row">
     <label for="pg-base">variance reduction:</label>
     <select id="pg-base">

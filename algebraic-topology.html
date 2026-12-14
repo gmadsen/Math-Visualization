@@ -153,7 +153,7 @@ function matMul(A,B){
     <input type="range" id="paths-t" min="0" max="1" step="0.01" value="0">
     <span id="paths-t-val" class="small">t = 0.00</span>
   </div>
-  <svg id="paths-svg" viewBox="0 0 720 350" width="720" height="350"><title>Homotopy deforming one path into another</title></svg>
+  <svg id="paths-svg" viewBox="0 0 720 350" width="720" height="350" role="img" aria-label="Homotopy deforming one path into another"></svg>
   <div class="readout" id="paths-out"></div>
 </div>
 <script>
@@ -228,7 +228,7 @@ function matMul(A,B){
     <input type="range" id="sc-t" min="0" max="1" step="0.01" value="0">
     <span id="sc-t-val" class="small">t = 0.00</span>
   </div>
-  <svg id="sc-svg" viewBox="0 0 720 360" width="720" height="360"><title>Contracting a loop to test simple connectivity</title></svg>
+  <svg id="sc-svg" viewBox="0 0 720 360" width="720" height="360" role="img" aria-label="Contracting a loop to test simple connectivity"></svg>
   <div class="readout" id="sc-out"></div>
 </div>
 <script>
@@ -326,7 +326,7 @@ function matMul(A,B){
 
 <div class="widget" id="w-wind">
   <div class="hd"><div class="ttl">Loops on the circle</div><div class="hint">drag inside the box to draw · winding number updates live</div></div>
-  <svg id="wind-svg" viewBox="0 0 820 360" width="820" height="360"><title>Loops on the circle</title></svg>
+  <svg id="wind-svg" viewBox="0 0 820 360" width="820" height="360" role="group" aria-label="Loops on the circle"></svg>
   <div class="row">
     <button id="wind-clear">clear</button>
     <button id="wind-ex1">preset: wind once</button>
@@ -548,7 +548,7 @@ function matMul(A,B){
 <p>This cover is called <em>universal</em> because its total space $\mathbb{R}$ is simply connected — and any covering by a simply connected space is initial among covers, dominating all others. Lifting a based loop $\gamma\colon[0,1]\to S^1$ to a path $\tilde\gamma\colon[0,1]\to\mathbb{R}$ with $\tilde\gamma(0)=0$ converts continuous loop data into a single integer endpoint $\tilde\gamma(1)\in\mathbb{Z}$, the <em>winding number</em>. The deck-transformation group $\mathbb{Z}$ acts on $\mathbb{R}$ by integer translation, with quotient $S^1$, and the proof-scrubber below walks through how this picture upgrades into the iso $\pi_1(S^1)\cong\mathbb{Z}$.</p>
 <div class="widget" id="w-pi1-s1"></div><div class="widget" id="w-unroll">
   <div class="hd"><div class="ttl">Unroll the cover: wind a loop, watch the lift climb to π₁(S¹) = ℤ</div><div class="hint">drag the cyan point $\gamma$ around the circle $S^1$. The engine tracks the <em>unwrapped</em> angle, so the lift on the cover $\mathbb{R}$ (right) climbs: one full loop raises it by exactly one integer, and the integer ticks on $\mathbb{R}$ are the <strong>fibre $\mathbb{Z}$</strong> over the basepoint $*$. Drag clockwise to wind the other way (negative). Bring $\gamma$ back to $*$ and <strong>close the loop</strong>: the lift lands on an integer — that integer is the <strong>winding number</strong>, the element of $\pi_1(S^1)=\mathbb{Z}$.</div></div>
-  <svg id="unroll-svg" viewBox="0 0 600 420" width="600" height="420" style="touch-action:none;cursor:grab;width:100%;max-width:600px;height:auto"><title>Drag a loop around the base circle; the lift climbs the cover R, and the closed-loop endpoint is the winding number in pi_1(S^1) = Z.</title></svg>
+  <svg id="unroll-svg" viewBox="0 0 600 420" width="600" height="420" style="touch-action:none;cursor:grab;width:100%;max-width:600px;height:auto" role="group" aria-label="Drag a loop around the base circle; the lift climbs the cover R, and the closed-loop endpoint is the winding number in pi_1(S^1) = Z."></svg>
   <div class="row">
     <button id="w-unroll-close" type="button">Close the loop</button>
     <button id="w-unroll-reset" type="button">↺ Reset</button>
@@ -690,7 +690,7 @@ function matMul(A,B){
     <label for="cov-slide">basepoint lift <span id="cov-lab" style="color:var(--yellow)">t = 0</span>:</label>
     <input type="range" id="cov-slide" min="-3" max="3" step="0.01" value="0">
   </div>
-  <svg id="cov-svg" viewBox="0 0 820 420" width="820" height="420"><title>Universal covers</title></svg>
+  <svg id="cov-svg" viewBox="0 0 820 420" width="820" height="420" role="img" aria-label="Universal covers"></svg>
   <div class="readout" id="cov-readout"></div>
 </div>
 
@@ -898,7 +898,7 @@ function matMul(A,B){
     <button id="sp-mode-e">edge</button>
     <button id="sp-mode-f">face</button>
   </div>
-  <svg id="sp-svg" viewBox="0 0 820 360" width="820" height="360"><title>Simplicial complex builder</title></svg>
+  <svg id="sp-svg" viewBox="0 0 820 360" width="820" height="360" role="group" aria-label="Simplicial complex builder"></svg>
   <div class="row"><div class="readout" id="sp-out" style="flex:1;min-width:340px"></div></div>
 </div>
 
@@ -1078,6 +1078,9 @@ function matMul(A,B){
   function draw(){
     while(svg.firstChild) svg.removeChild(svg.firstChild);
     svg.appendChild(SVG('rect',{x:0,y:0,width:W,height:H,fill:'var(--bg)'}));
+    const how = SVG('text',{x:12,y:22,'font-size':12,fill:'var(--mute)'});
+    how.textContent = {v:'click empty space to add a vertex', e:'click two vertices to join them by an edge', f:'click three vertices to fill a triangle'}[mode];
+    svg.appendChild(how);
     // faces
     for(const [a,b,c] of F){
       const [xa,ya]=V[a], [xb,yb]=V[b], [xc,yc]=V[c];
@@ -1192,7 +1195,7 @@ for $n\ge 1$. The base case $n=1$ is just $H_*(S^1)=\{\mathbb{Z},\mathbb{Z},0,\d
       <option value="4">4</option>
     </select>
   </div>
-  <svg id="mv-svg" viewBox="0 0 820 420" width="820" height="420"><title>Mayer–Vietoris for Sⁿ</title></svg>
+  <svg id="mv-svg" viewBox="0 0 820 420" width="820" height="420" role="img" aria-label="Mayer–Vietoris for Sⁿ"></svg>
   <div class="readout" id="mv-out"></div>
 </div>
 
@@ -1329,7 +1332,7 @@ for $n\ge 1$. The base case $n=1$ is just $H_*(S^1)=\{\mathbb{Z},\mathbb{Z},0,\d
       <option value="rp2">ℝP²  (6-triangle triangulation)</option>
     </select>
   </div>
-  <svg id="chi-svg" viewBox="0 0 820 300" width="820" height="300"><title>Euler characteristic calculator</title></svg>
+  <svg id="chi-svg" viewBox="0 0 820 300" width="820" height="300" role="img" aria-label="Euler characteristic calculator"></svg>
   <div class="readout" id="chi-out"></div>
 </div>
 

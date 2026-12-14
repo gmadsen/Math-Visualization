@@ -470,6 +470,7 @@
     hostEl.innerHTML = `
       <div style="max-width:360px;margin:.3rem 0">
         <svg data-role="cons-svg" viewBox="${q.viewBox || '0 0 100 100'}"
+          role="group" aria-label="Answer area: drag the point to your answer"
           preserveAspectRatio="xMidYMid meet"
           style="width:100%;height:auto;background:var(--panel2);
           border:1px solid var(--line);border-radius:8px;touch-action:none">

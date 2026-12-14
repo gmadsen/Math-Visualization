@@ -167,18 +167,19 @@ const DRIVERS = {
     const handles = [...svg.querySelectorAll('circle')].filter(
       (c) => c.style && c.style.cursor === 'grab'
     );
+    // A point locked on both axes is a fixed marker: it gets no grab cursor.
+    const draggable = params.points.filter((p) => !(p.lockX && p.lockY));
     assert.equal(
       handles.length,
-      params.points.length,
-      'one grab-cursor handle per params.points entry'
+      draggable.length,
+      'one grab-cursor handle per draggable params.points entry'
     );
     const vb = parseViewBox(svg);
     const cx = vb.x + vb.w / 2;
     const cy = vb.y + vb.h / 2;
     let moved = false;
-    for (let i = 0; i < params.points.length && !moved; i++) {
-      const p = params.points[i];
-      if (p.lockX && p.lockY) continue;
+    for (let i = 0; i < draggable.length && !moved; i++) {
+      const p = draggable[i];
       const h = handles[i];
       const hx = Number(h.getAttribute('cx'));
       const hy = Number(h.getAttribute('cy'));

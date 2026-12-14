@@ -106,7 +106,7 @@ window.MVKatexMacros={
       <option value="rp2-rp2">$\mathbb{RP}^2 \sqcup \mathbb{RP}^2$</option>
     </select>
   </div>
-  <svg id="bord-svg" viewBox="0 0 720 280" width="720" height="280"><title>Cobordism class explorer</title></svg>
+  <svg id="bord-svg" viewBox="0 0 720 280" width="720" height="280" role="img" aria-label="Cobordism class explorer"></svg>
   <div class="readout" id="bord-out"></div>
   <p class="small">For an orientable closed surface, the bounding $3$-manifold is a handlebody. For the Klein bottle it is the twisted $I$-bundle over $S^1$. $\mathbb{RP}^2$ alone does not bound; two copies of $\mathbb{RP}^2$ do, because $[\mathbb{RP}^2]+[\mathbb{RP}^2]=0$ in $\mathbb{Z}/2$.</p>
 </div>
@@ -168,7 +168,7 @@ window.MVKatexMacros={
     <input type="range" id="num-n" min="1" max="6" step="1" value="2">
     <span id="num-n-out" class="pill">$n=2$</span>
   </div>
-  <svg id="num-svg" viewBox="0 0 720 280" width="720" height="280"><title>Stiefel-Whitney numbers of RP^n</title></svg>
+  <svg id="num-svg" viewBox="0 0 720 280" width="720" height="280" role="img" aria-label="Stiefel-Whitney numbers of RP^n"></svg>
   <div class="readout" id="num-out"></div>
   <p class="small">$w(T\mathbb{RP}^n) = (1+a)^{n+1}$ in $\mathbb{Z}/2[a]/(a^{n+1})$ — read off $w_i$ as the binomial coefficient $\binom{n+1}{i}\bmod 2$. The top SW number $\langle w_n,[\mathbb{RP}^n]\rangle = \binom{n+1}{n}\bmod 2 = (n+1)\bmod 2$. So $\mathbb{RP}^n$ is null-cobordant iff $n$ is odd (and one has to check higher SW numbers, but for the top one this is the gating obstruction).</p>
 </div>
@@ -221,7 +221,7 @@ The reverse map sends a homotopy class $f\colon S^{n+k}\to MO(k)$ to the preimag
     <input type="range" id="om-n" min="0" max="12" step="1" value="4">
     <span id="om-n-out" class="pill">$n=4$</span>
   </div>
-  <svg id="om-svg" viewBox="0 0 720 240" width="720" height="240"><title>Dimensions of unoriented bordism groups</title></svg>
+  <svg id="om-svg" viewBox="0 0 720 240" width="720" height="240" role="img" aria-label="Dimensions of unoriented bordism groups"></svg>
   <div class="readout" id="om-out"></div>
   <p class="small">$\dim_{\mathbb{F}_2}\Omega_n^{O}$ counts monomials of total degree $n$ in $\mathbb{F}_2[x_2,x_4,x_5,x_6,x_8,\ldots]$. First few: $1, 0, 1, 0, 2, 1, 3, 1, 5, 3, 8, 5, 12, 9, 18,\ldots$. The Mersenne integers $1, 3, 7, 15, \ldots$ are excluded as <em>generator degrees</em>, not as $\Omega$-vanishing degrees: $\Omega_1^{O}=\Omega_3^{O}=0$ only because no monomial reaches those small totals, but already $\Omega_7^{O}\ne 0$ (e.g. $x_5\,x_2$).</p>
 </div>
@@ -282,7 +282,7 @@ The reverse map sends a homotopy class $f\colon S^{n+k}\to MO(k)$ to the preimag
       <option value="t4">$T^4$ ($n=4$)</option>
     </select>
   </div>
-  <svg id="sig-svg" viewBox="0 0 720 240" width="720" height="240"><title>Hirzebruch signatures</title></svg>
+  <svg id="sig-svg" viewBox="0 0 720 240" width="720" height="240" role="img" aria-label="Hirzebruch signatures"></svg>
   <div class="readout" id="sig-out"></div>
   <p class="small">Signature computed two ways: from the cup-product intersection form on $H^{2k}$, and from the $L$-genus paired against the fundamental class. They must agree (Hirzebruch). For $n$ not divisible by $4$, $\sigma=0$ definitionally — that is why $\mathbb{CP}^3$ has $\sigma=0$ even though it is non-trivial in $\Omega_*^{SO}$.</p>
 </div>
@@ -342,7 +342,7 @@ The reverse map sends a homotopy class $f\colon S^{n+k}\to MO(k)$ to the preimag
     <input type="range" id="sg-q" min="1" max="3" step="1" value="3">
     <span id="sg-q-out" class="pill">$q=3$</span>
   </div>
-  <svg id="sg-svg" viewBox="0 0 720 280" width="720" height="280"><title>Surgery on a sphere</title></svg>
+  <svg id="sg-svg" viewBox="0 0 720 280" width="720" height="280" role="img" aria-label="Surgery on a sphere"></svg>
   <div class="readout" id="sg-out"></div>
   <p class="small">Starting from $S^{p+q}$, surgery along an embedded $S^p\times D^q$ produces a manifold whose homotopy type tracks the change. The simplest case is $p=0,q=3$: surgery on two points in $S^3$ removes two balls and glues in $D^1\times S^2$, the result $S^1\times S^2$ — an explicit cobordism $S^3\rightsquigarrow S^1\times S^2$ via a single $1$-handle.</p>
 </div>
@@ -396,7 +396,7 @@ The reverse map sends a homotopy class $f\colon S^{n+k}\to MO(k)$ to the preimag
       <option value="torus">torus $\emptyset\to\emptyset$</option>
     </select>
   </div>
-  <svg id="tqft-svg" viewBox="0 0 720 300" width="720" height="300"><title>2D cobordism category</title></svg>
+  <svg id="tqft-svg" viewBox="0 0 720 300" width="720" height="300" role="img" aria-label="2D cobordism category"></svg>
   <div class="readout" id="tqft-out"></div>
   <p class="small">A $2$-dimensional TQFT is the data of a finite-dimensional vector space $A=Z(S^1)$ together with: (1) a multiplication $A\otimes A\to A$ (pants), (2) a unit $k\to A$ (cap), (3) a counit $A\to k$ (cocap), (4) a coassociative comultiplication (copants). The axioms force $A$ to be a <em>commutative Frobenius algebra</em>: 2D TQFTs are equivalent to commutative Frobenius algebras over $k$.</p>
 </div>

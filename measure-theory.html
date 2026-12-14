@@ -103,7 +103,7 @@ Lebesgue's idea: <em>slice the range, not the domain.</em> Instead of summing $f
 
 <div class="widget" id="w-rvl">
   <div class="hd"><div class="ttl">Riemann vs Lebesgue on Dirichlet's indicator</div><div class="hint">partition the domain or the range?</div></div>
-  <svg id="rvl-svg" viewBox="0 0 760 260" width="760" height="260"><title>Riemann vs Lebesgue on Dirichlet&#39;s indicator</title></svg>
+  <svg id="rvl-svg" viewBox="0 0 760 260" width="760" height="260" role="img" aria-label="Riemann vs Lebesgue on Dirichlet&#39;s indicator"></svg>
   <div class="row">
     <button id="rvl-rat">Riemann sum (rational samples)</button>
     <button id="rvl-irr">Riemann sum (irrational samples)</button>
@@ -265,7 +265,7 @@ This single property — that the measure of a disjoint countable union is the s
     <button type="button" data-pre="two" aria-pressed="false">a partition</button>
     <button type="button" data-pre="discrete" aria-pressed="false">discrete</button>
   </div>
-  <svg id="w-mt-sigma-svg" viewBox="0 0 560 320" width="560" height="320" role="img" aria-label="The set X coloured by atom, and the full list of subsets in the generated sigma-algebra"><title>The generated σ-algebra σ(E): X is partitioned into atoms by the generators, and σ(E) is exactly the unions of those atoms</title></svg>
+  <svg id="w-mt-sigma-svg" viewBox="0 0 560 320" width="560" height="320" role="group" aria-label="The set X coloured by atom, and the full list of subsets in the generated sigma-algebra"></svg>
   <div class="readout" id="w-mt-sigma-out"></div>
 </div>
 <script>
@@ -381,7 +381,7 @@ The $\le$ direction is free (subadditivity); the $\ge$ direction is the content 
 
 <div class="widget" id="w-outer">
   <div class="hd"><div class="ttl">Outer measure: covering a set by intervals</div><div class="hint">slide cover width — the infimum is $m^*$</div></div>
-  <svg id="outer-svg" viewBox="0 0 760 260" width="760" height="260"><title>Outer measure as an infimum over open covers</title></svg>
+  <svg id="outer-svg" viewBox="0 0 760 260" width="760" height="260" role="img" aria-label="Outer measure as an infimum over open covers"></svg>
   <div class="row">
     <label for="outer-w">cover width $\delta$</label>
     <input id="outer-w" type="range" min="0.02" max="0.6" step="0.01" value="0.3">
@@ -494,7 +494,7 @@ Outer regularity on the left is straightforward from the cover-infimum definitio
 
 <div class="widget" id="w-cantor">
   <div class="hd"><div class="ttl">Middle-thirds Cantor set</div><div class="hint">drag depth $k$ to iterate</div></div>
-  <svg id="cantor-svg" viewBox="0 0 760 240" width="760" height="240"><title>Middle-thirds Cantor set</title></svg>
+  <svg id="cantor-svg" viewBox="0 0 760 240" width="760" height="240" role="img" aria-label="Middle-thirds Cantor set"></svg>
   <div class="row">
     <label for="cantor-k">depth $k$</label>
     <input id="cantor-k" type="range" min="0" max="8" step="1" value="3">
@@ -528,7 +528,7 @@ so $\varphi_n$ is simple, $0\le\varphi_n\nearrow f$ pointwise, and uniformly on 
 
 <div class="widget" id="w-preimage">
   <div class="hd"><div class="ttl">Preimage viewer: $f^{-1}([a,b])$</div><div class="hint">drag the threshold window to see the preimage light up</div></div>
-  <svg id="preimage-svg" viewBox="0 0 760 320" width="760" height="320"><title>Preimage viewer for f(x)=0.5 + 0.4 sin(3πx)</title></svg>
+  <svg id="preimage-svg" viewBox="0 0 760 320" width="760" height="320" role="img" aria-label="Preimage viewer for f(x)=0.5 + 0.4 sin(3πx)"></svg>
   <div class="row">
     <label for="preimage-a">$a$</label>
     <input id="preimage-a" type="range" min="0" max="1" step="0.01" value="0.3">
@@ -710,7 +710,7 @@ Linearity, monotonicity, and the triangle inequality $\bigl|\int f\bigr|\le\int 
 
 <div class="widget" id="w-simple">
   <div class="hd"><div class="ttl">Simple-function approximation $\varphi_n\nearrow f$</div><div class="hint">partition the range into $n$ dyadic bands</div></div>
-  <svg id="simple-svg" viewBox="0 0 760 300" width="760" height="300"><title>Simple-function approximation $\varphi_n\nearrow f$</title></svg>
+  <svg id="simple-svg" viewBox="0 0 760 300" width="760" height="300" role="img" aria-label="Simple-function approximation φ_nnearrow f"></svg>
   <div class="row">
     <label for="simple-n">bands $n$</label>
     <select id="simple-n">
@@ -873,7 +873,7 @@ $$ \lim_n \int f_n\,d\mu = \int f\,d\mu, \qquad \lim_n \int |f_n - f|\,d\mu = 0.
 
 <div class="widget" id="w-dct">
   <div class="hd"><div class="ttl">Dominated convergence: who satisfies it?</div><div class="hint">two sequences; only one has an integrable dominator</div></div>
-  <svg id="dct-svg" viewBox="0 0 760 300" width="760" height="300"><title>Dominated convergence: who satisfies it?</title></svg>
+  <svg id="dct-svg" viewBox="0 0 760 300" width="760" height="300" role="img" aria-label="Dominated convergence: who satisfies it?"></svg>
   <div class="row">
     <label for="dct-pre">sequence</label>
     <select id="dct-pre">
@@ -1049,7 +1049,7 @@ The case $p=1$, $q=\infty$ requires $\sigma$-finiteness. The case $p=\infty$ is 
 
 <div class="widget" id="w-lp">
   <div class="hd"><div class="ttl">Unit balls $\{|x|^p+|y|^p\le 1\}$</div><div class="hint">slide $p$; toggle $p=\infty$</div></div>
-  <svg id="lp-svg" viewBox="0 0 420 420" width="420" height="420"><title>Unit balls $\{|x|^p+|y|^p\le 1\}$</title></svg>
+  <svg id="lp-svg" viewBox="0 0 420 420" width="420" height="420" role="img" aria-label="Unit balls {|x|^p+|y|^p≤ 1}"></svg>
   <div class="row">
     <label for="lp-p">$p$</label>
     <input id="lp-p" type="range" min="0.5" max="5" step="0.05" value="2">
@@ -1175,7 +1175,7 @@ This measurability-of-sections statement is the combinatorial heart of Tonelli�
 
 <div class="widget" id="w-product">
   <div class="hd"><div class="ttl">Product measure: rectangles tile the plane</div><div class="hint">drag the corner to reshape; the area updates as $\mu(A)\cdot\nu(B)$</div></div>
-  <svg id="product-svg" viewBox="0 0 760 300" width="760" height="300"><title>Product measure on a measurable rectangle</title></svg>
+  <svg id="product-svg" viewBox="0 0 760 300" width="760" height="300" role="img" aria-label="Product measure on a measurable rectangle"></svg>
   <div class="row">
     <label for="product-ax">$\mu(A)=$ length on $x$</label>
     <input id="product-ax" type="range" min="0.05" max="0.95" step="0.01" value="0.55">
@@ -1276,7 +1276,7 @@ Then $\int_0^1\!\int_0^1 f\,dx\,dy = -\pi/4$ while $\int_0^1\!\int_0^1 f\,dy\,dx
 
 <div class="widget" id="w-fubini">
   <div class="hd"><div class="ttl">Fubini: iterate $dx\,dy$ or $dy\,dx$</div><div class="hint">region $R_\alpha=\{(x,y):x,y\ge 0,\ x^\alpha+y^\alpha\le 1\}$</div></div>
-  <svg id="fubini-svg" viewBox="0 0 760 320" width="760" height="320"><title>Fubini iterated integral over R_alpha</title></svg>
+  <svg id="fubini-svg" viewBox="0 0 760 320" width="760" height="320" role="img" aria-label="Fubini iterated integral over R_alpha"></svg>
   <div class="row">
     <label for="fubini-a">$\alpha$</label>
     <input id="fubini-a" type="range" min="0.7" max="3" step="0.05" value="2">
@@ -1394,7 +1394,7 @@ One writes $f = \dfrac{d\nu}{d\mu}$ — the <em>Radon–Nikodym density</em>.</d
 
 <div class="widget" id="w-rn">
   <div class="hd"><div class="ttl">Radon–Nikodym density $d\nu/dm$</div><div class="hint">shape the density; mass tracks below</div></div>
-  <svg id="rn-svg" viewBox="0 0 760 320" width="760" height="320"><title>Radon-Nikodym density on [0,1]</title></svg>
+  <svg id="rn-svg" viewBox="0 0 760 320" width="760" height="320" role="img" aria-label="Radon-Nikodym density on [0,1]"></svg>
   <div class="row">
     <label for="rn-c">peak height $c$</label>
     <input id="rn-c" type="range" min="0.5" max="5" step="0.05" value="2.2">
@@ -1505,7 +1505,7 @@ Here "regular" means:
 
 <div class="widget" id="w-riesz">
   <div class="hd"><div class="ttl">Functionals ↔ measures: choose a recipe</div><div class="hint">each positive linear $\Lambda$ on $C_c$ is integration against some $\mu$</div></div>
-  <svg id="riesz-svg" viewBox="0 0 760 280" width="760" height="280"><title>Riesz representation: functionals vs measures</title></svg>
+  <svg id="riesz-svg" viewBox="0 0 760 280" width="760" height="280" role="img" aria-label="Riesz representation: functionals vs measures"></svg>
   <div class="row">
     <label for="riesz-mode">$\Lambda$</label>
     <select id="riesz-mode">
@@ -1628,7 +1628,7 @@ and $0<\mathcal{H}^s(E)<\infty$. The middle-thirds Cantor set has $N=2$, $r=1/3$
 
 <div class="widget" id="w-hausdorff">
   <div class="hd"><div class="ttl">Hausdorff dimension: Cantor iteration</div><div class="hint">drag $s$; mass at level $k$ is $N^k r^{ks}$</div></div>
-  <svg id="hausdorff-svg" viewBox="0 0 760 320" width="760" height="320"><title>Hausdorff mass for Cantor-like sets at varying s</title></svg>
+  <svg id="hausdorff-svg" viewBox="0 0 760 320" width="760" height="320" role="img" aria-label="Hausdorff mass for Cantor-like sets at varying s"></svg>
   <div class="row">
     <label for="hausdorff-s">dimension $s$</label>
     <input id="hausdorff-s" type="range" min="0.05" max="1.5" step="0.01" value="0.63">

@@ -116,7 +116,6 @@ window.MVKatexMacros={
 {c,d}</textarea>
   </div>
   <div class="row">
-    <button id="axioms-check">check axioms</button>
     <button id="axioms-uniform">load $U_{2,4}$</button>
     <button id="axioms-bad">load broken example</button>
   </div>
@@ -139,7 +138,7 @@ window.MVKatexMacros={
 /* ============================ widget 1: axiom checker ============================ */
 (function(){
   const Ein = $('#axioms-E'), Iin = $('#axioms-I'), out = $('#axioms-out');
-  const btnCheck = $('#axioms-check'), btnUni = $('#axioms-uniform'), btnBad = $('#axioms-bad');
+  const btnUni = $('#axioms-uniform'), btnBad = $('#axioms-bad');
 
   function parseE(s){
     return s.split(',').map(t=>t.trim()).filter(Boolean);
@@ -213,7 +212,8 @@ window.MVKatexMacros={
       : 'verdict: NOT a matroid — fix the failing axiom above.');
     out.textContent = lines.join('\n');
   }
-  btnCheck.addEventListener('click', runCheck);
+  Ein.addEventListener('input', runCheck);
+  Iin.addEventListener('input', runCheck);
   btnUni.addEventListener('click', ()=>{
     Ein.value = 'a,b,c,d';
     Iin.value = '{}\n{a}\n{b}\n{c}\n{d}\n{a,b}\n{a,c}\n{a,d}\n{b,c}\n{b,d}\n{c,d}';
@@ -264,9 +264,8 @@ This <strong>rank function</strong> $r : 2^E \to \mathbb{Z}_{\ge 0}$ is the seco
   <div class="row">
     <label for="bases-S">test subset $S$ (subset of $\{1,\ldots,n\}$)</label>
     <input type="text" id="bases-S" value="1,3" style="min-width:160px">
-    <button id="bases-render">update</button>
   </div>
-  <svg id="bases-svg" viewBox="0 0 620 280" width="620" height="280"><title>Bases &amp; rank explorer</title></svg>
+  <svg id="bases-svg" viewBox="0 0 620 280" width="620" height="280" role="img" aria-label="Bases &amp; rank explorer"></svg>
   <div class="readout" id="bases-out"></div>
   <div class="small">$U_{r,n}$ is the matroid where every $r$-subset of $\{1,\ldots,n\}$ is a basis. The rank $r(S) = \min(|S|, r)$. Submodularity: $r(S \cup T) + r(S \cap T) \le r(S) + r(T)$ for every pair.</div>
 </div>
@@ -283,7 +282,7 @@ This <strong>rank function</strong> $r : 2^E \to \mathbb{Z}_{\ge 0}$ is the seco
 (function(){
   const nIn = $('#bases-n'), rIn = $('#bases-r');
   const nv = $('#bases-nv'), rv = $('#bases-rv');
-  const Sin = $('#bases-S'), btn = $('#bases-render');
+  const Sin = $('#bases-S');
   const svg = $('#bases-svg'), out = $('#bases-out');
 
   function combos(arr, k){
@@ -385,8 +384,7 @@ This <strong>rank function</strong> $r : 2^E \to \mathbb{Z}_{\ge 0}$ is the seco
 
   nIn.addEventListener('input', render);
   rIn.addEventListener('input', render);
-  btn.addEventListener('click', render);
-  Sin.addEventListener('change', render);
+  Sin.addEventListener('input', render);
   render();
 })();
 </script>
@@ -423,7 +421,7 @@ This <strong>rank function</strong> $r : 2^E \to \mathbb{Z}_{\ge 0}$ is the seco
 
 <div class="widget" id="w-graph">
   <div class="hd"><div class="ttl">Graphic matroid: forests &amp; cycles</div><div class="hint">click an edge to add or remove it from $F$; the widget reports independence &amp; rank</div></div>
-  <svg id="graph-svg" viewBox="0 0 620 320" width="620" height="320"><title>Graphic matroid: forests and cycles</title></svg>
+  <svg id="graph-svg" viewBox="0 0 620 320" width="620" height="320" role="group" aria-label="Graphic matroid: forests and cycles"></svg>
   <div class="row">
     <button id="graph-clear">clear $F$</button>
     <button id="graph-spanning">find a spanning tree</button>
@@ -436,7 +434,7 @@ This <strong>rank function</strong> $r : 2^E \to \mathbb{Z}_{\ge 0}$ is the seco
 
 <div class="widget" id="w-graphic-matroid">
   <div class="hd"><div class="ttl">Build the graph — the graphic matroid M(G)</div><div class="hint">click empty space to add a vertex, drag vertex&rarr;vertex to toggle an edge, click a vertex to delete it; the cycle you just closed glows pink — a circuit — and the readout tracks rank $n-c$, nullity, and the basis count by matrix-tree. Add the second diagonal to reach $K_4$ and check the quiz&rsquo;s 16 bases live</div></div>
-  <svg id="graphic-matroid-svg" viewBox="0 0 640 360" width="640" height="360" style="touch-action:none;cursor:pointer"><title>An editable graph whose graphic-matroid rank, nullity, basis count (matrix-tree theorem), and freshly-closed circuits recompute on every edit</title></svg>
+  <svg id="graphic-matroid-svg" viewBox="0 0 640 360" width="640" height="360" style="touch-action:none;cursor:pointer" role="group" aria-label="An editable graph whose graphic-matroid rank, nullity, basis count (matrix-tree theorem), and freshly-closed circuits recompute on every edit"></svg>
   <div class="row">
     <button id="w-graphic-matroid-reset" type="button">↺ Reset</button>
   </div>
@@ -730,7 +728,7 @@ That is, $\operatorname{cl}(S)$ contains every element that contributes nothing 
     <button id="flats-next">next</button>
     <span id="flats-step" class="readout" style="min-width:120px;flex:0 0 auto">rank 0</span>
   </div>
-  <svg id="flats-svg" viewBox="0 0 620 320" width="620" height="320"><title>Flats of $M(K_4)$</title></svg>
+  <svg id="flats-svg" viewBox="0 0 620 320" width="620" height="320" role="img" aria-label="Flats of M(K_4)"></svg>
   <div class="readout" id="flats-out"></div>
   <div class="small">In the graphic matroid $M(G)$, flats correspond to edge sets closed under "complete-the-cycle." Rank-$0$ flat: $\emptyset$. Rank-$1$ flats: each single edge (a "point"). Rank-$2$ flats: the "triangles" — the three edges of any $K_3$ subgraph — plus the disjoint pairs of edges, all closed. Rank-$3$ flat: $E$ itself.</div>
 </div>
@@ -855,7 +853,7 @@ Spanning trees of $G$ are in bijection with spanning trees of $G^*$ via edge-com
     <button id="dual-uni" class="active">$U_{2,4}$</button>
     <button id="dual-k4mt">$M(K_4)$ minus an edge</button>
   </div>
-  <svg id="dual-svg" viewBox="0 0 620 280" width="620" height="280"><title>Dual matroid explorer</title></svg>
+  <svg id="dual-svg" viewBox="0 0 620 280" width="620" height="280" role="img" aria-label="Dual matroid explorer"></svg>
   <div class="readout" id="dual-out"></div>
   <div class="small">For $U_{r,n}$ the dual is $U_{n-r,n}$ (uniform matroids are self-dual under "complement"). For graphic matroids the dual is graphic iff the underlying graph is planar.</div>
 </div>
@@ -1024,7 +1022,7 @@ Spanning trees of $G$ are in bijection with spanning trees of $G^*$ via edge-com
     <input type="range" id="greedy-w6" min="0" max="10" step="1" value="1">
     <span id="greedy-w6v" class="small" style="min-width:36px">1</span>
   </div>
-  <svg id="greedy-svg" viewBox="0 0 620 320" width="620" height="320"><title>Greedy on $M(K_4)$ vs. a non-matroid</title></svg>
+  <svg id="greedy-svg" viewBox="0 0 620 320" width="620" height="320" role="img" aria-label="Greedy on M(K_4) vs. a non-matroid"></svg>
   <div class="readout" id="greedy-out"></div>
   <div class="small">Left: greedy on the graphic matroid $M(K_4)$ — exhaustively searches all spanning trees and confirms greedy's choice equals the maximum. Right: the same greedy procedure run on the non-matroid family $\mathcal{F} = \{\emptyset, \{e_1\}, \{e_2\}, \{e_3\}, \{e_4\}, \{e_5\}, \{e_6\}, \{e_1,e_2\}, \{e_3,e_4,e_5\}\}$ — greedy commits early and misses the bigger triple.</div>
 </div>
