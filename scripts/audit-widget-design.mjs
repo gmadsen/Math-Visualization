@@ -32,6 +32,8 @@ import { chromium } from 'playwright';
 import { routeOffline } from './lib/offline-katex.mjs';
 import { RANDOM_SEED, seedRandomInitScript } from './lib/seeded-random.mjs';
 import { startStaticServer } from './lib/static-server.mjs';
+import { canvasRecorderInitScript } from './lib/canvas-recorder.mjs';
+import { figureFramesInitScript } from './lib/figure-frames.mjs';
 import { contentInstancesBySlug } from './lib/widget-instances.mjs';
 import { loadContentModel } from './lib/content-model.mjs';
 import {
@@ -344,6 +346,13 @@ function inPageLib() {
       if (!size || !visible(el)) continue;
       sizes.push({ size, t: (el.classList.contains('katex') ? '[formula]' : el.textContent.trim()).slice(0, 40) });
     }
+    // Text drawn on a 2D canvas, from lib/canvas-recorder.mjs: its font size
+    // in bitmap px times the canvas's CSS scale.
+    for (const c of w.querySelectorAll('canvas')) {
+      if (!window.__mvCanvas || window.__mvCanvas.kind(c) !== '2d' || !c.width || !visible(c)) continue;
+      const scale = c.getBoundingClientRect().width / c.width;
+      for (const t of window.__mvCanvas.texts(c)) sizes.push({ size: t.fontPx * scale, t: t.text.trim().slice(0, 40) });
+    }
     if (!sizes.length) return { min: null, under11: 0, under9: 0, n: 0, minText: '' };
     sizes.sort((a, b) => a.size - b.size);
     return { min: Math.round(sizes[0].size * 10) / 10, under11: sizes.filter((s) => s.size < 11).length, under9: sizes.filter((s) => s.size < 9).length, n: sizes.length, minText: sizes[0].t };
@@ -445,49 +454,18 @@ function inPageLib() {
     return { status: 'pointer', x: r.x + r.width / 2, y: r.y + r.height / 2, drag: null }; // figure-click
   }
 
-  // W6 frame: SVG elements of the widget's figures whose screen box pokes more
-  // than 1 px past their figure's frame (the SVG's content box, where the
-  // browser clips), with the facts frameOverflow in lib/widget-design-rules.mjs
-  // needs to judge them. Boxes are px relative to the frame's top-left corner.
-  const noPaint = (p) => !p || p === 'none' || p === 'transparent' || /^rgba\(.*,\s*0\)$/.test(p);
+  // W6 frame: elements of the widget's figures whose screen box pokes more
+  // than 1 px past their figure's frame (SVG elements, HTML labels positioned
+  // over a figure, text drawn on a 2D canvas), with the facts frameOverflow in
+  // lib/widget-design-rules.mjs needs to judge them. Collected by the shared
+  // lib/figure-frames.mjs, installed as an init script before this one.
   function overflow(key) {
-    const w = widget(key);
-    const out = [];
-    const figs = [...w.querySelectorAll('svg')].filter((f) => !f.closest(FORM_SEL) && !(f.parentElement && f.parentElement.closest('svg')) && visible(f));
-    for (const f of figs) {
-      const fr = f.getBoundingClientRect();
-      if (fr.width < 60 || fr.height < 40) continue;
-      const fs = getComputedStyle(f);
-      const px = (k) => parseFloat(fs[k]) || 0;
-      const x0 = fr.left + px('borderLeftWidth') + px('paddingLeft');
-      const y0 = fr.top + px('borderTopWidth') + px('paddingTop');
-      const W = fr.right - px('borderRightWidth') - px('paddingRight') - x0;
-      const H = fr.bottom - px('borderBottomWidth') - px('paddingBottom') - y0;
-      const r1 = (x) => Math.round(x * 2) / 2;
-      for (const el of f.querySelectorAll('text, circle, ellipse, rect, polygon, path, line, polyline, image, use')) {
-        if (out.length >= 300) break;
-        const r = el.getBoundingClientRect();
-        if (!r.width && !r.height) continue;
-        const box = { l: r1(r.left - x0), t: r1(r.top - y0), r: r1(r.right - x0), b: r1(r.bottom - y0) };
-        if (box.l >= -1 && box.t >= -1 && box.r <= W + 1 && box.b <= H + 1) continue;
-        let clipped = false;
-        for (let e = el; e && e !== f; e = e.parentElement) {
-          const es = getComputedStyle(e);
-          if ((e !== el && e.tagName === 'svg' && es.overflow !== 'visible') || es.clipPath !== 'none' || e.hasAttribute('mask') || (es.maskImage && es.maskImage !== 'none')) { clipped = true; break; }
-        }
-        const s = getComputedStyle(el);
-        const tag = el.tagName;
-        const painted = tag === 'image' || tag === 'use'
-          || (!noPaint(s.fill) && +s.fillOpacity > 0) || (!noPaint(s.stroke) && +s.strokeOpacity > 0 && parseFloat(s.strokeWidth) > 0);
-        out.push({
-          tag, text: tag === 'text' ? el.textContent.replace(/\s+/g, ' ').trim().slice(0, 40) : '',
-          box, frame: { w: r1(W), h: r1(H) },
-          visible: el.checkVisibility({ opacityProperty: true, visibilityProperty: true }),
-          painted, clipped, inDefs: !!el.closest('defs, clipPath, mask, marker, pattern, symbol'),
-        });
-      }
-    }
-    return out;
+    return window.__mvFigureFrames(widget(key)).recs;
+  }
+  // Canvases in the widget whose drawing the checks cannot read (WebGL, or 2D
+  // drawn before the recorder could see it): listed, never counted clean.
+  function unjudgedCanvases(key) {
+    return window.__mvFigureFrames(widget(key)).unjudged;
   }
 
   // Drive control i to its n-th extreme state for the W6 frame check: a slider
@@ -528,7 +506,7 @@ function inPageLib() {
   function scrollTo(key) { const w = widget(key); if (w) w.scrollIntoView({ block: 'start' }); }
   function settle(ms) { return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, ms)))); }
 
-  window.__wda = { count, scrollTo, settle, snapshot, inventory, act, fonts, overflow, extreme };
+  window.__wda = { count, scrollTo, settle, snapshot, inventory, act, fonts, overflow, unjudgedCanvases, extreme };
 }
 
 // ---------------------------------------------------------------------------
@@ -582,9 +560,15 @@ async function auditWidget(page, key) {
       frameCands.push({ state, rec });
     }
   };
+  const unjudged = new Map();
+  const noteUnjudged = async () => {
+    const xs = await page.evaluate((k) => window.__wda.unjudgedCanvases(k), key).catch(() => []);
+    for (const c of xs) unjudged.set(`${c.id}|${c.kind}|${c.w}x${c.h}`, c);
+  };
   const s0 = await page.evaluate((k) => window.__wda.snapshot(k), key);
   record(s0);
   await grab('load');
+  await noteUnjudged();
   await page.waitForTimeout(STABILITY_MS);
   const s1 = await page.evaluate((k) => window.__wda.snapshot(k), key);
   const animated = !sameSnap(s0, s1);
@@ -643,6 +627,7 @@ async function auditWidget(page, key) {
   // A widget that changes on its own makes "nothing changed" unprovable.
   if (animated) for (const c of controls) if (c.status === 'dead') { c.status = 'unknown'; c.why = 'animated'; }
 
+  await noteUnjudged();
   const after = await page.evaluate((k) => window.__wda.inventory(k), key);
   // Labels drawn only in later states count too: keep the smaller measurement.
   const fontsAfter = await page.evaluate((k) => window.__wda.fonts(k), key);
@@ -673,6 +658,7 @@ async function auditWidget(page, key) {
     words: inv.words, height: inv.height, marks: inv.marks,
     fontsWide: fontsWideMin,
     frameCands,
+    unjudgedCanvases: [...unjudged.values()],
   };
 }
 
@@ -684,6 +670,8 @@ async function auditPage(browser, origin, slug) {
   try {
     const external = await routeOffline(context, origin);
     await context.addInitScript(seedRandomInitScript, RANDOM_SEED);
+    await context.addInitScript(canvasRecorderInitScript);
+    await context.addInitScript(figureFramesInitScript);
     await context.addInitScript(inPageLib);
     context.on('page', (p) => { if (page && p !== page) p.close().catch(() => {}); });
     page = await context.newPage();
@@ -777,6 +765,7 @@ function measure(w) {
     exercised: w.exercised,
     gesture,
     frameCut: frameCuts(w.frameCands || []),
+    notJudged: w.unjudgedCanvases || [],
   };
   m.failures = widgetFailures(m);
   m.score = m.failures.length;
@@ -790,8 +779,8 @@ const TRUST = [
   ['W1 hint', 'Sees whether a `.hint` line is present and visible and counts its words (facts). The action / look-for cue is a keyword heuristic over a fixed verb list: a hint phrased as "the kernel turns yellow when…" has no cue by this test even if it tells the reader what to watch, and "step" in "step 3 of 5" counts as a verb.'],
   ['W4 readout', 'Counts `.readout`, `output`, `[aria-live]`, `.note`, `.ok` and `.bad` elements (outermost only) — the classes the template and AGENTS.md name; text panels with other classes are not seen, nor is text inside `<pre>` (the two `<pre class="readout">` in the corpus are code-cell outputs). KaTeX formulas count as one word each. "Changed" means the text differed in any state the driver produced; a readout that changes only under an input the driver did not try (a specific drag, typing) is reported as unchanging.'],
   ['W5 untypeset maths', 'Pattern match over visible text outside KaTeX (patterns in lib/widget-design-rules.mjs, unit-tested against prose). Sees HTML and SVG text after load and after the interactions; does not see text in states the driver never reached, tooltips, or maths drawn as canvas pixels.'],
-  ['W6 label size', 'Smallest rendered font size: computed font-size for HTML, font-size × the SVG\'s screen scale for SVG `<text>` (glyph size as drawn, independent of which letters a label has, unlike a bounding box). KaTeX is measured at its root; subscripts inside formulas and `<tspan>` size changes are not counted as labels. Canvas text is invisible to this check.'],
-  ['W6 frame', 'An SVG `<text>` (a label) or a circle, ellipse, rect, polygon, path, line, polyline, image or use (a mark) in a widget figure counts as cut off when its screen box extends past the SVG\'s content box (where the browser clips) by more than ' + THRESHOLDS.cutLabelPx + ' px, measured at load, after each control action, and in an extra pass that puts every slider and number field at its minimum and maximum, every select through its options (up to 12) and clicks each stepping button ("next", "step", "▶", …) up to ten times. Never counted: elements that are invisible (display:none, visibility:hidden, opacity 0 on themselves or an ancestor), unpainted (no fill and no stroke, or fully transparent), inside defs/clipPath/mask/marker/pattern/symbol, or under a clip-path, mask or nested `<svg>`. Marks are judged leniently: a path, line or shape spanning more than ' + Math.round(THRESHOLDS.longMarkShare * 100) + '% of the frame in either direction (a curve or axis running off the plot), a rect covering ' + Math.round(THRESHOLDS.backgroundShare * 100) + '% of the frame (a background), and a mark with less than ' + Math.round(THRESHOLDS.cutMarkShare * 100) + '% of its box outside are not counted, and ' + THRESHOLDS.patternMarks + ' or more cut-off marks of one tag in a widget (a lattice, tiling, point cloud or heat-map the frame crops) are counted apart in the breakdown, not judged. A `<text>` box is its font\'s em box, a little taller than the glyphs. Not seen: canvas drawing, HTML labels laid over a figure, states reached only by dragging a specific handle or by combining controls, animation frames other than the one sampled.'],
+  ['W6 label size', 'Smallest rendered font size: computed font-size for HTML, font-size × the SVG\'s screen scale for SVG `<text>` (glyph size as drawn, independent of which letters a label has, unlike a bounding box). KaTeX is measured at its root; subscripts inside formulas and `<tspan>` size changes are not counted as labels. Text drawn on a 2D canvas (`fillText` / `strokeText`, recorded by lib/canvas-recorder.mjs as the page draws) counts at its font size × the canvas\'s CSS scale; text inside a WebGL scene, or drawn as a path or a pre-rendered image, is not seen.'],
+  ['W6 frame', 'An SVG `<text>` (a label) or a circle, ellipse, rect, polygon, path, line, polyline, image or use (a mark) in a widget figure counts as cut off when its screen box extends past the SVG\'s content box (where the browser clips) by more than ' + THRESHOLDS.cutLabelPx + ' px, measured at load, after each control action, and in an extra pass that puts every slider and number field at its minimum and maximum, every select through its options (up to 12) and clicks each stepping button ("next", "step", "▶", …) up to ten times. Never counted: elements that are invisible (display:none, visibility:hidden, opacity 0 on themselves or an ancestor), unpainted (no fill and no stroke, or fully transparent), inside defs/clipPath/mask/marker/pattern/symbol, or under a clip-path, mask or nested `<svg>`. Marks are judged leniently: a path, line or shape spanning more than ' + Math.round(THRESHOLDS.longMarkShare * 100) + '% of the frame in either direction (a curve or axis running off the plot), a rect covering ' + Math.round(THRESHOLDS.backgroundShare * 100) + '% of the frame (a background), and a mark with less than ' + Math.round(THRESHOLDS.cutMarkShare * 100) + '% of its box outside are not counted, and ' + THRESHOLDS.patternMarks + ' or more cut-off marks of one tag in a widget (a lattice, tiling, point cloud or heat-map the frame crops) are counted apart in the breakdown, not judged. A `<text>` box is its font\'s em box, a little taller than the glyphs. **HTML labels** positioned over a figure (an element with text of its own, not in an `<svg>`, taken out of flow by position absolute/fixed inside the nearest container that also holds an `<svg>` or `<canvas>` — JSXGraph\'s and Three.js CSS2DRenderer\'s labels; a KaTeX formula counts once) are judged against the figure they overlap most (or, overlapping none, the figure whose own wrapper holds them) by the same ' + THRESHOLDS.cutLabelPx + ' px rule: cut off when a container clips them, "spilling" when none does and they are drawn outside the frame over whatever is next to it; both fail W6. **Canvas text**: every `fillText` / `strokeText` on a 2D canvas is recorded as the page draws (string, em box after the transform, font size, paint) by an init script installed before the page\'s scripts; a later clearRect, opaque fillRect, putImageData or reset() covering a record\'s box, or a resize, drops it, so the records are what the canvas shows now. A record past the bitmap is a cut-off label (a canvas clips at its bitmap). **Not judged, and listed** under "Canvases not judged": WebGL canvases (text in a scene is pixels) and 2D canvases whose context the recorder did not see. Not seen at all: text drawn on a 2D canvas as a path or a pre-rendered image, or on an OffscreenCanvas; HTML labels that stay in normal flow; states reached only by dragging a specific handle or by combining controls; animation frames other than the one sampled.'],
   ['W7 dead controls', 'A control is dead when exercising it twice (once more after another control moved the widget) changed nothing in the widget\'s DOM text, attributes, SVG geometry or canvas pixels (64×48 downsample), excluding the controls themselves. Widgets that change on their own are not judged. Only buttons, sliders, selects, checkboxes, number inputs and drag handles with their own pointer listener are scored (a handle is dragged 40×25 px, then 120×80 px the other way, so one that snaps to a coarse lattice still moves); figure-level gestures are guessed (drag from the middle, click at one point) and never scored dead. Not called dead: hidden controls, controls in widgets that change on their own, share/copy/export-style buttons, undo-style buttons (reset, clear, back, …: the driver cannot reliably build a state for them to undo), and number inputs (and selects in widgets that have a button) that may only take effect when a button is pressed. A control whose response comes later than 1.5 s, or lands outside its widget, is reported dead.'],
   ['W7 dead start', 'Heuristic: the widget\'s largest SVG has at most one visible mark (background rects excluded), or its largest canvas is a single colour, after the widget is scrolled into view.'],
   ['W9 gesture', 'Classification only, not scored: "pointer" when a figure or any element inside it has a pointer/mouse/touch or click listener (recorded by wrapping addEventListener before page scripts run, plus on* properties) or a grab/move cursor. Listeners attached to document or window and delegated to the figure are not seen.'],
@@ -841,14 +830,16 @@ function buildReport(results, meta, sectionOf) {
   const fn = ws.filter((w) => w.fontsNarrow && w.fontsNarrow.min != null);
   L.push(`- **W6** at 1280 px: smallest text < 11 px in ${fw.filter((w) => w.fontsWide.min < 11).length} widgets, < 9 px in ${fw.filter((w) => w.fontsWide.min < 9).length}; ${fw.reduce((n, w) => n + w.fontsWide.under11, 0)} text elements under 11 px, ${fw.reduce((n, w) => n + w.fontsWide.under9, 0)} under 9 px. At 390 px (every widget, not a sample): < 11 px in ${fn.filter((w) => w.fontsNarrow.min < 11).length} widgets, < 9 px in ${fn.filter((w) => w.fontsNarrow.min < 9).length}; ${fn.reduce((n, w) => n + w.fontsNarrow.under11, 0)} elements under 11 px, ${fn.reduce((n, w) => n + w.fontsNarrow.under9, 0)} under 9 px.`);
   const cutL = (w, load) => w.m.frameCut.labels.filter((e) => !load || e.state === 'load').length;
-  L.push(`- **W6 frame**: label cut off by its figure's frame in ${sub((w) => cutL(w, true) > 0)} widgets at load, ${sub((w) => cutL(w, false) > 0)} in any state reached (${ws.reduce((n, w) => n + cutL(w, false), 0)} labels, ${ws.reduce((n, w) => n + w.m.frameCut.labels.filter((e) => e.whole).length, 0)} of them wholly outside); a mark cut off in ${sub((w) => w.m.frameCut.marks.length > 0)} widgets (${sub((w) => w.m.frameCut.labels.length === 0 && w.m.frameCut.marks.length > 0)} with no label cut off); not judged, a pattern of ${THRESHOLDS.patternMarks}+ cut-off marks of one tag cropped by the frame in ${sub((w) => w.m.frameCut.patternMarks > 0)} widgets.`);
+  L.push(`- **W6 frame**: label cut off by its figure's frame in ${sub((w) => cutL(w, true) > 0)} widgets at load, ${sub((w) => cutL(w, false) > 0)} in any state reached (${ws.reduce((n, w) => n + cutL(w, false), 0)} labels, ${ws.reduce((n, w) => n + w.m.frameCut.labels.filter((e) => e.whole).length, 0)} of them wholly outside); a mark cut off in ${sub((w) => w.m.frameCut.marks.length > 0)} widgets (${sub((w) => w.m.frameCut.labels.length === 0 && w.m.frameCut.marks.length > 0)} with no label cut off); not judged, a pattern of ${THRESHOLDS.patternMarks}+ cut-off marks of one tag cropped by the frame in ${sub((w) => w.m.frameCut.patternMarks > 0)} widgets. Labels by kind: ${countBy(ws.flatMap((w) => w.m.frameCut.labels.map((e) => ({ text: 'SVG text', 'html-text': 'HTML label', 'canvas-text': 'canvas text' })[e.tag] + (e.spills ? ' (spilling, not clipped)' : ''))))}.`);
+  L.push(`- **Not judged**: ${sub((w) => w.m.notJudged.length > 0)} widgets have a canvas whose drawing no check can read (by kind: ${countBy(ws.flatMap((w) => w.m.notJudged.map((c) => c.kind)))}); their W6 results cover everything but that canvas's own pixels. Listed under "Canvases not judged", not counted clean.`);
   const ctl = ws.flatMap((w) => w.m.controls);
   L.push(`- **W7**: ${ctl.filter((c) => c.status === 'dead').length} dead controls in ${sub((w) => w.m.controls.some((c) => c.status === 'dead'))} widgets (by kind: ${countBy(ctl.filter((c) => c.status === 'dead').map((c) => c.kind))}); dead start ${sub((w) => w.m.deadStart)}. Control outcomes: ${countBy(ctl.map((c) => c.status))}. Widgets that change on their own (controls not judged): ${sub((w) => w.animated)}. Figure-level gestures that produced no change (not scored): ${ws.flatMap((w) => w.controls).filter((c) => (c.kind === 'figure' || c.kind === 'figure-click') && c.status === 'dead').length}.`);
   L.push(`- **W9** (not scored): ${countBy(ws.map((w) => w.m.gesture))}.`);
   L.push(`- **W11**: widgets with unnamed form controls ${sub((w) => w.m.unnamedControls > 0)} (${ws.reduce((n, w) => n + w.m.unnamedControls, 0)} controls); with figures lacking a text alternative ${sub((w) => w.m.figuresWithoutAlt > 0)}. Drag handles not keyboard-focusable: ${ctl.filter((c) => c.kind === 'handle' && !c.focusable).length} of ${ctl.filter((c) => c.kind === 'handle').length}.`);
   L.push(`- **W12**: ${sub((w) => w.m.shouted.length > 0)} widgets. Most frequent: ${topCounts(ws.flatMap((w) => w.m.shouted), 15)}.`);
   L.push(`- **Size**: controls per widget median ${median(ws.map((w) => w.controls.length))} (max ${Math.max(0, ...ws.map((w) => w.controls.length))}); rendered height median ${median(ws.map((w) => w.height))} px (> 900 px: ${sub((w) => w.height > 900)}); visible words median ${median(ws.map((w) => w.words))} (> 300: ${sub((w) => w.words > 300)}).`);
-  L.push(`- Score distribution: ${[0, 1, 2, 3, 4, 5, 6, 7].map((s) => `${s}: ${sub((w) => w.m.score === s)}`).join(', ')}.`, '');
+  const unjudgedClean = sub((w) => w.m.score === 0 && w.m.notJudged.length > 0);
+  L.push(`- Score distribution: ${[0, 1, 2, 3, 4, 5, 6, 7].map((s) => `${s}: ${sub((w) => w.m.score === s)}`).join(', ')}${unjudgedClean ? ` (${unjudgedClean} of the score-0 widgets have a canvas not judged, so are not known clean)` : ''}.`, '');
 
   // Worst widgets.
   const worstW = [...all].sort((a, b) => b.w.m.score - a.w.m.score || b.w.words - a.w.words).slice(0, 25);
@@ -888,6 +879,16 @@ function buildReport(results, meta, sectionOf) {
     L.push(`| ${esc(s)} | ${ps.length} | ${wsx.length} | ${(wsx.reduce((n, w) => n + w.m.score, 0) / (wsx.length || 1)).toFixed(2)} | ${RULES.map(rate).join(' | ')} |`);
   }
   L.push('');
+
+  // 4. What could not be looked at.
+  const unseen = all.filter(({ w }) => w.m.notJudged.length);
+  if (unseen.length) {
+    L.push('## Canvases not judged', '');
+    L.push('Canvases whose drawing no check can read: text in a WebGL scene is pixels, and a 2D canvas drawn without the recorder (lib/canvas-recorder.mjs) hides its text draws. Labels on such a figure are checkable only as HTML overlays.', '');
+    L.push('| Page | Widget | Canvas | Kind | Size (px) |', '|---|---|---|---|---|');
+    for (const { page, w } of unseen) for (const c of w.m.notJudged) L.push(`| ${page} | ${esc(w.id || '#' + w.key)} | ${esc(c.id || '(no id)')} | ${c.kind} | ${c.w}×${c.h} |`);
+    L.push('');
+  }
 
   // 5. Trust.
   L.push('## How far to trust this', '');

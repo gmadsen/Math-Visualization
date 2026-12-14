@@ -158,9 +158,13 @@ export function readoutStats(states) {
  * W6 frame: is one SVG element cut off by its figure's frame? Returns null, or
  * { kind: 'label' | 'mark', out, whole } with out the rendered px past the frame.
  *
- * rec = { tag, text, box: {l, t, r, b}, frame: {w, h}, visible, painted, clipped, inDefs }
- * box is the element's screen box in px relative to the frame's top-left corner
- * (the SVG's content box, which is what the browser clips to). visible: not
+ * rec = { tag, text, box: {l, t, r, b}, frame: {w, h}, visible, painted, clipped, inDefs, spills? }
+ * tag is the SVG element's tag, 'html-text' for an HTML label positioned over
+ * the figure, or 'canvas-text' for text drawn on a 2D canvas (see
+ * lib/figure-frames.mjs). box is the element's screen box in px relative to the
+ * frame's top-left corner (the SVG's or canvas's content box, which is what the
+ * browser clips to). spills: an HTML label no container clips, so it is drawn
+ * outside the frame rather than cut there; reported all the same. visible: not
  * display:none, visibility:hidden or opacity 0 (itself or an ancestor). painted:
  * a fill or stroke that is not none or fully transparent. clipped: a clip-path,
  * mask or nested <svg> between it and the figure. inDefs: inside defs, clipPath,
@@ -170,15 +174,18 @@ export function readoutStats(states) {
  * paths and shapes spanning a large part of the frame (curves and axes that run
  * off the plot area), background rects, and marks mostly inside are not.
  */
+const LABEL_TAGS = new Set(['text', 'html-text', 'canvas-text']);
+
 export function frameOverflow(rec, t = THRESHOLDS) {
   if (!rec.visible || !rec.painted || rec.clipped || rec.inDefs) return null;
   const { l, t: top, r, b } = rec.box;
   const { w, h } = rec.frame;
   const out = Math.max(-l, r - w, -top, b - h);
   const whole = r <= 0 || l >= w || b <= 0 || top >= h;
-  if (rec.tag === 'text') {
+  if (LABEL_TAGS.has(rec.tag)) {
     if (!rec.text || !rec.text.trim()) return null;
-    return out > t.cutLabelPx ? { kind: 'label', out: Math.round(out), whole } : null;
+    if (out <= t.cutLabelPx) return null;
+    return rec.spills ? { kind: 'label', out: Math.round(out), whole, spills: true } : { kind: 'label', out: Math.round(out), whole };
   }
   if (out <= t.cutMarkPx) return null;
   const bw = r - l, bh = b - top;
@@ -206,9 +213,10 @@ export function frameCuts(cands, t = THRESHOLDS) {
   for (const { state, rec } of cands) {
     const v = frameOverflow(rec, t);
     if (!v) continue;
-    const id = rec.tag === 'text' ? `text|${rec.text}` : `${rec.tag}|${(rec.text || '')}|${[rec.box.l, rec.box.t].map((x) => Math.round(x / 8)).join(',')}`;
+    const id = LABEL_TAGS.has(rec.tag) ? `${rec.tag}|${rec.text}` : `${rec.tag}|${(rec.text || '')}|${[rec.box.l, rec.box.t].map((x) => Math.round(x / 8)).join(',')}`;
     const prev = by.get(id);
     const e = { kind: v.kind, tag: rec.tag, text: (rec.text || '').slice(0, 40), out: v.out, whole: v.whole, state };
+    if (v.spills) e.spills = true;
     if (!prev) by.set(id, e);
     else {
       if (state === 'load') prev.state = 'load';
@@ -256,7 +264,9 @@ export function widgetFailures(m, t = THRESHOLDS) {
   if (m.minFontPx != null && m.minFontPx < t.minFontPx) w6.push(`smallest text ${m.minFontPx.toFixed(1)} px`);
   const cut = m.frameCut || { labels: [], marks: [] };
   const where = (xs) => (xs.some((x) => x.state === 'load') ? 'at load' : 'after controls');
-  if (cut.labels.length) w6.push(`${cut.labels.length} label(s) cut off by the figure's frame ${where(cut.labels)}`);
+  const cutLabels = cut.labels.filter((x) => !x.spills), spilt = cut.labels.filter((x) => x.spills);
+  if (cutLabels.length) w6.push(`${cutLabels.length} label(s) cut off by the figure's frame ${where(cutLabels)}`);
+  if (spilt.length) w6.push(`${spilt.length} label(s) spilling out of the figure's frame ${where(spilt)}`);
   if (cut.marks.length) w6.push(`${cut.marks.length} mark(s) cut off by the figure's frame ${where(cut.marks)}`);
   if (w6.length) out.push({ rule: 'W6', why: w6.join('; ') });
 

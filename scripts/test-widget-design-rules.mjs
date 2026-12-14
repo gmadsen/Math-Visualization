@@ -217,6 +217,38 @@ test('widgetFailures: a cut-off label or mark fails W6, with where it was seen',
   assert.deepEqual(g, [{ rule: 'W6', why: "smallest text 9.5 px; 1 mark(s) cut off by the figure's frame at load" }]);
 });
 
+test('frameOverflow: an HTML label over a figure is judged like an SVG label; one its container lets spill says so', () => {
+  const html = (box, extra) => rec('html-text', box, { text: 'tangent at a', ...extra });
+  assert.equal(frameOverflow(html({ l: 500, t: 100, r: 602, b: 114 })), null);
+  assert.deepEqual(frameOverflow(html({ l: 520, t: 100, r: 617, b: 114 })), { kind: 'label', out: 17, whole: false });
+  assert.deepEqual(frameOverflow(html({ l: 520, t: 100, r: 617, b: 114 }, { spills: true })), { kind: 'label', out: 17, whole: false, spills: true });
+  assert.equal(frameOverflow(html({ l: 520, t: 100, r: 617, b: 114 }, { clipped: true })), null);
+  assert.equal(frameOverflow(html({ l: 520, t: 100, r: 617, b: 114 }, { text: ' ' })), null);
+});
+
+test('frameOverflow: text drawn on a canvas past its bitmap is a cut-off label', () => {
+  const cv = (box) => rec('canvas-text', box, { text: '10³' });
+  assert.equal(frameOverflow(cv({ l: 570, t: 280, r: 600, b: 298 })), null);
+  assert.deepEqual(frameOverflow(cv({ l: 585, t: 280, r: 615, b: 298 })), { kind: 'label', out: 15, whole: false });
+  assert.deepEqual(frameOverflow(cv({ l: 610, t: 280, r: 640, b: 298 })), { kind: 'label', out: 40, whole: true });
+});
+
+test('frameCuts: HTML and canvas labels are kept apart from SVG labels of the same text, and carry spills', () => {
+  const box = { l: 590, t: 10, r: 640, b: 24 };
+  const cuts = frameCuts([
+    { state: 'load', rec: rec('text', box, { text: 'a' }) },
+    { state: 'load', rec: rec('html-text', box, { text: 'a', spills: true }) },
+    { state: 'load', rec: rec('canvas-text', box, { text: 'a' }) },
+  ]);
+  assert.deepEqual(cuts.labels.map((e) => [e.tag, e.spills]), [['text', undefined], ['html-text', true], ['canvas-text', undefined]]);
+});
+
+test('widgetFailures: a label spilling out of an unclipped figure is named apart from cut-off ones', () => {
+  const lab = { kind: 'label', tag: 'html-text', text: 'q', out: 9, whole: false, state: 'load' };
+  const f = widgetFailures({ ...clean, frameCut: { labels: [lab, { ...lab, text: 'r', spills: true }], marks: [] } });
+  assert.deepEqual(f, [{ rule: 'W6', why: "1 label(s) cut off by the figure's frame at load; 1 label(s) spilling out of the figure's frame at load" }]);
+});
+
 // The audit is advisory and no rebuild step runs it, so nothing else notices if it stops parsing.
 test('audit-widget-design.mjs parses', () => {
   const script = fileURLToPath(new URL('./audit-widget-design.mjs', import.meta.url));
