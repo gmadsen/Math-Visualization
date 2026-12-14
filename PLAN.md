@@ -30,7 +30,7 @@ Judged sample (2026-12-13; 48 widgets, one per page across all thirteen fields, 
 2. **Rework section by section, by concept.** For each concept decide the representation (P3): keep, repair, redesign on a pattern, or replace with a static figure or worked example. Fewer, better widgets is an acceptable outcome. Presentation repairs (W4, W5, W6, W12, W1) are done on what survives, to the pattern `galois-representations` set. `category-theory` is the worked example: every section reworked on the teaching patterns (design principles T1–T5, shared parts in `widgets/README.md` § "Teaching patterns"). **On hold (decided 2026-12-13) until the textbook reference library is ready**, so that each page's rework checks its mathematics against standard texts in the same pass; no page beyond `category-theory` is to be reworked before then.
 3. **Retire the widget-per-concept metric.** Coverage should ask whether each concept has a representation of a declared kind (P3), not whether a widget exists.
 
-## Web app (not started)
+## Web app (prototype built; no page migrated)
 
 The static site with a server switched on (terms and rules: design principles A1–A7): the static site stays the baseline and every live feature falls back to it. Intended order, each step useful without the next:
 
@@ -42,7 +42,22 @@ The static site with a server switched on (terms and rules: design principles A1
 
 Open: where it is hosted once it is more than the owner's machine.
 
-**Libraries, not hand-drawn figures (decided 2026-12-13).** The "no runtime dependencies, no framework" rule is withdrawn. Drawing, layout and interaction that an established library does well are built on that library, shipped with the site. The candidates are compared on four existing widgets at `lab/drawing-libraries/` (originals beside rebuilds, measurements, a recommendation). Chosen (2026-12-13), subject to the stack: JSXGraph for function plots and geometry, Observable Plot with D3 for statistical plots, tikz-cd built to SVG for static commutative diagrams, Three.js for 3D, and our own small engine for editable diagrams (Cytoscape.js only for large graphs). The stack is settled once the web-app slice (one page through Astro with a Python service) has been run and judged; if it lands on React components, the function-plot choice is looked at again. Whatever is chosen, the cut-off and contrast checks must first learn to see HTML labels, canvas and WebGL: today they pass those figures without looking. The teaching patterns (design principles T1–T5) stay a thin layer of our own on top.
+**Libraries, not hand-drawn figures (decided 2026-12-13).** The "no runtime dependencies, no framework" rule is withdrawn. Drawing, layout and interaction that an established library does well are built on that library, shipped with the site. The candidates are compared on four existing widgets at `lab/drawing-libraries/` (originals beside rebuilds, measurements, a recommendation). Chosen (2026-12-13), subject to the stack: JSXGraph for function plots and geometry, Observable Plot with D3 for statistical plots, tikz-cd built to SVG for static commutative diagrams, Three.js for 3D, and our own small engine for editable diagrams (Cytoscape.js only for large graphs). Figures are not React components, so the function-plot choice stands.
+
+**Stack (decided 2026-12-13 from the prototype in `app/` and `service/`: `category-theory` built by Astro from the content JSON in place, with the reader's history recorded by a service; run it with `docker compose up --build`, see `app/README.md`).**
+
+- **Site: Astro with TypeScript, static output.** Maths is typeset at build time: readable at first paint and with scripts off, and no request to a CDN. Existing pages move with their widgets unchanged (all 14 on the prototype page run as they are); a page's widgets are rewritten only when the page is reworked.
+- **Figures: typed modules on the chosen libraries under our teaching layer, not components of a UI framework.** The one widget rebuilt as a React component took 438 lines against a 73-line script, because it re-made what the shared runtimes already do, and every chosen library is framework-free. This rests on one widget.
+- **App screens (the record, review, the tutor): React components**, loaded only on the pages that have them.
+- **Service: Python (FastAPI, pydantic), SQLite, run with `uv`; packaged with Docker Compose**, listening on the machine only.
+
+Before any page migrates:
+
+1. The quiz and teaching runtimes publish events (answered, mastered, goal met, prediction made). The prototype reads them off the page, which breaks when markup changes.
+2. Pages opened by double-click (`file://`): browsers refuse module scripts there, so a new-style component is drawn but dead while the rest of the page works. Either build components as plain scripts or ship the offline bundle with its own small server; until then a component must show its static form there, not dead controls.
+3. One source for the content schema (the prototype's type schema repeats `schemas/topic-content.schema.json`).
+4. CI and the first-time setup move to Node 22 or later (Astro requires it).
+5. The figure checks see HTML labels, canvas and WebGL (above). Whatever is chosen, the cut-off and contrast checks must first learn to see HTML labels, canvas and WebGL: today they pass those figures without looking. The teaching patterns (design principles T1–T5) stay a thin layer of our own on top.
 
 ## Scaling program
 
