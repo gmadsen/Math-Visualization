@@ -323,7 +323,8 @@ $$X(R) \;=\; \Hom_{\mathrm{CRing}}(\mathbb{Z}[x,y]/(y^2-x^3-1),\, R) \;=\; \{(a,
     }
     // finite field
     const p = res.p;
-    const cell = Math.min(28, Math.floor(220/p));
+    // Grid at most 205 high so the axis caption under it stays in the 260-high frame.
+    const cell = Math.min(28, Math.floor(205/p));
     const gridW = p*cell, gridH = p*cell;
     const ox = 320 - gridW/2, oy = 130 - gridH/2;
     svg.appendChild(SVG('rect',{x:ox,y:oy,width:gridW,height:gridH,fill:'var(--bg)',stroke:'var(--line)'}));
@@ -547,7 +548,7 @@ $$\mathrm{GL}_n \;\cong\; \Spec\mathbb{Z}[x_{11}, \ldots, x_{nn}, t] \big/ (t \c
     <select id="gln-q"><option selected>2</option><option>3</option><option>5</option><option>7</option></select>
     <button id="gln-sample">sample a random matrix</button>
   </div>
-  <svg id="gln-svg" viewBox="0 0 640 200" width="640" height="200" role="img" aria-label="W3 · GL_n(𝔽_q)"></svg>
+  <svg id="gln-svg" viewBox="0 0 640 236" width="640" height="236" role="img" aria-label="W3 · GL_n(𝔽_q)"></svg>
   <div class="readout" id="gln-out"></div>
 </div>
 

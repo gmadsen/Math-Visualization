@@ -240,8 +240,8 @@ $$\mathcal{L} \;=\; \theta^4 \;-\; 5z\, (5\theta + 1)(5\theta + 2)(5\theta + 3)(
   <div class="hd"><div class="ttl">Periods of the mirror quintic</div><div class="hint">Slide $z$ to follow $\Pi_0(z)$ around the moduli space.</div></div>
   <div class="row">
     <label for="pd-z">$z$:</label>
-    <input type="range" id="pd-z" min="-2" max="2" step="0.04" value="-1.6" />
-    <span class="readout" style="min-width:7em;text-align:center" id="pd-z-readout">z = 10^{-1.6}</span>
+    <input type="range" id="pd-z" min="-5" max="-3" step="0.02" value="-4" />
+    <span class="readout" style="min-width:7em;text-align:center" id="pd-z-readout">z = −10^−4.00</span>
   </div>
   <svg id="pd-svg" viewBox="0 0 720 220" width="720" height="220" aria-label="Periods of the mirror quintic as functions of z" role="img"></svg>
   <div class="readout" id="pd-readout"></div>
@@ -616,7 +616,7 @@ $$\check\pi \colon Y \;\to\; B, \qquad Y_b \;=\; \Hom(T^3_b, U(1)) \;\cong\; \ch
   function render(){
     while(svg.firstChild) svg.removeChild(svg.firstChild);
     const exp = parseFloat(slider.value);
-    ro.textContent = "z = 10^" + exp.toFixed(2);
+    ro.textContent = "z = −10^" + exp.toFixed(2).replace("-", "−");
     const W = 720, H = 220;
     // axes
     const axx = document.createElementNS("http://www.w3.org/2000/svg", "line");
@@ -630,15 +630,18 @@ $$\check\pi \colon Y \;\to\; B, \qquad Y_b \;=\; \Hom(T^3_b, U(1)) \;\cong\; \ch
     axy.setAttribute("stroke", "var(--line)");
     svg.appendChild(axy);
 
-    // Plot pi0 over log10|z| in [-4, 0]
-    const xMin = -4, xMax = 0;
+    // Plot over log10|z| in [-5, -3], the same range as the slider. The sum converges only for
+    // |z| < 5^-5 (log10 ≈ -3.49); past it a partial sum is meaningless, so nothing is drawn there.
+    const conifoldExp = Math.log10(Math.pow(5, -5));
+    const xMin = -5, xMax = -3;
     const xToPx = e => 60 + ((e - xMin) / (xMax - xMin)) * (W - 100);
     const samples = 80;
     const vals = [];
     for(let i = 0; i <= samples; i++){
       const e = xMin + (xMax - xMin) * (i / samples);
       const z = -Math.pow(10, e); // negative so series converges nicely
-      const v = pi0(z, 30);
+      if(e >= conifoldExp - 0.02) continue;
+      const v = pi0(z, 60);
       vals.push({e, v});
     }
     const finite = vals.filter(p => isFinite(p.v));
@@ -660,21 +663,20 @@ $$\check\pi \colon Y \;\to\; B, \qquad Y_b \;=\; \Hom(T^3_b, U(1)) \;\cong\; \ch
     // marker for current z
     const cx = xToPx(exp);
     const z = -Math.pow(10, exp);
-    const v = pi0(z, 30);
-    if(isFinite(v)){
+    const v = pi0(z, 60);
+    if(exp < conifoldExp - 0.02){
       const cy = yToPx(v);
       const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
       c.setAttribute("cx", cx); c.setAttribute("cy", cy); c.setAttribute("r", 5);
       c.setAttribute("fill", "var(--yellow)");
       svg.appendChild(c);
-      out.textContent = "Pi_0(-10^" + exp.toFixed(2) + ") ≈ " + v.toFixed(4)
-        + "   (sum of (5n)!/(n!)^5 z^n, truncated at n=30)";
+      out.textContent = "Π₀(−10^" + exp.toFixed(2) + ") ≈ " + v.toFixed(4)
+        + "   (sum of (5n)!/(n!)⁵ zⁿ, truncated at n = 60)";
     } else {
-      out.textContent = "Series diverges past the conifold radius |z| = 5^{-5} ≈ 3.2 × 10^{-4}.";
+      out.textContent = "The series diverges for |z| ≥ 5⁻⁵ ≈ 3.2 × 10⁻⁴, the conifold radius: Π₀ continues analytically past it, but not by this sum.";
     }
 
-    // Mark conifold
-    const conifoldExp = Math.log10(Math.pow(5, -5));
+    // Mark the radius of convergence |z| = 5^-5 (the conifold point itself is z = +5^-5, off this negative sweep)
     const cf = document.createElementNS("http://www.w3.org/2000/svg", "line");
     cf.setAttribute("x1", xToPx(conifoldExp)); cf.setAttribute("x2", xToPx(conifoldExp));
     cf.setAttribute("y1", 20); cf.setAttribute("y2", H - 30);
@@ -682,22 +684,23 @@ $$\check\pi \colon Y \;\to\; B, \qquad Y_b \;=\; \Hom(T^3_b, U(1)) \;\cong\; \ch
     cf.setAttribute("stroke-dasharray", "4 3");
     svg.appendChild(cf);
     const cflab = document.createElementNS("http://www.w3.org/2000/svg", "text");
-    cflab.setAttribute("x", xToPx(conifoldExp) + 4);
+    cflab.setAttribute("x", xToPx(conifoldExp) - 4);
+    cflab.setAttribute("text-anchor", "end");
     cflab.setAttribute("y", 32);
     cflab.setAttribute("font-size", 11);
     cflab.setAttribute("fill", "var(--pink)");
-    cflab.textContent = "conifold z = 5^{-5}";
+    cflab.textContent = "|z| = 5⁻⁵ (conifold radius)";
     svg.appendChild(cflab);
 
     // x-axis labels
-    [-4, -3, -2, -1, 0].forEach(e => {
+    [-5, -4, -3].forEach(e => {
       const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
       t.setAttribute("x", xToPx(e));
       t.setAttribute("y", H - 14);
       t.setAttribute("text-anchor", "middle");
       t.setAttribute("font-size", 11);
       t.setAttribute("fill", "var(--mute)");
-      t.textContent = "10^" + e;
+      t.textContent = "10" + (e === -5 ? "⁻⁵" : e === -4 ? "⁻⁴" : "⁻³");
       svg.appendChild(t);
     });
     const xlab = document.createElementNS("http://www.w3.org/2000/svg", "text");

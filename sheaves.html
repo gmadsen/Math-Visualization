@@ -858,7 +858,8 @@ Stalks and filtered colimits commute. This is what lets you compute the stalk of
     svg.appendChild(SVG('line',{x1:tx(u),y1:padT,x2:tx(u),y2:baseY,
       stroke:'var(--yellow)','stroke-width':1.4,'stroke-dasharray':'4 4','opacity':0.55}));
     // stalk label at top
-    svg.appendChild(mkText(tx(u), padT-10, `F_x (stalk at x=${u.toFixed(2)})`, 'var(--yellow)', 11, 'middle','italic'));
+    // Anchored toward the middle near either edge, so the label stays in frame.
+    svg.appendChild(mkText(tx(u), padT-10, `Fₓ (stalk at x = ${u.toFixed(2)})`, 'var(--yellow)', 11, tx(u) > W-100 ? 'end' : tx(u) < 100 ? 'start' : 'middle','italic'));
 
     // Draw domain band for s on the base (yellow) and for t on the base (pink)
     svg.appendChild(SVG('rect',{x:tx(UsDom[0]),y:baseY+28,width:tx(UsDom[1])-tx(UsDom[0]),height:6,
