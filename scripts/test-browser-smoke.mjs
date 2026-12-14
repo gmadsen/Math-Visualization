@@ -14,8 +14,8 @@
 // `--all-pages` adds every other served page (root and sections/): each
 // fails if it throws, logs a console error, or has a failed/external request
 // at load, and each topic page must also pass the checks every topic page
-// passes (KaTeX rendered, no raw TeX, sidetoc and changelog populated); CI
-// runs with it. `--only` picks from all served pages, so any page can be
+// passes (KaTeX rendered, no raw TeX, sidetoc and changelog populated), and
+// each hand-written page the frame check (frameChecks below); CI runs with it. `--only` picks from all served pages, so any page can be
 // checked on its own.
 //
 // Every page also gets the theme check (themeChecks below): text that
@@ -432,9 +432,11 @@ const META_PAGES = [
         shown().first().click()]);
       await page.goBack({ waitUntil: 'load' });
       await page.locator('#tp-q').fill('');
-      // A deep link opens its field.
-      await page.goto(page.url().replace(/#.*$/, '') + '#algebraic-geometry');
-      await page.reload({ waitUntil: 'load' });
+      // A deep link opens its field: a fresh load of the address, through
+      // load() so the theme check after it does not sample the fade-in.
+      const deepUrl = page.url().replace(/#.*$/, '') + '#algebraic-geometry';
+      await page.goto('about:blank');
+      await load(page, deepUrl);
       // This step has failed once in CI on a tree that passed before and after,
       // and not again in 56 local runs: the message says where the page was, so
       // a recurrence shows whether the address or the rail was wrong.
@@ -481,6 +483,27 @@ const META_PAGES = [
       const rows = await page.locator('.sec-row').count();
       assert(rows >= want, `progress shows ${rows} section rows, expected ≥ ${want}`);
       assert((await page.locator('.ribbon').count()) > 0, 'progress shows no achievement ribbons');
+    },
+  },
+  {
+    // A story: its rail lists the essay's sections, and the bar's Contents
+    // button puts the rail away and brings it back, as on a topic page.
+    page: 'capstone-cohomology-story.html',
+    katex: true,
+    check: async (page) => {
+      const rail = page.locator('aside.sidetoc');
+      const links = await rail.locator('a[href^="#"]').count();
+      const sections = await page.locator('main > section[id]:has(> h2)').count();
+      assert(links === sections, `the story's rail lists ${links} sections, the essay has ${sections}`);
+      const toggle = page.locator('nav.toc .sidetoc-drawer-toggle');
+      await toggle.click();
+      await rail.waitFor({ state: 'hidden', timeout: 2000 })
+        .catch(() => { throw new AssertionFailure('Contents did not put the rail away on a story'); });
+      await load(page, page.url());
+      assert(await rail.isHidden(), 'the rail came back on reload after Contents put it away');
+      await toggle.click();
+      await rail.waitFor({ state: 'visible', timeout: 2000 })
+        .catch(() => { throw new AssertionFailure('Contents did not bring the rail back on a story'); });
     },
   },
   {
@@ -613,6 +636,7 @@ const PHONE_VIEWPORT = { width: 390, height: 844 };
 const PHONE_PAGES = [
   { page: 'quantum-information.html', phone: true, check: phoneBarCheck },
   { page: 'pathway.html', phone: true, meta: true, check: pathwayPhoneCheck },
+  { page: 'capstone-bsd-story.html', phone: true, meta: true, check: phoneBarCheck },
 ];
 
 async function phoneBarCheck(page) {
@@ -904,6 +928,23 @@ async function rawTexLeaks(page) {
   });
 }
 
+// A hand-written page (at the root, or a field page under sections/) is held
+// to the topic pages' frame: the same top bar, the body text in Charis SIL,
+// nothing wider than the window, and a rail with links where it has one.
+const handWritten = (p) => !p.includes('/') || p.startsWith('sections/');
+async function frameChecks(page) {
+  const f = await page.evaluate(() => ({
+    bar: !!document.querySelector('nav.toc[aria-label="Notebook"] a.toc-home'),
+    font: getComputedStyle(document.body).fontFamily.split(',')[0].replace(/["']/g, '').trim(),
+    sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
+    rail: document.querySelector('aside.sidetoc') ? document.querySelectorAll('aside.sidetoc a').length : null,
+  }));
+  assert(f.bar, 'no shared top bar (nav.toc[aria-label="Notebook"] with the notebook link)');
+  assert(f.font === 'Charis SIL', `body text is set in ${f.font}, not Charis SIL`);
+  assert(f.sw <= f.cw, `page is ${f.sw}px wide in a ${f.cw}px window`);
+  assert(f.rail === null || f.rail > 0, 'the contents rail is empty');
+}
+
 async function commonChecks(page, { topic, katex }) {
   if (topic || katex) {
     const n = await page.locator('.katex').count();
@@ -1088,6 +1129,7 @@ async function runPage(browser, origin, spec) {
   try {
     await load(page, `${origin}/${spec.page}`);
     if (!spec.loadOnly) await commonChecks(page, { topic: isTopic, katex: spec.katex });
+    if (!isTopic && handWritten(spec.page)) await frameChecks(page);
     if (spec.check) await spec.check(page);
     failures.push(...await themeChecks(page, 'at load', { restore: !!(spec.interact || spec.quiz) }));
     for (const step of spec.interact || []) {

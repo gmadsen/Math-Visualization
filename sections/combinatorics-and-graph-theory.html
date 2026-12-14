@@ -86,8 +86,11 @@
   .card.y{--c:var(--yellow)} .card.b{--c:var(--blue)} .card.g{--c:var(--green)} .card.p{--c:var(--pink)}
   .card.v{--c:var(--violet)} .card.c{--c:var(--cyan)} .card.o{--c:var(--orange)}
   .card:focus-visible{outline:2px solid var(--yellow);outline-offset:5px}
-  .thumb{aspect-ratio:3 / 2;background:var(--inset);border:1px solid var(--line);border-radius:3px;overflow:hidden}
-  .thumb svg{width:100%;height:100%;padding:5% 6%}
+  /* The inset is the thumb's padding, not the drawing's: Firefox leaves an
+     outer <svg>'s own padding out of getScreenCTM, which misplaces every
+     point the theme check (scripts/lib/contrast-check.mjs) tests in it. */
+  .thumb{aspect-ratio:3 / 2;padding:5% 6%;background:var(--inset);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+  .thumb svg{display:block;width:100%;height:100%}
   .card:hover .thumb,.card:focus-visible .thumb{border-color:var(--c)}
   .body{display:flex;flex-direction:column;min-width:0;padding-top:0.55rem}
   .tt,.desc{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}

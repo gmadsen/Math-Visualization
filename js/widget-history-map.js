@@ -266,8 +266,10 @@
         x, y, 'text-anchor':'middle',
         'font-size': cl.small ? 10 : 13,
         'font-weight': cl.small ? 400 : 600,
-        // --map-small-label-opacity: history.html :root (fainter in dark than paper allows)
-        fill:'var(--mute)', opacity: cl.small ? 'var(--map-small-label-opacity, 0.45)' : 0.7,
+        // Ink, faded: var(--mute) at these opacities falls below 3:1 on the
+        // continent fill. --map-small-label-opacity: history.html :root
+        // (fainter in dark than paper allows).
+        fill:'var(--ink)', opacity: cl.small ? 'var(--map-small-label-opacity, 0.45)' : 0.7,
         'letter-spacing': '0.08em'
       });
       t.textContent = cl.name;
