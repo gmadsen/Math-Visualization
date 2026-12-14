@@ -16,11 +16,11 @@
 //       <button class="fig-fit-toggle">           whole figure ⇄ legible size
 //
 // Labels themselves are never enlarged: tried, and a larger label overruns
-// the box or mark it was fitted to. Touch needs no special casing: a plain
-// figure (touch-action auto) pans with a sideways swipe while a vertical one
-// scrolls the page; a figure you drag or rotate declares touch-action:none
-// (the drag engines, make3DDraggable), so the browser hands it the gesture
-// and the reader pans from the rail. Above NARROW_QUERY nothing is touched,
+// the box or mark it was fitted to. A plain figure (touch-action auto) pans
+// with a sideways swipe while a vertical one scrolls the page. A figure you
+// drag or rotate declares touch-action:none (the drag engines,
+// make3DDraggable), so the browser hands it the gesture; it opens in the
+// whole-figure view, and once zoomed in the reader pans from the rail. Above NARROW_QUERY nothing is touched,
 // so desktop rendering is exactly what the page draws.
 (() => {
   const NARROW_QUERY = matchMedia('(max-width: 700px)');
@@ -134,6 +134,12 @@
     return el.parentElement.classList.contains('fig-fit-scroll') ? el.parentElement.parentElement : null;
   }
 
+  function takesDrag(svg) {
+    if (svg.style.touchAction === 'none') return true;
+    for (const el of svg.querySelectorAll('[style]')) if (el.style.touchAction === 'none') return true;
+    return false;
+  }
+
   function fit(svg) {
     let box = boxOf(svg);
     const x = box ? box.firstElementChild.scrollLeft : 0;
@@ -143,6 +149,10 @@
     if (label && label < MIN_LABEL_PX) {
       if (!box) {
         box = wrap(svg);
+        // A figure the reader drags or rotates opens whole: its object is the
+        // point, a zoomed-in half of it is not, and a swipe on it is taken by
+        // the drag, so it could only be panned with the rail.
+        if (takesDrag(svg)) box.classList.add('fig-fit-whole');
         addToggle(box, svg);
       }
       // Labels grow with the figure's width, unless its aspect ratio or a
