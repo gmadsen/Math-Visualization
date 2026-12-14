@@ -72,6 +72,7 @@ const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 //   click: sel          mouse-click a button / element
 //   kselect: true       open the widget's first katex-select (.ks-button)
 //                       dropdown and pick a different option with the mouse
+//   select: sel, value  pick the option `value` of a native <select>
 //   drag: sel, by       mouse-drag from the centre of `sel` (or from the
 //                       fractional point `at` of its box) by [dx, dy] px
 //   clickAt: sel, at    mouse-click at fractional point `at` of sel's box
@@ -129,6 +130,8 @@ const PAGES = [
     interact: [
       { widget: 'w-mobius-drag', drag: '#mobdrag-svg circle[style*="grab"]', by: [-60, 40] },
       { widget: 'w-arithmetic', range: '#w-arithmetic-za' },
+      // The one function on the amplitwist menu with no derivative: the readout says so.
+      { widget: 'w-amp', select: '#amp-fn', value: 'conj', expect: 'Not complex-differentiable' },
     ],
   },
   {
@@ -1070,6 +1073,9 @@ async function interact(page, step) {
     assert(!optLeaks, `${label}: katex-select option shows raw TeX: ${await opt.textContent()}`);
     await opt.click();
     what = 'katex-select option';
+  } else if (step.select) {
+    await widget.locator(step.select).first().selectOption(step.value);
+    what = `select ${step.select} = ${step.value}`;
   } else if (step.drag) {
     const from = await boxPoint(widget.locator(step.drag).first(), step.at);
     const [dx, dy] = step.by;
