@@ -189,6 +189,7 @@ function draw(g){
       else if(!moved && (!tgt||tgt.id===from.id)) delNode(from.id); }
     else if(!moved && !tgt) addNode(pt.x,pt.y);
     from=null; downPt=null; moved=false; render(); });
+  window.addEventListener('pointercancel',function(){ if(rb){ svg.removeChild(rb); rb=null; } from=null; downPt=null; moved=false; });
   const rbn=$('#w-expand-cheeger-reset'); if(rbn) rbn.addEventListener('click',function(){ reset(); render(); });
   reset(); render();
 })();

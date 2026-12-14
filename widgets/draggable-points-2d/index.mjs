@@ -61,7 +61,10 @@ export function renderScript(params) {
     `    if(!pinned) h.addEventListener('pointerdown',function(ev){ ev.preventDefault(); drag=p; h.style.cursor='grabbing'; try{h.setPointerCapture(ev.pointerId);}catch(e){} });\n` +
     `  });\n` +
     `  window.addEventListener('pointermove',function(ev){ if(!drag) return; const q=toSvg(ev); if(!drag.lockX)drag.x=q.x; if(!drag.lockY)drag.y=q.y; clampPt(drag); render(); });\n` +
-    `  window.addEventListener('pointerup',function(){ drag=null; for(const o of handles) if(!(o.p.lockX&&o.p.lockY)) o.h.style.cursor='grab'; });\n` +
+    // A touch drag the browser takes over (scroll, pinch) ends with pointercancel, never pointerup.
+    // Without it the drag stays armed and the next touch anywhere moves the point.
+    `  function endDrag(){ drag=null; for(const o of handles) if(!(o.p.lockX&&o.p.lockY)) o.h.style.cursor='grab'; }\n` +
+    `  window.addEventListener('pointerup',endDrag); window.addEventListener('pointercancel',endDrag);\n` +
     `  function render(){ draw(); for(const o of handles){ o.h.setAttribute('cx',o.p.x); o.h.setAttribute('cy',o.p.y); if(o.lab){ o.lab.setAttribute('x',o.p.x+o.r+5); o.lab.setAttribute('y',o.p.y-o.r-3); } } }\n` +
     `  pts.forEach(clampPt); render();\n` +
     `})();\n` +
