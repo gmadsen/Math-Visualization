@@ -2,11 +2,11 @@
 // Build one focused landing page per section under sections/<slug>.html.
 //
 // Semantics:
-//   - index.html groups 56 topic cards under 7 section headers (`.sec` divs).
+//   - topics.html groups every topic card under its section header (`.sec` divs).
 //     For readers studying just one area, each section gets its own mini-index
 //     page that mirrors the main grid but contains only that section's cards.
 //
-//   - Each generated page copies index.html's <head> verbatim (KaTeX loader,
+//   - Each generated page copies topics.html's <head> verbatim (KaTeX loader,
 //     :root tokens, full <style> block) so styling stays in lock-step, then
 //     rewrites relative asset/link paths from ./ → ../ because the page is one
 //     level deeper.
@@ -15,10 +15,10 @@
 //       <!-- section-index-auto-begin --> ... <!-- section-index-auto-end -->
 //     so re-runs replace it wholesale (idempotent).
 //
-//   - After writing every section page, append a compact "Sections" row to
-//     index.html itself, fenced by
+//   - After writing every section page, write the home page's fields index
+//     (one link per section page, with its topic count and accent colour) into
+//     index.html, between the fences
 //       <!-- section-links-auto-begin --> ... <!-- section-links-auto-end -->
-//     placed immediately above the closing <footer>.
 //
 // Mirrors the file-level style of scripts/audit-callbacks.mjs. Zero dependencies.
 
@@ -28,6 +28,7 @@ import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
 const repoRoot = resolve(dirname(__filename), '..');
+const topicsPath = join(repoRoot, 'topics.html');
 const indexPath = join(repoRoot, 'index.html');
 const sectionsDir = join(repoRoot, 'sections');
 
@@ -44,6 +45,7 @@ const driftedFiles = [];
 // surface a build-time warning rather than a hard error so a new section
 // can be wired in without blocking the build on prose.
 const sectionsJsonPath = join(repoRoot, 'concepts', 'sections.json');
+const SECTION_COLORS = Object.create(null);
 const SECTION_BLURBS = (() => {
   let data;
   try {
@@ -57,7 +59,10 @@ const SECTION_BLURBS = (() => {
   }
   const out = Object.create(null);
   for (const sec of data.sections || []) {
-    if (sec && sec.title) out[sec.title] = sec.description || '';
+    if (sec && sec.title) {
+      out[sec.title] = sec.description || '';
+      SECTION_COLORS[sec.title] = sec.color || 'b';
+    }
   }
   return out;
 })();
@@ -75,16 +80,16 @@ function slugify(title) {
 }
 
 function decodeEntities(s) {
-  // Minimal: we only need &amp; for display titles in index.html (e.g. "Geometry &amp; topology").
+  // Minimal: we only need &amp; for display titles in topics.html (e.g. "Geometry &amp; topology").
   return s.replace(/&amp;/g, '&');
 }
 
-// ----- Parse index.html into <head> + sections{title, cards[]} -----
-const indexHtml = readFileSync(indexPath, 'utf8');
+// ----- Parse topics.html into <head> + sections{title, cards[]} -----
+const topicsHtml = readFileSync(topicsPath, 'utf8');
 
-const headMatch = indexHtml.match(/<head>([\s\S]*?)<\/head>/i);
+const headMatch = topicsHtml.match(/<head>([\s\S]*?)<\/head>/i);
 if (!headMatch) {
-  console.error('FAIL: could not locate <head>…</head> in index.html');
+  console.error('FAIL: could not locate <head>…</head> in topics.html');
   process.exit(1);
 }
 const origHeadInner = headMatch[1];
@@ -93,15 +98,15 @@ const origHeadInner = headMatch[1];
 // the only relative paths are defensive rewrites for ./<something>.
 // Apply to href="./…" and src="./…" uniformly.
 //
-// Also neutralize the index.html collapsible-section affordance on these
+// Also neutralize the topics.html collapsible-section affordance on these
 // pages: each section landing only contains ONE `.sec` header (its own), so
 // the cursor:pointer + chevron + hover styles offer no real action and the
-// click handler that drives them lives in index.html only. Overriding the
+// click handler that drives them lives in topics.html only. Overriding the
 // styles here keeps the index-side affordance intact while making the
 // section pages render as plain headers.
 const SECTION_PAGE_OVERRIDES = '\n<style>\n' +
   '  /* Section pages contain a single .sec header — neutralize the\n' +
-  '     collapsible affordance copied from index.html. */\n' +
+  '     collapsible affordance copied from topics.html. */\n' +
   '  .sec{cursor:default;user-select:auto}\n' +
   '  .sec:hover{border-bottom-color:var(--line);background:transparent;\n' +
   '    border-left-width:3px;padding-left:0.95rem}\n' +
@@ -126,12 +131,12 @@ function retitle(headInner, sectionTitle) {
 const secRe = /<div class="sec">([\s\S]*?)<\/div>/g;
 const secHeaders = [];
 let m;
-while ((m = secRe.exec(indexHtml)) !== null) {
+while ((m = secRe.exec(topicsHtml)) !== null) {
   secHeaders.push({ title: decodeEntities(m[1].trim()), start: m.index, headerEnd: m.index + m[0].length });
 }
 
 if (secHeaders.length === 0) {
-  console.error('FAIL: no <div class="sec"> headers found in index.html');
+  console.error('FAIL: no <div class="sec"> headers found in topics.html');
   process.exit(1);
 }
 
@@ -194,7 +199,7 @@ function rewriteCardHrefs(innerHtml) {
 const parsedSections = secHeaders.map((h, i) => {
   const next = secHeaders[i + 1];
   const searchFrom = h.headerEnd;
-  const grid = extractGridBlock(indexHtml, searchFrom);
+  const grid = extractGridBlock(topicsHtml, searchFrom);
   if (!grid) return { ...h, cards: '', cardCount: 0, empty: true };
   // Sanity: grid must start before the next `.sec` header.
   if (next && grid.gridOpenStart >= next.start) {
@@ -230,7 +235,7 @@ for (const sec of parsedSections) {
     '<!-- section-index-auto-begin -->',
     '<main>',
     '  <nav class="section-nav" style="font-size:0.88rem;margin:0 0 1.6rem;color:var(--mute)">',
-    '    <a href="../index.html" style="color:var(--violet)">← Full index</a>',
+    '    <a href="../topics.html" style="color:var(--violet)">← All topics</a>',
     '    &nbsp;·&nbsp;',
     '    <a href="../pathway.html" style="color:var(--violet)">Pathway explorer →</a>',
     '  </nav>',
@@ -269,40 +274,30 @@ for (const sec of parsedSections) {
   if (sec.empty) emptySections.push(sec.title);
 }
 
-// ----- Append/replace "Sections" row in index.html -----
-const sectionLinksHtml = [
-  '  <!-- section-links-auto-begin -->',
-  '  <div class="sec" style="margin-top:3rem">Sections</div>',
-  '  <p class="sub" style="text-align:left;font-size:0.92rem;margin:0 0 1rem">',
-  summary
-    .map(
-      (s, i) =>
-        `    <a href="./sections/${s.slug}.html">${s.title}</a>${i < summary.length - 1 ? ' · ' : ''}`
-    )
-    .join('\n'),
-  '  </p>',
-  '  <!-- section-links-auto-end -->',
+// ----- The home page's fields index, in index.html -----
+// One link per section page: name, topic count, and the section's accent
+// colour (a c-<letter> class index.html styles). Regenerated whole between
+// the fences, so the counts follow topics.html.
+const fieldsHtml = [
+  '<!-- section-links-auto-begin -->',
+  '      <ul class="fields">',
+  ...summary.map(
+    (s) =>
+      `        <li class="c-${SECTION_COLORS[s.title] || 'b'}"><a href="./sections/${s.slug}.html">` +
+      `<span class="f-name">${s.title.replace(/&/g, '&amp;')}</span> ` +
+      `<span class="f-count">${s.cardCount} ${s.cardCount === 1 ? 'topic' : 'topics'}</span></a></li>`
+  ),
+  '      </ul>',
+  '      <!-- section-links-auto-end -->',
 ].join('\n');
 
-let newIndex = indexHtml;
-const fenceRe = /\s*<!-- section-links-auto-begin -->[\s\S]*?<!-- section-links-auto-end -->\s*/;
-if (fenceRe.test(newIndex)) {
-  newIndex = newIndex.replace(fenceRe, '\n' + sectionLinksHtml + '\n\n  ');
-} else {
-  // Insert just above the existing <footer>.
-  const footerRe = /(\n\s*)(<footer\b)/;
-  const fm = newIndex.match(footerRe);
-  if (!fm) {
-    console.error('FAIL: could not locate <footer> in index.html to anchor section-links row');
-    process.exit(1);
-  }
-  const insertAt = fm.index + fm[1].length;
-  newIndex =
-    newIndex.slice(0, insertAt) +
-    sectionLinksHtml +
-    '\n\n  ' +
-    newIndex.slice(insertAt);
+const indexHtml = readFileSync(indexPath, 'utf8');
+const fenceRe = /<!-- section-links-auto-begin -->[\s\S]*?<!-- section-links-auto-end -->/;
+if (!fenceRe.test(indexHtml)) {
+  console.error('FAIL: index.html has no <!-- section-links-auto-begin/end --> fences for the fields index');
+  process.exit(1);
 }
+const newIndex = indexHtml.replace(fenceRe, fieldsHtml);
 
 if (newIndex !== indexHtml) {
   if (FIX) {
@@ -324,7 +319,7 @@ if (emptySections.length > 0) {
 } else {
   console.log('  no empty sections.');
 }
-console.log(`  index.html: Sections row ${FIX ? 'appended/refreshed' : 'compared'} above the existing <footer>.`);
+console.log(`  index.html: fields index ${FIX ? 'refreshed' : 'compared'}.`);
 
 if (driftedFiles.length > 0) {
   console.error(

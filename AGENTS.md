@@ -15,7 +15,7 @@ node scripts/rebuild.mjs --build-outputs     # generate the untracked data files
 (cd scripts && npx playwright install chromium)   # once per machine, for the browser tests
 ```
 
-The generated files (`concepts/bundle.js`, `widgets/bundle.js`, `quizzes/<topic>.js`, `search-index.json`, `recent-updates.{js,json}`, `changelogs/<page>.js`, `audits/coverage-stats.md`) are gitignored build outputs. Until they exist, pages fail to load their concept graph and quizzes — including over `file://`. Any full `node scripts/rebuild.mjs` also builds them.
+The generated files (`concepts/bundle.js`, `widgets/bundle.js`, `quizzes/<topic>.js`, `search-index.json`, `home-index.js`, `recent-updates.{js,json}`, `changelogs/<page>.js`, `audits/coverage-stats.md`) are gitignored build outputs. Until they exist, pages fail to load their concept graph and quizzes — including over `file://`. Any full `node scripts/rebuild.mjs` also builds them.
 
 The hooks directory is versioned, so updates propagate with `git pull`. Bypass a hook with `git commit --no-verify` if you know what you're doing. The `scripts/` lockfile is committed; CI runs the same `npm ci` step.
 
@@ -46,7 +46,8 @@ An interactive graduate-mathematics notebook in the spirit of 3Blue1Brown for ae
 ## Architecture at a glance
 
 ```
-index.html                    landing page with section grid
+index.html                    home page: search with typeahead, "something to play with" button, Continue, fields, collections
+topics.html                   all topics: the card grid by field
 pathway.html                  capstone prerequisite explorer
 <topic>.html                  one page per topic, rendered from content/<topic>.json (never edit by hand)
 content/                      per-topic page source: { topic, title, hero, sections, css?, helpers?, katexMacros?, intro?, afterMain? }
@@ -55,7 +56,7 @@ quizzes/                      quiz bank JSONs (quizzes/<topic>.js are generated)
 widgets/                      widget registry: schema.json + index.mjs + README.md per slug
 schemas/                      JSON Schemas for concept graph, quiz banks and content/<topic>.json
 css/                          topic.css (topic-page styles + palette), notebook.css, theme-light.css, print.css
-js/                           page-helpers.js / page-helpers-3d.js (page-global helpers), progress + quiz core (progress.js, quiz.js), per-page UX modules (sidetoc, theme-toggle, display-prefs, katex-select, breadcrumb, glossary-popover, onboarding, topic-hotkeys, topic-lineage, tour-banner, changelog, mindmap-core) and per-widget runtime libraries (widget-*.js)
+js/                           page-helpers.js / page-helpers-3d.js (page-global helpers), progress + quiz core (progress.js, quiz.js), per-page UX modules (sidetoc, theme-toggle, display-prefs, katex-select, breadcrumb, glossary-popover, topic-hotkeys, topic-lineage, tour-banner, changelog, mindmap-core) and per-widget runtime libraries (widget-*.js)
 scripts/                      build, validation, audit and test scripts (the "build system"); not served
 scripts/lib/                  shared libs: topic-shell (page template), render-doc, content-model, audit-utils, html-walk, ajv, widget-instances, site-files, static-server, offline-katex, …
 audits/                       generated reports (graph health, coverage stats) + dated historical audits
@@ -140,10 +141,10 @@ Recurring gotchas collected from real fan-outs. Skim this list before editing; r
 - **Topic levels**: `concepts/index.json` → `levels` (`prereq` / `standard` / `advanced` / `capstone`) is the one source; pathway and mindmap colour and filter by it. Index cards show it as a badge in the card title — `<span class="level advanced">advanced</span>` for prereq / advanced / capstone, none for standard — and `validate-meta-pages.mjs` fails on any card that disagrees.
 - **SVG**: use the shared helpers, include `viewBox`, let CSS size it. **Label colour:** a `<text>` with no `fill` of its own (or from an enclosing `<g fill>`) is drawn in `var(--ink)` by `css/topic.css`; a `fill` you write is honoured exactly, so write a token, never a literal: `var(--on-accent)` for a label on an accent-filled shape, `var(--ink)` / `var(--mute)` / an accent on the panel, `color-mix(in srgb, var(--<hue>) var(--accent-text-mix), var(--ink))` for accent text on a wash of its own hue. A label on a heatmap or cell whose strength varies picks `--on-accent` or `--ink` by that strength. A label drawn over a mark smaller than itself (the dot it names) or over plotted data gets `class="halo"`, a panel-coloured stroke behind its glyphs. (`drawNode`'s label defaults to `var(--ink)`.)
 - **Storage**: the complete list of browser-storage keys; don't add others, cookies, or IndexedDB — anything else goes in memory for the session. A new key must be added here in the same change (`audit-doc-drift.mjs` gates it).
-  - `localStorage`: `mvnb.progress.v1` (mastery, `MVProgress` in `js/progress.js`); `mvnb.theme` (dark/light/contrast, `js/theme-toggle.js`); `mvnb.display` (reader prefs record — widgets/quizzes/lineage hidden, reading width — `js/display-prefs.js`); `mvnb.onboarding.shown` (first-visit tour dismissed, `js/onboarding.js`); `mvnb.ui.recentOpen` (index.html "Recently updated" collapse state — `'0'` closed, anything else open; default open); `mvnb.collapsedSections.v1` (index.html per-section collapse state); `mvnb.jumpBarCollapsed.v1` (index.html section jump-bar collapsed); `mvnb.search.recent.v1` (search.html recent queries); `mvnb.tours.v1` (tours.html reading position for the resume banner); `mvnb.review.skip.v1` (review.html concepts the reader removed from the review queue); `mvnb.mindmap.layout.v5.<hash>` (mindmap.html cached force layout, keyed by a content hash).
-  - `sessionStorage`: `mvnb.tourHandoff` (a one-shot `{tour, stop, page}` payload `tours.html` writes when a stop is clicked and `js/tour-banner.js` reads-then-deletes on the destination, so the tour-guide banner knows which tour you entered).
+  - `localStorage`: `mvnb.progress.v1` (mastery, `MVProgress` in `js/progress.js`); `mvnb.theme` (dark/light/contrast, `js/theme-toggle.js`); `mvnb.display` (reader prefs record — widgets/quizzes/lineage hidden, reading width — `js/display-prefs.js`); `mvnb.collapsedSections.v1` (topics.html per-section collapse state); `mvnb.search.recent.v1` (search.html recent queries); `mvnb.tours.v1` (tours.html reading position for the resume banner); `mvnb.review.skip.v1` (review.html concepts the reader removed from the review queue); `mvnb.mindmap.layout.v5.<hash>` (mindmap.html cached force layout, keyed by a content hash).
+  - `sessionStorage`: `mvnb.tourHandoff` (a one-shot `{tour, stop, page}` payload `tours.html` writes when a stop is clicked and `js/tour-banner.js` reads-then-deletes on the destination, so the tour-guide banner knows which tour you entered); `mvnb.lucky.last` (the `page#widget` the home page's "Show me something to play with" button last sent this tab to, so the next click picks another).
 - **Reader display preferences**: `js/display-prefs.js` exposes `window.MVDisplay.toggleWidgets()`, `toggleQuizzes()`, `showAll()`, `current()`. Preference surfaces on `<html>` as `data-hide-widgets` / `data-hide-quizzes`. A `📖` button next to the theme toggle: click = widgets, shift-click = quizzes, Escape = restore all. Cross-tab sync via the `storage` event.
-- **Hero-tagline counts in `index.html`**: the two `<span class="tg-num">` values (topics, concepts) are owned by `scripts/inject-index-stats.mjs`. Don't hand-edit — run the script (or just `node scripts/rebuild.mjs`) and the numbers will match the live corpus.
+- **Counts in the home page's opening sentence**: the two `<span class="tg-num">` values (topics, concepts) in `index.html`'s `p.lede` are owned by `scripts/inject-index-stats.mjs`. Don't hand-edit — run the script (or just `node scripts/rebuild.mjs`) and the numbers will match the live corpus.
 - **Index sections**: the canonical topic → subject mapping is `concepts/sections.json`. `validate-concepts` fails if a registered topic is missing from it. The 13 sections:
   1. **Logic & Foundations** (blue) — naive set theory, model theory, computability, proof theory.
   2. **Algebra & homological** (yellow/pink/violet) — abstract algebra, category theory, representation theory, commutative/homological algebra, derived categories, group cohomology.
@@ -192,11 +193,11 @@ The template renders the required scaffolding on every topic page: the "← Note
 
 ## Registering a new page
 
-Use the scaffolder: **`node scripts/new-topic.mjs <slug> <section>`**. It creates `content/<slug>.json` (the page source: TODO hero, an intro section with a quiz block) and renders the topic HTML from it, writes `concepts/<slug>.json` (one placeholder concept, `<slug>-intro`, owning `#intro`) and `quizzes/<slug>.json` (a one-question bank for it), registers the slug in `concepts/index.json` (with a level) and `concepts/sections.json`, inserts a draft `<a class="card">` into `index.html`, appends a README bullet, and prints the remaining steps.
+Use the scaffolder: **`node scripts/new-topic.mjs <slug> <section>`**. It creates `content/<slug>.json` (the page source: TODO hero, an intro section with a quiz block) and renders the topic HTML from it, writes `concepts/<slug>.json` (one placeholder concept, `<slug>-intro`, owning `#intro`) and `quizzes/<slug>.json` (a one-question bank for it), registers the slug in `concepts/index.json` (with a level) and `concepts/sections.json`, inserts a draft `<a class="card">` into `topics.html` (the all-topics page), appends a README bullet, and prints the remaining steps.
 
 After scaffolding, you still need to:
 
-1. **Replace the draft index card** — the scaffolder leaves literal "draft" text in the thumb SVG and a placeholder `.desc`. Both are flagged by `audit-draft-index-cards.mjs`. Replace with: (a) a motif SVG matching one of the topic's central diagrams, (b) a 1–2 sentence `.desc`, (c) a `.tag` with 3–4 dot-separated keywords. See `category-theory`'s card as the template.
+1. **Replace the draft card in `topics.html`** — the scaffolder leaves literal "draft" text in the thumb SVG and a placeholder `.desc`. Both are flagged by `audit-draft-index-cards.mjs`. Replace with: (a) a motif SVG matching one of the topic's central diagrams, (b) a 1–2 sentence `.desc`, (c) a `.tag` with 3–4 dot-separated keywords. See `category-theory`'s card as the template.
 2. Replace the placeholder concept, its question and the TODO markers with real sections, concepts and quiz banks; revise the auto-stub README bullet in [`README.md`](./README.md).
 3. If it's a capstone, add an entry (with `section` field) to [`concepts/capstones.json`](./concepts/capstones.json).
 4. **Run `node scripts/rebuild.mjs`** — generated files are rebuilt, validators run, HTML is rendered from JSON, and any drift is surfaced. Its last step, `audit-doc-drift`, fails on the hand-written concept counts in `README.md` and `PLAN.md` the new concepts changed; update them to the values it prints.
@@ -229,7 +230,7 @@ node scripts/visual-snapshot.mjs compare /tmp/vs-before /tmp/vs-after
 
 For a hands-on look, `python3 -m http.server 8000` and open `http://localhost:8000/<page>.html` — or drive it from an agent with a browser MCP; see [`docs/agent-environment.md`](./docs/agent-environment.md). Also check:
 
-- **Index card**: open [`index.html`](./index.html), find the new card in its section, click through.
+- **Index card**: open [`topics.html`](./topics.html), find the new card in its section, click through. The home page ([`index.html`](./index.html)) finds the new topic by title as you type.
 - **Pathway**: if the page adds concepts with prereqs from other topics, load [`pathway.html`](./pathway.html) and confirm the new nodes appear in the right state.
 - **PLAN.md bullet check**: if any item in [`PLAN.md`](./PLAN.md) describes work this PR resolves, delete that bullet in the same PR. After merging, re-read PLAN.md and audit nearby bullets — if "the fix shipped in PR #N" is true for any of them, remove them in a doc-only direct-to-main commit. See the "PLAN.md bullets are deleted at ship" pitfall above for why this matters.
 
@@ -242,7 +243,7 @@ You may spawn multiple agents to draft independent pages in parallel. Every such
 1. Read `AGENTS.md` (this file) and `PLAN.md`.
 2. Read `content/category-theory.json` for style before writing markup.
 3. Read one page with similar subject matter (e.g. drafting `bsd` → also read `L-functions` and `elliptic-curves`) so notation and callbacks match.
-4. Write only the assigned `content/`, `concepts/` and `quizzes/` files. Do not touch `index.html`, `README.md`, or `PLAN.md` — the orchestrating session handles registration so edits don't conflict.
+4. Write only the assigned `content/`, `concepts/` and `quizzes/` files. Do not touch `index.html`, `topics.html`, `README.md`, or `PLAN.md` — the orchestrating session handles registration so edits don't conflict.
 
 Side tasks that are safe to parallelize with page drafting: concept-graph validation scripts, concept-map JSON for an already-published page, CSS-only refactors scoped to a single file.
 
@@ -254,4 +255,4 @@ Side tasks that are safe to parallelize with page drafting: concept-graph valida
 - Don't edit `<topic>.html`, copy shared helpers or shell markup into a page, or write a new `inject-*` script for page-level markup — change the template.
 - Don't claim a page is done without the browser checks in § Verification.
 - Don't commit scratch verification scripts or screenshots into the repo. The repo is public; keep it free of throwaway instrumentation.
-- Don't re-implement concept / quiz / topic-HTML parsing in a new audit script. Import `loadContentModel()` from [`scripts/lib/content-model.mjs`](./scripts/lib/content-model.mjs) — it memoizes a normalized model across all topics (concepts, quiz banks, reverse adjacency, cross-topic edges, parsed HTML). Shared audit helpers live in [`scripts/lib/audit-utils.mjs`](./scripts/lib/audit-utils.mjs). Bespoke `JSON.parse` loops in new audits are a code-smell the reviewer will flag. *Exception: scripts that need raw verbatim JSON bytes with role-specific error semantics — the bundle builders (`build-concepts-bundle`, `build-quizzes-bundle`), `inject-index-stats`, `audit-starter-concepts`, and `validate-meta-pages` (validates index.html/meta-page internals the content model doesn't expose) — stay bespoke by design; and for widget-block instances in `content/*.json`, import [`scripts/lib/widget-instances.mjs`](./scripts/lib/widget-instances.mjs) instead (the content model never reads `content/*.json`).*
+- Don't re-implement concept / quiz / topic-HTML parsing in a new audit script. Import `loadContentModel()` from [`scripts/lib/content-model.mjs`](./scripts/lib/content-model.mjs) — it memoizes a normalized model across all topics (concepts, quiz banks, reverse adjacency, cross-topic edges, parsed HTML). Shared audit helpers live in [`scripts/lib/audit-utils.mjs`](./scripts/lib/audit-utils.mjs). Bespoke `JSON.parse` loops in new audits are a code-smell the reviewer will flag. *Exception: scripts that need raw verbatim JSON bytes with role-specific error semantics — the bundle builders (`build-concepts-bundle`, `build-quizzes-bundle`, `build-home-index`), `inject-index-stats`, `audit-starter-concepts`, and `validate-meta-pages` (validates index.html/meta-page internals the content model doesn't expose) — stay bespoke by design; and for widget-block instances in `content/*.json`, import [`scripts/lib/widget-instances.mjs`](./scripts/lib/widget-instances.mjs) instead (the content model never reads `content/*.json`).*

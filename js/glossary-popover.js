@@ -115,7 +115,7 @@
   }
 
   // ───────────────────────────────────────────────────────────────────────
-  // Mastery state → pip class + label. Matches the index.html drawer legend.
+  // Mastery state → pip class + label. Matches the topics.html drawer legend.
 
   function stateFor(id) {
     if (!id) return { state: 'locked', v1: false, hard: false, expert: false };

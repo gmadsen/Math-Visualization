@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// Audit index.html for cards still in their `new-topic.mjs` placeholder state:
+// Audit topics.html for cards still in their `new-topic.mjs` placeholder state:
 //   - SVG thumb containing the literal "draft" text token, OR
 //   - .desc text equal to (or containing) the placeholder "Draft — fill in
 //     once the page has real content." OR similar.
 //
 // Catches the case where a topic was scaffolded + deep-authored but the index
 // card was never refreshed (the deep-author agents are told not to touch
-// index.html, so the card stays in scaffolded form unless someone explicitly
+// topics.html, so the card stays in scaffolded form unless someone explicitly
 // updates it).
 //
 // Exits non-zero when any card still has a placeholder thumb / desc — draft
@@ -23,10 +23,10 @@ import { parse as parseHtml } from 'node-html-parser';
 
 const __filename = fileURLToPath(import.meta.url);
 const repoRoot = resolve(dirname(__filename), '..');
-const indexPath = join(repoRoot, 'index.html');
+const indexPath = join(repoRoot, 'topics.html');
 
 if (!existsSync(indexPath)) {
-  console.log('audit-draft-index-cards: no index.html found, skipping.');
+  console.log('audit-draft-index-cards: no topics.html found, skipping.');
   process.exit(0);
 }
 

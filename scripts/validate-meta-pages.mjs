@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Validator: meta pages must stay in sync with concepts/sections.json.
 //
-// Motivation (PR #512): adding section 13 left index.html's hardcoded
+// Motivation (PR #512): adding section 13 left the card index's hardcoded
 // fallback map, the jump-to bar, and pathway/progress section maps silently
 // stale — the "added a section, some page didn't notice" class. Each surface
 // failed soft (uncolored header, missing jump link, 'Other' bucket), so
@@ -15,21 +15,23 @@
 //      coincide for most sections ("Algebra & homological" has id 'algebra'
 //      but lives at sections/algebra-and-homological.html). Mirrors
 //      build-section-indexes.mjs.
-//   2. index.html section-links footer has a ./sections/<slug>.html link.
-//   3. index.html jump-to bar (.section-jump) has a #<id> link.
-//   4. index.html fallback map (computeSectionMeta) carries the section's
+//   2. index.html (the home page) fields index has a ./sections/<slug>.html link.
+//   3. topics.html jump-to bar (.section-jump) has a #<id> link.
+//   4. topics.html fallback map (computeSectionMeta) carries the section's
 //      exact title with the canonical id and accent letter.
-//   5. index.html has a matching `.sec` header (titles HTML-encode & as &amp;).
+//   5. topics.html has a matching `.sec` header (titles HTML-encode & as &amp;).
 //   6. css/notebook.css carries a per-section accent rule
 //      `body[data-section="<slugify(title)>"] { --section-accent: var(--<color>) }`
 //      whose color matches the section's letter — the topic-page <h2> tint map.
 // Plus a stale-title scan: meta pages must not use the pre-rename section
 // titles ('Foundations', 'Algebra') as JS map keys or string fallbacks, and
-// a level-badge check: every index.html topic card's badge matches the
-// topic's level in concepts/index.json `levels`.
+// a level-badge check: every topics.html topic card's badge matches the
+// topic's level in concepts/index.json `levels`; and a check that every entry
+// of concepts/lucky-widgets.json (the home page's "something to play with"
+// button) names a registered topic whose page has a widget with that id.
 //
 // Bespoke raw-byte reader by design (like inject-index-stats): the surfaces
-// validated here are index.html internals the content model doesn't expose.
+// validated here are meta-page internals the content model doesn't expose.
 //
 // Exit 0 clean, 1 on drift, 2 on schema/shape surprises.
 
@@ -55,6 +57,7 @@ try {
 }
 
 const indexHtml = readFileSync(join(repoRoot, 'index.html'), 'utf8');
+const topicsHtml = readFileSync(join(repoRoot, 'topics.html'), 'utf8');
 const enc = (t) => t.replace(/&/g, '&amp;');
 
 // Section landing pages are named slugify(title), NOT <id>.html — keep this
@@ -89,26 +92,26 @@ for (const f of onDisk) {
   }
 }
 
-// ----- 2. section-links footer -----
+// ----- 2. home-page fields index -----
 const footerMatch = indexHtml.match(/<!-- section-links-auto-begin -->([\s\S]*?)<!-- section-links-auto-end -->/);
 if (!footerMatch) {
   issues.push('index.html: section-links-auto fences not found');
 } else {
   for (const s of sections) {
     if (!footerMatch[1].includes(`./sections/${slugify(s.title)}.html`)) {
-      issues.push(`index.html section-links footer: no link to ./sections/${slugify(s.title)}.html ("${s.title}")`);
+      issues.push(`index.html fields index: no link to ./sections/${slugify(s.title)}.html ("${s.title}")`);
     }
   }
 }
 
 // ----- 3. jump-to bar -----
-const jumpMatch = indexHtml.match(/<nav class="section-jump"[\s\S]*?<\/nav>/);
+const jumpMatch = topicsHtml.match(/<nav class="section-jump"[\s\S]*?<\/nav>/);
 if (!jumpMatch) {
-  issues.push('index.html: <nav class="section-jump"> not found');
+  issues.push('topics.html: <nav class="section-jump"> not found');
 } else {
   for (const s of sections) {
     if (!jumpMatch[0].includes(`href="#${s.id}"`)) {
-      issues.push(`index.html jump-to bar: no link to #${s.id} ("${s.title}")`);
+      issues.push(`topics.html jump-to bar: no link to #${s.id} ("${s.title}")`);
     }
   }
 }
@@ -118,27 +121,27 @@ if (!jumpMatch) {
 // (titles contain a literal & in JS strings, not &amp;). Scope the search to
 // the computeSectionMeta function body so a second section-shaped literal
 // elsewhere on the page can't satisfy (or confuse) the check.
-const metaFnStart = indexHtml.indexOf('function computeSectionMeta');
+const metaFnStart = topicsHtml.indexOf('function computeSectionMeta');
 const metaRegion = metaFnStart === -1
   ? '' // missing function reported per-section below
-  : indexHtml.slice(metaFnStart, indexHtml.indexOf('function init', metaFnStart));
+  : topicsHtml.slice(metaFnStart, topicsHtml.indexOf('function init', metaFnStart));
 for (const s of sections) {
   const re = new RegExp(
     `'${s.title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}'\\s*:\\s*\\{\\s*id:\\s*'([^']+)'\\s*,\\s*color:\\s*'([^']+)'`
   );
   const m = metaRegion.match(re);
   if (!m) {
-    issues.push(`index.html fallback map: no entry for "${s.title}"`);
+    issues.push(`topics.html fallback map: no entry for "${s.title}"`);
   } else {
-    if (m[1] !== s.id) issues.push(`index.html fallback map: "${s.title}" has id '${m[1]}', sections.json says '${s.id}'`);
-    if (m[2] !== s.color) issues.push(`index.html fallback map: "${s.title}" has color '${m[2]}', sections.json says '${s.color}'`);
+    if (m[1] !== s.id) issues.push(`topics.html fallback map: "${s.title}" has id '${m[1]}', sections.json says '${s.id}'`);
+    if (m[2] !== s.color) issues.push(`topics.html fallback map: "${s.title}" has color '${m[2]}', sections.json says '${s.color}'`);
   }
 }
 
 // ----- 5. .sec header per section -----
 for (const s of sections) {
-  if (!indexHtml.includes(`>${enc(s.title)}</div>`)) {
-    issues.push(`index.html: no <div class="sec"> header for "${s.title}"`);
+  if (!topicsHtml.includes(`>${enc(s.title)}</div>`)) {
+    issues.push(`topics.html: no <div class="sec"> header for "${s.title}"`);
   }
 }
 
@@ -147,7 +150,7 @@ for (const s of sections) {
 // were renamed long ago; any meta page still keying logic off the old titles
 // is reading dead names (progress.html carried one for 7 weeks).
 const META_PAGES = [
-  'index.html', 'pathway.html', 'mindmap.html', 'tours.html', 'history.html',
+  'index.html', 'topics.html', 'pathway.html', 'mindmap.html', 'tours.html', 'history.html',
   'search.html', 'tags.html', 'progress.html', 'review.html', 'updates.html',
   'widgets.html', 'latex-cheatsheet.html', 'whos-who.html', 'open-problems.html',
   'counterexamples.html',
@@ -212,16 +215,61 @@ if (!existsSync(notebookCssPath)) {
 {
   const levels = JSON.parse(readFileSync(join(repoRoot, 'concepts/index.json'), 'utf8')).levels || {};
   const cardRe = /<a\s+class="card\s+[a-z]"[^>]*href="\.\/([A-Za-z0-9-]+)\.html[^"]*"[^>]*>([\s\S]*?)<\/a>/g;
-  for (const m of indexHtml.matchAll(cardRe)) {
+  for (const m of topicsHtml.matchAll(cardRe)) {
     const [, topic, inner] = m;
     if (!(topic in levels)) continue; // capstone stories etc. are not topics
     const badges = [...inner.matchAll(/<span class="level ([a-z]+)">([a-z]+)<\/span>/g)];
     const want = levels[topic] === 'standard' ? null : levels[topic];
     const got = badges.length ? badges.map((b) => b[1]).join('+') : null;
-    const line = indexHtml.slice(0, m.index).split('\n').length;
+    const line = topicsHtml.slice(0, m.index).split('\n').length;
     if (badges.length > 1 || got !== want || (badges[0] && badges[0][1] !== badges[0][2])) {
-      issues.push(`index.html:${line}: ${topic} card shows ${got ? `level badge "${got}"` : 'no level badge'} but concepts/index.json levels says "${levels[topic]}" — ` +
+      issues.push(`topics.html:${line}: ${topic} card shows ${got ? `level badge "${got}"` : 'no level badge'} but concepts/index.json levels says "${levels[topic]}" — ` +
         (want ? `the card title needs <span class="level ${want}">${want}</span>` : 'standard topics carry no badge'));
+    }
+  }
+}
+
+// ----- 9. lucky widgets: every entry names a real widget -----
+// The home page's "Show me something to play with" button sends the reader to
+// <topic>.html#<widget>, picked from this curated list. A renamed widget id or
+// a retired topic would land the reader on the top of a page with nothing
+// highlighted, so each entry must name a registered topic whose rendered page
+// has a .widget element with that id.
+let luckyCount = 0;
+{
+  const luckyPath = join(repoRoot, 'concepts/lucky-widgets.json');
+  let lucky;
+  try {
+    lucky = JSON.parse(readFileSync(luckyPath, 'utf8')).widgets;
+    if (!Array.isArray(lucky) || lucky.length === 0) throw new Error('no "widgets" array');
+  } catch (e) {
+    console.error(`validate-meta-pages: SCHEMA DRIFT — cannot read concepts/lucky-widgets.json (${e.message})`);
+    process.exit(2);
+  }
+  const registered = new Set(JSON.parse(readFileSync(join(repoRoot, 'concepts/index.json'), 'utf8')).topics || []);
+  const seen = new Set();
+  for (const entry of lucky) {
+    const { topic, widget } = entry || {};
+    const key = `${topic}#${widget}`;
+    luckyCount++;
+    if (typeof topic !== 'string' || typeof widget !== 'string') {
+      issues.push(`concepts/lucky-widgets.json: entry ${JSON.stringify(entry)} needs string "topic" and "widget"`);
+      continue;
+    }
+    if (seen.has(key)) issues.push(`concepts/lucky-widgets.json: ${key} is listed twice`);
+    seen.add(key);
+    if (!registered.has(topic)) {
+      issues.push(`concepts/lucky-widgets.json: ${key} — "${topic}" is not a registered topic in concepts/index.json`);
+      continue;
+    }
+    const page = join(repoRoot, `${topic}.html`);
+    if (!existsSync(page)) {
+      issues.push(`concepts/lucky-widgets.json: ${key} — ${topic}.html does not exist`);
+      continue;
+    }
+    const tag = readFileSync(page, 'utf8').match(new RegExp(`<[a-z]+\\b[^>]*\\sid="${widget.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"[^>]*>`));
+    if (!tag || !/\sclass="(?:[^"]*\s)?widget(?:\s[^"]*)?"/.test(tag[0])) {
+      issues.push(`concepts/lucky-widgets.json: ${key} — ${topic}.html has no .widget element with id="${widget}"`);
     }
   }
 }
@@ -232,4 +280,4 @@ if (issues.length) {
   for (const i of issues) console.error(`  [!] ${i}`);
   process.exit(1);
 }
-console.log(`validate-meta-pages: ok (${sections.length} sections × 5 index surfaces + per-section accent map in css/notebook.css + ${META_PAGES.length} pages scanned for stale titles + index-card level badges)`);
+console.log(`validate-meta-pages: ok (${sections.length} sections × 5 index surfaces + per-section accent map in css/notebook.css + ${META_PAGES.length} pages scanned for stale titles + index-card level badges + ${luckyCount} lucky widgets)`);

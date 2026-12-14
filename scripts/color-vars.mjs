@@ -461,6 +461,7 @@ function findStyleCandidates(html) {
 // For style-block rewrites, skip special-ish pages where CSS is bespoke.
 const STYLE_SKIP_FILES = new Set([
   'index.html',
+  'topics.html',
   'pathway.html',
   'progress.html',
   'latex-cheatsheet.html',

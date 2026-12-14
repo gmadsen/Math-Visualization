@@ -51,6 +51,7 @@ const { JSDOM, VirtualConsole } = await import(
 // at the bottom of this file. They have their own correctness criteria.
 const SKIP = new Set([
   'index.html',
+  'topics.html',
   'pathway.html',
   'mindmap.html',
   'whos-who.html',

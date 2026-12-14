@@ -24,7 +24,7 @@
 //                               the existing formatted layout, and give it a
 //                               "standard" entry in `levels`. Idempotent:
 //                               bails non-zero if <slug> is already listed.
-//   5. index.html             — append a draft <a class="card"> block under
+//   5. topics.html             — append a draft <a class="card"> block under
 //                               the matching <div class="sec"> header, in
 //                               the trailing <div class="grid"> of that
 //                               section. Idempotent: if a card with the same
@@ -193,7 +193,7 @@ const htmlPath = join(repoRoot, `${slug}.html`);
 const conceptPath = join(repoRoot, 'concepts', `${slug}.json`);
 const quizPath = join(repoRoot, 'quizzes', `${slug}.json`);
 const indexPath = join(repoRoot, 'concepts', 'index.json');
-const indexHtmlPath = join(repoRoot, 'index.html');
+const topicsHtmlPath = join(repoRoot, 'topics.html');
 const contentPath = join(repoRoot, 'content', `${slug}.json`);
 const sectionsPath = join(repoRoot, 'concepts', 'sections.json');
 
@@ -417,13 +417,13 @@ try {
   process.exit(1);
 }
 
-// ----- Insert a draft <a class="card"> into index.html under the target
+// ----- Insert a draft <a class="card"> into topics.html under the target
 // section. Soft-fails: on any structural surprise, logs a warning and returns
 // the original text so the overall scaffold still succeeds. Idempotent: if a
 // card with the same href already exists in the section, returns the text
 // unchanged with an explanatory note.
 //
-// The section headers in index.html look like:
+// The section headers in topics.html look like:
 //
 //     <div class="sec">Algebra</div>
 //     <div class="grid">
@@ -444,21 +444,21 @@ try {
 //   'inserted'   — new card appended; `text` is the updated document.
 //   'duplicate'  — card with this href already present; `text` === original.
 //   'skipped'    — section header not found or markup unexpected; `text` === original.
-function insertCardIntoIndexHtml(raw, sectionName, newSlug, title, blurb) {
+function insertCardIntoTopicsHtml(raw, sectionName, newSlug, title, blurb) {
   const palette = SECTION_PALETTE.get(sectionName);
   if (!palette) {
     return { text: raw, status: 'skipped',
              message: `no palette mapping for section "${sectionName}"` };
   }
 
-  // Section headers in index.html HTML-escape '&' → '&amp;'. Build the exact
+  // Section headers in topics.html HTML-escape '&' → '&amp;'. Build the exact
   // literal to search for.
   const sectionLabelHtml = sectionName.replace(/&/g, '&amp;');
   const secMarker = `<div class="sec">${sectionLabelHtml}</div>`;
   const secIdx = raw.indexOf(secMarker);
   if (secIdx === -1) {
     return { text: raw, status: 'skipped',
-             message: `could not find <div class="sec">${sectionLabelHtml}</div> in index.html` };
+             message: `could not find <div class="sec">${sectionLabelHtml}</div> in topics.html` };
   }
 
   // Find the next `<div class="grid">` after the section header.
@@ -569,7 +569,7 @@ function escapeHtml(s) {
 
 // ----- Append a `- [Title](./<slug>.html) — <blurb>` bullet under the
 // matching `### <Section>` header in README.md. Same soft-fail / idempotent
-// contract as the index.html card insertion.
+// contract as the topics.html card insertion.
 //
 // Returns { text, status, message } where status is one of:
 //   'inserted'  — bullet appended.
@@ -609,22 +609,22 @@ function appendBulletToReadme(raw, sectionName, newSlug, title, blurb) {
            message: `bullet appended under "${sectionName}"` };
 }
 
-// Attempt the index.html insertion. Any surprise → warn and continue; never
+// Attempt the topics.html insertion. Any surprise → warn and continue; never
 // abort the overall scaffold on this step.
-let indexHtmlResult = { status: 'skipped', message: 'index.html not present' };
-let newIndexHtmlRaw = null;
-if (existsSync(indexHtmlPath)) {
+let topicsHtmlResult = { status: 'skipped', message: 'topics.html not present' };
+let newTopicsHtmlRaw = null;
+if (existsSync(topicsHtmlPath)) {
   try {
-    const origIndexHtml = readFileSync(indexHtmlPath, 'utf8');
+    const origTopicsHtml = readFileSync(topicsHtmlPath, 'utf8');
     const placeholderBlurb = 'Draft — fill in once the page has real content.';
-    indexHtmlResult = insertCardIntoIndexHtml(
-      origIndexHtml, sectionName, slug, humanTitle, placeholderBlurb
+    topicsHtmlResult = insertCardIntoTopicsHtml(
+      origTopicsHtml, sectionName, slug, humanTitle, placeholderBlurb
     );
-    if (indexHtmlResult.status === 'inserted') {
-      newIndexHtmlRaw = indexHtmlResult.text;
+    if (topicsHtmlResult.status === 'inserted') {
+      newTopicsHtmlRaw = topicsHtmlResult.text;
     }
   } catch (e) {
-    indexHtmlResult = { status: 'skipped',
+    topicsHtmlResult = { status: 'skipped',
                         message: `unexpected error: ${e.message}` };
   }
 }
@@ -677,8 +677,8 @@ writeFileSync(sectionsPath, newSectionsRaw);
 writeFileSync(conceptPath, JSON.stringify(conceptStub, null, 2) + '\n');
 writeFileSync(quizPath, JSON.stringify(quizStub, null, 2) + '\n');
 writeFileSync(indexPath, newIndexRaw);
-if (newIndexHtmlRaw !== null) {
-  writeFileSync(indexHtmlPath, newIndexHtmlRaw);
+if (newTopicsHtmlRaw !== null) {
+  writeFileSync(topicsHtmlPath, newTopicsHtmlRaw);
 }
 if (newReadmeRaw !== null) {
   writeFileSync(readmePath, newReadmeRaw);
@@ -705,12 +705,12 @@ console.log(`    concepts/${slug}.json`);
 console.log(`    concepts/sections.json (appended "${slug}" under ${sectionName})`);
 console.log(`    quizzes/${slug}.json`);
 console.log(`    concepts/index.json  (appended "${slug}" under ${sectionName})`);
-if (indexHtmlResult.status === 'inserted') {
-  console.log(`    index.html           (card inserted under ${sectionName})`);
-} else if (indexHtmlResult.status === 'duplicate') {
-  console.log(`    index.html           (skipped — ${indexHtmlResult.message})`);
+if (topicsHtmlResult.status === 'inserted') {
+  console.log(`    topics.html           (card inserted under ${sectionName})`);
+} else if (topicsHtmlResult.status === 'duplicate') {
+  console.log(`    topics.html           (skipped — ${topicsHtmlResult.message})`);
 } else {
-  console.log(`    index.html           (skipped — ${indexHtmlResult.message})`);
+  console.log(`    topics.html           (skipped — ${topicsHtmlResult.message})`);
 }
 if (readmeResult.status === 'inserted') {
   console.log(`    README.md            (bullet appended under ${sectionName})`);
@@ -721,10 +721,10 @@ if (readmeResult.status === 'inserted') {
 }
 console.log('');
 console.log('Next steps:');
-if (indexHtmlResult.status === 'inserted') {
-  console.log(`  1. Refine the draft card in index.html (thumb SVG, .desc copy).`);
+if (topicsHtmlResult.status === 'inserted') {
+  console.log(`  1. Refine the draft card in topics.html (thumb SVG, .desc copy).`);
 } else {
-  console.log(`  1. Add a card to index.html under the "${sectionName}" section header`);
+  console.log(`  1. Add a card to topics.html under the "${sectionName}" section header`);
   console.log(`     (match the <a class="card"> shape of a neighbor).`);
 }
 console.log(`  2. Draft concept sections in content/${slug}.json — replace the "TODO" markers`);
@@ -741,8 +741,8 @@ console.log('     PLAN.md that the new concepts changed; update them to the valu
 
 // Non-fatal warning prefix on stderr for the skip case so it's visible in CI
 // logs even when stdout is muted. The script still exits 0 in this case.
-if (indexHtmlResult.status === 'skipped' && indexHtmlResult.message !== 'index.html not present') {
-  console.warn(`new-topic: warning — index.html card insertion skipped (${indexHtmlResult.message}); add the card by hand.`);
+if (topicsHtmlResult.status === 'skipped' && topicsHtmlResult.message !== 'topics.html not present') {
+  console.warn(`new-topic: warning — topics.html card insertion skipped (${topicsHtmlResult.message}); add the card by hand.`);
 }
 if (readmeResult.status === 'skipped' && readmeResult.message !== 'README.md not present') {
   console.warn(`new-topic: warning — README.md bullet append skipped (${readmeResult.message}); add the bullet by hand.`);

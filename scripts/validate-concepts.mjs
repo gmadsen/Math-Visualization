@@ -54,7 +54,8 @@ try {
         f !== 'index.json' &&
         f !== 'sections.json' &&
         f !== 'capstones.json' &&
-        f !== 'tags.json'
+        f !== 'tags.json' &&
+        f !== 'lucky-widgets.json'
     )
     .map((f) => f.replace(/\.json$/, ''));
 } catch (e) {

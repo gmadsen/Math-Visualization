@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Re-orders <a class="card"> blocks inside each <div class="grid"> in
-// index.html by pedagogical tier — prereq → (intermediate, no badge) →
+// topics.html by pedagogical tier — prereq → (intermediate, no badge) →
 // advanced → capstone. Within each tier, applies a topological sort
 // over the topic-level dependency graph restricted to the same section
 // so a topic that is a within-section prereq for another topic comes
@@ -28,7 +28,7 @@ import { loadContentModel } from './lib/content-model.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const repoRoot = resolve(dirname(__filename), '..');
-const path = resolve(repoRoot, 'index.html');
+const path = resolve(repoRoot, 'topics.html');
 
 const TIERS = { prereq: 0, default: 1, advanced: 2, capstone: 3 };
 
@@ -68,7 +68,7 @@ function topicDepsForSubset(crossTopicEdges, subsetSlugs) {
 // (homological, category-theory) that share concepts in both directions
 // across topic boundaries. When the cycle path triggers, we fall back to
 // the original-index tiebreak rather than throwing (so a 2-cycle inside
-// one tier doesn't corrupt the entire index.html), but we warn so the
+// one tier doesn't corrupt the entire topics.html), but we warn so the
 // signal is visible.
 function toposortWithFallback(items, deps) {
   // items: array of { slug, idx } in original order. deps: Map<slug,Set<slug>>.
@@ -214,12 +214,12 @@ function transform(html, crossTopicEdges) {
     const closeIdx = findMatchingDivClose(html, openIdx);
     if (closeIdx < 0) {
       // Unbalanced HTML beyond this grid — refusing to write a partial /
-      // truncated index.html because it would corrupt the file silently.
+      // truncated topics.html because it would corrupt the file silently.
       // This is a hard structural invariant violation; bail.
       const lineNum = html.slice(0, openIdx).split('\n').length;
       throw new Error(
         `reorder-section-cards: unbalanced <div> after <div class="grid"> at line ${lineNum}; ` +
-        `aborting without writing to keep index.html intact.`
+        `aborting without writing to keep topics.html intact.`
       );
     }
     const body = html.slice(openIdx + openTag.length, closeIdx);

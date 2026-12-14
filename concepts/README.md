@@ -46,6 +46,8 @@ A new topic file must be registered in two places:
 
 If the new page is a **capstone**, also extend `concepts/capstones.json` with a capstone entry. Each capstone entry needs a `section` field (one of the subject names) — `pathway.html` uses it to group the capstone dropdown via `<optgroup>`.
 
+`concepts/lucky-widgets.json` is the curated list the home page's "Show me something to play with" button picks from: `{ "topic", "widget" }` pairs, each a widget id on that topic's page that is playable at once and shows something within seconds. `validate-meta-pages.mjs` fails if a topic or widget id in it stops existing; `build-home-index.mjs` bundles it into `home-index.js`.
+
 ## After editing anything under `concepts/`
 
 Run these three checks in order:
