@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Interactive Mathematics Notebook</title>
+<title>All topics — Interactive Mathematics Notebook</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
@@ -11,8 +11,6 @@
 <script src="./js/theme-toggle.js"></script>
 <script defer src="./js/progress.js"></script>
 <script defer src="./concepts/bundle.js"></script>
-<script defer src="./recent-updates.js"></script>
-<script src="./js/onboarding.js" defer></script>
 <script>
 (function(){
   function renderAll(){
@@ -35,17 +33,10 @@
     --ink:#e8ecf1; --mute:#9aa4b2; --line:#2a3242;
     --yellow:#ffd866; --blue:#58c4dd; --green:#83c167;
     --pink:#e07a5f; --violet:#b39ddb; --cyan:#7de0d6;
-    /* Banner washes. Literal rgba stops on purpose: a color-mix() stop paints
-       the gradient one level different, and dark must stay pixel-identical. */
-    --wash-cyan:rgba(125,224,214,0.08); --wash-violet:rgba(179,157,219,0.08);
-    --wash-yellow:rgba(255,216,102,0.08); --tours-tint:rgba(247,143,179,0.08);
-    /* jump-bar label faintness and the zeta-values thumb caption; light values below */
-    --sj-label-opacity:0.75; --zeta-label:#b494ff;
+    /* the zeta-values thumb caption; light value below */
+    --zeta-label:#b494ff;
   }
-  html[data-theme="light"]{--sj-label-opacity:1;--zeta-label:var(--violet);
-    --wash-cyan:color-mix(in srgb, var(--cyan) 8%, transparent);
-    --wash-violet:color-mix(in srgb, var(--violet) 8%, transparent);
-    --wash-yellow:color-mix(in srgb, var(--yellow) 8%, transparent);}
+  html[data-theme="light"]{--zeta-label:var(--violet)}
   /* Card thumbnails are tiny and layer accent captions over accent washes and
      partial opacity, which reads on the dark panel but washes out on paper:
      in light, thumbs use a darker step of each accent and full-opacity text. */
@@ -54,11 +45,9 @@
   html[data-theme="light"] .thumb svg text[opacity],
   html[data-theme="light"] .thumb svg g[opacity]:has(> text){opacity:1}
   *{box-sizing:border-box}
-  /* Honour the OS / browser-level reduced-motion preference. The hero auto-
-     animation already gates itself in JS; this catches every other transform
-     and transition this page introduces (card hover lift, sticky-bar shadow,
-     mastery-ring stroke-dasharray, drawer slide, today/continue / pathway /
-     tag-card lifts). */
+  /* Honour the OS / browser-level reduced-motion preference: every transform
+     and transition this page introduces (card hover lift, mastery bar,
+     drawer slide). */
   @media (prefers-reduced-motion: reduce){
     *,*::before,*::after{
       animation-duration:0.001ms !important;
@@ -66,283 +55,38 @@
       transition-duration:0.001ms !important;
       scroll-behavior:auto !important;
     }
-    .card:hover,.featured-card:hover,.pathway-banner:hover,.tours-banner:hover,.history-banner:hover,
-    .ru-card:hover,.tag-card:hover,.tag-card.active{transform:none}
+    .card:hover{transform:none}
   }
   html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
     font-size:17px;line-height:1.6}
   a{color:var(--blue)}
   main{max-width:1000px;margin:0 auto;padding:1.6rem 1.5rem 6rem}
-  /* Top utility bar: replaces the old inline-styled right-aligned div. A row
-     of nav links aligned right, with a faint brand wordmark on the left on
-     wider viewports. Non-sticky — scrolls with the page so the hero doesn't
-     have to duck under a bar. */
-  .top-nav{display:flex;align-items:center;justify-content:space-between;
-    gap:0.8rem;padding:0.55rem 0 0.9rem;margin:0 0 1.8rem;
-    border-bottom:1px solid var(--line)}
-  .top-nav .brand{font-size:0.78rem;letter-spacing:0.16em;text-transform:uppercase;
-    color:var(--mute);font-family:ui-monospace,Menlo,monospace;white-space:nowrap}
-  .top-nav .brand strong{color:var(--ink);font-weight:600;letter-spacing:0.14em}
-  .top-nav .nav-links{display:flex;gap:0.35rem;align-items:center;flex-wrap:wrap;
-    justify-content:flex-end}
-  .top-nav a.nav-link{color:var(--mute);text-decoration:none;
-    padding:0.35rem 0.75rem;border-radius:6px;border:1px solid transparent;
-    font-size:0.88rem;font-weight:500;line-height:1.2;
-    transition:color 150ms ease, background 150ms ease, border-color 150ms ease}
-  .top-nav a.nav-link:hover{color:var(--ink);background:var(--panel2);
-    border-color:var(--line)}
-  .top-nav a.nav-link.accent{color:var(--cyan);
-    border-color:color-mix(in srgb, var(--cyan) 32%, transparent)}
-  .top-nav a.nav-link.accent:hover{color:var(--cyan);
-    background:color-mix(in srgb, var(--cyan) 10%, transparent);
-    border-color:var(--cyan)}
+  .hero{margin:0.6rem 0 1.4rem}
+  h1{font-family:var(--font-math-display);font-weight:400;font-size:2.6rem;line-height:1.15;
+    margin:0 0 0.5rem;letter-spacing:0;color:var(--ink)}
+  .sub{color:var(--mute);margin:0;max-width:640px;font-size:1.05rem;font-family:var(--font-body)}
+  /* Field index at the top of the page: links to the field headings below.
+     Not sticky — on a page this long a bar that follows you covers content —
+     and on a phone one line that scrolls sideways instead of five rows. */
+  .section-jump{display:flex;flex-wrap:wrap;gap:0.3rem 0.4rem;margin:0 0 1rem;padding:0;list-style:none}
+  .section-jump a.sj-link{display:inline-flex;align-items:center;gap:0.45rem;
+    padding:0.3rem 0.65rem;border-radius:6px;border:1px solid var(--line);
+    color:var(--ink);text-decoration:none;font-size:0.9rem;line-height:1.3}
+  .section-jump a.sj-link:hover{background:var(--panel2)}
+  .section-jump .sj-dot{width:0.55rem;height:0.55rem;border-radius:50%;background:var(--accent);flex:none}
+  .section-jump a.s-b{--accent:var(--blue)}
+  .section-jump a.s-y{--accent:var(--yellow)}
+  .section-jump a.s-p{--accent:var(--pink)}
+  .section-jump a.s-v{--accent:var(--violet)}
+  .section-jump a.s-g{--accent:var(--green)}
+  .section-jump a.s-c{--accent:var(--cyan)}
+  .section-jump a.s-o{--accent:var(--orange)}
   @media (max-width:520px){
-    .top-nav{flex-direction:column;align-items:stretch;gap:0.5rem}
-    .top-nav .brand{text-align:center}
-    .top-nav .nav-links{justify-content:center}
-    .top-nav a.nav-link{font-size:0.82rem;padding:0.3rem 0.6rem}
+    .section-jump{flex-wrap:nowrap;overflow-x:auto;margin:0 -1.5rem 1rem;padding:0 1.5rem 0.4rem;
+      scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+    .section-jump a.sj-link{flex-shrink:0;white-space:nowrap}
   }
-  .hero{text-align:center;margin-bottom:1.6rem}
-  .hero-tagline{margin:0.9rem auto 0;font-size:0.78rem;letter-spacing:0.16em;
-    text-transform:uppercase;color:var(--mute);
-    font-family:ui-monospace,Menlo,monospace;display:inline-flex;gap:0.55rem;
-    flex-wrap:wrap;justify-content:center;align-items:center}
-  .hero-tagline .dot{color:var(--line)}
-  .hero-tagline .tg-num{color:var(--cyan);font-weight:600}
-  /* Hero widget: a small Lissajous curve that morphs as you slide the
-     frequency ratio. Auto-animates a half-cycle on first load so the
-     reader sees the curves evolve before reaching for the slider. Pure
-     SVG, no extra deps. */
-  /* Hero search: a native GET form to search.html?q=… (no JS dependency). */
-  .hero-search{display:flex;gap:0.5rem;justify-content:center;margin:1.3rem auto 0;max-width:480px}
-  .hero-search input{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);
-    border-radius:8px;padding:0.55rem 0.9rem;color:var(--ink);font-size:0.95rem}
-  .hero-search input:focus{outline:none;border-color:var(--cyan)}
-  .hero-search input::placeholder{color:var(--mute)}
-  .hero-search button{background:var(--cyan);color:var(--bg);border:none;border-radius:8px;
-    padding:0.55rem 1.1rem;font-weight:600;cursor:pointer;font-size:0.9rem}
-  .hero-search button:hover{filter:brightness(1.08)}
-  .hero-widget{margin:1.4rem auto 0;max-width:420px;padding:0.9rem 1.1rem 0.7rem;
-    background:color-mix(in srgb, var(--panel) 60%, transparent);
-    border:1px solid color-mix(in srgb, var(--cyan) 22%, var(--line));
-    border-radius:12px;display:flex;flex-direction:column;gap:0.4rem;
-    align-items:stretch;text-align:center}
-  .hero-widget svg{display:block;margin:0 auto;max-width:100%;height:auto}
-  .hero-widget .hw-row{display:flex;align-items:center;gap:0.7rem;
-    font-size:0.78rem;color:var(--mute);font-family:ui-monospace,Menlo,monospace}
-  .hero-widget .hw-row label{flex-shrink:0;letter-spacing:0.06em}
-  .hero-widget .hw-row input[type="range"]{flex:1;accent-color:var(--cyan)}
-  .hero-widget .hw-readout{color:var(--cyan);font-weight:600;min-width:4ch;
-    text-align:right}
-  .hero-widget .hw-curve{stroke:var(--cyan);stroke-width:1.3;fill:none;
-    stroke-linecap:round}
-  .hero-widget .hw-frame{stroke:var(--line);stroke-width:0.8;fill:none}
-  /* In-page section jump row: a compact horizontal strip of pill-links that
-     scroll to the matching #section anchor on this same page. Sits between
-     the pathway banner and Recently Updated so the whole seven-section map
-     is visible without scrolling past a thousand lines of cards. */
-  .section-jump{display:flex;flex-wrap:wrap;gap:8px;align-items:center;
-    padding:0.85rem 1rem;margin:0 0 2rem;
-    border:1px solid color-mix(in srgb, var(--line) 70%, transparent);
-    border-radius:14px;
-    position:sticky;top:0;z-index:10;
-    /* Opaque background — was translucent over content (looked cheap when
-       page content scrolled behind the sticky bar). Keep a faint backdrop-
-       blur for browsers that support it, but the base bg is now opaque
-       panel color so content never bleeds through. */
-    background:var(--panel);
-    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-    transition:box-shadow 200ms ease, border-color 200ms ease,
-               padding 220ms cubic-bezier(0.4,0,0.2,1)}
-  .section-jump.stuck{
-    box-shadow:0 4px 24px color-mix(in srgb, var(--bg) 60%, transparent),
-               0 1px 0 color-mix(in srgb, var(--line) 50%, transparent);
-    border-color:color-mix(in srgb, var(--line) 100%, transparent)}
-  /* Minimize toggle on the right side of the bar. Click to collapse the
-     chip row down to a thin "Jump to ▾" header; click again to expand.
-     State persisted under localStorage.mvnb.jumpBarCollapsed.v1 so the
-     visitor's choice sticks across reloads. */
-  .section-jump .sj-toggle{
-    margin-left:auto;background:transparent;border:none;cursor:pointer;
-    color:var(--mute);font-size:0.78rem;font-weight:500;
-    font-family:ui-monospace,Menlo,monospace;letter-spacing:0.12em;
-    text-transform:uppercase;padding:0.25rem 0.5rem;border-radius:6px;
-    display:inline-flex;align-items:center;gap:6px;
-    transition:color 150ms ease, background 150ms ease}
-  .section-jump .sj-toggle:hover{color:var(--ink);background:color-mix(in srgb, var(--ink) 6%, transparent)}
-  .section-jump .sj-toggle::after{
-    content:"";width:7px;height:7px;
-    border-right:2px solid currentColor;border-bottom:2px solid currentColor;
-    transform:rotate(45deg) translateY(-1px);
-    transition:transform 200ms cubic-bezier(0.4,0,0.2,1)}
-  .section-jump.is-collapsed{padding:0.5rem 1rem}
-  .section-jump.is-collapsed .sj-link, .section-jump.is-collapsed .sj-label{display:none}
-  .section-jump.is-collapsed .sj-toggle::after{transform:rotate(-45deg) translateY(0)}
-  /* Sentinel one pixel above the bar — when it scrolls out of view, the bar is
-     stuck. IntersectionObserver in the script block at the bottom of body adds
-     .stuck to .section-jump so the shadow/accent kicks in only when sticky. */
-  .sj-sentinel{height:1px;margin-top:-1px}
-  .section-jump .sj-label{font-size:0.66rem;letter-spacing:0.18em;
-    text-transform:uppercase;color:var(--mute);
-    font-family:ui-monospace,Menlo,monospace;font-weight:500;
-    margin-right:0.6rem;white-space:nowrap;opacity:var(--sj-label-opacity)}
-  /* Modern chip: muted ink at rest (no accent paint — too much chromatic load
-     when 11 chips compete with 130+ colored cards), accent border + glow + wash
-     and the colored left-bar stripe only on hover/focus. The :before pseudo-
-     element is the colored stripe; it stays hidden at rest and slides in to
-     fill the chip on hover for a subtle wash. */
-  .section-jump a.sj-link{position:relative;display:inline-flex;align-items:center;
-    padding:0.42rem 0.85rem 0.42rem 1rem;border-radius:8px;
-    text-decoration:none;font-size:0.85rem;font-weight:450;
-    color:var(--ink);
-    background:transparent;
-    border:1px solid color-mix(in srgb, var(--line) 60%, transparent);
-    transition:transform 180ms cubic-bezier(0.4,0,0.2,1),
-               border-color 180ms ease, color 180ms ease,
-               background 180ms ease, box-shadow 180ms ease;
-    overflow:hidden}
-  .section-jump a.sj-link::before{
-    content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
-    background:var(--accent, var(--mute));
-    transition:width 220ms cubic-bezier(0.4,0,0.2,1), opacity 180ms ease;
-    /* Low-opacity stripe at rest — restores the section-color signal the
-     * audit's ink-only treatment had stripped, without re-introducing the
-     * full saturated paint. Hover fades it up to 0.85. */
-    opacity:0.45}
-  .section-jump a.sj-link:hover,
-  .section-jump a.sj-link:focus-visible{
-    color:var(--ink);
-    transform:translateY(-1px);
-    border-color:color-mix(in srgb, var(--accent, var(--cyan)) 55%, var(--line));
-    background:color-mix(in srgb, var(--accent, var(--cyan)) 10%, transparent);
-    box-shadow:0 2px 8px color-mix(in srgb, var(--accent, var(--cyan)) 18%, transparent);
-    outline:none}
-  .section-jump a.sj-link:hover::before,
-  .section-jump a.sj-link:focus-visible::before{opacity:0.85}
-  .section-jump a.sj-link:active{transform:translateY(0)}
-  /* Set the per-chip accent custom property so the generic --accent-driven
-     hover/border rules above pick it up. The accent paints only on hover; at
-     rest the chip is muted ink. The .sj-dot span is no longer rendered (left-
-     bar replaces it on hover) but kept in markup for backward compat. */
-  .section-jump a.sj-link .sj-dot{display:none}
-  .section-jump a.sj-link.s-b{--accent:var(--blue)}
-  .section-jump a.sj-link.s-y{--accent:var(--yellow)}
-  .section-jump a.sj-link.s-p{--accent:var(--pink)}
-  .section-jump a.sj-link.s-v{--accent:var(--violet)}
-  .section-jump a.sj-link.s-g{--accent:var(--green)}
-  .section-jump a.sj-link.s-c{--accent:var(--cyan)}
-  .section-jump a.sj-link.s-o{--accent:var(--orange)}
-  @media (max-width:520px){
-    .section-jump{padding:0.7rem 0.8rem;
-      flex-wrap:nowrap;overflow-x:auto;
-      scrollbar-width:thin;-webkit-overflow-scrolling:touch;
-      /* Right-edge fade — affordance that more chips are off-screen. */
-      mask-image:linear-gradient(to right, #000 0, #000 calc(100% - 28px), transparent);
-      -webkit-mask-image:linear-gradient(to right, #000 0, #000 calc(100% - 28px), transparent)}
-    .section-jump .sj-label{display:none}
-    .section-jump a.sj-link{font-size:0.78rem;padding:0.32rem 0.65rem 0.32rem 0.85rem;
-      flex-shrink:0;white-space:nowrap}
-  }
-  .start-here-rail{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 2.4rem}
-  @media (max-width:980px){.start-here-rail{grid-template-columns:1fr 1fr}}
-  @media (max-width:620px){.start-here-rail{grid-template-columns:1fr;gap:10px}}
-
-  /* Capstone-stories strip — surfaces the long-form narrative pages
-   * (capstone-{bsd,flt,satotate}-story.html) that previously were only
-   * reachable by drilling into bsd / modularity-and-flt / sato-tate. */
-  .capstone-stories{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
-    margin:-1rem 0 2.4rem}
-  .capstone-stories .cs-header{grid-column:1/-1;margin-bottom:0.4rem}
-  .capstone-stories .cs-eyebrow{font-size:0.66rem;letter-spacing:0.18em;
-    text-transform:uppercase;color:var(--mute);
-    font-family:ui-monospace,Menlo,monospace;font-weight:500}
-  @media (max-width:720px){.capstone-stories{grid-template-columns:1fr;gap:8px}}
-  .capstone-stories a.cs-card{display:flex;gap:0.6rem;align-items:flex-start;
-    padding:0.85rem 1rem;background:var(--panel);
-    border:1px solid color-mix(in srgb, var(--line) 80%, transparent);
-    border-radius:10px;text-decoration:none;color:inherit;
-    transition:transform 200ms cubic-bezier(0.4,0,0.2,1),
-               border-color 200ms ease, box-shadow 200ms ease, background 200ms ease}
-  .capstone-stories a.cs-card:hover, .capstone-stories a.cs-card:focus-visible{
-    transform:translateY(-1px);
-    border-color:color-mix(in srgb, var(--accent, var(--cyan)) 55%, var(--line));
-    background:color-mix(in srgb, var(--accent, var(--cyan)) 4%, var(--panel));
-    box-shadow:0 4px 14px color-mix(in srgb, var(--accent, var(--cyan)) 16%, transparent);
-    outline:none}
-  .capstone-stories a.cs-card[data-c="cyan"]{--accent:var(--cyan)}
-  .capstone-stories a.cs-card[data-c="yellow"]{--accent:var(--yellow)}
-  .capstone-stories .cs-body{flex:1;min-width:0}
-  .capstone-stories .cs-title{font-weight:600;color:var(--ink);font-size:0.97rem;
-    margin-bottom:0.25rem;line-height:1.3}
-  .capstone-stories .cs-teaser{color:var(--mute);font-size:0.84rem;line-height:1.5}
-  .capstone-stories .cs-arrow{flex-shrink:0;color:var(--accent, var(--cyan));
-    font-size:1.05rem;line-height:1.4;
-    transition:transform 200ms cubic-bezier(0.4,0,0.2,1)}
-  .capstone-stories a.cs-card:hover .cs-arrow{transform:translateX(2px)}
-  .pathway-banner,.tours-banner,.history-banner{display:flex;gap:16px;align-items:center;justify-content:space-between;
-    border-radius:12px;padding:1.1rem 1.3rem;margin:0;text-decoration:none;color:inherit;
-    transition:transform 150ms ease, border-color 150ms ease}
-  .pathway-banner{
-    background:linear-gradient(135deg,var(--wash-cyan),var(--wash-violet));
-    border:1px solid color-mix(in srgb, var(--cyan) 38%, transparent)}
-  .tours-banner{
-    background:linear-gradient(135deg,var(--wash-yellow),var(--tours-tint));
-    border:1px solid color-mix(in srgb, var(--yellow) 38%, transparent)}
-  .history-banner{
-    background:linear-gradient(135deg,var(--wash-violet),var(--wash-cyan));
-    border:1px solid color-mix(in srgb, var(--violet) 38%, transparent)}
-  .pathway-banner:hover{transform:translateY(-2px);border-color:var(--cyan)}
-  .tours-banner:hover{transform:translateY(-2px);border-color:var(--yellow)}
-  .history-banner:hover{transform:translateY(-2px);border-color:var(--violet)}
-  .pathway-banner .pb-body,.tours-banner .pb-body,.history-banner .pb-body{flex:1;min-width:0}
-  .pathway-banner .pb-eyebrow,.tours-banner .pb-eyebrow,.history-banner .pb-eyebrow{font-size:0.72rem;letter-spacing:0.16em;text-transform:uppercase;margin-bottom:4px}
-  .pathway-banner .pb-eyebrow{color:var(--cyan)}
-  .tours-banner .pb-eyebrow{color:var(--yellow)}
-  .history-banner .pb-eyebrow{color:var(--violet)}
-  .pathway-banner .pb-title,.tours-banner .pb-title,.history-banner .pb-title{font-size:1.15rem;font-weight:600;color:var(--ink);margin:0 0 3px}
-  .pathway-banner .pb-desc,.tours-banner .pb-desc,.history-banner .pb-desc{color:var(--mute);font-size:0.92rem;margin:0;line-height:1.45}
-  .pathway-banner .pb-arrow,.tours-banner .pb-arrow,.history-banner .pb-arrow{font-size:1.6rem;flex-shrink:0}
-  .pathway-banner .pb-arrow{color:var(--cyan)}
-  .tours-banner .pb-arrow{color:var(--yellow)}
-  .history-banner .pb-arrow{color:var(--violet)}
-  @media (max-width:520px){.pathway-banner,.tours-banner,.history-banner{flex-direction:column;align-items:flex-start}.pathway-banner .pb-arrow,.tours-banner .pb-arrow,.history-banner .pb-arrow{align-self:flex-end}}
-
-  /* Featured rail: two-card row sitting between the pathway banner and the
-     section-jump nav. Left card surfaces a date-seeded ready-to-master
-     concept ("Today's concept"); right card surfaces the topic owning the
-     visitor's most recently mastered concept ("Continue where you left
-     off"), or a curated welcome card for cold visitors. Hidden by default
-     and revealed by the script block at the bottom of body once
-     __MVConcepts has populated and a useful pick is available. */
-  .featured-rail{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 1.6rem}
-  .featured-card{display:flex;flex-direction:column;gap:6px;
-    background:var(--panel);border:1px solid var(--line);border-radius:10px;
-    padding:1rem 1.1rem;text-decoration:none;color:inherit;
-    transition:transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease}
-  .featured-card:hover{transform:translateY(-3px);border-color:var(--violet);
-    box-shadow:0 6px 18px color-mix(in srgb, var(--violet) 22%, transparent)}
-  .featured-card.fc-continue:hover{border-color:var(--green);
-    box-shadow:0 6px 18px color-mix(in srgb, var(--green) 22%, transparent)}
-  .featured-card .fc-eyebrow{font-size:0.7rem;letter-spacing:0.16em;
-    text-transform:uppercase;color:var(--violet);font-weight:500;margin:0 0 2px}
-  .featured-card.fc-continue .fc-eyebrow{color:var(--green)}
-  .featured-card .fc-title{font-size:1.05rem;font-weight:600;color:var(--ink);margin:0;
-    line-height:1.35}
-  .featured-card .fc-desc{color:var(--mute);font-size:0.9rem;margin:2px 0 0;
-    line-height:1.45;flex:1;
-    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;
-    overflow:hidden}
-  .featured-card .fc-foot{display:flex;justify-content:space-between;
-    align-items:center;gap:0.5rem;margin-top:0.4rem;
-    font-size:0.78rem;color:var(--mute);font-family:ui-monospace,Menlo,monospace}
-  .featured-card .fc-arrow{color:var(--violet);font-size:1.1rem;line-height:1}
-  .featured-card.fc-continue .fc-arrow{color:var(--green)}
-  @media (max-width:640px){
-    .featured-rail{grid-template-columns:1fr}
-  }
-  h1{font-size:2.6rem;margin:0 0 0.6rem;letter-spacing:-0.02em;color:var(--ink)}
-  .sub{color:var(--mute);margin:0 auto;max-width:640px;font-size:1.02rem}
   /* Section header: was a tiny muted eyebrow label; now a distinctive title
      row with a colored left-border marker, larger mixed-case type, and an
      optional right-aligned concept count appended by the script block at the
@@ -354,7 +98,7 @@
     border-left:3px solid var(--line);border-bottom:1px solid var(--line);
     border-radius:0 6px 0 0;
     display:flex;align-items:center;justify-content:space-between;gap:1rem;
-    font-size:1.18rem;font-weight:600;color:var(--ink);letter-spacing:-0.005em;
+    font-family:var(--font-math-display);font-size:1.3rem;font-weight:400;color:var(--ink);letter-spacing:0;
     text-transform:none;scroll-margin-top:1.2rem;
     /* Click target for collapse/expand — pointer + subtle hover feedback. */
     cursor:pointer;user-select:none;
@@ -399,8 +143,7 @@
   /* Collapsed state — hide the next .grid sibling and the section-end
      spacing. Use display:none so the page actually shrinks. */
   .sec.is-collapsed + .grid{display:none}
-  .sec .sec-count{font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;
-    color:var(--mute);font-family:ui-monospace,Menlo,monospace;font-weight:500;
+  .sec .sec-count{font-size:0.9rem;color:var(--mute);font-family:var(--font-body);
     white-space:nowrap}
   /* Right-aligned stats group: progress bar + count. The .sec-progress is a
      thin horizontal mastery bar populated by the script block at the bottom
@@ -424,12 +167,6 @@
   .sec[data-color="g"]{border-left-color:var(--green);color:var(--green)}
   .sec[data-color="c"]{border-left-color:var(--cyan);color:var(--cyan)}
   .sec[data-color="o"]{border-left-color:var(--orange);color:var(--orange)}
-  /* Legacy styling preserved for the auto-generated bottom "Sections" block
-     (kept as a plain eyebrow row, since it links to separate landing pages).
-     Keyed off data-legacy so the class stays exactly "sec" for the builder. */
-  .sec[data-legacy]{border-left:none;padding-left:0;display:block;
-    font-size:0.78rem;letter-spacing:0.16em;text-transform:uppercase;
-    color:var(--mute);font-weight:400}
   .grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(320px, 1fr));gap:12px}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;
     padding:0.95rem;display:flex;gap:14px;text-decoration:none;color:inherit;
@@ -574,121 +311,29 @@
       transform:translateY(100%)}
     .mvdrawer.open{transform:translateY(0)}
   }
-  /* "Recently updated" strip: populated by the script block at the bottom of <body>
-     from `window.MV_RECENT_UPDATES` (see ./recent-updates.js, generated by
-     scripts/build-recent-updates.mjs from `git log -1 -- quizzes/<slug>.json`).
-     The container stays `display:none` until the script confirms the manifest
-     has at least one entry, then sets `.ready` to reveal. Works under file://
-     since recent-updates.js is loaded as a <script> tag, no fetch needed. */
-  #recently-updated{display:none;margin:0 0 0.4rem}
-  #recently-updated.ready{display:block}
-  #recently-updated .ru-head{font-size:0.78rem;letter-spacing:0.16em;text-transform:uppercase;
-    color:var(--mute);margin:0 0 0.8rem;padding-bottom:0.4rem;border-bottom:1px solid var(--line);
-    font-weight:400;display:flex;align-items:center;justify-content:space-between;
-    gap:0.6rem}
-  #recently-updated .ru-toggle{background:none;border:none;color:var(--mute);
-    font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;
-    padding:2px 6px;border-radius:4px;margin:0;line-height:1;
-    display:inline-flex;align-items:center;gap:0.4rem}
-  #recently-updated .ru-toggle:hover{color:var(--ink);background:var(--panel2)}
-  #recently-updated .ru-toggle:focus-visible{outline:1px solid var(--violet);outline-offset:1px}
-  #recently-updated .ru-caret{display:inline-block;width:0.6em;text-align:center;
-    transition:transform 150ms ease}
-  #recently-updated .ru-all{color:var(--mute);text-decoration:none;
-    font:inherit;letter-spacing:inherit;text-transform:inherit;
-    padding:2px 6px;border-radius:4px;line-height:1;
-    transition:color 150ms ease, background 150ms ease}
-  #recently-updated .ru-all:hover{color:var(--ink);background:var(--panel2)}
-  #recently-updated .ru-all:focus-visible{outline:1px solid var(--violet);outline-offset:1px}
-  #recently-updated.collapsed .ru-strip{display:none}
-  #recently-updated.collapsed .ru-all{display:none}
-  #recently-updated.collapsed .ru-head{margin:0;padding:0;border-bottom:none}
-  #recently-updated.collapsed .ru-caret{transform:rotate(-90deg)}
-  .ru-strip{display:flex;flex-direction:column;gap:8px}
-  .ru-card{background:var(--panel);border:1px solid var(--line);border-radius:8px;
-    padding:0.55rem 0.8rem;display:flex;align-items:center;gap:12px;
-    text-decoration:none;color:inherit;
-    transition:transform 150ms ease, border-color 150ms ease, background 150ms ease}
-  .ru-card:hover{transform:translateY(-1px);background:var(--panel2)}
-  .ru-card .ru-date{font-size:0.72rem;font-family:ui-monospace,Menlo,monospace;
-    color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums;flex-shrink:0;
-    min-width:6.2em}
-  .ru-card .ru-title{font-weight:600;font-size:0.95rem;color:var(--ink);flex:1;min-width:0;
-    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .ru-card .ru-tag{font-size:0.7rem;padding:1px 8px;border-radius:999px;
-    background:var(--panel2);color:var(--mute);border:1px solid var(--line);
-    letter-spacing:0.02em;font-family:ui-monospace,Menlo,monospace;flex-shrink:0;
-    overflow:hidden;text-overflow:ellipsis;max-width:14em;white-space:nowrap}
-  .ru-card.y .ru-title{color:var(--yellow)} .ru-card.y:hover{border-color:var(--yellow)}
-  .ru-card.b .ru-title{color:var(--blue)}   .ru-card.b:hover{border-color:var(--blue)}
-  .ru-card.g .ru-title{color:var(--green)}  .ru-card.g:hover{border-color:var(--green)}
-  .ru-card.p .ru-title{color:var(--pink)}   .ru-card.p:hover{border-color:var(--pink)}
-  .ru-card.v .ru-title{color:var(--violet)} .ru-card.v:hover{border-color:var(--violet)}
-  .ru-card.c .ru-title{color:var(--cyan)}   .ru-card.c:hover{border-color:var(--cyan)}
-  .ru-card.o .ru-title{color:var(--orange)} .ru-card.o:hover{border-color:var(--orange)}
-  @media (max-width:520px){
-    .ru-card{padding:0.5rem 0.65rem;gap:8px}
-    .ru-card .ru-date{font-size:0.68rem;min-width:5.6em}
-    .ru-card .ru-title{font-size:0.88rem}
-    .ru-card .ru-tag{display:none}
-  }
   footer{color:var(--mute);font-size:0.85rem;text-align:center;margin-top:4rem;
     border-top:1px solid var(--line);padding-top:1.4rem}
 </style>
 </head>
 <body>
 <main>
-  <nav class="top-nav" role="navigation" aria-label="Primary">
-    <div class="brand"><strong>MV</strong> &middot; Notebook</div>
-    <div class="nav-links">
-      <a class="nav-link" href="./pathway.html">Pathway</a>
-      <a class="nav-link" href="./tours.html">Tours</a>
-      <a class="nav-link" href="./history.html">History</a>
-      <a class="nav-link" href="./whos-who.html">Who's who</a>
-      <a class="nav-link" href="./open-problems.html">Open problems</a>
-      <a class="nav-link" href="./counterexamples.html">Counterexamples</a>
-      <a class="nav-link" href="./tags.html">Themes</a>
-      <a class="nav-link" href="./mindmap.html">Mindmap</a>
-      <a class="nav-link" href="./search.html">Search</a>
-      <a class="nav-link" href="./progress.html">Your progress</a>
-      <a class="nav-link" href="./review.html">Review</a>
-      <span class="mv-theme-slot"></span>
-    </div>
+  <nav class="site-bar" aria-label="Primary">
+    <a class="home" href="./index.html">Interactive Mathematics Notebook</a>
+    <ul>
+      <li><a href="./topics.html" aria-current="page">All topics</a></li>
+      <li><a href="./pathway.html">Pathway</a></li>
+      <li><a href="./mindmap.html">Mindmap</a></li>
+      <li><a href="./progress.html">Your progress</a></li>
+      <li><span class="mv-theme-slot"></span></li>
+    </ul>
   </nav>
 
   <section class="hero">
-    <h1>Interactive Mathematics Notebook</h1>
-    <p class="sub">Interactive concepts across mathematics — from foundations to research-level topics — each a single-page explainer with live widgets and worked examples.</p>
-    <div class="hero-tagline" aria-label="Notebook scope">
-      <span><span class="tg-num">211</span> topics</span>
-      <span class="dot">&middot;</span>
-      <span><span class="tg-num">1446</span> concepts</span>
-      <span class="dot">&middot;</span>
-      <span>pathway-graph explorer</span>
-    </div>
-    <form class="hero-search" role="search" action="./search.html" method="get">
-      <input type="search" name="q" placeholder="Search topics, concepts, theorems…"
-             aria-label="Search the notebook" autocomplete="off">
-      <button type="submit">Search</button>
-    </form>
-    <div class="hero-widget" aria-label="Lissajous curve preview">
-      <svg id="hero-svg" viewBox="0 0 240 140" width="280" height="160" role="img"
-           aria-label="Lissajous parametric curve, frequency ratio adjustable">
-        <rect class="hw-frame" x="20" y="10" width="200" height="120" rx="6"/>
-        <path id="hero-path" class="hw-curve"></path>
-      </svg>
-      <div class="hw-row">
-        <label for="hero-ratio">a&thinsp;:&thinsp;b</label>
-        <input id="hero-ratio" type="range" min="100" max="500" value="230" step="1"
-               aria-label="Lissajous frequency ratio">
-        <span class="hw-readout" id="hero-readout">2 : 3</span>
-      </div>
-    </div>
+    <h1>All topics</h1>
+    <p class="sub">Every topic in the notebook, grouped into thirteen fields. Click a field's heading to fold it away.</p>
   </section>
 
-  <div class="sj-sentinel" aria-hidden="true"></div>
-  <nav class="section-jump" role="navigation" aria-label="Jump to section">
-    <span class="sj-label">Jump to</span>
+  <nav class="section-jump" aria-label="Fields">
     <a class="sj-link s-b" href="#logic-and-foundations"><span class="sj-dot"></span>Logic &amp; Foundations</a>
     <a class="sj-link s-y" href="#algebra"><span class="sj-dot"></span>Algebra &amp; homological</a>
     <a class="sj-link s-c" href="#higher-categories-and-toposes"><span class="sj-dot"></span>Higher categories &amp; toposes</a>
@@ -702,88 +347,7 @@
     <a class="sj-link s-o" href="#mathematical-physics"><span class="sj-dot"></span>Mathematical physics</a>
     <a class="sj-link s-p" href="#control-theory-and-optimization"><span class="sj-dot"></span>Control theory &amp; optimization</a>
     <a class="sj-link s-b" href="#learning-theory-and-data-science"><span class="sj-dot"></span>Learning theory &amp; data science</a>
-    <button class="sj-toggle" type="button" aria-label="Collapse jump-to bar" aria-expanded="true">Hide</button>
   </nav>
-
-  <div class="start-here-rail">
-    <a class="pathway-banner" href="./pathway.html">
-      <div class="pb-body">
-        <div class="pb-eyebrow">Pathways · the graph view</div>
-        <div class="pb-title">Pick a capstone, see the full prerequisite tree</div>
-        <p class="pb-desc">Choose any goal — Sato–Tate, BSD, modularity & FLT, Yoneda, solvability by radicals — and walk its dependency graph. Concepts light up locked → ready → mastered as you pass quizzes.</p>
-      </div>
-      <div class="pb-arrow">→</div>
-    </a>
-    <a class="tours-banner" href="./tours.html">
-      <div class="pb-body">
-        <div class="pb-eyebrow">Tours · the narrative view</div>
-        <div class="pb-title">Hand-curated paths through the corpus</div>
-        <p class="pb-desc">A handful of 4–6-stop walks that connect topics in the order a real reader might encounter them, with bridging prose that explains why each next stop follows from the last.</p>
-      </div>
-      <div class="pb-arrow">→</div>
-    </a>
-    <a class="history-banner" href="./history.html">
-      <div class="pb-body">
-        <div class="pb-eyebrow">History · the chronological view</div>
-        <div class="pb-title">Five thousand years of mathematics</div>
-        <p class="pb-desc">From a tally bone in the Lebombo Mountains to Scholze's perfectoid spaces — a scrubbable timeline, a world map of breakthroughs, and the lineages connecting Eudoxus to Newton, Galois to Grothendieck.</p>
-      </div>
-      <div class="pb-arrow">→</div>
-    </a>
-  </div>
-
-  <section class="capstone-stories" aria-label="Capstone stories">
-    <div class="cs-header"><span class="cs-eyebrow">Capstone stories · long-form essays</span></div>
-    <a class="cs-card" data-c="cyan" href="./capstone-bsd-story.html">
-      <div class="cs-body">
-        <div class="cs-title">Birch &amp; Swinnerton-Dyer</div>
-        <div class="cs-teaser">A million-dollar zero at $s=1$ — from EDSAC histograms to the analytic-rank conjecture.</div>
-      </div>
-      <span class="cs-arrow" aria-hidden="true">→</span>
-    </a>
-    <a class="cs-card" data-c="yellow" href="./capstone-flt-story.html">
-      <div class="cs-body">
-        <div class="cs-title">Fermat's Last Theorem</div>
-        <div class="cs-teaser">Three ideas, one proof — Frey curve, Ribet's level-lowering, Wiles's modularity.</div>
-      </div>
-      <span class="cs-arrow" aria-hidden="true">→</span>
-    </a>
-    <a class="cs-card" data-c="cyan" href="./capstone-satotate-story.html">
-      <div class="cs-body">
-        <div class="cs-title">Sato–Tate</div>
-        <div class="cs-teaser">From Sato's histograms to the automorphy of $\mathrm{Sym}^n$ for every elliptic curve.</div>
-      </div>
-      <span class="cs-arrow" aria-hidden="true">→</span>
-    </a>
-  </section>
-
-  <section class="featured-rail" id="featured-rail" aria-label="Featured concepts" hidden>
-    <a class="featured-card fc-today" id="todays-card" href="#" hidden
-       aria-labelledby="todays-eyebrow todays-title" aria-describedby="todays-blurb">
-      <div class="fc-eyebrow" id="todays-eyebrow">Today's concept</div>
-      <div class="fc-title" id="todays-title">—</div>
-      <p class="fc-desc" id="todays-blurb"></p>
-      <div class="fc-foot"><span id="todays-topic"></span><span class="fc-arrow">→</span></div>
-    </a>
-    <a class="featured-card fc-continue" id="continue-card" href="#" hidden
-       aria-labelledby="continue-eyebrow continue-title" aria-describedby="continue-blurb">
-      <div class="fc-eyebrow" id="continue-eyebrow">Continue where you left off</div>
-      <div class="fc-title" id="continue-title">—</div>
-      <p class="fc-desc" id="continue-blurb"></p>
-      <div class="fc-foot"><span id="continue-stats"></span><span class="fc-arrow">→</span></div>
-    </a>
-  </section>
-
-  <section id="recently-updated" aria-label="Recently updated topics">
-    <h2 class="ru-head">
-      <button type="button" class="ru-toggle" aria-expanded="true" aria-controls="ru-strip">
-        <span class="ru-caret" aria-hidden="true">▾</span>
-        <span>Recently updated</span>
-      </button>
-      <a class="ru-all" href="./updates.html" aria-label="View full update history">View all →</a>
-    </h2>
-    <div class="ru-strip" id="ru-strip"></div>
-  </section>
 
     <div class="sec">Logic &amp; Foundations</div>
   <div class="grid">
@@ -5592,25 +5156,6 @@
     </a>
 
   </div>
-  <!-- section-links-auto-begin -->
-  <div class="sec" style="margin-top:3rem">Sections</div>
-  <p class="sub" style="text-align:left;font-size:0.92rem;margin:0 0 1rem">
-    <a href="./sections/logic-and-foundations.html">Logic & Foundations</a> · 
-    <a href="./sections/algebra-and-homological.html">Algebra & homological</a> · 
-    <a href="./sections/higher-categories-and-toposes.html">Higher categories & toposes</a> · 
-    <a href="./sections/analysis.html">Analysis</a> · 
-    <a href="./sections/probability-and-statistics.html">Probability & statistics</a> · 
-    <a href="./sections/geometry-and-topology.html">Geometry & topology</a> · 
-    <a href="./sections/number-theory.html">Number theory</a> · 
-    <a href="./sections/modular-forms-and-l-functions.html">Modular forms & L-functions</a> · 
-    <a href="./sections/algebraic-geometry.html">Algebraic geometry</a> · 
-    <a href="./sections/combinatorics-and-graph-theory.html">Combinatorics & graph theory</a> · 
-    <a href="./sections/mathematical-physics.html">Mathematical physics</a> · 
-    <a href="./sections/control-theory-and-optimization.html">Control theory & optimization</a> · 
-    <a href="./sections/learning-theory-and-data-science.html">Learning theory & data science</a>
-  </p>
-  <!-- section-links-auto-end -->
-
   <footer>
     Dark palette &amp; pedagogical spirit after 3Blue1Brown. Math typeset with <a href="https://katex.org">KaTeX</a>. Interactive widgets are hand-written SVG + JS.
   </footer>
@@ -5622,12 +5167,10 @@
 // regex in scripts/build-section-indexes.mjs keeps matching by byte
 // identity. At render time this script:
 //   1. derives a stable id from the header text (slugified) and assigns it,
-//      so the top-of-page #foundations / #algebra / … jump links resolve;
+//      so the field links at the top of the page (#algebra, …) resolve;
 //   2. assigns a data-color attribute keyed off the header name, which the
 //      CSS [data-color="b"] / [data-color="y"] / … rules recolor;
-//   3. appends a "· N topics" chip counting cards in the next .grid sibling;
-//   4. marks the bottom auto-generated "Sections" block with data-legacy so
-//      its compact eyebrow styling (font-size, uppercase) kicks in instead.
+//   3. appends an "N topics" count of the cards in the next .grid sibling.
 (function(){
   // Section name -> { id, color } map, derived at runtime from the bundle's
   // sections.json (single source of truth for section id, title, and color).
@@ -5673,11 +5216,7 @@
       // Read the plain header text (before we inject the count chip).
       var name = (sec.textContent || '').trim();
       var meta = SECTION_META[name];
-      if(!meta){
-        // Bottom auto-generated "Sections" block — no entry in the map.
-        sec.setAttribute('data-legacy', '');
-        continue;
-      }
+      if(!meta) continue;
       if(!sec.id) sec.id = meta.id;
       sec.setAttribute('data-color', meta.color);
       // Append the stats group: mastery donut + topic count, pulled from the
@@ -5889,105 +5428,6 @@
         body.appendChild(chip);
       }
     }
-  }
-  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
-})();
-</script>
-<script>
-// "Recently updated" strip.
-// Reads `window.MV_RECENT_UPDATES`, populated from `recent-updates.js`
-// (auto-generated by scripts/build-recent-updates.mjs from `git log` on the
-// quiz banks). Renders the top N entries as compact .ru-card chips, then
-// reveals #recently-updated via the .ready class. Works under file:// — no
-// fetch involved.
-(function(){
-  var MAX_CARDS = 8;
-  var MS_PER_DAY = 86400000;
-
-  function relDate(iso){
-    // iso is YYYY-MM-DD. Return "today" / "yesterday" / "Nd ago" for the
-    // last week, otherwise YYYY-MM-DD. Uses local midnight comparison to
-    // avoid TZ off-by-ones.
-    var now = new Date();
-    var midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    var d = new Date(iso + 'T00:00:00');
-    var diff = Math.round((midnight - d) / MS_PER_DAY);
-    if(diff <= 0) return 'today';
-    if(diff === 1) return 'yesterday';
-    if(diff < 7)   return diff + 'd ago';
-    return iso;
-  }
-
-  function init(){
-    var manifest = window.MV_RECENT_UPDATES;
-    if(!manifest || !Array.isArray(manifest.entries) || !manifest.entries.length) return;
-    var container = document.getElementById('recently-updated');
-    if(!container) return;
-    var strip = container.querySelector('.ru-strip');
-    if(!strip) return;
-
-    var top = manifest.entries.slice(0, MAX_CARDS);
-    for(var i=0;i<top.length;i++){
-      var r = top[i];
-      var a = document.createElement('a');
-      a.className = 'ru-card' + (r.color ? ' ' + r.color : '');
-      a.href = './' + r.slug + '.html';
-      a.title = r.message ? (r.date + ' — ' + r.message) : r.date;
-      var date = document.createElement('span');
-      date.className = 'ru-date';
-      date.textContent = relDate(r.date);
-      var title = document.createElement('span');
-      title.className = 'ru-title';
-      title.textContent = r.title;
-      a.appendChild(date);
-      a.appendChild(title);
-      if(r.tag){
-        var tag = document.createElement('span');
-        tag.className = 'ru-tag';
-        tag.textContent = r.tag;
-        a.appendChild(tag);
-      }
-      strip.appendChild(a);
-    }
-    container.classList.add('ready');
-
-    // Collapsible toggle. State persists in localStorage as 'mvnb.ui.recentOpen'
-    // (per the storage allowlist in CLAUDE.md). Default is OPEN for new
-    // visitors; storage event keeps cross-tab state in sync.
-    var STORE_KEY = 'mvnb.ui.recentOpen';
-    var toggle = container.querySelector('.ru-toggle');
-    function apply(open){
-      if(open){
-        container.classList.remove('collapsed');
-        if(toggle) toggle.setAttribute('aria-expanded', 'true');
-      } else {
-        container.classList.add('collapsed');
-        if(toggle) toggle.setAttribute('aria-expanded', 'false');
-      }
-    }
-    function readStored(){
-      try {
-        var raw = localStorage.getItem(STORE_KEY);
-        if(raw === null) return true; // default open
-        return raw !== '0';            // '0' = closed, anything else = open
-      } catch(_) { return true; }
-    }
-    apply(readStored());
-    if(toggle){
-      toggle.addEventListener('click', function(){
-        // classList still reflects pre-click state; willOpen is the target
-        // state after the flip (true if currently collapsed, since clicking
-        // a collapsed section opens it).
-        var willOpen = container.classList.contains('collapsed');
-        apply(willOpen);
-        try { localStorage.setItem(STORE_KEY, willOpen ? '1' : '0'); } catch(_) {}
-      });
-    }
-    window.addEventListener('storage', function(e){
-      if(e.key !== STORE_KEY) return;
-      apply(readStored());
-    });
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
@@ -6233,253 +5673,6 @@
       })(btn, id, title, topic.page || (id + '.html'));
       card.appendChild(btn);
     }
-  }
-  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
-})();
-</script>
-<script>
-// Sticky section-jump: toggle a .stuck class on the nav when the sentinel
-// just above it scrolls out of view. The sentinel is a 1px element inserted
-// in the markup; an IntersectionObserver fires when it crosses the top.
-// Falls back to a no-op when IntersectionObserver isn't available.
-(function(){
-  var STORAGE_KEY = 'mvnb.jumpBarCollapsed.v1';
-  function init(){
-    var bar = document.querySelector('.section-jump');
-    var sentinel = document.querySelector('.sj-sentinel');
-    if(!bar) return;
-    // Sticky-state observer.
-    if(sentinel && typeof IntersectionObserver === 'function'){
-      var io = new IntersectionObserver(function(entries){
-        for(var i=0;i<entries.length;i++){
-          bar.classList.toggle('stuck', !entries[i].isIntersecting);
-        }
-      }, { threshold: [0, 1] });
-      io.observe(sentinel);
-    }
-    // Collapse toggle.
-    var toggle = bar.querySelector('.sj-toggle');
-    if(!toggle) return;
-    function applyCollapsed(collapsed){
-      bar.classList.toggle('is-collapsed', collapsed);
-      toggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
-      toggle.textContent = collapsed ? 'Show' : 'Hide';
-    }
-    var initial = false;
-    try {
-      initial = localStorage.getItem(STORAGE_KEY) === '1';
-    } catch(e) {}
-    applyCollapsed(initial);
-    toggle.addEventListener('click', function(){
-      var nextState = !bar.classList.contains('is-collapsed');
-      applyCollapsed(nextState);
-      try {
-        if(nextState) localStorage.setItem(STORAGE_KEY, '1');
-        else localStorage.removeItem(STORAGE_KEY);
-      } catch(e) {}
-    });
-  }
-  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
-})();
-</script>
-<script>
-// Hero widget: a Lissajous parametric curve $\gamma(t)=(\sin(at),\sin(bt+\phi))$
-// where the slider's value V/100 is the b/a ratio. Pretty rational ratios snap
-// the readout to a small fraction; in between they drift through dense almost-
-// closed curves. Auto-plays a brief intro animation on first paint so the reader
-// sees motion before deciding to engage.
-(function(){
-  function init(){
-    var path = document.getElementById('hero-path');
-    var slider = document.getElementById('hero-ratio');
-    var readout = document.getElementById('hero-readout');
-    if (!path || !slider || !readout) return;
-    var W = 200, H = 120, OX = 120, OY = 70, AX = 90, AY = 50;
-
-    function gcd(a, b){ while(b){ var t=b; b=a%b; a=t; } return a; }
-    function snap(value){
-      // Find the nearest p/q with q ≤ 7 within 0.04 of (value/100); otherwise show
-      // the decimal. Keeps the readout legible at "nice" stops.
-      var v = value / 100;
-      var best = null, bestErr = Infinity;
-      for (var q = 1; q <= 7; q++) {
-        for (var p = 1; p <= 7; p++) {
-          if (gcd(p, q) !== 1) continue;
-          var err = Math.abs(v - p / q);
-          if (err < bestErr) { bestErr = err; best = [p, q]; }
-        }
-      }
-      return bestErr < 0.04 ? (best[0] + ' : ' + best[1]) : v.toFixed(2);
-    }
-
-    function pathFor(value, phase){
-      var ratio = value / 100;
-      var N = 480;
-      var d = '';
-      var TAU = Math.PI * 2;
-      // Period long enough that the curve closes for any rational; for irrationals
-      // the path is dense — drawing more turns shows the full almost-closure.
-      var turns = ratio === Math.floor(ratio) ? 1 : 6;
-      for (var i = 0; i <= N; i++) {
-        var t = (i / N) * TAU * turns;
-        var x = OX + AX * Math.sin(t);
-        var y = OY + AY * Math.sin(ratio * t + phase);
-        d += (i === 0 ? 'M' : 'L') + x.toFixed(2) + ',' + y.toFixed(2);
-      }
-      return d;
-    }
-
-    var phase = 0.6;
-    function paint(value){
-      path.setAttribute('d', pathFor(value, phase));
-      var label = snap(value);
-      readout.textContent = label;
-      // Mirror the visible readout into aria-valuetext so screen readers
-      // announce "2 : 3" instead of the raw integer slider value (230).
-      slider.setAttribute('aria-valuetext', label);
-    }
-    slider.addEventListener('input', function(){ paint(slider.value); });
-    paint(slider.value);
-
-    // Brief auto-animation on first load: walk slider 230 → 280 → 230 over
-    // ~2.4s, then settle. Skipped if the reader is touching the slider —
-    // we cancel the pending rAF immediately on first input so the soft-
-    // cancel guard never has a chance to fire one extra "snap-back" frame
-    // after the user-driven paint.
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var start = performance.now(), userTouched = false, rafId = null;
-    slider.addEventListener('input', function(){
-      userTouched = true;
-      if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
-    });
-    function animate(now){
-      if (userTouched) { rafId = null; return; }
-      var t = Math.min(1, (now - start) / 2400);
-      var sweep = 230 + 50 * Math.sin(t * Math.PI);
-      slider.value = sweep;
-      paint(sweep);
-      if (t < 1) rafId = requestAnimationFrame(animate);
-      else rafId = null;
-    }
-    rafId = requestAnimationFrame(animate);
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
-})();
-</script>
-<script>
-// Featured rail: today's concept (date-seeded ready-to-master pick) +
-// continue-where-you-left-off (most recent v1 mastery's owning topic, with a
-// curated welcome card as the cold-visitor fallback). Reads __MVConcepts +
-// MVProgress + the raw localStorage record (for the per-entry `at` timestamp
-// that MVProgress doesn't otherwise expose).
-(function(){
-  function init(){
-    var rail = document.getElementById('featured-rail');
-    var data = window.__MVConcepts;
-    if(!rail || !data || !data.topics) return;
-    var concepts = [];
-    for(var topicId in data.topics){
-      var topic = data.topics[topicId];
-      var arr = topic.concepts || [];
-      for(var i=0;i<arr.length;i++){
-        var c = arr[i];
-        concepts.push({
-          id: c.id, title: c.title, anchor: c.anchor, blurb: c.blurb || '',
-          prereqs: c.prereqs || [], topicId: topicId,
-          page: topic.page || (topicId + '.html'),
-          topicTitle: topic.title || topicId
-        });
-      }
-    }
-    var byId = Object.create(null);
-    for(var i=0;i<concepts.length;i++) byId[concepts[i].id] = concepts[i];
-
-    var P = window.MVProgress;
-    function isReady(c){
-      if(P && P.isMastered(c.id, 'v1')) return false;
-      var ps = c.prereqs || [];
-      // Cold visitors (no MVProgress) only see root concepts as ready.
-      if(!P) return ps.length === 0;
-      // Otherwise: every prereq must be v1-mastered.
-      for(var i=0;i<ps.length;i++){
-        var bare = ps[i].indexOf(':') >= 0 ? ps[i].split(':', 2)[1] : ps[i];
-        if(!P.isMastered(bare, 'v1')) return false;
-      }
-      return true;
-    }
-    var ready = concepts.filter(isReady);
-    if(ready.length === 0){
-      // Edge case: every concept is mastered or every concept has unsatisfied
-      // prereqs. Fall back to all root concepts so the card still surfaces.
-      ready = concepts.filter(function(c){ return (c.prereqs || []).length === 0; });
-    }
-
-    var todayCard = document.getElementById('todays-card');
-    if(ready.length > 0 && todayCard){
-      var d = new Date();
-      var seed = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
-      var pick = ready[seed % ready.length];
-      todayCard.href = './' + pick.page + '#' + (pick.anchor || '');
-      document.getElementById('todays-title').textContent = pick.title;
-      document.getElementById('todays-blurb').textContent = stripKatex(pick.blurb);
-      document.getElementById('todays-topic').textContent = pick.topicTitle;
-      todayCard.hidden = false;
-    }
-
-    var continueCard = document.getElementById('continue-card');
-    if(continueCard){
-      var recentId = mostRecentMasteredId();
-      if(recentId && byId[recentId]){
-        var owner = byId[recentId];
-        var mine = concepts.filter(function(c){ return c.topicId === owner.topicId; });
-        var mastered = mine.filter(function(c){ return P && P.isMastered(c.id, 'v1'); }).length;
-        continueCard.href = './' + owner.page;
-        document.getElementById('continue-title').textContent = owner.topicTitle;
-        document.getElementById('continue-blurb').textContent =
-          mastered + ' of ' + mine.length + ' concepts mastered. Last touched: "' + owner.title + '".';
-        document.getElementById('continue-stats').textContent = 'Resume reading';
-        continueCard.hidden = false;
-      } else {
-        // Cold-visitor fallback: a curated welcome.
-        document.getElementById('continue-eyebrow').textContent = 'New here?';
-        continueCard.href = './category-theory.html';
-        document.getElementById('continue-title').textContent = 'Start with category theory';
-        document.getElementById('continue-blurb').textContent =
-          'The flagship topic — cleanest pedagogy, the canonical style template, and a natural on-ramp into the rest of the notebook.';
-        document.getElementById('continue-stats').textContent = 'Or browse by theme via Themes ↗';
-        continueCard.hidden = false;
-      }
-    }
-
-    var anyShown = (todayCard && !todayCard.hidden) || (continueCard && !continueCard.hidden);
-    if(anyShown) rail.hidden = false;
-  }
-  function mostRecentMasteredId(){
-    try {
-      // Single source of truth — MVProgress.entries handles the localStorage
-      // parse, prototype-pollution-safe iteration, and legacy-shape coercion
-      // (boolean shorthand and {at:…}-only records both surface as v1-mastered
-      // through the shared coerce() path). Avoids the duplicate JSON.parse +
-      // for...in pattern this script used to carry.
-      var P = window.MVProgress;
-      if (!P || typeof P.entries !== 'function') return null;
-      var bestId = null, bestAt = 0;
-      var es = P.entries();
-      for(var i=0;i<es.length;i++){
-        var id = es[i][0], rec = es[i][1];
-        if (rec.v1 && rec.at >= bestAt) { bestId = id; bestAt = rec.at; }
-      }
-      return bestId;
-    } catch(e){ return null; }
-  }
-  function stripKatex(s){
-    // Replace inline KaTeX with a marker so the blurb reads coherently as
-    // plain text in a 3-line clamp, since KaTeX hasn't auto-rendered yet
-    // when the rail populates.
-    return String(s).replace(/\$\$[\s\S]*?\$\$/g, '…').replace(/\$[^$]*\$/g, '…');
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();

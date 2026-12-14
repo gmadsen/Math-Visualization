@@ -203,7 +203,7 @@ if (existsSync(blocklistPath)) {
 // ─────────────────────────────────────────────────────────────────────────
 // Page discovery.
 
-const SPECIAL = new Set(['index.html', 'pathway.html']);
+const SPECIAL = new Set(['index.html', 'topics.html', 'pathway.html']);
 function listTopicPages() {
   return readdirSync(repoRoot)
     .filter((f) => f.endsWith('.html') && !SPECIAL.has(f))
