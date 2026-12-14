@@ -145,6 +145,12 @@ const PAGES = [
     ],
   },
   {
+    // Level buttons read their level from data-n (HTML lowercases attribute
+    // names, so a data-N / dataset.N pair silently reads undefined).
+    page: 'modular-curves.html',
+    interact: [{ widget: 'w-jac', click: 'button[data-n="23"]', expect: 'genus g(X₀(N)) = 2' }],
+  },
+  {
     // Logic & foundations. Button-stepper Cantor diagonal.
     page: 'naive-set-theory.html',
     interact: [{ widget: 'w-diag', click: '#diag-next' }],
