@@ -637,7 +637,15 @@ const PHONE_PAGES = [
   { page: 'quantum-information.html', phone: true, check: phoneBarCheck },
   { page: 'pathway.html', phone: true, meta: true, check: pathwayPhoneCheck },
   { page: 'capstone-bsd-story.html', phone: true, meta: true, check: phoneBarCheck },
+  // Both were wider than a phone screen until their widest parts were contained.
+  { page: 'latex-cheatsheet.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
+  { page: 'progress.html', phone: true, meta: true, check: phoneWidthCheck },
 ];
+
+async function phoneWidthCheck(page) {
+  const w = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
+  assert(w.sw <= w.cw, `page is ${w.sw}px wide on a ${w.cw}px phone screen`);
+}
 
 async function phoneBarCheck(page) {
   const navBottom = () => page.evaluate(() => document.querySelector('nav.toc').getBoundingClientRect().bottom);
@@ -780,6 +788,19 @@ async function pathwayCheck(page) {
   assert(await page.locator('#pw-erase-yes').isHidden(), 'with nothing mastered, the question still offers to erase');
   await page.locator('#pw-erase-no').click();
   assert(await page.locator('#pw-erase-confirm').isHidden(), '"Keep it" did not close the question');
+
+  // The copied route is pasted into notes elsewhere, so its links are full addresses.
+  await page.evaluate(() => {
+    window.__copied = [];
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: (t) => { window.__copied.push(String(t)); return Promise.resolve(); } } });
+  });
+  await page.locator('#pw-copy-route').click();
+  await page.waitForFunction(() => window.__copied.length > 0, null, { timeout: 3000 })
+    .catch(() => { throw new AssertionFailure('"Copy the route" put nothing on the clipboard'); });
+  const copiedLinks = await page.evaluate(() => [...window.__copied[0].matchAll(/\]\(([^)]+)\)/g)].map((m) => m[1]));
+  assert(copiedLinks.length > 0, 'the copied route has no links');
+  const relative = copiedLinks.filter((h) => !/^(https?|file):\/\/.+\.html#/.test(h));
+  assert(relative.length === 0, `the copied route has ${relative.length} link(s) that are not full addresses, e.g. ${relative[0]}`);
 
   // The goal survives a bare visit; ?capstone= picks its goal.
   // load(), not a bare goto: the contrast check runs when this check returns,
@@ -952,6 +973,10 @@ async function commonChecks(page, { topic, katex }) {
   }
   const katexErrors = await page.locator('.katex-error').count();
   assert(katexErrors === 0, `${katexErrors} KaTeX render error badge(s) (.katex-error)`);
+  // With throwOnError off, a command KaTeX does not know is not an error
+  // badge: it is drawn as its own name in the error colour inside the formula.
+  const unknown = await page.locator('.katex [style*="cc0000"]').evaluateAll((els) => els.map((e) => e.textContent.trim().slice(0, 30)));
+  assert(unknown.length === 0, `${unknown.length} command(s) KaTeX does not know, drawn in red: ${unknown.slice(0, 5).join(' ')}`);
   const leaks = await rawTexLeaks(page);
   assert(leaks.length === 0, `raw TeX delimiters visible in ${leaks.length} text node(s):\n      ${leaks.slice(0, 5).join('\n      ')}`);
   if (topic) {

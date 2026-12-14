@@ -62,6 +62,11 @@
   table.plain th{color:var(--mute);font-weight:500}
   /* macro-table specific styling */
   table.macros{table-layout:fixed}
+  /* A row's source is never cut or wrapped, so on a phone the table is wider
+     than the screen: its box scrolls sideways, not the page. position:relative
+     because KaTeX's hidden MathML copies are absolutely positioned: without a
+     positioned ancestor here they escape the scrolling box and widen the page. */
+  @media (max-width:700px){ section.cat .widget{overflow-x:auto;position:relative} }
   table.macros col.c-src{width:42%}
   table.macros col.c-rend{width:30%}
   table.macros col.c-note{width:28%}

@@ -85,7 +85,9 @@
     background:var(--panel2);color:var(--mute);border:1px solid var(--line);
     letter-spacing:0.02em;font-variant-numeric:tabular-nums;flex-shrink:0;white-space:nowrap}
   .next-list .nl-state{font-size:.8rem;font-variant-numeric:tabular-nums;color:var(--cyan);flex-shrink:0}
-  .next-list a{color:inherit;text-decoration:none}
+  /* The link holds the row's three parts, so it lays them out, not the li: on a
+     narrow screen the topic pill and the state wrap under a long title. */
+  .next-list a{color:inherit;text-decoration:none;display:flex;flex:1;min-width:0;gap:10px;align-items:baseline;flex-wrap:wrap}
   .next-list a:hover .nl-title{color:var(--yellow)}
   .empty{color:var(--mute);font-style:italic;padding:0.6rem 0.2rem}
 
@@ -161,7 +163,7 @@
 
 <section id="totals">
 <h2>1. Overall totals</h2>
-<p>Every concept has two independent tiers: <strong class="n-v1" style="color:var(--green)">v1</strong> is the base quiz bank, <strong class="n-hard" style="color:var(--violet)">hard</strong> is the layered harder tier unlocked after v1. Hard mastery implies v1; clearing v1 clears hard.</p>
+<p>Every concept has a quiz, and a harder one that opens once the first is passed. Passing the first marks the concept <strong class="n-v1" style="color:var(--green)">mastered</strong>; passing the harder one marks it <strong class="n-hard" style="color:var(--violet)">hard</strong> as well. Unmarking a concept as mastered clears its hard mark too.</p>
 
 <div class="widget" id="w-totals">
   <div class="hd"><div class="ttl">Totals</div><div class="hint">from this browser</div></div>
@@ -174,10 +176,10 @@
 
 <section id="by-section">
 <h2>2. By field</h2>
-<p>Each row spans the concepts in one field. The leading green segment is v1 mastery; the violet hard-tier segment is the additional layer on top; the muted tail is what's left.</p>
+<p>Each row spans the concepts in one field. The leading green segment is the concepts you have mastered; the violet segment is those you have also passed the harder quiz on; the muted tail is what's left.</p>
 
 <div class="widget" id="w-sections">
-  <div class="hd"><div class="ttl">Mastery by field</div><div class="hint">v1 · hard · remaining</div></div>
+  <div class="hd"><div class="ttl">Mastery by field</div><div class="hint">mastered · hard · remaining</div></div>
   <div class="sec-table" id="sec-table">
     <!-- populated by script -->
   </div>
@@ -198,7 +200,7 @@
 
 <section id="achievements">
 <h2>4. Achievements</h2>
-<p>Badges that accrue as you work through the notebook. Four threshold milestones, one per field for both v1 and hard tiers, and one per goal — earned when every concept the goal needs, directly or further back, is v1-mastered.</p>
+<p>Badges that accrue as you work through the notebook. Four threshold milestones, two per field (every concept mastered, and every harder quiz passed), and one per goal — earned when every concept the goal needs, directly or further back, is mastered.</p>
 
 <div class="widget" id="w-achievements">
   <div class="hd"><div class="ttl">Ribbons</div><div class="hint" id="ach-hint">—</div></div>
@@ -211,7 +213,7 @@
 
 <section id="reset">
 <h2>5. Reset progress</h2>
-<p>Wipes every v1 and hard mastery across all concepts. This only touches the record kept in this browser — nothing leaves the page. There is no undo.</p>
+<p>Wipes everything you have mastered, harder quizzes included, across all concepts. This only touches the record kept in this browser — nothing leaves the page. There is no undo.</p>
 
 <div class="widget" id="w-reset">
   <div class="hd"><div class="ttl">Danger zone</div><div class="hint">confirms before wiping</div></div>
@@ -480,10 +482,10 @@
 
     // 1. Milestones — thresholds on cumulative v1 count.
     const thresholds = [
-      { n: 10,         title: 'Getting started',   desc: 'Master 10 concepts (v1).' },
-      { n: 50,         title: 'Half a hundred',    desc: 'Master 50 concepts (v1).' },
-      { n: 100,        title: 'Centurion',         desc: 'Master 100 concepts (v1).' },
-      { n: st.total,   title: 'The whole notebook',desc: 'Master every concept at v1.' }
+      { n: 10,         title: 'Getting started',   desc: 'Master 10 concepts.' },
+      { n: 50,         title: 'Half a hundred',    desc: 'Master 50 concepts.' },
+      { n: 100,        title: 'Centurion',         desc: 'Master 100 concepts.' },
+      { n: st.total,   title: 'The whole notebook',desc: 'Master every concept.' }
     ];
     const milestoneRibbons = thresholds.map(t => ({
       kind: 'milestone',
@@ -501,15 +503,15 @@
       const m = st.bySection.get(s.name) || { total:0, v1:0, hard:0 };
       return {
         kind: 'section-v1',
-        title: s.name + ' · v1',
-        desc: 'Every concept in ' + s.name + ' cleared at v1.',
+        title: s.name,
+        desc: 'Every concept in ' + s.name + ' mastered.',
         color: SECTION_COLOR[s.name] || MILESTONE_COLOR,
         earned: m.total > 0 && m.v1 >= m.total,
         haveCount: m.v1,
         needCount: m.total
       };
     });
-    groups.push({ name: 'Section complete · v1', ribbons: secV1 });
+    groups.push({ name: 'Field complete', ribbons: secV1 });
 
     // 3. Section-complete hard.
     const secHard = SECTIONS.map(s => {
@@ -524,7 +526,7 @@
         needCount: m.total
       };
     });
-    groups.push({ name: 'Section complete · hard', ribbons: secHard });
+    groups.push({ name: 'Field complete · harder quizzes', ribbons: secHard });
 
     // 4. Capstone-ready — all prereqs in BFS closure v1-mastered.
     const capRibbons = CAPSTONES.map(cap => {
@@ -537,14 +539,14 @@
       return {
         kind: 'capstone',
         title: cap.title,
-        desc: 'All prerequisites of this capstone mastered (v1).',
+        desc: 'Every concept this goal needs is mastered.',
         color: SECTION_COLOR[cap.section] || CAPSTONE_COLOR,
         earned: need > 0 && have >= need,
         haveCount: have,
         needCount: need
       };
     });
-    groups.push({ name: 'Capstone ready', ribbons: capRibbons });
+    groups.push({ name: 'Goal reached', ribbons: capRibbons });
 
     let earned = 0, total = 0;
     for(const g of groups){
@@ -575,7 +577,7 @@
     const sum = $('#ach-summary');
     if(sum){
       sum.innerHTML = '<strong>' + earned + '</strong> of ' + total +
-        ' ribbons earned across milestones, section completions, and capstone prerequisites.';
+        ' ribbons earned across milestones, completed fields, and goals.';
     }
     const hint = $('#ach-hint');
     if(hint) hint.textContent = earned + '/' + total + ' earned';
@@ -593,7 +595,7 @@
     tgrid.innerHTML = '';
     const tiles = [
       { cls:'t-total', label:'Concepts',      num: st.total, den: null,     ring:[1,0], ringLabel: String(st.total) },
-      { cls:'t-v1',    label:'v1 mastered',   num: st.v1,    den: st.total, ring:[st.v1/Math.max(1,st.total), 0], ringLabel: pct(st.v1,st.total)+'%' },
+      { cls:'t-v1',    label:'Mastered',   num: st.v1,    den: st.total, ring:[st.v1/Math.max(1,st.total), 0], ringLabel: pct(st.v1,st.total)+'%' },
       { cls:'t-hard',  label:'Hard mastered', num: st.hard,  den: st.total, ring:[st.v1/Math.max(1,st.total), st.hard/Math.max(1,st.total)], ringLabel: pct(st.hard,st.total)+'%' },
     ];
     for(const t of tiles){
@@ -621,7 +623,7 @@
     }
 
     $('#totals-readout').textContent =
-      `${st.v1}/${st.total} v1 (${pct(st.v1,st.total)}%)  ·  ` +
+      `${st.v1}/${st.total} mastered (${pct(st.v1,st.total)}%)  ·  ` +
       `${st.hard}/${st.total} hard (${pct(st.hard,st.total)}%)  ·  ` +
       `${st.total - st.v1} remaining`;
 
@@ -663,7 +665,7 @@
       const nums = document.createElement('div');
       nums.className = 'sec-nums';
       nums.innerHTML =
-        `<span class="n-v1">${m.v1}/${m.total} v1</span>` +
+        `<span class="n-v1">${m.v1}/${m.total} mastered</span>` +
         `<span class="n-sep">·</span>` +
         `<span class="n-hard">${m.hard}/${m.total} hard</span>`;
       row.appendChild(nums);
@@ -730,7 +732,7 @@
   const status = $('#reset-status');
   btn.addEventListener('click', ()=>{
     const ok = window.confirm(
-      'Reset all progress?\n\nThis wipes every v1 and hard mastery tick across all concepts. ' +
+      'Reset all progress?\n\nThis wipes everything you have mastered, harder quizzes included, across all concepts. ' +
       'There is no undo.'
     );
     if(!ok){ status.textContent = 'cancelled.'; return; }
