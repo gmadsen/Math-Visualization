@@ -71,14 +71,17 @@ const STEPS = [
   { name: 'quizzes',    script: 'build-quizzes-bundle.mjs',     fix: false, output: true },
   { name: 'widgets-bundle', script: 'build-widgets-bundle.mjs', fix: false, output: true },
   { name: 'search',     script: 'build-search-index.mjs',       fix: false, output: true },
-  // Section index pages are derived from concepts/sections.json + index.html
-  // cards. The script writes sections/*.html plus a Sections-row in
-  // index.html. With `fix: true` the unconditional write happens in local
+  // home-index.js: field, topic and concept titles plus the lucky widgets,
+  // the small index the home page's typeahead loads instead of the two above.
+  { name: 'home-index', script: 'build-home-index.mjs',         fix: false, output: true },
+  // Section index pages are derived from concepts/sections.json + topics.html
+  // cards. The script writes sections/*.html plus the home page's fields
+  // index in index.html. With `fix: true` the unconditional write happens in local
   // rebuilds; --no-fix flips it to audit-only so CI fails on drift.
   { name: 'section-indexes', script: 'build-section-indexes.mjs', fix: true  },
   // Gates every per-section surface on the meta pages (sections/ files,
-  // index footer + jump bar + fallback map + headers, stale pre-rename
-  // titles) against sections.json — the "added a section, some page
+  // home fields index, topics.html jump bar + fallback map + headers, stale
+  // pre-rename titles, lucky widgets) against sections.json — the "added a section, some page
   // silently didn't notice" class from PR #512. Runs after section-indexes
   // so freshly generated sections/*.html are what gets validated.
   { name: 'meta-pages', script: 'validate-meta-pages.mjs',       fix: false },
@@ -111,6 +114,7 @@ const STEPS = [
   { name: 'progress-unit', script: 'test-progress.mjs',         fix: false },
   { name: 'page-helpers-unit', script: 'test-page-helpers.mjs', fix: false },
   { name: 'mindmap-core-unit', script: 'test-mindmap-core.mjs', fix: false },
+  { name: 'home-core-unit', script: 'test-home-core.mjs',     fix: false },
   { name: 'widget-design-rules-unit', script: 'test-widget-design-rules.mjs', fix: false },
   { name: 'page-history-unit', script: 'test-page-history.mjs', fix: false },
   { name: 'plan-snapshot-unit', script: 'test-inject-plan-snapshot.mjs', fix: false },
@@ -147,7 +151,7 @@ const STEPS = [
     extraArgs: ['--strict'] },
   { name: 'backlinks',  script: 'inject-used-in-backlinks.mjs', fix: true  },
   // js/section-map.js (section, title, prev/next per topic) feeds the
-  // breadcrumb on every topic page; derived from the index.html cards.
+  // breadcrumb on every topic page; derived from the topics.html cards.
   { name: 'section-map', script: 'build-section-map.mjs',       fix: true  },
   { name: 'index-stats', script: 'inject-index-stats.mjs',      fix: true  },
   { name: 'plan-snapshot', script: 'inject-plan-snapshot.mjs',  fix: true  },

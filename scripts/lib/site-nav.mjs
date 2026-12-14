@@ -4,7 +4,7 @@
 // [page, label]. Every meta page in this list carries the full row (see
 // scripts/inject-meta-nav.mjs). Utility pages (latex-cheatsheet, progress,
 // review) are deliberately absent: they're personal-state/reference pages
-// reached from index.html's own nav, and adding them would push the bar past
+// reached from the home page (index.html), and adding them would push the bar past
 // 10 links.
 export const SITE_NAV = [
   ['pathway.html', 'Pathway'],

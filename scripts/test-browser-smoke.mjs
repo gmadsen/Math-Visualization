@@ -250,21 +250,94 @@ function typesetReadout(sel) {
 const META_PAGES = [
   {
     page: 'index.html',
-    katex: true,
     check: async (page) => {
-      // First visit shows the onboarding overlay; Escape must dismiss it.
-      await page.locator('#mv-onboarding-root').waitFor({ state: 'visible', timeout: 5000 });
+      const input = page.locator('#q');
+      const results = page.locator('#results');
+      const options = results.locator('[role="option"]');
+      assert(await page.locator('#continue').isHidden(), 'Continue block shown to a visitor with no progress');
+
+      // "/" focuses the search field from anywhere on the page.
+      await page.locator('h1').click();
+      await page.keyboard.press('/');
+      assert(await input.evaluate((el) => el === document.activeElement), '"/" did not focus the search field');
+
+      // Typeahead: topics first; arrow down + Enter opens the highlighted result.
+      await page.keyboard.type('riemann surfaces');
+      await options.first().waitFor({ timeout: 5000 })
+        .catch(() => { throw new AssertionFailure('typing "riemann surfaces" showed no results'); });
+      const n = await options.count();
+      assert(n <= 8, `typeahead shows ${n} results, expected at most 8`);
+      assert((await results.locator('[role="group"]').first().innerText()).startsWith('Topics'), 'typeahead does not list topics first');
+      await page.keyboard.press('ArrowDown');
+      assert((await options.first().getAttribute('aria-selected')) === 'true', 'ArrowDown did not select the first result');
       await page.keyboard.press('Escape');
-      await page.locator('#mv-onboarding-root').waitFor({ state: 'hidden', timeout: 5000 });
+      assert(await results.isHidden(), 'Escape did not close the results');
+      await page.keyboard.press('ArrowDown');
+      await page.keyboard.press('ArrowDown');
+      await Promise.all([page.waitForURL(/\/riemann-surfaces\.html$/, { timeout: NAV_TIMEOUT_MS }), page.keyboard.press('Enter')])
+        .catch(() => { throw new AssertionFailure(`Enter on the first "riemann surfaces" result went to ${page.url()}, not riemann-surfaces.html`); });
+      await page.goBack({ waitUntil: 'load' });
+
+      // The lucky button lands on a curated widget, in view below the sticky nav.
+      await Promise.all([page.waitForURL(/\.html#.+/, { timeout: NAV_TIMEOUT_MS }), page.locator('#lucky').click()]);
+      await page.waitForLoadState('load');
+      await page.waitForTimeout(800);
+      const landed = await page.evaluate(() => {
+        const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        const nav = document.querySelector('nav.toc');
+        if (!t) return { url: location.href };
+        const r = t.getBoundingClientRect();
+        return { url: location.href, widget: t.classList.contains('widget'), target: t.matches(':target'),
+          top: r.top, navBottom: nav ? nav.getBoundingClientRect().bottom : 0, vh: innerHeight };
+      });
+      assert(landed.widget && landed.target, `lucky button went to ${landed.url}, which names no .widget`);
+      assert(landed.top >= landed.navBottom - 1 && landed.top < landed.vh,
+        `lucky widget at ${landed.url} is not in view below the nav (top ${landed.top}, nav bottom ${landed.navBottom}, viewport ${landed.vh})`);
+      await page.goBack({ waitUntil: 'load' });
+
+      // Continue appears once the reader has mastered something, with links to
+      // real concept anchors.
+      await page.evaluate(() => localStorage.setItem('mvnb.progress.v1', JSON.stringify(
+        { 'real-numbers': { v1: true }, compactness: { v1: true }, 'real-continuity': { v1: true } })));
+      await page.reload({ waitUntil: 'load' });
+      await page.locator('#continue .steps a').first().waitFor({ timeout: 8000 })
+        .catch(() => { throw new AssertionFailure('Continue block did not appear with seeded progress'); });
+      const hrefs = await page.locator('#continue .steps a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+      assert(hrefs.length >= 1 && hrefs.length <= 3, `Continue shows ${hrefs.length} steps, expected 1–3`);
+      for (const href of hrefs) {
+        const m = href.match(/^\.\/([A-Za-z0-9-]+)\.html#(.+)$/);
+        assert(m && topicSlugs().includes(m[1]), `Continue link ${href} is not a topic page anchor`);
+        const anchors = JSON.parse(readFileSync(join(repoRoot, 'concepts', `${m[1]}.json`), 'utf8')).concepts.map((c) => c.anchor);
+        assert(anchors.includes(m[2]), `Continue link ${href}: #${m[2]} is no concept anchor of ${m[1]}`);
+      }
+      // Leave the results open so the theme check reads them too.
+      await input.click();
+      await page.keyboard.type('galois');
+      await options.first().waitFor({ timeout: 5000 });
+    },
+  },
+  {
+    page: 'topics.html',
+    check: async (page) => {
       const cards = await page.locator('a.card').count();
       const topics = topicSlugs().length;
-      assert(cards >= topics, `index shows ${cards} topic cards, expected ≥ ${topics}`);
+      assert(cards >= topics, `topics.html shows ${cards} topic cards, expected ≥ ${topics}`);
+      // A field link scrolls its heading into view; clicking the heading folds the field.
+      await page.locator('.section-jump a[href="#analysis"]').click();
+      await page.waitForTimeout(300);
+      const head = page.locator('#analysis');
+      const top = await head.evaluate((el) => el.getBoundingClientRect().top);
+      assert(top >= 0 && top < 200, `#analysis heading at ${top}px after its jump link, expected near the top`);
+      const grid = page.locator('#analysis + .grid');
+      await head.click();
+      assert(await grid.isHidden(), 'clicking a field heading did not fold its cards');
+      await head.click();
+      assert(await grid.isVisible(), 'clicking a folded field heading did not unfold its cards');
     },
   },
   {
     page: 'pathway.html',
     check: async (page) => {
-      await dismissOnboarding(page);
       await page.locator('g.nodebox').first().waitFor({ timeout: 8000 });
       const before = await page.locator('#dag').innerHTML();
       // The capstone picker is a katex-select: choose a different goal.
@@ -296,7 +369,6 @@ const META_PAGES = [
   {
     page: 'progress.html',
     check: async (page) => {
-      await dismissOnboarding(page);
       const want = JSON.parse(readFileSync(join(repoRoot, 'concepts/sections.json'), 'utf8')).sections.length;
       const rows = await page.locator('.sec-row').count();
       assert(rows >= want, `progress shows ${rows} section rows, expected ≥ ${want}`);
@@ -472,14 +544,6 @@ function parseArgs(argv) {
     }
   }
   return out;
-}
-
-async function dismissOnboarding(page) {
-  const root = page.locator('#mv-onboarding-root');
-  if (await root.isVisible().catch(() => false)) {
-    await page.keyboard.press('Escape');
-    await root.waitFor({ state: 'hidden', timeout: 5000 });
-  }
 }
 
 async function waitForChange(page, read, before, what) {

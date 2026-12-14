@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Interactive Mathematics Notebook</title>
+<meta name="description" content="A notebook of graduate mathematics: one page per topic, with widgets you can move and a short quiz for every concept.">
+<!-- KaTeX's stylesheet is here for its fonts: the headings are set in KaTeX_Main (Computer Modern). -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="./css/theme-light.css">
+<script src="./js/theme-toggle.js"></script>
+<script defer src="./js/progress.js"></script>
+<script defer src="./js/mindmap-core.js"></script>
+<script defer src="./js/home-core.js"></script>
+<style>
+  :root{
+    --bg:#0f1218; --panel:#161b24; --panel2:#1c2230;
+    --ink:#e8ecf1; --mute:#9aa4b2; --line:#2a3242;
+    --yellow:#ffd866; --blue:#58c4dd; --green:#83c167;
+    --pink:#e07a5f; --violet:#b39ddb; --cyan:#7de0d6;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink)}
+  body{font-family:var(--font-body);font-size:18px;line-height:1.6}
+  /* The page has no maths to typeset, so it opts out of the KaTeX
+     reveal-on-render fade (css/notebook.css § 9), which would hold it
+     invisible until window.load; and it has no entrance animation. */
+  html.katex-pending main.home{opacity:1}
+  main.home{transition:none;max-width:58rem;margin:0 auto;padding:0 1.5rem 2rem}
+  a{color:var(--blue)}
+  h1,h2{font-family:var(--font-math-display);font-weight:400;letter-spacing:0;color:var(--heading)}
+
+  /* The centre: name, one sentence, the search field and its two buttons —
+     the one bold thing on the page, set in the middle of the first screen. */
+  .hero{min-height:min(76vh,680px);display:flex;flex-direction:column;justify-content:center;
+    align-items:center;text-align:center;padding:1.5rem 0 3rem}
+  h1{font-size:clamp(2rem,8.4vw,3.3rem);line-height:1.1;margin:0 0 1rem}
+  .lede{max-width:34rem;margin:0 0 2.2rem;color:var(--mute);font-size:1.12rem;line-height:1.55}
+  .lede .tg-num{color:var(--ink)}
+  .finder{width:100%;max-width:40rem}
+  .field{position:relative}
+  #q{display:block;width:100%;margin:0;font:inherit;font-size:1.3rem;line-height:1.4;
+    padding:0.85rem 1.25rem;border-radius:14px;color:var(--ink);background:var(--panel);
+    border:2px solid color-mix(in srgb, var(--mute) 55%, var(--line))}
+  #q::placeholder{color:var(--mute);opacity:1}
+  #q:hover{border-color:var(--mute)}
+  #q:focus{outline:none;border-color:var(--yellow);
+    box-shadow:0 0 0 4px color-mix(in srgb, var(--yellow) 22%, transparent)}
+  #q::-webkit-search-cancel-button{display:none}
+  .actions{display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;margin-top:1.1rem}
+  .actions button{font:inherit;font-family:var(--font-display);font-size:1rem;font-weight:500;
+    padding:0.7rem 1.25rem;border-radius:10px;cursor:pointer;color:var(--ink);
+    background:var(--panel2);border:1px solid var(--line)}
+  .actions button:hover{background:var(--hover);border-color:var(--mute)}
+  .actions button:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+
+  /* Results under the field, as you type. The only motion on the page, and
+     only in answer to the reader. */
+  #results{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:20;
+    text-align:left;padding:0.35rem;background:var(--panel);border:1px solid var(--line);
+    border-radius:12px;box-shadow:0 14px 36px color-mix(in srgb, var(--bg) 75%, transparent)}
+  #results[hidden]{display:none}
+  #results:not([hidden]){animation:results-open 120ms ease-out}
+  @keyframes results-open{from{opacity:0;transform:translateY(-4px)}}
+  #results .grp-label{padding:0.4rem 0.8rem 0.1rem;font-size:0.82rem;color:var(--mute)}
+  #results [role="option"]{display:block;padding:0.45rem 0.8rem;border-radius:8px;
+    color:var(--ink);text-decoration:none;cursor:pointer}
+  #results [role="option"][aria-selected="true"]{background:var(--panel2);
+    box-shadow:inset 3px 0 0 var(--c, var(--mute))}
+  #results .r-title{display:block;font-size:1.02rem;line-height:1.35}
+  #results .r-ctx{display:block;font-size:0.84rem;color:var(--mute);line-height:1.35}
+  #results .r-ctx::before{content:"";display:inline-block;width:0.5em;height:0.5em;border-radius:50%;
+    background:var(--c, var(--mute));margin-right:0.45em;vertical-align:0.06em}
+  #results .r-empty{padding:0.6rem 0.8rem;color:var(--mute);font-size:0.95rem}
+  .c-b{--c:var(--blue)} .c-y{--c:var(--yellow)} .c-p{--c:var(--pink)} .c-v{--c:var(--violet)}
+  .c-g{--c:var(--green)} .c-c{--c:var(--cyan)} .c-o{--c:var(--orange)}
+
+  /* Continue: shown only when the reader has mastered something. */
+  #continue{width:100%;max-width:40rem;margin-top:2.4rem;text-align:left}
+  #continue[hidden]{display:none}
+  #continue h2{font-size:1.35rem;margin:0 0 0.4rem;text-align:center}
+  .steps{list-style:none;margin:0;padding:0}
+  .steps li{padding:0.45rem 0;border-top:1px solid var(--line)}
+  .steps li:last-child{border-bottom:1px solid var(--line)}
+  .steps a{font-size:1.05rem;text-decoration:none}
+  .steps a:hover{text-decoration:underline}
+  .steps .s-ctx{display:block;font-size:0.88rem;color:var(--mute)}
+
+  /* Below the centre: the fields and the collections, left-aligned. */
+  .more h2{font-size:1.65rem;margin:0 0 0.9rem}
+  .more section + section{margin-top:3rem}
+  .fields{list-style:none;margin:0;padding:0;display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(16.5rem,1fr));gap:0.15rem 1.6rem}
+  .fields a{display:flex;align-items:baseline;justify-content:space-between;gap:0.8rem;
+    padding:0.4rem 0 0.4rem 0.75rem;border-left:3px solid var(--c);text-decoration:none;color:var(--ink)}
+  .fields a:hover .f-name{text-decoration:underline}
+  .fields .f-count{flex:none;color:var(--mute);font-size:0.88rem}
+  .collections{list-style:none;margin:0;padding:0;display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(16.5rem,1fr));gap:0.9rem 1.6rem}
+  .collections a{font-size:1.05rem;text-decoration:none}
+  .collections a:hover{text-decoration:underline}
+  .collections p{margin:0.1rem 0 0;color:var(--mute);font-size:0.92rem;line-height:1.45}
+  footer{margin-top:4rem;padding-top:1.2rem;border-top:1px solid var(--line);
+    color:var(--mute);font-size:0.88rem}
+  @media (max-width:520px){
+    body{font-size:17px}
+    main.home{padding:0 1.1rem 1.5rem}
+    .site-bar{padding:0.6rem 0}
+    .site-bar ul{margin:0 auto;gap:0;justify-content:center}
+    .site-bar ul a{padding:0.3rem 0.32rem;font-size:0.84rem}
+    .hero{min-height:min(72vh,600px);padding:1rem 0 2.2rem}
+    .lede{font-size:1.02rem}
+    #q{font-size:1.15rem}
+    .actions button{flex:1 1 auto}
+  }
+  @media (prefers-reduced-motion: reduce){
+    #results:not([hidden]){animation:none}
+  }
+</style>
+</head>
+<body>
+<main class="home" id="main">
+  <nav class="site-bar" aria-label="Primary">
+    <ul>
+      <li><a href="./topics.html">All topics</a></li>
+      <li><a href="./pathway.html">Pathway</a></li>
+      <li><a href="./mindmap.html">Mindmap</a></li>
+      <li><a href="./progress.html">Your progress</a></li>
+      <li><span class="mv-theme-slot"></span></li>
+    </ul>
+  </nav>
+
+  <section class="hero" aria-labelledby="title">
+    <h1 id="title">Interactive Mathematics Notebook</h1>
+    <p class="lede">Graduate mathematics in <span class="tg-num">211</span> topics and <span class="tg-num">1446</span> concepts, each explained on a page with widgets you can move and a short quiz.</p>
+    <form class="finder" role="search" action="./search.html" method="get">
+      <div class="field">
+        <input id="q" name="q" type="search" placeholder="Search topics and concepts"
+               aria-label="Search topics and concepts" aria-keyshortcuts="/"
+               role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="results"
+               autocomplete="off" spellcheck="false">
+        <div id="results" role="listbox" aria-label="Matching topics and concepts" hidden></div>
+      </div>
+      <div class="actions">
+        <button type="submit">Search</button>
+        <button type="button" id="lucky">Show me something to play with</button>
+      </div>
+    </form>
+    <section id="continue" aria-labelledby="continue-title" hidden>
+      <h2 id="continue-title">Continue</h2>
+      <ul class="steps"></ul>
+    </section>
+  </section>
+
+  <div class="more">
+    <section aria-labelledby="fields-title">
+      <h2 id="fields-title">Fields</h2>
+      <!-- section-links-auto-begin -->
+      <ul class="fields">
+        <li class="c-b"><a href="./sections/logic-and-foundations.html"><span class="f-name">Logic &amp; Foundations</span> <span class="f-count">8 topics</span></a></li>
+        <li class="c-y"><a href="./sections/algebra-and-homological.html"><span class="f-name">Algebra &amp; homological</span> <span class="f-count">17 topics</span></a></li>
+        <li class="c-c"><a href="./sections/higher-categories-and-toposes.html"><span class="f-name">Higher categories &amp; toposes</span> <span class="f-count">7 topics</span></a></li>
+        <li class="c-p"><a href="./sections/analysis.html"><span class="f-name">Analysis</span> <span class="f-count">24 topics</span></a></li>
+        <li class="c-g"><a href="./sections/probability-and-statistics.html"><span class="f-name">Probability &amp; statistics</span> <span class="f-count">11 topics</span></a></li>
+        <li class="c-v"><a href="./sections/geometry-and-topology.html"><span class="f-name">Geometry &amp; topology</span> <span class="f-count">25 topics</span></a></li>
+        <li class="c-y"><a href="./sections/number-theory.html"><span class="f-name">Number theory</span> <span class="f-count">19 topics</span></a></li>
+        <li class="c-c"><a href="./sections/modular-forms-and-l-functions.html"><span class="f-name">Modular forms &amp; L-functions</span> <span class="f-count">19 topics</span></a></li>
+        <li class="c-g"><a href="./sections/algebraic-geometry.html"><span class="f-name">Algebraic geometry</span> <span class="f-count">35 topics</span></a></li>
+        <li class="c-v"><a href="./sections/combinatorics-and-graph-theory.html"><span class="f-name">Combinatorics &amp; graph theory</span> <span class="f-count">15 topics</span></a></li>
+        <li class="c-o"><a href="./sections/mathematical-physics.html"><span class="f-name">Mathematical physics</span> <span class="f-count">13 topics</span></a></li>
+        <li class="c-p"><a href="./sections/control-theory-and-optimization.html"><span class="f-name">Control theory &amp; optimization</span> <span class="f-count">9 topics</span></a></li>
+        <li class="c-b"><a href="./sections/learning-theory-and-data-science.html"><span class="f-name">Learning theory &amp; data science</span> <span class="f-count">9 topics</span></a></li>
+      </ul>
+      <!-- section-links-auto-end -->
+    </section>
+
+    <section aria-labelledby="collections-title">
+      <h2 id="collections-title">Collections</h2>
+      <ul class="collections">
+        <li><a href="./tours.html">Tours</a><p>Guided walks through several topics, in reading order, with long-form stories.</p></li>
+        <li><a href="./history.html">History</a><p>Five thousand years of mathematics on a timeline and a map.</p></li>
+        <li><a href="./whos-who.html">Who's who</a><p>The mathematicians behind the results, by era.</p></li>
+        <li><a href="./open-problems.html">Open problems</a><p>What is still unknown, and how far the notebook takes you toward it.</p></li>
+        <li><a href="./counterexamples.html">Counterexamples</a><p>Plausible statements and the objects that break them.</p></li>
+        <li><a href="./tags.html">Themes</a><p>Ideas that recur across fields, such as duality and compactness.</p></li>
+        <li><a href="./review.html">Review</a><p>Concepts you have mastered, brought back when they are due.</p></li>
+        <li><a href="./search.html">Full-text search</a><p>Every word of every page, not only titles.</p></li>
+        <li><a href="./updates.html">Updates</a><p>Every topic, most recently changed first.</p></li>
+        <li><a href="./widgets.html">Widget catalogue</a><p>Every kind of interactive the notebook uses.</p></li>
+      </ul>
+    </section>
+  </div>
+
+  <footer>
+    Dark palette &amp; pedagogical spirit after 3Blue1Brown. Math typeset with <a href="https://katex.org">KaTeX</a>. Interactive widgets are hand-written SVG + JS.
+  </footer>
+</main>
+<script>
+// Search as you type, the lucky button, and Continue. The logic lives in
+// js/home-core.js (unit-tested); this wires it to the page. Data is loaded
+// only when needed, so a first visit stays light: home-index.js (titles,
+// ~90 KB) on the first sign the reader wants to search or play, and the
+// concept graph (concepts/bundle.js, ~1 MB) only for a reader with progress.
+(function(){
+  var input = document.getElementById('q');
+  var list = document.getElementById('results');
+  var form = input.form;
+  var lucky = document.getElementById('lucky');
+  var LUCKY_KEY = 'mvnb.lucky.last';
+
+  function loadScript(src, done, fail){
+    var s = document.createElement('script');
+    s.src = src;
+    s.onload = done;
+    s.onerror = fail;
+    document.head.appendChild(s);
+  }
+
+  // ---- the titles index, loaded once on demand ----
+  var index = null, indexFailed = false, waiting = [];
+  function withIndex(cb){
+    if(index) return cb(index);
+    if(indexFailed) return cb(null);
+    waiting.push(cb);
+    if(waiting.length > 1) return;
+    loadScript('./home-index.js', function(){
+      var raw = window.__MV_HOME_INDEX;
+      index = { raw: raw, items: MVHomeCore.prepare(raw, MVMindmapCore) };
+      waiting.splice(0).forEach(function(f){ f(index); });
+    }, function(){
+      indexFailed = true;
+      waiting.splice(0).forEach(function(f){ f(null); });
+    });
+  }
+
+  // ---- results list ----
+  var options = [], active = -1;
+  function el(tag, cls, text){
+    var e = document.createElement(tag);
+    if(cls) e.className = cls;
+    if(text != null) e.textContent = text;
+    return e;
+  }
+  function close(){
+    list.hidden = true;
+    input.setAttribute('aria-expanded', 'false');
+    input.removeAttribute('aria-activedescendant');
+    options = []; active = -1;
+  }
+  function setActive(i){
+    if(active >= 0) options[active].setAttribute('aria-selected', 'false');
+    active = i;
+    if(i < 0){ input.removeAttribute('aria-activedescendant'); return; }
+    options[i].setAttribute('aria-selected', 'true');
+    input.setAttribute('aria-activedescendant', options[i].id);
+    options[i].scrollIntoView({ block: 'nearest' });
+  }
+  function group(label, items, ctx){
+    if(!items.length) return;
+    var g = el('div');
+    g.setAttribute('role', 'group');
+    var lab = el('div', 'grp-label', label);
+    lab.id = 'grp-' + label.toLowerCase();
+    g.setAttribute('aria-labelledby', lab.id);
+    g.appendChild(lab);
+    items.forEach(function(it){
+      var a = el('a', 'c-' + it.color);
+      a.setAttribute('role', 'option');
+      a.setAttribute('aria-selected', 'false');
+      a.id = 'opt-' + options.length;
+      a.href = it.href;
+      a.tabIndex = -1;
+      a.appendChild(el('span', 'r-title', it.title));
+      a.appendChild(el('span', 'r-ctx', ctx(it)));
+      g.appendChild(a);
+      options.push(a);
+    });
+    list.appendChild(g);
+  }
+  function render(){
+    var q = input.value.trim();
+    if(!q){ close(); return; }
+    withIndex(function(idx){
+      if(input.value.trim() !== q) return; // the reader typed on while the index loaded
+      list.textContent = '';
+      options = []; active = -1;
+      input.removeAttribute('aria-activedescendant');
+      if(!idx){
+        list.appendChild(el('div', 'r-empty', 'Title search is unavailable. Press Enter to search every page.'));
+      } else {
+        var r = MVHomeCore.search(idx.items, q, MVMindmapCore, 8);
+        group('Topics', r.topics, function(t){ return t.topicTitle; });
+        group('Concepts', r.concepts, function(c){ return c.topicTitle; });
+        if(!options.length) list.appendChild(el('div', 'r-empty', 'No titles match. Press Enter to search every page.'));
+      }
+      list.hidden = false;
+      input.setAttribute('aria-expanded', 'true');
+    });
+  }
+  input.addEventListener('focus', function(){ withIndex(function(){}); });
+  input.addEventListener('input', render);
+  input.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowDown' || e.key === 'ArrowUp'){
+      if(list.hidden){ render(); return; }
+      if(!options.length) return;
+      e.preventDefault();
+      var n = options.length;
+      setActive(e.key === 'ArrowDown' ? (active + 1) % n : (active <= 0 ? n - 1 : active - 1));
+    } else if(e.key === 'Enter' && active >= 0 && !list.hidden){
+      e.preventDefault();
+      location.href = options[active].href;
+    } else if(e.key === 'Escape'){
+      if(!list.hidden){ e.preventDefault(); close(); }
+    }
+  });
+  // Keep focus in the field while a result is clicked, then let the link go.
+  list.addEventListener('mousedown', function(e){ e.preventDefault(); });
+  input.addEventListener('blur', close);
+  form.addEventListener('submit', function(){ close(); });
+
+  // "/" focuses the field from anywhere, unless the reader is typing elsewhere.
+  document.addEventListener('keydown', function(e){
+    if(e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+    var t = e.target;
+    if(t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    e.preventDefault();
+    input.focus();
+    input.select();
+  });
+
+  // ---- the lucky button: a random curated widget, never the same twice running ----
+  lucky.addEventListener('pointerenter', function(){ withIndex(function(){}); });
+  lucky.addEventListener('click', function(){
+    withIndex(function(idx){
+      var last = null;
+      try { last = sessionStorage.getItem(LUCKY_KEY); } catch(_){}
+      var pick = idx && MVHomeCore.pickLucky(idx.raw.lucky, last);
+      if(!pick){ location.href = './topics.html'; return; }
+      try { sessionStorage.setItem(LUCKY_KEY, MVHomeCore.luckyKey(pick)); } catch(_){}
+      location.href = './' + pick[0] + '.html#' + pick[1];
+    });
+  });
+
+  // ---- Continue: next steps from the reader's own mastery ----
+  function showContinue(){
+    var P = window.MVProgress;
+    if(!P || typeof P.entries !== 'function') return;
+    var any = P.entries().some(function(e){ return e[1] && e[1].v1; });
+    if(!any) return;
+    loadScript('./concepts/bundle.js', function(){
+      var data = window.__MVConcepts;
+      if(!data || !data.topics) return;
+      var steps = MVHomeCore.nextSteps(data.topics, function(id){ return P.isMastered(id, 'v1'); }, 3);
+      if(!steps.length) return;
+      var ul = document.querySelector('#continue .steps');
+      steps.forEach(function(s){
+        var li = el('li');
+        var a = el('a', null, MVMindmapCore.texToText(s.concept.title || s.concept.id));
+        a.href = './' + s.page + (s.concept.anchor ? '#' + s.concept.anchor : '');
+        li.appendChild(a);
+        li.appendChild(el('span', 's-ctx', s.topicTitle + (s.mastered
+          ? ': ' + s.mastered + ' of ' + s.total + ' concepts mastered'
+          : ': unlocked by what you have mastered')));
+        ul.appendChild(li);
+      });
+      document.getElementById('continue').hidden = false;
+    }, function(){});
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showContinue);
+  else showContinue();
+})();
+</script>
+</body>
+</html>

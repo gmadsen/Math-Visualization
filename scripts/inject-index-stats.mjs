@@ -1,19 +1,15 @@
 #!/usr/bin/env node
-// Keep `index.html`'s hero-tagline counts honest — topic and concept totals
-// should reflect the actual corpus, not hand-edited numbers that drift.
+// Keep the counts in the home page's opening sentence honest — topic and
+// concept totals should reflect the actual corpus, not hand-edited numbers
+// that drift.
 //
-// The hero tagline in `<section class="hero">` looks like:
+// The sentence under the notebook's name in `index.html` looks like:
 //
-//   <div class="hero-tagline" aria-label="Notebook scope">
-//     <span><span class="tg-num">56</span> topics</span>
-//     <span class="dot">&middot;</span>
-//     <span><span class="tg-num">324</span> concepts</span>
-//     <span class="dot">&middot;</span>
-//     <span>pathway-graph explorer</span>
-//   </div>
+//   <p class="lede">A notebook of graduate mathematics: <span class="tg-num">211</span> topics
+//     and <span class="tg-num">1446</span> concepts, …</p>
 //
-// This script walks the `.hero-tagline` block, finds the two `.tg-num`
-// spans, and rewrites their inner text to the live counts derived from
+// This script finds the `p.lede` element, the two `.tg-num` spans in it, and
+// rewrites their inner text to the live counts derived from
 // `concepts/index.json` (topics) and every `concepts/<topic>.json`
 // (concepts). Idempotent — re-run produces no diff once synchronized.
 //
@@ -58,15 +54,15 @@ for (const t of topicIds) {
   }
 }
 
-// ----- Patch hero-tagline -----
+// ----- Patch the lede -----
 
 const html = readFileSync(indexPath, 'utf8');
 
 const taglineRe =
-  /(<div class="hero-tagline"[^>]*>)([\s\S]*?)(<\/div>)/;
+  /(<p class="lede"[^>]*>)([\s\S]*?)(<\/p>)/;
 const taglineMatch = html.match(taglineRe);
 if (!taglineMatch) {
-  console.error('inject-index-stats: <div class="hero-tagline"> not found in index.html');
+  console.error('inject-index-stats: <p class="lede"> not found in index.html');
   process.exit(2);
 }
 
@@ -74,7 +70,7 @@ const open = taglineMatch[1];
 const inner = taglineMatch[2];
 const close = taglineMatch[3];
 
-// Tagline body has two adjacent `<span class="tg-num">N</span> topics` and
+// The lede has two `<span class="tg-num">N</span> topics` and
 // `<span class="tg-num">N</span> concepts` fragments. Rewrite both.
 const topicRe = /(<span class="tg-num">)(\d+)(<\/span>\s*topics)/;
 const conceptRe = /(<span class="tg-num">)(\d+)(<\/span>\s*concepts)/;
@@ -113,11 +109,11 @@ if (!changed) {
 if (!FIX) {
   if (topicDrift)
     console.error(
-      `  index.html hero-tagline: topics ${oldTopicN} → ${topicCount} (drift)`
+      `  index.html lede: topics ${oldTopicN} → ${topicCount} (drift)`
     );
   if (conceptDrift)
     console.error(
-      `  index.html hero-tagline: concepts ${oldConceptN} → ${conceptCount} (drift)`
+      `  index.html lede: concepts ${oldConceptN} → ${conceptCount} (drift)`
     );
   console.error(`inject-index-stats: drift detected — run with --fix`);
   process.exit(1);
@@ -129,5 +125,5 @@ writeIfChanged(indexPath, html, newHtml);
 const bits = [];
 if (topicDrift) bits.push(`topics ${oldTopicN} → ${topicCount}`);
 if (conceptDrift) bits.push(`concepts ${oldConceptN} → ${conceptCount}`);
-console.log(`inject-index-stats: updated index.html hero-tagline (${bits.join(', ')})`);
+console.log(`inject-index-stats: updated index.html lede (${bits.join(', ')})`);
 process.exit(0);
