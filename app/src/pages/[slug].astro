@@ -91,12 +91,13 @@ const pageConfig = JSON.stringify({ topic: slug, sectionConcept: page.sectionCon
 <body data-section={page.dataSection}>
 <script is:inline src="./js/page-helpers.js"></script>
 {page.needs3d && <script is:inline src="./js/page-helpers-3d.js"></script>}
-<nav class="toc"><a class="toc-home" href="./index.html" style="color:var(--violet);font-weight:500">←<span class="toc-home-label"> Notebook</span></a><div class="breadcrumb"></div><div class="toc-more" id="toc-more"><span class="nav-links" set:html={navLinks}></span><span class="mv-theme-slot"></span><ServiceMark /></div>
+<nav class="toc"><a class="toc-home" href="./index.html" style="color:var(--violet);font-weight:500">←<span class="toc-home-label"> Notebook</span></a><div class="breadcrumb"></div><div class="toc-more" id="toc-more"><span class="nav-links" set:html={navLinks}></span><span class="mv-theme-slot"></span></div>
 <Fragment set:html={tocHtml} />
 <button type="button" class="toc-more-btn" aria-expanded="false" aria-controls="toc-more" aria-label="More: nearby topics, site pages, theme and display">⋯</button>
 </nav>
 <div id="mv-lineage-mount" class="lineage-strip" hidden></div>
 <aside class="sidetoc" aria-label="Table of contents"></aside>
+<ServiceMark />
 <main>
 <Fragment set:html={page.heroHtml} />
 {page.tours && (
