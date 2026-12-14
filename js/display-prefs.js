@@ -33,6 +33,11 @@
 // "Display" button opening a panel of labelled controls (theme, and what the
 // page shows). Other pages: icon toggles go into the first .mv-display-slot, or
 // next to the theme toggle in the first .mv-theme-slot.
+// A page that shares the topic bar but has no reading of its own (pathway.html)
+// sets <html data-display="theme">: its menu offers the theme only, and none of
+// the stored reading choices is applied to it, since their rules in
+// css/topic.css (the quizzes-only view hides everything but sections) would
+// act on a page they were not written for.
 //
 // This script should load synchronously in <head> (or as close to it as
 // possible) so the initial data-hide-widgets / data-hide-quizzes attributes
@@ -81,8 +86,11 @@
     } catch (e) { /* private mode */ }
   }
 
+  function themeOnly() { return document.documentElement.getAttribute('data-display') === 'theme'; }
+
   function apply(state) {
     var html = document.documentElement;
+    if (themeOnly()) return;
     if (state.widgetsHidden) html.setAttribute('data-hide-widgets', '');
     else html.removeAttribute('data-hide-widgets');
     if (state.quizzesHidden) html.setAttribute('data-hide-quizzes', '');
@@ -501,9 +509,13 @@
     });
     boxes[1].setAttribute('aria-describedby', quizNote.id);
     shows.appendChild(quizNote);
-    panel.appendChild(viewSet);
-    panel.appendChild(theme);
-    panel.appendChild(shows);
+    if (themeOnly()) {
+      panel.appendChild(theme);
+    } else {
+      panel.appendChild(viewSet);
+      panel.appendChild(theme);
+      panel.appendChild(shows);
+    }
 
     function sync() {
       var mode = window.MVTheme ? window.MVTheme.get() : 'dark';

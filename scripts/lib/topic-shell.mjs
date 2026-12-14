@@ -308,6 +308,33 @@ function renderHead(doc, ctx, bodyText, isTourStop) {
   return lines.join('\n') + '\n';
 }
 
+// The site's top bar, on every topic page and on the hand-written pages that
+// carry it (scripts/inject-meta-nav.mjs keeps their copy in step): the
+// contents button (topic pages; js/sidetoc.js hides the rail on a desktop and
+// opens it as a drawer below 1181px), the notebook's name, where you are
+// (js/breadcrumb.js fills it on a topic page; `here` names a page that is not
+// a topic), then search, the site's ways in (`current` marks this page's own)
+// and the reader's display menu (js/display-prefs.js). Up to 700px wide the
+// bar is one row and #toc-more is a panel behind the "more" button
+// (js/breadcrumb.js); wider it is display:contents. A topic page's section
+// anchors (`toc`) are never shown: js/sidetoc.js builds the rail from them.
+export function renderSiteBar({ contents = false, here = null, current = null, toc = null } = {}) {
+  const barLinks = SITE_BAR.map(([page, label]) =>
+    `<a class="nav-link" href="./${page}"${page === current ? ' aria-current="page"' : ''}>${label}</a>`).join('');
+  return [
+    '<nav class="toc" aria-label="Notebook">' +
+      (contents ? '<button type="button" class="sidetoc-drawer-toggle" data-rail-toggle aria-controls="sidetoc-aside" aria-expanded="true">Contents</button>' : '') +
+      '<a class="toc-home" href="./index.html"><span class="toc-home-mark" aria-hidden="true">←</span><span class="toc-home-label">Interactive Mathematics Notebook</span></a>' +
+      `<div class="breadcrumb">${here ? `<span class="bc-here">${escapeText(here)}</span>` : ''}</div>` +
+      '<div class="toc-more" id="toc-more">' +
+      '<form class="bar-search" role="search" action="./search.html"><input type="search" name="q" placeholder="Search the notebook" aria-label="Search the notebook"></form>' +
+      `<span class="nav-links">${barLinks}</span><span class="mv-reader-menu"></span></div>`,
+    ...(toc ? [toc] : []),
+    '<button type="button" class="toc-more-btn" aria-expanded="false" aria-controls="toc-more" aria-label="More: search, site pages and display">⋯</button>',
+    '</nav>',
+  ].join('\n');
+}
+
 // <body> through the opening <main>. The helper script(s) must stay
 // synchronous and come before every widget script: widget scripts call
 // $ / SVG / drawArrow while the page is still parsing.
@@ -315,30 +342,13 @@ function renderBodyOpen(doc, ctx, bodyText) {
   const section = ctx.sectionOf.get(doc.topic);
   if (!section) throw new Error(`${doc.topic}: not listed in concepts/sections.json`);
   const field = ctx.fieldOf.get(doc.topic);
-  const barLinks = SITE_BAR.map(([page, label]) => `<a class="nav-link" href="./${page}">${label}</a>`).join('');
   return [
     `<body data-section="${section}">`,
     '<script src="./js/page-helpers.js"></script>',
     ...(/\bmake3DDraggable\b/.test(bodyText) ? ['<script src="./js/page-helpers-3d.js"></script>'] : []),
     ...(doc.helpers ? [`<script>\n${doc.helpers}\n</script>`] : []),
     '',
-    // The top bar: the contents button (js/sidetoc.js: hides the rail on a
-    // desktop, opens it as a drawer below 1181px), the notebook's name, where
-    // you are (js/breadcrumb.js), then search, the site's ways in and the
-    // reader's display menu (js/display-prefs.js). Up to 700px wide the bar is
-    // one row and #toc-more is a panel behind the "more" button
-    // (js/breadcrumb.js); wider it is display:contents. The section anchors
-    // are never shown: js/sidetoc.js builds the rail from them.
-    '<nav class="toc" aria-label="Notebook">' +
-      '<button type="button" class="sidetoc-drawer-toggle" data-rail-toggle aria-controls="sidetoc-aside" aria-expanded="true">Contents</button>' +
-      '<a class="toc-home" href="./index.html"><span class="toc-home-mark" aria-hidden="true">←</span><span class="toc-home-label">Interactive Mathematics Notebook</span></a>' +
-      '<div class="breadcrumb"></div>' +
-      '<div class="toc-more" id="toc-more">' +
-      '<form class="bar-search" role="search" action="./search.html"><input type="search" name="q" placeholder="Search the notebook" aria-label="Search the notebook"></form>' +
-      `<span class="nav-links">${barLinks}</span><span class="mv-reader-menu"></span></div>`,
-    renderToc(doc),
-    '<button type="button" class="toc-more-btn" aria-expanded="false" aria-controls="toc-more" aria-label="More: search, site pages and display">⋯</button>',
-    '</nav>',
+    renderSiteBar({ contents: true, toc: renderToc(doc) }),
     '',
     '<aside class="sidetoc" id="sidetoc-aside" aria-label="Contents"></aside>',
     '',
