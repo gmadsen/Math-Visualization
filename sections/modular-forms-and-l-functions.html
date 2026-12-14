@@ -120,7 +120,8 @@
   .sj-count{color:var(--mute);font-size:0.84rem;font-variant-numeric:tabular-nums}
   .tp-rail .tp-bar{grid-column:2 / 4;margin-top:0.3rem}
   .tp-bar{display:block;height:3px;border-radius:2px;background:var(--line);overflow:hidden}
-  .tp-bar > span{display:block;height:100%;background:var(--green)}
+  /* A bar is drawn only once something is mastered, so it always shows a sliver. */
+  .tp-bar > span{display:block;min-width:3px;height:100%;background:var(--green)}
 
   .tp-find{position:sticky;top:0;z-index:5;padding:0.5rem 0 0.6rem;background:var(--bg)}
   #tp-q{display:block;width:100%;max-width:32rem;margin:0;font:inherit;font-size:1.08rem;line-height:1.4;
