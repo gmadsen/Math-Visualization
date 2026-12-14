@@ -18,6 +18,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { MARKUP_FIELDS, loadShellContext, shellParts } from './topic-shell.mjs';
 import { labelFigures } from './figure-a11y.mjs';
+import { sectionNestingError } from './html-walk.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const repoRoot = resolve(dirname(__filename), '..', '..');
@@ -101,10 +102,15 @@ async function renderSections(doc, widgetById) {
   const loose = looseScripts(doc);
   for (let si = 0; si < doc.sections.length; si++) {
     const section = doc.sections[si];
+    let sectionHtml = '';
     for (let bi = 0; bi < section.blocks.length; bi++) {
       const block = section.blocks[bi];
-      ranges.push({ kind: 'block', sectionIdx: si, blockIdx: bi, block, render: await renderBlock(block, widgetById, loose) });
+      const render = await renderBlock(block, widgetById, loose);
+      sectionHtml += render;
+      ranges.push({ kind: 'block', sectionIdx: si, blockIdx: bi, block, render });
     }
+    const nesting = sectionNestingError(sectionHtml);
+    if (nesting) throw new Error(`${doc.topic}: section #${section.id}: ${nesting}`);
   }
   return ranges;
 }

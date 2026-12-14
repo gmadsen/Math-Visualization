@@ -17,7 +17,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { matchClose, balancedRange } from './lib/html-walk.mjs';
+import { matchClose, balancedRange, sectionNestingError } from './lib/html-walk.mjs';
 import { parseTopicHtmlSafe, recoverDroppedNodes } from './lib/audit-utils.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -301,6 +301,25 @@ const parseOpts = {
       p.range && slice.startsWith('<p') && slice.endsWith('</p>'),
       `range=${JSON.stringify(p.range)} slice=${slice.slice(0, 40)}…${slice.slice(-10)}`);
   }
+}
+
+// ─────────────────────────────────────────────────────────────────────────
+// sectionNestingError — one content section must render as one element. A
+// stray </section> closes it early, and the browser puts everything after
+// it (prose, widgets, the quiz) outside the section.
+
+{
+  const ok = '<section id="a">\n<h2>1. A</h2><p>x</p>\n</section>\n\n';
+  check('balanced section passes', sectionNestingError(ok) === null);
+  check('nested section passes',
+    sectionNestingError('<section id="a"><section class="inner">y</section><p>z</p></section>') === null);
+  check('tags in scripts and comments are ignored',
+    sectionNestingError('<section id="a"><script>s = "</section>";</script><!-- </section> --></section>') === null);
+  const early = sectionNestingError('<section id="a"><p>x</p>\n</section>\n<p>orphan</p><div class="quiz"></div>\n</section>\n');
+  check('stray </section> before the end is reported', /closes before the end/.test(early || ''), early);
+  check('unclosed section is reported', /never closed/.test(sectionNestingError('<section id="a"><p>x</p>') || ''));
+  check('content before the opening <section> is reported',
+    /before its <section>/.test(sectionNestingError('<p>x</p><section id="a"></section>') || ''));
 }
 
 console.log('');
