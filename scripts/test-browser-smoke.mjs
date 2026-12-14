@@ -753,6 +753,7 @@ async function pathwayCheck(page) {
   // Erasing progress asks in the page first; "Keep it" leaves everything.
   await page.locator('#pw-erase').click();
   assert(await page.locator('#pw-erase-confirm').isVisible(), 'Erase all progress did not ask first');
+  assert(await page.locator('#pw-erase-yes').isHidden(), 'with nothing mastered, the question still offers to erase');
   await page.locator('#pw-erase-no').click();
   assert(await page.locator('#pw-erase-confirm').isHidden(), '"Keep it" did not close the question');
 

@@ -573,9 +573,11 @@
       ? 'This erases your mastery of ' + plural(n, 'concept', 'concepts') + ' across the whole notebook, quizzes and marks alike. It cannot be undone.'
       : 'You have nothing mastered yet, so there is nothing to erase.';
     $('pw-erase-yes').hidden = !n;
+    $('pw-erase-no').textContent = n ? 'Keep it' : 'Close';
     eraseBox.hidden = false;
     this.setAttribute('aria-expanded', 'true');
-    (n ? $('pw-erase-no') : $('pw-erase-no')).focus();
+    // Focus the safe choice, so a stray Enter keeps the progress.
+    $('pw-erase-no').focus();
   });
   function closeErase() { eraseBox.hidden = true; $('pw-erase').setAttribute('aria-expanded', 'false'); $('pw-erase').focus(); }
   $('pw-erase-no').addEventListener('click', closeErase);
