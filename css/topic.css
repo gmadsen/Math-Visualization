@@ -81,6 +81,12 @@ svg text.halo{paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-lin
 .fig-fit-active::before{left:0;background:linear-gradient(to right,var(--panel),transparent)}
 .fig-fit-active::after{right:0;background:linear-gradient(to left,var(--panel),transparent)}
 .fig-fit-more-left::before,.fig-fit-more-right::after{opacity:1}
+/* Anything wider than a phone makes the browser zoom the whole page out:
+   wide display maths scrolls in its own line, a select never outgrows its row. */
+@media (max-width:700px){
+  .katex-display{overflow-x:auto;overflow-y:hidden;padding:.15em 0}
+  select{max-width:100%}
+}
 nav.toc{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(8px);
   border-bottom:1px solid var(--line);padding:.6rem 1rem;z-index:10;
   display:flex;gap:1rem;flex-wrap:wrap;font-size:.9rem}
