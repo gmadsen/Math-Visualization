@@ -134,7 +134,8 @@ So the score lives in the space of mean-zero random variables — and its covari
     for(let gm=-3;gm<=3;gm+=1) for(let gs=0.5;gs<=3;gs+=0.5){ svg.appendChild(SVG('circle',{cx:MX(gm),cy:MY(gs),r:1.3,fill:'var(--line)'})); }
     // the chosen point
     svg.appendChild(SVG('circle',{cx:MX(mu),cy:MY(sg),r:5.5,fill:'var(--yellow)',stroke:'#111','stroke-width':1}));
-    const plbl=SVG('text',{x:MX(mu)+9,y:MY(sg)-7,'font-size':11,fill:'var(--yellow)'}); plbl.textContent='p_θ'; svg.appendChild(plbl);
+    const pFlip=MX(mu)>mp.x1-30, pLow=MY(sg)<mp.y0+14;
+    const plbl=SVG('text',{x:MX(mu)+(pFlip?-9:9),y:MY(sg)+(pLow?17:-7),'font-size':11,fill:'var(--yellow)','text-anchor':pFlip?'end':'start'}); plbl.textContent='p_θ'; svg.appendChild(plbl);
     // ---- density panel ----
     svg.appendChild(SVG('line',{x1:dp.x0,y1:dp.y0,x2:dp.x1,y2:dp.y0,stroke:'var(--line)'}));
     svg.appendChild(SVG('line',{x1:dp.x0,y1:dp.y0,x2:dp.x0,y2:dp.y1,stroke:'var(--line)'}));
@@ -579,7 +580,9 @@ The gradient of $\psi$ defines the <strong>dual (expectation) coordinates</stron
     // point of tangency
     svg.appendChild(SVG('circle',{cx:SX(th),cy:SY(p0),r:5,fill:'var(--yellow)'}));
     // mark the slope-eta as a little rise/run triangle
-    const tri=SVG('text',{x:SX(th)+10,y:SY(p0)-8,'font-size':11,fill:'var(--cyan)'}); tri.textContent='slope = η = '+eta.toFixed(3); svg.appendChild(tri);
+    // Near the right edge the label grows leftward; near the top it goes below the point.
+    const triFlip=SX(th)>W-150;
+    const tri=SVG('text',{x:SX(th)+(triFlip?-10:10),y:SY(p0)<y1+20?SY(p0)+18:SY(p0)-8,'font-size':11,fill:'var(--cyan)','text-anchor':triFlip?'end':'start'}); tri.textContent='slope = η = '+eta.toFixed(3); svg.appendChild(tri);
     const fisher=d2psi(th);
     out.textContent =
       `family: ${bernoulli?'Bernoulli (θ = logit)':'Gaussian, known σ=1 (θ = mean)'}\n`+
@@ -654,7 +657,8 @@ $$\mathrm{KL}(p\,\|\,r)\ =\ \mathrm{KL}(p\,\|\,q)\ +\ \mathrm{KL}(q\,\|\,r).$$</
   // so Fisher = I, e- and m-geodesics are straight lines, and the Pythagorean theorem is exact
   // when the legs meet at a right angle. S is an e-flat line; r is a fixed point of S; q slides
   // along S. The additive identity holds exactly when q is the perpendicular foot of p onto S.
-  const A=-3.2,B=3.2;
+  // ±3.8 so p at the slider's top (η₂ = 3.5) and its label stay in frame.
+  const A=-3.8,B=3.8;
   const SX=u=>x0+(u-A)/(B-A)*(x1-x0);
   const SY=v=>y0-(v-A)/(B-A)*(y0-y1);
   function kl(a,b){ const dx=a[0]-b[0], dy=a[1]-b[1]; return 0.5*(dx*dx+dy*dy); }
@@ -679,7 +683,9 @@ $$\mathrm{KL}(p\,\|\,r)\ =\ \mathrm{KL}(p\,\|\,q)\ +\ \mathrm{KL}(q\,\|\,r).$$</
     // the e-flat submanifold S (a full line through the frame)
     const tBig=8; const sa=[c0[0]-tBig*dir[0],c0[1]-tBig*dir[1]], sb=[c0[0]+tBig*dir[0],c0[1]+tBig*dir[1]];
     svg.appendChild(SVG('line',{x1:SX(sa[0]),y1:SY(sa[1]),x2:SX(sb[0]),y2:SY(sb[1]),stroke:'var(--violet)','stroke-width':2}));
-    const slbl=SVG('text',{x:SX(sb[0])-2,y:SY(sb[1])-6,'text-anchor':'end','font-size':11,fill:'var(--violet)','font-style':'italic'}); slbl.textContent='e-flat submanifold S'; svg.appendChild(slbl);
+    // Labelled at s = 2.6 along S, growing back toward the middle (the line's far end is off the frame).
+    const sl=[c0[0]+2.6*dir[0], c0[1]+2.6*dir[1]];
+    const slbl=SVG('text',{x:SX(sl[0]),y:SY(sl[1])-8,'text-anchor':dir[0]>0?'end':'start','font-size':11,fill:'var(--violet)','font-style':'italic'}); slbl.textContent='e-flat submanifold S'; svg.appendChild(slbl);
     // legs: m-geodesic p->q and e-geodesic (along S) q->r
     drawArrow(svg,[SX(p[0]),SY(p[1])],[SX(q[0]),SY(q[1])],{color:'var(--cyan)',markerId:'py-m',width:2.4,label:'m-geodesic'});
     drawArrow(svg,[SX(q[0]),SY(q[1])],[SX(r[0]),SY(r[1])],{color:'var(--pink)',markerId:'py-e',width:2.4,label:'e-geodesic'});

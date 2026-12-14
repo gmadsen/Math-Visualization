@@ -378,7 +378,8 @@ Apply to all $\binom{N}{2}$ difference vectors $x_{i}-x_{j}$ and union-bound: ch
     svg.innerHTML = "";
     if(!ratios.length){ out.textContent = "no pairs"; return; }
     // histogram
-    let rMin = Math.min(...ratios), rMax = Math.max(...ratios);
+    // The range always includes the ideal ratio 1, so its marker and label are drawn in frame.
+    let rMin = Math.min(...ratios, 1), rMax = Math.max(...ratios, 1);
     const span = Math.max(rMax - rMin, 1e-3);
     rMin -= span*0.05; rMax += span*0.05;
     const B = 28;
