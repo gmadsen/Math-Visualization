@@ -690,7 +690,8 @@ function decorate(BG){
     let d='M';
     for(let i=0;i<=100;i++){ const w2=A+(B-A)*i/100; const w1=5-2*w2; d+=` ${SX(w1).toFixed(1)} ${SY(w2).toFixed(1)}`; }
     svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--violet)','stroke-width':2}));
-    const sl=SVG('text',{x:SX(4.2),y:SY(0.0)-6,'font-size':11,fill:'var(--violet)'}); sl.textContent='w₁ + 2w₂ = 5 (interpolants)'; svg.appendChild(sl);
+    // Right-aligned at the line's lower end: left-aligned there it ran off the frame.
+    const sl=SVG('text',{x:SX(5)-4,y:SY(0.0)-8,'font-size':11,fill:'var(--violet)','text-anchor':'end'}); sl.textContent='w₁ + 2w₂ = 5 (interpolants)'; svg.appendChild(sl);
     // GD from 0 on (1/2)(w1+2w2-5)^2 ; gradient = (w1+2w2-5)*[1,2]; stays in span([1,2]) -> min norm
     let w=[0,0]; const lr=0.12; const traj=[[...w]];
     for(let s=0;s<60;s++){ const r=w[0]+2*w[1]-5; w=[w[0]-lr*r*1, w[1]-lr*r*2]; traj.push([...w]); }
