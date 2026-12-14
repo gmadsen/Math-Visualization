@@ -20,7 +20,8 @@
 // with a sideways swipe while a vertical one scrolls the page. A figure you
 // drag or rotate declares touch-action:none (the drag engines,
 // make3DDraggable), so the browser hands it the gesture; it opens in the
-// whole-figure view, and once zoomed in the reader pans from the rail. Above NARROW_QUERY nothing is touched,
+// whole-figure view, and once zoomed in the reader pans from the rail. A
+// figure with tappable parts also opens whole. Above NARROW_QUERY nothing is touched,
 // so desktop rendering is exactly what the page draws.
 (() => {
   const NARROW_QUERY = matchMedia('(max-width: 700px)');
@@ -151,8 +152,10 @@
         box = wrap(svg);
         // A figure the reader drags or rotates opens whole: its object is the
         // point, a zoomed-in half of it is not, and a swipe on it is taken by
-        // the drag, so it could only be panned with the rail.
-        if (takesDrag(svg)) box.classList.add('fig-fit-whole');
+        // the drag, so it could only be panned with the rail. So does a figure
+        // whose parts the reader taps (a button or checkbox role): a two-tap
+        // edit needs both ends on screen.
+        if (takesDrag(svg) || svg.querySelector('[role="button"],[role="checkbox"]')) box.classList.add('fig-fit-whole');
         addToggle(box, svg);
       }
       // Labels grow with the figure's width, unless its aspect ratio or a
