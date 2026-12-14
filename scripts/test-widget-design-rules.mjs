@@ -4,6 +4,8 @@
 
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import {
   countWords, rawMathHits, shoutedWords, hintCue, readoutStats, widgetFailures, THRESHOLDS,
 } from './lib/widget-design-rules.mjs';
@@ -137,4 +139,11 @@ test('widgetFailures: an unchanging short readout is fine when no control was ex
 
 test('widgetFailures: controls the driver could not judge are not dead', () => {
   assert.deepEqual(widgetFailures({ ...clean, controls: [{ kind: 'button', status: 'unknown' }, { kind: 'button', status: 'disabled' }] }), []);
+});
+
+// The audit is advisory and no rebuild step runs it, so nothing else notices if it stops parsing.
+test('audit-widget-design.mjs parses', () => {
+  const script = fileURLToPath(new URL('./audit-widget-design.mjs', import.meta.url));
+  const r = spawnSync(process.execPath, ['--check', script], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
 });
