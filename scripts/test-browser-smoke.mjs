@@ -504,6 +504,61 @@ const META_PAGES = [
   },
 ];
 
+// Phone viewport. Everything above runs at desktop width (VIEWPORT); these
+// load a topic page as a phone would (390 px, touch) and check its one-row
+// top bar, the two panels it opens, and that nothing widens the page.
+const PHONE_VIEWPORT = { width: 390, height: 844 };
+const PHONE_PAGES = [
+  { page: 'quantum-information.html', phone: true, check: phoneBarCheck },
+];
+
+async function phoneBarCheck(page) {
+  const navBottom = () => page.evaluate(() => document.querySelector('nav.toc').getBoundingClientRect().bottom);
+  const first = await page.evaluate(() => ({
+    h: document.querySelector('nav.toc').getBoundingClientRect().height,
+    sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
+    sections: [...document.querySelectorAll('nav.toc button')].filter((b) => b.offsetParent && /Sections/.test(b.textContent)).length,
+  }));
+  assert(first.h < 64, `top bar is ${first.h}px tall on a phone, expected under 64`);
+  assert(first.sw <= first.cw, `page is ${first.sw}px wide on a ${first.cw}px phone screen`);
+  assert(first.sections === 1, `${first.sections} visible "Sections" buttons in the top bar, expected 1`);
+
+  // Sections: the drawer opens, and a section link lands its heading just below the bar.
+  await page.locator('nav.toc .sidetoc-drawer-toggle').tap();
+  await page.locator('aside.sidetoc.is-drawer-open').waitFor({ timeout: 2000 })
+    .catch(() => { throw new AssertionFailure('tapping Sections did not open the section drawer'); });
+  const link = page.locator('aside.sidetoc a').nth(2);
+  const id = (await link.getAttribute('href')).slice(1);
+  await link.tap();
+  await page.waitForTimeout(900);
+  const landed = await page.evaluate((sid) => ({
+    top: document.getElementById(sid).querySelector('h2, h3').getBoundingClientRect().top,
+    open: document.querySelector('aside.sidetoc').classList.contains('is-drawer-open'),
+  }), id);
+  const bottom = await navBottom();
+  assert(!landed.open, 'the section drawer stayed open after choosing a section');
+  assert(landed.top >= bottom - 1 && landed.top <= bottom + 40,
+    `section #${id}'s heading landed at ${Math.round(landed.top)}px, not just below the bar (bottom ${Math.round(bottom)}px)`);
+
+  // More: opens with focus inside, readable in every theme, closes on Escape
+  // (focus back on the button) and on a tap outside.
+  const more = page.locator('nav.toc .toc-more-btn');
+  const panel = page.locator('#toc-more');
+  await more.tap();
+  assert(await panel.isVisible(), 'tapping "more" did not open its panel');
+  assert((await more.getAttribute('aria-expanded')) === 'true', '"more" button not aria-expanded while its panel is open');
+  assert(await page.evaluate(() => document.getElementById('toc-more').contains(document.activeElement)), 'focus did not move into the open "more" panel');
+  const unreadable = await themeChecks(page, 'with the "more" panel open', { restore: true });
+  assert(!unreadable.length, unreadable.join('\n    - '));
+  await page.keyboard.press('Escape');
+  assert(await panel.isHidden(), 'Escape did not close the "more" panel');
+  assert(await more.evaluate((b) => b === document.activeElement), 'focus did not return to "more" when its panel closed');
+  await more.tap();
+  await page.touchscreen.tap(8, 600);
+  await page.waitForTimeout(100);
+  assert(await panel.isHidden(), 'a tap outside did not close the "more" panel');
+}
+
 // ---------------------------------------------------------------------------
 // Known failures on today's tree, keyed by page file name. Each entry is a
 // list of regexes matched against error strings that would otherwise fail
@@ -785,7 +840,9 @@ async function checkMasteryPersisted(page, conceptId) {
 }
 
 async function runPage(browser, origin, spec) {
-  const context = await browser.newContext({ viewport: VIEWPORT, deviceScaleFactor: 1 });
+  const context = await browser.newContext(spec.phone
+    ? { viewport: PHONE_VIEWPORT, deviceScaleFactor: 1, isMobile: true, hasTouch: true }
+    : { viewport: VIEWPORT, deviceScaleFactor: 1 });
   const external = await routeOffline(context, origin);
   // Several widgets randomise at load; a fixed seed keeps every check, the
   // contrast gate included, from depending on the draw.
@@ -830,11 +887,11 @@ async function runPage(browser, origin, spec) {
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
-  let specs = [...PAGES, ...META_PAGES.map((m) => ({ ...m, meta: true }))];
+  let specs = [...PAGES, ...META_PAGES.map((m) => ({ ...m, meta: true })), ...PHONE_PAGES];
   if (args.allPages || args.only) {
     // Every other served page: topic pages get the checks every topic page
     // passes (commonChecks); other pages are load-only (errors only).
-    const sampled = new Set(specs.map((s) => s.page));
+    const sampled = new Set(specs.filter((s) => !s.phone).map((s) => s.page));
     const topics = new Set(topicSlugs().map((t) => `${t}.html`));
     specs.push(...servedPages(args.root).filter((p) => !sampled.has(p))
       .map((page) => (topics.has(page) ? { page } : { page, meta: true, loadOnly: true })));
@@ -868,13 +925,14 @@ async function main() {
       const spec = queue.shift();
       const t = Date.now();
       const failures = await runPage(browser, server.origin, spec);
-      results.set(spec.page, failures);
+      const label = spec.phone ? `${spec.page} (phone)` : spec.page;
+      results.set(label, failures);
       const ms = Date.now() - t;
       if (failures.length) {
-        console.log(`FAIL ${spec.page} (${ms} ms)`);
+        console.log(`FAIL ${label} (${ms} ms)`);
         for (const f of failures) console.log(`    - ${f}`);
       } else {
-        console.log(`ok   ${spec.page} (${ms} ms)`);
+        console.log(`ok   ${label} (${ms} ms)`);
       }
     }
   }));
