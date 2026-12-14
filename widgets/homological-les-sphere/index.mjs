@@ -58,7 +58,7 @@ export function renderScript(params) {
     `      txt(430, yA, 'H_' + (n-1) + '(S^' + (n-1) + ')', {size:14, fill:'var(--yellow)', weight:600});\n` +
     `      txt(510, yA, '\\u2192', {size:16, fill:'var(--mute)'});\n` +
     `      txt(540, yA, '0', {size:14, fill:'var(--mute)'});\n` +
-    `      txt(540, yA+18, 'H_' + (n-1) + '(U)\\u2295H_' + (n-1) + '(V)', {size:9, fill:'var(--mute)'});\n` +
+    `      txt(556, yA+18, 'H_' + (n-1) + '(U)\\u2295H_' + (n-1) + '(V)', {size:9, fill:'var(--mute)', anchor:'end'});\n` +
     `      txt(330, yA+22, 'flanked by 0 \\u21d2 \\u2202 is an isomorphism', {size:10, fill:'var(--green)'});\n` +
     `    } else {\n` +
     `      txt(280, 58, 'Base case n = 1:', {size:11, fill:'var(--cyan)', weight:600});\n` +

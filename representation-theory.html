@@ -978,7 +978,7 @@ function cfmt(a){
     <input id="slt-n" type="range" min="0" max="6" value="1" step="1">
     <span id="slt-nval" class="small"></span>
   </div>
-  <svg id="slt-svg" viewBox="0 0 820 240" width="820" height="240" role="img" aria-label="sl_2 tensor decomposer"></svg>
+  <svg id="slt-svg" viewBox="0 0 820 290" width="820" height="290" role="img" aria-label="sl_2 tensor decomposer"></svg>
   <div class="readout" id="slt-out"></div>
 </div>
 
@@ -2043,7 +2043,8 @@ function innerProd(group, chiA, chiB){
     // horizontal axis
     svg.appendChild(SVG('line',{x1:cx-380,y1:cy,x2:cx+380,y2:cy,stroke:'var(--line)','stroke-dasharray':'4 4'}));
     // label axis
-    const ax = SVG('text',{x:cx+390,y:cy+5,'font-size':13,fill:'var(--mute)'});
+    // Above the axis's right end: past it the label ran off the frame.
+    const ax = SVG('text',{x:cx+380,y:cy-8,'text-anchor':'end','font-size':13,fill:'var(--mute)'});
     ax.textContent = 'weight';
     svg.appendChild(ax);
     const pts = [];

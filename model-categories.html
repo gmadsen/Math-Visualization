@@ -437,7 +437,8 @@ $$\emptyset\;\xrightarrow{\;\text{cof}\;}\;QX\;\xrightarrow{\;\sim\;}\;X,\qquad 
     aug.textContent = 'degree 0 (target)'; svg.appendChild(aug);
     let lastX = xT;
     for(let n=0; n<=depth; n++){
-      const x = xT - 80*(n+1);
+      // Spacing shrinks with depth so P_5 still sits inside the frame's left edge (-280).
+      const x = xT - Math.min(80, 468/(depth+1))*(n+1);
       const idx = Math.min(n, r.steps.length-1);
       const lbl = (mode === 'zmod2' || mode === 'zmod6') ? r.steps[idx] : r.steps[Math.min(n, 1)];
       const dlbl = mode === 'q' ? 'surj' : (mode === 'zmod6' && n === 0 ? '*6' : (mode === 'zmod6' ? '→' : '*2'));
@@ -448,7 +449,8 @@ $$\emptyset\;\xrightarrow{\;\text{cof}\;}\;QX\;\xrightarrow{\;\sim\;}\;X,\qquad 
       lastX = x;
     }
     if(depth >= 1){
-      const t = SVG('text',{x:lastX-90, y:0,'text-anchor':'end','font-size':13,fill:'var(--green)'});
+      // Under the last term: left of it there is no room at depth 5.
+      const t = SVG('text',{x:lastX-24, y:64,'font-size':13,fill:'var(--green)'});
       const pdLabel = mode === 'zmod2' ? 'pd_Z(Z/2)=1' : (mode === 'zmod6' ? 'pd_Z(Z/6)=1' : 'pd_Z(Q)=1');
       t.textContent = '0  (terminates: ' + pdLabel + ')';
       svg.appendChild(t);
