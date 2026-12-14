@@ -7,7 +7,8 @@
 //     page that mirrors the main grid but contains only that section's cards.
 //
 //   - Each generated page copies topics.html's <head> verbatim (KaTeX loader,
-//     :root tokens, full <style> block) so styling stays in lock-step, then
+//     stylesheets, full <style> block) so styling stays in lock-step, carries
+//     the notebook's top bar (renderSiteBar, as every page does), then
 //     rewrites relative asset/link paths from ./ → ../ because the page is one
 //     level deeper.
 //
@@ -25,6 +26,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { renderSiteBar } from './lib/topic-shell.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const repoRoot = resolve(dirname(__filename), '..');
@@ -179,7 +181,7 @@ function countCards(innerHtml) {
 // Rewrite card hrefs: href="./foo.html" -> href="../foo.html".
 // Only rewrites strings starting with "./"; leaves http(s):// alone.
 function rewriteCardHrefs(innerHtml) {
-  return innerHtml.replace(/href="\.\/(?!\/)/g, 'href="../');
+  return innerHtml.replace(/(href|action)="\.\/(?!\/)/g, '$1="../');
 }
 
 const parsedSections = secHeaders.map((h, i) => {
@@ -216,35 +218,30 @@ for (const sec of parsedSections) {
   const cardsInner = rewriteCardHrefs(sec.cards);
 
   // Compose body between fences.
+  const fieldHref = `../topics.html#${SECTION_IDS[sec.title] || slug}`;
   const body = [
-    '<body>',
+    `<body class="page-wide" data-section="${SECTION_IDS[sec.title] || slug}">`,
     '<!-- section-index-auto-begin -->',
+    rewriteCardHrefs(renderSiteBar({ here: sec.title })),
     '<main>',
-    '  <nav class="section-nav" style="font-size:0.88rem;margin:0 0 1.6rem;color:var(--mute)">',
-    '    <a href="../topics.html" style="color:var(--violet)">← All topics</a>',
-    '    &nbsp;·&nbsp;',
-    '    <a href="../pathway.html" style="color:var(--violet)">Pathway explorer →</a>',
-    '  </nav>',
     '  <section class="hero">',
     `    <h1>${sec.title}</h1>`,
     `    <p class="sub">${blurb}</p>`,
     '  </section>',
+    '  <div class="page-context">',
+    `    <p class="ctx-row"><span class="ctx-label">By level</span><span class="ctx-value"><a href="${fieldHref}">This field on All topics</a></span></p>`,
+    '  </div>',
     '',
-    `  <div class="sec">${sec.title}</div>`,
     '  <div class="grid">',
     cardsInner.replace(/\n?\s*$/, ''),
     '  </div>',
-    '',
-    '  <footer>',
-    '    Dark palette &amp; pedagogical spirit after 3Blue1Brown. Math typeset with <a href="https://katex.org">KaTeX</a>. Interactive widgets are hand-written SVG + JS.',
-    '  </footer>',
     '</main>',
     '<!-- section-index-auto-end -->',
     '</body>',
     '</html>',
   ].join('\n');
 
-  const out = `<!doctype html>\n<html lang="en">\n<head>${headInner}</head>\n${body}\n`;
+  const out = `<!doctype html>\n<html lang="en" data-display="theme">\n<head>${headInner}</head>\n${body}\n`;
 
   const outPath = join(sectionsDir, `${slug}.html`);
   const existing = existsSync(outPath) ? readFileSync(outPath, 'utf8') : null;

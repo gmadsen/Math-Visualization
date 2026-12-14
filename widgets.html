@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-display="theme">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Widget catalog — every registered widget</title>
+<title>Widget catalogue — every registered widget</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
@@ -34,69 +34,24 @@
   else renderAll();
 })();
 </script>
+<link rel="preload" href="./fonts/charis-sil/charis-sil-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./css/topic.css">
+<link rel="stylesheet" href="./css/page.css">
 <style>
-  :root{
-    --bg:#0f1218; --panel:#161b24; --panel2:#1c2230;
-    --ink:#e8ecf1; --mute:#9aa4b2; --line:#2a3242;
-    --yellow:#ffd866; --blue:#58c4dd; --green:#83c167;
-    --pink:#e07a5f; --violet:#b39ddb; --cyan:#7de0d6;
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
-    font-size:17px;line-height:1.65}
-  a{color:var(--blue)}
-  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-    background:var(--code-bg);padding:1px 6px;border-radius:4px;color:var(--code-ink);font-size:0.92em}
-  main{max-width:960px;margin:0 auto;padding:4rem 1.5rem 8rem}
-  h1{font-size:2.4rem;letter-spacing:-0.01em;margin:0 0 0.4rem}
-  h2{font-size:1.6rem;margin:3.2rem 0 0.8rem;color:var(--heading);border-bottom:1px solid var(--line);padding-bottom:.4rem}
-  h3{font-size:1.15rem;margin:1.6rem 0 .5rem;color:var(--yellow);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-  p{margin:0.7rem 0}
-  .sub{color:var(--mute);margin-top:0;margin-bottom:2rem}
-  .widget{background:var(--panel);border:1px solid var(--line);border-radius:10px;
-    padding:1rem 1.1rem 1.2rem;margin:1.2rem 0}
-  .widget .hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.6rem;gap:.8rem;flex-wrap:wrap}
-  .widget .hd .ttl{font-weight:600;color:var(--heading);font-size:.95rem;letter-spacing:.02em;text-transform:uppercase}
-  .widget .hd .hint{color:var(--mute);font-size:.85rem}
-  .row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:.4rem 0}
-  .row label{color:var(--mute);font-size:.88rem}
-  input[type="text"],input[type="number"],select{
-    background:var(--inset);color:var(--ink);border:1px solid var(--line);
-    border-radius:6px;padding:.35rem .55rem;font-family:inherit;font-size:.95rem}
-  input[type="range"]{accent-color:var(--yellow);flex:1;max-width:260px}
-  button{background:var(--panel2);color:var(--ink);border:1px solid var(--line);
-    border-radius:6px;padding:.35rem .7rem;cursor:pointer;font:inherit}
-  button:hover{background:var(--hover)}
-  button.active{background:var(--yellow);color:var(--on-accent);border-color:var(--yellow)}
-  .readout{background:var(--inset);border:1px solid var(--line);border-radius:6px;
-    padding:.6rem .8rem;font-family:ui-monospace,monospace;font-size:.92rem;color:var(--readout-ink);
-    min-height:1.6em;white-space:pre-wrap;word-break:break-word}
-  .pill{display:inline-block;background:var(--panel2);border:1px solid var(--line);
-    border-radius:999px;padding:1px 8px;font-size:.82rem;color:var(--mute);margin-right:4px}
-  .note{border-left:3px solid var(--violet);padding:.3rem .9rem;color:var(--note-ink);background:var(--note-bg);
-    margin:1rem 0;border-radius:0 6px 6px 0}
-  svg{display:block;margin:0 auto;max-width:100%}
-  svg text{fill:var(--ink);font-family:inherit}
-  nav.toc{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(8px);
-    border-bottom:1px solid var(--line);padding:.6rem 1rem;z-index:10;
-    display:flex;gap:1rem;flex-wrap:wrap;font-size:.9rem}
-  nav.toc a{color:var(--mute);text-decoration:none}
-  nav.toc a:hover{color:var(--yellow)}
-  .hero{padding:3rem 0 1rem}
+
   .small{font-size:.88rem;color:var(--mute)}
-  footer{color:var(--mute);font-size:.88rem;text-align:center;margin-top:4rem}
+
   /* catalog-specific */
   .meta-row{display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0 .8rem}
   .badge{display:inline-flex;align-items:center;gap:.3rem;
     background:var(--panel2);border:1px solid var(--line);
     border-radius:999px;padding:.1rem .7rem;font-size:.78rem;color:var(--mute);
-    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+    font-variant-numeric:tabular-nums}
   .badge.family{color:var(--cyan);border-color:color-mix(in srgb, var(--cyan) 35%, var(--line))}
   .badge.dim{color:var(--yellow);border-color:color-mix(in srgb, var(--yellow) 28%, var(--line))}
   .badge.gesture{color:var(--pink);border-color:color-mix(in srgb, var(--pink) 32%, var(--line))}
   .badge.role{color:var(--violet);border-color:color-mix(in srgb, var(--violet) 32%, var(--line))}
-  .badge .k{color:var(--mute);text-transform:uppercase;font-size:.66rem;letter-spacing:.1em}
+  .badge .k{color:var(--mute);font-size:.8rem;}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;
     padding:1.1rem 1.2rem 1.3rem;margin:1.4rem 0}
   .card-hd{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-bottom:.2rem}
@@ -113,51 +68,41 @@
     letter-spacing:.1em;text-transform:uppercase}
   .card details.schema[open] summary{color:var(--ink);margin-bottom:.4rem}
   .card details.schema ul{margin:.3rem 0;padding-left:1.2rem;color:var(--ink);font-size:.92rem}
-  .card details.schema ul li{font-family:ui-monospace,monospace;margin:.1rem 0}
+  .card details.schema ul li{font-family:var(--font-mono);margin:.1rem 0}
   .card .render-wrap{margin:1rem 0 .4rem;padding:.7rem;border:1px dashed var(--line);border-radius:8px;background:var(--inset)}
-  .card .render-wrap .render-label{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;
+  .card .render-wrap .render-label{font-size:.8rem;
     color:var(--mute);margin-bottom:.5rem}
   .card .render-wrap.pending{color:var(--mute);font-style:italic;font-size:.9rem;padding:.8rem 1rem}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.6rem;margin:1rem 0}
   .grid .cell{background:var(--panel2);border:1px solid var(--line);border-radius:8px;
     padding:.6rem .8rem}
-  .grid .cell .s{font-family:ui-monospace,monospace;color:var(--yellow);font-size:.92rem}
+  .grid .cell .s{font-family:var(--font-mono);color:var(--yellow);font-size:.92rem}
   .grid .cell .t{color:var(--mute);font-size:.82rem;margin-top:.15rem}
   .grid .cell a{color:inherit;text-decoration:none;display:block}
   .grid .cell a:hover .s{color:var(--cyan)}
   .copied{color:var(--green);font-size:.82rem;margin-left:.4rem}
   .empty{color:var(--mute);font-style:italic}
-  details.changelog{
-    margin:2rem 0 1rem;padding:.6rem .9rem;
-    background:var(--sunken);
-    border-radius:6px;
-    font-size:.85rem;
-  }
-  details.changelog summary{
-    cursor:pointer;letter-spacing:.1em;text-transform:uppercase;
-    font-size:.7rem;color:var(--mute);
-  }
-  details.changelog table{margin-top:.5rem;border-collapse:collapse;width:100%;font-size:.82rem}
-  details.changelog td{padding:.2rem .6rem;border-bottom:1px dashed var(--hairline);vertical-align:top}
-  details.changelog td:first-child{color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
-</style>
-<script src="./widgets/bundle.js"></script>
-<link rel="stylesheet" href="./css/notebook.css">
-<link rel="stylesheet" href="./css/theme-light.css">
-<script src="./js/theme-toggle.js"></script>
-</head>
-<body data-section="reference" data-level="reference">
 
-<nav class="toc"><a href="./index.html" style="color:var(--violet);font-weight:500">← Notebook</a>
+</style>
+<link rel="stylesheet" href="./css/theme-light.css">
+<script src="./widgets/bundle.js"></script>
+<script src="./js/theme-toggle.js"></script>
+<script src="./js/breadcrumb.js"></script>
+<script src="./js/display-prefs.js"></script>
+</head>
+<body class="page-wide" data-section="reference" data-level="reference">
+<nav class="toc" aria-label="Notebook"><a class="toc-home" href="./index.html"><span class="toc-home-mark" aria-hidden="true">←</span><span class="toc-home-label">Interactive Mathematics Notebook</span></a><div class="breadcrumb"><span class="bc-here">Widget catalogue</span></div><div class="toc-more" id="toc-more"><form class="bar-search" role="search" action="./search.html"><input type="search" name="q" placeholder="Search the notebook" aria-label="Search the notebook"></form><span class="nav-links"><a class="nav-link" href="./topics.html">All topics</a><a class="nav-link" href="./pathway.html">Pathway</a><a class="nav-link" href="./mindmap.html">Mindmap</a><a class="nav-link" href="./progress.html">Your progress</a></span><span class="mv-reader-menu"></span></div>
   <a href="#all">All widgets</a>
   <a href="#by-family">By family</a>
   <a href="#footer">Registry docs</a>
+<button type="button" class="toc-more-btn" aria-expanded="false" aria-controls="toc-more" aria-label="More: search, site pages and display">⋯</button>
 </nav>
+
 
 <main>
 
 <section class="hero">
-  <h1>Widget catalog</h1>
+  <h1>Widget catalogue</h1>
   <p class="sub">Every widget registered under <code>widgets/</code>. One card per slug: schema summary, README excerpt, copy-pasteable content block, and — when an <code>example.json</code> is present — a live preview rendered from those params.</p>
   <div class="note">Use this page to discover existing widgets before writing a new one, and to copy a known-good <code>{type:"widget", slug, params}</code> block into <code>content/&lt;topic&gt;.json</code>.</div>
 </section>

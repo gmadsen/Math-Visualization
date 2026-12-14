@@ -1,28 +1,12 @@
-// ABOUTME: The site's cross-page nav row: the "explore" meta pages in display order, and the
-// ABOUTME: shorter bar the home, all-topics and topic pages share. Used by inject-meta-nav.mjs (meta pages) and topic-shell.mjs.
+// ABOUTME: The site links in the top bar every page carries: the ways in shared by the topic pages
+// ABOUTME: and the hand-written pages. Rendered by renderSiteBar in topic-shell.mjs.
 
-// [page, label]. Every meta page in this list carries the full row (see
-// scripts/inject-meta-nav.mjs), except pathway.html, which carries the topic
-// pages' bar (SITE_BAR below) and is still linked from the row. Utility pages (latex-cheatsheet, progress,
-// review) are deliberately absent: they're personal-state/reference pages
-// reached from the home page (index.html), and adding them would push the bar past
-// 10 links.
-export const SITE_NAV = [
-  ['pathway.html', 'Pathway'],
-  ['tours.html', 'Tours'],
-  ['history.html', 'History'],
-  ['whos-who.html', "Who's who"],
-  ['open-problems.html', 'Open problems'],
-  ['counterexamples.html', 'Counterexamples'],
-  ['tags.html', 'Themes'],
-  ['mindmap.html', 'Mindmap'],
-  ['search.html', 'Search'],
-];
-
-// The ways in that the home page, the all-topics page and every topic page's
-// top bar share. index.html and topics.html write the same list by hand in
-// their .site-bar; topic pages and pathway.html get it from renderSiteBar in
-// scripts/lib/topic-shell.mjs.
+// [page, label]. The other hand-written pages (tours, history, who's who,
+// open problems, counterexamples, themes, review, search, updates, the widget
+// catalogue, the LaTeX cheatsheet) are reached from the home page's
+// Collections list, one click from the bar's notebook name; the bar's search
+// field leads to search.html. A fifth link here would crowd the bar on a
+// laptop and push the phone's "more" panel past one screen.
 export const SITE_BAR = [
   ['topics.html', 'All topics'],
   ['pathway.html', 'Pathway'],

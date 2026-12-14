@@ -90,6 +90,10 @@
 
   function apply(state) {
     var html = document.documentElement;
+    // The contents rail is the one view a hand-written page shares with the
+    // topic pages: its Contents button hides it there too.
+    if (state.railHidden) html.setAttribute('data-hide-rail', '');
+    else html.removeAttribute('data-hide-rail');
     if (themeOnly()) return;
     if (state.widgetsHidden) html.setAttribute('data-hide-widgets', '');
     else html.removeAttribute('data-hide-widgets');
@@ -97,8 +101,6 @@
     else html.removeAttribute('data-hide-quizzes');
     if (state.lineageHidden) html.setAttribute('data-hide-lineage', '');
     else html.removeAttribute('data-hide-lineage');
-    if (state.railHidden) html.setAttribute('data-hide-rail', '');
-    else html.removeAttribute('data-hide-rail');
     if (state.readingWidth && state.readingWidth !== 'normal') html.setAttribute('data-reading-width', state.readingWidth);
     else html.removeAttribute('data-reading-width');
     chosenView = state.view || 'read';

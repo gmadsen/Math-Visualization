@@ -19,18 +19,13 @@
  *   #12 polished range slider thumb (cursor:grab, scale on hover, focus ring)
  *
  * Bug fixes:
- *   • mv-theme-slot gap (theme-toggle button abutting display-toggles wrap)
  *   • data-hide-widgets shouldn't sweep quiz hosts (which also carry .widget)
  */
 
-/* ---------- 0. Top-nav slot layout ---------- */
+/* ---------- 0. Display toggles ---------- */
 
-/* The mv-theme-slot ends up containing both the theme-toggle button AND the
- * display-prefs wrap (when no separate .mv-display-slot exists — the typical
- * case on topic pages). Without an inline-flex gap, those two elements abut
- * with zero space between them — the icons read as if they're overlapping.
- * Promote the slot to inline-flex with a small gap to match the
- * .mv-display-toggles internal gap. */
+/* The web-app prototype's pages (app/) mount the theme toggle and the display
+ * toggles together in a .mv-theme-slot; a gap keeps the two from abutting. */
 .mv-theme-slot {
   display: inline-flex;
   align-items: center;
@@ -51,17 +46,10 @@ html[data-hide-widgets]:not([data-hide-quizzes]) .widget.quiz {
 }
 
 
-/* ---------- 0b. Cross-page nav-links row ---------- */
+/* ---------- 0b. The top bar's site links ---------- */
 
-/* Topic pages: the top nav (rendered by scripts/lib/topic-shell.mjs)
- * carries a row of cross-page nav links
- * (Pathway, Tours, History, Themes, Mindmap, Search) so topic readers can
- * hop directly to any landing page without bouncing back through index.html.
- * Landing pages without their own `.top-nav .nav-links` rules (pathway,
- * mindmap, tours, progress, review, search, history) inherit this baseline.
- * Landing pages WITH their own `.top-nav .nav-links` styling (tags.html)
- * keep theirs — `.top-nav .nav-links` has higher specificity. index.html and
- * topics.html use `.site-bar` (0c below) instead. */
+/* The links in every page's top bar (renderSiteBar in
+ * scripts/lib/topic-shell.mjs); css/topic.css sizes and places them. */
 .nav-links {
   display: inline-flex;
   gap: 0.25rem;
@@ -83,57 +71,6 @@ html[data-hide-widgets]:not([data-hide-quizzes]) .widget.quiz {
   color: var(--ink);
   background: var(--panel2);
 }
-.nav-links a.nav-link.accent {
-  color: var(--cyan);
-}
-
-
-/* ---------- 0c. Site bar (index.html, topics.html) ---------- */
-
-/* The bar the home page and the all-topics page share: the notebook's name as
- * a link home (topics.html only), four ways in, then the theme toggle. The
- * other meta pages keep the row scripts/inject-meta-nav.mjs writes. */
-.site-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.4rem 1.2rem;
-  padding: 0.9rem 0;
-}
-.site-bar .home {
-  font-family: var(--font-math-display);
-  font-size: 1.15rem;
-  color: var(--ink);
-  text-decoration: none;
-}
-.site-bar ul {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.15rem;
-  list-style: none;
-  margin: 0 0 0 auto;
-  padding: 0;
-}
-.site-bar ul a {
-  display: inline-block;
-  padding: 0.35rem 0.6rem;
-  border-radius: 6px;
-  color: var(--mute);
-  text-decoration: none;
-  font-family: var(--font-display);
-  font-size: 0.95rem;
-}
-.site-bar ul a:hover { color: var(--ink); background: var(--panel2); }
-.site-bar ul a[aria-current="page"] { color: var(--ink); }
-/* On a phone the four links and the toggle fit one centred line. */
-@media (max-width: 520px) {
-  .site-bar { padding: 0.6rem 0; }
-  .site-bar ul { margin: 0 auto; gap: 0; justify-content: center; }
-  .site-bar ul a { padding: 0.3rem 0.32rem; font-size: 0.84rem; }
-}
-
 
 /* ---------- 1. Typography ---------- */
 

@@ -1,49 +1,25 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-display="theme">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>Update history — Interactive Mathematics Notebook</title>
-<link rel="stylesheet" href="./css/theme-light.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script src="./js/theme-toggle.js"></script>
+<script src="./js/breadcrumb.js"></script>
+<script src="./js/display-prefs.js"></script>
 <script defer src="./concepts/bundle.js"></script>
 <script defer src="./recent-updates.js"></script>
+<link rel="preload" href="./fonts/charis-sil/charis-sil-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./css/topic.css">
+<link rel="stylesheet" href="./css/page.css">
 <style>
   :root{
-    --bg:#0f1218; --panel:#161b24; --panel2:#1c2230;
-    --ink:#e8ecf1; --mute:#9aa4b2; --line:#2a3242;
-    --yellow:#ffd866; --blue:#58c4dd; --green:#83c167;
-    --pink:#e07a5f; --violet:#b39ddb; --cyan:#7de0d6;
     --orange:#e8a04a;
     /* how faint the per-month topic count is; light values below */
     --month-count-mix:70%;
-  }
+}
   html[data-theme="light"]{--month-count-mix:100%;}
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
-    font-size:17px;line-height:1.65}
-  a{color:var(--blue)}
-  main{max-width:980px;margin:0 auto;padding:1.6rem 1.5rem 6rem}
-
-  .top-nav{display:flex;align-items:center;justify-content:space-between;
-    gap:0.8rem;padding:0.55rem 0 0.9rem;margin:0 0 1.8rem;
-    border-bottom:1px solid var(--line)}
-  .top-nav .brand{font-size:0.78rem;letter-spacing:0.16em;text-transform:uppercase;
-    color:var(--mute);font-family:ui-monospace,Menlo,monospace;white-space:nowrap}
-  .top-nav .brand strong{color:var(--ink);font-weight:600;letter-spacing:0.14em}
-  .top-nav .nav-links{display:flex;gap:0.35rem;align-items:center;flex-wrap:wrap;
-    justify-content:flex-end}
-  .top-nav a.nav-link{color:var(--mute);text-decoration:none;
-    padding:0.35rem 0.75rem;border-radius:6px;border:1px solid transparent;
-    font-size:0.88rem;font-weight:500;line-height:1.2;
-    transition:color 150ms ease, background 150ms ease, border-color 150ms ease}
-  .top-nav a.nav-link:hover{color:var(--ink);background:var(--panel2);
-    border-color:var(--line)}
-
-  .hero{margin:1.5rem 0 1.4rem}
-  .hero h1{font-size:2.2rem;letter-spacing:-0.01em;margin:0 0 0.5rem;color:var(--ink)}
-  .hero p.sub{color:var(--mute);margin:0;font-size:1.02rem;max-width:64ch}
 
   /* Active chip fills with its section accent via currentColor. */
   .filters{display:flex;flex-wrap:wrap;gap:0.4rem;margin:1.3rem 0 1.8rem}
@@ -62,13 +38,13 @@
   .filters .chip[data-color="c"]{color:var(--cyan)}
   .filters .chip[data-color="o"]{color:var(--orange)}
   .filters .chip.active[data-color]{color:var(--ink)}
-  .filters .chip .count{font-family:ui-monospace,Menlo,monospace;
-    font-size:0.74rem;color:var(--mute);margin-left:0.45rem}
+  .filters .chip .count{font-variant-numeric:tabular-nums;
+    font-size:.8rem;color:var(--mute);margin-left:0.45rem}
   .filters .chip.active .count{color:color-mix(in srgb, var(--ink) 70%, transparent)}
 
   .month-group{margin:0 0 2rem}
-  .month-group h2{font-size:0.78rem;letter-spacing:0.16em;text-transform:uppercase;
-    color:var(--mute);font-family:ui-monospace,Menlo,monospace;font-weight:500;
+  .month-group h2{font-size:0.78rem;
+    color:var(--mute);font-variant-numeric:tabular-nums;font-weight:500;
     margin:0 0 0.7rem;padding-bottom:0.4rem;border-bottom:1px solid var(--line)}
   .month-group h2 .month-count{color:color-mix(in srgb, var(--mute) var(--month-count-mix), transparent);
     margin-left:0.5rem;text-transform:none;letter-spacing:0}
@@ -81,15 +57,15 @@
     gap:0.85rem;transition:transform 140ms ease, border-color 140ms ease,
     background 140ms ease}
   .ru-card:hover{transform:translateY(-1px);background:var(--panel2)}
-  .ru-card .ru-date{font-size:0.74rem;font-family:ui-monospace,Menlo,monospace;
+  .ru-card .ru-date{font-size:.8rem;font-variant-numeric:tabular-nums;
     color:var(--mute);min-width:5.6em;flex-shrink:0;font-variant-numeric:tabular-nums}
   .ru-card .ru-title{font-weight:600;font-size:0.95rem;color:var(--ink);flex:1;min-width:0;
     overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .ru-card .ru-message{color:var(--mute);font-size:0.84rem;flex:2;min-width:0;
     overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .ru-card .ru-section{font-size:0.72rem;padding:1px 8px;border-radius:999px;
+  .ru-card .ru-section{font-size:.8rem;padding:1px 8px;border-radius:999px;
     border:1px solid currentColor;background:color-mix(in srgb, currentColor 8%, transparent);
-    flex-shrink:0;text-transform:uppercase;letter-spacing:0.05em}
+    flex-shrink:0;}
   .ru-card.y .ru-title{color:var(--yellow)} .ru-card.y:hover{border-color:var(--yellow)}
   .ru-card.b .ru-title{color:var(--blue)}   .ru-card.b:hover{border-color:var(--blue)}
   .ru-card.g .ru-title{color:var(--green)}  .ru-card.g:hover{border-color:var(--green)}
@@ -107,36 +83,25 @@
 
   @media (max-width:640px){
     .ru-card{padding:0.5rem 0.65rem;gap:0.5rem;flex-wrap:wrap}
-    .ru-card .ru-date{font-size:0.7rem;min-width:5.2em}
+    .ru-card .ru-date{font-size:.8rem;min-width:5.2em}
     .ru-card .ru-title{font-size:0.88rem;flex:1 1 100%;order:3}
     .ru-card .ru-message{display:none}
-    .ru-card .ru-section{font-size:0.66rem}
+    .ru-card .ru-section{font-size:.8rem}
   }
 
   .empty-state,.list-empty{padding:2rem;text-align:center;color:var(--mute);
     border:1px dashed var(--line);border-radius:10px;margin:1.5rem 0}
 
-  footer{color:var(--mute);font-size:0.85rem;text-align:center;margin-top:4rem;
-    padding-top:2rem;border-top:1px solid var(--line)}
   footer a{color:var(--mute)}
   footer a:hover{color:var(--ink)}
 </style>
+<link rel="stylesheet" href="./css/theme-light.css">
 </head>
 <body data-page="updates">
+<nav class="toc" aria-label="Notebook"><a class="toc-home" href="./index.html"><span class="toc-home-mark" aria-hidden="true">←</span><span class="toc-home-label">Interactive Mathematics Notebook</span></a><div class="breadcrumb"><span class="bc-here">Updates</span></div><div class="toc-more" id="toc-more"><form class="bar-search" role="search" action="./search.html"><input type="search" name="q" placeholder="Search the notebook" aria-label="Search the notebook"></form><span class="nav-links"><a class="nav-link" href="./topics.html">All topics</a><a class="nav-link" href="./pathway.html">Pathway</a><a class="nav-link" href="./mindmap.html">Mindmap</a><a class="nav-link" href="./progress.html">Your progress</a></span><span class="mv-reader-menu"></span></div>
+<button type="button" class="toc-more-btn" aria-expanded="false" aria-controls="toc-more" aria-label="More: search, site pages and display">⋯</button>
+</nav>
 <main>
-  <nav class="top-nav">
-    <div class="brand"><strong>MV</strong> &middot; Notebook</div>
-    <div class="nav-links">
-      <a class="nav-link" href="./index.html">← Notebook</a>
-      <a class="nav-link" href="./pathway.html">Pathway</a>
-      <a class="nav-link" href="./tours.html">Tours</a>
-      <a class="nav-link" href="./history.html">History</a>
-      <a class="nav-link" href="./tags.html">Themes</a>
-      <a class="nav-link" href="./mindmap.html">Mindmap</a>
-      <a class="nav-link" href="./search.html">Search</a>
-      <span class="mv-theme-slot"></span>
-    </div>
-  </nav>
 
   <section class="hero">
     <h1>Update history</h1>

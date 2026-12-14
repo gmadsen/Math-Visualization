@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-display="theme">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -40,40 +40,12 @@
   else renderAll();
 })();
 </script>
+<link rel="preload" href="./fonts/charis-sil/charis-sil-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./css/topic.css">
+<link rel="stylesheet" href="./css/page.css">
 <style>
-  :root{
-    --bg:#0f1218; --panel:#161b24; --panel2:#1c2230;
-    --ink:#e8ecf1; --mute:#9aa4b2; --line:#2a3242;
-    --yellow:#ffd866; --blue:#58c4dd; --green:#83c167;
-    --pink:#e07a5f; --violet:#b39ddb; --cyan:#7de0d6;
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
-    font-size:17px;line-height:1.65}
-  a{color:var(--blue)}
-  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-    background:var(--code-bg);padding:1px 6px;border-radius:4px;color:var(--code-ink);font-size:0.92em}
-  main{max-width:880px;margin:0 auto;padding:4rem 1.5rem 8rem}
-  h1{font-size:2.4rem;letter-spacing:-0.01em;margin:0 0 0.4rem}
-  h2{margin:2.2rem 0 0.6rem;
-    font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--mute);border-bottom:1px dashed var(--line);padding-bottom:.35rem}
-  p{margin:0.7rem 0}
-  .sub{color:var(--mute);margin-top:0;margin-bottom:1.6rem}
-  .widget{background:var(--panel);border:1px solid var(--line);border-radius:10px;
-    padding:1rem 1.1rem 1.2rem;margin:1.2rem 0}
-  .widget .hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.6rem;gap:.8rem;flex-wrap:wrap}
-  .widget .hd .ttl{font-weight:600;color:var(--heading);font-size:.95rem;letter-spacing:.02em;text-transform:uppercase}
-  .widget .hd .hint{color:var(--mute);font-size:.85rem}
-  nav.toc{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(8px);
-    border-bottom:1px solid var(--line);padding:.6rem 1rem;z-index:10;
-    display:flex;gap:1rem;flex-wrap:wrap;font-size:.9rem}
-  nav.toc a{color:var(--mute);text-decoration:none}
-  nav.toc a:hover{color:var(--yellow)}
-  .hero{padding:2.4rem 0 0.6rem}
+
   .small{font-size:.88rem;color:var(--mute)}
-  footer{color:var(--mute);font-size:.88rem;text-align:center;margin-top:4rem}
 
   /* Search-specific */
   input[type="search"],input.search-input{
@@ -85,15 +57,15 @@
     box-shadow:0 0 0 3px color-mix(in srgb, var(--cyan) 22%, transparent)}
   .meta-row{display:flex;gap:1rem;align-items:baseline;margin-top:.5rem;
     color:var(--mute);font-size:.85rem;flex-wrap:wrap}
-  .meta-row .count{font-family:ui-monospace,Menlo,monospace;color:var(--mute)}
+  .meta-row .count{font-variant-numeric:tabular-nums;color:var(--mute)}
   .meta-row .hint{color:var(--mute)}
   .meta-row kbd{display:inline-block;padding:1px 6px;border:1px solid var(--line);
     border-radius:4px;background:var(--panel2);color:var(--ink);
-    font-family:ui-monospace,Menlo,monospace;font-size:.75rem;line-height:1.4;
+    font-family:var(--font-mono);font-size:.8rem;line-height:1.4;
     box-shadow:0 1px 0 var(--line)}
 
   .recent{margin:.6rem 0 1rem}
-  .recent-title{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
+  .recent-title{font-size:.8rem;
     color:var(--mute);margin:0 0 .4rem}
   .recent-list{display:flex;gap:.4rem;flex-wrap:wrap}
   .recent-chip{font-size:.88rem;padding:.2rem .7rem;border-radius:999px;
@@ -106,11 +78,11 @@
   .results{margin-top:1rem}
   .group{margin:1.4rem 0 0.2rem}
   .group-header{display:flex;align-items:baseline;gap:.6rem;
-    font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
+    font-size:.78rem;
     color:var(--mute);border-bottom:1px dashed var(--line);
     padding-bottom:.35rem;margin-bottom:.4rem}
   .group-header .g-name{color:var(--ink);letter-spacing:.1em}
-  .group-header .g-count{color:var(--mute);font-family:ui-monospace,Menlo,monospace;font-size:.75rem}
+  .group-header .g-count{color:var(--mute);font-variant-numeric:tabular-nums;font-size:.8rem}
   ul.hits{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:4px}
   .hit{background:var(--panel);border:1px solid var(--line);border-radius:8px;
     padding:.6rem .9rem;display:flex;gap:.75rem;align-items:baseline;
@@ -118,8 +90,8 @@
     transition:border-color 140ms ease, background 140ms ease}
   .hit:hover{border-color:var(--cyan)}
   .hit.active{border-color:var(--yellow);background:color-mix(in srgb, var(--yellow) 6%, var(--panel))}
-  .hit .label{font-size:0.65rem;letter-spacing:.12em;text-transform:uppercase;
-    font-family:ui-monospace,Menlo,monospace;
+  .hit .label{font-size:.8rem;
+    font-variant-numeric:tabular-nums;
     padding:2px 8px;border-radius:999px;border:1px solid var(--line);
     flex-shrink:0;color:var(--mute);background:var(--panel2)}
   .hit .label.topic{color:var(--blue);border-color:color-mix(in srgb, var(--blue) 50%, var(--line))}
@@ -133,48 +105,36 @@
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
   .hit mark{background:color-mix(in srgb, var(--yellow) 28%, transparent);
     color:var(--yellow);padding:0 1px;border-radius:2px}
-  .hit .htopic{font-size:.72rem;color:var(--mute);
-    font-family:ui-monospace,Menlo,monospace;letter-spacing:.02em;flex-shrink:0}
+  .hit .htopic{font-size:.8rem;color:var(--mute);
+    font-variant-numeric:tabular-nums;letter-spacing:.02em;flex-shrink:0}
   .empty-state{color:var(--mute);padding:1.5rem .2rem;text-align:center;font-style:italic}
   .load-more{margin:1rem 0;text-align:center}
   .load-more button{background:var(--panel2);color:var(--ink);border:1px solid var(--line);
     border-radius:6px;padding:.4rem 1rem;cursor:pointer;font:inherit}
   .load-more button:hover{background:var(--hover)}
 
-  details.changelog{
-    margin:2rem 0 1rem;padding:.6rem .9rem;
-    background:var(--sunken);
-    border-radius:6px;
-    font-size:.85rem;
-  }
-  details.changelog summary{
-    cursor:pointer;letter-spacing:.1em;text-transform:uppercase;
-    font-size:.7rem;color:var(--mute);
-  }
-  details.changelog table{margin-top:.5rem;border-collapse:collapse;width:100%;font-size:.82rem}
-  details.changelog td{padding:.2rem .6rem;border-bottom:1px dashed var(--hairline);vertical-align:top}
-  details.changelog td:first-child{color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
-
   /* ----- mastery badges (meta-layer program) ----- */
-  .hstate{display:inline-block;margin-top:.3rem;font-size:.72rem;font-weight:600;letter-spacing:.04em}
+  .hstate{display:inline-block;margin-top:.3rem;font-size:.8rem;font-weight:600;letter-spacing:.04em}
   .hstate.mastered{color:var(--green)}
   .hstate.ready{color:var(--yellow)}
   .hstate.locked{color:var(--mute)}
 </style>
-<link rel="stylesheet" href="./css/notebook.css">
 <link rel="stylesheet" href="./css/theme-light.css">
 <script src="./js/theme-toggle.js"></script>
+<script src="./js/breadcrumb.js"></script>
+<script src="./js/display-prefs.js"></script>
 </head>
 <body data-section="reference" data-level="reference">
+<nav class="toc" aria-label="Notebook"><a class="toc-home" href="./index.html"><span class="toc-home-mark" aria-hidden="true">←</span><span class="toc-home-label">Interactive Mathematics Notebook</span></a><div class="breadcrumb"><span class="bc-here">Search</span></div><div class="toc-more" id="toc-more"><form class="bar-search" role="search" action="./search.html"><input type="search" name="q" placeholder="Search the notebook" aria-label="Search the notebook"></form><span class="nav-links"><a class="nav-link" href="./topics.html">All topics</a><a class="nav-link" href="./pathway.html">Pathway</a><a class="nav-link" href="./mindmap.html">Mindmap</a><a class="nav-link" href="./progress.html">Your progress</a></span><span class="mv-reader-menu"></span></div>
+<button type="button" class="toc-more-btn" aria-expanded="false" aria-controls="toc-more" aria-label="More: search, site pages and display">⋯</button>
+</nav>
 
-<nav class="toc">
-  <a href="./index.html" style="color:var(--violet);font-weight:500">← Notebook</a><span class="nav-links"><a class="nav-link" href="./pathway.html">Pathway</a><a class="nav-link" href="./tours.html">Tours</a><a class="nav-link" href="./history.html">History</a><a class="nav-link" href="./whos-who.html">Who's who</a><a class="nav-link" href="./open-problems.html">Open problems</a><a class="nav-link" href="./counterexamples.html">Counterexamples</a><a class="nav-link" href="./tags.html">Themes</a><a class="nav-link" href="./mindmap.html">Mindmap</a><a class="nav-link accent" href="./search.html">Search</a></span></nav>
 
 <main>
 
 <section class="hero">
   <h1>Search</h1>
-  <p class="sub">One box over every topic, concept, section heading, and quiz question in the notebook. Substring + token scoring, all client-side, works under <code>file://</code>.</p>
+  <p class="sub">One box over every topic, concept, section heading, and quiz question in the notebook. Results update as you type; prefixes and partial words count.</p>
 
   <div class="widget" id="w-search">
     <div class="hd"><div class="ttl">Query</div><div class="hint" id="status-hint">loading index…</div></div>

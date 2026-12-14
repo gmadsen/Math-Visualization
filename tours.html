@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-display="theme">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -42,69 +42,15 @@
   else renderAll();
 })();
 </script>
+<link rel="preload" href="./fonts/charis-sil/charis-sil-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./css/topic.css">
+<link rel="stylesheet" href="./css/page.css">
 <style>
   :root{
-    --bg:#0f1218; --panel:#161b24; --panel2:#1c2230;
-    --ink:#e8ecf1; --mute:#9aa4b2; --line:#2a3242;
-    --yellow:#ffd866; --blue:#58c4dd; --green:#83c167;
-    --pink:#e07a5f; --violet:#b39ddb; --cyan:#7de0d6;
     --orange:#f0a868;
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
-    font-size:17px;line-height:1.65}
-  a{color:var(--blue)}
-  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-    background:var(--code-bg);padding:1px 6px;border-radius:4px;color:var(--code-ink);font-size:0.92em}
-  main{max-width:880px;margin:0 auto;padding:4rem 1.5rem 8rem}
-  h1{font-size:2.4rem;letter-spacing:-0.01em;margin:0 0 0.4rem}
-  h2{font-size:1.6rem;margin:3.2rem 0 0.8rem;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:.4rem}
-  h3{font-size:1.15rem;margin:1.8rem 0 .6rem;color:var(--yellow)}
-  p{margin:0.7rem 0}
-  .sub{color:var(--mute);margin-top:0;margin-bottom:2rem}
-  .widget{background:var(--panel);border:1px solid var(--line);border-radius:10px;
-    padding:1rem 1.1rem 1.2rem;margin:1.2rem 0}
-  .widget .hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.6rem;gap:.8rem;flex-wrap:wrap}
-  .widget .hd .ttl{font-weight:600;color:var(--ink);font-size:.95rem;letter-spacing:.02em;text-transform:uppercase}
-  .widget .hd .hint{color:var(--mute);font-size:.85rem}
-  .row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:.4rem 0}
-  .row label{color:var(--mute);font-size:.88rem}
-  button{background:var(--panel2);color:var(--ink);border:1px solid var(--line);
-    border-radius:6px;padding:.35rem .7rem;cursor:pointer;font:inherit}
-  button:hover{background:var(--hover)}
-  button.active{background:var(--yellow);color:var(--on-accent);border-color:var(--yellow)}
-  .readout{background:var(--inset);border:1px solid var(--line);border-radius:6px;
-    padding:.6rem .8rem;font-family:ui-monospace,monospace;font-size:.9rem;color:var(--readout-ink);
-    min-height:1.6em;white-space:pre-wrap;word-break:break-word}
-  .pill{display:inline-block;background:var(--panel2);border:1px solid var(--line);
-    border-radius:999px;padding:1px 8px;font-size:.82rem;color:var(--mute);margin-right:4px}
-  .note{border-left:3px solid var(--violet);padding:.3rem .9rem;color:var(--note-ink);background:var(--note-bg);
-    margin:1rem 0;border-radius:0 6px 6px 0}
-  nav.toc{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(8px);
-    border-bottom:1px solid var(--line);padding:.6rem 1rem;z-index:10;
-    display:flex;gap:1rem;flex-wrap:wrap;font-size:.9rem}
-  nav.toc a{color:var(--mute);text-decoration:none}
-  nav.toc a:hover{color:var(--yellow)}
-  aside.sidetoc{position:fixed;top:4.2rem;
-    left:max(1rem, calc(50% - 440px - 220px));
-    width:200px;max-height:calc(100vh - 6rem);overflow-y:auto;
-    padding-right:1rem;border-right:1px solid var(--line);
-    font-size:.88rem;z-index:5}
-  aside.sidetoc .sidetoc-title{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--mute);margin:0 0 .5rem;padding-bottom:.35rem;border-bottom:1px solid var(--line)}
-  aside.sidetoc ol{list-style:none;padding:0;margin:0}
-  aside.sidetoc li{margin:0}
-  aside.sidetoc a{display:block;padding:.3rem .5rem;color:var(--mute);text-decoration:none;
-    border-left:2px solid transparent;line-height:1.35;
-    transition:color 120ms ease, border-color 120ms ease}
-  aside.sidetoc a:hover{color:var(--ink)}
-  aside.sidetoc a.active{color:var(--yellow);border-left-color:var(--yellow)}
-  @media (max-width:1180px){ aside.sidetoc{display:none} }
-  @media (min-width:1181px){ nav.toc a[href^="#"]{display:none} }
-  .hero{padding:3rem 0 1rem}
+}
+
   .small{font-size:.88rem;color:var(--mute)}
-  footer{color:var(--mute);font-size:.88rem;text-align:center;margin-top:4rem}
 
   /* Tour summary cards: 2-column grid that becomes the primary navigator. */
   .tour-cards{display:grid;grid-template-columns:repeat(2, 1fr);
@@ -133,7 +79,7 @@
   .tour-card .tc-num{flex-shrink:0;width:36px;height:36px;border-radius:50%;
     background:color-mix(in srgb, var(--accent) 18%, transparent);
     border:1px solid color-mix(in srgb, var(--accent) 55%, var(--line));
-    color:var(--accent);font-family:ui-monospace,Menlo,monospace;
+    color:var(--accent);font-variant-numeric:tabular-nums;
     font-weight:600;font-size:0.92rem;
     display:flex;align-items:center;justify-content:center}
   .tour-card .tc-body{min-width:0;flex:1}
@@ -141,8 +87,8 @@
     margin-bottom:0.32rem;line-height:1.3}
   .tour-card .tc-goal{color:var(--ink);font-size:0.88rem;line-height:1.5;
     opacity:0.85;margin-bottom:0.5rem}
-  .tour-card .tc-meta{font-size:0.76rem;color:var(--mute);
-    font-family:ui-monospace,Menlo,monospace;letter-spacing:0.04em}
+  .tour-card .tc-meta{font-size:.8rem;color:var(--mute);
+    font-variant-numeric:tabular-nums;letter-spacing:0.04em}
   .tour-card .tc-stops{color:var(--accent);font-weight:500}
   .tour-card .tc-end{color:color-mix(in srgb, var(--ink) 90%, transparent)}
 
@@ -160,7 +106,7 @@
   ol.tour .stop-title{font-weight:600;color:var(--ink);font-size:1.05rem;margin:0 0 .15rem;display:block}
   ol.tour .stop-title a{color:var(--ink);text-decoration:none;border-bottom:1px dashed var(--blue)}
   ol.tour .stop-title a:hover{color:var(--yellow);border-bottom-color:var(--yellow)}
-  ol.tour .stop-section{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;
+  ol.tour .stop-section{font-size:.78rem;
     color:var(--mute);margin-bottom:.4rem}
   ol.tour .bridge{color:var(--ink);font-size:.97rem;line-height:1.6;margin:.5rem 0 0}
   ol.tour .bridge em{color:var(--cyan);font-style:normal}
@@ -202,8 +148,8 @@
     background:color-mix(in srgb, var(--cyan) 8%, transparent)}
   #tour-back .back-btn::before{content:"←";font-size:1rem;line-height:1}
   #tour-back .crumb{font-size:0.78rem;color:var(--mute);
-    font-family:ui-monospace,Menlo,monospace;letter-spacing:0.08em;
-    text-transform:uppercase}
+    font-variant-numeric:tabular-nums;
+    }
   #tour-back .crumb-active{color:var(--accent, var(--cyan));font-weight:500}
 
   /* Mathematician + historical figure cards inside tours. */
@@ -216,7 +162,7 @@
     border-radius:8px;font-size:0.86rem;line-height:1.45}
   .figure-card .fc-portrait{flex-shrink:0;width:42px;height:42px;
     border-radius:50%;display:flex;align-items:center;justify-content:center;
-    font-family:ui-monospace,Menlo,monospace;font-weight:600;font-size:0.84rem;
+    font-variant-numeric:tabular-nums;font-weight:600;font-size:0.84rem;
     background:color-mix(in srgb, var(--accent, var(--cyan)) 18%, transparent);
     color:var(--accent, var(--cyan));
     border:1px solid color-mix(in srgb, var(--accent, var(--cyan)) 45%, var(--line))}
@@ -229,8 +175,8 @@
   .figure-card[data-c="orange"]{--accent:var(--orange)}
   .figure-card .fc-body{min-width:0;flex:1}
   .figure-card .fc-name{font-weight:600;color:var(--ink);font-size:0.94rem;margin-bottom:0.05rem}
-  .figure-card .fc-dates{font-family:ui-monospace,Menlo,monospace;
-    color:var(--mute);font-size:0.74rem;letter-spacing:0.04em;margin-bottom:0.35rem}
+  .figure-card .fc-dates{font-variant-numeric:tabular-nums;
+    color:var(--mute);font-size:.8rem;letter-spacing:0.04em;margin-bottom:0.35rem}
   .figure-card .fc-contrib{margin:0;color:color-mix(in srgb, var(--ink) 92%, transparent);
     font-size:0.84rem;line-height:1.5}
   /* "Did you know" / historical context note */
@@ -245,14 +191,14 @@
   aside.context[data-c="green"]{--accent:var(--green)}
   aside.context[data-c="blue"]{--accent:var(--blue)}
   aside.context[data-c="orange"]{--accent:var(--orange)}
-  aside.context .ctx-label{font-size:0.66rem;letter-spacing:0.16em;
-    text-transform:uppercase;color:var(--mute);font-weight:600;
-    font-family:ui-monospace,Menlo,monospace;margin-bottom:0.25rem;display:block}
+  aside.context .ctx-label{font-size:.8rem;
+    color:var(--mute);font-weight:600;
+    font-variant-numeric:tabular-nums;margin-bottom:0.25rem;display:block}
   aside.context blockquote{margin:0.4rem 0 0;padding-left:0.8rem;
     border-left:2px solid color-mix(in srgb, var(--mute) 50%, transparent);
     color:color-mix(in srgb, var(--ink) 88%, transparent);font-style:italic}
   aside.context blockquote cite{display:block;margin-top:0.3rem;font-style:normal;
-    font-size:0.82rem;color:var(--mute);font-family:ui-monospace,Menlo,monospace}
+    font-size:0.82rem;color:var(--mute);font-variant-numeric:tabular-nums}
 
   /* "Deep dive" callout that points from a tour endpoint to its long-form
    * capstone story page (capstone-{bsd,flt,satotate}-story.html). Visually
@@ -271,8 +217,8 @@
   aside.deep-dive[data-c="pink"]{--accent:var(--pink)}
   aside.deep-dive[data-c="blue"]{--accent:var(--blue)}
   aside.deep-dive[data-c="orange"]{--accent:var(--orange)}
-  aside.deep-dive .dd-label{flex-shrink:0;font-family:ui-monospace,Menlo,monospace;
-    font-size:0.7rem;letter-spacing:0.16em;text-transform:uppercase;
+  aside.deep-dive .dd-label{flex-shrink:0;font-variant-numeric:tabular-nums;
+    font-size:.8rem;
     color:color-mix(in srgb, var(--accent) 70%, var(--ink));font-weight:600;
     padding-top:0.15rem}
   aside.deep-dive .dd-body{flex:1;min-width:0}
@@ -288,25 +234,12 @@
     font-size:.93rem;
   }
   aside.callback .ttl{
-    font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;
+    font-size:.8rem;
     color:var(--mute);margin-bottom:.3rem;font-weight:600;
   }
   aside.callback ul{margin:0;padding-left:1.1rem}
   aside.callback ul li{margin:.15rem 0}
   aside.callback a{color:inherit}
-  details.changelog{
-    margin:2rem 0 1rem;padding:.6rem .9rem;
-    background:var(--sunken);
-    border-radius:6px;
-    font-size:.85rem;
-  }
-  details.changelog summary{
-    cursor:pointer;letter-spacing:.1em;text-transform:uppercase;
-    font-size:.7rem;color:var(--mute);
-  }
-  details.changelog table{margin-top:.5rem;border-collapse:collapse;width:100%;font-size:.82rem}
-  details.changelog td{padding:.2rem .6rem;border-bottom:1px dashed var(--hairline);vertical-align:top}
-  details.changelog td:first-child{color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
 
   /* ----- mastery-aware tours (meta-layer program) ----- */
   ol.tour li .stop-check{margin-left:.5rem;font-size:.78rem;color:var(--green);font-weight:600;white-space:nowrap}
@@ -327,12 +260,17 @@
   #resume-banner .dismiss{margin-left:auto;border:none;background:none;color:var(--mute);font-size:1.1rem;padding:.1rem .3rem}
   body.tour-active #resume-banner{display:none}
 </style>
-<link rel="stylesheet" media="print" href="./css/print.css">
 <link rel="stylesheet" href="./css/theme-light.css">
+<link rel="stylesheet" media="print" href="./css/print.css">
 <script src="./js/theme-toggle.js"></script>
+<script src="./js/breadcrumb.js"></script>
+<script src="./js/display-prefs.js"></script>
 <script src="./js/sidetoc.js"></script>
 </head>
 <body data-section="tours">
+<nav class="toc" aria-label="Notebook"><a class="toc-home" href="./index.html"><span class="toc-home-mark" aria-hidden="true">←</span><span class="toc-home-label">Interactive Mathematics Notebook</span></a><div class="breadcrumb"><span class="bc-here">Tours</span></div><div class="toc-more" id="toc-more"><form class="bar-search" role="search" action="./search.html"><input type="search" name="q" placeholder="Search the notebook" aria-label="Search the notebook"></form><span class="nav-links"><a class="nav-link" href="./topics.html">All topics</a><a class="nav-link" href="./pathway.html">Pathway</a><a class="nav-link" href="./mindmap.html">Mindmap</a><a class="nav-link" href="./progress.html">Your progress</a></span><span class="mv-reader-menu"></span></div>
+<button type="button" class="toc-more-btn" aria-expanded="false" aria-controls="toc-more" aria-label="More: search, site pages and display">⋯</button>
+</nav>
 <script>
 const $ = (s,r=document)=>r.querySelector(s);
 const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
@@ -343,14 +281,13 @@ const SVG = (tag,attrs={})=>{
 };
 </script>
 
-<nav class="toc"><a href="./index.html" style="color:var(--violet);font-weight:500">← Notebook</a><span class="nav-links"><a class="nav-link" href="./pathway.html">Pathway</a><a class="nav-link accent" href="./tours.html">Tours</a><a class="nav-link" href="./history.html">History</a><a class="nav-link" href="./whos-who.html">Who's who</a><a class="nav-link" href="./open-problems.html">Open problems</a><a class="nav-link" href="./counterexamples.html">Counterexamples</a><a class="nav-link" href="./tags.html">Themes</a><a class="nav-link" href="./mindmap.html">Mindmap</a><a class="nav-link" href="./search.html">Search</a></span></nav>
 
 <main>
 
 <section class="hero">
   <h1>Tours — hand-curated paths through the notebook</h1>
-  <p class="sub">The <a href="./pathway.html">pathway explorer</a> shows the corpus as a directed graph: prerequisites, capstones, mastery state. That's a great map but a bad story. These tours are the opposite: a small number of <em>narratives</em> that string together topics in the order a real reader might want to encounter them, with a few sentences explaining why each next stop follows from the last.</p>
-  <p class="sub">Each tour is a sequence of links into existing topic pages — usually 4–6 stops, ending at a capstone or a deep theorem. Read the bridging prose, click into the topic, come back when ready. The tours overlap; that's intentional. Cohomology shows up in three of them.</p>
+  <p class="sub">The <a href="./mindmap.html">mindmap</a> shows every concept and what it needs; <a href="./pathway.html">Pathway</a> lists the route to one goal. Both are maps, not stories. These tours are the opposite: a small number of <em>narratives</em> that string together topics in the order a real reader might want to encounter them, with a few sentences explaining why each next stop follows from the last.</p>
+  <p class="sub">Each tour is a sequence of links into existing topic pages — usually 4–6 stops, ending at a deep theorem. Read the bridging prose, click into the topic, come back when ready. The tours overlap; that's intentional. Cohomology shows up in three of them.</p>
 </section>
 
 <div id="tour-back" role="navigation" aria-label="Tour navigation">
@@ -1363,7 +1300,7 @@ where $\alpha_p, \beta_p$ are the Frobenius eigenvalues with $\alpha_p\beta_p = 
 </section>
 
 <section id="build-your-own">
-<p class="small">The corpus is a graph and tours are the human-friendly cross-sections. If a path you want isn't here, the <a href="./pathway.html">pathway explorer</a> lets you build your own from any concept's prerequisite tree.</p>
+<p class="small">If the path you want isn't here, <a href="./pathway.html">Pathway</a> lays out the route to any goal you pick, in study order.</p>
 </section>
 
 <footer>Part of the Interactive Mathematics Notebook · open in a browser, no server needed</footer>

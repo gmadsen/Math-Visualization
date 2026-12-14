@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-display="theme">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -25,77 +25,20 @@
   else renderAll();
 })();
 </script>
+<link rel="preload" href="./fonts/charis-sil/charis-sil-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./css/topic.css">
+<link rel="stylesheet" href="./css/page.css">
 <style>
   :root{
-    --bg:#0f1218; --panel:#161b24; --panel2:#1c2230;
-    --ink:#e8ecf1; --mute:#9aa4b2; --line:#2a3242;
-    --yellow:#ffd866; --blue:#58c4dd; --green:#83c167;
-    --pink:#e07a5f; --violet:#b39ddb; --cyan:#7de0d6;
-    --orange:#f4a261;
     /* dimming of not-yet-earned ribbons; light values below */
     --unearned-opacity:0.58;
-  }
+}
   html[data-theme="light"]{--unearned-opacity:0.85;}
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
-    font-size:17px;line-height:1.65}
-  a{color:var(--blue)}
-  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-    background:var(--code-bg);padding:1px 6px;border-radius:4px;color:var(--code-ink);font-size:0.92em}
-  main{max-width:880px;margin:0 auto;padding:4rem 1.5rem 8rem}
-  h1{font-size:2.4rem;letter-spacing:-0.01em;margin:0 0 0.4rem}
-  h2{font-size:1.6rem;margin:3.2rem 0 0.8rem;color:var(--heading);border-bottom:1px solid var(--line);padding-bottom:.4rem}
-  h3{font-size:1.15rem;margin:1.8rem 0 .6rem;color:var(--yellow)}
-  p{margin:0.7rem 0}
-  .sub{color:var(--mute);margin-top:0;margin-bottom:2rem}
-  .widget{background:var(--panel);border:1px solid var(--line);border-radius:10px;
-    padding:1rem 1.1rem 1.2rem;margin:1.2rem 0}
-  .widget .hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.6rem;gap:.8rem;flex-wrap:wrap}
-  .widget .hd .ttl{font-weight:600;color:var(--heading);font-size:.95rem;letter-spacing:.02em;text-transform:uppercase}
-  .widget .hd .hint{color:var(--mute);font-size:.85rem}
-  .row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:.4rem 0}
-  .row label{color:var(--mute);font-size:.88rem}
-  button{background:var(--panel2);color:var(--ink);border:1px solid var(--line);
-    border-radius:6px;padding:.35rem .7rem;cursor:pointer;font:inherit}
-  button:hover{background:var(--hover)}
+
   button.danger{border-color:color-mix(in srgb, var(--pink) 55%, transparent);color:var(--bad-ink)}
   button.danger:hover{background:var(--bad-bg)}
-  .readout{background:var(--inset);border:1px solid var(--line);border-radius:6px;
-    padding:.6rem .8rem;font-family:ui-monospace,monospace;font-size:.92rem;color:var(--readout-ink);
-    min-height:1.6em;white-space:pre-wrap;word-break:break-word}
-  .note{border-left:3px solid var(--violet);padding:.3rem .9rem;color:var(--note-ink);background:var(--note-bg);
-    margin:1rem 0;border-radius:0 6px 6px 0}
-  .ok{border-left:3px solid var(--green);padding:.3rem .9rem;color:var(--ok-ink);background:var(--ok-bg);
-    margin:1rem 0;border-radius:0 6px 6px 0}
-  .bad{border-left:3px solid var(--pink);padding:.3rem .9rem;color:var(--bad-ink);background:var(--bad-bg);
-    margin:1rem 0;border-radius:0 6px 6px 0}
-  svg{display:block;margin:0 auto;max-width:100%}
-  svg text{fill:var(--ink);font-family:inherit}
-  nav.toc{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(8px);
-    border-bottom:1px solid var(--line);padding:.6rem 1rem;z-index:10;
-    display:flex;gap:1rem;flex-wrap:wrap;font-size:.9rem}
-  nav.toc a{color:var(--mute);text-decoration:none}
-  nav.toc a:hover{color:var(--yellow)}
-  aside.sidetoc{position:fixed;top:4.2rem;
-    left:max(1rem, calc(50% - 440px - 220px));
-    width:200px;max-height:calc(100vh - 6rem);overflow-y:auto;
-    padding-right:1rem;border-right:1px solid var(--line);
-    font-size:.88rem;z-index:5}
-  aside.sidetoc .sidetoc-title{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--mute);margin:0 0 .5rem;padding-bottom:.35rem;border-bottom:1px solid var(--line)}
-  aside.sidetoc ol{list-style:none;padding:0;margin:0}
-  aside.sidetoc li{margin:0}
-  aside.sidetoc a{display:block;padding:.3rem .5rem;color:var(--mute);text-decoration:none;
-    border-left:2px solid transparent;line-height:1.35;
-    transition:color 120ms ease, border-color 120ms ease}
-  aside.sidetoc a:hover{color:var(--ink)}
-  aside.sidetoc a.active{color:var(--yellow);border-left-color:var(--yellow)}
-  @media (max-width:1180px){ aside.sidetoc{display:none} }
-  @media (min-width:1181px){ nav.toc a[href^="#"]{display:none} }
-  .hero{padding:3rem 0 1rem}
+
   .small{font-size:.88rem;color:var(--mute)}
-  footer{color:var(--mute);font-size:.88rem;text-align:center;margin-top:4rem}
 
   /* Progress-specific styles */
 
@@ -107,7 +50,7 @@
   .tile .tbody{display:flex;flex-direction:column;min-width:0}
   .tile .tnum{font-size:1.6rem;font-weight:600;color:var(--heading);line-height:1.1}
   .tile .tden{color:var(--mute);font-size:0.9rem}
-  .tile .tlbl{font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+  .tile .tlbl{font-size:.8rem;color:var(--mute);margin-bottom:2px}
   .tile.t-total .tnum{color:var(--ink)}
   .tile.t-v1 .tnum{color:var(--green)}
   .tile.t-hard .tnum{color:var(--violet)}
@@ -123,7 +66,7 @@
     display:flex}
   .sec-row .sec-bar .seg-v1{background:var(--green);height:100%}
   .sec-row .sec-bar .seg-hard{background:var(--violet);height:100%}
-  .sec-row .sec-nums{font-family:ui-monospace,Menlo,monospace;font-size:0.82rem;
+  .sec-row .sec-nums{font-variant-numeric:tabular-nums;font-size:0.82rem;
     color:var(--mute);white-space:nowrap;text-align:right;min-width:11em}
   .sec-row .sec-nums .n-v1{color:var(--green)}
   .sec-row .sec-nums .n-hard{color:var(--violet)}
@@ -138,10 +81,10 @@
   .next-list li{background:var(--panel);border:1px solid var(--line);border-radius:6px;
     padding:0.55rem 0.8rem;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
   .next-list .nl-title{font-weight:600;color:var(--heading);flex:1;min-width:0}
-  .next-list .nl-topic{font-size:0.72rem;padding:1px 8px;border-radius:999px;
+  .next-list .nl-topic{font-size:.8rem;padding:1px 8px;border-radius:999px;
     background:var(--panel2);color:var(--mute);border:1px solid var(--line);
-    letter-spacing:0.02em;font-family:ui-monospace,Menlo,monospace;flex-shrink:0;white-space:nowrap}
-  .next-list .nl-state{font-size:0.7rem;font-family:ui-monospace,Menlo,monospace;color:var(--cyan);flex-shrink:0}
+    letter-spacing:0.02em;font-variant-numeric:tabular-nums;flex-shrink:0;white-space:nowrap}
+  .next-list .nl-state{font-size:.8rem;font-variant-numeric:tabular-nums;color:var(--cyan);flex-shrink:0}
   .next-list a{color:inherit;text-decoration:none}
   .next-list a:hover .nl-title{color:var(--yellow)}
   .empty{color:var(--mute);font-style:italic;padding:0.6rem 0.2rem}
@@ -157,7 +100,7 @@
 
   /* Achievements — gamified mastery ribbons */
   .ach-group{margin:1.2rem 0 1.6rem}
-  .ach-group-title{font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;
+  .ach-group-title{font-size:.8rem;
     color:var(--mute);margin:0 0 0.55rem;padding-bottom:.3rem;
     border-bottom:1px dashed var(--line)}
   .ach-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
@@ -169,7 +112,7 @@
   .ribbon .ic svg{width:100%;height:100%;margin:0;display:block}
   .ribbon .rtitle{font-weight:600;color:var(--heading);font-size:0.92rem;line-height:1.25}
   .ribbon .rdesc{color:var(--mute);font-size:0.78rem;line-height:1.4;margin:0}
-  .ribbon .rprog{font-family:ui-monospace,Menlo,monospace;font-size:0.72rem;
+  .ribbon .rprog{font-variant-numeric:tabular-nums;font-size:.8rem;
     color:var(--mute);margin-top:auto;padding-top:0.3rem;
     border-top:1px dashed var(--line);letter-spacing:0.02em}
   .ribbon.unearned{opacity:var(--unearned-opacity)}
@@ -183,39 +126,28 @@
     border-top-color:color-mix(in srgb, var(--accent,var(--yellow)) 30%, var(--line))}
   .ribbon .check{position:absolute;top:8px;right:10px;font-size:0.9rem;
     color:var(--accent,var(--yellow));opacity:0;transition:opacity 200ms ease;
-    font-family:ui-monospace,Menlo,monospace;font-weight:700;letter-spacing:0}
+    font-variant-numeric:tabular-nums;font-weight:700;letter-spacing:0}
   .ribbon.earned .check{opacity:1}
   .ribbon-summary{color:var(--mute);font-size:0.88rem;margin:0.2rem 0 0.8rem}
   .ribbon-summary strong{color:var(--yellow);font-variant-numeric:tabular-nums}
 
-  details.changelog{
-    margin:2rem 0 1rem;padding:.6rem .9rem;
-    background:var(--sunken);
-    border-radius:6px;
-    font-size:.85rem;
-  }
-  details.changelog summary{
-    cursor:pointer;letter-spacing:.1em;text-transform:uppercase;
-    font-size:.7rem;color:var(--mute);
-  }
-  details.changelog table{margin-top:.5rem;border-collapse:collapse;width:100%;font-size:.82rem}
-  details.changelog td{padding:.2rem .6rem;border-bottom:1px dashed var(--hairline);vertical-align:top}
-  details.changelog td:first-child{color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
 </style>
 <link rel="stylesheet" href="./css/theme-light.css">
 <script src="./js/theme-toggle.js"></script>
+<script src="./js/breadcrumb.js"></script>
+<script src="./js/display-prefs.js"></script>
 <script src="./js/progress.js"></script>
 <script src="./concepts/bundle.js"></script>
 <script src="./js/sidetoc.js"></script>
 </head>
 <body>
-<nav class="toc"><a href="./index.html" style="color:var(--violet);font-weight:500">← Notebook</a><span class="nav-links"><a class="nav-link" href="./pathway.html">Pathway</a><a class="nav-link" href="./tours.html">Tours</a><a class="nav-link" href="./history.html">History</a><a class="nav-link" href="./tags.html">Themes</a><a class="nav-link" href="./mindmap.html">Mindmap</a><a class="nav-link" href="./search.html">Search</a></span>
-  <span class="mv-theme-slot"></span>
+<nav class="toc" aria-label="Notebook"><button type="button" class="sidetoc-drawer-toggle" data-rail-toggle aria-controls="sidetoc-aside" aria-expanded="true">Contents</button><a class="toc-home" href="./index.html"><span class="toc-home-mark" aria-hidden="true">←</span><span class="toc-home-label">Interactive Mathematics Notebook</span></a><div class="breadcrumb"><span class="bc-here">Your progress</span></div><div class="toc-more" id="toc-more"><form class="bar-search" role="search" action="./search.html"><input type="search" name="q" placeholder="Search the notebook" aria-label="Search the notebook"></form><span class="nav-links"><a class="nav-link" href="./topics.html">All topics</a><a class="nav-link" href="./pathway.html">Pathway</a><a class="nav-link" href="./mindmap.html">Mindmap</a><a class="nav-link" href="./progress.html" aria-current="page">Your progress</a></span><span class="mv-reader-menu"></span></div>
   <a href="#totals">1&nbsp;Totals</a>
-  <a href="#by-section">2&nbsp;By&nbsp;section</a>
+  <a href="#by-section">2&nbsp;By&nbsp;field</a>
   <a href="#next">3&nbsp;What's&nbsp;next</a>
   <a href="#achievements">4&nbsp;Achievements</a>
   <a href="#reset">5&nbsp;Reset</a>
+<button type="button" class="toc-more-btn" aria-expanded="false" aria-controls="toc-more" aria-label="More: search, site pages and display">⋯</button>
 </nav>
 
 <aside class="sidetoc" aria-label="Table of contents"></aside>
@@ -224,7 +156,7 @@
 
 <section class="hero">
   <h1>Your progress</h1>
-  <p class="sub">A snapshot of everything you've mastered so far — by tier, by section, and what's unlocked to learn next. Stats read live from the same <code>MVProgress</code> store that powers quiz ticks and the pathway page.</p>
+  <p class="sub">A snapshot of everything you've mastered so far — by tier, by field, and what's unlocked to learn next. Everything here is read from this browser, the same record the quizzes and Pathway use.</p>
 </section>
 
 <section id="totals">
@@ -232,7 +164,7 @@
 <p>Every concept has two independent tiers: <strong class="n-v1" style="color:var(--green)">v1</strong> is the base quiz bank, <strong class="n-hard" style="color:var(--violet)">hard</strong> is the layered harder tier unlocked after v1. Hard mastery implies v1; clearing v1 clears hard.</p>
 
 <div class="widget" id="w-totals">
-  <div class="hd"><div class="ttl">Totals</div><div class="hint">live from localStorage</div></div>
+  <div class="hd"><div class="ttl">Totals</div><div class="hint">from this browser</div></div>
   <div class="totals-grid" id="totals-grid">
     <!-- populated by script -->
   </div>
@@ -241,11 +173,11 @@
 </section>
 
 <section id="by-section">
-<h2>2. By section</h2>
-<p>Each row spans the concepts in one index section. The leading green segment is v1 mastery; the violet hard-tier segment is the additional layer on top; the muted tail is what's left.</p>
+<h2>2. By field</h2>
+<p>Each row spans the concepts in one field. The leading green segment is v1 mastery; the violet hard-tier segment is the additional layer on top; the muted tail is what's left.</p>
 
 <div class="widget" id="w-sections">
-  <div class="hd"><div class="ttl">Mastery by section</div><div class="hint">v1 · hard · remaining</div></div>
+  <div class="hd"><div class="ttl">Mastery by field</div><div class="hint">v1 · hard · remaining</div></div>
   <div class="sec-table" id="sec-table">
     <!-- populated by script -->
   </div>
@@ -254,7 +186,7 @@
 
 <section id="next">
 <h2>3. What's next</h2>
-<p><code>MVProgress</code> doesn't persist per-quiz timestamps, so "recent activity" isn't recoverable from the store. Instead: concepts currently in the <strong style="color:var(--cyan)">ready</strong> state — all prerequisites mastered, quiz not yet passed. These are your shortest next hops.</p>
+<p>The notebook doesn't keep a history of when each quiz was passed, so there is no "recent activity" to show. Instead: concepts currently in the <strong style="color:var(--cyan)">ready</strong> state — all prerequisites mastered, quiz not yet passed. These are your shortest next hops.</p>
 
 <div class="widget" id="w-next">
   <div class="hd"><div class="ttl">Ready to learn</div><div class="hint">prereqs cleared, quiz pending — up to 10 shown</div></div>
@@ -266,7 +198,7 @@
 
 <section id="achievements">
 <h2>4. Achievements</h2>
-<p>Badges that accrue as you work through the notebook. Four threshold milestones, one per section for both v1 and hard tiers, and one per capstone goal — earned when every prerequisite in its BFS closure is v1-mastered.</p>
+<p>Badges that accrue as you work through the notebook. Four threshold milestones, one per field for both v1 and hard tiers, and one per goal — earned when every concept the goal needs, directly or further back, is v1-mastered.</p>
 
 <div class="widget" id="w-achievements">
   <div class="hd"><div class="ttl">Ribbons</div><div class="hint" id="ach-hint">—</div></div>
@@ -279,7 +211,7 @@
 
 <section id="reset">
 <h2>5. Reset progress</h2>
-<p>Wipes every v1 and hard mastery across all concepts. This only touches <code>localStorage</code> in your browser — nothing leaves the page. There is no undo.</p>
+<p>Wipes every v1 and hard mastery across all concepts. This only touches the record kept in this browser — nothing leaves the page. There is no undo.</p>
 
 <div class="widget" id="w-reset">
   <div class="hd"><div class="ttl">Danger zone</div><div class="hint">confirms before wiping</div></div>
