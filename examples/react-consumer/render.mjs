@@ -1,7 +1,7 @@
 // render.mjs — POC entry point.
 // Proves the widget registry is framework-portable by rendering the
 // composition-explorer widget with React, using only the widget's JSON
-// schema and the params block from content/category-theory.json.
+// schema and its example params (widgets/composition-explorer/example.json).
 //
 // Node >= 20.  No bundler, no HTML parsing, no vanilla widget code.
 //
@@ -26,22 +26,11 @@ async function readJson(path) {
   return JSON.parse(text);
 }
 
-function findWidgetParams(content, sectionId, slug) {
-  const section = (content.sections || []).find((s) => s && s.id === sectionId);
-  if (!section) throw new Error(`section '${sectionId}' not found`);
-  const block = (section.blocks || []).find(
-    (b) => b && b.type === 'widget' && b.slug === slug,
-  );
-  if (!block) throw new Error(`widget block '${slug}' not found in section '${sectionId}'`);
-  return block.params;
-}
-
 async function main() {
   const schemaPath  = resolve(repoRoot, 'widgets', 'composition-explorer', 'schema.json');
-  const contentPath = resolve(repoRoot, 'content', 'category-theory.json');
+  const paramsPath  = resolve(repoRoot, 'widgets', 'composition-explorer', 'example.json');
 
-  const [schema, content] = await Promise.all([readJson(schemaPath), readJson(contentPath)]);
-  const params = findWidgetParams(content, 'cat', 'composition-explorer');
+  const [schema, params] = await Promise.all([readJson(schemaPath), readJson(paramsPath)]);
 
   const ajv = new Ajv2020({ allErrors: true, strict: false });
   addFormats(ajv);
@@ -81,8 +70,8 @@ async function main() {
 </head>
 <body>
 <p class="note">Rendered by <code>ReactDOMServer.renderToString</code> from only
-<code>widgets/composition-explorer/schema.json</code> and the <code>params</code>
-block in <code>content/category-theory.json</code> — no HTML parsing, no vanilla-JS
+<code>widgets/composition-explorer/schema.json</code> and its example
+<code>params</code> in <code>widgets/composition-explorer/example.json</code> — no HTML parsing, no vanilla-JS
 widget code. Static SSR; no client-side interactivity.</p>
 ${html}
 </body>

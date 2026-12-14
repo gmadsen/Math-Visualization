@@ -1,0 +1,77 @@
+{
+  "widgetId": "w-nat",
+  "svgId": "nt-svg",
+  "outputId": "nt-out",
+  "sliderFId": "nt-f",
+  "sliderFLabelId": "nt-f-lbl",
+  "playId": "nt-play",
+  "sliderPhiId": "nt-phi",
+  "sliderPhiLabelId": "nt-phi-lbl",
+  "title": "Naturality square — element trace",
+  "hint": "$F=\\text{Hom}(X,-)$ · $G=\\text{Hom}(Y,-)$ · $\\eta=u^*$ with $u(y)=x_1$",
+  "intro": "  <p class=\"small\" style=\"margin:4px 0 10px;color:var(--mute)\">\n    Each corner is a hom-set; <em>every little cell is one function in that hom-set</em>, with its label giving its values.\n    Pick a <span style=\"color:var(--yellow);font-weight:600\">yellow φ</span> in $\\text{Hom}(X,A)$ (click any top-left cell). Then watch it get chased two ways to $\\text{Hom}(Y,B)$:\n    the <span style=\"color:var(--blue);font-weight:600\">blue route</span> goes top-then-right ($F(f)$ then $\\eta_B$),\n    the <span style=\"color:var(--pink);font-weight:600\">pink route</span> goes left-then-bottom ($\\eta_A$ then $G(f)$).\n    Both arrows land on the <span style=\"color:var(--green);font-weight:600\">same green cell</span> — that equality, for every $\\varphi$ and every $f$, <em>is</em> naturality. Move the sliders and watch the endpoints jump together.\n  </p>",
+  "fLabel": "$f\\colon A\\to B$:",
+  "phiLabel": "$\\varphi\\in\\text{Hom}(X,A)$:",
+  "playLabel": "play",
+  "viewBox": "0 0 720 440",
+  "width": 720,
+  "height": 440,
+  "sectionComment": "",
+  "setA": [
+    "a₁",
+    "a₂",
+    "a₃"
+  ],
+  "setB": [
+    "b₁",
+    "b₂"
+  ],
+  "grids": {
+    "HXA": {
+      "x": 110,
+      "y": 66,
+      "cols": 3,
+      "rows": 3,
+      "cell": 34,
+      "title": "Hom(X, A)",
+      "colHdr": "φ(x₂) →",
+      "rowHdr": "φ(x₁) ↓"
+    },
+    "HXB": {
+      "x": 540,
+      "y": 83,
+      "cols": 2,
+      "rows": 2,
+      "cell": 34,
+      "title": "Hom(X, B)",
+      "colHdr": "ψ(x₂) →",
+      "rowHdr": "ψ(x₁) ↓"
+    },
+    "HYA": {
+      "x": 110,
+      "y": 330,
+      "cols": 3,
+      "rows": 1,
+      "cell": 34,
+      "title": "Hom(Y, A)",
+      "rowHdr": "ρ(y) →"
+    },
+    "HYB": {
+      "x": 540,
+      "y": 330,
+      "cols": 2,
+      "rows": 1,
+      "cell": 34,
+      "title": "Hom(Y, B)",
+      "rowHdr": "σ(y) →"
+    }
+  },
+  "initialFi": 3,
+  "initialPhii": 1,
+  "sliderFMin": 0,
+  "sliderFMax": 7,
+  "sliderFStep": 1,
+  "sliderPhiMin": 0,
+  "sliderPhiMax": 8,
+  "sliderPhiStep": 1
+}

@@ -1,0 +1,11 @@
+/* ABOUTME: Styles for the finite-sets figure engine js/widget-finsets.js (MVFinSets): focus ring and
+   ABOUTME: pointer for the dots a reader taps to edit a function. Linked only on pages that use it.
+   The hit circle is invisible but catches taps. */
+
+.mvfs-src { cursor: pointer; outline: none }
+.mvfs-ring { stroke: transparent; stroke-width: 2 }
+.mvfs-src:hover .mvfs-ring { stroke: var(--mute) }
+.mvfs-src:focus-visible .mvfs-ring { stroke: var(--yellow); stroke-width: 2.5 }
+/* A picked-up source and the elements it may go to. */
+.mvfs-elem.is-held .mvfs-ring { stroke: var(--yellow); stroke-width: 3 }
+.mvfs-src.is-target .mvfs-ring { stroke: var(--yellow); stroke-dasharray: 3 3 }

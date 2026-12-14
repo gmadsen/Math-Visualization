@@ -25,7 +25,7 @@
 
 import { test, describe, before } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { listRegisteredSlugs, loadInstances } from './lib/widget-instances.mjs';
@@ -75,11 +75,30 @@ function makeDom(libSrc) {
   // Load the runtime library by injecting a script tag with raw source.
   // Wrapping in an IIFE-ish runScripts via document.write would re-write the
   // body, so we use createElement instead.
-  const script = w.document.createElement('script');
-  script.textContent = libSrc;
-  w.document.head.appendChild(script);
+  for (const src of [].concat(libSrc)) {
+    const script = w.document.createElement('script');
+    script.textContent = src;
+    w.document.head.appendChild(script);
+  }
 
   return { dom, errors };
+}
+
+// Other runtimes a widget script calls into (e.g. proof-scrubber's asked steps
+// use MVTeach). The page template loads a runtime when the page names its
+// global; the harness applies the same rule to the one widget's script.
+const RUNTIMES = readdirSync(jsDir)
+  .filter((f) => /^widget-.*\.js$/.test(f))
+  .map((f) => {
+    const src = readFileSync(join(jsDir, f), 'utf8');
+    const m = src.match(/\b(?:global|window)\.(MV[A-Za-z]+)\s*=[^=]/);
+    return m ? { src, re: new RegExp(`\\b${m[1]}\\b`) } : null;
+  })
+  .filter(Boolean);
+
+function librariesFor(libSrc, scriptHtml) {
+  const extra = RUNTIMES.filter((r) => r.src !== libSrc && r.re.test(scriptHtml)).map((r) => r.src);
+  return [...extra, libSrc];
 }
 
 const slugs = listRegisteredSlugs();
@@ -103,7 +122,7 @@ for (const slug of slugs) {
         const markup = mod.renderMarkup(params);
         const scriptHtml = mod.renderScript(params);
 
-        const { dom, errors } = makeDom(libSrc);
+        const { dom, errors } = makeDom(librariesFor(libSrc, scriptHtml));
         const w = dom.window;
         const doc = w.document;
 

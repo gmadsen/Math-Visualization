@@ -1,0 +1,250 @@
+#!/usr/bin/env node
+// ABOUTME: Unit tests for the teaching-pattern runtimes: js/widget-teach.js (MVTeach), js/widget-finsets.js
+// ABOUTME: (MVFinSets) and the faded-worked-example `ask` steps of js/widget-proof-scrubber.js, run in jsdom.
+
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+
+const scriptsDir = dirname(fileURLToPath(import.meta.url));
+const repoRoot = join(scriptsDir, '..');
+const { JSDOM } = await import(pathToFileURL(join(scriptsDir, 'node_modules', 'jsdom', 'lib', 'api.js')).href);
+const src = (f) => readFileSync(join(repoRoot, 'js', f), 'utf8');
+
+function boot(...files) {
+  const dom = new JSDOM('<!doctype html><body><div id="h"></div><svg id="s" viewBox="0 0 400 300"><title>fig</title></svg></body>', { runScripts: 'outside-only' });
+  const w = dom.window;
+  for (const f of ['page-helpers.js', ...files]) w.eval(src(f));
+  return w;
+}
+const btns = (w, sel) => [...w.document.querySelectorAll(sel)];
+const visible = (b) => !b.hidden;
+
+test('commit: reveal is disabled until the reader commits; the answer is computed at reveal time', () => {
+  const w = boot('widget-teach.js');
+  let shown = null, hidden = 0, answer = 2;
+  const api = w.MVTeach.commit('#h', {
+    prompt: 'how many?',
+    options: [{ value: 1, label: 'one' }, { value: 2, label: 'two' }, { value: 3, label: 'three' }],
+    answer: () => answer,
+    explain: (a) => `it is ${a}`,
+    onReveal: (a, c) => { shown = [a, c]; },
+    onHide: () => { hidden++; },
+  });
+  const reveal = w.document.querySelector('.mv-commit-reveal');
+  assert.equal(reveal.disabled, true);
+  assert.equal(shown, null);
+  btns(w, '.mv-choice')[0].click();
+  assert.equal(reveal.disabled, false);
+  answer = 3; // the figure changed after the commit: the reveal must use the new state
+  reveal.click();
+  assert.deepEqual(shown, [3, 1]);
+  assert.equal(api.revealed, true);
+  const opts = btns(w, '.mv-choice');
+  assert.ok(opts[0].classList.contains('is-wrong'));
+  assert.ok(opts[2].classList.contains('is-answer'));
+  assert.match(opts[2].textContent, /answer/);
+  assert.match(w.document.querySelector('.mv-commit-out').textContent, /Not what you predicted\. it is 3/);
+  // picking after the reveal does nothing
+  opts[1].click();
+  assert.equal(api.committed, 1);
+  api.reset();
+  assert.equal(hidden, 1);
+  assert.equal(api.revealed, false);
+  assert.equal(w.document.querySelector('.mv-commit-reveal').disabled, true);
+});
+
+test('commit: "just show me" reveals without a commitment and says nothing about a prediction', () => {
+  const w = boot('widget-teach.js');
+  let got = 'unset';
+  w.MVTeach.commit('#h', { prompt: 'q', options: [{ value: 'a', label: 'a' }, { value: 'b', label: 'b' }], answer: () => 'b', explain: () => 'because', onReveal: (a, c) => { got = c; } });
+  const skip = btns(w, '.mv-linkbtn').find((b) => /show me/.test(b.textContent));
+  assert.ok(visible(skip));
+  skip.click();
+  assert.equal(got, null);
+  assert.equal(w.document.querySelector('.mv-commit-out').textContent, 'because');
+});
+
+test('commit: a figure gesture can be the commitment (no options)', () => {
+  const w = boot('widget-teach.js');
+  const api = w.MVTeach.commit('#h', { prompt: 'tap the elements', commitHint: 'tap dots', answer: () => 'a,b', explain: () => '', describe: (v) => `you chose ${v}` });
+  assert.equal(w.document.querySelector('.mv-commit-reveal').disabled, true);
+  api.commit('a,b');
+  assert.equal(w.document.querySelector('.mv-commit-out').textContent, 'you chose a,b');
+  api.reveal();
+  assert.ok(w.document.querySelector('.mv-commit').classList.contains('is-right'));
+});
+
+test('targets: verdicts come from the check on the current state, with the reason when unmet', () => {
+  const w = boot('widget-teach.js');
+  const st = { n: 0 };
+  const api = w.MVTeach.targets('#h', {
+    state: () => st,
+    targets: [
+      { goal: 'make n = 2', check: (s) => s.n === 2 || `n is ${s.n}`, why: 'two it is' },
+      { goal: 'make n negative', check: () => 'n cannot go below 0', impossible: true, why: 'n counts things' },
+    ],
+  });
+  const status = () => w.document.querySelector('.mv-targets-status').textContent;
+  assert.match(status(), /Not yet: n is 0/);
+  st.n = 2; api.update();
+  assert.match(status(), /Done\. two it is/);
+  assert.deepEqual(api.done, [true, false]);
+  const next = w.document.querySelector('.mv-targets-next');
+  assert.ok(visible(next));
+  next.click();
+  assert.equal(api.index, 1);
+  assert.match(status(), /Not yet: n cannot go below 0/);
+  btns(w, '.mv-linkbtn').find((b) => /impossible/.test(b.textContent)).click();
+  assert.match(status(), /Right: it cannot be done\. n counts things/);
+});
+
+test('targets: calling a possible goal impossible is answered, not accepted', () => {
+  const w = boot('widget-teach.js');
+  const st = { n: 0 };
+  w.MVTeach.targets('#h', { state: () => st, targets: [{ goal: 'g', check: (s) => s.n === 1 || 'n is not 1', hint: 'add one' }] });
+  btns(w, '.mv-linkbtn').find((b) => /impossible/.test(b.textContent)).click();
+  assert.match(w.document.querySelector('.mv-targets-status').textContent, /It can be done\. add one Now: n is not 1/);
+});
+
+test('targets: an impossible goal whose check passes, or a check returning false, is a bug and throws', () => {
+  const w = boot('widget-teach.js');
+  assert.throws(() => w.MVTeach.targets('#h', { state: () => 0, targets: [{ goal: 'g', check: () => true, impossible: true }] }), /marked impossible/);
+  assert.throws(() => w.MVTeach.targets('#h', { state: () => 0, targets: [{ goal: 'g', check: () => false }] }), /must return true or a non-empty string/);
+});
+
+test('targets: onSelect runs after the new goal is checked, so a redraw shows that goal\'s marks', () => {
+  const w = boot('widget-teach.js');
+  const log = [];
+  const api = w.MVTeach.targets('#h', {
+    state: () => null,
+    targets: [
+      { goal: 'a', check: () => { log.push('check a'); return true; }, why: '' },
+      { goal: 'b', setup: () => log.push('setup b'), check: () => { log.push('check b'); return 'no'; }, why: '' },
+    ],
+    onSelect: (i) => log.push('draw ' + i),
+  });
+  log.length = 0;
+  api.select(1);
+  assert.deepEqual(log, ['setup b', 'check b', 'draw 1']);
+});
+
+test('boundary: records the crossing once and keeps it after returning inside', () => {
+  const w = boot('widget-teach.js');
+  const st = { x: 1 };
+  const api = w.MVTeach.boundary('#h', { label: 'P', state: () => st, value: (s) => s.x, check: (s) => s.x <= 3 || `x = ${s.x} > 3` });
+  let r = api.update();
+  assert.equal(r.ok, true);
+  st.x = 3; api.update();
+  st.x = 4; r = api.update();
+  assert.equal(r.ok, false);
+  assert.equal(r.firstBad, 4);
+  assert.equal(r.lastGood, 3);
+  st.x = 6; r = api.update();
+  assert.equal(r.firstBad, 4, 'pushing further does not move the mark');
+  assert.equal(w.document.querySelector('.mv-boundary').dataset.state, 'fails');
+  st.x = 2; api.update();
+  assert.match(w.document.querySelector('.mv-boundary-msg').textContent, /Broke between 3 and 4: x = 4 > 3/);
+});
+
+test('contrast: one draw function paints every pane and the pane titles survive a redraw', () => {
+  const w = boot('widget-teach.js');
+  let k = 0;
+  const api = w.MVTeach.contrast('#h', {
+    viewBox: '0 0 100 100',
+    cases: [{ label: 'left', v: 1 }, { label: 'right', v: 2 }],
+    draw: (g, c) => { const t = w.document.createElementNS('http://www.w3.org/2000/svg', 'text'); t.textContent = String(c.v * k); g.appendChild(t); },
+    caption: (c) => `case ${c.v}`,
+  });
+  k = 5; api.redraw();
+  const panes = btns(w, '.mv-contrast-pane');
+  assert.equal(panes.length, 2);
+  assert.equal(panes[1].querySelector('g text').textContent, '10');
+  assert.equal(panes[0].querySelector('svg > title').textContent, 'left');
+  assert.equal(panes[1].querySelector('.mv-contrast-cap').textContent, 'case 2');
+});
+
+test('finsets: tap a source element, then its new image; keyboard does the same; the <title> survives', () => {
+  const w = boot('widget-finsets.js');
+  const svg = w.document.getElementById('s');
+  const edits = [];
+  const fig = w.MVFinSets.figure(svg, {
+    sets: { A: { x: 60, y: 40, elems: ['a', 'b'], anchor: 'right' }, B: { x: 260, y: 40, elems: ['1', '2', '3'], anchor: 'left' } },
+    maps: [{ id: 'f', from: 'A', to: 'B', values: [0, 2], editable: true, label: 'f' }],
+    onEdit: (m, i, v) => edits.push([m, i, v]),
+  });
+  fig.draw();
+  const key = (k) => svg.querySelector(`[data-key="${k}"]`);
+  const click = (k) => key(k).dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
+  assert.equal(svg.querySelectorAll('path.mvfs-arrow').length, 2);
+  assert.match(key('A:1').getAttribute('aria-label'), /f sends b to 3/);
+  assert.equal(key('B:0'), null, 'targets are inert until a source is picked up');
+  click('A:1');
+  assert.deepEqual(JSON.parse(JSON.stringify(fig.held)), { set: 'A', i: 1 });
+  assert.match(key('B:0').getAttribute('aria-label'), /set f of b to 1/);
+  click('B:0');
+  assert.deepEqual(fig.values('f'), [0, 0]);
+  assert.equal(fig.held, null);
+  key('A:0').dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+  key('B:1').dispatchEvent(new w.KeyboardEvent('keydown', { key: ' ', bubbles: true }));
+  assert.deepEqual(fig.values('f'), [1, 0]);
+  assert.deepEqual(edits, [['f', 1, 0], ['f', 0, 1]]);
+  click('A:0'); click('A:0');
+  assert.equal(fig.held, null, 'tapping the picked element again puts it down');
+  assert.equal(svg.querySelector('title').textContent, 'fig');
+});
+
+test('finsets: with two editable maps out of one set, the target set decides which map changes', () => {
+  const w = boot('widget-finsets.js');
+  const svg = w.document.getElementById('s');
+  const fig = w.MVFinSets.figure(svg, {
+    sets: { C: { x: 200, y: 40, elems: ['c'] }, A: { x: 60, y: 40, elems: ['a1', 'a2'] }, B: { x: 340, y: 40, elems: ['b1', 'b2'] } },
+    maps: [{ id: 'f', from: 'C', to: 'A', values: [0], editable: true }, { id: 'g', from: 'C', to: 'B', values: [0], editable: true }],
+  });
+  fig.draw();
+  const click = (k) => svg.querySelector(`[data-key="${k}"]`).dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
+  click('C:0'); click('B:1');
+  assert.deepEqual([fig.values('f'), fig.values('g')], [[0], [1]]);
+  click('C:0'); click('A:1');
+  assert.deepEqual([fig.values('f'), fig.values('g')], [[1], [1]]);
+});
+
+test('finsets: a value of -1 draws no arrow', () => {
+  const w = boot('widget-finsets.js');
+  const svg = w.document.getElementById('s');
+  const fig = w.MVFinSets.figure(svg, {
+    sets: { A: { x: 60, y: 40, elems: ['a', 'b'] }, B: { x: 260, y: 40, elems: ['1'], row: true } },
+    maps: [{ id: 'f', from: 'A', to: 'B', values: [-1, 0] }],
+  });
+  fig.draw();
+  assert.equal(svg.querySelectorAll('path.mvfs-arrow').length, 1);
+});
+
+test('proof-scrubber ask: an asked step is withheld and blocks navigation until answered', () => {
+  const w = boot('widget-teach.js', 'widget-proof-scrubber.js');
+  const api = w.MVProofScrubber.init('#h', {
+    steps: [
+      { title: 'given', body: 'first body', svgInner: '<circle id="c0"/>' },
+      { title: 'next', body: 'second body', svgInner: '<circle id="c1"/>', ask: { prompt: 'what next?', options: ['x', 'y'], answer: 1, why: 'because y' } },
+      { title: 'end', body: 'third body' },
+    ],
+  });
+  api.setStep(2);
+  assert.equal(api.step, 1, 'cannot pass the unanswered step');
+  const body = () => w.document.querySelector('.ps-step-body').textContent;
+  assert.equal(body(), '');
+  assert.match(w.document.querySelector('.ps-ask-q').textContent, /what next\?/);
+  assert.ok(w.document.querySelector('#c0'), 'diagram shows the previous step');
+  assert.equal(w.document.querySelector('#c1'), null);
+  btns(w, '.mv-choice')[0].click();
+  assert.match(body(), /second body/);
+  assert.match(w.document.querySelector('.ps-ask .ps-why').textContent, /because y/);
+  assert.ok(w.document.querySelector('#c1'));
+  const marked = btns(w, '.mv-choice');
+  assert.ok(marked[0].classList.contains('is-wrong'));
+  assert.ok(marked[1].classList.contains('is-answer'));
+  api.setStep(2);
+  assert.equal(api.step, 2);
+});

@@ -106,6 +106,7 @@ const STEPS = [
   { name: 'widget-renderers', script: 'test-widget-renderers.mjs', fix: false },
   { name: 'widget-hydration', script: 'test-widget-hydration.mjs', fix: false },
   { name: 'gesture-engines', script: 'test-gesture-engines.mjs', fix: false },
+  { name: 'teach-patterns-unit', script: 'test-teach-patterns.mjs', fix: false },
   { name: 'multi-iife-split', script: 'test-multi-iife-split.mjs', fix: false },
   { name: 'html-walk',  script: 'test-html-walk.mjs',           fix: false },
   { name: 'json-block-writer-unit', script: 'test-json-block-writer.mjs', fix: false },

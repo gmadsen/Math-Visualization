@@ -1,0 +1,82 @@
+/* ABOUTME: Styles for the teaching-pattern panels built by js/widget-teach.js (MVTeach): commit-then-
+   ABOUTME: reveal, goal lists, boundary indicator, contrasting panes. Linked only on pages that use it.
+   Colours are palette and role tokens only, so all three themes restate them.
+   Every button is at least 2.25rem tall so it stays a comfortable touch target. */
+
+.mv-commit, .mv-targets, .mv-boundary {
+  border: 1px solid var(--line); border-radius: 8px; background: var(--panel2);
+  padding: .6rem .75rem; margin: .5rem 0; font-size: .95rem; color: var(--ink);
+}
+.mv-commit-q, .mv-targets-goal { color: var(--heading); margin-bottom: .45rem; line-height: 1.45 }
+.mv-commit-hint { color: var(--mute); font-size: .9rem; margin-bottom: .4rem }
+.mv-targets-label { color: var(--mute); font-size: .88rem }
+
+.mv-choices { display: flex; flex-wrap: wrap; gap: .45rem; margin: .2rem 0 .5rem }
+.mv-choice, .mv-commit-reveal, .mv-targets-next, .mv-target-tab {
+  min-height: 2.25rem; min-width: 2.25rem; padding: .3rem .75rem;
+}
+.mv-choice { display: inline-flex; align-items: center; gap: .45rem }
+.mv-choice.is-picked { border-color: var(--yellow); background: var(--tint-yellow); box-shadow: inset 0 0 0 1px var(--yellow) }
+.mv-choice.is-answer { border-color: var(--green); background: var(--ok-bg); color: var(--ok-ink) }
+.mv-choice.is-wrong { border-color: var(--pink); background: var(--bad-bg); color: var(--bad-ink) }
+.mv-choice:disabled { opacity: 1; color: var(--mute); cursor: default }
+.mv-choice-tag { font-size: .82rem }
+.mv-choice-tag:empty { display: none }
+
+.mv-commit-acts, .mv-targets-acts { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center }
+.mv-commit-reveal { border-color: var(--yellow) }
+.mv-commit-reveal:disabled { border-color: var(--line); color: var(--mute); cursor: default }
+/* A secondary action drawn as a link but still a full-size button target. */
+.mv-linkbtn {
+  background: none; border: 0; color: var(--blue); text-decoration: underline;
+  text-underline-offset: 3px; min-height: 2.25rem; padding: .3rem .4rem;
+}
+.mv-linkbtn:hover { background: var(--hover) }
+.mv-commit-out:not(:empty), .mv-targets-status { margin-top: .45rem; line-height: 1.5 }
+.mv-commit.is-right .mv-commit-out strong { color: var(--green-soft) }
+.mv-commit.is-wrong .mv-commit-out strong { color: var(--pink-soft) }
+
+.mv-targets-tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .5rem }
+.mv-target-tab { font-size: .88rem }
+.mv-target-tab.is-done:not(.active) { border-color: var(--green); color: var(--green-soft) }
+.mv-targets-now { color: var(--ink) }
+.mv-targets[data-state="met"] .mv-targets-status strong,
+.mv-targets[data-state="conceded"] .mv-targets-status strong { color: var(--green-soft) }
+.mv-targets[data-state="met"] { border-color: var(--green) }
+
+.mv-boundary { display: flex; flex-wrap: wrap; gap: .5rem .75rem; align-items: baseline }
+.mv-boundary-pill {
+  display: inline-block; border-radius: 999px; padding: .15rem .65rem; font-weight: 600;
+  border: 1px solid var(--green); background: var(--ok-bg); color: var(--ok-ink);
+}
+.mv-boundary[data-state="fails"] .mv-boundary-pill { border-color: var(--pink); background: var(--bad-bg); color: var(--bad-ink) }
+.mv-boundary-msg { color: var(--ink); line-height: 1.45 }
+.mv-boundary-mark { color: var(--mute) }
+
+/* Contrasting cases: panes side by side keep the comparison in one glance,
+   but on a phone two panes would shrink their labels below 11 px, so there
+   they stack (the marked differences still carry the comparison). */
+.mv-contrast { display: grid; grid-template-columns: repeat(var(--mv-panes, 2), minmax(0, 1fr)); gap: .6rem; margin: .4rem 0 }
+.mv-contrast-pane { margin: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--panel2); padding: .4rem .5rem }
+.mv-contrast-label { color: var(--heading); font-weight: 600; text-align: center; margin-bottom: .2rem }
+.mv-contrast-cap { color: var(--ink); font-size: .9rem; text-align: center; min-height: 1.4em }
+.mv-contrast-pane svg { display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto }
+@media (max-width: 560px) { .mv-contrast { grid-template-columns: minmax(0, 1fr) } }
+/* The mark a widget puts on what differs between the panes. */
+svg .mv-diff { fill: none; stroke: var(--pink); stroke-width: 2; stroke-dasharray: 5 3 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .mv-choice, .mv-target-tab { transition: background-color .15s, border-color .15s }
+}
+
+/* Faded worked example: MVProofScrubber's asked steps reuse the choices row. */
+.ps-ask:not(:empty) { margin-top: .6rem; padding: 0 .2rem }
+.ps-ask-q { color: var(--heading); margin: .2rem 0 .4rem }
+.ps-why { color: var(--mute); margin: .4rem 0 0 }
+
+/* Tappable marks a widget draws in its own SVG (objects, arrows, cells):
+   give the <g> class "mv-hit" and a child with class "mv-ring", and keyboard
+   focus shows as a ring instead of the browser's box outline. */
+svg .mv-hit { cursor: pointer; outline: none }
+svg .mv-hit .mv-ring { stroke: transparent; fill: none }
+svg .mv-hit:focus-visible .mv-ring { stroke: var(--yellow); stroke-width: 3 }
