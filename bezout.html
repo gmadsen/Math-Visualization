@@ -850,7 +850,7 @@ where $I_P(C,D)$ is the intersection multiplicity defined in §3. In particular,
 
 <div class="widget" id="w-cubic">
   <div class="hd"><div class="ttl">Chord–tangent on a cubic</div><div class="hint">move the two points; Bezout forces the third</div></div>
-  <svg id="cu-svg" viewBox="0 0 620 360" width="620" height="360" role="img" aria-label="Chord–tangent on a cubic"></svg>
+  <svg id="cu-svg" viewBox="0 0 620 420" width="620" height="420" role="img" aria-label="Chord–tangent on a cubic"></svg>
   <div class="row">
     <label for="cu-xp">$x_P =$</label>
     <input id="cu-xp" type="range" min="-1.5" max="2.5" step="0.02" value="-0.8">
@@ -872,7 +872,8 @@ where $I_P(C,D)$ is the intersection multiplicity defined in §3. In particular,
   const xp=$('#cu-xp'), xq=$('#cu-xq'), bp=$('#cu-bp'), bq=$('#cu-bq');
   const xpv=$('#cu-xpv'), xqv=$('#cu-xqv');
   const svg=$('#cu-svg'), out=$('#cu-out');
-  const W=620,H=360,cx=180,cy=180,S=70;
+  // S fits the curve's highest point on the sliders' range, y = √f(2.5) ≈ 3.76.
+  const W=620,H=420,cx=200,cy=210,S=52;
   // curve: y^2 = x^3 - x + 1 (smooth elliptic)
   function f(x){ return x*x*x - x + 1; }
   function y_of(x, branch){
@@ -921,8 +922,10 @@ where $I_P(C,D)$ is the intersection multiplicity defined in §3. In particular,
     const P=[cx+xP*S, cy-yP*S], Q=[cx+xQ*S, cy-yQ*S];
     svg.appendChild(SVG('circle',{cx:P[0],cy:P[1],r:6,fill:'var(--yellow)',stroke:'#fff','stroke-width':1}));
     svg.appendChild(SVG('circle',{cx:Q[0],cy:Q[1],r:6,fill:'var(--yellow)',stroke:'#fff','stroke-width':1}));
-    svg.appendChild(SVG('text',{x:P[0]+10,y:P[1]-10,'font-size':12,fill:'var(--yellow)'})).textContent='P';
-    svg.appendChild(SVG('text',{x:Q[0]+10,y:Q[1]-10,'font-size':12,fill:'var(--yellow)'})).textContent='Q';
+    // A point near the top edge is labelled below itself.
+    const lblY = (pt) => pt[1] < 22 ? pt[1]+20 : pt[1]-10;
+    svg.appendChild(SVG('text',{x:P[0]+10,y:lblY(P),'font-size':12,fill:'var(--yellow)'})).textContent='P';
+    svg.appendChild(SVG('text',{x:Q[0]+10,y:lblY(Q),'font-size':12,fill:'var(--yellow)'})).textContent='Q';
 
     let slope, inter, xR, yR;
     if(Math.abs(xP - xQ) < 1e-3){
@@ -941,8 +944,13 @@ where $I_P(C,D)$ is the intersection multiplicity defined in §3. In particular,
     const xL=-2.2, xH=2.8;
     svg.appendChild(SVG('line',{x1:cx+xL*S,y1:cy-(slope*xL+inter)*S,x2:cx+xH*S,y2:cy-(slope*xH+inter)*S,
       stroke:'var(--pink)','stroke-width':1.6}));
-    svg.appendChild(SVG('circle',{cx:cx+xR*S,cy:cy-yR*S,r:6,fill:'var(--green)',stroke:'#fff','stroke-width':1.2}));
-    svg.appendChild(SVG('text',{x:cx+xR*S+10,y:cy-yR*S-10,'font-size':12,fill:'var(--green)'})).textContent='R = −(P + Q)';
+    // Near a vertical chord R runs far off; it then waits hollow at the frame's edge.
+    const Rx = cx+xR*S, Ry = cy-yR*S, mg = 12;
+    const Rq = [Math.max(mg, Math.min(W-mg, Rx)), Math.max(mg, Math.min(H-mg, Ry))];
+    const Rin = Rq[0] === Rx && Rq[1] === Ry;
+    svg.appendChild(SVG('circle',{cx:Rq[0],cy:Rq[1],r:6,fill:Rin ? 'var(--green)' : 'none',stroke:Rin ? '#fff' : 'var(--green)','stroke-width':Rin ? 1.2 : 2}));
+    const Rend = Rq[0] > W - 120;
+    svg.appendChild(SVG('text',{x:Rq[0] + (Rend ? -10 : 10),y:Rq[1] + (Rq[1] < 30 ? 22 : -10),'font-size':12,fill:'var(--green)','text-anchor':Rend ? 'end' : 'start'})).textContent = Rin ? 'R = −(P + Q)' : 'R is off the plot';
 
     msg = `P = (${xP.toFixed(3)}, ${yP.toFixed(3)})\n`
         + `Q = (${xQ.toFixed(3)}, ${yQ.toFixed(3)})\n`

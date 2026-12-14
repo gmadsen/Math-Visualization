@@ -677,6 +677,8 @@ function mod(a,n){return ((a%n)+n)%n}
     svg.appendChild(SVG('line',{x1:cx,y1:0,x2:cx,y2:H,stroke:'#3a4558'}));
     for(let i=-5;i<=5;i++){if(i===0) continue;
       const t=SVG('text',{x:tx(i),y:cy+14,'font-size':10,'text-anchor':'middle',fill:'#6c7787'});t.textContent=i;svg.appendChild(t);
+      // The frame is shorter than it is wide: y runs only to ±3.7.
+      if(Math.abs(i) > 3) continue;
       const t2=SVG('text',{x:cx+6,y:ty(i)+4,'font-size':10,fill:'#6c7787'});t2.textContent=i;svg.appendChild(t2);
     }
   }
@@ -686,8 +688,10 @@ function mod(a,n){return ((a%n)+n)%n}
     // sample on a grid, use marching squares-ish: draw a line where sign changes on a cell edge
     const N=220;
     const step = W/N;
+    // Rows only as far down as the frame goes (H < W).
+    const NJ = Math.ceil(H/step);
     const vals = new Float32Array((N+1)*(N+1));
-    for(let j=0;j<=N;j++){
+    for(let j=0;j<=NJ;j++){
       for(let i=0;i<=N;i++){
         const x = xfromPx(i*step);
         const y = yfromPx(j*step);
@@ -695,7 +699,7 @@ function mod(a,n){return ((a%n)+n)%n}
       }
     }
     const path = [];
-    for(let j=0;j<N;j++){
+    for(let j=0;j<NJ;j++){
       for(let i=0;i<N;i++){
         const a = vals[j*(N+1)+i];
         const b = vals[j*(N+1)+i+1];

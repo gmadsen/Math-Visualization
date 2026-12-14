@@ -175,12 +175,20 @@ window.MVKatexMacros={
     ctxt.textContent='div(s_λ), d='+d; svg.appendChild(ctxt);
     // Right panel: linear combination
     const px0 = 530;
-    const eq = SVG('text',{x:px0,y:36,'font-size':12,fill:'var(--ink)'});
-    eq.textContent='s_λ = ' + coeffs.map((c,i)=>(c>=0&&i>0?'+':'')+c.toFixed(2)+'·s_'+i).join(''); svg.appendChild(eq);
-    const dimLine = SVG('text',{x:px0,y:60,'font-size':11,fill:'var(--mute)'});
+    // Two terms a line, so the combination stays within the 190 units right of px0.
+    const sub = (n) => String(n).replace(/\d/g, (c) => '₀₁₂₃₄₅₆₇₈₉'[c]);
+    const terms = coeffs.map((c,i)=>(c>=0&&i>0?'+':'')+c.toFixed(2)+'·s'+sub(i));
+    const eqLines = [];
+    for(let i=0;i<terms.length;i+=2) eqLines.push((i ? '    ' : 's_λ = ') + terms.slice(i, i+2).join(' '));
+    eqLines.forEach((s, k) => {
+      const eq = SVG('text',{x:px0,y:36+k*17,'font-size':12,fill:'var(--ink)'});
+      eq.textContent = s; svg.appendChild(eq);
+    });
+    const yb = 36 + (eqLines.length-1)*17;
+    const dimLine = SVG('text',{x:px0,y:yb+24,'font-size':11,fill:'var(--mute)'});
     dimLine.textContent='dim V = '+r1+',  r = '+(r1-1)+',  deg div(s_λ) = '+d; svg.appendChild(dimLine);
-    const noBP = SVG('text',{x:px0,y:80,'font-size':11,fill:'var(--green)'});
-    noBP.textContent= r1>=2 ? '(base locus: empty — defines φ: C → ℙ^'+(r1-1)+')' : '(r=0: |D| is a point — no map)'; svg.appendChild(noBP);
+    const noBP = SVG('text',{x:px0,y:yb+44,'font-size':11,fill:'var(--green)'});
+    noBP.textContent= r1>=2 ? '(base-point free: φ: C → ℙ'+String(r1-1).replace(/\d/g, (c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c])+')' : '(r=0: |D| is a point — no map)'; svg.appendChild(noBP);
     dimVal.textContent='r+1 = '+r1;
     lamVal.textContent='λ = '+lam.toFixed(2);
     out.textContent =

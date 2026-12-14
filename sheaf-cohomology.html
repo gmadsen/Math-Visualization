@@ -1548,7 +1548,8 @@ is an equalizer for every étale cover. The derived functors of $\Gamma$ on this
       svg.appendChild(lg);
     } else {
       // n = 3: just list
-      const colW = 120, rowH = 24;
+      // 8 columns of 22-unit rows: the 84 monomials of n = 3, d = 6 end at y = 310.
+      const colW = 96, rowH = 22;
       const cols = Math.floor((W-40)/colW);
       for(let i=0;i<mons.length;i++){
         const col = i % cols, row = Math.floor(i / cols);
