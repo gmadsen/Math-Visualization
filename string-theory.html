@@ -162,10 +162,11 @@ window.MVKatexMacros={
   }
   function render(){
     while(svg.firstChild) svg.removeChild(svg.firstChild);
-    const O = project([60, 270, 0]);
-    const X = project([200, 270, 0]);
-    const Y = project([60, 100, 0]);
-    const Z = project([60, 270, 200]);
+    // Axis origin at x = 110: the oblique projection shifts the time axis 90 left, and from x = 60 its tip and label left the frame.
+    const O = project([110, 270, 0]);
+    const X = project([250, 270, 0]);
+    const Y = project([110, 100, 0]);
+    const Z = project([110, 270, 200]);
     drawArrow(svg, O, X, {color:'var(--mute)', markerId:'ws-ax-x', width:1, pad1:0, pad2:6});
     drawArrow(svg, O, Y, {color:'var(--mute)', markerId:'ws-ax-y', width:1, pad1:0, pad2:6});
     drawArrow(svg, O, Z, {color:'var(--mute)', markerId:'ws-ax-z', width:1, pad1:0, pad2:6});

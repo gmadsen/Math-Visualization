@@ -951,16 +951,27 @@ $$|k\cdot\omega| \;\ge\; \frac{\gamma}{|k|^\tau} \quad\text{for all }0\ne k\in\m
   function draw(){
     while(svg.firstChild) svg.removeChild(svg.firstChild);
     const amp = +ampSlider.value;
+    // Halo amplitude in AU: the slider's 0.02–0.2 maps to 75 000–750 000 km, the scale of
+    // real halo orbits (JWST ≈ 8×10⁵ km). Read as AU directly, it drew orbits 10⁷ km
+    // across, far larger than L₁'s distance from Earth and off the frame.
+    const haloAU = amp * 0.025;
     const Ls = lagrangeColl(mu);
     const x_origin_view = mode === "L4" ? 0 : (1 - mu);
     const earthScreenX = (1-mu - x_origin_view) * SCALE * 50;
     const sunScreenX = (-mu - x_origin_view) * SCALE * 50;
     const view_scale = mode === "L4" ? 0.4 : 50;
 
-    svg.appendChild(SVG("circle",{cx: (-mu - x_origin_view)*SCALE*view_scale, cy:0, r:8, fill:"var(--yellow)"}));
+    const sunX = (-mu - x_origin_view)*SCALE*view_scale;
+    if(sunX > -190){
+      svg.appendChild(SVG("circle",{cx: sunX, cy:0, r:8, fill:"var(--yellow)"}));
+      const tSun = SVG("text",{x:sunX - 14, y:-12,"font-size":11,fill:"var(--mute)"});
+      tSun.textContent = "Sun"; svg.appendChild(tSun);
+    } else {
+      // Zoomed in on Earth, the Sun is ~16 000 px to the left: point to it from the edge.
+      const tSun = SVG("text",{x:-192, y:-8,"font-size":11,fill:"var(--yellow)"});
+      tSun.textContent = "← Sun (1 AU)"; svg.appendChild(tSun);
+    }
     svg.appendChild(SVG("circle",{cx: (1-mu - x_origin_view)*SCALE*view_scale, cy:0, r:5, fill:"var(--cyan)"}));
-    const tSun = SVG("text",{x:(-mu - x_origin_view)*SCALE*view_scale - 14, y:-12,"font-size":11,fill:"var(--mute)"});
-    tSun.textContent = "Sun"; svg.appendChild(tSun);
     const tEarth = SVG("text",{x:(1-mu - x_origin_view)*SCALE*view_scale + 8, y:-10,"font-size":11,fill:"var(--mute)"});
     tEarth.textContent = "Earth"; svg.appendChild(tEarth);
 
@@ -987,8 +998,8 @@ $$|k\cdot\omega| \;\ge\; \frac{\gamma}{|k|^\tau} \quad\text{for all }0\ne k\in\m
     } else {
       for(let k=0;k<=NPTS;k++){
         const phase = (k/NPTS)*2*Math.PI;
-        const A_x = amp * SCALE * view_scale * 0.6;
-        const A_y = amp * SCALE * view_scale * 1.4;
+        const A_x = haloAU * SCALE * view_scale * 0.6;
+        const A_y = haloAU * SCALE * view_scale * 1.4;
         const x = centerX + A_x*Math.cos(phase);
         const y = centerY + A_y*Math.sin(phase);
         d += (k===0?"M":"L") + x.toFixed(2) + " " + y.toFixed(2) + " ";
@@ -1002,12 +1013,12 @@ $$|k\cdot\omega| \;\ge\; \frac{\gamma}{|k|^\tau} \quad\text{for all }0\ne k\in\m
       sx = centerX + amp*SCALE*view_scale*1.5*Math.cos(phase);
       sy = centerY + amp*SCALE*view_scale*0.6*Math.sin(phase);
     } else {
-      sx = centerX + amp*SCALE*view_scale*0.6*Math.cos(phase);
-      sy = centerY + amp*SCALE*view_scale*1.4*Math.sin(phase);
+      sx = centerX + haloAU*SCALE*view_scale*0.6*Math.cos(phase);
+      sy = centerY + haloAU*SCALE*view_scale*1.4*Math.sin(phase);
     }
     svg.appendChild(SVG("circle",{cx:sx, cy:sy, r:3.5, fill:"var(--violet)", stroke:"#fff","stroke-width":0.8}));
 
-    const realKm = mode === "L4" ? "small-amplitude tadpole libration (≲83° stays tadpole; beyond ≈83° becomes a horseshoe)" : `amplitude ≈ ${(amp*1.496e8).toFixed(0)} km`;
+    const realKm = mode === "L4" ? "small-amplitude tadpole libration (≲83° stays tadpole; beyond ≈83° becomes a horseshoe)" : `amplitude ≈ ${Math.round(haloAU*1.496e8).toLocaleString('en-US')} km`;
     readout.textContent = `${label} ${mode==="L4"?"tadpole libration":"halo orbit"}  ${realKm}  (μ = m_Earth/(m_Sun+m_Earth) = 3.0×10⁻⁶)`;
   }
 
