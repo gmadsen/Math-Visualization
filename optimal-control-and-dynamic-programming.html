@@ -882,9 +882,12 @@ $$u^* \;=\; \frac{\mu - r}{\gamma\,\sigma^2},\qquad c^* = \text{constant fractio
     svg.appendChild(SVG("text",{x:origin,y:lineY+18,"text-anchor":"middle","font-size":10,fill:"var(--mute)"})).textContent = "0";
     // map Acl to the line: pad out range to [-3, 3]
     const scale = ((W-padR-10) - (padL+10))/6; // 6 units wide
-    const polX = origin + Acl*scale;
-    svg.appendChild(SVG("circle",{cx:polX,cy:lineY,r:5,fill:"var(--pink)"}));
-    svg.appendChild(SVG("text",{x:polX,y:lineY-8,"text-anchor":"middle","font-size":10,fill:"var(--pink)"})).textContent = `A_cl = ${Acl.toFixed(3)}`;
+    // A pole past ±3 (small R gives A − K ≈ −10) sits at the line's end as a hollow marker.
+    const onLine = Math.abs(Acl) <= 3;
+    const polX = origin + Math.max(-3, Math.min(3, Acl))*scale;
+    svg.appendChild(SVG("circle",{cx:polX,cy:lineY,r:5,fill:onLine?"var(--pink)":"none",stroke:"var(--pink)","stroke-width":1.5}));
+    const anc = polX < padL+90 ? "start" : polX > W-padR-90 ? "end" : "middle";
+    svg.appendChild(SVG("text",{x:polX + (anc==="start"?-6:anc==="end"?6:0),y:lineY-8,"text-anchor":anc,"font-size":11,fill:"var(--pink)"})).textContent = `A − K = ${Acl.toFixed(3)}${onLine ? "" : " (off the line)"}`;
     out.textContent = `Riccati root P̄ = ${Pbar.toFixed(4)}    feedback gain K = P̄/R = ${(Pbar/R).toFixed(4)}    closed-loop pole A_cl = A − K = ${Acl.toFixed(4)}    (stable iff A_cl < 0)`;
   }
   aS.addEventListener("input", render);

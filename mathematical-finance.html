@@ -607,7 +607,8 @@ $$\boxed{\;\pi^* \;=\; \frac{\mu - r}{\gamma\,\sigma^2}\;}$$
     if(piMin<1 && piMax>1){
       const y1ref=Y(1);
       svg.appendChild(SVG('line',{x1:xL,y1:y1ref,x2:xR,y2:y1ref,stroke:'var(--mute)','stroke-dasharray':'1 3'}));
-      const t=SVG('text',{x:xR+2,y:y1ref+4,'font-size':10,fill:'var(--mute)'}); t.textContent='π=1 (fully invested)'; svg.appendChild(t);
+      // Inside the plot's right end: past xR it ran off the frame.
+      const t=SVG('text',{x:xR-4,y:y1ref-4,'font-size':11,fill:'var(--mute)','text-anchor':'end'}); t.textContent='π = 1 (fully invested)'; svg.appendChild(t);
     }
     // curve
     let d='';
