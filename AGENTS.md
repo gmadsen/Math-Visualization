@@ -38,7 +38,7 @@ Scaffolders for the two common "add a new thing" flows: [`scripts/new-topic.mjs 
 
 An interactive graduate-mathematics notebook in the spirit of 3Blue1Brown for aesthetic and Brilliant.org for pedagogy:
 
-- Each topic is one static HTML page rendered from `content/<topic>.json` by a shared template; pages share `css/` and `js/` files and load KaTeX from a CDN. No framework, no runtime build step: after `rebuild.mjs --build-outputs` the repo works from a static server or by double-clicking (`file://`).
+- Each topic is one static HTML page rendered from `content/<topic>.json` by a shared template; pages share `css/` and `js/` files and load KaTeX from a CDN. Today that is hand-written HTML/CSS/JS with no framework. That is how the static site is built now, not a rule: the notebook is becoming a web app (design principles A1–A7), and what must hold is that the static site always builds and works from plain files.
 - Every major concept has a toy you can poke: a slider, a clickable diagram, a live computation.
 - Every page ends concepts with a short quiz. Passing the quiz marks the concept *mastered*.
 - Mastery is tracked locally and gates downstream concepts on [`pathway.html`](./pathway.html) (locked → ready → mastered), exactly like Brilliant's progression.
@@ -250,8 +250,8 @@ Side tasks that are safe to parallelize with page drafting: concept-graph valida
 ## What not to do
 
 - Don't create new `.md` files for planning, status, or decisions. Work from conversation context.
-- Don't introduce build tools, bundlers, TypeScript, or frameworks. The notebook is vanilla HTML/CSS/JS by design; `scripts/` stays plain Node.
-- Don't add runtime JS dependencies beyond the KaTeX CDN already in use. (`scripts/package.json` dev dependencies are build/test-only and never served.)
+- Don't hand-write what an established library already does well: plotting, axes and label placement, graph layout, dragging, 3D. The hand-written-only rule of the static era is withdrawn; it is why some 1,700 widgets each place their own axes and labels, and where most of the drawing bugs came from. A dependency is chosen deliberately: pinned, shipped with the site (no third-party request at runtime), working offline and in all three themes, and listed in `PLAN.md` § "Web app" with what it is used for.
+- Don't add a framework, a bundler or TypeScript piecemeal in a feature PR. The stack for the web app is one decision, recorded in `PLAN.md`; until it is made, a page that needs a library loads it as a plain script or module.
 - Don't edit `<topic>.html`, copy shared helpers or shell markup into a page, or write a new `inject-*` script for page-level markup — change the template.
 - Don't claim a page is done without the browser checks in § Verification.
 - Don't commit scratch verification scripts or screenshots into the repo. The repo is public; keep it free of throwaway instrumentation.

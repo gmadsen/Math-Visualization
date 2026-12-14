@@ -42,6 +42,8 @@ The static site with a server switched on (terms and rules: design principles A1
 
 Open: where it is hosted once it is more than the owner's machine.
 
+**Libraries, not hand-drawn figures (decided 2026-12-13).** The "no runtime dependencies, no framework" rule is withdrawn. Drawing, layout and interaction that an established library does well are built on that library, shipped with the site. First step: a side-by-side comparison of four existing widgets (a function plot with a draggable point, a histogram, a graph diagram, a 3D surface) rebuilt on candidate libraries, to choose what the page rework is built on and to inform the choice of stack. The teaching patterns (design principles T1–T5) stay a thin layer of our own on top.
+
 ## Scaling program
 
 The target is coverage of whole fields up to the research frontier — an order of magnitude or more beyond today's corpus. What breaks first, and the order to fix it in (rule ids from the design principles):
