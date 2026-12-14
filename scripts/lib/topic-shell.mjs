@@ -29,7 +29,7 @@
 // attribute) means editing this file and running `node scripts/rebuild.mjs`;
 // no content/*.json changes.
 
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseTours } from '../build-tours-data.mjs';
 import { TOPIC_NAV } from './site-nav.mjs';
@@ -106,7 +106,10 @@ function readWidgetRuntimes(repoRoot) {
   for (const f of readdirSync(join(repoRoot, 'js')).sort()) {
     if (!/^widget-.*\.js$/.test(f)) continue;
     const m = readFileSync(join(repoRoot, 'js', f), 'utf8').match(/\b(?:global|window)\.(MV[A-Za-z]+)\s*=[^=]/);
-    if (m) out.push({ file: f, global: m[1], re: new RegExp(`\\b${m[1]}\\b`) });
+    // A runtime may ship its own stylesheet as css/<same name>.css; it is
+    // linked only on the pages that load the runtime.
+    const css = f.replace(/\.js$/, '.css');
+    if (m) out.push({ file: f, global: m[1], re: new RegExp(`\\b${m[1]}\\b`), css: existsSync(join(repoRoot, 'css', css)) ? css : null });
   }
   return out;
 }
@@ -275,7 +278,10 @@ function renderHead(doc, ctx, bodyText, isTourStop) {
     // <option>s with `$…$` labels at runtime, which a static scan can't see.
     // It only touches selects whose options contain math.
     '<script src="./js/katex-select.js"></script>',
-    ...runtimes.map((r) => `<script src="./js/${r.file}"></script>`),
+    ...runtimes.flatMap((r) => [
+      ...(r.css ? [`<link rel="stylesheet" href="./css/${r.css}">`] : []),
+      `<script src="./js/${r.file}"></script>`,
+    ]),
     `<script src="./quizzes/${doc.topic}.js"></script>`,
     '<script src="./js/sidetoc.js"></script>',
     // No-op unless the reader arrived through a tour; only stop pages need it.

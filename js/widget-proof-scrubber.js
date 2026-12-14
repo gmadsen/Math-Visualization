@@ -21,6 +21,15 @@
 //     viewBox: '0 0 320 160'   // default SVG viewBox
 //   });
 //
+// Faded worked example: a step may carry `ask: { prompt, options: [html…],
+// answer: <index>, why: html }`. On reaching an unanswered asked step the
+// reader sees its title and the prompt, with the diagram still showing the
+// previous step; the step's body and diagram stay withheld until they pick
+// an option (or choose "just show me"), and the slider, chips and play cannot
+// move past it. Ask only on later steps so the support fades as the proof
+// goes on. The option buttons come from MVTeach.choices (js/widget-teach.js),
+// which the page loads because the renderer names MVTeach when any step asks.
+//
 // The container must exist before init() runs. After init, the widget's DOM
 // is built inside it; re-initializing the same element replaces the content.
 //
@@ -223,8 +232,17 @@
     }, [readTtl, readBody]);
     root.appendChild(readout);
 
-    // State.
+    // State. `answered[i]` is true once an asked step has been answered or
+    // shown; `reach` is the furthest step the reader may visit.
     const state = { step: 0, playing: false, timer: null };
+    const answered = steps.map(s => !s.ask);
+    const picks = steps.map(() => -1);
+    function reach(){
+      const k = answered.indexOf(false);
+      return k < 0 ? N - 1 : k;
+    }
+    const askBox = el('div', { class: 'ps-ask' });
+    readout.appendChild(askBox);
 
     function update(){
       const i = state.step;
@@ -247,35 +265,67 @@
         }
       });
       const s = steps[i];
+      const withheld = !answered[i];
+      const r = reach();
+      chipEls.forEach((c, k) => {
+        c.disabled = k > r;
+        if(steps[k].ask && !answered[k]) c.textContent = (k+1) + '?';
+        else c.textContent = String(k+1);
+      });
       readTtl.textContent = (i+1) + '. ' + (s.title || '');
-      readBody.innerHTML = s.body || '';
+      readBody.innerHTML = withheld ? '' : (s.body || '') +
+        (s.ask && s.ask.why ? '<p class="ps-why">' + s.ask.why + '</p>' : '');
+      askBox.innerHTML = '';
+      if(s.ask && global.MVTeach){
+        const q = el('div', { class: 'ps-ask-q' });
+        q.innerHTML = s.ask.prompt;
+        askBox.appendChild(q);
+        const ch = global.MVTeach.choices(askBox, {
+          label: 'next step',
+          options: s.ask.options,
+          onPick: (k) => { picks[i] = k; answered[i] = true; update(); }
+        });
+        if(answered[i]){
+          if(picks[i] >= 0) ch.pick(picks[i], true);
+          ch.mark(s.ask.answer);
+        } else {
+          const show = el('button', { type: 'button', class: 'mv-linkbtn' }, ['just show me']);
+          show.addEventListener('click', () => { answered[i] = true; update(); });
+          askBox.appendChild(show);
+        }
+      }
       typesetMath(readout);
+      // While a step is withheld the diagram shows the step before it.
+      const drawStep = withheld ? Math.max(0, i - 1) : i;
       if(svg){
         // wipe the svg between renders; keep the <title>.
         while(svg.firstChild) svg.removeChild(svg.firstChild);
         const svgTitle = svgEl('title');
-        svgTitle.textContent = 'Proof step ' + (i+1) + ': ' + (s.title || '');
+        const ds = steps[drawStep];
+        svgTitle.textContent = 'Proof step ' + (drawStep+1) + ': ' + (ds.title || '');
         svg.appendChild(svgTitle);
-        if(typeof s.render === 'function'){
-          try { s.render(svg, { step: i, N, state }); }
+        if(withheld && i === 0){
+          // an asked first step has no earlier diagram to show
+        } else if(typeof ds.render === 'function'){
+          try { ds.render(svg, { step: drawStep, N, state }); }
           catch(err){
             // surface in dev console but don't break the widget
             if(global.console && global.console.error)
               global.console.error('proof-scrubber render step', i, err);
           }
-        } else if(typeof s.svgInner === 'string'){
+        } else if(typeof ds.svgInner === 'string'){
           // Declarative form: append the raw SVG fragment after the <title>.
           // Parse via a wrapper <svg> so namespacing is preserved without
           // forcing the caller to write xmlns on every element.
           const tmp = document.createElementNS(SVGNS, 'svg');
-          tmp.innerHTML = s.svgInner;
+          tmp.innerHTML = ds.svgInner;
           while(tmp.firstChild) svg.appendChild(tmp.firstChild);
         }
       }
     }
 
     function setStep(i){
-      i = Math.max(0, Math.min(N-1, i|0));
+      i = Math.max(0, Math.min(reach(), i|0));
       state.step = i;
       update();
     }
@@ -289,7 +339,7 @@
     }
     function tick(){
       if(!state.playing) return;
-      if(state.step >= N-1){ stopPlay(); return; }
+      if(state.step >= reach()){ stopPlay(); return; }
       setStep(state.step + 1);
       state.timer = setTimeout(tick, autoplayMs);
     }
