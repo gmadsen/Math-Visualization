@@ -371,8 +371,10 @@ $$\frac{1}{\sigma^2} = \frac{1}{\sigma_1^2}+\frac{1}{\sigma_2^2},\qquad \mu = \s
   }
   function draw(){
     while(svg.firstChild) svg.removeChild(svg.firstChild);
-    const ymin=-3.5, ymax=3.5;
     const n = state.truth.length;
+    // A random walk drifts: widen the y-range to whatever the truth, observations and ±2σ band reach.
+    const reach = state.truth.concat(state.obs, state.means.map((m,i)=>m+2*Math.sqrt(state.vars[i])), state.means.map((m,i)=>m-2*Math.sqrt(state.vars[i])));
+    const ymin=Math.min(-3.5, Math.min(...reach)-0.3), ymax=Math.max(3.5, Math.max(...reach)+0.3);
     const X = i => pad + (W-2*pad)*i/Math.max(1,Nmax-1);
     const Y = v => Hh-pad - (Hh-2*pad)*(v-ymin)/(ymax-ymin);
     svg.appendChild(SVG('line',{x1:pad,y1:Y(0),x2:W-pad,y2:Y(0),stroke:'var(--line)','stroke-dasharray':'3 3'}));
@@ -742,7 +744,7 @@ $$F\Sigma_0 F^\top = \begin{pmatrix}\sigma_p^2 + \Delta t^2\sigma_v^2 & \Delta t
     <button id="trk-play">play</button>
     <button id="trk-reset">reset</button>
   </div>
-  <svg id="trk-svg" viewBox="-200 -130 400 260" role="img" aria-label="Two-dimensional target track with uncertainty ellipses around the filter estimate"></svg>
+  <svg id="trk-svg" viewBox="-250 -180 500 360" role="img" aria-label="Two-dimensional target track with uncertainty ellipses around the filter estimate"></svg>
   <div class="readout" id="trk-out"></div>
 </div>
 
@@ -906,7 +908,8 @@ $$F\Sigma_0 F^\top = \begin{pmatrix}\sigma_p^2 + \Delta t^2\sigma_v^2 & \Delta t
       state.filtered.forEach((p,i)=> dF += (i?'L':'M')+X(p.px).toFixed(2)+' '+Y(p.py).toFixed(2));
       svg.appendChild(SVG('path',{d:dF,fill:'none',stroke:'var(--yellow)','stroke-width':2}));
     }
-    // sparse ellipses (every ~8th step) showing position-block of covariance
+    // sparse ellipses (every ~8th step) showing position-block of covariance;
+    // the frame has 50 px of margin around the track so the ellipses at the largest R and Q still fit
     state.ells.forEach((e,i)=>{
       if(i%8 !== 0 && i !== state.ells.length-1) return;
       const eig = eig2(e.P00, e.P01, e.P11);
@@ -917,7 +920,7 @@ $$F\Sigma_0 F^\top = \begin{pmatrix}\sigma_p^2 + \Delta t^2\sigma_v^2 & \Delta t
       svg.appendChild(g);
     });
     // legend
-    const lg = SVG('g',{transform:'translate(-195,-120)'});
+    const lg = SVG('g',{transform:'translate(-245,-170)'});
     [['var(--cyan)','truth',true], ['var(--yellow)','filter',true], ['var(--pink)','obs',false]].forEach(([c,n2,line],i)=>{
       if(line){ lg.appendChild(SVG('line',{x1:0,y1:6+i*12,x2:14,y2:6+i*12,stroke:c,'stroke-width':2})); }
       else { lg.appendChild(SVG('circle',{cx:7,cy:6+i*12,r:2,fill:c})); }

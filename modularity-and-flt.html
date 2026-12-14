@@ -875,7 +875,7 @@ Surjectivity is easy (the modular Galois representations visibly land in $R_\Sig
     <input id="rt-n" type="range" min="0" max="6" step="1" value="0">
     <span id="rt-nv" class="pill">n=0</span>
   </div>
-  <svg id="rt-svg" viewBox="0 0 640 200" width="640" height="200" role="img" aria-label="Widget 5 · Taylor–Wiles patching"></svg>
+  <svg id="rt-svg" viewBox="0 0 640 245" width="640" height="245" role="img" aria-label="Widget 5 · Taylor–Wiles patching"></svg>
   <div class="readout" id="rt-out">…</div>
 </div>
 
@@ -885,7 +885,8 @@ Surjectivity is easy (the modular Galois representations visibly land in $R_\Sig
   function draw(){
     const n=+sl.value; sv.textContent='n='+n;
     svg.innerHTML='';
-    const W=640,H=200,pad=30;
+    // Tall enough for the 7 boxes of a stack at n = 6.
+    const W=640,H=245,pad=30;
     // two stacks of boxes: R on left, T on right; each grows with n
     const boxH = 22, gap = 4;
     function stack(x, label, count, color){

@@ -985,7 +985,8 @@ Each $C_i$ is closed by continuity. To check the KKM covering condition, pick an
     if(a<1) svg.appendChild(SVG("line",{x1:xS(a),y1:yS(1),x2:xS(1),y2:yS(1),stroke:"var(--cyan)","stroke-width":3}));
     // fixed point at (a,a)
     svg.appendChild(SVG("circle",{cx:xS(a),cy:yS(a),r:6,fill:"var(--green)"}));
-    const lab = SVG("text",{x:xS(a)+10,y:yS(a)-10,"font-size":12,fill:"var(--green)"});
+    // For a past the middle the label goes to the left of the point, so it stays in frame at a = 1.
+    const lab = SVG("text",{x:xS(a)+(a>0.5?-10:10),y:yS(a)-10,"font-size":12,fill:"var(--green)","text-anchor":a>0.5?"end":"start"});
     lab.textContent = "x* = a ∈ φ(a)";
     svg.appendChild(lab);
     // axis labels

@@ -452,7 +452,7 @@ has only finitely many solutions.</div>
     while(svg.firstChild) svg.removeChild(svg.firstChild);
     const W = 620, H = 280;
     const cx = W/2, cy = H/2;
-    const SCALE = 36; // pixels per unit log
+    let SCALE = 36; // pixels per unit log
     // axes
     const ax1 = SVG('line',{x1:30,y1:cy,x2:W-30,y2:cy,stroke:'var(--line)','stroke-width':1});
     const ax2 = SVG('line',{x1:cx,y1:20,x2:cx,y2:H-20,stroke:'var(--line)','stroke-width':1});
@@ -466,7 +466,8 @@ has only finitely many solutions.</div>
     lbl1.textContent='log|σ₁(u)|'; svg.appendChild(lbl1);
     const lbl2 = SVG('text',{x:cx+6,y:24,'font-size':12,fill:'var(--mute)'});
     lbl2.textContent='log|σ₂(u)|'; svg.appendChild(lbl2);
-    const lblTZ = SVG('text',{x:W-40,y:cy+(W/2-50),'text-anchor':'end','font-size':12,'font-style':'italic',fill:'var(--violet)'});
+    // Beside the line where it nears the bottom of the frame (it runs at 45°).
+    const lblTZ = SVG('text',{x:cx+112,y:cy+112,'font-size':12,'font-style':'italic',fill:'var(--violet)'});
     lblTZ.textContent='trace-zero hyperplane H'; svg.appendChild(lblTZ);
 
     const d = parseInt(sel.value, 10);
@@ -477,6 +478,9 @@ has only finitely many solutions.</div>
 
     // plot powers eps^j for j = 0,1,...,k. log|σ1|=j*log(eps), log|σ2|=-j*log(eps) since N=±1
     const Lpos = Math.log(eps);
+    // Zoom out as k grows so ε^±k stays inside the frame (half-height 140).
+    SCALE = Math.min(36, 112 / (Math.max(k, 1) * Lpos));
+    const sup = (n) => String(n).replace('-', '⁻').replace(/\d/g, (c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
     for(let j=-k; j<=k; j++){
       const x = cx + j*Lpos*SCALE;
       const y = cy + j*Lpos*SCALE;  // x2 = -x1 → invert sign in screen y (which already has y axis inverted)
@@ -484,7 +488,7 @@ has only finitely many solutions.</div>
       svg.appendChild(dot);
       if(Math.abs(j)<=Math.min(k,3)){
         const t = SVG('text',{x:x+8,y:y-6,'font-size':11,fill:'var(--ink)'});
-        t.textContent = j===0 ? '1' : (j===1?'ε':(j===-1?'ε⁻¹':'ε'+(j>0?'^'+j:'^('+j+')')));
+        t.textContent = j===0 ? '1' : (j===1?'ε':'ε'+sup(j));
         svg.appendChild(t);
       }
     }

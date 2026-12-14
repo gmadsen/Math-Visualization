@@ -830,13 +830,10 @@ $$\boxed{\;i\partial_t\tilde\varphi \;=\; \biggl[\,\frac{(\vec p - e\vec A)^2}{2
     const rT = SVG('text',{x:0,y:140,'text-anchor':'middle','font-size':11,fill:'var(--violet)'});
     rT.textContent = regime;
     svg.appendChild(rT);
-    const gT = SVG('text',{x:0,y:160,'text-anchor':'middle','font-size':11,fill:'var(--yellow)'});
     // Derive g=2 from leading-NR expansion: χ/φ ≈ β/2 + O(β^3) at small β.
     const chiPhi = ratio;
     const slope = (beta < 1e-3) ? 0.5 : (chiPhi / beta);
-    gT.textContent = `χ/φ ≈ ${slope.toFixed(3)}·β at small β  →  (σ·π)²/(2m) yields kinetic + (1)·(e/2m)σ·B  →  g/2 = 1, so g = 2.`;
-    svg.appendChild(gT);
-    out.textContent = `β = v/c = ${beta.toFixed(3)}    γ = ${gamma.toFixed(3)}    |χ|/|φ| = γβ/(γ+1) = ${ratio.toFixed(4)}    ${regime}.    At β=0: lower 2-spinor χ vanishes — upper 2-spinor φ obeys Pauli's equation with g = 2 exactly.`;
+    out.textContent = `β = v/c = ${beta.toFixed(3)}, γ = ${gamma.toFixed(3)}, |χ|/|φ| = γβ/(γ+1) = ${ratio.toFixed(4)} ≈ ${slope.toFixed(3)}·β: ${regime}.`;
   }
   bIn.addEventListener('input', draw);
   draw();

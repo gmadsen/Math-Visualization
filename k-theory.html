@@ -417,17 +417,30 @@ The $n=1$ entry is Dirichlet's unit theorem; the higher-degree entries refine it
         svg.appendChild(t);
         return;
       }
+      // Equal summands are grouped (L ×3), and the fibre height shrinks so the
+      // stack never rises past y = 56 however many bundles are added.
+      const groups = [];
       for(const item of arr){
-        for(let i=0;i<item.rank;i++){
-          const w = 110, h = 22;
-          const r = SVG("rect",{x:x0, y:y-h, width:w, height:h-2, fill:item.color, opacity:0.85, rx:3});
-          svg.appendChild(r);
-          y -= h;
+        const g = groups.find(g => g.label === item.label);
+        if(g){ g.count++; g.rank += item.rank; } else groups.push({...item, count:1});
+      }
+      const totalRank = groups.reduce((a,g)=>a+g.rank,0);
+      const h = Math.min(22, (baseY - 56 - groups.length*16) / totalRank);
+      const w = 110;
+      for(const g of groups){
+        if(h >= 6){
+          for(let i=0;i<g.rank;i++){
+            svg.appendChild(SVG("rect",{x:x0, y:y-h, width:w, height:h-2, fill:g.color, opacity:0.85, rx:Math.min(3,h/4)}));
+            y -= h;
+          }
+        } else {
+          svg.appendChild(SVG("rect",{x:x0, y:y-h*g.rank, width:w, height:h*g.rank-2, fill:g.color, opacity:0.85, rx:3}));
+          y -= h*g.rank;
         }
-        const lab = SVG("text",{x:x0+55, y:y-6, "text-anchor":"middle", "font-size":12, fill:"var(--ink)"});
-        lab.textContent = item.label;
+        const lab = SVG("text",{x:x0+55, y:y-4, "text-anchor":"middle", "font-size":12, fill:"var(--ink)"});
+        lab.textContent = g.count > 1 ? `${g.label} ×${g.count}` : g.label;
         svg.appendChild(lab);
-        y -= 14;
+        y -= 16;
       }
     }
     drawStack(plus, 100, "[E₊]  (rank " + plus.reduce((a,b)=>a+b.rank,0) + ")");
@@ -633,7 +646,9 @@ The $n=1$ entry is Dirichlet's unit theorem; the higher-degree entries refine it
     svg.appendChild(t);
 
     // Bar chart of coefficients (numeric)
-    const xL=60, xR=760, yB=240;
+    // Zero line mid-panel: negative coefficients (d < 0, odd k) hang below it
+    // and must stay inside the 280-high frame; degree labels sit along the bottom.
+    const xL=60, xR=760, yB=185;
     const barW = (xR-xL)/(n+1) - 12;
     let maxAbs = 0;
     for(let k=0;k<=n;k++){
@@ -643,12 +658,12 @@ The $n=1$ entry is Dirichlet's unit theorem; the higher-degree entries refine it
     if(maxAbs<1e-9) maxAbs = 1;
     for(let k=0;k<=n;k++){
       const v = Math.pow(d,k)/fact(k);
-      const h = 80 * (Math.abs(v)/maxAbs);
+      const h = 50 * (Math.abs(v)/maxAbs);
       const x = xL + k*((xR-xL)/(n+1)) + 6;
       const color = (v>=0) ? "var(--green)" : "var(--pink)";
       const y = (v>=0) ? (yB - h) : yB;
       svg.appendChild(SVG("rect",{x, y, width:barW, height:h, fill:color, opacity:0.7}));
-      const lab = SVG("text",{x:x+barW/2, y:yB+18, "text-anchor":"middle", "font-size":12, fill:"var(--mute)"});
+      const lab = SVG("text",{x:x+barW/2, y:272, "text-anchor":"middle", "font-size":12, fill:"var(--mute)"});
       lab.textContent = (k===0)?"deg 0":`deg ${2*k}`;
       svg.appendChild(lab);
       const num = Math.pow(d,k); const den = fact(k);

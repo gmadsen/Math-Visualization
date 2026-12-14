@@ -426,7 +426,7 @@ $$0\;\to\;E(K)/nE(K)\;\to\;\mathrm{Sel}_n(E/K)\;\to\;\mathrm{III}(E/K)[n]\;\to\;
     const W = 720, H = 280;
     svg.appendChild(SVG("line", {x1:60, y1:H-60, x2:W-60, y2:H-60, stroke:"var(--mute)", "stroke-width":1.5}));
     const baseLab = SVG("text", {x:W-50, y:H-55, "font-size":13, fill:"var(--mute)", "font-style":"italic"});
-    baseLab.textContent = "Spec Q";
+    baseLab.textContent = "Spec ℚ";
     svg.appendChild(baseLab);
     const xs = [140, 240, 340, 440, 540];
     xs.forEach(x => svg.appendChild(SVG("circle", {cx:x, cy:H-60, r:3, fill:"var(--mute)"})));
@@ -444,22 +444,23 @@ $$0\;\to\;E(K)/nE(K)\;\to\;\mathrm{Sel}_n(E/K)\;\to\;\mathrm{III}(E/K)[n]\;\to\;
         svg.appendChild(SVG("circle", {cx:x, cy:80, r:3, fill:"var(--green)"}));
         svg.appendChild(SVG("circle", {cx:x, cy:140, r:3, fill:"var(--green)"}));
       });
-      out.textContent = "d = 1: trivial torsor.\nTotal space = Spec Q[t]/(t^2 - 1) = Spec Q x Spec Q -- two disjoint copies of Spec Q.\nClass in H^1(Q, mu_2) = 0.\nGalois sigma swaps sheets pointwise, but each sheet is itself a copy of Spec Q.";
+      out.textContent = "d = 1: trivial torsor.\nTotal space = Spec ℚ[t]/(t² − 1) = Spec ℚ ⊔ Spec ℚ: two disjoint copies of Spec ℚ.\nClass in H¹(ℚ, μ₂) = 0.\nGalois σ swaps sheets pointwise, but each sheet is itself a copy of Spec ℚ.";
     } else {
       const sign = d > 0 ? 1 : -1;
       const path1 = `M 60 80 Q ${W/2} ${80 + sign*40} ${W-60} 80`;
       const path2 = `M 60 140 Q ${W/2} ${140 - sign*40} ${W-60} 140`;
       svg.appendChild(SVG("path", {d:path1, fill:"none", stroke:"var(--pink)", "stroke-width":2}));
       svg.appendChild(SVG("path", {d:path2, fill:"none", stroke:"var(--pink)", "stroke-width":2}));
-      const t = SVG("text", {x:W-50, y:75, "font-size":13, fill:"var(--pink)"});
-      t.textContent = "Spec Q(sqrt d)";
+      // Right-aligned above the sheet's end: from x = W-50 it ran off the frame.
+      const t = SVG("text", {x:W-8, y:62, "font-size":13, fill:"var(--pink)", "text-anchor":"end"});
+      t.textContent = "Spec ℚ(√d)";
       svg.appendChild(t);
-      drawArrow(svg, [W/2-30, 96], [W/2-30, 124], {color:"var(--violet)", markerId:"arr-sw1", curve:0, label:"sigma", labelSide:0, pad1:4, pad2:4});
+      drawArrow(svg, [W/2-30, 96], [W/2-30, 124], {color:"var(--violet)", markerId:"arr-sw1", curve:0, label:"σ", labelSide:0, pad1:4, pad2:4});
       drawArrow(svg, [W/2+30, 124], [W/2+30, 96], {color:"var(--violet)", markerId:"arr-sw2", curve:0, pad1:4, pad2:4});
       xs.forEach(x => {
         svg.appendChild(SVG("line", {x1:x, y1:90, x2:x, y2:H-60, stroke:"var(--mute)", "stroke-dasharray":"3,3", "stroke-width":1}));
       });
-      out.textContent = `d = ${d}: nontrivial torsor.\nTotal space = Spec Q[t]/(t^2 - ${d}) = Spec Q(sqrt ${d}) -- a connected double cover.\nClass in H^1(Q, mu_2) = ${d} mod (Q^*)^2.\nGalois sigma swaps the two sheets globally; no Galois-fixed section exists.`;
+      out.textContent = `d = ${d}: nontrivial torsor.\nTotal space = Spec ℚ[t]/(t² − ${d}) = Spec ℚ(√${d}): a connected double cover.\nClass in H¹(ℚ, μ₂) = ${d} mod (ℚ*)².\nGalois σ swaps the two sheets globally; no Galois-fixed section exists.`;
     }
   }
   sel.addEventListener("change", render);

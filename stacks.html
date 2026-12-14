@@ -291,23 +291,24 @@ Cartesian squares upstairs project to commuting squares downstairs — "pullback
       }
     } else if(state === 'cocycle'){
       // Three circles representing U_i, U_j, U_k and their triple overlap
-      const C = [{x:200,y:170,r:90,lab:'U_i',col:'var(--blue)'},
-                 {x:340,y:170,r:90,lab:'U_j',col:'var(--green)'},
-                 {x:270,y:260,r:90,lab:'U_k',col:'var(--pink)'}];
+      // Centred 60 higher than first drawn: U_k's circle and label ran below the frame.
+      const C = [{x:200,y:110,r:90,lab:'Uᵢ',col:'var(--blue)'},
+                 {x:340,y:110,r:90,lab:'Uⱼ',col:'var(--green)'},
+                 {x:270,y:200,r:90,lab:'Uₖ',col:'var(--pink)'}];
       for(const c of C) svg.appendChild(SVG('circle',{cx:c.x,cy:c.y,r:c.r,fill:'none',stroke:c.col,'stroke-width':1.3,opacity:0.7}));
       // labels
-      svg.appendChild(Object.assign(SVG('text',{x:140,y:100,'font-size':13,fill:'var(--blue)','font-weight':600}),{textContent:'U_i'}));
-      svg.appendChild(Object.assign(SVG('text',{x:410,y:100,'font-size':13,fill:'var(--green)','font-weight':600}),{textContent:'U_j'}));
-      svg.appendChild(Object.assign(SVG('text',{x:260,y:365,'font-size':13,fill:'var(--pink)','font-weight':600}),{textContent:'U_k'}));
+      svg.appendChild(Object.assign(SVG('text',{x:122,y:40,'font-size':13,fill:'var(--blue)','font-weight':600}),{textContent:'Uᵢ'}));
+      svg.appendChild(Object.assign(SVG('text',{x:404,y:40,'font-size':13,fill:'var(--green)','font-weight':600}),{textContent:'Uⱼ'}));
+      svg.appendChild(Object.assign(SVG('text',{x:350,y:252,'font-size':13,fill:'var(--pink)','font-weight':600}),{textContent:'Uₖ'}));
       // cocycle triangle at the triple overlap
-      const a=[230,200], b=[310,200], c=[270,240];
-      drawArrow(svg,a,b,{label:'φ_ij',color:'var(--yellow)',markerId:'c1',pad1:2,pad2:2});
-      drawArrow(svg,b,c,{label:'φ_jk',color:'var(--yellow)',markerId:'c2',pad1:2,pad2:2});
-      drawArrow(svg,a,c,{label:'φ_ik',color:'var(--cyan)',markerId:'c3',pad1:2,pad2:2,curve:30});
-      const eq = SVG('text',{x:310,y:295,'font-size':13,fill:'var(--ink)'});
-      eq.textContent = 'cocycle:  φ_ik = φ_ij ∘ φ_jk';
+      const a=[230,140], b=[310,140], c=[270,180];
+      drawArrow(svg,a,b,{label:'φᵢⱼ',color:'var(--yellow)',markerId:'c1',pad1:2,pad2:2});
+      drawArrow(svg,b,c,{label:'φⱼₖ',color:'var(--yellow)',markerId:'c2',pad1:2,pad2:2});
+      drawArrow(svg,a,c,{label:'φᵢₖ',color:'var(--cyan)',markerId:'c3',pad1:2,pad2:2,curve:30});
+      const eq = SVG('text',{x:380,y:294,'font-size':13,fill:'var(--ink)'});
+      eq.textContent = 'cocycle:  φᵢₖ = φᵢⱼ ∘ φⱼₖ';
       svg.appendChild(eq);
-      out.textContent = 'On triple overlaps U_i ∩ U_j ∩ U_k, the transition isomorphisms must compose consistently.\nThis cocycle condition is automatic for presheaves of sets but essential for groupoids.';
+      out.textContent = 'On triple overlaps Uᵢ ∩ Uⱼ ∩ Uₖ, the transition isomorphisms must compose consistently.\nThis cocycle condition is automatic for presheaves of sets but essential for groupoids.';
     }
   }
   bGlue.addEventListener('click',()=>{ state='glued'; render(); });

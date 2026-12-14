@@ -35,7 +35,7 @@ import { startStaticServer } from './lib/static-server.mjs';
 import { contentInstancesBySlug } from './lib/widget-instances.mjs';
 import { loadContentModel } from './lib/content-model.mjs';
 import {
-  ACRONYM_ALLOWLIST, RULES, THRESHOLDS, countWords, hintCue, rawMathHits, readoutStats, shoutedWords, widgetFailures,
+  ACRONYM_ALLOWLIST, RULES, THRESHOLDS, countWords, frameCuts, hintCue, rawMathHits, readoutStats, shoutedWords, widgetFailures,
 } from './lib/widget-design-rules.mjs';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -45,6 +45,8 @@ const NAV_TIMEOUT_MS = 45000;
 const PAGE_TIMEOUT_MS = 240000;
 // Per-widget interaction budget: controls past it are left 'unknown'.
 const WIDGET_BUDGET_MS = 12000;
+// Hard limit on one widget's whole audit, after which the page is abandoned.
+const WIDGET_TIMEOUT_MS = 60000;
 const MAX_CONTROLS = 14;
 const SETTLE_MS = 60;
 const STABILITY_MS = 250;
@@ -443,14 +445,100 @@ function inPageLib() {
     return { status: 'pointer', x: r.x + r.width / 2, y: r.y + r.height / 2, drag: null }; // figure-click
   }
 
+  // W6 frame: SVG elements of the widget's figures whose screen box pokes more
+  // than 1 px past their figure's frame (the SVG's content box, where the
+  // browser clips), with the facts frameOverflow in lib/widget-design-rules.mjs
+  // needs to judge them. Boxes are px relative to the frame's top-left corner.
+  const noPaint = (p) => !p || p === 'none' || p === 'transparent' || /^rgba\(.*,\s*0\)$/.test(p);
+  function overflow(key) {
+    const w = widget(key);
+    const out = [];
+    const figs = [...w.querySelectorAll('svg')].filter((f) => !f.closest(FORM_SEL) && !(f.parentElement && f.parentElement.closest('svg')) && visible(f));
+    for (const f of figs) {
+      const fr = f.getBoundingClientRect();
+      if (fr.width < 60 || fr.height < 40) continue;
+      const fs = getComputedStyle(f);
+      const px = (k) => parseFloat(fs[k]) || 0;
+      const x0 = fr.left + px('borderLeftWidth') + px('paddingLeft');
+      const y0 = fr.top + px('borderTopWidth') + px('paddingTop');
+      const W = fr.right - px('borderRightWidth') - px('paddingRight') - x0;
+      const H = fr.bottom - px('borderBottomWidth') - px('paddingBottom') - y0;
+      const r1 = (x) => Math.round(x * 2) / 2;
+      for (const el of f.querySelectorAll('text, circle, ellipse, rect, polygon, path, line, polyline, image, use')) {
+        if (out.length >= 300) break;
+        const r = el.getBoundingClientRect();
+        if (!r.width && !r.height) continue;
+        const box = { l: r1(r.left - x0), t: r1(r.top - y0), r: r1(r.right - x0), b: r1(r.bottom - y0) };
+        if (box.l >= -1 && box.t >= -1 && box.r <= W + 1 && box.b <= H + 1) continue;
+        let clipped = false;
+        for (let e = el; e && e !== f; e = e.parentElement) {
+          const es = getComputedStyle(e);
+          if ((e !== el && e.tagName === 'svg' && es.overflow !== 'visible') || es.clipPath !== 'none' || e.hasAttribute('mask') || (es.maskImage && es.maskImage !== 'none')) { clipped = true; break; }
+        }
+        const s = getComputedStyle(el);
+        const tag = el.tagName;
+        const painted = tag === 'image' || tag === 'use'
+          || (!noPaint(s.fill) && +s.fillOpacity > 0) || (!noPaint(s.stroke) && +s.strokeOpacity > 0 && parseFloat(s.strokeWidth) > 0);
+        out.push({
+          tag, text: tag === 'text' ? el.textContent.replace(/\s+/g, ' ').trim().slice(0, 40) : '',
+          box, frame: { w: r1(W), h: r1(H) },
+          visible: el.checkVisibility({ opacityProperty: true, visibilityProperty: true }),
+          painted, clipped, inDefs: !!el.closest('defs, clipPath, mask, marker, pattern, symbol'),
+        });
+      }
+    }
+    return out;
+  }
+
+  // Drive control i to its n-th extreme state for the W6 frame check: a slider
+  // or number field to its minimum (n = 0) and maximum (n = 1), a select to
+  // its n-th option, a stepping button clicked once more. 'end' when there is
+  // no n-th state.
+  function extreme(key, i, n) {
+    const c = controls(widget(key))[i];
+    if (!c) return 'end';
+    const { el, kind } = c;
+    const face = kind === 'select' && el.parentElement && el.parentElement.querySelector('.ks-button');
+    if (el.disabled || !visible(face || el)) return 'end';
+    const fire = () => { el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); };
+    if (kind === 'range' || kind === 'number') {
+      if (n > 1) return 'end';
+      const lim = n === 0 ? el.min : el.max;
+      if (lim === '' && kind === 'number') return 'skip';
+      el.value = lim === '' ? (n === 0 ? '0' : '100') : lim;
+      fire();
+      return 'done';
+    }
+    if (kind === 'select') {
+      if (n >= Math.min(el.options.length, 12)) return 'end';
+      if (el.options[n].disabled) return 'skip';
+      el.selectedIndex = n;
+      fire();
+      return 'done';
+    }
+    if (kind === 'button') {
+      if (n >= 10) return 'end';
+      el.click();
+      return 'done';
+    }
+    return 'end';
+  }
+
   function count() { return topWidgets().length; }
   function scrollTo(key) { const w = widget(key); if (w) w.scrollIntoView({ block: 'start' }); }
   function settle(ms) { return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, ms)))); }
 
-  window.__wda = { count, scrollTo, settle, snapshot, inventory, act, fonts };
+  window.__wda = { count, scrollTo, settle, snapshot, inventory, act, fonts, overflow, extreme };
 }
 
 // ---------------------------------------------------------------------------
+
+// Buttons that walk the figure forward a step (the extreme pass clicks them up
+// to ten times): their last states are where a growing drawing leaves its frame.
+const STEPPER_LABEL = /next|step|forward|advance|more|grow|add|iterate|refine|deeper|level|zoom in|[▶►→›»+]/i;
+const NOT_STEPPER = /prev|back|reset|clear|undo|remove|play|pause|stop|run|animate|auto|random|shuffle|share|copy|export|←|‹|«/i;
+const EXTREME_BUDGET_MS = 8000;
+const MAX_FRAME_CANDIDATES = 400;
 
 const sameSnap = (a, b) => a && b && a.dom === b.dom && a.canvas === b.canvas;
 
@@ -482,8 +570,21 @@ async function auditWidget(page, key) {
   const readoutStates = inv.readoutKinds.map(() => []);
   const record = (snap) => { if (snap) snap.readouts.forEach((t, j) => { if (readoutStates[j]) readoutStates[j].push(t); }); };
 
+  // W6 frame candidates, in every state the driver reaches, deduplicated.
+  const frameCands = [];
+  const seenCand = new Set();
+  const grab = async (state) => {
+    const xs = await page.evaluate((k) => window.__wda.overflow(k), key).catch(() => []);
+    for (const rec of xs) {
+      const id = JSON.stringify(rec);
+      if (seenCand.has(id) || frameCands.length >= MAX_FRAME_CANDIDATES) continue;
+      seenCand.add(id);
+      frameCands.push({ state, rec });
+    }
+  };
   const s0 = await page.evaluate((k) => window.__wda.snapshot(k), key);
   record(s0);
+  await grab('load');
   await page.waitForTimeout(STABILITY_MS);
   const s1 = await page.evaluate((k) => window.__wda.snapshot(k), key);
   const animated = !sameSnap(s0, s1);
@@ -507,6 +608,7 @@ async function auditWidget(page, key) {
       after = await page.evaluate((k) => window.__wda.snapshot(k), key);
     }
     record(after);
+    await grab(`${c.kind} ${c.label}`);
     const changed = !sameSnap(prev, after);
     prev = after;
     return changed ? 'live' : 'dead';
@@ -545,6 +647,22 @@ async function auditWidget(page, key) {
   // Labels drawn only in later states count too: keep the smaller measurement.
   const fontsAfter = await page.evaluate((k) => window.__wda.fonts(k), key);
   const fontsWideMin = fontsAfter.min != null && (fontsWide.min == null || fontsAfter.min < fontsWide.min) ? fontsAfter : fontsWide;
+
+  // Extreme pass for the W6 frame check, after every other fact is taken:
+  // sliders and number fields at both ends, every option of a select,
+  // stepping buttons clicked through their last states.
+  const tx = Date.now();
+  for (const c of inv.controls) {
+    const stepper = c.kind === 'button' && STEPPER_LABEL.test(c.label + ' ' + c.name) && !NOT_STEPPER.test(c.label + ' ' + c.name);
+    if (!['range', 'number', 'select'].includes(c.kind) && !stepper) continue;
+    for (let n = 0; Date.now() - tx < EXTREME_BUDGET_MS; n++) {
+      const st = await page.evaluate(([k, j, m]) => window.__wda.extreme(k, j, m), [key, c.i, n]).catch(() => 'end');
+      if (st === 'end') break;
+      if (st !== 'done') continue;
+      await page.evaluate((ms) => window.__wda.settle(ms), SETTLE_MS);
+      await grab(`${c.kind} ${c.label}${c.kind === 'range' || c.kind === 'number' ? (n ? ' at max' : ' at min') : c.kind === 'select' ? ` option ${n + 1}` : ` ×${n + 1}`}`);
+    }
+  }
   return {
     key, id: inv.id, title: inv.title, hint: inv.hint, hintVisible: inv.hintVisible,
     animated, exercised,
@@ -554,6 +672,7 @@ async function auditWidget(page, key) {
     runsLoad: inv.runs, runsAfter: after.runs,
     words: inv.words, height: inv.height, marks: inv.marks,
     fontsWide: fontsWideMin,
+    frameCands,
   };
 }
 
@@ -576,12 +695,20 @@ async function auditPage(browser, origin, slug) {
     const n = await page.evaluate(() => window.__wda.count());
     const widgets = [];
     const deadline = Date.now() + PAGE_TIMEOUT_MS;
+    let stuckPage = false;
     for (let k = 0; k < n; k++) {
       if (Date.now() > deadline) { errors.push(`page budget exceeded at widget ${k}/${n}`); break; }
+      // A page script stuck in a loop (some control setting the driver reached)
+      // blocks every later evaluate; give up on the page rather than hang.
+      let timer;
+      const stuck = new Promise((_, reject) => { timer = setTimeout(() => reject(new Error(`stuck: no answer from the page in ${WIDGET_TIMEOUT_MS / 1000} s`)), WIDGET_TIMEOUT_MS); });
       try {
-        widgets.push(await auditWidget(page, k));
+        widgets.push(await Promise.race([auditWidget(page, k), stuck]));
       } catch (err) {
         errors.push(`widget ${k}: ${err.message.split('\n')[0]}`);
+        if (err.message.startsWith('stuck')) { stuckPage = true; break; }
+      } finally {
+        clearTimeout(timer);
       }
       if (page.url().split('#')[0] !== url) {
         errors.push(`widget ${k} navigated to ${page.url()}; stopped`);
@@ -589,6 +716,7 @@ async function auditPage(browser, origin, slug) {
       }
     }
     // Label sizes again at phone width, after the widgets have been handled.
+    if (stuckPage) return { page: slug, ms: Date.now() - t, errors: [...errors, ...external], widgets };
     await page.setViewportSize(NARROW);
     await page.waitForTimeout(500);
     for (const w of widgets) {
@@ -648,6 +776,7 @@ function measure(w) {
     figuresWithoutAlt: w.figuresWithoutAlt,
     exercised: w.exercised,
     gesture,
+    frameCut: frameCuts(w.frameCands || []),
   };
   m.failures = widgetFailures(m);
   m.score = m.failures.length;
@@ -662,6 +791,7 @@ const TRUST = [
   ['W4 readout', 'Counts `.readout`, `output`, `[aria-live]`, `.note`, `.ok` and `.bad` elements (outermost only) — the classes the template and AGENTS.md name; text panels with other classes are not seen, nor is text inside `<pre>` (the two `<pre class="readout">` in the corpus are code-cell outputs). KaTeX formulas count as one word each. "Changed" means the text differed in any state the driver produced; a readout that changes only under an input the driver did not try (a specific drag, typing) is reported as unchanging.'],
   ['W5 untypeset maths', 'Pattern match over visible text outside KaTeX (patterns in lib/widget-design-rules.mjs, unit-tested against prose). Sees HTML and SVG text after load and after the interactions; does not see text in states the driver never reached, tooltips, or maths drawn as canvas pixels.'],
   ['W6 label size', 'Smallest rendered font size: computed font-size for HTML, font-size × the SVG\'s screen scale for SVG `<text>` (glyph size as drawn, independent of which letters a label has, unlike a bounding box). KaTeX is measured at its root; subscripts inside formulas and `<tspan>` size changes are not counted as labels. Canvas text is invisible to this check.'],
+  ['W6 frame', 'An SVG `<text>` (a label) or a circle, ellipse, rect, polygon, path, line, polyline, image or use (a mark) in a widget figure counts as cut off when its screen box extends past the SVG\'s content box (where the browser clips) by more than ' + THRESHOLDS.cutLabelPx + ' px, measured at load, after each control action, and in an extra pass that puts every slider and number field at its minimum and maximum, every select through its options (up to 12) and clicks each stepping button ("next", "step", "▶", …) up to ten times. Never counted: elements that are invisible (display:none, visibility:hidden, opacity 0 on themselves or an ancestor), unpainted (no fill and no stroke, or fully transparent), inside defs/clipPath/mask/marker/pattern/symbol, or under a clip-path, mask or nested `<svg>`. Marks are judged leniently: a path, line or shape spanning more than ' + Math.round(THRESHOLDS.longMarkShare * 100) + '% of the frame in either direction (a curve or axis running off the plot), a rect covering ' + Math.round(THRESHOLDS.backgroundShare * 100) + '% of the frame (a background), and a mark with less than ' + Math.round(THRESHOLDS.cutMarkShare * 100) + '% of its box outside are not counted, and ' + THRESHOLDS.patternMarks + ' or more cut-off marks of one tag in a widget (a lattice, tiling, point cloud or heat-map the frame crops) are counted apart in the breakdown, not judged. A `<text>` box is its font\'s em box, a little taller than the glyphs. Not seen: canvas drawing, HTML labels laid over a figure, states reached only by dragging a specific handle or by combining controls, animation frames other than the one sampled.'],
   ['W7 dead controls', 'A control is dead when exercising it twice (once more after another control moved the widget) changed nothing in the widget\'s DOM text, attributes, SVG geometry or canvas pixels (64×48 downsample), excluding the controls themselves. Widgets that change on their own are not judged. Only buttons, sliders, selects, checkboxes, number inputs and drag handles with their own pointer listener are scored (a handle is dragged 40×25 px, then 120×80 px the other way, so one that snaps to a coarse lattice still moves); figure-level gestures are guessed (drag from the middle, click at one point) and never scored dead. Not called dead: hidden controls, controls in widgets that change on their own, share/copy/export-style buttons, undo-style buttons (reset, clear, back, …: the driver cannot reliably build a state for them to undo), and number inputs (and selects in widgets that have a button) that may only take effect when a button is pressed. A control whose response comes later than 1.5 s, or lands outside its widget, is reported dead.'],
   ['W7 dead start', 'Heuristic: the widget\'s largest SVG has at most one visible mark (background rects excluded), or its largest canvas is a single colour, after the widget is scrolled into view.'],
   ['W9 gesture', 'Classification only, not scored: "pointer" when a figure or any element inside it has a pointer/mouse/touch or click listener (recorded by wrapping addEventListener before page scripts run, plus on* properties) or a grab/move cursor. Listeners attached to document or window and delegated to the figure are not seen.'],
@@ -694,7 +824,7 @@ function buildReport(results, meta, sectionOf) {
     ['W1', 'no visible hint line, or the hint has no action / look-for cue (heuristic)'],
     ['W4', `a readout exceeds ${t.readoutMaxWords} words; or has ≥ ${t.readoutStaticMinWords} words and never changed while controls were exercised; or changes but keeps ≥ ${t.readoutStaticWords} never-changing words`],
     ['W5', 'any visible text run outside KaTeX matches a raw-TeX / ASCII-maths pattern'],
-    ['W6', `smallest rendered text < ${t.minFontPx} px at 1280 px`],
+    ['W6', `smallest rendered text < ${t.minFontPx} px at 1280 px, or a label or mark cut off by its figure's frame in any state the driver reached`],
     ['W7', 'a scored control changed nothing after two tries, or the figure is empty at load (heuristic)'],
     ['W11', 'a form control has no accessible name, or a figure has no text alternative'],
     ['W12', 'a 5+-letter all-capitals word not on the acronym allowlist'],
@@ -710,6 +840,8 @@ function buildReport(results, meta, sectionOf) {
   const fw = ws.filter((w) => w.fontsWide && w.fontsWide.min != null);
   const fn = ws.filter((w) => w.fontsNarrow && w.fontsNarrow.min != null);
   L.push(`- **W6** at 1280 px: smallest text < 11 px in ${fw.filter((w) => w.fontsWide.min < 11).length} widgets, < 9 px in ${fw.filter((w) => w.fontsWide.min < 9).length}; ${fw.reduce((n, w) => n + w.fontsWide.under11, 0)} text elements under 11 px, ${fw.reduce((n, w) => n + w.fontsWide.under9, 0)} under 9 px. At 390 px (every widget, not a sample): < 11 px in ${fn.filter((w) => w.fontsNarrow.min < 11).length} widgets, < 9 px in ${fn.filter((w) => w.fontsNarrow.min < 9).length}; ${fn.reduce((n, w) => n + w.fontsNarrow.under11, 0)} elements under 11 px, ${fn.reduce((n, w) => n + w.fontsNarrow.under9, 0)} under 9 px.`);
+  const cutL = (w, load) => w.m.frameCut.labels.filter((e) => !load || e.state === 'load').length;
+  L.push(`- **W6 frame**: label cut off by its figure's frame in ${sub((w) => cutL(w, true) > 0)} widgets at load, ${sub((w) => cutL(w, false) > 0)} in any state reached (${ws.reduce((n, w) => n + cutL(w, false), 0)} labels, ${ws.reduce((n, w) => n + w.m.frameCut.labels.filter((e) => e.whole).length, 0)} of them wholly outside); a mark cut off in ${sub((w) => w.m.frameCut.marks.length > 0)} widgets (${sub((w) => w.m.frameCut.labels.length === 0 && w.m.frameCut.marks.length > 0)} with no label cut off); not judged, a pattern of ${THRESHOLDS.patternMarks}+ cut-off marks of one tag cropped by the frame in ${sub((w) => w.m.frameCut.patternMarks > 0)} widgets.`);
   const ctl = ws.flatMap((w) => w.m.controls);
   L.push(`- **W7**: ${ctl.filter((c) => c.status === 'dead').length} dead controls in ${sub((w) => w.m.controls.some((c) => c.status === 'dead'))} widgets (by kind: ${countBy(ctl.filter((c) => c.status === 'dead').map((c) => c.kind))}); dead start ${sub((w) => w.m.deadStart)}. Control outcomes: ${countBy(ctl.map((c) => c.status))}. Widgets that change on their own (controls not judged): ${sub((w) => w.animated)}. Figure-level gestures that produced no change (not scored): ${ws.flatMap((w) => w.controls).filter((c) => (c.kind === 'figure' || c.kind === 'figure-click') && c.status === 'dead').length}.`);
   L.push(`- **W9** (not scored): ${countBy(ws.map((w) => w.m.gesture))}.`);

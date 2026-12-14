@@ -20,6 +20,20 @@ export const THRESHOLDS = {
   // W6: "no label smaller than about 11 px as rendered".
   minFontPx: 11,
   tinyFontPx: 9,
+  // W6 frame: how far (rendered px) a box may poke past the figure's frame
+  // before it counts as cut off. A <text> box is the font's em box, a little
+  // taller than the glyphs, so a label sitting flush on the edge measures 1–2 px out.
+  cutLabelPx: 3,
+  cutMarkPx: 3,
+  // A mark counts as cut off only when at least this share of its box is outside.
+  cutMarkShare: 0.2,
+  // A curve, line or shape spanning more than this share of the frame (in either
+  // direction) is a plot that may run off the plot area on purpose; never judged.
+  longMarkShare: 0.4,
+  // A rect covering this share of the frame is a background or panel.
+  backgroundShare: 0.85,
+  // This many cut-off marks of one tag in one widget are a cropped pattern.
+  patternMarks: 6,
 };
 
 /** Tokens containing a letter or digit. A typeset formula arrives as one ⟦…⟧ token. */
@@ -140,6 +154,78 @@ export function readoutStats(states) {
   };
 }
 
+/**
+ * W6 frame: is one SVG element cut off by its figure's frame? Returns null, or
+ * { kind: 'label' | 'mark', out, whole } with out the rendered px past the frame.
+ *
+ * rec = { tag, text, box: {l, t, r, b}, frame: {w, h}, visible, painted, clipped, inDefs }
+ * box is the element's screen box in px relative to the frame's top-left corner
+ * (the SVG's content box, which is what the browser clips to). visible: not
+ * display:none, visibility:hidden or opacity 0 (itself or an ancestor). painted:
+ * a fill or stroke that is not none or fully transparent. clipped: a clip-path,
+ * mask or nested <svg> between it and the figure. inDefs: inside defs, clipPath,
+ * mask, marker, pattern or symbol (never drawn where it is).
+ *
+ * A label poking out at all is a defect. Marks are judged leniently: lines,
+ * paths and shapes spanning a large part of the frame (curves and axes that run
+ * off the plot area), background rects, and marks mostly inside are not.
+ */
+export function frameOverflow(rec, t = THRESHOLDS) {
+  if (!rec.visible || !rec.painted || rec.clipped || rec.inDefs) return null;
+  const { l, t: top, r, b } = rec.box;
+  const { w, h } = rec.frame;
+  const out = Math.max(-l, r - w, -top, b - h);
+  const whole = r <= 0 || l >= w || b <= 0 || top >= h;
+  if (rec.tag === 'text') {
+    if (!rec.text || !rec.text.trim()) return null;
+    return out > t.cutLabelPx ? { kind: 'label', out: Math.round(out), whole } : null;
+  }
+  if (out <= t.cutMarkPx) return null;
+  const bw = r - l, bh = b - top;
+  if (rec.tag === 'rect') {
+    if (bw * bh >= t.backgroundShare * w * h) return null;
+  } else if (bw > t.longMarkShare * w || bh > t.longMarkShare * h) return null;
+  // Share of the box outside the frame (a segment's zero-width box counts as 1 px wide).
+  const W = Math.max(bw, 1), H = Math.max(bh, 1);
+  const iw = Math.max(0, Math.min(l + W, w) - Math.max(l, 0));
+  const ih = Math.max(0, Math.min(top + H, h) - Math.max(top, 0));
+  return 1 - (iw * ih) / (W * H) >= t.cutMarkShare ? { kind: 'mark', out: Math.round(out), whole } : null;
+}
+
+/**
+ * Every element frameOverflow judges cut off, over all recorded states, one
+ * entry per distinct element: { labels: [...], marks: [...], patternMarks }, each entry
+ * { tag, text, out, whole, state } with the largest overflow seen. An element is
+ * identified by tag and text (a mark, which has none, by tag and its box rounded
+ * to 8 px), so a label that slides as a control moves counts once. state is
+ * 'load' when it was already cut off at load, else the action that produced it.
+ * cands = [{ state, rec }].
+ */
+export function frameCuts(cands, t = THRESHOLDS) {
+  const by = new Map();
+  for (const { state, rec } of cands) {
+    const v = frameOverflow(rec, t);
+    if (!v) continue;
+    const id = rec.tag === 'text' ? `text|${rec.text}` : `${rec.tag}|${(rec.text || '')}|${[rec.box.l, rec.box.t].map((x) => Math.round(x / 8)).join(',')}`;
+    const prev = by.get(id);
+    const e = { kind: v.kind, tag: rec.tag, text: (rec.text || '').slice(0, 40), out: v.out, whole: v.whole, state };
+    if (!prev) by.set(id, e);
+    else {
+      if (state === 'load') prev.state = 'load';
+      if (v.out > prev.out) { prev.out = v.out; prev.whole = v.whole; if (prev.state !== 'load') prev.state = state; }
+    }
+  }
+  const all = [...by.values()];
+  const marks = all.filter((e) => e.kind === 'mark');
+  // Many cut-off marks of one kind are a pattern the frame crops on purpose (a
+  // lattice, a tiling, a point cloud, a heat-map running past the plot), like a
+  // curve running off it; they are counted apart and not judged.
+  const perTag = new Map();
+  for (const e of marks) perTag.set(e.tag, (perTag.get(e.tag) || 0) + 1);
+  const pattern = (e) => perTag.get(e.tag) >= t.patternMarks;
+  return { labels: all.filter((e) => e.kind === 'label'), marks: marks.filter((e) => !pattern(e)), patternMarks: marks.filter(pattern).length };
+}
+
 export const RULES = ['W1', 'W4', 'W5', 'W6', 'W7', 'W11', 'W12'];
 
 /**
@@ -148,7 +234,7 @@ export const RULES = ['W1', 'W4', 'W5', 'W6', 'W7', 'W11', 'W12'];
  *
  * m = { hint: {present, words, cue}, readouts: [readoutStats…], rawMath: [hits],
  *       minFontPx, controls: [{kind, status}], deadStart, unnamedControls,
- *       figuresWithoutAlt, shouted: [words], exercised }
+ *       figuresWithoutAlt, shouted: [words], exercised, frameCut: frameCuts(…) }
  * Control status: 'live' | 'dead' | 'disabled' | 'unknown' (animated widget,
  * hidden control, or an action the driver could not perform) — only 'dead' fails.
  */
@@ -166,7 +252,13 @@ export function widgetFailures(m, t = THRESHOLDS) {
   if (w4.length) out.push({ rule: 'W4', why: w4.join('; ') });
 
   if (m.rawMath.length) out.push({ rule: 'W5', why: `${m.rawMath.length} untypeset text run(s)` });
-  if (m.minFontPx != null && m.minFontPx < t.minFontPx) out.push({ rule: 'W6', why: `smallest text ${m.minFontPx.toFixed(1)} px` });
+  const w6 = [];
+  if (m.minFontPx != null && m.minFontPx < t.minFontPx) w6.push(`smallest text ${m.minFontPx.toFixed(1)} px`);
+  const cut = m.frameCut || { labels: [], marks: [] };
+  const where = (xs) => (xs.some((x) => x.state === 'load') ? 'at load' : 'after controls');
+  if (cut.labels.length) w6.push(`${cut.labels.length} label(s) cut off by the figure's frame ${where(cut.labels)}`);
+  if (cut.marks.length) w6.push(`${cut.marks.length} mark(s) cut off by the figure's frame ${where(cut.marks)}`);
+  if (w6.length) out.push({ rule: 'W6', why: w6.join('; ') });
 
   const dead = m.controls.filter((c) => c.status === 'dead');
   const w7 = [];

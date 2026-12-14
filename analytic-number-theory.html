@@ -139,7 +139,7 @@ The error in $\psi(x) - x$ is exactly the sum over zeros. Riemann's hypothesis �
 
 <div class="widget" id="w-explicit">
   <div class="hd"><div class="ttl">Zeros of $\zeta(s)$ and the truncated explicit formula</div><div class="hint">add zeros, watch $\psi(x)$ converge</div></div>
-  <svg id="ex-svg" viewBox="0 0 620 360" width="620" height="360" role="img" aria-label="Zeros of ζ(s) and the truncated explicit formula"></svg>
+  <svg id="ex-svg" viewBox="0 0 620 420" width="620" height="420" role="img" aria-label="Zeros of ζ(s) and the truncated explicit formula"></svg>
   <div class="row">
     <label for="ex-N">number of zero-pairs $N$</label>
     <input type="range" id="ex-N" min="0" max="20" step="1" value="6">
@@ -221,7 +221,7 @@ expresses $L(1, \chi)$ as a positive multiple of the class number $h_d$ — and 
 
 <div class="widget" id="w-dirichlet">
   <div class="hd"><div class="ttl">Primes mod $q$ on a residue wheel</div><div class="hint">pick $q$, watch the equidistribution</div></div>
-  <svg id="dr-svg" viewBox="0 0 620 360" width="620" height="360" role="img" aria-label="Primes mod q on a residue wheel"></svg>
+  <svg id="dr-svg" viewBox="0 0 620 440" width="620" height="440" role="img" aria-label="Primes mod q on a residue wheel"></svg>
   <div class="row">
     <label for="dr-q">modulus $q$</label>
     <select id="dr-q">
@@ -818,7 +818,8 @@ const ANT = (function(){
   const NR = document.querySelector("#ex-N");
   const Nv = document.querySelector("#ex-Nv");
   const out = document.querySelector("#ex-out");
-  const W = 620, H = 360, pad = 50;
+  // H fits the strip, the plot below it and the plot's x-axis labels.
+  const W = 620, H = 420, pad = 50;
   const stripH = 150, plotH = 160, gap = 20;
 
   function draw(){
@@ -1061,9 +1062,10 @@ const ANT = (function(){
   const xR = document.querySelector("#dr-x");
   const xv = document.querySelector("#dr-xv");
   const out = document.querySelector("#dr-out");
-  const W = 620, H = 360;
+  // Labels sit at R + 80 from the centre, so the frame is 2·(R + 80) + 40 tall.
+  const W = 620, H = 440;
   const cx = W/2, cy = H/2;
-  const R = 130;
+  const R = 120;
 
   function gcd(a,b){ while(b){ [a,b] = [b, a%b]; } return a; }
   function phi(n){
@@ -1089,7 +1091,7 @@ const ANT = (function(){
     const f = phi(q);
     const expected = totalCop / f;
     const maxC = Math.max(...counts, 1);
-    const Rmax = R + 60;
+    const Rmax = R + 72;
 
     // wheel center marker
     svg.appendChild(SVG("circle",{cx, cy, r:R, fill:"none", stroke:"var(--line)", "stroke-width":1.2}));
@@ -1099,7 +1101,7 @@ const ANT = (function(){
       const ang = -Math.PI/2 + 2*Math.PI*a/q;
       const cop = (gcd(a,q)===1);
       const c = counts[a];
-      const len = (c/maxC) * 70;
+      const len = (c/maxC) * 60;
       const x1 = cx + Math.cos(ang)*R;
       const y1 = cy + Math.sin(ang)*R;
       const x2 = cx + Math.cos(ang)*(R+len);

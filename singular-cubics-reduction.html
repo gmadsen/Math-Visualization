@@ -364,9 +364,13 @@ $$C^{\mathrm{sm}} \;\xrightarrow{\;\sim\;}\; \mathbb{G}_a.$$</p>
       info+= 'group law: t₁+t₂ (addition in 𝔾ₐ)';
     }
     if(Math.abs(t)>0.05 || m==='cusp'){
-      svg.appendChild(SVG('circle',{cx:sx(px),cy:sy(py),r:5,fill:'var(--yellow)',stroke:'#fff','stroke-width':1}));
-      const lbl=SVG('text',{x:sx(px)+9,y:sy(py)-4,'font-size':12,fill:'var(--yellow)'});
-      lbl.textContent='t';
+      // For |t| large the point leaves the window: draw it on the edge, hollow, and say so.
+      const inWin = px>=XMIN && px<=XMAX && py>=YMIN && py<=YMAX;
+      const qx = sx(Math.max(XMIN,Math.min(XMAX,px))), qy = sy(Math.max(YMIN,Math.min(YMAX,py)));
+      svg.appendChild(SVG('circle',{cx:qx,cy:qy,r:5,fill:inWin?'var(--yellow)':'none',stroke:inWin?'#fff':'var(--yellow)','stroke-width':inWin?1:1.6}));
+      const flipX = qx > W-150, flipY = qy < PAD+14;
+      const lbl=SVG('text',{x:qx+(flipX?-9:9),y:qy+(flipY?16:-4),'font-size':12,fill:'var(--yellow)','text-anchor':flipX?'end':'start'});
+      lbl.textContent = inWin ? 't' : 'point t is off the plot';
       svg.appendChild(lbl);
     }
     out.textContent=info;
@@ -413,7 +417,7 @@ This reduced curve $\tilde E_p / \mathbb{F}_p$ is sometimes an elliptic curve an
     <option value="1,-1">y² = x³ + x - 1</option>
   </select></label>
 </div>
-  <svg id="fb-svg" viewBox="0 0 640 280" width="640" height="280" style="background:var(--inset);border:1px solid var(--line);border-radius:6px" role="img" aria-label="Arithmetic surface E → Specℤ"></svg>
+  <svg id="fb-svg" viewBox="0 0 640 280" width="640" height="280" style="background:var(--inset);border:1px solid var(--line);border-radius:6px" role="img" aria-label="Arithmetic surface ℰ → Spec ℤ"></svg>
   <div class="readout" id="fb-out"></div>
 </div><script>
 (function(){
@@ -427,7 +431,8 @@ This reduced curve $\tilde E_p / \mathbb{F}_p$ is sometimes an elliptic curve an
     svg.innerHTML='';
     // horizontal base line (Spec Z)
     svg.appendChild(SVG('line',{x1:PADX-10,y1:H-PADY,x2:W-PADX+10,y2:H-PADY,stroke:'var(--mute)','stroke-width':1.5}));
-    const t=SVG('text',{x:W-PADX+14,y:H-PADY+4,'font-size':12,fill:'var(--mute)'});
+    // Under the base line's right end: beside it the label ran past the frame.
+    const t=SVG('text',{x:W-PADX+10,y:H-PADY+18,'font-size':12,fill:'var(--mute)','text-anchor':'end'});
     t.textContent='Spec ℤ';
     svg.appendChild(t);
     // fiber above each prime

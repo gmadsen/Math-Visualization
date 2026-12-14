@@ -1217,7 +1217,7 @@ $$v\,u \;=\; e^{2\pi i \theta}\, u\, v.$$
     <input type="range" id="nct-th" min="0" max="100" step="0.1" value="61.8">
     <span class="readout" id="nct-th-out" style="min-width:90px;flex:0 0 auto">θ = 0.618</span>
   </div>
-  <svg id="nct-svg" viewBox="0 0 540 280" width="540" height="280" role="img" aria-label="A_θ — a knob with no spectrum"></svg>
+  <svg id="nct-svg" viewBox="0 0 720 280" width="720" height="280" role="img" aria-label="A_θ — a knob with no spectrum"></svg>
   <div class="readout" id="nct-out"></div>
 </div>
 
@@ -1247,7 +1247,8 @@ $$v\,u \;=\; e^{2\pi i \theta}\, u\, v.$$
     while(svg.firstChild) svg.removeChild(svg.firstChild);
     const θ = (+sl.value)/100;
     sout.textContent = `θ = ${θ.toFixed(3)}`;
-    const W=540, H=280;
+    // Wide enough for the status lines at x = 320, the longest ~380 units.
+    const W=720, H=280;
     const rat = isRational(θ);
 
     // Visualize the unit-disc orbit of v u v* u* relation: angles e^{2πiθ}
@@ -1982,10 +1983,11 @@ $$\omega(a) = \langle \pi_\omega(a)\Omega_\omega,\, \Omega_\omega\rangle_\omega,
         svg.appendChild(SVG('circle',{cx:x,cy:170,r:7,fill:'var(--blue)'}));
         svg.appendChild(Object.assign(SVG('text',{x,y:188,'text-anchor':'middle','font-size':11,fill:'var(--mute)'}),{textContent:`(${p})`}));
       });
-      svg.appendChild(Object.assign(SVG('text',{x:midX+70 + 6*38 + 10, y:174,'font-size':12,fill:'var(--mute)'}),{textContent:'…'}));
+      svg.appendChild(Object.assign(SVG('text',{x:midX+70 + 5*38 + 14, y:174,'font-size':12,fill:'var(--mute)'}),{textContent:'…'}));
       // generic point (0) drawn as a fat fuzzy bar across
-      svg.appendChild(SVG('rect',{x:midX+50, y:240, width:300, height:18, fill:'var(--violet)','fill-opacity':0.25, stroke:'var(--violet)','stroke-dasharray':'3,3'}));
-      svg.appendChild(Object.assign(SVG('text',{x:midX+200,y:252,'text-anchor':'middle','font-size':12,fill:'var(--violet)'}),{textContent:'(0) — generic point, dense in Spec ℤ'}));
+      // The bar spans the right half and ends inside the frame (it ran to x = 660).
+      svg.appendChild(SVG('rect',{x:midX+30, y:240, width:270, height:18, fill:'var(--violet)','fill-opacity':0.25, stroke:'var(--violet)','stroke-dasharray':'3,3'}));
+      svg.appendChild(Object.assign(SVG('text',{x:midX+165,y:252,'text-anchor':'middle','font-size':12,fill:'var(--violet)'}),{textContent:'(0) — generic point, dense in Spec ℤ'}));
       svg.appendChild(Object.assign(SVG('text',{x:3*W/4,y:280,'text-anchor':'middle','font-size':12,fill:'var(--mute)'}),{textContent:'closed points + 1 generic point;  topology cofinite'}));
 
       out.textContent =

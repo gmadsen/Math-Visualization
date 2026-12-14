@@ -349,7 +349,9 @@ $$L_{\tilde g}\bigl(\phi\bigr) \;=\; e^{-(n+2)u/2}\,L_g\!\bigl(e^{(n-2)u/2}\,\ph
     const px2 = x2 + (n-3)/9 * plotW;
     const py2 = y2 + plotH - ((crit-2)/8) * plotH;
     svg.appendChild(SVG('circle',{cx:px2, cy:py2, r:5, fill:'var(--yellow)'}));
-    svg.appendChild(SVG('text',{x:px2+8, y:py2-6, 'font-size':12, fill:'var(--yellow)'})).textContent = `2^* = ${crit.toFixed(3)}`;
+    // Grows leftward past mid-plot: at n = 12 it ran off the frame.
+    const f2 = px2 > x2 + plotW/2;
+    svg.appendChild(SVG('text',{x:px2+(f2?-8:8), y:py2-6, 'font-size':12, fill:'var(--yellow)', 'text-anchor':f2?'end':'start'})).textContent = `2^* = ${crit.toFixed(3)}`;
     out.textContent =
       `dimension n = ${n}\n` +
       `conformal Laplacian: L_g = −Δ_g + ${c_n.toFixed(4)} · R_g\n` +
@@ -767,7 +769,10 @@ $$\mathcal{L}_\theta(X,\bar Y) \;=\; \sum_{j,k}\frac{\partial^2 \rho}{\partial z
     // Two-eigenvalue scenario: probe a generic point.
     // We'll display: the ellipsoid (slice in R^4 -> R^2), the chosen boundary point, and the Levi eigenvalue.
     const cx = W/2, cy = H/2;
-    const rx = 110, ry = 110/e;
+    // Semi-axes 1 (z₁) and e (z₂) in a common unit u, shrunk for large e so the
+    // top point (0, e) and its labels stay in frame.
+    const u = Math.min(110, 120/e);
+    const rx = u, ry = u*e;
     svg.appendChild(SVG('ellipse',{cx:cx, cy:cy, rx:rx, ry:ry, fill:'none', stroke:'var(--cyan)', 'stroke-width':1.4}));
     // Mark two boundary points: (1,0) at right, (0, e) at top
     svg.appendChild(SVG('circle',{cx:cx+rx, cy:cy, r:5, fill:'var(--yellow)'}));

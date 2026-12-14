@@ -466,12 +466,13 @@ $$\mathrm{Amp}(X) \;=\; \{\, [L] \in N^1(X)_\mathbb{R} : L \text{ ample}\,\}.$$
     while(svg.firstChild) svg.removeChild(svg.firstChild);
 
     // shaded ample region: first quadrant of (a,b)
-    svg.appendChild(SVG('rect', {x:ox, y:oy-scale*5, width:scale*5, height:scale*5,
+    // The cone and its boundary are drawn to the plot box (x ≤ 570, y ≥ 20), not 5 units out.
+    svg.appendChild(SVG('rect', {x:ox, y:20, width:570-ox, height:oy-20,
       fill: 'var(--cyan)', 'fill-opacity': 0.10}));
     // boundary lines (nef boundary)
-    svg.appendChild(SVG('line', {x1:ox, y1:oy-scale*5, x2:ox, y2:oy+10,
+    svg.appendChild(SVG('line', {x1:ox, y1:20, x2:ox, y2:oy+10,
       stroke:'var(--violet)', 'stroke-width':2, 'stroke-dasharray':'5,4'}));
-    svg.appendChild(SVG('line', {x1:ox-10, y1:oy, x2:ox+scale*5, y2:oy,
+    svg.appendChild(SVG('line', {x1:ox-10, y1:oy, x2:570, y2:oy,
       stroke:'var(--violet)', 'stroke-width':2, 'stroke-dasharray':'5,4'}));
 
     // axes
@@ -482,19 +483,19 @@ $$\mathrm{Amp}(X) \;=\; \{\, [L] \in N^1(X)_\mathbb{R} : L \text{ ample}\,\}.$$
     for(let k=-4;k<=4;k++){
       if(k===0) continue;
       svg.appendChild(SVG('line', {x1:ox+k*scale, y1:oy-3, x2:ox+k*scale, y2:oy+3, stroke:'var(--mute)'}));
-      svg.appendChild(SVG('line', {x1:ox-3, y1:oy-k*scale, x2:ox+3, y2:oy-k*scale, stroke:'var(--mute)'}));
+      if(Math.abs(k)<=2) svg.appendChild(SVG('line', {x1:ox-3, y1:oy-k*scale, x2:ox+3, y2:oy-k*scale, stroke:'var(--mute)'}));
     }
 
     // labels
     const lx = SVG('text', {x:560, y:oy-8, 'font-size':14, fill:'var(--mute)', 'text-anchor':'end'});
-    lx.textContent = 'b (coefficient of H_2)';
+    lx.textContent = 'b (coefficient of H₂)';
     svg.appendChild(lx);
     const ly = SVG('text', {x:ox+8, y:30, 'font-size':14, fill:'var(--mute)'});
-    ly.textContent = 'a (coefficient of H_1)';
+    ly.textContent = 'a (coefficient of H₁)';
     svg.appendChild(ly);
 
     // nef boundary label
-    const nefLab = SVG('text', {x:ox+scale*5+5, y:oy-3, 'font-size':12, fill:'var(--violet)'});
+    const nefLab = SVG('text', {x:566, y:oy+18, 'font-size':12, fill:'var(--violet)', 'text-anchor':'end'});
     nefLab.textContent = 'Nef ∂';
     svg.appendChild(nefLab);
 
@@ -810,8 +811,9 @@ $$\varphi_{L^{\otimes n}}\colon X \to \mathbb{P}\bigl(H^0(X, L^{\otimes n})^\vee
     svg.appendChild(SVG('line', {x1:cx-R*1.2, y1:cy, x2:cx+R*1.3, y2:cy, stroke:'var(--line)'}));
     svg.appendChild(SVG('line', {x1:cx, y1:cy-R*1.2, x2:cx, y2:cy+R*1.2, stroke:'var(--line)'}));
 
-    const lab = SVG('text', {x:cx+R*1.4, y:cy+5, 'font-size':12, fill:'var(--mute)'});
-    lab.textContent = 'image in P^' + n + ' (schematic 2D)';
+    // Above the plot, ending at the x-axis tip: right of the axis it ran off the frame.
+    const lab = SVG('text', {x:cx+R*1.3, y:cy-R*1.2-8, 'text-anchor':'end', 'font-size':12, fill:'var(--mute)'});
+    lab.textContent = 'image in ℙ' + String(n).replace(/\d/g, (c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]) + ' (schematic 2D)';
     svg.appendChild(lab);
 
     // verdict

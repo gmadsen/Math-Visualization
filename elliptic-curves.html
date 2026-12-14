@@ -363,15 +363,24 @@ giving $P + Q = (x_3, y_3)$.</p>
         const xB = XMAX, yB = lam*(XMAX - P[0]) + P[1];
         svg.appendChild(SVG('line',{x1:sx(xA),y1:sy(yA),x2:sx(xB),y2:sy(yB),
           stroke:'var(--blue)','stroke-width':1.2,'stroke-dasharray':'3 3'}));
-        // vertical dashed to reflected sum
-        svg.appendChild(SVG('line',{x1:sx(tx),y1:sy(ty),x2:sx(x3),y2:sy(y3),
-          stroke:'var(--cyan)','stroke-width':1,'stroke-dasharray':'4 4'}));
+        // P + Q can land far outside the window (nearly vertical chords). Points and the
+        // reflection line are clamped to the plot box; an off-plot sum is a hollow marker
+        // on the edge, labelled as such.
+        const clampX = x => Math.max(XMIN, Math.min(XMAX, x)), clampY = y => Math.max(YMIN, Math.min(YMAX, y));
+        const sumIn = x3 >= XMIN && x3 <= XMAX && y3 >= YMIN && y3 <= YMAX;
+        const thirdIn = tx >= XMIN && tx <= XMAX && ty >= YMIN && ty <= YMAX;
+        if(x3 >= XMIN && x3 <= XMAX){
+          svg.appendChild(SVG('line',{x1:sx(tx),y1:sy(clampY(ty)),x2:sx(x3),y2:sy(clampY(y3)),
+            stroke:'var(--cyan)','stroke-width':1,'stroke-dasharray':'4 4'}));
+        }
         // third intersection (greyed)
-        svg.appendChild(SVG('circle',{cx:sx(tx), cy:sy(ty), r:4, fill:'var(--mute)'}));
+        if(thirdIn) svg.appendChild(SVG('circle',{cx:sx(tx), cy:sy(ty), r:4, fill:'var(--mute)'}));
         // sum point
-        svg.appendChild(SVG('circle',{cx:sx(x3), cy:sy(y3), r:5, fill:'var(--green)'}));
-        const lbl = SVG('text',{x:sx(x3)+8, y:sy(y3)-6,'font-size':12, fill:'var(--green)'});
-        lbl.textContent = 'P+Q';
+        const ex = sx(clampX(x3)), ey = sy(clampY(y3));
+        svg.appendChild(SVG('circle',{cx:ex, cy:ey, r:5, fill:sumIn ? 'var(--green)' : 'none', stroke:'var(--green)', 'stroke-width':1.6}));
+        const flipX = ex > W - 140, flipY = ey < PADY + 16;
+        const lbl = SVG('text',{x:ex + (flipX ? -8 : 8), y:ey + (flipY ? 16 : -6),'font-size':12, fill:'var(--green)', 'text-anchor':flipX ? 'end' : 'start'});
+        lbl.textContent = sumIn ? 'P+Q' : 'P+Q is off the plot';
         svg.appendChild(lbl);
         msg += '\nP+Q = (' + x3.toFixed(3) + ', ' + y3.toFixed(3) + ')';
       }
@@ -618,17 +627,22 @@ giving $P + Q = (x_3, y_3)$.</p>
     const tP = SVG('text',{x:sx(P[0])+8,y:sy(P[1])+4,'font-size':12,fill:'var(--pink)'});
     tP.textContent='P'; svg.appendChild(tP);
 
-    // mark intermediate
+    // Multiples can leave the window; those are clamped to its edge (hollow, labelled).
+    const inWin = p => p.x >= XMIN && p.x <= XMAX && p.y >= YMIN && p.y <= YMAX;
+    // mark intermediate (only those inside the window)
     for(let k=1;k<seq.length-1;k++){
       const p = seq[k];
-      svg.appendChild(SVG('circle',{cx:sx(p.x),cy:sy(p.y),r:3,fill:'var(--mute)'}));
+      if(inWin(p)) svg.appendChild(SVG('circle',{cx:sx(p.x),cy:sy(p.y),r:3,fill:'var(--mute)'}));
     }
     // nP highlighted
     if(!abort){
       const last = seq[seq.length-1];
-      svg.appendChild(SVG('circle',{cx:sx(last.x),cy:sy(last.y),r:6,fill:'var(--green)'}));
-      const t = SVG('text',{x:sx(last.x)+8,y:sy(last.y)-6,'font-size':12,fill:'var(--green)'});
-      t.textContent = n+'P'; svg.appendChild(t);
+      const lin = inWin(last);
+      const ex = sx(Math.max(XMIN, Math.min(XMAX, last.x))), ey = sy(Math.max(YMIN, Math.min(YMAX, last.y)));
+      svg.appendChild(SVG('circle',{cx:ex,cy:ey,r:6,fill:lin?'var(--green)':'none',stroke:'var(--green)','stroke-width':1.6}));
+      const flipX = ex > W - 150, flipY = ey < PADY + 16;
+      const t = SVG('text',{x:ex+(flipX?-8:8),y:ey+(flipY?18:-6),'font-size':12,fill:'var(--green)','text-anchor':flipX?'end':'start'});
+      t.textContent = lin ? n+'P' : n+'P is off the plot'; svg.appendChild(t);
       out.textContent = n+'P = ('+last.x.toFixed(4)+', '+last.y.toFixed(4)+')';
     } else {
       out.textContent = 'iteration reached O (or a 2-torsion vertical tangent); try smaller |n|.';

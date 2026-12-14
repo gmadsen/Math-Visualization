@@ -911,13 +911,15 @@ $$\mathrm{Ext}^i_{\mathrm{Cond}(\mathbb{R})}\bigl(M_{p'}(S),\, V\bigr) \;=\; 0 \
       t.textContent = label; svg.appendChild(t);
     }
     const isLiq = (mode === 'raff');
-    box(-160, -45, 200, 50, 'condensed ring R', 'var(--yellow)');
-    box(   0, -45, 200, 50, isLiq ? 'liquid_p modules' : 'solid modules class', 'var(--cyan)');
-    box( 160, -45, 200, 50, 'derived cat', 'var(--green)');
-    drawArrow(svg, [-60, -45], [-100, -45], {color:'var(--mute)', label:'discrete', markerId:'cmAR-d', width:1.4, pad1:8, pad2:8});
-    drawArrow(svg, [100, -45], [60, -45], {color:'var(--mute)', label:'D(...)', markerId:'cmAR-D', width:1.4, pad1:8, pad2:8});
+    // Three boxes side by side within the frame (x from -280 to 280), arrows in the gaps.
+    box(-195, -45, 140, 50, 'condensed ring R', 'var(--yellow)');
+    box(   0, -45, 150, 50, isLiq ? 'liquid_p modules' : 'solid modules', 'var(--cyan)');
+    box( 195, -45, 140, 50, 'derived cat', 'var(--green)');
+    drawArrow(svg, [-125, -45], [-75, -45], {color:'var(--mute)', label:'discrete', markerId:'cmAR-d', width:1.4, pad1:4, pad2:4});
+    drawArrow(svg, [75, -45], [125, -45], {color:'var(--mute)', label:'D(...)', markerId:'cmAR-D', width:1.4, pad1:4, pad2:4});
+    // Only the category's name: the sentence after it is in the readout.
     const lblD = SVG('text',{x:0, y:25, 'text-anchor':'middle', 'font-size':12, fill:'var(--ink)','font-style':'italic'});
-    lblD.textContent = r.derivedCategory;
+    lblD.textContent = r.derivedCategory.split(' -- ')[0];
     svg.appendChild(lblD);
     const lines = [];
     lines.push('Analytic ring: ' + r.name);

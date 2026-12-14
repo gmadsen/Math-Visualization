@@ -162,7 +162,7 @@ The horizontal subspace at $p$ is then $H_p = \ker A_p$.</div>
       const t = k/STEPS * 2*Math.PI;
       const bx = 90*Math.cos(t), by = 80 + 18*Math.sin(t);
       const integrand = A0 * t;
-      const h = -integrand * 16;
+      const h = -integrand * 8;   // 8 px per unit: at |A₀| = 2 the lift's end moves 100 px and stays in the frame
       const yTop = by + h - 30;
       pts.push([bx, yTop]);
     }
@@ -357,7 +357,7 @@ $$W_R(\gamma) \;=\; \tr_V\bigl(R(\mathrm{Hol}_A(\gamma))\bigr),$$
     <label for="wilson-cx">center x:</label>
     <input type="range" id="wilson-cx" min="-100" max="100" step="1" value="0">
   </div>
-  <svg id="wilson-svg" viewBox="-180 -120 360 240" width="100%" height="260" role="img" aria-label="Wilson loop encircling a magnetic flux tube"></svg>
+  <svg id="wilson-svg" viewBox="-250 -150 500 300" width="100%" height="300" role="img" aria-label="Wilson loop encircling a magnetic flux tube"></svg>
   <div class="readout" id="wilson-out"></div>
 </div>
 <p class="small">The pink disk is a localized region of constant magnetic flux $F = B\,dx\wedge dy$. The blue solid circle is the Wilson loop $\gamma$. The holonomy phase is $e^{i\Phi}$ where $\Phi$ is the flux through the part of the disk enclosed by $\gamma$ — when the loop misses the flux tube the phase is $1$; when it fully encloses the tube the phase is $e^{i\Phi_{\mathrm{total}}}$.</p>
@@ -389,10 +389,11 @@ $$W_R(\gamma) \;=\; \tr_V\bigl(R(\mathrm{Hol}_A(\gamma))\bigr),$$
   }
   function render(){
     while(svg.firstChild) svg.removeChild(svg.firstChild);
-    for(let i=-150; i<=150; i+=30){
-      svg.appendChild(SVG('line',{x1:i,y1:-100,x2:i,y2:100,stroke:'var(--line)','stroke-width':0.5}));
-      if(i>=-100 && i<=100)
-        svg.appendChild(SVG('line',{x1:-150,y1:i,x2:150,y2:i,stroke:'var(--line)','stroke-width':0.5}));
+    // Frame and grid sized for the largest loop the sliders allow (radius 140 centred at x = ±100).
+    for(let i=-240; i<=240; i+=30){
+      svg.appendChild(SVG('line',{x1:i,y1:-140,x2:i,y2:140,stroke:'var(--line)','stroke-width':0.5}));
+      if(i>=-120 && i<=120)
+        svg.appendChild(SVG('line',{x1:-240,y1:i,x2:240,y2:i,stroke:'var(--line)','stroke-width':0.5}));
     }
     svg.appendChild(SVG('circle',{cx:fluxX,cy:fluxY,r:fluxR,fill:'rgba(224,122,95,0.25)',
       stroke:'var(--pink)','stroke-width':1.5}));

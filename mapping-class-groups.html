@@ -624,16 +624,18 @@ $$Q_X\colon H_2(X;\mathbb{Z})\times H_2(X;\mathbb{Z})\to\mathbb{Z}, \qquad Q_X(\
                    (det === 0 ? 'no (degenerate)' : 'no (det = '+det+', not ±1)');
     // bar plot for signature
     const cx = 480;
+    // 38 per unit: two positive (or negative) eigenvalues and the bar's sign label fit the 200-high frame.
+    const U = 38;
     svg.appendChild(SVG('line',{x1:cx,y1:30,x2:cx,y2:170,stroke:'var(--mute)','stroke-width':1}));
     if(bplus){
-      svg.appendChild(SVG('rect',{x:cx-2,y:H/2-50*bplus,width:60,height:50*bplus,fill:'var(--cyan)',opacity:0.7}));
-      const tp = SVG('text',{x:cx+30,y:H/2-50*bplus-6,'text-anchor':'middle','font-size':12,fill:'var(--cyan)'});
+      svg.appendChild(SVG('rect',{x:cx-2,y:H/2-U*bplus,width:60,height:U*bplus,fill:'var(--cyan)',opacity:0.7}));
+      const tp = SVG('text',{x:cx+30,y:H/2-U*bplus-6,'text-anchor':'middle','font-size':12,fill:'var(--cyan)'});
       tp.textContent='+'; svg.appendChild(tp);
     }
     if(bminus){
-      svg.appendChild(SVG('rect',{x:cx-62,y:H/2,width:60,height:50*bminus,fill:'var(--pink)',opacity:0.7}));
-      const tn = SVG('text',{x:cx-32,y:H/2+50*bminus+18,'text-anchor':'middle','font-size':12,fill:'var(--pink)'});
-      tn.textContent='-'; svg.appendChild(tn);
+      svg.appendChild(SVG('rect',{x:cx-62,y:H/2,width:60,height:U*bminus,fill:'var(--pink)',opacity:0.7}));
+      const tn = SVG('text',{x:cx-32,y:H/2+U*bminus+16,'text-anchor':'middle','font-size':12,fill:'var(--pink)'});
+      tn.textContent='−'; svg.appendChild(tn);
     }
     out.textContent =
       `2×2 symmetric form Q\n` +

@@ -193,7 +193,9 @@ The sequence of exponents is $0, 1, 4, 9, 16, 25, \ldots$ — the perfect square
     const vC = thetaReal(yC);
     svg.appendChild(SVG('line',{x1:X(yC),y1:pad.t,x2:X(yC),y2:H-pad.b,stroke:'var(--yellow)','stroke-dasharray':'2 3'}));
     svg.appendChild(SVG('circle',{cx:X(yC),cy:Y(Math.min(vC,ymax+1)),r:4,fill:'var(--yellow)'}));
-    const lab = SVG('text',{x:X(yC)+8, y:Y(Math.min(vC,ymax+1))-8,'font-size':12, fill:'var(--yellow)'});
+    // Grows leftward in the right part of the plot (it ran off the frame at the slider's top).
+    const labL = X(yC) > W - 170;
+    const lab = SVG('text',{x:X(yC)+(labL?-8:8), y:Y(Math.min(vC,ymax+1))-8,'font-size':12, fill:'var(--yellow)','text-anchor':labL?'end':'start'});
     lab.textContent = `θ(i·${yC.toFixed(2)}) ≈ ${vC.toFixed(4)}`;
     svg.appendChild(lab);
     yv.textContent = `y = ${yC.toFixed(2)},  θ = ${vC.toFixed(5)}`;

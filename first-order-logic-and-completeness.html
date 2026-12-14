@@ -405,7 +405,8 @@ The choice of language is a design decision: it fixes what counts as an atomic s
       }
     }
     // matrix label
-    const lbl = SVG('text',{x:X0 + n*cell/2, y:Y0 - 26,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});
+    // Left-aligned: centred on a small matrix, this caption ran off the left edge.
+    const lbl = SVG('text',{x:8, y:Y0 - 26,'font-size':12,fill:'var(--mute)'});
     lbl.textContent = 'R as a matrix (row = i, col = j; cyan = R(i,j) holds)'; svg.appendChild(lbl);
     // graph view
     const Gx = 380, Gy = 120;
@@ -996,7 +997,7 @@ where $\overline{n}$ is the numeral $1+1+\cdots+1$ ($n$ times). Every finite sub
     const NY = 110;
     svg.appendChild(SVG('line',{x1:NX, y1:NY, x2:NX+NW, y2:NY, stroke:'var(--line)','stroke-width':1.2}));
     const ttN = SVG('text',{x:NX, y:NY-30,'font-size':12,fill:'var(--mute)'});
-    ttN.textContent = 'witness for the prefix in (N, +, ·, 0, 1, <):';
+    ttN.textContent = 'witness for the prefix in (ℕ, +, ·, 0, 1, <):';
     svg.appendChild(ttN);
     const NUMS = 12;
     for(let i=0;i<NUMS;i++){
@@ -1028,11 +1029,14 @@ where $\overline{n}$ is the numeral $1+1+\cdots+1$ ($n$ times). Every finite sub
     }
     // bottom commentary
     const lines = step===0 ? 'no clauses yet — Σ = ∅ is trivially satisfiable.'
-      : step <= CLAUSES.length-1 ? `prefix of ${step} clauses: pick c := ${forbidden+1}; this satisfies the prefix in (N, …).`
-      : `every finite prefix is satisfiable in (N,…). compactness ⇒ the full Σ is satisfiable. its model contains a "c" different from every standard numeral — a non-standard natural.`;
-    const ct = SVG('text',{x:W/2, y:230,'text-anchor':'middle','font-size':12, fill:'var(--mute)'});
-    ct.textContent = lines;
-    svg.appendChild(ct);
+      : step <= CLAUSES.length-1 ? `prefix of ${step} clauses: pick c := ${forbidden+1}; this satisfies the prefix in (ℕ, …).`
+      : `every finite prefix is satisfiable in (ℕ, …), so by compactness the full Σ is.\nIts model has a c unequal to every standard numeral: a non-standard natural.`;
+    // The last state's commentary takes two lines; one line ran past both edges.
+    lines.split('\n').forEach((ln, k, all) => {
+      const ct = SVG('text',{x:W/2, y:262 - 16*(all.length-1-k),'text-anchor':'middle','font-size':12, fill:'var(--mute)'});
+      ct.textContent = ln;
+      svg.appendChild(ct);
+    });
 
     stepLbl.textContent = `step ${step} of ${CLAUSES.length}`;
     prev.disabled = step===0;

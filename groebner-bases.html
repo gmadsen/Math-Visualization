@@ -188,7 +188,8 @@ window.MVKatexMacros={
     const P = POLYS[polyIdx];
     const sorted = [...P.mons].sort(cmp(order));
     // viewBox 360x280 with left/bottom margins
-    const ML=36, MR=12, MT=24, MB=36;
+    // Right margin holds the rank label (#n) of a monomial on the last column.
+    const ML=36, MR=34, MT=24, MB=36;
     const W = 360 - ML - MR, H = 280 - MT - MB;
     const maxA = Math.max(...P.mons.map(m=>m[0]),3);
     const maxB = Math.max(...P.mons.map(m=>m[1]),3);
@@ -225,7 +226,7 @@ window.MVKatexMacros={
       lab.textContent = monStr(a,b);
       svg.appendChild(lab);
       // rank number
-      const rk = SVG('text',{x:X(a)+10,y:Y(b)+14,'text-anchor':'start','font-size':10,fill:'var(--mute)'});
+      const rk = SVG('text',{x:X(a)+10,y:Y(b)+14,'text-anchor':'start','font-size':11,fill:'var(--mute)'});
       rk.textContent = '#'+(i+1);
       svg.appendChild(rk);
     });
