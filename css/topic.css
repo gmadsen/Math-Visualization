@@ -111,9 +111,11 @@ main > .page-context + section{margin-top:3.6rem}
 main > section > h2:first-child{margin-top:0}
 /* Running text in the column is set a step up from the 17px base, which the
    figures' own labels and controls keep: only direct children, so nothing
-   inside a widget changes. */
-main > section > :is(p,ul,ol,dl,blockquote,.note,.ok,.bad):not(:has(svg,canvas,.widget)),
-main > :is(p,ul,ol):not(.page-field):not(:has(svg,canvas,.widget)){font-size:var(--text-size)}
+   inside a widget changes, and not a block holding a figure (an <svg> or
+   <canvas> its labels would grow with); KaTeX's own <svg> glyphs (roots,
+   long arrows) are text and do not count. */
+main > section > :is(p,ul,ol,dl,blockquote,.note,.ok,.bad):not(:has(svg:not(.katex svg),canvas,.widget)),
+main > :is(p,ul,ol):not(.page-field):not(:has(svg:not(.katex svg),canvas,.widget)){font-size:var(--text-size)}
 :root{--text-size:1rem}
 @media (min-width:881px){:root{--text-size:1.15rem}}
 /* Each section holds its margin references (they float); a reference column
