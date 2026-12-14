@@ -92,7 +92,7 @@ So the score lives in the space of mean-zero random variables — and its covari
 
 <div class="widget" id="w-manifold">
   <div class="hd"><div class="ttl">Each point is a distribution</div><div class="hint">drag (μ, σ) in the half-plane (top) — the Gaussian density it names is drawn below</div></div>
-  <svg id="manifold-svg" viewBox="0 0 640 360" width="640" height="360"><title>The Gaussian family as the upper half-plane: a point (mu, sigma) and the bell curve it names</title></svg>
+  <svg id="manifold-svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="The Gaussian family as the upper half-plane: a point (mu, sigma) and the bell curve it names"></svg>
   <div class="row">
     <label for="mf-mu">mean $\mu$:</label>
     <input type="range" id="mf-mu" min="-3" max="3" step="0.1" value="0">
@@ -189,7 +189,7 @@ The first form shows $G(\theta)=(g_{ij})$ is a covariance, hence symmetric posit
 
 <div class="widget" id="w-fisher">
   <div class="hd"><div class="ttl">The Fisher metric is hyperbolic</div><div class="hint">move (μ, σ); the ellipses are unit Fisher balls — they shrink as σ → 0</div></div>
-  <svg id="fisher-svg" viewBox="0 0 640 360" width="640" height="360"><title>Unit Fisher balls on the Gaussian half-plane shrink toward sigma = 0</title></svg>
+  <svg id="fisher-svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Unit Fisher balls on the Gaussian half-plane shrink toward sigma = 0"></svg>
   <div class="row">
     <label for="fm-mu">base $\mu$:</label>
     <input type="range" id="fm-mu" min="-2.5" max="2.5" step="0.1" value="0">
@@ -258,7 +258,7 @@ The first form shows $G(\theta)=(g_{ij})$ is a covariance, hence symmetric posit
 </script>
 <p>Each point of the upper half-plane below is a Gaussian $\mathcal N(\mu,\sigma^2)$, and the Fisher information metric makes it <strong>hyperbolic</strong>: $ds^2=(d\mu^2+2\,d\sigma^2)/\sigma^2$. Drag the two distributions and watch the <em>geodesic</em> — the curve of shortest statistical distance — bow away from the naive straight line, curving toward <em>larger</em> $\sigma$: a detour through small $\sigma$ is costly, because where distributions are sharp even a tiny shift in $\mu$ makes them easy to tell apart, so the shortest path keeps clear of the $\sigma\to0$ boundary. The readout gives the Fisher–Rao distance; for two Gaussians with the same mean it is exactly $\sqrt2\,|\ln(\sigma_2/\sigma_1)|$, so doubling the standard deviation costs the same whether it starts small or large — the signature of hyperbolic, scale-invariant geometry.</p><div class="widget" id="w-fisher-geo">
   <div class="hd"><div class="ttl">Drag two Gaussians: the Fisher–Rao geodesic</div><div class="hint">the statistical manifold is hyperbolic</div></div>
-  <svg id="fisher-geo-svg" viewBox="0 0 520 320" width="520" height="320"><title>Two Gaussians on the (mu, sigma) upper half-plane with the curved Fisher-Rao geodesic between them, illustrating the hyperbolic Fisher information geometry</title></svg>
+  <svg id="fisher-geo-svg" viewBox="0 0 520 320" width="520" height="320" role="group" aria-label="Two Gaussians on the (mu, sigma) upper half-plane with the curved Fisher-Rao geodesic between them, illustrating the hyperbolic Fisher information geometry"></svg>
   <div class="readout" id="fisher-geo-out"></div>
 </div><script>
 (function(){
@@ -317,13 +317,15 @@ The first form shows $G(\theta)=(g_{ij})$ is a covariance, hence symmetric posit
   function toSvg(ev){ const q=svg.createSVGPoint(); q.x=ev.clientX; q.y=ev.clientY; return q.matrixTransform(svg.getScreenCTM().inverse()); }
   pts.forEach(function(p){ const r=p.r||7;
     const h=SVG('circle',{cx:p.x,cy:p.y,r:r,fill:(p.color||'var(--cyan)'),stroke:'var(--bg)','stroke-width':1.5});
-    h.style.cursor='grab'; h.style.touchAction='none'; HL.appendChild(h);
+    // A point locked on both axes is a fixed marker, not a handle: no grab cursor, no drag.
+    const pinned=p.lockX&&p.lockY;
+    if(!pinned){ h.style.cursor='grab'; h.style.touchAction='none'; } HL.appendChild(h);
     let lab=null; if(p.label){ lab=SVG('text',{x:p.x+r+5,y:p.y-r-3,'font-size':12,fill:(p.color||'var(--cyan)')}); lab.textContent=p.label; HL.appendChild(lab); }
     handles.push({h:h,lab:lab,p:p,r:r});
-    h.addEventListener('pointerdown',function(ev){ ev.preventDefault(); drag=p; h.style.cursor='grabbing'; try{h.setPointerCapture(ev.pointerId);}catch(e){} });
+    if(!pinned) h.addEventListener('pointerdown',function(ev){ ev.preventDefault(); drag=p; h.style.cursor='grabbing'; try{h.setPointerCapture(ev.pointerId);}catch(e){} });
   });
   window.addEventListener('pointermove',function(ev){ if(!drag) return; const q=toSvg(ev); if(!drag.lockX)drag.x=q.x; if(!drag.lockY)drag.y=q.y; clampPt(drag); render(); });
-  window.addEventListener('pointerup',function(){ drag=null; for(const o of handles) o.h.style.cursor='grab'; });
+  window.addEventListener('pointerup',function(){ drag=null; for(const o of handles) if(!(o.p.lockX&&o.p.lockY)) o.h.style.cursor='grab'; });
   function render(){ draw(); for(const o of handles){ o.h.setAttribute('cx',o.p.x); o.h.setAttribute('cy',o.p.y); if(o.lab){ o.lab.setAttribute('x',o.p.x+o.r+5); o.lab.setAttribute('y',o.p.y-o.r-3); } } }
   pts.forEach(clampPt); render();
 })();
@@ -360,7 +362,7 @@ The same expansion holds for the reversed $\mathrm{KL}(p_{\theta+\delta}\,\|\,p_
 
 <div class="widget" id="w-klfisher">
   <div class="hd"><div class="ttl">KL ≈ ½ Fisher</div><div class="hint">shrink the window — exact KL and the Fisher parabola agree to 2nd order</div></div>
-  <svg id="klfisher-svg" viewBox="0 0 640 340" width="640" height="340"><title>Exact KL divergence versus the Fisher quadratic as the displacement shrinks</title></svg>
+  <svg id="klfisher-svg" viewBox="0 0 640 340" width="640" height="340" role="img" aria-label="Exact KL divergence versus the Fisher quadratic as the displacement shrinks"></svg>
   <div class="row">
     <label for="kf-p">base $\theta=p$:</label>
     <input type="range" id="kf-p" min="0.1" max="0.9" step="0.05" value="0.5">
@@ -444,7 +446,7 @@ The same expansion holds for the reversed $\mathrm{KL}(p_{\theta+\delta}\,\|\,p_
 
 <div class="widget" id="w-natgrad">
   <div class="hd"><div class="ttl">Natural gradient ignores the coordinates</div><div class="hint">raise the skew — the vanilla path zig-zags, the natural-gradient path stays straight</div></div>
-  <svg id="natgrad-svg" viewBox="0 0 640 360" width="640" height="360"><title>Vanilla versus natural gradient descent on an ill-conditioned objective</title></svg>
+  <svg id="natgrad-svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Vanilla versus natural gradient descent on an ill-conditioned objective"></svg>
   <div class="row">
     <label for="ng-skew">coordinate skew $\kappa$:</label>
     <input type="range" id="ng-skew" min="1" max="12" step="0.5" value="6">
@@ -530,7 +532,7 @@ The gradient of $\psi$ defines the <strong>dual (expectation) coordinates</stron
 
 <div class="widget" id="w-expfam">
   <div class="hd"><div class="ttl">θ ↔ η by Legendre duality</div><div class="hint">slide θ; η = ∇ψ(θ) is the tangent slope and the mean coordinate</div></div>
-  <svg id="expfam-svg" viewBox="0 0 640 360" width="640" height="360"><title>The convex log-partition and its Legendre dual mean coordinate for Bernoulli / Gaussian</title></svg>
+  <svg id="expfam-svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="The convex log-partition and its Legendre dual mean coordinate for Bernoulli / Gaussian"></svg>
   <div class="row">
     <label for="ef-theta">natural $\theta$:</label>
     <input type="range" id="ef-theta" min="-4" max="4" step="0.1" value="0.5">
@@ -621,7 +623,7 @@ $$\mathrm{KL}(p\,\|\,r)\ =\ \mathrm{KL}(p\,\|\,q)\ +\ \mathrm{KL}(q\,\|\,r).$$</
 
 <div class="widget" id="w-pythag">
   <div class="hd"><div class="ttl">The KL Pythagorean theorem</div><div class="hint">place q on the foot of the perpendicular — the three KLs become additive</div></div>
-  <svg id="pythag-svg" viewBox="0 0 640 360" width="640" height="360"><title>An e-geodesic meeting an m-geodesic orthogonally makes KL additive</title></svg>
+  <svg id="pythag-svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="An e-geodesic meeting an m-geodesic orthogonally makes KL additive"></svg>
   <div class="row">
     <label for="py-py">$p$ height $\eta_{p,2}$:</label>
     <input type="range" id="py-py" min="0.5" max="3.5" step="0.1" value="2.6">

@@ -131,7 +131,7 @@ The first has bias $-\sigma^2/n$ (downward); $S^2$ is unbiased — Bessel's corr
 
 <div class="widget" id="w-mse">
   <div class="hd"><div class="ttl">Bias–variance tradeoff</div><div class="hint">two estimators of $\sigma^2$, $n=10$</div></div>
-  <svg id="mse-svg" viewBox="0 0 760 280" width="760" height="280"><title>MSE bars for biased vs unbiased variance estimator</title></svg>
+  <svg id="mse-svg" viewBox="0 0 760 280" width="760" height="280" role="img" aria-label="MSE bars for biased vs unbiased variance estimator"></svg>
   <div class="row">
     <label for="mse-sigma">true $\sigma^2$</label>
     <input id="mse-sigma" type="range" min="0.5" max="4" step="0.1" value="1.5">
@@ -247,7 +247,7 @@ Minimising $D(\hat p_n\,\|\,p_\theta)$ in $\theta$ is the same problem as maximi
 
 <div class="widget" id="w-mle">
   <div class="hd"><div class="ttl">Likelihood curve and score</div><div class="hint">Bernoulli($\theta$), drag samples</div></div>
-  <svg id="mle-svg" viewBox="0 0 760 320" width="760" height="320"><title>Log-likelihood curve with MLE marked</title></svg>
+  <svg id="mle-svg" viewBox="0 0 760 320" width="760" height="320" role="img" aria-label="Log-likelihood curve with MLE marked"></svg>
   <div class="row">
     <label for="mle-k">heads observed (k)</label>
     <input id="mle-k" type="range" min="0" max="20" step="1" value="7">
@@ -261,7 +261,7 @@ Minimising $D(\hat p_n\,\|\,p_\theta)$ in $\theta$ is the same problem as maximi
   <div class="readout" id="mle-out"></div>
 </div><p>Maximum likelihood reads the parameters straight off the data. For a Gaussian sample the score equation $\partial_\mu\ell=\sum_i(x_i-\mu)/\sigma^2=0$ solves to $\hat\mu=\bar x$, and $\hat\sigma^2=\tfrac1n\sum_i(x_i-\hat\mu)^2$ — the fitted bell that makes the observed sample most probable. Drag the data points below and watch the MLE bell track them. Slide one point far from the rest: the mean and variance both lurch toward it, because likelihood weights every residual equally — a first look at why MLE is efficient but <em>not</em> robust.</p><div class="widget" id="w-mle-fit">
   <div class="hd"><div class="ttl">Drag the data: the maximum-likelihood fit</div><div class="hint">$\hat\mu=\bar x$ from the score equation</div></div>
-  <svg id="mle-fit-svg" viewBox="0 0 540 300" width="540" height="300"><title>Dragging data points along an axis while the maximum-likelihood Gaussian fit (mean and variance) tracks them</title></svg>
+  <svg id="mle-fit-svg" viewBox="0 0 540 300" width="540" height="300" role="group" aria-label="Dragging data points along an axis while the maximum-likelihood Gaussian fit (mean and variance) tracks them"></svg>
   <div class="readout" id="mle-fit-out"></div>
 </div><script>
 (function(){
@@ -309,13 +309,15 @@ Minimising $D(\hat p_n\,\|\,p_\theta)$ in $\theta$ is the same problem as maximi
   function toSvg(ev){ const q=svg.createSVGPoint(); q.x=ev.clientX; q.y=ev.clientY; return q.matrixTransform(svg.getScreenCTM().inverse()); }
   pts.forEach(function(p){ const r=p.r||7;
     const h=SVG('circle',{cx:p.x,cy:p.y,r:r,fill:(p.color||'var(--cyan)'),stroke:'var(--bg)','stroke-width':1.5});
-    h.style.cursor='grab'; h.style.touchAction='none'; HL.appendChild(h);
+    // A point locked on both axes is a fixed marker, not a handle: no grab cursor, no drag.
+    const pinned=p.lockX&&p.lockY;
+    if(!pinned){ h.style.cursor='grab'; h.style.touchAction='none'; } HL.appendChild(h);
     let lab=null; if(p.label){ lab=SVG('text',{x:p.x+r+5,y:p.y-r-3,'font-size':12,fill:(p.color||'var(--cyan)')}); lab.textContent=p.label; HL.appendChild(lab); }
     handles.push({h:h,lab:lab,p:p,r:r});
-    h.addEventListener('pointerdown',function(ev){ ev.preventDefault(); drag=p; h.style.cursor='grabbing'; try{h.setPointerCapture(ev.pointerId);}catch(e){} });
+    if(!pinned) h.addEventListener('pointerdown',function(ev){ ev.preventDefault(); drag=p; h.style.cursor='grabbing'; try{h.setPointerCapture(ev.pointerId);}catch(e){} });
   });
   window.addEventListener('pointermove',function(ev){ if(!drag) return; const q=toSvg(ev); if(!drag.lockX)drag.x=q.x; if(!drag.lockY)drag.y=q.y; clampPt(drag); render(); });
-  window.addEventListener('pointerup',function(){ drag=null; for(const o of handles) o.h.style.cursor='grab'; });
+  window.addEventListener('pointerup',function(){ drag=null; for(const o of handles) if(!(o.p.lockX&&o.p.lockY)) o.h.style.cursor='grab'; });
   function render(){ draw(); for(const o of handles){ o.h.setAttribute('cx',o.p.x); o.h.setAttribute('cy',o.p.y); if(o.lab){ o.lab.setAttribute('x',o.p.x+o.r+5); o.lab.setAttribute('y',o.p.y-o.r-3); } } }
   pts.forEach(clampPt); render();
 })();
@@ -437,7 +439,7 @@ $$\mathrm{Var}(W)=\mathbb{E}[\mathrm{Var}(W\mid T)]+\mathrm{Var}(\mathbb{E}[W\mi
 
 <div class="widget" id="w-cr">
   <div class="hd"><div class="ttl">CRLB envelope</div><div class="hint">unbiased estimators live above the curve</div></div>
-  <svg id="cr-svg" viewBox="0 0 760 300" width="760" height="300"><title>Cramér–Rao envelope: variance vs sample size</title></svg>
+  <svg id="cr-svg" viewBox="0 0 760 300" width="760" height="300" role="img" aria-label="Cramér–Rao envelope: variance vs sample size"></svg>
   <div class="row">
     <label for="cr-fisher">Fisher info I(θ)</label>
     <input id="cr-fisher" type="range" min="0.2" max="4" step="0.05" value="1">
@@ -541,7 +543,7 @@ $$\mathbb{P}_{0.5}(\bar X>0.329)=1-\Phi\bigl(\tfrac{0.329-0.5}{1/5}\bigr)=1-\Phi
 
 <div class="widget" id="w-np">
   <div class="hd"><div class="ttl">Neyman–Pearson rejection region</div><div class="hint">slide $\alpha$, watch power follow</div></div>
-  <svg id="np-svg" viewBox="0 0 760 300" width="760" height="300"><title>Type I and II errors as overlapping Gaussian areas</title></svg>
+  <svg id="np-svg" viewBox="0 0 760 300" width="760" height="300" role="img" aria-label="Type I and II errors as overlapping Gaussian areas"></svg>
   <div class="row">
     <label for="np-mu1">true effect $\mu_1$</label>
     <input id="np-mu1" type="range" min="0.1" max="2.5" step="0.05" value="1.0">
@@ -691,7 +693,7 @@ Bayes' rule on parameters — the same identity that runs the medical-test poste
 
 <div class="widget" id="w-bayes">
   <div class="hd"><div class="ttl">Beta posterior update</div><div class="hint">prior + new flips → posterior</div></div>
-  <svg id="bayes-svg" viewBox="0 0 760 300" width="760" height="300"><title>Beta prior, likelihood, and posterior</title></svg>
+  <svg id="bayes-svg" viewBox="0 0 760 300" width="760" height="300" role="img" aria-label="Beta prior, likelihood, and posterior"></svg>
   <div class="row">
     <label for="ba-prior-a">prior α</label>
     <input id="ba-prior-a" type="range" min="0.5" max="20" step="0.5" value="1">
@@ -815,7 +817,7 @@ At $p=1/2$, this is $\mathcal{N}(0,1/4)$.</p>
 
 <div class="widget" id="w-asy">
   <div class="hd"><div class="ttl">Wilks&#39; theorem visualisation</div><div class="hint">$-2\log\Lambda$ pools to $\chi^2_r$</div></div>
-  <svg id="asy-svg" viewBox="0 0 760 320" width="760" height="320"><title>Chi-squared limit of LRT statistic</title></svg>
+  <svg id="asy-svg" viewBox="0 0 760 320" width="760" height="320" role="img" aria-label="Chi-squared limit of LRT statistic"></svg>
   <div class="row">
     <label for="asy-r">degrees of freedom $r$</label>
     <input id="asy-r" type="range" min="1" max="6" step="1" value="2">

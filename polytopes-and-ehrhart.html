@@ -90,7 +90,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-polytopes">
   <div class="hd"><div class="ttl">V-representation and H-representation of a polygon</div><div class="hint">pick a polygon; the readout lists its vertices and its half-space inequalities</div></div>
-  <svg id="polytopes-svg" viewBox="0 0 600 360" width="600" height="360"><title>A convex polygon shown with its vertices (V-representation) and its bounding half-space inequalities (H-representation), with the f-vector counting vertices and edges</title></svg>
+  <svg id="polytopes-svg" viewBox="0 0 600 360" width="600" height="360" role="img" aria-label="A convex polygon shown with its vertices (V-representation) and its bounding half-space inequalities (H-representation), with the f-vector counting vertices and edges"></svg>
   <div class="row">
     <label for="polytopes-pick">polygon:</label>
     <select id="polytopes-pick">
@@ -183,7 +183,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-euler">
   <div class="hd"><div class="ttl">The Euler relation V − E + F = 2</div><div class="hint">pick a solid; the readout reads off its f-vector and checks V − E + F</div></div>
-  <svg id="euler-svg" viewBox="0 0 600 320" width="600" height="320"><title>The f-vector of a chosen 3-polytope and the verification that V minus E plus F equals 2</title></svg>
+  <svg id="euler-svg" viewBox="0 0 600 320" width="600" height="320" role="img" aria-label="The f-vector of a chosen 3-polytope and the verification that V minus E plus F equals 2"></svg>
   <div class="row">
     <label for="euler-pick">polytope:</label>
     <select id="euler-pick">
@@ -254,7 +254,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-pick">
   <div class="hd"><div class="ttl">Pick's theorem on a draggable lattice triangle</div><div class="hint">drag the three vertices; I, B and the area update live</div></div>
-  <svg id="pick-svg" viewBox="0 0 600 420" width="600" height="420"><title>A lattice triangle whose vertices snap to the integer grid, with live counts of interior and boundary lattice points verifying Pick's theorem</title></svg>
+  <svg id="pick-svg" viewBox="0 0 600 420" width="600" height="420" role="group" aria-label="A lattice triangle whose vertices snap to the integer grid, with live counts of interior and boundary lattice points verifying Pick's theorem"></svg>
   <div class="row">
     <label for="pick-spin">cycle preset triangle:</label>
     <input type="range" id="pick-spin" min="0" max="2" step="1" value="0">
@@ -269,12 +269,13 @@ window.MVKatexMacros={
   const svg=$('#pick-svg'), out=$('#pick-out');
   const spinSl=$('#pick-spin'), spinL=$('#pick-spin-lbl'), resetBtn=$('#pick-reset');
   const W=600,H=420;
-  const GMIN=0, GMAX=8;            // lattice coordinate range shown
+  // Lattice range shown: x in [0,8], y in [0,5] — all a 600×420 figure fits at 65 px per unit.
+  const GMIN=0, GMAX=8, GMAXY=5;
   const pad=40; const u=(W-2*pad)/(GMAX-GMIN);
   const px=(x)=> pad + (x-GMIN)*u;
   const py=(y)=> H-pad - (y-GMIN)*u;
   const inv=(sx,sy)=>[ Math.round((sx-pad)/u)+GMIN, Math.round((H-pad-sy)/u)+GMIN ];
-  const PRESETS=[ [[1,1],[6,1],[1,5]], [[2,1],[6,3],[3,6]], [[1,1],[7,2],[2,7]] ];
+  const PRESETS=[ [[1,1],[6,1],[1,5]], [[2,0],[7,2],[3,5]], [[0,0],[8,1],[1,5]] ];
   let verts = PRESETS[0].map(v=>v.slice());
   let dragging=-1;
   function gcd(a,b){ a=Math.abs(a);b=Math.abs(b); while(b){[a,b]=[b,a%b];} return a; }
@@ -292,14 +293,14 @@ window.MVKatexMacros={
     svg.innerHTML='';
     spinL.textContent='preset '+(+spinSl.value);
     // grid
-    for(let g=GMIN; g<=GMAX; g++){ svg.appendChild(SVG('line',{x1:px(g),y1:py(GMIN),x2:px(g),y2:py(GMAX),stroke:'var(--line)','stroke-width':0.7,opacity:0.5}));
-      svg.appendChild(SVG('line',{x1:px(GMIN),y1:py(g),x2:px(GMAX),y2:py(g),stroke:'var(--line)','stroke-width':0.7,opacity:0.5})); }
+    for(let g=GMIN; g<=GMAX; g++){ svg.appendChild(SVG('line',{x1:px(g),y1:py(GMIN),x2:px(g),y2:py(GMAXY),stroke:'var(--line)','stroke-width':0.7,opacity:0.5}));
+      if(g<=GMAXY) svg.appendChild(SVG('line',{x1:px(GMIN),y1:py(g),x2:px(GMAX),y2:py(g),stroke:'var(--line)','stroke-width':0.7,opacity:0.5})); }
     // triangle
     const pts=verts.map(v=>px(v[0])+','+py(v[1])).join(' ');
     svg.appendChild(SVG('polygon',{points:pts,fill:'var(--cyan)','fill-opacity':0.16,stroke:'var(--cyan)','stroke-width':2}));
     // classify every lattice point
     let I=0,B=0;
-    for(let gx=GMIN; gx<=GMAX; gx++) for(let gy=GMIN; gy<=GMAX; gy++){ const cls=pointInOrOn([gx,gy],verts); let col='var(--mute)', r=1.8;
+    for(let gx=GMIN; gx<=GMAX; gx++) for(let gy=GMIN; gy<=GMAXY; gy++){ const cls=pointInOrOn([gx,gy],verts); let col='var(--mute)', r=1.8;
       if(cls==='in'){ I++; col='var(--green)'; r=4; } else if(cls==='on'){ B++; col='var(--pink)'; r=4; }
       svg.appendChild(SVG('circle',{cx:px(gx),cy:py(gy),r,fill:col})); }
     // vertices (draggable)
@@ -313,10 +314,14 @@ window.MVKatexMacros={
   }
   svg.addEventListener('pointerdown',(ev)=>{ const pt=svg.getBoundingClientRect(); const sx=(ev.clientX-pt.left)*W/pt.width, sy=(ev.clientY-pt.top)*H/pt.height;
     let best=-1,bd=1e9; verts.forEach((v,i)=>{ const dd=(px(v[0])-sx)**2+(py(v[1])-sy)**2; if(dd<bd){bd=dd;best=i;} }); if(bd<400){ dragging=best; } });
-  svg.addEventListener('pointermove',(ev)=>{ if(dragging<0) return; const pt=svg.getBoundingClientRect(); const sx=(ev.clientX-pt.left)*W/pt.width, sy=(ev.clientY-pt.top)*H/pt.height; const g=inv(sx,sy); g[0]=Math.max(GMIN,Math.min(GMAX,g[0])); g[1]=Math.max(GMIN,Math.min(GMAX,g[1]));
+  svg.addEventListener('pointermove',(ev)=>{ if(dragging<0) return; const pt=svg.getBoundingClientRect(); const sx=(ev.clientX-pt.left)*W/pt.width, sy=(ev.clientY-pt.top)*H/pt.height; const g=inv(sx,sy); g[0]=Math.max(GMIN,Math.min(GMAX,g[0])); g[1]=Math.max(GMIN,Math.min(GMAXY,g[1]));
     // forbid degenerate / coincident vertices
-    if(verts.some((v,i)=>i!==dragging && v[0]===g[0] && v[1]===g[1])) return;
-    verts[dragging]=g; if(shoelace(verts)<0.4){ return; } render(); });
+    if(verts[dragging][0]===g[0] && verts[dragging][1]===g[1]){ const raw=inv(sx,sy); if(raw[0]!==g[0] || raw[1]!==g[1]) out.textContent='this vertex is at the edge of the lattice shown'; return; }
+    // A refused move says why, rather than silently leaving the vertex where it was.
+    if(verts.some((v,i)=>i!==dragging && v[0]===g[0] && v[1]===g[1])){ out.textContent='two vertices cannot share a lattice point'; return; }
+    const was=verts[dragging]; verts[dragging]=g;
+    if(shoelace(verts)<0.4){ verts[dragging]=was; out.textContent='that move would flatten the triangle to zero area'; return; }
+    render(); });
   svg.addEventListener('pointerup',()=>{ dragging=-1; });
   svg.addEventListener('pointerleave',()=>{ dragging=-1; });
   spinSl.addEventListener('input',()=>{ verts=PRESETS[+spinSl.value].map(v=>v.slice()); render(); });
@@ -350,7 +355,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-ehrhart">
   <div class="hd"><div class="ttl">Counting lattice points in the dilate tP</div><div class="hint">pick a polygon, slide t; the readout fits L_P(t) and reads off its volume term</div></div>
-  <svg id="ehrhart-svg" viewBox="0 0 600 420" width="600" height="420"><title>Counting the lattice points of the t-fold dilate of a lattice polygon and fitting the Ehrhart polynomial whose leading coefficient is the area</title></svg>
+  <svg id="ehrhart-svg" viewBox="0 0 600 420" width="600" height="420" role="img" aria-label="Counting the lattice points of the t-fold dilate of a lattice polygon and fitting the Ehrhart polynomial whose leading coefficient is the area"></svg>
   <div class="row">
     <label for="ehrhart-pick">polygon $P$:</label>
     <select id="ehrhart-pick">
@@ -441,7 +446,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-reciprocity">
   <div class="hd"><div class="ttl">Reciprocity: closed count vs interior count</div><div class="hint">L_P(t) counts all points; (−1)^d L_P(−t) counts interior points</div></div>
-  <svg id="reciprocity-svg" viewBox="0 0 600 420" width="600" height="420"><title>Comparing the closed lattice-point count of a dilate against the interior count predicted by Ehrhart-Macdonald reciprocity</title></svg>
+  <svg id="reciprocity-svg" viewBox="0 0 600 420" width="600" height="420" role="img" aria-label="Comparing the closed lattice-point count of a dilate against the interior count predicted by Ehrhart-Macdonald reciprocity"></svg>
   <div class="row">
     <label for="reciprocity-pick">polygon $P$:</label>
     <select id="reciprocity-pick">
@@ -517,7 +522,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-series">
   <div class="hd"><div class="ttl">The Ehrhart series and its h*-vector</div><div class="hint">pick a polygon; the readout extracts h* and checks the normalized-volume sum</div></div>
-  <svg id="series-svg" viewBox="0 0 600 320" width="600" height="320"><title>Extracting the h-star-vector of a lattice polygon from its Ehrhart series and verifying nonnegativity and the normalized-volume identity</title></svg>
+  <svg id="series-svg" viewBox="0 0 600 320" width="600" height="320" role="img" aria-label="Extracting the h-star-vector of a lattice polygon from its Ehrhart series and verifying nonnegativity and the normalized-volume identity"></svg>
   <div class="row">
     <label for="series-pick">polygon $P$:</label>
     <select id="series-pick">

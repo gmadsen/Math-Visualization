@@ -102,7 +102,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-kernels">
   <div class="hd"><div class="ttl">Kernel shapes & the Gram matrix</div><div class="hint">pick a kernel; the curve is $k(x_0,\cdot)$, the readout checks PSD</div></div>
-  <svg id="kernels-svg" viewBox="0 0 640 300" width="640" height="300"><title>Kernel as a function of one argument, with a positive-semidefiniteness check on a sample Gram matrix</title></svg>
+  <svg id="kernels-svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-label="Kernel as a function of one argument, with a positive-semidefiniteness check on a sample Gram matrix"></svg>
   <div class="row">
     <label for="kernels-kind">kernel:</label>
     <select id="kernels-kind">
@@ -226,7 +226,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-rkhs">
   <div class="hd"><div class="ttl">Building f = Σ αᵢ k(xᵢ,·)</div><div class="hint">evaluate f two ways — direct sum vs. inner product</div></div>
-  <svg id="rkhs-svg" viewBox="0 0 640 300" width="640" height="300"><title>A function built as a sum of kernel bumps, evaluated by the reproducing property</title></svg>
+  <svg id="rkhs-svg" viewBox="0 0 640 300" width="640" height="300" role="group" aria-label="A function built as a sum of kernel bumps, evaluated by the reproducing property"></svg>
   <div class="row">
     <label for="rkhs-q">query point $x$:</label>
     <input type="range" id="rkhs-q" min="-3" max="3" step="0.05" value="0">
@@ -303,7 +303,7 @@ window.MVKatexMacros={
 
 <p>The representer theorem (next section) promises that the functions you actually need are finite combinations $f=\sum_i \alpha_i\,k(x_i,\cdot)$ — one kernel “bump” per data point, scaled by a weight. Grab the handles below: dragging one <em>sideways</em> slides a kernel’s center $x_i$, dragging it <em>up or down</em> sets its weight $\alpha_i$ (negative pulls the bump below the axis). The bold curve is the resulting RKHS function $f$; the dashed curves are the individual terms $\alpha_i\,k(x_i,\cdot)$ summing to it. With a handful of movable kernels you sweep out a rich finite-parameter family of these combinations. The representer theorem (next section) is why that is enough where it matters: for fitting data, the <em>optimal</em> $f$ always lands in the span of the kernels at the data points — a finite slice of the infinite-dimensional $\mathcal{H}_k$.</p><div class="widget" id="w-rkhs-rep">
   <div class="hd"><div class="ttl">Drag the kernels: building f = Σ αᵢ k(xᵢ,·)</div><div class="hint">the representer theorem you can grab</div></div>
-  <svg id="rkhs-rep-svg" viewBox="0 0 540 340" width="540" height="340"><title>Dragging kernel centers and weights to build a function in a reproducing kernel Hilbert space as a finite combination of kernels at data points</title></svg>
+  <svg id="rkhs-rep-svg" viewBox="0 0 540 340" width="540" height="340" role="group" aria-label="Dragging kernel centers and weights to build a function in a reproducing kernel Hilbert space as a finite combination of kernels at data points"></svg>
   <div class="readout" id="rkhs-rep-out"></div>
 </div><script>
 (function(){
@@ -352,13 +352,15 @@ window.MVKatexMacros={
   function toSvg(ev){ const q=svg.createSVGPoint(); q.x=ev.clientX; q.y=ev.clientY; return q.matrixTransform(svg.getScreenCTM().inverse()); }
   pts.forEach(function(p){ const r=p.r||7;
     const h=SVG('circle',{cx:p.x,cy:p.y,r:r,fill:(p.color||'var(--cyan)'),stroke:'var(--bg)','stroke-width':1.5});
-    h.style.cursor='grab'; h.style.touchAction='none'; HL.appendChild(h);
+    // A point locked on both axes is a fixed marker, not a handle: no grab cursor, no drag.
+    const pinned=p.lockX&&p.lockY;
+    if(!pinned){ h.style.cursor='grab'; h.style.touchAction='none'; } HL.appendChild(h);
     let lab=null; if(p.label){ lab=SVG('text',{x:p.x+r+5,y:p.y-r-3,'font-size':12,fill:(p.color||'var(--cyan)')}); lab.textContent=p.label; HL.appendChild(lab); }
     handles.push({h:h,lab:lab,p:p,r:r});
-    h.addEventListener('pointerdown',function(ev){ ev.preventDefault(); drag=p; h.style.cursor='grabbing'; try{h.setPointerCapture(ev.pointerId);}catch(e){} });
+    if(!pinned) h.addEventListener('pointerdown',function(ev){ ev.preventDefault(); drag=p; h.style.cursor='grabbing'; try{h.setPointerCapture(ev.pointerId);}catch(e){} });
   });
   window.addEventListener('pointermove',function(ev){ if(!drag) return; const q=toSvg(ev); if(!drag.lockX)drag.x=q.x; if(!drag.lockY)drag.y=q.y; clampPt(drag); render(); });
-  window.addEventListener('pointerup',function(){ drag=null; for(const o of handles) o.h.style.cursor='grab'; });
+  window.addEventListener('pointerup',function(){ drag=null; for(const o of handles) if(!(o.p.lockX&&o.p.lockY)) o.h.style.cursor='grab'; });
   function render(){ draw(); for(const o of handles){ o.h.setAttribute('cx',o.p.x); o.h.setAttribute('cy',o.p.y); if(o.lab){ o.lab.setAttribute('x',o.p.x+o.r+5); o.lab.setAttribute('y',o.p.y-o.r-3); } } }
   pts.forEach(clampPt); render();
 })();
@@ -402,7 +404,7 @@ $$f^\star=\sum_{i=1}^{n}\alpha_i\,k(x_i,\cdot),\qquad \alpha\in\mathbb{R}^n.$$
 
 <div class="widget" id="w-rep">
   <div class="hd"><div class="ttl">Kernel ridge regression</div><div class="hint">α = (K + λI)⁻¹ y — slide λ from interpolation to smoothing</div></div>
-  <svg id="rep-svg" viewBox="0 0 640 320" width="640" height="320"><title>Kernel ridge regression fit as the regularization strength varies</title></svg>
+  <svg id="rep-svg" viewBox="0 0 640 320" width="640" height="320" role="img" aria-label="Kernel ridge regression fit as the regularization strength varies"></svg>
   <div class="row">
     <label for="rep-lam">regularization $\lambda$:</label>
     <input type="range" id="rep-lam" min="0.001" max="2" step="0.001" value="0.1">
@@ -506,7 +508,7 @@ $$f^\star=\sum_{i=1}^{n}\alpha_i\,k(x_i,\cdot),\qquad \alpha\in\mathbb{R}^n.$$
 
 <div class="widget" id="w-svm">
   <div class="hd"><div class="ttl">SVM decision boundary & support vectors</div><div class="hint">linear vs. RBF kernel; slide C; ringed points are support vectors</div></div>
-  <svg id="svm-svg" viewBox="0 0 640 360" width="640" height="360"><title>Support vector machine decision boundary, margin, and support vectors for two point clouds</title></svg>
+  <svg id="svm-svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Support vector machine decision boundary, margin, and support vectors for two point clouds"></svg>
   <div class="row">
     <label for="svm-kernel">kernel:</label>
     <select id="svm-kernel">
@@ -659,7 +661,7 @@ $$f^\star=\sum_{i=1}^{n}\alpha_i\,k(x_i,\cdot),\qquad \alpha\in\mathbb{R}^n.$$
 
 <div class="widget" id="w-gp">
   <div class="hd"><div class="ttl">Gaussian process regression</div><div class="hint">posterior mean + uncertainty band; click to add data</div></div>
-  <svg id="gp-svg" viewBox="0 0 640 340" width="640" height="340"><title>Gaussian process posterior mean and predictive uncertainty band</title></svg>
+  <svg id="gp-svg" viewBox="0 0 640 340" width="640" height="340" role="group" aria-label="Gaussian process posterior mean and predictive uncertainty band"></svg>
   <div class="row">
     <label for="gp-sig">bandwidth $\sigma_\ell$:</label>
     <input type="range" id="gp-sig" min="0.1" max="1.5" step="0.05" value="0.4">
@@ -796,7 +798,7 @@ $$f^\star=\sum_{i=1}^{n}\alpha_i\,k(x_i,\cdot),\qquad \alpha\in\mathbb{R}^n.$$
 
 <div class="widget" id="w-mercer">
   <div class="hd"><div class="ttl">Random Fourier features converging to the RBF</div><div class="hint">raise D — the random-feature kernel approaches the true RBF</div></div>
-  <svg id="mercer-svg" viewBox="0 0 640 300" width="640" height="300"><title>Random Fourier feature approximation of the RBF kernel as the number of features grows</title></svg>
+  <svg id="mercer-svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-label="Random Fourier feature approximation of the RBF kernel as the number of features grows"></svg>
   <div class="row">
     <label for="mercer-D">random features $D$:</label>
     <input type="range" id="mercer-D" min="1" max="400" step="1" value="10">

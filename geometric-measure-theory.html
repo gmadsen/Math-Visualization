@@ -107,7 +107,7 @@ $$Du \;=\; \nabla u\,\mathcal{L}^n \;+\; (u^+-u^-)\,\nu_u\,\mathcal{H}^{n-1}\res
     <input type="range" id="gmt-bv-cantor" min="0" max="1" step="0.05" value="0.3">
     <span id="gmt-bv-cantor-out" class="small"></span>
   </div>
-  <svg id="gmt-bv-svg" viewBox="-260 -150 520 280" width="100%" height="320"><title>BV function on [0,1] with adjustable AC, jump, and Cantor parts</title></svg>
+  <svg id="gmt-bv-svg" viewBox="-260 -150 520 280" width="100%" height="320" role="img" aria-label="BV function on [0,1] with adjustable AC, jump, and Cantor parts"></svg>
   <div class="readout" id="gmt-bv-out"></div>
 </div><script>
 (function(){
@@ -365,7 +365,7 @@ $$P(E)\;=\;\mathcal{H}^{n-1}(\partial^*E),\qquad D\chi_E\;=\;-\nu_E\,\mathcal{H}
     <button id="gmt-perim-square" class="active">smooth start: square</button>
     <button id="gmt-perim-disk">smooth start: disk (16-gon approx)</button>
   </div>
-  <svg id="gmt-perim-svg" viewBox="-260 -150 520 280" width="100%" height="320"><title>Set of finite perimeter as fractal refinement depth grows</title></svg>
+  <svg id="gmt-perim-svg" viewBox="-260 -150 520 280" width="100%" height="320" role="img" aria-label="Set of finite perimeter as fractal refinement depth grows"></svg>
   <div class="readout" id="gmt-perim-out"></div>
 </div><script>
 (function(){
@@ -526,7 +526,7 @@ $$S\;\subset\;S_0\,\cup\,\bigcup_{j=1}^\infty f_j(A_j),\qquad \mathcal{H}^k(S_0)
     <input type="range" id="gmt-rect-theta" min="0" max="3.14159" step="0.01" value="0.6">
     <span id="gmt-rect-theta-out" class="small"></span>
   </div>
-  <svg id="gmt-rect-svg" viewBox="-260 -150 520 280" width="100%" height="320"><title>Rectifiable vs purely unrectifiable set under a rotating projection</title></svg>
+  <svg id="gmt-rect-svg" viewBox="-260 -150 520 280" width="100%" height="320" role="img" aria-label="Rectifiable vs purely unrectifiable set under a rotating projection"></svg>
   <div class="readout" id="gmt-rect-out"></div>
 </div><script>
 (function(){
@@ -750,7 +750,7 @@ $$\int_\Omega |\nabla u|\,dx \;=\; \int_{-\infty}^\infty \mathcal{H}^{n-1}(\Omeg
     <input type="range" id="gmt-coarea-t" min="-1" max="1" step="0.02" value="0.4">
     <span id="gmt-coarea-t-out" class="small"></span>
   </div>
-  <svg id="gmt-coarea-svg" viewBox="-260 -150 520 280" width="100%" height="320"><title>Level set u^{-1}(t) and Cavalieri sum approximating ∫|∇u|</title></svg>
+  <svg id="gmt-coarea-svg" viewBox="-260 -150 520 280" width="100%" height="320" role="img" aria-label="Level set u^-1(t) and Cavalieri sum approximating ∫|∇u|"></svg>
   <div class="readout" id="gmt-coarea-out"></div>
 </div><script>
 (function(){
@@ -1030,17 +1030,15 @@ $$\mathbf{M}(T)\;=\;\sup\bigl\{\,\langle T,\omega\rangle\,:\,\omega\in\mathcal{D
 <div class="widget" id="gmt-currents">
   <div class="hd"><div class="ttl">Build an oriented chain; watch boundary and mass</div><div class="hint">click to add segments; tail→head sets orientation. Boundary = signed endpoints.</div></div>
   <div class="row">
-    <button id="gmt-currents-add" class="active">click mode: add oriented segment</button>
     <button id="gmt-currents-clear">clear chain</button>
     <button id="gmt-currents-loop">add closed loop (∂T = 0)</button>
   </div>
-  <svg id="gmt-currents-svg" viewBox="-260 -150 520 280" width="100%" height="320" style="cursor:crosshair"><title>1-current as oriented polygonal chain with computed boundary and mass</title></svg>
+  <svg id="gmt-currents-svg" viewBox="-260 -150 520 280" width="100%" height="320" style="cursor:crosshair" role="group" aria-label="1-current as oriented polygonal chain with computed boundary and mass"></svg>
   <div id="gmt-currents-out" class="readout"></div>
 </div><script>
 (function(){
   const svg = document.getElementById('gmt-currents-svg');
   const out = document.getElementById('gmt-currents-out');
-  const bAdd = document.getElementById('gmt-currents-add');
   const bClear = document.getElementById('gmt-currents-clear');
   const bLoop = document.getElementById('gmt-currents-loop');
   if(!svg || !out) return;
@@ -1055,10 +1053,6 @@ $$\mathbf{M}(T)\;=\;\sup\bigl\{\,\langle T,\omega\rangle\,:\,\omega\in\mathcal{D
     redraw();
   }
   bClear.addEventListener('click', clear);
-
-  bAdd.addEventListener('click', () => {
-    bAdd.classList.add('active');
-  });
 
   bLoop.addEventListener('click', () => {
     // add a closed triangle near the center; ∂T should cancel
@@ -1255,7 +1249,7 @@ $$\mathcal{E}(u,K)\;=\;\int_{\Omega\setminus K}(u-g)^2\,dx \;+\;\alpha\int_{\Ome
     <input type="range" id="gmt-plat-beta" min="0.01" max="0.6" step="0.01" value="0.12">
     <span id="gmt-plat-beta-out" class="small"></span>
   </div>
-  <svg id="gmt-plat-svg" viewBox="-260 -150 520 280" width="100%" height="320"><title>Plateau-style minimal chain or Mumford-Shah edge set</title></svg>
+  <svg id="gmt-plat-svg" viewBox="-260 -150 520 280" width="100%" height="320" role="img" aria-label="Plateau-style minimal chain or Mumford-Shah edge set"></svg>
   <div class="readout" id="gmt-plat-out"></div>
 </div><script>
 (function(){

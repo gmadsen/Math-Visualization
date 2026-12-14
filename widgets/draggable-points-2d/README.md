@@ -13,7 +13,7 @@ The renderer owns the drag engine; the author owns only the math.
 - Pointer-capture drag (`pointerdown`/`move`/`up`), so a drag keeps tracking
   outside the handle.
 - Clamping to the viewBox (minus the handle radius), or to per-point
-  `minX/maxX/minY/maxY`; `lockX`/`lockY` restrict a handle to vertical/horizontal motion.
+  `minX/maxX/minY/maxY`; `lockX`/`lockY` restrict a handle to vertical/horizontal motion; a point with both is a fixed marker (no grab cursor, not draggable).
 - A base group `G` for the author's drawing, and a live `pts` array.
 
 ## What the author supplies (`bodyScript`)

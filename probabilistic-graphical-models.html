@@ -98,7 +98,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-bn">
   <div class="hd"><div class="ttl">The sprinkler network: factorization, posterior & d-separation</div><div class="hint">toggle evidence; the collider rule flips when WetGrass is observed</div></div>
-  <svg id="bn-svg" viewBox="0 0 640 300" width="640" height="300"><title>A three-node Bayesian network with Rain and Sprinkler as causes of WetGrass; toggle evidence and run a d-separation query</title></svg>
+  <svg id="bn-svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-label="A three-node Bayesian network with Rain and Sprinkler as causes of WetGrass; toggle evidence and run a d-separation query"></svg>
   <div class="row">
     <label for="bn-pr">prior $P(\text{Rain})$:</label>
     <input type="range" id="bn-pr" min="0.05" max="0.95" step="0.05" value="0.3">
@@ -214,7 +214,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-mrf">
   <div class="hd"><div class="ttl">Ising MRF: energy & a local conditional</div><div class="hint">lower temperature ⇒ neighbors align; the conditional uses only the Markov blanket. The button runs stochastic Gibbs sweeps (sampling), not deterministic energy minimization.</div></div>
-  <svg id="mrf-svg" viewBox="0 0 640 320" width="640" height="320"><title>A 6 by 6 Ising grid colored by spin, with the energy and a single spin's full conditional from its four neighbors</title></svg>
+  <svg id="mrf-svg" viewBox="0 0 640 320" width="640" height="320" role="img" aria-label="A 6 by 6 Ising grid colored by spin, with the energy and a single spin's full conditional from its four neighbors"></svg>
   <div class="row">
     <label for="mrf-T">temperature $T$:</label>
     <input type="range" id="mrf-T" min="0.2" max="5" step="0.1" value="2.2">
@@ -275,7 +275,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-mrf-build">
   <div class="hd"><div class="ttl">Build the MRF — cliques, blanket, separator</div><div class="hint">click empty space to add a node, drag node&rarr;node to toggle an edge, click a node to delete it. Close a triangle and watch a size-3 clique replace three pairwise potentials; thicken the $A$–$B$ paths and watch the minimal separator grow</div></div>
-  <svg id="mrf-build-svg" viewBox="0 0 640 360" width="640" height="360" style="touch-action:none;cursor:pointer"><title>An editable Markov random field whose maximal cliques, Markov blanket of A, and minimal A–B separator recompute on every edit</title></svg>
+  <svg id="mrf-build-svg" viewBox="0 0 640 360" width="640" height="360" style="touch-action:none;cursor:pointer" role="group" aria-label="An editable Markov random field whose maximal cliques, Markov blanket of A, and minimal A–B separator recompute on every edit"></svg>
   <div class="row">
     <button id="w-mrf-build-reset" type="button">↺ Reset</button>
   </div>
@@ -450,7 +450,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-ve">
   <div class="hd"><div class="ttl">Variable elimination on a chain</div><div class="hint">step through the eliminations; watch factors combine into the marginal</div></div>
-  <svg id="ve-svg" viewBox="0 0 640 280" width="640" height="280"><title>Variable elimination on a four-node chain, eliminating one variable per step to produce the marginal of the query node</title></svg>
+  <svg id="ve-svg" viewBox="0 0 640 280" width="640" height="280" role="img" aria-label="Variable elimination on a four-node chain, eliminating one variable per step to produce the marginal of the query node"></svg>
   <div class="row">
     <label for="ve-coupling">edge coupling (agreement strength):</label>
     <input type="range" id="ve-coupling" min="0" max="3" step="0.1" value="1.2">
@@ -553,7 +553,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-bp">
   <div class="hd"><div class="ttl">Sum–product messages on a tree</div><div class="hint">step the sweeps; marginals are products of incoming messages</div></div>
-  <svg id="bp-svg" viewBox="0 0 640 300" width="640" height="300"><title>Belief propagation messages flowing along a three-variable chain factor graph and combining into node marginals</title></svg>
+  <svg id="bp-svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-label="Belief propagation messages flowing along a three-variable chain factor graph and combining into node marginals"></svg>
   <div class="row">
     <label for="bp-agree">pairwise agreement strength:</label>
     <input type="range" id="bp-agree" min="0" max="3" step="0.1" value="1.3">
@@ -655,7 +655,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-vi">
   <div class="hd"><div class="ttl">Mean-field CAVI: ELBO up, KL down</div><div class="hint">step coordinate ascent; ELBO + KL = log p(x) stays fixed</div></div>
-  <svg id="vi-svg" viewBox="0 0 640 300" width="640" height="300"><title>Coordinate-ascent variational inference tightening the evidence lower bound while the KL divergence to the posterior shrinks</title></svg>
+  <svg id="vi-svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-label="Coordinate-ascent variational inference tightening the evidence lower bound while the KL divergence to the posterior shrinks"></svg>
   <div class="row">
     <label for="vi-corr">target correlation $\rho$:</label>
     <input type="range" id="vi-corr" min="0" max="0.9" step="0.05" value="0.6">
@@ -762,7 +762,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-gibbs">
   <div class="hd"><div class="ttl">Gibbs sampling on the Ising grid</div><div class="hint">each spin resampled from its Markov blanket; the histogram converges to the target</div></div>
-  <svg id="gibbs-svg" viewBox="0 0 640 320" width="640" height="320"><title>Gibbs sampling sweeps over a 6 by 6 Ising grid, with a running histogram of the magnetization converging to the stationary distribution</title></svg>
+  <svg id="gibbs-svg" viewBox="0 0 640 320" width="640" height="320" role="img" aria-label="Gibbs sampling sweeps over a 6 by 6 Ising grid, with a running histogram of the magnetization converging to the stationary distribution"></svg>
   <div class="row">
     <label for="gibbs-T">temperature $T$:</label>
     <input type="range" id="gibbs-T" min="0.5" max="5" step="0.1" value="2.6">

@@ -289,7 +289,7 @@ function zmoduleFromSmith(invariants, extraFree){
       <textarea id="cc-d2" style="width:100%;height:6rem"></textarea>
     </div>
   </div>
-  <div class="row"><button id="cc-go">compute homology</button><span class="small" id="cc-status"></span></div>
+  <div class="row"><span class="small" id="cc-status"></span></div>
   <div class="readout" id="cc-out"></div>
 </div>
 
@@ -396,7 +396,7 @@ function zmoduleFromSmith(invariants, extraFree){
   };
 
   const pick = $('#cc-pick'), d1ta = $('#cc-d1'), d2ta = $('#cc-d2'),
-        go = $('#cc-go'), out = $('#cc-out'), status = $('#cc-status'), dimsDiv = $('#cc-dims');
+        out = $('#cc-out'), status = $('#cc-status'), dimsDiv = $('#cc-dims');
 
   function parseMatrix(str){
     const rows = str.trim().split(/\n+/).map(r=>r.trim()).filter(Boolean);
@@ -483,9 +483,8 @@ function zmoduleFromSmith(invariants, extraFree){
   }
 
   pick.addEventListener('change', ()=>{ loadPreset(pick.value); compute(); });
-  go.addEventListener('click', compute);
-  d1ta.addEventListener('input', ()=>{ pick.value='custom'; });
-  d2ta.addEventListener('input', ()=>{ pick.value='custom'; });
+  d1ta.addEventListener('input', ()=>{ pick.value='custom'; compute(); });
+  d2ta.addEventListener('input', ()=>{ pick.value='custom'; compute(); });
   loadPreset(pick.value);
   compute();
 })();
@@ -673,7 +672,7 @@ $$0 \to \ker\alpha \to \ker\beta \to \ker\gamma \xrightarrow{\;\delta\;} \operat
 
 <div class="widget" id="w-snake-shape">
   <div class="hd"><div class="ttl">The snake-lemma diagram — drag, toggle, watch the relations</div><div class="hint">drag any object · toggle $\alpha$, $\beta$, or $\gamma$ off to break a square · the two exact-row checks at $B$ and $B'$ are independent of the verticals</div></div>
-  <svg id="w-snake-shape-svg" viewBox="0 0 520 280" style="width:100%;max-width:520px;height:auto;display:block;background:var(--panel2);border:1px solid var(--line);border-radius:6px;touch-action:none;user-select:none" aria-label="The snake-lemma diagram — drag, toggle, watch the relations"><title>The snake-lemma diagram — drag, toggle, watch the relations</title></svg>
+  <svg id="w-snake-shape-svg" viewBox="0 0 520 280" style="width:100%;max-width:520px;height:auto;display:block;background:var(--panel2);border:1px solid var(--line);border-radius:6px;touch-action:none;user-select:none" aria-label="The snake-lemma diagram — drag, toggle, watch the relations" role="group"></svg>
   <div class="row" id="w-snake-shape-toggles" style="flex-wrap:wrap;gap:4px;margin-top:8px">
     <label class="small" for="w-snake-shape-toggle-alpha" style="display:inline-flex;align-items:center;gap:4px;margin-right:8px"><input type="checkbox" id="w-snake-shape-toggle-alpha" data-arrow-id="alpha" checked> <span class="arrow-label">$\alpha$ (A→Ap)</span></label>
     <label class="small" for="w-snake-shape-toggle-beta" style="display:inline-flex;align-items:center;gap:4px;margin-right:8px"><input type="checkbox" id="w-snake-shape-toggle-beta" data-arrow-id="beta" checked> <span class="arrow-label">$\beta$ (B→Bp)</span></label>
@@ -702,7 +701,7 @@ $$0 \to \ker\alpha \to \ker\beta \to \ker\gamma \xrightarrow{\;\delta\;} \operat
     <button id="sn-reset">reset</button>
     <span class="small" id="sn-stage"></span>
   </div>
-  <svg id="sn-svg" viewBox="0 0 820 440" width="820" height="440"><title>Trace the connecting morphism δ</title></svg>
+  <svg id="sn-svg" viewBox="0 0 820 440" width="820" height="440" role="img" aria-label="Trace the connecting morphism δ"></svg>
   <div class="readout" id="sn-out"></div>
 </div>
 
@@ -1388,7 +1387,7 @@ B_1 & \to & B_2 & \to & B_3 & \to & B_4 & \to & B_5.
     <button id="fl-reset">reset</button>
     <span class="small" id="fl-stage"></span>
   </div>
-  <svg id="fl-svg" viewBox="0 0 820 320" width="820" height="320"><title>Five-lemma chase</title></svg>
+  <svg id="fl-svg" viewBox="0 0 820 320" width="820" height="320" role="img" aria-label="Five-lemma chase"></svg>
   <div class="readout" id="fl-out"></div>
 </div>
 
@@ -1525,7 +1524,7 @@ B_1 & \to & B_2 & \to & B_3 & \to & B_4 & \to & B_5.
     <input type="range" id="w-homological-les-sphere-n" min="1" max="6" value="3" step="1">
     <span class="pill" id="w-homological-les-sphere-nval">n = 3</span>
   </div>
-  <svg id="w-homological-les-sphere-svg" viewBox="0 0 560 300" width="560" height="300" role="img" aria-label="Mayer–Vietoris computation of the homology of an n-sphere"><title>Computing H_*(S^n) via the Mayer–Vietoris long exact sequence</title></svg>
+  <svg id="w-homological-les-sphere-svg" viewBox="0 0 560 300" width="560" height="300" role="img" aria-label="Mayer–Vietoris computation of the homology of an n-sphere"></svg>
   <div class="readout" id="w-homological-les-sphere-out"></div>
 </div><script>
 /* homological-les-sphere widget: w-homological-les-sphere */
@@ -1659,7 +1658,7 @@ Over a PID (including $\mathbb{Z}$), projective $\iff$ free. Over a Dedekind dom
       <option value="zero">zero map</option>
     </select>
   </div>
-  <svg id="pj-svg" viewBox="0 0 820 260" width="820" height="260"><title>Projective lifting property</title></svg>
+  <svg id="pj-svg" viewBox="0 0 820 260" width="820" height="260" role="img" aria-label="Projective lifting property"></svg>
   <div class="readout" id="pj-out"></div>
 </div>
 
@@ -2476,7 +2475,7 @@ $\begin{array}{ccc}
     <button id="ss-next">next page ▶</button>
     <span class="small" id="ss-label"></span>
   </div>
-  <svg id="ss-svg" viewBox="0 0 820 360" width="820" height="360"><title>Double-complex spectral sequence pages</title></svg>
+  <svg id="ss-svg" viewBox="0 0 820 360" width="820" height="360" role="img" aria-label="Double-complex spectral sequence pages"></svg>
   <div class="readout" id="ss-out"></div>
 </div>
 
@@ -2691,7 +2690,7 @@ The "two ways to compute the same answer" is the workhorse identity behind balan
     <input type="range" id="w-homological-double-complex-n" min="0" max="6" value="2" step="1">
     <span class="pill" id="w-homological-double-complex-nval">n = 2</span>
   </div>
-  <svg id="w-homological-double-complex-svg" viewBox="0 0 540 290" width="540" height="290" role="img" aria-label="A double complex grid with the total-complex diagonal highlighted"><title>Double complex: the total complex Tot^n is the direct sum along the diagonal p+q=n</title></svg>
+  <svg id="w-homological-double-complex-svg" viewBox="0 0 540 290" width="540" height="290" role="img" aria-label="A double complex grid with the total-complex diagonal highlighted"></svg>
   <div class="readout" id="w-homological-double-complex-out"></div>
 </div><script>
 /* homological-double-complex widget: w-homological-double-complex */
@@ -2773,7 +2772,7 @@ The isomorphism is canonical and natural in both arguments.</div>
     <input type="range" id="w-homological-tor-symmetry-n" min="2" max="12" value="4" step="1">
     <span class="pill" id="w-homological-tor-symmetry-mn">m=6, n=4</span>
   </div>
-  <svg id="w-homological-tor-symmetry-svg" viewBox="0 0 540 230" width="540" height="230" role="img" aria-label="Tor computed two ways, both giving the same group"><title>Symmetry of Tor: resolving either argument gives the same Tor group</title></svg>
+  <svg id="w-homological-tor-symmetry-svg" viewBox="0 0 540 230" width="540" height="230" role="img" aria-label="Tor computed two ways, both giving the same group"></svg>
   <div class="readout" id="w-homological-tor-symmetry-out"></div>
 </div><script>
 /* homological-tor-symmetry widget: w-homological-tor-symmetry */
@@ -2847,7 +2846,7 @@ The isomorphism is canonical and natural in both arguments.</div>
     <button type="button" id="w-homological-cartan-eilenberg-m2">2 · resolve each column</button>
     <button type="button" id="w-homological-cartan-eilenberg-m3">3 · resolve $Z,B,H$</button>
   </div>
-  <svg id="w-homological-cartan-eilenberg-svg" viewBox="0 0 540 300" width="540" height="300" role="img" aria-label="A Cartan–Eilenberg resolution: a complex resolved by a double complex of projectives"><title>Cartan–Eilenberg resolution: a double complex of projectives resolving a complex</title></svg>
+  <svg id="w-homological-cartan-eilenberg-svg" viewBox="0 0 540 300" width="540" height="300" role="img" aria-label="A Cartan–Eilenberg resolution: a complex resolved by a double complex of projectives"></svg>
   <div class="readout" id="w-homological-cartan-eilenberg-out"></div>
 </div><script>
 /* homological-cartan-eilenberg widget: w-homological-cartan-eilenberg */

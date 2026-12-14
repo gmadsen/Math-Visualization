@@ -128,7 +128,7 @@ $$\|x+y\|_p^2+\|x-y\|_p^2 = 2\cdot 2^{2/p},\qquad 2\|x\|_p^2+2\|y\|_p^2 = 4.$$
 
 <div class="widget" id="w-ball">
   <div class="hd"><div class="ttl">$p$-norm unit ball</div><div class="hint">$\{(x,y):|x|^p+|y|^p\le 1\}$</div></div>
-  <svg id="ball-svg" viewBox="0 0 520 360" width="520" height="360"><title>$p$-norm unit ball</title></svg>
+  <svg id="ball-svg" viewBox="0 0 520 360" width="520" height="360" role="img" aria-label="p-norm unit ball"></svg>
   <div class="row">
     <label for="ball-p">$p$</label>
     <input type="range" id="ball-p" min="0.5" max="5" step="0.01" value="2">
@@ -266,7 +266,7 @@ $$u_n = v_n - \sum_{k&lt;n}\langle v_n, e_k\rangle e_k,\qquad e_n = u_n/\|u_n\|.
 
 <div class="widget" id="w-gs">
   <div class="hd"><div class="ttl">Gram–Schmidt in $\mathbb{R}^2$</div><div class="hint">drag $v_1, v_2, v_3$; watch the orthonormal frame emerge</div></div>
-  <svg id="gs-svg" viewBox="0 0 520 360" width="520" height="360"><title>Gram–Schmidt in $\mathbb{R}^2$</title></svg>
+  <svg id="gs-svg" viewBox="0 0 520 360" width="520" height="360" role="group" aria-label="Gram–Schmidt in ℝ^2"></svg>
   <div class="row">
     <label for="gs-step">step</label>
     <input type="range" id="gs-step" min="0" max="3" step="1" value="3">
@@ -281,7 +281,7 @@ $$u_n = v_n - \sum_{k&lt;n}\langle v_n, e_k\rangle e_k,\qquad e_n = u_n/\|u_n\|.
 
 <div class="widget" id="w-proj">
   <div class="hd"><div class="ttl">Orthogonal projection, $P_M\colon\mathbb{R}^3\to M$</div><div class="hint">axonometric view; drag the blue tip</div></div>
-  <svg id="proj-svg" viewBox="0 0 560 380" width="560" height="380"><title>Orthogonal projection, $P_M\colon\mathbb{R}^3\to M$</title></svg>
+  <svg id="proj-svg" viewBox="0 0 560 380" width="560" height="380" role="group" aria-label="Orthogonal projection, P_Mcolonℝ^3→ M"></svg>
   <div class="row">
     <label for="proj-sub">subspace $M$</label>
     <select id="proj-sub">
@@ -576,7 +576,7 @@ $$\|T\| = \sup_{\|x\|\le 1}\|Tx\|_Y = \sup_{x\ne 0}\frac{\|Tx\|_Y}{\|x\|_X} = \i
 
 <div class="widget" id="w-opnorm">
   <div class="hd"><div class="ttl">Operator norm of a $2\times 2$ matrix (Euclidean)</div><div class="hint">$\|T\|=\sigma_{\max}(T)$; drag vectors on the unit circle to see stretching</div></div>
-  <svg id="opnorm-svg" viewBox="0 0 560 360" width="560" height="360"><title>Operator norm of a $2\times 2$ matrix (Euclidean)</title></svg>
+  <svg id="opnorm-svg" viewBox="0 0 560 360" width="560" height="360" role="img" aria-label="Operator norm of a 2× 2 matrix (Euclidean)"></svg>
   <div class="row">
     <label for="opn-a">$T_{11}$</label>
     <input type="range" id="opn-a" min="-3" max="3" step="0.05" value="2">
@@ -775,7 +775,7 @@ $$\sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
     <input type="range" id="w-fa-bounded-continuous-n" min="1" max="20" value="6" step="1">
     <span class="pill" id="w-fa-bounded-continuous-nval">n = 6</span>
   </div>
-  <svg id="w-fa-bounded-continuous-svg" viewBox="0 0 540 250" width="540" height="250" role="img" aria-label="The amplification ratio ‖Tx_n‖/‖x_n‖ plotted against n"><title>Bounded vs continuous: a linear operator is continuous iff the amplification ratio is bounded</title></svg>
+  <svg id="w-fa-bounded-continuous-svg" viewBox="0 0 540 250" width="540" height="250" role="img" aria-label="The amplification ratio ‖Tx_n‖/‖x_n‖ plotted against n"></svg>
   <div class="readout" id="w-fa-bounded-continuous-out"></div>
 </div><script>
 /* functional-analysis-bounded-continuous widget: w-fa-bounded-continuous */
@@ -1145,7 +1145,7 @@ spectrum lies in: ${selfAdj ? 'ℝ (self-adjoint)' : skewAdj ? 'iℝ (skew-adjoi
 
 <div class="widget" id="w-spec">
   <div class="hd"><div class="ttl">Compact vs non-compact spectrum</div><div class="hint">eigenvalues on the number line</div></div>
-  <svg id="spec-svg" viewBox="0 0 560 220" width="560" height="220"><title>Compact vs non-compact spectrum</title></svg>
+  <svg id="spec-svg" viewBox="0 0 560 220" width="560" height="220" role="img" aria-label="Compact vs non-compact spectrum"></svg>
   <div class="row">
     <label for="spec-N">$N$ truncation</label>
     <input type="range" id="spec-N" min="5" max="100" step="1" value="30">
@@ -1350,7 +1350,7 @@ $$C(\sigma(T))\hookrightarrow B(H),\qquad f\mapsto f(T)=\int_{\sigma(T)} f(\lamb
 
 <div class="widget" id="w-specclass">
   <div class="hd"><div class="ttl">Spectrum classifier</div><div class="hint">pick an operator, select a $\lambda$, see which part it lies in</div></div>
-  <svg id="specclass-svg" viewBox="0 0 560 300" width="560" height="300"><title>Spectrum classifier</title></svg>
+  <svg id="specclass-svg" viewBox="0 0 560 300" width="560" height="300" role="img" aria-label="Spectrum classifier"></svg>
   <div class="row">
     <label for="specclass-op">operator</label>
     <select id="specclass-op">
@@ -1701,7 +1701,7 @@ $$\Big|\int fg\,d\mu\Big|\le\|f\|_p\|g\|_q\qquad\text{(Hölder)}.$$
 
 <div class="widget" id="w-fs">
   <div class="hd"><div class="ttl">Fourier partial sum $S_N f$</div><div class="hint">in $L^2[-\pi,\pi]$</div></div>
-  <svg id="fs-svg" viewBox="0 0 560 300" width="560" height="300"><title>Fourier partial sum $S_N f$</title></svg>
+  <svg id="fs-svg" viewBox="0 0 560 300" width="560" height="300" role="img" aria-label="Fourier partial sum S_N f"></svg>
   <div class="row">
     <label for="fs-tgt">target</label>
     <select id="fs-tgt">
@@ -1849,7 +1849,7 @@ Pointwise near jumps: Gibbs overshoot ≈ 9% of the jump persists for every N �
     <label for="w-fa-riesz-th">test point $x$</label>
     <input type="range" id="w-fa-riesz-th" min="0" max="6.28" value="0.7" step="0.02">
   </div>
-  <svg id="w-fa-riesz-svg" viewBox="0 0 540 280" width="540" height="280" role="img" aria-label="The level lines of a linear functional, its representing vector, and a test point"><title>Riesz representation: every bounded functional is an inner product with a unique vector</title></svg>
+  <svg id="w-fa-riesz-svg" viewBox="0 0 540 280" width="540" height="280" role="img" aria-label="The level lines of a linear functional, its representing vector, and a test point"></svg>
   <div class="readout" id="w-fa-riesz-out"></div>
 </div><script>
 /* functional-analysis-riesz widget: w-fa-riesz */
@@ -2046,7 +2046,7 @@ note: ${d.note}`;
     <input type="range" id="w-fa-weak-n" min="1" max="14" value="3" step="1">
     <span class="pill" id="w-fa-weak-nval">n = 3</span>
   </div>
-  <svg id="w-fa-weak-svg" viewBox="0 0 540 250" width="540" height="250" role="img" aria-label="The components of y as bars, with ⟨e_n,y⟩ highlighted against the constant norm 1"><title>Weak convergence: e_n converges weakly to 0 but keeps norm 1</title></svg>
+  <svg id="w-fa-weak-svg" viewBox="0 0 540 250" width="540" height="250" role="img" aria-label="The components of y as bars, with ⟨e_n,y⟩ highlighted against the constant norm 1"></svg>
   <div class="readout" id="w-fa-weak-out"></div>
 </div><script>
 /* functional-analysis-weak-convergence widget: w-fa-weak */
@@ -2143,7 +2143,7 @@ note: ${d.note}`;
       <option value="pinf">X = ℓ^∞  ⟹  X* = ℓ¹</option>
     </select>
   </div>
-  <svg id="w-fa-banach-alaoglu-svg" viewBox="0 0 540 280" width="540" height="280" role="img" aria-label="The dual unit ball inside the compact product cube"><title>Banach–Alaoglu: the dual unit ball is a closed subset of a compact product, hence weak-* compact</title></svg>
+  <svg id="w-fa-banach-alaoglu-svg" viewBox="0 0 540 280" width="540" height="280" role="img" aria-label="The dual unit ball inside the compact product cube"></svg>
   <div class="readout" id="w-fa-banach-alaoglu-out"></div>
 </div><script>
 /* functional-analysis-banach-alaoglu widget: w-fa-banach-alaoglu */
@@ -2226,7 +2226,7 @@ note: ${d.note}`;
     <label for="w-fa-krein-milman-t">probe boundary</label>
     <input type="range" id="w-fa-krein-milman-t" min="0" max="1" value="0.13" step="0.004">
   </div>
-  <svg id="w-fa-krein-milman-svg" viewBox="0 0 540 290" width="540" height="290" role="img" aria-label="A compact convex set with its extreme points highlighted"><title>Krein–Milman: a compact convex set is the closed convex hull of its extreme points</title></svg>
+  <svg id="w-fa-krein-milman-svg" viewBox="0 0 540 290" width="540" height="290" role="img" aria-label="A compact convex set with its extreme points highlighted"></svg>
   <div class="readout" id="w-fa-krein-milman-out"></div>
 </div><script>
 /* functional-analysis-krein-milman widget: w-fa-krein-milman */
@@ -2315,7 +2315,7 @@ $$\mathcal{D}'(\Omega) = \{T\colon\mathcal{D}(\Omega)\to\mathbb{C} \text{ contin
 
 <div class="widget" id="w-delta">
   <div class="hd"><div class="ttl">$f_\sigma \to \delta_0$ in $\mathcal{D}'$</div><div class="hint">Gaussian bump of width $\sigma$; pair with a test function $\phi$ to see $\int f_\sigma\phi\to\phi(0)$</div></div>
-  <svg id="delta-svg" viewBox="0 0 560 300" width="560" height="300"><title>Delta distribution approximation via bump sequence</title></svg>
+  <svg id="delta-svg" viewBox="0 0 560 300" width="560" height="300" role="img" aria-label="Delta distribution approximation via bump sequence"></svg>
   <div class="row">
     <label for="delta-sigma">$\sigma$</label>
     <input type="range" id="delta-sigma" min="0.02" max="1.5" step="0.01" value="0.8">

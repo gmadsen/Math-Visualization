@@ -108,7 +108,7 @@ $$\int_0^1 |f(x)|^2\,dx \;=\; \sum_{n\in\mathbb{Z}} |\hat f(n)|^2.$$
     <input type="range" id="fs-N" min="1" max="60" step="1" value="6">
     <span class="readout" id="fs-N-out" style="min-width:54px;flex:0 0 auto">N = 6</span>
   </div>
-  <svg id="fs-svg" viewBox="0 0 620 280" width="620" height="280"><title>Partial Fourier sum</title></svg>
+  <svg id="fs-svg" viewBox="0 0 620 280" width="620" height="280" role="img" aria-label="Partial Fourier sum"></svg>
   <div class="readout" id="fs-note">Smooth bumps converge fast (exponentially in $N$). Discontinuous square wave shows the $\sim 9\%$ Gibbs overshoot regardless of $N$.</div>
 </div>
 
@@ -122,7 +122,7 @@ $$\int_0^1 |f(x)|^2\,dx \;=\; \sum_{n\in\mathbb{Z}} |\hat f(n)|^2.$$
 
 <div class="widget" id="w-fourier-sketch">
   <div class="hd"><div class="ttl">Draw the function — the spectrum responds</div><div class="hint">sketch in the upper strip (one period on the circle); bars below are $|c_k|$ for all 32 harmonics. Draw a sharp spike and watch every one light up — narrow in $x$ means wide in $k$</div></div>
-  <svg id="fourier-sketch-svg" viewBox="0 0 640 420" width="640" height="420" style="touch-action:none;cursor:crosshair"><title>A sketchable periodic function whose Fourier coefficient magnitudes are displayed live as a bar spectrum, demonstrating that localized features spread across all frequencies</title></svg>
+  <svg id="fourier-sketch-svg" viewBox="0 0 640 420" width="640" height="420" style="touch-action:none;cursor:crosshair" role="group" aria-label="A sketchable periodic function whose Fourier coefficient magnitudes are displayed live as a bar spectrum, demonstrating that localized features spread across all frequencies"></svg>
   <div class="row">
     <button id="w-fourier-sketch-reset" type="button">↺ Reset</button>
   </div>
@@ -384,7 +384,7 @@ $$\mathcal{F}\colon L^2(\mathbb{R}) \xrightarrow{\;\sim\;} L^2(\mathbb{R}),\qqua
     <input type="range" id="ft-w" min="0.3" max="3.0" step="0.01" value="1.0">
     <span class="readout" id="ft-w-out" style="min-width:64px;flex:0 0 auto">a = 1.00</span>
   </div>
-  <svg id="ft-svg" viewBox="0 0 620 320" width="620" height="320"><title>Tent and its Fourier transform</title></svg>
+  <svg id="ft-svg" viewBox="0 0 620 320" width="620" height="320" role="img" aria-label="Tent and its Fourier transform"></svg>
   <div class="readout" id="ft-note">Tent of half-width a (top) ↔ a · sinc²(a ξ) (bottom). Squeezing the tent stretches the transform — Heisenberg in miniature.</div>
 </div>
 
@@ -513,7 +513,7 @@ $$\widehat{f*g}(\xi) \;=\; \hat f(\xi)\,\hat g(\xi).$$
     <input type="range" id="conv-t" min="-3.0" max="3.0" step="0.01" value="0.7">
     <span class="readout" id="conv-t-out" style="min-width:64px;flex:0 0 auto">t = 0.70</span>
   </div>
-  <svg id="conv-svg" viewBox="0 0 620 320" width="620" height="320"><title>Convolution of two box functions</title></svg>
+  <svg id="conv-svg" viewBox="0 0 620 320" width="620" height="320" role="img" aria-label="Convolution of two box functions"></svg>
   <div class="readout" id="conv-note">Top: f (cyan) and g shifted by t (yellow). Bottom: the convolution (f * g)(t) is the area of the overlap. The tent peaks at t=0 with value 2.</div>
 </div>
 
@@ -641,7 +641,7 @@ $$\langle \hat T, \varphi\rangle \;:=\; \langle T, \hat\varphi\rangle.$$
     <button type="button" id="w-harmonic-schwartz-f3">$e^{-|x|}$</button>
     <button type="button" id="w-harmonic-schwartz-f4">bump</button>
   </div>
-  <svg id="w-harmonic-schwartz-svg" viewBox="0 0 560 240" width="560" height="240" role="img" aria-label="Testing membership in Schwartz space: smooth and rapidly decaying"><title>Schwartz space membership: a function is in S iff it is smooth and decays faster than every polynomial</title></svg>
+  <svg id="w-harmonic-schwartz-svg" viewBox="0 0 560 240" width="560" height="240" role="img" aria-label="Testing membership in Schwartz space: smooth and rapidly decaying"></svg>
   <div class="readout" id="w-harmonic-schwartz-out"></div>
 </div><script>
 /* harmonic-schwartz widget: w-harmonic-schwartz */
@@ -743,7 +743,7 @@ $$\sigma_x\,\sigma_\xi \;\ge\; \frac{1}{4\pi}.$$
   <div class="row">
     <span class="readout" id="unc-stats" style="flex:1">σ_x = …, σ_ξ = …, product = …</span>
   </div>
-  <svg id="unc-svg" viewBox="0 0 620 320" width="620" height="320"><title>Gaussian and its Fourier transform</title></svg>
+  <svg id="unc-svg" viewBox="0 0 620 320" width="620" height="320" role="img" aria-label="Gaussian and its Fourier transform"></svg>
   <div class="readout" id="unc-note">σ_x · σ_ξ = 1/(4π) ≈ 0.0796 for every a > 0. Gaussians live exactly on the Heisenberg bound; nothing else does.</div>
 </div>
 
@@ -849,7 +849,7 @@ $$f(x) = \sum_{n\in\mathbb{Z}} f\!\left(\frac{n}{2W}\right) \mathrm{sinc}\big(2W
     <input type="range" id="w-harmonic-poisson-t" min="0.25" max="4" value="1" step="0.05">
     <span class="pill" id="w-harmonic-poisson-tval">t = 1.00</span>
   </div>
-  <svg id="w-harmonic-poisson-svg" viewBox="0 0 560 230" width="560" height="230" role="img" aria-label="Poisson summation applied to a Gaussian, giving the theta functional equation"><title>Poisson summation: the Gaussian and its Fourier transform, lattice sums equal</title></svg>
+  <svg id="w-harmonic-poisson-svg" viewBox="0 0 560 230" width="560" height="230" role="img" aria-label="Poisson summation applied to a Gaussian, giving the theta functional equation"></svg>
   <div class="readout" id="w-harmonic-poisson-out"></div>
 </div><script>
 /* harmonic-poisson widget: w-harmonic-poisson */
@@ -943,7 +943,7 @@ $$u(t, x) \;=\; (K_t * f)(x),\qquad K_t(x) = \frac{1}{\sqrt{4\pi t}}\, e^{-x^2/(
     <input type="range" id="heat-t" min="0" max="2" step="0.005" value="0.1">
     <span class="readout" id="heat-t-out" style="min-width:64px;flex:0 0 auto">t = 0.10</span>
   </div>
-  <svg id="heat-svg" viewBox="0 0 620 280" width="620" height="280"><title>Heat equation solution</title></svg>
+  <svg id="heat-svg" viewBox="0 0 620 280" width="620" height="280" role="img" aria-label="Heat equation solution"></svg>
   <div class="readout" id="heat-note">u(t, x) = K_t * f. As t grows, fine features wash out — high frequencies die first.</div>
 </div>
 
@@ -1068,7 +1068,7 @@ $$\widehat G \;=\; \Hom_{\mathrm{cts}}(G,\, U(1)) \;=\; \{\text{continuous group
     <button type="button" id="w-harmonic-pontryagin-g2">$\mathbb{Z}$</button>
     <button type="button" id="w-harmonic-pontryagin-g3">$\mathbb{Z}/N$</button>
   </div>
-  <svg id="w-harmonic-pontryagin-svg" viewBox="0 0 560 250" width="560" height="250" role="img" aria-label="A gallery of locally compact abelian groups and their Pontryagin duals"><title>Pontryagin duality: G and its dual group, the discrete–compact swap, and the double dual</title></svg>
+  <svg id="w-harmonic-pontryagin-svg" viewBox="0 0 560 250" width="560" height="250" role="img" aria-label="A gallery of locally compact abelian groups and their Pontryagin duals"></svg>
   <div class="readout" id="w-harmonic-pontryagin-out"></div>
 </div><script>
 /* harmonic-pontryagin widget: w-harmonic-pontryagin */

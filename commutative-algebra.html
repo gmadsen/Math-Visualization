@@ -250,7 +250,7 @@ function allMonicPolysUpToDeg(d,p){
     </span>
   </div>
   <div style="display:grid;grid-template-columns:1fr 260px;gap:1rem;align-items:start">
-    <svg id="lat-svg" viewBox="0 0 560 420" width="100%" style="max-width:560px"><title>Ideal lattice explorer</title></svg>
+    <svg id="lat-svg" viewBox="0 0 560 420" width="100%" style="max-width:560px" role="group" aria-label="Ideal lattice explorer"></svg>
     <div>
       <div class="readout" id="lat-info" style="min-height:8em"></div>
     </div>
@@ -312,7 +312,7 @@ function allMonicPolysUpToDeg(d,p){
     </span>
   </div>
   <div style="display:grid;grid-template-columns:1fr 280px;gap:1rem;align-items:start">
-    <svg id="pm-svg" viewBox="0 0 480 300" width="100%" style="max-width:480px"><title>Prime vs maximal explorer</title></svg>
+    <svg id="pm-svg" viewBox="0 0 480 300" width="100%" style="max-width:480px" role="group" aria-label="Prime vs maximal explorer"></svg>
     <div class="readout" id="pm-info" style="min-height:9em"></div>
   </div>
 </div>
@@ -445,7 +445,7 @@ function allMonicPolysUpToDeg(d,p){
     </select>
   </div>
   <div style="display:grid;grid-template-columns:1fr 280px;gap:1rem;align-items:start">
-    <svg id="zar-svg" viewBox="0 0 480 280" width="100%" style="max-width:480px"><title>Zariski topology explorer</title></svg>
+    <svg id="zar-svg" viewBox="0 0 480 280" width="100%" style="max-width:480px" role="img" aria-label="Zariski topology explorer"></svg>
     <div class="readout" id="zar-info" style="min-height:8em"></div>
   </div>
 </div>
@@ -1049,7 +1049,6 @@ Consequence: $\mathbb{Z}/m \otimes_\mathbb{Z} \mathbb{Z}/n \;=\; \mathbb{Z}/\gcd
     <input type="text" id="t-m" value="Z + Z/6" style="width:160px">
     <label for="t-n">N =</label>
     <input type="text" id="t-n" value="Z/4 + Z/10" style="width:160px">
-    <button id="t-go">compute</button>
     <span class="small">syntax: <code>Z + Z/4 + Z/6</code></span>
   </div>
   <div class="row">
@@ -1157,7 +1156,7 @@ Consequence: $\mathbb{Z}/m \otimes_\mathbb{Z} \mathbb{Z}/n \;=\; \mathbb{Z}/\gcd
     return parts.join(' ⊕ ');
   }
 
-  const mi = $('#t-m'), ni = $('#t-n'), out = $('#t-out'), go = $('#t-go');
+  const mi = $('#t-m'), ni = $('#t-n'), out = $('#t-out');
   function compute(){
     const ms = parseGroup(mi.value), ns = parseGroup(ni.value);
     if(!ms || ms.some(x=>x===null) || !ns || ns.some(x=>x===null)){
@@ -1186,7 +1185,8 @@ Consequence: $\mathbb{Z}/m \otimes_\mathbb{Z} \mathbb{Z}/n \;=\; \mathbb{Z}/\gcd
     msg += `\nin invariant-factor form:\n  M ⊗ N ≅ ${fmtSNF(snf)}`;
     out.textContent = msg;
   }
-  go.addEventListener('click', compute);
+  mi.addEventListener('input', compute);
+  ni.addEventListener('input', compute);
   mi.addEventListener('keydown', e=>{ if(e.key==='Enter') compute(); });
   ni.addEventListener('keydown', e=>{ if(e.key==='Enter') compute(); });
   $$('.preset', $('#w-tens')).forEach(b=>{
@@ -1330,7 +1330,7 @@ Consequence: $\mathbb{Z}/m \otimes_\mathbb{Z} \mathbb{Z}/n \;=\; \mathbb{Z}/\gcd
     </span>
   </div>
   <div style="display:grid;grid-template-columns:1fr 280px;gap:1rem;align-items:start">
-    <svg id="artloc-svg" viewBox="0 0 480 300" width="100%" style="max-width:480px"><title>Artinian local zoo</title></svg>
+    <svg id="artloc-svg" viewBox="0 0 480 300" width="100%" style="max-width:480px" role="group" aria-label="Artinian local zoo"></svg>
     <div class="readout" id="artloc-info" style="min-height:11em"></div>
   </div>
 </div>
@@ -1591,7 +1591,7 @@ $$\hat R_I \;=\; \varprojlim_{n} R/I^n \;=\; \Big\{\,(r_n) \in \prod_n R/I^n \;:
     <button type="button" id="w-commutative-algebra-completion-e1">$13$</button>
     <button type="button" id="w-commutative-algebra-completion-e2">$1/(1-p)$</button>
   </div>
-  <svg id="w-commutative-algebra-completion-svg" viewBox="0 0 560 250" width="560" height="250" role="img" aria-label="The p-adic integers as the inverse limit of Z mod p to the n"><title>Completion: Z_p = lim Z/p^n as a tower of coherent residues with a p-adic digit expansion</title></svg>
+  <svg id="w-commutative-algebra-completion-svg" viewBox="0 0 560 250" width="560" height="250" role="img" aria-label="The p-adic integers as the inverse limit of Z mod p to the n"></svg>
   <div class="readout" id="w-commutative-algebra-completion-out"></div>
 </div><script>
 /* commutative-algebra-completion widget: w-commutative-algebra-completion */
@@ -1679,7 +1679,6 @@ so the first map becomes zero and is no longer injective. The kernel is $\mathrm
       <option value="Q">ℚ</option>
       <option value="Z[1/2]">ℤ[1/2]</option>
     </select>
-    <button id="fl-go">tensor</button>
   </div>
   <div class="readout" id="fl-out"></div>
 </div>
@@ -1768,7 +1767,7 @@ so the first map becomes zero and is no longer injective. The kernel is $\mathrm
   }
 
   const elA = $('#fl-a'), elB = $('#fl-b'), elN = $('#fl-n'), elM = $('#fl-m'),
-        go = $('#fl-go'), out = $('#fl-out');
+        out = $('#fl-out');
 
   function compute(){
     const A = parse(elA.value), B = parse(elB.value), M = parse(elM.value);
@@ -1832,7 +1831,6 @@ so the first map becomes zero and is no longer injective. The kernel is $\mathrm
     }
     out.textContent = lines.join('\n');
   }
-  go.addEventListener('click', compute);
   [elA,elB,elN,elM].forEach(e=>e.addEventListener('change', compute));
   elN.addEventListener('input', compute);
   compute();
@@ -1870,11 +1868,10 @@ so the first map becomes zero and is no longer injective. The kernel is $\mathrm
     <input type="number" id="tan-a" value="0" step="0.5" style="width:80px">
     <label for="tan-b">b:</label>
     <input type="number" id="tan-b" value="0" step="0.5" style="width:80px">
-    <button id="tan-go">compute tangent</button>
     <span class="small" id="tan-verdict"></span>
   </div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start">
-    <svg id="tan-svg" viewBox="-140 -140 280 280" width="100%" style="max-width:320px"><title>Zariski tangent space</title></svg>
+    <svg id="tan-svg" viewBox="-140 -140 280 280" width="100%" style="max-width:320px" role="img" aria-label="Zariski tangent space"></svg>
     <div class="readout" id="tan-out"></div>
   </div>
 </div>
@@ -1934,7 +1931,7 @@ so the first map becomes zero and is no longer injective. The kernel is $\mathrm
   };
 
   const pick = $('#tan-pick'), aIn = $('#tan-a'), bIn = $('#tan-b'),
-        go = $('#tan-go'), out = $('#tan-out'), svg = $('#tan-svg'),
+        out = $('#tan-out'), svg = $('#tan-svg'),
         verdict = $('#tan-verdict');
 
   function draw(curve, a, b){
@@ -2034,7 +2031,6 @@ so the first map becomes zero and is no longer injective. The kernel is $\mathrm
     out.textContent = lines.join('\n');
   }
 
-  go.addEventListener('click', compute);
   pick.addEventListener('change',()=>{
     // suggest a natural point
     const c = CURVES[pick.value];
@@ -2197,7 +2193,7 @@ $\dim \mathbb{Z} = 1$ (chains $(0)\subsetneq(p)$) · $\dim k = 0$ · $\dim k[x] 
       <option value="Z/12">ℤ/12</option>
     </select>
   </div>
-  <svg id="dim-svg" viewBox="0 0 640 340" width="100%" style="max-width:640px"><title>Krull dimension chain explorer</title></svg>
+  <svg id="dim-svg" viewBox="0 0 640 340" width="100%" style="max-width:640px" role="group" aria-label="Krull dimension chain explorer"></svg>
   <div class="readout" id="dim-out"></div>
 </div>
 
@@ -2433,7 +2429,7 @@ Every nonzero element factors uniquely as $u\pi^n$ ($u$ a unit, $n \ge 0$); valu
     <button type="button" id="w-commutative-algebra-dedekind-a">$2\cdot 3$</button>
     <button type="button" id="w-commutative-algebra-dedekind-b">$(1+\sqrt{-5})(1-\sqrt{-5})$</button>
   </div>
-  <svg id="w-commutative-algebra-dedekind-svg" viewBox="0 0 560 250" width="560" height="250" role="img" aria-label="In Z[sqrt -5], 6 has two element factorizations but one prime-ideal factorization"><title>Dedekind domains: ideals factor uniquely into primes even when elements do not</title></svg>
+  <svg id="w-commutative-algebra-dedekind-svg" viewBox="0 0 560 250" width="560" height="250" role="img" aria-label="In Z[sqrt -5], 6 has two element factorizations but one prime-ideal factorization"></svg>
   <div class="readout" id="w-commutative-algebra-dedekind-out"></div>
 </div><script>
 /* commutative-algebra-dedekind widget: w-commutative-algebra-dedekind */
@@ -2585,7 +2581,7 @@ $$d(e_{i_1}\wedge\cdots\wedge e_{i_k}) \;=\; \sum_{j=1}^{k} (-1)^{j-1}\, a_{i_j}
     <input type="range" id="w-commutative-algebra-koszul-n" min="1" max="4" value="3" step="1">
     <span class="pill" id="w-commutative-algebra-koszul-nval">n = 3</span>
   </div>
-  <svg id="w-commutative-algebra-koszul-svg" viewBox="0 0 560 230" width="560" height="230" role="img" aria-label="The Koszul complex with binomial ranks"><title>Koszul complex K(a_1,...,a_n): the exterior algebra with binomial ranks; regular sequence iff acyclic</title></svg>
+  <svg id="w-commutative-algebra-koszul-svg" viewBox="0 0 560 230" width="560" height="230" role="img" aria-label="The Koszul complex with binomial ranks"></svg>
   <div class="readout" id="w-commutative-algebra-koszul-out"></div>
 </div><script>
 /* commutative-algebra-koszul widget: w-commutative-algebra-koszul */

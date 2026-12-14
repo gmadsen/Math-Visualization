@@ -130,7 +130,7 @@ function mod(a,n){return ((a%n)+n)%n}
     <input type="range" id="w-schemes-spec-n" min="1" max="60" value="12" step="1">
     <span class="pill" id="w-schemes-spec-nval">n = 12</span>
   </div>
-  <svg id="w-schemes-spec-svg" viewBox="0 0 540 200" width="540" height="200" role="img" aria-label="Spec of the integers: the prime points and the generic point, with V(n) highlighted"><title>Spec ℤ: prime ideals as points, V(n) as a Zariski-closed set, and the dense generic point (0)</title></svg>
+  <svg id="w-schemes-spec-svg" viewBox="0 0 540 200" width="540" height="200" role="img" aria-label="Spec of the integers: the prime points and the generic point, with V(n) highlighted"></svg>
   <div class="readout" id="w-schemes-spec-out"></div>
 </div><script>
 /* schemes-spec widget: w-schemes-spec */
@@ -214,7 +214,7 @@ function mod(a,n){return ((a%n)+n)%n}
     <input type="number" id="specz-n" value="60" step="1" style="width:110px">
     <span class="small" id="specz-fact"></span>
   </div>
-  <svg id="specz-svg" viewBox="0 0 820 210" width="820" height="210"><title>Spec ℤ — evaluate an integer at every prime</title></svg>
+  <svg id="specz-svg" viewBox="0 0 820 210" width="820" height="210" role="group" aria-label="Spec ℤ — evaluate an integer at every prime"></svg>
   <div class="readout" id="specz-readout">Hover a dot to see $n \bmod p$; the orange glow encodes multiplicity of $p$ in $n$.</div>
 </div>
 
@@ -372,7 +372,7 @@ function mod(a,n){return ((a%n)+n)%n}
     <button class="pbtn" data-c="2,-3,1,0">x²−3x+2</button>
     <button class="pbtn" data-c="-6,11,-6,1">(x-1)(x-2)(x-3)</button>
   </div>
-  <svg id="speckx-svg" viewBox="0 0 820 320" width="820" height="320"><title>Spec k[x] — roots of p(x) as closed points</title></svg>
+  <svg id="speckx-svg" viewBox="0 0 820 320" width="820" height="320" role="group" aria-label="Spec k[x] — roots of p(x) as closed points"></svg>
   <div class="readout" id="speckx-readout">Pick a field and polynomial. Hover a dot for its prime ideal.</div>
 </div>
 
@@ -615,7 +615,7 @@ function mod(a,n){return ((a%n)+n)%n}
     <button class="cbtn" data-c="xy">xy</button>
     <button class="cbtn" data-c="y-x">y−x</button>
   </div>
-  <svg id="speckxy-svg" viewBox="0 0 820 520" width="820" height="520" style="cursor:crosshair"><title>Spec k[x,y] — closed points &amp; curves</title></svg>
+  <svg id="speckxy-svg" viewBox="0 0 820 520" width="820" height="520" style="cursor:crosshair" role="group" aria-label="Spec k[x,y] — closed points &amp; curves"></svg>
   <div class="readout" id="speckxy-readout">Move the mouse over the plane. Curves glow when the crosshair is on (or near) them.</div>
 </div>
 
@@ -805,7 +805,7 @@ function mod(a,n){return ((a%n)+n)%n}
 
 <div class="widget" id="w-spec">
   <div class="hd"><div class="ttl">Specialization poset</div><div class="hint">click a node to highlight its closure</div></div>
-  <svg id="spec-svg" viewBox="0 0 820 400" width="820" height="400"><title>Specialization poset</title></svg>
+  <svg id="spec-svg" viewBox="0 0 820 400" width="820" height="400" role="group" aria-label="Specialization poset"></svg>
   <div class="readout" id="spec-readout">Click a node: the <span style="color:var(--yellow)">closure</span> is the node plus everything below. The <span style="color:var(--blue)">"generization"</span> is everything above.</div>
 </div>
 
@@ -957,7 +957,7 @@ function mod(a,n){return ((a%n)+n)%n}
     <label style="margin-left:1.5rem" for="fat-p">p(x) =</label>
     <input type="text" id="fat-p" value="1 + 2x + 3x^2 + x^3 + 0.5x^4" style="width:260px">
   </div>
-  <svg id="fat-svg" viewBox="0 0 820 300" width="820" height="300"><title>Spec k[x]/(xⁿ) — the fat origin</title></svg>
+  <svg id="fat-svg" viewBox="0 0 820 300" width="820" height="300" role="img" aria-label="Spec k[x]/(xⁿ) — the fat origin"></svg>
   <div class="readout" id="fat-readout"></div>
 </div>
 
@@ -1102,7 +1102,7 @@ function mod(a,n){return ((a%n)+n)%n}
 
 <div class="widget" id="w-glue">
   <div class="hd"><div class="ttl">ℙ¹ from two affine charts</div><div class="hint">drag the point</div></div>
-  <svg id="glue-svg" viewBox="0 0 820 440" width="820" height="440"><title>ℙ¹ from two affine charts</title></svg>
+  <svg id="glue-svg" viewBox="0 0 820 440" width="820" height="440" role="group" aria-label="ℙ¹ from two affine charts"></svg>
   <div class="readout" id="glue-readout"></div>
 </div>
 
@@ -1301,7 +1301,7 @@ function mod(a,n){return ((a%n)+n)%n}
 
 <div class="widget" id="w-schemes-specialization">
   <div class="hd"><div class="ttl">Closure of a point in Spec k[x,y]</div><div class="hint">Click a prime: the generic point closes up to the whole plane; a closed point is just itself.</div></div>
-  <svg id="w-schemes-specialization-svg" viewBox="0 0 540 270" width="540" height="270" role="img" aria-label="A specialization poset of prime ideals; click a point to see its closure"><title>Generic points and specialization: the closure of a prime is the subvariety it is generic for</title></svg>
+  <svg id="w-schemes-specialization-svg" viewBox="0 0 540 270" width="540" height="270" role="group" aria-label="A specialization poset of prime ideals; click a point to see its closure"></svg>
   <div class="readout" id="w-schemes-specialization-out"></div>
 </div><script>
 /* schemes-specialization widget: w-schemes-specialization */
@@ -1370,7 +1370,7 @@ function mod(a,n){return ((a%n)+n)%n}
     <input type="range" id="w-schemes-residue-field-n" min="0" max="23" value="12" step="1">
     <span class="pill" id="w-schemes-residue-field-nval">n = 12</span>
   </div>
-  <svg id="w-schemes-residue-field-svg" viewBox="0 0 540 180" width="540" height="180" role="img" aria-label="The value of an integer at each point of Spec ℤ, living in that point's residue field"><title>Residue fields: evaluating f at a point gives a value in κ(p), a different field at each point</title></svg>
+  <svg id="w-schemes-residue-field-svg" viewBox="0 0 540 180" width="540" height="180" role="img" aria-label="The value of an integer at each point of Spec ℤ, living in that point's residue field"></svg>
   <div class="readout" id="w-schemes-residue-field-out"></div>
 </div><script>
 /* schemes-residue-field widget: w-schemes-residue-field */
@@ -1444,7 +1444,7 @@ function mod(a,n){return ((a%n)+n)%n}
     <input type="range" id="w-schemes-stalk-a" min="-3" max="3" value="0.6" step="0.05">
     <span class="pill" id="w-schemes-stalk-aval">a = 0.60</span>
   </div>
-  <svg id="w-schemes-stalk-svg" viewBox="0 0 540 250" width="540" height="250" role="img" aria-label="Sample functions on the affine line, marked unit or non-unit at the chosen point"><title>Local rings: the stalk at a point is local; the non-units are exactly the functions vanishing there</title></svg>
+  <svg id="w-schemes-stalk-svg" viewBox="0 0 540 250" width="540" height="250" role="img" aria-label="Sample functions on the affine line, marked unit or non-unit at the chosen point"></svg>
   <div class="readout" id="w-schemes-stalk-out"></div>
 </div><script>
 /* schemes-stalk widget: w-schemes-stalk */
@@ -1510,7 +1510,7 @@ function mod(a,n){return ((a%n)+n)%n}
     <label for="w-schemes-proj-th">point $[x_0:x_1]$ around $\mathbb{P}^1$</label>
     <input type="range" id="w-schemes-proj-th" min="0" max="3.0543261909900763" value="0.5235987755982988" step="0.08726646259971647">
   </div>
-  <svg id="w-schemes-proj-svg" viewBox="0 0 540 250" width="540" height="250" role="img" aria-label="A point of the projective line and its coordinate in each of the two affine charts"><title>Proj: the projective line glued from two affine charts U0 and U1 by t = 1/s</title></svg>
+  <svg id="w-schemes-proj-svg" viewBox="0 0 540 250" width="540" height="250" role="img" aria-label="A point of the projective line and its coordinate in each of the two affine charts"></svg>
   <div class="readout" id="w-schemes-proj-out"></div>
 </div><script>
 /* schemes-proj widget: w-schemes-proj */
@@ -1579,7 +1579,7 @@ function mod(a,n){return ((a%n)+n)%n}
 
 <div class="widget" id="w-closed-sub">
   <div class="hd"><div class="ttl">Ideal → closed subscheme of Spec k[x,y]</div><div class="hint">static example</div></div>
-  <svg id="closed-sub-svg" viewBox="0 0 820 300" width="820" height="300"><title>Ideal → closed subscheme of Spec k[x,y]</title></svg>
+  <svg id="closed-sub-svg" viewBox="0 0 820 300" width="820" height="300" role="img" aria-label="Ideal → closed subscheme of Spec k[x,y]"></svg>
   <div class="readout" id="closed-sub-readout">Four ideals of $k[x,y]$ cutting out increasingly refined structure on the same underlying set $\{(0,0)\}$ or pair of axes.</div>
 </div>
 <p>The scheme-theoretic distinction is what lets you write "the tangent space of $X$ at $p$ is $\Hom_k(\mathfrak{m}/\mathfrak{m}^2, k)$" or "this curve meets this line with multiplicity 3": both record information invisible to the underlying set.</p>
@@ -1685,7 +1685,7 @@ function mod(a,n){return ((a%n)+n)%n}
       <option value="kxyz">k[x,y,z]  (𝔸³)</option>
     </select>
   </div>
-  <svg id="w-schemes-dimension-svg" viewBox="0 0 540 270" width="540" height="270" role="img" aria-label="A maximal chain of prime ideals with its geometric meaning"><title>Krull dimension: the length of the longest chain of prime ideals</title></svg>
+  <svg id="w-schemes-dimension-svg" viewBox="0 0 540 270" width="540" height="270" role="img" aria-label="A maximal chain of prime ideals with its geometric meaning"></svg>
   <div class="readout" id="w-schemes-dimension-out"></div>
 </div><script>
 /* schemes-dimension widget: w-schemes-dimension */
@@ -1751,7 +1751,7 @@ function mod(a,n){return ((a%n)+n)%n}
 
 <div class="widget" id="w-fiber">
   <div class="hd"><div class="ttl">Spec ℤ[x] → Spec ℤ — arithmetic surface by fibers</div><div class="hint">static schematic</div></div>
-  <svg id="fiber-svg" viewBox="0 0 820 300" width="820" height="300"><title>Spec ℤ[x] → Spec ℤ — arithmetic surface by fibers</title></svg>
+  <svg id="fiber-svg" viewBox="0 0 820 300" width="820" height="300" role="img" aria-label="Spec ℤ[x] → Spec ℤ — arithmetic surface by fibers"></svg>
   <div class="readout" id="fiber-readout">Each column is one fiber of $\Spec\mathbb{Z}[x]\to\Spec\mathbb{Z}$. The rightmost column is the generic fiber over $(0)$, of characteristic $0$.</div>
 </div>
 

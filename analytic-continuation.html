@@ -104,7 +104,7 @@ has radius $R=1$. Already inside the disk we can <em>re-expand</em> it around an
 
 <div class="widget" id="w-germ">
   <div class="hd"><div class="ttl">Re-expansion widget</div><div class="hint">move $a$ inside $|z|<1$; watch the new disk escape</div></div>
-  <svg id="germ-svg" viewBox="0 0 620 360" width="620" height="360"><title>Re-expansion widget</title></svg>
+  <svg id="germ-svg" viewBox="0 0 620 360" width="620" height="360" role="img" aria-label="Re-expansion widget"></svg>
   <div class="row">
     <label for="germ-ax">$a$ (drag center):</label>
     <input type="range" id="germ-ax" min="-0.95" max="0.95" step="0.01" value="0.5">
@@ -208,7 +208,7 @@ has radius $R=1$. Already inside the disk we can <em>re-expand</em> it around an
 
 <div class="widget" id="w-chain">
   <div class="hd"><div class="ttl">Chain of disks along a path</div><div class="hint">drag the slider to sweep the path; watch the radius shrink near $z=1$</div></div>
-  <svg id="chain-svg" viewBox="0 0 620 360" width="620" height="360"><title>Chain of disks along a path</title></svg>
+  <svg id="chain-svg" viewBox="0 0 620 360" width="620" height="360" role="img" aria-label="Chain of disks along a path"></svg>
   <div class="row">
     <label for="chain-t">path parameter $t$:</label>
     <input type="range" id="chain-t" min="0" max="1" step="0.005" value="0.5">
@@ -324,7 +324,7 @@ which is the argument variation plus a real part. Around a loop that winds $n$ t
 
 <div class="widget" id="w-mono">
   <div class="hd"><div class="ttl">Monodromy of log around 0</div><div class="hint">drag the slider to walk a loop; watch $\mathrm{Im}\log z$ climb by $2\pi$</div></div>
-  <svg id="mono-svg" viewBox="0 0 620 360" width="620" height="360"><title>Monodromy of log around 0</title></svg>
+  <svg id="mono-svg" viewBox="0 0 620 360" width="620" height="360" role="img" aria-label="Monodromy of log around 0"></svg>
   <div class="row">
     <label for="mono-t">path (fraction of loop):</label>
     <input type="range" id="mono-t" min="0" max="2" step="0.005" value="0.5">
@@ -458,7 +458,7 @@ defines a holomorphic extension of $f$ to $U^+\cup I\cup U^-$.</div>
 
 <div class="widget" id="w-schwarz">
   <div class="hd"><div class="ttl">Schwarz reflection across the real axis</div><div class="hint">move $z$ in upper half plane; watch $\bar z$ track, and $f,\tilde f$ values pair by conjugation</div></div>
-  <svg id="sch-svg" viewBox="0 0 620 360" width="620" height="360"><title>Schwarz reflection across the real axis</title></svg>
+  <svg id="sch-svg" viewBox="0 0 620 360" width="620" height="360" role="img" aria-label="Schwarz reflection across the real axis"></svg>
   <div class="row">
     <label for="sch-x">Re $z$:</label>
     <input type="range" id="sch-x" min="-1.4" max="1.4" step="0.01" value="0.5">
@@ -569,7 +569,7 @@ Here the gap exponents $n_k = k^2$ satisfy $n_{k+1}/n_k = (k+1)^2/k^2 \to 1$, so
 
 <div class="widget" id="w-lac">
   <div class="hd"><div class="ttl">Lacunary series $\sum z^{n^2}$ near the unit circle</div><div class="hint">move $r$ toward $1$ and rotate $\theta$; partial sums blow up at any rational angle</div></div>
-  <svg id="lac-svg" viewBox="0 0 620 360" width="620" height="360"><title>Lacunary series $\sum z^{n^2}$ near the unit circle</title></svg>
+  <svg id="lac-svg" viewBox="0 0 620 360" width="620" height="360" role="img" aria-label="Lacunary series ∑ z^n^2 near the unit circle"></svg>
   <div class="row">
     <label for="lac-r">radius $r$:</label>
     <input type="range" id="lac-r" min="0.5" max="0.995" step="0.005" value="0.9">
@@ -735,7 +735,7 @@ Consequences: $\zeta$ has a simple pole at $s=1$ (with residue $1$), "trivial" z
 
 <div class="widget" id="w-zeta">
   <div class="hd"><div class="ttl">Walk through Riemann's derivation</div><div class="hint">step through the four moves; the readout shows the current integrand and its symmetry status</div></div>
-  <svg id="zeta-svg" viewBox="0 0 620 360" width="620" height="360"><title>Walk through Riemann&#39;s derivation</title></svg>
+  <svg id="zeta-svg" viewBox="0 0 620 360" width="620" height="360" role="img" aria-label="Walk through Riemann&#39;s derivation"></svg>
   <div class="row">
     <button data-step="0" class="z-step active">0. series</button>
     <button data-step="1" class="z-step">1. gamma → Mellin</button>
@@ -754,7 +754,7 @@ Consequences: $\zeta$ has a simple pole at $s=1$ (with residue $1$), "trivial" z
 <p>The functional equation $\xi(s)=\xi(1-s)$ is a <em>point reflection</em>: the completed zeta takes the same value at $s$ and at its partner $1-s$, the $180^\circ$ rotation of $s$ about the centre $(\tfrac12,0)$ (so $\sigma+it \mapsto (1-\sigma)-it$). Drag the puck $s$ across the plane below and its partner $1-s$ moves in lockstep, the two $\xi$-values staying <strong>equal</strong> no matter where you go \u2014 the dashed connector always runs straight through the centre. The cyan band is the <em>critical strip</em> $0\le\mathrm{Re}\,s\le 1$, and the yellow line $\mathrm{Re}\,s=\tfrac12$ is the <em>critical line</em>, where every known nontrivial zero lies (the pink rings; that they all lie exactly here is the Riemann Hypothesis). Drag $s$ onto the line near a ring and watch $|\xi(s)|\to 0$.</p>
 <div class="widget" id="w-fem">
   <div class="hd"><div class="ttl">Riemann’s functional equation: drag $s$, its mirror $1-s$ takes the same value</div><div class="hint">drag $s=\sigma+it$. Its functional-equation partner $1-s$ (the green ring \u2014 the $180^\circ$ point reflection of $s$ about $(\tfrac12,0)$) carries the <em>same</em> completed-zeta value: $\xi(s)=\xi(1-s)$ everywhere. $\xi(s)=\tfrac12 s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)$ is computed honestly from the everywhere-convergent symmetric integral. The yellow line $\mathrm{Re}\,s=\tfrac12$ is the critical line, where the nontrivial zeros (pink rings) lie and $\xi$ vanishes.</div></div>
-  <svg id="fem-svg" viewBox="0 0 440 660" width="440" height="660" style="touch-action:none;cursor:crosshair;width:100%;max-width:440px;height:auto"><title>The complex s-plane: a draggable point s, its functional-equation partner 1−s, the critical line Re s = 1/2, and the first nontrivial zeros of the completed zeta function.</title></svg>
+  <svg id="fem-svg" viewBox="0 0 440 660" width="440" height="660" style="touch-action:none;cursor:crosshair;width:100%;max-width:440px;height:auto" role="group" aria-label="The complex s-plane: a draggable point s, its functional-equation partner 1−s, the critical line Re s = 1/2, and the first nontrivial zeros of the completed zeta function."></svg>
   <div class="row">
     <button id="w-fem-reset" type="button">↺ Reset</button>
   </div>

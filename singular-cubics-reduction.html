@@ -97,7 +97,7 @@ The curve is smooth precisely when $\Delta \ne 0$; equivalently, the cubic $f(x)
   <button id="d-node">snap to node ($a{=}1,b{=}0$ shift)</button>
   <button id="d-cusp">snap to cusp ($a{=}0,b{=}0$)</button>
 </div>
-  <svg id="d-svg" viewBox="0 0 560 360" width="560" height="360" style="background:var(--inset);border:1px solid var(--line);border-radius:6px"><title>Discriminant watcher</title></svg>
+  <svg id="d-svg" viewBox="0 0 560 360" width="560" height="360" style="background:var(--inset);border:1px solid var(--line);border-radius:6px" role="group" aria-label="Discriminant watcher"></svg>
   <div class="readout" id="d-out"></div>
 </div><script>
 (function(){
@@ -191,7 +191,7 @@ Again the origin is singular. The degree-$2$ part at the origin is just $y^2$: a
 
 <div class="widget" id="w-nvc">
   <div class="hd"><span class="ttl">Node vs. cusp side-by-side</span><span class="hint">tangent lines shown in yellow</span></div>
-  <svg id="nvc-svg" viewBox="0 0 640 320" width="640" height="320" style="background:var(--inset);border:1px solid var(--line);border-radius:6px"><title>Node vs. cusp side-by-side</title></svg>
+  <svg id="nvc-svg" viewBox="0 0 640 320" width="640" height="320" style="background:var(--inset);border:1px solid var(--line);border-radius:6px" role="img" aria-label="Node vs. cusp side-by-side"></svg>
   <div class="readout">Left: $y^2=x^3+x^2$ (node).  Right: $y^2=x^3$ (cusp).  Pink dot = singular point.</div>
 </div><script>
 (function(){
@@ -306,7 +306,7 @@ $$C^{\mathrm{sm}} \;\xrightarrow{\;\sim\;}\; \mathbb{G}_a.$$</p>
   <label>$t$ <input type="range" id="pm-t" min="-2.5" max="2.5" step="0.02" value="1.2"></label>
   <span id="pm-tv" class="small">1.20</span>
 </div>
-  <svg id="pm-svg" viewBox="0 0 560 360" width="560" height="360" style="background:var(--inset);border:1px solid var(--line);border-radius:6px"><title>Parametrize the smooth locus</title></svg>
+  <svg id="pm-svg" viewBox="0 0 560 360" width="560" height="360" style="background:var(--inset);border:1px solid var(--line);border-radius:6px" role="img" aria-label="Parametrize the smooth locus"></svg>
   <div class="readout" id="pm-out"></div>
 </div><script>
 (function(){
@@ -411,7 +411,7 @@ This reduced curve $\tilde E_p / \mathbb{F}_p$ is sometimes an elliptic curve an
     <option value="1,-1">y² = x³ + x - 1</option>
   </select></label>
 </div>
-  <svg id="fb-svg" viewBox="0 0 640 280" width="640" height="280" style="background:var(--inset);border:1px solid var(--line);border-radius:6px"><title>Arithmetic surface $\mathcal{E} \to \Spec\mathbb{Z}$</title></svg>
+  <svg id="fb-svg" viewBox="0 0 640 280" width="640" height="280" style="background:var(--inset);border:1px solid var(--line);border-radius:6px" role="img" aria-label="Arithmetic surface E → Specℤ"></svg>
   <div class="readout" id="fb-out"></div>
 </div><script>
 (function(){
@@ -640,12 +640,11 @@ whenever $\alpha \ne \beta$ — giving two tangent lines and hence a node. When 
   <label>$a$ <input type="number" id="tc-a" value="3" style="width:4.5rem"></label>
   <label>$b$ <input type="number" id="tc-b" value="2" style="width:4.5rem"></label>
   <label>$p$ <input type="number" id="tc-p" value="5" style="width:4.5rem"></label>
-  <button id="tc-run">classify</button>
 </div>
   <div class="readout" id="tc-out">press classify…</div>
 </div><script>
 (function(){
-  const A=$('#tc-a'), B=$('#tc-b'), P=$('#tc-p'), btn=$('#tc-run'), out=$('#tc-out');
+  const A=$('#tc-a'), B=$('#tc-b'), P=$('#tc-p'), out=$('#tc-out');
   function mod(n,m){ return ((n%m)+m)%m; }
   function powmod(b,e,m){ let r=1; b=mod(b,m); while(e>0){ if(e&1) r=(r*b)%m; b=(b*b)%m; e=Math.floor(e/2);} return r; }
   function leg(a,p){ a=mod(a,p); if(a===0) return 0; return powmod(a,(p-1)/2,p)===1?1:-1; }
@@ -682,8 +681,7 @@ whenever $\alpha \ne \beta$ — giving two tangent lines and hence a node. When 
     out.textContent=msg;
   }
   function isPrime(n){ if(n<2) return false; for(let k=2;k*k<=n;k++) if(n%k===0) return false; return true; }
-  btn.addEventListener('click',classify);
-  A.addEventListener('change',classify); B.addEventListener('change',classify); P.addEventListener('change',classify);
+  A.addEventListener('input',classify); B.addEventListener('input',classify); P.addEventListener('input',classify);
   classify();
 })();
 </script>
@@ -736,7 +734,7 @@ Equivalently, $|a_p| \le 2\sqrt p$. This is a Riemann Hypothesis for $E$ over th
   <label>$b$ <input type="number" id="ct-b" value="0" style="width:4.5rem"></label>
   <label>$p$ <input type="number" id="ct-p" value="7" style="width:4.5rem"></label>
 </div>
-  <svg id="ct-svg" viewBox="0 0 400 400" width="400" height="400" style="background:var(--inset);border:1px solid var(--line);border-radius:6px"><title>Point counter over $\mathbb{F}_p$</title></svg>
+  <svg id="ct-svg" viewBox="0 0 400 400" width="400" height="400" style="background:var(--inset);border:1px solid var(--line);border-radius:6px" role="img" aria-label="Point counter over 𝔽_p"></svg>
   <div class="readout" id="ct-out"></div>
 </div><script>
 (function(){
@@ -814,7 +812,7 @@ Equivalently, $|a_p| \le 2\sqrt p$. This is a Riemann Hypothesis for $E$ over th
     <option value="-4,4">y² = x³ - 4x + 4</option>
   </select></label>
 </div>
-  <svg id="hs-svg" viewBox="0 0 640 320" width="640" height="320" style="background:var(--inset);border:1px solid var(--line);border-radius:6px"><title>Hasse interval vs. point count</title></svg>
+  <svg id="hs-svg" viewBox="0 0 640 320" width="640" height="320" style="background:var(--inset);border:1px solid var(--line);border-radius:6px" role="img" aria-label="Hasse interval vs. point count"></svg>
   <div class="readout" id="hs-out"></div>
 </div><script>
 (function(){
@@ -963,7 +961,7 @@ This is Ogg's formula and the classification on Néron's list. The conductor $N(
     <input type="range" id="w-minmodel-u" min="1" max="6" value="1" step="1">
     <span class="pill" id="w-minmodel-uv">u = 1</span>
   </div>
-  <svg id="w-minmodel-svg" viewBox="0 0 560 320" width="560" height="320" role="img" aria-label="Per-prime stacked bar chart of the valuation of the discriminant, splitting intrinsic from spurious contributions under u^12 scaling"><title>v_p(Delta) for the scaled Weierstrass model: intrinsic v_p(Delta_0) plus the spurious 12 v_p(u) added by the change of variables (x,y) -> (u^2 x, u^3 y)</title></svg>
+  <svg id="w-minmodel-svg" viewBox="0 0 560 320" width="560" height="320" role="img" aria-label="Per-prime stacked bar chart of the valuation of the discriminant, splitting intrinsic from spurious contributions under u^12 scaling"></svg>
   <div class="readout" id="w-minmodel-out"></div>
 </div>
 <script>

@@ -108,7 +108,7 @@ window.MVKatexMacros={
     <label for="cubic-x">$X = $ <span id="cubic-xv">1000</span></label>
     <input type="range" id="cubic-x" min="100" max="10000" step="100" value="1000">
   </div>
-  <svg id="cubic-svg" viewBox="0 0 720 320" width="720" height="320"><title>Cubic field counter</title></svg>
+  <svg id="cubic-svg" viewBox="0 0 720 320" width="720" height="320" role="img" aria-label="Cubic field counter"></svg>
   <div class="readout" id="cubic-out"></div>
   <p class="small">Empirical curve uses tabulated counts of cubic fields by $|\mathrm{disc}|$ (LMFDB-style data, smoothed). Predicted line is $X/(3\zeta(3))\approx X/3.606$. Davenport–Heilbronn says the ratio $N_3(X)\cdot 3\zeta(3)/X\to 1$; the convergence is logarithmically slow.</p>
 </div>
@@ -250,7 +250,7 @@ window.MVKatexMacros={
     <button id="cl-draw">draw 1000</button>
     <button id="cl-reset">reset</button>
   </div>
-  <svg id="cl-svg" viewBox="0 0 720 280" width="720" height="280"><title>Cohen–Lenstra simulator</title></svg>
+  <svg id="cl-svg" viewBox="0 0 720 280" width="720" height="280" role="img" aria-label="Cohen–Lenstra simulator"></svg>
   <div class="readout" id="cl-out"></div>
   <p class="small">We sample finite abelian $p$-groups $A$ of size $\le p^4$ with probability $\propto 1/|\mathrm{Aut}(A)|$ (Cohen–Lenstra weighting) and bin them by $p$-rank. Bars are empirical fractions; ticks are the CL prediction.</p>
 </div>
@@ -402,7 +402,7 @@ window.MVKatexMacros={
     <input type="number" id="sel-N" min="100" max="5000" step="100" value="2000">
     <button id="sel-run">simulate</button>
   </div>
-  <svg id="sel-svg" viewBox="0 0 720 280" width="720" height="280"><title>Selmer-size histogram</title></svg>
+  <svg id="sel-svg" viewBox="0 0 720 280" width="720" height="280" role="img" aria-label="Selmer-size histogram"></svg>
   <div class="readout" id="sel-out"></div>
   <p class="small">Quadratic-twist families $E_d:y^2=x^3-dx$ have $|\mathrm{Sel}_2(E_d)|$ controlled by the $2$-Selmer group of $\mathbb{Q}(\sqrt{d})$ — sizes are powers of $2$. We sample $|\mathrm{Sel}_2|\in\{2^k\}$ from the Bhargava–Shankar limiting distribution (Poisson-like in $\log_2$). Empirical mean should approach $3$.</p>
 </div>
@@ -532,7 +532,7 @@ window.MVKatexMacros={
     <label for="rank-h">$H = $ <span id="rank-hv">10000</span></label>
     <input type="range" id="rank-h" min="100" max="100000" step="100" value="10000">
   </div>
-  <svg id="rank-svg" viewBox="0 0 720 300" width="720" height="300"><title>Average rank tracker</title></svg>
+  <svg id="rank-svg" viewBox="0 0 720 300" width="720" height="300" role="img" aria-label="Average rank tracker"></svg>
   <div class="readout" id="rank-out"></div>
   <p class="small">Empirical curve: running average rank in samples drawn from a parity-biased Goldfeld model (rank 0/1 with prob $1/2$, plus a small density of higher rank decreasing in $H$). The observed crossover from $\sim 0.85$ (small height) toward $\tfrac12$ (Goldfeld) is real: small-height tables (Cremona) overrepresent high rank, and the average descends as $H$ grows.</p>
 </div>
@@ -644,7 +644,7 @@ window.MVKatexMacros={
     <button id="kat-draw">draw 200 curves</button>
     <button id="kat-reset">reset</button>
   </div>
-  <svg id="kat-svg" viewBox="0 0 720 280" width="720" height="280"><title>Frobenius-angle histogram</title></svg>
+  <svg id="kat-svg" viewBox="0 0 720 280" width="720" height="280" role="img" aria-label="Frobenius-angle histogram"></svg>
   <div class="readout" id="kat-out"></div>
   <p class="small">Each "curve" contributes $2g$ angles $\theta_i\in[0,\pi]$. As $g$ grows, the histogram approaches the $\mathrm{USp}$ density $\tfrac{2}{\pi}\sin^2\theta$ (Sato–Tate measure).</p>
 </div>
@@ -791,7 +791,7 @@ window.MVKatexMacros={
       <option value="O-">orthogonal $O^-$ — odd root number</option>
     </select>
   </div>
-  <svg id="sym-svg" viewBox="0 0 720 280" width="720" height="280"><title>Symmetry-type explorer</title></svg>
+  <svg id="sym-svg" viewBox="0 0 720 280" width="720" height="280" role="img" aria-label="Symmetry-type explorer"></svg>
   <div class="readout" id="sym-out"></div>
   <p class="small">Plot of the conjectural / proven $1$-level density $W(x)$ of low-lying zeros, plotted at scaled height $x$. $U$ has constant density; $\mathrm{USp}$ <em>repels</em> at $x=0$ ($W(0)=0$, no zeros at the central point); $O^+$ shows the "attraction" — extra eigenvalue density near $0$; $O^-$ has a delta at $0$ (forced zero from odd root number).</p>
 </div>

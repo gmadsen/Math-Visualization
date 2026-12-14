@@ -98,7 +98,7 @@ So locally, every Morse critical point looks the same — only the index disting
     <input type="range" id="m-tilt" min="0" max="90" value="0" step="1">
     <span class="pill" id="m-tilt-out">0°</span>
   </div>
-  <svg id="m-svg" viewBox="0 0 760 320" width="100%"><title>Widget · height function on the torus</title></svg>
+  <svg id="m-svg" viewBox="0 0 760 320" width="100%" role="img" aria-label="Widget · height function on the torus"></svg>
   <div class="readout" id="m-out"></div>
   <p class="small">A vertically-mounted torus has four critical points of the height function $h(x,y,z)=z$: a minimum and a maximum at the bottom/top rims (indices $0,2$) and two saddles where the inner equator meets the level set (indices $1,1$). Tilting away from vertical perturbs the critical-point positions but keeps the count: Morse functions form an open set.</p>
 </div>
@@ -149,7 +149,7 @@ where the $k$-handle $D^k\times D^{n-k}$ is glued along $\partial D^k\times D^{n
     <span class="pill" id="h-c-out">$c=-1.0$</span>
     <button id="h-play">play</button>
   </div>
-  <svg id="h-svg" viewBox="0 0 760 340" width="100%"><title>Widget · sublevel sets of a torus height function</title></svg>
+  <svg id="h-svg" viewBox="0 0 760 340" width="100%" role="img" aria-label="Widget · sublevel sets of a torus height function"></svg>
   <div class="readout" id="h-out"></div>
   <p class="small">Schematic of the four sublevel-set transitions for an upright torus, $f=z$: empty $\to$ disk (0-handle, min) $\to$ cylinder (1-handle, saddle) $\to$ pair-of-pants/genus surface (1-handle, saddle) $\to$ closed torus (2-handle, max). The dot in the height bar marks $c$; coloured handles are the new piece glued at each crossing.</p>
 </div>
@@ -188,7 +188,7 @@ where $c_k(f)$ counts the index-$k$ critical points. Independent of the Morse fu
 
 <div class="widget" id="w-cw">
   <div class="hd"><span class="ttl">Widget · matching critical points to cells</span><span class="hint">click a critical point on the torus to highlight its cell</span></div>
-  <svg id="cw-svg" viewBox="0 0 760 320" width="100%"><title>Widget · critical points to CW cells</title></svg>
+  <svg id="cw-svg" viewBox="0 0 760 320" width="100%" role="group" aria-label="Widget · critical points to CW cells"></svg>
   <div class="readout" id="cw-out">click a critical point</div>
   <p class="small">Left: torus with the four critical points of the standard height function (one min, two saddles, one max). Right: corresponding CW structure on $T^2$ with one 0-cell, two 1-cells, and one 2-cell. Clicking matches the index-$k$ critical point to its $k$-cell.</p>
 </div>
@@ -224,7 +224,7 @@ with equality at $j=n$ (Euler–Poincaré: the alternating sum equals $\chi(M)$)
     <input type="range" id="ineq-g" min="0" max="4" value="2" step="1">
     <span class="pill" id="ineq-g-out">$g=2$</span>
   </div>
-  <svg id="ineq-svg" viewBox="0 0 760 280" width="100%"><title>Widget · Betti numbers vs Morse counts on a genus-g surface</title></svg>
+  <svg id="ineq-svg" viewBox="0 0 760 280" width="100%" role="img" aria-label="Widget · Betti numbers vs Morse counts on a genus-g surface"></svg>
   <div class="readout" id="ineq-out"></div>
   <p class="small">Bar chart per index: $b_0=1$, $b_1=2g$, $b_2=1$ (Betti numbers of $\Sigma_g$), and minimal $c_k = b_k$ for the standard height function on the obvious embedding. Equality everywhere — the standard height function is <em>perfect</em>. The Euler characteristic $\chi(\Sigma_g)=2-2g$ falls out as $1 - 2g + 1$.</p>
 </div>
@@ -232,7 +232,7 @@ with equality at $j=n$ (Euler–Poincaré: the alternating sum equals $\chi(M)$)
 
 <div class="widget" id="w-morse-sketch">
   <div class="hd"><div class="ttl">Draw the height function — χ(S¹) = 0 is not optional</div><div class="hint">drag across the strip to sketch $f$ on the circle (the edges are glued — a cliff at the seam is just a steep stretch of the cyclic function); green = minima, pink = maxima. Add wiggles, carve plateaus, build cliffs — #min &minus; #max stays 0</div></div>
-  <svg id="morse-sketch-svg" viewBox="0 0 640 380" width="640" height="380" style="touch-action:none;cursor:crosshair"><title>A sketchable height function on the circle whose local minima and maxima are counted live, demonstrating that their difference is always the Euler characteristic zero</title></svg>
+  <svg id="morse-sketch-svg" viewBox="0 0 640 380" width="640" height="380" style="touch-action:none;cursor:crosshair" role="group" aria-label="A sketchable height function on the circle whose local minima and maxima are counted live, demonstrating that their difference is always the Euler characteristic zero"></svg>
   <div class="row">
     <button id="w-morse-sketch-reset" type="button">↺ Reset</button>
   </div>
@@ -361,7 +361,7 @@ $$HM_*(M) \;\cong\; H_*(M;\mathbb{Z}).$$</div>
 
 <div class="widget" id="w-flow">
   <div class="hd"><span class="ttl">Widget · gradient flow lines on the torus</span><span class="hint">click a saddle to see its descending and ascending trajectories</span></div>
-  <svg id="fl-svg" viewBox="0 0 760 320" width="100%"><title>Widget · gradient flow on the torus</title></svg>
+  <svg id="fl-svg" viewBox="0 0 760 320" width="100%" role="group" aria-label="Widget · gradient flow on the torus"></svg>
   <div class="readout" id="fl-out">click a saddle</div>
   <p class="small">For the upright torus $T^2$ with $f=z$: from each saddle, two trajectories descend to the minimum (canceling in pairs over $\mathbb{Z}/2$) and two ascend to the maximum. The Morse complex is $\mathbb{Z}^1 \xleftarrow{0} \mathbb{Z}^2 \xleftarrow{0} \mathbb{Z}^1$; Morse homology equals singular homology of $T^2$: $H_0=\mathbb{Z}, H_1=\mathbb{Z}^2, H_2=\mathbb{Z}$.</p>
 </div>
@@ -400,7 +400,7 @@ $$HM_*(M) \;\cong\; H_*(M;\mathbb{Z}).$$</div>
     <button id="app-s2" class="active">$S^2$</button>
     <button id="app-rp2">$\mathbb{RP}^2$</button>
   </div>
-  <svg id="app-svg" viewBox="0 0 760 280" width="100%"><title>Widget · S^2 vs RP^2 Morse decompositions</title></svg>
+  <svg id="app-svg" viewBox="0 0 760 280" width="100%" role="img" aria-label="Widget · S^2 vs RP^2 Morse decompositions"></svg>
   <div class="readout" id="app-out"></div>
   <p class="small">$S^2$ as a CW complex: one 0-cell + one 2-cell, $\chi=2$. $\mathbb{RP}^2$ as a CW complex: one 0-cell + one 1-cell + one 2-cell, $\chi=1$. The 1-cell is the Möbius core that distinguishes $\mathbb{RP}^2$ from the sphere.</p>
 </div>
@@ -436,7 +436,7 @@ When $\ind(p) - \ind(q) = 1$, this forces $W^u(p)\cap W^s(q)$ to be a $1$-manifo
     <button id="ms-deg">degenerate metric</button>
     <button id="ms-sad">saddle–saddle</button>
   </div>
-  <svg id="ms-svg" viewBox="0 0 760 320" width="100%"><title>Widget · stable and unstable manifolds, transverse vs degenerate</title></svg>
+  <svg id="ms-svg" viewBox="0 0 760 320" width="100%" role="img" aria-label="Widget · stable and unstable manifolds, transverse vs degenerate"></svg>
   <div class="readout" id="ms-out"></div>
   <p class="small">For a saddle $p$ of index $1$ on a surface, $W^u(p)$ is a $1$-disk (yellow) and $W^s(p)$ is a $1$-disk (cyan). On a generic metric, $W^u(p)$ meets $W^s(q)$ at a discrete set of trajectories (left); on a degenerate metric, the manifolds can overlap on a positive-dimensional locus (middle), and $\mathcal{M}(p,q)$ ceases to be a manifold. The right toggle shows a saddle–saddle: $\dim W^u(p) + \dim W^s(q) = 1+1 = 2 = \dim M$, so by transversality the intersection is $0$-dimensional — a finite set, the count of trajectories.</p>
 </div>
@@ -487,7 +487,7 @@ For $t < 0$ the equation $3x^2 = t$ has no real solutions — no critical points
     <span class="pill" id="cf-t-out">$t=-1.0$</span>
     <button id="cf-play">play</button>
   </div>
-  <svg id="cf-svg" viewBox="0 0 760 340" width="100%"><title>Widget · birth-death of a critical pair</title></svg>
+  <svg id="cf-svg" viewBox="0 0 760 340" width="100%" role="img" aria-label="Widget · birth-death of a critical pair"></svg>
   <div class="readout" id="cf-out"></div>
   <p class="small">Graph of $f_t(x) = x^3 - tx$ over $x\in[-2,2]$. For $t<0$ the graph is monotone and there are no real critical points; at $t=0$ the inflection point $x=0$ is the degenerate (birth-death) critical point; for $t>0$ a min and a max appear at $x=\pm\sqrt{t/3}$, indices $0$ and $1$. The Cerf graphic at the bottom plots the critical values vs $t$ — the two branches meet in a cusp at $t=0$.</p>
 </div>

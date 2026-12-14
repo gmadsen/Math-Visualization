@@ -82,7 +82,7 @@ window.MVKatexMacros={
 <p>A global phase $e^{i\gamma}|\psi\rangle$ produces identical measurement statistics, so it is physically meaningless. Quotienting it out collapses the unit sphere $S^3\subset\mathbb{C}^2$ to $\mathbb{CP}^1$, which is geometrically a $2$-sphere — the <strong>Bloch sphere</strong>. Writing $|\psi\rangle=\cos\tfrac\theta2|0\rangle+e^{i\varphi}\sin\tfrac\theta2|1\rangle$, the state sits at $(\sin\theta\cos\varphi,\sin\theta\sin\varphi,\cos\theta)$: $|0\rangle$ and $|1\rangle$ at the poles, equal superpositions on the equator.</p>
 <div class="widget" id="w-qubit">
   <div class="hd"><div class="ttl">The Bloch sphere</div><div class="hint">drag θ and φ</div></div>
-  <svg id="qb-svg" viewBox="0 0 640 300" width="640" height="300"><title>A qubit state on the Bloch sphere</title></svg>
+  <svg id="qb-svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-label="A qubit state on the Bloch sphere"></svg>
   <div class="row">
     <label for="qb-th">polar angle $\theta$</label>
     <input type="range" id="qb-th" min="0" max="3.1416" step="0.02" value="1">
@@ -130,7 +130,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-bloch-drag">
   <div class="hd"><div class="ttl">Drag the state — the Bloch sphere under your hand</div><div class="hint">drag anywhere: left&ndash;right turns $\varphi$, up&ndash;down tilts $\theta$ (the dot dims when it passes behind the sphere); the readout tracks $|\psi\rangle$, the Bloch vector, and the Born rule. X / Z / H apply gates as sphere rotations (ghost = previous state). Try: drag to $|0\rangle$, press H, land on $|+\rangle$ — then H again: back where you started</div></div>
-  <svg id="bloch-drag-svg" viewBox="0 0 560 520" width="560" height="520" style="touch-action:none;cursor:grab;width:100%;max-width:560px;height:auto"><title>A draggable qubit state on an orthographic Bloch sphere with live amplitudes, Born probabilities, and X, Z, H gate buttons acting as rotations</title></svg>
+  <svg id="bloch-drag-svg" viewBox="0 0 560 520" width="560" height="520" style="touch-action:none;cursor:grab;width:100%;max-width:560px;height:auto" role="group" aria-label="A draggable qubit state on an orthographic Bloch sphere with live amplitudes, Born probabilities, and X, Z, H gate buttons acting as rotations"></svg>
   <div class="row">
     <button id="w-bloch-drag-gx" type="button">X</button>
     <button id="w-bloch-drag-gz" type="button">Z</button>
@@ -239,7 +239,7 @@ window.MVKatexMacros={
 <p>Add one entangling two-qubit gate (CNOT) and a small set such as $\{H,T,\text{CNOT}\}$ becomes <em>universal</em>: any unitary is approximated to arbitrary accuracy (Solovay–Kitaev). Build a circuit below and watch the amplitudes move.</p>
 <div class="widget" id="w-gates">
   <div class="hd"><div class="ttl">Single-qubit gate sandbox</div><div class="hint">set input θ, then click gates</div></div>
-  <svg id="gt-svg" viewBox="0 0 640 200" width="640" height="200"><title>Applying single-qubit gates to a qubit</title></svg>
+  <svg id="gt-svg" viewBox="0 0 640 200" width="640" height="200" role="img" aria-label="Applying single-qubit gates to a qubit"></svg>
   <div class="row">
     <label for="gt-th">input state $\theta$</label>
     <input type="range" id="gt-th" min="0" max="3.1416" step="0.02" value="0">
@@ -319,7 +319,7 @@ window.MVKatexMacros={
 <p>Entanglement is measured by the <strong>entanglement entropy</strong> $S(\rho_A)=-\operatorname{tr}\rho_A\log_2\rho_A$ of the reduced state $\rho_A=\operatorname{tr}_B|\psi\rangle\langle\psi|=\operatorname{diag}(\cos^2\theta,\sin^2\theta)$. At the Bell point $\rho_A=\tfrac12 I$ and $S=1$ bit: each qubit alone looks completely random, yet the pair is in a definite pure state. This nonlocal correlation is the resource behind teleportation, superdense coding, and Bell-inequality violations.</p>
 <div class="widget" id="w-ent">
   <div class="hd"><div class="ttl">From product to Bell state</div><div class="hint">drag θ</div></div>
-  <svg id="en-svg" viewBox="0 0 640 260" width="640" height="260"><title>Two-qubit entanglement as a function of the mixing angle</title></svg>
+  <svg id="en-svg" viewBox="0 0 640 260" width="640" height="260" role="img" aria-label="Two-qubit entanglement as a function of the mixing angle"></svg>
   <div class="row">
     <label for="en-th">mixing angle $\theta$</label>
     <input type="range" id="en-th" min="0" max="1.5708" step="0.01" value="0.5">
@@ -371,7 +371,7 @@ window.MVKatexMacros={
 <p>Linearity has a sharp consequence — the <strong>no-cloning theorem</strong>: no unitary can map $|\psi\rangle|0\rangle\mapsto|\psi\rangle|\psi\rangle$ for every $|\psi\rangle$. A copier that works on $|0\rangle$ and $|1\rangle$ produces the Bell state on $|{+}\rangle$, not $|{+}\rangle|{+}\rangle$. Unknown quantum states cannot be copied — the bedrock of quantum key distribution.</p>
 <div class="widget" id="w-meas">
   <div class="hd"><div class="ttl">Born rule and the measurement basis</div><div class="hint">drag θ, toggle basis</div></div>
-  <svg id="ms-svg" viewBox="0 0 640 220" width="640" height="220"><title>Born-rule probabilities and sampled outcomes in two bases</title></svg>
+  <svg id="ms-svg" viewBox="0 0 640 220" width="640" height="220" role="img" aria-label="Born-rule probabilities and sampled outcomes in two bases"></svg>
   <div class="row">
     <label for="ms-th">polar angle $\theta$</label>
     <input type="range" id="ms-th" min="0" max="3.1416" step="0.02" value="1.5708">
@@ -433,7 +433,7 @@ window.MVKatexMacros={
 <p><strong>Grover’s search</strong> finds a marked item among $N$ by repeatedly reflecting the state, rotating it toward the target by an angle $\theta$ with $\sin\theta=1/\sqrt N$ each step. After $k$ iterations the success probability is $\sin^2\!\big((2k+1)\theta\big)$, peaking near $k\approx\tfrac\pi4\sqrt N$ — a quadratic speedup over the classical $\Theta(N)$, and provably optimal. <strong>Shor’s algorithm</strong> goes further, factoring integers in polynomial time via quantum period-finding.</p>
 <div class="widget" id="w-grover">
   <div class="hd"><div class="ttl">Grover amplitude amplification</div><div class="hint">step through iterations</div></div>
-  <svg id="gr-svg" viewBox="0 0 640 240" width="640" height="240"><title>Grover success probability versus number of iterations</title></svg>
+  <svg id="gr-svg" viewBox="0 0 640 240" width="640" height="240" role="img" aria-label="Grover success probability versus number of iterations"></svg>
   <div class="row">
     <label for="gr-k">iterations $k$</label>
     <input type="range" id="gr-k" min="0" max="8" step="1" value="0">
@@ -483,7 +483,7 @@ window.MVKatexMacros={
 <p>The 3-qubit bit-flip code stores $\alpha|0\rangle+\beta|1\rangle$ as $\alpha|000\rangle+\beta|111\rangle$ and uses the <strong>stabilizers</strong> $Z_0Z_1$ and $Z_1Z_2$. Both logical words have even parity, so a syndrome measurement returns $(+1,+1)$ with no error and a distinct pattern for each single bit-flip — locating it without touching $\alpha,\beta$. Shor’s 9-qubit code extends this to <em>any</em> single-qubit error, and below a threshold error rate, fault-tolerant computation becomes possible.</p>
 <div class="widget" id="w-qec">
   <div class="hd"><div class="ttl">3-qubit bit-flip code: syndrome decoding</div><div class="hint">slide the error location</div></div>
-  <svg id="qec-svg" viewBox="0 0 640 210" width="640" height="210"><title>Syndrome measurement locating a single bit-flip error</title></svg>
+  <svg id="qec-svg" viewBox="0 0 640 210" width="640" height="210" role="img" aria-label="Syndrome measurement locating a single bit-flip error"></svg>
   <div class="row">
     <label for="qec-e">error location (0=none, 1–3 = qubit)</label>
     <input type="range" id="qec-e" min="0" max="3" step="1" value="0">

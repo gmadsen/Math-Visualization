@@ -56,7 +56,8 @@ export function renderScript(params) {
     `    svg.appendChild(mk('rect', {x:x-w/2, y:y, width:w, height:54, rx:6, fill:'var(--panel2)', stroke:stroke, 'stroke-width':1.6}));\n` +
     `    txt(x, y+22, lines[0], {size:13, fill:tcol, weight:600}); txt(x, y+42, lines[1], {size:12, fill:'var(--ink)'}); }\n` +
     `  function draw(){\n` +
-    `    var n=+nIn.value, d=+dIn.value, i=+iIn.value; if(i>n){ i=n; iIn.value=i; }\n` +
+    `    // i ≤ n: cap the slider so its whole range means something.\n` +
+    `    iIn.max=nIn.value; var n=+nIn.value, d=+dIn.value, i=+iIn.value; if(i>n){ i=n; iIn.value=i; }\n` +
     `    nL.textContent='n = '+n; dL.textContent='d = '+d; iL.textContent='i = '+i;\n` +
     `    while(svg.firstChild) svg.removeChild(svg.firstChild);\n` +
     `    var dd = -d-n-1, ii = n-i;            // Serre-dual cell\n` +

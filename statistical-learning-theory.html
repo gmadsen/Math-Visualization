@@ -105,7 +105,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-erm">
   <div class="hd"><div class="ttl">Empirical vs. true risk</div><div class="hint">raise complexity — watch empirical risk fall while true risk turns up</div></div>
-  <svg id="erm-svg" viewBox="0 0 640 300" width="640" height="300"><title>Empirical risk versus population risk as model complexity grows</title></svg>
+  <svg id="erm-svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-label="Empirical risk versus population risk as model complexity grows"></svg>
   <div class="row">
     <label for="erm-cx">model complexity $d$:</label>
     <input type="range" id="erm-cx" min="0" max="15" step="1" value="1">
@@ -259,7 +259,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-pac">
   <div class="hd"><div class="ttl">Sample-complexity calculator</div><div class="hint">finite hypothesis class, realizable vs. agnostic</div></div>
-  <svg id="pac-svg" viewBox="0 0 640 200" width="640" height="200"><title>Required sample size versus accuracy for the realizable and agnostic bounds</title></svg>
+  <svg id="pac-svg" viewBox="0 0 640 200" width="640" height="200" role="img" aria-label="Required sample size versus accuracy for the realizable and agnostic bounds"></svg>
   <div class="row">
     <label for="pac-eps">accuracy $\varepsilon$:</label>
     <input type="range" id="pac-eps" min="0.01" max="0.5" step="0.01" value="0.1">
@@ -367,7 +367,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-vc">
   <div class="hd"><div class="ttl">Shattering explorer</div><div class="hint">click points to flip their target label; pick a class</div></div>
-  <svg id="vc-svg" viewBox="0 0 640 300" width="640" height="300"><title>Shattering explorer: realize a labeling with a chosen concept class</title></svg>
+  <svg id="vc-svg" viewBox="0 0 640 300" width="640" height="300" role="group" aria-label="Shattering explorer: realize a labeling with a chosen concept class"></svg>
   <div class="row">
     <label for="vc-class">concept class:</label>
     <select id="vc-class">
@@ -382,7 +382,7 @@ window.MVKatexMacros={
   <div class="readout" id="vc-out"></div>
 </div><div class="widget" id="w-vc-shatter">
   <div class="hd"><div class="ttl">Try to shatter it: the VC dimension of half-planes is 3</div><div class="hint">a set of points is <strong>shattered</strong> by half-planes if <em>every</em> $\pm$ labeling can be cut off by a straight line. <strong>Click</strong> to place a point, <strong>drag</strong> to move one, <strong>click a point</strong> to delete it. Three points in general position <em>can</em> be shattered — all $2^3=8$ labelings work. Now add a fourth and try: you can’t. Some split (the “diagonal”/XOR labeling) always resists, no matter where you put the points. That impossibility is exactly $\mathrm{VC}(\text{half-planes in }\mathbb{R}^2)=3$.</div></div>
-  <svg id="vc-shatter-svg" viewBox="0 0 560 420" width="560" height="420" style="touch-action:none;cursor:crosshair;width:100%;max-width:560px;height:auto"><title>Place points and try to shatter them with half-planes; the widget enumerates all labelings and highlights any that cannot be linearly separated.</title></svg>
+  <svg id="vc-shatter-svg" viewBox="0 0 560 420" width="560" height="420" style="touch-action:none;cursor:crosshair;width:100%;max-width:560px;height:auto" role="group" aria-label="Place points and try to shatter them with half-planes; the widget enumerates all labelings and highlights any that cannot be linearly separated."></svg>
   <div class="row">
     <button id="w-vc-shatter-reset" type="button">↺ Reset</button>
   </div>
@@ -574,7 +574,7 @@ A single integer $d=\mathrm{VC}(\mathcal{H})$ decides learnability and pins the 
 
 <div class="widget" id="w-uc">
   <div class="hd"><div class="ttl">The VC bound shrinking</div><div class="hint">watch the bound and growth function vs. sample size $m$</div></div>
-  <svg id="uc-svg" viewBox="0 0 640 320" width="640" height="320"><title>VC generalization bound versus sample size for a chosen VC dimension</title></svg>
+  <svg id="uc-svg" viewBox="0 0 640 320" width="640" height="320" role="img" aria-label="VC generalization bound versus sample size for a chosen VC dimension"></svg>
   <div class="row">
     <label for="uc-d">VC dimension $d$:</label>
     <input type="range" id="uc-d" min="1" max="30" step="1" value="5">
@@ -660,7 +660,7 @@ A single integer $d=\mathrm{VC}(\mathcal{H})$ decides learnability and pins the 
 
 <div class="widget" id="w-rad">
   <div class="hd"><div class="ttl">Fitting noise: Rademacher complexity</div><div class="hint">resample $\pm1$ signs; compare a simple vs. rich class</div></div>
-  <svg id="rad-svg" viewBox="0 0 640 280" width="640" height="280"><title>Best correlation of a hypothesis class with random Rademacher labels</title></svg>
+  <svg id="rad-svg" viewBox="0 0 640 280" width="640" height="280" role="img" aria-label="Best correlation of a hypothesis class with random Rademacher labels"></svg>
   <div class="row">
     <label for="rad-class">class:</label>
     <select id="rad-class">
@@ -779,7 +779,7 @@ A single integer $d=\mathrm{VC}(\mathcal{H})$ decides learnability and pins the 
 
 <div class="widget" id="w-bv">
   <div class="hd"><div class="ttl">The bias–variance tradeoff</div><div class="hint">slide complexity — read off the optimum at the U's bottom</div></div>
-  <svg id="bv-svg" viewBox="0 0 640 320" width="640" height="320"><title>Bias squared, variance, and total error versus model complexity</title></svg>
+  <svg id="bv-svg" viewBox="0 0 640 320" width="640" height="320" role="img" aria-label="Bias squared, variance, and total error versus model complexity"></svg>
   <div class="row">
     <label for="bv-cx">model complexity:</label>
     <input type="range" id="bv-cx" min="0" max="100" step="1" value="30">

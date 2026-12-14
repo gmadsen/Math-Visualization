@@ -91,7 +91,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-hand">
   <div class="hd"><div class="ttl">Handshake counter</div><div class="hint">add edges — the degree sum tracks 2|E| exactly</div></div>
-  <svg id="hand-svg" viewBox="0 0 640 320" width="640" height="320"><title>A growing graph illustrating the handshake lemma</title></svg>
+  <svg id="hand-svg" viewBox="0 0 640 320" width="640" height="320" role="img" aria-label="A growing graph illustrating the handshake lemma"></svg>
   <div class="row">
     <label for="hand-n">number of vertices $n$:</label>
     <input type="range" id="hand-n" min="3" max="9" step="1" value="6">
@@ -193,7 +193,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-tree">
   <div class="hd"><div class="ttl">Cayley counter & random tree</div><div class="hint">sample a labeled tree on n vertices; n^(n-2) of them exist</div></div>
-  <svg id="tree-svg" viewBox="0 0 640 320" width="640" height="320"><title>A random labeled spanning tree on n vertices and the Cayley count</title></svg>
+  <svg id="tree-svg" viewBox="0 0 640 320" width="640" height="320" role="img" aria-label="A random labeled spanning tree on n vertices and the Cayley count"></svg>
   <div class="row">
     <label for="tree-n">vertices $n$:</label>
     <input type="range" id="tree-n" min="2" max="9" step="1" value="5">
@@ -256,7 +256,7 @@ window.MVKatexMacros={
 })();
 </script><div class="widget" id="w-forest">
   <div class="hd"><div class="ttl">Spanning forest: which edges close a cycle?</div><div class="hint">build any graph — click empty space to add a vertex, drag between two vertices to toggle an edge, click a vertex to delete it. Green edges form a spanning forest (a maximal acyclic subgraph, $n-c$ edges for $n$ vertices in $c$ components); each pink dashed edge closes a cycle. The graph is a forest exactly when no edge is pink — this is the graphic matroid, where independent sets are the forests and the rank is $n-c$.</div></div>
-  <svg id="forest-svg" viewBox="0 0 640 380" width="640" height="380" style="touch-action:none;cursor:pointer"><title>Editable graph with its spanning forest highlighted green and cycle-closing edges pink; rank = n - c.</title></svg>
+  <svg id="forest-svg" viewBox="0 0 640 380" width="640" height="380" style="touch-action:none;cursor:pointer" role="group" aria-label="Editable graph with its spanning forest highlighted green and cycle-closing edges pink; rank = n - c."></svg>
   <div class="row">
     <button id="w-forest-reset" type="button">↺ Reset</button>
   </div>
@@ -362,7 +362,7 @@ function draw(g){
 
 <div class="widget" id="w-euler">
   <div class="hd"><div class="ttl">Eulerian / Hamiltonian tester</div><div class="hint">click edges on/off — even-degree ⇒ Eulerian; Hamiltonicity is brute-checked</div></div>
-  <svg id="euler-svg" viewBox="0 0 640 320" width="640" height="320"><title>Toggle edges and test Eulerian and Hamiltonian properties</title></svg>
+  <svg id="euler-svg" viewBox="0 0 640 320" width="640" height="320" role="group" aria-label="Toggle edges and test Eulerian and Hamiltonian properties"></svg>
   <div class="row">
     <label for="euler-n">vertices $n$:</label>
     <input type="range" id="euler-n" min="4" max="7" step="1" value="5">
@@ -470,7 +470,7 @@ function draw(g){
 
 <div class="widget" id="w-planar">
   <div class="hd"><div class="ttl">Euler's formula checker</div><div class="hint">add edges; V−E+F=2 holds, and E≤3V−6 flags density</div></div>
-  <svg id="planar-svg" viewBox="0 0 640 320" width="640" height="320"><title>Euler's formula and the planar edge bound as edges are added</title></svg>
+  <svg id="planar-svg" viewBox="0 0 640 320" width="640" height="320" role="img" aria-label="Euler's formula and the planar edge bound as edges are added"></svg>
   <div class="row">
     <label for="planar-n">vertices $V$:</label>
     <input type="range" id="planar-n" min="4" max="8" step="1" value="6">
@@ -553,7 +553,7 @@ function draw(g){
 
 <div class="widget" id="w-color">
   <div class="hd"><div class="ttl">Greedy coloring</div><div class="hint">choose a graph and an ordering; greedy uses ≤ Δ+1 colors</div></div>
-  <svg id="color-svg" viewBox="0 0 640 320" width="640" height="320"><title>Greedy vertex coloring of a chosen graph in a chosen order</title></svg>
+  <svg id="color-svg" viewBox="0 0 640 320" width="640" height="320" role="img" aria-label="Greedy vertex coloring of a chosen graph in a chosen order"></svg>
   <div class="row">
     <label for="color-graph">graph:</label>
     <select id="color-graph">
@@ -650,7 +650,7 @@ function draw(g){
 
 <div class="widget" id="w-match">
   <div class="hd"><div class="ttl">Bipartite matching & Hall</div><div class="hint">click cells to toggle edges; max matching via augmenting paths</div></div>
-  <svg id="match-svg" viewBox="0 0 640 340" width="640" height="340"><title>Bipartite matching with Hall-condition and König check</title></svg>
+  <svg id="match-svg" viewBox="0 0 640 340" width="640" height="340" role="group" aria-label="Bipartite matching with Hall-condition and König check"></svg>
   <div class="row">
     <label for="match-k">vertices per side $|X|=|Y|$:</label>
     <input type="range" id="match-k" min="2" max="5" step="1" value="4">

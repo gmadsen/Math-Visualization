@@ -131,6 +131,7 @@
         state.playing = true;
         playBtn.textContent = 'Stop';
         playBtn.classList.add('active');
+        msgEl.textContent = 'playing: move the slider and listen';
         applyParams();
       } catch (e) {
         msgEl.textContent = 'Audio startup failed: ' + (e && e.message ? e.message : e);
@@ -150,6 +151,7 @@
       state.playing = false;
       playBtn.textContent = 'Play';
       playBtn.classList.remove('active');
+      msgEl.textContent = '';
     }
 
     playBtn.addEventListener('click', function () {

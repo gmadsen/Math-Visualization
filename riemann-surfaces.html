@@ -130,7 +130,7 @@ window.MVKatexMacros={
     <input type="range" id="w-rs-atlas-th" min="-180" max="180" value="40" step="1">
     <span class="pill" id="w-rs-atlas-thv">arg z = …</span>
   </div>
-  <svg id="w-rs-atlas-svg" viewBox="0 0 560 320" width="560" height="320" role="img" aria-label="Two coordinate planes for the Riemann sphere: a point shown at z in chart U0 and at w = 1/z in chart U-infinity, related by the transition map"><title>Two-chart atlas of the Riemann sphere CP^1: the same point appears at z in chart U0 and at w = 1/z in chart U-infinity; the transition map w = 1/z is biholomorphic on the overlap</title></svg>
+  <svg id="w-rs-atlas-svg" viewBox="0 0 560 320" width="560" height="320" role="img" aria-label="Two coordinate planes for the Riemann sphere: a point shown at z in chart U0 and at w = 1/z in chart U-infinity, related by the transition map"></svg>
   <div class="readout" id="w-rs-atlas-out"></div>
 </div>
 <script>
@@ -235,7 +235,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-sphere">
   <div class="hd"><div class="ttl">Stereographic chart · sphere vs plane</div><div class="hint">drag the point in the plane</div></div>
-  <svg id="svg-sphere" viewBox="0 0 760 300" width="760" height="300"><title>Stereographic chart · sphere vs plane</title></svg>
+  <svg id="svg-sphere" viewBox="0 0 760 300" width="760" height="300" role="group" aria-label="Stereographic chart · sphere vs plane"></svg>
   <div class="readout" id="out-sphere"></div>
 </div>
 
@@ -363,7 +363,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-torus">
   <div class="hd"><div class="ttl">Lattice, parallelogram, and τ</div><div class="hint">drag the tips of ω₁ (yellow) and ω₂ (blue)</div></div>
-  <svg id="svg-torus" viewBox="0 0 760 320" width="760" height="320"><title>Lattice, parallelogram, and τ</title></svg>
+  <svg id="svg-torus" viewBox="0 0 760 320" width="760" height="320" role="group" aria-label="Lattice, parallelogram, and τ"></svg>
   <div class="readout" id="out-torus"></div>
 </div>
 
@@ -573,7 +573,7 @@ window.MVKatexMacros={
       <span id="branch-lam-val" class="small">0.60</span>
     </span>
   </div>
-  <svg id="svg-branch" viewBox="0 0 760 300" width="760" height="300"><title>Two-sheet cover and monodromy</title></svg>
+  <svg id="svg-branch" viewBox="0 0 760 300" width="760" height="300" role="group" aria-label="Two-sheet cover and monodromy"></svg>
   <div class="readout" id="out-branch"></div>
 </div><script>
 (function(){
@@ -853,7 +853,7 @@ Equivalently, $\chi(X) = n\,\chi(Y) - \sum(e_p - 1)$: each ramification eats one
 <div class="widget" id="w-fold">
   <div class="hd"><div class="ttl">Fold the polygon: glue the edges, read off the surface</div><div class="hint">each letter labels two edges that get glued; the arrow says which way. <strong>Click an edge</strong> to flip its arrow. The corner numbers are the vertex classes after gluing ($V$); the readout computes $\chi = V - E + F$ and names the surface. Orientable iff every letter appears once forward and once backward.</div></div>
   <div class="row" style="flex-wrap:wrap"><span class="small" style="color:var(--mute)">glue:</span><button id="w-fold-p-0" type="button" class="small">torus  a b a⁻¹ b⁻¹</button><button id="w-fold-p-1" type="button" class="small">sphere  a a⁻¹</button><button id="w-fold-p-2" type="button" class="small">ℝP²  a a</button><button id="w-fold-p-3" type="button" class="small">Klein  a b a b⁻¹</button><button id="w-fold-p-4" type="button" class="small">genus 2  a b a⁻¹ b⁻¹ c d c⁻¹ d⁻¹</button></div>
-  <svg id="fold-svg" viewBox="0 0 420 360" width="420" height="360" style="touch-action:manipulation;width:100%;max-width:420px;height:auto"><title>A polygon with directed, paired edges spelling a gluing word; clicking an edge flips its arrow and the readout reclassifies the resulting surface.</title></svg>
+  <svg id="fold-svg" viewBox="0 0 420 360" width="420" height="360" style="touch-action:manipulation;width:100%;max-width:420px;height:auto" role="group" aria-label="A polygon with directed, paired edges spelling a gluing word; clicking an edge flips its arrow and the readout reclassifies the resulting surface."></svg>
   <div class="readout" id="fold-out">&nbsp;</div>
 </div><!-- callback-auto-begin -->
 <aside class="callback">
@@ -974,19 +974,19 @@ Hence every Riemann surface $X$ is a quotient $\widetilde X / \Gamma$ where $\Ga
     <div class="card">
       <div class="tag">positive curvature · genus 0</div>
       <h3>$\mathbb{CP}^1$ only</h3>
-      <svg id="svg-un1" viewBox="0 0 160 140" width="160" height="140"><title>The trichotomy</title></svg>
+      <svg id="svg-un1" viewBox="0 0 160 140" width="160" height="140" role="group" aria-label="The trichotomy"></svg>
       <div class="small">One point: only $\mathbb{CP}^1$ itself covers $\mathbb{CP}^1$. Automorphism group $\mathrm{PGL}_2(\mathbb{C})$.</div>
     </div>
     <div class="card">
       <div class="tag">flat · genus 1</div>
       <h3>$\mathbb{C}/\Lambda$</h3>
-      <svg id="svg-un2" viewBox="0 0 160 140" width="160" height="140"><title>The trichotomy</title></svg>
+      <svg id="svg-un2" viewBox="0 0 160 140" width="160" height="140" role="group" aria-label="The trichotomy"></svg>
       <div class="small">Every torus. Moduli space $\mathbb{H}/\mathrm{SL}_2(\mathbb{Z})$.</div>
     </div>
     <div class="card">
       <div class="tag">negative curvature · g ≥ 2</div>
       <h3>$\mathbb{H}/\Gamma$</h3>
-      <svg id="svg-un3" viewBox="0 0 160 140" width="160" height="140"><title>The trichotomy</title></svg>
+      <svg id="svg-un3" viewBox="0 0 160 140" width="160" height="140" role="group" aria-label="The trichotomy"></svg>
       <div class="small">The "most surfaces" case. For genus $g\ge 2$, Teichmüller dim $= 6g-6$.</div>
     </div>
   </div>
@@ -1109,7 +1109,7 @@ Hence every Riemann surface $X$ is a quotient $\widetilde X / \Gamma$ where $\Ga
 
 <div class="widget" id="w-div">
   <div class="hd"><div class="ttl">Place points, build a divisor</div><div class="hint">left-click adds +1, right-click (or shift-click) adds −1</div></div>
-  <svg id="svg-div" viewBox="0 0 760 240" width="760" height="240"><title>Place points, build a divisor</title></svg>
+  <svg id="svg-div" viewBox="0 0 760 240" width="760" height="240" role="group" aria-label="Place points, build a divisor"></svg>
   <div class="row">
     <button id="div-clear">clear</button>
     <span class="small" style="color:var(--mute)">click on the torus cross-section to add points with multiplicity</span>

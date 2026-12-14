@@ -116,7 +116,7 @@ The choice of language is a design decision: it fixes what counts as an atomic s
       <option value="3">$f(f(f(x)))$</option>
     </select>
   </div>
-  <svg id="term-svg" viewBox="0 0 620 280" width="620" height="280"><title>Term tree</title></svg>
+  <svg id="term-svg" viewBox="0 0 620 280" width="620" height="280" role="group" aria-label="Term tree"></svg>
   <div class="readout" id="term-out"></div>
 </div>
 
@@ -336,7 +336,7 @@ The choice of language is a design decision: it fixes what counts as an atomic s
     <button id="mc-full">full $R$</button>
     <button id="mc-rand">randomize</button>
   </div>
-  <svg id="mc-svg" viewBox="0 0 620 240" width="620" height="240"><title>Model checker</title></svg>
+  <svg id="mc-svg" viewBox="0 0 620 240" width="620" height="240" role="group" aria-label="Model checker"></svg>
   <div class="readout" id="mc-out"></div>
 </div><p>The model checker above fixes a menu of sentences and lets you vary the structure. The next widget inverts that: it fixes four small structures and lets <em>you</em> assemble the sentence one tile at a time, watching the models split into ✓ and ✗ as the formula takes shape — the two directions of the satisfaction relation $\mathfrak{A}\models\varphi$.</p>
 
@@ -351,7 +351,7 @@ The choice of language is a design decision: it fixes what counts as an atomic s
     <span class="small" style="color:var(--mute)">try:</span>
     <button id="w-bform-p-0" type="button" class="small">∀x∃y R(x,y)</button><button id="w-bform-p-1" type="button" class="small">∃x R(x,x)</button><button id="w-bform-p-2" type="button" class="small">symmetric</button>
   </div>
-  <svg id="bform-svg" viewBox="0 0 600 220" width="600" height="220" style="width:100%;max-width:600px;height:auto"><title>Four small directed graphs; each is marked with a check if it satisfies the first-order sentence you have built.</title></svg>
+  <svg id="bform-svg" viewBox="0 0 600 220" width="600" height="220" style="width:100%;max-width:600px;height:auto" role="img" aria-label="Four small directed graphs; each is marked with a check if it satisfies the first-order sentence you have built."></svg>
   <div class="readout" id="bform-out">&nbsp;</div>
 </div>
 
@@ -621,7 +621,7 @@ plus the inference rules <em>modus ponens</em> ($\varphi,\,\varphi\to\psi \;\Rig
     <button id="mp-reset">reset axioms</button>
     <button id="mp-auto">auto-close (apply MP exhaustively)</button>
   </div>
-  <svg id="mp-svg" viewBox="0 0 620 260" width="620" height="260"><title>Modus ponens closure</title></svg>
+  <svg id="mp-svg" viewBox="0 0 620 260" width="620" height="260" role="group" aria-label="Modus ponens closure"></svg>
   <div class="readout" id="mp-out"></div>
 </div>
 
@@ -817,7 +817,7 @@ Equivalently: a theory $T$ is consistent (no proof of $\bot$) iff $T$ has a mode
 
 <div class="widget" id="w-henkin">
   <div class="hd"><div class="ttl">Henkin construction sketch</div><div class="hint">click a step to highlight; readout shows what that step does</div></div>
-  <svg id="henkin-svg" viewBox="0 0 620 240" width="620" height="240"><title>Henkin construction</title></svg>
+  <svg id="henkin-svg" viewBox="0 0 620 240" width="620" height="240" role="group" aria-label="Henkin construction"></svg>
   <div class="readout" id="henkin-out"></div>
 </div>
 
@@ -935,7 +935,7 @@ where $\overline{n}$ is the numeral $1+1+\cdots+1$ ($n$ times). Every finite sub
     <button id="cp-reset">reset</button>
     <span class="small" id="cp-step">step 0 of 8</span>
   </div>
-  <svg id="cp-svg" viewBox="0 0 620 280" width="620" height="280"><title>Compactness sketch</title></svg>
+  <svg id="cp-svg" viewBox="0 0 620 280" width="620" height="280" role="img" aria-label="Compactness sketch"></svg>
   <div class="readout" id="cp-out"></div>
 </div>
 
@@ -1093,7 +1093,7 @@ where $\overline{n}$ is the numeral $1+1+\cdots+1$ ($n$ times). Every finite sub
     <button id="ls-inside" class="active">inside $M$ (uncountable)</button>
     <button id="ls-outside">outside (countable)</button>
   </div>
-  <svg id="ls-svg" viewBox="0 0 620 280" width="620" height="280"><title>Skolem's paradox</title></svg>
+  <svg id="ls-svg" viewBox="0 0 620 280" width="620" height="280" role="img" aria-label="Skolem's paradox"></svg>
   <div class="readout" id="ls-out"></div>
 </div>
 
@@ -1237,7 +1237,7 @@ where $\overline{n}$ is the numeral $1+1+\cdots+1$ ($n$ times). Every finite sub
     </select>
     <button id="qe-go">eliminate ∃</button>
   </div>
-  <svg id="qe-svg" viewBox="0 0 620 200" width="620" height="200"><title>QE in DLO</title></svg>
+  <svg id="qe-svg" viewBox="0 0 620 200" width="620" height="200" role="img" aria-label="QE in DLO"></svg>
   <div class="readout" id="qe-out"></div>
 </div>
 

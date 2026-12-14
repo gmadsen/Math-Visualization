@@ -191,7 +191,7 @@ function smdGauss(rng){
     <input type="range" id="svd-k" min="1" max="20" step="1" value="8">
     <button id="svd-pattern">flip pattern</button>
   </div>
-  <svg id="svd-svg" viewBox="0 0 720 320" width="720" height="320"><title>SVD low-rank approximation of a small image</title></svg>
+  <svg id="svd-svg" viewBox="0 0 720 320" width="720" height="320" role="img" aria-label="SVD low-rank approximation of a small image"></svg>
   <div class="readout" id="svd-out"></div>
   <p class="small">We build a $20\times 20$ greyscale "image" $A$ — either a checkered cross or a noisy gradient — and compute its SVD $A=U\Sigma V^{T}$. The left panel is the original; the right is $A_k=\sum_{i=1}^{k}\sigma_i u_i v_i^{T}$. The bottom strip shows the singular-value spectrum; truncated values are dimmed. Frobenius error $\|A-A_k\|_F^2=\sum_{i>k}\sigma_i^2$.</p>
 </div>
@@ -332,7 +332,7 @@ function smdGauss(rng){
     <input type="range" id="pca-stretch" min="1.0" max="6.0" step="0.2" value="3.0">
     <button id="pca-resample">resample</button>
   </div>
-  <svg id="pca-svg" viewBox="0 0 720 320" width="720" height="320"><title>PCA recovers the principal axes of a tilted Gaussian cloud</title></svg>
+  <svg id="pca-svg" viewBox="0 0 720 320" width="720" height="320" role="img" aria-label="PCA recovers the principal axes of a tilted Gaussian cloud"></svg>
   <div class="readout" id="pca-out"></div>
   <p class="small">200 points $x_i\in\mathbb{R}^2$ drawn from a Gaussian with axes ratio $\sigma_1/\sigma_2$ tilted by $\theta$. We center, compute the SVD, and overlay the two principal directions (yellow = largest variance, cyan = orthogonal). The right panel projects each $x_i$ onto the first principal axis only — exactly the rank-1 PCA embedding.</p>
 </div>
@@ -430,7 +430,7 @@ function smdGauss(rng){
 
 <div class="widget" id="w-pca-drag-data">
   <div class="hd"><div class="ttl">Drag the data — the principal axes follow</div><div class="hint">drag the cyan points: the yellow axis is $v_1$ (half-length $2\sqrt{\lambda_1}$), the dashes are each point’s rank-1 residual; make the cloud round and $v_1$ becomes unstable — make it a line and it captures everything</div></div>
-  <svg id="pca-drag-data-svg" viewBox="0 0 640 370" width="640" height="370"><title>Twelve draggable data points whose sample-covariance eigenvectors, variance-explained split, and rank-1 residuals recompute live</title></svg>
+  <svg id="pca-drag-data-svg" viewBox="0 0 640 370" width="640" height="370" role="group" aria-label="Twelve draggable data points whose sample-covariance eigenvectors, variance-explained split, and rank-1 residuals recompute live"></svg>
   <div class="readout" id="pca-drag-data-out">&nbsp;</div>
 </div><script>
 (function(){
@@ -488,13 +488,15 @@ function smdGauss(rng){
   function toSvg(ev){ const q=svg.createSVGPoint(); q.x=ev.clientX; q.y=ev.clientY; return q.matrixTransform(svg.getScreenCTM().inverse()); }
   pts.forEach(function(p){ const r=p.r||7;
     const h=SVG('circle',{cx:p.x,cy:p.y,r:r,fill:(p.color||'var(--cyan)'),stroke:'var(--bg)','stroke-width':1.5});
-    h.style.cursor='grab'; h.style.touchAction='none'; HL.appendChild(h);
+    // A point locked on both axes is a fixed marker, not a handle: no grab cursor, no drag.
+    const pinned=p.lockX&&p.lockY;
+    if(!pinned){ h.style.cursor='grab'; h.style.touchAction='none'; } HL.appendChild(h);
     let lab=null; if(p.label){ lab=SVG('text',{x:p.x+r+5,y:p.y-r-3,'font-size':12,fill:(p.color||'var(--cyan)')}); lab.textContent=p.label; HL.appendChild(lab); }
     handles.push({h:h,lab:lab,p:p,r:r});
-    h.addEventListener('pointerdown',function(ev){ ev.preventDefault(); drag=p; h.style.cursor='grabbing'; try{h.setPointerCapture(ev.pointerId);}catch(e){} });
+    if(!pinned) h.addEventListener('pointerdown',function(ev){ ev.preventDefault(); drag=p; h.style.cursor='grabbing'; try{h.setPointerCapture(ev.pointerId);}catch(e){} });
   });
   window.addEventListener('pointermove',function(ev){ if(!drag) return; const q=toSvg(ev); if(!drag.lockX)drag.x=q.x; if(!drag.lockY)drag.y=q.y; clampPt(drag); render(); });
-  window.addEventListener('pointerup',function(){ drag=null; for(const o of handles) o.h.style.cursor='grab'; });
+  window.addEventListener('pointerup',function(){ drag=null; for(const o of handles) if(!(o.p.lockX&&o.p.lockY)) o.h.style.cursor='grab'; });
   function render(){ draw(); for(const o of handles){ o.h.setAttribute('cx',o.p.x); o.h.setAttribute('cy',o.p.y); if(o.lab){ o.lab.setAttribute('x',o.p.x+o.r+5); o.lab.setAttribute('y',o.p.y-o.r-3); } } }
   pts.forEach(clampPt); render();
 })();
@@ -538,7 +540,7 @@ function smdGauss(rng){
     <label for="lap-K">clusters $k$: <span id="lap-Kv">3</span></label>
     <input type="range" id="lap-K" min="2" max="4" step="1" value="3">
   </div>
-  <svg id="lap-svg" viewBox="0 0 720 320" width="720" height="320"><title>Graph Laplacian spectrum reveals cluster count</title></svg>
+  <svg id="lap-svg" viewBox="0 0 720 320" width="720" height="320" role="img" aria-label="Graph Laplacian spectrum reveals cluster count"></svg>
   <div class="readout" id="lap-out"></div>
   <p class="small">$k$ cliques of $4$ vertices each, joined by single edges of weight $\varepsilon$. Inside-cluster edges have weight $1$. Left: the graph, vertices coloured by the sign of $u_2$ (the Fiedler vector). Right: the bottom $8$ eigenvalues of $L$. As $\varepsilon\to 0$, the bottom $k$ eigenvalues collapse to $0$.</p>
 </div>
@@ -700,7 +702,7 @@ function smdGauss(rng){
     <input type="range" id="cl-pout" min="0.00" max="0.50" step="0.02" value="0.05">
     <button id="cl-resample">resample</button>
   </div>
-  <svg id="cl-svg" viewBox="0 0 720 320" width="720" height="320"><title>Spectral clustering of a stochastic block model</title></svg>
+  <svg id="cl-svg" viewBox="0 0 720 320" width="720" height="320" role="img" aria-label="Spectral clustering of a stochastic block model"></svg>
   <div class="readout" id="cl-out"></div>
   <p class="small">A stochastic block model: $3\times 8 = 24$ vertices, edges within a block sampled with probability $p_{\mathrm{in}}$ and across blocks with probability $p_{\mathrm{out}}$. Left: the graph (force-directed layout). Right: each vertex plotted at $(\tilde u_2, \tilde u_3)$ after row-normalisation of $[u_2\,u_3]$ — clusters appear as separated rays on the unit circle.</p>
 </div>
@@ -835,7 +837,7 @@ function smdGauss(rng){
     <button id="pr-run">run 50</button>
     <button id="pr-reset">reset</button>
   </div>
-  <svg id="pr-svg" viewBox="0 0 720 320" width="720" height="320"><title>PageRank power iteration on a 7-node directed graph</title></svg>
+  <svg id="pr-svg" viewBox="0 0 720 320" width="720" height="320" role="img" aria-label="PageRank power iteration on a 7-node directed graph"></svg>
   <div class="readout" id="pr-out"></div>
   <p class="small">Seven nodes, hand-picked directed edges. Nodes 0 and 3 are link hubs. Left: graph (edge width and node size = current rank). Right: rank distribution as a bar chart, updated at every iteration. Compare $\alpha=0.85$ (default) with $\alpha\to 1$ (slow) and $\alpha=0.5$ (heavy teleport, ranks flatten).</p>
 </div>
@@ -982,7 +984,7 @@ function smdGauss(rng){
     <input type="range" id="jl-k" min="2" max="80" step="2" value="12">
     <button id="jl-resample">resample $\Pi$</button>
   </div>
-  <svg id="jl-svg" viewBox="0 0 720 320" width="720" height="320"><title>Johnson–Lindenstrauss distance preservation under random projection</title></svg>
+  <svg id="jl-svg" viewBox="0 0 720 320" width="720" height="320" role="img" aria-label="Johnson–Lindenstrauss distance preservation under random projection"></svg>
   <div class="readout" id="jl-out"></div>
   <p class="small">$n=40$ random points in $\mathbb{R}^{200}$. We project to $\mathbb{R}^{k}$ via $\Pi\in\mathbb{R}^{k\times 200}$ Gaussian and plot, for each of the $\binom{40}{2}$ pairs, the original distance $\|x_i-x_j\|$ versus the projected distance $\|\Pi x_i - \Pi x_j\|$. The 45° line is perfect preservation; the dashed envelope is the $\pm\varepsilon$ band for $\varepsilon=\sqrt{8\log n / k}$.</p>
 </div>
@@ -1101,7 +1103,7 @@ function smdGauss(rng){
     <input type="range" id="ny-bw" min="0.10" max="2.00" step="0.05" value="0.50">
     <button id="ny-resample">resample</button>
   </div>
-  <svg id="ny-svg" viewBox="0 0 720 320" width="720" height="320"><title>Nyström approximation of a Gaussian kernel matrix</title></svg>
+  <svg id="ny-svg" viewBox="0 0 720 320" width="720" height="320" role="img" aria-label="Nyström approximation of a Gaussian kernel matrix"></svg>
   <div class="readout" id="ny-out"></div>
   <p class="small">$n=60$ points sampled in $[-2,2]$. Full kernel $K_{ij} = \exp(-\gamma(x_i-x_j)^{2})$. We compare the top-$8$ eigenvalues of the exact $K$ against the Nyström estimate $\tilde K = K_{nm} K_{mm}^{+} K_{nm}^{T}$ built from $m$ uniformly-selected landmarks. Relative spectrum error drops fast as $m$ grows past the effective rank.</p>
 </div>

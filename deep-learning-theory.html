@@ -92,7 +92,7 @@ $$\sup_{x\in K}\Big|\,g(x)-\sum_{i=1}^{m} c_i\,\sigma(w_i\cdot x+b_i)\,\Big| &lt
 
 <div class="widget" id="w-ua">
   <div class="hd"><div class="ttl">Width buys accuracy</div><div class="hint">raise the number of hidden units — the sup-norm error falls</div></div>
-  <svg id="ua-svg" viewBox="0 0 640 320" width="640" height="320"><title>A one-hidden-layer ReLU network approximating a target curve as width grows</title></svg>
+  <svg id="ua-svg" viewBox="0 0 640 320" width="640" height="320" role="img" aria-label="A one-hidden-layer ReLU network approximating a target curve as width grows"></svg>
   <div class="row">
     <label for="ua-m">hidden units $m$:</label>
     <input type="range" id="ua-m" min="1" max="40" step="1" value="4">
@@ -196,7 +196,7 @@ $$\sup_{x\in K}\Big|\,g(x)-\sum_{i=1}^{m} c_i\,\sigma(w_i\cdot x+b_i)\,\Big| &lt
 
 <div class="widget" id="w-ex">
   <div class="hd"><div class="ttl">Depth folds the line</div><div class="hint">increase depth — linear regions grow exponentially, units only linearly</div></div>
-  <svg id="ex-svg" viewBox="0 0 640 320" width="640" height="320"><title>A composed ReLU tent map: linear regions double with each layer of depth</title></svg>
+  <svg id="ex-svg" viewBox="0 0 640 320" width="640" height="320" role="img" aria-label="A composed ReLU tent map: linear regions double with each layer of depth"></svg>
   <div class="row">
     <label for="ex-L">depth $L$ (layers):</label>
     <input type="range" id="ex-L" min="1" max="8" step="1" value="3">
@@ -261,7 +261,7 @@ It is a deterministic positive-definite kernel built from inner products — alr
 
 <div class="widget" id="w-ntk">
   <div class="hd"><div class="ttl">Wide net = kernel regression</div><div class="hint">increase width — the trained net converges to the NTK prediction</div></div>
-  <svg id="ntk-svg" viewBox="0 0 640 320" width="640" height="320"><title>A trained finite-width ReLU network converging to the neural-tangent-kernel regression prediction as width grows</title></svg>
+  <svg id="ntk-svg" viewBox="0 0 640 320" width="640" height="320" role="img" aria-label="A trained finite-width ReLU network converging to the neural-tangent-kernel regression prediction as width grows"></svg>
   <div class="row">
     <label for="ntk-w">width $m$:</label>
     <input type="range" id="ntk-w" min="4" max="300" step="4" value="40">
@@ -392,7 +392,7 @@ $$L(\theta_t)-L^\star\ \le\ \big(1-\tfrac{\mu}{\ell}\big)^{t}\,\big(L(\theta_0)-
 
 <div class="widget" id="w-opt">
   <div class="hd"><div class="ttl">Overparameterization benigns the loss</div><div class="hint">raise overparameterization — the rugged landscape becomes PL and GD descends freely</div></div>
-  <svg id="opt-svg" viewBox="0 0 640 320" width="640" height="320"><title>Gradient descent on a 1-D loss landscape that becomes benign as overparameterization increases</title></svg>
+  <svg id="opt-svg" viewBox="0 0 640 320" width="640" height="320" role="img" aria-label="Gradient descent on a 1-D loss landscape that becomes benign as overparameterization increases"></svg>
   <div class="row">
     <label for="opt-p">overparameterization:</label>
     <input type="range" id="opt-p" min="0" max="100" step="1" value="10">
@@ -403,13 +403,10 @@ $$L(\theta_t)-L^\star\ \le\ \big(1-\tfrac{\mu}{\ell}\big)^{t}\,\big(L(\theta_0)-
     <input type="range" id="opt-x" min="-28" max="28" step="1" value="-22">
     <span class="small" id="opt-x-lbl"></span>
   </div>
-  <div class="row">
-    <button id="opt-run">run GD</button>
-  </div>
   <div class="readout" id="opt-out"></div>
 </div><script>
 (function(){
-  const svg=$('#opt-svg'), out=$('#opt-out'), pSl=$('#opt-p'), pL=$('#opt-p-lbl'), xSl=$('#opt-x'), xL=$('#opt-x-lbl'), runBtn=$('#opt-run');
+  const svg=$('#opt-svg'), out=$('#opt-out'), pSl=$('#opt-p'), pL=$('#opt-p-lbl'), xSl=$('#opt-x'), xL=$('#opt-x-lbl');
   const W=640,H=320, padL=44,padR=18,padT=20,padB=36;
   const x0=padL,x1=W-padR,y0=H-padB,y1=padT;
   const A=-3,B=3; // theta domain
@@ -449,12 +446,11 @@ $$L(\theta_t)-L^\star\ \le\ \big(1-\tfrac{\mu}{\ell}\big)^{t}\,\big(L(\theta_0)-
   }
   pSl.addEventListener('input',()=>render());
   xSl.addEventListener('input',()=>render());
-  runBtn.addEventListener('click',()=>render(true));
   render();
 })();
 </script><div class="widget" id="w-gd-flow">
   <div class="hd"><div class="ttl">Gradient descent on a non-convex loss: drop a ball</div><div class="hint">click anywhere to drop a ball onto the non-convex loss surface $f(x,y)=\tfrac14(x^2-1)^2+\tfrac14(y^2-1)^2$ and watch gradient descent $\dot{\mathbf{x}} = -\nabla f$ carry it downhill. There are four local minima at $(\pm1,\pm1)$ (cyan) and a hilltop at the origin; the flow always settles into whichever basin you start in — it cannot climb back out, the central difficulty of non-convex optimization. The axes are the basin boundaries.</div></div>
-  <svg id="gd-flow-svg" viewBox="0 0 640 420" width="640" height="420" style="touch-action:none;cursor:crosshair"><title>Gradient-descent flow on a four-well non-convex loss; click to drop a ball and watch it settle into a local minimum.</title></svg>
+  <svg id="gd-flow-svg" viewBox="0 0 640 420" width="640" height="420" style="touch-action:none;cursor:crosshair" role="group" aria-label="Gradient-descent flow on a four-well non-convex loss; click to drop a ball and watch it settle into a local minimum."></svg>
   <div class="row">
     <button id="w-gd-flow-reset" type="button">↺ Clear</button>
   </div>
@@ -561,7 +557,7 @@ function decorate(BG){
 
 <div class="widget" id="w-gen">
   <div class="hd"><div class="ttl">The double-descent curve</div><div class="hint">slide model size across the interpolation threshold p = n</div></div>
-  <svg id="gen-svg" viewBox="0 0 640 320" width="640" height="320"><title>Test error versus model size showing the classical U then a second descent past the interpolation threshold</title></svg>
+  <svg id="gen-svg" viewBox="0 0 640 320" width="640" height="320" role="img" aria-label="Test error versus model size showing the classical U then a second descent past the interpolation threshold"></svg>
   <div class="row">
     <label for="gen-p">model size $p$:</label>
     <input type="range" id="gen-p" min="2" max="200" step="1" value="20">
@@ -661,7 +657,7 @@ function decorate(BG){
 
 <div class="widget" id="w-ib">
   <div class="hd"><div class="ttl">GD picks the special solution</div><div class="hint">min-norm interpolant, or max-margin separator</div></div>
-  <svg id="ib-svg" viewBox="0 0 640 340" width="640" height="340"><title>Gradient descent converging to the minimum-norm interpolant or the maximum-margin separator</title></svg>
+  <svg id="ib-svg" viewBox="0 0 640 340" width="640" height="340" role="img" aria-label="Gradient descent converging to the minimum-norm interpolant or the maximum-margin separator"></svg>
   <div class="row">
     <label for="ib-mode">implicit bias of:</label>
     <select id="ib-mode">
@@ -669,13 +665,10 @@ function decorate(BG){
       <option value="maxmargin">separable class. $\to$ max-margin</option>
     </select>
   </div>
-  <div class="row">
-    <button id="ib-step">GD steps</button>
-  </div>
   <div class="readout" id="ib-out"></div>
 </div><script>
 (function(){
-  const svg=$('#ib-svg'), out=$('#ib-out'), modeSel=$('#ib-mode'), stepBtn=$('#ib-step');
+  const svg=$('#ib-svg'), out=$('#ib-out'), modeSel=$('#ib-mode');
   const W=640,H=340;
   // ---------- view: w-space [-1,5] x [-1,5] mapped to pixels ----------
   const padL=48,padR=18,padT=20,padB=40; const x0=padL,x1=W-padR,y0=H-padB,y1=padT;
@@ -749,7 +742,6 @@ function decorate(BG){
   }
   function render(){ if(modeSel.value==='maxmargin') renderMaxMargin(); else renderMinNorm(); }
   modeSel.addEventListener('change',render);
-  stepBtn.addEventListener('click',render);
   render();
 })();
 </script>

@@ -91,7 +91,7 @@ because $\log Z$ does not depend on $x$. The score sees the <em>shape</em> of th
 
 <div class="widget" id="w-score">
   <div class="hd"><div class="ttl">The score points uphill</div><div class="hint">top: a 1-D mixture p(x); bottom: its score s(x)=∇log p(x); arrows flow toward the modes</div></div>
-  <svg id="score-svg" viewBox="0 0 640 360" width="640" height="360"><title>A 1-D Gaussian mixture density and its score function pointing toward the modes</title></svg>
+  <svg id="score-svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="A 1-D Gaussian mixture density and its score function pointing toward the modes"></svg>
   <div class="row">
     <label for="sc-w1">left weight $w$:</label>
     <input type="range" id="sc-w1" min="0.1" max="0.9" step="0.05" value="0.5">
@@ -188,7 +188,7 @@ Plug in the candidate $\rho=p$. Since $b\,p=\tfrac12 p\,\nabla\log p=\tfrac12\na
 
 <div class="widget" id="w-langevin">
   <div class="hd"><div class="ttl">Sampling from the score alone</div><div class="hint">4000 particles run the Langevin SDE from a wide start; the histogram converges to the target</div></div>
-  <svg id="lang-svg" viewBox="0 0 640 360" width="640" height="360"><title>Langevin particles converging to a two-mode mixture using only the score</title></svg>
+  <svg id="lang-svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Langevin particles converging to a two-mode mixture using only the score"></svg>
   <div class="row">
     <label for="lg-steps">steps:</label>
     <input type="range" id="lg-steps" min="0" max="300" step="10" value="150">
@@ -212,6 +212,8 @@ Plug in the candidate $\rho=p$. Since $b\,p=\tfrac12 p\,\nabla\log p=\tfrac12\na
   const A=-6,B=6;
   const PX=x=>x0+(x-A)/(B-A)*(x1-x0);
   // deterministic RNG (Mulberry32) so the picture is reproducible
+  // re-run draws a fresh sample; the first render is fixed so the page is reproducible.
+  let runs=0;
   function mk(seed){ return function(){ seed|=0; seed=seed+0x6D2B79F5|0; let t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
   function gauss(rng){ let u=0,v=0; while(u===0)u=rng(); while(v===0)v=rng(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); }
   function comp(x,m){ return Math.exp(-(x-m)*(x-m)/(2*s*s))/(s*Math.sqrt(2*Math.PI)); }
@@ -222,7 +224,7 @@ Plug in the candidate $\rho=p$. Since $b\,p=\tfrac12 p\,\nabla\log p=\tfrac12\na
     svg.innerHTML='';
     const steps=Math.round(+nSl.value), dt=+dtSl.value; nL.textContent=steps+' steps'; dtL.textContent='dt = '+dt.toFixed(3);
     // run M particles from a wide N(0, 3^2) init using only the score
-    const M=4000, rng=mk(20240522);
+    const M=4000, rng=mk(20240522+runs);
     const xs=new Float64Array(M);
     for(let i=0;i<M;i++) xs[i]=3*gauss(rng);
     for(let k=0;k<steps;k++){ for(let i=0;i<M;i++){ xs[i]+=0.5*score(xs[i])*dt + Math.sqrt(dt)*gauss(rng); } }
@@ -256,7 +258,7 @@ Plug in the candidate $\rho=p$. Since $b\,p=\tfrac12 p\,\nabla\log p=\tfrac12\na
   }
   nSl.addEventListener('input',render);
   dtSl.addEventListener('input',render);
-  runBtn.addEventListener('click',render);
+  runBtn.addEventListener('click',function(){ runs++; render(); });
   render();
 })();
 </script>
@@ -286,7 +288,7 @@ As $t$ grows, $\bar\alpha_t\to0$: the mean shrinks to $0$ and the variance rises
 
 <div class="widget" id="w-forward">
   <div class="hd"><div class="ttl">Data melts into Gaussian noise</div><div class="hint">slide t — the perturbed marginal p_t blurs from the data toward the N(0,1) prior</div></div>
-  <svg id="fwd-svg" viewBox="0 0 640 360" width="640" height="360"><title>The forward VP/OU process blurring a two-mode data distribution toward N(0,1)</title></svg>
+  <svg id="fwd-svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="The forward VP/OU process blurring a two-mode data distribution toward N(0,1)"></svg>
   <div class="row">
     <label for="fw-t">time $t$:</label>
     <input type="range" id="fw-t" min="0" max="4" step="0.05" value="0">
@@ -360,7 +362,7 @@ As $t$ grows, $\bar\alpha_t\to0$: the mean shrinks to $0$ and the variance rises
 
 <div class="widget" id="w-reverse">
   <div class="hd"><div class="ttl">Generating by reversing the SDE</div><div class="hint">start from noise at t=T, integrate the reverse SDE down to t; the histogram rebuilds the data</div></div>
-  <svg id="rev-svg" viewBox="0 0 640 360" width="640" height="360"><title>Integrating Anderson's reverse-time SDE from noise back to the data distribution</title></svg>
+  <svg id="rev-svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Integrating Anderson's reverse-time SDE from noise back to the data distribution"></svg>
   <div class="row">
     <label for="rv-t">stop at $t$:</label>
     <input type="range" id="rv-t" min="0" max="4" step="0.05" value="0">
@@ -378,6 +380,8 @@ As $t$ grows, $\bar\alpha_t\to0$: the mean shrinks to $0$ and the variance rises
   const mu=[-2.2,2.4], s0=0.45, w1=0.5, beta=1.0, T=4.0;
   const A=-6,B=6;
   const PX=x=>x0+(x-A)/(B-A)*(x1-x0);
+  // re-run draws a fresh sample; the first render is fixed so the page is reproducible.
+  let runs=0;
   function mk(seed){ return function(){ seed|=0; seed=seed+0x6D2B79F5|0; let t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
   function gauss(rng){ let u=0,v=0; while(u===0)u=rng(); while(v===0)v=rng(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); }
   function comp(x,m,s){ return Math.exp(-(x-m)*(x-m)/(2*s*s))/(s*Math.sqrt(2*Math.PI)); }
@@ -391,7 +395,7 @@ As $t$ grows, $\bar\alpha_t\to0$: the mean shrinks to $0$ and the variance rises
     svg.innerHTML='';
     const tStop=+tSl.value; tL.textContent='t = '+tStop.toFixed(2);
     // integrate the reverse SDE from t=T down to tStop, M particles starting at N(0,1)
-    const M=4000, K=400, dt=(T)/K, rng=mk(7777);
+    const M=4000, K=400, dt=(T)/K, rng=mk(7777+runs);
     const xs=new Float64Array(M); for(let i=0;i<M;i++) xs[i]=gauss(rng);
     let t=T;
     // g(t)^2 = beta (constant), f = -1/2 beta x
@@ -423,7 +427,7 @@ As $t$ grows, $\bar\alpha_t\to0$: the mean shrinks to $0$ and the variance rises
       (tStop<0.05 ? '— fully reconstructed the two-mode data distribution' : '— lower t to finish denoising');
   }
   tSl.addEventListener('input',render);
-  runBtn.addEventListener('click',render);
+  runBtn.addEventListener('click',function(){ runs++; render(); });
   render();
 })();
 </script>
@@ -458,7 +462,7 @@ Vincent's theorem says this has the <em>same</em> minimizer as explicit score ma
 
 <div class="widget" id="w-score-matching">
   <div class="hd"><div class="ttl">Learning the score by denoising</div><div class="hint">DSM regresses on the target −(x̃−x)/σ²; the learned s_θ tracks the true perturbed score</div></div>
-  <svg id="sm-svg" viewBox="0 0 640 360" width="640" height="360"><title>A score model fit by denoising score matching compared to the true mixture score</title></svg>
+  <svg id="sm-svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="A score model fit by denoising score matching compared to the true mixture score"></svg>
   <div class="row">
     <label for="sm-sig">noise $\sigma$:</label>
     <input type="range" id="sm-sig" min="0.3" max="1.5" step="0.1" value="0.6">
@@ -481,6 +485,8 @@ Vincent's theorem says this has the <em>same</em> minimizer as explicit score ma
   const mu=[-1.8,1.8], sdata=0.5, w1=0.5;   // clean data mixture
   const A=-6,B=6;
   const PX=x=>x0+(x-A)/(B-A)*(x1-x0);
+  // re-fit draws a fresh noisy sample; the first render is fixed so the page is reproducible.
+  let runs=0;
   function mk(seed){ return function(){ seed|=0; seed=seed+0x6D2B79F5|0; let t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
   function gauss(rng){ let u=0,v=0; while(u===0)u=rng(); while(v===0)v=rng(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); }
   function comp(x,m,s){ return Math.exp(-(x-m)*(x-m)/(2*s*s))/(s*Math.sqrt(2*Math.PI)); }
@@ -493,7 +499,7 @@ Vincent's theorem says this has the <em>same</em> minimizer as explicit score ma
     const sig=+sgSl.value, n=Math.round(+nSl.value); sgL.textContent='σ = '+sig.toFixed(2); nL.textContent=n+' basis fns';
     // build a denoising-score-matching fit: sample (x, xtilde), regress on a small RBF basis
     // targets are the conditional score -(xtilde - x)/sigma^2 -- pure DSM
-    const rng=mk(424242), M=3000;
+    const rng=mk(424242+runs), M=3000;
     const centers=[]; for(let j=0;j<n;j++) centers.push(A+ (B-A)*(j+0.5)/n);
     const h=(B-A)/n*0.9;
     function feat(x){ const f=new Array(n+1); for(let j=0;j<n;j++) f[j]=Math.exp(-((x-centers[j])**2)/(2*h*h)); f[n]=1; return f; }
@@ -532,7 +538,7 @@ Vincent's theorem says this has the <em>same</em> minimizer as explicit score ma
   }
   sgSl.addEventListener('input',render);
   nSl.addEventListener('input',render);
-  fitBtn.addEventListener('click',render);
+  fitBtn.addEventListener('click',function(){ runs++; render(); });
   render();
 })();
 </script>
@@ -561,7 +567,7 @@ A continuity equation is precisely the statement that the deterministic flow $\d
 
 <div class="widget" id="w-probability-flow">
   <div class="hd"><div class="ttl">Stochastic vs. deterministic sampling</div><div class="hint">same start at t=T: SDE paths jitter, PF-ODE paths are smooth — same endpoint distribution</div></div>
-  <svg id="pf-svg" viewBox="0 0 640 360" width="640" height="360"><title>Reverse-SDE trajectories versus probability-flow ODE trajectories sharing the same marginals</title></svg>
+  <svg id="pf-svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Reverse-SDE trajectories versus probability-flow ODE trajectories sharing the same marginals"></svg>
   <div class="row">
     <label for="pf-k">trajectories:</label>
     <input type="range" id="pf-k" min="4" max="24" step="2" value="12">
@@ -580,6 +586,8 @@ A continuity equation is precisely the statement that the deterministic flow $\d
   const A=-6,B=6;
   const TX=t=>x0+(1-t/T)*(x1-x0);     // time runs T (left) -> 0 (right), generation direction
   const XY=x=>y0-((x-A)/(B-A))*(y0-y1);
+  // re-run draws a fresh sample; the first render is fixed so the page is reproducible.
+  let runs=0;
   function mk(seed){ return function(){ seed|=0; seed=seed+0x6D2B79F5|0; let t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
   function gauss(rng){ let u=0,v=0; while(u===0)u=rng(); while(v===0)v=rng(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); }
   function comp(x,m,s){ return Math.exp(-(x-m)*(x-m)/(2*s*s))/(s*Math.sqrt(2*Math.PI)); }
@@ -590,7 +598,7 @@ A continuity equation is precisely the statement that the deterministic flow $\d
   function render(){
     svg.innerHTML='';
     const nTraj=Math.round(+kSl.value); kL.textContent=nTraj+' paths each';
-    const K=300, dt=T/K, rng=mk(31337);
+    const K=300, dt=T/K, rng=mk(31337+runs);
     // shared starting points at t=T so SDE & ODE paths start identically
     const starts=[]; for(let i=0;i<nTraj;i++) starts.push(1.0*gauss(rng));
     // axes / frame
@@ -618,13 +626,13 @@ A continuity equation is precisely the statement that the deterministic flow $\d
       `same start (t=T), DIFFERENT paths, SAME endpoint law:  +mode share — SDE ${(frac(endsSDE)*100).toFixed(0)}%, ODE ${(frac(endsODE)*100).toFixed(0)}%`;
   }
   kSl.addEventListener('input',render);
-  runBtn.addEventListener('click',render);
+  runBtn.addEventListener('click',function(){ runs++; render(); });
   render();
 })();
 </script>
 <p>The reverse-time SDE has a deterministic twin with the same marginals: the <strong>probability-flow ODE</strong> $\dot x = f(x,t) - \tfrac12 g(t)^2\,\nabla_x\log p_t(x)$. Its power comes from the <em>time-dependent</em> score $\nabla\log p_t$ along the noise schedule — that is what lets it reproduce the <em>full</em> data distribution (the widget above samples it faithfully). To see why the schedule matters, watch the naive alternative below: follow the score of the <em>fixed</em> data density $\nabla\log p_0$. The green dots are a toy data density (three modes) and the arrows are its score field. <strong>Click anywhere</strong> to drop a sample and let it climb. Deterministic, greedy score-ascent is <strong>mode-seeking</strong> — every start collapses onto the nearest mode, the peaks only, never the spread. That collapse is exactly what the time-dependent score (and Langevin's injected noise) <em>prevent</em>; the score always points uphill toward the data, but turning that pull into faithful sampling is the whole game.</p><div class="widget" id="w-pf-flow">
   <div class="hd"><div class="ttl">Greedy score-ascent collapses to the modes</div><div class="hint">follow the fixed-density score and samples pile on the peaks</div></div>
-  <svg id="pf-flow-svg" viewBox="0 0 640 420" width="640" height="420" style="touch-action:none;cursor:crosshair"><title>Clicking to seed samples that follow the score field of a fixed three-mode data density by deterministic gradient ascent, collapsing onto the modes — mode-seeking, not faithful sampling</title></svg>
+  <svg id="pf-flow-svg" viewBox="0 0 640 420" width="640" height="420" style="touch-action:none;cursor:crosshair" role="group" aria-label="Clicking to seed samples that follow the score field of a fixed three-mode data density by deterministic gradient ascent, collapsing onto the modes — mode-seeking, not faithful sampling"></svg>
   <div class="row">
     <button id="w-pf-flow-reset" type="button">↺ Clear</button>
   </div>

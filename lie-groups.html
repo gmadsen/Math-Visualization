@@ -184,7 +184,7 @@ function renderMat(container, M, p=3){
     <div class="small" style="margin-bottom:.3rem">$R(\hat n,\theta)\in\mathrm{SO}(3)$</div>
     <div class="matgrid" id="so3-mat"></div>
   </div>
-  <svg id="so3-svg" viewBox="0 0 320 260" width="320" height="260"><title>SO(3) rotation visualizer</title></svg>
+  <svg id="so3-svg" viewBox="0 0 320 260" width="320" height="260" role="img" aria-label="SO(3) rotation visualizer"></svg>
 </div>
   <div class="small" id="so3-info"></div>
 </div><script>
@@ -366,7 +366,7 @@ $$X = \begin{pmatrix} 0 & -c & b \\ c & 0 & -a \\ -b & a & 0 \end{pmatrix},$$
     <button type="button" id="w-lie-tangent-g1">$\mathrm{SL}_2\mathbb{R}$</button>
     <button type="button" id="w-lie-tangent-g2">$\mathrm{SO}(2)$</button>
   </div>
-  <svg id="w-lie-tangent-svg" viewBox="0 0 580 320" width="580" height="320" role="img" aria-label="Candidate 2x2 matrices tested for membership in the Lie algebra of the chosen group"><title>The Lie algebra is the tangent space at the identity: the set of matrices satisfying the linearised defining equation</title></svg>
+  <svg id="w-lie-tangent-svg" viewBox="0 0 580 320" width="580" height="320" role="img" aria-label="Candidate 2x2 matrices tested for membership in the Lie algebra of the chosen group"></svg>
   <div class="readout" id="w-lie-tangent-out"></div>
 </div><script>
 /* lie-algebra-tangent widget: w-lie-tangent */
@@ -469,7 +469,7 @@ $$\exp(\theta K) = I + \sin\theta\,K + (1-\cos\theta)\,K^2.$$
     <div class="small" style="margin-bottom:.3rem">$\exp(tX)\in\mathrm{SO}(3)$</div>
     <div class="matgrid" id="ex-eX"></div>
   </div>
-  <svg id="ex-svg" viewBox="0 0 320 240" width="320" height="240"><title>Exponential map for $\mathfrak{so}(3)$</title></svg>
+  <svg id="ex-svg" viewBox="0 0 320 240" width="320" height="240" role="img" aria-label="Exponential map for so(3)"></svg>
 </div>
   <div class="small" id="ex-info"></div>
 </div><script>
@@ -561,7 +561,7 @@ $$T_k = -\tfrac{i}{2}\sigma_k, \qquad \sigma_1=\begin{pmatrix}0&1\\1&0\end{pmatr
 <div class="row"><label for="su-c">$c$ (σ₃)</label><input type="range" id="su-c" min="-2" max="2" step="0.01" value="0.6"><span class="readout" id="su-c-r" style="min-width:55px"></span></div>
 <div class="row"><label for="su-t">parameter $t$</label><input type="range" id="su-t" min="0" max="12.56" step="0.02" value="2.5"><span class="readout" id="su-t-r" style="min-width:55px"></span></div>
 <div class="row" style="align-items:flex-start;gap:1.2rem;flex-wrap:wrap">
-  <svg id="su-svg" viewBox="-150 -150 300 300" width="320" height="320"><title>One-parameter subgroup on $\mathrm{SU}(2)\cong S^3$</title></svg>
+  <svg id="su-svg" viewBox="-150 -150 300 300" width="320" height="320" role="img" aria-label="One-parameter subgroup on SU(2)≅ S^3"></svg>
   <div>
     <div class="small" style="margin-bottom:.3rem">current $\exp(tX)\in\mathrm{SU}(2)$</div>
     <div class="readout" id="su-mat" style="min-width:280px"></div>
@@ -965,7 +965,7 @@ $$B(X,Y) = \tr\!\big(\ad_X\ad_Y\big).$$
     <button type="button" id="w-lie-killing-x1">e&#8322;</button>
     <button type="button" id="w-lie-killing-x2">e&#8323;</button>
   </div>
-  <svg id="w-lie-killing-svg" viewBox="0 0 580 300" width="580" height="300" role="img" aria-label="The adjoint matrix of the chosen basis element and the Killing form of the algebra with its signature"><title>The adjoint representation ad_X = [X,-] and the Killing form B(X,Y) = tr(ad_X ad_Y); its signature distinguishes compact from split real forms</title></svg>
+  <svg id="w-lie-killing-svg" viewBox="0 0 580 300" width="580" height="300" role="img" aria-label="The adjoint matrix of the chosen basis element and the Killing form of the algebra with its signature"></svg>
   <div class="readout" id="w-lie-killing-out"></div>
 </div><script>
 /* lie-adjoint-killing widget: w-lie-killing */
@@ -1069,7 +1069,7 @@ $$[h,e] = 2e, \qquad [h,f] = -2f, \qquad [h,h]=0.$$
   <button id="rt-a1" class="active">$A_1$ (𝔰𝔩₂)</button>
   <button id="rt-a2">$A_2$ (𝔰𝔩₃)</button>
 </div>
-  <svg id="rt-svg" viewBox="-180 -160 360 320" width="360" height="320"><title>Root systems $A_1$ and $A_2$</title></svg>
+  <svg id="rt-svg" viewBox="-180 -160 360 320" width="360" height="320" role="group" aria-label="Root systems A_1 and A_2"></svg>
   <div class="small" id="rt-info"></div>
 </div><script>
 (function(){

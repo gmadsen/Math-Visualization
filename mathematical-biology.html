@@ -105,7 +105,7 @@ window.MVKatexMacros={
     <input type="range" id="wf-p" min="0.05" max="0.95" step="0.05" value="0.5">
     <button id="wf-resample">resample 8 trajectories</button>
   </div>
-  <svg id="wf-svg" viewBox="0 0 720 320" width="720" height="320"><title>Wright–Fisher trajectories</title></svg>
+  <svg id="wf-svg" viewBox="0 0 720 320" width="720" height="320" role="img" aria-label="Wright–Fisher trajectories"></svg>
   <div class="readout" id="wf-out"></div>
   <p class="small">We simulate 8 independent Wright–Fisher trajectories. Each line is $p_n = X_n/(2N)$; the dashed grey line is the absorbing barrier at $1$. Note the variance $\mathrm{Var}(p_{n+1}\mid p_n) = p_n(1-p_n)/(2N)$ — small $N$ means big jumps, fast fixation. The bar chart on the right shows the empirical fixation rate against the theoretical $p_0$.</p>
 </div>
@@ -265,7 +265,7 @@ window.MVKatexMacros={
     <label for="mor-n">$2N$: <span id="mor-nv">100</span></label>
     <input type="range" id="mor-n" min="10" max="500" step="5" value="100">
   </div>
-  <svg id="mor-svg" viewBox="0 0 720 280" width="720" height="280"><title>Moran fixation probability</title></svg>
+  <svg id="mor-svg" viewBox="0 0 720 280" width="720" height="280" role="img" aria-label="Moran fixation probability"></svg>
   <div class="readout" id="mor-out"></div>
   <p class="small">Cyan curve: theoretical $\rho_k=(1-r^{-k})/(1-r^{-2N})$. Yellow dashed: neutral reference $k/(2N)$. The asymmetry between fixation of a "tiny mutant" ($k\ll 2N$) and a "near-fixed" allele ($k$ close to $2N$) shows selection's strongest effect is at low frequency. Haldane's $s/(1+s)$ approximation kicks in at $k=1$.</p>
 </div>
@@ -374,7 +374,7 @@ window.MVKatexMacros={
     <label for="km-s">selection $\sigma = 2Ns$: <span id="km-sv">2.0</span></label>
     <input type="range" id="km-s" min="-8" max="8" step="0.1" value="2">
   </div>
-  <svg id="km-svg" viewBox="0 0 720 300" width="720" height="300"><title>Kimura fixation probability</title></svg>
+  <svg id="km-svg" viewBox="0 0 720 300" width="720" height="300" role="img" aria-label="Kimura fixation probability"></svg>
   <div class="readout" id="km-out"></div>
   <p class="small">The dimensionless parameter $\sigma = 2Ns$ is the only thing that matters — not $N$ and $s$ separately. When $|\sigma|\le 1$ the curve is approximately the neutral diagonal $u(p)=p$; once $|\sigma|\gtrsim 4$, a rare mutant at frequency $p$ has fixation probability $\approx 2\sigma p/(1-e^{-2\sigma})$ (so a single new mutant at $p=1/(2N)$ fixes with probability $\approx 2s/(1-e^{-2\sigma})$, recovering Haldane's $\approx 2s$ in the strong-selection limit). The shape is the population-genetics analogue of an Arrhenius factor.</p>
 </div>
@@ -482,7 +482,7 @@ window.MVKatexMacros={
     <button id="cl-resample">resample tree</button>
     <button id="cl-clear">clear highlight</button>
   </div>
-  <svg id="cl-svg" viewBox="0 0 720 320" width="720" height="320"><title>Kingman coalescent tree</title></svg>
+  <svg id="cl-svg" viewBox="0 0 720 320" width="720" height="320" role="group" aria-label="Kingman coalescent tree"></svg>
   <div class="readout" id="cl-out"></div>
   <p class="small">The horizontal axis is "leaf position" (no biological meaning — just spreads the tree out). The vertical axis is time in units of $2N$ generations, with the present at the bottom and the MRCA at the top. Click any leaf to highlight its ancestral lineage all the way to the root.</p>
 </div>
@@ -655,7 +655,7 @@ window.MVKatexMacros={
     <label for="lv-y0">init $y_0$: <span id="lv-y0v">1.40</span></label>
     <input type="range" id="lv-y0" min="0.4" max="3.0" step="0.05" value="1.4">
   </div>
-  <svg id="lv-svg" viewBox="0 0 720 360" width="720" height="360"><title>Lotka–Volterra orbit and time series</title></svg>
+  <svg id="lv-svg" viewBox="0 0 720 360" width="720" height="360" role="img" aria-label="Lotka–Volterra orbit and time series"></svg>
   <div class="readout" id="lv-out"></div>
   <p class="small">Left panel: phase portrait $(x,y)$. The yellow fixed-point dot marks the non-trivial fixed point $(c/d,a/b)$, the cyan orbit curve is the trajectory from the slider-set initial condition. Right panel: time series $x(t)$ (cyan) and $y(t)$ (pink) showing the classic predator-prey phase lag of $\pi/2$ — prey peak first, predators follow. We fix $b=d=1$ to reduce parameter dimension; the conserved $H$ is plotted in the readout.</p>
 </div>
@@ -770,7 +770,7 @@ window.MVKatexMacros={
 })();
 </script><div class="widget" id="w-lv-flow">
   <div class="hd"><div class="ttl">Lotka–Volterra: click to release a predator–prey cycle</div><div class="hint">click anywhere in the positive quadrant to release a trajectory of the Lotka–Volterra system $\dot x = x(1-y),\ \dot y = y(x-1)$ — prey $x$, predator $y$. The quantity $V = x - \ln x + y - \ln y$ is conserved, so populations cycle on closed orbits around the coexistence point $(1,1)$: a prey boom is chased by a predator boom that crashes the prey, then the predators starve and the cycle repeats. Bigger loops mean wilder swings.</div></div>
-  <svg id="lv-flow-svg" viewBox="0 0 640 420" width="640" height="420" style="touch-action:none;cursor:crosshair"><title>Lotka–Volterra predator–prey phase portrait; click to integrate a closed population cycle around (1,1).</title></svg>
+  <svg id="lv-flow-svg" viewBox="0 0 640 420" width="640" height="420" style="touch-action:none;cursor:crosshair" role="group" aria-label="Lotka–Volterra predator–prey phase portrait; click to integrate a closed population cycle around (1,1)."></svg>
   <div class="row">
     <button id="w-lv-flow-reset" type="button">↺ Clear</button>
   </div>
@@ -885,7 +885,7 @@ function decorate(BG){
     <button id="rep-hawk">hawk-dove-retaliator</button>
     <button id="rep-clear">clear</button>
   </div>
-  <svg id="rep-svg" viewBox="0 0 540 460" width="540" height="460"><title>Replicator dynamics on a 2-simplex</title></svg>
+  <svg id="rep-svg" viewBox="0 0 540 460" width="540" height="460" role="group" aria-label="Replicator dynamics on a 2-simplex"></svg>
   <div class="readout" id="rep-out"></div>
   <p class="small">The 2-simplex $\Delta^2 = \{(x_1,x_2,x_3): x_i\ge 0,\ \sum x_i=1\}$ as an equilateral triangle, vertices = pure strategies. Click inside to seed an initial condition and integrate forward; multiple clicks layer trajectories. Rock-paper-scissors gives closed orbits around the barycentre (Nash); the hawk-dove-retaliator game converges to an interior stable rest point (illustrative payoffs, not the canonical Maynard Smith $V,C$ parameterization — visualizing the spiral-in attractor, not certifying ESS in the strict $A\bar x = $ const sense).</p>
 </div>
@@ -1060,7 +1060,7 @@ function decorate(BG){
     <label for="ms-s">selection $s$: <span id="ms-sv">0.020</span></label>
     <input type="range" id="ms-s" min="0.0005" max="0.2" step="0.0005" value="0.02">
   </div>
-  <svg id="ms-svg" viewBox="0 0 720 280" width="720" height="280"><title>Mutation–selection trajectory</title></svg>
+  <svg id="ms-svg" viewBox="0 0 720 280" width="720" height="280" role="img" aria-label="Mutation–selection trajectory"></svg>
   <div class="readout" id="ms-out"></div>
   <p class="small">Cyan: deterministic trajectory $q_{n+1} = q_n + u(1-q_n) - s q_n(1-q_n)$ starting from $q_0 = 0$. Yellow dashed: theoretical equilibrium $\hat q = u/s$. The relaxation timescale is $\sim 1/s$ generations — strongly deleterious mutations reach balance fast; weakly deleterious mutations approach $u/s$ slowly but eventually arrive at a higher equilibrium frequency.</p>
 </div>
