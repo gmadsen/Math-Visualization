@@ -8,7 +8,7 @@ Vanilla HTML/CSS/JS — no framework, nothing to install to read it. A small set
 
 ## How to use
 
-The data files the pages load (concept graph, quiz banks, search index) are generated, not committed. In a fresh clone, build them once (Node ≥ 20):
+The topic pages and the data files they load (concept graph, quiz banks, search index) are generated, not committed. In a fresh clone, build them once (Node ≥ 20), and again after pulling changes (`git config core.hooksPath .githooks` makes git do that for you):
 
 ```bash
 npm ci --prefix scripts
@@ -26,9 +26,9 @@ Math rendering loads KaTeX from a CDN, so the first visit needs a network connec
 
 ## How the notebook is organized
 
-Each topic is one `<topic>.html` file, plus a concept-graph entry under `concepts/<topic>.json` and a quiz bank under `quizzes/<topic>.json`. The concept graph (`concepts/index.json` + per-topic files + `concepts/capstones.json`) drives [`pathway.html`](./pathway.html); the quiz banks drive the in-page quizzes.
+Each topic is one `<topic>.html` page, plus a concept-graph entry under `concepts/<topic>.json` and a quiz bank under `quizzes/<topic>.json`. The concept graph (`concepts/index.json` + per-topic files + `concepts/capstones.json`) drives [`pathway.html`](./pathway.html); the quiz banks drive the in-page quizzes.
 
-Each `<topic>.html` is generated from `content/<topic>.json` — the page's hero, numbered sections (prose, widgets, widget scripts, quiz placeholders) — poured into one shared page template by `scripts/render-topic.mjs`. Edit the JSON, never the HTML. Widgets come from a registry under `widgets/<slug>/` (a JSON Schema for the parameters plus a renderer); see [`widgets/README.md`](./widgets/README.md).
+Each `<topic>.html` is generated from `content/<topic>.json` — the page's hero, numbered sections (prose, widgets, widget scripts, quiz placeholders) — poured into one shared page template by `scripts/build-pages.mjs`. The pages are build outputs, not in git: edit and commit the JSON, never the HTML. Widgets come from a registry under `widgets/<slug>/` (a JSON Schema for the parameters plus a renderer); see [`widgets/README.md`](./widgets/README.md).
 
 ## Learning pathways
 

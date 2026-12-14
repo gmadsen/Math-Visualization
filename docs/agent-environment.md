@@ -2,7 +2,7 @@
 
 How an LLM agent verifies pages without a human at a browser. The checklist and commands live in [`AGENTS.md`](../AGENTS.md) § "Verification"; this file covers the details.
 
-Prerequisites, once per clone: `npm ci --prefix scripts`, `(cd scripts && npx playwright install firefox chromium)`, and the build outputs (`node scripts/rebuild.mjs --build-outputs`, or any full rebuild). No network is needed for the tests: the pages' jsdelivr KaTeX URLs are served from the pinned `katex` package.
+Prerequisites, once per clone: `npm ci --prefix scripts`, `(cd scripts && npx playwright install firefox chromium)`, and the build outputs (the topic pages and data files: `node scripts/rebuild.mjs --build-outputs`, or any full rebuild). No network is needed for the tests: the pages' jsdelivr KaTeX URLs are served from the pinned `katex` package.
 
 ## Automated real-browser checks
 

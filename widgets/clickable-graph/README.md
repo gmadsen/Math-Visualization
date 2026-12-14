@@ -69,8 +69,8 @@ See [`schema.json`](./schema.json) for the authoritative shape. Summary:
 | `sectionComment`     | string (optional, *artifact*) | Optional JS block comment placed immediately after `<script>`. |
 
 Fields marked *artifact* are source-byte preservation aids: they let
-`renderScript` reproduce the legacy inline source byte-for-byte through the
-round-trip gate (`scripts/test-roundtrip.mjs`). A portable consumer ignores
+`renderScript` reproduce the legacy inline source byte-for-byte, so moving
+it into the registry left the rendered page unchanged. A portable consumer ignores
 them and regenerates behavior from the structured data alone.
 
 ## Usage
