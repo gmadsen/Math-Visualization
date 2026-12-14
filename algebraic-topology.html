@@ -562,7 +562,7 @@ function matMul(A,B){
   MVProofScrubber.init('#w-pi1-s1', {
     title: "π₁(S¹) ≅ ℤ via path lifting",
     hint: "drag the slider — or press play",
-    viewBox: "0 0 320 200",
+    viewBox: "0 0 320 214",
     autoplayMs: 2400,
     steps: [
       {
@@ -573,7 +573,7 @@ function matMul(A,B){
       {
         title: "The universal cover",
         body: "Consider the exponential map $p\\colon \\mathbb{R} \\to S^1,\\ t \\mapsto e^{2\\pi i t}$. It is a covering map: a small arc on $S^1$ has preimage a disjoint union of intervals on $\\mathbb{R}$, one per integer. The fibre over $*$ is exactly $\\mathbb{Z} \\subset \\mathbb{R}$.",
-        svgInner: "<line x1='40' y1='50' x2='280' y2='50' stroke='var(--blue)' stroke-width='2'/><circle cx='160' cy='150' r='40' fill='none' stroke='var(--blue)' stroke-width='2'/><circle cx='200' cy='150' r='4' fill='var(--yellow)' stroke='var(--ink)'/><circle cx='100' cy='50' r='4' fill='var(--ink)'/><circle cx='140' cy='50' r='4' fill='var(--ink)'/><circle cx='180' cy='50' r='4' fill='var(--ink)'/><circle cx='220' cy='50' r='4' fill='var(--ink)'/><text x='100' y='40' text-anchor='middle' font-size='11' fill='var(--mute)'>−2</text><text x='140' y='40' text-anchor='middle' font-size='11' fill='var(--mute)'>−1</text><text x='180' y='40' text-anchor='middle' font-size='11' fill='var(--mute)'>0</text><text x='220' y='40' text-anchor='middle' font-size='11' fill='var(--mute)'>1</text><line x1='180' y1='54' x2='200' y2='146' stroke='var(--mute)' stroke-dasharray='3 3'/><line x1='220' y1='54' x2='200' y2='146' stroke='var(--mute)' stroke-dasharray='3 3'/><text x='30' y='54' font-size='12' fill='var(--ink)'>ℝ</text><text x='160' y='205' text-anchor='middle' font-size='12' fill='var(--ink)'>S¹</text><text x='160' y='110' text-anchor='middle' font-size='11' fill='var(--mute)'>p(t) = e^{2πi t}</text>",
+        svgInner: "<line x1='40' y1='50' x2='280' y2='50' stroke='var(--blue)' stroke-width='2'/><circle cx='160' cy='150' r='40' fill='none' stroke='var(--blue)' stroke-width='2'/><circle cx='200' cy='150' r='4' fill='var(--yellow)' stroke='var(--ink)'/><circle cx='100' cy='50' r='4' fill='var(--ink)'/><circle cx='140' cy='50' r='4' fill='var(--ink)'/><circle cx='180' cy='50' r='4' fill='var(--ink)'/><circle cx='220' cy='50' r='4' fill='var(--ink)'/><text x='100' y='40' text-anchor='middle' font-size='11' fill='var(--mute)'>−2</text><text x='140' y='40' text-anchor='middle' font-size='11' fill='var(--mute)'>−1</text><text x='180' y='40' text-anchor='middle' font-size='11' fill='var(--mute)'>0</text><text x='220' y='40' text-anchor='middle' font-size='11' fill='var(--mute)'>1</text><line x1='180' y1='54' x2='200' y2='146' stroke='var(--mute)' stroke-dasharray='3 3'/><line x1='220' y1='54' x2='200' y2='146' stroke='var(--mute)' stroke-dasharray='3 3'/><text x='30' y='54' font-size='12' fill='var(--ink)'>ℝ</text><text x='160' y='205' text-anchor='middle' font-size='12' fill='var(--ink)'>S¹</text><text x='160' y='110' text-anchor='middle' font-size='11' fill='var(--mute)'>p(t) = exp(2πi t)</text>",
       },
       {
         title: "Path lifting",
@@ -593,7 +593,7 @@ function matMul(A,B){
       {
         title: "Injectivity (well-defined on classes)",
         body: "If $\\gamma_s$ is a homotopy of loops with $\\gamma_0 = \\alpha$ and $\\gamma_1 = \\beta$, the homotopy lifts to a map $\\tilde\\gamma_s$ in $\\mathbb{R}$ whose endpoints vary <em>continuously</em> in the discrete fibre $\\mathbb{Z}$ — hence are constant. So homotopic loops have equal winding numbers, and $w$ descends to an injection on $\\pi_1$.",
-        svgInner: "<circle cx='160' cy='110' r='60' fill='none' stroke='var(--blue)' stroke-width='1.5'/><circle cx='160' cy='110' r='50' fill='none' stroke='var(--yellow)' stroke-width='2'/><circle cx='160' cy='110' r='40' fill='none' stroke='var(--yellow)' stroke-width='2' stroke-opacity='0.7'/><circle cx='160' cy='110' r='30' fill='none' stroke='var(--yellow)' stroke-width='2' stroke-opacity='0.45'/><circle cx='220' cy='110' r='5' fill='var(--yellow)' stroke='var(--ink)'/><text x='160' y='40' text-anchor='middle' font-size='12' fill='var(--ink)'>homotopy γ_s, all wind = 1</text>",
+        svgInner: "<circle cx='160' cy='110' r='60' fill='none' stroke='var(--blue)' stroke-width='1.5'/><circle cx='160' cy='110' r='50' fill='none' stroke='var(--yellow)' stroke-width='2'/><circle cx='160' cy='110' r='40' fill='none' stroke='var(--yellow)' stroke-width='2' stroke-opacity='0.7'/><circle cx='160' cy='110' r='30' fill='none' stroke='var(--yellow)' stroke-width='2' stroke-opacity='0.45'/><circle cx='220' cy='110' r='5' fill='var(--yellow)' stroke='var(--ink)'/><text x='160' y='40' text-anchor='middle' font-size='12' fill='var(--ink)'>homotopy γₛ, all wind = 1</text>",
       },
       {
         title: "Conclusion",
@@ -822,7 +822,8 @@ function matMul(A,B){
     const cxT=560, cyT=H/2;
     const depth = 3;
     // We will recursively draw edges of length L, each child offset by angle and halved length.
-    const baseLen = 140;
+    // 110·(1 + 0.55 + 0.55²) ≈ 204 < H/2: the depth-3 tree fits the frame (at 140 its top and bottom were cut).
+    const baseLen = 110;
     // colors: a-edges blue, b-edges pink
     // direction encoding: 'a'→(1,0), 'a^{-1}'→(-1,0), 'b'→(0,-1), 'b^{-1}'→(0,1)
     const DIRS = [
@@ -845,7 +846,10 @@ function matMul(A,B){
     // center marker
     svg.appendChild(SVG('circle',{cx:cxT,cy:cyT,r:6,fill:'var(--yellow)',stroke:'#111','stroke-width':1.5}));
     drawNode(cxT,cyT,depth,null,baseLen);
-    const lblT = SVG('text',{x:cxT,y:35,'text-anchor':'middle','font-size':13,fill:'var(--ink)'}); lblT.textContent='universal cover = 4-valent tree'; svg.appendChild(lblT);
+    // In the pane's empty top-right corner, clear of the tree's vertical branch.
+    ['universal cover =', '4-valent tree'].forEach((s, k) => {
+      const lblT = SVG('text',{x:722,y:30+16*k,'text-anchor':'middle','font-size':13,fill:'var(--ink)'}); lblT.textContent=s; svg.appendChild(lblT);
+    });
 
     // arrow
     const arrow = SVG('text',{x:340,y:cyA+4,'font-size':20,fill:'var(--mute)','text-anchor':'middle'}); arrow.textContent='← p'; svg.appendChild(arrow);
@@ -1418,7 +1422,8 @@ The left side is a local analytic invariant (curvature integrated); the right si
     // right: V,E,F,χ bars
     const baseX=450, baseY=240, barW=50, gap=32;
     const mx = Math.max(S.V, S.E, S.F, Math.abs(chi), 1);
-    const mxScale = 180/mx;
+    // A negative χ hangs below the axis, which has 60 units of room under it.
+    const mxScale = Math.min(180/mx, chi < 0 ? 36/(-chi) : Infinity);
     const vals = [
       {lab:'V', val:S.V, col:'var(--blue)'},
       {lab:'E', val:S.E, col:'var(--yellow)'},
@@ -1431,7 +1436,7 @@ The left side is a local analytic invariant (curvature integrated); the right si
       const bh = v.val*mxScale;
       const sign = bh<0?-1:1;
       svg.appendChild(SVG('rect',{x:bx,y:Math.min(baseY,baseY-bh),width:barW,height:Math.abs(bh),fill:v.col,'fill-opacity':0.75}));
-      const lab = SVG('text',{x:bx+barW/2,y:baseY+20,'text-anchor':'middle','font-size':13,fill:'var(--mute)'});
+      const lab = SVG('text',{x:bx+barW/2,y:bh<0?baseY-8:baseY+20,'text-anchor':'middle','font-size':13,fill:'var(--mute)'});
       lab.textContent=v.lab; svg.appendChild(lab);
       const valT = SVG('text',{x:bx+barW/2,y:(bh<0?baseY-bh+16:baseY-bh-5),'text-anchor':'middle','font-size':13,fill:'var(--ink)','font-weight':600});
       valT.textContent=v.val; svg.appendChild(valT);

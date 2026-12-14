@@ -462,9 +462,9 @@
               {
                 "kind": "svg",
                 "id": "rt-svg",
-                "viewBox": "0 0 640 200",
+                "viewBox": "0 0 640 245",
                 "width": 640,
-                "height": 200
+                "height": 245
               },
               {
                 "kind": "readout",
@@ -472,7 +472,7 @@
                 "content": "…"
               }
             ],
-            "bodyScript": "  const sl=$('#rt-n'), sv=$('#rt-nv'), svg=$('#rt-svg'), out=$('#rt-out');\n  function draw(){\n    const n=+sl.value; sv.textContent='n='+n;\n    svg.innerHTML='';\n    const W=640,H=200,pad=30;\n    // two stacks of boxes: R on left, T on right; each grows with n\n    const boxH = 22, gap = 4;\n    function stack(x, label, count, color){\n      const t = SVG('text',{x, y:30, 'text-anchor':'middle','font-size':14,fill:color,'font-weight':600});\n      t.textContent = label; svg.appendChild(t);\n      for(let i=0;i<count;i++){\n        svg.appendChild(SVG('rect',{x:x-60, y:50+i*(boxH+gap), width:120, height:boxH,\n          fill:'var(--panel2)', stroke:color, 'stroke-width':1.5, rx:4}));\n        const tt = SVG('text',{x, y:50+i*(boxH+gap)+boxH*0.7, 'text-anchor':'middle','font-size':11,fill:'var(--ink)'});\n        tt.textContent = (label==='R_n' ? 'x_'+(i+1) : 'T_{ℓ_'+(i+1)+'}');\n        svg.appendChild(tt);\n      }\n    }\n    stack(180, 'R_n', n+1, 'var(--violet)');\n    stack(460, 'T_n', n+1, 'var(--cyan)');\n    // equal sign when n≥6 (limit reached in this toy)\n    const eq = SVG('text',{x:320, y:120, 'text-anchor':'middle','font-size':28,\n      fill: n>=6 ? 'var(--green)' : 'var(--mute)', 'font-weight':700});\n    eq.textContent = (n>=6 ? 'R = T' : 'R ↠ T');\n    svg.appendChild(eq);\n\n    out.textContent =\n      `Patching level n = ${n}\\n`+\n      `Auxiliary Taylor–Wiles primes Q_n: |Q_n| = ${n}.\\n`+\n      `R_n := R_{Σ∪Q_n},   T_n := T_{Σ∪Q_n}.\\n`+\n      `At each finite n, R_n ≅ Z_p[[x_1,…,x_${n+1}]]/I_n and T_n has the same form.\\n`+\n      (n<6 ? 'Surjection R_n ↠ T_n; equality not yet forced.' :\n             'Limit: R_Σ ≅ T_Σ. Every Σ-ramified deformation of ρ̄ is modular.');\n  }\n  sl.oninput = draw; draw();"
+            "bodyScript": "  const sl=$('#rt-n'), sv=$('#rt-nv'), svg=$('#rt-svg'), out=$('#rt-out');\n  function draw(){\n    const n=+sl.value; sv.textContent='n='+n;\n    svg.innerHTML='';\n    // Tall enough for the 7 boxes of a stack at n = 6.\n    const W=640,H=245,pad=30;\n    // two stacks of boxes: R on left, T on right; each grows with n\n    const boxH = 22, gap = 4;\n    function stack(x, label, count, color){\n      const t = SVG('text',{x, y:30, 'text-anchor':'middle','font-size':14,fill:color,'font-weight':600});\n      t.textContent = label; svg.appendChild(t);\n      for(let i=0;i<count;i++){\n        svg.appendChild(SVG('rect',{x:x-60, y:50+i*(boxH+gap), width:120, height:boxH,\n          fill:'var(--panel2)', stroke:color, 'stroke-width':1.5, rx:4}));\n        const tt = SVG('text',{x, y:50+i*(boxH+gap)+boxH*0.7, 'text-anchor':'middle','font-size':11,fill:'var(--ink)'});\n        tt.textContent = (label==='R_n' ? 'x_'+(i+1) : 'T_{ℓ_'+(i+1)+'}');\n        svg.appendChild(tt);\n      }\n    }\n    stack(180, 'R_n', n+1, 'var(--violet)');\n    stack(460, 'T_n', n+1, 'var(--cyan)');\n    // equal sign when n≥6 (limit reached in this toy)\n    const eq = SVG('text',{x:320, y:120, 'text-anchor':'middle','font-size':28,\n      fill: n>=6 ? 'var(--green)' : 'var(--mute)', 'font-weight':700});\n    eq.textContent = (n>=6 ? 'R = T' : 'R ↠ T');\n    svg.appendChild(eq);\n\n    out.textContent =\n      `Patching level n = ${n}\\n`+\n      `Auxiliary Taylor–Wiles primes Q_n: |Q_n| = ${n}.\\n`+\n      `R_n := R_{Σ∪Q_n},   T_n := T_{Σ∪Q_n}.\\n`+\n      `At each finite n, R_n ≅ Z_p[[x_1,…,x_${n+1}]]/I_n and T_n has the same form.\\n`+\n      (n<6 ? 'Surjection R_n ↠ T_n; equality not yet forced.' :\n             'Limit: R_Σ ≅ T_Σ. Every Σ-ramified deformation of ρ̄ is modular.');\n  }\n  sl.oninput = draw; draw();"
           }
         },
         {

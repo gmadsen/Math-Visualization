@@ -829,7 +829,9 @@ window.MVKatexMacros={
     scaleOut.textContent = `s=${s.toFixed(2)}`;
     const K = baseShape(kind).map(v=>[v[0]*s, v[1]*s]);
     const Kpolar = polarVerts(K);
-    const cx = 320, cy = 170, scale = 70;
+    // K° grows like 1/s: shrink the drawing so the larger of K and K° stays within 140 px of the origin (the frame's half-height is 170).
+    const rMax = Math.max(...K.concat(Kpolar).map(v=>Math.hypot(v[0],v[1])));
+    const cx = 320, cy = 170, scale = Math.min(70, 140/rMax);
     svg.innerHTML = '';
     svg.appendChild(SVG('line',{x1:cx,y1:30,x2:cx,y2:310,stroke:'var(--line)','stroke-width':1}));
     svg.appendChild(SVG('line',{x1:60,y1:cy,x2:580,y2:cy,stroke:'var(--line)','stroke-width':1}));

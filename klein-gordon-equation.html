@@ -309,13 +309,14 @@ $$v_g \;=\; \frac{dE}{d|\vec p|} \;=\; \frac{|\vec p|}{\sqrt{|\vec p|^2+m^2}} \;
     const lx = SVG('text',{x:W-4,y:-6,'text-anchor':'end','font-size':11,fill:'var(--mute)'}); lx.textContent='p'; svg.appendChild(lx);
     const ly = SVG('text',{x:6,y:-H+12,'font-size':11,fill:'var(--mute)'}); ly.textContent='E'; svg.appendChild(ly);
     // hyperbolae E = ±√(p² + m²)  — define scales first so the light cone uses the same slope
-    const E_to_y = 50; // px per unit of E
+    // px per unit of E: the largest energy, √(3² + 2²) at both sliders' ends, reaches 115 px, inside the ±130 frame.
+    const E_to_y = 115/Math.sqrt(13);
     const p_to_x = W/3.0; // px per unit of p, since slider range is [-3,3]
     // light cone E = ±|p|, drawn with the same y/x scale as the hyperbolae so the curves' asymptotes match
     const cone_dy = W * (E_to_y / p_to_x);
     svg.appendChild(SVG('line',{x1:-W,y1: cone_dy,x2:W,y2:-cone_dy,stroke:'var(--yellow)','stroke-dasharray':'3 3','stroke-width':1,'stroke-opacity':.6}));
     svg.appendChild(SVG('line',{x1:-W,y1:-cone_dy,x2:W,y2: cone_dy,stroke:'var(--yellow)','stroke-dasharray':'3 3','stroke-width':1,'stroke-opacity':.6}));
-    const tly = SVG('text',{x:W-4,y:-cone_dy+14,'text-anchor':'end','font-size':10,fill:'var(--yellow)'}); tly.textContent='|E|=|p| (m=0)'; svg.appendChild(tly);
+    const tly = SVG('text',{x:W-4,y:-cone_dy+14,'text-anchor':'end','font-size':11,fill:'var(--yellow)'}); tly.textContent='|E| = |p| (m = 0)'; svg.appendChild(tly);
     const upPath = [], dnPath = [];
     for(let i=0;i<=200;i++){
       const pp = -3 + 6*i/200;

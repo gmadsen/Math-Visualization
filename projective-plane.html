@@ -235,11 +235,12 @@ A "point" of $\mathbb{P}^2$ is a 1-dimensional linear subspace of $K^3$. A "line
 (function(){
   const svg = $('#defn-svg'), out = $('#defn-out');
   const xR = $('#defn-x'), yR = $('#defn-y'), zR = $('#defn-z');
-  const cx = 310, cy = 150;
+  const cx = 310, cy = 155;
   // simple oblique projection of (X,Y,Z) -> screen
-  // axes: X right, Y up, Z down-left
+  // axes: X right, Y up, Z down-left; scaled by 0.72 so the point (X,Y,Z) and
+  // its label stay inside the frame at every slider corner.
   function P(X,Y,Z){
-    return [cx + X*1.6 - Z*0.7, cy - Y*1.4 + Z*0.4];
+    return [cx + 0.72*(X*1.6 - Z*0.7), cy + 0.72*(-Y*1.4 + Z*0.4)];
   }
   function render(){
     svg.innerHTML = '';
@@ -1061,8 +1062,12 @@ The chosen point $O = [0:1:0]$ is the identity of the group law on $C$. The full
     // mark the identity point O = (0,0) in this chart
     svg.appendChild(SVG('circle',{cx:ox, cy:oy, r:5, fill:'var(--yellow)', stroke:'#000','stroke-width':1}));
     const tx = SVG('text',{x:ox+8,y:oy-6,'font-size':12,fill:'var(--yellow)'});
-    tx.textContent = 'O = (0,0)  ←  was at infinity in U_Z';
+    tx.textContent = 'O = (0,0)';
     svg.appendChild(tx);
+    // Second line: the panel is only 320 wide.
+    const tx2 = SVG('text',{x:ox+8,y:oy+14,'font-size':11,fill:'var(--yellow)'});
+    tx2.textContent = '(at infinity in the chart Z ≠ 0)';
+    svg.appendChild(tx2);
     // axis labels
     const lx = SVG('text',{x:W-10,y:oy-4,'text-anchor':'end','font-size':11,fill:'var(--mute)'}); lx.textContent='u = X/Y'; svg.appendChild(lx);
     const ly = SVG('text',{x:ox+4,y:12,'font-size':11,fill:'var(--mute)'}); ly.textContent='t = Z/Y'; svg.appendChild(ly);

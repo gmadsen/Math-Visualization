@@ -668,7 +668,8 @@ window.MVKatexMacros={
   const svg=$('#lv-svg'), out=$('#lv-out');
   const W=720, H=360, MT=20, MB=40;
   // two panels: left phase, right time-series
-  const PWL=340, PWR=320, PWGap=20, ML=50;
+  // The right panel ends at x = 700: ML + PWL + PWGap + 30 + PWR (with PWR = 320 it ran to 760).
+  const PWL=340, PWR=260, PWGap=20, ML=50;
   function rk4(f, x0, y0, dt, n){
     const xs=[x0], ys=[y0];
     let x=x0, y=y0;

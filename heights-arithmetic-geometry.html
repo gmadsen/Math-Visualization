@@ -406,7 +406,8 @@ This is the volume of the Mordell–Weil lattice, and it is one of the factors i
     const ay = SVG('line',{x1:padL,y1:padT,x2:padL,y2:H0-padB,stroke:'var(--line)','stroke-width':1});
     svg.appendChild(ax); svg.appendChild(ay);
     // y-scale: 0..h0*2
-    const yMax = Math.max(h0*2.0, 0.1);
+    // |eps| ≤ w, so the n = 1 bar can reach h0 + w: include it, or a small h0 with a large w runs the bar out of the frame.
+    const yMax = Math.max(h0*2.0, (h0 + w)*1.05, 0.1);
     const yScale = v => (H0 - padB) - (v/yMax) * plotH;
     // y=h0 line (target)
     const target = SVG('line',{x1:padL,y1:yScale(h0),x2:W0-padR,y2:yScale(h0),

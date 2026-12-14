@@ -706,7 +706,7 @@ $$P(s) \cdot f^{s+1} \;=\; b(s) \cdot f^s$$
     t = SVG('text',{x:mxp + 12*Math.cos(phi), y:myp - 12*Math.sin(phi) + 4,
       'text-anchor': Math.cos(phi) > 0.3 ? 'start' : (Math.cos(phi) < -0.3 ? 'end' : 'middle'),
       'font-size':11, fill:'var(--yellow)'});
-    t.textContent = `e^{2πi·${alpha.toFixed(2)}}`; svg.appendChild(t);
+    t.textContent = 'exp(2πiα)'; svg.appendChild(t); // α's value is in the readout; with it the label ran off the frame
 
     // readouts
     const phaseDeg = ((phi * 180/Math.PI) % 360 + 360) % 360;

@@ -97,7 +97,7 @@ Codes meeting this bound with equality are <strong>maximum distance separable</s
     <label>min distance $d$<input id="dist-d" type="range" min="1" max="15" step="1" value="3"></label>
     <span id="dist-d-out" class="pill">d=3</span>
   </div>
-  <svg id="dist-svg" viewBox="0 0 640 220" width="100%" height="220" aria-label="ball-packing schematic" role="img"></svg>
+  <svg id="dist-svg" viewBox="0 0 640 360" width="100%" height="360" aria-label="ball-packing schematic" role="img"></svg>
   <div class="readout" id="dist-out"></div>
 </div>
 <script>
@@ -117,7 +117,8 @@ Codes meeting this bound with equality are <strong>maximum distance separable</s
     dOut.textContent='d='+d;
     dIn.max=String(n);
     svg.innerHTML='';
-    const cx1=170, cx2=470, cy=110;
+    // Tall enough for the largest ball (R = 130) with its labels above and below.
+    const cx1=170, cx2=470, cy=170;
     // radius scaled by pixel-units
     const Rmax=130, R = Math.min(Rmax, 18*Math.max(t,0)+8);
     const sep = Math.hypot(cx2-cx1,0);
@@ -277,7 +278,7 @@ Codes meeting this bound with equality are <strong>maximum distance separable</s
 
 <div class="widget" id="w-hamming">
   <div class="hd"><div class="ttl">$[7,4,3]$ Hamming code &mdash; click to flip a bit</div><div class="hint">parity bits at positions 1,2,4; syndrome = binary index of flip</div></div>
-  <svg id="ham-svg" viewBox="0 0 640 260" width="100%" height="260" aria-label="seven-bit Hamming codeword with parity-bit Venn diagram" role="group"></svg>
+  <svg id="ham-svg" viewBox="0 -32 640 292" width="100%" height="292" aria-label="seven-bit Hamming codeword with parity-bit Venn diagram" role="group"></svg>
   <div id="ham-out" class="readout">— click a bit cell —</div>
   <div class="row" style="margin-top:.4rem">
     <button id="ham-reset">reset codeword</button>
@@ -321,7 +322,8 @@ Codes meeting this bound with equality are <strong>maximum distance separable</s
     // labels for which row
     const L1=SVG('text',{x:135,y:140,'font-size':11,fill:'var(--cyan)','text-anchor':'middle'}); L1.textContent='s₁ (bit-0)'; svg.appendChild(L1);
     const L2=SVG('text',{x:430,y:140,'font-size':11,fill:'var(--yellow)','text-anchor':'middle'}); L2.textContent='s₂ (bit-1)'; svg.appendChild(L2);
-    const L3=SVG('text',{x:280,y:-10+10,'font-size':11,fill:'var(--pink)','text-anchor':'middle'}); L3.textContent='s₃ (bit-2)'; svg.appendChild(L3);
+    // The s₃ circle reaches y = −10, so the frame starts at −32 to hold it and this label.
+    const L3=SVG('text',{x:280,y:-16,'font-size':11,fill:'var(--pink)','text-anchor':'middle'}); L3.textContent='s₃ (bit-2)'; svg.appendChild(L3);
     // bit positions (pixel placement inside Venn regions): 1..7 by binary index
     // pos i ∈ regions whose bit is set in i
     // 1 (001): only s1     -> in c1 only

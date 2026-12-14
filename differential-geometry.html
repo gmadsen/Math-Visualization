@@ -199,9 +199,12 @@ The matrix is skew-symmetric because $(T,N,B)$ is orthonormal. Curvature $\kappa
 (function(){
   const svg = $('#pc-svg'), pick = $('#pc-pick'), tSlider = $('#pc-t'),
         tVal = $('#pc-tval'), out = $('#pc-out');
-  const W=520,H=360, cx=0, cy=0, sc=90;
-  function tx(x){return x*sc}
-  function ty(y){return -y*sc}
+  const W=520,H=360;
+  // Scale and centre are fitted to the chosen curve in draw(), so the cycloid
+  // (4π wide) fits the frame as well as the unit circle does.
+  let sc=90, ox=0, oy=0;
+  function tx(x){return (x-ox)*sc}
+  function ty(y){return -(y-oy)*sc}
   const CURVES = {
     circle: {
       tMin:0, tMax:2*Math.PI,
@@ -288,14 +291,18 @@ The matrix is skew-symmetric because $(T,N,B)$ is orthonormal. Curvature $\kappa
     const c = CURVES[key];
     const tFrac = +tSlider.value / 1000;
     const t = c.tMin + (c.tMax-c.tMin)*tFrac;
+    // Fit: the curve's box plus room for the T and N arrows and their labels.
+    const [bx0,bx1,by0,by1] = curveBox(key);
+    sc = Math.min(90, (W-180)/Math.max(bx1-bx0,1e-6), (H-160)/Math.max(by1-by0,1e-6));
+    ox = (bx0+bx1)/2; oy = (by0+by1)/2;
+    const gx0 = Math.floor(ox - W/2/sc), gx1 = Math.ceil(ox + W/2/sc);
+    const gy0 = Math.floor(oy - H/2/sc), gy1 = Math.ceil(oy + H/2/sc);
 
     // background grid
-    for(let i=-3;i<=3;i++){
-      svg.appendChild(SVG('line',{x1:tx(i),y1:ty(-3),x2:tx(i),y2:ty(3),stroke:'#1a2030','stroke-width':0.5}));
-      svg.appendChild(SVG('line',{x1:tx(-3),y1:ty(i),x2:tx(3),y2:ty(i),stroke:'#1a2030','stroke-width':0.5}));
-    }
-    svg.appendChild(SVG('line',{x1:tx(-3),y1:ty(0),x2:tx(3),y2:ty(0),stroke:'#2a3242'}));
-    svg.appendChild(SVG('line',{x1:tx(0),y1:ty(-3),x2:tx(0),y2:ty(3),stroke:'#2a3242'}));
+    for(let i=gx0;i<=gx1;i++) svg.appendChild(SVG('line',{x1:tx(i),y1:-H/2,x2:tx(i),y2:H/2,stroke:'#1a2030','stroke-width':0.5}));
+    for(let i=gy0;i<=gy1;i++) svg.appendChild(SVG('line',{x1:-W/2,y1:ty(i),x2:W/2,y2:ty(i),stroke:'#1a2030','stroke-width':0.5}));
+    svg.appendChild(SVG('line',{x1:-W/2,y1:ty(0),x2:W/2,y2:ty(0),stroke:'#2a3242'}));
+    svg.appendChild(SVG('line',{x1:tx(0),y1:-H/2,x2:tx(0),y2:H/2,stroke:'#2a3242'}));
 
     // trace curve
     const N = 400;
@@ -328,19 +335,23 @@ The matrix is skew-symmetric because $(T,N,B)$ is orthonormal. Curvature $\kappa
         cx:tx(center[0]),cy:ty(center[1]),r:r*sc,
         fill:'none',stroke:'var(--blue)','stroke-width':1.2,'stroke-opacity':0.8,'stroke-dasharray':'4 3'
       }));
-      svg.appendChild(SVG('circle',{cx:tx(center[0]),cy:ty(center[1]),r:2.5,fill:'var(--blue)'}));
+      // The centre dot only when it is in the frame; the dashed arc still shows the circle.
+      if(Math.abs(tx(center[0])) < W/2-4 && Math.abs(ty(center[1])) < H/2-4)
+        svg.appendChild(SVG('circle',{cx:tx(center[0]),cy:ty(center[1]),r:2.5,fill:'var(--blue)'}));
     }
+    // Arrow lengths fixed in pixels (63 and 45 at the default scale).
+    const aT = 63/sc, aN = 45/sc;
 
     // tangent arrow (yellow)
-    drawArrow(svg, [tx(p[0]),ty(p[1])], [tx(p[0]+T[0]*0.7), ty(p[1]+T[1]*0.7)],
+    drawArrow(svg, [tx(p[0]),ty(p[1])], [tx(p[0]+T[0]*aT), ty(p[1]+T[1]*aT)],
       {color:'var(--yellow)', markerId:'pc-T', width:2.2, pad2:6});
-    svg.appendChild(SVG('text',{x:tx(p[0]+T[0]*0.75)+4, y:ty(p[1]+T[1]*0.75)-4,
+    svg.appendChild(SVG('text',{x:tx(p[0]+T[0]*aT*1.07)+4, y:ty(p[1]+T[1]*aT*1.07)-4,
       fill:'var(--yellow)', 'font-size':14, 'font-style':'italic','font-weight':600})).textContent='T';
 
     // normal arrow (green) — in direction of curvature
-    drawArrow(svg, [tx(p[0]),ty(p[1])], [tx(p[0]+sign*N2[0]*0.5), ty(p[1]+sign*N2[1]*0.5)],
+    drawArrow(svg, [tx(p[0]),ty(p[1])], [tx(p[0]+sign*N2[0]*aN), ty(p[1]+sign*N2[1]*aN)],
       {color:'var(--green)', markerId:'pc-N', width:2.2, pad2:6});
-    svg.appendChild(SVG('text',{x:tx(p[0]+sign*N2[0]*0.55)+4, y:ty(p[1]+sign*N2[1]*0.55)-4,
+    svg.appendChild(SVG('text',{x:tx(p[0]+sign*N2[0]*aN*1.1)+4, y:ty(p[1]+sign*N2[1]*aN*1.1)-4,
       fill:'var(--green)', 'font-size':14, 'font-style':'italic','font-weight':600})).textContent='N';
 
     // point
@@ -440,7 +451,9 @@ The matrix is skew-symmetric because $(T,N,B)$ is orthonormal. Curvature $\kappa
       pts.push(proj3(c.g(u), yaw, pitch));
     }
     let xmin=Infinity,xmax=-Infinity,ymin=Infinity,ymax=-Infinity;
-    for(const [x,y] of pts){
+    // The fit includes the length-2 axes, whose tips (and x, y, z labels) left the frame for small curves.
+    const axisTips = [[0,0,0],[2,0,0],[0,2,0],[0,0,2]].map(v => proj3(v, yaw, pitch));
+    for(const [x,y] of pts.concat(axisTips)){
       xmin=Math.min(xmin,x); xmax=Math.max(xmax,x);
       ymin=Math.min(ymin,y); ymax=Math.max(ymax,y);
     }

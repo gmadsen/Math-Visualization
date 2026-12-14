@@ -683,7 +683,8 @@ $$\tilde X^j = \frac{\partial y^j}{\partial x^i}\,X^i.$$
 
   function draw(){
     svg.innerHTML = '';
-    const cx=410, cy=200, S=80;
+    // cy leaves room above for the z-axis (to z = 3) and its label.
+    const cx=410, cy=268, S=80;
     // axes (3D)
     function line(a,b,col,dash){
       const A = toPix(proj(...a), cx, cy, S);
@@ -763,16 +764,13 @@ $$\tilde X^j = \frac{\partial y^j}{\partial x^i}\,X^i.$$
     drawArrow(svg, pPix, vEnd, {color:'var(--yellow)',markerId:'tg-vel',width:2.4,pad1:4,pad2:8,label:"(1,0,0) = γ'(0)"});
 
     // side panel: list curves + derivatives
-    const rx=680;
+    const rx=20;
     const lines = [
-      'γ₁\'(0) = (1, 0, 0)',
-      'γ₂\'(0) = (cos 0, 0, 2·sin 0·cos 0) = (1, 0, 0)',
-      'γ₃\'(0) = (sec²0, 0, 2·tan 0·sec²0) = (1, 0, 0)',
-      '',
-      'All three represent the same [γ] ∈ T_p M.'
+      'γ₁′(0) = γ₂′(0) = γ₃′(0)',
+      '= (1, 0, 0)',
     ];
     lines.forEach((s,i)=>{
-      const t = SVG('text',{x:rx,y:30+i*18,'font-size':11,fill:'var(--mute)','font-family':'ui-monospace,monospace'});
+      const t = SVG('text',{x:rx,y:30+i*18,'font-size':12,fill:'var(--mute)'});
       t.textContent = s; svg.appendChild(t);
     });
 
@@ -958,8 +956,6 @@ $$X = X^i(x)\,\frac{\partial}{\partial x^i},$$
       '',
       'Number of zeros: '+F.zeros.length,
       'χ(S²) = 2 (Poincaré–Hopf)',
-      '',
-      F.info
     ];
     lines.forEach((s,i)=>{
       const t = SVG('text',{x:590,y:40+i*20,'font-size':12,fill:'var(--mute)'});
@@ -1120,15 +1116,27 @@ $$X_p = \frac{d}{dt}\bigg|_{t=0}\Phi_t(p) \in T_pM.$$
     const [ux, uy] = F.phi(t, p0[0], p0[1]);
     if(isFinite(ux) && isFinite(uy)){
       const pNow = [cx + ux*S, cy - uy*S];
-      svg.appendChild(SVG('circle',{cx:pNow[0], cy:pNow[1], r:5.5, fill:'var(--pink)', stroke:'#111','stroke-width':1}));
-      const tn = SVG('text',{x:pNow[0]+8, y:pNow[1]+4, 'font-size':12, fill:'var(--pink)'}); tn.textContent='Φₜ(p)'; svg.appendChild(tn);
+      // Past the plot box (the saddle and blow-up flows leave it fast), the dot
+      // waits hollow at the box edge in the direction it left.
+      const q = [Math.max(dx+6, Math.min(dx+dw-6, pNow[0])), Math.max(dy+6, Math.min(dy+dh-6, pNow[1]))];
+      const inside = q[0] === pNow[0] && q[1] === pNow[1];
+      svg.appendChild(SVG('circle',{cx:q[0], cy:q[1], r:5.5, fill:inside ? 'var(--pink)' : 'none', stroke:inside ? '#111' : 'var(--pink)','stroke-width':inside ? 1 : 2}));
+      const right = q[0] > cx;
+      const tn = SVG('text',{x:q[0] + (right ? -9 : 9), y:q[1] + (q[1] > cy ? -9 : 16), 'font-size':12, fill:'var(--pink)', 'text-anchor': right ? 'end' : 'start'});
+      tn.textContent = inside ? 'Φₜ(p)' : 'Φₜ(p) is off the plot'; svg.appendChild(tn);
     }
     // side text
     const rx = 540;
-    const infoLines = F.info.split('. ');
+    // Word-wrapped to the 270 units right of the plot box.
+    const infoLines = [];
+    for(const word of F.info.split(' ')){
+      const last = infoLines[infoLines.length-1];
+      if(last !== undefined && (last + ' ' + word).length <= 38) infoLines[infoLines.length-1] = last + ' ' + word;
+      else infoLines.push(word);
+    }
     infoLines.forEach((s,i)=>{
       const tt = SVG('text',{x:rx, y:40+i*20, 'font-size':12, fill:'var(--mute)'});
-      tt.textContent = s.trim() + (i<infoLines.length-1 ? '.' : '');
+      tt.textContent = s;
       svg.appendChild(tt);
     });
     out.textContent =
@@ -1223,7 +1231,9 @@ $$\Phi^{-Y}_t\circ\Phi^{-X}_t\circ\Phi^Y_t\circ\Phi^X_t(p) \;=\; p + t^2\,[X,Y]_
     const t = +tSl.value / 50; // t in [0.1, 1.9]
     const dx=60, dy=30, dw=440, dh=300;
     svg.appendChild(SVG('rect',{x:dx,y:dy,width:dw,height:dh,fill:'var(--bg)',stroke:'var(--line)',rx:6}));
-    const cx=dx+dw/2, cy=dy+dh/2, S=70;
+    // The loop's endpoint rises to y = 0.3 + t² ≈ 3.9 at t = 1.9, so the origin
+    // sits low in the box and the scale is 60: every reachable point stays inside.
+    const cx=dx+dw/2, cy=dy+dh-40, S=60;
     svg.appendChild(SVG('line',{x1:dx,y1:cy,x2:dx+dw,y2:cy,stroke:'var(--line)'}));
     svg.appendChild(SVG('line',{x1:cx,y1:dy,x2:cx,y2:dy+dh,stroke:'var(--line)'}));
     const lx = SVG('text',{x:dx+dw-10,y:cy-6,'font-size':11,fill:'var(--mute)','text-anchor':'end'}); lx.textContent='x'; svg.appendChild(lx);
@@ -1231,7 +1241,7 @@ $$\Phi^{-Y}_t\circ\Phi^{-X}_t\circ\Phi^Y_t\circ\Phi^X_t(p) \;=\; p + t^2\,[X,Y]_
 
     // Background Y = (0, x): vertical arrows with length prop. to x
     for(let xg=-2; xg<=2.01; xg+=0.4){
-      for(let yg=-1.5; yg<=1.5; yg+=0.4){
+      for(let yg=-0.5; yg<=4.1; yg+=0.4){
         const a = [cx + xg*S, cy - yg*S];
         const b = [a[0], a[1] - xg*S*0.2];
         if(Math.abs(xg)<0.02) continue;
@@ -1510,7 +1520,13 @@ $$b(x) = \begin{cases} e^{-1/(1-\|x\|^2)} & \|x\|<1,\\ 0 & \|x\|\ge 1,\end{cases
       const d = xs.map((x,i)=> (i?'L':'M')+X(x)+' '+Y(rho[k][i])).join(' ');
       svg.appendChild(SVG('path',{d, fill:'none', stroke:cols[k], 'stroke-width':1.8, opacity:0.9}));
       // tick at centre
-      svg.appendChild(SVG('line',{x1:X(cs[k]), y1:Y(0)+3, x2:X(cs[k]), y2:Y(0)-3, stroke:cols[k], 'stroke-width':2}));
+      // A centre past the plotted window (|c| > 2) is shown as a triangle at the edge pointing to it.
+      if(Math.abs(cs[k]) <= xmax){
+        svg.appendChild(SVG('line',{x1:X(cs[k]), y1:Y(0)+3, x2:X(cs[k]), y2:Y(0)-3, stroke:cols[k], 'stroke-width':2}));
+      } else {
+        const ex = cs[k] > 0 ? X(xmax) - 2 : X(xmin) + 2, s = cs[k] > 0 ? 1 : -1, ey = Y(0) - 8 - 9*k;
+        svg.appendChild(SVG('path',{d:`M${ex} ${ey} l${-8*s} -5 l0 10 z`, fill:cols[k]}));
+      }
     }
     // Draw sum
     const dsum = xs.map((x,i)=> (i?'L':'M')+X(x)+' '+Y(sumRho[i])).join(' ');

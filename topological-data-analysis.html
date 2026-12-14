@@ -579,7 +579,7 @@ window.MVKatexMacros={
     // H0: finite bars sorted by length desc, plus the one essential class
     const h0=pairs.filter(function(p){return p.dim===0;}).sort(function(a,b2){return (b2.e-b2.b)-(a.e-a.b);});
     const h1=pairs.filter(function(p){return p.dim===1 && p.e-p.b>1;}).sort(function(a,b2){return (b2.e-b2.b)-(a.e-a.b);});
-    var y=BY0+26; label(BX0+4, y-9, 'H\u2080 (components) \u2014 the top bar never dies (one component survives forever)', 'var(--cyan)');
+    var y=BY0+26; label(BX0+4, y-9, 'H\u2080 (components): the top bar never dies', 'var(--cyan)');
     bar(y, 0, 0, 'var(--cyan)', true); y+=14;             // the essential class: one component forever
     for(var i=0;i<h0.length;i++){ bar(y, h0[i].b, h0[i].e, 'var(--cyan)', false); y+=14; }
     y+=16; label(BX0+4, y-9, 'H\u2081 (loops)', 'var(--violet)');

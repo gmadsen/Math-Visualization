@@ -54,7 +54,7 @@ export function renderScript(params) {
     `    return z;\n` +
     `  }\n` +
     `  function absf(kind, x, y){ var w=f(kind,[x,y]); return Math.hypot(w[0],w[1]); }\n` +
-    `  var CX=200, CY=140, Rpx=110; // disk centre + pixel radius\n` +
+    `  var CX=200, CY=134, Rpx=106; // disk centre + pixel radius; leaves room for the caption under the disk\n` +
     `  function draw(){\n` +
     `    var g = byId[sel.value] || FNS[0];\n` +
     `    while(svg.firstChild) svg.removeChild(svg.firstChild);\n` +
@@ -71,7 +71,7 @@ export function renderScript(params) {
     `    var mx=Math.cos(bestTh), my=Math.sin(bestTh);\n` +
     `    svg.appendChild(mk('circle', {cx:CX+mx*Rpx, cy:CY-my*Rpx, r:5, fill:'var(--yellow)'}));\n` +
     `    svg.appendChild(mk('text', {x:CX+mx*Rpx+8, y:CY-my*Rpx+4, 'font-size':10, fill:'var(--yellow)'}, 'max |f|'));\n` +
-    `    svg.appendChild(mk('text', {x:CX, y:CY+Rpx+22, 'text-anchor':'middle', 'font-size':10, fill:'var(--mute)', 'font-style':'italic'}, 'brighter = larger |f|'));\n` +
+    `    svg.appendChild(mk('text', {x:CX, y:CY+Rpx+22, 'text-anchor':'middle', 'font-size':11, fill:'var(--mute)', 'font-style':'italic'}, 'brighter = larger |f|'));\n` +
     `    var lines = [];\n` +
     `    lines.push('max |f| over the closed disk = ' + maxAbs.toFixed(3) + ', attained on the boundary at z = e^{i·' + bestTh.toFixed(2) + '}.');\n` +
     `    lines.push('largest |f| in the interior (|z| ≤ 0.92) = ' + intMax.toFixed(3) + '  <  ' + maxAbs.toFixed(3) + '.');\n` +

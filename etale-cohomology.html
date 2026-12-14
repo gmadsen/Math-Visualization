@@ -800,7 +800,7 @@ $$H^i_{\text{ét}}(X_{\bar K},\mathbb{Q}_p)\otimes_{\mathbb{Q}_p}B_{\text{cris}}
       </select>
     </label>
   </div>
-  <svg id="cm-svg" viewBox="0 0 560 200" width="560" height="200" role="img" aria-label="Pick a geometry, watch the cohomologies line up"></svg>
+  <svg id="cm-svg" viewBox="0 0 760 200" width="760" height="200" role="img" aria-label="Pick a geometry, watch the cohomologies line up"></svg>
   <div class="readout" id="cm-out"></div>
 </div><script>
 (function(){
@@ -829,16 +829,17 @@ $$H^i_{\text{ét}}(X_{\bar K},\mathbb{Q}_p)\otimes_{\mathbb{Q}_p}B_{\text{cris}}
   };
   function render(){
     const d=data[sel.value]; svg.innerHTML='';
-    const W=170,H=60,gap=18,y=60;
+    // Boxes wide enough for the longest theory name (~210 units at 12 px).
+    const W=220,H=60,gap=24,y=60;
     d.theories.forEach((t,i)=>{ const x=30+i*(W+gap);
       svg.appendChild(SVG('rect',{x,y,width:W,height:H,rx:8,fill:t.col,opacity:0.18,stroke:t.col,'stroke-width':1.4}));
-      const tx=SVG('text',{x:x+W/2,y:y+H/2+5,'text-anchor':'middle','font-size':13,fill:'var(--ink)'}); tx.textContent=t.name; svg.appendChild(tx);
+      const tx=SVG('text',{x:x+W/2,y:y+H/2+5,'text-anchor':'middle','font-size':12,fill:'var(--ink)'}); tx.textContent=t.name; svg.appendChild(tx);
       if(i<d.theories.length-1){
         svg.appendChild(SVG('text',{x:x+W+gap/2,y:y+H/2+5,'text-anchor':'middle','font-size':18,fill:'var(--mute)'})).textContent='≅*';
       }
     });
-    const hd=SVG('text',{x:280,y:30,'text-anchor':'middle','font-size':13,fill:'var(--ink)','font-weight':600}); hd.textContent=d.title; svg.appendChild(hd);
-    const ft=SVG('text',{x:280,y:160,'text-anchor':'middle','font-size':12,fill:'var(--mute)'}); ft.textContent='≅* = after tensoring to a common coefficient field'; svg.appendChild(ft);
+    const hd=SVG('text',{x:380,y:30,'text-anchor':'middle','font-size':13,fill:'var(--ink)','font-weight':600}); hd.textContent=d.title; svg.appendChild(hd);
+    const ft=SVG('text',{x:380,y:160,'text-anchor':'middle','font-size':12,fill:'var(--mute)'}); ft.textContent='≅* = after tensoring to a common coefficient field'; svg.appendChild(ft);
     out.textContent = d.note;
   }
   sel.addEventListener('change',render); render();

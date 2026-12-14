@@ -418,7 +418,8 @@ $$ f(a+h) = f(a) + L(h) + r(h),\quad \text{with}\quad \frac{|r(h)|}{|h|}\to 0 \t
   const svg=$('#mvt-svg'), out=$('#mvt-out');
   const sa=$('#mvt-a'), la=$('#mvt-aval'), fn=$('#mvt-fn');
   const W=640,H=340,pl=40,pr=20,pt=20,pb=40;
-  const xmin=0, xmax=3, ymin=-1.6, ymax=1.6;
+  // ymin/ymax are set per function in render(): e^(x/2) − 1 reaches 3.5 at x = 3, past a fixed ±1.6.
+  const xmin=0, xmax=3; let ymin=-1.6, ymax=1.6;
   function X(v){ return pl + (v-xmin)/(xmax-xmin)*(W-pl-pr); }
   function Y(v){ return H-pb - (v-ymin)/(ymax-ymin)*(H-pt-pb); }
   const FNS = {
@@ -430,6 +431,8 @@ $$ f(a+h) = f(a) + L(h) + r(h),\quad \text{with}\quad \frac{|r(h)|}{|h|}\to 0 \t
     while(svg.firstChild) svg.removeChild(svg.firstChild);
     const a=+sa.value; la.textContent=`a = ${a.toFixed(2)}`;
     const F=FNS[fn.value];
+    ymin=-1.6; ymax=1.6;
+    for(let i=0;i<=60;i++){ const v=F.f(xmin+(xmax-xmin)*i/60); ymin=Math.min(ymin,v-0.2); ymax=Math.max(ymax,v+0.2); }
     // axes
     svg.appendChild(SVG('line',{x1:pl,y1:Y(0),x2:W-pr,y2:Y(0),stroke:'var(--line)'}));
     svg.appendChild(SVG('line',{x1:X(0),y1:pt,x2:X(0),y2:H-pb,stroke:'var(--line)'}));
@@ -1203,6 +1206,9 @@ $$ F(x, g(x)) = 0, \qquad g(a)=b. $$
     let msg;
     if(y0===null || !Number.isFinite(y0) || (fn.value==='circle' && Math.abs(x0)>1)){
       msg = `cannot solve F(x₀, y) = 0 near this branch/point.`;
+    } else if(y0<ymin || y0>ymax){
+      // Newton can land on a root outside the plotted window; report it rather than draw off the figure.
+      msg = `F(x₀, y) = 0 at y₀ = ${y0.toFixed(2)}, outside the plotted window.`;
     } else {
       svg.appendChild(SVG('circle',{cx:X(x0),cy:Y(y0),r:5,fill:'var(--yellow)',stroke:'var(--bg)','stroke-width':1.2}));
       // tangent slope via implicit diff: dy/dx = -Fx/Fy
@@ -1212,7 +1218,8 @@ $$ F(x, g(x)) = 0, \qquad g(a)=b. $$
       } else {
         const slope=-fx/fy;
         // draw a short tangent segment
-        const dx=0.4;
+        // Length 0.4 along the tangent at most in either direction, so a steep tangent stays in the frame.
+        const dx=Math.min(0.4, 0.4/Math.max(Math.abs(slope),1e-9));
         svg.appendChild(SVG('line',{
           x1:X(x0-dx), y1:Y(y0-slope*dx), x2:X(x0+dx), y2:Y(y0+slope*dx),
           stroke:'var(--yellow)','stroke-width':2}));
@@ -1698,7 +1705,11 @@ $$ \frac{1}{R} = \limsup_{n\to\infty} |c_n|^{1/n}. $$
     const F = FNS[fn.value];
     const x = +sx.value; xL.textContent = `x = ${x.toFixed(2)}`;
     const xmin=0, xmax=3;
-    const ymin = Math.min(0, -F.ymax*0.05);
+    // Both panels' y-ranges come from the sampled values: cos t goes negative and sin x peaks inside [0, 3],
+    // so endpoint-based ranges put the curve and the marker off the figure.
+    let fLo=0, FLo=0, FHi=0;
+    for(let i=0;i<=120;i++){ const t=xmin+(xmax-xmin)*i/120; fLo=Math.min(fLo,F.f(t)); FLo=Math.min(FLo,F.F(t)); FHi=Math.max(FHi,F.F(t)); }
+    const ymin = Math.min(-F.ymax*0.05, fLo*1.05);
     const ymax = F.ymax;
     // left panel
     const leftW = midX - pl - 4;
@@ -1707,7 +1718,7 @@ $$ \frac{1}{R} = \limsup_{n\to\infty} |c_n|^{1/n}. $$
     function YL(v){ return H-pb - (v-ymin)/(ymax-ymin) * (H-pt-pb); }
     function XR(v){ return midX + 4 + (v-xmin)/(xmax-xmin) * rightW; }
     function YR(v){
-      const FM = F.F(xmax), Fm = Math.min(0, F.F(xmin)) - Math.abs(F.F(xmax))*0.05;
+      const FM = FHi*1.05, Fm = FLo - (FHi-FLo)*0.05;
       return H-pb - (v-Fm)/(FM-Fm) * (H-pt-pb);
     }
     // left axes

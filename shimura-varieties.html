@@ -413,7 +413,9 @@ is the moduli space of principally polarized abelian $g$-folds with full level-$
     const pY = (H-30) - (y2/3)*(H-60);
     const inside = det > 0;
     svg.appendChild(SVG("circle",{cx:pX,cy:pY,r:7,fill: inside?"var(--green)":"var(--pink)",stroke:"#000","stroke-width":1.2}));
-    const lbl = SVG("text",{x:pX+10,y:pY-6,"font-size":12,fill:"var(--ink)"});
+    // The label grows leftward once the point is in the right part of the plot.
+    const flip = pX > W - 230;
+    const lbl = SVG("text",{x:flip ? pX-10 : pX+10,y:pY-6,"font-size":12,fill:"var(--ink)","text-anchor":flip ? "end" : "start"});
     lbl.textContent = `(Im τ₁, Im τ₂) = (${y1.toFixed(2)}, ${y2.toFixed(2)})`; svg.appendChild(lbl);
     // axis labels
     const lx = SVG("text",{x:W-50,y:cy-8,"font-size":12,fill:"var(--mute)"}); lx.textContent="Im τ₁"; svg.appendChild(lx);

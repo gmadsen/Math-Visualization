@@ -487,7 +487,8 @@ $$ \beta_S(n) \;=\; \#\, B_n. $$
     svg.appendChild(SVG("line",{x1:margin,y1:margin,x2:margin,y2:h-margin,stroke:"var(--line)"}));
     const xl = SVG("text",{x:w-margin,y:h-margin+18,"text-anchor":"end","font-size":11,fill:"var(--mute)"});
     xl.textContent = "n"; svg.appendChild(xl);
-    const yl = SVG("text",{x:margin-6,y:margin,"text-anchor":"end","font-size":11,fill:"var(--mute)"});
+    // Inside the axis corner: the left margin is too narrow for "log β(n)".
+    const yl = SVG("text",{x:margin+6,y:margin+4,"font-size":11,fill:"var(--mute)"});
     yl.textContent = logmode ? "log β(n)" : "β(n)"; svg.appendChild(yl);
 
     // legend + curves

@@ -144,6 +144,7 @@ Ergodicity is delicate (KAM theory shows that integrable Hamiltonians are <em>no
   const slider = document.getElementById('phase-E');
   const lbl = document.getElementById('phase-Eval');
   const omega = 1.0;
+  const PX = 50;   // px per unit: the E = 3 shell (radius √6) then stays inside the 260-high frame
   function render(){
     const E = parseFloat(slider.value);
     lbl.textContent = E.toFixed(2);
@@ -156,14 +157,14 @@ Ergodicity is delicate (KAM theory shows that integrable Hamiltonians are <em>no
     // draw a few faint shells (constant energy contours)
     for(let k=1; k<=5; k++){
       const Ek = k*0.5;
-      const a = 60*Math.sqrt(2*Ek/omega/omega);
-      const b = 60*Math.sqrt(2*Ek);
+      const a = PX*Math.sqrt(2*Ek/omega/omega);
+      const b = PX*Math.sqrt(2*Ek);
       svg.appendChild(SVG('ellipse',{cx:0,cy:0,rx:a,ry:b,
         fill:'none',stroke:'var(--line)','stroke-width':0.7}));
     }
     // active shell (energy E) highlighted
-    const a0 = 60*Math.sqrt(2*E/omega/omega);
-    const b0 = 60*Math.sqrt(2*E);
+    const a0 = PX*Math.sqrt(2*E/omega/omega);
+    const b0 = PX*Math.sqrt(2*E);
     svg.appendChild(SVG('ellipse',{cx:0,cy:0,rx:a0,ry:b0,
       fill:'rgba(255,216,102,0.10)',stroke:'var(--yellow)','stroke-width':2.2}));
     // 12 evenly spaced points on the active shell — uniform in the angle parameter
