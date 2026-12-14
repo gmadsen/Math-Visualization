@@ -281,6 +281,8 @@ function renderHead(doc, ctx, bodyText, isTourStop) {
     // No-op unless the reader arrived through a tour; only stop pages need it.
     ...(isTourStop ? ['<script defer src="./js/tour-banner.js"></script>'] : []),
     '<script src="./js/display-prefs.js"></script>',
+    // Narrow screens only: widens figures whose labels would be illegible (W6).
+    '<script src="./js/figure-fit.js" defer></script>',
     '</head>',
   ];
   return lines.join('\n') + '\n';

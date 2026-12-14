@@ -59,6 +59,7 @@ window.MVKatexMacros={
 <script src="./quizzes/projective-plane.js"></script>
 <script src="./js/sidetoc.js"></script>
 <script src="./js/display-prefs.js"></script>
+<script src="./js/figure-fit.js" defer></script>
 </head>
 <body data-section="algebraic-geometry">
 <script src="./js/page-helpers.js"></script>
@@ -952,7 +953,8 @@ For instance $[0,1;2,3] = \dfrac{(-2)(-2)}{(-3)(-1)} = \dfrac{4}{3}$. The cross-
     if(!pinned) h.addEventListener('pointerdown',function(ev){ ev.preventDefault(); drag=p; h.style.cursor='grabbing'; try{h.setPointerCapture(ev.pointerId);}catch(e){} });
   });
   window.addEventListener('pointermove',function(ev){ if(!drag) return; const q=toSvg(ev); if(!drag.lockX)drag.x=q.x; if(!drag.lockY)drag.y=q.y; clampPt(drag); render(); });
-  window.addEventListener('pointerup',function(){ drag=null; for(const o of handles) if(!(o.p.lockX&&o.p.lockY)) o.h.style.cursor='grab'; });
+  function endDrag(){ drag=null; for(const o of handles) if(!(o.p.lockX&&o.p.lockY)) o.h.style.cursor='grab'; }
+  window.addEventListener('pointerup',endDrag); window.addEventListener('pointercancel',endDrag);
   function render(){ draw(); for(const o of handles){ o.h.setAttribute('cx',o.p.x); o.h.setAttribute('cy',o.p.y); if(o.lab){ o.lab.setAttribute('x',o.p.x+o.r+5); o.lab.setAttribute('y',o.p.y-o.r-3); } } }
   pts.forEach(clampPt); render();
 })();

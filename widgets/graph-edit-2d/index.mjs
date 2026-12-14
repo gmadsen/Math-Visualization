@@ -106,6 +106,8 @@ export function renderScript(params) {
     `      else if(!moved && (!tgt||tgt.id===from.id)) delNode(from.id); }\n` +
     `    else if(!moved && !tgt) addNode(pt.x,pt.y);\n` +
     `    from=null; downPt=null; moved=false; render(); });\n` +
+    // A gesture the browser takes over ends with pointercancel: abandon the edit without applying it.
+    `  window.addEventListener('pointercancel',function(){ if(rb){ svg.removeChild(rb); rb=null; } from=null; downPt=null; moved=false; });\n` +
     `  const rbn=$('#${widgetId}-reset'); if(rbn) rbn.addEventListener('click',function(){ reset(); render(); });\n` +
     `  reset(); render();\n` +
     `})();\n` +

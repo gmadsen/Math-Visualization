@@ -51,6 +51,7 @@ window.MVKatexMacros={
 <script src="./quizzes/extremal-combinatorics.js"></script>
 <script src="./js/sidetoc.js"></script>
 <script src="./js/display-prefs.js"></script>
+<script src="./js/figure-fit.js" defer></script>
 </head>
 <body data-section="combinatorics-and-graph-theory">
 <script src="./js/page-helpers.js"></script>
@@ -267,6 +268,7 @@ function draw(g){
       else if(!moved && (!tgt||tgt.id===from.id)) delNode(from.id); }
     else if(!moved && !tgt) addNode(pt.x,pt.y);
     from=null; downPt=null; moved=false; render(); });
+  window.addEventListener('pointercancel',function(){ if(rb){ svg.removeChild(rb); rb=null; } from=null; downPt=null; moved=false; });
   const rbn=$('#w-mantel-reset'); if(rbn) rbn.addEventListener('click',function(){ reset(); render(); });
   reset(); render();
 })();

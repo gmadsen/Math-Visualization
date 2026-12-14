@@ -51,6 +51,7 @@ window.MVKatexMacros={
 <script src="./quizzes/matroid-theory.js"></script>
 <script src="./js/sidetoc.js"></script>
 <script src="./js/display-prefs.js"></script>
+<script src="./js/figure-fit.js" defer></script>
 </head>
 <body data-section="combinatorics-and-graph-theory">
 <script src="./js/page-helpers.js"></script>
@@ -591,6 +592,7 @@ This <strong>rank function</strong> $r : 2^E \to \mathbb{Z}_{\ge 0}$ is the seco
       else if(!moved && (!tgt||tgt.id===from.id)) delNode(from.id); }
     else if(!moved && !tgt) addNode(pt.x,pt.y);
     from=null; downPt=null; moved=false; render(); });
+  window.addEventListener('pointercancel',function(){ if(rb){ svg.removeChild(rb); rb=null; } from=null; downPt=null; moved=false; });
   const rbn=$('#w-graphic-matroid-reset'); if(rbn) rbn.addEventListener('click',function(){ reset(); render(); });
   reset(); render();
 })();

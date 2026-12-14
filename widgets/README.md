@@ -174,6 +174,14 @@ Three recurring gotchas:
 
 For widgets that previously had `yaw`/`pitch` sliders, **remove the slider** — the drag interaction supersedes it and redundant controls confuse users.
 
+### Figures on a phone (`js/figure-fit.js`)
+
+Every topic page loads `js/figure-fit.js`. At viewports up to 700 px wide it measures each widget SVG's smallest label as drawn and, if it is under 11 px (W6), gives the figure a minimum width and wraps it in a box that scrolls sideways, with a rail under it (shows the view, pans on press or drag) and a "Whole figure" button. Tables wider than the page scroll in the same box. Above 700 px it does nothing. What it needs from a widget:
+
+- **A `viewBox`, and labels as SVG `<text>`** (or HTML in a `foreignObject`). Canvas text is invisible to it.
+- **A figure you drag or rotate declares `touch-action:none`** on the SVG or on its handles, as the drag engines and `make3DDraggable` do. Without it, a sideways drag on a phone pans the figure instead of moving the point.
+- **Size from the `viewBox`, not from the parent's width**: the SVG's parent may be the scroll box.
+
 ## Consumers
 
 - Vanilla site: `scripts/render-topic.mjs` (via `scripts/lib/render-doc.mjs`) resolves `slug` via dynamic `import("./widgets/<slug>/index.mjs")` and calls `renderMarkup` / `renderScript`, for every topic page.
