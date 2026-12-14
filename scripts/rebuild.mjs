@@ -3,9 +3,9 @@
 //
 // The full step list is the `STEPS` array below — see it directly rather
 // than maintaining a duplicate enumeration in this header. The chain mixes
-// builders, validators, injectors (in fix mode), unit tests, the JSON↔HTML
-// roundtrip gate, and advisory audits; scripts/README.md carries the
-// drift-gated enumeration and count.
+// builders (the topic pages first), validators, injectors (in fix mode), unit
+// tests and advisory audits; scripts/README.md carries the drift-gated
+// enumeration and count.
 //
 // Streams each child's stdout/stderr through, prints a banner per step, and
 // bails on the first non-zero exit.
@@ -21,10 +21,11 @@
 //                     run fails if `git diff HEAD` differs between start and
 //                     end, so unrelated uncommitted work is not a failure.
 //   --build-outputs   Run only the `output: true` steps: build every
-//                     untracked, gitignored output (bundles, search index,
-//                     recent-updates manifest, changelogs, coverage report)
-//                     and nothing else. Used by build-site.mjs (CI's site
-//                     build) and after a fresh clone.
+//                     untracked, gitignored output (topic pages, bundles,
+//                     search index, recent-updates manifest, changelogs,
+//                     coverage report) and nothing else. Used by
+//                     build-site.mjs (CI's site build), the post-merge and
+//                     post-checkout hooks, and after a fresh clone.
 //   --only <step>     Run just one step. The valid step names are the
 //                     `name` fields of each entry in `STEPS` below.
 //                     Running `node scripts/rebuild.mjs --only <bogus>`
@@ -63,10 +64,14 @@ if (onlyIdx !== -1) {
 // under scripts/; `fix` is whether --fix gets appended (flipped off by --no-fix).
 // `output: true` marks a builder whose files are untracked, gitignored build
 // outputs: it writes in every mode (including --no-fix) and is exactly the set
-// --build-outputs runs. Keep .gitignore's generated-outputs block in sync.
+// --build-outputs runs. Keep .gitignore's generated-outputs block in sync
+// (the topic pages are the exception: see topicPages in lib/site-files.mjs).
 // Output builders sit early so every later step that reads their files finds
 // them, even on a fresh clone where none exist yet.
 const STEPS = [
+  // <slug>.html for every content/<slug>.json. First: the search index,
+  // content-model and most validators and audits read the rendered pages.
+  { name: 'pages',      script: 'build-pages.mjs',              fix: false, output: true },
   { name: 'concepts',   script: 'build-concepts-bundle.mjs',    fix: false, output: true },
   { name: 'quizzes',    script: 'build-quizzes-bundle.mjs',     fix: false, output: true },
   { name: 'widgets-bundle', script: 'build-widgets-bundle.mjs', fix: false, output: true },
@@ -88,7 +93,7 @@ const STEPS = [
   // Canonical cross-page nav row on every secondary meta page (--fix
   // normalizes + rewrites the row by maximal-munch from the backlink; audit
   // mode gates drift/duplication). Writes meta-page HTML directly — these
-  // aren't topic pages, so they're outside the content round-trip.
+  // aren't topic pages, so build-pages never renders them.
   { name: 'meta-nav',   script: 'inject-meta-nav.mjs',           fix: true  },
   // changelogs/<page>.js, the rows of every page's changelog footer, from
   // `git log`, so a build output rather than committed page content. Needs
@@ -164,28 +169,25 @@ const STEPS = [
   { name: 'index-stats', script: 'inject-index-stats.mjs',      fix: true  },
   { name: 'plan-snapshot', script: 'inject-plan-snapshot.mjs',  fix: true  },
   { name: 'a11y',       script: 'fix-a11y.mjs',                 fix: true  },
-  // inline-links runs BEFORE roundtrip so its JSON-aware --fix writes
-  // land in content/<topic>.json; roundtrip then re-renders HTML to
+  // inline-links runs BEFORE rerender so its JSON-aware --fix writes
+  // land in content/<topic>.json; rerender then renders the pages to
   // match. --strict (always passed) makes --no-fix mode (CI) exit
   // nonzero on any leftover candidate or stale data-concept-id wrap,
   // turning the audit into a real gate.
   { name: 'inline-links', script: 'audit-inline-links.mjs',     fix: true, extraArgs: ['--strict'] },
-  // roundtrip renders every page through scripts/lib/topic-shell.mjs, so the
-  // shell (head, nav, auto-TOC, tour aside, body attributes) is regenerated
-  // from its sources of truth here; no per-feature injector precedes it.
-  // roundtrip runs FIRST in fix mode so smoke + topic-jsdom check the
-  // regenerated HTML. Reversed order would let a content/json edit pass
-  // smoke against stale HTML, leaving the failure to be caught only on
-  // the next rebuild. In --no-fix mode roundtrip is strict and bails on
-  // any drift, which preserves the CI invariant.
-  { name: 'roundtrip',  script: 'test-roundtrip.mjs',           fix: true  },
+  // The fixers above write content JSON, so in fix mode the pages are
+  // rendered again here, before smoke and topic-jsdom check them; otherwise
+  // a fixer's edit would be checked only on the next rebuild. In --no-fix
+  // mode nothing edited the JSON, and --check makes this a second, separate
+  // render that must match the first byte for byte: CI's proof that
+  // rendering is deterministic.
+  { name: 'rerender',   script: 'build-pages.mjs',              fix: false,
+    extraArgs: NO_FIX ? ['--check'] : [] },
   { name: 'smoke',      script: 'smoke-test.mjs',               fix: false },
   // Tour-stop deep links resolve against topic-page section ids, which are
-  // RENDERED from content/*.json by roundtrip above — so this must run AFTER
-  // roundtrip (and smoke), not before. Placed earlier it would validate stale
-  // on-disk HTML in fix-mode: a JSON edit dropping a tour-linked id would pass,
-  // roundtrip would then rewrite the HTML without it, and the rebuild would
-  // exit green with the break caught only on the next run.
+  // rendered from content/*.json, so this runs after rerender: earlier, in
+  // fix mode, a fixer's JSON edit dropping a tour-linked id would pass
+  // against the page rendered before it.
   { name: 'tour-anchors', script: 'validate-tour-anchors.mjs',  fix: false },
   { name: 'topic-jsdom', script: 'test-topic-jsdom.mjs',        fix: false },
   // Packages math-viz-notebook.zip (needs the `zip` binary; extraction checks

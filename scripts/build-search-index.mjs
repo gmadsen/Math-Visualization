@@ -4,8 +4,9 @@
 // Walks:
 //   • each registered topic (from concepts/index.json) — extracts <title> and every
 //     <section id="..."> heading from its HTML, rendered from content/<topic>.json
-//     rather than read from <topic>.html: rebuild.mjs runs this builder before
-//     the roundtrip step rewrites the HTML, so the on-disk page can be stale.
+//     rather than read from <topic>.html: in fix mode the fixers later in the
+//     chain may edit the JSON, so the on-disk page can be stale until the
+//     second render.
 //   • concepts/<topic>.json — one record per concept (title + blurb + anchor)
 //   • quizzes/<topic>.json — one record per question (v1, hard, expert tiers)
 //

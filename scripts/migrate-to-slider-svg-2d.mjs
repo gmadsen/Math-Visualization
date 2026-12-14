@@ -15,7 +15,7 @@
 //   - Saves content/<topic-slug>.json via the json-block-writer's atomic save.
 //
 // After running, also remove the old widget directories
-// (widgets/<verbatim-slug>/) and re-run rebuild — test-roundtrip will
+// (widgets/<verbatim-slug>/) and re-run rebuild — build-pages will
 // re-render the topic HTML from the new JSON.
 
 import { dirname, resolve } from 'node:path';

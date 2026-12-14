@@ -1,5 +1,5 @@
-// ABOUTME: Defines which files make up the deployed site: tracked files minus repo-only tooling, plus the
-// ABOUTME: untracked build outputs listed in .gitignore's generated-outputs block. Shared by build-site + validate-built-site.
+// ABOUTME: Defines which files make up the deployed site: tracked files minus repo-only tooling, plus the untracked
+// ABOUTME: build outputs: .gitignore's generated-outputs block and one rendered page per content/<slug>.json.
 
 import { execFileSync } from 'node:child_process';
 import { existsSync, lstatSync, readFileSync, readdirSync } from 'node:fs';
@@ -58,9 +58,21 @@ export function matchOutputPattern(root, pattern) {
 }
 
 /**
+ * The rendered topic pages, `<slug>.html` at the root for every
+ * content/<slug>.json (scripts/build-pages.mjs writes them). They are build
+ * outputs but not in the generated-outputs block: a pattern there would be
+ * `/*.html`, which also matches the hand-written pages beside them and any
+ * stale page left on disk, so the list is derived from content/ instead.
+ */
+export function topicPages(repoRoot) {
+  return readdirSync(join(repoRoot, 'content')).filter((f) => f.endsWith('.json')).sort().map((f) => `${f.slice(0, -5)}.html`);
+}
+
+/**
  * Repo-relative paths of every file to deploy: tracked files present in the
  * working tree (CI checks out a clean tree, so that is HEAD) minus the
- * exclusions above, plus every existing build output.
+ * exclusions above, plus every existing build output and topic page (a
+ * missing one is validate-built-site's to report).
  */
 export function siteFiles(repoRoot) {
   const tracked = execFileSync('git', ['ls-files', '-z'], { cwd: repoRoot, encoding: 'utf8', maxBuffer: 1 << 30 })
@@ -75,5 +87,6 @@ export function siteFiles(repoRoot) {
     else throw new Error(`tracked path is not a regular file (symlink?) and not excluded: ${rel}`);
   }
   for (const p of buildOutputPatterns(repoRoot)) for (const rel of matchOutputPattern(repoRoot, p)) files.add(rel);
+  for (const rel of topicPages(repoRoot)) if (existsSync(join(repoRoot, rel))) files.add(rel);
   return [...files].sort();
 }

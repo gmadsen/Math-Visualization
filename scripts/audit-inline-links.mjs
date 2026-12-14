@@ -43,13 +43,13 @@
 //                             by KaTeX in the popover body so $...$ math
 //                             survives.
 //
-// JSON-source invariant. As of 2026-04-24 content/<topic>.json is the
-// source of truth and test-roundtrip --fix overwrites HTML from JSON. To
+// JSON-source invariant. content/<topic>.json is the source of truth and
+// build-pages.mjs overwrites the HTML from it on every rebuild. To
 // survive that wipe, --fix dispatches based on whether the page has a
 // content/<topic>.json:
 //   - JSON-sourced pages: inserts are applied to the source raw block
 //     via offset-mapping (see scripts/lib/render-doc.mjs). The HTML is
-//     then re-rendered by test-roundtrip on the next rebuild step.
+//     then re-rendered by build-pages later in the rebuild chain.
 //   - Hand-authored pages (capstone story pages, pathway, etc.):
 //     inserts go directly to the HTML file (legacy path).
 //
@@ -413,8 +413,8 @@ for (const page of pages) {
 
   if (FIX) {
     if (hasJsonSource) {
-      // JSON-aware path: write to content/<topic>.json so test-roundtrip
-      // doesn't wipe the change on the next rebuild.
+      // JSON-aware path: write to content/<topic>.json so build-pages
+      // doesn't wipe the change on the next render.
       const doc = loadTopicContent(pageTopic, repoRoot);
       const { applied, skipped } = await applyFixToJson(doc, pageTopic, page);
       const wrote = saveTopicContent(pageTopic, doc, repoRoot);
@@ -520,7 +520,7 @@ if (FIX) {
 //
 // For JSON-sourced pages, we scan the rendered output of the in-memory
 // post-fix doc (not the on-disk HTML), so a same-rebuild JSON rename is
-// reflected before test-roundtrip writes the new HTML. Otherwise --strict
+// reflected before build-pages writes the new HTML. Otherwise --strict
 // would fail spuriously on a stale HTML snapshot of a just-renamed concept.
 //
 // The anchor matcher is two-pass and attribute-order-agnostic: find every
@@ -551,7 +551,7 @@ for (const page of pages) {
   if (existsSync(contentJsonPath(pageTopic))) {
     // JSON-sourced: render the current JSON in-memory so any rename
     // applied earlier in this run is visible. The on-disk HTML is
-    // still stale until test-roundtrip catches up.
+    // still stale until build-pages renders it again.
     const doc = loadTopicContent(pageTopic, repoRoot);
     const { html: rendered } = await renderDocWithRanges(doc);
     await scanForStale(page, rendered);

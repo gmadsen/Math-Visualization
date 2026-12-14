@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Scaffold a new topic: content JSON (rendered to HTML) + concept stub + quiz stub + index.json entry.
+// Scaffold a new topic: content JSON (rendered to its untracked HTML page) + concept stub + quiz stub + index.json entry.
 //
 // Usage:
 //   node scripts/new-topic.mjs <topic-slug> <section>
@@ -16,8 +16,9 @@
 //   1. content/<slug>.json    — the page source: title, a TODO hero, an intro
 //                               and a connections stub section. <slug>.html is
 //                               rendered from it (scripts/lib/topic-shell.mjs
-//                               supplies the shell) and concepts/sections.json
-//                               gains the slug, which the shell needs.
+//                               supplies the shell), a build output git
+//                               ignores, and concepts/sections.json gains the
+//                               slug, which the shell needs.
 //   2. concepts/<slug>.json   — one placeholder concept owning #intro.
 //   3. quizzes/<slug>.json    — a one-question bank for that concept.
 //   4. concepts/index.json    — append <slug> under the matching section, in
@@ -699,7 +700,7 @@ console.log(`new-topic: scaffolded "${slug}" in section "${sectionName}".`);
 console.log('  wrote:');
 console.log(`    content/${slug}.json   (the page's source of truth)`);
 console.log(htmlWritten
-  ? `    ${slug}.html          (rendered from content/${slug}.json)`
+  ? `    ${slug}.html          (rendered from content/${slug}.json; a build output, not committed)`
   : `    ${slug}.html          (NOT written — fix the error above, then run node scripts/rebuild.mjs)`);
 console.log(`    concepts/${slug}.json`);
 console.log(`    concepts/sections.json (appended "${slug}" under ${sectionName})`);
@@ -738,6 +739,8 @@ console.log('  5. Run:  node scripts/rebuild.mjs');
 console.log('     (bundles + validates + audits + smoke-tests everything.) Its last step,');
 console.log('     audit-doc-drift, names the hand-written concept counts in README.md and');
 console.log('     PLAN.md that the new concepts changed; update them to the values it prints.');
+console.log(`  6. Commit content/${slug}.json, concepts/, quizzes/${slug}.json, topics.html and README.md.`);
+console.log(`     ${slug}.html is a build output: git ignores it and every rebuild re-renders it.`);
 
 // Non-fatal warning prefix on stderr for the skip case so it's visible in CI
 // logs even when stdout is muted. The script still exits 0 in this case.

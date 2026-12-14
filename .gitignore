@@ -34,6 +34,18 @@ test_index.js
 # examples/ build outputs
 examples/react-consumer/render.html
 
+# Topic pages: <slug>.html for every content/<slug>.json, rendered by
+# scripts/build-pages.mjs (the first step of `node scripts/rebuild.mjs` and of
+# `--build-outputs`); never committed. Git cannot say "the .html of a content
+# file", so this ignores every root page. It does not hide the hand-written
+# pages beside them: they are tracked, and an ignore rule never applies to a
+# tracked file. A new hand-written page is ignored until `git add -f`-ed, but
+# not silently: build-pages fails on any untracked root page that is not a
+# topic's. Kept out of the generated-outputs block below, which site-files.mjs
+# reads as the list of what to deploy: it lists the topic pages from content/
+# itself (topicPages), so a stale or stray page on disk is never deployed.
+/*.html
+
 # Generated build outputs — built by `node scripts/rebuild.mjs` (or just
 # `node scripts/rebuild.mjs --build-outputs`) locally and by the Pages deploy
 # workflow; never committed.

@@ -18,7 +18,7 @@
 //   - Audit mode (no flag): exits 1 if any page's nav differs from canonical
 //     (missing, stale, duplicated, or wrong accent) — a CI guard.
 //   - --fix: rewrites the row. Writes meta-page HTML directly (these are NOT
-//     topic pages, so they're outside the content/<topic>.json round-trip).
+//     topic pages, so build-pages never renders them).
 //
 // index.html and topics.html are intentionally excluded — index.html is the
 // "Notebook" home the backlink points to, and the two share their own

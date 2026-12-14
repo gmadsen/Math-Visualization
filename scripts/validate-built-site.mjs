@@ -1,11 +1,12 @@
 #!/usr/bin/env node
-// ABOUTME: Validates an assembled site directory (from build-site.mjs): every build output exists and is non-empty, and
+// ABOUTME: Validates an assembled site directory (from build-site.mjs): every build output and topic page exists and is non-empty, and
 // ABOUTME: every served page's local <script src>, <link href> and relative <a href> resolve to files in the tree.
 //
 // This is the check that catches "the deploy forgot to build X" or "pruning
 // removed something a page loads". It reads only the site directory plus the
-// source repo's .gitignore (the generated-outputs list) and scripts/package.json
-// (the pinned KaTeX version); it needs no node_modules.
+// source repo's .gitignore (the generated-outputs list), content/ (one rendered
+// page per topic) and scripts/package.json (the pinned KaTeX version); it needs
+// no node_modules.
 //
 // External <script>/<link> URLs must be the pinned jsdelivr KaTeX prefix: that
 // is the only third-party fetch the pages make, and the browser tests serve it
@@ -20,7 +21,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, normalize, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { KATEX_CDN_PREFIX } from './lib/offline-katex.mjs';
-import { buildOutputPatterns, matchOutputPattern } from './lib/site-files.mjs';
+import { buildOutputPatterns, matchOutputPattern, topicPages as repoTopicPages } from './lib/site-files.mjs';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -93,12 +94,16 @@ export function checkPageReferences(pageRel, src, exists) {
 }
 
 /** Every problem with the site at `siteDir`, as human-readable strings. */
-export function validateSite(siteDir, { outputPatterns = buildOutputPatterns(repoRoot) } = {}) {
+export function validateSite(siteDir, { outputPatterns = buildOutputPatterns(repoRoot), topicPages = repoTopicPages(repoRoot) } = {}) {
   const problems = [];
   for (const pattern of outputPatterns) {
     const hits = matchOutputPattern(siteDir, pattern);
     if (!hits.length) problems.push(`build output missing: ${pattern}`);
     for (const rel of hits) if (statSync(join(siteDir, rel)).size === 0) problems.push(`build output is empty: ${rel}`);
+  }
+  for (const rel of topicPages) {
+    if (!existsSync(join(siteDir, rel))) problems.push(`topic page missing: ${rel} (content/${rel.slice(0, -5)}.json was not rendered)`);
+    else if (statSync(join(siteDir, rel)).size === 0) problems.push(`topic page is empty: ${rel}`);
   }
   const exists = (rel) => {
     try { return statSync(join(siteDir, rel)).isFile(); } catch { return false; }

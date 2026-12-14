@@ -22,8 +22,8 @@
 // <a href="other.html#anchor"> inside the section as covered.
 //
 // Every <topic>.html is rendered from its `content/<topic>.json` by
-// `test-roundtrip.mjs --fix` later in the rebuild chain, so --fix mutates
-// the JSON; the audit reads the rendered HTML.
+// `build-pages.mjs`, again later in the rebuild chain, so --fix mutates the
+// JSON; the audit reads the rendered HTML.
 //
 // Consumes the shared content model (scripts/lib/content-model.mjs) to avoid
 // re-parsing concept JSON and HTML pages. Section-element lookup uses the
@@ -802,7 +802,7 @@ for (const topic of topics.values()) {
       pagesTouched++;
     }
     // No need to re-audit HTML — the rendered HTML is produced by the
-    // later test-roundtrip --fix step.  We trust the JSON mutation: the
+    // later build-pages step.  We trust the JSON mutation: the
     // canonical fenced block contains exactly the links we want.
   } else if (localMissing.length > 0) {
     hadMissing = true;

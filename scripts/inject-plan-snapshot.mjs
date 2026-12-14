@@ -127,7 +127,7 @@ const verbatimCount = verbatimSlugs.size;
 
 // Widget block count across all content/<topic>.json sections. Schema-assert
 // `sections` is an array so a renamed top-level key doesn't silently zero
-// the count (test-roundtrip.mjs only checks byte-identity, not schema shape).
+// the count (build-pages.mjs only checks that the JSON renders, not its shape).
 let widgetCount = 0;
 let topicsWithSections = 0;
 for (const f of readdirSync(contentDir)) {
@@ -136,7 +136,7 @@ for (const f of readdirSync(contentDir)) {
   try {
     j = JSON.parse(readFileSync(join(contentDir, f), 'utf8'));
   } catch {
-    continue;  // parse errors are test-roundtrip.mjs's job
+    continue;  // parse errors are build-pages.mjs's job
   }
   if (!Array.isArray(j.sections)) {
     console.warn(`inject-plan-snapshot: content/${f} has no \`sections\` array — skipped`);

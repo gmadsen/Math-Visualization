@@ -275,7 +275,7 @@ Embed the widget by adding two blocks to \`content/<topic>.json\`:
 
 Then run \`node scripts/rebuild.mjs --only widget-params\` to AJV-validate the
 params against this widget's schema, and \`node scripts/rebuild.mjs\` for the
-full chain (including the byte-identical round-trip gate).
+full chain.
 `;
 
 // ----- Write everything -----
