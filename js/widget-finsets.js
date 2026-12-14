@@ -38,6 +38,11 @@
 //  - Labels sit beside their dots, never on them, at 15 viewBox units, and
 //    every interactive dot has a 20-unit hit radius so it stays a usable touch
 //    target when the figure is scaled down on a phone.
+//  - An arrow that would cross an element's label (arriving from above at a
+//    set labelled above, or leaving downwards from a row labelled below) stops
+//    short of the label, so no arrowhead or shaft is drawn over it.
+//  - Marks differ in more than hue: an `is-bad` arrow is dashed and an
+//    `is-good` one solid, both drawn thicker than the map's own arrows.
 //  - Drawing happens inside one <g>; the SVG's <title> (its text alternative)
 //    is never removed. Keyboard focus survives a redraw.
 //  - `values` hold target indices; -1 means "undefined here" and draws no
@@ -52,6 +57,8 @@
     return e;
   }
   let uid = 0;
+  // Room a label takes beside its dot, measured along an arrow's end tangent.
+  const LABEL_CLEAR = 32;
 
   function figure(svg, opts){
     const id = 'mvfs' + (++uid);
@@ -170,7 +177,12 @@
           if(v == null || v < 0) return;
           const c = cls(marks.arrows, m.id, i);
           const color = c === 'is-bad' ? 'var(--pink)' : c === 'is-good' ? 'var(--green)' : (m.color || 'var(--mute)');
-          body.appendChild(arrow(pos(m.from, i), pos(m.to, v), color, { arc: m.arc, bend: m.bend, cls: c, width: c ? 2.8 : 1.8, dash: m.dash }));
+          const p = pos(m.from, i), q = pos(m.to, v), src = sets[m.from], tgt = sets[m.to];
+          const labelsAbove = tgt.row ? tgt.labelSide === 'above' : (tgt.anchor || 'center') === 'center';
+          const pad1 = labelsAbove && p[1] < q[1] - 20 ? LABEL_CLEAR : undefined;
+          const pad0 = src.row && !src.labelSide && q[1] > p[1] + 20 ? LABEL_CLEAR : undefined;
+          const dash = c === 'is-bad' ? '7 4' : c === 'is-good' ? '' : m.dash;
+          body.appendChild(arrow(p, q, color, { arc: m.arc, bend: m.bend, cls: c, width: c ? 2.8 : 1.8, dash, pad0, pad1 }));
         });
       }
       for(const k in sets){
