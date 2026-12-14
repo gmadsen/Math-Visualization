@@ -56,7 +56,7 @@ window.MVKatexMacros={
 <body data-section="mathematical-physics">
 <script src="./js/page-helpers.js"></script>
 
-<nav class="toc"><a href="./index.html" style="color:var(--violet);font-weight:500">← Notebook</a><div class="breadcrumb"></div><span class="nav-links"><a class="nav-link" href="./pathway.html">Pathway</a><a class="nav-link" href="./tours.html">Tours</a><a class="nav-link" href="./history.html">History</a><a class="nav-link" href="./tags.html">Themes</a><a class="nav-link" href="./mindmap.html">Mindmap</a><a class="nav-link" href="./search.html">Search</a></span><span class="mv-theme-slot"></span>
+<nav class="toc"><a class="toc-home" href="./index.html" style="color:var(--violet);font-weight:500">←<span class="toc-home-label"> Notebook</span></a><div class="breadcrumb"></div><div class="toc-more" id="toc-more"><span class="nav-links"><a class="nav-link" href="./pathway.html">Pathway</a><a class="nav-link" href="./tours.html">Tours</a><a class="nav-link" href="./history.html">History</a><a class="nav-link" href="./tags.html">Themes</a><a class="nav-link" href="./mindmap.html">Mindmap</a><a class="nav-link" href="./search.html">Search</a></span><span class="mv-theme-slot"></span></div>
   <a href="#postulates">1&nbsp;Einstein's&nbsp;postulates&nbsp;and&nbsp;inertial&nbsp;frames</a>
   <a href="#lorentz">2&nbsp;Lorentz&nbsp;transformations</a>
   <a href="#minkowski">3&nbsp;Minkowski&nbsp;metric&nbsp;and&nbsp;the&nbsp;spacetime&nbsp;interval</a>
@@ -64,6 +64,7 @@ window.MVKatexMacros={
   <a href="#energy-momentum">5&nbsp;Relativistic&nbsp;energy-momentum</a>
   <a href="#causality">6&nbsp;Causality,&nbsp;light&nbsp;cones,&nbsp;and&nbsp;the&nbsp;relativity&nbsp;of&nbsp;simultaneity</a>
   <a href="#connections">7&nbsp;Connections</a>
+<button type="button" class="toc-more-btn" aria-expanded="false" aria-controls="toc-more" aria-label="More: nearby topics, site pages, theme and display">⋯</button>
 </nav>
 <div id="mv-lineage-mount" class="lineage-strip" hidden></div>
 
@@ -292,7 +293,7 @@ $$\eta_{\mu\nu}\,\Lambda^\mu{}_\rho\,\Lambda^\nu{}_\sigma \;=\; \eta_{\rho\sigma
 
 <div class="widget" id="w-cone">
   <div class="hd"><div class="ttl">Light cone &amp; vector classification</div><div class="hint">drag the cyan tip; classification is live</div></div>
-  <svg id="cone-svg" viewBox="-160 -160 320 320" width="100%" height="340" role="group" aria-label="Light cone with classified vector"></svg>
+  <svg id="cone-svg" viewBox="-160 -160 320 320" width="100%" height="340" style="touch-action:none" role="group" aria-label="Light cone with classified vector"></svg>
   <div id="cone-out" class="readout">drag the cyan tip…</div>
 </div>
 
@@ -340,10 +341,11 @@ $$\eta_{\mu\nu}\,\Lambda^\mu{}_\rho\,\Lambda^\nu{}_\sigma \;=\; \eta_{\rho\sigma
       }
       function up(){
         document.removeEventListener('pointermove', move);
-        document.removeEventListener('pointerup', up);
+        document.removeEventListener('pointerup', up); document.removeEventListener('pointercancel', up);
       }
       document.addEventListener('pointermove', move);
       document.addEventListener('pointerup', up, {once:true});
+      document.addEventListener('pointercancel', up, {once:true});
     });
     out.textContent = `Δx = ${vx.toFixed(0)},  cΔt = ${(-vt).toFixed(0)}    Δs² = Δx² − (cΔt)² = ${inner.toFixed(0)}    ⇒  ${kind}`;
   }

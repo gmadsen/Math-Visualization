@@ -307,9 +307,14 @@ function renderBodyOpen(doc, ctx, bodyText) {
     ...(/\bmake3DDraggable\b/.test(bodyText) ? ['<script src="./js/page-helpers-3d.js"></script>'] : []),
     ...(doc.helpers ? [`<script>\n${doc.helpers}\n</script>`] : []),
     '',
-    '<nav class="toc"><a href="./index.html" style="color:var(--violet);font-weight:500">← Notebook</a>' +
-      `<div class="breadcrumb"></div><span class="nav-links">${navLinks}</span><span class="mv-theme-slot"></span>`,
+    // Up to 1180px wide the bar is one row (css/topic.css): back, where you
+    // are, the sections drawer (js/sidetoc.js) and a "more" button that opens
+    // #toc-more (js/breadcrumb.js). Wider, #toc-more is display:contents and
+    // its links and toggles sit in the bar as they always have.
+    '<nav class="toc"><a class="toc-home" href="./index.html" style="color:var(--violet);font-weight:500">←<span class="toc-home-label"> Notebook</span></a>' +
+      `<div class="breadcrumb"></div><div class="toc-more" id="toc-more"><span class="nav-links">${navLinks}</span><span class="mv-theme-slot"></span></div>`,
     renderToc(doc),
+    '<button type="button" class="toc-more-btn" aria-expanded="false" aria-controls="toc-more" aria-label="More: nearby topics, site pages, theme and display">⋯</button>',
     '</nav>',
     '<div id="mv-lineage-mount" class="lineage-strip" hidden></div>',
     '',

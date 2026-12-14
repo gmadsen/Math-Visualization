@@ -1,5 +1,5 @@
 // ABOUTME: Narrow screens only: gives a widget figure whose labels would render under 11 px (W6) a legible
-// ABOUTME: minimum width and lets it, and any table too wide for the page, scroll sideways in its own box.
+// ABOUTME: minimum width; it, a table or an inline formula too wide for the page scrolls sideways in its own box.
 //
 // A widget figure is an SVG drawn in a fixed viewBox (typically 600–800 units
 // wide, labels 10–12 units) that CSS scales to the widget's width; on a
@@ -184,6 +184,18 @@
     box.figFitSync();
   }
 
+  // An inline formula wider than the screen cannot sit in its line, and
+  // KaTeX only breaks between top-level relations and operators. Marked
+  // .katex-wide, css/topic.css gives it a line of its own that scrolls.
+  // (Display maths already scrolls in its own box.) Reads, then writes, so
+  // one pass costs one layout.
+  function fitMaths(root) {
+    const right = document.documentElement.clientWidth;
+    const wide = [...root.querySelectorAll('.katex:not(.katex-wide)')].filter((k) =>
+      !k.closest('.katex-display, svg, .ks-wrap, .fig-fit-scroll, table') && k.getBoundingClientRect().right > right + 0.5);
+    for (const k of wide) k.classList.add('katex-wide');
+  }
+
   function figures(root) {
     return [...root.querySelectorAll('svg')].filter((s) =>
       !s.parentElement.closest('svg') && !s.closest('button, label, select, .ks-button, .quiz') && s.viewBox && s.viewBox.baseVal && s.viewBox.baseVal.width > 0);
@@ -194,10 +206,12 @@
       // Back to a wide screen (a phone turned, a window widened): undo.
       for (const w of document.querySelectorAll('.widget')) for (const svg of figures(w)) restore(svg);
       for (const box of document.querySelectorAll('.fig-fit')) box.figFitSync();
+      for (const k of document.querySelectorAll('.katex-wide')) k.classList.remove('katex-wide');
       return;
     }
     for (const w of root.matches('.widget') ? [root] : root.querySelectorAll('.widget')) for (const svg of figures(w)) fit(svg);
     for (const t of root.querySelectorAll('table')) if (!t.parentElement.closest('table, .quiz')) fitTable(t);
+    fitMaths(root);
   }
 
   let queued = false;
@@ -216,6 +230,7 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', queue);
   else queue();
   addEventListener('load', queue);
+  if (document.fonts) document.fonts.ready.then(queue);
   addEventListener('resize', queue);
   document.addEventListener('mvdisplay:change', queue);
   for (const type of ['input', 'change', 'click']) document.addEventListener(type, refitWidget, true);

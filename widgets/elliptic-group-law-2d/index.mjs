@@ -100,7 +100,7 @@ export function renderScript(params) {
     `  function place(which,pt){ const x=nearestX(pt.x), yc=curveY(x), sg=(pt.y>=0||yc===0)?1:-1; if(which==='P'){Px=x;Psg=sg;} else {Qx=x;Qsg=sg;} }\n` +
     `  svg.addEventListener('pointerdown',function(ev){ const pt=toData(ev); drag=hit(pt); if(drag){ ev.preventDefault(); try{svg.setPointerCapture(ev.pointerId);}catch(e){} } });\n` +
     `  window.addEventListener('pointermove',function(ev){ if(!drag)return; place(drag,toData(ev)); render(); });\n` +
-    `  window.addEventListener('pointerup',function(){ drag=null; });\n` +
+    `  ['pointerup','pointercancel'].forEach(function(t){ window.addEventListener(t,function(){ drag=null; }); });\n` +
     `  const rb=$('#${widgetId}-reset'); if(rb) rb.addEventListener('click',function(){ Px=${initialP};Psg=1;Qx=${initialQ};Qsg=1; render(); });\n` +
     `  render();\n` +
     `})();\n` +

@@ -59,14 +59,17 @@ svg text:where(:not([fill], [fill] *)){fill:var(--ink)}
 /* A label drawn over a mark smaller than itself (the dot it names, a line):
    a halo in the panel colour keeps every glyph on a known background. */
 svg text.halo{paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-linejoin:round}
-/* Narrow screens: js/figure-fit.js wraps a figure whose labels would render
+/* (.fig-fit-scroll and .katex-wide are position:relative so KaTeX's absolutely
+   positioned 1px MathML copies stay inside the box that scrolls them; otherwise
+   they sit at their offscreen static position and widen the page.)
+   Narrow screens: js/figure-fit.js wraps a figure whose labels would render
    under 11 px (W6), or a table wider than the page, in .fig-fit. It scrolls
    inside .fig-fit-scroll; the rail under it shows where the view is and pans
    it on press or drag (the touch pan for a figure you drag in), and its
    button switches to the whole figure. Edge fades say it continues. Nothing
    shows without .fig-fit-active, which is only ever set on narrow screens. */
 .fig-fit{position:relative;min-width:0;max-width:100%}
-.fig-fit-scroll{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none}
+.fig-fit-scroll{position:relative;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none}
 .fig-fit-scroll::-webkit-scrollbar{display:none}
 .fig-fit-scroll:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
 .fig-fit-rail{display:none}
@@ -85,13 +88,78 @@ svg text.halo{paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-lin
    wide display maths scrolls in its own line, a select never outgrows its row. */
 @media (max-width:700px){
   .katex-display{overflow-x:auto;overflow-y:hidden;padding:.15em 0}
-  select{max-width:100%}
+  select,input{max-width:100%}
+  /* An inline formula js/figure-fit.js found wider than the screen: its own
+     line, scrolling. inline-size containment keeps it from widening a flex
+     or grid cell it sits in. */
+  .katex.katex-wide{display:block;position:relative;contain:inline-size;overflow-x:auto;overflow-y:hidden;padding:.15em 0}
+  /* A control row's items (a label holding a select, a formula dropdown, a
+     readout) shrink to the row instead of pushing past it. */
+  .row > *{min-width:0;max-width:100%}
+  .ks-wrap{max-width:100%}
+  .ks-wrap > .ks-button{max-width:100%}
 }
 nav.toc{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(8px);
   border-bottom:1px solid var(--line);padding:.6rem 1rem;z-index:10;
   display:flex;gap:1rem;flex-wrap:wrap;font-size:.9rem}
 nav.toc a{color:var(--mute);text-decoration:none}
 nav.toc a:hover{color:var(--yellow)}
+/* A section reached by its #anchor (sidetoc, n/p hotkeys) starts below the
+   sticky bar, whose height js/breadcrumb.js publishes as --toc-h. */
+main section[id]{scroll-margin-top:calc(var(--toc-h,4rem) + .5rem)}
+/* The narrow bar (<=1180px, where the sidetoc is a drawer): one row of back,
+   where you are, Sections (js/sidetoc.js) and "more" (js/breadcrumb.js), which
+   opens #toc-more as a panel under the bar. Wider, #toc-more is
+   display:contents: its links and toggles sit in the bar as before. */
+.toc-more{display:contents}
+.toc-more-btn,.breadcrumb .bc-here,.toc-more-steps{display:none}
+@media (max-width:1180px){
+  nav.toc{flex-wrap:nowrap;align-items:center;gap:.35rem;padding:.3rem .5rem}
+  nav.toc .toc-home{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+    min-width:44px;min-height:44px;padding:0 .35rem;border-radius:6px}
+  nav.toc .toc-home{font-size:1.25rem;line-height:1}
+  nav.toc .toc-home-label{font-size:.9rem}
+  aside.sidetoc a{display:flex;align-items:center;min-height:44px}
+  nav.toc .breadcrumb{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:flex-start;
+    flex-wrap:nowrap;gap:0;line-height:1.25}
+  nav.toc .breadcrumb > :not(.bc-section):not(.bc-here){display:none}
+  nav.toc .breadcrumb > *{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  nav.toc .breadcrumb .bc-section{font-size:.72rem;font-family:var(--font-display)}
+  nav.toc .breadcrumb .bc-here{display:block;color:var(--ink);font-size:.95rem;font-family:var(--font-display)}
+  nav.toc .sidetoc-drawer-toggle,nav.toc .toc-more-btn{flex:0 0 auto;min-height:44px;margin-left:0}
+  nav.toc .toc-more-btn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;
+    padding:0 .5rem;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:6px;
+    font-size:1.25rem;line-height:1}
+  nav.toc .toc-more-btn[aria-expanded="true"]{border-color:var(--mute)}
+  nav.toc .toc-more{display:none}
+  nav.toc .toc-more.is-open{display:flex;flex-direction:column;gap:.5rem;position:absolute;top:100%;right:.5rem;
+    width:min(22rem,calc(100% - 1rem));max-height:calc(100vh - var(--toc-h,56px) - 1rem);overflow-y:auto;
+    overscroll-behavior:contain;padding:.5rem;margin-top:.25rem;background:var(--panel);
+    border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+  nav.toc .toc-more > *{display:flex;flex-wrap:wrap;gap:.25rem;margin:0}
+  nav.toc .toc-more > * + *{border-top:1px solid var(--line);padding-top:.5rem}
+  nav.toc .toc-more-steps{flex-direction:column}
+  nav.toc .toc-more a,nav.toc .toc-more .nav-links a.nav-link{display:flex;align-items:center;min-height:44px;
+    padding:0 .7rem;border-radius:6px;font-size:.95rem;color:var(--ink)}
+  nav.toc .toc-more-steps a{color:var(--ink)}
+  nav.toc .toc-more .mv-theme-slot{flex-wrap:wrap;gap:.4rem}
+  nav.toc .toc-more .mv-theme-toggle,nav.toc .toc-more .mv-display-toggle{min-height:44px;min-width:44px;
+    display:inline-flex;align-items:center;justify-content:center;gap:.4rem;font-size:.9rem}
+  nav.toc .toc-more .mv-theme-toggle{margin-left:0;padding:0 .8rem}
+  nav.toc .toc-more .mv-theme-toggle::before{content:"Switch theme to"}
+  nav.toc .toc-more .mv-display-toggles{display:flex;flex-wrap:wrap;gap:.4rem}
+  /* A labelled button in the panel; its off state dims the icon, not the label. */
+  nav.toc .toc-more .mv-display-toggle--off{opacity:1}
+  nav.toc .toc-more .mv-display-toggle--off svg{opacity:.35}
+  nav.toc .toc-more .mv-display-toggle--widgets::after{content:"Widgets"}
+  nav.toc .toc-more .mv-display-toggle--quizzes::after{content:"Quizzes"}
+  nav.toc .toc-more .mv-display-toggle--lineage::after{content:"Lineage"}
+  /* The reading column is already narrower than every width setting. */
+  nav.toc .toc-more .mv-display-toggle--width{display:none}
+}
+@media (max-width:520px){
+  .toc-home-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
 /* sticky sidebar TOC (wide screens; notebook.css turns it into a drawer at <=1180px) */
 aside.sidetoc{position:fixed;top:4.2rem;
   left:max(1rem, calc(50% - 440px - 220px));

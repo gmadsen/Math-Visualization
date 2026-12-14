@@ -56,7 +56,7 @@ window.MVKatexMacros={
 <body data-section="geometry-and-topology">
 <script src="./js/page-helpers.js"></script>
 
-<nav class="toc"><a href="./index.html" style="color:var(--violet);font-weight:500">← Notebook</a><div class="breadcrumb"></div><span class="nav-links"><a class="nav-link" href="./pathway.html">Pathway</a><a class="nav-link" href="./tours.html">Tours</a><a class="nav-link" href="./history.html">History</a><a class="nav-link" href="./tags.html">Themes</a><a class="nav-link" href="./mindmap.html">Mindmap</a><a class="nav-link" href="./search.html">Search</a></span><span class="mv-theme-slot"></span>
+<nav class="toc"><a class="toc-home" href="./index.html" style="color:var(--violet);font-weight:500">←<span class="toc-home-label"> Notebook</span></a><div class="breadcrumb"></div><div class="toc-more" id="toc-more"><span class="nav-links"><a class="nav-link" href="./pathway.html">Pathway</a><a class="nav-link" href="./tours.html">Tours</a><a class="nav-link" href="./history.html">History</a><a class="nav-link" href="./tags.html">Themes</a><a class="nav-link" href="./mindmap.html">Mindmap</a><a class="nav-link" href="./search.html">Search</a></span><span class="mv-theme-slot"></span></div>
   <a href="#form">1&nbsp;Symplectic&nbsp;form</a>
   <a href="#darboux">2&nbsp;Darboux's&nbsp;theorem</a>
   <a href="#hamiltonian">3&nbsp;Hamiltonian&nbsp;vector&nbsp;fields&nbsp;and&nbsp;flows</a>
@@ -64,6 +64,7 @@ window.MVKatexMacros={
   <a href="#lagrangian">5&nbsp;Lagrangian&nbsp;submanifolds</a>
   <a href="#floer">6&nbsp;Floer&nbsp;homology&nbsp;—&nbsp;a&nbsp;preview</a>
   <a href="#connections">7&nbsp;Connections</a>
+<button type="button" class="toc-more-btn" aria-expanded="false" aria-controls="toc-more" aria-label="More: nearby topics, site pages, theme and display">⋯</button>
 </nav>
 <div id="mv-lineage-mount" class="lineage-strip" hidden></div>
 
@@ -102,7 +103,7 @@ window.MVKatexMacros={
     <button id="f-omega" class="active">$\omega = dx\wedge dy$</button>
     <button id="f-g">$g = dx\otimes dx + dy\otimes dy$</button>
   </div>
-  <svg id="f-svg" viewBox="0 0 760 320" width="100%" role="group" aria-label="Widget · symplectic form vs metric on a tangent plane"></svg>
+  <svg id="f-svg" viewBox="0 0 760 320" width="100%" style="touch-action:none" role="group" aria-label="Widget · symplectic form vs metric on a tangent plane"></svg>
   <div class="readout" id="f-out"></div>
   <p class="small">Drag the heads of $u$ (yellow) and $v$ (cyan). Symplectic mode shades the parallelogram by signed oriented area $\omega(u,v) = u_xv_y - u_yv_x$ — flip $u\leftrightarrow v$ and the sign flips. Metric mode shows $g(u,v) = u_xv_x+u_yv_y$, a symmetric pairing without orientation.</p>
 </div>
@@ -428,6 +429,7 @@ and Floer proved $\partial^2 = 0$ and $HF_*(M;H,J) \cong H_*(M)$.</p>
     draw();
   });
   svg.addEventListener("pointerup", () => { dragging = null; });
+  svg.addEventListener("pointercancel", () => { dragging = null; });
   bOmega.addEventListener("click", () => { mode = "omega"; bOmega.classList.add("active"); bG.classList.remove("active"); draw(); });
   bG.addEventListener("click", () => { mode = "g"; bG.classList.add("active"); bOmega.classList.remove("active"); draw(); });
   draw();

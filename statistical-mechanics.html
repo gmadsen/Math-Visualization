@@ -56,7 +56,7 @@ window.MVKatexMacros={
 <body data-section="mathematical-physics">
 <script src="./js/page-helpers.js"></script>
 
-<nav class="toc"><a href="./index.html" style="color:var(--violet);font-weight:500">← Notebook</a><div class="breadcrumb"></div><span class="nav-links"><a class="nav-link" href="./pathway.html">Pathway</a><a class="nav-link" href="./tours.html">Tours</a><a class="nav-link" href="./history.html">History</a><a class="nav-link" href="./tags.html">Themes</a><a class="nav-link" href="./mindmap.html">Mindmap</a><a class="nav-link" href="./search.html">Search</a></span><span class="mv-theme-slot"></span>
+<nav class="toc"><a class="toc-home" href="./index.html" style="color:var(--violet);font-weight:500">←<span class="toc-home-label"> Notebook</span></a><div class="breadcrumb"></div><div class="toc-more" id="toc-more"><span class="nav-links"><a class="nav-link" href="./pathway.html">Pathway</a><a class="nav-link" href="./tours.html">Tours</a><a class="nav-link" href="./history.html">History</a><a class="nav-link" href="./tags.html">Themes</a><a class="nav-link" href="./mindmap.html">Mindmap</a><a class="nav-link" href="./search.html">Search</a></span><span class="mv-theme-slot"></span></div>
   <a href="#microstates-ensembles">1&nbsp;Microstates&nbsp;and&nbsp;ensembles</a>
   <a href="#boltzmann-canonical">2&nbsp;Boltzmann&nbsp;distribution&nbsp;and&nbsp;the&nbsp;canonical&nbsp;ensemble</a>
   <a href="#entropy-gibbs">3&nbsp;Entropy&nbsp;and&nbsp;the&nbsp;Gibbs&nbsp;distribution</a>
@@ -65,6 +65,7 @@ window.MVKatexMacros={
   <a href="#renormalization-group">6&nbsp;The&nbsp;renormalization&nbsp;group</a>
   <a href="#large-deviations-equilibrium">7&nbsp;Large&nbsp;deviations&nbsp;and&nbsp;equilibrium&nbsp;fluctuations</a>
   <a href="#connections">8&nbsp;Connections</a>
+<button type="button" class="toc-more-btn" aria-expanded="false" aria-controls="toc-more" aria-label="More: nearby topics, site pages, theme and display">⋯</button>
 </nav>
 <div id="mv-lineage-mount" class="lineage-strip" hidden></div>
 
@@ -784,7 +785,7 @@ function decorate(D){
   let drag=false;
   svg.addEventListener('pointerdown',function(ev){ var p=toData(ev); if(p.x>=bx0-12&&p.x<=bx1+12&&p.y>=by1-12&&p.y<=by0+12){ drag=true; ev.preventDefault(); try{svg.setPointerCapture(ev.pointerId);}catch(e){} setFrom(ev); } });
   window.addEventListener('pointermove',function(ev){ if(!drag)return; setFrom(ev); });
-  window.addEventListener('pointerup',function(){ drag=false; });
+  ['pointerup','pointercancel'].forEach(function(t){ window.addEventListener(t,function(){ drag=false; }); });
   var rb=$('#w-ising-pad-reset'); if(rb) rb.addEventListener('click',function(){ px=0.6; py=0; drawDyn(); });
   buildStatic(); drawDyn();
 })();

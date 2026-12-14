@@ -86,7 +86,7 @@ export function renderScript(params) {
     `  let drag=false;\n` +
     `  svg.addEventListener('pointerdown',function(ev){ const pt=toData(ev); const vx=Math.cos(th), vy=Math.sin(th); if(Math.hypot(pt.x-vx,pt.y-vy)<0.5){ drag=true; ev.preventDefault(); try{svg.setPointerCapture(ev.pointerId);}catch(e){} } });\n` +
     `  window.addEventListener('pointermove',function(ev){ if(!drag)return; const pt=toData(ev); if(Math.hypot(pt.x,pt.y)>1e-3){ th=Math.atan2(pt.y,pt.x); render(); } });\n` +
-    `  window.addEventListener('pointerup',function(){ drag=false; });\n` +
+    `  ['pointerup','pointercancel'].forEach(function(t){ window.addEventListener(t,function(){ drag=false; }); });\n` +
     `  const rb=$('#${widgetId}-reset'); if(rb) rb.addEventListener('click',function(){ th=${initialAngleDeg}*Math.PI/180; render(); });\n` +
     `  render();\n` +
     `})();\n` +

@@ -56,7 +56,7 @@ window.MVKatexMacros={
 <body data-section="control-theory-and-optimization">
 <script src="./js/page-helpers.js"></script>
 
-<nav class="toc"><a href="./index.html" style="color:var(--violet);font-weight:500">← Notebook</a><div class="breadcrumb"></div><span class="nav-links"><a class="nav-link" href="./pathway.html">Pathway</a><a class="nav-link" href="./tours.html">Tours</a><a class="nav-link" href="./history.html">History</a><a class="nav-link" href="./tags.html">Themes</a><a class="nav-link" href="./mindmap.html">Mindmap</a><a class="nav-link" href="./search.html">Search</a></span><span class="mv-theme-slot"></span>
+<nav class="toc"><a class="toc-home" href="./index.html" style="color:var(--violet);font-weight:500">←<span class="toc-home-label"> Notebook</span></a><div class="breadcrumb"></div><div class="toc-more" id="toc-more"><span class="nav-links"><a class="nav-link" href="./pathway.html">Pathway</a><a class="nav-link" href="./tours.html">Tours</a><a class="nav-link" href="./history.html">History</a><a class="nav-link" href="./tags.html">Themes</a><a class="nav-link" href="./mindmap.html">Mindmap</a><a class="nav-link" href="./search.html">Search</a></span><span class="mv-theme-slot"></span></div>
   <a href="#normal-form">1&nbsp;Normal-form&nbsp;games&nbsp;&amp;&nbsp;dominance</a>
   <a href="#nash">2&nbsp;Nash&nbsp;equilibrium</a>
   <a href="#minimax">3&nbsp;Zero-sum&nbsp;games&nbsp;&amp;&nbsp;the&nbsp;minimax&nbsp;theorem</a>
@@ -64,6 +64,7 @@ window.MVKatexMacros={
   <a href="#cooperative">5&nbsp;Cooperative&nbsp;games:&nbsp;core&nbsp;&amp;&nbsp;Shapley&nbsp;value</a>
   <a href="#mechanism">6&nbsp;Mechanism&nbsp;design&nbsp;&amp;&nbsp;auctions</a>
   <a href="#connections">7&nbsp;Connections</a>
+<button type="button" class="toc-more-btn" aria-expanded="false" aria-controls="toc-more" aria-label="More: nearby topics, site pages, theme and display">⋯</button>
 </nav>
 <div id="mv-lineage-mount" class="lineage-strip" hidden></div>
 
@@ -587,7 +588,7 @@ window.MVKatexMacros={
   function onMove(ev){ if(!dragging)return; var d=toData(ev); p=d[0]; q=d[1]; render(); ev.preventDefault(); }
   svg.addEventListener('pointerdown',function(ev){ dragging=true; var d=toData(ev); p=d[0]; q=d[1]; render(); if(svg.setPointerCapture&&ev.pointerId!=null){ try{ svg.setPointerCapture(ev.pointerId); }catch(e){} } ev.preventDefault(); });
   svg.addEventListener('pointermove',onMove);
-  window.addEventListener('pointerup',function(){ dragging=false; });
+  ['pointerup','pointercancel'].forEach(function(t){ window.addEventListener(t,function(){ dragging=false; }); });
   $('#w-br-game').addEventListener('click',function(){ gi=(gi+1)%GAMES.length; p=0.5; q=0.5; render(); });
   $('#w-br-snap').addEventListener('click',function(){ var nl=nashList(); if(nl.length){ p=nl[0][0]; q=nl[0][1]; render(); } });
   render();

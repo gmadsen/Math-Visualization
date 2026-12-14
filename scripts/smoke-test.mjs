@@ -64,7 +64,7 @@ function mvQuizInitTopic(html) {
   return m ? m[1] : null;
 }
 function hasNotebookBacklink(html) {
-  return /←\s*Notebook/.test(html) || /← Index/.test(html);
+  return /←(?:\s|<[^>]*>)*Notebook/.test(html) || /← Index/.test(html);
 }
 function titleText(html) {
   const m = html.match(/<title>([^<]*)<\/title>/i);

@@ -146,7 +146,7 @@ export function renderScript(params) {
   function onMove(ev){ if(!dragging)return; var d=toData(ev); p=d[0]; q=d[1]; render(); ev.preventDefault(); }
   svg.addEventListener('pointerdown',function(ev){ dragging=true; var d=toData(ev); p=d[0]; q=d[1]; render(); if(svg.setPointerCapture&&ev.pointerId!=null){ try{ svg.setPointerCapture(ev.pointerId); }catch(e){} } ev.preventDefault(); });
   svg.addEventListener('pointermove',onMove);
-  window.addEventListener('pointerup',function(){ dragging=false; });
+  ['pointerup','pointercancel'].forEach(function(t){ window.addEventListener(t,function(){ dragging=false; }); });
   $('#${widgetId}-game').addEventListener('click',function(){ gi=(gi+1)%GAMES.length; p=0.5; q=0.5; render(); });
   $('#${widgetId}-snap').addEventListener('click',function(){ var nl=nashList(); if(nl.length){ p=nl[0][0]; q=nl[0][1]; render(); } });
   render();

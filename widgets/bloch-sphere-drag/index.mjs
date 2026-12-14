@@ -109,7 +109,7 @@ export function renderScript(params) {
     `  window.addEventListener('pointermove',function(ev){ if(!dragging) return; const p=toSvg(ev);\n` +
     `    lastGate=null; ph+=(p.x-last.x)*0.012; th+=(p.y-last.y)*0.010;\n` +
     `    th=Math.max(0.001,Math.min(Math.PI-0.001,th)); last=p; ghost=null; render(); });\n` +
-    `  window.addEventListener('pointerup',function(){ dragging=false; svg.style.cursor='grab'; });\n` +
+    `  ['pointerup','pointercancel'].forEach(function(t){ window.addEventListener(t,function(){ dragging=false; svg.style.cursor='grab'; }); });\n` +
     `  // gates as sphere maps (computed in Cartesian, back to angles)\n` +
     `  function setFromVec(v){ th=Math.acos(Math.max(-1,Math.min(1,v[2]))); ph=Math.atan2(v[1],v[0]); }\n` +
     `  function gate(map,name){ ghost=[th,ph]; lastGate=name; const v=bloch(th,ph); setFromVec(map(v)); render(); }\n` +

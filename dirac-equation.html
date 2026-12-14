@@ -56,7 +56,7 @@ window.MVKatexMacros={
 <body data-section="mathematical-physics">
 <script src="./js/page-helpers.js"></script>
 
-<nav class="toc"><a href="./index.html" style="color:var(--violet);font-weight:500">← Notebook</a><div class="breadcrumb"></div><span class="nav-links"><a class="nav-link" href="./pathway.html">Pathway</a><a class="nav-link" href="./tours.html">Tours</a><a class="nav-link" href="./history.html">History</a><a class="nav-link" href="./tags.html">Themes</a><a class="nav-link" href="./mindmap.html">Mindmap</a><a class="nav-link" href="./search.html">Search</a></span><span class="mv-theme-slot"></span>
+<nav class="toc"><a class="toc-home" href="./index.html" style="color:var(--violet);font-weight:500">←<span class="toc-home-label"> Notebook</span></a><div class="breadcrumb"></div><div class="toc-more" id="toc-more"><span class="nav-links"><a class="nav-link" href="./pathway.html">Pathway</a><a class="nav-link" href="./tours.html">Tours</a><a class="nav-link" href="./history.html">History</a><a class="nav-link" href="./tags.html">Themes</a><a class="nav-link" href="./mindmap.html">Mindmap</a><a class="nav-link" href="./search.html">Search</a></span><span class="mv-theme-slot"></span></div>
   <a href="#derivation">1&nbsp;From&nbsp;$E^2=p^2+m^2$&nbsp;to&nbsp;a&nbsp;first-order&nbsp;operator</a>
   <a href="#equation">2&nbsp;The&nbsp;Dirac&nbsp;equation&nbsp;in&nbsp;covariant&nbsp;form</a>
   <a href="#spin-half">3&nbsp;Spin-½&nbsp;from&nbsp;the&nbsp;Dirac&nbsp;equation</a>
@@ -64,6 +64,7 @@ window.MVKatexMacros={
   <a href="#antiparticles">5&nbsp;Negative-energy&nbsp;sea&nbsp;and&nbsp;the&nbsp;prediction&nbsp;of&nbsp;antimatter</a>
   <a href="#non-rel-limit">6&nbsp;Non-relativistic&nbsp;limit&nbsp;and&nbsp;Pauli&nbsp;equation</a>
   <a href="#connections">7&nbsp;Connections</a>
+<button type="button" class="toc-more-btn" aria-expanded="false" aria-controls="toc-more" aria-label="More: nearby topics, site pages, theme and display">⋯</button>
 </nav>
 <div id="mv-lineage-mount" class="lineage-strip" hidden></div>
 
@@ -403,7 +404,7 @@ $$\boxed{\;\vec J \;=\; \vec L + \tfrac{1}{2}\vec\Sigma\quad\text{commutes with 
   <div class="row">
     <span class="small">Drag the white dot to set the boost direction $\hat n$.</span>
   </div>
-  <svg id="spin-svg" viewBox="-220 -130 440 260" width="100%" height="280" role="group" aria-label="Boost of a rest-frame spin-up Dirac spinor"></svg>
+  <svg id="spin-svg" viewBox="-220 -130 440 260" width="100%" height="280" style="touch-action:none" role="group" aria-label="Boost of a rest-frame spin-up Dirac spinor"></svg>
   <div id="spin-out" class="readout"></div>
 </div><script>
 (function(){
@@ -442,9 +443,10 @@ $$\boxed{\;\vec J \;=\; \vec L + \tfrac{1}{2}\vec\Sigma\quad\text{commutes with 
         theta = Math.atan2(local.y - cy, local.x - cx);
         draw();
       };
-      const onUp = () => { svg.removeEventListener('pointermove', onMove); svg.removeEventListener('pointerup', onUp); };
+      const onUp = () => { svg.removeEventListener('pointermove', onMove); svg.removeEventListener('pointerup', onUp); svg.removeEventListener('pointercancel', onUp); };
       svg.addEventListener('pointermove', onMove);
       svg.addEventListener('pointerup', onUp);
+      svg.addEventListener('pointercancel', onUp);
     });
     const xi = parseFloat(xiIn.value);
     const sp = boostedSpinor(xi, theta);

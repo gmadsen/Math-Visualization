@@ -92,7 +92,7 @@ export function renderScript(params) {
     `  var drag=false;\n` +
     `  svg.addEventListener('pointerdown',function(ev){ drag=true; ev.preventDefault(); try{svg.setPointerCapture(ev.pointerId);}catch(e){} setA(toX(ev)); });\n` +
     `  window.addEventListener('pointermove',function(ev){ if(!drag)return; setA(toX(ev)); });\n` +
-    `  window.addEventListener('pointerup',function(){ drag=false; });\n` +
+    `  ['pointerup','pointercancel'].forEach(function(t){ window.addEventListener(t,function(){ drag=false; }); });\n` +
     `  sel.addEventListener('change',function(){ ci=+sel.value; load(); });\n` +
     `  $('#${widgetId}-epsup').addEventListener('click',function(){ var c=C(); eps=Math.min((c.y1-c.y0)*0.6,eps*1.4); minD=Infinity; render(); });\n` +
     `  $('#${widgetId}-epsdn').addEventListener('click',function(){ eps=Math.max((C().y1-C().y0)*0.01,eps/1.4); minD=Infinity; render(); });\n` +

@@ -104,7 +104,7 @@ export function renderScript(params) {
     `  function hit(pt){ const di=Math.hypot(pt.x-a,pt.y-c), dj=Math.hypot(pt.x-b,pt.y-d), r=16/S; if(di<r&&di<=dj) return 'i'; if(dj<r) return 'j'; return null; }\n` +
     `  svg.addEventListener('pointerdown',function(ev){ const pt=toData(ev); drag=hit(pt); if(drag){ ev.preventDefault(); try{svg.setPointerCapture(ev.pointerId);}catch(e){} } });\n` +
     `  window.addEventListener('pointermove',function(ev){ if(!drag)return; const pt=toData(ev); let x=Math.max(-R,Math.min(R,pt.x)), y=Math.max(-R,Math.min(R,pt.y)); if(drag==='i'){a=x;c=y;} else {b=x;d=y;} render(); });\n` +
-    `  window.addEventListener('pointerup',function(){ drag=null; });\n` +
+    `  ['pointerup','pointercancel'].forEach(function(t){ window.addEventListener(t,function(){ drag=null; }); });\n` +
     `  const rb=$('#${widgetId}-reset'); if(rb) rb.addEventListener('click',function(){ a=${a0};b=${b0};c=${c0};d=${d0}; render(); });\n` +
     `  render();\n` +
     `})();\n` +

@@ -108,7 +108,7 @@ export function renderScript(params) {
     `  let drag=false;\n` +
     `  svg.addEventListener('pointerdown',function(ev){ const pt=toData(ev); const p=curve(tt); if(Math.hypot(pt.x-p[0],pt.y-p[1])<0.45){ drag=true; ev.preventDefault(); try{svg.setPointerCapture(ev.pointerId);}catch(e){} } });\n` +
     `  window.addEventListener('pointermove',function(ev){ if(!drag)return; tt=nearestT(toData(ev)); render(); });\n` +
-    `  window.addEventListener('pointerup',function(){ drag=false; });\n` +
+    `  ['pointerup','pointercancel'].forEach(function(t){ window.addEventListener(t,function(){ drag=false; }); });\n` +
     `  const rb=$('#${widgetId}-reset'); if(rb) rb.addEventListener('click',function(){ tt=${initialT}; render(); });\n` +
     `  render();\n` +
     `})();\n` +

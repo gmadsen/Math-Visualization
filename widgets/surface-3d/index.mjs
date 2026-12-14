@@ -89,7 +89,7 @@ export function renderScript(params) {
     `  }\n` +
     `  svg.addEventListener('pointerdown',function(ev){ ev.preventDefault(); dragging=true; lx=ev.clientX; ly=ev.clientY; svg.style.cursor='grabbing'; });\n` +
     `  window.addEventListener('pointermove',function(ev){ if(!dragging) return; yaw+=(ev.clientX-lx)*0.01; pitch+=(ev.clientY-ly)*0.01; pitch=Math.max(-1.5,Math.min(1.5,pitch)); lx=ev.clientX; ly=ev.clientY; render(); });\n` +
-    `  window.addEventListener('pointerup',function(){ if(dragging){ dragging=false; svg.style.cursor='grab'; render(); } });\n` +
+    `  ['pointerup','pointercancel'].forEach(function(t){ window.addEventListener(t,function(){ if(dragging){ dragging=false; svg.style.cursor='grab'; render(); } }); });\n` +
     (params.sliders || []).map(s => `  $('#${s.id}').addEventListener('input',render);`).join('\n') + (params.sliders && params.sliders.length ? '\n' : '') +
     `  render();\n` +
     `})();\n` +
