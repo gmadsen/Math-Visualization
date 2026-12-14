@@ -800,11 +800,11 @@ window.MVKatexMacros={
 <section id="tracy-widom">
 <h2>4. Tracy–Widom and the soft edge</h2>
 
-<p>The semicircle and Marchenko–Pastur tell us what bulk eigenvalues do. What about the <em>largest</em>? For a GUE matrix of size $N$, the bulk runs out at $\lambda \approx 2\sqrt N$. The fluctuations of $\lambda_{\max}$ around this edge are the heart of the soft-edge story.</p>
+<p>The semicircle and Marchenko–Pastur tell us what bulk eigenvalues do. What about the <em>largest</em>? For a GUE matrix of size $N$, the bulk runs out at $\lambda \approx 2\sqrt N$. The fluctuations of $\lambda_{\mathrm{max}}$ around this edge are the heart of the soft-edge story.</p>
 
 <p>The right scaling is</p>
 
-<p style="text-align:center">$\xi_N \;=\; N^{1/6}\bigl(\lambda_{\max}-2\sqrt N\bigr).$</p>
+<p style="text-align:center">$\xi_N \;=\; N^{1/6}\bigl(\lambda_{\mathrm{max}}-2\sqrt N\bigr).$</p>
 
 <p>Then $\xi_N\Rightarrow F_\beta$, the <strong>Tracy–Widom distribution</strong> of index $\beta$. The three classical $\beta$ values give three distributions $F_1,F_2,F_4$, characterised by a Fredholm-determinant identity:</p>
 
@@ -971,7 +971,7 @@ window.MVKatexMacros={
 })();
 </script>
 
-<div class="bad"><strong>Asymmetric, not Gaussian.</strong> Compare $F_\beta$ to a Gaussian of matching mean and variance: $F_\beta$ has a heavier left tail and a thinner right tail. The largest eigenvalue is more likely to be smaller than expected than larger. This rules out naïve "$\lambda_{\max}$ is normal because it's an extreme statistic" intuitions inherited from Fisher–Tippett.</div>
+<div class="bad"><strong>Asymmetric, not Gaussian.</strong> Compare $F_\beta$ to a Gaussian of matching mean and variance: $F_\beta$ has a heavier left tail and a thinner right tail. The largest eigenvalue is more likely to be smaller than expected than larger. This rules out naïve "$\lambda_{\mathrm{max}}$ is normal because it's an extreme statistic" intuitions inherited from Fisher–Tippett.</div>
 
 <div class="quiz" data-concept="rmt-tracy-widom"></div><!-- backlinks-auto-begin -->
 <aside class="related">
@@ -1132,7 +1132,7 @@ window.MVKatexMacros={
 
 <p>Zoom in by a factor of $N$ on a point $E\in(-2,2)$ inside the bulk. The eigenvalues in a window of width $1/N$ form, after rescaling by the mean spacing $1/(N\rho_{\mathrm{sc}}(E))$, a determinantal point process with the <strong>sine kernel</strong>:</p>
 
-<p style="text-align:center">$K_{\sin}(x,y)\;=\;\dfrac{\sin\pi(x-y)}{\pi(x-y)}.$</p>
+<p style="text-align:center">$K_{\mathrm{sin}}(x,y)\;=\;\dfrac{\sin\pi(x-y)}{\pi(x-y)}.$</p>
 
 <p>For GUE this is Dyson's classical result (1962). For general Wigner matrices it was conjectured for decades and proved by Erdős–Schlein–Yau and independently Tao–Vu around 2010, via two complementary routes:</p>
 
@@ -1143,7 +1143,7 @@ window.MVKatexMacros={
 
 <h3>Edge universality</h3>
 
-<p>The same story plays out at the soft edge: $N^{1/6}(\lambda_{\max}-2\sqrt N)$ converges to $F_\beta$ <em>regardless of entry distribution</em> (subject to a sub-Gaussian tail). The Tracy–Widom law is universal.</p>
+<p>The same story plays out at the soft edge: $N^{1/6}(\lambda_{\mathrm{max}}-2\sqrt N)$ converges to $F_\beta$ <em>regardless of entry distribution</em> (subject to a sub-Gaussian tail). The Tracy–Widom law is universal.</p>
 
 <div class="widget" id="w-univ">
   <div class="hd"><div class="ttl">Three distributions, one semicircle</div><div class="hint">Gaussian / Rademacher / uniform entries — same density</div></div>

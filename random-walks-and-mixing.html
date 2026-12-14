@@ -462,8 +462,8 @@ $$1=\lambda_1\;>\;\lambda_2\;\ge\;\cdots\;\ge\;\lambda_n\;\ge\;-1.$$
 The <strong>spectral gap</strong> is $\gamma=1-\lambda_2$ (the <em>relaxation</em> gap), and the <strong>absolute spectral gap</strong> is $\gamma_*=1-\max(|\lambda_2|,|\lambda_n|)$.</p>
 
 <div class="ok"><strong>Spectral mixing-time bound (reversible).</strong>
-$$\Big(\frac{1}{\gamma_*}-1\Big)\,\log\!\frac{1}{2\varepsilon}\;\le\;t_{\mathrm{mix}}(\varepsilon)\;\le\;\frac{1}{\gamma_*}\,\log\!\frac{1}{\pi_{\min}\varepsilon},$$
-where $\pi_{\min}=\min_i\pi_i$. Big gap ⇒ fast mixing; tiny gap ⇒ either a near-disconnection ($\lambda_2\to 1$, Cheeger) or a near-bipartite oscillation ($\lambda_n\to -1$).</div>
+$$\Big(\frac{1}{\gamma_*}-1\Big)\,\log\!\frac{1}{2\varepsilon}\;\le\;t_{\mathrm{mix}}(\varepsilon)\;\le\;\frac{1}{\gamma_*}\,\log\!\frac{1}{\pi_{\mathrm{min}}\varepsilon},$$
+where $\pi_{\mathrm{min}}=\min_i\pi_i$. Big gap ⇒ fast mixing; tiny gap ⇒ either a near-disconnection ($\lambda_2\to 1$, Cheeger) or a near-bipartite oscillation ($\lambda_n\to -1$).</div>
 
 <p><strong>Why does $\lambda_2$ control the rate?</strong> Decompose any starting distribution in the basis of $P$-eigenvectors $u_1,\ldots,u_n$. The component along $u_1\propto\pi$ is preserved; every other component $\langle p,u_k\rangle$ decays by a factor of $\lambda_k$ per step. After $t$ steps the surviving contribution is at most $|\lambda_{\max\;{\rm nontrivial}}|^t$ in $\ell^2(\pi)$ — Cauchy–Schwarz then converts this to TV.</p>
 

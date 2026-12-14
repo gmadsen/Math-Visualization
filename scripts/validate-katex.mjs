@@ -28,12 +28,10 @@
 // we catch the ~80% of failures that are structural, which is by far the
 // noisiest class in practice.
 //
-// Walks:
-//   - quizzes/*.json → every `quiz.questions[i].q`, `.explain`, each string
-//     in `.choices` (for mcq). Same for the `hard` sibling array.
-//   - concepts/*.json → every `concepts[i].blurb`.
-//   - concepts/capstones.json → every `capstone.blurb`.
-//   - content/*.json → every `type:"raw"` block's HTML (issue #210):
+// Walks every typeset string scripts/lib/math-strings.mjs lists (quiz tiers,
+// concept and capstone blurbs, content markup and widget params):
+//   - quizzes, concepts, capstones → all checks below.
+//   - content/*.json markup (issue #210):
 //     structural checks + the doubled-backslash JSON-escape gate. The
 //     macro-warning pass is intentionally NOT run on content prose (it is
 //     dense with page-local macros the global whitelist can't see — see
@@ -51,6 +49,7 @@ import { fileURLToPath } from 'node:url';
 import { loadContentModel } from './lib/content-model.mjs';
 import { loadTopicContent } from './lib/json-block-writer.mjs';
 import { escapedAt, extractSpans } from './lib/math-spans.mjs';
+import { forEachMathString } from './lib/math-strings.mjs';
 import { KATEX_MACROS as SHELL_KATEX_MACROS, topicMacros as pageMacros } from './lib/topic-shell.mjs';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -75,17 +74,6 @@ const STRICT = process.argv.includes('--strict');
 // True only while walking quiz strings (the global-render, no-page-macro
 // surface). Gates the unknown-macro check under --strict.
 let quizContext = false;
-
-// Widget param keys holding raw JavaScript (not KaTeX): their values use
-// `$('#id')` / `${expr}`, which the math-span extractor would misread as
-// `$…$`. Validated content params (title, hint, bodyMarkup, description,
-// controlsLiteral, tableLiteral, dataLiteral, proofsLiteral, labels, …) carry
-// real math and ARE checked. Explicit set, because substring matching on the
-// key name is wrong both ways (`description` contains "script"; the *Literal
-// HTML params contain "literal").
-const CODE_PARAM_KEYS = new Set([
-  'bodyScript', 'scriptBodyLiteral', 'templateLiteral', 'initialCode',
-]);
 
 const errors = [];   // [{ file, path, msg }]
 const warnings = []; // [{ file, path, msg }]
@@ -442,12 +430,6 @@ function checkDoubledBackslash(body) {
 // per-page-macro question). Structural + doubled-backslash are macro-agnostic.
 function validateContentString(s, file, path) {
   if (typeof s !== 'string' || s === '') return;
-  // Strip <script>/<style> bodies first: a raw block often carries a widget's
-  // driving <script>, where JS `$('#id')` and template `${expr}` would be
-  // misread as math `$…$` delimiters. KaTeX only ever renders the prose, so
-  // only the prose is in scope. (Replace with spaces to keep offsets sane.)
-  s = s.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, m => ' '.repeat(m.length))
-       .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, m => ' '.repeat(m.length));
   const { spans, errors: extractErrs } = extractSpans(s);
   for (const e of extractErrs) errors.push({ file, path, msg: e });
   for (const span of spans) {
@@ -514,88 +496,23 @@ for (const topicId of model.topicIds) {
 }
 
 // ─────────────────────────────────────────────────────────────────────────
-// Walk quizzes.
-
-for (const [topic, bank] of model.quizBanks) {
-  if (!bank) continue;
-  // NOTE: do NOT apply the page's per-page macros to quiz strings. Quiz DOM is
-  // typeset by js/quiz.js with its own `renderMathInElement(el, {delimiters,
-  // throwOnError:false})` that does NOT pass the page loader's `macros` — so a
-  // quiz using e.g. `$\Sha$` renders raw even on a page that declares \Sha.
-  // Recognizing page macros here would MASK that real quiz-render bug (Codex
-  // review, #405). Quizzes get the global whitelist only; per-page macros
-  // apply to concept blurbs (which render in the page's own auto-render pass).
-  // The proper end-state is to make quiz.js inherit the macro map — the known
-  // corpus-wide quiz-macro-leak — tracked separately.
-  activeTopicMacros = null;
-  quizContext = true;
-  const rel = `quizzes/${topic}.json`;
-  const quizzes = (bank && bank.quizzes) || {};
-  for (const [conceptId, quiz] of Object.entries(quizzes)) {
-    if (!quiz || typeof quiz !== 'object') continue;
-    for (const tier of ['questions', 'hard', 'expert']) {
-      const arr = Array.isArray(quiz[tier]) ? quiz[tier] : null;
-      if (!arr) continue;
-      for (let i = 0; i < arr.length; i++) {
-        const q = arr[i];
-        if (!q || typeof q !== 'object') continue;
-        const base = `quizzes.${conceptId}.${tier}[${i}]`;
-        validateString(q.q,       rel, `${base}.q`);
-        validateString(q.explain, rel, `${base}.explain`);
-        validateString(q.hint,    rel, `${base}.hint`);
-        if ((q.type === 'mcq' || q.type === 'multi-select' || q.type === 'proof-completion')
-            && Array.isArray(q.choices)) {
-          for (let j = 0; j < q.choices.length; j++) {
-            validateString(q.choices[j], rel, `${base}.choices[${j}]`);
-          }
-        }
-        if ((q.type === 'ordering') && Array.isArray(q.items)) {
-          for (let j = 0; j < q.items.length; j++) {
-            validateString(q.items[j], rel, `${base}.items[${j}]`);
-          }
-        }
-        if ((q.type === 'proof-completion' || q.type === 'spot-the-error')
-            && Array.isArray(q.steps)) {
-          for (let j = 0; j < q.steps.length; j++) {
-            validateString(q.steps[j], rel, `${base}.steps[${j}]`);
-          }
-        }
-        if (q.type === 'matching') {
-          if (Array.isArray(q.left)) {
-            for (let j = 0; j < q.left.length; j++) {
-              validateString(q.left[j], rel, `${base}.left[${j}]`);
-            }
-          }
-          if (Array.isArray(q.right)) {
-            for (let j = 0; j < q.right.length; j++) {
-              validateString(q.right[j], rel, `${base}.right[${j}]`);
-            }
-          }
-        }
-      }
-    }
-  }
-}
-
-// ─────────────────────────────────────────────────────────────────────────
-// Walk concept blurbs (each owner topic).
-
-quizContext = false;
-for (const c of model.concepts.values()) {
-  activeTopicMacros = topicMacros.get(c.topic) || null;
-  const rel = `concepts/${c.topic}.json`;
-  const key = c.id;
-  validateString(c.blurb, rel, `concepts[${key}].blurb`);
-}
-
-// Capstones: no single owning page, so only the global whitelist applies.
-activeTopicMacros = null;
-for (let i = 0; i < model.capstones.length; i++) {
-  const c = model.capstones[i];
-  if (!c || typeof c !== 'object') continue;
-  const key = c.id || `#${i}`;
-  validateString(c.blurb, 'concepts/capstones.json', `capstones[${key}].blurb`);
-}
+// Walk every typeset string (lib/math-strings.mjs owns where they live).
+//
+// NOTE: do NOT apply the page's per-page macros to quiz strings. Quiz DOM is
+// typeset by js/quiz.js with its own `renderMathInElement(el, {delimiters,
+// throwOnError:false})` that does NOT pass the page loader's `macros` — so a
+// quiz using e.g. `$\Sha$` renders raw even on a page that declares \Sha.
+// Recognizing page macros here would MASK that real quiz-render bug (Codex
+// review, #405). Quizzes get the global whitelist only; per-page macros
+// apply to concept blurbs (which render in the page's own auto-render pass).
+// Capstones have no single owning page, so only the global whitelist applies.
+// Content prose gets the macro-agnostic checks (see validateContentString).
+forEachMathString(model, repoRoot, ({ kind, topic, file, path, text }) => {
+  quizContext = kind === 'quiz';
+  activeTopicMacros = kind === 'concept' ? topicMacros.get(topic) || null : null;
+  if (kind === 'content') validateContentString(text, file, path);
+  else validateString(text, file, path);
+});
 
 // Dead `renderMathInElement(<svg>, …)` calls (issue #203): KaTeX's
 // auto-render extension explicitly does NOT descend into SVG subtrees, so any
@@ -647,61 +564,16 @@ function scanDeadSvgKatex(node, rel, path) {
   }
 }
 
-// Content raw blocks (issue #210): the structured `content/<topic>.json` source
-// — never walked before, so JSON-escape-level bugs (doubled backslash) slid
-// past CI until a human reviewer caught them. Walk every `type:"raw"` block's
-// HTML for structural + doubled-backslash issues (macro-agnostic, see
-// validateContentString). `loadTopicContent` JSON-decodes the doc, so the
-// strings here are the post-decode form the browser ultimately parses.
+// Content (issue #210): the structured `content/<topic>.json` source was
+// walked above for structural + doubled-backslash issues; here only for dead
+// SVG typesetting in its scripts.
 let contentTopics = 0;
 for (const topicId of model.topicIds) {
   let doc;
   try { doc = loadTopicContent(topicId, repoRoot); } catch { continue; }
   if (!doc) continue;
   contentTopics++;
-  const rel = `content/${topicId}.json`;
-  const walkParamStrings = (val, path) => {
-    if (typeof val === 'string') {
-      validateContentString(val, rel, path);
-    } else if (Array.isArray(val)) {
-      val.forEach((v, i) => walkParamStrings(v, `${path}[${i}]`));
-    } else if (val && typeof val === 'object') {
-      for (const [k, v] of Object.entries(val)) {
-        // Skip ONLY the params that hold raw JS, where `$('#id')`/`${expr}`
-        // would be misread as math. Use an explicit allowlist, NOT a substring
-        // match: `/script/` also hits `description` and `/literal/` also hits
-        // the HTML-markup params `controlsLiteral`/`tableLiteral` (which carry
-        // real `$…$` math and must be validated). bodyMarkup and the
-        // *Literal HTML/data params stay validated; their <script> bodies are
-        // stripped inside validateContentString.
-        if (CODE_PARAM_KEYS.has(k)) continue;
-        walkParamStrings(v, `${path}.${k}`);
-      }
-    }
-  };
-  const walk = (node, path) => {
-    if (Array.isArray(node)) {
-      node.forEach((v, i) => walk(v, `${path}[${i}]`));
-    } else if (node && typeof node === 'object') {
-      if (node.type === 'raw' && typeof node.html === 'string') {
-        validateContentString(node.html, rel, `${path}.html`);
-      } else if (node.type === 'widget' && node.params && typeof node.params === 'object') {
-        // Codex review on #210/#403: a `type:"widget"` block's params (title,
-        // hint, bodyMarkup, label arrays, …) are rendered into the page via
-        // renderMarkup(params) but validate-widget-params only schema/XSS-checks
-        // them — so the same JSON double-escape can ship inside widget math.
-        // Validate every string-valued param the same way. SKIP keys matching
-        // /script/i: bodyScript/scriptBodyLiteral are JS, where `$('#id')` and
-        // template `${expr}` would be misread as math delimiters.
-        walkParamStrings(node.params, `${path}.params`);
-      }
-      for (const [k, v] of Object.entries(node)) {
-        if (v && typeof v === 'object') walk(v, path ? `${path}.${k}` : k);
-      }
-    }
-  };
-  walk(doc, '');
-  scanDeadSvgKatex(doc, rel, '');
+  scanDeadSvgKatex(doc, `content/${topicId}.json`, '');
 }
 
 // Registry-widget renderers (Codex review on #203): a `type:"widget"` block in

@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// ABOUTME: Real-browser (Playwright/Chromium) smoke test over a curated sample of topic + meta pages.
+// ABOUTME: Real-browser (Playwright: Firefox by default, or Chromium) smoke test over a curated sample of topic + meta pages.
 // ABOUTME: Asserts no JS/console/network errors, KaTeX + sidetoc rendered, widgets react to real input, quizzes persist mastery,
 // ABOUTME: and no text is unreadable in the dark, light or high-contrast theme.
 //
 // Why this exists: every other gate in the rebuild chain is static or jsdom,
 // which cannot see CSS, layout, or real pointer/keyboard interaction. This
-// script loads pages in headless Chromium from a local static server and
+// script loads pages in a headless browser from a local static server and
 // drives widgets through their actual controls (mouse on range tracks, mouse
 // drags on SVG handles, clicks on buttons and custom KaTeX dropdowns).
 //
@@ -26,9 +26,14 @@
 // by the check's own documented rules. Sampled pages are checked at load and
 // again after their widget interactions, because widgets redraw.
 //
+// The reader's browser is desktop Firefox, so Firefox is the default and the
+// browser a reader-visible change is checked in. `--browser chromium` runs the
+// same checks in Chromium plus the phone check (PHONE_PAGES), which only
+// Chromium can do: Playwright's Firefox has no phone emulation.
+//
 // Prerequisites:
 //   - `npm ci --prefix scripts` (Playwright is a devDependency there) and
-//     `npx playwright install chromium` (run from scripts/) once per machine.
+//     `npx playwright install firefox chromium` (run from scripts/) once per machine.
 //   - The data bundles (concepts/bundle.js, quizzes/<topic>.js, …) must exist
 //     on disk: run `node scripts/rebuild.mjs` (or the build-* scripts) first.
 //   - No network: the pages' jsdelivr KaTeX URLs are served from the pinned
@@ -40,6 +45,7 @@
 //   node scripts/test-browser-smoke.mjs --only a,b      only these pages (file names or slugs; any served page)
 //   node scripts/test-browser-smoke.mjs --all-pages     also every other served page (topic checks / errors only)
 //   node scripts/test-browser-smoke.mjs --root <dir>    serve <dir> (a build-site.mjs output) instead of the repo
+//   node scripts/test-browser-smoke.mjs --browser chromium   Chromium instead of Firefox, with the phone check
 //   node scripts/test-browser-smoke.mjs --headed        show the browser (debugging)
 //
 // Deliberately NOT part of scripts/rebuild.mjs: the rebuild chain stays
@@ -48,7 +54,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright';
+import { chromium, firefox } from 'playwright';
 import { findUnreadableText } from './lib/contrast-check.mjs';
 import { routeOffline } from './lib/offline-katex.mjs';
 import { RANDOM_SEED, seedRandomInitScript } from './lib/seeded-random.mjs';
@@ -662,6 +668,8 @@ const KNOWN_FAILURES = {};
 
 const VIEWPORT = { width: 1280, height: 900 };
 const CONCURRENCY = 4;
+// No page needs a third of this (the slowest take about 30 s in Firefox).
+const PAGE_LIMIT_MS = 120000;
 const NAV_TIMEOUT_MS = 45000;
 const CHANGE_TIMEOUT_MS = 3000;
 
@@ -681,14 +689,15 @@ function topicSlugs() {
 }
 
 function parseArgs(argv) {
-  const out = { only: null, headed: false, allPages: false, root: repoRoot };
+  const out = { only: null, headed: false, allPages: false, root: repoRoot, browser: 'firefox' };
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--only') out.only = argv[++i].split(',').map((s) => s.trim().replace(/\.html$/, ''));
     else if (argv[i] === '--headed') out.headed = true;
     else if (argv[i] === '--all-pages') out.allPages = true;
     else if (argv[i] === '--root') out.root = resolve(argv[++i]);
+    else if (argv[i] === '--browser' && ['chromium', 'firefox'].includes(argv[i + 1])) out.browser = argv[++i];
     else if (argv[i] === '--help' || argv[i] === '-h') {
-      console.log('usage: node scripts/test-browser-smoke.mjs [--only page1,page2] [--all-pages] [--root dir] [--headed]');
+      console.log('usage: node scripts/test-browser-smoke.mjs [--only page1,page2] [--all-pages] [--root dir] [--browser firefox|chromium] [--headed]');
       process.exit(0);
     } else {
       console.error(`unknown argument: ${argv[i]}`);
@@ -718,9 +727,10 @@ function collectErrors(page, origin) {
     }
   });
   page.on('requestfailed', (r) => {
-    // Aborted requests on navigation/reload are the browser's own doing.
+    // Aborted requests on navigation/reload are the browser's own doing
+    // (Chromium and Firefox name the same abort differently).
     const why = r.failure()?.errorText || '';
-    if (why === 'net::ERR_ABORTED') return;
+    if (why === 'net::ERR_ABORTED' || why === 'NS_BINDING_ABORTED') return;
     // Our own route handler blocked it; routeOffline() reports the URL.
     if (why === 'net::ERR_BLOCKED_BY_CLIENT') return;
     errors.push(`request failed: ${r.url().replace(origin, '')} (${why})`);
@@ -978,7 +988,8 @@ async function runPage(browser, origin, spec) {
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
-  let specs = [...PAGES, ...META_PAGES.map((m) => ({ ...m, meta: true })), ...PHONE_PAGES];
+  // Playwright's Firefox has no phone emulation (isMobile is refused).
+  let specs = [...PAGES, ...META_PAGES.map((m) => ({ ...m, meta: true })), ...(args.browser === 'firefox' ? [] : PHONE_PAGES)];
   if (args.allPages || args.only) {
     // Every other served page: topic pages get the checks every topic page
     // passes (commonChecks); other pages are load-only (errors only).
@@ -999,12 +1010,15 @@ async function main() {
 
   const t0 = Date.now();
   const server = await startStaticServer(args.root);
-  let browser;
+  // One browser per worker, not one shared by all: a Firefox process has one
+  // mouse for all its windows, so a drag held in one page (mouse.down, moves)
+  // while another page clicks stalls every page's mouse input for good.
+  const launch = () => ({ chromium, firefox })[args.browser].launch({ headless: !args.headed });
   try {
-    browser = await chromium.launch({ headless: !args.headed });
+    await (await launch()).close();
   } catch (err) {
-    console.error(`test-browser-smoke: could not launch Chromium: ${err.message.split('\n')[0]}`);
-    console.error('Install it with: (cd scripts && npx playwright install chromium)');
+    console.error(`test-browser-smoke: could not launch ${args.browser}: ${err.message.split('\n')[0]}`);
+    console.error(`Install it with: (cd scripts && npx playwright install ${args.browser})`);
     await server.close();
     process.exit(1);
   }
@@ -1012,10 +1026,22 @@ async function main() {
   const results = new Map();
   const queue = [...specs];
   await Promise.all(Array.from({ length: CONCURRENCY }, async () => {
+    let browser = await launch();
     while (queue.length) {
       const spec = queue.shift();
       const t = Date.now();
-      const failures = await runPage(browser, server.origin, spec);
+      // Raw page.mouse calls and page.evaluate have no timeout of their own,
+      // so a wedged browser would stall the run forever: a page past the
+      // limit fails by name, and its worker carries on in a fresh browser.
+      let timer;
+      const overrun = new Promise((r) => { timer = setTimeout(() => r(null), PAGE_LIMIT_MS); });
+      let failures = await Promise.race([runPage(browser, server.origin, spec), overrun]);
+      clearTimeout(timer);
+      if (failures === null) {
+        failures = [`did not finish within ${PAGE_LIMIT_MS / 1000} s (browser hung?); restarted the browser`];
+        await Promise.race([browser.close().catch(() => {}), new Promise((r) => setTimeout(r, 10000))]);
+        browser = await launch();
+      }
       const label = spec.phone ? `${spec.page} (phone)` : spec.page;
       results.set(label, failures);
       const ms = Date.now() - t;
@@ -1026,9 +1052,9 @@ async function main() {
         console.log(`ok   ${label} (${ms} ms)`);
       }
     }
+    await browser.close();
   }));
 
-  await browser.close();
   await server.close();
   const failed = [...results].filter(([, f]) => f.length);
   const secs = ((Date.now() - t0) / 1000).toFixed(1);

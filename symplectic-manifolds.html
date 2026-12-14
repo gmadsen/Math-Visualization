@@ -468,11 +468,13 @@ and Floer proved $\partial^2 = 0$ and $HF_*(M;H,J) \cong H_*(M)$.</p>
       points:`${c00.x},${c00.y} ${c10.x},${c10.y} ${c11.x},${c11.y} ${c01.x},${c01.y}`,
       fill:"rgba(255,216,102,0.28)", stroke:"var(--yellow)", "stroke-width":2
     }));
-    // dq ∧ dp vectors at origin
-    drawArrow(svg, [c00.x,c00.y], [c10.x,c10.y], {color:"var(--cyan)", markerId:"d-p", width:2});
-    drawArrow(svg, [c00.x,c00.y], [c01.x,c01.y], {color:"var(--pink)", markerId:"d-q", width:2});
+    // dq ∧ dp vectors at origin. No end padding: drawArrow's default pads (14 + 16 px,
+    // for arrows between nodes) exceed a 24 px cell and would turn the arrows around.
+    drawArrow(svg, [c00.x,c00.y], [c10.x,c10.y], {color:"var(--cyan)", markerId:"d-p", width:2, pad1:0, pad2:0});
+    drawArrow(svg, [c00.x,c00.y], [c01.x,c01.y], {color:"var(--pink)", markerId:"d-q", width:2, pad1:0, pad2:0});
     const lp = SVG("text",{x:c10.x+8,y:c10.y+14,"font-size":12,fill:"var(--cyan)","font-style":"italic"}); lp.textContent = "∂/∂p"; svg.appendChild(lp);
-    const lq = SVG("text",{x:c01.x+8,y:c01.y+4,"font-size":12,fill:"var(--pink)","font-style":"italic"}); lq.textContent = "∂/∂q"; svg.appendChild(lq);
+    // Left of the tip: to its right the label would sit on the highlighted cell.
+    const lq = SVG("text",{x:c01.x-8,y:c01.y+4,"text-anchor":"end","font-size":12,fill:"var(--pink)","font-style":"italic"}); lq.textContent = "∂/∂q"; svg.appendChild(lq);
     // total area is preserved: det(I + tA) up to first order? Actually det = a*d - b*c. Track it.
     const det = a*d - b*c;
     const detSign = det > 0 ? "" : "−";

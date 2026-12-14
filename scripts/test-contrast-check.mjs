@@ -2,9 +2,10 @@
 // ABOUTME: Real-browser unit test for scripts/lib/contrast-check.mjs: hand-built fixtures whose contrast is known,
 // ABOUTME: asserting which text the check flags (HTML and SVG text, alpha layers, opacity, hidden and decorative text).
 //
-// Needs Chromium (like test-browser-smoke.mjs), so it is not a rebuild step.
+// Runs in Firefox, the reader's browser, and in Chromium: test-browser-smoke.mjs
+// applies the check in both. Needs real browsers, so it is not a rebuild step.
 
-import { chromium } from 'playwright';
+import { chromium, firefox } from 'playwright';
 import { findUnreadableText } from './lib/contrast-check.mjs';
 
 const FIXTURE = `<!DOCTYPE html><html><head><style>
@@ -54,20 +55,22 @@ const FIXTURE = `<!DOCTYPE html><html><head><style>
 const EXPECT_FLAGGED = ['bad-white', 'bad-dark-on-dark', 'bad-on-alpha', 'bad-faded', 'svg-bad-on-page', 'svg-bad-on-circle', 'fo-bad-on-page', 'svg-bad-on-wide-cell'];
 const EXPECT_CLEAN = ['ok-ink', 'ok-on-dark', 'skip-hidden', 'skip-sr', 'skip-emoji', 'skip-sep', 'ok-on-gradient', 'svg-ok-on-rect', 'svg-ok-halo', 'fo-ok-on-rect', 'svg-ok-caption-over-dot'];
 
-const browser = await chromium.launch();
-const page = await browser.newPage();
-await page.setContent(FIXTURE);
-const hits = await findUnreadableText(page);
-await browser.close();
-
-const flaggedIds = new Set(hits.map((h) => h.id));
 const problems = [];
-for (const id of EXPECT_FLAGGED) if (!flaggedIds.has(id)) problems.push(`expected #${id} to be flagged, it was not`);
-for (const id of EXPECT_CLEAN) if (flaggedIds.has(id)) problems.push(`#${id} flagged but should not be: ${JSON.stringify(hits.find((h) => h.id === id))}`);
-for (const h of hits) if (!h.id) problems.push(`unexpected hit without an id: ${JSON.stringify(h)}`);
+for (const [name, engine] of [['firefox', firefox], ['chromium', chromium]]) {
+  const browser = await engine.launch();
+  const page = await browser.newPage();
+  await page.setContent(FIXTURE);
+  const hits = await findUnreadableText(page);
+  await browser.close();
+
+  const flaggedIds = new Set(hits.map((h) => h.id));
+  for (const id of EXPECT_FLAGGED) if (!flaggedIds.has(id)) problems.push(`${name}: expected #${id} to be flagged, it was not`);
+  for (const id of EXPECT_CLEAN) if (flaggedIds.has(id)) problems.push(`${name}: #${id} flagged but should not be: ${JSON.stringify(hits.find((h) => h.id === id))}`);
+  for (const h of hits) if (!h.id) problems.push(`${name}: unexpected hit without an id: ${JSON.stringify(h)}`);
+}
 
 if (problems.length) {
   console.error(`test-contrast-check: ${problems.length} problem(s):\n  ${problems.join('\n  ')}`);
   process.exit(1);
 }
-console.log(`test-contrast-check: ok (${EXPECT_FLAGGED.length} flagged, ${EXPECT_CLEAN.length} clean as expected)`);
+console.log(`test-contrast-check: ok in Firefox and Chromium (${EXPECT_FLAGGED.length} flagged, ${EXPECT_CLEAN.length} clean as expected)`);
