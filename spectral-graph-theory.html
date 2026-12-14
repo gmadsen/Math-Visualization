@@ -887,8 +887,8 @@ For an arbitrary graph, replace $\lambda_2$ with the second eigenvalue of the no
 <p>The <strong>spectral gap</strong> of the walk is</p>
 <p style="text-align:center">$\gamma \;=\; 1 - \max(|1-\nu_2|,|1-\nu_n|) \;=\; \min(\nu_2, 2-\nu_n),$</p>
 <p>and the <strong>mixing time</strong> — the time for the walk to forget its start, in total variation — satisfies</p>
-<p style="text-align:center">$\displaystyle t_{\mathrm{mix}}(\varepsilon) \;\le\; \frac{1}{\gamma}\,\log\!\frac{1}{\pi_{\min}\varepsilon},$</p>
-<p>where $\pi$ is the stationary distribution $\pi_i = d_i/(2|E|)$ and $\pi_{\min}=\min_i\pi_i$. Big spectral gap ⇒ fast mixing. Tiny gap ⇒ a near-disconnection or near-bipartiteness that the walk can detect.</p>
+<p style="text-align:center">$\displaystyle t_{\mathrm{mix}}(\varepsilon) \;\le\; \frac{1}{\gamma}\,\log\!\frac{1}{\pi_{\mathrm{min}}\varepsilon},$</p>
+<p>where $\pi$ is the stationary distribution $\pi_i = d_i/(2|E|)$ and $\pi_{\mathrm{min}}=\min_i\pi_i$. Big spectral gap ⇒ fast mixing. Tiny gap ⇒ a near-disconnection or near-bipartiteness that the walk can detect.</p>
 <h3>A walk on a graph is a heat equation</h3>
 <p>Iterating $P^t$ on a starting distribution is the <em>discrete heat equation</em>: on each step every distribution mass averages with neighbours, weighted by $1/d_i$. As $t\to\infty$ the distribution converges to $\pi$. The eigenvalues $1-\nu_k$ are exactly the rates at which the modes $u_k$ decay:</p>
 <p style="text-align:center">$\delta_v\,P^t \;-\; \pi \;=\; \sum_{k\ge 2} \langle\delta_v,u_k\rangle (1-\nu_k)^t u_k.$</p>

@@ -106,13 +106,13 @@ $$u^*(\cdot) \;=\; \operatorname*{arg\,min}_{u(\cdot)\,\in\,\mathcal{U}_{\rm ad}
     <label for="reach-T">horizon $T$</label>
     <input type="range" id="reach-T" min="0.5" max="3" step="0.05" value="1.5">
     <span id="reach-T-out" class="readout">T = 1.50</span>
-    <label for="reach-U">bound $|u|\le u_{\max}$</label>
+    <label for="reach-U">bound $|u|\le u_{\mathrm{max}}$</label>
     <input type="range" id="reach-U" min="0.2" max="2" step="0.05" value="1">
     <span id="reach-U-out" class="readout">u_max = 1.00</span>
   </div>
   <svg id="reach-svg" viewBox="0 0 580 320" width="580" height="320" role="img" aria-label="Reachable set in (position, velocity) of a double integrator with bounded control"></svg>
   <div class="readout" id="reach-out"></div>
-  <p class="small">Plant $\ddot q = u$, $|u|\le u_{\max}$, started at the origin. The reachable set in $(q,\dot q)$ at time $T$ is a parallelogram-like region traced by all admissible inputs. The two extremal corners come from bang-bang controls $u\equiv +u_{\max}$ and $u\equiv -u_{\max}$ (Pontryagin already at work). The yellow filled region is $\mathcal{R}_T(0)$ sampled by random piecewise-constant $u(\cdot)$; the cyan outline is the exact boundary (a quadratic curve in $(q,\dot q)$).</p>
+  <p class="small">Plant $\ddot q = u$, $|u|\le u_{\mathrm{max}}$, started at the origin. The reachable set in $(q,\dot q)$ at time $T$ is a parallelogram-like region traced by all admissible inputs. The two extremal corners come from bang-bang controls $u\equiv +u_{\mathrm{max}}$ and $u\equiv -u_{\mathrm{max}}$ (Pontryagin already at work). The yellow filled region is $\mathcal{R}_T(0)$ sampled by random piecewise-constant $u(\cdot)$; the cyan outline is the exact boundary (a quadratic curve in $(q,\dot q)$).</p>
 </div>
 
 <!-- callback-auto-begin -->
@@ -204,7 +204,7 @@ with the <em>transversality condition</em> $\lambda^*(T) = -\partial_x \Phi(x^*(
 <ol>
   <li><strong>It's Hamilton's equations.</strong> The state-costate flow $(\dot x, \dot\lambda) = (\partial_\lambda H, -\partial_x H)$ is the canonical Hamiltonian flow on the cotangent bundle $T^*\mathbb{R}^n$ with $H$ as Hamiltonian. The co-state $\lambda$ <em>is</em> the conjugate momentum; in mechanics this recovers Hamilton's principle of stationary action.</li>
   <li><strong>It's pointwise.</strong> The optimisation over $u\in U$ happens independently at each $t$ — no integrals, no infinite-dimensional optimisation. This is what makes Pontryagin computable.</li>
-  <li><strong>It generates "bang-bang" controls.</strong> When $H$ is affine in $u$ on a box $U=[u_{\min},u_{\max}]$, the maximiser is at an endpoint: $u^*(t)\in\{u_{\min},u_{\max}\}$, switching when $\partial_u H$ crosses zero. The switching set is determined by the co-state.</li>
+  <li><strong>It generates "bang-bang" controls.</strong> When $H$ is affine in $u$ on a box $U=[u_{\mathrm{min}},u_{\mathrm{max}}]$, the maximiser is at an endpoint: $u^*(t)\in\{u_{\mathrm{min}},u_{\mathrm{max}}\}$, switching when $\partial_u H$ crosses zero. The switching set is determined by the co-state.</li>
 </ol>
 
 <h3>Variational derivation in one frame</h3>

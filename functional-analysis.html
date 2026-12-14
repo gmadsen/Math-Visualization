@@ -579,10 +579,10 @@ $$\|T\| = \sup_{\|x\|\le 1}\|Tx\|_Y = \sup_{x\ne 0}\frac{\|Tx\|_Y}{\|x\|_X} = \i
 <p>Writing $B(X,Y)=\{T\colon X\to Y \text{ bounded linear}\}$, the operator norm makes it a normed space. A foundational fact, often taken for granted: <strong>$B(X,Y)$ is complete whenever $Y$ is</strong>, regardless of completeness of $X$. Completeness transfers from the target, not the source. The proof goes: given Cauchy $(T_n)$, for each $x$ the sequence $(T_n x)$ is Cauchy in $Y$ so it converges to some $Tx$; linearity transfers; then uniformity in $\|x\|\le 1$ upgrades pointwise convergence to operator-norm convergence.</p>
 
 <h3>Computing operator norms of $2\times 2$ matrices</h3>
-<p>On $\mathbb{R}^n$ with the Euclidean norm, the operator norm of a matrix is its <strong>largest singular value</strong>: $\|T\|=\sqrt{\lambda_{\max}(T^\top T)}$. For symmetric $T$, $T^\top T = T^2$ and the singular values are $|\lambda_i|$, so $\|T\|=\max_i|\lambda_i|$. For a general matrix, diagonal entries can drastically under- or overestimate the true operator norm — stretching can be bigger than any single entry (and smaller than the largest singular value when there is cancellation).</p>
+<p>On $\mathbb{R}^n$ with the Euclidean norm, the operator norm of a matrix is its <strong>largest singular value</strong>: $\|T\|=\sqrt{\lambda_{\mathrm{max}}(T^\top T)}$. For symmetric $T$, $T^\top T = T^2$ and the singular values are $|\lambda_i|$, so $\|T\|=\max_i|\lambda_i|$. For a general matrix, diagonal entries can drastically under- or overestimate the true operator norm — stretching can be bigger than any single entry (and smaller than the largest singular value when there is cancellation).</p>
 
 <div class="widget" id="w-opnorm">
-  <div class="hd"><div class="ttl">Operator norm of a $2\times 2$ matrix (Euclidean)</div><div class="hint">$\|T\|=\sigma_{\max}(T)$; drag vectors on the unit circle to see stretching</div></div>
+  <div class="hd"><div class="ttl">Operator norm of a $2\times 2$ matrix (Euclidean)</div><div class="hint">$\|T\|=\sigma_{\mathrm{max}}(T)$; drag vectors on the unit circle to see stretching</div></div>
   <svg id="opnorm-svg" viewBox="0 0 560 360" width="560" height="360" role="img" aria-label="Operator norm of a 2× 2 matrix (Euclidean)"></svg>
   <div class="row">
     <label for="opn-a">$T_{11}$</label>
@@ -2215,7 +2215,7 @@ note: ${d.note}`;
 
 <p>An <strong>extreme point</strong> of a convex set $K$ is a point $e \in K$ that is not in the relative interior of any line segment in $K$: if $e = \tfrac{1}{2}(x+y)$ with $x, y \in K$, then $x = y = e$. Write $\mathrm{ext}(K)$ for the set of extreme points.</p>
 
-<div class="ok"><strong>Krein–Milman.</strong> Let $K$ be a nonempty compact convex subset of a locally convex topological vector space. Then $K$ is the closed convex hull of its extreme points: $K = \overline{\operatorname{conv}}\,\mathrm{ext}(K)$.</div>
+<div class="ok"><strong>Krein–Milman.</strong> Let $K$ be a nonempty compact convex subset of a locally convex topological vector space. Then $K$ is the closed convex hull of its extreme points: $K = \overline{\mathrm{conv}}\,\mathrm{ext}(K)$.</div>
 
 <p><strong>Examples.</strong> The extreme points of the closed unit ball of $\ell^1$ are $\{\pm e_n\}_{n=1}^\infty$, where $e_n$ is the $n$-th standard basis vector — a countable, totally disconnected set whose closed convex hull is nevertheless the entire ball. The extreme points of the closed unit ball of $L^\infty[0,1]$ are the <a href="./measure-theory.html#measurable" data-auto-inline-link="1" data-concept-id="measurable-functions" data-blurb="f measurable iff preimages of Borel sets are measurable; simple functions approximate measurable functions from below.">measurable functions</a> of modulus 1 a.e. The closed unit ball of $L^1[0,1]$ has <em>no</em> extreme points at all — any unit-norm $f$ splits as $\tfrac{1}{2}(g+h)$ with $g, h$ distinct unit-norm functions via mass partition. By Krein–Milman, this forces $L^1$ to <em>not</em> be the dual of any Banach space.</p>
 
