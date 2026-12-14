@@ -76,7 +76,10 @@ svg .mv-diff { fill: none; stroke: var(--pink); stroke-width: 2; stroke-dasharra
 
 /* Tappable marks a widget draws in its own SVG (objects, arrows, cells):
    give the <g> class "mv-hit" and a child with class "mv-ring", and keyboard
-   focus shows as a ring instead of the browser's box outline. */
+   focus shows as a ring instead of the browser's box outline. The ring's
+   whole area takes the tap, unpainted, so a mark is hit anywhere inside its
+   ring: a label beside it (an object's "id" loop) widens the <g>'s box, and
+   the box's centre, where a pointer or test aims, can fall just off the mark. */
 svg .mv-hit { cursor: pointer; outline: none }
-svg .mv-hit .mv-ring { stroke: transparent; fill: none }
+svg .mv-hit .mv-ring { stroke: transparent; fill: none; pointer-events: all }
 svg .mv-hit:focus-visible .mv-ring { stroke: var(--yellow); stroke-width: 3 }
