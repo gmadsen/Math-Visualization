@@ -5,7 +5,10 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Response
-from fastapi.responses import JSONResponse
+from fastapi.openapi.docs import get_swagger_ui_html
+from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
+from swagger_ui_bundle import swagger_ui_path
 
 from . import db
 from .models import (
@@ -28,7 +31,22 @@ def create_app(db_path: Path) -> FastAPI:
         summary="The reader's history: one reader, on their own machine.",
         version="0.1.0",
         lifespan=lifespan,
+        # The default /docs page loads Swagger UI from a CDN; served from the
+        # swagger-ui-bundle package instead, so nothing leaves the machine (A7).
+        docs_url=None,
+        redoc_url=None,
     )
+    app.mount("/docs/assets", StaticFiles(directory=swagger_ui_path), name="docs-assets")
+
+    @app.get("/docs", include_in_schema=False)
+    def docs() -> HTMLResponse:
+        return get_swagger_ui_html(
+            openapi_url="/openapi.json",
+            title=f"{app.title}: API",
+            swagger_js_url="/docs/assets/swagger-ui-bundle.js",
+            swagger_css_url="/docs/assets/swagger-ui.css",
+            swagger_favicon_url="/docs/assets/favicon-32x32.png",
+        )
 
     # Handlers are plain `def`: sqlite3 blocks, so FastAPI runs them in its
     # thread pool rather than on the event loop.

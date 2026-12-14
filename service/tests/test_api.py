@@ -180,3 +180,11 @@ def test_openapi_documents_the_api(client):
     paths = client.get("/openapi.json").json()["paths"]
     assert {"/api/health", "/api/events", "/api/events/{event_id}", "/api/export", "/api/mastery"} <= set(paths)
     assert client.get("/docs").status_code == 200
+
+
+def test_docs_page_loads_nothing_from_third_parties(client):
+    html = client.get("/docs").text
+    assert "cdn.jsdelivr.net" not in html and "https://" not in html.replace("https://swagger.io", "")
+    for asset in ("/docs/assets/swagger-ui-bundle.js", "/docs/assets/swagger-ui.css"):
+        assert asset in html
+        assert client.get(asset).status_code == 200

@@ -1,0 +1,60 @@
+---
+// ABOUTME: "Your record" (design principle A5): what the service holds about the reader, in plain words, with
+// ABOUTME: delete-one, reset-all and export. In the static site it says so and shows what waits in this browser.
+import { getCollection } from 'astro:content';
+import ServiceMark from '../components/ServiceMark.astro';
+import '../styles/app.css';
+
+const titles: Record<string, string> = {};
+for (const t of await getCollection('concepts')) for (const c of t.data.concepts) titles[c.id] = c.title;
+const config = JSON.stringify({ titles }).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Your record</title>
+<link rel="stylesheet" href="./css/topic.css">
+<link rel="stylesheet" href="./css/theme-light.css">
+<script is:inline src="./js/theme-toggle.js"></script>
+<script is:inline src="./js/progress.js"></script>
+<script type="application/json" id="mv-record-config" set:html={config}></script>
+<script>
+  import { start } from '../client/history';
+  import { mountRecord } from '../client/record-view';
+  start();
+  mountRecord();
+</script>
+</head>
+<body>
+<nav class="toc"><a class="toc-home" href="./index.html" style="color:var(--violet);font-weight:500">←<span class="toc-home-label"> Notebook</span></a><a href="./category-theory.html">Category theory</a><span class="mv-theme-slot"></span><ServiceMark /></nav>
+<main class="mv-record">
+  <h1>Your record</h1>
+  <p>
+    When the notebook runs as a web app, your own service keeps a record of what you do on its pages: quiz answers,
+    concepts mastered, predictions and goals in widgets. It runs on this machine, for one reader, and sends nothing
+    anywhere else. This page shows everything it holds, and lets you delete any of it, reset all of it, or download it.
+  </p>
+  <p class="mv-record-status" id="mv-record-status">This is the static site: there is no service, and nothing has been sent anywhere.</p>
+  <div class="mv-record-acts">
+    <a id="mv-record-export" href="./api/export" download hidden>Download my record (JSON)</a>
+    <button type="button" id="mv-record-reset" hidden>Reset all</button>
+  </div>
+  <table id="mv-record-table" hidden>
+    <thead><tr><th>When</th><th>Concept</th><th>What happened</th><th></th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <p class="mv-record-empty" id="mv-record-empty" hidden>The service holds nothing about you.</p>
+  <section class="mv-record-local">
+    <h2>In this browser</h2>
+    <p id="mv-record-queue">Nothing is waiting to be sent.</p>
+    <p id="mv-record-mastery"></p>
+    <p class="mv-record-status">
+      Mastery also lives in this browser, as it does on the static site, so pages unlock without the service.
+      Deleting a mastery entry above removes it from the service's record only; <em>Reset all</em> clears both.
+    </p>
+  </section>
+</main>
+</body>
+</html>
