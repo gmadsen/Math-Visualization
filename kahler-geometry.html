@@ -429,6 +429,7 @@ Combined with Hodge theory this is the source of the <strong>Hodge–Riemann bil
     svg.innerHTML='';
     const n = +nSl.value;
     nVal.textContent = n;
+    const sup = k => String(k).split('').map(c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]).join('');
     // Draw a row of nodes for degrees 0..2n, with the middle (=n) in green,
     // and arrows from j to 2n-j for j<n (powers of L)
     const W = 560;
@@ -448,9 +449,10 @@ Combined with Hodge theory this is the source of the <strong>Hodge–Riemann bil
         'marker-end':'url(#lf-arr)'
       });
       svg.appendChild(path);
-      const t = SVG('text',{x:cx,y:cy-4,'text-anchor':'middle','font-size':11,
+      // Labelled at the arc's apex, halfway to the control point (the control point itself left the frame at n = 5).
+      const t = SVG('text',{x:cx,y:(Y-18+cy)/2-4,'text-anchor':'middle','font-size':11,
         fill:'var(--cyan)','font-style':'italic'});
-      t.textContent = `L^${n-j}`;
+      t.textContent = `L${sup(n-j)}`;
       svg.appendChild(t);
     }
     // nodes
@@ -463,12 +465,12 @@ Combined with Hodge theory this is the source of the <strong>Hodge–Riemann bil
         'fill-opacity':isMid?'0.3':'1'}));
       const t = SVG('text',{x,y:Y+4,'text-anchor':'middle','font-size':12,
         fill:isMid?'color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))':'var(--ink)','font-weight':600});
-      t.textContent = `H^${j}`;
+      t.textContent = `H${sup(j)}`;
       svg.appendChild(t);
     }
     // label
     const lbl = SVG('text',{x:W/2,y:200,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});
-    lbl.textContent = `complex dim n=${n}, real dim 2n=${2*n}, middle degree H^${n} (green)`;
+    lbl.textContent = `complex dim n=${n}, real dim 2n=${2*n}, middle degree H${sup(n)} (green)`;
     svg.appendChild(lbl);
     out.textContent =
       `Hard Lefschetz: for each k ∈ [0,${n}], L^k : H^{${n}-k} → H^{${n}+k} is an isomorphism.\n` +

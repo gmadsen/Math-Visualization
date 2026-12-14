@@ -1768,8 +1768,11 @@ for some $\kappa>0$, then $M$ is compact, and $\operatorname{diam}(M)\le \pi/\sq
     svg.appendChild(SVG('circle',{cx:CX, cy:CY, r:4, fill:'var(--pink)'}));
     const t1 = SVG('text',{x:CX, y:30, 'text-anchor':'middle', 'font-size':13, fill:'var(--pink)'});
     t1.textContent='Cartan–Hadamard'; svg.appendChild(t1);
-    const t2 = SVG('text',{x:CX, y:H-25, 'text-anchor':'middle', 'font-size':11, fill:'var(--mute)'});
-    t2.textContent='K ≤ 0, simply connected ⇒ exp_p : T_pM ⭢ M a diffeo'; svg.appendChild(t2);
+    // Two lines: one ran past the panel's right edge.
+    ['K ≤ 0 and simply connected ⇒', 'expₚ : TₚM → M is a diffeomorphism'].forEach((s, k) => {
+      const t2 = SVG('text',{x:CX, y:H-32+15*k, 'text-anchor':'middle', 'font-size':11, fill:'var(--mute)'});
+      t2.textContent = s; svg.appendChild(t2);
+    });
   }
 })();
 </script>

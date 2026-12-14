@@ -660,8 +660,11 @@ Equivalently, $\pi_n\mathrm{U}$ is $2$-periodic and $\pi_n\mathrm{O}$ is $8$-per
     const cutoffN = Math.ceil((k+2)/2); // first stable n
     const cx = x0 + (cutoffN-1)*dx - dx/2;
     svg.appendChild(SVG('line',{x1:cx,y1:50,x2:cx,y2:170,stroke:'var(--cyan)','stroke-width':1.4,'stroke-dasharray':'5 4'}));
-    svg.appendChild(SVG('text',{x:cx-4,y:160,'text-anchor':'end','font-size':11,fill:'var(--cyan)'})).textContent='Freudenthal: stable for n>(k+1)/2';
-    svg.appendChild(SVG('text',{x:360,y:200,'text-anchor':'middle','font-size':13,fill:'var(--yellow)','font-style':'italic'})).textContent='Stable group π_'+k+'^s = '+row.stable;
+    // The label sits on whichever side of the cutoff has room (left of it ran off the frame for small k).
+    const cutLeft = cx > 260;
+    svg.appendChild(SVG('text',{x:cutLeft?cx-4:cx+4,y:160,'text-anchor':cutLeft?'end':'start','font-size':11,fill:'var(--cyan)'})).textContent='Freudenthal: stable for n > (k+1)/2';
+    const subK = String(k).split('').map(c => '₀₁₂₃₄₅₆₇₈₉'[+c]).join('');
+    svg.appendChild(SVG('text',{x:360,y:200,'text-anchor':'middle','font-size':13,fill:'var(--yellow)','font-style':'italic'})).textContent='Stable group π'+subK+'ˢ = '+row.stable;
     out.innerHTML = `Reading the row $\\pi_{n+${k}}(S^n)$ as $n$ grows: the values stabilise once $n>(k+1)/2$ (Freudenthal). The stable value is $\\pi_${k}^s = ${row.stable}$. Below the cutoff (pink) the group is "metastable" and depends on the unstable geometry of $S^n$.`;
     if(window.renderMathInElement){
       renderMathInElement(out,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
