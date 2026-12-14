@@ -53,14 +53,15 @@
 .mv-boundary-msg { color: var(--ink); line-height: 1.45 }
 .mv-boundary-mark { color: var(--mute) }
 
-/* Contrasting cases: panes side by side down to phone width; two small
-   figures next to each other keep the comparison in one glance, so they
-   only stack when a pane would drop below ~150px. */
+/* Contrasting cases: panes side by side keep the comparison in one glance,
+   but on a phone two panes would shrink their labels below 11 px, so there
+   they stack (the marked differences still carry the comparison). */
 .mv-contrast { display: grid; grid-template-columns: repeat(var(--mv-panes, 2), minmax(0, 1fr)); gap: .6rem; margin: .4rem 0 }
 .mv-contrast-pane { margin: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--panel2); padding: .4rem .5rem }
 .mv-contrast-label { color: var(--heading); font-weight: 600; text-align: center; margin-bottom: .2rem }
 .mv-contrast-cap { color: var(--ink); font-size: .9rem; text-align: center; min-height: 1.4em }
-@media (max-width: 330px) { .mv-contrast { grid-template-columns: minmax(0, 1fr) } }
+.mv-contrast-pane svg { display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto }
+@media (max-width: 560px) { .mv-contrast { grid-template-columns: minmax(0, 1fr) } }
 /* The mark a widget puts on what differs between the panes. */
 svg .mv-diff { fill: none; stroke: var(--pink); stroke-width: 2; stroke-dasharray: 5 3 }
 
@@ -69,5 +70,13 @@ svg .mv-diff { fill: none; stroke: var(--pink); stroke-width: 2; stroke-dasharra
 }
 
 /* Faded worked example: MVProofScrubber's asked steps reuse the choices row. */
+.ps-ask:not(:empty) { margin-top: .6rem; padding: 0 .2rem }
 .ps-ask-q { color: var(--heading); margin: .2rem 0 .4rem }
 .ps-why { color: var(--mute); margin: .4rem 0 0 }
+
+/* Tappable marks a widget draws in its own SVG (objects, arrows, cells):
+   give the <g> class "mv-hit" and a child with class "mv-ring", and keyboard
+   focus shows as a ring instead of the browser's box outline. */
+svg .mv-hit { cursor: pointer; outline: none }
+svg .mv-hit .mv-ring { stroke: transparent; fill: none }
+svg .mv-hit:focus-visible .mv-ring { stroke: var(--yellow); stroke-width: 3 }

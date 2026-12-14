@@ -279,8 +279,11 @@
       index = i; conceded = false;
       setHTML(goal, '<span class="mv-targets-label">Goal ' + (i + 1) + ' of ' + list.length + '.</span> ' + list[i].goal);
       if(list[i].setup) list[i].setup();
+      // onSelect runs after the new goal's check, so a figure redrawn there
+      // shows that check's marks rather than the previous goal's.
+      const v = update();
       if(opts.onSelect) opts.onSelect(i, list[i]);
-      return update();
+      return v;
     }
     function concede(){ conceded = true; update(); }
     select(0);

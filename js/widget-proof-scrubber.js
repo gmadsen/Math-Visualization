@@ -241,8 +241,11 @@
       const k = answered.indexOf(false);
       return k < 0 ? N - 1 : k;
     }
+    // The question lives below the readout, not in it: the readout states
+    // the step, the question box holds the choices and, once answered, why.
+    // Only a scrubber with asked steps gets the box, so plain ones are unchanged.
     const askBox = el('div', { class: 'ps-ask' });
-    readout.appendChild(askBox);
+    if(steps.some(s => s.ask)) root.appendChild(askBox);
 
     function update(){
       const i = state.step;
@@ -273,8 +276,7 @@
         else c.textContent = String(k+1);
       });
       readTtl.textContent = (i+1) + '. ' + (s.title || '');
-      readBody.innerHTML = withheld ? '' : (s.body || '') +
-        (s.ask && s.ask.why ? '<p class="ps-why">' + s.ask.why + '</p>' : '');
+      readBody.innerHTML = withheld ? '' : (s.body || '');
       askBox.innerHTML = '';
       if(s.ask && global.MVTeach){
         const q = el('div', { class: 'ps-ask-q' });
@@ -288,6 +290,11 @@
         if(answered[i]){
           if(picks[i] >= 0) ch.pick(picks[i], true);
           ch.mark(s.ask.answer);
+          if(s.ask.why){
+            const why = el('p', { class: 'ps-why' });
+            why.innerHTML = s.ask.why;
+            askBox.appendChild(why);
+          }
         } else {
           const show = el('button', { type: 'button', class: 'mv-linkbtn' }, ['just show me']);
           show.addEventListener('click', () => { answered[i] = true; update(); });
@@ -295,6 +302,8 @@
         }
       }
       typesetMath(readout);
+      typesetMath(askBox);
+      syncPlay();
       // While a step is withheld the diagram shows the step before it.
       const drawStep = withheld ? Math.max(0, i - 1) : i;
       if(svg){
@@ -330,12 +339,19 @@
       update();
     }
 
+    // Stopped at the furthest step the reader may visit (an unanswered
+    // question ahead), play has nowhere to go; at the last step it restarts.
+    function syncPlay(){
+      const r = reach();
+      playBtn.disabled = !state.playing && state.step >= r && r < N-1;
+    }
     function stopPlay(){
       state.playing = false;
       playBtn.textContent = '▶ play';
       playBtn.setAttribute('aria-label', 'Play');
       playBtn.classList.remove('active');
       if(state.timer){ clearTimeout(state.timer); state.timer = null; }
+      syncPlay();
     }
     function tick(){
       if(!state.playing) return;

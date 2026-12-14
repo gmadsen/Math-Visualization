@@ -115,6 +115,22 @@ test('targets: an impossible goal whose check passes, or a check returning false
   assert.throws(() => w.MVTeach.targets('#h', { state: () => 0, targets: [{ goal: 'g', check: () => false }] }), /must return true or a non-empty string/);
 });
 
+test('targets: onSelect runs after the new goal is checked, so a redraw shows that goal\'s marks', () => {
+  const w = boot('widget-teach.js');
+  const log = [];
+  const api = w.MVTeach.targets('#h', {
+    state: () => null,
+    targets: [
+      { goal: 'a', check: () => { log.push('check a'); return true; }, why: '' },
+      { goal: 'b', setup: () => log.push('setup b'), check: () => { log.push('check b'); return 'no'; }, why: '' },
+    ],
+    onSelect: (i) => log.push('draw ' + i),
+  });
+  log.length = 0;
+  api.select(1);
+  assert.deepEqual(log, ['setup b', 'check b', 'draw 1']);
+});
+
 test('boundary: records the crossing once and keeps it after returning inside', () => {
   const w = boot('widget-teach.js');
   const st = { x: 1 };
@@ -150,7 +166,7 @@ test('contrast: one draw function paints every pane and the pane titles survive 
   assert.equal(panes[1].querySelector('.mv-contrast-cap').textContent, 'case 2');
 });
 
-test('finsets: activating a source dot cycles its image, by click or keyboard, and keeps the <title>', () => {
+test('finsets: tap a source element, then its new image; keyboard does the same; the <title> survives', () => {
   const w = boot('widget-finsets.js');
   const svg = w.document.getElementById('s');
   const edits = [];
@@ -160,31 +176,50 @@ test('finsets: activating a source dot cycles its image, by click or keyboard, a
     onEdit: (m, i, v) => edits.push([m, i, v]),
   });
   fig.draw();
+  const key = (k) => svg.querySelector(`[data-key="${k}"]`);
+  const click = (k) => key(k).dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
   assert.equal(svg.querySelectorAll('path.mvfs-arrow').length, 2);
-  const src = () => svg.querySelectorAll('.mvfs-src');
-  assert.equal(src().length, 2);
-  assert.match(src()[1].getAttribute('aria-label'), /f sends b to 3/);
-  src()[1].dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
+  assert.match(key('A:1').getAttribute('aria-label'), /f sends b to 3/);
+  assert.equal(key('B:0'), null, 'targets are inert until a source is picked up');
+  click('A:1');
+  assert.deepEqual(JSON.parse(JSON.stringify(fig.held)), { set: 'A', i: 1 });
+  assert.match(key('B:0').getAttribute('aria-label'), /set f of b to 1/);
+  click('B:0');
   assert.deepEqual(fig.values('f'), [0, 0]);
-  src()[0].dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+  assert.equal(fig.held, null);
+  key('A:0').dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+  key('B:1').dispatchEvent(new w.KeyboardEvent('keydown', { key: ' ', bubbles: true }));
   assert.deepEqual(fig.values('f'), [1, 0]);
   assert.deepEqual(edits, [['f', 1, 0], ['f', 0, 1]]);
+  click('A:0'); click('A:0');
+  assert.equal(fig.held, null, 'tapping the picked element again puts it down');
   assert.equal(svg.querySelector('title').textContent, 'fig');
 });
 
-test('finsets: a partial map cycles through "undefined" and draws no arrow there', () => {
+test('finsets: with two editable maps out of one set, the target set decides which map changes', () => {
   const w = boot('widget-finsets.js');
   const svg = w.document.getElementById('s');
   const fig = w.MVFinSets.figure(svg, {
-    sets: { A: { x: 60, y: 40, elems: ['a'] }, B: { x: 260, y: 40, elems: ['1', '2'] } },
-    maps: [{ id: 'f', from: 'A', to: 'B', values: [1], editable: true, partial: true }],
+    sets: { C: { x: 200, y: 40, elems: ['c'] }, A: { x: 60, y: 40, elems: ['a1', 'a2'] }, B: { x: 340, y: 40, elems: ['b1', 'b2'] } },
+    maps: [{ id: 'f', from: 'C', to: 'A', values: [0], editable: true }, { id: 'g', from: 'C', to: 'B', values: [0], editable: true }],
   });
   fig.draw();
-  svg.querySelector('.mvfs-src').dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
-  assert.deepEqual(fig.values('f'), [-1]);
-  assert.equal(svg.querySelectorAll('path.mvfs-arrow').length, 0);
-  svg.querySelector('.mvfs-src').dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
-  assert.deepEqual(fig.values('f'), [0]);
+  const click = (k) => svg.querySelector(`[data-key="${k}"]`).dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
+  click('C:0'); click('B:1');
+  assert.deepEqual([fig.values('f'), fig.values('g')], [[0], [1]]);
+  click('C:0'); click('A:1');
+  assert.deepEqual([fig.values('f'), fig.values('g')], [[1], [1]]);
+});
+
+test('finsets: a value of -1 draws no arrow', () => {
+  const w = boot('widget-finsets.js');
+  const svg = w.document.getElementById('s');
+  const fig = w.MVFinSets.figure(svg, {
+    sets: { A: { x: 60, y: 40, elems: ['a', 'b'] }, B: { x: 260, y: 40, elems: ['1'], row: true } },
+    maps: [{ id: 'f', from: 'A', to: 'B', values: [-1, 0] }],
+  });
+  fig.draw();
+  assert.equal(svg.querySelectorAll('path.mvfs-arrow').length, 1);
 });
 
 test('proof-scrubber ask: an asked step is withheld and blocks navigation until answered', () => {
@@ -205,7 +240,7 @@ test('proof-scrubber ask: an asked step is withheld and blocks navigation until 
   assert.equal(w.document.querySelector('#c1'), null);
   btns(w, '.mv-choice')[0].click();
   assert.match(body(), /second body/);
-  assert.match(body(), /because y/);
+  assert.match(w.document.querySelector('.ps-ask .ps-why').textContent, /because y/);
   assert.ok(w.document.querySelector('#c1'));
   const marked = btns(w, '.mv-choice');
   assert.ok(marked[0].classList.contains('is-wrong'));
