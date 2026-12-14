@@ -39,21 +39,26 @@
 @font-face{font-family:'Charis SIL';font-style:italic;font-weight:700;font-display:swap;
   src:url(../fonts/charis-sil/charis-sil-latin-ext-700-italic.woff2) format('woff2');unicode-range:U+0100-017F,U+0218-021B}
 
-/* The page's columns. Figures keep the 829px they have always had (880px
-   less the old 1.5rem padding each side); prose
-   takes a book measure (about 65 characters) at their left; the strip beside
-   the prose is the margin, where references to other pages sit. The contents
-   rail stands left of all of it, and the three are centred together, or the
-   figure column alone when the rail is put away. */
+/* The page's one column: prose, figures, quizzes and statements share both
+   edges. It is the 829px figures have always had (880px less the old 1.5rem
+   padding each side), and the text size is set with it for a line of about 80
+   characters. The contents rail stands left of the column; references to other
+   pages sit in the margin right of it where the screen has room.
+   --frame-w is the whole composition, centred: from 1400px the column sits on
+   the page's centre line with a rail-sized margin each side, so putting the
+   rail away moves nothing; from 1181px the rail and column are centred
+   together and the column re-centres when the rail is put away. */
 :root{
-  --fig-w:829px;
-  --measure:31.5rem;
-  --gutter:2.5rem;
-  --note-w:calc(var(--fig-w) - var(--measure) - var(--gutter));
+  --col-w:829px;
   --rail-w:13.5rem;
-  --rail-gap:3.5rem;
-  --comp-w:calc(var(--rail-w) + var(--rail-gap) + var(--fig-w));
-  --comp-left:max(1.5rem, calc((100% - var(--comp-w)) / 2));
+  --rail-gap:2.5rem;
+  --note-w:14rem;
+  --note-gap:2.5rem;
+  --frame-w:calc(var(--rail-w) + var(--rail-gap) + var(--col-w));
+  --frame-left:max(1.5rem, calc((100% - var(--frame-w)) / 2));
+}
+@media (min-width:1400px){
+  :root{--frame-w:calc(var(--col-w) + 2 * (var(--rail-w) + var(--rail-gap)))}
 }
 /* Declared on body, not :root: css/notebook.css (loaded after this file, and
    on meta pages too) sets the site-wide stacks on :root, and these must win on
@@ -71,19 +76,22 @@ code{background:var(--code-bg);padding:1px 6px;border-radius:4px;color:var(--cod
 main,.page-end{max-width:880px;margin:0 auto;padding:0 1.5rem}
 main{padding-top:1rem}
 @media (min-width:1181px){
-  main,.page-end{width:var(--fig-w);max-width:none;padding-left:0;padding-right:0;
-    margin-left:calc(var(--comp-left) + var(--rail-w) + var(--rail-gap));margin-right:auto}
+  main,.page-end{width:var(--col-w);max-width:none;padding-left:0;padding-right:0;
+    margin-left:calc(var(--frame-left) + var(--rail-w) + var(--rail-gap));margin-right:auto}
   html[data-hide-rail] :is(main,.page-end){margin-left:auto}
 }
+@media (min-width:1400px){
+  main,.page-end{margin-left:auto}
+}
 /* The reading-width knob (css/notebook.css, html[data-reading-width]) is for
-   the meta pages that still offer it; topic pages set their measure here, so a
+   the meta pages that still offer it; topic pages set their column here, so a
    stored "narrow" or "wide" must not resize this column. body > raises these
    above notebook.css's rules, which load later. */
 html[data-reading-width] body > main{max-width:880px}
 html[data-reading-width] body > aside.sidetoc{left:auto}
 @media (min-width:1181px){
   html[data-reading-width] body > main{max-width:none}
-  html[data-reading-width] body > aside.sidetoc{left:var(--comp-left)}
+  html[data-reading-width] body > aside.sidetoc{left:var(--frame-left)}
 }
 h1{font-size:2.4rem;margin:0 0 0.4rem}
 h2{font-size:1.6rem;margin:3.2rem 0 0.8rem;color:var(--heading)}
@@ -91,7 +99,7 @@ h3{font-size:1.15rem;margin:1.8rem 0 .6rem}
 p{margin:0.7rem 0}
 .sub{color:var(--mute);margin-top:0;margin-bottom:2rem}
 
-/* ---------- Headings and the prose measure ---------- */
+/* ---------- Headings and running text ---------- */
 /* (0,0,2) so these beat notebook.css's h1-h6 font rule wherever it loads. */
 main h1,main h2{font-family:var(--font-math-display);font-weight:400;letter-spacing:0}
 main h2{font-size:1.8rem;line-height:1.2;margin:4.2rem 0 1.1rem;padding:0;border:0}
@@ -101,20 +109,19 @@ main h3{font-size:1.12rem;margin:2.2rem 0 .5rem}
 main > section:not(.hero){margin-top:4.2rem}
 main > .page-context + section{margin-top:3.6rem}
 main > section > h2:first-child{margin-top:0}
-/* Text runs at the measure; everything else (figures, tables, wrappers) keeps
-   the full figure width. Only direct children: nothing inside a widget moves. */
-main > section > :is(p,ul,ol,dl,h3,h4,h5,blockquote,hr,.small),
-main > section > :is(.note,.ok,.bad):not(:has(svg,canvas,table,.widget)),
-main > :is(p,ul,ol),
-main > section > .quiz,
-.hero > :not(h1){max-width:var(--measure)}
-main > section > table.plain{width:auto;min-width:min(100%,var(--measure))}
+/* Running text in the column is set a step up from the 17px base, which the
+   figures' own labels and controls keep: only direct children, so nothing
+   inside a widget changes. */
+main > section > :is(p,ul,ol,dl,blockquote,.note,.ok,.bad):not(:has(svg,canvas,.widget)),
+main > :is(p,ul,ol):not(.page-field):not(:has(svg,canvas,.widget)){font-size:var(--text-size)}
+:root{--text-size:1rem}
+@media (min-width:881px){:root{--text-size:1.15rem}}
 /* Each section holds its margin references (they float); a reference column
    longer than what it sits beside pushes the next heading down, never into it. */
 main > section{display:flow-root}
 
 /* ---------- Statements: definitions, theorems, remarks ---------- */
-/* One kind of box in the text: a quiet wash at the measure, no stripe. The
+/* One kind of box in the text: a quiet wash across the column, no stripe. The
    same classes inside a widget keep the widget's own look. */
 main :is(.note,.ok,.bad):not(.widget *){border-left:0;border-radius:6px;padding:.75rem 1rem;margin:1.4rem 0}
 html[data-theme="contrast"] main :is(.note,.ok,.bad):not(.widget *){border:1px solid var(--line)}
@@ -203,7 +210,7 @@ svg text.halo{paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-lin
 /* Aligned with the page's columns: contents, the notebook and where you are on
    the left; search, the site's ways in and the display menu on the right. */
 nav.toc{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:.4rem 1.1rem;
-  padding:.55rem var(--comp-left);
+  padding:.55rem var(--frame-left);
   background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);
   border-bottom:1px solid var(--line);font-size:.95rem;line-height:1.3}
 nav.toc a{color:var(--mute);text-decoration:none}
@@ -253,7 +260,7 @@ main section[id]{scroll-margin-top:calc(var(--toc-h,4rem) + .5rem)}
 .toc-more-btn,.toc-more-steps{display:none}
 nav.toc .bar-search{margin-left:auto}
 @media (max-width:1300px){
-  nav.toc .bar-search input{width:9.5rem}
+  nav.toc .bar-search input{width:11rem}
 }
 @media (max-width:700px){
   nav.toc{flex-wrap:nowrap;align-items:center;gap:.35rem;padding:.3rem .5rem}
@@ -297,7 +304,7 @@ nav.toc .bar-search{margin-left:auto}
    drawer at <=1180px). The reader can put it away (html[data-hide-rail],
    js/display-prefs.js); the page then centres the figure column. */
 @media (min-width:1181px){
-  aside.sidetoc{position:fixed;top:calc(var(--toc-h,3.2rem) + 2.4rem);left:var(--comp-left);
+  aside.sidetoc{position:fixed;top:calc(var(--toc-h,3.2rem) + 2.4rem);left:var(--frame-left);
     width:var(--rail-w);max-height:calc(100vh - var(--toc-h,3.2rem) - 3.6rem);overflow-y:auto;
     padding:0 .25rem 1rem 0;font-size:.9rem;z-index:5;scrollbar-width:thin}
   html[data-hide-rail] aside.sidetoc{display:none}
@@ -325,9 +332,9 @@ aside.sidetoc .st-mark.is-part{background:linear-gradient(90deg,var(--green) 50%
 .page-field a::before{content:"";width:.55rem;height:.55rem;border-radius:50%;background:var(--section-accent)}
 .page-field a:hover{color:var(--ink)}
 .hero{padding:.5rem 0 0}
-main .hero h1{font-size:2.75rem;line-height:1.12;color:var(--heading);margin:0 0 1rem;max-width:var(--fig-w)}
-.hero .sub{font-size:1.2rem;line-height:1.55;color:var(--lede-ink);margin:0 0 1.6rem}
-.page-context{max-width:var(--measure);font-size:.95rem;line-height:1.5;color:var(--mute);margin:0 0 1rem;
+main .hero h1{font-size:2.75rem;line-height:1.12;color:var(--heading);margin:0 0 1rem}
+.hero .sub{font-size:1.3rem;line-height:1.55;color:var(--lede-ink);margin:0 0 1.6rem}
+.page-context{font-size:.95rem;line-height:1.5;color:var(--mute);margin:0 0 1rem;
   display:grid;row-gap:.35rem}
 .page-context .page-lineage{display:grid;row-gap:.35rem}
 .page-context .page-lineage[hidden]{display:none}
@@ -342,7 +349,7 @@ main .hero h1{font-size:2.75rem;line-height:1.12;color:var(--heading);margin:0 0
 .small{font-size:.88rem;color:var(--mute)}
 footer{color:var(--mute);font-size:.88rem;text-align:center;margin-top:4rem}
 /* A colophon line some pages end their last section with. */
-main section > footer{text-align:left;max-width:var(--measure)}
+main section > footer{text-align:left}
 /* ---------- The page end ---------- */
 main{padding-bottom:2rem}
 footer.page-end{text-align:left;font-size:1rem;margin-top:3rem;padding-top:1.4rem;padding-bottom:5rem;
@@ -359,20 +366,28 @@ table.plain th,table.plain td{padding:.35rem .5rem;border-bottom:1px solid var(-
 table.plain th{color:var(--mute);font-weight:500}
 /* ---------- References to other pages ("See also", "Used in") ---------- */
 /* Generated asides (scripts/audit-callbacks.mjs, inject-used-in-backlinks.mjs)
-   at the end of a section. With room for the margin they sit there, beside
-   the section's quiz, never in the text; narrower, they are a quiet note. */
-aside:is(.callback,.related){margin:1.4rem 0;max-width:var(--measure);font-size:.9rem;line-height:1.45;color:var(--mute)}
-aside:is(.callback,.related) .ttl{font-style:italic;margin:0 0 .2rem}
-aside:is(.callback,.related) ul{list-style:none;margin:0;padding:0}
-aside:is(.callback,.related) li,aside.related > div{margin:0 0 .3rem}
+   near the end of a section, before its quiz. From 1400px they hang in the
+   margin right of the column, beside the quiz, taking no room from it (a
+   float pulled outside by a negative margin). Narrower, each is one quiet run
+   of text: "See also: A; B." */
+aside:is(.callback,.related){margin:1.2rem 0;font-size:.92rem;line-height:1.5;color:var(--mute)}
 aside:is(.callback,.related) a{color:var(--ink);text-decoration:none}
 aside:is(.callback,.related) a:hover{text-decoration:underline;text-decoration-color:var(--section-accent,var(--ink));text-underline-offset:.18em}
+aside:is(.callback,.related) .ttl{font-style:italic}
 aside.related .more{font-style:italic}
-@media (min-width:880px){
-  main > section > aside:is(.callback,.related){float:right;clear:right;width:var(--note-w);max-width:none;
-    margin:.35rem 0 1.1rem;font-size:.86rem}
+aside:is(.callback,.related) ul{list-style:none;margin:0;padding:0}
+@media (max-width:1399px){
+  aside:is(.callback,.related) :is(.ttl,ul,li),aside.related > div{display:inline;margin:0}
+  aside:is(.callback,.related) .ttl::after{content:": "}
+  aside:is(.callback,.related) li:not(:last-child)::after,
+  aside.related > div:not(.ttl):not(:last-child)::after{content:"; "}
+}
+@media (min-width:1400px){
+  main > section > aside:is(.callback,.related){float:right;clear:right;width:var(--note-w);
+    margin:.35rem calc(-1 * (var(--note-w) + var(--note-gap))) 1.1rem 0;font-size:.86rem;line-height:1.45}
   main > section > aside:is(.callback,.related) + aside:is(.callback,.related){margin-top:.2rem}
-  main > section > :is(.widget:not(.quiz),.static-figure,figure,table){clear:right}
+  aside:is(.callback,.related) .ttl{margin:0 0 .2rem}
+  aside:is(.callback,.related) li,aside.related > div{margin:0 0 .3rem}
 }
 details.changelog{margin:2.2rem 0 0;font-size:.9rem;color:var(--mute)}
 details.changelog summary{cursor:pointer;font-style:italic;width:max-content}
