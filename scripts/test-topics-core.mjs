@@ -63,8 +63,8 @@ test('topicProgress, fieldProgress and their words', () => {
   assert.deepEqual(b, { mastered: 1, total: 3, started: true, complete: false });
   assert.equal(c.started, false);
   assert.equal(empty.complete, false, 'a topic with no concepts is never complete');
-  assert.equal(T.topicProgressText(a), 'Complete: all 2 concepts');
-  assert.equal(T.topicProgressText(b), '1 of 3 concepts');
+  assert.equal(T.topicProgressText(a), 'All 2 concepts done');
+  assert.equal(T.topicProgressText(b), '1 of 3 concepts done');
   assert.equal(T.topicProgressText(c), null);
   const f = T.fieldProgress([a, b, c]);
   assert.deepEqual(f, { topics: 3, started: 2, complete: 1, mastered: 3, total: 6 });

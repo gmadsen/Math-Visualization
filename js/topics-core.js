@@ -74,8 +74,8 @@
   // The words a started card shows; null for a topic not started.
   function topicProgressText(p) {
     if (!p.started) return null;
-    if (p.complete) return 'Complete: all ' + p.total + ' concepts';
-    return p.mastered + ' of ' + p.total + ' concepts';
+    if (p.complete) return 'All ' + p.total + ' concepts done';
+    return p.mastered + ' of ' + p.total + ' concepts done';
   }
 
   function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }

@@ -65,6 +65,9 @@
       var title = tt ? tt.cloneNode(true) : null;
       if (title) Array.prototype.forEach.call(title.querySelectorAll('.level'), function (b) { b.remove(); });
       var text = function (sel) { var e = card.querySelector(sel); return e ? e.textContent : ''; };
+      // The description is clamped to two lines; the whole of it, TeX made
+      // readable, is the plate's tooltip.
+      card.title = window.MVMindmapCore.texToText(text('.desc')).trim();
       var ids = ((bundleTopics[slug] || {}).concepts || []).map(function (c) { return c.id; });
       return {
         card: card, slug: slug,
@@ -86,7 +89,6 @@
   var rail = el('aside', 'tp-rail');
   var pane = el('div', 'tp-pane');
   jump.parentNode.insertBefore(panes, jump);
-  rail.appendChild(el('p', 'tp-rail-title', 'Fields'));
   rail.appendChild(jump);
   panes.appendChild(rail);
   panes.appendChild(pane);
@@ -105,8 +107,8 @@
   var hint = el('p', 'tp-hint');
   hint.id = 'tp-hint';
   var total = fields.reduce(function (n, f) { return n + f.topics.length; }, 0);
-  hint.appendChild(document.createTextNode('Filters all ' + total + ' topics by title, description and keyword. ' +
-    'To find a concept, search from the '));
+  hint.appendChild(document.createTextNode('Matches the names, descriptions and keywords of all ' + total + ' topics. ' +
+    'To find a concept, use the search on the '));
   var homeLink = el('a', null, 'home page');
   homeLink.href = './index.html';
   hint.appendChild(homeLink);
@@ -164,7 +166,7 @@
     f.link.appendChild(el('span', 'sj-count', String(f.topics.length)));
     if (fp.started) {
       f.link.appendChild(bar(fp.total ? fp.mastered / fp.total : 0));
-      f.link.title = fp.mastered + ' of ' + fp.total + ' concepts mastered';
+      f.link.title = fp.mastered + ' of ' + fp.total + ' concepts done';
     }
     f.link.setAttribute('aria-label', C.fieldLabel(f.name, fp));
   });
@@ -247,11 +249,11 @@
     if (!on) return;
     var quoted = '“' + q + '”';
     if (r.total) {
-      status.textContent = plural(r.total, 'topic', 'topics') + ' in ' + plural(r.fields.length, 'field', 'fields') +
-        ' match ' + quoted + '. Escape clears the filter.';
+      status.textContent = (r.total === 1 ? '1 topic matches ' : r.total + ' topics match ') + quoted + ', in ' +
+        plural(r.fields.length, 'field', 'fields') + '. Press Escape to see one field again.';
     } else {
-      status.appendChild(document.createTextNode('No topics match ' + quoted + '. Try fewer words, or '));
-      var a = el('a', null, 'search every page for it');
+      status.appendChild(document.createTextNode('No topic matches ' + quoted + '. Check the spelling or use fewer words, or '));
+      var a = el('a', null, 'search the full text of every page');
       a.href = './search.html?q=' + encodeURIComponent(q);
       status.appendChild(a);
       status.appendChild(document.createTextNode('.'));

@@ -414,7 +414,7 @@ const META_PAGES = [
       assert(found.includes('./galois.html') && found.includes('./galois-representations.html'),
         `filtering "galois" across fields found ${found.join(' ')}`);
       await page.locator('#tp-q').fill('qqzzqq');
-      await page.locator('.tp-status').filter({ hasText: 'No topics match' }).waitFor({ timeout: 3000 })
+      await page.locator('.tp-status').filter({ hasText: 'No topic matches' }).waitFor({ timeout: 3000 })
         .catch(() => { throw new AssertionFailure('a filter with no matches did not say so'); });
       assert((await shown().count()) === 0, 'a filter with no matches still shows cards');
       await page.keyboard.press('Escape');
