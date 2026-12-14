@@ -270,11 +270,12 @@ $$\|T(t)\|_{B(X)} \;\le\; M\,e^{\omega t} \qquad \text{for all } t\ge 0.$$
     lg(-145, -130, 'var(--yellow)', 'T(s+t) u0 (direct)');
     lg(-25, -130, 'var(--violet)', 'T(s)·T(t) u0 (composed)', '3 2');
     const sumLabel = SVG('text',{x:0, y:130, 'text-anchor':'middle', 'font-size':11, fill:'var(--ink)'});
+    // One line that fits the frame; the derivations are in the section's prose.
     const desc = kind === 'heat'
-      ? `Heat semigroup: u0=e^{-3x^2} stays Gaussian; T(t) widens variance by 2t. Composing T(s)T(t) widens by 2s+2t = 2(s+t), matching T(s+t).`
+      ? `T(s)T(t) widens the Gaussian's variance by 2s + 2t = 2(s + t), as T(s + t) does`
       : kind === 'wave'
-      ? `Wave 1D, c=1, u_t(0)=0: d'Alembert gives 1/2(u0(x-t)+u0(x+t)). Two pulses split; T(s) on each adds another shift, equivalent to running the original time t+s.`
-      : `Schroedinger free particle: phase-modulated Gaussian; |T(t)u0|_{L^2} stays equal to |u0|_{L^2} (unitary). T(s)T(t) = T(s+t) by linearity of the free Hamiltonian phase.`;
+      ? `the pulse splits in two; T(s)T(t) shifts each by s + t, as T(s + t) does`
+      : `‖T(t)u₀‖ = ‖u₀‖ (unitary), and T(s)T(t) = T(s + t)`;
     sumLabel.textContent = desc;
     svg.appendChild(sumLabel);
     const xAxisL = SVG('text',{x:230,y:14,'text-anchor':'end','font-size':10,fill:'var(--mute)'});

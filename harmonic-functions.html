@@ -347,9 +347,6 @@ function heatColor(t){
     const verdict = fn.harm ? "MVP holds: avg = u(x₀) (up to discretisation)" : "MVP fails: avg ≠ u(x₀) — not harmonic";
     const tv = SVG("text",{x:ix, y:yy+14, "font-size":12, fill:fn.harm?"var(--green)":"var(--pink)", "font-style":"italic"});
     tv.textContent = verdict; svg.appendChild(tv);
-    // hint text
-    const th = SVG("text",{x:padX, y:padY+H+22, "font-size":11, fill:"var(--mute)"});
-    th.textContent = "drag the yellow center · slide r"; svg.appendChild(th);
   }
   function svgPoint(evt){
     const rect = svg.getBoundingClientRect();
@@ -514,11 +511,14 @@ function heatColor(t){
       t.textContent = s; svg.appendChild(t);
       yy += 18;
     }
+    // Two short lines: the panel right of the plot is only about 230 wide.
     const verdict = fn.harm
-      ? "Max attained on boundary  ✓  (max principle)"
-      : "Interior max strictly above boundary — non-harmonic";
-    const tv = SVG("text",{x:sx, y:yy+8, "font-size":12, fill:fn.harm?"var(--green)":"var(--pink)", "font-style":"italic"});
-    tv.textContent = verdict; svg.appendChild(tv);
+      ? ["Max attained on the boundary ✓", "(maximum principle)"]
+      : ["Interior max above the boundary max:", "not harmonic"];
+    verdict.forEach((ln, k) => {
+      const tv = SVG("text",{x:sx, y:yy+8+16*k, "font-size":12, fill:fn.harm?"var(--green)":"var(--pink)", "font-style":"italic"});
+      tv.textContent = ln; svg.appendChild(tv);
+    });
   }
   document.getElementById("max-fn").addEventListener("change", plot);
   document.getElementById("max-r").addEventListener("input", plot);
@@ -649,7 +649,8 @@ function heatColor(t){
     const r0 = parseFloat(document.getElementById("poi-r").value);
     document.getElementById("poi-rlabel").textContent = r0.toFixed(2);
     // left: disk heatmap of u
-    const cx = 180, cy = 180, R = 150;
+    // R = 140 leaves room above the disk for its title.
+    const cx = 180, cy = 180, R = 140;
     // sample boundary range
     let gMin=Infinity,gMax=-Infinity;
     for(let k=0;k<400;k++){ const v=g(2*Math.PI*k/400); gMin=Math.min(gMin,v); gMax=Math.max(gMax,v); }
@@ -688,7 +689,7 @@ function heatColor(t){
     svg.appendChild(SVG("circle",{cx, cy, r:R*r0, fill:"none", stroke:"var(--yellow)", "stroke-width":1.5, "stroke-dasharray":"3 3"}));
     // labels
     const tL = SVG("text",{x:cx, y:cy-R-22, "text-anchor":"middle", "font-size":13, fill:"var(--mute)"});
-    tL.textContent = "u(re^{iθ}) on disk"; svg.appendChild(tL);
+    tL.textContent = "u(reⁱᶿ) on the disk"; svg.appendChild(tL);
 
     // right: radial slice u(r₀ e^{iθ}) vs θ (and boundary g)
     const px0 = 380, py0 = 30, pW = 320, pH = 280;

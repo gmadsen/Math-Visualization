@@ -384,7 +384,8 @@ window.MVKatexMacros={
     const lab=function(x,y,t,c2,anc){const e=SVG('text',{x:x,y:y,'text-anchor':anc||'middle','font-size':12,fill:c2});e.textContent=t;svg.appendChild(e);};
     lab(ox+sz/2,oy+sz+30,'x   (μ = Unif[0,1])','var(--mute)');
     lab(ox-46,oy+sz/2,'T(x)','var(--cyan)');
-    const ox2=ox+sz+110, sz2=200, denScale=70;
+    // Densities reach 4.5 at the sliders' extremes: scale the bars so the taller one stays in the frame.
+    const ox2=ox+sz+110, sz2=200, denScale=Math.min(70, (oy+sz-12)/Math.max(h1,h2));
     const Ty=function(v){ return oy+sz - v*denScale; };
     svg.appendChild(SVG('line',{x1:ox2,y1:oy+sz,x2:ox2+sz2,y2:oy+sz,stroke:'var(--line)'}));
     svg.appendChild(SVG('rect',{x:ox2,y:Ty(h1),width:c*sz2,height:(oy+sz)-Ty(h1),fill:'var(--violet)','fill-opacity':0.4}));

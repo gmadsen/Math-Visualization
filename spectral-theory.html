@@ -463,9 +463,9 @@ $E_\Omega$ is an orthogonal projection for every Borel $\Omega$, and $E_\Omega E
     svg.appendChild(SVG("line",{x1:xx(b), y1:bot, x2:xx(1), y2:bot, stroke:"var(--yellow)", "stroke-width":3}));
     // labels
     const ttl = SVG("text",{x:(left+right)/2, y:top+14, "font-size":13, fill:"var(--ink)", "text-anchor":"middle"});
-    ttl.textContent = `1_Ω(λ),  Ω = [${a.toFixed(2)}, ${b.toFixed(2)}]`;
+    ttl.textContent = `indicator of Ω = [${a.toFixed(2)}, ${b.toFixed(2)}]`;
     svg.appendChild(ttl);
-    const xl = SVG("text",{x:right-10,y:bot+34,"font-size":12,fill:"var(--mute)"}); xl.textContent="λ ∈ σ(T) = [0,1]"; svg.appendChild(xl);
+    const xl = SVG("text",{x:right,y:bot+34,"font-size":12,fill:"var(--mute)","text-anchor":"end"}); xl.textContent="λ ∈ σ(T) = [0,1]"; // right-aligned to the axis end svg.appendChild(xl);
     // a, b markers
     const la = SVG("text",{x:xx(a),y:bot+34,"font-size":11,fill:"var(--cyan)","text-anchor":"middle"}); la.textContent="a"; svg.appendChild(la);
     const lb = SVG("text",{x:xx(b),y:bot+34,"font-size":11,fill:"var(--cyan)","text-anchor":"middle"}); lb.textContent="b"; svg.appendChild(lb);

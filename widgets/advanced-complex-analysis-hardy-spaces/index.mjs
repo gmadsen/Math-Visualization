@@ -62,7 +62,7 @@ export function renderScript(params) {
     `    if(kind==='half') return Math.abs(Math.cos(th/2));               // |(1+e^{i th})/2| = |cos(th/2)|\n` +
     `    return Math.abs(th) < 1e-9 ? 0 : 1;                              // singInner: 1 a.e., 0 at the lone point z=1\n` +
     `  }\n` +
-    `  var Lx=112, Ly=130, LR=96;            // disk panel\n` +
+    `  var Lx=124, Ly=130, LR=92;            // disk panel; room left of it for the eⁱᶿ label at θ = ±π\n` +
     `  var PX0=258, PW=252, PYb=212, PTop=36, PH=176, YHI=1.18; // |f| vs r plot\n` +
     `  function PX(r){ return PX0 + r*PW; } function PY(v){ return PYb - Math.min(v,YHI)/YHI*PH; }\n` +
     `  function draw(){\n` +
@@ -74,8 +74,8 @@ export function renderScript(params) {
     `    var bx=Lx+LR*Math.cos(th), by=Ly-LR*Math.sin(th);\n` +
     `    svg.appendChild(mk('line', {x1:Lx, y1:Ly, x2:bx, y2:by, stroke:'var(--yellow)', 'stroke-width':2}));\n` +
     `    svg.appendChild(mk('circle', {cx:bx, cy:by, r:4, fill:'var(--pink)'}));\n` +
-    `    svg.appendChild(mk('text', {x:bx+(Math.cos(th)>=0?6:-6), y:by+(Math.sin(th)>0?-6:12), 'font-size':10, fill:'var(--pink)', 'text-anchor':Math.cos(th)>=0?'start':'end'}, 'e^{iθ}'));\n` +
-    `    svg.appendChild(mk('text', {x:Lx, y:Ly+LR+16, 'text-anchor':'middle', 'font-size':10, fill:'var(--mute)', 'font-style':'italic'}, 'radius to e^{iθ}'));\n` +
+    `    svg.appendChild(mk('text', {x:bx+(Math.cos(th)>=0?6:-6), y:by+(Math.sin(th)>0?-6:12), 'font-size':11, fill:'var(--pink)', 'text-anchor':Math.cos(th)>=0?'start':'end'}, 'eⁱᶿ'));\n` +
+    `    svg.appendChild(mk('text', {x:Lx, y:Ly+LR+16, 'text-anchor':'middle', 'font-size':11, fill:'var(--mute)', 'font-style':'italic'}, 'radius to eⁱᶿ'));\n` +
     `    // ---- |f| vs r plot ----\n` +
     `    svg.appendChild(mk('line', {x1:PX0, y1:PYb, x2:PX0+PW, y2:PYb, stroke:'var(--line)'}));\n` +
     `    svg.appendChild(mk('line', {x1:PX0, y1:PYb, x2:PX0, y2:PTop, stroke:'var(--line)'}));\n` +
@@ -83,7 +83,7 @@ export function renderScript(params) {
     `    svg.appendChild(mk('text', {x:PX(1), y:PYb+14, 'text-anchor':'middle', 'font-size':10, fill:'var(--mute)'}, 'r = 1'));\n` +
     `    svg.appendChild(mk('text', {x:PX0-6, y:PY(1), 'text-anchor':'end', 'font-size':9, fill:'var(--mute)'}, '1'));\n` +
     `    svg.appendChild(mk('line', {x1:PX0, y1:PY(1), x2:PX0+PW, y2:PY(1), stroke:'var(--line)', 'stroke-dasharray':'1 4'}));\n` +
-    `    svg.appendChild(mk('text', {x:PX0+4, y:PTop+10, 'font-size':10, fill:'var(--cyan)'}, '|f(r e^{iθ})|'));\n` +
+    `    svg.appendChild(mk('text', {x:PX0+4, y:PTop+10, 'font-size':11, fill:'var(--cyan)'}, '|f(reⁱᶿ)|'));\n` +
     `    var pts=[], i, r; for(i=0;i<=200;i++){ r=0.999*i/200; pts.push(PX(r).toFixed(1)+','+PY(absF(g.kind,r,th)).toFixed(1)); }\n` +
     `    svg.appendChild(mk('polyline', {points:pts.join(' '), fill:'none', stroke:'var(--cyan)', 'stroke-width':2}));\n` +
     `    var fb = fstar(g.kind, th); // exact limit, marked at r=1\n` +

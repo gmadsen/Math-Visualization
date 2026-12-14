@@ -401,17 +401,20 @@ The error is $O(h^2)$: doubling $n$ shrinks it by $4$. <strong>Simpson's rule</s
     svg.appendChild(SVG("rect",{x:padL,y:padT,width:W-padL-padR,height:H-padT-padB,
       fill:"none",stroke:"var(--line)","stroke-width":1}));
     // grid
-    for(let lx=0; lx<=3.5; lx+=0.5){
-      const xx = X(lx);
+    // Ticks at N = 1, 4, …, 1024, labelled by N: the axis ends at N = 2048 (10^3.31),
+    // so the old 10^3.5 gridline lay past the plot.
+    const sup = s => String(s).split('').map(c => c === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]).join('');
+    for(const N of [1, 4, 16, 64, 256, 1024]){
+      const xx = X(Math.log10(N));
       svg.appendChild(SVG("line",{x1:xx,y1:padT,x2:xx,y2:H-padB,stroke:"var(--line)","stroke-width":0.5}));
       const t=SVG("text",{x:xx,y:H-padB+18,"text-anchor":"middle","font-size":11,fill:"var(--mute)"});
-      t.textContent = `10^${lx.toFixed(1)}`; svg.appendChild(t);
+      t.textContent = String(N); svg.appendChild(t);
     }
     for(let ly=ymin; ly<=ymax; ly+=2){
       const yy = Y(ly);
       svg.appendChild(SVG("line",{x1:padL,y1:yy,x2:W-padR,y2:yy,stroke:"var(--line)","stroke-width":0.5}));
       const t=SVG("text",{x:padL-8,y:yy+4,"text-anchor":"end","font-size":11,fill:"var(--mute)"});
-      t.textContent = `10^${ly}`; svg.appendChild(t);
+      t.textContent = `10${sup(ly)}`; svg.appendChild(t);
     }
     // axis labels
     const xl = SVG("text",{x:(padL+W-padR)/2,y:H-padB+45,"text-anchor":"middle","font-size":12,fill:"var(--mute)"});

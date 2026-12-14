@@ -244,7 +244,8 @@ $$J(u+h) \;=\; J(u) + \langle J'(u),h\rangle + o(\|h\|), \qquad \|h\|\to 0.$$
       const tk = SVG("text",{x:sxB(e),y:b.y0+b.h+16,"text-anchor":"middle","font-size":11,fill:"var(--mute)"});
       tk.textContent = e.toFixed(1); svg.appendChild(tk);
     }
-    const xlbl = SVG("text",{x:b.x0+b.w/2, y:b.y0+b.h+30, "text-anchor":"middle", "font-size":11, fill:"var(--mute)"});
+    // Beside the tick row: below it there is no room left in the frame.
+    const xlbl = SVG("text",{x:b.x0-14, y:b.y0+b.h+16, "text-anchor":"end", "font-size":11, fill:"var(--mute)"});
     xlbl.textContent = "ε"; svg.appendChild(xlbl);
 
     const Jcur = J(p,eps), lin = J0 + eps*slope, gap = Jcur - lin;
