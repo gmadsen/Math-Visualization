@@ -43,7 +43,8 @@
   // Content shown again by a switch can settle a moment later (figures that
   // size themselves once visible, typeset labels), moving the section after
   // the scroll. Hold the place while the page settles, until the reader
-  // scrolls, follows a link, or a second and a half has passed.
+  // scrolls or a second and a half has passed; a link followed meanwhile
+  // holds its own target instead (holdTarget).
   var release = null;
   function holdPlace(p) {
     if (release) release();
@@ -53,7 +54,7 @@
     var ro = new ResizeObserver(function () { restorePlace(p); });
     ro.observe(main);
     var timer = setTimeout(stop, 1500);
-    var EVENTS = ['wheel', 'touchstart', 'keydown', 'mousedown', 'hashchange'];
+    var EVENTS = ['wheel', 'touchstart', 'keydown', 'mousedown'];
     function stop() {
       ro.disconnect();
       clearTimeout(timer);
@@ -133,6 +134,15 @@
     });
   }
 
+  function holdTarget() {
+    var id = location.hash ? decodeURIComponent(location.hash.slice(1)) : '';
+    var t = id && document.getElementById(id);
+    if (!t) return;
+    var s = t.closest('main > section') || t;
+    var sr = s.getBoundingClientRect(), tr = t.getBoundingClientRect();
+    holdPlace({ s: s, frac: sr.height ? (tr.top - sr.top) / sr.height : 0 });
+  }
+
   var current = 'read', skipRestore = false;
   function apply() {
     var next = view();
@@ -149,11 +159,10 @@
     addReadLinks();
     measurePlace();
     apply();
-    // A deep link must land on its section in whatever view the page opened in.
-    if (location.hash && current !== 'read') {
-      var t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-      if (t) { var s = t.closest('main > section') || t; holdPlace({ s: s, frac: 0 }); }
-    }
+    // A deep link must land on its target in whatever view the page is in;
+    // moved quizzes and settling sections can shift it after the jump.
+    if (current !== 'read') holdTarget();
+    window.addEventListener('hashchange', function () { if (current !== 'read') holdTarget(); else if (release) release(); });
     var raf = 0;
     window.addEventListener('scroll', function () {
       if (!raf) raf = requestAnimationFrame(function () { raf = 0; measurePlace(); });
