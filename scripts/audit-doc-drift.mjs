@@ -60,8 +60,9 @@
 //      NOT auto-fix; the user updates the prose.
 //
 //   7. Browser-storage keys vs. AGENTS.md.
-//      Every quoted `mvnb.*` key in js/*.js and the served pages must appear
-//      in AGENTS.md (the Storage convention); a listed key no code uses warns.
+//      Every quoted `mvnb.*` key in js/*.js, the served pages and the web-app
+//      prototype's app/src must appear in AGENTS.md (the Storage convention);
+//      a listed key no code uses warns.
 //
 // CLI:
 //   node scripts/audit-doc-drift.mjs            — default report.
@@ -80,7 +81,7 @@
 // Zero external dependencies. Falls back gracefully if `git` is unavailable.
 
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -624,14 +625,26 @@ export function findStorageKeyDrift({ codeFiles, agentsText }) {
   return { undocumented, unused };
 }
 
-function storageCodeFiles() {
+// The code that owns storage keys: the static site's js/ and pages, and the
+// web-app prototype's client source (app/src; AGENTS.md lists its keys under
+// "web-app prototype only"). The prototype's tests and node_modules quote
+// keys without owning them, so they are not scanned.
+const APP_SOURCE_RE = /\.(?:[cm]?[jt]sx?|astro)$/;
+
+export function storageCodeFiles(root = repoRoot) {
   const files = [];
-  const add = (rel) => files.push({ path: rel, text: readFileSync(join(repoRoot, rel), 'utf8') });
-  for (const f of readdirSync(join(repoRoot, 'js'))) if (f.endsWith('.js')) add(`js/${f}`);
-  for (const f of readdirSync(repoRoot)) if (f.endsWith('.html')) add(f);
-  const sectionsDir = join(repoRoot, 'sections');
+  const add = (rel) => files.push({ path: rel, text: readFileSync(join(root, rel), 'utf8') });
+  for (const f of readdirSync(join(root, 'js'))) if (f.endsWith('.js')) add(`js/${f}`);
+  for (const f of readdirSync(root)) if (f.endsWith('.html')) add(f);
+  const sectionsDir = join(root, 'sections');
   if (existsSync(sectionsDir)) {
     for (const f of readdirSync(sectionsDir)) if (f.endsWith('.html')) add(`sections/${f}`);
+  }
+  const appSrc = join(root, 'app', 'src');
+  if (existsSync(appSrc)) {
+    for (const f of readdirSync(appSrc, { recursive: true })) {
+      if (APP_SOURCE_RE.test(f)) add(`app/src/${f.split(sep).join('/')}`);
+    }
   }
   return files;
 }
@@ -645,7 +658,7 @@ function checkStorageKeys() {
       `code uses storage key "${key}" that AGENTS.md § House conventions → Storage doesn't list (${files.slice(0, 3).join(', ')}${files.length > 3 ? ', …' : ''})`);
   }
   for (const key of unused) {
-    push('storage-keys', 'warn', `AGENTS.md lists storage key "${key}" but no js/ or page code uses it`);
+    push('storage-keys', 'warn', `AGENTS.md lists storage key "${key}" but no js/, page or app/src code uses it`);
   }
 }
 

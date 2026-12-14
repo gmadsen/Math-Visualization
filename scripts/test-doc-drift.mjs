@@ -24,6 +24,7 @@ import {
   detectSnapshotDrift,
   extractRebuildProseList,
   findStorageKeyDrift,
+  storageCodeFiles,
 } from './audit-doc-drift.mjs';
 
 const failures = [];
@@ -233,6 +234,30 @@ const TRUTH_FAKE = {
     unused.length === 1 && unused[0] === 'mvnb.stale', JSON.stringify(unused));
   const clean = findStorageKeyDrift({ codeFiles: codeFiles.slice(0, 1), agentsText: agentsText + ' `mvnb.unlisted`' });
   check('storage keys: fully listed code reports nothing undocumented', clean.undocumented.length === 0);
+}
+
+// storageCodeFiles: the code that reads and writes browser storage is the
+// static site's js/ and pages, and the web-app prototype's client source under
+// app/src (its keys are listed in AGENTS.md too). The prototype's tests and
+// installed packages quote keys without owning them.
+{
+  const root = mkdtempSync(join(tmpdir(), 'doc-drift-storage-'));
+  const put = (rel, text) => { mkdirSync(dirname(join(root, rel)), { recursive: true }); writeFileSync(join(root, rel), text); };
+  put('js/a.js', `localStorage.getItem('mvnb.site.v1');`);
+  put('page.html', `<script>sessionStorage.getItem('mvnb.page.v1')</script>`);
+  put('sections/s.html', `<script>localStorage.getItem('mvnb.section.v1')</script>`);
+  put('app/src/client/history.ts', `const QUEUE_KEY = 'mvnb.app.queue.v1';`);
+  put('app/src/pages/index.astro', `<script>localStorage.getItem('mvnb.app.page.v1')</script>`);
+  put('app/tests/browser/live.spec.ts', `const K = 'mvnb.test.only.v1';`);
+  put('app/node_modules/pkg/index.js', `const K = 'mvnb.vendor.v1';`);
+  const paths = storageCodeFiles(root).map((f) => f.path).sort();
+  check('storage files: js/, root pages, sections/ and app/src are scanned',
+    JSON.stringify(paths) === JSON.stringify(['app/src/client/history.ts', 'app/src/pages/index.astro', 'js/a.js', 'page.html', 'sections/s.html']),
+    JSON.stringify(paths));
+  const agentsText = '`mvnb.site.v1` `mvnb.page.v1` `mvnb.section.v1` `mvnb.app.queue.v1` `mvnb.app.page.v1`';
+  const { undocumented, unused } = findStorageKeyDrift({ codeFiles: storageCodeFiles(root), agentsText });
+  check('storage files: a key only the web-app prototype uses is not reported unused',
+    undocumented.length === 0 && unused.length === 0, JSON.stringify({ undocumented, unused }));
 }
 
 // ─────────────────────────────────────────────────────────────────────────
