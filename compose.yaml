@@ -1,0 +1,20 @@
+# ABOUTME: The web app prototype in one command: `docker compose up` serves site + service on one local address,
+# ABOUTME: http://127.0.0.1:${MV_PORT:-48730}/ . Only the front is published, and only on the loopback interface.
+name: mv-webapp
+
+services:
+  front:
+    build: { context: ., dockerfile: app/Dockerfile }
+    ports:
+      - "127.0.0.1:${MV_PORT:-48730}:48730"
+    depends_on: [service]
+    restart: unless-stopped
+
+  service:
+    build: { context: ., dockerfile: service/Dockerfile }
+    volumes:
+      - history:/data
+    restart: unless-stopped
+
+volumes:
+  history:
