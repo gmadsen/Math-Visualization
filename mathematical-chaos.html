@@ -148,7 +148,7 @@ window.MVKatexMacros={
     <input type="range" id="bif-r" min="2.5" max="4.0" step="0.001" value="3.5">
     <span id="bif-rval" class="small">r = 3.500</span>
   </div>
-  <svg id="bif-svg" viewBox="0 0 720 320" width="720" height="320"><title>Logistic bifurcation diagram</title></svg>
+  <svg id="bif-svg" viewBox="0 0 720 320" width="720" height="320" role="img" aria-label="Logistic bifurcation diagram"></svg>
   <div class="readout" id="bif-out"></div>
   <p class="small">Each column is one $r$ value; the dots are the long-term iterates of a single seed (after a 400-step burn-in). The black vertical bar marks your $r$. Notice the period-doubling cascade on the left, the chaos band on the right, and the bright period-3 window opening at $r\approx 3.8284$.</p>
 </div>
@@ -275,7 +275,7 @@ window.MVKatexMacros={
     <span id="lz-rhoval" class="small">ρ = 28.0</span>
     <button id="lz-reset">reseed</button>
   </div>
-  <svg id="lz-svg" viewBox="0 0 720 360" width="720" height="360"><title>Lorenz attractor projection</title></svg>
+  <svg id="lz-svg" viewBox="0 0 720 360" width="720" height="360" role="img" aria-label="Lorenz attractor projection"></svg>
   <div class="readout" id="lz-out"></div>
   <p class="small">$\sigma=10,\ \beta=8/3$ throughout. Below the subcritical Hopf $\rho_H = \sigma(\sigma+\beta+3)/(\sigma-\beta-1)\approx 24.74$ the symmetric pair $C_\pm$ is stable and trajectories spiral into one wing or the other. Above $\rho_H$ they are unstable saddle-foci; trajectories oscillate around each, then unpredictably switch wings. Two trajectories with initial separation $10^{-9}$ diverge to macroscopic distance after $\approx 25$ time units — the maximal Lyapunov exponent is $\approx 0.906$.</p>
 </div>
@@ -366,7 +366,7 @@ window.MVKatexMacros={
     <button id="hs-reset">reset</button>
     <span id="hs-step" class="small">step 0 of 4</span>
   </div>
-  <svg id="hs-svg" viewBox="0 0 720 320" width="720" height="320"><title>Smale's horseshoe construction</title></svg>
+  <svg id="hs-svg" viewBox="0 0 720 320" width="720" height="320" role="img" aria-label="Smale's horseshoe construction"></svg>
   <div class="readout" id="hs-out">click next to stretch + fold + place back…</div>
 </div>
 <script>
@@ -493,7 +493,7 @@ window.MVKatexMacros={
     <input type="range" id="sd-n" min="4" max="20" step="1" value="10">
     <span id="sd-nval" class="small">n = 10</span>
   </div>
-  <svg id="sd-svg" viewBox="0 0 720 220" width="720" height="220"><title>Doubling map symbolic itinerary</title></svg>
+  <svg id="sd-svg" viewBox="0 0 720 220" width="720" height="220" role="img" aria-label="Doubling map symbolic itinerary"></svg>
   <div class="readout" id="sd-out"></div>
   <p class="small">The doubling map $D(x)=2x\bmod 1$ takes $x = 0.s_1 s_2 s_3\ldots_2$ (binary) to $0.s_2 s_3 s_4\ldots_2$ — it literally shifts the binary expansion. Coding $D^n(x)$ by whether it lies in $[0,1/2)$ ($s=0$) or $[1/2,1)$ ($s=1$) recovers the original bits in order. So $D$ on $[0,1)$ is measurably conjugate to the full 2-shift $(\{0,1\}^{\mathbb{N}},\sigma)$.</p>
 </div>
@@ -579,7 +579,7 @@ window.MVKatexMacros={
     <button id="erg-reset">reset</button>
     <span class="small" id="erg-count">N = 0</span>
   </div>
-  <svg id="erg-svg" viewBox="0 0 720 260" width="720" height="260"><title>Ergodic histogram convergence</title></svg>
+  <svg id="erg-svg" viewBox="0 0 720 260" width="720" height="260" role="img" aria-label="Ergodic histogram convergence"></svg>
   <div class="readout" id="erg-out">click +1000 to start iterating…</div>
   <p class="small">The invariant density $\rho(x) = \tfrac{1}{\pi\sqrt{x(1-x)}}$ (yellow curve) is what Birkhoff's theorem says the histogram of long orbits will converge to. It diverges integrably at $x=0,1$ — orbits spend disproportionately long near the endpoints, which the cobweb diagram makes visually obvious.</p>
 </div>
@@ -674,7 +674,7 @@ window.MVKatexMacros={
     <span id="sm-Kval" class="small">K = 0.50</span>
     <button id="sm-reseed">reseed</button>
   </div>
-  <svg id="sm-svg" viewBox="0 0 720 360" width="720" height="360"><title>Standard map phase portrait</title></svg>
+  <svg id="sm-svg" viewBox="0 0 720 360" width="720" height="360" role="img" aria-label="Standard map phase portrait"></svg>
   <div class="readout" id="sm-out"></div>
   <p class="small">Twelve initial conditions are iterated 1500 times each; each orbit's $(\theta,p)$ points are plotted on the cylinder $[0,2\pi)\times[-\pi,\pi]$. At small $K$ each is an invariant circle (Diophantine $\omega$); at large $K$ they become indistinguishable noise of the chaos sea. The transition at the golden circle $K_c\approx 0.9716$ (Greene's residue criterion, Mather's variational proof) is one of the few exact thresholds in Hamiltonian chaos.</p>
 </div>

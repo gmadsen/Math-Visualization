@@ -110,7 +110,7 @@ This curve is symmetric around $p=1/2$, vanishes at $p=0$ and $p=1$, and peaks a
 
 <div class="widget" id="w-entropy">
   <div class="hd"><div class="ttl">Binary entropy $h(p)$</div><div class="hint">drag $p$ to see the curve</div></div>
-  <svg id="entropy-svg" viewBox="0 0 760 320" width="760" height="320"><title>Binary entropy h(p) versus p</title></svg>
+  <svg id="entropy-svg" viewBox="0 0 760 320" width="760" height="320" role="img" aria-label="Binary entropy h(p) versus p"></svg>
   <div class="row">
     <label for="ent-p">$p$</label>
     <input id="ent-p" type="range" min="0" max="1" step="0.001" value="0.5">
@@ -223,7 +223,7 @@ the KL distance from the joint to the product of marginals. So mutual informatio
 
 <div class="widget" id="w-mi">
   <div class="hd"><div class="ttl">Information Venn</div><div class="hint">slide $I(X;Y)$ to deform the overlap</div></div>
-  <svg id="mi-svg" viewBox="0 0 760 320" width="760" height="320"><title>Venn diagram of H(X), H(Y), H(X,Y), I(X;Y)</title></svg>
+  <svg id="mi-svg" viewBox="0 0 760 320" width="760" height="320" role="img" aria-label="Venn diagram of H(X), H(Y), H(X,Y), I(X;Y)"></svg>
   <div class="row">
     <label for="mi-hx">$H(X)$</label>
     <input id="mi-hx" type="range" min="0.5" max="3" step="0.01" value="2">
@@ -334,7 +334,7 @@ with conventions $0\log 0 = 0$ and $p_i\log(p_i/0)=\infty$ when $p_i>0$ and $q_i
 
 <div class="widget" id="w-kl">
   <div class="hd"><div class="ttl">KL heatmap on the 3-simplex</div><div class="hint">edit $p$, watch the basin shift</div></div>
-  <svg id="kl-svg" viewBox="0 0 760 380" width="760" height="380"><title>KL divergence heatmap on the probability simplex</title></svg>
+  <svg id="kl-svg" viewBox="0 0 760 380" width="760" height="380" role="img" aria-label="KL divergence heatmap on the probability simplex"></svg>
   <div class="row">
     <label for="kl-p1">$p_1$</label>
     <input id="kl-p1" type="range" min="0.01" max="0.98" step="0.01" value="0.5">
@@ -350,7 +350,7 @@ with conventions $0\log 0 = 0$ and $p_i\log(p_i/0)=\infty$ when $p_i>0$ and $q_i
 
 <div class="widget" id="w-kl-drag-masses">
   <div class="hd"><div class="ttl">Drag the masses — entropy and both divergences</div><div class="hint">drag the bar tops (heights renormalize): squeeze a violet $q_i$ to zero under a live cyan $p_i$ and $D(p\,\|\,q)=\infty$; match the shapes and both divergences vanish</div></div>
-  <svg id="kl-drag-masses-svg" viewBox="0 0 640 360" width="640" height="360"><title>Two draggable five-symbol distributions whose entropies and both KL divergences recompute live, including the infinity convention on support mismatch</title></svg>
+  <svg id="kl-drag-masses-svg" viewBox="0 0 640 360" width="640" height="360" role="group" aria-label="Two draggable five-symbol distributions whose entropies and both KL divergences recompute live, including the infinity convention on support mismatch"></svg>
   <div class="readout" id="kl-drag-masses-out">&nbsp;</div>
 </div><script>
 (function(){
@@ -553,7 +553,7 @@ and there exist codes with $\mathbb{E}[\ell] < H(X) + 1$. Block-coding $n$ symbo
 
 <div class="widget" id="w-huffman">
   <div class="hd"><div class="ttl">Huffman tree builder</div><div class="hint">edit weights, build optimal code</div></div>
-  <svg id="huff-svg" viewBox="0 0 760 360" width="760" height="360"><title>Huffman tree for a discrete source</title></svg>
+  <svg id="huff-svg" viewBox="0 0 760 360" width="760" height="360" role="img" aria-label="Huffman tree for a discrete source"></svg>
   <div class="row">
     <label for="huff-input">weights (comma separated)</label>
     <input id="huff-input" type="text" value="0.5, 0.25, 0.125, 0.125" style="min-width:260px">
@@ -714,7 +714,7 @@ At $p=0$ (noiseless) capacity is $1$ bit; at $p=1/2$ (output independent of inpu
 
 <div class="widget" id="w-bsc">
   <div class="hd"><div class="ttl">BSC capacity $C(p) = 1 - h(p)$</div><div class="hint">drag $p$ across the symmetry</div></div>
-  <svg id="bsc-svg" viewBox="0 0 760 320" width="760" height="320"><title>BSC capacity vs cross-over probability</title></svg>
+  <svg id="bsc-svg" viewBox="0 0 760 320" width="760" height="320" role="img" aria-label="BSC capacity vs cross-over probability"></svg>
   <div class="row">
     <label for="bsc-p">cross-over $p$</label>
     <input id="bsc-p" type="range" min="0" max="1" step="0.001" value="0.1">
@@ -825,7 +825,7 @@ and $R(D) = 0$ for $D \ge \sigma^2$ (the trivial $\hat X = 0$ already has distor
 
 <div class="widget" id="w-rd">
   <div class="hd"><div class="ttl">$R(D)$ for $\mathcal{N}(0,\sigma^2)$</div><div class="hint">slide $\sigma^2$, see the curve scale</div></div>
-  <svg id="rd-svg" viewBox="0 0 760 320" width="760" height="320"><title>Rate-distortion function for a Gaussian source</title></svg>
+  <svg id="rd-svg" viewBox="0 0 760 320" width="760" height="320" role="img" aria-label="Rate-distortion function for a Gaussian source"></svg>
   <div class="row">
     <label for="rd-sig">$\sigma^2$</label>
     <input id="rd-sig" type="range" min="0.25" max="4" step="0.01" value="1">
@@ -963,7 +963,7 @@ Three facts pin its shape — the AEP package:</p>
     <input type="range" id="w-aep-typical-n" min="2" max="200" value="20" step="1">
     <span class="pill" id="w-aep-typical-nv">n = 20</span>
   </div>
-  <svg id="w-aep-typical-svg" viewBox="0 0 560 300" width="560" height="300" role="img" aria-label="The distribution of the per-symbol log-probability of a random source sequence, concentrating at the entropy"><title>AEP: -(1/n)log p(x^n) concentrates at the entropy H(X) as n grows; the typical set carries almost all the probability</title></svg>
+  <svg id="w-aep-typical-svg" viewBox="0 0 560 300" width="560" height="300" role="img" aria-label="The distribution of the per-symbol log-probability of a random source sequence, concentrating at the entropy"></svg>
   <div class="readout" id="w-aep-typical-out"></div>
 </div>
 <script>
@@ -1076,7 +1076,7 @@ The sample mean $\bar X_n = \tfrac{1}{n}\sum X_i$ is unbiased with variance $\si
     <input type="range" id="w-cramer-rao-n" min="1" max="40" value="10" step="1">
     <span class="pill" id="w-cramer-rao-nv">n = 10</span>
   </div>
-  <svg id="w-cramer-rao-svg" viewBox="0 0 560 300" width="560" height="300" role="img" aria-label="Estimator variance versus sample size, with the Cramér–Rao bound as a lower floor"><title>Variance vs n: the Cramér–Rao bound 1/(nI) decays as 1/n, the MLE rides exactly on it (efficient), and a single-sample estimator stays pinned at 1/I far above</title></svg>
+  <svg id="w-cramer-rao-svg" viewBox="0 0 560 300" width="560" height="300" role="img" aria-label="Estimator variance versus sample size, with the Cramér–Rao bound as a lower floor"></svg>
   <div class="readout" id="w-cramer-rao-out"></div>
 </div>
 <script>

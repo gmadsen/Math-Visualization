@@ -7,7 +7,8 @@
 // Checks:
 //   1. Heading order  — parse <h1>…<h6>; flag any skip (h2 → h4 etc.).
 //   2. SVG labeling   — any <svg> outside <div class="thumb"> should carry
-//                       <title>, <desc>, aria-label, or role="img".
+//                       aria-label or aria-labelledby; outside a widget a
+//                       <title> or <desc> child also counts.
 //   3. Buttons/inputs — <button> must have text content or aria-label; visible
 //                       <input> must have an associated <label> (for/id) or
 //                       aria-label / aria-labelledby.
@@ -135,10 +136,10 @@ function* findPairs(html, tagName) {
   }
 }
 
-// Find ranges of <div class="thumb"> … </div> (balanced on <div>).
-function findThumbRanges(html) {
+// Find ranges of <div class="<cls>"> … </div> (balanced on <div>), outermost only.
+function findDivRanges(html, cls) {
   const ranges = [];
-  const re = /<div\s+[^>]*class="[^"]*\bthumb\b[^"]*"[^>]*>/gi;
+  const re = new RegExp(`<div\\s+[^>]*class="[^"]*\\b${cls}\\b[^"]*"[^>]*>`, 'gi');
   let m;
   while ((m = re.exec(html))) {
     const start = m.index;
@@ -217,9 +218,15 @@ function checkHeadingOrder(html) {
   return violations;
 }
 
+// A figure in a widget must carry its name on the element (aria-label or
+// aria-labelledby): widget scripts clear their SVG to redraw it, which deletes
+// a <title> child, so a <title> there is no text alternative at runtime. The
+// render step puts the name there (scripts/lib/figure-a11y.mjs). Elsewhere a
+// <title>/<desc> child is enough. role="img" alone is a role, not a name.
 export function checkSvgLabeling(html) {
   const violations = [];
-  const thumbs = findThumbRanges(html);
+  const thumbs = findDivRanges(html, 'thumb');
+  const widgets = findDivRanges(html, 'widget');
   const skip = nonRenderedRanges(html); // <svg> inside <script>/<pre>/comments is JS source / docs, not live DOM
   // Walk svgs with simple regex but confirm inner content for title/desc.
   const svgRe = /<svg\b([^>]*)>([\s\S]*?)<\/svg>/gi;
@@ -230,14 +237,13 @@ export function checkSvgLabeling(html) {
     if (inRanges(idx, skip)) continue;
     const open = `<svg${m[1]}>`;
     const inner = m[2];
-    if (hasAttr(open, 'aria-label')) continue;
-    if (/role\s*=\s*["']img["']/i.test(open)) continue;
-    if (/<title\b/i.test(inner)) continue;
-    if (/<desc\b/i.test(inner)) continue;
+    if (hasAttr(open, 'aria-label') && attr(open, 'aria-label')?.trim()) continue;
     if (hasAttr(open, 'aria-labelledby')) continue;
     if (hasAttr(open, 'aria-hidden')) continue;
+    const inWidget = inRanges(idx, widgets);
+    if (!inWidget && (/<title\b/i.test(inner) || /<desc\b/i.test(inner))) continue;
     violations.push({
-      msg: 'svg without <title>/<desc>/aria-label/role="img"',
+      msg: inWidget ? 'widget svg without aria-label/aria-labelledby (a <title> child does not survive a redraw)' : 'svg without <title>/<desc>/aria-label',
       excerpt: snippet(html, idx, 80),
     });
   }
@@ -423,7 +429,7 @@ function checkColorOnly(html) {
 // Exported for scripts/test-audit-accessibility.mjs.
 export function checkSvgViewbox(html) {
   const violations = [];
-  const thumbs = findThumbRanges(html);
+  const thumbs = findDivRanges(html, 'thumb');
   const defsRanges = [];
   const defsRe = /<defs\b[^>]*>[\s\S]*?<\/defs>/gi;
   let dm;

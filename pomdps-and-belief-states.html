@@ -85,7 +85,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-model">
   <div class="hd"><div class="ttl">The Tiger POMDP: hidden state vs. noisy observation</div><div class="hint">the true state is hidden; only listening leaks a noisy clue through Z</div></div>
-  <svg id="model-svg" viewBox="0 0 640 300" width="640" height="300"><title>The Tiger problem: a hidden state behind two doors and the noisy observation returned by listening</title></svg>
+  <svg id="model-svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-label="The Tiger problem: a hidden state behind two doors and the noisy observation returned by listening"></svg>
   <div class="row">
     <label for="model-acc">listening accuracy $Z(\text{hear-left}\mid\textsf{TL})$:</label>
     <input type="range" id="model-acc" min="0.5" max="0.99" step="0.01" value="0.85">
@@ -177,7 +177,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-belief">
   <div class="hd"><div class="ttl">Belief update: Bayes filtering on the Tiger problem</div><div class="hint">each growl multiplies by Z and renormalizes — predict then correct</div></div>
-  <svg id="belief-svg" viewBox="0 0 640 220" width="640" height="220"><title>The belief over the tiger's side, a point in the segment from 0 to 1, updated by listening</title></svg>
+  <svg id="belief-svg" viewBox="0 0 640 220" width="640" height="220" role="img" aria-label="The belief over the tiger's side, a point in the segment from 0 to 1, updated by listening"></svg>
   <div class="row">
     <label for="belief-acc">listening accuracy:</label>
     <input type="range" id="belief-acc" min="0.5" max="0.99" step="0.01" value="0.85">
@@ -247,7 +247,7 @@ window.MVKatexMacros={
     <label>move noise</label><button id="w-bgl-mdn" type="button">−</button><button id="w-bgl-mup" type="button">+</button>
     <label>sensor noise</label><button id="w-bgl-sdn" type="button">−</button><button id="w-bgl-sup" type="button">+</button>
   </div>
-  <svg id="bgl-svg" viewBox="0 0 296 296" width="296" height="296" style="touch-action:manipulation;width:100%;max-width:296px;height:auto"><title>A histogram filter localizing a hidden robot on a grid: the belief heatmap spreads on motion and sharpens on noisy wall observations</title></svg>
+  <svg id="bgl-svg" viewBox="0 0 296 296" width="296" height="296" style="touch-action:manipulation;width:100%;max-width:296px;height:auto" role="group" aria-label="A histogram filter localizing a hidden robot on a grid: the belief heatmap spreads on motion and sharpens on noisy wall observations"></svg>
   <div class="readout" id="bgl-out">&nbsp;</div>
 </div><script>
 (function(){
@@ -365,7 +365,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-bmdp">
   <div class="hd"><div class="ttl">The belief MDP: transitions on the simplex</div><div class="hint">an action sends b to its successor beliefs b^{a,o}, weighted by P(o|b,a)</div></div>
-  <svg id="bmdp-svg" viewBox="0 0 640 260" width="640" height="260"><title>Belief-MDP transitions: the current belief fans out to successor beliefs under the listen action</title></svg>
+  <svg id="bmdp-svg" viewBox="0 0 640 260" width="640" height="260" role="img" aria-label="Belief-MDP transitions: the current belief fans out to successor beliefs under the listen action"></svg>
   <div class="row">
     <label for="bmdp-b">current belief $b(\textsf{TL})$:</label>
     <input type="range" id="bmdp-b" min="0.02" max="0.98" step="0.01" value="0.5">
@@ -463,7 +463,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-vfn">
   <div class="hd"><div class="ttl">PWLC value: α-vectors and their upper envelope</div><div class="hint">each α is a line over b∈[0,1]; V*(b)=max_α α·b is convex & piecewise-linear</div></div>
-  <svg id="vfn-svg" viewBox="0 0 640 320" width="640" height="320"><title>Several alpha-vectors drawn as lines over the belief and their convex piecewise-linear upper envelope</title></svg>
+  <svg id="vfn-svg" viewBox="0 0 640 320" width="640" height="320" role="img" aria-label="Several alpha-vectors drawn as lines over the belief and their convex piecewise-linear upper envelope"></svg>
   <div class="row">
     <label for="vfn-b">evaluate at belief $b(\textsf{TL})$:</label>
     <input type="range" id="vfn-b" min="0" max="1" step="0.01" value="0.5">
@@ -558,7 +558,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-exact">
   <div class="hd"><div class="ttl">One exact backup: generate, then prune</div><div class="hint">the cross-sum makes many candidate α-vectors; an LP prunes the dominated ones</div></div>
-  <svg id="exact-svg" viewBox="0 0 640 320" width="640" height="320"><title>Candidate alpha-vectors from one exact POMDP backup, with dominated ones pruned away</title></svg>
+  <svg id="exact-svg" viewBox="0 0 640 320" width="640" height="320" role="img" aria-label="Candidate alpha-vectors from one exact POMDP backup, with dominated ones pruned away"></svg>
   <div class="row">
     <label for="exact-gamma">discount $\gamma$:</label>
     <input type="range" id="exact-gamma" min="0.5" max="0.99" step="0.01" value="0.9">
@@ -656,7 +656,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-pbvi">
   <div class="hd"><div class="ttl">Point-based VI: a lower bound climbing to V*</div><div class="hint">back up only at sampled beliefs; ≤|B| α-vectors; a lower bound on V*</div></div>
-  <svg id="pbvi-svg" viewBox="0 0 640 320" width="640" height="320"><title>Point-based value iteration: the lower-bound envelope rising toward the true value as belief points are added</title></svg>
+  <svg id="pbvi-svg" viewBox="0 0 640 320" width="640" height="320" role="img" aria-label="Point-based value iteration: the lower-bound envelope rising toward the true value as belief points are added"></svg>
   <div class="row">
     <label for="pbvi-b">query belief $b(\textsf{TL})$:</label>
     <input type="range" id="pbvi-b" min="0" max="1" step="0.01" value="0.5">

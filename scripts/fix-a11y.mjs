@@ -5,12 +5,13 @@
 // violations but makes no edits. This one handles the two highest-volume
 // categories mechanically:
 //
-//   1. Content-page <svg> without <title>/<desc>/aria-label.
-//      For every <svg> inside a <div class="widget"> (but NOT inside a
-//      <div class="thumb">), insert <title>{titleText}</title> as the first
-//      child. titleText is derived from the enclosing widget's
-//      <{span|div} class="ttl">, falling back to the enclosing <section>'s
-//      <h2> text, falling back to "Widget illustration".
+//   1. Widget figures without an accessible name on the element.
+//      Every <svg>/<canvas> inside a <div class="widget"> (but NOT inside a
+//      <div class="thumb">) gets role + aria-label from
+//      scripts/lib/figure-a11y.mjs: named by its root <title> (which is
+//      removed), else the widget's .ttl, else the enclosing <section>'s <h2>.
+//      Registry widgets get the same transform at render time
+//      (scripts/lib/render-doc.mjs); this covers hand-written markup.
 //
 //   2. <input id="X"> whose nearby <label> has no for= attribute.
 //      Visible inputs (type != hidden/submit/reset/button) without
@@ -33,6 +34,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { matchClose } from './lib/html-walk.mjs';
 import { MARKUP_FIELDS } from './lib/topic-shell.mjs';
+import { labelFigures } from './lib/figure-a11y.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const repoRoot = resolve(dirname(__filename), '..');
@@ -60,15 +62,6 @@ function attr(tag, name) {
 function hasAttr(tag, name) {
   const re = new RegExp(`\\s${name}(\\s|=|>|/)`, 'i');
   return re.test(tag);
-}
-
-function escapeHtml(s) {
-  return s
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
 }
 
 // Strip HTML tags and collapse whitespace — used to derive title text from
@@ -157,124 +150,60 @@ function sectionAt(sections, idx) {
   return null;
 }
 
-// Extract the widget's title text: inner text of the first
-// <span class="ttl"> or <div class="ttl"> inside the widget body.
-function widgetTitle(widgetBody) {
-  const re = /<(?:span|div)\s+[^>]*\bclass=["'][^"']*\bttl\b[^"']*["'][^>]*>([\s\S]*?)<\/(?:span|div)>/i;
-  const m = widgetBody.match(re);
-  if (!m) return '';
-  return stripTags(m[1]);
-}
-
-// Derive accessible title for an SVG inside a widget on a page.
-function deriveTitle(widget, section) {
-  const fromWidget = widgetTitle(widget.body);
-  if (fromWidget) return fromWidget;
-  if (section && section.h2) return section.h2.replace(/^\d+\.\s*/, '');
-  return 'Widget illustration';
-}
-
 // ─────────────────────────────────────────────────────────────────────────
-// SVG title backfill.
+// Widget figure labelling.
 //
-// Returns { changedHtml, stats: { inserted, fallback, skippedLabeled } }.
+// Every <svg>/<canvas> in a widget gets role + aria-label on the element
+// (scripts/lib/figure-a11y.mjs, the same transform render-doc applies to
+// registry widgets): a <title> child does not survive a script that clears
+// the figure to redraw it. Returns { changedHtml, stats: { inserted } }.
 //
 // `sectionsOverride` is used when processing fragments from
 // content/<topic>.json, where the <section> opener may live in a different
 // `raw` block than the widget. Caller supplies a synthetic section spanning
-// the whole fragment with the right h2 so the title fallback still works.
+// the whole fragment with the right h2 so the name fallback still works.
 function backfillSvgs(html, sectionsOverride = null) {
   const thumbs = findThumbRanges(html);
   const inert = findInertRanges(html);
   // Drop widgets that fall inside <script>/<!-- --> ranges — those <svg>s are
   // either commented out or template-string demos, not real DOM.
-  const widgets = findWidgets(html).filter((w) => !inRanges(w.outerStart, inert));
+  const widgets = findWidgets(html).filter((w) => !inRanges(w.outerStart, inert) && !inRanges(w.outerStart, thumbs));
   const sections =
     sectionsOverride !== null ? sectionsOverride : findSectionsWithH2(html);
 
-  // We patch from end → start so offsets don't invalidate.
-  const patches = [];
-  let insertedReal = 0;
-  let insertedFallback = 0;
-  let skippedLabeled = 0;
-
-  for (const w of widgets) {
-    // Skip widgets that happen to sit inside a thumb (shouldn't occur, but cheap).
-    if (inRanges(w.outerStart, thumbs)) continue;
-
-    // Find every <svg …>…</svg> inside this widget's body.
-    const svgRe = /<svg\b([^>]*)>([\s\S]*?)<\/svg>/gi;
-    let m;
-    while ((m = svgRe.exec(w.body))) {
-      const absStart = w.openEnd + m.index;
-      // Skip if in thumb (paranoia).
-      if (inRanges(absStart, thumbs)) continue;
-
-      const openTag = `<svg${m[1]}>`;
-      const inner = m[2];
-
-      // Labeled already — skip.
-      if (hasAttr(openTag, 'aria-label')) { skippedLabeled++; continue; }
-      if (hasAttr(openTag, 'aria-labelledby')) { skippedLabeled++; continue; }
-      if (/<title\b/i.test(inner)) { skippedLabeled++; continue; }
-      if (/<desc\b/i.test(inner)) { skippedLabeled++; continue; }
-
-      const section = sectionAt(sections, w.outerStart);
-      const fromWidget = widgetTitle(w.body);
-      const fromH2 = section && section.h2 ? section.h2.replace(/^\d+\.\s*/, '') : '';
-      const titleText = fromWidget || fromH2 || 'Widget illustration';
-      if (fromWidget) insertedReal++;
-      else insertedFallback++;
-
-      const insertAt = absStart + openTag.length;
-      const titleTag = `<title>${escapeHtml(titleText)}</title>`;
-      patches.push({ at: insertAt, text: titleTag });
-    }
-  }
-
-  if (patches.length === 0) {
-    return { changedHtml: html, stats: { inserted: 0, fallback: 0, skippedLabeled } };
-  }
-
-  // Apply from end to start.
-  patches.sort((a, b) => b.at - a.at);
   let out = html;
-  for (const p of patches) out = out.slice(0, p.at) + p.text + out.slice(p.at);
-
-  return {
-    changedHtml: out,
-    stats: {
-      inserted: insertedReal + insertedFallback,
-      real: insertedReal,
-      fallback: insertedFallback,
-      skippedLabeled,
-    },
-  };
+  let inserted = 0;
+  // From end to start so earlier offsets stay valid.
+  for (const w of widgets.reverse()) {
+    const section = sectionAt(sections, w.outerStart);
+    const fallbackName = section && section.h2 ? section.h2.replace(/^\d+\.\s*/, '') : 'Widget illustration';
+    const body = labelFigures(w.body, { script: html, fallbackName });
+    if (body === w.body) continue;
+    inserted += countUnlabeledFigures(w.body);
+    out = out.slice(0, w.openEnd) + body + out.slice(w.innerEnd);
+  }
+  return { changedHtml: out, stats: { inserted } };
 }
 
-// Audit-only variant: count naked SVGs without editing.
+// Figures in a widget body without a name on the element itself.
+function countUnlabeledFigures(body) {
+  let n = 0;
+  const re = /<(svg|canvas)\b([^>]*)>/gi;
+  let m;
+  while ((m = re.exec(body))) {
+    const open = m[0];
+    if (hasAttr(open, 'aria-label') || hasAttr(open, 'aria-labelledby') || /aria-hidden\s*=\s*["']true/i.test(open)) continue;
+    n++;
+  }
+  return n;
+}
+
+// Audit-only variant: count unlabeled widget figures without editing.
 function countNakedSvgs(html) {
   const thumbs = findThumbRanges(html);
   const inert = findInertRanges(html);
-  const widgets = findWidgets(html).filter((w) => !inRanges(w.outerStart, inert));
-  let n = 0;
-  for (const w of widgets) {
-    if (inRanges(w.outerStart, thumbs)) continue;
-    const svgRe = /<svg\b([^>]*)>([\s\S]*?)<\/svg>/gi;
-    let m;
-    while ((m = svgRe.exec(w.body))) {
-      const absStart = w.openEnd + m.index;
-      if (inRanges(absStart, thumbs)) continue;
-      const openTag = `<svg${m[1]}>`;
-      const inner = m[2];
-      if (hasAttr(openTag, 'aria-label')) continue;
-      if (hasAttr(openTag, 'aria-labelledby')) continue;
-      if (/<title\b/i.test(inner)) continue;
-      if (/<desc\b/i.test(inner)) continue;
-      n++;
-    }
-  }
-  return n;
+  const widgets = findWidgets(html).filter((w) => !inRanges(w.outerStart, inert) && !inRanges(w.outerStart, thumbs));
+  return widgets.reduce((n, w) => n + (labelFigures(w.body) === w.body ? 0 : countUnlabeledFigures(w.body)), 0);
 }
 
 // ─────────────────────────────────────────────────────────────────────────
@@ -563,9 +492,6 @@ function applyA11yToText(html, opts = {}) {
     changed: r2.changedHtml !== html,
     stats: {
       svgInserted: r1.stats.inserted || 0,
-      svgReal: r1.stats.real || 0,
-      svgFallback: r1.stats.fallback || 0,
-      svgSkippedLabeled: r1.stats.skippedLabeled || 0,
       labelsWired: r2.stats.wired || 0,
       labelsNoCandidate: r2.stats.noCandidate || 0,
     },
@@ -584,9 +510,6 @@ function applyA11yToText(html, opts = {}) {
 
 function bumpJsonStats(totals, r) {
   totals.svgInserted += r.svgInserted;
-  totals.svgReal += r.svgReal;
-  totals.svgFallback += r.svgFallback;
-  totals.svgSkipped += r.svgSkippedLabeled;
   totals.labelsWired += r.labelsWired;
   totals.labelsSkipped += r.labelsNoCandidate;
 }
@@ -611,9 +534,6 @@ function processContentJson(jsonPath) {
     nakedBefore: 0,
     missingBefore: 0,
     svgInserted: 0,
-    svgReal: 0,
-    svgFallback: 0,
-    svgSkippedLabeled: 0,
     labelsWired: 0,
     labelsNoCandidate: 0,
   };
@@ -625,9 +545,6 @@ function processContentJson(jsonPath) {
     if (!FIX) return html;
     const r = applyA11yToText(html, { sectionH2 });
     stats.svgInserted += r.stats.svgInserted;
-    stats.svgReal += r.stats.svgReal;
-    stats.svgFallback += r.stats.svgFallback;
-    stats.svgSkippedLabeled += r.stats.svgSkippedLabeled;
     stats.labelsWired += r.stats.labelsWired;
     stats.labelsNoCandidate += r.stats.labelsNoCandidate;
     return r.newHtml;
@@ -672,9 +589,6 @@ function processContentJson(jsonPath) {
 
 const totals = {
   svgInserted: 0,
-  svgReal: 0,
-  svgFallback: 0,
-  svgSkipped: 0,
   labelsWired: 0,
   labelsSkipped: 0,
   nakedSvgs: 0,
@@ -752,9 +666,6 @@ for (const file of htmlFiles) {
   const r = applyA11yToText(html);
 
   totals.svgInserted += r.stats.svgInserted;
-  totals.svgReal += r.stats.svgReal;
-  totals.svgFallback += r.stats.svgFallback;
-  totals.svgSkipped += r.stats.svgSkippedLabeled;
   totals.labelsWired += r.stats.labelsWired;
   totals.labelsSkipped += r.stats.labelsNoCandidate;
 
@@ -845,9 +756,7 @@ if (perFile.length === 0) {
   }
 }
 console.log('');
-console.log(`  svg <title> inserted: ${totals.svgInserted}  ` +
-  `(real: ${totals.svgReal}, fallback: ${totals.svgFallback}, ` +
-  `already labeled: ${totals.svgSkipped})`);
+console.log(`  widget figures labelled: ${totals.svgInserted}`);
 console.log(`  <label for=> wired:   ${totals.labelsWired}  ` +
   `(no candidate: ${totals.labelsSkipped})`);
 console.log('');

@@ -111,7 +111,7 @@ $$bk = vr, \qquad \lambda(v-1) = r(k-1).$$
     <input type="number" id="bibd-lam" min="1" max="10" step="1" value="1" style="width:70px">
   </div>
   <div class="readout" id="bibd-out"></div>
-  <svg id="bibd-svg" viewBox="0 0 620 220" width="620" height="220"><title>Incidence sketch</title></svg>
+  <svg id="bibd-svg" viewBox="0 0 620 220" width="620" height="220" role="img" aria-label="Incidence sketch"></svg>
   <div class="small">A solid border on the $r$ and $b$ readouts means both are integers — the necessary divisibility conditions are met. Existence still requires deeper checks (Fisher's inequality, Bruck–Ryser–Chowla).</div>
 </div>
 
@@ -167,7 +167,7 @@ $$\underbrace{r + (v-1)\lambda}_{= rk}\;\text{(once)} \quad\text{and}\quad \unde
     <input type="range" id="fisher-pt" min="0" max="6" step="1" value="0">
     <span id="fisher-ptv" class="readout" style="min-width:50px;flex:0 0 auto">p₀</span>
   </div>
-  <svg id="fisher-svg" viewBox="0 0 620 320" width="620" height="320"><title>Incidence matrix</title></svg>
+  <svg id="fisher-svg" viewBox="0 0 620 320" width="620" height="320" role="img" aria-label="Incidence matrix"></svg>
   <div class="readout" id="fisher-out"></div>
   <div class="small">Left: incidence matrix $N$ ($v$ rows of points, $b$ columns of blocks). Right: $NN^\top = (r-\lambda)I + \lambda J$ — diagonal $r$, off-diagonal $\lambda$. Highlighted point's row contains exactly $r$ ones; the matching $NN^\top$ row reads $r$ on the diagonal and $\lambda$ everywhere else.</div>
 </div>
@@ -212,7 +212,7 @@ $$\underbrace{r + (v-1)\lambda}_{= rk}\;\text{(once)} \quad\text{and}\quad \unde
 
 <div class="widget" id="w-fano">
   <div class="hd"><div class="ttl">The Fano plane</div><div class="hint">click a line to see its three collinear points; click two points to see their joining line</div></div>
-  <svg id="fano-svg" viewBox="0 0 620 360" width="620" height="360"><title>Fano plane</title></svg>
+  <svg id="fano-svg" viewBox="0 0 620 360" width="620" height="360" role="group" aria-label="Fano plane"></svg>
   <div class="readout" id="fano-out">click two points to draw their unique joining line, or click a line to highlight its three points</div>
   <div class="row">
     <button id="fano-reset">reset</button>
@@ -265,7 +265,7 @@ $$\underbrace{r + (v-1)\lambda}_{= rk}\;\text{(once)} \quad\text{and}\quad \unde
     <input type="number" id="mols-a2" min="1" max="10" step="1" value="2" style="width:60px">
     <button id="mols-check">check orthogonality</button>
   </div>
-  <svg id="mols-svg" viewBox="0 0 620 280" width="620" height="280"><title>Two MOLS</title></svg>
+  <svg id="mols-svg" viewBox="0 0 620 280" width="620" height="280" role="img" aria-label="Two MOLS"></svg>
   <div class="readout" id="mols-out"></div>
   <div class="small">$L_a(i, j) = i + a j \pmod p$. For prime $p$ and any two distinct nonzero $a_1, a_2 \in \mathbb{F}_p$, the squares are orthogonal: solving $(i + a_1 j, i + a_2 j) = (u, v)$ has a unique $(i, j)$ because $a_2 - a_1$ is invertible.</div>
 </div>
@@ -306,7 +306,7 @@ $$\{1,2,3\}, \{1,4,5\}, \{1,6,7\}, \{2,4,6\}, \{2,5,7\}, \{3,4,7\}, \{3,5,6\},$$
     <input type="range" id="fc-cw" min="0" max="6" step="1" value="0">
     <span id="fc-cwv" class="readout" style="min-width:60px;flex:0 0 auto">#0</span>
   </div>
-  <svg id="fc-svg" viewBox="0 0 620 320" width="620" height="320"><title>Hamming codeword as Fano line</title></svg>
+  <svg id="fc-svg" viewBox="0 0 620 320" width="620" height="320" role="img" aria-label="Hamming codeword as Fano line"></svg>
   <div class="readout" id="fc-out"></div>
   <div class="small">Left: the codeword as a $7$-bit string, with the $1$-coordinates highlighted. Right: the matching Fano-plane line through those three points. Cycle through to see the seven lines.</div>
 </div>
@@ -345,7 +345,7 @@ $$\{1,2,3\}, \{1,4,5\}, \{1,6,7\}, \{2,4,6\}, \{2,5,7\}, \{3,4,7\}, \{3,5,6\},$$
     <input type="range" id="rr-rd" min="0" max="6" step="1" value="0">
     <span id="rr-rdv" class="readout" style="min-width:60px;flex:0 0 auto">round 1</span>
   </div>
-  <svg id="rr-svg" viewBox="0 0 620 360" width="620" height="360"><title>Round robin</title></svg>
+  <svg id="rr-svg" viewBox="0 0 620 360" width="620" height="360" role="img" aria-label="Round robin"></svg>
   <div class="readout" id="rr-out"></div>
   <div class="small">Fix one team at the centre; rotate the others around a circle. Each rotation gives a perfect matching for the season: $\binom{n}{2}$ edges of $K_n$ split into $n$ rounds when $n$ is odd. Every pair of teams shares exactly one round — the BIBD condition $\lambda = 1$ at the level of pairs.</div>
 </div>

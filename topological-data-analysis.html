@@ -100,7 +100,7 @@ window.MVKatexMacros={
     <input type="range" id="tda-eps" min="0" max="160" step="1" value="20">
     <button id="tda-pattern">cycle dataset</button>
   </div>
-  <svg id="tda-rips-svg" viewBox="0 0 720 320" width="720" height="320"><title>Vietoris–Rips complex on a small point cloud as the scale grows</title></svg>
+  <svg id="tda-rips-svg" viewBox="0 0 720 320" width="720" height="320" role="img" aria-label="Vietoris–Rips complex on a small point cloud as the scale grows"></svg>
   <div class="readout" id="tda-rips-out"></div>
   <p class="small">Points are drawn at radius $\epsilon$. A pair of points is joined by an edge iff their distance is $\le 2\epsilon$; a triple becomes a filled triangle iff all three pairwise distances are $\le 2\epsilon$. The readout reports the number of vertices, edges, and triangles, plus the (rank-0, rank-1) Betti numbers $\beta_0, \beta_1$ computed by reduction. The "annulus" preset reveals a single loop ($\beta_1 = 1$) over a clear window of $\epsilon$.</p>
 </div>
@@ -253,7 +253,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-tda-cycle">
   <div class="hd"><div class="ttl">Cycles vs. boundaries on the boundary of a triangle</div><div class="hint">click an edge to toggle it; see whether the chain is a cycle or a boundary</div></div>
-  <svg id="tda-cycle-svg" viewBox="0 0 480 280" width="480" height="280"><title>A small simplicial complex with click-toggleable edges; readout reports cycle/boundary status</title></svg>
+  <svg id="tda-cycle-svg" viewBox="0 0 480 280" width="480" height="280" role="group" aria-label="A small simplicial complex with click-toggleable edges; readout reports cycle/boundary status"></svg>
   <div class="readout" id="tda-cycle-out"></div>
   <p class="small">Three vertices, three edges. The current 1-chain $c$ is the formal $\mathbb{F}_2$-sum of selected edges. The readout shows $\partial c$ (the formal $\mathbb{F}_2$-sum of endpoints, each counted mod 2) and answers two questions: is $c$ a <em>cycle</em> ($\partial c = 0$)? Is $c$ a <em>boundary</em> (does the 2-simplex's boundary equal $c$)? Toggle the central 2-cell on/off to fill in or empty the triangle and see how homology changes.</p>
 </div>
@@ -355,7 +355,7 @@ window.MVKatexMacros={
     <label for="tda-noise">noise: <span id="tda-noise-v">0.10</span></label>
     <input type="range" id="tda-noise" min="0" max="40" step="1" value="10">
   </div>
-  <svg id="tda-bc-svg" viewBox="0 0 720 340" width="720" height="340"><title>Persistence barcode (β0 and β1) of a Vietoris–Rips filtration on a sampled circle</title></svg>
+  <svg id="tda-bc-svg" viewBox="0 0 720 340" width="720" height="340" role="img" aria-label="Persistence barcode (β0 and β1) of a Vietoris–Rips filtration on a sampled circle"></svg>
   <div class="readout" id="tda-bc-out"></div>
   <p class="small">Sample $n$ points on a unit circle with Gaussian radial noise. The left panel shows the cloud. The right panel is the persistence barcode for $\beta_0$ (cyan, components) and $\beta_1$ (yellow, loops) computed by sweeping the Rips filtration. The longest yellow bar is the homological signature of the underlying circle; it persists across an interval whose width is roughly the distance from the sample to the next disruptive scale.</p>
 </div>
@@ -507,7 +507,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-tda-drag-cloud">
   <div class="hd"><div class="ttl">Drag the cloud — the barcode responds</div><div class="hint">drag the cyan points: two clumps &rarr; one long $H_0$ bar; arrange them in a ring &rarr; a long $H_1$ bar is born — bar length (persistence) separates topology from noise</div></div>
-  <svg id="tda-drag-cloud-svg" viewBox="0 0 640 380" width="640" height="380"><title>Ten draggable points whose Vietoris–Rips persistence barcode (H0 and H1) recomputes live as the points move</title></svg>
+  <svg id="tda-drag-cloud-svg" viewBox="0 0 640 380" width="640" height="380" role="group" aria-label="Ten draggable points whose Vietoris–Rips persistence barcode (H0 and H1) recomputes live as the points move"></svg>
   <div class="readout" id="tda-drag-cloud-out">&nbsp;</div>
 </div><script>
 (function(){
@@ -653,7 +653,7 @@ window.MVKatexMacros={
     <button id="tda-stab-next">→</button>
     <span id="tda-stab-step" class="small"></span>
   </div>
-  <svg id="tda-stab-svg" viewBox="0 0 720 240" width="720" height="240"><title>Stability theorem proof scrubber</title></svg>
+  <svg id="tda-stab-svg" viewBox="0 0 720 240" width="720" height="240" role="img" aria-label="Stability theorem proof scrubber"></svg>
   <div class="readout" id="tda-stab-out"></div>
   <p class="small">A scrubber through the four key moves: (0) hypotheses and setup; (1) sublevel-set inclusions $\{f \le t\} \subseteq \{g \le t+\varepsilon\}$ where $\varepsilon = \|f-g\|_\infty$; (2) these inclusions induce an $\varepsilon$-interleaving of persistence modules; (3) the interleaving exhibits a matching of diagrams with $L^\infty$-cost $\le \varepsilon$, so $W_\infty(\mathrm{Dgm}(f),\mathrm{Dgm}(g)) \le \|f-g\|_\infty$.</p>
 </div>
@@ -755,7 +755,7 @@ The multiset $\{(b_\alpha, d_\alpha)\}$ is the persistence diagram of $M$.</div>
     <input type="range" id="w-tda-decomp-t" min="0" max="100" value="50" step="1">
     <span class="pill" id="w-tda-decomp-tv">t = …</span>
   </div>
-  <svg id="w-tda-decomp-svg" viewBox="0 0 560 320" width="560" height="320" role="img" aria-label="A 1-D function with a sweeping sublevel threshold, and the H0 persistence barcode it produces"><title>Sublevel-set H₀ persistence: as the threshold rises, components are born at minima and die at maxima; the barcode is the interval decomposition of the persistence module</title></svg>
+  <svg id="w-tda-decomp-svg" viewBox="0 0 560 320" width="560" height="320" role="img" aria-label="A 1-D function with a sweeping sublevel threshold, and the H0 persistence barcode it produces"></svg>
   <div class="readout" id="w-tda-decomp-out"></div>
 </div>
 <script>
@@ -853,7 +853,7 @@ The multiset $\{(b_\alpha, d_\alpha)\}$ is the persistence diagram of $M$.</div>
     <label for="tda-ov">overlap: <span id="tda-ov-v">0.40</span></label>
     <input type="range" id="tda-ov" min="0" max="80" step="1" value="40">
   </div>
-  <svg id="tda-mapper-svg" viewBox="0 0 720 360" width="720" height="360"><title>Mapper algorithm on a Y-shaped cloud: cover, clustering, nerve graph</title></svg>
+  <svg id="tda-mapper-svg" viewBox="0 0 720 360" width="720" height="360" role="img" aria-label="Mapper algorithm on a Y-shaped cloud: cover, clustering, nerve graph"></svg>
   <div class="readout" id="tda-mapper-out"></div>
   <p class="small">A Y-shaped cloud has three arms meeting at a junction. We use the $x$-coordinate as the filter $f$. With too few bins, the entire Y collapses to a line; with finely tuned bins and modest overlap, the Y's branching point appears as a degree-3 node. Real applications use Mapper to surface unexpected branch points in patient-clustering or single-cell data (Singh–Mémoli–Carlsson 2007; Nicolau–Levine–Carlsson breast-cancer paper, 2011).</p>
 </div>

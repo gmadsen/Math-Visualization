@@ -106,7 +106,7 @@ function phi(x){ return Math.exp(-x*x/2)/Math.sqrt(2*Math.PI); }
 
 <div class="widget" id="w-events">
   <div class="hd"><div class="ttl">Events on a finite sample space</div><div class="hint">two dice, click events</div></div>
-  <svg id="events-svg" viewBox="0 0 760 260" width="760" height="260"><title>Probability of events on rolling two dice</title></svg>
+  <svg id="events-svg" viewBox="0 0 760 260" width="760" height="260" role="img" aria-label="Probability of events on rolling two dice"></svg>
   <div class="row">
     <button id="ev-sum10">sum $\ge 10$</button>
     <button id="ev-double">doubles</button>
@@ -218,7 +218,7 @@ Posteriors on rare conditions are dominated by the false-positive rate — a $99
 
 <div class="widget" id="w-bayes">
   <div class="hd"><div class="ttl">Bayes flipper</div><div class="hint">posterior updates as you slide</div></div>
-  <svg id="bayes-svg" viewBox="0 0 760 260" width="760" height="260"><title>Bayes flipper: prior, likelihood, posterior</title></svg>
+  <svg id="bayes-svg" viewBox="0 0 760 260" width="760" height="260" role="img" aria-label="Bayes flipper: prior, likelihood, posterior"></svg>
   <div class="row">
     <label for="b-prior">prior $\mathbb{P}(D)$</label>
     <input id="b-prior" type="range" min="0.001" max="0.5" step="0.001" value="0.01">
@@ -237,7 +237,7 @@ Posteriors on rare conditions are dominated by the false-positive rate — a $99
   <div class="readout" id="b-out"></div>
 </div><div class="widget" id="w-bayes-mass">
   <div class="hd"><div class="ttl">Pour-and-update: a coin’s bias, one flip at a time</div><div class="hint">the bars are your belief about a coin’s bias $\theta=\mathbb{P}(\text{heads})$. <strong>Drag across the chart</strong> to draw your <em>prior</em> (one sweep paints the whole shape; leave it flat for an uninformative prior); then click <strong>Heads</strong> or <strong>Tails</strong> to feed one flip at a time. Each flip multiplies the posterior by the likelihood ($\theta$ for heads, $1-\theta$ for tails) and renormalizes, so the mass <em>pours</em> toward the consistent $\theta$. Starting from a flat prior, $H$ heads in $n$ flips gives the conjugate posterior $\mathrm{Beta}(1+H,\,1+T)$ with mean $(H+1)/(n+2)$ — Laplace’s rule of succession.</div></div>
-  <svg id="bayes-mass-svg" viewBox="0 0 600 360" width="600" height="360" style="touch-action:none;cursor:ns-resize;width:100%;max-width:600px;height:auto"><title>A bar chart of belief about a coin’s bias; drag to set the prior, click Heads/Tails to update the posterior by Bayes’ rule.</title></svg>
+  <svg id="bayes-mass-svg" viewBox="0 0 600 360" width="600" height="360" style="touch-action:none;cursor:ns-resize;width:100%;max-width:600px;height:auto" role="group" aria-label="A bar chart of belief about a coin’s bias; drag to set the prior, click Heads/Tails to update the posterior by Bayes’ rule."></svg>
   <div class="row">
     <button id="w-bayes-mass-act-H" type="button" data-key="H">flip → Heads</button>
     <button id="w-bayes-mass-act-T" type="button" data-key="T">flip → Tails</button>
@@ -407,7 +407,7 @@ Once we have $\mathbb{P}_X$, the original $(\Omega,\mathcal{F},\mathbb{P})$ rece
 
 <div class="widget" id="w-rv">
   <div class="hd"><div class="ttl">Push-forward: $\Omega\to\mathbb{R}$</div><div class="hint">hover samples to see the mapping</div></div>
-  <svg id="rv-svg" viewBox="0 0 760 260" width="760" height="260"><title>Random variable as a push-forward measure</title></svg>
+  <svg id="rv-svg" viewBox="0 0 760 260" width="760" height="260" role="img" aria-label="Random variable as a push-forward measure"></svg>
   <div class="row">
     <button id="rv-resample">new sample (n=40)</button>
     <label for="rv-pick">distribution</label>
@@ -540,7 +540,7 @@ Once we have $\mathbb{P}_X$, the original $(\Omega,\mathcal{F},\mathbb{P})$ rece
 
 <div class="widget" id="w-dist">
   <div class="hd"><div class="ttl">Distribution explorer</div><div class="hint">PMF/PDF + CDF + moments</div></div>
-  <svg id="dist-svg" viewBox="0 0 760 280" width="760" height="280"><title>Named distributions — PMF/PDF and CDF</title></svg>
+  <svg id="dist-svg" viewBox="0 0 760 280" width="760" height="280" role="img" aria-label="Named distributions — PMF/PDF and CDF"></svg>
   <div class="row">
     <label for="d-pick">family</label>
     <select id="d-pick">
@@ -763,7 +763,7 @@ Applied to $|X-\mu|^2$: <strong>Chebyshev</strong>: $\mathbb{P}(|X-\mu|\ge\varep
 
 <div class="widget" id="w-scale">
   <div class="hd"><div class="ttl">Expectation weighing scale</div><div class="hint">drag masses, watch $\mathbb{E}[X]$</div></div>
-  <svg id="scale-svg" viewBox="0 0 760 260" width="760" height="260"><title>Expectation as center of mass</title></svg>
+  <svg id="scale-svg" viewBox="0 0 760 260" width="760" height="260" role="group" aria-label="Expectation as center of mass"></svg>
   <div class="readout" id="scale-out"></div>
 </div>
 
@@ -923,7 +923,7 @@ Check: $M_X'(0)=\mu=\mathbb{E}[X]$; $M_X''(0)=\mu^2+\sigma^2=\mathbb{E}[X^2]$; v
 
 <div class="widget" id="w-mgf">
   <div class="hd"><div class="ttl">MGF / CF explorer</div><div class="hint">sum of IID ↦ $M(t)^n$</div></div>
-  <svg id="mgf-svg" viewBox="0 0 760 260" width="760" height="260"><title>MGF and characteristic function</title></svg>
+  <svg id="mgf-svg" viewBox="0 0 760 260" width="760" height="260" role="img" aria-label="MGF and characteristic function"></svg>
   <div class="row">
     <label for="m-pick">$X$ is</label>
     <select id="m-pick">
@@ -1049,7 +1049,7 @@ These are the canonical tools for proving a.s.\ statements.</p>
     <button type="button" id="w-prob-conv-e2">i.i.d.</button>
     <button type="button" id="w-prob-conv-e3">$X/n$</button>
   </div>
-  <svg id="w-prob-conv-svg" viewBox="0 0 580 300" width="580" height="300" role="img" aria-label="The implication diagram between the four modes of convergence, coloured for the selected example"><title>Modes of convergence: almost surely and Lp each imply in probability, which implies in distribution; the reverse implications can fail</title></svg>
+  <svg id="w-prob-conv-svg" viewBox="0 0 580 300" width="580" height="300" role="img" aria-label="The implication diagram between the four modes of convergence, coloured for the selected example"></svg>
   <div class="readout" id="w-prob-conv-out"></div>
 </div><script>
 /* prob-convergence-modes widget: w-prob-conv */
@@ -1140,7 +1140,7 @@ $$\mathbb{P}(|\bar X_N-\mu|\ge\varepsilon)\le\sigma^2/(N\varepsilon^2)\to 0.$$</
 
 <div class="widget" id="w-lln">
   <div class="hd"><div class="ttl">LLN simulator</div><div class="hint">running mean converges to $\mu$</div></div>
-  <svg id="lln-svg" viewBox="0 0 760 280" width="760" height="280"><title>Law of large numbers simulator</title></svg>
+  <svg id="lln-svg" viewBox="0 0 760 280" width="760" height="280" role="img" aria-label="Law of large numbers simulator"></svg>
   <div class="row">
     <button id="lln-run">draw 500 more samples</button>
     <button id="lln-reset">reset</button>
@@ -1155,7 +1155,7 @@ $$\mathbb{P}(|\bar X_N-\mu|\ge\varepsilon)\le\sigma^2/(N\varepsilon^2)\to 0.$$</
   <div class="readout" id="lln-out"></div>
 </div><div class="widget" id="w-lln-box">
   <div class="hd"><div class="ttl">Shake the box: the law of large numbers, one draw at a time</div><div class="hint">each <strong>draw</strong> pulls one i.i.d. sample from a <em>bimodal</em> source (two humps at $\pm1.2$). The cyan histogram piles toward the true density (pink), and the yellow running sample mean $\bar X_N$ settles onto $\mu=0$ — which sits in the <em>valley</em> between the humps, where almost no single sample ever lands. That is the law of large numbers: $\bar X_N\to\mu$ even when no individual outcome is anywhere near $\mu$. Draw a few, then a few hundred, and watch both the shape and the mean stabilize.</div></div>
-  <svg id="lln-box-svg" viewBox="0 0 600 360" width="600" height="360" style="touch-action:none;width:100%;max-width:600px;height:auto"><title>Draw i.i.d. samples from a bimodal source; the histogram fills toward the true density and the running sample mean converges to mu = 0.</title></svg>
+  <svg id="lln-box-svg" viewBox="0 0 600 360" width="600" height="360" style="touch-action:none;width:100%;max-width:600px;height:auto" role="group" aria-label="Draw i.i.d. samples from a bimodal source; the histogram fills toward the true density and the running sample mean converges to mu = 0."></svg>
   <div class="row">
     <button id="w-lln-box-draw-1" type="button" data-n="1">draw +1</button>
     <button id="w-lln-box-draw-25" type="button" data-n="25">draw +25</button>
@@ -1342,7 +1342,7 @@ the characteristic function of $\mathcal{N}(0,1)$. Apply Lévy's continuity theo
 
 <div class="widget" id="w-clt">
   <div class="hd"><div class="ttl">CLT simulator</div><div class="hint">$\bar X_N$ rescaled vs.\ $\mathcal{N}(0,1)$</div></div>
-  <svg id="clt-svg" viewBox="0 0 760 280" width="760" height="280"><title>Central limit theorem simulator</title></svg>
+  <svg id="clt-svg" viewBox="0 0 760 280" width="760" height="280" role="img" aria-label="Central limit theorem simulator"></svg>
   <div class="row">
     <label for="clt-N">sample size $N$</label>
     <input id="clt-N" type="range" min="1" max="200" step="1" value="30">
@@ -1361,7 +1361,7 @@ the characteristic function of $\mathcal{N}(0,1)$. Apply Lévy's continuity theo
   <div class="readout" id="clt-out"></div>
 </div><div class="widget" id="w-dml">
   <div class="hd"><div class="ttl">de Moivre–Laplace: the binomial becomes the bell</div><div class="hint">press play to grow the number of fair coin flips $n$. The cyan bars are the exact distribution of the standardized count $\frac{S_n - n/2}{\sqrt{n}/2}$ for $S_n\sim\mathrm{Binomial}(n,\tfrac12)$; the yellow curve is the standard normal $\mathcal N(0,1)$. As $n$ grows the bars settle onto the bell — de Moivre–Laplace (1733), the original central limit theorem. (This is the *exact* discrete distribution converging, the deterministic complement to the sampling simulator above.)</div></div>
-  <svg id="dml-svg" viewBox="0 0 640 380" width="640" height="380"><title>Animated de Moivre–Laplace: standardized Binomial(n,1/2) PMF converging to the standard normal as n grows.</title></svg>
+  <svg id="dml-svg" viewBox="0 0 640 380" width="640" height="380" role="img" aria-label="Animated de Moivre–Laplace: standardized Binomial(n,1/2) PMF converging to the standard normal as n grows."></svg>
   <div class="row">
     <button id="w-dml-play" type="button" aria-pressed="false">▶ Play</button>
     <input id="w-dml-scrub" type="range" min="0" max="38" value="0" step="1" aria-label="Scrub timeline" style="flex:1">
@@ -1369,7 +1369,7 @@ the characteristic function of $\mathcal{N}(0,1)$. Apply Lévy's continuity theo
   <div class="readout" id="dml-out">press play to grow n and watch the binomial standardize to the bell</div>
 </div><div class="widget" id="w-clt-box">
   <div class="hd"><div class="ttl">The CLT in action: standardized means of a skewed source pile into 𝒩(0,1)</div><div class="hint">each <strong>draw</strong> is the <em>standardized sample mean</em> of $10$ i.i.d. draws from a heavily <strong>skewed</strong> source — an Exponential (mean $1$), which looks nothing like a bell. Yet the histogram of these standardized means piles onto the standard normal $\mathcal{N}(0,1)$ (pink), exactly as the central limit theorem promises: $\sqrt{N}\,(\bar X_N-\mu)/\sigma\xrightarrow{d}\mathcal{N}(0,1)$ regardless of the source’s shape. The sample mean of these standardized values sits at $0$.</div></div>
-  <svg id="clt-box-svg" viewBox="0 0 600 360" width="600" height="360" style="touch-action:none;width:100%;max-width:600px;height:auto"><title>Draw standardized means of 10 exponential samples; the histogram converges to the standard normal, illustrating the central limit theorem.</title></svg>
+  <svg id="clt-box-svg" viewBox="0 0 600 360" width="600" height="360" style="touch-action:none;width:100%;max-width:600px;height:auto" role="group" aria-label="Draw standardized means of 10 exponential samples; the histogram converges to the standard normal, illustrating the central limit theorem."></svg>
   <div class="row">
     <button id="w-clt-box-draw-1" type="button" data-n="1">draw +1</button>
     <button id="w-clt-box-draw-25" type="button" data-n="25">draw +25</button>
@@ -1620,7 +1620,7 @@ Solve $\pi P=\pi$ with $\sum\pi=1$: $\pi=(21/46,13/46,12/46)\approx(0.46,0.28,0.
 
 <div class="widget" id="w-markov">
   <div class="hd"><div class="ttl">Markov chain animator</div><div class="hint">edit $P$, run, watch frequencies</div></div>
-  <svg id="mk-svg" viewBox="0 0 760 260" width="760" height="260"><title>Markov chain animator</title></svg>
+  <svg id="mk-svg" viewBox="0 0 760 260" width="760" height="260" role="img" aria-label="Markov chain animator"></svg>
   <div class="row" id="mk-matrix">
     <label for="mk-p11">$P_{11}$</label>
     <input id="mk-p11" type="number" min="0" max="1" step="0.05" value="0.7" style="width:5em">
@@ -1811,7 +1811,7 @@ using that $S_n$ is $\mathcal{F}_n$-measurable and $X_{n+1}$ is independent of $
     <button type="button" id="w-prob-martingale-r2">first hit $+1$</button>
     <button type="button" id="w-prob-martingale-resample">resample</button>
   </div>
-  <svg id="w-prob-martingale-svg" viewBox="0 0 580 320" width="580" height="320" role="img" aria-label="Sample paths of a symmetric random walk stopped by the chosen rule, and the average stopped value"><title>Optional stopping: the mean stopped value E[S_tau] equals E[S_0]=0 for a bounded stopping time, but equals 1 for tau = first hit of +1</title></svg>
+  <svg id="w-prob-martingale-svg" viewBox="0 0 580 320" width="580" height="320" role="img" aria-label="Sample paths of a symmetric random walk stopped by the chosen rule, and the average stopped value"></svg>
   <div class="readout" id="w-prob-martingale-out"></div>
 </div><script>
 /* prob-martingale-stopping widget: w-prob-martingale */
@@ -1929,7 +1929,7 @@ with $d_1=(\ln(S_0/K)+(r+\sigma^2/2)T)/(\sigma\sqrt{T})$, $d_2=d_1-\sigma\sqrt{T
 
 <div class="widget" id="w-bm">
   <div class="hd"><div class="ttl">Brownian motion simulator</div><div class="hint">path $W_t$ on $[0,1]$, $\sqrt{N}$ scaling</div></div>
-  <svg id="bm-svg" viewBox="0 0 760 280" width="760" height="280"><title>Brownian motion path and √N scaling</title></svg>
+  <svg id="bm-svg" viewBox="0 0 760 280" width="760" height="280" role="img" aria-label="Brownian motion path and √N scaling"></svg>
   <div class="row">
     <button id="bm-new">new path</button>
     <button id="bm-many">overlay 20 paths</button>

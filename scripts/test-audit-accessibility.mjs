@@ -135,10 +135,25 @@ function check(name, cond, detail) {
 
 {
   const titled = '<svg viewBox="0 0 360 180"><title>Gauss map</title><text>G</text></svg>';
-  const labelled = '<svg viewBox="0 0 360 180" aria-label="Gauss map"><text>G</text></svg>';
+  const labelled = '<svg viewBox="0 0 360 180" role="img" aria-label="Gauss map"><text>G</text></svg>';
+  const v = checkSvgLabeling(titled + labelled);
+  check('svg-labeling: outside a widget, <title> or aria-label satisfies', v.length === 0, `got ${v.length}`);
+}
+
+{
   const roled = '<svg viewBox="0 0 360 180" role="img"><text>G</text></svg>';
-  const v = checkSvgLabeling(titled + labelled + roled);
-  check('svg-labeling: <title>/aria-label/role=img all satisfy', v.length === 0, `got ${v.length}`);
+  const v = checkSvgLabeling(roled);
+  check('svg-labeling: role="img" without a name is flagged', v.length === 1, `got ${v.length}`);
+}
+
+// Widget scripts clear their SVG to redraw it, deleting a <title> child, so a
+// widget figure needs its name on the element.
+{
+  const titled = '<div class="widget"><svg viewBox="0 0 360 180"><title>Gauss map</title></svg></div>';
+  const labelled = '<div class="widget"><svg viewBox="0 0 360 180" role="img" aria-label="Gauss map"></svg></div>';
+  const by = '<div class="widget"><span id="t">Gauss map</span><svg viewBox="0 0 360 180" role="group" aria-labelledby="t"></svg></div>';
+  check('svg-labeling: widget svg named only by <title> is flagged', checkSvgLabeling(titled).length === 1, `got ${checkSvgLabeling(titled).length}`);
+  check('svg-labeling: widget svg with aria-label or aria-labelledby passes', checkSvgLabeling(labelled + by).length === 0, `got ${checkSvgLabeling(labelled + by).length}`);
 }
 
 // ─────────────────────────────────────────────────────────────────────────

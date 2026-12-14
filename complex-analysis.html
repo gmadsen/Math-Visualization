@@ -179,7 +179,7 @@ const C = {
     <label for="w-arithmetic-wa">arg w</label>
     <input type="range" id="w-arithmetic-wa" min="-3.14" max="3.14" value="1.57" step="0.05">
   </div>
-  <svg id="w-arithmetic-svg" viewBox="0 0 540 290" width="540" height="290" role="img" aria-label="The Argand plane with z, w and their sum or product"><title>Complex arithmetic on the Argand plane: addition translates, multiplication rotates and scales</title></svg>
+  <svg id="w-arithmetic-svg" viewBox="0 0 540 290" width="540" height="290" role="img" aria-label="The Argand plane with z, w and their sum or product"></svg>
   <div class="readout" id="w-arithmetic-out"></div>
 </div><script>
 /* complex-analysis-arithmetic widget: w-arithmetic */
@@ -287,7 +287,7 @@ const C = {
     <input type="range" id="w-riemann-sphere-arg" min="0" max="6.283" value="0.6" step="0.02">
     <span class="pill" id="w-riemann-sphere-argval">arg = 0.6</span>
   </div>
-  <svg id="w-riemann-sphere-svg" viewBox="0 0 520 330" width="520" height="330" role="img" aria-label="Stereographic projection of a point onto the Riemann sphere"><title>Riemann sphere: stereographic projection from the north pole</title></svg>
+  <svg id="w-riemann-sphere-svg" viewBox="0 0 520 330" width="520" height="330" role="img" aria-label="Stereographic projection of a point onto the Riemann sphere"></svg>
   <div class="readout" id="w-riemann-sphere-out"></div>
 </div><script>
 /* complex-analysis-riemann-sphere widget: w-riemann-sphere */
@@ -383,12 +383,12 @@ const C = {
     </select>
     <label><input type="checkbox" id="mob-sphere"> stereographic view</label>
   </div>
-  <svg id="mob-svg" viewBox="0 0 760 360" width="760" height="360"><title>Möbius transformation playground</title></svg>
+  <svg id="mob-svg" viewBox="0 0 760 360" width="760" height="360" role="img" aria-label="Möbius transformation playground"></svg>
   <div class="readout" id="mob-readout"></div>
 </div><p>A Möbius transformation is rigid enough to be pinned down by where it sends three points, yet supple enough to bend the plane into a disk. Drag $z$ across the left plane and watch its image $w=f(z)$ move in the disk — and watch the upper half-plane map exactly onto the interior.</p>
 <div class="widget" id="w-mobius-drag">
   <div class="hd"><div class="ttl">Möbius map: drag z, watch w = f(z)</div><div class="hint">drag the point z</div></div>
-  <svg id="mobdrag-svg" viewBox="0 0 640 300" width="640" height="300"><title>Dragging z and seeing its Mobius image in the disk</title></svg>
+  <svg id="mobdrag-svg" viewBox="0 0 640 300" width="640" height="300" role="group" aria-label="Dragging z and seeing its Mobius image in the disk"></svg>
   <div class="readout" id="mobdrag-out">&nbsp;</div>
 </div><script>
 (function(){
@@ -474,11 +474,11 @@ const C = {
       <option value="conj">conj (NOT holomorphic)</option>
     </select>
   </div>
-  <svg id="amp-svg" viewBox="0 0 760 360" width="760" height="360"><title>Amplitwist visualizer</title></svg>
+  <svg id="amp-svg" viewBox="0 0 760 360" width="760" height="360" role="group" aria-label="Amplitwist visualizer"></svg>
   <div class="readout" id="amp-readout"></div>
 </div><div class="widget" id="w-zmap">
   <div class="hd"><div class="ttl">The amplitwist: drag z, watch the local amplify-and-twist</div><div class="hint">drag the cyan probe $z$ — its image $w=f(z)$ (pink) and the little pink cross (the image of a tiny $+$ at $z$) follow, here for $f(z)=z^2$. Needham's <strong>amplitwist</strong>: near $z$ a holomorphic map acts like a single complex number $f'(z)$ — it <strong>amplifies</strong> lengths by $|f'(z)|$ and <strong>twists</strong> directions by $\arg f'(z)$. Watch the cross stay a right-angled cross while it rotates and rescales as you move $z$ (so angles are preserved — conformality), and shrink to nothing at the origin, where $f'(0)=0$ and the amplitwist vanishes.</div></div>
-  <svg id="zmap-svg" viewBox="0 0 560 560" width="560" height="560" style="touch-action:none;cursor:grab;width:100%;max-width:560px;height:auto;overflow:hidden"><title>Drag a probe z through w=z^2; the local image-cross shows Needham's amplitwist — amplification |f'| and twist arg f'.</title></svg>
+  <svg id="zmap-svg" viewBox="0 0 560 560" width="560" height="560" style="touch-action:none;cursor:grab;width:100%;max-width:560px;height:auto;overflow:hidden" role="group" aria-label="Drag a probe z through w=z^2; the local image-cross shows Needham's amplitwist — amplification |f'| and twist arg f'."></svg>
   <div class="row">
     <button id="w-zmap-reset" type="button">↺ Reset</button>
   </div>
@@ -580,7 +580,7 @@ function f(x,y){ return [x*x - y*y, 2*x*y]; }
       <option value="joukowski">w = ½(z + 1/z)</option>
     </select>
   </div>
-  <svg id="w-conformal-svg" viewBox="0 0 580 310" width="580" height="310" role="img" aria-label="A grid in the z-plane and its conformal image"><title>Conformal map: a grid and its image under a holomorphic function</title></svg>
+  <svg id="w-conformal-svg" viewBox="0 0 580 310" width="580" height="310" role="img" aria-label="A grid in the z-plane and its conformal image"></svg>
   <div class="readout" id="w-conformal-out"></div>
 </div><script>
 /* complex-analysis-conformal-map widget: w-conformal */
@@ -689,7 +689,7 @@ function f(x,y){ return [x*x - y*y, 2*x*y]; }
     <label for="w-conformal-grid-t">sample point</label>
     <input type="range" id="w-conformal-grid-t" min="0" max="1" value="0.4" step="0.02">
   </div>
-  <svg id="w-conformal-grid-svg" viewBox="0 0 540 280" width="540" height="280" role="img" aria-label="A grid in the z-plane and its image under f, with one crossing highlighted"><title>Conformality: a holomorphic map sends the orthogonal grid to a grid that still crosses at right angles</title></svg>
+  <svg id="w-conformal-grid-svg" viewBox="0 0 540 280" width="540" height="280" role="img" aria-label="A grid in the z-plane and its image under f, with one crossing highlighted"></svg>
   <div class="readout" id="w-conformal-grid-out"></div>
 </div><script>
 /* complex-analysis-conformal-grid widget: w-conformal-grid */
@@ -814,7 +814,7 @@ function f(x,y){ return [x*x - y*y, 2*x*y]; }
     <input id="dc-radius" type="range" min="1" max="6" step="0.5" value="2.5">
     <span class="small" id="dc-rlabel">2.5</span>
   </div>
-  <svg id="dc-svg" viewBox="0 0 480 480" width="480" height="480"><title>Domain coloring of $f(z)$</title></svg>
+  <svg id="dc-svg" viewBox="0 0 480 480" width="480" height="480" role="img" aria-label="Domain coloring of f(z)"></svg>
   <div class="readout">Vertical axis points up (mathematical convention). The hue wheel marks: red ↔ +1, yellow ↔ $e^{i\pi/3}$, green ↔ $i$, cyan ↔ −1, blue ↔ −i.</div>
 </div><div class="quiz" data-concept="domain-coloring"></div>
 </section>
@@ -846,7 +846,7 @@ function f(x,y){ return [x*x - y*y, 2*x*y]; }
     </select>
     <button id="ct-reset">reset</button>
   </div>
-  <svg id="ct-svg" viewBox="0 0 760 460" width="760" height="460"><title>Contour integral $\oint f\,dz$</title></svg>
+  <svg id="ct-svg" viewBox="0 0 760 460" width="760" height="460" role="group" aria-label="Contour integral ∮ f dz"></svg>
   <div class="readout" id="ct-readout"></div>
 </div><!-- callback-auto-begin -->
 <aside class="callback">
@@ -887,7 +887,7 @@ function f(x,y){ return [x*x - y*y, 2*x*y]; }
     <input type="range" id="w-cauchy-theorem-d" min="0" max="0.45" value="0.2" step="0.01">
     <span class="pill" id="w-cauchy-theorem-dval">deform = 0.20</span>
   </div>
-  <svg id="w-cauchy-theorem-svg" viewBox="0 0 540 280" width="540" height="280" role="img" aria-label="A closed contour C in the plane, with any enclosed pole marked"><title>Cauchy's theorem: the contour integral of a holomorphic function around a closed loop is zero</title></svg>
+  <svg id="w-cauchy-theorem-svg" viewBox="0 0 540 280" width="540" height="280" role="img" aria-label="A closed contour C in the plane, with any enclosed pole marked"></svg>
   <div class="readout" id="w-cauchy-theorem-out"></div>
 </div><script>
 /* complex-analysis-cauchy-theorem widget: w-cauchy-theorem */
@@ -1001,7 +1001,7 @@ function f(x,y){ return [x*x - y*y, 2*x*y]; }
     <input type="range" id="w-cauchy-formula-a" min="-2.2" max="2.2" value="0.4" step="0.05">
     <span class="pill" id="w-cauchy-formula-aval">a = 0.40</span>
   </div>
-  <svg id="w-cauchy-formula-svg" viewBox="0 0 540 280" width="540" height="280" role="img" aria-label="A circle C and a base point a, inside or outside it"><title>Cauchy integral formula: the contour integral recovers f(a) for a inside C</title></svg>
+  <svg id="w-cauchy-formula-svg" viewBox="0 0 540 280" width="540" height="280" role="img" aria-label="A circle C and a base point a, inside or outside it"></svg>
   <div class="readout" id="w-cauchy-formula-out"></div>
 </div><script>
 /* complex-analysis-cauchy-formula widget: w-cauchy-formula */
@@ -1101,7 +1101,7 @@ function f(x,y){ return [x*x - y*y, 2*x*y]; }
       <option value="tan">tan z</option>
     </select>
   </div>
-  <svg id="tay-svg" viewBox="0 0 480 480" width="480" height="480"><title>Taylor series convergence</title></svg>
+  <svg id="tay-svg" viewBox="0 0 480 480" width="480" height="480" role="group" aria-label="Taylor series convergence"></svg>
   <div class="readout" id="tay-readout"></div>
 </div><div class="quiz" data-concept="analyticity"></div><!-- backlinks-auto-begin -->
 <aside class="related">
@@ -1140,7 +1140,7 @@ function f(x,y){ return [x*x - y*y, 2*x*y]; }
     <input type="range" id="w-liouville-r" min="0.5" max="8" value="2" step="0.1">
     <span class="pill" id="w-liouville-rval">R = 2.0</span>
   </div>
-  <svg id="w-liouville-svg" viewBox="0 0 540 250" width="540" height="250" role="img" aria-label="The Cauchy estimate bound M_R/R plotted against the radius R"><title>Liouville's theorem: the Cauchy estimate |f'(0)| ≤ M_R/R collapses to 0 only when f is bounded</title></svg>
+  <svg id="w-liouville-svg" viewBox="0 0 540 250" width="540" height="250" role="img" aria-label="The Cauchy estimate bound M_R/R plotted against the radius R"></svg>
   <div class="readout" id="w-liouville-out"></div>
 </div><script>
 /* complex-analysis-liouville widget: w-liouville */
@@ -1240,7 +1240,7 @@ function f(x,y){ return [x*x - y*y, 2*x*y]; }
     <input type="range" id="w-fta-r" min="0.1" max="3" value="1.5" step="0.05">
     <span class="pill" id="w-fta-rval">R = 1.50</span>
   </div>
-  <svg id="w-fta-svg" viewBox="0 0 540 290" width="540" height="290" role="img" aria-label="The circle |z|=R and its image under p, with the winding number around 0"><title>Fundamental theorem of algebra: the image of |z|=R winds around 0 once per enclosed root</title></svg>
+  <svg id="w-fta-svg" viewBox="0 0 540 290" width="540" height="290" role="img" aria-label="The circle |z|=R and its image under p, with the winding number around 0"></svg>
   <div class="readout" id="w-fta-out"></div>
 </div><script>
 /* complex-analysis-fta widget: w-fta */
@@ -1330,7 +1330,7 @@ function f(x,y){ return [x*x - y*y, 2*x*y]; }
       <option value="poly">z² + z + 1</option>
     </select>
   </div>
-  <svg id="w-maxmod-svg" viewBox="0 0 540 270" width="540" height="270" role="img" aria-label="Heatmap of |f| over the unit disk with the boundary maximum"><title>Maximum modulus: |f| is largest on the boundary of the disk</title></svg>
+  <svg id="w-maxmod-svg" viewBox="0 0 540 270" width="540" height="270" role="img" aria-label="Heatmap of |f| over the unit disk with the boundary maximum"></svg>
   <div class="readout" id="w-maxmod-out"></div>
 </div><script>
 /* complex-analysis-max-modulus widget: w-maxmod */
@@ -1432,7 +1432,7 @@ function f(x,y){ return [x*x - y*y, 2*x*y]; }
     <label for="w-open-mapping-r">radius</label>
     <input type="range" id="w-open-mapping-r" min="0.1" max="0.5" value="0.3" step="0.02">
   </div>
-  <svg id="w-open-mapping-svg" viewBox="0 0 540 280" width="540" height="280" role="img" aria-label="A disk around z0 and its image under f"><title>Open mapping theorem: a non-constant holomorphic map sends the open disk to an open set</title></svg>
+  <svg id="w-open-mapping-svg" viewBox="0 0 540 280" width="540" height="280" role="img" aria-label="A disk around z0 and its image under f"></svg>
   <div class="readout" id="w-open-mapping-out"></div>
 </div><script>
 /* complex-analysis-open-mapping widget: w-open-mapping */
@@ -1534,7 +1534,7 @@ function f(x,y){ return [x*x - y*y, 2*x*y]; }
     <input type="range" id="w-schwarz-dir" min="0" max="6.283" value="0.6" step="0.02">
     <span class="pill" id="w-schwarz-dirval">arg = 0.60</span>
   </div>
-  <svg id="w-schwarz-svg" viewBox="0 0 540 250" width="540" height="250" role="img" aria-label="|f(z)| against |z| with the Schwarz bound"><title>Schwarz lemma: |f(z)| ≤ |z| with equality only for rotations</title></svg>
+  <svg id="w-schwarz-svg" viewBox="0 0 540 250" width="540" height="250" role="img" aria-label="|f(z)| against |z| with the Schwarz bound"></svg>
   <div class="readout" id="w-schwarz-out"></div>
 </div><script>
 /* complex-analysis-schwarz-lemma widget: w-schwarz */
@@ -1628,7 +1628,7 @@ function f(x,y){ return [x*x - y*y, 2*x*y]; }
     <input type="range" id="w-laurent-n" min="1" max="30" value="6" step="1">
     <span class="pill" id="w-laurent-nval">N = 6</span>
   </div>
-  <svg id="w-laurent-svg" viewBox="0 0 540 240" width="540" height="240" role="img" aria-label="The annulus of convergence and a test point"><title>Laurent series: the annulus of convergence and partial-sum convergence</title></svg>
+  <svg id="w-laurent-svg" viewBox="0 0 540 240" width="540" height="240" role="img" aria-label="The annulus of convergence and a test point"></svg>
   <div class="readout" id="w-laurent-out"></div>
 </div><script>
 /* complex-analysis-laurent widget: w-laurent */
@@ -1726,7 +1726,7 @@ function f(x,y){ return [x*x - y*y, 2*x*y]; }
     <input type="range" id="w-singularity-zoo-r" min="0.15" max="1.2" value="0.6" step="0.01">
     <span class="pill" id="w-singularity-zoo-rval">r = 0.60</span>
   </div>
-  <svg id="w-singularity-zoo-svg" viewBox="0 0 560 250" width="560" height="250" role="img" aria-label="Image of the circle |z|=r under the chosen function"><title>Classifying a singularity by the image of a small circle</title></svg>
+  <svg id="w-singularity-zoo-svg" viewBox="0 0 560 250" width="560" height="250" role="img" aria-label="Image of the circle |z|=r under the chosen function"></svg>
   <div class="readout" id="w-singularity-zoo-out"></div>
 </div><script>
 /* complex-analysis-singularity-zoo widget: w-singularity-zoo */
@@ -1817,7 +1817,7 @@ function f(x,y){ return [x*x - y*y, 2*x*y]; }
       <option value="cos">e^{ix}/(x²+1)</option>
     </select>
   </div>
-  <svg id="w-residue-real-svg" viewBox="0 0 560 250" width="560" height="250" role="img" aria-label="Upper-half-plane contour and the enclosed poles"><title>Real integral by residues: the upper-half-plane semicircle</title></svg>
+  <svg id="w-residue-real-svg" viewBox="0 0 560 250" width="560" height="250" role="img" aria-label="Upper-half-plane contour and the enclosed poles"></svg>
   <div class="readout" id="w-residue-real-out"></div>
 </div><script>
 /* complex-analysis-residue-real-integral widget: w-residue-real */
@@ -1870,7 +1870,7 @@ function f(x,y){ return [x*x - y*y, 2*x*y]; }
 })();
 </script><div class="widget" id="w-res-contour">
   <div class="hd"><div class="ttl">The residue theorem: drag the contour, count the residues</div><div class="hint">drag the cyan contour — move its centre, or drag the yellow handle to resize. The crosses are the simple poles of a meromorphic $f$, each labelled with its residue. The residue theorem says the counterclockwise integral picks up exactly the poles you enclose: $\oint_C f\,dz = 2\pi i \sum_{\text{poles inside }C} \operatorname{Res}(f)$. Enclosed poles glow pink; slide the contour across a pole and watch the integral jump by $2\pi i$ times that residue. Deform the contour without crossing a pole and nothing changes.</div></div>
-  <svg id="res-contour-svg" viewBox="0 0 560 520" width="560" height="520" style="touch-action:none;cursor:grab;width:100%;max-width:560px;height:auto"><title>Drag a circular contour over the poles of a meromorphic function; the integral equals 2*pi*i times the sum of enclosed residues.</title></svg>
+  <svg id="res-contour-svg" viewBox="0 0 560 520" width="560" height="520" style="touch-action:none;cursor:grab;width:100%;max-width:560px;height:auto" role="group" aria-label="Drag a circular contour over the poles of a meromorphic function; the integral equals 2*pi*i times the sum of enclosed residues."></svg>
   <div class="row">
     <button id="w-res-contour-reset" type="button">↺ Reset</button>
   </div>
@@ -1968,7 +1968,7 @@ function f(x,y){ return [x*x - y*y, 2*x*y]; }
     <label for="ag-cy">centre y:</label>
     <input id="ag-cy" type="range" min="-1.5" max="1.5" step="0.05" value="0">
   </div>
-  <svg id="ag-svg" viewBox="0 0 760 380" width="760" height="380"><title>Argument principle</title></svg>
+  <svg id="ag-svg" viewBox="0 0 760 380" width="760" height="380" role="img" aria-label="Argument principle"></svg>
   <div class="readout" id="ag-readout"></div>
 </div><div class="quiz" data-concept="argument-principle"></div><!-- backlinks-auto-begin -->
 <aside class="related">
@@ -2002,7 +2002,7 @@ function f(x,y){ return [x*x - y*y, 2*x*y]; }
     <input type="range" id="w-argprinciple-r" min="0.3" max="2.5" value="1.15" step="0.01">
     <span class="pill" id="w-argprinciple-rval">R = 1.15</span>
   </div>
-  <svg id="w-argprinciple-svg" viewBox="0 0 540 280" width="540" height="280" role="img" aria-label="A circle |z|=R and the winding of its polynomial image about 0"><title>Argument principle: the image of |z|=R winds around 0 once per enclosed zero</title></svg>
+  <svg id="w-argprinciple-svg" viewBox="0 0 540 280" width="540" height="280" role="img" aria-label="A circle |z|=R and the winding of its polynomial image about 0"></svg>
   <div class="readout" id="w-argprinciple-out"></div>
 </div><script>
 /* complex-analysis-argument-principle widget: w-argprinciple */
@@ -2082,7 +2082,7 @@ function f(x,y){ return [x*x - y*y, 2*x*y]; }
       <option value="sc3">Schwarz–Christoffel triangle</option>
     </select>
   </div>
-  <svg id="cf-svg" viewBox="0 0 760 380" width="760" height="380"><title>Conformal map gallery</title></svg>
+  <svg id="cf-svg" viewBox="0 0 760 380" width="760" height="380" role="group" aria-label="Conformal map gallery"></svg>
   <div class="readout" id="cf-readout"></div>
 </div><div class="quiz" data-concept="conformal-map"></div><!-- backlinks-auto-begin -->
 <aside class="related">
@@ -2113,7 +2113,7 @@ function f(x,y){ return [x*x - y*y, 2*x*y]; }
     <input type="range" id="w-disk-auto-rot" min="0" max="6.283" value="0" step="0.02">
     <span class="pill" id="w-disk-auto-rotval">θ = 0.00</span>
   </div>
-  <svg id="w-disk-auto-svg" viewBox="0 0 540 290" width="540" height="290" role="img" aria-label="A polar grid in the unit disk and its image under a disk automorphism"><title>Disk automorphism: a Blaschke map sends the disk to itself</title></svg>
+  <svg id="w-disk-auto-svg" viewBox="0 0 540 290" width="540" height="290" role="img" aria-label="A polar grid in the unit disk and its image under a disk automorphism"></svg>
   <div class="readout" id="w-disk-auto-out"></div>
 </div><script>
 /* complex-analysis-disk-automorphism widget: w-disk-auto */
@@ -2196,7 +2196,7 @@ function f(x,y){ return [x*x - y*y, 2*x*y]; }
     <input type="range" id="w-normal-families-n" min="1" max="20" value="4" step="1">
     <span class="pill" id="w-normal-families-nval">n = 4</span>
   </div>
-  <svg id="w-normal-families-svg" viewBox="0 0 540 250" width="540" height="250" role="img" aria-label="Re f_n plotted along a compact slice of the disk, with the uniform bound"><title>Montel's theorem: a uniformly bounded family of holomorphic functions is normal</title></svg>
+  <svg id="w-normal-families-svg" viewBox="0 0 540 250" width="540" height="250" role="img" aria-label="Re f_n plotted along a compact slice of the disk, with the uniform bound"></svg>
   <div class="readout" id="w-normal-families-out"></div>
 </div><script>
 /* complex-analysis-normal-families widget: w-normal-families */
@@ -2294,7 +2294,7 @@ function f(x,y){ return [x*x - y*y, 2*x*y]; }
       <option value="strip">horizontal strip 0&lt;Im z&lt;π</option>
     </select>
   </div>
-  <svg id="w-riemann-mapping-svg" viewBox="0 0 540 280" width="540" height="280" role="img" aria-label="A simply-connected region and its conformal image filling the unit disk"><title>Riemann mapping theorem: every simply-connected proper open subset of C maps conformally onto the unit disk</title></svg>
+  <svg id="w-riemann-mapping-svg" viewBox="0 0 540 280" width="540" height="280" role="img" aria-label="A simply-connected region and its conformal image filling the unit disk"></svg>
   <div class="readout" id="w-riemann-mapping-out"></div>
 </div><script>
 /* complex-analysis-riemann-mapping widget: w-riemann-mapping */
@@ -2386,7 +2386,7 @@ function f(x,y){ return [x*x - y*y, 2*x*y]; }
     <input type="range" id="w-harmonic-r" min="0.3" max="1.2" value="0.7" step="0.05">
     <span class="pill" id="w-harmonic-pill">c = 0.50,  r = 0.70</span>
   </div>
-  <svg id="w-harmonic-svg" viewBox="0 0 540 270" width="540" height="270" role="img" aria-label="A circle in the plane and the values of a harmonic function along it"><title>Harmonic functions: the mean over any circle equals the value at the center</title></svg>
+  <svg id="w-harmonic-svg" viewBox="0 0 540 270" width="540" height="270" role="img" aria-label="A circle in the plane and the values of a harmonic function along it"></svg>
   <div class="readout" id="w-harmonic-out"></div>
 </div><script>
 /* complex-analysis-harmonic widget: w-harmonic */
@@ -2504,7 +2504,7 @@ function f(x,y){ return [x*x - y*y, 2*x*y]; }
     <input type="range" id="w-monodromy-ang" min="0" max="12.566" value="3.6" step="0.05">
     <span class="pill" id="w-monodromy-angval">0.57 loops</span>
   </div>
-  <svg id="w-monodromy-svg" viewBox="0 0 540 270" width="540" height="270" role="img" aria-label="A loop around the branch point and the continued value"><title>Monodromy: continuing a multivalued function around the branch point 0</title></svg>
+  <svg id="w-monodromy-svg" viewBox="0 0 540 270" width="540" height="270" role="img" aria-label="A loop around the branch point and the continued value"></svg>
   <div class="readout" id="w-monodromy-out"></div>
 </div><script>
 /* complex-analysis-monodromy widget: w-monodromy */

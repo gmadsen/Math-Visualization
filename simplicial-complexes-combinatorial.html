@@ -100,7 +100,7 @@ window.MVKatexMacros={
     <button data-facet="34" id="fac-34">{3,4}</button>
     <button data-facet="04" id="fac-04">{0,4}</button>
   </div>
-  <svg id="faces-svg" viewBox="0 0 620 280" width="620" height="280"><title>Face explorer</title></svg>
+  <svg id="faces-svg" viewBox="0 0 620 280" width="620" height="280" role="img" aria-label="Face explorer"></svg>
   <div class="readout" id="faces-out"></div>
   <div class="small">Yellow vertices, blue edges, green-filled triangles. The readout lists the faces grouped by dimension and shows the corresponding $f$-vector (tally of $k$-faces by dimension).</div>
 </div>
@@ -109,7 +109,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-simplicial-glue">
   <div class="hd"><div class="ttl">Glue a complex — the closure axiom under your cursor</div><div class="hint">click: vertices toggle, dashed edges glue, sector interiors fill (only when their boundary exists). Presets jump to a cycle, disk, wedge of circles, or bare vertices. Watch $\chi = \beta_0 - \beta_1$ hold at every step</div></div>
-  <svg id="simplicial-glue-svg" viewBox="0 0 560 500" width="560" height="500" style="width:100%;max-width:560px;height:auto"><title>A clickable hexagon-and-hub vertex set for building simplicial complexes, with live f-vector, Euler characteristic, and Betti numbers, enforcing downward closure</title></svg>
+  <svg id="simplicial-glue-svg" viewBox="0 0 560 500" width="560" height="500" style="width:100%;max-width:560px;height:auto" role="group" aria-label="A clickable hexagon-and-hub vertex set for building simplicial complexes, with live f-vector, Euler characteristic, and Betti numbers, enforcing downward closure"></svg>
   <div class="row">
     <button id="w-simplicial-glue-cycle" type="button">○ Cycle</button>
     <button id="w-simplicial-glue-disk" type="button">● Disk</button>
@@ -479,7 +479,7 @@ This is a strong constraint on $f$-vectors: out of the $d$ free numbers $f_0, \l
     <input type="range" id="nerve-r" min="0" max="200" step="1" value="55">
     <span id="nerve-rv" class="readout" style="min-width:60px;flex:0 0 auto">r = 0.55</span>
   </div>
-  <svg id="nerve-svg" viewBox="0 0 620 320" width="620" height="320"><title>Disk-cover nerve</title></svg>
+  <svg id="nerve-svg" viewBox="0 0 620 320" width="620" height="320" role="img" aria-label="Disk-cover nerve"></svg>
   <div class="readout" id="nerve-out"></div>
   <div class="small">Top: points (yellow) and their $r$-disks (blue, semi-transparent). Bottom: the nerve, drawn as edges/triangles between point indices. Note: for disks in $\mathbb{R}^2$, two disks intersect iff $\|x_i-x_j\| \le 2r$ — but a triple intersects iff the three pairwise intersections share a point (non-trivial), so the displayed test is $\bigcap B(x_i, r) \neq \emptyset$ checked geometrically.</div>
 </div>
@@ -643,7 +643,7 @@ satisfies $\widetilde{H}_i(\operatorname{lk}_K(\sigma); k) = 0$ for $i < \dim\op
 
 <div class="widget" id="w-shell">
   <div class="hd"><div class="ttl">Shelling order</div><div class="hint">click facets in order; valid choices are highlighted</div></div>
-  <svg id="shell-svg" viewBox="0 0 620 320" width="620" height="320"><title>Shelling order</title></svg>
+  <svg id="shell-svg" viewBox="0 0 620 320" width="620" height="320" role="group" aria-label="Shelling order"></svg>
   <div class="row">
     <button id="shell-reset">reset</button>
     <button id="shell-test">try a bad order</button>
@@ -927,7 +927,7 @@ each summand a "bar" born at scale $b_i$ and dying at $d_i$. The <strong>barcode
     <input type="range" id="pers-r" min="0" max="120" step="1" value="32">
     <span id="pers-rv" class="readout" style="min-width:60px;flex:0 0 auto">r = 32</span>
   </div>
-  <svg id="pers-svg" viewBox="0 0 620 320" width="620" height="320"><title>Vietoris–Rips persistence</title></svg>
+  <svg id="pers-svg" viewBox="0 0 620 320" width="620" height="320" role="img" aria-label="Vietoris–Rips persistence"></svg>
   <div class="readout" id="pers-out"></div>
   <div class="small">$H_0$ (components) and $H_1$ (loops) computed from the simplicial chain complex of $\mathrm{VR}_r(X)$ over $\mathbb{Z}/2$. The bar marker shows the persistent loop; you should see one long $H_1$-bar from roughly the moment edges close the loop until triangles fill it in.</div>
 </div>

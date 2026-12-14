@@ -98,7 +98,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-posets">
   <div class="hd"><div class="ttl">Hasse diagram of the divisor lattice of 30</div><div class="hint">click nodes to test comparability, grow a chain, or see the widest antichain</div></div>
-  <svg id="posets-svg" viewBox="0 0 600 360" width="600" height="360"><title>Hasse diagram of the divisors of 30 under divisibility, isomorphic to the Boolean lattice B3</title></svg>
+  <svg id="posets-svg" viewBox="0 0 600 360" width="600" height="360" role="group" aria-label="Hasse diagram of the divisors of 30 under divisibility, isomorphic to the Boolean lattice B3"></svg>
   <div class="row">
     <label for="posets-mode">mode (0 compare, 1 chain, 2 antichain):</label>
     <input type="range" id="posets-mode" min="0" max="2" step="1" value="0">
@@ -223,7 +223,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-lattices">
   <div class="hd"><div class="ttl">Meet and join in four lattices</div><div class="hint">pick a lattice, click two elements; readout flags distributive / modular</div></div>
-  <svg id="lattices-svg" viewBox="0 0 600 360" width="600" height="360"><title>Computing the meet and join of two chosen lattice elements, with distributivity and modularity flags</title></svg>
+  <svg id="lattices-svg" viewBox="0 0 600 360" width="600" height="360" role="group" aria-label="Computing the meet and join of two chosen lattice elements, with distributivity and modularity flags"></svg>
   <div class="row">
     <label for="lattices-pick">lattice:</label>
     <select id="lattices-pick">
@@ -309,7 +309,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-hasse-build">
   <div class="hd"><div class="ttl">Build the Hasse diagram — lattice or not?</div><div class="hint">click empty space to add an element (height = order: higher means greater), drag element&rarr;element to toggle a covering edge, click an element to delete it. Delete the top of the starting diamond: the two middle elements lose their join. Add a <em>second</em> top instead: now they have two incomparable upper bounds (pink) — an upper bound exists but no least one. And a bottom-to-top shortcut gets flagged as non-Hasse</div></div>
-  <svg id="hasse-build-svg" viewBox="0 0 640 360" width="640" height="360" style="touch-action:none;cursor:pointer"><title>An editable Hasse diagram that checks the lattice property (meets and joins for every pair) and flags transitive shortcut edges, with witnesses highlighted</title></svg>
+  <svg id="hasse-build-svg" viewBox="0 0 640 360" width="640" height="360" style="touch-action:none;cursor:pointer" role="group" aria-label="An editable Hasse diagram that checks the lattice property (meets and joins for every pair) and flags transitive shortcut edges, with witnesses highlighted"></svg>
   <div class="row">
     <button id="w-hasse-build-reset" type="button">↺ Reset</button>
   </div>
@@ -480,7 +480,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-dilworth">
   <div class="hd"><div class="ttl">Dilworth & Mirsky on the divisor lattice of 12</div><div class="hint">width = min chain cover (Dilworth); height = min antichain cover (Mirsky)</div></div>
-  <svg id="dilworth-svg" viewBox="0 0 600 340" width="600" height="340"><title>Dilworth's theorem (antichain vs chain cover) and Mirsky's dual (chain vs antichain cover) on the divisors of 12</title></svg>
+  <svg id="dilworth-svg" viewBox="0 0 600 340" width="600" height="340" role="img" aria-label="Dilworth's theorem (antichain vs chain cover) and Mirsky's dual (chain vs antichain cover) on the divisors of 12"></svg>
   <div class="row">
     <label for="dilworth-view">view (0 Dilworth, 1 Mirsky):</label>
     <input type="range" id="dilworth-view" min="0" max="1" step="1" value="0">
@@ -555,7 +555,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-sperner">
   <div class="hd"><div class="ttl">Layers of the Boolean lattice B_n</div><div class="hint">the middle layer is the largest antichain, size C(n, floor(n/2))</div></div>
-  <svg id="sperner-svg" viewBox="0 0 600 340" width="600" height="340"><title>Binomial-coefficient layers of the Boolean lattice B_n with the middle (largest-antichain) layer highlighted</title></svg>
+  <svg id="sperner-svg" viewBox="0 0 600 340" width="600" height="340" role="img" aria-label="Binomial-coefficient layers of the Boolean lattice B_n with the middle (largest-antichain) layer highlighted"></svg>
   <div class="row">
     <label for="sperner-n">dimension $n$:</label>
     <input type="range" id="sperner-n" min="2" max="8" step="1" value="4">
@@ -625,7 +625,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-mobius">
   <div class="hd"><div class="ttl">Möbius function of a poset</div><div class="hint">computes mu(0,y) by recursion; B3 gives inclusion-exclusion signs, divisors give classical mu</div></div>
-  <svg id="mobius-svg" viewBox="0 0 600 340" width="600" height="340"><title>The Mobius function values from the bottom element across the Boolean lattice B3 or the divisor lattice of 30</title></svg>
+  <svg id="mobius-svg" viewBox="0 0 600 340" width="600" height="340" role="img" aria-label="The Mobius function values from the bottom element across the Boolean lattice B3 or the divisor lattice of 30"></svg>
   <div class="row">
     <label for="mobius-pick">poset:</label>
     <select id="mobius-pick">
@@ -703,7 +703,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-completeness">
   <div class="hd"><div class="ttl">Iterating to the least fixed point</div><div class="hint">a monotone map on a complete lattice; Kleene iteration from the bottom reaches the lfp</div></div>
-  <svg id="completeness-svg" viewBox="0 0 600 300" width="600" height="300"><title>Iterating a monotone map upward from the bottom of a finite chain lattice to its least fixed point (Knaster-Tarski)</title></svg>
+  <svg id="completeness-svg" viewBox="0 0 600 300" width="600" height="300" role="img" aria-label="Iterating a monotone map upward from the bottom of a finite chain lattice to its least fixed point (Knaster-Tarski)"></svg>
   <div class="row">
     <label for="completeness-m">chain length $m$:</label>
     <input type="range" id="completeness-m" min="4" max="12" step="1" value="8">

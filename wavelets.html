@@ -93,7 +93,7 @@ window.MVKatexMacros={
     <label for="mra-slider">resolution $j$ <span id="mra-j">3</span></label>
     <input type="range" id="mra-slider" min="0" max="6" step="1" value="3">
   </div>
-  <svg id="mra-svg" viewBox="0 0 760 240" width="100%" height="240"><title>MRA tower</title></svg>
+  <svg id="mra-svg" viewBox="0 0 760 240" width="100%" height="240" role="img" aria-label="MRA tower"></svg>
   <div class="readout" id="mra-readout"></div>
 </div>
 
@@ -135,7 +135,7 @@ window.MVKatexMacros={
     <label for="haar-kslider">$k$ <span id="haar-k">3</span></label>
     <input type="range" id="haar-kslider" min="0" max="15" step="1" value="3">
   </div>
-  <svg id="haar-svg" viewBox="0 0 760 240" width="100%" height="240"><title>Haar coefficient</title></svg>
+  <svg id="haar-svg" viewBox="0 0 760 240" width="100%" height="240" role="img" aria-label="Haar coefficient"></svg>
   <div class="readout" id="haar-readout"></div>
 </div>
 
@@ -174,7 +174,7 @@ window.MVKatexMacros={
     <button data-db="3">db3</button>
     <button data-db="4">db4</button>
   </div>
-  <svg id="db-svg" viewBox="0 0 760 240" width="100%" height="240"><title>Daubechies family</title></svg>
+  <svg id="db-svg" viewBox="0 0 760 240" width="100%" height="240" role="img" aria-label="Daubechies family"></svg>
   <div class="readout" id="db-readout"></div>
 </div>
 
@@ -213,7 +213,7 @@ window.MVKatexMacros={
     <button id="dwt-reset">reset</button>
     <span class="pill" id="dwt-level">level 0 of 4</span>
   </div>
-  <svg id="dwt-svg" viewBox="0 0 760 280" width="100%" height="280"><title>DWT pyramid (Haar)</title></svg>
+  <svg id="dwt-svg" viewBox="0 0 760 280" width="100%" height="280" role="img" aria-label="DWT pyramid (Haar)"></svg>
   <div class="readout" id="dwt-readout"></div>
 </div>
 
@@ -224,7 +224,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-dwt-sketch">
   <div class="hd"><div class="ttl">Draw the signal — the Haar scalogram responds</div><div class="hint">sketch in the upper strip; the pyramid below is the Haar DWT, opacity &prop; |coefficient|. Draw a sharp spike: the fine rows light up brightest, directly under it (its dyadic ancestors carry a fading trail) — then smooth it out and watch the energy sink to the coarse rows</div></div>
-  <svg id="dwt-sketch-svg" viewBox="0 0 640 420" width="640" height="420" style="touch-action:none;cursor:crosshair"><title>A sketchable 64-sample signal whose orthonormal Haar wavelet transform is displayed live as a scalogram, demonstrating sparsity and time-scale localization</title></svg>
+  <svg id="dwt-sketch-svg" viewBox="0 0 640 420" width="640" height="420" style="touch-action:none;cursor:crosshair" role="group" aria-label="A sketchable 64-sample signal whose orthonormal Haar wavelet transform is displayed live as a scalogram, demonstrating sparsity and time-scale localization"></svg>
   <div class="row">
     <button id="w-dwt-sketch-reset" type="button">↺ Reset</button>
   </div>
@@ -359,7 +359,7 @@ window.MVKatexMacros={
     <button data-mode="wavelet" class="active">Wavelet (dyadic)</button>
     <button data-mode="gabor">Gabor (uniform)</button>
   </div>
-  <svg id="tile-svg" viewBox="0 0 760 320" width="100%" height="320"><title>Heisenberg tiling</title></svg>
+  <svg id="tile-svg" viewBox="0 0 760 320" width="100%" height="320" role="img" aria-label="Heisenberg tiling"></svg>
   <div class="readout" id="tile-readout"></div>
 </div>
 
@@ -402,7 +402,7 @@ window.MVKatexMacros={
     <label for="den-lambda">threshold $\lambda$ <span id="den-l">0.30</span></label>
     <input type="range" id="den-lambda" min="0" max="100" step="1" value="30">
   </div>
-  <svg id="den-svg" viewBox="0 0 760 280" width="100%" height="280"><title>Soft-threshold denoiser</title></svg>
+  <svg id="den-svg" viewBox="0 0 760 280" width="100%" height="280" role="img" aria-label="Soft-threshold denoiser"></svg>
   <div class="readout" id="den-readout"></div>
 </div>
 
@@ -452,7 +452,7 @@ where $P$ is a <em>predictor</em> (any linear operator on the evens) and $U$ is 
     <button id="lift-reset">reset</button>
     <span class="pill" id="lift-phase">phase 0 of 4 — initial signal</span>
   </div>
-  <svg id="lift-svg" viewBox="0 0 760 260" width="100%" height="260"><title>Lifting: Haar from lazy + 1 predict + 1 update</title></svg>
+  <svg id="lift-svg" viewBox="0 0 760 260" width="100%" height="260" role="img" aria-label="Lifting: Haar from lazy + 1 predict + 1 update"></svg>
   <div class="readout" id="lift-out"></div>
 </div>
 
@@ -652,7 +652,7 @@ Analysis: $c_{j,k}=\langle f,\tilde\psi_{j,k}\rangle$. Synthesis: $f=\sum_{j,k}c
     <button data-bio="cdf53">CDF 5/3 (biorthogonal)</button>
     <button data-bio="cdf97">CDF 9/7 (biorthogonal)</button>
   </div>
-  <svg id="bio-svg" viewBox="0 0 760 260" width="100%" height="260"><title>Analysis vs synthesis filter</title></svg>
+  <svg id="bio-svg" viewBox="0 0 760 260" width="100%" height="260" role="img" aria-label="Analysis vs synthesis filter"></svg>
   <div class="readout" id="bio-out"></div>
 </div>
 
@@ -780,7 +780,7 @@ Analysis: $c_{j,k}=\langle f,\tilde\psi_{j,k}\rangle$. Synthesis: $f=\sum_{j,k}c
     <button data-sig="lin">piecewise linear</button>
     <button data-sig="smooth">smooth bump</button>
   </div>
-  <svg id="dec-svg" viewBox="0 0 760 260" width="100%" height="260"><title>Smoothness vs wavelet coefficient decay</title></svg>
+  <svg id="dec-svg" viewBox="0 0 760 260" width="100%" height="260" role="img" aria-label="Smoothness vs wavelet coefficient decay"></svg>
   <div class="readout" id="dec-out"></div>
 </div>
 

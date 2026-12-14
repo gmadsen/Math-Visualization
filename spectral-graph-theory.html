@@ -180,7 +180,7 @@ function sgtJacobi(A0){
       <option value="L" selected>L = D − A (Laplacian)</option>
     </select>
   </div>
-  <svg id="adj-svg" viewBox="0 0 720 320" width="720" height="320"><title>Adjacency, degree, and Laplacian</title></svg>
+  <svg id="adj-svg" viewBox="0 0 720 320" width="720" height="320" role="img" aria-label="Adjacency, degree, and Laplacian"></svg>
   <div class="readout" id="adj-out"></div>
 </div>
 
@@ -369,7 +369,7 @@ function sgtJacobi(A0){
 
 <div class="widget" id="w-comp">
   <div class="hd"><div class="ttl">Bridges and the Laplacian kernel</div><div class="hint">click an edge to delete · watch $\lambda_2$ collapse to $0$ when you sever a component</div></div>
-  <svg id="comp-svg" viewBox="0 0 720 300" width="720" height="300"><title>Bridges and the Laplacian kernel</title></svg>
+  <svg id="comp-svg" viewBox="0 0 720 300" width="720" height="300" role="group" aria-label="Bridges and the Laplacian kernel"></svg>
   <div class="row">
     <button id="comp-reset">reset</button>
     <span class="small">graph: two triangles joined by a bridge — sever it and watch the spectrum.</span>
@@ -377,7 +377,7 @@ function sgtJacobi(A0){
   <div class="readout" id="comp-out"></div>
 </div><div class="widget" id="w-comp-build">
   <div class="hd"><div class="ttl">Build a graph: dim ker L = number of components</div><div class="hint">build any graph — click empty space to add a vertex, drag between two vertices to toggle an edge, click a vertex to delete it. Vertices recolour by connected component; the kernel dimension $\dim\ker L$ equals the number of colours, however you rewire. (Add an edge bridging two colours and watch them merge into one.)</div></div>
-  <svg id="comp-build-svg" viewBox="0 0 640 380" width="640" height="380" style="touch-action:none;cursor:pointer"><title>Editable graph; vertices are coloured by connected component, illustrating dim ker L = number of components.</title></svg>
+  <svg id="comp-build-svg" viewBox="0 0 640 380" width="640" height="380" style="touch-action:none;cursor:pointer" role="group" aria-label="Editable graph; vertices are coloured by connected component, illustrating dim ker L = number of components."></svg>
   <div class="row">
     <button id="w-comp-build-reset" type="button">↺ Reset</button>
   </div>
@@ -600,7 +600,7 @@ function draw(g){
       <option value="grid">grid 3×4</option>
     </select>
   </div>
-  <svg id="fie-svg" viewBox="0 0 720 320" width="720" height="320"><title>Fiedler vector explorer</title></svg>
+  <svg id="fie-svg" viewBox="0 0 720 320" width="720" height="320" role="img" aria-label="Fiedler vector explorer"></svg>
   <div class="readout" id="fie-out"></div>
 </div>
 
@@ -748,7 +748,7 @@ For an arbitrary graph, replace $\lambda_2$ with the second eigenvalue of the no
     <label style="margin-left:.6rem" for="ch-k">cut after vertex <span id="ch-kdisp" style="color:var(--yellow)">3</span></label>
     <input type="range" id="ch-k" min="1" max="7" step="1" value="3">
   </div>
-  <svg id="ch-svg" viewBox="0 0 720 360" width="720" height="360"><title>Sweep-cut explorer</title></svg>
+  <svg id="ch-svg" viewBox="0 0 720 360" width="720" height="360" role="img" aria-label="Sweep-cut explorer"></svg>
   <div class="readout" id="ch-out"></div>
 </div>
 
@@ -906,7 +906,7 @@ For an arbitrary graph, replace $\lambda_2$ with the second eigenvalue of the no
     <button id="rw-reset">reset</button>
     <span class="small" id="rw-tdisp">t = 0</span>
   </div>
-  <svg id="rw-svg" viewBox="0 0 720 320" width="720" height="320"><title>Random walk mixing</title></svg>
+  <svg id="rw-svg" viewBox="0 0 720 320" width="720" height="320" role="img" aria-label="Random walk mixing"></svg>
   <div class="readout" id="rw-out"></div>
 </div>
 
@@ -1057,11 +1057,11 @@ $$\liminf_{n\to\infty} \lambda_2(A_{G_n})\;\ge\; 2\sqrt{d-1}.$$</div>
       <option value="k4">K₄ (not bipartite)</option>
     </select>
   </div>
-  <svg id="bip-svg" viewBox="0 0 720 280" width="720" height="280"><title>Bipartite spectrum</title></svg>
+  <svg id="bip-svg" viewBox="0 0 720 280" width="720" height="280" role="img" aria-label="Bipartite spectrum"></svg>
   <div class="readout" id="bip-out"></div>
 </div><div class="widget" id="w-bip-build">
   <div class="hd"><div class="ttl">Two-colour the graph: is it bipartite?</div><div class="hint">build any graph — click empty space to add a vertex, drag between two vertices to toggle an edge, click a vertex to delete it. A BFS 2-colouring runs live: the graph is bipartite iff it has no odd cycle, i.e. iff the two colour classes never clash. Add a chord to the even cycle to forge an odd one and watch the conflict edge turn pink. (Bipartite ⇔ the largest normalised-Laplacian eigenvalue $\nu_n = 2$ — the companion spectral fact in this section.)</div></div>
-  <svg id="bip-build-svg" viewBox="0 0 640 380" width="640" height="380" style="touch-action:none;cursor:pointer"><title>Editable graph with a live BFS 2-colouring; a same-colour edge (odd cycle) marks it non-bipartite.</title></svg>
+  <svg id="bip-build-svg" viewBox="0 0 640 380" width="640" height="380" style="touch-action:none;cursor:pointer" role="group" aria-label="Editable graph with a live BFS 2-colouring; a same-colour edge (odd cycle) marks it non-bipartite."></svg>
   <div class="row">
     <button id="w-bip-build-reset" type="button">↺ Reset</button>
   </div>
@@ -1306,7 +1306,7 @@ function draw(g){
       <option value="grid">grid 3×4 (no clusters)</option>
     </select>
   </div>
-  <svg id="cl-svg" viewBox="0 0 720 360" width="720" height="360"><title>Spectral embedding</title></svg>
+  <svg id="cl-svg" viewBox="0 0 720 360" width="720" height="360" role="img" aria-label="Spectral embedding"></svg>
   <div class="readout" id="cl-out"></div>
 </div>
 

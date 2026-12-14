@@ -96,7 +96,7 @@ A long computation chains these tiny errors. The key observation: the <em>same</
 
 <div class="widget" id="w-fp">
   <div class="hd"><div class="ttl">Catastrophic cancellation</div><div class="hint">subtract two nearby reals to see digits evaporate</div></div>
-  <svg id="fp-svg" viewBox="0 0 760 220" width="760" height="220"><title>Catastrophic cancellation in floating-point subtraction</title></svg>
+  <svg id="fp-svg" viewBox="0 0 760 220" width="760" height="220" role="img" aria-label="Catastrophic cancellation in floating-point subtraction"></svg>
   <div class="row">
     <label for="fp-x">$x$</label>
     <input type="range" id="fp-x" min="0" max="15" value="6" step="1">
@@ -199,7 +199,7 @@ Near a simple root $r$ (where $f(r)=0$, $f'(r)\ne 0$), Taylor's theorem gives $|
 
 <div class="widget" id="w-newton">
   <div class="hd"><div class="ttl">Newton&#39;s iteration on $f(x)=x^2 - 2$</div><div class="hint">click &quot;step&quot; to advance — watch the tangents converge to $\sqrt 2$</div></div>
-  <svg id="newton-svg" viewBox="0 0 760 320" width="760" height="320"><title>Newton iteration toward sqrt(2)</title></svg>
+  <svg id="newton-svg" viewBox="0 0 760 320" width="760" height="320" role="img" aria-label="Newton iteration toward sqrt(2)"></svg>
   <div class="row">
     <button id="newton-step">step</button>
     <button id="newton-reset">reset</button>
@@ -335,7 +335,7 @@ The error is $O(h^2)$: doubling $n$ shrinks it by $4$. <strong>Simpson's rule</s
 
 <div class="widget" id="w-quad">
   <div class="hd"><div class="ttl">Quadrature error vs. number of panels</div><div class="hint">log–log plot — slope = order of accuracy</div></div>
-  <svg id="quad-svg" viewBox="0 0 760 360" width="760" height="360"><title>Convergence rates for trapezoid, Simpson, and Gauss-Legendre</title></svg>
+  <svg id="quad-svg" viewBox="0 0 760 360" width="760" height="360" role="img" aria-label="Convergence rates for trapezoid, Simpson, and Gauss-Legendre"></svg>
   <div class="row">
     <label for="quad-fn">$f(x)$</label>
     <select id="quad-fn">
@@ -468,7 +468,7 @@ The error is $O(h^2)$: doubling $n$ shrinks it by $4$. <strong>Simpson's rule</s
 })();
 </script><div class="widget" id="w-quad-anim">
   <div class="hd"><div class="ttl">Watch quadrature converge: trapezoids filling the area</div><div class="hint">press play to add panels. The yellow trapezoids approximate $\int_0^1 \sin(\pi x)\,dx = 2/\pi$; as the number of panels $n$ grows they hug the curve and the sum converges. The error falls like $1/n^2$ for the trapezoid rule — the second-order accuracy the log–log plot above measures.</div></div>
-  <svg id="quad-anim-svg" viewBox="0 0 640 380" width="640" height="380"><title>Animated trapezoid-rule quadrature of sin(pi x) on [0,1]; panels refine and the sum converges to 2/pi as n grows.</title></svg>
+  <svg id="quad-anim-svg" viewBox="0 0 640 380" width="640" height="380" role="img" aria-label="Animated trapezoid-rule quadrature of sin(pi x) on [0,1]; panels refine and the sum converges to 2/pi as n grows."></svg>
   <div class="row">
     <button id="w-quad-anim-play" type="button" aria-pressed="false">▶ Play</button>
     <input id="w-quad-anim-scrub" type="range" min="0" max="23" value="0" step="1" aria-label="Scrub timeline" style="flex:1">
@@ -533,7 +533,7 @@ function frame(t){
 
 <div class="widget" id="w-runge-nodes">
   <div class="hd"><div class="ttl">Drag the nodes — the Runge phenomenon</div><div class="hint">equally spaced nodes make the degree-8 interpolant of $f(x)=\frac{1}{1+25x^2}$ oscillate wildly at the ends; drag the cyan nodes toward the violet Chebyshev ticks $\cos\frac{(2k+1)\pi}{18}$ and watch max&nbsp;|f−p| collapse (endpoints are pinned)</div></div>
-  <svg id="runge-nodes-svg" viewBox="0 0 640 400" width="640" height="400"><title>Draggable interpolation nodes on [−1,1]: equispaced placement shows the Runge oscillation; dragging nodes toward the Chebyshev positions collapses the interpolation error</title></svg>
+  <svg id="runge-nodes-svg" viewBox="0 0 640 400" width="640" height="400" role="group" aria-label="Draggable interpolation nodes on [−1,1]: equispaced placement shows the Runge oscillation; dragging nodes toward the Chebyshev positions collapses the interpolation error"></svg>
   <div class="readout" id="runge-nodes-out">&nbsp;</div>
 </div><script>
 (function(){
@@ -643,7 +643,7 @@ Rule of thumb: solving $Ax=b$ in IEEE double loses $\log_{10}\kappa(A)$ digits.<
 
 <div class="widget" id="w-cond">
   <div class="hd"><div class="ttl">Hilbert matrix conditioning</div><div class="hint">$H_{ij}=1/(i+j-1)$ — pathologically ill-conditioned</div></div>
-  <svg id="cond-svg" viewBox="0 0 760 320" width="760" height="320"><title>Condition number of the n×n Hilbert matrix</title></svg>
+  <svg id="cond-svg" viewBox="0 0 760 320" width="760" height="320" role="img" aria-label="Condition number of the n×n Hilbert matrix"></svg>
   <div class="row">
     <label for="cond-n">$n$</label>
     <input type="range" id="cond-n" min="2" max="14" value="6" step="1">
@@ -772,7 +772,7 @@ Geometrically: the numerical domain of dependence (the stencil's reach) must con
 
 <div class="widget" id="w-cfl">
   <div class="hd"><div class="ttl">FTCS heat scheme — stable vs. unstable</div><div class="hint">drag $\lambda=\Delta t/\Delta x^2$ across the threshold $1/2$</div></div>
-  <svg id="cfl-svg" viewBox="0 0 760 280" width="760" height="280"><title>FTCS heat equation: solution profile after several steps</title></svg>
+  <svg id="cfl-svg" viewBox="0 0 760 280" width="760" height="280" role="img" aria-label="FTCS heat equation: solution profile after several steps"></svg>
   <div class="row">
     <label for="cfl-lam">$\lambda$</label>
     <input type="range" id="cfl-lam" min="0.05" max="0.7" value="0.4" step="0.01">
@@ -893,7 +893,7 @@ The <strong>stiffness matrix</strong> $K_{ij} = \int\nabla\varphi_i\cdot\nabla\v
 
 <div class="widget" id="w-fem">
   <div class="hd"><div class="ttl">Mesh refinement and the hat basis</div><div class="hint">subdivide the mesh — watch the FEM solution converge</div></div>
-  <svg id="fem-svg" viewBox="0 0 760 380" width="760" height="380"><title>1D finite element mesh and computed solution</title></svg>
+  <svg id="fem-svg" viewBox="0 0 760 380" width="760" height="380" role="img" aria-label="1D finite element mesh and computed solution"></svg>
   <div class="row">
     <label for="fem-n">$N$ (elements)</label>
     <input type="range" id="fem-n" min="2" max="32" value="6" step="1">

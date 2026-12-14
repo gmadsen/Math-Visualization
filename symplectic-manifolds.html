@@ -101,7 +101,7 @@ window.MVKatexMacros={
     <button id="f-omega" class="active">$\omega = dx\wedge dy$</button>
     <button id="f-g">$g = dx\otimes dx + dy\otimes dy$</button>
   </div>
-  <svg id="f-svg" viewBox="0 0 760 320" width="100%"><title>Widget · symplectic form vs metric on a tangent plane</title></svg>
+  <svg id="f-svg" viewBox="0 0 760 320" width="100%" role="group" aria-label="Widget · symplectic form vs metric on a tangent plane"></svg>
   <div class="readout" id="f-out"></div>
   <p class="small">Drag the heads of $u$ (yellow) and $v$ (cyan). Symplectic mode shades the parallelogram by signed oriented area $\omega(u,v) = u_xv_y - u_yv_x$ — flip $u\leftrightarrow v$ and the sign flips. Metric mode shows $g(u,v) = u_xv_x+u_yv_y$, a symmetric pairing without orientation.</p>
 </div>
@@ -144,7 +144,7 @@ Equivalently, every symplectic $2n$-manifold is locally symplectomorphic to $(\m
     <input type="range" id="d-t" min="0" max="100" value="0" step="1">
     <span class="pill" id="d-t-out">$t = 0$</span>
   </div>
-  <svg id="d-svg" viewBox="0 0 760 320" width="100%"><title>Widget · Moser-trick interpolation between two symplectic forms</title></svg>
+  <svg id="d-svg" viewBox="0 0 760 320" width="100%" role="img" aria-label="Widget · Moser-trick interpolation between two symplectic forms"></svg>
   <div class="readout" id="d-out"></div>
   <p class="small">A grid of unit symplectic cells deforms with $t$: at $t=0$ each cell carries the standard area $1$; at $t=1$ a stretched/sheared form distributes the same total area. Darboux says a single chart change relates the two — there is no local invariant to obstruct it.</p>
 </div>
@@ -186,7 +186,7 @@ Two facts come for free:</p>
     <span class="pill" id="h-E-out">$E = 1.0$</span>
     <button id="h-play">play</button>
   </div>
-  <svg id="h-svg" viewBox="0 0 760 320" width="100%"><title>Widget · phase portrait of $H = (p^2+q^2)/2$</title></svg>
+  <svg id="h-svg" viewBox="0 0 760 320" width="100%" role="img" aria-label="Widget · phase portrait of H = (p^2+q^2)/2"></svg>
   <div class="readout" id="h-out"></div>
   <p class="small">For $H = \tfrac12(p^2+q^2)$ the level set $\{H=E\}$ is the circle of radius $\sqrt{2E}$. The Hamiltonian flow is uniform rotation: $(p,q)\mapsto(p\cos t - q\sin t,\,p\sin t + q\cos t)$. The dot orbits one level circle while the gradient field (light ticks) shows $X_H = (-q,p)$ everywhere tangent to circles — never radial.</p>
 </div>
@@ -235,7 +235,7 @@ The quantum commutator is the classical bracket plus $O(\hbar)$ corrections. Thi
 
 <div class="widget" id="w-poisson">
   <div class="hd"><span class="ttl">Widget · classical / quantum correspondence ladder</span><span class="hint">click a row to expand the matching pair</span></div>
-  <svg id="po-svg" viewBox="0 0 760 320" width="100%"><title>Widget · Dirac correspondence between classical and quantum brackets</title></svg>
+  <svg id="po-svg" viewBox="0 0 760 320" width="100%" role="group" aria-label="Widget · Dirac correspondence between classical and quantum brackets"></svg>
   <div class="readout" id="po-out">click a pair</div>
   <p class="small">Each row pairs a classical observable (left) with its quantum counterpart (right). The dashed bridge is $\{\cdot,\cdot\}\leadsto [\cdot,\cdot]/(i\hbar)$. Click to highlight: position-momentum gives $\{q,p\} = 1\leadsto [\hat q,\hat p] = i\hbar$; angular-momentum components give $\{L_x,L_y\} = L_z\leadsto [\hat L_x,\hat L_y] = i\hbar\hat L_z$.</p>
 </div>
@@ -269,7 +269,7 @@ The quantum commutator is the classical bracket plus $O(\hbar)$ corrections. Thi
     <button id="lg-const">constant $\alpha = 1\,d\theta$</button>
     <button id="lg-fiber">cotangent fiber</button>
   </div>
-  <svg id="lg-svg" viewBox="0 0 760 320" width="100%"><title>Widget · Lagrangian submanifolds of $T^*S^1$</title></svg>
+  <svg id="lg-svg" viewBox="0 0 760 320" width="100%" role="img" aria-label="Widget · Lagrangian submanifolds of T^*S^1"></svg>
   <div class="readout" id="lg-out"></div>
   <p class="small">$T^*S^1$ is the cylinder $S^1\times\mathbb{R}$ with $\omega = d\theta\wedge dp$. Lagrangians come in two flavours: horizontal sections $\{p=c\}$ (graphs of $\alpha=c\,d\theta$, parameter $c\in\mathbb{R}$) and vertical fibers $\{\theta=\theta_0\}$. Generic non-closed forms like $f(\theta)d\theta$ with $f$ non-constant give Lagrangian graphs only when $f$ is a constant — that's the closedness obstruction.</p>
 </div>
@@ -321,7 +321,7 @@ and Floer proved $\partial^2 = 0$ and $HF_*(M;H,J) \cong H_*(M)$.</p>
     <input type="range" id="fl-shift" min="0" max="100" value="20" step="1">
     <span class="pill" id="fl-shift-out">$\theta = 0.20$</span>
   </div>
-  <svg id="fl-svg" viewBox="0 0 760 320" width="100%"><title>Widget · Lagrangian Floer intersections on a torus</title></svg>
+  <svg id="fl-svg" viewBox="0 0 760 320" width="100%" role="img" aria-label="Widget · Lagrangian Floer intersections on a torus"></svg>
   <div class="readout" id="fl-out"></div>
   <p class="small">On $T^2 = \mathbb{R}^2/\mathbb{Z}^2$ with the standard $\omega = dx\wedge dy$, take $L_0 = \{y = \tfrac12\}$ (red) and $L_1 = $ a Hamiltonian deformation of the vertical circle $\{x = \tfrac12\}$ (cyan). Because $L_0$ and the vertical circle live in different homology classes of $T^2$, their algebraic intersection number is $1$ — the highlighted dot — and any Hamiltonian wiggle of $L_1$ preserves that single transverse crossing. The Arnold–Givental rank lower bound $|L_0\cap L_1|\ge \dim H_*(L_0;\mathbb{Z}/2) = 2$ requires $L_1$ to be Hamiltonian-isotopic to $L_0$ itself (same class); in that regime no Hamiltonian can cancel intersections below the Floer rank. The widget illustrates the transverse-intersection input to Lagrangian Floer homology, not the Arnold–Givental bound.</p>
 </div>

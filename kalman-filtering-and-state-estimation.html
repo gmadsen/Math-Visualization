@@ -91,7 +91,7 @@ window.MVKatexMacros={
     <input type="range" id="setup-R" min="0.05" max="3" step="0.05" value="0.7">
     <span id="setup-Rv" class="pill"></span>
   </div>
-  <svg id="setup-svg" viewBox="0 0 760 240" role="img" aria-label="True hidden state and the noisy observations of it"><title>True hidden state and the noisy observations of it</title></svg>
+  <svg id="setup-svg" viewBox="0 0 760 240" role="img" aria-label="True hidden state and the noisy observations of it"></svg>
   <div class="readout" id="setup-out"></div>
 </div>
 
@@ -189,7 +189,7 @@ $$\frac{1}{\sigma^2} = \frac{1}{\sigma_1^2}+\frac{1}{\sigma_2^2},\qquad \mu = \s
     <label for="fus-s2">$\sigma_2$</label>
     <input type="range" id="fus-s2" min="0.2" max="2.5" step="0.05" value="0.6">
   </div>
-  <svg id="fus-svg" viewBox="0 0 720 260" role="img" aria-label="Two Gaussian priors and their Bayesian posterior product"><title>Two Gaussian priors and their Bayesian posterior product</title></svg>
+  <svg id="fus-svg" viewBox="0 0 720 260" role="img" aria-label="Two Gaussian priors and their Bayesian posterior product"></svg>
   <div class="readout" id="fus-out"></div>
 </div>
 
@@ -294,7 +294,7 @@ $$\frac{1}{\sigma^2} = \frac{1}{\sigma_1^2}+\frac{1}{\sigma_2^2},\qquad \mu = \s
     <button id="cyc-step">step</button>
     <button id="cyc-reset">reset</button>
   </div>
-  <svg id="cyc-svg" viewBox="0 0 760 280" role="img" aria-label="Kalman filter tracking a one-dimensional random walk"><title>Kalman filter tracking a one-dimensional random walk</title></svg>
+  <svg id="cyc-svg" viewBox="0 0 760 280" role="img" aria-label="Kalman filter tracking a one-dimensional random walk"></svg>
   <div class="readout" id="cyc-out"></div>
 </div>
 
@@ -457,7 +457,7 @@ $$\Sigma_{t+1\mid t} = F\,\Sigma_{t\mid t}\,F^\top + Q,\qquad \Sigma_{t+1\mid t+
     <button id="ell-step">step</button>
     <button id="ell-reset">reset</button>
   </div>
-  <svg id="ell-svg" viewBox="-180 -180 360 360" role="img" aria-label="Covariance ellipse evolving through predict and update steps"><title>Covariance ellipse evolving through predict and update steps</title></svg>
+  <svg id="ell-svg" viewBox="-180 -180 360 360" role="img" aria-label="Covariance ellipse evolving through predict and update steps"></svg>
   <div class="readout" id="ell-out"></div>
 </div>
 
@@ -624,7 +624,7 @@ $$\Sigma_{t+1\mid t} = F\,\Sigma_{t\mid t}\,F^\top + Q,\qquad \Sigma_{t+1\mid t+
     <input type="range" id="gain-R" min="0.02" max="3" step="0.01" value="0.3">
     <span id="gain-Rv" class="pill"></span>
   </div>
-  <svg id="gain-svg" viewBox="-180 -180 360 360" role="img" aria-label="Prior ellipse and posterior ellipse as observation noise R varies"><title>Prior ellipse and posterior ellipse as observation noise R varies</title></svg>
+  <svg id="gain-svg" viewBox="-180 -180 360 360" role="img" aria-label="Prior ellipse and posterior ellipse as observation noise R varies"></svg>
   <div class="readout" id="gain-out"></div>
 </div>
 
@@ -737,7 +737,7 @@ $$F\Sigma_0 F^\top = \begin{pmatrix}\sigma_p^2 + \Delta t^2\sigma_v^2 & \Delta t
     <button id="trk-play">play</button>
     <button id="trk-reset">reset</button>
   </div>
-  <svg id="trk-svg" viewBox="-200 -130 400 260" role="img" aria-label="Two-dimensional target track with uncertainty ellipses around the filter estimate"><title>Two-dimensional target track with uncertainty ellipses around the filter estimate</title></svg>
+  <svg id="trk-svg" viewBox="-200 -130 400 260" role="img" aria-label="Two-dimensional target track with uncertainty ellipses around the filter estimate"></svg>
   <div class="readout" id="trk-out"></div>
 </div>
 
@@ -948,7 +948,7 @@ $$F\Sigma_0 F^\top = \begin{pmatrix}\sigma_p^2 + \Delta t^2\sigma_v^2 & \Delta t
 
 <div class="widget" id="w-kf-drag-obs">
   <div class="hd"><div class="ttl">Drag the observations — filter vs smoother</div><div class="hint">drag any $z_t$: the yellow causal filter bends only from $t$ onward (and only by the gain $K$); the violet RTS smoother bends on <em>both</em> sides — hindsight beats causality</div></div>
-  <svg id="kf-drag-obs-svg" viewBox="0 0 640 360" width="640" height="360"><title>Eight draggable observations of a 2D track with the causal Kalman filter estimate and the RTS smoothed estimate recomputed live</title></svg>
+  <svg id="kf-drag-obs-svg" viewBox="0 0 640 360" width="640" height="360" role="group" aria-label="Eight draggable observations of a 2D track with the causal Kalman filter estimate and the RTS smoothed estimate recomputed live"></svg>
   <div class="readout" id="kf-drag-obs-out">&nbsp;</div>
 </div><script>
 (function(){

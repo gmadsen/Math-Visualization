@@ -144,7 +144,7 @@ window.MVKatexMacros={
   <label for="w1-a">$a$</label><input type="range" id="w1-a" min="-2" max="2" step="0.1" value="1"><span id="w1-a-val" class="small">1</span>
   <label for="w1-b">$b$</label><input type="range" id="w1-b" min="-2" max="2" step="0.1" value="0"><span id="w1-b-val" class="small">0</span>
 </div>
-<svg id="w1-svg" viewBox="0 0 520 340" style="background:var(--inset);border-radius:8px"><title>Widget · 1-form evaluator</title></svg>
+<svg id="w1-svg" viewBox="0 0 520 340" style="background:var(--inset);border-radius:8px" role="group" aria-label="Widget · 1-form evaluator"></svg>
 <div class="row"><div class="readout" id="w1-out" style="width:100%"></div></div>
 <div class="small" style="margin-top:.4rem">The dashed yellow lines are a few "level lines" of the covector $\omega_p$ in the tangent plane — evenly spaced sets of constant $\omega(\cdot)$. The cyan solid line through the basepoint is $\ker\omega_p$ (the zero-level line). The blue draggable arrow is your tangent vector $v$; the readout is $\omega_p(v)$.</div>
 </div>
@@ -307,12 +307,12 @@ window.MVKatexMacros={
   </select>
   <button id="w2-swap">swap v ↔ w</button>
 </div>
-<svg id="w2-svg" viewBox="0 0 520 340" style="background:var(--inset);border-radius:8px"><title>Widget · 2-form on a parallelogram</title></svg>
+<svg id="w2-svg" viewBox="0 0 520 340" style="background:var(--inset);border-radius:8px" role="group" aria-label="Widget · 2-form on a parallelogram"></svg>
 <div class="row"><div class="readout" id="w2-out" style="width:100%"></div></div>
 <div class="small" style="margin-top:.4rem">The parallelogram is filled with a color whose <em>sign</em> reflects $\omega(v,w)$: green if positive, pink if negative. The magnitude $|\omega(v,w)|$ is the scalar-multiple of the unsigned parallelogram area. Swapping $v\leftrightarrow w$ flips the sign.</div>
 </div><div class="widget" id="w-lintrans">
   <div class="hd"><div class="ttl">Drag the basis vectors: the determinant is the signed area</div><div class="hint">drag the two handles — the tips of where $\hat\imath$ (cyan) and $\hat\jmath$ (yellow) land. Their images are the columns of the matrix $M$, and the whole grid follows, shearing into parallelograms. The wedge $dx\wedge dy$ on the two image vectors is exactly $\det M = ad-bc$: the <strong>signed area</strong> of the unit parallelogram, and the factor by which $M$ scales <em>every</em> area. Drag until the area hits zero (the columns line up — singular) or goes negative (the orientation flips and the L-shape mirrors).</div></div>
-  <svg id="lintrans-svg" viewBox="0 0 560 560" width="560" height="560" style="touch-action:none;cursor:grab;width:100%;max-width:560px;height:auto"><title>Drag the images of the basis vectors; the 2x2 matrix transforms the grid and det M is the signed-area scaling factor.</title></svg>
+  <svg id="lintrans-svg" viewBox="0 0 560 560" width="560" height="560" style="touch-action:none;cursor:grab;width:100%;max-width:560px;height:auto" role="group" aria-label="Drag the images of the basis vectors; the 2x2 matrix transforms the grid and det M is the signed-area scaling factor."></svg>
   <div class="row">
     <button id="w-lintrans-reset" type="button">↺ Reset</button>
   </div>
@@ -547,7 +547,7 @@ window.MVKatexMacros={
   </select>
 </div>
 <div class="readout" id="w3-formula"></div>
-<svg id="w3-svg" viewBox="0 0 520 260" style="background:var(--inset);border-radius:8px;margin-top:.6rem"><title>Widget · exterior derivative calculator</title></svg>
+<svg id="w3-svg" viewBox="0 0 520 260" style="background:var(--inset);border-radius:8px;margin-top:.6rem" role="img" aria-label="Widget · exterior derivative calculator"></svg>
 <div class="small" style="margin-top:.4rem">Grid of the plane (centered at origin, minus the puncture at $(0,0)$ for the angle form). Each cell is colored by the sign and magnitude of the coefficient of $d\omega$ there, normalized. Green = positive, pink = negative, dark = near zero.</div>
 </div>
 <div class="quiz" data-concept="exterior-derivative"></div>
@@ -670,7 +670,7 @@ window.MVKatexMacros={
     <button type="button" id="w-df-integration-c2">full circle</button>
     <button type="button" id="w-df-integration-rev">reverse orientation</button>
   </div>
-  <svg id="w-df-integration-svg" viewBox="0 0 560 300" width="560" height="300" role="img" aria-label="An oriented curve with a 1-form paired against its tangent vectors, and the line integral"><title>Integration of a 1-form over an oriented 1-chain: the integral is the Riemann sum of the form paired with the tangent along the curve</title></svg>
+  <svg id="w-df-integration-svg" viewBox="0 0 560 300" width="560" height="300" role="img" aria-label="An oriented curve with a 1-form paired against its tangent vectors, and the line integral"></svg>
   <div class="readout" id="w-df-integration-out"></div>
 </div><script>
 /* diff-forms-integration widget: w-df-integration */
@@ -793,7 +793,7 @@ window.MVKatexMacros={
     <input type="range" id="w-df-pullback-v" min="-1.5" max="1.5" value="0.5" step="0.25">
     <span class="pill" id="w-df-pullback-vv">v = 0.5</span>
   </div>
-  <svg id="w-df-pullback-svg" viewBox="0 0 580 300" width="580" height="300" role="img" aria-label="A unit square in the source plane and its image parallelogram in the target plane, with area equal to the Jacobian determinant"><title>Pullback of the area form: the unit du-dv square maps to the parallelogram spanned by the Jacobian columns, of area det(Dphi)</title></svg>
+  <svg id="w-df-pullback-svg" viewBox="0 0 580 300" width="580" height="300" role="img" aria-label="A unit square in the source plane and its image parallelogram in the target plane, with area equal to the Jacobian determinant"></svg>
   <div class="readout" id="w-df-pullback-out"></div>
 </div><script>
 /* diff-forms-pullback widget: w-df-pullback */
@@ -914,7 +914,7 @@ window.MVKatexMacros={
   </select>
   <label for="w4-n">$N$</label><input type="range" id="w4-n" min="8" max="256" step="1" value="40"><span id="w4-n-val" class="small">40</span>
 </div>
-<svg id="w4-svg" viewBox="0 0 520 300" style="background:var(--inset);border-radius:8px"><title>Widget · Stokes on a disk</title></svg>
+<svg id="w4-svg" viewBox="0 0 520 300" style="background:var(--inset);border-radius:8px" role="img" aria-label="Widget · Stokes on a disk"></svg>
 <div class="row"><div class="readout" id="w4-out" style="width:100%"></div></div>
 <div class="small" style="margin-top:.4rem">$M$ is the unit disk. Left: boundary polygon with $N$ samples (midpoint rule for $\oint\omega$). Right: grid of $N\times N$ cells inside the disk, midpoint rule for $\iint d\omega$. Watch both values converge — and their difference shrink — as $N$ grows.</div>
 </div>
@@ -1049,7 +1049,7 @@ window.MVKatexMacros={
   <label for="w5-n">winding $n$</label><input type="range" id="w5-n" min="-3" max="3" step="1" value="1"><span id="w5-nv" class="small">1</span>
   <label for="w5-r">loop radius</label><input type="range" id="w5-r" min="0.4" max="1.3" step="0.05" value="0.9"><span id="w5-rv" class="small">0.90</span>
 </div>
-<svg id="w5-svg" viewBox="0 0 520 320" style="background:var(--inset);border-radius:8px"><title>Widget · closed but not exact</title></svg>
+<svg id="w5-svg" viewBox="0 0 520 320" style="background:var(--inset);border-radius:8px" role="img" aria-label="Widget · closed but not exact"></svg>
 <div class="row"><div class="readout" id="w5-out" style="width:100%"></div></div>
 <div class="small" style="margin-top:.4rem">Background: the angle form $d\theta = (-y\,dx + x\,dy)/(x^2+y^2)$ drawn as a vector field (blue). The inner and outer white circles bound an annulus; the yellow loop winds $n$ times around the puncture. Watch $\oint d\theta = 2\pi n$.</div>
 </div>

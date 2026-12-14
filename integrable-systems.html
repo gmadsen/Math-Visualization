@@ -81,7 +81,7 @@ window.MVKatexMacros={
 <p>The pendulum ($n=1$) already shows the picture: its energy $H=\tfrac12 p^2-\cos\theta$ is the single integral, and the phase plane is foliated by its level curves — closed <em>libration</em> orbits inside, unbounded <em>rotation</em> orbits outside, separated by the <em>separatrix</em>. Each closed curve is a 1-torus carrying periodic motion.</p>
 <div class="widget" id="w-int">
   <div class="hd"><div class="ttl">Pendulum phase portrait: orbits as invariant tori</div><div class="hint">drag the energy</div></div>
-  <svg id="in-svg" viewBox="0 0 640 240" width="640" height="240"><title>Pendulum phase plane foliated by energy level sets</title></svg>
+  <svg id="in-svg" viewBox="0 0 640 240" width="640" height="240" role="img" aria-label="Pendulum phase plane foliated by energy level sets"></svg>
   <div class="row">
     <label for="in-e">energy $E$</label>
     <input type="range" id="in-e" min="-1" max="2.4" step="0.02" value="0.4">
@@ -157,7 +157,7 @@ window.MVKatexMacros={
 <p>The term $6uu_x$ steepens a wave (as in a breaking shock); the term $u_{xxx}$ disperses it. KdV is the exact balance, and it supports <strong>solitons</strong> $u=2\kappa^2\operatorname{sech}^2\!\big(\kappa(x-4\kappa^2t-x_0)\big)$ — localized humps whose <em>speed $4\kappa^2$ grows with amplitude $2\kappa^2$</em>. In 1965 Zabusky and Kruskal found numerically that a tall soliton overtaking a short one passes straight through, both surviving intact up to a phase shift — particle-like behaviour that named the soliton and launched the field.</p>
 <div class="widget" id="w-kdv">
   <div class="hd"><div class="ttl">Two solitons: the tall one overtakes the short one</div><div class="hint">drag t through the collision</div></div>
-  <svg id="kdv-svg" viewBox="0 0 640 220" width="640" height="220"><title>Two KdV solitons of different amplitudes and speeds</title></svg>
+  <svg id="kdv-svg" viewBox="0 0 640 220" width="640" height="220" role="img" aria-label="Two KdV solitons of different amplitudes and speeds"></svg>
   <div class="row">
     <label for="kdv-t">time $t$</label>
     <input type="range" id="kdv-t" min="-8" max="8" step="0.1" value="-5">
@@ -218,7 +218,7 @@ window.MVKatexMacros={
 <p>a similarity transformation that <em>preserves the spectrum</em> of $L$. Every eigenvalue is thus a conserved quantity. For KdV the operator is precisely the Schrödinger operator $L=-\partial_x^2-u(x,t)$, with $P=-4\partial_x^3-6u\partial_x-3u_x$; expanding $\dot L=[P,L]$ regenerates the KdV equation and, through the spectral data, an infinite tower of conservation laws. The matrix demo shows the entries churning while the eigenvalues sit perfectly still.</p>
 <div class="widget" id="w-lax">
   <div class="hd"><div class="ttl">Isospectral flow: entries move, eigenvalues frozen</div><div class="hint">advance the flow</div></div>
-  <svg id="lax-svg" viewBox="0 0 640 240" width="640" height="240"><title>A matrix evolving isospectrally with fixed eigenvalues</title></svg>
+  <svg id="lax-svg" viewBox="0 0 640 240" width="640" height="240" role="img" aria-label="A matrix evolving isospectrally with fixed eigenvalues"></svg>
   <div class="row">
     <label for="lax-t">flow time $t$</label>
     <input type="range" id="lax-t" min="0" max="6.2832" step="0.02" value="0">
@@ -276,7 +276,7 @@ window.MVKatexMacros={
 <p>The dictionary is exact: each bound state is one soliton of amplitude $2\kappa_n^2$, and a <strong>reflectionless</strong> potential ($r\equiv0$) is a pure $N$-soliton solution. The Pöschl–Teller wells $-N(N+1)\operatorname{sech}^2x$ are exactly reflectionless, with $N$ bound states at $E=-1,-4,\dots,-N^2$.</p>
 <div class="widget" id="w-ist">
   <div class="hd"><div class="ttl">Reflectionless wells and their bound states</div><div class="hint">choose the soliton number</div></div>
-  <svg id="ist-svg" viewBox="0 0 640 240" width="640" height="240"><title>Poschl-Teller reflectionless potential with N bound states</title></svg>
+  <svg id="ist-svg" viewBox="0 0 640 240" width="640" height="240" role="img" aria-label="Poschl-Teller reflectionless potential with N bound states"></svg>
   <div class="row">
     <label for="ist-n">soliton number $N$</label>
     <input type="range" id="ist-n" min="1" max="4" step="1" value="2">
@@ -335,7 +335,7 @@ window.MVKatexMacros={
 <p>The payoff reaches far: sampling this isospectral tridiagonal flow at integer times reproduces the <strong>QR algorithm</strong> for eigenvalues, and the same structures appear in random matrix theory. Integrable dynamics and numerical linear algebra are, surprisingly, the same story.</p>
 <div class="widget" id="w-toda">
   <div class="hd"><div class="ttl">A Toda soliton travelling along the chain</div><div class="hint">advance time</div></div>
-  <svg id="toda-svg" viewBox="0 0 640 200" width="640" height="200"><title>A compression soliton moving along the Toda lattice</title></svg>
+  <svg id="toda-svg" viewBox="0 0 640 200" width="640" height="200" role="img" aria-label="A compression soliton moving along the Toda lattice"></svg>
   <div class="row">
     <label for="toda-t">time $t$</label>
     <input type="range" id="toda-t" min="0" max="12" step="0.1" value="0">
@@ -380,7 +380,7 @@ window.MVKatexMacros={
 <p>Moreover each equation is just one rung of an infinite <strong>hierarchy</strong> of commuting flows, generated by a <em>bi-Hamiltonian</em> (Magri) structure: two compatible Poisson brackets whose recursion operator manufactures the higher symmetries and conserved quantities. Integrability, once found, comes in towers.</p>
 <div class="widget" id="w-zoo">
   <div class="hd"><div class="ttl">The soliton gallery</div><div class="hint">pick an equation, scale κ</div></div>
-  <svg id="zoo-svg" viewBox="0 0 640 200" width="640" height="200"><title>Characteristic soliton profiles of four integrable equations</title></svg>
+  <svg id="zoo-svg" viewBox="0 0 640 200" width="640" height="200" role="img" aria-label="Characteristic soliton profiles of four integrable equations"></svg>
   <div class="row">
     <label for="zoo-k">parameter $\kappa$</label>
     <input type="range" id="zoo-k" min="0.4" max="2" step="0.05" value="1">

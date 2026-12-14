@@ -217,7 +217,7 @@ giving $P + Q = (x_3, y_3)$.</p>
     <span id="gl-bval" class="small">1</span>
     <button id="gl-reset">reset pts</button>
   </div>
-  <svg id="gl-svg" viewBox="0 0 560 400" width="560" height="400" style="background:var(--inset);border:1px solid var(--line);border-radius:6px;cursor:crosshair"><title>Weierstrass curve + group law</title></svg>
+  <svg id="gl-svg" viewBox="0 0 560 400" width="560" height="400" style="background:var(--inset);border:1px solid var(--line);border-radius:6px;cursor:crosshair" role="group" aria-label="Weierstrass curve + group law"></svg>
   <div class="readout" id="gl-out"></div>
 </div>
 
@@ -411,7 +411,7 @@ giving $P + Q = (x_3, y_3)$.</p>
 })();
 </script><div class="widget" id="w-gl-drag">
   <div class="hd"><div class="ttl">Drag P and Q: the chord–tangent group law</div><div class="hint">drag the two points $P$ (cyan) and $Q$ (yellow) along the curve $y^2 = x^3 - x + 1$. The violet line through them — the <strong>chord</strong>, or the <strong>tangent</strong> when you slide $Q$ onto $P$ — meets the cubic in a third point $R$; reflecting $R$ across the $x$-axis gives $P+Q$. That reflection is what makes the operation associative with identity the point at infinity $\mathcal O$. Slide $Q$ to the mirror image of $P$ and the chord goes vertical: $P + (-P) = \mathcal O$.</div></div>
-  <svg id="gl-drag-svg" viewBox="0 0 600 460" width="600" height="460" style="touch-action:none;cursor:grab;width:100%;max-width:600px;height:auto;overflow:hidden"><title>Drag two points on the elliptic curve y^2=x^3-x+1; the chord-and-tangent construction builds P+Q.</title></svg>
+  <svg id="gl-drag-svg" viewBox="0 0 600 460" width="600" height="460" style="touch-action:none;cursor:grab;width:100%;max-width:600px;height:auto;overflow:hidden" role="group" aria-label="Drag two points on the elliptic curve y^2=x^3-x+1; the chord-and-tangent construction builds P+Q."></svg>
   <div class="row">
     <button id="w-gl-drag-reset" type="button">↺ Reset</button>
   </div>
@@ -507,7 +507,7 @@ giving $P + Q = (x_3, y_3)$.</p>
     <label>$n$<input id="rep-n" type="range" min="-6" max="6" step="1" value="2"></label>
     <span id="rep-nval" class="small">2</span>
   </div>
-  <svg id="rep-svg" viewBox="0 0 560 400" width="560" height="400" style="background:var(--inset);border:1px solid var(--line);border-radius:6px"><title>Repeated addition: $nP$</title></svg>
+  <svg id="rep-svg" viewBox="0 0 560 400" width="560" height="400" style="background:var(--inset);border:1px solid var(--line);border-radius:6px" role="img" aria-label="Repeated addition: nP"></svg>
   <div class="readout" id="rep-out"></div>
 </div>
 
@@ -698,7 +698,7 @@ In particular $E(\mathbb{F}_p)$ is cyclic or "nearly cyclic": $m = 1$ is the com
     <option value="13" selected>13</option>
   </select></label>
   </div>
-  <svg id="tf-svg" viewBox="0 0 400 400" width="400" height="400" style="background:var(--inset);border:1px solid var(--line);border-radius:6px"><title>$E(\mathbb{F}_p)$ scatter</title></svg>
+  <svg id="tf-svg" viewBox="0 0 400 400" width="400" height="400" style="background:var(--inset);border:1px solid var(--line);border-radius:6px" role="img" aria-label="E(𝔽_p) scatter"></svg>
   <div class="readout" id="tf-out"></div>
 </div>
 
@@ -974,11 +974,11 @@ has coefficients that are the dimensions of irreducibles of the Monster group �
   <div style="text-align:center">
     <div class="small">lattice $\mathbb{Z} + \mathbb{Z}\tau$</div>
     
-<svg id="lat-svg" viewBox="0 0 300 300" width="300" height="300" style="background:var(--inset);border:1px solid var(--line);border-radius:6px;cursor:grab"><title>Lattice → curve</title></svg>
+<svg id="lat-svg" viewBox="0 0 300 300" width="300" height="300" style="background:var(--inset);border:1px solid var(--line);border-radius:6px;cursor:grab" role="group" aria-label="Lattice → curve"></svg>
   </div>
   <div style="text-align:center">
     <div class="small">real points of $y^2 = x^3 + a x + b$</div>
-    <svg id="lat-curve" viewBox="0 0 300 300" width="300" height="300" style="background:var(--inset);border:1px solid var(--line);border-radius:6px"><title>Lattice → curve</title></svg>
+    <svg id="lat-curve" viewBox="0 0 300 300" width="300" height="300" style="background:var(--inset);border:1px solid var(--line);border-radius:6px" role="group" aria-label="Lattice → curve"></svg>
   </div>
 </div>
 <div id="lat-out" class="readout"></div>

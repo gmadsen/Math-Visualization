@@ -86,7 +86,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-knot-gallery">
   <div class="hd"><div class="ttl">Knot gallery</div><div class="hint">click a button to draw a diagram · the unknot is just a circle</div></div>
-  <svg id="kg-svg" viewBox="0 0 700 320" width="700" height="320"><title>Knot gallery</title></svg>
+  <svg id="kg-svg" viewBox="0 0 700 320" width="700" height="320" role="img" aria-label="Knot gallery"></svg>
   <div class="row">
     <button id="kg-unknot" class="active">unknot</button>
     <button id="kg-trefoil">right trefoil $3_1$</button>
@@ -125,7 +125,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-reidemeister">
   <div class="hd"><div class="ttl">Reidemeister moves</div><div class="hint">switch between the three moves · before / after on each side</div></div>
-  <svg id="rm-svg" viewBox="0 0 720 280" width="720" height="280"><title>Reidemeister moves before / after</title></svg>
+  <svg id="rm-svg" viewBox="0 0 720 280" width="720" height="280" role="img" aria-label="Reidemeister moves before / after"></svg>
   <div class="row">
     <button id="rm-r1" class="active">R1 — twist</button>
     <button id="rm-r2">R2 — poke</button>
@@ -165,7 +165,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-alexander">
   <div class="hd"><div class="ttl">Alexander polynomials in the catalog</div><div class="hint">pick a knot · the polynomial appears in factored Laurent form</div></div>
-  <svg id="ax-svg" viewBox="0 0 680 200" width="680" height="200"><title>Alexander polynomial readout</title></svg>
+  <svg id="ax-svg" viewBox="0 0 680 200" width="680" height="200" role="img" aria-label="Alexander polynomial readout"></svg>
   <div class="row">
     <button id="ax-unknot" class="active">unknot</button>
     <button id="ax-trefoil">trefoil $3_1$</button>
@@ -215,7 +215,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-bracket">
   <div class="hd"><div class="ttl">Kauffman state sum on the trefoil</div><div class="hint">8 states · click next to step through · running total displayed</div></div>
-  <svg id="kb-svg" viewBox="0 0 700 280" width="700" height="280"><title>Kauffman state-sum walkthrough</title></svg>
+  <svg id="kb-svg" viewBox="0 0 700 280" width="700" height="280" role="img" aria-label="Kauffman state-sum walkthrough"></svg>
   <div class="row">
     <button id="kb-prev">← prev</button>
     <button id="kb-next">next →</button>
@@ -240,7 +240,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-knot-toggle">
   <div class="hd"><div class="ttl">Click the crossings — one diagram, many knots</div><div class="hint">click a dashed circle to flip that crossing; $V(t)$ recomputes from the full Kauffman state sum. Try: flip any one crossing (the figure-eight unknots &mdash; $u(4_1)=1$), then hunt down both trefoils</div></div>
-  <svg id="knot-toggle-svg" viewBox="0 0 560 480" width="560" height="480" style="width:100%;max-width:560px;height:auto"><title>A four-crossing knot diagram whose crossings toggle on click, with the Jones polynomial recomputed live; reaches the figure-eight knot, both trefoils, and the unknot</title></svg>
+  <svg id="knot-toggle-svg" viewBox="0 0 560 480" width="560" height="480" style="width:100%;max-width:560px;height:auto" role="group" aria-label="A four-crossing knot diagram whose crossings toggle on click, with the Jones polynomial recomputed live; reaches the figure-eight knot, both trefoils, and the unknot"></svg>
   <div class="row">
     <button id="w-knot-toggle-mirror" type="button">⇄ Mirror (flip every crossing)</button>
     <button id="w-knot-toggle-reset" type="button">↺ Reset</button>
@@ -443,7 +443,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-homfly">
   <div class="hd"><div class="ttl">Skein-tree expansion</div><div class="hint">apply the HOMFLY skein at one crossing · watch the diagrams simplify</div></div>
-  <svg id="hf-svg" viewBox="0 0 700 280" width="700" height="280"><title>HOMFLY skein tree</title></svg>
+  <svg id="hf-svg" viewBox="0 0 700 280" width="700" height="280" role="img" aria-label="HOMFLY skein tree"></svg>
   <div class="row">
     <button id="hf-step">resolve one crossing</button>
     <button id="hf-reset">reset</button>
@@ -486,7 +486,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-rmatrix">
   <div class="hd"><div class="ttl">$R$-matrix for $U_q(\mathfrak{sl}_2)$</div><div class="hint">on the standard 2-dim rep · drag the slider to vary $q$</div></div>
-  <svg id="rmx-svg" viewBox="0 0 680 240" width="680" height="240"><title>R-matrix entries vs q</title></svg>
+  <svg id="rmx-svg" viewBox="0 0 680 240" width="680" height="240" role="img" aria-label="R-matrix entries vs q"></svg>
   <div class="row">
     <label for="rmx-q">$q$</label>
     <input type="range" id="rmx-q" min="0.3" max="3" step="0.05" value="1.4">
@@ -557,7 +557,7 @@ window.MVKatexMacros={
     <button type="button" data-k="k51" class="" aria-pressed="false">5&#8321;</button>
     <button type="button" data-k="k52" class="" aria-pressed="false">5&#8322;</button>
   </div>
-  <svg id="w-vass-svg" viewBox="0 0 560 300" width="560" height="300" role="img" aria-label="The order-2 Vassiliev invariant v2 of small knots, as the z-squared coefficient of the Conway polynomial, with a signed bar chart and the order-2 chord diagram"><title>For a gallery of small knots, the order-2 Vassiliev invariant v2 equals a2, the coefficient of z squared in the Conway polynomial (unknot 0, trefoil 1, figure-eight -1, cinquefoil 3, and 5_2 gives 2), shown as a signed bar chart; the single order-2 chord diagram with two crossing chords generates the one-dimensional space of order-2 weight systems corresponding to v2.</title></svg>
+  <svg id="w-vass-svg" viewBox="0 0 560 300" width="560" height="300" role="img" aria-label="The order-2 Vassiliev invariant v2 of small knots, as the z-squared coefficient of the Conway polynomial, with a signed bar chart and the order-2 chord diagram"></svg>
   <div class="readout" id="w-vass-out"></div>
 </div>
 
@@ -594,7 +594,7 @@ window.MVKatexMacros={
     <button type="button" data-k="trefoil" class="" aria-pressed="false">trefoil 3&#8321;</button>
     <button type="button" data-k="fig8" class="" aria-pressed="false">figure-8 4&#8321;</button>
   </div>
-  <svg id="w-khovanov-svg" viewBox="0 0 600 472" width="600" height="472" role="img" aria-label="The Khovanov homology of the chosen knot as a bigraded table, with the alternating row sum recovering the Jones polynomial."><title>Khovanov homology of the chosen knot, displayed as a table indexed by homological degree across and quantum degree up, with the dimension of each bigraded piece in its cell. Below the table, the graded Euler characteristic — the alternating sum over homological degree of q to the quantum degree times the dimension — is computed and shown to equal the unnormalised Jones polynomial, demonstrating that Khovanov homology categorifies the Jones polynomial.</title></svg>
+  <svg id="w-khovanov-svg" viewBox="0 0 600 472" width="600" height="472" role="img" aria-label="The Khovanov homology of the chosen knot as a bigraded table, with the alternating row sum recovering the Jones polynomial."></svg>
   <div class="readout" id="w-khovanov-out"></div>
 </div>
 

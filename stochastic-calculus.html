@@ -99,7 +99,7 @@ The key fact is the <strong>Itô isometry</strong>: $\mathbb{E}\big[(\int_0^t H_
 
 <div class="widget" id="w-ito">
   <div class="hd"><div class="ttl">Riemann sums for $\int_0^t B_s\,dB_s$</div><div class="hint">left = Itô · midpoint = Stratonovich · right adds drift</div></div>
-  <svg id="ito-svg" viewBox="0 0 760 320" width="760" height="320"><title>Comparison of left, midpoint, and right endpoint Riemann sums against Brownian motion</title></svg>
+  <svg id="ito-svg" viewBox="0 0 760 320" width="760" height="320" role="img" aria-label="Comparison of left, midpoint, and right endpoint Riemann sums against Brownian motion"></svg>
   <div class="row">
     <label for="ito-N">partition $N$</label>
     <input id="ito-N" type="range" min="10" max="500" step="5" value="100">
@@ -235,7 +235,7 @@ This is what makes the exponential martingale work: applying Itô to $f(t,B)=\ex
 
 <div class="widget" id="w-itof">
   <div class="hd"><div class="ttl">$B_t^2$ vs. naive $2\int B\,dB$</div><div class="hint">gap = $t$ = quadratic variation</div></div>
-  <svg id="itof-svg" viewBox="0 0 760 320" width="760" height="320"><title>Plot of B_t squared, twice the Ito integral, and their difference t</title></svg>
+  <svg id="itof-svg" viewBox="0 0 760 320" width="760" height="320" role="img" aria-label="Plot of B_t squared, twice the Ito integral, and their difference t"></svg>
   <div class="row">
     <button id="itof-new">new path</button>
     <label for="itof-K">step count</label>
@@ -252,7 +252,7 @@ This is what makes the exponential martingale work: applying Itô to $f(t,B)=\ex
 
 <div class="widget" id="w-qv-sketch">
   <div class="hd"><div class="ttl">Draw the path — does its quadratic variation survive refinement?</div><div class="hint">sketch a path; yellow = running $[f]_t$. Gentle drawing &rarr; ratio near $1/4$ (QV is a mesh artifact) &middot; sample-scale violence &rarr; overshoots far past $1$ &middot; Brownian motion threads the needle at $1$ — try to land the green</div></div>
-  <svg id="qv-sketch-svg" viewBox="0 0 640 380" width="640" height="380" style="touch-action:none;cursor:crosshair"><title>A sketchable path whose running quadratic variation and mesh-refinement ratio are computed live, demonstrating that smooth paths lose their QV under refinement while rough paths keep it</title></svg>
+  <svg id="qv-sketch-svg" viewBox="0 0 640 380" width="640" height="380" style="touch-action:none;cursor:crosshair" role="group" aria-label="A sketchable path whose running quadratic variation and mesh-refinement ratio are computed live, demonstrating that smooth paths lose their QV under refinement while rough paths keep it"></svg>
   <div class="row">
     <button id="w-qv-sketch-reset" type="button">↺ Reset</button>
   </div>
@@ -463,7 +463,7 @@ Integrating, $X_t=x_0\exp((\mu-\sigma^2/2)t+\sigma B_t)$. Two surprises live her
 
 <div class="widget" id="w-gbm">
   <div class="hd"><div class="ttl">Geometric Brownian motion</div><div class="hint">drift $\mu$ · vol $\sigma$ · ensemble of paths</div></div>
-  <svg id="gbm-svg" viewBox="0 0 760 320" width="760" height="320"><title>Sample paths of geometric Brownian motion with mean and median curves</title></svg>
+  <svg id="gbm-svg" viewBox="0 0 760 320" width="760" height="320" role="img" aria-label="Sample paths of geometric Brownian motion with mean and median curves"></svg>
   <div class="row">
     <label for="gbm-mu">$\mu$</label>
     <input id="gbm-mu" type="range" min="-0.3" max="0.3" step="0.01" value="0.05">
@@ -603,7 +603,7 @@ so the discounted asset $e^{-rt}S_t$ becomes a martingale. Volatility $\sigma$ i
 
 <div class="widget" id="w-gir">
   <div class="hd"><div class="ttl">Girsanov: density of $B_T$ under $\mathbb{P}$ vs $\mathbb{Q}$</div><div class="hint">$\theta$ shifts the mean</div></div>
-  <svg id="gir-svg" viewBox="0 0 760 300" width="760" height="300"><title>Densities of B_T under P (centered) and Q (shifted by minus theta T) overlaid with Radon-Nikodym density</title></svg>
+  <svg id="gir-svg" viewBox="0 0 760 300" width="760" height="300" role="img" aria-label="Densities of B_T under P (centered) and Q (shifted by minus theta T) overlaid with Radon-Nikodym density"></svg>
   <div class="row">
     <label for="gir-th">$\theta$</label>
     <input id="gir-th" type="range" min="-1.5" max="1.5" step="0.05" value="0.6">
@@ -725,7 +725,7 @@ The Brownian heat kernel is the Green's function. The widget below draws the hea
 
 <div class="widget" id="w-fk">
   <div class="hd"><div class="ttl">Heat-equation solution as Brownian expectation</div><div class="hint">$u(t,x)=\mathbb{E}[g(B_T)\mid B_t=x]$ · $g$ a bump</div></div>
-  <svg id="fk-svg" viewBox="0 0 760 320" width="760" height="320"><title>Solution u(t,x) of the backward heat equation displayed as analytic Gaussian convolution and as Monte Carlo Brownian estimate</title></svg>
+  <svg id="fk-svg" viewBox="0 0 760 320" width="760" height="320" role="img" aria-label="Solution u(t,x) of the backward heat equation displayed as analytic Gaussian convolution and as Monte Carlo Brownian estimate"></svg>
   <div class="row">
     <label for="fk-t">$t$</label>
     <input id="fk-t" type="range" min="0" max="0.99" step="0.01" value="0.30">
@@ -884,7 +884,7 @@ $V$ solves a <em>variational</em> PDE: $\min(\,-\partial_t V-\mathcal{L}V+rV,\;V
 
 <div class="widget" id="w-bs">
   <div class="hd"><div class="ttl">Binomial tree → Black–Scholes</div><div class="hint">$N$-step CRR tree backward-induced</div></div>
-  <svg id="bs-svg" viewBox="0 0 760 360" width="760" height="360"><title>Cox-Ross-Rubinstein binomial tree for European call with backward induction</title></svg>
+  <svg id="bs-svg" viewBox="0 0 760 360" width="760" height="360" role="img" aria-label="Cox-Ross-Rubinstein binomial tree for European call with backward induction"></svg>
   <div class="row">
     <label for="bs-N">tree depth $N$</label>
     <input id="bs-N" type="range" min="3" max="9" step="1" value="5">

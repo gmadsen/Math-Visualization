@@ -118,11 +118,11 @@ function rk4Step(f, t, y, h){
     <input type="range" id="fl-T" min="2" max="40" value="20" step="1">
     <span class="small" id="fl-Tval">T=20</span>
   </div>
-  <svg id="fl-svg" viewBox="-10 -10 20 20" width="100%" style="max-width:520px;aspect-ratio:1/1"><title>Flow of a 2D vector field with sample orbits</title></svg>
+  <svg id="fl-svg" viewBox="-10 -10 20 20" width="100%" style="max-width:520px;aspect-ratio:1/1" role="group" aria-label="Flow of a 2D vector field with sample orbits"></svg>
   <div class="readout" id="fl-out">click the field to drop an initial condition…</div>
 </div><div class="widget" id="w-spiral-flow">
   <div class="hd"><div class="ttl">Release a particle: watch the orbit spiral in</div><div class="hint">click anywhere to release a particle into the flow $\dot x = -ax - y,\ \dot y = x - ay$ (here $a=0.35$). The Jacobian has complex eigenvalues $-a \pm i$ — a negative real part means every orbit spirals inward, and the imaginary part is the rotation: a damped oscillator. The origin is a stable focus that swallows every trajectory.</div></div>
-  <svg id="spiral-flow-svg" viewBox="0 0 640 420" width="640" height="420" style="touch-action:none;cursor:crosshair"><title>Phase portrait of a damped linear oscillator; click to integrate an orbit that spirals into the stable focus at the origin.</title></svg>
+  <svg id="spiral-flow-svg" viewBox="0 0 640 420" width="640" height="420" style="touch-action:none;cursor:crosshair" role="group" aria-label="Phase portrait of a damped linear oscillator; click to integrate an orbit that spirals into the stable focus at the origin."></svg>
   <div class="row">
     <button id="w-spiral-flow-reset" type="button">↺ Clear</button>
   </div>
@@ -315,18 +315,18 @@ function decorate(BG){
     <label for="li-c">c:</label><input type="range" id="li-c" min="-2" max="2" step="0.05" value="-1"><span class="small" id="li-cval">c=-1</span>
     <label for="li-d">d:</label><input type="range" id="li-d" min="-2" max="2" step="0.05" value="-1"><span class="small" id="li-dval">d=-1</span>
   </div>
-  <svg id="li-svg" viewBox="-5 -5 10 10" width="100%" style="max-width:520px;aspect-ratio:1/1"><title>Linear 2D classifier: eigenvalues and portrait type</title></svg>
+  <svg id="li-svg" viewBox="-5 -5 10 10" width="100%" style="max-width:520px;aspect-ratio:1/1" role="img" aria-label="Linear 2D classifier: eigenvalues and portrait type"></svg>
   <div class="readout" id="li-out"></div>
 </div><div class="widget" id="w-nullcline-flow">
   <div class="hd"><div class="ttl">Nullclines locate the fixed points: click to release a trajectory</div><div class="hint">a nonlinear flow $\dot x = y - x^2,\ \dot y = x - y$. The fixed points sit where the two nullclines cross: the $\dot x=0$ curve $y=x^2$ (yellow) and the $\dot y=0$ line $y=x$ (violet) meet at $(0,0)$ and $(1,1)$. Linearising there classifies them — $(0,0)$ is a saddle, $(1,1)$ a stable node. Click anywhere to release a trajectory and watch the flow respect the nullclines (it crosses the yellow curve vertically and the violet line horizontally).</div></div>
-  <svg id="nullcline-flow-svg" viewBox="0 0 640 420" width="640" height="420" style="touch-action:none;cursor:crosshair"><title>Nonlinear phase portrait with nullclines y=x^2 and y=x; their intersections are the fixed points (0,0) saddle and (1,1) stable node.</title></svg>
+  <svg id="nullcline-flow-svg" viewBox="0 0 640 420" width="640" height="420" style="touch-action:none;cursor:crosshair" role="group" aria-label="Nonlinear phase portrait with nullclines y=x^2 and y=x; their intersections are the fixed points (0,0) saddle and (1,1) stable node."></svg>
   <div class="row">
     <button id="w-nullcline-flow-reset" type="button">↺ Clear</button>
   </div>
   <div class="readout" id="nullcline-flow-out">click to release a trajectory — fixed points are where the nullclines cross</div>
 </div><div class="widget" id="w-lin-eig">
   <div class="hd"><div class="ttl">Invariant directions: drag a direction to find the eigenvectors of the linearization</div><div class="hint">near a hyperbolic fixed point the flow is governed by the linearization $A=Df$. Drag the cyan unit vector $v$: its image $Av$ (pink) usually points elsewhere, but along an <strong>eigenvector</strong> $Av$ is parallel to $v$ — those are the <strong>invariant directions</strong>, tangent to the stable and unstable manifolds. The eigenvalues are the exponential rates: $\lambda>0$ repels (unstable direction), $\lambda<0$ attracts (stable direction). This $A$ is a <em>saddle</em> ($\lambda=+1,-1$) and is <strong>not</strong> symmetric, so unlike the principal directions of a shape operator the two invariant lines are <em>not</em> orthogonal.</div></div>
-  <svg id="lin-eig-svg" viewBox="0 0 520 520" width="520" height="520" style="touch-action:none;cursor:grab;width:100%;max-width:520px;height:auto"><title>Drag a direction v; where Av is parallel to v are the eigenvectors of the linearization (tangents to the stable/unstable manifolds).</title></svg>
+  <svg id="lin-eig-svg" viewBox="0 0 520 520" width="520" height="520" style="touch-action:none;cursor:grab;width:100%;max-width:520px;height:auto" role="group" aria-label="Drag a direction v; where Av is parallel to v are the eigenvectors of the linearization (tangents to the stable/unstable manifolds)."></svg>
   <div class="row">
     <button id="w-lin-eig-reset" type="button">↺ Reset</button>
   </div>
@@ -549,7 +549,7 @@ function decorate(BG){
 <p>That table is a <em>map</em> — so make it one you can walk. Drag the puck across the $(\tr,\det)$ plane below: the five shaded regimes match the rows above, the dashed parabola is $\det=\tr^2/4$ (the node–spiral boundary), and the readout names the eigenvalues live. The vertical line $\tr=0,\ \det>0$ is the <strong>center</strong> wall — a codimension-one boundary you can only land on by moving in two directions at once, never by setting two sliders in turn.</p>
 <div class="widget" id="w-trdet">
   <div class="hd"><div class="ttl">The trace–determinant plane: scrub the atlas of 2D linear systems</div><div class="hint">drag the puck anywhere in the $(\tr A,\ \det A)$ plane. The eigenvalues of $A$ are $\lambda=\tfrac12\left(\tr A\pm\sqrt{\tr^2A-4\det A}\right)$, so the sign of $\det A$, the sign of $\tr A$, and the sign of the discriminant $\tr^2A-4\det A$ (the dashed parabola) carve the plane into saddle / node / spiral, stable below $\tr=0$. Try to land the puck exactly on the $\tr=0$ center line.</div></div>
-  <svg id="trdet-svg" viewBox="0 0 560 440" width="560" height="440" style="touch-action:none;cursor:crosshair;width:100%;max-width:560px;height:auto"><title>Drag a puck across the trace–determinant plane of a 2×2 linear system; regions are shaded saddle / node / spiral and the readout reports the eigenvalues.</title></svg>
+  <svg id="trdet-svg" viewBox="0 0 560 440" width="560" height="440" style="touch-action:none;cursor:crosshair;width:100%;max-width:560px;height:auto" role="group" aria-label="Drag a puck across the trace–determinant plane of a 2×2 linear system; regions are shaded saddle / node / spiral and the readout reports the eigenvalues."></svg>
   <div class="row">
     <button id="w-trdet-reset" type="button">↺ Reset</button>
   </div>
@@ -571,11 +571,11 @@ function decorate(BG){
     <input type="range" id="ph-mu" min="-1" max="1" step="0.02" value="0.4">
     <span class="small" id="ph-muval">μ=0.40</span>
   </div>
-  <svg id="ph-svg" viewBox="-3 -3 6 6" width="100%" style="max-width:520px;aspect-ratio:1/1"><title>Phase portrait with fixed points, nullclines, and trajectories</title></svg>
+  <svg id="ph-svg" viewBox="-3 -3 6 6" width="100%" style="max-width:520px;aspect-ratio:1/1" role="img" aria-label="Phase portrait with fixed points, nullclines, and trajectories"></svg>
   <div class="readout" id="ph-out"></div>
 </div><div class="widget" id="w-phase-flow">
   <div class="hd"><div class="ttl">Phase portrait: click to release a trajectory</div><div class="hint">click anywhere to drop a particle into the flow $\dot x = x - x^3,\ \dot y = -y$ and watch its trajectory (integrated both ways through your click). Every start with $x>0$ flows to the sink $(1,0)$ and every $x<0$ to $(-1,0)$ — the dashed $y$-axis is the separatrix (the saddle's stable manifold) dividing the two basins of attraction.</div></div>
-  <svg id="phase-flow-svg" viewBox="0 0 640 420" width="640" height="420" style="touch-action:none;cursor:crosshair"><title>Phase portrait of the bistable flow x' = x - x^3, y' = -y; click to integrate a trajectory through the seed.</title></svg>
+  <svg id="phase-flow-svg" viewBox="0 0 640 420" width="640" height="420" style="touch-action:none;cursor:crosshair" role="group" aria-label="Phase portrait of the bistable flow x' = x - x^3, y' = -y; click to integrate a trajectory through the seed."></svg>
   <div class="row">
     <button id="w-phase-flow-reset" type="button">↺ Clear</button>
   </div>
@@ -834,11 +834,11 @@ function readout(t,d){
     <label for="vd-mu">μ:</label><input type="range" id="vd-mu" min="0" max="5" step="0.05" value="1.2">
     <span class="small" id="vd-muval">μ=1.20</span>
   </div>
-  <svg id="vd-svg" viewBox="-4 -4 8 8" width="100%" style="max-width:520px;aspect-ratio:1/1"><title>Van der Pol oscillator phase portrait and limit cycle</title></svg>
+  <svg id="vd-svg" viewBox="-4 -4 8 8" width="100%" style="max-width:520px;aspect-ratio:1/1" role="img" aria-label="Van der Pol oscillator phase portrait and limit cycle"></svg>
   <div class="readout" id="vd-out"></div>
 </div><div class="widget" id="w-vdp-flow">
   <div class="hd"><div class="ttl">Van der Pol: click to watch orbits wind onto the limit cycle</div><div class="hint">click anywhere to release a trajectory of the Van der Pol oscillator $\dot x = y,\ \dot y = \mu(1-x^2)\,y - x$ (here $\mu=1$). Every orbit except the unstable spiral at the origin winds onto the same closed curve — the limit cycle. Seed inside and it spirals out; seed outside and it spirals in. (Each orbit is integrated forward and backward through your click; for a seed inside the cycle the backward half unwinds back toward the origin.)</div></div>
-  <svg id="vdp-flow-svg" viewBox="0 0 640 420" width="640" height="420" style="touch-action:none;cursor:crosshair"><title>Phase portrait of the Van der Pol oscillator x'=y, y'=(1-x^2)y-x; click to integrate an orbit that winds onto the limit cycle.</title></svg>
+  <svg id="vdp-flow-svg" viewBox="0 0 640 420" width="640" height="420" style="touch-action:none;cursor:crosshair" role="group" aria-label="Phase portrait of the Van der Pol oscillator x'=y, y'=(1-x^2)y-x; click to integrate an orbit that winds onto the limit cycle."></svg>
   <div class="row">
     <button id="w-vdp-flow-reset" type="button">↺ Clear</button>
   </div>
@@ -976,7 +976,7 @@ function decorate(BG){
     <label for="co-r">r:</label><input type="range" id="co-r" min="1" max="4" step="0.005" value="2.9"><span class="small" id="co-rval">r=2.90</span>
     <label for="co-x0">x₀:</label><input type="range" id="co-x0" min="0.02" max="0.98" step="0.01" value="0.2"><span class="small" id="co-x0val">x₀=0.20</span>
   </div>
-  <svg id="co-svg" viewBox="-0.12 -0.12 1.24 1.24" width="100%" style="max-width:520px;aspect-ratio:1/1"><title>Cobweb plot of a 1D map</title></svg>
+  <svg id="co-svg" viewBox="-0.12 -0.12 1.24 1.24" width="100%" style="max-width:520px;aspect-ratio:1/1" role="img" aria-label="Cobweb plot of a 1D map"></svg>
   <div class="readout" id="co-out"></div>
 </div>
 
@@ -1070,7 +1070,7 @@ function decorate(BG){
 
 <div class="widget" id="w-julia-cascade">
   <div class="hd"><div class="ttl">Filled Julia set $K_c$ for $z\mapsto z^2+c$</div><div class="hint">drag $\Re(c)$ / $\Im(c)$ to move $c$ · shift-click to pin · $c=-1$ is the basilica · $c=-3/4$ is the period-doubling bifurcation (cardioid meets period-2 disk) · $c=1/4$ is the cardioid cusp · the real-axis cascade lives at $c\in[-2,\,1/4]$</div></div>
-  <canvas id="w-julia-cascade-canvas" width="520" height="340" style="width:100%;max-width:520px;height:auto;display:block;border:1px solid var(--line);border-radius:6px;cursor:crosshair;image-rendering:pixelated;background:var(--bg)"></canvas>
+  <canvas id="w-julia-cascade-canvas" width="520" height="340" style="width:100%;max-width:520px;height:auto;display:block;border:1px solid var(--line);border-radius:6px;cursor:crosshair;image-rendering:pixelated;background:var(--bg)" role="img" aria-label="Filled Julia set K_c for z↦ z^2+c"></canvas>
   <div class="row">
     <label for="w-julia-cascade-cR">$\Re(c)$</label>
     <input type="range" id="w-julia-cascade-cR" min="-2" max="2" step="0.001" value="-1">
@@ -1403,14 +1403,14 @@ function decorate(BG){
     <label for="bifdial-sel">normal form:</label>
     <select id="bifdial-sel"><option value="0">saddle-node:  x' = μ − x²</option><option value="1">transcritical:  x' = μx − x²</option><option value="2">pitchfork (super):  x' = μx − x³</option></select>
   </div>
-  <svg id="bifdial-svg" viewBox="0 0 600 460" width="600" height="460" style="touch-action:none;cursor:ew-resize;width:100%;max-width:600px;height:auto"><title>Bifurcation diagram and phase line for 1-D normal forms; drag the mu-line.</title></svg>
+  <svg id="bifdial-svg" viewBox="0 0 600 460" width="600" height="460" style="touch-action:none;cursor:ew-resize;width:100%;max-width:600px;height:auto" role="group" aria-label="Bifurcation diagram and phase line for 1-D normal forms; drag the mu-line."></svg>
   <div class="readout" id="bifdial-out">&nbsp;</div>
 </div><div class="widget" id="w-bif">
   <div class="hd"><div class="ttl">Logistic bifurcation diagram</div><div class="hint">slide $r$ to pin a vertical line · watch the attractor change</div></div>
   <div class="row">
     <label for="bi-r">r:</label><input type="range" id="bi-r" min="2.8" max="4" step="0.002" value="3.56"><span class="small" id="bi-rval">r=3.560</span>
   </div>
-  <svg id="bi-svg" viewBox="2.8 -1 1.2 1" width="100%" style="max-width:640px;aspect-ratio:1.2/1"><title>Logistic map bifurcation diagram over r in [2.8, 4]</title></svg>
+  <svg id="bi-svg" viewBox="2.8 -1 1.2 1" width="100%" style="max-width:640px;aspect-ratio:1.2/1" role="img" aria-label="Logistic map bifurcation diagram over r in [2.8, 4]"></svg>
   <div class="readout" id="bi-out"></div>
 </div>
 
@@ -1581,7 +1581,7 @@ function decorate(BG){
   <div class="row">
     <label for="ly-r">r:</label><input type="range" id="ly-r" min="2.8" max="4" step="0.002" value="3.8"><span class="small" id="ly-rval">r=3.800</span>
   </div>
-  <svg id="ly-svg" viewBox="2.8 -1.2 1.2 2" width="100%" style="max-width:640px;aspect-ratio:1.2/1"><title>Lyapunov exponent of the logistic map across r</title></svg>
+  <svg id="ly-svg" viewBox="2.8 -1.2 1.2 2" width="100%" style="max-width:640px;aspect-ratio:1.2/1" role="img" aria-label="Lyapunov exponent of the logistic map across r"></svg>
   <div class="readout" id="ly-out"></div>
 </div>
 
@@ -1668,11 +1668,11 @@ Consequences: $\operatorname{div}X\equiv 0$ ⇒ flow preserves volume (<em>conse
     </select>
     <label for="dv-T">T:</label><input type="range" id="dv-T" min="0" max="10" step="0.05" value="2"><span class="small" id="dv-Tval">T=2.00</span>
   </div>
-  <svg id="dv-svg" viewBox="-4 -4 8 8" width="100%" style="max-width:520px;aspect-ratio:1/1"><title>Volume evolution of a blob of ICs under three 2D flows</title></svg>
+  <svg id="dv-svg" viewBox="-4 -4 8 8" width="100%" style="max-width:520px;aspect-ratio:1/1" role="img" aria-label="Volume evolution of a blob of ICs under three 2D flows"></svg>
   <div class="readout" id="dv-out"></div>
 </div><div class="widget" id="w-pend-flow">
   <div class="hd"><div class="ttl">Pendulum: click to release an orbit — energy is conserved</div><div class="hint">click anywhere to release an orbit of the undamped pendulum $\dot x = y,\ \dot y = -\sin x$ (angle $x$, angular velocity $y$). Energy $H=\tfrac12 y^2-\cos x$ is conserved, so every orbit is a closed level curve — there are no attractors, the hallmark of a conservative flow. Inside the separatrix the pendulum swings back and forth (libration, closed loops around the center); push it harder and it goes over the top (rotation, the angle running off the edge). The saddles sit at $(\pm\pi,0)$.</div></div>
-  <svg id="pend-flow-svg" viewBox="0 0 640 420" width="640" height="420" style="touch-action:none;cursor:crosshair"><title>Phase portrait of the undamped pendulum x'=y, y'=-sin x; click to integrate a closed energy level-curve.</title></svg>
+  <svg id="pend-flow-svg" viewBox="0 0 640 420" width="640" height="420" style="touch-action:none;cursor:crosshair" role="group" aria-label="Phase portrait of the undamped pendulum x'=y, y'=-sin x; click to integrate a closed energy level-curve."></svg>
   <div class="row">
     <button id="w-pend-flow-reset" type="button">↺ Clear</button>
   </div>
@@ -1819,7 +1819,7 @@ function decorate(BG){
   <div class="row">
     <label for="po-c">c:</label><input type="range" id="po-c" min="3" max="10" step="0.05" value="5.7"><span class="small" id="po-cval">c=5.70</span>
   </div>
-  <svg id="po-svg" viewBox="-10 -10 20 20" width="100%" style="max-width:520px;aspect-ratio:1/1"><title>Poincaré section of the Rössler system at z=0</title></svg>
+  <svg id="po-svg" viewBox="-10 -10 20 20" width="100%" style="max-width:520px;aspect-ratio:1/1" role="img" aria-label="Poincaré section of the Rössler system at z=0"></svg>
   <div class="readout" id="po-out"></div>
 </div>
 
@@ -1883,7 +1883,7 @@ function decorate(BG){
   <div class="row">
     <label for="sy-x">x₀:</label><input type="range" id="sy-x" min="0.01" max="0.99" step="0.001" value="0.37"><span class="small" id="sy-xval">x₀=0.370</span>
   </div>
-  <svg id="sy-svg" viewBox="0 0 620 200" width="100%" style="max-width:640px;height:auto"><title>Itinerary of the doubling map: binary digits of successive iterates</title></svg>
+  <svg id="sy-svg" viewBox="0 0 620 200" width="100%" style="max-width:640px;height:auto" role="img" aria-label="Itinerary of the doubling map: binary digits of successive iterates"></svg>
   <div class="readout" id="sy-out"></div>
 </div>
 
@@ -1950,7 +1950,7 @@ converges almost everywhere to a $T$-invariant function $\bar f\in L^1$. If $T$ 
   <div class="row">
     <label for="er-x">x₀:</label><input type="range" id="er-x" min="0.005" max="0.995" step="0.001" value="0.37"><span class="small" id="er-xval">x₀=0.370</span>
   </div>
-  <svg id="er-svg" viewBox="0 -1.1 1 1.2" width="100%" style="max-width:640px;aspect-ratio:1/1.2"><title>Ergodic time average under the doubling map converging to 1/2</title></svg>
+  <svg id="er-svg" viewBox="0 -1.1 1 1.2" width="100%" style="max-width:640px;aspect-ratio:1/1.2" role="img" aria-label="Ergodic time average under the doubling map converging to 1/2"></svg>
   <div class="readout" id="er-out"></div>
 </div>
 
@@ -2025,7 +2025,7 @@ converges almost everywhere to a $T$-invariant function $\bar f\in L^1$. If $T$ 
     <label for="lo-b">β:</label><input type="range" id="lo-b" min="0.5" max="5" step="0.05" value="2.667"><span class="small" id="lo-bval">β=2.67</span>
     <label for="lo-r">ρ:</label><input type="range" id="lo-r" min="1" max="50" step="0.1" value="28"><span class="small" id="lo-rval">ρ=28.0</span>
   </div>
-  <svg id="lo-svg" viewBox="-260 -200 520 400" width="100%" style="max-width:620px;aspect-ratio:1.3/1"><title>Lorenz attractor, 3D draggable</title></svg>
+  <svg id="lo-svg" viewBox="-260 -200 520 400" width="100%" style="max-width:620px;aspect-ratio:1.3/1" role="group" aria-label="Lorenz attractor, 3D draggable"></svg>
   <div class="readout" id="lo-out"></div>
 </div>
 

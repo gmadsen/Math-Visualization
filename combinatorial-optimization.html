@@ -101,7 +101,7 @@ window.MVKatexMacros={
     <label>objective slope ($c_2/c_1$)<input id="lp-obj" type="range" min="0.2" max="3" step="0.05" value="1"></label>
     <span id="lp-obj-out" class="pill">slope=1.0</span>
   </div>
-  <svg id="lp-poly-svg" viewBox="0 0 640 320" width="100%" height="320" aria-label="LP feasibility polytope"><title>Feasibility polytope with rotating objective</title></svg>
+  <svg id="lp-poly-svg" viewBox="0 0 640 320" width="100%" height="320" aria-label="LP feasibility polytope" role="img"></svg>
   <div class="readout" id="lp-poly-out"></div>
 </div>
 <script>
@@ -223,7 +223,7 @@ window.MVKatexMacros={
 
 <div class="widget" id="w-simplex-anim">
   <div class="hd"><div class="ttl">The simplex walk: vertex to vertex toward the optimum</div><div class="hint">press play — the simplex method starts at a vertex of the feasible polytope and pivots along edges to an adjacent vertex that increases the objective cᵀx (violet = the cᵀx level line through the current vertex; green = the increasing direction), stopping when no neighbour improves — the LP optimum</div></div>
-  <svg id="simplex-anim-svg" viewBox="0 0 640 360" width="640" height="360"><title>The simplex walk: vertex to vertex toward the optimum</title></svg>
+  <svg id="simplex-anim-svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="The simplex walk: vertex to vertex toward the optimum"></svg>
   <div class="row">
     <button id="w-simplex-anim-play" type="button" aria-pressed="false">▶ Play</button>
     <input id="w-simplex-anim-scrub" type="range" min="0" max="3" value="0" step="1" aria-label="Scrub timeline" style="flex:1">
@@ -337,7 +337,7 @@ function frame(t){
     <label style="margin-left:.6rem">dual $y_2$<input id="dual-y2" type="range" min="0" max="3" step="0.05" value="0.5"></label>
     <span id="dual-y2-out" class="pill">y₂=0.5</span>
   </div>
-  <svg id="dual-svg" viewBox="0 0 640 200" width="100%" height="200" aria-label="weak-duality sandwich"><title>Primal–dual bound sandwich</title></svg>
+  <svg id="dual-svg" viewBox="0 0 640 200" width="100%" height="200" aria-label="weak-duality sandwich" role="img"></svg>
   <div class="readout" id="dual-out"></div>
 </div>
 <script>
@@ -457,7 +457,7 @@ function frame(t){
 
 <div class="widget" id="w-flow">
   <div class="hd"><div class="ttl">Max-flow / min-cut</div><div class="hint">click an edge to augment along an $s$–$t$ path through it · see flow and cut update</div></div>
-  <svg id="flow-svg" viewBox="0 0 640 280" width="100%" height="280" aria-label="max-flow / min-cut grid network"><title>Augmenting paths on a small directed network</title></svg>
+  <svg id="flow-svg" viewBox="0 0 640 280" width="100%" height="280" aria-label="max-flow / min-cut grid network" role="group"></svg>
   <div class="row">
     <button id="flow-reset">reset flow</button>
     <button id="flow-auto">find augmenting path</button>
@@ -606,7 +606,7 @@ function frame(t){
 
 <div class="widget" id="w-maxflow-build">
   <div class="hd"><div class="ttl">Build the network — max-flow = min-cut, live</div><div class="hint">click empty space to add a node, drag node&rarr;node to toggle an edge, click a node to delete it; edges have capacity 1 and point left&rarr;right. Green = flow-carrying, pink dashed = a minimum cut — the two numbers never disagree</div></div>
-  <svg id="maxflow-build-svg" viewBox="0 0 640 360" width="640" height="360" style="touch-action:none;cursor:pointer"><title>An editable unit-capacity flow network whose max-flow, edge-disjoint path set, and minimum cut recompute on every edit</title></svg>
+  <svg id="maxflow-build-svg" viewBox="0 0 640 360" width="640" height="360" style="touch-action:none;cursor:pointer" role="group" aria-label="An editable unit-capacity flow network whose max-flow, edge-disjoint path set, and minimum cut recompute on every edit"></svg>
   <div class="row">
     <button id="w-maxflow-build-reset" type="button">↺ Reset</button>
   </div>
@@ -779,7 +779,7 @@ function frame(t){
 
 <div class="widget" id="w-matching">
   <div class="hd"><div class="ttl">Bipartite matching via augmenting paths</div><div class="hint">click an unmatched vertex on the left · widget grows the search tree and flips an alternating path</div></div>
-  <svg id="match-svg" viewBox="0 0 640 280" width="100%" height="280" aria-label="bipartite augmenting-path search"><title>Augmenting paths in a bipartite graph</title></svg>
+  <svg id="match-svg" viewBox="0 0 640 280" width="100%" height="280" aria-label="bipartite augmenting-path search" role="img"></svg>
   <div class="row">
     <button id="match-reset">reset</button>
     <button id="match-step">next augmenting path</button>
@@ -991,7 +991,7 @@ function frame(t){
       <option value="generic">generic 3×3 $\pm 1$ matrix</option>
     </select>
   </div>
-  <svg id="tu-svg" viewBox="0 0 640 240" width="100%" height="240" aria-label="TU matrix audit"><title>Total-unimodularity audit on small matrices</title></svg>
+  <svg id="tu-svg" viewBox="0 0 640 240" width="100%" height="240" aria-label="TU matrix audit" role="img"></svg>
   <div class="readout" id="tu-out"></div>
 </div>
 <script>
@@ -1138,7 +1138,7 @@ function frame(t){
     <button id="poly-next">next ›</button>
     <span id="poly-step-out" class="pill">step 0 / 3</span>
   </div>
-  <svg id="poly-svg" viewBox="0 0 640 320" width="100%" height="320" aria-label="LP relaxation tightening"><title>LP relaxation tightening with odd-set inequalities</title></svg>
+  <svg id="poly-svg" viewBox="0 0 640 320" width="100%" height="320" aria-label="LP relaxation tightening" role="img"></svg>
   <div class="readout" id="poly-out"></div>
 </div>
 <script>
@@ -1269,7 +1269,7 @@ function frame(t){
     </select>
     <button id="approx-run">solve LP &amp; round</button>
   </div>
-  <svg id="approx-svg" viewBox="0 0 640 260" width="100%" height="260" aria-label="vertex cover LP rounding"><title>LP relaxation + threshold rounding for vertex cover</title></svg>
+  <svg id="approx-svg" viewBox="0 0 640 260" width="100%" height="260" aria-label="vertex cover LP rounding" role="img"></svg>
   <div class="readout" id="approx-out"></div>
 </div>
 <script>

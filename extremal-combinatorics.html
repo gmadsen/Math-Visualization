@@ -103,7 +103,7 @@ When $r \mid n$ this simplifies to $\frac{r-1}{r} \cdot \frac{n^2}{2}$, the limi
     <input type="range" id="turan-r" min="1" max="6" step="1" value="3">
     <span id="turan-rv" class="readout" style="min-width:60px;flex:0 0 auto">r = 3</span>
   </div>
-  <svg id="turan-svg" viewBox="0 0 620 360" width="620" height="360"><title>Turán graph $T(n,r)$</title></svg>
+  <svg id="turan-svg" viewBox="0 0 620 360" width="620" height="360" role="img" aria-label="Turán graph T(n,r)"></svg>
   <div class="readout" id="turan-out"></div>
   <div class="small">Vertices are split into $r$ parts (each part one colour); every edge runs between different parts. The graph is $K_{r+1}$-free because any clique of size $r+1$ would need $r+1$ pairwise-different parts. The dashed-line target shows the limiting edge count $(1-1/r)\,n^2/2$.</div>
 </div>
@@ -192,7 +192,7 @@ When $r \mid n$ this simplifies to $\frac{r-1}{r} \cdot \frac{n^2}{2}$, the limi
 })();
 </script><div class="widget" id="w-mantel">
   <div class="hd"><div class="ttl">Build a triangle-free graph: race Mantel's bound ⌊n²/4⌋</div><div class="hint">build any graph — click empty space to add a vertex, drag between two vertices to toggle an edge, click a vertex to delete it. A triangle turns its three vertices pink; while you stay triangle-free, Mantel's theorem (Turán with $r=2$) caps you at $\lfloor n^2/4\rfloor$ edges, attained by the balanced complete bipartite graph. Try to beat it.</div></div>
-  <svg id="mantel-svg" viewBox="0 0 640 380" width="640" height="380" style="touch-action:none;cursor:pointer"><title>Editable graph; triangles are highlighted, and the edge count is compared to Mantel's bound floor(n^2/4).</title></svg>
+  <svg id="mantel-svg" viewBox="0 0 640 380" width="640" height="380" style="touch-action:none;cursor:pointer" role="group" aria-label="Editable graph; triangles are highlighted, and the edge count is compared to Mantel's bound floor(n^2/4)."></svg>
   <div class="row">
     <button id="w-mantel-reset" type="button">↺ Reset</button>
   </div>
@@ -310,7 +310,7 @@ In particular, $\mathrm{ex}(n, K_{s,t}) = O(n^{2 - 1/s})$.</p>
     <input type="range" id="kst-t" min="2" max="8" step="1" value="2">
     <span id="kst-tv" class="readout" style="min-width:60px;flex:0 0 auto">t = 2</span>
   </div>
-  <svg id="kst-svg" viewBox="0 0 620 280" width="620" height="280"><title>KST exponent</title></svg>
+  <svg id="kst-svg" viewBox="0 0 620 280" width="620" height="280" role="img" aria-label="KST exponent"></svg>
   <div class="readout" id="kst-out"></div>
   <div class="small">$\mathrm{ex}(n, K_{s,t}) \le \tfrac{1}{2}(t-1)^{1/s} n^{2-1/s} + O(n)$. As $s\to\infty$, the exponent $2-1/s$ approaches $2$ — the bound for forbidden bipartite graphs is always strictly subquadratic but can be arbitrarily close to it.</div>
 </div>
@@ -436,7 +436,7 @@ Equivalently, $\pi(H) := \lim_{n \to \infty} \mathrm{ex}(n, H) / \binom{n}{2} = 
     <input type="range" id="es-chi" min="2" max="8" step="1" value="3">
     <span id="es-chiv" class="readout" style="min-width:80px;flex:0 0 auto">χ(H) = 3</span>
   </div>
-  <svg id="es-svg" viewBox="0 0 620 300" width="620" height="300"><title>Erdős–Stone density</title></svg>
+  <svg id="es-svg" viewBox="0 0 620 300" width="620" height="300" role="img" aria-label="Erdős–Stone density"></svg>
   <div class="readout" id="es-out"></div>
   <div class="small">For each $\chi$, the Turán density $\pi(H) = 1 - 1/(\chi-1)$ is the height of the dot. Below at $\chi=2$, the density is $0$ — bipartite forbidden subgraphs are $o(n^2)$, the regime of KST. As $\chi \to \infty$, $\pi \to 1$ — every graph eventually appears as a subgraph of any sufficiently dense host.</div>
 </div>
@@ -562,7 +562,7 @@ Equivalently, $\pi(H) := \lim_{n \to \infty} \mathrm{ex}(n, H) / \binom{n}{2} = 
     <button id="ramsey-c5">load $C_5$ red, $\overline{C_5}$ blue</button>
     <label><input type="checkbox" id="ramsey-n6"> use $K_6$ instead of $K_5$</label>
   </div>
-  <svg id="ramsey-svg" viewBox="0 0 620 380" width="620" height="380"><title>$R(3,3)$ explorer</title></svg>
+  <svg id="ramsey-svg" viewBox="0 0 620 380" width="620" height="380" role="group" aria-label="R(3,3) explorer"></svg>
   <div class="readout" id="ramsey-out"></div>
   <div class="small">The $5$-vertex case admits the $C_5$ colouring (red cycle, blue chords) with no monochromatic triangle — proving $R(3,3) > 5$. Switch to $K_6$ and try; you will fail. Triangles found are listed in the readout.</div>
 </div>
@@ -714,7 +714,7 @@ giving LYM. Sperner now follows: each summand is at least $1 / \binom{n}{\lfloor
     <button id="sperner-mid">load middle layer</button>
     <button id="sperner-clear">clear</button>
   </div>
-  <svg id="sperner-svg" viewBox="0 0 620 360" width="620" height="360"><title>Boolean lattice antichain explorer</title></svg>
+  <svg id="sperner-svg" viewBox="0 0 620 360" width="620" height="360" role="group" aria-label="Boolean lattice antichain explorer"></svg>
   <div class="readout" id="sperner-out"></div>
   <div class="small">Subsets are arranged by rank (size). Yellow = picked; pink = your pick is dominated by another pick (or vice versa) — fails the antichain condition. Sperner's bound for the current $n$ is $\binom{n}{\lfloor n/2 \rfloor}$.</div>
 </div>
@@ -858,7 +858,7 @@ giving LYM. Sperner now follows: each summand is at least $1 / \binom{n}{\lfloor
     <input type="range" id="rm-n" min="20" max="200" step="10" value="100">
     <span id="rm-nv" class="readout" style="min-width:80px;flex:0 0 auto">n = 100</span>
   </div>
-  <svg id="rm-svg" viewBox="0 0 620 280" width="620" height="280"><title>Removal lemma frontier</title></svg>
+  <svg id="rm-svg" viewBox="0 0 620 280" width="620" height="280" role="img" aria-label="Removal lemma frontier"></svg>
   <div class="readout" id="rm-out"></div>
   <div class="small">Cyan curve: removable region — graphs whose triangle count $T \le \delta\,n^3$ require deleting $\le \varepsilon\,n^2$ edges to become triangle-free. Yellow line: $\varepsilon n^2$ at the chosen $\varepsilon$. Pink dot: a "robust" graph with $T = \varepsilon n^3 / 6$ triangles — far above $\delta n^3$, hence supersaturated.</div>
 </div>
