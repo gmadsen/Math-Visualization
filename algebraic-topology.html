@@ -1078,6 +1078,9 @@ function matMul(A,B){
   function draw(){
     while(svg.firstChild) svg.removeChild(svg.firstChild);
     svg.appendChild(SVG('rect',{x:0,y:0,width:W,height:H,fill:'var(--bg)'}));
+    const how = SVG('text',{x:12,y:22,'font-size':12,fill:'var(--mute)'});
+    how.textContent = {v:'click empty space to add a vertex', e:'click two vertices to join them by an edge', f:'click three vertices to fill a triangle'}[mode];
+    svg.appendChild(how);
     // faces
     for(const [a,b,c] of F){
       const [xa,ya]=V[a], [xb,yb]=V[b], [xc,yc]=V[c];

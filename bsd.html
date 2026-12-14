@@ -1149,6 +1149,7 @@ Cassels–Tate: if $\Sha$ is finite then its order is a perfect square. So the p
 
   function draw(){
     const S=+sel.value, M=+mw.value, n=+nSel.value;
+    const SUB={2:'₂',3:'₃',5:'₅',7:'₇'}[n];
     selv.textContent=S; mwv.textContent=M;
     const divides = (S%M===0);
     const shaN = divides ? Math.round(S/M) : NaN;
@@ -1158,9 +1159,9 @@ Cassels–Tate: if $\Sha$ is finite then its order is a perfect square. So the p
     // bar A = Sel, bar B = MW part, bar C = Sha[n]
     const scale = 0.9 * (W-120) / Math.max(S, 8);
     const rows = [
-      {y:40,  w:S*scale, label:'|Sel_n(E)| = '+S, col:'var(--cyan)'},
-      {y:100, w:M*scale, label:'|E(Q)/nE| = '+M, col:'var(--yellow)'},
-      {y:160, w:(divides?shaN*scale:0), label:divides?('|Ш(E/Q)[n]| = '+shaN):'size not consistent (|Sel_n| must be a multiple of |E(Q)/nE|)', col:'var(--pink)'},
+      {y:40,  w:S*scale, label:'|Sel'+SUB+'(E)| = '+S, col:'var(--cyan)'},
+      {y:100, w:M*scale, label:'|E(ℚ)/'+n+'E(ℚ)| = '+M, col:'var(--yellow)'},
+      {y:160, w:(divides?shaN*scale:0), label:divides?('|Ш(E/ℚ)['+n+']| = '+shaN):'size not consistent (|Sel'+SUB+'| must be a multiple of |E(ℚ)/'+n+'E(ℚ)|)', col:'var(--pink)'},
     ];
     for(const r of rows){
       svg.appendChild(SVG('rect',{x:30,y:r.y,width:Math.max(r.w,1),height:28,
@@ -1170,8 +1171,8 @@ Cassels–Tate: if $\Sha$ is finite then its order is a perfect square. So the p
     }
 
     const lines=[];
-    lines.push('0 → E(Q)/nE → Sel_n(E) → Ш(E/Q)[n] → 0');
-    lines.push('so  |Ш[n]| = |Sel_n| / |E(Q)/nE|  when the quotient is an integer');
+    lines.push('0 → E(ℚ)/'+n+'E(ℚ) → Sel'+SUB+'(E) → Ш(E/ℚ)['+n+'] → 0');
+    lines.push('so  |Ш['+n+']| = |Sel'+SUB+'| / |E(ℚ)/'+n+'E(ℚ)|  when the quotient is an integer');
     if(divides){
       lines.push('here  |Ш['+n+']| = '+S+' / '+M+' = '+shaN);
       const sq = Math.sqrt(shaN);

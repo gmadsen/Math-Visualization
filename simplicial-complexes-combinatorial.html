@@ -704,7 +704,7 @@ satisfies $\widetilde{H}_i(\operatorname{lk}_K(\sigma); k) = 0$ for $i < \dim\op
       const used = order.includes(idx);
       const orderPos = order.indexOf(idx);
       const valid = !used && isShellingExtension(idx);
-      const color = used ? 'var(--green)' : (valid ? 'var(--yellow)' : 'var(--panel2)');
+      const color = used ? 'var(--green)' : (valid ? 'var(--yellow)' : (badMode ? 'var(--pink)' : 'var(--panel2)'));
       const op = used ? 0.55 : (valid ? 0.30 : 0.45);
       const pts = f.map(i=>verts[i]).map(p=>p.join(',')).join(' ');
       const poly = SVG('polygon',{points:pts, fill:color, 'fill-opacity':op, stroke:'var(--ink)','stroke-width':1.3, style:'cursor:pointer'});
@@ -741,14 +741,12 @@ satisfies $\widetilde{H}_i(\operatorname{lk}_K(\sigma); k) = 0$ for $i < \dim\op
         `# edges in current union = ${prev.size}\n` +
         `next valid facets (yellow): ${facets.map((_,i)=>i).filter(i=>!order.includes(i) && isShellingExtension(i)).map(i=>i+1).join(', ') || '(none — pick another)'}`;
     }
+    if(badMode) out.textContent = 'bad-order mode: any facet may be added; pink ones break the shelling rule (try 1, 3: facet 3 meets facet 1 only at the centre vertex)\n' + out.textContent;
   }
   btnReset.addEventListener('click', ()=>{ order=[]; badMode=false; btnBad.classList.remove('active'); render(); });
   btnBad.addEventListener('click', ()=>{
     badMode = !badMode;
     btnBad.classList.toggle('active', badMode);
-    out.textContent = badMode
-      ? 'BAD-ORDER MODE: any facet allowed, even if it glues only along a vertex (corner). Try {1,3,5,2,4,6}: {3} attaches only at the centre vertex to {1}, violating the rule.'
-      : 'shelling-rule mode: only valid extensions clickable';
     render();
   });
   render();

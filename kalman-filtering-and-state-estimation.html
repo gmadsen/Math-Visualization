@@ -412,11 +412,14 @@ $$\frac{1}{\sigma^2} = \frac{1}{\sigma_1^2}+\frac{1}{\sigma_2^2},\qquad \mu = \s
     });
     svg.appendChild(lg);
     const sd = Math.sqrt(state.vars[state.vars.length-1]);
-    const r = parseFloat(rSl.value);
-    const sig2pred = state.vars[state.vars.length-1]; // after current move
-    const K = sig2pred/(sig2pred + r);
+    const q = parseFloat(qSl.value), r = parseFloat(rSl.value);
+    // Preview the coming moves with the current Q and R, so each slider shows its effect before a step.
+    const s2 = state.vars[state.vars.length-1];
+    const s2pred = state.phase==='predict' ? s2 + q : s2;
+    const K = s2pred/(s2pred + r);
     out.textContent = 'next move: '+state.phase+'    t='+state.t+'    σ = '+sd.toFixed(3)+
-      (state.phase==='update'? '    next K ≈ '+K.toFixed(3) : '');
+      (state.phase==='predict' ? '    after predict σ ≈ '+Math.sqrt(s2pred).toFixed(3)+',  then K ≈ '+K.toFixed(3)
+                               : '    K ≈ '+K.toFixed(3)+',  then predict σ ≈ '+Math.sqrt((1-K)*s2pred+q).toFixed(3));
   }
   stepBtn.addEventListener('click', step);
   resetBtn.addEventListener('click', reset);
@@ -854,8 +857,7 @@ $$F\Sigma_0 F^\top = \begin{pmatrix}\sigma_p^2 + \Delta t^2\sigma_v^2 & \Delta t
     const n = Math.hypot(v1[0],v1[1])||1; v1=[v1[0]/n, v1[1]/n];
     return {l1:Math.max(1e-12,l1), l2:Math.max(1e-12,l2), v1};
   }
-  function tick(){
-    if(state.t >= N){ pause(); return; }
+  function step(){
     const q = parseFloat(qSl.value);
     const r = parseFloat(rSl.value);
     let {x, P} = predict(state.x, state.P, q);
@@ -867,9 +869,13 @@ $$F\Sigma_0 F^\top = \begin{pmatrix}\sigma_p^2 + \Delta t^2\sigma_v^2 & \Delta t
     state.obs.push({x:y[0], y:y[1]});
     state.ells.push({P00:P[0][0], P01:P[0][1], P11:P[1][1], px:x[0], py:x[1]});
     state.t += 1;
-    draw();
+  }
+  function tick(){
+    if(state.t >= N){ pause(); return; }
+    step(); draw();
     if(state.playing) raf = requestAnimationFrame(tick);
   }
+  function replay(n){ reset(); while(state.t < n) step(); draw(); }
   function play(){
     if(state.playing){ pause(); return; }
     if(state.t >= N) reset();
@@ -928,8 +934,9 @@ $$F\Sigma_0 F^\top = \begin{pmatrix}\sigma_p^2 + \Delta t^2\sigma_v^2 & \Delta t
   playBtn.addEventListener('click', play);
   resetBtn.addEventListener('click', ()=>{ pause(); reset(); });
   [qSl, rSl].forEach(el=> el.addEventListener('input', ()=>{
-    if(!state.playing) draw();
-    else { /* parameters take effect on next tick */ }
+    // Paused: re-run the filter with the new Q, R up to where it was (the whole track if not started).
+    // Playing: they take effect on the next tick.
+    if(!state.playing) replay(state.t || N);
   }));
   reset();
 })();
@@ -1049,13 +1056,15 @@ $$F\Sigma_0 F^\top = \begin{pmatrix}\sigma_p^2 + \Delta t^2\sigma_v^2 & \Delta t
   function toSvg(ev){ const q=svg.createSVGPoint(); q.x=ev.clientX; q.y=ev.clientY; return q.matrixTransform(svg.getScreenCTM().inverse()); }
   pts.forEach(function(p){ const r=p.r||7;
     const h=SVG('circle',{cx:p.x,cy:p.y,r:r,fill:(p.color||'var(--cyan)'),stroke:'var(--bg)','stroke-width':1.5});
-    h.style.cursor='grab'; h.style.touchAction='none'; HL.appendChild(h);
+    // A point locked on both axes is a fixed marker, not a handle: no grab cursor, no drag.
+    const pinned=p.lockX&&p.lockY;
+    if(!pinned){ h.style.cursor='grab'; h.style.touchAction='none'; } HL.appendChild(h);
     let lab=null; if(p.label){ lab=SVG('text',{x:p.x+r+5,y:p.y-r-3,'font-size':12,fill:(p.color||'var(--cyan)')}); lab.textContent=p.label; HL.appendChild(lab); }
     handles.push({h:h,lab:lab,p:p,r:r});
-    h.addEventListener('pointerdown',function(ev){ ev.preventDefault(); drag=p; h.style.cursor='grabbing'; try{h.setPointerCapture(ev.pointerId);}catch(e){} });
+    if(!pinned) h.addEventListener('pointerdown',function(ev){ ev.preventDefault(); drag=p; h.style.cursor='grabbing'; try{h.setPointerCapture(ev.pointerId);}catch(e){} });
   });
   window.addEventListener('pointermove',function(ev){ if(!drag) return; const q=toSvg(ev); if(!drag.lockX)drag.x=q.x; if(!drag.lockY)drag.y=q.y; clampPt(drag); render(); });
-  window.addEventListener('pointerup',function(){ drag=null; for(const o of handles) o.h.style.cursor='grab'; });
+  window.addEventListener('pointerup',function(){ drag=null; for(const o of handles) if(!(o.p.lockX&&o.p.lockY)) o.h.style.cursor='grab'; });
   function render(){ draw(); for(const o of handles){ o.h.setAttribute('cx',o.p.x); o.h.setAttribute('cy',o.p.y); if(o.lab){ o.lab.setAttribute('x',o.p.x+o.r+5); o.lab.setAttribute('y',o.p.y-o.r-3); } } }
   pts.forEach(clampPt); render();
 })();

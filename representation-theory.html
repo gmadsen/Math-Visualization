@@ -1828,6 +1828,7 @@ function innerProd(group, chiA, chiB){
       gens:[[0,1,2],[1,0,2],[0,2,1],[2,1,0],[1,2,0],[2,0,1]]};
     return null;
   }
+  let averaged = false;
   function run(){
     const c = cfg(sel.value);
     if(!c){ out.textContent=''; return; }
@@ -1850,6 +1851,7 @@ function innerProd(group, chiA, chiB){
     lines.push('Naive projector π_0 = E_{00} (projection onto e_1):');
     lines.push('  π_0(e_1) = e_1,  π_0(e_i) = 0 for i ≠ 1.');
     lines.push('');
+    if(!averaged){ lines.push('π_0 is not G-equivariant. Average it over G to make it so.'); out.textContent = lines.join('\n'); return; }
     lines.push('Averaged π = (1/|G|) Σ_g ρ(g) π_0 ρ(g^{-1}):');
     for(let i=0;i<N;i++){
       const row = [];
@@ -1876,8 +1878,8 @@ function innerProd(group, chiA, chiB){
     lines.push('The averaging trick works because 1/|G| is defined in characteristic coprime to |G|.');
     out.textContent = lines.join('\n');
   }
-  btn.addEventListener('click', run);
-  sel.addEventListener('change', run);
+  btn.addEventListener('click', ()=>{ averaged = true; run(); });
+  sel.addEventListener('change', ()=>{ averaged = false; run(); });
   run();
 })();
 </script>

@@ -1267,7 +1267,7 @@ function frame(t){
       <option value="square">$C_4$ (bipartite — LP = IP)</option>
       <option value="c5">5-cycle $C_5$ (odd cycle — LP $5/2$, IP $3$)</option>
     </select>
-    <button id="approx-run">solve LP &amp; round</button>
+    <button id="approx-run">round at ½</button>
   </div>
   <svg id="approx-svg" viewBox="0 0 640 260" width="100%" height="260" aria-label="vertex cover LP rounding" role="img"></svg>
   <div class="readout" id="approx-out"></div>
@@ -1318,7 +1318,8 @@ function frame(t){
       const xv = inst.lpX[v];
       const rounded = xv >= 0.5 ? 1 : 0;
       /* base ring */
-      svg.appendChild(SVG('circle',{cx,cy,r:22,fill:'var(--panel2)',stroke:rounded?'var(--yellow)':'var(--mute)','stroke-width':rounded?3:1.4}));
+      const kept = rounded && mode==='lpround';
+      svg.appendChild(SVG('circle',{cx,cy,r:22,fill:'var(--panel2)',stroke:kept?'var(--yellow)':'var(--mute)','stroke-width':kept?3:1.4}));
       /* fractional fill: a pie slice covering xv * 2π */
       if(mode==='lp' || mode==='lpround'){
         const ang = -Math.PI/2 + 2*Math.PI*xv;
@@ -1348,7 +1349,7 @@ function frame(t){
     let roundedCost = 0;
     for(const v of inst.V) if(inst.lpX[v]>=0.5) roundedCost++;
     const ratio = (roundedCost/inst.lpOpt).toFixed(2);
-    out.textContent = `LP optimum = ${inst.lpOpt.toFixed(2)}. Threshold rounding → cover of size ${roundedCost}. Approximation ratio ${ratio} ≤ 2 (guaranteed).  IP optimum = ${inst.ipOpt}.`;
+    out.textContent = mode!=='lpround' ? `LP optimum = ${inst.lpOpt.toFixed(2)}, fractional cover drawn. Which vertices does rounding at ½ keep?` : `LP optimum = ${inst.lpOpt.toFixed(2)}. Threshold rounding → cover of size ${roundedCost}. Approximation ratio ${ratio} ≤ 2 (guaranteed).  IP optimum = ${inst.ipOpt}.`;
   }
   sel.addEventListener('change', ()=>{ mode='lp'; draw(); });
   btnRun.addEventListener('click', ()=>{ mode='lpround'; draw(); });

@@ -686,11 +686,12 @@ window.MVKatexMacros={
   function xpx(th){ return ML + (W-ML-MR)*(th/(2*PI)); }
   function ypx(p){ return (H-MB) - (H-MB-MT)*((p+PI)/(2*PI)); }
   let seeds=null;
-  function reseedFn(){
+  // The first seeding is a fixed grid (reproducible page); "reseed" draws random initial conditions.
+  function reseedFn(random){
     seeds=[];
     for(let i=0;i<12;i++){
-      const t = (i+0.5)/12 * 2*PI;
-      const p0 = -PI + 2*PI*((i+0.5)/12);
+      const t = random ? 2*PI*Math.random() : (i+0.5)/12 * 2*PI;
+      const p0 = random ? -PI + 2*PI*Math.random() : -PI + 2*PI*((i+0.5)/12);
       seeds.push([t, p0]);
     }
   }
@@ -738,7 +739,7 @@ window.MVKatexMacros={
       'regime: '+regime+'\n'+
       'transition: K_c ≈ 0.97164 (golden-circle breakup, Greene 1979)';
   }
-  reseed.addEventListener('click',()=>{ reseedFn(); iter(+slider.value); });
+  reseed.addEventListener('click',()=>{ reseedFn(true); iter(+slider.value); });
   slider.addEventListener('input',e=>iter(+e.target.value));
   iter(+slider.value);
 })();

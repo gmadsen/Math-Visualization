@@ -570,6 +570,8 @@ $$L(x,\lambda,\nu) \;=\; f(x) + \sum_{i=1}^m \lambda_i g_i(x) + \sum_{j=1}^p \nu
   PL.addEventListener("click",()=>{
     if(timer){clearInterval(timer);timer=null;PL.textContent="play";return;}
     PL.textContent="pause";
+    const k0=parseInt(SC.value,10);
+    setK(k0>=STEPS.length-1 ? 0 : k0+1);
     timer=setInterval(()=>{
       let k=parseInt(SC.value,10);
       if(k>=STEPS.length-1){clearInterval(timer);timer=null;PL.textContent="play";return;}

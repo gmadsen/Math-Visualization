@@ -269,12 +269,13 @@ window.MVKatexMacros={
   const svg=$('#pick-svg'), out=$('#pick-out');
   const spinSl=$('#pick-spin'), spinL=$('#pick-spin-lbl'), resetBtn=$('#pick-reset');
   const W=600,H=420;
-  const GMIN=0, GMAX=8;            // lattice coordinate range shown
+  // Lattice range shown: x in [0,8], y in [0,5] — all a 600×420 figure fits at 65 px per unit.
+  const GMIN=0, GMAX=8, GMAXY=5;
   const pad=40; const u=(W-2*pad)/(GMAX-GMIN);
   const px=(x)=> pad + (x-GMIN)*u;
   const py=(y)=> H-pad - (y-GMIN)*u;
   const inv=(sx,sy)=>[ Math.round((sx-pad)/u)+GMIN, Math.round((H-pad-sy)/u)+GMIN ];
-  const PRESETS=[ [[1,1],[6,1],[1,5]], [[2,1],[6,3],[3,6]], [[1,1],[7,2],[2,7]] ];
+  const PRESETS=[ [[1,1],[6,1],[1,5]], [[2,0],[7,2],[3,5]], [[0,0],[8,1],[1,5]] ];
   let verts = PRESETS[0].map(v=>v.slice());
   let dragging=-1;
   function gcd(a,b){ a=Math.abs(a);b=Math.abs(b); while(b){[a,b]=[b,a%b];} return a; }
@@ -292,14 +293,14 @@ window.MVKatexMacros={
     svg.innerHTML='';
     spinL.textContent='preset '+(+spinSl.value);
     // grid
-    for(let g=GMIN; g<=GMAX; g++){ svg.appendChild(SVG('line',{x1:px(g),y1:py(GMIN),x2:px(g),y2:py(GMAX),stroke:'var(--line)','stroke-width':0.7,opacity:0.5}));
-      svg.appendChild(SVG('line',{x1:px(GMIN),y1:py(g),x2:px(GMAX),y2:py(g),stroke:'var(--line)','stroke-width':0.7,opacity:0.5})); }
+    for(let g=GMIN; g<=GMAX; g++){ svg.appendChild(SVG('line',{x1:px(g),y1:py(GMIN),x2:px(g),y2:py(GMAXY),stroke:'var(--line)','stroke-width':0.7,opacity:0.5}));
+      if(g<=GMAXY) svg.appendChild(SVG('line',{x1:px(GMIN),y1:py(g),x2:px(GMAX),y2:py(g),stroke:'var(--line)','stroke-width':0.7,opacity:0.5})); }
     // triangle
     const pts=verts.map(v=>px(v[0])+','+py(v[1])).join(' ');
     svg.appendChild(SVG('polygon',{points:pts,fill:'var(--cyan)','fill-opacity':0.16,stroke:'var(--cyan)','stroke-width':2}));
     // classify every lattice point
     let I=0,B=0;
-    for(let gx=GMIN; gx<=GMAX; gx++) for(let gy=GMIN; gy<=GMAX; gy++){ const cls=pointInOrOn([gx,gy],verts); let col='var(--mute)', r=1.8;
+    for(let gx=GMIN; gx<=GMAX; gx++) for(let gy=GMIN; gy<=GMAXY; gy++){ const cls=pointInOrOn([gx,gy],verts); let col='var(--mute)', r=1.8;
       if(cls==='in'){ I++; col='var(--green)'; r=4; } else if(cls==='on'){ B++; col='var(--pink)'; r=4; }
       svg.appendChild(SVG('circle',{cx:px(gx),cy:py(gy),r,fill:col})); }
     // vertices (draggable)
@@ -313,10 +314,14 @@ window.MVKatexMacros={
   }
   svg.addEventListener('pointerdown',(ev)=>{ const pt=svg.getBoundingClientRect(); const sx=(ev.clientX-pt.left)*W/pt.width, sy=(ev.clientY-pt.top)*H/pt.height;
     let best=-1,bd=1e9; verts.forEach((v,i)=>{ const dd=(px(v[0])-sx)**2+(py(v[1])-sy)**2; if(dd<bd){bd=dd;best=i;} }); if(bd<400){ dragging=best; } });
-  svg.addEventListener('pointermove',(ev)=>{ if(dragging<0) return; const pt=svg.getBoundingClientRect(); const sx=(ev.clientX-pt.left)*W/pt.width, sy=(ev.clientY-pt.top)*H/pt.height; const g=inv(sx,sy); g[0]=Math.max(GMIN,Math.min(GMAX,g[0])); g[1]=Math.max(GMIN,Math.min(GMAX,g[1]));
+  svg.addEventListener('pointermove',(ev)=>{ if(dragging<0) return; const pt=svg.getBoundingClientRect(); const sx=(ev.clientX-pt.left)*W/pt.width, sy=(ev.clientY-pt.top)*H/pt.height; const g=inv(sx,sy); g[0]=Math.max(GMIN,Math.min(GMAX,g[0])); g[1]=Math.max(GMIN,Math.min(GMAXY,g[1]));
     // forbid degenerate / coincident vertices
-    if(verts.some((v,i)=>i!==dragging && v[0]===g[0] && v[1]===g[1])) return;
-    verts[dragging]=g; if(shoelace(verts)<0.4){ return; } render(); });
+    if(verts[dragging][0]===g[0] && verts[dragging][1]===g[1]){ const raw=inv(sx,sy); if(raw[0]!==g[0] || raw[1]!==g[1]) out.textContent='this vertex is at the edge of the lattice shown'; return; }
+    // A refused move says why, rather than silently leaving the vertex where it was.
+    if(verts.some((v,i)=>i!==dragging && v[0]===g[0] && v[1]===g[1])){ out.textContent='two vertices cannot share a lattice point'; return; }
+    const was=verts[dragging]; verts[dragging]=g;
+    if(shoelace(verts)<0.4){ verts[dragging]=was; out.textContent='that move would flatten the triangle to zero area'; return; }
+    render(); });
   svg.addEventListener('pointerup',()=>{ dragging=-1; });
   svg.addEventListener('pointerleave',()=>{ dragging=-1; });
   spinSl.addEventListener('input',()=>{ verts=PRESETS[+spinSl.value].map(v=>v.slice()); render(); });
