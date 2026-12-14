@@ -10,7 +10,7 @@ Two pieces of work. They are not independent: a page's figures move onto the cho
 
 1. **The app stack.** Move the site onto the stack decided in § "Web app", starting with its "Before any page migrates" list: items 2 (`file://`) and 5 (the figure checks) first, because the content rework waits on them.
 2. **The content rework.** Section by section, by concept: § "Design-language program", item 2. Pages whose figures are discrete (sets, arrows, diagrams, built on `MVTeach` / `MVFinSets` as `category-theory` is) can start now. Pages built on plots, which is most of analysis and probability and most of the "worst pages" list, start once the libraries ship with the site and the checks see their labels.
-3. **Known-false displays (proposed 2026-12-14, not yet agreed by the owner).** Fix the 11 widgets that issue #554 found displaying something false now, each checked against a standard text, instead of leaving each until its page is reworked.
+3. **Known-false displays (owner, 2026-12-14).** Fix the 11 widgets that issue #554 found displaying something false now, each checked against a standard text, instead of leaving each until its page is reworked.
 
 The reader-facing design both build on is in place: topic pages (one column, Charis SIL text, three reading views), the pathway page (a goal's route as a list in study order) and every hand-written page share one bar, typeface and vocabulary.
 
@@ -81,7 +81,7 @@ Before any page migrates:
 6. One source for the page shell. The bar, the page opening and end, the contents rail and the reading views are rendered by `scripts/lib/topic-shell.mjs` (`renderSiteBar()` also writes the bar onto every hand-written page) and styled by `css/topic.css` and `css/page.css`. The Astro build renders the same shell from that source, so a page looks the same before and after it migrates.
 7. Where the built pages go, and which checks follow them. Today's gates, browser tests, site build and offline bundle read `<topic>.html` at the repository root (64 of the 98 scripts in `scripts/` name `.html`). Either Astro writes the pages there or those scripts are pointed at its output; and the check that a second render reproduces the first byte for byte is kept or replaced.
 8. The three findings of the trial above are settled: what page weight is accepted (KaTeX can write HTML only, dropping the MathML a screen reader reads), how a widget script finds its figure once the maths around it is already typeset, and where the MathML console messages come from.
-9. One cutover, not page by page (recommended 2026-12-14, not yet agreed by the owner). With one source for the shell and widgets moving unchanged, nothing about the move is particular to a page: switch the renderer for all 211 in one change, proved by `visual-snapshot` before and after, so two renderers never serve the site side by side.
+9. One cutover, not page by page (decided 2026-12-14). With one source for the shell and widgets moving unchanged, nothing about the move is particular to a page: switch the renderer for all 211 in one change, proved by `visual-snapshot` before and after, so two renderers never serve the site side by side.
 
 ## Scaling program
 
