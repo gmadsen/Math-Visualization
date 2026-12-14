@@ -79,12 +79,15 @@ test('counts: mastered, ready and locked over a list', () => {
   assert.deepEqual(P.counts(['a', 'b', 'c', 'd'], (id) => st[id]), { total: 4, mastered: 1, ready: 1, locked: 2 });
 });
 
-test('chooseOpen: everything if it all fits, else the next step\'s topic if that fits, else nothing', () => {
-  const groups = [{ ids: ['a', 'b'] }, { ids: ['c', 'd', 'e'] }, { ids: ['f'] }];
-  // 3 headers + goal row = 4 rows; all concepts add 6.
-  assert.deepEqual([...P.chooseOpen(groups, 10, 1)], [0, 1, 2]);
-  assert.deepEqual([...P.chooseOpen(groups, 9, 1)], [1]);
-  assert.deepEqual([...P.chooseOpen(groups, 6, 1)], []);
+test('chooseOpen: everything if it fits, else the next step\'s topic and the ones after it while they fit', () => {
+  const groups = [{ ids: ['a', 'b'] }, { ids: ['c', 'd', 'e'] }, { ids: ['f'] }, { ids: ['g', 'h', 'i', 'j'] }];
+  // 4 headings + goal row = 5 rows; all concepts add 10.
+  assert.deepEqual([...P.chooseOpen(groups, 15, 1)], [0, 1, 2, 3]);
+  assert.deepEqual([...P.chooseOpen(groups, 9, 1)], [1, 2]);
+  assert.deepEqual([...P.chooseOpen(groups, 8, 1)], [1]);
+  assert.deepEqual([...P.chooseOpen(groups, 7, 1)], []);
+  // A later topic that does not fit stops the run: topics stay open in one stretch.
+  assert.deepEqual([...P.chooseOpen(groups, 12, 0)], [0, 1, 2]);
   assert.deepEqual([...P.chooseOpen(groups, 9, -1)], []);
 });
 

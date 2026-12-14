@@ -9,7 +9,12 @@
 // named exception for what the reader already knows.
 (function () {
   'use strict';
+  // Loaded with defer, so the page is parsed; anything that runs it earlier
+  // (a test harness inlining it into <head>) waits for the page.
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
 
+  function start() {
   var GOAL_KEY = 'mvnb.pathway.goal';
   var core = window.MVPathwayCore;
   var fold = window.MVMindmapCore ? window.MVMindmapCore.fold : function (s) { return String(s || '').toLowerCase(); };
@@ -247,7 +252,7 @@
         '<button type="button" class="pw-head" data-act="group" data-group="' + i + '" aria-expanded="' + open + '" aria-controls="pw-g-' + i + '">' +
           '<span class="pw-station ' + station + '" aria-hidden="true"></span>' +
           '<span class="pw-topic">' + esc(topicTitle[g.topic] || g.topic) + (cont ? ' <span class="pw-cont">continued</span>' : '') + '</span>' +
-          (hasNext ? '<span class="pw-tag is-next">study next</span>' : '') +
+          (hasNext && !open ? '<span class="pw-tag is-next">study next</span>' : '') +
           '<span class="pw-marks" aria-hidden="true">' + marks + '</span>' +
           '<span class="pw-count">' + n.mastered + ' of ' + n.total + ' mastered</span>' +
         '</button>' +
@@ -288,7 +293,7 @@
   function fitRoute(next) {
     var groups = S.route.groups;
     var nextGroup = next ? groupOf(next) : -1;
-    var narrow = window.matchMedia('(max-width: 1023px)').matches;
+    var narrow = !!window.matchMedia && window.matchMedia('(max-width: 1023px)').matches;
     if (narrow) { S.open = new Set(nextGroup >= 0 ? [nextGroup] : []); renderRoute(next); return; }
     S.open = new Set();
     renderRoute(next);
@@ -299,10 +304,10 @@
     var capacity = Math.floor((window.innerHeight - top - 12) / rowH);
     S.open = core.chooseOpen(groups, capacity, nextGroup);
     renderRoute(next);
-    // Titles that wrap make rows taller than the estimate: check the goal.
-    var tries = [nextGroup >= 0 ? new Set([nextGroup]) : new Set(), new Set()];
-    while (tries.length && goalBottom() > window.innerHeight && S.open.size) {
-      S.open = tries.shift();
+    // Titles that wrap make rows taller than the estimate: while the goal is
+    // below the window, close the last open topic.
+    while (S.open.size && goalBottom() > window.innerHeight) {
+      S.open.delete(Math.max.apply(null, Array.from(S.open)));
       renderRoute(next);
     }
   }
@@ -605,4 +610,5 @@
   // its own route is the one that contains it.
   if (wantSel && graph.has(wantSel) && !core.closure(first, graph).has(wantSel)) first = wantSel;
   setGoal(first, { selected: wantSel, url: 'replace' });
+  }
 })();

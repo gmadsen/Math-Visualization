@@ -157,13 +157,19 @@
   // Which topic groups open when a route is drawn, so the whole route, goal
   // included, fits in `capacity` rows: a row per group heading, one for the
   // goal, and one per concept of an open group. Everything if it fits; else
-  // only the group holding the next step (index `nextGroup`, -1 for none).
+  // the group holding the next step (index `nextGroup`, -1 for none) and the
+  // groups after it, in order, until the next one would not fit.
   function chooseOpen(groups, capacity, nextGroup) {
-    var base = groups.length + 1;
+    var used = groups.length + 1;
     var all = groups.reduce(function (n, g) { return n + g.ids.length; }, 0);
-    if (base + all <= capacity) return new Set(groups.map(function (g, i) { return i; }));
-    if (nextGroup >= 0 && base + groups[nextGroup].ids.length <= capacity) return new Set([nextGroup]);
-    return new Set();
+    if (used + all <= capacity) return new Set(groups.map(function (g, i) { return i; }));
+    var open = new Set();
+    for (var i = Math.max(nextGroup, 0); nextGroup >= 0 && i < groups.length; i++) {
+      if (used + groups[i].ids.length > capacity) break;
+      used += groups[i].ids.length;
+      open.add(i);
+    }
+    return open;
   }
 
   // The goal a visit opens on: the address (?goal= a concept or a capstone id,
