@@ -527,12 +527,17 @@ defines a holomorphic extension of $f$ to $U^+\cup I\cup U^-$.</div>
 
     // right side: images
     const w = f(z), wc = [w[0], -w[1]];  // f̃(z̄) = conj f(z)
-    const pw = toR(w), pwc = toR(wc);
+    // |f| reaches ~7 at the sliders' corners, far past the w-plane box (340–600 × 50–310):
+    // an image outside it waits hollow at the box edge.
+    const clampR = (p) => [Math.max(346, Math.min(594, p[0])), Math.max(56, Math.min(304, p[1]))];
+    const pw = clampR(toR(w)), pwc = clampR(toR(wc));
+    const wIn = pw[0] === toR(w)[0] && pw[1] === toR(w)[1];
     svg.appendChild(SVG('line',{x1:pw[0],y1:pw[1],x2:pwc[0],y2:pwc[1],stroke:'var(--violet)','stroke-dasharray':'3,3','stroke-width':1}));
-    svg.appendChild(SVG('circle',{cx:pw[0],cy:pw[1],r:5,fill:'var(--blue)',stroke:'#000'}));
-    svg.appendChild(SVG('circle',{cx:pwc[0],cy:pwc[1],r:5,fill:'var(--yellow)',stroke:'#000'}));
-    const tw = SVG('text',{x:pw[0]+8,y:pw[1]-4,'font-size':11,fill:'var(--blue)'}); tw.textContent='f(z)'; svg.appendChild(tw);
-    const twc = SVG('text',{x:pwc[0]+8,y:pwc[1]+14,'font-size':11,fill:'var(--yellow)'}); twc.textContent='f(z̄) = f(z)‾'; svg.appendChild(twc);
+    svg.appendChild(SVG('circle',{cx:pw[0],cy:pw[1],r:5,fill:wIn ? 'var(--blue)' : 'none',stroke:wIn ? '#000' : 'var(--blue)','stroke-width':wIn ? 1 : 2}));
+    svg.appendChild(SVG('circle',{cx:pwc[0],cy:pwc[1],r:5,fill:wIn ? 'var(--yellow)' : 'none',stroke:wIn ? '#000' : 'var(--yellow)','stroke-width':wIn ? 1 : 2}));
+    const flip = pw[0] > 500;
+    const tw = SVG('text',{x:pw[0]+(flip ? -8 : 8),y:pw[1]-4,'font-size':11,fill:'var(--blue)','text-anchor':flip ? 'end' : 'start'}); tw.textContent = wIn ? 'f(z)' : 'f(z), off the plot'; svg.appendChild(tw);
+    const twc = SVG('text',{x:pwc[0]+(flip ? -8 : 8),y:pwc[1]+14,'font-size':11,fill:'var(--yellow)','text-anchor':flip ? 'end' : 'start'}); twc.textContent='f(z̄) = f(z)‾'; svg.appendChild(twc);
 
     // labels
     const tl = SVG('text',{x:170,y:40,'font-size':12,fill:'var(--mute)','text-anchor':'middle'}); tl.textContent='z-plane'; svg.appendChild(tl);
