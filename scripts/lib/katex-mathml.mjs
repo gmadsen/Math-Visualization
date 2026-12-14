@@ -1,5 +1,11 @@
-// ABOUTME: Renders a formula with the pinned KaTeX and reports every MathML script, accent, fraction or root
-// ABOUTME: element with the wrong number of children, which Firefox logs as invalid markup and Chromium ignores.
+// ABOUTME: Renders a formula with the pinned KaTeX and reports a formula KaTeX cannot typeset, or every MathML script,
+// ABOUTME: accent, fraction or root element with the wrong number of children, which Firefox logs as invalid markup.
+//
+// Parse errors: the pages typeset with throwOnError:false, under which an
+// undefined control sequence (`\dddot`, `\mbox`, a page macro the page never
+// declared) is not a `.katex-error` badge but its own name drawn in red inside
+// an otherwise rendered formula. Rendering with throwOnError:true here is the
+// one check that sees every such formula, wherever it lives.
 //
 // The known cause is a KaTeX bug (in 0.16.11 and still in 0.19.1): when an
 // operator name is the whole of a subscript, superscript or accent body
@@ -24,20 +30,30 @@ const TAG_RE = /<(\/?)([a-zA-Z][\w-]*)[^>]*?(\/?)>/g;
 const FUNCTION_APPLICATION = '\u2061';
 
 /**
- * Returns null if KaTeX cannot parse `tex` (other gates own parse errors),
- * else an array of { element, children, expected, operator } — operator is
- * the operator name written as a whole script/accent body, when that is the
+ * Returns null if KaTeX cannot parse `tex` (katexParseError says why), else
+ * an array of { element, children, expected, operator } — operator is the
+ * operator name written as a whole script/accent body, when that is the
  * cause, so the message can name the rewrite (`\mathrm{<operator>}`).
  */
-export function mathmlArityErrors(tex, { macros = {}, displayMode = false } = {}) {
+export function mathmlArityErrors(tex, options) {
+  const { parseError, arity } = analyse(tex, options);
+  return parseError ? null : arity;
+}
+
+/** KaTeX's message for why it cannot typeset `tex`, or null if it can. */
+export function katexParseError(tex, options) {
+  return analyse(tex, options).parseError;
+}
+
+function analyse(tex, { macros = {}, displayMode = false } = {}) {
   let markup;
   try {
     // A fresh macros copy: KaTeX writes \gdef/\global definitions into it.
     markup = katex.renderToString(tex, {
       output: 'mathml', displayMode, throwOnError: true, strict: 'ignore', macros: { ...macros },
     });
-  } catch {
-    return null;
+  } catch (e) {
+    return { parseError: String(e.message).replace(/^KaTeX parse error: /, '').replace(/ at position \d+:[\s\S]*$/, ''), arity: null };
   }
   const found = [];
   const stack = [];
@@ -58,7 +74,7 @@ export function mathmlArityErrors(tex, { macros = {}, displayMode = false } = {}
     if (stack.length) stack[stack.length - 1].children++;
     if (!selfClosing) stack.push({ name, children: 0, start: TAG_RE.lastIndex });
   }
-  return found;
+  return { parseError: null, arity: found };
 }
 
 function rewriteFor(errors) {
@@ -69,36 +85,41 @@ function rewriteFor(errors) {
 }
 
 /**
- * Check every typeset formula (lib/math-strings.mjs) with its page's macros.
- * Returns [{ file, path, open, tex, close, errors, rewrite }], one per malformed formula
- * occurrence. Results are cached per (page macros, display mode, formula):
- * the corpus repeats most of its formulas many times over.
+ * Check every typeset formula (lib/math-strings.mjs) with the macros it is
+ * typeset with: its page's, except quiz strings, which js/quiz.js typesets
+ * with none. Returns [{ file, path, open, tex, close, rewrite }], one per
+ * formula KaTeX cannot typeset (rewrite names KaTeX's reason) or malformed
+ * formula occurrence (also `errors`, the arity findings). Results are cached
+ * per (macros, display mode, formula): the corpus repeats most of its
+ * formulas many times over.
  */
 export function checkMathStrings(model, repoRoot) {
-  const pages = new Map(); // topic (or '' for capstones) → { macros, cache }
-  const pageFor = (topic) => {
-    const key = topic || '';
+  const pages = new Map(); // topic (or '' for capstones, 'quiz:' for quizzes) → { macros, cache }
+  const pageFor = (kind, topic) => {
+    const key = kind === 'quiz' ? 'quiz:' : topic || '';
     if (!pages.has(key)) {
-      let macros = KATEX_MACROS;
-      if (topic) { try { macros = topicMacros(loadTopicContent(topic, repoRoot)); } catch { /* no content file */ } }
+      let macros = kind === 'quiz' ? {} : KATEX_MACROS;
+      if (topic && kind !== 'quiz') { try { macros = topicMacros(loadTopicContent(topic, repoRoot)); } catch { /* no content file */ } }
       pages.set(key, { macros, cache: new Map() });
     }
     return pages.get(key);
   };
   const findings = [];
-  forEachMathString(model, repoRoot, ({ topic, file, path, text }) => {
-    const page = pageFor(topic);
+  forEachMathString(model, repoRoot, ({ kind, topic, file, path, text }) => {
+    const page = pageFor(kind, topic);
     // The browser hands auto-render decoded text, so `&lt;` inside a formula
     // reaches KaTeX as `<`.
     for (const span of extractSpans(decodeEntities(text)).spans) {
       const displayMode = span.open === '$$' || span.open === '\\[';
       const key = (displayMode ? 'D' : 'I') + span.body;
-      let errors = page.cache.get(key);
-      if (errors === undefined) {
-        errors = mathmlArityErrors(span.body, { macros: page.macros, displayMode }) || [];
-        page.cache.set(key, errors);
+      let result = page.cache.get(key);
+      if (result === undefined) {
+        result = analyse(span.body, { macros: page.macros, displayMode });
+        page.cache.set(key, result);
       }
-      if (errors.length) findings.push({ file, path, open: span.open, tex: span.body.trim(), close: span.close, errors, rewrite: rewriteFor(errors) });
+      const where = { file, path, open: span.open, tex: span.body.trim(), close: span.close };
+      if (result.parseError) findings.push({ ...where, rewrite: `KaTeX cannot typeset it: ${result.parseError}` });
+      else if (result.arity.length) findings.push({ ...where, errors: result.arity, rewrite: rewriteFor(result.arity) });
     }
   });
   return findings;

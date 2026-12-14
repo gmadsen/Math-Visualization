@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// ABOUTME: Unit test for scripts/lib/katex-mathml.mjs, the gate against KaTeX MathML that Firefox rejects: which
-// ABOUTME: formulas it flags, which it passes, and that it reaches widget params and unrendered quiz tiers.
+// ABOUTME: Unit test for scripts/lib/katex-mathml.mjs, the gate against formulas KaTeX cannot typeset and MathML Firefox
+// ABOUTME: rejects: which formulas it flags, which it passes, and that it reaches widget params and unrendered quiz tiers.
 
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { mathmlArityErrors, checkMathStrings } from './lib/katex-mathml.mjs';
+import { mathmlArityErrors, katexParseError, checkMathStrings } from './lib/katex-mathml.mjs';
 
 let failures = 0;
 function eq(name, got, expected) {
@@ -29,7 +29,17 @@ eq('\\mathrm label is valid', kinds('\\lambda_{\\mathrm{max}}'), []);
 eq('\\mathrm under an accent is valid', kinds('\\widehat{\\mathrm{deg}}'), []);
 eq('operator with its own limits is valid', kinds('\\max_x f(x)'), []);
 eq('operator applied inside a script is valid', kinds('e^{\\sin x}'), []);
-eq('unparseable formula is left to the other gates', mathmlArityErrors('\\frac{1}{'), null);
+eq('unparseable formula has no arity verdict', mathmlArityErrors('\\frac{1}{'), null);
+
+// Under the pages' throwOnError:false an undefined control sequence is not an
+// error badge: KaTeX draws its name in red inside the formula, which is why no
+// load-time browser check saw `\dddot` (KaTeX 0.16.11 does not define it).
+const parses = (tex, macros) => katexParseError(tex, { macros }) === null;
+eq('undefined control sequence is a parse error', parses('(\\dot\\gamma\\times\\ddot\\gamma)\\cdot\\dddot\\gamma'), false);
+eq('a page macro defines it', parses('\\dddot\\gamma', { '\\dddot': '\\overset{\\cdotp\\cdotp\\cdotp}{#1}' }), true);
+eq('\\mbox is not a KaTeX command', parses('\\mathtt{G\\mbox{-}A}'), false);
+eq('message names the command', /Undefined control sequence: \\Sha/.test(katexParseError('\\Sha')), true);
+eq('valid formula parses', parses('\\int_0^1 x\\,dx'), true);
 
 // The walk: a fixture repo with one topic whose bad formulas sit where no
 // load-time browser check looks (a widget param, an expert quiz tier), plus
@@ -42,7 +52,7 @@ try {
     katexMacros: { '\\Aut': '\\operatorname{Aut}' },
     hero: '<section class="hero"><h1>Demo</h1></section>',
     sections: [{ id: 's', blocks: [
-      { type: 'raw', html: '<p>$a &lt; \\underline{\\Aut}(E)$ and $\\sigma_{\\mathrm{max}}$</p>' },
+      { type: 'raw', html: '<p>$a &lt; \\underline{\\Aut}(E)$ and $\\sigma_{\\mathrm{max}}$ and $\\Aut(\\dddot x)$</p>' },
       { type: 'widget', slug: 'x', params: { widgetId: 'w', title: 'Bound $|u|\\le u_{\\max}$',
         bodyScript: "el.textContent = '$t_{\\\\min}$';" } },
     ] }],
@@ -50,7 +60,7 @@ try {
   const model = {
     topicIds: ['demo'],
     quizBanks: new Map([['demo', { quizzes: { c: {
-      questions: [{ type: 'mcq', q: 'Fine: $\\pi_{\\mathrm{min}}$', choices: ['$1$'], explain: '' }],
+      questions: [{ type: 'mcq', q: 'Fine: $\\pi_{\\mathrm{min}}$', choices: ['$1$'], explain: 'Not on a quiz: $\\Aut(E)$' }],
       expert: [{ type: 'mcq', q: 'Which?', choices: ['$$\\lambda_{\\max}$$', '$0$'], explain: '' }],
     } } }]]),
     concepts: new Map([['c', { id: 'c', topic: 'demo', blurb: 'Uses $\\widehat{\\deg}$.' }]]),
@@ -59,9 +69,12 @@ try {
   const got = checkMathStrings(model, root).map((f) => `${f.file} ${f.path} ${f.tex} → ${f.rewrite}`);
   eq('walk finds each bad formula with its file, path and rewrite', got.sort(), [
     'concepts/demo.json concepts[c].blurb \\widehat{\\deg} → write \\mathrm{deg} for the operator name deg',
+    'content/demo.json sections[0].blocks[0].html \\Aut(\\dddot x) → KaTeX cannot typeset it: Undefined control sequence: \\dddot',
     'content/demo.json sections[0].blocks[0].html a < \\underline{\\Aut}(E) → write \\mathrm{Aut} for the operator name Aut',
     'content/demo.json sections[0].blocks[1].params.title |u|\\le u_{\\max} → write \\mathrm{max} for the operator name max',
     'quizzes/demo.json quizzes.c.expert[0].choices[0] \\lambda_{\\max} → write \\mathrm{max} for the operator name max',
+    // js/quiz.js typesets with no macros at all, so a page macro is undefined there.
+    'quizzes/demo.json quizzes.c.questions[0].explain \\Aut(E) → KaTeX cannot typeset it: Undefined control sequence: \\Aut',
   ]);
 } finally {
   rmSync(root, { recursive: true, force: true });

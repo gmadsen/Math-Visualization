@@ -145,6 +145,8 @@ const STEPS = [
     extraArgs: ['--strict'] },
   // Firefox rejects the MathML KaTeX writes for an operator name that is a
   // whole subscript or accent (`\lambda_{\max}`); Chromium says nothing.
+  // Also fails on a formula KaTeX cannot typeset at all, which the pages
+  // (throwOnError:false) draw as the command's name in red.
   // Renders every formula, quiz tiers and widget params included (~6 s).
   { name: 'katex-mathml', script: 'validate-katex-mathml.mjs',  fix: false },
   // Strict gate against regression: any inline `<div class="widget">` in
