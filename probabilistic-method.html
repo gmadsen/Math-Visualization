@@ -632,19 +632,22 @@ then $\mathbb{P}\!\left(\bigcap_{i=1}^m \bar A_i\right) > 0$.</div>
   function render(){
     while(svg.firstChild) svg.removeChild(svg.firstChild);
     const k = +kSlider.value;
-    const d = +dSlider.value;
+    let d = +dSlider.value;
     kDisp.textContent = k;
     dDisp.textContent = d;
     // adapt d slider max to ~5 * 2^k / (e*k)
     const dCrit = Math.pow(2, k) / (Math.E * k) - 1;
     const dMax = Math.max(20, Math.ceil(2.5 * Math.max(dCrit, 1)));
     dSlider.max = dMax;
+    // Lowering max clamps the slider; read d again so the marker stays on the plot.
+    d = +dSlider.value; dDisp.textContent = d;
 
     const W=720,H=240,ml=60,mr=20,mt=20,mb=40;
     const plotW=W-ml-mr, plotH=H-mt-mb;
     function X(v){ return ml + v / dMax * plotW; }
     function Y(lp){
-      const lpMin = -2*Math.LN2 - k*Math.LN2;       // a bit below 2^{-k}
+      // a bit below 2^{-k}, and below the curve's right end (for small k it is lower than 2^{-k})
+      const lpMin = Math.min(-2*Math.LN2 - k*Math.LN2, -Math.log(Math.E * (dMax+1)) - 0.6);
       const lpMax = 2;                                // a bit above 1
       return mt + plotH - (lp - lpMin) / (lpMax - lpMin) * plotH;
     }
@@ -934,7 +937,9 @@ then $\mathbb{P}\!\left(\bigcap_{i=1}^m \bar A_i\right) > 0$.</div>
     const labels = ['Markov', 'Chebyshev', 'Hoeffding', 'true tail'];
     const vals = [markov, cheby, hoeff, exact];
     const cols = ['var(--violet)','var(--pink)','var(--green)','var(--cyan)'];
-    const W=720,H=240,ml=140,mr=20,mt=20,mb=30;
+    // Right margin holds the value label of a bar at full length.
+    const W=720,H=240,ml=140,mr=100,mt=20,mb=30;
+    const sup = n => String(n).split('').map(c => c === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]).join('');
     const plotW=W-ml-mr, plotH=H-mt-mb;
     svg.appendChild(SVG('rect',{x:ml,y:mt,width:plotW,height:plotH,fill:'var(--bg)',stroke:'var(--line)'}));
     // log-scale: show -log10(bound), clipped to [0, 60]
@@ -953,12 +958,12 @@ then $\mathbb{P}\!\left(\bigcap_{i=1}^m \bar A_i\right) > 0$.</div>
       svg.appendChild(lab);
       const vlab = SVG('text',{x:ml+W_(v)+6,y:y+(rowH-12)/2+4,'font-size':11,fill:'var(--ink)'});
       const lg = Math.log10(Math.max(v, 1e-60));
-      vlab.textContent = v < 1e-3 ? `≈ 10^(${lg.toFixed(1)})` : v.toFixed(4);
+      vlab.textContent = v < 1e-3 ? `≈ 10${sup(Math.round(lg))}` : v.toFixed(4);
       svg.appendChild(vlab);
     });
     // axis label
     const xlab = SVG('text',{x:ml+plotW/2,y:H-6,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});
-    xlab.textContent = `bar length ∝ −log₁₀(bound), capped at 10^(−${maxLog})`;
+    xlab.textContent = `bar length ∝ −log₁₀(bound), capped at 10${sup(-maxLog)}`;
     svg.appendChild(xlab);
     out.textContent =
       `n = ${n}, t = ${t.toFixed(1)} (deviation t/n = ${tFrac.toFixed(2)})\n` +

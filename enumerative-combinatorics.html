@@ -729,7 +729,9 @@ window.MVKatexMacros={
     const n = +nIn.value;
     nDisp.textContent = n;
     if(totalSize(lambda) !== n){ lambda = fitToN(lambda.slice(), n); }
-    const W = 720, H = 320, cell = 36, padL = 60, padT = 30;
+    // Cells shrink when there are many rows (up to 10 for λ = 1ⁿ), so the tallest diagram still fits the frame.
+    const W = 720, H = 320, padL = 60, padT = 30;
+    const cell = Math.min(36, Math.floor((H - padT - 6) / Math.max(1, lambda.length)));
     const colours = ["var(--yellow)", "var(--cyan)", "var(--pink)", "var(--violet)", "var(--green)"];
     lambda.forEach((part, i) => {
       const colour = colours[i % colours.length];
