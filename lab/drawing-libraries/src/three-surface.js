@@ -15,7 +15,7 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setClearColor(0x000000, 0);
 host.prepend(renderer.domElement);
 renderer.domElement.setAttribute('role', 'img');
-renderer.domElement.setAttribute('aria-label', 'Gaussian curvature heatmap; Shift and the arrow keys rotate it');
+renderer.domElement.setAttribute('aria-label', 'Gaussian curvature heatmap; Shift and the arrow keys rotate it, Enter picks the point under the centre cross');
 renderer.domElement.tabIndex = 0;
 
 const scene = new THREE.Scene();
@@ -83,6 +83,7 @@ function build() {
 
 function theme() {
   wireMat.color.set(window.Lab.color('--line'));
+  marker.material.color.set(window.Lab.color('--yellow'));
   grey.color.set(window.Lab.color('--panel2'));
   render();
 }
@@ -103,10 +104,11 @@ function resize() {
 }
 function render() { renderer.render(scene, camera); }
 
-// What the crosshair at the centre of the view is on: the reader's answer.
+// The surface point under a screen point (normalised device coordinates; the centre cross is (0, 0)).
 const ray = new THREE.Raycaster();
-function aimed() {
-  ray.setFromCamera(new THREE.Vector2(0, 0), camera);
+let chosen = null;
+function aimed(ndc) {
+  ray.setFromCamera(ndc, camera);
   const hit = ray.intersectObject(mesh)[0];
   if (!hit) return null;
   const vs = mesh.userData.verts, f = hit.face;
@@ -115,7 +117,26 @@ function aimed() {
 }
 
 controls.addEventListener('change', render);
-controls.addEventListener('end', () => { const v = aimed(); if (current && !current.revealed && v) current.commit(v); });
+// The answer is a point on the surface: a click or tap that did not rotate picks it; Enter picks the point under
+// the centre cross (the keyboard path, after Shift + arrows).
+function choosePoint(ndc) {
+  const v = aimed(ndc);
+  if (!v || !current || current.revealed) return;
+  chosen = v;
+  marker.position.set(...v.P); marker.visible = true; render();
+  current.commit(v);
+}
+const marker = new THREE.Mesh(new THREE.SphereGeometry(0.045, 16, 12), new THREE.MeshBasicMaterial());
+marker.visible = false;
+scene.add(marker);
+let down = null;
+renderer.domElement.addEventListener('pointerdown', (e) => { down = [e.clientX, e.clientY]; });
+renderer.domElement.addEventListener('pointerup', (e) => {
+  if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 4) return;
+  const r = renderer.domElement.getBoundingClientRect();
+  choosePoint(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1));
+});
+renderer.domElement.addEventListener('keydown', (e) => { if (e.key === 'Enter') choosePoint(new THREE.Vector2(0, 0)); });
 pick.addEventListener('change', () => { build(); if (current) current.reset(); render(); });
 window.Lab.onTheme(theme);
 new ResizeObserver(resize).observe(host);
@@ -124,15 +145,16 @@ new ResizeObserver(resize).observe(host);
 // controls' 'end' event) and sets it (camera home and grey material on
 // "ask again"); OrbitControls needed nothing patched.
 current = window.MVTeach.commit('#kh-teach', {
-  prompt: 'The colours are hidden. Rotate the surface until the cross sits on a point where you think K < 0, then check.',
-  commitHint: 'Drag (or Shift + arrow keys) to rotate; your answer is the point under the cross.',
+  prompt: 'The colours are hidden. Pick a point where you think K < 0, then check.',
+  commitHint: 'Drag to rotate; click or tap the surface to pick a point (keyboard: Shift + arrows rotate, Enter picks the point under the cross).',
   describe: (v) => `You chose the point (u, v) = (${v.u.toFixed(2)}, ${v.v.toFixed(2)}).`,
-  answer: () => aimed(),
+  // The answer is K at the reader's point, evaluated from the surface's curvature function when revealed.
+  answer: () => chosen && { ...chosen, K: SURF[pick.value].K(chosen.u, chosen.v) },
   same: (a, mine) => !!a && a.K < 0 && mine && mine.K < 0,
-  explain: (a) => a ? `At the point under the cross K = ${a.K.toFixed(3)} (${a.K < 0 ? 'negative' : a.K > 0 ? 'positive' : 'zero'}). The colours now show the sign everywhere: pink K < 0, white K = 0, green K > 0.`
-    : 'The cross is not on the surface.',
+  explain: (a) => a ? `At your point K = ${a.K.toFixed(3)} (${a.K < 0 ? 'negative' : a.K > 0 ? 'positive' : 'zero'}). The colours now show the sign everywhere: pink K < 0, white K = 0, green K > 0.`
+    : 'That point is no longer on the surface in this view: pick again.',
   onReveal: () => { mesh.material = material; render(); },
-  onHide: () => { mesh.material = grey; camera.position.copy(HOME); build(); render(); },
+  onHide: () => { mesh.material = grey; marker.visible = false; chosen = null; camera.position.copy(HOME); build(); render(); },
 });
 build();
 theme();

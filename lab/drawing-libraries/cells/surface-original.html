@@ -10,7 +10,6 @@
 <link rel="stylesheet" href="../../../css/theme-light.css">
 <script src="../../../js/katex-select.js"></script>
 <script src="../../../js/widget-state-url.js"></script>
-<script src="../../../js/figure-fit.js"></script>
 <script src="../../../js/page-helpers.js"></script>
 <script src="../../../js/page-helpers-3d.js"></script>
 <style>
@@ -75,5 +74,142 @@ function drawArrow(svg, p1, p2, opts={}){
   <svg id="kh-svg" viewBox="-240 -180 480 360" width="100%" style="max-width:640px;height:auto" role="group" aria-label="Gaussian curvature heatmap"></svg>
   <div class="readout" id="kh-out"></div>
 </div>
+<script>
+/* ========================== §5 Curvature heatmap ========================== */
+(function(){
+  const svg = $('#kh-svg'), pick = $('#kh-pick'), out = $('#kh-out');
+  const SURF = {
+    sphere: {
+      uMin:0.05, uMax:Math.PI-0.05, vMin:0, vMax:2*Math.PI,
+      x: (u,v) => [Math.sin(u)*Math.cos(v), Math.sin(u)*Math.sin(v), Math.cos(u)],
+      K: (u,v) => 1,
+      label:'sphere: K = 1/R² = 1 (R=1)'
+    },
+    plane: {
+      uMin:-1, uMax:1, vMin:-1, vMax:1,
+      x: (u,v) => [u, v, 0],
+      K: (u,v) => 0,
+      label:'plane: K = 0'
+    },
+    cylinder: {
+      uMin:0, uMax:2*Math.PI, vMin:-1.2, vMax:1.2,
+      x: (u,v) => [Math.cos(u), Math.sin(u), v],
+      K: (u,v) => 0,
+      label:'cylinder: K = 0 (developable)'
+    },
+    torus: {
+      uMin:0, uMax:2*Math.PI, vMin:0, vMax:2*Math.PI,
+      x: (u,v) => { const R=1, r=0.4;
+        return [(R+r*Math.cos(v))*Math.cos(u), (R+r*Math.cos(v))*Math.sin(u), r*Math.sin(v)];},
+      K: (u,v) => {
+        const R=1, r=0.4;
+        return Math.cos(v)/(r*(R+r*Math.cos(v)));
+      },
+      label:'torus: K = cos v / (r(R+r cos v)) — mixed sign'
+    },
+    saddle: {
+      uMin:-1, uMax:1, vMin:-1, vMax:1,
+      x: (u,v) => [u, v, u*u - v*v],
+      K: (u,v) => -4/Math.pow(1 + 4*u*u + 4*v*v, 2),
+      label:'saddle z = x² − y²: K < 0'
+    },
+    hyp: {
+      uMin:-1, uMax:1, vMin:0, vMax:2*Math.PI,
+      x: (u,v) => [Math.cosh(u)*Math.cos(v), Math.cosh(u)*Math.sin(v), Math.sinh(u)],
+      K: (u,v) => -1/Math.pow(Math.cosh(2*u), 2),
+      label:'hyperboloid (1-sheet): K < 0'
+    },
+    pseudo: {
+      uMin:0.4, uMax:2.0, vMin:0, vMax:2*Math.PI,
+      x: (u,v) => { const s=1/Math.cosh(u); return [s*Math.cos(v), s*Math.sin(v), u - Math.tanh(u)]; },
+      K: (u,v) => -1,
+      label:'pseudosphere: K = −1 identically'
+    },
+    ellipsoid: {
+      uMin:0.05, uMax:Math.PI-0.05, vMin:0, vMax:2*Math.PI,
+      x: (u,v) => [1.5*Math.sin(u)*Math.cos(v), Math.sin(u)*Math.sin(v), 0.7*Math.cos(u)],
+      K: (u,v) => {
+        const a=1.5, b=1, c=0.7;
+        const s=Math.sin(u), cu=Math.cos(u);
+        const num = a*a*b*b*c*c;
+        const den = Math.pow(a*a*b*b*cu*cu + c*c*(b*b*Math.cos(v)*Math.cos(v) + a*a*Math.sin(v)*Math.sin(v))*s*s, 2);
+        return num/den;
+      },
+      label:'ellipsoid: K > 0 everywhere, non-constant'
+    }
+  };
+
+  function draw(){
+    svg.innerHTML='';
+    const key = pick.value; const S = SURF[key];
+    // decimate mesh during drag for responsiveness; full mesh at rest
+    const NU = view.dragging ? 14 : 28;
+    const NV = view.dragging ? 20 : 40;
+    const verts = [];
+    for(let i=0;i<=NU;i++){
+      const row=[];
+      for(let j=0;j<=NV;j++){
+        const uu = S.uMin + (S.uMax-S.uMin)*i/NU;
+        const vv = S.vMin + (S.vMax-S.vMin)*j/NV;
+        const P = S.x(uu,vv);
+        const pp = proj3(P, view.yaw, view.pitch);
+        row.push({P,pp,u:uu,v:vv,K:S.K(uu,vv)});
+      }
+      verts.push(row);
+    }
+    // bbox
+    let xmin=Infinity,xmax=-Infinity,ymin=Infinity,ymax=-Infinity;
+    for(const row of verts) for(const {pp} of row){
+      xmin=Math.min(xmin,pp[0]); xmax=Math.max(xmax,pp[0]);
+      ymin=Math.min(ymin,pp[1]); ymax=Math.max(ymax,pp[1]);
+    }
+    const pad=0.15; xmin-=pad;xmax+=pad;ymin-=pad;ymax+=pad;
+    const scale = Math.min(420/(xmax-xmin), 320/(ymax-ymin));
+    const sx = x => (x - (xmin+xmax)/2)*scale;
+    const sy = y => -(y - (ymin+ymax)/2)*scale;
+
+    // normalize K range
+    let Kabs = 0;
+    for(const row of verts) for(const {K} of row) if(isFinite(K)) Kabs = Math.max(Kabs, Math.abs(K));
+    if(Kabs<1e-6) Kabs = 1;
+
+    const quads=[];
+    for(let i=0;i<NU;i++) for(let j=0;j<NV;j++){
+      const a=verts[i][j], b=verts[i+1][j], c=verts[i+1][j+1], d=verts[i][j+1];
+      const zavg=(a.pp[2]+b.pp[2]+c.pp[2]+d.pp[2])/4;
+      const Kavg=(a.K+b.K+c.K+d.K)/4;
+      quads.push({a,b,c,d,zavg,Kavg});
+    }
+    quads.sort((x,y)=>x.zavg-y.zavg);
+    for(const q of quads){
+      const pts=[q.a.pp,q.b.pp,q.c.pp,q.d.pp].map(p=>sx(p[0])+','+sy(p[1])).join(' ');
+      svg.appendChild(SVG('polygon',{
+        points:pts, fill:curvColor(q.Kavg/Kabs),
+        stroke:'#2a3242','stroke-width':0.3,'stroke-opacity':0.5
+      }));
+    }
+    // legend — anchored in the viewBox bottom-left, not in data coords
+    const lg = SVG('g',{transform:'translate(-230,155)'});
+    const grad = `linearGradient-kh-${Math.random().toString(36).slice(2,6)}`;
+    const defs = SVG('defs');
+    const lgrad = SVG('linearGradient',{id:grad, x1:0,y1:0,x2:1,y2:0});
+    lgrad.appendChild(SVG('stop',{offset:'0%','stop-color':curvColor(-1)}));
+    lgrad.appendChild(SVG('stop',{offset:'50%','stop-color':curvColor(0)}));
+    lgrad.appendChild(SVG('stop',{offset:'100%','stop-color':curvColor(1)}));
+    defs.appendChild(lgrad); svg.appendChild(defs);
+    lg.appendChild(SVG('rect',{x:0,y:0,width:120,height:10,fill:`url(#${grad})`,stroke:'var(--line)'}));
+    const t1 = SVG('text',{x:0,y:24,'font-size':10,fill:'var(--mute)'});   t1.textContent = 'K < 0';
+    const t2 = SVG('text',{x:120,y:24,'text-anchor':'end','font-size':10,fill:'var(--mute)'}); t2.textContent = 'K > 0';
+    const t3 = SVG('text',{x:60,y:24,'text-anchor':'middle','font-size':10,fill:'var(--mute)'}); t3.textContent = 'K = 0';
+    lg.appendChild(t1); lg.appendChild(t2); lg.appendChild(t3);
+    svg.appendChild(lg);
+
+    out.textContent = `${S.label}\nmax |K| on the mesh: ${Kabs.toFixed(4)}\nyaw ${view.yaw.toFixed(2)} · pitch ${view.pitch.toFixed(2)} — drag to rotate`;
+  }
+  const view = make3DDraggable(svg, draw, { yaw: 0.75, pitch: 0.55 });
+  pick.addEventListener('change',draw);
+  draw();
+})();
+</script>
 </body>
 </html>

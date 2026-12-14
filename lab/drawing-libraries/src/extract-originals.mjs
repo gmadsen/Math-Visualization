@@ -19,13 +19,15 @@ const SPECS = [
   { out: 'plot-original.html', topic: 'real-analysis', widget: 'w-mvt' },
   { out: 'hist-original.html', topic: 'probability-theory', widget: 'w-dml' },
   { out: 'graph-original.html', topic: 'category-theory', widget: 'w-cat' },
-  { out: 'surface-original.html', topic: 'differential-geometry', widget: 'w-khm' },
+  { out: 'surface-original.html', topic: 'differential-geometry', widget: 'w-khm', looseScript: '§5 Curvature heatmap' },
   { out: 'cd-original.html', topic: 'elementary-topos-theory', raw: '\\begin{array}{ccc} S & \\to & 1', paragraph: true },
 ];
 
 // The page's own stylesheets and widget runtimes, as the template links them;
-// navigation, quiz, sidetoc and the like are left out, and so is the CDN KaTeX.
-const KEEP = /^\.\/(css\/(topic|theme-light|widget-[a-z-]+)\.css|js\/(page-helpers(-3d)?|widget-[a-z-]+|figure-fit|katex-select)\.js)$/;
+// navigation, quiz, sidetoc and the like are left out, and so is the CDN KaTeX. So is js/figure-fit.js: it switches
+// on below 700 px of viewport, and a lab cell (an iframe about 690 px wide) would get the phone layout, not the
+// desktop one a topic page shows.
+const KEEP = /^\.\/(css\/(topic|theme-light|widget-[a-z-]+)\.css|js\/(page-helpers(-3d)?|widget-[a-z-]+|katex-select)\.js)$/;
 
 for (const spec of SPECS) {
   const doc = JSON.parse(readFileSync(join(repo, 'content', `${spec.topic}.json`), 'utf8'));
@@ -38,6 +40,15 @@ for (const spec of SPECS) {
       (r.block.type === 'widget-script' && r.block.ref === spec.widget)));
     if (!parts.length) throw new Error(`${spec.topic}: no widget ${spec.widget}`);
     body = parts.map((r) => r.render).join('\n');
+    // Some widgets are driven from a page-level <script> that holds several widgets' code, one banner-commented
+    // section each; take just this widget's section.
+    if (spec.looseScript) {
+      const raw = ranges.find((x) => x.kind === 'block' && x.block.type === 'raw' && x.render.includes(spec.looseScript)).render;
+      const i = raw.lastIndexOf('/*', raw.indexOf(spec.looseScript));
+      const end = raw.indexOf('/* ====', raw.indexOf('*/', i) + 2);
+      const stop = raw.indexOf('</script>', i);
+      body += `\n<script>\n${raw.slice(i, end !== -1 && end < stop ? end : stop)}</script>`;
+    }
   } else {
     const r = ranges.find((x) => x.kind === 'block' && x.block.type === 'raw' && x.render.includes(spec.raw));
     if (!r) throw new Error(`${spec.topic}: no raw block containing ${spec.raw}`);

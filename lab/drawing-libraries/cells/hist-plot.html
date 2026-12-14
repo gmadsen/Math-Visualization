@@ -40,6 +40,8 @@
   // redraw is the whole update. Colours are passed as var(--token) and land
   // in fill/stroke attributes unparsed.
   function draw(n) {
+    // An iframe not yet laid out reports width 0; Plot would emit negative sizes.
+    if (!fig.clientWidth) return;
     const bars = DML.bars(n);
     const svg = Plot.plot({
       width: fig.clientWidth, height: Math.round(fig.clientWidth * 0.5), marginLeft: 44,
