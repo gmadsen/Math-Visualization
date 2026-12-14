@@ -2070,7 +2070,6 @@ function euler(n){let c=0;for(let i=1;i<n;i++) if(gcd(i,n)===1) c++;return c}
   <div class="row">
     <label for="sy-n">|G| = n =</label>
     <input type="number" id="sy-n" value="30" min="2" max="200" step="1" style="width:100px">
-    <button id="sy-go">compute</button>
     <span class="small" id="sy-fact"></span>
   </div>
   <div id="sy-out"></div>
@@ -2100,7 +2099,7 @@ function euler(n){let c=0;for(let i=1;i<n;i++) if(gcd(i,n)===1) c++;return c}
     return ds.sort((a,b)=>a-b);
   }
 
-  const nIn = $('#sy-n'), btn = $('#sy-go');
+  const nIn = $('#sy-n');
   const fact = $('#sy-fact'), out = $('#sy-out'), ro = $('#sy-readout');
 
   function draw(){
@@ -2143,8 +2142,7 @@ function euler(n){let c=0;for(let i=1;i<n;i++) if(gcd(i,n)===1) c++;return c}
     ro.innerHTML = msg;
   }
 
-  btn.addEventListener('click',draw);
-  nIn.addEventListener('change',draw);
+  nIn.addEventListener('input',draw);
   draw();
 })();
 </script>
@@ -2162,7 +2160,6 @@ function euler(n){let c=0;for(let i=1;i<n;i++) if(gcd(i,n)===1) c++;return c}
   <div class="row">
     <label for="ab-n">n =</label>
     <input type="number" id="ab-n" value="72" min="1" max="1000" step="1" style="width:100px">
-    <button id="ab-go">list</button>
     <span class="small" id="ab-fact"></span>
   </div>
   <div id="ab-out"></div>
@@ -2193,7 +2190,7 @@ function euler(n){let c=0;for(let i=1;i<n;i++) if(gcd(i,n)===1) c++;return c}
     return out;
   }
 
-  const nIn = $('#ab-n'), btn = $('#ab-go');
+  const nIn = $('#ab-n');
   const fact = $('#ab-fact'), out = $('#ab-out'), ro = $('#ab-readout');
 
   function draw(){
@@ -2276,8 +2273,7 @@ function euler(n){let c=0;for(let i=1;i<n;i++) if(gcd(i,n)===1) c++;return c}
     ro.innerHTML = `Count = ${groups.length} = ${counts}.`;
   }
 
-  btn.addEventListener('click',draw);
-  nIn.addEventListener('change',draw);
+  nIn.addEventListener('input',draw);
   draw();
 })();
 </script>
@@ -2296,7 +2292,6 @@ function euler(n){let c=0;for(let i=1;i<n;i++) if(gcd(i,n)===1) c++;return c}
   <div class="row">
     <label for="pi-coef">coefficients:</label>
     <input type="text" id="pi-coef" value="1 0 0 3 3" style="width:260px">
-    <button id="pi-go">test</button>
     <span class="small" id="pi-disp"></span>
   </div>
   <div class="row">
@@ -2423,7 +2418,7 @@ function euler(n){let c=0;for(let i=1;i<n;i++) if(gcd(i,n)===1) c++;return c}
     return roots;
   }
 
-  const coefIn = $('#pi-coef'), btn = $('#pi-go'), disp = $('#pi-disp');
+  const coefIn = $('#pi-coef'), disp = $('#pi-disp');
   const out = $('#pi-out'), ro = $('#pi-readout');
 
   $$('.pibtn').forEach(b=>b.addEventListener('click',()=>{ coefIn.value = b.dataset.c; draw(); }));
@@ -2479,8 +2474,7 @@ function euler(n){let c=0;for(let i=1;i<n;i++) if(gcd(i,n)===1) c++;return c}
     out.innerHTML = html;
   }
 
-  btn.addEventListener('click',draw);
-  coefIn.addEventListener('change',draw);
+  coefIn.addEventListener('input',draw);
   draw();
 })();
 </script>

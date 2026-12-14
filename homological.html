@@ -289,7 +289,7 @@ function zmoduleFromSmith(invariants, extraFree){
       <textarea id="cc-d2" style="width:100%;height:6rem"></textarea>
     </div>
   </div>
-  <div class="row"><button id="cc-go">compute homology</button><span class="small" id="cc-status"></span></div>
+  <div class="row"><span class="small" id="cc-status"></span></div>
   <div class="readout" id="cc-out"></div>
 </div>
 
@@ -396,7 +396,7 @@ function zmoduleFromSmith(invariants, extraFree){
   };
 
   const pick = $('#cc-pick'), d1ta = $('#cc-d1'), d2ta = $('#cc-d2'),
-        go = $('#cc-go'), out = $('#cc-out'), status = $('#cc-status'), dimsDiv = $('#cc-dims');
+        out = $('#cc-out'), status = $('#cc-status'), dimsDiv = $('#cc-dims');
 
   function parseMatrix(str){
     const rows = str.trim().split(/\n+/).map(r=>r.trim()).filter(Boolean);
@@ -483,9 +483,8 @@ function zmoduleFromSmith(invariants, extraFree){
   }
 
   pick.addEventListener('change', ()=>{ loadPreset(pick.value); compute(); });
-  go.addEventListener('click', compute);
-  d1ta.addEventListener('input', ()=>{ pick.value='custom'; });
-  d2ta.addEventListener('input', ()=>{ pick.value='custom'; });
+  d1ta.addEventListener('input', ()=>{ pick.value='custom'; compute(); });
+  d2ta.addEventListener('input', ()=>{ pick.value='custom'; compute(); });
   loadPreset(pick.value);
   compute();
 })();

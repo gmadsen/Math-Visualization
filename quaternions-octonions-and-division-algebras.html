@@ -88,7 +88,6 @@ giving $\mathbb{H}$ the underlying inner-product space $\mathbb{R}^4$. For $q\ne
   <div class="row">
     <label>$p$ = <input type="text" id="qm-p" value="1+2i+0j+1k" size="14"></label>
     <label>$q$ = <input type="text" id="qm-q" value="0+1i+1j+0k" size="14"></label>
-    <button id="qm-go">multiply</button>
     <button id="qm-rand">randomise</button>
   </div>
   <div class="readout" id="qm-out">click <em>multiply</em> to compute.</div>
@@ -149,7 +148,7 @@ giving $\mathbb{H}$ the underlying inner-product space $\mathbb{R}^4$. For $q\ne
       '|p| = ' + np.toFixed(3) + ',  |q| = ' + nq.toFixed(3) + ',  |pq| = ' + npq.toFixed(3) + '\n' +
       '|p||q| = ' + (np*nq).toFixed(3) + '   ✓ multiplicativity holds';
   }
-  document.getElementById('qm-go').addEventListener('click', go);
+  ['qm-p', 'qm-q'].forEach((id) => document.getElementById(id).addEventListener('input', go));
   document.getElementById('qm-rand').addEventListener('click', ()=>{
     const r = ()=> (Math.random()*4-2).toFixed(1);
     document.getElementById('qm-p').value = r()+'+'+r()+'i+'+r()+'j+'+r()+'k';

@@ -263,7 +263,6 @@ $$\underbrace{r + (v-1)\lambda}_{= rk}\;\text{(once)} \quad\text{and}\quad \unde
     <input type="number" id="mols-a1" min="1" max="10" step="1" value="1" style="width:60px">
     <label for="mols-a2">$a_2$</label>
     <input type="number" id="mols-a2" min="1" max="10" step="1" value="2" style="width:60px">
-    <button id="mols-check">check orthogonality</button>
   </div>
   <svg id="mols-svg" viewBox="0 0 620 280" width="620" height="280" role="img" aria-label="Two MOLS"></svg>
   <div class="readout" id="mols-out"></div>
@@ -685,7 +684,7 @@ $$\{1,2,3\}, \{1,4,5\}, \{1,6,7\}, \{2,4,6\}, \{2,5,7\}, \{3,4,7\}, \{3,5,6\},$$
 /* ============================ widget 4: MOLS over F_p ============================ */
 (function(){
   const pSel = $("#mols-p"), a1In = $("#mols-a1"), a2In = $("#mols-a2");
-  const checkBtn = $("#mols-check"), svg = $("#mols-svg"), out = $("#mols-out");
+  const svg = $("#mols-svg"), out = $("#mols-out");
 
   function render(){
     const p = parseInt(pSel.value, 10);
@@ -751,7 +750,6 @@ $$\{1,2,3\}, \{1,4,5\}, \{1,6,7\}, \{2,4,6\}, \{2,5,7\}, \{3,4,7\}, \{3,5,6\},$$
   });
   a1In.addEventListener("input", render);
   a2In.addEventListener("input", render);
-  checkBtn.addEventListener("click", render);
   render();
 })();
 </script>

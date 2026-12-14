@@ -368,7 +368,6 @@ The multiset of degrees $(d_1,d_2,\dots,d_r)$ is the <strong>cycle shape</strong
     <select id="f-poly"></select>
     <label for="f-prime">prime $p$:</label>
     <input id="f-prime" type="number" min="2" max="997" value="7" style="width:5em">
-    <button id="f-go">factor</button>
   </div>
   <div class="readout" id="f-out"></div>
   <div class="row">
@@ -394,7 +393,7 @@ The multiset of degrees $(d_1,d_2,\dots,d_r)$ is the <strong>cycle shape</strong
     sel.appendChild(o);
   });
   sel.value = 2; // x^3 - x - 1
-  const pin = $('#f-prime'), out = $('#f-out'), go = $('#f-go'), quick = $('#f-quick');
+  const pin = $('#f-prime'), out = $('#f-out'), quick = $('#f-quick');
   function run(){
     const P = POLYS[+sel.value];
     const p = Math.max(2, Math.min(997, +pin.value|0));
@@ -430,8 +429,7 @@ The multiset of degrees $(d_1,d_2,\dots,d_r)$ is the <strong>cycle shape</strong
     }
   }
   sel.addEventListener('change', run);
-  go.addEventListener('click', run);
-  pin.addEventListener('change', run);
+  pin.addEventListener('input', run);
   pin.addEventListener('keyup', e=>{ if(e.key==='Enter') run(); });
   run();
 })();

@@ -403,13 +403,10 @@ $$L(\theta_t)-L^\star\ \le\ \big(1-\tfrac{\mu}{\ell}\big)^{t}\,\big(L(\theta_0)-
     <input type="range" id="opt-x" min="-28" max="28" step="1" value="-22">
     <span class="small" id="opt-x-lbl"></span>
   </div>
-  <div class="row">
-    <button id="opt-run">run GD</button>
-  </div>
   <div class="readout" id="opt-out"></div>
 </div><script>
 (function(){
-  const svg=$('#opt-svg'), out=$('#opt-out'), pSl=$('#opt-p'), pL=$('#opt-p-lbl'), xSl=$('#opt-x'), xL=$('#opt-x-lbl'), runBtn=$('#opt-run');
+  const svg=$('#opt-svg'), out=$('#opt-out'), pSl=$('#opt-p'), pL=$('#opt-p-lbl'), xSl=$('#opt-x'), xL=$('#opt-x-lbl');
   const W=640,H=320, padL=44,padR=18,padT=20,padB=36;
   const x0=padL,x1=W-padR,y0=H-padB,y1=padT;
   const A=-3,B=3; // theta domain
@@ -449,7 +446,6 @@ $$L(\theta_t)-L^\star\ \le\ \big(1-\tfrac{\mu}{\ell}\big)^{t}\,\big(L(\theta_0)-
   }
   pSl.addEventListener('input',()=>render());
   xSl.addEventListener('input',()=>render());
-  runBtn.addEventListener('click',()=>render(true));
   render();
 })();
 </script><div class="widget" id="w-gd-flow">
@@ -669,13 +665,10 @@ function decorate(BG){
       <option value="maxmargin">separable class. $\to$ max-margin</option>
     </select>
   </div>
-  <div class="row">
-    <button id="ib-step">GD steps</button>
-  </div>
   <div class="readout" id="ib-out"></div>
 </div><script>
 (function(){
-  const svg=$('#ib-svg'), out=$('#ib-out'), modeSel=$('#ib-mode'), stepBtn=$('#ib-step');
+  const svg=$('#ib-svg'), out=$('#ib-out'), modeSel=$('#ib-mode');
   const W=640,H=340;
   // ---------- view: w-space [-1,5] x [-1,5] mapped to pixels ----------
   const padL=48,padR=18,padT=20,padB=40; const x0=padL,x1=W-padR,y0=H-padB,y1=padT;
@@ -749,7 +742,6 @@ function decorate(BG){
   }
   function render(){ if(modeSel.value==='maxmargin') renderMaxMargin(); else renderMinNorm(); }
   modeSel.addEventListener('change',render);
-  stepBtn.addEventListener('click',render);
   render();
 })();
 </script>

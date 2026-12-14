@@ -611,7 +611,6 @@ Small gap indicates genuine Sato–Tate behavior; CM stays visibly off because o
     </select>
     <label>$N$ <input id="frob-n" type="range" min="300" max="3000" step="100" value="1500"></label>
     <span id="frob-nv" class="small">N = 1500</span>
-    <button id="frob-run">recompute</button>
   </div>
   <div class="readout" id="frob-out"></div>
   <p class="small">Blue bars: empirical density of $\theta_p$ over good primes $p\le N$, with $B=20$ uniform bins on $[0,\pi]$. Pink curve: Sato–Tate density $(2/\pi)\sin^2\theta$. Supersingular primes (those with $a_p=0$, $\theta_p=\pi/2$) are listed in the readout; the $\chi^2$ score uses bin midpoints $\theta_k$ and reports $\sum_k (o_k - e_k)^2 / e_k$ on the densities, which should drift to $0$ as $N\to\infty$ for non-CM curves and stay large for CM.</p>
@@ -620,7 +619,7 @@ Small gap indicates genuine Sato–Tate behavior; CM stays visibly off because o
 <script>
 (function(){
   const svg=$('#frob-svg'), sel=$('#frob-curve'), nSl=$('#frob-n'),
-        nv=$('#frob-nv'), run=$('#frob-run'), out=$('#frob-out');
+        nv=$('#frob-nv'), out=$('#frob-out');
   // curves: [A, B, label]
   const CURVES = [
     {A:-1, B:1, lbl:'y² = x³ − x + 1', cm:false},
@@ -754,7 +753,6 @@ Small gap indicates genuine Sato–Tate behavior; CM stays visibly off because o
   }
   sel.addEventListener('change', render);
   nSl.addEventListener('input', render);
-  run.addEventListener('click', render);
   render();
 })();
 </script>

@@ -104,7 +104,6 @@ $$H^1(\Gal(L/K),L^\times)\;=\;1.$$
       <option value="-1,0,1">$-1$</option>
       <option value="2,0,1">$2$ (norm 4 — not a cocycle!)</option>
     </select>
-    <button id="coc-go">test &amp; trivialise</button>
   </div>
   <div class="readout" id="coc-out">…</div>
   <div class="row"><span class="small">Hilbert 90: every norm-one $\beta$ has the form $\sigma(\alpha)/\alpha$. Take $\alpha=1/(1+\beta)$ (when $1+\beta\ne 0$); since $\sigma(\beta)=\bar\beta=\beta^{-1}$, $\sigma(1+\beta)=(1+\beta)/\beta$, so $\sigma(\alpha)/\alpha=\beta$. Up to a positive real scale this is $\alpha=(c+a)-bi$. The readout displays the witness and verifies the trivialisation, confirming $H^1=1$.</span></div>
@@ -261,7 +260,6 @@ $$x^n=a,\qquad y^n=b,\qquad yx=\zeta_n\,xy,$$
     <input id="br-a" type="number" value="-1" size="4">
     <label for="br-b">$b=$</label>
     <input id="br-b" type="number" value="-1" size="4">
-    <button id="br-go">compute $[(a,b)_n]$</button>
   </div>
   <div class="readout" id="br-out">…</div>
   <div class="row"><span class="small">Over $\mathbb{R}$: $(a,b)_2 = \mathbb{H}$ (quaternions) iff $a,b<0$, else split. Over $\mathbb{Q}_p$ for odd $p$: the Hilbert symbol $(a,b)_p$ takes values in $\{0,1/2\}\subset\mathbb{Q}/\mathbb{Z}$; reciprocity globalises to $\sum_v(a,b)_v=0$.</span></div>
@@ -352,7 +350,6 @@ $$\langle\alpha,(P_v)\rangle\;=\;\sum_v\mathrm{inv}_v\,\alpha(P_v)\;\in\;\mathbb
       <option value="reichardt">Reichardt: $X^4 - 17 = 2Y^2$</option>
       <option value="quartic">Quartic with Brauer–Manin obstruction</option>
     </select>
-    <button id="app-go">show local invariants</button>
   </div>
   <svg id="app-svg" viewBox="0 0 720 240" width="720" height="240" role="img" aria-label="Hasse-principle counterexample local invariants"></svg>
   <div class="readout" id="app-out">…</div>
@@ -373,7 +370,7 @@ $$0\;\to\;E(K)/nE(K)\;\to\;\mathrm{Sel}_n(E/K)\;\to\;\mathrm{III}(E/K)[n]\;\to\;
 <script>
 /* =============================== SECTION 1: 1-cocycles =============================== */
 (function(){
-  const sel = $("#coc-pick"), out = $("#coc-out"), go = $("#coc-go");
+  const sel = $("#coc-pick"), out = $("#coc-out");
   if(!sel) return;
   function compute(){
     const [a,b,c] = sel.value.split(",").map(Number);
@@ -410,7 +407,6 @@ $$0\;\to\;E(K)/nE(K)\;\to\;\mathrm{Sel}_n(E/K)\;\to\;\mathrm{III}(E/K)[n]\;\to\;
     lines.push(ok ? "matches beta -- so [varphi] = 0 in H^1, confirming Hilbert 90." : "mismatch (numerical) -- check inputs.");
     out.textContent = lines.join("\n");
   }
-  go.addEventListener("click", compute);
   sel.addEventListener("change", compute);
   compute();
 })();
@@ -537,7 +533,7 @@ $$0\;\to\;E(K)/nE(K)\;\to\;\mathrm{Sel}_n(E/K)\;\to\;\mathrm{III}(E/K)[n]\;\to\;
 /* =============================== SECTION 4: cyclic algebras =============================== */
 (function(){
   const fSel = $("#br-field"), nSel = $("#br-n");
-  const aIn = $("#br-a"), bIn = $("#br-b"), out = $("#br-out"), go = $("#br-go");
+  const aIn = $("#br-a"), bIn = $("#br-b"), out = $("#br-out");
   if(!fSel) return;
 
   function legendre(u, p){
@@ -601,7 +597,6 @@ $$0\;\to\;E(K)/nE(K)\;\to\;\mathrm{Sel}_n(E/K)\;\to\;\mathrm{III}(E/K)[n]\;\to\;
     }
     out.textContent = lines.join("\n");
   }
-  go.addEventListener("click", compute);
   fSel.addEventListener("change", compute);
   nSel.addEventListener("change", compute);
   aIn.addEventListener("input", compute);
@@ -679,7 +674,7 @@ $$0\;\to\;E(K)/nE(K)\;\to\;\mathrm{Sel}_n(E/K)\;\to\;\mathrm{III}(E/K)[n]\;\to\;
 <script>
 /* =============================== SECTION 6: Hasse / Brauer-Manin =============================== */
 (function(){
-  const svg = $("#app-svg"), sel = $("#app-pick"), out = $("#app-out"), go = $("#app-go");
+  const svg = $("#app-svg"), sel = $("#app-pick"), out = $("#app-out");
   if(!svg) return;
   const data = {
     cassels: {
@@ -765,7 +760,6 @@ $$0\;\to\;E(K)/nE(K)\;\to\;\mathrm{Sel}_n(E/K)\;\to\;\mathrm{III}(E/K)[n]\;\to\;
     svg.appendChild(ssum);
     out.textContent = `${d.story}\n\n${d.reason}`;
   }
-  go.addEventListener("click", render);
   sel.addEventListener("change", render);
   render();
 })();

@@ -274,14 +274,13 @@ $$ a^{(p-1)/2} \equiv \left(\frac{a}{p}\right) \pmod p. $$</div>
   <div class="row">
     <label for="eu-a">$a =$</label><input id="eu-a" type="number" value="5" style="width:5em">
     <label for="eu-p">$p =$</label><input id="eu-p" type="number" value="41" style="width:6em">
-    <button id="eu-go">compute</button>
   </div>
   <div class="readout" id="eu-out"></div>
 </div>
 
 <script>
 (function(){
-  const aI = $('#eu-a'), pI = $('#eu-p'), go = $('#eu-go'), out = $('#eu-out');
+  const aI = $('#eu-a'), pI = $('#eu-p'), out = $('#eu-out');
   function run(){
     const a = parseInt(aI.value), p = parseInt(pI.value);
     if(!Number.isFinite(a) || !Number.isFinite(p)){ out.textContent='enter integers'; return; }
@@ -311,8 +310,7 @@ $$ a^{(p-1)/2} \equiv \left(\frac{a}{p}\right) \pmod p. $$</div>
     lines.push(`(${a}/${p}) = ${sym>0?'+1':(sym<0?'-1':0)}   →  ${a} ${sym>0?'IS':'is NOT'} a QR mod ${p}`);
     out.textContent = lines.join('\n');
   }
-  go.addEventListener('click', run);
-  aI.addEventListener('change', run); pI.addEventListener('change', run);
+  aI.addEventListener('input', run); pI.addEventListener('input', run);
   run();
 })();
 </script><!-- backlinks-auto-begin -->
@@ -437,7 +435,6 @@ which after cancelling factorials gives $a^{(p-1)/2} \equiv (-1)^\mu \pmod p$, a
     <select id="gl-p"></select>
     <label for="gl-a">$a =$</label>
     <input id="gl-a" type="number" value="3" style="width:5em">
-    <button id="gl-go">draw</button>
   </div>
   <svg id="gl-svg" viewBox="0 0 820 190" width="820" height="190" role="img" aria-label="Gauss&#39;s lemma visualizer"></svg>
   <div class="readout" id="gl-out"></div>
@@ -452,7 +449,7 @@ which after cancelling factorials gives $a^{(p-1)/2} \equiv (-1)^\mu \pmod p$, a
     o.value=p; o.textContent=String(p); sel.appendChild(o);
   }
   sel.value = 17;
-  const aI = $('#gl-a'), go = $('#gl-go'), svg = $('#gl-svg'), out = $('#gl-out');
+  const aI = $('#gl-a'), svg = $('#gl-svg'), out = $('#gl-out');
   function run(){
     const p = +sel.value, a = parseInt(aI.value);
     svg.innerHTML = '';
@@ -520,8 +517,7 @@ upper-half residues:
 μ = ${mu}
 (-1)^μ = ${sign>0?'+1':'-1'}  —  ${match}  Legendre (${mod(a,p)}/${p}) = ${sym>0?'+1':'-1'}`;
   }
-  go.addEventListener('click', run);
-  sel.addEventListener('change', run); aI.addEventListener('change', run);
+  sel.addEventListener('change', run); aI.addEventListener('input', run);
   run();
 })();
 </script>
@@ -651,14 +647,13 @@ is the lattice-point count in the whole rectangle $[1,(p-1)/2]\times[1,(q-1)/2]$
   <div class="row">
     <label for="lc-a">$a =$</label><input id="lc-a" type="number" value="30" style="width:6em">
     <label for="lc-p">$p =$</label><input id="lc-p" type="number" value="37" style="width:6em">
-    <button id="lc-go">compute</button>
   </div>
   <div class="readout" id="lc-out"></div>
 </div>
 
 <script>
 (function(){
-  const aI = $('#lc-a'), pI = $('#lc-p'), go = $('#lc-go'), out = $('#lc-out');
+  const aI = $('#lc-a'), pI = $('#lc-p'), out = $('#lc-out');
   function run(){
     const a0 = parseInt(aI.value), p0 = parseInt(pI.value);
     if(!Number.isFinite(a0) || !Number.isFinite(p0)){ out.textContent='enter integers'; return; }
@@ -718,8 +713,7 @@ is the lattice-point count in the whole rectangle $[1,(p-1)/2]\times[1,(q-1)/2]$
     lines.push(`${a0} ${final>0?'IS':'is NOT'} a QR mod ${p0}`);
     out.textContent = lines.join('\n');
   }
-  go.addEventListener('click', run);
-  aI.addEventListener('change', run); pI.addEventListener('change', run);
+  aI.addEventListener('input', run); pI.addEventListener('input', run);
   run();
 })();
 </script>

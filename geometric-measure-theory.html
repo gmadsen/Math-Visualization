@@ -1030,7 +1030,6 @@ $$\mathbf{M}(T)\;=\;\sup\bigl\{\,\langle T,\omega\rangle\,:\,\omega\in\mathcal{D
 <div class="widget" id="gmt-currents">
   <div class="hd"><div class="ttl">Build an oriented chain; watch boundary and mass</div><div class="hint">click to add segments; tail→head sets orientation. Boundary = signed endpoints.</div></div>
   <div class="row">
-    <button id="gmt-currents-add" class="active">click mode: add oriented segment</button>
     <button id="gmt-currents-clear">clear chain</button>
     <button id="gmt-currents-loop">add closed loop (∂T = 0)</button>
   </div>
@@ -1040,7 +1039,6 @@ $$\mathbf{M}(T)\;=\;\sup\bigl\{\,\langle T,\omega\rangle\,:\,\omega\in\mathcal{D
 (function(){
   const svg = document.getElementById('gmt-currents-svg');
   const out = document.getElementById('gmt-currents-out');
-  const bAdd = document.getElementById('gmt-currents-add');
   const bClear = document.getElementById('gmt-currents-clear');
   const bLoop = document.getElementById('gmt-currents-loop');
   if(!svg || !out) return;
@@ -1055,10 +1053,6 @@ $$\mathbf{M}(T)\;=\;\sup\bigl\{\,\langle T,\omega\rangle\,:\,\omega\in\mathcal{D
     redraw();
   }
   bClear.addEventListener('click', clear);
-
-  bAdd.addEventListener('click', () => {
-    bAdd.classList.add('active');
-  });
 
   bLoop.addEventListener('click', () => {
     // add a closed triangle near the center; ∂T should cancel

@@ -345,7 +345,6 @@ and $(p_{k-1},q_{k-1})$ is the smallest positive Pell solution — i.e. the fund
   <div class="row">
     <label for="pl-d">$d$</label>
     <input type="number" id="pl-d" value="13" min="2" max="200" step="1" style="width:5em">
-    <button id="pl-go">solve</button>
   </div>
   <div class="readout" id="pl-out"></div>
 </div>
@@ -610,7 +609,7 @@ has only finitely many solutions.</div>
 
 /* =============================== SECTION 5: Pell solver via continued fractions =============================== */
 (function(){
-  const din = $('#pl-d'), btn = $('#pl-go'), out = $('#pl-out');
+  const din = $('#pl-d'), out = $('#pl-out');
   function isSquare(n){ const r = Math.round(Math.sqrt(n)); return r*r === n; }
   // continued-fraction period of √d using the standard recursion (m, d, a)
   function periodAndConvergent(d){
@@ -659,8 +658,7 @@ has only finitely many solutions.</div>
         ? `→ negative Pell  x² − ${d}y² = −1  is solvable`
         : `→ negative Pell  x² − ${d}y² = −1  has no solutions for this d`);
   }
-  btn.addEventListener('click', go);
-  din.addEventListener('change', go);
+  din.addEventListener('input', go);
   go();
 })();
 

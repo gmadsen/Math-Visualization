@@ -497,7 +497,6 @@ Each monomial $x^iy^j$ with $i+j\le d$ becomes $X^iY^jZ^{d-i-j}$, restoring tota
   <div class="row">
     <label for="hom-in">f(x,y) =</label>
     <input type="text" id="hom-in" value="y^2 - x^3 - 1" style="width:280px">
-    <button id="hom-go">homogenize</button>
   </div>
   <div class="readout" id="hom-out"></div>
 </div>
@@ -514,7 +513,7 @@ Each monomial $x^iy^j$ with $i+j\le d$ becomes $X^iY^jZ^{d-i-j}$, restoring tota
 <!-- backlinks-auto-end --><script>
 /* ============ SECTION 5 widget: homogenization ============ */
 (function(){
-  const inp = $('#hom-in'), btn = $('#hom-go'), out = $('#hom-out');
+  const inp = $('#hom-in'), out = $('#hom-out');
   // tiny polynomial parser: monomials of form  c * x^i * y^j  separated by + or -
   function parse(s){
     s = s.replace(/\s+/g,'').replace(/-/g,'+-');
@@ -599,7 +598,7 @@ Each monomial $x^iy^j$ with $i+j\le d$ becomes $X^iY^jZ^{d-i-j}$, restoring tota
       out.textContent = 'parse error: ' + err.message + '\n(use monomials like 3*x^2*y or -y^2 separated by + or −.)';
     }
   }
-  btn.addEventListener('click', go);
+  inp.addEventListener('input', go);
   inp.addEventListener('keydown', e => { if(e.key==='Enter') go(); });
   go();
 })();
@@ -945,13 +944,15 @@ For instance $[0,1;2,3] = \dfrac{(-2)(-2)}{(-3)(-1)} = \dfrac{4}{3}$. The cross-
   function toSvg(ev){ const q=svg.createSVGPoint(); q.x=ev.clientX; q.y=ev.clientY; return q.matrixTransform(svg.getScreenCTM().inverse()); }
   pts.forEach(function(p){ const r=p.r||7;
     const h=SVG('circle',{cx:p.x,cy:p.y,r:r,fill:(p.color||'var(--cyan)'),stroke:'var(--bg)','stroke-width':1.5});
-    h.style.cursor='grab'; h.style.touchAction='none'; HL.appendChild(h);
+    // A point locked on both axes is a fixed marker, not a handle: no grab cursor, no drag.
+    const pinned=p.lockX&&p.lockY;
+    if(!pinned){ h.style.cursor='grab'; h.style.touchAction='none'; } HL.appendChild(h);
     let lab=null; if(p.label){ lab=SVG('text',{x:p.x+r+5,y:p.y-r-3,'font-size':12,fill:(p.color||'var(--cyan)')}); lab.textContent=p.label; HL.appendChild(lab); }
     handles.push({h:h,lab:lab,p:p,r:r});
-    h.addEventListener('pointerdown',function(ev){ ev.preventDefault(); drag=p; h.style.cursor='grabbing'; try{h.setPointerCapture(ev.pointerId);}catch(e){} });
+    if(!pinned) h.addEventListener('pointerdown',function(ev){ ev.preventDefault(); drag=p; h.style.cursor='grabbing'; try{h.setPointerCapture(ev.pointerId);}catch(e){} });
   });
   window.addEventListener('pointermove',function(ev){ if(!drag) return; const q=toSvg(ev); if(!drag.lockX)drag.x=q.x; if(!drag.lockY)drag.y=q.y; clampPt(drag); render(); });
-  window.addEventListener('pointerup',function(){ drag=null; for(const o of handles) o.h.style.cursor='grab'; });
+  window.addEventListener('pointerup',function(){ drag=null; for(const o of handles) if(!(o.p.lockX&&o.p.lockY)) o.h.style.cursor='grab'; });
   function render(){ draw(); for(const o of handles){ o.h.setAttribute('cx',o.p.x); o.h.setAttribute('cy',o.p.y); if(o.lab){ o.lab.setAttribute('x',o.p.x+o.r+5); o.lab.setAttribute('y',o.p.y-o.r-3); } } }
   pts.forEach(clampPt); render();
 })();

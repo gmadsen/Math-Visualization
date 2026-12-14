@@ -1049,7 +1049,6 @@ Consequence: $\mathbb{Z}/m \otimes_\mathbb{Z} \mathbb{Z}/n \;=\; \mathbb{Z}/\gcd
     <input type="text" id="t-m" value="Z + Z/6" style="width:160px">
     <label for="t-n">N =</label>
     <input type="text" id="t-n" value="Z/4 + Z/10" style="width:160px">
-    <button id="t-go">compute</button>
     <span class="small">syntax: <code>Z + Z/4 + Z/6</code></span>
   </div>
   <div class="row">
@@ -1157,7 +1156,7 @@ Consequence: $\mathbb{Z}/m \otimes_\mathbb{Z} \mathbb{Z}/n \;=\; \mathbb{Z}/\gcd
     return parts.join(' ⊕ ');
   }
 
-  const mi = $('#t-m'), ni = $('#t-n'), out = $('#t-out'), go = $('#t-go');
+  const mi = $('#t-m'), ni = $('#t-n'), out = $('#t-out');
   function compute(){
     const ms = parseGroup(mi.value), ns = parseGroup(ni.value);
     if(!ms || ms.some(x=>x===null) || !ns || ns.some(x=>x===null)){
@@ -1186,7 +1185,8 @@ Consequence: $\mathbb{Z}/m \otimes_\mathbb{Z} \mathbb{Z}/n \;=\; \mathbb{Z}/\gcd
     msg += `\nin invariant-factor form:\n  M ⊗ N ≅ ${fmtSNF(snf)}`;
     out.textContent = msg;
   }
-  go.addEventListener('click', compute);
+  mi.addEventListener('input', compute);
+  ni.addEventListener('input', compute);
   mi.addEventListener('keydown', e=>{ if(e.key==='Enter') compute(); });
   ni.addEventListener('keydown', e=>{ if(e.key==='Enter') compute(); });
   $$('.preset', $('#w-tens')).forEach(b=>{
@@ -1679,7 +1679,6 @@ so the first map becomes zero and is no longer injective. The kernel is $\mathrm
       <option value="Q">ℚ</option>
       <option value="Z[1/2]">ℤ[1/2]</option>
     </select>
-    <button id="fl-go">tensor</button>
   </div>
   <div class="readout" id="fl-out"></div>
 </div>
@@ -1768,7 +1767,7 @@ so the first map becomes zero and is no longer injective. The kernel is $\mathrm
   }
 
   const elA = $('#fl-a'), elB = $('#fl-b'), elN = $('#fl-n'), elM = $('#fl-m'),
-        go = $('#fl-go'), out = $('#fl-out');
+        out = $('#fl-out');
 
   function compute(){
     const A = parse(elA.value), B = parse(elB.value), M = parse(elM.value);
@@ -1832,7 +1831,6 @@ so the first map becomes zero and is no longer injective. The kernel is $\mathrm
     }
     out.textContent = lines.join('\n');
   }
-  go.addEventListener('click', compute);
   [elA,elB,elN,elM].forEach(e=>e.addEventListener('change', compute));
   elN.addEventListener('input', compute);
   compute();
@@ -1870,7 +1868,6 @@ so the first map becomes zero and is no longer injective. The kernel is $\mathrm
     <input type="number" id="tan-a" value="0" step="0.5" style="width:80px">
     <label for="tan-b">b:</label>
     <input type="number" id="tan-b" value="0" step="0.5" style="width:80px">
-    <button id="tan-go">compute tangent</button>
     <span class="small" id="tan-verdict"></span>
   </div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start">
@@ -1934,7 +1931,7 @@ so the first map becomes zero and is no longer injective. The kernel is $\mathrm
   };
 
   const pick = $('#tan-pick'), aIn = $('#tan-a'), bIn = $('#tan-b'),
-        go = $('#tan-go'), out = $('#tan-out'), svg = $('#tan-svg'),
+        out = $('#tan-out'), svg = $('#tan-svg'),
         verdict = $('#tan-verdict');
 
   function draw(curve, a, b){
@@ -2034,7 +2031,6 @@ so the first map becomes zero and is no longer injective. The kernel is $\mathrm
     out.textContent = lines.join('\n');
   }
 
-  go.addEventListener('click', compute);
   pick.addEventListener('change',()=>{
     // suggest a natural point
     const c = CURVES[pick.value];

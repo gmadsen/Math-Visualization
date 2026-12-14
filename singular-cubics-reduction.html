@@ -640,12 +640,11 @@ whenever $\alpha \ne \beta$ — giving two tangent lines and hence a node. When 
   <label>$a$ <input type="number" id="tc-a" value="3" style="width:4.5rem"></label>
   <label>$b$ <input type="number" id="tc-b" value="2" style="width:4.5rem"></label>
   <label>$p$ <input type="number" id="tc-p" value="5" style="width:4.5rem"></label>
-  <button id="tc-run">classify</button>
 </div>
   <div class="readout" id="tc-out">press classify…</div>
 </div><script>
 (function(){
-  const A=$('#tc-a'), B=$('#tc-b'), P=$('#tc-p'), btn=$('#tc-run'), out=$('#tc-out');
+  const A=$('#tc-a'), B=$('#tc-b'), P=$('#tc-p'), out=$('#tc-out');
   function mod(n,m){ return ((n%m)+m)%m; }
   function powmod(b,e,m){ let r=1; b=mod(b,m); while(e>0){ if(e&1) r=(r*b)%m; b=(b*b)%m; e=Math.floor(e/2);} return r; }
   function leg(a,p){ a=mod(a,p); if(a===0) return 0; return powmod(a,(p-1)/2,p)===1?1:-1; }
@@ -682,8 +681,7 @@ whenever $\alpha \ne \beta$ — giving two tangent lines and hence a node. When 
     out.textContent=msg;
   }
   function isPrime(n){ if(n<2) return false; for(let k=2;k*k<=n;k++) if(n%k===0) return false; return true; }
-  btn.addEventListener('click',classify);
-  A.addEventListener('change',classify); B.addEventListener('change',classify); P.addEventListener('change',classify);
+  A.addEventListener('input',classify); B.addEventListener('input',classify); P.addEventListener('input',classify);
   classify();
 })();
 </script>

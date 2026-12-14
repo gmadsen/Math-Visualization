@@ -144,7 +144,6 @@ $$\gcd(a,n)=1 \implies a^{\phi(n)} \equiv 1 \pmod n.$$
   <div class="hd"><span class="ttl">W1 · Euler totient and unit group</span><span class="hint">change $n$ to see $(\mathbb{Z}/n)^\times$</span></div>
   <div class="row">
     <label for="w-tot-n">$n=$</label><input type="number" id="w-tot-n" value="21" min="2" max="60" step="1" style="width:80px">
-    <button id="w-tot-go">recompute</button>
   </div>
   <div class="readout" id="w-tot-out"></div>
   <svg id="w-tot-svg" viewBox="0 0 720 220" width="720" height="220" aria-label="grid of residues, units highlighted" role="img"></svg>
@@ -189,8 +188,7 @@ $$\gcd(a,n)=1 \implies a^{\phi(n)} \equiv 1 \pmod n.$$
     legend.textContent = `yellow = unit, count = φ(${n}) = ${phi}`;
     svg.appendChild(legend);
   }
-  $("#w-tot-go").addEventListener("click", go);
-  $("#w-tot-n").addEventListener("change", go);
+  $("#w-tot-n").addEventListener("input", go);
   go();
 })();
 </script>
@@ -241,7 +239,6 @@ $$c^d = m^{ed} = m^{1+k\phi(n)} = m \cdot (m^{\phi(n)})^k \equiv m \cdot 1^k = m
     <label for="w-rsa-q">$q=$</label><input type="number" id="w-rsa-q" value="13" min="2" step="1" style="width:70px">
     <label for="w-rsa-e">$e=$</label><input type="number" id="w-rsa-e" value="7" min="2" step="1" style="width:70px">
     <label for="w-rsa-m">$m=$</label><input type="number" id="w-rsa-m" value="42" min="0" step="1" style="width:90px">
-    <button id="w-rsa-go">encrypt + decrypt</button>
   </div>
   <div class="readout" id="w-rsa-out"></div>
   <svg id="w-rsa-svg" viewBox="0 0 720 140" width="720" height="140" aria-label="m -> c -> m diagram" role="img"></svg>
@@ -288,8 +285,7 @@ $$c^d = m^{ed} = m^{1+k\phi(n)} = m \cdot (m^{\phi(n)})^k \equiv m \cdot 1^k = m
     t.textContent = `m=${m}    c=${c}    decrypted=${mBack}`;
     svg.appendChild(t);
   }
-  $("#w-rsa-go").addEventListener("click", go);
-  ["#w-rsa-p","#w-rsa-q","#w-rsa-e","#w-rsa-m"].forEach(s => $(s).addEventListener("change", go));
+  ["#w-rsa-p","#w-rsa-q","#w-rsa-e","#w-rsa-m"].forEach(s => $(s).addEventListener("input", go));
   go();
 })();
 </script>

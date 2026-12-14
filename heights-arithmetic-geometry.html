@@ -97,7 +97,6 @@ On $\mathbb{P}^1(\mathbb{Q})$, identifying $[a:b]$ with $a/b$ (in lowest terms),
     <label>$x_0$ <input id="h-x0" type="text" value="15" size="6"></label>
     <label>$x_1$ <input id="h-x1" type="text" value="-9" size="6"></label>
     <label>$x_2$ <input id="h-x2" type="text" value="24" size="6"></label>
-    <button id="h-go">reduce</button>
   </div>
   <div class="readout" id="h-out">click reduce…</div>
   <div class="row"><span class="small">Try $[15:{-9}:24]$, $[2:4:6]$, $[7:0:0]$, $[100:101:99]$.</span></div>
@@ -126,7 +125,7 @@ On $\mathbb{P}^1(\mathbb{Q})$, identifying $[a:b]$ with $a/b$ (in lowest terms),
 /* ============== SECTION 1 widget — naive-height reduce-and-measure ============== */
 (function(){
   const x0 = $('#h-x0'), x1 = $('#h-x1'), x2 = $('#h-x2');
-  const out = $('#h-out'), go = $('#h-go');
+  const out = $('#h-out');
   function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } return a||1; }
   function reduce(){
     const a = parseInt(x0.value,10);
@@ -152,7 +151,7 @@ On $\mathbb{P}^1(\mathbb{Q})$, identifying $[a:b]$ with $a/b$ (in lowest terms),
       `H(P) = max(${Math.abs(A)}, ${Math.abs(B)}, ${Math.abs(C)}) = ${H}\n` +
       `h(P) = log H = ${Math.log(H).toFixed(4)}`;
   }
-  go.addEventListener('click', reduce);
+  [x0, x1, x2].forEach((el) => el.addEventListener('input', reduce));
   reduce();
 })();
 </script><section id="northcott">
@@ -469,7 +468,6 @@ So Mahler measure <em>is</em> the height, packaged via the polynomial.</p>
   <div class="hd"><div class="ttl">Mahler measure calculator</div><div class="hint">enter integer coefficients $a_d, a_{d-1},\dots,a_0$</div></div>
   <div class="row">
     <label>coefficients (high → low) <input id="m-coef" type="text" value="1 1 0 -1 -1 -1 -1 -1 0 1 1" size="40"></label>
-    <button id="m-go">compute $M(f)$</button>
   </div>
   <div class="readout" id="m-out">click compute…</div>
   <div class="row"><span class="small">Defaults: Lehmer's polynomial $L(x)=x^{10}+x^9-x^7-x^6-x^5-x^4-x^3+x+1$, $M(L)\approx 1.17628$, the smallest known Mahler measure $>1$. Also try <code>1 -1 -1</code> (Pisot–Vijayaraghavan, $M=(1+\sqrt 5)/2$) or <code>1 0 0 0 0 0 0 0 0 0 -1</code> (cyclotomic, $M=1$).</span></div>
@@ -493,7 +491,7 @@ and no one has found a smaller value in the ninety years since. The question is 
 <script>
 /* ============== SECTION 5 widget — Mahler measure ============== */
 (function(){
-  const C = $('#m-coef'), out = $('#m-out'), go = $('#m-go');
+  const C = $('#m-coef'), out = $('#m-out');
   // Durand–Kerner root finder for real-coefficient polynomials
   function findRoots(coeffs){
     // coeffs[0] is leading; degree d = coeffs.length - 1
@@ -579,7 +577,7 @@ and no one has found a smaller value in the ninety years since. The question is 
     if(Math.abs(M - 1) < 1e-4) lines.push('M(f) ≈ 1 → cyclotomic / roots of unity (Kronecker)');
     out.textContent = lines.join('\n');
   }
-  go.addEventListener('click', compute);
+  C.addEventListener('input', compute);
   compute();
 })();
 </script><section id="mordell-faltings">
@@ -672,7 +670,6 @@ The right-hand side decomposes as a sum over places $v\in M_K$ of local heights;
   <div class="row">
     <label>$x = a/b$, $a$ <input id="ar-a" type="text" value="12" size="6"></label>
     <label>$b$ <input id="ar-b" type="text" value="35" size="6"></label>
-    <button id="ar-go">decompose</button>
   </div>
   <div class="readout" id="ar-out">…</div>
   <div class="row"><span class="small">For $x\in\mathbb{Q}^*$: $h(x)=\sum_v\log\max(1,|x|_v)=\log\max(|a|,|b|)$ via the product formula. The widget lists each place's local term.</span></div>
@@ -685,7 +682,7 @@ The right-hand side decomposes as a sum over places $v\in M_K$ of local heights;
 <script>
 /* ============== SECTION 7 widget — Arakelov local–global decomposition ============== */
 (function(){
-  const A = $('#ar-a'), B = $('#ar-b'), out = $('#ar-out'), go = $('#ar-go');
+  const A = $('#ar-a'), B = $('#ar-b'), out = $('#ar-out');
   function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } return a||1; }
   function factor(n){
     n = Math.abs(n);
@@ -736,7 +733,8 @@ The right-hand side decomposes as a sum over places $v\in M_K$ of local heights;
     lines.push(`     = log max(|${A0}|, |${B0}|) = log ${Math.max(Math.abs(A0),Math.abs(B0))} = ${Math.log(Math.max(Math.abs(A0),Math.abs(B0))).toFixed(4)}    ✓`);
     out.textContent = lines.join('\n');
   }
-  go.addEventListener('click', decompose);
+  A.addEventListener('input', decompose);
+  B.addEventListener('input', decompose);
   decompose();
 })();
 </script><section id="descent">
