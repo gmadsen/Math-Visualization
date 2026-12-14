@@ -10,7 +10,6 @@ Two pieces of work. They are not independent: a page's figures move onto the cho
 
 1. **The app stack.** Move the site onto the stack decided in § "Web app", starting with its "Before any page migrates" list: items 2 (`file://`) and 5 (the figure checks) first, because the content rework waits on them.
 2. **The content rework.** Section by section, by concept: § "Design-language program", item 2. Pages whose figures are discrete (sets, arrows, diagrams, built on `MVTeach` / `MVFinSets` as `category-theory` is) can start now. Pages built on plots, which is most of analysis and probability and most of the "worst pages" list, start once the libraries ship with the site and the checks see their labels.
-3. **Known-false displays (owner, 2026-12-14).** Fix the 11 widgets that issue #554 found displaying something false now, each checked against a standard text, instead of leaving each until its page is reworked.
 
 The reader-facing design both build on is in place: topic pages (one column, Charis SIL text, three reading views), the pathway page (a goal's route as a list in study order) and every hand-written page share one bar, typeface and vocabulary.
 
