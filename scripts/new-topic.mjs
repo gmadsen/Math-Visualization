@@ -34,7 +34,7 @@
 //                               step with a warning and does NOT abort the
 //                               overall scaffold — the other four artifacts
 //                               are still written.
-//   6. README.md              — append a `- [Title](./<slug>.html) — blurb`
+//   6. README.md              — append a `- [Title](<site>/<slug>.html) — blurb`
 //                               bullet under the matching `### <Section>`
 //                               header. Same soft-fail / idempotent contract
 //                               as step 5.
@@ -52,6 +52,9 @@ import { renderDoc } from './lib/render-doc.mjs';
 const __filename = fileURLToPath(import.meta.url);
 const scriptsDir = dirname(__filename);
 const repoRoot = resolve(scriptsDir, '..');
+// Topic pages are build outputs, not files in the repository, so the README
+// links each topic at the deployed site, not at a relative path.
+const SITE_URL = 'https://gmadsen.github.io/Math-Visualization';
 
 // ----- Sections: canonical name -> ordered list of existing slugs it owns.
 // These match the 7 groups in AGENTS.md § "Index sections" and the blank-line
@@ -568,7 +571,7 @@ function escapeHtml(s) {
     .replace(/"/g, '&quot;');
 }
 
-// ----- Append a `- [Title](./<slug>.html) — <blurb>` bullet under the
+// ----- Append a `- [Title](<site>/<slug>.html) — <blurb>` bullet under the
 // matching `### <Section>` header in README.md. Same soft-fail / idempotent
 // contract as the topics.html card insertion.
 //
@@ -594,15 +597,15 @@ function appendBulletToReadme(raw, sectionName, newSlug, title, blurb) {
   const sectionBody = raw.slice(afterHeader, sectionEnd);
 
   // Idempotency: bullet already present.
-  if (sectionBody.includes(`(./${newSlug}.html)`)) {
+  if (sectionBody.includes(`(${SITE_URL}/${newSlug}.html)`)) {
     return { text: raw, status: 'duplicate',
-             message: `a bullet with (./${newSlug}.html) already exists under "${sectionName}"` };
+             message: `a bullet with (${SITE_URL}/${newSlug}.html) already exists under "${sectionName}"` };
   }
 
   // Trim trailing blank lines from the section body so the new bullet sits
   // flush with existing siblings, then re-add a single trailing blank.
   const trimmed = sectionBody.replace(/\n+$/, '');
-  const bullet = `- [${title}](./${newSlug}.html) — ${blurb}`;
+  const bullet = `- [${title}](${SITE_URL}/${newSlug}.html) — ${blurb}`;
   const newBody = `${trimmed}\n${bullet}\n${next ? '\n' : ''}`;
 
   const newRaw = raw.slice(0, afterHeader) + newBody + raw.slice(sectionEnd);
