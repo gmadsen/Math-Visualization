@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- ABOUTME: The de Moivre–Laplace widget (probability-theory w-dml) rebuilt on Observable Plot: rect and line marks -->
+<!-- ABOUTME: redrawn for each n, axes and legend from Plot, wrapped in MVTeach.commit (does the gap always shrink?). -->
+<title>w-dml on Observable Plot</title>
+<link rel="stylesheet" href="../../../css/topic.css">
+<link rel="stylesheet" href="../../../css/theme-light.css">
+<link rel="stylesheet" href="../../../css/widget-teach.css">
+<link rel="stylesheet" href="cell.css">
+<style>
+  #dml-fig { background: var(--inset); border: 1px solid var(--line); border-radius: 6px; padding: 4px 0; }
+  /* Plot's swatch legend is HTML; its text takes the page colour unless told otherwise. */
+  #dml-fig figure { margin: 0; }
+  #dml-fig [class$="-swatches"] { color: var(--mute); font-size: 12px; margin-left: 40px; }
+</style>
+<script src="cell.js"></script>
+<script src="../../../js/widget-teach.js"></script>
+<script src="../vendor/d3-7.9.2/d3.min.js"></script>
+<script src="../vendor/plot-0.6.19/plot.umd.min.js"></script>
+<script src="dml-math.js"></script>
+<script src="dml-controls.js"></script>
+</head>
+<body>
+<div class="widget" id="w-dml">
+  <div class="hd"><div class="ttl">de Moivre–Laplace: the binomial becomes the bell</div>
+    <div class="hint">press play, or slide n, to grow the number of fair coin flips; watch the bars settle onto the bell</div></div>
+  <div id="dml-fig" class="fig"></div>
+  <div class="row"><button id="dml-play" type="button" aria-pressed="false">▶ Play</button>
+    <input id="dml-n" type="range" min="2" max="40" step="1" value="2" aria-label="n, the number of coin flips"></div>
+  <div class="readout" id="dml-out"></div>
+  <div id="dml-teach"></div>
+</div>
+<script>
+(function () {
+  const fig = document.getElementById('dml-fig'), out = document.getElementById('dml-out');
+  const bell = DML.bell();
+  // Plot is a function from data to a fresh SVG: no state of its own, so a
+  // redraw is the whole update. Colours are passed as var(--token) and land
+  // in fill/stroke attributes unparsed.
+  function draw(n) {
+    // An iframe not yet laid out reports width 0; Plot would emit negative sizes.
+    if (!fig.clientWidth) return;
+    const bars = DML.bars(n);
+    const svg = Plot.plot({
+      width: fig.clientWidth, height: Math.round(fig.clientWidth * 0.5), marginLeft: 44,
+      style: { background: 'transparent', color: 'var(--mute)', fontSize: '12px' },
+      ariaLabel: `Standardized Binomial(${n}, 1/2) distribution as bars against the standard normal density`,
+      x: { domain: [-4, 4], label: 'standardized count z' },
+      y: { domain: [0, 0.46], label: 'density', grid: true },
+      color: { domain: ['Binomial(n, ½) standardized', '𝒩(0, 1)'], range: ['var(--cyan)', 'var(--yellow)'], legend: true },
+      marks: [
+        Plot.rectY(bars, { x1: (b) => b.z - b.w / 2 + 0.01, x2: (b) => b.z + b.w / 2 - 0.01, y: 'h', fill: () => 'Binomial(n, ½) standardized', fillOpacity: 0.6,
+          tip: { format: { fill: false, x1: false, x2: false } }, title: (b) => `k = ${b.k}: height ${b.h.toFixed(3)}, bell ${DML.phi(b.z).toFixed(3)}` }),
+        Plot.line(bell, { x: 'z', y: 'd', stroke: () => '𝒩(0, 1)', strokeWidth: 2.5 }),
+        Plot.ruleY([0], { stroke: 'var(--mute)' }),
+      ],
+    });
+    fig.replaceChildren(svg);
+    out.textContent = DML.readout(n);
+  }
+  const clock = dmlControls(draw);
+  new ResizeObserver(() => draw(clock.get())).observe(fig);
+
+  // Teaching hook: the state is ours (n), not Plot's, so reading, setting and
+  // hearing it is ordinary code; Plot only redraws.
+  MVTeach.commit('#dml-teach', {
+    prompt: 'Each extra coin flip brings the bars closer to the bell: does the largest gap shrink every time n grows by one?',
+    options: [{ value: true, label: 'yes, every step' }, { value: false, label: 'no, sometimes it grows' }],
+    answer: () => { for (let n = DML.N_MIN; n < DML.N_MAX; n++) if (DML.gap(n + 1) > DML.gap(n)) return false; return true; },
+    explain: (always) => {
+      if (always) return 'The gap shrinks at every step here.';
+      let n = DML.N_MIN; while (DML.gap(n + 1) <= DML.gap(n)) n++;
+      return `No: from n = ${n} to n = ${n + 1} the gap grows from ${DML.gap(n).toFixed(3)} to ${DML.gap(n + 1).toFixed(3)}. The figure now shows n = ${n + 1}: with an even n a bar sits on the peak at z = 0, where the bell is highest and a bar's flat top misses most.`;
+    },
+    onReveal: (always) => { if (!always) { let n = DML.N_MIN; while (DML.gap(n + 1) <= DML.gap(n)) n++; clock.set(n + 1); } },
+  });
+})();
+</script>
+</body>
+</html>

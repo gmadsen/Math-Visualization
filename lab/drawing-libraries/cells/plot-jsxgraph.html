@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- ABOUTME: The mean-value-theorem widget (real-analysis w-mvt) rebuilt on JSXGraph: axes, curve, a glider on the -->
+<!-- ABOUTME: curve with its tangent, the secant on [0,3] and the point c, wrapped in MVTeach.commit (predict c). -->
+<title>w-mvt on JSXGraph</title>
+<link rel="stylesheet" href="../../../css/topic.css">
+<link rel="stylesheet" href="../../../css/theme-light.css">
+<link rel="stylesheet" href="../../../css/widget-teach.css">
+<link rel="stylesheet" href="../vendor/jsxgraph-1.14.4/jsxgraph.css">
+<link rel="stylesheet" href="cell.css">
+<style>
+  /* jsxgraph.css paints the board white with a grey border; the notebook's figure is the panel. */
+  .jxgbox { background: var(--inset); border: 1px solid var(--line); border-radius: 6px; width: 100%; aspect-ratio: 640 / 340; }
+  .JXGtext { color: var(--ink); font-size: 13px; }
+  .jxgbox :focus-visible { outline: 2px solid var(--yellow); }
+</style>
+<script src="cell.js"></script>
+<script src="../../../js/widget-teach.js"></script>
+<script src="../vendor/jsxgraph-1.14.4/jsxgraphcore.js"></script>
+<script src="mvt-math.js"></script>
+</head>
+<body>
+<div class="widget" id="w-mvt">
+  <div class="hd"><div class="ttl">Best linear approximation &amp; mean value theorem</div>
+    <div class="hint">drag the point a along the curve (or Tab to it and use the arrow keys); compare the tangent slope with the secant slope</div></div>
+  <div id="mvt-board" class="jxgbox fig"></div>
+  <div class="row">
+    <label for="mvt-a">a</label><input type="range" id="mvt-a" min="0.1" max="2.9" step="0.01" value="1.2">
+    <label for="mvt-fn">function</label>
+    <select id="mvt-fn"><option value="sin">f(x) = sin x</option><option value="poly" selected>f(x) = x³/6 − x</option><option value="exp">f(x) = e^(x/2) − 1</option></select>
+  </div>
+  <div class="readout" id="mvt-out"></div>
+  <div id="mvt-teach"></div>
+</div>
+<script>
+(function () {
+  const { FNS, X0, X1, A_MIN, A_MAX } = MVT;
+  const slider = document.getElementById('mvt-a'), fnSel = document.getElementById('mvt-fn');
+  const out = document.getElementById('mvt-out');
+  let F = FNS[fnSel.value], board, glider, cPoint, cTangent;
+
+  function yRange() {
+    let lo = -1.6, hi = 1.6;
+    for (let i = 0; i <= 60; i++) { const v = F.f(X0 + (X1 - X0) * i / 60); lo = Math.min(lo, v - 0.25); hi = Math.max(hi, v + 0.25); }
+    return [lo, hi];
+  }
+
+  // JSXGraph takes colours as strings and writes them to SVG attributes, so a
+  // var(--token) follows the theme with no redraw.
+  function build() {
+    if (board) JXG.JSXGraph.freeBoard(board);
+    const [lo, hi] = yRange();
+    board = JXG.JSXGraph.initBoard('mvt-board', {
+      boundingbox: [-0.3, hi, 3.2, lo], axis: true, showCopyright: false, showNavigation: false,
+      pan: { enabled: false }, zoom: { enabled: false }, keyboard: { enabled: true, dx: 0.05, dy: 0.05 },
+      title: 'Graph of f on [0, 3] with the tangent at a, the secant from 0 to 3, and the mean-value point c',
+      defaultAxes: {
+        x: { strokeColor: 'var(--mute)', ticks: { strokeColor: 'var(--line)', label: { color: 'var(--mute)' } } },
+        y: { strokeColor: 'var(--mute)', ticks: { strokeColor: 'var(--line)', label: { color: 'var(--mute)' } } },
+      },
+    });
+    const curve = board.create('functiongraph', [(x) => F.f(x), X0, X1], { strokeColor: 'var(--pink)', strokeWidth: 2, highlight: false });
+    const A = board.create('point', [X0, F.f(X0)], { fixed: true, name: '', size: 3, color: 'var(--violet)', highlight: false });
+    const B = board.create('point', [X1, F.f(X1)], { fixed: true, name: '', size: 3, color: 'var(--violet)', highlight: false });
+    board.create('segment', [A, B], { strokeColor: 'var(--violet)', dash: 2, strokeWidth: 2, highlight: false,
+      name: 'secant', withLabel: true, label: { position: 'top', color: 'var(--violet)' } });
+    glider = board.create('glider', [+slider.value, F.f(+slider.value), curve], {
+      name: 'a', size: 6, color: 'var(--yellow)', highlightFillColor: 'var(--yellow)', highlightStrokeColor: 'var(--ink)',
+      tabindex: 0, label: { color: 'var(--yellow)', offset: [8, -14] },
+      aria: { enabled: true, label: 'point a on the curve; arrow keys move it' },
+    });
+    board.create('tangent', [glider], { strokeColor: 'var(--yellow)', strokeWidth: 2, highlight: false,
+      name: 'tangent at a', withLabel: true, label: { position: 'rt', color: 'var(--yellow)', offset: [-10, 12] } });
+    const c = MVT.meanValuePoint(F);
+    cPoint = board.create('glider', [c ?? 1, F.f(c ?? 1), curve], { name: 'c', fixed: true, size: 4, color: 'var(--green)',
+      highlight: false, label: { color: 'var(--green)', offset: [8, 12] } });
+    cTangent = board.create('tangent', [cPoint], { strokeColor: 'var(--green)', dash: 1, strokeWidth: 1.5, highlight: false });
+    glider.on('drag', () => { syncFromFigure(); });
+    // Keyboard moves fire 'keymove' rather than 'drag'.
+    glider.on('keymove', () => { syncFromFigure(); });
+    showC(!teach);
+    render();
+  }
+  // Clamp to the original's [0.1, 2.9]: JSXGraph's glider runs the whole curve.
+  function syncFromFigure() {
+    let a = glider.X();
+    if (a < A_MIN || a > A_MAX) { a = Math.min(A_MAX, Math.max(A_MIN, a)); glider.moveTo([a, F.f(a)]); }
+    slider.value = a.toFixed(2);
+    render();
+    if (teach && !teach.revealed) teach.commit(+a.toFixed(2));
+  }
+  function setA(a) { glider.moveTo([a, F.f(a)]); slider.value = a; render(); }
+  function showC(on) { cPoint.setAttribute({ visible: on }); cTangent.setAttribute({ visible: on }); }
+  function render() { out.textContent = MVT.readout(fnSel.value, glider.X()); }
+
+  slider.addEventListener('input', () => setA(+slider.value));
+  fnSel.addEventListener('change', () => { F = FNS[fnSel.value]; build(); if (teach) teach.reset(); });
+
+  // Teaching hook: predict where the tangent is parallel to the secant by
+  // putting a there. Reads the figure (glider.X()), hears it (drag events),
+  // and sets it (moveTo on "ask again"), all through JSXGraph's public API.
+  let teach = null;
+  build();
+  teach = MVTeach.commit('#mvt-teach', {
+    prompt: 'Put a where you think the tangent is parallel to the secant, then check.',
+    commitHint: 'Drag a, or move it with the arrow keys; your guess is wherever a sits.',
+    describe: (v) => `Your guess: a = ${v.toFixed(2)}.`,
+    answer: () => MVT.meanValuePoint(F),
+    same: (c, guess) => c !== null && Math.abs(c - guess) < 0.08,
+    explain: (c) => c === null ? 'The scan found no such c for this function.'
+      : `The green point c ≈ ${c.toFixed(3)} has f′(c) equal to the secant slope ${MVT.secantSlope(F).toFixed(3)}: its tangent is parallel to the secant.`,
+    onReveal: () => showC(true),
+    onHide: () => { showC(false); setA(1.2); },
+  });
+  showC(false);
+})();
+</script>
+</body>
+</html>
