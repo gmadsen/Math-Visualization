@@ -47,9 +47,8 @@ Adds to the single-mode shape:
 ## Byte-identity
 
 `renderMarkup` + `renderScript` reproduce the original inline bytes for each
-absorbed widget, so `node scripts/render-topic.mjs analytic-continuation | md5sum`
-matches `md5sum analytic-continuation.html`. The rebuild chain's round-trip
-gate enforces this on every run.
+absorbed widget, so `analytic-continuation.html` renders byte for byte as
+authored.
 
 ## Portability note
 

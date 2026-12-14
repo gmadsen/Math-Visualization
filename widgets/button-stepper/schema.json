@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://math-vis.local/widgets/button-stepper/schema.json",
   "title": "button-stepper widget params",
-  "description": "Shared renderer for the button-stepper-svg and button-stepper-text families (~47 widgets): an SVG (or HTML-only) host plus one or more <button> elements wired to step/reset/next/prev/custom actions. Markup is assembled from a structured `layout` array of block descriptors (svg, row, readout, raw); portable consumers can drive their own UI from that data and the `buttons` action list alone. The `bodyScript` field is an ARTIFACT: the verbatim JS body of the driving IIFE, preserved byte-for-byte so the vanilla-HTML frontend round-trips exactly. Single-mode schema (no oneOf yet); later passes add linear-stepper and branching-machine variants.",
+  "description": "Shared renderer for the button-stepper-svg and button-stepper-text families (~47 widgets): an SVG (or HTML-only) host plus one or more <button> elements wired to step/reset/next/prev/custom actions. Markup is assembled from a structured `layout` array of block descriptors (svg, row, readout, raw); portable consumers can drive their own UI from that data and the `buttons` action list alone. The `bodyScript` field is an ARTIFACT: the verbatim JS body of the driving IIFE, preserved byte-for-byte so the vanilla-HTML pages render exactly as authored. Single-mode schema (no oneOf yet); later passes add linear-stepper and branching-machine variants.",
   "meta": {
     "family": "button-stepper",
     "dimension": "2d",
@@ -187,7 +187,7 @@
           "required": ["kind"],
           "properties": {
             "kind": { "const": "span" },
-            "attrs": { "type": "string", "description": "Verbatim attribute string (incl. leading space) spliced into `<span…>`. Hand-authored status/counter spans carry id/class/style in inconsistent orders, so the verbatim string is the only byte-exact round-trip (cf. slider-svg-2d labelAttrs). The migrate tool allowlists the attr NAMES (id/class/style/data-*/aria-*) before storing." },
+            "attrs": { "type": "string", "description": "Verbatim attribute string (incl. leading space) spliced into `<span…>`. Hand-authored status/counter spans carry id/class/style in inconsistent orders, so the verbatim string is the only byte-exact reproduction (cf. slider-svg-2d labelAttrs). The migrate tool allowlists the attr NAMES (id/class/style/data-*/aria-*) before storing." },
             "content": { "type": "string", "description": "Initial inner text/HTML; usually empty or a placeholder the driving script overwrites." }
           }
         },

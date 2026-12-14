@@ -60,7 +60,7 @@ See [`schema.json`](./schema.json) for the authoritative shape. Summary:
 | `sectionComment`  | no (artifact)  | Optional `/* … */` banner above the IIFE.             |
 
 `bodyMarkup` and `bodyScript` are *artifacts* — preserved byte-for-byte so
-the vanilla-HTML site's round-trip stays exact. Portable consumers ignore
+the vanilla-HTML pages render exactly as authored. Portable consumers ignore
 both and drive their own UI from a future structured `controls` + `draw`
 field.
 
@@ -77,4 +77,4 @@ The `widget-script` block names its widget by `params.widgetId`; the script
 is rendered from that widget block's `params`.
 
 Then run `node scripts/validate-widget-params.mjs` to AJV-validate, and
-`node scripts/rebuild.mjs` for the full byte-identical round-trip gate.
+`node scripts/rebuild.mjs` for the full chain.

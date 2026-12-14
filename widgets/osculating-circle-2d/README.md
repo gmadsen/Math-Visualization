@@ -54,7 +54,7 @@ second-order contact of the best-fit circle.
 ```
 
 Then `node scripts/rebuild.mjs --only widget-params` (AJV) and
-`node scripts/rebuild.mjs` (byte-identical round-trip).
+`node scripts/rebuild.mjs` (full chain).
 
 ## Authoring notes
 

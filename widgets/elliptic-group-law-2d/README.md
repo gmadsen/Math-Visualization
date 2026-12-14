@@ -51,7 +51,7 @@ doubling $2P$, inverses $-P$, 2-torsion, the role of $\mathcal O$.
 ```
 
 Then `node scripts/rebuild.mjs --only widget-params` (AJV) and
-`node scripts/rebuild.mjs` (byte-identical round-trip).
+`node scripts/rebuild.mjs` (full chain).
 
 ## Authoring notes
 

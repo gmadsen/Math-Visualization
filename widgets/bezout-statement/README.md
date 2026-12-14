@@ -42,4 +42,4 @@ See [`schema.json`](./schema.json) for the authoritative shape.
 ```
 
 Then `node scripts/rebuild.mjs --only widget-params` to AJV-validate, and
-`node scripts/rebuild.mjs` for the full byte-identical round-trip gate.
+`node scripts/rebuild.mjs` for the full chain.

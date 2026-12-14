@@ -10,8 +10,8 @@
 // Both are pure functions of params (no I/O). A portable (React / SSR /
 // whatever) frontend can ignore renderScript entirely and drive its own
 // rendering from `buttons`, `layout`, `steps`/`stepCount` — `bodyScript` is
-// an ARTIFACT carried only so the vanilla-HTML renderer can round-trip the
-// original inline source byte-for-byte.
+// an ARTIFACT carried only so the vanilla-HTML renderer can reproduce the
+// authored source byte-for-byte.
 //
 // Data model summary (see ./schema.json for the authoritative shape):
 //
@@ -64,7 +64,7 @@ function renderButton(btn, indent) {
 //   span   → <span{attrs}>{content}</span>, where `attrs` is a VERBATIM
 //            attribute string (incl. leading space). Hand-authored status/
 //            counter spans carry id/class/style in inconsistent orders, so the
-//            verbatim string is the only way to round-trip them byte-exactly
+//            verbatim string is the only way to reproduce them byte-exactly
 //            (same rationale as slider-svg-2d's labelAttrs). The migrate tool
 //            allowlists the attr names before storing.
 //   label  → <label>{text}</label>

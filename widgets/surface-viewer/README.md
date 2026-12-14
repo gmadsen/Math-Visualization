@@ -51,8 +51,8 @@ The schema dispatches via `oneOf` on `interaction`:
 </div>
 ```
 
-Every absorbed widget round-trips byte-identical to its original inline
-source under `node scripts/render-topic.mjs <topic> | diff - <topic>.html`.
+Every absorbed widget renders byte-identical to its original inline
+source, so existing pages render byte for byte as authored.
 
 ## Params (see `schema.json`)
 

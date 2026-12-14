@@ -59,7 +59,7 @@ Tile keys: `Ax Ex Ay Ey` (∀x ∃x ∀y ∃y), `NOT AND OR IMP`, `Rxy Ryx Rxx R
 ```
 
 Then `node scripts/rebuild.mjs --only widget-params` (AJV) and
-`node scripts/rebuild.mjs` (byte-identical round-trip).
+`node scripts/rebuild.mjs` (full chain).
 
 ## Authoring notes
 

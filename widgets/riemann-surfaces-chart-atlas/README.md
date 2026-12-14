@@ -50,4 +50,4 @@ Add a `widget` block plus its `widget-script` block to `content/riemann-surfaces
 ```
 
 Then run `node scripts/rebuild.mjs --only widget-params` to AJV-validate the params, and
-`node scripts/rebuild.mjs` for the full chain (including the byte-identical round-trip gate).
+`node scripts/rebuild.mjs` for the full chain.

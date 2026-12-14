@@ -66,3 +66,32 @@ export function balancedRange(html, openStart, tagName) {
   if (!close) return null;
   return { outerStart: openStart, openEnd, closeStart: close.closeStart, outerEnd: close.closeEnd };
 }
+
+// Check that the rendered markup of one content section is exactly one
+// `<section>` element: it opens first, and its depth returns to zero only at
+// its last close. A stray `</section>` mid-way is legal-looking HTML that the
+// browser obeys: it ends the section there and leaves the rest (prose,
+// widgets, the quiz) loose between sections, where section-scoped layout and
+// the reading views no longer see it. Tags inside <script>, <style> and
+// comments are not markup. Returns null, or a sentence saying what is wrong.
+export function sectionNestingError(html) {
+  const markup = html
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '');
+  const tagRe = /<(\/?)section\b[^>]*>/gi;
+  let depth = 0;
+  let closedAt = -1;
+  let m;
+  while ((m = tagRe.exec(markup))) {
+    if (depth === 0) {
+      if (closedAt >= 0) return 'its <section> closes before the end: content follows a stray </section>';
+      if (m[1]) return 'it has a </section> with no <section> open';
+      if (markup.slice(0, m.index).trim()) return 'it has content before its <section>';
+    }
+    depth += m[1] ? -1 : 1;
+    if (depth === 0) closedAt = m.index;
+  }
+  if (depth > 0) return 'its <section> is never closed';
+  if (closedAt < 0) return 'it has no <section>';
+  return null;
+}

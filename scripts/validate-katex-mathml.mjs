@@ -1,8 +1,13 @@
 #!/usr/bin/env node
 // ABOUTME: Gate: renders every formula in content/, quizzes/ and concepts/ with the pinned KaTeX and the page's
-// ABOUTME: macros, and fails on MathML with the wrong number of children, naming the file, formula and rewrite.
+// ABOUTME: macros, and fails on a formula KaTeX cannot typeset or MathML with the wrong number of children.
 //
-// Why: Firefox (the reader's browser) rejects what Chromium tolerates. A
+// Why, parse errors: the pages typeset with throwOnError:false, so an
+// undefined command (`\dddot`, an undeclared page macro) shows as its name in
+// red inside the formula, not as the `.katex-error` badge the browser test
+// counts. Quiz strings are checked with no macros, as js/quiz.js renders them.
+//
+// Why, arity: Firefox (the reader's browser) rejects what Chromium tolerates. A
 // KaTeX bug writes an operator name that is the whole of a subscript,
 // superscript or accent (`\lambda_{\max}`, `\widehat{\deg}`, `G^{\ad}`) as
 // three children of a two-child element; Firefox logs "Invalid markup:
@@ -26,13 +31,13 @@ const findings = checkMathStrings(await loadContentModel(), repoRoot);
 const seconds = ((Date.now() - started) / 1000).toFixed(1);
 
 if (findings.length === 0) {
-  console.log(`validate-katex-mathml: OK, no malformed MathML (${seconds} s).`);
+  console.log(`validate-katex-mathml: OK, every formula typesets, no malformed MathML (${seconds} s).`);
   process.exit(0);
 }
 for (const f of findings) {
   console.log(`  - ${f.file}:${f.path}\n      ${f.open}${f.tex}${f.close}\n      → ${f.rewrite}`);
 }
 const files = new Set(findings.map((f) => f.file)).size;
-console.log(`validate-katex-mathml: FAIL, ${findings.length} malformed formula(s) in ${files} file(s) (${seconds} s). ` +
-  'Firefox logs each as invalid markup; apply the rewrite in the JSON source.');
+console.log(`validate-katex-mathml: FAIL, ${findings.length} formula(s) KaTeX cannot typeset or writes as malformed MathML ` +
+  `in ${files} file(s) (${seconds} s). Fix each in the JSON source as the arrow says.`);
 process.exit(1);

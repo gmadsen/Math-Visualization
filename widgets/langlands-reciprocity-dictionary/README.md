@@ -37,4 +37,4 @@ See [`schema.json`](./schema.json) for the authoritative shape. Required:
 
 Add a `widget` block plus a ref-based `widget-script` block to
 `content/langlands-program.json`, then `node scripts/rebuild.mjs --only widget-params`
-to AJV-validate and `node scripts/rebuild.mjs` for the round-trip gate.
+to AJV-validate and `node scripts/rebuild.mjs` for the full chain.

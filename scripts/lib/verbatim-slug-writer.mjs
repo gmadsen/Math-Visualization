@@ -64,7 +64,7 @@ export function writeVerbatimSlug({ repoRoot, slug, topic, title, hint, bodyMark
 
   const indexPath = join(slugDir, 'index.mjs');
   if (!existsSync(indexPath)) {
-    const indexContent = `// ${slug} widget — migrated from an inline ${topic} widget by\n// scripts/migrate-inline-widgets-{typea,typeb}.mjs. Uses the shared verbatim\n// renderer (widgets/_shared/verbatim-renderer.mjs) so byte-identical round-trip\n// is preserved while clearing the inline-widget audit.\n\nexport { renderMarkup, renderScript } from '../_shared/verbatim-renderer.mjs';\n`;
+    const indexContent = `// ${slug} widget — migrated from an inline ${topic} widget by\n// scripts/migrate-inline-widgets-{typea,typeb}.mjs. Uses the shared verbatim\n// renderer (widgets/_shared/verbatim-renderer.mjs) so existing pages\n// render byte for byte as authored while clearing the inline-widget audit.\n\nexport { renderMarkup, renderScript } from '../_shared/verbatim-renderer.mjs';\n`;
     writeFileSync(indexPath, indexContent);
   }
 

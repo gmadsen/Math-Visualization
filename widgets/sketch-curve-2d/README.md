@@ -54,7 +54,7 @@ Add a `widget` block plus a `widget-script` block referencing it **by `ref`**
 ```
 
 Then `node scripts/rebuild.mjs --only widget-params` (AJV) and
-`node scripts/rebuild.mjs` (byte-identical round-trip).
+`node scripts/rebuild.mjs` (full chain).
 
 ## Authoring notes
 

@@ -26,7 +26,9 @@
 // This is NOT a KaTeX parser — that would pull in the `katex` npm package
 // and break the project's "runs from stock node, zero deps" rule. Instead
 // we catch the ~80% of failures that are structural, which is by far the
-// noisiest class in practice.
+// noisiest class in practice. Whether KaTeX can typeset a formula at all
+// (an undefined command such as `\dddot`) is validate-katex-mathml.mjs's gate,
+// which renders every formula with the pinned KaTeX.
 //
 // Walks every typeset string scripts/lib/math-strings.mjs lists (quiz tiers,
 // concept and capstone blurbs, content markup and widget params):
@@ -217,7 +219,7 @@ const KATEX_MACROS = new Set([
   'operatorname', 'operatornamewithlimits', 'DeclareMathOperator',
   // Accents (single-char)
   'hat', 'widehat', 'tilde', 'widetilde', 'bar', 'overline', 'underline',
-  'vec', 'dot', 'ddot', 'dddot', 'ddddot', 'breve', 'check', 'grave',
+  'vec', 'dot', 'ddot', 'breve', 'check', 'grave',
   'acute', 'mathring', 'overrightarrow', 'overleftarrow', 'overleftrightarrow',
   'underrightarrow', 'underleftarrow', 'underleftrightarrow',
   'overbrace', 'underbrace', 'overgroup', 'undergroup',
@@ -326,7 +328,7 @@ const KATEX_MACROS = new Set([
   'split', 'gather', 'multline', 'eqnarray', 'equation', 'subarray',
   // Raising / lowering / boxes
   'raisebox', 'lower', 'raise', 'rlap', 'llap', 'mathclap', 'mathllap',
-  'mathrlap', 'mathrlap', 'hbox', 'mbox', 'fbox', 'framebox', 'boxed',
+  'mathrlap', 'mathrlap', 'hbox', 'fbox', 'framebox', 'boxed',
   'enclose', 'cancel', 'bcancel', 'xcancel', 'sout', 'ulem',
   // Misc structural
   'tag', 'notag', 'nonumber', 'label', 'ref', 'eqref',

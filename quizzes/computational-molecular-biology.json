@@ -22,7 +22,7 @@
           "q": "Align $x=\\mathtt{GATTACA}$ against $y=\\mathtt{GCATGCU}$ globally with $s(a,a)=+1$, $s(a,b)=-1$ ($a\\ne b$), and linear gap penalty $-1$. What is the optimal Needleman–Wunsch score $H_{nm}$?",
           "answer": 0,
           "tol": 0.5,
-          "explain": "One optimal alignment is $\\mathtt{G\\mbox{-}ATTACA}$ vs $\\mathtt{GCATGCU\\mbox{-}}$ which scores $\\,1-1+1-1+1-1+1-1=0$; equivalently, $\\mathtt{GATTACA\\mbox{-}}$ vs $\\mathtt{GCA\\mbox{-}TGCU}$ gives the same total. The maximum-score DP cell $H_{7,7}$ is $0$.",
+          "explain": "One optimal alignment is $\\mathtt{G\\texttt{-}ATTACA}$ vs $\\mathtt{GCATGCU\\texttt{-}}$ which scores $\\,1-1+1-1+1-1+1-1=0$; equivalently, $\\mathtt{GATTACA\\texttt{-}}$ vs $\\mathtt{GCA\\texttt{-}TGCU}$ gives the same total. The maximum-score DP cell $H_{7,7}$ is $0$.",
           "hint": "Try one diagonal step per matched pair, occasionally substituting a mismatch ($-1$) or a single gap ($-1$). Four matches and four penalties net to zero."
         },
         {
@@ -214,10 +214,10 @@
         },
         {
           "type": "numeric",
-          "q": "Run Nussinov on $x=\\mathtt{GCACG}$ counting only Watson–Crick pairs ($\\mathtt{G\\mbox{-}C}$, $\\mathtt{A\\mbox{-}U}$, $\\mathtt{C\\mbox{-}G}$). What is the maximum number of non-crossing base pairs?",
+          "q": "Run Nussinov on $x=\\mathtt{GCACG}$ counting only Watson–Crick pairs ($\\mathtt{G\\texttt{-}C}$, $\\mathtt{A\\texttt{-}U}$, $\\mathtt{C\\texttt{-}G}$). What is the maximum number of non-crossing base pairs?",
           "answer": 2,
           "tol": 0.5,
-          "explain": "Pair positions $(1,2)$ as $\\mathtt{G\\mbox{-}C}$ and $(4,5)$ as $\\mathtt{C\\mbox{-}G}$: two pairs, non-crossing, no shared base. Pairing $(1,5)$ and $(2,4)$ also gives two pairs (it's a nested matching, also legal). A third pair is impossible because every base except one would need to be paired and the lengths and matching constraints don't allow it.",
+          "explain": "Pair positions $(1,2)$ as $\\mathtt{G\\texttt{-}C}$ and $(4,5)$ as $\\mathtt{C\\texttt{-}G}$: two pairs, non-crossing, no shared base. Pairing $(1,5)$ and $(2,4)$ also gives two pairs (it's a nested matching, also legal). A third pair is impossible because every base except one would need to be paired and the lengths and matching constraints don't allow it.",
           "hint": "Find two disjoint matched pairs; a third would force you to pair an unmatched base or cross."
         },
         {

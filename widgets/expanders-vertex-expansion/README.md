@@ -62,5 +62,5 @@ The `widget-script` block names its widget by `params.widgetId`; the script
 is rendered from that widget block's `params`.
 
 Then run `node scripts/rebuild.mjs --only widget-params` to AJV-validate the
-params, and `node scripts/rebuild.mjs` for the full chain (including the
-byte-identical round-trip gate).
+params, and `node scripts/rebuild.mjs` for the full
+chain.

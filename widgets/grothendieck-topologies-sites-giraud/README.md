@@ -2,7 +2,7 @@
 
 Bespoke registry entry for a script-less widget on `grothendieck-topologies-sites.html`. Carries
 the widget's full `<div class="widget" id="…">…</div>` markup verbatim as an
-artifact string so the byte-identical round-trip gate passes. There is no
+artifact string so existing pages render byte for byte as authored. There is no
 paired `<script>` driving the widget — the markup alone is the full payload.
 
 See [../README.md](../README.md) for the registry contract and the

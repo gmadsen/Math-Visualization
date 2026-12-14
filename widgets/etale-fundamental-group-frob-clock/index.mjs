@@ -1,5 +1,5 @@
 // etale-fundamental-group-frob-clock widget — bespoke registry entry. Pure passthrough of the
-// authored HTML + script bytes so the byte-identical round-trip gate passes.
+// authored HTML + script bytes so existing pages render byte for byte as authored.
 //
 // renderMarkup(params) -> params.bodyMarkup (full <div class="widget" …>…</div>)
 // renderScript(params) -> params.bodyScript (verbatim)

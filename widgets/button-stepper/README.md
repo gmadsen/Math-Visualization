@@ -18,7 +18,7 @@ labelled button rows, readout panel) from a structured `layout` array, then
 wraps a bespoke driving IIFE captured verbatim in the `bodyScript` artifact.
 Portable consumers can drive the UI from `buttons` + `layout` + optional
 `steps` / `stepCount` alone; `bodyScript` exists only so the vanilla-HTML
-frontend's round-trip stays byte-identical.
+pages render byte for byte as authored.
 
 ## Params
 
@@ -66,4 +66,4 @@ Embed the widget with a paired block-pair in `content/<topic>.json`:
 
 Then run `node scripts/rebuild.mjs --only widget-params` to AJV-validate
 the params against this widget's schema, and `node scripts/rebuild.mjs`
-for the full chain (including the byte-identical round-trip gate).
+for the full chain.

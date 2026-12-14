@@ -56,7 +56,7 @@ would be inert.
 ```
 
 Then `node scripts/rebuild.mjs --only widget-params` (AJV) and
-`node scripts/rebuild.mjs` (full byte-identical round-trip).
+`node scripts/rebuild.mjs` (full chain).
 
 ## Authoring notes
 

@@ -61,6 +61,5 @@ that the shared CSS doesn't cover.
 
 ## Byte-identity
 
-Every absorbed widget round-trips byte-identical to its original inline
-source under `node scripts/render-topic.mjs <topic> | diff - <topic>.html`
-(and so under the `roundtrip` step of `scripts/rebuild.mjs`).
+Every absorbed widget renders byte-identical to its original inline
+source, so existing pages render byte for byte as authored.
