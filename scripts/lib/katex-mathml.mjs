@@ -70,7 +70,7 @@ function rewriteFor(errors) {
 
 /**
  * Check every typeset formula (lib/math-strings.mjs) with its page's macros.
- * Returns [{ file, path, tex, errors, rewrite }], one per malformed formula
+ * Returns [{ file, path, open, tex, close, errors, rewrite }], one per malformed formula
  * occurrence. Results are cached per (page macros, display mode, formula):
  * the corpus repeats most of its formulas many times over.
  */
@@ -98,7 +98,7 @@ export function checkMathStrings(model, repoRoot) {
         errors = mathmlArityErrors(span.body, { macros: page.macros, displayMode }) || [];
         page.cache.set(key, errors);
       }
-      if (errors.length) findings.push({ file, path, tex: span.body.trim(), errors, rewrite: rewriteFor(errors) });
+      if (errors.length) findings.push({ file, path, open: span.open, tex: span.body.trim(), close: span.close, errors, rewrite: rewriteFor(errors) });
     }
   });
   return findings;

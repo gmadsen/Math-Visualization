@@ -30,7 +30,7 @@ if (findings.length === 0) {
   process.exit(0);
 }
 for (const f of findings) {
-  console.log(`  - ${f.file}:${f.path}\n      $${f.tex}$\n      → ${f.rewrite}`);
+  console.log(`  - ${f.file}:${f.path}\n      ${f.open}${f.tex}${f.close}\n      → ${f.rewrite}`);
 }
 const files = new Set(findings.map((f) => f.file)).size;
 console.log(`validate-katex-mathml: FAIL, ${findings.length} malformed formula(s) in ${files} file(s) (${seconds} s). ` +
