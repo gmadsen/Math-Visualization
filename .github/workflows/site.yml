@@ -7,16 +7,19 @@ name: site
 # except the final publish. Reproduce it locally with:
 #
 #   npm ci --prefix scripts
-#   (cd scripts && npx playwright install chromium)
+#   (cd scripts && npx playwright install firefox chromium)
 #   node scripts/build-site.mjs /tmp/site            # must not exist yet
 #   node scripts/test-browser-smoke.mjs --root /tmp/site --all-pages
+#   node scripts/test-browser-smoke.mjs --root /tmp/site --browser chromium
 #
 # build-site.mjs runs `rebuild.mjs --build-outputs` (the untracked bundles,
 # search index, recent-updates manifest, coverage report), copies the served
 # files (tracked files minus repo tooling, plus those outputs) into a fresh
 # directory, and runs validate-built-site.mjs on it. The browser test then
 # serves that directory with no network access (KaTeX comes from the pinned
-# npm package), and the same directory is what gets uploaded. Topic HTML is
+# npm package), and the same directory is what gets uploaded. Every page is
+# checked in Firefox, the reader's browser; Chromium runs the curated sample
+# and the phone check, which Playwright's Firefox cannot emulate. Topic HTML is
 # committed and gated by the round-trip check in verify.yml, so it is served
 # as-is. No Jekyll: the legacy builder choked on KaTeX `{{` in topic HTML.
 
@@ -43,8 +46,8 @@ concurrency:
 jobs:
   build:
     # Pinned image, not ubuntu-latest: the Playwright version pinned in
-    # scripts/package.json only installs Chromium on OS releases it knows, so
-    # the image and that pin move together.
+    # scripts/package.json only installs its browsers on OS releases it knows,
+    # so the image and that pin move together.
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout
@@ -59,18 +62,20 @@ jobs:
           node-version: 24
       - name: Install script dependencies
         run: npm ci --prefix scripts
-      - name: Install Chromium for Playwright
+      - name: Install Firefox and Chromium for Playwright
         working-directory: scripts
         # --with-deps runs `apt-get update` over every repository the runner image lists, and an
         # outage in a third-party one this job never uses (packages.microsoft.com answering 403)
         # fails the install. Keep only Ubuntu's own archive.
         run: |
           sudo find /etc/apt/sources.list.d -type f ! -name 'ubuntu.sources' -print -delete
-          npx playwright install --with-deps chromium
+          npx playwright install --with-deps firefox chromium
       - name: Build and validate the site
         run: node scripts/build-site.mjs "$RUNNER_TEMP/site"
-      - name: Browser smoke test against the built site
+      - name: Browser smoke test against the built site, every page, Firefox
         run: node scripts/test-browser-smoke.mjs --root "$RUNNER_TEMP/site" --all-pages
+      - name: Browser smoke test against the built site, curated sample and phone check, Chromium
+        run: node scripts/test-browser-smoke.mjs --root "$RUNNER_TEMP/site" --browser chromium
       - name: Package the Pages artifact
         # Runs on PRs too (a plain workflow artifact, fine with a fork's
         # read-only token), so packaging is exercised before it matters.

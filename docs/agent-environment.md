@@ -2,19 +2,20 @@
 
 How an LLM agent verifies pages without a human at a browser. The checklist and commands live in [`AGENTS.md`](../AGENTS.md) § "Verification"; this file covers the details.
 
-Prerequisites, once per clone: `npm ci --prefix scripts`, `(cd scripts && npx playwright install chromium)`, and the build outputs (`node scripts/rebuild.mjs --build-outputs`, or any full rebuild). No network is needed for the tests: the pages' jsdelivr KaTeX URLs are served from the pinned `katex` package.
+Prerequisites, once per clone: `npm ci --prefix scripts`, `(cd scripts && npx playwright install firefox chromium)`, and the build outputs (`node scripts/rebuild.mjs --build-outputs`, or any full rebuild). No network is needed for the tests: the pages' jsdelivr KaTeX URLs are served from the pinned `katex` package.
 
 ## Automated real-browser checks
 
-`scripts/test-browser-smoke.mjs` runs headless Chromium (Playwright) against a local static server. It is the default browser check for an agent:
+`scripts/test-browser-smoke.mjs` runs headless Firefox (Playwright) against a local static server: the reader's browser is desktop Firefox. It is the default browser check for an agent:
 
 - The curated sample (`PAGES` / `META_PAGES` in the script) gets interaction checks: widgets driven with real mouse input (range tracks, buttons, SVG drags, katex-select popups, code cells) must change their DOM; some pages answer a quiz and reload to check persisted mastery.
 - `--all-pages` adds every other served page: any page error, console error, or failed/external request fails it, and each topic page must also show rendered KaTeX (no error badges, no raw TeX) and a populated sidetoc and changelog.
 - `--only a,b` checks just those pages, sampled or not (any served page).
+- `--browser chromium` runs the same checks in Chromium, plus the 390 px phone check (`PHONE_PAGES`), which Playwright's Firefox cannot emulate.
 
 To check a page or widget outside the sample interactively, add an entry to `PAGES` (the interaction kinds are documented above it) or drive it yourself (next section).
 
-`scripts/visual-snapshot.mjs capture` / `compare` proves a change to the template, shared CSS, or shared helpers altered nothing else across the corpus — see AGENTS.md § "Verification".
+`scripts/visual-snapshot.mjs capture` / `compare` proves a change to the template, shared CSS, or shared helpers altered nothing else across the corpus — see AGENTS.md § "Verification". It runs in Chromium, as does `audit-widget-design.mjs`: one compares a tree against itself, the other applies geometric rules, so neither depends on the reader's browser.
 
 `scripts/test-topic-jsdom.mjs` (in the rebuild chain) boots every topic in jsdom and catches script errors and empty widgets, but sees no CSS, layout, or real input. A clean jsdom run is not a browser check.
 
