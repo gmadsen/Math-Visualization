@@ -99,6 +99,7 @@ Outputs marked *(untracked)* are gitignored build outputs, never committed.
 | [`test-progress.mjs`](./test-progress.mjs) | Unit tests for `js/progress.js` loaded under a localStorage stub: `masteredSet()` membership across every historical storage shape (legacy `true`/`{at}`/`{}`, tiered `{v1,hard,expert}`, `{hard:true}` without a v1 key), tier filtering, default-arg, Set-ness, and agreement with `isMastered()` per id (the equivalence the six migrated meta pages rely on). |
 | [`test-page-helpers.mjs`](./test-page-helpers.mjs) | Unit tests for `js/page-helpers.js` in jsdom with the pinned KaTeX auto-render: `setMathHTML()` leaves TeX in place before KaTeX loads (for the template's page-wide pass), typesets it with the page's `MVKatexMacros` once loaded, keeps surrounding HTML, and replaces rather than appends; plus a load check of the other helpers. |
 | [`test-mindmap-core.mjs`](./test-mindmap-core.mjs) | Unit tests for `js/mindmap-core.js`, the DOM-free logic behind `mindmap.html`: ranked concept search (including the obvious hit first on the live concept graph), camera fit and zoom-about-a-point, the section → topic → concept label tiers, prerequisite closure, the portrait quarter-turn and its inverse, title TeX to plain text for SVG labels, and the outlier-trimmed section box. |
+| [`test-widget-design-rules.mjs`](./test-widget-design-rules.mjs) | Unit tests for `lib/widget-design-rules.mjs`, the pure rules behind `audit-widget-design.mjs`: untypeset-maths patterns against TeX hits and prose non-hits, shouted capitals, hint cues, readout change statistics and per-widget rule failures. |
 | [`test-page-history.mjs`](./test-page-history.mjs) | Unit tests for `lib/page-history.mjs`: readable text on synthetic before/after pages (widget markup moved into a registry block, fenced and unfenced "See also"/"Used in" asides, aria-label and script-only edits, new prose, a quiz question, a fix below `MIN_CHANGED_WORDS`, the three historical page shapes reading alike, section-wise comparison falling back when a script straddles a section); `changelogCommits()` / `datingCommit()`; `parseGitLog()`; and `readPageHistories()` end to end on a throwaway git repo (HTML-era creation, rows, dating) and its depth-1 clone (one row, the tip). |
 | [`test-validate-tour-anchors.mjs`](./test-validate-tour-anchors.mjs) | Unit tests for `validate-tour-anchors.mjs`. Drives the pure core (`findUnresolvedLinks`) with synthetic tours markup + a stub id-resolver, so the failure paths (missing file, missing anchor, dedupe, external-link skip) are verified — CI only ever sees the live, clean `tours.html`. |
 | [`test-validate-built-site.mjs`](./test-validate-built-site.mjs) | Unit tests for `validate-built-site.mjs`: synthetic pages for each reference kind (missing targets, disallowed external URLs, other KaTeX versions, root-absolute paths, inline-script false positives) plus a temporary fixture site for missing/empty build outputs. |
@@ -142,6 +143,7 @@ The browser tests are not in the rebuild chain. They need `(cd scripts && npx pl
 | [`test-browser-smoke.mjs`](./test-browser-smoke.mjs) | Real headless Chromium over a curated 24-page sample: no page/console errors or failed/external requests, KaTeX and sidetoc rendered, widgets driven with real mouse input, quizzes answered and mastery checked across a reload. Topic pages must also show a populated changelog. Every page also gets the theme check: it fails on any text `lib/contrast-check.mjs` finds unreadable, in the dark theme as loaded and after being switched in place to light and to high-contrast, with no exemptions (sampled pages are checked at load and again after their interactions). `--all-pages` adds every other served page (topic pages get the KaTeX / raw-TeX / sidetoc / changelog checks, other pages are load-only); `--only a,b` runs just those pages, any served page; `--root <dir>` serves a `build-site.mjs` output. CI (`site.yml`) runs `--root <site> --all-pages`. |
 | [`test-contrast-check.mjs`](./test-contrast-check.mjs) | Unit test for `lib/contrast-check.mjs` in real Chromium: hand-built fixtures with known contrast (HTML text, alpha layers, opacity, gradients, SVG text on shapes and halos, captions straddling a small mark, `foreignObject`, hidden / screen-reader / emoji / separator text). Run it after changing the check. |
 | [`visual-snapshot.mjs`](./visual-snapshot.mjs) | Whole-corpus before/after regression check. `capture <outDir>` fingerprints every served page (layout boxes, computed styles, text, SVG content, globals, errors, first-viewport PNG) deterministically; `compare <before> <after>` reports per-page differences and exits non-zero on any. Use it for any change to the page template, shared CSS, or shared helpers. Takes minutes. |
+| [`audit-widget-design.mjs`](./audit-widget-design.mjs) | Advisory whole-corpus audit of every topic-page widget against the checkable widget rules in `docs/design-principles.md` (W1 hint, W4 readout, W5 untypeset maths, W6 label size at 1280 and 390 px, W7 dead controls and dead start, W9 gesture class, W11 names and text alternatives, W12 capitals). Real headless Chromium, dark theme, seeded `Math.random`; exercises every control it can identify. Writes `audits/widget-design.md` and `audits/widget-design.json` (both gitignored). `--only a,b`, `--shard i/n` (merge shards with `--report-from a.json,b.json,…`, which also re-scores saved facts without a browser), `--root <dir>`, `--json <path>`, `--concurrency <n>` (default 4). A full run takes about 12 minutes; exits 0 unless it crashes. Rules and thresholds live in `lib/widget-design-rules.mjs`. |
 | [`test-offline-bundle.mjs`](./test-offline-bundle.mjs) | Builds `math-viz-notebook.zip` via `package-offline.mjs`, extracts and checks it, then removes it. A rebuild step; needs `zip` (and `unzip` for the structure checks). |
 
 ## Shared libraries
@@ -165,6 +167,7 @@ The browser tests are not in the rebuild chain. They need `(cd scripts && npx pl
 | [`lib/theme-literals.mjs`](./lib/theme-literals.mjs) | `themeLiterals(css)` — the theme-insensitive colour literals in a CSS string, with selector, property and offset. |
 | [`lib/static-server.mjs`](./lib/static-server.mjs) / [`lib/offline-katex.mjs`](./lib/offline-katex.mjs) | `startStaticServer(dir)` and `routeOffline(context, origin)` — the local server and network-free KaTeX routing behind the browser tests. |
 | [`lib/seeded-random.mjs`](./lib/seeded-random.mjs) | `seedRandomInitScript` + `RANDOM_SEED` — a fixed-seed `Math.random` for pages under test, so widgets that randomise at load look the same on every run of `test-browser-smoke` and `visual-snapshot`. |
+| [`lib/widget-design-rules.mjs`](./lib/widget-design-rules.mjs) | Pure rules for `audit-widget-design.mjs`: `rawMathHits` (untypeset-maths patterns), `shoutedWords` + `ACRONYM_ALLOWLIST`, `hintCue`, `countWords`, `readoutStats`, `widgetFailures` and the `THRESHOLDS` it applies. DOM-free, so saved audit facts can be re-scored without a browser. |
 
 **Avoiding the `node-html-parser` silent-drop bug:** new audits that walk topic HTML by `<section id>` should prefer `parseTopicHtmlSafe()` over `parseHtml()` directly. The parser silently drops two known sections (`advanced-complex-analysis#mittag-leffler`, `model-theory-basics#elementary-equivalence`); the helper surfaces every section by raw-HTML scan, and `recoverDroppedNodes()` re-parses dropped bodies in isolation with translated ranges so callers can merge recovered nodes with the main tree.
 
@@ -208,43 +211,44 @@ CI: [`.github/workflows/verify.yml`](../.github/workflows/verify.yml) runs `rebu
 21. `test-progress.mjs`
 22. `test-page-helpers.mjs`
 23. `test-mindmap-core.mjs`
-24. `test-page-history.mjs`
-25. `test-inject-plan-snapshot.mjs`
-26. `test-validate-tour-anchors.mjs`
-27. `test-validate-built-site.mjs`
-28. `test-audit-accessibility.mjs`
-29. `test-theme-literals.mjs`
-30. `test-slider-svg-2d.mjs`
-31. `test-inline-links-detect.mjs`
-32. `validate-concepts.mjs`
-33. `audit-concept-latex.mjs`
-34. `validate-katex.mjs --strict`
-35. `audit-no-inline-widgets.mjs`
-36. `color-vars.mjs --gate`
-37. `audit-callbacks.mjs --fix --strict`
-38. `inject-used-in-backlinks.mjs --fix`
-39. `build-section-map.mjs --fix`
-40. `inject-index-stats.mjs --fix`
-41. `inject-plan-snapshot.mjs --fix`
-42. `fix-a11y.mjs --fix`
-43. `audit-inline-links.mjs --fix --strict`
-44. `test-roundtrip.mjs --fix`
-45. `smoke-test.mjs`
-46. `validate-tour-anchors.mjs`
-47. `test-topic-jsdom.mjs`
-48. `test-offline-bundle.mjs`
-49. `stats-coverage.mjs`
-50. `audit-notation.mjs`
-51. `audit-draft-index-cards.mjs`
-52. `audit-slug-flavored-titles.mjs`
-53. `audit-starter-concepts.mjs`
-54. `audit-worked-examples.mjs`
-55. `audit-blurb-question-alignment.mjs`
-56. `audit-hint-leakage.mjs`
-57. `audit-widget-interactivity.mjs --strict`
-58. `audit-math-rendering-leaks.mjs --strict`
-59. `audit-doc-drift.mjs`
+24. `test-widget-design-rules.mjs`
+25. `test-page-history.mjs`
+26. `test-inject-plan-snapshot.mjs`
+27. `test-validate-tour-anchors.mjs`
+28. `test-validate-built-site.mjs`
+29. `test-audit-accessibility.mjs`
+30. `test-theme-literals.mjs`
+31. `test-slider-svg-2d.mjs`
+32. `test-inline-links-detect.mjs`
+33. `validate-concepts.mjs`
+34. `audit-concept-latex.mjs`
+35. `validate-katex.mjs --strict`
+36. `audit-no-inline-widgets.mjs`
+37. `color-vars.mjs --gate`
+38. `audit-callbacks.mjs --fix --strict`
+39. `inject-used-in-backlinks.mjs --fix`
+40. `build-section-map.mjs --fix`
+41. `inject-index-stats.mjs --fix`
+42. `inject-plan-snapshot.mjs --fix`
+43. `fix-a11y.mjs --fix`
+44. `audit-inline-links.mjs --fix --strict`
+45. `test-roundtrip.mjs --fix`
+46. `smoke-test.mjs`
+47. `validate-tour-anchors.mjs`
+48. `test-topic-jsdom.mjs`
+49. `test-offline-bundle.mjs`
+50. `stats-coverage.mjs`
+51. `audit-notation.mjs`
+52. `audit-draft-index-cards.mjs`
+53. `audit-slug-flavored-titles.mjs`
+54. `audit-starter-concepts.mjs`
+55. `audit-worked-examples.mjs`
+56. `audit-blurb-question-alignment.mjs`
+57. `audit-hint-leakage.mjs`
+58. `audit-widget-interactivity.mjs --strict`
+59. `audit-math-rendering-leaks.mjs --strict`
+60. `audit-doc-drift.mjs`
 
 Round-trip is intentionally first among the post-injector steps so that smoke and topic-jsdom check the regenerated HTML, not stale on-disk HTML — otherwise a content/json edit that broke a topic page would pass its first rebuild and only fail the next one.
 
-`--only <step>` runs one step. Valid names: `concepts`, `quizzes`, `widgets-bundle`, `search`, `section-indexes`, `meta-pages`, `meta-nav`, `changelogs`, `recent-updates`, `tours-data`, `schema`, `widget-params`, `widget-renderers`, `widget-hydration`, `gesture-engines`, `multi-iife-split`, `html-walk`, `json-block-writer-unit`, `ajv`, `doc-drift-unit`, `progress-unit`, `page-helpers-unit`, `mindmap-core-unit`, `page-history-unit`, `plan-snapshot-unit`, `tour-anchors-unit`, `built-site-unit`, `a11y-unit`, `theme-literals-unit`, `slider-svg-2d-unit`, `inline-links-detect-unit`, `validate`, `concept-latex`, `katex`, `no-inline-widgets`, `theme-literals`, `callbacks`, `backlinks`, `section-map`, `index-stats`, `plan-snapshot`, `a11y`, `inline-links`, `roundtrip`, `smoke`, `tour-anchors`, `topic-jsdom`, `offline-bundle`, `stats`, `notation`, `draft-cards`, `slug-titles`, `starter`, `worked-examples`, `blurb-question`, `hint-leakage`, `widget-interactivity`, `math-leaks`, `doc-drift`.
+`--only <step>` runs one step. Valid names: `concepts`, `quizzes`, `widgets-bundle`, `search`, `section-indexes`, `meta-pages`, `meta-nav`, `changelogs`, `recent-updates`, `tours-data`, `schema`, `widget-params`, `widget-renderers`, `widget-hydration`, `gesture-engines`, `multi-iife-split`, `html-walk`, `json-block-writer-unit`, `ajv`, `doc-drift-unit`, `progress-unit`, `page-helpers-unit`, `mindmap-core-unit`, `widget-design-rules-unit`, `page-history-unit`, `plan-snapshot-unit`, `tour-anchors-unit`, `built-site-unit`, `a11y-unit`, `theme-literals-unit`, `slider-svg-2d-unit`, `inline-links-detect-unit`, `validate`, `concept-latex`, `katex`, `no-inline-widgets`, `theme-literals`, `callbacks`, `backlinks`, `section-map`, `index-stats`, `plan-snapshot`, `a11y`, `inline-links`, `roundtrip`, `smoke`, `tour-anchors`, `topic-jsdom`, `offline-bundle`, `stats`, `notation`, `draft-cards`, `slug-titles`, `starter`, `worked-examples`, `blurb-question`, `hint-leakage`, `widget-interactivity`, `math-leaks`, `doc-drift`.
