@@ -142,12 +142,10 @@ function __fmt(v){
   if (typeof v === 'string') return v;
   try { return JSON.stringify(v); } catch(_){ return String(v); }
 }
-self.console = {
-  log:   (...a) => __logs.push({ level:'log',   parts: a.map(__fmt) }),
-  info:  (...a) => __logs.push({ level:'info',  parts: a.map(__fmt) }),
-  warn:  (...a) => __logs.push({ level:'warn',  parts: a.map(__fmt) }),
-  error: (...a) => __logs.push({ level:'error', parts: a.map(__fmt) }),
-};
+// Each method returns undefined, as console.log does: a cell's value is its last
+// expression, and Array.push's return (the line count) would be shown as "⇒ 7".
+const __log = (level) => (...a) => { __logs.push({ level, parts: a.map(__fmt) }); };
+self.console = { log: __log('log'), info: __log('info'), warn: __log('warn'), error: __log('error') };
 
 // --- prelude -------------------------------------------------------------
 ${prelude}
