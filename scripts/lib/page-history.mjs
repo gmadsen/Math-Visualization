@@ -26,6 +26,23 @@
 // early render of content JSON and today's template all reduce alike. A meta
 // page's readable text is its own HTML.
 //
+// AFTER THE CUT-OVER. Topic pages stopped being tracked (they are build
+// outputs now), so later commits change content/<slug>.json and never
+// <slug>.html. While <slug>.html is tracked it is the page's text, as above;
+// once a commit removes it from the tree, the text at each later commit is
+// that commit's content/<slug>.json rendered by today's renderers
+// (scripts/lib/render-doc.mjs). Both sides of a change are rendered by the
+// same code, so template and widget-renderer changes, and content re-plumbing
+// that renders the same page, measure 0 — and a template commit does not
+// touch content/ at all, so it is not in any page's history. Removing the
+// tracked page is not itself a change (the reader's page did not change;
+// comparing the old tracked HTML with today's render would measure every
+// template change since). A past blob that no longer renders (a widget slug
+// since removed, a shape the renderer dropped) is not skipped: both sides of
+// that change are compared by the readable text of their JSON strings, which
+// may overcount but never drops a real change, and a warning names the blob.
+// Only blobs a commit touched are rendered, at ~2 ms each.
+//
 // Reducing HTML to text drops, in one left-to-right pass: every fenced
 // `<!-- <name>-auto-begin -->…<!-- <name>-auto-end -->` region; comments; the
 // contents of <script>, <style>, <head>, <title> (also SVG titles), <nav> (TOC
@@ -229,14 +246,34 @@ export function htmlChangedWords(before, after) {
 
 // --- pages and their files -------------------------------------------------
 
-// What a file contributes to its page's readable text, by path.
+// What a file contributes to its page's readable text, by path. A topic's
+// content/<slug>.json is 'render' (see AFTER THE CUT-OVER): counted only once
+// its rendered page is no longer tracked, and until then through the page.
 function readerKind(path) {
   if (path.endsWith('.html')) return 'html';
   if (path.startsWith('quizzes/') && path.endsWith('.json')) return 'quiz';
-  return null; // content/<slug>.json: rendered into <slug>.html, counted there
+  if (path.startsWith('content/') && path.endsWith('.json')) return 'render';
+  return null;
 }
 
-/** A topic's files: its rendered page and quiz bank (read), and its content JSON (dates its creation only). */
+// Content-JSON keys whose values are structure, not text a reader sees.
+const CONTENT_STRUCTURE_KEYS = new Set(['type', 'topic', 'id', 'slug', 'widgetId', 'ref', 'concept']);
+
+/** The text of a content JSON's strings: the fallback reading of a blob that no longer renders. */
+export function readableContent(json) {
+  let doc;
+  try { doc = JSON.parse(json); } catch { return readableHtml(json); }
+  const out = [];
+  const walk = (v, key) => {
+    if (typeof v === 'string') { if (!CONTENT_STRUCTURE_KEYS.has(key)) out.push(readableHtml(v)); }
+    else if (Array.isArray(v)) for (const x of v) walk(x, key);
+    else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) walk(x, k);
+  };
+  walk(doc, '');
+  return out.join(' ');
+}
+
+/** A topic's files: its rendered page (read while tracked), quiz bank (read) and content JSON (read once the page is not tracked). */
 export function topicFiles(slug) {
   return [`${slug}.html`, `quizzes/${slug}.json`, `content/${slug}.json`];
 }
@@ -338,6 +375,10 @@ const EMPTY_ENTRY = blobEntry(Buffer.alloc(0));
 // cat-file process. Returns each item's word delta as [word, count] pairs.
 async function measureShard(repoRoot, items) {
   const deltas = items.map(() => new Map());
+  const warnings = [];
+  const rendered = items.flatMap((w, k) => (w.kind === 'render' ? [k] : []));
+  if (rendered.length) await measureRenders(repoRoot, items, rendered, deltas, warnings);
+  items = items.map((w) => (w.kind === 'render' ? { kind: 'none' } : w));
   const uses = new Map();
   const order = [];
   for (const w of items) {
@@ -359,6 +400,7 @@ async function measureShard(repoRoot, items) {
   const drain = () => {
     for (; k < items.length; k++) {
       const w = items[k];
+      if (w.kind === 'none') continue;
       const a = blob(w.old), b = blob(w.new);
       if (!a || !b) return;
       if (w.kind === 'html') addHtmlDelta(a, b, deltas[k]);
@@ -372,7 +414,56 @@ async function measureShard(repoRoot, items) {
   };
   drain();
   await catFile(repoRoot, order, (sha, buf) => { blobs.set(sha, blobEntry(buf)); drain(); });
-  return deltas.map((d) => [...d].filter(([, n]) => n !== 0));
+  return { deltas: deltas.map((d) => [...d].filter(([, n]) => n !== 0)), warnings };
+}
+
+// Measure the content-JSON changes items[k] for k in `idx` (grouped by path,
+// oldest first) on their rendered pages. Blobs are read and rendered a chunk
+// at a time, and each rendering is kept only until its last use, so memory
+// stays flat however long the history grows.
+const RENDER_CHUNK = 64;
+const EMPTY_RENDER = { html: EMPTY_ENTRY, json: '', text: '' };
+async function measureRenders(repoRoot, items, idx, deltas, warnings) {
+  const { renderDoc } = await import('./render-doc.mjs');
+  const uses = new Map();
+  for (const k of idx) for (const sha of [items[k].old, items[k].new]) if (sha) uses.set(sha, (uses.get(sha) || 0) + 1);
+  const renders = new Map();
+  const render = async (path, sha, buf) => {
+    const json = buf.toString('utf8');
+    try {
+      return { html: blobEntry(Buffer.from(await renderDoc(JSON.parse(json)))), json };
+    } catch (err) {
+      warnings.push(`${path} at blob ${sha.slice(0, 12)} does not render with today's renderers ` +
+        `(${err.message.split('\n')[0]}); its changes are measured on its JSON text instead`);
+      return { html: null, json };
+    }
+  };
+  const get = (sha) => (sha ? renders.get(sha) : EMPTY_RENDER);
+  const release = (sha) => {
+    if (!sha) return;
+    uses.set(sha, uses.get(sha) - 1);
+    if (uses.get(sha) === 0) renders.delete(sha);
+  };
+  for (let c = 0; c < idx.length; c += RENDER_CHUNK) {
+    const chunk = idx.slice(c, c + RENDER_CHUNK);
+    const need = [...new Set(chunk.flatMap((k) => [items[k].old, items[k].new]).filter((sha) => sha && !renders.has(sha)))];
+    const raw = new Map();
+    await catFile(repoRoot, need, (sha, buf) => raw.set(sha, buf));
+    for (const sha of need) {
+      const path = items[chunk.find((k) => items[k].old === sha || items[k].new === sha)].path;
+      renders.set(sha, await render(path, sha, raw.get(sha)));
+    }
+    for (const k of chunk) {
+      const a = get(items[k].old), b = get(items[k].new);
+      if (a.html && b.html) addHtmlDelta(a.html, b.html, deltas[k]);
+      else {
+        countWords((a.text ??= readableContent(a.json)), -1, deltas[k]);
+        countWords((b.text ??= readableContent(b.json)), 1, deltas[k]);
+      }
+      release(items[k].old);
+      release(items[k].new);
+    }
+  }
 }
 
 // In a worker thread started by measure(): measure the shard it was given.
@@ -397,7 +488,7 @@ async function measure(repoRoot, work) {
   const shardCount = Math.max(1, Math.min(cpus().length, 8, Math.ceil(work.length / ITEMS_PER_SHARD)));
   const shards = Array.from({ length: shardCount }, (_, s) => paths.filter((_, i) => i % shardCount === s).flatMap((p) => byPath.get(p)));
   const run = (items) => {
-    const plain = items.map(({ kind, old, new: nu }) => ({ kind, old, new: nu }));
+    const plain = items.map(({ path, kind, old, new: nu }) => ({ path, kind, old, new: nu }));
     if (shardCount === 1) return measureShard(repoRoot, plain);
     return new Promise((resolve, reject) => {
       const worker = new Worker(new URL(import.meta.url), { workerData: { pageHistoryShard: { repoRoot, items: plain } } });
@@ -408,8 +499,9 @@ async function measure(repoRoot, work) {
   };
   const results = await Promise.all(shards.map(run));
   shards.forEach((items, s) => items.forEach((w, k) => {
-    for (const [word, n] of results[s][k]) w.delta.set(word, (w.delta.get(word) || 0) + n);
+    for (const [word, n] of results[s].deltas[k]) w.delta.set(word, (w.delta.get(word) || 0) + n);
   }));
+  return results.flatMap((r) => r.warnings);
 }
 
 /**
@@ -420,7 +512,7 @@ async function measure(repoRoot, work) {
  * oldest commit, its creation. Merge commits are skipped (their changes are in
  * the merged commits). Pages without history are absent.
  */
-export async function readPageHistories(repoRoot, pages, who = 'page-history') {
+export async function readPageHistories(repoRoot, pages, who = 'page-history', { warn = (m) => console.warn(`${who}: ${m}`) } = {}) {
   const pageOf = new Map();
   for (const [key, files] of pages) for (const f of files) pageOf.set(f, key);
   let log = '';
@@ -449,23 +541,32 @@ export async function readPageHistories(repoRoot, pages, who = 'page-history') {
   }
   const work = [];
   const deltas = new Map();
-  for (const history of histories.values()) {
+  for (const [key, history] of histories) {
+    const isTopic = pages.get(key).some((f) => readerKind(f) === 'render');
     const creation = history[history.length - 1];
     creation.words = null;
-    for (const entry of history) {
+    // Walk oldest first, tracking whether the page's HTML is in the tree after
+    // each commit: it is read while it is, its content JSON once it is not.
+    let htmlTracked = false;
+    for (let i = history.length - 1; i >= 0; i--) {
+      const entry = history[i];
+      const files = changes.get(entry);
+      for (const f of files) if (readerKind(f.path) === 'html') htmlTracked = f.new !== null;
       if (entry === creation) continue;
       const delta = new Map();
       deltas.set(entry, delta);
-      for (const f of changes.get(entry)) {
+      for (const f of files) {
         const kind = readerKind(f.path);
-        if (kind) work.push({ path: f.path, kind, old: f.old, new: f.new, delta });
+        if (!kind) continue;
+        if (kind === 'html' && f.new === null && isTopic) continue;
+        if (kind === 'render' && htmlTracked) continue;
+        work.push({ path: f.path, kind, old: f.old, new: f.new, delta });
       }
     }
   }
-  // git log lists newest first; measure each path oldest first so a blob's
-  // two uses (new side, then old side of the next change) are adjacent.
-  work.reverse();
-  await measure(repoRoot, work);
+  // Each path's changes are queued oldest first, so a blob's two uses (new
+  // side, then old side of the next change) are adjacent.
+  for (const w of await measure(repoRoot, work)) warn(w);
   for (const [entry, delta] of deltas) entry.words = deltaSize(delta);
   return histories;
 }

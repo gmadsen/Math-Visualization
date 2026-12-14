@@ -331,6 +331,67 @@ await suite(async () => {
   }
 });
 
+// After the cut-over: the rendered page is no longer tracked, so a topic's
+// readable text at a commit is its content JSON rendered by today's renderers.
+// The tracked HTML below is deliberately not what today's template writes, so
+// the untracking commit would read as a change if the two were compared.
+await suite(async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'page-history-'));
+  try {
+    const repo = join(dir, 'repo');
+    mkdirSync(repo);
+    git(repo, 'init', '-q');
+    const [hero, intro, quintic] = SECTIONS.split(/\n\n(?=<section)/);
+    const doc = (introHtml, { split = false, widget = null } = {}) => JSON.stringify({
+      topic: 'galois', title: 'Galois theory', hero: `${hero}\n`,
+      sections: [
+        { id: 'intro', blocks: split
+          ? [{ type: 'raw', html: introHtml.slice(0, introHtml.indexOf('<p>')) }, { type: 'raw', html: `${introHtml.slice(introHtml.indexOf('<p>'))}\n` }]
+          : [{ type: 'raw', html: `${introHtml}\n` }] },
+        { id: 'quintic', blocks: [{ type: 'raw', html: quintic },
+          ...(widget ? [{ type: 'widget', slug: widget, params: { widgetId: 'w-x', title: 'Radical towers' } }] : [])] },
+      ],
+    }, null, 2);
+    const para = '<p>Each automorphism permutes the roots, so the Galois group embeds in a symmetric group.</p>\n';
+    const more = '<p>A tower of radical extensions gives a solvable Galois group, and conversely in characteristic zero.</p>\n';
+    const withPara = intro.replace('<div class="quiz"', `${para}<div class="quiz"`);
+    const withMore = withPara.replace('<div class="quiz"', `${more}<div class="quiz"`);
+
+    commitFiles(repo, '2026-04-18', 'feat: galois — new topic', { 'galois.html': templatePage(SECTIONS), 'content/galois.json': doc(intro) });
+    commitFiles(repo, '2026-04-19', 'feat(galois): explain the embedding (tracked page)', {
+      'galois.html': templatePage(SECTIONS.replace(intro, withPara)), 'content/galois.json': doc(withPara) });
+    git(repo, 'rm', '-q', '--cached', 'galois.html');
+    commitFiles(repo, '2026-04-20', 'build: topic pages become build outputs', { '.gitignore': '/*.html\n' });
+    commitFiles(repo, '2026-04-21', 'feat(galois): radical towers (content only)', { 'content/galois.json': doc(withMore) });
+    commitFiles(repo, '2026-04-22', 'refactor(galois): split the intro block', { 'content/galois.json': doc(withMore, { split: true }) });
+    commitFiles(repo, '2026-04-23', 'feat(shell): template change', { 'scripts/lib/topic-shell.mjs': '// a template that renders differently\n' });
+    commitFiles(repo, '2026-04-24', 'fix(galois): one word', { 'content/galois.json': doc(withMore.replace('conversely', 'vice versa'), { split: true }) });
+    commitFiles(repo, '2026-04-25', 'feat(galois): a widget no renderer knows', {
+      'content/galois.json': doc(withMore.replace('conversely', 'vice versa').replace('<div class="quiz"', '<p>The general quintic has Galois group the full symmetric group on five letters.</p>\n<div class="quiz"'),
+        { split: true, widget: 'no-such-widget' }) });
+
+    const warnings = [];
+    const histories = await readPageHistories(repo, new Map([['galois', topicFiles('galois')]]), 'test', { warn: (m) => warnings.push(m) });
+    const galois = histories.get('galois') || [];
+    const byMessage = Object.fromEntries(galois.map((c) => [c.message, c.words]));
+    check('cut-over: the template-only commit is not in the page history', !('feat(shell): template change' in byMessage), messages(galois));
+    check('cut-over: untracking the page is not a change', byMessage['build: topic pages become build outputs'] === 0, JSON.stringify(byMessage));
+    check('cut-over: a content-only edit is measured on the rendered page', isUpdate(byMessage['feat(galois): radical towers (content only)']), JSON.stringify(byMessage));
+    check('cut-over: content re-plumbing with the same render is not a change', byMessage['refactor(galois): split the intro block'] === 0, JSON.stringify(byMessage));
+    check('cut-over: a one-word content fix is below the minimum', byMessage['fix(galois): one word'] === 3, JSON.stringify(byMessage));
+    check('cut-over: a blob that no longer renders is compared by its JSON text, not dropped',
+      isUpdate(byMessage['feat(galois): a widget no renderer knows']), JSON.stringify(byMessage));
+    check('cut-over: the unrenderable blob is reported once, naming the file',
+      warnings.length === 1 && warnings[0].includes('content/galois.json') && warnings[0].includes('no-such-widget'), JSON.stringify(warnings));
+    const rows = changelogCommits(galois).map((c) => c.message);
+    check('cut-over: rows span both sides of the cut-over',
+      JSON.stringify(rows) === JSON.stringify(['feat(galois): a widget no renderer knows', 'feat(galois): radical towers (content only)',
+        'feat(galois): explain the embedding (tracked page)', 'feat: galois — new topic']), JSON.stringify(rows));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 if (failures.length) {
   console.error(`test-page-history: ${failures.length} failure(s)`);
   for (const f of failures) console.error(`  [x] ${f}`);
