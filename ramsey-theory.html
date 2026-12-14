@@ -298,7 +298,8 @@ window.MVKatexMacros={
     const rec=recBound(s,t), bin=binom(s+t-2,s-1);
     const exact=lookup(s,t);
     const maxV=Math.max(rec,bin, exact && /^[0-9]+$/.test(exact)?+exact:0, 1);
-    const x0=140, fullW=380;
+    // fullW leaves room right of the longest bar for its label ("binomial C(12,6) = 924").
+    const x0=140, fullW=320;
     const sc=v=> fullW * v / maxV;
     bar(x0, 60, sc(rec), 30, 'var(--violet)', 'recurrence ≤ '+rec);
     bar(x0, 110, sc(bin), 30, 'var(--cyan)', 'binomial C('+(s+t-2)+','+(s-1)+') = '+bin);
@@ -663,7 +664,8 @@ window.MVKatexMacros={
     const cells=lineCells();
     const inLine=new Set(cells.map(c=>c[0]+'-'+c[1]));
     // grid: c1 = column (x), c2 = row (y), origin bottom-left
-    const pad=70, cell=Math.min((W-2*pad)/t, 64), gx=pad, gy=60;
+    // Cells shrink with t so the grid and the progression under it fit the frame at t = 5.
+    const pad=70, cell=Math.min((W-2*pad)/t, 64, 230/t), gx=pad, gy=60;
     for(let c2=t;c2>=1;c2--) for(let c1=1;c1<=t;c1++){
       const x=gx+(c1-1)*cell, y=gy+(t-c2)*cell;
       const on=inLine.has(c1+'-'+c2);
