@@ -120,7 +120,8 @@ def test_malformed_events_are_rejected_and_nothing_is_stored(client, fields):
 def test_delete_one_removes_only_that_event(client):
     a, b = event(), event()
     client.post("/api/events", json={"events": [a, b]})
-    assert client.delete(f"/api/events/{a['id']}").status_code == 204
+    r = client.delete(f"/api/events/{a['id']}")
+    assert (r.status_code, r.json()) == (200, {"deleted": 1})
     assert [x["id"] for x in client.get("/api/events").json()["events"]] == [b["id"]]
     assert client.delete(f"/api/events/{a['id']}").status_code == 404
 

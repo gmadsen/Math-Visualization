@@ -41,17 +41,17 @@ const topics = defineCollection({
 
 const concepts = defineCollection({
   loader: glob({ base: '../concepts', pattern: SLUGS }),
-  schema: z.object({
+  schema: z.looseObject({
     topic: z.string(),
     title: z.string(),
-    concepts: z.array(z.object({
+    concepts: z.array(z.looseObject({
       id: z.string(),
       title: z.string(),
       anchor: z.string(),
       prereqs: z.array(z.string()),
       blurb: z.string(),
-    }).passthrough()),
-  }).passthrough(),
+    })),
+  }),
 });
 
 // Quiz banks are handed to the legacy quiz runtime whole, so only the

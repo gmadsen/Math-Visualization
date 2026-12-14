@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 from datetime import UTC, datetime
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException, Response
+from fastapi import FastAPI, HTTPException
 from fastapi.openapi.docs import get_swagger_ui_html
 from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
@@ -70,11 +70,13 @@ def create_app(db_path: Path) -> FastAPI:
     def list_events() -> EventList:
         return EventList(events=[_out(r) for r in db.list_events(db_path)])
 
-    @app.delete("/api/events/{event_id}", status_code=204)
-    def delete_event(event_id: str) -> Response:
+    # 200 with a count rather than 204, the same answer as reset-all; Chromium
+    # also reports a 204 to fetch() as an aborted request in its devtools.
+    @app.delete("/api/events/{event_id}")
+    def delete_event(event_id: str) -> Deleted:
         if not db.delete_event(db_path, event_id):
             raise HTTPException(status_code=404, detail="no such event")
-        return Response(status_code=204)
+        return Deleted(deleted=1)
 
     @app.delete("/api/events")
     def reset_all() -> Deleted:
