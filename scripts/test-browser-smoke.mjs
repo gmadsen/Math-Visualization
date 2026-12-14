@@ -48,7 +48,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright';
+import { chromium, firefox } from 'playwright';
 import { findUnreadableText } from './lib/contrast-check.mjs';
 import { routeOffline } from './lib/offline-katex.mjs';
 import { RANDOM_SEED, seedRandomInitScript } from './lib/seeded-random.mjs';
@@ -681,14 +681,15 @@ function topicSlugs() {
 }
 
 function parseArgs(argv) {
-  const out = { only: null, headed: false, allPages: false, root: repoRoot };
+  const out = { only: null, headed: false, allPages: false, root: repoRoot, browser: 'chromium' };
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--only') out.only = argv[++i].split(',').map((s) => s.trim().replace(/\.html$/, ''));
     else if (argv[i] === '--headed') out.headed = true;
     else if (argv[i] === '--all-pages') out.allPages = true;
     else if (argv[i] === '--root') out.root = resolve(argv[++i]);
+    else if (argv[i] === '--browser' && ['chromium', 'firefox'].includes(argv[i + 1])) out.browser = argv[++i];
     else if (argv[i] === '--help' || argv[i] === '-h') {
-      console.log('usage: node scripts/test-browser-smoke.mjs [--only page1,page2] [--all-pages] [--root dir] [--headed]');
+      console.log('usage: node scripts/test-browser-smoke.mjs [--only page1,page2] [--all-pages] [--root dir] [--browser chromium|firefox] [--headed]');
       process.exit(0);
     } else {
       console.error(`unknown argument: ${argv[i]}`);
@@ -978,7 +979,9 @@ async function runPage(browser, origin, spec) {
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
-  let specs = [...PAGES, ...META_PAGES.map((m) => ({ ...m, meta: true })), ...PHONE_PAGES];
+  // Firefox has no phone emulation in Playwright (isMobile is refused), and
+  // the reader's browser is desktop Firefox: the phone check stays Chromium's.
+  let specs = [...PAGES, ...META_PAGES.map((m) => ({ ...m, meta: true })), ...(args.browser === 'firefox' ? [] : PHONE_PAGES)];
   if (args.allPages || args.only) {
     // Every other served page: topic pages get the checks every topic page
     // passes (commonChecks); other pages are load-only (errors only).
@@ -1001,17 +1004,17 @@ async function main() {
   const server = await startStaticServer(args.root);
   let browser;
   try {
-    browser = await chromium.launch({ headless: !args.headed });
+    browser = await { chromium, firefox }[args.browser].launch({ headless: !args.headed });
   } catch (err) {
-    console.error(`test-browser-smoke: could not launch Chromium: ${err.message.split('\n')[0]}`);
-    console.error('Install it with: (cd scripts && npx playwright install chromium)');
+    console.error(`test-browser-smoke: could not launch ${args.browser}: ${err.message.split('\n')[0]}`);
+    console.error(`Install it with: (cd scripts && npx playwright install ${args.browser})`);
     await server.close();
     process.exit(1);
   }
 
   const results = new Map();
   const queue = [...specs];
-  await Promise.all(Array.from({ length: CONCURRENCY }, async () => {
+  await Promise.all(Array.from({ length: args.browser === 'firefox' ? 1 : CONCURRENCY }, async () => {
     while (queue.length) {
       const spec = queue.shift();
       const t = Date.now();
