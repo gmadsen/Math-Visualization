@@ -151,6 +151,9 @@ function polyDivModP(a, b, p){
 function polyModPoly(a,b,p){ return polyDivModP(a,b,p)[1]; }
 function polyGCDP(a,b,p){
   a = a.slice(); b = b.slice();
+  // Trim leading zero coefficients first: f' can be zero mod p yet stored as
+  // [0,0,0,0] (x⁴ − 2 at p = 2), and dividing by it never terminated.
+  while(b.length>1 && b[b.length-1]===0) b.pop();
   while(b.length>1 || b[0]!==0){
     const r = polyModPoly(a,b,p);
     a = b; b = r;
@@ -846,7 +849,8 @@ Every conjugacy class, from every Galois group, gets hit by a positive, explicit
     }
     // draw
     while(svg.firstChild) svg.removeChild(svg.firstChild);
-    const x0 = 200, barMax = 380;
+    // Bars leave room on the right for the percentages (~170 units at 12 px).
+    const x0 = 200, barMax = 220;
     const lineY = 20;
     // headers
     const hd = SVG('text',{x:10, y:22, 'font-size':12, fill:'var(--mute)'});

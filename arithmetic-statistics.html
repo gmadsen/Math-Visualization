@@ -594,7 +594,9 @@ window.MVKatexMacros={
     const aH = avgRank(H_cur);
     svg.appendChild(SVG('line',{x1:xpx(H_cur),y1:MT,x2:xpx(H_cur),y2:H-MB,stroke:'var(--pink)','stroke-width':1,'stroke-dasharray':'3 3'}));
     svg.appendChild(SVG('circle',{cx:xpx(H_cur),cy:ypx(aH),r:5,fill:'var(--cyan)'}));
-    t=SVG('text',{x:xpx(H_cur)+8,y:ypx(aH)-8,'font-size':12,fill:'var(--cyan)'});
+    // Grows leftward near the right edge (H at its maximum).
+    const tf = xpx(H_cur) > W - 110;
+    t=SVG('text',{x:xpx(H_cur)+(tf?-8:8),y:ypx(aH)-8,'font-size':12,fill:'var(--cyan)','text-anchor':tf?'end':'start'});
     t.textContent='avg ≈ '+aH.toFixed(3); svg.appendChild(t);
     // readout
     out.textContent =
