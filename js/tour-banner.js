@@ -11,8 +11,8 @@
  *
  * On a hit it lazy-loads tours-data.js (window.MV_TOURS, generated from
  * tours.html by scripts/build-tours-data.mjs), finds the current page's stop in
- * the tour, and renders a fixed bottom bar: tour title · "stop N of M" ·
- * ← prev / next → · dismiss. Self-contained: injects its own CSS, uses the
+ * the tour, and renders a fixed bottom bar: tour title, "stop N of M",
+ * previous and next stop, dismiss. Self-contained: injects its own CSS, uses the
  * page's color tokens, and KaTeX-typesets the tour title if KaTeX is present.
  */
 (function () {
@@ -96,13 +96,13 @@
     bar.setAttribute('aria-label', 'Guided tour navigation');
     if (tour.color) bar.style.setProperty('--mtb-accent', 'var(--' + tour.color + ')');
     bar.innerHTML =
-      '<span class="mtb-tour">📍 <a href="./tours.html#' + esc(tour.id) + '">' + esc(tour.title) + '</a></span>'
+      '<span class="mtb-tour"><span class="mtb-label">Guided tour</span> <a href="./tours.html#' + esc(tour.id) + '">' + esc(tour.title) + '</a></span>'
       + '<span class="mtb-pos">stop ' + (idx + 1) + ' of ' + n + '</span>'
       + '<span class="mtb-nav">'
-      + (prevUrl ? '<a class="mtb-btn" href="' + prevUrl + '" rel="prev">← prev</a>'
-        : '<span class="mtb-btn disabled">← prev</span>')
-      + (nextUrl ? '<a class="mtb-btn" href="' + nextUrl + '" rel="next">next →</a>'
-        : '<span class="mtb-btn disabled">next →</span>')
+      + (prevUrl ? '<a class="mtb-btn" href="' + prevUrl + '" rel="prev">Previous stop</a>'
+        : '<span class="mtb-btn disabled">Previous stop</span>')
+      + (nextUrl ? '<a class="mtb-btn" href="' + nextUrl + '" rel="next">Next stop</a>'
+        : '<span class="mtb-btn disabled">Next stop</span>')
       + '</span>'
       + '<button class="mtb-close" type="button" aria-label="Dismiss tour banner">✕</button>';
     document.body.appendChild(bar);
@@ -130,7 +130,8 @@
       + 'padding:.5rem 1rem;background:color-mix(in srgb, var(--panel,#161b24) 95%, transparent);'
       + 'border-top:2px solid var(--mtb-accent, var(--cyan,#7de0d6));backdrop-filter:blur(8px);'
       + 'font-size:.85rem;color:var(--ink,#e6edf3);box-shadow:0 -2px 14px rgba(0,0,0,.28)}'
-      + '#mv-tour-banner .mtb-tour{font-weight:600}'
+      + '#mv-tour-banner .mtb-tour{font-weight:700}'
+      + '#mv-tour-banner .mtb-label{font-weight:400;font-style:italic;color:var(--mute,#8c9aa6);margin-right:.4rem}'
       + '#mv-tour-banner .mtb-tour a{color:var(--mtb-accent, var(--cyan,#7de0d6));text-decoration:none}'
       + '#mv-tour-banner .mtb-tour a:hover{text-decoration:underline}'
       + '#mv-tour-banner .mtb-pos{color:var(--mute,#8c9aa6);font-variant-numeric:tabular-nums}'

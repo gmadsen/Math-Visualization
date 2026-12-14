@@ -1,5 +1,5 @@
 // ABOUTME: The site's cross-page nav row: the "explore" meta pages in display order, and the
-// ABOUTME: subset topic pages show. Used by inject-meta-nav.mjs (meta pages) and topic-shell.mjs.
+// ABOUTME: shorter bar the home, all-topics and topic pages share. Used by inject-meta-nav.mjs (meta pages) and topic-shell.mjs.
 
 // [page, label]. Every meta page in this list carries the full row (see
 // scripts/inject-meta-nav.mjs). Utility pages (latex-cheatsheet, progress,
@@ -18,7 +18,12 @@ export const SITE_NAV = [
   ['search.html', 'Search'],
 ];
 
-// Topic pages' top nav also holds the breadcrumb, theme slot and the auto-TOC,
-// so it shows only the surfaces that lead into topics.
-const TOPIC_NAV_OMITS = new Set(['whos-who.html', 'open-problems.html', 'counterexamples.html']);
-export const TOPIC_NAV = SITE_NAV.filter(([page]) => !TOPIC_NAV_OMITS.has(page));
+// The ways in that the home page, the all-topics page and every topic page's
+// top bar share. index.html and topics.html write the same list by hand in
+// their .site-bar; topic pages get it from scripts/lib/topic-shell.mjs.
+export const SITE_BAR = [
+  ['topics.html', 'All topics'],
+  ['pathway.html', 'Pathway'],
+  ['mindmap.html', 'Mindmap'],
+  ['progress.html', 'Your progress'],
+];

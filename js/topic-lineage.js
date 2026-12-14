@@ -1,32 +1,22 @@
-// Concept-lineage mini-DAG strip.
+// ABOUTME: The page opening's "Builds on" and "Leads to" lines: the other topics whose concepts this page's
+// ABOUTME: concepts need, and those that need them, read from the concept graph (concepts/bundle.js).
 //
-// Rendered near the top of every topic page inside the
-// <div id="mv-lineage-mount"> rendered by scripts/lib/topic-shell.mjs. The
-// strip has three columns:
+// Renders into the <div id="mv-lineage-mount"> that scripts/lib/topic-shell.mjs
+// puts under the lede. Each line names topics, not concepts: a link goes to
+// the first concept section involved, and its tooltip lists all of them. Up to
+// MAX_SHOWN topics per line, most-connected first; the rest are behind an
+// "and N more" button that lists them in place.
 //
-//   Prereqs     |   This topic    |   Consumers
-//   -----------     -------------     ------------
-//   up to 5          up to 5          up to 5
-//   pill links       concept titles   pill links
-//
-// "Prereqs" = concepts from *other* topics that are direct prereqs of
-// some concept on this page. "Consumers" = concepts from *other* topics
-// that directly prereq some concept on this page. Both lists dedup by
-// concept id; in-topic edges are shown only as the centre column.
-//
-// Reads window.__MVConcepts (emitted by concepts/bundle.js). If the
-// bundle isn't loaded or the current page isn't a registered topic, the
-// strip hides itself gracefully and the page looks unchanged.
-//
-// Palette tokens only. Plain HTML pills (no SVG — the requirement says
-// "compact strip" and pills give us crisp text without worrying about
-// text sizing inside an SVG on mobile).
+// Reads window.__MVConcepts. If the bundle isn't loaded, the page isn't a
+// registered topic, or there is nothing on either side, the mount stays
+// hidden. html[data-hide-lineage] (js/display-prefs.js, "Links to other
+// topics") hides it with the margin references.
 (function () {
   'use strict';
 
   if (typeof document === 'undefined') return;
 
-  var MAX_PER_COLUMN = 5;
+  var MAX_SHOWN = 6;
 
   function currentSlug() {
     var path = (typeof location !== 'undefined' && location.pathname) || '';
@@ -84,190 +74,100 @@
 
   // Lineage: direct prereqs from *other* topics, and direct consumers
   // from *other* topics. Dedup by concept id, preserve first-seen order.
-  function computeLineage(index, slug, ownIds) {
-    var ownSet = {};
-    for (var i = 0; i < ownIds.length; i++) ownSet[ownIds[i]] = true;
-
-    var prereqs = [];
-    var prereqSeen = {};
-    var consumers = [];
-    var consumerSeen = {};
-
+  // Other topics on each side of this page's concepts, grouped by topic:
+  //   [{ topic, title, href, concepts: [title…] }], most edges first.
+  function computeLineage(index, mvc, slug, ownIds) {
+    var before = {}, after = {};
+    function add(group, c) {
+      if (!c || c.topic === slug) return;
+      var g = group[c.topic];
+      if (!g) {
+        var t = mvc.topics[c.topic];
+        g = group[c.topic] = { topic: c.topic, title: (t && t.title) || c.topic,
+          href: './' + c.topic + '.html' + (c.anchor ? '#' + c.anchor : ''), concepts: [], order: Object.keys(group).length };
+      }
+      if (g.concepts.indexOf(c.title) < 0) g.concepts.push(c.title);
+    }
     for (var k = 0; k < ownIds.length; k++) {
-      var id = ownIds[k];
-      var c = index.byId[id];
+      var c = index.byId[ownIds[k]];
       if (!c) continue;
-      // Direct prereqs (cross-topic only).
-      for (var p = 0; p < c.prereqs.length; p++) {
-        var pre = c.prereqs[p];
-        var preEntry = index.byId[pre];
-        if (!preEntry) continue;
-        if (preEntry.topic === slug) continue;
-        if (prereqSeen[pre]) continue;
-        prereqSeen[pre] = true;
-        prereqs.push(preEntry);
-      }
-      // Direct consumers (cross-topic only).
-      var cs = index.consumers[id] || [];
-      for (var q = 0; q < cs.length; q++) {
-        var consId = cs[q];
-        var consEntry = index.byId[consId];
-        if (!consEntry) continue;
-        if (consEntry.topic === slug) continue;
-        if (consumerSeen[consId]) continue;
-        consumerSeen[consId] = true;
-        consumers.push(consEntry);
-      }
+      for (var p = 0; p < c.prereqs.length; p++) add(before, index.byId[c.prereqs[p]]);
+      var cs = index.consumers[ownIds[k]] || [];
+      for (var q = 0; q < cs.length; q++) add(after, index.byId[cs[q]]);
     }
-    return {
-      prereqs: prereqs.slice(0, MAX_PER_COLUMN),
-      consumers: consumers.slice(0, MAX_PER_COLUMN)
-    };
-  }
-
-  function ownColumn(mvc, slug) {
-    var out = [];
-    if (!mvc || !mvc.topics || !mvc.topics[slug]) return out;
-    var concepts = mvc.topics[slug].concepts || [];
-    for (var i = 0; i < concepts.length && out.length < MAX_PER_COLUMN; i++) {
-      var c = concepts[i];
-      if (!c || !c.id) continue;
-      out.push({
-        id: c.id,
-        title: c.title || c.id,
-        topic: slug,
-        anchor: c.anchor || ''
-      });
+    function sorted(group) {
+      return Object.keys(group).map(function (k) { return group[k]; })
+        .sort(function (a, b) { return (b.concepts.length - a.concepts.length) || (a.order - b.order); });
     }
-    return out;
+    return { before: sorted(before), after: sorted(after) };
   }
 
-  function ensureStyle() {
-    if (document.getElementById('mv-lineage-style')) return;
-    var st = document.createElement('style');
-    st.id = 'mv-lineage-style';
-    st.textContent = [
-      // Match <main>'s centered 880px column so the banner doesn't bleed
-      // sideways into the fixed-position aside.sidetoc on wide viewports
-      // (the mount lives outside <main> — see scripts/lib/topic-shell.mjs — so
-      // without a max-width it would span the full viewport). GH issue #30.
-      '.lineage-strip{position:relative;max-width:880px;',
-      '  margin:0.8rem auto 1.2rem;padding:0.7rem 1.5rem;',
-      '  background:var(--panel);border:1px solid var(--line);',
-      '  border-radius:8px;display:grid;',
-      '  grid-template-columns:1fr auto 1fr;gap:0.6rem 0.9rem;',
-      '  align-items:start;font-size:0.86rem;line-height:1.35}',
-      '.lineage-strip[hidden]{display:none}',
-      '.lineage-strip .col{min-width:0}',
-      '.lineage-strip .col-head{color:var(--mute);font-size:0.78rem;',
-      '  text-transform:uppercase;letter-spacing:0.06em;',
-      '  margin:0 0 0.4rem;border-bottom:1px solid var(--line);',
-      '  padding-bottom:0.25rem}',
-      '.lineage-strip .pills{display:flex;flex-wrap:wrap;gap:0.3rem}',
-      '.lineage-strip .pill{display:inline-block;background:var(--panel2);',
-      '  border:1px solid var(--line);border-radius:999px;',
-      '  padding:2px 10px;font-size:0.82rem;color:var(--ink);',
-      '  text-decoration:none;max-width:100%;white-space:nowrap;',
-      '  overflow:hidden;text-overflow:ellipsis}',
-      '.lineage-strip a.pill:hover{color:var(--yellow);',
-      '  border-color:var(--yellow)}',
-      '.lineage-strip .pill.center{color:var(--yellow);',
-      '  border-color:var(--yellow);background:transparent}',
-      '.lineage-strip .arrow{color:var(--mute);font-size:1.1rem;',
-      '  align-self:center;user-select:none}',
-      '@media (max-width:720px){',
-      '  .lineage-strip{grid-template-columns:1fr;gap:0.5rem}',
-      '  .lineage-strip .arrow{display:none}',
-      '}'
-    ].join('');
-    document.head.appendChild(st);
-  }
-
-  function renderColumn(heading, items, opts) {
-    opts = opts || {};
-    var col = document.createElement('div');
-    col.className = 'col';
-    var h = document.createElement('div');
-    h.className = 'col-head';
-    h.textContent = heading;
-    col.appendChild(h);
-    var pills = document.createElement('div');
-    pills.className = 'pills';
-    for (var i = 0; i < items.length; i++) {
-      var c = items[i];
-      var href = './' + c.topic + '.html' + (c.anchor ? '#' + c.anchor : '');
-      var pill;
-      if (opts.inert) {
-        pill = document.createElement('span');
-        pill.className = 'pill center';
-      } else {
-        pill = document.createElement('a');
-        pill.className = 'pill';
-        pill.href = href;
-      }
-      pill.title = c.title + ' (' + c.topic + ')';
-      pill.textContent = c.title;
-      pills.appendChild(pill);
-    }
-    col.appendChild(pills);
-    return col;
-  }
-
-  function arrowCell() {
-    var a = document.createElement('div');
-    a.className = 'arrow';
-    a.setAttribute('aria-hidden', 'true');
-    a.textContent = '→';
+  function topicLink(g) {
+    var a = document.createElement('a');
+    a.href = g.href;
+    a.textContent = g.title;
+    a.title = g.concepts.join('; ');
     return a;
   }
 
-  // Show/hide is controlled by js/display-prefs.js — it owns the
-  // `lineageHidden` field of the mvnb.display record and toggles the
-  // `data-hide-lineage` attribute on <html>, which CSS uses to show/hide
-  // .lineage-strip.
+  // "A, B, C and D" with links; past MAX_SHOWN, an "and N more" button
+  // redraws the line with every topic (focus moves to the first new link).
+  function fillList(value, groups) {
+    var shown = groups.length <= MAX_SHOWN ? groups : groups.slice(0, MAX_SHOWN);
+    for (var i = 0; i < shown.length; i++) {
+      if (i > 0) value.appendChild(document.createTextNode(i === groups.length - 1 ? ' and ' : ', '));
+      value.appendChild(topicLink(shown[i]));
+    }
+    if (shown.length === groups.length) return;
+    value.appendChild(document.createTextNode(' and '));
+    var more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'ctx-more';
+    more.textContent = (groups.length - shown.length) + ' more';
+    more.addEventListener('click', function () {
+      while (value.firstChild) value.removeChild(value.firstChild);
+      for (var j = 0; j < groups.length; j++) {
+        if (j > 0) value.appendChild(document.createTextNode(j === groups.length - 1 ? ' and ' : ', '));
+        value.appendChild(topicLink(groups[j]));
+      }
+      value.querySelectorAll('a')[MAX_SHOWN].focus();
+    });
+    value.appendChild(more);
+  }
+
+  function row(label, groups) {
+    var p = document.createElement('p');
+    p.className = 'ctx-row';
+    var l = document.createElement('span');
+    l.className = 'ctx-label';
+    l.textContent = label;
+    var v = document.createElement('span');
+    v.className = 'ctx-value';
+    fillList(v, groups);
+    p.appendChild(l);
+    p.appendChild(v);
+    return p;
+  }
 
   function render() {
     var mount = document.getElementById('mv-lineage-mount');
     if (!mount) return;
     var mvc = window.__MVConcepts;
-    if (!mvc || !mvc.topics) {
-      mount.hidden = true;
-      return;
-    }
     var slug = currentSlug();
-    if (!slug || !mvc.topics[slug]) {
+    if (!mvc || !mvc.topics || !slug || !mvc.topics[slug]) {
       mount.hidden = true;
       return;
     }
     var index = buildIndex(mvc);
-    var ownIds = ownConceptIds(mvc, slug);
-    var lineage = computeLineage(index, slug, ownIds);
-    var own = ownColumn(mvc, slug);
-
-    // If there's nothing on either side, don't bother showing the strip.
-    if (lineage.prereqs.length === 0 && lineage.consumers.length === 0) {
+    var lineage = computeLineage(index, mvc, slug, ownConceptIds(mvc, slug));
+    if (!lineage.before.length && !lineage.after.length) {
       mount.hidden = true;
       return;
     }
-
-    ensureStyle();
-    mount.className = 'lineage-strip';
-    mount.hidden = false;
-    // Clear any previous render.
     while (mount.firstChild) mount.removeChild(mount.firstChild);
-
-    // The middle "This topic" column duplicated the page's TOC and was
-    // dropped per user feedback (the at-a-glance value was concentrated in
-    // the prereqs/consumers context, which lives only here). The mid-arrow
-    // is dropped with it. `own` is kept computed because computeLineage
-    // uses it to filter out edges that stay inside the topic.
-    void own;  // referenced for clarity that the value is intentionally unused
-    mount.appendChild(renderColumn('Prereqs', lineage.prereqs));
-    mount.appendChild(arrowCell());
-    mount.appendChild(renderColumn('Consumers', lineage.consumers));
-
-    // Visibility is controlled by html[data-hide-lineage] via CSS, toggled
-    // from the 🌳 button in the display-prefs toolbar.
+    if (lineage.before.length) mount.appendChild(row('Builds on', lineage.before));
+    if (lineage.after.length) mount.appendChild(row('Leads to', lineage.after));
+    mount.hidden = false;
   }
 
   if (document.readyState === 'loading') {

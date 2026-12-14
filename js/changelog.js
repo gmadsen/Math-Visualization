@@ -29,7 +29,7 @@
   }
 
   var block = el('details', 'changelog');
-  block.appendChild(el('summary', null, 'changelog'));
+  block.appendChild(el('summary', null, 'Changes to this page'));
   block.appendChild(table(rows.slice(0, VISIBLE)));
   var rest = rows.slice(VISIBLE);
   if (rest.length) {

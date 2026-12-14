@@ -1,5 +1,5 @@
-/* ABOUTME: Shared stylesheet for every topic page: palette, typography, widget chrome, nav,
-   ABOUTME: sidetoc, callouts, changelog. Per-topic additions live in content/<topic>.json `css`. */
+/* ABOUTME: Shared stylesheet for every topic page: palette, typefaces, the page's columns, top bar,
+   ABOUTME: contents rail, opening, callouts, margin references, widget and quiz frames, page end. */
 
 /* Topic pages load css/notebook.css (via theme-light.css) after this file, so
    it wins every tie. Font stacks (body, headings, code, .readout), the h3
@@ -12,22 +12,131 @@
   --yellow:#ffd866; --blue:#58c4dd; --green:#83c167;
   --pink:#e07a5f; --violet:#b39ddb; --cyan:#7de0d6;
 }
+/* The text face: Charis SIL, SIL's open build of Matthew Carter's Charter, a
+   face drawn for coarse output that holds its strokes on a dark screen and is a
+   long-standing companion to Computer Modern in TeX. Headings use Computer
+   Modern itself (KaTeX_Main, already loaded for the mathematics), as the home
+   and all-topics pages do. fonts/charis-sil/README.md: source, licence, subsets. */
+@font-face{font-family:'Charis SIL';font-style:normal;font-weight:400;font-display:swap;
+  src:url(../fonts/charis-sil/charis-sil-latin-400-normal.woff2) format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Charis SIL';font-style:italic;font-weight:400;font-display:swap;
+  src:url(../fonts/charis-sil/charis-sil-latin-400-italic.woff2) format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Charis SIL';font-style:normal;font-weight:700;font-display:swap;
+  src:url(../fonts/charis-sil/charis-sil-latin-700-normal.woff2) format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Charis SIL';font-style:italic;font-weight:700;font-display:swap;
+  src:url(../fonts/charis-sil/charis-sil-latin-700-italic.woff2) format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* Accented Latin for names (Čech, Erdős, Łojasiewicz): fetched only by a page that uses one. */
+@font-face{font-family:'Charis SIL';font-style:normal;font-weight:400;font-display:swap;
+  src:url(../fonts/charis-sil/charis-sil-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-017F,U+0218-021B}
+@font-face{font-family:'Charis SIL';font-style:italic;font-weight:400;font-display:swap;
+  src:url(../fonts/charis-sil/charis-sil-latin-ext-400-italic.woff2) format('woff2');unicode-range:U+0100-017F,U+0218-021B}
+@font-face{font-family:'Charis SIL';font-style:normal;font-weight:700;font-display:swap;
+  src:url(../fonts/charis-sil/charis-sil-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-017F,U+0218-021B}
+@font-face{font-family:'Charis SIL';font-style:italic;font-weight:700;font-display:swap;
+  src:url(../fonts/charis-sil/charis-sil-latin-ext-700-italic.woff2) format('woff2');unicode-range:U+0100-017F,U+0218-021B}
+
+/* The page's one column: prose, figures, quizzes and statements share both
+   edges. It is the 829px figures have always had (880px less the old 1.5rem
+   padding each side), and the text size is set with it for a line of about 80
+   characters. The contents rail stands left of the column; references to other
+   pages sit in the margin right of it where the screen has room.
+   --frame-w is the whole composition, centred: from 1400px the column sits on
+   the page's centre line with a rail-sized margin each side, so putting the
+   rail away moves nothing; from 1181px the rail and column are centred
+   together and the column re-centres when the rail is put away. */
+:root{
+  --col-w:829px;
+  --rail-w:13.5rem;
+  --rail-gap:2.5rem;
+  --note-w:14rem;
+  --note-gap:2.5rem;
+  --frame-w:calc(var(--rail-w) + var(--rail-gap) + var(--col-w));
+  --frame-left:max(1.5rem, calc((100% - var(--frame-w)) / 2));
+}
+@media (min-width:1400px){
+  :root{--frame-w:calc(var(--col-w) + 2 * (var(--rail-w) + var(--rail-gap)))}
+}
+/* Declared on body, not :root: css/notebook.css (loaded after this file, and
+   on meta pages too) sets the site-wide stacks on :root, and these must win on
+   topic pages only. No sans-serif: the bar, rail and captions are set in the
+   text face too, as a book sets its margins. */
+body{
+  --font-body:'Charis SIL', Charter, 'Bitstream Charter', Georgia, serif;
+  --font-display:var(--font-body);
+}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
   font-size:17px;line-height:1.65}
 a{color:var(--blue)}
 code{background:var(--code-bg);padding:1px 6px;border-radius:4px;color:var(--code-ink);font-size:0.92em}
-main{max-width:880px;margin:0 auto;padding:4rem 1.5rem 8rem}
+main,.page-end{max-width:880px;margin:0 auto;padding:0 1.5rem}
+main{padding-top:1rem}
+@media (min-width:1181px){
+  main,.page-end{width:var(--col-w);max-width:none;padding-left:0;padding-right:0;
+    margin-left:calc(var(--frame-left) + var(--rail-w) + var(--rail-gap));margin-right:auto}
+  html[data-hide-rail] :is(main,.page-end){margin-left:auto}
+}
+@media (min-width:1400px){
+  main,.page-end{margin-left:auto}
+}
+/* The reading-width knob (css/notebook.css, html[data-reading-width]) is for
+   the meta pages that still offer it; topic pages set their column here, so a
+   stored "narrow" or "wide" must not resize this column. body > raises these
+   above notebook.css's rules, which load later. */
+html[data-reading-width] body > main{max-width:880px}
+html[data-reading-width] body > aside.sidetoc{left:auto}
+@media (min-width:1181px){
+  html[data-reading-width] body > main{max-width:none}
+  html[data-reading-width] body > aside.sidetoc{left:var(--frame-left)}
+}
 h1{font-size:2.4rem;margin:0 0 0.4rem}
-h2{font-size:1.6rem;margin:3.2rem 0 0.8rem;color:var(--heading);border-bottom:1px solid var(--line);padding-bottom:.4rem}
+h2{font-size:1.6rem;margin:3.2rem 0 0.8rem;color:var(--heading)}
 h3{font-size:1.15rem;margin:1.8rem 0 .6rem}
 p{margin:0.7rem 0}
 .sub{color:var(--mute);margin-top:0;margin-bottom:2rem}
-.widget{background:var(--panel);border:1px solid var(--line);border-radius:10px;
-  padding:1rem 1.1rem 1.2rem;margin:1.2rem 0}
-.widget .hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.6rem;gap:.8rem;flex-wrap:wrap}
-.widget .hd .ttl{color:var(--heading)}
-.widget .hd .hint{color:var(--mute);font-size:.85rem}
+
+/* ---------- Headings and running text ---------- */
+/* (0,0,2) so these beat notebook.css's h1-h6 font rule wherever it loads. */
+main h1,main h2{font-family:var(--font-math-display);font-weight:400;letter-spacing:0}
+main h2{font-size:1.8rem;line-height:1.2;margin:4.2rem 0 1.1rem;padding:0;border:0}
+main h3{font-size:1.12rem;margin:2.2rem 0 .5rem}
+/* The space above a section belongs to the section, not its heading, so a
+   link to #section lands the heading itself just below the bar. */
+main > section:not(.hero){margin-top:4.2rem}
+main > .page-context + section{margin-top:3.6rem}
+main > section > h2:first-child{margin-top:0}
+/* Running text in the column is set a step up from the 17px base, which the
+   figures' own labels and controls keep: only direct children, so nothing
+   inside a widget changes, and not a block holding a figure (an <svg> or
+   <canvas> its labels would grow with); KaTeX's own <svg> glyphs (roots,
+   long arrows) are text and do not count. */
+main > section > :is(p,ul,ol,dl,blockquote,.note,.ok,.bad):not(:has(svg:not(.katex svg),canvas,.widget)),
+main > :is(p,ul,ol):not(.page-field):not(:has(svg:not(.katex svg),canvas,.widget)){font-size:var(--text-size)}
+:root{--text-size:1rem}
+@media (min-width:881px){:root{--text-size:1.15rem}}
+/* Each section holds its margin references (they float); a reference column
+   longer than what it sits beside pushes the next heading down, never into it. */
+main > section{display:flow-root}
+
+/* ---------- Statements: definitions, theorems, remarks ---------- */
+/* One kind of box in the text: a quiet wash across the column, no stripe. The
+   same classes inside a widget keep the widget's own look. */
+main :is(.note,.ok,.bad):not(.widget *){border-left:0;border-radius:6px;padding:.75rem 1rem;margin:1.4rem 0}
+html[data-theme="contrast"] main :is(.note,.ok,.bad):not(.widget *){border:1px solid var(--line)}
+
+/* ---------- Widget and quiz frames (containers only) ---------- */
+/* Horizontal padding and border are what they were, so the width a figure
+   gets inside is unchanged. Title over hint, both in the text face. */
+.widget{background:var(--panel);border:1px solid var(--line);border-radius:8px;
+  padding:1rem 1.1rem 1.2rem;margin:2rem 0}
+.widget .hd{display:flex;flex-direction:column;align-items:flex-start;gap:.1rem;margin-bottom:.8rem}
+main .widget .hd .ttl{color:var(--heading);font-family:var(--font-body);font-weight:700;font-size:1.02rem;line-height:1.35}
+.widget .hd .hint{color:var(--mute);font-size:.9rem;font-style:italic;line-height:1.45}
+main > section > .widget.quiz{margin:2.2rem 0 1rem}
 .row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:.4rem 0}
 .row label{color:var(--mute);font-size:.88rem}
 input[type="text"],input[type="number"],select{
@@ -99,38 +208,79 @@ svg text.halo{paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-lin
   .ks-wrap{max-width:100%}
   .ks-wrap > .ks-button{max-width:100%}
 }
-nav.toc{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(8px);
-  border-bottom:1px solid var(--line);padding:.6rem 1rem;z-index:10;
-  display:flex;gap:1rem;flex-wrap:wrap;font-size:.9rem}
+/* ---------- Top bar ---------- */
+/* Aligned with the page's columns: contents, the notebook and where you are on
+   the left; search, the site's ways in and the display menu on the right. */
+nav.toc{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:.4rem 1.1rem;
+  padding:.55rem var(--frame-left);
+  background:var(--bg);
+  border-bottom:1px solid var(--line);font-size:.95rem;line-height:1.3}
 nav.toc a{color:var(--mute);text-decoration:none}
-nav.toc a:hover{color:var(--yellow)}
-/* A section reached by its #anchor (sidetoc, n/p hotkeys) starts below the
+nav.toc a:hover{color:var(--ink)}
+nav.toc a[href^="#"]{display:none}
+nav.toc .toc-home{color:var(--ink);font-family:var(--font-math-display);font-size:1.08rem;white-space:nowrap}
+nav.toc .toc-home-mark{display:none}
+/* Where you are: on a desktop the rail's heading and the page's own opening
+   say it; the phone bar, which has neither in view, shows field and topic. */
+nav.toc .breadcrumb{display:none}
+nav.toc .bar-search{margin:0}
+nav.toc .bar-search input{width:12.5rem;background:var(--inset);color:var(--ink);border:1px solid var(--line);
+  border-radius:6px;padding:.32rem .6rem;font:inherit;font-size:.92rem}
+nav.toc .bar-search input::placeholder{color:var(--mute);opacity:1}
+nav.toc .nav-links{margin:0;gap:.1rem;flex-wrap:nowrap;white-space:nowrap}
+nav.toc .nav-links a.nav-link{font-family:inherit;font-size:.95rem;font-weight:400;padding:.3rem .5rem}
+/* The contents button: a small page-with-sidebar mark whose sidebar is drawn
+   solid while the rail is out. */
+nav.toc .sidetoc-drawer-toggle{display:inline-flex;align-items:center;gap:.5rem;margin:0 0 0 -.6rem;
+  background:transparent;border:1px solid transparent;border-radius:6px;padding:.3rem .6rem;
+  color:var(--mute);font:inherit;font-size:.95rem;line-height:1.2;cursor:pointer}
+nav.toc .sidetoc-drawer-toggle::before{content:"";width:15px;height:12px;box-sizing:border-box;
+  border:1.5px solid currentColor;border-left-width:1.5px;border-radius:2px;font-size:0}
+nav.toc .sidetoc-drawer-toggle[aria-expanded="true"]::before{border-left-width:6px}
+nav.toc .sidetoc-drawer-toggle:hover{color:var(--ink);background:var(--panel2);border-color:var(--line)}
+/* The display menu (js/display-prefs.js). */
+.mv-reader-menu{position:relative;display:inline-flex}
+.mv-reader-btn{background:transparent;color:var(--mute);border:1px solid var(--line);border-radius:6px;
+  padding:.3rem .7rem;font:inherit;font-size:.95rem;line-height:1.2;cursor:pointer}
+.mv-reader-btn:hover,.mv-reader-btn[aria-expanded="true"]{color:var(--ink);background:var(--panel2)}
+.mv-reader-panel{position:absolute;right:0;top:calc(100% + .55rem);z-index:20;width:16.5rem;
+  background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;
+  padding:.9rem 1rem .6rem;box-shadow:0 14px 36px rgba(0,0,0,.35);font-size:.95rem}
+.mv-reader-panel[hidden]{display:none}
+.mv-reader-panel fieldset{border:0;margin:0 0 .7rem;padding:0;min-width:0}
+.mv-reader-panel legend{padding:0;margin:0 0 .3rem;color:var(--mute);font-style:italic;font-size:.9rem}
+.mv-reader-panel label{display:flex;align-items:center;gap:.55rem;padding:.18rem 0;cursor:pointer}
+.mv-reader-panel label.is-unavailable{color:var(--mute);cursor:default}
+.mv-reader-panel .mv-reader-note{margin:.1rem 0 .2rem 1.6rem;font-size:.85rem;font-style:italic;color:var(--mute);line-height:1.4}
+.mv-reader-panel input{accent-color:var(--yellow);margin:0}
+/* A section reached by its #anchor (rail, n/p hotkeys) starts below the
    sticky bar, whose height js/breadcrumb.js publishes as --toc-h. */
 main section[id]{scroll-margin-top:calc(var(--toc-h,4rem) + .5rem)}
-/* The phone bar (<=700px): one row of back, where you are, Sections
-   (js/sidetoc.js) and "more" (js/breadcrumb.js), which opens #toc-more as a
-   panel under the bar. Wider, #toc-more is display:contents: its links and
-   toggles sit in the bar. The breakpoint is the phone one on purpose, not the
-   1180px at which the sidetoc becomes a drawer: a desktop window of 800-1180px
-   has room for the links and keeps them in view. */
+/* The phone bar (<=700px): one row of contents, home, where you are and
+   "more" (js/breadcrumb.js), which opens #toc-more as a panel under the bar.
+   Wider, #toc-more is display:contents: its search, links and menu sit in the
+   bar. */
 .toc-more{display:contents}
-.toc-more-btn,.breadcrumb .bc-here,.toc-more-steps{display:none}
+.toc-more-btn{display:none}
+nav.toc .bar-search{margin-left:auto}
+@media (max-width:1300px){
+  nav.toc .bar-search input{width:11rem}
+}
 @media (max-width:700px){
   nav.toc{flex-wrap:nowrap;align-items:center;gap:.35rem;padding:.3rem .5rem}
+  main .hero h1{font-size:2.1rem}
   nav.toc .toc-home{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
-    min-width:44px;min-height:44px;padding:0 .35rem;border-radius:6px}
-  nav.toc .toc-home{font-size:1.25rem;line-height:1}
-  nav.toc .toc-home-label{font-size:.9rem}
-  aside.sidetoc a{display:flex;align-items:center;min-height:44px}
-  nav.toc .breadcrumb{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:flex-start;
-    flex-wrap:nowrap;gap:0;line-height:1.25}
-  nav.toc .breadcrumb > :not(.bc-section):not(.bc-here){display:none}
+    min-width:44px;min-height:44px;padding:0 .35rem;border-radius:6px;font-family:var(--font-body)}
+  nav.toc .toc-home-mark{display:inline;font-size:1.25rem;line-height:1}
+  nav.toc .toc-home-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  aside.sidetoc a{min-height:44px;align-content:center}
+  nav.toc .breadcrumb{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:0;line-height:1.25}
   nav.toc .breadcrumb > *{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  nav.toc .breadcrumb .bc-section{font-size:.72rem;font-family:var(--font-display)}
-  nav.toc .breadcrumb .bc-here{display:block;color:var(--ink);font-size:.95rem;font-family:var(--font-display)}
-  nav.toc .sidetoc-drawer-toggle,nav.toc .toc-more-btn{flex:0 0 auto;min-height:44px;margin-left:0}
-  nav.toc .toc-more-btn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;
-    padding:0 .5rem;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:6px;
+  nav.toc .breadcrumb .bc-section{display:block;font-size:.72rem;color:var(--mute)}
+  nav.toc .breadcrumb .bc-here{display:block;color:var(--ink);font-size:.95rem}
+  nav.toc .sidetoc-drawer-toggle{order:-1;flex:0 0 auto;min-height:44px;margin:0;padding:0 .55rem;border-color:var(--line);background:var(--panel2)}
+  nav.toc .toc-more-btn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;
+    flex:0 0 auto;padding:0 .5rem;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:6px;
     font-size:1.25rem;line-height:1}
   nav.toc .toc-more-btn[aria-expanded="true"]{border-color:var(--mute)}
   nav.toc .toc-more{display:none}
@@ -140,103 +290,181 @@ main section[id]{scroll-margin-top:calc(var(--toc-h,4rem) + .5rem)}
     border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
   nav.toc .toc-more > *{display:flex;flex-wrap:wrap;gap:.25rem;margin:0}
   nav.toc .toc-more > * + *{border-top:1px solid var(--line);padding-top:.5rem}
-  nav.toc .toc-more-steps{flex-direction:column}
   nav.toc .toc-more a,nav.toc .toc-more .nav-links a.nav-link{display:flex;align-items:center;min-height:44px;
-    padding:0 .7rem;border-radius:6px;font-size:.95rem;color:var(--ink)}
-  nav.toc .toc-more-steps a{color:var(--ink)}
-  nav.toc .toc-more .mv-theme-slot{flex-wrap:wrap;gap:.4rem}
-  nav.toc .toc-more .mv-theme-toggle,nav.toc .toc-more .mv-display-toggle{min-height:44px;min-width:44px;
-    display:inline-flex;align-items:center;justify-content:center;gap:.4rem;font-size:.9rem}
-  nav.toc .toc-more .mv-theme-toggle{margin-left:0;padding:0 .8rem}
-  nav.toc .toc-more .mv-theme-toggle::before{content:"Switch theme to"}
-  nav.toc .toc-more .mv-display-toggles{display:flex;flex-wrap:wrap;gap:.4rem}
-  /* A labelled button in the panel; its off state dims the icon, not the label. */
-  nav.toc .toc-more .mv-display-toggle--off{opacity:1}
-  nav.toc .toc-more .mv-display-toggle--off svg{opacity:.35}
-  nav.toc .toc-more .mv-display-toggle--widgets::after{content:"Widgets"}
-  nav.toc .toc-more .mv-display-toggle--quizzes::after{content:"Quizzes"}
-  nav.toc .toc-more .mv-display-toggle--lineage::after{content:"Lineage"}
-  /* The reading column is already narrower than every width setting. */
-  nav.toc .toc-more .mv-display-toggle--width{display:none}
+    padding:0 .45rem;border-radius:6px;font-size:.95rem;color:var(--ink)}
+  nav.toc .bar-search,nav.toc .bar-search input{width:100%}
+  nav.toc .bar-search input{min-height:44px;font-size:1rem}
+  /* In the panel the display menu is open in place, its controls full-size. */
+  nav.toc .toc-more .mv-reader-btn{display:none}
+  nav.toc .toc-more .mv-reader-panel{display:block;position:static;width:100%;box-shadow:none;border:0;background:none;padding:.2rem .5rem}
+  /* Choices side by side, so the panel stays short enough to tap past. */
+  nav.toc .toc-more .mv-reader-panel fieldset{display:flex;flex-wrap:wrap;column-gap:1.3rem}
+  nav.toc .toc-more .mv-reader-panel legend{float:left;width:100%}
+  nav.toc .toc-more .mv-reader-panel label{min-height:44px}
+  /* The unavailable view and its reason go last, together. */
+  nav.toc .toc-more .mv-reader-panel label.is-unavailable{order:1}
+  nav.toc .toc-more .mv-reader-panel .mv-reader-note{order:2;width:100%;margin-top:0}
+  nav.toc .toc-more .nav-links{gap:0;justify-content:space-between}
+  nav.toc .toc-more .nav-links a.nav-link{padding:0 .35rem;font-size:.92rem}
 }
-@media (max-width:520px){
-  .toc-home-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* ---------- Contents rail ---------- */
+/* Wide screens: a fixed rail left of the text (notebook.css turns it into a
+   drawer at <=1180px). The reader can put it away (html[data-hide-rail],
+   js/display-prefs.js); the page then centres the figure column. */
+@media (min-width:1181px){
+  aside.sidetoc{position:fixed;top:calc(var(--toc-h,3.2rem) + 2.4rem);left:var(--frame-left);
+    width:var(--rail-w);max-height:calc(100vh - var(--toc-h,3.2rem) - 3.6rem);overflow-y:auto;
+    padding:0 .25rem 1rem 0;font-size:.9rem;z-index:5;scrollbar-width:thin}
+  html[data-hide-rail] aside.sidetoc{display:none}
 }
-/* sticky sidebar TOC (wide screens; notebook.css turns it into a drawer at <=1180px) */
-aside.sidetoc{position:fixed;top:4.2rem;
-  left:max(1rem, calc(50% - 440px - 220px));
-  width:200px;max-height:calc(100vh - 6rem);overflow-y:auto;
-  padding-right:1rem;border-right:1px solid var(--line);
-  font-size:.88rem;z-index:5}
-aside.sidetoc .sidetoc-title{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--mute);margin:0 0 .5rem;padding-bottom:.35rem;border-bottom:1px solid var(--line)}
+aside.sidetoc .sidetoc-title{font-family:var(--font-math-display);font-size:1.12rem;color:var(--ink);
+  line-height:1.25;margin:0 0 .7rem .75rem}
+aside.sidetoc .sidetoc-title a{color:inherit;text-decoration:none}
 aside.sidetoc ol{list-style:none;padding:0;margin:0}
 aside.sidetoc li{margin:0}
-aside.sidetoc a{display:block;padding:.3rem .5rem;color:var(--mute);text-decoration:none;
-  border-left:2px solid transparent;line-height:1.35;
-  transition:color 120ms ease, border-color 120ms ease}
+aside.sidetoc a{display:grid;grid-template-columns:1.55rem 1fr auto;align-items:baseline;column-gap:.1rem;
+  padding:.26rem .4rem .26rem .65rem;color:var(--mute);text-decoration:none;
+  border-left:2px solid transparent;line-height:1.35;outline-offset:-2px}
 aside.sidetoc a:hover{color:var(--ink)}
-aside.sidetoc a.active{color:var(--yellow);border-left-color:var(--yellow)}
-@media (min-width:1181px){ nav.toc a[href^="#"]{display:none} }
-.hero{padding:3rem 0 1rem}
+aside.sidetoc a.active{color:var(--ink);border-left-color:var(--section-accent,var(--yellow))}
+aside.sidetoc .st-num{font-variant-numeric:tabular-nums;color:var(--mute)}
+aside.sidetoc a.active .st-num{color:inherit}
+/* Quiz state per section: a ring until every quiz in it is passed, then a dot. */
+aside.sidetoc .st-mark{width:.5rem;height:.5rem;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--mute) 70%,transparent);
+  align-self:center;margin-left:.45rem}
+aside.sidetoc .st-mark.is-done{background:var(--green);border-color:var(--green)}
+aside.sidetoc .st-mark.is-part{background:linear-gradient(90deg,var(--green) 50%,transparent 50%);border-color:var(--green)}
+/* ---------- The opening ---------- */
+.page-field{margin:0;padding-top:3.2rem;font-size:.95rem}
+.page-field a{color:var(--mute);text-decoration:none;display:inline-flex;align-items:center;gap:.5rem}
+.page-field a::before{content:"";width:.55rem;height:.55rem;border-radius:50%;background:var(--section-accent)}
+.page-field a:hover{color:var(--ink)}
+.hero{padding:.5rem 0 0}
+main .hero h1{font-size:2.75rem;line-height:1.12;color:var(--heading);margin:0 0 1rem}
+.hero .sub{font-size:1.3rem;line-height:1.55;color:var(--lede-ink);margin:0 0 1.6rem}
+.page-context{font-size:.95rem;line-height:1.5;color:var(--mute);margin:0 0 1rem;
+  display:grid;row-gap:.35rem}
+.page-context .page-lineage{display:grid;row-gap:.35rem}
+.page-context .page-lineage[hidden]{display:none}
+.ctx-row{display:grid;grid-template-columns:6.8rem 1fr;column-gap:1rem;margin:0}
+.ctx-label{font-style:italic}
+.ctx-value a{color:var(--ink);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--ink) 28%,transparent);
+  text-underline-offset:.18em}
+.ctx-value a:hover{text-decoration-color:var(--section-accent,var(--ink))}
+.ctx-more{background:none;border:0;padding:0;font:inherit;color:var(--mute);text-decoration:underline;
+  text-decoration-style:dotted;text-underline-offset:.18em;cursor:pointer}
+.ctx-more:hover{color:var(--ink);background:none}
 .small{font-size:.88rem;color:var(--mute)}
 footer{color:var(--mute);font-size:.88rem;text-align:center;margin-top:4rem}
+/* A colophon line some pages end their last section with. */
+main section > footer{text-align:left}
+/* ---------- The page end ---------- */
+main{padding-bottom:2rem}
+footer.page-end{text-align:left;font-size:1rem;margin-top:3rem;padding-top:1.4rem;padding-bottom:5rem;
+  border-top:1px solid var(--line)}
+.page-steps{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.page-steps:empty{display:none}
+.page-steps a{display:block;text-decoration:none;color:var(--ink);padding:.2rem 0}
+.page-steps a.next{grid-column:2;text-align:right}
+.page-steps .step-label{display:block;color:var(--mute);font-style:italic;font-size:.9rem}
+.page-steps .step-title{display:block;font-family:var(--font-math-display);font-size:1.3rem;line-height:1.3}
+.page-steps a:hover .step-title{text-decoration:underline;text-decoration-color:var(--section-accent);text-underline-offset:.2em}
 table.plain{width:100%;border-collapse:collapse;font-size:.95rem;margin:.6rem 0}
 table.plain th,table.plain td{padding:.35rem .5rem;border-bottom:1px solid var(--line);text-align:left}
 table.plain th{color:var(--mute);font-weight:500}
-aside.callback{
-  margin:1.2rem 0;padding:.7rem 1rem;
-  background:color-mix(in srgb, var(--blue) 5%, transparent);
-  border-left:3px solid color-mix(in srgb, var(--cyan) 45%, transparent);
-  border-radius:0 6px 6px 0;
-  font-size:.93rem;
+/* ---------- References to other pages ("See also", "Used in") ---------- */
+/* Generated asides (scripts/audit-callbacks.mjs, inject-used-in-backlinks.mjs)
+   near the end of a section, before its quiz. From 1400px they hang in the
+   margin right of the column, beside the quiz, taking no room from it (a
+   float pulled outside by a negative margin). Narrower, each is one quiet run
+   of text: "See also: A; B." */
+aside:is(.callback,.related){margin:1.2rem 0;font-size:.92rem;line-height:1.5;color:var(--mute)}
+aside:is(.callback,.related) a{color:var(--ink);text-decoration:none}
+aside:is(.callback,.related) a:hover{text-decoration:underline;text-decoration-color:var(--section-accent,var(--ink));text-underline-offset:.18em}
+aside:is(.callback,.related) .ttl{font-style:italic}
+aside.related .more{font-style:italic}
+aside:is(.callback,.related) ul{list-style:none;margin:0;padding:0}
+@media (max-width:1399px){
+  aside:is(.callback,.related) :is(.ttl,ul,li),aside.related > div{display:inline;margin:0}
+  aside:is(.callback,.related) .ttl::after{content:": "}
+  aside:is(.callback,.related) li:not(:last-child)::after,
+  aside.related > div:not(.ttl):not(:last-child)::after{content:"; "}
 }
-aside.callback .ttl{
-  font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--mute);margin-bottom:.3rem;font-weight:600;
+/* The quiz-beside view takes the right margin for its pane. */
+html[data-view="beside"] aside:is(.callback,.related) :is(.ttl,ul,li),
+html[data-view="beside"] aside.related > div{display:inline;margin:0}
+html[data-view="beside"] aside:is(.callback,.related) .ttl::after{content:": "}
+html[data-view="beside"] aside:is(.callback,.related) li:not(:last-child)::after,
+html[data-view="beside"] aside.related > div:not(.ttl):not(:last-child)::after{content:"; "}
+@media (min-width:1400px){
+  html:not([data-view="beside"]) main > section > aside:is(.callback,.related){float:right;clear:right;width:var(--note-w);
+    margin:.35rem calc(-1 * (var(--note-w) + var(--note-gap))) 1.1rem 0;font-size:.86rem;line-height:1.45}
+  html:not([data-view="beside"]) main > section > aside:is(.callback,.related) + aside:is(.callback,.related){margin-top:.2rem}
+  html:not([data-view="beside"]) aside:is(.callback,.related) .ttl{margin:0 0 .2rem}
+  html:not([data-view="beside"]) aside:is(.callback,.related) li,
+  html:not([data-view="beside"]) aside.related > div{margin:0 0 .3rem}
 }
-aside.callback ul{margin:0;padding-left:1.1rem}
-aside.callback ul li{margin:.15rem 0}
-aside.callback a{color:inherit}
-details.changelog{
-  margin:2rem 0 1rem;padding:.6rem .9rem;
-  background:var(--sunken);
-  border-radius:6px;
-  font-size:.85rem;
-}
-details.changelog summary{
-  cursor:pointer;letter-spacing:.1em;text-transform:uppercase;
-  font-size:.7rem;color:var(--mute);
-}
-details.changelog table{margin-top:.5rem;border-collapse:collapse;width:100%;font-size:.82rem}
-details.changelog td{padding:.2rem .6rem;border-bottom:1px dashed var(--hairline);vertical-align:top}
+details.changelog{margin:2.2rem 0 0;font-size:.9rem;color:var(--mute)}
+details.changelog summary{cursor:pointer;font-style:italic;width:max-content}
+details.changelog summary:hover{color:var(--ink)}
+details.changelog table{margin-top:.6rem;border-collapse:collapse;width:100%;font-size:.86rem}
+details.changelog td{padding:.25rem .6rem .25rem 0;border-bottom:1px solid var(--hairline);vertical-align:top}
 details.changelog td:first-child{color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
-aside.related{
-  margin:1.2rem 0;padding:.7rem 1rem;
-  background:color-mix(in srgb, var(--mute) 6%, transparent);
-  border-left:3px solid color-mix(in srgb, var(--mute) 55%, transparent);
-  border-radius:0 6px 6px 0;
-  font-size:.93rem;
-}
-aside.related .ttl{
-  font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--mute);margin-bottom:.3rem;font-weight:600;
-}
-aside.related > div{margin:.15rem 0}
-aside.related .more{color:var(--mute);font-style:italic}
-aside.related a{color:inherit}
-aside.tours-featured{margin:1.2rem 0;padding:.55rem .9rem;border:1px solid var(--line);border-left:3px solid var(--cyan);border-radius:8px;background:var(--panel);color:var(--mute);font-size:.9rem}
-aside.tours-featured .ttl{color:var(--cyan);font-weight:600;margin-right:.35rem}
-aside.tours-featured a{color:var(--cyan);text-decoration:none}
-aside.tours-featured a:hover{text-decoration:underline}
+details.changelog-rest summary{margin-top:.5rem}
+aside.tours-featured{margin:0}
+aside.tours-featured a{color:var(--ink)}
 html[data-hide-widgets] .widget { display: none !important; }
 html[data-hide-quizzes] .quiz { display: none !important; }
-html[data-hide-lineage] .lineage-strip { display: none !important; }
-.mv-display-toggles { display: inline-flex; gap: .6rem; align-items: center; }
-.mv-display-toggle { background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; cursor: pointer; font-size: 1.05rem; line-height: 1; color: inherit; transition: background 120ms ease, border-color 120ms ease; }
-.mv-display-toggle:hover { background: var(--panel); border-color: var(--mute); }
-.mv-display-toggle--off { opacity: 0.35; }
+html[data-hide-lineage] :is(.page-lineage,aside.callback,aside.related) { display: none !important; }
 /* A widget named by the URL hash (the home page's "something to play with"
    button links to one) lands below the sticky nav (--toc-h is its height, set
    by js/breadcrumb.js) and is outlined while it is the target. */
 .widget:target{scroll-margin-top:calc(var(--toc-h,4rem) + 1rem);box-shadow:0 0 0 2px color-mix(in srgb,var(--yellow) 65%,transparent),0 0 0 8px color-mix(in srgb,var(--yellow) 14%,transparent)}
+
+/* ---------- Reading views (js/display-prefs.js, js/reading-view.js) ---------- */
+/* Both quiz views show the quizzes whatever the "hide" boxes say. */
+html[data-view] main .widget.quiz{display:block!important}
+
+/* Quiz beside the text, from 1360px (BESIDE_MIN_PX in js/display-prefs.js):
+   the column keeps its width and each section's quizzes hang in a pane right
+   of it, reaching from the start of the stretch the quiz covers to past the
+   end of its section (js/reading-view.js sets both ends and shows one pane at
+   a time), whose inner box stays in view while that stretch scrolls. Below 1700px the rail is tucked away (the Contents
+   button opens it over the page); from 1700px rail, column and pane all fit. */
+@media (min-width:1360px){
+  html[data-view="beside"]{
+    --pane-gap:2.5rem;
+    --pane-w:min(30rem, calc(100vw - var(--col-w) - var(--pane-gap) - 3.5rem));
+    --frame-w:calc(var(--col-w) + var(--pane-gap) + var(--pane-w));
+  }
+  html[data-view="beside"] :is(main,.page-end){margin-left:var(--frame-left)}
+  html[data-view="beside"] main > section{position:relative}
+  .quiz-pane{position:absolute;top:0;bottom:0;left:calc(100% + var(--pane-gap));width:var(--pane-w)}
+  .quiz-pane-inner{position:sticky;top:calc(var(--toc-h,3.2rem) + 1rem);
+    max-height:calc(100vh - var(--toc-h,3.2rem) - 2rem);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+  .quiz-pane .widget.quiz{margin:0 0 1rem;font-size:.95rem}
+  .quiz-pane.is-off{visibility:hidden}
+}
+@media (min-width:1360px) and (max-width:1699px){
+  html[data-view="beside"] aside.sidetoc{display:none}
+  html[data-view="beside"] aside.sidetoc.is-drawer-open{display:block;position:fixed;left:0;top:0;bottom:0;
+    width:min(20rem,88vw);max-height:none;padding:1.5rem 1rem 1.2rem;background:var(--panel);
+    border-right:1px solid var(--line);box-shadow:12px 0 36px rgba(0,0,0,.35);z-index:110;overflow-y:auto}
+  html[data-view="beside"] .sidetoc-backdrop.is-active{position:fixed;inset:0;z-index:105;background:rgba(0,0,0,.45)}
+}
+@media (min-width:1700px){
+  html[data-view="beside"]:not([data-hide-rail]){--frame-w:calc(var(--rail-w) + var(--rail-gap) + var(--col-w) + var(--pane-gap) + var(--pane-w))}
+  html[data-view="beside"]:not([data-hide-rail]) :is(main,.page-end){margin-left:calc(var(--frame-left) + var(--rail-w) + var(--rail-gap))}
+}
+
+/* Quizzes only: the title, then each section that owns a quiz: its heading,
+   a link back to its text and its quizzes. Nothing else is shown. */
+.mv-read-link{display:none}
+html[data-view="quiz"] .mv-read-link{display:block;margin:-.6rem 0 1.2rem;font-size:.95rem;font-style:italic}
+html[data-view="quiz"] .mv-read-link a{color:var(--mute)}
+html[data-view="quiz"] .mv-read-link a:hover{color:var(--ink)}
+html[data-view="quiz"] main > :not(section):not(.page-field),
+html[data-view="quiz"] main > .hero > :not(h1),
+html[data-view="quiz"] main > section:not(.hero) > :not(h2):not(.quiz):not(.mv-read-link),
+html[data-view="quiz"] main > section:not(.hero):not(:has(.quiz)){display:none!important}
+html[data-view="quiz"] main > section:not(.hero){margin-top:3rem}

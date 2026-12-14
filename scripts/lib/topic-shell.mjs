@@ -1,5 +1,5 @@
 // ABOUTME: The single template for everything on a topic page outside the section bodies:
-// ABOUTME: <head>, top nav + auto-TOC, hero frame, tour aside, quiz bootstrap, changelog loader.
+// ABOUTME: <head>, top bar + auto-TOC, contents rail, page opening, quiz bootstrap, page end.
 //
 // A topic page is `content/<topic>.json` (the per-topic data) poured into
 // this template. Anything that is the same on every page lives here or in a
@@ -8,7 +8,8 @@
 // time instead of being stored per topic:
 //
 //   - data-section   concepts/sections.json (kebab-cased section title)
-//   - tour stops     tours.html (the "Featured in tours" aside and the
+//   - field          concepts/sections.json (the field named above the title)
+//   - tour stops     tours.html (the guided-tour line under the lede and the
 //                    tour-banner loader)
 //   - auto-TOC       the page's own section headings
 //   - script needs   the rendered section HTML (3D helpers, widget runtimes)
@@ -32,7 +33,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseTours } from '../build-tours-data.mjs';
-import { TOPIC_NAV } from './site-nav.mjs';
+import { SITE_BAR } from './site-nav.mjs';
 
 // Macros every topic page defines. A topic's `katexMacros` adds to these
 // (and wins on a name clash). scripts/validate-katex.mjs resolves page prose
@@ -59,7 +60,7 @@ const contexts = new Map();
 export function loadShellContext(repoRoot) {
   if (contexts.has(repoRoot)) return contexts.get(repoRoot);
   const ctx = {
-    sectionOf: readSections(repoRoot),
+    ...readSections(repoRoot),
     toursOf: readTourStops(repoRoot),
     widgetRuntimes: readWidgetRuntimes(repoRoot),
   };
@@ -77,13 +78,19 @@ export function kebabSection(title) {
     .replace(/^-|-$/g, '');
 }
 
+// sectionOf: topic -> kebab section label (body data-section);
+// fieldOf: topic -> { id, title } (the field line; id is its topics.html anchor).
 function readSections(repoRoot) {
   const { sections } = JSON.parse(readFileSync(join(repoRoot, 'concepts', 'sections.json'), 'utf8'));
-  const out = new Map();
+  const sectionOf = new Map();
+  const fieldOf = new Map();
   for (const s of sections) {
-    for (const t of s.topics) out.set(t, kebabSection(s.title));
+    for (const t of s.topics) {
+      sectionOf.set(t, kebabSection(s.title));
+      fieldOf.set(t, { id: s.id, title: s.title });
+    }
   }
-  return out;
+  return { sectionOf, fieldOf };
 }
 
 // page file -> [{ id, title }] for every tour that stops on it (once per tour).
@@ -258,6 +265,9 @@ function renderHead(doc, ctx, bodyText, isTourStop) {
     '<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>',
     '<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>',
     katexLoader(doc),
+    // The text face (css/topic.css @font-face); every page sets prose in its
+    // regular, so fetch it before the stylesheet asks for it.
+    '<link rel="preload" href="./fonts/charis-sil/charis-sil-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>',
     '<link rel="stylesheet" href="./css/topic.css">',
     // Per-topic rules come after the shared sheet so they win ties, and
     // before theme-light.css (which imports notebook.css) so the theme and
@@ -287,6 +297,10 @@ function renderHead(doc, ctx, bodyText, isTourStop) {
     // No-op unless the reader arrived through a tour; only stop pages need it.
     ...(isTourStop ? ['<script defer src="./js/tour-banner.js"></script>'] : []),
     '<script src="./js/display-prefs.js"></script>',
+    // The quiz-beside and quizzes-only views (html[data-view], set before paint
+    // by display-prefs.js). It moves quiz elements, so whatever MVQuiz.init
+    // draws into them goes with them.
+    '<script src="./js/reading-view.js" defer></script>',
     // Narrow screens only: widens figures whose labels would be illegible (W6).
     '<script src="./js/figure-fit.js" defer></script>',
     '</head>',
@@ -300,36 +314,50 @@ function renderHead(doc, ctx, bodyText, isTourStop) {
 function renderBodyOpen(doc, ctx, bodyText) {
   const section = ctx.sectionOf.get(doc.topic);
   if (!section) throw new Error(`${doc.topic}: not listed in concepts/sections.json`);
-  const navLinks = TOPIC_NAV.map(([page, label]) => `<a class="nav-link" href="./${page}">${label}</a>`).join('');
+  const field = ctx.fieldOf.get(doc.topic);
+  const barLinks = SITE_BAR.map(([page, label]) => `<a class="nav-link" href="./${page}">${label}</a>`).join('');
   return [
     `<body data-section="${section}">`,
     '<script src="./js/page-helpers.js"></script>',
     ...(/\bmake3DDraggable\b/.test(bodyText) ? ['<script src="./js/page-helpers-3d.js"></script>'] : []),
     ...(doc.helpers ? [`<script>\n${doc.helpers}\n</script>`] : []),
     '',
-    // Up to 700px wide the bar is one row (css/topic.css): back, where you
-    // are, the sections drawer (js/sidetoc.js) and a "more" button that opens
-    // #toc-more (js/breadcrumb.js). Wider, #toc-more is display:contents and
-    // its links and toggles sit in the bar as they always have.
-    '<nav class="toc"><a class="toc-home" href="./index.html" style="color:var(--violet);font-weight:500">←<span class="toc-home-label"> Notebook</span></a>' +
-      `<div class="breadcrumb"></div><div class="toc-more" id="toc-more"><span class="nav-links">${navLinks}</span><span class="mv-theme-slot"></span></div>`,
+    // The top bar: the contents button (js/sidetoc.js: hides the rail on a
+    // desktop, opens it as a drawer below 1181px), the notebook's name, where
+    // you are (js/breadcrumb.js), then search, the site's ways in and the
+    // reader's display menu (js/display-prefs.js). Up to 700px wide the bar is
+    // one row and #toc-more is a panel behind the "more" button
+    // (js/breadcrumb.js); wider it is display:contents. The section anchors
+    // are never shown: js/sidetoc.js builds the rail from them.
+    '<nav class="toc" aria-label="Notebook">' +
+      '<button type="button" class="sidetoc-drawer-toggle" data-rail-toggle aria-controls="sidetoc-aside" aria-expanded="true">Contents</button>' +
+      '<a class="toc-home" href="./index.html"><span class="toc-home-mark" aria-hidden="true">←</span><span class="toc-home-label">Interactive Mathematics Notebook</span></a>' +
+      '<div class="breadcrumb"></div>' +
+      '<div class="toc-more" id="toc-more">' +
+      '<form class="bar-search" role="search" action="./search.html"><input type="search" name="q" placeholder="Search the notebook" aria-label="Search the notebook"></form>' +
+      `<span class="nav-links">${barLinks}</span><span class="mv-reader-menu"></span></div>`,
     renderToc(doc),
-    '<button type="button" class="toc-more-btn" aria-expanded="false" aria-controls="toc-more" aria-label="More: nearby topics, site pages, theme and display">⋯</button>',
+    '<button type="button" class="toc-more-btn" aria-expanded="false" aria-controls="toc-more" aria-label="More: search, site pages and display">⋯</button>',
     '</nav>',
-    '<div id="mv-lineage-mount" class="lineage-strip" hidden></div>',
     '',
-    '<aside class="sidetoc" aria-label="Table of contents"></aside>',
+    '<aside class="sidetoc" id="sidetoc-aside" aria-label="Contents"></aside>',
     '',
     '<main>',
     '',
+    `<p class="page-field"><a href="./topics.html#${field.id}">${escapeText(field.title)}</a></p>`,
     '',
   ].join('\n');
 }
 
+// Under the lede: what the page builds on and leads to (js/topic-lineage.js
+// fills the mount from the concept graph) and the guided tours it is part of.
+function renderPageContext(tours) {
+  return `<div class="page-context">\n<div id="mv-lineage-mount" class="page-lineage" hidden></div>\n${tours ? renderToursAside(tours) + '\n' : ''}</div>`;
+}
+
 function renderToursAside(tours) {
-  const links = tours.map((t) => `<a href="./tours.html#${t.id}">${t.title}</a>`).join(' · ');
-  const n = tours.length;
-  return `<aside class="tours-featured"><span class="ttl">Featured in ${n} guided tour${n === 1 ? '' : 's'}:</span> ${links}</aside>`;
+  const links = tours.map((t) => `<a href="./tours.html#${t.id}">${t.title}</a>`).join(', ');
+  return `<aside class="tours-featured ctx-row"><span class="ctx-label">${tours.length === 1 ? 'Guided tour' : 'Guided tours'}</span><span class="ctx-value">${links}</span></aside>`;
 }
 
 // The changelog footer's rows come from `git log`, so they are a build output
@@ -337,6 +365,12 @@ function renderToursAside(tours) {
 // renders in place, not part of the committed page.
 function renderChangelogLoader(topic) {
   return `<script src="./changelogs/${topic}.js"></script>\n<script src="./js/changelog.js"></script>\n`;
+}
+
+// The page end: the previous and next topic in the field (js/breadcrumb.js
+// fills the nav) and the changelog, which js/changelog.js draws in place.
+function renderPageEnd(topic) {
+  return `<footer class="page-end">\n<nav class="page-steps" aria-label="Previous and next topic"></nav>\n${renderChangelogLoader(topic)}</footer>\n`;
 }
 
 function renderQuizInit(topic) {
@@ -366,19 +400,18 @@ export function shellParts(doc, sectionsHtml, ctx) {
   const parts = [
     { kind: 'shell', content: renderHead(doc, ctx, bodyText, !!tours) + renderBodyOpen(doc, ctx, bodyText) },
     { kind: 'field', field: 'hero', content: doc.hero },
-    { kind: 'shell', content: '\n\n' },
+    { kind: 'shell', content: '\n\n' + renderPageContext(tours) + '\n\n' },
   ];
   if (doc.intro) {
     parts.push({ kind: 'field', field: 'intro', content: doc.intro }, { kind: 'shell', content: '\n\n' });
   }
-  if (tours) parts.push({ kind: 'shell', content: renderToursAside(tours) + '\n\n' });
   parts.push({ kind: 'sections' }, { kind: 'shell', content: '</main>\n\n' });
   if (doc.afterMain) {
     parts.push({ kind: 'field', field: 'afterMain', content: doc.afterMain }, { kind: 'shell', content: '\n\n' });
   }
   parts.push({
     kind: 'shell',
-    content: renderQuizInit(doc.topic) + renderChangelogLoader(doc.topic) + '\n</body>\n</html>\n',
+    content: renderQuizInit(doc.topic) + renderPageEnd(doc.topic) + '\n</body>\n</html>\n',
   });
   return parts;
 }
