@@ -56,7 +56,7 @@ quizzes/                      quiz bank JSONs (quizzes/<topic>.js are generated)
 widgets/                      widget registry: schema.json + index.mjs + README.md per slug
 schemas/                      JSON Schemas for concept graph, quiz banks and content/<topic>.json
 css/                          topic.css (topic-page styles + palette), notebook.css, theme-light.css, print.css
-js/                           page-helpers.js / page-helpers-3d.js (page-global helpers), progress + quiz core (progress.js, quiz.js), per-page UX modules (sidetoc, theme-toggle, display-prefs, katex-select, breadcrumb, glossary-popover, topic-hotkeys, topic-lineage, tour-banner, changelog, mindmap-core) and per-widget runtime libraries (widget-*.js)
+js/                           page-helpers.js / page-helpers-3d.js (page-global helpers), progress + quiz core (progress.js, quiz.js), per-page UX modules (sidetoc, theme-toggle, display-prefs, katex-select, figure-fit, breadcrumb, glossary-popover, topic-hotkeys, topic-lineage, tour-banner, changelog, mindmap-core) and per-widget runtime libraries (widget-*.js)
 scripts/                      build, validation, audit and test scripts (the "build system"); not served
 scripts/lib/                  shared libs: topic-shell (page template), render-doc, content-model, audit-utils, html-walk, ajv, widget-instances, site-files, static-server, offline-katex, …
 audits/                       generated reports (graph health, coverage stats) + dated historical audits
