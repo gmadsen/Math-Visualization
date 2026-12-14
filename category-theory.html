@@ -312,9 +312,10 @@ window.MVKatexMacros={
     legend.appendChild(SVG('line', { x1: x - 34, y1: 312, x2: x - 12, y2: 312, stroke: c, 'stroke-width': 3 }));
     const tx = SVG('text', { x: x - 6, y: 317, 'font-size': 15 }); tx.textContent = t; legend.appendChild(tx);
   });
-  // Key for check()'s marks, which recolour arrows and so override the legend above.
-  [['F(h) at the failing element', 'var(--pink)', 40], ['its route via F(1)', 'var(--green)', 270]].forEach(([t, c, x]) => {
-    legend.appendChild(SVG('line', { x1: x, y1: 340, x2: x + 22, y2: 340, stroke: c, 'stroke-width': 3 }));
+  // Key for check()'s marks, which recolour arrows and so override the legend
+  // above; the failing arrow is dashed as well, so it never reads as F(g).
+  [['F(h) at the failing element', 'var(--pink)', 40, '6 4'], ['its route via F(1)', 'var(--green)', 270, '']].forEach(([t, c, x, dash]) => {
+    legend.appendChild(SVG('line', { x1: x, y1: 340, x2: x + 22, y2: 340, stroke: c, 'stroke-width': 3, 'stroke-dasharray': dash }));
     const tx = SVG('text', { x: x + 28, y: 345, 'font-size': 14 }); tx.textContent = t; legend.appendChild(tx);
   });
   function check(){
