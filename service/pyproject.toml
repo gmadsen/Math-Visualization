@@ -1,0 +1,32 @@
+# ABOUTME: Project definition for the notebook's service: the reader's history as a small FastAPI app on SQLite.
+# ABOUTME: Run with `uv run mv-service`; test with `uv run pytest`.
+[project]
+name = "mv-service"
+version = "0.1.0"
+description = "Single-reader service for the maths notebook web app: records the reader's history."
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.168,<0.169",
+    "uvicorn>=0.56,<0.57",
+]
+
+[project.scripts]
+mv-service = "mv_service.__main__:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2",
+    "httpx2>=2.18",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mv_service"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["error"]
