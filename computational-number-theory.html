@@ -622,17 +622,19 @@ function note(st){
     svg.innerHTML = "";
     const W = 760, H = 320;
     const cx = W / 2, cy = H / 2;
-    const scale = 18;
+    // Zoom out until both basis vectors and their labels fit: at skew 40, b₂ = (40, 4).
+    const mx = Math.max(...basis.map(v => Math.abs(v[0]))), my = Math.max(...basis.map(v => Math.abs(v[1])));
+    const scale = Math.min(18, (W/2 - 40) / Math.max(mx, 1), (H/2 - 30) / Math.max(my, 1));
 
-    for(let i = -20; i <= 20; i++){
+    for(let i = -Math.ceil(W/2/scale); i <= Math.ceil(W/2/scale); i++){
       svg.appendChild(SVG("line", {x1: cx + i * scale, y1: 0, x2: cx + i * scale, y2: H, stroke: "var(--line)", "stroke-opacity": 0.3}));
       svg.appendChild(SVG("line", {x1: 0, y1: cy + i * scale, x2: W, y2: cy + i * scale, stroke: "var(--line)", "stroke-opacity": 0.3}));
     }
     svg.appendChild(SVG("line", {x1: 0, y1: cy, x2: W, y2: cy, stroke: "var(--mute)", "stroke-opacity": 0.6}));
     svg.appendChild(SVG("line", {x1: cx, y1: 0, x2: cx, y2: H, stroke: "var(--mute)", "stroke-opacity": 0.6}));
 
-    for(let i = -10; i <= 10; i++){
-      for(let j = -10; j <= 10; j++){
+    for(let i = -30; i <= 30; i++){
+      for(let j = -30; j <= 30; j++){
         const x = i * basis[0][0] + j * basis[1][0];
         const y = i * basis[0][1] + j * basis[1][1];
         const px = cx + x * scale, py = cy - y * scale;
