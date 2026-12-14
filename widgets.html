@@ -61,7 +61,9 @@
   .card .actions{display:flex;gap:.4rem;flex-wrap:wrap}
   .card .actions button{font-size:.82rem;padding:.25rem .6rem}
   .card .desc{color:var(--ink);margin:.6rem 0 .4rem}
-  .card .excerpt{color:var(--mute);font-size:.92rem;margin:.4rem 0}
+  /* A formula wider than a phone scrolls inside its card, not the page. */
+  .card .desc{overflow-x:auto}
+  .card .excerpt{color:var(--mute);font-size:.92rem;margin:.4rem 0;overflow-wrap:anywhere}
   .card details.schema{margin-top:.9rem;background:var(--inset);border:1px solid var(--line);
     border-radius:6px;padding:.4rem .8rem}
   .card details.schema summary{cursor:pointer;color:var(--mute);font-size:.85rem;
