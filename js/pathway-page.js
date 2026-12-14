@@ -569,7 +569,8 @@
   $('pw-copy-route').addEventListener('click', function () {
     var cap = capByGoal.get(S.goal);
     var md = core.planMarkdown(cap ? cap.title : info.get(S.goal).title, S.route,
-      function (id) { var c = info.get(id); return { title: c.title, href: c.href.slice(2) }; },
+      // Full addresses: the list is pasted into notes, where a relative link leads nowhere.
+      function (id) { var c = info.get(id); return { title: c.title, href: new URL(c.href, location.href).href }; },
       function (t) { return topicTitle[t] || t; });
     copy(md, function (ok) { say(ok ? 'Copied the route as a Markdown list.' : 'Copying failed: your browser blocked the clipboard.', false); });
   });

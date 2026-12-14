@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-display="theme">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -7,30 +7,27 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-<link rel="stylesheet" href="./css/theme-light.css">
 <script src="./js/theme-toggle.js"></script>
+<script src="./js/breadcrumb.js"></script>
+<script src="./js/display-prefs.js"></script>
 <script defer src="./concepts/bundle.js"></script>
 <script defer src="./js/progress.js"></script>
 <script defer src="./js/mindmap-core.js"></script>
+<link rel="preload" href="./fonts/charis-sil/charis-sil-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./css/topic.css">
+<link rel="stylesheet" href="./css/page.css">
 <style>
   :root{
-    --bg:#0f1218; --panel:#161b24; --panel2:#1c2230;
-    --ink:#e8ecf1; --mute:#9aa4b2; --line:#2a3242;
-    --yellow:#ffd866; --blue:#58c4dd; --green:#83c167;
-    --pink:#e07a5f; --violet:#b39ddb; --cyan:#7de0d6;
+
     /* The details panel's primary button. In the light theme the gold accent
        under dark text reads as muddy, so it turns to deep gold under paper. */
     --mm-primary:var(--yellow); --mm-on-primary:var(--on-accent);
-  }
+}
   html[data-theme="light"]{--mm-primary:var(--yellow-soft); --mm-on-primary:var(--panel)}
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
-    font-size:16px;line-height:1.55}
-  a{color:var(--blue)}
+
   button,select,input{font-family:inherit;font-size:.9rem;color:var(--ink)}
   button{cursor:pointer}
-  kbd{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+  kbd{font-family:var(--font-mono);
     background:var(--panel2);border:1px solid var(--line);border-radius:3px;
     padding:.02rem .32rem;font-size:.78rem;color:var(--ink)}
   .sw{width:11px;height:11px;border-radius:3px;display:inline-block;flex:none;border:1px solid var(--line)}
@@ -40,14 +37,8 @@
   .mm-head{flex:none;padding:.35rem .9rem .3rem;border-bottom:1px solid var(--line);background:var(--bg)}
   /* The nav row (scripts/inject-meta-nav.mjs) stays on one line and scrolls
      sideways on a phone instead of wrapping into three rows above the map. */
-  .mm-nav{display:flex;align-items:center;gap:.2rem;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
-  .mm-nav::-webkit-scrollbar{display:none}
-  .mm-nav .nav-links{flex-wrap:nowrap;margin:0 .3rem}
-  .back{color:var(--mute);text-decoration:none;font-size:.85rem;flex:none}
-  .back:hover{color:var(--yellow)}
-  .mm-nav .mv-theme-slot{margin-left:auto;flex:none}
-  .mm-title{display:flex;align-items:baseline;gap:.7rem;min-width:0;margin-top:.1rem}
-  .mm-title h1{font-size:1.15rem;margin:0;letter-spacing:-0.01em;flex:none}
+  .mm-title{display:flex;align-items:baseline;gap:.9rem;min-width:0;margin-top:.1rem}
+  .mm-title h1{font-family:var(--font-math-display);font-size:1.45rem;font-weight:400;color:var(--heading);margin:0;flex:none}
   .mm-title .sub{margin:0;color:var(--mute);font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
   .mm-title .sub b{color:var(--ink);font-weight:600}
 
@@ -210,7 +201,7 @@
     background:none;border:1px solid transparent;color:var(--mute);font-size:1.3rem;line-height:1}
   .mm-close:hover{color:var(--ink);border-color:var(--line)}
   .focus-card .fcap{display:flex;align-items:center;gap:.4rem;color:var(--mute);font-size:.78rem;
-    letter-spacing:.06em;text-transform:uppercase;font-weight:600;margin:0 2.2rem .3rem 0}
+    font-weight:600;margin:0 2.2rem .3rem 0}
   .focus-card h2{margin:0 2rem .15rem 0;font-size:1.15rem;font-weight:650;line-height:1.3;color:var(--ink)}
   .focus-card h2:focus{outline:none}
   .focus-card h2:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
@@ -237,7 +228,7 @@
     padding:.35rem .5rem;display:flex;flex-direction:column;color:var(--ink)}
   .focus-card li button:hover{background:var(--hover);border-color:var(--line)}
   .focus-card li .lt{font-size:.88rem}
-  .focus-card li .lm{font-size:.75rem;color:var(--mute)}
+  .focus-card li .lm{font-size:.8rem;color:var(--mute)}
   .focus-card .none{color:var(--mute);font-size:.84rem;margin:.1rem 0}
   .mm-quiet{margin-top:1rem;background:none;border:1px solid var(--line);border-radius:6px;color:var(--mute);
     padding:.35rem .7rem;font-size:.8rem}
@@ -262,7 +253,7 @@
   .error-banner[hidden]{display:none}
   .error-banner h2{color:var(--pink);margin:0;font-size:1.05rem;font-weight:600}
   .error-banner p{max-width:480px;color:var(--mute);margin:0;line-height:1.55}
-  .error-banner code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+  .error-banner code{font-family:var(--font-mono);
     font-size:.86rem;background:var(--panel2);padding:.05rem .35rem;border-radius:3px;color:var(--ink)}
 
   /* ---------- below the map: maintainer diagnostics + changelog ---------- */
@@ -275,7 +266,7 @@
   .stats-row b{color:var(--ink);font-weight:600}
   .section-stats,.gap-list{background:var(--panel2);border:1px solid var(--line);border-radius:8px;
     padding:.7rem .9rem;margin-top:1rem;font-size:.86rem;color:var(--ink);overflow-x:auto}
-  .section-stats h3{margin:0 0 .5rem;font-size:.9rem;color:var(--ink);letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+  .section-stats h3{margin:0 0 .5rem;font-size:.9rem;color:var(--ink);font-weight:600}
   .section-stats table{width:100%;border-collapse:collapse;font-size:.82rem;font-variant-numeric:tabular-nums}
   .section-stats th{text-align:left;color:var(--mute);font-weight:500;padding:.25rem .55rem;border-bottom:1px solid var(--line)}
   .section-stats th.num{text-align:right}
@@ -286,24 +277,19 @@
   .section-stats tr:last-child td{border-bottom:none}
   .section-stats .swatch{display:inline-block;width:9px;height:9px;border-radius:2px;
     margin-right:.45rem;vertical-align:middle;border:1px solid var(--line)}
-  .gap-list h3{margin:0 0 .4rem;font-size:.9rem;color:var(--ink);letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+  .gap-list h3{margin:0 0 .4rem;font-size:.9rem;color:var(--ink);font-weight:600}
   .gap-list ul{margin:0;padding:0;list-style:none;color:var(--mute)}
   .gap-list ul li{margin:.18rem 0;padding:.32rem .55rem;border-radius:5px;border:1px solid transparent;cursor:pointer}
   .gap-list ul li:hover{background:var(--panel);border-color:var(--line)}
   .gap-list ul li:focus-visible{outline:2px solid var(--yellow);outline-offset:-2px}
   .gap-list ul li .gtopic{color:var(--ink);font-weight:500}
-  .gap-list ul li code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.82rem;color:var(--violet)}
+  .gap-list ul li code{font-family:var(--font-mono);font-size:.82rem;color:var(--violet)}
   .gap-list ul li .gopen{color:var(--mute);text-decoration:none;margin-left:.4rem;font-size:.78rem}
   .gap-list ul li .gopen:hover{color:var(--yellow)}
   .footer-note{color:var(--mute);font-size:.84rem;margin:1rem 0 .6rem;line-height:1.6}
-  .footer-note code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+  .footer-note code{font-family:var(--font-mono);
     font-size:.82rem;background:var(--panel2);padding:.05rem .35rem;border-radius:3px}
   .mm-reseed{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:.35rem .7rem;margin:0 0 .8rem}
-  details.changelog{margin:2rem 0 1rem;padding:.6rem .9rem;background:var(--sunken);border-radius:6px;font-size:.85rem}
-  details.changelog summary{cursor:pointer;letter-spacing:.1em;text-transform:uppercase;font-size:.7rem;color:var(--mute)}
-  details.changelog table{margin-top:.5rem;border-collapse:collapse;width:100%;font-size:.82rem}
-  details.changelog td{padding:.2rem .6rem;border-bottom:1px dashed var(--hairline);vertical-align:top}
-  details.changelog td:first-child{color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
 
   /* ---------- phone ---------- */
   @media (max-width: 720px){
@@ -324,29 +310,33 @@
     .focus-card{top:auto;left:0;right:0;bottom:0;width:auto;max-width:none;max-height:45%;height:auto;
       border-radius:14px 14px 0 0;border-bottom:0;padding:.9rem 1rem 1.2rem}
     .has-panel .mm-zoom{display:none}
-    .landmark{font-size:.74rem;padding:.2rem .5rem .2rem .4rem;border-left-width:3px}
+    .landmark{font-size:.8rem;padding:.2rem .5rem .2rem .4rem;border-left-width:3px}
   }
   /* The narrowest phones: thirteen section names must still fit beside each other. */
   @media (max-width: 360px){
-    .landmark{font-size:.68rem;padding:.16rem .4rem .16rem .32rem}
+    .landmark{font-size:.8rem;padding:.16rem .4rem .16rem .32rem}
   }
   @media (prefers-reduced-motion: reduce){
     .mm-toast{transition:none}
   }
   @media print{
-    .mm-toolbar,.mm-pop,.mm-zoom,.mm-toast,.focus-card,.tooltip,.mm-head .mm-nav,.mm-below{display:none !important}
+    .mm-toolbar,.mm-pop,.mm-zoom,.mm-toast,.focus-card,.tooltip,nav.toc,.mm-below{display:none !important}
     .mm-screen{height:auto}
     .stage{height:80vh;flex:none}
     body{background:#fff !important;color:#000 !important}
+
     .node text.lbl{fill:#000 !important;stroke:#fff !important}
     .tname,.landmarks{display:none !important}
   }
 </style>
+<link rel="stylesheet" href="./css/theme-light.css">
 </head>
 <body>
 <div class="mm-screen">
+<nav class="toc" aria-label="Notebook"><a class="toc-home" href="./index.html"><span class="toc-home-mark" aria-hidden="true">←</span><span class="toc-home-label">Interactive Mathematics Notebook</span></a><div class="breadcrumb"><span class="bc-here">Mindmap</span></div><div class="toc-more" id="toc-more"><form class="bar-search" role="search" action="./search.html"><input type="search" name="q" placeholder="Search the notebook" aria-label="Search the notebook"></form><span class="nav-links"><a class="nav-link" href="./topics.html">All topics</a><a class="nav-link" href="./pathway.html">Pathway</a><a class="nav-link" href="./mindmap.html" aria-current="page">Mindmap</a><a class="nav-link" href="./progress.html">Your progress</a></span><span class="mv-reader-menu"></span></div>
+<button type="button" class="toc-more-btn" aria-expanded="false" aria-controls="toc-more" aria-label="More: search, site pages and display">⋯</button>
+</nav>
   <header class="mm-head">
-    <div class="mm-nav"><a class="back" href="./index.html">← Notebook</a><span class="nav-links"><a class="nav-link" href="./pathway.html">Pathway</a><a class="nav-link" href="./tours.html">Tours</a><a class="nav-link" href="./history.html">History</a><a class="nav-link" href="./whos-who.html">Who's who</a><a class="nav-link" href="./open-problems.html">Open problems</a><a class="nav-link" href="./counterexamples.html">Counterexamples</a><a class="nav-link" href="./tags.html">Themes</a><a class="nav-link accent" href="./mindmap.html">Mindmap</a><a class="nav-link" href="./search.html">Search</a></span><span class="mv-theme-slot"></span></div>
     <div class="mm-title">
       <h1>Mindmap</h1>
       <p class="sub"><span id="sub-summary">Every concept in the notebook</span><span class="sub-how"> — click an area's name to zoom in; click a dot to see what it needs and what it leads to. For a route to one goal, see <a href="./pathway.html">Pathway</a>.</span></p>
@@ -360,7 +350,7 @@
          initial value only matters before it runs. -->
     <svg class="map" id="map" viewBox="0 0 2600 1560" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMinYMin meet" role="img" aria-labelledby="mindmap-title mindmap-desc">
       <title id="mindmap-title">Concept dependency graph</title>
-      <desc id="mindmap-desc">Every concept in the notebook as a dot, grouped into islands by section; lines connect each concept to the concepts it needs.</desc>
+      <desc id="mindmap-desc">Every concept in the notebook as a dot, grouped into islands by field; lines connect each concept to the concepts it needs.</desc>
       <defs>
         <marker id="mm-arrow-req" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto" markerUnits="strokeWidth"><path class="arrow-req" d="M0,0 L10,5 L0,10 z"/></marker>
         <marker id="mm-arrow-lead" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto" markerUnits="strokeWidth"><path class="arrow-lead" d="M0,0 L10,5 L0,10 z"/></marker>
@@ -374,7 +364,7 @@
         <kbd class="slash" aria-hidden="true">/</kbd>
         <ul id="search-results" role="listbox" aria-label="Matching concepts" hidden></ul>
       </div>
-      <button class="mm-btn mm-ui" id="sections-btn" aria-expanded="false" aria-controls="sections-panel">Sections</button>
+      <button class="mm-btn mm-ui" id="sections-btn" aria-expanded="false" aria-controls="sections-panel">Fields</button>
       <button class="mm-btn mm-ui" id="filters-btn" aria-expanded="false" aria-controls="filters-panel">Filter</button>
       <button class="mm-btn mm-ui" id="clear-all" aria-label="Clear all" hidden><span class="wide">Clear all</span><span class="narrow">Clear</span></button>
       <span class="mm-spacer"></span>
@@ -383,7 +373,7 @@
     <span class="match-info" id="match-info" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></span>
 
     <div class="mm-pop mm-ui" id="sections-panel" hidden>
-      <h2>Sections</h2>
+      <h2>Fields</h2>
       <p>Pick one to show only that part of the map.</p>
       <ul id="sections-list"></ul>
     </div>
@@ -418,7 +408,7 @@
       <dl>
         <dt>Move around</dt><dd>Drag the map. On a phone, drag with one finger.</dd>
         <dt>Zoom</dt><dd>The <b>+</b> and <b>−</b> buttons, a pinch, or <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + scroll. Zooming in shows topic names, then concept names.</dd>
-        <dt>Go to an area</dt><dd>Click a section's name on the map (or pick it under <b>Sections</b>), then a topic's name.</dd>
+        <dt>Go to an area</dt><dd>Click a field's name on the map (or pick it under <b>Fields</b>), then a topic's name.</dd>
         <dt>A concept</dt><dd>Click its dot or find it with the search box. You'll see what it needs first (<span class="line-key"></span> solid) and what it leads to (<span class="line-key lead"></span> dashed); arrows point toward what builds on it.</dd>
         <dt>Clear</dt><dd>Click empty space or press <kbd>Esc</kbd>.</dd>
       </dl>
@@ -1895,7 +1885,7 @@
   function setSectionFilter(title){
     sectionFilterValue = title;
     sectionsList.querySelectorAll('[data-section]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.section === title)));
-    sectionsBtn.textContent = title ? `Sections: ${title}` : 'Sections';
+    sectionsBtn.textContent = title ? `Fields: ${title}` : 'Fields';
     sectionsBtn.classList.toggle('active', !!title);
   }
   sectionsList.addEventListener('click', (ev) => {

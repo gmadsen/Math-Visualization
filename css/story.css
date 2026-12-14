@@ -1,0 +1,40 @@
+/* ABOUTME: Shared stylesheet for the long-form story pages (capstone-*-story.html), loaded after css/page.css:
+   ABOUTME: the essay's byline, opening paragraph, numbered headings, quotations, figures and closing references. */
+
+/* A story reads as a topic page does (css/topic.css: column, rail, headings,
+   notes, "See also" in the margin); this adds only what an essay has and a
+   topic page does not. Each story picks an accent with <body data-c="…">: it
+   colours the section numbers, the opening letter and the quotation rule. */
+body{--story-accent:var(--yellow)}
+body[data-c="blue"]{--story-accent:var(--blue)}
+body[data-c="cyan"]{--story-accent:var(--cyan)}
+body[data-c="green"]{--story-accent:var(--green)}
+body[data-c="orange"]{--story-accent:var(--orange)}
+body[data-c="pink"]{--story-accent:var(--pink)}
+body[data-c="violet"]{--story-accent:var(--violet)}
+
+/* Above the title, as the field is above a topic's. */
+.byline{margin:0 0 .45rem;color:var(--mute);font-style:italic;font-size:.98rem}
+main h2 .num{color:color-mix(in srgb,var(--story-accent) var(--accent-text-mix),var(--ink));margin-right:.45rem;
+  font-variant-numeric:tabular-nums}
+
+/* The opening paragraph, with a raised capital in the title face. */
+main p.lede{color:var(--lede-ink)}
+main p.lede::first-letter{float:left;font-family:var(--font-math-display);font-size:3.4em;line-height:.82;
+  margin:.1em .12em 0 0;color:color-mix(in srgb,var(--story-accent) var(--accent-text-mix),var(--ink))}
+
+blockquote{margin:1.4rem 0;padding:.35rem 1.1rem;border-left:3px solid var(--story-accent);border-radius:0 6px 6px 0;
+  background:color-mix(in srgb,var(--story-accent) 7%,var(--bg));color:var(--ink);font-style:italic}
+blockquote cite{display:block;margin-top:.3rem;font-style:normal;color:var(--mute);font-size:.9rem}
+
+/* Figures: a sunk plate, an italic caption under it. */
+.figure,figure{margin:1.8rem 0 2rem;padding:0;text-align:center}
+:is(.figure,figure) svg{display:block;margin:0 auto;max-width:100%;background:var(--inset);border:1px solid var(--line);border-radius:8px}
+.caption,.figure .cap,figure figcaption{color:var(--mute);font-size:.92rem;font-style:italic;line-height:1.5;
+  margin:.55rem auto 0;max-width:38rem}
+
+/* The close: a rule, a colophon, the references. */
+.endrule{border:0;border-top:1px solid var(--line);margin:3rem 0 1.2rem}
+.colophon{color:var(--mute);font-style:italic;line-height:1.55}
+ol.refs{padding-left:1.3rem;color:var(--mute);font-size:.95rem;line-height:1.55}
+ol.refs li{margin:.3rem 0}

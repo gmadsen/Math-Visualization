@@ -1,117 +1,137 @@
 #!/usr/bin/env node
-// Injector: one canonical cross-page nav row on every secondary meta page.
+// ABOUTME: Keeps the site's top bar on every hand-written page (home, all topics, pathway, tours, the stories, …)
+// ABOUTME: identical to the topic pages' own: renderSiteBar from the topic template, checked or rewritten in place.
 //
-// The meta pages (pathway, tours, history, whos-who, open-problems, tags,
-// mindmap, search) each hand-rolled their nav row after the "← Notebook"
-// backlink, in THREE incompatible shapes: a `<span class="nav-links">` (pathway,
-// mindmap, …), bare loose `<a href="./x.html">` siblings (whos-who, open-
-// problems, tags), and some mixed both. They had drifted — most omitted
-// whos-who + open-problems, and those two pages had no lateral nav at all. A
-// container-anchored injector (#528) couldn't handle the variants. This one
-// anchors on the backlink and does a maximal-munch strip of WHATEVER old nav
-// follows it — whitespace, a nav-links span, and loose `./<page>.html` links —
-// stopping at the first element that is neither (the `<span class="mv-theme-
-// slot">` theme toggle, an in-page `#anchor` link, or page content), all of
-// which are preserved. Then it inserts the canonical row. So it normalizes the
-// markup AND keeps it in sync in a single pass, regardless of container.
+// A topic page gets its bar from the template (scripts/lib/topic-shell.mjs);
+// a hand-written page carries a copy in its HTML, so this step keeps that copy
+// in step. Every page in BAR_PAGES must have a <nav class="toc"
+// aria-label="Notebook">; it is replaced by renderSiteBar with:
+//   - here     the page's name (the phone bar shows it where a topic page
+//              shows the topic)
+//   - current  the page itself, so its own link in the bar is marked
+//   - contents a Contents button, when the page has a contents rail
+//              (<aside class="sidetoc">), as a topic page has
+//   - toc      the page's own section anchors already in the bar, kept: the
+//              rail (js/sidetoc.js) is built from them, the bar never shows them
+// A page carrying the bar must also load what the bar needs: the shared
+// stylesheets and the scripts that make the bar work, and declare
+// <html data-display="theme"> (its Display menu offers the theme only: the
+// topic pages' reading views would act on a page they were not written for).
 //
-//   - Audit mode (no flag): exits 1 if any page's nav differs from canonical
-//     (missing, stale, duplicated, or wrong accent) — a CI guard.
-//   - --fix: rewrites the row. Writes meta-page HTML directly (these are NOT
-//     topic pages, so build-pages never renders them).
+// sections/*.html are written by scripts/build-section-indexes.mjs, which
+// renders the same bar itself.
 //
-// index.html and topics.html are intentionally excluded — index.html is the
-// "Notebook" home the backlink points to, and the two share their own
-// four-link bar (`.site-bar` in css/notebook.css).
-//
-// Pages in TOPIC_BAR_PAGES carry the topic pages' own top bar instead of the
-// row (renderSiteBar in scripts/lib/topic-shell.mjs, the function the topic
-// template calls), so they look like the pages they link to. The same two
-// modes apply: --fix rewrites their <nav class="toc"> from the template, audit
-// mode fails on any difference.
+//   - Audit mode (no flag): exits 1 on any page whose bar differs, any missing
+//     requirement, or a hand-written page that is not listed here.
+//   - --fix: rewrites the bars (requirements are reported, never added).
 
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SITE_NAV } from './lib/site-nav.mjs';
 import { renderSiteBar } from './lib/topic-shell.mjs';
+import { topicPages } from './lib/site-files.mjs';
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const FIX = process.argv.includes('--fix');
 
-// Canonical order + labels (scripts/lib/site-nav.mjs). Each page that
-// carries the row is also a link in it.
-const NAV = SITE_NAV;
-// page -> the name its bar shows where a topic page shows the topic's.
-const TOPIC_BAR_PAGES = new Map([['pathway.html', 'Pathway']]);
-const PAGES = NAV.map((n) => n[0]);
+// page -> the name the bar gives it. index.html has none: the bar's home link
+// is the page itself.
+const BAR_PAGES = new Map([
+  ['index.html', null],
+  ['topics.html', 'All topics'],
+  ['pathway.html', 'Pathway'],
+  ['mindmap.html', 'Mindmap'],
+  ['progress.html', 'Your progress'],
+  ['review.html', 'Review'],
+  ['search.html', 'Search'],
+  ['tags.html', 'Themes'],
+  ['tours.html', 'Tours'],
+  ['history.html', 'History'],
+  ['whos-who.html', "Who's who"],
+  ['open-problems.html', 'Open problems'],
+  ['counterexamples.html', 'Counterexamples'],
+  ['updates.html', 'Updates'],
+  ['widgets.html', 'Widget catalogue'],
+  ['latex-cheatsheet.html', 'LaTeX cheatsheet'],
+  ['capstone-bsd-story.html', 'Story'],
+  ['capstone-cohomology-story.html', 'Story'],
+  ['capstone-flt-story.html', 'Story'],
+  ['capstone-hodge-arc-story.html', 'Story'],
+  ['capstone-langlands-arc-story.html', 'Story'],
+  ['capstone-local-global-story.html', 'Story'],
+  ['capstone-millennium-prizes-story.html', 'Story'],
+  ['capstone-satotate-story.html', 'Story'],
+  ['capstone-sets-to-topoi-story.html', 'Story'],
+  ['capstone-solvability-story.html', 'Story'],
+  ['capstone-sound-to-wavelets-story.html', 'Story'],
+]);
 
-function rowFor(currentPage) {
-  const links = NAV.map(([href, label]) => {
-    const cls = href === currentPage ? 'nav-link accent' : 'nav-link';
-    return `<a class="${cls}" href="./${href}">${label}</a>`;
-  }).join('');
-  return `<span class="nav-links">${links}</span>`;
-}
+// What a page with the bar must load, in its <head>: [pattern, what to add].
+const REQUIRED = [
+  [/<html\b[^>]*\bdata-display="theme"/, '<html data-display="theme">'],
+  [/<link rel="stylesheet" href="\.\/css\/topic\.css">/, 'css/topic.css'],
+  [/<link rel="stylesheet" href="\.\/css\/page\.css">/, 'css/page.css'],
+  [/<link rel="stylesheet" href="\.\/css\/theme-light\.css">/, 'css/theme-light.css (palette themes, notebook.css)'],
+  [/<script src="\.\/js\/theme-toggle\.js"><\/script>/, 'js/theme-toggle.js'],
+  [/<script src="\.\/js\/display-prefs\.js"><\/script>/, 'js/display-prefs.js (the Display menu)'],
+  [/<script src="\.\/js\/breadcrumb\.js"><\/script>/, 'js/breadcrumb.js (the phone bar, --toc-h)'],
+];
 
-// The "← Notebook" backlink anchor — attribute-order-agnostic (some pages put
-// class before href), no `g` flag so .match returns the first (in-nav) one.
-const BACKLINK_RE = /(<a\b[^>]*href="\.\/index\.html"[^>]*>\s*←\s*Notebook\s*<\/a>)/;
+const BAR_RE = /<nav class="toc" aria-label="Notebook">[\s\S]*?<\/nav>/;
+const ANCHOR_LINE_RE = /^ {2}<a href="#[^"]+">.*<\/a>$/gm;
 
-// Maximal munch of the OLD nav immediately after the backlink: runs of
-// whitespace, any `<span class="nav-links">…</span>`, and loose `./page.html`
-// anchors. Stops at the theme-slot span (class !== nav-links), `#anchor` links
-// (href doesn't start with ./), or content — none of which match here.
-const OLD_NAV_RE = /^(?:\s+|<span class="nav-links">[\s\S]*?<\/span>|<a\b[^>]*\shref="\.\/[a-zA-Z0-9_-]+\.html"[^>]*>[\s\S]*?<\/a>)+/;
-
-// The byte-exact desired state for a page, or null if it has no backlink.
+// The byte-exact desired state for a page, or null if it has no bar.
 function desired(html, page) {
-  if (TOPIC_BAR_PAGES.has(page)) {
-    const bar = html.match(/<nav class="toc" aria-label="Notebook">[\s\S]*?<\/nav>/);
-    if (!bar) return null;
-    const want = renderSiteBar({ here: TOPIC_BAR_PAGES.get(page), current: page });
-    return html.slice(0, bar.index) + want + html.slice(bar.index + bar[0].length);
-  }
-  const m = html.match(BACKLINK_RE);
-  if (!m) return null;
-  const at = m.index + m[0].length;
-  const tail = html.slice(at);
-  const old = (tail.match(OLD_NAV_RE) || [''])[0];
-  return html.slice(0, at) + rowFor(page) + tail.slice(old.length);
+  const bar = html.match(BAR_RE);
+  if (!bar) return null;
+  const anchors = bar[0].match(ANCHOR_LINE_RE);
+  const want = renderSiteBar({
+    contents: /<aside class="sidetoc"/.test(html),
+    here: BAR_PAGES.get(page),
+    current: page,
+    toc: anchors ? anchors.join('\n') : null,
+  });
+  return html.slice(0, bar.index) + want + html.slice(bar.index + bar[0].length);
 }
 
 const issues = [];
 let changed = 0;
 
-for (const page of PAGES) {
+const topics = new Set(topicPages(repoRoot));
+for (const f of readdirSync(repoRoot)) {
+  if (f.endsWith('.html') && !topics.has(f) && !BAR_PAGES.has(f)) {
+    issues.push(`${f}: a hand-written page not in BAR_PAGES (scripts/inject-meta-nav.mjs); add it with the name its bar shows`);
+  }
+}
+
+for (const page of BAR_PAGES.keys()) {
   const file = join(repoRoot, page);
   if (!existsSync(file)) { issues.push(`${page}: file missing`); continue; }
   const html = readFileSync(file, 'utf8');
+  const head = html.slice(0, html.indexOf('</head>'));
+  for (const [re, what] of REQUIRED) {
+    if (!re.test(re.source.startsWith('<html') ? html : head)) issues.push(`${page}: the bar needs ${what}`);
+  }
   const want = desired(html, page);
   if (want === null) {
-    issues.push(TOPIC_BAR_PAGES.has(page)
-      ? `${page}: no <nav class="toc" aria-label="Notebook"> for the site's top bar`
-      : `${page}: no "← Notebook" backlink to anchor the nav row`);
+    issues.push(`${page}: no <nav class="toc" aria-label="Notebook"> for the site's top bar`);
     continue;
   }
-
   if (FIX) {
     if (want !== html) { writeFileSync(file, want); changed++; }
   } else if (want !== html) {
-    // Drift: the rendered nav doesn't match canonical (missing/stale/duplicate/
-    // wrong-accent). The byte-exact compare catches all of them at once.
-    issues.push(`${page}: nav row differs from canonical (run --fix)`);
+    issues.push(`${page}: top bar differs from the topic pages' (run --fix)`);
   }
 }
 
 if (FIX) {
-  console.log(`inject-meta-nav: ${changed}/${PAGES.length} meta page(s) updated`);
+  console.log(`inject-meta-nav: ${changed}/${BAR_PAGES.size} page(s) updated`);
   if (issues.length) { for (const i of issues) console.error(`  [!] ${i}`); process.exit(1); }
 } else if (issues.length) {
   console.error(`inject-meta-nav: ${issues.length} issue(s)`);
   for (const i of issues) console.error(`  [!] ${i}`);
-  console.error('  Fix: node scripts/inject-meta-nav.mjs --fix');
+  console.error('  Fix: node scripts/inject-meta-nav.mjs --fix (bars); the rest by hand');
   process.exit(1);
 } else {
-  console.log(`inject-meta-nav: ok (${PAGES.length} meta pages share the canonical nav row)`);
+  console.log(`inject-meta-nav: ok (${BAR_PAGES.size} hand-written pages carry the topic pages' top bar)`);
 }

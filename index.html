@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-display="theme">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -7,21 +7,16 @@
 <meta name="description" content="A notebook of graduate mathematics: one page per topic, with widgets you can move and a short quiz for every concept.">
 <!-- KaTeX's stylesheet is here for its fonts: the headings are set in KaTeX_Main (Computer Modern). -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<link rel="stylesheet" href="./css/theme-light.css">
 <script src="./js/theme-toggle.js"></script>
+<script src="./js/breadcrumb.js"></script>
+<script src="./js/display-prefs.js"></script>
 <script defer src="./js/progress.js"></script>
 <script defer src="./js/mindmap-core.js"></script>
 <script defer src="./js/home-core.js"></script>
+<link rel="preload" href="./fonts/charis-sil/charis-sil-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./css/topic.css">
+<link rel="stylesheet" href="./css/page.css">
 <style>
-  :root{
-    --bg:#0f1218; --panel:#161b24; --panel2:#1c2230;
-    --ink:#e8ecf1; --mute:#9aa4b2; --line:#2a3242;
-    --yellow:#ffd866; --blue:#58c4dd; --green:#83c167;
-    --pink:#e07a5f; --violet:#b39ddb; --cyan:#7de0d6;
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink)}
-  body{font-family:var(--font-body);font-size:18px;line-height:1.6}
   /* The page has no maths to typeset, so it opts out of the KaTeX
      reveal-on-render fade (css/notebook.css § 9), which would hold it
      invisible until window.load; and it has no entrance animation. That fade
@@ -29,16 +24,20 @@
      main opted out, the hero (search box, lede, results) still faded in. */
   html.katex-pending main.home,html.katex-pending main.home section.hero{opacity:1}
   main.home section.hero{transition:none}
-  main.home{transition:none;max-width:58rem;margin:0 auto;padding:0 1.5rem 2rem}
-  a{color:var(--blue)}
-  h1,h2{font-family:var(--font-math-display);font-weight:400;letter-spacing:0;color:var(--heading)}
+  /* Wider than a topic's column: three fields to a row. */
+  body main.home{transition:none;width:auto;max-width:58rem;margin:0 auto;padding:0 1.5rem 2rem}
+  /* The page is the search: the bar's own field would be a second one. On a
+     wide screen it keeps its place, unseen, so the bar is the same height
+     and its links in the same place as on every other page. */
+  nav.toc .bar-search{visibility:hidden}
+  @media (max-width:700px){ nav.toc .bar-search{display:none} }
 
   /* The centre: name, one sentence, the search field and its two buttons —
      the one bold thing on the page, set in the middle of the first screen. */
   .hero{min-height:min(76vh,680px);display:flex;flex-direction:column;justify-content:center;
     align-items:center;text-align:center;padding:1.5rem 0 3rem}
-  h1{font-size:clamp(2rem,8.4vw,3.3rem);line-height:1.1;margin:0 0 1rem}
-  .lede{max-width:34rem;margin:0 0 2.2rem;color:var(--mute);font-size:1.12rem;line-height:1.55}
+  main.home .hero h1{font-size:clamp(2rem,8.4vw,3.3rem);line-height:1.1;margin:0 0 1rem}
+  .lede{max-width:34rem;margin:0 0 2.2rem;color:var(--mute);font-size:1.15rem;line-height:1.55}
   .lede .tg-num{color:var(--ink)}
   .finder{width:100%;max-width:40rem}
   .field{position:relative}
@@ -51,7 +50,7 @@
     box-shadow:0 0 0 4px color-mix(in srgb, var(--yellow) 22%, transparent)}
   #q::-webkit-search-cancel-button{display:none}
   .actions{display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;margin-top:1.1rem}
-  .actions button{font:inherit;font-family:var(--font-display);font-size:1rem;font-weight:500;
+  .actions button{font:inherit;font-size:1rem;
     padding:0.7rem 1.25rem;border-radius:10px;cursor:pointer;color:var(--ink);
     background:var(--panel2);border:1px solid var(--line)}
   .actions button:hover{background:var(--hover);border-color:var(--mute)}
@@ -107,7 +106,6 @@
   footer{margin-top:4rem;padding-top:1.2rem;border-top:1px solid var(--line);
     color:var(--mute);font-size:0.88rem}
   @media (max-width:520px){
-    body{font-size:17px}
     main.home{padding:0 1.1rem 1.5rem}
     .hero{min-height:min(72vh,600px);padding:1rem 0 2.2rem}
     .lede{font-size:1.02rem}
@@ -118,18 +116,13 @@
     #results:not([hidden]){animation:none}
   }
 </style>
+<link rel="stylesheet" href="./css/theme-light.css">
 </head>
 <body>
+<nav class="toc" aria-label="Notebook"><a class="toc-home" href="./index.html"><span class="toc-home-mark" aria-hidden="true">←</span><span class="toc-home-label">Interactive Mathematics Notebook</span></a><div class="breadcrumb"></div><div class="toc-more" id="toc-more"><form class="bar-search" role="search" action="./search.html"><input type="search" name="q" placeholder="Search the notebook" aria-label="Search the notebook"></form><span class="nav-links"><a class="nav-link" href="./topics.html">All topics</a><a class="nav-link" href="./pathway.html">Pathway</a><a class="nav-link" href="./mindmap.html">Mindmap</a><a class="nav-link" href="./progress.html">Your progress</a></span><span class="mv-reader-menu"></span></div>
+<button type="button" class="toc-more-btn" aria-expanded="false" aria-controls="toc-more" aria-label="More: search, site pages and display">⋯</button>
+</nav>
 <main class="home" id="main">
-  <nav class="site-bar" aria-label="Primary">
-    <ul>
-      <li><a href="./topics.html">All topics</a></li>
-      <li><a href="./pathway.html">Pathway</a></li>
-      <li><a href="./mindmap.html">Mindmap</a></li>
-      <li><a href="./progress.html">Your progress</a></li>
-      <li><span class="mv-theme-slot"></span></li>
-    </ul>
-  </nav>
 
   <section class="hero" aria-labelledby="title">
     <h1 id="title">Interactive Mathematics Notebook</h1>
@@ -188,6 +181,7 @@
         <li><a href="./search.html">Full-text search</a><p>Every word of every page, not only titles.</p></li>
         <li><a href="./updates.html">Updates</a><p>Every topic, most recently changed first.</p></li>
         <li><a href="./widgets.html">Widget catalogue</a><p>Every kind of interactive the notebook uses.</p></li>
+        <li><a href="./latex-cheatsheet.html">LaTeX cheatsheet</a><p>Every command the notebook's maths is written with, and how it renders.</p></li>
       </ul>
     </section>
   </div>

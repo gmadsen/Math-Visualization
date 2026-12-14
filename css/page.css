@@ -1,0 +1,58 @@
+/* ABOUTME: Shared stylesheet for the hand-written pages (home, all topics, tours, the stories, …), loaded after
+   ABOUTME: css/topic.css: the column without a topic's rail, a wide frame for grids, the opening, controls and lists. */
+
+/* These pages take everything else from css/topic.css: the palette, the text
+   and title faces, the top bar, the contents rail, headings, buttons, notes
+   and the theme rules. What is here is only what a page that is not a topic
+   needs. A page's own <style> comes after this file. */
+
+/* ---------- The column ---------- */
+/* A page with a contents rail keeps the topic layout (rail left of the
+   column). Without one, the column is centred at every width. :where keeps
+   this at css/topic.css's own specificity, so a page's rules still win. */
+@media (min-width:1181px){
+  :where(body:not(:has(> aside.sidetoc))) main,
+  :where(body:not(:has(> aside.sidetoc))) .page-end{margin-left:auto;margin-right:auto}
+}
+/* The title starts where a topic page's field line does. */
+main{padding-top:4.2rem;padding-bottom:5rem}
+
+/* The wide frame, for pages of cards, grids and figures (home, all topics,
+   themes, the widget catalogue, history): the whole width a topic page's
+   rail, column and margin take, so its edges are the bar's edges. */
+body.page-wide{
+  --frame-w:calc(var(--col-w) + 2 * (var(--rail-w) + var(--rail-gap)));
+  --frame-left:max(1.5rem, calc((100% - var(--frame-w)) / 2));
+}
+body.page-wide main{width:auto;max-width:none;margin-left:var(--frame-left);margin-right:var(--frame-left);
+  padding-left:0;padding-right:0}
+
+/* ---------- The opening ---------- */
+/* Title and lede as on a topic page (css/topic.css styles .hero h1 and
+   .hero .sub); a page without a .hero gets the same from a bare h1. */
+main > h1{font-size:2.75rem;line-height:1.12;color:var(--heading);margin:0 0 1rem}
+main > h1 + .sub,main > .sub{font-size:1.3rem;line-height:1.55;color:var(--lede-ink);margin:0 0 1.6rem}
+/* A page that is not a topic has no context rows between its opening and
+   its first section: a topic page's full section gap would leave a hole. */
+main > section.hero + section{margin-top:2.8rem}
+/* A short italic line above a title, as the field is on a topic page. */
+.kicker{margin:0 0 .45rem;color:var(--mute);font-size:.95rem;font-style:italic}
+/* Under the lede, how the page relates to others: css/topic.css's
+   .page-context rows (italic label, linked value). */
+main .page-context{margin:-.4rem 0 1.6rem}
+
+/* ---------- Controls ---------- */
+/* A search or filter field: the bar's search, larger. */
+main input[type="search"]{background:var(--inset);color:var(--ink);border:1px solid var(--line);border-radius:6px;
+  padding:.45rem .75rem;font:inherit;font-size:1rem}
+main input[type="search"]::placeholder{color:var(--mute);opacity:1}
+main input[type="search"]:focus{outline:none;border-color:var(--mute)}
+main input[type="search"]:focus-visible{outline:2px solid var(--yellow);outline-offset:1px}
+/* A quiet link that reads as text until hovered, as the topic opening's. */
+.quiet-link{color:var(--ink);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--ink) 28%,transparent);
+  text-underline-offset:.18em}
+.quiet-link:hover{text-decoration-color:var(--ink)}
+
+/* ---------- Page end ---------- */
+main > footer{margin-top:3.5rem;padding-top:1.2rem;border-top:1px solid var(--line);text-align:left}
+details.changelog{margin-top:2.2rem}

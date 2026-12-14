@@ -155,10 +155,8 @@
 
   // --------------------------------------------------------------------------
   // 3. Auto-mount into any <span class="mv-theme-slot"></span> placeholders.
-  //    scripts/lib/topic-shell.mjs puts a slot inside nav.toc on every topic page;
-  //    shared pages (index/pathway/progress/review/latex-cheatsheet) include
-  //    a slot manually in their top-nav. This keeps the per-page HTML edits
-  //    to a single empty span regardless of layout.
+  //    The notebook's own pages use the bar's display menu (js/display-prefs.js)
+  //    instead; the web-app prototype's pages (app/) still carry a slot.
   // --------------------------------------------------------------------------
   function mountSlots() {
     var slots = document.querySelectorAll('.mv-theme-slot');

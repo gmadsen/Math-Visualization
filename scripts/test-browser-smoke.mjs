@@ -14,8 +14,8 @@
 // `--all-pages` adds every other served page (root and sections/): each
 // fails if it throws, logs a console error, or has a failed/external request
 // at load, and each topic page must also pass the checks every topic page
-// passes (KaTeX rendered, no raw TeX, sidetoc and changelog populated); CI
-// runs with it. `--only` picks from all served pages, so any page can be
+// passes (KaTeX rendered, no raw TeX, sidetoc and changelog populated), and
+// each hand-written page the frame check (frameChecks below); CI runs with it. `--only` picks from all served pages, so any page can be
 // checked on its own.
 //
 // Every page also gets the theme check (themeChecks below): text that
@@ -396,7 +396,10 @@ const META_PAGES = [
       await rail('analysis').click();
       await page.waitForFunction(() => location.hash === '#analysis', null, { timeout: 3000 })
         .catch(() => { throw new AssertionFailure('clicking Analysis in the rail did not set #analysis'); });
-      assert((await rail('analysis').getAttribute('aria-current')) === 'true', 'the rail does not mark Analysis as current');
+      // The page shows a field on the hashchange event, which the browser fires
+      // after location.hash has already changed: wait for the mark, do not read it at once.
+      await page.locator('.tp-rail a.sj-link[href="#analysis"][aria-current="true"]').waitFor({ timeout: 3000 })
+        .catch(() => { throw new AssertionFailure('the rail does not mark Analysis as current'); });
       assert((await page.locator('.tp-field:not([hidden])').count()) === 1, 'more than one field is shown');
       const hrefs = await shown().evaluateAll((as) => as.map((a) => a.getAttribute('href').slice(2, -5)));
       assert(hrefs.length === analysis.topics.length && hrefs.every((h) => analysis.topics.includes(h)),
@@ -410,7 +413,8 @@ const META_PAGES = [
       await page.waitForFunction(() => location.hash === '#number-theory', null, { timeout: 3000 });
       await page.goBack();
       await page.waitForFunction(() => location.hash === '#analysis', null, { timeout: 3000 });
-      assert((await rail('analysis').getAttribute('aria-current')) === 'true', 'Back did not return the rail to Analysis');
+      await page.locator('.tp-rail a.sj-link[href="#analysis"][aria-current="true"]').waitFor({ timeout: 3000 })
+        .catch(() => { throw new AssertionFailure('Back did not return the rail to Analysis'); });
       // The filter searches every field, by keyboard: "/" focuses it, Escape clears it.
       await page.keyboard.press('/');
       await page.keyboard.type('galois');
@@ -432,9 +436,11 @@ const META_PAGES = [
         shown().first().click()]);
       await page.goBack({ waitUntil: 'load' });
       await page.locator('#tp-q').fill('');
-      // A deep link opens its field.
-      await page.goto(page.url().replace(/#.*$/, '') + '#algebraic-geometry');
-      await page.reload({ waitUntil: 'load' });
+      // A deep link opens its field: a fresh load of the address, through
+      // load() so the theme check after it does not sample the fade-in.
+      const deepUrl = page.url().replace(/#.*$/, '') + '#algebraic-geometry';
+      await page.goto('about:blank');
+      await load(page, deepUrl);
       // This step has failed once in CI on a tree that passed before and after,
       // and not again in 56 local runs: the message says where the page was, so
       // a recurrence shows whether the address or the rail was wrong.
@@ -481,6 +487,27 @@ const META_PAGES = [
       const rows = await page.locator('.sec-row').count();
       assert(rows >= want, `progress shows ${rows} section rows, expected ≥ ${want}`);
       assert((await page.locator('.ribbon').count()) > 0, 'progress shows no achievement ribbons');
+    },
+  },
+  {
+    // A story: its rail lists the essay's sections, and the bar's Contents
+    // button puts the rail away and brings it back, as on a topic page.
+    page: 'capstone-cohomology-story.html',
+    katex: true,
+    check: async (page) => {
+      const rail = page.locator('aside.sidetoc');
+      const links = await rail.locator('a[href^="#"]').count();
+      const sections = await page.locator('main > section[id]:has(> h2)').count();
+      assert(links === sections, `the story's rail lists ${links} sections, the essay has ${sections}`);
+      const toggle = page.locator('nav.toc .sidetoc-drawer-toggle');
+      await toggle.click();
+      await rail.waitFor({ state: 'hidden', timeout: 2000 })
+        .catch(() => { throw new AssertionFailure('Contents did not put the rail away on a story'); });
+      await load(page, page.url());
+      assert(await rail.isHidden(), 'the rail came back on reload after Contents put it away');
+      await toggle.click();
+      await rail.waitFor({ state: 'visible', timeout: 2000 })
+        .catch(() => { throw new AssertionFailure('Contents did not bring the rail back on a story'); });
     },
   },
   {
@@ -587,7 +614,7 @@ const META_PAGES = [
         .catch(() => { throw new AssertionFailure('Escape did not close the details panel'); });
 
       // Filter to one section from the legend, then clear everything.
-      await page.getByRole('button', { name: /^Sections/ }).click();
+      await page.getByRole('button', { name: /^Fields/ }).click();
       await page.locator('#sections-panel button', { hasText: 'Number theory' }).click();
       await page.waitForTimeout(700);
       const dimmed = await page.locator('#nodes g.node.dim').count();
@@ -613,7 +640,16 @@ const PHONE_VIEWPORT = { width: 390, height: 844 };
 const PHONE_PAGES = [
   { page: 'quantum-information.html', phone: true, check: phoneBarCheck },
   { page: 'pathway.html', phone: true, meta: true, check: pathwayPhoneCheck },
+  { page: 'capstone-bsd-story.html', phone: true, meta: true, check: phoneBarCheck },
+  // Both were wider than a phone screen until their widest parts were contained.
+  { page: 'latex-cheatsheet.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
+  { page: 'progress.html', phone: true, meta: true, check: phoneWidthCheck },
 ];
+
+async function phoneWidthCheck(page) {
+  const w = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
+  assert(w.sw <= w.cw, `page is ${w.sw}px wide on a ${w.cw}px phone screen`);
+}
 
 async function phoneBarCheck(page) {
   const navBottom = () => page.evaluate(() => document.querySelector('nav.toc').getBoundingClientRect().bottom);
@@ -756,6 +792,19 @@ async function pathwayCheck(page) {
   assert(await page.locator('#pw-erase-yes').isHidden(), 'with nothing mastered, the question still offers to erase');
   await page.locator('#pw-erase-no').click();
   assert(await page.locator('#pw-erase-confirm').isHidden(), '"Keep it" did not close the question');
+
+  // The copied route is pasted into notes elsewhere, so its links are full addresses.
+  await page.evaluate(() => {
+    window.__copied = [];
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: (t) => { window.__copied.push(String(t)); return Promise.resolve(); } } });
+  });
+  await page.locator('#pw-copy-route').click();
+  await page.waitForFunction(() => window.__copied.length > 0, null, { timeout: 3000 })
+    .catch(() => { throw new AssertionFailure('"Copy the route" put nothing on the clipboard'); });
+  const copiedLinks = await page.evaluate(() => [...window.__copied[0].matchAll(/\]\(([^)]+)\)/g)].map((m) => m[1]));
+  assert(copiedLinks.length > 0, 'the copied route has no links');
+  const relative = copiedLinks.filter((h) => !/^(https?|file):\/\/.+\.html#/.test(h));
+  assert(relative.length === 0, `the copied route has ${relative.length} link(s) that are not full addresses, e.g. ${relative[0]}`);
 
   // The goal survives a bare visit; ?capstone= picks its goal.
   // load(), not a bare goto: the contrast check runs when this check returns,
@@ -904,6 +953,23 @@ async function rawTexLeaks(page) {
   });
 }
 
+// A hand-written page (at the root, or a field page under sections/) is held
+// to the topic pages' frame: the same top bar, the body text in Charis SIL,
+// nothing wider than the window, and a rail with links where it has one.
+const handWritten = (p) => !p.includes('/') || p.startsWith('sections/');
+async function frameChecks(page) {
+  const f = await page.evaluate(() => ({
+    bar: !!document.querySelector('nav.toc[aria-label="Notebook"] a.toc-home'),
+    font: getComputedStyle(document.body).fontFamily.split(',')[0].replace(/["']/g, '').trim(),
+    sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
+    rail: document.querySelector('aside.sidetoc') ? document.querySelectorAll('aside.sidetoc a').length : null,
+  }));
+  assert(f.bar, 'no shared top bar (nav.toc[aria-label="Notebook"] with the notebook link)');
+  assert(f.font === 'Charis SIL', `body text is set in ${f.font}, not Charis SIL`);
+  assert(f.sw <= f.cw, `page is ${f.sw}px wide in a ${f.cw}px window`);
+  assert(f.rail === null || f.rail > 0, 'the contents rail is empty');
+}
+
 async function commonChecks(page, { topic, katex }) {
   if (topic || katex) {
     const n = await page.locator('.katex').count();
@@ -911,6 +977,10 @@ async function commonChecks(page, { topic, katex }) {
   }
   const katexErrors = await page.locator('.katex-error').count();
   assert(katexErrors === 0, `${katexErrors} KaTeX render error badge(s) (.katex-error)`);
+  // With throwOnError off, a command KaTeX does not know is not an error
+  // badge: it is drawn as its own name in the error colour inside the formula.
+  const unknown = await page.locator('.katex [style*="cc0000"]').evaluateAll((els) => els.map((e) => e.textContent.trim().slice(0, 30)));
+  assert(unknown.length === 0, `${unknown.length} command(s) KaTeX does not know, drawn in red: ${unknown.slice(0, 5).join(' ')}`);
   const leaks = await rawTexLeaks(page);
   assert(leaks.length === 0, `raw TeX delimiters visible in ${leaks.length} text node(s):\n      ${leaks.slice(0, 5).join('\n      ')}`);
   if (topic) {
@@ -1088,6 +1158,7 @@ async function runPage(browser, origin, spec) {
   try {
     await load(page, `${origin}/${spec.page}`);
     if (!spec.loadOnly) await commonChecks(page, { topic: isTopic, katex: spec.katex });
+    if (!isTopic && handWritten(spec.page)) await frameChecks(page);
     if (spec.check) await spec.check(page);
     failures.push(...await themeChecks(page, 'at load', { restore: !!(spec.interact || spec.quiz) }));
     for (const step of spec.interact || []) {
