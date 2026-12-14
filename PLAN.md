@@ -42,7 +42,7 @@ The static site with a server switched on (terms and rules: design principles A1
 
 Open: where it is hosted once it is more than the owner's machine.
 
-**Libraries, not hand-drawn figures (decided 2026-12-13).** The "no runtime dependencies, no framework" rule is withdrawn. Drawing, layout and interaction that an established library does well are built on that library, shipped with the site. First step: a side-by-side comparison of four existing widgets (a function plot with a draggable point, a histogram, a graph diagram, a 3D surface) rebuilt on candidate libraries, to choose what the page rework is built on and to inform the choice of stack. The teaching patterns (design principles T1–T5) stay a thin layer of our own on top.
+**Libraries, not hand-drawn figures (decided 2026-12-13).** The "no runtime dependencies, no framework" rule is withdrawn. Drawing, layout and interaction that an established library does well are built on that library, shipped with the site. The candidates are compared on four existing widgets at `lab/drawing-libraries/` (originals beside rebuilds, measurements, a recommendation). Open: the owner's choice of libraries from that page, and the stack. Whatever is chosen, the cut-off and contrast checks must first learn to see HTML labels, canvas and WebGL: today they pass those figures without looking. The teaching patterns (design principles T1–T5) stay a thin layer of our own on top.
 
 ## Scaling program
 
