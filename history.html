@@ -351,18 +351,22 @@
   .tl .tl-scrubber:hover rect{fill:var(--scrub-hover)}
   /* One-time discoverability hint that follows the scrubber until the
      reader interacts with it. Fades on dismiss so the page doesn't
-     keep nagging once the gesture has been learned. */
+     keep nagging once the gesture has been learned.
+     It draws the eye by sliding a little along the drag direction, at full
+     opacity: the light theme's yellow is 3.9:1 on the timeline, so any fade
+     below about 85% is unreadable (a pulse down to 55% failed the theme
+     check whenever it was sampled at the low point). */
   .tl .tl-scrubber-hint text{
-    animation: tl-scrub-hint-pulse 1.6s ease-in-out infinite;
+    animation: tl-scrub-hint-nudge 1.6s ease-in-out infinite;
     transition: opacity 350ms ease;
   }
   .tl .tl-scrubber-hint.dismissed text{ opacity:0; animation:none }
-  @keyframes tl-scrub-hint-pulse{
-    0%, 100% { opacity:.55 }
-    50%      { opacity:1 }
+  @keyframes tl-scrub-hint-nudge{
+    0%, 100% { transform:translateX(-3px) }
+    50%      { transform:translateX(3px) }
   }
   @media (prefers-reduced-motion: reduce){
-    .tl .tl-scrubber-hint text{ animation:none; opacity:.7 }
+    .tl .tl-scrubber-hint text{ animation:none }
   }
   .map .pin-label{font-size:10px;fill:var(--ink);pointer-events:none;
     text-shadow:0 0 4px var(--inset), 0 0 4px var(--inset)}
