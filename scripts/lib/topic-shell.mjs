@@ -142,7 +142,7 @@ const NAMED_ENTITIES = {
   middot: '·', bull: '•',
 };
 
-function decodeEntities(s) {
+export function decodeEntities(s) {
   return s.replace(/&(#x?[0-9a-fA-F]+|[a-zA-Z]+);/g, (full, body) => {
     if (body[0] === '#') {
       const cp = body[1] === 'x' || body[1] === 'X' ? parseInt(body.slice(2), 16) : parseInt(body.slice(1), 10);

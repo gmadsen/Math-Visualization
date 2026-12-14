@@ -1,0 +1,38 @@
+#!/usr/bin/env node
+// ABOUTME: Gate: renders every formula in content/, quizzes/ and concepts/ with the pinned KaTeX and the page's
+// ABOUTME: macros, and fails on MathML with the wrong number of children, naming the file, formula and rewrite.
+//
+// Why: Firefox (the reader's browser) rejects what Chromium tolerates. A
+// KaTeX bug writes an operator name that is the whole of a subscript,
+// superscript or accent (`\lambda_{\max}`, `\widehat{\deg}`, `G^{\ad}`) as
+// three children of a two-child element; Firefox logs "Invalid markup:
+// Incorrect number of children" on every such formula, and the MathML a
+// screen reader gets is broken. The rewrite is `\mathrm{max}`, which renders
+// identically. See scripts/lib/katex-mathml.mjs.
+//
+// The browser test only sees what a page renders at load; this covers widget
+// params and the hard and expert quiz tiers too (scripts/lib/math-strings.mjs
+// is the shared list of where formulas live). Formulas a widget script builds
+// at runtime are not covered.
+
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { loadContentModel } from './lib/content-model.mjs';
+import { checkMathStrings } from './lib/katex-mathml.mjs';
+
+const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const started = Date.now();
+const findings = checkMathStrings(await loadContentModel(), repoRoot);
+const seconds = ((Date.now() - started) / 1000).toFixed(1);
+
+if (findings.length === 0) {
+  console.log(`validate-katex-mathml: OK, no malformed MathML (${seconds} s).`);
+  process.exit(0);
+}
+for (const f of findings) {
+  console.log(`  - ${f.file}:${f.path}\n      $${f.tex}$\n      → ${f.rewrite}`);
+}
+const files = new Set(findings.map((f) => f.file)).size;
+console.log(`validate-katex-mathml: FAIL, ${findings.length} malformed formula(s) in ${files} file(s) (${seconds} s). ` +
+  'Firefox logs each as invalid markup; apply the rewrite in the JSON source.');
+process.exit(1);

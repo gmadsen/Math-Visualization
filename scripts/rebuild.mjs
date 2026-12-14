@@ -127,6 +127,7 @@ const STEPS = [
   { name: 'theme-literals-unit', script: 'test-theme-literals.mjs', fix: false },
   { name: 'slider-svg-2d-unit', script: 'test-slider-svg-2d.mjs', fix: false },
   { name: 'inline-links-detect-unit', script: 'test-inline-links-detect.mjs', fix: false },
+  { name: 'katex-mathml-unit', script: 'test-katex-mathml.mjs', fix: false },
   { name: 'validate',   script: 'validate-concepts.mjs',        fix: false },
   { name: 'concept-latex', script: 'audit-concept-latex.mjs',   fix: false },
   // --strict promotes an unknown macro in a QUIZ string (a demonstrable render
@@ -135,6 +136,10 @@ const STEPS = [
   // prose stays advisory (it IS resolved against the owning page's macros).
   { name: 'katex',      script: 'validate-katex.mjs',           fix: false,
     extraArgs: ['--strict'] },
+  // Firefox rejects the MathML KaTeX writes for an operator name that is a
+  // whole subscript or accent (`\lambda_{\max}`); Chromium says nothing.
+  // Renders every formula, quiz tiers and widget params included (~6 s).
+  { name: 'katex-mathml', script: 'validate-katex-mathml.mjs',  fix: false },
   // Strict gate against regression: any inline `<div class="widget">` in
   // a topic's raw HTML beyond the grandfathered baseline fails CI. The
   // baseline lives at audits/inline-widgets-baseline.json and locks in
