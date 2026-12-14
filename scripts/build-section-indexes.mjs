@@ -16,8 +16,8 @@
 //     so re-runs replace it wholesale (idempotent).
 //
 //   - After writing every section page, write the home page's fields index
-//     (one link per section page, with its topic count and accent colour) into
-//     index.html, between the fences
+//     (one link per field into topics.html#<section id>, with its topic count
+//     and accent colour) into index.html, between the fences
 //       <!-- section-links-auto-begin --> ... <!-- section-links-auto-end -->
 //
 // Mirrors the file-level style of scripts/audit-callbacks.mjs. Zero dependencies.
@@ -46,6 +46,7 @@ const driftedFiles = [];
 // can be wired in without blocking the build on prose.
 const sectionsJsonPath = join(repoRoot, 'concepts', 'sections.json');
 const SECTION_COLORS = Object.create(null);
+const SECTION_IDS = Object.create(null);
 const SECTION_BLURBS = (() => {
   let data;
   try {
@@ -62,6 +63,7 @@ const SECTION_BLURBS = (() => {
     if (sec && sec.title) {
       out[sec.title] = sec.description || '';
       SECTION_COLORS[sec.title] = sec.color || 'b';
+      SECTION_IDS[sec.title] = sec.id;
     }
   }
   return out;
@@ -97,26 +99,10 @@ const origHeadInner = headMatch[1];
 // Rewrite the <head> for the sections/ subdirectory. KaTeX is on a CDN, so
 // the only relative paths are defensive rewrites for ./<something>.
 // Apply to href="./…" and src="./…" uniformly.
-//
-// Also neutralize the topics.html collapsible-section affordance on these
-// pages: each section landing only contains ONE `.sec` header (its own), so
-// the cursor:pointer + chevron + hover styles offer no real action and the
-// click handler that drives them lives in topics.html only. Overriding the
-// styles here keeps the index-side affordance intact while making the
-// section pages render as plain headers.
-const SECTION_PAGE_OVERRIDES = '\n<style>\n' +
-  '  /* Section pages contain a single .sec header — neutralize the\n' +
-  '     collapsible affordance copied from topics.html. */\n' +
-  '  .sec{cursor:default;user-select:auto}\n' +
-  '  .sec:hover{border-bottom-color:var(--line);background:transparent;\n' +
-  '    border-left-width:3px;padding-left:0.95rem}\n' +
-  '  .sec::before{content:none}\n' +
-  '</style>\n';
-
 function rewriteHead(headInner) {
   return headInner
     .replace(/href="\.\/(?!\/)/g, 'href="../')
-    .replace(/src="\.\/(?!\/)/g, 'src="../') + SECTION_PAGE_OVERRIDES;
+    .replace(/src="\.\/(?!\/)/g, 'src="../');
 }
 
 // Retitle (keep everything else in <head> untouched).
@@ -275,15 +261,17 @@ for (const sec of parsedSections) {
 }
 
 // ----- The home page's fields index, in index.html -----
-// One link per section page: name, topic count, and the section's accent
-// colour (a c-<letter> class index.html styles). Regenerated whole between
-// the fences, so the counts follow topics.html.
+// One link per field: name, topic count, and the field's accent colour (a
+// c-<letter> class index.html styles). Each opens that field on topics.html
+// (topics.html#<section id>, where js/topics-page.js groups it by level);
+// the sections/ pages stay as plain one-field lists for old links.
+// Regenerated whole between the fences, so the counts follow topics.html.
 const fieldsHtml = [
   '<!-- section-links-auto-begin -->',
   '      <ul class="fields">',
   ...summary.map(
     (s) =>
-      `        <li class="c-${SECTION_COLORS[s.title] || 'b'}"><a href="./sections/${s.slug}.html">` +
+      `        <li class="c-${SECTION_COLORS[s.title] || 'b'}"><a href="./topics.html#${SECTION_IDS[s.title] || s.slug}">` +
       `<span class="f-name">${s.title.replace(/&/g, '&amp;')}</span> ` +
       `<span class="f-count">${s.cardCount} ${s.cardCount === 1 ? 'topic' : 'topics'}</span></a></li>`
   ),
