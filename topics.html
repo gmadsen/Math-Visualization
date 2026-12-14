@@ -45,271 +45,136 @@
   html[data-theme="light"] .thumb svg text[opacity],
   html[data-theme="light"] .thumb svg g[opacity]:has(> text){opacity:1}
   *{box-sizing:border-box}
-  /* Honour the OS / browser-level reduced-motion preference: every transform
-     and transition this page introduces (card hover lift, mastery bar,
-     drawer slide). */
-  @media (prefers-reduced-motion: reduce){
-    *,*::before,*::after{
-      animation-duration:0.001ms !important;
-      animation-iteration-count:1 !important;
-      transition-duration:0.001ms !important;
-      scroll-behavior:auto !important;
-    }
-    .card:hover{transform:none}
-  }
-  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
-    font-size:17px;line-height:1.6}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink)}
+  body{font-family:var(--font-body);font-size:17px;line-height:1.55}
   a{color:var(--blue)}
-  main{max-width:1000px;margin:0 auto;padding:1.6rem 1.5rem 6rem}
-  .hero{margin:0.6rem 0 1.4rem}
-  h1{font-family:var(--font-math-display);font-weight:400;font-size:2.6rem;line-height:1.15;
-    margin:0 0 0.5rem;letter-spacing:0;color:var(--ink)}
-  .sub{color:var(--mute);margin:0;max-width:640px;font-size:1.05rem;font-family:var(--font-body)}
-  /* Field index at the top of the page: links to the field headings below.
-     Not sticky — on a page this long a bar that follows you covers content —
-     and on a phone one line that scrolls sideways instead of five rows. */
-  .section-jump{display:flex;flex-wrap:wrap;gap:0.3rem 0.4rem;margin:0 0 1rem;padding:0;list-style:none}
+  main{max-width:80rem;margin:0 auto;padding:0 1.5rem 4rem}
+  .hero{margin:0.8rem 0 1.8rem}
+  h1{font-family:var(--font-math-display);font-weight:400;font-size:2.5rem;line-height:1.15;
+    margin:0 0 0.4rem;letter-spacing:0;color:var(--heading)}
+  .sub{color:var(--mute);margin:0;max-width:44rem;font-size:1.08rem}
+  svg{display:block}
+
+  /* The field links. Without JavaScript (and on a phone) a row of links above
+     the long page; js/topics-page.js moves them into the rail. */
+  .section-jump ul{display:flex;flex-wrap:wrap;gap:0.3rem 0.4rem;margin:0 0 1rem;padding:0;list-style:none}
   .section-jump a.sj-link{display:inline-flex;align-items:center;gap:0.45rem;
     padding:0.3rem 0.65rem;border-radius:6px;border:1px solid var(--line);
-    color:var(--ink);text-decoration:none;font-size:0.9rem;line-height:1.3}
+    color:var(--ink);text-decoration:none;font-family:var(--font-display);font-size:0.9rem;line-height:1.3}
   .section-jump a.sj-link:hover{background:var(--panel2)}
+  .section-jump a.sj-link:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
   .section-jump .sj-dot{width:0.55rem;height:0.55rem;border-radius:50%;background:var(--accent);flex:none}
-  .section-jump a.s-b{--accent:var(--blue)}
-  .section-jump a.s-y{--accent:var(--yellow)}
-  .section-jump a.s-p{--accent:var(--pink)}
-  .section-jump a.s-v{--accent:var(--violet)}
-  .section-jump a.s-g{--accent:var(--green)}
-  .section-jump a.s-c{--accent:var(--cyan)}
-  .section-jump a.s-o{--accent:var(--orange)}
-  @media (max-width:520px){
-    .section-jump{flex-wrap:nowrap;overflow-x:auto;margin:0 -1.5rem 1rem;padding:0 1.5rem 0.4rem;
-      scrollbar-width:thin;-webkit-overflow-scrolling:touch}
-    .section-jump a.sj-link{flex-shrink:0;white-space:nowrap}
-  }
-  /* Section header: was a tiny muted eyebrow label; now a distinctive title
-     row with a colored left-border marker, larger mixed-case type, and an
-     optional right-aligned concept count appended by the script block at the
-     bottom of body. NOTE: the raw class attribute is kept as exactly "sec"
-     (color goes on data-color, id goes separately) so the section-index
-     builder regex (scripts/build-section-indexes.mjs) keeps matching section
-     divs and picks up the title text cleanly. */
-  .sec{position:relative;margin:3rem 0 1rem;padding:0.4rem 0.75rem 0.6rem 0.95rem;
-    border-left:3px solid var(--line);border-bottom:1px solid var(--line);
-    border-radius:0 6px 0 0;
-    display:flex;align-items:center;justify-content:space-between;gap:1rem;
-    font-family:var(--font-math-display);font-size:1.3rem;font-weight:400;color:var(--ink);letter-spacing:0;
-    text-transform:none;scroll-margin-top:1.2rem;
-    /* Click target for collapse/expand — pointer + subtle hover feedback. */
-    cursor:pointer;user-select:none;
-    transition:background 180ms ease, border-bottom-color 180ms ease,
-      border-left-width 180ms ease, padding-left 180ms ease}
-  .sec:hover{
-    border-bottom-color:color-mix(in srgb, currentColor 60%, var(--line));
-    background:color-mix(in srgb, currentColor 7%, transparent);
-    border-left-width:5px;padding-left:0.85rem}
-  .sec:focus-visible{outline:2px solid currentColor;outline-offset:2px}
-  /* Chevron prefix — rotates when collapsed. Sits inside the heading text
-     just before the section name; renders via ::before so the section-index
-     builder regex still matches the bare text node. */
-  .sec::before{
-    content:"";display:inline-block;width:9px;height:9px;margin-right:0.6rem;
-    border-right:2px solid currentColor;border-bottom:2px solid currentColor;
-    transform:rotate(45deg) translateY(-2px);
-    transition:transform 240ms cubic-bezier(0.4,0,0.2,1), opacity 180ms ease;
-    opacity:0.65}
-  .sec:hover::before{opacity:1}
-  .sec.is-collapsed::before{transform:rotate(-45deg) translateY(0);opacity:1}
-  /* Collapsed sections have a much more distinct pill-like presence than
-     the expanded ones — accent-tinted background, rounded right edge,
-     bumped left border, and the chevron reads as a clear "click to
-     expand" affordance. They feel like card stubs, not flat rows. */
-  .sec.is-collapsed{
-    margin-bottom:0.5rem;
-    border-bottom-color:transparent;
-    border-left-width:5px;
-    border-radius:0 10px 10px 0;
-    background:color-mix(in srgb, currentColor 9%, transparent);
-    box-shadow:inset 0 0 0 1px color-mix(in srgb, currentColor 18%, transparent);
-  }
-  .sec.is-collapsed:hover{
-    background:color-mix(in srgb, currentColor 14%, transparent);
-    box-shadow:inset 0 0 0 1px color-mix(in srgb, currentColor 36%, transparent);
-  }
-  /* Collapsed-state hint: when collapsed, swap the topic count's neutral
-     mute color for a faint accent so the row reads as "I'm tinted in
-     this section's color, click me." */
-  .sec.is-collapsed .sec-count{color:color-mix(in srgb, currentColor 65%, var(--ink))}
-  /* Collapsed state — hide the next .grid sibling and the section-end
-     spacing. Use display:none so the page actually shrinks. */
-  .sec.is-collapsed + .grid{display:none}
-  .sec .sec-count{font-size:0.9rem;color:var(--mute);font-family:var(--font-body);
-    white-space:nowrap}
-  /* Right-aligned stats group: progress bar + count. The .sec-progress is a
-     thin horizontal mastery bar populated by the script block at the bottom
-     of body. It's keyed off MVProgress so it reflects v1-tier mastery for
-     every concept inside every topic in the section. */
-  .sec .sec-stats{display:inline-flex;align-items:center;gap:10px;flex-shrink:0}
-  .sec .sec-progress{position:relative;width:84px;height:4px;border-radius:2px;
-    background:var(--line);overflow:hidden;flex-shrink:0;
-    box-shadow:inset 0 0 0 1px color-mix(in srgb, currentColor 12%, transparent)}
-  .sec .sec-progress .fill{position:absolute;inset:0 auto 0 0;height:100%;
-    background:currentColor;border-radius:2px;
-    transition:width 360ms cubic-bezier(0.4,0,0.2,1)}
-  .sec .sec-ring{display:none}
-  /* Section accent via data-color attribute (not a class) so the class
-     attribute stays exactly "sec" and the section-index builder's regex
-     keeps matching. */
-  .sec[data-color="b"]{border-left-color:var(--blue);color:var(--blue)}
-  .sec[data-color="y"]{border-left-color:var(--yellow);color:var(--yellow)}
-  .sec[data-color="p"]{border-left-color:var(--pink);color:var(--pink)}
-  .sec[data-color="v"]{border-left-color:var(--violet);color:var(--violet)}
-  .sec[data-color="g"]{border-left-color:var(--green);color:var(--green)}
-  .sec[data-color="c"]{border-left-color:var(--cyan);color:var(--cyan)}
-  .sec[data-color="o"]{border-left-color:var(--orange);color:var(--orange)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(320px, 1fr));gap:12px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;
-    padding:0.95rem;display:flex;gap:14px;text-decoration:none;color:inherit;
-    transition:transform 160ms ease, border-color 160ms ease, background 160ms ease, box-shadow 160ms ease}
-  .card:hover{transform:translateY(-4px);background:var(--panel2);
-    box-shadow:0 6px 18px color-mix(in srgb, var(--mute) 18%, transparent)}
-  .card.y:hover{box-shadow:0 6px 18px color-mix(in srgb, var(--yellow) 22%, transparent)}
-  .card.b:hover{box-shadow:0 6px 18px color-mix(in srgb, var(--blue)   22%, transparent)}
-  .card.g:hover{box-shadow:0 6px 18px color-mix(in srgb, var(--green)  22%, transparent)}
-  .card.p:hover{box-shadow:0 6px 18px color-mix(in srgb, var(--pink)   22%, transparent)}
-  .card.v:hover{box-shadow:0 6px 18px color-mix(in srgb, var(--violet) 22%, transparent)}
-  .card.c:hover{box-shadow:0 6px 18px color-mix(in srgb, var(--cyan)   22%, transparent)}
-  .card.coming{opacity:0.55;cursor:not-allowed}
-  .card.coming:hover{transform:none;background:var(--panel);border-color:var(--line);box-shadow:none}
-  .thumb{width:90px;height:74px;flex-shrink:0;background:var(--inset);
-    border:1px solid var(--line);border-radius:6px;
-    display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .s-b{--accent:var(--blue)} .s-y{--accent:var(--yellow)} .s-p{--accent:var(--pink)} .s-v{--accent:var(--violet)}
+  .s-g{--accent:var(--green)} .s-c{--accent:var(--cyan)} .s-o{--accent:var(--orange)}
+
+  /* A field's heading. Its markup stays a bare div of class sec holding only
+     the field's name: build-section-indexes, build-section-map, new-topic and
+     validate-meta-pages all find fields by those exact bytes. */
+  .sec{margin:2.6rem 0 0.9rem;padding:0 0 0.35rem;border-bottom:1px solid var(--line);
+    display:flex;align-items:baseline;gap:0.9rem;
+    font-family:var(--font-math-display);font-size:1.6rem;font-weight:400;line-height:1.25;color:var(--heading)}
+  .sec[data-color]::before{content:"";flex:none;align-self:center;width:0.62rem;height:0.62rem;border-radius:50%;
+    background:var(--accent)}
+  .sec[data-color="b"]{--accent:var(--blue)} .sec[data-color="y"]{--accent:var(--yellow)}
+  .sec[data-color="p"]{--accent:var(--pink)} .sec[data-color="v"]{--accent:var(--violet)}
+  .sec[data-color="g"]{--accent:var(--green)} .sec[data-color="c"]{--accent:var(--cyan)}
+  .sec[data-color="o"]{--accent:var(--orange)}
+
+  /* Cards: fixed-height rows, so a hovered or focused card can grow to show
+     its whole description over the row below without moving any other card. */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));grid-auto-rows:6.9rem;gap:0.75rem}
+  .card{--c:var(--mute);position:relative;align-self:start;height:100%;overflow:hidden;
+    display:flex;gap:0.8rem;padding:0.7rem 0.8rem;border-radius:10px;
+    background:var(--panel);border:1px solid var(--line);color:inherit;text-decoration:none}
+  .card.y{--c:var(--yellow)} .card.b{--c:var(--blue)} .card.g{--c:var(--green)} .card.p{--c:var(--pink)}
+  .card.v{--c:var(--violet)} .card.c{--c:var(--cyan)} .card.o{--c:var(--orange)}
+  .card:hover,.card:focus-visible{height:auto;min-height:100%;z-index:2;background:var(--panel2);
+    border-color:var(--c);box-shadow:0 12px 30px color-mix(in srgb, var(--bg) 70%, transparent)}
+  .card:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+  .thumb{flex:none;width:80px;height:64px;background:var(--inset);
+    border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .thumb svg{width:100%;height:100%}
   .body{flex:1;min-width:0;display:flex;flex-direction:column}
-  .tt{font-weight:600;margin:0 0 4px;font-size:1.04rem;color:var(--ink)}
-  .desc{color:var(--mute);font-size:0.88rem;margin:0 0 8px;line-height:1.5;flex:1}
-  .tag{font-size:0.72rem;padding:1px 8px;border-radius:999px;
-    background:var(--panel2);color:var(--mute);border:1px solid var(--line);
-    letter-spacing:0.02em;align-self:flex-start;font-family:ui-monospace,Menlo,monospace}
-  /* Card titles stay ink at rest — the accent is carried by the .thumb SVG.
-     Title tints in only on hover, paired with the colored border + glow. */
-  .card .tt{transition:color 160ms ease}
-  .card.y:hover{border-color:var(--yellow)} .card.y:hover .tt{color:var(--yellow)}
-  .card.b:hover{border-color:var(--blue)}   .card.b:hover .tt{color:var(--blue)}
-  .card.g:hover{border-color:var(--green)}  .card.g:hover .tt{color:var(--green)}
-  .card.p:hover{border-color:var(--pink)}   .card.p:hover .tt{color:var(--pink)}
-  .card.v:hover{border-color:var(--violet)} .card.v:hover .tt{color:var(--violet)}
-  .card.c:hover{border-color:var(--cyan)}   .card.c:hover .tt{color:var(--cyan)}
-  svg{display:block}
-  .level{font-size:0.66rem;padding:1px 7px;border-radius:999px;margin-left:8px;vertical-align:middle;
-    border:1px solid transparent;text-transform:uppercase;letter-spacing:0.04em;font-family:ui-monospace,Menlo,monospace}
-  .level.prereq{background:color-mix(in srgb, var(--green) 16%, transparent);color:var(--green-soft);border-color:color-mix(in srgb, var(--green) 50%, transparent)}
-  .level.advanced{background:color-mix(in srgb, var(--pink) 16%, transparent);color:var(--pink-soft);border-color:color-mix(in srgb, var(--pink) 50%, transparent)}
-  .level.capstone{background:color-mix(in srgb, var(--yellow) 16%, transparent);color:var(--yellow-soft);border-color:color-mix(in srgb, var(--yellow) 55%, transparent)}
-  /* mastery chip: small pill that sits in the bottom row of .body next to .tag.
-     Shows v1/total on the left (green), hard/total on the right (violet).
-     Zero-progress renders muted so the card doesn't feel empty. Injected by the
-     script block at the bottom of <body>; the script also wraps .tag + .mastery
-     in a row container so they share one horizontal line. */
-  .mrow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-  .mrow .tag{align-self:auto}
-  .mastery{display:inline-flex;align-items:center;gap:6px;
-    font-size:0.7rem;font-family:ui-monospace,Menlo,monospace;
-    padding:1px 8px;border-radius:999px;background:var(--panel2);
-    border:1px solid var(--line);color:var(--mute);letter-spacing:0.02em;
-    white-space:nowrap}
-  .mastery .m-v1{color:var(--green)}
-  .mastery .m-hard{color:var(--violet)}
-  .mastery .m-sep{color:var(--mute);opacity:0.55}
-  /* Cold-visitor mastery chip: drop the opacity stacks (which previously
-     multiplied --mute below WCAG AA contrast on --panel2) and use --ink at a
-     muted but legible value. Computes to roughly --ink at 70% blended with
-     --bg, hitting ~7:1 against --panel2. */
-  .mastery.m-zero .m-v1{color:color-mix(in srgb, var(--ink) 72%, var(--bg))}
-  .mastery.m-zero .m-hard{color:color-mix(in srgb, var(--ink) 60%, var(--bg))}
-  .mastery.m-full-v1{border-color:color-mix(in srgb, var(--green) 45%, transparent)}
-  .mastery.m-full-hard{border-color:color-mix(in srgb, var(--violet) 55%, transparent)}
-  .mastery .m-check{color:var(--green);font-weight:600}
-  @media (max-width:420px){
-    .mastery{font-size:0.66rem;padding:1px 6px}
-    .mrow{gap:6px}
+  .tt,.desc{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  .tt{font-weight:600;font-size:1rem;line-height:1.3;color:var(--ink)}
+  .desc{margin-top:0.2rem;color:var(--mute);font-size:0.86rem;line-height:1.42}
+  .card:hover .tt,.card:focus-visible .tt,.card:hover .desc,.card:focus-visible .desc{display:block}
+  .card:hover .tt,.card:focus-visible .tt{color:color-mix(in srgb, var(--c) var(--accent-text-mix), var(--ink))}
+  /* Keywords stay in the markup for the filter (and the build scripts). */
+  .tag{display:none}
+  /* Level: a heading in the panes; in the long page without JavaScript, a
+     quiet word after the title. validate-meta-pages checks these badges. */
+  .level{margin-left:0.35em;font-family:var(--font-display);font-size:0.74rem;font-weight:500;white-space:nowrap}
+  .level.prereq{color:var(--green-soft)} .level.advanced{color:var(--pink-soft)} .level.capstone{color:var(--yellow-soft)}
+
+  /* ---- The two panes (built by js/topics-page.js) ---- */
+  .tp-panes [hidden]{display:none !important}
+  .tp-panes{display:grid;grid-template-columns:18rem minmax(0,1fr);gap:2.2rem;align-items:start}
+  .tp-rail{position:sticky;top:0;max-height:100vh;overflow-y:auto;padding:0.5rem 0.25rem 1rem 0}
+  .tp-rail-title{margin:0 0 0.4rem 0.7rem;color:var(--mute);font-family:var(--font-display);font-size:0.85rem}
+  .tp-rail .section-jump ul{display:block;margin:0}
+  .tp-rail .section-jump a.sj-link{display:grid;grid-template-columns:0.55rem minmax(0,1fr) auto;column-gap:0.6rem;
+    align-items:center;padding:0.4rem 0.7rem;border:0;border-radius:8px;font-size:0.95rem}
+  .tp-rail .section-jump a.sj-link:hover{background:var(--panel)}
+  .tp-rail .section-jump a.sj-link[aria-current]{background:var(--panel2);box-shadow:inset 3px 0 0 var(--accent)}
+  .sj-count{color:var(--mute);font-size:0.84rem;font-variant-numeric:tabular-nums}
+  .tp-rail .tp-bar{grid-column:2 / 4;margin-top:0.3rem}
+  .tp-bar{display:block;height:3px;border-radius:2px;background:var(--line);overflow:hidden}
+  .tp-bar > span{display:block;height:100%;background:var(--green)}
+
+  .tp-find{position:sticky;top:0;z-index:5;padding:0.5rem 0 0.6rem;background:var(--bg)}
+  #tp-q{display:block;width:100%;max-width:32rem;margin:0;font:inherit;font-size:1.08rem;line-height:1.4;
+    padding:0.55rem 0.95rem;border-radius:12px;color:var(--ink);background:var(--panel);
+    border:2px solid color-mix(in srgb, var(--mute) 55%, var(--line))}
+  #tp-q::placeholder{color:var(--mute);opacity:1}
+  #tp-q:hover{border-color:var(--mute)}
+  #tp-q:focus{outline:none;border-color:var(--yellow);box-shadow:0 0 0 4px color-mix(in srgb, var(--yellow) 22%, transparent)}
+  .tp-hint,.tp-status{margin:0.4rem 0 0;color:var(--mute);font-size:0.9rem}
+  .tp-status:empty{display:none}
+  .tp-filtering .tp-hint{display:none}
+  .tp-status{color:var(--ink)}
+
+  .tp-field > .sec{margin-top:1.1rem}
+  .sec .tp-count{margin-left:auto;color:var(--mute);font-family:var(--font-display);font-size:0.9rem}
+  .tp-fdesc{margin:0 0 0.4rem;max-width:46rem;color:var(--mute);font-size:0.98rem}
+  .tp-level{display:flex;align-items:baseline;gap:0.7rem;margin:1.5rem 0 0.6rem;
+    font-family:var(--font-body);font-size:1.1rem;font-weight:600;letter-spacing:0;color:var(--ink)}
+  .tp-gloss{font-weight:400;font-size:0.9rem;color:var(--mute)}
+  .tp-panes .level{display:none}
+  .tp-filtering .tp-level,.tp-filtering .tp-fdesc{display:none}
+  /* While filtering, a field's matches flow as one grid, not one per level. */
+  .tp-filtering .tp-groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));
+    grid-auto-rows:6.9rem;gap:0.75rem}
+  .tp-filtering .tp-groups > .grid{display:contents}
+  .tp-filtering .tp-field > .sec{margin-top:1.6rem;font-size:1.3rem}
+
+  .tp-prog{display:flex;align-items:center;gap:0.5rem;margin-top:auto;padding-top:0.3rem;
+    font-family:var(--font-display);font-size:0.78rem;color:var(--mute)}
+  .tp-prog .tp-bar{flex:0 0 3.5rem}
+  .tp-prog.done{color:color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))}
+  /* A started card gives its second description line to the progress row. */
+  .card:has(.tp-prog) .desc{-webkit-line-clamp:1}
+  .card.is-complete{border-color:color-mix(in srgb, var(--green) 45%, var(--line))}
+
+  @media (min-width:1100px){
+    .tp-pane .grid,.tp-filtering .tp-groups{grid-template-columns:repeat(3,minmax(0,1fr))}
   }
-  /* Per-topic progress drawer: a small activity-icon button (.progbtn) on each
-     topic card opens a shared slide-in drawer (.mvdrawer) that lists the
-     concepts of that topic with their mastery state. Main card click still
-     navigates to the topic; progbtn stops propagation so the drawer opens in
-     place. Reads MVProgress (never writes). */
-  .card{position:relative}
-  .progbtn{position:absolute;top:8px;right:8px;width:26px;height:26px;
-    display:inline-flex;align-items:center;justify-content:center;
-    padding:0;border-radius:6px;background:transparent;border:1px solid transparent;
-    color:var(--mute);cursor:pointer;line-height:0;z-index:2;
-    opacity:0;
-    transition:opacity 150ms ease, background 150ms ease, border-color 150ms ease, color 150ms ease}
-  .card:hover .progbtn{opacity:1}
-  .progbtn:focus-visible{opacity:1;outline:2px solid var(--cyan);outline-offset:1px}
-  .progbtn:hover{background:var(--panel2);border-color:var(--line);color:var(--ink)}
-  .progbtn svg{width:16px;height:16px;display:block;pointer-events:none}
-  /* Touch devices have no hover, so reveal the progbtn unconditionally there. */
-  @media (hover:none){
-    .progbtn{opacity:0.6}
+  @media (max-width:820px){
+    .tp-panes{display:block}
+    .tp-rail{position:static;max-height:none;overflow:visible;padding:0}
+    .tp-rail-title{display:none}
+    .tp-rail .section-jump ul{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:0.3rem;
+      margin:0 -1.5rem;padding:0 1.5rem 0.4rem;scrollbar-width:thin}
+    .tp-rail .section-jump a.sj-link{display:inline-grid;grid-template-columns:0.55rem auto auto;white-space:nowrap;
+      border:1px solid var(--line)}
+    .tp-rail .tp-bar{display:none}
   }
-  .mv-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.55);
-    opacity:0;pointer-events:none;transition:opacity 180ms ease;z-index:40}
-  .mv-backdrop.open{opacity:1;pointer-events:auto}
-  .mvdrawer{position:fixed;top:0;right:0;height:100vh;width:380px;max-width:100vw;
-    background:var(--panel);border-left:1px solid var(--line);
-    transform:translateX(100%);transition:transform 220ms ease;z-index:41;
-    display:flex;flex-direction:column;color:var(--ink)}
-  /* Only the open drawer casts a shadow: closed, it sits just off-screen and
-     its shadow would fall back into the viewport's right edge. */
-  .mvdrawer.open{transform:translateX(0);box-shadow:-12px 0 36px rgba(0,0,0,0.35)}
-  .mvdrawer .mvd-head{display:flex;align-items:flex-start;justify-content:space-between;
-    gap:12px;padding:1.1rem 1.2rem 0.8rem;border-bottom:1px solid var(--line)}
-  .mvdrawer .mvd-title{margin:0;font-size:1.08rem;color:var(--ink);font-weight:600;line-height:1.3}
-  .mvdrawer .mvd-sub{margin:4px 0 0;color:var(--mute);font-size:0.8rem;
-    font-family:ui-monospace,Menlo,monospace;letter-spacing:0.02em}
-  .mvdrawer .mvd-close{background:transparent;border:1px solid var(--line);
-    border-radius:6px;color:var(--mute);cursor:pointer;width:28px;height:28px;
-    display:inline-flex;align-items:center;justify-content:center;font-size:1.1rem;
-    line-height:1;flex-shrink:0;padding:0;transition:color 150ms ease, border-color 150ms ease}
-  .mvdrawer .mvd-close:hover{color:var(--ink);border-color:var(--mute)}
-  .mvdrawer .mvd-open{display:inline-block;margin:0.9rem 1.2rem 0;
-    padding:0.5rem 0.85rem;border-radius:6px;background:var(--panel2);
-    border:1px solid var(--line);color:var(--ink);text-decoration:none;
-    font-size:0.9rem;font-weight:500;
-    transition:border-color 150ms ease, background 150ms ease}
-  .mvdrawer .mvd-open:hover{border-color:var(--cyan);background:var(--panel)}
-  .mvdrawer .mvd-list{list-style:none;margin:1rem 0 0;padding:0 0.6rem;
-    overflow-y:auto;flex:1}
-  .mvdrawer .mvd-item{display:flex;align-items:flex-start;gap:10px;
-    padding:0.6rem 0.65rem;border-radius:6px;color:var(--ink);text-decoration:none;
-    font-size:0.92rem;line-height:1.35;
-    transition:background 150ms ease}
-  .mvdrawer .mvd-item:hover{background:var(--panel2)}
-  .mvdrawer .mvd-item .mvd-t{flex:1;min-width:0}
-  .mvdrawer .mvd-item .mvd-tlabel{color:var(--ink);font-weight:500}
-  .mvdrawer .mvd-item .mvd-state{display:block;font-size:0.72rem;color:var(--mute);
-    font-family:ui-monospace,Menlo,monospace;letter-spacing:0.02em;margin-top:2px}
-  .mvdrawer .mvd-item.locked .mvd-tlabel{color:var(--mute)}
-  .mvd-pip{width:12px;height:12px;border-radius:50%;flex-shrink:0;margin-top:4px;
-    background:transparent;border:1.6px solid var(--mute);box-sizing:border-box}
-  .mvd-pip.ready{background:var(--blue);border-color:var(--blue)}
-  .mvd-pip.v1{background:var(--green);border-color:var(--green)}
-  .mvd-pip.hard{background:var(--violet);border-color:var(--violet)}
-  .mvd-pip.expert{background:var(--yellow);border-color:var(--yellow)}
-  .mvd-pip.locked{background:transparent;border-color:var(--mute);opacity:0.55}
-  .mvdrawer .mvd-legend{padding:0.7rem 1.2rem 1rem;border-top:1px solid var(--line);
-    color:var(--mute);font-size:0.72rem;font-family:ui-monospace,Menlo,monospace;
-    letter-spacing:0.02em;display:flex;flex-wrap:wrap;gap:10px 14px}
-  .mvdrawer .mvd-legend span{display:inline-flex;align-items:center;gap:6px}
-  .mvdrawer .mvd-legend .mvd-pip{margin-top:0;width:10px;height:10px}
-  .mvdrawer .mvd-empty{padding:1rem 1.2rem;color:var(--mute);font-size:0.88rem}
-  @media (max-width:620px){
-    .mvdrawer{top:auto;bottom:0;right:0;left:0;height:78vh;width:100%;
-      border-left:none;border-top:1px solid var(--line);
-      border-top-left-radius:14px;border-top-right-radius:14px;
-      transform:translateY(100%)}
-    .mvdrawer.open{transform:translateY(0)}
+  @media (max-width:520px){
+    main{padding:0 1.1rem 3rem}
+    h1{font-size:2rem}
+    .section-jump ul{flex-wrap:nowrap;overflow-x:auto;margin:0 -1.1rem 1rem;padding:0 1.1rem 0.4rem}
+    .section-jump a.sj-link{flex-shrink:0;white-space:nowrap}
+    .tp-rail .section-jump ul{margin:0 -1.1rem;padding:0 1.1rem 0.4rem}
   }
   footer{color:var(--mute);font-size:0.85rem;text-align:center;margin-top:4rem;
     border-top:1px solid var(--line);padding-top:1.4rem}
@@ -330,23 +195,25 @@
 
   <section class="hero">
     <h1>All topics</h1>
-    <p class="sub">Every topic in the notebook, grouped into thirteen fields. Click a field's heading to fold it away.</p>
+    <p class="sub">Every topic in the notebook, by field and, within a field, by level: prerequisites first, capstones last.</p>
   </section>
 
   <nav class="section-jump" aria-label="Fields">
-    <a class="sj-link s-b" href="#logic-and-foundations"><span class="sj-dot"></span>Logic &amp; Foundations</a>
-    <a class="sj-link s-y" href="#algebra"><span class="sj-dot"></span>Algebra &amp; homological</a>
-    <a class="sj-link s-c" href="#higher-categories-and-toposes"><span class="sj-dot"></span>Higher categories &amp; toposes</a>
-    <a class="sj-link s-p" href="#analysis"><span class="sj-dot"></span>Analysis</a>
-    <a class="sj-link s-g" href="#probability-and-statistics"><span class="sj-dot"></span>Probability &amp; statistics</a>
-    <a class="sj-link s-v" href="#geometry-and-topology"><span class="sj-dot"></span>Geometry &amp; topology</a>
-    <a class="sj-link s-y" href="#number-theory"><span class="sj-dot"></span>Number theory</a>
-    <a class="sj-link s-c" href="#modular-forms-and-l-functions"><span class="sj-dot"></span>Modular forms &amp; L-functions</a>
-    <a class="sj-link s-g" href="#algebraic-geometry"><span class="sj-dot"></span>Algebraic geometry</a>
-    <a class="sj-link s-v" href="#combinatorics-and-graph-theory"><span class="sj-dot"></span>Combinatorics &amp; graph theory</a>
-    <a class="sj-link s-o" href="#mathematical-physics"><span class="sj-dot"></span>Mathematical physics</a>
-    <a class="sj-link s-p" href="#control-theory-and-optimization"><span class="sj-dot"></span>Control theory &amp; optimization</a>
-    <a class="sj-link s-b" href="#learning-theory-and-data-science"><span class="sj-dot"></span>Learning theory &amp; data science</a>
+    <ul>
+      <li><a class="sj-link s-b" href="#logic-and-foundations"><span class="sj-dot"></span>Logic &amp; Foundations</a></li>
+      <li><a class="sj-link s-y" href="#algebra"><span class="sj-dot"></span>Algebra &amp; homological</a></li>
+      <li><a class="sj-link s-c" href="#higher-categories-and-toposes"><span class="sj-dot"></span>Higher categories &amp; toposes</a></li>
+      <li><a class="sj-link s-p" href="#analysis"><span class="sj-dot"></span>Analysis</a></li>
+      <li><a class="sj-link s-g" href="#probability-and-statistics"><span class="sj-dot"></span>Probability &amp; statistics</a></li>
+      <li><a class="sj-link s-v" href="#geometry-and-topology"><span class="sj-dot"></span>Geometry &amp; topology</a></li>
+      <li><a class="sj-link s-y" href="#number-theory"><span class="sj-dot"></span>Number theory</a></li>
+      <li><a class="sj-link s-c" href="#modular-forms-and-l-functions"><span class="sj-dot"></span>Modular forms &amp; L-functions</a></li>
+      <li><a class="sj-link s-g" href="#algebraic-geometry"><span class="sj-dot"></span>Algebraic geometry</a></li>
+      <li><a class="sj-link s-v" href="#combinatorics-and-graph-theory"><span class="sj-dot"></span>Combinatorics &amp; graph theory</a></li>
+      <li><a class="sj-link s-o" href="#mathematical-physics"><span class="sj-dot"></span>Mathematical physics</a></li>
+      <li><a class="sj-link s-p" href="#control-theory-and-optimization"><span class="sj-dot"></span>Control theory &amp; optimization</a></li>
+      <li><a class="sj-link s-b" href="#learning-theory-and-data-science"><span class="sj-dot"></span>Learning theory &amp; data science</a></li>
+    </ul>
   </nav>
 
     <div class="sec">Logic &amp; Foundations</div>
@@ -3887,10 +3754,11 @@
           <path d="M 50 64 L 18 22"/>
           <path d="M 50 64 L 82 22"/>
         </g>
-        <g fill="var(--green)" font-family="serif" font-size="6.5" text-anchor="middle">
-          <text x="50" y="56" fill="var(--ink)">Amp</text>
+        <g fill="var(--ink)" stroke="var(--inset)" stroke-width="2" stroke-linejoin="round" paint-order="stroke"
+           font-family="serif" font-size="6.5" text-anchor="middle">
+          <text x="50" y="56">Amp</text>
           <text x="50" y="42">Nef</text>
-          <text x="50" y="28" opacity="0.75">PsEf</text>
+          <text x="50" y="28">PsEf</text>
         </g>
         <text x="50" y="76" text-anchor="middle" font-size="7" fill="var(--green)" font-style="italic" font-family="serif" opacity="0.85">cones in $N^1(X)_\mathbb R$</text>
       </svg></div>
@@ -5160,523 +5028,8 @@
     Dark palette &amp; pedagogical spirit after 3Blue1Brown. Math typeset with <a href="https://katex.org">KaTeX</a>. Interactive widgets are hand-written SVG + JS.
   </footer>
 </main>
-<script>
-// Section header enrichment.
-// The source markup for each in-page section header is kept as a plain
-// div.sec with a bare text child (no id/data-color/style) so the strict
-// regex in scripts/build-section-indexes.mjs keeps matching by byte
-// identity. At render time this script:
-//   1. derives a stable id from the header text (slugified) and assigns it,
-//      so the field links at the top of the page (#algebra, …) resolve;
-//   2. assigns a data-color attribute keyed off the header name, which the
-//      CSS [data-color="b"] / [data-color="y"] / … rules recolor;
-//   3. appends an "N topics" count of the cards in the next .grid sibling.
-(function(){
-  // Section name -> { id, color } map, derived at runtime from the bundle's
-  // sections.json (single source of truth for section id, title, and color).
-  // Falls back to the previous hardcoded map ONLY if the bundle is missing
-  // or shaped unexpectedly (defense-in-depth on the file:// double-click
-  // path; a broken bundle would otherwise leave every section uncoloured).
-  // Computed lazily inside init() — NOT at parse time. This inline script runs
-  // during HTML parsing, before the deferred concepts/bundle.js executes, so an
-  // eager read of window.__MVConcepts here would *always* miss and silently pin
-  // the page to the hardcoded fallback below (which is how the 13th section's
-  // header shipped unwired — the fallback predated it).
-  function computeSectionMeta(){
-    var fromBundle = {};
-    try {
-      var src = (window.__MVConcepts && window.__MVConcepts.sections && window.__MVConcepts.sections.sections) || [];
-      for (var i = 0; i < src.length; i++) {
-        var s = src[i];
-        if (s && s.title && s.id) fromBundle[s.title] = { id: s.id, color: s.color || 'b' };
-      }
-    } catch(_){}
-    if (Object.keys(fromBundle).length > 0) return fromBundle;
-    return {
-      'Logic & Foundations':          { id: 'logic-and-foundations',           color: 'b' },
-      'Algebra & homological':        { id: 'algebra',                         color: 'y' },
-      'Higher categories & toposes':  { id: 'higher-categories-and-toposes',   color: 'c' },
-      'Analysis':                     { id: 'analysis',                        color: 'p' },
-      'Probability & statistics':     { id: 'probability-and-statistics',      color: 'g' },
-      'Geometry & topology':          { id: 'geometry-and-topology',           color: 'v' },
-      'Number theory':                { id: 'number-theory',                   color: 'y' },
-      'Modular forms & L-functions':  { id: 'modular-forms-and-l-functions',   color: 'c' },
-      'Algebraic geometry':           { id: 'algebraic-geometry',              color: 'g' },
-      'Combinatorics & graph theory': { id: 'combinatorics-and-graph-theory',  color: 'v' },
-      'Mathematical physics':         { id: 'mathematical-physics',            color: 'o' },
-      'Control theory & optimization': { id: 'control-theory-and-optimization', color: 'p' },
-      'Learning theory & data science': { id: 'learning-theory-and-data-science', color: 'b' },
-    };
-  }
-  function init(){
-    var SECTION_META = computeSectionMeta();
-    var secs = document.querySelectorAll('main > .sec');
-    for(var i=0;i<secs.length;i++){
-      var sec = secs[i];
-      // Read the plain header text (before we inject the count chip).
-      var name = (sec.textContent || '').trim();
-      var meta = SECTION_META[name];
-      if(!meta) continue;
-      if(!sec.id) sec.id = meta.id;
-      sec.setAttribute('data-color', meta.color);
-      // Append the stats group: mastery donut + topic count, pulled from the
-      // next .grid sibling. Reads MVProgress for v1-tier mastery; concept ids
-      // come from __MVConcepts.topics keyed off each card's href.
-      var el = sec.nextElementSibling;
-      while(el && !el.classList.contains('grid')) el = el.nextElementSibling;
-      if(el){
-        var cards = el.querySelectorAll(':scope > a.card');
-        var n = cards.length;
-        if(n > 0){
-          var stats = document.createElement('span');
-          stats.className = 'sec-stats';
-          // Section mastery: a thin horizontal progress bar that picks up the
-          // section accent via currentColor. makeRing() still runs for its
-          // tooltip side-effect on the section header (mastered/total).
-          makeRing(sec, cards);
-          var bar = makeProgressBar(cards);
-          if(bar) stats.appendChild(bar);
-          var span = document.createElement('span');
-          span.className = 'sec-count';
-          span.textContent = n + (n === 1 ? ' topic' : ' topics');
-          stats.appendChild(span);
-          sec.appendChild(stats);
-        }
-      }
-      // Make section header click-toggle its grid. State persisted per-section
-      // in localStorage under "mvnb.collapsedSections.v1" so visitors don't
-      // re-collapse on every reload.
-      sec.setAttribute('role', 'button');
-      sec.setAttribute('tabindex', '0');
-      sec.setAttribute('aria-expanded', 'true');
-      var collapsed = (function(){
-        try {
-          var raw = localStorage.getItem('mvnb.collapsedSections.v1');
-          if(!raw) return {};
-          return JSON.parse(raw) || {};
-        } catch(e) { return {}; }
-      })();
-      if(collapsed[sec.id]){
-        sec.classList.add('is-collapsed');
-        sec.setAttribute('aria-expanded', 'false');
-      }
-      (function(s){
-        function toggle(){
-          var nowCollapsed = !s.classList.contains('is-collapsed');
-          s.classList.toggle('is-collapsed', nowCollapsed);
-          s.setAttribute('aria-expanded', nowCollapsed ? 'false' : 'true');
-          try {
-            var raw = localStorage.getItem('mvnb.collapsedSections.v1');
-            var state = raw ? (JSON.parse(raw) || {}) : {};
-            if(nowCollapsed) state[s.id] = 1; else delete state[s.id];
-            localStorage.setItem('mvnb.collapsedSections.v1', JSON.stringify(state));
-          } catch(e) {}
-        }
-        s.addEventListener('click', function(ev){
-          // Only toggle if the click wasn't on a child link/button (defensive,
-          // though .sec children today are all spans).
-          if(ev.target.closest('a, button')) return;
-          toggle();
-        });
-        s.addEventListener('keydown', function(ev){
-          if(ev.key === 'Enter' || ev.key === ' '){
-            ev.preventDefault();
-            toggle();
-          }
-        });
-      })(sec);
-    }
-  }
-  function makeProgressBar(cards){
-    // Builds a thin horizontal progress bar keyed off MVProgress v1 mastery
-    // across every concept of every topic in the section. Returns null if
-    // bundles are unavailable or the section has zero concepts.
-    var topics = (window.__MVConcepts && window.__MVConcepts.topics) || null;
-    if(!topics || !window.MVProgress) return null;
-    var total = 0, mastered = 0;
-    for(var i = 0; i < cards.length; i++){
-      var href = cards[i].getAttribute('href') || '';
-      var slug = href.replace(/^\.\//, '').replace(/\.html$/, '');
-      var topic = topics[slug];
-      if(!topic || !Array.isArray(topic.concepts)) continue;
-      for(var j = 0; j < topic.concepts.length; j++){
-        var cid = topic.concepts[j].id || topic.concepts[j];
-        total++;
-        if(window.MVProgress.isMastered(cid, 'v1')) mastered++;
-      }
-    }
-    if(total === 0) return null;
-    // Hide the bar entirely when the visitor has zero mastered concepts.
-    // A faded track ambiguously reads as "loading" or as corpus completeness;
-    // absence makes it clear nothing is being tracked yet. The bar reappears
-    // (with progress visible) the moment they master their first concept.
-    if(mastered === 0) return null;
-    var pct = mastered / total;
-    var bar = document.createElement('span');
-    bar.className = 'sec-progress';
-    bar.setAttribute('aria-label', mastered + ' of ' + total + ' concepts mastered');
-    bar.title = mastered + ' / ' + total + ' concept' + (total === 1 ? '' : 's') + ' mastered';
-    var fill = document.createElement('span');
-    fill.className = 'fill';
-    fill.style.width = (pct * 100).toFixed(1) + '%';
-    bar.appendChild(fill);
-    return bar;
-  }
-
-  function makeRing(sec, cards){
-    var topics = (window.__MVConcepts && window.__MVConcepts.topics) || null;
-    if(!topics || !window.MVProgress) return null;
-    var total = 0, mastered = 0;
-    for(var i = 0; i < cards.length; i++){
-      var href = cards[i].getAttribute('href') || '';
-      var slug = href.replace(/^\.\//, '').replace(/\.html$/, '');
-      var topic = topics[slug];
-      if(!topic || !Array.isArray(topic.concepts)) continue;
-      for(var j = 0; j < topic.concepts.length; j++){
-        var cid = topic.concepts[j].id || topic.concepts[j];
-        total++;
-        if(window.MVProgress.isMastered(cid, 'v1')) mastered++;
-      }
-    }
-    if(total === 0) return null;
-    var pct = mastered / total;
-    var ns = 'http://www.w3.org/2000/svg';
-    var svg = document.createElementNS(ns, 'svg');
-    svg.setAttribute('viewBox', '0 0 24 24');
-    svg.setAttribute('class', 'sec-ring' + (mastered === 0 ? ' ring-empty' : ''));
-    svg.setAttribute('aria-hidden', 'true');
-    svg.setAttribute('focusable', 'false');
-    var track = document.createElementNS(ns, 'circle');
-    track.setAttribute('cx', '12'); track.setAttribute('cy', '12'); track.setAttribute('r', '9');
-    track.setAttribute('class', 'ring-track');
-    svg.appendChild(track);
-    var fill = document.createElementNS(ns, 'circle');
-    fill.setAttribute('cx', '12'); fill.setAttribute('cy', '12'); fill.setAttribute('r', '9');
-    fill.setAttribute('class', 'ring-fill');
-    var circ = 2 * Math.PI * 9;
-    fill.setAttribute('stroke-dasharray', (pct * circ).toFixed(2) + ' ' + circ.toFixed(2));
-    svg.appendChild(fill);
-    sec.title = mastered + ' / ' + total + ' concept' + (total === 1 ? '' : 's') + ' mastered';
-    return svg;
-  }
-  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
-})();
-</script>
-<script>
-// Mastery indicators on index cards.
-// Reads MVProgress (js/progress.js) + __MVConcepts (concepts/bundle.js), and for
-// each <a class="card" href="./<topic>.html"> decorates its .body with a small
-// chip showing v1 and hard mastery counts. Guarded with typeof checks so that
-// if either global is missing the page still renders cleanly.
-(function(){
-  function init(){
-    if(typeof window.MVProgress === 'undefined') return;
-    if(!window.__MVConcepts || !window.__MVConcepts.topics) return;
-    var topics = window.__MVConcepts.topics;
-    var cards = document.querySelectorAll('a.card[href]');
-    for(var i=0;i<cards.length;i++){
-      var card = cards[i];
-      var href = card.getAttribute('href') || '';
-      // strip leading './' and trailing '.html' — e.g. './category-theory.html' -> 'category-theory'
-      var m = href.match(/^(?:\.\/)?([^\/?#]+)\.html(?:[?#].*)?$/);
-      if(!m) continue;
-      var id = m[1];
-      var topic = topics[id];
-      if(!topic || !topic.concepts || !topic.concepts.length) continue;
-      var total = topic.concepts.length;
-      var v1 = 0, hard = 0;
-      for(var j=0;j<total;j++){
-        var cid = topic.concepts[j].id;
-        try {
-          if(window.MVProgress.isMastered(cid)) v1++;
-          if(window.MVProgress.isMastered(cid, 'hard')) hard++;
-        } catch(_){}
-      }
-      var body = card.querySelector('.body');
-      if(!body) continue;
-      var tag = body.querySelector('.tag');
-      // Build chip
-      var chip = document.createElement('span');
-      chip.className = 'mastery';
-      if(v1 === 0 && hard === 0) chip.className += ' m-zero';
-      if(v1 === total && total > 0) chip.className += ' m-full-v1';
-      if(hard === total && total > 0) chip.className += ' m-full-hard';
-      chip.title = 'v1 mastered: ' + v1 + '/' + total + '  ·  hard: ' + hard + '/' + total;
-      chip.setAttribute('aria-label', v1 + ' of ' + total + ' v1 concepts mastered, ' + hard + ' of ' + total + ' hard tier');
-      var v1Span = document.createElement('span');
-      v1Span.className = 'm-v1';
-      v1Span.textContent = (v1 === total && total > 0 ? '✓ ' : '') + v1 + '/' + total;
-      chip.appendChild(v1Span);
-      var sep = document.createElement('span');
-      sep.className = 'm-sep';
-      sep.textContent = '·';
-      chip.appendChild(sep);
-      var hardSpan = document.createElement('span');
-      hardSpan.className = 'm-hard';
-      hardSpan.textContent = hard + '/' + total;
-      chip.appendChild(hardSpan);
-      // Wrap .tag (if present) and chip in a row so they share a line.
-      if(tag && tag.parentNode === body){
-        var row = document.createElement('div');
-        row.className = 'mrow';
-        body.insertBefore(row, tag);
-        row.appendChild(tag);
-        row.appendChild(chip);
-      } else {
-        // Fallback: tag missing — append chip at the end of body.
-        body.appendChild(chip);
-      }
-    }
-  }
-  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
-})();
-</script>
-<div class="mv-backdrop" id="mv-backdrop" hidden></div>
-<aside class="mvdrawer" id="mv-drawer" role="dialog" aria-modal="true" aria-labelledby="mvd-title" aria-hidden="true" hidden>
-  <div class="mvd-head">
-    <div>
-      <h2 class="mvd-title" id="mvd-title">Topic progress</h2>
-      <div class="mvd-sub" id="mvd-subtitle"></div>
-    </div>
-    <button type="button" class="mvd-close" id="mvd-close" aria-label="Close progress drawer">×</button>
-  </div>
-  <a class="mvd-open" id="mvd-open" href="#">Open topic →</a>
-  <ul class="mvd-list" id="mvd-list"></ul>
-  <div class="mvd-legend" aria-hidden="true">
-    <span><span class="mvd-pip locked"></span>locked</span>
-    <span><span class="mvd-pip ready"></span>ready</span>
-    <span><span class="mvd-pip v1"></span>v1</span>
-    <span><span class="mvd-pip hard"></span>hard</span>
-    <span><span class="mvd-pip expert"></span>expert</span>
-  </div>
-</aside>
-<script>
-// Per-topic progress drawer.
-// - Injects a small "activity list" button (.progbtn) into each topic card whose
-//   href maps to a topic in __MVConcepts.topics.
-// - Clicking the progbtn (event.stopPropagation so the card link doesn't fire)
-//   populates and opens the shared aside#mv-drawer with the topic's concepts,
-//   each tagged locked / ready / v1 / hard / expert via a state pip.
-// - Dismiss: close button, Escape key, backdrop click. Drawer reads MVProgress;
-//   it never writes.
-(function(){
-  function init(){
-    var drawer = document.getElementById('mv-drawer');
-    var backdrop = document.getElementById('mv-backdrop');
-    var closeBtn = document.getElementById('mvd-close');
-    var titleEl = document.getElementById('mvd-title');
-    var subEl = document.getElementById('mvd-subtitle');
-    var openLink = document.getElementById('mvd-open');
-    var listEl = document.getElementById('mvd-list');
-    if(!drawer || !backdrop || !listEl) return;
-
-    var topics = (window.__MVConcepts && window.__MVConcepts.topics) || null;
-
-    var ICON_SVG =
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"' +
-      ' stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
-      '<circle cx="5" cy="6" r="1.2" fill="currentColor"/>' +
-      '<line x1="10" y1="6" x2="20" y2="6"/>' +
-      '<circle cx="5" cy="12" r="1.2" fill="currentColor"/>' +
-      '<line x1="10" y1="12" x2="20" y2="12"/>' +
-      '<circle cx="5" cy="18" r="1.2" fill="currentColor"/>' +
-      '<line x1="10" y1="18" x2="20" y2="18"/>' +
-      '</svg>';
-
-    // Build a Map<id, {prereqs}> for MVProgress.stateOf lookups.
-    var conceptsMap = null;
-    if(topics){
-      conceptsMap = new Map();
-      for(var t in topics){
-        if(!Object.prototype.hasOwnProperty.call(topics, t)) continue;
-        var arr = topics[t].concepts || [];
-        for(var i=0;i<arr.length;i++){
-          conceptsMap.set(arr[i].id, { prereqs: arr[i].prereqs || [] });
-        }
-      }
-    }
-
-    function stateFor(cid){
-      try {
-        if(window.MVProgress && typeof window.MVProgress.stateOf === 'function'){
-          return window.MVProgress.stateOf(cid, conceptsMap);
-        }
-      } catch(_){}
-      return { state:'locked', v1:false, hard:false, expert:false };
-    }
-
-    function pipClass(st){
-      if(st.expert) return 'expert';
-      if(st.hard)   return 'hard';
-      if(st.v1)     return 'v1';
-      if(st.state === 'ready') return 'ready';
-      return 'locked';
-    }
-
-    function pipLabel(st){
-      if(st.expert) return 'expert';
-      if(st.hard)   return 'hard';
-      if(st.v1)     return 'v1 mastered';
-      if(st.state === 'ready') return 'ready';
-      return 'locked';
-    }
-
-    function populate(topicId, title, page){
-      titleEl.textContent = title || topicId;
-      var topic = topics && topics[topicId];
-      var concepts = (topic && topic.concepts) || [];
-      var mastered = 0;
-      for(var i=0;i<concepts.length;i++){
-        if(stateFor(concepts[i].id).v1) mastered++;
-      }
-      subEl.textContent = concepts.length
-        ? (mastered + ' of ' + concepts.length + ' concepts mastered (v1)')
-        : 'no concepts registered yet';
-      openLink.setAttribute('href', './' + page);
-      listEl.innerHTML = '';
-      if(!concepts.length){
-        var empty = document.createElement('li');
-        empty.className = 'mvd-empty';
-        empty.textContent = 'No concepts are registered for this topic yet.';
-        listEl.appendChild(empty);
-        return;
-      }
-      for(var j=0;j<concepts.length;j++){
-        var c = concepts[j];
-        var st = stateFor(c.id);
-        var cls = pipClass(st);
-        var li = document.createElement('li');
-        var a = document.createElement('a');
-        a.className = 'mvd-item' + (cls === 'locked' ? ' locked' : '');
-        a.href = './' + page + '#' + (c.anchor || '');
-        var pip = document.createElement('span');
-        pip.className = 'mvd-pip ' + cls;
-        pip.setAttribute('aria-hidden', 'true');
-        var txt = document.createElement('span');
-        txt.className = 'mvd-t';
-        var lbl = document.createElement('span');
-        lbl.className = 'mvd-tlabel';
-        lbl.textContent = c.title || c.id;
-        var stEl = document.createElement('span');
-        stEl.className = 'mvd-state';
-        stEl.textContent = pipLabel(st);
-        txt.appendChild(lbl);
-        txt.appendChild(stEl);
-        a.appendChild(pip);
-        a.appendChild(txt);
-        li.appendChild(a);
-        listEl.appendChild(li);
-      }
-    }
-
-    var lastFocus = null;
-    // Background trees that get .inert while the modal drawer is open. Picked
-    // by walking <body>'s top-level children at open time and excluding the
-    // drawer itself + the backdrop. Reverse on close. inert is supported in
-    // every evergreen browser since 2023; older browsers gracefully ignore it
-    // and fall back to the existing aria-modal hint.
-    var inertedSiblings = [];
-    function setBackgroundInert(on){
-      if (on) {
-        inertedSiblings = [];
-        var kids = document.body.children;
-        for (var i = 0; i < kids.length; i++) {
-          var n = kids[i];
-          if (n === drawer || n === backdrop) continue;
-          if (n.inert) continue;
-          n.inert = true;
-          inertedSiblings.push(n);
-        }
-      } else {
-        for (var j = 0; j < inertedSiblings.length; j++) {
-          inertedSiblings[j].inert = false;
-        }
-        inertedSiblings = [];
-      }
-    }
-    function openDrawer(btn, topicId, title, page){
-      lastFocus = btn || null;
-      populate(topicId, title, page);
-      drawer.hidden = false;
-      backdrop.hidden = false;
-      // Force layout so the transform transition plays.
-      void drawer.offsetWidth;
-      drawer.classList.add('open');
-      backdrop.classList.add('open');
-      drawer.setAttribute('aria-hidden', 'false');
-      setBackgroundInert(true);
-      setTimeout(function(){ try { closeBtn.focus(); } catch(_){} }, 40);
-    }
-    function closeDrawer(){
-      drawer.classList.remove('open');
-      backdrop.classList.remove('open');
-      drawer.setAttribute('aria-hidden', 'true');
-      setBackgroundInert(false);
-      setTimeout(function(){
-        drawer.hidden = true;
-        backdrop.hidden = true;
-      }, 220);
-      if(lastFocus && typeof lastFocus.focus === 'function'){
-        try { lastFocus.focus(); } catch(_){}
-      }
-    }
-
-    closeBtn.addEventListener('click', closeDrawer);
-    backdrop.addEventListener('click', closeDrawer);
-    document.addEventListener('keydown', function(e){
-      if(e.key === 'Escape' && drawer.classList.contains('open')) closeDrawer();
-    });
-
-    // Attach a progbtn to every mapped topic card.
-    var cards = document.querySelectorAll('a.card[href]');
-    for(var k=0;k<cards.length;k++){
-      var card = cards[k];
-      if(card.classList.contains('coming')) continue;
-      var href = card.getAttribute('href') || '';
-      var m = href.match(/^(?:\.\/)?([^\/?#]+)\.html(?:[?#].*)?$/);
-      if(!m) continue;
-      var id = m[1];
-      if(!topics || !topics[id]) continue;
-      var topic = topics[id];
-      var ttEl = card.querySelector('.tt');
-      var title = '';
-      if(ttEl){
-        var clone = ttEl.cloneNode(true);
-        var badges = clone.querySelectorAll('.level');
-        for(var b=0;b<badges.length;b++) badges[b].remove();
-        title = (clone.textContent || '').trim();
-      }
-      if(!title) title = topic.title || id;
-
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'progbtn';
-      btn.setAttribute('aria-label', 'Show progress for ' + title);
-      btn.setAttribute('title', 'Topic progress');
-      btn.innerHTML = ICON_SVG;
-      (function(btn, id, title, page){
-        function stop(e){ e.stopPropagation(); e.preventDefault(); }
-        btn.addEventListener('click', function(e){
-          stop(e);
-          openDrawer(btn, id, title, page);
-        });
-        // Keep clicks/keys from navigating the parent anchor.
-        btn.addEventListener('mousedown', function(e){ e.stopPropagation(); });
-        btn.addEventListener('keydown', function(e){
-          if(e.key === 'Enter' || e.key === ' '){
-            stop(e);
-            openDrawer(btn, id, title, page);
-          }
-        });
-      })(btn, id, title, topic.page || (id + '.html'));
-      card.appendChild(btn);
-    }
-  }
-  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
-})();
-</script>
+<script defer src="./js/mindmap-core.js"></script>
+<script defer src="./js/topics-core.js"></script>
+<script defer src="./js/topics-page.js"></script>
 </body>
 </html>
