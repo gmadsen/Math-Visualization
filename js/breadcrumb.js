@@ -10,7 +10,7 @@
 //
 // plus a <span class="bc-here"> with this topic's title, and the same prev /
 // next links at the top of the #toc-more panel. css/topic.css shows the title
-// and the panel copy only on the one-row narrow bar (<=1180px), where the
+// and the panel copy only on the one-row phone bar (<=700px), where the
 // inline prev/next are hidden.
 //
 // Prev/next are the alphabetically-adjacent topics within the same section
@@ -149,7 +149,7 @@
       f[next].focus();
     });
     if (window.matchMedia) {
-      var wide = window.matchMedia('(min-width: 1181px)');
+      var wide = window.matchMedia('(min-width: 701px)');
       var onChange = function () { if (wide.matches) close(false); };
       if (wide.addEventListener) wide.addEventListener('change', onChange);
       else if (wide.addListener) wide.addListener(onChange);

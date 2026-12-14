@@ -189,7 +189,7 @@ After editing anything under `concepts/`, run `node scripts/rebuild.mjs`: it reb
 
 ## Page scaffolding — required on every topic page
 
-The template renders the required scaffolding on every topic page: the "← Notebook" backlink as the first anchor of `<nav class="toc">`, the `<aside class="sidetoc">` mount, and the `MVQuiz.init` footer. `smoke-test.mjs` checks the backlink and quiz wiring, `test-topic-jsdom.mjs` that the sidetoc populates. Don't add them to content JSON. Up to 1180 px wide the nav is one row (`css/topic.css`): back, field and topic, the sections drawer (`js/sidetoc.js`, the only sections control) and a "more" button opening `#toc-more` (prev/next topic, site links, theme and display toggles; `js/breadcrumb.js`); wider, `#toc-more` is `display:contents` and the bar is the familiar single line. `test-browser-smoke.mjs`'s `PHONE_PAGES` checks that bar at 390 px.
+The template renders the required scaffolding on every topic page: the "← Notebook" backlink as the first anchor of `<nav class="toc">`, the `<aside class="sidetoc">` mount, and the `MVQuiz.init` footer. `smoke-test.mjs` checks the backlink and quiz wiring, `test-topic-jsdom.mjs` that the sidetoc populates. Don't add them to content JSON. Up to 700 px wide (phones) the nav is one row (`css/topic.css`): back, field and topic, the sections drawer (`js/sidetoc.js`, the only sections control) and a "more" button opening `#toc-more` (prev/next topic, site links, theme and display toggles; `js/breadcrumb.js`); wider, `#toc-more` is `display:contents` and the bar is the familiar single line. `test-browser-smoke.mjs`'s `PHONE_PAGES` checks that bar at 390 px.
 
 ## Registering a new page
 

@@ -107,13 +107,15 @@ nav.toc a:hover{color:var(--yellow)}
 /* A section reached by its #anchor (sidetoc, n/p hotkeys) starts below the
    sticky bar, whose height js/breadcrumb.js publishes as --toc-h. */
 main section[id]{scroll-margin-top:calc(var(--toc-h,4rem) + .5rem)}
-/* The narrow bar (<=1180px, where the sidetoc is a drawer): one row of back,
-   where you are, Sections (js/sidetoc.js) and "more" (js/breadcrumb.js), which
-   opens #toc-more as a panel under the bar. Wider, #toc-more is
-   display:contents: its links and toggles sit in the bar as before. */
+/* The phone bar (<=700px): one row of back, where you are, Sections
+   (js/sidetoc.js) and "more" (js/breadcrumb.js), which opens #toc-more as a
+   panel under the bar. Wider, #toc-more is display:contents: its links and
+   toggles sit in the bar. The breakpoint is the phone one on purpose, not the
+   1180px at which the sidetoc becomes a drawer: a desktop window of 800-1180px
+   has room for the links and keeps them in view. */
 .toc-more{display:contents}
 .toc-more-btn,.breadcrumb .bc-here,.toc-more-steps{display:none}
-@media (max-width:1180px){
+@media (max-width:700px){
   nav.toc{flex-wrap:nowrap;align-items:center;gap:.35rem;padding:.3rem .5rem}
   nav.toc .toc-home{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
     min-width:44px;min-height:44px;padding:0 .35rem;border-radius:6px}

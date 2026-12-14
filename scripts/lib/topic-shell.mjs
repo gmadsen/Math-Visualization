@@ -307,7 +307,7 @@ function renderBodyOpen(doc, ctx, bodyText) {
     ...(/\bmake3DDraggable\b/.test(bodyText) ? ['<script src="./js/page-helpers-3d.js"></script>'] : []),
     ...(doc.helpers ? [`<script>\n${doc.helpers}\n</script>`] : []),
     '',
-    // Up to 1180px wide the bar is one row (css/topic.css): back, where you
+    // Up to 700px wide the bar is one row (css/topic.css): back, where you
     // are, the sections drawer (js/sidetoc.js) and a "more" button that opens
     // #toc-more (js/breadcrumb.js). Wider, #toc-more is display:contents and
     // its links and toggles sit in the bar as they always have.
