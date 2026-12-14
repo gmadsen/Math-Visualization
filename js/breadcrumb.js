@@ -144,7 +144,14 @@
     function jump() { if (!readerMoved) target.scrollIntoView({ block: 'start' }); }
     window.addEventListener('load', function () {
       requestAnimationFrame(jump);
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(jump);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(jump);
+        // The text faces arrive one at a time (font-display: swap), and bold
+        // or italic may start loading only when a widget script first writes
+        // them, after `ready` has resolved. Each arrival can re-wrap text above
+        // the target, so jump again on every one.
+        document.fonts.addEventListener('loadingdone', jump);
+      }
     });
   }
 
