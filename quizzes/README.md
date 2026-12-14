@@ -178,7 +178,7 @@ Any question type may carry a `hint` field — a short nudge the learner can rev
 - Setting `hard = false` also clears `expert`.
 - Setting `hard = true` implies `v1 = true`.
 - Setting `expert = true` implies `hard = true` and `v1 = true`.
-- **Only v1 mastery gates downstream concepts** in `pathway.html` (locked / ready / mastered). Hard and expert are separate visual rings — they unlock no further concepts.
+- **Only v1 mastery gates downstream concepts** in `pathway.html` (locked / ready / mastered). Hard and expert unlock no further concepts.
 - The legacy 2-arg form `MVProgress.setMastered(id, bool)` defaults `tier='v1'` for backwards compat. New code passes the tier explicitly.
 
 The single `localStorage` key is `mvnb.progress.v1`. Legacy entries (bare booleans, the old `{at: ts}` form, the two-tier `{v1, hard}` form) are coerced transparently on first read.
@@ -187,7 +187,7 @@ The single `localStorage` key is `mvnb.progress.v1`. Legacy entries (bare boolea
 
 On v1 all-correct, the widget calls `setMastered(conceptId, 'v1', true)` and exposes a "Harder tier unlocked" button if the bank has a `hard` array. Clicking it renders the hard tier; on all-correct there, the widget calls `setMastered(conceptId, 'hard', true)` and surfaces an "Expert tier unlocked" button if the bank has an `expert` array. On expert all-correct, the widget calls `setMastered(conceptId, 'expert', true)`.
 
-`pathway.html` currently draws **two** rings per node — inner green ring for v1 mastery, outer violet ring for hard mastery. Expert is tracked in storage and readable via `MVProgress.isMastered(id, 'expert')` but is not yet visualized on the pathway.
+`pathway.html` shows only v1 mastery in its route (mastered / ready / locked); a concept's details there say when its harder (and expert) questions are passed too.
 
 ## "Next up" panel
 
