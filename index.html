@@ -24,8 +24,11 @@
   body{font-family:var(--font-body);font-size:18px;line-height:1.6}
   /* The page has no maths to typeset, so it opts out of the KaTeX
      reveal-on-render fade (css/notebook.css § 9), which would hold it
-     invisible until window.load; and it has no entrance animation. */
-  html.katex-pending main.home{opacity:1}
+     invisible until window.load; and it has no entrance animation. That fade
+     targets both main and section.hero, so both are named here: with only
+     main opted out, the hero (search box, lede, results) still faded in. */
+  html.katex-pending main.home,html.katex-pending main.home section.hero{opacity:1}
+  main.home section.hero{transition:none}
   main.home{transition:none;max-width:58rem;margin:0 auto;padding:0 1.5rem 2rem}
   a{color:var(--blue)}
   h1,h2{font-family:var(--font-math-display);font-weight:400;letter-spacing:0;color:var(--heading)}
