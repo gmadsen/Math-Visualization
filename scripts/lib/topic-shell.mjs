@@ -297,6 +297,10 @@ function renderHead(doc, ctx, bodyText, isTourStop) {
     // No-op unless the reader arrived through a tour; only stop pages need it.
     ...(isTourStop ? ['<script defer src="./js/tour-banner.js"></script>'] : []),
     '<script src="./js/display-prefs.js"></script>',
+    // The quiz-beside and quizzes-only views (html[data-view], set before paint
+    // by display-prefs.js). It moves quiz elements, so whatever MVQuiz.init
+    // draws into them goes with them.
+    '<script src="./js/reading-view.js" defer></script>',
     // Narrow screens only: widens figures whose labels would be illegible (W6).
     '<script src="./js/figure-fit.js" defer></script>',
     '</head>',

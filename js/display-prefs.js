@@ -2,7 +2,14 @@
 // ABOUTME: reading width) kept in one stored record, applied to <html> before paint, and the controls that set them.
 //
 // Storage key: "mvnb.display" = JSON { widgetsHidden, quizzesHidden, lineageHidden, railHidden: boolean,
-// readingWidth: "normal"|"narrow"|"wide" }. Every flag defaults false (absent key or malformed → false).
+// readingWidth: "normal"|"narrow"|"wide", view: "read"|"beside"|"quiz" }. Every flag defaults false
+// (absent key or malformed → false), view to "read".
+// view → <html data-view="beside"|"quiz"> (absent for read), the topic page's
+// reading view (js/reading-view.js, css/topic.css): the quiz beside the text,
+// or quizzes only. "beside" needs a window at least BESIDE_MIN_PX wide; on a
+// narrower one the page stays in Read and the menu says why, but the choice
+// is kept for a wider window. Both views show the quizzes whatever
+// quizzesHidden says (css/topic.css), so that box only applies to Read.
 // railHidden → <html data-hide-rail>: css/topic.css puts the contents rail away
 // on a wide screen and centres the page (js/sidetoc.js's Contents button sets it).
 // When widgetsHidden → <html data-hide-widgets>; a tiny CSS rule
@@ -13,8 +20,10 @@
 //   MVDisplay.toggleWidgets()  → flip widgetsHidden, persist, dispatch event
 //   MVDisplay.toggleQuizzes()  → flip quizzesHidden, persist, dispatch event
 //   MVDisplay.toggleRail()     → flip railHidden, persist, dispatch event
+//   MVDisplay.setView(v)       → "read" | "beside" | "quiz"; persist, dispatch event
+//   MVDisplay.cycleView()      → the next view this window can show (the "v" hotkey)
 //   MVDisplay.showAll()        → clear the widget, quiz and link flags (not the rail)
-//   MVDisplay.current()        → { widgetsHidden, quizzesHidden, lineageHidden, railHidden, readingWidth }
+//   MVDisplay.current()        → { widgetsHidden, quizzesHidden, lineageHidden, railHidden, readingWidth, view } (view: the chosen one)
 //
 // A single 'mvdisplay:change' CustomEvent fires on document whenever state
 // changes so any mounted buttons stay in sync. `storage` events keep multiple
@@ -37,7 +46,16 @@
   // the max-width rules in css/notebook.css.
   var WIDTHS = ['normal', 'narrow', 'wide'];
 
-  var DEFAULTS = { widgetsHidden: false, quizzesHidden: false, lineageHidden: false, railHidden: false, readingWidth: 'normal' };
+  var VIEWS = ['read', 'beside', 'quiz'];
+  // Keep in step with the beside-view media queries in css/topic.css.
+  var BESIDE_MIN_PX = 1360;
+  var besideQuery = window.matchMedia ? window.matchMedia('(min-width: ' + BESIDE_MIN_PX + 'px)') : null;
+  function besideFits() { return !besideQuery || besideQuery.matches; }
+
+  var DEFAULTS = { widgetsHidden: false, quizzesHidden: false, lineageHidden: false, railHidden: false, readingWidth: 'normal', view: 'read' };
+  // The chosen view; html[data-view] holds the one in effect, which differs
+  // when "beside" does not fit the window.
+  var chosenView = 'read';
 
   function safeRead() {
     try {
@@ -50,6 +68,7 @@
         lineageHidden: parsed.lineageHidden === true,
         railHidden: parsed.railHidden === true,
         readingWidth: WIDTHS.indexOf(parsed.readingWidth) >= 0 ? parsed.readingWidth : 'normal',
+        view: VIEWS.indexOf(parsed.view) >= 0 ? parsed.view : 'read',
       };
     } catch (e) {
       return Object.assign({}, DEFAULTS);
@@ -74,6 +93,10 @@
     else html.removeAttribute('data-hide-rail');
     if (state.readingWidth && state.readingWidth !== 'normal') html.setAttribute('data-reading-width', state.readingWidth);
     else html.removeAttribute('data-reading-width');
+    chosenView = state.view || 'read';
+    var shown = chosenView === 'beside' && !besideFits() ? 'read' : chosenView;
+    if (shown !== 'read') html.setAttribute('data-view', shown);
+    else html.removeAttribute('data-view');
   }
 
   function current() {
@@ -86,6 +109,7 @@
       lineageHidden: html.hasAttribute('data-hide-lineage'),
       railHidden: html.hasAttribute('data-hide-rail'),
       readingWidth: WIDTHS.indexOf(w) >= 0 ? w : 'normal',
+      view: chosenView,
     };
   }
 
@@ -100,6 +124,7 @@
       lineageHidden: prev.lineageHidden,
       railHidden: prev.railHidden,
       readingWidth: prev.readingWidth,
+      view: prev.view,
     };
     if (partial) {
       for (var k in partial) { if (Object.prototype.hasOwnProperty.call(partial, k)) next[k] = partial[k]; }
@@ -111,7 +136,8 @@
       prev.quizzesHidden !== next.quizzesHidden ||
       prev.lineageHidden !== next.lineageHidden ||
       prev.railHidden !== next.railHidden ||
-      prev.readingWidth !== next.readingWidth
+      prev.readingWidth !== next.readingWidth ||
+      prev.view !== next.view
     ) {
       try {
         document.dispatchEvent(new CustomEvent('mvdisplay:change', {
@@ -121,6 +147,7 @@
             lineageHidden: next.lineageHidden,
             railHidden: next.railHidden,
             readingWidth: next.readingWidth,
+            view: next.view,
             origin: origin || 'api',
           },
         }));
@@ -153,6 +180,31 @@
 
   function toggleRail() {
     return setState({ railHidden: !current().railHidden }, 'toggleRail');
+  }
+
+  function setView(v) {
+    if (VIEWS.indexOf(v) < 0) return current();
+    return setState({ view: v }, 'setView');
+  }
+
+  // The next view the window can show: read → beside (if it fits) → quiz → read.
+  function cycleView() {
+    var order = besideFits() ? VIEWS : ['read', 'quiz'];
+    var at = order.indexOf(document.documentElement.getAttribute('data-view') || 'read');
+    return setView(order[(at + 1) % order.length]);
+  }
+
+  // A window crossing the beside view's minimum width switches what is shown.
+  function onBesideFitChange() {
+    if (chosenView !== 'beside') return;
+    apply(current());
+    try {
+      document.dispatchEvent(new CustomEvent('mvdisplay:change', { detail: Object.assign(current(), { origin: 'resize' }) }));
+    } catch (e) { /* defensive */ }
+  }
+  if (besideQuery) {
+    if (besideQuery.addEventListener) besideQuery.addEventListener('change', onBesideFitChange);
+    else if (besideQuery.addListener) besideQuery.addListener(onBesideFitChange);
   }
 
   function showAll() {
@@ -361,6 +413,7 @@
           quizzesHidden: next.quizzesHidden,
           lineageHidden: next.lineageHidden,
           railHidden: next.railHidden,
+          view: next.view,
           origin: 'storage',
         },
       }));
@@ -374,6 +427,7 @@
   //    elsewhere closes it; focus returns to the button.
   // --------------------------------------------------------------------------
   var THEMES = [['dark', 'Dark'], ['light', 'Light'], ['contrast', 'High contrast']];
+  var VIEW_LABELS = [['read', 'Read'], ['beside', 'Quiz beside the text'], ['quiz', 'Quizzes only']];
   var SHOWN = [
     ['widgetsHidden', 'Interactive figures', toggleWidgets],
     ['quizzesHidden', 'Quizzes', toggleQuizzes],
@@ -394,6 +448,27 @@
     panel.id = 'mv-reader-panel-' + n;
     panel.hidden = true;
 
+    var viewSet = document.createElement('fieldset');
+    viewSet.innerHTML = '<legend>View</legend>';
+    var viewRadios = VIEW_LABELS.map(function (v) {
+      var label = document.createElement('label');
+      var input = document.createElement('input');
+      input.type = 'radio';
+      input.name = 'mv-view-' + n;
+      input.value = v[0];
+      input.addEventListener('change', function () { if (input.checked) setView(v[0]); });
+      label.appendChild(input);
+      label.appendChild(document.createTextNode(v[1]));
+      viewSet.appendChild(label);
+      return input;
+    });
+    var besideNote = document.createElement('p');
+    besideNote.className = 'mv-reader-note';
+    besideNote.id = 'mv-beside-note-' + n;
+    besideNote.textContent = 'Quiz beside the text needs a window at least ' + BESIDE_MIN_PX + ' px wide.';
+    viewRadios[1].setAttribute('aria-describedby', besideNote.id);
+    viewSet.appendChild(besideNote);
+
     var theme = document.createElement('fieldset');
     theme.innerHTML = '<legend>Theme</legend>';
     var radios = THEMES.map(function (t) {
@@ -410,6 +485,10 @@
     });
     var shows = document.createElement('fieldset');
     shows.innerHTML = '<legend>Show on the page</legend>';
+    var quizNote = document.createElement('p');
+    quizNote.className = 'mv-reader-note';
+    quizNote.id = 'mv-quiz-note-' + n;
+    quizNote.textContent = 'Both quiz views always show the quizzes.';
     var boxes = SHOWN.map(function (sh) {
       var label = document.createElement('label');
       var input = document.createElement('input');
@@ -420,6 +499,9 @@
       shows.appendChild(label);
       return input;
     });
+    boxes[1].setAttribute('aria-describedby', quizNote.id);
+    shows.appendChild(quizNote);
+    panel.appendChild(viewSet);
     panel.appendChild(theme);
     panel.appendChild(shows);
 
@@ -428,6 +510,16 @@
       radios.forEach(function (r) { r.checked = r.value === mode; });
       var s = current();
       boxes.forEach(function (b, i) { b.checked = !s[SHOWN[i][0]]; });
+      viewRadios.forEach(function (r) { r.checked = r.value === s.view; });
+      var fits = besideFits();
+      viewRadios[1].disabled = !fits;
+      viewRadios[1].parentNode.classList.toggle('is-unavailable', !fits);
+      besideNote.hidden = fits;
+      var quizView = s.view === 'quiz' || (s.view === 'beside' && fits);
+      boxes[1].disabled = quizView;
+      boxes[1].checked = quizView || !s.quizzesHidden;
+      boxes[1].parentNode.classList.toggle('is-unavailable', quizView);
+      quizNote.hidden = !quizView;
     }
     sync();
     document.addEventListener('mvtheme:change', sync);
@@ -501,6 +593,8 @@
     toggleQuizzes: toggleQuizzes,
     toggleLineage: toggleLineage,
     toggleRail: toggleRail,
+    setView: setView,
+    cycleView: cycleView,
     showAll: showAll,
     cycleReadingWidth: cycleReadingWidth,
     current: current,

@@ -185,7 +185,10 @@
       document.body.appendChild(backdrop);
     }
 
-    const wide = () => window.innerWidth > 1180;
+    // The quiz-beside view tucks the rail away below 1700px (css/topic.css),
+    // where the button opens it over the page as on a narrow screen.
+    const besideTucked = () => document.documentElement.getAttribute('data-view') === 'beside' && window.innerWidth < 1700;
+    const wide = () => window.innerWidth > 1180 && !besideTucked();
     const railShown = () => !document.documentElement.hasAttribute('data-hide-rail');
     // Pages without the reader's rail preference (meta pages) only use the drawer.
     const canHide = !!(window.MVDisplay && window.MVDisplay.toggleRail && toggle.hasAttribute('data-rail-toggle'));
@@ -223,7 +226,7 @@
       if(wide() && canHide){ window.MVDisplay.toggleRail(); syncExpanded(); return; }
       if(isOpen()) close(); else open();
     });
-    document.addEventListener('mvdisplay:change', syncExpanded);
+    document.addEventListener('mvdisplay:change', () => { if(wide() && isOpen()) close(); syncExpanded(); });
     syncExpanded();
     backdrop.addEventListener('click', close);
     aside.addEventListener('click', (e) => {
@@ -250,7 +253,7 @@
       if(resizeRaf) return;
       resizeRaf = requestAnimationFrame(() => {
         resizeRaf = 0;
-        if(window.innerWidth > 1180){
+        if(wide()){
           if(isOpen()) close();
           document.body.classList.remove('sidetoc-locked');
         }

@@ -1,6 +1,7 @@
-// Topic-page keyboard shortcuts.
+// ABOUTME: Topic-page keyboard shortcuts: next unanswered quiz, next and previous section, next reading view,
+// ABOUTME: and a help overlay listing them.
 //
-// Loaded on every topic page (scripts/lib/topic-shell.mjs). Provides three
+// Loaded on every topic page (scripts/lib/topic-shell.mjs). Provides these
 // hotkeys to speed up navigation through a topic:
 //
 //   q   — jump to the next unanswered quiz (first `.quiz` widget whose
@@ -8,6 +9,8 @@
 //         briefly flashes a highlight so the eye can find it.
 //   n   — scroll to the next <section> with an id (curriculum order).
 //   p   — scroll to the previous <section> with an id.
+//   v   — next reading view: Read, Quiz beside the text (where the window
+//         is wide enough), Quizzes only (MVDisplay.cycleView, js/display-prefs.js).
 //   ?   — toggle a compact help overlay listing all shortcuts.
 //         Escape dismisses the overlay.
 //
@@ -189,6 +192,7 @@
           '<li><kbd>q</kbd><span class="desc">Next unanswered quiz</span></li>' +
           '<li><kbd>n</kbd><span class="desc">Next section</span></li>' +
           '<li><kbd>p</kbd><span class="desc">Previous section</span></li>' +
+          '<li><kbd>v</kbd><span class="desc">Next view: read, quiz beside the text, quizzes only</span></li>' +
           '<li><kbd>?</kbd><span class="desc">Toggle this help</span></li>' +
           '<li><kbd>Esc</kbd><span class="desc">Dismiss</span></li>' +
         '</ul>' +
@@ -251,6 +255,9 @@
     } else if (lower === 'p') {
       ev.preventDefault();
       jumpToAdjacentSection(-1);
+    } else if (lower === 'v' && window.MVDisplay && window.MVDisplay.cycleView) {
+      ev.preventDefault();
+      window.MVDisplay.cycleView();
     }
   }
 

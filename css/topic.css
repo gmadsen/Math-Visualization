@@ -211,7 +211,7 @@ svg text.halo{paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-lin
    the left; search, the site's ways in and the display menu on the right. */
 nav.toc{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:.4rem 1.1rem;
   padding:.55rem var(--frame-left);
-  background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);
+  background:var(--bg);
   border-bottom:1px solid var(--line);font-size:.95rem;line-height:1.3}
 nav.toc a{color:var(--mute);text-decoration:none}
 nav.toc a:hover{color:var(--ink)}
@@ -248,6 +248,8 @@ nav.toc .sidetoc-drawer-toggle:hover{color:var(--ink);background:var(--panel2);b
 .mv-reader-panel fieldset{border:0;margin:0 0 .7rem;padding:0;min-width:0}
 .mv-reader-panel legend{padding:0;margin:0 0 .3rem;color:var(--mute);font-style:italic;font-size:.9rem}
 .mv-reader-panel label{display:flex;align-items:center;gap:.55rem;padding:.18rem 0;cursor:pointer}
+.mv-reader-panel label.is-unavailable{color:var(--mute);cursor:default}
+.mv-reader-panel .mv-reader-note{margin:.1rem 0 .2rem 1.6rem;font-size:.85rem;font-style:italic;color:var(--mute);line-height:1.4}
 .mv-reader-panel input{accent-color:var(--yellow);margin:0}
 /* A section reached by its #anchor (rail, n/p hotkeys) starts below the
    sticky bar, whose height js/breadcrumb.js publishes as --toc-h. */
@@ -382,12 +384,19 @@ aside:is(.callback,.related) ul{list-style:none;margin:0;padding:0}
   aside:is(.callback,.related) li:not(:last-child)::after,
   aside.related > div:not(.ttl):not(:last-child)::after{content:"; "}
 }
+/* The quiz-beside view takes the right margin for its pane. */
+html[data-view="beside"] aside:is(.callback,.related) :is(.ttl,ul,li),
+html[data-view="beside"] aside.related > div{display:inline;margin:0}
+html[data-view="beside"] aside:is(.callback,.related) .ttl::after{content:": "}
+html[data-view="beside"] aside:is(.callback,.related) li:not(:last-child)::after,
+html[data-view="beside"] aside.related > div:not(.ttl):not(:last-child)::after{content:"; "}
 @media (min-width:1400px){
-  main > section > aside:is(.callback,.related){float:right;clear:right;width:var(--note-w);
+  html:not([data-view="beside"]) main > section > aside:is(.callback,.related){float:right;clear:right;width:var(--note-w);
     margin:.35rem calc(-1 * (var(--note-w) + var(--note-gap))) 1.1rem 0;font-size:.86rem;line-height:1.45}
-  main > section > aside:is(.callback,.related) + aside:is(.callback,.related){margin-top:.2rem}
-  aside:is(.callback,.related) .ttl{margin:0 0 .2rem}
-  aside:is(.callback,.related) li,aside.related > div{margin:0 0 .3rem}
+  html:not([data-view="beside"]) main > section > aside:is(.callback,.related) + aside:is(.callback,.related){margin-top:.2rem}
+  html:not([data-view="beside"]) aside:is(.callback,.related) .ttl{margin:0 0 .2rem}
+  html:not([data-view="beside"]) aside:is(.callback,.related) li,
+  html:not([data-view="beside"]) aside.related > div{margin:0 0 .3rem}
 }
 details.changelog{margin:2.2rem 0 0;font-size:.9rem;color:var(--mute)}
 details.changelog summary{cursor:pointer;font-style:italic;width:max-content}
@@ -405,3 +414,48 @@ html[data-hide-lineage] :is(.page-lineage,aside.callback,aside.related) { displa
    button links to one) lands below the sticky nav (--toc-h is its height, set
    by js/breadcrumb.js) and is outlined while it is the target. */
 .widget:target{scroll-margin-top:calc(var(--toc-h,4rem) + 1rem);box-shadow:0 0 0 2px color-mix(in srgb,var(--yellow) 65%,transparent),0 0 0 8px color-mix(in srgb,var(--yellow) 14%,transparent)}
+
+/* ---------- Reading views (js/display-prefs.js, js/reading-view.js) ---------- */
+/* Both quiz views show the quizzes whatever the "hide" boxes say. */
+html[data-view] main .widget.quiz{display:block!important}
+
+/* Quiz beside the text, from 1360px (BESIDE_MIN_PX in js/display-prefs.js):
+   the column keeps its width and each section's quizzes hang in a pane right
+   of it, the full height of the section, whose inner box stays in view while
+   the section scrolls. Below 1700px the rail is tucked away (the Contents
+   button opens it over the page); from 1700px rail, column and pane all fit. */
+@media (min-width:1360px){
+  html[data-view="beside"]{
+    --pane-gap:2.5rem;
+    --pane-w:min(30rem, calc(100vw - var(--col-w) - var(--pane-gap) - 3.5rem));
+    --frame-w:calc(var(--col-w) + var(--pane-gap) + var(--pane-w));
+  }
+  html[data-view="beside"] :is(main,.page-end){margin-left:var(--frame-left)}
+  html[data-view="beside"] main > section{position:relative}
+  .quiz-pane{position:absolute;top:0;bottom:0;left:calc(100% + var(--pane-gap));width:var(--pane-w)}
+  .quiz-pane-inner{position:sticky;top:calc(var(--toc-h,3.2rem) + 1rem);
+    max-height:calc(100vh - var(--toc-h,3.2rem) - 2rem);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+  .quiz-pane .widget.quiz{margin:0 0 1rem;font-size:.95rem}
+}
+@media (min-width:1360px) and (max-width:1699px){
+  html[data-view="beside"] aside.sidetoc{display:none}
+  html[data-view="beside"] aside.sidetoc.is-drawer-open{display:block;position:fixed;left:0;top:0;bottom:0;
+    width:min(20rem,88vw);max-height:none;padding:1.5rem 1rem 1.2rem;background:var(--panel);
+    border-right:1px solid var(--line);box-shadow:12px 0 36px rgba(0,0,0,.35);z-index:110;overflow-y:auto}
+  html[data-view="beside"] .sidetoc-backdrop.is-active{position:fixed;inset:0;z-index:105;background:rgba(0,0,0,.45)}
+}
+@media (min-width:1700px){
+  html[data-view="beside"]:not([data-hide-rail]){--frame-w:calc(var(--rail-w) + var(--rail-gap) + var(--col-w) + var(--pane-gap) + var(--pane-w))}
+  html[data-view="beside"]:not([data-hide-rail]) :is(main,.page-end){margin-left:calc(var(--frame-left) + var(--rail-w) + var(--rail-gap))}
+}
+
+/* Quizzes only: the title, then each section's heading, a link back to its
+   text and its quizzes. Nothing else of the section is shown. */
+.mv-read-link{display:none}
+html[data-view="quiz"] .mv-read-link{display:block;margin:-.6rem 0 1.2rem;font-size:.95rem;font-style:italic}
+html[data-view="quiz"] .mv-read-link a{color:var(--mute)}
+html[data-view="quiz"] .mv-read-link a:hover{color:var(--ink)}
+html[data-view="quiz"] main > :not(section):not(.page-field),
+html[data-view="quiz"] main > .hero > :not(h1),
+html[data-view="quiz"] main > section:not(.hero) > :not(h2):not(.quiz):not(.mv-read-link){display:none!important}
+html[data-view="quiz"] main > section:not(.hero){margin-top:3rem}
