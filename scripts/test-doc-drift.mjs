@@ -238,9 +238,9 @@ const TRUTH_FAKE = {
 }
 
 // storageCodeFiles: the code that reads and writes browser storage is the
-// static site's js/ and pages, and the web-app prototype's client source under
-// app/src (its keys are listed in AGENTS.md too). The prototype's tests and
-// installed packages quote keys without owning them.
+// static site's js/ and pages, and the web app's client source under app/src
+// (its keys are listed in AGENTS.md too). The app's tests and installed
+// packages quote keys without owning them.
 {
   const root = mkdtempSync(join(tmpdir(), 'doc-drift-storage-'));
   const put = (rel, text) => { mkdirSync(dirname(join(root, rel)), { recursive: true }); writeFileSync(join(root, rel), text); };
@@ -259,7 +259,7 @@ const TRUTH_FAKE = {
     JSON.stringify(paths));
   const agentsText = '`mvnb.site.v1` `mvnb.page.v1` `mvnb.topic.v1` `mvnb.section.v1` `mvnb.app.queue.v1` `mvnb.app.page.v1`';
   const { undocumented, unused } = findStorageKeyDrift({ codeFiles: storageCodeFiles(root), agentsText });
-  check('storage files: a key only the web-app prototype uses is not reported unused',
+  check('storage files: a key only the web app client uses is not reported unused',
     undocumented.length === 0 && unused.length === 0, JSON.stringify({ undocumented, unused }));
 }
 

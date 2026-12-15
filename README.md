@@ -6,7 +6,7 @@ A library of single-page, interactive explainers for graduate-level mathematics.
 
 Topics are grouped into thirteen sections: Logic & Foundations · Algebra & homological · Higher categories & toposes · Analysis · Probability & statistics · Geometry & topology · Number theory · Modular forms & L-functions · Algebraic geometry · Combinatorics & graph theory · Mathematical physics · Control theory & optimization · Learning theory & data science. Open [`index.html`](./index.html) in any modern browser and start wherever you like.
 
-Vanilla HTML/CSS/JS — no framework, nothing to install to read it. A small set of Node scripts generates the pages and data files.
+Plain HTML/CSS/JS in the browser — nothing to install to read it. A small set of Node scripts generates the pages and data files; the deployed topic pages are built with Astro (`app/`), which typesets the maths at build time.
 
 ## How to use
 
@@ -17,7 +17,7 @@ npm ci --prefix scripts
 node scripts/rebuild.mjs --build-outputs
 ```
 
-Then open the files in a browser — either by double-clicking `index.html` or serving the folder locally:
+Then open the files in a browser — either by double-clicking `index.html` or serving the folder locally (these topic pages typeset their maths in the browser; `node scripts/build-site.mjs <dir>` builds the site as it is deployed, and needs Node ≥ 22 and `npm ci` in `app/`):
 
 ```bash
 python3 -m http.server 8000      # Python 3
@@ -31,7 +31,7 @@ KaTeX ships with the site (`vendor/katex/`, copied from the pinned npm package b
 
 Each topic is one `<topic>.html` page, plus a concept-graph entry under `concepts/<topic>.json` and a quiz bank under `quizzes/<topic>.json`. The concept graph (`concepts/index.json` + per-topic files + `concepts/capstones.json`) drives [`pathway.html`](./pathway.html); the quiz banks drive the in-page quizzes.
 
-Each `<topic>.html` is generated from `content/<topic>.json` — the page's hero, numbered sections (prose, widgets, widget scripts, quiz placeholders) — poured into one shared page template by `scripts/build-pages.mjs`. The pages are build outputs, not in git: edit and commit the JSON, never the HTML. Widgets come from a registry under `widgets/<slug>/` (a JSON Schema for the parameters plus a renderer); see [`widgets/README.md`](./widgets/README.md).
+Each `<topic>.html` is generated from `content/<topic>.json` — the page's hero, numbered sections (prose, widgets, widget scripts, quiz placeholders) — poured into one shared page template by `scripts/build-pages.mjs`; the deployed site's topic pages are the same template rendered by Astro in `app/`, with the maths typeset at build time ([`app/README.md`](./app/README.md)). The pages are build outputs, not in git: edit and commit the JSON, never the HTML. Widgets come from a registry under `widgets/<slug>/` (a JSON Schema for the parameters plus a renderer); see [`widgets/README.md`](./widgets/README.md).
 
 ## Learning pathways
 

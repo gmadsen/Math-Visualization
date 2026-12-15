@@ -12,6 +12,7 @@ Prerequisites, once per clone: `npm ci --prefix scripts`, `(cd scripts && npx pl
 - `--all-pages` adds every other served page: any page error, console error, or failed/external request fails it, and each topic page must also show rendered KaTeX (no error badges, no raw TeX) and a populated sidetoc and changelog.
 - `--only a,b` checks just those pages, sampled or not (any served page).
 - `--browser chromium` runs the same checks in Chromium, plus the 390 px phone check (`PHONE_PAGES`), which Playwright's Firefox cannot emulate.
+- `--root <dir>` serves a built site (`node scripts/build-site.mjs <dir>`, which needs Node 22 or later and `npm ci` in `app/`): what a reader gets, with Astro's topic pages, maths typeset at build time. Without it the checkout's root is served, whose topic pages are `build-pages.mjs`'s with maths typeset in the browser: the quick check of a content, template or shared-runtime change, not of the Astro build.
 
 To check a page or widget outside the sample interactively, add an entry to `PAGES` (the interaction kinds are documented above it) or drive it yourself (next section).
 

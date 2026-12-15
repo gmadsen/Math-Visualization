@@ -1,20 +1,21 @@
-# app/: the web-app prototype's site (Astro)
+# app/: the site's topic pages and the web app's front (Astro)
 
-A **prototype**, built to judge a proposed stack by and to prepare the cutover, not a migration of its own. It builds
-every topic page (211) with Astro from the repository's own content files (`content/` and `concepts/`, read in place
+It builds every topic page (211) with Astro from the repository's own content files (`content/` and `concepts/`, read in place
 through content collections, never copied), plus a "Your record" page for the one live feature (the reader's
-history, held by [`../service`](../service/README.md)). Terms (static site, web app, service, live feature) and rules
+history, held by [`../service`](../service/README.md)). These are the topic pages the site serves:
+`scripts/build-site.mjs` assembles the deployed site from them and the repository's other files. Terms (static site, web app, service, live feature) and rules
 A1–A7 are in [`docs/design-principles.md`](../docs/design-principles.md).
 
 What is on a page:
 
 - **The topic pages' own shell, from the same source**: `src/lib/topic.ts` asks `scripts/lib/render-doc.mjs`
-  (`renderDocPage()`) for the page as `scripts/lib/topic-shell.mjs` renders it for today's site (`shellPage()`: the
+  (`renderDocPage()`) for the page as `scripts/lib/topic-shell.mjs` renders it for `build-pages.mjs` (`shellPage()`: the
   contents of `<head>`, the body's `data-section`, and the body: top bar, contents rail, page opening with field,
   "Builds on" / "Leads to" and guided tours, the sections, quiz start-up, page end with the changelog), and
   `src/pages/[slug].astro` puts those pieces in its own `<head>` and `<body>` (so Astro still bundles the app's own
   scripts). The only option that differs is where KaTeX is loaded from. No shell markup is written in `app/`.
-  `scripts/visual-snapshot.mjs capture --root app/dist --browser firefox` against today's pages compares the two.
+  `scripts/visual-snapshot.mjs capture --root app/dist --browser firefox` against the pages at the repository root
+  compares the two.
 - **Maths typeset at build time**: KaTeX's own auto-render runs over the whole body in jsdom during the build
   (`src/lib/katex-ssr.ts`), so text is readable before any script runs. The runtime pass stays, for what widget
   scripts and quizzes write after load. KaTeX is served from this site, not a CDN.
@@ -40,9 +41,12 @@ What is on a page:
 
 ## Requirements
 
-Astro 7 needs **Node ≥ 22.23.4** (this machine's system Node is 20.10.0). For this prototype Node 26.15.0 (current LTS)
-was installed for the user only, without touching the system: the official tarball, checksum-verified, unpacked to
-`~/.local/opt/node-v26.15.0-linux-x64`, and put first on `PATH` per shell:
+Astro 7 needs **Node ≥ 22.23.4**, and so does every `scripts/build-site.mjs` run (it fails in a second on an older
+Node, or without `npm ci` here). That Node lives where the site is built: CI (`site.yml`, Node 24) and the front's
+image (`app/Dockerfile`, Node 26). The owner's default `node` (20) is left alone (decided 2026-12-14): the rebuild
+chain, the git hooks and the first-time setup run on it and need nothing from `app/`. To build here by hand, Node
+26.15.0 (current LTS) is installed for the user only, without touching the system: the official tarball,
+checksum-verified, unpacked to `~/.local/opt/node-v26.15.0-linux-x64`, and put first on `PATH` per shell:
 
 ```bash
 export PATH=~/.local/opt/node-v26.15.0-linux-x64/bin:$PATH   # fish: set -x PATH ~/.local/opt/node-v26.15.0-linux-x64/bin $PATH
@@ -63,7 +67,7 @@ npm run serve          # the web app's front: http://127.0.0.1:48730/category-th
 
 Start the service in another terminal (`cd service && uv run mv-service`), or run both with Docker from the repo root
 (`docker compose up -d --build front service`). The Docker front serves the whole site, not `dist/` alone: its image
-clones the checkout's repository and runs `scripts/build-site.mjs --app` in it, so it holds the commit checked out
+clones the checkout's repository and runs `scripts/build-site.mjs` in it, so it holds the commit checked out
 (not uncommitted edits) and needs no Node on the machine; build it from the main checkout, since a linked worktree's
 `.git` is not a repository. The front's address and the service it forwards to are configurable:
 `MV_FRONT_PORT`, `MV_FRONT_HOST`, `MV_SERVICE_URL`, `MV_SITE_DIR`.
@@ -85,16 +89,15 @@ npm run test:browser   # Playwright (Chromium 1.57, the build the repo's scripts
 The browser tests start the front and the service as child processes, each with its own port and a temporary
 database, and stop them by pid.
 
-## What is prototype-grade
+## Limits
 
-- Not the deployed site, yet. `node scripts/build-site.mjs <outDir> --app` at the repo root assembles the site the
-  cutover will serve: this build's topic pages, `_astro/`, `record.html` and `status.json`, and everything else (the
-  home page and every other hand-written page, `css/`, `js/`, the data files) from the repository, which `site.yml`
-  builds and browser-tests on every push without deploying it. The copies in `public/` must match the repository's
-  files byte for byte, or that build fails. A full
-  build takes about a minute and `dist/` is about 93 MB (maths typeset into the HTML). In `dist/` on its own, the links
-  in the top bar to the hand-written pages (home, all topics, search, …) lead nowhere: the prototype builds only the topic
-  pages, the record page and the lab page; `dist/` has no home page of its own.
+- `dist/` is not the site on its own. `node scripts/build-site.mjs <outDir>` at the repo root assembles the deployed
+  site: this build's topic pages, `_astro/`, `record.html`, `status.json` and the lab page, and everything else (the
+  home page and every other hand-written page, `css/`, `js/`, the data files) from the repository; `site.yml` builds,
+  browser-tests and deploys it. The copies in `public/` must match the repository's files byte for byte, or that
+  build fails. A full build takes about a minute and `dist/` is about 93 MB (maths typeset into the HTML). In `dist/`
+  on its own, the links in the top bar to the hand-written pages (home, all topics, search, …) lead nowhere: the app
+  builds only the topic pages, the record page and the lab page; `dist/` has no home page of its own.
 - One schema for a topic's shape: `src/content.config.ts` checks every `content/<topic>.json` against
   `schemas/topic-content.schema.json` itself, with Ajv (`ajv` 8.20.0, the validator the repo's own `validate-schema.mjs`
   uses), not a zod copy. Its TypeScript type, `TopicDoc`, names only the fields the app reads (section ids, widget
