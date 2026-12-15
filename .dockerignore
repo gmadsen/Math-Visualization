@@ -1,31 +1,8 @@
-# Build context for compose.yaml's images: only what app/Dockerfile and
-# service/Dockerfile copy. Everything else (the 211 rendered pages, .git, the
-# reader's database, local installs) stays out.
+# Build context for service/Dockerfile: only what it copies. The reader's
+# database and local installs stay out. (app/Dockerfile has its own list,
+# app/Dockerfile.dockerignore.)
 *
-!app/
 !service/
-!content/
-!concepts/
-!quizzes/
-!css/
-!js/
-!fonts/
-!schemas/topic-content.schema.json
-!widgets/
-!scripts/lib/
-!scripts/build-tours-data.mjs
-!tours.html
-!changelogs/
-**/node_modules
-app/dist
-app/.astro
-app/test-results
-app/public/css
-app/public/js
-app/public/concepts
-app/public/quizzes
-app/public/changelogs
-app/public/vendor
 service/.venv
 service/data
 **/__pycache__

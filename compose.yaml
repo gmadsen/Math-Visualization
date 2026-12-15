@@ -1,8 +1,11 @@
 # ABOUTME: Local servers, published on the loopback interface only. `docker compose up -d site`: today's static site
-# ABOUTME: at http://127.0.0.1:48740/ . `docker compose up`: also the web-app prototype (front + service) at :48730.
+# ABOUTME: at http://127.0.0.1:48740/ . `docker compose up -d --build front service`: the web app (the whole site + the service) at :48730.
 name: mv-webapp
 
 services:
+  # The site as it will be deployed (the repository's pages plus Astro's topic
+  # pages), built inside the image from the commit checked out here, with
+  # /api/ forwarded to the service. After a pull, build it again to update it.
   front:
     build: { context: ., dockerfile: app/Dockerfile }
     ports:
