@@ -17,7 +17,7 @@ async function importRepo<T>(rel: string): Promise<T> {
 type BodyPart = { kind: 'shell' | 'field'; content: string } | { kind: 'sections' };
 interface BlockRange { sectionIdx: number; blockIdx: number; render: string }
 interface RenderDocModule {
-  renderDocPage(doc: unknown, opts: { katex: string }): Promise<{
+  renderDocPage(doc: unknown): Promise<{
     head: string; section: string; body: BodyPart[]; blocks: BlockRange[];
   }>;
 }
@@ -53,8 +53,8 @@ export async function loadTopic(slug: string, islandsAfter: string[] = []): Prom
 
   const { renderDocPage } = await importRepo<RenderDocModule>('scripts/lib/render-doc.mjs');
   const { topicMacros } = await importRepo<ShellModule>('scripts/lib/topic-shell.mjs');
-  // KaTeX is served by this site (scripts/sync-legacy-assets.mjs), not the CDN.
-  const page = await renderDocPage(doc, { katex: './vendor/katex' });
+  // The template loads KaTeX from ./vendor/katex/; this site serves it there (scripts/sync-legacy-assets.mjs).
+  const page = await renderDocPage(doc);
   const macros = topicMacros(doc);
 
   const widgetParams: Record<string, Record<string, unknown>> = {};

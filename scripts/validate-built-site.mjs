@@ -4,15 +4,14 @@
 //
 // This is the check that catches "the deploy forgot to build X" or "pruning
 // removed something a page loads". It reads only the site directory plus the
-// source repo's .gitignore (the generated-outputs list), content/ (one rendered
-// page per topic) and scripts/package.json (the pinned KaTeX version); it needs
-// no node_modules.
+// source repo's .gitignore (the generated-outputs list, KaTeX's files in
+// vendor/katex/ among them) and content/ (one rendered page per topic); it
+// needs no node_modules.
 //
-// External <script>/<link> URLs must be the pinned jsdelivr KaTeX prefix: that
-// is the only third-party fetch the pages make, and the browser tests serve it
-// from the pinned package, so a different one would both break offline tests
-// and add a new runtime dependency. External <a> links are navigation and are
-// not checked.
+// No external <script> or <link> is allowed: the site makes no third-party
+// request (KaTeX ships with it), so a page works offline and the browser
+// tests, which block every non-local request, keep passing. External <a>
+// links are navigation and are not checked.
 //
 // Usage:
 //   node scripts/validate-built-site.mjs <siteDir>
@@ -20,7 +19,6 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, normalize, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { KATEX_CDN_PREFIX } from './lib/offline-katex.mjs';
 import { buildOutputPatterns, matchOutputPattern, topicPages as repoTopicPages } from './lib/site-files.mjs';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -72,8 +70,8 @@ export function checkPageReferences(pageRel, src, exists) {
     if (!url || url.startsWith('#')) continue;
     if (/^(mailto|tel|javascript|data|blob):/i.test(url)) continue;
     if (/^[a-z][a-z0-9+.-]*:/i.test(url) || url.startsWith('//')) {
-      if (tag !== 'a' && !url.startsWith(KATEX_CDN_PREFIX)) {
-        problems.push(`${where} — external ${tag === 'script' ? 'script' : 'stylesheet/link'}; only ${KATEX_CDN_PREFIX}* is allowed`);
+      if (tag !== 'a') {
+        problems.push(`${where} — external ${tag === 'script' ? 'script' : 'stylesheet/link'}; the site loads nothing from a third party`);
       }
       continue;
     }

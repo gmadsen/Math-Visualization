@@ -21,7 +21,6 @@ function assemble(page, sections) {
   return `<!doctype html>\n<html lang="en">\n<head>\n${page.head}</head>\n<body data-section="${page.section}">\n${body}</body>\n</html>\n`;
 }
 
-const CDN = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist';
 const slugs = readdirSync(join(repoRoot, 'content')).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)).sort();
 let checked = 0;
 for (const slug of slugs) {
@@ -32,11 +31,10 @@ for (const slug of slugs) {
   check(`${slug}: head + body parts reassemble to renderDoc()`, assemble(page, sections) === html);
   check(`${slug}: exactly one sections part`, page.body.filter((p) => p.kind === 'sections').length === 1);
   check(`${slug}: the head holds no <head>/<body> tags`, !/<\/?(?:head|body|html)\b/i.test(page.head));
-
-  const local = await renderDocPage(doc, { katex: './vendor/katex' });
-  check(`${slug}: the katex option moves KaTeX and changes nothing else`,
-    local.head === page.head.replaceAll(CDN, './vendor/katex') && !local.head.includes('cdn.jsdelivr')
-      && JSON.stringify(local.body) === JSON.stringify(page.body) && local.section === page.section);
+  // KaTeX ships with the site (scripts/build-katex-vendor.mjs): no page loads it from anywhere else.
+  check(`${slug}: KaTeX is loaded from ./vendor/katex/`,
+    ['katex.min.css', 'katex.min.js', 'contrib/auto-render.min.js'].every((f) => page.head.includes(`"./vendor/katex/${f}"`))
+      && !/(?:src|href)="(?:https?:)?\/\//.test(page.head));
   checked++;
 }
 
@@ -44,4 +42,4 @@ if (failures.length) {
   console.log(`test-topic-shell: FAIL — ${failures.length} failure(s)`);
   process.exit(1);
 }
-console.log(`test-topic-shell: ok — ${checked} topics: head and body parts reassemble to the rendered page; KaTeX location is the only option`);
+console.log(`test-topic-shell: ok — ${checked} topics: head and body parts reassemble to the rendered page; KaTeX from ./vendor/katex/`);

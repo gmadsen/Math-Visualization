@@ -10,8 +10,9 @@
 // Run `node scripts/rebuild.mjs` first: the tool serves whatever is on disk,
 // including the generated data bundles (concepts/bundle.js, quizzes/<topic>.js,
 // search-index.json, …), which are untracked build outputs. Needs no
-// network: KaTeX is served from the pinned package (scripts/lib/offline-katex.mjs)
-// and any other non-local request is recorded as an error and exits non-zero.
+// network: the site ships everything it loads (KaTeX in vendor/katex/), and any
+// non-local request is blocked (scripts/lib/block-external.mjs), recorded as an
+// error, and exits non-zero.
 //
 // Usage:
 //   node scripts/visual-snapshot.mjs capture <outDir> [--only a,b] [--concurrency N] [--root dir] [--browser chromium|firefox]
@@ -52,7 +53,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { chromium, firefox } from 'playwright';
-import { routeOffline } from './lib/offline-katex.mjs';
+import { blockExternalRequests } from './lib/block-external.mjs';
 import { RANDOM_SEED, seedRandomInitScript } from './lib/seeded-random.mjs';
 import { startStaticServer } from './lib/static-server.mjs';
 
@@ -246,7 +247,7 @@ async function newDeterministicContext(browser, origin) {
   // clock explicitly, so frame counts don't depend on load speed.
   await context.clock.pauseAt(FIXED_TIME);
   await context.addInitScript(frameShimInitScript);
-  const external = origin ? await routeOffline(context, origin) : [];
+  const external = origin ? await blockExternalRequests(context, origin) : [];
   return { context, external };
 }
 

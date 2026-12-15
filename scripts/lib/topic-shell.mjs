@@ -253,15 +253,17 @@ ${macros}
 //   - widget runtimes are synchronous so body widget scripts can call them
 //     at parse time.
 // The contents of <head>, without the tags around them.
-function renderHead(doc, ctx, bodyText, isTourStop, katex) {
+function renderHead(doc, ctx, bodyText, isTourStop) {
   const runtimes = ctx.widgetRuntimes.filter((r) => r.re.test(bodyText));
   const lines = [
     '<meta charset="utf-8" />',
     '<meta name="viewport" content="width=device-width,initial-scale=1" />',
     `<title>${escapeText(doc.title)}</title>`,
-    `<link rel="stylesheet" href="${katex}/katex.min.css">`,
-    `<script defer src="${katex}/katex.min.js"></script>`,
-    `<script defer src="${katex}/contrib/auto-render.min.js"></script>`,
+    // KaTeX ships with the site (vendor/katex/, a build output of
+    // scripts/build-katex-vendor.mjs), so maths typesets offline and by file://.
+    '<link rel="stylesheet" href="./vendor/katex/katex.min.css">',
+    '<script defer src="./vendor/katex/katex.min.js"></script>',
+    '<script defer src="./vendor/katex/contrib/auto-render.min.js"></script>',
     katexLoader(doc),
     // The text face (css/topic.css @font-face); every page sets prose in its
     // regular, so fetch it before the stylesheet asks for it.
@@ -388,10 +390,6 @@ function renderQuizInit(topic) {
 `;
 }
 
-// Where KaTeX (its stylesheet, script and auto-render) is loaded from. The
-// Astro build serves it from the site itself (`./vendor/katex`).
-export const KATEX_CDN = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist';
-
 /**
  * The page in the pieces a renderer puts in its own document: `head` (the
  * contents of <head>), `section` (the <body>'s data-section) and `body`, the
@@ -404,7 +402,7 @@ export const KATEX_CDN = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist';
  * shellParts() joins them; the Astro build (app/src/lib/topic.ts) puts them in
  * its own <head> and <body>, so both render one shell.
  */
-export function shellPage(doc, sectionsHtml, ctx, { katex = KATEX_CDN } = {}) {
+export function shellPage(doc, sectionsHtml, ctx) {
   const section = ctx.sectionOf.get(doc.topic);
   if (!section) throw new Error(`${doc.topic}: not listed in concepts/sections.json`);
   const tours = ctx.toursOf.get(`${doc.topic}.html`) || null;
@@ -424,7 +422,7 @@ export function shellPage(doc, sectionsHtml, ctx, { katex = KATEX_CDN } = {}) {
     body.push({ kind: 'field', field: 'afterMain', content: doc.afterMain }, { kind: 'shell', content: '\n\n' });
   }
   body.push({ kind: 'shell', content: renderQuizInit(doc.topic) + renderPageEnd(doc.topic) + '\n' });
-  return { head: renderHead(doc, ctx, bodyText, !!tours, katex), section, body };
+  return { head: renderHead(doc, ctx, bodyText, !!tours), section, body };
 }
 
 /**

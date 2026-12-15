@@ -36,9 +36,9 @@
 //     `npx playwright install firefox chromium` (run from scripts/) once per machine.
 //   - The data bundles (concepts/bundle.js, quizzes/<topic>.js, …) must exist
 //     on disk: run `node scripts/rebuild.mjs` (or the build-* scripts) first.
-//   - No network: the pages' jsdelivr KaTeX URLs are served from the pinned
-//     katex devDependency (scripts/lib/offline-katex.mjs), and any other
-//     non-local request fails the page.
+//   - No network: the site ships everything it loads (KaTeX in vendor/katex/,
+//     a build output), and any non-local request fails the page
+//     (scripts/lib/block-external.mjs).
 //
 // Usage:
 //   node scripts/test-browser-smoke.mjs                 run everything
@@ -57,7 +57,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium, firefox } from 'playwright';
 import { readabilityReport } from './lib/contrast-check.mjs';
 import { canvasRecorderInitScript } from './lib/canvas-recorder.mjs';
-import { routeOffline } from './lib/offline-katex.mjs';
+import { blockExternalRequests } from './lib/block-external.mjs';
 import { RANDOM_SEED, seedRandomInitScript } from './lib/seeded-random.mjs';
 import { startStaticServer } from './lib/static-server.mjs';
 import { servedPages } from './validate-built-site.mjs';
@@ -952,7 +952,7 @@ function collectErrors(page, origin) {
     // (Chromium and Firefox name the same abort differently).
     const why = r.failure()?.errorText || '';
     if (why === 'net::ERR_ABORTED' || why === 'NS_BINDING_ABORTED') return;
-    // Our own route handler blocked it; routeOffline() reports the URL.
+    // Our own route handler blocked it; blockExternalRequests() reports the URL.
     if (why === 'net::ERR_BLOCKED_BY_CLIENT') return;
     errors.push(`request failed: ${r.url().replace(origin, '')} (${why})`);
   });
@@ -1220,7 +1220,7 @@ async function runPage(browser, origin, spec) {
   const context = await browser.newContext(spec.phone
     ? { viewport: PHONE_VIEWPORT, deviceScaleFactor: 1, isMobile: true, hasTouch: true }
     : { viewport: VIEWPORT, deviceScaleFactor: 1 });
-  const external = await routeOffline(context, origin);
+  const external = await blockExternalRequests(context, origin);
   // Several widgets randomise at load; a fixed seed keeps every check, the
   // contrast gate included, from depending on the draw.
   await context.addInitScript(seedRandomInitScript, RANDOM_SEED);

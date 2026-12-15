@@ -29,7 +29,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { chromium } from 'playwright';
-import { routeOffline } from './lib/offline-katex.mjs';
+import { blockExternalRequests } from './lib/block-external.mjs';
 import { RANDOM_SEED, seedRandomInitScript } from './lib/seeded-random.mjs';
 import { startStaticServer } from './lib/static-server.mjs';
 import { canvasRecorderInitScript } from './lib/canvas-recorder.mjs';
@@ -669,7 +669,7 @@ async function auditPage(browser, origin, slug) {
   const t = Date.now();
   let page = null;
   try {
-    const external = await routeOffline(context, origin);
+    const external = await blockExternalRequests(context, origin);
     await context.addInitScript(seedRandomInitScript, RANDOM_SEED);
     await context.addInitScript(canvasRecorderInitScript);
     await context.addInitScript(figureFramesInitScript);
