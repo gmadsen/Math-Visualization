@@ -14,11 +14,12 @@ name: site
 #   node scripts/test-offline-bundle.mjs --site /tmp/site --serve
 #
 # build-site.mjs runs `rebuild.mjs --build-outputs` (the untracked topic pages,
-# bundles, search index, recent-updates manifest, coverage report), copies the
-# served files (tracked files minus repo tooling, plus those outputs) into a fresh
-# directory, and runs validate-built-site.mjs on it. The browser test then
-# serves that directory with no network access (KaTeX comes from the pinned
-# npm package), and the same directory is what gets uploaded. Every page is
+# KaTeX copied into vendor/katex/, bundles, search index, recent-updates
+# manifest, coverage report), copies the served files (tracked files minus repo
+# tooling, plus those outputs) into a fresh directory, and runs
+# validate-built-site.mjs on it. The browser test then serves that directory
+# with no network access (the site loads nothing from a third party), and the
+# same directory is what gets uploaded. Every page is
 # checked in Firefox, the reader's browser; Chromium runs the curated sample
 # and the phone check, which Playwright's Firefox cannot emulate. The topic
 # pages are rendered from content/*.json here, not checked out, and the
