@@ -62,12 +62,12 @@ scripts/lib/                  shared libs: topic-shell (page template), render-d
 audits/                       generated reports (graph health, coverage stats) + dated historical audits
 .github/workflows/            verify.yml (content gate) and site.yml (build, browser-test, deploy)
 lab/                          comparison pages kept for a decision (lab/drawing-libraries/: figure libraries on four widgets); deployed, not linked
-app/ service/ compose.yaml    web-app prototype (every topic page through Astro with the template's shell + a Python service; PLAN.md § Web app); not deployed, not in CI
+app/ service/ compose.yaml    web-app prototype (every topic page through Astro with the template's shell + a Python service; PLAN.md § Web app); not deployed; site.yml builds and tests the site with its topic pages (build-site.mjs --app)
 AGENTS.md                     this file
 PLAN.md                       forward priorities and next tasks
 ```
 
-Vanilla HTML/CSS/JS, no framework. `scripts/` is the build system: small Node scripts that render topic pages from `content/*.json`, build the generated data files (`file://` needs them because browsers block `fetch()` of local JSON), insert cross-reference asides into content, and validate everything. CI: [`verify.yml`](./.github/workflows/verify.yml) runs `node scripts/rebuild.mjs --no-fix` on every push and PR; [`site.yml`](./.github/workflows/site.yml) builds the deployable site with `scripts/build-site.mjs`, runs the all-pages browser smoke test against it in Firefox (and the sample plus the phone check in Chromium), checks the offline bundle made from it, and deploys that same artifact from `main`.
+Vanilla HTML/CSS/JS, no framework. `scripts/` is the build system: small Node scripts that render topic pages from `content/*.json`, build the generated data files (`file://` needs them because browsers block `fetch()` of local JSON), insert cross-reference asides into content, and validate everything. CI: [`verify.yml`](./.github/workflows/verify.yml) runs `node scripts/rebuild.mjs --no-fix` on every push and PR; [`site.yml`](./.github/workflows/site.yml) builds the deployable site with `scripts/build-site.mjs`, runs the all-pages browser smoke test against it in Firefox (and the sample plus the phone check in Chromium), checks the offline bundle made from it, and deploys that same artifact from `main`; then it builds the same site with the topic pages the Astro build in `app/` typesets (`build-site.mjs --app`, Node 22 or later) and runs the all-pages browser test on it, without deploying it.
 
 **Full script catalog: [`scripts/README.md`](./scripts/README.md)** — one row per `.mjs`, grouped by role. The categories at a glance:
 
