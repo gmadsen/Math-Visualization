@@ -67,7 +67,7 @@ export async function loadTopic(slug: string, islandsAfter: string[] = []): Prom
 
   const shell = await importRepo<ShellModule>('scripts/lib/topic-shell.mjs');
   const { renderDocWithRanges } = await importRepo<RenderDocModule>('scripts/lib/render-doc.mjs');
-  const { TOPIC_NAV } = await importRepo<{ TOPIC_NAV: Array<[string, string]> }>('scripts/lib/site-nav.mjs');
+  const { SITE_BAR } = await importRepo<{ SITE_BAR: Array<[string, string]> }>('scripts/lib/site-nav.mjs');
   const ctx = shell.loadShellContext(repoRoot);
 
   const widgetParams: Record<string, Record<string, unknown>> = {};
@@ -123,7 +123,7 @@ export async function loadTopic(slug: string, islandsAfter: string[] = []): Prom
     sectionsHtml,
     islandOrder,
     tocHtml: shell.renderToc(doc),
-    nav: TOPIC_NAV,
+    nav: SITE_BAR,
     macros,
     runtimes: ctx.widgetRuntimes.filter((r) => r.re.test(bodyText)).map(({ file, css }) => ({ file, css })),
     needs3d: /\bmake3DDraggable\b/.test(bodyText),
