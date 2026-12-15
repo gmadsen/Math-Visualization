@@ -134,6 +134,7 @@ const STEPS = [
   { name: 'tour-anchors-unit', script: 'test-validate-tour-anchors.mjs', fix: false },
   { name: 'built-site-unit', script: 'test-validate-built-site.mjs', fix: false },
   { name: 'site-pages-unit', script: 'test-site-pages.mjs', fix: false },
+  { name: 'static-server-unit', script: 'test-static-server.mjs', fix: false },
   { name: 'a11y-unit',  script: 'test-audit-accessibility.mjs', fix: false },
   { name: 'figure-a11y-unit', script: 'test-figure-a11y.mjs', fix: false },
   { name: 'topic-shell-unit', script: 'test-topic-shell.mjs', fix: false },

@@ -59,8 +59,7 @@ import { readabilityReport } from './lib/contrast-check.mjs';
 import { canvasRecorderInitScript } from './lib/canvas-recorder.mjs';
 import { blockExternalRequests } from './lib/block-external.mjs';
 import { RANDOM_SEED, seedRandomInitScript } from './lib/seeded-random.mjs';
-import { startStaticServer } from './lib/static-server.mjs';
-import { servedPages } from './validate-built-site.mjs';
+import { servedPages, startStaticServer } from './lib/static-server.mjs';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 

@@ -263,7 +263,9 @@ for (const { name: file, path: abs } of htmlFiles) {
         runScripts: 'dangerously',
         pretendToBeVisual: true,
         virtualConsole: vc,
-        url: `file://${abs}`,
+        // The address the page is served at, the root, wherever its file is
+        // (a topic page's is in the topic-pages build directory).
+        url: `file://${join(repoRoot, file)}`,
         beforeParse(window) {
           // Stubs for KaTeX (its scripts are dropped here).
           window.katex = {

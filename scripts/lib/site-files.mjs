@@ -1,5 +1,5 @@
 // ABOUTME: Defines the site's pages (topics from content/, hand-written root pages, where a rendered topic page is) and
-// ABOUTME: which repository files are deployed: tracked files minus repo-only tooling, plus the untracked build outputs.
+// ABOUTME: which repository files are deployed: tracked files minus repo-only tooling, plus the generated data files.
 
 import { execFileSync } from 'node:child_process';
 import { existsSync, lstatSync, readFileSync, readdirSync } from 'node:fs';
@@ -58,13 +58,16 @@ export function matchOutputPattern(root, pattern) {
 }
 
 /**
- * The directory rendered topic pages are written to and read from. Today it
- * is the repo root, beside the hand-written pages and where the site serves
- * them; every script finds a topic page through topicPagePath, so this is the
- * one line to change when the rendered pages move.
+ * The directory rendered topic pages are written to and read from: a
+ * gitignored build directory, so the root holds only tracked hand-written
+ * pages and git shows a new one. The site serves a topic page at its root
+ * (Astro's, in the built site); scripts/lib/static-server.mjs presents these
+ * at the root when it serves the checkout, so their ./css/, ./js/ and
+ * ./vendor/ references resolve. Every script finds a topic page through
+ * topicPagePath, so this is the one line that says where they are.
  */
 export function topicPagesDir(repoRoot) {
-  return repoRoot;
+  return join(repoRoot, 'build', 'pages');
 }
 
 /** Every topic's slug, one per content/<slug>.json, sorted. */
@@ -93,11 +96,10 @@ export function readTopicPage(repoRoot, slug) {
 }
 
 /**
- * The hand-written pages: every *.html at the repo root that is not a
- * topic's page, sorted. That is the tracked root pages without asking git
- * (slow, and absent where a built site is checked): build-pages, the
- * rebuild chain's first step, removes a stale rendered page and fails on any
- * other untracked root page, so nothing else is left at the root.
+ * The hand-written pages: every *.html at the repo root that is not named
+ * for a topic, sorted. Rendered topic pages live in topicPagesDir; the name
+ * check keeps a topic page left at the root by an older checkout (which
+ * build-pages removes) from being taken for a hand-written one.
  */
 export function handWrittenPages(repoRoot) {
   const topics = new Set(topicSlugs(repoRoot).map((s) => `${s}.html`));
@@ -106,9 +108,9 @@ export function handWrittenPages(repoRoot) {
 
 /**
  * Every page at the site root, hand-written and rendered topic pages, sorted
- * by name: `{ name, path, topic }`, with `topic` the slug of a topic page and
- * null for a hand-written one. Throws, naming the page, if a topic page has
- * not been rendered.
+ * by the name the site serves it under: `{ name, path, topic }`, with `topic`
+ * the slug of a topic page and null for a hand-written one. Throws, naming
+ * the page, if a topic page has not been rendered.
  */
 export function allPages(repoRoot) {
   const pages = handWrittenPages(repoRoot).map((name) => ({ name, path: join(repoRoot, name), topic: null }));
@@ -121,22 +123,22 @@ export function allPages(repoRoot) {
 }
 
 /**
- * The rendered topic pages as the site serves them, `<slug>.html` at its
- * root for every content/<slug>.json (scripts/build-pages.mjs writes them).
- * They are build outputs but not in the generated-outputs block: a pattern
- * there would be `/*.html`, which also matches the hand-written pages beside
- * them and any stale page left on disk, so the list is derived from content/
- * instead.
+ * The topic pages as the site serves them, `<slug>.html` at its root for
+ * every content/<slug>.json. In the built site they are Astro's
+ * (build-site.mjs); in the checkout scripts/build-pages.mjs renders them into
+ * topicPagesDir. They are not in the generated-outputs block, which lists
+ * files deployed from the repository at the same path.
  */
 export function topicPages(repoRoot) {
   return topicSlugs(repoRoot).map((s) => `${s}.html`);
 }
 
 /**
- * Repo-relative paths of every file to deploy: tracked files present in the
- * working tree (CI checks out a clean tree, so that is HEAD) minus the
- * exclusions above, plus every existing build output and topic page (a
- * missing one is validate-built-site's to report).
+ * Repo-relative paths of every file the site takes from the repository:
+ * tracked files present in the working tree (CI checks out a clean tree, so
+ * that is HEAD) minus the exclusions above, plus every existing build output
+ * (a missing one is validate-built-site's to report). The topic pages are
+ * not among them: build-site.mjs takes those from the Astro build.
  */
 export function siteFiles(repoRoot) {
   const tracked = execFileSync('git', ['ls-files', '-z'], { cwd: repoRoot, encoding: 'utf8', maxBuffer: 1 << 30 })
@@ -151,6 +153,5 @@ export function siteFiles(repoRoot) {
     else throw new Error(`tracked path is not a regular file (symlink?) and not excluded: ${rel}`);
   }
   for (const p of buildOutputPatterns(repoRoot)) for (const rel of matchOutputPattern(repoRoot, p)) files.add(rel);
-  for (const rel of topicPages(repoRoot)) if (existsSync(join(repoRoot, rel))) files.add(rel);
   return [...files].sort();
 }

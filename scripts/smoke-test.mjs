@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Smoke test for topic HTML pages.
 //
-// For every .html in repo root (minus index/pathway), checks:
+// For every page at the site root, topic and hand-written (minus index/pathway), checks:
 //   - <title> present and non-empty
 //   - a link home to ./index.html naming the Notebook
 //   - KaTeX CSS + auto-render JS included

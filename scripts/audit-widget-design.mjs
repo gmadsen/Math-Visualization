@@ -24,14 +24,14 @@
 // What a check can and cannot see is written into the report's "How far to
 // trust this" section (TRUST below); keep the two in step.
 
-import { readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { chromium } from 'playwright';
 import { blockExternalRequests } from './lib/block-external.mjs';
 import { RANDOM_SEED, seedRandomInitScript } from './lib/seeded-random.mjs';
-import { startStaticServer } from './lib/static-server.mjs';
+import { servedPages, startStaticServer } from './lib/static-server.mjs';
 import { canvasRecorderInitScript } from './lib/canvas-recorder.mjs';
 import { figureFramesInitScript } from './lib/figure-frames.mjs';
 import { contentInstancesBySlug } from './lib/widget-instances.mjs';
@@ -961,7 +961,8 @@ async function main() {
     return;
   }
 
-  let slugs = topicSlugs().filter((s) => existsSync(join(args.root, `${s}.html`)));
+  const served = new Set(servedPages(args.root));
+  let slugs = topicSlugs().filter((s) => served.has(`${s}.html`));
   if (args.only) {
     const unknown = args.only.filter((o) => !slugs.includes(o));
     if (unknown.length) { console.error(`audit-widget-design: not a topic page: ${unknown.join(', ')}`); process.exit(2); }

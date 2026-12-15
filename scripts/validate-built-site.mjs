@@ -20,20 +20,13 @@
 // Usage:
 //   node scripts/validate-built-site.mjs <siteDir>
 
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, normalize, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildOutputPatterns, matchOutputPattern, topicPages as repoTopicPages } from './lib/site-files.mjs';
+import { servedPages } from './lib/static-server.mjs';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-
-/** Served HTML pages, site-relative: root-level and sections/. */
-export function servedPages(siteDir) {
-  const html = (dir) => (existsSync(join(siteDir, dir))
-    ? readdirSync(join(siteDir, dir)).filter((f) => f.endsWith('.html')).sort().map((f) => (dir ? `${dir}/${f}` : f))
-    : []);
-  return [...html(''), ...html('sections')];
-}
 
 // Comments and inline <script>/<style> bodies hold markup-like text (template
 // strings building <a href="./${slug}.html">, commented-out tags) that the
