@@ -18,8 +18,8 @@
 //     answering on the reader's machine only, with a Windows fallback note.
 //
 // Requirements:
-//   - Node.js, plus `npm ci --prefix scripts` (build-site's build steps;
-//     not needed with --site).
+//   - Without --site, what build-site.mjs needs: Node 22 or later,
+//     `npm ci --prefix scripts` and `npm ci` in app/.
 //   - The `zip` command-line utility must be available on PATH. This is
 //     standard on macOS and most Linux distributions (including GitHub
 //     Actions ubuntu-latest and macos-latest runners). On Windows, install

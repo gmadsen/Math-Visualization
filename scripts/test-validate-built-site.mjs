@@ -77,7 +77,7 @@ const exists = (rel) => FILES.has(rel);
 }
 
 // 6. Whole-site check: missing and empty build outputs, a missing topic page,
-//    missing index.html.
+//    missing index.html, missing status.json.
 {
   const dir = mkdtempSync(join(tmpdir(), 'validate-built-site-'));
   try {
@@ -90,7 +90,7 @@ const exists = (rel) => FILES.has(rel);
     });
     check('site pages', pages === 1, String(pages));
     const want = [/output is empty: bundle\.js/, /output missing: search-index\.json/, /output missing: none\/\*\.js/,
-      /topic page missing: topic\.html/, /no index\.html/];
+      /topic page missing: topic\.html/, /no index\.html/, /status\.json missing/];
     for (const re of want) check(`site ${re}`, problems.some((p) => re.test(p)), JSON.stringify(problems));
     check('site problem count', problems.length === want.length, JSON.stringify(problems));
   } finally {
@@ -126,6 +126,7 @@ const exists = (rel) => FILES.has(rel);
     writeFileSync(join(dir, '_astro', 'client.js'), 'import{r}from"./react.js";');
     writeFileSync(join(dir, '_astro', 'react.js'), 'export const r=1;');
     writeFileSync(join(dir, 'js', 'classic.js'), 'x = "import{a}from\\"./not-a-module.js\\""');
+    writeFileSync(join(dir, 'status.json'), '{"service":"absent"}');
     const { problems } = validateSite(dir, { outputPatterns: [], topicPages: [] });
     check('module graph', problems.length === 1 && /_astro\/entry\.js: import \.\/lazy\.js — target _astro\/lazy\.js does not exist/.test(problems[0]),
       JSON.stringify(problems));
@@ -134,22 +135,20 @@ const exists = (rel) => FILES.has(rel);
   }
 }
 
-// 9. The app variant must carry a status.json that says the service is
-//    absent; today's site is not asked for one.
+// 9. The site must carry a status.json that says the service is absent.
 {
   const dir = mkdtempSync(join(tmpdir(), 'validate-built-site-'));
   const opts = { outputPatterns: [], topicPages: [] };
   try {
     writeFileSync(join(dir, 'index.html'), '');
-    check('no status.json, today', validateSite(dir, opts).problems.length === 0);
-    let p = validateSite(dir, { ...opts, app: true }).problems;
-    check('no status.json, app', p.length === 1 && /status\.json missing/.test(p[0]), JSON.stringify(p));
+    let p = validateSite(dir, opts).problems;
+    check('no status.json', p.length === 1 && /status\.json missing/.test(p[0]), JSON.stringify(p));
     writeFileSync(join(dir, 'status.json'), '{"service":"present"}');
-    p = validateSite(dir, { ...opts, app: true }).problems;
-    check('status.json present, app', p.length === 1 && /status\.json must say/.test(p[0]), JSON.stringify(p));
+    p = validateSite(dir, opts).problems;
+    check('status.json present', p.length === 1 && /status\.json must say/.test(p[0]), JSON.stringify(p));
     writeFileSync(join(dir, 'status.json'), '{"service":"absent"}\n');
-    p = validateSite(dir, { ...opts, app: true }).problems;
-    check('status.json absent, app', p.length === 0, JSON.stringify(p));
+    p = validateSite(dir, opts).problems;
+    check('status.json absent', p.length === 0, JSON.stringify(p));
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

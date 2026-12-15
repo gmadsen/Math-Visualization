@@ -23,8 +23,7 @@ export interface HistoryEvent {
   occurred_at: string;
 }
 
-// NOTE: a new browser-storage key. Adopting this outside the prototype means
-// listing it in AGENTS.md § House conventions → Storage.
+// Listed in AGENTS.md § House conventions → Storage, like every storage key.
 const QUEUE_KEY = 'mvnb.history.queue.v1';
 const POLL_MS = 3000;
 

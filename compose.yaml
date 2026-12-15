@@ -1,9 +1,9 @@
-# ABOUTME: Local servers, published on the loopback interface only. `docker compose up -d site`: today's static site
+# ABOUTME: Local servers, published on the loopback interface only. `docker compose up -d site`: this checkout's pages
 # ABOUTME: at http://127.0.0.1:48740/ . `docker compose up -d --build front service`: the web app (the whole site + the service) at :48730.
 name: mv-webapp
 
 services:
-  # The site as it will be deployed (the repository's pages plus Astro's topic
+  # The site as it is deployed (the repository's pages plus Astro's topic
   # pages), built inside the image from the commit checked out here, with
   # /api/ forwarded to the service. After a pull, build it again to update it.
   front:
@@ -19,9 +19,11 @@ services:
       - history:/data
     restart: unless-stopped
 
-  # The static site as it is in this checkout: all the pages, served straight
-  # from the working tree (read-only), so it is current whenever the checkout
-  # is (the git hooks rebuild the pages after a pull). It comes back after a
+  # This checkout's pages, served straight from the working tree (read-only),
+  # so it is current whenever the checkout is (the git hooks rebuild the pages
+  # after a pull). Its topic pages are the ones build-pages.mjs renders at the
+  # root, maths typeset in the browser, not Astro's: a quick preview, not the
+  # deployed site, which `front` serves. It comes back after a
   # reboot. The working tree holds more than the site (.git, scripts/), which
   # is why this stays on loopback: to open it to other machines, serve a copy
   # made by scripts/build-site.mjs instead.
