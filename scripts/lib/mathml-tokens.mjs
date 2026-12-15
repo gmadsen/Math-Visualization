@@ -21,7 +21,7 @@
 // Tag scanner, not a DOM: KaTeX's markup is regular (escaped text, no
 // comments, quoted attributes) and this runs once per formula in the gate.
 
-export const TOKEN_ELEMENTS = new Set(['mi', 'mo', 'mn', 'ms', 'mtext']);
+const TOKEN_ELEMENTS = new Set(['mi', 'mo', 'mn', 'ms', 'mtext']);
 
 const MATH_RE = /<math\b[\s\S]*?<\/math>/g;
 const TAG_RE = /<(\/?)([a-zA-Z][\w-]*)([^>]*?)(\/?)>/g;
