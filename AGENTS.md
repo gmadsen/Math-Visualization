@@ -62,7 +62,7 @@ scripts/lib/                  shared libs: topic-shell (page template), render-d
 audits/                       generated reports (graph health, coverage stats) + dated historical audits
 .github/workflows/            verify.yml (content gate) and site.yml (build, browser-test, deploy)
 lab/                          comparison pages kept for a decision (lab/drawing-libraries/: figure libraries on four widgets); deployed, not linked
-app/ service/ compose.yaml    web-app prototype (every topic page through Astro with the template's shell + a Python service; PLAN.md § Web app); not deployed; site.yml builds and tests the site with its topic pages (build-site.mjs --app)
+app/ service/ compose.yaml    web-app prototype (every topic page through Astro with the template's shell + a Python service; PLAN.md § Web app; its lab page `lab-island-pullback.html` puts one widget beside its React-island rebuild); not deployed; site.yml builds and tests the site with its topic pages (build-site.mjs --app)
 AGENTS.md                     this file
 PLAN.md                       forward priorities and next tasks
 ```
