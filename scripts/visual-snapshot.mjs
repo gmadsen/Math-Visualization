@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// ABOUTME: Whole-corpus before/after visual regression tool: `capture` fingerprints every page in headless Chromium,
+// ABOUTME: Whole-corpus before/after visual regression tool: `capture` fingerprints every page in a headless browser,
 // ABOUTME: `compare` diffs two captures (layout boxes, computed styles, text, SVG content, globals, errors) and reports.
 //
 // Purpose: prove that a refactor of the shared page shell (head, inline CSS,
@@ -14,11 +14,16 @@
 // and any other non-local request is recorded as an error and exits non-zero.
 //
 // Usage:
-//   node scripts/visual-snapshot.mjs capture <outDir> [--only a,b] [--concurrency N]
+//   node scripts/visual-snapshot.mjs capture <outDir> [--only a,b] [--concurrency N] [--root dir] [--browser chromium|firefox]
 //   node scripts/visual-snapshot.mjs compare <baselineDir> <candidateDir> [--max N] [--only a,b]
 //
 // Pages captured: every topic (content/<slug>.json → <slug>.html), every other
 // root-level *.html (meta pages, capstone stories), and sections/*.html.
+// `--root <dir>` serves and captures another tree of pages instead of the
+// repo (a build-site.mjs output, or the Astro build's app/dist), so two
+// renderers of the same pages can be compared. `--browser` picks the engine
+// (Chromium by default; both sides of a comparison must use the same one,
+// and NOISE_MASK was found in Chromium).
 //
 // Per page, `capture` writes <outDir>/<name>.json.gz (fingerprint) and
 // <outDir>/<name>.png (first viewport only, for human spot checks), where
@@ -46,7 +51,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gunzipSync, gzipSync } from 'node:zlib';
-import { chromium } from 'playwright';
+import { chromium, firefox } from 'playwright';
 import { routeOffline } from './lib/offline-katex.mjs';
 import { RANDOM_SEED, seedRandomInitScript } from './lib/seeded-random.mjs';
 import { startStaticServer } from './lib/static-server.mjs';
@@ -112,17 +117,17 @@ const NOISE_MASK = [
 // ---------------------------------------------------------------------------
 // Page discovery
 
-function listPages() {
+function listPages(root) {
   const topics = readdirSync(join(repoRoot, 'content'))
     .filter((f) => f.endsWith('.json'))
     .map((f) => `${f.slice(0, -5)}.html`)
     .sort();
   const topicSet = new Set(topics);
-  const meta = readdirSync(repoRoot)
+  const meta = readdirSync(root)
     .filter((f) => f.endsWith('.html') && !topicSet.has(f))
     .sort();
-  const sections = existsSync(join(repoRoot, 'sections'))
-    ? readdirSync(join(repoRoot, 'sections')).filter((f) => f.endsWith('.html')).sort().map((f) => `sections/${f}`)
+  const sections = existsSync(join(root, 'sections'))
+    ? readdirSync(join(root, 'sections')).filter((f) => f.endsWith('.html')).sort().map((f) => `sections/${f}`)
     : [];
   return [...topics, ...meta, ...sections];
 }
@@ -325,15 +330,15 @@ function gitHead() {
   }
 }
 
-async function capture(outDir, { only, concurrency }) {
+async function capture(outDir, { only, concurrency, root, browser: engine }) {
   mkdirSync(outDir, { recursive: true });
-  let pages = listPages();
+  let pages = listPages(root);
   if (only) pages = pages.filter((p) => only.includes(p) || only.includes(p.replace(/\.html$/, '')));
   if (!pages.length) throw new Error('no pages selected');
 
   const t0 = Date.now();
-  const server = await startStaticServer(repoRoot);
-  const browser = await chromium.launch({ headless: true });
+  const server = await startStaticServer(root);
+  const browser = await (engine === 'firefox' ? firefox : chromium).launch({ headless: true });
   const blankGlobals = await blankGlobalsOf(browser);
 
   const queue = [...pages];
@@ -352,7 +357,8 @@ async function capture(outDir, { only, concurrency }) {
     version: FORMAT_VERSION,
     capturedAt: new Date().toISOString(),
     gitHead: gitHead(),
-    browser: `chromium ${browser.version()}`,
+    root,
+    browser: `${engine} ${browser.version()}`,
     viewport: VIEWPORT,
     fixedTime: new Date(FIXED_TIME).toISOString(),
     randomSeed: RANDOM_SEED,
@@ -489,6 +495,11 @@ function compare(baseDir, candDir, { max, only }) {
   if (base.manifest.version !== cand.manifest.version) {
     throw new Error(`capture format mismatch: baseline v${base.manifest.version}, candidate v${cand.manifest.version} — recapture with the same script`);
   }
+  // Engines lay out and report styles differently: every page would differ.
+  const engine = (m) => m.browser.split(' ')[0];
+  if (engine(base.manifest) !== engine(cand.manifest)) {
+    throw new Error(`browser mismatch: baseline ${base.manifest.browser}, candidate ${cand.manifest.browser} — capture both with the same --browser`);
+  }
   const pagesA = new Set(base.manifest.pages), pagesB = new Set(cand.manifest.pages);
   let all = [...new Set([...pagesA, ...pagesB])].sort();
   if (only) all = all.filter((p) => only.includes(p) || only.includes(p.replace(/\.html$/, '')));
@@ -516,7 +527,7 @@ function compare(baseDir, candDir, { max, only }) {
 function usage(code) {
   console.log([
     'usage:',
-    '  node scripts/visual-snapshot.mjs capture <outDir> [--only a,b] [--concurrency N]',
+    '  node scripts/visual-snapshot.mjs capture <outDir> [--only a,b] [--concurrency N] [--root dir] [--browser chromium|firefox]',
     '  node scripts/visual-snapshot.mjs compare <baselineDir> <candidateDir> [--max N] [--only a,b]',
     '',
     'Run `node scripts/rebuild.mjs` first so generated bundles on disk are fresh.',
@@ -528,10 +539,12 @@ async function main() {
   const argv = process.argv.slice(2);
   const [cmd, ...rest] = argv;
   const positional = [];
-  const opts = { only: null, concurrency: DEFAULT_CONCURRENCY, max: 15 };
+  const opts = { only: null, concurrency: DEFAULT_CONCURRENCY, max: 15, root: repoRoot, browser: 'chromium' };
   for (let i = 0; i < rest.length; i++) {
     if (rest[i] === '--only') opts.only = rest[++i].split(',').map((s) => s.trim());
     else if (rest[i] === '--concurrency') opts.concurrency = Math.max(1, parseInt(rest[++i], 10));
+    else if (rest[i] === '--root') opts.root = resolve(rest[++i]);
+    else if (rest[i] === '--browser' && ['chromium', 'firefox'].includes(rest[i + 1])) opts.browser = rest[++i];
     else if (rest[i] === '--max') opts.max = Math.max(1, parseInt(rest[++i], 10));
     else if (rest[i] === '--help' || rest[i] === '-h') usage(0);
     else positional.push(rest[i]);
