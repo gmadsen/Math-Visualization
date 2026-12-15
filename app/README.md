@@ -79,7 +79,11 @@ database, and stop them by pid.
   app) decides where the built pages go. A full build takes about a minute and `dist/` is about 93 MB (maths typeset
   into the HTML). The links in the top bar to the hand-written pages (home, all topics, search, …) lead nowhere here:
   the prototype builds only topic pages and its own index and record pages.
-- Two schemas for one shape: the zod schema in `src/content.config.ts` mirrors `schemas/topic-content.schema.json`.
+- One schema for a topic's shape: `src/content.config.ts` checks every `content/<topic>.json` against
+  `schemas/topic-content.schema.json` itself, with Ajv (`ajv` 8.20.0, the validator the repo's own `validate-schema.mjs`
+  uses), not a zod copy. Its TypeScript type, `TopicDoc`, names only the fields the app reads (section ids, widget
+  blocks' params); the renderer in `scripts/lib` reads the rest. The concept and quiz collections still have small
+  zod envelopes of their own.
 - The island's sets and maps are in `w-pb.setup.json`, because the legacy widget keeps them inside its script; a real
   migration would move them into the content block's params.
 - **`file://` does not fully work**: Chromium refuses ES-module scripts from `file://`, and Astro's islands and bundled
