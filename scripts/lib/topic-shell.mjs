@@ -220,6 +220,9 @@ function katexLoader(doc) {
     .map(([name, value]) => `  ${jsString(name)}:${jsString(value)}`)
     .join(',\n');
   // MVKatexMacros is also what js/katex-select.js renders option labels with.
+  // ignoredClasses: the pass skips maths already typeset (at build time, or
+  // by a widget before the pass ran). Inside it the only text left to find is
+  // the TeX annotation, where a `\\text{… $x$ …}` would be typeset again.
   return `<script>
 window.MVKatexMacros={
 ${macros}
@@ -236,6 +239,7 @@ ${macros}
       ],
       throwOnError:false,
       strict:(c)=>c==='unicodeTextInMathMode'?'ignore':'warn',
+      ignoredClasses:['katex'],
       macros:window.MVKatexMacros
     });
   }
