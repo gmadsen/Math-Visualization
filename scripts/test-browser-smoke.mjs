@@ -907,12 +907,24 @@ async function waitForChange(page, read, before, what) {
   throw new AssertionFailure(`${what}: no DOM change within ${CHANGE_TIMEOUT_MS} ms`);
 }
 
+// Firefox logs this for a MathML element it lays out while the page is still
+// arriving: when the HTML received so far ends inside an <msub>, the element
+// has one child until the rest comes a moment later. Pages whose maths is
+// typeset at build time log it on a few loads in a hundred, scripts or no
+// scripts. It is not an error in the page. Maths that is malformed for good
+// is: validate-katex-mathml.mjs finds it in every formula in the sources, and
+// commonChecks in the settled page, where scripts have typeset theirs too.
+const HALF_ARRIVED_MATHML = /Invalid markup: Incorrect number of children for <m\w+\/> tag/;
+
+// MathML elements with a fixed number of children, and that number.
+const MATHML_ARITY = { msub: 2, msup: 2, mfrac: 2, mroot: 2, munder: 2, mover: 2, msubsup: 3, munderover: 3 };
+
 // Attach listeners that collect every error-class event for this page.
 function collectErrors(page, origin) {
   const errors = [];
   page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
   page.on('console', (m) => {
-    if (m.type() === 'error') {
+    if (m.type() === 'error' && !HALF_ARRIVED_MATHML.test(m.text())) {
       const loc = m.location();
       errors.push(`console.error: ${m.text()}${loc?.url ? ` (${loc.url.replace(origin, '')}:${loc.lineNumber})` : ''}`);
     }
@@ -990,6 +1002,11 @@ async function commonChecks(page, { topic, katex }) {
   // badge: it is drawn as its own name in the error colour inside the formula.
   const unknown = await page.locator('.katex [style*="cc0000"]').evaluateAll((els) => els.map((e) => e.textContent.trim().slice(0, 30)));
   assert(unknown.length === 0, `${unknown.length} command(s) KaTeX does not know, drawn in red: ${unknown.slice(0, 5).join(' ')}`);
+  const malformed = await page.evaluate((arity) => [...document.querySelectorAll(Object.keys(arity).join(','))]
+    .filter((el) => el.namespaceURI === 'http://www.w3.org/1998/Math/MathML' && el.children.length !== arity[el.localName])
+    .map((el) => `<${el.localName}> with ${el.children.length} children in $${(el.closest('math')?.querySelector('annotation')?.textContent || '?').slice(0, 60)}$`),
+  MATHML_ARITY);
+  assert(malformed.length === 0, `${malformed.length} malformed MathML element(s): ${malformed.slice(0, 5).join('; ')}`);
   const leaks = await rawTexLeaks(page);
   assert(leaks.length === 0, `raw TeX delimiters visible in ${leaks.length} text node(s):\n      ${leaks.slice(0, 5).join('\n      ')}`);
   if (topic) {
