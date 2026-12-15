@@ -7,6 +7,7 @@
 // same way; site.yml's header lists the full sequence CI runs. Needs Node 22+
 // and `npm ci` in app/ (app/README.md § Requirements); without them it fails
 // before building anything.
+//
 // Assembling a copy, rather than deleting non-served files in place, means a
 // local run can't destroy .git or node_modules and the tests run against
 // exactly the bytes that get uploaded.
