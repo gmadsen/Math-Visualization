@@ -1,7 +1,7 @@
 // ABOUTME: Browser tests of the built category-theory page in its static form (no service): clean in three themes
 // ABOUTME: with readable text, all 14 legacy widgets start, two legacy widgets driven, the island driven wrong then right.
 import { expect, test, type Page } from '@playwright/test';
-import { findUnreadableText } from '../../../scripts/lib/contrast-check.mjs';
+import { readabilityReport } from '../../../scripts/lib/contrast-check.mjs';
 import { startFront, watch, type Proc } from './harness';
 
 const FRONT = 48760;
@@ -37,8 +37,9 @@ test('renders with no errors and readable text in the dark, light and high-contr
       w.MVTheme.set(m);
     }, theme);
     expect(await page.evaluate(() => document.documentElement.getAttribute('data-theme') || 'dark')).toBe(theme);
-    const hits = await findUnreadableText(page);
+    const { hits, unjudged } = await readabilityReport(page);
     expect(hits.map((h: { sel: string; text: string; ratio: number }) => `${theme}: ${h.sel} "${h.text}" ${h.ratio}:1`)).toEqual([]);
+    expect(unjudged.map((u: { sel: string; text: string; why: string }) => `${theme}: ${u.sel} "${u.text}": ${u.why}`)).toEqual([]);
   }
   expect(problems).toEqual([]);
 });
