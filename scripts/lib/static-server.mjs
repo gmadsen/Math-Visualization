@@ -1,9 +1,10 @@
-// ABOUTME: Minimal node:http static file server for browser tests (Playwright smoke + visual snapshot).
-// ABOUTME: Serves the repo root on an ephemeral 127.0.0.1 port; no directory listings, no caching.
+// ABOUTME: Minimal node:http static file server for browser tests (Playwright smoke + visual snapshot), on an ephemeral
+// ABOUTME: 127.0.0.1 port: a built site as it is, or a checkout with its rendered topic pages presented at the root.
 
 import { createServer } from 'node:http';
-import { createReadStream, statSync } from 'node:fs';
+import { createReadStream, existsSync, readdirSync, statSync } from 'node:fs';
 import { extname, join, normalize, resolve, sep } from 'node:path';
+import { topicPagesDir } from './site-files.mjs';
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -26,6 +27,26 @@ const MIME = {
   '.webmanifest': 'application/manifest+json',
 };
 
+// A checkout keeps its rendered topic pages in a build directory
+// (site-files.mjs topicPagesDir), but they are written to be served at the
+// root, as the site serves them: their ./css/, ./js/ and ./vendor/ references
+// resolve against it. When `root` has that directory, its pages are served
+// and listed as root pages. A built site has no such directory.
+function pagesDirOf(root) {
+  const dir = topicPagesDir(root);
+  return existsSync(dir) ? dir : null;
+}
+
+const htmlIn = (dir) => (existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.html')) : []);
+
+/** The HTML pages served from `rootDir`, site-relative and sorted: root-level (topic pages included) and sections/. */
+export function servedPages(rootDir) {
+  const root = resolve(rootDir);
+  const pagesDir = pagesDirOf(root);
+  const rootPages = new Set([...htmlIn(root), ...(pagesDir ? htmlIn(pagesDir) : [])]);
+  return [...[...rootPages].sort(), ...htmlIn(join(root, 'sections')).sort().map((f) => `sections/${f}`)];
+}
+
 /**
  * Start serving `rootDir`. Resolves to `{ origin, close() }` once listening.
  * A path that escapes rootDir or doesn't name a file is a 404 — the tests
@@ -34,6 +55,7 @@ const MIME = {
  */
 export function startStaticServer(rootDir) {
   const root = resolve(rootDir);
+  const pagesDir = pagesDirOf(root);
   const server = createServer((req, res) => {
     let pathname;
     try {
@@ -43,11 +65,13 @@ export function startStaticServer(rootDir) {
       return;
     }
     if (pathname.endsWith('/')) pathname += 'index.html';
-    const filePath = normalize(join(root, pathname));
+    let filePath = normalize(join(root, pathname));
     if (filePath !== root && !filePath.startsWith(root + sep)) {
       res.writeHead(403).end();
       return;
     }
+    const topicPage = pagesDir && /^\/[^/]+\.html$/.test(pathname) ? join(pagesDir, pathname.slice(1)) : null;
+    if (topicPage && existsSync(topicPage)) filePath = topicPage;
     let st;
     try {
       st = statSync(filePath);

@@ -35,7 +35,9 @@ try {
   check('topicPages is the served name of each topic',
     JSON.stringify(topicPages(root)) === '["algebra.html","b-topic.html","zeta.html"]', JSON.stringify(topicPages(root)));
 
-  // 2. A topic's page is <slug>.html in the topic-pages directory.
+  // 2. A topic's page is <slug>.html in the topic-pages directory, a build
+  //    directory, not the root: the root holds only hand-written pages.
+  check('topicPagesDir is build/pages', topicPagesDir(root) === join(root, 'build', 'pages'), topicPagesDir(root));
   check('topicPagePath', topicPagePath(root, 'zeta') === join(topicPagesDir(root), 'zeta.html'), topicPagePath(root, 'zeta'));
   check('readTopicPage', readTopicPage(root, 'algebra') === '<p>algebra</p>');
 

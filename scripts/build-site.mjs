@@ -18,8 +18,8 @@
 // Every topic page comes from the Astro build (maths typeset at build time),
 // plus what only the app produces (APP_ONLY below). Everything else comes from
 // the repository and its build outputs: one producer per file. The topic
-// pages rebuild.mjs renders at the repository root are the validators' input
-// and a quick local preview, not served. The app keeps its own copies of
+// pages rebuild.mjs renders into build/pages/ are the validators' input and
+// a quick local preview, not served. The app keeps its own copies of
 // the shared files (css/, js/, quiz banks, KaTeX, …) in app/public/ so it
 // runs on its own; any of those whose bytes differ from the repository's
 // fails the build, so the two copies cannot drift apart unnoticed.
@@ -118,8 +118,8 @@ function walk(dir, base = dir) {
 
 /**
  * Runs the Astro build and returns the site's copies: the repository's
- * files (`repoFiles`, as siteFiles lists them) with every topic page taken
- * from app/dist instead, plus APP_ONLY. Fails, naming the files, on a topic
+ * files (`repoFiles`, as siteFiles lists them), every topic page from
+ * app/dist, plus APP_ONLY. Fails, naming the files, on a topic
  * with no Astro page, a shared file whose app copy differs from the
  * repository's, or anything else app/dist holds that the site would drop.
  */
@@ -135,7 +135,7 @@ function siteCopies(repoFiles) {
   const repo = new Set(repoFiles);
   const dist = new Set(walk(appDist));
   const problems = [];
-  const copies = repoFiles.filter((rel) => !topics.has(rel)).map((rel) => [repoRoot, rel]);
+  const copies = repoFiles.map((rel) => [repoRoot, rel]);
   for (const rel of topics) {
     if (dist.has(rel)) copies.push([appDist, rel]);
     else problems.push(`topic page missing from the Astro build: app/dist/${rel}`);

@@ -7,7 +7,7 @@
 // `\longrightarrow` next to `\to` for the same arrow role, makes the
 // notebook feel stitched together. This script flags such splits.
 //
-// Scope: every topic HTML file (repo root *.html except index/pathway),
+// Scope: every topic HTML file (every root page, site-files.mjs allPages, except index/pathway),
 // plus the `q` / `explain` / `choices` / `items` / `hint` fields of each
 // quiz bank (`quizzes/*.json`) and the `blurb` fields of each concept
 // graph (`concepts/<topic>.json`).

@@ -44,13 +44,13 @@
 //     Print usage + palette + caveats.
 //
 // Scan scope:
-//   - Audit mode: every .html at the repo root.
-//   - Fix mode (attrs): every .html at the repo root. Topic pages are
+//   - Audit mode: every page at the site root (site-files.mjs allPages).
+//   - Fix mode (attrs): every page at the site root. Topic pages are
 //     rendered from content/<topic>.json + css/topic.css, so a rewrite of
 //     their HTML would be overwritten by the next rebuild: --fix refuses to
 //     touch them, lists what it would have rewritten, and exits 1 so the
 //     edit is made in the source instead.
-//   - Fix mode (style blocks): every .html at the repo root EXCEPT the
+//   - Fix mode (style blocks): every page at the site root EXCEPT the
 //     SPECIAL-ish pages (index, pathway, progress, latex-cheatsheet) where
 //     CSS is bespoke.
 //
