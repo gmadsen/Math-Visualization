@@ -1,0 +1,35 @@
+---
+// ABOUTME: Lab page, deployed and linked from nowhere: category-theory with the pullback widget w-pb rebuilt as a React
+// ABOUTME: island after the legacy one, both labelled. The proof that a React figure hydrates, publishes outcomes, falls back.
+import PullbackIsland from '../islands/pullback/PullbackIsland.astro';
+import { loadTopic } from '../lib/topic';
+import '../styles/app.css';
+
+const TITLE = 'Lab: the pullback widget, as today and as a React island';
+const NOTE = '<p class="mv-compare-label" id="mv-lab-note"><strong>Lab page.</strong> A comparison kept from the choice '
+  + 'of the web app\'s stack: the Category theory page with its pullback widget (section 5) shown twice, as it is today '
+  + 'and rebuilt as a React island. It is not part of the notebook; the topic page is '
+  + '<a href="./category-theory.html">Category theory</a>.</p>';
+
+const page = await loadTopic('category-theory', ['w-pb']);
+// Its own title and noindex (as lab/drawing-libraries/ has), so it is never
+// taken for a second copy of the topic page.
+const head = page.head.replace(/<title>[^<]*<\/title>/, `<title>${TITLE}</title>\n<meta name="robots" content="noindex">`);
+if (head === page.head) throw new Error('lab-island-pullback: the template\'s head has no <title> to replace');
+const [first, ...rest] = page.bodyHtml;
+const opening = first.replace(/<main>/, `<main>\n${NOTE}`);
+if (opening === first) throw new Error('lab-island-pullback: the page has no <main> to put the note in');
+// No history client, page config or service mark: what a reader does here is
+// not recorded as category-theory history.
+---
+<!doctype html>
+<html lang="en">
+<head>
+<Fragment set:html={head} />
+</head>
+<body data-section={page.section}>
+<Fragment set:html={opening} />
+<PullbackIsland legacy={page.widgetParams['w-pb']} macros={page.macros} />
+<Fragment set:html={rest.join('')} />
+</body>
+</html>

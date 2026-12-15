@@ -41,11 +41,10 @@ const appDist = join(appDir, 'dist');
 
 // What the app variant takes from app/dist besides the topic pages: what only
 // the app produces. status.json tells the history client that this site has
-// no service. app/dist's index.html is the prototype's landing page; the
-// repository's home page is served instead.
-const APP_ONLY_FILES = new Set(['record.html', 'status.json']);
+// no service. lab-island-pullback.html is a lab page (linked from nowhere,
+// like lab/): category-theory with one widget rebuilt as a React island.
+const APP_ONLY_FILES = new Set(['record.html', 'status.json', 'lab-island-pullback.html']);
 const isAppOnly = (rel) => rel.startsWith('_astro/') || APP_ONLY_FILES.has(rel);
-const APP_SKIPPED = new Set(['index.html']);
 
 const args = process.argv.slice(2);
 const app = args.includes('--app');
@@ -148,7 +147,7 @@ function appCopies(repoFiles) {
     else problems.push(`topic page missing from the Astro build: app/dist/${rel}`);
   }
   for (const rel of [...dist].sort()) {
-    if (topics.has(rel) || APP_SKIPPED.has(rel)) continue;
+    if (topics.has(rel)) continue;
     if (isAppOnly(rel)) {
       if (repo.has(rel)) problems.push(`${rel} is produced by both the repository and the Astro build`);
       else copies.push([appDist, rel]);
