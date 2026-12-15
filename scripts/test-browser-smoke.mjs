@@ -1025,6 +1025,10 @@ async function commonChecks(page, { topic, katex }) {
     .map((el) => `<${el.localName}> with ${el.children.length} children in $${(el.closest('math')?.querySelector('annotation')?.textContent || '?').slice(0, 60)}$`),
   MATHML_ARITY);
   assert(malformed.length === 0, `${malformed.length} malformed MathML element(s): ${malformed.slice(0, 5).join('; ')}`);
+  // A second KaTeX pass over maths already typeset finds the `$…$` of a
+  // `\text{… $x$ …}` in the formula's TeX annotation and typesets it there.
+  const twice = await page.locator('.katex .katex').evaluateAll((els) => els.map((e) => (e.closest('annotation')?.textContent || e.textContent).trim().slice(0, 60)));
+  assert(twice.length === 0, `${twice.length} formula(s) typeset inside a formula already typeset: ${twice.slice(0, 3).join('; ')}`);
   const leaks = await rawTexLeaks(page);
   assert(leaks.length === 0, `raw TeX delimiters visible in ${leaks.length} text node(s):\n      ${leaks.slice(0, 5).join('\n      ')}`);
   if (topic) {
