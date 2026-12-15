@@ -13,12 +13,13 @@
 //     see a header (`.hd .ttl`) with non-empty text.
 //
 // KaTeX's scripts are dropped (this test checks the page's own scripts, not
-// typesetting; the browser tests check that), so we pre-stub `window.katex` and `window.renderMathInElement`. That means we cannot
-// assert that math actually rendered visually (no real auto-render pass);
-// instead we assert that the page registered enough state for KaTeX to
-// have rendered if it had run — `renderMathInElement` is *invoked* on the
-// quiz title host (catches the bug class where `quiz.title` ends up in
-// innerHTML but never reaches typeset()).
+// typesetting; the browser tests check that), so we pre-stub `window.katex`
+// and `window.renderMathInElement`. That means we cannot assert that math
+// actually rendered visually (no real auto-render pass); instead we assert
+// that the page registered enough state for KaTeX to have rendered if it had
+// run — `renderMathInElement` is *invoked* on the quiz title host (catches
+// the bug class where `quiz.title` ends up in innerHTML but never reaches
+// typeset()).
 //
 // Local libs (js/*, quizzes/<topic>.js, etc.) are loaded by reading them off
 // disk and replacing matched <script src> tags with inline scripts — jsdom's
