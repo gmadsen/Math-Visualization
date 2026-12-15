@@ -1,5 +1,5 @@
-// ABOUTME: Copies what the legacy page runtime needs into public/ before a build: the repo's css/ and js/ as they
-// ABOUTME: are, the concept bundle and changelog (existing build outputs), and KaTeX from node_modules (no CDN).
+// ABOUTME: Copies what the legacy page runtime needs into public/ before a build: the repo's css/, js/ and fonts/ as
+// ABOUTME: they are, the concept bundle and changelog (existing build outputs), and KaTeX from node_modules (no CDN).
 //
 // Copies rather than symlinks: Vite's public dir copy and Docker's build
 // context both treat symlinks inconsistently, and a copy makes the served
@@ -20,9 +20,9 @@ if (missing.length) {
   process.exit(1);
 }
 
-for (const dir of ['css', 'js', 'concepts', 'changelogs', 'vendor']) rmSync(join(pub, dir), { recursive: true, force: true });
-cpSync(join(repoRoot, 'css'), join(pub, 'css'), { recursive: true });
-cpSync(join(repoRoot, 'js'), join(pub, 'js'), { recursive: true });
+for (const dir of ['css', 'js', 'fonts', 'concepts', 'changelogs', 'vendor']) rmSync(join(pub, dir), { recursive: true, force: true });
+// fonts/ too: css/topic.css loads the body face from ../fonts/.
+for (const dir of ['css', 'js', 'fonts']) cpSync(join(repoRoot, dir), join(pub, dir), { recursive: true });
 for (const f of generated) {
   mkdirSync(dirname(join(pub, f)), { recursive: true });
   cpSync(join(repoRoot, f), join(pub, f));
@@ -36,4 +36,4 @@ cpSync(join(katex, 'katex.min.js'), join(vendor, 'katex.min.js'));
 cpSync(join(katex, 'contrib', 'auto-render.min.js'), join(vendor, 'contrib', 'auto-render.min.js'));
 cpSync(join(katex, 'fonts'), join(vendor, 'fonts'), { recursive: true });
 
-console.log(`sync-legacy-assets: copied css/, js/, ${generated.join(', ')} and KaTeX into public/`);
+console.log(`sync-legacy-assets: copied css/, js/, fonts/, ${generated.join(', ')} and KaTeX into public/`);

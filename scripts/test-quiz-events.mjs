@@ -1,0 +1,112 @@
+#!/usr/bin/env node
+// ABOUTME: Unit tests, in jsdom, for the outcome events js/quiz.js publishes (widgets/README.md § "Outcome events"):
+// ABOUTME: a quiz-answer per graded check, a mastery per tier newly mastered, and silence everywhere else.
+
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+
+const scriptsDir = dirname(fileURLToPath(import.meta.url));
+const repoRoot = join(scriptsDir, '..');
+const { JSDOM, VirtualConsole } = await import(pathToFileURL(join(scriptsDir, 'node_modules', 'jsdom', 'lib', 'api.js')).href);
+const src = (f) => readFileSync(join(repoRoot, 'js', f), 'utf8');
+
+const BANK = {
+  title: 'c',
+  questions: [
+    { type: 'mcq', q: 'pick b', choices: ['a', 'b'], answer: 1 },
+    { type: 'numeric', q: 'two', answer: 2 },
+    { type: 'multi-select', q: 'a and c', choices: ['a', 'b', 'c'], answer: [0, 2] },
+  ],
+  hard: [{ type: 'mcq', q: 'pick a', choices: ['a', 'b'], answer: 0 }],
+};
+
+// A page with one quiz for concept `c1`, its progress record seeded with
+// `progress`; returns the window and the list of published event details.
+async function boot(progress = {}, { virtualConsole } = {}) {
+  const dom = new JSDOM('<!doctype html><body><section id="s"><div class="quiz" data-concept="c1"></div></section></body>',
+    { url: 'http://localhost/t.html', runScripts: 'outside-only', virtualConsole });
+  const w = dom.window;
+  w.localStorage.setItem('mvnb.progress.v1', JSON.stringify(progress));
+  w.eval(src('progress.js'));
+  w.eval(src('quiz.js'));
+  w.MVQuizBank = { t: { quizzes: { c1: BANK } } };
+  const got = [];
+  w.document.addEventListener('mv:outcome', (e) => got.push({ ...JSON.parse(JSON.stringify(e.detail)), from: e.target.matches('.quiz') ? 'quiz' : 'question' }));
+  await w.MVQuiz.init('t');
+  return { w, got };
+}
+
+const qDiv = (w, tier, i) => w.document.querySelectorAll(`[data-role="${tier}-tier"] [data-role="check"]`)[i].closest('.row').parentElement;
+function answer(w, tier, i, value) {
+  const q = qDiv(w, tier, i);
+  const type = (tier === 'v1' ? BANK.questions : BANK.hard)[i].type;
+  if (type === 'numeric') q.querySelector('[data-role="numin"]').value = String(value);
+  else for (const v of [].concat(value)) q.querySelector(`input[value="${v}"]`).checked = true;
+  check(w, tier, i);
+}
+const check = (w, tier, i) => qDiv(w, tier, i).querySelector('[data-role="check"]').click();
+const answerAllV1 = (w) => { answer(w, 'v1', 0, 1); answer(w, 'v1', 1, 2); answer(w, 'v1', 2, [0, 2]); };
+const answerEvent = (item, outcome, tier = 'v1') => ({ kind: 'quiz-answer', concept: 'c1', tier, item, outcome, from: 'question' });
+const masteryEvent = (tier) => ({ kind: 'mastery', concept: 'c1', tier, item: tier, outcome: 'mastered', from: 'quiz' });
+
+test('a check with nothing picked is not an answer', async () => {
+  const { w, got } = await boot();
+  check(w, 'v1', 0);
+  assert.match(qDiv(w, 'v1', 0).querySelector('[data-role="fb"]').textContent, /pick an option/);
+  assert.deepEqual(got, []);
+});
+
+test('a wrong answer is published as wrong, from the question, and is not mastery', async () => {
+  const { w, got } = await boot();
+  answer(w, 'v1', 1, 7);
+  assert.deepEqual(got, [answerEvent('v1:2', 'wrong')]);
+});
+
+test('answering every v1 question right publishes each answer, then one mastery', async () => {
+  const { w, got } = await boot();
+  answer(w, 'v1', 0, 0);
+  answerAllV1(w);
+  assert.deepEqual(got, [
+    answerEvent('v1:1', 'wrong'), answerEvent('v1:1', 'correct'), answerEvent('v1:2', 'correct'),
+    answerEvent('v1:3', 'correct'), masteryEvent('v1'),
+  ]);
+  check(w, 'v1', 2);
+  assert.deepEqual(got.slice(5), [answerEvent('v1:3', 'correct')], 're-checking after mastery is an answer, not mastery');
+});
+
+test('a quiz whose tier is already mastered re-asserts it silently', async () => {
+  const { w, got } = await boot({ c1: { v1: true, hard: false, expert: false } });
+  answerAllV1(w);
+  assert.deepEqual(got.map((d) => d.kind), ['quiz-answer', 'quiz-answer', 'quiz-answer']);
+});
+
+test('the hard tier publishes its own answers and mastery', async () => {
+  const { w, got } = await boot({ c1: { v1: true, hard: false, expert: false } });
+  w.document.querySelector('[data-role="unlock-hard"]').click();
+  answer(w, 'hard', 0, 1);
+  answer(w, 'hard', 0, 0);
+  assert.deepEqual(got, [answerEvent('hard:1', 'wrong', 'hard'), answerEvent('hard:1', 'correct', 'hard'), masteryEvent('hard')]);
+});
+
+test('MVProgress itself publishes nothing: mastery restored from elsewhere is not an outcome', async () => {
+  const { w, got } = await boot();
+  w.MVProgress.setMastered('c1', 'v1', true);
+  w.MVProgress.setMastered('other', 'expert', true);
+  assert.deepEqual(got, []);
+  assert.equal(w.MVProgress.isMastered('c1', 'v1'), true);
+});
+
+test('a listener that throws does not stop the quiz grading or recording mastery', async () => {
+  const virtualConsole = new VirtualConsole();
+  const reported = [];
+  virtualConsole.on('jsdomError', (e) => reported.push(e.message));
+  const { w } = await boot({}, { virtualConsole });
+  w.document.addEventListener('mv:outcome', () => { throw new Error('broken listener'); });
+  answerAllV1(w);
+  assert.match(qDiv(w, 'v1', 2).querySelector('[data-role="fb"]').textContent, /correct/);
+  assert.equal(w.MVProgress.isMastered('c1', 'v1'), true);
+  assert.ok(reported.length >= 1, 'the listener error is reported, not swallowed');
+});

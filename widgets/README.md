@@ -95,6 +95,19 @@ Five shared parts for the moves in `docs/design-principles.md` § "Teaching patt
 
 `MVFinSets.figure(svg, {sets, maps, onEdit})` draws finite sets as boxes of dots and functions as arrows; an editable map is changed by tapping an element, then its new image (the target set decides which map, so several editable maps can leave one set). `fig.mark({elems, arrows})` colours what a check found wrong. Most build-to-target widgets on `category-theory` are this figure plus `MVTeach.targets`.
 
+## Outcome events
+
+What a reader does that their history should hold is published by the runtime that decides it, as one DOM event: `CustomEvent('mv:outcome', { detail, bubbles: true })`, dispatched from the element the outcome belongs to, so one listener on `document` hears every quiz and widget on the page. Nothing on the static site listens; the web app's history recorder (`app/src/client/history.ts`) does. A listener must not need the page's markup: everything it records is in `detail`. A component outside these runtimes (the prototype's React islands) dispatches the same event with the same fields.
+
+| `kind` | fired by, from | when | `detail` besides `kind` |
+|---|---|---|---|
+| `quiz-answer` | `js/quiz.js`, the question | every graded "check", any question type, any tier; not a check with nothing picked | `concept`, `tier` (`v1` / `hard` / `expert`), `item` (`"<tier>:<n>"`, n = the question's 1-based position in its tier), `outcome` (`correct` / `wrong`) |
+| `mastery` | `js/quiz.js`, the `.quiz` | a tier of a concept becoming mastered by passing its quiz: once, after that tier's last `quiz-answer`; not when the tier was already mastered | `concept`, `tier`, `item` (the tier), `outcome` (`mastered`) |
+| `prediction` | `MVTeach.commit`, its panel; a `proof-scrubber` `ask` step, its question box | the reveal; the step answered or shown | `widget` (the enclosing `.widget`'s id), `item` (`"<widget>"` for a commit, `"<widget>#<step>"` for an asked step, 1-based), `outcome` (`correct` / `wrong`, or `shown` for "just show me") |
+| `goal` | `MVTeach.targets`, its panel | a goal first met, or first rightly called impossible; once per goal | `widget`, `item` (`"<widget>#<goal>"`, 1-based), `outcome` (`met`) |
+
+The concept a widget outcome belongs to is not in `detail`: the widget's runtime does not know it, and the page does (the widget's `<section>`, whose concept the concept graph's `anchor` names). `MVProgress` publishes nothing, so mastery it is told about by anything else (pathway's and the mindmap's manual marks, a record restored from the service) is not an outcome. In a widget script, `MVTeach.publish(node, kind, outcome, n?)` dispatches one for the widget around `node`. Unit tests: `scripts/test-quiz-events.mjs`, `scripts/test-teach-patterns.mjs`.
+
 ## Bespoke vs. shared
 
 - **Bespoke** (`composition-explorer`, `natural-transformation-explorer`): one module per widget. Cheap to write, schema matches one widget's shape, no cross-widget abstraction. Use when the widget is irreducibly idiosyncratic.

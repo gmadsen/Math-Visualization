@@ -20,9 +20,15 @@
 //   MVTeach.choices(host, opts)   the option buttons commit uses; also used by
 //                                 MVProofScrubber's `ask` steps (faded worked
 //                                 examples)
+//   MVTeach.publish(node, kind, outcome, n?)
+//                                 dispatch an `mv:outcome` event for the
+//                                 widget around `node`
 //
 // Invariants:
 //  - No scoring and no counters: nothing is stored beyond the page session.
+//    What the reader did (a prediction revealed, a goal met) is published as
+//    an `mv:outcome` event for whoever listens: widgets/README.md § "Outcome
+//    events". MVTeach.publish is shared with the proof scrubber's asked steps.
 //  - A reader can always see the answer without committing ("just show me"),
 //    but the default path asks first.
 //  - Verdicts come from the author's check/answer functions, evaluated at the
@@ -58,6 +64,16 @@
     const h = typeof host === 'string' ? document.querySelector(host) : host;
     if(!h) throw new Error('MVTeach: no host element ' + host);
     return h;
+  }
+  // Dispatched from the pattern's panel and bubbling, named by the enclosing
+  // widget's id (`n` numbers a goal or a step inside it). On the static site
+  // nothing listens; a listener that throws is reported by the browser and
+  // does not interrupt the widget.
+  function publish(node, kind, outcome, n){
+    const w = node.closest('.widget[id]');
+    const widget = w ? w.id : null;
+    const item = widget && n ? widget + '#' + n : widget;
+    node.dispatchEvent(new CustomEvent('mv:outcome', { bubbles: true, detail: { kind, widget, item, outcome } }));
   }
   function call(fn, ...args){ return typeof fn === 'function' ? fn(...args) : fn; }
   // A check returns true when the condition holds, otherwise a string naming
@@ -180,9 +196,10 @@
       if(revealed) return;
       revealed = true;
       const answer = opts.answer();
-      let lead = '';
+      let lead = '', outcome = 'shown';
       if(hasCommit){
         const right = same(answer, committed);
+        outcome = right ? 'correct' : 'wrong';
         lead = right ? '<strong>Your prediction holds.</strong> ' : '<strong>Not what you predicted.</strong> ';
         box.classList.toggle('is-right', right);
         box.classList.toggle('is-wrong', !right);
@@ -193,6 +210,7 @@
       }
       setHTML(out, lead + (call(opts.explain, answer, hasCommit ? committed : null) || ''));
       sync();
+      publish(box, 'prediction', outcome);
       if(opts.onReveal) opts.onReveal(answer, hasCommit ? committed : null);
     }
     function reset(){
@@ -267,12 +285,15 @@
     function update(){
       const t = list[index];
       const v = verdict(t.check(opts.state()));
+      const wasDone = done[index];
       // An impossible goal can never be met; if its check says otherwise the
       // check (or the claim of impossibility) is wrong, so say so loudly.
       if(v.ok && t.impossible) throw new Error('MVTeach.targets: goal ' + (index + 1) + ' is marked impossible but its check passed');
       if(v.ok) done[index] = true;
       if(conceded && t.impossible) done[index] = true;
       render(v);
+      // A goal rightly called impossible is done too: that judgement is the goal.
+      if(done[index] && !wasDone) publish(box, 'goal', 'met', index + 1);
       return v;
     }
     function select(i){
@@ -377,5 +398,5 @@
     return { redraw, panes, el: grid };
   }
 
-  global.MVTeach = { commit, targets, boundary, contrast, choices, verdict };
+  global.MVTeach = { commit, targets, boundary, contrast, choices, verdict, publish };
 })(typeof window !== 'undefined' ? window : globalThis);

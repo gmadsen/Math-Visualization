@@ -20,7 +20,8 @@ What is on the page:
   version, both labelled. Logic in `src/islands/pullback/pullback.ts` (framework-free), component in
   `PullbackPredict.tsx`, build-time params validation in `params.ts`. Its maths is pre-typeset at build time, so the
   island ships no KaTeX. Outcomes leave the island as a DOM event (`mv:outcome`), so nothing outside it knows it is React.
-- **The history client** (`src/client/history.ts`): records quiz answers, mastery, and widget predictions and goals;
+- **The history client** (`src/client/history.ts`): records quiz answers, mastery, and widget predictions and goals
+  from the `mv:outcome` events the legacy runtimes and the island publish (`widgets/README.md` § "Outcome events");
   queues them in `localStorage` (`mvnb.history.queue.v1`); sends them when the service is reachable; shows the
   `static` / `connected` mark in the bottom-right corner (A6), updated in place every 3 s.
 
@@ -73,8 +74,6 @@ database, and stop them by pid.
 - Two schemas for one shape: the zod schema in `src/content.config.ts` mirrors `schemas/topic-content.schema.json`.
 - The island's sets and maps are in `w-pb.setup.json`, because the legacy widget keeps them inside its script; a real
   migration would move them into the content block's params.
-- Legacy quiz and widget outcomes are read from the DOM they already maintain (feedback colour, MVTeach classes) and
-  mastery by wrapping `MVProgress.setMastered`; it works, and it is coupled to that markup.
 - **`file://` does not fully work**: Chromium refuses ES-module scripts from `file://`, and Astro's islands and bundled
   scripts are modules. Text, maths, legacy widgets and quizzes work; the island stays as its server-rendered markup and
   the console shows CORS errors. From any static server, including under a sub-path, everything works.

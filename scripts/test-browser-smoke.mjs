@@ -82,8 +82,12 @@ const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 // Optional `capture(widget)` / `verify(widget, captured)`: read some state
 // before the action, then assert on it afterwards (throw AssertionFailure).
 //
-// `quiz`: concept id whose v1 tier is answered correctly end-to-end, then the
-// page is reloaded to check mastery persisted. Only concepts whose v1
+// Optional `outcomes`: the `mv:outcome` events (widgets/README.md § "Outcome
+// events") the interactions must publish, in order, as "<kind> <item> <outcome>".
+//
+// `quiz`: concept id whose v1 tier is answered correctly end-to-end, checking
+// that each answer and then the mastery are published as `mv:outcome` events;
+// then the page is reloaded to check mastery persisted. Only concepts whose v1
 // questions are mcq / numeric / multi-select / complex / proof-completion
 // are supported by answerQuiz().
 // ---------------------------------------------------------------------------
@@ -114,6 +118,7 @@ const PAGES = [
       { widget: 'w-proof', click: '.ps-chip >> nth=2', verify: proofStep(false) },
       { widget: 'w-proof', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true) },
     ],
+    outcomes: ['goal w-cat#1 met', 'prediction w-pb correct', 'prediction w-proof#3 correct'],
     quiz: 'categories-morphisms',
   },
   {
@@ -1150,6 +1155,20 @@ async function answerQuiz(page, slug, conceptId) {
   }
   const badge = host.locator('[data-role="badge"]');
   assert((await badge.textContent()).includes('✓ mastered'), `quiz ${conceptId}: no "✓ mastered" badge after answering all v1 questions`);
+  return [...quiz.questions.map((q, i) => `quiz-answer ${conceptId} v1:${i + 1} correct`), `mastery ${conceptId} v1 mastered`];
+}
+
+// Collects every mv:outcome event the page publishes, for checkOutcomes.
+function outcomeRecorderInitScript() {
+  window.__mvOutcomes = [];
+  document.addEventListener('mv:outcome', (e) => window.__mvOutcomes.push(e.detail));
+}
+
+// Asserts that the events published after the first `from` are exactly `expected`.
+async function checkOutcomes(page, from, expected, what) {
+  const got = (await page.evaluate(() => window.__mvOutcomes.map((d) => [d.kind, d.concept, d.item, d.outcome].filter(Boolean).join(' ')))).slice(from);
+  assert(JSON.stringify(got) === JSON.stringify(expected),
+    `${what} published mv:outcome [${got.join('; ')}], expected [${expected.join('; ')}]`);
 }
 
 async function checkMasteryPersisted(page, conceptId) {
@@ -1173,6 +1192,7 @@ async function runPage(browser, origin, spec) {
   // Lets the contrast check read canvas pixels (WebGL included) and see the
   // text drawn on a 2D canvas.
   await context.addInitScript(canvasRecorderInitScript);
+  await context.addInitScript(outcomeRecorderInitScript);
   const page = await context.newPage();
   const errors = collectErrors(page, origin);
   const failures = [];
@@ -1190,10 +1210,18 @@ async function runPage(browser, origin, spec) {
         failures.push(err.message);
       }
     }
+    if (spec.outcomes) {
+      try {
+        await checkOutcomes(page, 0, spec.outcomes, 'the widget interactions');
+      } catch (err) {
+        failures.push(err.message);
+      }
+    }
     if (spec.interact) failures.push(...await themeChecks(page, 'after the widget interactions', { restore: !!spec.quiz }));
     if (spec.quiz) {
       const slug = spec.page.replace(/\.html$/, '');
-      await answerQuiz(page, slug, spec.quiz);
+      const seen = await page.evaluate(() => window.__mvOutcomes.length);
+      await checkOutcomes(page, seen, await answerQuiz(page, slug, spec.quiz), `quiz ${spec.quiz}`);
       await page.reload({ waitUntil: 'load', timeout: NAV_TIMEOUT_MS });
       await page.waitForTimeout(400);
       await checkMasteryPersisted(page, spec.quiz);

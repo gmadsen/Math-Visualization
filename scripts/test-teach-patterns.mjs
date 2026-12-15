@@ -248,3 +248,80 @@ test('proof-scrubber ask: an asked step is withheld and blocks navigation until 
   api.setStep(2);
   assert.equal(api.step, 2);
 });
+
+// Outcome events (widgets/README.md § "Outcome events"): each pattern
+// publishes what the reader did as a bubbling `mv:outcome` from its panel.
+function outcomes(w) {
+  const h = w.document.getElementById('h');
+  const widget = w.document.createElement('div');
+  widget.className = 'widget';
+  widget.id = 'w-t';
+  h.replaceWith(widget);
+  widget.appendChild(h);
+  const got = [];
+  w.document.addEventListener('mv:outcome', (e) => got.push(JSON.parse(JSON.stringify(e.detail))));
+  return got;
+}
+
+test('commit publishes one prediction per reveal: correct, wrong, or shown without a commitment', () => {
+  const w = boot('widget-teach.js');
+  const got = outcomes(w);
+  const api = w.MVTeach.commit('#h', { prompt: 'q', options: [{ value: 1, label: 'one' }, { value: 2, label: 'two' }], answer: () => 2, explain: () => '' });
+  btns(w, '.mv-choice')[0].click();
+  assert.deepEqual(got, [], 'committing is not an outcome');
+  api.reveal();
+  api.reveal();
+  assert.deepEqual(got, [{ kind: 'prediction', widget: 'w-t', item: 'w-t', outcome: 'wrong' }]);
+  api.reset();
+  assert.equal(got.length, 1, 'asking again is not an outcome');
+  btns(w, '.mv-choice')[1].click();
+  w.document.querySelector('.mv-commit-reveal').click();
+  api.reset();
+  btns(w, '.mv-linkbtn').find((b) => /show me/.test(b.textContent)).click();
+  assert.deepEqual(got.map((d) => d.outcome), ['wrong', 'correct', 'shown']);
+});
+
+test('targets publish a goal once, when it is first met or rightly called impossible', () => {
+  const w = boot('widget-teach.js');
+  const got = outcomes(w);
+  const st = { n: 0 };
+  const api = w.MVTeach.targets('#h', {
+    state: () => st,
+    targets: [
+      { goal: 'make n = 2', check: (s) => s.n === 2 || 'no', why: '' },
+      { goal: 'make n = 5', check: (s) => s.n === 5 || 'no', hint: 'go on', why: '' },
+      { goal: 'make n negative', check: () => 'no', impossible: true, why: '' },
+    ],
+  });
+  api.update();
+  assert.deepEqual(got, [], 'an unmet goal is not an outcome');
+  st.n = 2; api.update(); api.update();
+  st.n = 0; api.update(); st.n = 2; api.update();
+  assert.deepEqual(got, [{ kind: 'goal', widget: 'w-t', item: 'w-t#1', outcome: 'met' }]);
+  api.select(1); api.concede();
+  assert.equal(got.length, 1, 'calling a possible goal impossible meets nothing');
+  api.select(2); api.concede(); api.update();
+  api.select(0);
+  assert.deepEqual(got.map((d) => d.item), ['w-t#1', 'w-t#3']);
+});
+
+test('proof-scrubber ask publishes a prediction for the step: right, wrong, or shown', () => {
+  const w = boot('widget-teach.js', 'widget-proof-scrubber.js');
+  const got = outcomes(w);
+  // On a page the scrubber's container is the widget itself (it adds the class).
+  const api = w.MVProofScrubber.init('#w-t', {
+    steps: [
+      { title: 'given', body: 'b0' },
+      { title: 'next', body: 'b1', ask: { prompt: 'what next?', options: ['x', 'y'], answer: 1 } },
+      { title: 'then', body: 'b2', ask: { prompt: 'and then?', options: ['x', 'y'], answer: 0 } },
+    ],
+  });
+  api.setStep(1);
+  assert.deepEqual(got, [], 'reaching an asked step is not an outcome');
+  btns(w, '.ps-ask .mv-choice')[0].click();
+  assert.deepEqual(got, [{ kind: 'prediction', widget: 'w-t', item: 'w-t#2', outcome: 'wrong' }]);
+  api.setStep(2);
+  btns(w, '.ps-ask .mv-linkbtn').find((b) => /show me/.test(b.textContent)).click();
+  api.setStep(1); api.setStep(2);
+  assert.deepEqual(got.map((d) => [d.item, d.outcome]), [['w-t#2', 'wrong'], ['w-t#3', 'shown']], 'revisiting an answered step publishes nothing');
+});

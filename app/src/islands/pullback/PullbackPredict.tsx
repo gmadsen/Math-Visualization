@@ -13,9 +13,13 @@ export interface Props {
   tex: Record<string, string>;
 }
 
-/** The detail of the `mv:outcome` event: what the page's history recorder needs, and nothing about React. */
+/**
+ * The detail of the `mv:outcome` event, as the quiz and teaching runtimes publish it
+ * (widgets/README.md § "Outcome events"): what the page's history recorder needs, and nothing about React.
+ */
 export interface OutcomeDetail {
   kind: 'prediction';
+  widget: string;
   item: string;
   outcome: Outcome;
 }
@@ -79,7 +83,7 @@ export default function PullbackPredict({ params, tex }: Props) {
   const markerId = `${widgetId}-arrowhead`;
 
   function report(outcome: Outcome) {
-    const detail: OutcomeDetail = { kind: 'prediction', item: widgetId, outcome };
+    const detail: OutcomeDetail = { kind: 'prediction', widget: widgetId, item: widgetId, outcome };
     root.current?.dispatchEvent(new CustomEvent('mv:outcome', { detail, bubbles: true }));
   }
 
