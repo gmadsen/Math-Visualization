@@ -10,7 +10,7 @@ Vanilla HTML/CSS/JS — no framework, nothing to install to read it. A small set
 
 ## How to use
 
-The topic pages and the data files they load (concept graph, quiz banks, search index) are generated, not committed. In a fresh clone, build them once (Node ≥ 20), and again after pulling changes (`git config core.hooksPath .githooks` makes git do that for you):
+The topic pages and the files they load (KaTeX, concept graph, quiz banks, search index) are generated, not committed. In a fresh clone, build them once (Node ≥ 20), and again after pulling changes (`git config core.hooksPath .githooks` makes git do that for you):
 
 ```bash
 npm ci --prefix scripts
@@ -25,7 +25,7 @@ npx serve .                      # Node
 docker compose up -d site        # stays up across reboots: http://127.0.0.1:48740/ (this machine only)
 ```
 
-Math rendering loads KaTeX from a CDN, so the first visit needs a network connection.
+KaTeX ships with the site (`vendor/katex/`, copied from the pinned npm package by the build), so the maths renders offline and from a double-clicked file; no page loads anything from a third party.
 
 ## How the notebook is organized
 

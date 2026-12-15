@@ -98,8 +98,8 @@ if (!headMatch) {
 }
 const origHeadInner = headMatch[1];
 
-// Rewrite the <head> for the sections/ subdirectory. KaTeX is on a CDN, so
-// the only relative paths are defensive rewrites for ./<something>.
+// Rewrite the <head> for the sections/ subdirectory: every relative path
+// (stylesheets, scripts, ./vendor/katex/) moves one level up.
 // Apply to href="./…" and src="./…" uniformly.
 function rewriteHead(headInner) {
   return headInner

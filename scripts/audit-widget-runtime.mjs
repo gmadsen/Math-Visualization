@@ -51,8 +51,8 @@ const topicSlugs = (() => {
 // ─── inline local scripts (same as test-topic-jsdom) ────────────────────
 
 const LOCAL_SRC_RE = /<script\b[^>]*\bsrc=["'](\.\/?[^"']+)["'][^>]*>\s*<\/script>/gi;
-const CDN_SRC_RE = /<script\b[^>]*\bsrc=["']https?:\/\/[^"']+["'][^>]*>\s*<\/script>/gi;
-const CDN_LINK_RE = /<link\b[^>]*\bhref=["']https?:\/\/[^"']+["'][^>]*>/gi;
+const KATEX_SRC_RE = /<script\b[^>]*\bsrc=["'][^"']*vendor\/katex\/[^"']+["'][^>]*>\s*<\/script>/gi;
+const KATEX_LINK_RE = /<link\b[^>]*\bhref=["'][^"']*vendor\/katex\/[^"']+["'][^>]*>/gi;
 
 const fileCache = new Map();
 function readUtf8(absPath) {
@@ -67,15 +67,15 @@ function readUtf8(absPath) {
 }
 
 function inlineLocalScripts(html) {
-  let out = html.replace(LOCAL_SRC_RE, (full, src) => {
+  // KaTeX is a local file too; drop it, as test-topic-jsdom does — its globals are stubbed.
+  let out = html.replace(KATEX_SRC_RE, '<!-- katex script dropped -->').replace(KATEX_LINK_RE, '<!-- katex link dropped -->');
+  out = out.replace(LOCAL_SRC_RE, (full, src) => {
     const clean = src.replace(/^\.\//, '');
     const abs = join(repoRoot, clean);
     const body = readUtf8(abs);
     if (body == null) return `<!-- missing local script: ${src} -->`;
     return `<script>${body}</script>`;
   });
-  out = out.replace(CDN_SRC_RE, '<!-- cdn script dropped -->');
-  out = out.replace(CDN_LINK_RE, '<!-- cdn link dropped -->');
   return out;
 }
 

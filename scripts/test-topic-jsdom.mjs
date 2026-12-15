@@ -12,13 +12,14 @@
 //   - For each .quiz[data-concept] placeholder, after MVQuiz.init runs we
 //     see a header (`.hd .ttl`) with non-empty text.
 //
-// KaTeX is loaded over CDN, which is unreachable in CI, so we pre-stub
-// `window.katex` and `window.renderMathInElement`. That means we cannot
-// assert that math actually rendered visually (no real auto-render pass);
-// instead we assert that the page registered enough state for KaTeX to
-// have rendered if it had run — `renderMathInElement` is *invoked* on the
-// quiz title host (catches the bug class where `quiz.title` ends up in
-// innerHTML but never reaches typeset()).
+// KaTeX's scripts are dropped (this test checks the page's own scripts, not
+// typesetting; the browser tests check that), so we pre-stub `window.katex`
+// and `window.renderMathInElement`. That means we cannot assert that math
+// actually rendered visually (no real auto-render pass); instead we assert
+// that the page registered enough state for KaTeX to have rendered if it had
+// run — `renderMathInElement` is *invoked* on the quiz title host (catches
+// the bug class where `quiz.title` ends up in innerHTML but never reaches
+// typeset()).
 //
 // Local libs (js/*, quizzes/<topic>.js, etc.) are loaded by reading them off
 // disk and replacing matched <script src> tags with inline scripts — jsdom's
@@ -213,14 +214,15 @@ function readUtf8(absPath) {
 }
 
 // Inline every <script src="./js/..."> or <script src="./quizzes/<topic>.js">
-// (or relative variants) by reading the file off disk. Drop CDN scripts
-// (KaTeX) — we stub their globals.
+// (or relative variants) by reading the file off disk. Drop KaTeX's script
+// and stylesheet first (it is a local file too) — we stub its globals.
 const LOCAL_SRC_RE = /<script\b[^>]*\bsrc=["'](\.\/?[^"']+)["'][^>]*>\s*<\/script>/gi;
-const CDN_SRC_RE = /<script\b[^>]*\bsrc=["']https?:\/\/[^"']+["'][^>]*>\s*<\/script>/gi;
-const CDN_LINK_RE = /<link\b[^>]*\bhref=["']https?:\/\/[^"']+["'][^>]*>/gi;
+const KATEX_SRC_RE = /<script\b[^>]*\bsrc=["'][^"']*vendor\/katex\/[^"']+["'][^>]*>\s*<\/script>/gi;
+const KATEX_LINK_RE = /<link\b[^>]*\bhref=["'][^"']*vendor\/katex\/[^"']+["'][^>]*>/gi;
 
 function inlineLocalScripts(html) {
-  let out = html.replace(LOCAL_SRC_RE, (full, src) => {
+  let out = html.replace(KATEX_SRC_RE, '<!-- katex script dropped -->').replace(KATEX_LINK_RE, '<!-- katex link dropped -->');
+  out = out.replace(LOCAL_SRC_RE, (full, src) => {
     const clean = src.replace(/^\.\//, '');
     const abs = join(repoRoot, clean);
     const body = readUtf8(abs);
@@ -229,9 +231,6 @@ function inlineLocalScripts(html) {
     }
     return `<script>${body}</script>`;
   });
-  // Drop CDN scripts/links so jsdom doesn't try to fetch them.
-  out = out.replace(CDN_SRC_RE, '<!-- cdn script dropped -->');
-  out = out.replace(CDN_LINK_RE, '<!-- cdn link dropped -->');
   return out;
 }
 
@@ -266,7 +265,7 @@ for (const { name: file, path: abs } of htmlFiles) {
         virtualConsole: vc,
         url: `file://${abs}`,
         beforeParse(window) {
-          // Stubs for KaTeX (CDN-blocked here).
+          // Stubs for KaTeX (its scripts are dropped here).
           window.katex = {
             render: () => {},
             renderToString: () => '',
@@ -394,8 +393,8 @@ for (const { name: file, path: abs } of htmlFiles) {
       });
 
       // Give scripts a turn. The page-global helpers and most widget libs
-      // run synchronously at parse time; defer-loaded CDN scripts are
-      // dropped, so a single microtask is enough.
+      // run synchronously at parse time; KaTeX's defer-loaded scripts
+      // are dropped, so a single microtask is enough.
       await new Promise((r) => setTimeout(r, 50));
 
       const w = dom.window;

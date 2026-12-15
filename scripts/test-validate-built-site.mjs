@@ -7,8 +7,9 @@
 
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { KATEX_CDN_PREFIX } from './lib/offline-katex.mjs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { buildOutputPatterns } from './lib/site-files.mjs';
 import { checkPageReferences, extractReferences, validateSite } from './validate-built-site.mjs';
 
 const failures = [];
@@ -16,14 +17,15 @@ function check(name, cond, detail) {
   if (!cond) failures.push(`${name}${detail ? ': ' + detail : ''}`);
 }
 
-const FILES = new Set(['index.html', 'a.html', 'js/x.js', 'css/y.css', 'sections/s.html', 'widgets/README.md']);
+const FILES = new Set(['index.html', 'a.html', 'js/x.js', 'css/y.css', 'sections/s.html', 'widgets/README.md',
+  'vendor/katex/katex.min.css', 'vendor/katex/katex.min.js']);
 const exists = (rel) => FILES.has(rel);
 
-// 1. Healthy references of every kind resolve; external <a> links, anchors,
-//    mailto and the pinned KaTeX CDN are allowed.
+// 1. Healthy references of every kind resolve, KaTeX from the site's own
+//    vendor/katex/; external <a> links, anchors and mailto are allowed.
 {
   const src = `<script src="./js/x.js"></script><link rel="stylesheet" href="css/y.css">
-    <link rel="stylesheet" href="${KATEX_CDN_PREFIX}katex.min.css"><script defer src="${KATEX_CDN_PREFIX}katex.min.js"></script>
+    <link rel="stylesheet" href="./vendor/katex/katex.min.css"><script defer src="./vendor/katex/katex.min.js"></script>
     <a href="./a.html#intro">a</a> <a href="#top">t</a> <a href="./widgets/README.md">r</a>
     <a href="https://www.lmfdb.org/">ext</a> <a href="mailto:x@y.z">m</a> <a href="./a.html?q=1">q</a>`;
   const p = checkPageReferences('index.html', src, exists);
@@ -44,14 +46,25 @@ const exists = (rel) => FILES.has(rel);
   check('missing targets', p.length === 3, JSON.stringify(p));
 }
 
-// 4. External scripts other than the pinned KaTeX — including another KaTeX
-//    version — and root-absolute or escaping URLs are rejected.
+// 4. Every external script and stylesheet — the KaTeX CDN included — and
+//    root-absolute or escaping URLs are rejected.
 {
-  const other = KATEX_CDN_PREFIX.replace(/katex@[^/]+/, 'katex@0.0.1');
+  const cdn = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
   const p = checkPageReferences('index.html',
-    `<script src="${other}katex.min.js"></script><link rel="stylesheet" href="https://fonts.example.com/x.css">
+    `<script src="${cdn}katex.min.js"></script><link rel="stylesheet" href="${cdn}katex.min.css">
+     <link rel="stylesheet" href="https://fonts.example.com/x.css"><script src="//cdn.example.com/x.js"></script>
      <script src="/js/x.js"></script><a href="../outside.html">o</a>`, exists);
-  check('rejected urls', p.length === 4, JSON.stringify(p));
+  check('rejected urls', p.length === 6, JSON.stringify(p));
+}
+
+// 4b. KaTeX is a build output the site must carry: its files are in the
+//     generated-outputs list validateSite() checks by default.
+{
+  const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+  const patterns = buildOutputPatterns(repoRoot);
+  for (const want of ['vendor/katex/katex.min.css', 'vendor/katex/katex.min.js', 'vendor/katex/contrib/auto-render.min.js', 'vendor/katex/fonts/*']) {
+    check(`output pattern ${want}`, patterns.includes(want), JSON.stringify(patterns));
+  }
 }
 
 // 5. Template strings in inline scripts and commented-out tags are not

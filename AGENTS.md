@@ -15,7 +15,7 @@ node scripts/rebuild.mjs --build-outputs     # render the topic pages and build 
 (cd scripts && npx playwright install firefox chromium)   # once per machine, for the browser tests
 ```
 
-The generated files are gitignored build outputs: the 211 topic pages (`<topic>.html`, one per `content/<topic>.json`), `concepts/bundle.js`, `widgets/bundle.js`, `quizzes/<topic>.js`, `search-index.json`, `home-index.js`, `recent-updates.{js,json}`, `changelogs/<page>.js`, `audits/coverage-stats.md`. Until they exist the topic pages are missing and the hand-written pages fail to load their concept graph and quizzes — including over `file://`. Any full `node scripts/rebuild.mjs` also builds them. Only the 27 hand-written pages at the root (home, topics, pathway, tours, the capstone stories, …) are tracked.
+The generated files are gitignored build outputs: the 211 topic pages (`<topic>.html`, one per `content/<topic>.json`), `concepts/bundle.js`, `widgets/bundle.js`, `quizzes/<topic>.js`, `search-index.json`, `home-index.js`, `recent-updates.{js,json}`, `changelogs/<page>.js`, `audits/coverage-stats.md`, and `vendor/katex/` (KaTeX's stylesheet, scripts and fonts, copied from the pinned `katex` in `scripts/package.json`, the one place its version lives). Until they exist the topic pages are missing and the hand-written pages fail to load their concept graph and quizzes — including over `file://`. Any full `node scripts/rebuild.mjs` also builds them. Only the 27 hand-written pages at the root (home, topics, pathway, tours, the capstone stories, …) are tracked.
 
 **After a pull or a branch switch the outputs on disk are stale until rebuilt.** The `post-merge`, `post-checkout` and `post-rewrite` (after a rebase, including `git pull --rebase`) hooks in [`.githooks/`](./.githooks/) do it for you: when the commits checked out changed anything the outputs are built from (`content/`, `quizzes/`, `concepts/`, `widgets/`, `scripts/`, `js/` or an HTML page), they run `node scripts/rebuild.mjs --build-outputs` (about 7 s; log in `.git/mvnb-build-outputs.log`) and print one line. Without the hooks, run that command yourself. The hooks directory is versioned, so updates propagate with `git pull`. The `scripts/` lockfile is committed; CI runs the same `npm ci` step.
 
@@ -38,7 +38,7 @@ Scaffolders for the two common "add a new thing" flows: [`scripts/new-topic.mjs 
 
 An interactive graduate-mathematics notebook in the spirit of 3Blue1Brown for aesthetic and Brilliant.org for pedagogy:
 
-- Each topic is one static HTML page rendered from `content/<topic>.json` by a shared template; pages share `css/` and `js/` files and load KaTeX from a CDN. Today that is hand-written HTML/CSS/JS with no framework. That is how the static site is built now, not a rule: the notebook is becoming a web app (design principles A1–A7), and what must hold is that the static site always builds and works from plain files.
+- Each topic is one static HTML page rendered from `content/<topic>.json` by a shared template; pages share `css/` and `js/` files and load KaTeX from the site itself (`vendor/katex/`); no page makes a third-party request. Today that is hand-written HTML/CSS/JS with no framework. That is how the static site is built now, not a rule: the notebook is becoming a web app (design principles A1–A7), and what must hold is that the static site always builds and works from plain files.
 - Every major concept has a toy you can poke: a slider, a clickable diagram, a live computation.
 - Every page ends concepts with a short quiz. Passing the quiz marks the concept *mastered*.
 - Mastery is tracked locally and gates downstream concepts on [`pathway.html`](./pathway.html) (locked → ready → mastered), exactly like Brilliant's progression.
@@ -58,7 +58,7 @@ schemas/                      JSON Schemas for concept graph, quiz banks and con
 css/                          topic.css (topic-page styles + palette), notebook.css, theme-light.css, print.css
 js/                           page-helpers.js / page-helpers-3d.js (page-global helpers), progress + quiz core (progress.js, quiz.js), per-page UX modules (sidetoc, theme-toggle, display-prefs, katex-select, figure-fit, breadcrumb, glossary-popover, topic-hotkeys, topic-lineage, tour-banner, changelog, mindmap-core) and per-widget runtime libraries (widget-*.js)
 scripts/                      build, validation, audit and test scripts (the "build system"); not served
-scripts/lib/                  shared libs: topic-shell (page template), render-doc, content-model, audit-utils, html-walk, ajv, widget-instances, site-files, static-server, offline-katex, …
+scripts/lib/                  shared libs: topic-shell (page template), render-doc, content-model, audit-utils, html-walk, ajv, widget-instances, site-files, static-server, block-external, …
 audits/                       generated reports (graph health, coverage stats) + dated historical audits
 .github/workflows/            verify.yml (content gate) and site.yml (build, browser-test, deploy)
 lab/                          comparison pages kept for a decision (lab/drawing-libraries/: figure libraries on four widgets); deployed, not linked

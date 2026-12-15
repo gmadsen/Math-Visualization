@@ -21,9 +21,9 @@
 //                     run fails if `git diff HEAD` differs between start and
 //                     end, so unrelated uncommitted work is not a failure.
 //   --build-outputs   Run only the `output: true` steps: build every
-//                     untracked, gitignored output (topic pages, bundles,
-//                     search index, recent-updates manifest, changelogs,
-//                     coverage report) and nothing else. Used by
+//                     untracked, gitignored output (topic pages, KaTeX,
+//                     bundles, search index, recent-updates manifest,
+//                     changelogs, coverage report) and nothing else. Used by
 //                     build-site.mjs (CI's site build), the post-merge,
 //                     post-checkout and post-rewrite hooks, and after a
 //                     fresh clone.
@@ -73,6 +73,9 @@ const STEPS = [
   // <slug>.html for every content/<slug>.json. First: the search index,
   // content-model and most validators and audits read the rendered pages.
   { name: 'pages',      script: 'build-pages.mjs',              fix: false, output: true },
+  // vendor/katex/: KaTeX copied from the pinned package, which every page
+  // loads (the site makes no third-party request).
+  { name: 'katex-vendor', script: 'build-katex-vendor.mjs',     fix: false, output: true },
   { name: 'concepts',   script: 'build-concepts-bundle.mjs',    fix: false, output: true },
   { name: 'quizzes',    script: 'build-quizzes-bundle.mjs',     fix: false, output: true },
   { name: 'widgets-bundle', script: 'build-widgets-bundle.mjs', fix: false, output: true },

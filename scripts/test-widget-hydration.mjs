@@ -17,7 +17,7 @@
 //       * the host div with id=params.widgetId has ≥1 child element
 //         (chrome — header, controls, SVG, etc. — built by the library)
 //
-// KaTeX comes from a CDN we don't reach in CI, so we pre-stub
+// KaTeX is not loaded here, so we pre-stub
 // window.katex / window.renderMathInElement before running scripts.
 //
 // Run via:
