@@ -28,10 +28,15 @@ const TAG_RE = /<(\/?)([a-zA-Z][\w-]*)([^>]*?)(\/?)>/g;
 // The attributes an <mrow> takes (MathML Core's global ones): what a token's
 // attributes keep when it becomes an mrow.
 const MROW_ATTR_RE = /\s(?:class|dir|displaystyle|id|mathbackground|mathcolor|mathsize|scriptlevel|style)="[^"]*"/g;
+// A token holds an element exactly when the next tag after its open tag opens
+// one (only text can come between). The quick test that skips the walk for
+// nearly every formula; a match outside <math> only costs the walk.
+const HOLDS_ELEMENT_RE = /<(?:mi|mo|mn|ms|mtext)\b[^>]*>[^<]*<[^/]/;
 
 /** `parent>child` for every element directly inside a token element, in the maths of `html`. */
 export function nestedTokens(html) {
   const found = [];
+  if (!HOLDS_ELEMENT_RE.test(html)) return found;
   for (const math of html.match(MATH_RE) || []) {
     for (const t of tokenHolders(math)) found.push(...t.children.map((c) => `${t.name}>${c}`));
   }
@@ -40,6 +45,7 @@ export function nestedTokens(html) {
 
 /** `html` with every token element that holds elements, inside <math>, renamed to <mrow>. */
 export function unnestTokenElements(html) {
+  if (!HOLDS_ELEMENT_RE.test(html)) return html;
   return html.replace(MATH_RE, (math) => {
     // Splice from the end, so earlier offsets stay valid.
     const edits = tokenHolders(math).flatMap((t) => [
