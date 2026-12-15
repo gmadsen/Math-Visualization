@@ -22,6 +22,7 @@ Then open the files in a browser — either by double-clicking `index.html` or s
 ```bash
 python3 -m http.server 8000      # Python 3
 npx serve .                      # Node
+docker compose up -d site        # stays up across reboots: http://127.0.0.1:48740/ (this machine only)
 ```
 
 Math rendering loads KaTeX from a CDN, so the first visit needs a network connection.
