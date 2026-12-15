@@ -13,8 +13,8 @@
 //   - The site as `node scripts/build-site.mjs` assembles and validates it
 //     (scripts/lib/site-files.mjs is the one definition of the served files),
 //     so build tooling like scripts/ and its node_modules never ships.
-//   - A small `serve.sh` helper that wraps `python3 -m http.server 8000`
-//     with a Windows fallback note.
+//   - A small `serve.sh` helper that wraps `python3 -m http.server 8000`,
+//     answering on the reader's machine only, with a Windows fallback note.
 //
 // Requirements:
 //   - Node.js, plus `npm ci --prefix scripts` (build-site's build steps).
@@ -45,11 +45,12 @@ const SERVE_SH_CONTENTS = `#!/usr/bin/env bash
 #
 # Usage (macOS / Linux):
 #   ./serve.sh
-# then open http://localhost:8000/ in your browser.
+# then open http://localhost:8000/ in your browser. The server answers on
+# this machine only (127.0.0.1), not to the rest of the network.
 #
 # Windows:
 #   PowerShell / cmd users can run the same command directly:
-#     python -m http.server 8000
+#     python -m http.server 8000 --bind 127.0.0.1
 #   (use "python" instead of "python3" on most Windows installs)
 #   or use WSL / Git Bash to run this script as-is.
 
@@ -58,9 +59,9 @@ PORT="\${1:-8000}"
 cd "$(dirname "$0")"
 
 if command -v python3 >/dev/null 2>&1; then
-  exec python3 -m http.server "$PORT"
+  exec python3 -m http.server "$PORT" --bind 127.0.0.1
 elif command -v python >/dev/null 2>&1; then
-  exec python -m http.server "$PORT"
+  exec python -m http.server "$PORT" --bind 127.0.0.1
 else
   echo "error: python3 (or python) not found on PATH" >&2
   echo "install Python 3 from https://www.python.org/downloads/ and retry" >&2
