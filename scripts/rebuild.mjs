@@ -197,10 +197,6 @@ const STEPS = [
   // against the page rendered before it.
   { name: 'tour-anchors', script: 'validate-tour-anchors.mjs',  fix: false },
   { name: 'topic-jsdom', script: 'test-topic-jsdom.mjs',        fix: false },
-  // Packages math-viz-notebook.zip (needs the `zip` binary; extraction checks
-  // skip with a warning without `unzip`) and checks its structure, then
-  // deletes the zip. ~5 s.
-  { name: 'offline-bundle', script: 'test-offline-bundle.mjs',  fix: false },
   // Writes audits/coverage-stats.md (nothing reads it back; docs link to it).
   { name: 'stats',      script: 'stats-coverage.mjs',           fix: false, output: true },
   { name: 'notation',   script: 'audit-notation.mjs',           fix: false },

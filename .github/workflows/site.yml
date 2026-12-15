@@ -11,6 +11,7 @@ name: site
 #   node scripts/build-site.mjs /tmp/site            # must not exist yet
 #   node scripts/test-browser-smoke.mjs --root /tmp/site --all-pages
 #   node scripts/test-browser-smoke.mjs --root /tmp/site --browser chromium
+#   node scripts/test-offline-bundle.mjs --site /tmp/site --serve
 #
 # build-site.mjs runs `rebuild.mjs --build-outputs` (the untracked topic pages,
 # bundles, search index, recent-updates manifest, coverage report), copies the
@@ -77,6 +78,8 @@ jobs:
         run: node scripts/test-browser-smoke.mjs --root "$RUNNER_TEMP/site" --all-pages
       - name: Browser smoke test against the built site, curated sample and phone check, Chromium
         run: node scripts/test-browser-smoke.mjs --root "$RUNNER_TEMP/site" --browser chromium
+      - name: Offline bundle of the built site, served by its own serve.sh
+        run: node scripts/test-offline-bundle.mjs --site "$RUNNER_TEMP/site" --serve
       - name: Package the Pages artifact
         # Runs on PRs too (a plain workflow artifact, fine with a fork's
         # read-only token), so packaging is exercised before it matters.

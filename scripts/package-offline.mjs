@@ -4,7 +4,8 @@
 // ---------------------------------------------------------------------------
 //
 // Usage:
-//   node scripts/package-offline.mjs
+//   node scripts/package-offline.mjs                 build the site, then package it
+//   node scripts/package-offline.mjs --site <dir>    package a site build-site.mjs already built
 //
 // Output:
 //   <repo-root>/math-viz-notebook.zip
@@ -17,7 +18,8 @@
 //     answering on the reader's machine only, with a Windows fallback note.
 //
 // Requirements:
-//   - Node.js, plus `npm ci --prefix scripts` (build-site's build steps).
+//   - Node.js, plus `npm ci --prefix scripts` (build-site's build steps;
+//     not needed with --site).
 //   - The `zip` command-line utility must be available on PATH. This is
 //     standard on macOS and most Linux distributions (including GitHub
 //     Actions ubuntu-latest and macos-latest runners). On Windows, install
@@ -99,8 +101,18 @@ function formatBytes(bytes) {
   return `${n.toFixed(2)} ${units[i]}`;
 }
 
+// `--site <dir>`: the built site to package, or null to build one.
+function siteArg() {
+  const i = process.argv.indexOf('--site');
+  if (i === -1) return null;
+  const dir = process.argv[i + 1];
+  if (!dir || !existsSync(join(dir, 'index.html'))) fail(`--site needs a built site directory (got ${dir})`);
+  return resolve(dir);
+}
+
 function main() {
   ensureZipAvailable();
+  const builtSite = siteArg();
 
   if (existsSync(ZIP_PATH)) {
     try {
@@ -111,18 +123,22 @@ function main() {
   }
 
   // build-site wants a fresh directory outside the repo; the zip is made from
-  // inside it so archive paths are site-relative.
+  // inside the site so archive paths are site-relative.
   const stageDir = mkdtempSync(join(tmpdir(), 'math-viz-pkg-'));
-  const siteDir = join(stageDir, 'site');
+  const siteDir = builtSite ?? join(stageDir, 'site');
   try {
-    try {
-      execFileSync(process.execPath, [join(__dirname, 'build-site.mjs'), siteDir],
-        { cwd: REPO_ROOT, stdio: ['ignore', 'ignore', 'inherit'] });
-    } catch (err) {
-      fail('`node scripts/build-site.mjs` failed', err);
+    if (!builtSite) {
+      try {
+        execFileSync(process.execPath, [join(__dirname, 'build-site.mjs'), siteDir],
+          { cwd: REPO_ROOT, stdio: ['ignore', 'ignore', 'inherit'] });
+      } catch (err) {
+        fail('`node scripts/build-site.mjs` failed', err);
+      }
     }
 
-    const serveShPath = join(siteDir, 'serve.sh');
+    // serve.sh is added from outside the site: a site passed with --site is
+    // also what gets deployed, and the helper is not part of it.
+    const serveShPath = join(stageDir, 'serve.sh');
     writeFileSync(serveShPath, SERVE_SH_CONTENTS, { encoding: 'utf8' });
     try {
       chmodSync(serveShPath, 0o755);
@@ -133,8 +149,9 @@ function main() {
     try {
       execFileSync('zip', ['-r', '-q', ZIP_PATH, '.'],
         { cwd: siteDir, stdio: ['ignore', 'ignore', 'inherit'] });
+      execFileSync('zip', ['-q', '-j', ZIP_PATH, serveShPath], { stdio: ['ignore', 'ignore', 'inherit'] });
     } catch (err) {
-      fail('`zip -r` failed while archiving the built site', err);
+      fail('`zip` failed while archiving the built site', err);
     }
   } finally {
     try {
