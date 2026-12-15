@@ -2,6 +2,7 @@
 // ABOUTME: auto-render over a jsdom copy, so the result matches what the legacy page's runtime pass would produce.
 import { JSDOM } from 'jsdom';
 import renderMathInElement from 'katex/contrib/auto-render';
+import { unnestTokenElements } from '../../../scripts/lib/mathml-tokens.mjs';
 
 // The same options as the template's runtime loader (scripts/lib/topic-shell.mjs).
 const DELIMITERS = [
@@ -28,7 +29,10 @@ export function typesetHtml(html: string, macros: Record<string, string>): strin
       // copy keeps them from leaking into the caller's table.
       macros: { ...macros },
     });
-    return dom.window.document.body.innerHTML;
+    // KaTeX nests elements inside some MathML token elements (`\varprojlim`,
+    // `\bmod`, …). The DOM it built here holds them; the reader's browser,
+    // parsing this HTML, would move them out of MathML.
+    return unnestTokenElements(dom.window.document.body.innerHTML);
   } finally {
     g.document = previous.document;
     g.Node = previous.Node;
