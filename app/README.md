@@ -1,8 +1,8 @@
 # app/: the web-app prototype's site (Astro)
 
 A **prototype**, built to judge a proposed stack by and to prepare the cutover, not a migration of its own. It builds
-every topic page (211) with Astro from the repository's own content files (`content/`, `concepts/`, `quizzes/`, read in
-place through content collections, never copied), plus a "Your record" page for the one live feature (the reader's
+every topic page (211) with Astro from the repository's own content files (`content/` and `concepts/`, read in place
+through content collections, never copied), plus a "Your record" page for the one live feature (the reader's
 history, held by [`../service`](../service/README.md)). Terms (static site, web app, service, live feature) and rules
 A1–A7 are in [`docs/design-principles.md`](../docs/design-principles.md).
 
@@ -42,8 +42,9 @@ was installed for the user only, without touching the system: the official tarba
 export PATH=~/.local/opt/node-v26.15.0-linux-x64/bin:$PATH   # fish: set -x PATH ~/.local/opt/node-v26.15.0-linux-x64/bin $PATH
 ```
 
-The build also reads outputs of the existing pipeline (the concept bundle and every topic's changelog), so run the
-repo's own setup once: `npm ci --prefix scripts && node scripts/rebuild.mjs --build-outputs` at the repo root.
+The build also reads outputs of the existing pipeline (the concept bundle, and every topic's quiz bank and changelog,
+which `scripts/sync-legacy-assets.mjs` copies into `public/` as they are), so run the repo's own setup once:
+`npm ci --prefix scripts && node scripts/rebuild.mjs --build-outputs` at the repo root.
 
 ## Build and run
 
@@ -77,10 +78,14 @@ database, and stop them by pid.
 
 ## What is prototype-grade
 
-- Not the deployed site: the topic pages are built here only to compare them with today's; the cutover (PLAN.md § Web
-  app) decides where the built pages go. A full build takes about a minute and `dist/` is about 93 MB (maths typeset
-  into the HTML). The links in the top bar to the hand-written pages (home, all topics, search, …) lead nowhere here:
-  the prototype builds only topic pages and its own index and record pages.
+- Not the deployed site, yet. `node scripts/build-site.mjs <outDir> --app` at the repo root assembles the site the
+  cutover will serve: this build's topic pages, `_astro/`, `record.html` and `status.json`, and everything else (the
+  home page and every other hand-written page, `css/`, `js/`, the data files) from the repository, which `site.yml`
+  builds and browser-tests on every push without deploying it. The copies in `public/` must match the repository's
+  files byte for byte, or that build fails; `dist/index.html`, this prototype's landing page, is not part of it. A full
+  build takes about a minute and `dist/` is about 93 MB (maths typeset into the HTML). In `dist/` on its own, the links
+  in the top bar to the hand-written pages (home, all topics, search, …) lead nowhere: the prototype builds only topic
+  pages and its own index and record pages.
 - One schema for a topic's shape: `src/content.config.ts` checks every `content/<topic>.json` against
   `schemas/topic-content.schema.json` itself, with Ajv (`ajv` 8.20.0, the validator the repo's own `validate-schema.mjs`
   uses), not a zod copy. Its TypeScript type, `TopicDoc`, names only the fields the app reads (section ids, widget

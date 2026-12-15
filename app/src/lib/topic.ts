@@ -21,7 +21,16 @@ interface RenderDocModule {
     head: string; section: string; body: BodyPart[]; blocks: BlockRange[];
   }>;
 }
-interface ShellModule { topicMacros(doc: unknown): Record<string, string> }
+interface ShellModule {
+  topicMacros(doc: unknown): Record<string, string>;
+  renderSiteBar(opts: { here?: string }): string;
+}
+
+/** The site's top bar as the template writes it, for a page of the app's own named `here`. */
+export async function siteBar(here: string): Promise<string> {
+  const { renderSiteBar } = await importRepo<ShellModule>('scripts/lib/topic-shell.mjs');
+  return renderSiteBar({ here });
+}
 
 /** Where an island goes: right after the widget block with this id. */
 export const ISLAND_MARK = (widgetId: string) => `<!--mv-island:${widgetId}-->`;

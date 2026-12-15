@@ -37,7 +37,11 @@ export function mountRecord(): void {
   async function renderService(): Promise<void> {
     const status = serviceStatus();
     const connected = status === 'connected';
-    $('mv-record-export').hidden = !connected;
+    // The link gets its address only here: the static site has no service,
+    // and a link to one in its markup would lead nowhere.
+    const exportLink = $<HTMLAnchorElement>('mv-record-export');
+    if (connected) exportLink.href = serviceUrl('export');
+    exportLink.hidden = !connected;
     $('mv-record-reset').hidden = !connected;
     const table = $<HTMLTableElement>('mv-record-table');
     if (!connected) {

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // ABOUTME: Validates an assembled site directory (from build-site.mjs): every build output and topic page exists and is non-empty, and
-// ABOUTME: every served page's local <script src>, <link href> and relative <a href> resolve to files in the tree.
+// ABOUTME: every served page's local <script src>, <link href>, <a href>, island URL and module import resolves in the tree.
 //
 // This is the check that catches "the deploy forgot to build X" or "pruning
 // removed something a page loads". It reads only the site directory plus the
@@ -13,8 +13,13 @@
 // tests, which block every non-local request, keep passing. External <a>
 // links are navigation and are not checked.
 //
+// The app variant (build-site.mjs --app) adds Astro's pages: their module
+// scripts and islands load bundles from _astro/, which import one another, so
+// module imports are followed from every page; and it must carry a
+// status.json saying the service is absent (--app checks that).
+//
 // Usage:
-//   node scripts/validate-built-site.mjs <siteDir>
+//   node scripts/validate-built-site.mjs <siteDir> [--app]
 
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, normalize, relative, resolve, sep } from 'node:path';
@@ -41,17 +46,42 @@ function referenceableMarkup(src) {
     .replace(/(<style\b[^>]*>)[\s\S]*?<\/style\s*>/gi, '$1');
 }
 
-/** [{ tag, url }] for every <script src>, <link href> and <a href> in `src`. */
+function attrValue(attrs, name) {
+  const m = attrs.match(new RegExp(`(?:^|\\s)${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s"'>]+))`, 'i'));
+  return m ? m[1] ?? m[2] ?? m[3] : null;
+}
+
+// Which attributes of a tag are references. An Astro island loads its
+// component and its framework's renderer as modules.
+const REF_ATTRS = { script: ['src'], link: ['href'], a: ['href'], 'astro-island': ['component-url', 'renderer-url'] };
+
+/**
+ * [{ tag, url, module }] for every <script src>, <link href>, <a href> and
+ * island URL in `src`; `module` marks what the browser loads as an ES module.
+ */
 export function extractReferences(src) {
   const refs = [];
-  const tagRe = /<(script|link|a)\b([^>]*)>/gi;
+  const tagRe = /<(script|link|a|astro-island)\b([^>]*)>/gi;
   for (const m of referenceableMarkup(src).matchAll(tagRe)) {
     const tag = m[1].toLowerCase();
-    const want = tag === 'script' ? 'src' : 'href';
-    const attr = m[2].match(new RegExp(`(?:^|\\s)${want}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s"'>]+))`, 'i'));
-    if (attr) refs.push({ tag, url: attr[1] ?? attr[2] ?? attr[3] });
+    const module = tag === 'astro-island' || (tag === 'script' && attrValue(m[2], 'type') === 'module');
+    for (const name of REF_ATTRS[tag]) {
+      const url = attrValue(m[2], name);
+      if (url !== null) refs.push(module ? { tag, url, module } : { tag, url });
+    }
   }
   return refs;
+}
+
+/**
+ * The specifiers of every static import / re-export and dynamic import() in a
+ * module's source, in order. Written for bundler output (minified or not),
+ * not for arbitrary JavaScript: text in strings or comments that looks like
+ * an import is reported too.
+ */
+export function moduleImports(js) {
+  const re = /\b(?:import|export)\s*(?:[\w$*{}\s,]+?\s*from\s*)?(["'])([^"'\n]+)\1|\bimport\s*\(\s*(["'])([^"'\n]+)\3\s*\)/g;
+  return [...js.matchAll(re)].map((m) => m[2] ?? m[4]);
 }
 
 function decodeEntities(s) {
@@ -71,7 +101,7 @@ export function checkPageReferences(pageRel, src, exists) {
     if (/^(mailto|tel|javascript|data|blob):/i.test(url)) continue;
     if (/^[a-z][a-z0-9+.-]*:/i.test(url) || url.startsWith('//')) {
       if (tag !== 'a') {
-        problems.push(`${where} — external ${tag === 'script' ? 'script' : 'stylesheet/link'}; the site loads nothing from a third party`);
+        problems.push(`${where} — external ${tag === 'link' ? 'stylesheet/link' : 'script'}; the site loads nothing from a third party`);
       }
       continue;
     }
@@ -91,8 +121,48 @@ export function checkPageReferences(pageRel, src, exists) {
   return problems;
 }
 
-/** Every problem with the site at `siteDir`, as human-readable strings. */
-export function validateSite(siteDir, { outputPatterns = buildOutputPatterns(repoRoot), topicPages = repoTopicPages(repoRoot) } = {}) {
+// Site-relative path of `url` taken relative to the file `fromRel`, or null
+// if it leaves the site.
+function siteTarget(fromRel, url) {
+  const target = normalize(join(dirname(fromRel), url.replace(/[?#].*$/, '')));
+  return target.startsWith('..') || target.startsWith(sep) ? null : target.split(sep).join('/');
+}
+
+/**
+ * Problems with the modules reachable from `entries` (site-relative module
+ * files that exist): every import must be a relative path to a file in the
+ * site. A browser cannot resolve a bare specifier ("react") without an
+ * import map, which the site does not have.
+ */
+function checkModuleGraph(siteDir, entries, exists) {
+  const problems = [];
+  const seen = new Set();
+  const queue = [...entries];
+  while (queue.length) {
+    const rel = queue.shift();
+    if (seen.has(rel)) continue;
+    seen.add(rel);
+    for (const spec of moduleImports(readFileSync(join(siteDir, rel), 'utf8'))) {
+      const where = `${rel}: import ${spec}`;
+      if (!spec.startsWith('./') && !spec.startsWith('../')) {
+        problems.push(`${where} — not a relative path; the browser cannot load it from the site`);
+        continue;
+      }
+      const target = siteTarget(rel, spec);
+      if (!target) problems.push(`${where} — points outside the site`);
+      else if (!exists(target)) problems.push(`${where} — target ${target} does not exist in the site`);
+      else queue.push(target);
+    }
+  }
+  return problems;
+}
+
+/**
+ * Every problem with the site at `siteDir`, as human-readable strings.
+ * `app`: the site is build-site.mjs --app's, which must say the service is
+ * absent.
+ */
+export function validateSite(siteDir, { outputPatterns = buildOutputPatterns(repoRoot), topicPages = repoTopicPages(repoRoot), app = false } = {}) {
   const problems = [];
   for (const pattern of outputPatterns) {
     const hits = matchOutputPattern(siteDir, pattern);
@@ -108,8 +178,23 @@ export function validateSite(siteDir, { outputPatterns = buildOutputPatterns(rep
   };
   const pages = servedPages(siteDir);
   if (!pages.includes('index.html')) problems.push('no index.html at the site root');
+  const modules = new Set();
   for (const page of pages) {
-    problems.push(...checkPageReferences(page, readFileSync(join(siteDir, page), 'utf8'), exists));
+    const src = readFileSync(join(siteDir, page), 'utf8');
+    problems.push(...checkPageReferences(page, src, exists));
+    for (const ref of extractReferences(src)) {
+      const target = ref.module && !/^[a-z][a-z0-9+.-]*:|^\/\//i.test(ref.url) ? siteTarget(page, decodeEntities(ref.url.trim())) : null;
+      if (target && exists(target)) modules.add(target);
+    }
+  }
+  problems.push(...checkModuleGraph(siteDir, modules, exists));
+  if (app) {
+    // The history client reads it to know there is no service to send to.
+    let status = null;
+    try { status = JSON.parse(readFileSync(join(siteDir, 'status.json'), 'utf8')); } catch (err) {
+      problems.push(err.code === 'ENOENT' ? 'status.json missing' : `status.json is not JSON: ${err.message}`);
+    }
+    if (status && status.service !== 'absent') problems.push(`status.json must say {"service":"absent"}, not ${JSON.stringify(status)}`);
   }
   return { problems, pages: pages.length };
 }
@@ -117,16 +202,18 @@ export function validateSite(siteDir, { outputPatterns = buildOutputPatterns(rep
 const isMain = process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1]);
 if (isMain) {
   const args = process.argv.slice(2);
-  if (args.length !== 1 || args[0].startsWith('-')) {
-    console.error('usage: node scripts/validate-built-site.mjs <siteDir>');
+  const app = args.includes('--app');
+  const rest = args.filter((a) => a !== '--app');
+  if (rest.length !== 1 || rest[0].startsWith('-')) {
+    console.error('usage: node scripts/validate-built-site.mjs <siteDir> [--app]');
     process.exit(2);
   }
-  const siteDir = resolve(args[0]);
+  const siteDir = resolve(rest[0]);
   if (!existsSync(join(siteDir))) {
     console.error(`validate-built-site: ${siteDir} does not exist`);
     process.exit(2);
   }
-  const { problems, pages } = validateSite(siteDir);
+  const { problems, pages } = validateSite(siteDir, { app });
   if (problems.length) {
     console.error(`validate-built-site: ${problems.length} problem(s) in ${relative(process.cwd(), siteDir) || '.'}:`);
     for (const p of problems.slice(0, 50)) console.error(`  - ${p}`);

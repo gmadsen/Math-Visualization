@@ -8,8 +8,10 @@ COPY app/package.json app/package-lock.json ./
 RUN npm ci --no-audit --no-fund
 # What the build reads from the repo: the content files and their schema, the existing
 # renderer and widget registry it reuses, the legacy runtime it copies, and
-# build outputs of the existing pipeline (the concept bundle and every
-# topic's changelog, which needs git history and so is made on the host).
+# build outputs of the existing pipeline made on the host by
+# `node scripts/rebuild.mjs --build-outputs` (the concept bundle, every
+# topic's quiz bank in quizzes/<topic>.js, and every topic's changelog, which
+# needs git history).
 COPY content /repo/content
 COPY concepts /repo/concepts
 COPY quizzes /repo/quizzes

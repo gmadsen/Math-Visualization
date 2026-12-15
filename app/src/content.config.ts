@@ -1,15 +1,16 @@
-// ABOUTME: Content collections read straight from the repo's content/, concepts/ and quizzes/ JSON (never copied);
-// ABOUTME: topics are checked against schemas/topic-content.schema.json itself, concepts and quiz banks by zod envelopes.
+// ABOUTME: Content collections read straight from the repo's content/ and concepts/ JSON (never copied); topics are
+// ABOUTME: checked against schemas/topic-content.schema.json itself, concepts by a zod envelope.
 import { readFileSync, readdirSync } from 'node:fs';
 import Ajv2020 from 'ajv/dist/2020.js';
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-// A topic is a content/<topic>.json; concepts/ and quizzes/ hold a file per
-// topic under the same name, and concepts/ also registry files that are not
-// topics (index.json, sections.json, …), so every collection reads exactly
-// the topics' file names.
+// A topic is a content/<topic>.json; concepts/ holds a file per topic under
+// the same name, and also registry files that are not topics (index.json,
+// sections.json, …), so every collection reads exactly the topics' file
+// names. Quiz banks are not a collection: the pages load the repo's own
+// quizzes/<topic>.js build outputs, copied by scripts/sync-legacy-assets.mjs.
 const SLUGS = readdirSync('../content').filter((f) => f.endsWith('.json'));
 // The repo's slugs are file names verbatim (L-functions); the loader's
 // default id would lowercase them.
@@ -52,11 +53,4 @@ const concepts = defineCollection({
   }),
 });
 
-// Quiz banks are handed to the legacy quiz runtime whole, so only the
-// envelope is checked here; schemas/ and validate-schema.mjs own the rest.
-const quizzes = defineCollection({
-  loader: glob({ base: '../quizzes', pattern: SLUGS, generateId }),
-  schema: z.object({ topic: z.string(), quizzes: z.record(z.string(), z.unknown()) }).strict(),
-});
-
-export const collections = { topics, concepts, quizzes };
+export const collections = { topics, concepts };
