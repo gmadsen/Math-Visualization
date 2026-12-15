@@ -5,7 +5,10 @@
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { mathmlArityErrors, katexParseError, checkMathStrings } from './lib/katex-mathml.mjs';
+import katex from 'katex';
+import { JSDOM } from 'jsdom';
+import { mathmlArityErrors, katexParseError, tokenNestingErrors, checkMathStrings } from './lib/katex-mathml.mjs';
+import { nestedTokens, unnestTokenElements } from './lib/mathml-tokens.mjs';
 
 let failures = 0;
 function eq(name, got, expected) {
@@ -40,6 +43,52 @@ eq('a page macro defines it', parses('\\dddot\\gamma', { '\\dddot': '\\overset{\
 eq('\\mbox is not a KaTeX command', parses('\\mathtt{G\\mbox{-}A}'), false);
 eq('message names the command', /Undefined control sequence: \\Sha/.test(katexParseError('\\Sha')), true);
 eq('valid formula parses', parses('\\int_0^1 x\\,dx'), true);
+
+// Token elements holding elements. KaTeX writes some constructs with an
+// element inside <mi>/<mo>; an HTML parser creates that element in the HTML
+// namespace, so a page typeset at build time loses the formula's MathML
+// there. Each case: what KaTeX writes, that the rewrite leaves no nesting,
+// and that a spec-compliant HTML parser then keeps every element under
+// <math> in the MathML namespace.
+const MATHML_NS = 'http://www.w3.org/1998/Math/MathML';
+const { window } = new JSDOM('');
+const render = (tex, macros = {}) => katex.renderToString(tex, { output: 'mathml', throwOnError: true, strict: 'ignore', macros: { ...macros } });
+const foreignUnderMath = (html) => [...new window.DOMParser().parseFromString(`<!doctype html><body>${html}`, 'text/html')
+  .querySelectorAll('math *')].filter((el) => el.namespaceURI !== MATHML_NS).map((el) => el.localName);
+const DDDOT = { '\\dddot': '\\overset{\\raisebox{-0.45em}{\\scriptsize ...}}{#1}' }; // differential-geometry's
+for (const [tex, nesting, macros] of [
+  ['a \\bmod b', ['mo>mrow']],
+  ['\\mathop{\\mathrm{colim}}_i F', ['mo>mrow']],
+  ['\\varprojlim_n A_n', ['mi>munder']],
+  ['\\varinjlim A_n', ['mi>munder']],
+  ['\\varliminf x_n', ['mi>munder']],
+  ['\\varlimsup x_n', ['mi>mover']],
+  ['w \\stackrel{?}{=} e', ['mo>mover', 'mo>mo']],
+  ['\\vdots', ['mi>mi', 'mi>mpadded']],
+  ['\\ulcorner M\\urcorner', ['mo>mi', 'mo>mi']],
+  ['\\dddot\\gamma', ['mi>mover', 'mo>mi'], DDDOT],
+]) {
+  const raw = render(tex, macros);
+  eq(`KaTeX nests in a token: ${tex}`, nestedTokens(raw), nesting);
+  eq(`a parser moves it out of MathML: ${tex}`, foreignUnderMath(raw).length > 0, true);
+  const fixed = unnestTokenElements(raw);
+  eq(`rewrite leaves no nesting: ${tex}`, nestedTokens(fixed), []);
+  eq(`rewrite survives parsing: ${tex}`, foreignUnderMath(fixed), []);
+  eq(`gate passes after the rewrite: ${tex}`, tokenNestingErrors(tex, { macros }), []);
+}
+eq('\\varprojlim: the token wrapper becomes an mrow, its token-only attributes dropped',
+  unnestTokenElements(render('\\varprojlim A')).replace(/^.*?<semantics>|<annotation.*$/g, ''),
+  '<mrow><mrow><munder accentunder="true"><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">i</mi>'
+  + '<mi mathvariant="normal">m</mi></mrow><mo stretchy="true">←</mo></munder></mrow><mo>⁡</mo><mi>A</mi></mrow>');
+eq('\\bmod: lspace and rspace go with the token', /<mrow><mrow><mi mathvariant="normal">m<\/mi>/.test(unnestTokenElements(render('a\\bmod b'))), true);
+eq('an attribute an mrow takes is kept', unnestTokenElements('<math><mo mathcolor="red" stretchy="false"><mi>x</mi></mo></math>'),
+  '<math><mrow mathcolor="red"><mi>x</mi></mrow></math>');
+for (const tex of ['\\int_0^1 x\\,dx', 'a < b \\text{ and } \\mathrm{Hom}(A,B)', '\\sum_{i=1}^n \\binom{n}{i} x^i', '\\lim_{n\\to\\infty} a_n']) {
+  const raw = render(tex);
+  eq(`ordinary formula is unchanged byte for byte: ${tex}`, unnestTokenElements(raw) === raw, true);
+}
+const page = '<p>See <span class="katex">' + render('a\\bmod b') + '</span> and <code>&lt;mi&gt;</code>.</p><script>x = "<mi><b>";</script>';
+eq('only the maths of a page is rewritten', unnestTokenElements(page).replace(/<math[\s\S]*<\/math>/, ''), page.replace(/<math[\s\S]*<\/math>/, ''));
 
 // The walk: a fixture repo with one topic whose bad formulas sit where no
 // load-time browser check looks (a widget param, an expert quiz tier), plus
