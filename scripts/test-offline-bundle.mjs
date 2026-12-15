@@ -12,8 +12,10 @@
 //      every local file it loads — its quizzes/<topic>.js, concepts/bundle.js,
 //      shared css/js — and ≥ 40 root-level *.html files), and that no entry
 //      is repo tooling (a node_modules or .git path segment, or scripts/).
-//   5. If --serve, spin up `python3 -m http.server 8765` against the extracted
-//      dir and fetch index.html + concepts/bundle.js to confirm they load.
+//   5. If --serve, start the bundle's own `serve.sh` on port 8765 and check
+//      what a reader gets from it: index.html and concepts/bundle.js load,
+//      scripts come with a JavaScript content type (a module script is
+//      refused without one), and the server answers on this machine only.
 //   6. Clean up the temp dir (unless --keep) and the generated zip (unless
 //      --skip-generate, which reuses an existing one).
 //
@@ -27,8 +29,10 @@
 //   `unzip` missing  → skip extraction + structure checks, print a warning,
 //                      exit 0 (don't fail CI just because the test env lacks
 //                      the binary).
-//   `python3` missing or any fetch fails under --serve  → warn and skip the
-//                      load check, but don't fail CI.
+//   `python3` missing or the server never answering under --serve  → warn
+//                      and skip the load check, but don't fail CI. A wrong
+//                      content type or a server reachable from the network
+//                      is a failure.
 //
 // Zero node deps (uses only the standard library + the external `unzip` /
 // `python3` binaries, which are present on GitHub's ubuntu-latest runner).
@@ -43,7 +47,8 @@ import {
   rmSync,
   statSync,
 } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { connect } from 'node:net';
+import { networkInterfaces, tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { setTimeout as delay } from 'node:timers/promises';
@@ -308,14 +313,25 @@ function summarizeAndExit() {
   process.exit(0);
 }
 
+// Whether anything accepts a TCP connection at host:port.
+function connects(host, port) {
+  return new Promise((done) => {
+    const socket = connect({ host, port, timeout: 1000 });
+    const finish = (yes) => { socket.destroy(); done(yes); };
+    socket.once('connect', () => finish(true));
+    socket.once('error', () => finish(false));
+    socket.once('timeout', () => finish(false));
+  });
+}
+
 async function runLoadCheck(root) {
   if (!hasBinary('python3')) {
     warn('`python3` not found — skipping load check');
     return;
   }
 
-  const server = spawn('python3', ['-m', 'http.server', String(SERVE_PORT)], {
-    cwd: root,
+  // serve.sh ends in `exec python3 …`, so this pid is the server itself.
+  const server = spawn('bash', [join(root, 'serve.sh'), String(SERVE_PORT)], {
     stdio: ['ignore', 'ignore', 'pipe'],
   });
   let serverDied = false;
@@ -369,15 +385,27 @@ async function runLoadCheck(root) {
         warn(`GET /concepts/bundle.js returned ${r.status}`);
       } else {
         const body = await r.text();
+        const ct = (r.headers.get('content-type') || '').toLowerCase();
         if (body.length === 0) {
           warn('/concepts/bundle.js body is empty');
+        } else if (!ct.includes('javascript')) {
+          fail(`/concepts/bundle.js content-type was "${ct}": a browser refuses a module script without a JavaScript type`);
         } else {
-          ok(`GET /concepts/bundle.js → 200 (${body.length} bytes)`);
+          ok(`GET /concepts/bundle.js → 200 (${body.length} bytes, ${ct})`);
         }
       }
     } catch (err) {
       warn(`GET /concepts/bundle.js failed: ${err.message || err}`);
     }
+
+    // The bundle's server is for the reader's own browser: nothing else on
+    // the network should be able to open it.
+    const lan = Object.values(networkInterfaces()).flat().filter((a) => a && a.family === 'IPv4' && !a.internal).map((a) => a.address);
+    const reachable = [];
+    for (const host of lan) if (await connects(host, SERVE_PORT)) reachable.push(host);
+    if (reachable.length) fail(`serve.sh answers on ${reachable.join(', ')}: it must listen on this machine only (127.0.0.1)`);
+    else if (lan.length) ok(`serve.sh does not answer on ${lan.join(', ')}`);
+    else warn('no network address on this machine — skipping the this-machine-only check');
   } finally {
     if (!serverDied) {
       server.kill('SIGTERM');
