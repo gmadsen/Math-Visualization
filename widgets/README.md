@@ -108,7 +108,7 @@ Quickstart: `node scripts/new-widget.mjs <slug> [--family <f>] [--dimension 2d|3
 
 1. Read two or three existing `widgets/<slug>/index.mjs` files to pattern-match.
 2. Write `widgets/<new-slug>/schema.json`. Required fields: `widgetId` and whatever structural ids the widget needs (`svgId`, `outputId`, etc.). Then the "data" fields the widget actually renders.
-3. Write `widgets/<new-slug>/index.mjs` with `renderMarkup(params)` and `renderScript(params)` as pure functions.
+3. Write `widgets/<new-slug>/index.mjs` with `renderMarkup(params)` and `renderScript(params)` as pure functions. A script finds its figure by id (`document.getElementById(svgId)`), never by position (`root.querySelector('svg')`): typeset maths in the title or hint contains `<svg>` elements of its own (KaTeX draws a square root with one), and once maths is typeset at build time they are in the page before the script runs.
 4. Add two blocks to the section in `content/<topic>.json`: `{ "type": "widget", "slug": "<new-slug>", "params": { "widgetId": "w-foo", … } }` and, where the script should go, `{ "type": "widget-script", "ref": "w-foo" }` — the renderer emits `renderScript` of the widget whose `params.widgetId` matches `ref`.
 5. Run `node scripts/rebuild.mjs`: it renders the page (the `pages` step writes `<topic>.html`), and its `widget-params` step (`scripts/validate-widget-params.mjs`) AJV-validates every slug-referenced params block against its schema. Breaking the schema or omitting a required field is a hard CI failure.
 6. Exercise the widget in a real browser (AGENTS.md § "Verification").
