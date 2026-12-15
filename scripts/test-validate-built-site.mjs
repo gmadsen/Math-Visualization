@@ -10,7 +10,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildOutputPatterns } from './lib/site-files.mjs';
-import { checkPageReferences, extractReferences, validateSite } from './validate-built-site.mjs';
+import { checkPageReferences, extractReferences, moduleImports, validateSite } from './validate-built-site.mjs';
 
 const failures = [];
 function check(name, cond, detail) {
@@ -93,6 +93,63 @@ const exists = (rel) => FILES.has(rel);
       /topic page missing: topic\.html/, /no index\.html/];
     for (const re of want) check(`site ${re}`, problems.some((p) => re.test(p)), JSON.stringify(problems));
     check('site problem count', problems.length === want.length, JSON.stringify(problems));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+// 7. An Astro island's component and renderer URLs are references like a
+//    script's src.
+{
+  const src = `<astro-island uid="u" component-url="./_astro/C.js" renderer-url="./_astro/gone.js" props="{}"></astro-island>`;
+  const refs = extractReferences(src);
+  check('island refs', refs.length === 2 && refs.every((r) => r.tag === 'astro-island'), JSON.stringify(refs));
+  const p = checkPageReferences('index.html', src, (rel) => rel === '_astro/C.js');
+  check('island missing renderer', p.length === 1 && /_astro\/gone\.js does not exist/.test(p[0]), JSON.stringify(p));
+}
+
+// 8. Module scripts' imports, static and dynamic, minified or not, resolve
+//    relative to the importing file; classic scripts are not read for imports.
+{
+  const js = 'import{a as b}from"./chunk.js";import"./side.js";export{c}from \'../x/y.js\';const m=import("./lazy.js");import React from "react";';
+  check('module imports', JSON.stringify(moduleImports(js)) === JSON.stringify(['./chunk.js', './side.js', '../x/y.js', './lazy.js', 'react']),
+    JSON.stringify(moduleImports(js)));
+  const dir = mkdtempSync(join(tmpdir(), 'validate-built-site-'));
+  try {
+    mkdirSync(join(dir, '_astro'));
+    mkdirSync(join(dir, 'js'));
+    writeFileSync(join(dir, 'index.html'), `<script type="module" src="./_astro/entry.js"></script><script src="./js/classic.js"></script>
+      <astro-island component-url="./_astro/Island.js" renderer-url="./_astro/client.js"></astro-island>`);
+    writeFileSync(join(dir, '_astro', 'entry.js'), 'import{h}from"./shared.js";import("./lazy.js");');
+    writeFileSync(join(dir, '_astro', 'shared.js'), 'import"./entry.js";export const h=1;');
+    writeFileSync(join(dir, '_astro', 'Island.js'), 'import{r}from"./react.js";');
+    writeFileSync(join(dir, '_astro', 'client.js'), 'import{r}from"./react.js";');
+    writeFileSync(join(dir, '_astro', 'react.js'), 'export const r=1;');
+    writeFileSync(join(dir, 'js', 'classic.js'), 'x = "import{a}from\\"./not-a-module.js\\""');
+    const { problems } = validateSite(dir, { outputPatterns: [], topicPages: [] });
+    check('module graph', problems.length === 1 && /_astro\/entry\.js: import \.\/lazy\.js — target _astro\/lazy\.js does not exist/.test(problems[0]),
+      JSON.stringify(problems));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+// 9. The app variant must carry a status.json that says the service is
+//    absent; today's site is not asked for one.
+{
+  const dir = mkdtempSync(join(tmpdir(), 'validate-built-site-'));
+  const opts = { outputPatterns: [], topicPages: [] };
+  try {
+    writeFileSync(join(dir, 'index.html'), '');
+    check('no status.json, today', validateSite(dir, opts).problems.length === 0);
+    let p = validateSite(dir, { ...opts, app: true }).problems;
+    check('no status.json, app', p.length === 1 && /status\.json missing/.test(p[0]), JSON.stringify(p));
+    writeFileSync(join(dir, 'status.json'), '{"service":"present"}');
+    p = validateSite(dir, { ...opts, app: true }).problems;
+    check('status.json present, app', p.length === 1 && /status\.json must say/.test(p[0]), JSON.stringify(p));
+    writeFileSync(join(dir, 'status.json'), '{"service":"absent"}\n');
+    p = validateSite(dir, { ...opts, app: true }).problems;
+    check('status.json absent, app', p.length === 0, JSON.stringify(p));
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
