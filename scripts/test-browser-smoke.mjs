@@ -237,6 +237,16 @@ const PAGES = [
     interact: [{ widget: 'w-pi1-s1', click: 'button >> nth=2' }],
   },
   {
+    // The picture follows the family of open sets however it was set: a
+    // preset, "clear", or a subset button.
+    page: 'point-set-topology.html',
+    interact: [
+      { widget: 'w-top', click: '#top-ex1', verify: openSetsDrawn(15) },
+      { widget: 'w-top', click: '#top-clear', verify: openSetsDrawn(0) },
+      { widget: 'w-top', click: '#top-grid button >> nth=3', verify: openSetsDrawn(1) },
+    ],
+  },
+  {
     // Modular forms & L-functions. Readouts rewritten through setMathHTML must
     // come out typeset (a hand-rolled TeX-to-text helper once printed
     // "mathbbQ" here); the semisimplification slider moves the matrix but
@@ -295,6 +305,14 @@ function litCells(n) {
   return async (w) => {
     const got = await w.locator('#pb-svg .pb-in').count();
     assert(got === n, `w-pb lights ${got} pullback cells, expected ${n}`);
+  };
+}
+// w-top draws one outline per non-empty open set, around the points in it.
+function openSetsDrawn(n) {
+  return async (w) => {
+    const got = await w.locator('#top-svg rect').count();
+    const points = await w.locator('#top-svg circle').count();
+    assert(got === n && points === 4, `w-top draws ${got} open sets and ${points} points, expected ${n} and 4`);
   };
 }
 function diffMarks(n) {
