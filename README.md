@@ -17,21 +17,21 @@ npm ci --prefix scripts
 node scripts/rebuild.mjs --build-outputs
 ```
 
-Then open the files in a browser — either by double-clicking `index.html` or serving the folder locally (these topic pages typeset their maths in the browser; `node scripts/build-site.mjs <dir>` builds the site as it is deployed, and needs Node ≥ 22 and `npm ci` in `app/`):
+That renders the topic pages into `build/pages/`, where the checks and audits read them; they are not a site to browse. To read the notebook locally, build the site as it is deployed (Node ≥ 22 and `npm ci` in `app/`) and serve that directory:
 
 ```bash
-python3 -m http.server 8000      # Python 3
-npx serve .                      # Node
-docker compose up -d site        # stays up across reboots: http://127.0.0.1:48740/ (this machine only)
+node scripts/build-site.mjs /tmp/mv-site                    # a directory outside the repo
+python3 -m http.server 8000 --bind 127.0.0.1 --directory /tmp/mv-site
+docker compose up -d --build front service                  # or: the site and its service, http://127.0.0.1:48730/
 ```
 
-KaTeX ships with the site (`vendor/katex/`, copied from the pinned npm package by the build), so the maths renders offline and from a double-clicked file; no page loads anything from a third party.
+To read it without a server, make the offline bundle (`node scripts/package-offline.mjs`, which builds the site and zips it as `math-viz-notebook.zip`): unzip it and open `index.html`, or run its `serve.sh`. KaTeX ships with the site (`vendor/katex/`, copied from the pinned npm package by the build), so the maths renders offline; no page loads anything from a third party.
 
 ## How the notebook is organized
 
 Each topic is one `<topic>.html` page, plus a concept-graph entry under `concepts/<topic>.json` and a quiz bank under `quizzes/<topic>.json`. The concept graph (`concepts/index.json` + per-topic files + `concepts/capstones.json`) drives [`pathway.html`](./pathway.html); the quiz banks drive the in-page quizzes.
 
-Each `<topic>.html` is generated from `content/<topic>.json` — the page's hero, numbered sections (prose, widgets, widget scripts, quiz placeholders) — poured into one shared page template by `scripts/build-pages.mjs`; the deployed site's topic pages are the same template rendered by Astro in `app/`, with the maths typeset at build time ([`app/README.md`](./app/README.md)). The pages are build outputs, not in git: edit and commit the JSON, never the HTML. Widgets come from a registry under `widgets/<slug>/` (a JSON Schema for the parameters plus a renderer); see [`widgets/README.md`](./widgets/README.md).
+Each `<topic>.html` is generated from `content/<topic>.json` — the page's hero, numbered sections (prose, widgets, widget scripts, quiz placeholders) — poured into one shared page template by `scripts/build-pages.mjs` (into `build/pages/`, for the checks); the deployed site's topic pages are the same template rendered by Astro in `app/`, with the maths typeset at build time ([`app/README.md`](./app/README.md)). The pages are build outputs, not in git: edit and commit the JSON, never the HTML. Widgets come from a registry under `widgets/<slug>/` (a JSON Schema for the parameters plus a renderer); see [`widgets/README.md`](./widgets/README.md).
 
 ## Learning pathways
 

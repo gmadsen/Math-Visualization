@@ -44,8 +44,8 @@
 //
 // Zero dependencies.
 
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderDoc } from './lib/render-doc.mjs';
 import { topicPagePath } from './lib/site-files.mjs';
@@ -693,6 +693,7 @@ if (newReadmeRaw !== null) {
 // above (for <body data-section>).
 let htmlWritten = false;
 try {
+  mkdirSync(dirname(htmlPath), { recursive: true });
   writeFileSync(htmlPath, await renderDoc(topicDoc));
   htmlWritten = true;
 } catch (e) {
@@ -704,8 +705,8 @@ console.log(`new-topic: scaffolded "${slug}" in section "${sectionName}".`);
 console.log('  wrote:');
 console.log(`    content/${slug}.json   (the page's source of truth)`);
 console.log(htmlWritten
-  ? `    ${slug}.html          (rendered from content/${slug}.json; a build output, not committed)`
-  : `    ${slug}.html          (NOT written — fix the error above, then run node scripts/rebuild.mjs)`);
+  ? `    ${relative(repoRoot, htmlPath)}   (rendered from content/${slug}.json; a build output, not committed)`
+  : `    ${relative(repoRoot, htmlPath)}   (NOT written — fix the error above, then run node scripts/rebuild.mjs)`);
 console.log(`    concepts/${slug}.json`);
 console.log(`    concepts/sections.json (appended "${slug}" under ${sectionName})`);
 console.log(`    quizzes/${slug}.json`);
@@ -744,7 +745,7 @@ console.log('     (bundles + validates + audits + smoke-tests everything.) Its l
 console.log('     audit-doc-drift, names the hand-written concept counts in README.md and');
 console.log('     PLAN.md that the new concepts changed; update them to the values it prints.');
 console.log(`  6. Commit content/${slug}.json, concepts/, quizzes/${slug}.json, topics.html and README.md.`);
-console.log(`     ${slug}.html is a build output: git ignores it and every rebuild re-renders it.`);
+console.log(`     ${relative(repoRoot, htmlPath)} is a build output: git ignores it and every rebuild re-renders it.`);
 
 // Non-fatal warning prefix on stderr for the skip case so it's visible in CI
 // logs even when stdout is muted. The script still exits 0 in this case.

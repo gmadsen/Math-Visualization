@@ -1,5 +1,5 @@
-# ABOUTME: Local servers, published on the loopback interface only. `docker compose up -d site`: this checkout's pages
-# ABOUTME: at http://127.0.0.1:48740/ . `docker compose up -d --build front service`: the web app (the whole site + the service) at :48730.
+# ABOUTME: Local servers, published on the loopback interface only. `docker compose up -d --build front service`: the web
+# ABOUTME: app (the whole site as deployed, built from the commit checked out here, + the service) at http://127.0.0.1:48730/.
 name: mv-webapp
 
 services:
@@ -17,23 +17,6 @@ services:
     build: { context: ., dockerfile: service/Dockerfile }
     volumes:
       - history:/data
-    restart: unless-stopped
-
-  # This checkout's pages, served straight from the working tree (read-only),
-  # so it is current whenever the checkout is (the git hooks rebuild the pages
-  # after a pull). Its topic pages are the ones build-pages.mjs renders at the
-  # root, maths typeset in the browser, not Astro's: a quick preview, not the
-  # deployed site, which `front` serves. It comes back after a
-  # reboot. The working tree holds more than the site (.git, scripts/), which
-  # is why this stays on loopback: to open it to other machines, serve a copy
-  # made by scripts/build-site.mjs instead.
-  site:
-    image: python:3.13-slim
-    command: ["python3", "-m", "http.server", "8000", "--directory", "/site"]
-    volumes:
-      - .:/site:ro
-    ports:
-      - "127.0.0.1:${MV_SITE_PORT:-48740}:8000"
     restart: unless-stopped
 
 volumes:

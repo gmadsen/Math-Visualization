@@ -14,8 +14,8 @@ What is on a page:
   "Builds on" / "Leads to" and guided tours, the sections, quiz start-up, page end with the changelog), and
   `src/pages/[slug].astro` puts those pieces in its own `<head>` and `<body>` (so Astro still bundles the app's own
   scripts). The only option that differs is where KaTeX is loaded from. No shell markup is written in `app/`.
-  `scripts/visual-snapshot.mjs capture --root app/dist --browser firefox` against the pages at the repository root
-  compares the two.
+  `scripts/visual-snapshot.mjs capture --root app/dist --browser firefox` against a capture of the checkout (its
+  `build-pages.mjs` pages, in `build/pages/`) compares the two.
 - **Maths typeset at build time**: KaTeX's own auto-render runs over the whole body in jsdom during the build
   (`src/lib/katex-ssr.ts`), so text is readable before any script runs. The runtime pass stays, for what widget
   scripts and quizzes write after load. KaTeX is served from this site, not a CDN.

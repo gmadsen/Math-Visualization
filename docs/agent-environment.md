@@ -12,7 +12,7 @@ Prerequisites, once per clone: `npm ci --prefix scripts`, `(cd scripts && npx pl
 - `--all-pages` adds every other served page: any page error, console error, or failed/external request fails it, and each topic page must also show rendered KaTeX (no error badges, no raw TeX) and a populated sidetoc and changelog.
 - `--only a,b` checks just those pages, sampled or not (any served page).
 - `--browser chromium` runs the same checks in Chromium, plus the 390 px phone check (`PHONE_PAGES`), which Playwright's Firefox cannot emulate.
-- `--root <dir>` serves a built site (`node scripts/build-site.mjs <dir>`, which needs Node 22 or later and `npm ci` in `app/`): what a reader gets, with Astro's topic pages, maths typeset at build time. Without it the checkout's root is served, whose topic pages are `build-pages.mjs`'s with maths typeset in the browser: the quick check of a content, template or shared-runtime change, not of the Astro build.
+- `--root <dir>` serves a built site (`node scripts/build-site.mjs <dir>`, which needs Node 22 or later and `npm ci` in `app/`): what a reader gets, with Astro's topic pages, maths typeset at build time. Without it the checkout is served, its topic pages (`build-pages.mjs`'s, rendered into `build/pages/`) presented at the root by the test's own server, maths typeset in the browser: the quick check of a content, template or shared-runtime change, not of the Astro build.
 
 To check a page or widget outside the sample interactively, add an entry to `PAGES` (the interaction kinds are documented above it) or drive it yourself (next section).
 
@@ -24,7 +24,7 @@ To check a page or widget outside the sample interactively, add an entry to `PAG
 
 For a look at a specific interaction, a browser MCP (`chrome-devtools-mcp`, `playwright-mcp`, or Claude in Chrome) drives a real browser against a local server:
 
-1. Start the server in the background: `python3 -m http.server 8765 --bind 127.0.0.1`.
+1. Build the site (`node scripts/build-site.mjs /tmp/mv-site`; the checkout's root has no topic pages to serve) and start a server on it in the background: `python3 -m http.server 8765 --bind 127.0.0.1 --directory /tmp/mv-site`. After changing content or the template, build it again into a fresh directory.
 2. Navigate to `http://127.0.0.1:8765/<page>.html`.
 3. Read the console for script errors and KaTeX warnings; evaluate JS to assert on the DOM (count `.widget` children, scan for raw `$…$` text, confirm `MVQuiz` initialised).
 4. Write screenshots to `/tmp/` or session scratch, **not** the repo.
