@@ -25,11 +25,11 @@
 //     requirement, or a hand-written page that is not listed here.
 //   - --fix: rewrites the bars (requirements are reported, never added).
 
-import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderSiteBar } from './lib/topic-shell.mjs';
-import { topicPages } from './lib/site-files.mjs';
+import { handWrittenPages } from './lib/site-files.mjs';
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const FIX = process.argv.includes('--fix');
@@ -97,9 +97,8 @@ function desired(html, page) {
 const issues = [];
 let changed = 0;
 
-const topics = new Set(topicPages(repoRoot));
-for (const f of readdirSync(repoRoot)) {
-  if (f.endsWith('.html') && !topics.has(f) && !BAR_PAGES.has(f)) {
+for (const f of handWrittenPages(repoRoot)) {
+  if (!BAR_PAGES.has(f)) {
     issues.push(`${f}: a hand-written page not in BAR_PAGES (scripts/inject-meta-nav.mjs); add it with the name its bar shows`);
   }
 }

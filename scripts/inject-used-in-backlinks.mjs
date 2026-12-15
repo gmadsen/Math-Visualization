@@ -42,6 +42,7 @@ import {
   upsertFencedBlock,
   stripFencedBlock,
 } from './lib/json-block-writer.mjs';
+import { readTopicPage } from './lib/site-files.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const repoRoot = resolve(dirname(__filename), '..');
@@ -274,7 +275,6 @@ const fenceMismatchReport = [];
 
 for (const [hostTopic, d] of topicData) {
   const page = d.page || `${hostTopic}.html`;
-  const pagePath = join(repoRoot, page);
 
   if (FIX) {
     // ---- JSON-side fix path ----
@@ -394,8 +394,11 @@ for (const [hostTopic, d] of topicData) {
   }
 
   // ---- Audit mode (HTML-side, unchanged behaviour) ----
-  if (!existsSync(pagePath)) {
-    missingReport.push(`${page}: file missing`);
+  let html;
+  try {
+    html = readTopicPage(repoRoot, hostTopic);
+  } catch (err) {
+    missingReport.push(err.message);
     continue;
   }
 
@@ -420,7 +423,6 @@ for (const [hostTopic, d] of topicData) {
     continue;
   }
 
-  const html = readFileSync(pagePath, 'utf8');
   const pageIssues = [];
   for (const job of jobs) {
     const sec = findHtmlSection(html, job.anchor, conceptAnchors);

@@ -64,9 +64,8 @@
 //
 // Zero dependencies — regex + string checks, stock node ≥ 18.
 
-import { readFileSync, existsSync } from 'node:fs';
-import { join } from 'node:path';
 import { loadContentModel } from './lib/content-model.mjs';
+import { readTopicPage } from './lib/site-files.mjs';
 import { kebabSection } from './lib/topic-shell.mjs';
 
 const argv = process.argv.slice(2);
@@ -330,9 +329,11 @@ let missingAnchor = 0;
 for (const topic of topics) {
   const d = topicData.get(topic);
   if (!d) continue;
-  const page = d.page || `${topic}.html`;
-  const pagePath = join(repoRoot, page);
-  if (!existsSync(pagePath)) {
+  let html;
+  try {
+    html = readTopicPage(repoRoot, topic);
+  } catch (err) {
+    console.log(`audit-worked-examples: ${err.message}`);
     missingPage++;
     continue;
   }
@@ -341,7 +342,6 @@ for (const topic of topics) {
   // boundaries) are sensitive to whitespace and attribute quoting that the
   // node-html-parser round-trip normalizes away, so the model's parsed DOM
   // is unsuitable here. The model still supplies concept enumeration.
-  const html = readFileSync(pagePath, 'utf8');
   for (const c of d.concepts || []) {
     totalConcepts++;
     if (!c.anchor) continue;

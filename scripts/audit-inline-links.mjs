@@ -69,7 +69,7 @@
 //   node scripts/audit-inline-links.mjs --page <topic.html>
 //       Restrict to one page (combine with --fix for a pilot).
 
-import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -93,6 +93,7 @@ import {
 } from './lib/json-block-writer.mjs';
 import { renderDocWithRanges, findRangeAt } from './lib/render-doc.mjs';
 import { MARKUP_FIELDS } from './lib/topic-shell.mjs';
+import { handWrittenPages, topicPages } from './lib/site-files.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const repoRoot = resolve(dirname(__filename), '..');
@@ -203,10 +204,12 @@ if (existsSync(blocklistPath)) {
 // ─────────────────────────────────────────────────────────────────────────
 // Page discovery.
 
+// Topic pages are rendered from their JSON in memory below, so only the
+// hand-written pages are read from disk.
 const SPECIAL = new Set(['index.html', 'topics.html', 'pathway.html']);
 function listTopicPages() {
-  return readdirSync(repoRoot)
-    .filter((f) => f.endsWith('.html') && !SPECIAL.has(f))
+  return [...handWrittenPages(repoRoot), ...topicPages(repoRoot)]
+    .filter((f) => !SPECIAL.has(f))
     .sort();
 }
 
@@ -403,11 +406,10 @@ function contentJsonPath(topic) {
 
 for (const page of pages) {
   const pagePath = join(repoRoot, page);
-  if (!existsSync(pagePath)) continue;
   const pageTopic = topicOfPage(page);
-  const html = readFileSync(pagePath, 'utf8');
-
   const hasJsonSource = existsSync(contentJsonPath(pageTopic));
+  const html = hasJsonSource ? null : readFileSync(pagePath, 'utf8');
+
   let reportHtml = html;
   let reportIsWritable = null; // unused on HTML-direct pages (everything writable)
 
@@ -545,8 +547,6 @@ async function scanForStale(page, html) {
   }
 }
 for (const page of pages) {
-  const pagePath = join(repoRoot, page);
-  if (!existsSync(pagePath)) continue;
   const pageTopic = topicOfPage(page);
   if (existsSync(contentJsonPath(pageTopic))) {
     // JSON-sourced: render the current JSON in-memory so any rename
@@ -556,7 +556,7 @@ for (const page of pages) {
     const { html: rendered } = await renderDocWithRanges(doc);
     await scanForStale(page, rendered);
   } else {
-    await scanForStale(page, readFileSync(pagePath, 'utf8'));
+    await scanForStale(page, readFileSync(join(repoRoot, page), 'utf8'));
   }
 }
 

@@ -26,6 +26,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readTopicPage, topicSlugs } from './lib/site-files.mjs';
 
 // All internal links of the form ./<page>.html[?query][#anchor]. Anchored to a
 // leading `./` so external/CDN links are deliberately skipped (out of scope:
@@ -84,11 +85,25 @@ if (isMain) {
     process.exit(1);
   }
   // Cache id-sets per page so a page linked N times is read + scanned once.
+  // A link to a topic whose page has not been rendered is a missing build,
+  // not a broken link.
+  const topics = new Set(topicSlugs(repoRoot));
   const idCache = new Map();
   const idsFor = (page) => {
     if (idCache.has(page)) return idCache.get(page);
-    const file = join(repoRoot, page);
-    const ids = existsSync(file) ? extractIds(readFileSync(file, 'utf8')) : null;
+    let ids;
+    const slug = page.slice(0, -'.html'.length);
+    if (topics.has(slug)) {
+      try {
+        ids = extractIds(readTopicPage(repoRoot, slug));
+      } catch (e) {
+        console.error(`validate-tour-anchors: ${e.message}`);
+        process.exit(1);
+      }
+    } else {
+      const file = join(repoRoot, page);
+      ids = existsSync(file) ? extractIds(readFileSync(file, 'utf8')) : null;
+    }
     idCache.set(page, ids);
     return ids;
   };

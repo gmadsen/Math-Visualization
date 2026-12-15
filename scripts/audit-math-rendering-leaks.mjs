@@ -56,6 +56,7 @@ import { loadContentModel } from './lib/content-model.mjs';
 import { extractSpans } from './lib/math-spans.mjs';
 import { loadTopicContent, saveTopicContent } from './lib/json-block-writer.mjs';
 import { MARKUP_FIELDS } from './lib/topic-shell.mjs';
+import { allPages } from './lib/site-files.mjs';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const STRICT = process.argv.includes('--strict');
@@ -333,8 +334,8 @@ if (FIX) {
 // (topics AND index/pathway/updates/capstone-story pages). The tokenizer eats
 // `<x` in math identically regardless of page role; the non-topic pages are
 // prose-heavy and otherwise lightly validated.
-for (const file of readdirSync(repoRoot).filter((f) => f.endsWith('.html')).sort()) {
-  const html = readFileSync(join(repoRoot, file), 'utf8');
+for (const { name: file, path } of allPages(repoRoot)) {
+  const html = readFileSync(path, 'utf8');
   // Strip <script>/<style> bodies before the prose scan: inside them the HTML
   // tokenizer is in script/style-data state, so `<` is NOT a tag-open —
   // scanning their JS (full of `i<n` loops, `$`-helpers) would be all FPs.

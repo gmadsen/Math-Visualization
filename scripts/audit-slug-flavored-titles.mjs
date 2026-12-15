@@ -18,9 +18,10 @@
 //
 // Exit 0 if clean, 1 on any hits. Zero dependencies.
 
-import { readFileSync, readdirSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { allPages } from './lib/site-files.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const repoRoot = resolve(dirname(__filename), '..');
@@ -163,12 +164,10 @@ function looksSlugFlavored(title) {
 }
 
 const errors = [];
-const files = readdirSync(repoRoot)
-  .filter((f) => f.endsWith('.html') && !SKIP.has(f))
-  .sort();
+const files = allPages(repoRoot).filter((p) => !SKIP.has(p.name));
 
-for (const f of files) {
-  const html = readFileSync(join(repoRoot, f), 'utf8');
+for (const { name: f, path } of files) {
+  const html = readFileSync(path, 'utf8');
   const titleMatch = html.match(/<title>([^<]+)<\/title>/);
   const h1Match = html.match(/<h1>([^<]+?)(?:\s*<span class="level[^"]*">[^<]*<\/span>)?\s*<\/h1>/);
 

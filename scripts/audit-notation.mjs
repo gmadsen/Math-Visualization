@@ -35,10 +35,11 @@
 //
 // Zero external dependencies.
 
-import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadContentModel } from './lib/content-model.mjs';
+import { allPages } from './lib/site-files.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const repoRoot = resolve(dirname(__filename), '..');
@@ -176,10 +177,9 @@ const sources = []; // { file, text }
 
 // Topic HTMLs.
 const SPECIAL = new Set(['index.html', 'topics.html', 'pathway.html', 'progress.html']);
-for (const f of readdirSync(repoRoot).sort()) {
-  if (!f.endsWith('.html')) continue;
+for (const { name: f, path } of allPages(repoRoot)) {
   if (SPECIAL.has(f)) continue;
-  sources.push({ file: f, text: readFileSync(join(repoRoot, f), 'utf8') });
+  sources.push({ file: f, text: readFileSync(path, 'utf8') });
 }
 // Include index.html, topics.html and pathway.html too — they have no KaTeX, but if
 // they ever grow some we want to catch it. Scanning costs nothing.

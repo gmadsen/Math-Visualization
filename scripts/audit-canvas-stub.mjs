@@ -15,6 +15,7 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, resolve, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { allPages } from './lib/site-files.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const repoRoot = resolve(dirname(__filename), '..');
@@ -78,9 +79,7 @@ const files = [];
 walk(join(repoRoot, 'widgets'), files);
 walk(join(repoRoot, 'js'), files);
 walk(join(repoRoot, 'content'), files);
-for (const e of readdirSync(repoRoot, { withFileTypes: true })) {
-  if (e.isFile() && e.name.endsWith('.html')) files.push(join(repoRoot, e.name));
-}
+for (const page of allPages(repoRoot)) files.push(page.path);
 
 // ----- Scan each file for getContext('2d') sites -----
 //

@@ -49,6 +49,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { loadContentModel } from './lib/content-model.mjs';
+import { readTopicPage } from './lib/site-files.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const repoRoot = resolve(dirname(__filename), '..');
@@ -459,8 +460,7 @@ let pagesWithStatic = 0;
 const perPage = []; // { file, interactive, static, widgets: [{...}] }
 
 for (const file of htmlFiles) {
-  const abs = join(repoRoot, file);
-  const html = readFileSync(abs, 'utf8');
+  const html = readTopicPage(repoRoot, file.slice(0, -'.html'.length));
   const results = classifyPage(html, file);
   const interactiveN = results.filter((r) => r.interactive).length;
   const staticN = results.length - interactiveN;

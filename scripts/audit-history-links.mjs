@@ -20,6 +20,7 @@ import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadContentModel } from './lib/content-model.mjs';
+import { allPages } from './lib/site-files.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -52,10 +53,10 @@ function loadHistory() {
 function loadTopicAnchors() {
   // Map: slug → Set<id>
   const anchorsBySlug = new Map();
-  const slugs = readdirSync(REPO).filter(f => f.endsWith('.html')).map(f => f.slice(0, -5));
-  for (const slug of slugs) {
+  for (const { name, path } of allPages(REPO)) {
+    const slug = name.slice(0, -5);
     try {
-      const html = readFileSync(join(REPO, slug + '.html'), 'utf8');
+      const html = readFileSync(path, 'utf8');
       const ids = new Set();
       const re = /id="([^"]+)"/g;
       let m;

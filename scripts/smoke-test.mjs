@@ -23,6 +23,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadContentModel } from './lib/content-model.mjs';
+import { allPages } from './lib/site-files.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const repoRoot = resolve(dirname(__filename), '..');
@@ -113,19 +114,21 @@ for (const [id, owner] of model.ownerOf) conceptOwnerById.set(id, owner.topic);
 
 // Cross-cutting: any file that renders in-browser or in GitHub's markdown viewer
 // can be silently broken by NUL-byte padding. Scan the non-topic files up front.
-const allRenderedFiles = readdirSync(repoRoot)
-  .filter((f) => f.endsWith('.html') || f.endsWith('.md'));
-for (const f of allRenderedFiles) {
-  const raw = readFileSync(join(repoRoot, f));
+const pages = allPages(repoRoot);
+const allRenderedFiles = [
+  ...pages,
+  ...readdirSync(repoRoot).filter((f) => f.endsWith('.md')).map((name) => ({ name, path: join(repoRoot, name) })),
+].sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+for (const { name: f, path } of allRenderedFiles) {
+  const raw = readFileSync(path);
   const nuls = raw.reduce((n, b) => (b === 0 ? n + 1 : n), 0);
   if (nuls > 0) push(errors, f, `file contains ${nuls} NUL byte(s) — breaks rendering`);
 }
 
-// List .html files in repo root, excluding SPECIAL. Not all of these are
+// Every page at the root, excluding SPECIAL. Not all of these are
 // registered topics (capstone-*.html, review.html, etc. aren't in the model).
-const htmlFiles = readdirSync(repoRoot)
-  .filter((f) => f.endsWith('.html') && !SPECIAL.has(f))
-  .sort();
+const checkedPages = pages.filter((p) => !SPECIAL.has(p.name));
+const htmlFiles = checkedPages.map((p) => p.name);
 
 if (htmlFiles.length === 0) {
   console.log('smoke-test: no topic HTML files found.');
@@ -134,9 +137,8 @@ if (htmlFiles.length === 0) {
 
 const pagesWithIssues = [];
 
-for (const file of htmlFiles) {
+for (const { name: file, path: abs } of checkedPages) {
   const topic = file.replace(/\.html$/, '');
-  const abs = join(repoRoot, file);
   // Must read raw HTML: model's DOM-parsed `html.toString()` loses self-
   // closing slashes and would mask our regex-level structural checks.
   const html = read(abs);

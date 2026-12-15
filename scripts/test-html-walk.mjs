@@ -13,12 +13,12 @@
 //      If either ever gets parsed cleanly upstream, the test still passes
 //      (success is "section is reachable", not "fallback fired").
 
-import { readFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { matchClose, balancedRange, sectionNestingError } from './lib/html-walk.mjs';
 import { parseTopicHtmlSafe, recoverDroppedNodes } from './lib/audit-utils.mjs';
+import { readTopicPage } from './lib/site-files.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const repoRoot = resolve(dirname(__filename), '..');
@@ -242,8 +242,8 @@ function check(name, cond, detail) {
 // ─────────────────────────────────────────────────────────────────────────
 // parseTopicHtmlSafe — corpus regression on the two known-fragile sections.
 
-const ADVANCED_HTML = readFileSync(join(repoRoot, 'advanced-complex-analysis.html'), 'utf8');
-const MODEL_HTML = readFileSync(join(repoRoot, 'model-theory-basics.html'), 'utf8');
+const ADVANCED_HTML = readTopicPage(repoRoot, 'advanced-complex-analysis');
+const MODEL_HTML = readTopicPage(repoRoot, 'model-theory-basics');
 
 const parseOpts = {
   blockTextElements: { script: true, noscript: true, style: true, pre: true },

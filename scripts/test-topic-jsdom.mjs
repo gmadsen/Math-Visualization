@@ -32,10 +32,11 @@
 
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { availableParallelism, freemem, totalmem } from 'node:os';
+import { allPages } from './lib/site-files.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const scriptsDir = dirname(__filename);
@@ -105,9 +106,7 @@ const isDriver = !isWorker && !userInvokedOnly;
 const RUN_EXTRAS = !isWorker || process.env.TOPIC_JSDOM_RUN_EXTRAS === '1';
 
 if (isDriver) {
-  const allFiles = readdirSync(repoRoot)
-    .filter((f) => f.endsWith('.html') && !SKIP.has(f))
-    .sort();
+  const allFiles = allPages(repoRoot).map((p) => p.name).filter((f) => !SKIP.has(f));
   // Each jsdom worker peaks around 1.2 GiB resident during the heaviest
   // topic boots (mindmap suite + KaTeX-stubbed re-renders). On an 8-CPU /
   // 8-GiB-RAM machine the historic default of 8 parallel workers OOMs the
@@ -190,10 +189,9 @@ if (isDriver) {
   }
 }
 
-const htmlFiles = readdirSync(repoRoot)
-  .filter((f) => f.endsWith('.html') && !SKIP.has(f))
-  .filter((f) => !onlySet || onlySet.has(f.replace(/\.html$/, '')))
-  .sort();
+const htmlFiles = allPages(repoRoot)
+  .filter((p) => !SKIP.has(p.name))
+  .filter((p) => !onlySet || onlySet.has(p.name.replace(/\.html$/, '')));
 
 if (htmlFiles.length === 0 && !RUN_EXTRAS) {
   // Worker bucket can be empty when N > number-of-html-files; that's fine.
@@ -249,10 +247,9 @@ function rawDelimiterCount(text) {
   return m ? m.length : 0;
 }
 
-for (const file of htmlFiles) {
+for (const { name: file, path: abs } of htmlFiles) {
   describe(`topic jsdom: ${file}`, () => {
     test('boots without script errors and exposes expected hooks', async () => {
-      const abs = join(repoRoot, file);
       const html = readFileSync(abs, 'utf8');
       const inlined = inlineLocalScripts(html);
 
