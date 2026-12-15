@@ -1,5 +1,5 @@
 // ABOUTME: Rewrites KaTeX's MathML so it survives HTML parsing: a token element (mi, mo, mn, ms, mtext) that holds
-// ABOUTME: elements becomes an mrow. Shared by the app's build-time typesetting and the katex-mathml gate.
+// ABOUTME: elements becomes an mrow, or one operator. Shared by the app's build-time typesetting and the katex-mathml gate.
 //
 // Why: KaTeX writes some constructs with elements inside a token element —
 // `\varprojlim` as <mi><munder>…</munder></mi>, `\bmod` as <mo><mrow>…</mrow></mo>,
@@ -10,13 +10,17 @@
 // HTML namespace. The visible maths is unaffected; a screen reader loses the
 // formula's structure there.
 //
-// The rewrite renames such a token to <mrow>, keeping its children and the
-// attributes an mrow takes. A token's content model is text, so what its own
-// attributes mean (an operator's spacing and stretching, an identifier's
-// variant) applies to its text, and a token holding elements has none; the
-// meaning lives in the children, which are kept whole. This is also how
-// MathJax writes a TeX atom (`\mathop{…}`, `\mathbin{…}`): an <mrow> around
-// its contents.
+// Two rewrites, by what the nesting means:
+// - An <mo> holding only upright text tokens (`\bmod`'s m, o, d; `\ulcorner`'s
+//   ⌜; `\mathop{\mathrm{colim}}`) is one operator spelled by that text: it
+//   becomes <mo> with the text and its own attributes, so `mod` keeps the
+//   spacing Firefox gives it today and is read as one word. Upright only, as
+//   an <mo> draws its text upright; an italic <mi> inside stays an <mi>.
+// - Any other token holding elements becomes an <mrow> with its children
+//   whole and the attributes an mrow takes: the meaning lives in the children
+//   (`\varprojlim`'s <munder>), and a token's own attributes describe its text,
+//   which it does not have. This is also how MathJax writes a TeX atom
+//   (`\mathop{…}`, `\mathbin{…}`): an <mrow> around its contents.
 //
 // Tag scanner, not a DOM: KaTeX's markup is regular (escaped text, no
 // comments, quoted attributes) and this runs once per formula in the gate.
@@ -28,6 +32,9 @@ const TAG_RE = /<(\/?)([a-zA-Z][\w-]*)([^>]*?)(\/?)>/g;
 // The attributes an <mrow> takes (MathML Core's global ones): what a token's
 // attributes keep when it becomes an mrow.
 const MROW_ATTR_RE = /\s(?:class|dir|displaystyle|id|mathbackground|mathcolor|mathsize|scriptlevel|style)="[^"]*"/g;
+// Text tokens drawn upright, with no attributes but that: what an operator
+// spelled in letters holds (after one wrapping <mrow> is taken off).
+const UPRIGHT_TEXT_RE = /^(?:<mi mathvariant="normal">[^<]*<\/mi>|<(mo|mn|mtext)>[^<]*<\/\1>)+$/;
 // A token holds an element exactly when the next tag after its open tag opens
 // one (only text can come between). The quick test that skips the walk for
 // nearly every formula; a match outside <math> only costs the walk.
@@ -43,15 +50,21 @@ export function nestedTokens(html) {
   return found;
 }
 
-/** `html` with every token element that holds elements, inside <math>, renamed to <mrow>. */
+/** `html` with every token element that holds elements, inside <math>, rewritten as one operator or an <mrow>. */
 export function unnestTokenElements(html) {
   if (!HOLDS_ELEMENT_RE.test(html)) return html;
   return html.replace(MATH_RE, (math) => {
-    // Splice from the end, so earlier offsets stay valid.
-    const edits = tokenHolders(math).flatMap((t) => [
-      { at: t.open, text: `<mrow${(t.attrs.match(MROW_ATTR_RE) || []).join('')}>` },
-      { at: t.close, text: '</mrow>' },
-    ]).sort((a, b) => b.at[0] - a.at[0]);
+    const edits = tokenHolders(math).flatMap((t) => {
+      const content = math.slice(t.open[1], t.close[0]);
+      // Holds only text tokens, so no other holder lies inside this edit.
+      if (t.name === 'mo' && UPRIGHT_TEXT_RE.test(content.replace(/^<mrow>([\s\S]*)<\/mrow>$/, '$1'))) {
+        return [{ at: [t.open[0], t.close[1]], text: `<mo${t.attrs}>${content.replace(/<[^>]*>/g, '')}</mo>` }];
+      }
+      return [
+        { at: t.open, text: `<mrow${(t.attrs.match(MROW_ATTR_RE) || []).join('')}>` },
+        { at: t.close, text: '</mrow>' },
+      ];
+    }).sort((a, b) => b.at[0] - a.at[0]); // spliced from the end, so earlier offsets stay valid
     let out = math;
     for (const { at: [start, end], text } of edits) out = out.slice(0, start) + text + out.slice(end);
     return out;

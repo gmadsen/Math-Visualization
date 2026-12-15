@@ -80,7 +80,16 @@ eq('\\varprojlim: the token wrapper becomes an mrow, its token-only attributes d
   unnestTokenElements(render('\\varprojlim A')).replace(/^.*?<semantics>|<annotation.*$/g, ''),
   '<mrow><mrow><munder accentunder="true"><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">i</mi>'
   + '<mi mathvariant="normal">m</mi></mrow><mo stretchy="true">←</mo></munder></mrow><mo>⁡</mo><mi>A</mi></mrow>');
-eq('\\bmod: lspace and rspace go with the token', /<mrow><mrow><mi mathvariant="normal">m<\/mi>/.test(unnestTokenElements(render('a\\bmod b'))), true);
+// An operator spelled in upright letters is one operator with that text, its
+// spacing kept; anything else inside an <mo> keeps its own structure.
+const body = (tex, macros) => unnestTokenElements(render(tex, macros)).replace(/^.*?<semantics>|<annotation.*$/g, '');
+eq('\\bmod: one operator, spacing kept', body('a\\bmod b'),
+  '<mrow><mi>a</mi><mtext>\u200a</mtext><mo lspace="0.22em" rspace="0.22em">mod</mo><mtext>\u200a</mtext><mi>b</mi></mrow>');
+eq('\\mathop{\\mathrm{colim}}: one operator', body('\\mathop{\\mathrm{colim}}_i F'), '<mrow><msub><mo>colim</mo><mi>i</mi></msub><mi>F</mi></mrow>');
+eq('\\ulcorner: one operator', body('\\ulcorner M'), '<mrow><mo>⌜</mo><mi>M</mi></mrow>');
+eq('\\stackrel: the stacked = is one operator, the stack an mrow', body('\\stackrel{?}{=}'),
+  '<mrow><mrow><mover><mo>=</mo><mo stretchy="false" lspace="0em" rspace="0em">?</mo></mover></mrow></mrow>');
+eq('an italic identifier in an <mo> stays an identifier', /<mrow><mi>γ<\/mi><\/mrow>/.test(body('\\dddot\\gamma', DDDOT)), true);
 eq('an attribute an mrow takes is kept', unnestTokenElements('<math><mo mathcolor="red" stretchy="false"><mi>x</mi></mo></math>'),
   '<math><mrow mathcolor="red"><mi>x</mi></mrow></math>');
 for (const tex of ['\\int_0^1 x\\,dx', 'a < b \\text{ and } \\mathrm{Hom}(A,B)', '\\sum_{i=1}^n \\binom{n}{i} x^i', '\\lim_{n\\to\\infty} a_n']) {
