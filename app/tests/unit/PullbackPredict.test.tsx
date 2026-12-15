@@ -21,7 +21,7 @@ const params: PullbackParams = {
 const tex = Object.fromEntries(texSources(params).map((s) => [s, katex.renderToString(s, { throwOnError: true })]));
 
 function setup() {
-  const outcomes: Array<{ kind: string; item: string; outcome: string }> = [];
+  const outcomes: Array<{ kind: string; widget: string; item: string; outcome: string }> = [];
   const user = userEvent.setup();
   const view = render(<PullbackPredict params={params} tex={tex} />);
   view.container.addEventListener('mv:outcome', (e) => outcomes.push((e as CustomEvent).detail));
@@ -51,7 +51,7 @@ describe('PullbackPredict', () => {
     expect(within(choice(4)).getByText('✓ answer')).toBeTruthy();
     expect(litCells(view.container)).toBe(4);
     expect(screen.getByText('4 pairs')).toBeTruthy();
-    expect(outcomes).toEqual([{ kind: 'prediction', item: 'w-pb-island', outcome: 'wrong' }]);
+    expect(outcomes).toEqual([{ kind: 'prediction', widget: 'w-pb-island', item: 'w-pb-island', outcome: 'wrong' }]);
   });
 
   it('after editing f by tapping, a right prediction holds and reports a correct outcome', async () => {
@@ -64,7 +64,7 @@ describe('PullbackPredict', () => {
     await user.click(screen.getByRole('button', { name: 'check my prediction' }));
     expect(screen.getByText('Your prediction holds.')).toBeTruthy();
     expect(litCells(view.container)).toBe(3);
-    expect(outcomes).toEqual([{ kind: 'prediction', item: 'w-pb-island', outcome: 'correct' }]);
+    expect(outcomes).toEqual([{ kind: 'prediction', widget: 'w-pb-island', item: 'w-pb-island', outcome: 'correct' }]);
   });
 
   it('ask again hides the grid and clears the pick; just show me reveals without a commitment', async () => {
