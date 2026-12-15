@@ -1,5 +1,5 @@
-// ABOUTME: Builds everything a topic page needs at build time from the content collections, reusing the existing
-// ABOUTME: site's renderer (scripts/lib) for the legacy widget blocks, the auto-TOC, the macros and the script list.
+// ABOUTME: Builds a topic page from the content collections through the existing site's own renderer: the template's
+// ABOUTME: head and body (scripts/lib/topic-shell.mjs via render-doc.mjs), its maths typeset, split where islands go.
 import { getEntry } from 'astro:content';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -14,22 +14,14 @@ async function importRepo<T>(rel: string): Promise<T> {
   return import(/* @vite-ignore */ pathToFileURL(join(repoRoot, rel)).href) as Promise<T>;
 }
 
-interface Runtime { file: string; global: string; re: RegExp; css: string | null }
-interface ShellContext {
-  sectionOf: Map<string, string>;
-  toursOf: Map<string, Array<{ id: string; title: string }>>;
-  widgetRuntimes: Runtime[];
-}
-interface ShellModule {
-  loadShellContext(root: string): ShellContext;
-  renderToc(doc: unknown): string;
-  topicMacros(doc: unknown): Record<string, string>;
-  MARKUP_FIELDS: string[];
-}
-interface BlockRange { kind: 'block'; sectionIdx: number; blockIdx: number; render: string }
+type BodyPart = { kind: 'shell' | 'field'; content: string } | { kind: 'sections' };
+interface BlockRange { sectionIdx: number; blockIdx: number; render: string }
 interface RenderDocModule {
-  renderDocWithRanges(doc: unknown): Promise<{ ranges: Array<BlockRange | { kind: 'shell' | 'field' }> }>;
+  renderDocPage(doc: unknown, opts: { katex: string }): Promise<{
+    head: string; section: string; body: BodyPart[]; blocks: BlockRange[];
+  }>;
 }
+interface ShellModule { topicMacros(doc: unknown): Record<string, string> }
 
 /** Where an island goes: right after the widget block with this id. */
 export const ISLAND_MARK = (widgetId: string) => `<!--mv-island:${widgetId}-->`;
@@ -40,22 +32,16 @@ const LEGACY_LABEL = (widgetId: string) =>
   + `its script from the content JSON run unchanged on the page-global helpers.</p>`;
 
 export interface TopicPage {
-  slug: string;
-  title: string;
-  dataSection: string;
-  heroHtml: string;
-  /** The typeset sections, split at each island mark: html[0], island 0, html[1], … */
-  sectionsHtml: string[];
+  /** The contents of <head>, as the template writes them. */
+  head: string;
+  /** The <body>'s data-section. */
+  section: string;
+  /** The contents of <body>, typeset, split at each island mark: html[0], island 0, html[1], … */
+  bodyHtml: string[];
   islandOrder: string[];
-  tocHtml: string;
-  nav: Array<[string, string]>;
   macros: Record<string, string>;
-  runtimes: Array<{ file: string; css: string | null }>;
-  needs3d: boolean;
-  tours: Array<{ id: string; title: string }> | null;
   /** Section id → the concept whose quiz closes it (for recording widget outcomes). */
   sectionConcept: Record<string, string>;
-  conceptTitles: Record<string, string>;
   widgetParams: Record<string, Record<string, unknown>>;
 }
 
@@ -65,46 +51,39 @@ export async function loadTopic(slug: string, islandsAfter: string[] = []): Prom
   if (!entry || !conceptsEntry) throw new Error(`topic ${slug}: no content or concepts entry`);
   const doc = entry.data;
 
-  const shell = await importRepo<ShellModule>('scripts/lib/topic-shell.mjs');
-  const { renderDocWithRanges } = await importRepo<RenderDocModule>('scripts/lib/render-doc.mjs');
-  const { SITE_BAR } = await importRepo<{ SITE_BAR: Array<[string, string]> }>('scripts/lib/site-nav.mjs');
-  const ctx = shell.loadShellContext(repoRoot);
+  const { renderDocPage } = await importRepo<RenderDocModule>('scripts/lib/render-doc.mjs');
+  const { topicMacros } = await importRepo<ShellModule>('scripts/lib/topic-shell.mjs');
+  // KaTeX is served by this site (scripts/sync-legacy-assets.mjs), not the CDN.
+  const page = await renderDocPage(doc, { katex: './vendor/katex' });
+  const macros = topicMacros(doc);
 
   const widgetParams: Record<string, Record<string, unknown>> = {};
   for (const s of doc.sections) {
     for (const b of s.blocks) if (b.type === 'widget') widgetParams[String(b.params.widgetId)] = b.params;
   }
 
-  const { ranges } = await renderDocWithRanges(doc);
-  const blocks = ranges.filter((r): r is BlockRange => r.kind === 'block');
-  const rendered = blocks.map((r) => {
+  const sections = page.blocks.map((r) => {
     const block = doc.sections[r.sectionIdx].blocks[r.blockIdx];
     const id = block.type === 'widget' ? String(block.params.widgetId) : null;
     return id && islandsAfter.includes(id) ? LEGACY_LABEL(id) + r.render + ISLAND_MARK(id) : r.render;
   }).join('');
+  const body = page.body.map((p) => (p.kind === 'sections' ? sections : p.content)).join('');
 
-  // Which runtimes and helpers the page loads is decided the way the template
-  // decides it: by scanning everything in <body> a script could live in.
-  const bodyText = [doc.helpers, rendered, ...shell.MARKUP_FIELDS.map((f) => (doc as Record<string, unknown>)[f])].join('\n');
-  const macros = shell.topicMacros(doc);
-
-  // One typesetting pass over all sections, so the parser sees whole
-  // <section> elements; the island marks are comments and survive it.
-  const typeset = typesetHtml(rendered, macros);
-  const sectionsHtml: string[] = [];
+  // One typesetting pass over the whole body, so the parser sees the tree the
+  // browser builds and every formula the runtime pass would find, the bar's
+  // section links included; scripts are left alone and the island marks are
+  // comments, which survive it.
+  const bodyHtml: string[] = [];
   const islandOrder: string[] = [];
-  let rest = typeset;
+  let rest = typesetHtml(body, macros);
   for (const id of islandsAfter) {
     const at = rest.indexOf(ISLAND_MARK(id));
     if (at < 0) throw new Error(`topic ${slug}: no widget ${id} to put an island after`);
-    sectionsHtml.push(rest.slice(0, at));
+    bodyHtml.push(rest.slice(0, at));
     islandOrder.push(id);
     rest = rest.slice(at + ISLAND_MARK(id).length);
   }
-  sectionsHtml.push(rest);
-
-  const dataSection = ctx.sectionOf.get(slug);
-  if (!dataSection) throw new Error(`topic ${slug}: not listed in concepts/sections.json`);
+  bodyHtml.push(rest);
 
   const anchors = new Map(conceptsEntry.data.concepts.map((c) => [c.anchor, c.id]));
   const sectionConcept: Record<string, string> = {};
@@ -115,21 +94,5 @@ export async function loadTopic(slug: string, islandsAfter: string[] = []): Prom
     if (owner) { for (const p of pending) sectionConcept[p] = owner; pending = []; }
   }
 
-  return {
-    slug,
-    title: doc.title,
-    dataSection,
-    heroHtml: typesetHtml(doc.hero, macros),
-    sectionsHtml,
-    islandOrder,
-    tocHtml: shell.renderToc(doc),
-    nav: SITE_BAR,
-    macros,
-    runtimes: ctx.widgetRuntimes.filter((r) => r.re.test(bodyText)).map(({ file, css }) => ({ file, css })),
-    needs3d: /\bmake3DDraggable\b/.test(bodyText),
-    tours: ctx.toursOf.get(`${slug}.html`) || null,
-    sectionConcept,
-    conceptTitles: Object.fromEntries(conceptsEntry.data.concepts.map((c) => [c.id, c.title])),
-    widgetParams,
-  };
+  return { head: page.head, section: page.section, bodyHtml, islandOrder, macros, sectionConcept, widgetParams };
 }

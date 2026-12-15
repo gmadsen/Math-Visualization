@@ -6,15 +6,17 @@ ENV ASTRO_TELEMETRY_DISABLED=1 MV_REPO_ROOT=/repo
 WORKDIR /repo/app
 COPY app/package.json app/package-lock.json ./
 RUN npm ci --no-audit --no-fund
-# What the build reads from the repo: the content files, the existing
+# What the build reads from the repo: the content files and their schema, the existing
 # renderer and widget registry it reuses, the legacy runtime it copies, and
-# two build outputs of the existing pipeline (the concept bundle and this
-# page's changelog, which needs git history and so is made on the host).
+# build outputs of the existing pipeline (the concept bundle and every
+# topic's changelog, which needs git history and so is made on the host).
 COPY content /repo/content
 COPY concepts /repo/concepts
 COPY quizzes /repo/quizzes
+COPY schemas/topic-content.schema.json /repo/schemas/
 COPY css /repo/css
 COPY js /repo/js
+COPY fonts /repo/fonts
 COPY widgets /repo/widgets
 COPY scripts/lib /repo/scripts/lib
 COPY scripts/build-tours-data.mjs /repo/scripts/

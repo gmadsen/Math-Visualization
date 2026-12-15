@@ -1,4 +1,4 @@
-// ABOUTME: Browser tests of the built category-theory page in its static form (no service): clean in three themes
+// ABOUTME: Browser tests of the built category-theory page in its static form (no service): the template's shell, clean in three themes
 // ABOUTME: with readable text, all 14 legacy widgets start, two legacy widgets driven, the island driven wrong then right.
 import { expect, test, type Page } from '@playwright/test';
 import { readabilityReport } from '../../../scripts/lib/contrast-check.mjs';
@@ -44,7 +44,21 @@ test('renders with no errors and readable text in the dark, light and high-contr
   expect(problems).toEqual([]);
 });
 
-test('maths is typeset in the HTML itself, before any script runs', async ({ browser }) => {
+test('carries the topic pages\' own shell: bar, contents rail, page opening and page end', async ({ page }) => {
+  const problems = await open(page);
+  await expect(page.locator('nav.toc .sidetoc-drawer-toggle')).toHaveText('Contents');
+  await expect(page.locator('nav.toc form.bar-search input[type="search"]')).toHaveCount(1);
+  await expect(page.locator('nav.toc .mv-reader-menu')).not.toBeEmpty();
+  await expect(page.locator('#sidetoc-aside a[href="#cat"]')).toHaveCount(1);
+  await expect(page.locator('main > p.page-field a')).toHaveText('Algebra & homological');
+  await expect(page.locator('main > .page-context #mv-lineage-mount')).toHaveCount(1);
+  await expect(page.locator('main > .page-context .tours-featured')).toHaveCount(1);
+  await expect(page.locator('footer.page-end details.changelog')).toHaveCount(1);
+  expect(await page.evaluate(() => document.body.dataset.section)).toBe('algebra-and-homological');
+  expect(problems).toEqual([]);
+});
+
+test('maths is typeset in the HTML itself, before any script runs',async ({ browser }) => {
   const ctx = await browser.newContext({ javaScriptEnabled: false });
   const page = await ctx.newPage();
   await page.goto(URL);

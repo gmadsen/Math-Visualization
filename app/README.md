@@ -1,22 +1,27 @@
 # app/: the web-app prototype's site (Astro)
 
-A **prototype slice**, built to judge a proposed stack by, not the start of a migration. It builds one topic page,
-`category-theory`, with Astro from the repository's own content files (`content/`, `concepts/`, `quizzes/`, read in
+A **prototype**, built to judge a proposed stack by and to prepare the cutover, not a migration of its own. It builds
+every topic page (211) with Astro from the repository's own content files (`content/`, `concepts/`, `quizzes/`, read in
 place through content collections, never copied), plus a "Your record" page for the one live feature (the reader's
 history, held by [`../service`](../service/README.md)). Terms (static site, web app, service, live feature) and rules
 A1–A7 are in [`docs/design-principles.md`](../docs/design-principles.md).
 
-What is on the page:
+What is on a page:
 
-- Hero, sections, top nav and sidebar of sections, quizzes and the changelog footer, in the notebook's existing look
-  (`css/` reused as it is; dark, light and high-contrast themes).
-- **Maths typeset at build time**: KaTeX's own auto-render runs over the page in jsdom during the build
+- **The topic pages' own shell, from the same source**: `src/lib/topic.ts` asks `scripts/lib/render-doc.mjs`
+  (`renderDocPage()`) for the page as `scripts/lib/topic-shell.mjs` renders it for today's site (`shellPage()`: the
+  contents of `<head>`, the body's `data-section`, and the body: top bar, contents rail, page opening with field,
+  "Builds on" / "Leads to" and guided tours, the sections, quiz start-up, page end with the changelog), and
+  `src/pages/[slug].astro` puts those pieces in its own `<head>` and `<body>` (so Astro still bundles the app's own
+  scripts). The only option that differs is where KaTeX is loaded from. No shell markup is written in `app/`.
+  `scripts/visual-snapshot.mjs capture --root app/dist --browser firefox` against today's pages compares the two.
+- **Maths typeset at build time**: KaTeX's own auto-render runs over the whole body in jsdom during the build
   (`src/lib/katex-ssr.ts`), so text is readable before any script runs. The runtime pass stays, for what widget
   scripts and quizzes write after load. KaTeX is served from this site, not a CDN.
-- **The 14 legacy widgets run unchanged**: their markup comes from the existing registry renderers
+- **The legacy widgets run unchanged** (all 14 on `category-theory` are tested): their markup comes from the existing registry renderers
   (`widgets/<slug>/index.mjs`, through `scripts/lib/render-doc.mjs`) and their scripts run on the existing page-global
   helpers and runtimes (`js/page-helpers.js`, `js/widget-teach.js`, …), copied into the build as they are.
-- **One widget rebuilt as a React island**, `w-pb` ("Pullback in Set: predict its size"), shown right after the legacy
+- **One widget rebuilt as a React island** on `category-theory`, `w-pb` ("Pullback in Set: predict its size"), shown right after the legacy
   version, both labelled. Logic in `src/islands/pullback/pullback.ts` (framework-free), component in
   `PullbackPredict.tsx`, build-time params validation in `params.ts`. Its maths is pre-typeset at build time, so the
   island ships no KaTeX. Outcomes leave the island as a DOM event (`mv:outcome`), so nothing outside it knows it is React.
@@ -35,7 +40,7 @@ was installed for the user only, without touching the system: the official tarba
 export PATH=~/.local/opt/node-v26.15.0-linux-x64/bin:$PATH   # fish: set -x PATH ~/.local/opt/node-v26.15.0-linux-x64/bin $PATH
 ```
 
-The build also reads two outputs of the existing pipeline (the concept bundle and this page's changelog), so run the
+The build also reads outputs of the existing pipeline (the concept bundle and every topic's changelog), so run the
 repo's own setup once: `npm ci --prefix scripts && node scripts/rebuild.mjs --build-outputs` at the repo root.
 
 ## Build and run
@@ -70,8 +75,15 @@ database, and stop them by pid.
 
 ## What is prototype-grade
 
-- One page. The `topics` collection and `[slug].astro` route are general, but only `category-theory` is matched.
-- Two schemas for one shape: the zod schema in `src/content.config.ts` mirrors `schemas/topic-content.schema.json`.
+- Not the deployed site: the topic pages are built here only to compare them with today's; the cutover (PLAN.md § Web
+  app) decides where the built pages go. A full build takes about a minute and `dist/` is about 93 MB (maths typeset
+  into the HTML). The links in the top bar to the hand-written pages (home, all topics, search, …) lead nowhere here:
+  the prototype builds only topic pages and its own index and record pages.
+- One schema for a topic's shape: `src/content.config.ts` checks every `content/<topic>.json` against
+  `schemas/topic-content.schema.json` itself, with Ajv (`ajv` 8.20.0, the validator the repo's own `validate-schema.mjs`
+  uses), not a zod copy. Its TypeScript type, `TopicDoc`, names only the fields the app reads (section ids, widget
+  blocks' params); the renderer in `scripts/lib` reads the rest. The concept and quiz collections still have small
+  zod envelopes of their own.
 - The island's sets and maps are in `w-pb.setup.json`, because the legacy widget keeps them inside its script; a real
   migration would move them into the content block's params.
 - **`file://` does not fully work**: Chromium refuses ES-module scripts from `file://`, and Astro's islands and bundled

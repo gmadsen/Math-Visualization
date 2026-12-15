@@ -132,6 +132,7 @@ const STEPS = [
   { name: 'built-site-unit', script: 'test-validate-built-site.mjs', fix: false },
   { name: 'a11y-unit',  script: 'test-audit-accessibility.mjs', fix: false },
   { name: 'figure-a11y-unit', script: 'test-figure-a11y.mjs', fix: false },
+  { name: 'topic-shell-unit', script: 'test-topic-shell.mjs', fix: false },
   { name: 'theme-literals-unit', script: 'test-theme-literals.mjs', fix: false },
   { name: 'slider-svg-2d-unit', script: 'test-slider-svg-2d.mjs', fix: false },
   { name: 'inline-links-detect-unit', script: 'test-inline-links-detect.mjs', fix: false },
