@@ -2,8 +2,10 @@
 // ABOUTME: queues them locally, sends them when the service is reachable, and keeps the A6 service mark current.
 //
 // Static first (A1, A2): nothing here blocks or replaces page content. With
-// no service the page is the static site, plus a local queue that is sent
-// later. Conflicts: events are immutable facts with ids made here, so a
+// the service unreachable the page is the static site, plus a local queue
+// that is sent later. On a site that has no service at all (its status.json
+// says so: the public static site) there is nothing to wait for: the client
+// asks once, then neither asks again nor queues. Conflicts: events are immutable facts with ids made here, so a
 // resend is recognised by the service (duplicates, not rows) and there is
 // nothing to merge. Mastery flows both ways as a union: local mastery
 // produces events; mastery the service holds and this browser lacks is
@@ -70,34 +72,50 @@ function writeQueue(q: HistoryEvent[]): void {
 
 let state: ServiceState = 'static';
 let flushing = false;
+// What status.json says: the web app's front answers 'connected' or
+// 'unreachable'; 'absent' is the static build's own file, a site with no
+// service, where an event would wait in the queue for ever.
+export type ServiceStatus = 'connected' | 'unreachable' | 'absent';
+let status: ServiceStatus | null = null; // null until the first answer
+let poll: ReturnType<typeof setInterval> | undefined;
 
-function setState(next: ServiceState): void {
-  if (next === state) return;
-  state = next;
-  for (const mark of document.querySelectorAll<HTMLElement>('.mv-service-mark')) {
-    mark.dataset.state = next;
-    mark.textContent = next;
-    mark.title = next === 'connected'
-      ? 'Connected to your own service: what you do here is recorded there. Open your record.'
-      : 'Static site: nothing is sent anywhere. Your record page explains more.';
+function setStatus(next: ServiceStatus): void {
+  if (next === status) return;
+  status = next;
+  const nextState: ServiceState = next === 'connected' ? 'connected' : 'static';
+  if (nextState !== state) {
+    state = nextState;
+    for (const mark of document.querySelectorAll<HTMLElement>('.mv-service-mark')) {
+      mark.dataset.state = state;
+      mark.textContent = state;
+      mark.title = state === 'connected'
+        ? 'Connected to your own service: what you do here is recorded there. Open your record.'
+        : 'Static site: nothing is sent anywhere. Your record page explains more.';
+    }
   }
-  document.dispatchEvent(new CustomEvent('mv:service', { detail: { state: next } }));
+  document.dispatchEvent(new CustomEvent('mv:service', { detail: { state, status } }));
 }
 
 export function serviceState(): ServiceState {
   return state;
 }
 
-async function probe(): Promise<ServiceState> {
+/** What the last probe found; null before the first one answers. */
+export function serviceStatus(): ServiceStatus | null {
+  return status;
+}
+
+async function probe(): Promise<ServiceStatus> {
   // A file:// page has no service, and fetching a file: URL logs an error.
-  if (location.protocol === 'file:') return 'static';
+  if (location.protocol === 'file:') return 'absent';
   try {
     const r = await fetch(statusUrl(), { cache: 'no-store' });
-    if (!r.ok) return 'static';
+    // No status file is a site without a service; any other failure may pass.
+    if (!r.ok) return r.status === 404 ? 'absent' : 'unreachable';
     const body = (await r.json()) as { service?: string };
-    return body.service === 'connected' ? 'connected' : 'static';
+    return body.service === 'connected' || body.service === 'unreachable' ? body.service : 'absent';
   } catch {
-    return 'static';
+    return 'unreachable';
   }
 }
 
@@ -150,8 +168,11 @@ async function restoreMastery(): Promise<void> {
 }
 
 async function tick(): Promise<void> {
+  if (status === 'absent') return;
   const before = state;
-  setState(await probe());
+  const found = await probe();
+  setStatus(found);
+  if (found === 'absent') clearInterval(poll);
   if (state === 'connected') {
     await flush();
     if (before !== 'connected') await restoreMastery();
@@ -159,6 +180,9 @@ async function tick(): Promise<void> {
 }
 
 export function record(e: Omit<HistoryEvent, 'id' | 'occurred_at'>): void {
+  // Nowhere to send it, ever: keep nothing. (A queue already here is left
+  // alone; this address may have been the web app before.)
+  if (status === 'absent') return;
   writeQueue([...readQueue(), { ...e, id: uuid(), occurred_at: isoNow() }]);
   void flush();
 }
@@ -201,7 +225,7 @@ export function start(): void {
     captureOutcomes(page);
   }
   void tick();
-  setInterval(() => void tick(), POLL_MS);
+  poll = setInterval(() => void tick(), POLL_MS);
   window.addEventListener('online', () => void tick());
   document.addEventListener('visibilitychange', () => { if (!document.hidden) void tick(); });
 }

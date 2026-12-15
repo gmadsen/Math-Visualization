@@ -1,6 +1,6 @@
 // ABOUTME: Drives the "Your record" page: lists the service's events in plain words, deletes one, resets all,
 // ABOUTME: and shows what waits in this browser's queue; re-renders when the service comes or goes.
-import { clearQueue, readQueue, serviceState } from './history';
+import { clearQueue, readQueue, serviceStatus } from './history';
 import { serviceUrl } from './service';
 
 interface EventOut {
@@ -35,12 +35,14 @@ export function mountRecord(): void {
   }
 
   async function renderService(): Promise<void> {
-    const connected = serviceState() === 'connected';
+    const status = serviceStatus();
+    const connected = status === 'connected';
     $('mv-record-export').hidden = !connected;
     $('mv-record-reset').hidden = !connected;
     const table = $<HTMLTableElement>('mv-record-table');
     if (!connected) {
-      $('mv-record-status').textContent = 'The service is not reachable, so this is the static site: nothing has been sent anywhere. What you do is kept in this browser and sent when the service returns.';
+      // On a site with no service, and until the first answer, the page's own sentence stands.
+      if (status === 'unreachable') $('mv-record-status').textContent = 'The service is not reachable, so this is the static site: nothing has been sent anywhere. What you do is kept in this browser and sent when the service returns.';
       table.hidden = true;
       $('mv-record-empty').hidden = true;
       return;
