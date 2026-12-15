@@ -1,5 +1,5 @@
-# ABOUTME: The web app prototype in one command: `docker compose up` serves site + service on one local address,
-# ABOUTME: http://127.0.0.1:${MV_PORT:-48730}/ . Only the front is published, and only on the loopback interface.
+# ABOUTME: Local servers, published on the loopback interface only. `docker compose up -d site`: today's static site
+# ABOUTME: at http://127.0.0.1:48740/ . `docker compose up`: also the web-app prototype (front + service) at :48730.
 name: mv-webapp
 
 services:
@@ -14,6 +14,21 @@ services:
     build: { context: ., dockerfile: service/Dockerfile }
     volumes:
       - history:/data
+    restart: unless-stopped
+
+  # The static site as it is in this checkout: all the pages, served straight
+  # from the working tree (read-only), so it is current whenever the checkout
+  # is (the git hooks rebuild the pages after a pull). It comes back after a
+  # reboot. The working tree holds more than the site (.git, scripts/), which
+  # is why this stays on loopback: to open it to other machines, serve a copy
+  # made by scripts/build-site.mjs instead.
+  site:
+    image: python:3.13-slim
+    command: ["python3", "-m", "http.server", "8000", "--directory", "/site"]
+    volumes:
+      - .:/site:ro
+    ports:
+      - "127.0.0.1:${MV_SITE_PORT:-48740}:8000"
     restart: unless-stopped
 
 volumes:
