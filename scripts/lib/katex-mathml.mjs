@@ -1,5 +1,5 @@
-// ABOUTME: Renders a formula with the pinned KaTeX and reports a formula KaTeX cannot typeset, or every MathML script,
-// ABOUTME: accent, fraction or root element with the wrong number of children, which Firefox logs as invalid markup.
+// ABOUTME: Renders a formula with the pinned KaTeX and reports a formula KaTeX cannot typeset, a MathML script, accent,
+// ABOUTME: fraction or root element with the wrong number of children, or a token element an HTML parser would break.
 //
 // Parse errors: the pages typeset with throwOnError:false, under which an
 // undefined control sequence (`\dddot`, `\mbox`, a page macro the page never
@@ -14,6 +14,12 @@
 // <mi> and its U+2061 FUNCTION APPLICATION <mo> as two separate children, so
 // <msub> gets three. The visible HTML is unaffected; the MathML a screen
 // reader gets is broken, and Firefox logs "Incorrect number of children".
+//
+// Token nesting: KaTeX writes a few constructs (`\varprojlim`, `\bmod`,
+// `\stackrel`, …) with elements inside a token element, which an HTML parser
+// moves out of MathML when the page is typeset at build time. The formula is
+// checked as the app ships it, after lib/mathml-tokens.mjs renames such a
+// token to <mrow>; any nesting left is a construct that rewrite misses.
 //
 // The check walks KaTeX's MathML string with a tag scanner rather than a DOM:
 // KaTeX's markup is regular (escaped text, no comments, `/>` for empty

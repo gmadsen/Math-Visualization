@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // ABOUTME: Gate: renders every formula in content/, quizzes/ and concepts/ with the pinned KaTeX and the page's
-// ABOUTME: macros, and fails on a formula KaTeX cannot typeset or MathML with the wrong number of children.
+// ABOUTME: macros, and fails on a formula KaTeX cannot typeset or MathML with the wrong number of children or nesting.
 //
 // Why, parse errors: the pages typeset with throwOnError:false, so an
 // undefined command (`\dddot`, an undeclared page macro) shows as its name in
@@ -14,6 +14,11 @@
 // Incorrect number of children" on every such formula, and the MathML a
 // screen reader gets is broken. The rewrite is `\mathrm{max}`, which renders
 // identically. See scripts/lib/katex-mathml.mjs.
+//
+// Why, token nesting: a page typeset at build time (the app) is parsed as
+// HTML, and an element KaTeX puts inside <mi>/<mo>/… lands outside MathML.
+// The app rewrites those (scripts/lib/mathml-tokens.mjs); this fails on any
+// formula the rewrite leaves nested, so a new construct is caught here.
 //
 // The browser test only sees what a page renders at load; this covers widget
 // params and the hard and expert quiz tiers too (scripts/lib/math-strings.mjs
@@ -31,7 +36,7 @@ const findings = checkMathStrings(await loadContentModel(), repoRoot);
 const seconds = ((Date.now() - started) / 1000).toFixed(1);
 
 if (findings.length === 0) {
-  console.log(`validate-katex-mathml: OK, every formula typesets, no malformed MathML (${seconds} s).`);
+  console.log(`validate-katex-mathml: OK, every formula typesets, no malformed or nested MathML (${seconds} s).`);
   process.exit(0);
 }
 for (const f of findings) {
@@ -39,5 +44,5 @@ for (const f of findings) {
 }
 const files = new Set(findings.map((f) => f.file)).size;
 console.log(`validate-katex-mathml: FAIL, ${findings.length} formula(s) KaTeX cannot typeset or writes as malformed MathML ` +
-  `in ${files} file(s) (${seconds} s). Fix each in the JSON source as the arrow says.`);
+  `in ${files} file(s) (${seconds} s). Fix each as the arrow says.`);
 process.exit(1);
