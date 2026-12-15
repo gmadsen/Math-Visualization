@@ -1,5 +1,5 @@
 // ABOUTME: Measures every lab cell in headless Chromium with the repo's own checks: the widget audit's frame cut-off test
-// ABOUTME: (frameCuts) at load and at each control's extremes, the contrast check in three themes, touch, keyboard, names.
+// ABOUTME: (lib/figure-frames.mjs + frameCuts) at load and at control extremes, the contrast check in three themes, touch, keys.
 //
 //   node lab/drawing-libraries/src/measure.mjs [--only id,id] > lab/drawing-libraries/measurements.json
 //
@@ -7,7 +7,9 @@
 import { chromium } from '../../../scripts/node_modules/playwright/index.mjs';
 import { startStaticServer } from '../../../scripts/lib/static-server.mjs';
 import { frameCuts } from '../../../scripts/lib/widget-design-rules.mjs';
-import { findUnreadableText } from '../../../scripts/lib/contrast-check.mjs';
+import { readabilityReport } from '../../../scripts/lib/contrast-check.mjs';
+import { canvasRecorderInitScript } from '../../../scripts/lib/canvas-recorder.mjs';
+import { figureFramesInitScript } from '../../../scripts/lib/figure-frames.mjs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -37,48 +39,11 @@ export const CELLS = [
   { id: 'surface-plotly', fig: '#kh-plot', drag: { at: 'center', dx: 90 }, key: { sel: '#kh-plot', keys: ['ArrowRight'] } },
 ];
 
-// In-page: the frame records of the widget audit (scripts/audit-widget-design.mjs overflow()), for every SVG in the
-// figure, plus the same test for HTML text drawn over the figure (labels some libraries render as HTML), plus facts.
+// In-page: the frame records of the widget audit (scripts/lib/figure-frames.mjs, installed as an init script: SVG
+// elements, HTML labels over the figure, canvas text) and the canvases it cannot judge, plus facts.
 function inPage(figSel) {
   const fig = document.querySelector(figSel);
-  const noPaint = (v) => !v || v === 'none' || v === 'transparent' || /rgba\([^)]*,\s*0\)$/.test(v);
-  const r1 = (x) => Math.round(x * 2) / 2;
-  const out = [];
-  const svgs = [...fig.querySelectorAll('svg'), ...(fig.tagName === 'svg' ? [fig] : [])]
-    .filter((f) => !(f.parentElement && f.parentElement.closest('svg')) && f.checkVisibility());
-  for (const f of svgs) {
-    const fr = f.getBoundingClientRect();
-    if (fr.width < 60 || fr.height < 40) continue;
-    const fs = getComputedStyle(f), px = (k) => parseFloat(fs[k]) || 0;
-    const x0 = fr.left + px('borderLeftWidth') + px('paddingLeft'), y0 = fr.top + px('borderTopWidth') + px('paddingTop');
-    const W = fr.right - px('borderRightWidth') - px('paddingRight') - x0, H = fr.bottom - px('borderBottomWidth') - px('paddingBottom') - y0;
-    for (const el of f.querySelectorAll('text, circle, ellipse, rect, polygon, path, line, polyline, image, use')) {
-      const r = el.getBoundingClientRect();
-      if (!r.width && !r.height) continue;
-      const box = { l: r1(r.left - x0), t: r1(r.top - y0), r: r1(r.right - x0), b: r1(r.bottom - y0) };
-      if (box.l >= -1 && box.t >= -1 && box.r <= W + 1 && box.b <= H + 1) continue;
-      let clipped = false;
-      for (let e = el; e && e !== f; e = e.parentElement) {
-        const es = getComputedStyle(e);
-        if ((e !== el && e.tagName === 'svg' && es.overflow !== 'visible') || es.clipPath !== 'none' || e.hasAttribute('mask') || (es.maskImage && es.maskImage !== 'none')) { clipped = true; break; }
-      }
-      const s = getComputedStyle(el), tag = el.tagName;
-      const painted = tag === 'image' || tag === 'use' || (!noPaint(s.fill) && +s.fillOpacity > 0) || (!noPaint(s.stroke) && +s.strokeOpacity > 0 && parseFloat(s.strokeWidth) > 0);
-      out.push({ tag, text: tag === 'text' ? el.textContent.replace(/\s+/g, ' ').trim().slice(0, 40) : '', box, frame: { w: r1(W), h: r1(H) },
-        visible: el.checkVisibility({ opacityProperty: true, visibilityProperty: true }), painted, clipped,
-        inDefs: !!el.closest('defs, clipPath, mask, marker, pattern, symbol') });
-    }
-  }
-  // HTML text over the figure, judged against the figure container's box (it clips them or lets them spill).
-  const fr = fig.getBoundingClientRect();
-  const html = [];
-  for (const el of fig.querySelectorAll('div, span, label')) {
-    if (el.closest('svg') || el.children.length || !el.textContent.trim() || !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
-    const r = el.getBoundingClientRect();
-    if (!r.width) continue;
-    const o = Math.max(fr.left - r.left, r.right - fr.right, fr.top - r.top, r.bottom - fr.bottom);
-    if (o > 3) html.push({ text: el.textContent.trim().slice(0, 40), out: Math.round(o) });
-  }
+  const { recs: out, unjudged } = window.__mvFigureFrames(fig);
   // Smallest rendered font of visible figure text (SVG: font size times the screen scale).
   let minFont = Infinity;
   for (const el of fig.querySelectorAll('text, tspan, div, span, .katex')) {
@@ -113,7 +78,7 @@ function inPage(figSel) {
     e.getAttribute('aria-label') || e.getAttribute('aria-labelledby') || (e.tagName === 'svg' && e.querySelector(':scope > title')?.textContent.trim()))
     || !!fig.closest('[role=img][aria-label]') || !!fig.querySelector('.katex-mathml math');
   const focusable = [...fig.querySelectorAll('[tabindex], a[href], button, input, select')].filter((e) => e.tabIndex >= 0).length;
-  return { recs: out, html, overlaps, minFont: minFont === Infinity ? null : Math.round(minFont * 10) / 10, canvases, named, focusable };
+  return { recs: out, unjudged, overlaps, minFont: minFont === Infinity ? null : Math.round(minFont * 10) / 10, canvases, named, focusable };
 }
 
 // Drive control i to its n-th extreme (as the widget audit's extreme()): sliders to min and max, selects through
@@ -133,6 +98,8 @@ async function settle(page, ms = 250) { await page.evaluate((t) => new Promise((
 async function measureCell(browser, origin, cell) {
   const res = { id: cell.id, errors: [], external: [] };
   const ctx = await browser.newContext({ viewport: { width: 860, height: 1000 }, hasTouch: true });
+  await ctx.addInitScript(canvasRecorderInitScript);
+  await ctx.addInitScript(figureFramesInitScript);
   const page = await ctx.newPage();
   page.on('pageerror', (e) => res.errors.push('pageerror: ' + e.message));
   page.on('console', (m) => { if (m.type() === 'error') res.errors.push('console: ' + m.text()); });
@@ -149,7 +116,7 @@ async function measureCell(browser, origin, cell) {
   await settle(page, 600);
   const first = await page.evaluate(inPage, cell.fig);
   const cands = first.recs.map((rec) => ({ state: 'load', rec }));
-  const htmlCut = first.html.map((h) => ({ ...h, state: 'load' }));
+  const unjudged = new Map(first.unjudged.map((u) => [`${u.id}|${u.kind}`, u]));
   const overlaps = new Set(first.overlaps);
   let states = 1;
   for (let i = 0; i < 6; i++) {
@@ -161,22 +128,26 @@ async function measureCell(browser, origin, cell) {
       const m = await page.evaluate(inPage, cell.fig);
       states++;
       cands.push(...m.recs.map((rec) => ({ state: s, rec })));
-      htmlCut.push(...m.html.map((h) => ({ ...h, state: s })));
+      m.unjudged.forEach((u) => unjudged.set(`${u.id}|${u.kind}`, u));
       m.overlaps.forEach((o) => overlaps.add(o));
     }
     if (n === 0) break;
   }
   const cuts = frameCuts(cands);
   Object.assign(res, { minFont: first.minFont, canvases: first.canvases, named: first.named, focusable: first.focusable, states,
-    cutLabels: cuts.labels, cutMarks: cuts.marks, patternMarks: cuts.patternMarks,
-    htmlCut: [...new Map(htmlCut.map((h) => [h.text, h])).values()], overlaps: [...overlaps] });
+    // page.mjs lists HTML labels apart from the others, as htmlCut.
+    cutLabels: cuts.labels.filter((e) => e.tag !== 'html-text'), cutMarks: cuts.marks, patternMarks: cuts.patternMarks,
+    htmlCut: cuts.labels.filter((e) => e.tag === 'html-text'),
+    unjudgedCanvases: [...unjudged.values()], overlaps: [...overlaps] });
 
   // Contrast in each theme, at load.
   res.contrast = {};
   for (const theme of ['dark', 'light', 'contrast']) {
     await page.goto(url(theme === 'dark' ? '' : theme), { waitUntil: 'load' });
     await settle(page, 600);
-    res.contrast[theme] = (await findUnreadableText(page)).map((h) => `${h.text.slice(0, 30)} (${h.ratio.toFixed(2)})`);
+    const { hits, unjudged: unseen } = await readabilityReport(page);
+    res.contrast[theme] = hits.map((h) => `${h.text.slice(0, 30)} (${h.ratio.toFixed(2)})`);
+    if (unseen.length) (res.contrastUnjudged ||= {})[theme] = unseen.map((u) => `${u.text.slice(0, 30)}: ${u.why}`);
   }
 
   // Touch: a real touch drag (CDP touch events, so the page sees pointerType "touch"), judged by whether the figure

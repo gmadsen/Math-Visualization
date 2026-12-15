@@ -55,7 +55,8 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium, firefox } from 'playwright';
-import { findUnreadableText } from './lib/contrast-check.mjs';
+import { readabilityReport } from './lib/contrast-check.mjs';
+import { canvasRecorderInitScript } from './lib/canvas-recorder.mjs';
 import { routeOffline } from './lib/offline-katex.mjs';
 import { RANDOM_SEED, seedRandomInitScript } from './lib/seeded-random.mjs';
 import { startStaticServer } from './lib/static-server.mjs';
@@ -1019,14 +1020,26 @@ async function themeChecks(page, when, { restore }) {
   }, mode);
   const isDark = () => page.evaluate(() => (document.documentElement.getAttribute('data-theme') || 'dark') === 'dark');
   const problems = [];
+  // Text the check could not judge (over a canvas it cannot read, or canvas
+  // text painted with a gradient) fails the page too: unknown is not readable.
+  // It does not depend on the theme, so each is reported once.
+  const unjudged = new Map();
   for (const theme of THEMES) {
     // Dark is the default, so it is usually checked with no restyle at all.
     if (theme !== 'dark' || !(await isDark())) await setTheme(theme);
-    const hits = await findUnreadableText(page);
+    const report = await readabilityReport(page);
+    for (const u of report.unjudged) unjudged.set(`${u.sel}|${u.text}`, u);
+    const hits = report.hits;
     if (!hits.length) continue;
     problems.push(`${hits.length} text element(s) unreadable in the ${theme} theme ${when}:\n      `
       + hits.slice(0, 8).map((h) => `${h.sel} "${h.text}" ${h.fg} on ${h.bg} = ${h.ratio}:1`).join('\n      ')
       + (hits.length > 8 ? `\n      … and ${hits.length - 8} more` : ''));
+  }
+  if (unjudged.size) {
+    const list = [...unjudged.values()];
+    problems.push(`${list.length} text element(s) the contrast check could not judge ${when}:\n      `
+      + list.slice(0, 8).map((u) => `${u.sel} "${u.text}": ${u.why}`).join('\n      ')
+      + (list.length > 8 ? `\n      … and ${list.length - 8} more` : ''));
   }
   if (restore) await setTheme('dark');
   return problems;
@@ -1157,6 +1170,9 @@ async function runPage(browser, origin, spec) {
   // Several widgets randomise at load; a fixed seed keeps every check, the
   // contrast gate included, from depending on the draw.
   await context.addInitScript(seedRandomInitScript, RANDOM_SEED);
+  // Lets the contrast check read canvas pixels (WebGL included) and see the
+  // text drawn on a 2D canvas.
+  await context.addInitScript(canvasRecorderInitScript);
   const page = await context.newPage();
   const errors = collectErrors(page, origin);
   const failures = [];
