@@ -14,7 +14,9 @@
 // "Now", not "ever": a draw that covers a record's whole box with
 // clearRect, an opaque fillRect, putImageData or reset(), and any resize of
 // the canvas, drops the records under it, so a widget that redraws every
-// frame leaves only the current frame's text. Not seen: text drawn through
+// frame leaves only the current frame's text. A frame wiped another way (a
+// path fill() as the background, a clip around the clear) keeps its records:
+// stale text is then reported as if it were still drawn. Not seen: text drawn through
 // fill() of a path, an image of text (a PNG, an SVG image), or an OffscreenCanvas
 // handed to a worker. Text drawn on another canvas (an OffscreenCanvas label
 // atlas included) and stamped with drawImage is seen where it lands.
