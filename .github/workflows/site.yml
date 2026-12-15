@@ -12,6 +12,9 @@ name: site
 #   node scripts/test-browser-smoke.mjs --root /tmp/site --all-pages
 #   node scripts/test-browser-smoke.mjs --root /tmp/site --browser chromium
 #   node scripts/test-offline-bundle.mjs --site /tmp/site --serve
+#   (cd app && npm ci)                               # Node 22 or later from here on
+#   node scripts/build-site.mjs /tmp/site-app --app
+#   node scripts/test-browser-smoke.mjs --root /tmp/site-app --all-pages
 #
 # build-site.mjs runs `rebuild.mjs --build-outputs` (the untracked topic pages,
 # KaTeX copied into vendor/katex/, bundles, search index, recent-updates
@@ -25,6 +28,12 @@ name: site
 # pages are rendered from content/*.json here, not checked out, and the
 # validator fails if one is missing. No Jekyll: the legacy builder choked on
 # KaTeX `{{` in topic HTML.
+#
+# Then the same site with the topic pages Astro builds in app/ (maths typeset
+# at build time; PLAN.md § Web app), as the cutover will serve it:
+# `build-site.mjs --app` also runs the Astro build and fails if the app's
+# copies of shared files have drifted from the repository's. It is built and
+# tested in Firefox on every page, never uploaded or deployed.
 
 on:
   push:
@@ -87,6 +96,13 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: ${{ runner.temp }}/site
+      - name: Install the web app's dependencies
+        working-directory: app
+        run: npm ci
+      - name: Build and validate the site with Astro's topic pages (not deployed)
+        run: node scripts/build-site.mjs "$RUNNER_TEMP/site-app" --app
+      - name: Browser smoke test against the Astro variant, every page, Firefox
+        run: node scripts/test-browser-smoke.mjs --root "$RUNNER_TEMP/site-app" --all-pages
 
   deploy:
     # needs: a failed build, validation or smoke test means no deploy.
