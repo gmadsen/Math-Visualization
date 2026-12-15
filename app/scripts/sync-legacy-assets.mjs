@@ -1,22 +1,24 @@
 // ABOUTME: Copies what the legacy page runtime needs into public/ before a build: the repo's css/, js/ and fonts/ as
-// ABOUTME: they are, the concept bundle and changelog (existing build outputs), and KaTeX from node_modules (no CDN).
+// ABOUTME: they are, the concept bundle and changelogs (existing build outputs), and KaTeX from node_modules (no CDN).
 //
 // Copies rather than symlinks: Vite's public dir copy and Docker's build
 // context both treat symlinks inconsistently, and a copy makes the served
 // bytes exactly what was built. public/ copies are gitignored.
-import { cpSync, existsSync, mkdirSync, rmSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const appDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const repoRoot = resolve(process.env.MV_REPO_ROOT || join(appDir, '..'));
 const pub = join(appDir, 'public');
-const topic = 'category-theory';
 
-const generated = [`concepts/bundle.js`, `changelogs/${topic}.js`];
+// Build outputs of the repo's own pipeline that the pages load: the concept
+// graph bundle, and each topic's changelog rows.
+const changelogs = readdirSync(join(repoRoot, 'content')).filter((f) => f.endsWith('.json')).map((f) => `changelogs/${f.slice(0, -5)}.js`);
+const generated = ['concepts/bundle.js', ...changelogs];
 const missing = generated.filter((f) => !existsSync(join(repoRoot, f)));
 if (missing.length) {
-  console.error(`sync-legacy-assets: missing ${missing.join(', ')} — run \`node scripts/rebuild.mjs --build-outputs\` at the repo root first.`);
+  console.error(`sync-legacy-assets: missing ${missing.slice(0, 5).join(', ')}${missing.length > 5 ? ` and ${missing.length - 5} more` : ''} — run \`node scripts/rebuild.mjs --build-outputs\` at the repo root first.`);
   process.exit(1);
 }
 
@@ -36,4 +38,4 @@ cpSync(join(katex, 'katex.min.js'), join(vendor, 'katex.min.js'));
 cpSync(join(katex, 'contrib', 'auto-render.min.js'), join(vendor, 'contrib', 'auto-render.min.js'));
 cpSync(join(katex, 'fonts'), join(vendor, 'fonts'), { recursive: true });
 
-console.log(`sync-legacy-assets: copied css/, js/, fonts/, ${generated.join(', ')} and KaTeX into public/`);
+console.log(`sync-legacy-assets: copied css/, js/, fonts/, concepts/bundle.js, ${changelogs.length} changelogs and KaTeX into public/`);

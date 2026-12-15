@@ -252,18 +252,16 @@ ${macros}
 //     the MVQuiz runtime.
 //   - widget runtimes are synchronous so body widget scripts can call them
 //     at parse time.
-function renderHead(doc, ctx, bodyText, isTourStop) {
+// The contents of <head>, without the tags around them.
+function renderHead(doc, ctx, bodyText, isTourStop, katex) {
   const runtimes = ctx.widgetRuntimes.filter((r) => r.re.test(bodyText));
   const lines = [
-    '<!doctype html>',
-    '<html lang="en">',
-    '<head>',
     '<meta charset="utf-8" />',
     '<meta name="viewport" content="width=device-width,initial-scale=1" />',
     `<title>${escapeText(doc.title)}</title>`,
-    '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">',
-    '<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>',
-    '<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>',
+    `<link rel="stylesheet" href="${katex}/katex.min.css">`,
+    `<script defer src="${katex}/katex.min.js"></script>`,
+    `<script defer src="${katex}/contrib/auto-render.min.js"></script>`,
     katexLoader(doc),
     // The text face (css/topic.css @font-face); every page sets prose in its
     // regular, so fetch it before the stylesheet asks for it.
@@ -303,7 +301,6 @@ function renderHead(doc, ctx, bodyText, isTourStop) {
     '<script src="./js/reading-view.js" defer></script>',
     // Narrow screens only: widens figures whose labels would be illegible (W6).
     '<script src="./js/figure-fit.js" defer></script>',
-    '</head>',
   ];
   return lines.join('\n') + '\n';
 }
@@ -335,15 +332,12 @@ export function renderSiteBar({ contents = false, here = null, current = null, t
   ].join('\n');
 }
 
-// <body> through the opening <main>. The helper script(s) must stay
-// synchronous and come before every widget script: widget scripts call
+// The start of <body> through the opening <main>. The helper script(s) must
+// stay synchronous and come before every widget script: widget scripts call
 // $ / SVG / drawArrow while the page is still parsing.
 function renderBodyOpen(doc, ctx, bodyText) {
-  const section = ctx.sectionOf.get(doc.topic);
-  if (!section) throw new Error(`${doc.topic}: not listed in concepts/sections.json`);
   const field = ctx.fieldOf.get(doc.topic);
   return [
-    `<body data-section="${section}">`,
     '<script src="./js/page-helpers.js"></script>',
     ...(/\bmake3DDraggable\b/.test(bodyText) ? ['<script src="./js/page-helpers-3d.js"></script>'] : []),
     ...(doc.helpers ? [`<script>\n${doc.helpers}\n</script>`] : []),
@@ -394,36 +388,59 @@ function renderQuizInit(topic) {
 `;
 }
 
+// Where KaTeX (its stylesheet, script and auto-render) is loaded from. The
+// Astro build serves it from the site itself (`./vendor/katex`).
+export const KATEX_CDN = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist';
+
 /**
- * The page as an ordered list of parts. `sectionsHtml` is the already
- * rendered section bodies (the shell needs it to decide which scripts the
- * page loads). Each part is one of:
+ * The page in the pieces a renderer puts in its own document: `head` (the
+ * contents of <head>), `section` (the <body>'s data-section) and `body`, the
+ * contents of <body> as an ordered list of parts, each one of:
  *   { kind: 'shell', content }        template output, not editable per topic
  *   { kind: 'field', field, content } a per-topic string field of the doc
  *   { kind: 'sections' }              where the section bodies go
+ * `sectionsHtml` is the already rendered section bodies (the shell needs it to
+ * decide which scripts the page loads). scripts/build-pages.mjs writes them as
+ * shellParts() joins them; the Astro build (app/src/lib/topic.ts) puts them in
+ * its own <head> and <body>, so both render one shell.
  */
-export function shellParts(doc, sectionsHtml, ctx) {
+export function shellPage(doc, sectionsHtml, ctx, { katex = KATEX_CDN } = {}) {
+  const section = ctx.sectionOf.get(doc.topic);
+  if (!section) throw new Error(`${doc.topic}: not listed in concepts/sections.json`);
   const tours = ctx.toursOf.get(`${doc.topic}.html`) || null;
   // Everything in <body> a script could live in: which runtimes and helper
   // files the page loads is decided by scanning it.
   const bodyText = [doc.helpers, sectionsHtml, ...MARKUP_FIELDS.map((f) => doc[f])].join('\n');
-  const parts = [
-    { kind: 'shell', content: renderHead(doc, ctx, bodyText, !!tours) + renderBodyOpen(doc, ctx, bodyText) },
+  const body = [
+    { kind: 'shell', content: renderBodyOpen(doc, ctx, bodyText) },
     { kind: 'field', field: 'hero', content: doc.hero },
     { kind: 'shell', content: '\n\n' + renderPageContext(tours) + '\n\n' },
   ];
   if (doc.intro) {
-    parts.push({ kind: 'field', field: 'intro', content: doc.intro }, { kind: 'shell', content: '\n\n' });
+    body.push({ kind: 'field', field: 'intro', content: doc.intro }, { kind: 'shell', content: '\n\n' });
   }
-  parts.push({ kind: 'sections' }, { kind: 'shell', content: '</main>\n\n' });
+  body.push({ kind: 'sections' }, { kind: 'shell', content: '</main>\n\n' });
   if (doc.afterMain) {
-    parts.push({ kind: 'field', field: 'afterMain', content: doc.afterMain }, { kind: 'shell', content: '\n\n' });
+    body.push({ kind: 'field', field: 'afterMain', content: doc.afterMain }, { kind: 'shell', content: '\n\n' });
   }
-  parts.push({
-    kind: 'shell',
-    content: renderQuizInit(doc.topic) + renderPageEnd(doc.topic) + '\n</body>\n</html>\n',
-  });
-  return parts;
+  body.push({ kind: 'shell', content: renderQuizInit(doc.topic) + renderPageEnd(doc.topic) + '\n' });
+  return { head: renderHead(doc, ctx, bodyText, !!tours, katex), section, body };
+}
+
+/**
+ * The whole page as an ordered list of parts (the kinds shellPage() lists):
+ * the document around shellPage()'s body parts, folded into the first and
+ * last of them, which are always shell parts.
+ */
+export function shellParts(doc, sectionsHtml, ctx) {
+  const { head, section, body } = shellPage(doc, sectionsHtml, ctx);
+  const first = body[0], last = body[body.length - 1];
+  const open = `<!doctype html>\n<html lang="en">\n<head>\n${head}</head>\n<body data-section="${section}">\n`;
+  return [
+    { kind: 'shell', content: open + first.content },
+    ...body.slice(1, -1),
+    { kind: 'shell', content: last.content + '</body>\n</html>\n' },
+  ];
 }
 
 // The per-topic string fields that hold reader-visible markup, in page

@@ -1,11 +1,10 @@
 ---
-// ABOUTME: A topic page built from content/<slug>.json: the legacy page's head, nav, hero and sections with maths
-// ABOUTME: typeset at build time, legacy widget scripts run as they are, and islands placed after named widgets.
+// ABOUTME: A topic page built from content/<slug>.json: the template's own head and body (scripts/lib/topic-shell.mjs)
+// ABOUTME: with maths typeset at build time, plus the app's additions: service mark, history client and islands.
 import { getCollection } from 'astro:content';
 import ServiceMark from '../components/ServiceMark.astro';
 import PullbackIsland from '../islands/pullback/PullbackIsland.astro';
 import { loadTopic } from '../lib/topic';
-import { typesetHtml } from '../lib/katex-ssr';
 import '../styles/app.css';
 
 export async function getStaticPaths() {
@@ -21,91 +20,20 @@ const ISLANDS: Record<string, Record<string, typeof PullbackIsland>> = {
 const { slug } = Astro.params;
 const islands = ISLANDS[slug] || {};
 const page = await loadTopic(slug, Object.keys(islands));
-const tocHtml = typesetHtml(page.tocHtml, page.macros);
-const navLinks = page.nav.map(([href, label]) => `<a class="nav-link" href="./${href}">${label}</a>`).join('');
-
-// The legacy runtime typesets what widget scripts and quizzes write after
-// load, with the same options the template uses; the prose is already done.
-const katexRuntime = `window.MVKatexMacros=${JSON.stringify(page.macros)};
-(function(){
-  function renderAll(){
-    if(typeof renderMathInElement!=='function'){ return setTimeout(renderAll,50); }
-    renderMathInElement(document.body,{
-      delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},
-        {left:'\\\\(',right:'\\\\)',display:false},{left:'\\\\[',right:'\\\\]',display:true}],
-      throwOnError:false,
-      strict:(c)=>c==='unicodeTextInMathMode'?'ignore':'warn',
-      macros:window.MVKatexMacros
-    });
-  }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',renderAll);
-  else renderAll();
-})();`;
-const quizInit = `(function(){
-  function start(){ if(window.MVQuiz) MVQuiz.init(${JSON.stringify(slug)}); }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
-  else start();
-})();`;
 const pageConfig = JSON.stringify({ topic: slug, sectionConcept: page.sectionConcept }).replace(/</g, '\\u003c');
 ---
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>{page.title}</title>
-<link rel="stylesheet" href="./vendor/katex/katex.min.css">
-<script is:inline defer src="./vendor/katex/katex.min.js"></script>
-<script is:inline defer src="./vendor/katex/contrib/auto-render.min.js"></script>
-<script is:inline set:html={katexRuntime}></script>
-<link rel="stylesheet" href="./css/topic.css">
-<script is:inline src="./js/section-map.js"></script>
-<script is:inline src="./js/breadcrumb.js"></script>
-<script is:inline src="./js/glossary-popover.js" defer></script>
-<link rel="stylesheet" media="print" href="./css/print.css">
-<link rel="stylesheet" href="./css/theme-light.css">
-<script is:inline src="./js/theme-toggle.js"></script>
-<script is:inline src="./concepts/bundle.js" defer></script>
-<script is:inline src="./js/topic-hotkeys.js" defer></script>
-<script is:inline src="./js/topic-lineage.js" defer></script>
-<script is:inline src="./js/progress.js"></script>
-<script is:inline src="./js/quiz.js"></script>
-<script is:inline src="./js/katex-select.js"></script>
-{page.runtimes.map((r) => (
-  <>
-    {r.css && <link rel="stylesheet" href={`./css/${r.css}`} />}
-    <script is:inline src={`./js/${r.file}`}></script>
-  </>
-))}
-<script is:inline src={`./quizzes/${slug}.js`}></script>
-<script is:inline src="./js/sidetoc.js"></script>
-{page.tours && <script is:inline defer src="./js/tour-banner.js"></script>}
-<script is:inline src="./js/display-prefs.js"></script>
-<script is:inline src="./js/figure-fit.js" defer></script>
+<Fragment set:html={page.head} />
 <script type="application/json" id="mv-page" set:html={pageConfig}></script>
 <script>
   import { start } from '../client/history';
   start();
 </script>
 </head>
-<body data-section={page.dataSection}>
-<script is:inline src="./js/page-helpers.js"></script>
-{page.needs3d && <script is:inline src="./js/page-helpers-3d.js"></script>}
-<nav class="toc"><a class="toc-home" href="./index.html" style="color:var(--violet);font-weight:500">←<span class="toc-home-label"> Notebook</span></a><div class="breadcrumb"></div><div class="toc-more" id="toc-more"><span class="nav-links" set:html={navLinks}></span><span class="mv-theme-slot"></span></div>
-<Fragment set:html={tocHtml} />
-<button type="button" class="toc-more-btn" aria-expanded="false" aria-controls="toc-more" aria-label="More: nearby topics, site pages, theme and display">⋯</button>
-</nav>
-<div id="mv-lineage-mount" class="lineage-strip" hidden></div>
-<aside class="sidetoc" aria-label="Table of contents"></aside>
-<ServiceMark />
-<main>
-<Fragment set:html={page.heroHtml} />
-{page.tours && (
-  <aside class="tours-featured"><span class="ttl">Featured in {page.tours.length} guided tour{page.tours.length === 1 ? '' : 's'}:</span>{' '}
-    {page.tours.map((t, i) => <>{i > 0 && ' · '}<a href={`./tours.html#${t.id}`}>{t.title}</a></>)}
-  </aside>
-)}
-{page.sectionsHtml.map((html, i) => {
+<body data-section={page.section}>
+{page.bodyHtml.map((html, i) => {
   const id = page.islandOrder[i];
   const Island = id ? islands[id] : null;
   return (
@@ -115,9 +43,6 @@ const pageConfig = JSON.stringify({ topic: slug, sectionConcept: page.sectionCon
     </>
   );
 })}
-</main>
-<script is:inline set:html={quizInit}></script>
-<script is:inline src={`./changelogs/${slug}.js`}></script>
-<script is:inline src="./js/changelog.js"></script>
+<ServiceMark />
 </body>
 </html>

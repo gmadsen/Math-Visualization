@@ -16,7 +16,7 @@
 
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { MARKUP_FIELDS, loadShellContext, shellParts } from './topic-shell.mjs';
+import { MARKUP_FIELDS, loadShellContext, shellPage, shellParts } from './topic-shell.mjs';
 import { labelFigures } from './figure-a11y.mjs';
 import { sectionNestingError } from './html-walk.mjs';
 
@@ -153,6 +153,19 @@ export async function renderDocWithRanges(doc) {
     offset += len;
   }
   return { ranges, html: ranges.map((r) => r.content ?? r.render).join('') };
+}
+
+/**
+ * The doc as the page shell's pieces (topic-shell.mjs shellPage(): `head`,
+ * `section`, `body` parts) plus `blocks`, the rendered section blocks (the
+ * block ranges of renderDocWithRanges(), without offsets) that fill the
+ * `sections` part. For a renderer that writes its own <head> and <body>
+ * around the template's (the Astro build); `opts` goes to shellPage().
+ */
+export async function renderDocPage(doc, opts) {
+  const blocks = await renderSections(doc, buildWidgetById(doc));
+  const page = shellPage(doc, blocks.map((r) => r.render).join(''), loadShellContext(repoRoot), opts);
+  return { ...page, blocks };
 }
 
 /**
