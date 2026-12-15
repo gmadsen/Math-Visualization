@@ -56,7 +56,10 @@ npm run serve          # the web app's front: http://127.0.0.1:48730/ (dist/ + /
 ```
 
 Start the service in another terminal (`cd service && uv run mv-service`), or run both with Docker from the repo root
-(`docker compose up --build`). The front's address and the service it forwards to are configurable:
+(`docker compose up -d --build front service`). The Docker front serves the whole site, not `dist/` alone: its image
+clones the checkout's repository and runs `scripts/build-site.mjs --app` in it, so it holds the commit checked out
+(not uncommitted edits) and needs no Node on the machine; build it from the main checkout, since a linked worktree's
+`.git` is not a repository. The front's address and the service it forwards to are configurable:
 `MV_FRONT_PORT`, `MV_FRONT_HOST`, `MV_SERVICE_URL`, `MV_SITE_DIR`.
 
 Open `http://127.0.0.1:48730/category-theory.html`. The mark in the bottom-right corner says `connected`. Answer a quiz
