@@ -34,6 +34,10 @@ export const THRESHOLDS = {
   backgroundShare: 0.85,
   // This many cut-off marks of one tag in one widget are a cropped pattern.
   patternMarks: 6,
+  // W7: a figure whose only mark is a shape spanning at least this share of
+  // the figure's width or height is a picture (one circle is the unknot);
+  // smaller, it is a stray dot in an empty figure.
+  loneMarkSpan: 0.2,
 };
 
 /** Tokens containing a letter or digit. A typeset formula arrives as one ⟦…⟧ token. */
@@ -232,6 +236,21 @@ export function frameCuts(cands, t = THRESHOLDS) {
   for (const e of marks) perTag.set(e.tag, (perTag.get(e.tag) || 0) + 1);
   const pattern = (e) => perTag.get(e.tag) >= t.patternMarks;
   return { labels: all.filter((e) => e.kind === 'label'), marks: marks.filter((e) => !pattern(e)), patternMarks: marks.filter(pattern).length };
+}
+
+/**
+ * W7 dead start, a heuristic. `marks` describes the widget's largest figure at
+ * load: { kind: 'svg', marks, lone? } with `lone` = { text, span } for the
+ * first mark (span: the larger of its width and height as shares of the
+ * figure's), or { kind: 'canvas', marks } with the number of distinct colours
+ * (0 for a canvas of one colour). Empty: nothing drawn, or a single thing that
+ * is not a picture, i.e. a lone label ("press start") or a lone dot.
+ */
+export function emptyAtLoad(marks, t = THRESHOLDS) {
+  if (!marks) return false;
+  if (marks.kind === 'canvas') return marks.marks <= 1;
+  if (marks.marks === 0) return true;
+  return marks.marks === 1 && (marks.lone.text || marks.lone.span < t.loneMarkSpan);
 }
 
 export const RULES = ['W1', 'W4', 'W5', 'W6', 'W7', 'W11', 'W12'];

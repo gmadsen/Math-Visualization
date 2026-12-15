@@ -7,7 +7,7 @@ import { test } from 'node:test';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import {
-  countWords, rawMathHits, shoutedWords, hintCue, readoutStats, widgetFailures, frameOverflow, frameCuts, THRESHOLDS,
+  countWords, rawMathHits, shoutedWords, hintCue, readoutStats, widgetFailures, frameOverflow, frameCuts, emptyAtLoad, THRESHOLDS,
 } from './lib/widget-design-rules.mjs';
 
 test('countWords counts tokens with a letter or digit, ignoring punctuation-only tokens', () => {
@@ -139,6 +139,17 @@ test('widgetFailures: an unchanging short readout is fine when no control was ex
 
 test('widgetFailures: controls the driver could not judge are not dead', () => {
   assert.deepEqual(widgetFailures({ ...clean, controls: [{ kind: 'button', status: 'unknown' }, { kind: 'button', status: 'disabled' }] }), []);
+});
+
+test('emptyAtLoad: nothing drawn, a lone label or a lone dot is empty; one real shape is a figure', () => {
+  assert.equal(emptyAtLoad(null), false, 'a widget with no figure has no dead start');
+  assert.equal(emptyAtLoad({ kind: 'svg', marks: 0 }), true);
+  assert.equal(emptyAtLoad({ kind: 'svg', marks: 1, lone: { text: true, span: 0.5 } }), true, '"press start to begin"');
+  assert.equal(emptyAtLoad({ kind: 'svg', marks: 1, lone: { text: false, span: 0.03 } }), true, 'a single dot');
+  assert.equal(emptyAtLoad({ kind: 'svg', marks: 1, lone: { text: false, span: 0.6 } }), false, 'one circle: the unknot');
+  assert.equal(emptyAtLoad({ kind: 'svg', marks: 4 }), false);
+  assert.equal(emptyAtLoad({ kind: 'canvas', marks: 0 }), true, 'a canvas of one colour');
+  assert.equal(emptyAtLoad({ kind: 'canvas', marks: 7 }), false);
 });
 
 // A 600×300 px frame; rec() builds an element record that is visible and painted.

@@ -37,7 +37,7 @@ import { figureFramesInitScript } from './lib/figure-frames.mjs';
 import { contentInstancesBySlug } from './lib/widget-instances.mjs';
 import { loadContentModel } from './lib/content-model.mjs';
 import {
-  ACRONYM_ALLOWLIST, RULES, THRESHOLDS, countWords, frameCuts, hintCue, rawMathHits, readoutStats, shoutedWords, widgetFailures,
+  ACRONYM_ALLOWLIST, RULES, THRESHOLDS, countWords, emptyAtLoad, frameCuts, hintCue, rawMathHits, readoutStats, shoutedWords, widgetFailures,
 } from './lib/widget-design-rules.mjs';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -308,7 +308,7 @@ function inPageLib() {
       } catch { return null; }
     }
     const fr = f.getBoundingClientRect();
-    let marks = 0;
+    let marks = 0, lone = null;
     for (const el of f.querySelectorAll('path, line, polyline, polygon, circle, ellipse, rect, text, image, use')) {
       if (el.closest('defs, marker, clipPath, mask, pattern, symbol')) continue;
       const r = el.getBoundingClientRect();
@@ -316,9 +316,10 @@ function inPageLib() {
       if (el.tagName === 'rect' && r.width * r.height > 0.85 * fr.width * fr.height) continue; // background
       if (!el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
       marks++;
+      if (marks === 1) lone = { text: el.tagName === 'text', span: Math.max(r.width / fr.width, r.height / fr.height) };
       if (marks > 3) break;
     }
-    return { kind: 'svg', marks };
+    return { kind: 'svg', marks, lone };
   }
 
   // Rendered font sizes of visible text. HTML: computed font-size. SVG <text>:
@@ -750,7 +751,7 @@ function measure(w) {
   // Undo-style buttons are not scored dead either: the driver cannot reliably
   // build a state they would undo (its "mover" control may itself start the
   // widget afresh, as a graph picker does).
-  const undoStyle = /reset|clear|undo|back|prev|restart|stop|pause|home/i;
+  const undoStyle = /reset|clear|undo|back|prev|restart|refill|restore|stop|pause|home/i;
   const scoredControls = w.controls.map((c) => ({
     ...c,
     status: c.status === 'dead' && (!(formKinds.has(c.kind) || c.kind === 'handle') || undoStyle.test(c.label)) ? 'unknown' : c.status,
@@ -759,7 +760,7 @@ function measure(w) {
     hint, readouts, rawMath, caps, shouted,
     minFontPx: w.fontsWide ? w.fontsWide.min : null,
     controls: scoredControls,
-    deadStart: !!(marks && marks.marks <= 1),
+    deadStart: emptyAtLoad(marks),
     unnamedControls: w.controls.filter((c) => formKinds.has(c.kind) && c.kind !== 'text' && !c.name).length,
     figuresWithoutAlt: w.figuresWithoutAlt,
     exercised: w.exercised,
@@ -782,7 +783,7 @@ const TRUST = [
   ['W6 label size', 'Smallest rendered font size: computed font-size for HTML, font-size × the SVG\'s screen scale for SVG `<text>` (glyph size as drawn, independent of which letters a label has, unlike a bounding box). KaTeX is measured at its root; subscripts inside formulas and `<tspan>` size changes are not counted as labels. Text drawn on a 2D canvas (`fillText` / `strokeText`, recorded by lib/canvas-recorder.mjs as the page draws) counts at its font size × the canvas\'s CSS scale; text inside a WebGL scene, or drawn as a path or a pre-rendered image, is not seen.'],
   ['W6 frame', 'An SVG `<text>` (a label) or a circle, ellipse, rect, polygon, path, line, polyline, image or use (a mark) in a widget figure counts as cut off when its screen box extends past the SVG\'s content box (where the browser clips) by more than ' + THRESHOLDS.cutLabelPx + ' px, measured at load, after each control action, and in an extra pass that puts every slider and number field at its minimum and maximum, every select through its options (up to 12) and clicks each stepping button ("next", "step", "▶", …) up to ten times. Never counted: elements that are invisible (display:none, visibility:hidden, opacity 0 on themselves or an ancestor), unpainted (no fill and no stroke, or fully transparent), inside defs/clipPath/mask/marker/pattern/symbol, or under a clip-path, mask or nested `<svg>`. Marks are judged leniently: a path, line or shape spanning more than ' + Math.round(THRESHOLDS.longMarkShare * 100) + '% of the frame in either direction (a curve or axis running off the plot), a rect covering ' + Math.round(THRESHOLDS.backgroundShare * 100) + '% of the frame (a background), and a mark with less than ' + Math.round(THRESHOLDS.cutMarkShare * 100) + '% of its box outside are not counted, and ' + THRESHOLDS.patternMarks + ' or more cut-off marks of one tag in a widget (a lattice, tiling, point cloud or heat-map the frame crops) are counted apart in the breakdown, not judged. A `<text>` box is its font\'s em box, a little taller than the glyphs. **HTML labels** positioned over a figure (an element with text of its own, not in an `<svg>`, taken out of flow by position absolute/fixed inside the nearest container that also holds an `<svg>` or `<canvas>` — JSXGraph\'s and Three.js CSS2DRenderer\'s labels; a KaTeX formula counts once) are judged against the figure they overlap most (or, overlapping none, the figure whose own wrapper holds them) by the same ' + THRESHOLDS.cutLabelPx + ' px rule: cut off when a container clips them, "spilling" when none does and they are drawn outside the frame over whatever is next to it; both fail W6. **Canvas text**: every `fillText` / `strokeText` on a 2D canvas is recorded as the page draws (string, em box after the transform, font size, paint) by an init script installed before the page\'s scripts; a later clearRect, opaque fillRect, putImageData or reset() covering a record\'s box, or a resize, drops it, so the records are what the canvas shows now. A record past the bitmap is a cut-off label (a canvas clips at its bitmap). **Not judged, and listed** under "Canvases not judged": WebGL canvases (text in a scene is pixels) and 2D canvases whose context the recorder did not see. Not seen at all: text drawn on a 2D canvas as a path or a pre-rendered image, or on an OffscreenCanvas; HTML labels that stay in normal flow; states reached only by dragging a specific handle or by combining controls; animation frames other than the one sampled.'],
   ['W7 dead controls', 'A control is dead when exercising it twice (once more after another control moved the widget) changed nothing in the widget\'s DOM text, attributes, SVG geometry or canvas pixels (64×48 downsample), excluding the controls themselves. Widgets that change on their own are not judged. Only buttons, sliders, selects, checkboxes, number inputs and drag handles with their own pointer listener are scored (a handle is dragged 40×25 px, then 120×80 px the other way, so one that snaps to a coarse lattice still moves); figure-level gestures are guessed (drag from the middle, click at one point) and never scored dead. Not called dead: hidden controls, controls in widgets that change on their own, share/copy/export-style buttons, undo-style buttons (reset, clear, back, …: the driver cannot reliably build a state for them to undo), and number inputs (and selects in widgets that have a button) that may only take effect when a button is pressed. A control whose response comes later than 1.5 s, or lands outside its widget, is reported dead.'],
-  ['W7 dead start', 'Heuristic: the widget\'s largest SVG has at most one visible mark (background rects excluded), or its largest canvas is a single colour, after the widget is scrolled into view.'],
+  ['W7 dead start', 'Heuristic: the widget\'s largest SVG shows no mark (background rects excluded) or a single one that is not a picture (a lone label, or a shape spanning under a fifth of the figure), or its largest canvas is a single colour, after the widget is scrolled into view.'],
   ['W9 gesture', 'Classification only, not scored: "pointer" when a figure or any element inside it has a pointer/mouse/touch or click listener (recorded by wrapping addEventListener before page scripts run, plus on* properties) or a grab/move cursor. Listeners attached to document or window and delegated to the figure are not seen.'],
   ['W11', 'Accessible name approximated in the page (aria-labelledby, aria-label, `<label>`, button text, title, placeholder), not the browser\'s full accessible-name algorithm. Figures: an SVG ≥ 60×40 px needs a direct `<title>`, aria-label or aria-labelledby; aria-hidden counts as missing. Keyboard reachability of drag handles is recorded but not scored.'],
   ['W12 capitals', 'Whole words of five or more capital letters in visible widget text outside KaTeX, minus the acronym allowlist below. Four-letter shouting ("NOT", "ONLY") is not caught.'],
