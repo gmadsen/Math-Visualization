@@ -1,5 +1,7 @@
 // Quiz widget. Renders into <div class="quiz" data-concept="..."></div> placeholders.
 // Reads quizzes/<topic>.json. On all-correct, calls MVProgress.setMastered.
+// Publishes each graded answer and each newly mastered tier as an
+// `mv:outcome` event: widgets/README.md § "Outcome events".
 //
 // Three-tier schema:
 //   {
@@ -35,6 +37,13 @@
 // back to the first sentence of `explain` when absent).
 (function(global){
   function num(s){ return parseFloat(String(s).trim()); }
+
+  // Bubbling, so one listener on document hears every quiz. On the static
+  // site nothing listens; a listener that throws is reported by the browser
+  // and does not interrupt the grading that dispatched it.
+  function publish(el, detail){
+    el.dispatchEvent(new CustomEvent('mv:outcome', { detail, bubbles: true }));
+  }
 
   function sameSet(a, b){
     if(a.length !== b.length) return false;
@@ -771,6 +780,8 @@
           fb.textContent = '✗ try again';
           fb.style.color = 'var(--pink)';
         }
+        publish(qDiv, { kind: 'quiz-answer', concept: conceptId, tier,
+          item: `${tier}:${i + 1}`, outcome: ok ? 'correct' : 'wrong' });
         if(ok){
           passed.add(i);
           explainEl.style.display = 'block';
@@ -887,6 +898,17 @@
     const hasHard      = Array.isArray(quiz.hard)   && quiz.hard.length > 0;
     const hasExpert    = Array.isArray(quiz.expert) && quiz.expert.length > 0;
 
+    // Records a tier as mastered and publishes it only if it is new: a retake
+    // of a mastered tier re-asserts it silently. Mastery written by anything
+    // else (pathway's manual marks, a record restored from the service) goes
+    // straight to MVProgress, which publishes nothing.
+    function master(tier){
+      if(!global.MVProgress) return;
+      const was = global.MVProgress.isMastered(conceptId, tier);
+      global.MVProgress.setMastered(conceptId, tier, true);
+      if(!was) publish(host, { kind: 'mastery', concept: conceptId, tier, item: tier, outcome: 'mastered' });
+    }
+
     function setBadge(){
       const badge = host.querySelector('[data-role="badge"]');
       const v1Done     = !!(global.MVProgress && global.MVProgress.isMastered(conceptId, 'v1'));
@@ -922,7 +944,7 @@
       `;
       const qs = expertHost.querySelector('[data-role="expert-qs"]');
       renderTier(qs, conceptId, 'expert', quiz.expert, () => {
-        if(global.MVProgress) global.MVProgress.setMastered(conceptId, 'expert', true);
+        master('expert');
         setBadge();
       });
     }
@@ -968,7 +990,7 @@
       `;
       const qs = hardHost.querySelector('[data-role="hard-qs"]');
       renderTier(qs, conceptId, 'hard', quiz.hard, () => {
-        if(global.MVProgress) global.MVProgress.setMastered(conceptId, 'hard', true);
+        master('hard');
         setBadge();
         mountExpertGate();
       });
@@ -1006,7 +1028,7 @@
       // Detect transition: only render "Just unlocked" if v1 was NOT already
       // mastered when this quiz was mounted.
       const isTransition = !v1AlreadyAtMount;
-      if(global.MVProgress) global.MVProgress.setMastered(conceptId, 'v1', true);
+      master('v1');
       setBadge();
       mountHardGate();
       if(isTransition) renderJustUnlocked(justUnlockedHost, conceptId);

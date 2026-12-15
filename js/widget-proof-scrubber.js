@@ -29,6 +29,8 @@
 // move past it. Ask only on later steps so the support fades as the proof
 // goes on. The option buttons come from MVTeach.choices (js/widget-teach.js),
 // which the page loads because the renderer names MVTeach when any step asks.
+// The answer is published as a `prediction` outcome event for the step
+// (MVTeach.publish; widgets/README.md § "Outcome events").
 //
 // The container must exist before init() runs. After init, the widget's DOM
 // is built inside it; re-initializing the same element replaces the content.
@@ -285,7 +287,11 @@
         const ch = global.MVTeach.choices(askBox, {
           label: 'next step',
           options: s.ask.options,
-          onPick: (k) => { picks[i] = k; answered[i] = true; update(); }
+          onPick: (k) => {
+            picks[i] = k; answered[i] = true;
+            global.MVTeach.publish(askBox, 'prediction', k === s.ask.answer ? 'correct' : 'wrong', i + 1);
+            update();
+          }
         });
         if(answered[i]){
           if(picks[i] >= 0) ch.pick(picks[i], true);
@@ -297,7 +303,11 @@
           }
         } else {
           const show = el('button', { type: 'button', class: 'mv-linkbtn' }, ['just show me']);
-          show.addEventListener('click', () => { answered[i] = true; update(); });
+          show.addEventListener('click', () => {
+            answered[i] = true;
+            global.MVTeach.publish(askBox, 'prediction', 'shown', i + 1);
+            update();
+          });
           askBox.appendChild(show);
         }
       }

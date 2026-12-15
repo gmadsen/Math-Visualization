@@ -119,6 +119,7 @@ const STEPS = [
   { name: 'ajv',        script: 'test-ajv.mjs',                 fix: false },
   { name: 'doc-drift-unit', script: 'test-doc-drift.mjs',       fix: false },
   { name: 'progress-unit', script: 'test-progress.mjs',         fix: false },
+  { name: 'quiz-events-unit', script: 'test-quiz-events.mjs', fix: false },
   { name: 'page-helpers-unit', script: 'test-page-helpers.mjs', fix: false },
   { name: 'mindmap-core-unit', script: 'test-mindmap-core.mjs', fix: false },
   { name: 'home-core-unit', script: 'test-home-core.mjs',     fix: false },
