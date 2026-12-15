@@ -28,13 +28,13 @@ import { readFileSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderDoc } from './lib/render-doc.mjs';
-import { topicPages } from './lib/site-files.mjs';
+import { topicPagePath, topicPages } from './lib/site-files.mjs';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const CHECK = process.argv.includes('--check');
 const WHO = 'build-pages';
 
-const read = (rel) => { try { return readFileSync(join(repoRoot, rel)); } catch { return null; } };
+const read = (path) => { try { return readFileSync(path); } catch { return null; } };
 const tracked = new Set(execFileSync('git', ['ls-files', '-z', '--', '*.html'], { cwd: repoRoot, encoding: 'utf8' })
   .split('\0').filter((f) => f && !f.includes('/')));
 
@@ -54,13 +54,14 @@ for (const page of pages) {
     errors.push(`${slug}: content/${slug}.json does not render: ${err.message.split('\n')[0]}`);
     continue;
   }
-  const old = read(page);
+  const out = topicPagePath(repoRoot, slug);
+  const old = read(out);
   if (old && old.equals(html)) continue;
   if (CHECK) {
     errors.push(`${slug}: ${old ? 'renders differently from the first render of this run (is the render deterministic?)' : `${page} is missing`}`);
     continue;
   }
-  writeFileSync(join(repoRoot, page), html);
+  writeFileSync(out, html);
   written++;
 }
 
@@ -68,7 +69,7 @@ const topics = new Set(pages);
 const removed = [];
 for (const f of readdirSync(repoRoot).filter((f) => f.endsWith('.html')).sort()) {
   if (topics.has(f) || tracked.has(f)) continue;
-  const rendered = read(f).toString('utf8').includes(`MVQuiz.init('${f.slice(0, -5)}')`);
+  const rendered = read(join(repoRoot, f)).toString('utf8').includes(`MVQuiz.init('${f.slice(0, -5)}')`);
   if (!rendered) {
     errors.push(`${f}: an untracked page at the root that is not a topic's. .gitignore ignores every root *.html, ` +
       `so git does not show it: if it is a new hand-written page, \`git add -f ${f}\`; otherwise delete it`);

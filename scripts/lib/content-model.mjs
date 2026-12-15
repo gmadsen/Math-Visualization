@@ -8,6 +8,7 @@
 //   - concepts/<topic>.json  (per topic)      → concept entries
 //   - quizzes/<topic>.json   (per topic)      → quiz banks (optional)
 //   - <topic>.html            (per topic)     → parsed HTML + section map
+//     (the rendered page, read through site-files.mjs's readTopicPage)
 //
 // A single call to loadContentModel() populates:
 //
@@ -33,6 +34,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'node-html-parser';
+import { readTopicPage } from './site-files.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 // scripts/lib/content-model.mjs → repo root is two levels up.
@@ -115,22 +117,19 @@ function buildModel() {
     const conceptDoc = JSON.parse(readFileSync(conceptPath, 'utf8'));
     const page = conceptDoc.page || `${topicId}.html`;
 
-    // Parse the HTML page if present.
-    const pagePath = join(repoRoot, page);
-    let htmlRoot = null;
+    // Parse the rendered page. `page` is its URL on the site; the file is
+    // wherever build-pages writes topic pages, and a missing one throws:
+    // every consumer would otherwise see a topic with no sections.
     const sections = new Map();
-    if (existsSync(pagePath)) {
-      const raw = readFileSync(pagePath, 'utf8');
-      htmlRoot = parse(raw, {
-        // Preserve whitespace inside <pre> etc.
-        blockTextElements: {
-          script: true,
-          noscript: true,
-          style: true,
-          pre: true,
-        },
-      });
-    }
+    const htmlRoot = parse(readTopicPage(repoRoot, topicId), {
+      // Preserve whitespace inside <pre> etc.
+      blockTextElements: {
+        script: true,
+        noscript: true,
+        style: true,
+        pre: true,
+      },
+    });
 
     // Concept records.
     const conceptIds = [];
