@@ -21,12 +21,18 @@ What is on a page:
 - **The legacy widgets run unchanged** (all 14 on `category-theory` are tested): their markup comes from the existing registry renderers
   (`widgets/<slug>/index.mjs`, through `scripts/lib/render-doc.mjs`) and their scripts run on the existing page-global
   helpers and runtimes (`js/page-helpers.js`, `js/widget-teach.js`, …), copied into the build as they are.
-- **One widget rebuilt as a React island** on `category-theory`, `w-pb` ("Pullback in Set: predict its size"), shown right after the legacy
-  version, both labelled. Logic in `src/islands/pullback/pullback.ts` (framework-free), component in
-  `PullbackPredict.tsx`, build-time params validation in `params.ts`. Its maths is pre-typeset at build time, so the
-  island ships no KaTeX. Outcomes leave the island as a DOM event (`mv:outcome`), so nothing outside it knows it is React.
+- **One widget rebuilt as a React island, on a lab page of its own**: `lab-island-pullback.html`
+  (`src/pages/lab-island-pullback.astro`) is the `category-theory` page with `w-pb` ("Pullback in Set: predict its
+  size") shown twice, the legacy version and right after it the island, both labelled, under a note saying what the
+  page is. It is a comparison kept from the stack decision, and the working proof that a React figure can sit in a
+  page, hydrate, publish `mv:outcome` events and fall back to its server-rendered form. It is deployed and linked from
+  nowhere (like the repository's `lab/`), carries `noindex` and its own title, and records nothing: it has no history
+  client, page config or service mark. The topic page itself carries no island. Logic in
+  `src/islands/pullback/pullback.ts` (framework-free), component in `PullbackPredict.tsx`, build-time params
+  validation in `params.ts`. Its maths is pre-typeset at build time, so the island ships no KaTeX. Outcomes leave the
+  island as a DOM event (`mv:outcome`), so nothing outside it knows it is React.
 - **The history client** (`src/client/history.ts`): records quiz answers, mastery, and widget predictions and goals
-  from the `mv:outcome` events the legacy runtimes and the island publish (`widgets/README.md` § "Outcome events");
+  from the `mv:outcome` events the quiz and teaching runtimes publish (`widgets/README.md` § "Outcome events");
   queues them in `localStorage` (`mvnb.history.queue.v1`); sends them when the service is reachable; shows the
   `static` / `connected` mark in the bottom-right corner (A6), updated in place every 3 s. On a site with no
   service at all (`status.json` says `absent`: the static build served as plain files) it asks once, then neither
@@ -52,7 +58,7 @@ which `scripts/sync-legacy-assets.mjs` copies into `public/` as they are), so ru
 cd app
 npm ci
 npm run build          # static build in dist/: works from any static server, under any sub-path
-npm run serve          # the web app's front: http://127.0.0.1:48730/ (dist/ + /api/ forwarded to the service)
+npm run serve          # the web app's front: http://127.0.0.1:48730/category-theory.html (dist/ + /api/ forwarded to the service)
 ```
 
 Start the service in another terminal (`cd service && uv run mv-service`), or run both with Docker from the repo root
@@ -85,10 +91,10 @@ database, and stop them by pid.
   cutover will serve: this build's topic pages, `_astro/`, `record.html` and `status.json`, and everything else (the
   home page and every other hand-written page, `css/`, `js/`, the data files) from the repository, which `site.yml`
   builds and browser-tests on every push without deploying it. The copies in `public/` must match the repository's
-  files byte for byte, or that build fails; `dist/index.html`, this prototype's landing page, is not part of it. A full
+  files byte for byte, or that build fails. A full
   build takes about a minute and `dist/` is about 93 MB (maths typeset into the HTML). In `dist/` on its own, the links
-  in the top bar to the hand-written pages (home, all topics, search, …) lead nowhere: the prototype builds only topic
-  pages and its own index and record pages.
+  in the top bar to the hand-written pages (home, all topics, search, …) lead nowhere: the prototype builds only the topic
+  pages, the record page and the lab page; `dist/` has no home page of its own.
 - One schema for a topic's shape: `src/content.config.ts` checks every `content/<topic>.json` against
   `schemas/topic-content.schema.json` itself, with Ajv (`ajv` 8.20.0, the validator the repo's own `validate-schema.mjs`
   uses), not a zod copy. Its TypeScript type, `TopicDoc`, names only the fields the app reads (section ids, widget

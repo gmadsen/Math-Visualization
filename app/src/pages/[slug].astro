@@ -1,9 +1,8 @@
 ---
 // ABOUTME: A topic page built from content/<slug>.json: the template's own head and body (scripts/lib/topic-shell.mjs)
-// ABOUTME: with maths typeset at build time, plus the app's additions: service mark, history client and islands.
+// ABOUTME: with maths typeset at build time, plus the app's additions: service mark, history client and page config.
 import { getCollection } from 'astro:content';
 import ServiceMark from '../components/ServiceMark.astro';
-import PullbackIsland from '../islands/pullback/PullbackIsland.astro';
 import { loadTopic } from '../lib/topic';
 import '../styles/app.css';
 
@@ -11,15 +10,8 @@ export async function getStaticPaths() {
   return (await getCollection('topics')).map((t) => ({ params: { slug: t.id } }));
 }
 
-// Islands shown after a legacy widget, keyed by topic then widget id. Each is
-// an Astro component taking the legacy block's params and the page's macros.
-const ISLANDS: Record<string, Record<string, typeof PullbackIsland>> = {
-  'category-theory': { 'w-pb': PullbackIsland },
-};
-
 const { slug } = Astro.params;
-const islands = ISLANDS[slug] || {};
-const page = await loadTopic(slug, Object.keys(islands));
+const page = await loadTopic(slug);
 const pageConfig = JSON.stringify({ topic: slug, sectionConcept: page.sectionConcept }).replace(/</g, '\\u003c');
 ---
 <!doctype html>
@@ -33,16 +25,7 @@ const pageConfig = JSON.stringify({ topic: slug, sectionConcept: page.sectionCon
 </script>
 </head>
 <body data-section={page.section}>
-{page.bodyHtml.map((html, i) => {
-  const id = page.islandOrder[i];
-  const Island = id ? islands[id] : null;
-  return (
-    <>
-      <Fragment set:html={html} />
-      {Island && <Island legacy={page.widgetParams[id]} macros={page.macros} />}
-    </>
-  );
-})}
+<Fragment set:html={page.bodyHtml.join('')} />
 <ServiceMark />
 </body>
 </html>

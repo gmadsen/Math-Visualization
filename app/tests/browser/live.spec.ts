@@ -1,5 +1,5 @@
-// ABOUTME: Browser tests of the live feature against the real front, service and a temporary SQLite file:
-// ABOUTME: recording, "Your record" across reloads and restarts, the static fallback and later sync, export/delete/reset.
+// ABOUTME: Browser tests of the live feature against the real front, service and a temporary SQLite file: recording,
+// ABOUTME: "Your record" across reloads and restarts, the static fallback and sync, export/delete/reset, a lab page recording nothing.
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
@@ -77,7 +77,7 @@ test('a quiz answer shows in "Your record" and survives a reload and a service r
   expect(problems).toEqual([]);
 });
 
-test('mastery and widget outcomes, legacy and island, are recorded too', async ({ page }) => {
+test('mastery and widget outcomes are recorded too', async ({ page }) => {
   const problems = watch(page);
   await page.goto(`${BASE}/category-theory.html`);
   await expect(page.locator('.mv-service-mark')).toHaveText('connected');
@@ -85,17 +85,40 @@ test('mastery and widget outcomes, legacy and island, are recorded too', async (
   const legacy = page.locator('#w-pb');
   await legacy.locator('.mv-choice').nth(0).click();
   await legacy.locator('.mv-commit-reveal').click();
-  const island = page.locator('#w-pb-island');
-  await island.scrollIntoViewIfNeeded();
-  await island.getByRole('button', { name: 'just show me' }).click();
   await expect.poll(() => queued(page)).toBe(0);
 
   const rows = (await recordRows(page)).join('\n');
   expect(rows).toContain('Mastered “categories-morphisms”.');
   expect(rows).toContain('Predicted the outcome in widget w-pb incorrectly.');
-  expect(rows).toContain('Asked widget w-pb-island to show the answer without predicting.');
   // Section 5 (#lim) belongs to the concept whose quiz closes it, in #adj.
   expect(rows).toMatch(/Yoneda, limits.*\n?.*Predicted the outcome in widget w-pb/i);
+  expect(problems).toEqual([]);
+});
+
+test('the lab page records nothing, though its widgets and quizzes publish outcomes', async ({ page }) => {
+  const problems = watch(page);
+  const events = async () => (await page.request.get(`${BASE}/api/events`).then((r) => r.json())).events.length;
+  const before = await events();
+  await page.addInitScript(() => {
+    const w = window as unknown as { outcomes: number };
+    w.outcomes = 0;
+    document.addEventListener('mv:outcome', () => { w.outcomes += 1; });
+  });
+  await page.goto(`${BASE}/lab-island-pullback.html`);
+  await page.waitForFunction(() => document.querySelectorAll('.quiz [data-role="check"]').length > 0);
+  await answer(page, 1, false);
+  const legacy = page.locator('#w-pb');
+  await legacy.locator('.mv-choice').nth(0).click();
+  await legacy.locator('.mv-commit-reveal').click();
+  const island = page.locator('#w-pb-island');
+  await island.scrollIntoViewIfNeeded();
+  await island.getByRole('button', { name: 'just show me' }).click();
+  await expect.poll(() => page.evaluate(() => (window as unknown as { outcomes: number }).outcomes)).toBe(3);
+
+  // Longer than the history client's 3 s poll, had it been running.
+  await page.waitForTimeout(4000);
+  expect(await queued(page)).toBe(0);
+  expect(await events()).toBe(before);
   expect(problems).toEqual([]);
 });
 
