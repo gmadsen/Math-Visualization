@@ -1,4 +1,4 @@
-// ABOUTME: Astro config for the prototype site: fully static output, flat .html files at the root, React islands,
+// ABOUTME: Astro config for the site's topic pages: fully static output, flat .html files at the root, React islands,
 // ABOUTME: relative asset URLs after build, no dev toolbar. Telemetry is off via ASTRO_TELEMETRY_DISABLED in npm scripts.
 import react from '@astrojs/react';
 import { defineConfig } from 'astro/config';

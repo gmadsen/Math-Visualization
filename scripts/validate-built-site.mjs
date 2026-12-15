@@ -13,13 +13,12 @@
 // tests, which block every non-local request, keep passing. External <a>
 // links are navigation and are not checked.
 //
-// The app variant (build-site.mjs --app) adds Astro's pages: their module
-// scripts and islands load bundles from _astro/, which import one another, so
-// module imports are followed from every page; and it must carry a
-// status.json saying the service is absent (--app checks that).
+// The topic pages are Astro's: their module scripts and islands load bundles
+// from _astro/, which import one another, so module imports are followed from
+// every page. The site must carry a status.json saying the service is absent.
 //
 // Usage:
-//   node scripts/validate-built-site.mjs <siteDir> [--app]
+//   node scripts/validate-built-site.mjs <siteDir>
 
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, normalize, relative, resolve, sep } from 'node:path';
@@ -157,12 +156,8 @@ function checkModuleGraph(siteDir, entries, exists) {
   return problems;
 }
 
-/**
- * Every problem with the site at `siteDir`, as human-readable strings.
- * `app`: the site is build-site.mjs --app's, which must say the service is
- * absent.
- */
-export function validateSite(siteDir, { outputPatterns = buildOutputPatterns(repoRoot), topicPages = repoTopicPages(repoRoot), app = false } = {}) {
+/** Every problem with the site at `siteDir`, as human-readable strings. */
+export function validateSite(siteDir, { outputPatterns = buildOutputPatterns(repoRoot), topicPages = repoTopicPages(repoRoot) } = {}) {
   const problems = [];
   for (const pattern of outputPatterns) {
     const hits = matchOutputPattern(siteDir, pattern);
@@ -188,32 +183,28 @@ export function validateSite(siteDir, { outputPatterns = buildOutputPatterns(rep
     }
   }
   problems.push(...checkModuleGraph(siteDir, modules, exists));
-  if (app) {
-    // The history client reads it to know there is no service to send to.
-    let status = null;
-    try { status = JSON.parse(readFileSync(join(siteDir, 'status.json'), 'utf8')); } catch (err) {
-      problems.push(err.code === 'ENOENT' ? 'status.json missing' : `status.json is not JSON: ${err.message}`);
-    }
-    if (status && status.service !== 'absent') problems.push(`status.json must say {"service":"absent"}, not ${JSON.stringify(status)}`);
+  // The history client reads it to know there is no service to send to.
+  let status = null;
+  try { status = JSON.parse(readFileSync(join(siteDir, 'status.json'), 'utf8')); } catch (err) {
+    problems.push(err.code === 'ENOENT' ? 'status.json missing' : `status.json is not JSON: ${err.message}`);
   }
+  if (status && status.service !== 'absent') problems.push(`status.json must say {"service":"absent"}, not ${JSON.stringify(status)}`);
   return { problems, pages: pages.length };
 }
 
 const isMain = process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1]);
 if (isMain) {
   const args = process.argv.slice(2);
-  const app = args.includes('--app');
-  const rest = args.filter((a) => a !== '--app');
-  if (rest.length !== 1 || rest[0].startsWith('-')) {
-    console.error('usage: node scripts/validate-built-site.mjs <siteDir> [--app]');
+  if (args.length !== 1 || args[0].startsWith('-')) {
+    console.error('usage: node scripts/validate-built-site.mjs <siteDir>');
     process.exit(2);
   }
-  const siteDir = resolve(rest[0]);
+  const siteDir = resolve(args[0]);
   if (!existsSync(join(siteDir))) {
     console.error(`validate-built-site: ${siteDir} does not exist`);
     process.exit(2);
   }
-  const { problems, pages } = validateSite(siteDir, { app });
+  const { problems, pages } = validateSite(siteDir);
   if (problems.length) {
     console.error(`validate-built-site: ${problems.length} problem(s) in ${relative(process.cwd(), siteDir) || '.'}:`);
     for (const p of problems.slice(0, 50)) console.error(`  - ${p}`);

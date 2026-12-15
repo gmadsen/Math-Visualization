@@ -1,5 +1,5 @@
 // ABOUTME: Defines the site's pages (topics from content/, hand-written root pages, where a rendered topic page is) and
-// ABOUTME: which files are deployed: tracked files minus repo-only tooling, plus the untracked build outputs.
+// ABOUTME: which repository files are deployed: tracked files minus repo-only tooling, plus the untracked build outputs.
 
 import { execFileSync } from 'node:child_process';
 import { existsSync, lstatSync, readFileSync, readdirSync } from 'node:fs';
@@ -13,8 +13,8 @@ import { join, relative } from 'node:path';
 // (validate-built-site would catch one that did). CLAUDE.md is a symlink to
 // AGENTS.md; upload-pages-artifact archives with --dereference, so serving it
 // would just publish a second copy.
-// app/, service/ and compose.yaml are the web-app prototype (app/README.md):
-// its own build and runtime, not part of the static site that is deployed.
+// app/, service/ and compose.yaml are the web app's sources (app/README.md):
+// build-site.mjs takes what the site serves from app/dist, never from app/.
 const EXCLUDED_PREFIXES = ['scripts/', 'app/', 'service/'];
 const EXCLUDED_FILES = new Set(['CLAUDE.md', 'compose.yaml']);
 

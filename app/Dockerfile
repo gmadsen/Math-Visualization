@@ -1,4 +1,4 @@
-# ABOUTME: Image for the web app's front: builds the whole site as it is deployed (scripts/build-site.mjs --app: the
+# ABOUTME: Image for the web app's front: builds the whole site as it is deployed (scripts/build-site.mjs: the
 # ABOUTME: repository's pages plus Astro's topic pages), then serves it with server/front.mjs, which forwards /api/ to the service.
 #
 # Build context: the checkout's .git and nothing else (app/Dockerfile.dockerignore).
@@ -17,7 +17,7 @@ WORKDIR /repo
 # Any commit changes .git and so reruns these; the npm cache keeps them short.
 RUN --mount=type=cache,target=/root/.npm npm ci --prefix scripts --no-audit --no-fund
 RUN --mount=type=cache,target=/root/.npm cd app && npm ci --no-audit --no-fund
-RUN node scripts/build-site.mjs /site --app
+RUN node scripts/build-site.mjs /site
 
 FROM node:26.15.0-slim
 WORKDIR /srv/app

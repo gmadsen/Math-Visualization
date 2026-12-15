@@ -97,7 +97,7 @@ Five shared parts for the moves in `docs/design-principles.md` § "Teaching patt
 
 ## Outcome events
 
-What a reader does that their history should hold is published by the runtime that decides it, as one DOM event: `CustomEvent('mv:outcome', { detail, bubbles: true })`, dispatched from the element the outcome belongs to, so one listener on `document` hears every quiz and widget on the page. Nothing on the static site listens; the web app's history recorder (`app/src/client/history.ts`) does. A listener must not need the page's markup: everything it records is in `detail`. A component outside these runtimes (the prototype's React islands) dispatches the same event with the same fields.
+What a reader does that their history should hold is published by the runtime that decides it, as one DOM event: `CustomEvent('mv:outcome', { detail, bubbles: true })`, dispatched from the element the outcome belongs to, so one listener on `document` hears every quiz and widget on the page. The web app's history recorder (`app/src/client/history.ts`, on every topic page) listens; on a site with no service it keeps nothing. A listener must not need the page's markup: everything it records is in `detail`. A component outside these runtimes (the app's React islands) dispatches the same event with the same fields.
 
 | `kind` | fired by, from | when | `detail` besides `kind` |
 |---|---|---|---|

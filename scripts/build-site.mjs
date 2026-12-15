@@ -1,16 +1,13 @@
 #!/usr/bin/env node
-// ABOUTME: Builds the deployable site into a fresh directory: runs rebuild.mjs --build-outputs, copies the served files
-// ABOUTME: (tracked files minus repo tooling, plus build outputs) and validates the result; --app takes topic pages from Astro.
+// ABOUTME: Builds the deployable site into a fresh directory: runs rebuild.mjs --build-outputs and the Astro build in app/,
+// ABOUTME: copies the served files (tracked files and build outputs, topic pages from Astro) and validates the result.
 //
 // The single definition of "build the site", used by .github/workflows/site.yml
-// on every PR and push and locally the same way. The full CI sequence is:
+// on every PR and push, by the front's image (app/Dockerfile) and locally the
+// same way; site.yml's header lists the full sequence CI runs. Needs Node 22+
+// and `npm ci` in app/ (app/README.md § Requirements); without them it fails
+// before building anything.
 //
-//   npm ci --prefix scripts
-//   (cd scripts && npx playwright install chromium)
-//   node scripts/build-site.mjs <outDir>
-//   node scripts/test-browser-smoke.mjs --root <outDir> --all-pages
-//
-// after which CI uploads <outDir> as the Pages artifact (and deploys it on main).
 // Assembling a copy, rather than deleting non-served files in place, means a
 // local run can't destroy .git or node_modules and the tests run against
 // exactly the bytes that get uploaded.
@@ -18,11 +15,11 @@
 // <outDir> must not exist yet (or be empty) and must be outside the repo, so
 // nothing is overwritten and repo-walking scripts never see a second copy.
 //
-// --app assembles the site the cutover will serve (PLAN.md § Web app): it
-// also runs the Astro build in app/ (Node 22+ and `npm ci` in app/ first) and
-// takes every topic page from it, plus what only the app produces (APP_ONLY
-// below). Everything else comes from the repository and its build outputs, as
-// without the flag: one producer per file. The app keeps its own copies of
+// Every topic page comes from the Astro build (maths typeset at build time),
+// plus what only the app produces (APP_ONLY below). Everything else comes from
+// the repository and its build outputs: one producer per file. The topic
+// pages rebuild.mjs renders at the repository root are the validators' input
+// and a quick local preview, not served. The app keeps its own copies of
 // the shared files (css/, js/, quiz banks, KaTeX, …) in app/public/ so it
 // runs on its own; any of those whose bytes differ from the repository's
 // fails the build, so the two copies cannot drift apart unnoticed.
@@ -39,7 +36,7 @@ const repoRoot = resolve(scriptsDir, '..');
 const appDir = join(repoRoot, 'app');
 const appDist = join(appDir, 'dist');
 
-// What the app variant takes from app/dist besides the topic pages: what only
+// What the site takes from app/dist besides the topic pages: what only
 // the app produces. status.json tells the history client that this site has
 // no service. lab-island-pullback.html is a lab page (linked from nowhere,
 // like lab/): category-theory with one widget rebuilt as a React island.
@@ -47,13 +44,11 @@ const APP_ONLY_FILES = new Set(['record.html', 'status.json', 'lab-island-pullba
 const isAppOnly = (rel) => rel.startsWith('_astro/') || APP_ONLY_FILES.has(rel);
 
 const args = process.argv.slice(2);
-const app = args.includes('--app');
-const rest = args.filter((a) => a !== '--app');
-if (rest.length !== 1 || rest[0].startsWith('-')) {
-  console.error('usage: node scripts/build-site.mjs <outDir> [--app]');
+if (args.length !== 1 || args[0].startsWith('-')) {
+  console.error('usage: node scripts/build-site.mjs <outDir>');
   process.exit(2);
 }
-const outDir = resolve(rest[0]);
+const outDir = resolve(args[0]);
 if (!relative(repoRoot, outDir).startsWith('..')) {
   console.error(`build-site: ${outDir} is inside the repo; pick a directory outside it`);
   process.exit(2);
@@ -63,7 +58,7 @@ if (existsSync(outDir) && readdirSync(outDir).length) {
   process.exit(2);
 }
 
-if (app) checkAppPrerequisites();
+checkAppPrerequisites();
 
 const build = spawnSync(process.execPath, [join(scriptsDir, 'rebuild.mjs'), '--build-outputs'], { cwd: repoRoot, stdio: 'inherit' });
 if (build.status !== 0) {
@@ -72,17 +67,16 @@ if (build.status !== 0) {
 }
 
 // [source directory, site-relative path] for every file of the site.
-let copies = siteFiles(repoRoot).map((rel) => [repoRoot, rel]);
-if (app) copies = appCopies(copies.map(([, rel]) => rel));
+const copies = siteCopies(siteFiles(repoRoot));
 for (const [from, rel] of copies) {
   const dest = join(outDir, rel);
   mkdirSync(dirname(dest), { recursive: true });
   copyFileSync(join(from, rel), dest);
 }
 console.log(`\nbuild-site: copied ${copies.length} files to ${outDir}` +
-  (app ? ` (${copies.filter(([from]) => from === appDist).length} of them from the Astro build)` : ''));
+  ` (${copies.filter(([from]) => from === appDist).length} of them from the Astro build)`);
 
-const { problems, pages } = validateSite(outDir, { app });
+const { problems, pages } = validateSite(outDir);
 if (problems.length) {
   console.error(`build-site: the assembled site has ${problems.length} problem(s):`);
   for (const p of problems.slice(0, 50)) console.error(`  - ${p}`);
@@ -92,7 +86,7 @@ if (problems.length) {
 console.log(`build-site: validated ${pages} pages — references resolve and build outputs are present`);
 
 function fail(lines) {
-  console.error(`build-site --app: ${lines[0]}`);
+  console.error(`build-site: ${lines[0]}`);
   for (const l of lines.slice(1, 51)) console.error(`  - ${l}`);
   if (lines.length > 51) console.error(`  … ${lines.length - 51} more`);
   process.exit(1);
@@ -123,13 +117,13 @@ function walk(dir, base = dir) {
 }
 
 /**
- * Runs the Astro build and returns the app variant's copies: the repository's
+ * Runs the Astro build and returns the site's copies: the repository's
  * files (`repoFiles`, as siteFiles lists them) with every topic page taken
  * from app/dist instead, plus APP_ONLY. Fails, naming the files, on a topic
  * with no Astro page, a shared file whose app copy differs from the
  * repository's, or anything else app/dist holds that the site would drop.
  */
-function appCopies(repoFiles) {
+function siteCopies(repoFiles) {
   // The app's own npm script, so `npm run build` in app/ and this are one
   // build. This Node's directory goes first on PATH: npm and astro then run
   // on the Node that passed checkAppPrerequisites, whatever else is on PATH.

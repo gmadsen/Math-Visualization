@@ -1,4 +1,4 @@
-# service/: the web-app prototype's service (FastAPI + SQLite)
+# service/: the web app's service (FastAPI + SQLite)
 
 The program behind the notebook's first live feature, **the reader's history**: what the reader did on a page (a quiz
 answer, a concept mastered, a widget prediction or goal), which concept, the outcome, and when. One reader, on their

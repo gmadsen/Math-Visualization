@@ -4,7 +4,7 @@
 // Copies rather than symlinks: Vite's public dir copy and Docker's build
 // context both treat symlinks inconsistently, and a copy makes the served
 // bytes exactly what was built. public/ copies are gitignored. The repo's
-// scripts/build-site.mjs --app fails if a copy differs from the repo's file.
+// scripts/build-site.mjs fails if a copy differs from the repo's file.
 import { cpSync, existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';

@@ -8,32 +8,26 @@ name: site
 #
 #   npm ci --prefix scripts
 #   (cd scripts && npx playwright install firefox chromium)
+#   (cd app && npm ci)                               # Node 22 or later from here on
 #   node scripts/build-site.mjs /tmp/site            # must not exist yet
 #   node scripts/test-browser-smoke.mjs --root /tmp/site --all-pages
 #   node scripts/test-browser-smoke.mjs --root /tmp/site --browser chromium
 #   node scripts/test-offline-bundle.mjs --site /tmp/site --serve
-#   (cd app && npm ci)                               # Node 22 or later from here on
-#   node scripts/build-site.mjs /tmp/site-app --app
-#   node scripts/test-browser-smoke.mjs --root /tmp/site-app --all-pages
 #
-# build-site.mjs runs `rebuild.mjs --build-outputs` (the untracked topic pages,
-# KaTeX copied into vendor/katex/, bundles, search index, recent-updates
-# manifest, coverage report), copies the served files (tracked files minus repo
-# tooling, plus those outputs) into a fresh directory, and runs
+# build-site.mjs runs `rebuild.mjs --build-outputs` (KaTeX copied into
+# vendor/katex/, bundles, search index, recent-updates manifest, coverage
+# report, and the topic pages the validators read) and the Astro build in
+# app/, which renders every topic page from content/*.json with its maths
+# typeset at build time (PLAN.md § Web app). It copies the served files
+# (tracked files minus repo tooling, the build outputs, the topic pages from
+# Astro, and what only the app produces) into a fresh directory, fails if the
+# app's copies of shared files have drifted from the repository's, and runs
 # validate-built-site.mjs on it. The browser test then serves that directory
 # with no network access (the site loads nothing from a third party), and the
-# same directory is what gets uploaded. Every page is
-# checked in Firefox, the reader's browser; Chromium runs the curated sample
-# and the phone check, which Playwright's Firefox cannot emulate. The topic
-# pages are rendered from content/*.json here, not checked out, and the
-# validator fails if one is missing. No Jekyll: the legacy builder choked on
-# KaTeX `{{` in topic HTML.
-#
-# Then the same site with the topic pages Astro builds in app/ (maths typeset
-# at build time; PLAN.md § Web app), as the cutover will serve it:
-# `build-site.mjs --app` also runs the Astro build and fails if the app's
-# copies of shared files have drifted from the repository's. It is built and
-# tested in Firefox on every page, never uploaded or deployed.
+# same directory is what gets uploaded. Every page is checked in Firefox, the
+# reader's browser; Chromium runs the curated sample and the phone check,
+# which Playwright's Firefox cannot emulate. No Jekyll: the legacy builder
+# choked on KaTeX `{{` in topic HTML.
 
 on:
   push:
@@ -82,6 +76,9 @@ jobs:
         run: |
           sudo find /etc/apt/sources.list.d -type f ! -name 'ubuntu.sources' -print -delete
           npx playwright install --with-deps firefox chromium
+      - name: Install the web app's dependencies
+        working-directory: app
+        run: npm ci
       - name: Build and validate the site
         run: node scripts/build-site.mjs "$RUNNER_TEMP/site"
       - name: Browser smoke test against the built site, every page, Firefox
@@ -96,13 +93,6 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: ${{ runner.temp }}/site
-      - name: Install the web app's dependencies
-        working-directory: app
-        run: npm ci
-      - name: Build and validate the site with Astro's topic pages (not deployed)
-        run: node scripts/build-site.mjs "$RUNNER_TEMP/site-app" --app
-      - name: Browser smoke test against the Astro variant, every page, Firefox
-        run: node scripts/test-browser-smoke.mjs --root "$RUNNER_TEMP/site-app" --all-pages
 
   deploy:
     # needs: a failed build, validation or smoke test means no deploy.

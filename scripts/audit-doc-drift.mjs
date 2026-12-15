@@ -60,8 +60,8 @@
 //      NOT auto-fix; the user updates the prose.
 //
 //   7. Browser-storage keys vs. AGENTS.md.
-//      Every quoted `mvnb.*` key in js/*.js, the served pages and the web-app
-//      prototype's app/src must appear in AGENTS.md (the Storage convention);
+//      Every quoted `mvnb.*` key in js/*.js, the served pages and the web
+//      app's client source in app/src must appear in AGENTS.md (the Storage convention);
 //      a listed key no code uses warns.
 //
 // CLI:
@@ -627,9 +627,9 @@ export function findStorageKeyDrift({ codeFiles, agentsText }) {
 }
 
 // The code that owns storage keys: the static site's js/ and pages, and the
-// web-app prototype's client source (app/src; AGENTS.md lists its keys under
-// "web-app prototype only"). The prototype's tests and node_modules quote
-// keys without owning them, so they are not scanned.
+// web app's client source (app/src; AGENTS.md lists its keys on a line of
+// their own). The app's tests and node_modules quote keys without owning
+// them, so they are not scanned.
 const APP_SOURCE_RE = /\.(?:[cm]?[jt]sx?|astro)$/;
 
 export function storageCodeFiles(root = repoRoot) {
