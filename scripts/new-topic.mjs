@@ -48,6 +48,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderDoc } from './lib/render-doc.mjs';
+import { topicPagePath } from './lib/site-files.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const scriptsDir = dirname(__filename);
@@ -193,7 +194,7 @@ if (!sectionName) {
 }
 
 // ----- Target paths -----
-const htmlPath = join(repoRoot, `${slug}.html`);
+const htmlPath = topicPagePath(repoRoot, slug);
 const conceptPath = join(repoRoot, 'concepts', `${slug}.json`);
 const quizPath = join(repoRoot, 'quizzes', `${slug}.json`);
 const indexPath = join(repoRoot, 'concepts', 'index.json');

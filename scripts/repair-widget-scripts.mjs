@@ -46,6 +46,7 @@ import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 
 import { findScripts, referencedIdsInScript } from './lib/script-scan.mjs';
+import { readTopicPage } from './lib/site-files.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -336,7 +337,6 @@ function md5(buf) {
 }
 
 function verifyRoundtrip(topicSlug) {
-  const htmlPath = resolve(repoRoot, `${topicSlug}.html`);
   const r = spawnSync(
     process.execPath,
     [resolve(__dirname, 'render-topic.mjs'), topicSlug],
@@ -346,7 +346,7 @@ function verifyRoundtrip(topicSlug) {
     return { ok: false, reason: `render-topic exit ${r.status}: ${r.stderr}` };
   }
   const rendered = r.stdout;
-  const onDisk = readFileSync(htmlPath, 'utf8');
+  const onDisk = readTopicPage(repoRoot, topicSlug);
   if (rendered === onDisk) return { ok: true };
   return {
     ok: false,

@@ -62,10 +62,11 @@
 // Idempotent: after --fix, a second run finds 0 rewritable candidates
 // (hex literals are gone). Audit after --fix reports whatever remains.
 
-import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { themeLiterals } from './lib/theme-literals.mjs';
+import { allPages, handWrittenPages } from './lib/site-files.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const repoRoot = resolve(dirname(__filename), '..');
@@ -467,14 +468,6 @@ const STYLE_SKIP_FILES = new Set([
   'latex-cheatsheet.html',
 ]);
 
-function isTopicPage(file) {
-  return existsSync(join(repoRoot, 'content', file.replace(/\.html$/, '.json')));
-}
-
-const htmlFiles = readdirSync(repoRoot)
-  .filter((f) => f.endsWith('.html'))
-  .sort();
-
 
 // ─────────────────────────────────────────────────────────────────────────
 // GATE: theme-insensitive colour literals in CSS the themes must reach.
@@ -491,7 +484,7 @@ function runGate() {
     report(`css/${f}`, text, 0, text);
   }
   const metaPages = [
-    ...htmlFiles.filter((f) => !isTopicPage(f)),
+    ...handWrittenPages(repoRoot),
     ...readdirSync(join(repoRoot, 'sections')).filter((f) => f.endsWith('.html')).sort().map((f) => `sections/${f}`),
   ];
   for (const f of metaPages) {
@@ -527,6 +520,10 @@ function runGate() {
 
 if (GATE) runGate();
 
+// Every root page, topic pages included: the gate above needs only the
+// hand-written ones, so it runs without the rendered pages.
+const pages = allPages(repoRoot);
+
 // ─────────────────────────────────────────────────────────────────────────
 // Main.
 
@@ -539,8 +536,7 @@ if (FIX) {
   const stylePerFile = [];
   const refused = [];
 
-  for (const file of htmlFiles) {
-    const abs = join(repoRoot, file);
+  for (const { name: file, path: abs, topic } of pages) {
     let html;
     try { html = readFileSync(abs, 'utf8'); } catch { continue; }
 
@@ -558,7 +554,7 @@ if (FIX) {
     // Apply both substitution sets in one right-to-left pass (offsets are
     // from the ORIGINAL html, so merging the lists is safe).
     const combined = [...attrSubs, ...styleSubs];
-    if (combined.length > 0 && isTopicPage(file)) {
+    if (combined.length > 0 && topic) {
       refused.push({ file, html, subs: combined });
       continue;
     }
@@ -573,7 +569,7 @@ if (FIX) {
     totalStyleSubs += styleSubs.length;
   }
 
-  console.log(`color-vars [FIX]: scanned ${htmlFiles.length} HTML file(s)`);
+  console.log(`color-vars [FIX]: scanned ${pages.length} HTML file(s)`);
   console.log(`  SVG paint-attr substitutions applied: ${totalAttrSubs}`);
   console.log(`  <style>-block substitutions applied:   ${totalStyleSubs}`);
   if (!patternRe) {
@@ -617,8 +613,7 @@ const perFile = new Map(); // file -> array of offender rows
 let grandTotal = 0;
 const allOffenders = [];
 
-for (const file of htmlFiles) {
-  const abs = join(repoRoot, file);
+for (const { name: file, path: abs } of pages) {
   let html;
   try { html = readFileSync(abs, 'utf8'); } catch { continue; }
 
@@ -638,7 +633,7 @@ for (const file of htmlFiles) {
   for (const e of enriched) allOffenders.push(e);
 }
 
-console.log(`color-vars: scanned ${htmlFiles.length} HTML file(s)\n`);
+console.log(`color-vars: scanned ${pages.length} HTML file(s)\n`);
 
 const filesWithHits = [...perFile.entries()]
   .filter(([, arr]) => arr.length > 0)

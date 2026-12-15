@@ -83,6 +83,7 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { allPages } from './lib/site-files.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 // `MV_REPO_ROOT` lets scripts/test-doc-drift.mjs run the audit on a fixture tree.
@@ -635,7 +636,7 @@ export function storageCodeFiles(root = repoRoot) {
   const files = [];
   const add = (rel) => files.push({ path: rel, text: readFileSync(join(root, rel), 'utf8') });
   for (const f of readdirSync(join(root, 'js'))) if (f.endsWith('.js')) add(`js/${f}`);
-  for (const f of readdirSync(root)) if (f.endsWith('.html')) add(f);
+  for (const page of allPages(root)) files.push({ path: page.name, text: readFileSync(page.path, 'utf8') });
   const sectionsDir = join(root, 'sections');
   if (existsSync(sectionsDir)) {
     for (const f of readdirSync(sectionsDir)) if (f.endsWith('.html')) add(`sections/${f}`);

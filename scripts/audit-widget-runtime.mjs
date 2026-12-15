@@ -23,9 +23,10 @@
 // from test-topic-jsdom.mjs. Single-process sequential — running ~140
 // JSDOM instances takes ~10 minutes but avoids subprocess overhead.
 
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readTopicPage, topicPagePath, topicSlugs as contentTopicSlugs } from './lib/site-files.mjs';
 import { JSDOM, VirtualConsole } from 'jsdom';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -43,10 +44,7 @@ const QUIET = argv.includes('--quiet');
 // ─── topic discovery ────────────────────────────────────────────────────
 
 const topicSlugs = (() => {
-  const contentDir = join(repoRoot, 'content');
-  const slugs = readdirSync(contentDir)
-    .filter((f) => f.endsWith('.json'))
-    .map((f) => f.slice(0, -'.json'.length));
+  const slugs = contentTopicSlugs(repoRoot);
   return ONLY ? slugs.filter((s) => ONLY.has(s)) : slugs;
 })();
 
@@ -222,9 +220,8 @@ function exerciseControl(window, widget, control) {
 // ─── per-topic audit ────────────────────────────────────────────────────
 
 async function auditTopic(slug) {
-  const file = `${slug}.html`;
-  const abs = join(repoRoot, file);
-  const html = readFileSync(abs, 'utf8');
+  const abs = topicPagePath(repoRoot, slug);
+  const html = readTopicPage(repoRoot, slug);
   const inlined = inlineLocalScripts(html);
 
   const errors = [];

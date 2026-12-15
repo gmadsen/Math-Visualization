@@ -29,6 +29,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, unlinkSync, writeFile
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { changelogCommits, readPageHistories, requireGitCheckout, topicFiles } from './lib/page-history.mjs';
+import { handWrittenPages, topicSlugs } from './lib/site-files.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const repoRoot = resolve(dirname(__filename), '..');
@@ -48,12 +49,11 @@ export function readChangelog(page) {
 
 const CHANGELOG_SRC_RE = /<script src="\.\/changelogs\/([A-Za-z0-9-]+)\.js"><\/script>/g;
 
-function metaPagesWithChangelog(topics) {
+function metaPagesWithChangelog() {
   const pages = [];
   const errors = [];
-  for (const f of readdirSync(repoRoot).filter((f) => f.endsWith('.html')).sort()) {
+  for (const f of handWrittenPages(repoRoot)) {
     const page = f.slice(0, -5);
-    if (topics.has(page)) continue;
     const names = [...readFileSync(join(repoRoot, f), 'utf8').matchAll(CHANGELOG_SRC_RE)].map((m) => m[1]);
     if (!names.length) continue;
     if (names.length > 1 || names[0] !== page) errors.push(`${f}: loads changelogs/${names.join('.js, changelogs/')}.js — expected changelogs/${page}.js once`);
@@ -68,8 +68,8 @@ function metaPagesWithChangelog(topics) {
 
 async function main() {
   requireGitCheckout(repoRoot, WHO);
-  const topics = new Set(readdirSync(join(repoRoot, 'content')).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)));
-  const metaPages = metaPagesWithChangelog(topics);
+  const topics = new Set(topicSlugs(repoRoot));
+  const metaPages = metaPagesWithChangelog();
   const pages = new Map([...topics].map((t) => [t, topicFiles(t)]));
   for (const m of metaPages) pages.set(m, [`${m}.html`]);
   const histories = await readPageHistories(repoRoot, pages, WHO);

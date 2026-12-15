@@ -39,6 +39,7 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readTopicPage } from './lib/site-files.mjs';
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const issues = [];
@@ -246,12 +247,14 @@ let luckyCount = 0;
       issues.push(`concepts/lucky-widgets.json: ${key} — "${topic}" is not a registered topic in concepts/index.json`);
       continue;
     }
-    const page = join(repoRoot, `${topic}.html`);
-    if (!existsSync(page)) {
-      issues.push(`concepts/lucky-widgets.json: ${key} — ${topic}.html does not exist`);
+    let html;
+    try {
+      html = readTopicPage(repoRoot, topic);
+    } catch (e) {
+      issues.push(`concepts/lucky-widgets.json: ${key} — ${e.message}`);
       continue;
     }
-    const tag = readFileSync(page, 'utf8').match(new RegExp(`<[a-z]+\\b[^>]*\\sid="${widget.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"[^>]*>`));
+    const tag = html.match(new RegExp(`<[a-z]+\\b[^>]*\\sid="${widget.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"[^>]*>`));
     if (!tag || !/\sclass="(?:[^"]*\s)?widget(?:\s[^"]*)?"/.test(tag[0])) {
       issues.push(`concepts/lucky-widgets.json: ${key} — ${topic}.html has no .widget element with id="${widget}"`);
     }

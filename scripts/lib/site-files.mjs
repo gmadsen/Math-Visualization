@@ -1,9 +1,9 @@
-// ABOUTME: Defines which files make up the deployed site: tracked files minus repo-only tooling, plus the untracked
-// ABOUTME: build outputs: .gitignore's generated-outputs block and one rendered page per content/<slug>.json.
+// ABOUTME: Defines the site's pages (topics from content/, hand-written root pages, where a rendered topic page is) and
+// ABOUTME: which files are deployed: tracked files minus repo-only tooling, plus the untracked build outputs.
 
 import { execFileSync } from 'node:child_process';
 import { existsSync, lstatSync, readFileSync, readdirSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, relative } from 'node:path';
 
 // Tracked paths that are repo tooling, not site content. Any path with a
 // dot-segment (.github, .claude, .githooks, .gitignore, .nojekyll, …) is
@@ -58,14 +58,78 @@ export function matchOutputPattern(root, pattern) {
 }
 
 /**
- * The rendered topic pages, `<slug>.html` at the root for every
- * content/<slug>.json (scripts/build-pages.mjs writes them). They are build
- * outputs but not in the generated-outputs block: a pattern there would be
- * `/*.html`, which also matches the hand-written pages beside them and any
- * stale page left on disk, so the list is derived from content/ instead.
+ * The directory rendered topic pages are written to and read from. Today it
+ * is the repo root, beside the hand-written pages and where the site serves
+ * them; every script finds a topic page through topicPagePath, so this is the
+ * one line to change when the rendered pages move.
+ */
+export function topicPagesDir(repoRoot) {
+  return repoRoot;
+}
+
+/** Every topic's slug, one per content/<slug>.json, sorted. */
+export function topicSlugs(repoRoot) {
+  return readdirSync(join(repoRoot, 'content')).filter((f) => f.endsWith('.json')).sort().map((f) => f.slice(0, -5));
+}
+
+/** Absolute path of one topic's rendered page. */
+export function topicPagePath(repoRoot, slug) {
+  return join(topicPagesDir(repoRoot), `${slug}.html`);
+}
+
+function missingPage(repoRoot, slug) {
+  return new Error(`${relative(repoRoot, topicPagePath(repoRoot, slug))} is missing: ` +
+    'run node scripts/rebuild.mjs --build-outputs to render the topic pages');
+}
+
+/** One topic's rendered page; throws, naming the page, if it has not been rendered. */
+export function readTopicPage(repoRoot, slug) {
+  try {
+    return readFileSync(topicPagePath(repoRoot, slug), 'utf8');
+  } catch (err) {
+    if (err.code === 'ENOENT') throw missingPage(repoRoot, slug);
+    throw err;
+  }
+}
+
+/**
+ * The hand-written pages: every *.html at the repo root that is not a
+ * topic's page, sorted. That is the tracked root pages without asking git
+ * (slow, and absent where a built site is checked): build-pages, the
+ * rebuild chain's first step, removes a stale rendered page and fails on any
+ * other untracked root page, so nothing else is left at the root.
+ */
+export function handWrittenPages(repoRoot) {
+  const topics = new Set(topicSlugs(repoRoot).map((s) => `${s}.html`));
+  return readdirSync(repoRoot).filter((f) => f.endsWith('.html') && !topics.has(f)).sort();
+}
+
+/**
+ * Every page at the site root, hand-written and rendered topic pages, sorted
+ * by name: `{ name, path, topic }`, with `topic` the slug of a topic page and
+ * null for a hand-written one. Throws, naming the page, if a topic page has
+ * not been rendered.
+ */
+export function allPages(repoRoot) {
+  const pages = handWrittenPages(repoRoot).map((name) => ({ name, path: join(repoRoot, name), topic: null }));
+  for (const slug of topicSlugs(repoRoot)) {
+    const path = topicPagePath(repoRoot, slug);
+    if (!existsSync(path)) throw missingPage(repoRoot, slug);
+    pages.push({ name: `${slug}.html`, path, topic: slug });
+  }
+  return pages.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+}
+
+/**
+ * The rendered topic pages as the site serves them, `<slug>.html` at its
+ * root for every content/<slug>.json (scripts/build-pages.mjs writes them).
+ * They are build outputs but not in the generated-outputs block: a pattern
+ * there would be `/*.html`, which also matches the hand-written pages beside
+ * them and any stale page left on disk, so the list is derived from content/
+ * instead.
  */
 export function topicPages(repoRoot) {
-  return readdirSync(join(repoRoot, 'content')).filter((f) => f.endsWith('.json')).sort().map((f) => `${f.slice(0, -5)}.html`);
+  return topicSlugs(repoRoot).map((s) => `${s}.html`);
 }
 
 /**

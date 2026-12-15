@@ -29,8 +29,6 @@
 // re-parsing concept JSON and HTML pages. Section-element lookup uses the
 // pre-parsed DOM (sections map / getElementById).
 
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { escapeRe } from './lib/audit-utils.mjs';
 import { loadContentModel } from './lib/content-model.mjs';
 import { matchClose } from './lib/html-walk.mjs';
@@ -40,6 +38,7 @@ import {
   upsertFencedBlock,
   findSection as findJsonSection,
 } from './lib/json-block-writer.mjs';
+import { readTopicPage } from './lib/site-files.mjs';
 
 const argv = process.argv.slice(2);
 const FIX = argv.includes('--fix');
@@ -713,12 +712,11 @@ const fenceMismatchReport = [];
 
 for (const topic of topics.values()) {
   const page = topic.page;
-  const pagePath = join(repoRoot, page);
   let html;
   try {
-    html = readFileSync(pagePath, 'utf8');
-  } catch {
-    missingReport.push(`${page}: file missing`);
+    html = readTopicPage(repoRoot, topic.id);
+  } catch (err) {
+    missingReport.push(err.message);
     continue;
   }
   const origHtml = html;

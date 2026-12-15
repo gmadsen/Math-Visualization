@@ -28,9 +28,10 @@
 // CLI: node scripts/audit-accessibility.mjs
 // Exit: 0 always.
 
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { allPages } from './lib/site-files.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const repoRoot = resolve(dirname(__filename), '..');
@@ -481,9 +482,8 @@ if (process.argv[1] !== __filename) {
 } else { runAudit(); }
 
 function runAudit() {
-const htmlFiles = readdirSync(repoRoot)
-  .filter((f) => f.endsWith('.html'))
-  .sort();
+const pages = allPages(repoRoot);
+const htmlFiles = pages.map((p) => p.name);
 
 if (htmlFiles.length === 0) {
   console.log('audit-accessibility: no HTML files found.');
@@ -494,8 +494,7 @@ const totals = Object.fromEntries(CHECKS.map((c) => [c.key, 0]));
 const perFile = new Map();
 let filesWithAny = 0;
 
-for (const file of htmlFiles) {
-  const abs = join(repoRoot, file);
+for (const { name: file, path: abs } of pages) {
   const html = read(abs);
   if (html === null) continue;
   const findings = {};

@@ -17,8 +17,9 @@
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { topicPagePath } from './lib/site-files.mjs';
 import {
   computeCorpusTruth,
   detectSnapshotDrift,
@@ -245,6 +246,8 @@ const TRUTH_FAKE = {
   const put = (rel, text) => { mkdirSync(dirname(join(root, rel)), { recursive: true }); writeFileSync(join(root, rel), text); };
   put('js/a.js', `localStorage.getItem('mvnb.site.v1');`);
   put('page.html', `<script>sessionStorage.getItem('mvnb.page.v1')</script>`);
+  put('content/topic.json', '{}');
+  put(relative(root, topicPagePath(root, 'topic')), `<script>localStorage.getItem('mvnb.topic.v1')</script>`);
   put('sections/s.html', `<script>localStorage.getItem('mvnb.section.v1')</script>`);
   put('app/src/client/history.ts', `const QUEUE_KEY = 'mvnb.app.queue.v1';`);
   put('app/src/pages/index.astro', `<script>localStorage.getItem('mvnb.app.page.v1')</script>`);
@@ -252,9 +255,9 @@ const TRUTH_FAKE = {
   put('app/node_modules/pkg/index.js', `const K = 'mvnb.vendor.v1';`);
   const paths = storageCodeFiles(root).map((f) => f.path).sort();
   check('storage files: js/, root pages, sections/ and app/src are scanned',
-    JSON.stringify(paths) === JSON.stringify(['app/src/client/history.ts', 'app/src/pages/index.astro', 'js/a.js', 'page.html', 'sections/s.html']),
+    JSON.stringify(paths) === JSON.stringify(['app/src/client/history.ts', 'app/src/pages/index.astro', 'js/a.js', 'page.html', 'sections/s.html', 'topic.html']),
     JSON.stringify(paths));
-  const agentsText = '`mvnb.site.v1` `mvnb.page.v1` `mvnb.section.v1` `mvnb.app.queue.v1` `mvnb.app.page.v1`';
+  const agentsText = '`mvnb.site.v1` `mvnb.page.v1` `mvnb.topic.v1` `mvnb.section.v1` `mvnb.app.queue.v1` `mvnb.app.page.v1`';
   const { undocumented, unused } = findStorageKeyDrift({ codeFiles: storageCodeFiles(root), agentsText });
   check('storage files: a key only the web-app prototype uses is not reported unused',
     undocumented.length === 0 && unused.length === 0, JSON.stringify({ undocumented, unused }));
@@ -280,6 +283,7 @@ const TRUTH_FAKE = {
     const root = mkdtempSync(join(tmpdir(), 'mvnb-doc-drift-exit-'));
     mkdirSync(join(root, 'scripts'));
     mkdirSync(join(root, 'js'));
+    mkdirSync(join(root, 'content'));
     writeFileSync(join(root, 'scripts', 'rebuild.mjs'), STEPS_SRC);
     for (const f of ['build-alpha.mjs', 'check-beta.mjs', ...extraScripts]) writeFileSync(join(root, 'scripts', f), '');
     writeFileSync(join(root, 'scripts', 'README.md'), readme);

@@ -28,6 +28,7 @@ import { readFileSync, readdirSync, mkdirSync, writeFileSync, existsSync } from 
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadContentModel } from './lib/content-model.mjs';
+import { readTopicPage } from './lib/site-files.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const repoRoot = resolve(dirname(__filename), '..');
@@ -314,8 +315,7 @@ const manipByTopic = new Map();
 for (const [tid, row] of perTopic) {
   let manip = row.widgets.manipSlug;
   if (!manip) {
-    const htmlPath = join(repoRoot, `${tid}.html`);
-    if (existsSync(htmlPath)) manip = htmlHasDragEvidence(readFileSync(htmlPath, 'utf8'));
+    manip = htmlHasDragEvidence(readTopicPage(repoRoot, tid));
   }
   manipByTopic.set(tid, manip);
 }
