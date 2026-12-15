@@ -52,7 +52,7 @@ Outputs marked *(untracked)* are gitignored build outputs, never committed.
 | [`migrate-to-slider-svg-2d.mjs`](./migrate-to-slider-svg-2d.mjs) | Per-topic migration: rewrite `widgets/<verbatim-slug>/` blocks following the standard slider+SVG+readout chrome into the shared `slider-svg-2d` slug with typed `controls`/`svg`/`readout` params (controls: slider/button/span/select/numinput). Parses the verbatim `bodyMarkup`, verifies byte-identity against the new renderer's output before saving (`--normalize` relaxes byte-identity to provably-invisible deltas for the canonical layout). Run once per topic (e.g. `node scripts/migrate-to-slider-svg-2d.mjs spectral-theory spec-frd spec-lap …`), then delete the now-unused `widgets/<verbatim-slug>/` directories. |
 | [`migrate-to-button-stepper.mjs`](./migrate-to-button-stepper.mjs) | Per-topic migration: rewrite verbatim "buttons + SVG + readout" slugs onto the shared `button-stepper` renderer. STRICT byte-identity guard (markup AND `leadSep+script`); `--normalize` relaxes only to provably-invisible deltas (synthesized wrapper id, class-first readout reorder). Relocates the script's leading separator into a raw block before the (possibly non-adjacent) `widget-script` block. |
 | [`migrate-to-clickable-diagram.mjs`](./migrate-to-clickable-diagram.mjs) | Per-topic migration: rewrite verbatim "controls + SVG + readout" (and no-controls "click-on-svg") slugs onto the shared `clickable-diagram` renderer's `svg-diagram` variant — header + svg attrs + optional controls row (`controlsLiteral`) + optional readout (`outputId`/`readoutContent`) reconstructed, the bespoke script body carried verbatim (`scriptBodyLiteral`). STRICT byte-identity guard (markup AND `leadSep+script`); relocates the script's leading separator into a raw block before the `widget-script` block. |
-| [`package-offline.mjs`](./package-offline.mjs) | Produce `math-viz-notebook.zip` for workshops. |
+| [`package-offline.mjs`](./package-offline.mjs) | Produce `math-viz-notebook.zip` for workshops: the built site plus `serve.sh`. `--site <dir>` packages a site `build-site.mjs` already built. |
 
 ## One-shot repair tools
 
@@ -156,7 +156,7 @@ The browser tests are not in the rebuild chain. They need `(cd scripts && npx pl
 | [`test-figure-frames.mjs`](./test-figure-frames.mjs) | Fixtures for `lib/figure-frames.mjs` and `lib/canvas-recorder.mjs` in real Firefox and Chromium: HTML labels over a figure cut by a container or their own clip-path, or spilling; in-flow text and tooltips beside a figure ignored; canvas text past the bitmap under a 2× backing store; records dropped by a redraw or resize and carried through `drawImage` from an OffscreenCanvas atlas; WebGL and recorder-less canvases listed unjudged. Run it after changing either. |
 | [`visual-snapshot.mjs`](./visual-snapshot.mjs) | Whole-corpus before/after regression check. `capture <outDir>` fingerprints every served page (layout boxes, computed styles, text, SVG content, globals, errors, first-viewport PNG) deterministically; `compare <before> <after>` reports per-page differences and exits non-zero on any (and refuses captures from different engines). `capture --root <dir>` captures another tree of the same pages (a `build-site.mjs` output, or the Astro build's `app/dist`); `--browser firefox` captures in Firefox (Firefox reports a `margin: auto` SVG's computed margins as px or 0 from run to run, which `compare` lists; the boxes match). Use it for any change to the page template, shared CSS, or shared helpers. Takes minutes. |
 | [`audit-widget-design.mjs`](./audit-widget-design.mjs) | Advisory whole-corpus audit of every topic-page widget against the checkable widget rules in `docs/design-principles.md` (W1 hint, W4 readout, W5 untypeset maths, W6 label size at 1280 and 390 px and labels or marks cut off by the figure's frame — SVG elements, HTML labels positioned over a figure, text drawn on a 2D canvas — at load and after the controls (each range and number at its ends, each select option, a stepper button pressed up to ten times), W7 dead controls and dead start, W9 gesture class, W11 names and text alternatives, W12 capitals). Real headless Chromium, dark theme, seeded `Math.random`; exercises every control it can identify. Writes `audits/widget-design.md` and `audits/widget-design.json` (both gitignored). `--only a,b`, `--shard i/n` (merge shards with `--report-from a.json,b.json,…`, which also re-scores saved facts without a browser), `--root <dir>`, `--json <path>`, `--concurrency <n>` (default 4). A full run takes about 12 minutes; exits 0 unless it crashes. Rules and thresholds live in `lib/widget-design-rules.mjs`; the frame records come from `lib/figure-frames.mjs`. Canvases it cannot judge (WebGL, or 2D without the recorder) are listed per widget, never counted clean. |
-| [`test-offline-bundle.mjs`](./test-offline-bundle.mjs) | Builds `math-viz-notebook.zip` via `package-offline.mjs`, extracts and checks it, then removes it. A rebuild step; needs `zip` (and `unzip` for the structure checks). `--serve` (not in the rebuild) also starts the bundle's own `serve.sh` and fails if a script is served without a JavaScript content type or the server answers on any address but this machine's. |
+| [`test-offline-bundle.mjs`](./test-offline-bundle.mjs) | Builds `math-viz-notebook.zip` via `package-offline.mjs`, extracts and checks it, then removes it. Not a rebuild step: `site.yml` runs it with `--site <dir> --serve` on the site it built, so the bundle checked is the site deployed. Needs `zip` (and `unzip` for the structure checks). `--serve` also starts the bundle's own `serve.sh` and fails if a script is served without a JavaScript content type or the server answers on any address but this machine's. |
 
 ## Shared libraries
 
@@ -265,19 +265,18 @@ CI: [`.github/workflows/verify.yml`](../.github/workflows/verify.yml) runs `rebu
 58. `smoke-test.mjs`
 59. `validate-tour-anchors.mjs`
 60. `test-topic-jsdom.mjs`
-61. `test-offline-bundle.mjs`
-62. `stats-coverage.mjs`
-63. `audit-notation.mjs`
-64. `audit-draft-index-cards.mjs`
-65. `audit-slug-flavored-titles.mjs`
-66. `audit-starter-concepts.mjs`
-67. `audit-worked-examples.mjs`
-68. `audit-blurb-question-alignment.mjs`
-69. `audit-hint-leakage.mjs`
-70. `audit-widget-interactivity.mjs --strict`
-71. `audit-math-rendering-leaks.mjs --strict`
-72. `audit-doc-drift.mjs`
+61. `stats-coverage.mjs`
+62. `audit-notation.mjs`
+63. `audit-draft-index-cards.mjs`
+64. `audit-slug-flavored-titles.mjs`
+65. `audit-starter-concepts.mjs`
+66. `audit-worked-examples.mjs`
+67. `audit-blurb-question-alignment.mjs`
+68. `audit-hint-leakage.mjs`
+69. `audit-widget-interactivity.mjs --strict`
+70. `audit-math-rendering-leaks.mjs --strict`
+71. `audit-doc-drift.mjs`
 
 The topic pages are rendered twice. First, so every later step that reads them finds them, even in a fresh clone. Again after the fixers, because they may edit content JSON: smoke and topic-jsdom then check the pages as the fixers left them, not as they were before — otherwise a fixer's edit that broke a page would pass its first rebuild and only fail the next one. Under `--no-fix` nothing edits the JSON, and the second render runs with `--check`: a separate process must produce the same bytes, which is CI's proof that rendering is deterministic.
 
-`--only <step>` runs one step. Valid names: `pages`, `concepts`, `quizzes`, `widgets-bundle`, `search`, `home-index`, `section-indexes`, `meta-pages`, `meta-nav`, `changelogs`, `recent-updates`, `tours-data`, `schema`, `widget-params`, `widget-renderers`, `widget-hydration`, `gesture-engines`, `teach-patterns-unit`, `multi-iife-split`, `html-walk`, `json-block-writer-unit`, `ajv`, `doc-drift-unit`, `progress-unit`, `quiz-events-unit`, `page-helpers-unit`, `mindmap-core-unit`, `home-core-unit`, `topics-core-unit`, `pathway-core-unit`, `widget-design-rules-unit`, `page-history-unit`, `plan-snapshot-unit`, `tour-anchors-unit`, `built-site-unit`, `site-pages-unit`, `a11y-unit`, `figure-a11y-unit`, `topic-shell-unit`, `theme-literals-unit`, `slider-svg-2d-unit`, `inline-links-detect-unit`, `katex-mathml-unit`, `validate`, `concept-latex`, `katex`, `katex-mathml`, `no-inline-widgets`, `theme-literals`, `callbacks`, `backlinks`, `section-map`, `index-stats`, `plan-snapshot`, `a11y`, `inline-links`, `rerender`, `smoke`, `tour-anchors`, `topic-jsdom`, `offline-bundle`, `stats`, `notation`, `draft-cards`, `slug-titles`, `starter`, `worked-examples`, `blurb-question`, `hint-leakage`, `widget-interactivity`, `math-leaks`, `doc-drift`.
+`--only <step>` runs one step. Valid names: `pages`, `concepts`, `quizzes`, `widgets-bundle`, `search`, `home-index`, `section-indexes`, `meta-pages`, `meta-nav`, `changelogs`, `recent-updates`, `tours-data`, `schema`, `widget-params`, `widget-renderers`, `widget-hydration`, `gesture-engines`, `teach-patterns-unit`, `multi-iife-split`, `html-walk`, `json-block-writer-unit`, `ajv`, `doc-drift-unit`, `progress-unit`, `quiz-events-unit`, `page-helpers-unit`, `mindmap-core-unit`, `home-core-unit`, `topics-core-unit`, `pathway-core-unit`, `widget-design-rules-unit`, `page-history-unit`, `plan-snapshot-unit`, `tour-anchors-unit`, `built-site-unit`, `site-pages-unit`, `a11y-unit`, `figure-a11y-unit`, `topic-shell-unit`, `theme-literals-unit`, `slider-svg-2d-unit`, `inline-links-detect-unit`, `katex-mathml-unit`, `validate`, `concept-latex`, `katex`, `katex-mathml`, `no-inline-widgets`, `theme-literals`, `callbacks`, `backlinks`, `section-map`, `index-stats`, `plan-snapshot`, `a11y`, `inline-links`, `rerender`, `smoke`, `tour-anchors`, `topic-jsdom`, `stats`, `notation`, `draft-cards`, `slug-titles`, `starter`, `worked-examples`, `blurb-question`, `hint-leakage`, `widget-interactivity`, `math-leaks`, `doc-drift`.

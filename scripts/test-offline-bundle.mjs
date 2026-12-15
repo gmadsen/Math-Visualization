@@ -4,7 +4,9 @@
 // ---------------------------------------------------------------------------
 //
 // Flow:
-//   1. Run `node scripts/package-offline.mjs` (unless --skip-generate).
+//   1. Run `node scripts/package-offline.mjs` (unless --skip-generate); with
+//      --site <dir> it packages that built site, as site.yml does with the
+//      one it deploys, instead of building its own.
 //   2. Locate math-viz-notebook.zip in the repo root and size-check it.
 //   3. Extract to a temp dir via `unzip -q`.
 //   4. Verify the extracted tree has what double-click reading needs
@@ -20,6 +22,7 @@
 //      --skip-generate, which reuses an existing one).
 //
 // CLI flags:
+//   --site <dir>      package this built site (build-site.mjs's output)
 //   --skip-generate   reuse an existing zip (faster local iteration)
 //   --keep            leave the extracted temp dir around for manual inspection
 //   --serve           also run the optional HTTP load check
@@ -65,12 +68,14 @@ const MAX_ZIP_BYTES = 50 * 1024 * 1024;     // 50 MiB
 const MIN_ROOT_HTML_COUNT = 40;             // ≤ this would mean missing topics
 const SERVE_PORT = 8765;
 
-const args = new Set(process.argv.slice(2));
+const argv = process.argv.slice(2);
+const args = new Set(argv);
 if (args.has('--help') || args.has('-h')) {
   console.log(
     [
-      'Usage: node scripts/test-offline-bundle.mjs [--skip-generate] [--keep] [--serve]',
+      'Usage: node scripts/test-offline-bundle.mjs [--site <dir>] [--skip-generate] [--keep] [--serve]',
       '',
+      '  --site <dir>      package this built site instead of building one',
       '  --skip-generate   reuse the existing math-viz-notebook.zip at repo root',
       '  --keep            do not delete the extracted temp dir',
       '  --serve           spin up a local HTTP server and fetch a couple of files',
@@ -81,6 +86,7 @@ if (args.has('--help') || args.has('-h')) {
 const SKIP_GENERATE = args.has('--skip-generate');
 const KEEP = args.has('--keep');
 const SERVE = args.has('--serve');
+const SITE = args.has('--site') ? argv[argv.indexOf('--site') + 1] : null;
 
 let failed = false;
 const problems = [];
@@ -132,12 +138,12 @@ if (SKIP_GENERATE) {
   console.log('\n[1/6] generate: skipped (--skip-generate)');
 } else {
   // The zip this run generates is a test artifact: don't leave an untracked
-  // file in the working tree (rebuild.mjs runs this test).
+  // file in the working tree.
   process.on('exit', () => rmSync(ZIP_PATH, { force: true }));
   console.log('\n[1/6] generate: running scripts/package-offline.mjs');
   const pkg = spawnSync(
     process.execPath,
-    [join(REPO_ROOT, 'scripts', 'package-offline.mjs')],
+    [join(REPO_ROOT, 'scripts', 'package-offline.mjs'), ...(SITE ? ['--site', SITE] : [])],
     { cwd: REPO_ROOT, stdio: ['ignore', 'inherit', 'inherit'] },
   );
   if (pkg.status !== 0) {
