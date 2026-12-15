@@ -1,8 +1,7 @@
-// ABOUTME: Browser tests of the built category-theory page in its static form (no service): the template's shell, clean in three themes
-// ABOUTME: with readable text, all 14 legacy widgets start, two legacy widgets driven, the island driven wrong then right.
+// ABOUTME: Browser tests of the built category-theory page in its static form (no service): the template's shell and nothing
+// ABOUTME: else, clean in three themes with readable text, all 14 legacy widgets start, two of them driven.
 import { expect, test, type Page } from '@playwright/test';
-import { readabilityReport } from '../../../scripts/lib/contrast-check.mjs';
-import { startFront, watch, type Proc } from './harness';
+import { expectReadableInThemes, startFront, watch, type Proc } from './harness';
 
 const FRONT = 48760;
 const NO_SERVICE = 48761; // nothing listens here: the front reports the service unreachable
@@ -25,22 +24,7 @@ async function open(page: Page): Promise<string[]> {
 test('renders with no errors and readable text in the dark, light and high-contrast themes', async ({ page }) => {
   const problems = await open(page);
   await expect(page.locator('.mv-service-mark')).toHaveText('static');
-  for (const theme of ['dark', 'light', 'contrast'] as const) {
-    await page.evaluate((m) => {
-      const w = window as unknown as { MVTheme: { set(m: string): void } };
-      if (!document.getElementById('no-transitions')) {
-        const st = document.createElement('style');
-        st.id = 'no-transitions';
-        st.textContent = '*,*::before,*::after{transition:none!important}';
-        document.head.appendChild(st);
-      }
-      w.MVTheme.set(m);
-    }, theme);
-    expect(await page.evaluate(() => document.documentElement.getAttribute('data-theme') || 'dark')).toBe(theme);
-    const { hits, unjudged } = await readabilityReport(page);
-    expect(hits.map((h: { sel: string; text: string; ratio: number }) => `${theme}: ${h.sel} "${h.text}" ${h.ratio}:1`)).toEqual([]);
-    expect(unjudged.map((u: { sel: string; text: string; why: string }) => `${theme}: ${u.sel} "${u.text}": ${u.why}`)).toEqual([]);
-  }
+  await expectReadableInThemes(page);
   expect(problems).toEqual([]);
 });
 
@@ -105,23 +89,12 @@ test('legacy w-pb: a prediction lights the pullback only after the reveal', asyn
   expect(problems).toEqual([]);
 });
 
-test('island w-pb: a wrong prediction, then an edit and a right one', async ({ page }) => {
+test('is the template\'s page: no island, no comparison label', async ({ page }) => {
   const problems = await open(page);
-  const w = page.locator('#w-pb-island');
-  await w.scrollIntoViewIfNeeded();
-  // client:visible: the island hydrates once it is on screen.
-  await expect(page.locator('astro-island:has(#w-pb-island)')).not.toHaveAttribute('ssr', /.*/);
-  await w.getByRole('radio', { name: /^3\b/ }).click();
-  await w.getByRole('button', { name: 'check my prediction' }).click();
-  await expect(w.getByText('Not what you predicted.')).toBeVisible();
-  await expect(w.locator('[data-in-pullback="true"]')).toHaveCount(4);
-  await w.getByRole('button', { name: 'ask again' }).click();
-  await w.getByRole('button', { name: /^x₃/ }).click();
-  await w.getByRole('button', { name: /^z₁/ }).click();
-  await w.getByRole('radio', { name: /^3\b/ }).click();
-  await w.getByRole('button', { name: 'check my prediction' }).click();
-  await expect(w.getByText('Your prediction holds.')).toBeVisible();
-  await expect(w.locator('[data-in-pullback="true"]')).toHaveCount(3);
-  await expect(w.locator('.mv-commit-out .katex').first()).toBeVisible();
+  await expect(page.locator('astro-island')).toHaveCount(0);
+  await expect(page.locator('#w-pb-island')).toHaveCount(0);
+  await expect(page.locator('.mv-compare-label')).toHaveCount(0);
+  await expect(page.locator('main')).not.toContainText('Legacy:');
+  expect(await page.evaluate(() => 'Astro' in window)).toBe(false);
   expect(problems).toEqual([]);
 });
