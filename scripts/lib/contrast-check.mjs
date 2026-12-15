@@ -34,27 +34,21 @@
 // backgrounds are not sampled, and text inside a WebGL scene (a sprite, a
 // texture, SDF text) is pixels no check can read: the widget audit lists
 // such canvases as not judged.
-// test-browser-smoke.mjs fails a page on any hit, in every theme. When the
+// test-browser-smoke.mjs fails a page on any hit, in every theme, and on any
+// text left not judged. When the
 // check flags text a reader does not need, the fix is a narrow rule here with
 // a fixture in test-contrast-check.mjs, never an exemption for a page.
 
 export const MIN_RATIO = 3;
 
 /**
- * Unreadable text on the page as loaded right now. Resolves to
- * [{ id, sel, text, fg, bg, ratio }], one per element (KaTeX formulas are
- * reported once, at their .katex root).
- */
-export async function findUnreadableText(page, opts) {
-  return (await readabilityReport(page, opts)).hits;
-}
-
-/**
- * { hits, unjudged }: hits as findUnreadableText (text drawn on a canvas has
- * canvasText: true, id = the canvas's id, text = the string drawn), and
- * unjudged = [{ id, sel, text, why }] for text whose background could not be
- * read (over a canvas whose pixels are unknown) or whose colour is a gradient
- * or pattern on a canvas: neither passed nor failed.
+ * The page's text as loaded right now. Resolves to { hits, unjudged }:
+ * hits = [{ id, sel, text, fg, bg, ratio }], the unreadable text, one per
+ * element (KaTeX formulas are reported once, at their .katex root; text drawn
+ * on a canvas has canvasText: true, id = the canvas's id, text = the string
+ * drawn), and unjudged = [{ id, sel, text, why }] for text whose background
+ * could not be read (over a canvas whose pixels are unknown) or whose colour
+ * is a gradient or pattern on a canvas: neither passed nor failed.
  */
 export function readabilityReport(page, { minRatio = MIN_RATIO } = {}) {
   return page.evaluate(inPage, { minRatio });

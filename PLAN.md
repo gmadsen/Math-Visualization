@@ -6,10 +6,10 @@ When something ships, delete its bullet here. Don't keep a "Shipped recently" lo
 
 ## Next (set 2026-12-14)
 
-Two pieces of work. They are not independent: a page's figures move onto the chosen libraries when the page is reworked (§ "Web app", Stack), so a rework that draws plots before item 5 of that section's "Before any page migrates" list is done builds them where the checks cannot see their labels.
+Two pieces of work. They are not independent: a page's figures move onto the chosen libraries when the page is reworked (§ "Web app", Stack), so a rework that draws plots waits until those libraries ship with the site (today they are vendored only for the comparison in `lab/`) and a figure module can be built and served (that section's "Before any page migrates" list, item 2). The checks already see what the libraries draw: HTML labels over a figure, text on a 2D canvas, and what a WebGL canvas paints under a label (text drawn inside a WebGL scene stays unreadable to any check; W6 rules it out).
 
-1. **The app stack.** Move the site onto the stack decided in § "Web app", starting with its "Before any page migrates" list: item 5 (the figure checks) first, because the content rework waits on it. Item 2 (`file://`) is decided; what it leaves to build is listed there.
-2. **The content rework.** Section by section, by concept: § "Design-language program", item 2. Pages whose figures are discrete (sets, arrows, diagrams, built on `MVTeach` / `MVFinSets` as `category-theory` is) do not wait on the stack, only on the rework coming off hold (item 2 there). Pages built on plots, which is most of analysis and probability and most of the "worst pages" list, also wait until the libraries ship with the site and the checks see their labels.
+1. **The app stack.** Move the site onto the stack decided in § "Web app", starting with its "Before any page migrates" list: item 2 first (`file://` is decided; what it leaves to build is listed there), because the plot pages of the content rework wait on it.
+2. **The content rework.** Section by section, by concept: § "Design-language program", item 2. Pages whose figures are discrete (sets, arrows, diagrams, built on `MVTeach` / `MVFinSets` as `category-theory` is) do not wait on the stack, only on the rework coming off hold (item 2 there). Pages built on plots, which is most of analysis and probability and most of the "worst pages" list, also wait until the libraries ship with the site.
 
 The reader-facing design both build on is in place: topic pages (one column, Charis SIL text, three reading views), the pathway page (a goal's route as a list in study order) and every hand-written page share one bar, typeface and vocabulary.
 
@@ -68,7 +68,7 @@ The prototype was built before the topic pages were redesigned: it has its own p
 - **Widget scripts meet typeset maths.** A script that takes the first `<svg>` in its widget as its figure now gets a typeset glyph (a square root in the hint): three widgets on `galois-representations` draw into the glyph and leave their figure empty. 43 widgets on 31 pages have a typeset glyph ahead of their figure; only those three break.
 - **Console messages.** Firefox logs "Invalid markup: Incorrect number of children" for MathML elements on five or six pages, a different set each run, though the built HTML is well-formed. Unexplained; the browser test fails on any console error.
 
-The trial did not cover the redesigned shell (item 6 below), any interaction, the theme check, or `file://`.
+The trial did not cover the redesigned shell (item 5 below), any interaction, the theme check, or `file://`.
 
 Before any page migrates:
 
@@ -76,11 +76,10 @@ Before any page migrates:
 2. Pages opened by double-click (`file://`): browsers refuse module scripts there, so a new-style component is drawn but dead while the rest of the page works. Decided (owner, 2026-12-14): the offline bundle ships with its own small server, and figure modules are built as modules, not plain scripts. Opened by bare double-click, a new-style figure shows its static form, not dead controls; today's widgets are plain scripts and keep working there. Left to build: the server in the bundle, the static form as a requirement on every figure module, and a check of both in Firefox (the only result so far is the prototype's, in Chromium).
 3. One source for the content schema (the prototype's type schema repeats `schemas/topic-content.schema.json`).
 4. Node 22 or later wherever the site is built (Astro requires it). CI already runs Node 24. The owner's machine has Node 20.10 as its system Node, which the git hooks and the first-time setup use; the prototype runs on a Node 26 put on `PATH` by hand (`app/README.md`).
-5. The figure checks see HTML labels, canvas and WebGL. The cut-off and contrast checks pass those figures today without looking, and the chosen libraries draw with all three: JSXGraph's labels are HTML, and one ran 17 px outside its frame in the comparison.
-6. One source for the page shell. The bar, the page opening and end, the contents rail and the reading views are rendered by `scripts/lib/topic-shell.mjs` (`renderSiteBar()` also writes the bar onto every hand-written page) and styled by `css/topic.css` and `css/page.css`. The Astro build renders the same shell from that source, so a page looks the same before and after it migrates.
-7. Where the built pages go, and which checks follow them. Today's gates, browser tests, site build and offline bundle read `<topic>.html` at the repository root (64 of the 98 scripts in `scripts/` name `.html`). Either Astro writes the pages there or those scripts are pointed at its output; and the check that a second render reproduces the first byte for byte is kept or replaced.
-8. The three findings of the trial above are settled: what page weight is accepted (KaTeX can write HTML only, dropping the MathML a screen reader reads), how a widget script finds its figure once the maths around it is already typeset, and where the MathML console messages come from.
-9. One cutover, not page by page (decided 2026-12-14). With one source for the shell and widgets moving unchanged, nothing about the move is particular to a page: switch the renderer for all 211 in one change, proved by `visual-snapshot` before and after, so two renderers never serve the site side by side.
+5. One source for the page shell. The bar, the page opening and end, the contents rail and the reading views are rendered by `scripts/lib/topic-shell.mjs` (`renderSiteBar()` also writes the bar onto every hand-written page) and styled by `css/topic.css` and `css/page.css`. The Astro build renders the same shell from that source, so a page looks the same before and after it migrates.
+6. Where the built pages go, and which checks follow them. Today's gates, browser tests, site build and offline bundle read `<topic>.html` at the repository root (64 of the 98 scripts in `scripts/` name `.html`). Either Astro writes the pages there or those scripts are pointed at its output; and the check that a second render reproduces the first byte for byte is kept or replaced.
+7. The three findings of the trial above are settled: what page weight is accepted (KaTeX can write HTML only, dropping the MathML a screen reader reads), how a widget script finds its figure once the maths around it is already typeset, and where the MathML console messages come from.
+8. One cutover, not page by page (decided 2026-12-14). With one source for the shell and widgets moving unchanged, nothing about the move is particular to a page: switch the renderer for all 211 in one change, proved by `visual-snapshot` before and after, so two renderers never serve the site side by side.
 
 ## Scaling program
 
