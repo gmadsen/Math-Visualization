@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // ABOUTME: Unit tests, in jsdom, for the outcome events js/quiz.js publishes (widgets/README.md § "Outcome events"):
-// ABOUTME: a quiz-answer per graded check, a mastery per tier newly mastered, and silence everywhere else.
+// ABOUTME: a quiz-answer per graded check, a mastery per tier newly mastered, else silence; and a construction question's canvas.
 
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -109,4 +109,22 @@ test('a listener that throws does not stop the quiz grading or recording mastery
   assert.match(qDiv(w, 'v1', 2).querySelector('[data-role="fb"]').textContent, /correct/);
   assert.equal(w.MVProgress.isMastered('c1', 'v1'), true);
   assert.ok(reported.length >= 1, 'the listener error is reported, not swallowed');
+});
+
+test('a construction question draws its background, and a marker sized to its viewBox', async () => {
+  const { w } = await boot();
+  const draw = (q) => {
+    const bank = { type: 'construction', q: 'place it', explain: 'there', target: { kind: 'point', x: 0.5, y: -0.5, tolerance: 0.1 }, ...q };
+    w.document.body.innerHTML = '<div class="quiz" data-concept="c2"></div>';
+    w.MVQuizBank.t2 = { quizzes: { c2: { title: 'c', questions: [bank] } } };
+    return w.MVQuiz.init('t2').then(() => w.document.querySelector('[data-role="cons-svg"]'));
+  };
+  const small = await draw({ viewBox: '-1.2 -1.2 2.4 2.4', background: '<circle class="unit" r="1"/>' });
+  const marker = small.querySelector('[data-role="cons-marker"]');
+  assert.ok(Math.abs(+marker.getAttribute('r') - 0.084) < 1e-9, 'the marker is 3.5% of the width');
+  assert.equal(small.querySelector('[data-role="cons-bg"] .unit')?.getAttribute('r'), '1');
+  assert.equal(w.document.querySelector('[data-role="cons-x"]').textContent, '0.00');
+  const usual = await draw({ viewBox: '0 0 100 100' });
+  assert.equal(usual.querySelector('[data-role="cons-marker"]').getAttribute('r'), '3.5');
+  assert.equal(usual.querySelector('[data-role="cons-bg"]').childElementCount, 0);
 });
