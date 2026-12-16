@@ -122,12 +122,12 @@
           "q": "Why can't countable additivity hold for $m^*$ on all of $\\mathcal{P}(\\mathbb{R})$?",
           "choices": [
             "Because $\\mathcal{P}(\\mathbb{R})$ is too large as a set",
-            "Because Vitali's non-measurable set (using AC) has translates that would force $m^*([0,1])\\in\\{0,\\infty\\}$",
+            "Because Vitali's set (using AC) has countably many disjoint translates whose union lies between $[0,1]$ and $[-1,2]$, while countable additivity would give that union measure $0$ or $\\infty$",
             "Because every subset of $\\mathbb{R}$ has positive outer measure",
             "Because $\\mathbb{R}$ is uncountable"
           ],
           "answer": 1,
-          "explain": "Vitali's construction (partition $[0,1]$ by the $\\mathbb{Q}$-translation equivalence and pick one representative per class) produces a set $V$ whose $\\mathbb{Q}\\cap[-1,1]$-translates are disjoint and cover a finite-length interval. Translation invariance + countable additivity + non-zero $m^*(V)$ force contradictions on both sides (either 0 or $\\infty$)."
+          "explain": "Vitali's construction (partition $[0,1]$ by the $\\mathbb{Q}$-translation equivalence and pick one representative per class) produces a set $V$ whose $\\mathbb{Q}\\cap[-1,1]$-translates are disjoint, cover $[0,1]$ and stay inside $[-1,2]$, so their union has outer measure between $1$ and $3$. But by translation invariance every translate has outer measure $m^*(V)$, and countable additivity would make the union's $0$ (if $m^*(V)=0$) or $\\infty$ (if $m^*(V)>0$)."
         },
         {
           "type": "numeric",
@@ -195,13 +195,13 @@
           "type": "mcq",
           "q": "Which is the correct proof-step order for showing outer regularity of Lebesgue measure: $m(E)=\\inf\\{m(U):U\\supset E,\\ U\\text{ open}\\}$?",
           "choices": [
-            "Cover $E$ by open intervals; sum their lengths; take infimum; verify the infimum is attained by an open set",
+            "Cover $E$ by open intervals of total length below $m(E)+\\varepsilon$; their union $U$ is open, contains $E$, and has $m(U)\\lt m(E)+\\varepsilon$; let $\\varepsilon\\to 0$",
             "Use inner regularity first; then dualize",
             "Apply Hahn decomposition and restrict to the positive part",
             "Invoke the Radon–Nikodym theorem"
           ],
           "answer": 0,
-          "explain": "For any $\\varepsilon>0$, cover $E$ by open intervals $I_n$ with $\\sum m(I_n)\\lt m(E)+\\varepsilon$; their union $U=\\bigcup I_n$ is open, contains $E$, and $m(U)\\le\\sum m(I_n)\\lt m(E)+\\varepsilon$. Since $m(U)\\ge m(E)$ always, the infimum equals $m(E)$."
+          "explain": "If $m(E)=\\infty$ there is nothing to prove. Otherwise, for any $\\varepsilon>0$, cover $E$ by open intervals $I_n$ with $\\sum m(I_n)\\lt m(E)+\\varepsilon$; their union $U=\\bigcup I_n$ is open, contains $E$, and $m(U)\\le\\sum m(I_n)\\lt m(E)+\\varepsilon$. Since $m(U)\\ge m(E)$ always, the infimum equals $m(E)$."
         }
       ]
     },
@@ -241,15 +241,15 @@
       "hard": [
         {
           "type": "mcq",
-          "q": "Let $f_n\\to f$ pointwise. Which is the correct counterexample showing that pointwise limits of measurable functions can be non-measurable if the $\\sigma$-algebra is not complete?",
+          "q": "Let $f_n\\to f$ almost everywhere. Which is the correct counterexample showing that a.e. limits of measurable functions can be non-measurable if the $\\sigma$-algebra is not complete?",
           "choices": [
             "Take $f_n=f$ constant; the limit is obviously measurable",
-            "Take a non-measurable set $N$ inside a null set $Z$; set $f=\\mathbf{1}_N$; approximate by $f_n=0$; then $f_n\\to f$ pointwise but $f$ is non-measurable in the incomplete $\\sigma$-algebra",
-            "Pointwise limits of measurable functions are always measurable by the Borel $\\sigma$-algebra axioms",
+            "Take a non-measurable set $N$ inside a null set $Z$; set $f=\\mathbf{1}_N$; take $f_n=0$; then $f_n\\to f$ almost everywhere but $f$ is non-measurable in the incomplete $\\sigma$-algebra",
+            "There is none: a.e. limits of measurable functions are measurable in every measure space",
             "Use dominated convergence to conclude measurability"
           ],
           "answer": 1,
-          "explain": "In an incomplete measure space, a null set $Z$ may contain non-measurable subsets $N$. Then $f_n=0$ (measurable) converges pointwise to $\\mathbf{1}_N$, which is not measurable. Completeness is exactly the condition that prevents this: it ensures every subset of a null set is measurable."
+          "explain": "In an incomplete measure space, a null set $Z$ may contain non-measurable subsets $N$. Then $f_n=0$ (measurable) converges to $\\mathbf{1}_N$ at every point outside $N$, so almost everywhere, and $\\mathbf{1}_N$ is not measurable. (A limit at <em>every</em> point is always measurable, complete or not.) Completeness is exactly the condition that prevents this: it ensures every subset of a null set is measurable."
         },
         {
           "type": "numeric",
@@ -263,12 +263,12 @@
           "q": "Which is the correct proof-step ordering for showing that $f+g$ is measurable when $f,g:(X,\\mathcal{A})\\to\\mathbb{R}$ are measurable?",
           "choices": [
             "Write $\\{f+g>a\\}=\\bigcup_{q\\in\\mathbb{Q}}(\\{f>q\\}\\cap\\{g>a-q\\})$; each set is in $\\mathcal{A}$; countable union stays in $\\mathcal{A}$",
-            "Use the product $\\sigma$-algebra on $\\mathbb{R}^2$; map $(f,g)$; compose with addition",
+            "Note that $(f,g)\\colon X\\to\\mathbb{R}^2$ is continuous; compose with addition, which is continuous",
             "Apply Lusin's theorem to approximate by continuous functions",
             "Note addition is continuous so measurability is automatic"
           ],
           "answer": 0,
-          "explain": "The standard elementary proof: $f+g>a$ iff $f>a-g$ iff $\\exists q\\in\\mathbb{Q}$ with $f>q>a-g$, giving $\\{f+g>a\\}=\\bigcup_{q\\in\\mathbb{Q}}(\\{f>q\\}\\cap\\{g>a-q\\})$. Each factor is measurable; $\\mathcal{A}$ is closed under finite intersections and countable unions."
+          "explain": "The standard elementary proof: $f+g>a$ iff $f>a-g$ iff $\\exists q\\in\\mathbb{Q}$ with $f>q>a-g$, giving $\\{f+g>a\\}=\\bigcup_{q\\in\\mathbb{Q}}(\\{f>q\\}\\cap\\{g>a-q\\})$. Each factor is measurable; $\\mathcal{A}$ is closed under finite intersections and countable unions. (A second proof: $(f,g)$ is measurable into $\\mathbb{R}^2$, because $\\mathcal{B}(\\mathbb{R}^2)=\\mathcal{B}\\otimes\\mathcal{B}$, and addition is continuous. But $(f,g)$ need not be continuous.)"
         }
       ]
     },
@@ -335,7 +335,7 @@
             "Finiteness of the measure space"
           ],
           "answer": 1,
-          "explain": "Any dominator must satisfy $g(x)\\ge n\\cdot\\mathbf{1}_{(0,1/n]}(x)$ for all $n$, which forces $g(x)\\ge 1/x$ near $0$. But $\\int_0^1 1/x\\,dm=\\infty$, so no integrable dominator exists. DCT requires $|f_n|\\le g$ for some $g\\in L^1$, which fails here."
+          "explain": "Any dominator must satisfy $g(x)\\ge n\\cdot\\mathbf{1}_{(0,1/n]}(x)$ for all $n$, which forces $g(x)\\ge\\lfloor 1/x\\rfloor>1/x-1$ on $(0,1]$. But $\\int_0^1 (1/x-1)\\,dm=\\infty$, so no integrable dominator exists. DCT requires $|f_n|\\le g$ for some $g\\in L^1$, which fails here."
         }
       ]
     },
@@ -410,7 +410,7 @@
           "q": "Which is the correct proof-step order for the Monotone Convergence Theorem (for $0\\le f_n\\uparrow f$)?",
           "choices": [
             "Show $\\limsup\\int f_n\\le\\int f$ using simple-function approximations; show $\\int f\\le\\liminf\\int f_n$ by Fatou; conclude equality",
-            "Show $\\int f\\le\\liminf\\int f_n$ by monotonicity; show $\\limsup\\int f_n\\le\\int f$ by fixing a simple $0\\le s\\le f$ and $c\\in(0,1)$, applying measure of $\\{f_n\\ge cs\\}\\uparrow X$; conclude $\\int f=\\lim\\int f_n$",
+            "Show $\\limsup\\int f_n\\le\\int f$ by monotonicity; show $\\int f\\le\\liminf\\int f_n$ by fixing a simple $0\\le s\\le f$ and $c\\in(0,1)$, applying measure of $\\{f_n\\ge cs\\}\\uparrow X$; conclude $\\int f=\\lim\\int f_n$",
             "Apply dominated convergence with dominator $f$",
             "Use the Radon–Nikodym theorem to pass the limit inside"
           ],
@@ -472,7 +472,7 @@
             "$\\alpha>2$"
           ],
           "answer": 0,
-          "explain": "$\\int_1^\\infty x^{-2\\alpha}\\,dx$ converges iff $2\\alpha>1$, i.e., $\\alpha>1/2$. This is strictly weaker than $L^1$ membership (which requires $\\alpha>1$), illustrating that $L^1\\not\\subset L^2$ on infinite-measure spaces."
+          "explain": "$\\int_1^\\infty x^{-2\\alpha}\\,dx$ converges iff $2\\alpha>1$, i.e., $\\alpha>1/2$. This is strictly weaker than $L^1$ membership (which requires $\\alpha>1$), so for $1/2\\lt\\alpha\\le 1$ the function is in $L^2$ but not in $L^1$: $L^2\\not\\subset L^1$ on $[1,\\infty)$."
         },
         {
           "type": "numeric",
@@ -624,10 +624,10 @@
         },
         {
           "type": "numeric",
-          "q": "Compute $\\int_0^\\infty\\int_0^\\infty e^{-xy}\\sin x\\,dx\\,dy$ assuming absolute integrability allows the swap. (Hint: swap and use $\\int_0^\\infty e^{-xy}\\sin x\\,dy=\\sin x/x$.)",
+          "q": "Compute $\\int_0^\\infty\\int_0^\\infty e^{-xy}\\sin x\\,dx\\,dy$ in the order written. (Hint: for $y>0$ the inner integral is $\\int_0^\\infty e^{-xy}\\sin x\\,dx=\\dfrac{1}{1+y^2}$.)",
           "answer": 1.5707963268,
           "tol": 0.001,
-          "explain": "Swap: $\\int_0^\\infty\\sin x\\int_0^\\infty e^{-xy}\\,dy\\,dx=\\int_0^\\infty \\frac{\\sin x}{x}\\,dx=\\pi/2$. Absolute integrability in the stated form is delicate here, but the iterated computation yields the classical Dirichlet integral."
+          "explain": "The value is $\\int_0^\\infty\\frac{dy}{1+y^2}=\\pi/2$. In the other order the inner integral is $\\int_0^\\infty e^{-xy}\\,dy=1/x$, which leaves the Dirichlet integral $\\int_0^\\infty\\frac{\\sin x}{x}\\,dx$, also $\\pi/2$. Fubini does not give that equality directly: $\\int_0^\\infty\\int_0^\\infty e^{-xy}|\\sin x|\\,dy\\,dx=\\int_0^\\infty\\frac{|\\sin x|}{x}\\,dx=\\infty$. One swaps over $0\\lt x\\lt R$, where the integrand is absolutely integrable, and lets $R\\to\\infty$."
         },
         {
           "type": "mcq",
@@ -658,7 +658,7 @@
           "right": [
             "$\\nu=\\nu^+-\\nu^-$ with $\\nu^+,\\nu^-$ mutually singular positive measures.",
             "$\\nu=\\nu_a+\\nu_s$ with $\\nu_a\\ll\\mu$ and $\\nu_s\\perp\\mu$ on a $\\sigma$-finite space.",
-            "When $\\nu\\ll\\mu$ and $\\mu$ is $\\sigma$-finite, a density $f=d\\nu/d\\mu$ with $\\nu(E)=\\int_E f\\,d\\mu$.",
+            "When $\\nu\\ll\\mu$ and both are $\\sigma$-finite, a density $f=d\\nu/d\\mu$ with $\\nu(E)=\\int_E f\\,d\\mu$.",
             "A partition $X=P\\sqcup N$ where $\\nu(E\\cap P)\\ge 0$ and $\\nu(E\\cap N)\\le 0$ for all measurable $E$."
           ],
           "answer": [
@@ -680,7 +680,7 @@
             "$\\nu$ is a probability measure"
           ],
           "answer": 0,
-          "explain": "$\\nu\\ll\\mu$ iff every $\\mu$-null set is also $\\nu$-null. Radon–Nikodym gives a density $f=d\\nu/d\\mu\\ge 0$ with $\\nu(E)=\\int_E f\\,d\\mu$ when $\\mu$ is $\\sigma$-finite and $\\nu\\ll\\mu$."
+          "explain": "$\\nu\\ll\\mu$ iff every $\\mu$-null set is also $\\nu$-null. For $\\sigma$-finite positive measures $\\nu\\ll\\mu$, Radon–Nikodym gives a density $f=d\\nu/d\\mu\\ge 0$ with $\\nu(E)=\\int_E f\\,d\\mu$."
         },
         {
           "type": "numeric",
@@ -771,7 +771,7 @@
           ],
           "answer": 2,
           "hint": "One of these is not positive and not continuous on $C_c$ with the sup-norm topology.",
-          "explain": "$\\Lambda(f)=f'(0)$ is not a positive functional: take $f\\ge 0$ with a strict max at $0$, then $f'(0)=0$ or even $\\le 0$, so positivity fails. It is a well-defined linear functional on $C^1_c$, but Riesz representation only covers positive linear functionals on $C_c$."
+          "explain": "$\\Lambda(f)=f'(0)$ is not even defined on all of $C_c(\\mathbb{R})$, only where the derivative exists. And on $C^1_c$ it is not positive: take $f(x)=(1-x)\\varphi(x)\\ge 0$ with a smooth bump $\\varphi\\ge 0$ supported in $[-1,1]$ and equal to $1$ near $0$; then $f'(0)=-1\\lt 0$. Riesz representation only covers positive linear functionals on $C_c$."
         },
         {
           "type": "numeric",
@@ -790,7 +790,7 @@
             "The spectral theorem"
           ],
           "answer": 1,
-          "explain": "One shows that $C_c(G)$ admits a translation-invariant positive linear functional $\\Lambda$ (existence by a Hahn–Banach / tangent-functional argument), then Riesz representation upgrades $\\Lambda$ to a left-Haar measure. Uniqueness up to scaling is a separate argument."
+          "explain": "One shows that $C_c(G)$ admits a translation-invariant positive linear functional $\\Lambda$ (Haar's construction: compare functions by covering them with translates of a small bump, then pass to the limit by a compactness argument), then Riesz representation upgrades $\\Lambda$ to a left-Haar measure. Uniqueness up to scaling is a separate argument."
         }
       ]
     },
