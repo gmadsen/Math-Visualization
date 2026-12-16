@@ -57,8 +57,9 @@ export function renderScript(params) {
     `  function XV(p){ var c=C(); return c.x0+(p-bx0)/(bx1-bx0)*(c.x1-c.x0); }\n` +
     `  function load(){ var c=C(); a=(c.aInit!=null?c.aInit:(c.x0+c.x1)/2); eps=(c.eps!=null?c.eps:(c.y1-c.y0)/8); minD=Infinity; render(); }\n` +
     `  // band-binding delta: a side that reaches the domain edge WITHOUT leaving the band\n` +
-    `  // is unconstrained (BIG), so delta reflects the function's modulus, not the edge.\n` +
-    `  function deltaAt(aa){ var c=C(), fa=f(aa), step=(c.x1-c.x0)/1800, BIG=(c.x1-c.x0), L=BIG, R=BIG, x;\n` +
+    `  // is unconstrained, so delta reflects the function's modulus, not the edge;\n` +
+    `  // Infinity when neither side leaves it: every delta works, and none is the largest.\n` +
+    `  function deltaAt(aa){ var c=C(), fa=f(aa), step=(c.x1-c.x0)/1800, L=Infinity, R=Infinity, x;\n` +
     `    for(x=aa-step; x>=c.x0-1e-9; x-=step){ if(Math.abs(f(x)-fa)>=eps){ L=Math.max(0,aa-(x+step)); break; } }\n` +
     `    for(x=aa+step; x<=c.x1+1e-9; x+=step){ if(Math.abs(f(x)-fa)>=eps){ R=Math.max(0,(x-step)-aa); break; } }\n` +
     `    return Math.min(L,R); }\n` +
@@ -85,7 +86,7 @@ export function renderScript(params) {
     `    var el=SVG('text',{x:bx0+4,y:yb0-3,'font-size':10,fill:'var(--green)'}); el.textContent='ε-band'; G.appendChild(el);\n` +
     `    // readout\n` +
     `    var note=c.note?(' &nbsp;\\u00b7&nbsp; <span style=\\"color:var(--mute)\\">'+c.note+'</span>'):'';\n` +
-    `    out.innerHTML='at a = <b>'+fmt(a)+'</b>, the largest δ for ε = '+fmt(eps)+' is δ = <b style=\\"color:var(--cyan)\\">'+fmt(del)+'</b> &nbsp;\\u00b7&nbsp; smallest δ you\\u2019ve needed: <b style=\\"color:var(--yellow)\\">'+(isFinite(minD)?fmt(minD):'\\u2014')+'</b> &nbsp;\\u00b7&nbsp; <span style=\\"color:var(--mute)\\">uniform continuity = one δ for every a</span>'+note;\n` +
+    `    out.innerHTML='at a = <b>'+fmt(a)+'</b>, '+(isFinite(del)?'the largest δ for ε = '+fmt(eps)+' is δ = <b style=\\"color:var(--cyan)\\">'+fmt(del)+'</b>':'any δ works for ε = '+fmt(eps)+': the band holds the whole curve')+' &nbsp;\\u00b7&nbsp; smallest δ you\\u2019ve needed: <b style=\\"color:var(--yellow)\\">'+(isFinite(minD)?fmt(minD):'\\u2014')+'</b> &nbsp;\\u00b7&nbsp; <span style=\\"color:var(--mute)\\">uniform continuity = one δ for every a</span>'+note;\n` +
     `  }\n` +
     `  function toX(ev){ const q=svg.createSVGPoint(); q.x=ev.clientX; q.y=ev.clientY; const p=q.matrixTransform(svg.getScreenCTM().inverse()); return XV(p.x); }\n` +
     `  function setA(x){ var c=C(), m=(c.x1-c.x0)*0.012; a=Math.max(c.x0+m,Math.min(c.x1-m,x)); render(); }\n` +
