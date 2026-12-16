@@ -1,5 +1,6 @@
 // ABOUTME: The live mean value theorem figure (real-analysis w-mvt) on JSXGraph: drag a along the curve (mouse, touch,
 // ABOUTME: arrow keys) or use the slider; the tangent, readout and labels follow, laid out by the shared scene.
+// @ts-check
 //
 // The page loads this module (scripts/lib/topic-shell.mjs) because a widget
 // says data-figure="mean-value-theorem"; the widget's markup, static form
@@ -42,7 +43,7 @@ function mount(widget) {
     const F = FNS[key], a0 = clampA(+slider.value);
     cur = scene(key, a0, w, h, measure);
     board = startBoard(host, {
-      bbox: /** @type {any} */ (cur.bbox),
+      bbox: cur.bbox,
       title: widget.querySelector('.ttl')?.textContent || 'Mean value theorem',
       description: 'The graph of f on [0, 3], the secant from 0 to 3, the tangent at the point a on the curve, and the point c where the tangent is parallel to the secant.',
     });

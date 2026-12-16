@@ -1,5 +1,6 @@
 // ABOUTME: The mean value theorem figure (real-analysis w-mvt) as data: the three functions on [0, 3], the secant,
 // ABOUTME: the point c, the readout, and the picture at one a laid out in pixels, for its static form and its live one.
+// @ts-check
 //
 // No DOM and no library, so the build draws the static form from scene() and
 // the live figure (mean-value-theorem.mjs) takes its frame, tick numbers and
@@ -122,7 +123,7 @@ export function scene(key, a, w, h, measure = estimateSize) {
   /** @type {(x: number, y: number) => Pt} */
   const px = (x, y) => [PAD.left + (x - X0) * kx, PAD.top + (yhi - y) * ky];
   const frame = { x: 0, y: 0, w, h };
-  // [xmin, ymax, xmax, ymin], JSXGraph's order.
+  /** @type {[number, number, number, number]} [xmin, ymax, xmax, ymin], JSXGraph's order */
   const bbox = [X0 - PAD.left / kx, yhi + PAD.top / ky, X1 + PAD.right / kx, ylo - PAD.bottom / ky];
 
   const xStep = niceStep(X1 - X0, w - PAD.left - PAD.right, 56);
@@ -153,6 +154,7 @@ export function scene(key, a, w, h, measure = estimateSize) {
   /** @type {[Pt, Pt] | null} */
   const cTangent = C && (() => { const d = dir(s), r = Math.min(60, w / 10); return [[C[0] - r * d[0], C[1] - r * d[1]], [C[0] + r * d[0], C[1] + r * d[1]]]; })();
 
+  /** @type {Pt[][]} */
   const lines = [curve, [A, B], [[0, oy], [w, oy]], [[ox, 0], [ox, h]]];
   if (tangent) lines.push(tangent);
   if (cTangent) lines.push(cTangent);

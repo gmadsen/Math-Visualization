@@ -1,5 +1,6 @@
 // ABOUTME: The thin layer every figure module shares over JSXGraph: find the page's widgets for a figure, start a
 // ABOUTME: board in the notebook's style (axes, tick numbers, HTML labels in colour tokens), swap out the static form.
+// @ts-check
 //
 // Colours are passed to JSXGraph as var(--token) / color-mix() strings: it
 // writes them into SVG attributes and inline styles unchanged, so the figure
@@ -64,7 +65,7 @@ export const STILL = { highlight: false, fixed: true, tabindex: null };
  * @param {any} board @param {number} xStep @param {number} yStep
  */
 export function axes(board, xStep, yStep) {
-  const style = (step) => ({
+  const style = (/** @type {number} */ step) => ({
     ...STILL, strokeColor: 'var(--mute)', strokeWidth: 1, firstArrow: false, lastArrow: false, withLabel: false,
     ticks: { ...STILL, drawLabels: false, insertTicks: false, ticksDistance: step, minorTicks: 0, majorHeight: 8, drawZero: false, strokeColor: 'var(--mute)', strokeOpacity: 1 },
   });

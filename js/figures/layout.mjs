@@ -1,5 +1,6 @@
 // ABOUTME: Pure plane geometry the figure modules share, in pixels of the figure's frame (y down): tick steps,
 // ABOUTME: clipping lines to the frame, and placing labels next to what they name, clear of lines and of one another.
+// @ts-check
 //
 // No DOM and no library: the build imports it to draw a figure's static form
 // (widgets/_shared/static-figure.mjs) and the live figure imports it in the
@@ -95,6 +96,7 @@ function inflate(b, m) {
  */
 export function aroundPoint(p, r, w, h) {
   const deg = [45, 135, 315, 225, 0, 180, 90, 270, 22.5, 157.5, 337.5, 202.5, 67.5, 112.5, 292.5, 247.5];
+  /** @type {Pt[]} */
   const out = [];
   for (const gap of [3, 9, 16, 24]) {
     for (const d of deg) {
@@ -119,6 +121,7 @@ export function alongSegment(a, b, w, h, gap, fractions) {
   let nx = -dy / len, ny = dx / len;
   if (ny > 0 || (ny === 0 && nx > 0)) { nx = -nx; ny = -ny; }
   const off = gap + (w / 2) * Math.abs(nx) + (h / 2) * Math.abs(ny);
+  /** @type {Pt[]} */
   const out = [];
   for (const t of fractions) {
     const px = a[0] + t * dx, py = a[1] + t * dy;
