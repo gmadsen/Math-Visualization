@@ -160,6 +160,21 @@ function parseViewBox(svg) {
 // (assert) unless the gesture produced an observable state change.
 // ---------------------------------------------------------------------------
 const DRIVERS = {
+  // Press to move a, then widen ε until the band holds the whole curve: no
+  // δ is the largest then, and the readout must not name one.
+  'continuity-band-2d'({ w, doc, params }) {
+    const svg = doc.getElementById(params.svgId), out = doc.getElementById(params.outputId);
+    const before = out.textContent;
+    ptr(w, svg, 'pointerdown', 200, 200);
+    ptr(w, w, 'pointerup', 200, 200);
+    assert.notEqual(out.textContent, before, 'pressing the figure moves a');
+    const sel = doc.getElementById(params.selectId);
+    sel.value = String(params.cases.findIndex((c) => c.expr === 'Math.sqrt(x)'));
+    sel.dispatchEvent(new w.Event('change'));
+    for (let i = 0; i < 12; i++) doc.getElementById(`${params.widgetId}-epsup`).click();
+    assert.match(out.textContent, /any δ works/);
+    assert.doesNotMatch(out.textContent, /largest δ/);
+  },
   // Drag a handle: pointerdown on the circle, pointermove on window, assert
   // the handle's cx/cy followed (the engine re-renders handles after draw()).
   'draggable-points-2d'({ w, doc, params }) {
@@ -367,7 +382,6 @@ const BOOT_ONLY = [
   'bifurcation-1d',
   'build-a-formula',
   'complex-map-2d',
-  'continuity-band-2d',
   'contour-residue-2d',
   'cup-product-grid',
   'eigenvector-explorer-2d',

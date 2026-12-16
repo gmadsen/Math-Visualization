@@ -100,6 +100,7 @@ export const TITLE_BLOCKLIST = new Set([
   // produce wrong-target / awkward wraps when matched against ordinary
   // prose. Added per PR #225 pedagogy review.
   'applications', 'differentiation', 'worked examples',
+  'completion',
 ]);
 
 // Minimum title length: titles shorter than this are always skipped for
