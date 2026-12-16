@@ -255,6 +255,10 @@ You may spawn multiple agents to draft independent pages in parallel. Every such
 
 Side tasks that are safe to parallelize with page drafting: concept-graph validation scripts, concept-map JSON for an already-published page, CSS-only refactors scoped to a single file.
 
+## Checking a page's mathematics
+
+Checks against textbooks follow the `maths-check` skill ([`.claude/skills/maths-check/SKILL.md`](./.claude/skills/maths-check/SKILL.md)): what is checked, what counts as wrong, what counts as evidence. Before starting on a page, claim it with `node scripts/maths-check.mjs claim <slug>`, and leave it alone if the claim fails: another session has it. Its state comes from git, not from a file: the commit that lands a page's check carries the trailer `Maths-checked: <slug>`, and `node scripts/maths-check.mjs` lists each page as unchecked, in progress, checked, or changed since. Don't put the trailer on a commit that is not the result of a full check, and don't commit reports of checks: they go stale while the page moves on.
+
 ## What not to do
 
 - Don't create new `.md` files for planning, status, or decisions. Work from conversation context.
