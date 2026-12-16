@@ -53,6 +53,7 @@ function ratio(a, b) {
   const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
   return (hi + 0.05) / (lo + 0.05);
 }
+const blend = (a, b, t) => a.map((v, i) => v * t + b[i] * (1 - t));
 function hsl([r, g, b]) {
   const [R, G, B] = [r / 255, g / 255, b / 255];
   const max = Math.max(R, G, B), min = Math.min(R, G, B), d = max - min, l = (max + min) / 2;
@@ -139,6 +140,18 @@ for (const [name, p] of Object.entries(palettes)) {
       if (REPORT) console.log(`${name.padEnd(16)} ${fg} on ${bg}`.padEnd(52) + r.toFixed(2));
       if (r < min) problem(name, `${fg} ${p[fg]} on ${bg} ${p[bg]} is ${r.toFixed(2)}:1, under ${min}:1`);
     }
+  }
+  // Two pairings pages make themselves: an accent as text on a wash of itself
+  // (a search hit, a tinted cell; 28% is the strongest with accent text), and
+  // a disabled button, its ink at half strength.
+  const washed = [
+    ...ACCENTS.flatMap((a) => ['--bg', '--panel'].map((bg) => [`--${a} on its 28% wash over ${bg}`, rgb(p[`--${a}`]), blend(rgb(p[`--${a}`]), rgb(p[bg]), 0.28)])),
+    ['half-strength --ink on --panel2', blend(rgb(p['--ink']), rgb(p['--panel2']), 0.5), rgb(p['--panel2'])],
+  ];
+  for (const [what, fg, bg] of washed) {
+    const r = ratio(fg, bg);
+    if (REPORT) console.log(`${name.padEnd(16)} ${what}`.padEnd(52) + r.toFixed(2));
+    if (r < 3.05) problem(name, `${what} is ${r.toFixed(2)}:1, under 3.05:1`);
   }
   for (const a of ACCENTS) {
     const { h, s } = hsl(rgb(p[`--${a}`]));
