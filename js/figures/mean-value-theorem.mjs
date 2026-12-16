@@ -6,13 +6,14 @@
 // says data-figure="mean-value-theorem"; the widget's markup, static form
 // included, comes from widgets/mean-value-theorem/index.mjs.
 
-import { JXG, STILL, accentText, mountAll, plotFrameLines, pxSegment, sizeOf, startBoard, text, toUser } from './board.mjs';
-import { A_MAX, A_MIN, FNS, LABELS, LABEL_PX, RADIUS, TICK_PX, X0, X1, estimateSize, meanValuePoint, readoutTeX, scene, secantSlope } from './mean-value-theorem-scene.mjs';
+import { JXG, STILL, accentText, clipToPlot, frameDrawer, mountAll, pxSegment, setVisible, startBoard, text, textSize, toUser, trackView, wireZoomButtons } from './board.mjs';
+import { viewContaining, zoomOf } from './layout.mjs';
+import { A_MAX, A_MIN, FNS, LABELS, LABEL_PX, PAD, RADIUS, TICK_PX, X0, X1, fmtA, homeView, meanValuePoint, readoutTeX, scene, secantSlope } from './mean-value-theorem-scene.mjs';
 
 const KEY_STEP = 0.05, PAGE_STEP = 0.25;
-
-/** @param {number} a */
-const clampA = (a) => Math.min(A_MAX, Math.max(A_MIN, Math.round(a * 100) / 100));
+// From this zoom on, a and its keys move in steps ten times finer: a step of
+// 0.01 would be a visible jump.
+const FINE_ZOOM = 4;
 
 /** @param {HTMLElement} widget */
 function mount(widget) {
@@ -24,24 +25,32 @@ function mount(widget) {
   /** @type {any} */ let board = null;
   /** @type {any} */ let glider = null;
   /** @type {Record<string, any>} */ let labels = {};
-  /** @type {any[]} */ let ticks = [];
   /** @type {ReturnType<typeof scene> | null} */ let cur = null;
-  let key = menu.value, w = 0, h = 0;
+  /** @type {any[]} */ let points = [];
+  /** @type {ReturnType<typeof frameDrawer>} */ let drawFrame;
+  let key = menu.value, w = 0, h = 0, home = homeView(key), view = home;
 
-  // Sizes of the texts as Firefox draws them; until measured, the estimate
-  // the static form was laid out with.
+  const finer = () => (zoomOf(view, home) >= FINE_ZOOM ? 10 : 1);
+  /** @param {number} a */
+  const clampA = (a) => { const n = 100 * finer(); return Math.min(A_MAX, Math.max(A_MIN, Math.round(a * n) / n)); };
+
   /** @type {Map<string, [number, number]>} */
   const sizes = new Map();
   /** @type {(t: string, px: number) => [number, number]} */
-  const measure = (t, px) => sizes.get(`${px}|${t}`) || estimateSize(t, px);
+  const measure = (t, px) => {
+    const k = `${px}|${t}`;
+    const size = sizes.get(k) ?? (px === TICK_PX ? textSize(host, t, 'mv-tick') : textSize(host, LABELS.find((l) => l.text === t)?.html ?? t, 'mv-label'));
+    sizes.set(k, size);
+    return size;
+  };
 
-  // A new function or a new size starts a new board: the frame, ticks and
-  // label places all depend on both.
+  // A new function or a new size starts a new board, at the opening view.
   function build() {
     if (board) JXG.JSXGraph.freeBoard(board);
     w = host.clientWidth; h = host.clientHeight;
+    home = view = homeView(key);
     const F = FNS[key], a0 = clampA(+slider.value);
-    cur = scene(key, a0, w, h, measure);
+    cur = scene(key, a0, w, h, measure, view);
     board = startBoard(host, {
       bbox: cur.bbox,
       title: widget.querySelector('.ttl')?.textContent || 'Mean value theorem',
@@ -50,11 +59,14 @@ function mount(widget) {
     board.suspendUpdate();
     /** @type {(p: import('./layout.mjs').Pt) => import('./layout.mjs').Pt} */
     const toU = (p) => toUser(/** @type {NonNullable<typeof cur>} */ (cur).bbox, w, h, p);
-    plotFrameLines(board, cur, toU);
-    board.create('functiongraph', [F.f, X0, X1], { ...STILL, strokeColor: 'var(--pink)', strokeWidth: 2 });
+    drawFrame = frameDrawer(board);
+    drawFrame(cur);
+    const graph = board.create('functiongraph', [F.f, X0, X1], { ...STILL, strokeColor: 'var(--pink)', strokeWidth: 2 });
+    clipToPlot(board, graph, cur.plot);
     const A = board.create('point', [X0, F.f(X0)], { ...STILL, name: '', withLabel: false, size: RADIUS.end, fillColor: 'var(--violet)', strokeColor: 'var(--violet)' });
     const B = board.create('point', [X1, F.f(X1)], { ...STILL, name: '', withLabel: false, size: RADIUS.end, fillColor: 'var(--violet)', strokeColor: 'var(--violet)' });
-    board.create('segment', [A, B], { ...STILL, strokeColor: 'var(--violet)', strokeWidth: 2, dash: 2 });
+    pxSegment(board, () => cur?.secant ?? null, toU, { strokeColor: 'var(--violet)', strokeWidth: 2, dash: 2 });
+    points = [A, B];
     // a runs on a hidden copy of the curve over [A_MIN, A_MAX], so a drag
     // cannot take it past the slider's range.
     const track = board.create('functiongraph', [F.f, A_MIN, A_MAX], { ...STILL, visible: false });
@@ -68,37 +80,38 @@ function mount(widget) {
     if (c !== null) {
       // The dashed stretch through c parallel to the secant.
       pxSegment(board, () => cur?.cTangent ?? null, toU, { strokeColor: 'var(--green)', strokeWidth: 2, dash: 2 });
-      board.create('point', [c, F.f(c)], { ...STILL, name: '', withLabel: false, size: RADIUS.c, fillColor: 'var(--green)', strokeColor: 'var(--panel)', strokeWidth: 1.5 });
+      points.push(board.create('point', [c, F.f(c)], { ...STILL, name: '', withLabel: false, size: RADIUS.c, fillColor: 'var(--green)', strokeColor: 'var(--panel)', strokeWidth: 1.5 }));
     }
     labels = Object.fromEntries(LABELS.map((l) => [l.id, text(board, l.html, 'mv-label', accentText(l.color))]));
-    ticks = cur.tickLabels.map((t) => text(board, t.text, 'mv-tick', 'var(--mute)'));
+    points.push(glider);
     board.unsuspendUpdate();
     wireGlider();
-    remeasure();
-  }
-
-  // Measure every text as drawn and lay out again with those sizes.
-  function remeasure() {
-    if (!cur) return;
-    for (const l of LABELS) if (labels[l.id]) sizes.set(`${LABEL_PX}|${l.text}`, sizeOf(labels[l.id]));
-    cur.tickLabels.forEach((t, i) => { if (ticks[i]) sizes.set(`${TICK_PX}|${t.text}`, sizeOf(ticks[i])); });
     update();
+    trackView(board, { w, h, pad: PAD, home }, (v) => {
+      view = v;
+      const a = clampA(glider.X()); // zoomed out, a goes back to whole steps
+      glider.moveTo([a, F.f(a)]);
+      update();
+      drawFrame(/** @type {NonNullable<typeof cur>} */ (cur));
+      return /** @type {NonNullable<typeof cur>} */ (cur).bbox;
+    });
   }
 
   function update() {
     const a = clampA(glider.X());
-    cur = scene(key, a, w, h, measure);
+    cur = scene(key, a, w, h, measure, view);
     const s = cur;
-    s.tickLabels.forEach((t, i) => ticks[i]?.setCoords(...toUser(s.bbox, w, h, [t.cx, t.cy])));
     for (const l of LABELS) {
-      const placed = s.labels.find((p) => p.id === l.id);
-      labels[l.id]?.setAttribute({ visible: !!placed });
+      const placed = s.labels.find((p) => p.id === l.id && p.ok);
+      setVisible(labels[l.id], !!placed);
       if (placed) labels[l.id].setCoords(...toUser(s.bbox, w, h, [placed.cx, placed.cy]));
     }
+    for (const p of points) setVisible(p, s.inPlot(s.px(p.X(), p.Y())));
+    slider.step = String(0.01 / finer());
     slider.value = String(a);
     const node = glider.rendNode;
     node.setAttribute('aria-valuenow', String(a));
-    node.setAttribute('aria-valuetext', `a = ${a.toFixed(2)}, tangent slope ${FNS[key].df(a).toFixed(3)}, secant slope ${secantSlope(FNS[key]).toFixed(3)}`);
+    node.setAttribute('aria-valuetext', `a = ${fmtA(a)}, tangent slope ${FNS[key].df(a).toFixed(3)}, secant slope ${secantSlope(FNS[key]).toFixed(3)}`);
     const tex = readoutTeX(key, a);
     const setMath = /** @type {any} */ (globalThis).setMathHTML;
     if (typeof setMath === 'function') setMath(out, tex); else out.textContent = tex;
@@ -110,10 +123,13 @@ function mount(widget) {
     a = clampA(a);
     glider.moveTo([a, FNS[key].f(a)]);
     update();
+    // Zoomed in, the slider and the keys can take a out of view: follow it.
+    const follow = viewContaining(view, [a, FNS[key].f(a)]);
+    if (follow !== view) board.setBoundingBox(scene(key, a, w, h, measure, follow).bbox, false, 'update');
   }
 
   function wireGlider() {
-    glider.on('drag', update);
+    glider.on('drag', () => moveTo(glider.X()));
     const node = glider.rendNode;
     // JSXGraph cancels the press's default action, which is what would focus the point for the arrow keys.
     glider.on('down', () => node.focus({ preventScroll: true }));
@@ -125,9 +141,9 @@ function mount(widget) {
     node.setAttribute('aria-valuemax', String(A_MAX));
     node.style.cursor = 'grab';
     node.addEventListener('keydown', (/** @type {KeyboardEvent} */ e) => {
-      const a = glider.X();
-      const next = { ArrowRight: a + KEY_STEP, ArrowUp: a + KEY_STEP, ArrowLeft: a - KEY_STEP, ArrowDown: a - KEY_STEP,
-        PageUp: a + PAGE_STEP, PageDown: a - PAGE_STEP, Home: A_MIN, End: A_MAX }[e.key];
+      const a = glider.X(), step = KEY_STEP / finer(), page = PAGE_STEP / finer();
+      const next = { ArrowRight: a + step, ArrowUp: a + step, ArrowLeft: a - step, ArrowDown: a - step,
+        PageUp: a + page, PageDown: a - page, Home: A_MIN, End: A_MAX }[e.key];
       if (next === undefined) return;
       e.preventDefault();
       moveTo(next);
@@ -137,13 +153,17 @@ function mount(widget) {
     node.addEventListener('blur', () => glider.setAttribute({ strokeColor: 'var(--panel)', strokeWidth: 1.5 }));
   }
 
+  wireZoomButtons(widget, () => board, () => {
+    const a = glider.X(), fa = FNS[key].f(a);
+    return cur?.inPlot(cur.px(a, fa)) ? [a, fa] : null;
+  });
   slider.addEventListener('input', () => moveTo(+slider.value));
   menu.addEventListener('change', () => { key = menu.value; build(); });
   new ResizeObserver(() => {
     if (board && (host.clientWidth !== w || host.clientHeight !== h)) build();
   }).observe(host);
   // Labels were measured in whatever face had loaded; measure again once the page's fonts are in.
-  document.fonts?.ready.then(remeasure);
+  document.fonts?.ready.then(() => { sizes.clear(); update(); if (cur) drawFrame(cur); });
 
   build();
 }

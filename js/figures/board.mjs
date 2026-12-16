@@ -7,6 +7,7 @@
 // follows the dark, light and high-contrast themes without a redraw.
 
 import JXG from '../../vendor/jsxgraph/jsxgraphcore.mjs';
+import { MAX_ZOOM, MIN_ZOOM, clampView, viewOfBBox } from './layout.mjs';
 
 export { JXG };
 
@@ -33,9 +34,12 @@ export function mountAll(figure, mount) {
 
 /**
  * Starts a JSXGraph board in `host` (the widget's .mv-board), replacing the
- * static picture, and marks the widget live. Pan, zoom, the navigation bar
- * and JSXGraph's own keyboard handling are off: the figure's handles bring
- * their own keys, and a stray arrow key must not scroll the plot away.
+ * static picture, and marks the widget live. Dragging the background pans;
+ * Ctrl + wheel (a trackpad's pinch) and a two-finger pinch zoom. The plain
+ * wheel and one finger are left to the page, which is long and must scroll.
+ * JSXGraph's navigation bar and keyboard handling are off: the figure's
+ * handles bring their own keys, and a stray arrow key must not scroll the
+ * plot away.
  * @param {HTMLElement} host @param {{ bbox: BBox, title: string, description: string }} opts
  */
 export function startBoard(host, { bbox, title, description }) {
@@ -45,7 +49,13 @@ export function startBoard(host, { bbox, title, description }) {
     const board = JXG.JSXGraph.initBoard(host.id, {
       boundingbox: bbox, keepaspectratio: false, axis: false, grid: false,
       showCopyright: false, showNavigation: false, showInfobox: false,
-      pan: { enabled: false }, zoom: { enabled: false }, keyboard: { enabled: false }, resize: { enabled: false },
+      pan: { enabled: true, needShift: false, needTwoFingers: true }, browserPan: { enabled: true },
+      // JSXGraph refuses a step once past its limits; trackView() sets the exact ones.
+      zoom: {
+        enabled: true, wheel: true, needShift: false, needCtrl: true, factorX: 1.25, factorY: 1.25,
+        max: MAX_ZOOM * 0.99, min: MIN_ZOOM * 1.01, pinch: true, pinchHorizontal: false, pinchVertical: false,
+      },
+      keyboard: { enabled: false }, resize: { enabled: false },
       title, description,
     });
     /** @type {HTMLElement} */ (host.closest('.widget')).dataset.figureState = 'live';
@@ -56,29 +66,118 @@ export function startBoard(host, { bbox, title, description }) {
   }
 }
 
+/**
+ * Keeps a plot's layout in step with its axes: when the reader zooms or
+ * pans, calls `relayout(view)` once per frame with the view now shown, within
+ * layout.mjs's limits, and fits the board to the bounding box it returns.
+ * `pad` is the frame's margins, `home` the opening view.
+ * @param {any} board
+ * @param {{ w: number, h: number, pad: import('./layout.mjs').Pad, home: import('./layout.mjs').View }} frame
+ * @param {(view: import('./layout.mjs').View) => BBox} relayout
+ */
+export function trackView(board, { w, h, pad, home }, relayout) {
+  let queued = false, fitting = false;
+  board.on('boundingbox', () => {
+    if (queued || fitting) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      queued = false;
+      if (JXG.boards[board.id] !== board) return; // replaced since
+      const view = clampView(viewOfBBox(board.getBoundingBox(), w, h, pad), home);
+      // One redraw for the whole change: creating, removing or restyling an element each cost one.
+      fitting = true;
+      board.suspendUpdate();
+      board.setBoundingBox(relayout(view), false, 'update');
+      board.unsuspendUpdate();
+      fitting = false;
+    });
+  });
+}
+
+/**
+ * Wires a widget's zoom buttons to the board `current()` gives. They zoom
+ * about the point `focus()` gives, what the reader is looking at (the middle
+ * of a plot is often empty), or about the middle when it gives null.
+ * @param {HTMLElement} widget @param {() => any} current @param {() => Pt | null} focus
+ */
+export function wireZoomButtons(widget, current, focus) {
+  for (const b of /** @type {NodeListOf<HTMLButtonElement>} */ (widget.querySelectorAll('[data-zoom]'))) {
+    b.addEventListener('click', () => {
+      const board = current(), at = focus() ?? [];
+      if (b.dataset.zoom === 'in') board.zoomIn(...at);
+      else if (b.dataset.zoom === 'out') board.zoomOut(...at);
+      else board.zoom100();
+    });
+  }
+}
+
+/**
+ * Cuts an element's drawing to the plotted rectangle, so a curve that runs
+ * out of view does not cross the tick numbers.
+ * @param {any} board @param {any} element @param {import('./layout.mjs').Box} plot
+ */
+export function clipToPlot(board, element, plot) {
+  const id = `${board.container}-plot`, ns = 'http://www.w3.org/2000/svg';
+  const svg = element.rendNode.ownerSVGElement;
+  let clip = svg.querySelector(`#${id}`);
+  if (!clip) {
+    clip = svg.appendChild(document.createElementNS(ns, 'clipPath'));
+    clip.id = id;
+    const rect = clip.appendChild(document.createElementNS(ns, 'rect'));
+    for (const [k, v] of Object.entries({ x: plot.x, y: plot.y, width: plot.w, height: plot.h })) rect.setAttribute(k, String(v));
+  }
+  // JSXGraph's own clip, to the whole board, is an inline style and would win.
+  element.setAttribute({ clip: false });
+  element.rendNode.setAttribute('clip-path', `url(#${id})`);
+}
+
 /** What every element is unless it says otherwise: not highlighted on hover, not draggable, out of the tab order. */
 export const STILL = { highlight: false, fixed: true, tabindex: null };
 
 /**
- * A plot's frame (layout.mjs plotFrame()) drawn as fixed segments: the zero
- * line, the spines and their ticks. `toU` maps a pixel point to board
- * coordinates; the board is rebuilt when its size changes, so they stay put.
- * @param {any} board @param {{ spines: [Pt, Pt][], ticks: [Pt, Pt][], zero: [Pt, Pt] | null }} frame @param {(p: Pt) => Pt} toU
+ * Gives the board's plot frame (layout.mjs plotFrame()): returns a function
+ * that draws one, replacing the last: the zero line, the spines and ticks
+ * under everything else, and the tick numbers. Plain elements, not
+ * JSXGraph's: the frame is laid out in pixels already, and creating some
+ * forty JSXGraph elements at each step of a zoom takes a sixth of a second.
+ * @param {any} board
  */
-export function plotFrameLines(board, { spines, ticks, zero }, toU) {
-  if (zero) board.create('segment', [toU(zero[0]), toU(zero[1])], { ...STILL, strokeColor: 'var(--line)', strokeWidth: 1 });
-  for (const [p, q] of [...spines, ...ticks]) board.create('segment', [toU(p), toU(q)], { ...STILL, strokeColor: 'var(--mute)', strokeWidth: 1 });
+export function frameDrawer(board) {
+  const ns = 'http://www.w3.org/2000/svg', host = board.containerObj;
+  const path = (/** @type {string} */ stroke) => {
+    const el = document.createElementNS(ns, 'path');
+    el.style.cssText = `fill:none;stroke:${stroke};stroke-width:1`;
+    return el;
+  };
+  const zeroLine = path('var(--line)'), axes = path('var(--mute)');
+  board.renderer.svgRoot.prepend(zeroLine, axes);
+  const numbers = document.createElement('div');
+  numbers.className = 'mv-ticks';
+  host.append(numbers);
+  const d = (/** @type {[Pt, Pt][]} */ segs) => segs.map(([p, q]) => `M${p.join()}L${q.join()}`).join('');
+  /** @param {{ spines: [Pt, Pt][], ticks: [Pt, Pt][], zero: [Pt, Pt] | null, tickLabels: import('./layout.mjs').TickLabel[] }} frame */
+  return ({ spines, ticks, zero, tickLabels }) => {
+    zeroLine.setAttribute('d', zero ? d([zero]) : '');
+    axes.setAttribute('d', d([...spines, ...ticks]));
+    numbers.replaceChildren(...tickLabels.map((t) => {
+      const el = document.createElement('div');
+      el.className = 'JXGtext mv-tick';
+      el.textContent = t.text;
+      el.style.left = `${t.cx}px`;
+      el.style.top = `${t.cy}px`;
+      return el;
+    }));
+  };
 }
 
 /**
- * A segment whose ends, in pixels, `ends()` gives at each update (null hides
- * nothing but draws nothing sensible, so return one whenever it is shown).
+ * A segment whose ends, in pixels, `ends()` gives at each update; null hides it.
  * For lines the layout clips to the plotted rectangle and moves with a handle.
  * @param {any} board @param {() => [Pt, Pt] | null} ends @param {(p: Pt) => Pt} toU @param {object} style
  */
 export function pxSegment(board, ends, toU, style) {
   const at = (/** @type {0 | 1} */ i, /** @type {0 | 1} */ k) => () => { const e = ends(); return e ? toU(e[i])[k] : NaN; };
-  return board.create('segment', [[at(0, 0), at(0, 1)], [at(1, 0), at(1, 1)]], { ...STILL, ...style });
+  return board.create('segment', [[at(0, 0), at(0, 1)], [at(1, 0), at(1, 1)]], { ...STILL, ...style, visible: () => ends() !== null });
 }
 
 /**
@@ -95,12 +194,25 @@ export function text(board, html, cls, color) {
 }
 
 /**
- * A text element's rendered size in px.
- * @param {any} t @returns {[number, number]}
+ * The size in px of `html` drawn in `host` by text() with class `cls`. Taken
+ * from a throwaway element, not the board's own texts: JSXGraph draws those
+ * only when it redraws, and a layout needs the sizes before.
+ * @param {HTMLElement} host @param {string} html @param {string} cls @returns {[number, number]}
  */
-export function sizeOf(t) {
-  const r = t.rendNode.getBoundingClientRect();
+export function textSize(host, html, cls) {
+  const el = document.createElement('div');
+  el.className = `JXGtext ${cls}`;
+  el.style.cssText = 'position:absolute;visibility:hidden';
+  el.innerHTML = html;
+  host.append(el);
+  const r = el.getBoundingClientRect();
+  el.remove();
   return [Math.ceil(r.width), Math.ceil(r.height)];
+}
+
+/** Shows or hides an element. JSXGraph redraws the board at every setAttribute, so only on a change. @param {any} el @param {boolean} on */
+export function setVisible(el, on) {
+  if (el.visProp.visible !== on) el.setAttribute({ visible: on });
 }
 
 /**

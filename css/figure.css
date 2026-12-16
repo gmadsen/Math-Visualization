@@ -19,12 +19,18 @@
 .mv-board > svg.mv-static { width: 100%; height: 100%; }
 .mv-board svg text { user-select: none; }
 
-/* JSXGraph's HTML texts: our labels and tick numbers (their colour is set
-   inline by JSXGraph from a token, js/figures/board.mjs). A halo in the
+/* Our labels (JSXGraph's HTML texts, coloured inline from a token) and the
+   tick numbers (js/figures/board.mjs). A halo in the
    panel colour keeps them readable where they cross a line. */
 .mv-board .JXGtext {
   font-family: inherit; white-space: nowrap; line-height: 1.3; user-select: none;
   text-shadow: 0 0 2px var(--panel), 0 0 2px var(--panel), 0 0 3px var(--panel);
 }
-.mv-board .mv-tick { color: var(--mute); font-size: 12px; }
+.mv-board .mv-tick { position: absolute; transform: translate(-50%, -50%); color: var(--mute); font-size: 12px; pointer-events: none; }
 .mv-board .mv-label { font-size: 13px; }
+
+/* A plot's background drags, so it shows the move cursor; its zoom buttons
+   sit at the right end of the controls. */
+.widget[data-figure-state="live"] .mv-board { cursor: move; }
+.mv-zoom { display: inline-flex; align-items: center; gap: .35rem; margin-left: auto; }
+.mv-zoom button { min-width: 2.2rem; padding: .3rem .6rem; }

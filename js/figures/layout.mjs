@@ -190,6 +190,55 @@ export function tickText(v) {
   return String(+v.toFixed(2)).replace('-', '\u2212');
 }
 
+/** @typedef {{ x: [number, number], y: [number, number] }} View  the ranges a plot shows */
+/** @typedef {{ left: number, right: number, top: number, bottom: number }} Pad */
+
+/** How far a reader can zoom from a plot's opening view, in and out. */
+export const MAX_ZOOM = 20, MIN_ZOOM = 0.5;
+
+/** How far `view` is zoomed in from `home` (1 is home). @param {View} view @param {View} home */
+export function zoomOf(view, home) { return (home.x[1] - home.x[0]) / (view.x[1] - view.x[0]); }
+
+/**
+ * `view` brought within the zoom limits, about its own centre, and moved so
+ * that its centre stays inside `home`: the drawing cannot be lost.
+ * @param {View} view @param {View} home @returns {View}
+ */
+export function clampView(view, home) {
+  /** @type {(v: [number, number], h: [number, number]) => [number, number]} */
+  const axis = ([lo, hi], [h0, h1]) => {
+    const span = Math.min((h1 - h0) / MIN_ZOOM, Math.max((h1 - h0) / MAX_ZOOM, hi - lo));
+    const mid = Math.min(h1, Math.max(h0, (lo + hi) / 2));
+    return [mid - span / 2, mid + span / 2];
+  };
+  return { x: axis(view.x, home.x), y: axis(view.y, home.y) };
+}
+
+/**
+ * `view` itself if it shows the point, otherwise moved, at the same scale,
+ * just far enough to show it with a margin.
+ * @param {View} view @param {Pt} p @returns {View}
+ */
+export function viewContaining(view, [px, py]) {
+  /** @type {(v: [number, number], p: number) => [number, number]} */
+  const axis = ([lo, hi], p) => {
+    const m = 0.15 * (hi - lo), d = p < lo ? p - m - lo : p > hi ? p + m - hi : 0;
+    return [lo + d, hi + d];
+  };
+  const inside = px >= view.x[0] && px <= view.x[1] && py >= view.y[0] && py <= view.y[1];
+  return inside ? view : { x: axis(view.x, px), y: axis(view.y, py) };
+}
+
+/**
+ * The view a w×h frame with bounding box `bbox` (JSXGraph's order) shows
+ * inside its margins: the inverse of plotFrame()'s bbox.
+ * @param {number[]} bbox @param {number} w @param {number} h @param {Pad} pad @returns {View}
+ */
+export function viewOfBBox([x0, y1, x1, y0], w, h, pad) {
+  const ux = (x1 - x0) / w, uy = (y1 - y0) / h;
+  return { x: [x0 + pad.left * ux, x1 - pad.right * ux], y: [y0 + pad.bottom * uy, y1 - pad.top * uy] };
+}
+
 const TICK_LEN = 5;
 
 /**

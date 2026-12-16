@@ -152,6 +152,7 @@ const PAGES = [
       { widget: 'w-mvt', range: '#w-mvt-a', capture: mvtA, verify: mvtState({ from: 'changed' }) },
       { widget: 'w-mvt', keys: '#w-mvt-board [role=slider]', press: ['Home', 'ArrowRight', 'ArrowRight', 'PageUp'], verify: mvtState({ a: 0.45 }) },
       { widget: 'w-mvt', kselect: true, verify: mvtState({ fn: 'sin', themes: true }) },
+      { widget: 'w-mvt', click: '[data-zoom=in]', verify: mvtZoomed },
     ],
   },
   {
@@ -328,6 +329,48 @@ async function mvtDragThenKey(w, before) {
   await w.page().keyboard.press('ArrowLeft');
   const now = await mvtA(w);
   assert(now < dragged, `w-mvt: an arrow key right after the drag did nothing (a stayed ${now})`);
+}
+// After one press of zoom in: the wheel zooms only with Ctrl (the page keeps
+// plain scrolling), dragging the background pans, the labels stay apart, and
+// reset brings back the opening axes.
+async function mvtZoomed(w) {
+  const page = w.page();
+  // The relayout runs on the next animation frame.
+  const settle = () => page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+  const ticks = () => w.locator('.mv-board .mv-tick').allTextContents().then((t) => t.join(' '));
+  const board = await w.locator('.mv-board').boundingBox();
+  const a = await mvtA(w);
+  await settle();
+  const buttonZoom = await ticks();
+  assert(await w.locator('.mv-board [role=slider]').isVisible(), 'w-mvt: zooming in with the button lost the point a');
+  const clip = await w.evaluate((el) => [...el.querySelectorAll('.mv-board path')].filter((p) => p.hasAttribute('clip-path')).map((p) => getComputedStyle(p).clipPath));
+  assert(clip.length === 1 && clip[0].includes('-plot'), `w-mvt: the curve is not cut to the plotted rectangle (${clip})`);
+  await page.mouse.move(board.x + board.width * 0.75, board.y + board.height * 0.3);
+  const scrolled = await page.evaluate(() => scrollY);
+  await page.keyboard.down('Control');
+  await page.mouse.wheel(0, -120);
+  await page.waitForTimeout(150);
+  await page.mouse.wheel(0, -120);
+  await page.waitForTimeout(150);
+  await page.keyboard.up('Control');
+  await settle();
+  const wheelZoom = await ticks();
+  assert(wheelZoom !== buttonZoom, 'w-mvt: Ctrl + wheel did not zoom the plot');
+  assert((await page.evaluate(() => scrollY)) === scrolled, 'w-mvt: Ctrl + wheel scrolled the page');
+  await page.mouse.down();
+  await page.mouse.move(board.x + board.width * 0.75 - 150, board.y + board.height * 0.3 + 60, { steps: 6 });
+  await page.mouse.up();
+  await settle();
+  assert((await ticks()) !== wheelZoom, 'w-mvt: dragging the background did not pan the plot');
+  assert((await mvtA(w)) === a, 'w-mvt: zooming or panning moved a');
+  const problems = (await mvtLabelProblems(w)).filter((p) => !p.endsWith('missing'));
+  assert(!problems.length, `w-mvt zoomed: ${problems.join('; ')}`);
+  await w.locator('[data-zoom=reset]').click();
+  await settle();
+  const home = await ticks();
+  assert(/^0 0\.5 1 1\.5 2 2\.5 3 /.test(home), `w-mvt: reset did not restore the axes: ${home}`);
+  const after = await mvtLabelProblems(w);
+  assert(!after.length, `w-mvt after reset: ${after.join('; ')}`);
 }
 async function mvtA(w) {
   return +(await w.locator('#w-mvt-a').inputValue());

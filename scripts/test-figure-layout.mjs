@@ -8,8 +8,8 @@
 
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { niceStep, tickValues, clipLine, clipSegment, boxesOverlap, segmentHitsBox, placeLabels, aroundPoint, alongSegment, plotFrame } from '../js/figures/layout.mjs';
-import { FNS, A_MIN, A_MAX, meanValuePoint, secantSlope, scene, readoutTeX } from '../js/figures/mean-value-theorem-scene.mjs';
+import { niceStep, tickValues, clipLine, clipSegment, boxesOverlap, segmentHitsBox, placeLabels, aroundPoint, alongSegment, plotFrame, clampView, viewContaining, viewOfBBox, zoomOf, MAX_ZOOM, MIN_ZOOM } from '../js/figures/layout.mjs';
+import { FNS, A_MIN, A_MAX, PAD, homeView, meanValuePoint, secantSlope, scene, readoutTeX } from '../js/figures/mean-value-theorem-scene.mjs';
 
 test('niceStep picks 1, 2 or 5 times a power of ten with at least the asked spacing', () => {
   assert.equal(niceStep(3.5, 640, 70), 0.5);
@@ -97,11 +97,10 @@ test('alongSegment offers both sides of a segment, the upper side first', () => 
   assert.ok(c[0][1] < 50 && c[1][1] > 50);
 });
 
-test('the mean value point matches the closed forms to the scan resolution', () => {
-  const step = 3 / 400;
-  assert.ok(Math.abs(meanValuePoint(FNS.sin) - Math.acos(Math.sin(3) / 3)) <= step);
-  assert.ok(Math.abs(meanValuePoint(FNS.poly) - Math.sqrt(3)) <= step);
-  assert.ok(Math.abs(meanValuePoint(FNS.exp) - 2 * Math.log(2 * (Math.exp(1.5) - 1) / 3)) <= step);
+test('the mean value point matches the closed forms', () => {
+  assert.ok(Math.abs(meanValuePoint(FNS.sin) - Math.acos(Math.sin(3) / 3)) < 1e-9);
+  assert.ok(Math.abs(meanValuePoint(FNS.poly) - Math.sqrt(3)) < 1e-9);
+  assert.ok(Math.abs(meanValuePoint(FNS.exp) - 2 * Math.log(2 * (Math.exp(1.5) - 1) / 3)) < 1e-9);
   assert.ok(Math.abs(secantSlope(FNS.poly) - 0.5) < 1e-12);
 });
 
@@ -170,4 +169,71 @@ test('every tick number sits inside the frame', () => {
       }
     }
   }
+});
+
+const HOME = { x: [0, 3], y: [-1.6, 1.75] };
+const near = (a, b) => [...a.x, ...a.y].every((v, i) => Math.abs(v - [...b.x, ...b.y][i]) < 1e-9);
+
+test('clampView limits the zoom both ways and keeps the view on the drawing', () => {
+  assert.ok(near(clampView(HOME, HOME), HOME));
+  const deep = clampView({ x: [1, 1.001], y: [0, 0.001] }, HOME);
+  assert.ok(Math.abs(zoomOf(deep, HOME) - MAX_ZOOM) < 1e-9);
+  const wide = clampView({ x: [-50, 50], y: [-50, 50] }, HOME);
+  assert.ok(Math.abs(zoomOf(wide, HOME) - MIN_ZOOM) < 1e-9);
+  const gone = clampView({ x: [40, 43], y: [-1.6, 1.75] }, HOME);
+  assert.ok(Math.abs((gone.x[1] - gone.x[0]) - 3) < 1e-9, 'panning keeps the scale');
+  assert.ok(gone.x[0] <= 3, 'the drawing cannot be panned out of sight');
+});
+
+test('viewContaining moves a view only when the point is outside it, and keeps the scale', () => {
+  const v = { x: [1, 1.5], y: [0, 0.5] };
+  assert.equal(viewContaining(v, [1.2, 0.2]), v);
+  const moved = viewContaining(v, [1.7, 0.2]);
+  assert.ok(moved.x[0] < 1.7 && moved.x[1] > 1.7 && Math.abs(moved.x[1] - moved.x[0] - 0.5) < 1e-9);
+  assert.deepEqual(moved.y, v.y);
+});
+
+test('viewOfBBox undoes the margins plotFrame adds', () => {
+  const s = scene('poly', 1.2, 640, 340);
+  assert.ok(near(viewOfBBox(s.bbox, 640, 340, PAD), homeView('poly')));
+});
+
+test('zoomed in or out, w-mvt keeps its lines in the plot, its tick numbers distinct and in frame, and drops a label with no clear place', () => {
+  const bad = [];
+  for (const [w, h] of SIZES) {
+    for (const key of Object.keys(FNS)) {
+      const home = homeView(key);
+      for (const zoom of [MIN_ZOOM, 1.7, 5, MAX_ZOOM]) {
+        for (let i = 0; i <= 14; i++) {
+          const a = A_MIN + (A_MAX - A_MIN) * i / 14, fa = FNS[key].f(a);
+          const rx = (home.x[1] - home.x[0]) / zoom / 2, ry = (home.y[1] - home.y[0]) / zoom / 2;
+          const s = scene(key, a, w, h, undefined, clampView({ x: [a - rx, a + rx], y: [fa - ry, fa + ry] }, home));
+          const at = `${w}x${h} ${key} zoom ${zoom} a=${a.toFixed(2)}`;
+          const inside = ([x, y]) => x >= s.plot.x - 0.01 && y >= s.plot.y - 0.01 && x <= s.plot.x + s.plot.w + 0.01 && y <= s.plot.y + s.plot.h + 0.01;
+          for (const seg of [s.secant, s.tangent, s.cTangent]) if (seg && !seg.every(inside)) bad.push(`${at}: a line leaves the plot`);
+          if (!s.inPlot(s.point)) bad.push(`${at}: a is out of view`);
+          for (const axis of ['x', 'y']) {
+            const texts = s.tickLabels.filter((t) => t.axis === axis).map((t) => t.text);
+            if (texts.length < 2 || new Set(texts).size !== texts.length) bad.push(`${at}: ${axis} ticks ${texts.join(' ')}`);
+          }
+          for (const { box: b, text } of s.tickLabels) if (b.x < 0 || b.y < 0 || b.x + b.w > w || b.y + b.h > h) bad.push(`${at}: tick ${text} leaves the frame`);
+          const shown = s.labels.filter((l) => l.ok);
+          for (const l of shown) if (l.box.x < 0 || l.box.y < 0 || l.box.x + l.box.w > w || l.box.y + l.box.h > h) bad.push(`${at}: ${l.id} leaves the frame`);
+          for (let p = 0; p < shown.length; p++) for (let q = p + 1; q < shown.length; q++) if (boxesOverlap(shown[p].box, shown[q].box)) bad.push(`${at}: ${shown[p].id} overlaps ${shown[q].id}`);
+        }
+      }
+    }
+  }
+  assert.deepEqual(bad.slice(0, 10), [], `${bad.length} problems`);
+});
+
+test('a label goes with what it names when that is out of view', () => {
+  const s = scene('poly', 0.2, 640, 340, undefined, { x: [0.1, 0.4], y: [-0.5, 0] });
+  assert.ok(!s.labels.some((l) => l.id === 'c'));
+  assert.ok(s.labels.some((l) => l.id === 'a'));
+});
+
+test('the readout gives a third decimal of a only when a has one', () => {
+  assert.match(readoutTeX('poly', 1.234), /a = 1\.234/);
+  assert.match(readoutTeX('poly', 1.2), /a = 1\.20\$/);
 });

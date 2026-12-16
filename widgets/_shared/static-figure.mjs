@@ -56,6 +56,13 @@ function attrString(attrs = {}) {
   return Object.entries(attrs).map(([k, v]) => ` ${k}="${v}"`).join('');
 }
 
+/** The zoom buttons of a plot, for its controls row; js/figures/board.mjs trackView() wires them. */
+export function zoomControls() {
+  const button = (does, text, label) => `<button type="button" data-zoom="${does}" aria-label="${label}" title="${label}">${text}</button>`;
+  return '<span class="mv-zoom" role="group" aria-label="Zoom the plot">'
+    + `${button('out', '−', 'Zoom out (or Ctrl + scroll over the plot)')}${button('in', '+', 'Zoom in (or Ctrl + scroll over the plot)')}${button('reset', 'Reset', 'Back to the opening view')}</span>`;
+}
+
 /**
  * The widget around a figure module. `board` is the static picture (an
  * <svg>); `controls` the inner HTML of the controls row; `readout` the
