@@ -121,6 +121,11 @@ function readWidgetRuntimes(repoRoot) {
   return out;
 }
 
+/** The figure modules a page's widgets name in data-figure="…", sorted, once each. */
+export function figureModules(bodyText) {
+  return [...new Set([...bodyText.matchAll(/\bdata-figure="([a-z0-9-]+)"/g)].map((m) => m[1]))].sort();
+}
+
 // ---------------------------------------------------------------------------
 // Escaping.
 // ---------------------------------------------------------------------------
@@ -259,12 +264,13 @@ ${macros}
 // The contents of <head>, without the tags around them.
 function renderHead(doc, ctx, bodyText, isTourStop) {
   const runtimes = ctx.widgetRuntimes.filter((r) => r.re.test(bodyText));
+  const figures = figureModules(bodyText);
   const lines = [
     '<meta charset="utf-8" />',
     '<meta name="viewport" content="width=device-width,initial-scale=1" />',
     `<title>${escapeText(doc.title)}</title>`,
     // KaTeX ships with the site (vendor/katex/, a build output of
-    // scripts/build-katex-vendor.mjs), so maths typesets offline and by file://.
+    // scripts/build-vendor.mjs), so maths typesets offline and by file://.
     '<link rel="stylesheet" href="./vendor/katex/katex.min.css">',
     '<script defer src="./vendor/katex/katex.min.js"></script>',
     '<script defer src="./vendor/katex/contrib/auto-render.min.js"></script>',
@@ -296,6 +302,12 @@ function renderHead(doc, ctx, bodyText, isTourStop) {
       ...(r.css ? [`<link rel="stylesheet" href="./css/${r.css}">`] : []),
       `<script src="./js/${r.file}"></script>`,
     ]),
+    // Figure modules (js/figures/, widgets/_shared/static-figure.mjs): each
+    // finds its widgets by data-figure and replaces their static form. A
+    // module script is deferred, and a browser refuses it from file://, where
+    // the static form stays.
+    ...(figures.length ? ['<link rel="stylesheet" href="./css/figure.css">'] : []),
+    ...figures.map((f) => `<script type="module" src="./js/figures/${f}.mjs"></script>`),
     `<script src="./quizzes/${doc.topic}.js"></script>`,
     '<script src="./js/sidetoc.js"></script>',
     // No-op unless the reader arrived through a tour; only stop pages need it.

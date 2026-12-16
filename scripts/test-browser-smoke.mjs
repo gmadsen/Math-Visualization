@@ -76,6 +76,7 @@ const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 //   drag: sel, by       mouse-drag from the centre of `sel` (or from the
 //                       fractional point `at` of its box) by [dx, dy] px
 //   clickAt: sel, at    mouse-click at fractional point `at` of sel's box
+//   keys: sel, press    focus `sel` and press each key in `press` in turn
 //   code: str           type `str` into the inline-code-cell textarea, Run
 // Optional `expect`: substring the widget's text must contain afterwards.
 // Optional `capture(widget)` / `verify(widget, captured)`: read some state
@@ -137,6 +138,20 @@ const PAGES = [
       { widget: 'w-arithmetic', range: '#w-arithmetic-za' },
       // The one function on the amplitwist menu with no derivative: the readout says so.
       { widget: 'w-amp', select: '#amp-fn', value: 'conj', expect: 'Not complex-differentiable' },
+    ],
+  },
+  {
+    // Analysis. The first figure module (js/figures/mean-value-theorem.mjs, on
+    // JSXGraph): the point a is dragged along the curve, moved by the slider
+    // and by keys, and the function switched; after each, the readout follows
+    // the slider and every label stays inside the board and off every other.
+    page: 'real-analysis.html',
+    check: mvtLive,
+    interact: [
+      { widget: 'w-mvt', drag: '#w-mvt-board [role=slider]', by: [120, 0], capture: mvtA, verify: mvtState({ from: 'up' }) },
+      { widget: 'w-mvt', range: '#w-mvt-a', capture: mvtA, verify: mvtState({ from: 'changed' }) },
+      { widget: 'w-mvt', keys: '#w-mvt-board [role=slider]', press: ['Home', 'ArrowRight', 'ArrowRight', 'PageUp'], verify: mvtState({ a: 0.45 }) },
+      { widget: 'w-mvt', kselect: true, verify: mvtState({ fn: 'sin', themes: true }) },
     ],
   },
   {
@@ -298,6 +313,62 @@ function catGoal(state, dashed) {
     assert(got === state, `w-cat goal state is "${got}", expected "${state}"`);
     const n = await w.locator('#cat-svg path[stroke-dasharray]').count();
     assert(n === dashed, `w-cat draws ${n} missing composite(s), expected ${dashed}`);
+  };
+}
+// w-mvt: the figure module replaced its static form with the live board.
+async function mvtLive(page) {
+  const state = await page.locator('#w-mvt').getAttribute('data-figure-state');
+  assert(state === 'live', `w-mvt is "${state}", not live: the figure module did not start`);
+  assert((await page.locator('#w-mvt-board svg.mv-static').count()) === 0, 'w-mvt still shows its static picture');
+}
+async function mvtA(w) {
+  return +(await w.locator('#w-mvt-a').inputValue());
+}
+// Labels and tick numbers of the w-mvt board that leave it or overlap one another.
+async function mvtLabelProblems(w) {
+  return w.evaluate((el) => {
+    const host = el.querySelector('.mv-board');
+    const hb = host.getBoundingClientRect();
+    const texts = [...host.querySelectorAll('.JXGtext')].filter((t) => t.getClientRects().length && getComputedStyle(t).visibility !== 'hidden')
+      .map((t) => ({ text: t.textContent, r: t.getBoundingClientRect() }));
+    const out = [];
+    for (const { text, r } of texts) {
+      if (r.left < hb.left - 0.5 || r.top < hb.top - 0.5 || r.right > hb.right + 0.5 || r.bottom > hb.bottom + 0.5) out.push(`"${text}" leaves the board`);
+    }
+    for (let i = 0; i < texts.length; i++) {
+      for (let j = i + 1; j < texts.length; j++) {
+        const a = texts[i].r, b = texts[j].r;
+        const ox = Math.min(a.right, b.right) - Math.max(a.left, b.left), oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+        if (ox > 0.5 && oy > 0.5) out.push(`"${texts[i].text}" overlaps "${texts[j].text}"`);
+      }
+    }
+    const named = texts.map((t) => t.text);
+    for (const want of ['a', 'c', 'tangent at a', 'secant']) if (!named.includes(want)) out.push(`label "${want}" missing`);
+    return out;
+  });
+}
+// `from`: the slider value captured before the step went up / changed;
+// `a`: the value it must now be; `fn`: the function now chosen; `themes`:
+// also check the labels in the light and high-contrast themes.
+function mvtState({ from, a, fn, themes } = {}) {
+  return async (w, before) => {
+    const now = await mvtA(w);
+    if (from === 'up') assert(now > before + 0.2, `w-mvt: dragging a to the right moved it from ${before} to ${now}`);
+    if (from === 'changed') assert(Math.abs(now - before) > 0.05, `w-mvt: the slider did not move a (${before} → ${now})`);
+    if (a !== undefined) assert(Math.abs(now - a) < 1e-9, `w-mvt: a is ${now} after the keys, expected ${a}`);
+    if (fn) assert((await w.locator('#w-mvt-fn').inputValue()) === fn, `w-mvt: function is not ${fn}`);
+    const readout = await w.locator('#w-mvt-out').textContent();
+    assert(readout.includes(`a = ${now.toFixed(2)}`), `w-mvt: the readout does not follow the slider (a = ${now.toFixed(2)}): ${readout.slice(0, 120)}`);
+    const glider = await w.locator('#w-mvt-board [role=slider]').getAttribute('aria-valuenow');
+    assert(Math.abs(+glider - now) < 1e-9, `w-mvt: the point says a = ${glider}, the slider ${now}`);
+    let problems = await mvtLabelProblems(w);
+    if (themes) {
+      for (const theme of ['light', 'contrast', 'dark']) {
+        await w.evaluate((_, m) => { if (m === 'dark') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', m); }, theme);
+        problems = problems.concat((await mvtLabelProblems(w)).map((p) => `${p} (${theme} theme)`));
+      }
+    }
+    assert(!problems.length, `w-mvt labels: ${problems.join('; ')}`);
   };
 }
 function litCells(n) {
@@ -1144,6 +1215,10 @@ async function interact(page, step) {
     const p = await boxPoint(widget.locator(step.clickAt).first(), step.at);
     await page.mouse.click(p.x, p.y);
     what = `click at ${step.at} of ${step.clickAt}`;
+  } else if (step.keys) {
+    await widget.locator(step.keys).first().focus();
+    for (const key of step.press) await page.keyboard.press(key);
+    what = `keys ${step.press.join(' ')} on ${step.keys}`;
   } else if (step.code) {
     await widget.locator('textarea').fill(step.code);
     await widget.locator('button', { hasText: 'Run' }).click();

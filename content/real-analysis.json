@@ -189,30 +189,16 @@
         {
           "type": "widget",
           "id": "w-mvt",
-          "slug": "clickable-diagram",
+          "slug": "mean-value-theorem",
           "params": {
-            "interaction": "svg-diagram",
             "widgetId": "w-mvt",
             "title": "Best linear approximation & mean value theorem",
-            "hint": "drag $a$; compare tangent slope to secant slope",
-            "svgId": "mvt-svg",
-            "svgViewBox": "0 0 640 340",
-            "svgWidthAttr": "640",
-            "svgHeightAttr": "340",
-            "svgTitle": "Best linear approximation &amp; mean value theorem",
-            "outputId": "mvt-out",
-            "layout": "svg-first",
-            "controlsLiteral": "    <label for=\"mvt-a\">$a$</label>\n    <input type=\"range\" id=\"mvt-a\" min=\"0.1\" max=\"2.9\" value=\"1.2\" step=\"0.01\">\n    <span class=\"pill\" id=\"mvt-aval\">a = 1.20</span>\n    <label for=\"mvt-fn\">function</label>\n    <select id=\"mvt-fn\">\n      <option value=\"sin\">f(x) = sin(x)</option>\n      <option value=\"poly\" selected>f(x) = x³/6 − x</option>\n      <option value=\"exp\">f(x) = e^(x/2) − 1</option>\n    </select>",
-            "scriptBodyLiteral": "(function(){\n  const svg=$('#mvt-svg'), out=$('#mvt-out');\n  const sa=$('#mvt-a'), la=$('#mvt-aval'), fn=$('#mvt-fn');\n  const W=640,H=340,pl=40,pr=20,pt=20,pb=40;\n  // ymin/ymax are set per function in render(): e^(x/2) − 1 reaches 3.5 at x = 3, past a fixed ±1.6.\n  const xmin=0, xmax=3; let ymin=-1.6, ymax=1.6;\n  function X(v){ return pl + (v-xmin)/(xmax-xmin)*(W-pl-pr); }\n  function Y(v){ return H-pb - (v-ymin)/(ymax-ymin)*(H-pt-pb); }\n  const FNS = {\n    sin:  { f:x=>Math.sin(x),          df:x=>Math.cos(x),              name:'sin x',  d:'cos x' },\n    poly: { f:x=>x*x*x/6 - x,          df:x=>x*x/2 - 1,                name:'x³/6 − x', d:'x²/2 − 1' },\n    exp:  { f:x=>Math.exp(x/2)-1,      df:x=>0.5*Math.exp(x/2),        name:'e^(x/2) − 1', d:'½e^(x/2)' }\n  };\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const a=+sa.value; la.textContent=`a = ${a.toFixed(2)}`;\n    const F=FNS[fn.value];\n    ymin=-1.6; ymax=1.6;\n    for(let i=0;i<=60;i++){ const v=F.f(xmin+(xmax-xmin)*i/60); ymin=Math.min(ymin,v-0.2); ymax=Math.max(ymax,v+0.2); }\n    // axes\n    svg.appendChild(SVG('line',{x1:pl,y1:Y(0),x2:W-pr,y2:Y(0),stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:X(0),y1:pt,x2:X(0),y2:H-pb,stroke:'var(--line)'}));\n    // curve\n    const pts=[]; const N=260;\n    for(let i=0;i<=N;i++){\n      const x=xmin+(xmax-xmin)*i/N;\n      pts.push(`${X(x)},${Y(F.f(x))}`);\n    }\n    svg.appendChild(SVG('polyline',{points:pts.join(' '),fill:'none',stroke:'var(--pink)','stroke-width':2}));\n    // endpoints A, B of [0, 3]\n    const A=[0, F.f(0)], B=[3, F.f(3)];\n    const secSlope=(B[1]-A[1])/(B[0]-A[0]);\n    // secant AB\n    svg.appendChild(SVG('line',{x1:X(A[0]),y1:Y(A[1]),x2:X(B[0]),y2:Y(B[1]),\n      stroke:'var(--violet)','stroke-width':2,'stroke-dasharray':'5 4'}));\n    // tangent line at a\n    const slope=F.df(a), fa=F.f(a);\n    const tx1=xmin, ty1=fa+slope*(tx1-a);\n    const tx2=xmax, ty2=fa+slope*(tx2-a);\n    svg.appendChild(SVG('line',{x1:X(tx1),y1:Y(ty1),x2:X(tx2),y2:Y(ty2),\n      stroke:'var(--yellow)','stroke-width':2}));\n    // point (a, f(a))\n    svg.appendChild(SVG('circle',{cx:X(a),cy:Y(fa),r:5,fill:'var(--yellow)',stroke:'var(--bg)','stroke-width':1.2}));\n    // find MVT point c where f'(c)=secSlope\n    let cFound=null;\n    // scan\n    let prev=F.df(xmin)-secSlope;\n    for(let i=1;i<=400;i++){\n      const x=xmin+(xmax-xmin)*i/400;\n      const cur=F.df(x)-secSlope;\n      if(prev*cur<=0){ cFound=x; break; }\n      prev=cur;\n    }\n    if(cFound!==null){\n      svg.appendChild(SVG('circle',{cx:X(cFound),cy:Y(F.f(cFound)),r:5,fill:'var(--green)',stroke:'var(--bg)','stroke-width':1.2}));\n      const t=SVG('text',{x:X(cFound)+6,y:Y(F.f(cFound))-8,'font-size':12,fill:'var(--green)'});\n      t.textContent='c: f′(c)=avg slope'; svg.appendChild(t);\n    }\n    // endpoint markers\n    svg.appendChild(SVG('circle',{cx:X(A[0]),cy:Y(A[1]),r:4,fill:'var(--violet)'}));\n    svg.appendChild(SVG('circle',{cx:X(B[0]),cy:Y(B[1]),r:4,fill:'var(--violet)'}));\n    // legend text\n    const lg=SVG('text',{x:W-pr-8, y:pt+14,'text-anchor':'end','font-size':12,fill:'var(--yellow)'});\n    lg.textContent='tangent at a'; svg.appendChild(lg);\n    const lg2=SVG('text',{x:W-pr-8, y:pt+30,'text-anchor':'end','font-size':12,fill:'var(--violet)'});\n    lg2.textContent='secant from 0 to 3'; svg.appendChild(lg2);\n    out.textContent =\n      `f(x) = ${F.name}   ,   f′(x) = ${F.d}\\n`+\n      `tangent slope at a = ${a.toFixed(2)} :  f′(a) = ${slope.toFixed(4)}\\n`+\n      `mean-value slope  (f(3)-f(0))/3     =  ${secSlope.toFixed(4)}\\n`+\n      (cFound!==null\n        ? `MVT guarantees some c ∈ (0,3) with f′(c) = avg slope. Found  c ≈ ${cFound.toFixed(3)}.`\n        : `MVT: no c found in scan — try another function.`);\n  }\n  sa.addEventListener('input',render); fn.addEventListener('change',render);\n  render();\n})();"
+            "hint": "drag $a$ along the curve, or use the slider or the arrow keys; compare the tangent slope with the secant slope"
           }
         },
         {
           "type": "raw",
           "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-mvt"
         },
         {
           "type": "widget",

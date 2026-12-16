@@ -1,0 +1,30 @@
+/* ABOUTME: Styles for figure-module widgets (js/figures/, on JSXGraph): the swap from static form to live figure, the
+   ABOUTME: board's frame, and its HTML labels. Linked by the template only on pages that have such a widget. */
+
+/* The static form (widgets/_shared/static-figure.mjs) hides the controls and
+   says it is a still picture; the module sets data-figure-state="live". */
+.widget[data-figure-state="static"] .mv-live-only { display: none; }
+.widget[data-figure-state="live"] .mv-static-only { display: none; }
+
+/* The board is the figure's frame: the static <svg> and the live board fill
+   it the same way, so nothing moves when one replaces the other. The minimum
+   height keeps room for the labels on a phone (the label sweep in
+   scripts/test-figure-layout.mjs is run at that size). JSXGraph's own
+   stylesheet is not loaded: it paints a white box with a blue border. */
+.mv-board {
+  position: relative; overflow: hidden;
+  width: 100%; max-width: 640px; aspect-ratio: 640 / 340; min-height: 230px;
+  margin: 0 auto .4rem;
+}
+.mv-board > svg.mv-static { width: 100%; height: 100%; }
+.mv-board svg text { user-select: none; }
+
+/* JSXGraph's HTML texts: our labels and tick numbers (their colour is set
+   inline by JSXGraph from a token, js/figures/board.mjs). A halo in the
+   panel colour keeps them readable where they cross a line. */
+.mv-board .JXGtext {
+  font-family: inherit; white-space: nowrap; line-height: 1.3; user-select: none;
+  text-shadow: 0 0 2px var(--panel), 0 0 2px var(--panel), 0 0 3px var(--panel);
+}
+.mv-board .mv-tick { color: var(--mute); font-size: 12px; }
+.mv-board .mv-label { font-size: 13px; }

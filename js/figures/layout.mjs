@@ -1,0 +1,160 @@
+// ABOUTME: Pure plane geometry the figure modules share, in pixels of the figure's frame (y down): tick steps,
+// ABOUTME: clipping lines to the frame, and placing labels next to what they name, clear of lines and of one another.
+//
+// No DOM and no library: the build imports it to draw a figure's static form
+// (widgets/_shared/static-figure.mjs) and the live figure imports it in the
+// browser, so both put a label in the same place. Unit tests:
+// scripts/test-figure-layout.mjs.
+
+/** @typedef {[number, number]} Pt */
+/** @typedef {{ x: number, y: number, w: number, h: number }} Box  top-left corner, width, height */
+/**
+ * @typedef {object} LabelRequest
+ * @property {string} id
+ * @property {number} w
+ * @property {number} h
+ * @property {Pt[]} candidates  box centres, best first
+ */
+/** @typedef {{ cx: number, cy: number, box: Box, ok: boolean }} Placement */
+
+/**
+ * The smallest step of the form 1, 2 or 5 times a power of ten whose ticks
+ * are at least `minPx` apart when `span` units are drawn over `px` pixels.
+ * @param {number} span @param {number} px @param {number} minPx
+ */
+export function niceStep(span, px, minPx) {
+  const raw = (minPx * span) / px;
+  const p = 10 ** Math.floor(Math.log10(raw));
+  for (const m of [1, 2, 5, 10]) if (m * p >= raw - 1e-12) return +(m * p).toPrecision(12);
+  return 10 * p;
+}
+
+/**
+ * The nonzero multiples of `step` in [lo, hi].
+ * @param {number} lo @param {number} hi @param {number} step
+ * @returns {number[]}
+ */
+export function tickValues(lo, hi, step) {
+  const out = [];
+  for (let k = Math.ceil(lo / step - 1e-9); k <= Math.floor(hi / step + 1e-9); k++) {
+    if (k !== 0) out.push(+(k * step).toPrecision(12));
+  }
+  return out;
+}
+
+// Liang–Barsky: the parameter interval of p + t·d inside `box`, intersected
+// with [t0, t1], or null if empty.
+/** @param {Pt} p @param {Pt} d @param {Box} box @param {number} t0 @param {number} t1 @returns {[number, number] | null} */
+function clipParams(p, d, box, t0, t1) {
+  const edges = [[-d[0], p[0] - box.x], [d[0], box.x + box.w - p[0]], [-d[1], p[1] - box.y], [d[1], box.y + box.h - p[1]]];
+  for (const [q, r] of edges) {
+    if (q === 0) { if (r < 0) return null; continue; }
+    const t = r / q;
+    if (q < 0) { if (t > t1) return null; if (t > t0) t0 = t; } else { if (t < t0) return null; if (t < t1) t1 = t; }
+  }
+  return [t0, t1];
+}
+
+/**
+ * The part of the infinite line through `p` with direction `d` inside `box`, or null.
+ * @param {Pt} p @param {Pt} d @param {Box} box @returns {[Pt, Pt] | null}
+ */
+export function clipLine(p, d, box) {
+  const t = clipParams(p, d, box, -Infinity, Infinity);
+  if (!t || t[1] - t[0] < 1e-9) return null;
+  return [[p[0] + t[0] * d[0], p[1] + t[0] * d[1]], [p[0] + t[1] * d[0], p[1] + t[1] * d[1]]];
+}
+
+/** @param {Box} a @param {Box} b */
+export function boxesOverlap(a, b) {
+  return a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+}
+
+/** Whether the segment ab meets `box` (touching or inside counts). @param {Pt} a @param {Pt} b @param {Box} box */
+export function segmentHitsBox(a, b, box) {
+  return clipParams(a, [b[0] - a[0], b[1] - a[1]], box, 0, 1) !== null;
+}
+
+/** @param {number} cx @param {number} cy @param {number} w @param {number} h @returns {Box} */
+export function boxAt(cx, cy, w, h) {
+  return { x: cx - w / 2, y: cy - h / 2, w, h };
+}
+
+/** @param {Box} b @param {number} m @returns {Box} */
+function inflate(b, m) {
+  return { x: b.x - m, y: b.y - m, w: b.w + 2 * m, h: b.h + 2 * m };
+}
+
+/**
+ * Centres for a w×h label beside a point drawn with radius r, `gap` px clear
+ * of it in each of sixteen directions: the four diagonals first (a curve and
+ * its tangent leave a point along a line, so two opposite corners are usually
+ * free), then the four sides, then the directions between; then the same
+ * further out, for when lines crowd the point.
+ * @param {Pt} p @param {number} r @param {number} w @param {number} h @returns {Pt[]}
+ */
+export function aroundPoint(p, r, w, h) {
+  const deg = [45, 135, 315, 225, 0, 180, 90, 270, 22.5, 157.5, 337.5, 202.5, 67.5, 112.5, 292.5, 247.5];
+  const out = [];
+  for (const gap of [3, 9, 16, 24]) {
+    for (const d of deg) {
+      const ux = Math.cos((d * Math.PI) / 180), uy = -Math.sin((d * Math.PI) / 180);
+      // The box hangs off the point (r + gap)·u: by a corner on a diagonal,
+      // centred on an edge along an axis, in between otherwise.
+      const m = Math.max(Math.abs(ux), Math.abs(uy));
+      out.push([p[0] + (r + gap) * ux + (w / 2) * (ux / m), p[1] + (r + gap) * uy + (h / 2) * (uy / m)]);
+    }
+  }
+  return out;
+}
+
+/**
+ * Centres for a w×h label beside the segment ab, `gap` px off it, at each
+ * fraction of its length in turn; at each, the side above the segment first.
+ * @param {Pt} a @param {Pt} b @param {number} w @param {number} h @param {number} gap @param {number[]} fractions
+ * @returns {Pt[]}
+ */
+export function alongSegment(a, b, w, h, gap, fractions) {
+  const dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy) || 1;
+  let nx = -dy / len, ny = dx / len;
+  if (ny > 0 || (ny === 0 && nx > 0)) { nx = -nx; ny = -ny; }
+  const off = gap + (w / 2) * Math.abs(nx) + (h / 2) * Math.abs(ny);
+  const out = [];
+  for (const t of fractions) {
+    const px = a[0] + t * dx, py = a[1] + t * dy;
+    out.push([px + off * nx, py + off * ny], [px - off * nx, py - off * ny]);
+  }
+  return out;
+}
+
+/**
+ * Places labels in order, each at its first candidate whose box (grown by
+ * `margin`) stays inside the frame and meets no line, no fixed box and no
+ * label placed before it. A label with no such candidate takes the one with
+ * the fewest conflicts and `ok: false`, so a caller or a test can see it.
+ * @param {{ frame: { w: number, h: number }, lines: Pt[][], boxes: Box[], labels: LabelRequest[], margin?: number }} spec
+ * @returns {Record<string, Placement>}
+ */
+export function placeLabels({ frame, lines, boxes, labels, margin = 2 }) {
+  /** @type {Record<string, Placement>} */
+  const out = {};
+  /** @type {Box[]} */
+  const taken = [];
+  for (const l of labels) {
+    let best = null, bestCost = Infinity;
+    for (const [cx, cy] of l.candidates) {
+      const box = boxAt(cx, cy, l.w, l.h), grown = inflate(box, margin);
+      let cost = 0;
+      if (grown.x < 0 || grown.y < 0 || grown.x + grown.w > frame.w || grown.y + grown.h > frame.h) cost += 1000;
+      for (const pl of lines) for (let i = 1; i < pl.length; i++) if (segmentHitsBox(pl[i - 1], pl[i], grown)) { cost += 1; break; }
+      for (const b of boxes) if (boxesOverlap(grown, b)) cost += 1;
+      for (const b of taken) if (boxesOverlap(grown, b)) cost += 10;
+      if (cost < bestCost) { best = { cx, cy, box, ok: cost === 0 }; bestCost = cost; }
+      if (cost === 0) break;
+    }
+    if (!best) throw new Error(`label ${l.id} has no candidates`);
+    out[l.id] = best;
+    taken.push(best.box);
+  }
+  return out;
+}

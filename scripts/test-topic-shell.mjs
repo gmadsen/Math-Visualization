@@ -31,7 +31,7 @@ for (const slug of slugs) {
   check(`${slug}: head + body parts reassemble to renderDoc()`, assemble(page, sections) === html);
   check(`${slug}: exactly one sections part`, page.body.filter((p) => p.kind === 'sections').length === 1);
   check(`${slug}: the head holds no <head>/<body> tags`, !/<\/?(?:head|body|html)\b/i.test(page.head));
-  // KaTeX ships with the site (scripts/build-katex-vendor.mjs): no page loads it from anywhere else.
+  // KaTeX ships with the site (scripts/build-vendor.mjs): no page loads it from anywhere else.
   check(`${slug}: KaTeX is loaded from ./vendor/katex/`,
     ['katex.min.css', 'katex.min.js', 'contrib/auto-render.min.js'].every((f) => page.head.includes(`"./vendor/katex/${f}"`))
       && !/(?:src|href)="(?:https?:)?\/\//.test(page.head));
