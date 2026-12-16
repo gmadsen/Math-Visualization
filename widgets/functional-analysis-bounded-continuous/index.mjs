@@ -67,10 +67,10 @@ export function renderScript(params) {
     `    svg.appendChild(mk('line', {x1:PX0, y1:PY0, x2:PX0+PW, y2:PY0, stroke:'var(--line)'}));\n` +
     `    svg.appendChild(mk('line', {x1:PX0, y1:PY0, x2:PX0, y2:PY0-PH, stroke:'var(--line)'}));\n` +
     `    svg.appendChild(mk('text', {x:PX0+PW, y:PY0+16, 'text-anchor':'end', 'font-size':10, fill:'var(--mute)'}, 'n \\u2192 ' + NMAX));\n` +
-    `    svg.appendChild(mk('text', {x:PX0-6, y:PY0-PH+8, 'text-anchor':'end', 'font-size':10, fill:'var(--mute)'}, '‖T x_n‖/‖x_n‖'));\n` +
+    `    svg.appendChild(mk('text', {x:PX0, y:PY0-PH-6, 'text-anchor':'start', 'font-size':10, fill:'var(--mute)'}, '‖T x_n‖/‖x_n‖'));\n` +
     `    // bound line for bounded operators\n` +
     `    if(!unbounded){ var cap=ratio(g.kind,1); svg.appendChild(mk('line', {x1:PX0, y1:PY(cap), x2:PX0+PW, y2:PY(cap), stroke:'var(--pink)', 'stroke-width':1.3, 'stroke-dasharray':'4 3'}));\n` +
-    `      svg.appendChild(mk('text', {x:PX0+PW, y:PY(cap)-4, 'text-anchor':'end', 'font-size':10, fill:'var(--pink)'}, 'bound: sup ratio = ' + cap.toFixed(2))); }\n` +
+    `      svg.appendChild(mk('text', {x:PX0+PW, y:PY(cap)-4, 'text-anchor':'end', 'font-size':10, fill:'var(--pink)'}, 'largest ratio among the x_n = ' + cap.toFixed(2))); }\n` +
     `    // ratio points + line\n` +
     `    var pts=[]; for(k=1;k<=NMAX;k++){ pts.push(PX(k).toFixed(1)+','+PY(ratio(g.kind,k)).toFixed(1)); }\n` +
     `    svg.appendChild(mk('polyline', {points:pts.join(' '), fill:'none', stroke:'var(--cyan)', 'stroke-width':2}));\n` +

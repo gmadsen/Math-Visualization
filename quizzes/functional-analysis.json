@@ -187,15 +187,15 @@
         },
         {
           "type": "mcq",
-          "q": "The Open Mapping Theorem requires both domain and codomain to be Banach spaces. Which example shows the theorem can fail if the domain is not complete?",
+          "q": "The Open Mapping Theorem requires both domain and codomain to be Banach spaces. Which example shows that it can fail if the codomain is not complete?",
           "choices": [
             "The identity map $\\mathrm{id}:(\\mathbb{R}^n,\\|\\cdot\\|_1)\\to(\\mathbb{R}^n,\\|\\cdot\\|_2)$ is bijective and bounded but not open",
-            "The inclusion $i:(c_{00},\\|\\cdot\\|_2)\\hookrightarrow\\ell^2$ is surjective and bounded but $i(B_{c_{00}})$ is not open in $\\ell^2$",
-            "Every bijective bounded linear map between normed spaces has a bounded inverse",
-            "Differentiation $d/dx:C^1[0,1]\\to C[0,1]$ is surjective and open"
+            "The identity map $\\mathrm{id}:(\\ell^1,\\|\\cdot\\|_1)\\to(\\ell^1,\\|\\cdot\\|_2)$ is bijective and bounded but not open",
+            "The inclusion $(c_{00},\\|\\cdot\\|_2)\\hookrightarrow\\ell^2$ is surjective and bounded but not open",
+            "Differentiation $d/dx:C^1[0,1]\\to C[0,1]$ (with the $C^1$ norm on the domain) is surjective and bounded but not open"
           ],
           "answer": 1,
-          "explain": "$c_{00}$ (finitely supported sequences) with the $\\ell^2$ norm is a normed space but not complete. The inclusion into $\\ell^2$ is bounded and injective with dense range; a surjective bounded map from an incomplete space to a Banach space need not be open, so the inverse need not be bounded. The Open Mapping Theorem requires the domain to be Banach."
+          "explain": "$\\|x\\|_2\\le\\|x\\|_1$, so the identity is bounded, and it is a bijection of $\\ell^1$ with itself. Its inverse is unbounded: $x=(1,\\ldots,1,0,\\ldots)$ with $n$ ones has $\\|x\\|_1/\\|x\\|_2=\\sqrt n$. So it is not open; $\\ell^1$ is not complete in the norm $\\|\\cdot\\|_2$. The other three are false: norms on $\\mathbb{R}^n$ are equivalent, the inclusion of $c_{00}$ is not surjective, and $d/dx$ is open by the theorem itself."
         },
         {
           "type": "numeric",
@@ -219,7 +219,7 @@
             "$T^*T=I$"
           ],
           "answer": 1,
-          "explain": "The defining identity of the adjoint is $\\langle Tx,y\\rangle=\\langle x,T^*y\\rangle$. Existence and uniqueness follow from the Riesz representation theorem applied to $y\\mapsto\\langle Tx,y\\rangle$."
+          "explain": "The defining identity of the adjoint is $\\langle Tx,y\\rangle=\\langle x,T^*y\\rangle$. Existence and uniqueness follow from the Riesz representation theorem applied, for each fixed $y$, to the bounded linear functional $x\\mapsto\\langle Tx,y\\rangle$."
         },
         {
           "type": "multi-select",
@@ -360,7 +360,7 @@
           ],
           "answer": 0,
           "hint": "Graph-closedness says: if both $x_n\\to x$ and $Tx_n\\to y$, then $y=Tx$. Failure means $y$ exists but $y\\ne Tx$.",
-          "explain": "If the graph is not closed, there is a sequence with $x_n\\to x$ and $Tx_n\\to y$ but $y\\ne Tx$. Taking $x=0$ gives $x_n\\to 0$ with $Tx_n\\to y\\ne T(0)=0$: a bounded $T$ cannot do this. Example: differentiation on $C[0,1]\\to C[0,1]$ with domain $C^1[0,1]$ — $f_n(x)=\\sin(n^2 x)/n\\to 0$ uniformly but $f_n'\\to$ nothing uniformly; graph is not closed in $C[0,1]\\times C[0,1]$."
+          "explain": "If the graph is not closed, there is a sequence with $x_n\\to x$ and $Tx_n\\to y$ but $y\\ne Tx$. Replacing $x_n$ by $x_n-x$ gives $x_n\\to 0$ with $Tx_n\\to y-Tx\\ne 0$: a bounded $T$ cannot do this. Both spaces must be complete: differentiation from $C^1[0,1]$ to $C[0,1]$, with the sup norm on both, is unbounded and yet has a closed graph, because $C^1[0,1]$ is not complete in the sup norm."
         },
         {
           "type": "mcq",
@@ -512,7 +512,7 @@
       "hard": [
         {
           "type": "mcq",
-          "q": "Which is the correct sequence of steps to prove that eigenvalues of a self-adjoint operator $T$ on a Hilbert space are real?",
+          "q": "Which argument proves, straight from the definition of self-adjointness, that the eigenvalues of a self-adjoint operator $T$ on a Hilbert space are real?",
           "choices": [
             "Assume $Tv=\\lambda v$, $v\\ne 0$ → compute $\\langle Tv,v\\rangle=\\lambda\\|v\\|^2$ → use $T=T^*$ to get $\\langle Tv,v\\rangle=\\langle v,Tv\\rangle=\\overline{\\lambda}\\|v\\|^2$ → conclude $\\lambda=\\overline{\\lambda}$",
             "Use the spectral theorem to diagonalise $T$ → read off real diagonal entries",
@@ -520,7 +520,7 @@
             "Invoke Banach–Steinhaus to bound $\\lambda$ → use the closed graph theorem to force $\\lambda\\in\\mathbb{R}$"
           ],
           "answer": 0,
-          "explain": "The elementary proof: $\\langle Tv,v\\rangle=\\lambda\\|v\\|^2$ from the eigenvalue equation, and $\\langle Tv,v\\rangle=\\langle v,T^*v\\rangle=\\langle v,Tv\\rangle=\\overline{\\lambda}\\|v\\|^2$ from self-adjointness. So $\\lambda=\\overline{\\lambda}$, i.e., $\\lambda\\in\\mathbb{R}$. The spectral theorem proof is circular (it uses real spectrum as input)."
+          "explain": "The elementary proof: $\\langle Tv,v\\rangle=\\lambda\\|v\\|^2$ from the eigenvalue equation, and $\\langle Tv,v\\rangle=\\langle v,T^*v\\rangle=\\langle v,Tv\\rangle=\\overline{\\lambda}\\|v\\|^2$ from self-adjointness. So $\\lambda=\\overline{\\lambda}$, i.e., $\\lambda\\in\\mathbb{R}$. The spectral theorem and the Cayley transform also give the result, but both are much heavier tools, and their usual proofs start from this computation."
         },
         {
           "type": "mcq",
@@ -616,7 +616,7 @@
           ],
           "answer": 1,
           "hint": "Use the relation $\\sigma_r(T)\\subseteq\\overline{\\sigma_p(T^*)}$.",
-          "explain": "A theorem: self-adjoint operators have empty residual spectrum. Proof: if $\\lambda\\in\\sigma_r(T)$ (real, since $\\sigma(T)\\subset\\mathbb{R}$), then $\\mathrm{ran}(T-\\lambda)^\\perp=\\ker(T^*-\\lambda)^*=\\ker(T-\\lambda)\\ne\\{0\\}$, forcing $\\lambda\\in\\sigma_p(T)$ — contradiction. So for self-adjoint $T$, spectrum splits into point $\\cup$ continuous."
+          "explain": "A theorem: self-adjoint operators have empty residual spectrum. Proof: if $\\lambda\\in\\sigma_r(T)$ (real, since $\\sigma(T)\\subset\\mathbb{R}$), then $\\mathrm{ran}(T-\\lambda)^\\perp=\\ker(T^*-\\lambda)=\\ker(T-\\lambda)\\ne\\{0\\}$, forcing $\\lambda\\in\\sigma_p(T)$ — contradiction. So for self-adjoint $T$, spectrum splits into point $\\cup$ continuous."
         },
         {
           "type": "numeric",
@@ -666,15 +666,15 @@
       "hard": [
         {
           "type": "mcq",
-          "q": "The Riesz theorem fails for $p=1$: $(L^1)^*\\cong L^\\infty$ but $(L^\\infty)^*\\not\\cong L^1$. Which is the standard counterexample showing $(L^\\infty[0,1])^*$ is strictly larger than $L^1[0,1]$?",
+          "q": "The duality $(L^p)^*\\cong L^q$ breaks down at $p=\\infty$: $(L^1)^*\\cong L^\\infty$, but $(L^\\infty)^*$ is strictly larger than $L^1$. Which functional on $L^\\infty[0,1]$ shows this?",
           "choices": [
             "The norm functional $f\\mapsto\\|f\\|_{L^\\infty}$ is in $(L^\\infty)^*$ but is not given by any $L^1$ function",
-            "Evaluation at a point, e.g., $\\delta_0(f)=f(0)$, is a bounded linear functional on $L^\\infty[0,1]$ (choosing measurable representatives) but lies outside the image of $L^1$",
+            "A Hahn–Banach extension to $L^\\infty[0,1]$ of evaluation at $0$ on $C[0,1]$, $f\\mapsto f(0)$, is bounded but not given by any $L^1$ function",
             "The identity map $L^\\infty\\to L^\\infty$ is a bounded functional not represented by any $g\\in L^1$",
             "The zero functional is in $(L^\\infty)^*$ but not in $L^1$"
           ],
           "answer": 1,
-          "explain": "Point evaluations are well-defined on $L^\\infty$ (up to measure-zero sets they can be realized via limits and Banach limits) and give bounded linear functionals. The Banach limit — a positive linear functional on $\\ell^\\infty$ extending $\\lim$ from convergent sequences — is the classical example: it is bounded, not $w^*$-continuous, and lies strictly outside the image of $\\ell^1\\hookrightarrow(\\ell^\\infty)^*$."
+          "explain": "Evaluation at $0$ is not defined on $L^\\infty$, whose elements are functions up to null sets, but it is a bounded functional on the subspace $C[0,1]$, so Hahn–Banach extends it to some $\\Lambda$ with $\\|\\Lambda\\|=1$. If $\\Lambda f=\\int fg$ with $g\\in L^1$, take $f_n(x)=\\max(0,1-nx)$: $\\Lambda f_n=f_n(0)=1$ for every $n$, while $\\int f_n g\\to 0$ by dominated convergence. The norm is not linear, the identity is not scalar-valued, and the zero functional is given by $g=0$. On $\\ell^\\infty$, Banach limits play the same role."
         },
         {
           "type": "mcq",
@@ -691,9 +691,9 @@
         {
           "type": "numeric",
           "q": "On $L^2[0,1]$, the functional $\\ell(f)=\\int_0^1 (3x^2-1)f(x)\\,dx$ is represented by $y(x)=3x^2-1$. Compute $\\|\\ell\\|=\\|y\\|_{L^2}$ to three decimal places (the answer is $\\sqrt{\\int_0^1(3x^2-1)^2dx}$).",
-          "answer": 0.6325,
+          "answer": 0.8944,
           "tol": 0.001,
-          "explain": "$\\int_0^1(3x^2-1)^2dx=\\int_0^1(9x^4-6x^2+1)dx=9/5-6/3+1=9/5-2+1=9/5-1=4/5$. So $\\|y\\|_{L^2}=\\sqrt{4/5}=2/\\sqrt{5}\\approx 0.6325$."
+          "explain": "$\\int_0^1(3x^2-1)^2dx=\\int_0^1(9x^4-6x^2+1)dx=9/5-6/3+1=9/5-2+1=9/5-1=4/5$. So $\\|y\\|_{L^2}=\\sqrt{4/5}=2/\\sqrt{5}\\approx 0.8944$."
         }
       ]
     },
@@ -838,10 +838,10 @@
         },
         {
           "type": "mcq",
-          "q": "On any reflexive Banach space $X$, an additional regularity property holds automatically for every convex continuous function. Which one?",
+          "q": "Let $X$ be a reflexive Banach space. Which property holds automatically?",
           "choices": [
-            "differentiability everywhere",
-            "attainment of the norm on any nonempty closed convex set by a (not necessarily unique) best approximation",
+            "every continuous convex function on $X$ is differentiable everywhere",
+            "every nonempty closed convex set contains a (not necessarily unique) best approximation to each point of $X$",
             "the norm is Fréchet-differentiable",
             "the space is separable"
           ],
@@ -880,7 +880,7 @@
         },
         {
           "type": "numeric",
-          "q": "Compute $\\langle\\delta_0^{(1)},\\phi\\rangle$ where $\\delta_0^{(1)}$ is the distributional derivative of $\\delta_0$ and $\\phi(x)=x^2-3x+5$. Recall $\\langle\\delta_0^{(1)},\\phi\\rangle=-\\phi'(0)$.",
+          "q": "Compute $\\langle\\delta_0^{(1)},\\phi\\rangle$ where $\\delta_0^{(1)}$ is the distributional derivative of $\\delta_0$ and $\\phi$ is a test function with $\\phi(x)=x^2-3x+5$ near $0$. Recall $\\langle\\delta_0^{(1)},\\phi\\rangle=-\\phi'(0)$.",
           "answer": 3,
           "tol": 1e-06,
           "explain": "Distributional differentiation: $\\langle T',\\phi\\rangle=-\\langle T,\\phi'\\rangle$. For $T=\\delta_0$, $\\langle\\delta_0',\\phi\\rangle=-\\langle\\delta_0,\\phi'\\rangle=-\\phi'(0)$. With $\\phi(x)=x^2-3x+5$, $\\phi'(x)=2x-3$, $\\phi'(0)=-3$, so $-\\phi'(0)=3$."
@@ -905,7 +905,7 @@
           "q": "Tempered distributions $\\mathcal{S}'(\\mathbb{R}^n)$ are the dual of Schwartz space $\\mathcal{S}$ (rapidly decreasing smooth functions). Which property makes them the correct setting for Fourier analysis?",
           "choices": [
             "They are a Hilbert space",
-            "The Fourier transform is a continuous automorphism of $\\mathcal{S}$, so it extends by duality to an automorphism of $\\mathcal{S}'$ — allowing $\\hat{\\delta}=1$, $\\hat 1=(2\\pi)^{n/2}\\delta$, and Fourier transforms of polynomials",
+            "The Fourier transform is a continuous automorphism of $\\mathcal{S}$, so it extends by duality to an automorphism of $\\mathcal{S}'$ — allowing $\\hat{\\delta}=1$, $\\hat 1=\\delta$ (with $\\hat f(\\xi)=\\int f(x)e^{-2\\pi i x\\cdot\\xi}\\,dx$), and Fourier transforms of polynomials",
             "Every tempered distribution is a function",
             "$\\mathcal{S}'$ is separable"
           ],
@@ -960,12 +960,12 @@
           "type": "mcq",
           "answer": 1,
           "explain": "If $X$ has a countable dense set $\\{x_n\\}$, then $B_{X^*}$ is metrized by $d(\\ell,\\ell') = \\sum 2^{-n}|\\ell(x_n) - \\ell'(x_n)|/(1+|\\ldots|)$. Every bounded sequence in $X^*$ then has a weakly-$*$ convergent subsequence.",
-          "q": "When is the weak-$*$ topology on $B_{X^*}$ metrizable, so that compactness translates to sequential compactness?",
+          "q": "For which Banach spaces $X$, exactly, is the weak-$*$ topology on $B_{X^*}$ metrizable, so that compactness gives sequential compactness?",
           "choices": [
-            "Always",
-            "When $X$ is separable",
-            "When $X$ is reflexive",
-            "When $X$ is finite-dimensional"
+            "For every $X$",
+            "For the separable $X$",
+            "For the reflexive $X$",
+            "Only for the finite-dimensional $X$"
           ]
         }
       ],
@@ -982,26 +982,26 @@
             "The union of its extreme points",
             "The closed convex hull of its extreme points",
             "The interior of its boundary",
-            "The intersection of all closed half-spaces containing it"
+            "The closure of its interior"
           ]
         },
         {
           "type": "mcq",
           "answer": 1,
-          "explain": "Extreme points lie strictly outside any nondegenerate line segment in $K$. Equivalently $e$ is not the midpoint of any segment with distinct endpoints in $K$.",
+          "explain": "An extreme point may be an endpoint of segments in $K$, but it lies inside none: it is not the midpoint of any segment with distinct endpoints in $K$.",
           "q": "A point $e \\in K$ is an extreme point when $e = \\tfrac{1}{2}(x+y)$ with $x, y \\in K$ forces:",
           "choices": [
             "$x = -y$",
             "$x = y = e$",
             "$x \\ne y$",
-            "$x, y$ are extreme"
+            "$x$ and $y$ lie on the boundary of $K$"
           ]
         },
         {
           "type": "mcq",
           "answer": 1,
-          "explain": "If $L^1$ were a dual space, Banach–Alaoglu + Krein–Milman would force its unit ball to have many extreme points (specifically: be the closed convex hull of them). The almost-empty extreme-point set of $B_{L^1}$ rules this out.",
-          "q": "The closed unit ball of $L^1[0,1]$ has very few extreme points. The standard explanation is:",
+          "explain": "If $L^1$ were a dual space, Banach–Alaoglu + Krein–Milman would make its unit ball the weak-$*$ closed convex hull of its extreme points. The ball has none, so $L^1[0,1]$ is not a dual space.",
+          "q": "The closed unit ball of $L^1[0,1]$ has no extreme points. What does this show, by Krein–Milman and Banach–Alaoglu?",
           "choices": [
             "$L^1$ is not separable",
             "$L^1$ is not the dual of any Banach space",
