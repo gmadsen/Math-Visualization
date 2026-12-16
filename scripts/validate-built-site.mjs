@@ -68,11 +68,14 @@ export function extractReferences(src) {
 /**
  * The specifiers of every static import / re-export and dynamic import() in a
  * module's source, in order. Written for bundler output (minified or not),
- * not for arbitrary JavaScript: text in strings or comments that looks like
- * an import is reported too.
+ * not for arbitrary JavaScript. A static import or re-export counts only
+ * where a statement can start (the beginning, or after `;`, a brace, a line
+ * break or a comment's end), so one quoted in a message is skipped, as in
+ * JSXGraph's; other text in strings or comments that looks like an import is
+ * reported too.
  */
 export function moduleImports(js) {
-  const re = /\b(?:import|export)\s*(?:[\w$*{}\s,]+?\s*from\s*)?(["'])([^"'\n]+)\1|\bimport\s*\(\s*(["'])([^"'\n]+)\3\s*\)/g;
+  const re = /(?:^|(?<=[;{}\n]|\*\/))\s*(?:import|export)\s*(?:[\w$*{}\s,]+?\s*from\s*)?(["'])([^"'\n]+)\1|\bimport\s*\(\s*(["'])([^"'\n]+)\3\s*\)/g;
   return [...js.matchAll(re)].map((m) => m[2] ?? m[4]);
 }
 
