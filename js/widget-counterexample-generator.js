@@ -184,7 +184,7 @@
     T0: { label:'T₀', run: checkT0,
       why: (r, space) => `points ${space[r.i]} and ${space[r.j]} are topologically indistinguishable — every open either contains both or neither.` },
     T1: { label:'T₁', run: checkT1,
-      why: (r, space) => `no open separates ${space[r.i]} from ${space[r.j]}: no open contains ${space[r.i]} but excludes ${space[r.j]}, so {${space[r.i]}} is not closed.` },
+      why: (r, space) => `no open separates ${space[r.i]} from ${space[r.j]}: no open contains ${space[r.i]} but excludes ${space[r.j]}, so {${space[r.j]}} is not closed.` },
     T2: { label:'T₂', run: checkT2,
       why: (r, space) => `Hausdorff fails at ${space[r.i]}, ${space[r.j]}: every open around ${space[r.i]} meets every open around ${space[r.j]}.` },
     connected: { label:'connected', run: (opens, n, universe) => checkConnected(opens, universe),

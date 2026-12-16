@@ -43,11 +43,11 @@
           "choices": [
             "$d$ is not a metric because the triangle inequality can fail",
             "$d$ is a metric on $\\mathbb{R}$ and induces the same topology as the Euclidean metric, but $(\\mathbb{R},d)$ is bounded",
-            "$d$ is a metric and $(\\mathbb{R},d)$ is complete",
-            "$d$ is a metric and every Cauchy sequence in $(\\mathbb{R},d)$ converges in $\\mathbb{R}$"
+            "$d$ is a metric, but it induces a strictly coarser topology than the Euclidean metric",
+            "$d$ is a metric, but $(\\mathbb{R},d)$ is not complete: the sequence $x_n=n$ is $d$-Cauchy with no limit"
           ],
           "answer": 1,
-          "explain": "The function $t\\mapsto t/(1+t)$ is subadditive and increasing on $[0,\\infty)$, so $d$ satisfies the triangle inequality and is a valid metric. It generates the standard topology because the identity maps are uniformly continuous in both directions locally. However $d(x,y)<1$ for all $x,y$, so $\\mathbb{R}$ becomes bounded — but NOT complete under $d$: a sequence diverging to $\\infty$ is $d$-Cauchy yet has no limit."
+          "explain": "The function $t\\mapsto t/(1+t)$ is subadditive and increasing on $[0,\\infty)$, so $d$ satisfies the triangle inequality and is a valid metric. Since $|x-y|=d/(1-d)$, two points are close for one metric exactly when they are close for the other, so both give the same open sets and the same Cauchy sequences. And $d(x,y)<1$ for all $x,y$, so $\\mathbb{R}$ becomes bounded. It stays complete: $x_n=n$, for instance, is not $d$-Cauchy, because $d(n,n+1)=1/2$ for every $n$."
         },
         {
           "type": "numeric",
@@ -60,14 +60,14 @@
           "type": "mcq",
           "q": "Which is the correct order of steps to prove the Baire Category Theorem for complete metric spaces?",
           "choices": [
-            "Assume $X=\\bigcup_n F_n$ with each $F_n$ closed; choose open $U_0$; inductively pick nested closed balls $\\overline{B}_n\\subset U_0\\setminus F_n$ with radii $\\to 0$; invoke completeness to get a limit point; derive contradiction",
+            "Assume $X=\\bigcup_n F_n$ with each $F_n$ closed with empty interior; choose a nonempty open $U_0$; inductively pick nested closed balls $\\overline{B}_n\\subset U_0\\setminus F_n$ with radii $\\to 0$; invoke completeness to get a limit point; derive contradiction",
             "Enumerate the dense open sets; show their union is all of $X$; conclude $X$ is not meager",
             "Apply the Cantor intersection property directly to $\\{F_n\\}$; no inductive construction needed",
             "Show each $F_n$ has empty interior; deduce $\\bigcup F_n=X$ is impossible because $X$ is open"
           ],
           "answer": 0,
           "hint": "Nest shrinking closed balls dodging each $F_n$; completeness hands you the contradiction.",
-          "explain": "The standard proof builds a nested sequence of closed balls avoiding each $F_n$, with radii shrinking to $0$. Completeness supplies a point in $\\bigcap \\overline{B}_n$, which lies in $U_0$ but in none of the $F_n$, contradicting $X=\\bigcup F_n$."
+          "explain": "The standard proof builds a nested sequence of closed balls, the $n$-th avoiding $F_n$, with radii shrinking to $0$. Each step is possible because $F_n$ is closed with empty interior: no ball lies inside it, so every open ball contains a smaller closed ball that misses it. Completeness supplies a point in $\\bigcap \\overline{B}_n$, which lies in $U_0$ but in none of the $F_n$, contradicting $X=\\bigcup F_n$."
         }
       ]
     },
@@ -124,7 +124,7 @@
             "metrizable"
           ],
           "answer": 2,
-          "explain": "In the indiscrete topology no singleton is closed (every nonempty open set is all of $X$), so distinct points cannot be topologically distinguished — the space fails $T_0$. It cannot be metrizable since distinct points in any metric space have disjoint open neighborhoods."
+          "explain": "The only nonempty open set is $X$ itself, so no open set contains one of two distinct points without the other — the space fails $T_0$. It cannot be metrizable since distinct points in any metric space have disjoint open neighborhoods."
         },
         {
           "type": "mcq",
@@ -188,7 +188,7 @@
             "$f:[0,1)\\to S^1$, $f(t)=e^{2\\pi i t}$, which is a continuous bijection but whose inverse is discontinuous at $f(0)=1$",
             "Any bijection between finite topological spaces is automatically a homeomorphism",
             "$f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=x^3$, which fails to be surjective",
-            "A continuous bijection from a discrete space to an indiscrete space of the same cardinality"
+            "The identity from a two-point indiscrete space to the same two points with the discrete topology, which is continuous with discontinuous inverse"
           ],
           "answer": 0,
           "explain": "$f:[0,1)\\to S^1$ given by $t\\mapsto e^{2\\pi it}$ is a continuous bijection. The inverse sends $1$ to $0$ but the preimage of $[0,\\varepsilon)$ under $f^{-1}$ is not open in $S^1$, so $f^{-1}$ is discontinuous. This shows compactness of the domain is essential for a continuous bijection to be a homeomorphism."
@@ -325,7 +325,7 @@
             "neither connected nor path-connected"
           ],
           "answer": 1,
-          "explain": "$T$ is the closure of a connected set (the graph), so it is connected. But any continuous path from the limit segment to the graph would have to traverse infinitely many oscillations in finite time, which fails to exist. Hence connected but not path-connected."
+          "explain": "$T$ is the closure of a connected set (the graph), so it is connected. But take a path from the limit segment to the graph and the last moment it is on the segment. Just after it, $x$ runs through all small positive values, so the height $\\sin(1/x)$ takes both values $1$ and $-1$ at times arbitrarily close to that moment and has no limit there: the path is not continuous. Hence connected but not path-connected."
         },
         {
           "type": "mcq",
@@ -345,7 +345,7 @@
           "type": "mcq",
           "q": "Path-connectedness implies connectedness, but the converse fails. Which is the correct chain of implications (strongest to weakest)?",
           "choices": [
-            "Locally path-connected $+$ connected $\\Rightarrow$ path-connected $\\Rightarrow$ connected",
+            "Connected $\\Rightarrow$ locally path-connected $\\Rightarrow$ path-connected",
             "Connected $\\Rightarrow$ path-connected $\\Rightarrow$ locally path-connected",
             "Path-connected $\\Rightarrow$ connected; connected $+$ locally path-connected $\\Rightarrow$ path-connected",
             "All three notions coincide for manifolds"
@@ -367,10 +367,10 @@
         },
         {
           "type": "numeric",
-          "q": "The rational numbers $\\mathbb{Q}$ with the subspace topology from $\\mathbb{R}$ are totally disconnected: the only connected subsets are singletons. How many connected components does the subspace $\\{1/n : n\\ge 1\\}\\subset\\mathbb{R}$ have?",
+          "q": "The rational numbers $\\mathbb{Q}$ with the subspace topology from $\\mathbb{R}$ are totally disconnected: the only connected subsets are singletons. How many connected components with more than one point does the subspace $S=\\{1/n : n\\ge 1\\}\\subset\\mathbb{R}$ have?",
           "answer": 0,
           "tol": 0.0001,
-          "explain": "Each point $\\{1/n\\}$ is isolated in the subspace (the sets $\\{1/n\\}=\\{x:1/(n+1)\\lt x<1/(n-1)\\}\\cap S$ are open in $S$), so every singleton is a connected component. The subspace has countably infinitely many connected components — but the question asks for the count of components that are NOT singletons, which is $0$."
+          "explain": "Each point $1/n$ is isolated in $S$: a small enough open interval around it contains no other $1/m$, so $\\{1/n\\}$ is open in $S$, and it is closed too. Every component is therefore a single point. There are countably infinitely many components, and none has more than one point."
         }
       ]
     },
@@ -449,25 +449,25 @@
           "type": "mcq",
           "q": "The Sorgenfrey line ($\\mathbb{R}$ with the lower-limit topology, basis $\\{[a,b):a\\lt b\\}$) is $T_{3.5}$ (Tychonoff) but its square $\\mathbb{R}_\\ell^2$ is NOT normal. Which property does $\\mathbb{R}_\\ell^2$ fail that witnesses non-normality?",
           "choices": [
-            "The anti-diagonal $\\{(x,-x):x\\in\\mathbb{R}\\}$ is closed and discrete, yet $\\mathbb{R}_\\ell^2$ is separable, contradicting Jones's lemma for normal spaces",
+            "The anti-diagonal $\\{(x,-x):x\\in\\mathbb{R}\\}$ is closed, discrete and of cardinality $\\mathfrak{c}=|\\mathbb{R}|$, yet $\\mathbb{R}_\\ell^2$ is separable, contradicting Jones's lemma for normal spaces",
             "$\\mathbb{R}_\\ell^2$ is not Hausdorff because open sets in the product are too small",
             "The diagonal is not closed in $\\mathbb{R}_\\ell^2$",
             "There are no disjoint closed sets in $\\mathbb{R}_\\ell^2$"
           ],
           "answer": 0,
-          "explain": "Jones's lemma: a normal separable space has no uncountable closed discrete subspace. The anti-diagonal $D=\\{(x,-x)\\}$ is closed and discrete (each $[x,x+1)\\times[-x,-x+1)$ meets $D$ only at $(x,-x)$), and $\\mathbb{R}_\\ell^2$ is separable ($\\mathbb{Q}^2$ is dense). This contradicts normality."
+          "explain": "Jones's lemma: a normal separable space has no closed discrete subspace of cardinality $\\mathfrak{c}$. The anti-diagonal $D=\\{(x,-x)\\}$ has that cardinality, and it is closed and discrete (each $[x,x+1)\\times[-x,-x+1)$ meets $D$ only at $(x,-x)$), and $\\mathbb{R}_\\ell^2$ is separable ($\\mathbb{Q}^2$ is dense). This contradicts normality."
         },
         {
           "type": "mcq",
           "q": "A second-countable space is separable, but a separable space need not be second-countable. Which example shows this?",
           "choices": [
-            "The Sorgenfrey line $\\mathbb{R}_\\ell$: it is separable ($\\mathbb{Q}$ is dense) but has an uncountable family of disjoint open sets $\\{[x,x+1)\\}_{x\\in\\mathbb{R}\\setminus\\mathbb{Q}}$, so no countable base suffices",
+            "The Sorgenfrey line $\\mathbb{R}_\\ell$: it is separable ($\\mathbb{Q}$ is dense), but every base must contain, for each $x$, a set whose least element is $x$, so no base is countable",
             "$\\mathbb{R}$ with the discrete topology: it is second-countable and separable",
             "Any finite space: it is separable iff it has at most one point",
             "The one-point compactification of $\\mathbb{R}$: separable but not $T_1$"
           ],
           "answer": 0,
-          "explain": "$\\mathbb{R}_\\ell$ is separable because $\\mathbb{Q}$ is dense. But a second-countable space satisfies the countable chain condition (no uncountable disjoint family of opens). The family $\\{[x,x+1):x\\in\\mathbb{R}\\setminus\\mathbb{Q}\\}$ is an uncountable pairwise-disjoint open family, so $\\mathbb{R}_\\ell$ is not second-countable."
+          "explain": "$\\mathbb{R}_\\ell$ is separable because $\\mathbb{Q}$ is dense. But let $\\mathcal{B}$ be any base. Each $[x,x+1)$ is open, so $\\mathcal{B}$ contains a $B_x$ with $x\\in B_x\\subseteq[x,x+1)$, and the least element of $B_x$ is $x$. Different $x$ therefore give different sets $B_x$, so $\\mathcal{B}$ is uncountable and $\\mathbb{R}_\\ell$ is not second-countable."
         }
       ]
     }
