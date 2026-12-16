@@ -8,8 +8,9 @@
 // them. The browser smoke test checks rendered pages; this checks the palette
 // itself, every pair, in a few milliseconds. `--report` prints every ratio.
 //
-// The default scheme is measured and reported but never failed: its colours
-// are the notebook's own and the schemes are not the place to change them.
+// The default scheme is held to the colour-name rules (hue bands, blue bluer
+// than cyan) like every scheme, since its accents are the ones the prose was
+// written against; its contrast pairs are reported, not failed.
 
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -116,8 +117,9 @@ function closestPair(p, m) {
 
 let failures = 0;
 const advisories = [];
-function problem(name, msg) {
-  if (name.startsWith('default')) advisories.push(`${name}: ${msg}`);
+// `always`: fail the default scheme too, not just report it.
+function problem(name, msg, always) {
+  if (name.startsWith('default') && !always) advisories.push(`${name}: ${msg}`);
   else { failures++; console.error(`FAIL ${name}: ${msg}`); }
 }
 
@@ -141,10 +143,10 @@ for (const [name, p] of Object.entries(palettes)) {
   for (const a of ACCENTS) {
     const { h, s } = hsl(rgb(p[`--${a}`]));
     if (!BANDS[a].some(([lo, hi]) => h >= lo && h <= hi) || s < 0.3) {
-      problem(name, `--${a} ${p[`--${a}`]} (hue ${h.toFixed(0)}°, saturation ${s.toFixed(2)}) does not read as ${a}`);
+      problem(name, `--${a} ${p[`--${a}`]} (hue ${h.toFixed(0)}°, saturation ${s.toFixed(2)}) does not read as ${a}`, true);
     }
   }
-  if (hsl(rgb(p['--blue'])).h <= hsl(rgb(p['--cyan'])).h + 8) problem(name, `--blue ${p['--blue']} is not bluer than --cyan ${p['--cyan']}`);
+  if (hsl(rgb(p['--blue'])).h <= hsl(rgb(p['--cyan'])).h + 8) problem(name, `--blue ${p['--blue']} is not bluer than --cyan ${p['--cyan']}`, true);
 }
 
 // The colour-blind scheme must separate its accents better than the default
