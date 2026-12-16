@@ -142,7 +142,7 @@ A proof is shown as a clickable numbered list; exactly one step contains a plant
 
 ### `construction` — drag a marker on an SVG canvas
 
-`viewBox` sets the coordinate system; learner drags a marker to place a point; `target.x`, `target.y`, and `target.tolerance` (in viewBox units) define the acceptance region. Optional `start` object sets the marker's initial position. Feedback is directional: `"too far left/right/up/down"` based on the dominant error axis (no magnitude revealed). v1 only supports `target.kind: "point"`; lines/curves/regions can be added later without schema breakage.
+`viewBox` sets the coordinate system; learner drags a marker to place a point; `target.x`, `target.y`, and `target.tolerance` (in viewBox units) define the acceptance region. Optional `start` object sets the marker's initial position. Optional `background` is SVG markup drawn under the marker, in viewBox units and colour tokens: anything the question refers to (axes, a curve) has to be drawn there, since the canvas is otherwise empty. `y` grows downwards. Feedback is directional: `"too far left/right/up/down"` based on the dominant error axis (no magnitude revealed). v1 only supports `target.kind: "point"`; lines/curves/regions can be added later without schema breakage.
 
 ```json
 { "type": "construction", "q": "...",

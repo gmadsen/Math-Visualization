@@ -27,7 +27,8 @@
 //       answer: 1, explain: "..." }
 //   { type: "construction", q: "...",
 //       target: { kind: "point", x: 40, y: 60, tolerance: 6 },
-//       viewBox: "0 0 100 100", start: { x: 50, y: 50 }, explain: "..." }
+//       viewBox: "0 0 100 100", start: { x: 50, y: 50 },
+//       background: "<line …/>", explain: "..." }   // background: SVG markup, optional
 //   { type: "guess-my-rule", q: "...",
 //       examples: [[1,1],[2,4],[3,9]], testCases: [[4,16],[5,25]],
 //       inputKind: "integer", outputKind: "integer",
@@ -476,6 +477,8 @@
     const startX = q.start?.x ?? (vx + vw / 2);
     const startY = q.start?.y ?? (vy + vh / 2);
     const state = { x: startX, y: startY };
+    // The marker and the readout suit any viewBox, from a unit circle to 0..100.
+    const digits = vw < 10 ? 2 : 1;
     hostEl.innerHTML = `
       <div style="max-width:360px;margin:.3rem 0">
         <svg data-role="cons-svg" viewBox="${q.viewBox || '0 0 100 100'}"
@@ -484,15 +487,15 @@
           style="width:100%;height:auto;background:var(--panel2);
           border:1px solid var(--line);border-radius:8px;touch-action:none">
           <rect x="${vx}" y="${vy}" width="${vw}" height="${vh}" fill="none" stroke="none"/>
-          <g data-role="cons-bg"></g>
-          <circle data-role="cons-marker" r="3.5"
-            fill="var(--yellow)" stroke="var(--ink)" stroke-width="0.6"
+          <g data-role="cons-bg">${q.background || ''}</g>
+          <circle data-role="cons-marker" r="${vw * 7 / 200}"
+            fill="var(--yellow)" stroke="var(--ink)" stroke-width="${vw * 3 / 500}"
             cx="${startX}" cy="${startY}" style="cursor:grab"/>
         </svg>
       </div>
       <div style="color:var(--mute);font-size:.85rem">
-        drag the marker · position (<span data-role="cons-x">${startX.toFixed(1)}</span>,
-        <span data-role="cons-y">${startY.toFixed(1)}</span>)
+        drag the marker · position (<span data-role="cons-x">${startX.toFixed(digits)}</span>,
+        <span data-role="cons-y">${startY.toFixed(digits)}</span>)
       </div>
     `;
     const svg = hostEl.querySelector('[data-role="cons-svg"]');
@@ -513,8 +516,8 @@
       state.y = Math.max(vy, Math.min(vy + vh, y));
       marker.setAttribute('cx', state.x);
       marker.setAttribute('cy', state.y);
-      xReadout.textContent = state.x.toFixed(1);
-      yReadout.textContent = state.y.toFixed(1);
+      xReadout.textContent = state.x.toFixed(digits);
+      yReadout.textContent = state.y.toFixed(digits);
     }
     let dragging = false;
     function onDown(ev){
