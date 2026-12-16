@@ -9,7 +9,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { niceStep, tickValues, clipLine, clipSegment, boxesOverlap, segmentHitsBox, placeLabels, aroundPoint, alongSegment, plotFrame, clampView, viewContaining, viewOfBBox, zoomOf, MAX_ZOOM, MIN_ZOOM } from '../js/figures/layout.mjs';
-import { FNS, A_MIN, A_MAX, PAD, homeView, meanValuePoint, secantSlope, scene, readoutTeX } from '../js/figures/mean-value-theorem-scene.mjs';
+import { FNS, X_MIN, X_MAX, PAD, START, averageSlope, homeView, meanValuePoints, scene, readoutTeX } from '../js/figures/mean-value-theorem-scene.mjs';
 
 test('niceStep picks 1, 2 or 5 times a power of ten with at least the asked spacing', () => {
   assert.equal(niceStep(3.5, 640, 70), 0.5);
@@ -97,46 +97,78 @@ test('alongSegment offers both sides of a segment, the upper side first', () => 
   assert.ok(c[0][1] < 50 && c[1][1] > 50);
 });
 
-test('the mean value point matches the closed forms', () => {
-  assert.ok(Math.abs(meanValuePoint(FNS.sin) - Math.acos(Math.sin(3) / 3)) < 1e-9);
-  assert.ok(Math.abs(meanValuePoint(FNS.poly) - Math.sqrt(3)) < 1e-9);
-  assert.ok(Math.abs(meanValuePoint(FNS.exp) - 2 * Math.log(2 * (Math.exp(1.5) - 1) / 3)) < 1e-9);
-  assert.ok(Math.abs(secantSlope(FNS.poly) - 0.5) < 1e-12);
+test('meanValuePoints finds every c, at the closed forms, and one function has two', () => {
+  const want = {
+    poly: [Math.sqrt(3)], cubic: [(3 - Math.sqrt(3)) / 2, (3 + Math.sqrt(3)) / 2],
+    sin: [Math.acos(Math.sin(3) / 3)], exp: [2 * Math.log(2 * (Math.exp(1.5) - 1) / 3)],
+  };
+  assert.deepEqual(Object.keys(want).sort(), Object.keys(FNS).sort());
+  for (const [key, cs] of Object.entries(want)) {
+    const got = meanValuePoints(FNS[key]);
+    assert.equal(got.length, cs.length, key);
+    got.forEach((c, k) => assert.ok(Math.abs(c - cs[k]) < 1e-9, `${key}: ${c} vs ${cs[k]}`));
+    for (const c of got) assert.ok(c > X_MIN && c < X_MAX, `${key}: c = ${c} is within reach of x`);
+  }
 });
 
-test('the readout states the function, both slopes and c', () => {
-  const t = readoutTeX('poly', 1.2);
-  assert.match(t, /f'\(x\) = \\tfrac\{x\^2\}\{2\} - 1/);
-  assert.match(t, /a = 1\.20/);
-  assert.match(t, /f'\(a\) = -0\.2800/);
-  assert.match(t, /= 0\.5000/);
-  assert.match(t, /c \\approx 1\.73/);
-  assert.ok(!/\$[^$]*\$\$/.test(t), 'no empty formula');
+test('each derivative is the derivative of its function', () => {
+  for (const [key, F] of Object.entries(FNS)) {
+    for (let x = 0.1; x < 3; x += 0.1) assert.ok(Math.abs((F.f(x + 1e-5) - F.f(x - 1e-5)) / 2e-5 - F.df(x)) < 1e-6, `${key} at ${x}`);
+  }
+});
+
+test('the readout says how the slopes compare, and gives c away only where x is at it', () => {
+  const below = readoutTeX('poly', 0.6);
+  assert.match(below, /x = 0\.60\$: \$-0\.820/);
+  assert.match(below, /\$0\.500\$/);
+  assert.match(below, /Not equal: the slope at \$x\$ is too small/);
+  assert.ok(!/1\.73|\bc\b/.test(below), 'no hint of c');
+  assert.match(readoutTeX('poly', 2.5), /too large/);
+  assert.match(readoutTeX('poly', 1.73), /Not equal/, 'close is not equal');
+  const [c] = meanValuePoints(FNS.poly);
+  assert.match(readoutTeX('poly', c, [c]), /approx 1\.732\$[\s\S]*Equal, so \$c = x\$ is a point the theorem promises\.$/);
+  const [c1, c2] = meanValuePoints(FNS.cubic);
+  assert.match(readoutTeX('cubic', c1, [c1]), /This curve has another\.$/);
+  assert.match(readoutTeX('cubic', c2, [c1, c2]), /You have found both\.$/);
+});
+
+test('the opening picture does not mark c', () => {
+  const s = scene(START.key, START.x, 640, 340);
+  assert.equal(s.cPoints.length, 0);
+  assert.equal(s.matched, false);
+  assert.deepEqual(s.labels.filter((l) => l.ok).map((l) => l.id), ['x', 'a', 'b', 'slope', 'average']);
 });
 
 // The pixel sizes the figure meets: the page's 640 px figure, a narrower
 // window, and phones, where css/figure.css keeps the board at least 270 px tall.
 const SIZES = [[640, 340], [520, 276], [330, 270], [300, 270]];
 
-test('every label of w-mvt sits inside the frame, clear of other labels, tick numbers and lines, for every a', () => {
+// Every x the slider reaches and every point c, with each set of points c
+// found that can go with it.
+function* states(key, steps) {
+  const cs = meanValuePoints(FNS[key]);
+  const subsets = [[], ...cs.map((c) => [c]), ...(cs.length > 1 ? [cs] : [])];
+  for (const found of subsets) {
+    for (let i = 0; i <= steps; i++) yield { x: +(X_MIN + (X_MAX - X_MIN) * i / steps).toFixed(4), found };
+    for (const c of found) yield { x: c, found };
+  }
+}
+
+test('every label of w-mvt sits inside the frame, clear of other labels, tick numbers and lines, in every state', () => {
   const bad = [];
   for (const [w, h] of SIZES) {
     for (const key of Object.keys(FNS)) {
-      for (let i = 0; i <= 280; i++) {
-        const a = +(A_MIN + (A_MAX - A_MIN) * i / 280).toFixed(4);
-        const s = scene(key, a, w, h);
+      for (const { x, found } of states(key, 280)) {
+        const s = scene(key, x, w, h, { found }), at = `${w}x${h} ${key} x=${x.toFixed(3)} found ${found.length}`;
+        for (const want of ['a', 'b', 'slope', 'average', s.matched ? 'xc' : 'x']) if (!s.labels.some((l) => l.id === want)) bad.push(`${at}: no label ${want}`);
         for (const l of s.labels) {
-          if (!l.ok) bad.push(`${w}x${h} ${key} a=${a}: ${l.id} has no clear place`);
+          if (!l.ok) bad.push(`${at}: ${l.id} has no clear place`);
           const b = l.box;
-          if (b.x < 0 || b.y < 0 || b.x + b.w > w || b.y + b.h > h) bad.push(`${w}x${h} ${key} a=${a}: ${l.id} leaves the frame`);
+          if (b.x < 0 || b.y < 0 || b.x + b.w > w || b.y + b.h > h) bad.push(`${at}: ${l.id} leaves the frame`);
         }
         for (let p = 0; p < s.labels.length; p++) {
-          for (let q = p + 1; q < s.labels.length; q++) {
-            if (boxesOverlap(s.labels[p].box, s.labels[q].box)) bad.push(`${w}x${h} ${key} a=${a}: ${s.labels[p].id} overlaps ${s.labels[q].id}`);
-          }
-          for (const t of s.tickLabels) {
-            if (boxesOverlap(s.labels[p].box, t.box)) bad.push(`${w}x${h} ${key} a=${a}: ${s.labels[p].id} overlaps tick ${t.text}`);
-          }
+          for (let q = p + 1; q < s.labels.length; q++) if (boxesOverlap(s.labels[p].box, s.labels[q].box)) bad.push(`${at}: ${s.labels[p].id} overlaps ${s.labels[q].id}`);
+          for (const t of s.tickLabels) if (boxesOverlap(s.labels[p].box, t.box)) bad.push(`${at}: ${s.labels[p].id} overlaps tick ${t.text}`);
         }
       }
     }
@@ -144,15 +176,14 @@ test('every label of w-mvt sits inside the frame, clear of other labels, tick nu
   assert.deepEqual(bad.slice(0, 20), [], `${bad.length} problems`);
 });
 
-test('no line of w-mvt reaches a tick number, for every a', () => {
+test('no line of w-mvt reaches a tick number, in every state', () => {
   const bad = [];
   for (const [w, h] of SIZES) {
     for (const key of Object.keys(FNS)) {
-      for (let i = 0; i <= 56; i++) {
-        const a = A_MIN + (A_MAX - A_MIN) * i / 56, s = scene(key, a, w, h);
-        const lines = [s.curve, s.secant, ...(s.tangent ? [s.tangent] : []), ...(s.cTangent ? [s.cTangent] : []), ...(s.zero ? [s.zero] : [])];
+      for (const { x } of states(key, 56)) {
+        const s = scene(key, x, w, h);
         for (const t of s.tickLabels) {
-          for (const pl of lines) for (let j = 1; j < pl.length; j++) if (segmentHitsBox(pl[j - 1], pl[j], t.box)) { bad.push(`${w}x${h} ${key} a=${a.toFixed(2)}: tick ${t.text}`); break; }
+          for (const pl of [s.curve, s.average, s.slope, s.zero]) for (let j = 1; pl && j < pl.length; j++) if (segmentHitsBox(pl[j - 1], pl[j], t.box)) { bad.push(`${w}x${h} ${key} x=${x.toFixed(2)}: tick ${t.text}`); break; }
         }
       }
     }
@@ -205,13 +236,13 @@ test('zoomed in or out, w-mvt keeps its lines in the plot, its tick numbers dist
       const home = homeView(key);
       for (const zoom of [MIN_ZOOM, 1.7, 5, MAX_ZOOM]) {
         for (let i = 0; i <= 14; i++) {
-          const a = A_MIN + (A_MAX - A_MIN) * i / 14, fa = FNS[key].f(a);
+          const a = X_MIN + (X_MAX - X_MIN) * i / 14, fa = FNS[key].f(a);
           const rx = (home.x[1] - home.x[0]) / zoom / 2, ry = (home.y[1] - home.y[0]) / zoom / 2;
-          const s = scene(key, a, w, h, undefined, clampView({ x: [a - rx, a + rx], y: [fa - ry, fa + ry] }, home));
-          const at = `${w}x${h} ${key} zoom ${zoom} a=${a.toFixed(2)}`;
+          const s = scene(key, a, w, h, { view: clampView({ x: [a - rx, a + rx], y: [fa - ry, fa + ry] }, home), found: meanValuePoints(FNS[key]) });
+          const at = `${w}x${h} ${key} zoom ${zoom} x=${a.toFixed(2)}`;
           const inside = ([x, y]) => x >= s.plot.x - 0.01 && y >= s.plot.y - 0.01 && x <= s.plot.x + s.plot.w + 0.01 && y <= s.plot.y + s.plot.h + 0.01;
-          for (const seg of [s.secant, s.tangent, s.cTangent]) if (seg && !seg.every(inside)) bad.push(`${at}: a line leaves the plot`);
-          if (!s.inPlot(s.point)) bad.push(`${at}: a is out of view`);
+          for (const seg of [s.average, s.slope]) if (seg && !seg.every(inside)) bad.push(`${at}: a line leaves the plot`);
+          if (!s.inPlot(s.point)) bad.push(`${at}: x is out of view`);
           for (const axis of ['x', 'y']) {
             const texts = s.tickLabels.filter((t) => t.axis === axis).map((t) => t.text);
             if (texts.length < 2 || new Set(texts).size !== texts.length) bad.push(`${at}: ${axis} ticks ${texts.join(' ')}`);
@@ -228,12 +259,7 @@ test('zoomed in or out, w-mvt keeps its lines in the plot, its tick numbers dist
 });
 
 test('a label goes with what it names when that is out of view', () => {
-  const s = scene('poly', 0.2, 640, 340, undefined, { x: [0.1, 0.4], y: [-0.5, 0] });
-  assert.ok(!s.labels.some((l) => l.id === 'c'));
-  assert.ok(s.labels.some((l) => l.id === 'a'));
-});
-
-test('the readout gives a third decimal of a only when a has one', () => {
-  assert.match(readoutTeX('poly', 1.234), /a = 1\.234/);
-  assert.match(readoutTeX('poly', 1.2), /a = 1\.20\$/);
+  const s = scene('poly', 0.2, 640, 340, { view: { x: [0.1, 0.4], y: [-0.5, 0] }, found: meanValuePoints(FNS.poly) });
+  for (const id of ['a', 'b', 'c1']) assert.ok(!s.labels.some((l) => l.id === id), id);
+  assert.ok(s.labels.some((l) => l.id === 'x'));
 });

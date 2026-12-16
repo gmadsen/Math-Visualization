@@ -144,18 +144,24 @@ const PAGES = [
   },
   {
     // Analysis. The first figure module (js/figures/mean-value-theorem.mjs, on
-    // JSXGraph): the point a is dragged along the curve, moved by the slider
-    // and by keys, and the function switched; after each, the readout follows
-    // the slider and every label stays inside the board and off every other.
+    // JSXGraph): the reader moves x until its slope equals the average slope.
+    // c stays unmarked until then; on the second function there are two.
+    // After each step the readout follows x and no label leaves the board or
+    // meets another.
     page: 'real-analysis.html',
     check: mvtLive,
     interact: [
-      { widget: 'w-mvt', drag: '#w-mvt-board [role=slider]', by: [120, 0], capture: mvtA, verify: mvtDragThenKey },
-      { widget: 'w-mvt', range: '#w-mvt-a', capture: mvtA, verify: mvtState({ from: 'changed' }) },
-      { widget: 'w-mvt', keys: '#w-mvt-board [role=slider]', press: ['Home', 'ArrowRight', 'ArrowRight', 'PageUp'], verify: mvtState({ a: 0.45 }) },
-      { widget: 'w-mvt', kselect: true, verify: mvtState({ fn: 'sin', themes: true }) },
+      { widget: 'w-mvt', drag: '#w-mvt-board [role=slider]', by: [120, 0], capture: mvtX, verify: mvtDragThenKey },
+      { widget: 'w-mvt', range: '#w-mvt-x', capture: mvtX, verify: mvtState({ from: 'changed' }) },
+      { widget: 'w-mvt', keys: '#w-mvt-board [role=slider]', press: ['Home', 'ArrowRight', 'ArrowRight', 'PageUp'], verify: mvtState({ x: 0.45 }) },
+      { widget: 'w-mvt', keys: '#w-mvt-board [role=slider]', press: ['End', ...Array(24).fill('ArrowLeft')], verify: mvtState({ x: 1.732, found: 1, says: 'Equal' }) },
+      { widget: 'w-mvt', keys: '#w-mvt-board [role=slider]', press: ['ArrowLeft'], verify: mvtState({ x: 1.68, found: 1, says: 'Not equal' }) },
+      { widget: 'w-mvt', kselect: true, verify: mvtState({ fn: 'cubic', found: 0, themes: true }) },
+      { widget: 'w-mvt', click: '#w-mvt-show', verify: mvtState({ x: 0.634, found: 1, says: 'has another' }) },
+      { widget: 'w-mvt', click: '#w-mvt-show', verify: mvtState({ x: 2.366, found: 2, says: 'found both' }) },
       { widget: 'w-mvt', click: '[data-zoom=in]', verify: mvtZoomed },
     ],
+    outcomes: ['goal w-mvt#1 met'],
   },
   {
     // Combinatorics & graph theory. graph-edit-2d engine (click empty space
@@ -327,10 +333,10 @@ async function mvtLive(page) {
 // The hint offers the arrow keys: they must act on the point a reader has just dragged, with no Tab first.
 async function mvtDragThenKey(w, before) {
   await mvtState({ from: 'up' })(w, before);
-  const dragged = await mvtA(w);
+  const dragged = await mvtX(w);
   await w.page().keyboard.press('ArrowLeft');
-  const now = await mvtA(w);
-  assert(now < dragged, `w-mvt: an arrow key right after the drag did nothing (a stayed ${now})`);
+  const now = await mvtX(w);
+  assert(now < dragged, `w-mvt: an arrow key right after the drag did nothing (x stayed ${now})`);
 }
 // After one press of zoom in: the wheel zooms only with Ctrl (the page keeps
 // plain scrolling), dragging the background pans, the labels stay apart, and
@@ -341,10 +347,10 @@ async function mvtZoomed(w) {
   const settle = () => page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
   const ticks = () => w.locator('.mv-board .mv-tick').allTextContents().then((t) => t.join(' '));
   const board = await w.locator('.mv-board').boundingBox();
-  const a = await mvtA(w);
+  const a = await mvtX(w);
   await settle();
   const buttonZoom = await ticks();
-  assert(await w.locator('.mv-board [role=slider]').isVisible(), 'w-mvt: zooming in with the button lost the point a');
+  assert(await w.locator('.mv-board [role=slider]').isVisible(), 'w-mvt: zooming in with the button lost the point x');
   const clip = await w.evaluate((el) => [...el.querySelectorAll('.mv-board path')].filter((p) => p.hasAttribute('clip-path')).map((p) => getComputedStyle(p).clipPath));
   assert(clip.length === 1 && clip[0].includes('-plot'), `w-mvt: the curve is not cut to the plotted rectangle (${clip})`);
   await page.mouse.move(board.x + board.width * 0.75, board.y + board.height * 0.3);
@@ -364,7 +370,7 @@ async function mvtZoomed(w) {
   await page.mouse.up();
   await settle();
   assert((await ticks()) !== wheelZoom, 'w-mvt: dragging the background did not pan the plot');
-  assert((await mvtA(w)) === a, 'w-mvt: zooming or panning moved a');
+  assert((await mvtX(w)) === a, 'w-mvt: zooming or panning moved x');
   const problems = (await mvtLabelProblems(w)).filter((p) => !p.endsWith('missing'));
   assert(!problems.length, `w-mvt zoomed: ${problems.join('; ')}`);
   await w.locator('[data-zoom=reset]').click();
@@ -374,8 +380,8 @@ async function mvtZoomed(w) {
   const after = await mvtLabelProblems(w);
   assert(!after.length, `w-mvt after reset: ${after.join('; ')}`);
 }
-async function mvtA(w) {
-  return +(await w.locator('#w-mvt-a').inputValue());
+async function mvtX(w) {
+  return +(await w.locator('#w-mvt-x').inputValue());
 }
 // Labels and tick numbers of the w-mvt board that leave it or overlap one another.
 async function mvtLabelProblems(w) {
@@ -396,24 +402,32 @@ async function mvtLabelProblems(w) {
       }
     }
     const named = texts.map((t) => t.text);
-    for (const want of ['a', 'c', 'tangent at a', 'secant']) if (!named.includes(want)) out.push(`label "${want}" missing`);
+    for (const want of ['a', 'b', 'slope at x', 'average slope']) if (!named.includes(want)) out.push(`label "${want}" missing`);
     return out;
   });
 }
-// `from`: the slider value captured before the step went up / changed;
-// `a`: the value it must now be; `fn`: the function now chosen; `themes`:
-// also check the labels in the light and high-contrast themes.
-function mvtState({ from, a, fn, themes } = {}) {
+// `from`: the slider value captured before the step went up / changed; `x`:
+// where x must now be; `fn`: the function now chosen; `found`: how many
+// points c are marked; `says`: what the readout must say; `themes`: also
+// check the labels in the light and high-contrast themes.
+function mvtState({ from, x, fn, found, says, themes } = {}) {
   return async (w, before) => {
-    const now = await mvtA(w);
-    if (from === 'up') assert(now > before + 0.2, `w-mvt: dragging a to the right moved it from ${before} to ${now}`);
-    if (from === 'changed') assert(Math.abs(now - before) > 0.05, `w-mvt: the slider did not move a (${before} → ${now})`);
-    if (a !== undefined) assert(Math.abs(now - a) < 1e-9, `w-mvt: a is ${now} after the keys, expected ${a}`);
+    const now = await mvtX(w);
+    const at = +(await w.locator('#w-mvt-board [role=slider]').getAttribute('aria-valuenow'));
+    // The slider moves in steps of 0.01; a point c lies between two.
+    assert(Math.abs(at - now) <= 0.0051, `w-mvt: the point says x = ${at}, the slider ${now}`);
+    if (from === 'up') assert(now > before + 0.2, `w-mvt: dragging x to the right moved it from ${before} to ${now}`);
+    if (from === 'changed') assert(Math.abs(now - before) > 0.05, `w-mvt: the slider did not move x (${before} → ${now})`);
+    if (x !== undefined) assert(Math.abs(at - x) < 1e-9, `w-mvt: x is ${at}, expected ${x}`);
     if (fn) assert((await w.locator('#w-mvt-fn').inputValue()) === fn, `w-mvt: function is not ${fn}`);
     const readout = await w.locator('#w-mvt-out').textContent();
-    assert(readout.includes(`a = ${now.toFixed(2)}`), `w-mvt: the readout does not follow the slider (a = ${now.toFixed(2)}): ${readout.slice(0, 120)}`);
-    const glider = await w.locator('#w-mvt-board [role=slider]').getAttribute('aria-valuenow');
-    assert(Math.abs(+glider - now) < 1e-9, `w-mvt: the point says a = ${glider}, the slider ${now}`);
+    assert(readout.includes(String(at)), `w-mvt: the readout does not follow x = ${at}: ${readout.slice(0, 120)}`);
+    if (says) assert(readout.includes(says), `w-mvt: the readout does not say "${says}": ${readout.slice(-120)}`);
+    if (found !== undefined) {
+      const names = await w.locator('.mv-board .mv-label').evaluateAll((ls) => ls.filter((l) => l.getClientRects().length && getComputedStyle(l).visibility !== 'hidden').map((l) => l.textContent));
+      const marked = names.filter((t) => t === 'c' || t === 'x = c').length;
+      assert(marked === found, `w-mvt marks ${marked} points c, expected ${found} (${names})`);
+    }
     let problems = await mvtLabelProblems(w);
     if (themes) {
       for (const theme of ['light', 'contrast', 'dark']) {

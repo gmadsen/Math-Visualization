@@ -183,7 +183,7 @@ export function pxSegment(board, ends, toU, style) {
 /**
  * An HTML text centred on its position, in the page's text face (the
  * figure's stylesheet sets it; JSXGraph's inline default font is cleared).
- * @param {any} board @param {string} html @param {string} cls @param {string} color
+ * @param {any} board @param {string} html @param {string} cls @param {string | (() => string)} color
  */
 export function text(board, html, cls, color) {
   return board.create('text', [0, 0, html], {

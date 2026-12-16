@@ -1,5 +1,5 @@
-// ABOUTME: The live mean value theorem figure (real-analysis w-mvt) on JSXGraph: drag a along the curve (mouse, touch,
-// ABOUTME: arrow keys) or use the slider; the tangent, readout and labels follow, laid out by the shared scene.
+// ABOUTME: The live mean value theorem figure (real-analysis w-mvt) on JSXGraph: the reader moves x along the curve
+// ABOUTME: (drag, slider, arrow keys) until its slope equals the average slope; each c is marked once it is found.
 // @ts-check
 //
 // The page loads this module (scripts/lib/topic-shell.mjs) because a widget
@@ -8,31 +8,39 @@
 
 import { JXG, STILL, accentText, clipToPlot, frameDrawer, mountAll, pxSegment, setVisible, startBoard, text, textSize, toUser, trackView, wireZoomButtons } from './board.mjs';
 import { viewContaining, zoomOf } from './layout.mjs';
-import { A_MAX, A_MIN, FNS, LABELS, LABEL_PX, PAD, RADIUS, TICK_PX, X0, X1, fmtA, homeView, meanValuePoint, readoutTeX, scene, secantSlope } from './mean-value-theorem-scene.mjs';
+import { A, B, FNS, LABELS, LABEL_PX, PAD, RADIUS, START, TICK_PX, X_MAX, X_MIN, averageSlope, fmtX, homeView, isAt, meanValuePoints, readoutTeX, scene } from './mean-value-theorem-scene.mjs';
 
 const KEY_STEP = 0.05, PAGE_STEP = 0.25;
-// From this zoom on, a and its keys move in steps ten times finer: a step of
+// From this zoom on, x and its keys move in steps ten times finer: a step of
 // 0.01 would be a visible jump.
 const FINE_ZOOM = 4;
+// Dragged this close to a point c (in x, at the opening zoom: 5 px), x takes
+// it exactly: no pixel or step of the slider is c itself.
+const CATCH = 0.025;
 
 /** @param {HTMLElement} widget */
 function mount(widget) {
   const id = widget.id;
   const host = /** @type {HTMLElement} */ (document.getElementById(`${id}-board`));
-  const slider = /** @type {HTMLInputElement} */ (document.getElementById(`${id}-a`));
+  const slider = /** @type {HTMLInputElement} */ (document.getElementById(`${id}-x`));
   const menu = /** @type {HTMLSelectElement} */ (document.getElementById(`${id}-fn`));
+  const show = /** @type {HTMLButtonElement} */ (document.getElementById(`${id}-show`));
   const out = /** @type {HTMLElement} */ (document.getElementById(`${id}-out`));
   /** @type {any} */ let board = null;
   /** @type {any} */ let glider = null;
   /** @type {Record<string, any>} */ let labels = {};
-  /** @type {ReturnType<typeof scene> | null} */ let cur = null;
-  /** @type {any[]} */ let points = [];
+  /** @type {any[]} */ let ends = [];
+  /** @type {any[]} */ let cDots = [];
   /** @type {ReturnType<typeof frameDrawer>} */ let drawFrame;
-  let key = menu.value, w = 0, h = 0, home = homeView(key), view = home;
+  /** @type {ReturnType<typeof scene>} */ let cur;
+  let key = menu.value, x = START.x, w = 0, h = 0, home = homeView(key), view = home;
+  // The points c found, by function: they stay marked when the reader comes back to it.
+  /** @type {Record<string, number[]>} */
+  const found = Object.fromEntries(Object.keys(FNS).map((k) => [k, []]));
 
   const finer = () => (zoomOf(view, home) >= FINE_ZOOM ? 10 : 1);
-  /** @param {number} a */
-  const clampA = (a) => { const n = 100 * finer(); return Math.min(A_MAX, Math.max(A_MIN, Math.round(a * n) / n)); };
+  /** @param {number} v */
+  const toStep = (v) => { const n = 100 * finer(); return Math.min(X_MAX, Math.max(X_MIN, Math.round(v * n) / n)); };
 
   /** @type {Map<string, [number, number]>} */
   const sizes = new Map();
@@ -43,107 +51,118 @@ function mount(widget) {
     sizes.set(k, size);
     return size;
   };
+  const layOut = (v = view) => scene(key, x, w, h, { measure, view: v, found: found[key] });
 
   // A new function or a new size starts a new board, at the opening view.
   function build() {
     if (board) JXG.JSXGraph.freeBoard(board);
     w = host.clientWidth; h = host.clientHeight;
     home = view = homeView(key);
-    const F = FNS[key], a0 = clampA(+slider.value);
-    cur = scene(key, a0, w, h, measure, view);
+    const F = FNS[key];
+    cur = layOut();
     board = startBoard(host, {
       bbox: cur.bbox,
-      title: widget.querySelector('.ttl')?.textContent || 'Mean value theorem',
-      description: 'The graph of f on [0, 3], the secant from 0 to 3, the tangent at the point a on the curve, and the point c where the tangent is parallel to the secant.',
+      title: widget.querySelector('.ttl')?.textContent || 'The mean value theorem',
+      description: 'The graph of f from a = 0 to b = 3, the dashed line joining its ends, whose slope is the average slope, and the line through a movable point x with the slope of the curve there.',
     });
     board.suspendUpdate();
     /** @type {(p: import('./layout.mjs').Pt) => import('./layout.mjs').Pt} */
-    const toU = (p) => toUser(/** @type {NonNullable<typeof cur>} */ (cur).bbox, w, h, p);
+    const toU = (p) => toUser(cur.bbox, w, h, p);
+    /** @param {number} at @param {number} size @param {string} fillColor @param {string} strokeColor */
+    const dot = (at, size, fillColor, strokeColor) => board.create('point', [at, F.f(at)], { ...STILL, name: '', withLabel: false, size, fillColor, strokeColor, strokeWidth: 1.5 });
     drawFrame = frameDrawer(board);
     drawFrame(cur);
-    const graph = board.create('functiongraph', [F.f, X0, X1], { ...STILL, strokeColor: 'var(--pink)', strokeWidth: 2 });
+    const graph = board.create('functiongraph', [F.f, A, B], { ...STILL, strokeColor: 'var(--pink)', strokeWidth: 2 });
     clipToPlot(board, graph, cur.plot);
-    const A = board.create('point', [X0, F.f(X0)], { ...STILL, name: '', withLabel: false, size: RADIUS.end, fillColor: 'var(--violet)', strokeColor: 'var(--violet)' });
-    const B = board.create('point', [X1, F.f(X1)], { ...STILL, name: '', withLabel: false, size: RADIUS.end, fillColor: 'var(--violet)', strokeColor: 'var(--violet)' });
-    pxSegment(board, () => cur?.secant ?? null, toU, { strokeColor: 'var(--violet)', strokeWidth: 2, dash: 2 });
-    points = [A, B];
-    // a runs on a hidden copy of the curve over [A_MIN, A_MAX], so a drag
+    ends = [A, B].map((at) => dot(at, RADIUS.end, 'var(--violet)', 'var(--violet)'));
+    // When the two slopes are equal, both lines thicken and the reader's turns green.
+    pxSegment(board, () => cur.average, toU, { strokeColor: 'var(--violet)', strokeWidth: () => (cur.matched ? 3.5 : 2), dash: 2 });
+    pxSegment(board, () => cur.slope, toU, { strokeColor: () => (cur.matched ? 'var(--green)' : 'var(--yellow)'), strokeWidth: () => (cur.matched ? 3.5 : 2) });
+    cDots = meanValuePoints(F).map((c) => dot(c, RADIUS.c, 'var(--green)', 'var(--panel)'));
+    // x runs on a hidden copy of the curve over [X_MIN, X_MAX], so a drag
     // cannot take it past the slider's range.
-    const track = board.create('functiongraph', [F.f, A_MIN, A_MAX], { ...STILL, visible: false });
-    glider = board.create('glider', [a0, F.f(a0), track], {
-      highlight: false, name: '', withLabel: false, size: RADIUS.a, fillColor: 'var(--yellow)', strokeColor: 'var(--panel)', strokeWidth: 1.5,
-      showInfobox: false,
+    const track = board.create('functiongraph', [F.f, X_MIN, X_MAX], { ...STILL, visible: false });
+    glider = board.create('glider', [x, F.f(x), track], {
+      highlight: false, name: '', withLabel: false, size: RADIUS.x, strokeColor: 'var(--panel)', strokeWidth: 1.5, showInfobox: false,
+      fillColor: () => (cur.matched ? 'var(--green)' : 'var(--yellow)'),
     });
-    // The tangent at a, clipped by the scene to the plotted rectangle; it follows a on each update.
-    pxSegment(board, () => cur?.tangent ?? null, toU, { strokeColor: 'var(--yellow)', strokeWidth: 2 });
-    const c = meanValuePoint(F);
-    if (c !== null) {
-      // The dashed stretch through c parallel to the secant.
-      pxSegment(board, () => cur?.cTangent ?? null, toU, { strokeColor: 'var(--green)', strokeWidth: 2, dash: 2 });
-      points.push(board.create('point', [c, F.f(c)], { ...STILL, name: '', withLabel: false, size: RADIUS.c, fillColor: 'var(--green)', strokeColor: 'var(--panel)', strokeWidth: 1.5 }));
-    }
-    labels = Object.fromEntries(LABELS.map((l) => [l.id, text(board, l.html, 'mv-label', accentText(l.color))]));
-    points.push(glider);
+    labels = Object.fromEntries(LABELS.map((l) => [l.id, text(board, l.html, 'mv-label',
+      l.id === 'slope' ? () => accentText(cur.matched ? 'green' : l.color) : accentText(l.color))]));
     board.unsuspendUpdate();
     wireGlider();
     update();
     trackView(board, { w, h, pad: PAD, home }, (v) => {
       view = v;
-      const a = clampA(glider.X()); // zoomed out, a goes back to whole steps
-      glider.moveTo([a, F.f(a)]);
+      if (!cur.matched) x = toStep(x); // zoomed out, x goes back to whole steps
       update();
-      drawFrame(/** @type {NonNullable<typeof cur>} */ (cur));
-      return /** @type {NonNullable<typeof cur>} */ (cur).bbox;
+      drawFrame(cur);
+      return cur.bbox;
     });
   }
 
+  // Draws the figure at x.
   function update() {
-    const a = clampA(glider.X());
-    cur = scene(key, a, w, h, measure, view);
-    const s = cur;
+    const F = FNS[key];
+    glider.moveTo([x, F.f(x)]);
+    cur = layOut();
     for (const l of LABELS) {
-      const placed = s.labels.find((p) => p.id === l.id && p.ok);
+      const placed = cur.labels.find((p) => p.id === l.id && p.ok);
       setVisible(labels[l.id], !!placed);
-      if (placed) labels[l.id].setCoords(...toUser(s.bbox, w, h, [placed.cx, placed.cy]));
+      if (placed) labels[l.id].setCoords(...toUser(cur.bbox, w, h, [placed.cx, placed.cy]));
     }
-    for (const p of points) setVisible(p, s.inPlot(s.px(p.X(), p.Y())));
+    const shown = (/** @type {any} */ p) => cur.inPlot(cur.px(p.X(), p.Y()));
+    for (const p of [...ends, glider]) setVisible(p, shown(p));
+    for (const p of cDots) setVisible(p, found[key].some((c) => Math.abs(c - p.X()) < 1e-6) && shown(p));
     slider.step = String(0.01 / finer());
-    slider.value = String(a);
+    slider.value = String(x);
     const node = glider.rendNode;
-    node.setAttribute('aria-valuenow', String(a));
-    node.setAttribute('aria-valuetext', `a = ${fmtA(a)}, tangent slope ${FNS[key].df(a).toFixed(3)}, secant slope ${secantSlope(FNS[key]).toFixed(3)}`);
-    const tex = readoutTeX(key, a);
+    node.setAttribute('aria-valuenow', fmtX(x));
+    node.setAttribute('aria-valuetext', `x = ${fmtX(x)}, slope ${F.df(x).toFixed(3)}, average slope ${averageSlope(F).toFixed(3)}${cur.matched ? ', equal' : ''}`);
+    const tex = readoutTeX(key, x, found[key]);
     const setMath = /** @type {any} */ (globalThis).setMathHTML;
     if (typeof setMath === 'function') setMath(out, tex); else out.textContent = tex;
     board.update();
   }
 
-  /** @param {number} a */
-  function moveTo(a) {
-    a = clampA(a);
-    glider.moveTo([a, FNS[key].f(a)]);
+  /**
+   * Moves x to `to`, stopping at a point c on the way: one within `reach` of
+   * `to`, or, for a single step of the keys or the slider, one it would pass.
+   * @param {number} to @param {{ reach?: number, shown?: boolean }} [how]  `shown`: the figure moved x, not the reader
+   */
+  function moveTo(to, { reach = 1e-6, shown = false } = {}) {
+    const from = x, oneStep = Math.abs(to - from) <= KEY_STEP / finer() + 1e-9;
+    const c = meanValuePoints(FNS[key]).find((p) => Math.abs(to - p) <= reach || (oneStep && reach < 1e-3 && !isAt(from, p) && (from - p) * (to - p) < 0));
+    x = c ?? toStep(to);
+    if (c !== undefined && !found[key].some((p) => isAt(p, c))) {
+      found[key] = [...found[key], c].sort((p, q) => p - q);
+      if (!shown && found[key].length === 1) {
+        widget.dispatchEvent(new CustomEvent('mv:outcome', {
+          bubbles: true, detail: { kind: 'goal', widget: id, item: `${id}#${Object.keys(FNS).indexOf(key) + 1}`, outcome: 'met' },
+        }));
+      }
+    }
     update();
-    // Zoomed in, the slider and the keys can take a out of view: follow it.
-    const follow = viewContaining(view, [a, FNS[key].f(a)]);
-    if (follow !== view) board.setBoundingBox(scene(key, a, w, h, measure, follow).bbox, false, 'update');
+    // Zoomed in, the slider and the keys can take x out of view: follow it.
+    const follow = viewContaining(view, [x, FNS[key].f(x)]);
+    if (follow !== view) board.setBoundingBox(layOut(follow).bbox, false, 'update');
   }
 
   function wireGlider() {
-    glider.on('drag', () => moveTo(glider.X()));
+    glider.on('drag', () => moveTo(glider.X(), { reach: CATCH / Math.max(1, zoomOf(view, home)) }));
     const node = glider.rendNode;
     // JSXGraph cancels the press's default action, which is what would focus the point for the arrow keys.
     glider.on('down', () => node.focus({ preventScroll: true }));
     // JSXGraph leaves a point out of the tab order while its own keyboard handling is off.
     node.setAttribute('tabindex', '0');
     node.setAttribute('role', 'slider');
-    node.setAttribute('aria-label', 'point a on the curve');
-    node.setAttribute('aria-valuemin', String(A_MIN));
-    node.setAttribute('aria-valuemax', String(A_MAX));
+    node.setAttribute('aria-label', 'point x on the curve');
+    node.setAttribute('aria-valuemin', String(X_MIN));
+    node.setAttribute('aria-valuemax', String(X_MAX));
     node.style.cursor = 'grab';
     node.addEventListener('keydown', (/** @type {KeyboardEvent} */ e) => {
-      const a = glider.X(), step = KEY_STEP / finer(), page = PAGE_STEP / finer();
-      const next = { ArrowRight: a + step, ArrowUp: a + step, ArrowLeft: a - step, ArrowDown: a - step,
-        PageUp: a + page, PageDown: a - page, Home: A_MIN, End: A_MAX }[e.key];
+      const step = KEY_STEP / finer(), page = PAGE_STEP / finer();
+      const next = { ArrowRight: x + step, ArrowUp: x + step, ArrowLeft: x - step, ArrowDown: x - step,
+        PageUp: x + page, PageDown: x - page, Home: X_MIN, End: X_MAX }[e.key];
       if (next === undefined) return;
       e.preventDefault();
       moveTo(next);
@@ -154,16 +173,22 @@ function mount(widget) {
   }
 
   wireZoomButtons(widget, () => board, () => {
-    const a = glider.X(), fa = FNS[key].f(a);
-    return cur?.inPlot(cur.px(a, fa)) ? [a, fa] : null;
+    const at = /** @type {import('./layout.mjs').Pt} */ ([x, FNS[key].f(x)]);
+    return cur.inPlot(cur.px(...at)) ? at : null;
   });
   slider.addEventListener('input', () => moveTo(+slider.value));
-  menu.addEventListener('change', () => { key = menu.value; build(); });
+  show.addEventListener('click', () => {
+    const cs = meanValuePoints(FNS[key]);
+    // The first not found yet; with all found, the one after x.
+    const next = cs.find((c) => !found[key].some((p) => isAt(p, c))) ?? cs.find((c) => c > x + 1e-6) ?? cs[0];
+    moveTo(next, { shown: true });
+  });
+  menu.addEventListener('change', () => { key = menu.value; x = START.x; build(); });
   new ResizeObserver(() => {
     if (board && (host.clientWidth !== w || host.clientHeight !== h)) build();
   }).observe(host);
   // Labels were measured in whatever face had loaded; measure again once the page's fonts are in.
-  document.fonts?.ready.then(() => { sizes.clear(); update(); if (cur) drawFrame(cur); });
+  document.fonts?.ready.then(() => { sizes.clear(); update(); drawFrame(cur); });
 
   build();
 }

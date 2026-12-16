@@ -1,7 +1,9 @@
-// ABOUTME: The mean value theorem figure (real-analysis w-mvt) as data: the three functions on [0, 3], the secant,
-// ABOUTME: the point c, the readout, and the picture at one a laid out in pixels, for its static form and its live one.
+// ABOUTME: The mean value theorem figure (real-analysis w-mvt) as data: the functions on [a, b] = [0, 3], the average
+// ABOUTME: slope, every c with that slope, the readout, and the picture at one x in pixels, static form and live alike.
 // @ts-check
 //
+// The reader moves x until the slope there equals the average slope, so the
+// picture marks a point c only once it is in `found`.
 // No DOM and no library, so the build draws the static form from scene() and
 // the live figure (mean-value-theorem.mjs) takes its frame, tick numbers and
 // label places from the same call; the two cannot disagree about where a
@@ -11,65 +13,71 @@ import { clipLine, clipSegment, boxAt, placeLabels, plotFrame, aroundPoint, alon
 
 /** @typedef {import('./layout.mjs').Pt} Pt */
 /** @typedef {import('./layout.mjs').Box} Box */
+/** @typedef {import('./layout.mjs').View} View */
 /**
  * @typedef {object} Fn
  * @property {(x: number) => number} f
  * @property {(x: number) => number} df
  * @property {string} tex   f(x) in TeX
- * @property {string} dtex  f′(x) in TeX
+ * @property {[number, number]} [y]  the heights the figure opens on, where the curve's own range is too tight for labels
  */
-
-/** @type {Record<string, Fn>} */
-export const FNS = {
-  sin: { f: (x) => Math.sin(x), df: (x) => Math.cos(x), tex: '\\sin x', dtex: '\\cos x' },
-  poly: { f: (x) => x * x * x / 6 - x, df: (x) => x * x / 2 - 1, tex: '\\tfrac{x^3}{6} - x', dtex: '\\tfrac{x^2}{2} - 1' },
-  exp: { f: (x) => Math.exp(x / 2) - 1, df: (x) => 0.5 * Math.exp(x / 2), tex: 'e^{x/2} - 1', dtex: '\\tfrac12 e^{x/2}' },
-};
-export const X0 = 0, X1 = 3, A_MIN = 0.1, A_MAX = 2.9;
-/** The state the figure opens in. */
-export const START = { key: 'poly', a: 1.2 };
-
-/** @param {Fn} F */
-export function secantSlope(F) { return (F.f(X1) - F.f(X0)) / (X1 - X0); }
 
 /**
- * The first c in (0, 3) with f′(c) equal to the secant slope, or null: a
- * sign change of f′ − slope found on 400 steps, then bisected, so that a
- * reader who zooms in still finds the two lines parallel.
- * @param {Fn} F @returns {number | null}
+ * In menu order. The second has two points c: the theorem promises at least
+ * one, and the others would suggest exactly one.
+ * @type {Record<string, Fn>}
  */
-export function meanValuePoint(F) {
-  const s = secantSlope(F);
-  let prev = F.df(X0) - s;
+export const FNS = {
+  poly: { f: (x) => x * x * x / 6 - x, df: (x) => x * x / 2 - 1, tex: '\\tfrac{x^3}{6} - x' },
+  cubic: { f: (x) => x * x * x - 4.5 * x * x + 5 * x, df: (x) => 3 * x * x - 9 * x + 5, tex: 'x^3 - \\tfrac{9}{2}x^2 + 5x', y: [-1.5, 3] },
+  sin: { f: (x) => Math.sin(x), df: (x) => Math.cos(x), tex: '\\sin x' },
+  exp: { f: (x) => Math.exp(x / 2) - 1, df: (x) => 0.5 * Math.exp(x / 2), tex: 'e^{x/2} - 1' },
+};
+/** The ends a and b of the interval, and the range of the point the reader moves. */
+export const A = 0, B = 3, X_MIN = 0.1, X_MAX = 2.9;
+/** The state the figure opens in: away from c, with visibly different slopes. */
+export const START = { key: 'poly', x: 0.6 };
+
+/** (f(b) − f(a)) / (b − a). @param {Fn} F */
+export function averageSlope(F) { return (F.f(B) - F.f(A)) / (B - A); }
+
+/**
+ * Every c in (a, b) with f′(c) equal to the average slope: the sign changes
+ * of f′ − slope over 400 steps, each bisected.
+ * @param {Fn} F @returns {number[]}
+ */
+export function meanValuePoints(F) {
+  const s = averageSlope(F), step = (B - A) / 400;
+  const g = (/** @type {number} */ x) => F.df(x) - s;
+  const out = [];
   for (let i = 1; i <= 400; i++) {
-    const x = X0 + (X1 - X0) * i / 400, cur = F.df(x) - s;
-    if (prev * cur <= 0) {
-      let lo = x - (X1 - X0) / 400, hi = x;
-      for (let k = 0; k < 40; k++) { const m = (lo + hi) / 2; if ((F.df(m) - s) * cur > 0) hi = m; else lo = m; }
-      return (lo + hi) / 2;
-    }
-    prev = cur;
+    let lo = A + (i - 1) * step, hi = A + i * step;
+    if (g(lo) * g(hi) >= 0) continue;
+    for (let k = 0; k < 45; k++) { const m = (lo + hi) / 2; if (g(m) * g(hi) > 0) hi = m; else lo = m; }
+    out.push((lo + hi) / 2);
   }
-  return null;
+  return out;
 }
 
-/** @param {number} v */
-const fmt4 = (v) => v.toFixed(4);
-/** a to two decimals, or three when it has a third (a zoomed-in figure moves a in finer steps). @param {number} a */
-export const fmtA = (a) => a.toFixed(Math.abs(a * 100 - Math.round(a * 100)) < 1e-6 ? 2 : 3);
+/** Whether x is the point c (a match is set exactly, never by rounding). @param {number} x @param {number} c */
+export const isAt = (x, c) => Math.abs(x - c) < 1e-9;
+
+/** x to two decimals, or three when it has more (at a point c, or zoomed in). @param {number} x */
+export const fmtX = (x) => x.toFixed(Math.abs(x * 100 - Math.round(x * 100)) < 1e-6 ? 2 : 3);
 
 /**
- * The readout at (key, a), as lines of text with $…$ maths.
- * @param {string} key @param {number} a
+ * The readout: the two slopes, and whether they are equal.
+ * @param {string} key @param {number} x @param {number[]} found  the points c found so far
  */
-export function readoutTeX(key, a) {
-  const F = FNS[key], c = meanValuePoint(F);
+export function readoutTeX(key, x, found = []) {
+  const F = FNS[key], cs = meanValuePoints(F), left = cs.length - found.length;
+  const here = cs.some((c) => isAt(x, c)), d = F.df(x) - averageSlope(F);
+  const verdict = !here ? `Not equal: the slope at $x$ is too ${d > 0 ? 'large' : 'small'}.`
+    : `Equal, so $c = x$ is a point the theorem promises.${left > 0 ? ' This curve has another.' : cs.length > 1 ? ' You have found both.' : ''}`;
   return [
-    `$f(x) = ${F.tex}$, so $f'(x) = ${F.dtex}$.`,
-    `Tangent slope at $a = ${fmtA(a)}$: $f'(a) = ${fmt4(F.df(a))}$.`,
-    `Secant slope: $(f(3) - f(0))/3 = ${fmt4(secantSlope(F))}$.`,
-    c === null ? 'MVT: no $c$ found in the scan.'
-      : `MVT: some $c \\in (0, 3)$ has $f'(c)$ equal to it; here $c \\approx ${c.toFixed(3)}$.`,
+    `Slope at $x ${here ? '\\approx' : '='} ${fmtX(x)}$: $${F.df(x).toFixed(3)}$`,
+    `Average slope from $a$ to $b$: $${averageSlope(F).toFixed(3)}$`,
+    verdict,
   ].join('\n');
 }
 
@@ -80,7 +88,7 @@ export function optionTeX(key) { return `$f(x) = ${FNS[key].tex}$`; }
 // margins hold the tick numbers, "−1.02" the widest when zoomed in.
 export const PAD = { left: 48, right: 12, top: 10, bottom: 28 };
 export const LABEL_PX = 13, TICK_PX = 12;
-export const RADIUS = { a: 6, c: 4.5, end: 4 };
+export const RADIUS = { x: 6, c: 4.5, end: 4 };
 
 /**
  * A label's size before a browser has measured it: generous for the text
@@ -95,87 +103,88 @@ export function estimateSize(text, px) {
 function dataRange(F) {
   let lo = -1.6, hi = 1.6;
   for (let i = 0; i <= 60; i++) {
-    const v = F.f(X0 + (X1 - X0) * i / 60);
+    const v = F.f(A + (B - A) * i / 60);
     lo = Math.min(lo, v - 0.25); hi = Math.max(hi, v + 0.25);
   }
   return [lo, hi];
 }
 
 /** The ranges the figure opens with for function `key`. @param {string} key @returns {import('./layout.mjs').View} */
-export function homeView(key) { return { x: [X0, X1], y: dataRange(FNS[key]) }; }
+export function homeView(key) { return { x: [A, B], y: FNS[key].y ?? dataRange(FNS[key]) }; }
 
 /**
- * The text of each label, and how it is drawn (`html`; a and c are italic).
- * Order is placement order: a label placed later gives way to one before it.
+ * The text of each label, and how it is drawn. Order is placement order: a
+ * label placed later gives way to one before it. x becomes "x = c" at a point
+ * c; c1 and c2 are points c found earlier (no function here has three).
  */
 export const LABELS = [
-  { id: 'a', text: 'a', html: '<i>a</i>', color: 'yellow' },
-  { id: 'tangent', text: 'tangent at a', html: 'tangent at <i>a</i>', color: 'yellow' },
-  { id: 'c', text: 'c', html: '<i>c</i>', color: 'green' },
-  { id: 'secant', text: 'secant', html: 'secant', color: 'violet' },
+  { id: 'x', text: 'x', html: '<i>x</i>', color: 'yellow' },
+  { id: 'xc', text: 'x = c', html: '<i>x</i> = <i>c</i>', color: 'green' },
+  { id: 'a', text: 'a', html: '<i>a</i>', color: 'violet' },
+  { id: 'b', text: 'b', html: '<i>b</i>', color: 'violet' },
+  { id: 'c1', text: 'c', html: '<i>c</i>', color: 'green' },
+  { id: 'c2', text: 'c', html: '<i>c</i>', color: 'green' },
+  { id: 'slope', text: 'slope at x', html: 'slope at <i>x</i>', color: 'yellow' },
+  { id: 'average', text: 'average slope', html: 'average slope', color: 'violet' },
 ];
 
 /**
- * The picture for function `key` with the point at `a`, in a w×h px frame.
- * `measure(text, px)` gives a label's size; the default estimates it.
+ * The picture for function `key` with the reader's point at `x`, in a w×h px
+ * frame. `measure(text, px)` gives a label's size; the default estimates it.
  * `view` is the part of the plane shown. Lines are cut to it; a label is left
  * out when what it names is out of view, and has ok: false when it has no
  * clear place, which happens only away from the opening view.
- * @param {string} key @param {number} a @param {number} w @param {number} h
- * @param {(text: string, px: number) => [number, number]} [measure]
- * @param {import('./layout.mjs').View} [view]
+ * @param {string} key @param {number} x @param {number} w @param {number} h
+ * @param {{ measure?: (text: string, px: number) => [number, number], view?: View, found?: number[] }} [opts]
  */
-export function scene(key, a, w, h, measure = estimateSize, view = homeView(key)) {
+export function scene(key, x, w, h, { measure = estimateSize, view = homeView(key), found = [] } = {}) {
   const F = FNS[key];
   const frame = plotFrame({ w, h, pad: PAD, ...view, tickPx: TICK_PX, measure });
   const { plot, px, kx, ky } = frame;
 
   /** @type {Pt[]} */
   const curve = [];
-  const c0 = Math.max(X0, view.x[0]), c1 = Math.min(X1, view.x[1]);
-  for (let i = 0; i <= 120; i++) { const x = c0 + (c1 - c0) * i / 120; curve.push(px(x, F.f(x))); }
-  const s = secantSlope(F), c = meanValuePoint(F);
-  const A = px(X0, F.f(X0)), B = px(X1, F.f(X1)), P = px(a, F.f(a));
+  const c0 = Math.max(A, view.x[0]), c1 = Math.min(B, view.x[1]);
+  for (let i = 0; i <= 120; i++) { const t = c0 + (c1 - c0) * i / 120; curve.push(px(t, F.f(t))); }
+  const pA = px(A, F.f(A)), pB = px(B, F.f(B)), P = px(x, F.f(x));
+  const matched = found.some((c) => isAt(x, c));
+  const cPoints = found.map((c) => px(c, F.f(c)));
   /** Whether a point is in the plotted rectangle, its edge included. @param {Pt} p */
-  const inPlot = ([x, y]) => x >= plot.x - 0.5 && y >= plot.y - 0.5 && x <= plot.x + plot.w + 0.5 && y <= plot.y + plot.h + 0.5;
-  // Direction of slope m in pixels (y grows downwards).
-  /** @type {(m: number) => Pt} */
-  const dir = (m) => { const v = [kx, -m * ky], n = Math.hypot(v[0], v[1]); return [v[0] / n, v[1] / n]; };
+  const inPlot = ([u, v]) => u >= plot.x - 0.5 && v >= plot.y - 0.5 && u <= plot.x + plot.w + 0.5 && v <= plot.y + plot.h + 0.5;
   // Lines stay inside the plotted rectangle, so none reaches a tick number.
-  const tangent = clipLine(P, dir(F.df(a)), plot), secant = clipSegment(A, B, plot);
-  const C = c === null ? null : px(c, F.f(c));
-  // A short stretch of the tangent at c, drawn dashed: it is parallel to the secant.
-  /** @type {[Pt, Pt] | null} */
-  const cTangent = C && (() => { const d = dir(s), r = Math.min(60, w / 10); return clipSegment([C[0] - r * d[0], C[1] - r * d[1]], [C[0] + r * d[0], C[1] + r * d[1]], plot); })();
+  // The slope is turned into a pixel direction (y grows downwards).
+  const slope = clipLine(P, [kx, -F.df(x) * ky], plot), average = clipSegment(pA, pB, plot);
 
   /** @type {Pt[][]} */
   const lines = [curve, ...frame.spines, ...frame.ticks];
-  if (secant) lines.push(secant);
-  if (frame.zero) lines.push(frame.zero);
-  if (tangent) lines.push(tangent);
-  if (cTangent) lines.push(cTangent);
+  for (const l of [average, frame.zero, slope]) if (l) lines.push(l);
   /** @type {(p: Pt, r: number) => Box} */
   const disc = (p, r) => boxAt(p[0], p[1], 2 * r + 2, 2 * r + 2);
-  const boxes = [...frame.tickLabels.map((t) => t.box), disc(A, RADIUS.end), disc(B, RADIUS.end), disc(P, RADIUS.a), ...(C ? [disc(C, RADIUS.c)] : [])];
+  const boxes = [...frame.tickLabels.map((t) => t.box), disc(pA, RADIUS.end), disc(pB, RADIUS.end), disc(P, RADIUS.x), ...cPoints.map((p) => disc(p, RADIUS.c))];
 
   // Along a line, far from the point the line is drawn through first: near
-  // it the tangent runs into the curve.
+  // it the line of the slope runs into the curve.
   const ALONG = [0.88, 0.12, 0.75, 0.25, 0.94, 0.06, 0.62, 0.38, 0.5, 0.81, 0.19, 0.69, 0.31, 0.56, 0.44, 0.97, 0.03];
+  const near = (/** @type {Pt | null} */ p, /** @type {number} */ r) => (/** @type {number} */ lw, /** @type {number} */ lh) => (p && inPlot(p) ? aroundPoint(p, r, lw, lh) : []);
+  const along = (/** @type {[Pt, Pt] | null} */ l, /** @type {number[]} */ at) => (/** @type {number} */ lw, /** @type {number} */ lh) =>
+    (l ? [4, 10, 18].flatMap((gap) => alongSegment(l[0], l[1], lw, lh, gap, at)) : []);
+  const earlier = cPoints.filter((_, i) => !isAt(x, found[i]));
+  /** @type {Record<string, (lw: number, lh: number) => Pt[]>} */
+  const places = {
+    x: near(matched ? null : P, RADIUS.x), xc: near(matched ? P : null, RADIUS.x),
+    a: near(pA, RADIUS.end), b: near(pB, RADIUS.end),
+    c1: near(earlier[0] ?? null, RADIUS.c), c2: near(earlier[1] ?? null, RADIUS.c),
+    slope: along(slope, ALONG), average: along(average, [0.5, 0.35, 0.65, 0.2, 0.8, 0.1, 0.9]),
+  };
   const requests = LABELS.flatMap((l) => {
-    const [lw, lh] = measure(l.text, LABEL_PX);
-    /** @type {Pt[]} */
-    let candidates = [];
-    if (l.id === 'a') { if (!inPlot(P)) return []; candidates = aroundPoint(P, RADIUS.a, lw, lh); }
-    else if (l.id === 'c') { if (!C || !inPlot(C)) return []; candidates = aroundPoint(C, RADIUS.c, lw, lh); }
-    else if (l.id === 'tangent') { if (!tangent) return []; candidates = [4, 10, 18].flatMap((gap) => alongSegment(tangent[0], tangent[1], lw, lh, gap, ALONG)); }
-    else { if (!secant) return []; candidates = alongSegment(secant[0], secant[1], lw, lh, 4, [0.5, 0.35, 0.65, 0.2, 0.8, 0.1, 0.9]); }
-    return [{ id: l.id, w: lw, h: lh, candidates }];
+    const [lw, lh] = measure(l.text, LABEL_PX), candidates = places[l.id](lw, lh);
+    return candidates.length ? [{ id: l.id, w: lw, h: lh, candidates }] : [];
   });
   const placed = placeLabels({ frame: { x: 0, y: 0, w, h }, prefer: plot, lines, boxes, labels: requests });
   const labels = LABELS.filter((l) => placed[l.id]).map((l) => ({ ...l, ...placed[l.id] }));
 
   return {
     w, h, bbox: frame.bbox, plot, px, spines: frame.spines, ticks: frame.ticks, zero: frame.zero, tickLabels: frame.tickLabels,
-    inPlot, curve, secant, ends: [A, B], tangent, point: P, c, cPoint: C, cTangent, labels,
+    inPlot, curve, average, ends: [pA, pB], slope, point: P, matched, cPoints, labels,
   };
 }
