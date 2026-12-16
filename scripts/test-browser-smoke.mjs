@@ -870,7 +870,8 @@ async function phoneBarCheck(page) {
   assert(await panel.isHidden(), 'Escape did not close the "more" panel');
   assert(await more.evaluate((b) => b === document.activeElement), 'focus did not return to "more" when its panel closed');
   await more.tap();
-  await page.touchscreen.tap(8, 600);
+  const open = await panel.boundingBox();
+  await page.touchscreen.tap(8, open.y + open.height + 40);
   await page.waitForTimeout(100);
   assert(await panel.isHidden(), 'a tap outside did not close the "more" panel');
 }
