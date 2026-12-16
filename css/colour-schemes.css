@@ -1,0 +1,126 @@
+/* ABOUTME: The reader's colour schemes (Display menu → Colours): each restates the palette and role tokens for the
+ * ABOUTME: dark and the light theme under <html data-scheme>, set before paint by js/display-prefs.js.
+ *
+ * The default scheme has no attribute and no rules here: its colours are the
+ * :root palette (css/topic.css), the role tokens (css/notebook.css) and the
+ * light values (css/theme-light.css), untouched. A scheme only restates those
+ * tokens; it never styles a selector, so every page, widget and figure that
+ * paints with var(--…) follows it, live.
+ *
+ * Selectors: html[data-scheme="x"]:not([data-theme]) is the dark theme and
+ * html[data-scheme="x"][data-theme="light"] the light one. Both out-specify
+ * the theme blocks (0,1,1), whatever the load order; the high-contrast theme
+ * (data-theme="contrast") matches neither, so it keeps its own colours under
+ * every scheme. Screen only: print.css sets its own paper palette.
+ *
+ * Prose names the accents ("the yellow curve", "pink", "green dashed", in
+ * hundreds of sentences), so every scheme keeps each accent the colour its
+ * token is named for; scripts/test-colour-schemes.mjs checks hue bands and the
+ * contrast of every text/background pair.
+ */
+
+@media screen {
+
+/* ----- Paper: warm brown-black at night, sepia by day. Lower blue light and
+ * glare for long reading; accents are the same hues, warmed and softened. */
+html[data-scheme="paper"]:not([data-theme]) {
+  --bg: #16120e; --panel: #1e1913; --panel2: #282119;
+  --ink: #ede4d3; --mute: #a99d89; --line: #3b3228;
+  --yellow: #f0c65a; --blue: #72b4d4; --green: #9dc46c; --pink: #ee8ba2;
+  --violet: #c6a6de; --cyan: #84d3c4; --orange: #ec9c58;
+  --heading: #fff8ea;
+  --inset: #0f0c09;
+  --code-bg: #0f0c09; --code-ink: #f0c987;
+  --readout-ink: #d9cdb8;
+  --hover: #342b21;
+  --note-ink: #e2d6ee; --note-bg: #211a26;
+  --ok-ink: #dcebc8;   --ok-bg: #1c2215;
+  --bad-ink: #f4d3c9;  --bad-bg: #2a1a16;
+  --lede-ink: #e6dcc9;
+  --green-soft: #a8de80; --pink-soft: #ffb3c3; --yellow-soft: #ffe08a;
+  --tint-yellow: #2b2316; --tint-yellow-line: #4d3c1f;
+  --tint-blue: #1a2026;   --tint-blue-line: #2c3a47;
+  --tint-violet: #241b28; --tint-violet-line: #3d2c47;
+  --tint-green-line: #2f4a20;
+  --tint-pink-line: #4d2a2a;
+  --tint-neutral: #221c16;
+  --sunken: rgba(0, 0, 0, 0.25);
+  --hairline: rgba(255, 240, 220, 0.07);
+}
+html[data-scheme="paper"][data-theme="light"] {
+  --bg: #f3ead6; --panel: #faf4e5; --panel2: #ebe0c7;
+  --ink: #2a2016; --mute: #6b5a45; --line: #d2c3a2;
+  --yellow: #8a6500; --blue: #1c6890; --green: #3b7623; --pink: #b5325c;
+  --violet: #7d55bb; --cyan: #0b6b74; --orange: #a64b12;
+  --heading: #1a120a;
+  --inset: #ebe0c7;
+  --code-bg: #e8dcc0; --code-ink: #7a4e00;
+  --readout-ink: #2a2016;
+  --hover: #e3d6b8;
+  --note-ink: #3d2f55; --note-bg: #efe5ee;
+  --ok-ink: #26401a;   --ok-bg: #e6edd5;
+  --bad-ink: #66281a;  --bad-bg: #f6e2d6;
+  --lede-ink: #2a2016;
+  --green-soft: #2f5f1a; --pink-soft: #9a2a4c; --yellow-soft: #6e5000;
+  --tint-yellow: #f3e3b8; --tint-yellow-line: #d9c07a;
+  --tint-blue: #e0e6e6;   --tint-blue-line: #a9bcc6;
+  --tint-violet: #ece0ea; --tint-violet-line: #c5b0d5;
+  --tint-green-line: #a8c690;
+  --tint-pink-line: #e0aeb0;
+  --tint-neutral: #e8dec8;
+  --sunken: rgba(42, 32, 22, 0.06);
+  --hairline: rgba(42, 32, 22, 0.11);
+}
+
+/* ----- Graphite: the default's accents on true neutral greys, no navy or
+ * cream cast, for readers who find a tinted ground distracting. */
+html[data-scheme="graphite"]:not([data-theme]) {
+  --bg: #141414; --panel: #1c1c1c; --panel2: #262626;
+  --ink: #e6e6e6; --mute: #a3a3a3; --line: #363636;
+  --pink: #ee8aa6;
+  --inset: #0b0b0b;
+  --code-bg: #0b0b0b;
+  --readout-ink: #d2d2d2;
+  --hover: #303030;
+  --note-bg: #1d1b22; --ok-bg: #19201a; --bad-bg: #251b19;
+  --lede-ink: #e0e0e0;
+  --tint-yellow: #27231a; --tint-yellow-line: #463a20;
+  --tint-blue: #1b1f25;   --tint-blue-line: #2d3745;
+  --tint-violet: #221d27; --tint-violet-line: #3a2e46;
+  --tint-neutral: #202020;
+  --sunken: rgba(0, 0, 0, 0.25);
+}
+html[data-scheme="graphite"][data-theme="light"] {
+  --bg: #ededed; --panel: #f8f8f8; --panel2: #e2e2e2;
+  --ink: #1b1b1b; --mute: #5c5c5c; --line: #c8c8c8;
+  --blue: #2368b8;
+  --heading: #0a0a0a;
+  --inset: #e4e4e4;
+  --code-bg: #e6e6e6;
+  --readout-ink: #1b1b1b;
+  --hover: #d9d9d9;
+  --note-bg: #eae7f2; --ok-bg: #e5efe2; --bad-bg: #f5e6e2;
+  --lede-ink: #1b1b1b;
+  --tint-yellow: #f1e9d2; --tint-blue: #e0e6ee; --tint-violet: #e9e4f1;
+  --tint-neutral: #e0e0e0;
+  --sunken: rgba(0, 0, 0, 0.05);
+  --hairline: rgba(0, 0, 0, 0.10);
+}
+
+/* ----- Colour-blind friendly: the default grounds with accents after Okabe
+ * and Ito's palette, the usual reference for red-green and blue-yellow
+ * deficiencies. Each accent keeps its name's hue but they are spread in
+ * lightness as well, so pairs that a deficiency collapses to one hue (green
+ * and pink, blue and violet, yellow and orange) still differ. */
+html[data-scheme="distinct"]:not([data-theme]) {
+  --yellow: #f0e442; --blue: #4a90e8; --green: #1fbf8f; --pink: #f08cc8;
+  --violet: #b49cff; --cyan: #78e6f5; --orange: #d98400;
+  --green-soft: #74e3bd; --pink-soft: #ffb8e2; --yellow-soft: #f6ec7a;
+}
+html[data-scheme="distinct"][data-theme="light"] {
+  --yellow: #978500; --blue: #2f5fe0; --green: #1d7a58; --pink: #d63277;
+  --violet: #8a68d4; --cyan: #0b8ba0; --orange: #b84a00;
+  --green-soft: #00664a; --pink-soft: #9a2f68; --yellow-soft: #6b5c00;
+}
+
+}

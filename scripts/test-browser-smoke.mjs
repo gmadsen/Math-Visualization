@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // ABOUTME: Real-browser (Playwright: Firefox by default, or Chromium) smoke test over a curated sample of topic + meta pages.
 // ABOUTME: Asserts no JS/console/network errors, KaTeX + sidetoc rendered, widgets react to real input, quizzes persist mastery,
-// ABOUTME: and no text is unreadable in the dark, light or high-contrast theme.
+// ABOUTME: and no text is unreadable in the dark, light or high-contrast theme (sampled pages: in every colour scheme too).
 //
 // Why this exists: every other gate in the rebuild chain is static or jsdom,
 // which cannot see CSS, layout, or real pointer/keyboard interaction. This
@@ -24,7 +24,9 @@
 // and the high-contrast theme. There is no exemption list: text that should
 // not be measured (hidden, screen-reader-only, separator glyphs) is excluded
 // by the check's own documented rules. Sampled pages are checked at load and
-// again after their widget interactions, because widgets redraw.
+// again after their widget interactions, because widgets redraw. Sampled pages
+// are also checked at load in each colour scheme (css/colour-schemes.css),
+// dark and light; high contrast ignores the scheme, so it is checked once.
 //
 // The reader's browser is desktop Firefox, so Firefox is the default and the
 // browser a reader-visible change is checked in. `--browser chromium` runs the
@@ -1166,13 +1168,19 @@ async function commonChecks(page, { topic, katex }) {
 // light and high-contrast (as the toggle does). Any text
 // scripts/lib/contrast-check.mjs finds unreadable, in any theme, fails.
 const THEMES = ['dark', 'light', 'contrast'];
+// The reader's colour schemes besides the default, read from the stylesheet
+// so a new scheme is checked without editing this file.
+const SCHEMES = [...new Set([...readFileSync(join(repoRoot, 'css', 'colour-schemes.css'), 'utf8')
+  .matchAll(/html\[data-scheme="([\w-]+)"\]/g)].map((m) => m[1]))];
 // Each theme swap restyles the whole page (about a second on the largest), so
 // the swap back to dark is skipped when nothing else runs on the page.
-async function themeChecks(page, when, { restore }) {
+async function themeChecks(page, when, { restore, schemes }) {
   // Theme swaps animate colours (theme-light.css transitions), so transitions
   // are switched off in the same style change as the swap itself: one restyle,
   // not two (emulating reduced motion would cost a whole extra restyle).
-  const setTheme = (mode) => page.evaluate((m) => {
+  // A scheme ('default' or one of SCHEMES) is set in the same evaluate, so a
+  // theme and scheme swap together cost one restyle.
+  const setTheme = (mode, scheme) => page.evaluate(([m, sc]) => {
     if (!document.getElementById('mv-smoke-no-transitions')) {
       const st = document.createElement('style');
       st.id = 'mv-smoke-no-transitions';
@@ -1182,23 +1190,37 @@ async function themeChecks(page, when, { restore }) {
     if (window.MVTheme) window.MVTheme.set(m);
     else if (m === 'dark') document.documentElement.removeAttribute('data-theme');
     else document.documentElement.setAttribute('data-theme', m);
-  }, mode);
+    if (sc && window.MVDisplay) window.MVDisplay.setScheme(sc);
+  }, [mode, scheme || null]);
   const isDark = () => page.evaluate(() => (document.documentElement.getAttribute('data-theme') || 'dark') === 'dark');
   const problems = [];
   // Text the check could not judge (over a canvas it cannot read, or canvas
   // text painted with a gradient) fails the page too: unknown is not readable.
   // It does not depend on the theme, so each is reported once.
   const unjudged = new Map();
-  for (const theme of THEMES) {
-    // Dark is the default, so it is usually checked with no restyle at all.
-    if (theme !== 'dark' || !(await isDark())) await setTheme(theme);
+  const check = async (label) => {
     const report = await readabilityReport(page);
     for (const u of report.unjudged) unjudged.set(`${u.sel}|${u.text}`, u);
     const hits = report.hits;
-    if (!hits.length) continue;
-    problems.push(`${hits.length} text element(s) unreadable in the ${theme} theme ${when}:\n      `
+    if (!hits.length) return;
+    problems.push(`${hits.length} text element(s) unreadable in the ${label} ${when}:\n      `
       + hits.slice(0, 8).map((h) => `${h.sel} "${h.text}" ${h.fg} on ${h.bg} = ${h.ratio}:1`).join('\n      ')
       + (hits.length > 8 ? `\n      … and ${hits.length - 8} more` : ''));
+  };
+  for (const theme of THEMES) {
+    // Dark is the default, so it is usually checked with no restyle at all.
+    if (theme !== 'dark' || !(await isDark())) await setTheme(theme);
+    await check(`${theme} theme`);
+  }
+  if (schemes) {
+    // Alternate the theme order so each scheme change keeps the last theme:
+    // contrast → paper light, paper dark → graphite dark, graphite light → …
+    for (const [i, scheme] of SCHEMES.entries()) {
+      for (const theme of i % 2 ? ['dark', 'light'] : ['light', 'dark']) {
+        await setTheme(theme, scheme);
+        await check(`${scheme} colours, ${theme} theme`);
+      }
+    }
   }
   if (unjudged.size) {
     const list = [...unjudged.values()];
@@ -1206,7 +1228,7 @@ async function themeChecks(page, when, { restore }) {
       + list.slice(0, 8).map((u) => `${u.sel} "${u.text}": ${u.why}`).join('\n      ')
       + (list.length > 8 ? `\n      … and ${list.length - 8} more` : ''));
   }
-  if (restore) await setTheme('dark');
+  if (restore) await setTheme('dark', schemes ? 'default' : null);
   return problems;
 }
 
@@ -1366,7 +1388,7 @@ async function runPage(browser, origin, spec) {
     if (!spec.loadOnly) await commonChecks(page, { topic: isTopic, katex: spec.katex });
     if (!isTopic && handWritten(spec.page)) await frameChecks(page);
     if (spec.check) await spec.check(page);
-    failures.push(...await themeChecks(page, 'at load', { restore: !!(spec.interact || spec.quiz) }));
+    failures.push(...await themeChecks(page, 'at load', { restore: !!(spec.interact || spec.quiz), schemes: spec.sampled }));
     for (const step of spec.interact || []) {
       try {
         await interact(page, step);
@@ -1407,7 +1429,8 @@ async function runPage(browser, origin, spec) {
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   // Playwright's Firefox has no phone emulation (isMobile is refused).
-  let specs = [...PAGES, ...META_PAGES.map((m) => ({ ...m, meta: true })), ...(args.browser === 'firefox' ? [] : PHONE_PAGES)];
+  let specs = [...PAGES.map((p) => ({ ...p, sampled: true })), ...META_PAGES.map((m) => ({ ...m, meta: true, sampled: true })),
+    ...(args.browser === 'firefox' ? [] : PHONE_PAGES)];
   if (args.allPages || args.only) {
     // Every other served page: topic pages get the checks every topic page
     // passes (commonChecks); other pages are load-only (errors only).

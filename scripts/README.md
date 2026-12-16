@@ -71,7 +71,7 @@ Outputs marked *(untracked)* are gitignored build outputs, never committed.
 | [`inject-index-stats.mjs`](./inject-index-stats.mjs) | Keep the topic/concept counts in the home page's opening sentence (`index.html` `p.lede`) live. |
 | [`inject-plan-snapshot.mjs`](./inject-plan-snapshot.mjs) | Auto-refresh PLAN.md's "Corpus snapshot" numeric fields (topics/concepts/capstones, widgets, quiz tiers, named-section sizes, verbatim slug count) from source-of-truth JSON. Audit mode exits 1 on drift, 2 on `SCHEMA DRIFT` (regex no longer matches PLAN.md prose, or a sanity-check guard fired). `--fix` rewrites. Wired into rebuild; companion test in `test-inject-plan-snapshot.mjs`. |
 | [`fix-a11y.mjs`](./fix-a11y.mjs) | Backfill widget-figure names (`role` + `aria-label` via `lib/figure-a11y.mjs`) in hand-written markup + `<label for=>` wiring. |
-| [`color-vars.mjs`](./color-vars.mjs) | Audit (default, exits 1 on hits) + `--fix` rewrite for hex in paint attrs; `--fix --pattern '<regex>'` also covers hex inside `<style>` blocks. `--gate` is the rebuild step `theme-literals`: fails on any colour literal (hex, `rgb()`, `hsl()`, named) used for text, backgrounds, borders or SVG paint in `css/*.css` (not `print.css`), meta-page `<style>` blocks and `style=""` attributes (root non-topic pages and `sections/`), and each `content/<topic>.json` `css` field — such a literal renders the same in all three themes. Allowed by design (rules in `lib/theme-literals.mjs`): token blocks (`:root`, any `data-theme` selector), `@media print`, shadows / filters / masks, and black `rgba()` scrims at ≥ 0.3 alpha. Widget markup and scripts in topic content are not scanned; the browser theme check covers what they make unreadable. |
+| [`color-vars.mjs`](./color-vars.mjs) | Audit (default, exits 1 on hits) + `--fix` rewrite for hex in paint attrs; `--fix --pattern '<regex>'` also covers hex inside `<style>` blocks. `--gate` is the rebuild step `theme-literals`: fails on any colour literal (hex, `rgb()`, `hsl()`, named) used for text, backgrounds, borders or SVG paint in `css/*.css` (not `print.css`), meta-page `<style>` blocks and `style=""` attributes (root non-topic pages and `sections/`), and each `content/<topic>.json` `css` field — such a literal renders the same in all three themes. Allowed by design (rules in `lib/theme-literals.mjs`): token blocks (`:root`, any `data-theme` or `data-scheme` selector), `@media print`, shadows / filters / masks, and black `rgba()` scrims at ≥ 0.3 alpha. Widget markup and scripts in topic content are not scanned; the browser theme check covers what they make unreadable. |
 
 ## Validators (gate CI; non-zero on failure)
 
@@ -116,6 +116,7 @@ Outputs marked *(untracked)* are gitignored build outputs, never committed.
 | [`test-validate-built-site.mjs`](./test-validate-built-site.mjs) | Unit tests for `validate-built-site.mjs`: synthetic pages for each reference kind (missing targets, disallowed external URLs, other KaTeX versions, root-absolute paths, inline-script false positives, island URLs) plus temporary fixture sites for missing/empty build outputs, a missing topic page, a module import that does not resolve, and the app variant's `status.json`. |
 | [`test-inject-plan-snapshot.mjs`](./test-inject-plan-snapshot.mjs) | Unit tests for `inject-plan-snapshot.mjs`. Forks the real script with `MV_REPO_ROOT` pointing at tmpdir fixtures; covers in-sync exit 0, drift exit 1, fix-mode round-trip, three `SCHEMA DRIFT` exit-2 paths (missing verbatim-renderer, malformed capstones, zero-widget sanity gate), and the anchored-regex isolation against prose decoys elsewhere in PLAN.md. |
 | [`test-theme-literals.mjs`](./test-theme-literals.mjs) | Unit tests for `lib/theme-literals.mjs` (the `color-vars --gate` rule): what is flagged (paint properties, `var()` fallbacks, literal custom properties outside token blocks) and what is allowed (token blocks, shadows, print, scrims, `url(#…)`). |
+| [`test-colour-schemes.mjs`](./test-colour-schemes.mjs) | Unit test for `css/colour-schemes.css` (the Display menu's Colours): reads the default palette, the light theme and every scheme from the stylesheets and checks, per scheme in dark and light, every text/background token pair (4.5:1 for body text, 3:1 otherwise), that each accent stays in the hue band of its name (prose says "the yellow curve"), that a scheme sets only existing tokens, and that the colour-blind scheme separates its accents better than the default under simulated protan, deutan and tritan vision. The default is reported, never failed. `--report` prints every ratio. |
 | [`test-figure-a11y.mjs`](./test-figure-a11y.mjs) | Unit tests for `lib/figure-a11y.mjs`: name from root `<title>` / widget title, role `img` vs `group`, TeX flattening, idempotence. |
 | [`test-topic-shell.mjs`](./test-topic-shell.mjs) | For every topic: the page shell's pieces (`renderDocPage()`: head contents, body section, body parts, the pieces the Astro build in `app/` writes into its own `<head>` and `<body>`) reassemble to exactly the page `renderDoc()` writes, and the `katex` option moves KaTeX and changes nothing else. |
 | [`test-figure-layout.mjs`](./test-figure-layout.mjs) | The figure modules' pure parts, no browser: tick steps, clipping and label placement in `js/figures/layout.mjs`, the mean value theorem's mathematics and readout, and every label of `w-mvt` inside the frame and clear of other labels, tick numbers and lines for every reachable a and each function, at the page's size and a phone's. |
@@ -154,7 +155,7 @@ The browser tests are not in the rebuild chain. They need `(cd scripts && npx pl
 
 | Script | What it does |
 |---|---|
-| [`test-browser-smoke.mjs`](./test-browser-smoke.mjs) | Real headless Firefox (the reader's browser; `--browser chromium` for Chromium plus the 390 px phone check, which Playwright's Firefox cannot emulate) over a curated sample of pages: no page/console errors or failed/external requests, KaTeX and sidetoc rendered, no malformed MathML in the settled page (Firefox's "Invalid markup" message for maths laid out while the page was still arriving is not counted), widgets driven with real mouse input, quizzes answered and mastery checked across a reload. Topic pages must also show a populated changelog. Every page also gets the theme check: it fails on any text `lib/contrast-check.mjs` finds unreadable, in the dark theme as loaded and after being switched in place to light and to high-contrast, with no exemptions (sampled pages are checked at load and again after their interactions). `--all-pages` adds every other served page (topic pages get the KaTeX / raw-TeX / sidetoc / changelog checks, hand-written pages the frame check: shared top bar, Charis SIL body, no horizontal overflow, a populated rail where there is one; other pages are load-only); `--only a,b` runs just those pages, any served page; `--root <dir>` serves a `build-site.mjs` output, which is what a reader gets; without it the checkout is served, its topic pages (`build-pages.mjs`'s, in `build/pages/`) at the root with maths typeset in the browser (a quick check of the content, the template and the shared runtimes, not of the Astro build). CI (`site.yml`) runs `--root <site> --all-pages`. |
+| [`test-browser-smoke.mjs`](./test-browser-smoke.mjs) | Real headless Firefox (the reader's browser; `--browser chromium` for Chromium plus the 390 px phone check, which Playwright's Firefox cannot emulate) over a curated sample of pages: no page/console errors or failed/external requests, KaTeX and sidetoc rendered, no malformed MathML in the settled page (Firefox's "Invalid markup" message for maths laid out while the page was still arriving is not counted), widgets driven with real mouse input, quizzes answered and mastery checked across a reload. Topic pages must also show a populated changelog. Every page also gets the theme check: it fails on any text `lib/contrast-check.mjs` finds unreadable, in the dark theme as loaded and after being switched in place to light and to high-contrast, with no exemptions (sampled pages are checked at load and again after their interactions, and at load in every colour scheme of `css/colour-schemes.css`, dark and light). `--all-pages` adds every other served page (topic pages get the KaTeX / raw-TeX / sidetoc / changelog checks, hand-written pages the frame check: shared top bar, Charis SIL body, no horizontal overflow, a populated rail where there is one; other pages are load-only); `--only a,b` runs just those pages, any served page; `--root <dir>` serves a `build-site.mjs` output, which is what a reader gets; without it the checkout is served, its topic pages (`build-pages.mjs`'s, in `build/pages/`) at the root with maths typeset in the browser (a quick check of the content, the template and the shared runtimes, not of the Astro build). CI (`site.yml`) runs `--root <site> --all-pages`. |
 | [`test-contrast-check.mjs`](./test-contrast-check.mjs) | Unit test for `lib/contrast-check.mjs` in real Firefox and Chromium: hand-built fixtures with known contrast (HTML text, alpha layers, opacity, gradients, SVG text on shapes and halos, captions straddling a small mark, `foreignObject`, hidden / screen-reader / emoji / separator text; HTML text over a 2D canvas, a WebGL canvas and another SVG, SVG text over a canvas, text drawn on a canvas), with and without `lib/canvas-recorder.mjs` (without it, text over a canvas must come back not judged). Run it after changing the check. |
 | [`test-figure-frames.mjs`](./test-figure-frames.mjs) | Fixtures for `lib/figure-frames.mjs` and `lib/canvas-recorder.mjs` in real Firefox and Chromium: HTML labels over a figure cut by a container or their own clip-path, or spilling; in-flow text and tooltips beside a figure ignored; canvas text past the bitmap under a 2× backing store; records dropped by a redraw or resize and carried through `drawImage` from an OffscreenCanvas atlas; WebGL and recorder-less canvases listed unjudged. Run it after changing either. |
 | [`visual-snapshot.mjs`](./visual-snapshot.mjs) | Whole-corpus before/after regression check. `capture <outDir>` fingerprints every served page (layout boxes, computed styles, text, SVG content, globals, errors, first-viewport PNG) deterministically; `compare <before> <after>` reports per-page differences and exits non-zero on any (and refuses captures from different engines). `capture --root <dir>` captures another tree of the same pages (a `build-site.mjs` output, or the Astro build's `app/dist`); `--browser firefox` captures in Firefox (Firefox reports a `margin: auto` SVG's computed margins as px or 0 from run to run, which `compare` lists; the boxes match). Use it for any change to the page template, shared CSS, or shared helpers. Takes minutes. |
@@ -252,38 +253,39 @@ CI: [`.github/workflows/verify.yml`](../.github/workflows/verify.yml) runs `rebu
 41. `test-topic-shell.mjs`
 42. `test-figure-layout.mjs`
 43. `test-theme-literals.mjs`
-44. `test-slider-svg-2d.mjs`
-45. `test-inline-links-detect.mjs`
-46. `test-katex-mathml.mjs`
-47. `validate-concepts.mjs`
-48. `audit-concept-latex.mjs`
-49. `validate-katex.mjs --strict`
-50. `validate-katex-mathml.mjs`
-51. `audit-no-inline-widgets.mjs`
-52. `color-vars.mjs --gate`
-53. `audit-callbacks.mjs --fix --strict`
-54. `inject-used-in-backlinks.mjs --fix`
-55. `build-section-map.mjs --fix`
-56. `inject-index-stats.mjs --fix`
-57. `inject-plan-snapshot.mjs --fix`
-58. `fix-a11y.mjs --fix`
-59. `audit-inline-links.mjs --fix --strict`
-60. `build-pages.mjs` (`--check` under `--no-fix`)
-61. `smoke-test.mjs`
-62. `validate-tour-anchors.mjs`
-63. `test-topic-jsdom.mjs`
-64. `stats-coverage.mjs`
-65. `audit-notation.mjs`
-66. `audit-draft-index-cards.mjs`
-67. `audit-slug-flavored-titles.mjs`
-68. `audit-starter-concepts.mjs`
-69. `audit-worked-examples.mjs`
-70. `audit-blurb-question-alignment.mjs`
-71. `audit-hint-leakage.mjs`
-72. `audit-widget-interactivity.mjs --strict`
-73. `audit-math-rendering-leaks.mjs --strict`
-74. `audit-doc-drift.mjs`
+44. `test-colour-schemes.mjs`
+45. `test-slider-svg-2d.mjs`
+46. `test-inline-links-detect.mjs`
+47. `test-katex-mathml.mjs`
+48. `validate-concepts.mjs`
+49. `audit-concept-latex.mjs`
+50. `validate-katex.mjs --strict`
+51. `validate-katex-mathml.mjs`
+52. `audit-no-inline-widgets.mjs`
+53. `color-vars.mjs --gate`
+54. `audit-callbacks.mjs --fix --strict`
+55. `inject-used-in-backlinks.mjs --fix`
+56. `build-section-map.mjs --fix`
+57. `inject-index-stats.mjs --fix`
+58. `inject-plan-snapshot.mjs --fix`
+59. `fix-a11y.mjs --fix`
+60. `audit-inline-links.mjs --fix --strict`
+61. `build-pages.mjs` (`--check` under `--no-fix`)
+62. `smoke-test.mjs`
+63. `validate-tour-anchors.mjs`
+64. `test-topic-jsdom.mjs`
+65. `stats-coverage.mjs`
+66. `audit-notation.mjs`
+67. `audit-draft-index-cards.mjs`
+68. `audit-slug-flavored-titles.mjs`
+69. `audit-starter-concepts.mjs`
+70. `audit-worked-examples.mjs`
+71. `audit-blurb-question-alignment.mjs`
+72. `audit-hint-leakage.mjs`
+73. `audit-widget-interactivity.mjs --strict`
+74. `audit-math-rendering-leaks.mjs --strict`
+75. `audit-doc-drift.mjs`
 
 The topic pages are rendered twice. First, so every later step that reads them finds them, even in a fresh clone. Again after the fixers, because they may edit content JSON: smoke and topic-jsdom then check the pages as the fixers left them, not as they were before — otherwise a fixer's edit that broke a page would pass its first rebuild and only fail the next one. Under `--no-fix` nothing edits the JSON, and the second render runs with `--check`: a separate process must produce the same bytes, which is CI's proof that rendering is deterministic.
 
-`--only <step>` runs one step. Valid names: `pages`, `vendor`, `concepts`, `quizzes`, `widgets-bundle`, `search`, `home-index`, `section-indexes`, `meta-pages`, `meta-nav`, `changelogs`, `recent-updates`, `tours-data`, `schema`, `widget-params`, `widget-renderers`, `widget-hydration`, `gesture-engines`, `teach-patterns-unit`, `multi-iife-split`, `html-walk`, `json-block-writer-unit`, `ajv`, `doc-drift-unit`, `progress-unit`, `quiz-events-unit`, `page-helpers-unit`, `mindmap-core-unit`, `home-core-unit`, `topics-core-unit`, `pathway-core-unit`, `widget-design-rules-unit`, `page-history-unit`, `plan-snapshot-unit`, `tour-anchors-unit`, `built-site-unit`, `site-pages-unit`, `static-server-unit`, `a11y-unit`, `figure-a11y-unit`, `topic-shell-unit`, `figure-layout-unit`, `theme-literals-unit`, `slider-svg-2d-unit`, `inline-links-detect-unit`, `katex-mathml-unit`, `validate`, `concept-latex`, `katex`, `katex-mathml`, `no-inline-widgets`, `theme-literals`, `callbacks`, `backlinks`, `section-map`, `index-stats`, `plan-snapshot`, `a11y`, `inline-links`, `rerender`, `smoke`, `tour-anchors`, `topic-jsdom`, `stats`, `notation`, `draft-cards`, `slug-titles`, `starter`, `worked-examples`, `blurb-question`, `hint-leakage`, `widget-interactivity`, `math-leaks`, `doc-drift`.
+`--only <step>` runs one step. Valid names: `pages`, `vendor`, `concepts`, `quizzes`, `widgets-bundle`, `search`, `home-index`, `section-indexes`, `meta-pages`, `meta-nav`, `changelogs`, `recent-updates`, `tours-data`, `schema`, `widget-params`, `widget-renderers`, `widget-hydration`, `gesture-engines`, `teach-patterns-unit`, `multi-iife-split`, `html-walk`, `json-block-writer-unit`, `ajv`, `doc-drift-unit`, `progress-unit`, `quiz-events-unit`, `page-helpers-unit`, `mindmap-core-unit`, `home-core-unit`, `topics-core-unit`, `pathway-core-unit`, `widget-design-rules-unit`, `page-history-unit`, `plan-snapshot-unit`, `tour-anchors-unit`, `built-site-unit`, `site-pages-unit`, `static-server-unit`, `a11y-unit`, `figure-a11y-unit`, `topic-shell-unit`, `figure-layout-unit`, `theme-literals-unit`, `colour-schemes-unit`, `slider-svg-2d-unit`, `inline-links-detect-unit`, `katex-mathml-unit`, `validate`, `concept-latex`, `katex`, `katex-mathml`, `no-inline-widgets`, `theme-literals`, `callbacks`, `backlinks`, `section-map`, `index-stats`, `plan-snapshot`, `a11y`, `inline-links`, `rerender`, `smoke`, `tour-anchors`, `topic-jsdom`, `stats`, `notation`, `draft-cards`, `slug-titles`, `starter`, `worked-examples`, `blurb-question`, `hint-leakage`, `widget-interactivity`, `math-leaks`, `doc-drift`.

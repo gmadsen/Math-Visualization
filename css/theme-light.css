@@ -20,10 +20,13 @@
  * it wins over the per-page :root block.
  *
  * This file also imports notebook.css (global typography / focus / slider
- * polish) so a single <link> drag in 143 of 148 pages picks both up.
+ * polish) so a single <link> drag in 143 of 148 pages picks both up, and
+ * colour-schemes.css (the reader's Colours choice), whose selectors
+ * out-specify the blocks here, so it may load first.
  */
 
 @import url('./notebook.css');
+@import url('./colour-schemes.css');
 
 html[data-theme="light"] {
   /* Structural tokens — warm paper instead of inky navy. */
