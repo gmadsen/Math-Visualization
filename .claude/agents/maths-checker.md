@@ -20,8 +20,9 @@ You are given a topic slug, a worktree to read, and a record folder to write to.
 
 - Start by dumping prose, widget params and scripts, and the quiz bank to text files in the record folder, and read all three in full.
 - Find two or three books on the subject in the library, and note which theorem is on which page as you go, so later citations are lookups.
-- Read figures' code for what it draws and prints, and recompute values with a script kept in the record folder. A label that contradicts its picture is wrong.
-- Work every quiz question before looking at its key. Check that no other option is also right. Explanations and hints are claims like any other, and where errors are common.
+- Read figures' code for what it draws and prints, and recompute values with a script kept in the record folder. A label that contradicts its picture is wrong. Work each preset and menu entry through the code: does the slider's step or range change the value the button sets, does a test then fail on the rounding, is a sum cut off too early for the digits shown, does the picture show what the menu entry names, does the hint promise a gesture the code has.
+- Work every quiz question before looking at its key. Check that no other option is also right, including by being equivalent to the keyed one, and that the keyed one is true as worded. Explanations and hints are claims like any other, and where errors are common.
+- Follow each automatic link in the prose (`data-auto-inline-link`): the concept it opens must be the one the sentence means.
 - Look hard at: hypotheses dropped from theorems, "equivalently", "precisely when", "every", "exactly", statements about infinite or non-compact cases carried over from finite ones, who proved what, and the same convention used two ways on one page.
 
 ## Limits

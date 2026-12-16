@@ -67,6 +67,22 @@ test('an edit to the page, its quiz or its concepts after the check shows as cha
   assert.equal(stateOf(a, 'algebra').state, 'checked');
 });
 
+test('a later commit that changes only generated links and asides leaves a page checked', (t) => {
+  const { a } = setup(t);
+  const page = (sentence, blurb, used) => JSON.stringify({ html: `<p>${sentence} <a href="./logic.html#x" data-auto-inline-link="1" data-blurb="${blurb}">logic</a></p><!-- backlinks-auto-begin --><p>${used}</p><!-- backlinks-auto-end -->` }, null, 2);
+  edit(a, 'content/algebra.json', page('True.', 'when $a > b$', 'one'));
+  commit(a, CHECKED('algebra'));
+  edit(a, 'content/algebra.json', page('True.', 'reworded', 'two'));
+  commit(a, 'A blurb elsewhere');
+  assert.equal(stateOf(a, 'algebra').state, 'checked');
+  edit(a, 'content/algebra.json', JSON.stringify({ html: '<p>True. logic</p>' }, null, 2));
+  commit(a, 'The link is gone');
+  assert.equal(stateOf(a, 'algebra').state, 'checked');
+  edit(a, 'content/algebra.json', page('False.', 'reworded', 'two'));
+  commit(a, 'A new sentence');
+  assert.deepEqual(stateOf(a, 'algebra').since.map((c) => c.subject), ['A new sentence']);
+});
+
 test('a trailer naming no page is reported', (t) => {
   const { a } = setup(t);
   commit(a, CHECKED('algebre'));

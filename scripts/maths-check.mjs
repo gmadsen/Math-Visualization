@@ -8,8 +8,9 @@
 // CHECKED: a commit on main carries the trailer `Maths-checked: <slug>` (one
 // line per page, in the message's last paragraph with the co-authors). The
 // newest counts. CHANGED: a later commit touched the page's content, quiz or
-// concepts file; its subject says whether that matters. A figure's shared
-// code (js/, widgets/) is not followed.
+// concepts file, beyond the links and asides the build writes into it; its
+// subject says whether that matters. A figure's shared code (js/, widgets/) is
+// not followed.
 // IN PROGRESS: origin has a branch maths/<slug>. The claim creates it, with a
 // commit of its own, only if it does not exist; merging the page's pull
 // request deletes it, and so does giving the page up.
@@ -28,6 +29,15 @@ function pageSlugs(repo) {
   return lines(git(repo, 'ls-tree', '--name-only', MAIN, 'content/')).filter((f) => f.endsWith('.json')).map((f) => f.slice('content/'.length, -'.json'.length)).sort();
 }
 
+// A page's file at a commit without what the build writes into it: the "See
+// also" / "Used in" asides, and the automatic links, which quote other pages' blurbs.
+function authored(repo, commit, file) {
+  const shown = spawnSync('git', ['show', `${commit}:${file}`], { cwd: repo, encoding: 'utf8', maxBuffer: 1 << 28 });
+  return (shown.status === 0 ? shown.stdout : '')
+    .replace(/<!-- (callback|backlinks)-auto-begin -->[^]*?<!-- \1-auto-end -->/g, '')
+    .replace(/<a(?: [\w-]+=\\"(?:(?!\\")[^])*\\")+>([^<]*)<\/a>/g, (link, text) => (link.includes(' data-auto-inline-link=') ? text : link));
+}
+
 /** @returns {{ pages: { slug: string, state: string, date?: string, commit?: string, since?: { commit: string, subject: string }[] }[], unknown: string[] }} */
 export function status(repo) {
   git(repo, 'fetch', '-q', 'origin', `+refs/heads/main:${MAIN}`);
@@ -42,8 +52,10 @@ export function status(repo) {
     const c = checked.get(slug);
     if (claimed.has(slug)) return { slug, state: 'in progress', ...c };
     if (!c) return { slug, state: 'unchecked' };
-    const since = lines(git(repo, 'log', `${c.commit}..${MAIN}`, '--format=%h%x09%s', '--', ...['content', 'quizzes', 'concepts'].map((d) => `${d}/${slug}.json`)))
-      .map((l) => ({ commit: l.split('\t')[0], subject: l.slice(l.indexOf('\t') + 1) }));
+    const files = ['content', 'quizzes', 'concepts'].map((d) => `${d}/${slug}.json`);
+    const since = lines(git(repo, 'log', `${c.commit}..${MAIN}`, '--format=%h%x09%s', '--', ...files))
+      .map((l) => ({ commit: l.split('\t')[0], subject: l.slice(l.indexOf('\t') + 1) }))
+      .filter(({ commit }) => files.some((f) => authored(repo, commit, f) !== authored(repo, `${commit}^`, f)));
     return { slug, state: since.length ? 'changed' : 'checked', ...c, since };
   });
   return { pages, unknown: [...checked.keys()].filter((s) => !slugs.includes(s)) };
