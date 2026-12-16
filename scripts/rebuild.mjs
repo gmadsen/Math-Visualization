@@ -131,6 +131,7 @@ const STEPS = [
   { name: 'pathway-core-unit', script: 'test-pathway-core.mjs', fix: false },
   { name: 'widget-design-rules-unit', script: 'test-widget-design-rules.mjs', fix: false },
   { name: 'page-history-unit', script: 'test-page-history.mjs', fix: false },
+  { name: 'maths-check-unit', script: 'test-maths-check.mjs', fix: false },
   { name: 'plan-snapshot-unit', script: 'test-inject-plan-snapshot.mjs', fix: false },
   { name: 'tour-anchors-unit', script: 'test-validate-tour-anchors.mjs', fix: false },
   { name: 'built-site-unit', script: 'test-validate-built-site.mjs', fix: false },
