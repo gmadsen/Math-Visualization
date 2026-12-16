@@ -15,7 +15,7 @@
 //     params: { a: 0.5 },
 //     domain: { xRange: [-1.6, 1.6], yRange: [-1.2, 1.2] },
 //     title: 'Saddle pitchfork: y^2 <= a*x^2 - x^4',
-//     hint:  'drag a through 0 — one component splits into two',
+//     hint:  'drag a through 0 — a single point opens into two lobes',
 //     viewBox: '0 0 360 360'   // default
 //   });
 //

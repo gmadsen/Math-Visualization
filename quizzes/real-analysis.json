@@ -111,10 +111,10 @@
         },
         {
           "type": "numeric",
-          "q": "Let $f(x)=x^2\\sin(1/x)$ for $x\\ne 0$ and $f(0)=0$. Using the $\\varepsilon$–$\\delta$ definition with $\\varepsilon=10^{-4}$, what is the largest $\\delta$ guaranteeing $|f(x)-f(0)|<\\varepsilon$ for $|x|<\\delta$? (Hint: $|f(x)|\\le x^2$.)",
+          "q": "Let $f(x)=x^2\\sin(1/x)$ for $x\\ne 0$ and $f(0)=0$. Using the $\\varepsilon$–$\\delta$ definition with $\\varepsilon=10^{-4}$, what is the largest $\\delta$ for which the bound $|f(x)|\\le x^2$ alone guarantees $|f(x)-f(0)|<\\varepsilon$ whenever $|x|<\\delta$?",
           "answer": 0.01,
           "tol": 0.000001,
-          "explain": "$|f(x)-0|=|x^2\\sin(1/x)|\\le x^2 < \\varepsilon$ whenever $|x|<\\sqrt{\\varepsilon}=\\sqrt{10^{-4}}=0.01$. So $\\delta=0.01$."
+          "explain": "$|f(x)-0|=|x^2\\sin(1/x)|\\le x^2 < \\varepsilon$ whenever $|x|<\\sqrt{\\varepsilon}=\\sqrt{10^{-4}}=0.01$. So $\\delta=0.01$ is the largest this bound gives; the true largest $\\delta$ is slightly bigger, because $|\\sin(1/x)|<1$ at $x=0.01$."
         },
         {
           "type": "proof-completion",
@@ -132,7 +132,7 @@
           ],
           "answer": 0,
           "hint": "The sup must be a root because each side of $f(c)\\ne 0$ pushes $c$ off the supremum.",
-          "explain": "The clean continuation uses continuity at $c$ to rule out $f(c)<0$: near such a $c$ the function stays negative, so points just past $c$ are also in $S$, contradicting that $c$ is an upper bound. A symmetric argument rules out $f(c)>0$ (points just before $c$ would be in $S$ with $f\\ge 0$, same contradiction). So $f(c)=0$."
+          "explain": "The clean continuation uses continuity at $c$ to rule out $f(c)<0$: near such a $c$ the function stays negative, so points just past $c$ are also in $S$, contradicting that $c$ is an upper bound. If instead $f(c)>0$, then $f$ stays positive just before $c$, so some point before $c$ is already an upper bound of $S$, contradicting that $c$ is the least. So $f(c)=0$."
         }
       ]
     },
@@ -345,7 +345,7 @@
           ],
           "answer": 1,
           "hint": "Straight lines see zero; try a parabolic path into the origin instead.",
-          "explain": "Along any ray $(t\\cos\\theta, t\\sin\\theta)$, the function $f$ tends to $0$ as $t\\to 0$, so all directional derivatives exist and equal $0$. But along the parabolic curve $y=x^2$, $f(x,x^2)=1/2\\not\\to 0$. Thus $f$ is not continuous (let alone differentiable) at the origin."
+          "explain": "Along any ray $(t\\cos\\theta, t\\sin\\theta)$, the function $f$ tends to $0$ as $t\\to 0$, and all directional derivatives at the origin exist: $D_vf(0)=v_1^2/v_2$ if $v_2\\ne 0$, and $0$ if $v_2=0$. But along the parabolic curve $y=x^2$, $f(x,x^2)=1/2\\not\\to 0$. Thus $f$ is not continuous (let alone differentiable) at the origin."
         },
         {
           "type": "numeric",
@@ -392,13 +392,13 @@
           "q": "Fubini's theorem can fail for signed integrands. Which is the standard counterexample showing $\\int_0^1\\int_0^1 f(x,y)\\,dx\\,dy \\ne \\int_0^1\\int_0^1 f(x,y)\\,dy\\,dx$?",
           "choices": [
             "$f(x,y)=x-y$ on $[0,1]^2$",
-            "$f(x,y)=\\frac{x^2-y^2}{(x^2+y^2)^2}$ on $[0,1]^2$, where $\\int_0^1\\int_0^1 f\\,dx\\,dy=\\pi/4$ and $\\int_0^1\\int_0^1 f\\,dy\\,dx=-\\pi/4$",
+            "$f(x,y)=\\frac{x^2-y^2}{(x^2+y^2)^2}$ on $[0,1]^2$, where $\\int_0^1\\int_0^1 f\\,dx\\,dy=-\\pi/4$ and $\\int_0^1\\int_0^1 f\\,dy\\,dx=\\pi/4$",
             "$f(x,y)=e^{-(x+y)}$ on $[0,\\infty)^2$",
             "$f(x,y)=\\sin(xy)$ on $[0,1]^2$"
           ],
           "answer": 1,
           "hint": "Look for an integrand where $\\iint|f|$ diverges near the origin.",
-          "explain": "Fubini requires $\\iint|f|<\\infty$. For $f=(x^2-y^2)/(x^2+y^2)^2$ on $[0,1]^2$ the double integral of $|f|$ diverges, so Tonelli's condition fails and the two iterated integrals differ by a sign, giving $\\pi/4$ vs $-\\pi/4$."
+          "explain": "Fubini requires $\\iint|f|<\\infty$. For $f=(x^2-y^2)/(x^2+y^2)^2$ on $[0,1]^2$ the double integral of $|f|$ diverges, so Tonelli's condition fails and the two iterated integrals differ by a sign: $-\\pi/4$ with $dx$ inside, $\\pi/4$ with $dy$ inside."
         },
         {
           "type": "numeric",
@@ -434,15 +434,15 @@
         },
         {
           "type": "mcq",
-          "q": "The implicit function theorem fails to guarantee a local solution $y = g(x)$ of $F(x,y) = 0$ precisely when:",
+          "q": "Let $F$ be $C^1$ near $(x_0,y_0)$ with $F(x_0,y_0)=0$. The implicit function theorem fails to guarantee a local solution $y = g(x)$ of $F(x,y) = 0$ precisely when:",
           "choices": [
-            "$F(x_0, y_0) \\neq 0$",
+            "$\\partial F/\\partial y(x_0, y_0) \\neq 0$",
             "$\\partial F/\\partial y(x_0, y_0) = 0$",
-            "$F$ is merely continuous",
+            "$\\partial F/\\partial x(x_0, y_0) = 0$",
             "$\\partial F/\\partial x(x_0, y_0) \\neq 0$"
           ],
           "answer": 1,
-          "explain": "The $y$-block Jacobian (here $\\partial F/\\partial y$) must be invertible. If $\\partial F/\\partial y(x_0, y_0) = 0$, IFT does not apply — geometrically, the tangent to $\\{F=0\\}$ is vertical, so the curve fails to be locally a graph $y = g(x)$ (e.g., the unit circle at $(\\pm 1, 0)$)."
+          "explain": "The $y$-block Jacobian (here $\\partial F/\\partial y$) must be invertible. If $\\partial F/\\partial y(x_0, y_0) = 0$, IFT does not apply. If $\\partial F/\\partial x\\ne 0$ there, the tangent to $\\{F=0\\}$ is vertical, and the curve may fail to be locally a graph $y = g(x)$ (e.g., the unit circle at $(\\pm 1, 0)$)."
         }
       ],
       "hard": [
@@ -626,12 +626,17 @@
           "explain": "Baire category theorem: a complete metric space (or a locally compact Hausdorff space) cannot be written as $\\bigcup_n F_n$ where each $F_n$ is nowhere dense. Equivalently, a countable intersection of open dense sets is dense. This powers uniform boundedness, open mapping, and closed graph theorems."
         },
         {
-          "type": "numeric",
-          "q": "Let $\\mathbb{Q}\\cap[0,1]$ be enumerated as $\\{q_1, q_2, \\dots\\}$. Each singleton $\\{q_k\\}$ is nowhere dense in $[0,1]$ (with the usual metric). How many such singletons are there in the enumeration?",
-          "answer": 0,
-          "tol": 0.5,
-          "hint": "$\\mathbb{Q}\\cap[0,1]$ is countably infinite, so there are infinitely (countably) many singletons — but the question asks how many are finite in count: the answer is infinite, conventionally encoded…",
-          "explain": "$\\mathbb{Q}\\cap[0,1]$ is countably infinite, so there are infinitely (countably) many singletons — but the question asks how many are finite in count: the answer is infinite, conventionally encoded as \"not finite\". The meager-in-$[0,1]$ point: $\\mathbb{Q}\\cap[0,1]$ is a countable union of nowhere-dense sets, yet $[0,1]$ itself is complete and non-meager (Baire). The numeric $0$ captures \"no finite upper bound\" in this grading."
+          "type": "mcq",
+          "q": "Let $\\mathbb{Q}\\cap[0,1]$ be enumerated as $\\{q_1, q_2, \\dots\\}$. Each singleton $\\{q_k\\}$ is nowhere dense in $[0,1]$. Why does writing $\\mathbb{Q}\\cap[0,1]=\\bigcup_k\\{q_k\\}$ not contradict Baire's theorem?",
+          "choices": [
+            "The union is not countable.",
+            "Singletons are not nowhere dense in $[0,1]$.",
+            "$\\mathbb{Q}\\cap[0,1]$ is not complete, so Baire's theorem does not apply to it.",
+            "$\\mathbb{Q}\\cap[0,1]$ is closed in $[0,1]$."
+          ],
+          "answer": 2,
+          "hint": "Which hypothesis of Baire's theorem does $\\mathbb{Q}\\cap[0,1]$ fail?",
+          "explain": "$\\mathbb{Q}\\cap[0,1]$ is countable, so it is a countable union of nowhere-dense singletons: it is meager. Baire's theorem says a nonempty <em>complete</em> metric space is never such a union of sets nowhere dense in it, and $\\mathbb{Q}\\cap[0,1]$ is not complete. For $[0,1]$, which is complete, the theorem shows that countably many nowhere-dense sets never fill it, so irrationals must exist."
         }
       ],
       "hard": [
@@ -655,11 +660,11 @@
             "Let $(T_n)$ be a sequence of bounded linear operators on a Banach space $X$.",
             "Assume for each $x\\in X$, $\\sup_n \\|T_n x\\| < \\infty$ (pointwise bounded).",
             "By UBP, $\\sup_n \\|T_n\\| < \\infty$ — so $T_n$ is uniformly bounded in operator norm.",
-            "If each $T_n$ is also surjective, then $T := \\lim T_n$ is surjective.",
-            "Conclude $T$ is surjective by the Open Mapping Theorem."
+            "If each $T_n\\colon X\\to X$ is also surjective and $T_n\\to T$ in operator norm, then $T$ is surjective.",
+            "Being a bounded surjection between Banach spaces, $T$ is open by the Open Mapping Theorem."
           ],
           "answer": 3,
-          "explain": "Steps 1–3 are UBP correctly applied. Step 5 (Open Mapping) is fine in isolation. The flaw is step 4: surjectivity does NOT pass to limits in general, even when $T_n \\to T$ in norm — the image can shrink. A standard counterexample is $T_n(x) = (x_1, x_2/2, x_3/3, \\dots, x_n/n, 0, 0, \\dots)$ on $\\ell^2$: each $T_n$ has finite-dim range (not surjective), but even surjective $T_n$ converging to a non-surjective $T$ are easy to construct."
+          "explain": "Steps 1–3 are UBP correctly applied. Step 5 applies the Open Mapping Theorem correctly to what step 4 claims. The flaw is step 4: surjectivity does NOT pass to limits, even in norm. On $\\ell^2$ let $T_n$ multiply the $k$-th coordinate by $1/k$ for $k\\le n$ and by $1/n$ for $k>n$. Each $T_n$ is a bijection, and $\\|T_n-T\\|\\le 1/n$ for $T(x)=(x_1,x_2/2,x_3/3,\\dots)$; but $T$ is not surjective, since $(1,1/2,1/3,\\dots)\\in\\ell^2$ would have to come from $(1,1,1,\\dots)\\notin\\ell^2$."
         }
       ]
     },
@@ -791,7 +796,7 @@
           ],
           "answer": 1,
           "hint": "$L^1$ convergence and pointwise convergence disagree.",
-          "explain": "$L^1$ convergence controls $\\int |f_\\varepsilon - f|$, not $|f_\\varepsilon(x) - f(x)|$ at any individual $x$. The classic sliding-bump example in $L^1$ converges to $0$ without converging pointwise anywhere. One can pass to a subsequence for a.e. pointwise convergence, but not everywhere, and not without subsequencing. For continuous $f$, however, $f_\\varepsilon \\to f$ uniformly on compacts."
+          "explain": "$L^1$ convergence controls $\\int |f_\\varepsilon - f|$, not $|f_\\varepsilon(x) - f(x)|$ at any individual $x$. The classic sliding-bump example in $L^1$ converges to $0$ without converging pointwise anywhere. From $L^1$ convergence alone one gets a.e. convergence only along a subsequence. For mollifiers the whole family does converge at almost every $x$ (at every Lebesgue point of $f$), but that is a separate theorem, and it still says nothing at the remaining points. For continuous $f$, however, $f_\\varepsilon \\to f$ uniformly on compacts."
         }
       ]
     },
@@ -895,14 +900,14 @@
             "$f$ can be written as a difference of two nondecreasing functions (Jordan decomposition).",
             "$f$ is differentiable almost everywhere.",
             "$f$ must be continuous.",
-            "$f$ has at most countably many discontinuities, all of jump type."
+            "$f$ has at most countably many discontinuities, and its one-sided limits exist at each of them."
           ],
           "answer": [
             0,
             1,
             3
           ],
-          "explain": "Jordan: $f = g_1 - g_2$ with $g_i$ monotone nondecreasing (e.g. $g_1(x)=V_a^x(f)$). Monotone functions are differentiable a.e. (Lebesgue), so BV functions inherit the same. Monotone (hence BV) functions have at most countably many discontinuities, each a jump. Continuity is NOT required: a step function on $[0,1]$ has finite total variation but jumps."
+          "explain": "Jordan: $f = g_1 - g_2$ with $g_i$ monotone nondecreasing (e.g. $g_1(x)=V_a^x(f)$). Monotone functions are differentiable a.e. (Lebesgue), so BV functions inherit the same. Monotone functions have one-sided limits everywhere and at most countably many discontinuities, so the same holds for their difference. Continuity is NOT required: a step function on $[0,1]$ has finite total variation but jumps."
         }
       ]
     },
@@ -927,7 +932,7 @@
           "q": "Let $c\\colon[0,1]\\to[0,1]$ be the Cantor function (continuous, nondecreasing, $c(0)=0$, $c(1)=1$, with $c'=0$ a.e.). Compute $\\int_0^1 c'(x)\\,dx$ in the Lebesgue sense.",
           "answer": 0,
           "tol": 0.000001,
-          "explain": "$c'=0$ outside the Cantor set, which has measure $1$, so $c'=0$ a.e. and the Lebesgue integral is $0$. Yet $c(1)-c(0)=1$, so FTC Part II ($\\int_a^b f' = f(b)-f(a)$) fails for $c$. This is the canonical witness that continuity + BV is strictly weaker than AC."
+          "explain": "$c'=0$ outside the Cantor set, that is, on a set of measure $1$, so $c'=0$ a.e. and the Lebesgue integral is $0$. Yet $c(1)-c(0)=1$, so FTC Part II ($\\int_a^b f' = f(b)-f(a)$) fails for $c$. This is the canonical witness that continuity + BV is strictly weaker than AC."
         },
         {
           "type": "ordering",
@@ -1016,7 +1021,7 @@
           "type": "multi-select",
           "q": "Select all statements that follow from the Lebesgue differentiation theorem.",
           "choices": [
-            "Monotone functions on $[a,b]$ are differentiable almost everywhere.",
+            "If $f\\in L^1[a,b]$ and $F(x)=\\int_a^x f$, then $F'(x)=f(x)$ for almost every $x$.",
             "Every $f\\in L^1_{\\mathrm{loc}}$ is continuous almost everywhere.",
             "Almost every point of a measurable set $E\\subseteq\\mathbb{R}$ is a density point: $\\lim_{r\\to 0} |E\\cap[x-r,x+r]|/(2r) = 1$ for a.e. $x\\in E$.",
             "If $\\int_a^x f = 0$ for every $x$, then $f=0$ almost everywhere."
@@ -1026,7 +1031,7 @@
             2,
             3
           ],
-          "explain": "(0) Lebesgue differentiation, applied to the derivative of a monotone function, gives a.e. differentiability. (2) Apply LDT to $f=\\mathbf 1_E$: the average over $[x-r,x+r]$ is $|E\\cap[x-r,x+r]|/(2r)$, converging to $1$ at a.e. point of $E$. (3) Differentiate $F(x)=\\int_a^x f$: $F'=f$ a.e. by LDT, and $F\\equiv 0$ forces $F'=0$ a.e., i.e. $f=0$ a.e. The remaining option (\"every $f\\in L^1_{\\mathrm{loc}}$ is continuous a.e.\") is false — e.g. $\\mathbf 1_{\\mathbb Q}\\in L^1_{\\mathrm{loc}}$ is discontinuous everywhere — so it is not part of LDT's content."
+          "explain": "(0) The difference quotient of $F$ is the average of $f$ over $[x,x+h]$, which tends to $f(x)$ at every Lebesgue point. (2) Apply LDT to $f=\\mathbf 1_E$: the average over $[x-r,x+r]$ is $|E\\cap[x-r,x+r]|/(2r)$, converging to $1$ at a.e. point of $E$. (3) Differentiate $F(x)=\\int_a^x f$: $F'=f$ a.e. by (0), and $F\\equiv 0$ forces $F'=0$ a.e., i.e. $f=0$ a.e. The remaining option (\"every $f\\in L^1_{\\mathrm{loc}}$ is continuous a.e.\") is false — e.g. $\\mathbf 1_{\\mathbb Q}\\in L^1_{\\mathrm{loc}}$ is discontinuous everywhere — so it is not part of LDT's content."
         }
       ]
     }
