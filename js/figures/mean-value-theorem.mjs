@@ -6,7 +6,7 @@
 // says data-figure="mean-value-theorem"; the widget's markup, static form
 // included, comes from widgets/mean-value-theorem/index.mjs.
 
-import { JXG, STILL, accentText, clipToPlot, frameDrawer, mountAll, pxSegment, setVisible, startBoard, text, textSize, toUser, trackView, wireZoomButtons } from './board.mjs';
+import { JXG, STILL, accentText, clipToPlot, dragAcross, frameDrawer, mountAll, pxSegment, setVisible, startBoard, text, textSize, toUser, trackView, wireZoomButtons } from './board.mjs';
 import { viewContaining, zoomOf } from './layout.mjs';
 import { A, B, FNS, LABELS, LABEL_PX, PAD, RADIUS, START, TICK_PX, X_MAX, X_MIN, averageSlope, fmtX, homeView, isAt, meanValuePoints, readoutTeX, scene } from './mean-value-theorem-scene.mjs';
 
@@ -27,7 +27,7 @@ function mount(widget) {
   const show = /** @type {HTMLButtonElement} */ (document.getElementById(`${id}-show`));
   const out = /** @type {HTMLElement} */ (document.getElementById(`${id}-out`));
   /** @type {any} */ let board = null;
-  /** @type {any} */ let glider = null;
+  /** @type {any} */ let point = null;
   /** @type {Record<string, any>} */ let labels = {};
   /** @type {any[]} */ let ends = [];
   /** @type {any[]} */ let cDots = [];
@@ -79,17 +79,15 @@ function mount(widget) {
     pxSegment(board, () => cur.average, toU, { strokeColor: 'var(--violet)', strokeWidth: () => (cur.matched ? 3.5 : 2), dash: 2 });
     pxSegment(board, () => cur.slope, toU, { strokeColor: () => (cur.matched ? 'var(--green)' : 'var(--yellow)'), strokeWidth: () => (cur.matched ? 3.5 : 2) });
     cDots = meanValuePoints(F).map((c) => dot(c, RADIUS.c, 'var(--green)', 'var(--panel)'));
-    // x runs on a hidden copy of the curve over [X_MIN, X_MAX], so a drag
-    // cannot take it past the slider's range.
-    const track = board.create('functiongraph', [F.f, X_MIN, X_MAX], { ...STILL, visible: false });
-    glider = board.create('glider', [x, F.f(x), track], {
-      highlight: false, name: '', withLabel: false, size: RADIUS.x, strokeColor: 'var(--panel)', strokeWidth: 1.5, showInfobox: false,
+    // Not draggable by JSXGraph: dragAcross() moves it, from anywhere on the plot.
+    point = board.create('point', [x, F.f(x)], {
+      ...STILL, name: '', withLabel: false, size: RADIUS.x, strokeColor: 'var(--panel)', strokeWidth: 1.5, showInfobox: false,
       fillColor: () => (cur.matched ? 'var(--green)' : 'var(--yellow)'),
     });
     labels = Object.fromEntries(LABELS.map((l) => [l.id, text(board, l.html, 'mv-label',
       l.id === 'slope' ? () => accentText(cur.matched ? 'green' : l.color) : accentText(l.color))]));
     board.unsuspendUpdate();
-    wireGlider();
+    wirePoint();
     update();
     trackView(board, { w, h, pad: PAD, home }, (v) => {
       view = v;
@@ -103,7 +101,7 @@ function mount(widget) {
   // Draws the figure at x.
   function update() {
     const F = FNS[key];
-    glider.moveTo([x, F.f(x)]);
+    point.moveTo([x, F.f(x)]);
     cur = layOut();
     for (const l of LABELS) {
       const placed = cur.labels.find((p) => p.id === l.id && p.ok);
@@ -111,11 +109,11 @@ function mount(widget) {
       if (placed) labels[l.id].setCoords(...toUser(cur.bbox, w, h, [placed.cx, placed.cy]));
     }
     const shown = (/** @type {any} */ p) => cur.inPlot(cur.px(p.X(), p.Y()));
-    for (const p of [...ends, glider]) setVisible(p, shown(p));
+    for (const p of [...ends, point]) setVisible(p, shown(p));
     for (const p of cDots) setVisible(p, found[key].some((c) => Math.abs(c - p.X()) < 1e-6) && shown(p));
     slider.step = String(0.01 / finer());
     slider.value = String(x);
-    const node = glider.rendNode;
+    const node = point.rendNode;
     node.setAttribute('aria-valuenow', fmtX(x));
     node.setAttribute('aria-valuetext', `x = ${fmtX(x)}, slope ${F.df(x).toFixed(3)}, average slope ${averageSlope(F).toFixed(3)}${cur.matched ? ', equal' : ''}`);
     const tex = readoutTeX(key, x, found[key]);
@@ -147,18 +145,14 @@ function mount(widget) {
     if (follow !== view) board.setBoundingBox(layOut(follow).bbox, false, 'update');
   }
 
-  function wireGlider() {
-    glider.on('drag', () => moveTo(glider.X(), { reach: CATCH / Math.max(1, zoomOf(view, home)) }));
-    const node = glider.rendNode;
-    // JSXGraph cancels the press's default action, which is what would focus the point for the arrow keys.
-    glider.on('down', () => node.focus({ preventScroll: true }));
+  function wirePoint() {
+    const node = point.rendNode;
     // JSXGraph leaves a point out of the tab order while its own keyboard handling is off.
     node.setAttribute('tabindex', '0');
     node.setAttribute('role', 'slider');
     node.setAttribute('aria-label', 'point x on the curve');
     node.setAttribute('aria-valuemin', String(X_MIN));
     node.setAttribute('aria-valuemax', String(X_MAX));
-    node.style.cursor = 'grab';
     node.addEventListener('keydown', (/** @type {KeyboardEvent} */ e) => {
       const step = KEY_STEP / finer(), page = PAGE_STEP / finer();
       const next = { ArrowRight: x + step, ArrowUp: x + step, ArrowLeft: x - step, ArrowDown: x - step,
@@ -168,10 +162,20 @@ function mount(widget) {
       moveTo(next);
     });
     // The focus ring: an SVG point has no outline in every browser, so its stroke shows focus.
-    node.addEventListener('focus', () => glider.setAttribute({ strokeColor: 'var(--ink)', strokeWidth: 2.5 }));
-    node.addEventListener('blur', () => glider.setAttribute({ strokeColor: 'var(--panel)', strokeWidth: 1.5 }));
+    node.addEventListener('focus', () => point.setAttribute({ strokeColor: 'var(--ink)', strokeWidth: 2.5 }));
+    node.addEventListener('blur', () => point.setAttribute({ strokeColor: 'var(--panel)', strokeWidth: 1.5 }));
   }
 
+  dragAcross(host, {
+    handleAt: () => cur.px(x, FNS[key].f(x))[0],
+    moveTo: (px) => {
+      // Kept inside the plot: past its edge x would leave the view, and the view would chase the mouse.
+      const { x: left, w: width } = cur.plot, EDGE = 8;
+      const at = Math.min(left + width - EDGE, Math.max(left + EDGE, px));
+      moveTo(toUser(cur.bbox, w, h, [at, 0])[0], { reach: CATCH / Math.max(1, zoomOf(view, home)) });
+    },
+    grab: () => point.rendNode.focus({ preventScroll: true }), // the arrow keys then act on it
+  });
   wireZoomButtons(widget, () => board, () => {
     const at = /** @type {import('./layout.mjs').Pt} */ ([x, FNS[key].f(x)]);
     return cur.inPlot(cur.px(...at)) ? at : null;

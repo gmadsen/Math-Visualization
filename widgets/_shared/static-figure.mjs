@@ -60,7 +60,7 @@ function attrString(attrs = {}) {
 export function zoomControls() {
   const button = (does, text, label) => `<button type="button" data-zoom="${does}" aria-label="${label}" title="${label}">${text}</button>`;
   return '<span class="mv-zoom" role="group" aria-label="Zoom the plot">'
-    + `${button('out', '−', 'Zoom out (or Ctrl + scroll over the plot)')}${button('in', '+', 'Zoom in (or Ctrl + scroll over the plot)')}${button('reset', 'Reset', 'Back to the opening view')}</span>`;
+    + `${button('out', '−', 'Zoom out (or Ctrl + scroll over the plot)')}${button('in', '+', 'Zoom in (or Ctrl + scroll over the plot); Shift + drag then moves the plot')}${button('reset', 'Reset', 'Back to the opening view')}</span>`;
 }
 
 /**

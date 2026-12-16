@@ -152,6 +152,7 @@ const PAGES = [
     check: mvtLive,
     interact: [
       { widget: 'w-mvt', drag: '#w-mvt-board [role=slider]', by: [120, 0], capture: mvtX, verify: mvtDragThenKey },
+      { widget: 'w-mvt', drag: '#w-mvt-board', at: [0.3, 0.12], by: [200, 30], verify: mvtDragAnywhere },
       { widget: 'w-mvt', range: '#w-mvt-x', capture: mvtX, verify: mvtState({ from: 'changed' }) },
       { widget: 'w-mvt', keys: '#w-mvt-board [role=slider]', press: ['Home', 'ArrowRight', 'ArrowRight', 'PageUp'], verify: mvtState({ x: 0.45 }) },
       { widget: 'w-mvt', keys: '#w-mvt-board [role=slider]', press: ['End', ...Array(24).fill('ArrowLeft')], verify: mvtState({ x: 1.732, found: 1, says: 'Equal' }) },
@@ -338,8 +339,18 @@ async function mvtDragThenKey(w, before) {
   const now = await mvtX(w);
   assert(now < dragged, `w-mvt: an arrow key right after the drag did nothing (x stayed ${now})`);
 }
+// A press anywhere in the plot takes the point: it ends under the mouse, and the axes have not moved.
+async function mvtDragAnywhere(w) {
+  const board = await w.locator('.mv-board').boundingBox();
+  const point = await w.locator('.mv-board [role=slider]').boundingBox();
+  const off = point.x + point.width / 2 - (board.x + board.width * 0.3 + 200);
+  assert(Math.abs(off) < 3, `w-mvt: after a drag across the empty plot the point is ${off.toFixed(1)} px from the mouse`);
+  const ticks = (await w.locator('.mv-board .mv-tick').allTextContents()).join(' ');
+  assert(/^0 0\.5 1 1\.5 2 2\.5 3 /.test(ticks), `w-mvt: a plain drag moved the axes: ${ticks}`);
+  await mvtState()(w);
+}
 // After one press of zoom in: the wheel zooms only with Ctrl (the page keeps
-// plain scrolling), dragging the background pans, the labels stay apart, and
+// plain scrolling), Shift + drag pans and leaves x alone, the labels stay apart, and
 // reset brings back the opening axes.
 async function mvtZoomed(w) {
   const page = w.page();
@@ -365,11 +376,13 @@ async function mvtZoomed(w) {
   const wheelZoom = await ticks();
   assert(wheelZoom !== buttonZoom, 'w-mvt: Ctrl + wheel did not zoom the plot');
   assert((await page.evaluate(() => scrollY)) === scrolled, 'w-mvt: Ctrl + wheel scrolled the page');
+  await page.keyboard.down('Shift');
   await page.mouse.down();
   await page.mouse.move(board.x + board.width * 0.75 - 150, board.y + board.height * 0.3 + 60, { steps: 6 });
   await page.mouse.up();
+  await page.keyboard.up('Shift');
   await settle();
-  assert((await ticks()) !== wheelZoom, 'w-mvt: dragging the background did not pan the plot');
+  assert((await ticks()) !== wheelZoom, 'w-mvt: Shift + drag did not pan the plot');
   assert((await mvtX(w)) === a, 'w-mvt: zooming or panning moved x');
   const problems = (await mvtLabelProblems(w)).filter((p) => !p.endsWith('missing'));
   assert(!problems.length, `w-mvt zoomed: ${problems.join('; ')}`);

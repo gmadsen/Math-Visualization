@@ -34,9 +34,10 @@ export function mountAll(figure, mount) {
 
 /**
  * Starts a JSXGraph board in `host` (the widget's .mv-board), replacing the
- * static picture, and marks the widget live. Dragging the background pans;
- * Ctrl + wheel (a trackpad's pinch) and a two-finger pinch zoom. The plain
- * wheel and one finger are left to the page, which is long and must scroll.
+ * static picture, and marks the widget live. A plain drag is the figure's own
+ * (dragAcross()); Shift + drag pans; Ctrl + wheel (a trackpad's pinch) and a
+ * two-finger pinch zoom. The plain wheel is left to the page, which is long
+ * and must scroll.
  * JSXGraph's navigation bar and keyboard handling are off: the figure's
  * handles bring their own keys, and a stray arrow key must not scroll the
  * plot away.
@@ -49,7 +50,7 @@ export function startBoard(host, { bbox, title, description }) {
     const board = JXG.JSXGraph.initBoard(host.id, {
       boundingbox: bbox, keepaspectratio: false, axis: false, grid: false,
       showCopyright: false, showNavigation: false, showInfobox: false,
-      pan: { enabled: true, needShift: false, needTwoFingers: true }, browserPan: { enabled: true },
+      pan: { enabled: true, needShift: true, needTwoFingers: true }, browserPan: { enabled: true },
       // JSXGraph refuses a step once past its limits; trackView() sets the exact ones.
       zoom: {
         enabled: true, wheel: true, needShift: false, needCtrl: true, factorX: 1.25, factorY: 1.25,
@@ -92,6 +93,53 @@ export function trackView(board, { w, h, pad, home }, relayout) {
       fitting = false;
     });
   });
+}
+
+/**
+ * Lets the reader move a figure's one handle by pressing or dragging anywhere
+ * on the plot, not only on the handle, which is a small target: `moveTo(px)`
+ * gets the pointer's x within the host. Pressed on the handle itself
+ * (`handleAt()` is its x), the drag keeps the offset, so a press alone does
+ * not move it. `grab()` runs when a drag starts, for the keyboard focus.
+ * On a touch screen a vertical swipe scrolls the page (css/figure.css), so a
+ * finger takes the handle only once it moves sideways, or with a tap.
+ * The host outlives its boards: call this once per widget.
+ * @param {HTMLElement} host
+ * @param {{ handleAt: () => number, moveTo: (px: number) => void, grab: () => void }} handle
+ */
+export function dragAcross(host, { handleAt, moveTo, grab }) {
+  const ON_HANDLE = 12, TOUCH_SLOP = 6;
+  /** @type {{ id: number, from: number, offset: number, moving: boolean } | null} */
+  let drag = null;
+  const at = (/** @type {PointerEvent} */ e) => e.clientX - host.getBoundingClientRect().left;
+  const start = (/** @type {number} */ px) => {
+    if (!drag) return;
+    drag.moving = true;
+    grab();
+    moveTo(px - drag.offset);
+  };
+  host.addEventListener('pointerdown', (e) => {
+    if (!e.isPrimary) { drag = null; return; } // a second finger: a pinch
+    if (e.button !== 0 || e.shiftKey || e.ctrlKey) return;
+    const px = at(e), off = px - handleAt();
+    drag = { id: e.pointerId, from: px, offset: Math.abs(off) <= ON_HANDLE ? off : 0, moving: false };
+    host.setPointerCapture(e.pointerId);
+    if (e.pointerType !== 'touch') start(px);
+  });
+  host.addEventListener('pointermove', (e) => {
+    if (drag?.id !== e.pointerId) return;
+    if (e.buttons === 0) { drag = null; return; } // released where no pointerup reached us
+    const px = at(e);
+    if (drag.moving) moveTo(px - drag.offset);
+    else if (Math.abs(px - drag.from) >= TOUCH_SLOP) start(px);
+  });
+  host.addEventListener('pointerup', (e) => {
+    if (drag?.id === e.pointerId && !drag.moving) start(at(e));
+    drag = null;
+  });
+  host.addEventListener('pointercancel', () => { drag = null; });
+  // The press's default action would take the focus off the handle again.
+  host.addEventListener('mousedown', (e) => e.preventDefault());
 }
 
 /**
