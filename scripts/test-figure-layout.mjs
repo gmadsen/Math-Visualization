@@ -8,7 +8,7 @@
 
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { niceStep, tickValues, clipLine, boxesOverlap, segmentHitsBox, placeLabels, aroundPoint, alongSegment } from '../js/figures/layout.mjs';
+import { niceStep, tickValues, clipLine, clipSegment, boxesOverlap, segmentHitsBox, placeLabels, aroundPoint, alongSegment, plotFrame } from '../js/figures/layout.mjs';
 import { FNS, A_MIN, A_MAX, meanValuePoint, secantSlope, scene, readoutTeX } from '../js/figures/mean-value-theorem-scene.mjs';
 
 test('niceStep picks 1, 2 or 5 times a power of ten with at least the asked spacing', () => {
@@ -19,8 +19,9 @@ test('niceStep picks 1, 2 or 5 times a power of ten with at least the asked spac
   assert.equal(niceStep(200, 500, 50), 20);
 });
 
-test('tickValues lists the multiples of the step inside the range, without zero and without -0', () => {
+test('tickValues lists the multiples of the step inside the range, zero only when asked, never -0', () => {
   assert.deepEqual(tickValues(-0.3, 3.2, 0.5), [0.5, 1, 1.5, 2, 2.5, 3]);
+  assert.deepEqual(tickValues(0, 3, 1, { zero: true }), [0, 1, 2, 3]);
   assert.deepEqual(tickValues(-1.65, 1.65, 0.5), [-1.5, -1, -0.5, 0.5, 1, 1.5]);
   assert.ok(tickValues(-1, 1, 0.1).every((v) => !Object.is(v, -0) && v !== 0));
 });
@@ -31,6 +32,26 @@ test('clipLine keeps the part of an infinite line inside a rectangle', () => {
   const d = clipLine([0, 0], [1, 1], r);
   assert.deepEqual(d, [[0, 0], [50, 50]]);
   assert.equal(clipLine([0, 80], [1, 0], r), null);
+});
+
+test('clipSegment keeps the part of a segment inside a rectangle', () => {
+  const r = { x: 0, y: 0, w: 100, h: 50 };
+  assert.deepEqual(clipSegment([-50, 25], [50, 25], r), [[0, 25], [50, 25]]);
+  assert.equal(clipSegment([-50, 80], [50, 80], r), null);
+});
+
+test('plotFrame puts tick numbers in the margins, zero included, and a zero line inside', () => {
+  const f = plotFrame({ w: 640, h: 340, pad: { left: 44, right: 12, top: 10, bottom: 28 }, x: [0, 3], y: [-1.6, 1.75], tickPx: 12, measure: (t) => [t.length * 7, 16] });
+  assert.deepEqual(f.plot, { x: 44, y: 10, w: 584, h: 302 });
+  assert.deepEqual(f.tickLabels.filter((t) => t.axis === 'x').map((t) => t.text), ['0', '0.5', '1', '1.5', '2', '2.5', '3']);
+  assert.ok(f.tickLabels.some((t) => t.axis === 'y' && t.text === '0'));
+  assert.ok(f.tickLabels.some((t) => t.text === '\u22121.5'), 'negative numbers use the minus sign');
+  for (const t of f.tickLabels) {
+    const inPlot = t.box.x < f.plot.x + f.plot.w && t.box.x + t.box.w > f.plot.x && t.box.y < f.plot.y + f.plot.h && t.box.y + t.box.h > f.plot.y;
+    assert.ok(!inPlot, `tick ${t.text} reaches into the plotted rectangle`);
+  }
+  assert.ok(f.zero && Math.abs(f.zero[0][1] - f.px(0, 0)[1]) < 1e-9);
+  assert.deepEqual(f.px(0, 1.75), [44, 10]);
 });
 
 test('boxesOverlap and segmentHitsBox', () => {
@@ -46,7 +67,7 @@ test('placeLabels avoids lines, boxes, other labels and the frame edge, and says
   const frame = { w: 200, h: 100 };
   const line = [[0, 50], [200, 50]];
   const placed = placeLabels({
-    frame,
+    frame: { x: 0, y: 0, ...frame },
     lines: [line],
     boxes: [{ x: 90, y: 20, w: 20, h: 20 }],
     labels: [
@@ -58,8 +79,16 @@ test('placeLabels avoids lines, boxes, other labels and the frame edge, and says
   for (const id of ['p', 'q', 'edge']) assert.ok(placed[id].ok, `${id} placed`);
   assert.ok(!boxesOverlap(placed.p.box, placed.q.box));
   assert.deepEqual([placed.edge.cx, placed.edge.cy], [40, 80]);
-  const stuck = placeLabels({ frame, lines: [], boxes: [], labels: [{ id: 'x', w: 300, h: 14, candidates: [[100, 50]] }] });
+  const stuck = placeLabels({ frame: { x: 0, y: 0, ...frame }, lines: [], boxes: [], labels: [{ id: 'x', w: 300, h: 14, candidates: [[100, 50]] }] });
   assert.equal(stuck.x.ok, false);
+});
+
+test('placeLabels takes a clear place inside `prefer` over one outside it', () => {
+  const frame = { x: 0, y: 0, w: 200, h: 100 }, prefer = { x: 50, y: 0, w: 150, h: 100 };
+  const placed = placeLabels({ frame, prefer, lines: [], boxes: [], labels: [{ id: 'p', w: 20, h: 10, candidates: [[20, 50], [100, 50]] }] });
+  assert.deepEqual([placed.p.cx, placed.p.ok], [100, true]);
+  const outside = placeLabels({ frame, prefer, lines: [], boxes: [], labels: [{ id: 'p', w: 20, h: 10, candidates: [[20, 50]] }] });
+  assert.deepEqual([outside.p.cx, outside.p.ok], [20, true]);
 });
 
 test('alongSegment offers both sides of a segment, the upper side first', () => {
@@ -87,8 +116,8 @@ test('the readout states the function, both slopes and c', () => {
 });
 
 // The pixel sizes the figure meets: the page's 640 px figure, a narrower
-// window, and phones, where css/figure.css keeps the board at least 230 px tall.
-const SIZES = [[640, 340], [480, 255], [330, 230], [300, 230]];
+// window, and phones, where css/figure.css keeps the board at least 270 px tall.
+const SIZES = [[640, 340], [520, 276], [330, 270], [300, 270]];
 
 test('every label of w-mvt sits inside the frame, clear of other labels, tick numbers and lines, for every a', () => {
   const bad = [];
@@ -114,6 +143,22 @@ test('every label of w-mvt sits inside the frame, clear of other labels, tick nu
     }
   }
   assert.deepEqual(bad.slice(0, 20), [], `${bad.length} problems`);
+});
+
+test('no line of w-mvt reaches a tick number, for every a', () => {
+  const bad = [];
+  for (const [w, h] of SIZES) {
+    for (const key of Object.keys(FNS)) {
+      for (let i = 0; i <= 56; i++) {
+        const a = A_MIN + (A_MAX - A_MIN) * i / 56, s = scene(key, a, w, h);
+        const lines = [s.curve, s.secant, ...(s.tangent ? [s.tangent] : []), ...(s.cTangent ? [s.cTangent] : []), ...(s.zero ? [s.zero] : [])];
+        for (const t of s.tickLabels) {
+          for (const pl of lines) for (let j = 1; j < pl.length; j++) if (segmentHitsBox(pl[j - 1], pl[j], t.box)) { bad.push(`${w}x${h} ${key} a=${a.toFixed(2)}: tick ${t.text}`); break; }
+        }
+      }
+    }
+  }
+  assert.deepEqual(bad.slice(0, 10), [], `${bad.length} problems`);
 });
 
 test('every tick number sits inside the frame', () => {

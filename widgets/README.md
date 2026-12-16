@@ -126,6 +126,16 @@ Quickstart: `node scripts/new-widget.mjs <slug> [--family <f>] [--dimension 2d|3
 5. Run `node scripts/rebuild.mjs`: it renders the page (the `pages` step writes `<topic>.html`), and its `widget-params` step (`scripts/validate-widget-params.mjs`) AJV-validates every slug-referenced params block against its schema. Breaking the schema or omitting a required field is a hard CI failure.
 6. Exercise the widget in a real browser (AGENTS.md § "Verification").
 
+## Figure modules
+
+A figure drawn by a library (JSXGraph for function plots, PLAN.md § "Web app") is a **figure module**: an ES module in `js/figures/`, not a plain script, under a registry slug like any widget. The first is `mean-value-theorem` (`w-mvt` on `real-analysis`). One figure is four files:
+
+- `widgets/<slug>/` (schema, README, `index.mjs`): `renderMarkup` returns `figureWidget(…)` from [`_shared/static-figure.mjs`](./_shared/static-figure.mjs) with the figure's **static form**, an SVG of its opening state with its labels; `renderScript` returns `''`. No `widget-script` block in the content.
+- `js/figures/<name>-scene.mjs`: the mathematics and the picture laid out in pixels (frame, tick numbers, label places from [`js/figures/layout.mjs`](../js/figures/layout.mjs)), with no DOM and no library, so the build draws the static form from it and the live figure places its labels by the same call.
+- `js/figures/<name>.mjs`: the live figure. It calls `mountAll('<name>', mount)` from [`js/figures/board.mjs`](../js/figures/board.mjs) (the shared layer: board in the notebook's style, axes, HTML labels in colour tokens), which swaps the static form out and sets the widget's `data-figure-state` to `live`.
+
+Every figure module has a static form, and it must be a true picture: it is what a reader sees with scripts off, until the module has loaded, and on a page opened by double-click, where browsers refuse module scripts (the offline bundle's `serve.sh` gives the live figure). While static, the hint says it is a still picture and the controls are hidden (`css/figure.css`), so no control is dead. The template loads `css/figure.css` and `<script type="module" src="./js/figures/<name>.mjs">` on a page whose widgets name `data-figure="<name>"`; nothing else loads the library. JSXGraph is pinned in `scripts/package.json` and copied to `vendor/jsxgraph/` by `scripts/build-vendor.mjs`. The modules are typed with JSDoc (`// @ts-check`), checked by `npm run check` in `app/`, so no compile step enters the rebuild chain. Test the scene without a browser (`scripts/test-figure-layout.mjs`: every label in the frame and clear, over every state the controls reach) and drive the live figure in `scripts/test-browser-smoke.mjs`'s sample.
+
 ## Presentational "artifact" params
 
 Some fields carry per-widget bytes that don't generalize (script bodies, markup, comment banners, inline style attributes one widget uses but others don't). Mark them in the schema and README as artifacts (`x-artifact: true`). Every other field is fundamental data that any renderer needs.

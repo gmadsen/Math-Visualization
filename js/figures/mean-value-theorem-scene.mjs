@@ -7,7 +7,7 @@
 // label places from the same call; the two cannot disagree about where a
 // label goes. Unit tests: scripts/test-figure-layout.mjs.
 
-import { niceStep, tickValues, clipLine, boxAt, placeLabels, aroundPoint, alongSegment } from './layout.mjs';
+import { clipLine, clipSegment, boxAt, placeLabels, plotFrame, aroundPoint, alongSegment } from './layout.mjs';
 
 /** @typedef {import('./layout.mjs').Pt} Pt */
 /** @typedef {import('./layout.mjs').Box} Box */
@@ -70,8 +70,8 @@ export function readoutTeX(key, a) {
 export function optionTeX(key) { return `$f(x) = ${FNS[key].tex}$`; }
 
 // Pixels of frame kept around the plotted rectangle [0, 3] × [ylo, yhi]:
-// the left margin holds the y tick numbers.
-const PAD = { left: 40, right: 14, top: 12, bottom: 12 };
+// the left and bottom margins hold the tick numbers.
+const PAD = { left: 44, right: 12, top: 10, bottom: 28 };
 export const LABEL_PX = 13, TICK_PX = 12;
 export const RADIUS = { a: 6, c: 4.5, end: 4 };
 
@@ -82,11 +82,6 @@ export const RADIUS = { a: 6, c: 4.5, end: 4 };
  */
 export function estimateSize(text, px) {
   return [Math.ceil(text.length * 0.58 * px) + 2, Math.ceil(px * 1.3)];
-}
-
-/** U+2212 for negatives, at most two decimals. @param {number} v */
-export function tickText(v) {
-  return String(+v.toFixed(2)).replace('-', '−');
 }
 
 /** @param {Fn} F @returns {[number, number]} */
@@ -118,27 +113,8 @@ export const LABELS = [
  */
 export function scene(key, a, w, h, measure = estimateSize) {
   const F = FNS[key];
-  const [ylo, yhi] = dataRange(F);
-  const kx = (w - PAD.left - PAD.right) / (X1 - X0), ky = (h - PAD.top - PAD.bottom) / (yhi - ylo);
-  /** @type {(x: number, y: number) => Pt} */
-  const px = (x, y) => [PAD.left + (x - X0) * kx, PAD.top + (yhi - y) * ky];
-  const frame = { x: 0, y: 0, w, h };
-  /** @type {[number, number, number, number]} [xmin, ymax, xmax, ymin], JSXGraph's order */
-  const bbox = [X0 - PAD.left / kx, yhi + PAD.top / ky, X1 + PAD.right / kx, ylo - PAD.bottom / ky];
-
-  const xStep = niceStep(X1 - X0, w - PAD.left - PAD.right, 56);
-  const yStep = niceStep(yhi - ylo, h - PAD.top - PAD.bottom, 28);
-  const [ox, oy] = px(0, 0);
-  const tickLabels = [
-    ...tickValues(bbox[0], bbox[2], xStep).map((v) => {
-      const text = tickText(v), [tw, th] = measure(text, TICK_PX), [cx] = px(v, 0);
-      return { axis: 'x', value: v, text, cx, cy: oy + 5 + th / 2, box: boxAt(cx, oy + 5 + th / 2, tw, th) };
-    }),
-    ...tickValues(bbox[3], bbox[1], yStep).map((v) => {
-      const text = tickText(v), [tw, th] = measure(text, TICK_PX), [, cy] = px(0, v);
-      return { axis: 'y', value: v, text, cx: ox - 6 - tw / 2, cy, box: boxAt(ox - 6 - tw / 2, cy, tw, th) };
-    }),
-  ].filter((t) => t.box.x >= 0 && t.box.y >= 0 && t.box.x + t.box.w <= w && t.box.y + t.box.h <= h);
+  const frame = plotFrame({ w, h, pad: PAD, x: [X0, X1], y: dataRange(F), tickPx: TICK_PX, measure });
+  const { plot, px, kx, ky } = frame;
 
   /** @type {Pt[]} */
   const curve = [];
@@ -148,19 +124,21 @@ export function scene(key, a, w, h, measure = estimateSize) {
   // Direction of slope m in pixels (y grows downwards).
   /** @type {(m: number) => Pt} */
   const dir = (m) => { const v = [kx, -m * ky], n = Math.hypot(v[0], v[1]); return [v[0] / n, v[1] / n]; };
-  const tangent = clipLine(P, dir(F.df(a)), frame);
+  // Lines stay inside the plotted rectangle, so none reaches a tick number.
+  const tangent = clipLine(P, dir(F.df(a)), plot);
   const C = c === null ? null : px(c, F.f(c));
   // A short stretch of the tangent at c, drawn dashed: it is parallel to the secant.
   /** @type {[Pt, Pt] | null} */
-  const cTangent = C && (() => { const d = dir(s), r = Math.min(60, w / 10); return [[C[0] - r * d[0], C[1] - r * d[1]], [C[0] + r * d[0], C[1] + r * d[1]]]; })();
+  const cTangent = C && (() => { const d = dir(s), r = Math.min(60, w / 10); return clipSegment([C[0] - r * d[0], C[1] - r * d[1]], [C[0] + r * d[0], C[1] + r * d[1]], plot); })();
 
   /** @type {Pt[][]} */
-  const lines = [curve, [A, B], [[0, oy], [w, oy]], [[ox, 0], [ox, h]]];
+  const lines = [curve, [A, B], ...frame.spines, ...frame.ticks];
+  if (frame.zero) lines.push(frame.zero);
   if (tangent) lines.push(tangent);
   if (cTangent) lines.push(cTangent);
   /** @type {(p: Pt, r: number) => Box} */
   const disc = (p, r) => boxAt(p[0], p[1], 2 * r + 2, 2 * r + 2);
-  const boxes = [...tickLabels.map((t) => t.box), disc(A, RADIUS.end), disc(B, RADIUS.end), disc(P, RADIUS.a), ...(C ? [disc(C, RADIUS.c)] : [])];
+  const boxes = [...frame.tickLabels.map((t) => t.box), disc(A, RADIUS.end), disc(B, RADIUS.end), disc(P, RADIUS.a), ...(C ? [disc(C, RADIUS.c)] : [])];
 
   // Along a line, far from the point the line is drawn through first: near
   // it the tangent runs into the curve.
@@ -175,11 +153,11 @@ export function scene(key, a, w, h, measure = estimateSize) {
     else candidates = alongSegment(A, B, lw, lh, 4, [0.5, 0.35, 0.65, 0.2, 0.8, 0.1, 0.9]);
     return [{ id: l.id, w: lw, h: lh, candidates }];
   });
-  const placed = placeLabels({ frame, lines, boxes, labels: requests });
+  const placed = placeLabels({ frame: { x: 0, y: 0, w, h }, prefer: plot, lines, boxes, labels: requests });
   const labels = LABELS.filter((l) => placed[l.id]).map((l) => ({ ...l, ...placed[l.id] }));
 
   return {
-    w, h, bbox, xStep, yStep, origin: [ox, oy], tickLabels, curve,
-    secant: [A, B], tangent, point: P, c, cPoint: C, cTangent, labels,
+    w, h, bbox: frame.bbox, plot, spines: frame.spines, ticks: frame.ticks, zero: frame.zero, tickLabels: frame.tickLabels,
+    curve, secant: [A, B], tangent, point: P, c, cPoint: C, cTangent, labels,
   };
 }

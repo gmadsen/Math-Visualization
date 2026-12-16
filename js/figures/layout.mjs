@@ -31,14 +31,14 @@ export function niceStep(span, px, minPx) {
 }
 
 /**
- * The nonzero multiples of `step` in [lo, hi].
- * @param {number} lo @param {number} hi @param {number} step
+ * The multiples of `step` in [lo, hi]; zero only if `zero` is set.
+ * @param {number} lo @param {number} hi @param {number} step @param {{ zero?: boolean }} [opts]
  * @returns {number[]}
  */
-export function tickValues(lo, hi, step) {
+export function tickValues(lo, hi, step, { zero = false } = {}) {
   const out = [];
   for (let k = Math.ceil(lo / step - 1e-9); k <= Math.floor(hi / step + 1e-9); k++) {
-    if (k !== 0) out.push(+(k * step).toPrecision(12));
+    if (k !== 0 || zero) out.push(k === 0 ? 0 : +(k * step).toPrecision(12));
   }
   return out;
 }
@@ -64,6 +64,17 @@ export function clipLine(p, d, box) {
   const t = clipParams(p, d, box, -Infinity, Infinity);
   if (!t || t[1] - t[0] < 1e-9) return null;
   return [[p[0] + t[0] * d[0], p[1] + t[0] * d[1]], [p[0] + t[1] * d[0], p[1] + t[1] * d[1]]];
+}
+
+/**
+ * The part of the segment ab inside `box`, or null.
+ * @param {Pt} a @param {Pt} b @param {Box} box @returns {[Pt, Pt] | null}
+ */
+export function clipSegment(a, b, box) {
+  const d = /** @type {Pt} */ ([b[0] - a[0], b[1] - a[1]]);
+  const t = clipParams(a, d, box, 0, 1);
+  if (!t || t[1] - t[0] < 1e-9) return null;
+  return [[a[0] + t[0] * d[0], a[1] + t[0] * d[1]], [a[0] + t[1] * d[0], a[1] + t[1] * d[1]]];
 }
 
 /** @param {Box} a @param {Box} b */
@@ -132,13 +143,14 @@ export function alongSegment(a, b, w, h, gap, fractions) {
 
 /**
  * Places labels in order, each at its first candidate whose box (grown by
- * `margin`) stays inside the frame and meets no line, no fixed box and no
- * label placed before it. A label with no such candidate takes the one with
- * the fewest conflicts and `ok: false`, so a caller or a test can see it.
- * @param {{ frame: { w: number, h: number }, lines: Pt[][], boxes: Box[], labels: LabelRequest[], margin?: number }} spec
+ * `margin`) stays inside `frame` and meets no line, no fixed box and no
+ * label placed before it; inside `prefer` (the plotted rectangle) if any such
+ * candidate is. A label with no such candidate takes the one with the fewest
+ * conflicts and `ok: false`, so a caller or a test can see it.
+ * @param {{ frame: Box, prefer?: Box, lines: Pt[][], boxes: Box[], labels: LabelRequest[], margin?: number }} spec
  * @returns {Record<string, Placement>}
  */
-export function placeLabels({ frame, lines, boxes, labels, margin = 2 }) {
+export function placeLabels({ frame, prefer = frame, lines, boxes, labels, margin = 2 }) {
   /** @type {Record<string, Placement>} */
   const out = {};
   /** @type {Box[]} */
@@ -148,11 +160,12 @@ export function placeLabels({ frame, lines, boxes, labels, margin = 2 }) {
     for (const [cx, cy] of l.candidates) {
       const box = boxAt(cx, cy, l.w, l.h), grown = inflate(box, margin);
       let cost = 0;
-      if (grown.x < 0 || grown.y < 0 || grown.x + grown.w > frame.w || grown.y + grown.h > frame.h) cost += 1000;
+      if (grown.x < frame.x || grown.y < frame.y || grown.x + grown.w > frame.x + frame.w || grown.y + grown.h > frame.y + frame.h) cost += 1000;
       for (const pl of lines) for (let i = 1; i < pl.length; i++) if (segmentHitsBox(pl[i - 1], pl[i], grown)) { cost += 1; break; }
       for (const b of boxes) if (boxesOverlap(grown, b)) cost += 1;
       for (const b of taken) if (boxesOverlap(grown, b)) cost += 10;
-      if (cost < bestCost) { best = { cx, cy, box, ok: cost === 0 }; bestCost = cost; }
+      if (grown.x < prefer.x || grown.y < prefer.y || grown.x + grown.w > prefer.x + prefer.w || grown.y + grown.h > prefer.y + prefer.h) cost += 0.5;
+      if (cost < bestCost) { best = { cx, cy, box, ok: cost < 1 }; bestCost = cost; }
       if (cost === 0) break;
     }
     if (!best) throw new Error(`label ${l.id} has no candidates`);
@@ -160,4 +173,61 @@ export function placeLabels({ frame, lines, boxes, labels, margin = 2 }) {
     taken.push(best.box);
   }
   return out;
+}
+
+/**
+ * @typedef {object} TickLabel
+ * @property {'x' | 'y'} axis
+ * @property {number} value
+ * @property {string} text
+ * @property {number} cx
+ * @property {number} cy
+ * @property {Box} box
+ */
+
+/** U+2212 for negatives, at most two decimals. @param {number} v */
+export function tickText(v) {
+  return String(+v.toFixed(2)).replace('-', '\u2212');
+}
+
+const TICK_LEN = 5;
+
+/**
+ * The frame of a function plot of [x0, x1] × [y0, y1] in a w×h px figure:
+ * the plotted rectangle inset by `pad`, a spine down its left side and one
+ * along its bottom with outward ticks, their numbers in the margins (where
+ * no line of the plot reaches them), and a zero line across the rectangle
+ * when y = 0 is inside it. `measure(text, px)` gives a tick number's size.
+ * @param {{ w: number, h: number, pad: { left: number, right: number, top: number, bottom: number },
+ *   x: [number, number], y: [number, number], tickPx: number, measure: (text: string, px: number) => [number, number] }} spec
+ */
+export function plotFrame({ w, h, pad, x: [x0, x1], y: [y0, y1], tickPx, measure }) {
+  /** @type {Box} */
+  const plot = { x: pad.left, y: pad.top, w: w - pad.left - pad.right, h: h - pad.top - pad.bottom };
+  const kx = plot.w / (x1 - x0), ky = plot.h / (y1 - y0);
+  /** @type {(x: number, y: number) => Pt} */
+  const px = (x, y) => [plot.x + (x - x0) * kx, plot.y + (y1 - y) * ky];
+  /** @type {[number, number, number, number]} [xmin, ymax, xmax, ymin], JSXGraph's order */
+  const bbox = [x0 - pad.left / kx, y1 + pad.top / ky, x1 + pad.right / kx, y0 - pad.bottom / ky];
+  const xStep = niceStep(x1 - x0, plot.w, 56), yStep = niceStep(y1 - y0, plot.h, 28);
+  const left = plot.x, bottom = plot.y + plot.h, right = plot.x + plot.w;
+  /** @type {[Pt, Pt][]} */
+  const spines = [[[left, plot.y], [left, bottom]], [[left, bottom], [right, bottom]]];
+  /** @type {[Pt, Pt][]} */
+  const ticks = [];
+  /** @type {TickLabel[]} */
+  const tickLabels = [];
+  for (const v of tickValues(x0, x1, xStep, { zero: true })) {
+    const [cx] = px(v, 0), text = tickText(v), [tw, th] = measure(text, tickPx), cy = bottom + TICK_LEN + 2 + th / 2;
+    ticks.push([[cx, bottom], [cx, bottom + TICK_LEN]]);
+    tickLabels.push({ axis: 'x', value: v, text, cx, cy, box: boxAt(cx, cy, tw, th) });
+  }
+  for (const v of tickValues(y0, y1, yStep, { zero: true })) {
+    const [, cy] = px(0, v), text = tickText(v), [tw, th] = measure(text, tickPx), cx = left - TICK_LEN - 3 - tw / 2;
+    ticks.push([[left - TICK_LEN, cy], [left, cy]]);
+    tickLabels.push({ axis: 'y', value: v, text, cx, cy, box: boxAt(cx, cy, tw, th) });
+  }
+  /** @type {[Pt, Pt] | null} */
+  const zero = y0 < 0 && y1 > 0 ? [[left, px(0, 0)[1]], [right, px(0, 0)[1]]] : null;
+  return { plot, px, kx, ky, bbox, xStep, yStep, spines, ticks, zero, tickLabels };
 }

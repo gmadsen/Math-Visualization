@@ -6,7 +6,7 @@
 // says data-figure="mean-value-theorem"; the widget's markup, static form
 // included, comes from widgets/mean-value-theorem/index.mjs.
 
-import { JXG, STILL, accentText, axes, mountAll, sizeOf, startBoard, text, toUser } from './board.mjs';
+import { JXG, STILL, accentText, mountAll, plotFrameLines, pxSegment, sizeOf, startBoard, text, toUser } from './board.mjs';
 import { A_MAX, A_MIN, FNS, LABELS, LABEL_PX, RADIUS, TICK_PX, X0, X1, estimateSize, meanValuePoint, readoutTeX, scene, secantSlope } from './mean-value-theorem-scene.mjs';
 
 const KEY_STEP = 0.05, PAGE_STEP = 0.25;
@@ -48,7 +48,9 @@ function mount(widget) {
       description: 'The graph of f on [0, 3], the secant from 0 to 3, the tangent at the point a on the curve, and the point c where the tangent is parallel to the secant.',
     });
     board.suspendUpdate();
-    axes(board, cur.xStep, cur.yStep);
+    /** @type {(p: import('./layout.mjs').Pt) => import('./layout.mjs').Pt} */
+    const toU = (p) => toUser(/** @type {NonNullable<typeof cur>} */ (cur).bbox, w, h, p);
+    plotFrameLines(board, cur, toU);
     board.create('functiongraph', [F.f, X0, X1], { ...STILL, strokeColor: 'var(--pink)', strokeWidth: 2 });
     const A = board.create('point', [X0, F.f(X0)], { ...STILL, name: '', withLabel: false, size: RADIUS.end, fillColor: 'var(--violet)', strokeColor: 'var(--violet)' });
     const B = board.create('point', [X1, F.f(X1)], { ...STILL, name: '', withLabel: false, size: RADIUS.end, fillColor: 'var(--violet)', strokeColor: 'var(--violet)' });
@@ -60,13 +62,12 @@ function mount(widget) {
       highlight: false, name: '', withLabel: false, size: RADIUS.a, fillColor: 'var(--yellow)', strokeColor: 'var(--panel)', strokeWidth: 1.5,
       showInfobox: false,
     });
-    const ga = () => glider.X();
-    board.create('line', [[() => ga(), () => F.f(ga())], [() => ga() + 1, () => F.f(ga()) + F.df(ga())]], { ...STILL, strokeColor: 'var(--yellow)', strokeWidth: 2 });
+    // The tangent at a, clipped by the scene to the plotted rectangle; it follows a on each update.
+    pxSegment(board, () => cur?.tangent ?? null, toU, { strokeColor: 'var(--yellow)', strokeWidth: 2 });
     const c = meanValuePoint(F);
     if (c !== null) {
-      // The dashed stretch through c parallel to the secant, its length in pixels from the scene.
-      const end = (/** @type {0 | 1} */ i, /** @type {0 | 1} */ k) => () => (cur?.cTangent ? toUser(cur.bbox, w, h, cur.cTangent[i])[k] : 0);
-      board.create('segment', [[end(0, 0), end(0, 1)], [end(1, 0), end(1, 1)]], { ...STILL, strokeColor: 'var(--green)', strokeWidth: 2, dash: 2 });
+      // The dashed stretch through c parallel to the secant.
+      pxSegment(board, () => cur?.cTangent ?? null, toU, { strokeColor: 'var(--green)', strokeWidth: 2, dash: 2 });
       board.create('point', [c, F.f(c)], { ...STILL, name: '', withLabel: false, size: RADIUS.c, fillColor: 'var(--green)', strokeColor: 'var(--panel)', strokeWidth: 1.5 });
     }
     labels = Object.fromEntries(LABELS.map((l) => [l.id, text(board, l.html, 'mv-label', accentText(l.color))]));

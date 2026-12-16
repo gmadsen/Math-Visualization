@@ -42,17 +42,13 @@ export function svgText(cx, cy, html, px, attrs) {
 }
 
 /**
- * Axes through the origin with tick marks and their numbers, from a scene's
- * { w, h, origin: [ox, oy], tickLabels: [{ axis, cx, cy, text }] }.
+ * A plot's frame (js/figures/layout.mjs plotFrame()): the zero line, the
+ * spines with their ticks, and the tick numbers.
  */
-export function svgAxes({ w, h, origin: [ox, oy], tickLabels }, tickPx) {
-  const out = [svgLine([[0, oy], [w, oy]], { stroke: 'var(--mute)' }), svgLine([[ox, 0], [ox, h]], { stroke: 'var(--mute)' })];
-  for (const t of tickLabels) {
-    out.push(t.axis === 'x'
-      ? svgLine([[t.cx, oy - 4], [t.cx, oy + 4]], { stroke: 'var(--mute)' })
-      : svgLine([[ox - 4, t.cy], [ox + 4, t.cy]], { stroke: 'var(--mute)' }));
-    out.push(svgText(t.cx, t.cy, escapeHtml(t.text), tickPx, { fill: 'var(--mute)', class: 'halo' }));
-  }
+export function svgPlotFrame({ spines, ticks, zero, tickLabels }, tickPx) {
+  const out = zero ? [svgLine(zero, { stroke: 'var(--line)' })] : [];
+  for (const seg of [...spines, ...ticks]) out.push(svgLine(seg, { stroke: 'var(--mute)' }));
+  for (const t of tickLabels) out.push(svgText(t.cx, t.cy, escapeHtml(t.text), tickPx, { fill: 'var(--mute)' }));
   return out.join('');
 }
 

@@ -60,17 +60,25 @@ export function startBoard(host, { bbox, title, description }) {
 export const STILL = { highlight: false, fixed: true, tabindex: null };
 
 /**
- * x and y axes through the origin with ticks every xStep / yStep. Their
- * numbers are labels of the module's own (text()), placed by its layout.
- * @param {any} board @param {number} xStep @param {number} yStep
+ * A plot's frame (layout.mjs plotFrame()) drawn as fixed segments: the zero
+ * line, the spines and their ticks. `toU` maps a pixel point to board
+ * coordinates; the board is rebuilt when its size changes, so they stay put.
+ * @param {any} board @param {{ spines: [Pt, Pt][], ticks: [Pt, Pt][], zero: [Pt, Pt] | null }} frame @param {(p: Pt) => Pt} toU
  */
-export function axes(board, xStep, yStep) {
-  const style = (/** @type {number} */ step) => ({
-    ...STILL, strokeColor: 'var(--mute)', strokeWidth: 1, firstArrow: false, lastArrow: false, withLabel: false,
-    ticks: { ...STILL, drawLabels: false, insertTicks: false, ticksDistance: step, minorTicks: 0, majorHeight: 8, drawZero: false, strokeColor: 'var(--mute)', strokeOpacity: 1 },
-  });
-  board.create('axis', [[0, 0], [1, 0]], style(xStep));
-  board.create('axis', [[0, 0], [0, 1]], style(yStep));
+export function plotFrameLines(board, { spines, ticks, zero }, toU) {
+  if (zero) board.create('segment', [toU(zero[0]), toU(zero[1])], { ...STILL, strokeColor: 'var(--line)', strokeWidth: 1 });
+  for (const [p, q] of [...spines, ...ticks]) board.create('segment', [toU(p), toU(q)], { ...STILL, strokeColor: 'var(--mute)', strokeWidth: 1 });
+}
+
+/**
+ * A segment whose ends, in pixels, `ends()` gives at each update (null hides
+ * nothing but draws nothing sensible, so return one whenever it is shown).
+ * For lines the layout clips to the plotted rectangle and moves with a handle.
+ * @param {any} board @param {() => [Pt, Pt] | null} ends @param {(p: Pt) => Pt} toU @param {object} style
+ */
+export function pxSegment(board, ends, toU, style) {
+  const at = (/** @type {0 | 1} */ i, /** @type {0 | 1} */ k) => () => { const e = ends(); return e ? toU(e[i])[k] : NaN; };
+  return board.create('segment', [[at(0, 0), at(0, 1)], [at(1, 0), at(1, 1)]], { ...STILL, ...style });
 }
 
 /**
