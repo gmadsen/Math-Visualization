@@ -96,7 +96,7 @@ export function renderScript(params) {
     `    var lines = [];\n` +
     `    if(winding!==0){\n` +
     `      lines.push('The image of the boundary winds ' + Math.abs(winding) + ' time(s) around f(z\\u2080), so f(z\\u2080) lies in the INTERIOR of f(disk): the image is an OPEN set.');\n` +
-    `      lines.push('Open mapping theorem: a non-constant holomorphic map sends open sets to open sets. (No real-variable map like x\\u00b2 does this \\u2014 it is special to holomorphy.)');\n` +
+    `      lines.push('Open mapping theorem: a non-constant holomorphic map sends open sets to open sets. (A merely smooth map need not: Re z and |z| flatten the disk onto a segment.)');\n` +
     `      if(Math.abs(winding)>1) lines.push('Winding ' + Math.abs(winding) + ' means f is locally ' + Math.abs(winding) + '-to-1 here (a critical point), but the image is still open.');\n` +
     `    } else {\n` +
     `      lines.push('The image is just a segment \\u2014 a 1-D set, which has EMPTY INTERIOR in \\u2102. So no point of it (f(z\\u2080) included) is an interior point, and the image is NOT open. (The boundary image doesn\\u2019t enclose f(z\\u2080): winding 0.)');\n` +

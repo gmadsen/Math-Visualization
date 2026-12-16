@@ -35,8 +35,9 @@
         },
         {
           "type": "construction",
-          "q": "On the complex plane below, place a marker at the primitive sixth root of unity $\\zeta_6 = e^{i\\pi/3}$. Real axis runs left-right; imaginary axis runs up (note the SVG $y$-axis has been flipped so positive imaginary is up). Unit circle is shown.",
+          "q": "On the complex plane below, place a marker at the primitive sixth root of unity $\\zeta_6 = e^{i\\pi/3}$. The real axis runs to the right and the imaginary axis up; the unit circle is drawn.",
           "viewBox": "-1.2 -1.2 2.4 2.4",
+          "background": "<g stroke='var(--mute)' stroke-width='0.01' fill='none'><line x1='-1.2' y1='0' x2='1.2' y2='0'/><line x1='0' y1='-1.2' x2='0' y2='1.2'/><circle r='1' stroke='var(--cyan)' stroke-width='0.015'/></g><g fill='var(--ink)' font-size='0.13'><text x='1.04' y='0.14'>1</text><text x='0.05' y='-1.05'>i</text></g>",
           "start": {
             "x": 0,
             "y": 0
@@ -48,7 +49,7 @@
             "tolerance": 0.15
           },
           "hint": "$\\zeta_6 = \\cos(\\pi/3) + i\\sin(\\pi/3) = 1/2 + i\\sqrt{3}/2$.",
-          "explain": "The primitive sixth root of unity is $\\zeta_6 = e^{i\\pi/3} = \\cos(\\pi/3) + i\\sin(\\pi/3) = 1/2 + i\\sqrt{3}/2 \\approx 0.5 + 0.866 i$. In the SVG viewBox the $y$-axis points down, so the target coordinate is $(0.5, -\\sqrt{3}/2)$."
+          "explain": "The primitive sixth root of unity is $\\zeta_6 = e^{i\\pi/3} = \\cos(\\pi/3) + i\\sin(\\pi/3) = 1/2 + i\\sqrt{3}/2 \\approx 0.5 + 0.866 i$. It lies on the unit circle, $60°$ counterclockwise from $1$."
         }
       ],
       "hard": [
@@ -65,15 +66,15 @@
         },
         {
           "type": "mcq",
-          "q": "Which property of $|\\cdot|$ on $\\mathbb{C}$ fails for the function $f(z) = \\operatorname{Re}(z)$?",
+          "q": "The modulus $|\\cdot|$ on $\\mathbb{C}$ has all four properties below. Which one does $f(z) = \\operatorname{Re}(z)$ share?",
           "choices": [
             "sub-multiplicativity: $f(zw) \\le f(z)f(w)$",
             "the triangle inequality: $f(z+w) \\le f(z) + f(w)$",
             "homogeneity: $f(\\lambda z) = |\\lambda|f(z)$ for all $\\lambda \\in \\mathbb{C}$",
             "positive-definiteness: $f(z) = 0 \\Rightarrow z = 0$"
           ],
-          "answer": 2,
-          "explain": "$\\operatorname{Re}(\\lambda z) = \\operatorname{Re}(\\lambda)\\operatorname{Re}(z) - \\operatorname{Im}(\\lambda)\\operatorname{Im}(z)$, which does not equal $|\\lambda|\\operatorname{Re}(z)$ in general (e.g.~$\\lambda = i$, $z = 1$ gives $\\operatorname{Re}(i \\cdot 1) = 0 \\neq 1 \\cdot 1$). Also positive-definiteness fails ($f(i) = 0$ but $i \\neq 0$), but homogeneity is the cleanest single counterexample structural failure of a norm."
+          "answer": 1,
+          "explain": "$\\operatorname{Re}(z+w) = \\operatorname{Re}(z)+\\operatorname{Re}(w)$, so the triangle inequality holds, with equality. The others fail: $\\operatorname{Re}\\bigl((1+i)(1-i)\\bigr) = 2 > 1\\cdot 1$ breaks sub-multiplicativity; $\\lambda = i$, $z = 1$ gives $\\operatorname{Re}(i) = 0 \\ne |i|\\cdot 1$, which breaks homogeneity; and $f(i) = 0$ with $i \\ne 0$ breaks positive-definiteness."
         }
       ]
     },
@@ -192,10 +193,10 @@
           "q": "If $f$ is holomorphic at $z_0$ and $f'(z_0) = 0$, is $f$ conformal (angle-preserving) at $z_0$?",
           "choices": [
             "yes, always",
-            "no — angles get multiplied by the order of vanishing"
+            "no — angles get multiplied by the order to which $f-f(z_0)$ vanishes at $z_0$"
           ],
           "answer": 1,
-          "explain": "Where $f'(z_0)=0$, $f$ is not a similarity at first order; if $f$ vanishes to order $n$ at $z_0$, angles between curves through $z_0$ get multiplied by $n$."
+          "explain": "Where $f'(z_0)=0$, $f$ is not a similarity at first order; if $f-f(z_0)$ vanishes to order $n$ at $z_0$, angles between curves through $z_0$ get multiplied by $n$."
         },
         {
           "type": "numeric",
@@ -547,12 +548,12 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "By the maximum modulus principle, a nonconstant holomorphic function on a bounded domain attains the maximum of $|f|$:",
+          "q": "Let $f$ be nonconstant and holomorphic on a bounded domain, and continuous on its closure. By the maximum modulus principle, $|f|$ attains its maximum over the closure:",
           "choices": [
             "on the boundary, never at an interior point",
             "at an interior critical point",
             "at a zero of $f$",
-            "nowhere"
+            "both on the boundary and at an interior point"
           ],
           "answer": 0,
           "explain": "An interior maximum of $|f|$ would force $f$ to be constant, so for nonconstant $f$ the maximum is on the boundary.",
@@ -787,15 +788,15 @@
         },
         {
           "type": "mcq",
-          "q": "Why is open mapping equivalent to the local biholomorphism statement \"$f'(z_0)\\ne 0 \\Rightarrow f$ is a biholomorphism near $z_0$\"?",
+          "q": "Let $f$ be nonconstant and holomorphic near $z_0$. The open mapping theorem says that $f$ sends neighbourhoods of $z_0$ to neighbourhoods of $f(z_0)$. What does $f'(z_0)\\ne 0$ add?",
           "choices": [
-            "Both are direct corollaries of the inverse function theorem on $\\mathbb{R}^2$",
-            "Open mapping implies a non-constant $f$ is locally invertible; combined with $f' \\ne 0$ it gives a holomorphic local inverse",
-            "They are independent statements, equivalence is a coincidence",
-            "Schwarz lemma upgrades open mapping to bijection"
+            "Nothing: every open holomorphic map is locally invertible",
+            "$f$ takes each value near $f(z_0)$ only once near $z_0$, so it has a local inverse, which is holomorphic",
+            "$f$ is injective on its whole domain",
+            "Without it, $f$ need not be open at $z_0$"
           ],
           "answer": 1,
-          "explain": "Open mapping shows $f$ takes a neighborhood onto a neighborhood; $f' \\ne 0$ rules out branch-multiplicity in the Rouché count, so the map is locally injective. Holomorphy of the inverse follows from the same Cauchy-Riemann argument."
+          "explain": "By the Rouché count, $f$ takes each value $w\\ne f(z_0)$ near $f(z_0)$ as many times near $z_0$ as the order of the zero of $f-f(z_0)$ at $z_0$, and that order is $1$ exactly when $f'(z_0)\\ne 0$. The map $z^2$ is open at $0$ but takes every nearby nonzero value twice; $e^z$ has nonzero derivative everywhere without being injective on $\\mathbb{C}$."
         }
       ]
     }
