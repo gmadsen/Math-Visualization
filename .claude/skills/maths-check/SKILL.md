@@ -22,7 +22,7 @@ Informality no careful reader would be misled by is right. So is a simplificatio
 
 ## Evidence
 
-Each verdict rests on one of: a book page that was opened (author, title, theorem or section, printed page; say so if only the PDF page is known), a derivation or explicit counterexample written out in a line or two, or a recomputed value. Never memory alone. Before calling something wrong, try to defend it. Where a formula or hypothesis matters read the page image, not the OCR text. Each section's main statements are checked against a book; anything called wrong is, wherever a book treats it.
+Each verdict rests on one of: a book page that was opened (author, title, theorem or section, printed page; say so if only the PDF page is known), a derivation or explicit counterexample written out in a line or two, or a recomputed value. Never memory alone. Before calling something wrong, try to defend it. Where a formula or hypothesis matters read the page image, not the OCR text; a book the library holds only as reflowed text has no page images, so cite its section and prefer another book. Each section's main statements are checked against a book; anything called wrong is, wherever a book treats it.
 
 Book text stays out of the repository, PRs and issues: state the mathematics in your own words and cite. The same goes for the library's address, its tools' paths and its credentials.
 
@@ -37,10 +37,10 @@ A folder per page, `maths-checks/<slug>/`, beside the main checkout (not in it, 
 
 1. **Claim.** `node scripts/maths-check.mjs claim <slug>`. If it is taken, pick another page: never work on a page whose claim failed. Then make the worktree with the command it prints, and run `npm ci --prefix scripts` there.
 2. **Check.** Start one `maths-checker` agent per page with the slug, the worktree and the record folder. If the session does not offer that agent, start a general one told to follow `.claude/agents/maths-checker.md`. Pages can run at the same time. The agents read; they do not edit.
-3. **Confirm.** You, not the checker, for every row marked wrong or misleading: read the passage in its context, open the cited page image, redo the derivation, recompute the value. Drop what does not hold, and note it in the record.
-4. **Fix.** The smallest change that makes it true. Your own new sentences get the same scrutiny: read them back as claims. Edit quiz banks as text, not through a JSON round trip, which reformats them. Look for the same statement elsewhere on the page, in its quiz and in its blurb. A fix to code other pages share (`js/`, a shared widget renderer) goes in its own PR, first.
+3. **Confirm.** You, not the checker, for every row marked wrong or misleading: read the passage in its context, open the cited page image, redo the derivation, recompute the value. Drop what does not hold, and note it in the record. Then read the code of every figure and the options of every quiz question yourself, flagged or not: that is where the checker's misses have been.
+4. **Fix.** The smallest change that makes it true. Your own new sentences get the same scrutiny: read them back as claims. Edit quiz banks as text, not through a JSON round trip, which reformats them. Look for the same statement elsewhere on the page, in its quiz and in its blurb. A fix to code other pages share (`js/`, a shared widget renderer) goes in its own PR, first. An automatic link (`data-auto-inline-link`) to the wrong concept comes back on every rebuild: list it in `audits/inline-links-blocklist.json`.
 5. **Open an issue** for each thing the check cannot finish: an unsettled claim, or a figure that needs a redesign rather than a correction.
-6. **Verify.** `node scripts/rebuild.mjs`, then `--no-fix`, then `node scripts/test-browser-smoke.mjs --only <slug>`. Look at each figure you changed.
+6. **Verify.** `node scripts/rebuild.mjs`, then `--no-fix`, then `node scripts/test-browser-smoke.mjs --only <slug>`. Drive each figure you changed, through every preset, and look at it.
 7. **Merge.** One PR per page, from its `maths/<slug>` branch. Body: counts by verdict; corrections resting on a book, each with its citation; corrections by derivation or recomputing; what was not covered; issues opened. The squash commit's last paragraph holds the trailer, above the co-authors, with no blank line between:
 
    ```

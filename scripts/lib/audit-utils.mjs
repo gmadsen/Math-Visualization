@@ -99,7 +99,7 @@ export const TITLE_BLOCKLIST = new Set([
   // titles in places (e.g. a §11 "Applications" of a topic page) but
   // produce wrong-target / awkward wraps when matched against ordinary
   // prose. Added per PR #225 pedagogy review.
-  'applications', 'differentiation',
+  'applications', 'differentiation', 'worked examples',
 ]);
 
 // Minimum title length: titles shorter than this are always skipped for
