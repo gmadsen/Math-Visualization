@@ -44,7 +44,7 @@
 // regressions like PR #125's bodyScript-storage bug (13 widgets shipped inert
 // until review). Mirrors the inline-widgets baseline pattern from PR #70.
 
-import { readFileSync, writeFileSync, renameSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, renameSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -395,6 +395,16 @@ function classifyPage(html, fileLabel) {
     const ownId = ownIdM ? ownIdM[1] : null;
 
     const { ids, classes } = extractSelectors(body);
+
+    // A figure module's widget (js/figures/<name>.mjs) is wired by the module
+    // the page loads for it, not by an inline script: interactive when the
+    // page loads that module and the file exists.
+    const figure = w.headerTag.match(/\bdata-figure=["']([a-z0-9-]+)["']/);
+    if (figure && html.includes(`<script type="module" src="./js/figures/${figure[1]}.mjs">`)
+      && existsSync(join(repoRoot, 'js', 'figures', `${figure[1]}.mjs`))) {
+      results.push({ ...w, id: ownId, ids, classes, interactive: true, via: `figure module ${figure[1]}` });
+      continue;
+    }
 
     // Fast path: inline handler attribute anywhere in the widget tree.
     if (widgetHasInlineHandler(body)) {

@@ -20,10 +20,13 @@
  * it wins over the per-page :root block.
  *
  * This file also imports notebook.css (global typography / focus / slider
- * polish) so a single <link> drag in 143 of 148 pages picks both up.
+ * polish) so a single <link> drag in 143 of 148 pages picks both up, and
+ * colour-schemes.css (the reader's Colours choice), whose selectors
+ * out-specify the blocks here, so it may load first.
  */
 
 @import url('./notebook.css');
+@import url('./colour-schemes.css');
 
 html[data-theme="light"] {
   /* Structural tokens — warm paper instead of inky navy. */
@@ -41,7 +44,7 @@ html[data-theme="light"] {
    * would suggest because they are also text colours (h3s, labels, active
    * links, accent chips) and must clear 3:1 on paper and on their own tints. */
   --yellow: #9a7200;
-  --blue:   #1f7aa3;
+  --blue:   #2368b8;
   --green:  #2f8f3b;
   --pink:   #d63a6a;
   --violet: #7a4fc7;

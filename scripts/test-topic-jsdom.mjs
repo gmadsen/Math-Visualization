@@ -223,6 +223,9 @@ const KATEX_LINK_RE = /<link\b[^>]*\bhref=["'][^"']*vendor\/katex\/[^"']+["'][^>
 function inlineLocalScripts(html) {
   let out = html.replace(KATEX_SRC_RE, '<!-- katex script dropped -->').replace(KATEX_LINK_RE, '<!-- katex link dropped -->');
   out = out.replace(LOCAL_SRC_RE, (full, src) => {
+    // jsdom runs no module scripts, so a figure module's widget keeps its
+    // static form here, as it does in a browser that refuses the module.
+    if (/\btype=["']module["']/i.test(full)) return `<!-- module script not run: ${src} -->`;
     const clean = src.replace(/^\.\//, '');
     const abs = join(repoRoot, clean);
     const body = readUtf8(abs);

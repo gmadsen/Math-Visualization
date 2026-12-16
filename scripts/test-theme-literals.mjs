@@ -22,6 +22,7 @@ check('svg paint and named colours', '.n text{fill:white;stroke:#000}', ['fill:w
 check('tokens and color-mix are fine',
   'h2{color:var(--heading)} .c{background:color-mix(in srgb, var(--blue) 5%, transparent)}', []);
 check(':root and theme blocks define tokens', ':root{--bg:#0f1218} html[data-theme="light"]{--bg:#fdfcfa}', []);
+check('colour-scheme blocks define tokens', 'html[data-scheme="paper"][data-theme="light"]{--bg:#f3ead6}', []);
 check('theme-scoped rule with a literal is still a token block',
   'html[data-theme="light"] .x{color:#123456}', []);
 check('custom property with a literal outside a token block', '.card{--accent:#ffd866}', ['--accent:#ffd866']);

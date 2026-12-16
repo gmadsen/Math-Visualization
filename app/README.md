@@ -106,7 +106,7 @@ database, and stop them by pid.
 - The island's sets and maps are in `w-pb.setup.json`, because the legacy widget keeps them inside its script; a real
   migration would move them into the content block's params.
 - **`file://` does not fully work**: Chromium refuses ES-module scripts from `file://`, and Astro's islands and bundled
-  scripts are modules. Text, maths, legacy widgets and quizzes work; the island stays as its server-rendered markup and
-  the console shows CORS errors. From any static server, including under a sub-path, everything works.
+  scripts are modules. Text, maths, legacy widgets and quizzes work; the island stays as its server-rendered markup, a figure module's
+  widget (`js/figures/`) shows its static form, and the console shows CORS errors. From any static server, including under a sub-path, everything works.
 - `server/front.mjs` is a small plain-Node server for one reader on loopback: no TLS, no auth, no caching policy.
 - Telemetry is off via `ASTRO_TELEMETRY_DISABLED=1` in the npm scripts and the Dockerfile; the dev toolbar is off.

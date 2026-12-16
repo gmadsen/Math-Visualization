@@ -215,7 +215,7 @@
       function update(){
         fig.innerHTML = '';
         let total = 0, x = 10, y = 30;
-        const colors = ['var(--cyan)','var(--green)','var(--yellow)','var(--pink)','var(--violet)','#83c167','#e07a5f'];
+        const colors = ['var(--cyan)','var(--green)','var(--yellow)','var(--pink)','var(--violet)','var(--green)','var(--pink)'];
         for(let k = 0; k < blocks; k++){
           // block k contains terms 1/(2^k) ... 1/(2^(k+1)-1) + or first block 1
           const start = k === 0 ? 1 : 2**k;

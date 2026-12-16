@@ -415,10 +415,10 @@ export function renderScript(params) {
     `    startRender();\n` +
     `  });\n` +
     `\n` +
-    `  // Repaint on theme change so the palette tracks --bg / --ink / accent.\n` +
+    `  // Repaint on a theme or colour-scheme change so the palette tracks --bg / --ink / accent.\n` +
     `  // Refresh the cached pal first, then kick a render.\n` +
     `  var themeObserver = new MutationObserver(function() { pal = paletteRGB(); startRender(); });\n` +
-    `  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });\n` +
+    `  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-scheme'] });\n` +
     `\n` +
     `  updateReadout();\n` +
     `  startRender();\n` +

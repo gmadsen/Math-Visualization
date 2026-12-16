@@ -73,9 +73,10 @@ const STEPS = [
   // <slug>.html for every content/<slug>.json. First: the search index,
   // content-model and most validators and audits read the rendered pages.
   { name: 'pages',      script: 'build-pages.mjs',              fix: false, output: true },
-  // vendor/katex/: KaTeX copied from the pinned package, which every page
-  // loads (the site makes no third-party request).
-  { name: 'katex-vendor', script: 'build-katex-vendor.mjs',     fix: false, output: true },
+  // vendor/: KaTeX, which every page loads, and JSXGraph, which pages with a
+  // figure module load, copied from the pinned packages (the site makes no
+  // third-party request).
+  { name: 'vendor',     script: 'build-vendor.mjs',             fix: false, output: true },
   { name: 'concepts',   script: 'build-concepts-bundle.mjs',    fix: false, output: true },
   { name: 'quizzes',    script: 'build-quizzes-bundle.mjs',     fix: false, output: true },
   { name: 'widgets-bundle', script: 'build-widgets-bundle.mjs', fix: false, output: true },
@@ -138,7 +139,9 @@ const STEPS = [
   { name: 'a11y-unit',  script: 'test-audit-accessibility.mjs', fix: false },
   { name: 'figure-a11y-unit', script: 'test-figure-a11y.mjs', fix: false },
   { name: 'topic-shell-unit', script: 'test-topic-shell.mjs', fix: false },
+  { name: 'figure-layout-unit', script: 'test-figure-layout.mjs', fix: false },
   { name: 'theme-literals-unit', script: 'test-theme-literals.mjs', fix: false },
+  { name: 'colour-schemes-unit', script: 'test-colour-schemes.mjs', fix: false },
   { name: 'slider-svg-2d-unit', script: 'test-slider-svg-2d.mjs', fix: false },
   { name: 'inline-links-detect-unit', script: 'test-inline-links-detect.mjs', fix: false },
   { name: 'katex-mathml-unit', script: 'test-katex-mathml.mjs', fix: false },

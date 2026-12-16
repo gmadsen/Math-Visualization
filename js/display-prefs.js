@@ -1,9 +1,11 @@
 // ABOUTME: The reader's display preferences (hide widgets, quizzes, links to other topics, the contents rail;
-// ABOUTME: reading width) kept in one stored record, applied to <html> before paint, and the controls that set them.
+// ABOUTME: reading width; colour scheme) kept in one stored record, applied to <html> before paint, and their controls.
 //
 // Storage key: "mvnb.display" = JSON { widgetsHidden, quizzesHidden, lineageHidden, railHidden: boolean,
-// readingWidth: "normal"|"narrow"|"wide", view: "read"|"beside"|"quiz" }. Every flag defaults false
-// (absent key or malformed → false), view to "read".
+// readingWidth: "normal"|"narrow"|"wide", view: "read"|"beside"|"quiz", scheme: "default"|"paper"|"graphite"|
+// "distinct" }. Every flag defaults false (absent key or malformed → false), view to "read", scheme to "default".
+// scheme → <html data-scheme="…"> (absent for default): css/colour-schemes.css restates the palette for it, in
+// the dark and light themes (the high-contrast theme ignores it). It applies on every page, theme-only ones too.
 // view → <html data-view="beside"|"quiz"> (absent for read), the topic page's
 // reading view (js/reading-view.js, css/topic.css): the quiz beside the text,
 // or quizzes only. "beside" needs a window at least BESIDE_MIN_PX wide; on a
@@ -21,9 +23,10 @@
 //   MVDisplay.toggleQuizzes()  → flip quizzesHidden, persist, dispatch event
 //   MVDisplay.toggleRail()     → flip railHidden, persist, dispatch event
 //   MVDisplay.setView(v)       → "read" | "beside" | "quiz"; persist, dispatch event
+//   MVDisplay.setScheme(s)     → "default" | "paper" | "graphite" | "distinct"; persist, dispatch event
 //   MVDisplay.cycleView()      → the next view this window can show (the "v" hotkey)
 //   MVDisplay.showAll()        → clear the widget, quiz and link flags (not the rail)
-//   MVDisplay.current()        → { widgetsHidden, quizzesHidden, lineageHidden, railHidden, readingWidth, view } (view: the chosen one)
+//   MVDisplay.current()        → { widgetsHidden, quizzesHidden, lineageHidden, railHidden, readingWidth, view, scheme } (view: the chosen one)
 //
 // A single 'mvdisplay:change' CustomEvent fires on document whenever state
 // changes so any mounted buttons stay in sync. `storage` events keep multiple
@@ -34,7 +37,7 @@
 // page shows). Other pages: icon toggles go into the first .mv-display-slot, or
 // next to the theme toggle in the first .mv-theme-slot.
 // A page that shares the topic bar but has no reading of its own (pathway.html)
-// sets <html data-display="theme">: its menu offers the theme only, and none of
+// sets <html data-display="theme">: its menu offers the theme and colours only, and none of
 // the stored reading choices is applied to it, since their rules in
 // css/topic.css (the quizzes-only view hides everything but sections) would
 // act on a page they were not written for.
@@ -57,7 +60,10 @@
   var besideQuery = window.matchMedia ? window.matchMedia('(min-width: ' + BESIDE_MIN_PX + 'px)') : null;
   function besideFits() { return !besideQuery || besideQuery.matches; }
 
-  var DEFAULTS = { widgetsHidden: false, quizzesHidden: false, lineageHidden: false, railHidden: false, readingWidth: 'normal', view: 'read' };
+  // Keep in step with the html[data-scheme] blocks in css/colour-schemes.css.
+  var SCHEMES = ['default', 'paper', 'graphite', 'distinct'];
+
+  var DEFAULTS = { widgetsHidden: false, quizzesHidden: false, lineageHidden: false, railHidden: false, readingWidth: 'normal', view: 'read', scheme: 'default' };
   // The chosen view; html[data-view] holds the one in effect, which differs
   // when "beside" does not fit the window.
   var chosenView = 'read';
@@ -74,6 +80,7 @@
         railHidden: parsed.railHidden === true,
         readingWidth: WIDTHS.indexOf(parsed.readingWidth) >= 0 ? parsed.readingWidth : 'normal',
         view: VIEWS.indexOf(parsed.view) >= 0 ? parsed.view : 'read',
+        scheme: SCHEMES.indexOf(parsed.scheme) >= 0 ? parsed.scheme : 'default',
       };
     } catch (e) {
       return Object.assign({}, DEFAULTS);
@@ -94,6 +101,8 @@
     // topic pages: its Contents button hides it there too.
     if (state.railHidden) html.setAttribute('data-hide-rail', '');
     else html.removeAttribute('data-hide-rail');
+    if (state.scheme && state.scheme !== 'default') html.setAttribute('data-scheme', state.scheme);
+    else html.removeAttribute('data-scheme');
     if (themeOnly()) return;
     if (state.widgetsHidden) html.setAttribute('data-hide-widgets', '');
     else html.removeAttribute('data-hide-widgets');
@@ -113,6 +122,7 @@
     // Read from the DOM (runtime source of truth), not storage.
     var html = document.documentElement;
     var w = html.getAttribute('data-reading-width');
+    var sc = html.getAttribute('data-scheme');
     return {
       widgetsHidden: html.hasAttribute('data-hide-widgets'),
       quizzesHidden: html.hasAttribute('data-hide-quizzes'),
@@ -120,6 +130,7 @@
       railHidden: html.hasAttribute('data-hide-rail'),
       readingWidth: WIDTHS.indexOf(w) >= 0 ? w : 'normal',
       view: chosenView,
+      scheme: SCHEMES.indexOf(sc) >= 0 ? sc : 'default',
     };
   }
 
@@ -135,6 +146,7 @@
       railHidden: prev.railHidden,
       readingWidth: prev.readingWidth,
       view: prev.view,
+      scheme: prev.scheme,
     };
     if (partial) {
       for (var k in partial) { if (Object.prototype.hasOwnProperty.call(partial, k)) next[k] = partial[k]; }
@@ -147,7 +159,8 @@
       prev.lineageHidden !== next.lineageHidden ||
       prev.railHidden !== next.railHidden ||
       prev.readingWidth !== next.readingWidth ||
-      prev.view !== next.view
+      prev.view !== next.view ||
+      prev.scheme !== next.scheme
     ) {
       try {
         document.dispatchEvent(new CustomEvent('mvdisplay:change', {
@@ -158,6 +171,7 @@
             railHidden: next.railHidden,
             readingWidth: next.readingWidth,
             view: next.view,
+            scheme: next.scheme,
             origin: origin || 'api',
           },
         }));
@@ -195,6 +209,11 @@
   function setView(v) {
     if (VIEWS.indexOf(v) < 0) return current();
     return setState({ view: v }, 'setView');
+  }
+
+  function setScheme(sc) {
+    if (SCHEMES.indexOf(sc) < 0) return current();
+    return setState({ scheme: sc }, 'setScheme');
   }
 
   // The next view the window can show: read → beside (if it fits) → quiz → read.
@@ -424,6 +443,7 @@
           lineageHidden: next.lineageHidden,
           railHidden: next.railHidden,
           view: next.view,
+          scheme: next.scheme,
           origin: 'storage',
         },
       }));
@@ -438,6 +458,7 @@
   // --------------------------------------------------------------------------
   var THEMES = [['dark', 'Dark'], ['light', 'Light'], ['contrast', 'High contrast']];
   var VIEW_LABELS = [['read', 'Read'], ['beside', 'Quiz beside the text'], ['quiz', 'Quizzes only']];
+  var SCHEME_LABELS = [['default', 'Standard'], ['paper', 'Paper'], ['graphite', 'Graphite'], ['distinct', 'Colour-blind friendly']];
   var SHOWN = [
     ['widgetsHidden', 'Interactive figures', toggleWidgets],
     ['quizzesHidden', 'Quizzes', toggleQuizzes],
@@ -493,6 +514,24 @@
       theme.appendChild(label);
       return input;
     });
+    var colours = document.createElement('fieldset');
+    colours.innerHTML = '<legend>Colours</legend>';
+    var schemeRadios = SCHEME_LABELS.map(function (c) {
+      var label = document.createElement('label');
+      var input = document.createElement('input');
+      input.type = 'radio';
+      input.name = 'mv-scheme-' + n;
+      input.value = c[0];
+      input.addEventListener('change', function () { if (input.checked) setScheme(c[0]); });
+      label.appendChild(input);
+      label.appendChild(document.createTextNode(c[1]));
+      colours.appendChild(label);
+      return input;
+    });
+    var coloursNote = document.createElement('p');
+    coloursNote.className = 'mv-reader-note';
+    coloursNote.textContent = 'High contrast keeps its own colours.';
+    colours.appendChild(coloursNote);
     var shows = document.createElement('fieldset');
     shows.innerHTML = '<legend>Show on the page</legend>';
     var quizNote = document.createElement('p');
@@ -513,9 +552,11 @@
     shows.appendChild(quizNote);
     if (themeOnly()) {
       panel.appendChild(theme);
+      panel.appendChild(colours);
     } else {
       panel.appendChild(viewSet);
       panel.appendChild(theme);
+      panel.appendChild(colours);
       panel.appendChild(shows);
     }
 
@@ -525,6 +566,8 @@
       var s = current();
       boxes.forEach(function (b, i) { b.checked = !s[SHOWN[i][0]]; });
       viewRadios.forEach(function (r) { r.checked = r.value === s.view; });
+      schemeRadios.forEach(function (r) { r.checked = r.value === s.scheme; });
+      coloursNote.hidden = mode !== 'contrast';
       var fits = besideFits();
       viewRadios[1].disabled = !fits;
       viewRadios[1].parentNode.classList.toggle('is-unavailable', !fits);
@@ -608,6 +651,7 @@
     toggleLineage: toggleLineage,
     toggleRail: toggleRail,
     setView: setView,
+    setScheme: setScheme,
     cycleView: cycleView,
     showAll: showAll,
     cycleReadingWidth: cycleReadingWidth,

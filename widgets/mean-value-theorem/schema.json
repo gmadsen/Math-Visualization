@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://math-vis.local/widgets/mean-value-theorem/schema.json",
+  "title": "mean-value-theorem widget params",
+  "description": "The mean value theorem on [0, 3] for three functions: drag a point a along the curve and compare the tangent there with the secant; the point c where they are parallel is marked. A figure module (js/figures/mean-value-theorem.mjs, on JSXGraph): the build draws its static form, the module makes it live. The mathematics lives in js/figures/mean-value-theorem-scene.mjs, not in params.",
+  "meta": {
+    "family": "figure-module",
+    "dimension": "2d",
+    "gesture": "drag",
+    "role": "exploratory"
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["widgetId", "title", "hint"],
+  "properties": {
+    "widgetId": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+      "description": "DOM id on the outer `<div class=\"widget\">`; the board, slider, menu and readout ids are derived from it (`<id>-board`, `<id>-a`, `<id>-fn`, `<id>-out`)."
+    },
+    "title": {
+      "type": "string",
+      "description": "Widget title (plain text; escaped)."
+    },
+    "hint": {
+      "type": "string",
+      "description": "What the reader can do with the live figure, with $…$ maths. The static form shows its own note instead."
+    }
+  }
+}

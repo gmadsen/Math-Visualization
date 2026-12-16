@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // ABOUTME: Real-browser (Playwright: Firefox by default, or Chromium) smoke test over a curated sample of topic + meta pages.
 // ABOUTME: Asserts no JS/console/network errors, KaTeX + sidetoc rendered, widgets react to real input, quizzes persist mastery,
-// ABOUTME: and no text is unreadable in the dark, light or high-contrast theme.
+// ABOUTME: and no text is unreadable in the dark, light or high-contrast theme (sampled pages: in every colour scheme too).
 //
 // Why this exists: every other gate in the rebuild chain is static or jsdom,
 // which cannot see CSS, layout, or real pointer/keyboard interaction. This
@@ -24,7 +24,9 @@
 // and the high-contrast theme. There is no exemption list: text that should
 // not be measured (hidden, screen-reader-only, separator glyphs) is excluded
 // by the check's own documented rules. Sampled pages are checked at load and
-// again after their widget interactions, because widgets redraw.
+// again after their widget interactions, because widgets redraw. Sampled pages
+// are also checked at load in each colour scheme (css/colour-schemes.css),
+// dark and light; high contrast ignores the scheme, so it is checked once.
 //
 // The reader's browser is desktop Firefox, so Firefox is the default and the
 // browser a reader-visible change is checked in. `--browser chromium` runs the
@@ -76,6 +78,7 @@ const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 //   drag: sel, by       mouse-drag from the centre of `sel` (or from the
 //                       fractional point `at` of its box) by [dx, dy] px
 //   clickAt: sel, at    mouse-click at fractional point `at` of sel's box
+//   keys: sel, press    focus `sel` and press each key in `press` in turn
 //   code: str           type `str` into the inline-code-cell textarea, Run
 // Optional `expect`: substring the widget's text must contain afterwards.
 // Optional `capture(widget)` / `verify(widget, captured)`: read some state
@@ -138,6 +141,28 @@ const PAGES = [
       // The one function on the amplitwist menu with no derivative: the readout says so.
       { widget: 'w-amp', select: '#amp-fn', value: 'conj', expect: 'Not complex-differentiable' },
     ],
+  },
+  {
+    // Analysis. The first figure module (js/figures/mean-value-theorem.mjs, on
+    // JSXGraph): the reader moves x until its slope equals the average slope.
+    // c stays unmarked until then; on the second function there are two.
+    // After each step the readout follows x and no label leaves the board or
+    // meets another.
+    page: 'real-analysis.html',
+    check: mvtLive,
+    interact: [
+      { widget: 'w-mvt', drag: '#w-mvt-board [role=slider]', by: [120, 0], capture: mvtX, verify: mvtDragThenKey },
+      { widget: 'w-mvt', drag: '#w-mvt-board', at: [0.3, 0.12], by: [200, 30], verify: mvtDragAnywhere },
+      { widget: 'w-mvt', range: '#w-mvt-x', capture: mvtX, verify: mvtState({ from: 'changed' }) },
+      { widget: 'w-mvt', keys: '#w-mvt-board [role=slider]', press: ['Home', 'ArrowRight', 'ArrowRight', 'PageUp'], verify: mvtState({ x: 0.45 }) },
+      { widget: 'w-mvt', keys: '#w-mvt-board [role=slider]', press: ['End', ...Array(24).fill('ArrowLeft')], verify: mvtState({ x: 1.732, found: 1, says: 'Equal' }) },
+      { widget: 'w-mvt', keys: '#w-mvt-board [role=slider]', press: ['ArrowLeft'], verify: mvtState({ x: 1.68, found: 1, says: 'Not equal' }) },
+      { widget: 'w-mvt', kselect: true, verify: mvtState({ fn: 'cubic', found: 0, themes: true }) },
+      { widget: 'w-mvt', click: '#w-mvt-show', verify: mvtState({ x: 0.634, found: 1, says: 'has another' }) },
+      { widget: 'w-mvt', click: '#w-mvt-show', verify: mvtState({ x: 2.366, found: 2, says: 'found both' }) },
+      { widget: 'w-mvt', click: '[data-zoom=in]', verify: mvtZoomed },
+    ],
+    outcomes: ['goal w-mvt#1 met'],
   },
   {
     // Combinatorics & graph theory. graph-edit-2d engine (click empty space
@@ -298,6 +323,132 @@ function catGoal(state, dashed) {
     assert(got === state, `w-cat goal state is "${got}", expected "${state}"`);
     const n = await w.locator('#cat-svg path[stroke-dasharray]').count();
     assert(n === dashed, `w-cat draws ${n} missing composite(s), expected ${dashed}`);
+  };
+}
+// w-mvt: the figure module replaced its static form with the live board.
+async function mvtLive(page) {
+  const state = await page.locator('#w-mvt').getAttribute('data-figure-state');
+  assert(state === 'live', `w-mvt is "${state}", not live: the figure module did not start`);
+  assert((await page.locator('#w-mvt-board svg.mv-static').count()) === 0, 'w-mvt still shows its static picture');
+}
+// The hint offers the arrow keys: they must act on the point a reader has just dragged, with no Tab first.
+async function mvtDragThenKey(w, before) {
+  await mvtState({ from: 'up' })(w, before);
+  const dragged = await mvtX(w);
+  await w.page().keyboard.press('ArrowLeft');
+  const now = await mvtX(w);
+  assert(now < dragged, `w-mvt: an arrow key right after the drag did nothing (x stayed ${now})`);
+}
+// A press anywhere in the plot takes the point: it ends under the mouse, and the axes have not moved.
+async function mvtDragAnywhere(w) {
+  const board = await w.locator('.mv-board').boundingBox();
+  const point = await w.locator('.mv-board [role=slider]').boundingBox();
+  const off = point.x + point.width / 2 - (board.x + board.width * 0.3 + 200);
+  assert(Math.abs(off) < 3, `w-mvt: after a drag across the empty plot the point is ${off.toFixed(1)} px from the mouse`);
+  const ticks = (await w.locator('.mv-board .mv-tick').allTextContents()).join(' ');
+  assert(/^0 0\.5 1 1\.5 2 2\.5 3 /.test(ticks), `w-mvt: a plain drag moved the axes: ${ticks}`);
+  await mvtState()(w);
+}
+// After one press of zoom in: the wheel zooms only with Ctrl (the page keeps
+// plain scrolling), Shift + drag pans and leaves x alone, the labels stay apart, and
+// reset brings back the opening axes.
+async function mvtZoomed(w) {
+  const page = w.page();
+  // The relayout runs on the next animation frame.
+  const settle = () => page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+  const ticks = () => w.locator('.mv-board .mv-tick').allTextContents().then((t) => t.join(' '));
+  const board = await w.locator('.mv-board').boundingBox();
+  const a = await mvtX(w);
+  await settle();
+  const buttonZoom = await ticks();
+  assert(await w.locator('.mv-board [role=slider]').isVisible(), 'w-mvt: zooming in with the button lost the point x');
+  const clip = await w.evaluate((el) => [...el.querySelectorAll('.mv-board path')].filter((p) => p.hasAttribute('clip-path')).map((p) => getComputedStyle(p).clipPath));
+  assert(clip.length === 1 && clip[0].includes('-plot'), `w-mvt: the curve is not cut to the plotted rectangle (${clip})`);
+  await page.mouse.move(board.x + board.width * 0.75, board.y + board.height * 0.3);
+  const scrolled = await page.evaluate(() => scrollY);
+  await page.keyboard.down('Control');
+  await page.mouse.wheel(0, -120);
+  await page.waitForTimeout(150);
+  await page.mouse.wheel(0, -120);
+  await page.waitForTimeout(150);
+  await page.keyboard.up('Control');
+  await settle();
+  const wheelZoom = await ticks();
+  assert(wheelZoom !== buttonZoom, 'w-mvt: Ctrl + wheel did not zoom the plot');
+  assert((await page.evaluate(() => scrollY)) === scrolled, 'w-mvt: Ctrl + wheel scrolled the page');
+  await page.keyboard.down('Shift');
+  await page.mouse.down();
+  await page.mouse.move(board.x + board.width * 0.75 - 150, board.y + board.height * 0.3 + 60, { steps: 6 });
+  await page.mouse.up();
+  await page.keyboard.up('Shift');
+  await settle();
+  assert((await ticks()) !== wheelZoom, 'w-mvt: Shift + drag did not pan the plot');
+  assert((await mvtX(w)) === a, 'w-mvt: zooming or panning moved x');
+  const problems = (await mvtLabelProblems(w)).filter((p) => !p.endsWith('missing'));
+  assert(!problems.length, `w-mvt zoomed: ${problems.join('; ')}`);
+  await w.locator('[data-zoom=reset]').click();
+  await settle();
+  const home = await ticks();
+  assert(/^0 0\.5 1 1\.5 2 2\.5 3 /.test(home), `w-mvt: reset did not restore the axes: ${home}`);
+  const after = await mvtLabelProblems(w);
+  assert(!after.length, `w-mvt after reset: ${after.join('; ')}`);
+}
+async function mvtX(w) {
+  return +(await w.locator('#w-mvt-x').inputValue());
+}
+// Labels and tick numbers of the w-mvt board that leave it or overlap one another.
+async function mvtLabelProblems(w) {
+  return w.evaluate((el) => {
+    const host = el.querySelector('.mv-board');
+    const hb = host.getBoundingClientRect();
+    const texts = [...host.querySelectorAll('.JXGtext')].filter((t) => t.getClientRects().length && getComputedStyle(t).visibility !== 'hidden')
+      .map((t) => ({ text: t.textContent, r: t.getBoundingClientRect() }));
+    const out = [];
+    for (const { text, r } of texts) {
+      if (r.left < hb.left - 0.5 || r.top < hb.top - 0.5 || r.right > hb.right + 0.5 || r.bottom > hb.bottom + 0.5) out.push(`"${text}" leaves the board`);
+    }
+    for (let i = 0; i < texts.length; i++) {
+      for (let j = i + 1; j < texts.length; j++) {
+        const a = texts[i].r, b = texts[j].r;
+        const ox = Math.min(a.right, b.right) - Math.max(a.left, b.left), oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+        if (ox > 0.5 && oy > 0.5) out.push(`"${texts[i].text}" overlaps "${texts[j].text}"`);
+      }
+    }
+    const named = texts.map((t) => t.text);
+    for (const want of ['a', 'b', 'slope at x', 'average slope']) if (!named.includes(want)) out.push(`label "${want}" missing`);
+    return out;
+  });
+}
+// `from`: the slider value captured before the step went up / changed; `x`:
+// where x must now be; `fn`: the function now chosen; `found`: how many
+// points c are marked; `says`: what the readout must say; `themes`: also
+// check the labels in the light and high-contrast themes.
+function mvtState({ from, x, fn, found, says, themes } = {}) {
+  return async (w, before) => {
+    const now = await mvtX(w);
+    const at = +(await w.locator('#w-mvt-board [role=slider]').getAttribute('aria-valuenow'));
+    // The slider moves in steps of 0.01; a point c lies between two.
+    assert(Math.abs(at - now) <= 0.0051, `w-mvt: the point says x = ${at}, the slider ${now}`);
+    if (from === 'up') assert(now > before + 0.2, `w-mvt: dragging x to the right moved it from ${before} to ${now}`);
+    if (from === 'changed') assert(Math.abs(now - before) > 0.05, `w-mvt: the slider did not move x (${before} → ${now})`);
+    if (x !== undefined) assert(Math.abs(at - x) < 1e-9, `w-mvt: x is ${at}, expected ${x}`);
+    if (fn) assert((await w.locator('#w-mvt-fn').inputValue()) === fn, `w-mvt: function is not ${fn}`);
+    const readout = await w.locator('#w-mvt-out').textContent();
+    assert(readout.includes(String(at)), `w-mvt: the readout does not follow x = ${at}: ${readout.slice(0, 120)}`);
+    if (says) assert(readout.includes(says), `w-mvt: the readout does not say "${says}": ${readout.slice(-120)}`);
+    if (found !== undefined) {
+      const names = await w.locator('.mv-board .mv-label').evaluateAll((ls) => ls.filter((l) => l.getClientRects().length && getComputedStyle(l).visibility !== 'hidden').map((l) => l.textContent));
+      const marked = names.filter((t) => t === 'c' || t === 'x = c').length;
+      assert(marked === found, `w-mvt marks ${marked} points c, expected ${found} (${names})`);
+    }
+    let problems = await mvtLabelProblems(w);
+    if (themes) {
+      for (const theme of ['light', 'contrast', 'dark']) {
+        await w.evaluate((_, m) => { if (m === 'dark') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', m); }, theme);
+        problems = problems.concat((await mvtLabelProblems(w)).map((p) => `${p} (${theme} theme)`));
+      }
+    }
+    assert(!problems.length, `w-mvt labels: ${problems.join('; ')}`);
   };
 }
 function litCells(n) {
@@ -719,7 +870,8 @@ async function phoneBarCheck(page) {
   assert(await panel.isHidden(), 'Escape did not close the "more" panel');
   assert(await more.evaluate((b) => b === document.activeElement), 'focus did not return to "more" when its panel closed');
   await more.tap();
-  await page.touchscreen.tap(8, 600);
+  const open = await panel.boundingBox();
+  await page.touchscreen.tap(8, open.y + open.height + 40);
   await page.waitForTimeout(100);
   assert(await panel.isHidden(), 'a tap outside did not close the "more" panel');
 }
@@ -1044,13 +1196,19 @@ async function commonChecks(page, { topic, katex }) {
 // light and high-contrast (as the toggle does). Any text
 // scripts/lib/contrast-check.mjs finds unreadable, in any theme, fails.
 const THEMES = ['dark', 'light', 'contrast'];
+// The reader's colour schemes besides the default, read from the stylesheet
+// so a new scheme is checked without editing this file.
+const SCHEMES = [...new Set([...readFileSync(join(repoRoot, 'css', 'colour-schemes.css'), 'utf8')
+  .matchAll(/html\[data-scheme="([\w-]+)"\]/g)].map((m) => m[1]))];
 // Each theme swap restyles the whole page (about a second on the largest), so
 // the swap back to dark is skipped when nothing else runs on the page.
-async function themeChecks(page, when, { restore }) {
+async function themeChecks(page, when, { restore, schemes }) {
   // Theme swaps animate colours (theme-light.css transitions), so transitions
   // are switched off in the same style change as the swap itself: one restyle,
   // not two (emulating reduced motion would cost a whole extra restyle).
-  const setTheme = (mode) => page.evaluate((m) => {
+  // A scheme ('default' or one of SCHEMES) is set in the same evaluate, so a
+  // theme and scheme swap together cost one restyle.
+  const setTheme = (mode, scheme) => page.evaluate(([m, sc]) => {
     if (!document.getElementById('mv-smoke-no-transitions')) {
       const st = document.createElement('style');
       st.id = 'mv-smoke-no-transitions';
@@ -1060,23 +1218,37 @@ async function themeChecks(page, when, { restore }) {
     if (window.MVTheme) window.MVTheme.set(m);
     else if (m === 'dark') document.documentElement.removeAttribute('data-theme');
     else document.documentElement.setAttribute('data-theme', m);
-  }, mode);
+    if (sc && window.MVDisplay) window.MVDisplay.setScheme(sc);
+  }, [mode, scheme || null]);
   const isDark = () => page.evaluate(() => (document.documentElement.getAttribute('data-theme') || 'dark') === 'dark');
   const problems = [];
   // Text the check could not judge (over a canvas it cannot read, or canvas
   // text painted with a gradient) fails the page too: unknown is not readable.
   // It does not depend on the theme, so each is reported once.
   const unjudged = new Map();
-  for (const theme of THEMES) {
-    // Dark is the default, so it is usually checked with no restyle at all.
-    if (theme !== 'dark' || !(await isDark())) await setTheme(theme);
+  const check = async (label) => {
     const report = await readabilityReport(page);
     for (const u of report.unjudged) unjudged.set(`${u.sel}|${u.text}`, u);
     const hits = report.hits;
-    if (!hits.length) continue;
-    problems.push(`${hits.length} text element(s) unreadable in the ${theme} theme ${when}:\n      `
+    if (!hits.length) return;
+    problems.push(`${hits.length} text element(s) unreadable in the ${label} ${when}:\n      `
       + hits.slice(0, 8).map((h) => `${h.sel} "${h.text}" ${h.fg} on ${h.bg} = ${h.ratio}:1`).join('\n      ')
       + (hits.length > 8 ? `\n      … and ${hits.length - 8} more` : ''));
+  };
+  for (const theme of THEMES) {
+    // Dark is the default, so it is usually checked with no restyle at all.
+    if (theme !== 'dark' || !(await isDark())) await setTheme(theme);
+    await check(`${theme} theme`);
+  }
+  if (schemes) {
+    // Alternate the theme order so each scheme change keeps the last theme:
+    // contrast → paper light, paper dark → graphite dark, graphite light → …
+    for (const [i, scheme] of SCHEMES.entries()) {
+      for (const theme of i % 2 ? ['dark', 'light'] : ['light', 'dark']) {
+        await setTheme(theme, scheme);
+        await check(`${scheme} colours, ${theme} theme`);
+      }
+    }
   }
   if (unjudged.size) {
     const list = [...unjudged.values()];
@@ -1084,7 +1256,7 @@ async function themeChecks(page, when, { restore }) {
       + list.slice(0, 8).map((u) => `${u.sel} "${u.text}": ${u.why}`).join('\n      ')
       + (list.length > 8 ? `\n      … and ${list.length - 8} more` : ''));
   }
-  if (restore) await setTheme('dark');
+  if (restore) await setTheme('dark', schemes ? 'default' : null);
   return problems;
 }
 
@@ -1144,6 +1316,10 @@ async function interact(page, step) {
     const p = await boxPoint(widget.locator(step.clickAt).first(), step.at);
     await page.mouse.click(p.x, p.y);
     what = `click at ${step.at} of ${step.clickAt}`;
+  } else if (step.keys) {
+    await widget.locator(step.keys).first().focus();
+    for (const key of step.press) await page.keyboard.press(key);
+    what = `keys ${step.press.join(' ')} on ${step.keys}`;
   } else if (step.code) {
     await widget.locator('textarea').fill(step.code);
     await widget.locator('button', { hasText: 'Run' }).click();
@@ -1240,7 +1416,7 @@ async function runPage(browser, origin, spec) {
     if (!spec.loadOnly) await commonChecks(page, { topic: isTopic, katex: spec.katex });
     if (!isTopic && handWritten(spec.page)) await frameChecks(page);
     if (spec.check) await spec.check(page);
-    failures.push(...await themeChecks(page, 'at load', { restore: !!(spec.interact || spec.quiz) }));
+    failures.push(...await themeChecks(page, 'at load', { restore: !!(spec.interact || spec.quiz), schemes: spec.sampled }));
     for (const step of spec.interact || []) {
       try {
         await interact(page, step);
@@ -1281,7 +1457,8 @@ async function runPage(browser, origin, spec) {
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   // Playwright's Firefox has no phone emulation (isMobile is refused).
-  let specs = [...PAGES, ...META_PAGES.map((m) => ({ ...m, meta: true })), ...(args.browser === 'firefox' ? [] : PHONE_PAGES)];
+  let specs = [...PAGES.map((p) => ({ ...p, sampled: true })), ...META_PAGES.map((m) => ({ ...m, meta: true, sampled: true })),
+    ...(args.browser === 'firefox' ? [] : PHONE_PAGES)];
   if (args.allPages || args.only) {
     // Every other served page: topic pages get the checks every topic page
     // passes (commonChecks); other pages are load-only (errors only).

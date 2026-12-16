@@ -114,6 +114,11 @@ const exists = (rel) => FILES.has(rel);
   const js = 'import{a as b}from"./chunk.js";import"./side.js";export{c}from \'../x/y.js\';const m=import("./lazy.js");import React from "react";';
   check('module imports', JSON.stringify(moduleImports(js)) === JSON.stringify(['./chunk.js', './side.js', '../x/y.js', './lazy.js', 'react']),
     JSON.stringify(moduleImports(js)));
+  // An import statement quoted in a string (JSXGraph's error message telling
+  // the reader how to install a Node package) is not one: a static import
+  // starts a statement.
+  const quoted = 'throw new Error(\'Install it and call:\\n    import { createCanvas } from "canvas.js"\\n\');import{q}from"./q.js";';
+  check('quoted import', JSON.stringify(moduleImports(quoted)) === JSON.stringify(['./q.js']), JSON.stringify(moduleImports(quoted)));
   const dir = mkdtempSync(join(tmpdir(), 'validate-built-site-'));
   try {
     mkdirSync(join(dir, '_astro'));

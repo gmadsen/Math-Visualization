@@ -7,8 +7,8 @@
 // color-mix() of tokens.
 //
 // Deliberately allowed:
-//   - token blocks: rules whose selector is :root or mentions data-theme
-//     (that is where per-theme values are defined);
+//   - token blocks: rules whose selector is :root or mentions data-theme or
+//     data-scheme (that is where per-theme and per-scheme values are defined);
 //   - @media print (print styles are theme-independent by nature);
 //   - box-shadow / text-shadow / filter / mask: depth and masking, not the
 //     colour of text or of the panel behind it;
@@ -57,7 +57,7 @@ function walk(css, from, to, outer, hits) {
         if (!/^@media\b[^{]*\bprint\b/i.test(selector) && !/^@(keyframes|font-face)/i.test(selector)) {
           walk(css, i + 1, j, ctx, hits);
         }
-      } else if (!ctx.some((s) => s.includes(':root') || s.includes('data-theme'))) {
+      } else if (!ctx.some((s) => s.includes(':root') || s.includes('data-theme') || s.includes('data-scheme'))) {
         declarations(css, i + 1, j, selector, hits);
       }
       i = j + 1;
