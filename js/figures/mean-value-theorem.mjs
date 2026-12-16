@@ -115,6 +115,8 @@ function mount(widget) {
   function wireGlider() {
     glider.on('drag', update);
     const node = glider.rendNode;
+    // JSXGraph cancels the press's default action, which is what would focus the point for the arrow keys.
+    glider.on('down', () => node.focus({ preventScroll: true }));
     // JSXGraph leaves a point out of the tab order while its own keyboard handling is off.
     node.setAttribute('tabindex', '0');
     node.setAttribute('role', 'slider');

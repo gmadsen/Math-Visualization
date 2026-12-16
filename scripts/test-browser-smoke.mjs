@@ -148,7 +148,7 @@ const PAGES = [
     page: 'real-analysis.html',
     check: mvtLive,
     interact: [
-      { widget: 'w-mvt', drag: '#w-mvt-board [role=slider]', by: [120, 0], capture: mvtA, verify: mvtState({ from: 'up' }) },
+      { widget: 'w-mvt', drag: '#w-mvt-board [role=slider]', by: [120, 0], capture: mvtA, verify: mvtDragThenKey },
       { widget: 'w-mvt', range: '#w-mvt-a', capture: mvtA, verify: mvtState({ from: 'changed' }) },
       { widget: 'w-mvt', keys: '#w-mvt-board [role=slider]', press: ['Home', 'ArrowRight', 'ArrowRight', 'PageUp'], verify: mvtState({ a: 0.45 }) },
       { widget: 'w-mvt', kselect: true, verify: mvtState({ fn: 'sin', themes: true }) },
@@ -320,6 +320,14 @@ async function mvtLive(page) {
   const state = await page.locator('#w-mvt').getAttribute('data-figure-state');
   assert(state === 'live', `w-mvt is "${state}", not live: the figure module did not start`);
   assert((await page.locator('#w-mvt-board svg.mv-static').count()) === 0, 'w-mvt still shows its static picture');
+}
+// The hint offers the arrow keys: they must act on the point a reader has just dragged, with no Tab first.
+async function mvtDragThenKey(w, before) {
+  await mvtState({ from: 'up' })(w, before);
+  const dragged = await mvtA(w);
+  await w.page().keyboard.press('ArrowLeft');
+  const now = await mvtA(w);
+  assert(now < dragged, `w-mvt: an arrow key right after the drag did nothing (a stayed ${now})`);
 }
 async function mvtA(w) {
   return +(await w.locator('#w-mvt-a').inputValue());
