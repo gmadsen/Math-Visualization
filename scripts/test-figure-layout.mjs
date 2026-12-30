@@ -11,6 +11,7 @@ import { test } from 'node:test';
 import { niceStep, tickValues, clipLine, clipSegment, boxesOverlap, segmentHitsBox, placeLabels, aroundPoint, alongSegment, plotFrame, clampView, viewContaining, viewOfBBox, zoomOf, MAX_ZOOM, MIN_ZOOM } from '../js/figures/layout.mjs';
 import { FNS, X_MIN, X_MAX, PAD, START, averageSlope, homeView, meanValuePoints, scene, readoutTeX } from '../js/figures/mean-value-theorem-scene.mjs';
 import { SERIES, TERMS, partialSums, planeAt, planeX, planeY, verdict } from '../js/figures/dirichlet-half-planes-scene.mjs';
+import { PAIRS, RUNS, SOURCES, START as BELL_START, TABLES, combine, crossing, estimates, singlet, spread } from '../js/figures/bell-samples-scene.mjs';
 import { BOUNDS, CURVES, DEGREES, averages, limit, staysAway, trace } from '../js/figures/sato-tate-moments-scene.mjs';
 import { MOST, binEdges, meanCount, tournament } from '../js/figures/tournament-paths-scene.mjs';
 
@@ -324,4 +325,25 @@ test('sato-tate-moments: a_p counts points, and the averages go where the limits
     const { means } = averages(key, BOUNDS.at(-1));
     for (const n of DEGREES) assert.ok(Math.abs(means[n - 1] - limit(key, n)) < 0.07, `${key} n=${n}: ${means[n - 1]}`);
   }
+});
+
+test('bell-samples: the exact values, the largest singlet value, and samples that scatter as the spread says', () => {
+  assert.equal(TABLES.length, 8);
+  const [tables, within, best] = SOURCES.map((s) => combine(s.means));
+  assert.equal(tables, 2);
+  assert.ok(Math.abs(within - (Math.SQRT2 + Math.sqrt(3) / 2 - 1 / 2)) < 1e-12 && within < 2);
+  assert.ok(Math.abs(best - 2 * Math.SQRT2) < 1e-12);
+  let most = 0;
+  for (let a = 0; a < 360; a += 15) for (let b = 0; b < 360; b += 15) for (let c = 0; c < 360; c += 15) most = Math.max(most, Math.abs(combine(singlet([0, a, b, c]))));
+  assert.ok(Math.abs(most - best) < 1e-12, `a singlet setting gives ${most}`);
+  assert.equal(crossing(estimates(PAIRS[BELL_START.step], BELL_START.seed)), 'tables,within,best');
+  SOURCES.forEach((source, k) => {
+    for (const n of PAIRS) {
+      const runs = estimates(n, BELL_START.seed)[k], sd = spread(source, n), exact = combine(source.means);
+      const mean = runs.reduce((x, y) => x + y, 0) / RUNS, rms = Math.sqrt(runs.reduce((x, y) => x + (y - exact) ** 2, 0) / RUNS);
+      assert.ok(Math.abs(mean - exact) < (4 * sd) / Math.sqrt(RUNS), `${source.key} n=${n}: mean ${mean}`);
+      assert.ok(rms > 0.55 * sd && rms < 1.45 * sd, `${source.key} n=${n}: rms ${rms} against ${sd}`);
+      if (n === 1600) assert.equal(runs.some((s) => s > 2), source.key !== 'within');
+    }
+  });
 });

@@ -150,6 +150,72 @@
         }
       ]
     },
+    "qi-bell-correlations": {
+      "title": "Bell pairs and no-signalling",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "Alice and Bob measure a singlet along directions $60^\\circ$ apart on the Bloch sphere. With what probability do they get the same result?",
+          "answer": 0.25,
+          "tol": 0.001,
+          "hint": "First find the average of the product, $E=-\\cos\\theta$.",
+          "explain": "$E=-\\cos60^\\circ=-\\tfrac12$. Since $E=P(\\text{same})-P(\\text{opposite})$ and the two probabilities add up to $1$, $P(\\text{same})=\\tfrac12(1+E)=\\tfrac14$."
+        },
+        {
+          "type": "mcq",
+          "q": "For the first thousand singlet pairs Bob measures along the same direction as Alice. For the next thousand he measures at a right angle to it. What does Alice notice in her own list?",
+          "choices": [
+            "Nothing: both halves look like fair coin tosses",
+            "The second half has more $+1$ than the first",
+            "The second half is random, but the first half is all $+1$",
+            "Results in the second half alternate in sign"
+          ],
+          "answer": 0,
+          "explain": "Her chance of each result is $\\tfrac12$ whatever Bob measures. The change from perfect opposition to no correlation shows only when her list is laid beside his."
+        },
+        {
+          "type": "numeric",
+          "q": "Replace the singlet by the product state $|01\\rangle$. Along the $z$ direction the results are always opposite, as before. Both sides now measure along $x$. What is $E$?",
+          "answer": 0,
+          "tol": 0.001,
+          "hint": "In a product state the two results are independent. What is the average result of an $X$ measurement on $|0\\rangle$?",
+          "explain": "$|0\\rangle$ and $|1\\rangle$ each give $\\pm1$ along $x$ with equal chance, and independently, so $E=0\\cdot0=0$. The singlet gives $E=-1$ along $x$ too. Opposite results along one direction do not show that a state is entangled."
+        }
+      ]
+    },
+    "qi-chsh": {
+      "title": "The CHSH inequality",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "A pair carries the table $A_0=1$, $A_1=-1$, $B_0=-1$, $B_1=1$. What is $A_0B_0+A_0B_1+A_1B_0-A_1B_1$?",
+          "answer": 2,
+          "tol": 0.001,
+          "explain": "The terms are $-1$, $1$, $1$ and $-(-1)=1$, so the sum is $2$. Here $B_0+B_1=0$, and all of $S$ comes from $A_1(B_0-B_1)=(-1)(-2)$."
+        },
+        {
+          "type": "numeric",
+          "q": "For the singlet, take $a_0$ at $0^\\circ$, $a_1$ at $90^\\circ$, and both of Bob’s directions at $225^\\circ$. What is $S$, to two decimals?",
+          "answer": 1.4142,
+          "tol": 0.01,
+          "hint": "With $b_0=b_1$ two of the four terms cancel.",
+          "explain": "$E(a_1,b_0)-E(a_1,b_1)=0$, so $S=2E(a_0,b_0)=-2\\cos225^\\circ=\\sqrt2\\approx1.41$. The state is still entangled, but these directions do not reveal it: Bob needs two different ones."
+        },
+        {
+          "type": "mcq",
+          "q": "One experiment with $25$ pairs in each of the four groups gives the estimate $S=2.2$. What follows?",
+          "choices": [
+            "Very little: with samples this small, tables fixed in advance often give an estimate above $2$",
+            "Tables fixed in advance are ruled out, because $2.2>2$",
+            "The experiment is wrong, because quantum mechanics predicts $2\\sqrt2$",
+            "A message passed between the two sides"
+          ],
+          "answer": 0,
+          "hint": "Compare the excess, $0.2$, with the spread of the estimate at $n=25$.",
+          "explain": "The inequality bounds the exact averages. At $n=25$ the estimate can have a standard deviation of about $0.35$ for tables with $S=2$, so an excess of $0.2$ is ordinary chance."
+        }
+      ]
+    },
     "qi-algorithms": {
       "title": "Quantum algorithms: interference and Grover",
       "questions": [
@@ -163,7 +229,7 @@
             "$\\Theta(N)$ for both; Grover gives no asymptotic advantage"
           ],
           "answer": 0,
-          "explain": "Grover amplifies the marked amplitude by $\\approx\\theta=1/\\sqrt N$ per iteration, reaching probability $\\approx1$ after $\\approx\\tfrac\\pi4\\sqrt N$ iterations. This $\\Theta(\\sqrt N)$ is provably optimal for unstructured search — a quadratic, not exponential, speedup (exponential speedups like Shor's need structure)."
+          "explain": "Each Grover iteration turns the state by $2\\theta\\approx 2/\\sqrt N$ toward the marked item, reaching probability $\\approx1$ after $\\approx\\tfrac\\pi4\\sqrt N$ iterations. This $\\Theta(\\sqrt N)$ is provably optimal for unstructured search — a quadratic, not exponential, speedup (exponential speedups like Shor's need structure)."
         },
         {
           "type": "numeric",

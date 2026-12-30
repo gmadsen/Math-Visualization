@@ -1,7 +1,7 @@
 {
   "topic": "quantum-information",
   "title": "Quantum information",
-  "hero": "<section class=\"hero\">\n  <h1>Quantum information</h1>\n  <p class=\"sub\">Computing with vectors in $\\mathbb{C}^2$: qubits and the Bloch sphere, unitary gates, entanglement, the Born rule and no-cloning, Grover-style interference, and error correction by stabilizers.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Quantum information</h1>\n  <p class=\"sub\">Computing with vectors in $\\mathbb{C}^2$: qubits and the Bloch sphere, unitary gates, entanglement, the Born rule and no-cloning, Bell pairs and the CHSH inequality, Grover-style interference, and error correction by stabilizers.</p>\n</section>",
   "sections": [
     {
       "id": "qubits",
@@ -189,7 +189,7 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"entanglement\">\n<h2>3. Entanglement and Bell states</h2>\n<p>A two-qubit state is <strong>entangled</strong> when it cannot be written as a product $|\\psi\\rangle_A\\otimes|\\phi\\rangle_B$. The family $\\cos\\theta\\,|00\\rangle+\\sin\\theta\\,|11\\rangle$ runs from a product state at $\\theta=0$ to the maximally entangled <strong>Bell state</strong> $\\tfrac1{\\sqrt2}(|00\\rangle+|11\\rangle)$ at $\\theta=\\tfrac\\pi4$.</p>\n<p>Entanglement is measured by the <strong>entanglement entropy</strong> $S(\\rho_A)=-\\operatorname{tr}\\rho_A\\log_2\\rho_A$ of the reduced state $\\rho_A=\\operatorname{tr}_B|\\psi\\rangle\\langle\\psi|=\\operatorname{diag}(\\cos^2\\theta,\\sin^2\\theta)$. At the Bell point $\\rho_A=\\tfrac12 I$ and $S=1$ bit: each qubit alone looks completely random, yet the pair is in a definite pure state. This nonlocal correlation is the resource behind teleportation, superdense coding, and Bell-inequality violations.</p>\n"
+          "html": "<section id=\"entanglement\">\n<h2>3. Entanglement and Bell states</h2>\n<p>A two-qubit state is <strong>entangled</strong> when it cannot be written as a product $|\\psi\\rangle_A\\otimes|\\phi\\rangle_B$. The family $\\cos\\theta\\,|00\\rangle+\\sin\\theta\\,|11\\rangle$ runs from a product state at $\\theta=0$ to the maximally entangled <strong>Bell state</strong> $\\tfrac1{\\sqrt2}(|00\\rangle+|11\\rangle)$ at $\\theta=\\tfrac\\pi4$.</p>\n<p>Entanglement is measured by the <strong>entanglement entropy</strong> $S(\\rho_A)=-\\operatorname{tr}\\rho_A\\log_2\\rho_A$ of the reduced state $\\rho_A=\\operatorname{tr}_B|\\psi\\rangle\\langle\\psi|=\\operatorname{diag}(\\cos^2\\theta,\\sin^2\\theta)$. At the Bell point $\\rho_A=\\tfrac12 I$ and $S=1$ bit: each qubit alone looks completely random, yet the pair is in a definite pure state. This nonlocal correlation is the resource behind teleportation, superdense coding, and the Bell-inequality violations of §6.</p>\n"
         },
         {
           "type": "widget",
@@ -231,7 +231,7 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./quantum-information.html#error-correction\">Quantum information</a> · Quantum error correction and stabilizers</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./quantum-information.html#bell-pairs\">Quantum information</a> · Bell pairs and no-signalling</div>\n    <div><a href=\"./quantum-information.html#error-correction\">Quantum information</a> · Quantum error correction and stabilizers</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
@@ -296,7 +296,183 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./quantum-information.html#algorithms\">Quantum information</a> · Quantum algorithms: interference and Grover</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./quantum-information.html#bell-pairs\">Quantum information</a> · Bell pairs and no-signalling</div>\n    <div><a href=\"./quantum-information.html#algorithms\">Quantum information</a> · Quantum algorithms: interference and Grover</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
+        }
+      ]
+    },
+    {
+      "id": "bell-pairs",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"bell-pairs\">\n<h2>5. Bell pairs: correlated, but no message</h2>\n<p>Alice and Bob share many pairs of qubits and move far apart. On each pair Alice measures her qubit, Bob measures his, and each writes down $+1$ or $-1$. What do the two lists have in common, and could Bob use them to send Alice a message?</p>\n<p>Take each pair in the <strong>singlet</strong> state</p>\n<p>$$|\\Psi^-\\rangle=\\tfrac1{\\sqrt2}\\big(|01\\rangle-|10\\rangle\\big).$$</p>\n<p>It is the Bell state of §3 after an $X$ on the second qubit and a $Z$ on the first. To <strong>measure along a direction</strong> $n$, a unit vector on the Bloch sphere, is to measure in the basis of the two states at $n$ and $-n$. The result is $+1$ for the state at $n$ and $-1$ for the state at $-n$.</p>\n<p>The singlet looks the same in every basis. For any one-qubit unitary $U$,</p>\n<p>$$(U\\otimes U)\\,|\\Psi^-\\rangle=\\det(U)\\,|\\Psi^-\\rangle,$$</p>\n<p>because the antisymmetric part of $\\mathbb{C}^2\\otimes\\mathbb{C}^2$ is one-dimensional. So we may turn Alice's direction $a$ to the north pole. If she then gets $+1$, the term $|01\\rangle$ is left, and Bob's qubit is in the state opposite to hers.</p>\n<p>Bob measures along $b$, at an angle $\\theta$ from $a$. Before you turn $b$ below, decide which of the percentages it can change.</p>\n\n"
+        },
+        {
+          "type": "widget",
+          "slug": "button-stepper",
+          "params": {
+            "widgetId": "w-bell-joint",
+            "title": "What Bob’s direction changes",
+            "hint": "drag $b$ round the circle; areas are probabilities",
+            "layout": [
+              {
+                "kind": "svg",
+                "id": "bj-svg",
+                "viewBox": "0 0 640 310",
+                "width": 640,
+                "height": 310,
+                "titleText": "Two measurement directions, and a square divided into the probabilities of the four pairs of results."
+              },
+              {
+                "kind": "readout",
+                "id": "bj-out"
+              },
+              {
+                "kind": "raw",
+                "html": "<div id=\"bj-teach\"></div>"
+              }
+            ],
+            "bodyScript": "\n  // Joint probabilities of the two results as areas: columns are Alice's result, and in each column Bob's +1 is on top.\n  const svg = $('#bj-svg'), out = $('#bj-out'), layer = SVG('g', {}); svg.appendChild(layer);\n  const C = [150, 155], R = 105, Q = { x: 350, y: 55, w: 200 };\n  let b = 90;\n  const pct = (p) => bellNum(100 * p, 1).replace('.0', '') + '%';\n  function paint(){\n    layer.innerHTML = '';\n    layer.appendChild(SVG('circle', { cx: C[0], cy: C[1], r: R, fill: 'var(--inset)', stroke: 'var(--line)' }));\n    bellHand(layer, C, R, 0, 'a', 'a', 'yellow', '', false);\n    bellHand(layer, C, R, b, 'b', 'b', 'cyan', 'Bob’s direction b, in degrees from Alice’s', true);\n    bellText(layer, C[0], 292, 'the two directions', { fill: 'var(--mute)' });\n    const p = bellJoint(0, b), alice = p.pp + p.pm, bob = p.pp + p.mp;\n    [[p.pp, p.pm, alice, 'Alice +1'], [p.mp, p.mm, 1 - alice, 'Alice −1']].forEach(([up, down, col, name], k) => {\n      const x = Q.x + (k ? alice * Q.w : 0), w = col * Q.w;\n      let y = Q.y;\n      [[up, 1], [down, -1]].forEach(([q, r]) => {\n        const h = q / col * Q.w, same = (k ? -1 : 1) === r;\n        if(h > 0.5) layer.appendChild(SVG('rect', { x, y, width: w, height: h, fill: 'color-mix(in srgb, var(--' + (same ? 'violet' : 'green') + ') 28%, var(--panel))', stroke: 'var(--' + (same ? 'violet' : 'green') + ')' }));\n        if(h > 38) bellText(layer, x + w / 2, y + h / 2 - 4, same ? 'same' : 'opposite', { 'font-size': 13 });\n        if(h > 38) bellText(layer, x + w / 2, y + h / 2 + 14, pct(q), { 'font-weight': 700 });\n        else if(h > 18) bellText(layer, x + w / 2, y + h / 2 + 5, pct(q), { 'font-weight': 700 });\n        y += h;\n      });\n      bellText(layer, Q.x + (k + 0.5) * Q.w / 2, Q.y - 28, name, { fill: 'color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))' });\n      bellText(layer, Q.x + (k + 0.5) * Q.w / 2, Q.y - 10, pct(col), { 'font-weight': 700 });\n    });\n    bellText(layer, Q.x + Q.w / 2, 276, 'in each column, the upper part is Bob +1', { fill: 'var(--mute)', 'font-size': 13 });\n    bellText(layer, Q.x + Q.w / 2, 296, 'over all pairs, Bob +1: ' + pct(bob), { fill: 'color-mix(in srgb, var(--cyan) var(--accent-text-mix), var(--ink))' });\n    setMathHTML(out, 'Angle $' + b + '^\\\\circ$: the same result in ' + pct(p.pp + p.mm) + ' of pairs. The average product is $E(a,b)=' + bellNum(p.pp + p.mm - p.pm - p.mp, 2).replace('−', '-') + '$.');\n  }\n  const draw = () => bellKeep(layer, paint);\n  const same = () => { const p = bellJoint(0, b); return p.pp + p.mm; };\n  const now = () => 'the results agree in ' + pct(same()) + ' of pairs.';\n  const goals = MVTeach.targets('#bj-teach', {\n    state: () => b,\n    targets: [\n      { goal: 'Turn $b$ until the two results are never the same.', setup: () => { b = 90; }, check: () => same() < 1e-9 || now(),\n        hint: 'The violet areas must vanish.', why: 'When both measure along the same direction, the results are always opposite.' },\n      { goal: 'Make the results agree in exactly $75\\\\%$ of pairs.', setup: () => { b = 0; }, check: () => Math.abs(same() - 0.75) < 1e-9 || now(),\n        hint: 'The directions must be more than a right angle apart.', why: 'They agree with probability $\\\\tfrac12(1-\\\\cos\\\\theta)$, which is $\\\\tfrac34$ when $\\\\cos\\\\theta=-\\\\tfrac12$.' },\n      { goal: 'By turning $b$ alone, raise Alice’s chance of $+1$ above $50\\\\%$.', setup: () => { b = 45; }, impossible: true,\n        check: () => { const p = bellJoint(0, b); return p.pp + p.pm > 0.5 + 1e-9 || 'Alice gets $+1$ in ' + pct(p.pp + p.pm) + ' of pairs.'; },\n        why: 'Bob moves probability up and down inside each of Alice’s columns, never from one column to the other.' },\n    ],\n    onSelect: () => draw(),\n  });\n  bellTurn(svg, layer, C, (key, deg) => { if(deg === b) return; b = deg; goals.update(); draw(); });\n  draw();\n"
+          }
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-bell-joint"
+        },
+        {
+          "type": "raw",
+          "html": "<p>If Alice got $+1$, Bob's qubit is at $-a$ on the sphere, and the Born rule gives him $+1$ with probability $\\tfrac12(1-a\\cdot b)$. If she got $-1$, the probability is $\\tfrac12(1+a\\cdot b)$. Write $E(a,b)$ for the average of the product of the two results. The product is $+1$ when they agree and $-1$ when they differ, so</p>\n<p>$$E(a,b)=-\\,a\\cdot b=-\\cos\\theta .$$</p>\n<div class=\"note\"><strong>Bob cannot send a message this way.</strong> Alice's own list is a fair coin whatever Bob does. For any other shared state her two chances may differ from $\\tfrac12$, but Bob still cannot change them: the chance of her result $x$ is $\\operatorname{tr}(\\rho_A\\Pi_x)$, where $\\Pi_x$ projects onto the state for $x$, and Bob's direction does not appear in it. The correlation shows only when the two lists are brought together.</div>\n<p>Is the correlation strange at all? Put the two gloves of a pair into two boxes and send them apart. Whoever opens one box knows at once what is in the other, and nothing travelled. Opposite results along equal directions could arise the same way, with both results fixed when the pair was made. The next section tests that idea at other angles.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "qi-bell-correlations",
+          "html": "<div class=\"quiz\" data-concept=\"qi-bell-correlations\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./quantum-information.html#chsh\">Quantum information</a> · The CHSH inequality</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
+        }
+      ]
+    },
+    {
+      "id": "chsh",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"chsh\">\n<h2>6. The CHSH inequality</h2>\n<p>Suppose each pair does leave its source with its results already fixed. What could we never see?</p>\n<p>Let Alice choose between two directions $a_0,a_1$ and Bob between $b_0,b_1$. A pair then carries a table of four numbers, each $+1$ or $-1$: the results $A_0,A_1$ that Alice would get, and the results $B_0,B_1$ that Bob would get. This picture makes two assumptions.</p>\n<ul>\n<li><strong>Locality.</strong> Alice's result depends on the table and on her own direction, not on Bob's direction or result. The same holds for Bob.</li>\n<li><strong>Measurement independence.</strong> The directions are chosen independently of the table.</li>\n</ul>\n<p>If a result also involves chance on the spot, add that chance to the table. Nothing is lost by taking the four numbers as fixed.</p>\n<p>Clauser, Horne, Shimony and Holt (1969) combined the four averages into one number:</p>\n<p>$$S=E(a_0,b_0)+E(a_0,b_1)+E(a_1,b_0)-E(a_1,b_1).$$</p>\n<p>For one table the same combination is $A_0B_0+A_0B_1+A_1B_0-A_1B_1$. Before the second goal below, decide whether all four terms can be $+1$.</p>\n\n"
+        },
+        {
+          "type": "widget",
+          "slug": "button-stepper",
+          "params": {
+            "widgetId": "w-bell-tables",
+            "title": "Four results fixed in advance",
+            "hint": "tap a result to flip it; watch the four terms and their sum",
+            "layout": [
+              {
+                "kind": "svg",
+                "id": "bt-svg",
+                "viewBox": "0 0 640 350",
+                "width": 640,
+                "height": 350,
+                "titleText": "Four predetermined results, the four terms they give, and an axis for S on which each of the 16 tables has a place."
+              },
+              {
+                "kind": "row",
+                "buttons": [
+                  {
+                    "id": "bt-add",
+                    "type": "button",
+                    "label": "deal this table into the pile"
+                  },
+                  {
+                    "id": "bt-clear",
+                    "type": "button",
+                    "label": "empty the pile"
+                  }
+                ]
+              },
+              {
+                "kind": "readout",
+                "id": "bt-out"
+              },
+              {
+                "kind": "raw",
+                "html": "<div id=\"bt-teach\"></div>"
+              }
+            ],
+            "bodyScript": "\n  // One table of four predetermined results. The grid holds the four terms of S; the axis collects every\n  // table tried, and the average S of the tables dealt into the pile.\n  const svg = $('#bt-svg'), out = $('#bt-out'), layer = SVG('g', {}); svg.appendChild(layer);\n  let t = [1, 1, -1, -1], pile = [];                 // t = [A0, A1, B0, B1]\n  const seen = new Set();\n  const terms = (u) => BELL_PAIRS.map(([i, j], k) => BELL_SIGN[k] * u[i] * u[2 + j]);\n  const total = (u) => terms(u).reduce((x, y) => x + y, 0);\n  const ALL = Array.from({ length: 16 }, (_, m) => [0, 1, 2, 3].map((k) => ((m >> k) & 1 ? -1 : 1)));\n  const place = (() => { const n = { '2': 0, '-2': 0 }; return ALL.map((u) => { const s = total(u); return [s, n[s]++]; }); })();\n  const code = (u) => u.reduce((m, v, k) => m + (v < 0 ? 1 << k : 0), 0);\n  const mean = () => pile.reduce((x, y) => x + y, 0) / pile.length;\n  const sgn = (v) => (v > 0 ? '+1' : '−1');\n  let all = false;\n  function tile(k, x, y){\n    const alice = k < 2, name = (alice ? 'A' : 'B') + BELL_SUB[k % 2], hue = alice ? 'yellow' : 'cyan';\n    const g = SVG('g', { class: 'mv-hit', tabindex: 0, role: 'button', 'data-key': 't' + k, 'aria-label': name + ' is ' + sgn(t[k]) + '; activate to flip it' });\n    const flip = (e) => { e.preventDefault(); t[k] = -t[k]; goals.update(); draw(); };\n    g.addEventListener('click', flip);\n    g.addEventListener('keydown', (e) => { if(e.key === 'Enter' || e.key === ' ') flip(e); });\n    g.appendChild(SVG('rect', { x: x - 44, y: y - 19, width: 88, height: 38, rx: 7, fill: 'var(--panel2)', stroke: 'var(--' + hue + ')', 'stroke-width': 2 }));\n    g.appendChild(SVG('rect', { x: x - 48, y: y - 23, width: 96, height: 46, rx: 9, class: 'mv-ring', fill: 'none' }));\n    bellText(g, x, y + 5, name + ' = ' + sgn(t[k]), { 'font-size': 15, 'font-weight': 700 });\n    layer.appendChild(g);\n  }\n  function paint(){\n    layer.innerHTML = '';\n    seen.add(code(t));\n    tile(2, 210, 28); tile(3, 330, 28); tile(0, 90, 82); tile(1, 90, 134);\n    const v = terms(t), s = total(t);\n    BELL_PAIRS.forEach(([i, j], k) => {\n      const x = 210 + j * 120, y = 82 + i * 52, hue = v[k] > 0 ? 'green' : 'pink';\n      layer.appendChild(SVG('rect', { x: x - 54, y: y - 21, width: 108, height: 42, rx: 4, fill: 'color-mix(in srgb, var(--' + hue + ') 24%, var(--panel))', stroke: 'var(--' + hue + ')' }));\n      bellText(layer, x, y + 5, (BELL_SIGN[k] < 0 ? '−' : '') + 'A' + BELL_SUB[i] + 'B' + BELL_SUB[j] + ' = ' + sgn(v[k]));\n    });\n    bellText(layer, 430, 88, 'the sum of the four:', { 'text-anchor': 'start', fill: 'var(--mute)' });\n    bellText(layer, 430, 118, 'S = ' + bellNum(s, 0), { 'text-anchor': 'start', 'font-size': 22, 'font-weight': 700 });\n    const X = bellAxis(layer, 50, 590, 262, 'one small square for each of the 16 tables, filled once tried', 80);\n    place.forEach(([w, n], m) => {\n      const here = m === code(t), on = all || seen.has(m);\n      layer.appendChild(SVG('rect', { x: X(w) - 34 + (n % 4) * 17, y: 233 - Math.floor(n / 4) * 17, width: 14, height: 14, rx: 2, fill: here ? 'var(--yellow)' : on ? 'var(--violet)' : 'none', stroke: 'var(--' + (here ? 'yellow' : on ? 'violet' : 'mute') + ')' }));\n    });\n    if(pile.length){\n      const x = X(mean());\n      layer.appendChild(SVG('path', { d: 'M' + x + ' 297l-9 17h18z', fill: 'var(--orange)' }));\n      bellText(layer, x + 14, 313, 'average of the pile: ' + bellNum(mean(), 2), { 'text-anchor': 'start', 'font-weight': 700 });\n    }\n    setMathHTML(out, 'This table has $S=' + s + '$. ' + (pile.length ? 'The pile holds ' + pile.length + (pile.length === 1 ? ' table' : ' tables') + ', with average $S=' + bellNum(mean(), 2).replace('−', '-') + '$.' : 'The pile is empty.'));\n    $('#bt-clear').disabled = !pile.length;\n  }\n  const draw = () => bellKeep(layer, paint);\n  const single = (s) => 'this table has $S=' + s + '$.';\n  const START = [1, 1, -1, -1];\n  const goals = MVTeach.targets('#bt-teach', {\n    state: () => t,\n    targets: [\n      { goal: 'Choose the four results so that $S=2$.', setup: () => { t = START.slice(); }, check: () => total(t) === 2 || single(total(t)),\n        hint: 'Flip one tile and watch the two terms it touches.', why: 'Three terms are $+1$ and one is $-1$.' },\n      { goal: 'Make all four terms $+1$, so that $S=4$.', setup: () => {}, impossible: true, check: () => total(t) === 4 || single(total(t)),\n        why: 'Multiply the four terms: each result appears twice, so the product is $-1$. At least one term is $-1$. The axis now shows all $16$ tables: eight give $2$ and eight give $-2$.' },\n      { goal: 'Deal several tables into the pile so that the average of $S$ is $0$.', setup: () => { pile = []; }, check: () => !pile.length ? 'the pile is empty.' : Math.abs(mean()) < 1e-9 || 'the average is $' + bellNum(mean(), 2).replace('−', '-') + '$.',\n        hint: 'You need as many tables with $S=2$ as with $S=-2$.', why: 'No single table gives $0$, but a mixture does.' },\n      { goal: 'Deal a pile whose average of $S$ is above $2$.', setup: () => { pile = []; }, impossible: true, check: () => !pile.length ? 'the pile is empty.' : mean() > 2 + 1e-9 || 'the average is $' + bellNum(mean(), 2).replace('−', '-') + '$.',\n        why: 'An average of numbers that are all $2$ or $-2$ lies between $-2$ and $2$.' },\n    ],\n    onSelect: () => draw(),\n  });\n  // Calling goal 2 impossible fills in the whole list of tables.\n  $('#bt-teach').addEventListener('click', () => { if(goals.done[1] && !all){ all = true; draw(); } });\n  $('#bt-add').addEventListener('click', () => { pile.push(total(t)); goals.update(); draw(); });\n  $('#bt-clear').addEventListener('click', () => { pile = []; goals.update(); draw(); });\n  draw();\n"
+          }
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-bell-tables"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The reason fits on one line:</p>\n<p>$$A_0B_0+A_0B_1+A_1B_0-A_1B_1=A_0(B_0+B_1)+A_1(B_0-B_1).$$</p>\n<p>One bracket is $0$ and the other is $\\pm2$, so every table gives $2$ or $-2$. Averaging over any mixture of tables gives the <strong>CHSH inequality</strong></p>\n<p>$$|S|\\le 2 .$$</p>\n<p>Both assumptions were used. No pair ever shows all four terms, because each side measures it only once. The four averages come from four different groups of pairs. Measurement independence says that every group is a fair sample of the same mixture. Without it, the table could be chosen to suit the directions, and $S=4$ would be possible.</p>\n\n<h3>What the singlet predicts</h3>\n<p>For the singlet, $E(a,b)=-a\\cdot b$. Below, all four directions lie in one plane, and the averages are the exact predictions. The directions you start with respect the bound. Find some that do not.</p>\n\n"
+        },
+        {
+          "type": "widget",
+          "slug": "button-stepper",
+          "params": {
+            "widgetId": "w-bell-directions",
+            "title": "Four directions for the singlet",
+            "hint": "drag the four directions; watch each term and the marker for $S$",
+            "layout": [
+              {
+                "kind": "svg",
+                "id": "bd-svg",
+                "viewBox": "0 0 640 385",
+                "width": 640,
+                "height": 385,
+                "titleText": "Four measurement directions on two circles, the four averages as bars, and S on an axis with the interval from −2 to 2 shaded."
+              },
+              {
+                "kind": "readout",
+                "id": "bd-out"
+              },
+              {
+                "kind": "raw",
+                "html": "<div id=\"bd-teach\"></div>"
+              }
+            ],
+            "bodyScript": "\n  // Four measurement directions in one plane, the four exact averages for the singlet, and their combination S.\n  const svg = $('#bd-svg'), out = $('#bd-out'), layer = SVG('g', {}); svg.appendChild(layer);\n  const C = [155, 145], RA = 122, RB = 84, BEST = 2 * Math.SQRT2;\n  const at = { a0: 0, a1: 40, b0: 180, b1: 210 };\n  const terms = () => BELL_PAIRS.map(([i, j], k) => BELL_SIGN[k] * bellMean(at['a' + i], at['b' + j]));\n  const total = () => terms().reduce((x, y) => x + y, 0);\n  let best = false;\n  function paint(){\n    layer.innerHTML = '';\n    for(const r of [RA, RB]) layer.appendChild(SVG('circle', { cx: C[0], cy: C[1], r, fill: 'none', stroke: 'var(--line)' }));\n    for(const i of [0, 1]) bellHand(layer, C, RA, at['a' + i], 'a' + i, 'a' + BELL_SUB[i], 'yellow', 'Alice’s direction a' + i, true);\n    for(const j of [0, 1]) bellHand(layer, C, RB, at['b' + j], 'b' + j, 'b' + BELL_SUB[j], 'cyan', 'Bob’s direction b' + j, true);\n    const v = terms(), s = total(), X0 = 500, W = 70;\n    bellText(layer, 330, 40, 'the four terms of S', { 'text-anchor': 'start', fill: 'var(--mute)' });\n    v.forEach((e, k) => {\n      const y = 76 + k * 36, [i, j] = BELL_PAIRS[k];\n      bellText(layer, 418, y + 5, (BELL_SIGN[k] < 0 ? '−' : '') + 'E(a' + BELL_SUB[i] + ', b' + BELL_SUB[j] + ')', { 'text-anchor': 'end' });\n      layer.appendChild(SVG('rect', { x: X0 - W, y: y - 11, width: 2 * W, height: 22, fill: 'var(--inset)' }));\n      layer.appendChild(SVG('rect', { x: X0 + Math.min(0, e) * W, y: y - 11, width: Math.abs(e) * W, height: 22, fill: 'var(--' + (e < 0 ? 'pink' : 'green') + ')' }));\n      layer.appendChild(SVG('line', { x1: X0, y1: y - 14, x2: X0, y2: y + 14, stroke: 'var(--mute)' }));\n      bellText(layer, 628, y + 5, bellNum(e, 2), { 'text-anchor': 'end', 'font-weight': 700 });\n    });\n    const X = bellAxis(layer, 50, 590, 330, 'shaded: what tables fixed in advance can reach');\n    if(best) for(const q of [-BEST, BEST]){\n      layer.appendChild(SVG('line', { x1: X(q), y1: 316, x2: X(q), y2: 344, stroke: 'var(--violet)', 'stroke-width': 3 }));\n      bellText(layer, X(q), 356, (q < 0 ? '−' : '') + '2√2', { fill: 'color-mix(in srgb, var(--violet) var(--accent-text-mix), var(--ink))', 'font-size': 13 });\n    }\n    layer.appendChild(SVG('path', { d: 'M' + X(s) + ' 330l-9 -17h18z', fill: 'var(--orange)' }));\n    bellText(layer, X(s), 306, 'S = ' + bellNum(s, 2), { 'font-size': 16, 'font-weight': 700 });\n    setMathHTML(out, 'Exact prediction: $S=' + bellNum(s, 3).replace('−', '-') + '$. ' + (Math.abs(s) > 2 + 1e-9 ? 'No mixture of tables gives this.' : 'This $S$ alone does not rule tables out.'));\n  }\n  const draw = () => bellKeep(layer, paint);\n  const now = () => '$|S|=' + Math.abs(total()).toFixed(2) + '$.';\n  const goals = MVTeach.targets('#bd-teach', {\n    state: () => at,\n    targets: [\n      { goal: 'Turn the directions until $|S|$ is above $2$.', check: () => Math.abs(total()) > 2 + 1e-9 || now(),\n        hint: 'Three terms should be large with one sign. The fourth, $-E(a_1,b_1)$, should not cancel them.', why: 'These four averages cannot all come from one mixture of tables fixed in advance.' },\n      { goal: 'Now make $|S|$ as large as you can. You are done when it is above $2.828$.', check: () => Math.abs(total()) > 2.828 || now(),\n        hint: 'Try $a_0$ and $a_1$ at a right angle, then place $b_0$ and $b_1$.', why: 'All four terms equal $\\\\pm\\\\tfrac{\\\\sqrt2}2$, with one common sign. Together they make $|S|=2\\\\sqrt2\\\\approx 2.828$.' },\n      { goal: 'Reach $|S|\\\\geq 3$.', impossible: true, check: () => Math.abs(total()) >= 3 || now(),\n        why: 'The singlet stops at $2\\\\sqrt2$. The text below the figure proves it.' },\n    ],\n    onSelect: () => draw(),\n  });\n  bellTurn(svg, layer, C, (key, deg) => { if(at[key] === deg) return; at[key] = deg; goals.update(); if(goals.done[1]) best = true; draw(); });\n  draw();\n"
+          }
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-bell-directions"
+        },
+        {
+          "type": "raw",
+          "html": "<p>To see where the singlet stops, group the terms as before:</p>\n<p>$$|S|=\\big|a_0\\cdot(b_0+b_1)+a_1\\cdot(b_0-b_1)\\big|\\le |b_0+b_1|+|b_0-b_1| .$$</p>\n<p>The squares of the two lengths on the right add up to $2|b_0|^2+2|b_1|^2=4$. Two non-negative numbers whose squares add up to $4$ have a sum of at most $2\\sqrt2$. So $|S|\\le2\\sqrt2$ for any four directions, in a plane or not. Equality needs $b_0\\perp b_1$, with $a_0$ along $b_0+b_1$ and $a_1$ along $b_0-b_1$, or both reversed. For example, take $a_0,a_1,b_0,b_1$ at $0^\\circ,90^\\circ,225^\\circ,135^\\circ$. Tsirelson (1980) proved the same bound for every shared quantum state and every choice of measurements with results $\\pm1$.</p>\n<div class=\"note\"><strong>A strong correlation is not a violation.</strong> Along equal directions the singlet gives $E=-1$, the strongest correlation there is, and tables with $B=-A$ reproduce it. If Alice's two directions are equal, then $S=2E(a_0,b_0)$ and $|S|\\le2$. A violation needs several directions at once.</div>\n\n<h3>Prediction and sample</h3>\n<p>An experiment does not see $S$. It estimates each of the four averages from finitely many pairs and combines the estimates. Three sources are compared below, each with its exact value of $S$ marked:</p>\n<ul>\n<li>tables dealt in advance, picked evenly from the eight with $S=2$;</li>\n<li>the singlet at $0^\\circ,90^\\circ,225^\\circ,210^\\circ$, which respects the bound;</li>\n<li>the singlet at $0^\\circ,90^\\circ,225^\\circ,135^\\circ$, its best directions.</li>\n</ul>\n\n"
+        },
+        {
+          "type": "widget",
+          "slug": "bell-samples",
+          "params": {
+            "widgetId": "w-bell-samples",
+            "title": "Forty experiments from each source",
+            "hint": "Commit to an answer first. Then raise the number of pairs and watch which dots stay above $2$."
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>With $n$ pairs in each of the four groups, the estimate of $S$ has standard deviation</p>\n<p>$$\\sqrt{\\frac{1}{n}\\sum_{i,j}\\big(1-E(a_i,b_j)^2\\big)} ,$$</p>\n<p>which shrinks like $1/\\sqrt n$. The inequality bounds the exact value, not the estimate. A single estimate above $2$ is therefore evidence only when it lies above $2$ by many standard deviations. The dealt tables sit exactly on the bound, so about half of their estimates exceed it however large $n$ is, but by less and less.</p>\n<p>Experiments do find $|S|>2$. In 2015 a group in Delft measured $S=2.42\\pm0.20$ with the two sides too far apart for a signal to pass between them during a measurement, and without discarding pairs that a detector missed. That is only about two standard deviations above $2$. Two experiments with photons the same year met the same conditions and violated a Bell inequality far more clearly, one of them by $11.5$ standard deviations. If the quantum averages are right, no picture satisfying both assumptions can be. The inequality does not say which one fails. It gives no way to signal either: by §5, Alice's own list still tells her nothing about Bob's choice.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "qi-chsh",
+          "html": "<div class=\"quiz\" data-concept=\"qi-chsh\"></div>"
         },
         {
           "type": "raw",
@@ -309,7 +485,7 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"algorithms\">\n<h2>5. Quantum algorithms: interference and Grover</h2>\n<p>The popular picture — \"a quantum computer tries all inputs at once\" — is misleading. Superposition does evaluate $f$ on every input, but a measurement returns only <em>one</em> random outcome. Speedups come from arranging <strong>interference</strong> so that amplitudes for wrong answers cancel and right answers reinforce before you measure.</p>\n<p><strong>Grover’s search</strong> finds a marked item among $N$ by repeatedly reflecting the state, rotating it toward the target by an angle $\\theta$ with $\\sin\\theta=1/\\sqrt N$ each step. After $k$ iterations the success probability is $\\sin^2\\!\\big((2k+1)\\theta\\big)$, peaking near $k\\approx\\tfrac\\pi4\\sqrt N$ — a quadratic speedup over the classical $\\Theta(N)$, and provably optimal. <strong>Shor’s algorithm</strong> goes further, factoring integers in polynomial time via quantum period-finding.</p>\n"
+          "html": "<section id=\"algorithms\">\n<h2>7. Quantum algorithms: interference and Grover</h2>\n<p>The popular picture — \"a quantum computer tries all inputs at once\" — is misleading. Superposition does evaluate $f$ on every input, but a measurement returns only <em>one</em> random outcome. Speedups come from arranging <strong>interference</strong> so that amplitudes for wrong answers cancel and right answers reinforce before you measure.</p>\n<p><strong>Grover’s search</strong> finds a marked item among $N$ by repeatedly reflecting the state, rotating it toward the target by an angle $2\\theta$ each step, where $\\sin\\theta=1/\\sqrt N$. After $k$ iterations the success probability is $\\sin^2\\!\\big((2k+1)\\theta\\big)$, peaking near $k\\approx\\tfrac\\pi4\\sqrt N$ — a quadratic speedup over the classical $\\Theta(N)$, and provably optimal. <strong>Shor’s algorithm</strong> goes further, factoring integers in polynomial time via quantum period-finding.</p>\n"
         },
         {
           "type": "widget",
@@ -368,7 +544,7 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"error-correction\">\n<h2>6. Quantum error correction and stabilizers</h2>\n<p>Quantum information is fragile, and the obstacles are exactly the features above: you cannot clone a state to make backups, and you cannot measure it to check for errors without collapsing it. The escape is to <strong>encode</strong> one logical qubit in several physical ones and measure only joint parities — <em>syndromes</em> — that reveal an error without revealing the data.</p>\n<p>The 3-qubit bit-flip code stores $\\alpha|0\\rangle+\\beta|1\\rangle$ as $\\alpha|000\\rangle+\\beta|111\\rangle$ and uses the <strong>stabilizers</strong> $Z_0Z_1$ and $Z_1Z_2$. Both logical words have even parity, so a syndrome measurement returns $(+1,+1)$ with no error and a distinct pattern for each single bit-flip — locating it without touching $\\alpha,\\beta$. Shor’s 9-qubit code extends this to <em>any</em> single-qubit error, and below a threshold error rate, fault-tolerant computation becomes possible.</p>\n"
+          "html": "<section id=\"error-correction\">\n<h2>8. Quantum error correction and stabilizers</h2>\n<p>Quantum information is fragile, and the obstacles are exactly the features above: you cannot clone a state to make backups, and you cannot measure it to check for errors without collapsing it. The escape is to <strong>encode</strong> one logical qubit in several physical ones and measure only joint parities — <em>syndromes</em> — that reveal an error without revealing the data.</p>\n<p>The 3-qubit bit-flip code stores $\\alpha|0\\rangle+\\beta|1\\rangle$ as $\\alpha|000\\rangle+\\beta|111\\rangle$ and uses the <strong>stabilizers</strong> $Z_0Z_1$ and $Z_1Z_2$. Both logical words have even parity, so a syndrome measurement returns $(+1,+1)$ with no error and a distinct pattern for each single bit-flip — locating it without touching $\\alpha,\\beta$. Shor’s 9-qubit code extends this to <em>any</em> single-qubit error, and below a threshold error rate, fault-tolerant computation becomes possible.</p>\n"
         },
         {
           "type": "widget",
@@ -427,5 +603,6 @@
         }
       ]
     }
-  ]
+  ],
+  "helpers": "// Shared by the Bell-pair figures: SVG text, a tappable mark that keeps the keyboard\n// focus when its owner redraws, the singlet's probabilities, and the axis for S.\nconst BELL_PAIRS = [[0, 0], [0, 1], [1, 0], [1, 1]];   // (i, j) for Alice's direction i and Bob's direction j\nconst BELL_SIGN = [1, 1, 1, -1];                       // how each average enters S\nconst BELL_SUB = '₀₁';\nfunction bellNum(v, d){ const s = Math.abs(v).toFixed(d); return (v < 0 && +s !== 0 ? '−' : '') + s; }\nfunction bellText(layer, x, y, s, attrs){\n  const t = SVG('text', Object.assign({ x, y, 'font-size': 14, 'text-anchor': 'middle' }, attrs || {}));\n  t.textContent = s; layer.appendChild(t); return t;\n}\nfunction bellKeep(layer, draw){   // redraw, then give the focus back to the mark that had it\n  const on = document.activeElement, key = on && layer.contains(on) ? on.getAttribute('data-key') : null;\n  draw();\n  const again = key && layer.querySelector('[data-key=\"' + key + '\"]');\n  if(again) again.focus({ preventScroll: true });\n}\n// The Born rule on (|01> - |10>)/sqrt 2, for directions at angles a and b (degrees) from |0> in one\n// plane of the Bloch sphere: the state for result +1 at angle t is cos(t/2)|0> + sin(t/2)|1>.\nfunction bellJoint(a, b){\n  const state = (deg, r) => { const h = deg * Math.PI / 360; return r > 0 ? [Math.cos(h), Math.sin(h)] : [-Math.sin(h), Math.cos(h)]; };\n  const p = (x, y) => { const u = state(a, x), v = state(b, y); return (u[0] * v[1] - u[1] * v[0]) ** 2 / 2; };\n  return { pp: p(1, 1), pm: p(1, -1), mp: p(-1, 1), mm: p(-1, -1) };\n}\nfunction bellMean(a, b){ const p = bellJoint(a, b); return p.pp + p.mm - p.pm - p.mp; }\n// Drag marks (data-key, data-cx, data-cy: the centre they turn about) to an angle from \"up\", clockwise, in steps of 5 degrees.\nfunction bellTurn(svg, layer, centre, set){\n  dragSurface(svg);\n  let held = null;\n  svg.addEventListener('pointerdown', (e) => {\n    const h = e.target.closest('[data-turn]'); if(!h) return;\n    held = h.getAttribute('data-key'); h.focus({ preventScroll: true }); svg.setPointerCapture(e.pointerId); e.preventDefault();\n  });\n  svg.addEventListener('pointermove', (e) => {\n    if(!held) return;\n    const m = svg.getScreenCTM().inverse(), p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m);\n    const deg = Math.atan2(p.x - centre[0], centre[1] - p.y) * 180 / Math.PI;\n    set(held, (Math.round(deg / 5) * 5 + 360) % 360);\n  });\n  const end = () => { held = null; };\n  svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);\n  svg.addEventListener('keydown', (e) => {\n    const h = e.target.closest('[data-turn]'), by = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5 }[e.key];\n    if(!h || !by) return;\n    e.preventDefault(); set(h.getAttribute('data-key'), (+h.getAttribute('aria-valuenow') + by + 360) % 360);\n  });\n}\n// A direction: a line from the centre to a round handle with its name in it.\nfunction bellHand(layer, c, r, deg, key, name, hue, who, turns){\n  const t = deg * Math.PI / 180, x = c[0] + r * Math.sin(t), y = c[1] - r * Math.cos(t);\n  layer.appendChild(SVG('line', { x1: c[0], y1: c[1], x2: x, y2: y, stroke: 'var(--' + hue + ')', 'stroke-width': 2.5 }));\n  const g = SVG('g', turns ? { class: 'mv-hit', 'data-turn': '', 'data-key': key, tabindex: 0, role: 'slider', 'aria-label': who, 'aria-valuemin': 0, 'aria-valuemax': 355, 'aria-valuenow': deg, 'aria-valuetext': deg + ' degrees', style: 'cursor:grab' } : {});\n  g.appendChild(SVG('circle', { cx: x, cy: y, r: 14, fill: 'var(--' + hue + ')' }));\n  if(turns) g.appendChild(SVG('circle', { cx: x, cy: y, r: 18, class: 'mv-ring', fill: 'none' }));\n  bellText(g, x, y + 5, name, { fill: 'var(--on-accent)', 'font-weight': 700 });\n  layer.appendChild(g);\n}\n// The axis for S from -4 to 4, with the values from -2 to 2 shaded. The caption sits `drop` below. Returns the map from S to x.\nfunction bellAxis(layer, x0, x1, y, caption, drop){\n  const X = (s) => x0 + (s + 4) / 8 * (x1 - x0);\n  layer.appendChild(SVG('rect', { x: X(-2), y: y - 9, width: X(2) - X(-2), height: 18, fill: 'color-mix(in srgb, var(--mute) 26%, transparent)' }));\n  layer.appendChild(SVG('line', { x1: x0, y1: y, x2: x1, y2: y, stroke: 'var(--mute)' }));\n  for(let s = -4; s <= 4; s++){\n    layer.appendChild(SVG('line', { x1: X(s), y1: y - (s % 2 ? 4 : 9), x2: X(s), y2: y + (s % 2 ? 4 : 9), stroke: 'var(--mute)' }));\n    if(s % 2 === 0) bellText(layer, X(s), y + 26, bellNum(s, 0), { fill: 'var(--mute)', 'font-size': 13 });\n  }\n  bellText(layer, x0, y + (drop || 48), caption, { 'text-anchor': 'start', fill: 'var(--mute)', 'font-size': 13 });\n  return X;\n}"
 }
