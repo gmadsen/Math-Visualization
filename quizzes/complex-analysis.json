@@ -69,11 +69,11 @@
           "q": "The modulus $|\\cdot|$ on $\\mathbb{C}$ has all four properties below. Which one does $f(z) = \\operatorname{Re}(z)$ share?",
           "choices": [
             "sub-multiplicativity: $f(zw) \\le f(z)f(w)$",
-            "the triangle inequality: $f(z+w) \\le f(z) + f(w)$",
             "homogeneity: $f(\\lambda z) = |\\lambda|f(z)$ for all $\\lambda \\in \\mathbb{C}$",
+            "the triangle inequality: $f(z+w) \\le f(z) + f(w)$",
             "positive-definiteness: $f(z) = 0 \\Rightarrow z = 0$"
           ],
-          "answer": 1,
+          "answer": 2,
           "explain": "$\\operatorname{Re}(z+w) = \\operatorname{Re}(z)+\\operatorname{Re}(w)$, so the triangle inequality holds, with equality. The others fail: $\\operatorname{Re}\\bigl((1+i)(1-i)\\bigr) = 2 > 1\\cdot 1$ breaks sub-multiplicativity; $\\lambda = i$, $z = 1$ gives $\\operatorname{Re}(i) = 0 \\ne |i|\\cdot 1$, which breaks homogeneity; and $f(i) = 0$ with $i \\ne 0$ breaks positive-definiteness."
         }
       ]
@@ -128,48 +128,36 @@
           "type": "mcq",
           "q": "The cross-ratio $(z_1, z_2; z_3, z_4)$ is invariant under Möbius transformations. If $(0, 1; z, \\infty) = 2$, what is $z$?",
           "choices": [
-            "$z = 1/2$",
             "$z = 2$",
+            "$z = 1/2$",
             "$z = -1$",
             "$z = 1/3$"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "The cross-ratio $(z_1,z_2;z_3,z_4)=\\frac{(z_1-z_3)(z_2-z_4)}{(z_1-z_4)(z_2-z_3)}$. With $z_4=\\infty$ the factors $(z_2-z_4)$ and $(z_1-z_4)$ cancel in the limit, leaving $\\frac{z_1-z_3}{z_2-z_3}=\\frac{0-z}{1-z}=\\frac{-z}{1-z}$. Setting equal to $2$: $-z = 2(1-z) = 2 - 2z$, so $z = 2$."
         },
         {
           "type": "mcq",
-          "q": "A Möbius transformation $T$ has exactly one fixed point in $\\hat{\\mathbb{C}}$. Which type is $T$?",
+          "q": "A Möbius transformation $T$ has exactly one fixed point in $\\hat{\\mathbb{C}}$. It is written with $ad-bc=1$, and $\\operatorname{tr}=a+d$. Which type is $T$?",
           "choices": [
             "Elliptic (trace $\\in (-2,2) \\subset \\mathbb{R}$)",
             "Hyperbolic (trace $\\in \\mathbb{R}$, $|\\operatorname{tr}|>2$)",
-            "Parabolic ($\\operatorname{tr}^2 = 4$)",
-            "Loxodromic ($\\operatorname{tr} \\notin \\mathbb{R}$)"
+            "Loxodromic ($\\operatorname{tr} \\notin \\mathbb{R}$)",
+            "Parabolic ($\\operatorname{tr}^2 = 4$)"
           ],
-          "answer": 2,
+          "answer": 3,
           "explain": "A non-identity Möbius transformation has two fixed points counted with multiplicity. Exactly one (a double fixed point) occurs precisely when the transformation is parabolic, i.e., conjugate to $z \\mapsto z + 1$, and algebraically characterized by $\\operatorname{tr}^2 = 4$."
         },
         {
-          "type": "matching",
-          "q": "Match each Möbius transformation with its geometric role on $\\hat{\\mathbb{C}}$.",
-          "left": [
-            "rotation about the origin by angle $\\theta$",
-            "translation by $1$",
-            "inversion through the unit circle (followed by conjugation)",
-            "dilation by factor $r>0$"
-          ],
-          "right": [
-            "$T(z) = z + 1$",
-            "$T(z) = 1/z$",
-            "$T(z) = rz$",
-            "$T(z) = e^{i\\theta} z$"
-          ],
+          "type": "complex",
+          "q": "$T$ is the Möbius transformation with $T(0)=1$, $T(1)=\\infty$ and $T(\\infty)=-1$. What is $T(i)$?",
           "answer": [
-            1,
-            2,
-            3,
-            0
+            0,
+            1
           ],
-          "explain": "$T(z)=z+1$ is translation; $T(z)=1/z$ is the classical inversion $z\\mapsto 1/z$ (the map whose fixed points are $\\pm 1$ and which swaps $0$ and $\\infty$); $T(z)=rz$ is a dilation; $T(z)=e^{i\\theta}z$ is a rotation by $\\theta$."
+          "tol": 0.01,
+          "hint": "Where is the numerator $0$, and where is the denominator $0$? Or start with the pole and the value at $\\infty$.",
+          "explain": "The pole at $1$ and the value $-1$ at $\\infty$ give $T(z)=\\dfrac{-z+b}{z-1}$, and $T(0)=1$ gives $b=-1$. So $T(z)=\\dfrac{1+z}{1-z}$, and $T(i)=\\dfrac{1+i}{1-i}=\\dfrac{(1+i)^2}2=i$."
         }
       ]
     },
@@ -219,11 +207,11 @@
           "q": "Let $f(z) = z^n$ for $n \\ge 2$. At $z_0 = 0$ the map $f$ is not conformal. By what factor are angles between smooth curves through $0$ multiplied by $f$?",
           "choices": [
             "$1$",
-            "$n-1$",
             "$n$",
+            "$n-1$",
             "$2n$"
           ],
-          "answer": 2,
+          "answer": 1,
           "explain": "At a zero of $f'$ of order $n-1$ (i.e., $f(z) = z^n$ has $f'(0) = 0$ to order $n-1$), the map behaves like $z \\mapsto z^n$ locally, which multiplies angles by $n$. Two curves meeting at angle $\\alpha$ get mapped to curves meeting at angle $n\\alpha$."
         }
       ]
@@ -261,12 +249,12 @@
           "type": "mcq",
           "q": "Which is the correct form of the Cauchy–Riemann equations for $f = u + iv$?",
           "choices": [
-            "$u_x = v_y, \\quad u_y = -v_x$",
+            "$u_x + u_y = 0, \\quad v_x + v_y = 0$",
             "$u_x = -v_y, \\quad u_y = v_x$",
             "$u_x = v_x, \\quad u_y = v_y$",
-            "$u_x + u_y = 0, \\quad v_x + v_y = 0$"
+            "$u_x = v_y, \\quad u_y = -v_x$"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "Equivalently: $\\partial_{\\bar z} f = 0$, where $\\partial_{\\bar z} = \\tfrac12(\\partial_x + i\\partial_y)$."
         }
       ],
@@ -316,18 +304,16 @@
             "Identify the contour $\\gamma$ and the region $D$ it encloses; verify $\\gamma$ avoids the singularities of $f$.",
             "List the singularities $z_1, \\dots, z_n$ of $f$ inside $D$ (poles, removable, essential).",
             "Compute the residue $\\mathrm{Res}_{z=z_k} f$ at each — by Laurent coefficient, the simple-pole limit, or the higher-order derivative formula.",
-            "Apply the residue theorem: $\\oint_\\gamma f \\, dz = 2\\pi i \\sum_k \\mathrm{Res}_{z=z_k} f$.",
-            "For real-integral problems with arc completion, pass to the limit on the arc piece via Jordan's lemma to extract the real integral."
+            "Apply the residue theorem: $\\oint_\\gamma f \\, dz = 2\\pi i \\sum_k \\mathrm{Res}_{z=z_k} f$."
           ],
           "answer": [
             0,
             1,
             2,
-            3,
-            4
+            3
           ],
           "hint": "Locate the contour and singularities first, compute residues, then sum and apply the theorem.",
-          "explain": "Standard contour-integration recipe: (1) find the singularities of $f$ and decide which lie inside $\\gamma$, (2) state the residue theorem, (3) compute each residue (here, simple poles via $\\operatorname{Res}(f;z_0)=\\lim_{z\\to z_0}(z-z_0)f(z)$), (4) sum and multiply by $2\\pi i$. The residues cancel here, so the integral is $0$."
+          "explain": "The circle $|z|=2$ avoids the singularities $\\pm i$, and both lie inside. Their residues are $\\tfrac1{2i}$ and $-\\tfrac1{2i}$. The sum is $0$, so the integral is $0$."
         },
         {
           "type": "numeric",
@@ -344,40 +330,38 @@
           "answer": 1.1107,
           "tol": 0.001,
           "hint": "Close the contour in the upper half-plane and use evenness to halve the real-line integral.",
-          "explain": "The integrand $1/(1+z^4)$ has poles at $z_k = e^{i\\pi(2k+1)/4}$, $k=0,1,2,3$. For the upper half-plane contour, the poles inside are $z_0 = e^{i\\pi/4}$ and $z_1 = e^{3i\\pi/4}$. Computing: $\\operatorname{Res}(f;z_k) = 1/(4z_k^3) = -z_k/4$. The two residues sum to $-(e^{i\\pi/4}+e^{3i\\pi/4})/4 = -(i\\sqrt{2}/2) \\cdot (1/2)$... The standard result is $\\int_0^\\infty dx/(1+x^4) = \\pi/(2\\sqrt{2}) \\approx 1.1107$."
+          "explain": "Close the line in the upper half-plane. The poles inside are $e^{i\\pi/4}$ and $e^{3i\\pi/4}$. At a pole $p$ the residue is $\\dfrac1{4p^3}=-\\dfrac p4$, since $p^4=-1$. The sum is $-\\tfrac14\\bigl(e^{i\\pi/4}+e^{3i\\pi/4}\\bigr)=-\\dfrac{i\\sqrt2}4$. So the integral over $\\mathbb{R}$ is $2\\pi i\\cdot\\bigl(-\\tfrac{i\\sqrt2}4\\bigr)=\\dfrac\\pi{\\sqrt2}$, and half of it is $\\dfrac\\pi{2\\sqrt2}\\approx1.111$."
         },
         {
           "type": "mcq",
           "q": "The function $f(z) = \\dfrac{\\sin z}{z^3}$ has a singularity at $z=0$. What kind is it, and what is $\\operatorname{Res}(f;0)$?",
           "choices": [
-            "Removable singularity; residue $= 0$",
-            "Simple pole; residue $= 1$",
             "Pole of order 2; residue $= 0$",
+            "Simple pole; residue $= 1$",
+            "Removable singularity; residue $= 0$",
             "Essential singularity; residue undefined"
           ],
-          "answer": 2,
+          "answer": 0,
           "hint": "Write the Taylor series of $\\sin z$ and divide term by term.",
           "explain": "Laurent expand: $\\sin z/z^3 = (z - z^3/6 + z^5/120 - \\cdots)/z^3 = z^{-2} - 1/6 + z^2/120 - \\cdots$. The principal part has lowest term $z^{-2}$, so this is a pole of order 2. The residue is the coefficient of $z^{-1}$, which is $0$ (no $z^{-1}$ term appears in the expansion)."
         },
         {
           "type": "ordering",
-          "q": "Arrange the steps of a standard residue-theorem contour-integral proof into the order they appear in the argument.",
+          "q": "Arrange the steps for computing a real integral over the whole line with the residue theorem.",
           "items": [
-            "Verify that the integrand is meromorphic in the relevant region and identify which poles lie inside the contour.",
-            "Close the real-line integral with a large semicircular arc in the upper half-plane to form a closed contour.",
-            "Show the contribution of the semicircular arc vanishes as its radius tends to infinity.",
-            "Apply the residue theorem: the closed-contour integral equals $2\\pi i$ times the sum of residues inside.",
-            "Equate the limiting closed-contour integral with the real-line integral to read off the desired value."
+            "Close the segment $[-R,R]$ by a half circle in the upper half-plane.",
+            "Find the poles inside this loop and their residues.",
+            "Apply the residue theorem to get the integral round the loop.",
+            "Let $R\\to\\infty$: the half circle contributes $0$ in the limit, so the loop gives the real integral."
           ],
           "answer": [
             0,
             1,
             2,
-            3,
-            4
+            3
           ],
-          "hint": "Think of the workflow: classify singularities first, build the contour, estimate the arc, invoke the theorem, then extract the real answer.",
-          "explain": "The standard playbook proceeds exactly in this order: (1) locate poles of the integrand and decide which are enclosed; (2) close the real axis with a large semicircle so the integral becomes a loop; (3) use Jordan's lemma or a $1/R^k$ decay estimate to kill the arc contribution as $R\\to\\infty$; (4) apply the residue theorem to the closed contour; (5) since the arc vanished, the loop integral equals the real-line integral, giving the answer."
+          "hint": "You need a loop before you can ask which poles are inside. The limit comes last.",
+          "explain": "First make a loop. Then the poles inside it and their residues are known, and the residue theorem gives the integral round the loop. This holds for every large $R$. For $R\\to\\infty$ the half circle contributes $0$, and the real integral is left."
         }
       ]
     },
@@ -388,12 +372,12 @@
           "type": "mcq",
           "q": "The map $f(z)=1/z$ extends to an automorphism of the Riemann sphere $\\hat{\\mathbb{C}}=\\mathbb{C}\\cup\\{\\infty\\}$. What are $f(0)$ and $f(\\infty)$?",
           "choices": [
-            "$f(0)=\\infty,\\ f(\\infty)=0$",
-            "$f(0)=0,\\ f(\\infty)=\\infty$",
             "both are undefined",
+            "$f(0)=0,\\ f(\\infty)=\\infty$",
+            "$f(0)=\\infty,\\ f(\\infty)=0$",
             "$f(0)=\\infty,\\ f(\\infty)=\\infty$"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "On $\\hat{\\mathbb{C}}$ the Möbius map $1/z$ swaps $0$ and $\\infty$, so it is a holomorphic automorphism of the sphere.",
           "hint": "What happens to $1/z$ as $z\\to 0$ and as $z\\to\\infty$?"
         },
@@ -450,11 +434,11 @@
           "q": "Both $z\\mapsto\\bar z$ and $z\\mapsto iz$ preserve the size of every angle. What shows that $\\bar z$ is not complex-differentiable at a point $z_0$?",
           "choices": [
             "Its Jacobian has determinant $0$.",
-            "Its difference quotient is $\\bar h/h$, which is $1$ for real $h$ and $-1$ for imaginary $h$.",
+            "It is not real-differentiable at $z_0$.",
             "Its difference quotient $\\bar h/h$ is unbounded as $h\\to0$.",
-            "It is not real-differentiable at $z_0$."
+            "Its difference quotient is $\\bar h/h$, which is $1$ for real $h$ and $-1$ for imaginary $h$."
           ],
-          "answer": 1,
+          "answer": 3,
           "explain": "A complex derivative needs one limit for every direction of $h$, and $\\bar h/h$ gives $1$ along the real axis and $-1$ along the imaginary axis. The map is real-differentiable with Jacobian determinant $-1$: it reverses orientation. For $iz$ the quotient is $i$ in every direction.",
           "hint": "Compute the difference quotient for real $h$, then for imaginary $h$."
         },
@@ -485,12 +469,12 @@
           "type": "mcq",
           "q": "In domain coloring (hue $=\\arg f$, brightness $=|f|$), a zero of order $2$ appears as a point where:",
           "choices": [
-            "the full hue wheel is traversed twice as you circle the point",
             "there is a dark spot with no hue rotation",
+            "the full hue wheel is traversed twice as you circle the point",
             "the colors reverse as at a pole",
             "a branch cut begins"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "Near a zero of order $n$ the argument increases by $2\\pi n$ around it, so the hue cycles $n$ times; brightness drops to $0$ at the zero.",
           "hint": "How fast does $\\arg f$ wind around a zero of order $n$?"
         },
@@ -535,12 +519,12 @@
           "type": "mcq",
           "q": "What is $\\displaystyle\\oint_{|z|=1}\\frac{dz}{z}$?",
           "choices": [
-            "$2\\pi i$",
             "$0$",
+            "$2\\pi i$",
             "$\\pi i$",
             "$1$"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "With $z=e^{i\\theta}$, $\\int_0^{2\\pi}\\frac{i e^{i\\theta}}{e^{i\\theta}}\\,d\\theta=2\\pi i$ — the prototype nonzero contour integral.",
           "hint": "Parametrize the unit circle as $z=e^{i\\theta}$."
         },
@@ -629,12 +613,12 @@
           "type": "mcq",
           "q": "By Cauchy's integral formula, $\\displaystyle\\frac{1}{2\\pi i}\\oint_{|z|=2}\\frac{e^z}{z-1}\\,dz=$ ?",
           "choices": [
-            "$e$",
-            "$0$",
             "$2\\pi i\\,e$",
+            "$0$",
+            "$e$",
             "$1$"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "$f(z)=e^z$ is holomorphic and $z=1$ lies inside $|z|=2$, so the formula returns $f(1)=e$.",
           "hint": "The formula evaluates the numerator at the pole inside the contour."
         },
@@ -651,11 +635,11 @@
           "q": "What is $\\displaystyle\\frac{1}{2\\pi i}\\oint_{|z|=2}\\frac{e^z}{z-3}\\,dz$?",
           "choices": [
             "$e^3$",
-            "$0$",
             "$e^2$",
+            "$0$",
             "It is not defined."
           ],
-          "answer": 1,
+          "answer": 2,
           "explain": "The point $3$ lies outside the circle $|z|=2$, so the integrand is holomorphic on $|z|\\lt3$, which contains the circle and its inside, and Cauchy's theorem gives $0$. The integral formula returns $f(a)$ only for a point $a$ inside the circle.",
           "hint": "Where is $3$ relative to the circle?"
         }
@@ -691,10 +675,10 @@
           "choices": [
             "$g$ is bounded on $\\mathbb{R}$.",
             "The Taylor series of $g$ at $0$ diverges for $x\\ne0$.",
-            "Its Taylor series would be $0$, so it would vanish near $0$, but $g(x)\\gt0$ for $x\\ne0$.",
-            "$g$ is not continuous at $0$."
+            "$g$ is not continuous at $0$.",
+            "Its Taylor series would be $0$, so it would vanish near $0$, but $g(x)\\gt0$ for $x\\ne0$."
           ],
-          "answer": 2,
+          "answer": 3,
           "explain": "A holomorphic function equals its Taylor series near each point. The derivatives at $0$ could be computed along the real axis, so all of them would be $0$ and the function would be $0$ near $0$. The Taylor series of $g$ does converge; it converges to $0$, not to $g$.",
           "hint": "What would the Taylor series of the holomorphic function be?"
         }
@@ -707,12 +691,12 @@
           "type": "mcq",
           "q": "Liouville's theorem states that a bounded entire function must be:",
           "choices": [
-            "constant",
             "a polynomial",
+            "constant",
             "holomorphic only on a disk",
             "unbounded near $\\infty$"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "Cauchy's estimates with a uniform bound kill every Taylor coefficient beyond the constant term.",
           "hint": "Bound the derivative on circles of growing radius."
         },
@@ -721,11 +705,11 @@
           "q": "Let $f$ be entire with $|f(z)|\\le2+\\sqrt{|z|}$ for every $z$. What follows?",
           "choices": [
             "Nothing, because the bound is not a constant.",
-            "$f$ is a polynomial of degree $1$.",
+            "$f$ is constant.",
             "$f(z)=a+b\\sqrt z$ for some constants $a,b$.",
-            "$f$ is constant."
+            "$f$ is a polynomial of degree $1$."
           ],
-          "answer": 3,
+          "answer": 1,
           "explain": "Cauchy's estimate on the circle of radius $r$ about $z_0$ gives $|f'(z_0)|\\le\\dfrac{2+\\sqrt{|z_0|+r}}{r}$, which tends to $0$ as $r\\to\\infty$. So $f'=0$ everywhere. The proof of Liouville's theorem needs only growth slower than $|z|$, not a constant bound. ($\\sqrt z$ is not entire.)",
           "hint": "Put the bound into Cauchy's estimate for $f'(z_0)$ and let the radius grow."
         },
@@ -756,12 +740,12 @@
           "type": "mcq",
           "q": "The proof of the fundamental theorem of algebra via Liouville assumes a nonconstant polynomial $p$ has no root and derives a contradiction because then:",
           "choices": [
-            "$1/p$ is bounded and entire, hence constant",
+            "$1/p$ is a polynomial",
             "$p$ becomes unbounded",
             "$p$ acquires a pole",
-            "$1/p$ is a polynomial"
+            "$1/p$ is bounded and entire, hence constant"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "No roots make $1/p$ entire; since $|p|\\to\\infty$, $1/p$ is bounded, so Liouville forces it constant — impossible for nonconstant $p$.",
           "hint": "What does the absence of roots let you say about $1/p$?"
         },
@@ -795,12 +779,12 @@
           "type": "mcq",
           "q": "Let $f$ be nonconstant and holomorphic on a bounded domain, and continuous on its closure. By the maximum modulus principle, $|f|$ attains its maximum over the closure:",
           "choices": [
-            "on the boundary, never at an interior point",
-            "at an interior critical point",
             "at a zero of $f$",
+            "at an interior critical point",
+            "on the boundary, never at an interior point",
             "both on the boundary and at an interior point"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "An interior maximum of $|f|$ would force $f$ to be constant, so for nonconstant $f$ the maximum is on the boundary.",
           "hint": "Could $|f|$ peak strictly inside without $f$ being constant?"
         },
@@ -881,12 +865,12 @@
           "type": "mcq",
           "q": "A Laurent series differs from a Taylor series in that it:",
           "choices": [
-            "includes negative powers $(z-z_0)^{-n}$ and converges on an annulus",
+            "requires $f$ to be entire",
             "always converges on a disk",
             "has only finitely many terms",
-            "requires $f$ to be entire"
+            "includes negative powers $(z-z_0)^{-n}$ and converges on an annulus"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "Around an isolated singularity $f=\\sum_{n=-\\infty}^{\\infty}a_n(z-z_0)^n$ on an annulus; the coefficient $a_{-1}$ is the residue.",
           "hint": "Negative powers encode the behaviour near a singularity."
         },
@@ -933,12 +917,12 @@
           "type": "mcq",
           "q": "An isolated singularity at which the Laurent expansion has infinitely many nonzero negative-power coefficients is:",
           "choices": [
-            "an essential singularity",
             "removable",
+            "an essential singularity",
             "a pole of finite order",
             "a branch point"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "Removable = no negative terms; a pole of order $m$ stops at $(z-z_0)^{-m}$; infinitely many negative terms (e.g. $e^{1/z}$) means essential.",
           "hint": "How far down do the negative powers go for each type?"
         },
@@ -1009,12 +993,12 @@
           "type": "mcq",
           "q": "$f$ is holomorphic on and inside the unit circle $\\gamma$, taken once counterclockwise. The curve $f\\circ\\gamma$ winds twice round $0$, and does not touch or wind round the point $5$. How many solutions does $f(z)=5$ have inside $\\gamma$?",
           "choices": [
-            "none",
-            "two",
             "five",
+            "two",
+            "none",
             "The argument principle cannot say, because it only counts zeros of $f$."
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "Solutions of $f(z)=5$ are zeros of $f-5$, which has no poles inside $\\gamma$. By the argument principle their number is the winding number of $f\\circ\\gamma-5$ round $0$, which is the winding number of $f\\circ\\gamma$ round $5$: here $0$. So $f$ takes the value $0$ twice inside, counted with multiplicity, and never the value $5$.",
           "hint": "Apply the principle to the function $f-5$."
         }
@@ -1027,12 +1011,12 @@
           "type": "mcq",
           "q": "Rouché's theorem: if $|g(z)|<|f(z)|$ everywhere on a contour $\\gamma$, then inside $\\gamma$ the functions $f$ and $f+g$ have:",
           "choices": [
-            "the same number of zeros, counted with multiplicity",
-            "the same poles",
             "equal residues",
+            "the same poles",
+            "the same number of zeros, counted with multiplicity",
             "no zeros at all"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "The strict inequality keeps the winding number of $f+g$ about $0$ equal to that of $f$, so by the argument principle their zero counts match.",
           "hint": "Think about how the dominant term controls the winding number."
         },
@@ -1097,11 +1081,11 @@
           "q": "Is $e^z$ a conformal isomorphism from $\\mathbb{C}$ onto $\\mathbb{C}\\setminus\\{0\\}$?",
           "choices": [
             "Yes, because its derivative is never $0$.",
-            "No: it is conformal at every point, but not injective.",
+            "No: it misses some nonzero values.",
             "No: it is not conformal at $0$.",
-            "No: it misses some nonzero values."
+            "No: it is conformal at every point, but not injective."
           ],
-          "answer": 1,
+          "answer": 3,
           "explain": "$(e^z)'=e^z\\ne0$, so $e^z$ preserves angles at every point, and it takes every nonzero value. But $e^{z+2\\pi i}=e^z$, so it takes each of them infinitely often and has no inverse. Being conformal at every point is a local property; a conformal isomorphism must also be a bijection.",
           "hint": "Compare $e^z$ and $e^{z+2\\pi i}$."
         }
@@ -1114,12 +1098,12 @@
           "type": "mcq",
           "q": "Every holomorphic automorphism of the unit disk $\\mathbb{D}$ has the form:",
           "choices": [
-            "$\\displaystyle e^{i\\theta}\\frac{z-a}{1-\\bar a z}$ with $|a|<1$",
             "$az+b$ with $a\\ne 0$",
+            "$\\displaystyle e^{i\\theta}\\frac{z-a}{1-\\bar a z}$ with $|a|<1$",
             "$1/z$",
             "$e^{z}$"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "These Möbius (Blaschke) maps are precisely $\\mathrm{Aut}(\\mathbb{D})$; they preserve the disk and act transitively on it.",
           "hint": "It must fix the disk and be invertible holomorphically."
         },
@@ -1153,12 +1137,12 @@
           "type": "mcq",
           "q": "Montel's theorem says a family of holomorphic functions on a domain is normal if it is:",
           "choices": [
-            "locally uniformly bounded",
             "pointwise convergent",
+            "locally uniformly bounded",
             "equicontinuous only on the boundary",
             "uniformly Lipschitz"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "Local uniform boundedness gives, via Cauchy's estimates, local equicontinuity, and Arzelà–Ascoli yields locally uniformly convergent subsequences.",
           "hint": "A single boundedness hypothesis suffices in the holomorphic world."
         },
@@ -1184,12 +1168,12 @@
           "type": "mcq",
           "q": "On $\\mathbb{R}$ the functions $\\sin(nx)$ are all bounded by $1$, yet no subsequence converges locally uniformly. Why does this not contradict Montel's theorem?",
           "choices": [
-            "On a neighbourhood of a real point in $\\mathbb{C}$, the functions $\\sin(nz)$ are not uniformly bounded.",
+            "Montel's theorem only applies to finite families.",
             "$\\sin(nz)$ is not holomorphic when $n\\gt1$.",
             "Montel's theorem needs the functions to have no zeros.",
-            "Montel's theorem only applies to finite families."
+            "On a neighbourhood of a real point in $\\mathbb{C}$, the functions $\\sin(nz)$ are not uniformly bounded."
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "Montel's theorem needs a bound on open sets of $\\mathbb{C}$. Off the real axis $|\\sin(n(x+iy))|\\ge\\sinh(n|y|)$, which grows without limit, so the family is not locally bounded near any real point. A bound on the real axis alone gives no control of the derivatives $n\\cos(nx)$.",
           "hint": "Montel's theorem is about open sets in $\\mathbb{C}$. What is $|\\sin(iny)|$?"
         }
@@ -1236,10 +1220,10 @@
           "choices": [
             "exactly one",
             "exactly two, $f$ and $-f$",
-            "none",
-            "one for each rotation of $\\mathbb{D}$"
+            "one for each rotation of $\\mathbb{D}$",
+            "none"
           ],
-          "answer": 3,
+          "answer": 2,
           "explain": "If $f_1$ and $f_2$ are two of them, then $f_2\\circ f_1^{-1}$ is an automorphism of $\\mathbb{D}$ that fixes $0$, so it is a rotation $e^{i\\theta}z$. Conversely $e^{i\\theta}f_1$ works for every $\\theta$. Requiring also $f'(z_0)\\gt0$ leaves exactly one.",
           "hint": "Compare two such maps through $f_2\\circ f_1^{-1}$."
         }
@@ -1252,12 +1236,12 @@
           "type": "mcq",
           "q": "If $f=u+iv$ is holomorphic, then its real and imaginary parts $u,v$ are:",
           "choices": [
-            "harmonic ($\\Delta u=\\Delta v=0$) and harmonic conjugates",
-            "both constant",
             "harmonic only when $f$ is bounded",
+            "both constant",
+            "harmonic ($\\Delta u=\\Delta v=0$) and harmonic conjugates",
             "never harmonic"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "Differentiating the Cauchy–Riemann equations gives $\\Delta u=\\Delta v=0$, and $v$ is the harmonic conjugate of $u$.",
           "hint": "Cross-differentiate the Cauchy–Riemann equations."
         },
@@ -1265,12 +1249,12 @@
           "type": "mcq",
           "q": "$u(z)=\\log|z|$ is harmonic on $\\mathbb{C}\\setminus\\{0\\}$. Does it have a harmonic conjugate on all of $\\mathbb{C}\\setminus\\{0\\}$?",
           "choices": [
-            "Yes, because every harmonic function has one.",
-            "Yes: $v(z)=-\\log|z|$.",
             "No: a conjugate would have to grow by $2\\pi$ round each circle about $0$.",
+            "Yes: $v(z)=-\\log|z|$.",
+            "Yes, because every harmonic function has one.",
             "No, because $u$ is unbounded near $0$."
           ],
-          "answer": 2,
+          "answer": 0,
           "explain": "Near any point the conjugates of $\\log|z|$ are $\\arg z$ plus a constant. Going once counterclockwise round $0$ increases $\\arg z$ by $2\\pi$, so no single-valued conjugate exists on $\\mathbb{C}\\setminus\\{0\\}$. On a simply connected part, such as $\\mathbb{C}\\setminus(-\\infty,0]$, there is one. Being unbounded is no obstacle: $\\operatorname{Re}\\tfrac1z$ has a conjugate there.",
           "hint": "Which function has real part $\\log|z|$, and what happens to it round $0$?"
         },
@@ -1301,12 +1285,12 @@
           "type": "mcq",
           "q": "If two holomorphic functions on a connected domain agree on a subset that has a limit point inside the domain, then:",
           "choices": [
-            "they agree on the entire domain (identity theorem)",
+            "they differ by a polynomial",
             "they agree only on that subset",
             "one of them must be constant",
-            "they differ by a polynomial"
+            "they agree on the entire domain (identity theorem)"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "The identity theorem makes analytic continuation unique: the zeros of $f-g$ accumulate in the domain, forcing $f\\equiv g$.",
           "hint": "Accumulating zeros of a holomorphic function are very restrictive."
         },
@@ -1327,12 +1311,12 @@
           "type": "mcq",
           "q": "$\\sin(\\pi/z)$ is holomorphic on $\\mathbb{C}\\setminus\\{0\\}$ and is $0$ at $z=1,\\tfrac12,\\tfrac13,\\dots$, but it is not the zero function. Why does this not contradict the identity theorem?",
           "choices": [
-            "The points $1,\\tfrac12,\\tfrac13,\\dots$ accumulate only at $0$, which is not in the domain.",
             "The points $1,\\tfrac12,\\tfrac13,\\dots$ do not accumulate anywhere.",
+            "The points $1,\\tfrac12,\\tfrac13,\\dots$ accumulate only at $0$, which is not in the domain.",
             "The identity theorem needs agreement on an open set.",
             "$\\mathbb{C}\\setminus\\{0\\}$ is not connected."
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "The identity theorem needs the points of agreement to accumulate at a point <em>of the domain</em>. Here they accumulate at $0$, where the function has an essential singularity. If a function holomorphic near $0$ vanished at all these points, it would be $0$.",
           "hint": "Where do the zeros accumulate, and is that point in the domain?"
         }
@@ -1346,23 +1330,23 @@
           "q": "The open mapping theorem says that a non-constant holomorphic $f$ on a connected domain is:",
           "choices": [
             "A bijection onto its image",
-            "An open map: $f(U)$ is open whenever $U$ is open",
+            "A diffeomorphism onto $\\mathbb{C}$",
             "A closed map: $f(U)$ is closed whenever $U$ is closed",
-            "A diffeomorphism onto $\\mathbb{C}$"
+            "An open map: $f(U)$ is open whenever $U$ is open"
           ],
-          "answer": 1,
-          "explain": "Open mapping. The dichotomy is \"constant or open\" — there is no in-between. Closed maps need not be open, and bijectivity is a much stronger property handled separately."
+          "answer": 3,
+          "explain": "A nonconstant holomorphic function on a connected open set sends open sets to open sets. It need not be one-to-one ($z^2$ is not), and it need not send closed sets to closed sets."
         },
         {
           "type": "mcq",
-          "q": "Which earlier theorem drives the proof of open mapping?",
+          "q": "Which theorem drives the proof of open mapping?",
           "choices": [
-            "Cauchy's integral formula",
-            "Liouville's theorem",
             "Argument principle (or Rouché)",
+            "Liouville's theorem",
+            "Cauchy's integral formula",
             "Schwarz lemma"
           ],
-          "answer": 2,
+          "answer": 0,
           "explain": "The argument principle counts zero-preimages of $f - w$ inside a small disk; Rouché shows the count is constant for $w$ near $w_0$, which produces the open neighborhood $D(w_0,\\delta) \\subset f(U)$."
         },
         {
@@ -1370,11 +1354,11 @@
           "q": "Let $f$ be nonconstant and holomorphic near $z_0$. The open mapping theorem says that $f$ sends neighbourhoods of $z_0$ to neighbourhoods of $f(z_0)$. What does $f'(z_0)\\ne 0$ add?",
           "choices": [
             "Nothing: every open holomorphic map is locally invertible",
-            "$f$ takes each value near $f(z_0)$ only once near $z_0$, so it has a local inverse, which is holomorphic",
             "$f$ is injective on its whole domain",
+            "$f$ takes each value near $f(z_0)$ only once near $z_0$, so it has a local inverse, which is holomorphic",
             "Without it, $f$ need not be open at $z_0$"
           ],
-          "answer": 1,
+          "answer": 2,
           "explain": "By the Rouché count, $f$ takes each value $w\\ne f(z_0)$ near $f(z_0)$ as many times near $z_0$ as the order of the zero of $f-f(z_0)$ at $z_0$, and that order is $1$ exactly when $f'(z_0)\\ne 0$. The map $z^2$ is open at $0$ but takes every nearby nonzero value twice; $e^z$ has nonzero derivative everywhere without being injective on $\\mathbb{C}$."
         }
       ]
