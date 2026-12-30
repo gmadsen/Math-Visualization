@@ -178,6 +178,8 @@ const STEPS = [
   { name: 'teich-charts-unit', script: 'test-teich-charts.mjs', fix: false },
   { name: 'noise-charts-unit', script: 'test-noise-charts.mjs', fix: false },
   { name: 'growth-cells-unit', script: 'test-growth-cells.mjs', fix: false },
+  { name: 'conformal-charts-unit', script: 'test-conformal-charts.mjs', fix: false },
+  { name: 'kac-cells-unit', script: 'test-kac-cells.mjs', fix: false },
   { name: 'theme-literals-unit', script: 'test-theme-literals.mjs', fix: false },
   { name: 'colour-schemes-unit', script: 'test-colour-schemes.mjs', fix: false },
   { name: 'slider-svg-2d-unit', script: 'test-slider-svg-2d.mjs', fix: false },

@@ -1,0 +1,383 @@
+{
+  "topic": "conformal-field-theory",
+  "title": "Conformal field theory",
+  "hero": "<section class=\"hero\">\n  <h1>Theories that look the same at every scale</h1>\n  <p class=\"sub\">At its critical temperature a magnet has islands of every size. In the plane this symmetry is so large that it decides almost everything: the strength of the correlations, the energies on a ring, and which fields can exist at all.</p>\n</section>",
+  "sections": [
+    {
+      "id": "critical",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"critical\">\n<h2>1. Pictures without a scale</h2>\n<p>Take the <a href=\"./statistical-mechanics.html#ising-phase-transitions\">Ising model</a>, a plane grid of small magnets that point up or down and prefer to agree with their neighbours. When it is hot, two distant magnets know nothing of each other. When it is cold, almost all of them point the same way. At one temperature in between, the <strong>critical</strong> one, there are islands of every size inside islands of every size. If you look at the picture through a microscope, it looks the same as before.</p>\n<p>How strongly do two magnets at the distance $r$ agree? Away from the critical temperature their correlation falls exponentially, and the rate gives a length. At the critical temperature there is no such length, and for large $r$ the correlation falls like a power:</p>\n$$\\langle\\sigma(x)\\,\\sigma(y)\\rangle\\approx\\frac{C}{|x-y|^{1/4}}.$$\n<p>Now forget the grid, and measure $\\sigma$ in units for which $C=1$. What remains is a random field in the plane. We call a quantity that can be measured near a point a <strong>field</strong>.</p>\n<div class=\"note\"><strong>Definition.</strong> A field $\\phi$ has the <strong>scaling dimension</strong> $\\Delta$ if $\\ \\langle\\phi(x)\\,\\phi(y)\\rangle=|x-y|^{-2\\Delta}$.</div>\n<p>Besides $\\sigma$ the magnet has the <em>energy field</em> $\\varepsilon$, which says how well the neighbours near a point agree, compared with the mean.</p>\n<table class=\"plain\"><thead><tr><th>field</th><th>$\\Delta$</th><th>correlation</th></tr></thead><tbody><tr><td>spin $\\sigma$</td><td>$\\tfrac18$</td><td>$r^{-1/4}$</td></tr><tr><td>energy $\\varepsilon$</td><td>$1$</td><td>$r^{-2}$</td></tr></tbody></table>\n<p>These two numbers contain what one measures in the laboratory. For example, just below the critical temperature the magnetization is proportional to $|T-T_c|^\\beta$ with $\\beta=\\frac{\\Delta_\\sigma}{2-\\Delta_\\varepsilon}=\\tfrac18$. Where do such numbers come from? This page follows the answer that Alexander Belavin, Alexander Polyakov and Alexander Zamolodchikov gave in 1984.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./statistical-mechanics.html#ising-phase-transitions\">The Ising model and phase transitions</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./conformal-field-theory.html#local\">Conformal field theory</a> · Primary fields and conformal maps</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "cft-critical",
+          "html": "<div class=\"quiz\" data-concept=\"cft-critical\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "local",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"local\">\n<h2>2. A different scale at each place</h2>\n<p>A critical picture does not change if we enlarge all of it by the same factor. In 1970 Polyakov asked for more. The magnets act only on their neighbours. So the picture should not mind if we enlarge it by a factor that <em>changes slowly</em> from place to place, as long as each small piece is only turned and enlarged. Such a map is a <a href=\"./complex-analysis.html#conformal-map\">conformal map</a>.</p>\n<p>In three and more dimensions there are few of them: only those that are built from shifts, rotations, enlargements and inversions in spheres. In the plane there are infinitely many, since every holomorphic function $f$ is conformal where $f'\\ne0$. This is why the plane is special.</p>\n<div class=\"note\"><strong>Definition.</strong> A field $\\phi$ with the scaling dimension $\\Delta$ is <strong>primary</strong> (and without spin) if for every conformal map $f$ $$\\langle\\phi(w_1)\\cdots\\phi(w_n)\\rangle=|f'(w_1)|^\\Delta\\cdots|f'(w_n)|^\\Delta\\;\\langle\\phi(f(w_1))\\cdots\\phi(f(w_n))\\rangle.$$ The left side belongs to the region where $f$ starts, the right side to its image.</div>\n<p>So if we know the correlations in the plane, we know them in every region that a conformal map takes to the plane. Take a cylinder with the circumference $L$. Let $w=u+iv$, where $u$ runs along the cylinder and $v$ around it. The map</p>\n$$z=e^{2\\pi w/L}$$\n<p>takes it to the plane without $0$. For two spins on a line along the cylinder, at the distance $u$, this gives</p>\n$$\\left(\\tfrac L\\pi\\,\\sinh\\tfrac{\\pi u}L\\right)^{-1/4}\\qquad\\text{in place of}\\qquad u^{-1/4}.$$\n"
+        },
+        {
+          "type": "widget",
+          "slug": "conformal-charts",
+          "params": {
+            "widgetId": "w-ring",
+            "mode": "ring",
+            "title": "Two spins on a cylinder",
+            "hint": "choose the circumference, and drag the point or use the arrow keys; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>Nobody had to compute anything about magnets on a cylinder. This has a practical use. On a computer one can only treat finite systems, and here is an exact formula for the effect of the finite size.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./complex-analysis.html#conformal-map\">Conformal maps</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./conformal-field-theory.html#proofs\">Conformal field theory</a> · Conformal invariance proved for grids</div>\n    <div><a href=\"./conformal-field-theory.html#points\">Conformal field theory</a> · Correlations of three and four fields</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "cft-local",
+          "html": "<div class=\"quiz\" data-concept=\"cft-local\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "points",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"points\">\n<h2>3. What symmetry fixes</h2>\n<p>The maps that take the whole plane with the point $\\infty$ to itself are the <a href=\"./mobius-transformations.html#three-points\">Möbius maps</a>. For each three points there is one that takes them to $0$, $1$ and $\\infty$. So all correlations of two and of three primary fields follow from a few numbers. With $z_{ij}=z_i-z_j$:</p>\n<ul>\n<li><strong>Two points.</strong> $\\langle\\phi_1(z_1)\\phi_2(z_2)\\rangle=0$ if the scaling dimensions are different.</li>\n<li><strong>Three points.</strong> $$\\langle\\phi_1\\phi_2\\phi_3\\rangle=\\frac{C_{123}}{|z_{12}|^{\\Delta_1+\\Delta_2-\\Delta_3}\\,|z_{13}|^{\\Delta_1+\\Delta_3-\\Delta_2}\\,|z_{23}|^{\\Delta_2+\\Delta_3-\\Delta_1}}.$$ Only the number $C_{123}$ is not fixed.</li>\n</ul>\n<p>With four points a freedom remains. A Möbius map cannot change their <strong>cross-ratio</strong></p>\n$$x=\\frac{z_{12}\\,z_{34}}{z_{13}\\,z_{24}}.$$\n<p>So the correlation of four fields is a known factor times an <em>unknown function</em> of $x$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "conformal-charts",
+          "params": {
+            "widgetId": "w-cross",
+            "mode": "cross",
+            "title": "Four points, one number",
+            "hint": "drag the point z₄ or use the arrow keys; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>For four spins of the critical magnet the function is known:</p>\n$$\\langle\\sigma\\sigma\\sigma\\sigma\\rangle=\\left|\\frac{z_{13}\\,z_{24}}{z_{12}\\,z_{23}\\,z_{34}\\,z_{14}}\\right|^{1/4}\\sqrt{\\frac{1+|x|+|1-x|}2}.$$\n<p>Symmetry under Möbius maps alone does not give it. For this one needs all the other conformal maps, and they are the subject of the next sections.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./mobius-transformations.html#three-points\">Three points decide a Möbius map</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./conformal-field-theory.html#fusion\">Conformal field theory</a> · Fusion rules and the conformal bootstrap</div>\n    <div><a href=\"./conformal-field-theory.html#stress\">Conformal field theory</a> · Stress tensor and the central charge of a theory</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "cft-points",
+          "html": "<div class=\"quiz\" data-concept=\"cft-points\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "stress",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"stress\">\n<h2>4. The field that moves the others</h2>\n<p>What happens to the correlations if we deform the plane a little? In a theory with local forces the answer comes from one more field, the <strong>stress tensor</strong>. In the plane it has two parts, $T(z)$ and $\\bar T(\\bar z)$. The first is holomorphic: its correlations are <a href=\"./complex-analysis.html#holomorphic-function\" data-auto-inline-link=\"1\" data-concept-id=\"holomorphic-function\" data-blurb=\"Complex-differentiable on an open set; infinitely more rigid than real.\">holomorphic functions</a> of $z$, except where $z$ meets another field.</p>\n<p>There its poles say how the other field reacts. For primary fields</p>\n$$\\langle T(z)\\,\\phi_1(z_1)\\cdots\\phi_n(z_n)\\rangle=\\sum_{i=1}^n\\left(\\frac{h_i}{(z-z_i)^2}+\\frac1{z-z_i}\\,\\frac{\\partial}{\\partial z_i}\\right)\\langle\\phi_1(z_1)\\cdots\\phi_n(z_n)\\rangle.$$\n<p>The number $h_i$ is the <strong>weight</strong> of $\\phi_i$. With $\\bar T$ one gets a second weight $\\bar h_i$. Together they contain the scaling dimension and the <em>spin</em>, which says how the field reacts to a rotation:</p>\n$$\\Delta=h+\\bar h,\\qquad s=h-\\bar h.$$\n<p>The spin field of the magnet has $h=\\bar h=\\tfrac1{16}$. (Its name has nothing to do with $s$, which is $0$ here.) The field $T$ itself has the weights $h=2$ and $\\bar h=0$.</p>\n<h3>The central charge</h3>\n<p>So what is the correlation of $T$ with itself? By scaling it must be a multiple of $z^{-4}$:</p>\n$$\\langle T(z)\\,T(0)\\rangle=\\frac{c/2}{z^4}.$$\n<p>The number $c$ is called the <strong>central charge</strong>. It belongs to the theory and not to a field. If two theories live in the same plane without noticing each other, their central charges add up. So $c$ measures how much there is that can fluctuate.</p>\n<table class=\"plain\"><thead><tr><th>theory</th><th>$c$</th></tr></thead><tbody><tr><td>critical magnet (Ising model)</td><td>$\\tfrac12$</td></tr><tr><td>free field, a random surface over the plane</td><td>$1$</td></tr><tr><td>critical magnet with three states (Potts model)</td><td>$\\tfrac45$</td></tr><tr><td><a href=\"./percolation.html#critical-point\">critical percolation</a></td><td>$0$</td></tr></tbody></table>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./complex-analysis.html#residue-theorem\">Residue theorem</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./conformal-field-theory.html#energy\">Conformal field theory</a> · Schwarzian derivative and the energy of a ring</div>\n    <div><a href=\"./conformal-field-theory.html#algebra\">Conformal field theory</a> · Virasoro generators and descendants</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "cft-stress",
+          "html": "<div class=\"quiz\" data-concept=\"cft-stress\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "energy",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"energy\">\n<h2>5. Energy on a ring</h2>\n<p>The central charge can be seen directly. Let the magnets live on a ring of length $L$, and let the direction along the cylinder be time. In the plane without fields the mean of $T$ is $0$. On the cylinder it is not, because $T$ is not a primary field. Under a map $z=f(w)$ it gets an extra term,</p>\n$$T(w)=f'(w)^2\\,T(z)+\\frac c{12}\\,\\{f;w\\},\\qquad\\{f;w\\}=\\frac{f'''}{f'}-\\frac32\\left(\\frac{f''}{f'}\\right)^2.$$\n<p>The last expression is the <strong>Schwarzian derivative</strong>. It is $0$ exactly for Möbius maps.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "proof-scrubber",
+          "params": {
+            "widgetId": "w-casimir",
+            "title": "The energy of an empty ring",
+            "hint": "step through; in steps 2 to 4, choose each move before it is shown",
+            "viewBox": "0 0 322 136",
+            "steps": [
+              {
+                "title": "From the cylinder to the plane",
+                "body": "We use $z=f(w)=e^{kw}$ with $k=\\tfrac{2\\pi}L$. The dashed edges are glued together. Lines around the cylinder become circles around $0$, and lines along it become rays.",
+                "svgInner": "<path d=\"M35 16V104\" stroke=\"var(--blue)\" stroke-width=\"1.6\" fill=\"none\"/><circle cx=\"246\" cy=\"60\" r=\"6.0\" stroke=\"var(--blue)\" stroke-width=\"1.6\" fill=\"none\"/><path d=\"M57 16V104\" stroke=\"var(--blue)\" stroke-width=\"1.6\" fill=\"none\"/><circle cx=\"246\" cy=\"60\" r=\"9.7\" stroke=\"var(--blue)\" stroke-width=\"1.6\" fill=\"none\"/><path d=\"M79 16V104\" stroke=\"var(--blue)\" stroke-width=\"1.6\" fill=\"none\"/><circle cx=\"246\" cy=\"60\" r=\"15.7\" stroke=\"var(--blue)\" stroke-width=\"1.6\" fill=\"none\"/><path d=\"M101 16V104\" stroke=\"var(--blue)\" stroke-width=\"1.6\" fill=\"none\"/><circle cx=\"246\" cy=\"60\" r=\"25.5\" stroke=\"var(--blue)\" stroke-width=\"1.6\" fill=\"none\"/><path d=\"M123 16V104\" stroke=\"var(--blue)\" stroke-width=\"1.6\" fill=\"none\"/><circle cx=\"246\" cy=\"60\" r=\"41.3\" stroke=\"var(--blue)\" stroke-width=\"1.6\" fill=\"none\"/><path d=\"M24 30.666666666666664h110\" stroke=\"var(--green)\" stroke-width=\"1.3\" fill=\"none\"/><path d=\"M24 45.33333333333333h110\" stroke=\"var(--green)\" stroke-width=\"1.3\" fill=\"none\"/><path d=\"M24 60h110\" stroke=\"var(--green)\" stroke-width=\"1.3\" fill=\"none\"/><path d=\"M24 74.66666666666666h110\" stroke=\"var(--green)\" stroke-width=\"1.3\" fill=\"none\"/><path d=\"M24 89.33333333333333h110\" stroke=\"var(--green)\" stroke-width=\"1.3\" fill=\"none\"/><path d=\"M250.0 60.0L296.0 60.0\" stroke=\"var(--green)\" stroke-width=\"1.3\" fill=\"none\"/><path d=\"M248.0 56.5L271.0 16.7\" stroke=\"var(--green)\" stroke-width=\"1.3\" fill=\"none\"/><path d=\"M244.0 56.5L221.0 16.7\" stroke=\"var(--green)\" stroke-width=\"1.3\" fill=\"none\"/><path d=\"M242.0 60.0L196.0 60.0\" stroke=\"var(--green)\" stroke-width=\"1.3\" fill=\"none\"/><path d=\"M244.0 63.5L221.0 103.3\" stroke=\"var(--green)\" stroke-width=\"1.3\" fill=\"none\"/><path d=\"M248.0 63.5L271.0 103.3\" stroke=\"var(--green)\" stroke-width=\"1.3\" fill=\"none\"/><path d=\"M24 16H134M24 104H134\" stroke=\"var(--ink)\" stroke-width=\"2\" stroke-dasharray=\"6 4\" fill=\"none\"/><path d=\"M148 60H176M170 54L178 60L170 66\" fill=\"none\" stroke=\"var(--mute)\" stroke-width=\"1.6\"/><text x=\"12\" y=\"64\" font-size=\"14\" text-anchor=\"middle\">L</text><text x=\"79\" y=\"122\" font-size=\"14\" text-anchor=\"middle\">cylinder</text><text x=\"246\" y=\"128\" font-size=\"14\" text-anchor=\"middle\">plane</text>"
+              },
+              {
+                "title": "The first term",
+                "body": "In the plane without fields the mean of $T(z)$ is $0$. So on the cylinder only the second term is left: $\\langle T(w)\\rangle=\\tfrac c{12}\\{f;w\\}$.",
+                "svgInner": "<path d=\"M35 16V104\" stroke=\"var(--blue)\" stroke-width=\"1.6\" fill=\"none\"/><circle cx=\"246\" cy=\"60\" r=\"6.0\" stroke=\"var(--blue)\" stroke-width=\"1.6\" fill=\"none\"/><path d=\"M57 16V104\" stroke=\"var(--blue)\" stroke-width=\"1.6\" fill=\"none\"/><circle cx=\"246\" cy=\"60\" r=\"9.7\" stroke=\"var(--blue)\" stroke-width=\"1.6\" fill=\"none\"/><path d=\"M79 16V104\" stroke=\"var(--blue)\" stroke-width=\"1.6\" fill=\"none\"/><circle cx=\"246\" cy=\"60\" r=\"15.7\" stroke=\"var(--blue)\" stroke-width=\"1.6\" fill=\"none\"/><path d=\"M101 16V104\" stroke=\"var(--blue)\" stroke-width=\"1.6\" fill=\"none\"/><circle cx=\"246\" cy=\"60\" r=\"25.5\" stroke=\"var(--blue)\" stroke-width=\"1.6\" fill=\"none\"/><path d=\"M123 16V104\" stroke=\"var(--blue)\" stroke-width=\"1.6\" fill=\"none\"/><circle cx=\"246\" cy=\"60\" r=\"41.3\" stroke=\"var(--blue)\" stroke-width=\"1.6\" fill=\"none\"/><path d=\"M24 30.666666666666664h110\" stroke=\"var(--green)\" stroke-width=\"1.3\" fill=\"none\"/><path d=\"M24 45.33333333333333h110\" stroke=\"var(--green)\" stroke-width=\"1.3\" fill=\"none\"/><path d=\"M24 60h110\" stroke=\"var(--green)\" stroke-width=\"1.3\" fill=\"none\"/><path d=\"M24 74.66666666666666h110\" stroke=\"var(--green)\" stroke-width=\"1.3\" fill=\"none\"/><path d=\"M24 89.33333333333333h110\" stroke=\"var(--green)\" stroke-width=\"1.3\" fill=\"none\"/><path d=\"M250.0 60.0L296.0 60.0\" stroke=\"var(--green)\" stroke-width=\"1.3\" fill=\"none\"/><path d=\"M248.0 56.5L271.0 16.7\" stroke=\"var(--green)\" stroke-width=\"1.3\" fill=\"none\"/><path d=\"M244.0 56.5L221.0 16.7\" stroke=\"var(--green)\" stroke-width=\"1.3\" fill=\"none\"/><path d=\"M242.0 60.0L196.0 60.0\" stroke=\"var(--green)\" stroke-width=\"1.3\" fill=\"none\"/><path d=\"M244.0 63.5L221.0 103.3\" stroke=\"var(--green)\" stroke-width=\"1.3\" fill=\"none\"/><path d=\"M248.0 63.5L271.0 103.3\" stroke=\"var(--green)\" stroke-width=\"1.3\" fill=\"none\"/><path d=\"M24 16H134M24 104H134\" stroke=\"var(--ink)\" stroke-width=\"2\" stroke-dasharray=\"6 4\" fill=\"none\"/><path d=\"M148 60H176M170 54L178 60L170 66\" fill=\"none\" stroke=\"var(--mute)\" stroke-width=\"1.6\"/><text x=\"12\" y=\"64\" font-size=\"14\" text-anchor=\"middle\">L</text><text x=\"79\" y=\"122\" font-size=\"14\" text-anchor=\"middle\">cylinder</text><text x=\"246\" y=\"128\" font-size=\"14\" text-anchor=\"middle\">plane</text>",
+                "ask": {
+                  "prompt": "Why is $\\langle T(z)\\rangle=0$ in the plane?",
+                  "options": [
+                    "$T$ is always $0$.",
+                    "The plane looks the same everywhere and at every scale, and $T$ has the weight $2$.",
+                    "The central charge is $0$."
+                  ],
+                  "answer": 1,
+                  "why": "A shift gives $\\langle T(z)\\rangle=$ constant, and an enlargement by $\\lambda$ gives $\\langle T\\rangle=\\lambda^2\\langle T\\rangle$."
+                }
+              },
+              {
+                "title": "The Schwarzian derivative",
+                "body": "Each derivative of $e^{kw}$ gives a factor $k$. So $\\tfrac{f'''}{f'}=k^2$ and $\\tfrac{f''}{f'}=k$, and $\\{f;w\\}=k^2-\\tfrac32k^2=-\\tfrac12k^2$. The mean is $\\langle T(w)\\rangle=-\\tfrac{c}{24}\\,k^2$, the same everywhere.",
+                "svgInner": "<path d=\"M35 16V104\" stroke=\"var(--blue)\" stroke-width=\"1.6\" fill=\"none\"/><circle cx=\"246\" cy=\"60\" r=\"6.0\" stroke=\"var(--blue)\" stroke-width=\"1.6\" fill=\"none\"/><path d=\"M57 16V104\" stroke=\"var(--blue)\" stroke-width=\"1.6\" fill=\"none\"/><circle cx=\"246\" cy=\"60\" r=\"9.7\" stroke=\"var(--blue)\" stroke-width=\"1.6\" fill=\"none\"/><path d=\"M79 16V104\" stroke=\"var(--blue)\" stroke-width=\"1.6\" fill=\"none\"/><circle cx=\"246\" cy=\"60\" r=\"15.7\" stroke=\"var(--blue)\" stroke-width=\"1.6\" fill=\"none\"/><path d=\"M101 16V104\" stroke=\"var(--pink)\" stroke-width=\"3\" fill=\"none\"/><circle cx=\"246\" cy=\"60\" r=\"25.5\" stroke=\"var(--pink)\" stroke-width=\"3\" fill=\"none\"/><path d=\"M123 16V104\" stroke=\"var(--blue)\" stroke-width=\"1.6\" fill=\"none\"/><circle cx=\"246\" cy=\"60\" r=\"41.3\" stroke=\"var(--blue)\" stroke-width=\"1.6\" fill=\"none\"/><path d=\"M24 30.666666666666664h110\" stroke=\"var(--green)\" stroke-width=\"1.3\" fill=\"none\"/><path d=\"M24 45.33333333333333h110\" stroke=\"var(--green)\" stroke-width=\"1.3\" fill=\"none\"/><path d=\"M24 60h110\" stroke=\"var(--green)\" stroke-width=\"1.3\" fill=\"none\"/><path d=\"M24 74.66666666666666h110\" stroke=\"var(--green)\" stroke-width=\"1.3\" fill=\"none\"/><path d=\"M24 89.33333333333333h110\" stroke=\"var(--green)\" stroke-width=\"1.3\" fill=\"none\"/><path d=\"M250.0 60.0L296.0 60.0\" stroke=\"var(--green)\" stroke-width=\"1.3\" fill=\"none\"/><path d=\"M248.0 56.5L271.0 16.7\" stroke=\"var(--green)\" stroke-width=\"1.3\" fill=\"none\"/><path d=\"M244.0 56.5L221.0 16.7\" stroke=\"var(--green)\" stroke-width=\"1.3\" fill=\"none\"/><path d=\"M242.0 60.0L196.0 60.0\" stroke=\"var(--green)\" stroke-width=\"1.3\" fill=\"none\"/><path d=\"M244.0 63.5L221.0 103.3\" stroke=\"var(--green)\" stroke-width=\"1.3\" fill=\"none\"/><path d=\"M248.0 63.5L271.0 103.3\" stroke=\"var(--green)\" stroke-width=\"1.3\" fill=\"none\"/><path d=\"M24 16H134M24 104H134\" stroke=\"var(--ink)\" stroke-width=\"2\" stroke-dasharray=\"6 4\" fill=\"none\"/><path d=\"M148 60H176M170 54L178 60L170 66\" fill=\"none\" stroke=\"var(--mute)\" stroke-width=\"1.6\"/><text x=\"12\" y=\"64\" font-size=\"14\" text-anchor=\"middle\">L</text><text x=\"79\" y=\"122\" font-size=\"14\" text-anchor=\"middle\">cylinder</text><text x=\"246\" y=\"128\" font-size=\"14\" text-anchor=\"middle\">plane</text>",
+                "ask": {
+                  "prompt": "What is $\\{f;w\\}$ for $f=e^{kw}$?",
+                  "options": [
+                    "$-\\tfrac12k^2$",
+                    "$0$",
+                    "$k^2$"
+                  ],
+                  "answer": 0,
+                  "why": "The exponential function is not a Möbius map, so the result is not $0$."
+                }
+              },
+              {
+                "title": "Add up around the ring",
+                "body": "The energy is $\\tfrac1{2\\pi}$ times the integral of $T+\\bar T$ around the ring: $E_0=\\tfrac1{2\\pi}\\cdot L\\cdot2\\cdot\\left(-\\tfrac c{24}\\right)\\left(\\tfrac{2\\pi}L\\right)^2=-\\dfrac{\\pi c}{6L}$. $\\ \\blacksquare$",
+                "svgInner": "<rect x=\"70\" y=\"16\" width=\"18\" height=\"88\" fill=\"var(--yellow)\" fill-opacity=\"0.3\" stroke=\"none\"/><path d=\"M35 16V104\" stroke=\"var(--blue)\" stroke-width=\"1.6\" fill=\"none\"/><circle cx=\"246\" cy=\"60\" r=\"6.0\" stroke=\"var(--blue)\" stroke-width=\"1.6\" fill=\"none\"/><path d=\"M57 16V104\" stroke=\"var(--blue)\" stroke-width=\"1.6\" fill=\"none\"/><circle cx=\"246\" cy=\"60\" r=\"9.7\" stroke=\"var(--blue)\" stroke-width=\"1.6\" fill=\"none\"/><path d=\"M79 16V104\" stroke=\"var(--blue)\" stroke-width=\"1.6\" fill=\"none\"/><circle cx=\"246\" cy=\"60\" r=\"15.7\" stroke=\"var(--blue)\" stroke-width=\"1.6\" fill=\"none\"/><path d=\"M101 16V104\" stroke=\"var(--blue)\" stroke-width=\"1.6\" fill=\"none\"/><circle cx=\"246\" cy=\"60\" r=\"25.5\" stroke=\"var(--blue)\" stroke-width=\"1.6\" fill=\"none\"/><path d=\"M123 16V104\" stroke=\"var(--blue)\" stroke-width=\"1.6\" fill=\"none\"/><circle cx=\"246\" cy=\"60\" r=\"41.3\" stroke=\"var(--blue)\" stroke-width=\"1.6\" fill=\"none\"/><path d=\"M24 30.666666666666664h110\" stroke=\"var(--green)\" stroke-width=\"1.3\" fill=\"none\"/><path d=\"M24 45.33333333333333h110\" stroke=\"var(--green)\" stroke-width=\"1.3\" fill=\"none\"/><path d=\"M24 60h110\" stroke=\"var(--green)\" stroke-width=\"1.3\" fill=\"none\"/><path d=\"M24 74.66666666666666h110\" stroke=\"var(--green)\" stroke-width=\"1.3\" fill=\"none\"/><path d=\"M24 89.33333333333333h110\" stroke=\"var(--green)\" stroke-width=\"1.3\" fill=\"none\"/><path d=\"M250.0 60.0L296.0 60.0\" stroke=\"var(--green)\" stroke-width=\"1.3\" fill=\"none\"/><path d=\"M248.0 56.5L271.0 16.7\" stroke=\"var(--green)\" stroke-width=\"1.3\" fill=\"none\"/><path d=\"M244.0 56.5L221.0 16.7\" stroke=\"var(--green)\" stroke-width=\"1.3\" fill=\"none\"/><path d=\"M242.0 60.0L196.0 60.0\" stroke=\"var(--green)\" stroke-width=\"1.3\" fill=\"none\"/><path d=\"M244.0 63.5L221.0 103.3\" stroke=\"var(--green)\" stroke-width=\"1.3\" fill=\"none\"/><path d=\"M248.0 63.5L271.0 103.3\" stroke=\"var(--green)\" stroke-width=\"1.3\" fill=\"none\"/><path d=\"M24 16H134M24 104H134\" stroke=\"var(--ink)\" stroke-width=\"2\" stroke-dasharray=\"6 4\" fill=\"none\"/><path d=\"M148 60H176M170 54L178 60L170 66\" fill=\"none\" stroke=\"var(--mute)\" stroke-width=\"1.6\"/><text x=\"12\" y=\"64\" font-size=\"14\" text-anchor=\"middle\">L</text><text x=\"79\" y=\"122\" font-size=\"14\" text-anchor=\"middle\">cylinder</text><text x=\"246\" y=\"128\" font-size=\"14\" text-anchor=\"middle\">plane</text>",
+                "ask": {
+                  "prompt": "How does the energy depend on the length $L$ of the ring?",
+                  "options": [
+                    "like $L$",
+                    "like $\\tfrac1{L^2}$",
+                    "like $\\tfrac1L$"
+                  ],
+                  "answer": 2,
+                  "why": "The mean of $T$ is proportional to $\\tfrac1{L^2}$, and we integrate over the length $L$."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-casimir"
+        },
+        {
+          "type": "raw",
+          "html": "<p>(Here the units are chosen so that signals run around the ring with the speed $1$. The energy of a real chain also has a part proportional to $L$, which comes from the grid.) Henk Blöte, John Cardy and Peter Nightingale, and independently Ian Affleck, found this formula in 1986. It is a way to measure $c$: one computes the lowest energy of a finite ring for a few lengths.</p>\n<p>The other energies are just as simple. Each field gives a state on the ring, with the energy</p>\n$$E=\\frac{2\\pi}L\\left(h+\\bar h-\\frac c{12}\\right).$$\n"
+        },
+        {
+          "type": "widget",
+          "slug": "conformal-charts",
+          "params": {
+            "widgetId": "w-levels",
+            "mode": "levels",
+            "title": "The levels of the magnet on a ring",
+            "hint": "drag the point or use the arrow keys; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "quiz",
+          "concept": "cft-energy",
+          "html": "<div class=\"quiz\" data-concept=\"cft-energy\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./conformal-field-theory.html#torus\">Conformal field theory</a> · Partition function on a torus</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "algebra",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"algebra\">\n<h2>6. An algebra with infinitely many moves</h2>\n<p>Since $T$ is holomorphic away from the other fields, we can expand it around $0$ in a <a href=\"./complex-analysis.html#laurent-series\">Laurent series</a>:</p>\n$$T(z)=\\sum_{n}\\frac{L_n}{z^{n+2}},\\qquad L_n=\\frac1{2\\pi i}\\oint z^{n+1}\\,T(z)\\,dz.$$\n<p>The coefficients $L_n$ are operators. $L_n$ belongs to the small deformation of the plane that moves $z$ by a multiple of $z^{n+1}$. For $n=-1$ this is a shift, for $n=0$ an enlargement and a rotation. The operators do not commute. From $\\langle TT\\rangle$ one finds the <strong>Virasoro algebra</strong>:</p>\n$$[L_m,L_n]=(m-n)\\,L_{m+n}+\\frac c{12}\\,(m^3-m)\\,\\delta_{m+n,0}.$$\n<p>Without the last term it is the <a href=\"./lie-algebras.html#axioms\">Lie algebra</a> of the fields $z^{n+1}\\frac{d}{dz}$. The last term is $0$ for $m=-1,0,1$, so for the Möbius maps nothing changes. (The page on <a href=\"./vertex-operator-algebras.html#virasoro\">vertex operator algebras</a> starts from this algebra.)</p>\n<h3>Families</h3>\n<p>A primary field with the weight $h$ gives a state $|h\\rangle$ with</p>\n$$L_0|h\\rangle=h\\,|h\\rangle,\\qquad L_n|h\\rangle=0\\ \\text{ for }n>0.$$\n<p>The operators with $n<0$ make new states from it, the <strong>descendants</strong>. Since $[L_0,L_{-n}]=nL_{-n}$, the operator $L_{-n}$ raises the weight by $n$. At the level $2$ there are $L_{-2}|h\\rangle$ and $L_{-1}^2|h\\rangle$. In general the states at the level $N$ belong to the ways to write $N$ as a sum:</p>\n<table class=\"plain\"><thead><tr><th>level $N$</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody><tr><td>number of states</td><td>1</td><td>1</td><td>2</td><td>3</td><td>5</td><td>7</td></tr></tbody></table>\n<p>The lengths of these states follow from the algebra. We use that $L_{-n}$ is the adjoint operator of $L_n$. For example</p>\n$$\\left\\|L_{-1}|h\\rangle\\right\\|^2=\\langle h|L_1L_{-1}|h\\rangle=2h,\\qquad\\left\\|L_{-2}|0\\rangle\\right\\|^2=\\tfrac c2.$$\n<p>If the theory describes a quantum system, no state has a negative squared length. Then $h\\ge0$ and $c\\ge0$ for all fields. Such a theory is called <strong>unitary</strong>.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./complex-analysis.html#laurent-series\">Laurent series</a></li>\n    <li><a href=\"./lie-algebras.html#axioms\">Axioms and matrix examples</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./conformal-field-theory.html#minimal\">Conformal field theory</a> · Null states and the unitary minimal models</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "cft-algebra",
+          "html": "<div class=\"quiz\" data-concept=\"cft-algebra\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "minimal",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"minimal\">\n<h2>7. The minimal models</h2>\n<p>Look at the level $2$ more closely. The two states there have the scalar products</p>\n$$\\begin{pmatrix}4h(2h+1)&6h\\\\6h&4h+\\tfrac c2\\end{pmatrix},\\qquad\\text{with the determinant}\\quad2h\\left(16h^2+2h(c-5)+c\\right).$$\n<p>For $c=\\tfrac12$ and $h=\\tfrac1{16}$ <a href=\"./linear-algebra.html#det\" data-auto-inline-link=\"1\" data-concept-id=\"lin-determinant\" data-blurb=\"The signed factor by which a linear map scales volume: the one alternating multilinear function of the columns that is $1$ on the identity. It is multiplicative, and non-zero exactly when the map is invertible.\">the determinant</a> is $0$. So a combination of the two states has the length $0$: a <strong>null state</strong>. In a unitary theory it is the zero vector, so there is an equation</p>\n$$\\left(L_{-2}-\\tfrac43L_{-1}^2\\right)|\\tfrac1{16}\\rangle=0.$$\n<p>This is worth a lot. $L_{-1}$ acts as a derivative, and $L_{-2}$ can be expressed by the poles of $T$. So every correlation with the field $\\sigma$ satisfies a linear differential equation of the second order. For four spins one can solve it, and the result is the formula of section 3.</p>\n<p>Which theories have such equations? For $c<1$ Daniel Friedan, Zongan Qiu and Stephen Shenker showed in 1984 that a unitary theory is possible only for</p>\n$$c=1-\\frac6{m(m+1)},\\qquad m=3,4,5,\\dots,$$\n<p>and that the weights of its primary fields must be in a finite table with $m-1$ rows and $m$ columns:</p>\n$$h_{r,s}=\\frac{\\left(r(m+1)-sm\\right)^2-1}{4m(m+1)}.$$\n<p>These are the unitary <strong>minimal models</strong>, and the table is named after Victor Kac. Each weight stands there twice, since $h_{r,s}=h_{m-r,\\,m+1-s}$. Both cells mean the same field.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "kac-cells",
+          "params": {
+            "widgetId": "w-weights",
+            "mode": "weights",
+            "title": "The table of weights",
+            "hint": "press a model and a field, or reach them with the arrow keys and press Enter; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>So for these models the scaling dimensions are not measured. They come out of the algebra as fractions. The model with $m=3$ is the critical magnet. The one with $m=4$ describes a magnet in which some places are empty, at a special point. The one with $m=5$ belongs to the magnet with three states, which uses only some of the fields of the table and a few with $h\\ne\\bar h$.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "cft-minimal",
+          "html": "<div class=\"quiz\" data-concept=\"cft-minimal\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./conformal-field-theory.html#fusion\">Conformal field theory</a> · Fusion rules and the conformal bootstrap</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "fusion",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"fusion\">\n<h2>8. When two fields meet</h2>\n<p>Let two fields come close to each other. From far away they look like one field at one place. So their product is a sum of single fields:</p>\n$$\\phi_i(z)\\,\\phi_j(0)=\\sum_kC_{ijk}\\,|z|^{\\Delta_k-\\Delta_i-\\Delta_j}\\left(\\phi_k(0)+\\text{descendants}\\right).$$\n<p>This is the <strong>operator product expansion</strong>. The $C_{ijk}$ are the numbers from the three-point functions. Which fields occur on the right side? In a minimal model the null states decide it. For the magnet the <strong>fusion rules</strong> are</p>\n$$\\sigma\\times\\sigma=1+\\varepsilon,\\qquad\\sigma\\times\\varepsilon=\\sigma,\\qquad\\varepsilon\\times\\varepsilon=1.$$\n<p>The first rule says: two spins close together look like a number, plus a correction that depends on the local energy. In the table the rule is simple. From the cell $(r_1,s_1)$ the field $(r_2,s_2)$ takes us to the rows $|r_1-r_2|+1,\\ |r_1-r_2|+3,\\dots$ and to the columns $|s_1-s_2|+1,\\ |s_1-s_2|+3,\\dots$, up to an end that the size of the table sets. Here is the model with $m=4$:</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "kac-cells",
+          "params": {
+            "widgetId": "w-product",
+            "mode": "product",
+            "title": "The product of two fields",
+            "hint": "press the first and then the second factor, or use the arrow keys and Enter; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<h3>The bootstrap</h3>\n<p>In a correlation of four fields one can bring together the first two and the last two, or the second and the third. Both ways must give the same result:</p>\n$$\\sum_kC_{12k}\\,C_{34k}\\;F_k(x)=\\sum_kC_{23k}\\,C_{14k}\\;\\tilde F_k(x).$$\n<p>The functions $F_k$ and $\\tilde F_k$ contain the contributions of a whole family, a field with all its descendants, and the symmetry fixes them. So this is an equation for the numbers $\\Delta_k$ and $C_{ijk}$ alone. It is called <strong>crossing symmetry</strong>. To find theories by solving it, without any magnet or grid, is the <strong>conformal bootstrap</strong>. For the minimal models there are finitely many fields, and the equations have been solved exactly.</p>\n<p>The idea also works in three dimensions, where only finitely many symmetries exist. There the equations give inequalities, and a computer narrows down what is possible. In 2016 Filip Kos, David Poland, David Simmons-Duffin and Alessandro Vichi found in this way for the magnet in space $\\Delta_\\sigma=0.518149$ and $\\Delta_\\varepsilon=1.41263$, with a possible error of about $1$ in the last digit. They assumed that the critical magnet in space is conformally invariant and has only two relevant fields, that is, fields with $\\Delta<3$.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "cft-fusion",
+          "html": "<div class=\"quiz\" data-concept=\"cft-fusion\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./conformal-field-theory.html#torus\">Conformal field theory</a> · Partition function on a torus</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "torus",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"torus\">\n<h2>9. The same theory on a torus</h2>\n<p>Glue the two ends of a piece of the cylinder together, perhaps after a turn. We get a <a href=\"./teichmueller-theory.html#tori\">torus</a> with a shape $\\tau$ in the upper half-plane. What is the sum over all states of the magnet there? The states of the ring move along the cylinder and come back. With $q=e^{2\\pi i\\tau}$ this gives the <strong>partition function</strong></p>\n$$Z(\\tau)=\\operatorname{Tr}\\;q^{L_0-c/24}\\;\\bar q^{\\,\\bar L_0-c/24}.$$\n<p>It counts the states of the theory, each with its energy. Each family contributes a product of two series, its <strong>characters</strong> $\\chi_h(q)$ and $\\overline{\\chi_{\\bar h}(q)}$. For the magnet, up to a power of $q$ in front:</p>\n<table class=\"plain\"><thead><tr><th>states at the level</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody><tr><td>$h=0$</td><td>1</td><td>0</td><td>1</td><td>1</td><td>2</td><td>2</td></tr><tr><td>$h=\\tfrac12$</td><td>1</td><td>1</td><td>1</td><td>1</td><td>2</td><td>2</td></tr><tr><td>$h=\\tfrac1{16}$</td><td>1</td><td>1</td><td>1</td><td>2</td><td>2</td><td>3</td></tr></tbody></table>\n<p>These are fewer than the partitions of section 6, because the null states and their descendants are $0$.</p>\n<p>But a torus does not say which of its directions is the time. The numbers $\\tau$, $\\tau+1$ and $-\\tfrac1\\tau$ give the same torus. So</p>\n$$Z(\\tau)=Z(\\tau+1)=Z\\left(-\\tfrac1\\tau\\right).$$\n<p>This is <strong>modular invariance</strong>. For the magnet $Z=|\\chi_0|^2+|\\chi_{1/2}|^2+|\\chi_{1/16}|^2$. Under $\\tau\\mapsto-\\tfrac1\\tau$ the three characters are mixed by the matrix</p>\n$$S=\\frac12\\begin{pmatrix}1&1&\\sqrt2\\\\1&1&-\\sqrt2\\\\\\sqrt2&-\\sqrt2&0\\end{pmatrix},$$\n<p>in the order $0,\\tfrac12,\\tfrac1{16}$. It is orthogonal, and so $Z$ stays the same.</p>\n<h3>What follows from it</h3>\n<ul>\n<li><strong>Which fields belong together.</strong> A table of weights alone is not yet a theory. The condition on $Z$ says which pairs $(h,\\bar h)$ can occur together. Andrea Cappelli, Claude Itzykson and Jean-Bernard Zuber found all solutions for the minimal models in 1987. They correspond to pairs of <a href=\"./lie-algebras.html#classification\">Dynkin diagrams</a> of the types $A$, $D$ and $E$.</li>\n<li><strong>Fusion.</strong> Erik Verlinde found in 1988 that the matrix $S$ knows the fusion rules: $\\ N_{ij}^k=\\sum_l\\frac{S_{il}\\,S_{jl}\\,\\overline{S_{kl}}}{S_{0l}}.$</li>\n<li><strong>Growth.</strong> John Cardy showed in 1986 that $c$ also governs the high energies. The number of states with the weight $h$ grows roughly like $e^{2\\pi\\sqrt{ch/6}}$ for each of the two halves of the theory. The low and the high energies are tied to each other, because $\\tau\\mapsto-\\tfrac1\\tau$ exchanges them.</li>\n</ul>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./modular-forms.html#sl2z\">SL2(Z) action on the upper half-plane</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "cft-torus",
+          "html": "<div class=\"quiz\" data-concept=\"cft-torus\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "proofs",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"proofs\">\n<h2>10. What has been proved</h2>\n<p>Most of this page starts from assumptions: that the critical model has a limit without a grid, and that the limit is conformally invariant. For a long time nobody could prove either of them for any model with interactions. Then new ideas came from probability theory.</p>\n<h3>Random curves</h3>\n<p>In 2000 Oded Schramm looked at the border of an island. If the model is conformally invariant, this random curve must belong to a family with a single parameter $\\kappa$, now called $\\mathrm{SLE}_\\kappa$. The parameter is tied to the central charge:</p>\n$$c=\\frac{(3\\kappa-8)(6-\\kappa)}{2\\kappa}.$$\n<table class=\"plain\"><thead><tr><th>model</th><th>$\\kappa$</th><th>$c$</th></tr></thead><tbody><tr><td>borders in the critical magnet</td><td>$3$</td><td>$\\tfrac12$</td></tr><tr><td>level lines of the free field</td><td>$4$</td><td>$1$</td></tr><tr><td>borders in critical percolation</td><td>$6$</td><td>$0$</td></tr></tbody></table>\n<h3>From the grid to the limit</h3>\n<ul>\n<li><strong>Percolation.</strong> In 2001 Stanislav Smirnov proved conformal invariance for critical percolation on the triangular grid, and with it a formula that Cardy had found with conformal field theory in 1992. For the square grid the question is still open.</li>\n<li><strong>The magnet.</strong> In 2010 Smirnov published the proof that certain correlations of the critical Ising model on the square grid have a conformally invariant limit. In 2015 Dmitry Chelkak, Clément Hongler and Konstantin Izyurov proved the same for the spins, in every simply connected region.</li>\n<li><strong>Random surfaces.</strong> Liouville theory is a conformal field theory with $c>25$ and infinitely many primary fields. In 2020 Antti Kupiainen, Rémi Rhodes and Vincent Vargas published a proof of the formula for its three-point numbers, which physicists had guessed in the 1990s.</li>\n</ul>\n<p>In three dimensions neither the existence of a conformally invariant limit of the magnet nor the numbers of the bootstrap have been proved.</p>\n<h3>Where else it is used</h3>\n<ul>\n<li>A string that moves through space sweeps out a surface, and the theory on this surface is conformal. This is the starting point of <a href=\"./string-theory.html#worldsheet-cft\">string theory</a>.</li>\n<li>The holomorphic half of a conformal field theory is described by a <a href=\"./vertex-operator-algebras.html\">vertex operator algebra</a>. One of them has the <a href=\"./moonshine.html\">Monster group</a> as its symmetry group.</li>\n<li>Many chains of quantum particles have a conformal field theory as their limit at low energies. There the levels of section 5 can be computed and compared.</li>\n</ul>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./percolation.html#critical-point\">Critical behaviour and universality</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "cft-proofs",
+          "html": "<div class=\"quiz\" data-concept=\"cft-proofs\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    }
+  ]
+}
