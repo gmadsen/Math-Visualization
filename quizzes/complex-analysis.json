@@ -921,7 +921,7 @@
             "the sum of the residues of $f$ at $1$ and $2$"
           ],
           "answer": 1,
-          "explain": "$c_{-1}=\\dfrac{1}{2\\pi i}\\oint_{|z|=r}f\\,dz$ with $1\\lt r\\lt2$, and the only singularity inside that circle is $1$, where the residue is $\\dfrac{1}{1-2}=-1$. $f$ is holomorphic at $0$, so its residue there is $0$. $c_{-1}$ is the residue at the centre only when the expansion holds on a punctured disk round the centre.",
+          "explain": "$c_{-1}=\\dfrac{1}{2\\pi i}\\oint_{|z|=r}f\\,dz$ with $1\\lt r\\lt2$, and the only singularity inside that circle is $1$, where the residue is $\\dfrac{1}{1-2}=-1$. $f$ is holomorphic at $0$, so its residue there is $0$. $c_{-1}$ is sure to be the residue at the centre only when the expansion holds on a punctured disk round the centre.",
           "hint": "Write $c_{-1}$ as an integral over $|z|=r$ with $1\\lt r\\lt2$. Which singularities are inside?"
         }
       ]
@@ -1038,15 +1038,15 @@
         },
         {
           "type": "mcq",
-          "q": "On the circle $|z|=1$ take $f(z)=z$ and $g(z)=z$, so that $|g|=|f|$ there. Does Rouché's theorem show that $f$ and $f+g$ have the same number of zeros inside, and do they?",
+          "q": "On the circle $|z|=1$ take $f(z)=z$ and $g(z)=z$, so that $|g|=|f|$ there. Is the hypothesis $|g|\\lt|f|$ of Rouché's theorem met, and do $f$ and $f+g$ have the same number of zeros inside?",
           "choices": [
-            "It does, and they do.",
-            "It does not, and they do not.",
-            "It does not, but they do.",
-            "It does, but they do not."
+            "It is met, and they do.",
+            "It is not met, and they do not.",
+            "It is not met, but they do.",
+            "It is met, but they do not."
           ],
           "answer": 2,
-          "explain": "The theorem needs $|g|\\lt|f|$ at every point of the circle, and here there is equality, so it says nothing. The counts match all the same: $z$ and $2z$ each have one zero inside. With $g(z)=-z$ there is equality too, and $f+g$ is $0$ everywhere, so nothing can be concluded from equality alone.",
+          "explain": "The theorem needs $|g|\\lt|f|$ at every point of the circle, and here there is equality, so it cannot be used with $f$ as the larger function. (With $2z$ as the larger one it can: $|2z-z|=1\\lt2$.) The counts match all the same: $z$ and $2z$ each have one zero inside. With $g(z)=-z$ there is equality too, and $f+g$ is $0$ everywhere, so nothing can be concluded from equality alone.",
           "hint": "Check the hypothesis first. Then count the zeros of $z$ and $2z$ directly."
         },
         {
@@ -1236,7 +1236,7 @@
           "choices": [
             "exactly one",
             "exactly two, $f$ and $-f$",
-            "one for each point of $\\mathbb{D}$",
+            "none",
             "one for each rotation of $\\mathbb{D}$"
           ],
           "answer": 3,
