@@ -11,7 +11,7 @@
 
 import { escapeHtml } from './escape.mjs';
 
-const STATIC_NOTE = 'This is a still picture. The figure needs JavaScript to respond.';
+const STATIC_NOTE = 'This is a still picture: the interactive figure has not loaded.';
 
 /** One decimal is finer than a pixel at any size the figure is drawn. */
 const n = (v) => String(Math.round(v * 10) / 10);
