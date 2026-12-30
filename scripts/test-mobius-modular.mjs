@@ -145,6 +145,8 @@ test('names stay in the frame and off one another, side by side and stacked', ()
       if (l.box.x < 0 || l.box.y < 0 || l.box.x + l.box.w > sc.w || l.box.y + l.box.h > sc.h) bad.push(`${name}: ${l.text} leaves the frame`);
       for (const m of sc.labels) if (m.id > l.id && boxesOverlap(l.box, m.box)) bad.push(`${name}: ${l.text} overlaps ${m.text}`);
     }
+    const ticks = sc.charts.flatMap((c) => c.tickLabels);
+    ticks.forEach((t, i) => { for (const o of ticks.slice(i + 1)) if (boxesOverlap(t.box, o.box)) bad.push(`${name}: tick ${t.text} overlaps ${o.text}`); });
     for (const d of sc.dots) if (!d.p.every(Number.isFinite)) bad.push(`${name}: ${d.id} is nowhere`);
   };
   for (let x = -2; x <= 2; x += 0.5) for (const y of [0.3, 0.6, 1, 1.5, 2.1]) {

@@ -25,7 +25,7 @@ import { add, mul, scale, sub } from './projective-line.mjs';
 export const LOW = 0.01, HIGH = 50;
 
 /** MN: N acts first. @param {Mat} m @param {Mat} n @returns {Mat} */
-export const times = ([a, b, c, d], [e, f, g, h]) => /** @type {Mat} */ ([a * e + b * g, a * f + b * h, c * e + d * g, c * f + d * h].map((v) => v + 0));
+export const times = ([a, b, c, d], [e, f, g, h]) => [a * e + b * g + 0, a * f + b * h + 0, c * e + d * g + 0, c * f + d * h + 0];
 /** The one of M and −M whose last row starts positive: they are the same map. @param {Mat} m @returns {Mat} */
 export const canonical = (m) => (m[2] < 0 || (m[2] === 0 && m[3] < 0) ? /** @type {Mat} */ (m.map((v) => -v + 0)) : m);
 /** cz + d. @param {Mat} m @param {Cx} z @returns {Cx} */
@@ -36,7 +36,12 @@ export function act([a, b, c, d], [x, y]) {
   return [((a * x + b) * u + a * y * v) / n, y / n];
 }
 /** @param {Cx} z @param {number} k @returns {Cx} */
-export function power(z, k) { /** @type {Cx} */ let out = [1, 0]; for (let i = 0; i < k; i++) out = mul(out, z); return out; }
+export function power(z, k) {
+  /** @type {Cx} */
+  let out = [1, 0];
+  for (let i = 0; i < k; i++) out = mul(out, z);
+  return out;
+}
 
 const EDGE = 1e-9;
 /**
@@ -100,8 +105,10 @@ export const divide = (a, b) => { const n = b[0] ** 2 + b[1] ** 2; return scale(
 const eisenstein = (c, s) => (z) => {
   if (!inRange(z)) return null;
   const q = nome(z), r = Math.hypot(...q);
-  /** @type {Cx} */ let sum = [0, 0];
-  /** @type {Cx} */ let qn = q;
+  /** @type {Cx} */
+  let sum = [0, 0];
+  /** @type {Cx} */
+  let qn = q;
   for (let n = 1; n < 3000 && n ** s * r ** n > 1e-18; n++) {
     sum = add(sum, scale(divide(qn, sub([1, 0], qn)), n ** s));
     qn = mul(qn, q);
@@ -114,8 +121,10 @@ export const E6 = eisenstein(-504, 5);
 export function delta(z) {
   if (!inRange(z)) return null;
   const q = nome(z), r = Math.hypot(...q);
-  /** @type {Cx} */ let p = [1, 0];
-  /** @type {Cx} */ let qn = q;
+  /** @type {Cx} */
+  let p = [1, 0];
+  /** @type {Cx} */
+  let qn = q;
   for (let n = 1; n < 3000 && r ** n > 1e-18; n++) { p = mul(p, sub([1, 0], qn)); qn = mul(qn, q); }
   return mul(q, power(p, 24));
 }

@@ -72,6 +72,12 @@ export function readoutTeX(s) {
   return `${first}\nFactor times $f(z)$: $${three(carried)}$. Summed at $\\gamma z$: $${three(there)}$.`;
 }
 
+/** Large round numbers as a digit times a power of ten. @param {number} v @param {string} text */
+const tickName = (v, text) => {
+  if (Math.abs(v) < 1000) return text;
+  const [m, e] = Math.abs(v).toExponential().split('e+');
+  return `${v < 0 ? '\u2212' : ''}${m}·10${[...e].map((c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]).join('')}`;
+};
 /** Back to front; z and G are the reader's to move. */
 export const MARKS = [{ id: 'w' }, { id: 'c', face: 'diamond' }, { id: 'here' }, { id: 'there' }, { id: 'z', name: 'z' }, { id: 'G', name: 'G', hollow: true }];
 /** @param {string} s @param {number} px @returns {[number, number]} */
@@ -84,12 +90,18 @@ const LIGHT = 'stroke:color-mix(in srgb, var(--mute) 45%, var(--panel));stroke-w
  * @param {{ measure?: (text: string, px: number) => [number, number] }} [opts]
  */
 export function scene(s, w, h, { measure = estimateSize } = {}) {
-  const stacked = h > w, L = 30, TOP = 30, FOOT = 28, wide = X[1] - X[0], high = Y[1] - Y[0], GAP = 52, R = halfWidth(s);
+  const stacked = h > w, L = 30, TOP = 30, FOOT = 28, wide = X[1] - X[0], high = Y[1] - Y[0], GAP = 62, R = halfWidth(s);
   const u = stacked ? (w - L - 14) / wide : Math.min((h - TOP - FOOT) / high, (w - L - GAP - 14) / (wide + high));
-  const plane = plotFrame({ w, h, pad: { left: L, top: TOP, right: w - L - wide * u, bottom: h - TOP - high * u }, x: X, y: Y, tickPx: TICK_PX, measure, every: { x: 1, y: 1 } });
+  const half = plotFrame({ w, h, pad: { left: L, top: TOP, right: w - L - wide * u, bottom: h - TOP - high * u }, x: X, y: Y, tickPx: TICK_PX, measure, every: { x: 1, y: 1 } });
+  // No number at y = 0: the baseline says it, and it would crowd the corner.
+  const plane = { ...half, tickLabels: half.tickLabels.filter((t) => t.axis === 'x' || t.value !== 0) };
   const side = stacked ? Math.min(w - 46 - 14, h - 2 * TOP - 2 * FOOT - high * u) : high * u;
   const vl = stacked ? 46 + (w - 60 - side) / 2 : L + wide * u + GAP, vt = stacked ? 2 * TOP + FOOT + high * u : TOP;
-  const values = plotFrame({ w, h, pad: { left: vl, top: vt, right: w - vl - side, bottom: h - vt - side }, x: [-R, R], y: [-R, R], tickPx: TICK_PX, measure, every: { x: R / 2, y: R / 2 } });
+  const full = plotFrame({ w, h, pad: { left: vl, top: vt, right: w - vl - side, bottom: h - vt - side }, x: [-R, R], y: [-R, R], tickPx: TICK_PX, measure, every: { x: R / 2, y: R / 2 } });
+  const values = { ...full, tickLabels: full.tickLabels.filter((t) => t.axis === 'y' || Math.abs(t.value) < R).map((t) => {
+    const text = tickName(t.value, t.text), [tw, th] = measure(text, TICK_PX), cx = t.axis === 'y' ? full.plot.x - 8 - tw / 2 : t.cx;
+    return { ...t, text, cx, box: boxAt(cx, t.cy, tw, th) };
+  }) };
   const M = (/** @type {Pt[]} */ ps) => `M${ps.map((p) => p.map((v) => v.toFixed(1)).join()).join('L')}`;
   const f = FORMS[s.form], { c, here, there, zero } = sides(s), moved = image(s), O = values.px(0, 0);
   const shown = s.revealed || !f.value, good = shown && off(s) < 1e-9;

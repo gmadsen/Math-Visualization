@@ -99,7 +99,9 @@ export const tiles = (letters) => wordsUpTo(letters).flatMap((m) => SIDES.map((s
 export function scene(s, w, h, { measure = estimateSize } = {}) {
   const stacked = h > w, L = 30, TOP = 30, LOW = 28, wide = X[1] - X[0], high = Y[1] - Y[0];
   const u = stacked ? (w - L - 14) / wide : Math.min((h - TOP - LOW) / high, (0.58 * w - L) / wide);
-  const plane = plotFrame({ w, h, pad: { left: L, top: TOP, right: w - L - wide * u, bottom: h - TOP - high * u }, x: X, y: Y, tickPx: TICK_PX, measure, every: { x: 1, y: 1 } });
+  const half = plotFrame({ w, h, pad: { left: L, top: TOP, right: w - L - wide * u, bottom: h - TOP - high * u }, x: X, y: Y, tickPx: TICK_PX, measure, every: { x: 1, y: 1 } });
+  // No number at y = 0: the baseline says it, and it would crowd the corner.
+  const plane = { ...half, tickLabels: half.tickLabels.filter((t) => t.axis === 'x' || t.value !== 0) };
   const room = stacked ? { x: 0, y: 2 * TOP + LOW + high * u, w, h: h - 2 * TOP - LOW - high * u } : { x: L + wide * u + 14, y: TOP, w: w - L - wide * u - 14, h: high * u };
   const R = Math.min(room.w / 4 - 14, room.h / 2 - 8), cy = stacked ? room.y + R + 2 : room.y + room.h / 2;
   const disks = [0.25, 0.75].map((k) => /** @type {Pt} */ ([room.x + k * room.w, cy]));

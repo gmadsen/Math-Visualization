@@ -49,6 +49,9 @@ export function startPanels(host, { title, description, marks, scene, tickPx, mo
   /** @type {Record<string, SVGPathElement>} */ let paths = {};
   /** @type {Record<string, HTMLElement>} */ let captions = {};
   /** @type {Scene} */ let cur;
+  /** @type {ReturnType<typeof frameDrawer>} */ let drawFrame;
+  // The tick numbers on the board: a chart may change its scale.
+  let framed = '';
 
   /** @type {Map<string, [number, number]>} */
   const sizes = new Map();
@@ -80,10 +83,8 @@ export function startPanels(host, { title, description, marks, scene, tickPx, mo
       path.dataset.stroke = s.id;
       return [s.id, path];
     }));
-    frameDrawer(board)({
-      spines: cur.charts.flatMap((c) => c.spines), ticks: cur.charts.flatMap((c) => c.ticks), zero: null,
-      tickLabels: cur.charts.flatMap((c) => c.tickLabels),
-    });
+    drawFrame = frameDrawer(board);
+    framed = '';
     svg.prepend(under);
     captions = Object.fromEntries(cur.captions.map((c) => {
       const div = document.createElement('div');
@@ -110,6 +111,11 @@ export function startPanels(host, { title, description, marks, scene, tickPx, mo
   function draw() {
     cur = scene(w, h, measure);
     board.suspendUpdate();
+    const tickLabels = cur.charts.flatMap((c) => c.tickLabels), now = tickLabels.map((t) => `${t.text}@${t.cx},${t.cy}`).join();
+    if (now !== framed) {
+      drawFrame({ spines: cur.charts.flatMap((c) => c.spines), ticks: cur.charts.flatMap((c) => c.ticks), zero: null, tickLabels });
+      framed = now;
+    }
     for (const s of cur.strokes) { paths[s.id].setAttribute('d', s.d); paths[s.id].style.cssText = `fill:none;${s.css}`; }
     for (const c of cur.captions) {
       const { style } = captions[c.id];
