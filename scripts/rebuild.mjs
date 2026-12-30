@@ -170,6 +170,8 @@ const STEPS = [
   { name: 'transcendence-charts-unit', script: 'test-transcendence-charts.mjs', fix: false },
   { name: 'borel-cells-unit', script: 'test-borel-cells.mjs', fix: false },
   { name: 'game-cells-unit', script: 'test-game-cells.mjs', fix: false },
+  { name: 'queue-cells-unit', script: 'test-queue-cells.mjs', fix: false },
+  { name: 'queue-curves-unit', script: 'test-queue-curves.mjs', fix: false },
   { name: 'theme-literals-unit', script: 'test-theme-literals.mjs', fix: false },
   { name: 'colour-schemes-unit', script: 'test-colour-schemes.mjs', fix: false },
   { name: 'slider-svg-2d-unit', script: 'test-slider-svg-2d.mjs', fix: false },
@@ -272,6 +274,10 @@ const STEPS = [
   // CLASS C has no auto-fix — Unicode-ize the SVG `<text>` by hand.
   { name: 'math-leaks', script: 'audit-math-rendering-leaks.mjs',
     fix: false, extraArgs: ['--strict'] },
+  // Explanations and hints name an answer option by its content: the page shows
+  // no option numbers or letters.
+  { name: 'quiz-references-unit', script: 'test-validate-quiz-references.mjs', fix: false },
+  { name: 'quiz-references', script: 'validate-quiz-references.mjs', fix: false },
   { name: 'doc-drift',  script: 'audit-doc-drift.mjs',          fix: false },
 ];
 

@@ -30,7 +30,7 @@
             0,
             2
           ],
-          "explain": "Chain-homotopic maps induce equal maps on cohomology (so (1) holds) and become equal in $K(\\mathcal{A})$ by definition (so (3) holds). They generally differ as set maps (a chain homotopy is a witness, not a triviality), and there is no reason for them to differ by an iso of $X$."
+          "explain": "Chain-homotopic maps induce equal maps on cohomology and become equal in $K(\\mathcal{A})$ by definition. They generally differ as set maps (a chain homotopy is a witness, not a triviality), and there is no reason for them to differ by an iso of $X$."
         },
         {
           "type": "spot-the-error",
@@ -61,7 +61,7 @@
             "The identity $X \\to X$ for any $X$ — but only after we localize."
           ],
           "answer": 1,
-          "explain": "Option (b) is the prototypical quasi-iso: $H^0(X) = 0 = H^0(Y)$, $H^1(X) = \\mathbb{Z}/2 \\xrightarrow{\\mathrm{id}} \\mathbb{Z}/2 = H^1(Y)$. (a) induces multiplication by $2$ on $\\mathbb{Z}$, NOT iso. (c) induces the inclusion $\\mathbb{Z} \\hookrightarrow \\mathbb{Q}$, not iso. (d) is the identity, which is always a quasi-iso, no localization needed.",
+          "explain": "The map to $\\mathbb{Z}/2[1]$ is the prototypical quasi-iso: $H^0(X) = 0 = H^0(Y)$, $H^1(X) = \\mathbb{Z}/2 \\xrightarrow{\\mathrm{id}} \\mathbb{Z}/2 = H^1(Y)$. Multiplication by $2$ on $\\mathbb{Z}[0]$ induces multiplication by $2$ on $\\mathbb{Z}$, NOT iso. The map $\\mathbb{Z}[0]\\to\\mathbb{Q}[0]$ induces the inclusion $\\mathbb{Z} \\hookrightarrow \\mathbb{Q}$, not iso. The identity is always a quasi-iso, no localization needed.",
           "hint": "Check $H^n(f)$ in each degree."
         },
         {
@@ -106,7 +106,7 @@
             "Injectivity: every quasi-iso $s\\colon X \\to Y$ has $H^n(s)$ injective in each degree."
           ],
           "answer": 3,
-          "explain": "(d) is automatic — quasi-isos induce isomorphisms on cohomology, in particular injections — but it's a consequence, not part of the Ore axioms. The genuine Ore conditions are (a), (b), and a roof-completion clause like (c) (sometimes stated dually). \"Two-out-of-three\" is a standard restatement.",
+          "explain": "Injectivity on cohomology is automatic — quasi-isos induce isomorphisms on cohomology, in particular injections — but it's a consequence, not part of the Ore axioms. The genuine Ore conditions are closure under composition, two-out-of-three, and a roof-completion clause (sometimes stated dually). \"Two-out-of-three\" is a standard restatement.",
           "hint": "Three of these are required by the localization theory; one is automatic."
         },
         {
@@ -220,7 +220,7 @@
             2,
             3
           ],
-          "explain": "(a), (c), (d) are part of the standard package. (b) is FALSE — uniqueness of the cone is only up to non-canonical iso, and the failure of functoriality of the cone is what prevents triangulated categories from being abelian.",
+          "explain": "Completing a morphism to a triangle, rotating triangles and the long exact sequences are part of the standard package. A canonical third object is FALSE — uniqueness of the cone is only up to non-canonical iso, and the failure of functoriality of the cone is what prevents triangulated categories from being abelian.",
           "hint": "Watch out for \"canonical\" — that's a strong word."
         },
         {
@@ -303,7 +303,7 @@
             "Only when $G$ is exact."
           ],
           "answer": 2,
-          "explain": "(c) is the standard composition theorem (Grothendieck spectral sequence's degeneracy criterion). (b) is sufficient (an injective is a-fortiori acyclic) but not the sharpest condition. The general statement uses acyclicity. The Grothendieck SS $E_2^{p,q} = R^p G(R^q F(X)) \\Rightarrow R^{p+q}(GF)(X)$ collapses precisely when this hypothesis holds.",
+          "explain": "Sending injectives to $G$-acyclic objects is the hypothesis of the standard composition theorem (Grothendieck spectral sequence's degeneracy criterion). Sending injectives to injectives is sufficient (an injective is a-fortiori acyclic) but not the sharpest condition. The general statement uses acyclicity. The Grothendieck SS $E_2^{p,q} = R^p G(R^q F(X)) \\Rightarrow R^{p+q}(GF)(X)$ collapses precisely when this hypothesis holds.",
           "hint": "It involves acyclicity of $F$(injectives) for $G$."
         },
         {
@@ -334,7 +334,7 @@
             "The trivial category $0$"
           ],
           "answer": 1,
-          "hint": "The heart of the standard $t$-structure recovers the abelian category $\\mathcal{A}$ exactly: a complex with cohomology only in degree $0$ is quasi-iso to $H^0(X)[0]$, an object of $\\mathcal{A}$…",
+          "hint": "The heart consists of the complexes whose cohomology lies only in degree $0$. What is such a complex quasi-isomorphic to?",
           "explain": "The heart of the standard $t$-structure recovers the abelian category $\\mathcal{A}$ exactly: a complex with cohomology only in degree $0$ is quasi-iso to $H^0(X)[0]$, an object of $\\mathcal{A}$ shifted to degree $0$. So $\\heartsuit \\simeq \\mathcal{A}$."
         },
         {
@@ -363,7 +363,7 @@
             1,
             3
           ],
-          "explain": "(a), (b) are theorems. (d) is the whole point of perverse $t$-structures: $D^b_c(X)$ has both standard and perverse $t$-structures, with hearts $\\mathrm{Sh}_c(X)$ vs perverse sheaves — different abelian categories! (c) is FALSE — $t$-structures are extra data, not unique."
+          "explain": "That the heart is abelian and that $H^0$ is cohomological are theorems. Having different hearts is the whole point of perverse $t$-structures: $D^b_c(X)$ has both standard and perverse $t$-structures, with hearts $\\mathrm{Sh}_c(X)$ vs perverse sheaves — different abelian categories! Uniqueness is FALSE — $t$-structures are extra data, not unique."
         }
       ]
     },
@@ -405,7 +405,7 @@
             "$X$ is a K3 surface, $\\hat X$ a Hilbert scheme of points"
           ],
           "answer": 1,
-          "explain": "Mukai's 1981 theorem: for $X$ an abelian variety with dual $\\hat X$ and Poincaré bundle $\\mathcal{P}$ on $X \\times \\hat X$, the FM transform $\\Phi_{\\mathcal{P}}\\colon D^b(X) \\xrightarrow{\\sim} D^b(\\hat X)$ is an equivalence. (b), (c), (d) are also derived-equivalence phenomena but not Mukai's specific construction.",
+          "explain": "Mukai's 1981 theorem: for $X$ an abelian variety with dual $\\hat X$ and Poincaré bundle $\\mathcal{P}$ on $X \\times \\hat X$, the FM transform $\\Phi_{\\mathcal{P}}\\colon D^b(X) \\xrightarrow{\\sim} D^b(\\hat X)$ is an equivalence. Mirror pairs of Calabi–Yau threefolds, K3 surfaces and projective duality also give derived-equivalence phenomena but not Mukai's specific construction.",
           "hint": "Look up the Poincaré bundle."
         }
       ]
