@@ -368,6 +368,121 @@
           "explain": "$\\tau=(\\tau+1)-1$ and $1=-(-1)$ recover the lattice. With $1$ and $2\\tau$ you never reach $\\tau$. From $1+\\tau$ and $1-\\tau$ you get $2$ and $2\\tau$, but not $1$: the determinant is $-2$, and it would have to be $\\pm1$."
         }
       ]
+    },
+    "mobius-modular-invariance": {
+      "title": "Modular invariance: q against j",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "The point $z=0.1+0.5i$ lies in the strip $|\\operatorname{Re}z|\\le\\tfrac12$ but inside the unit circle. Which move brings it higher?",
+          "choices": [
+            "$T$",
+            "$T^{-1}$",
+            "$S$",
+            "None: the height never changes"
+          ],
+          "answer": 2,
+          "hint": "Compare $\\operatorname{Im}(-1/z)$ with $\\operatorname{Im}z$ when $|z|\\lt1$.",
+          "explain": "$\\operatorname{Im}(-1/z)=\\operatorname{Im}z/|z|^2=0.5/0.26\\approx1.92$. Shifts keep the height."
+        },
+        {
+          "type": "numeric",
+          "q": "What is $j\\!\\left(-\\dfrac{1}{i+5}\\right)$?",
+          "answer": 1728,
+          "tol": 0.000001,
+          "hint": "Undo the moves one at a time. Where does the point come from?",
+          "explain": "$-\\frac1{i+5}=S(T^5(i))$, a copy of $i$, and $j(i)=1728$."
+        },
+        {
+          "type": "multi-select",
+          "q": "Which functions have equal values at $z$ and at $-1/z$ for every $z$ in the upper half-plane?",
+          "choices": [
+            "$j(z)$",
+            "$e^{2\\pi iz}$",
+            "$j(z)^2+1$",
+            "$z-\\frac1z$"
+          ],
+          "answer": [
+            0,
+            2,
+            3
+          ],
+          "hint": "Substitute $-1/z$ for $z$ in each formula.",
+          "explain": "Any function of $j$ is invariant. So is $z-\\frac1z$ under $S$: it becomes $-\\frac1z+z$. (It fails under $T$.) The value of $q$ at $i\\cdot2$ is $e^{-4\\pi}$ and at $i/2$ it is $e^{-\\pi}$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Which map has order $3$, that is, gives the identity when applied three times?",
+          "choices": [
+            "$S$",
+            "$z\\mapsto-\\dfrac{1}{z+1}$",
+            "$T$",
+            "$z\\mapsto1+\\dfrac1z$"
+          ],
+          "answer": 1,
+          "hint": "Follow the point $0$ on the sphere, or look for the map that fixes $e^{2\\pi i/3}$.",
+          "explain": "This is $ST$. It sends $0\\mapsto-1\\mapsto\\infty\\mapsto0$. $S$ has order $2$ and $T$ never returns. The map $1+\\frac1z$ sends $0\\mapsto\\infty\\mapsto1\\mapsto2$, so it does not come back to $0$ after three steps."
+        }
+      ]
+    },
+    "mobius-modular-covariance": {
+      "title": "Modular covariance and weight",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "Let $f$ have weight $4$ and $f(2i)=3$. What is $f\\!\\left(\\tfrac i2\\right)$?",
+          "answer": 48,
+          "tol": 0.000001,
+          "hint": "$\\tfrac i2=-\\frac1{2i}$. What is the factor there?",
+          "explain": "The factor is $z^4=(2i)^4=16$, and $16\\cdot3=48$."
+        },
+        {
+          "type": "mcq",
+          "q": "Let $f$ have weight $6$. At $z=1+i$, how does $f(-1/z)$ compare with $f(z)$?",
+          "choices": [
+            "Turned by $270^\\circ$, stretched by $8$",
+            "Turned by $45^\\circ$, stretched by $\\sqrt2$",
+            "Turned by $180^\\circ$, stretched by $4$",
+            "Not changed at all"
+          ],
+          "answer": 0,
+          "hint": "Raise $1+i=\\sqrt2\\,e^{i\\pi/4}$ to the sixth power.",
+          "explain": "$6\\cdot45^\\circ=270^\\circ$ and $(\\sqrt2)^6=8$, so $(1+i)^6=-8i$."
+        },
+        {
+          "type": "multi-select",
+          "q": "Which combinations are invariant under every $\\gamma$ in the modular group?",
+          "choices": [
+            "$E_4^3/E_6^2$",
+            "$E_4\\,E_6$",
+            "$E_4^3/\\Delta$",
+            "$E_4^3+E_6^2$"
+          ],
+          "answer": [
+            0,
+            2
+          ],
+          "hint": "Count the weight of each: products add weights, quotients subtract them.",
+          "explain": "$E_4^3$, $E_6^2$ and $\\Delta$ all have weight $12$, so the quotients have weight $0$. The product has weight $10$ and the sum has weight $12$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Let $f$ have weight $10$. What does the law say about $f(i)$?",
+          "choices": [
+            "$f(i)=0$",
+            "$f(i)=1$",
+            "$f(i)$ is real",
+            "Nothing"
+          ],
+          "answer": 0,
+          "hint": "Which $\\gamma$ fixes $i$, and what is its factor?",
+          "explain": "$S$ fixes $i$ with factor $i^{10}=-1$, so $f(i)=-f(i)$. For weight $12$ the factor would be $1$ and the law would say nothing."
+        }
+      ]
     }
   }
 }
