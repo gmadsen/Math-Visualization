@@ -50,8 +50,6 @@
     --orange:#f0a868;
 }
 
-  .small{font-size:.88rem;color:var(--mute)}
-
   /* Tour summary cards: 2-column grid that becomes the primary navigator. */
   .tour-cards{display:grid;grid-template-columns:repeat(2, 1fr);
     gap:14px;margin:0 0 3rem}
@@ -83,17 +81,21 @@
     font-weight:600;font-size:0.92rem;
     display:flex;align-items:center;justify-content:center}
   .tour-card .tc-body{min-width:0;flex:1}
+  .tour-card .tc-title, .tour-card .tc-goal, .tour-card .tc-meta{display:block}
   .tour-card .tc-title{font-weight:600;color:var(--ink);font-size:1.02rem;
     margin-bottom:0.32rem;line-height:1.3}
   .tour-card .tc-goal{color:var(--ink);font-size:0.88rem;line-height:1.5;
     opacity:0.85;margin-bottom:0.5rem}
   .tour-card .tc-meta{font-size:.8rem;color:var(--mute);
     font-variant-numeric:tabular-nums;letter-spacing:0.04em}
-  .tour-card .tc-stops{color:var(--accent);font-weight:500}
-  .tour-card .tc-end{color:color-mix(in srgb, var(--ink) 90%, transparent)}
 
   /* Tour-specific styling */
-  .tour-goal{color:var(--cyan);font-style:italic;margin:.4rem 0 1rem;font-size:1.02rem}
+  .tour-goal{margin:.4rem 0 .6rem;font-size:1.12rem;line-height:1.5}
+  .tour-essay, .tour-next{color:var(--mute);font-size:.95rem}
+  .tour-finish{margin:1.2rem 0 1rem;padding:.9rem 1.1rem;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+  .tour-finish h3{margin:0 0 .4rem;font-size:1.02rem}
+  .tour-finish p{margin:.3rem 0 .5rem;line-height:1.6}
+  .tour-finish summary{cursor:pointer;color:var(--blue)}
   ol.tour{list-style:none;padding:0;margin:1rem 0;counter-reset:stop}
   ol.tour > li{position:relative;padding:0 0 1.4rem 3rem;counter-increment:stop;
     border-left:2px solid var(--line);margin-left:1rem}
@@ -102,14 +104,11 @@
     border:1px solid var(--line);color:var(--ink);
     display:flex;align-items:center;justify-content:center;font-weight:600;font-size:.9rem}
   ol.tour > li:last-child{border-left-color:transparent}
-  ol.tour > li.endpoint::before{background:var(--yellow);color:var(--on-accent);border-color:var(--yellow)}
   ol.tour .stop-title{font-weight:600;color:var(--ink);font-size:1.05rem;margin:0 0 .15rem;display:block}
   ol.tour .stop-title a{color:var(--ink);text-decoration:none;border-bottom:1px dashed var(--blue)}
   ol.tour .stop-title a:hover{color:var(--yellow);border-bottom-color:var(--yellow)}
-  ol.tour .stop-section{font-size:.78rem;
-    color:var(--mute);margin-bottom:.4rem}
-  ol.tour .bridge{color:var(--ink);font-size:.97rem;line-height:1.6;margin:.5rem 0 0}
-  ol.tour .bridge em{color:var(--cyan);font-style:normal}
+  ol.tour .stop-section{font-size:.85rem;color:var(--mute)}
+  ol.tour .bridge{color:var(--ink);font-size:.97rem;line-height:1.6;margin:.3rem 0 0}
 
   /* Tour-card heading colors */
   section.tour h2{color:var(--ink)}
@@ -122,19 +121,17 @@
   section.tour[data-color="orange"] h2{border-bottom-color:color-mix(in srgb, var(--orange) 50%, var(--line))}
 
   /* Tour-switcher: cards on overview, single tour when one is active. */
-  section.tour, #more-tours{display:none}
+  section.tour{display:none}
+  main > section.tour:not(.hero){margin-top:1.8rem}
   body.tour-active section.tour.is-active,
   body.tour-active #tour-back{display:block}
   body:not(.tour-active) section.tour.is-active,
   body:not(.tour-active) #tour-back{display:none}
-  body:not(.tour-active) .hero,
-  body:not(.tour-active) .tour-cards,
-  body:not(.tour-active) #more-tours{display:block}
   body.tour-active .hero,
   body.tour-active .tour-cards{display:none}
   /* "← All tours" sticky pill at the top of an active tour. */
-  #tour-back{position:sticky;top:0;z-index:8;
-    margin:-1.5rem -1.5rem 1.5rem;padding:0.85rem 1.5rem;
+  #tour-back{position:sticky;top:var(--toc-h,3.3rem);z-index:8;
+    margin:-3.4rem -1.5rem 0;padding:0.85rem 1.5rem;
     background:color-mix(in srgb, var(--bg) 88%, transparent);
     backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
     border-bottom:1px solid var(--line);
@@ -152,95 +149,6 @@
     }
   #tour-back .crumb-active{color:var(--accent, var(--cyan));font-weight:500}
 
-  /* Mathematician + historical figure cards inside tours. */
-  .figure-row{display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
-    gap:0.75rem;margin:1.2rem 0 1.6rem}
-  .figure-card{display:flex;gap:0.7rem;align-items:flex-start;
-    padding:0.7rem 0.85rem;
-    background:color-mix(in srgb, var(--panel) 80%, transparent);
-    border:1px solid color-mix(in srgb, var(--line) 65%, transparent);
-    border-radius:8px;font-size:0.86rem;line-height:1.45}
-  .figure-card .fc-portrait{flex-shrink:0;width:42px;height:42px;
-    border-radius:50%;display:flex;align-items:center;justify-content:center;
-    font-variant-numeric:tabular-nums;font-weight:600;font-size:0.84rem;
-    background:color-mix(in srgb, var(--accent, var(--cyan)) 18%, transparent);
-    color:var(--accent, var(--cyan));
-    border:1px solid color-mix(in srgb, var(--accent, var(--cyan)) 45%, var(--line))}
-  .figure-card[data-c="cyan"]{--accent:var(--cyan)}
-  .figure-card[data-c="yellow"]{--accent:var(--yellow)}
-  .figure-card[data-c="pink"]{--accent:var(--pink)}
-  .figure-card[data-c="violet"]{--accent:var(--violet)}
-  .figure-card[data-c="green"]{--accent:var(--green)}
-  .figure-card[data-c="blue"]{--accent:var(--blue)}
-  .figure-card[data-c="orange"]{--accent:var(--orange)}
-  .figure-card .fc-body{min-width:0;flex:1}
-  .figure-card .fc-name{font-weight:600;color:var(--ink);font-size:0.94rem;margin-bottom:0.05rem}
-  .figure-card .fc-dates{font-variant-numeric:tabular-nums;
-    color:var(--mute);font-size:.8rem;letter-spacing:0.04em;margin-bottom:0.35rem}
-  .figure-card .fc-contrib{margin:0;color:color-mix(in srgb, var(--ink) 92%, transparent);
-    font-size:0.84rem;line-height:1.5}
-  /* "Did you know" / historical context note */
-  aside.context{margin:1rem 0 1.4rem;padding:0.75rem 1rem;
-    border-left:3px solid color-mix(in srgb, var(--accent, var(--yellow)) 70%, transparent);
-    background:color-mix(in srgb, var(--accent, var(--yellow)) 6%, transparent);
-    border-radius:0 6px 6px 0;font-size:0.92rem;line-height:1.55}
-  aside.context[data-c="cyan"]{--accent:var(--cyan)}
-  aside.context[data-c="yellow"]{--accent:var(--yellow)}
-  aside.context[data-c="pink"]{--accent:var(--pink)}
-  aside.context[data-c="violet"]{--accent:var(--violet)}
-  aside.context[data-c="green"]{--accent:var(--green)}
-  aside.context[data-c="blue"]{--accent:var(--blue)}
-  aside.context[data-c="orange"]{--accent:var(--orange)}
-  aside.context .ctx-label{font-size:.8rem;
-    color:var(--mute);font-weight:600;
-    font-variant-numeric:tabular-nums;margin-bottom:0.25rem;display:block}
-  aside.context blockquote{margin:0.4rem 0 0;padding-left:0.8rem;
-    border-left:2px solid color-mix(in srgb, var(--mute) 50%, transparent);
-    color:color-mix(in srgb, var(--ink) 88%, transparent);font-style:italic}
-  aside.context blockquote cite{display:block;margin-top:0.3rem;font-style:normal;
-    font-size:0.82rem;color:var(--mute);font-variant-numeric:tabular-nums}
-
-  /* "Deep dive" callout that points from a tour endpoint to its long-form
-   * capstone story page (capstone-{bsd,flt,satotate}-story.html). Visually
-   * heavier than .callback so it reads as the primary follow-up. */
-  aside.deep-dive{
-    margin:1.5rem 0 1rem;padding:0.9rem 1.1rem;
-    display:flex;gap:0.85rem;align-items:flex-start;flex-wrap:wrap;
-    background:color-mix(in srgb, var(--accent, var(--cyan)) 10%, var(--panel));
-    border:1px solid color-mix(in srgb, var(--accent, var(--cyan)) 45%, var(--line));
-    border-radius:10px;
-    font-size:0.95rem;line-height:1.5}
-  aside.deep-dive[data-c="cyan"]{--accent:var(--cyan)}
-  aside.deep-dive[data-c="yellow"]{--accent:var(--yellow)}
-  aside.deep-dive[data-c="violet"]{--accent:var(--violet)}
-  aside.deep-dive[data-c="green"]{--accent:var(--green)}
-  aside.deep-dive[data-c="pink"]{--accent:var(--pink)}
-  aside.deep-dive[data-c="blue"]{--accent:var(--blue)}
-  aside.deep-dive[data-c="orange"]{--accent:var(--orange)}
-  aside.deep-dive .dd-label{flex-shrink:0;font-variant-numeric:tabular-nums;
-    font-size:.8rem;
-    color:color-mix(in srgb, var(--accent) 70%, var(--ink));font-weight:600;
-    padding-top:0.15rem}
-  aside.deep-dive .dd-body{flex:1;min-width:0}
-  aside.deep-dive a.dd-link{color:var(--ink);text-decoration:none;
-    border-bottom:1px dashed var(--accent);font-weight:500}
-  aside.deep-dive a.dd-link:hover{color:var(--accent)}
-
-  aside.callback{
-    margin:1.2rem 0;padding:.7rem 1rem;
-    background:color-mix(in srgb, var(--blue) 5%, transparent);
-    border-left:3px solid color-mix(in srgb, var(--cyan) 45%, transparent);
-    border-radius:0 6px 6px 0;
-    font-size:.93rem;
-  }
-  aside.callback .ttl{
-    font-size:.8rem;
-    color:var(--mute);margin-bottom:.3rem;font-weight:600;
-  }
-  aside.callback ul{margin:0;padding-left:1.1rem}
-  aside.callback ul li{margin:.15rem 0}
-  aside.callback a{color:inherit}
-
   /* ----- mastery-aware tours (meta-layer program) ----- */
   ol.tour li .stop-check{margin-left:.5rem;font-size:.78rem;color:var(--green);font-weight:600;white-space:nowrap}
   .jump-unmastered{display:inline-block;margin:.2rem 0 .6rem;background:var(--panel2);color:var(--ink);
@@ -249,7 +157,7 @@
   .tc-progress{margin-top:.5rem;height:5px;border-radius:999px;background:var(--panel2);overflow:hidden}
   .tc-progress .fill{height:100%;background:var(--accent, var(--cyan))}
   /* keep scrollIntoView targets clear of the sticky #tour-back bar */
-  ol.tour li{scroll-margin-top:4.5rem}
+  ol.tour li{scroll-margin-top:8rem}
   .tc-mastery{color:var(--green)}
   #resume-banner{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;
     background:var(--panel);border:1px solid color-mix(in srgb, var(--yellow) 45%, transparent);
@@ -286,8 +194,7 @@ const SVG = (tag,attrs={})=>{
 
 <section class="hero">
   <h1>Tours</h1>
-  <p class="sub">Paths through the notebook, chosen by hand. The <a href="./mindmap.html">mindmap</a> shows every concept and what it needs; <a href="./pathway.html">Pathway</a> lists the route to one goal. Both are maps, not stories. These tours are the opposite: a small number of <em>narratives</em> that string together topics in the order a real reader might want to encounter them, with a few sentences explaining why each next stop follows from the last.</p>
-  <p class="sub">Each tour is a sequence of links into existing topic pages — usually 4–6 stops, ending at a deep theorem. Read the bridging prose, click into the topic, come back when ready. The tours overlap; that's intentional. Cohomology shows up in three of them.</p>
+  <p class="sub">Each tour follows one question through a few topic pages. A stop says what to look for there and why the next one follows, and a question at the end asks you to use what you found. For the way to a goal of your own, use <a href="./pathway.html">Pathway</a>.</p>
 </section>
 
 <div id="tour-back" role="navigation" aria-label="Tour navigation">
@@ -295,1046 +202,617 @@ const SVG = (tag,attrs={})=>{
   <span class="crumb">You're reading <span class="crumb-active" id="crumb-title">—</span></span>
 </div>
 
-<div class="tour-cards" aria-label="Tour overview cards">
-  <button class="tour-card" data-color="cyan" data-tour="bsd-road" type="button">
-    <div class="tc-num">1</div>
-    <div class="tc-body">
-      <div class="tc-title">The road to BSD</div>
-      <div class="tc-goal">Why a Clay Millennium prize is offered for a single equality between an analytic order of vanishing and an algebraic rank.</div>
-      <div class="tc-meta"><span class="tc-stops">5 stops</span> · ends at <span class="tc-end">BSD</span></div>
-    </div>
-  </button>
-  <button class="tour-card" data-color="yellow" data-tour="flt-proof" type="button">
-    <div class="tc-num">2</div>
-    <div class="tc-body">
-      <div class="tc-title">How Fermat's Last Theorem was proved</div>
-      <div class="tc-goal">Trace Frey curve → Ribet's level-lowering → Wiles's modularity → contradiction.</div>
-      <div class="tc-meta"><span class="tc-stops">5 stops</span> · ends at <span class="tc-end">Modularity &amp; FLT</span></div>
-    </div>
-  </button>
-  <button class="tour-card" data-color="violet" data-tour="cohomology" type="button">
-    <div class="tc-num">3</div>
-    <div class="tc-body">
-      <div class="tc-title">What is cohomology?</div>
-      <div class="tc-goal">"Cohomology" as one idea — the systematic measurement of obstructions — wearing five very different costumes.</div>
-      <div class="tc-meta"><span class="tc-stops">5 stops</span> · ends at <span class="tc-end">étale cohomology</span></div>
-    </div>
-  </button>
-  <button class="tour-card" data-color="green" data-tour="sets-to-topoi" type="button">
-    <div class="tc-num">4</div>
-    <div class="tc-body">
-      <div class="tc-title">From naive sets to ∞-topoi</div>
-      <div class="tc-goal">Walk from the membership relation $\in$ to the categorical universes that house all of derived algebraic geometry.</div>
-      <div class="tc-meta"><span class="tc-stops">6 stops</span> · ends at <span class="tc-end">∞-topoi</span></div>
-    </div>
-  </button>
-  <button class="tour-card" data-color="pink" data-tour="sound-to-wavelets" type="button">
-    <div class="tc-num">5</div>
-    <div class="tc-body">
-      <div class="tc-title">From sound to wavelets</div>
-      <div class="tc-goal">Why decomposing a signal into pure frequencies is sometimes the wrong thing to do.</div>
-      <div class="tc-meta"><span class="tc-stops">4 stops</span> · ends at <span class="tc-end">wavelets</span></div>
-    </div>
-  </button>
-  <button class="tour-card" data-color="blue" data-tour="local-global" type="button">
-    <div class="tc-num">6</div>
-    <div class="tc-body">
-      <div class="tc-title">The local–global principle</div>
-      <div class="tc-goal">"$x \in \mathbb{Q}$" as "$x$ in $\mathbb{Q}_p$ for every $p$ and $\mathbb{R}$, with no obstruction".</div>
-      <div class="tc-meta"><span class="tc-stops">5 stops</span> · ends at <span class="tc-end">class field theory</span></div>
-    </div>
-  </button>
-  <button class="tour-card" data-color="violet" data-tour="solvability-arc" type="button">
-    <div class="tc-num">7</div>
-    <div class="tc-body">
-      <div class="tc-title">Solvability across mathematics</div>
-      <div class="tc-goal">"Abelian-in-stages" as one structural pattern, traced from the solvable-group / radical tower up to the motivic Galois group.</div>
-      <div class="tc-meta"><span class="tc-stops">5 stops</span> · ends at <span class="tc-end">motives</span></div>
-    </div>
-  </button>
-  <button class="tour-card" data-color="green" data-tour="hodge-arc" type="button">
-    <div class="tc-num">8</div>
-    <div class="tc-body">
-      <div class="tc-title">What is Hodge theory?</div>
-      <div class="tc-goal">How complex structure refines cohomology — from holomorphic forms through the Hodge decomposition and mixed Hodge structures to the Hodge conjecture.</div>
-      <div class="tc-meta"><span class="tc-stops">5 stops</span> · ends at <span class="tc-end">Hodge conjecture</span></div>
-    </div>
-  </button>
-  <button class="tour-card" data-color="cyan" data-tour="langlands-arc" type="button">
-    <div class="tc-num">9</div>
-    <div class="tc-body">
-      <div class="tc-title">Langlands philosophy</div>
-      <div class="tc-goal">Reciprocity laws as L-function matchings: Galois representations on one side, automorphic representations of $\GL_n(\mathbb{A})$ on the other.</div>
-      <div class="tc-meta"><span class="tc-stops">5 stops</span> · ends at <span class="tc-end">Langlands program</span></div>
-    </div>
-  </button>
-  <button class="tour-card" data-color="orange" data-tour="millennium-prizes" type="button">
-    <div class="tc-num">10</div>
-    <div class="tc-body">
-      <div class="tc-title">The seven Millennium Prize Problems</div>
-      <div class="tc-goal">A guided tour of the seven problems Clay posed in 2000, the modern Hilbert list — what each asks, why it matters, what the obstacle is.</div>
-      <div class="tc-meta"><span class="tc-stops">7 problems</span> · ends at <span class="tc-end">Poincaré (solved)</span></div>
-    </div>
-  </button>
-  <button class="tour-card" data-color="cyan" data-tour="sato-tate" type="button">
-    <div class="tc-num">11</div>
-    <div class="tc-body">
-      <div class="tc-title">Sato–Tate: semicircles from elliptic curves</div>
-      <div class="tc-goal">Frobenius traces $a_p(E)$ on a non-CM elliptic curve fill out the semicircle measure $\tfrac{2}{\pi}\sin^2\theta\,d\theta$ — proven via symmetric-power L-functions and potential modularity.</div>
-      <div class="tc-meta"><span class="tc-stops">5 stops</span> · ends at <span class="tc-end">Sato–Tate theorem</span></div>
-    </div>
-  </button>
+<div class="tour-cards" aria-label="All tours">
+  <a class="tour-card" data-color="cyan" data-tour="bsd-road" href="#bsd-road">
+    <span class="tc-num">1</span>
+    <span class="tc-body">
+      <span class="tc-title">The road to BSD</span>
+      <span class="tc-goal">Why is there a million-dollar prize for the claim that two whole numbers are equal?</span>
+      <span class="tc-meta">5 stops</span>
+    </span>
+  </a>
+  <a class="tour-card" data-color="yellow" data-tour="flt-proof" href="#flt-proof">
+    <span class="tc-num">2</span>
+    <span class="tc-body">
+      <span class="tc-title">How Fermat’s Last Theorem was proved</span>
+      <span class="tc-goal">How can an equation between $p$-th powers be decided by counting modular forms?</span>
+      <span class="tc-meta">5 stops</span>
+    </span>
+  </a>
+  <a class="tour-card" data-color="violet" data-tour="cohomology" href="#cohomology">
+    <span class="tc-num">3</span>
+    <span class="tc-body">
+      <span class="tc-title">What is cohomology?</span>
+      <span class="tc-goal">Why does one word name something in group theory, topology and arithmetic?</span>
+      <span class="tc-meta">5 stops</span>
+    </span>
+  </a>
+  <a class="tour-card" data-color="green" data-tour="sets-to-topoi" href="#sets-to-topoi">
+    <span class="tc-num">4</span>
+    <span class="tc-body">
+      <span class="tc-title">From naive sets to ∞-topoi</span>
+      <span class="tc-goal">What has to be kept of the idea of a set, if a set may vary over a space and equality may be replaced by a path?</span>
+      <span class="tc-meta">6 stops</span>
+    </span>
+  </a>
+  <a class="tour-card" data-color="pink" data-tour="sound-to-wavelets" href="#sound-to-wavelets">
+    <span class="tc-num">5</span>
+    <span class="tc-body">
+      <span class="tc-title">From sound to wavelets</span>
+      <span class="tc-goal">When is it wrong to split a signal into frequencies, and what should replace them?</span>
+      <span class="tc-meta">4 stops</span>
+    </span>
+  </a>
+  <a class="tour-card" data-color="blue" data-tour="local-global" href="#local-global">
+    <span class="tc-num">6</span>
+    <span class="tc-body">
+      <span class="tc-title">The local–global principle</span>
+      <span class="tc-goal">If an equation can be solved modulo every number and over the reals, can it be solved in rational numbers?</span>
+      <span class="tc-meta">5 stops</span>
+    </span>
+  </a>
+  <a class="tour-card" data-color="violet" data-tour="solvability-arc" href="#solvability-arc">
+    <span class="tc-num">7</span>
+    <span class="tc-body">
+      <span class="tc-title">Solvability across mathematics</span>
+      <span class="tc-goal">What do the formula for cubic equations and the shape of a space have in common?</span>
+      <span class="tc-meta">5 stops</span>
+    </span>
+  </a>
+  <a class="tour-card" data-color="green" data-tour="hodge-arc" href="#hodge-arc">
+    <span class="tc-num">8</span>
+    <span class="tc-body">
+      <span class="tc-title">What is Hodge theory?</span>
+      <span class="tc-goal">What does a complex structure know about a space that its topology does not say?</span>
+      <span class="tc-meta">5 stops</span>
+    </span>
+  </a>
+  <a class="tour-card" data-color="cyan" data-tour="langlands-arc" href="#langlands-arc">
+    <span class="tc-num">9</span>
+    <span class="tc-body">
+      <span class="tc-title">Langlands philosophy</span>
+      <span class="tc-goal">Why should symmetries of equations and harmonic analysis produce the same functions?</span>
+      <span class="tc-meta">5 stops</span>
+    </span>
+  </a>
+  <a class="tour-card" data-color="orange" data-tour="millennium-prizes" href="#millennium-prizes">
+    <span class="tc-num">10</span>
+    <span class="tc-body">
+      <span class="tc-title">The seven Millennium Prize Problems</span>
+      <span class="tc-goal">What do the seven problems ask, and which of them is solved?</span>
+      <span class="tc-meta">7 problems</span>
+    </span>
+  </a>
+  <a class="tour-card" data-color="cyan" data-tour="sato-tate" href="#sato-tate">
+    <span class="tc-num">11</span>
+    <span class="tc-body">
+      <span class="tc-title">Sato–Tate: semicircles from elliptic curves</span>
+      <span class="tc-goal">Count the points of one elliptic curve modulo many primes. How are the errors spread?</span>
+      <span class="tc-meta">5 stops</span>
+    </span>
+  </a>
+  <a class="tour-card" data-color="yellow" data-tour="one-triangle" href="#one-triangle">
+    <span class="tc-num">12</span>
+    <span class="tc-body">
+      <span class="tc-title">One triangle</span>
+      <span class="tc-goal">Follow a single triangle through four pages. Why does the boundary of a boundary vanish, and what does that have to do with integrals?</span>
+      <span class="tc-meta">4 stops</span>
+    </span>
+  </a>
 </div>
 
 <section class="tour" id="bsd-road" data-color="cyan">
 <h2>1. The road to BSD</h2>
-<p class="tour-goal">Goal: understand why a Clay-Millennium prize is offered for a single equality between an analytic order of vanishing and an algebraic rank.</p>
+<p class="tour-goal">Why is there a million-dollar prize for the claim that two whole numbers are equal?</p>
+<p class="tour-essay">The same story told at length, on one page: <a href="./capstone-bsd-story.html">The million-dollar zero</a>.</p>
 
 <ol class="tour">
   <li>
+    <span class="stop-title"><a href="./elliptic-curves.html#group">The group law on an elliptic curve</a></span>
     <span class="stop-section">Algebraic geometry</span>
-    <span class="stop-title"><a href="./elliptic-curves.html#group">Elliptic curves and the chord–tangent group law</a></span>
-    <p class="bridge">Start where every BSD discussion starts: a smooth Weierstrass cubic $E\colon y^2 = x^3 + ax + b$ over $\mathbb{Q}$, with the marvellous fact that its rational points form an abelian group under chord–tangent addition. The identity is the point at infinity; the inverse of $(x,y)$ is $(x,-y)$; and the sum of two points $P, Q$ is the third intersection of $\overline{PQ}$ with $E$, reflected through the $x$-axis. Mordell's theorem says $E(\mathbb{Q}) \cong \mathbb{Z}^r \oplus T$ with $T$ a finite torsion subgroup. The integer $r$ — the <em>rank</em> — is the algebraic side of BSD, and it has no known algorithm: producing a rank-$28$ generator is a hand-tuned hunt. To even formulate the conjecture we need an analytic shadow that we <em>can</em> compute: counting points modulo each prime $p$ and packaging the counts into a generating function.</p>
-    <div class="figure-row">
-      <div class="figure-card" data-c="cyan">
-        <div class="fc-portrait" aria-hidden="true">MO</div>
-        <div class="fc-body">
-          <div class="fc-name">Louis Mordell</div>
-          <div class="fc-dates">1888–1972</div>
-          <p class="fc-contrib">Proved (1922) that $E(\mathbb{Q})$ is finitely generated. The rank $r$ is the integer his theorem makes meaningful — and the integer BSD claims to predict.</p>
-        </div>
-      </div>
-      <div class="figure-card" data-c="cyan">
-        <div class="fc-portrait" aria-hidden="true">WL</div>
-        <div class="fc-body">
-          <div class="fc-name">André Weil</div>
-          <div class="fc-dates">1906–1998</div>
-          <p class="fc-contrib">Generalized Mordell's theorem to abelian varieties of any dimension; built the conceptual machinery (Weil conjectures, heights, zeta functions) underwriting most of modern arithmetic geometry.</p>
-        </div>
-      </div>
-    </div>
+    <p class="bridge">The rational points of $E$ form a group, and by Mordell’s theorem finitely many of them generate it. The number of independent points of infinite order is the <em>rank</em>. This is the first of the two whole numbers.</p>
   </li>
   <li>
+    <span class="stop-title"><a href="./modular-forms.html#forms">Modular forms</a></span>
     <span class="stop-section">Modular forms &amp; L-functions</span>
-    <span class="stop-title"><a href="./modular-forms.html#forms">Modular forms on the upper half-plane</a></span>
-    <p class="bridge">Before we can build the L-function of $E$, we need to meet the other side of the modularity coin: holomorphic functions on $\mathbb{H} = \{\tau : \Im\tau &gt; 0\}$ that transform predictably under $\mathrm{SL}_2(\mathbb{Z})$ (or a congruence subgroup like $\Gamma_0(N)$) and are bounded at the cusps. A weight-$2k$ modular form $f$ satisfies $f\bigl(\frac{a\tau+b}{c\tau+d}\bigr) = (c\tau+d)^{2k} f(\tau)$. The Fourier expansion $f(\tau) = \sum a_n q^n$ with $q = e^{2\pi i\tau}$ packages each form into an arithmetic sequence $(a_n)$. The space of forms of given weight and level is finite-dimensional and effectively computable — that's the miracle. That arithmetic sequence is what will eventually meet our point counts on $E$, but first we need to make sense of what an $L$-function <em>is</em> as an object in its own right.</p>
+    <p class="bridge">The second number comes from analysis. Modular forms look unrelated to $E$, but their Fourier coefficients are sequences of numbers, and two stops from now one of these sequences turns out to belong to the curve.</p>
   </li>
   <li>
+    <span class="stop-title"><a href="./L-functions.html#elliptic">The $L$-function of an elliptic curve</a></span>
     <span class="stop-section">Modular forms &amp; L-functions</span>
-    <span class="stop-title"><a href="./L-functions.html#elliptic">L-functions: $L(E,s)$ and $L(f,s)$</a></span>
-    <p class="bridge">An $L$-function is a Dirichlet series $\sum a_n n^{-s}$ with an Euler product $\prod_p L_p(s)^{-1}$ over primes — local data glued into a single complex-analytic object. For an elliptic curve $E/\mathbb{Q}$ with good reduction at $p$, the local factor is $L_p(s) = 1 - a_p(E) p^{-s} + p^{1-2s}$ where $a_p(E) = p + 1 - \#E(\mathbb{F}_p)$. For a Hecke eigenform $f$, the local factor is $L_p(s) = 1 - a_p(f) p^{-s} + p^{2k-1-2s}$. <em>Two completely different definitions, two completely different worlds.</em> The Hasse–Weil conjecture predicts that $L(E,s)$ analytically continues to all of $\mathbb{C}$ and satisfies a functional equation $s \leftrightarrow 2 - s$; the only way we know how to prove that for a general $E$ is to <em>identify</em> $L(E,s) = L(f,s)$ for some weight-$2$ newform $f$. That identification is the content of the next stop.</p>
+    <p class="bridge">Count the points of $E$ modulo each prime and multiply the counts into one function $L(E,s)$. The product converges only for $\Re s\gt \frac32$. The conjecture is about the point $s=1$, which lies outside.</p>
   </li>
   <li>
+    <span class="stop-title"><a href="./modularity-and-flt.html#modularity">Modularity</a></span>
     <span class="stop-section">Modular forms &amp; L-functions</span>
-    <span class="stop-title"><a href="./modularity-and-flt.html#modularity">Modularity: every elliptic curve over $\mathbb{Q}$ is a modular form</a></span>
-    <p class="bridge">The Modularity Theorem (Wiles, Taylor–Wiles, Breuil–Conrad–Diamond–Taylor) says exactly that: for every $E/\mathbb{Q}$ there is a weight-$2$ newform $f$ of level $N = $ conductor of $E$ such that $a_p(E) = a_p(f)$ for all primes. The conductor records the bad reduction of $E$ — small primes where the Weierstrass model goes singular — and it determines the level of $f$. Modularity is what gives $L(E,s)$ its <a href="./complex-analysis.html#analytic-continuation" data-auto-inline-link="1" data-concept-id="analytic-continuation" data-blurb="The identity theorem lets a holomorphic germ extend uniquely along paths; loops around branch points produce monodromy, and $\log z$ or $\sqrt z$ live naturally on a Riemann surface rather than $\mathbb{C}\setminus\{0\}$.">analytic continuation</a> and functional equation: both are <em>inherited</em> from the modular world, where the Mellin transform $L(f,s) = (2\pi)^s \Gamma(s)^{-1} \int_0^\infty f(it) t^{s-1}\,dt$ makes them automatic from the transformation law of $f$. With analytic continuation in hand, the order of vanishing $\mathrm{ord}_{s=1} L(E,s)$ is now a well-defined non-negative integer, called the <em>analytic rank</em>. Two integers, both attached to $E$, both meaningful — and the conjecture is that they're the same one.</p>
-    <div class="figure-row">
-      <div class="figure-card" data-c="cyan">
-        <div class="fc-portrait" aria-hidden="true">WI</div>
-        <div class="fc-body">
-          <div class="fc-name">Andrew Wiles</div>
-          <div class="fc-dates">b. 1953</div>
-          <p class="fc-contrib">Proved (1995) modularity for semistable elliptic curves, establishing Fermat's Last Theorem and the modular hypothesis BSD's framework rests on. Worked seven years in attic-secrecy at Princeton.</p>
-        </div>
-      </div>
-      <div class="figure-card" data-c="cyan">
-        <div class="fc-portrait" aria-hidden="true">TA</div>
-        <div class="fc-body">
-          <div class="fc-name">Richard Taylor</div>
-          <div class="fc-dates">b. 1962</div>
-          <p class="fc-contrib">Wiles's former student and co-author of the patching argument that closed the 1993 gap. Later (with Breuil–Conrad–Diamond) extended modularity to <em>all</em> elliptic curves over $\mathbb{Q}$.</p>
-        </div>
-      </div>
-    </div>
+    <p class="bridge">The counts of $E$ are the coefficients of a modular form. So $L(E,s)$ extends to all $s$, and its order of vanishing at $s=1$ is a whole number. This is the second number.</p>
   </li>
-  <li class="endpoint">
-    <span class="stop-section">Modular forms &amp; L-functions · capstone</span>
-    <span class="stop-title"><a href="./bsd.html#bsd-rank-equality">Birch &amp; Swinnerton-Dyer: analytic rank = algebraic rank</a></span>
-    <p class="bridge">The conjecture: $\mathrm{ord}_{s=1} L(E,s) = \mathrm{rank}\, E(\mathbb{Q})$. Equality of two integers, one defined by a Taylor expansion of a complex-analytic function and the other by counting independent rational points on a cubic curve. The refined version pins the <em>leading</em> Taylor coefficient to a product of period $\Omega_E$, regulator $R$, Tamagawa numbers $c_p$, torsion order $|E(\mathbb{Q})_{\mathrm{tors}}|^2$, and the order of the Tate–Shafarevich group $\Sha(E/\mathbb{Q})$ — five disparate quantities, four of them computable, $\Sha$ conjecturally finite. Known in rank $0$ and $1$ (Gross–Zagier–Kolyvagin); wide open in higher rank. Every step of this tour was a layer of scaffolding that even <em>states</em> the conjecture rigorously: without modularity, $L(E,s)$ has no value at $s=1$ to take an order of vanishing of.</p>
-    <div class="figure-row">
-      <div class="figure-card" data-c="cyan">
-        <div class="fc-portrait" aria-hidden="true">BI</div>
-        <div class="fc-body">
-          <div class="fc-name">Bryan Birch</div>
-          <div class="fc-dates">b. 1931</div>
-          <p class="fc-contrib">Co-formulator. Spent the early 1960s at Cambridge running EDSAC II computations on hundreds of elliptic curves — the empirical pattern in the resulting tables is the conjecture.</p>
-        </div>
-      </div>
-      <div class="figure-card" data-c="cyan">
-        <div class="fc-portrait" aria-hidden="true">SD</div>
-        <div class="fc-body">
-          <div class="fc-name">Peter Swinnerton-Dyer</div>
-          <div class="fc-dates">1927–2018</div>
-          <p class="fc-contrib">Co-formulator. The other half of the punch-card era partnership; later turned the experimental observation into the precise statement involving $L$-functions and ranks.</p>
-        </div>
-      </div>
-    </div>
-    <aside class="context" data-c="cyan">
-      <span class="ctx-label">Historical note</span>
-      The conjecture began as numerics. Birch and Swinnerton-Dyer fed elliptic curves into EDSAC II and watched the partial Euler products $\prod_{p \leq X}(N_p/p)$ — bigger when $E(\mathbb{Q})$ has high rank, smaller when not. They noticed the size of that product correlated with rank, then made the asymptotic precise. The Clay Mathematics Institute lists BSD as one of seven Millennium Prize Problems; only one (Poincaré) has been solved.
-    </aside>
+  <li>
+    <span class="stop-title"><a href="./bsd.html#bsd-rank-equality">Birch and Swinnerton-Dyer</a></span>
+    <span class="stop-section">Modular forms &amp; L-functions</span>
+    <p class="bridge">The conjecture says that the two numbers agree. It is known when the order of vanishing is $0$ or $1$, and open beyond that.</p>
   </li>
 </ol>
 
-<aside class="deep-dive" data-c="cyan">
-  <span class="dd-label">Deep dive →</span>
-  <span class="dd-body">Same arc as a single long-form essay: <a class="dd-link" href="./capstone-bsd-story.html">The BSD story — a million-dollar zero at $s=1$</a>.</span>
-</aside>
-
-<aside class="callback">
-  <div class="ttl">Diverges into</div>
-  <ul>
-    <li>Tour 2 (FLT proof) shares the modularity stop but pulls in deformation rings instead of $L$-values.</li>
-    <li>Tour 6 (local/global) shares the philosophy that arithmetic over $\mathbb{Q}$ is controlled by all completions $\mathbb{Q}_p$ and $\mathbb{R}$.</li>
-  </ul>
-</aside>
+<div class="tour-finish">
+<h3>A question to finish with</h3>
+<p>For $E\colon y^2=x^3-x$ it is known that $L(E,1)\ne0$. What does that say about the rational points of $E$?</p>
+<details><summary>Answer</summary><p>The order of vanishing is $0$, a case where the conjecture is proved. So the rank is $0$ and $E$ has only finitely many rational points. They are the point at infinity, $(0,0)$, $(1,0)$ and $(-1,0)$.</p></details>
+</div>
+<p class="tour-next">Next: <a href="#flt-proof">How Fermat’s Last Theorem was proved</a> or <a href="#local-global">The local–global principle</a>.</p>
 </section>
 
 <section class="tour" id="flt-proof" data-color="yellow">
-<h2>2. How Fermat's Last Theorem was proved</h2>
-<p class="tour-goal">Goal: trace the chain Frey curve → Ribet's level-lowering → Wiles's modularity → contradiction, the second-most-quoted proof in modern mathematics.</p>
+<h2>2. How Fermat’s Last Theorem was proved</h2>
+<p class="tour-goal">How can an equation between $p$-th powers be decided by counting modular forms?</p>
+<p class="tour-essay">The same story told at length, on one page: <a href="./capstone-flt-story.html">Three ideas, one proof</a>.</p>
 
 <ol class="tour">
   <li>
+    <span class="stop-title"><a href="./galois.html#solvable">Galois groups</a></span>
     <span class="stop-section">Number theory</span>
-    <span class="stop-title"><a href="./galois.html#solvable">Galois theory and solvable extensions</a></span>
-    <p class="bridge">The classical setting: a polynomial $f \in \mathbb{Q}[x]$ has a splitting field $L \supset \mathbb{Q}$, the Galois group $\Gal(L/\mathbb{Q})$ acts faithfully on the roots, and "solvable by radicals" translates to a structural condition — solvability of the group. FLT — does $a^p + b^p = c^p$ have nonzero integer solutions for prime $p \geq 3$? — looks like it should belong here, and for $300$ years people <em>tried</em> to settle it with cyclotomic Galois theory (Kummer's regular primes, Iwasawa towers, the Vandiver conjecture). The strategy that finally worked is wildly different: instead of factoring $a^p + b^p$ in a cyclotomic ring of integers, attach a geometric object — an elliptic curve — to a hypothetical solution and study the Galois <em>representations</em> coming from it. Galois theory survives, but it acts on étale cohomology rather than on roots of polynomials.</p>
-    <aside class="context" data-c="yellow">
-      <span class="ctx-label">1637 · Margin of Diophantus</span>
-      Pierre de Fermat penned the original claim in his copy of Diophantus's <em>Arithmetica</em>: <em>"Cubum autem in duos cubos, aut quadratoquadratum in duos quadratoquadratos … in infinitum ultra quadratum potestatem in duos eiusdem nominis fas est dividere; cuius rei demonstrationem mirabilem sane detexi. Hanc marginis exiguitas non caperet."</em>
-      <blockquote>I have discovered a truly marvellous proof of this, which this margin is too narrow to contain.<cite>— Fermat, c. 1637</cite></blockquote>
-      Whatever proof he thought he had, it cannot have used étale cohomology, deformation rings, or modular curves of level $2$. Most historians believe he found a flaw in his own argument and never crossed out the marginal note.
-    </aside>
+    <p class="bridge">For most of its history the problem was attacked by factoring $a^p+b^p$ in larger number systems. The proof that worked keeps the Galois group and changes what it acts on: points of a curve in place of roots of a polynomial.</p>
   </li>
   <li>
+    <span class="stop-title"><a href="./modular-forms.html#forms">Modular forms</a></span>
     <span class="stop-section">Modular forms &amp; L-functions</span>
-    <span class="stop-title"><a href="./modular-forms.html#forms">Modular forms and newforms of level $N$</a></span>
-    <p class="bridge">We need to know what we're hunting for. A weight-$2$ newform of level $N$ is a cusp form $f\colon \mathbb{H} \to \mathbb{C}$ transforming under $\Gamma_0(N) \subset \mathrm{SL}_2(\mathbb{Z})$ that doesn't come from a lower level $N' \mid N$ — a Hecke eigenform that's "primitive" at $N$. The space $S_2(\Gamma_0(N))$ of weight-$2$ cusp forms is finite-dimensional with dimension given by an explicit formula in terms of the genus of the modular curve $X_0(N)$ and the number of elliptic and cusp points. In particular $\dim S_2(\Gamma_0(2)) = 0$ — there are <em>no</em> nonzero cusp forms at all of level $2$, weight $2$. Hold onto that fact: it will be the wall the entire FLT argument crashes <a href="./modularity-and-flt.html#frey" data-auto-inline-link="1" data-concept-id="frey-curve" data-blurb="From a hypothetical solution $a^p + b^p = c^p$ to Fermat, Frey attaches $E_{a,b,c}: y^2 = x(x - a^p)(x + b^p)$. Its discriminant is $2^{-8}(abc)^{2p}$: a perfect $2p$-th power away from 2, which makes the curve semistable and forces very mild ramification.">the Frey curve</a> into. The strategy is to derive a newform of level $2$ from a hypothetical solution and let dimension zero do the work.</p>
+    <p class="bridge">This section treats the full modular group. The proof needs forms for the smaller groups $\Gamma_0(N)$, where $N$ is called the level. Keep one fact in mind: there is no nonzero cusp form of weight $2$ and level $2$.</p>
   </li>
   <li>
+    <span class="stop-title"><a href="./modular-curves.html#moduli">Modular curves</a></span>
     <span class="stop-section">Modular forms &amp; L-functions</span>
-    <span class="stop-title"><a href="./modular-curves.html#moduli">Modular curves $X_0(N)$ as moduli of elliptic curves</a></span>
-    <p class="bridge">Why do modular forms know about elliptic curves? Because $X_0(N) = \overline{\Gamma_0(N) \backslash \mathbb{H}}$ (compactified by adjoining cusps) is the <em>moduli space</em> of pairs $(E, C)$ with $E$ an elliptic curve and $C \subset E$ a cyclic subgroup of order $N$. Every elliptic curve $E/\mathbb{Q}$ of conductor $N$ corresponds to a $\mathbb{Q}$-point on $X_0(N)$, and weight-$2$ cusp forms are exactly holomorphic differentials on $X_0(N)$ — i.e. global sections of $\Omega^1_{X_0(N)}$. The Eichler–Shimura relations then attach to each Hecke eigenform $f$ an abelian variety quotient $A_f$ of the Jacobian $J_0(N) = \mathrm{Pic}^0(X_0(N))$, carrying a compatible system of $\ell$-adic Galois representations. Now the bridge is built: a modular form has a Galois representation, and a (suitable) elliptic curve has a Galois rep on its $\ell$-adic Tate module. <em>Modularity says these two representations are the same.</em></p>
+    <p class="bridge">A point of $Y_0(N)$ is an elliptic curve with a cyclic subgroup of order $N$. This is why forms of level $N$ know about elliptic curves at all.</p>
   </li>
   <li>
+    <span class="stop-title"><a href="./galois-representations.html#tate">The Tate module</a></span>
     <span class="stop-section">Number theory</span>
-    <span class="stop-title"><a href="./galois-representations.html#tate">Galois representations from the Tate module</a></span>
-    <p class="bridge">Given $E/\mathbb{Q}$ and a prime $\ell$, the $\ell$-adic Tate module $T_\ell E = \varprojlim E[\ell^n]$ carries a continuous action of $\Gal(\overline{\mathbb{Q}}/\mathbb{Q})$, giving a representation $\rho_{E,\ell}\colon G_\mathbb{Q} \to \mathrm{GL}_2(\mathbb{Z}_\ell)$. Reducing mod $\ell$ gives a residual representation $\bar\rho$ valued in $\mathrm{GL}_2(\mathbb{F}_\ell)$. Now Frey's idea, sharpened by Ribet: if $a^p + b^p = c^p$ with $p \geq 5$, the curve $E_{a,b,c}\colon y^2 = x(x-a^p)(x+b^p)$ has a residual representation $\bar\rho$ at $\ell = p$ which is unramified outside $2$ and $p$, finite at $p$, and absolutely irreducible. <em>Ribet's level-lowering theorem</em> then says: if $\bar\rho$ is modular of any level, it must be modular of level $2$.</p>
-    <div class="figure-row">
-      <div class="figure-card" data-c="yellow">
-        <div class="fc-portrait" aria-hidden="true">FR</div>
-        <div class="fc-body">
-          <div class="fc-name">Gerhard Frey</div>
-          <div class="fc-dates">b. 1944</div>
-          <p class="fc-contrib">Observed (1985) that a hypothetical solution $a^p + b^p = c^p$ would yield a semistable elliptic curve so unusual it could not exist if modularity held. The bridge from arithmetic to geometry.</p>
-        </div>
-      </div>
-      <div class="figure-card" data-c="yellow">
-        <div class="fc-portrait" aria-hidden="true">RI</div>
-        <div class="fc-body">
-          <div class="fc-name">Kenneth Ribet</div>
-          <div class="fc-dates">b. 1948</div>
-          <p class="fc-contrib">Proved (1986) the level-lowering theorem (Serre's $\varepsilon$-conjecture): if Frey's curve were modular, it would correspond to a weight-$2$ form of level $2$. None exist.</p>
-        </div>
-      </div>
-    </div>
+    <p class="bridge">The Galois group acts on the points of $E$ of order $\ell^n$. A modular form of weight $2$ gives an action of the same kind. Now a curve and a form can be compared: they match when their representations do.</p>
   </li>
-  <li class="endpoint">
-    <span class="stop-section">Modular forms &amp; L-functions · capstone</span>
-    <span class="stop-title"><a href="./modularity-and-flt.html#ribet">Ribet + Wiles ⇒ FLT</a></span>
-    <p class="bridge">Wiles (with Taylor) proves: every semistable elliptic curve over $\mathbb{Q}$ is modular, by way of the now-famous deformation-theoretic identity $R_\Sigma = T_\Sigma$ between a universal deformation ring and a Hecke algebra. The Frey curve $E_{a,b,c}$ is semistable when $p \geq 5$, so its associated $\bar\rho$ <em>is</em> modular by Wiles. Ribet says any modular $\bar\rho$ with the ramification properties of $\bar\rho_{E_{a,b,c}}$ must come from a level-$2$ newform. But $\dim S_2(\Gamma_0(2)) = 0$. Contradiction — so no Frey curve, hence no nontrivial solution to $a^p + b^p = c^p$ for $p \geq 5$. (The cases $p = 3, 4$ are classical Fermat–Euler.) The proof reduces a Diophantine question to an existence statement about modular forms of a particular level, then exhibits a vector space whose dimension you can <em>just compute</em> and find to be zero.</p>
-    <aside class="context" data-c="yellow">
-      <span class="ctx-label">May 1995 · Annals of Mathematics</span>
-      Wiles announced the proof at the Newton Institute in June 1993 to a hushed lecture hall — three boards of arithmetic ending in "and so we have proved Fermat's Last Theorem." A gap was discovered that fall in the Euler-system step. With Richard Taylor he repaired it through 1994. The final paper (with Taylor's sequel) ran 130 pages across two issues of <em>Annals of Mathematics</em>, vol. 142, May 1995. Fermat's marginal note had stood for $358$ years.
-    </aside>
+  <li>
+    <span class="stop-title"><a href="./modularity-and-flt.html#ribet">Level lowering and the contradiction</a></span>
+    <span class="stop-section">Modular forms &amp; L-functions</span>
+    <p class="bridge">A solution with prime exponent $p\ge5$ gives an elliptic curve, <a href="./modularity-and-flt.html#frey" data-auto-inline-link="1" data-concept-id="frey-curve" data-blurb="From a hypothetical solution $a^p + b^p = c^p$ to Fermat, Frey attaches $E_{a,b,c}: y^2 = x(x - a^p)(x + b^p)$. Its discriminant is $2^{-8}(abc)^{2p}$: a perfect $2p$-th power away from 2, which makes the curve semistable and forces very mild ramification.">the Frey curve</a>. By Wiles it comes from a modular form, and by Ribet from one of level $2$. There is none, so there is no solution.</p>
   </li>
 </ol>
 
-<aside class="deep-dive" data-c="yellow">
-  <span class="dd-label">Deep dive →</span>
-  <span class="dd-body">Same arc as a single long-form essay: <a class="dd-link" href="./capstone-flt-story.html">Three ideas, one proof — the FLT story</a>.</span>
-</aside>
-
-<aside class="callback">
-  <div class="ttl">Diverges into</div>
-  <ul>
-    <li>Tour 1 (BSD road) follows the modularity link in the other direction — modularity is what makes $L(E,s)$ analytically tractable.</li>
-    <li>The Wiles step itself rests on deformation theory and Galois cohomology — see <a href="./modularity-and-flt.html#deformation">Deformation rings and $R = T$</a>.</li>
-  </ul>
-</aside>
+<div class="tour-finish">
+<h3>A question to finish with</h3>
+<p>Suppose there were exactly one cusp form of weight $2$ and level $2$, up to scaling. Which step of the argument would break?</p>
+<details><summary>Answer</summary><p>Only the last one. The Frey curve would still be modular, and its representation would still come from level $2$. But now a form is waiting there, so there is no contradiction, and more would have to be known about that form.</p></details>
+</div>
+<p class="tour-next">Next: <a href="#bsd-road">The road to BSD</a> or <a href="#langlands-arc">Langlands philosophy</a>.</p>
 </section>
 
 <section class="tour" id="cohomology" data-color="violet">
 <h2>3. What is cohomology?</h2>
-<p class="tour-goal">Goal: see "cohomology" as one idea — the systematic measurement of obstructions — wearing five very different costumes.</p>
+<p class="tour-goal">Why does one word name something in group theory, topology and arithmetic?</p>
+<p class="tour-essay">The same story told at length, on one page: <a href="./capstone-cohomology-story.html">What is cohomology?</a>.</p>
 
 <ol class="tour">
   <li>
+    <span class="stop-title"><a href="./group-cohomology.html#h2">Extensions of groups</a></span>
     <span class="stop-section">Algebra &amp; homological</span>
-    <span class="stop-title"><a href="./group-cohomology.html#h2">Group cohomology and $H^2$ as central extensions</a></span>
-    <p class="bridge">The cleanest first sighting of cohomology. Given a group $G$ and a $G$-module $M$, the bar cochain complex $C^n(G, M) = \mathrm{Hom}_{\mathsf{Set}}(G^n, M)$ with differential $(d\varphi)(g_0, \ldots, g_n) = g_0 \varphi(g_1, \ldots, g_n) - \varphi(g_0 g_1, g_2, \ldots, g_n) + \cdots$ has cohomology $H^n(G, M)$. The interpretations are concrete: $H^0(G,M) = M^G$ is invariants, $H^1$ classifies crossed homomorphisms (derivations) modulo principal ones — Galois-cohomologically, this is torsors for $M$. $H^2$ classifies central extensions $1 \to M \to \tilde G \to G \to 1$ up to equivalence. <em>Cohomology measures things that almost split but don't.</em> Hold onto that phrase — it survives every change of context in this tour, even when "split" turns into "is locally trivial" or "lifts to characteristic zero."</p>
-    <div class="figure-row">
-      <div class="figure-card" data-c="violet">
-        <div class="fc-portrait" aria-hidden="true">EI</div>
-        <div class="fc-body">
-          <div class="fc-name">Samuel Eilenberg</div>
-          <div class="fc-dates">1913–1998</div>
-          <p class="fc-contrib">Co-invented (with Mac Lane) group cohomology in the 1940s and the bar resolution that computes it. Later co-founded category theory and homological algebra wholesale.</p>
-        </div>
-      </div>
-      <div class="figure-card" data-c="violet">
-        <div class="fc-portrait" aria-hidden="true">ML</div>
-        <div class="fc-body">
-          <div class="fc-name">Saunders Mac Lane</div>
-          <div class="fc-dates">1909–2005</div>
-          <p class="fc-contrib">Eilenberg's collaborator. The Eilenberg–Mac Lane spaces $K(G,n)$ are the topological avatars of $H^n(-,G)$ — the unification of group cohomology and topology in one geometric package.</p>
-        </div>
-      </div>
-    </div>
+    <p class="bridge">Build a group $E$ from $A$ and $G$. The ways to do it are listed by $H^2(G,A)$, and the class is $0$ exactly when $E$ has a subgroup that maps isomorphically onto $G$. A nonzero class is an obstruction.</p>
   </li>
   <li>
+    <span class="stop-title"><a href="./algebraic-topology.html#homology">Homology of a space</a></span>
     <span class="stop-section">Geometry &amp; topology</span>
-    <span class="stop-title"><a href="./algebraic-topology.html#homology">Singular homology and cohomology of a space</a></span>
-    <p class="bridge">Same idea, geometric incarnation: assign to a space $X$ the chain complex of singular simplices $C_n(X) = \mathbb{Z}\langle \sigma\colon \Delta^n \to X\rangle$ with boundary $\partial\sigma = \sum (-1)^i \sigma|_{\text{face}_i}$, and dualize to get cochains. $H^n(X; \mathbb{Z})$ is a topological invariant — homotopy-invariant, functorial in $X$, computable from a CW structure or a Mayer–Vietoris cover. Now the obstructions are <em>topological</em>: $H^1(S^1) = \mathbb{Z}$ detects the loop that can't be contracted; $H^2(S^2) = \mathbb{Z}$ detects the sphere that can't be filled. Künneth, <a href="./cohomology-and-duality.html#poincare-duality" data-auto-inline-link="1" data-concept-id="cd-poincare-duality" data-blurb="For a closed oriented $n$-manifold $M$, the cap product with the fundamental class $[M]\in H_n(M)$ is an isomorphism $H^k(M)\cong H_{n-k}(M)$. Lefschetz duality handles the case with boundary. Worked example: a genus-$g$ surface has $b_0=b_2=1$, $b_1=2g$.">Poincaré duality</a>, and the cup product $\smile\colon H^p \otimes H^q \to H^{p+q}$ turn this into a genuine graded-commutative ring, not just a graded abelian group. The same complex pattern $\partial^2 = 0$ as group cohomology, the same "obstruction" intuition, but the underlying combinatorics now records geometric content.</p>
+    <p class="bridge">Here the chains are triangles and the obstruction is a hole: a cycle that bounds nothing. The rule that makes it work is $\partial\partial=0$, the same rule as in the group case. Dualising gives cohomology.</p>
   </li>
   <li>
+    <span class="stop-title"><a href="./sheaf-cohomology.html#cech">Čech cohomology of a sheaf</a></span>
     <span class="stop-section">Algebraic geometry</span>
-    <span class="stop-title"><a href="./sheaf-cohomology.html#cech">Sheaf cohomology via Čech and derived functors</a></span>
-    <p class="bridge">For coherent sheaves on a scheme, "global sections" $H^0(X, \mathcal{F}) = \Gamma(X, \mathcal{F})$ is the friendly part; the obstruction to lifting local sections to global sections lives in the higher right-derived functors $H^i(X, \mathcal{F}) = R^i\Gamma(X, \mathcal{F})$. Concretely you compute by Čech cohomology over an affine cover $\mathfrak{U} = \{U_\alpha\}$: alternating sums on $\check{C}^p(\mathfrak{U}, \mathcal{F}) = \prod \mathcal{F}(U_{\alpha_0\cdots\alpha_p})$. This is where geometry meets homological algebra. The cohomology of line bundles on $\mathbb{P}^n$, computable from the <a href="./commutative-algebra.html#koszul-complex" data-auto-inline-link="1" data-concept-id="koszul-complex-ca" data-blurb="Built from the exterior algebra of $R^n$ with differential $e_i \mapsto a_i$. Acyclic iff $(a_1,\ldots,a_n)$ is a regular sequence — turning the depth/regularity dichotomy into a homological certificate.">Koszul complex</a>, controls everything downstream — Riemann–Roch on a curve, Serre duality $H^i(X, \mathcal{F}) \cong H^{n-i}(X, \mathcal{F}^\vee \otimes \omega_X)^\vee$, the entire dictionary between projective varieties and graded modules. <em>Same complex pattern, but the "module" is now a sheaf and the "group" is now an open cover.</em></p>
+    <p class="bridge">Cover a space by open sets and solve a problem on each. The solutions may disagree on the overlaps. $H^1$ measures whether the disagreement can be removed.</p>
   </li>
   <li>
+    <span class="stop-title"><a href="./algebraic-de-rham-cohomology.html#comparison-betti">Algebraic de Rham cohomology</a></span>
     <span class="stop-section">Algebraic geometry</span>
-    <span class="stop-title"><a href="./algebraic-de-rham-cohomology.html#comparison-betti">Algebraic de Rham cohomology and the Hodge filtration</a></span>
-    <p class="bridge">Replace the sheaf $\mathcal{F}$ by the de Rham <em>complex</em> $\Omega^\bullet_{X/k} = (\mathcal{O}_X \to \Omega^1_{X/k} \to \Omega^2_{X/k} \to \cdots)$ of algebraic Kähler differential forms with the <a href="./differential-forms.html#d" data-auto-inline-link="1" data-concept-id="exterior-derivative" data-blurb="The exterior derivative $d$ extends gradient/curl/divergence and satisfies $d^2=0$.">exterior derivative</a> $d$, and take hypercohomology: $H^*_{\mathrm{dR}}(X/k) = \mathbb{H}^*(X, \Omega^\bullet_{X/k})$. Over $\mathbb{C}$ this matches singular cohomology with $\mathbb{C}$ coefficients (Grothendieck's comparison theorem), but it's defined purely algebraically — no transcendental input, no choice of metric. The Hodge filtration $F^p H^*_{\mathrm{dR}}$ comes from the "stupid" filtration $\sigma^{\geq p}$ on $\Omega^\bullet$ and gives the Hodge-to-de Rham spectral sequence. For smooth projective $X$ over $\mathbb{C}$, this degenerates at $E_1$ and yields the Hodge decomposition $H^n(X, \mathbb{C}) = \bigoplus_{p+q=n} H^q(X, \Omega^p)$. Now we have an algebraic invariant that recovers a topological one — and a finer structure besides.</p>
+    <p class="bridge">Algebraic differential forms, with no limits or paths, give the same cohomology over $\mathbb{C}$ as the topology of the variety. So cohomology can be defined by algebra alone.</p>
   </li>
-  <li class="endpoint">
-    <span class="stop-section">Algebraic geometry · capstone</span>
-    <span class="stop-title"><a href="./etale-cohomology.html#weil">Étale cohomology and the Weil conjectures</a></span>
-    <p class="bridge">In characteristic $p$ there's no ambient $\mathbb{C}$ to compare to, and Zariski-open covers are too coarse to see torsion phenomena like $\ell$-th roots of unity (any constant sheaf $\underline{\mathbb{Z}/\ell}$ is acyclic on an irreducible variety). Grothendieck's solution: replace "open cover" by "étale cover" — a flat unramified cover, the algebraic analogue of a local homeomorphism — and define $H^i_{\mathrm{\acute{e}t}}(X, \mathbb{Z}_\ell)$ via the same derived-functor pattern on the new site. The payoff is enormous. Étale cohomology is a Weil cohomology theory for varieties over $\mathbb{F}_q$: a Lefschetz fixed-point formula computes $\#X(\mathbb{F}_{q^n})$ as alternating Frobenius traces, and Deligne's Riemann hypothesis pins the eigenvalues to absolute value $q^{i/2}$. <em>Cohomology was the obstruction-counting machine the whole time; étale cohomology is what happens when you're allowed to count obstructions in a Galois-equivariant way.</em></p>
-    <div class="figure-row">
-      <div class="figure-card" data-c="violet">
-        <div class="fc-portrait" aria-hidden="true">GR</div>
-        <div class="fc-body">
-          <div class="fc-name">Alexander Grothendieck</div>
-          <div class="fc-dates">1928–2014</div>
-          <p class="fc-contrib">Reformulated algebraic geometry around schemes, sites, and topoi; invented étale cohomology to attack the Weil conjectures. Step-by-step recoverer of the entire subject in the seminars at IHÉS, 1958–1970.</p>
-        </div>
-      </div>
-      <div class="figure-card" data-c="violet">
-        <div class="fc-portrait" aria-hidden="true">DE</div>
-        <div class="fc-body">
-          <div class="fc-name">Pierre Deligne</div>
-          <div class="fc-dates">b. 1944</div>
-          <p class="fc-contrib">Grothendieck's student. Proved the last and deepest of the Weil conjectures (1973) — the Riemann hypothesis for varieties over finite fields — pinning Frobenius eigenvalues to $|q^{i/2}|$.</p>
-        </div>
-      </div>
-      <div class="figure-card" data-c="violet">
-        <div class="fc-portrait" aria-hidden="true">PO</div>
-        <div class="fc-body">
-          <div class="fc-name">Henri Poincaré</div>
-          <div class="fc-dates">1854–1912</div>
-          <p class="fc-contrib">Founded algebraic topology in <em>Analysis Situs</em> (1895) — the first cohomology of a space, and the first articulation that "shape" can be a homological invariant.</p>
-        </div>
-      </div>
-    </div>
-    <aside class="context" data-c="violet">
-      <span class="ctx-label">Grothendieck on cohomology</span>
-      <blockquote>The introduction of the cipher 0 or the group concept was general nonsense too, and mathematics was more or less stagnating for thousands of years because nobody was around to take such childish steps.<cite>— Alexander Grothendieck, letter to Ronald Brown, 1983</cite></blockquote>
-    </aside>
+  <li>
+    <span class="stop-title"><a href="./etale-cohomology.html#weil">Étale cohomology</a></span>
+    <span class="stop-section">Algebraic geometry</span>
+    <p class="bridge">Over a finite field there is no topology of the usual kind. With a wider notion of open cover, cohomology returns, and the Frobenius map acts on it. The traces of Frobenius count the points of the variety.</p>
   </li>
 </ol>
 
-<aside class="deep-dive" data-c="violet">
-  <span class="dd-label">Deep dive →</span>
-  <span class="dd-body">Same arc as a single long-form essay: <a class="dd-link" href="./capstone-cohomology-story.html">What is cohomology? — five incarnations of one machine</a>.</span>
-</aside>
-
-<aside class="callback">
-  <div class="ttl">Diverges into</div>
-  <ul>
-    <li>Tour 4 (sets → ∞-topoi) reaches sheaf cohomology from the "site / topos" direction instead of the derived-functor direction.</li>
-    <li>The étale cohomology stop powers Tour 2 — Galois representations <em>are</em> étale cohomology of varieties.</li>
-  </ul>
-</aside>
+<div class="tour-finish">
+<h3>A question to finish with</h3>
+<p>On $\mathbb{C}\setminus\{0\}$ the function $\log z$ exists near every point, but not on the whole. Which cohomology group holds the obstruction, and what is the class?</p>
+<details><summary>Answer</summary><p>On overlaps, local logarithms differ by $2\pi i$ times integers. These integers form a Čech cocycle, whose class generates $H^1(\mathbb{C}\setminus\{0\},\mathbb{Z})=\mathbb{Z}$. It is not $0$, because the logarithm grows by $2\pi i$ along a loop round $0$.</p></details>
+</div>
+<p class="tour-next">Next: <a href="#hodge-arc">What is Hodge theory?</a> or <a href="#sets-to-topoi">From naive sets to ∞-topoi</a>.</p>
 </section>
 
 <section class="tour" id="sets-to-topoi" data-color="green">
 <h2>4. From naive sets to ∞-topoi</h2>
-<p class="tour-goal">Goal: walk from the membership relation $\in$ to the categorical universes that house all of derived algebraic geometry, in six honest steps.</p>
+<p class="tour-goal">What has to be kept of the idea of a set, if a set may vary over a space and equality may be replaced by a path?</p>
+<p class="tour-essay">The same story told at length, on one page: <a href="./capstone-sets-to-topoi-story.html">From naive sets to ∞-topoi</a>.</p>
 
 <ol class="tour">
   <li>
+    <span class="stop-title"><a href="./naive-set-theory.html#sets">Sets and functions</a></span>
     <span class="stop-section">Logic &amp; foundations</span>
-    <span class="stop-title"><a href="./naive-set-theory.html#sets">Sets, functions, products, and equivalence relations</a></span>
-    <p class="bridge">Begin where every working mathematician begins: a set is a "collection of elements" and a function $f\colon A \to B$ is a rule sending each element of $A$ to one in $B$. Cartesian products $A \times B$, disjoint unions $A \sqcup B$, equivalence classes $A/\!\sim$, function spaces $B^A$ — the four constructions you actually use a hundred times a day. The catch: in this naive picture, the operations are all about <em>elements</em>, and the moment you ask "what's the universal property of a product?" — i.e., the moment you describe $A \times B$ as the unique object equipped with projections $\pi_A, \pi_B$ such that any pair $(f, g)$ factors uniquely through it — you've left set theory and entered category theory. The leap from "membership" to "universal property" is the entire conceptual jump this tour follows up.</p>
+    <p class="bridge">Start with elements. As you read, notice which facts about a set could be said with functions alone. A one-point set, for instance, is a set with exactly one function into it from every set.</p>
   </li>
   <li>
+    <span class="stop-title"><a href="./category-theory.html#yoneda">The Yoneda lemma</a></span>
     <span class="stop-section">Algebra &amp; homological</span>
-    <span class="stop-title"><a href="./category-theory.html#yoneda">Categories, functors, Yoneda</a></span>
-    <p class="bridge">A category is what you get when you keep track of <em>arrows between things</em> rather than elements within things. Sets and functions, groups and homomorphisms, <a href="./point-set-topology.html#open" data-auto-inline-link="1" data-concept-id="open-sets" data-blurb="A topology as a family of open sets closed under arbitrary unions and finite intersections; bases, subspace and product topologies.">topological spaces</a> and continuous maps — all categories. A functor preserves the arrow structure; a natural transformation is an arrow between functors. The whole subject is the disciplined unfolding of these three definitions. Yoneda's lemma is the punchline: an object $X$ is completely determined by the functor $\Hom(-, X)$, i.e. by the pattern of arrows into it from every other object. The functor $X \mapsto \Hom(-,X)$ embeds $\mathcal{C}$ fully faithfully into the functor category $[\mathcal{C}^{\mathrm{op}}, \mathsf{Set}]$. This is the philosophical lever that makes the rest of the tour possible — every later "topos" will be a category of sheaves, i.e. a particular kind of functor category, and Yoneda is what makes that reduction bite.</p>
-    <div class="figure-row">
-      <div class="figure-card" data-c="green">
-        <div class="fc-portrait" aria-hidden="true">CA</div>
-        <div class="fc-body">
-          <div class="fc-name">Georg Cantor</div>
-          <div class="fc-dates">1845–1918</div>
-          <p class="fc-contrib">Invented set theory, transfinite ordinals, and the diagonal argument. Settled the question of comparing infinities; founded the basis from which every later abstraction in this tour starts.</p>
-        </div>
-      </div>
-      <div class="figure-card" data-c="green">
-        <div class="fc-portrait" aria-hidden="true">YO</div>
-        <div class="fc-body">
-          <div class="fc-name">Nobuo Yoneda</div>
-          <div class="fc-dates">1930–1996</div>
-          <p class="fc-contrib">Gave the lemma that bears his name (told to Mac Lane at the Gare du Nord, 1954): an object is determined by the functor of arrows <em>into</em> it. The conceptual gateway from sets to higher-categorical thinking.</p>
-        </div>
-      </div>
-    </div>
+    <p class="bridge">A category keeps the arrows and forgets the elements. <a href="./category-theory.html#yoneda-deep" data-auto-inline-link="1" data-concept-id="yoneda-lemma" data-blurb="$\mathrm{Nat}(h_A,F)\cong F(A)$: every natural transformation out of a representable is pinned by a single element, and every object is determined by its functor of points.">The Yoneda lemma</a> says that nothing is lost: an object is determined, up to isomorphism, by the arrows into it.</p>
   </li>
   <li>
+    <span class="stop-title"><a href="./elementary-topos-theory.html#subobject-classifier">The subobject classifier</a></span>
     <span class="stop-section">Higher categories &amp; toposes</span>
-    <span class="stop-title"><a href="./elementary-topos-theory.html#subobject-classifier">Elementary toposes and the subobject classifier</a></span>
-    <p class="bridge">An elementary topos is a category that "behaves like $\mathsf{Set}$": finite limits, exponentials $B^A$ (right adjoint to $-\times A$), and a subobject classifier $\Omega$ playing the role of $\{\mathrm{true}, \mathrm{false}\}$ — i.e. an object with a universal monomorphism $\mathrm{true}\colon 1 \to \Omega$ such that every monomorphism is a unique pullback of it. The slogan: a topos is a place where you can do mathematics. Sheaves on a topological space form a topos $\mathrm{Sh}(X)$; the topos of $G$-sets $[\mathcal{B}G, \mathsf{Set}]$ is another; the effective topos encodes computability. The internal logic is intuitionistic — excluded middle is not free, since $\Omega$ has more truth values than $\{0,1\}$ — and that's a feature: it lets you reason about <em>variation</em> as if it were membership. The forced-set-theoretic models of Cohen, viewed correctly, are toposes too.</p>
+    <p class="bridge">Which categories behave like the category of sets? One key property is an object $\Omega$ of truth values, so that subobjects of $X$ are the same as maps $X\to\Omega$. In a topos $\Omega$ may have more than two values.</p>
   </li>
   <li>
+    <span class="stop-title"><a href="./simplicial-sets-and-nerve.html#nerve-of-category">The nerve of a category</a></span>
     <span class="stop-section">Higher categories &amp; toposes</span>
-    <span class="stop-title"><a href="./simplicial-sets-and-nerve.html#nerve-of-category">Simplicial sets and the nerve of a category</a></span>
-    <p class="bridge">To go higher we need a combinatorial model of "category up to coherent homotopy." Simplicial sets are presheaves on the simplex category $\Delta$ (objects $[n] = \{0 &lt; 1 &lt; \cdots &lt; n\}$, morphisms order-preserving maps) — combinatorial gadgets that simultaneously model topological spaces (via geometric realization $|\cdot|\colon \mathsf{sSet} \to \mathsf{Top}$, a Quillen equivalence) and small categories (via the nerve $N(\mathcal{C})$). The point: $N(\mathcal{C})_n$ is the set of length-$n$ composable chains of arrows in $\mathcal{C}$; degeneracies insert identities; faces compose adjacent arrows or drop endpoints. So a category <em>is</em> a particular kind of simplicial set — one in which every "inner horn" $\Lambda^n_k$ ($0 &lt; k &lt; n$) admits a <em>unique</em> filler. Relax "unique" into "exists" and you get the next stop.</p>
+    <p class="bridge">Now replace equality by paths. The nerve turns a category into a combinatorial shape, with a triangle for each composition. In this shape a composite is a way to fill in a horn, and there is exactly one.</p>
   </li>
   <li>
+    <span class="stop-title"><a href="./infinity-categories.html#quasi-category">Quasi-categories</a></span>
     <span class="stop-section">Higher categories &amp; toposes</span>
-    <span class="stop-title"><a href="./infinity-categories.html#quasi-category">$\infty$-categories as quasi-categories</a></span>
-    <p class="bridge">A quasi-category is a simplicial set in which every <em>inner horn</em> $\Lambda^n_k$ ($0 &lt; k &lt; n$) admits a filler — but not necessarily a unique one. The fillers play the role of "compositions defined up to coherent homotopy" — there's no chosen composite of $f$ and $g$, just a contractible space of choices. This is enough to do all of category theory: Joyal and Lurie show that limits, colimits, adjunctions, <a href="./category-theory.html#kan" data-auto-inline-link="1" data-concept-id="kan-extensions" data-blurb="Left and right Kan extensions along a functor extend structure as freely (or cofreely) as possible; Mac Lane&#39;s aphorism ‘all concepts are Kan extensions’ is literally true.">Kan extensions</a>, and <a href="./category-theory.html#yoneda-deep" data-auto-inline-link="1" data-concept-id="yoneda-lemma" data-blurb="$\mathrm{Nat}(h_A,F)\cong F(A)$: every natural transformation out of a representable is pinned by a single element, and every object is determined by its functor of points.">the Yoneda lemma</a> all generalize. The whole point is that "homotopy types" — the $\infty$-groupoid version of sets — replace "sets" as the basic kind of mapping space. What was $\Hom(X,Y) \in \mathsf{Set}$ becomes $\mathrm{Map}(X,Y) \in \mathcal{S}$, the $\infty$-category of spaces. Mathematics with mapping spaces in $\mathcal{S}$ is called higher category theory.</p>
+    <p class="bridge">Ask only that the filler exists, not that it is unique. Composition is then defined up to homotopy, and spaces of maps take the place of sets of maps.</p>
   </li>
-  <li class="endpoint">
-    <span class="stop-section">Higher categories &amp; toposes · capstone</span>
-    <span class="stop-title"><a href="./infinity-topoi.html#infty-topos-definition">$\infty$-topoi and Lurie's higher topos theory</a></span>
-    <p class="bridge">An $\infty$-topos is an accessible left-exact localization of the presheaf $\infty$-category $\mathcal{P}(C) = \mathrm{Fun}(C^{\mathrm{op}}, \mathcal{S})$, where $\mathcal{S}$ is the $\infty$-category of spaces. The $\infty$-Giraud axioms characterize them intrinsically: small colimits exist, are universal, sums are disjoint, and groupoid objects are effective. Their internal logic is homotopy type theory (Voevodsky's univalence axiom is the topos-theoretic statement that equivalence equals identity in the universe). Their geometric examples — the étale, pro-étale, fppf $\infty$-topoi of a scheme — are the natural home of derived algebraic geometry, where descent for sheaves of spectra is automatic and cohomology is just hom. We started by asking what a set was; we end with the universe in which every modern descent and gluing statement becomes a one-line triviality.</p>
-    <div class="figure-row">
-      <div class="figure-card" data-c="green">
-        <div class="fc-portrait" aria-hidden="true">LA</div>
-        <div class="fc-body">
-          <div class="fc-name">F. William Lawvere</div>
-          <div class="fc-dates">1937–2023</div>
-          <p class="fc-contrib">Reformulated set theory categorically (ETCS, 1964) and, with Tierney, defined the elementary topos. The first to insist that mathematics is best founded on functions and arrows, not membership.</p>
-        </div>
-      </div>
-      <div class="figure-card" data-c="green">
-        <div class="fc-portrait" aria-hidden="true">JO</div>
-        <div class="fc-body">
-          <div class="fc-name">André Joyal</div>
-          <div class="fc-dates">b. 1943</div>
-          <p class="fc-contrib">Introduced quasi-categories as the working model of $\infty$-categories (1980s) and proved the existence of their model structure. Without his "fillers without uniqueness" trick the next stop wouldn't exist.</p>
-        </div>
-      </div>
-      <div class="figure-card" data-c="green">
-        <div class="fc-portrait" aria-hidden="true">LU</div>
-        <div class="fc-body">
-          <div class="fc-name">Jacob Lurie</div>
-          <div class="fc-dates">b. 1977</div>
-          <p class="fc-contrib">Wrote the 940-page <em>Higher Topos Theory</em> (2009), turning Joyal's machinery into the operating system of derived algebraic geometry. The endpoint of this tour <em>is</em> chapter 6 of his book.</p>
-        </div>
-      </div>
-    </div>
+  <li>
+    <span class="stop-title"><a href="./infinity-topoi.html#infty-topos-definition">∞-topoi</a></span>
+    <span class="stop-section">Higher categories &amp; toposes</span>
+    <p class="bridge">Put the two threads together: a topos built from spaces instead of sets. Its definition copies the way sheaves are cut out of presheaves.</p>
   </li>
 </ol>
 
-<aside class="deep-dive" data-c="green">
-  <span class="dd-label">Deep dive →</span>
-  <span class="dd-body">Same arc as a single long-form essay: <a class="dd-link" href="./capstone-sets-to-topoi-story.html">From naive sets to ∞-topoi</a>.</span>
-</aside>
-
-<aside class="callback">
-  <div class="ttl">Diverges into</div>
-  <ul>
-    <li>Tour 3 (cohomology) intersects this tour at the sheaf step — the étale topos is where étale cohomology lives.</li>
-    <li>Internal logic / homotopy type theory is its own thread — see <a href="./type-theory-and-hott.html">type theory and HoTT</a>.</li>
-  </ul>
-</aside>
+<div class="tour-finish">
+<h3>A question to finish with</h3>
+<p>In the nerve of a category every inner horn has exactly one filler. For which categories do the outer horns have fillers too?</p>
+<details><summary>Answer</summary><p>For groupoids, the categories in which every arrow is invertible. Filling an outer horn with two edges means solving $h=g\circ f$ for $f$ or for $g$. If this is always possible, take $h$ an identity: every arrow has an inverse. If all inverses exist, the higher outer horns can be filled as well.</p></details>
+</div>
+<p class="tour-next">Next: <a href="#cohomology">What is cohomology?</a> or <a href="#solvability-arc">Solvability across mathematics</a>.</p>
 </section>
 
 <section class="tour" id="sound-to-wavelets" data-color="pink">
 <h2>5. From sound to wavelets</h2>
-<p class="tour-goal">Goal: understand why decomposing a signal into frequencies is sometimes the wrong thing to do, and what to use instead.</p>
+<p class="tour-goal">When is it wrong to split a signal into frequencies, and what should replace them?</p>
+<p class="tour-essay">The same story told at length, on one page: <a href="./capstone-sound-to-wavelets-story.html">From sound to wavelets</a>.</p>
 
 <ol class="tour">
   <li>
+    <span class="stop-title"><a href="./harmonic-analysis-fourier.html#fourier-transform">The Fourier transform</a></span>
     <span class="stop-section">Analysis</span>
-    <span class="stop-title"><a href="./harmonic-analysis-fourier.html#fourier-transform">Fourier series and the Fourier transform</a></span>
-    <p class="bridge">A periodic signal is a sum of sines and cosines (Fourier series); an aperiodic signal on $\mathbb{R}$ is an integral over a continuum of frequencies. The Fourier transform $\hat f(\xi) = \int_{\mathbb{R}^n} f(x) e^{-2\pi i x\cdot\xi}\,dx$ exchanges convolution $f * g$ for multiplication $\hat f \cdot \hat g$, derivative $\partial_j$ for multiplication by $2\pi i \xi_j$, translation for modulation, and the Gaussian for the Gaussian. It's the right basis for any system whose dynamics commute with translation — the heat equation, the wave equation, the Laplacian on $\mathbb{R}^n$, anything diagonalized by plane waves $e^{2\pi i x\cdot\xi}$. Two limitations show up immediately: Fourier doesn't see <em>where</em> a feature lives in time (only its frequency content), and many functions of physical interest — $\delta$, the constant $1$, $H(x)$ — aren't even integrable. The next stop fixes the second problem.</p>
-    <div class="figure-row">
-      <div class="figure-card" data-c="pink">
-        <div class="fc-portrait" aria-hidden="true">FO</div>
-        <div class="fc-body">
-          <div class="fc-name">Joseph Fourier</div>
-          <div class="fc-dates">1768–1830</div>
-          <p class="fc-contrib">Wrote <em>Théorie analytique de la chaleur</em> (1822). Modeled heat propagation by writing temperature as $\sum a_n \cos(n\pi x/L)$ — a step the establishment derided as not-quite-rigorous, and that founded an entire branch of analysis.</p>
-        </div>
-      </div>
-    </div>
-    <aside class="context" data-c="pink">
-      <span class="ctx-label">1822 · An idea ahead of its rigour</span>
-      <blockquote>The deep study of nature is the most fertile source of mathematical discoveries.<cite>— Fourier, preface to <em>Théorie analytique de la chaleur</em></cite></blockquote>
-      Lagrange found the series convergence claim "unrigorous." Cauchy and Dirichlet later supplied the technical foundations. Schwartz's distributions (next stop) finally gave Fourier a setting where every claim he wrote down is true.
-    </aside>
+    <p class="bridge">Frequencies are the right coordinates for whatever does not care where the origin is. The price is seen in the figure: a narrow $f$ has a wide $\hat f$. The transform says which frequencies occur, not when.</p>
   </li>
   <li>
+    <span class="stop-title"><a href="./sobolev-spaces-distributions.html#weak-derivative">Weak derivatives</a></span>
     <span class="stop-section">Analysis</span>
-    <span class="stop-title"><a href="./sobolev-spaces-distributions.html#weak-derivative">Distributions and weak derivatives</a></span>
-    <p class="bridge">Fourier needs a function class roomy enough to hold $\delta$, the constant function $1$, plane waves $e^{ix\cdot\xi}$, and step functions — none of which are classically integrable. Schwartz's distributions $\mathcal{D}'(\Omega)$ are the right abstraction: continuous linear functionals on test functions $C^\infty_c(\Omega)$. Differentiation extends to all of $\mathcal{D}'$ by transposition: $\langle \partial_j u, \varphi\rangle = -\langle u, \partial_j\varphi\rangle$. The tempered distributions $\mathcal{S}'(\mathbb{R}^n)$ are the dual of Schwartz space and form the natural domain for the Fourier transform. Sobolev spaces $H^s(\mathbb{R}^n)$ then arise as the natural domains for elliptic operators: $H^s = \{u \in \mathcal{S}' : (1+|\xi|^2)^{s/2}\hat u \in L^2\}$, the Fourier-side definition that makes derivatives just look like multiplication. Every estimate in PDE is at heart a statement about which Sobolev space some operator maps to which.</p>
+    <p class="bridge">Jumps and spikes are what Fourier handles worst. Distributions give them derivatives and Fourier transforms, so that “a click” becomes an object one can compute with.</p>
   </li>
   <li>
+    <span class="stop-title"><a href="./spectral-theory.html#self-adjoint">Self-adjoint operators</a></span>
     <span class="stop-section">Analysis</span>
-    <span class="stop-title"><a href="./spectral-theory.html#self-adjoint">Spectral theory of self-adjoint operators</a></span>
-    <p class="bridge">Why is Fourier the "right basis" for the Laplacian? Because $-\Delta$ is self-adjoint on a suitable domain in $L^2(\mathbb{R}^n)$, and the spectral theorem says every self-adjoint operator on a Hilbert space is unitarily equivalent to a multiplication operator $M_\varphi$ on $L^2$ of some measure space — i.e. it has a coordinate system in which it's just "multiply by the real-valued function $\varphi$." Fourier is exactly that coordinate system for $-\Delta$ on $\mathbb{R}^n$, with $\varphi(\xi) = 4\pi^2|\xi|^2$. For a compact self-adjoint operator like the inverse Laplacian on a bounded domain, the spectrum is discrete and we get an honest orthonormal eigenbasis. The spectral theorem reframes "diagonalize an operator" as a universal procedure, not a clever trick — and it tells us when a smarter coordinate system might work better than Fourier.</p>
+    <p class="bridge">Why frequencies at all? Because they diagonalise $-\Delta$, as eigenvectors diagonalise a symmetric matrix. A basis belongs to an operator, or to a class of signals. For signals with edges we may choose another.</p>
   </li>
-  <li class="endpoint">
+  <li>
+    <span class="stop-title"><a href="./wavelets.html#multiresolution">Wavelets</a></span>
     <span class="stop-section">Analysis</span>
-    <span class="stop-title"><a href="./wavelets.html#multiresolution">Wavelets and multiresolution analysis</a></span>
-    <p class="bridge">For signals with sharp edges or transients — images, speech, financial time series — Fourier is wasteful: a localized feature spreads across all frequencies, since a delta has constant transform. A wavelet basis is built from a single mother wavelet $\psi$ via dyadic dilations and integer translations $\psi_{j,k}(x) = 2^{j/2}\psi(2^j x - k)$. Each basis element is localized in <em>both</em> time and frequency, at a resolution that scales with $j$. Multiresolution analysis builds these from a nested family $V_0 \subset V_1 \subset V_2 \subset \cdots$ of approximation spaces with $V_{j+1} = V_j \oplus W_j$. <a href="./wavelets.html#haar" data-auto-inline-link="1" data-concept-id="w-haar-wavelet" data-blurb="The simplest MRA: $\phi=\chi_{[0,1)}$ and $\psi=\chi_{[0,1/2)}-\chi_{[1/2,1)}$. Then $\{\psi_{j,k}(x)=2^{j/2}\psi(2^j x-k):j,k\in\mathbb{Z}\}$ is an orthonormal basis of $L^2(\mathbb{R})$. Each Haar coefficient is a difference of two block averages — wavelets see local *change* the way Fourier coefficients see global oscillation.">The Haar wavelet</a> is the simplest example; Daubechies's compactly-supported orthonormal wavelets came later and changed signal processing — JPEG 2000 is a wavelet codec. <em>Same Hilbert space $L^2(\mathbb{R})$, smarter basis, chosen to match the actual structure of the data.</em></p>
-    <div class="figure-row">
-      <div class="figure-card" data-c="pink">
-        <div class="fc-portrait" aria-hidden="true">SC</div>
-        <div class="fc-body">
-          <div class="fc-name">Laurent Schwartz</div>
-          <div class="fc-dates">1915–2002</div>
-          <p class="fc-contrib">Created the theory of distributions (1945–50), Fields Medal 1950. Made $\delta$ a legal mathematical object and gave Fourier a function class large enough to hold every example physicists actually use.</p>
-        </div>
-      </div>
-      <div class="figure-card" data-c="pink">
-        <div class="fc-portrait" aria-hidden="true">DA</div>
-        <div class="fc-body">
-          <div class="fc-name">Ingrid Daubechies</div>
-          <div class="fc-dates">b. 1954</div>
-          <p class="fc-contrib">Constructed (1988) the first compactly-supported, orthonormal, smooth wavelets — the family that makes JPEG 2000 and modern medical-image compression work. Bridged pure analysis and engineering practice.</p>
-        </div>
-      </div>
-    </div>
-    <aside class="context" data-c="pink">
-      <span class="ctx-label">Where it ended up</span>
-      JPEG 2000 (the wavelet successor to JPEG's discrete-cosine codec), digital cinema (DCI uses a Daubechies-based wavelet transform per frame), and the FBI's 1994 standard for compressed fingerprints all run on wavelet bases. Fourier still rules anything translation-invariant; wavelets rule anything edge-shaped.
-    </aside>
+    <p class="bridge">This basis is organised by scale and place instead of frequency. An edge now costs a few coefficients at each scale, near the edge, and the others stay small.</p>
   </li>
 </ol>
 
-<aside class="deep-dive" data-c="pink">
-  <span class="dd-label">Deep dive →</span>
-  <span class="dd-body">Same arc as a single long-form essay: <a class="dd-link" href="./capstone-sound-to-wavelets-story.html">From sound to wavelets — when frequency is the wrong axis</a>.</span>
-</aside>
-
-<aside class="callback">
-  <div class="ttl">Diverges into</div>
-  <ul>
-    <li>Spectral theory connects to <a href="./operator-algebras.html">operator algebras</a> — the noncommutative continuation of this story.</li>
-    <li>Sobolev spaces are the natural domain for <a href="./partial-differential-equations.html">PDE</a>, the next stop after this tour.</li>
-  </ul>
-</aside>
+<div class="tour-finish">
+<h3>A question to finish with</h3>
+<p>A signal of $1024$ samples is $0$ except for one click. How many of its discrete Fourier coefficients are nonzero, and how many of its Haar wavelet coefficients?</p>
+<details><summary>Answer</summary><p>All $1024$ Fourier coefficients: they have the same size. For the Haar basis $11$: one wavelet at each of the $10$ scales has the click in its support, and there is one average of the whole signal.</p></details>
+</div>
+<p class="tour-next">Next: <a href="#one-triangle">One triangle</a> or <a href="#hodge-arc">What is Hodge theory?</a>.</p>
 </section>
 
 <section class="tour" id="local-global" data-color="blue">
 <h2>6. The local–global principle</h2>
-<p class="tour-goal">Goal: see why "$x \in \mathbb{Q}$" is best understood as "$x \in \mathbb{Q}_p$ for every $p$, and $x \in \mathbb{R}$, simultaneously."</p>
+<p class="tour-goal">If an equation can be solved modulo every number and over the reals, can it be solved in rational numbers?</p>
+<p class="tour-essay">The same story told at length, on one page: <a href="./capstone-local-global-story.html">The local–global principle</a>.</p>
 
 <ol class="tour">
   <li>
+    <span class="stop-title"><a href="./algebraic-number-theory.html#ramification">Factoring primes</a></span>
     <span class="stop-section">Number theory</span>
-    <span class="stop-title"><a href="./algebraic-number-theory.html#dedekind">Number fields, rings of integers, Dedekind domains</a></span>
-    <p class="bridge">The starting object: a number field $K = \mathbb{Q}(\alpha)$ — a finite extension of $\mathbb{Q}$ — and its ring of integers $\mathcal{O}_K$, the integral closure of $\mathbb{Z}$ in $K$. Unique factorization can fail in $\mathcal{O}_K$ (the famous example: $6 = 2 \cdot 3 = (1+\sqrt{-5})(1-\sqrt{-5})$ in $\mathbb{Z}[\sqrt{-5}]$) — but it always succeeds at the level of <em>ideals</em>, which factor uniquely into prime ideals. That's the content of "$\mathcal{O}_K$ is a Dedekind domain." The class group $\mathrm{Cl}(K) = $ ideals modulo principal ideals measures the failure of element-level unique factorization; Minkowski's geometry-of-numbers bound proves $|\mathrm{Cl}(K)| &lt; \infty$. We have global arithmetic — but most concrete questions ("does $x^3 - 5y^3 = 7$ have a solution in $\mathbb{Q}$?") are still hopeless from this height. We need to localize.</p>
+    <p class="bridge">In a larger number field a prime number can split into several prime ideals. How it splits is a question about one prime at a time. This is the first local information.</p>
   </li>
   <li>
+    <span class="stop-title"><a href="./p-adic-numbers.html#localglobal">The Hasse principle</a></span>
     <span class="stop-section">Number theory</span>
-    <span class="stop-title"><a href="./p-adic-numbers.html#qp">$p$-adic numbers and Hensel's lemma</a></span>
-    <p class="bridge">Localize. The completion $\mathbb{Q}_p$ at each prime $p$ — built from $\mathbb{Q}$ the way $\mathbb{R}$ is built, but with the absolute value $|p^k(a/b)|_p = p^{-k}$ in place of the usual one — is a complete field with its own non-archimedean topology. Inside it sits the ring of integers $\mathbb{Z}_p$, the closed unit ball. Hensel's lemma turns approximate solutions into exact ones the same way Newton's method does over $\mathbb{R}$: if $f(\bar a) \equiv 0 \pmod{p}$ and $f'(\bar a) \not\equiv 0 \pmod{p}$, then $\bar a$ lifts uniquely to a root in $\mathbb{Z}_p$. So solving an equation in $\mathbb{Q}_p$ is genuinely <em>easier</em> than in $\mathbb{Q}$. Hasse's local–global principle says: for a quadratic form $Q$, the equation $Q = 0$ has a nontrivial solution in $\mathbb{Q}$ iff it has one in $\mathbb{R}$ <em>and</em> in every $\mathbb{Q}_p$. The principle fails for cubics and higher, but the failures themselves become arithmetic invariants — the Tate–Shafarevich group $\Sha(E/\mathbb{Q})$ is precisely the failure for elliptic curves.</p>
-    <div class="figure-row">
-      <div class="figure-card" data-c="blue">
-        <div class="fc-portrait" aria-hidden="true">HE</div>
-        <div class="fc-body">
-          <div class="fc-name">Kurt Hensel</div>
-          <div class="fc-dates">1861–1941</div>
-          <p class="fc-contrib">Introduced the $p$-adic numbers (1897) and the lemma that bears his name. The idea was so foreign that Hilbert reportedly told him "this will never amount to anything" — at present every modern number theorist disagrees.</p>
-        </div>
-      </div>
-      <div class="figure-card" data-c="blue">
-        <div class="fc-portrait" aria-hidden="true">HA</div>
-        <div class="fc-body">
-          <div class="fc-name">Helmut Hasse</div>
-          <div class="fc-dates">1898–1979</div>
-          <p class="fc-contrib">Proved the Hasse–Minkowski theorem (1923): a rational quadratic form has a nontrivial zero iff it has one in every completion $\mathbb{Q}_p$ and in $\mathbb{R}$. The local–global principle in its purest form.</p>
-        </div>
-      </div>
-    </div>
+    <p class="bridge">For each prime there is a field $\mathbb{Q}_p$ in which solving an equation is close to solving it modulo powers of $p$. For quadratic forms, solutions in every $\mathbb{Q}_p$ and in $\mathbb{R}$ are enough. For cubics they may not be.</p>
   </li>
   <li>
+    <span class="stop-title"><a href="./adeles-and-ideles.html#adeles">Adèles</a></span>
     <span class="stop-section">Number theory</span>
-    <span class="stop-title"><a href="./adeles-and-ideles.html#adeles">Adèles and idèles: all places at once</a></span>
-    <p class="bridge">Rather than juggle each $\mathbb{Q}_p$ and $\mathbb{R}$ separately, package them into the adèle ring $\mathbb{A}_\mathbb{Q} = \mathbb{R} \times \prod_p' \mathbb{Q}_p$, the <em>restricted</em> product in which almost every component sits in $\mathbb{Z}_p$ (else the product wouldn't be locally compact). The diagonal embedding $\mathbb{Q} \hookrightarrow \mathbb{A}_\mathbb{Q}$ is discrete with compact quotient $\mathbb{A}_\mathbb{Q}/\mathbb{Q}$ — the structural fact, an analogue of $\mathbb{Z} \hookrightarrow \mathbb{R}$ being discrete with compact quotient $\mathbb{R}/\mathbb{Z}$. This is what powers Tate's thesis: integration over $\mathbb{A}_\mathbb{Q}$ gives a single zeta integral whose decomposition place-by-place reproduces the Euler product. The idèles $\mathbb{A}_\mathbb{Q}^\times$ are the multiplicative version; their quotient $\mathbb{A}_\mathbb{Q}^\times/\mathbb{Q}^\times$ is <a href="./adeles-and-ideles.html#ideles" data-auto-inline-link="1" data-concept-id="idele-class-group" data-blurb="The idèles $\mathbb{A}_\mathbb{Q}^\times$ are invertible adèles with the restricted-product topology on units; the idèle class group $C_\mathbb{Q} = \mathbb{A}_\mathbb{Q}^\times/\mathbb{Q}^\times$ packages archimedean and $p$-adic data globally.">the idèle class group</a>, and its continuous characters are exactly Hecke characters — the right linear coefficients for $L$-functions of arithmetic type.</p>
-    <div class="figure-row">
-      <div class="figure-card" data-c="blue">
-        <div class="fc-portrait" aria-hidden="true">TT</div>
-        <div class="fc-body">
-          <div class="fc-name">John Tate</div>
-          <div class="fc-dates">1925–2019</div>
-          <p class="fc-contrib">His 1950 Princeton thesis (under Artin) reframed Hecke's $L$-functions as Fourier analysis on $\mathbb{A}_\mathbb{Q}$. Single integral, <a href="./harmonic-analysis-fourier.html#poisson" data-auto-inline-link="1" data-concept-id="poisson-summation" data-blurb="$\sum_{n\in\mathbb{Z}} f(n) = \sum_{n\in\mathbb{Z}} \hat f(n)$ for Schwartz $f$. Specializing to a Gaussian gives the modular transformation of Jacobi&#39;s theta function — the analytic continuation of $\zeta(s)$ rests on this identity.">Poisson summation</a>, every analytic property of the Riemann zeta function — falls out place by place.</p>
-        </div>
-      </div>
-      <div class="figure-card" data-c="blue">
-        <div class="fc-portrait" aria-hidden="true">CB</div>
-        <div class="fc-body">
-          <div class="fc-name">Nikolai Chebotarev</div>
-          <div class="fc-dates">1894–1947</div>
-          <p class="fc-contrib">Proved (1922) that Frobenius conjugacy classes equidistribute over $\Gal(L/K)$ as primes vary — the statistical local-to-global statement underwriting every modern density argument.</p>
-        </div>
-      </div>
-    </div>
+    <p class="bridge">The adèle ring holds $\mathbb{R}$ and all the $\mathbb{Q}_p$ at once. The rational numbers sit in it as the integers sit in the real line: discrete, with a compact quotient.</p>
   </li>
   <li>
+    <span class="stop-title"><a href="./frobenius-and-reciprocity.html#frobenius">Frobenius elements</a></span>
     <span class="stop-section">Number theory</span>
-    <span class="stop-title"><a href="./frobenius-and-reciprocity.html#frobenius">Frobenius elements and Chebotarev density</a></span>
-    <p class="bridge">For a Galois extension $L/K$ of number fields, every unramified prime $\mathfrak{p}$ of $K$ determines a Frobenius conjugacy class $\mathrm{Frob}_\mathfrak{p} \subset \Gal(L/K)$ — the local data at $\mathfrak{p}$, defined as the lift of $x \mapsto x^{N\mathfrak{p}}$ on the residue field. Chebotarev's density theorem says these classes equidistribute over $\Gal(L/K)$ as $\mathfrak{p}$ varies, with density equal to the relative size of each conjugacy class. In particular every conjugacy class is hit infinitely often, and the union of all $\mathrm{Frob}_\mathfrak{p}$ generates the Galois group topologically. The global Galois group is reconstructed from its local pieces — a non-abelian, statistical version of the local–global principle. Reciprocity laws (quadratic, Artin, modular) are all statements about how the conjugacy class $\mathrm{Frob}_\mathfrak{p}$ is <em>predictable</em> from local data — which residues $\mathfrak{p}$ falls into, modulo something computable.</p>
+    <p class="bridge">A prime also leaves a mark in a Galois group, its Frobenius class. Further down the same page, Chebotarev’s theorem says that every class occurs, each with its fair share of the primes.</p>
   </li>
-  <li class="endpoint">
-    <span class="stop-section">Number theory · capstone</span>
-    <span class="stop-title"><a href="./heights-arithmetic-geometry.html#canonical">Heights, Northcott, and the canonical height</a></span>
-    <p class="bridge">A height function $h\colon \mathbb{P}^n(\overline{\mathbb{Q}}) \to \mathbb{R}_{\geq 0}$ measures the arithmetic complexity of a point — built place-by-place from local contributions and then summed. The naive height on $\mathbb{P}^1(\mathbb{Q})$ is $h(a/b) = \log\max(|a|, |b|)$ for coprime integers $a,b$; the Weil height generalizes to algebraic points by averaging over Galois conjugates. Northcott's finiteness theorem says there are only finitely many points of bounded height and bounded degree — the structural result that makes ranks and Mordell–Weil generators effective in principle. The <em>canonical height</em> $\hat h$ on an elliptic curve is the unique quadratic refinement of the Weil height that makes the group law isometric, $\hat h(nP) = n^2 \hat h(P)$, and it's the regulator quantity that appears in BSD. Each place — every $\mathbb{Q}_p$, $\mathbb{R}$, every closed point of an arithmetic scheme — contributes one term, and the global statement is the sum: the local–global principle, fully grown into Arakelov geometry.</p>
+  <li>
+    <span class="stop-title"><a href="./heights-arithmetic-geometry.html#canonical">The canonical height</a></span>
+    <span class="stop-section">Number theory</span>
+    <p class="bridge">The height of a point adds up one contribution from each place. It measures how complicated the point is, and the last step in the proof that finitely many rational points of an elliptic curve generate all of them.</p>
   </li>
 </ol>
 
-<aside class="deep-dive" data-c="blue">
-  <span class="dd-label">Deep dive →</span>
-  <span class="dd-body">Same arc as a single long-form essay: <a class="dd-link" href="./capstone-local-global-story.html">The local–global principle</a>.</span>
-</aside>
-
-<aside class="callback">
-  <div class="ttl">Diverges into</div>
-  <ul>
-    <li>Class field theory is the abelian crystallization of this story — see <a href="./class-field-theory.html">class field theory</a>.</li>
-    <li>The canonical height is the bridge into Tour 1's BSD endpoint.</li>
-  </ul>
-</aside>
+<div class="tour-finish">
+<h3>A question to finish with</h3>
+<p>Does $x^2+y^2=3z^2$ have a solution in rational numbers other than $(0,0,0)$? Which single prime decides it?</p>
+<details><summary>Answer</summary><p>No, and $3$ decides it. Take a solution in integers without a common factor. Modulo $3$ a <a href="./additive-number-theory.html#twosq" data-auto-inline-link="1" data-concept-id="two-squares-theorem" data-blurb="Prime splitting in Gaussian integers characterizes n=x^2+y^2.">sum of two squares</a> is $0$ only if both are, so $3$ divides $x$ and $y$. Then $9$ divides $3z^2$, so $3$ divides $z$ too, a contradiction.</p></details>
+</div>
+<p class="tour-next">Next: <a href="#bsd-road">The road to BSD</a> or <a href="#langlands-arc">Langlands philosophy</a>.</p>
 </section>
 
 <section class="tour" id="solvability-arc" data-color="violet">
 <h2>7. Solvability across mathematics</h2>
-<p class="tour-goal">Goal: see "abelian-in-stages" as one structural pattern, traceable from Galois groups through cohomology and topology up to the motivic Galois group — the same idea wearing four costumes, the way cohomology did in Tour 3.</p>
+<p class="tour-goal">What do the formula for cubic equations and the shape of a space have in common?</p>
+<p class="tour-essay">The same story told at length, on one page: <a href="./capstone-solvability-story.html">Abelian-in-stages</a>.</p>
 
 <ol class="tour">
   <li>
+    <span class="stop-title"><a href="./galois.html#quintic">The quintic</a></span>
     <span class="stop-section">Number theory</span>
-    <span class="stop-title"><a href="./galois.html#quintic">Galois solvability and why the quintic resists radicals</a></span>
-    <p class="bridge">A polynomial $f \in \mathbb{Q}[x]$ is solvable by radicals iff its Galois group $G = \Gal(L/\mathbb{Q})$ is a <em>solvable group</em> — admits a chain $\{e\} \trianglelefteq G_1 \trianglelefteq \cdots \trianglelefteq G_n = G$ with abelian successive quotients $G_{i+1}/G_i$. For finite groups, this is equivalent to a chain whose successive quotients are cyclic of prime order, which is exactly what a tower of radical extensions builds on the field side. The chain bottoms out at $\{e\}$ for $n \leq 4$ — quadratic, cubic, quartic — but at $n = 5$ the alternating group $A_5$ is simple and non-abelian; no further chain is possible, so $S_5$ doesn't admit an abelian-quotient decomposition, and $a^{1/5}$-style closed forms cannot exist for the generic quintic. <em>Cohomology measures things that almost split but don't</em> — and this tour follows the same structural pattern as it grows up.</p>
+    <p class="bridge">A polynomial can be solved by radicals exactly when its Galois group can be taken apart into abelian pieces. $S_5$ cannot: inside it sits $A_5$, which is simple and not abelian.</p>
   </li>
   <li>
+    <span class="stop-title"><a href="./group-cohomology.html#h2">Gluing two pieces</a></span>
     <span class="stop-section">Algebra &amp; homological</span>
-    <span class="stop-title"><a href="./group-cohomology.html#h2">Group cohomology: $H^2$ classifies central extensions</a></span>
-    <p class="bridge">A central extension $1 \to A \to \tilde G \to G \to 1$ — exactly the kind of step that builds a solvability chain — is classified up to equivalence by an element of the second cohomology group $H^2(G, A)$. Two extensions agree iff their classifying classes do; the trivial class $0 \in H^2$ corresponds to the split (semidirect-product) extension. So the question "is the chain $G_1 \subset G_2 \subset \cdots \subset G$ <em>just</em> a sequence of split products, or does it have nontrivial twisting?" is encoded entirely in cohomology. The same bar complex that compute $H^*(G, A)$ underwrites every later cohomology this tour visits — same complex pattern $\partial^2 = 0$, every time, with a different module category.</p>
-    <div class="figure-row">
-      <div class="figure-card" data-c="violet">
-        <div class="fc-portrait" aria-hidden="true">EI</div>
-        <div class="fc-body">
-          <div class="fc-name">Samuel Eilenberg</div>
-          <div class="fc-dates">1913–1998</div>
-          <p class="fc-contrib">Co-invented (with Mac Lane) group cohomology in the 1940s and the bar resolution. Later co-founded category theory and homological algebra wholesale.</p>
-        </div>
-      </div>
-      <div class="figure-card" data-c="violet">
-        <div class="fc-portrait" aria-hidden="true">ML</div>
-        <div class="fc-body">
-          <div class="fc-name">Saunders Mac Lane</div>
-          <div class="fc-dates">1909–2005</div>
-          <p class="fc-contrib">The Eilenberg–Mac Lane spaces $K(G,n)$ are the topological avatars of $H^n(-,G)$ — the unification of group cohomology and topology in one geometric package.</p>
-        </div>
-      </div>
-    </div>
+    <p class="bridge">Now go the other way and build. Given two pieces, how can they be glued into one group? When the lower piece is abelian, $H^2$ lists the answers.</p>
   </li>
   <li>
+    <span class="stop-title"><a href="./algebraic-topology.html#homology">Homology</a></span>
     <span class="stop-section">Geometry &amp; topology</span>
-    <span class="stop-title"><a href="./algebraic-topology.html#homology">Singular homology and the chain-complex pattern</a></span>
-    <p class="bridge">Same bookkeeping, geometric incarnation. To a topological space $X$ assign the singular chain complex $C_n(X) = \mathbb{Z}\langle \sigma\colon \Delta^n \to X\rangle$ with boundary $\partial \sigma = \sum (-1)^i \sigma|_{\text{face}_i}$, and dualize to cochains. $H^n(X; \mathbb{Z})$ is a topological invariant detecting "shape obstructions": $H^1(S^1) = \mathbb{Z}$ counts loops that can't contract; $H^2(S^2) = \mathbb{Z}$ counts the sphere that can't be filled. Homotopy-theoretically, every space $X$ has a <em>Postnikov tower</em> $\cdots \to X_3 \to X_2 \to X_1$ of truncations, where each map has fiber an Eilenberg–MacLane space $K(\pi_n X, n)$ — abelian "pieces" glued by cohomology classes. <em>That is exactly the solvability chain, run in homotopy types instead of groups</em>: the gluing $k$-invariants live in $H^{n+1}(X_{n-1}; \pi_n X)$, the same group cohomology you saw at the previous stop.</p>
+    <p class="bridge">Spaces can be taken apart too. A simply connected space is built in stages, one homotopy group at a time, and each stage is glued on by a cohomology class. Homology is the invariant to start with, because it can be computed.</p>
   </li>
   <li>
+    <span class="stop-title"><a href="./infinity-categories.html#quasi-category">Spaces as groupoids</a></span>
     <span class="stop-section">Higher categories &amp; toposes</span>
-    <span class="stop-title"><a href="./infinity-categories.html#quasi-category">∞-categories: spaces ARE ∞-groupoids</a></span>
-    <p class="bridge">The conceptual lever is the <em>homotopy hypothesis</em>: spaces (up to homotopy equivalence) are the same data as $\infty$-groupoids — gadgets with objects, paths, paths-between-paths, all the way up, every morphism invertible at every level. Group theory is then a slice: a group is an $\infty$-groupoid with one object and trivial higher data. The Postnikov tower of a space is the truncation tower of its $\infty$-groupoid; the <em>solvable</em> spaces are exactly those whose tower terminates in finitely many abelian layers. Solvability isn't a special property of groups, it turns out — it's a property of homotopy types, with groups as the 1-truncated case. Quasi-categories (Joyal, Lurie) are the working model: simplicial sets where every inner horn admits a not-necessarily-unique filler, encoding "composition up to coherent homotopy."</p>
+    <p class="bridge">Why should the two stories be the same? A space can be read as a groupoid with paths, paths between paths, and so on. A group is the case with one object and nothing above the first level.</p>
   </li>
-  <li class="endpoint">
-    <span class="stop-section">Algebraic geometry · capstone</span>
-    <span class="stop-title"><a href="./motives.html#motivic-galois">Motives: the universal Galois group of cohomology</a></span>
-    <p class="bridge">The motivic Galois group $G_{\mathrm{mot}}(\mathbb{Q})$ is the Tannakian <a href="./algebraic-topology.html#pi1" data-auto-inline-link="1" data-concept-id="fundamental-group" data-blurb="π₁(X,x₀): loop classes under concatenation. π₁(S¹)=ℤ, basepoint-change, functoriality.">fundamental group</a> of the category of motives — a pro-reductive group whose finite-dimensional $\mathbb{Q}$-representations are exactly motives over $\mathbb{Q}$. Its étale-realization quotient is classical $\Gal(\overline{\mathbb{Q}}/\mathbb{Q})$ from stop 1; its Hodge-realization quotient is the Mumford–Tate group governing variations of Hodge structure; the standard conjectures predict the rest of its structure. <em>Solvability of $S_5$, $H^2$ classification of extensions, Postnikov-finiteness of homotopy types, and the motivic Galois group are the same idea at four scales</em>: each says "this object is built from abelian pieces in stages, and the gluing is cohomological." Galois theory in dimension zero, group cohomology in dimension one, homotopy types in all dimensions at once, motives in all dimensions and all cohomology theories at once.</p>
-    <div class="figure-row">
-      <div class="figure-card" data-c="violet">
-        <div class="fc-portrait" aria-hidden="true">GR</div>
-        <div class="fc-body">
-          <div class="fc-name">Alexander Grothendieck</div>
-          <div class="fc-dates">1928–2014</div>
-          <p class="fc-contrib">Articulated the motivic vision in the 1960s — every cohomology theory should factor through one universal target. The standard conjectures (1968) state the technical specifications motives need; they remain open after sixty years.</p>
-        </div>
-      </div>
-      <div class="figure-card" data-c="violet">
-        <div class="fc-portrait" aria-hidden="true">JA</div>
-        <div class="fc-body">
-          <div class="fc-name">Uwe Jannsen</div>
-          <div class="fc-dates">b. 1954</div>
-          <p class="fc-contrib">Proved (1992) that numerical motives form an abelian semisimple category — unconditionally. The strongest motivic structure theorem that doesn't depend on the standard conjectures, and the gateway to the motivic Galois group as a pro-reductive group scheme.</p>
-        </div>
-      </div>
-    </div>
+  <li>
+    <span class="stop-title"><a href="./motives.html#motivic-galois">The motivic Galois group</a></span>
+    <span class="stop-section">Algebraic geometry</span>
+    <p class="bridge">Galois theory began with the roots of one polynomial. The motivic Galois group is meant to do the same for the cohomology of all varieties. Much of what is said about it still rests on conjectures.</p>
   </li>
 </ol>
 
-<aside class="context" data-c="violet">
-  <span class="ctx-label">Slogan</span>
-  <blockquote>Abelian groups are the atoms of commutative algebra. Simple groups are the atoms of group theory. Solvable groups are the molecules you can build using only abelian atoms — and they're exactly the groups where non-commutativity is a finite, manageable phenomenon rather than an irreducible one.<cite>— harvested from the chat thread that motivated this tour</cite></blockquote>
-</aside>
-
-<aside class="deep-dive" data-c="violet">
-  <span class="dd-label">Deep dive →</span>
-  <span class="dd-body">Same arc as a single long-form essay: <a class="dd-link" href="./capstone-solvability-story.html">Abelian-in-stages, from radicals to motives</a>.</span>
-</aside>
-
-<aside class="callback">
-  <div class="ttl">Diverges into</div>
-  <ul>
-    <li>Tour 3 (cohomology) shares the homological-algebra spine but follows the cohomology side, where this tour follows the group / homotopy-type / motive side.</li>
-    <li>Tour 4 (sets → ∞-topoi) shares the ∞-groupoids stop and continues into Lurie's higher topos theory; this tour pivots into arithmetic geometry instead.</li>
-    <li>Type theory and HoTT recover this same story as a foundation: <a href="./type-theory-and-hott.html#univalence">univalence</a> is the formal version of "spaces are ∞-groupoids."</li>
-  </ul>
-</aside>
+<div class="tour-finish">
+<h3>A question to finish with</h3>
+<p>Take $S_4$ apart into abelian pieces. Why does the same fail for $S_5$?</p>
+<details><summary>Answer</summary><p>$1\subset V_4\subset A_4\subset S_4$, where $V_4$ holds the identity and the three products of two disjoint swaps. The quotients are $V_4$, a group of order $3$ and one of order $2$, all abelian. In $S_5$ the chain reaches $A_5$ and stops: $A_5$ has no normal subgroup in between and is not abelian.</p></details>
+</div>
+<p class="tour-next">Next: <a href="#cohomology">What is cohomology?</a> or <a href="#sets-to-topoi">From naive sets to ∞-topoi</a>.</p>
 </section>
 
 <section class="tour" id="hodge-arc" data-color="green">
 <h2>8. What is Hodge theory?</h2>
-<p class="tour-goal">Goal: see how complex structure refines cohomology — from holomorphic forms on a complex manifold through the Hodge decomposition theorem and Deligne's mixed structures, ending at the still-open Hodge conjecture.</p>
+<p class="tour-goal">What does a complex structure know about a space that its topology does not say?</p>
+<p class="tour-essay">The same story told at length, on one page: <a href="./capstone-hodge-arc-story.html">What is Hodge theory?</a>.</p>
 
 <ol class="tour">
   <li>
+    <span class="stop-title"><a href="./complex-analysis.html#holomorphic-function">Holomorphic functions</a></span>
     <span class="stop-section">Analysis</span>
-    <span class="stop-title"><a href="./complex-analysis.html#holomorphic-function">Holomorphic functions and the Cauchy–Riemann equations</a></span>
-    <p class="bridge">Start from the analytic side. A function $f\colon U \to \mathbb{C}$ is holomorphic iff it satisfies the <a href="./complex-analysis.html#cauchy-riemann" data-auto-inline-link="1" data-concept-id="cauchy-riemann" data-blurb="A complex-differentiable $f = u + iv$ must have Jacobian commuting with multiplication by $i$; equivalently $u_x = v_y$, $u_y = -v_x$, i.e. $\bar\partial f = 0$.">Cauchy–Riemann equations</a> $\partial f / \partial \bar z = 0$ — equivalently, $f$ is complex-differentiable at every point of $U$. The miracle is that complex differentiability once forces complex differentiability infinitely many times: holomorphic = analytic. Lift this to manifolds: a complex manifold is a smooth manifold with a holomorphic atlas, and a holomorphic $p$-form is locally a section of $\Omega^p_X = \Lambda^p T^{*1,0}X$ — the bundle of $(p,0)$-forms. These holomorphic $p$-forms will, in the next stops, slice cohomology into bidegree pieces $(p,q)$ that the underlying real manifold cannot see.</p>
+    <p class="bridge">A complex structure says which functions are holomorphic, and this is a strong condition. It also splits differential forms into those with $dz$ and those with $d\bar z$.</p>
   </li>
   <li>
+    <span class="stop-title"><a href="./algebraic-de-rham-cohomology.html#de-rham-complex">The de Rham complex</a></span>
     <span class="stop-section">Algebraic geometry</span>
-    <span class="stop-title"><a href="./algebraic-de-rham-cohomology.html#de-rham-complex">The de Rham complex $\Omega^\bullet_{X/k}$ and its hypercohomology</a></span>
-    <p class="bridge">Algebraic Kähler differentials $\Omega^p_{X/k}$ assemble into a complex $\mathcal{O}_X \to \Omega^1 \to \Omega^2 \to \cdots$ with the exterior derivative $d$. <em>Hypercohomology</em> $\mathbb{H}^*(X, \Omega^\bullet_{X/k})$ is the right-derived functor of global sections applied to the whole complex (rather than to a single sheaf) — computed in practice by a double Čech complex. This is <em>algebraic de Rham cohomology</em> $H^*_{\mathrm{dR}}(X/k)$, defined for any smooth scheme over any field. Over $\mathbb{C}$ it agrees with the topological de Rham cohomology after $\otimes \mathbb{C}$ (Grothendieck's comparison theorem). The crucial extra structure: the "stupid" filtration $\sigma^{\ge p} \Omega^\bullet$ — kill everything in degree $< p$ — induces a filtration $F^\bullet$ on $H^*_{\mathrm{dR}}(X/k)$. That filtration is the Hodge filtration, and the next stop says what it computes.</p>
+    <p class="bridge">Cohomology can be computed with differential forms. On a complex variety the forms can be ordered by how many $dz$ they contain, and this order leaves a filtration on the cohomology.</p>
   </li>
   <li>
+    <span class="stop-title"><a href="./hodge-theory.html#decomposition">The Hodge decomposition</a></span>
     <span class="stop-section">Algebraic geometry</span>
-    <span class="stop-title"><a href="./hodge-theory.html#decomposition">The Hodge decomposition theorem</a></span>
-    <p class="bridge">For $X$ smooth projective over $\mathbb{C}$ (in particular, Kähler), Hodge's theorem says</p>
-    <p class="bridge">$$H^n(X; \mathbb{C}) = \bigoplus_{p+q=n} H^q(X, \Omega^p_X), \qquad \overline{H^{p,q}} = H^{q,p}.$$</p>
-    <p class="bridge">The proof goes via Riemannian Hodge theory: harmonic forms compute cohomology, and on a Kähler manifold the Laplacian preserves the bidegree decomposition $\Omega^k_\mathbb{C} = \bigoplus \Omega^{p,q}$, so harmonic forms decompose by type. The Hodge filtration $F^p H^n$ is exactly $\bigoplus_{p' \ge p} H^{p', n-p'}$ — the algebraic input matches the analytic decomposition, with complex conjugation supplying the missing piece. The Hodge numbers $h^{p,q}$ fit a diamond with two symmetries: Hodge symmetry from conjugation, Poincaré duality across the diamond. Surprisingly little input — just <a href="./point-set-topology.html#compact" data-auto-inline-link="1" data-concept-id="compactness" data-blurb="Every open cover has a finite subcover; preserved under continuous images; Heine–Borel, sequential compactness, and why compact Hausdorff is the right target category.">compactness</a>, Kähler, smoothness — controls a lot of cohomological structure.</p>
-    <div class="figure-row">
-      <div class="figure-card" data-c="green">
-        <div class="fc-portrait" aria-hidden="true">HG</div>
-        <div class="fc-body">
-          <div class="fc-name">W. V. D. Hodge</div>
-          <div class="fc-dates">1903–1975</div>
-          <p class="fc-contrib">Proved the decomposition theorem (1941) via harmonic forms on Riemannian manifolds. Posed the Hodge conjecture in 1950 — still open and one of the seven Clay Millennium Prize Problems.</p>
-        </div>
-      </div>
-    </div>
+    <p class="bridge">On a compact Kähler manifold the filtration becomes a splitting: $H^n$ is the sum of the pieces $H^{p,q}$ with $p+q=n$. Complex conjugation exchanges $H^{p,q}$ and $H^{q,p}$.</p>
   </li>
   <li>
+    <span class="stop-title"><a href="./hodge-theory.html#mixed-hodge">Mixed Hodge structures</a></span>
     <span class="stop-section">Algebraic geometry</span>
-    <span class="stop-title"><a href="./hodge-theory.html#mixed-hodge">Mixed Hodge structures (Deligne)</a></span>
-    <p class="bridge">Pure Hodge structure works for compact + smooth + Kähler. For everyone else — open subvarieties, singular varieties, schemes over $\mathbb{Q}$ — the cohomology is not pure: weights mix. Deligne (1971-74) shows that <em>every</em> complex variety has a canonical <b>mixed Hodge structure</b> on its cohomology: an increasing weight filtration $W_\bullet$ on $V_\mathbb{Q}$ together with a Hodge filtration $F^\bullet$ on $V_\mathbb{C}$, such that each graded piece $\mathrm{gr}^W_n$ is pure of weight $n$. Construction: take a Hironaka resolution, build a simplicial scheme, run a spectral sequence. The resulting MHS is canonical, functorial, and the pure case (compact + smooth) is recovered when the weight filtration collapses to one weight. Mixed Hodge structures form a Tannakian category $\mathsf{MHS}_\mathbb{Q}$ — and the motivic story (next stop) factors through it.</p>
-    <div class="figure-row">
-      <div class="figure-card" data-c="green">
-        <div class="fc-portrait" aria-hidden="true">DE</div>
-        <div class="fc-body">
-          <div class="fc-name">Pierre Deligne</div>
-          <div class="fc-dates">b. 1944</div>
-          <p class="fc-contrib">Built the theory of mixed Hodge structures across three Publications IHÉS papers (1971, 1974, 1974). Same author who proved the Weil conjectures via étale cohomology — which sit on the parallel arithmetic side of the motivic story.</p>
-        </div>
-      </div>
-    </div>
+    <p class="bridge">If the variety is not compact, or has singular points, the splitting can fail. Deligne showed that the cohomology is still built from layers, each of which splits as before.</p>
   </li>
-  <li class="endpoint">
-    <span class="stop-section">Algebraic geometry · capstone</span>
+  <li>
     <span class="stop-title"><a href="./hodge-theory.html#hodge-conjecture">The Hodge conjecture</a></span>
-    <p class="bridge">For $X$ smooth projective over $\mathbb{C}$, the cycle-class map $\mathrm{cl}\colon \mathrm{CH}^p(X) \otimes \mathbb{Q} \to H^{2p}(X; \mathbb{Q})$ has image inside the <em>Hodge classes</em> $\mathrm{Hdg}^p(X) := H^{2p}(X; \mathbb{Q}) \cap H^{p,p}(X)$. The Hodge conjecture (1950) says equality: every rational class of pure type $(p,p)$ is the cycle class of an algebraic codimension-$p$ cycle. Known unconditionally for $p = 1$ (Lefschetz $(1,1)$-theorem; uses the exponential sequence). Open in general. Equivalent Tannakian rephrasing: the Hodge realization $G_{\mathrm{mot}}(\mathbb{Q}) \twoheadrightarrow \mathrm{MT}(X)$ is surjective — every Mumford-Tate symmetry of cohomology lifts to a motivic one. Tour 7's motivic Galois group is the structural backdrop; Hodge conjecture is the specific assertion about its Hodge-realization quotient.</p>
+    <span class="stop-section">Algebraic geometry</span>
+    <p class="bridge">A subvariety of codimension $p$ gives a rational class in $H^{p,p}$. Do all rational classes there come from subvarieties? For $p=1$ yes. In general nobody knows.</p>
   </li>
 </ol>
 
-<aside class="deep-dive" data-c="green">
-  <span class="dd-label">Deep dive →</span>
-  <span class="dd-body">Same arc as a single long-form essay: <a class="dd-link" href="./capstone-hodge-arc-story.html">What is Hodge theory?</a>.</span>
-</aside>
-
-<aside class="callback">
-  <div class="ttl">Diverges into</div>
-  <ul>
-    <li>Tour 7 (solvability across mathematics) ends at the motivic Galois group; the Hodge conjecture is the specific surjectivity statement about that group's Hodge quotient.</li>
-    <li>Tour 1 (BSD road) and Tour 2 (FLT proof) follow the parallel arithmetic-geometric path through étale cohomology / modular forms / L-functions; the Hodge realization is the complex-analytic mirror.</li>
-    <li>For variations of Hodge structure in families and the period map, see <a href="./moduli-spaces.html">moduli spaces</a> and <a href="./calabi-yau-manifolds.html">Calabi-Yau manifolds</a>.</li>
-  </ul>
-</aside>
+<div class="tour-finish">
+<h3>A question to finish with</h3>
+<p>Can the first Betti number of a compact Kähler manifold be odd?</p>
+<details><summary>Answer</summary><p>No. $H^1$ is the sum of $H^{1,0}$ and $H^{0,1}$, and conjugation makes these the same size, so $b_1$ is even. The Hopf surface has the shape of $S^1\times S^3$ and is a compact complex manifold with $b_1=1$. So it cannot be Kähler.</p></details>
+</div>
+<p class="tour-next">Next: <a href="#cohomology">What is cohomology?</a> or <a href="#millennium-prizes">The seven Millennium Prize Problems</a>.</p>
 </section>
 
 <section class="tour" id="langlands-arc" data-color="cyan">
 <h2>9. Langlands philosophy</h2>
-<p class="tour-goal">Goal: see reciprocity as L-function matching — Galois representations on one side, automorphic representations of $\GL_n(\mathbb{A})$ on the other, joined by Euler products that agree factor-by-factor.</p>
+<p class="tour-goal">Why should symmetries of equations and harmonic analysis produce the same functions?</p>
+<p class="tour-essay">The same story told at length, on one page: <a href="./capstone-langlands-arc-story.html">Langlands philosophy</a>.</p>
 
 <ol class="tour">
   <li>
-    <span class="stop-section">Number theory</span>
     <span class="stop-title"><a href="./galois-representations.html#rep">Galois representations</a></span>
-    <p class="bridge">A Galois representation is a continuous homomorphism $\rho\colon \Gal(\overline{\mathbb{Q}}/\mathbb{Q}) \to \GL_n(\mathbb{Q}_\ell)$. The most important examples come from étale cohomology of varieties over $\mathbb{Q}$: an elliptic curve $E$ gives a 2-dim $\rho_{E,\ell}$ via $V_\ell E = T_\ell E \otimes \mathbb{Q}_\ell$; a smooth projective variety $X$ gives $H^i_{\mathrm{\acute{e}t}}(X_{\overline{\mathbb{Q}}}; \mathbb{Q}_\ell)$ as a Galois module. Each such $\rho$ has an L-function: at unramified primes $p$, $L_p(\rho, s) = \det(I_n - \rho(\Frob_p) p^{-s})^{-1}$, and the global Euler product $L(\rho, s) = \prod_p L_p$ is conjecturally meromorphic on $\mathbb{C}$ with a functional equation. Until you can match $\rho$ to something on the analytic side, all of this is conjecture; but the Galois reps themselves are concrete and well-defined.</p>
-  </li>
-  <li>
-    <span class="stop-section">Modular forms &amp; L-functions</span>
-    <span class="stop-title"><a href="./modular-forms.html#forms">Modular forms and Hecke eigenforms</a></span>
-    <p class="bridge">A modular form $f$ is a holomorphic function on the upper half-plane $\mathbb{H}$ transforming predictably under a congruence subgroup $\Gamma_0(N) \subset \mathrm{SL}_2(\mathbb{Z})$, with bounded growth at the cusps. Hecke operators $T_p$ act on $S_k(\Gamma_0(N))$, and a <em>Hecke eigenform</em> is a simultaneous eigenvector for all $T_p$. The eigenvalues $a_p(f)$ satisfy beautiful arithmetic relations and assemble into the L-function $L(f, s) = \sum a_n n^{-s}$ with Euler product $L(f, s) = \prod_p (1 - a_p p^{-s} + p^{k-1-2s})^{-1}$. Modular forms are the classical, hands-on shadow of automorphic representations of $\GL_2(\mathbb{A}_\mathbb{Q})$. The <a href="./automorphic-forms-adelic.html#dictionary" data-auto-inline-link="1" data-concept-id="classical-to-adelic-dictionary" data-blurb="A classical modular form $f \in M_k(\Gamma_0(N))$ corresponds to an adelic function $\phi_f$ via $\phi_f(\gamma g_\infty k_f) = (f|_k g_\infty)(i)$ for $\gamma \in \mathrm{GL}_2(\mathbb{Q})$, $g_\infty \in \mathrm{GL}_2(\mathbb{R})^+$, $k_f \in K_0(N)$. The map is bijective onto right-$K_0(N)$-invariant automorphic forms of weight $k$, and cusp forms map to cusp forms.">classical-to-adelic dictionary</a> makes the connection precise.</p>
-  </li>
-  <li>
-    <span class="stop-section">Modular forms &amp; L-functions</span>
-    <span class="stop-title"><a href="./L-functions.html#unified">L-functions: Euler products and functional equations</a></span>
-    <p class="bridge">Both sides of the Langlands picture produce L-functions in the same shape: a Dirichlet series $\sum a_n n^{-s}$ that factors as an Euler product $\prod_p L_p(s)$, with each local factor coming from local data (Frobenius eigenvalues on the Galois side; Satake parameters on the automorphic side). The completed L-function $\Lambda(s) = \Gamma\text{-factor}(s) \cdot L(s)$ is conjectured to extend meromorphically to $\mathbb{C}$ and satisfy $\Lambda(s) = \varepsilon \cdot \Lambda(k - s)$ for some sign / weight $k$. On the automorphic side, this is automatic from the transformation law of $\pi$ (Tate's thesis pattern, Godement-Jacquet). On the Galois side, it's conjectural until you've matched $\rho$ to an automorphic counterpart — and matching means agreement of these L-functions term by term.</p>
-  </li>
-  <li>
     <span class="stop-section">Number theory</span>
-    <span class="stop-title"><a href="./class-field-theory.html#artin">Class field theory: Langlands for $\GL_1$</a></span>
-    <p class="bridge">The proven prototype, in the language Langlands generalises. Class field theory says continuous characters of $\Gal(\overline{\mathbb{Q}}/\mathbb{Q})^{\mathrm{ab}}$ correspond bijectively to continuous characters of the idèle class group $\mathbb{A}_\mathbb{Q}^\times / \mathbb{Q}^\times$. Translated: 1-dim Galois representations $\leftrightarrow$ Hecke characters $\leftrightarrow$ automorphic representations of $\GL_1(\mathbb{A}_\mathbb{Q})$. The L-functions match: an Artin L-function for an abelian Galois character equals the Hecke L-function of the corresponding Hecke character. <em>This is exactly Langlands at $n=1$.</em> The whole program is about generalising this matching to $\GL_n$ for all $n$.</p>
-    <div class="figure-row">
-      <div class="figure-card" data-c="cyan">
-        <div class="fc-portrait" aria-hidden="true">EA</div>
-        <div class="fc-body">
-          <div class="fc-name">Emil Artin</div>
-          <div class="fc-dates">1898–1962</div>
-          <p class="fc-contrib">Proved the reciprocity isomorphism $\Gal(\overline{\mathbb{Q}}/\mathbb{Q})^{\mathrm{ab}} \cong \widehat{\mathbb{A}_\mathbb{Q}^\times / \mathbb{Q}^\times}$ in the 1920s, building on Hilbert and Takagi. Without his bridge, the abelian half of the Langlands picture would still be open.</p>
-        </div>
-      </div>
-      <div class="figure-card" data-c="cyan">
-        <div class="fc-portrait" aria-hidden="true">RL</div>
-        <div class="fc-body">
-          <div class="fc-name">Robert Langlands</div>
-          <div class="fc-dates">b. 1936</div>
-          <p class="fc-contrib">Sketched the program in a 1967 letter to André Weil — a 17-page handwritten conjecture proposing that all of class field theory generalises non-abelianly to $\GL_n$ via L-function matching. Wolf Prize 1995–96, Abel Prize 2018.</p>
-        </div>
-      </div>
-    </div>
+    <p class="bridge">The first side: the symmetries of all algebraic numbers, seen through their actions on vector spaces. All but finitely many primes give a matrix, up to conjugation, and so a characteristic polynomial.</p>
   </li>
-  <li class="endpoint">
-    <span class="stop-section">Modular forms &amp; L-functions · capstone</span>
-    <span class="stop-title"><a href="./langlands-program.html#capstone">The Langlands program — universal reciprocity</a></span>
-    <p class="bridge">Modularity (the proven $n=2$ case for elliptic curves over $\mathbb{Q}$) and Sato-Tate (the symmetric-power consequence) are the visible tip of the iceberg. The full program predicts: every $n$-dim "geometric" Galois representation comes from a cuspidal automorphic representation of $\GL_n(\mathbb{A})$, with matching L-functions; functoriality lifts (Sym, base change, endoscopic transfer) extend the picture; and conjecturally a single universal Tannakian fundamental group $L_F$ — the <em>Langlands group</em> — has the cuspidal automorphic reps of $\GL_n$ as its $n$-dim representations. Compatibility with the motivic Galois group from Tour 7 is the deepest layer: every Galois rep arising from étale cohomology should be modular. Partially proven, mostly conjectural; the largest open program in modern number theory.</p>
-    <div class="figure-row">
-      <div class="figure-card" data-c="cyan">
-        <div class="fc-portrait" aria-hidden="true">WI</div>
-        <div class="fc-body">
-          <div class="fc-name">Andrew Wiles</div>
-          <div class="fc-dates">b. 1953</div>
-          <p class="fc-contrib">Proved (1995, with Taylor for the patching) modularity for semistable elliptic curves over $\mathbb{Q}$ — the proven $\GL_2$ case of the Langlands program. The deformation-theoretic $R = T$ identity is the engine.</p>
-        </div>
-      </div>
-      <div class="figure-card" data-c="cyan">
-        <div class="fc-portrait" aria-hidden="true">KW</div>
-        <div class="fc-body">
-          <div class="fc-name">Khare–Wintenberger</div>
-          <div class="fc-dates">2009</div>
-          <p class="fc-contrib">Proved Serre's conjecture: every odd irreducible mod-$\ell$ Galois rep is modular. The mod-$\ell$ analogue of Langlands for $\GL_2$ — and a building block for downstream automorphy lifting.</p>
-        </div>
-      </div>
-    </div>
+  <li>
+    <span class="stop-title"><a href="./modular-forms.html#forms">Modular forms</a></span>
+    <span class="stop-section">Modular forms &amp; L-functions</span>
+    <p class="bridge">The second side: functions on the upper half-plane with a large symmetry. The most important of them, the Hecke eigenforms, also give one number for each prime.</p>
+  </li>
+  <li>
+    <span class="stop-title"><a href="./L-functions.html#unified">$L$-functions</a></span>
+    <span class="stop-section">Modular forms &amp; L-functions</span>
+    <p class="bridge">Both sides pack their data at the primes into a product over primes. Two objects correspond when these products agree, factor by factor.</p>
+  </li>
+  <li>
+    <span class="stop-title"><a href="./class-field-theory.html#artin">The Artin map</a></span>
+    <span class="stop-section">Number theory</span>
+    <p class="bridge">The case of dimension $1$ is a theorem. Characters of the Galois group correspond to characters built from arithmetic. Quadratic reciprocity is an example.</p>
+  </li>
+  <li>
+    <span class="stop-title"><a href="./langlands-program.html#capstone">The Langlands program</a></span>
+    <span class="stop-section">Modular forms &amp; L-functions</span>
+    <p class="bridge">The program asks for the same in every dimension. Modularity of elliptic curves over $\mathbb{Q}$ is a known part of dimension $2$. Most of the rest is conjecture.</p>
   </li>
 </ol>
 
-<aside class="context" data-c="cyan">
-  <span class="ctx-label">A 17-page letter</span>
-  <blockquote>I am writing to you about a number of points concerning automorphic forms and number theory which puzzle me. … I will state my conjectures in fact in such generality as to render them virtually meaningless without further restrictions on the groups in question.<cite>— Robert Langlands to André Weil, January 1967</cite></blockquote>
-  Langlands closed the letter offering: "If you are willing to read it with this in mind, I would be grateful." Weil read it. Six decades later, the program it sketched remains the largest open enterprise in number theory.
-</aside>
-
-<aside class="deep-dive" data-c="cyan">
-  <span class="dd-label">Deep dive →</span>
-  <span class="dd-body">Same arc as a single long-form essay: <a class="dd-link" href="./capstone-langlands-arc-story.html">Langlands philosophy — reciprocity as L-function matching</a>.</span>
-</aside>
-
-<aside class="callback">
-  <div class="ttl">Diverges into</div>
-  <ul>
-    <li>Tour 1 (BSD road) and Tour 2 (FLT proof) walk the proven $\GL_2$ corner: BSD pinpoints the analytic-rank-equals-algebraic-rank statement that modularity makes meaningful; FLT uses Ribet + Wiles + Khare-Wintenberger as ingredients.</li>
-    <li>Tour 7 (solvability across mathematics) ends at the motivic Galois group $G_{\mathrm{mot}}$; the conjectural compatibility with the Langlands group $L_F$ is the deepest rung of the picture.</li>
-    <li>Tour 8 (Hodge theory) ends at the Hodge conjecture; the Tannakian rephrasing surjectivity-of-the-Hodge-realization is the analytic mirror of the Langlands compatibility predicted on the étale side.</li>
-  </ul>
-</aside>
+<div class="tour-finish">
+<h3>A question to finish with</h3>
+<p>The field $\mathbb{Q}(i)$ gives a character of the Galois group. For an odd prime $p$ its value at Frobenius is $1$ if $p$ splits in $\mathbb{Q}(i)$, and $-1$ if not. Which character on the arithmetic side matches it?</p>
+<details><summary>Answer</summary><p>The one with value $1$ if $p\equiv1$ modulo $4$ and $-1$ if $p\equiv3$. An odd prime splits in $\mathbb{Q}(i)$ exactly when $-1$ is a square modulo $p$, that is, when $p\equiv1$ modulo $4$. A question about factoring is answered by a remainder.</p></details>
+</div>
+<p class="tour-next">Next: <a href="#sato-tate">Sato–Tate: semicircles from elliptic curves</a> or <a href="#flt-proof">How Fermat’s Last Theorem was proved</a>.</p>
 </section>
 
 <section class="tour" id="millennium-prizes" data-color="orange">
 <h2>10. The seven Millennium Prize Problems</h2>
-<p class="tour-goal">Goal: a guided tour of the seven problems Clay posed in 2000, the modern Hilbert list — each a different <em>flavor</em> of difficulty. Six remain open; one (Poincaré) was solved by Perelman in 2003.</p>
+<p class="tour-goal">What do the seven problems ask, and which of them is solved?</p>
+<p class="tour-essay">The same story told at length, on one page: <a href="./capstone-millennium-prizes-story.html">The seven Millennium Prize Problems</a>.</p>
 
 <ol class="tour">
   <li>
+    <span class="stop-title"><a href="./L-functions.html#zeta">The Riemann hypothesis</a></span>
     <span class="stop-section">Modular forms &amp; L-functions</span>
-    <span class="stop-title"><a href="./L-functions.html#zeta">Riemann Hypothesis</a></span>
-    <p class="bridge">All non-trivial zeros of the Riemann zeta function lie on the critical line: $\zeta(s) = 0$ with $0 &lt; \Re s &lt; 1$ implies $\Re s = \tfrac12$. Riemann (1859) proved the functional equation and conjectured the line in a single eight-page memoir; Hardy (1914) showed infinitely many zeros lie there, Selberg (1942) gave them positive density, and Conrey (1989) pushed the lower bound past $40\%$. By Mellin inversion the conjecture is equivalent to the strongest error term $\pi(x) = \mathrm{Li}(x) + O(\sqrt{x}\log x)$. What's missing is any handle on the off-line zeros: the explicit formula trades primes for zeros, but no analytic technique controls real parts uniformly. Random-matrix heuristics (Montgomery–Odlyzko) match zero spacings to GUE statistics, hinting at a spectral interpretation no one has yet built. The first $10^{13}$ zeros lie on the line — necessary, not sufficient.</p>
+    <p class="bridge">The zeta function has zeros in the strip $0\lt \Re s\lt 1$. Do they all have real part $\frac12$? The answer controls how evenly the primes are spread.</p>
   </li>
   <li>
+    <span class="stop-title"><a href="./complexity-theory.html#p-np">P versus NP</a></span>
     <span class="stop-section">Logic &amp; foundations</span>
-    <span class="stop-title"><a href="./complexity-theory.html">P versus NP</a></span>
-    <p class="bridge">Does every problem whose certificates check in polynomial time also <em>solve</em> in polynomial time? Formally: is $\mathrm{P} = \mathrm{NP}$? The framework is Cook–Levin (1971): SAT is $\mathrm{NP}$-complete, so an efficient SAT solver collapses the hierarchy and a hardness proof for SAT separates the classes. Two known barriers block the obvious attacks. Relativization (Baker–Gill–Solovay 1975) shows oracle-relative diagonal arguments cannot decide it. Natural proofs (Razborov–Rudich 1997) show "constructive, large" combinatorial lower bounds would break standard cryptographic assumptions. Algebrization (Aaronson–Wigderson 2008) rules out a third class. Concrete progress is restricted-model: $\mathrm{AC}^0$ separations, monotone circuit lower bounds, $\mathrm{NEXP} \not\subset \mathrm{ACC}^0$ (Williams 2011). The barrier is that we have no technique strong enough to separate $\mathrm{P}$ from $\mathrm{NP}$ that doesn't relativize or algebrize.</p>
+    <p class="bridge">If a solution can be checked quickly, can one be found quickly? Most experts expect not, but nobody can prove it.</p>
   </li>
   <li>
+    <span class="stop-title"><a href="./hodge-theory.html#hodge-conjecture">The Hodge conjecture</a></span>
     <span class="stop-section">Algebraic geometry</span>
-    <span class="stop-title"><a href="./hodge-theory.html#hodge-conjecture">Hodge Conjecture</a></span>
-    <p class="bridge">For $X$ smooth projective over $\mathbb{C}$, the cycle-class map sends an algebraic codimension-$p$ cycle to a class in $H^{2p}(X,\mathbb{Q}) \cap H^{p,p}(X)$. Hodge (1941, refined 1950) conjectured the converse: every rational $(p,p)$-class is a $\mathbb{Q}$-linear combination of cycle classes. The case $p = 1$ is the Lefschetz $(1,1)$-theorem, proved via the exponential sequence; this is the only systematically settled case. Deligne's absolute Hodge cycles (1982) and Voisin's results on Kähler analogues sharpen the picture, and the conjecture is known for low-dimensional varieties, abelian varieties of CM type, and uniruled fourfolds. What's missing is a construction: there is no general procedure for building an algebraic cycle from a Hodge class. The Tannakian rephrasing — surjectivity of the motivic Galois group onto its Hodge realization — is equivalent but no easier; that's the deep equivalence Tour 8 walks.</p>
+    <p class="bridge">On a smooth projective variety, some cohomology classes look as if they came from subvarieties. Do they all?</p>
   </li>
   <li>
+    <span class="stop-title"><a href="./gauge-theory.html#curvature-yang-mills">Yang–Mills and the mass gap</a></span>
     <span class="stop-section">Mathematical physics</span>
-    <span class="stop-title"><a href="./gauge-theory.html">Yang–Mills existence and mass gap</a></span>
-    <p class="bridge">Construct a quantum Yang–Mills theory on $\mathbb{R}^4$ for any compact simple gauge group $G$ — satisfying the Wightman axioms (1956) or the Osterwalder–Schrader axioms (1973) — and prove the spectrum has a positive mass gap $\Delta &gt; 0$, i.e. the lightest excitation above the vacuum has strictly positive mass. The Lagrangian $\mathcal{L} = -\tfrac{1}{4}\,\mathrm{tr}(F_{\mu\nu}F^{\mu\nu})$ is well defined classically and gives spectacular perturbative predictions; Wilson's lattice formulation (1974) yields rigorous mass-gap proofs in finite volume and at strong coupling. What's missing is a continuum, infinite-volume, axiomatic construction. The expected obstacle is asymptotic freedom combined with confinement: the theory is weakly coupled at short distance but strongly coupled at long distance, and no analytic method controls both regimes simultaneously. Two-dimensional Yang–Mills is solved (Migdal); $3{+}1$ Yang–Mills is the open Clay problem.</p>
+    <p class="bridge">The page gives the classical theory. The problem is to construct the quantum theory in four dimensions, and to prove that its lightest particle has positive mass.</p>
   </li>
   <li>
+    <span class="stop-title"><a href="./partial-differential-equations.html#weak-solutions">Navier–Stokes</a></span>
     <span class="stop-section">Analysis</span>
-    <span class="stop-title"><a href="./partial-differential-equations.html">Navier–Stokes existence and smoothness</a></span>
-    <p class="bridge">For incompressible fluid flow on $\mathbb{R}^3$ governed by
-$$\partial_t u + (u\cdot\nabla)u = -\nabla p + \nu\Delta u, \qquad \nabla\cdot u = 0,$$
-with smooth, finite-energy initial data, do smooth solutions exist for all time? Leray (1934) constructed global weak solutions and proved energy inequality; uniqueness and regularity remain open. The 2D problem is fully solved (Ladyzhenskaya 1959 — smooth forever). In 3D, partial-regularity (Caffarelli–Kohn–Nirenberg 1982) bounds the singular set's Hausdorff dimension below $1$, and Tao (2016) showed singularity formation for an averaged Navier–Stokes equation. What's missing is a regularity criterion that survives the supercritical scaling: the natural energy $\|u\|_{L^2}$ is critical for energy conservation but supercritical for the nonlinearity. Every known controlled quantity scales the wrong way — the critical regularity is a barrier nobody has crossed.</p>
+    <p class="bridge">The equations of a viscous fluid in three dimensions have weak solutions for all time. If the fluid starts smoothly, does it stay smooth? The page explains what a weak solution is, on a simpler equation.</p>
   </li>
   <li>
+    <span class="stop-title"><a href="./bsd.html#bsd-rank-equality">Birch and Swinnerton-Dyer</a></span>
     <span class="stop-section">Modular forms &amp; L-functions</span>
-    <span class="stop-title"><a href="./bsd.html">Birch and Swinnerton-Dyer</a></span>
-    <p class="bridge">For an elliptic curve $E/\mathbb{Q}$ with L-function $L(E,s)$, the analytic rank $\mathrm{ord}_{s=1}L(E,s)$ equals the algebraic (Mordell–Weil) rank of $E(\mathbb{Q})$. The conjecture goes back to Birch and Swinnerton-Dyer's 1965 numerical experiments at Cambridge, refined to a precise leading-coefficient formula (BSD II) involving the Tate–Shafarevich group $\Sha(E/\mathbb{Q})$, the regulator, and the Tamagawa numbers. The proven cases are analytic rank $\leq 1$, by the chain Gross–Zagier (1986) — relating heights of Heegner points to $L'(E,1)$ — together with Kolyvagin (1989), whose Euler-system argument bounds $\Sha$. What's missing for rank $\geq 2$ is a construction of independent points: there is no rank-2 analogue of the Heegner-point machine. Even finiteness of $\Sha$ is open in general — the modularity of $E$ is necessary input but not sufficient.</p>
+    <p class="bridge">Does the order of vanishing of $L(E,s)$ at $s=1$ equal the rank of $E(\mathbb{Q})$?</p>
   </li>
-  <li class="endpoint">
-    <span class="stop-section">Geometry &amp; topology · solved</span>
-    <span class="stop-title"><a href="./ricci-flow.html#poincare">Poincaré Conjecture</a></span>
-    <p class="bridge">Every simply-connected closed $3$-manifold is homeomorphic to $S^3$. Poincaré posed it in 1904; the analogues in dimension $\geq 5$ (Smale, 1961) and dimension $4$ (Freedman, 1982 — topological category) fell first, leaving the original 3-dimensional case as the hardest. Hamilton (1982) introduced Ricci flow $\partial_t g = -2\,\mathrm{Ric}(g)$ as a heat-equation deformation of metrics, and proved the round-3-sphere result for positive-Ricci initial data — but generic flows develop singularities. Perelman (2002–03), in three preprints on the arXiv, completed the program: a monotone entropy functional ruling out collapse, an $\varepsilon$-canonical-neighborhood structure for high-curvature regions, and Ricci flow with surgery that excises and continues past singularities. The thicker statement — Thurston's geometrization conjecture, classifying all closed 3-manifolds — fell with the same machine. The only Clay problem solved; Perelman declined the Fields Medal (2006) and the prize (2010).</p>
+  <li>
+    <span class="stop-title"><a href="./ricci-flow.html#poincare">The Poincaré conjecture</a></span>
+    <span class="stop-section">Geometry &amp; topology</span>
+    <p class="bridge">If every loop in a closed three-dimensional manifold can be contracted, is it the three-sphere? Yes: Perelman proved it in 2002–03 with Ricci flow. It is the only one of the seven solved so far.</p>
   </li>
 </ol>
 
-<aside class="context" data-c="orange">
-  <span class="ctx-label">Hilbert at the ICM</span>
-  <blockquote>Who of us would not be glad to lift the veil behind which the future lies hidden; to cast a glance at the next advances of our science and at the secrets of its development during future centuries?<cite>— David Hilbert, "Mathematische Probleme," Paris ICM, 1900</cite></blockquote>
-  Hilbert's 23 problems shaped twentieth-century mathematics. The Clay list of 2000 is the closest modern analogue — seven problems chosen for prestige, depth, and a $1{,}000{,}000 prize each. As of 2026 the prize has been awarded once.
-</aside>
-
-<aside class="deep-dive" data-c="orange">
-  <span class="dd-label">Deep dive →</span>
-  <span class="dd-body">Same arc as a single long-form essay: <a class="dd-link" href="./capstone-millennium-prizes-story.html">The seven Millennium Prize Problems</a>.</span>
-</aside>
-
-<aside class="callback">
-  <div class="ttl">Diverges into</div>
-  <ul>
-    <li>Tour 1 (BSD) walks problem 6 stop-by-stop; Tour 2 (FLT) shows the Wiles modularity machinery that informs the conjectural arithmetic side of BSD.</li>
-    <li>Tour 8 (Hodge theory) walks problem 3 — the Hodge filtration and what an "algebraic cycle" means.</li>
-    <li>Tour 9 (Langlands) explains the conjectural unification within which RH for $\zeta$ becomes one case of the generalised Riemann hypothesis for automorphic L-functions.</li>
-  </ul>
-</aside>
+<div class="tour-finish">
+<h3>A question to finish with</h3>
+<p>Which of the open problems could be settled by a single counterexample?</p>
+<details><summary>Answer</summary><p>The Riemann hypothesis, by one zero off the line. The Hodge conjecture, by one class. Birch and Swinnerton-Dyer, by one curve. For Navier–Stokes the prize also accepts one smooth start that breaks down. For P versus NP, one fast algorithm for an NP-complete problem would prove equality, but no single example can prove the opposite. Yang–Mills asks for a construction.</p></details>
+</div>
+<p class="tour-next">Next: <a href="#bsd-road">The road to BSD</a> or <a href="#hodge-arc">What is Hodge theory?</a>.</p>
 </section>
 
 <section class="tour" id="sato-tate" data-color="cyan">
 <h2>11. Sato–Tate: semicircles from elliptic curves</h2>
-<p class="tour-goal">Goal: trace one of the most beautiful equidistribution laws in number theory — Frobenius traces of a non-CM elliptic curve fill the Hasse interval by the semicircle density $\tfrac{2}{\pi}\sin^2\theta\,d\theta$ — and see how it became a theorem via symmetric powers and potential modularity.</p>
+<p class="tour-goal">Count the points of one elliptic curve modulo many primes. How are the errors spread?</p>
+<p class="tour-essay">The same story told at length, on one page: <a href="./capstone-satotate-story.html">Sato–Tate</a>.</p>
 
 <ol class="tour">
   <li>
+    <span class="stop-title"><a href="./sato-tate.html#angle">The Frobenius angle</a></span>
     <span class="stop-section">Modular forms &amp; L-functions</span>
-    <span class="stop-title"><a href="./elliptic-curves.html#group">Elliptic curves and Frobenius traces $a_p(E)$</a></span>
-    <p class="bridge">Start with an elliptic curve $E/\mathbb{Q}$ in Weierstrass form $y^2 = x^3 + ax + b$. Reduce modulo a prime $p$ of good reduction and count points: $\#E(\mathbb{F}_p) = p + 1 - a_p(E)$. The integer $a_p$ is the trace of Frobenius on the Tate module; Hasse (1933) proved $|a_p| \leq 2\sqrt{p}$, so writing $a_p = 2\sqrt{p}\cos\theta_p$ defines a Frobenius angle $\theta_p \in [0, \pi]$. As $p$ varies, the question is: how do the angles $\{\theta_p\}$ distribute on $[0,\pi]$? Numerical experiments (Sato, 1960s — by hand on $y^2 = x^3 - x + 1$) and independent theoretical work (Tate, same period) suggested a universal answer for non-CM curves: the angles equidistribute with respect to a specific measure. The CM case is genuinely different and was settled first via Hecke L-functions; non-CM was the hard one.</p>
+    <p class="bridge">The number of points modulo $p$ is $p+1-a_p$, with $|a_p|\le2\sqrt p$. So $a_p=2\sqrt p\cos\theta_p$, and each prime gives one angle. How are the angles distributed?</p>
   </li>
   <li>
+    <span class="stop-title"><a href="./sato-tate.html#measure">The Sato–Tate measure</a></span>
     <span class="stop-section">Modular forms &amp; L-functions</span>
-    <span class="stop-title"><a href="./sato-tate.html#measure">The Sato–Tate distribution $\tfrac{2}{\pi}\sin^2\theta\,d\theta$</a></span>
-    <p class="bridge">The conjectured limiting measure is
-$$d\mu_{ST}(\theta) = \frac{2}{\pi}\sin^2\theta\,d\theta \quad\text{on } [0,\pi].$$
-This is exactly the pushforward of Haar measure on $\mathrm{SU}(2)$ under conjugacy classes, identifying $\theta$ with the eigenvalue argument $e^{\pm i\theta}$ of a unitary $2\times 2$ matrix. The shape: zero density at the endpoints ($\theta = 0, \pi$, i.e. $a_p = \pm 2\sqrt{p}$), maximum density at $\theta = \pi/2$ (i.e. $a_p = 0$). Plotting normalized traces $a_p/(2\sqrt{p})$ for the first few thousand primes for any non-CM curve produces the unmistakable semicircle. Why $\mathrm{SU}(2)$? Because the image of the $\ell$-adic Galois representation $\rho_{E,\ell}\colon \Gal(\overline{\mathbb{Q}}/\mathbb{Q}) \to \GL_2(\mathbb{Q}_\ell)$ is open in $\GL_2$ for non-CM $E$ (Serre 1972), and the natural "compact form" carrying Frobenius conjugacy classes is $\mathrm{SU}(2)$ via the Hodge–Tate weights.</p>
+    <p class="bridge">For a curve without complex multiplication the density is $\frac2\pi\sin^2\theta$. It is the density of the angle of a random matrix in $\mathrm{SU}(2)$, which suggests where to look for a proof.</p>
   </li>
   <li>
+    <span class="stop-title"><a href="./sato-tate.html#symn">Symmetric powers</a></span>
     <span class="stop-section">Modular forms &amp; L-functions</span>
-    <span class="stop-title"><a href="./L-functions.html#modularity">L-functions of symmetric powers</a></span>
-    <p class="bridge">The proof strategy goes through harmonic analysis on $\mathrm{SU}(2)$, whose irreducibles are the symmetric powers $\mathrm{Sym}^n\mathbb{C}^2$ with characters the Chebyshev polynomials $U_n(\cos\theta) = \sin((n+1)\theta)/\sin\theta$. Form the symmetric-power L-function
-$$L(\mathrm{Sym}^n E, s) = \prod_p \prod_{k=0}^n (1 - \alpha_p^{n-k}\beta_p^k\,p^{-s})^{-1},$$
-where $\alpha_p, \beta_p$ are the Frobenius eigenvalues with $\alpha_p\beta_p = p$. By Wiener–Ikehara, equidistribution against $\mu_{ST}$ is equivalent to: for every $n \geq 1$, $L(\mathrm{Sym}^n E, s)$ is holomorphic and non-vanishing on $\Re s \geq 1$. Cases $n = 2, 3, 4$ were known classically (Gelbart–Jacquet, Kim–Shahidi, Kim 1999–2003). The hard case is uniformity in $n$ — and that requires showing each $\mathrm{Sym}^n$ is automorphic, i.e. the Galois representation $\mathrm{Sym}^n\rho_{E,\ell}$ matches a cuspidal automorphic representation of $\GL_{n+1}(\mathbb{A})$.</p>
+    <p class="bridge">To prove such a law it is enough that the averages of certain test functions tend to $0$. The $n$-th test function belongs to an $L$-function, that of the $n$-th symmetric power of $E$.</p>
   </li>
   <li>
+    <span class="stop-title"><a href="./modularity-and-flt.html#modularity">Modularity</a></span>
     <span class="stop-section">Modular forms &amp; L-functions</span>
-    <span class="stop-title"><a href="./modularity-and-flt.html#modularity">Modularity and potential modularity</a></span>
-    <p class="bridge">Wiles (1994) and Breuil–Conrad–Diamond–Taylor (2001) proved every elliptic curve over $\mathbb{Q}$ is modular: $\rho_{E,\ell}$ matches the Galois representation attached to a weight-$2$ newform of level $N_E$. That settles $\mathrm{Sym}^1$. For higher symmetric powers, the breakthrough was <em>potential</em> modularity — Taylor's strategy of proving modularity over an unspecified totally real extension $F/\mathbb{Q}$, which is enough to force analytic continuation and non-vanishing of the $L$-function on $\Re s \geq 1$ via Brauer induction. Clozel–Harris–Taylor (2008) and Taylor (2008) implemented this for all $\mathrm{Sym}^n$, $n \geq 1$, using automorphy lifting theorems on unitary groups together with a clever choice of auxiliary CM field. Barnet-Lamb–Geraghty–Harris–Taylor (2011) extended the argument to non-CM Hilbert modular forms, completing the picture for elliptic curves over arbitrary totally real fields.</p>
+    <p class="bridge">These $L$-functions must extend to $\Re s\ge1$ without a zero there. For $n=1$ this follows from modularity. For larger $n$ a weaker statement was enough: the symmetric power becomes modular over some larger field.</p>
   </li>
-  <li class="endpoint">
-    <span class="stop-section">Modular forms &amp; L-functions · capstone</span>
-    <span class="stop-title"><a href="./sato-tate.html#coda">The Sato–Tate theorem</a></span>
-    <p class="bridge">The proven theorem (Clozel–Harris–Shepherd-Barron–Taylor 2008, Barnet-Lamb–Geraghty–Harris–Taylor 2011, Barnet-Lamb–Gee–Geraghty 2011): for any non-CM elliptic curve $E$ over a totally real number field $F$, the Frobenius angles $\theta_\mathfrak{p}$ at primes of good reduction equidistribute with respect to $d\mu_{ST}$. The CM case has its own (older) story via Hecke Grössencharakteren and gives a different limit measure (uniform on $[0,\pi]$). Generalizations form one of the most active corners of the Langlands program. The <em>generalized Sato–Tate conjecture</em> (Serre, refined by Katz–Sarnak) predicts that for any motive, normalized Frobenius traces equidistribute against Haar measure on the maximal compact subgroup of the associated $L$-group; for $\GL_n$ automorphic forms and higher-genus abelian varieties most cases remain open. The Katz–Sarnak heuristic links L-function zero spacings to random-matrix ensembles — the spectral mirror of Sato–Tate.</p>
-    <div class="figure-row">
-      <div class="figure-card" data-c="cyan">
-        <div class="fc-portrait" aria-hidden="true">RT</div>
-        <div class="fc-body">
-          <div class="fc-name">Richard Taylor</div>
-          <div class="fc-dates">b. 1962</div>
-          <p class="fc-contrib">Architect of the potential-modularity strategy. Proved Sato–Tate for non-CM elliptic curves over totally real fields (CHT 2008, BLGHT 2011) by lifting modularity over auxiliary totally real extensions. Breakthrough Prize 2015.</p>
-        </div>
-      </div>
-      <div class="figure-card" data-c="cyan">
-        <div class="fc-portrait" aria-hidden="true">MH</div>
-        <div class="fc-body">
-          <div class="fc-name">Michael Harris</div>
-          <div class="fc-dates">b. 1954</div>
-          <p class="fc-contrib">Co-author on Clozel–Harris–Taylor automorphy lifting and the Sato–Tate proof; built the theory of Galois representations on unitary Shimura varieties that powers most modern automorphy results.</p>
-        </div>
-      </div>
-    </div>
+  <li>
+    <span class="stop-title"><a href="./sato-tate.html#coda">What comes after</a></span>
+    <span class="stop-section">Modular forms &amp; L-functions</span>
+    <p class="bridge">The law is now a theorem for every elliptic curve over $\mathbb{Q}$ without complex multiplication. The same question for other varieties and other automorphic forms is mostly open.</p>
   </li>
 </ol>
 
-<aside class="context" data-c="cyan">
-  <span class="ctx-label">Two parallel conjectures, 1960s</span>
-  <blockquote>The conjecture appeared in print in a paper of mine on $L$-functions, with full attribution to Sato, who had observed it numerically, and to Tate, who had given a theoretical reason on the level of the symmetric powers. The fact that Sato and Tate arrived at the same prediction by genuinely different routes — Sato from histograms of point counts, Tate from the structure of the Galois group acting on $\ell$-adic cohomology — was the first sign that the answer was structural, not coincidental.<cite>— Jean-Pierre Serre, paraphrasing his 1968 Abelian L-Adic Representations note</cite></blockquote>
-  Mikio Sato (Kyoto, computational experiments) and John Tate (Harvard, Galois-representation viewpoint) independently arrived at the semicircle prediction in the mid-1960s. Forty years passed between conjecture and proof; the proof needed almost every tool the Langlands program developed in those decades.
-</aside>
-
-<aside class="deep-dive" data-c="cyan">
-  <span class="dd-label">Deep dive →</span>
-  <span class="dd-body">Same arc as a single long-form essay: <a class="dd-link" href="./capstone-satotate-story.html">Sato–Tate — semicircles from elliptic curves</a>.</span>
-</aside>
-
-<aside class="callback">
-  <div class="ttl">Diverges into</div>
-  <ul>
-    <li>Tour 1 (BSD road) shares the elliptic-curve / L-function setup; BSD asks about the order of vanishing at $s=1$, while Sato–Tate asks about the equidistribution of normalized $a_p$ on the critical line.</li>
-    <li>Tour 2 (FLT proof) walks the modularity theorem that supplies the $n=1$ symmetric power and the automorphy-lifting machinery extended to $\mathrm{Sym}^n$.</li>
-    <li>Tour 9 (Langlands philosophy) provides the framing: Sato–Tate is the equidistribution shadow of Langlands functoriality for $\mathrm{Sym}^n\colon \GL_2 \to \GL_{n+1}$.</li>
-  </ul>
-</aside>
+<div class="tour-finish">
+<h3>A question to finish with</h3>
+<p>For a curve without complex multiplication, for what share of the primes is $|a_p|\le\sqrt p$?</p>
+<details><summary>Answer</summary><p>For about $61\%$. The condition is $|\cos\theta_p|\le\frac12$, that is, $\frac\pi3\le\theta_p\le\frac{2\pi}3$. The integral of $\frac2\pi\sin^2\theta$ over this range is $\frac13+\frac{\sqrt3}{2\pi}\approx0.609$. If the angles were spread evenly it would be $\frac13$.</p></details>
+</div>
+<p class="tour-next">Next: <a href="#langlands-arc">Langlands philosophy</a> or <a href="#bsd-road">The road to BSD</a>.</p>
 </section>
 
-<section id="build-your-own">
-<p class="small">If the path you want isn't here, <a href="./pathway.html">Pathway</a> lays out the route to any goal you pick, in study order.</p>
+<section class="tour" id="one-triangle" data-color="yellow">
+<h2>12. One triangle</h2>
+<p class="tour-goal">Follow a single triangle through four pages. Why does the boundary of a boundary vanish, and what does that have to do with integrals?</p>
+
+<ol class="tour">
+  <li>
+    <span class="stop-title"><a href="./simplicial-complexes-combinatorial.html#complex">The triangle as a list</a></span>
+    <span class="stop-section">Combinatorics &amp; graph theory</span>
+    <p class="bridge">Call the corners $0$, $1$, $2$. The filled triangle is the list of all its faces: three corners, three edges and $\{0,1,2\}$ itself. Take $\{0,1,2\}$ out and the list is still a complex, a loop of three edges.</p>
+  </li>
+  <li>
+    <span class="stop-title"><a href="./homological.html#complexes">Its boundary</a></span>
+    <span class="stop-section">Algebra &amp; homological</span>
+    <p class="bridge">Give the edges directions. The boundary of the triangle is $[1,2]-[0,2]+[0,1]$, and the boundary of that is $([2]-[1])-([2]-[0])+([1]-[0])=0$. Change one sign and it is not. In the empty triangle the loop is still a cycle, but it bounds nothing: a hole.</p>
+  </li>
+  <li>
+    <span class="stop-title"><a href="./differential-forms.html#integration">An integral round it</a></span>
+    <span class="stop-section">Geometry &amp; topology</span>
+    <p class="bridge">Now put the corners at $(0,0)$, $(1,0)$, $(0,1)$ and integrate $x\,dy$ along the boundary. Two edges give $0$: on one $y$ does not change, on the other $x=0$. The slanted edge gives $\frac12$.</p>
+  </li>
+  <li>
+    <span class="stop-title"><a href="./differential-forms.html#stokes">Stokes’ theorem</a></span>
+    <span class="stop-section">Geometry &amp; topology</span>
+    <p class="bridge">The integral of $d(x\,dy)=dx\wedge dy$ over the triangle is its area, also $\frac12$. Stokes’ theorem says that this is no accident. Turn the triangle over and both sides become $-\frac12$.</p>
+  </li>
+</ol>
+
+<div class="tour-finish">
+<h3>A question to finish with</h3>
+<p>Take the square with corners $0,1,2,3$ in this order, cut along the edge from $0$ to $2$. What is the boundary of $[0,1,2]+[0,2,3]$, and why does the cut not matter for the integral of $x\,dy$?</p>
+<details><summary>Answer</summary><p>$[1,2]-[0,2]+[0,1]+[2,3]-[0,3]+[0,2]=[0,1]+[1,2]+[2,3]-[0,3]$, the four sides in order. The cut occurs once in each direction and cancels. In the integral it is also run along once each way, so its two contributions cancel too, and the four sides give the area of the square.</p></details>
+</div>
+<p class="tour-next">Next: <a href="#cohomology">What is cohomology?</a> or <a href="#hodge-arc">What is Hodge theory?</a>.</p>
 </section>
 
 <footer>Part of the Interactive Mathematics Notebook · open in a browser, no server needed</footer>
 
+<script src="./changelogs/tours.js"></script>
+<script src="./js/changelog.js"></script>
 </main>
 
 <script>
 /* Tour switcher: cards toggle one tour on at a time; URL hash mirrors state. */
 (function(){
-  const VALID = new Set(['bsd-road','flt-proof','cohomology','sets-to-topoi','sound-to-wavelets','local-global','solvability-arc','hodge-arc','langlands-arc','millennium-prizes','sato-tate']);
-  const titleMap = {
-    'bsd-road':'1. The road to BSD',
-    'flt-proof':"2. How Fermat's Last Theorem was proved",
-    'cohomology':'3. What is cohomology?',
-    'sets-to-topoi':'4. From naive sets to ∞-topoi',
-    'sound-to-wavelets':'5. From sound to wavelets',
-    'local-global':'6. The local–global principle',
-    'solvability-arc':'7. Solvability across mathematics',
-    'hodge-arc':'8. What is Hodge theory?',
-    'langlands-arc':'9. Langlands philosophy',
-    'millennium-prizes':'10. The seven Millennium Prize Problems',
-    'sato-tate':'11. Sato–Tate: semicircles from elliptic curves'
-  };
-  const colorMap = {
-    'bsd-road':'cyan','flt-proof':'yellow','cohomology':'violet',
-    'sets-to-topoi':'green','sound-to-wavelets':'pink','local-global':'blue',
-    'solvability-arc':'violet','hodge-arc':'green','langlands-arc':'cyan',
-    'millennium-prizes':'orange','sato-tate':'cyan'
-  };
+  // The page's own sections are the list of tours: id, heading, colour.
+  const tourOf = (id) => id ? document.querySelector(`section.tour[id="${CSS.escape(id)}"]`) : null;
   // History strategy: pushState on user-driven navigation (card click, back
   // button) so the browser back arrow returns to the prior view; replaceState
   // only for hash-sync side-effects (popstate, hashchange echo).
   function applyState(id){
-    const valid = id && VALID.has(id);
+    const tour = tourOf(id), valid = !!tour;
     document.querySelectorAll('section.tour').forEach(s => {
       s.classList.toggle('is-active', valid && s.id === id);
     });
@@ -1342,9 +820,9 @@ where $\alpha_p, \beta_p$ are the Frobenius eigenvalues with $\alpha_p\beta_p = 
     if(valid){
       const crumb = document.getElementById('crumb-title');
       if(crumb){
-        crumb.textContent = titleMap[id] || id;
-        crumb.style.setProperty('--accent', `var(--${colorMap[id]})`);
-        crumb.style.color = `var(--${colorMap[id]})`;
+        crumb.textContent = tour.querySelector('h2').textContent;
+        crumb.style.setProperty('--accent', `var(--${tour.dataset.color})`);
+        crumb.style.color = `var(--${tour.dataset.color})`;
       }
     }
     // Smooth scroll feels less jarring than 'instant' when the page swaps
@@ -1372,11 +850,11 @@ where $\alpha_p, \beta_p$ are the Frobenius eigenvalues with $\alpha_p\beta_p = 
     if(back) back.addEventListener('click', () => showTour(null));
     // Initial render reflects the URL but doesn't push — the page just loaded.
     const initial = (location.hash || '').replace(/^#/,'');
-    if(initial && VALID.has(initial)) showTour(initial, {replaceUrl: true});
+    if(tourOf(initial)) showTour(initial, {replaceUrl: true});
     // Browser back/forward: re-apply state from the URL without pushing again.
     window.addEventListener('popstate', () => {
       const h = (location.hash || '').replace(/^#/,'');
-      applyState(VALID.has(h) ? h : null);
+      applyState(tourOf(h) ? h : null);
     });
     document.addEventListener('keydown', e => {
       if(e.key === 'Escape' && document.body.classList.contains('tour-active')){
@@ -1389,8 +867,6 @@ where $\alpha_p, \beta_p$ are the Frobenius eigenvalues with $\alpha_p\beta_p = 
 })();
 </script>
 
-<script src="./changelogs/tours.js"></script>
-<script src="./js/changelog.js"></script>
 
 <script>
 /* Mastery-aware tours (meta-layer program): per-stop ✓ checkmarks from
