@@ -1,0 +1,117 @@
+{
+  "topic": "transcendence",
+  "title": "Transcendental Numbers",
+  "page": "transcendence.html",
+  "concepts": [
+    {
+      "id": "tr-algebraic",
+      "title": "Algebraic and transcendental numbers",
+      "anchor": "algebraic",
+      "prereqs": [
+        "field-extensions-basics",
+        "countability"
+      ],
+      "blurb": "A number is algebraic if it is a root of a nonzero polynomial with integer coefficients, and transcendental otherwise. The algebraic numbers are countable, so almost all numbers are transcendental.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "tr-integer",
+      "title": "Irrationality of e by a small integer",
+      "anchor": "integer",
+      "prereqs": [
+        "tr-algebraic"
+      ],
+      "blurb": "Assume an equation, build an integer from it, show that it is not $0$ and that it is smaller than $1$. With $b!$ times the rest of its series, this shows that $e$ is irrational.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "tr-rates",
+      "title": "Approximation rates of algebraic numbers",
+      "anchor": "rates",
+      "prereqs": [
+        "tr-integer",
+        "cf-liouville"
+      ],
+      "blurb": "Fractions $a/q$ cannot come closer to an algebraic number of degree $d$ than about $q^{-d}$. Liouville's number has fractions that pass every exponent, so it is transcendental. $e$ does not.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "tr-hermite",
+      "title": "Hermite's proof for e",
+      "anchor": "hermite",
+      "prereqs": [
+        "tr-integer"
+      ],
+      "blurb": "With $f(x)=x^{p-1}(x-1)^p\\cdots(x-n)^p/(p-1)!$ an equation for $e$ gives an integer that is not divisible by $p$, but smaller than $1$ for large $p$. So $e$ is transcendental.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "tr-lindemann",
+      "title": "Lindemann–Weierstrass theorem",
+      "anchor": "lindemann",
+      "prereqs": [
+        "tr-hermite"
+      ],
+      "blurb": "For different algebraic exponents, the numbers $e^{\\alpha_k}$ satisfy no linear relation with algebraic coefficients. So $\\pi$, $\\ln2$ and $\\cos1$ are transcendental.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "tr-circle",
+      "title": "Squaring the circle",
+      "anchor": "circle",
+      "prereqs": [
+        "tr-lindemann"
+      ],
+      "blurb": "All lengths constructed with straightedge and compass are algebraic. The side $\\sqrt\\pi$ of the square is not, because $\\pi$ is transcendental.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "tr-gelfond",
+      "title": "Gelfond–Schneider theorem",
+      "anchor": "gelfond",
+      "prereqs": [
+        "tr-lindemann"
+      ],
+      "blurb": "If $\\alpha\\ne0,1$ and $\\beta$ are algebraic and $\\beta$ is irrational, then $\\alpha^\\beta$ is transcendental. Examples are $2^{\\sqrt2}$ and $e^\\pi$.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "tr-baker",
+      "title": "Baker's theorem on logarithms",
+      "anchor": "baker",
+      "prereqs": [
+        "tr-gelfond"
+      ],
+      "blurb": "Logarithms of algebraic numbers that satisfy no relation with integers satisfy none with algebraic numbers. A lower bound for their integer combinations limits the solutions of equations such as $2^a-3^b=5$.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "tr-schanuel",
+      "title": "Schanuel's conjecture",
+      "anchor": "schanuel",
+      "prereqs": [
+        "tr-gelfond"
+      ],
+      "blurb": "If $x_1,\\dots,x_n$ satisfy no linear relation with integers, at least $n$ of the numbers $x_k,e^{x_k}$ should be algebraically independent. This would settle $e+\\pi$.",
+      "tags": [
+        "foundation"
+      ]
+    }
+  ]
+}
