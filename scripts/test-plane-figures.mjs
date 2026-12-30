@@ -12,10 +12,11 @@ import { FIGURES as COMPLEX } from '../js/figures/complex-planes-scene.mjs';
 import { FIGURES as PDE, boxHeat, erfc, slopes, twoHumps } from '../js/figures/pde-planes-scene.mjs';
 import { FIGURES as MANIFOLD, MAPS, around, bumps, eight, flow, legs, onCircle, polar, rank, turns } from '../js/figures/manifold-planes-scene.mjs';
 import { COVER, CURVES, FIGURES as ANALYSIS, LISTED, SWING, TERMS, covers, greedy, keeps, mean, partial, rate, smooth, ROUGH, stage, sums, total, variation } from '../js/figures/analysis-planes-scene.mjs';
+import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, name, norm, product, roots, smallest } from '../js/figures/integer-planes-scene.mjs';
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'complex-planes': COMPLEX, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'complex-planes': COMPLEX, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -109,6 +110,24 @@ test('two humps of a wave: no spike where two halves meet, and the far one reach
   }
   assert.equal(twoHumps(0, 1, true), 0.5);
   for (const [t, effect] of [[2.75, 0], [3, 0.5], [3.75, 0.5], [4, 0]]) assert.equal(twoHumps(0, t, true) - twoHumps(0, t, false), effect);
+});
+
+test('algebraic number theory: ideals by counting, products of ideals, primes, Minkowski on quarter steps', () => {
+  // The index of an ideal is one over the share of the numbers in it, counted on a period of 60.
+  for (const gens of [[[2, 0], [4, 0]], [[2, 0], [1, 1]], [[3, 0], [2, 0]], [[3, 1], [0, 2]], [[-4, 1], [5, -1]], [[0, 0], [1, 1]]]) {
+    const I = ideal(gens), P = index(I); let n = 0;
+    for (let a = 0; a < 2 * P; a++) for (let b = 0; b < 2 * P; b++) if (has(I, [a, b])) n++;
+    assert.equal(n, 4 * P); for (const g of gens) assert.ok(has(I, g));
+  }
+  assert.equal(index(ideal([[0, 0], [0, 0]])), 0);
+  const of = (k) => ideal(IDEALS[k].gens), main = (I) => norm(smallest(I), -5) === index(I);
+  for (const i of Object.keys(IDEALS)) for (const j of Object.keys(IDEALS)) { const L = product(of(i), of(j)); assert.equal(index(L), index(of(i)) * index(of(j))); assert.equal(main(L), (i === 'one') === (j === 'one')); }
+  assert.deepEqual(PRIMES.map((p) => [kind(-1, p), kind(-5, p)].join()), ['ramifies,ramifies', 'is inert,splits', 'splits,ramifies', 'is inert,splits', 'is inert,is inert', 'splits,is inert']);
+  assert.deepEqual(roots(-5, 7), [3, 4]);
+  // Every parallelogram of the figure with an area above 4 holds a lattice point.
+  const steps = Array.from({ length: 13 }, (_, i) => (i - 6) / 4);
+  for (const a of steps) for (const b of steps) for (const c of steps) for (const d of steps) if (4 * Math.abs(a * d - b * c) > 4) assert.ok(inside([a, b], [c, d]).length, `${a},${b} ${c},${d}`);
+  assert.equal(inside([1, 0], [0, 1]).length, 0); assert.equal(name([0.5, -0.5], '√−3'), '(1 − √−3)/2'); assert.equal(name([0, 1], 'i'), 'i');
 });
 
 test('differential forms: integrals along steps, small squares, Stokes on squares, clocks, rings', () => {
