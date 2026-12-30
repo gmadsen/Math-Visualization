@@ -558,6 +558,26 @@ const PAGES = [
     quiz: 'ol-regret',
   },
   {
+    // Probability. The figure modules js/figures/extreme-cells.mjs and extreme-curves.mjs: records, maxima, shapes, floods, clusters.
+    page: 'extreme-value-theory.html',
+    interact: [
+      { widget: 'w-max', keys: '#w-max-board [data-mark=x]', press: ['PageUp', 'ArrowRight'] },
+      { widget: 'w-records', click: '[data-cell="3"]' },
+      { widget: 'w-records', keys: '#w-records-board [data-cell="3"]', press: ['ArrowLeft', 'Enter', 'ArrowLeft', 'Enter', 'ArrowLeft', 'Enter'], verify: goalState('met') },
+      { widget: 'w-harmonic', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-harmonic', click: '.ps-ask .mv-choice >> nth=2', verify: proofStep(true, 2) },
+      { widget: 'w-gumbel', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-shape', keys: '#w-shape-s', press: Array(5).fill('ArrowLeft'), verify: goalState('met') },
+      { widget: 'w-flood', keys: '#w-flood-N', press: Array(20).fill('ArrowRight') },
+      { widget: 'w-flood', keys: '#w-flood-board [data-mark=T]', press: ['ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowRight'], verify: goalState('met') },
+      { widget: 'w-clusters', click: '[data-cell="2"]' },
+      { widget: 'w-clusters', click: '[data-cell="6"]' },
+      { widget: 'w-clusters', click: '[data-cell="3"]', verify: goalState('met') },
+    ],
+    outcomes: ['goal w-records#1 met', 'prediction w-harmonic#2 correct', 'goal w-shape#1 met', 'goal w-flood#1 met', 'goal w-clusters#1 met'],
+    quiz: 'evt-maximum',
+  },
+  {
     // Probability. The figure modules js/figures/queue-cells.mjs and queue-curves.mjs: arrivals, orders, load, uneven service.
     page: 'queueing-theory.html',
     interact: [
@@ -1589,6 +1609,7 @@ const PHONE_PAGES = [
   { page: 'counterexamples.html', phone: true, meta: true, katex: true, check: (page) => phoneDragCheck(page, 'mark', [['w-drop-slope', 'a']], 'w-drop-slope') },
   { page: 'combinatorial-games.html', phone: true, check: phoneWidthCheck },
   { page: 'queueing-theory.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-load', 'r'], ['w-spread', 'v']], 'w-load') },
+  { page: 'extreme-value-theory.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-max', 'x'], ['w-shape', 'x'], ['w-flood', 'T']], 'w-max') },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.
   { page: 'complex-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['w-mobius-drag-board', 'w-contour-board']) },

@@ -172,6 +172,8 @@ const STEPS = [
   { name: 'game-cells-unit', script: 'test-game-cells.mjs', fix: false },
   { name: 'queue-cells-unit', script: 'test-queue-cells.mjs', fix: false },
   { name: 'queue-curves-unit', script: 'test-queue-curves.mjs', fix: false },
+  { name: 'extreme-cells-unit', script: 'test-extreme-cells.mjs', fix: false },
+  { name: 'extreme-curves-unit', script: 'test-extreme-curves.mjs', fix: false },
   { name: 'theme-literals-unit', script: 'test-theme-literals.mjs', fix: false },
   { name: 'colour-schemes-unit', script: 'test-colour-schemes.mjs', fix: false },
   { name: 'slider-svg-2d-unit', script: 'test-slider-svg-2d.mjs', fix: false },

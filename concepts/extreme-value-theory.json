@@ -1,0 +1,119 @@
+{
+  "topic": "extreme-value-theory",
+  "title": "Extreme Value Theory",
+  "page": "extreme-value-theory.html",
+  "concepts": [
+    {
+      "id": "evt-maximum",
+      "title": "The law of a maximum",
+      "anchor": "largest",
+      "prereqs": [
+        "supports-distributions",
+        "central-limit-theorem"
+      ],
+      "blurb": "The largest of $n$ independent values is at most $x$ with probability $F(x)^n$. How fast it grows depends on the right end of the distribution.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "evt-records",
+      "title": "Records in random sequences",
+      "anchor": "records",
+      "prereqs": [
+        "evt-maximum",
+        "expectation-moments"
+      ],
+      "blurb": "Year $n$ brings a record with probability $\\tfrac1n$, whatever the distribution is. In $n$ years one expects $1+\\tfrac12+\\dots+\\tfrac1n$ records.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "evt-gumbel",
+      "title": "Gumbel distribution",
+      "anchor": "gumbel",
+      "prereqs": [
+        "evt-maximum",
+        "convergence-rv"
+      ],
+      "blurb": "For exponential values, $M_n-\\ln n$ has the limit law $e^{-e^{-x}}$. The maximum moves to the right, and its form remains.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "evt-types",
+      "title": "Fisher–Tippett–Gnedenko theorem",
+      "anchor": "three-types",
+      "prereqs": [
+        "evt-gumbel"
+      ],
+      "blurb": "After shift and scale, maxima have only three types of limit laws, joined in one family $G_\\xi$. They are the laws that are max-stable.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "evt-domains",
+      "title": "Domains of attraction for maxima",
+      "anchor": "domains",
+      "prereqs": [
+        "evt-types"
+      ],
+      "blurb": "Power tails lead to the Fréchet type, a finite end usually to the Weibull type, and the normal and exponential laws to the Gumbel type. For some laws there is no limit.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "evt-return",
+      "title": "Return period",
+      "anchor": "return",
+      "prereqs": [
+        "evt-types"
+      ],
+      "blurb": "A flood with return period $T$ comes in a given year with probability $\\tfrac1T$. In $T$ years it comes at least once with probability above $63\\,\\%$.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "evt-threshold",
+      "title": "Peaks over a threshold",
+      "anchor": "threshold",
+      "prereqs": [
+        "evt-domains"
+      ],
+      "blurb": "High above a threshold the excess has nearly a generalised Pareto law with the same shape $\\xi$. Its mean is a linear function of the threshold.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "evt-one-jump",
+      "title": "Principle of one big jump",
+      "anchor": "one-jump",
+      "prereqs": [
+        "evt-domains",
+        "ld-cramer-theorem"
+      ],
+      "blurb": "With heavy ends a very large sum comes from a single very large value. With light ends all values contribute.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "evt-clusters",
+      "title": "Extremal index",
+      "anchor": "clusters",
+      "prereqs": [
+        "evt-types"
+      ],
+      "blurb": "Dependent extremes come in clusters. The largest of $n$ values behaves like the largest of $\\theta n$ independent ones, and $\\tfrac1\\theta$ is the mean length of a cluster.",
+      "tags": [
+        "foundation"
+      ]
+    }
+  ]
+}

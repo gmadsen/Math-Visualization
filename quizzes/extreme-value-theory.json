@@ -1,0 +1,334 @@
+{
+  "topic": "extreme-value-theory",
+  "quizzes": {
+    "evt-maximum": {
+      "title": "The law of a maximum",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "Two dice are thrown. What is the probability that the larger number is at most $3$?",
+          "answer": 0.25,
+          "tol": 1e-06,
+          "explain": "Both must be at most $3$: $\\left(\\tfrac12\\right)^2=\\tfrac14$.",
+          "hint": "When is the larger one at most $3$?"
+        },
+        {
+          "type": "mcq",
+          "q": "$F$ is the distribution function of each of $n$ independent values. What is $P(\\max\\le x)$?",
+          "choices": [
+            "$F(x)^n$",
+            "$n\\,F(x)$",
+            "$1-F(x)^n$"
+          ],
+          "answer": 0,
+          "explain": "All $n$ values must be at most $x$, and they are independent.",
+          "hint": "What must be true for each single value?"
+        },
+        {
+          "type": "mcq",
+          "q": "For $P(X>x)=x^{-2}$, how does the typical size of the largest of $n$ values grow?",
+          "choices": [
+            "like $\\sqrt n$",
+            "like $\\ln n$",
+            "like $n^2$"
+          ],
+          "answer": 0,
+          "explain": "$n\\,x^{-2}=1$ gives $x=\\sqrt n$.",
+          "hint": "Solve $n\\cdot P(X>x)=1$."
+        }
+      ]
+    },
+    "evt-records": {
+      "title": "Records in random sequences",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "The values of the years are independent with the same distribution. What is the probability that year $20$ brings a record?",
+          "answer": 0.05,
+          "tol": 1e-06,
+          "explain": "The largest of the first $20$ values stands in the last place with probability $\\tfrac1{20}$.",
+          "hint": "Where can the largest of $20$ values stand?"
+        },
+        {
+          "type": "numeric",
+          "q": "How many records do we expect in the first three years? (Give two decimals or more.)",
+          "answer": 1.8333333,
+          "tol": 0.006,
+          "explain": "$1+\\tfrac12+\\tfrac13=\\tfrac{11}6\\approx1.83$.",
+          "hint": "Add the probabilities."
+        },
+        {
+          "type": "mcq",
+          "q": "A record was set in year $10$. What is the probability that it still stands after year $30$?",
+          "choices": [
+            "$\\tfrac1{30}$",
+            "$\\tfrac1{20}$",
+            "$\\tfrac13$"
+          ],
+          "answer": 2,
+          "explain": "The largest of the first $30$ values must be among the first $10$: $\\tfrac{10}{30}$.",
+          "hint": "Where must the largest of $30$ values stand?"
+        }
+      ]
+    },
+    "evt-gumbel": {
+      "title": "Gumbel distribution",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "$M_n$ is the largest of $n$ exponential values with mean $1$. Which quantity has a limit law?",
+          "choices": [
+            "$M_n/n$",
+            "$M_n-\\ln n$",
+            "$M_n-n$"
+          ],
+          "answer": 1,
+          "explain": "$P(M_n-\\ln n\\le x)=(1-e^{-x}/n)^n\\to e^{-e^{-x}}$.",
+          "hint": "How far does the curve move when $n$ grows?"
+        },
+        {
+          "type": "numeric",
+          "q": "What is $\\Lambda(0)$ for the Gumbel distribution? (Give three decimals.)",
+          "answer": 0.36788,
+          "tol": 0.0006,
+          "explain": "$e^{-e^0}=e^{-1}$.",
+          "hint": "Put $x=0$ into $e^{-e^{-x}}$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does the Gumbel law fall so fast on the left side?",
+          "choices": [
+            "The exponential values are not negative.",
+            "The scale goes to $0$.",
+            "There all $n$ values must be small at the same time."
+          ],
+          "answer": 2,
+          "explain": "For a small maximum, not a single value may be large.",
+          "hint": "What must happen for the maximum to be small?"
+        }
+      ]
+    },
+    "evt-types": {
+      "title": "Fisher–Tippett–Gnedenko theorem",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What does max-stable mean?",
+          "choices": [
+            "The law has a finite largest value.",
+            "The largest of $n$ values has the same law, up to shift and scale.",
+            "The mean of $n$ values has the same law."
+          ],
+          "answer": 1,
+          "explain": "$G(ax+b)^n=G(x)$ for suitable $a>0$ and $b$.",
+          "hint": "Think of the blocks."
+        },
+        {
+          "type": "numeric",
+          "q": "The shape is $\\xi=-0.2$. What is the largest value that is possible for the law $G_\\xi$?",
+          "answer": 5,
+          "tol": 1e-06,
+          "explain": "$1+\\xi x=0$ for $x=-1/\\xi=5$.",
+          "hint": "Where does $1+\\xi x$ become $0$?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which type has the heavy right end?",
+          "choices": [
+            "Gumbel, $\\xi=0$",
+            "Fréchet, $\\xi>0$",
+            "Weibull, $\\xi<0$"
+          ],
+          "answer": 1,
+          "explain": "For $\\xi>0$ the probability of a value above $x$ falls only like the power $x^{-1/\\xi}$.",
+          "hint": "For which sign of $\\xi$ does a power of $x$ remain?"
+        }
+      ]
+    },
+    "evt-domains": {
+      "title": "Domains of attraction for maxima",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "$P(X>x)$ falls like $x^{-4}$. What is the shape $\\xi$ of the limit law of the maxima?",
+          "answer": 0.25,
+          "tol": 1e-06,
+          "explain": "$\\xi=\\tfrac1\\alpha=\\tfrac14$.",
+          "hint": "How is $\\xi$ related to the exponent?"
+        },
+        {
+          "type": "mcq",
+          "q": "To which type do the maxima of uniform values on $[0,1]$ lead?",
+          "choices": [
+            "to the Gumbel type",
+            "to the Fréchet type",
+            "to the Weibull type"
+          ],
+          "answer": 2,
+          "explain": "There is a finite end, and $P(X>1-h)=h$. So $\\xi=-1$.",
+          "hint": "Can a value be above $1$?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why do the maxima of the number of throws before a six have no limit law?",
+          "choices": [
+            "The number of throws has no mean.",
+            "The values have an upper bound.",
+            "The maximum jumps by whole steps, and its spread stays bounded."
+          ],
+          "answer": 2,
+          "explain": "No scale makes the steps small without making everything collapse to one point.",
+          "hint": "Which numbers can occur?"
+        }
+      ]
+    },
+    "evt-return": {
+      "title": "Return period",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "A flood has the return period $10$ years. What is the chance of at least one such flood in $2$ years?",
+          "answer": 0.19,
+          "tol": 1e-06,
+          "explain": "$1-0.9^2=0.19$.",
+          "hint": "Compute the chance that none comes."
+        },
+        {
+          "type": "mcq",
+          "q": "A hundred-year flood came last year. What is the chance of one this year, if the years are independent?",
+          "choices": [
+            "almost $0$",
+            "$\\tfrac1{100}$",
+            "about $63\\,\\%$"
+          ],
+          "answer": 1,
+          "explain": "The past does not count. Each year has the probability $\\tfrac1{100}$.",
+          "hint": "What does \"independent\" say?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why is the level for $T=10\\,000$ so uncertain?",
+          "choices": [
+            "The theorem holds only for small $T$.",
+            "Small changes of the shape $\\xi$ change it very much.",
+            "No limit law fits water levels."
+          ],
+          "answer": 1,
+          "explain": "Between $\\xi=-0.1$ and $\\xi=0.1$ the level grew from $6.0$ to $15.1$ in the table.",
+          "hint": "Look at the second row of the table."
+        }
+      ]
+    },
+    "evt-threshold": {
+      "title": "Peaks over a threshold",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "$P(X>x)=x^{-3}$ for $x\\ge1$. A value is above $10$. By how much does it exceed $10$ on average?",
+          "answer": 5,
+          "tol": 1e-06,
+          "explain": "$\\dfrac u{\\alpha-1}=\\dfrac{10}2=5$.",
+          "hint": "Use the mean excess of the power law."
+        },
+        {
+          "type": "mcq",
+          "q": "The mean excess of some data stays the same for all high thresholds. Which shape does this suggest?",
+          "choices": [
+            "$\\xi=\\tfrac12$",
+            "$\\xi=-1$",
+            "$\\xi=0$"
+          ],
+          "answer": 2,
+          "explain": "The slope is $\\xi/(1-\\xi)$, so it is $0$ for $\\xi=0$. This is the exponential case.",
+          "hint": "Which distribution has no memory?"
+        },
+        {
+          "type": "mcq",
+          "q": "What is the advantage of a threshold over yearly maxima?",
+          "choices": [
+            "It uses all large values, also several from one year.",
+            "It needs no assumption about the distribution.",
+            "It removes the dependence between the days."
+          ],
+          "answer": 0,
+          "explain": "A year with three great floods gives three values, not one.",
+          "hint": "What happens to the second largest value of a year?"
+        }
+      ]
+    },
+    "evt-one-jump": {
+      "title": "Principle of one big jump",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Losses have a power law. The sum of a year is extremely large. What is the most likely reason?",
+          "choices": [
+            "One single loss was extremely large.",
+            "All losses were a little larger than usual.",
+            "There were more losses than usual."
+          ],
+          "answer": 0,
+          "explain": "For heavy ends the sum is above $x$ practically only if the largest term is.",
+          "hint": "What is the name of the principle?"
+        },
+        {
+          "type": "numeric",
+          "q": "$P(X>x)$ falls like $x^{-\\alpha}$ with $\\alpha=0.75$. For large $n$, how many times as large as the largest term is the sum on average?",
+          "answer": 4,
+          "tol": 1e-06,
+          "explain": "$\\dfrac1{1-\\alpha}=\\dfrac1{0.25}=4$.",
+          "hint": "Use $1/(1-\\alpha)$."
+        },
+        {
+          "type": "mcq",
+          "q": "For two exponential values with mean $1$, why is one alone above $20$ so rarely, if the sum is above $20$?",
+          "choices": [
+            "The values are not independent.",
+            "There are many ways to share the $20$ between both.",
+            "Exponential values are never above $20$."
+          ],
+          "answer": 1,
+          "explain": "Each way to share has about the same probability. This gives the factor $21$ in place of $2$.",
+          "hint": "Compare $21\\,e^{-20}$ and $2\\,e^{-20}$."
+        }
+      ]
+    },
+    "evt-clusters": {
+      "title": "Extremal index",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "Hot days come in clusters of $4$ days on average. What is the extremal index $\\theta$?",
+          "answer": 0.25,
+          "tol": 1e-06,
+          "explain": "$\\tfrac1\\theta$ is the mean length of a cluster.",
+          "hint": "What is $1/\\theta$?"
+        },
+        {
+          "type": "mcq",
+          "q": "$X_i=\\max(Z_{i-1},Z_i)$ with independent $Z_i$. Why is $\\theta=\\tfrac12$?",
+          "choices": [
+            "Each large $Z$ makes two large days.",
+            "Half of the values $Z$ are large.",
+            "$X_i$ is on average half as large as $Z_i$."
+          ],
+          "answer": 0,
+          "explain": "There are half as many clusters as large days.",
+          "hint": "On how many days does one $Z_i$ count?"
+        },
+        {
+          "type": "mcq",
+          "q": "What does $0\\lt \\theta<1$ change for the largest of $n$ values?",
+          "choices": [
+            "It behaves like the largest of fewer independent values.",
+            "It has a different shape $\\xi$.",
+            "It has no limit law."
+          ],
+          "answer": 0,
+          "explain": "It behaves like the largest of $\\theta n$ values. The shape stays the same.",
+          "hint": "How many clusters are there?"
+        }
+      ]
+    }
+  }
+}
