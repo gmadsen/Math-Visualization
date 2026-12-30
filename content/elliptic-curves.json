@@ -1,37 +1,40 @@
 {
   "topic": "elliptic-curves",
   "title": "Elliptic curves — group law, torsion, and uniformization",
-  "hero": "<section class=\"hero\">\n  <h1>Elliptic curves: group law, torsion, and uniformization</h1>\n  <p class=\"sub\">A smooth cubic carrying the structure of an abelian group, a complex torus, and an arithmetic object all at once. Three faces of the same creature — geometric, complex-analytic, and arithmetic — bound together by the $j$-invariant and $\\wp$-function.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Elliptic curves</h1>\n  <p class=\"sub\">We can add the points of an elliptic curve with a ruler: draw a line through two of them, and look where it meets the curve again. This makes the curve a group. Over the <a href=\"./complex-analysis.html#complex-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"complex-numbers\" data-blurb=\"Arithmetic on $\\mathbb{C} = \\mathbb{R}^2$ with multiplication; polar form $z = re^{i\\theta}$ and the one-point compactification to the Riemann sphere $\\hat{\\mathbb{C}}$ via stereographic projection.\">complex numbers</a> the group is a torus, modulo a prime it is finite, and over the rational numbers finitely many points generate all the others.</p>\n</section>",
   "sections": [
     {
       "id": "intro",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"intro\">\n<h2>1. What is an elliptic curve?</h2>\n\n<p>Informally, an <em>elliptic curve</em> over a field $k$ (of characteristic $\\ne 2, 3$) is the smooth projective curve defined by a short <em>Weierstrass equation</em>\n$$E : y^2 = x^3 + ax + b, \\qquad a, b \\in k,$$\ntogether with a choice of rational point $O$. The \"extra\" point $O$ lives at infinity in the projective closure $E \\subset \\mathbb{P}^2_k$; after homogenizing to $Y^2 Z = X^3 + a X Z^2 + b Z^3$, it is $O = [0:1:0]$, the unique point with $Z = 0$.</p>\n\n<p>Smoothness — equivalently, the absence of a cusp or node — is controlled by the <em>discriminant</em>\n$$\\Delta(E) = -16\\,(4a^3 + 27 b^2).$$\nWhen $\\Delta \\ne 0$, the cubic on the right has three distinct roots (over $\\bar k$) and the curve is genuinely smooth; the pair $(E, O)$ is an elliptic curve. When $\\Delta = 0$, the curve acquires a singular point and is properly called a <em>singular Weierstrass cubic</em>: either a node (multiplicative reduction) or a cusp (additive reduction). The smooth locus still carries a group structure in each case — it is $\\mathbb{G}_m$ or $\\mathbb{G}_a$, respectively — but the curve is no longer elliptic.</p>\n\n<p>As a smooth projective curve, $E$ has genus $1$. Every genus-$1$ curve with a chosen rational point admits a Weierstrass model of the form above, so \"elliptic curve\" and \"pointed smooth genus-$1$ curve\" mean the same thing.</p>\n\n<div class=\"note\">\n  <b>Why the name?</b> These curves earned the adjective \"elliptic\" from the rectification problem for ellipses: computing arclength on an ellipse leads to elliptic integrals $\\int dx/\\sqrt{x^3 + ax + b}$, and inverting those integrals produces doubly periodic functions whose natural home is a torus $\\mathbb{C}/\\Lambda$ — which, we shall see, is exactly an elliptic curve over $\\mathbb{C}$.\n</div>\n\n<p>A critical structural fact is that an elliptic curve is simultaneously:</p>\n<ul>\n  <li>a <em>smooth projective variety</em> of dimension $1$ and genus $1$;</li>\n  <li>a <em>compact Riemann surface</em> of genus $1$, i.e., a complex torus $\\mathbb{C}/\\Lambda$, when $k = \\mathbb{C}$;</li>\n  <li>an <em>abelian group</em>, with the chosen point $O$ as identity;</li>\n  <li>an <em>arithmetic scheme</em> $\\mathcal{E} \\to \\Spec \\mathbb{Z}$ when $(a,b) \\in \\mathbb{Z}$, with good and bad reduction at various primes.</li>\n</ul>\n\n<p>These four views are not isomorphic categories — they are four lenses on the same object — and the modern theory is very much the tension between them.</p>\n\n<h3>Short vs.\\ long Weierstrass form</h3>\n\n<p>Over fields of characteristic $2$ or $3$ the quadratic and cubic completing-the-square/cube tricks that reduce the long form\n$$y^2 + a_1 xy + a_3 y = x^3 + a_2 x^2 + a_4 x + a_6$$\nto $y^2 = x^3 + ax + b$ are not invertible. In those characteristics one retains the long form; the discriminant formula is more involved. Throughout this page we assume $\\operatorname{char}(k) \\ne 2, 3$ so that short Weierstrass suffices.</p>\n\n"
+          "html": "<section id=\"intro\">\n<h2>1. A smooth cubic</h2>\n<p>We look at the curves</p>\n<p style=\"text-align:center\">$y^2=x^3+ax+b.$</p>\n<p>The numbers $a$ and $b$ come from a field $k$, for example $\\mathbb Q$, $\\mathbb R$, $\\mathbb C$ or the numbers modulo a prime. For which $a$ and $b$ is the curve smooth? And what can it look like over $\\mathbb R$?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "ec-disc",
+          "slug": "elliptic-planes",
           "params": {
             "widgetId": "disc",
             "title": "What shapes can the cubic take?",
-            "hint": "drag the yellow point; which curves are not elliptic?",
-            "a": 1,
-            "b": 1
+            "hint": "drag the yellow point $(a,b)$; on the pink line the curve is not smooth",
+            "figure": "shape"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "disc"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>When $\\Delta > 0$ the real points of $E$ form two connected components: an oval near the leftmost real root of $x^3 + ax + b$ and an unbounded arm. When $\\Delta < 0$ only the unbounded arm exists. The distinction is visible but not intrinsic — the complex-analytic or algebraic structure is the same in both cases.</p>\n\n"
+          "html": "<p>The curve is singular exactly at the points $(x_0,0)$ where $x_0$ is a double root of $x^3+ax+b$. A cubic of this form has a double root if and only if $4a^3+27b^2=0$. The number</p>\n<p style=\"text-align:center\">$\\Delta=-16\\,(4a^3+27b^2)$</p>\n<p>is called the <strong>discriminant</strong> of the curve.</p>\n<div class=\"ok\"><strong>Definition.</strong> Let $k$ be a field in which $2\\ne0$ and $3\\ne0$. An <strong>elliptic curve</strong> $E$ over $k$ is a curve $y^2=x^3+ax+b$ with $a,b\\in k$ and $\\Delta\\ne0$, together with one more point $O$, the <strong>point at infinity</strong>.</div>\n<p>The next section shows where the point $O$ comes from. We write $E(k)$ for the set of points whose coordinates lie in $k$, together with $O$.</p>\n<p>If $\\Delta=0$, the singular point is a <strong>node</strong>, where the curve has two tangents, or a <strong>cusp</strong>, for $a=b=0$. The page <a href=\"./singular-cubics-reduction.html\">Singular cubics</a> is about these curves.</p>\n<p class=\"note\">There is a definition without equations: an elliptic curve is a smooth projective curve of genus $1$ with a chosen rational point $O$. Every such curve has an equation of the form above if $2\\ne0$ and $3\\ne0$ in $k$. In other fields one needs a longer equation. The name comes from the length of an arc of an ellipse, which leads to integrals with the square root of a cubic.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -47,7 +50,47 @@
         },
         {
           "type": "raw",
-          "html": ""
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
+        }
+      ]
+    },
+    {
+      "id": "infinity",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"infinity\">\n<h2>2. The point at infinity</h2>\n<p>In the plane the curve runs away upwards and downwards. In the <a href=\"./projective-plane.html\">projective plane</a> it does not end there. We write $x=\\frac XZ$, $y=\\frac YZ$ and multiply by $Z^3$:</p>\n<p style=\"text-align:center\">$Y^2Z=X^3+aXZ^2+bZ^3.$</p>\n<p>The points of the old plane have $Z\\ne0$. For $Z=0$ the equation says $X^3=0$. So there is exactly one new point, $O=[0:1:0]$. To see it, we use the coordinates $u=\\frac XY=\\frac xy$ and $w=\\frac ZY=\\frac1y$. In them the same curve is</p>\n<p style=\"text-align:center\">$w=u^3+auw^2+bw^3,$</p>\n<p>and $O$ is the point $u=w=0$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "elliptic-planes",
+          "params": {
+            "widgetId": "w-ec-infinity",
+            "title": "One curve, two charts",
+            "hint": "move the point along the curve $y^2=x^3-x+1$, and move the violet line $x=c$",
+            "figure": "infinity",
+            "controls": "<div class=\"row\"><label for=\"in-s\">the point</label><input id=\"in-s\" type=\"range\" min=\"-10\" max=\"10\" step=\"1\" value=\"-6\" aria-label=\"The place of the point on the curve\"><span id=\"in-s-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"in-c\">the line</label><input id=\"in-c\" type=\"range\" min=\"-5\" max=\"8\" step=\"1\" value=\"2\" aria-label=\"The line x = c\"><span id=\"in-c-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>Near $O$ the equation is $w=u^3+\\cdots$. So the curve is smooth at $O$, and its tangent there is the line $w=0$. This is the line at infinity, and it meets the curve three times at $O$. We need two facts:</p>\n<ul>\n  <li>Every vertical line $x=c$ goes through $O$.</li>\n  <li>If we count $O$, multiple points and complex points, every line meets the curve in exactly three points. This is a case of <a href=\"./bezout.html\">Bézout's theorem</a>.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -56,11 +99,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -69,92 +112,20 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"group\">\n<h2>2. The group law</h2>\n\n<p>The most striking feature of an elliptic curve is that its points form an abelian group, with addition defined <em>geometrically</em> by the chord-and-tangent construction. There is no multiplication, and there is no reason a priori for a cubic curve to carry a group structure; it is a miracle of degree $3$ plus genus $1$.</p>\n\n<h3>Construction</h3>\n\n<p>Fix $E : y^2 = x^3 + ax + b$ with chosen point $O$ at infinity. Given $P, Q \\in E$:</p>\n<ol>\n  <li>Draw the unique line $\\ell$ through $P$ and $Q$ (tangent line to $E$ at $P$ if $P = Q$).</li>\n  <li>By Bézout, $\\ell$ meets the cubic $E$ in exactly three points counted with multiplicity; call the third $R = (x_R, y_R)$.</li>\n  <li>Define $P + Q = (x_R, -y_R)$, i.e., reflect $R$ across the $x$-axis.</li>\n</ol>\n\n<p>The identity element is $O$. The inverse of $P = (x,y)$ is $-P = (x, -y)$: the line through $P$ and $-P$ is vertical, which in projective coordinates passes through $O$, so $P + (-P) = -O = O$.</p>\n\n<h3>Explicit formulae</h3>\n\n<p>For $P = (x_1, y_1)$, $Q = (x_2, y_2)$ with $P \\ne -Q$, the slope of $\\ell$ is\n$$\\lambda = \\begin{cases} \\dfrac{y_2 - y_1}{x_2 - x_1} & P \\ne Q, \\\\[4pt] \\dfrac{3 x_1^2 + a}{2 y_1} & P = Q, \\end{cases}$$\nand then\n$$x_3 = \\lambda^2 - x_1 - x_2, \\qquad y_3 = \\lambda (x_1 - x_3) - y_1,$$\ngiving $P + Q = (x_3, y_3)$.</p>\n\n<p>These are <em>rational</em> in $(a, b, x_1, y_1, x_2, y_2)$, so they define addition over any field in which the denominators $x_2 - x_1$ (resp.\\ $2 y_1$) are nonzero. Projectively, addition extends to a morphism $\\mu : E \\times E \\to E$ of schemes — elliptic curves are <em>group schemes</em>, abelian varieties of dimension $1$.</p>\n\n<h3>Associativity</h3>\n\n<p>Commutativity is immediate from the symmetric chord construction. Existence of identity and inverses is explicit above. Associativity, however, is highly nontrivial from the geometric definition: one has to verify $(P + Q) + R = P + (Q + R)$ as a statement about intersections of lines with a cubic. The slick modern proof goes through the Riemann–Roch theorem: one shows that the map $E \\to \\operatorname{Pic}^0(E)$, $P \\mapsto [P] - [O]$, is a bijection, and then associativity is automatic because $\\operatorname{Pic}^0(E)$ is a group.</p>\n\n<div class=\"note\">\n  <b>Divisor-theoretic view.</b> Let $\\operatorname{Pic}^0(E)$ be the group of divisor classes of degree $0$. Riemann–Roch says every degree-$0$ class on a genus-$1$ curve contains a unique divisor of the form $[P] - [O]$ with $P \\in E$. Transport the group law on $\\operatorname{Pic}^0(E)$ back to $E$ and one recovers exactly the chord-and-tangent law. Associativity is free.\n</div>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "slider-svg-2d",
-          "params": {
-            "widgetId": "gl",
-            "title": "Weierstrass curve + group law",
-            "hint": "click twice to place $P$, $Q$; see $P+Q$",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "gl-a",
-                "label": "$a$",
-                "min": -3,
-                "max": 3,
-                "value": -2,
-                "step": 0.05
-              },
-              {
-                "type": "span",
-                "id": "gl-aval",
-                "text": "-2"
-              },
-              {
-                "type": "slider",
-                "id": "gl-b",
-                "label": "$b$",
-                "min": -3,
-                "max": 3,
-                "value": 1,
-                "step": 0.05
-              },
-              {
-                "type": "span",
-                "id": "gl-bval",
-                "text": "1"
-              },
-              {
-                "type": "button",
-                "id": "gl-reset",
-                "text": "reset pts"
-              }
-            ],
-            "svg": {
-              "id": "gl-svg",
-              "viewBox": "0 0 560 400",
-              "width": 560,
-              "height": 400,
-              "style": "background:var(--inset);border:1px solid var(--line);border-radius:6px;cursor:crosshair"
-            },
-            "readout": {
-              "id": "gl-out"
-            },
-            "bodyScript": "<script>\n(function(){\n  const svg = document.getElementById('gl-svg');\n  const A = document.getElementById('gl-a');\n  const B = document.getElementById('gl-b');\n  const Av = document.getElementById('gl-aval');\n  const Bv = document.getElementById('gl-bval');\n  const out = document.getElementById('gl-out');\n  const reset = document.getElementById('gl-reset');\n\n  const XMIN=-3, XMAX=3, YMIN=-4, YMAX=4;\n  const W = 560, H = 400;\n  const PADX = 20, PADY = 20;\n  function sx(x){ return PADX + (x - XMIN)/(XMAX - XMIN) * (W - 2*PADX); }\n  function sy(y){ return H - PADY - (y - YMIN)/(YMAX - YMIN) * (H - 2*PADY); }\n  function ix(px){ return XMIN + (px - PADX)/(W - 2*PADX) * (XMAX - XMIN); }\n  function iy(py){ return YMIN + (H - PADY - py)/(H - 2*PADY) * (YMAX - YMIN); }\n\n  let P = null, Q = null;\n\n  function onCurve(x, y, a, b){\n    return Math.abs(y*y - (x*x*x + a*x + b));\n  }\n\n  function projectToCurve(mx, my, a, b){\n    // mouse coord to mathematical, then snap (x,y) to nearest curve point.\n    const x0 = ix(mx), y0 = iy(my);\n    // For a grid of x, find y = ±sqrt(x^3+ax+b) and pick closest.\n    let best = null, bestD = Infinity;\n    const N = 2000;\n    for(let i=0;i<=N;i++){\n      const x = XMIN + (XMAX-XMIN)*i/N;\n      const rhs = x*x*x + a*x + b;\n      if(rhs < 0) continue;\n      const y1 = Math.sqrt(rhs), y2 = -y1;\n      const d1 = (x-x0)**2 + (y1-y0)**2;\n      const d2 = (x-x0)**2 + (y2-y0)**2;\n      if(d1 < bestD){ bestD=d1; best=[x,y1]; }\n      if(d2 < bestD){ bestD=d2; best=[x,y2]; }\n    }\n    return best;\n  }\n\n  function addPoints(Px, Py, Qx, Qy, a, b){\n    // returns {sum:[x,y], third:[x,y], lambda}\n    if(Px === null || Qx === null) return null;\n    let lambda;\n    if(Math.abs(Px - Qx) < 1e-9 && Math.abs(Py - Qy) < 1e-9){\n      // doubling\n      if(Math.abs(Py) < 1e-9) return {sum:null, third:null, infinity:true};\n      lambda = (3*Px*Px + a)/(2*Py);\n    } else if(Math.abs(Px - Qx) < 1e-9){\n      // P + (-P) = O\n      return {sum:null, third:null, infinity:true};\n    } else {\n      lambda = (Qy - Py)/(Qx - Px);\n    }\n    const x3 = lambda*lambda - Px - Qx;\n    const y3neg = lambda*(Px - x3) - Py; // this is -y3 after reflection? actually this is the third intersection y\n    // Third intersection y-coord on line: y = lambda*(x - Px) + Py\n    const thirdY = lambda*(x3 - Px) + Py;\n    // sum is reflection across x-axis\n    return {sum:[x3, -thirdY], third:[x3, thirdY], lambda};\n  }\n\n  function plotCurve(a, b){\n    // return array of paths (two components if disconnected)\n    const pts = [];\n    const N = 600;\n    let upper = [], lower = [];\n    for(let i=0;i<=N;i++){\n      const x = XMIN + (XMAX-XMIN)*i/N;\n      const rhs = x*x*x + a*x + b;\n      if(rhs >= 0){\n        upper.push([x, Math.sqrt(rhs)]);\n        lower.push([x, -Math.sqrt(rhs)]);\n      } else {\n        if(upper.length) pts.push(upper), pts.push(lower), upper=[], lower=[];\n      }\n    }\n    if(upper.length){ pts.push(upper); pts.push(lower); }\n    return pts;\n  }\n\n  function render(){\n    const a = +A.value, b = +B.value;\n    Av.textContent = a.toFixed(2);\n    Bv.textContent = b.toFixed(2);\n    svg.innerHTML = '';\n\n    // axes\n    const ax0 = sx(0), ay0 = sy(0);\n    svg.appendChild(SVG('line',{x1:PADX, y1:ay0, x2:W-PADX, y2:ay0, stroke:'var(--line)','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:ax0, y1:PADY, x2:ax0, y2:H-PADY, stroke:'var(--line)','stroke-width':1}));\n    // ticks\n    for(let k=XMIN;k<=XMAX;k++){\n      if(k===0) continue;\n      svg.appendChild(SVG('line',{x1:sx(k),y1:ay0-3,x2:sx(k),y2:ay0+3,stroke:'color-mix(in srgb, var(--mute) 35%, transparent)'}));\n    }\n    for(let k=YMIN;k<=YMAX;k++){\n      if(k===0) continue;\n      svg.appendChild(SVG('line',{x1:ax0-3,y1:sy(k),x2:ax0+3,y2:sy(k),stroke:'color-mix(in srgb, var(--mute) 35%, transparent)'}));\n    }\n\n    // curve\n    const branches = plotCurve(a, b);\n    for(const br of branches){\n      let d = '';\n      br.forEach((p,i)=>{ d += (i?' L ':'M ') + sx(p[0]) + ' ' + sy(p[1]); });\n      svg.appendChild(SVG('path',{d, fill:'none', stroke:'var(--yellow)','stroke-width':1.8}));\n    }\n\n    // discriminant readout\n    const D = -16*(4*a*a*a + 27*b*b);\n    let msg = 'y^2 = x^3 + ('+a.toFixed(2)+') x + ('+b.toFixed(2)+')\\nDelta = ' + D.toFixed(4);\n    if(Math.abs(D) < 1e-2){\n      msg += '  [NEAR-SINGULAR]';\n      svg.appendChild(SVG('rect',{x:4, y:4, width:140, height:22, fill:'var(--bad-bg)', stroke:'var(--pink)'}));\n      const t = SVG('text',{x:10, y:20, fill:'var(--pink)','font-size':12});\n      t.textContent = 'Δ ≈ 0 : singular';\n      svg.appendChild(t);\n    }\n\n    // group-law construction\n    if(P && Q){\n      const add = addPoints(P[0], P[1], Q[0], Q[1], a, b);\n      if(add && add.infinity){\n        msg += '\\nP + Q = O  (point at infinity; vertical line)';\n        // draw vertical\n        svg.appendChild(SVG('line',{x1:sx(P[0]),y1:sy(YMIN+0.1),x2:sx(P[0]),y2:sy(YMAX-0.1),\n          stroke:'var(--cyan)','stroke-width':1,'stroke-dasharray':'4 4'}));\n      } else if(add){\n        const [x3, y3] = add.sum;\n        const [tx, ty] = add.third;\n        const lam = add.lambda;\n        // line through P, Q (or tangent)\n        const xA = XMIN, yA = lam*(XMIN - P[0]) + P[1];\n        const xB = XMAX, yB = lam*(XMAX - P[0]) + P[1];\n        svg.appendChild(SVG('line',{x1:sx(xA),y1:sy(yA),x2:sx(xB),y2:sy(yB),\n          stroke:'var(--blue)','stroke-width':1.2,'stroke-dasharray':'3 3'}));\n        // P + Q can land far outside the window (nearly vertical chords). Points and the\n        // reflection line are clamped to the plot box; an off-plot sum is a hollow marker\n        // on the edge, labelled as such.\n        const clampX = x => Math.max(XMIN, Math.min(XMAX, x)), clampY = y => Math.max(YMIN, Math.min(YMAX, y));\n        const sumIn = x3 >= XMIN && x3 <= XMAX && y3 >= YMIN && y3 <= YMAX;\n        const thirdIn = tx >= XMIN && tx <= XMAX && ty >= YMIN && ty <= YMAX;\n        if(x3 >= XMIN && x3 <= XMAX){\n          svg.appendChild(SVG('line',{x1:sx(tx),y1:sy(clampY(ty)),x2:sx(x3),y2:sy(clampY(y3)),\n            stroke:'var(--cyan)','stroke-width':1,'stroke-dasharray':'4 4'}));\n        }\n        // third intersection (greyed)\n        if(thirdIn) svg.appendChild(SVG('circle',{cx:sx(tx), cy:sy(ty), r:4, fill:'var(--mute)'}));\n        // sum point\n        const ex = sx(clampX(x3)), ey = sy(clampY(y3));\n        svg.appendChild(SVG('circle',{cx:ex, cy:ey, r:5, fill:sumIn ? 'var(--green)' : 'none', stroke:'var(--green)', 'stroke-width':1.6}));\n        const flipX = ex > W - 140, flipY = ey < PADY + 16;\n        const lbl = SVG('text',{x:ex + (flipX ? -8 : 8), y:ey + (flipY ? 16 : -6),'font-size':12, fill:'var(--green)', 'text-anchor':flipX ? 'end' : 'start'});\n        lbl.textContent = sumIn ? 'P+Q' : 'P+Q is off the plot';\n        svg.appendChild(lbl);\n        msg += '\\nP+Q = (' + x3.toFixed(3) + ', ' + y3.toFixed(3) + ')';\n      }\n    }\n\n    // P and Q dots\n    if(P){\n      svg.appendChild(SVG('circle',{cx:sx(P[0]), cy:sy(P[1]), r:5, fill:'var(--pink)'}));\n      const t = SVG('text',{x:sx(P[0])+8, y:sy(P[1])+4,'font-size':12, fill:'var(--pink)'});\n      t.textContent = 'P'; svg.appendChild(t);\n    }\n    if(Q){\n      svg.appendChild(SVG('circle',{cx:sx(Q[0]), cy:sy(Q[1]), r:5, fill:'var(--violet)'}));\n      const t = SVG('text',{x:sx(Q[0])+8, y:sy(Q[1])+4,'font-size':12, fill:'var(--violet)'});\n      t.textContent = 'Q'; svg.appendChild(t);\n    }\n\n    out.textContent = msg;\n  }\n\n  svg.addEventListener('click', (e)=>{\n    const rect = svg.getBoundingClientRect();\n    const mx = (e.clientX - rect.left) * (W/rect.width);\n    const my = (e.clientY - rect.top) * (H/rect.height);\n    const a = +A.value, b = +B.value;\n    const pt = projectToCurve(mx, my, a, b);\n    if(!pt) return;\n    if(!P) P = pt;\n    else if(!Q) Q = pt;\n    else { P = pt; Q = null; }\n    render();\n  });\n\n  A.addEventListener('input', render);\n  B.addEventListener('input', render);\n  reset.addEventListener('click', ()=>{ P = null; Q = null; render(); });\n\n  render();\n})();\n</script>"
-          }
+          "html": "<section id=\"group\">\n<h2>3. Adding points</h2>\n<p>Take two points $P$ and $Q$ of the curve. The line through them meets the curve in a third point. If $P$ and $Q$ have coordinates in $k$, the third point has too: if two roots of a cubic lie in $k$, so does the third. This gives a way to make new points from old ones.</p>\n<div class=\"ok\"><strong>Definition.</strong> Let $R$ be the third point of the curve on the line through $P$ and $Q$. If $P=Q$, we take the tangent. Then $P+Q$ is the third point on the line through $R$ and $O$, that is, $R$ reflected in the $x$-axis.</div>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "gl"
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "elliptic-group-law-2d",
+          "slug": "elliptic-planes",
           "params": {
             "widgetId": "w-gl-drag",
-            "svgId": "gl-drag-svg",
-            "outputId": "gl-drag-out",
-            "title": "Drag P and Q: the chord–tangent group law",
-            "hint": "drag the two points $P$ (cyan) and $Q$ (yellow) along the curve $y^2 = x^3 - x + 1$. The violet line through them — the <strong>chord</strong>, or the <strong>tangent</strong> when you slide $Q$ onto $P$ — meets the cubic in a third point $R$; reflecting $R$ across the $x$-axis gives $P+Q$. That reflection is what makes the operation associative with identity the point at infinity $\\mathcal O$. Slide $Q$ to the mirror image of $P$ and the chord goes vertical: $P + (-P) = \\mathcal O$.",
-            "svgTitle": "Drag two points on the elliptic curve y^2=x^3-x+1; the chord-and-tangent construction builds P+Q.",
-            "viewBox": "0 0 600 460",
-            "svgWidth": 600,
-            "svgHeight": 460,
-            "a": -1,
-            "b": 1,
-            "x0": -2.2,
-            "x1": 3,
-            "y0": -3.6,
-            "y1": 3.6,
-            "initialP": -0.6,
-            "initialQ": 1.4
+            "title": "Chord and tangent",
+            "hint": "drag $P$ and $Q$ along the curve $y^2=x^3-4x+1$",
+            "figure": "chord"
           }
         },
         {
@@ -162,78 +133,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-gl-drag"
+          "type": "raw",
+          "html": "<p>Why do we reflect? With the reflection, $O$ is the zero of the addition: the line through $P$ and $O$ is vertical, its third point is the reflection of $P$, and we reflect back to $P$. The opposite of $P=(x,y)$ is $-P=(x,-y)$. The rule can be said in one sentence:</p>\n<div class=\"ok\">Three points of the curve have the sum $O$ if and only if they are the three points of the curve on one line.</div>\n<p>We can compute the sum. Let $P=(x_1,y_1)$ and $Q=(x_2,y_2)$ with $Q\\ne-P$. The line has the slope</p>\n<p style=\"text-align:center\">$\\lambda=\\frac{y_2-y_1}{x_2-x_1}\\ \\text{ if }P\\ne Q,\\qquad\\lambda=\\frac{3x_1^2+a}{2y_1}\\ \\text{ if }P=Q.$</p>\n<p>We put $y=y_1+\\lambda(x-x_1)$ into the equation of the curve. The three solutions $x$ have the sum $\\lambda^2$. So</p>\n<p style=\"text-align:center\">$P+Q=(x_3,y_3),\\qquad x_3=\\lambda^2-x_1-x_2,\\qquad y_3=\\lambda(x_1-x_3)-y_1.$</p>\n<p>For example, $(-1,2)+(0,1)$ on $y^2=x^3-4x+1$: the slope is $-1$, so $x_3=1+1-0=2$ and $y_3=-(-1-2)-2=1$. The sum is $(2,1)$.</p>"
         },
         {
           "type": "raw",
           "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n<p>The widget above lets you see a concrete instance: pick $P$ and $Q$ on the curve and watch the chord hit a third point, whose reflection is $P+Q$. When $P = Q$ the chord becomes the tangent line, implementing the \"doubling\" formula. When $Q = -P$ the chord is vertical and $P + Q = O$; you see this as the line escaping to the top and bottom of the frame.</p>\n\n<h3>Scalar multiplication and repeated addition</h3>\n\n<p>For $n \\in \\mathbb{Z}$ one defines $[n] : E \\to E$ by $[0] P = O$, $[n+1] P = [n] P + P$, and $[-n] P = -[n] P$. This is a morphism of group schemes, called the <em>multiplication-by-$n$</em> map. Its degree is $n^2$, a number-theoretically decisive fact: the kernel $E[n]$, the <em>$n$-torsion subgroup</em>, has $n^2$ geometric points over $\\bar k$ (when $\\operatorname{char}(k) \\nmid n$), and is isomorphic as an abstract group to $(\\mathbb{Z}/n)^2$.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "slider-svg-2d",
-          "params": {
-            "widgetId": "rep",
-            "title": "Repeated addition: $nP$",
-            "hint": "pick curve preset and $P$, slide $n$",
-            "controls": [
-              {
-                "type": "select",
-                "id": "rep-curve",
-                "label": "curve ",
-                "optionsHtml": "\n    <option value=\"-2,1\">y² = x³ - 2x + 1</option>\n    <option value=\"-1,1\">y² = x³ - x + 1</option>\n    <option value=\"0,1\">y² = x³ + 1</option>\n    <option value=\"-2,2\">y² = x³ - 2x + 2</option>\n  ",
-                "format": "nested"
-              },
-              {
-                "type": "select",
-                "id": "rep-P",
-                "label": "starting $P$ ",
-                "optionsHtml": "\n    <option value=\"0\">preset 1</option>\n    <option value=\"1\">preset 2</option>\n    <option value=\"2\">preset 3</option>\n  ",
-                "format": "nested"
-              },
-              {
-                "type": "slider",
-                "id": "rep-n",
-                "label": "$n$",
-                "min": -6,
-                "max": 6,
-                "value": 2,
-                "step": 1
-              },
-              {
-                "type": "span",
-                "id": "rep-nval",
-                "text": "2"
-              }
-            ],
-            "svg": {
-              "id": "rep-svg",
-              "viewBox": "0 0 560 400",
-              "width": 560,
-              "height": 400,
-              "style": "background:var(--inset);border:1px solid var(--line);border-radius:6px"
-            },
-            "readout": {
-              "id": "rep-out"
-            },
-            "bodyScript": "<script>\n(function(){\n  const svg = document.getElementById('rep-svg');\n  const curveSel = document.getElementById('rep-curve');\n  const pSel = document.getElementById('rep-P');\n  const N = document.getElementById('rep-n');\n  const nv = document.getElementById('rep-nval');\n  const out = document.getElementById('rep-out');\n\n  const XMIN=-3, XMAX=3, YMIN=-4, YMAX=4;\n  const W=560, H=400, PADX=20, PADY=20;\n  function sx(x){ return PADX + (x-XMIN)/(XMAX-XMIN)*(W-2*PADX); }\n  function sy(y){ return H-PADY - (y-YMIN)/(YMAX-YMIN)*(H-2*PADY); }\n\n  function addP(Px,Py,Qx,Qy,a,b){\n    if(Px==null) return {x:Qx,y:Qy};\n    if(Qx==null) return {x:Px,y:Py};\n    let lambda;\n    if(Math.abs(Px-Qx)<1e-9 && Math.abs(Py-Qy)<1e-9){\n      if(Math.abs(Py)<1e-9) return {inf:true};\n      lambda = (3*Px*Px+a)/(2*Py);\n    } else if(Math.abs(Px-Qx)<1e-9){\n      return {inf:true};\n    } else {\n      lambda = (Qy-Py)/(Qx-Px);\n    }\n    const x3 = lambda*lambda - Px - Qx;\n    const thirdY = lambda*(x3 - Px) + Py;\n    return {x:x3, y:-thirdY, lambda, from:[Px,Py], to:[Qx,Qy], third:[x3,thirdY]};\n  }\n  function neg(p){ return {x:p.x, y:-p.y}; }\n\n  // presets of starting points for each curve\n  const PRESETS = {\n    '-2,1': [[0,1],[1,0],[-1,1.414]],\n    '-1,1': [[0,1],[1,1],[-1,1]],\n    '0,1':  [[0,1],[-1,0],[2,3]],\n    '-2,2': [[0,1.414],[1,1],[-1,1.732]]\n  };\n\n  function plotCurve(a,b){\n    const pts=[]; let upper=[], lower=[];\n    for(let i=0;i<=500;i++){\n      const x = XMIN + (XMAX-XMIN)*i/500;\n      const rhs = x*x*x+a*x+b;\n      if(rhs>=0){ upper.push([x,Math.sqrt(rhs)]); lower.push([x,-Math.sqrt(rhs)]); }\n      else { if(upper.length){ pts.push(upper); pts.push(lower); upper=[]; lower=[]; } }\n    }\n    if(upper.length){ pts.push(upper); pts.push(lower); }\n    return pts;\n  }\n\n  function render(){\n    const [a,b] = curveSel.value.split(',').map(Number);\n    const n = +N.value;\n    nv.textContent = n;\n    const pIdx = +pSel.value;\n    const P = PRESETS[curveSel.value][pIdx];\n    svg.innerHTML='';\n\n    // axes\n    const ax0=sx(0), ay0=sy(0);\n    svg.appendChild(SVG('line',{x1:PADX,y1:ay0,x2:W-PADX,y2:ay0,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:ax0,y1:PADY,x2:ax0,y2:H-PADY,stroke:'var(--line)'}));\n\n    // curve\n    const br = plotCurve(a,b);\n    for(const bb of br){\n      let d=''; bb.forEach((p,i)=>{ d += (i?' L ':'M ')+sx(p[0])+' '+sy(p[1]); });\n      svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--yellow)','stroke-width':1.6}));\n    }\n\n    // compute sequence nP, drawing chords\n    const steps = Math.abs(n);\n    let cur = {x:P[0], y:P[1]};\n    const seq = [cur];\n    let abort = false;\n    for(let k=1;k<steps;k++){\n      const r = addP(cur.x, cur.y, P[0], P[1], a, b);\n      if(r.inf){ abort = true; break; }\n      if(r.from){\n        // draw faint chord\n        const lam = r.lambda;\n        const xA=XMIN, yA=lam*(XMIN-r.from[0])+r.from[1];\n        const xB=XMAX, yB=lam*(XMAX-r.from[0])+r.from[1];\n        svg.appendChild(SVG('line',{x1:sx(xA),y1:sy(yA),x2:sx(xB),y2:sy(yB),\n          stroke:'var(--blue)','stroke-width':0.8,'stroke-dasharray':'2 3',opacity:0.45}));\n      }\n      cur = {x:r.x, y:r.y};\n      seq.push(cur);\n    }\n    if(n < 0 && !abort){\n      cur = {x:cur.x, y:-cur.y};\n      seq.push(cur);\n    }\n    if(n === 0){\n      out.textContent = '[0]P = O  (identity at infinity)';\n      return;\n    }\n\n    // mark P\n    svg.appendChild(SVG('circle',{cx:sx(P[0]),cy:sy(P[1]),r:5,fill:'var(--pink)'}));\n    const tP = SVG('text',{x:sx(P[0])+8,y:sy(P[1])+4,'font-size':12,fill:'var(--pink)'});\n    tP.textContent='P'; svg.appendChild(tP);\n\n    // Multiples can leave the window; those are clamped to its edge (hollow, labelled).\n    const inWin = p => p.x >= XMIN && p.x <= XMAX && p.y >= YMIN && p.y <= YMAX;\n    // mark intermediate (only those inside the window)\n    for(let k=1;k<seq.length-1;k++){\n      const p = seq[k];\n      if(inWin(p)) svg.appendChild(SVG('circle',{cx:sx(p.x),cy:sy(p.y),r:3,fill:'var(--mute)'}));\n    }\n    // nP highlighted\n    if(!abort){\n      const last = seq[seq.length-1];\n      const lin = inWin(last);\n      const ex = sx(Math.max(XMIN, Math.min(XMAX, last.x))), ey = sy(Math.max(YMIN, Math.min(YMAX, last.y)));\n      svg.appendChild(SVG('circle',{cx:ex,cy:ey,r:6,fill:lin?'var(--green)':'none',stroke:'var(--green)','stroke-width':1.6}));\n      const flipX = ex > W - 150, flipY = ey < PADY + 16;\n      const t = SVG('text',{x:ex+(flipX?-8:8),y:ey+(flipY?18:-6),'font-size':12,fill:'var(--green)','text-anchor':flipX?'end':'start'});\n      t.textContent = lin ? n+'P' : n+'P is off the plot'; svg.appendChild(t);\n      out.textContent = n+'P = ('+last.x.toFixed(4)+', '+last.y.toFixed(4)+')';\n    } else {\n      out.textContent = 'iteration reached O (or a 2-torsion vertical tangent); try smaller |n|.';\n    }\n  }\n\n  curveSel.addEventListener('change', render);\n  pSel.addEventListener('change', render);\n  N.addEventListener('input', render);\n  render();\n})();\n</script>"
-          }
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "rep"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n<p>Looking at the trajectory $P, 2P, 3P, \\ldots$ on a real elliptic curve, one sees no visible pattern — the points bounce around the oval and the unbounded arm in an apparently chaotic way. This is a shadow of the deep fact that generic $P$ over $\\mathbb{Q}$ has <em>infinite order</em>, and its multiples are equidistributed with respect to a natural measure related to the Néron–Tate height pairing.</p>\n\n\n\n\n\n"
         },
         {
           "type": "raw",
@@ -241,7 +146,85 @@
         },
         {
           "type": "raw",
-          "html": ""
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
+        }
+      ]
+    },
+    {
+      "id": "associativity",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"associativity\">\n<h2>4. Is it a group?</h2>\n<p>The addition has a zero and opposites, and $P+Q=Q+P$ because the line is the same. One law is left: is $(P+Q)+R=P+(Q+R)$? The two sides use different lines.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "elliptic-planes",
+          "params": {
+            "widgetId": "gl",
+            "title": "Two ways to add three points",
+            "hint": "drag $P$, $Q$ and $R$; the last line of each way is drawn",
+            "figure": "three"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> With this addition, $E(k)$ is an abelian group with the zero $O$.</div>\n<p>We could check the law with the formulas, but there are many cases, and they do not tell us why it is true. Here is the idea of a proof that does. A <strong>divisor of degree $0$</strong> is a sum of points with whole coefficients whose sum is $0$, for example $[P]+[Q]-2[O]$. Such sums form a group. Two of them are called equivalent if their difference consists of the zeros minus the poles of a function on the curve, counted with multiplicity. The classes form a group, $\\operatorname{Pic}^0(E)$.</p>\n<ul>\n  <li>The equation of the line through $P$, $Q$ and the third point $R$, divided by $Z$, is a function with these three zeros and with a pole of order $3$ at $O$. So $([P]-[O])+([Q]-[O])+([R]-[O])$ is equivalent to $0$.</li>\n  <li>So the map $P\\mapsto[P]-[O]$ turns our addition into the addition of classes.</li>\n  <li>This map is a bijection from $E(k)$ to the classes that are defined over $k$. This follows from the <a href=\"./riemann-surfaces.html#divisors\">theorem of Riemann and Roch</a> for genus $1$.</li>\n</ul>\n<p>The classes form a group. So the points do too.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
+        }
+      ]
+    },
+    {
+      "id": "multiples",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"multiples\">\n<h2>5. Again and again the same point</h2>\n<p>In a group we can add a point to itself: $2P=P+P$, $3P=P+P+P$ and so on. Does the sequence come back to $O$? If $nP=O$ for some $n\\ge1$, the smallest such $n$ is the <strong>order</strong> of $P$, and $P$ is called a <strong>torsion point</strong>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "elliptic-planes",
+          "params": {
+            "widgetId": "rep",
+            "title": "The multiples of a point",
+            "hint": "drag $P$ along the curve $y^2=x^3+1$",
+            "figure": "multiples"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>Let $E[n]$ be the group of all points with $nP=O$. The points of order $2$ are the points with $y=0$, and the points of order $3$ are the inflection points other than $O$. Over $\\mathbb C$ we can count all of them.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $k$ be algebraically closed, and let $n\\ge1$ be a number that is not $0$ in $k$. Then $E[n]$ has exactly $n^2$ elements, and it is isomorphic to $\\mathbb Z/n\\times\\mathbb Z/n$.</div>\n<p>For $n=2$ these are the three roots of the cubic and $O$. Over $\\mathbb C$ section 8 gives a reason for all $n$ that we can see. Over $\\mathbb R$ there are fewer points: if $E(\\mathbb R)$ has one part, it is a circle as a group, with $n$ points in $E[n]$. If it has an oval, it is a circle times $\\mathbb Z/2$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -250,11 +233,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -263,55 +246,38 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"torsion\">\n<h2>3. Torsion over finite fields</h2>\n\n<p>For a prime $p$ of good reduction, the reduction $\\bar E / \\mathbb{F}_p$ is itself an elliptic curve, and we can <em>count</em> its rational points. Write\n$$\\#E(\\mathbb{F}_p) = p + 1 - a_p.$$\nThe integer $a_p$ — the <em>trace of Frobenius</em> — encodes arithmetic information of enormous depth. Hasse's theorem bounds its size:</p>\n\n<div class=\"note\">\n  <b>Hasse (1933).</b> For $E$ elliptic over $\\mathbb{F}_p$, $|a_p| \\le 2\\sqrt{p}$. Equivalently, $|{\\#E(\\mathbb{F}_p)} - (p+1)| \\le 2\\sqrt{p}$.\n</div>\n\n<p>Write $a_p = \\alpha + \\bar\\alpha$ where $\\alpha \\bar\\alpha = p$ and $|\\alpha| = \\sqrt{p}$; $\\alpha$ is the eigenvalue of Frobenius on the Tate module $T_\\ell E$ for $\\ell \\ne p$. Hasse's bound is the Riemann hypothesis for elliptic curves over $\\mathbb{F}_p$ — a 1-dimensional instance of the Weil conjectures, proved well before Weil stated them.</p>\n\n<h3>Computing $E(\\mathbb{F}_p)$ directly</h3>\n\n<p>For small $p$ we may enumerate: for each $x \\in \\mathbb{F}_p$, compute $r = x^3 + ax + b \\pmod{p}$, then ask whether $r$ is a quadratic residue. If $r \\ne 0$ and is a nonzero square, two $y$-values; if $r = 0$, one $y$; if $r$ is a non-residue, zero. Summing and adding $1$ for $O$ gives $\\#E(\\mathbb{F}_p)$.</p>\n\n<h3>Structure theorem</h3>\n\n<p>As an abelian group, $E(\\mathbb{F}_p)$ is finite abelian and therefore a product of cyclic groups. Moreover it embeds into the geometric $n$-torsion $E[n] \\cong (\\mathbb{Z}/n)^2$ for any $n$ with $p \\nmid n$; so\n$$E(\\mathbb{F}_p) \\cong \\mathbb{Z}/m \\oplus \\mathbb{Z}/mk \\quad \\text{for some integers } m \\mid k.$$\nIn particular $E(\\mathbb{F}_p)$ is cyclic or \"nearly cyclic\": $m = 1$ is the common case.</p>\n\n"
+          "html": "<section id=\"torsion\">\n<h2>6. Modulo a prime</h2>\n<p>The formulas of section 3 need only the four operations of arithmetic. So they also work modulo a prime $p\\ge5$. We write $\\mathbb F_p$ for the field of the numbers modulo $p$. Now the curve has finitely many points, and we can count them.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "elliptic-planes",
           "params": {
             "widgetId": "tf",
-            "title": "$E(\\mathbb{F}_p)$ scatter",
-            "hint": "choose curve and prime; see all rational points",
-            "controls": [
-              {
-                "type": "select",
-                "id": "tf-curve",
-                "label": "curve ",
-                "optionsHtml": "\n    <option value=\"-1,0\">y² = x³ - x</option>\n    <option value=\"0,1\">y² = x³ + 1</option>\n    <option value=\"-4,4\">y² = x³ - 4x + 4</option>\n    <option value=\"1,1\">y² = x³ + x + 1</option>\n    <option value=\"-2,1\">y² = x³ - 2x + 1</option>\n  ",
-                "format": "nested"
-              },
-              {
-                "type": "select",
-                "id": "tf-p",
-                "label": "$p$ ",
-                "optionsHtml": "\n    <option value=\"5\">5</option>\n    <option value=\"7\">7</option>\n    <option value=\"11\">11</option>\n    <option value=\"13\" selected>13</option>\n  ",
-                "format": "nested"
-              }
-            ],
-            "svg": {
-              "id": "tf-svg",
-              "viewBox": "0 0 400 400",
-              "width": 400,
-              "height": 400,
-              "style": "background:var(--inset);border:1px solid var(--line);border-radius:6px"
-            },
-            "readout": {
-              "id": "tf-out"
-            },
-            "bodyScript": "<script>\n(function(){\n  const svg = document.getElementById('tf-svg');\n  const cs = document.getElementById('tf-curve');\n  const ps = document.getElementById('tf-p');\n  const out = document.getElementById('tf-out');\n  const W=400,H=400,PAD=30;\n\n  function mod(n,p){ return ((n%p)+p)%p; }\n  function powmod(b,e,p){\n    let r=1; b=mod(b,p);\n    while(e>0){ if(e&1) r=mod(r*b,p); e>>=1; b=mod(b*b,p); }\n    return r;\n  }\n  function sqrtmod(a,p){\n    // returns sorted list of y in {0,...,p-1} with y^2 ≡ a\n    a = mod(a,p);\n    const ys=[];\n    for(let y=0;y<p;y++) if((y*y)%p===a) ys.push(y);\n    return ys;\n  }\n\n  function points(a,b,p){\n    const pts = [];\n    for(let x=0;x<p;x++){\n      const rhs = mod(x*x*x + a*x + b, p);\n      const ys = sqrtmod(rhs, p);\n      for(const y of ys) pts.push([x,y]);\n    }\n    return pts;\n  }\n\n  function addEF(Px,Py,Qx,Qy,a,b,p){\n    if(Px===null) return [Qx,Qy];\n    if(Qx===null) return [Px,Py];\n    if(Px===Qx && mod(Py+Qy,p)===0) return null; // = O\n    let lambda;\n    if(Px===Qx && Py===Qy){\n      if(Py===0) return null;\n      const num = mod(3*Px*Px+a, p);\n      const den = mod(2*Py, p);\n      lambda = mod(num * powmod(den,p-2,p), p);\n    } else {\n      const num = mod(Qy-Py, p);\n      const den = mod(Qx-Px, p);\n      lambda = mod(num * powmod(den,p-2,p), p);\n    }\n    const x3 = mod(lambda*lambda - Px - Qx, p);\n    const y3 = mod(lambda*(Px-x3) - Py, p);\n    return [x3,y3];\n  }\n\n  function orderOf(P,a,b,p,bound){\n    // smallest n>=1 with nP = O\n    let cur = P; let n = 1;\n    while(n <= bound){\n      if(cur === null) return n;\n      cur = addEF(cur[0],cur[1], P[0],P[1], a, b, p);\n      n++;\n    }\n    return -1;\n  }\n\n  function classify(pts, a, b, p){\n    // all finite points; group order = pts.length + 1.\n    const G = pts.length + 1;\n    // find max element order\n    let maxOrd = 1;\n    for(const P of pts){\n      const o = orderOf(P,a,b,p,G+1);\n      if(o > maxOrd) maxOrd = o;\n    }\n    if(maxOrd === G) return 'Z/'+G+' (cyclic)';\n    // otherwise Z/m × Z/n with mn=G, m|n, m=G/maxOrd\n    const n = maxOrd;\n    const m = G / n;\n    return 'Z/'+m+' × Z/'+n;\n  }\n\n  function render(){\n    const [a,b] = cs.value.split(',').map(Number);\n    const p = +ps.value;\n    svg.innerHTML='';\n    // check nonsingular\n    const disc = mod(-16*(4*a*a*a + 27*b*b), p);\n    if(disc === 0){\n      out.textContent = 'singular over F_'+p+' (Δ ≡ 0); choose different curve or prime.';\n      return;\n    }\n    const pts = points(a,b,p);\n    const G = pts.length + 1;\n    // grid\n    const cell = (W - 2*PAD)/p;\n    for(let i=0;i<=p;i++){\n      svg.appendChild(SVG('line',{x1:PAD+i*cell, y1:PAD, x2:PAD+i*cell, y2:H-PAD, stroke:'color-mix(in srgb, var(--line) 60%, transparent)','stroke-width':0.5}));\n      svg.appendChild(SVG('line',{x1:PAD, y1:PAD+i*cell, x2:W-PAD, y2:PAD+i*cell, stroke:'color-mix(in srgb, var(--line) 60%, transparent)','stroke-width':0.5}));\n    }\n    // axes labels\n    const tx = SVG('text',{x:W/2, y:H-6,'font-size':11,fill:'var(--mute)','text-anchor':'middle'});\n    tx.textContent = 'x ∈ F_'+p; svg.appendChild(tx);\n    const ty = SVG('text',{x:10, y:H/2,'font-size':11,fill:'var(--mute)','text-anchor':'middle',transform:`rotate(-90 10 ${H/2})`});\n    ty.textContent = 'y ∈ F_'+p; svg.appendChild(ty);\n    // points\n    for(const [x,y] of pts){\n      const cx = PAD + (x+0.5)*cell;\n      const cy = H - PAD - (y+0.5)*cell;\n      svg.appendChild(SVG('circle',{cx, cy, r:Math.max(2, cell*0.3), fill:'var(--green)'}));\n    }\n    const ap = p + 1 - G;\n    const iso = classify(pts, a, b, p);\n    out.textContent =\n      'y² = x³ + ('+a+')x + ('+b+') over F_'+p+'\\n'+\n      '|E(F_p)| = '+G+'   (a_p = p + 1 - |E| = '+ap+')\\n'+\n      '|a_p| ≤ 2√p ≈ '+(2*Math.sqrt(p)).toFixed(3)+'  [Hasse]\\n'+\n      'structure: '+iso;\n  }\n\n  cs.addEventListener('change', render);\n  ps.addEventListener('change', render);\n  render();\n})();\n</script>"
+            "title": "A curve made of dots",
+            "hint": "choose $p$, $a$ and $b$; the line in the middle is $y=0$",
+            "figure": "finite",
+            "controls": "<div class=\"row\" id=\"fi-p\" role=\"group\" aria-label=\"The prime p\"><span class=\"small\">$p=$</span><button type=\"button\" data-v=\"5\">5</button><button type=\"button\" data-v=\"7\">7</button><button type=\"button\" data-v=\"11\">11</button><button type=\"button\" data-v=\"13\">13</button></div><div class=\"row\"><label for=\"fi-a\">$a$</label><input id=\"fi-a\" type=\"range\" min=\"0\" max=\"12\" step=\"1\" value=\"1\" aria-label=\"The number a\"><span id=\"fi-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"fi-b\">$b$</label><input id=\"fi-b\" type=\"range\" min=\"0\" max=\"12\" step=\"1\" value=\"1\" aria-label=\"The number b\"><span id=\"fi-b-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "tf"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>A few illustrative counts you can read off the widget:</p>\n\n<ul>\n  <li>$y^2 = x^3 - x$ over $\\mathbb{F}_5$: $\\#E(\\mathbb{F}_5) = 8$, structure $\\mathbb{Z}/2 \\oplus \\mathbb{Z}/4$. The full $2$-torsion $E[2](\\mathbb{F}_5) = \\{O, (0,0), (1,0), (-1,0)\\}$ already has $4$ elements, i.e. $E[2] \\cong (\\mathbb{Z}/2)^2$; the full $2$-Sylow of $E(\\mathbb{F}_5)$ is the order-8 group $\\mathbb{Z}/2 \\oplus \\mathbb{Z}/4$.</li>\n  <li>$y^2 = x^3 + 1$ over $\\mathbb{F}_7$: $\\#E = 12$, structure $\\mathbb{Z}/12$. Here the curve has CM by $\\mathbb{Z}[\\omega]$ and $p = 7$ is split.</li>\n  <li>$y^2 = x^3 + 1$ over $\\mathbb{F}_{11}$: $\\#E = 12$ again. Since $11 \\equiv 2 \\pmod 3$, the trace $a_{11}$ vanishes — a supersingular-like symptom for CM curves.</li>\n</ul>\n\n<p>The <em>supersingular</em> locus ($a_p = 0$ in characteristic $p$) and the <em>ordinary</em> locus ($p \\nmid a_p$) bifurcate the theory dramatically; supersingular curves have nontrivial endomorphism rings (orders in quaternion algebras) and are the backbone of modern isogeny-based cryptography.</p>\n\n</section>\n\n"
+          "html": "<p>What number do we expect? For each $x$ there are two values of $y$ if $x^3+ax+b$ is a square other than $0$, one if it is $0$, and none if it is not a square. About half of the numbers are squares. So we expect about $p$ points, and with $O$ about $p+1$. The difference is called $a_p$:</p>\n<p style=\"text-align:center\">$\\#E(\\mathbb F_p)=p+1-a_p.$</p>\n<div class=\"ok\"><strong>Theorem (Hasse, 1930s).</strong> $|a_p|\\le2\\sqrt p$.</div>\n<p>The proof uses the <strong>Frobenius map</strong> $(x,y)\\mapsto(x^p,y^p)$. It sends the curve to itself, and its fixed points are exactly the points with coordinates in $\\mathbb F_p$. The number $a_p$ is its trace, in the sense of linear algebra: Frobenius satisfies the equation $T^2-a_pT+p=0$, and the theorem says that this polynomial has no two different real roots.</p>\n<p>Which groups can occur? $E(\\mathbb F_p)$ lies in some $E[n]$, so two elements are enough to generate it:</p>\n<p style=\"text-align:center\">$E(\\mathbb F_p)\\cong\\mathbb Z/m\\times\\mathbb Z/mk.$</p>\n<table class=\"plain\">\n<thead><tr><th>curve</th><th>$p$</th><th>number of points</th><th>$a_p$</th><th>group</th></tr></thead>\n<tbody>\n<tr><td>$y^2=x^3-x$</td><td>$5$</td><td>$8$</td><td>$-2$</td><td>$\\mathbb Z/2\\times\\mathbb Z/4$</td></tr>\n<tr><td>$y^2=x^3+1$</td><td>$7$</td><td>$12$</td><td>$-4$</td><td>$\\mathbb Z/2\\times\\mathbb Z/6$</td></tr>\n<tr><td>$y^2=x^3+1$</td><td>$11$</td><td>$12$</td><td>$0$</td><td>$\\mathbb Z/12$</td></tr>\n</tbody>\n</table>\n<p>In the second row $x^3+1$ has three roots modulo $7$, so there are three points of order $2$, and the group is not cyclic. In the third row there is only one.</p>\n<p class=\"note\">For a large prime it is easy to compute $nP$ from $n$ and $P$, but nobody knows a fast way on an ordinary computer to find $n$ from $P$ and $nP$ for a well-chosen curve. This is the basis of <a href=\"./mathematics-and-cryptography.html\">elliptic curve cryptography</a>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -320,71 +286,33 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"j\">\n<h2>4. The $j$-invariant</h2>\n\n<p>Two short Weierstrass curves $E : y^2 = x^3 + ax + b$ and $E' : y^2 = x^3 + a' x + b'$ are isomorphic over $\\bar k$ iff there exists $u \\in \\bar k^\\times$ with $a' = u^4 a$ and $b' = u^6 b$. The isomorphism is the substitution $x \\mapsto u^2 x$, $y \\mapsto u^3 y$. Any isomorphism-invariant polynomial function of $(a,b)$ must therefore be $\\bar k^\\times$-invariant under this weight-$(4,6)$ action.</p>\n\n<p>The standard choice is the <em>$j$-invariant</em>:\n$$j(E) = 1728 \\cdot \\frac{4 a^3}{4 a^3 + 27 b^2} = -1728 \\cdot \\frac{(4a)^3}{\\Delta}.$$\nA direct check: $a \\mapsto u^4 a$ sends $a^3 \\mapsto u^{12} a^3$, $b \\mapsto u^6 b$ sends $b^2 \\mapsto u^{12} b^2$, so numerator and denominator scale by $u^{12}$ and the ratio is unchanged.</p>\n\n<div class=\"note\">\n  <b>Theorem.</b> Over $\\bar k$, two elliptic curves are isomorphic iff they have the same $j$-invariant. Over $k$ itself, curves with the same $j$ are <em>twists</em> of each other — classified by $H^1(\\Gal(\\bar k / k), \\operatorname{Aut}(E))$. For generic $j \\ne 0, 1728$, $\\operatorname{Aut}(E) = \\{\\pm 1\\}$, and the twists are parametrized by $k^\\times / (k^\\times)^2$ — quadratic twists.\n</div>\n\n<p>Thus $j$ is a <em>coarse moduli map</em> $\\{\\text{elliptic curves}/\\bar k\\} \\to \\bar k$. In scheme-theoretic language the affine line with coordinate $j$ is the coarse moduli space $\\mathcal{M}_{1,1}$ (over $\\bar k$, or as a Deligne–Mumford stack more carefully); the point $j = 0$ has extra automorphisms (the cube root of unity $\\omega$), as does $j = 1728$ (the $i$), and $j = \\infty$ corresponds to the nodal cubic at the cusp of the stack.</p>\n\n<h3>Famous $j$-values</h3>\n\n<table class=\"plain\">\n  <tr><th>curve</th><th>$a$</th><th>$b$</th><th>$j$</th><th>endomorphism ring</th></tr>\n  <tr><td>$y^2 = x^3 + 1$</td><td>$0$</td><td>$1$</td><td>$0$</td><td>$\\mathbb{Z}[\\omega]$, CM by $\\mathbb{Q}(\\sqrt{-3})$</td></tr>\n  <tr><td>$y^2 = x^3 - x$</td><td>$-1$</td><td>$0$</td><td>$1728$</td><td>$\\mathbb{Z}[i]$, CM by $\\mathbb{Q}(i)$</td></tr>\n  <tr><td>$y^2 = x^3 - 35 x + 98$</td><td>$-35$</td><td>$98$</td><td>$-3375$</td><td>CM by $\\mathbb{Q}(\\sqrt{-7})$</td></tr>\n  <tr><td>$y^2 = x^3 - 9504 x + 365904$</td><td>$-9504$</td><td>$365904$</td><td>$-32768$</td><td>CM by $\\mathbb{Q}(\\sqrt{-11})$</td></tr>\n</table>\n\n"
+          "html": "<section id=\"j\">\n<h2>7. When are two curves the same?</h2>\n<p>We can stretch the coordinates: $x\\mapsto u^2x$ and $y\\mapsto u^3y$ with a number $u\\ne0$. This sends the curve with the numbers $a$ and $b$ to the curve with the numbers $u^4a$ and $u^6b$, and it respects the addition. In fact all isomorphisms between our curves that send $O$ to $O$ have this form. Is there a number that does not change?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "ec-j",
+          "slug": "elliptic-planes",
           "params": {
             "widgetId": "ec-j",
-            "title": "$j$-invariant calculator",
-            "hint": "and famous curves",
-            "idPrefix": "j",
-            "a": {
-              "min": -8,
-              "max": 8,
-              "step": 0.1,
-              "value": -1
-            },
-            "b": {
-              "min": -8,
-              "max": 8,
-              "step": 0.1,
-              "value": 0
-            },
-            "presets": [
-              {
-                "a": 0,
-                "b": 1,
-                "label": "$j = 0$ (CM ω)"
-              },
-              {
-                "a": -1,
-                "b": 0,
-                "label": "$j = 1728$ (CM i)"
-              },
-              {
-                "a": -35,
-                "b": 98,
-                "label": "$j = -3375$ (CM √−7)"
-              },
-              {
-                "a": -9504,
-                "b": 365904,
-                "label": "$j = -32768$ (CM √−11)"
-              }
-            ]
+            "title": "Curves with the same j",
+            "hint": "drag the yellow point $(a,b)$; the dashed line shows all pairs with the same $j$ as the blue point",
+            "figure": "jvalue"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "ec-j"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The values $j = 0$ and $j = 1728$ are special because they are the only $j$-invariants where $|\\operatorname{Aut}(E)| > 2$. A curve with $j = 0$ admits the order-$6$ automorphism $(x, y) \\mapsto (\\omega x, -y)$ with $\\omega = e^{2\\pi i / 3}$; a curve with $j = 1728$ admits the order-$4$ automorphism $(x, y) \\mapsto (-x, i y)$. These extra automorphisms are what give the corresponding points on the moduli stack their orbifold structure.</p>\n\n<h3>CM points</h3>\n\n<p>The $j$-invariants of CM elliptic curves are remarkable algebraic integers — the <em>singular moduli</em>. There are finitely many (one for each ideal class in each imaginary quadratic order), and each generates an abelian extension of its CM field: the Hilbert class field, in the simplest case. The numbers $j(\\tau)$ at CM points $\\tau$ are conspicuously integer-heavy: $j((1+\\sqrt{-163})/2) = -640320^3$, whence the near-integer $e^{\\pi\\sqrt{163}} \\approx 640320^3 + 744$ made famous by Ramanujan.</p>"
+          "html": "<p>$a^3$ and $b^2$ both get the factor $u^{12}$. So their quotient does not change. The usual choice is the <strong>$j$-invariant</strong></p>\n<p style=\"text-align:center\">$j(E)=1728\\cdot\\frac{4a^3}{4a^3+27b^2}.$</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $k$ be algebraically closed. Two elliptic curves over $k$ are isomorphic if and only if they have the same $j$. Every element of $k$ is the $j$ of some curve.</div>\n<p><strong>Why?</strong> If the two $j$ are equal, then $a^3b'^2=a'^3b^2$. Suppose that $a$ and $b$ are not $0$. Then $a'$ and $b'$ are not $0$ either, and we choose $u$ with $u^2=\\frac{b'a}{ba'}$. A short calculation gives $a'=u^4a$ and $b'=u^6b$. The cases $a=0$ and $b=0$ are easier.</p>\n<p>If $k$ is not algebraically closed, the number $u$ may be missing. Then the curves are different over $k$, but the same over a larger field. For example, $y^2=x^3+x$ and $y^2=x^3+4x$ both have $j=1728$. But $u^4=4$ has no solution in $\\mathbb Q$. Such curves are called <strong>twists</strong> of each other.</p>\n<p>For which $u$ is the new curve the same as the old one? In general only for $u=\\pm1$: these are the automorphisms $P\\mapsto P$ and $P\\mapsto-P$. If $b=0$, then $u^4=1$ is enough. If $a=0$, then $u^6=1$ is enough.</p>\n<table class=\"plain\">\n<thead><tr><th>curve</th><th>$j$</th><th>automorphisms over $\\mathbb C$</th></tr></thead>\n<tbody>\n<tr><td>$y^2=x^3-x$</td><td>$1728$</td><td>$4$</td></tr>\n<tr><td>$y^2=x^3+1$</td><td>$0$</td><td>$6$</td></tr>\n<tr><td>$y^2=x^3-35x+98$</td><td>$-3375$</td><td>$2$</td></tr>\n</tbody>\n</table>\n<p>So the points of a line, with the coordinate $j$, are the elliptic curves over $k$ up to isomorphism. The extra automorphisms at $0$ and $1728$ are the reason why this line is not the whole story: <a href=\"./moduli-spaces.html\">moduli spaces</a>.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./class-field-theory.html#hcf\">Hilbert class field</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./complex-multiplication.html#cm-elliptic-c\">Complex multiplication</a> · CM elliptic curves over $\\mathbb{C}$</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -393,11 +321,27 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./class-field-theory.html#hcf\">Hilbert class field</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./complex-multiplication.html#cm-elliptic-c\">Complex multiplication</a> · CM elliptic curves over $\\mathbb{C}$</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -406,30 +350,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"complex\">\n<h2>5. Complex uniformization</h2>\n\n<p>Over $\\mathbb{C}$, every elliptic curve is a torus. More precisely:</p>\n\n<div class=\"note\">\n  <b>Uniformization theorem.</b> Let $E / \\mathbb{C}$ be an elliptic curve. There exists a lattice $\\Lambda \\subset \\mathbb{C}$ — a rank-$2$ discrete $\\mathbb{Z}$-subgroup — and a biholomorphism of complex-analytic groups\n  $$\\mathbb{C}/\\Lambda \\xrightarrow{\\ \\sim\\ } E(\\mathbb{C}).$$\n  Conversely every lattice produces an elliptic curve. The correspondence is functorial: a map of lattices $\\Lambda \\subset \\Lambda'$ (i.e.\\ $\\Lambda \\subset \\Lambda'$ as subsets of $\\mathbb{C}$) induces an <em>isogeny</em> $\\mathbb{C}/\\Lambda \\to \\mathbb{C}/\\Lambda'$.\n</div>\n\n<h3>The Weierstrass $\\wp$-function</h3>\n\n<p>Given a lattice $\\Lambda = \\mathbb{Z}\\omega_1 + \\mathbb{Z}\\omega_2$ (with $\\operatorname{Im}(\\omega_2/\\omega_1) > 0$), define\n$$\\wp(z; \\Lambda) = \\frac{1}{z^2} + \\sum_{\\lambda \\in \\Lambda\\setminus\\{0\\}} \\left( \\frac{1}{(z - \\lambda)^2} - \\frac{1}{\\lambda^2} \\right).$$\nThis series converges absolutely and uniformly on compact subsets of $\\mathbb{C} \\setminus \\Lambda$, and defines a $\\Lambda$-periodic meromorphic function. It satisfies the differential equation\n$$(\\wp')^2 = 4 \\wp^3 - g_2 \\wp - g_3$$\nwhere the <em>Eisenstein invariants</em> are the absolutely convergent series\n$$g_2(\\Lambda) = 60 \\sum_{\\lambda \\in \\Lambda\\setminus\\{0\\}} \\lambda^{-4}, \\qquad g_3(\\Lambda) = 140 \\sum_{\\lambda \\in \\Lambda\\setminus\\{0\\}} \\lambda^{-6}.$$\nThe map $\\Phi : \\mathbb{C}/\\Lambda \\to \\mathbb{P}^2$, $z \\mapsto [\\wp(z) : \\wp'(z) : 1]$ (with $0 \\mapsto [0:1:0]$) is a biholomorphism onto the curve $y^2 = 4 x^3 - g_2 x - g_3$. After the substitution $x \\mapsto x$, $y \\mapsto 2y$, one recovers $y^2 = x^3 - (g_2/4) x - g_3/4$, matching\n$$a = -g_2/4, \\qquad b = -g_3/4.$$</p>\n\n<h3>From $\\tau$ to $j$</h3>\n\n<p>Write $\\Lambda_\\tau = \\mathbb{Z} + \\mathbb{Z}\\tau$ for $\\tau$ in the upper half-plane $\\mathbb{H}$. Every lattice is homothetic to some $\\Lambda_\\tau$; two parameters $\\tau, \\tau'$ give homothetic lattices iff they differ by an element of $\\operatorname{SL}_2(\\mathbb{Z})$ acting by Möbius transformations on $\\mathbb{H}$. The quotient $\\mathbb{H} / \\operatorname{SL}_2(\\mathbb{Z})$ is the moduli space of elliptic curves over $\\mathbb{C}$, and the $j$-function\n$$j(\\tau) = 1728 \\frac{g_2^3}{g_2^3 - 27 g_3^2}$$\nis the unique holomorphic (at $\\infty$, meaning in $q = e^{2\\pi i \\tau}$) $\\operatorname{SL}_2(\\mathbb{Z})$-invariant function on $\\mathbb{H}$ giving a bijection $\\mathbb{H}/\\operatorname{SL}_2(\\mathbb{Z}) \\xrightarrow{\\sim} \\mathbb{C}$. Its $q$-expansion\n$$j(\\tau) = q^{-1} + 744 + 196884\\, q + 21493760\\, q^2 + \\cdots$$\nhas coefficients that are the dimensions of irreducibles of the Monster group — the moonshine phenomenon.</p>\n\n"
+          "html": "<section id=\"complex\">\n<h2>8. Over the complex numbers: a torus</h2>\n<p>Take a <strong>lattice</strong> $\\Lambda=\\mathbb Z\\omega_1+\\mathbb Z\\omega_2$ in $\\mathbb C$, as on the page <a href=\"./modular-forms.html#lattices-in-C\">Modular forms</a>. If we glue the opposite sides of its parallelogram, we get a torus $\\mathbb C/\\Lambda$. It is a group: we add complex numbers, and we forget the elements of $\\Lambda$. A function on the torus is a function on $\\mathbb C$ that has the periods $\\omega_1$ and $\\omega_2$. The simplest one that is not constant is the <strong>Weierstrass function</strong></p>\n<p style=\"text-align:center\">$\\wp(z)=\\frac1{z^2}+\\sum_{\\lambda\\in\\Lambda,\\ \\lambda\\ne0}\\Bigl(\\frac1{(z-\\lambda)^2}-\\frac1{\\lambda^2}\\Bigr).$</p>\n<p>With its derivative we get a point of the plane for each $z$: $x=\\wp(z)$ and $y=\\frac12\\wp'(z)$. In the experiment $\\Lambda$ is the lattice of squares with the side $\\omega=2.622\\ldots$. For the numbers $z$ on the two marked lines, $x$ and $y$ are real.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "ec-lat",
+          "slug": "elliptic-planes",
           "params": {
             "widgetId": "lat",
-            "title": "",
-            "hint": "",
-            "bodyMarkup": "<div class=\"widget\">\n<div class=\"hd\"><span class=\"ttl\">Lattice → curve</span><span class=\"hint\">drag $\\omega_2$ (orange); $\\omega_1 = 1$ fixed</span></div>\n<div class=\"row\" style=\"gap:1rem;justify-content:center\">\n  <div style=\"text-align:center\">\n    <div class=\"small\">lattice $\\mathbb{Z} + \\mathbb{Z}\\tau$</div>\n    \n<svg id=\"lat-svg\" viewBox=\"0 0 300 300\" width=\"300\" height=\"300\" style=\"background:var(--inset);border:1px solid var(--line);border-radius:6px;cursor:grab\"><title>Lattice → curve</title></svg>\n  </div>\n  <div style=\"text-align:center\">\n    <div class=\"small\">real points of $y^2 = x^3 + a x + b$</div>\n    <svg id=\"lat-curve\" viewBox=\"0 0 300 300\" width=\"300\" height=\"300\" style=\"background:var(--inset);border:1px solid var(--line);border-radius:6px\"><title>Lattice → curve</title></svg>\n  </div>\n</div>\n<div id=\"lat-out\" class=\"readout\"></div>\n</div>",
-            "bodyScript": "<script>\n(function(){\n  const svgL = document.getElementById('lat-svg');\n  const svgC = document.getElementById('lat-curve');\n  const out = document.getElementById('lat-out');\n  const W=300,H=300,CX=W/2,CY=H/2, UNIT=80; // 80 px per lattice unit\n\n  // tau starts at i (so ω2 at (0,1))\n  let tau = {re:0.0, im:1.0};\n\n  function drawLat(){\n    svgL.innerHTML='';\n    // background grid\n    for(let k=-4;k<=4;k++){\n      svgL.appendChild(SVG('line',{x1:CX+k*UNIT*0.25,y1:0,x2:CX+k*UNIT*0.25,y2:H,stroke:'color-mix(in srgb, var(--line) 60%, transparent)','stroke-width':0.5}));\n      svgL.appendChild(SVG('line',{x1:0,y1:CY-k*UNIT*0.25,x2:W,y2:CY-k*UNIT*0.25,stroke:'color-mix(in srgb, var(--line) 60%, transparent)','stroke-width':0.5}));\n    }\n    // axes\n    svgL.appendChild(SVG('line',{x1:0,y1:CY,x2:W,y2:CY,stroke:'var(--line)'}));\n    svgL.appendChild(SVG('line',{x1:CX,y1:0,x2:CX,y2:H,stroke:'var(--line)'}));\n\n    // lattice points\n    for(let m=-3;m<=3;m++){\n      for(let n=-3;n<=3;n++){\n        const z = {re:m + n*tau.re, im:n*tau.im};\n        const px = CX + z.re*UNIT;\n        const py = CY - z.im*UNIT;\n        if(px<0||px>W||py<0||py>H) continue;\n        svgL.appendChild(SVG('circle',{cx:px,cy:py,r:2.2,fill:'var(--cyan)',opacity:0.7}));\n      }\n    }\n    // basis vectors\n    const p1 = [CX+1*UNIT, CY]; // ω1 = 1\n    const p2 = [CX+tau.re*UNIT, CY-tau.im*UNIT];\n    svgL.appendChild(SVG('line',{x1:CX,y1:CY,x2:p1[0],y2:p1[1],stroke:'var(--yellow)','stroke-width':2}));\n    svgL.appendChild(SVG('line',{x1:CX,y1:CY,x2:p2[0],y2:p2[1],stroke:'var(--pink)','stroke-width':2}));\n    // fundamental parallelogram outline\n    const p3 = [p1[0]+tau.re*UNIT, p1[1]-tau.im*UNIT];\n    svgL.appendChild(SVG('path',{d:`M${CX} ${CY} L${p1[0]} ${p1[1]} L${p3[0]} ${p3[1]} L${p2[0]} ${p2[1]} Z`,\n      fill:'var(--yellow)',opacity:0.08, stroke:'var(--yellow)','stroke-width':1,'stroke-dasharray':'3 3'}));\n    // drag handle\n    svgL.appendChild(SVG('circle',{cx:p2[0],cy:p2[1],r:8,fill:'var(--pink)',stroke:'var(--ink)','stroke-width':1.5}));\n    const lbl = SVG('text',{x:p2[0]+12,y:p2[1]-6,'font-size':12,fill:'var(--pink)'});\n    lbl.textContent = 'ω₂ = τ';\n    svgL.appendChild(lbl);\n    const lbl2 = SVG('text',{x:p1[0]+4,y:p1[1]+14,'font-size':12,fill:'var(--yellow)'});\n    lbl2.textContent = 'ω₁ = 1';\n    svgL.appendChild(lbl2);\n  }\n\n  function eisenstein(tau){\n    // sum over λ = m + n τ, (m,n) ≠ 0, |m|,|n| ≤ N\n    const N = 8;\n    let g2 = 0, g3 = 0;\n    for(let m=-N;m<=N;m++){\n      for(let n=-N;n<=N;n++){\n        if(m===0 && n===0) continue;\n        const re = m + n*tau.re;\n        const im = n*tau.im;\n        const mag2 = re*re + im*im;\n        // 1/λ^k for complex λ = re + i im\n        // 1/λ^2 = (re-i im)^2 / mag2^2 ; real part\n        const l2re = (re*re - im*im)/(mag2*mag2);\n        const l2im = -2*re*im/(mag2*mag2);\n        // 1/λ^4 = (1/λ^2)^2\n        const l4re = l2re*l2re - l2im*l2im;\n        const l4im = 2*l2re*l2im;\n        // 1/λ^6 = 1/λ^4 · 1/λ^2\n        const l6re = l4re*l2re - l4im*l2im;\n        const l6im = l4re*l2im + l4im*l2re;\n        g2 += l4re; // imaginary part cancels across lattice\n        g3 += l6re;\n      }\n    }\n    return {g2: 60*g2, g3: 140*g3};\n  }\n\n  function drawCurve(a,b){\n    svgC.innerHTML='';\n    const XMIN=-3, XMAX=3, YMIN=-4, YMAX=4;\n    const PAD=15;\n    function sx(x){ return PAD + (x-XMIN)/(XMAX-XMIN)*(W-2*PAD); }\n    function sy(y){ return H-PAD - (y-YMIN)/(YMAX-YMIN)*(H-2*PAD); }\n    // axes\n    svgC.appendChild(SVG('line',{x1:PAD,y1:sy(0),x2:W-PAD,y2:sy(0),stroke:'var(--line)'}));\n    svgC.appendChild(SVG('line',{x1:sx(0),y1:PAD,x2:sx(0),y2:H-PAD,stroke:'var(--line)'}));\n    // curve\n    let upper=[], lower=[];\n    const ptsPaths=[];\n    for(let i=0;i<=400;i++){\n      const x = XMIN + (XMAX-XMIN)*i/400;\n      const rhs = x*x*x + a*x + b;\n      if(rhs>=0){ upper.push([x,Math.sqrt(rhs)]); lower.push([x,-Math.sqrt(rhs)]); }\n      else { if(upper.length){ ptsPaths.push(upper); ptsPaths.push(lower); upper=[]; lower=[]; } }\n    }\n    if(upper.length){ ptsPaths.push(upper); ptsPaths.push(lower); }\n    for(const br of ptsPaths){\n      let d=''; br.forEach((p,i)=>{ d += (i?' L ':'M ')+sx(p[0])+' '+sy(p[1]); });\n      svgC.appendChild(SVG('path',{d,fill:'none',stroke:'var(--green)','stroke-width':1.6}));\n    }\n  }\n\n  function render(){\n    drawLat();\n    const {g2, g3} = eisenstein(tau);\n    const a = -g2/4;\n    const b = -g3/4;\n    // For j, need g2^3 - 27 g3^2\n    const denom = g2*g2*g2 - 27*g3*g3;\n    const j = denom !== 0 ? 1728 * g2*g2*g2 / denom : NaN;\n    // rescale for curve plot if enormous\n    let ap = a, bp = b;\n    const scale = Math.max(Math.abs(a), Math.abs(b))/2;\n    if(scale > 0 && !isFinite(scale)===false && scale > 1){ ap = a/scale; bp = b/scale; }\n    drawCurve(ap, bp);\n    out.textContent =\n      'τ = '+tau.re.toFixed(3)+' + '+tau.im.toFixed(3)+' i\\n'+\n      'g₂ ≈ '+g2.toFixed(4)+'   g₃ ≈ '+g3.toFixed(4)+'\\n'+\n      'a = -g₂/4 ≈ '+a.toFixed(4)+'   b = -g₃/4 ≈ '+b.toFixed(4)+'\\n'+\n      'j(τ) ≈ '+(isFinite(j)?j.toFixed(4):'undefined')+'  (right panel rescaled for visibility)';\n  }\n\n  let dragging = false;\n  dragSurface(svgL);\n  svgL.addEventListener('pointerdown', (e)=>{\n    dragging = true;\n    onMove(e);\n  });\n  svgL.addEventListener('pointerup', ()=>{ dragging = false; });\n  svgL.addEventListener('pointercancel', ()=>{ dragging = false; });\n  svgL.addEventListener('pointerleave', ()=>{ dragging = false; });\n  svgL.addEventListener('pointermove', (e)=>{ if(dragging) onMove(e); });\n\n  function onMove(e){\n    const rect = svgL.getBoundingClientRect();\n    const mx = (e.clientX - rect.left) * (W/rect.width);\n    const my = (e.clientY - rect.top) * (H/rect.height);\n    const re = (mx - CX)/UNIT;\n    const im = (CY - my)/UNIT;\n    if(im < 0.2) return; // enforce Im(τ) > 0\n    tau = {re, im};\n    render();\n  }\n\n  render();\n})();\n</script>"
+            "title": "Adding on the torus and on the curve",
+            "hint": "drag $z$ and $w$ on the black and the pink line; the points $P$ and $Q$ belong to them",
+            "figure": "torus"
           }
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "lat"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n<p>The widget uses a truncated Eisenstein sum ($|m|, |n| \\le 8$) to numerically approximate $g_2(\\tau)$ and $g_3(\\tau)$. The convergence is algebraic (order $1/r^2$ for $g_2$), so near the cusp $\\tau \\to i\\infty$ the truncation is excellent, but deep in the fundamental domain expect a few percent error. The right panel rescales $(a, b)$ to fit the viewport: what matters is the <em>shape</em> of the resulting cubic.</p>\n\n<h3>Periods and the de Rham / Betti comparison</h3>\n\n<p>The 1-form $\\omega = dx / y$ is a basis of $H^0(E, \\Omega^1)$, and its integrals over $H_1(E(\\mathbb{C}), \\mathbb{Z}) \\cong \\mathbb{Z}^2$ give the <em>periods</em> $\\omega_1, \\omega_2$ which recover the lattice. The comparison isomorphism\n$$H^1_{\\text{dR}}(E/\\mathbb{C}) \\cong H^1_{\\text{Betti}}(E(\\mathbb{C}), \\mathbb{C})$$\nis implemented by integration of forms along cycles; the period matrix $(\\omega_1 \\ \\omega_2)$ is the essential invariant of a polarized complex torus. One sees here, in miniature, the Hodge theory of complex manifolds.</p>\n\n"
         },
         {
           "type": "raw",
@@ -437,41 +372,7 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget",
-          "slug": "lattice-visualizer",
-          "params": {
-            "widgetId": "w-ec-lattice",
-            "title": "A period lattice $\\Lambda \\subset \\mathbb{C}$",
-            "hint": "drag the basis $\\omega_1, \\omega_2$; an elliptic curve over $\\mathbb{C}$ is the quotient $\\mathbb{C}/\\Lambda$",
-            "viewBox": "0 0 360 320",
-            "basis": {
-              "v1": {
-                "x": 1,
-                "y": 0
-              },
-              "v2": {
-                "x": 0.3,
-                "y": 1.1
-              }
-            },
-            "viewWindow": {
-              "xRange": [
-                -3,
-                3
-              ],
-              "yRange": [
-                -3,
-                3
-              ]
-            }
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-ec-lattice"
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> Let $g_2=60\\sum_{\\lambda\\ne0}\\lambda^{-4}$ and $g_3=140\\sum_{\\lambda\\ne0}\\lambda^{-6}$. Then\n<p style=\"text-align:center\">$\\wp'^2=4\\wp^3-g_2\\wp-g_3,$</p>\nand $z\\mapsto\\bigl(\\wp(z),\\tfrac12\\wp'(z)\\bigr)$, $0\\mapsto O$, is an isomorphism of groups from $\\mathbb C/\\Lambda$ to $E(\\mathbb C)$ for the elliptic curve $E\\colon y^2=x^3-\\frac{g_2}4x-\\frac{g_3}4$. Every elliptic curve over $\\mathbb C$ comes from a lattice in this way.</div>\n<p><strong>Why is the equation true?</strong> Near $z=0$ we compare the two sides as series in $z$. The coefficients $g_2$ and $g_3$ are chosen so that all negative powers and the constant term of the difference cancel. So the difference is a function on the torus without poles, and it is $0$ at $z=0$. A function without poles on the torus is bounded, so by <a href=\"./complex-analysis.html#liouville\">Liouville's theorem</a> it is constant. So it is $0$.</p>\n<p>Now the torsion points of section 5 are easy. $nz\\in\\Lambda$ means $z=\\frac{r\\omega_1+s\\omega_2}n$ with whole numbers $r,s$. There are $n^2$ such points on the torus.</p>\n<p>From the curve we get the lattice back by integration. The numbers $\\int\\frac{dx}{2y}$ along the closed paths on the curve are exactly the elements of $\\Lambda$. In our example $\\omega=\\int_1^\\infty\\frac{dx}{\\sqrt{x^3-x}}$.</p>\n<p>Two lattices $\\Lambda$ and $\\Lambda'$ give isomorphic curves if and only if $\\Lambda'=\\alpha\\Lambda$ for some $\\alpha\\ne0$. For $\\Lambda=\\mathbb Z+\\mathbb Z\\tau$, the $j$ of the curve is the value of the <a href=\"./modular-forms.html#jinv\">modular function $j(\\tau)$</a>.</p>"
         },
         {
           "type": "raw",
@@ -483,7 +384,55 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./abelian-varieties.html#polarization\">Abelian varieties</a> · Polarizations and the dual abelian variety</div>\n    <div><a href=\"./modular-curves.html#heegner\">Modular curves</a> · Heegner points and CM</div>\n    <div><a href=\"./sato-tate.html#cm\">Sato–Tate</a> · CM vs. non-CM: two equidistribution laws</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
+        }
+      ]
+    },
+    {
+      "id": "cm",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"cm\">\n<h2>9. Complex multiplication</h2>\n<p>On every elliptic curve we have the maps $P\\mapsto nP$. On the torus this is $z\\mapsto nz$. Can we multiply by other complex numbers $\\alpha$? The map $z\\mapsto\\alpha z$ is defined on the torus if elements of $\\Lambda$ go to elements of $\\Lambda$, so if $\\alpha\\Lambda\\subseteq\\Lambda$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "elliptic-planes",
+          "params": {
+            "widgetId": "w-ec-lattice",
+            "title": "Multiply a lattice",
+            "hint": "choose a lattice $\\Lambda=\\mathbb Z+\\mathbb Z\\tau$ and drag $\\alpha$; the rings are the points of $\\alpha\\Lambda$",
+            "figure": "cm",
+            "controls": "<div class=\"row\" id=\"cm-l\" role=\"group\" aria-label=\"The lattice\"><span class=\"small\">lattice</span><button type=\"button\" data-v=\"squares\">squares</button><button type=\"button\" data-v=\"triangles\">triangles</button><button type=\"button\" data-v=\"other\">a third one</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The numbers $\\alpha$ with $\\alpha\\Lambda\\subseteq\\Lambda$ form a ring, the <strong>endomorphism ring</strong> $\\operatorname{End}(E)$. For $\\alpha\\ne0$ the map $z\\mapsto\\alpha z$ takes each value $|\\alpha|^2$ times. For $\\alpha=n$ this is the number $n^2$ from section 5.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $E$ be an elliptic curve over $\\mathbb C$ with the lattice $\\mathbb Z+\\mathbb Z\\tau$. If $\\tau$ satisfies a quadratic equation with whole coefficients, then $\\operatorname{End}(E)$ is larger than $\\mathbb Z$, and it lies in the field $\\mathbb Q(\\tau)$. Otherwise $\\operatorname{End}(E)=\\mathbb Z$.</div>\n<p><strong>Why?</strong> Let $\\alpha\\Lambda\\subseteq\\Lambda$, and let $\\alpha$ not be a whole number. Then $\\alpha=m+n\\tau$ with $n\\ne0$, and $\\alpha\\tau=r+s\\tau$. Together these give $n\\tau^2+(m-s)\\tau-r=0$. In the other direction, if $n\\tau^2+c\\tau+d=0$, then $\\alpha=n\\tau$ works.</p>\n<p>In the first case we say that $E$ has <strong>complex multiplication</strong>. The curves with $j=1728$ and $j=0$ are examples: here $\\alpha=i$ is the map $(x,y)\\mapsto(-x,iy)$, and a third root of unity $\\zeta$ gives $(x,y)\\mapsto(\\zeta x,y)$.</p>\n<p>The $j$ of a curve with complex multiplication is always an algebraic integer, and it is a key to the <a href=\"./class-field-theory.html\">class field theory</a> of the field $\\mathbb Q(\\tau)$. If this field has class number $1$ and $\\operatorname{End}(E)$ is its whole ring of integers, then $j$ is a whole number. For $\\tau=\\frac{1+\\sqrt{-163}}2$ we get $j=-640320^3$. This explains why $e^{\\pi\\sqrt{163}}$ is so close to the whole number $640320^3+744$: the difference is less than $10^{-12}$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -492,11 +441,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -505,95 +454,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"mordell\">\n<h2>6. Mordell's theorem</h2>\n\n<p>Over $\\mathbb{Q}$ — or more generally, over any number field — the group of rational points is dramatically more structured than one might guess:</p>\n\n<div class=\"note\">\n  <b>Mordell (1922); Weil (1928).</b> Let $E$ be an elliptic curve over a number field $K$. Then $E(K)$ is a finitely generated abelian group:\n  $$E(K) \\cong E(K)_{\\text{tors}} \\oplus \\mathbb{Z}^r.$$\n  The integer $r \\ge 0$ is the <em>Mordell–Weil rank</em>, and $E(K)_{\\text{tors}}$ is a finite abelian group.\n</div>\n\n<h3>Strategy of proof</h3>\n\n<p>The proof has two halves. The <em>weak Mordell–Weil theorem</em> asserts $E(K)/nE(K)$ is finite for any $n \\ge 2$; this is pure Galois cohomology, using that $E[n]$ is defined over a finite extension and the Kummer sequence\n$$0 \\to E(K)/n E(K) \\to H^1(\\Gal(\\bar K/K), E[n]) \\to H^1(\\Gal(\\bar K/K), E)[n] \\to 0.$$\nThe cokernel is the <em>Selmer group</em>, a subtle finite-dimensional $\\mathbb{F}_n$-vector space. The second half is the <em>descent</em> — an infinite descent via the Néron–Tate height function $\\hat h : E(K) \\to \\mathbb{R}_{\\ge 0}$, a quadratic form that is positive definite modulo torsion. Combining the two gives finite generation.</p>\n\n<h3>Torsion: Mazur's theorem</h3>\n\n<p>Over $\\mathbb{Q}$, Mazur's 1977 tour de force gives a <em>complete</em> list of possible torsion subgroups:</p>\n<table class=\"plain\">\n  <tr><th>possible $E(\\mathbb{Q})_{\\text{tors}}$</th></tr>\n  <tr><td>$\\mathbb{Z}/n$ for $n \\in \\{1,2,3,4,5,6,7,8,9,10,12\\}$</td></tr>\n  <tr><td>$\\mathbb{Z}/2 \\oplus \\mathbb{Z}/2n$ for $n \\in \\{1, 2, 3, 4\\}$</td></tr>\n</table>\n<p>That's fifteen groups total, and all fifteen actually occur. The proof analyzes the modular curves $X_1(N)$ parametrizing elliptic curves with a chosen point of order $N$, and shows that these modular curves have no non-cuspidal rational points for the excluded $N$. This was a spectacular early vindication of the modular-curve perspective on the arithmetic of elliptic curves.</p>\n\n<h3>Rank</h3>\n\n<p>The rank is much worse behaved. No algorithm is known to compute $r$ in general, and no absolute upper bound on $r$ over $\\mathbb{Q}$ is known. Records are set by highly specialized constructions; as of writing, the largest known rank over $\\mathbb{Q}$ is $\\ge 29$ (Elkies, 2024). It is conjectured — and numerically suggestive — that ranks are unbounded, but even whether the average rank is $< 1$ was open until Bhargava and Shankar proved that it is at most $0.885$ (curves ordered by height).</p>\n\n<div class=\"note\">\n  <b>BSD conjecture.</b> The <em>Birch–Swinnerton-Dyer</em> conjecture relates the rank to the order of vanishing of the $L$-function:\n  $$\\operatorname{ord}_{s=1} L(E, s) = r.$$\n  Kolyvagin and Gross–Zagier proved it for analytic rank $\\le 1$. The general case is a Clay Millennium Problem. A proof was announced on 19 December 2026 and is still being examined (<a href=\"./capstone-millennium-prizes-story.html#status\">where it stands</a>). It is the canonical example of the \"arithmetic = analytic\" duality that dominates modern number theory.\n</div>\n\n"
+          "html": "<section id=\"mordell\">\n<h2>10. Rational points</h2>\n<p>Now let $a$ and $b$ be rational. Which points of the curve have rational coordinates? This is an old question about equations. Bachet studied $y^2=x^3-2$ in the 17th century. One solution is $P=(3,5)$, and he found a formula that makes a new solution from an old one. Today we know that it computes $2P$. What do the points $nP$ look like?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "ec-mw",
+          "slug": "elliptic-planes",
           "params": {
             "widgetId": "ec-mw",
-            "title": "Rank & torsion gallery",
-            "hint": "known results from the LMFDB and Cremona tables",
-            "idPrefix": "mw",
-            "curves": [
-              {
-                "label": "y² + y = x³ − x   (Cremona 37a1; rank 1, tors trivial)",
-                "eq": "y² + y = x³ − x",
-                "rank": 1,
-                "tors": "trivial",
-                "note": "Cremona label 37a1 — smallest conductor with rank 1; generator P = (0,0), infinite order."
-              },
-              {
-                "label": "y² = x³ − x   (rank 0, tors Z/2 ⊕ Z/2)",
-                "eq": "y² = x³ − x",
-                "rank": 0,
-                "tors": "Z/2 ⊕ Z/2",
-                "note": "Four rational points total: O, (0,0), (1,0), (-1,0). All 2-torsion. j = 1728."
-              },
-              {
-                "label": "y² = x³ + 1   (rank 0, tors Z/6)",
-                "eq": "y² = x³ + 1",
-                "rank": 0,
-                "tors": "Z/6",
-                "note": "Six points: O, (-1,0), (0,±1), (2,±3). CM by Z[ω]. j = 0."
-              },
-              {
-                "label": "y² + y = x³   (rank 0, tors Z/6)",
-                "eq": "y² + y = x³",
-                "rank": 0,
-                "tors": "Z/6",
-                "note": "Cremona 27a3, CM by Z[ω]. Six rational points."
-              },
-              {
-                "label": "y² = x³ − 43x + 166   (rank 0, tors Z/7)",
-                "eq": "y² = x³ − 43x + 166",
-                "rank": 0,
-                "tors": "Z/7",
-                "note": "First instance of 7-torsion over Q; maximal cyclic torsion allowed by Mazur for odd prime p."
-              },
-              {
-                "label": "y² + 7xy = x³ + 16x   (rank 0, tors Z/10)",
-                "eq": "y² + 7xy = x³ + 16x",
-                "rank": 0,
-                "tors": "Z/10",
-                "note": "Mazur’s theorem allows cyclic orders 1–10 and 12 (but not 11) over Q; this curve realizes Z/10."
-              },
-              {
-                "label": "y² + xy + y = x³ − x² − 14x + 29   (rank 0, tors Z/4)",
-                "eq": "y² + xy + y = x³ − x² − 14x + 29",
-                "rank": 0,
-                "tors": "Z/4",
-                "note": "Long-Weierstrass form; 4-torsion subgroup."
-              },
-              {
-                "label": "y² = x³ + 877x   (rank 1; generator has enormous height)",
-                "eq": "y² = x³ + 877x",
-                "rank": 1,
-                "tors": "trivial",
-                "note": "Bremner–Cassels: the smallest x-coordinate generator has numerator 375494528127162193105504069942092792346201. Rank computation is a multi-step descent; even writing down the generator is nontrivial."
-              }
-            ]
+            "title": "The multiples of one point",
+            "hint": "change $n$; the bars show the number of digits of the numerator for $n=1,\\dots,12$",
+            "figure": "digits",
+            "controls": "<div class=\"row\"><label for=\"di-n\">$n$</label><input id=\"di-n\" type=\"range\" min=\"1\" max=\"12\" step=\"1\" value=\"2\" aria-label=\"The number n\"><span id=\"di-n-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "ec-mw"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The last entry — $y^2 = x^3 + 877x$ — is a famous cautionary tale: it has rank $1$, but the generator $P \\in E(\\mathbb{Q})$ has an $x$-coordinate whose numerator is\n$$375494528127162193105504069942092792346201,$$\na 42-digit integer (denominator likewise huge); see Silverman, <em>The Arithmetic of Elliptic Curves</em> (GTM 106), §X.6. There is no descent-free way to predict this; the computation requires ascending through a tower of $2$-isogenies or a careful Heegner-point construction. Rank computation in general remains, in practice, an art form.</p>\n\n\n\n\n\n"
+          "html": "<div class=\"ok\"><strong>Theorem (Mordell, 1922).</strong> The group $E(\\mathbb Q)$ is finitely generated. So\n<p style=\"text-align:center\">$E(\\mathbb Q)\\cong T\\times\\mathbb Z^r$</p>\nwith a finite group $T$, the torsion points, and a number $r\\ge0$, the <strong>rank</strong>.</div>\n<p>So finitely many points are enough to make all the others with a ruler. Weil proved the same for all <a href=\"./algebraic-number-theory.html\">number fields</a> in 1928. The proof has two parts.</p>\n<ul>\n  <li><strong>The group $E(\\mathbb Q)/2E(\\mathbb Q)$ is finite.</strong> Let $P_1,\\dots,P_s$ represent its elements.</li>\n  <li><strong>There is a height.</strong> For $P=(\\frac mn,y)$ with a reduced fraction let $h(P)=\\log\\max(|m|,|n|)$. This is about the number of digits. Up to a bounded error, $h(2P)$ is $4h(P)$, and $h(P-P_i)$ is at most $2h(P)$. Below each bound there are only finitely many points.</li>\n</ul>\n<p>Now take any point $P$ and write $P=P_i+2P'$. Then $4h(P')$ is about $h(P-P_i)$, so the height of $P'$ is at most about half of the height of $P$, or it is small. We do the same with $P'$, and so on. After finitely many steps we reach a point of small height. So the points $P_i$ and the finitely many points of small height generate the group. This argument is called <strong>descent</strong>.</p>\n<p><strong>The torsion points</strong> are completely known.</p>\n<div class=\"ok\"><strong>Theorem (Mazur, 1977).</strong> The group $T$ of torsion points in $E(\\mathbb Q)$ is one of the $15$ groups $\\mathbb Z/n$ with $n=1,\\dots,10$ or $n=12$, and $\\mathbb Z/2\\times\\mathbb Z/2n$ with $n=1,2,3,4$. All of them occur.</div>\n<p><strong>The rank</strong> is a mystery. No method is known that is proved to find it for every curve. Nobody knows if it can be arbitrarily large. In 2026 Elkies, Klagsbrun and Li found a curve with rank at least $32$. On average it is small: Bhargava and Shankar proved that the average stays below $1$ when we take more and more curves, ordered by the size of $a$ and $b$.</p>\n<p>Even for rank $1$ the first point can be hard to find. On $y^2=x^3+877x$ every rational point is a multiple of one point $P$, plus possibly $(0,0)$. The first coordinate of $P$ has the numerator</p>\n<p style=\"text-align:center;overflow-wrap:anywhere\">$375494528127162193105504069942092792346201$</p>\n<p>and a denominator with $40$ digits.</p>\n<div class=\"note\"><strong>The conjecture of Birch and Swinnerton-Dyer.</strong> We count the points modulo $p$ for all primes and put the numbers $a_p$ into one function, $L(E,s)$. The conjecture says that the rank is the order of the zero of $L(E,s)$ at $s=1$. Gross, Zagier and Kolyvagin proved this if the order is $0$ or $1$. The general case is one of the Millennium problems. A proof was announced on 19 December 2026 and is still being examined (<a href=\"./capstone-millennium-prizes-story.html#status\">where it stands</a>). More on the page <a href=\"./bsd.html\">Birch and Swinnerton-Dyer</a>.</div>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./bsd.html#mordell-weil\">Birch and Swinnerton-Dyer</a> · Mordell–Weil theorem</div>\n    <div><a href=\"./bsd.html#regulator\">Birch and Swinnerton-Dyer</a> · Néron–Tate height and the regulator</div>\n    <div><a href=\"./heights-arithmetic-geometry.html#descent\">Heights in arithmetic geometry</a> · Mordell–Weil descent: heights into finite generation</div>\n    <div><a href=\"./heights-arithmetic-geometry.html#canonical\">Heights in arithmetic geometry</a> · Néron–Tate canonical height</div>\n    <div><a href=\"./modular-curves.html#mazur-torsion\">Modular curves</a> · Mazur's torsion theorem via $X_1(N)$</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": ""
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -602,11 +490,19 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./bsd.html#mordell-weil\">Birch and Swinnerton-Dyer</a> · Mordell–Weil theorem</div>\n    <div><a href=\"./bsd.html#regulator\">Birch and Swinnerton-Dyer</a> · Néron–Tate height and the regulator</div>\n    <div><a href=\"./heights-arithmetic-geometry.html#descent\">Heights in arithmetic geometry</a> · Mordell–Weil descent: heights into finite generation</div>\n    <div><a href=\"./heights-arithmetic-geometry.html#canonical\">Heights in arithmetic geometry</a> · Néron–Tate canonical height</div>\n    <div><a href=\"./modular-curves.html#mazur-torsion\">Modular curves</a> · Mazur's torsion theorem via $X_1(N)$</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -615,7 +511,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"outro\">\n<h2>7. Connections</h2>\n\n<p>Elliptic curves sit at the intersection of nearly every strand of modern mathematics; here are four bridges to other notebooks in this series.</p>\n\n<h3>Galois representations</h3>\n\n<p>For an elliptic curve $E/\\mathbb{Q}$ and a prime $\\ell$, the Tate module $T_\\ell E = \\varprojlim_n E[\\ell^n]$ is a free $\\mathbb{Z}_\\ell$-module of rank $2$, carrying a continuous action of $\\Gal(\\overline{\\mathbb{Q}}/\\mathbb{Q})$. This is the elliptic-curve analogue of the cyclotomic character. The image of Galois in $\\operatorname{GL}_2(\\mathbb{Z}_\\ell)$ is open (Serre) when $E$ has no CM; modularity (Wiles, Taylor–Wiles, Breuil–Conrad–Diamond–Taylor) asserts that the associated $\\ell$-adic representation is the $\\ell$-adic representation attached to a weight-$2$ newform of level $N$, the conductor of $E$. Fermat's Last Theorem dropped out of this, via the Frey–Ribet construction. See the <a href=\"./galois.html\">Galois theory</a> notebook for the base case of finite Galois groups.</p>\n\n<h3>Riemann surfaces and complex tori</h3>\n\n<p>The identification $E(\\mathbb{C}) \\cong \\mathbb{C}/\\Lambda$ is the simplest nontrivial instance of the general statement that every compact Riemann surface of genus $g$ embeds via its Abel–Jacobi map into a $g$-dimensional <em>Jacobian</em> $\\mathbb{C}^g / \\Lambda$. For $g = 1$ the surface equals its Jacobian. See the <a href=\"./complex-analysis.html\">complex analysis</a> page for the genus-$0$ story (the <a href=\"./complex-analysis.html#riemann-sphere\" data-auto-inline-link=\"1\" data-concept-id=\"riemann-sphere\" data-blurb=\"Stereographic projection; ∞ as a point; circles/lines unified.\">Riemann sphere</a> and Möbius transformations), and the <a href=\"./differential-geometry.html\">differential geometry</a> page for Chern–Gauss–Bonnet: every elliptic curve has $\\chi = 0$ and admits a flat metric.</p>\n\n<h3>Modular forms</h3>\n\n<p>The modular curve $X_0(N)$ parametrizes pairs $(E, C)$ with $C \\subset E$ cyclic of order $N$. Its function field is generated by modular functions; its global sections of weight $k$ are modular forms. An elliptic curve $E/\\mathbb{Q}$ of conductor $N$ gives a map $X_0(N) \\to E$; the <a href=\"./modularity-and-flt.html#modularity\" data-auto-inline-link=\"1\" data-concept-id=\"modularity-theorem\" data-blurb=\"Every elliptic curve $E/\\mathbb{Q}$ of conductor $N$ corresponds to a weight-2 newform $f_E \\in S_2(\\Gamma_0(N))$ with matching Frobenius traces $a_p(E) = a_p(f_E)$. Wiles + Taylor–Wiles (1995) handled the semistable case; BCDT (2001) extended to all $E/\\mathbb{Q}$.\">modularity theorem</a> says such a map always exists. This ties elliptic curves to the <a href=\"./representation-theory.html\">representation theory</a> of $\\operatorname{GL}_2$, via automorphic forms.</p>\n\n<h3>Schemes and arithmetic geometry</h3>\n\n<p>An elliptic curve over $\\mathbb{Z}$ — a Weierstrass equation with integer coefficients and $\\Delta \\ne 0$ — defines a scheme $\\mathcal{E} \\to \\Spec\\mathbb{Z}$. Its fibers are elliptic curves at primes of good reduction and singular curves at primes dividing $\\Delta$. The minimal regular model (Néron's theorem) is a smooth scheme over $\\Spec\\mathbb{Z}$, and its fibral components encode the <em>local data</em> of $E$ — the Kodaira types $I_n, II, III, IV, \\ldots$. For this viewpoint see the <a href=\"./schemes.html\">schemes</a> notebook and <a href=\"./morphisms-fiber-products.html\">fiber products</a>.</p>\n\n<h3>Further reading</h3>\n\n<ul>\n  <li>Silverman, <i>The Arithmetic of Elliptic Curves</i> (Springer GTM 106) — the canonical graduate introduction.</li>\n  <li>Silverman, <i>Advanced Topics in the Arithmetic of Elliptic Curves</i> — CM, formal groups, Néron models.</li>\n  <li>Koblitz, <i>Introduction to Elliptic Curves and Modular Forms</i> — complex-analytic angle and $L$-functions.</li>\n  <li>Husemöller, <i>Elliptic Curves</i> — for the group-scheme perspective.</li>\n  <li>Cremona's tables and the LMFDB (<code>lmfdb.org</code>) — every computation above can be looked up there.</li>\n</ul>\n\n<p class=\"small\">The moral: an elliptic curve is the same object viewed four ways — geometric, analytic, arithmetic, modular. Move between the four viewpoints and you move between four fields of mathematics. Every theorem about elliptic curves is really four theorems glued together.</p>\n\n</section>\n"
+          "html": "<section id=\"outro\">\n<h2>11. Where to go next</h2>\n<ul>\n  <li><strong>Modular forms.</strong> For an elliptic curve over $\\mathbb Q$ the numbers $a_p$ are the coefficients of a <a href=\"./modular-forms.html\">modular form</a> of weight $2$. This is the <a href=\"./modularity-and-flt.html\">modularity theorem</a>, and it is the main step to Fermat's last theorem.</li>\n  <li><strong>Galois representations.</strong> The absolute Galois group of $\\mathbb Q$ moves the $n^2$ points of $E[n]$, and it respects the addition. So each element gives a $2\\times2$ matrix modulo $n$: <a href=\"./galois-representations.html\">Galois representations</a>.</li>\n  <li><strong>Heights.</strong> The number of digits of $nP$ grows like $n^2$. This leads to a quadratic form on $E(\\mathbb Q)$: <a href=\"./heights-arithmetic-geometry.html\">heights</a>.</li>\n  <li><strong>All curves at once.</strong> The elliptic curves with a chosen cyclic subgroup of order $N$ are the points of a <a href=\"./modular-curves.html\">modular curve</a>.</li>\n  <li><strong>Higher genus.</strong> A curve of genus $g\\ge2$ is not a group, but it lies in one, its Jacobian: <a href=\"./algebraic-curves-higher-genus.html\">curves of higher genus</a>.</li>\n</ul>\n<p class=\"small\">Books: Silverman and Tate, <i>Rational Points on Elliptic Curves</i>, for a first course; Silverman, <i>The Arithmetic of Elliptic Curves</i>, for the proofs; and its second volume, <i>Advanced Topics in the Arithmetic of Elliptic Curves</i>, for complex multiplication.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }
