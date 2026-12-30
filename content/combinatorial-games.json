@@ -1,0 +1,435 @@
+{
+  "topic": "combinatorial-games",
+  "title": "Combinatorial Game Theory",
+  "hero": "<section class=\"hero\">\n  <h1>Games without chance, and what they are worth</h1>\n  <p class=\"sub\">Two players move in turn, both see everything, and who cannot move loses. This page finds out who wins, plays Nim against you, turns other games into heaps of coins, and then lets the two players have different moves. At the end some games turn out to be numbers, and others are hot.</p>\n</section>",
+  "sections": [
+    {
+      "id": "outcomes",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"outcomes\">\n<h2>1. Lost or won</h2>\n<p>There are some coins on the table. Two players take turns, and each takes one or two coins. The player who takes the last coin wins. In other words, who cannot move loses. Do you want to begin?</p>\n<p>With $1$ or $2$ coins, yes: take them all. With $3$ coins, no: whatever you take, the other player takes the rest. With $4$ coins you take one and leave $3$. So we work upwards from small numbers.</p>\n<div class=\"note\"><strong>Definition.</strong> A position is <strong>lost</strong> if every move from it leads to a won position. It is <strong>won</strong> if some move from it leads to a lost position. Lost and won are meant for the player whose turn it is.</div>\n<p>If no move is possible, \"every move\" is true for the empty reason, and the position is lost. If the game always ends, each position is lost or won, and never both. Here is the same game with other moves. Which numbers are lost?</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "game-cells",
+          "params": {
+            "widgetId": "w-marks",
+            "mode": "marks",
+            "title": "Which numbers are lost?",
+            "hint": "press a number at the top to allow or forbid this move; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>With finitely many moves the pattern of lost numbers always repeats itself in the end. For the next numbers depend only on the last $m$ marks, where $m$ is the largest move. There are only $2^m$ rows of $m$ marks, so one of them comes again.</p>\n<h3>Won, but how?</h3>\n<p>Sometimes we know who wins and do not know how. Take a bar of chocolate, with more than one piece. A move is to choose a piece and eat it together with all pieces above it and to the right of it. The piece in the lower left corner is poisoned, and who must eat it loses. This game is called <strong>Chomp</strong>.</p>\n<p>The first player wins. For suppose the position is lost. Then after eating only the piece in the upper right corner, the other player has a winning answer. But this answer eats the upper right corner too. So the first player could have made this move at once. This is a contradiction. The proof gives no winning move, and for large bars no simple rule for one is known.</p>\n<p>In this page both players see everything and there is no chance. In <a href=\"./game-theory.html#normal-form\">game theory</a> in the sense of von Neumann and Nash both choose at the same time, and then mixing at random helps. Here it never does.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./naive-set-theory.html#sets\">Sets and functions</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./combinatorial-games.html#nim\">Combinatorial Game Theory</a> · Nim and the nim-sum</div>\n    <div><a href=\"./combinatorial-games.html#two-players\">Combinatorial Game Theory</a> · Partizan games and their four outcomes</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "cg-outcomes",
+          "html": "<div class=\"quiz\" data-concept=\"cg-outcomes\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "nim",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"nim\">\n<h2>2. Several heaps</h2>\n<p>Now there are several heaps. A move is to choose one heap and take as many coins from it as you like, at least one. Again the last coin wins. This is <strong>Nim</strong>.</p>\n<p>One heap is easy: take all. Two equal heaps are lost: whatever you do to one, the other player does to the other. Two different heaps are won: make them equal. With three heaps this idea is not enough. But there is another kind of balance. Write the sizes in binary, one below the other, and count the $1$s in each column.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "game-cells",
+          "params": {
+            "widgetId": "w-nim",
+            "mode": "nim",
+            "title": "Nim with three heaps",
+            "hint": "press a coin to take it and all coins to its right; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>Call a position <strong>even</strong> if every column has an even number of $1$s. There is a short way to say this. Add the sizes in binary, but <em>without carrying</em>: in each column $1+1=0$. This sum is called the <strong>nim-sum</strong> and is written $\\oplus$. For example $3\\oplus5=6$:</p>\n$$\\begin{array}{r}011\\\\ \\oplus\\ 101\\\\ \\hline 110\\end{array}$$\n<p>A position is even if and only if its nim-sum is $0$. The nim-sum is addition in a <a href=\"./algebra.html#abelian\">group</a> in which every number is its own inverse: $a\\oplus a=0$. The same addition is used in <a href=\"./coding-theory.html#hamming\">codes that correct errors</a>.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebra.html#intro\">Groups, rings, and fields</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./combinatorial-games.html#bouton\">Combinatorial Game Theory</a> · Bouton's theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "cg-nim",
+          "html": "<div class=\"quiz\" data-concept=\"cg-nim\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "bouton",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"bouton\">\n<h2>3. Why the columns decide</h2>\n<div class=\"note\"><strong>Theorem</strong> (Bouton, 1901). In Nim, the lost positions are exactly the even ones.</div>\n<p>To prove such a claim we never have to look at whole games. We must check only two things. From an even position <em>every</em> move leads to one that is not even. From a position that is not even, <em>some</em> move leads to an even one. Find the reasons yourself.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "proof-scrubber",
+          "params": {
+            "widgetId": "w-bouton",
+            "title": "Lost means even",
+            "hint": "step through; in steps 2 to 5, choose each move before it is shown",
+            "viewBox": "0 0 420 118",
+            "steps": [
+              {
+                "title": "The claim",
+                "body": "Even: each column has an even number of $1$s. Here are the heaps $3,5,6$. We want to show that this position is lost.",
+                "svgInner": "<text x=\"140\" y=\"24\" font-size=\"16\" text-anchor=\"middle\">3</text><text x=\"190\" y=\"24\" font-size=\"16\" text-anchor=\"middle\">0</text><text x=\"224\" y=\"24\" font-size=\"16\" text-anchor=\"middle\">1</text><text x=\"258\" y=\"24\" font-size=\"16\" text-anchor=\"middle\">1</text><text x=\"140\" y=\"48\" font-size=\"16\" text-anchor=\"middle\">5</text><text x=\"190\" y=\"48\" font-size=\"16\" text-anchor=\"middle\">1</text><text x=\"224\" y=\"48\" font-size=\"16\" text-anchor=\"middle\">0</text><text x=\"258\" y=\"48\" font-size=\"16\" text-anchor=\"middle\">1</text><text x=\"140\" y=\"72\" font-size=\"16\" text-anchor=\"middle\">6</text><text x=\"190\" y=\"72\" font-size=\"16\" text-anchor=\"middle\">1</text><text x=\"224\" y=\"72\" font-size=\"16\" text-anchor=\"middle\">1</text><text x=\"258\" y=\"72\" font-size=\"16\" text-anchor=\"middle\">0</text><path d=\"M120 82H276\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"190\" y=\"100\" font-size=\"12\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))\">even</text><text x=\"224\" y=\"100\" font-size=\"12\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))\">even</text><text x=\"258\" y=\"100\" font-size=\"12\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))\">even</text>"
+              },
+              {
+                "title": "Leaving an even position",
+                "body": "A move changes one heap, so at least one of its digits changes. In that column the number of $1$s goes up or down by one, and it becomes odd.",
+                "svgInner": "<rect x=\"120\" y=\"31\" width=\"156\" height=\"23\" rx=\"4\" fill=\"color-mix(in srgb, var(--yellow) 24%, transparent)\" stroke=\"var(--yellow)\"/><text x=\"140\" y=\"24\" font-size=\"16\" text-anchor=\"middle\">3</text><text x=\"190\" y=\"24\" font-size=\"16\" text-anchor=\"middle\">0</text><text x=\"224\" y=\"24\" font-size=\"16\" text-anchor=\"middle\">1</text><text x=\"258\" y=\"24\" font-size=\"16\" text-anchor=\"middle\">1</text><text x=\"140\" y=\"48\" font-size=\"16\" text-anchor=\"middle\">5</text><text x=\"190\" y=\"48\" font-size=\"16\" text-anchor=\"middle\">1</text><text x=\"224\" y=\"48\" font-size=\"16\" text-anchor=\"middle\">0</text><text x=\"258\" y=\"48\" font-size=\"16\" text-anchor=\"middle\">1</text><text x=\"140\" y=\"72\" font-size=\"16\" text-anchor=\"middle\">6</text><text x=\"190\" y=\"72\" font-size=\"16\" text-anchor=\"middle\">1</text><text x=\"224\" y=\"72\" font-size=\"16\" text-anchor=\"middle\">1</text><text x=\"258\" y=\"72\" font-size=\"16\" text-anchor=\"middle\">0</text><text x=\"292\" y=\"48\" font-size=\"16\" text-anchor=\"middle\">→</text><text x=\"312\" y=\"48\" font-size=\"16\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))\">2</text><text x=\"338\" y=\"48\" font-size=\"16\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))\">0</text><text x=\"360\" y=\"48\" font-size=\"16\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))\">1</text><text x=\"382\" y=\"48\" font-size=\"16\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))\">0</text><path d=\"M120 82H276\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"190\" y=\"100\" font-size=\"12\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">odd</text><text x=\"224\" y=\"100\" font-size=\"12\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">odd</text><text x=\"258\" y=\"100\" font-size=\"12\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">odd</text><text x=\"330\" y=\"100\" font-size=\"12\" text-anchor=\"middle\">after the move</text>",
+                "ask": {
+                  "prompt": "From an even position, can a move lead to another even position?",
+                  "options": [
+                    "no, because only one row changes",
+                    "yes, if enough coins are taken",
+                    "yes, if two heaps are equal"
+                  ],
+                  "answer": 0,
+                  "why": "To keep a column even, two rows would have to change in it. A move changes only one."
+                }
+              },
+              {
+                "title": "Which heap?",
+                "body": "Now some columns are odd. Take the leftmost odd column. It has an odd number of $1$s, so at least one. Choose a heap with a $1$ there.",
+                "svgInner": "<rect x=\"244\" y=\"4\" width=\"28\" height=\"106\" rx=\"4\" fill=\"color-mix(in srgb, var(--pink) 20%, transparent)\" stroke=\"var(--pink)\"/><rect x=\"120\" y=\"7\" width=\"156\" height=\"23\" rx=\"4\" fill=\"color-mix(in srgb, var(--yellow) 24%, transparent)\" stroke=\"var(--yellow)\"/><text x=\"140\" y=\"24\" font-size=\"16\" text-anchor=\"middle\">3</text><text x=\"190\" y=\"24\" font-size=\"16\" text-anchor=\"middle\">0</text><text x=\"224\" y=\"24\" font-size=\"16\" text-anchor=\"middle\">1</text><text x=\"258\" y=\"24\" font-size=\"16\" text-anchor=\"middle\">1</text><text x=\"140\" y=\"48\" font-size=\"16\" text-anchor=\"middle\">4</text><text x=\"190\" y=\"48\" font-size=\"16\" text-anchor=\"middle\">1</text><text x=\"224\" y=\"48\" font-size=\"16\" text-anchor=\"middle\">0</text><text x=\"258\" y=\"48\" font-size=\"16\" text-anchor=\"middle\">0</text><text x=\"140\" y=\"72\" font-size=\"16\" text-anchor=\"middle\">6</text><text x=\"190\" y=\"72\" font-size=\"16\" text-anchor=\"middle\">1</text><text x=\"224\" y=\"72\" font-size=\"16\" text-anchor=\"middle\">1</text><text x=\"258\" y=\"72\" font-size=\"16\" text-anchor=\"middle\">0</text><path d=\"M120 82H276\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"190\" y=\"100\" font-size=\"12\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))\">even</text><text x=\"224\" y=\"100\" font-size=\"12\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))\">even</text><text x=\"258\" y=\"100\" font-size=\"12\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">odd</text>",
+                "ask": {
+                  "prompt": "Now a position with odd columns. We want to make all columns even. From which heap do we take?",
+                  "options": [
+                    "always from the largest heap",
+                    "from a heap with a $0$ in the leftmost odd column",
+                    "from a heap with a $1$ in the leftmost odd column"
+                  ],
+                  "answer": 2,
+                  "why": "We may only make a heap smaller. For this a $1$ must become $0$ as far to the left as we change something."
+                }
+              },
+              {
+                "title": "How many coins?",
+                "body": "In this heap change the digit in every odd column. All columns are even then. The leftmost change is from $1$ to $0$, so the new number is smaller, whatever happens further right. So it is a legal move.",
+                "svgInner": "<rect x=\"120\" y=\"7\" width=\"156\" height=\"23\" rx=\"4\" fill=\"color-mix(in srgb, var(--yellow) 24%, transparent)\" stroke=\"var(--yellow)\"/><text x=\"140\" y=\"24\" font-size=\"16\" text-anchor=\"middle\">3</text><text x=\"190\" y=\"24\" font-size=\"16\" text-anchor=\"middle\">0</text><text x=\"224\" y=\"24\" font-size=\"16\" text-anchor=\"middle\">1</text><text x=\"258\" y=\"24\" font-size=\"16\" text-anchor=\"middle\">1</text><text x=\"140\" y=\"48\" font-size=\"16\" text-anchor=\"middle\">4</text><text x=\"190\" y=\"48\" font-size=\"16\" text-anchor=\"middle\">1</text><text x=\"224\" y=\"48\" font-size=\"16\" text-anchor=\"middle\">0</text><text x=\"258\" y=\"48\" font-size=\"16\" text-anchor=\"middle\">0</text><text x=\"140\" y=\"72\" font-size=\"16\" text-anchor=\"middle\">6</text><text x=\"190\" y=\"72\" font-size=\"16\" text-anchor=\"middle\">1</text><text x=\"224\" y=\"72\" font-size=\"16\" text-anchor=\"middle\">1</text><text x=\"258\" y=\"72\" font-size=\"16\" text-anchor=\"middle\">0</text><text x=\"292\" y=\"24\" font-size=\"16\" text-anchor=\"middle\">→</text><text x=\"312\" y=\"24\" font-size=\"16\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))\">2</text><text x=\"338\" y=\"24\" font-size=\"16\" text-anchor=\"middle\">0</text><text x=\"360\" y=\"24\" font-size=\"16\" text-anchor=\"middle\">1</text><text x=\"382\" y=\"24\" font-size=\"16\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))\">0</text><path d=\"M120 82H276\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"190\" y=\"100\" font-size=\"12\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))\">even</text><text x=\"224\" y=\"100\" font-size=\"12\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))\">even</text><text x=\"258\" y=\"100\" font-size=\"12\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))\">even</text><text x=\"330\" y=\"100\" font-size=\"12\" text-anchor=\"middle\">after the move</text>",
+                "ask": {
+                  "prompt": "Which new size do we give this heap?",
+                  "options": [
+                    "$0$: take everything",
+                    "the one with the digits changed in all odd columns",
+                    "half of the old size"
+                  ],
+                  "answer": 1,
+                  "why": "This repairs every odd column and leaves the even ones alone."
+                }
+              },
+              {
+                "title": "The end",
+                "body": "So a player who has once made the position even can do so after every move of the other. The heaps get smaller, and at some time all are $0$. This position is even, so the other player must move and cannot. $\\ \\blacksquare$",
+                "svgInner": "<text x=\"140\" y=\"24\" font-size=\"16\" text-anchor=\"middle\">0</text><text x=\"190\" y=\"24\" font-size=\"16\" text-anchor=\"middle\">0</text><text x=\"224\" y=\"24\" font-size=\"16\" text-anchor=\"middle\">0</text><text x=\"258\" y=\"24\" font-size=\"16\" text-anchor=\"middle\">0</text><text x=\"140\" y=\"48\" font-size=\"16\" text-anchor=\"middle\">0</text><text x=\"190\" y=\"48\" font-size=\"16\" text-anchor=\"middle\">0</text><text x=\"224\" y=\"48\" font-size=\"16\" text-anchor=\"middle\">0</text><text x=\"258\" y=\"48\" font-size=\"16\" text-anchor=\"middle\">0</text><text x=\"140\" y=\"72\" font-size=\"16\" text-anchor=\"middle\">0</text><text x=\"190\" y=\"72\" font-size=\"16\" text-anchor=\"middle\">0</text><text x=\"224\" y=\"72\" font-size=\"16\" text-anchor=\"middle\">0</text><text x=\"258\" y=\"72\" font-size=\"16\" text-anchor=\"middle\">0</text><path d=\"M120 82H276\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"190\" y=\"100\" font-size=\"12\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))\">even</text><text x=\"224\" y=\"100\" font-size=\"12\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))\">even</text><text x=\"258\" y=\"100\" font-size=\"12\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))\">even</text>",
+                "ask": {
+                  "prompt": "At the end all heaps are empty. Who left this position?",
+                  "options": [
+                    "the player who always left even positions",
+                    "the player who always received even positions",
+                    "it depends on the number of heaps"
+                  ],
+                  "answer": 0,
+                  "why": "$0,0,0$ is even, and only one player ever leaves even positions."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-bouton"
+        },
+        {
+          "type": "raw",
+          "html": "<p>What if the last coin <em>loses</em>? Then play exactly as before, until your move would leave only heaps with one coin. At this moment leave an odd number of them. For Nim this small change is enough. For most other games the version in which the last move loses is much harder.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "cg-bouton",
+          "html": "<div class=\"quiz\" data-concept=\"cg-bouton\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./combinatorial-games.html#values\">Combinatorial Game Theory</a> · Sprague–Grundy theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "values",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"values\">\n<h2>4. Every game is a heap</h2>\n<p>In all games up to now both players have the same moves. Such a game is called <strong>impartial</strong>. In the 1930s Sprague and Grundy found that Nim is not just one example. Each impartial game behaves like a single heap of Nim.</p>\n<p>From a heap of $m$ coins one can go to $0,1,\\dots,m-1$, and not to $m$. So give each position $G$ a <strong>value</strong>, starting at the end of the game:</p>\n$$\\text{value of }G=\\text{the smallest number }0,1,2,\\dots\\text{ that is not the value of an option of }G.$$\n<p>An <strong>option</strong> is a position that can be reached by one move. The smallest missing number is called the <strong>mex</strong> (minimum excluded). A position without moves has the value $0$, and a position is lost exactly if its value is $0$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "game-cells",
+          "params": {
+            "widgetId": "w-mex",
+            "mode": "mex",
+            "title": "The value of a position",
+            "hint": "press an option to put it in or take it out, and change the heap; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>The figure puts $G$ next to a heap. In such a <strong>sum</strong> of games each player chooses one of the parts and makes a move there. The other parts stay as they are.</p>\n<div class=\"note\"><strong>Sprague–Grundy theorem.</strong> Let $G$ have the value $m$. In every sum, $G$ can be replaced by a heap of $m$ coins, and the winner stays the same. The value of a sum is the nim-sum of the values.</div>\n<p>The heart of the proof is that $G$ next to a heap of $m$ coins is lost. The other player always has an answer that makes the two values equal again:</p>\n<ul>\n<li>If you take coins from the heap and leave $k\\lt m$, then $G$ has an option of value $k$, because $m$ is the <em>smallest</em> missing number. The answer goes there.</li>\n<li>If you move $G$ to an option of value $k\\lt m$, the answer leaves $k$ coins in the heap.</li>\n<li>If you move $G$ to an option of value $k>m$, then this option has itself an option of value $m$. The answer goes there.</li>\n<li>$k=m$ is impossible, because $m$ is missing.</li>\n</ul>\n<p>For an example take the first game of this page: one or two coins at each move. The values for $0,1,2,3,4,5,\\dots$ coins are $0,1,2,0,1,2,\\dots$ Now play with $5$ coins there and next to it a Nim heap of $3$. The values are $2$ and $3$, and $2\\oplus3=1$. So you win if you begin, by taking one coin from the Nim heap.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "cg-values",
+          "html": "<div class=\"quiz\" data-concept=\"cg-values\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./combinatorial-games.html#kayles\">Combinatorial Game Theory</a> · Kayles and other splitting games</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "kayles",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"kayles\">\n<h2>5. Games that fall apart</h2>\n<p>The theorem is most useful when a game splits into parts by itself. In <strong>Kayles</strong> there is a row of pins. A ball knocks down one pin or two pins that stand next to each other. The last player who knocks down something wins. After a throw in the middle there are two rows, and they are two independent games.</p>\n<p>Let $K(n)$ be the value of a row of $n$ pins. One throw leaves rows of $a$ and $b$ pins with $a+b=n-1$ or $a+b=n-2$. So</p>\n$$K(n)=\\operatorname{mex}\\{K(a)\\oplus K(b):\\ a+b=n-1\\ \\text{or}\\ a+b=n-2\\}.$$\n<p>For example, the options of three pins are</p>\n<ul>\n<li>rows $2,0$ with $2\\oplus0=2$, and rows $1,1$ with $1\\oplus1=0$, after one pin falls,</li>\n<li>row $1$ with value $1$, after two pins fall.</li>\n</ul>\n<p>So $K(3)=\\operatorname{mex}\\{0,1,2\\}=3$. A computer needs no time for the next ones:</p>\n<table class=\"plain\"><thead><tr><th>pins</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th></tr></thead><tbody><tr><td>value</td><td>0</td><td>1</td><td>2</td><td>3</td><td>1</td><td>4</td><td>3</td><td>2</td><td>1</td><td>4</td><td>2</td><td>6</td></tr></tbody></table>\n<p>No single row has the value $0$. This can be seen without a table: the first player knocks down the middle pin, or the middle two. Two equal rows are left, and from now on every throw can be copied in the other row.</p>\n<p>From $n=71$ on the values repeat with period $12$. This is not only seen in a table but proved: the rule looks at pairs of rows, and if the pattern holds for long enough, it must hold for ever. So Kayles is completely solved.</p>\n<p>Many other games of taking and splitting are treated in the same way (Guy and Smith, 1956). Suppose that only finitely many rules are given, and that a move leaves at most two heaps. Is the sequence of values always periodic in the end? Guy conjectured that it is. In December 2026 counterexamples were announced. They have not been refereed yet. For Grundy's own game, in which one heap is split into two <em>unequal</em> heaps, billions of values have been computed, and no period has been found.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "cg-kayles",
+          "html": "<div class=\"quiz\" data-concept=\"cg-kayles\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "two-players",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"two-players\">\n<h2>6. Two players with different moves</h2>\n<p>In chess, White may not move the black pieces. A game in which the two players have different moves is called <strong>partizan</strong>. The players are called <strong>Left</strong> and <strong>Right</strong>. As before, who cannot move loses.</p>\n<p>Our example is <strong>Domineering</strong>. There is a region of squares. Left places vertical dominoes, Right places horizontal ones, and they may not overlap. Now the question \"is this position lost?\" has two answers, one if Left begins and one if Right begins. So there are four kinds of positions.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "game-cells",
+          "params": {
+            "widgetId": "w-domino",
+            "mode": "domino",
+            "title": "Who wins on this region?",
+            "hint": "press a square to put it into the region or to take it out; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<table class=\"plain\"><thead><tr><th>Left begins</th><th>Right begins</th><th>we write</th></tr></thead><tbody>\n<tr><td>Left wins</td><td>Left wins</td><td>$G>0$</td></tr>\n<tr><td>Right wins</td><td>Right wins</td><td>$G<0$</td></tr>\n<tr><td>Right wins</td><td>Left wins</td><td>$G=0$</td></tr>\n<tr><td>Left wins</td><td>Right wins</td><td>$G\\parallel0$, \"$G$ is confused with $0$\"</td></tr>\n</tbody></table>\n<p>These signs look as if games were numbers. In the next two sections we will see that this is meant seriously. For impartial games only the last two rows occur, because both players have the same moves.</p>\n<p>We write a game as $G=\\{L\\mid R\\}$. Before the bar stand the positions that Left can move to, behind it those that Right can move to. Two examples from Domineering: the region of two squares, one above the other, is $\\{0\\mid\\ \\}$. Left has one move, Right has none. The region of three squares in the shape of an L is $\\{0\\mid0\\}$. This game is called <strong>star</strong> and written $*$. It is the same as a Nim heap with one coin.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "cg-partizan",
+          "html": "<div class=\"quiz\" data-concept=\"cg-partizan\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./combinatorial-games.html#equality\">Combinatorial Game Theory</a> · Equality of games</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "equality",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"equality\">\n<h2>7. When are two games equal?</h2>\n<p>We can add games: put them next to each other, and each move is made in one of them. And we can take the negative: in $-G$ the players exchange roles. In Domineering, turn the board by a quarter.</p>\n<p>What is $G+(-G)$? The second player wins by copying: each move in $G$ is answered by the same move in $-G$, and the other way round. So $G-G=0$ in the sense of the last section. A game that is $0$ is a game in which nobody wants to begin.</p>\n<div class=\"note\"><strong>Definition.</strong> $G=H$ if the second player wins $G-H$. And $G>H$ if Left wins $G-H$, whoever begins.</div>\n<p>This is the right notion, because of the following fact. If $G=H$, then in every sum one can replace $G$ by $H$, and the winner stays the same. With this equality the games form a commutative group, and they are <a href=\"./order-theory-and-lattices.html#posets\">partially ordered</a>. Not every two games can be compared: $*$ is neither above nor below $0$.</p>\n<h3>Half a move</h3>\n<p>Here is a second game, <strong>Hackenbush</strong>. A picture made of blue and pink lines stands on the ground. Left cuts a blue line, Right cuts a pink line. All lines that are no longer connected to the ground fall down and are gone. A single blue line is one free move for Left. We call this game $1$. A single pink line is $-1$.</p>\n<p>What is a blue line with a pink one on top? Left can cut the blue one, and then nothing is left. Right can cut the pink one, and leaves Left with one free move. So this game is $\\{0\\mid1\\}$. It is good for Left, but less than a whole move. We show that two of them make exactly one move.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "proof-scrubber",
+          "params": {
+            "widgetId": "w-half",
+            "title": "Two halves make one",
+            "hint": "step through; in steps 2 to 4, choose each move before it is shown",
+            "viewBox": "0 0 420 118",
+            "steps": [
+              {
+                "title": "What to show",
+                "body": "Let $h$ be the stalk with a blue piece below and a pink piece on top. We want $h+h=1$. So the second player must win $h+h-1$.",
+                "svgInner": "<path d=\"M90 92H330\" stroke=\"var(--mute)\" stroke-width=\"5\"/><path d=\"M130 90V58\" stroke=\"var(--blue)\" stroke-width=\"7\"/><path d=\"M130 56V24\" stroke=\"var(--pink)\" stroke-width=\"7\"/><path d=\"M210 90V58\" stroke=\"var(--blue)\" stroke-width=\"7\"/><path d=\"M210 56V24\" stroke=\"var(--pink)\" stroke-width=\"7\"/><path d=\"M290 90V58\" stroke=\"var(--pink)\" stroke-width=\"7\"/><text x=\"210\" y=\"112\" font-size=\"14\" text-anchor=\"middle\">two half moves for Left, one move for Right</text>"
+              },
+              {
+                "title": "Left begins",
+                "body": "Left can only cut a blue piece at the ground. One stalk is gone, and $h-1$ is left.",
+                "svgInner": "<path d=\"M90 92H330\" stroke=\"var(--mute)\" stroke-width=\"5\"/><path d=\"M130 90V58\" stroke=\"var(--blue)\" stroke-width=\"7\" stroke-dasharray=\"4 5\"/><path d=\"M130 56V24\" stroke=\"var(--pink)\" stroke-width=\"7\"/><path d=\"M210 90V58\" stroke=\"var(--blue)\" stroke-width=\"7\"/><path d=\"M210 56V24\" stroke=\"var(--pink)\" stroke-width=\"7\"/><path d=\"M290 90V58\" stroke=\"var(--pink)\" stroke-width=\"7\"/><text x=\"210\" y=\"112\" font-size=\"14\" text-anchor=\"middle\">Left cuts a blue piece</text>",
+                "ask": {
+                  "prompt": "To show $h+h=1$, what must we check in the picture?",
+                  "options": [
+                    "Left wins if Left begins",
+                    "the player who begins loses, whoever it is",
+                    "both have the same number of pieces"
+                  ],
+                  "answer": 1,
+                  "why": "$h+h-1=0$ means that the second player wins."
+                }
+              },
+              {
+                "title": "Right answers",
+                "body": "Right cuts the pink piece on the other stalk. Now each has one free move, and Left must begin. Left loses.",
+                "svgInner": "<path d=\"M90 92H330\" stroke=\"var(--mute)\" stroke-width=\"5\"/><path d=\"M210 90V58\" stroke=\"var(--blue)\" stroke-width=\"7\"/><path d=\"M210 56V24\" stroke=\"var(--pink)\" stroke-width=\"7\" stroke-dasharray=\"4 5\"/><path d=\"M290 90V58\" stroke=\"var(--pink)\" stroke-width=\"7\"/><text x=\"210\" y=\"112\" font-size=\"14\" text-anchor=\"middle\">Right cuts the piece on top: 1 − 1 is left</text>",
+                "ask": {
+                  "prompt": "Left has cut one stalk. $h$ and one pink piece are left. What should Right cut?",
+                  "options": [
+                    "the pink piece on top of $h$",
+                    "the single pink piece",
+                    "nothing helps"
+                  ],
+                  "answer": 0,
+                  "why": "After the single piece, Left would cut $h$ and Right would have no move. The piece on top is in danger, the single one is not. So use the piece in danger first."
+                }
+              },
+              {
+                "title": "Right begins",
+                "body": "Suppose Right cuts a pink piece on top. This leaves $1+h-1$.",
+                "svgInner": "<path d=\"M90 92H330\" stroke=\"var(--mute)\" stroke-width=\"5\"/><path d=\"M130 90V58\" stroke=\"var(--blue)\" stroke-width=\"7\"/><path d=\"M130 56V24\" stroke=\"var(--pink)\" stroke-width=\"7\" stroke-dasharray=\"4 5\"/><path d=\"M210 90V58\" stroke=\"var(--blue)\" stroke-width=\"7\"/><path d=\"M210 56V24\" stroke=\"var(--pink)\" stroke-width=\"7\"/><path d=\"M290 90V58\" stroke=\"var(--pink)\" stroke-width=\"7\"/><text x=\"210\" y=\"112\" font-size=\"14\" text-anchor=\"middle\">Right cuts a pink piece on top</text>",
+                "ask": {
+                  "prompt": "Now Right begins. Which first move is the most careful one?",
+                  "options": [
+                    "the single pink piece",
+                    "a pink piece on top of a blue one",
+                    "both leave the same position"
+                  ],
+                  "answer": 1,
+                  "why": "Again it is in danger. If Right cuts the single piece, $h+h$ is left, and this is even better for Left."
+                }
+              },
+              {
+                "title": "Left answers",
+                "body": "Left cuts the other stalk at the ground. $1-1$ is left, and Right must begin. Right loses. And if Right begins with the single piece, Left cuts one stalk and still has the last move. So $h+h=1$, and we may call $h$ one half. $\\ \\blacksquare$",
+                "svgInner": "<path d=\"M90 92H330\" stroke=\"var(--mute)\" stroke-width=\"5\"/><path d=\"M130 90V58\" stroke=\"var(--blue)\" stroke-width=\"7\"/><path d=\"M210 90V58\" stroke=\"var(--blue)\" stroke-width=\"7\" stroke-dasharray=\"4 5\"/><path d=\"M210 56V24\" stroke=\"var(--pink)\" stroke-width=\"7\"/><path d=\"M290 90V58\" stroke=\"var(--pink)\" stroke-width=\"7\"/><text x=\"210\" y=\"112\" font-size=\"14\" text-anchor=\"middle\">Left cuts the other stalk: 1 − 1 is left</text>"
+              }
+            ]
+          }
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-half"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./order-theory-and-lattices.html#posets\">Posets, Hasse diagrams, chains & antichains</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./combinatorial-games.html#numbers\">Combinatorial Game Theory</a> · Games that are numbers</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "cg-equality",
+          "html": "<div class=\"quiz\" data-concept=\"cg-equality\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "numbers",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"numbers\">\n<h2>8. Numbers are games</h2>\n<p>Longer stalks give other fractions. In the figure the stalk is drawn lying on its side, with the ground at the left. A cut removes the piece and everything to its right.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "game-cells",
+          "params": {
+            "widgetId": "w-stalk",
+            "mode": "stalk",
+            "title": "What is a stalk worth?",
+            "hint": "press a piece to change its colour, or change the length; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>Berlekamp found how to read the value from the colours, with binary digits. The rule in the figure is an equivalent form, due to Thea van Roode. The pieces up to the first change of colour count $1$ each. After that each piece counts half as much as the one before it. Blue counts plus and pink counts minus.</p>\n<p>Where does it come from? Look at the best cuts. Left can leave a number $a$, Right can leave a number $b$, and always $a\\lt b$: whoever cuts gives something away. For such games there is a general rule.</p>\n<div class=\"note\"><strong>Simplest number.</strong> Let $a\\lt b$ be numbers. Then $\\{a\\mid b\\}$ is the simplest number strictly between them: the integer closest to $0$ if there is an integer between them, and otherwise the fraction whose denominator is the smallest power of $2$.</div>\n<p>So $\\{0\\mid1\\}=\\tfrac12$, $\\{\\tfrac12\\mid1\\}=\\tfrac34$ and $\\{1\\mid4\\}=2$. Surprisingly, $\\{-1\\mid5\\}=0$: nobody wants to begin there.</p>\n<p>Fractions with a power of $2$ below the line are the only numbers that finite games can be. But a stalk can also be infinite, and still every play ends, because each cut leaves a finite stalk. The infinite stalk blue, pink, blue, pink, … has the value</p>\n$$1-\\tfrac12+\\tfrac14-\\tfrac18+\\dots=\\tfrac23.$$\n<p>In this way we get all <a href=\"./real-analysis.html#real-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"real-numbers\" data-blurb=\"The complete ordered field: least-upper-bound property, sequences and Cauchy completeness, and why Q isn&#39;t enough.\">real numbers</a>. An infinite blue stalk is larger than every integer. From this idea Conway built a whole world of numbers, the <strong>surreal numbers</strong>. His book on them appeared in 1976. They contain the real numbers and all <a href=\"./zfc-and-ordinals.html#ordinals\">ordinals</a>, and one can add, multiply and divide in this world.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "cg-numbers",
+          "html": "<div class=\"quiz\" data-concept=\"cg-numbers\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./combinatorial-games.html#hot\">Combinatorial Game Theory</a> · Hot games and temperature</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "hot",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"hot\">\n<h2>9. When it is good to move</h2>\n<p>In a number every move costs something. So nobody wants to move in it. The interesting games are the others. Take a square of $2\\times2$ in Domineering. If Left places a domino, one more vertical move remains: this is $1$. If Right begins, it becomes $-1$. So the square is $\\{1\\mid-1\\}$, and both want to be first there. Such a game is called <strong>hot</strong>.</p>\n<p>The simplest hot games are <strong>switches</strong> $\\{x\\mid y\\}$ with numbers $x>y$. After one move they have become a number, and are cold. Two quantities describe a switch:</p>\n<ul>\n<li>the <strong>mean</strong> $\\dfrac{x+y}2$: what it is worth on average,</li>\n<li>the <strong>temperature</strong> $\\dfrac{x-y}2$: what a move gains, compared with the mean.</li>\n</ul>\n<div class=\"note\"><strong>Hottest first.</strong> In a sum of switches it is best to play in one with the highest temperature.</div>\n<p>Take $\\{5\\mid-3\\}+\\{2\\mid-2\\}+\\{1\\mid0\\}$, with temperatures $4$, $2$ and $\\tfrac12$. If Left begins with the hottest, the result is $5-2+1=4$. If Left begins with the second one, Right takes the first, and the result is $2-3+1=0$. The large number $5$ is not the reason. The switch $\\{100\\mid99\\}$ can wait, because it is good for Left in any case.</p>\n<p>For other hot games the temperature is defined too, and it gives good advice, but not always the best move. Go is such a game. Near the end the board falls apart into regions, and Berlekamp and Wolfe (1994) used this theory to find positions in which even strong professionals fail to find the win.</p>\n<h3>Between hot and cold</h3>\n<p>Some games are neither numbers nor worth a whole move. Star is $\\{0\\mid0\\}$, and $*+*=0$. The game $\\uparrow\\,=\\{0\\mid*\\}$, called <strong>up</strong>, is positive: Left wins it, whoever begins. But it is smaller than every positive number, smaller than $\\tfrac12,\\tfrac14,\\tfrac18,\\dots$ Such games decide who gets the last move when everything else is equal.</p>\n<h3>What the theory cannot do</h3>\n<p>The theory works because games fall apart into sums. If a game stays in one piece, it helps less. Hex is such a game. The first player wins from the empty board, by an argument like the one for Chomp. (It also needs that a game of Hex cannot end in a draw, and that an extra stone never hurts.) But to decide who wins from a given position on a board of any size is at least as hard as every problem that can be solved with <a href=\"./complexity-theory.html#space\">polynomial memory</a> (it is $\\mathsf{PSPACE}$-complete; Reisch, 1981). So most likely there is no fast method for all positions, however clever.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "cg-hot",
+          "html": "<div class=\"quiz\" data-concept=\"cg-hot\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    }
+  ]
+}
