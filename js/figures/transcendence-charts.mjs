@@ -17,7 +17,7 @@ import { GOALS, MARKS, SLIDER, describe, moved, nudged, opening, pointAt, readou
 
 const DESCRIPTIONS = {
   rate: 'For fractions near root 2 and near Liouville\'s number L, the digits of agreement against the digits of the denominator. The points of root 2 follow a line of slope 2, the points of L rise faster and faster.',
-  trap: 'The upper bound for the integer N against the prime p. It rises at first and then falls below 1.',
+  trap: 'The upper bound for the integer N against the prime p. For degree 4 it rises at first. In the end it falls below 1 for every degree.',
 };
 
 /** @param {HTMLElement} widget */
