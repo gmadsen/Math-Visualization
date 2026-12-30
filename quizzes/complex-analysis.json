@@ -396,6 +396,36 @@
           "answer": 0,
           "explain": "On $\\hat{\\mathbb{C}}$ the Möbius map $1/z$ swaps $0$ and $\\infty$, so it is a holomorphic automorphism of the sphere.",
           "hint": "What happens to $1/z$ as $z\\to 0$ and as $z\\to\\infty$?"
+        },
+        {
+          "type": "mcq",
+          "q": "The line $\\operatorname{Re}z=1$ does not pass through $0$. What is its image under $w=1/z$, with $\\infty$ counted as a point of the line?",
+          "choices": [
+            "the line $\\operatorname{Re}w=1$",
+            "a circle that misses $0$",
+            "the circle $|w-\\tfrac12|=\\tfrac12$, which passes through $0$",
+            "the unit circle $|w|=1$"
+          ],
+          "answer": 2,
+          "explain": "The line passes through $\\infty$, so its image passes through $1/\\infty=0$. It misses $0$, so its image misses $\\infty$ and is a circle, not a line. For $z=1+it$, $\\left|\\tfrac1z-\\tfrac12\\right|=\\dfrac{|2-z|}{2|z|}=\\dfrac{|1-it|}{2|1+it|}=\\tfrac12$.",
+          "hint": "Which point of the sphere does every line pass through, and where does $1/z$ send it?"
+        },
+        {
+          "type": "multi-select",
+          "q": "Which of these curves does $w=1/z$ send to a straight line (together with $\\infty$)?",
+          "choices": [
+            "the circle $|z-1|=1$",
+            "the unit circle $|z|=1$",
+            "the line $\\operatorname{Im}z=2$",
+            "the line $\\operatorname{Re}z=\\operatorname{Im}z$",
+            "the circle $|z-3|=1$"
+          ],
+          "answer": [
+            0,
+            3
+          ],
+          "explain": "The image is a line exactly when it contains $\\infty$, which happens exactly when the original curve passes through $0$. Only $|z-1|=1$ and the line $\\operatorname{Re}z=\\operatorname{Im}z$ do. The unit circle goes to itself, and the other two go to circles.",
+          "hint": "Which point must a curve contain for its image to reach $\\infty$?"
         }
       ]
     },
@@ -414,6 +444,37 @@
           "answer": 0,
           "explain": "Holomorphy means complex-differentiability in a neighbourhood of each point — far stronger than mere real-differentiability.",
           "hint": "The defining property is about the complex derivative existing."
+        },
+        {
+          "type": "mcq",
+          "q": "Both $z\\mapsto\\bar z$ and $z\\mapsto iz$ preserve the size of every angle. What shows that $\\bar z$ is not complex-differentiable at a point $z_0$?",
+          "choices": [
+            "Its Jacobian has determinant $0$.",
+            "Its difference quotient is $\\bar h/h$, which is $1$ for real $h$ and $-1$ for imaginary $h$.",
+            "Its difference quotient $\\bar h/h$ is unbounded as $h\\to0$.",
+            "It is not real-differentiable at $z_0$."
+          ],
+          "answer": 1,
+          "explain": "A complex derivative needs one limit for every direction of $h$, and $\\bar h/h$ gives $1$ along the real axis and $-1$ along the imaginary axis. The map is real-differentiable with Jacobian determinant $-1$: it reverses orientation. For $iz$ the quotient is $i$ in every direction.",
+          "hint": "Compute the difference quotient for real $h$, then for imaginary $h$."
+        },
+        {
+          "type": "multi-select",
+          "q": "Each matrix is the Jacobian $\\begin{pmatrix}u_x&u_y\\\\v_x&v_y\\end{pmatrix}$ of a smooth map $f=u+iv$ at one point. For which is $f$ complex-differentiable at that point?",
+          "choices": [
+            "$\\begin{pmatrix}3&-4\\\\4&3\\end{pmatrix}$",
+            "$\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}$",
+            "$\\begin{pmatrix}2&0\\\\0&3\\end{pmatrix}$",
+            "$\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$",
+            "$\\begin{pmatrix}0&0\\\\0&0\\end{pmatrix}$"
+          ],
+          "answer": [
+            0,
+            3,
+            4
+          ],
+          "explain": "The Cauchy–Riemann equations ask for the form $\\begin{pmatrix}a&-b\\\\b&a\\end{pmatrix}$, which is multiplication by $f'=a+bi$. The first is $3+4i$, the fourth is $i$, and the zero matrix is $f'=0$, which is allowed. The second is a reflection, and the third stretches the two axes by different amounts.",
+          "hint": "Which real $2\\times2$ matrices are multiplication by a complex number?"
         }
       ]
     },
@@ -432,6 +493,38 @@
           "answer": 0,
           "explain": "Near a zero of order $n$ the argument increases by $2\\pi n$ around it, so the hue cycles $n$ times; brightness drops to $0$ at the zero.",
           "hint": "How fast does $\\arg f$ wind around a zero of order $n$?"
+        },
+        {
+          "type": "numeric",
+          "q": "Let $f(z)=\\dfrac{z^2(z-3)}{(z+1)^5}$. You walk once counterclockwise round the circle $|z|=2$. How many times does the hue of $f$ run through the colour wheel? Count turns in the direction it runs round a simple zero as positive, and turns the other way as negative.",
+          "answer": -3,
+          "tol": 0.001,
+          "explain": "Arguments add under multiplication. The zero of order $2$ at $0$ contributes $+2$ and the pole of order $5$ at $-1$ contributes $-5$. The zero at $3$ lies outside the circle, so the argument of $z-3$ returns to its start and contributes $0$. The total is $-3$.",
+          "hint": "Take each factor separately: does its zero or pole lie inside the circle?"
+        },
+        {
+          "type": "matching",
+          "q": "Match each function with its domain coloring near $0$ (hue $=\\arg f$, brightness $=|f|$), as you go once counterclockwise round $0$.",
+          "left": [
+            "dark at $0$; the hues run round once",
+            "dark at $0$; the hues run round three times",
+            "bright at $0$; the hues run round twice, in the opposite direction",
+            "neither dark nor bright at $0$; the hues do not run round"
+          ],
+          "right": [
+            "$1/z^2$",
+            "$z$",
+            "$e^z$",
+            "$z^3$"
+          ],
+          "answer": [
+            2,
+            0,
+            3,
+            1
+          ],
+          "explain": "A zero of order $n$ is dark and gives $n$ turns of the hue. A pole of order $n$ is bright and gives $n$ turns the other way. Since $e^0=1$, the function $e^z$ has neither a zero nor a pole at $0$, so its colour there is close to the colour of $1$.",
+          "hint": "First decide whether each function has a zero, a pole or neither at $0$."
         }
       ]
     },
@@ -450,6 +543,30 @@
           "answer": 0,
           "explain": "With $z=e^{i\\theta}$, $\\int_0^{2\\pi}\\frac{i e^{i\\theta}}{e^{i\\theta}}\\,d\\theta=2\\pi i$ — the prototype nonzero contour integral.",
           "hint": "Parametrize the unit circle as $z=e^{i\\theta}$."
+        },
+        {
+          "type": "complex",
+          "q": "Along the straight segment from $0$ to $1+i$, $\\displaystyle\\int\\bar z\\,dz=1$. What is $\\displaystyle\\int\\bar z\\,dz$ along the path that goes from $0$ straight to $1$ and then straight to $1+i$?",
+          "answer": [
+            1,
+            1
+          ],
+          "tol": 0.001,
+          "explain": "On the first piece $z=x$, which gives $\\int_0^1x\\,dx=\\tfrac12$. On the second $z=1+iy$ and $dz=i\\,dy$, which gives $\\int_0^1(1-iy)\\,i\\,dy=i+\\tfrac12$. The sum is $1+i$, not $1$: the integral of $\\bar z$, which is not holomorphic, depends on the path.",
+          "hint": "Parametrize the two pieces separately; on the second, $dz=i\\,dy$."
+        },
+        {
+          "type": "mcq",
+          "q": "What is $\\displaystyle\\oint_{|z|=1}\\frac{dz}{z^2}$, and why?",
+          "choices": [
+            "$2\\pi i$, because $0$ is inside the circle",
+            "$0$, because $1/z^2$ is holomorphic at every point inside the circle",
+            "$-2\\pi i$, because the derivative of $1/z$ is $-1/z^2$",
+            "$0$, because $-1/z$ is an antiderivative of $1/z^2$ all along the circle"
+          ],
+          "answer": 3,
+          "explain": "On $\\mathbb{C}\\setminus\\{0\\}$ the function $-1/z$ is an antiderivative, so the integral round any closed path there is its change from start to end, which is $0$. The function is not holomorphic at $0$, so a singularity inside the contour does not by itself make the integral nonzero. $1/z$ has no antiderivative on the whole circle, which is why its integral can be $2\\pi i$.",
+          "hint": "Is there a function on $\\mathbb{C}\\setminus\\{0\\}$ whose derivative is $1/z^2$?"
         }
       ]
     },
@@ -468,6 +585,40 @@
           "answer": 0,
           "explain": "Holomorphy on a simply connected domain (no enclosed singularities) forces every closed-contour integral to vanish.",
           "hint": "Two ingredients: holomorphy and no holes/singularities inside."
+        },
+        {
+          "type": "matching",
+          "q": "The pole $a$ of $\\dfrac{1}{z-a}$ moves while the contour stays the unit circle, counterclockwise. Match each position of $a$ with $\\displaystyle\\oint_{|z|=1}\\frac{dz}{z-a}$.",
+          "left": [
+            "$0$",
+            "$2\\pi i$",
+            "not defined as an ordinary integral"
+          ],
+          "right": [
+            "$a=\\tfrac12$",
+            "$a=1$",
+            "$a=2$"
+          ],
+          "answer": [
+            1,
+            2,
+            0
+          ],
+          "explain": "For $a=2$ the integrand is holomorphic on the disk $|z|\\lt2$, which contains the circle, so Cauchy's theorem gives $0$. For $a=\\tfrac12$ the pole is inside and the integral is $2\\pi i$. For $a=1$ the integrand is unbounded on the contour itself and the integral diverges: it has no value, which is different from having a new value.",
+          "hint": "Is the pole inside, outside or on the circle?"
+        },
+        {
+          "type": "spot-the-error",
+          "q": "This argument reaches a contradiction. Which step is wrong?",
+          "steps": [
+            "The function $1/z$ is holomorphic on the annulus $\\tfrac12\\lt|z|\\lt2$.",
+            "The unit circle is a closed contour in that annulus.",
+            "So, by Cauchy's theorem on the annulus, $\\oint_{|z|=1}\\frac{dz}{z}=0$.",
+            "But putting $z=e^{it}$ gives $\\oint_{|z|=1}\\frac{dz}{z}=\\int_0^{2\\pi}i\\,dt=2\\pi i$."
+          ],
+          "answer": 2,
+          "explain": "Cauchy's theorem needs a simply connected region, one without holes. The annulus has a hole, and the unit circle goes round it, so holomorphy on the annulus is not enough.",
+          "hint": "Check the hypotheses of Cauchy's theorem on the region, not only on the function."
         }
       ]
     },
@@ -486,6 +637,27 @@
           "answer": 0,
           "explain": "$f(z)=e^z$ is holomorphic and $z=1$ lies inside $|z|=2$, so the formula returns $f(1)=e$.",
           "hint": "The formula evaluates the numerator at the pole inside the contour."
+        },
+        {
+          "type": "numeric",
+          "q": "Use the formula for derivatives to compute $\\displaystyle\\frac{1}{2\\pi i}\\oint_{|z|=1}\\frac{\\cos z}{z^3}\\,dz$, with the circle counterclockwise.",
+          "answer": -0.5,
+          "tol": 0.001,
+          "explain": "With $f=\\cos$, $a=0$ and $n=2$, the formula $f^{(n)}(a)=\\dfrac{n!}{2\\pi i}\\oint\\dfrac{f(z)}{(z-a)^{n+1}}\\,dz$ gives $\\dfrac{f''(0)}{2!}=\\dfrac{-\\cos 0}{2}=-\\tfrac12$.",
+          "hint": "$z^3=(z-0)^{n+1}$ with $n=2$, so a second derivative appears."
+        },
+        {
+          "type": "mcq",
+          "q": "What is $\\displaystyle\\frac{1}{2\\pi i}\\oint_{|z|=2}\\frac{e^z}{z-3}\\,dz$?",
+          "choices": [
+            "$e^3$",
+            "$0$",
+            "$e^2$",
+            "It is not defined."
+          ],
+          "answer": 1,
+          "explain": "The point $3$ lies outside the circle $|z|=2$, so the integrand is holomorphic on $|z|\\lt3$, which contains the circle and its inside, and Cauchy's theorem gives $0$. The integral formula returns $f(a)$ only for a point $a$ inside the circle.",
+          "hint": "Where is $3$ relative to the circle?"
         }
       ]
     },
@@ -504,6 +676,27 @@
           "answer": 0,
           "explain": "In the complex setting holomorphy implies infinite differentiability and a local power-series expansion — the rigidity has no real-variable analogue.",
           "hint": "Complex differentiability once secretly gives you infinitely many derivatives."
+        },
+        {
+          "type": "numeric",
+          "q": "What is the radius of convergence of the Taylor series of $\\dfrac{1}{1+z^2}$ centred at $z_0=1$? Give a decimal.",
+          "answer": 1.41421356,
+          "tol": 0.005,
+          "explain": "The series converges on the largest disk about $1$ on which the function is holomorphic, so the radius is the distance to the nearest singularity. The singularities are $\\pm i$, both at distance $|1-i|=\\sqrt2\\approx1.414$. On the real line nothing goes wrong, yet the real Taylor series at $1$ stops converging at the same distance.",
+          "hint": "Find the singularities in the complex plane, then measure from $1$."
+        },
+        {
+          "type": "mcq",
+          "q": "Let $g(x)=e^{-1/x^2}$ for real $x\\ne0$ and $g(0)=0$. This function is infinitely differentiable on $\\mathbb{R}$, and all its derivatives at $0$ are $0$. Why is there no function, holomorphic near $0$ in $\\mathbb{C}$, that equals $g$ on the real axis?",
+          "choices": [
+            "$g$ is bounded on $\\mathbb{R}$.",
+            "The Taylor series of $g$ at $0$ diverges for $x\\ne0$.",
+            "Its Taylor series would be $0$, so it would vanish near $0$, but $g(x)\\gt0$ for $x\\ne0$.",
+            "$g$ is not continuous at $0$."
+          ],
+          "answer": 2,
+          "explain": "A holomorphic function equals its Taylor series near each point. The derivatives at $0$ could be computed along the real axis, so all of them would be $0$ and the function would be $0$ near $0$. The Taylor series of $g$ does converge; it converges to $0$, not to $g$.",
+          "hint": "What would the Taylor series of the holomorphic function be?"
         }
       ]
     },
@@ -522,6 +715,37 @@
           "answer": 0,
           "explain": "Cauchy's estimates with a uniform bound kill every Taylor coefficient beyond the constant term.",
           "hint": "Bound the derivative on circles of growing radius."
+        },
+        {
+          "type": "mcq",
+          "q": "Let $f$ be entire with $|f(z)|\\le2+\\sqrt{|z|}$ for every $z$. What follows?",
+          "choices": [
+            "Nothing, because the bound is not a constant.",
+            "$f$ is a polynomial of degree $1$.",
+            "$f(z)=a+b\\sqrt z$ for some constants $a,b$.",
+            "$f$ is constant."
+          ],
+          "answer": 3,
+          "explain": "Cauchy's estimate on the circle of radius $r$ about $z_0$ gives $|f'(z_0)|\\le\\dfrac{2+\\sqrt{|z_0|+r}}{r}$, which tends to $0$ as $r\\to\\infty$. So $f'=0$ everywhere. The proof of Liouville's theorem needs only growth slower than $|z|$, not a constant bound. ($\\sqrt z$ is not entire.)",
+          "hint": "Put the bound into Cauchy's estimate for $f'(z_0)$ and let the radius grow."
+        },
+        {
+          "type": "multi-select",
+          "q": "Which conditions force an entire function $f$ to be constant?",
+          "choices": [
+            "$|f(x)|\\le3$ for every real $x$",
+            "$|f(z)|\\ge1$ for every $z\\in\\mathbb{C}$",
+            "$f(z+1)=f(z)$ for every $z\\in\\mathbb{C}$",
+            "$f(z+1)=f(z)$ and $f(z+i)=f(z)$ for every $z\\in\\mathbb{C}$",
+            "$\\operatorname{Re}f(z)\\le3$ for every $z\\in\\mathbb{C}$"
+          ],
+          "answer": [
+            1,
+            3,
+            4
+          ],
+          "explain": "If $|f|\\ge1$, then $1/f$ is entire and bounded. With the two periods $1$ and $i$, $f$ takes all its values on one closed square, so it is bounded. If $\\operatorname{Re}f\\le3$, then $e^f$ is entire with $|e^f|\\le e^3$, so it is constant, and then so is $f$. The other two allow $\\sin z$ and $e^{2\\pi iz}$.",
+          "hint": "Look for a bounded entire function built from $f$. For the others, try $\\sin z$ and $e^{2\\pi iz}$."
         }
       ]
     },
@@ -540,6 +764,27 @@
           "answer": 0,
           "explain": "No roots make $1/p$ entire; since $|p|\\to\\infty$, $1/p$ is bounded, so Liouville forces it constant — impossible for nonconstant $p$.",
           "hint": "What does the absence of roots let you say about $1/p$?"
+        },
+        {
+          "type": "mcq",
+          "q": "$e^z$ is entire, not constant and never $0$. Where does the Liouville proof of the fundamental theorem of algebra break down if you try it on $e^z$?",
+          "choices": [
+            "$1/e^z$ is not bounded.",
+            "$1/e^z$ is not entire.",
+            "Liouville's theorem is only about polynomials.",
+            "$e^z$ has a zero at $\\infty$."
+          ],
+          "answer": 0,
+          "explain": "$1/e^z=e^{-z}$ is entire but unbounded: it grows without limit along the negative real axis. For a nonconstant polynomial, $|p(z)|\\to\\infty$ as $|z|\\to\\infty$ in every direction, and that is what bounds $1/p$. The proof uses this property of polynomials, which $e^z$ lacks.",
+          "hint": "Check in turn each property of $1/p$ that the proof uses."
+        },
+        {
+          "type": "numeric",
+          "q": "A polynomial of degree $5$ with real coefficients has $i$ and $2+i$ among its zeros. How many real zeros does it have, counted with multiplicity?",
+          "answer": 1,
+          "tol": 0.001,
+          "explain": "By the fundamental theorem of algebra it has $5$ complex zeros, counted with multiplicity. The coefficients are real, so $-i$ and $2-i$ are zeros too, which makes four. The fifth must be real: if it were not, its conjugate would have to be a zero with the same multiplicity, and the total would exceed $5$.",
+          "hint": "The zeros of a real polynomial that are not real come in conjugate pairs."
         }
       ]
     },
@@ -558,6 +803,27 @@
           "answer": 0,
           "explain": "An interior maximum of $|f|$ would force $f$ to be constant, so for nonconstant $f$ the maximum is on the boundary.",
           "hint": "Could $|f|$ peak strictly inside without $f$ being constant?"
+        },
+        {
+          "type": "numeric",
+          "q": "What is the maximum of $|z^2+3i|$ on the closed disk $|z|\\le1$?",
+          "answer": 4,
+          "tol": 0.001,
+          "explain": "The maximum is on the boundary, where $z^2$ runs over the whole unit circle. By the triangle inequality $|z^2+3i|\\le1+3=4$, with equality when $z^2=i$, for instance at $z=e^{i\\pi/4}$. At the centre the value is only $3$.",
+          "hint": "Look on $|z|=1$. Which way should $z^2$ point?"
+        },
+        {
+          "type": "mcq",
+          "q": "Let $f$ be holomorphic and not constant on a connected open set, and let $|f|$ have a local <em>minimum</em> at a point $z_0$ of it. What must be true?",
+          "choices": [
+            "This cannot happen.",
+            "$f'(z_0)=0$",
+            "$f(z_0)=0$",
+            "$z_0$ is a pole of $1/f'$"
+          ],
+          "answer": 2,
+          "explain": "If $f(z_0)\\ne0$, then $1/f$ is holomorphic near $z_0$ and its modulus has a local maximum there, so $f$ is constant near $z_0$ and hence everywhere. So $f(z_0)=0$. It does happen: $f(z)=z$ has a minimum of $|f|$ at $0$, with $f'(0)=1$.",
+          "hint": "Apply the maximum modulus principle to $1/f$. When is that allowed?"
         }
       ]
     },
@@ -576,6 +842,35 @@
           "answer": 0,
           "explain": "Applying the maximum modulus principle to $g(z)=f(z)/z$ gives $|f(z)|\\le|z|$; equality $|f'(0)|=1$ forces a rotation $f(z)=e^{i\\theta}z$.",
           "hint": "Consider the auxiliary function $f(z)/z$."
+        },
+        {
+          "type": "complex",
+          "q": "Let $f\\colon\\mathbb{D}\\to\\mathbb{D}$ be holomorphic with $f(0)=0$ and $f(\\tfrac12)=\\tfrac12$. What is $f(\\tfrac i3)$? Give decimals.",
+          "answer": [
+            0,
+            0.3333333
+          ],
+          "tol": 0.005,
+          "explain": "Equality $|f(z)|=|z|$ holds at $z=\\tfrac12\\ne0$, so $f(z)=e^{i\\theta}z$ for some $\\theta$. Then $f(\\tfrac12)=\\tfrac12$ forces $e^{i\\theta}=1$, so $f(z)=z$ and $f(\\tfrac i3)=\\tfrac i3$. One value decides the whole function.",
+          "hint": "What does the lemma say when $|f(z)|=|z|$ at one point other than $0$?"
+        },
+        {
+          "type": "multi-select",
+          "q": "For which conditions is there a holomorphic $f\\colon\\mathbb{D}\\to\\mathbb{D}$ with $f(0)=0$ that satisfies them?",
+          "choices": [
+            "$f(\\tfrac12)=\\tfrac34$",
+            "$f(\\tfrac12)=\\tfrac14$",
+            "$f(\\tfrac12)=-\\tfrac i2$",
+            "$f(\\tfrac12)=\\tfrac12$ and $f'(0)=\\tfrac12$",
+            "$f'(0)=0$"
+          ],
+          "answer": [
+            1,
+            2,
+            4
+          ],
+          "explain": "$z^2$ gives $f(\\tfrac12)=\\tfrac14$ and also $f'(0)=0$, and the rotation $-iz$ gives $-\\tfrac i2$. The value $\\tfrac34$ breaks $|f(z)|\\le|z|$. If $f(\\tfrac12)=\\tfrac12$ then $f(z)=z$, so $f'(0)=1$, not $\\tfrac12$.",
+          "hint": "Test each against $|f(z)|\\le|z|$ and the case of equality. Try $z^2$ and rotations."
         }
       ]
     },
@@ -594,6 +889,40 @@
           "answer": 0,
           "explain": "Around an isolated singularity $f=\\sum_{n=-\\infty}^{\\infty}a_n(z-z_0)^n$ on an annulus; the coefficient $a_{-1}$ is the residue.",
           "hint": "Negative powers encode the behaviour near a singularity."
+        },
+        {
+          "type": "matching",
+          "q": "$f(z)=\\dfrac{1}{(z-1)(z-2)}=\\dfrac{1}{z-2}-\\dfrac{1}{z-1}$ has three expansions in powers of $z$. Match each with the region where it converges to $f$.",
+          "left": [
+            "$|z|\\lt1$",
+            "$1\\lt|z|\\lt2$",
+            "$|z|\\gt2$"
+          ],
+          "right": [
+            "$\\displaystyle-\\sum_{n\\ge1}z^{-n}-\\sum_{n\\ge0}\\frac{z^n}{2^{n+1}}$",
+            "$\\displaystyle\\sum_{n\\ge1}(2^{n-1}-1)\\,z^{-n}$",
+            "$\\displaystyle\\sum_{n\\ge0}\\left(1-\\frac{1}{2^{n+1}}\\right)z^n$"
+          ],
+          "answer": [
+            1,
+            2,
+            0
+          ],
+          "explain": "Each fraction is a geometric series, in positive powers inside its pole's circle and in negative powers outside it. $\\dfrac{1}{z-2}$ is $-\\sum_{n\\ge0} z^n/2^{n+1}$ for $|z|\\lt2$ and $\\sum_{n\\ge1}2^{n-1}z^{-n}$ for $|z|\\gt2$. $-\\dfrac{1}{z-1}$ is $\\sum_{n\\ge0} z^n$ for $|z|\\lt1$ and $-\\sum_{n\\ge1}z^{-n}$ for $|z|\\gt1$.",
+          "hint": "A series in $z^n$ converges inside a circle, and a series in $z^{-n}$ converges outside one."
+        },
+        {
+          "type": "mcq",
+          "q": "On $1\\lt|z|\\lt2$, the expansion of $f(z)=\\dfrac{1}{(z-1)(z-2)}$ in powers of $z$ has $c_{-1}=-1$. What is this $-1$?",
+          "choices": [
+            "the residue of $f$ at $0$",
+            "the residue of $f$ at $1$",
+            "the residue of $f$ at $2$",
+            "the sum of the residues of $f$ at $1$ and $2$"
+          ],
+          "answer": 1,
+          "explain": "$c_{-1}=\\dfrac{1}{2\\pi i}\\oint_{|z|=r}f\\,dz$ with $1\\lt r\\lt2$, and the only singularity inside that circle is $1$, where the residue is $\\dfrac{1}{1-2}=-1$. $f$ is holomorphic at $0$, so its residue there is $0$. $c_{-1}$ is sure to be the residue at the centre only when the expansion holds on a punctured disk round the centre.",
+          "hint": "Write $c_{-1}$ as an integral over $|z|=r$ with $1\\lt r\\lt2$. Which singularities are inside?"
         }
       ]
     },
@@ -612,6 +941,43 @@
           "answer": 0,
           "explain": "Removable = no negative terms; a pole of order $m$ stops at $(z-z_0)^{-m}$; infinitely many negative terms (e.g. $e^{1/z}$) means essential.",
           "hint": "How far down do the negative powers go for each type?"
+        },
+        {
+          "type": "matching",
+          "q": "Match each function with its singularity at $0$.",
+          "left": [
+            "removable",
+            "pole of order $1$",
+            "pole of order $2$",
+            "essential"
+          ],
+          "right": [
+            "$\\dfrac{e^z-1}{z^3}$",
+            "$\\sin\\dfrac1z$",
+            "$\\dfrac{1-\\cos z}{z^2}$",
+            "$\\dfrac{1-\\cos z}{z^3}$"
+          ],
+          "answer": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "explain": "$e^z-1=z+\\cdots$, so dividing by $z^3$ leaves $z^{-2}+\\cdots$. $1-\\cos z=\\tfrac{z^2}{2}-\\cdots$, so dividing by $z^2$ leaves $\\tfrac12-\\cdots$ and dividing by $z^3$ leaves $\\tfrac{1}{2z}-\\cdots$. $\\sin\\tfrac1z=\\tfrac1z-\\tfrac{1}{6z^3}+\\cdots$ never stops. The power of $z$ in the denominator is not the order of the pole when the numerator also vanishes.",
+          "hint": "Expand each numerator in powers of $z$ first."
+        },
+        {
+          "type": "mcq",
+          "q": "$f$ is holomorphic on $0\\lt|z|\\lt1$. As $x\\to0$ along the positive reals, $f(x)\\to0$. As $x\\to0$ along the negative reals, $|f(x)|\\to\\infty$. What is the singularity at $0$?",
+          "choices": [
+            "a pole",
+            "removable",
+            "This cannot happen.",
+            "essential"
+          ],
+          "answer": 3,
+          "explain": "At a removable singularity $f$ is bounded near $0$, and at a pole $|f(z)|\\to\\infty$ from every direction. Neither fits, so the singularity is essential. An example is $e^{-1/z}$.",
+          "hint": "How does $|f|$ behave near a pole, and near a removable singularity, as the direction changes?"
         }
       ]
     },
@@ -630,6 +996,27 @@
           "answer": 0,
           "explain": "$f'/f$ has residue $+1$ at each zero and $-1$ at each pole, counted with multiplicity.",
           "hint": "What are the residues of the logarithmic derivative at a zero and at a pole?"
+        },
+        {
+          "type": "numeric",
+          "q": "$f$ is meromorphic on a neighbourhood of the closed unit disk, with no zeros or poles on the unit circle. As $z$ goes once counterclockwise round the circle, $f(z)$ winds round $0$ twice <em>clockwise</em>. Inside the circle $f$ has exactly one zero, a simple one. How many poles does it have inside, counted with multiplicity?",
+          "answer": 3,
+          "tol": 0.001,
+          "explain": "The winding number of the image curve is $-2$ and equals $Z-P$. With $Z=1$ this gives $P=3$.",
+          "hint": "Clockwise turns count as negative."
+        },
+        {
+          "type": "mcq",
+          "q": "$f$ is holomorphic on and inside the unit circle $\\gamma$, taken once counterclockwise. The curve $f\\circ\\gamma$ winds twice round $0$, and does not touch or wind round the point $5$. How many solutions does $f(z)=5$ have inside $\\gamma$?",
+          "choices": [
+            "none",
+            "two",
+            "five",
+            "The argument principle cannot say, because it only counts zeros of $f$."
+          ],
+          "answer": 0,
+          "explain": "Solutions of $f(z)=5$ are zeros of $f-5$, which has no poles inside $\\gamma$. By the argument principle their number is the winding number of $f\\circ\\gamma-5$ round $0$, which is the winding number of $f\\circ\\gamma$ round $5$: here $0$. So $f$ takes the value $0$ twice inside, counted with multiplicity, and never the value $5$.",
+          "hint": "Apply the principle to the function $f-5$."
         }
       ]
     },
@@ -648,6 +1035,27 @@
           "answer": 0,
           "explain": "The strict inequality keeps the winding number of $f+g$ about $0$ equal to that of $f$, so by the argument principle their zero counts match.",
           "hint": "Think about how the dominant term controls the winding number."
+        },
+        {
+          "type": "mcq",
+          "q": "On the circle $|z|=1$ take $f(z)=z$ and $g(z)=z$, so that $|g|=|f|$ there. Is the hypothesis $|g|\\lt|f|$ of Rouché's theorem met, and do $f$ and $f+g$ have the same number of zeros inside?",
+          "choices": [
+            "It is met, and they do.",
+            "It is not met, and they do not.",
+            "It is not met, but they do.",
+            "It is met, but they do not."
+          ],
+          "answer": 2,
+          "explain": "The theorem needs $|g|\\lt|f|$ at every point of the circle, and here there is equality, so it cannot be used with $f$ as the larger function. (With $2z$ as the larger one it can: $|2z-z|=1\\lt2$.) The counts match all the same: $z$ and $2z$ each have one zero inside. With $g(z)=-z$ there is equality too, and $f+g$ is $0$ everywhere, so nothing can be concluded from equality alone.",
+          "hint": "Check the hypothesis first. Then count the zeros of $z$ and $2z$ directly."
+        },
+        {
+          "type": "numeric",
+          "q": "How many solutions does $e^z=4z^3$ have in the disk $|z|\\lt1$, counted with multiplicity?",
+          "answer": 3,
+          "tol": 0.001,
+          "explain": "On $|z|=1$, $|e^z|=e^{\\operatorname{Re}z}\\le e\\lt4=|4z^3|$. By Rouché's theorem $4z^3-e^z$ has as many zeros inside as $4z^3$, which has a zero of order $3$ at $0$.",
+          "hint": "On $|z|=1$, which is larger, $|e^z|$ or $|4z^3|$?"
         }
       ]
     },
@@ -666,6 +1074,36 @@
           "answer": 0,
           "explain": "A nonzero derivative makes the local action an amplitwist (rotation by $\\arg f'$, scaling by $|f'|$), which preserves angles; where $f'=0$ angles are multiplied.",
           "hint": "Conformality is about the local linear part being a nonzero rotation-scaling."
+        },
+        {
+          "type": "multi-select",
+          "q": "At which of these points does the Joukowski map $J(z)=\\tfrac12\\left(z+\\tfrac1z\\right)$ fail to be conformal?",
+          "choices": [
+            "$z=1$",
+            "$z=i$",
+            "$z=-1$",
+            "$z=-i$",
+            "$z=2$"
+          ],
+          "answer": [
+            0,
+            2
+          ],
+          "explain": "$J'(z)=\\tfrac12\\left(1-\\tfrac{1}{z^2}\\right)$ is $0$ exactly when $z^2=1$, that is at $z=\\pm1$. Angles are doubled there, which is how a smooth circle through $1$ gets the sharp edge of the airfoil. At $\\pm i$ the value $J(\\pm i)$ is $0$, but $J'(\\pm i)=1$.",
+          "hint": "Conformality depends on $J'$, not on $J$."
+        },
+        {
+          "type": "mcq",
+          "q": "Is $e^z$ a conformal isomorphism from $\\mathbb{C}$ onto $\\mathbb{C}\\setminus\\{0\\}$?",
+          "choices": [
+            "Yes, because its derivative is never $0$.",
+            "No: it is conformal at every point, but not injective.",
+            "No: it is not conformal at $0$.",
+            "No: it misses some nonzero values."
+          ],
+          "answer": 1,
+          "explain": "$(e^z)'=e^z\\ne0$, so $e^z$ preserves angles at every point, and it takes every nonzero value. But $e^{z+2\\pi i}=e^z$, so it takes each of them infinitely often and has no inverse. Being conformal at every point is a local property; a conformal isomorphism must also be a bijection.",
+          "hint": "Compare $e^z$ and $e^{z+2\\pi i}$."
         }
       ]
     },
@@ -684,6 +1122,27 @@
           "answer": 0,
           "explain": "These Möbius (Blaschke) maps are precisely $\\mathrm{Aut}(\\mathbb{D})$; they preserve the disk and act transitively on it.",
           "hint": "It must fix the disk and be invertible holomorphically."
+        },
+        {
+          "type": "numeric",
+          "q": "An automorphism $\\varphi$ of $\\mathbb{D}$ has $\\varphi(\\tfrac12)=0$, and its formula gives $\\varphi(1)=1$ on the boundary. What is $\\varphi(0)$?",
+          "answer": -0.5,
+          "tol": 0.001,
+          "explain": "$\\varphi(\\tfrac12)=0$ means $a=\\tfrac12$, so $\\varphi(z)=e^{i\\theta}\\dfrac{z-\\frac12}{1-\\frac12z}$. At $z=1$ the fraction is $1$, so $e^{i\\theta}=1$. Then $\\varphi(0)=-\\tfrac12$.",
+          "hint": "Read off $a$ from the zero, then use the boundary value to find $e^{i\\theta}$."
+        },
+        {
+          "type": "mcq",
+          "q": "An automorphism of $\\mathbb{D}$ fixes two different points of $\\mathbb{D}$. What is it?",
+          "choices": [
+            "a rotation about $0$ by some nonzero angle",
+            "There is no such automorphism.",
+            "any map $\\dfrac{z-a}{1-\\bar az}$ with $a\\ne0$",
+            "the identity"
+          ],
+          "answer": 3,
+          "explain": "Move one fixed point to $0$ by an automorphism $\\psi$. Then $\\psi\\varphi\\psi^{-1}$ fixes $0$, so it is a rotation, and it fixes a second point other than $0$, so the rotation is by angle $0$. Hence $\\varphi$ is the identity. A rotation by a nonzero angle fixes only $0$ in $\\mathbb{D}$.",
+          "hint": "Move one of the fixed points to $0$. Which automorphisms fix $0$?"
         }
       ]
     },
@@ -702,6 +1161,37 @@
           "answer": 0,
           "explain": "Local uniform boundedness gives, via Cauchy's estimates, local equicontinuity, and Arzelà–Ascoli yields locally uniformly convergent subsequences.",
           "hint": "A single boundedness hypothesis suffices in the holomorphic world."
+        },
+        {
+          "type": "multi-select",
+          "q": "Which of these families are locally bounded on $\\mathbb{D}$, and so normal by Montel's theorem?",
+          "choices": [
+            "$\\{z^n : n\\ge1\\}$",
+            "$\\{nz : n\\ge1\\}$",
+            "all holomorphic $f\\colon\\mathbb{D}\\to\\mathbb{D}$",
+            "$\\{\\sin(nz) : n\\ge1\\}$",
+            "$\\{1+z+\\cdots+z^n : n\\ge1\\}$"
+          ],
+          "answer": [
+            0,
+            2,
+            4
+          ],
+          "explain": "The first and third are bounded by $1$. For the last, $|1+z+\\cdots+z^n|\\le\\dfrac{1}{1-r}$ when $|z|\\le r\\lt1$: there is a bound on each compact set, although none works on all of $\\mathbb{D}$, and that is enough. $nz$ is unbounded at any $z\\ne0$. $|\\sin(\\tfrac{in}{2})|=\\sinh\\tfrac n2$ is unbounded as $n$ grows.",
+          "hint": "The bound may depend on the compact set, but not on $n$. Try a point such as $\\tfrac i2$."
+        },
+        {
+          "type": "mcq",
+          "q": "On $\\mathbb{R}$ the functions $\\sin(nx)$ are all bounded by $1$, yet no subsequence converges locally uniformly. Why does this not contradict Montel's theorem?",
+          "choices": [
+            "On a neighbourhood of a real point in $\\mathbb{C}$, the functions $\\sin(nz)$ are not uniformly bounded.",
+            "$\\sin(nz)$ is not holomorphic when $n\\gt1$.",
+            "Montel's theorem needs the functions to have no zeros.",
+            "Montel's theorem only applies to finite families."
+          ],
+          "answer": 0,
+          "explain": "Montel's theorem needs a bound on open sets of $\\mathbb{C}$. Off the real axis $|\\sin(n(x+iy))|\\ge\\sinh(n|y|)$, which grows without limit, so the family is not locally bounded near any real point. A bound on the real axis alone gives no control of the derivatives $n\\cos(nx)$.",
+          "hint": "Montel's theorem is about open sets in $\\mathbb{C}$. What is $|\\sin(iny)|$?"
         }
       ]
     },
@@ -720,6 +1210,38 @@
           "answer": 0,
           "explain": "Any such $\\Omega$ is biholomorphic to $\\mathbb{D}$; the plane $\\mathbb{C}$ itself is excluded (otherwise Liouville would be violated).",
           "hint": "Up to conformal equivalence there is essentially one proper simply connected domain."
+        },
+        {
+          "type": "multi-select",
+          "q": "Which of these open sets are conformally equivalent to $\\mathbb{D}$?",
+          "choices": [
+            "$\\mathbb{C}\\setminus\\{0\\}$",
+            "the upper half-plane",
+            "$\\mathbb{C}\\setminus(-\\infty,0]$",
+            "$\\mathbb{C}$",
+            "the annulus $1\\lt|z|\\lt2$",
+            "the open first quadrant"
+          ],
+          "answer": [
+            1,
+            2,
+            5
+          ],
+          "explain": "The half-plane, the slit plane and the quadrant are simply connected and not all of $\\mathbb{C}$, so the theorem applies. $\\mathbb{C}\\setminus\\{0\\}$ and the annulus have a hole. $\\mathbb{C}$ is simply connected, but a holomorphic map from it to $\\mathbb{D}$ is bounded and entire, so constant by Liouville's theorem.",
+          "hint": "Check two things: is it simply connected, and is it all of $\\mathbb{C}$?"
+        },
+        {
+          "type": "mcq",
+          "q": "Let $\\Omega\\ne\\mathbb{C}$ be nonempty, open and simply connected, and fix $z_0\\in\\Omega$. How many conformal isomorphisms $f\\colon\\Omega\\to\\mathbb{D}$ have $f(z_0)=0$?",
+          "choices": [
+            "exactly one",
+            "exactly two, $f$ and $-f$",
+            "none",
+            "one for each rotation of $\\mathbb{D}$"
+          ],
+          "answer": 3,
+          "explain": "If $f_1$ and $f_2$ are two of them, then $f_2\\circ f_1^{-1}$ is an automorphism of $\\mathbb{D}$ that fixes $0$, so it is a rotation $e^{i\\theta}z$. Conversely $e^{i\\theta}f_1$ works for every $\\theta$. Requiring also $f'(z_0)\\gt0$ leaves exactly one.",
+          "hint": "Compare two such maps through $f_2\\circ f_1^{-1}$."
         }
       ]
     },
@@ -738,6 +1260,37 @@
           "answer": 0,
           "explain": "Differentiating the Cauchy–Riemann equations gives $\\Delta u=\\Delta v=0$, and $v$ is the harmonic conjugate of $u$.",
           "hint": "Cross-differentiate the Cauchy–Riemann equations."
+        },
+        {
+          "type": "mcq",
+          "q": "$u(z)=\\log|z|$ is harmonic on $\\mathbb{C}\\setminus\\{0\\}$. Does it have a harmonic conjugate on all of $\\mathbb{C}\\setminus\\{0\\}$?",
+          "choices": [
+            "Yes, because every harmonic function has one.",
+            "Yes: $v(z)=-\\log|z|$.",
+            "No: a conjugate would have to grow by $2\\pi$ round each circle about $0$.",
+            "No, because $u$ is unbounded near $0$."
+          ],
+          "answer": 2,
+          "explain": "Near any point the conjugates of $\\log|z|$ are $\\arg z$ plus a constant. Going once counterclockwise round $0$ increases $\\arg z$ by $2\\pi$, so no single-valued conjugate exists on $\\mathbb{C}\\setminus\\{0\\}$. On a simply connected part, such as $\\mathbb{C}\\setminus(-\\infty,0]$, there is one. Being unbounded is no obstacle: $\\operatorname{Re}\\tfrac1z$ has a conjugate there.",
+          "hint": "Which function has real part $\\log|z|$, and what happens to it round $0$?"
+        },
+        {
+          "type": "multi-select",
+          "q": "Let $f=u+iv$ be holomorphic. Which of these functions are harmonic, whatever $f$ is?",
+          "choices": [
+            "$uv$",
+            "$u^2$",
+            "$u^2-v^2$",
+            "$u^2+v^2$",
+            "$e^u\\cos v$"
+          ],
+          "answer": [
+            0,
+            2,
+            4
+          ],
+          "explain": "$f^2=(u^2-v^2)+2iuv$ and $e^f=e^u\\cos v+ie^u\\sin v$ are holomorphic, so their real and imaginary parts are harmonic. For $f(z)=z$, $u^2=x^2$ has Laplacian $2$ and $u^2+v^2=x^2+y^2$ has Laplacian $4$. The product of two harmonic functions is harmonic only in special cases, such as $u$ and its conjugate $v$.",
+          "hint": "Look for the real or imaginary part of a holomorphic function built from $f$, such as $f^2$ or $e^f$."
         }
       ]
     },
@@ -756,6 +1309,32 @@
           "answer": 0,
           "explain": "The identity theorem makes analytic continuation unique: the zeros of $f-g$ accumulate in the domain, forcing $f\\equiv g$.",
           "hint": "Accumulating zeros of a holomorphic function are very restrictive."
+        },
+        {
+          "type": "mcq",
+          "q": "Start at $z=1$ with the branch of $\\log z$ that is $0$ there. Continue it twice <em>clockwise</em> round $0$, back to $1$. What value do you arrive with?",
+          "choices": [
+            "$0$",
+            "$-4\\pi i$",
+            "$4\\pi i$",
+            "$-2\\pi i$"
+          ],
+          "answer": 1,
+          "explain": "Each counterclockwise loop round $0$ adds $2\\pi i$ to $\\log z$, so each clockwise loop subtracts it, and two of them give $-4\\pi i$. The continuation along a path is unique, but different paths to the same point can give different values.",
+          "hint": "$\\log z=\\log|z|+i\\arg z$. How does $\\arg z$ change?"
+        },
+        {
+          "type": "mcq",
+          "q": "$\\sin(\\pi/z)$ is holomorphic on $\\mathbb{C}\\setminus\\{0\\}$ and is $0$ at $z=1,\\tfrac12,\\tfrac13,\\dots$, but it is not the zero function. Why does this not contradict the identity theorem?",
+          "choices": [
+            "The points $1,\\tfrac12,\\tfrac13,\\dots$ accumulate only at $0$, which is not in the domain.",
+            "The points $1,\\tfrac12,\\tfrac13,\\dots$ do not accumulate anywhere.",
+            "The identity theorem needs agreement on an open set.",
+            "$\\mathbb{C}\\setminus\\{0\\}$ is not connected."
+          ],
+          "answer": 0,
+          "explain": "The identity theorem needs the points of agreement to accumulate at a point <em>of the domain</em>. Here they accumulate at $0$, where the function has an essential singularity. If a function holomorphic near $0$ vanished at all these points, it would be $0$.",
+          "hint": "Where do the zeros accumulate, and is that point in the domain?"
         }
       ]
     },
