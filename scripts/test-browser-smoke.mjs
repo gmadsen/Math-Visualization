@@ -173,7 +173,7 @@ const PAGES = [
     interact: [
       { widget: 'w-rigid', drag: '#w-rigid-board [aria-label^="G ="]', by: [60, -60], verify: rigidState({ shown: false, says: 'your guess' }) },
       { widget: 'w-rigid', click: '#w-rigid-check', verify: rigidState({ shown: true, says: 'Not equal' }) },
-      { widget: 'w-rigid', drag: '#w-rigid-board [aria-label^="G ="]', to: '#w-rigid-board .mv-answer', verify: rigidState({ shown: true, says: 'Equal: ' }) },
+      { widget: 'w-rigid', drag: '#w-rigid-board [aria-label^="G ="]', to: '#w-rigid-board [data-mark=D2]', verify: rigidState({ shown: true, says: 'Equal: ' }) },
       { widget: 'w-rigid', drag: '#w-rigid-board [aria-label^="A′ ="]', by: [30, 40], verify: rigidState({ shown: true, says: 'Not equal' }) },
       { widget: 'w-rigid', drag: '#w-rigid-board [aria-label^="B′ ="]', to: '#w-rigid-board [aria-label^="A′ ="]', verify: rigidState({ shown: false, map: false, says: 'same point' }) },
       { widget: 'w-rigid', keys: '#w-rigid-board [aria-label^="B′ ="]', press: Array(8).fill('ArrowRight'), verify: rigidState({ shown: true, says: 'Not equal' }) },
@@ -489,7 +489,7 @@ function rigidState({ shown, map = true, G, says, themes } = {}) {
   return async (w) => {
     const drawn = (await w.locator('.mv-board .mv-label').evaluateAll((ls) => ls.filter((l) => l.getClientRects().length && getComputedStyle(l).visibility !== 'hidden').map((l) => l.textContent)));
     assert(drawn.some((t) => t.includes('D′')) === shown, `w-rigid: D′ is ${shown ? 'not ' : ''}drawn (${drawn})`);
-    const grid = await w.locator('.mv-board .mv-grid-re').evaluateAll((ps) => ps.map((p) => (p.getAttribute('d') || '').length > 0));
+    const grid = await w.locator('.mv-board [data-stroke^=re]').evaluateAll((ps) => ps.map((p) => (p.getAttribute('d') || '').length > 0));
     assert(grid.length === 2 && grid[0] && grid[1] === map, `w-rigid: grids drawn: ${grid}`);
     const readout = await w.locator('#w-rigid-out').textContent();
     if (says) assert(readout.includes(says), `w-rigid: the readout does not say "${says}": ${readout.slice(0, 160)}`);
