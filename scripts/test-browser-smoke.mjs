@@ -149,6 +149,27 @@ const PAGES = [
     ],
   },
   {
+    // Representation theory. Plane figures of js/figures/representation-planes.mjs: points, tapped tables and diagrams, buttons, sliders.
+    page: 'representation-theory.html',
+    interact: [
+      { widget: 'w-rep-homomorphism', range: '#re-t' },
+      { widget: 'w-letters', drag: '#w-letters-board [data-key="x1"]', by: [0, 33] },
+      { widget: 'w-maschke', click: '#ma-g [data-v="shear"]' },
+      { widget: 'w-schur', drag: '#w-schur-board [data-key="a"]', by: [24, 24] },
+      { widget: 'w-rep-orthogonality', keys: '#w-rep-orthogonality-board [data-key="x1"]', press: ['ArrowUp'], verify: goalState('open') },
+      { widget: 'w-tensor', keys: '#w-tensor-board [data-key="a"]', press: ['ArrowUp'], verify: goalState('open') },
+      { widget: 'w-chartbl', click: '#w-chartbl-board [data-key="c0"]', verify: goalState('open') },
+      { widget: 'w-decomp', keys: '#w-decomp-board [data-key="x2"]', press: ['ArrowDown'], verify: goalState('open') },
+      { widget: 'w-orbit', click: '#w-orbit-board [data-key="k2"]', verify: goalState('met') },
+      { widget: 'w-reg', range: '#sq-1' },
+      { widget: 'w-ind', click: '#in-h [data-v="three"]' },
+      { widget: 'w-young', click: '#w-young-board [data-key="1,1"]', verify: goalState('met') },
+      { widget: 'w-hw', range: '#hw-l' },
+      { widget: 'w-sl2t', range: '#cg-n' },
+      { widget: 'w-pw', range: '#pw-k' },
+    ],
+  },
+  {
     // Elliptic curves. Plane figures of js/figures/elliptic-planes.mjs: points that run along a curve, buttons, sliders.
     page: 'elliptic-curves.html',
     interact: [
