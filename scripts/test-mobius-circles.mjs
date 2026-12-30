@@ -62,6 +62,19 @@ test('w-sphere: N catches A and B from 4 degrees, a step leaves it, and the ends
   assert.equal(S.turned({ ...S.START, a: 356 }, 'b', 2).b, S.START.b);
 });
 
+test('the button takes the plane through N from everywhere, by its nearer end, and keeps the two ends apart', () => {
+  assert.deepEqual(S.throughN(S.START), { ...S.START, b: 90 });
+  assert.deepEqual(S.throughN({ ...S.START, a: 95 }), { ...S.START, a: 90 });
+  assert.deepEqual(S.throughN({ ...S.START, a: 85 }), { ...S.START, a: 90 });
+  assert.deepEqual(S.throughN({ ...S.START, a: 95, b: 85 }), { ...S.START, a: 98, b: 90 });
+  for (let a = 0; a < 360; a++) for (let b = 0; b < 360; b++) {
+    const gap = Math.abs(a - b);
+    if (Math.min(gap, 360 - gap) < S.APART) continue;
+    const t = S.throughN({ ...S.START, a, b }), now = Math.abs(t.a - t.b);
+    assert.ok(S.isLine(t) && Math.min(now, 360 - now) >= S.APART, `${a}, ${b}`);
+  }
+});
+
 test('w-sphere: what is drawn in space stays on the ground drawn, and is finite', () => {
   for (const s of CUTS) for (const c of [0, 45, 180]) {
     const { curves, dots, faces } = S.solid({ ...s, c });

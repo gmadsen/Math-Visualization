@@ -59,6 +59,13 @@ export function turned(s, which, deg) {
   return Math.min(gap, 360 - gap) < APART ? s : { ...s, [which]: v };
 }
 
+/** The state with the plane taken through N: its nearer end goes there, and the other gives way if they would be too close. @param {State} s @returns {State} */
+export function throughN(s) {
+  const off = (/** @type {number} */ v) => ((v - POLE + 540) % 360) - 180, [end, other] = Math.abs(off(s.a)) < Math.abs(off(s.b)) ? /** @type {const} */ (['a', 'b']) : /** @type {const} */ (['b', 'a']);
+  const o = off(s[other]);
+  return { ...s, [end]: POLE, [other]: Math.abs(o) < APART ? POLE + (o < 0 ? -APART : APART) : s[other] };
+}
+
 /** What is true now, in TeX. @param {State} s */
 export function readoutTeX(s) {
   const { A, B, C } = shadowCircle(s), p = onSection(s, s.c), z = shadow(p);

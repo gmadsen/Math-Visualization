@@ -202,6 +202,9 @@ const PAGES = [
       { widget: 'w-sphere', drag: '#w-sphere-board [data-mark=B]', to: '#w-sphere-board [data-mark=N]', verify: stageShows('goes through N. Its shadow is the line Rez=-0.7', { themes: true, names: ['A', 'N'] }) },
       { widget: 'w-sphere', click: '#w-sphere-reset', verify: stageShows('centre 0.52 and radius 1.22') },
       { widget: 'w-sphere', range: '#w-sphere-follow', verify: stageShows('The point C casts') },
+      { widget: 'w-sphere', keys: '#w-sphere-board [data-mark=A]', press: Array(21).fill('ArrowRight'), verify: stageShows('misses N') },
+      { widget: 'w-sphere', click: '#w-sphere-pole', verify: stageShows('goes through N') },
+      { widget: 'w-sphere', click: '#w-sphere-reset', verify: stageShows('centre 0.52 and radius 1.22') },
       { widget: 'w-sphere', turn: '#w-sphere-stage canvas', verify: stageShows('centre 0.52 and radius 1.22') },
       // 1/z: a wrong guess about the circle through 0, then the radius on either side of the change.
       { widget: 'w-invert', select: '#w-invert-guess', value: 'beside', verify: figureSays('What is the image') },
