@@ -14,7 +14,7 @@
             "$\\mathrm{NegBin}\\!\\left(k,\\,1/(2N)\\right)$"
           ],
           "answer": 0,
-          "explain": "Each of the $2N$ offspring picks a parent uniformly from the $2N$ alleles of the previous generation. So the count of <em>A</em>-offspring is a sum of $2N$ i.i.d.\\ Bernoulli$(k/(2N))$ variables — exactly $\\mathrm{Binomial}(2N, k/(2N))$.",
+          "explain": "Each of the $2N$ offspring picks a parent uniformly from the $2N$ alleles of the previous generation. So the count of <em>A</em>-offspring is a sum of $2N$ i.i.d. Bernoulli$(k/(2N))$ variables — exactly $\\mathrm{Binomial}(2N, k/(2N))$.",
           "hint": "Count the number of offspring that inherit the focal allele; each offspring picks a parent independently with probability proportional to the current frequency."
         },
         {
@@ -75,7 +75,7 @@
           ],
           "answer": 2,
           "hint": "What fraction of death/birth pairs actually change the count?",
-          "explain": "Step 2 onward is fine in its own right, but step 3 is wrong. The pair of <em>types</em> is NOT uniform on $\\{A,a\\}^2$ — it depends on the current count $k$. When the chosen pair has the same type (both A or both a), $X_n$ doesn't change. The change-probability is $k(2N-k)/(2N)^2$ in each direction, so with probability $1 - 2k(2N-k)/(2N)^2$ the chain stays put. The Moran chain is a <em>lazy</em> symmetric random walk."
+          "explain": "Steps 1 and 2 are fine, but step 3 is wrong. The pair of <em>types</em> is NOT uniform on $\\{A,a\\}^2$ — it depends on the current count $k$. When the chosen pair has the same type (both A or both a), $X_n$ doesn't change. The change-probability is $k(2N-k)/(2N)^2$ in each direction, so with probability $1 - 2k(2N-k)/(2N)^2$ the chain stays put. The Moran chain is a <em>lazy</em> symmetric random walk."
         }
       ]
     },
@@ -218,7 +218,7 @@
             "Linearization at the barycentre gives purely imaginary eigenvalues."
           ],
           "answer": [0, 1, 3],
-          "explain": "Yes to (a), (b), (d): the antisymmetric payoff matrix yields conserved $H$, the barycentre is the unique interior fixed point with eigenvalues $\\pm i/\\sqrt{3}$. But (c) is false — the conservation law forces closed orbits, NOT inward spiral. Adding any payoff asymmetry breaks the conservation and can produce either an inward (ESS) or outward (heteroclinic boundary cycle) spiral.",
+          "explain": "The antisymmetric payoff matrix yields conserved $H$, the barycentre is the unique interior fixed point with eigenvalues $\\pm i/\\sqrt{3}$. But the barycentre is not an attractor — the conservation law forces closed orbits, NOT inward spiral. Adding any payoff asymmetry breaks the conservation and can produce either an inward (ESS) or outward (heteroclinic boundary cycle) spiral.",
           "hint": "Conservation laws and asymptotic stability are incompatible — if $H$ is conserved, no orbit can approach a fixed point."
         },
         {

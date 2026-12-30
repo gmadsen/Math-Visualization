@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://math-vis.local/widgets/approx-curves/schema.json",
+  "title": "approx-curves widget params",
+  "description": "Four charts about approximation by polynomials. A figure module (js/figures/approx-curves.mjs, on JSXGraph): the build draws its static form, the module makes it live. The mathematics and the goals live in js/figures/approx-curves-scene.mjs, not in params.",
+  "meta": {
+    "family": "figure-module",
+    "dimension": "2d",
+    "gesture": "drag",
+    "role": "exploratory"
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "widgetId",
+    "mode",
+    "title",
+    "hint"
+  ],
+  "properties": {
+    "widgetId": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+      "description": "DOM id on the outer `<div class=\"widget\">`; the other ids are derived from it (`<id>-board`, `<id>-reset`, `<id>-teach`, `<id>-out`, and one per slider or button)."
+    },
+    "mode": {
+      "enum": [
+        "coins",
+        "interpolate",
+        "nodes",
+        "line"
+      ],
+      "description": "coins: Bernstein's polynomials of a function with a corner. interpolate: the polynomial through values of Runge's function, with nodes that move towards the ends. nodes: the zeros of a cubic that should stay small. line: the line closest to the square root. Each has three goals, one of them impossible."
+    },
+    "title": {
+      "type": "string",
+      "description": "Widget title (plain text; escaped)."
+    },
+    "hint": {
+      "type": "string",
+      "description": "What the reader can do with the live figure, with $…$ maths. The static form shows its own note instead."
+    }
+  }
+}
