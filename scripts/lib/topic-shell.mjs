@@ -36,7 +36,7 @@ import { parseTours } from '../build-tours-data.mjs';
 import { SITE_BAR } from './site-nav.mjs';
 
 // Macros every topic page defines. A topic's `katexMacros` adds to these
-// (and wins on a name clash). scripts/validate-katex.mjs resolves page prose
+// (and wins on a name clash); js/quiz.js typesets quizzes with them too. scripts/validate-katex.mjs resolves page prose
 // against the same merged set.
 export const KATEX_MACROS = {
   '\\Spec': '\\operatorname{Spec}',
@@ -45,6 +45,9 @@ export const KATEX_MACROS = {
   '\\tr': '\\operatorname{tr}',
   '\\ad': '\\operatorname{ad}',
   '\\ind': '\\operatorname{ind}',
+  // KaTeX draws these as the Fraktur ℜ and ℑ; the notebook writes Re and Im.
+  '\\Re': '\\operatorname{Re}',
+  '\\Im': '\\operatorname{Im}',
 };
 
 export function topicMacros(doc) {

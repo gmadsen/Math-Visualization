@@ -146,8 +146,6 @@ Candidate uses, by engine. They are inputs to a page's rework (§ "Design-langua
 
 ## Deferred review items
 
-- **KaTeX macro-loader expansion.** Notation reviewer flagged `\Re`, `\vol`, `\End` as candidates that just crossed the threshold where defining once in the loader pays off. Currently rendering correctly via `\mathrm{...}` so cosmetic, not a bug.
-
 Quiz items from PR #36 / #37 review (type-variety, hint coverage, trivia rewrites, blurb undercoverage) are deferred per "Out of scope".
 
 ## Out of scope
