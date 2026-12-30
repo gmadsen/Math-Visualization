@@ -581,12 +581,20 @@ const PAGES = [
     quiz: 'gtf-basics',
   },
   {
-    // Number theory. inline-code-cell (Web Worker sandbox) and the
-    // modular-arithmetic-clock engine.
+    // p-adic numbers. Plane figures of js/figures/padic-planes.mjs, and an inline-code-cell (Web Worker sandbox).
     page: 'p-adic-numbers.html',
     interact: [
+      { widget: 'w-near', drag: '#w-near-board [data-key="y"]', by: [62, 0] },
+      { widget: 'w-ratio', range: '#ra-2' },
+      { widget: 'w-triangle', drag: '#w-triangle-board [data-key="y"]', by: [60, 20] },
+      { widget: 'w-balls', click: '#ba-r [data-v="1"]' },
+      { widget: 'w-digits', click: '#w-digits-board [data-key="d0"]' },
+      { widget: 'w-tower', drag: '#w-tower-board [data-key="x1"]', by: [180, 0] },
+      { widget: 'w-lift', range: '#li-c' },
       { widget: 'w-hensel-sandbox', code: '6*7', expect: '⇒ 42' },
-      { widget: 'w-padic-mult-clock', range: 'input[type=range]' },
+      { widget: 'w-padic-newton', drag: '#w-padic-newton-board [data-key="a0"]', by: [0, -60] },
+      { widget: 'w-padic-ram', click: '#va-d [data-v="3"]' },
+      { widget: 'w-places', drag: '#w-places-board [data-key="(a, b)"]', by: [80, 0] },
     ],
   },
   {

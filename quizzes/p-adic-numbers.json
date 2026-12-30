@@ -5,71 +5,66 @@
       "title": "p-adic norm and completion",
       "questions": [
         {
+          "type": "numeric",
+          "q": "Compute $|50|_5$.",
+          "answer": 0.04,
+          "tol": 0.000001,
+          "explain": "$50=2\\cdot5^2$, so $|50|_5=5^{-2}=\\frac1{25}$."
+        },
+        {
           "type": "mcq",
-          "q": "For the $7$-adic absolute value, which statement is correct?",
+          "q": "Which of these numbers has the largest $2$-adic absolute value?",
           "choices": [
-            "$|7|_7 = 7$",
-            "$|7|_7 = 1$",
-            "$|7|_7 = 1/7$",
-            "$|7|_7 = 0$"
+            "$1024$",
+            "$7$",
+            "$\\frac38$",
+            "$100$"
           ],
           "answer": 2,
-          "explain": "$v_7(7)=1$, so $|7|_7 = 7^{-1} = 1/7$. Divisibility by $p$ makes a number $p$-adically small."
-        },
-        {
-          "type": "numeric",
-          "q": "Compute $|98/3|_7$.",
-          "answer": 0.02040816326530612,
-          "tol": 0.000001,
-          "explain": "$98 = 2 \\cdot 7^2$ so $v_7(98)=2$ and $v_7(3)=0$. Thus $v_7(98/3)=2$ and $|98/3|_7 = 7^{-2} = 1/49 \\approx 0.020408$."
+          "explain": "$|\\frac38|_2=8$. The others are $\\frac1{1024}$, $1$ and $\\frac14$."
         },
         {
           "type": "mcq",
-          "q": "Which inequality is the defining ultrametric property of $|\\cdot|_p$?",
+          "q": "Which series converges in $\\mathbb Q_3$?",
           "choices": [
-            "$|x+y|_p \\le |x|_p + |y|_p$",
-            "$|x+y|_p \\le \\max(|x|_p,|y|_p)$",
-            "$|x+y|_p \\ge \\max(|x|_p,|y|_p)$",
-            "$|xy|_p = |x|_p + |y|_p$"
+            "$\\sum6^n$",
+            "$\\sum\\frac1n$",
+            "$\\sum2^n$",
+            "$\\sum\\frac1{3^n}$"
           ],
-          "answer": 1,
-          "explain": "Non-Archimedean absolute values satisfy the strong triangle inequality $|x+y|_p\\le\\max(|x|_p,|y|_p)$, which is strictly stronger than the usual triangle inequality."
+          "answer": 0,
+          "explain": "$|6^n|_3=3^{-n}$ goes to $0$. The terms of the other series do not go to $0$ in $\\mathbb Q_3$."
         }
       ],
       "hard": [
         {
           "type": "numeric",
-          "q": "Compute $|2^{10} \\cdot 3^5 / 5^3|_2$. Express your answer as a fraction; enter the decimal value.",
-          "answer": 0.0009765625,
-          "tol": 1e-9,
-          "hint": "Read off the 2-adic valuation from the prime factorization.",
-          "explain": "$v_2(2^{10}\\cdot 3^5/5^3)=10$, so $|2^{10}\\cdot 3^5/5^3|_2 = 2^{-10} = 1/1024 \\approx 0.000976563$."
+          "q": "The fraction $x\\gt0$ has $|x|_2=\\frac14$, $|x|_3=9$ and $|x|_p=1$ for all other primes. What is $\\frac1x$?",
+          "answer": 2.25,
+          "tol": 0.000001,
+          "explain": "$x=2^2\\cdot3^{-2}=\\frac49$. By the product formula $|x|=\\frac1{\\frac14\\cdot9}=\\frac49$ too.",
+          "hint": "Which power of each prime is in $x$?"
+        },
+        {
+          "type": "numeric",
+          "q": "What is the limit of $1+5+25+125+\\cdots$ in $\\mathbb Q_5$?",
+          "answer": -0.25,
+          "tol": 0.000001,
+          "explain": "$|5|_5\\lt1$, so the limit is $\\frac1{1-5}=-\\frac14$.",
+          "hint": "It is a geometric series."
         },
         {
           "type": "mcq",
-          "q": "Ostrowski's theorem classifies all non-trivial absolute values on $\\mathbb{Q}$. Which statement is correct?",
+          "q": "An absolute value on $\\mathbb Q$ has $|2|=\\frac12$ and $|3|=1$. What do we know?",
           "choices": [
-            "There are infinitely many inequivalent non-Archimedean absolute values and exactly one Archimedean one (up to equivalence)",
-            "Every absolute value on $\\mathbb{Q}$ is equivalent to either the usual absolute value $|\\cdot|_\\infty$ or a $p$-adic absolute value $|\\cdot|_p$ for some prime $p$",
-            "The only absolute values on $\\mathbb{Q}$ are the $p$-adic ones; the real absolute value is not an absolute value",
-            "There exist absolute values on $\\mathbb{Q}$ not equivalent to any $|\\cdot|_p$ or $|\\cdot|_\\infty$"
-          ],
-          "answer": 1,
-          "hint": "Ostrowski classifies all $|\\cdot|$ on $\\mathbb{Q}$ up to equivalence.",
-          "explain": "Ostrowski's theorem: every non-trivial absolute value on $\\mathbb{Q}$ is equivalent to $|\\cdot|_\\infty$ (Archimedean) or to $|\\cdot|_p$ for a unique prime $p$ (non-Archimedean). These exhaust all possibilities."
-        },
-        {
-          "type": "mcq",
-          "q": "The $p$-adic completion $\\mathbb{Q}_p$ of $\\mathbb{Q}$ is constructed via Cauchy sequences. Which of the following is the correct ordering of the construction steps?",
-          "choices": [
-            "Define $|\\cdot|_p$ on $\\mathbb{Q}$ → form all Cauchy sequences → quotient by null sequences → verify field axioms",
-            "Form all Cauchy sequences → define $|\\cdot|_p$ on them → quotient by sequences converging to $1$ → extend multiplication",
-            "Quotient $\\mathbb{Z}$ by $(p^n)$ for each $n$ → take inverse limit $\\varprojlim \\mathbb{Z}/p^n\\mathbb{Z}$ → this gives $\\mathbb{Q}_p$ directly",
-            "Both (a) and (c) are valid constructions yielding isomorphic completions"
+            "It is a power of the usual absolute value.",
+            "It is the trivial absolute value.",
+            "There are many such absolute values.",
+            "It is $|\\cdot|_2$."
           ],
           "answer": 3,
-          "hint": "Analytic Cauchy and inverse-limit routes both succeed.",
-          "explain": "Step (a) is the standard analytic completion: define the norm, take Cauchy sequences, quotient by null sequences, check the result is a field. Step (c) is the profinite / inverse-limit construction, which yields $\\mathbb{Z}_p$; inverting $p$ then gives $\\mathbb{Q}_p$. Both routes produce canonically isomorphic objects."
+          "explain": "By Ostrowski's theorem it is a power of the usual one or of some $|\\cdot|_p$. Only for $p=2$ the number $2$ is smaller than $1$, and the exponent is $1$ because $|2|=\\frac12$.",
+          "hint": "Go through the list in Ostrowski's theorem."
         }
       ]
     },
@@ -77,71 +72,71 @@
       "title": "Ultrametric topology",
       "questions": [
         {
-          "type": "mcq",
-          "q": "In an ultrametric space, which statement is true about any two closed balls $B_1, B_2$?",
-          "choices": [
-            "They always intersect",
-            "They are either disjoint or one contains the other",
-            "They always have equal radius",
-            "Their union is always a ball"
-          ],
-          "answer": 1,
-          "explain": "Because every point inside a ball is its center, two balls with a common point must be the same ball of radius $\\max(r_1,r_2)$ — so any two balls are either disjoint or nested."
-        },
-        {
-          "type": "mcq",
-          "q": "If $|x|_p = 3$ and $|y|_p = 5$ (hypothetical values), what is $|x+y|_p$?",
-          "choices": [
-            "$8$, by the triangle inequality",
-            "$5$, by the ultrametric equality when norms differ",
-            "$\\max(3,5)=5$ only as an upper bound; could be anything in $[0,5]$",
-            "Cannot be determined without more data"
-          ],
-          "answer": 1,
-          "explain": "When $|x|_p \\ne |y|_p$, the ultrametric inequality becomes an equality: $|x+y|_p = \\max(|x|_p,|y|_p)$. This is the 'isoceles triangle' principle."
-        },
-        {
           "type": "numeric",
-          "q": "How many connected components does $\\mathbb{Q}_p$ have as a topological space? (Answer with the cardinality of singletons per point, i.e. $1$ per point means totally disconnected — here give the size of the connected component of any fixed point.)",
-          "answer": 1,
+          "q": "In $\\mathbb Q_7$ let $|x|_7=7$ and $|y|_7=1$. What is $|x+y|_7$?",
+          "answer": 7,
           "tol": 0.000001,
-          "explain": "$\\mathbb{Q}_p$ is totally disconnected: the only connected subsets are singletons. So each point is its own connected component, of size $1$."
+          "explain": "The two absolute values are different, so $|x+y|_7$ is their maximum."
+        },
+        {
+          "type": "mcq",
+          "q": "Two balls in $\\mathbb Q_p$ have the same radius and a common point. What follows?",
+          "choices": [
+            "They have exactly one common point.",
+            "They are equal.",
+            "They have the same centre and no other centre.",
+            "Nothing more."
+          ],
+          "answer": 1,
+          "explain": "The common point is a centre of both balls."
+        },
+        {
+          "type": "mcq",
+          "q": "Which three numbers can be the sides of a triangle in $\\mathbb Q_2$?",
+          "choices": [
+            "$1,\\ \\frac12,\\ \\frac14$",
+            "$1,\\ 1,\\ \\frac14$",
+            "$1,\\ \\frac12,\\ \\frac12$",
+            "$2,\\ 1,\\ \\frac12$"
+          ],
+          "answer": 1,
+          "explain": "The two longest sides must be equal."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "In an ultrametric space every open ball is also closed. Which chain of reasoning correctly establishes this?",
+          "q": "How many of the balls of radius $\\frac1{25}$ in $\\mathbb Z_5$ lie in the ball of radius $\\frac15$ around $3$?",
           "choices": [
-            "The complement of $B(a,r)=\\{x:|x-a|_p < r\\}$ is open: for any $y\\notin B(a,r)$ the ball $B(y,|y-a|_p)$ is disjoint from $B(a,r)$ by the nesting property, so the complement is a union of open balls",
-            "Open balls are closed because $\\mathbb{Q}_p$ is compact",
-            "The boundary of every ball is empty since there are no points with $|x-a|_p = r$ for most values of $r$, so open and closed balls coincide trivially for all $r$",
-            "Both (a) and (c) together give the correct argument"
+            "$1$",
+            "$25$",
+            "$3$",
+            "$5$"
           ],
           "answer": 3,
-          "hint": "Nesting makes complements open; discrete radii trivialize boundary spheres.",
-          "explain": "Both parts contribute. (a): the nesting/disjointness of ultrametric balls makes the complement a union of open balls, hence open — so $B(a,r)$ is closed. (c): the $p$-adic norm takes values in $\\{p^n:n\\in\\mathbb{Z}\\}\\cup\\{0\\}$, so for $r$ not a power of $p$ the 'sphere' $\\{|x-a|_p=r\\}$ is empty and the open and closed balls of that radius coincide trivially. Both observations together explain clopen-ness for all radii."
+          "explain": "The numbers $x=3$ mod $5$ have five different remainders mod $25$: $3,8,13,18,23$.",
+          "hint": "Which remainders mod $25$ are $3$ mod $5$?"
         },
         {
           "type": "mcq",
-          "q": "Which of the following is a counterexample showing that the usual real-analysis fact 'a Cauchy sequence converges iff it is bounded' does NOT characterize $\\mathbb{Q}_p$-Cauchy sequences in a new way?",
+          "q": "Why is there no path in $\\mathbb Q_p$ from $0$ to $1$?",
           "choices": [
-            "In $\\mathbb{Q}_p$ the sequence $a_n = p^n$ is bounded ($|a_n|_p = p^{-n}\\to 0$) and Cauchy, converging to $0$",
-            "In $\\mathbb{Q}_p$ every bounded sequence is Cauchy, unlike in $\\mathbb{R}$",
-            "The sequence $a_n = n$ is Cauchy in $\\mathbb{Q}_p$ but unbounded in the usual sense, showing $p$-adic and real boundedness diverge",
-            "No counterexample exists; bounded iff Cauchy holds in $\\mathbb{Q}_p$ too"
+            "Because the ball of radius $\\frac1p$ around $0$ is open and closed, and $1$ is not in it",
+            "Because $\\mathbb Q_p$ is not complete",
+            "Because $0$ and $1$ have the distance $1$",
+            "Because $\\mathbb Q_p$ is countable"
           ],
           "answer": 0,
-          "hint": "$p$-adic size inverts intuition — $p^n$ is tiny.",
-          "explain": "$a_n=p^n$ satisfies $|a_n|_p=p^{-n}\\to 0$, so it is $p$-adically small (hence Cauchy with limit $0$), even though $p^n\\to\\infty$ in the real sense. This illustrates how $p$-adic 'size' inverts the real intuition of large powers of $p$ being large numbers."
+          "explain": "The image of a path is connected. But this ball and its complement cut it into two open parts.",
+          "hint": "What do we know about connected sets here?"
         },
         {
           "type": "numeric",
-          "q": "In $\\mathbb{Z}_5$, the open ball $B(0,1)=\\{x\\in\\mathbb{Z}_5:|x|_5<1\\}$ equals $5\\mathbb{Z}_5$. As an additive group, $\\mathbb{Z}_5/5\\mathbb{Z}_5\\cong\\mathbb{Z}/5\\mathbb{Z}$. How many cosets does $5\\mathbb{Z}_5$ have in $\\mathbb{Z}_5$?",
+          "q": "What is the largest number of points in $\\mathbb Q_5$ that all have the same distance from each other?",
           "answer": 5,
           "tol": 0.000001,
-          "hint": "The quotient is $\\mathbb{Z}/5$.",
-          "explain": "$\\mathbb{Z}_5/5\\mathbb{Z}_5\\cong\\mathbb{Z}/5\\mathbb{Z}$ has order $5$, so there are exactly $5$ cosets. These correspond to the $5$ possible first digits $\\{0,1,2,3,4\\}$ of a $5$-adic integer."
+          "explain": "We can multiply by a power of $5$ and shift, so that the distance is $1$ and all points are in $\\mathbb Z_5$. Then they need different remainders mod $5$, and there are five of them.",
+          "hint": "Take the distance $1$ and points in $\\mathbb Z_5$."
         }
       ]
     },
@@ -149,71 +144,71 @@
       "title": "p-adic expansions and topology",
       "questions": [
         {
+          "type": "numeric",
+          "q": "What is the first digit $a_0$ of $-7$ in $\\mathbb Z_5$?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "$-7=3$ mod $5$."
+        },
+        {
           "type": "mcq",
-          "q": "In $\\mathbb{Z}_5$, the expansion of $-1$ is:",
+          "q": "What is $1+2\\cdot3+2\\cdot3^2+2\\cdot3^3+\\cdots$ in $\\mathbb Z_3$?",
           "choices": [
-            "$-1 = -1$, terminating",
-            "$-1 = 4 + 4\\cdot 5 + 4\\cdot 5^2 + \\cdots$",
-            "$-1 = 1 + 5 + 5^2 + \\cdots$",
-            "$-1$ does not lie in $\\mathbb{Z}_5$"
+            "$-1$",
+            "$-2$",
+            "$\\frac12$",
+            "It diverges."
           ],
           "answer": 1,
-          "explain": "Using the geometric series identity $(p-1)\\sum_{i\\ge 0} p^i = -1$ in $|\\cdot|_p$: with $p=5$, $4(1+5+5^2+\\cdots) = -1$ in $\\mathbb{Z}_5$."
-        },
-        {
-          "type": "numeric",
-          "q": "What is the first digit $a_0$ in the $3$-adic expansion of $7$ (i.e. $7 \\bmod 3$)?",
-          "answer": 1,
-          "tol": 0.000001,
-          "explain": "$7 = 1 + 2\\cdot 3 + 0\\cdot 3^2 + \\cdots$, so $a_0 = 7 \\bmod 3 = 1$."
+          "explain": "$2+2\\cdot3+2\\cdot3^2+\\cdots=-1$, and here the first digit is smaller by $1$."
         },
         {
           "type": "mcq",
-          "q": "Two elements $x,y \\in \\mathbb{Z}_p$ satisfy $|x-y|_p = p^{-n}$ precisely when:",
+          "q": "Which of these numbers is not in $\\mathbb Z_5$?",
           "choices": [
-            "their first $n$ digits agree and the $n$th disagrees",
-            "$x$ and $y$ are congruent mod $p^n$ but differ mod $p^{n+1}$",
-            "both (a) and (b)",
-            "they agree only on $a_0$"
+            "$\\frac{10}3$",
+            "$-\\frac14$",
+            "$\\frac7{15}$",
+            "$\\frac{25}{10}$"
           ],
           "answer": 2,
-          "explain": "Digits agreeing through index $n-1$ is exactly the condition $x\\equiv y\\pmod{p^n}$, and disagreeing at index $n$ means $x\\not\\equiv y\\pmod{p^{n+1}}$. Both descriptions are equivalent."
+          "explain": "$15$ is divisible by $5$ and $7$ is not. $\\frac{25}{10}=\\frac52$ has no factor $5$ in the denominator."
         }
       ],
       "hard": [
         {
           "type": "numeric",
-          "q": "Find the $5$-adic expansion digit $a_1$ of $-7$ in $\\mathbb{Z}_5$, i.e. the coefficient of $5^1$ in the expansion $-7 = a_0 + a_1\\cdot 5 + a_2\\cdot 5^2 + \\cdots$ with each $a_i\\in\\{0,1,2,3,4\\}$.",
-          "answer": 3,
+          "q": "The digits of $\\frac13$ in $\\mathbb Z_5$ begin with $a_0$, $a_1$. What is $a_0+5a_1$, that is, the remainder of $\\frac13$ mod $25$?",
+          "answer": 17,
           "tol": 0.000001,
-          "hint": "Peel off $a_0$, divide by 5, read the new mod-5 residue.",
-          "explain": "$-7\\bmod 5 = -7+10 = 3$, so $a_0=3$. Then $(-7-3)/5 = -10/5 = -2$. Now $-2\\bmod 5 = 3$, so $a_1=3$. Check: $3 + 3\\cdot 5 = 18$, and $-7\\equiv 18\\pmod{25}$ since $18+7=25$. Confirmed $a_1=3$."
+          "explain": "$3\\cdot17=51=1$ mod $25$. So $a_0=2$ and $a_1=3$.",
+          "hint": "Solve $3x=1$ mod $25$."
         },
         {
           "type": "mcq",
-          "q": "A rational number $r\\in\\mathbb{Q}$ has an eventually periodic $p$-adic expansion. Which statement correctly characterises when the expansion is purely periodic (periodic from digit $a_0$)?",
+          "q": "Is there an $x\\in\\mathbb Z_3$ with $x=2$ mod $3$ and $x=4$ mod $9$?",
           "choices": [
-            "Exactly when $r\\in\\mathbb{Z}_{(p)}$ (the localisation of $\\mathbb{Z}$ at $p$), i.e. the denominator is not divisible by $p$",
-            "Exactly when $r\\in\\mathbb{Z}$",
-            "Exactly when $r$ is a positive integer",
-            "Every rational has a purely periodic $p$-adic expansion"
+            "Yes, exactly one",
+            "Yes, infinitely many",
+            "No, because $4=1$ mod $3$",
+            "Only in $\\mathbb Q_3$"
+          ],
+          "answer": 2,
+          "explain": "The remainders must fit together: from $x=4$ mod $9$ it follows that $x=1$ mod $3$.",
+          "hint": "What is the remainder of $4$ mod $3$?"
+        },
+        {
+          "type": "mcq",
+          "q": "The digits of $x\\in\\mathbb Z_p$ are periodic from some place on. What do we know about $x$?",
+          "choices": [
+            "$x$ is a fraction.",
+            "$x$ is an integer.",
+            "$x$ is a unit.",
+            "$x$ is negative."
           ],
           "answer": 0,
-          "hint": "Pure periodicity means non-negative valuation — check the denominator.",
-          "explain": "The $p$-adic expansion of $r$ is purely periodic iff $r\\in\\mathbb{Z}_p$ (i.e. $|r|_p\\le 1$), which for $r\\in\\mathbb{Q}$ means $v_p(r)\\ge 0$, i.e. the denominator of $r$ (in lowest terms) is coprime to $p$. Negative $p$-adic valuation introduces a finite 'principal part' of negative-index terms, breaking pure periodicity."
-        },
-        {
-          "type": "mcq",
-          "q": "Which of the following correctly orders the steps to write the $p$-adic expansion of a negative integer $-N$ ($N>0$)?",
-          "choices": [
-            "Compute $-N\\bmod p$ to get $a_0$ → subtract $a_0$, divide by $p$ to get $-N_1$ → repeat; the expansion terminates after $\\lceil\\log_p N\\rceil$ steps",
-            "Compute $a_0=(-N)\\bmod p\\in\\{0,\\ldots,p-1\\}$ → set $N_1 = (-N-a_0)/p$ (still a negative integer or $0$) → repeat to get all digits; the process never terminates, yielding an infinite expansion",
-            "Write $-N = p^k\\cdot u$ with $\\gcd(u,p)=1$ → expand $u$ → prepend $k$ zero digits",
-            "The expansion of $-N$ is obtained by negating each digit of $N$"
-          ],
-          "answer": 1,
-          "hint": "Negative integers generate an infinite expansion, never terminating.",
-          "explain": "For a negative integer $-N$, $(-N)\\bmod p\\in\\{1,\\ldots,p-1\\}$ (nonzero since $p\\nmid N$ generically), and $(-N-a_0)/p$ is again a negative integer; this repeats forever. The $p$-adic expansion of a negative integer is an infinite non-terminating sequence, unlike the finite expansion of a positive integer."
+          "explain": "The periodic part is a geometric series, so its limit is a fraction. For example, $\\frac12$ in $\\mathbb Z_3$ has the digits $2,1,1,1,\\dots$",
+          "hint": "What is the limit of a geometric series?"
         }
       ]
     },
@@ -222,70 +217,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Hensel's lemma (simple form) lifts $x_0$ with $f(x_0)\\equiv 0\\pmod p$ to a root in $\\mathbb{Z}_p$ provided:",
+          "q": "Which condition does Hensel's lemma need for a solution $a$ of $f(x)=0$ mod $p$?",
           "choices": [
-            "$f$ has integer coefficients",
-            "$f'(x_0) \\not\\equiv 0 \\pmod p$",
-            "$f'(x_0) \\equiv 0 \\pmod p$",
-            "$f(x_0) \\equiv 0 \\pmod{p^2}$"
+            "$f'(a)=0$ mod $p$",
+            "$f(a)=0$ mod $p^2$",
+            "$f$ is irreducible",
+            "$f'(a)\\ne0$ mod $p$"
           ],
-          "answer": 1,
-          "explain": "The derivative being a unit mod $p$ (i.e. nonzero mod $p$) is what makes Newton's iteration $x_{n+1}=x_n - f(x_n)/f'(x_n)$ well-defined and convergent in $\\mathbb{Z}_p$."
-        },
-        {
-          "type": "numeric",
-          "q": "Seeding Hensel for $f(x) = x^2 - 2$ over $\\mathbb{Z}_7$ with $x_0 = 3$, the next iterate $x_1 = x_0 + a_1\\cdot 7$ uses digit $a_1 = -(x_0^2-2)/7 \\cdot (2x_0)^{-1} \\bmod 7$. Compute $a_1$.",
-          "answer": 1,
-          "tol": 0.000001,
-          "explain": "$(3^2-2)/7 = 1$. Also $2\\cdot 3 = 6$, and $6^{-1} \\equiv 6 \\pmod 7$. So $a_1 \\equiv -1\\cdot 6 \\equiv -6 \\equiv 1 \\pmod 7$. Hence $x_1 = 3 + 1\\cdot 7 = 10$, and indeed $10^2 = 100 \\equiv 2 \\pmod{49}$."
+          "answer": 3,
+          "explain": "Then in each step there is exactly one next digit."
         },
         {
           "type": "mcq",
-          "q": "Does $\\sqrt{-1}$ exist in $\\mathbb{Q}_5$?",
+          "q": "Which of these square roots is in $\\mathbb Q_5$?",
           "choices": [
-            "No, because $-1 < 0$",
-            "Yes, because $2^2 = 4 \\equiv -1 \\pmod 5$ and $2\\cdot 2 = 4 \\not\\equiv 0 \\pmod 5$, so Hensel lifts",
-            "Only in $\\mathbb{Q}_3$",
-            "Only in $\\mathbb{Q}_2$"
+            "$\\sqrt2$",
+            "$\\sqrt{-1}$",
+            "$\\sqrt5$",
+            "$\\sqrt3$"
           ],
           "answer": 1,
-          "explain": "Take $f(x)=x^2+1$. Then $f(2)=5\\equiv 0\\pmod 5$ and $f'(2)=4\\not\\equiv 0\\pmod 5$. Hensel produces a unique $i\\in\\mathbb{Z}_5$ with $i\\equiv 2\\pmod 5$."
+          "explain": "$2^2=-1$ mod $5$, and the derivative $2\\cdot2$ is not $0$ mod $5$. $2$ and $3$ are not squares mod $5$, and $5$ has an odd valuation."
+        },
+        {
+          "type": "numeric",
+          "q": "$x=3$ satisfies $x^2=2$ mod $7$. Which $x$ with $0\\le x\\lt49$ and $x=3$ mod $7$ satisfies $x^2=2$ mod $49$?",
+          "answer": 10,
+          "tol": 0.000001,
+          "explain": "$(3+7t)^2=9+42t$ mod $49$. So we need $7+42t=0$ mod $49$, that is, $1+6t=0$ mod $7$ and $t=1$. Test: $100=2+2\\cdot49$."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "Hensel's lemma can fail when $f'(x_0)\\equiv 0\\pmod p$. Which example correctly exhibits this failure?",
+          "q": "For $f(x)=x^2-3$ and $p=3$, $f(0)=0$ mod $3$. Why does this solution not lift?",
           "choices": [
-            "$f(x)=x^2-p$ over $\\mathbb{Z}_p$, with $x_0=0$: $f(0)\\equiv 0\\pmod p$ and $f'(0)=0\\pmod p$; indeed $\\sqrt{p}\\notin\\mathbb{Z}_p$ since $v_p(p)=1$ is odd",
-            "$f(x)=x^2+1$ over $\\mathbb{Z}_5$, with $x_0=2$: $f'(2)=4\\equiv 0\\pmod 5$, so Hensel fails and $\\sqrt{-1}\\notin\\mathbb{Q}_5$",
-            "$f(x)=x^3-x$ over $\\mathbb{Z}_3$, with $x_0=1$: $f'(1)=2\\not\\equiv 0\\pmod 3$, illustrating the failure condition",
-            "Hensel's lemma never fails as long as $f\\in\\mathbb{Z}_p[x]$"
+            "Because $f$ has no root mod $3$",
+            "Because $f'(0)=0$, and $x^2=3$ has no solution mod $9$",
+            "Because $f$ has two solutions mod $3$",
+            "Because $3$ is odd"
           ],
-          "answer": 0,
-          "hint": "Look for a seed whose derivative vanishes mod $p$.",
-          "explain": "For $f(x)=x^2-p$ the seed $x_0=0$ satisfies $f(0)=-p\\equiv 0\\pmod p$ but $f'(0)=0\\pmod p$. The Newton step would require dividing by $0$; and indeed $\\sqrt{p}\\notin\\mathbb{Z}_p$ (nor $\\mathbb{Q}_p$) since its $p$-adic valuation would be $1/2$, which is not an integer."
+          "answer": 1,
+          "explain": "If $3$ divides $x^2$, then $9$ divides $x^2$. So $\\sqrt3$ is not in $\\mathbb Q_3$.",
+          "hint": "What is the derivative at $0$?"
         },
         {
           "type": "numeric",
-          "q": "Apply one Hensel step to $f(x)=x^2-2$ over $\\mathbb{Z}_{17}$ starting from $x_0=6$ (since $6^2=36=2+2\\cdot 17\\equiv 2\\pmod{17}$). Compute $x_1\\bmod{17^2}=x_0 - f(x_0)/f'(x_0)\\bmod{289}$.",
-          "answer": 110,
+          "q": "How many roots of unity $x$ with $x^{12}=1$ are in $\\mathbb Q_{13}$?",
+          "answer": 12,
           "tol": 0.000001,
-          "hint": "Compute the Hensel digit $a_1=-(f(x_0)/p)\\cdot f'(x_0)^{-1}\\bmod p$.",
-          "explain": "Starting from $x_0=6$ with $6^2\\equiv 2\\pmod{17}$: $f(6)=34=2\\cdot 17$. Digit $a_1 = -(f(x_0)/p)\\cdot(f'(x_0))^{-1}\\bmod p = -2\\cdot(12^{-1}\\bmod 17)\\bmod 17$. Since $12\\cdot 10=120\\equiv 1\\pmod{17}$, $a_1=-2\\cdot 10\\bmod 17=(-20)\\bmod 17=14$. So $x_1=6+14\\cdot 17=244$. Verify: $244^2=59536$ and $59536-2=59534=206\\cdot 289$, confirming $244^2\\equiv 2\\pmod{289}$."
+          "explain": "All remainders other than $0$ satisfy $x^{12}=1$ mod $13$, and each of them lifts in exactly one way.",
+          "hint": "Use Fermat's little theorem."
         },
         {
           "type": "mcq",
-          "q": "For $p$ an odd prime, $\\sqrt{p-1}$ exists in $\\mathbb{Z}_p$ iff $p-1$ is a quadratic residue mod $p$. Since $p-1\\equiv -1\\pmod p$, which primes $p$ allow $\\sqrt{-1}\\in\\mathbb{Z}_p$?",
+          "q": "For which of these numbers $u$ is $\\sqrt u$ in $\\mathbb Q_2$?",
           "choices": [
-            "All odd primes $p$",
-            "Primes $p\\equiv 1\\pmod 4$, because $-1$ is a QR mod $p$ iff $p\\equiv 1\\pmod 4$ by Euler's criterion",
-            "Primes $p\\equiv 3\\pmod 4$ only",
-            "No odd prime $p$, since $-1<0$ in $\\mathbb{R}$"
+            "$u=-1$",
+            "$u=3$",
+            "$u=5$",
+            "$u=33$"
           ],
-          "answer": 1,
-          "hint": "Use Euler's criterion to test when $-1$ is a QR.",
-          "explain": "By Euler's criterion, $(-1)^{(p-1)/2}\\equiv 1\\pmod p$ iff $(p-1)/2$ is even, i.e. $4\\mid p-1$, i.e. $p\\equiv 1\\pmod 4$. For such primes Hensel's lemma lifts a mod-$p$ square root of $-1$ to a genuine element of $\\mathbb{Z}_p$. For $p\\equiv 3\\pmod 4$, $-1$ is a QNR and no lift exists."
+          "answer": 3,
+          "explain": "$33=1$ mod $8$. The other three are $3$, $5$ and $7$ mod $8$.",
+          "hint": "Look at the numbers mod $8$."
         }
       ]
     },
@@ -293,39 +288,79 @@
       "title": "Newton polygons",
       "questions": [
         {
-          "type": "mcq",
-          "q": "For $f(x)=x^3-x-p\\in\\mathbb{Q}_p[x]$, the points $(i,v_p(a_i))$ are $(0,1),(1,0),(2,\\infty),(3,0)$. The Newton polygon (lower convex hull) has which slope sequence, read left to right?",
-          "choices": [
-            "$1,1,1$ — three roots of valuation $1$",
-            "$-1,0$ with horizontal lengths $1,2$ — one root of valuation $-1$ and two unit roots",
-            "$0,0,1$ — but ordered as horizontal lengths $1,1,1$",
-            "$1/3,1/3,1/3$ — Eisenstein, so a single slope of $1/3$"
-          ],
-          "answer": 1,
-          "explain": "Plot $(0,1),(1,0),(3,0)$ (drop the $\\infty$ point). The lower hull goes from $(0,1)$ to $(1,0)$ — slope $-1$, length $1$ — then from $(1,0)$ to $(3,0)$ — slope $0$, length $2$. By the Newton-polygon theorem this means one root of $p$-adic valuation $1$ and two roots of valuation $0$ (units). Note: when we say 'slopes equal valuations' we conventionally negate the geometric slope, so a geometric slope of $-1$ corresponds to a root valuation of $1$."
-        },
-        {
           "type": "numeric",
-          "q": "The Eisenstein criterion is the special case of a single-slope Newton polygon. For $f(x)=x^n+p\\in\\mathbb{Q}_p[x]$, every root has $p$-adic valuation $1/n$. Compute this valuation for $f(x)=x^5+p$ as a decimal.",
+          "q": "What is the valuation $v_p$ of each root of $x^5+p$?",
           "answer": 0.2,
           "tol": 0.000001,
-          "explain": "The polygon has a single segment from $(0,1)$ to $(5,0)$. Its geometric slope is $-1/5$, and the corresponding root valuation is $1/5=0.2$. All five roots share this valuation; this is the Eisenstein criterion in disguise — $f$ is irreducible because no proper factor can have integer-valuation roots."
+          "explain": "The polygon is one side from $(0,1)$ to $(5,0)$, with the slope $-\\frac15$."
+        },
+        {
+          "type": "mcq",
+          "q": "$f=x^3+x^2+2x+8$ over $\\mathbb Q_2$. Which valuations do its three roots have?",
+          "choices": [
+            "$2,1,0$",
+            "$1,1,1$",
+            "$3,0,0$",
+            "$\\frac32,\\frac32,0$"
+          ],
+          "answer": 0,
+          "explain": "The points are $(0,3)$, $(1,1)$, $(2,0)$ and $(3,0)$. The sides have the slopes $-2$, $-1$ and $0$."
         },
         {
           "type": "matching",
-          "q": "Match each polynomial in $\\mathbb{Q}_p[x]$ (with the indicated coefficients written as $(a_0,a_1,\\ldots,a_n)$ and $p=3$) to the multiset of $p$-adic valuations of its roots in $\\overline{\\mathbb{Q}_p}$.",
+          "q": "Match the polynomials over $\\mathbb Q_3$ with the valuations of their roots.",
           "left": [
-            "$x^2-1$  (coefficients $(-1,0,1)$, $p=3$)",
-            "$x^2-3$  (coefficients $(-3,0,1)$, $p=3$)",
-            "$x^2+3x+9$  (coefficients $(9,3,1)$, $p=3$)"
+            "$x^2-1$",
+            "$x^2-3$",
+            "$x^2+3x+9$"
           ],
           "right": [
-            "$\\{0,0\\}$ — two units",
-            "$\\{1/2,1/2\\}$ — Eisenstein, both roots of valuation $1/2$",
-            "$\\{1,1\\}$ — both roots of valuation $1$"
+            "$1$ and $1$",
+            "$0$ and $0$",
+            "$\\frac12$ and $\\frac12$"
           ],
-          "answer": [0, 1, 2],
-          "explain": "$x^2-1$: hull from $(0,0)$ to $(2,0)$, slope $0$, two unit roots. $x^2-3$: hull from $(0,1)$ to $(2,0)$, single slope $-1/2$, two roots of valuation $1/2$ (Eisenstein at $p=3$). $x^2+3x+9$: hull from $(0,2)$ to $(2,0)$, single slope $-1$, two roots of valuation $1$ (consistent with $f(x)=(x-3\\zeta)(x-3\\bar\\zeta)$ for a primitive cube root of unity $\\zeta$)."
+          "answer": [
+            2,
+            0,
+            1
+          ],
+          "explain": "The polygons begin at the heights $0$, $1$ and $2$ and end at the point $(2,0)$. The point $(1,1)$ of the last one lies on its side."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "The Newton polygon of a polynomial of degree $5$ over $\\mathbb Q_p$ has a side of length $2$ and a side of length $3$. What follows?",
+          "choices": [
+            "The polynomial is irreducible.",
+            "It has a root in $\\mathbb Q_p$.",
+            "It is a product of polynomials of degree $2$ and $3$ over $\\mathbb Q_p$.",
+            "It has only two different roots."
+          ],
+          "answer": 2,
+          "explain": "The roots of an irreducible polynomial all have the same valuation. So roots of different valuations belong to different factors.",
+          "hint": "Can roots of different valuations belong to the same irreducible factor?"
+        },
+        {
+          "type": "mcq",
+          "q": "The polygon of $f$ is a single side from $(0,3)$ to $(4,0)$. Is $f$ irreducible over $\\mathbb Q_p$?",
+          "choices": [
+            "Only if $p$ is odd",
+            "No, because $p^2$ divides $a_0$",
+            "Yes, because $\\frac{3k}4$ is not an integer for $k=1,2,3$",
+            "It depends on the other coefficients"
+          ],
+          "answer": 2,
+          "explain": "All roots have the valuation $\\frac34$. A factor of degree $k$ would have a constant term of valuation $\\frac{3k}4$.",
+          "hint": "What is the valuation of the constant term of a factor of degree $k$?"
+        },
+        {
+          "type": "numeric",
+          "q": "$f=x^3-x-p$ over $\\mathbb Q_p$ has exactly one root $x$ with $v_p(x)\\gt0$. What is $v_p(x)$?",
+          "answer": 1,
+          "tol": 0.000001,
+          "explain": "The first side goes from $(0,1)$ to $(1,0)$. In fact $x$ is close to $-p$.",
+          "hint": "Draw the points over $0$, $1$ and $3$."
         }
       ]
     },
@@ -333,35 +368,61 @@
       "title": "Extensions of $\\mathbb{Q}_p$ and ramification",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Let $L/\\mathbb{Q}_p$ be a finite extension with ramification index $e$ and residue degree $f$. Which identity always holds?",
-          "choices": [
-            "$e+f=[L:\\mathbb{Q}_p]$",
-            "$ef=[L:\\mathbb{Q}_p]$",
-            "$e^f=[L:\\mathbb{Q}_p]$",
-            "$\\gcd(e,f)=[L:\\mathbb{Q}_p]$"
-          ],
-          "answer": 1,
-          "explain": "For a finite extension of a local field, the fundamental identity $ef=[L:\\mathbb{Q}_p]$ holds. The unramified piece $\\mathbb{Q}_p\\subseteq L^{ur}$ has degree $f$ and corresponds to the residue extension $\\mathbb{F}_{p^f}/\\mathbb{F}_p$; the totally ramified piece $L/L^{ur}$ has degree $e$, generated by a uniformizer $\\pi$ satisfying an Eisenstein polynomial of degree $e$."
+          "type": "numeric",
+          "q": "An extension of $\\mathbb Q_p$ has the degree $12$ and the ramification index $e=4$. What is its residue degree $f$?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "$ef=12$."
         },
         {
           "type": "numeric",
-          "q": "For $L=\\mathbb{Q}_p(\\zeta_p)$ where $\\zeta_p$ is a primitive $p$-th root of unity ($p$ odd prime), the minimal polynomial of $\\pi=\\zeta_p-1$ is $\\Phi_p(1+\\pi)=\\pi^{p-1}+\\binom{p}{2}\\pi^{p-2}+\\cdots+p$, which is Eisenstein. The extension is totally ramified with $f=1$. What is the ramification index $e$? (Answer for $p=5$.)",
+          "q": "Adding the fifth roots of unity to $\\mathbb Q_5$ gives a totally ramified extension. What is its ramification index?",
           "answer": 4,
           "tol": 0.000001,
-          "explain": "$[\\mathbb{Q}_p(\\zeta_p):\\mathbb{Q}_p]=\\deg\\Phi_p=p-1$, and the Eisenstein polynomial above shows the extension is totally ramified, so $f=1$ and $e=p-1$. For $p=5$, $e=4$. Since $p\\mid e$ would mean $p\\mid p-1$, which is false, this ramification is tame."
+          "explain": "The degree is $5-1=4$, and $f=1$."
         },
         {
           "type": "mcq",
-          "q": "Krasner's lemma: if $\\alpha\\in\\overline{\\mathbb{Q}_p}$ has conjugates $\\alpha=\\alpha_1,\\ldots,\\alpha_n$ and $\\beta\\in\\overline{\\mathbb{Q}_p}$ satisfies $|\\beta-\\alpha|<|\\alpha-\\alpha_i|$ for all $i\\ge 2$, then $\\mathbb{Q}_p(\\alpha)\\subseteq\\mathbb{Q}_p(\\beta)$. Which corollary is the standard application to Eisenstein polynomials?",
+          "q": "Which statement about $\\mathbb Q_3(\\sqrt2)$ is true?",
           "choices": [
-            "Two Eisenstein polynomials of the same degree always define the same extension of $\\mathbb{Q}_p$",
-            "Two Eisenstein polynomials of the same degree with sufficiently $p$-adically close coefficients define the same extension of $\\mathbb{Q}_p$",
-            "Krasner's lemma forces every finite extension of $\\mathbb{Q}_p$ to be Galois",
-            "Krasner's lemma proves that $\\mathbb{Q}_p$ has only finitely many algebraic closures"
+            "$3$ is still a uniformizer.",
+            "It is totally ramified.",
+            "It is equal to $\\mathbb Q_3$.",
+            "$\\sqrt2$ is a uniformizer."
           ],
-          "answer": 1,
-          "explain": "Krasner's lemma is the technical engine behind 'roots are continuous functions of coefficients' over $\\mathbb{Q}_p$: if two Eisenstein polynomials $f$ and $g$ of the same degree have $p$-adically close enough coefficients, then a root of $g$ is closer to a fixed root of $f$ than to any other conjugate of that root, so it generates the same extension. This compactness is what makes the set of extensions of $\\mathbb{Q}_p$ of a fixed degree finite."
+          "answer": 0,
+          "explain": "$2$ is not a square mod $3$, so there are new remainders and no new sizes: $e=1$ and $f=2$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$L=\\mathbb Q_3(\\pi)$, where $\\pi$ is a root of $x^6+3x+3$. What kind of extension is this?",
+          "choices": [
+            "Unramified",
+            "Totally ramified and tame",
+            "It has $e=2$ and $f=3$",
+            "Totally ramified and wild"
+          ],
+          "answer": 3,
+          "explain": "This is an Eisenstein polynomial, so $e=6$ and $f=1$. And $3$ divides $6$.",
+          "hint": "What does Eisenstein's criterion say about $v_3(\\pi)$?"
+        },
+        {
+          "type": "numeric",
+          "q": "How many extensions of $\\mathbb Q_7$ of degree $2$ are there?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "We add the square root of $u$, $7$ or $7u$, where $u$ is a unit that is not a square.",
+          "hint": "Which numbers are squares, up to a square factor?"
+        },
+        {
+          "type": "numeric",
+          "q": "The unramified extension of $\\mathbb Q_2$ of degree $4$ contains roots of unity of odd order. What is the largest odd order?",
+          "answer": 15,
+          "tol": 0.000001,
+          "explain": "Its residue field has $2^4=16$ elements, and the $15$ remainders other than $0$ lift to the roots of unity of order $15$.",
+          "hint": "How many elements does the residue field have?"
         }
       ]
     },
@@ -370,80 +431,80 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The Hasse-Minkowski theorem says that a quadratic form $Q$ over $\\mathbb{Q}$ represents zero nontrivially over $\\mathbb{Q}$ iff:",
+          "q": "When does a quadratic form over $\\mathbb Q$ have a rational zero other than $0$?",
           "choices": [
-            "it does so over $\\mathbb{R}$",
-            "it does so over some $\\mathbb{Q}_p$",
-            "it does so over $\\mathbb{R}$ and over every $\\mathbb{Q}_p$",
-            "its discriminant is a perfect square"
-          ],
-          "answer": 2,
-          "explain": "Hasse-Minkowski: for quadratic forms, local solvability at all places (the real place plus every $p$-adic place) is equivalent to global solvability over $\\mathbb{Q}$."
-        },
-        {
-          "type": "mcq",
-          "q": "Consider $x^2 + y^2 = 3$ over $\\mathbb{Q}$. Using Hasse-Minkowski, which obstruction rules out rational solutions?",
-          "choices": [
-            "Real obstruction: the left side is non-negative so cannot equal $3$",
-            "Local obstruction at $p=3$: the equation has no primitive solutions mod $9$",
-            "There is no obstruction; rational solutions exist",
-            "Local obstruction at $p=2$: $x,y$ must both be even, forcing a contradiction"
+            "If it has one in $\\mathbb R$",
+            "If it has one in $\\mathbb R$ and in every $\\mathbb Q_p$",
+            "If it has one in at least one $\\mathbb Q_p$",
+            "Always"
           ],
           "answer": 1,
-          "explain": "$x^2+y^2=3$ is clearly solvable in $\\mathbb{R}$. The $3$-adic obstruction: mod $3$, squares are $\\{0,1\\}$, so $x^2+y^2\\in\\{0,1,2\\}\\bmod 3$, never $3\\equiv 0$ with $(x,y)$ primitive. This local failure forces no rational solution."
+          "explain": "This is the theorem of Hasse and Minkowski."
         },
         {
           "type": "mcq",
-          "q": "The local-global principle FAILS for some cubic forms. What kind of object typically measures this failure for elliptic curves over $\\mathbb{Q}$?",
+          "q": "Why does $x^2+y^2=3$ have no rational solution?",
           "choices": [
-            "The discriminant",
-            "The conductor",
-            "The Tate-Shafarevich group $\\text{Ш}(E/\\mathbb{Q})$",
-            "The j-invariant"
+            "Because it has none in $\\mathbb R$",
+            "Because it has none in $\\mathbb Q_3$",
+            "Because $3$ is a prime number",
+            "Because $3$ is odd"
           ],
-          "answer": 2,
-          "explain": "$\\text{Ш}(E/\\mathbb{Q})$ parametrises locally trivial principal homogeneous spaces for $E$ — objects that have points in every $\\mathbb{Q}_p$ and in $\\mathbb{R}$ but not in $\\mathbb{Q}$. It is the standard measure of local-global failure for elliptic curves."
+          "answer": 1,
+          "explain": "$-1$ is not a square mod $3$, so $x^2+y^2$ is divisible by $3$ only if $x$ and $y$ are."
+        },
+        {
+          "type": "mcq",
+          "q": "What does the equation $3x^3+4y^3+5z^3=0$ show?",
+          "choices": [
+            "Some equations have a solution in $\\mathbb Q$, but not in $\\mathbb R$.",
+            "Cubic equations never have rational solutions.",
+            "The local-global principle fails for quadratic forms.",
+            "The local-global principle can fail for cubic equations."
+          ],
+          "answer": 3,
+          "explain": "It has solutions in $\\mathbb R$ and in every $\\mathbb Q_p$, but only $(0,0,0)$ in $\\mathbb Q$."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "The Hasse-Minkowski theorem applies to quadratic forms but NOT to cubic forms in general. Which of the following is the standard counterexample to the local-global principle for cubics?",
+          "q": "$ax^2+by^2=z^2$ has only the solution $(0,0,0)$ in $\\mathbb R$, and $a$ and $b$ are odd integers without other prime factors than $7$. In which other field does it have only this solution?",
           "choices": [
-            "$3x^3+4y^3+5z^3=0$: Selmer showed it has points over $\\mathbb{R}$ and all $\\mathbb{Q}_p$ but no rational points",
-            "$x^3+y^3+z^3=0$: has only the trivial solution over $\\mathbb{Q}$ but nontrivial $p$-adic solutions",
-            "$x^2+y^2+z^2=0$: a quadratic form where local-global fails at $p=2$",
-            "$x^3-2=0$: has a real root but no $p$-adic root for any prime $p$"
+            "In exactly one of $\\mathbb Q_2$ and $\\mathbb Q_7$",
+            "In none",
+            "In $\\mathbb Q_2$ and in $\\mathbb Q_7$",
+            "In all $\\mathbb Q_p$"
           ],
           "answer": 0,
-          "hint": "Selmer's cubic is the textbook Hasse failure.",
-          "explain": "Selmer's cubic $3x^3+4y^3+5z^3=0$ is the classical counterexample: it is solvable nontrivially in $\\mathbb{R}$ and in every $\\mathbb{Q}_p$, yet has no nontrivial solution in $\\mathbb{Q}$. This demonstrates that the Hasse principle can fail for degree-$3$ forms, unlike degree-$2$ forms covered by Hasse-Minkowski."
+          "explain": "The number of such places is even, and for the primes other than $2$ and $7$ there is always a solution. So besides $\\mathbb R$ it is exactly one of these two.",
+          "hint": "How many places without a solution can there be?"
         },
         {
           "type": "mcq",
-          "q": "To verify local solvability of $x^2+y^2+z^2=0$ over all $\\mathbb{Q}_p$, one must check each prime. At which prime does the only obstruction occur, and why does it vanish?",
+          "q": "The polynomial $(x^2-2)(x^2-17)(x^2-34)$ has a root in $\\mathbb R$ and in every $\\mathbb Q_p$. Which root is in $\\mathbb Q_2$?",
           "choices": [
-            "At $p=2$: a mod-$8$ argument shows $x^2+y^2+z^2\\equiv 0$ has nontrivial solutions mod $8$, and Hensel lifts them",
-            "At $p=3$: the form is isotropic mod $3$ by a counting argument (there are $3^2$ pairs $(x,y)$ mod $3$, and at least one gives $-x^2-y^2$ a quadratic residue)",
-            "At the real place: $x^2+y^2+z^2=0$ has no real solution (other than $0$), so there IS a real obstruction and Hasse-Minkowski correctly predicts no rational solution",
-            "At no prime; the form is everywhere locally solvable but fails globally due to the Brauer group"
+            "$\\sqrt2$",
+            "$\\sqrt{34}$",
+            "$\\sqrt{17}$",
+            "All of them"
           ],
           "answer": 2,
-          "hint": "Positive-definite over $\\mathbb{R}$ is the whole obstruction.",
-          "explain": "The form $x^2+y^2+z^2$ is positive-definite over $\\mathbb{R}$, so $x^2+y^2+z^2=0$ has only the trivial real solution. This real (Archimedean) obstruction is exactly the obstruction predicted by Hasse-Minkowski, which requires isotropy at ALL places including $\\mathbb{R}$."
+          "explain": "$17=1$ mod $8$, so it is a square in $\\mathbb Q_2$. $2$ and $34$ have odd valuations. This polynomial has no rational root, so the principle fails here too.",
+          "hint": "Which numbers are squares in $\\mathbb Q_2$?"
         },
         {
           "type": "mcq",
-          "q": "Adèles $\\mathbb{A}_\\mathbb{Q}$ package all completions of $\\mathbb{Q}$ simultaneously. Which of the following correctly states the adèlic reformulation of the Hasse principle for a variety $V/\\mathbb{Q}$?",
+          "q": "$a$ and $b$ are integers, and the odd prime $p$ does not divide $ab$. Why does $ax^2+by^2=z^2$ have a solution other than $0$ in $\\mathbb Q_p$?",
           "choices": [
-            "$V(\\mathbb{Q})\\ne\\emptyset$ iff $V(\\mathbb{A}_\\mathbb{Q})\\ne\\emptyset$; when this equivalence holds we say $V$ satisfies the Hasse principle",
-            "$V(\\mathbb{Q})\\ne\\emptyset$ iff $V(\\mathbb{Q}_p)\\ne\\emptyset$ for the prime $p=\\operatorname{char}(V)$",
-            "The Hasse principle holds for $V$ iff $V(\\mathbb{A}_\\mathbb{Q})$ is compact",
-            "$V(\\mathbb{A}_\\mathbb{Q})=V(\\mathbb{Q})$ as sets, since adèles contain $\\mathbb{Q}$ diagonally"
+            "Every quadratic form has a zero in $\\mathbb Q_p$.",
+            "$a$ and $b$ are squares in $\\mathbb Q_p$.",
+            "There is one mod $p$, and Hensel's lemma lifts it.",
+            "There is one in $\\mathbb Q$."
           ],
-          "answer": 0,
-          "hint": "Adèlic points package every completion simultaneously.",
-          "explain": "The adèlic Hasse principle: $V$ satisfies the Hasse principle if $V(\\mathbb{A}_\\mathbb{Q})\\ne\\emptyset\\Rightarrow V(\\mathbb{Q})\\ne\\emptyset$. Having adèlic points means having points over every completion $\\mathbb{Q}_v$ (all $\\mathbb{Q}_p$ and $\\mathbb{R}$). Failure of the Hasse principle means $V(\\mathbb{A}_\\mathbb{Q})\\ne\\emptyset$ yet $V(\\mathbb{Q})=\\emptyset$; the Brauer-Manin obstruction is one systematic source of such failures."
+          "answer": 2,
+          "explain": "Mod $p$ we count the values of $ax^2$ and of $1-by^2$. There are too many for them to be all different.",
+          "hint": "Which lemma turns a solution mod $p$ into a solution in $\\mathbb Z_p$?"
         }
       ]
     }
