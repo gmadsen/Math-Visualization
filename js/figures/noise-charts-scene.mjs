@@ -110,13 +110,13 @@ const num = (/** @type {number} */ v, d = 2) => { const t = v.toFixed(d); return
 const size = (/** @type {number} */ m) => num(Math.sqrt(2 ** m), 1);
 /** @param {Mode} mode @param {State} s */
 export function readoutTeX(mode, s) {
-  if (mode === 'average') return `$${2 ** s.m}$ cells: a value has the typical size $${size(s.m)}$. The average over the window of width $${num(s.w, 4)}$ is $${num(average(s.s, s.m, s.w))}$, and its typical size is $${num(1 / Math.sqrt(s.w))}$.`;
+  if (mode === 'average') return `$${2 ** s.m}$ cells: a value has the typical size $${size(s.m)}$. The average over the window of width $${s.w}$ is $${num(average(s.s, s.m, s.w))}$, and its typical size is $${num(1 / Math.sqrt(s.w))}$.`;
   if (mode === 'sum') return `${s.n === 1 ? 'One wave' : `$${s.n}$ waves`}: at $x=${num(s.x)}$ this sample has $u=${num(sum(s.s, s.n, s.x))}$. The variance there is $${num(variance(s.n, s.x), 4)}$, and with all waves $${num(s.x * (1 - s.x), 4)}$.`;
   return `Waves up to $N=${s.n}$: the variance is $${num(SPREAD[0][s.n], 4)}$ on the circle, $${num(SPREAD[1][s.n], 3)}$ on the torus and $${num(SPREAD[2][s.n], 3)}$ in three dimensions.`;
 }
 /** @param {Mode} mode @param {State} s */
 export function describe(mode, s) {
-  const at = mode === 'average' ? `window from 0 to ${num(s.w, 4)}, average ${num(average(s.s, s.m, s.w))}` : mode === 'sum' ? `x ${num(s.x)}, u ${num(sum(s.s, s.n, s.x))}` : `N ${s.n}, variances ${[0, 1, 2].map((d) => num(SPREAD[d][s.n], 3)).join(', ')}`;
+  const at = mode === 'average' ? `window from 0 to ${s.w}, average ${num(average(s.s, s.m, s.w))}` : mode === 'sum' ? `x ${num(s.x)}, u ${num(sum(s.s, s.n, s.x))}` : `N ${s.n}, variances ${[0, 1, 2].map((d) => num(SPREAD[d][s.n], 3)).join(', ')}`;
   return `${at}. Left and right arrow keys move it.`;
 }
 
