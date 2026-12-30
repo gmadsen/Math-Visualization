@@ -172,7 +172,7 @@
       "hard": [
         {
           "type": "mcq",
-          "q": "Which is the correct proof-step order for the Mean Value Theorem applied to $f\\colon[a,b]\\to\\mathbb{R}$ differentiable on $(a,b)$?",
+          "q": "Which is the correct proof-step order for the Mean Value Theorem applied to $f\\colon[a,b]\\to\\mathbb{R}$ continuous on $[a,b]$ and differentiable on $(a,b)$?",
           "choices": [
             "Apply Rolle directly to $f$ without any auxiliary function",
             "Apply the Extreme Value Theorem → set $f'=0$ → recover the average slope",
@@ -416,7 +416,7 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Let $F\\colon\\mathbb{R}^n\\to\\mathbb{R}^n$ be $C^1$. The inverse function theorem says $F$ is a local diffeomorphism near $a$ when:",
+          "q": "Let $F\\colon\\mathbb{R}^n\\to\\mathbb{R}^n$ be $C^1$. Which condition on $a$ is exactly what the inverse function theorem needs?",
           "choices": [
             "$F(a) = 0$",
             "$J_F(a) = I$",
@@ -425,7 +425,7 @@
           ],
           "answer": 2,
           "hint": "For which linear maps is there an inverse map?",
-          "explain": "IFT: if $F$ is $C^1$ on an open neighborhood of $a$ and the Jacobian $J_F(a)$ is invertible (equivalently, $\\det J_F(a)\\neq 0$), then $F$ restricts to a $C^1$-diffeomorphism between open neighborhoods of $a$ and $F(a)$."
+          "explain": "IFT: if $F$ is $C^1$ on an open neighborhood of $a$ and the Jacobian $J_F(a)$ is invertible (equivalently, $\\det J_F(a)\\neq 0$), then $F$ restricts to a $C^1$-diffeomorphism between open neighborhoods of $a$ and $F(a)$. The condition $J_F(a)=I$ is sufficient too, but the theorem needs less."
         },
         {
           "type": "numeric",
@@ -458,7 +458,7 @@
             "Continuity of $\\det J_F$ near $a$ → $J_F$ invertible on a neighborhood $U$ → apply the contraction mapping principle to construct a local $C^1$ inverse $G$ → verify $DG(F(x))=(J_F(x))^{-1}$"
           ],
           "answer": 3,
-          "explain": "Standard proof chain: (1) $\\det J_F$ is continuous, so $J_F$ stays invertible near $a$. (2) Use the contraction mapping theorem (Banach fixed-point) on a suitable ball to produce a unique local inverse. (3) Differentiate $G(F(x))=x$ via the chain rule to get $DG(y)=(J_F(G(y)))^{-1}$, establishing $C^1$ regularity."
+          "explain": "Standard proof chain: (1) $\\det J_F$ is continuous, so $J_F$ stays invertible near $a$. (2) Use the contraction mapping theorem (Banach fixed-point) on a suitable ball to produce a unique local inverse. (3) Show from the contraction estimate that $G$ is differentiable, with $DG(y)=(J_F(G(y)))^{-1}$. This formula is continuous in $y$, so $G$ is $C^1$."
         },
         {
           "type": "numeric",
@@ -617,7 +617,7 @@
         },
         {
           "type": "mcq",
-          "q": "Baire's theorem on a complete metric space $X$ says:",
+          "q": "Baire's theorem on a non-empty complete metric space $X$ says:",
           "choices": [
             "Every compact subset is finite",
             "$X$ is not a countable union of nowhere-dense sets",
@@ -625,7 +625,7 @@
             "$X$ is second countable"
           ],
           "answer": 1,
-          "explain": "Baire category theorem: a complete metric space (or a locally compact Hausdorff space) cannot be written as $\\bigcup_n F_n$ where each $F_n$ is nowhere dense. Equivalently, a countable intersection of open dense sets is dense. This powers uniform boundedness, open mapping, and closed graph theorems."
+          "explain": "Baire category theorem: a non-empty complete metric space (or a non-empty locally compact Hausdorff space) cannot be written as $\\bigcup_n F_n$ where each $F_n$ is nowhere dense. Equivalently, a countable intersection of open dense sets is dense. This powers uniform boundedness, open mapping, and closed graph theorems."
         },
         {
           "type": "mcq",
@@ -746,7 +746,7 @@
             "Polynomials are discontinuous"
           ],
           "answer": 0,
-          "explain": "If $p$ is a polynomial with compact support, then $p$ vanishes outside some bounded interval — in particular, on an open half-line. A polynomial vanishing on an infinite set is the zero polynomial (or more strongly, vanishing on an open set). Smooth bumps like $\\exp(-1/(1-x^2))$ dodge this by being non-analytic at $x=\\pm 1$."
+          "explain": "If $p$ is a polynomial with compact support, then $p$ vanishes outside some bounded interval — in particular, on an open half-line. A polynomial that is $0$ on an open interval is the zero polynomial. It is even enough that it is $0$ on an infinite set. Smooth bumps like $\\exp(-1/(1-x^2))$ dodge this by being non-analytic at $x=\\pm 1$."
         },
         {
           "type": "numeric",
@@ -775,7 +775,7 @@
           "steps": [
             "Let $\\chi$ be a bump with $\\chi(x) = 1$ for $|x|\\le 1/2$ and $\\chi(x)=0$ for $|x|\\ge 1$.",
             "Define $f_n(x) = (a_n/n!)\\,x^n\\,\\chi(\\lambda_n x)$ for a scaling $\\lambda_n$ to be chosen.",
-            "Each $f_n$ is smooth with $f_n^{(n)}(0) = a_n$ and $f_n^{(k)}(0) = 0$ for $k < n$."
+            "Each $f_n$ is smooth with $f_n^{(n)}(0) = a_n$ and $f_n^{(k)}(0) = 0$ for every $k\\ne n$, because $\\chi=1$ near $0$."
           ],
           "choices": [
             "Let $f = \\sum a_n x^n / n!$ (the Taylor series) and invoke uniform convergence on compact sets.",
@@ -893,7 +893,7 @@
           ],
           "answer": 1,
           "hint": "Add the changes between the turns. For which function is the sum infinite?",
-          "explain": "On the partition $x_k=2/((2k+1)\\pi)$, $|f(x_k)-f(x_{k+1})|\\sim 2/((2k+1)\\pi)$, and $\\sum 1/(2k+1)$ diverges. So $V_0^1(f)=\\infty$ even though $f$ is continuous. Both $x^2$ and $|x-1/2|$ are piecewise monotone with finite TV; monotone functions on $[a,b]$ always have $V=|f(b)-f(a)|<\\infty$."
+          "explain": "On the points $x_k=2/((2k+1)\\pi)$ the values are $\\pm x_k$ with alternating signs. So $|f(x_k)-f(x_{k+1})|=x_k+x_{k+1}\\sim4/((2k+1)\\pi)$, and $\\sum1/(2k+1)$ diverges. So $V_0^1(f)=\\infty$ even though $f$ is continuous. Both $x^2$ and $|x-1/2|$ are piecewise monotone with finite TV; monotone functions on $[a,b]$ always have $V=|f(b)-f(a)|<\\infty$."
         },
         {
           "type": "multi-select",
@@ -961,7 +961,7 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A collection $\\mathcal V$ of closed intervals is a <em>Vitali cover</em> of $E\\subseteq\\mathbb{R}$ when:",
+          "q": "A collection $\\mathcal V$ of closed intervals of positive length is a <em>Vitali cover</em> of $E\\subseteq\\mathbb{R}$ when:",
           "choices": [
             "$\\mathcal V$ is finite and covers $E$.",
             "Every $x\\in E$ belongs to some interval of $\\mathcal V$.",
@@ -974,10 +974,10 @@
         },
         {
           "type": "numeric",
-          "q": "Vitali covering lemma (finite form): given a finite family of intervals in $\\mathbb{R}$ with union $U$, one can pick a disjoint subfamily whose triples (intervals tripled in length about their centers) cover $U$. If the disjoint subfamily has total length $L$, what is the largest possible value of $|U|/L$?",
+          "q": "Vitali covering lemma (finite form): given a finite family of closed intervals in $\\mathbb{R}$ with union $U$, one can pick a disjoint subfamily whose triples (intervals tripled in length about their centers) cover $U$. If the disjoint subfamily has total length $L$, what is the largest possible value of $|U|/L$?",
           "answer": 3,
           "tol": 0.000001,
-          "explain": "The greedy Vitali construction picks the longest remaining interval at each step. Tripling each chosen interval covers everything that overlapped it. So $|U|\\le 3L$, and the bound is sharp: the ratio $|U|/L$ tops out at $3$ (e.g., when overlaps cluster two equal-length intervals on each side of a chosen one)."
+          "explain": "The greedy Vitali construction picks the longest remaining interval at each step. Tripling each chosen interval covers everything that overlapped it. So $|U|\\le 3L$, and the bound is sharp: the ratio $|U|/L$ tops out at $3$. For example, choose $[0,1]$ from $[-1,0]$, $[0,1]$, $[1,2]$. Then $|U|=3$ and $L=1$."
         },
         {
           "type": "multi-select",
