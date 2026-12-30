@@ -195,15 +195,15 @@ export const FIGURES = {
   },
   // A tower of residues.
   tower: {
-    height: 312,
+    height: 352,
     desc: 'A tree with the residues mod 3 in the first row, the residues mod 9 in the second and the residues mod 27 in the third. One residue is chosen in each row. The tower is compatible if the three residues lie on one path.',
     draw(fig) {
-      const P = fig.plane(290, 108, 1, 272, 104, true); let x = [0, 0, 0]; const change = () => { goals.update(); draw(); }, fits = (/** @type {number} */ k) => x[k] % 3 ** k === x[k - 1], fine = () => fits(1) && fits(2), C = ['yellow', 'blue', 'green'], root = (/** @type {number} */ c) => x.every((v, k) => mod(v * v - c, 3 ** (k + 1)) === 0);
+      const P = fig.plane(290, 128, 1, 272, 124, true); let x = [0, 0, 0]; const change = () => { goals.update(); draw(); }, fits = (/** @type {number} */ k) => x[k] % 3 ** k === x[k - 1], fine = () => fits(1) && fits(2), C = ['yellow', 'blue', 'green'], root = (/** @type {number} */ c) => x.every((v, k) => mod(v * v - c, 3 ** (k + 1)) === 0);
       const from = (/** @type {number} */ i, /** @type {number} */ k) => Array.from({ length: 3 ** k }, (_, n) => n).find((n) => order(n, k) === i) ?? 0;
       function draw() {
         fig.clear(); tree(P, () => false); [1, 2].forEach((k) => P.path([node(x[k - 1], k), node(x[k], k + 1)], { stroke: paint(fits(k) ? 'green' : 'pink'), 'stroke-width': 3, ...(fits(k) ? {} : { 'stroke-dasharray': '5 5' }) }));
         x.forEach((v, i) => { const k = i + 1, n = 3 ** k, z = node(v, k); P.text(z, String(v), THICK, k === 3 ? 0 : z[0] > 0 ? -20 : 20, k === 3 ? 24 : -4); P.drag('x' + k, `the residue mod ${n}`, z, { step: 1, flat: true, color: paint(C[i]), say: () => `${v} mod ${n}`, ok: (/** @type {Pt} */ w) => Math.abs(w[0]) < WIDTH / 2 && Math.floor((w[0] / WIDTH + 0.5) * n) !== order(v, k), by: (/** @type {Pt} */ d) => node(from(mod(order(v, k) + d[0] + d[1], n), k), k) }, (/** @type {Pt} */ w) => { const m = from(Math.floor((w[0] / WIDTH + 0.5) * n), k); x = x.map((o, j) => (j === i ? m : o)); change(); }); });
-        fig.write(290, 240, `${x[0]} mod 3,  ${x[1]} mod 9,  ${x[2]} mod 27`, THICK); fig.write(290, 268, `squares: ${x.map((v, i) => mod(v * v, 3 ** (i + 1))).join(', ')}`); fig.write(290, 296, fine() ? 'compatible' : 'not compatible', { ...THICK, ...mid(fine() ? 'green' : 'pink') });
+        fig.write(290, 280, `${x[0]} mod 3,  ${x[1]} mod 9,  ${x[2]} mod 27`, THICK); fig.write(290, 308, `squares: ${x.map((v, i) => mod(v * v, 3 ** (i + 1))).join(', ')}`); fig.write(290, 336, fine() ? 'compatible' : 'not compatible', { ...THICK, ...mid(fine() ? 'green' : 'pink') });
       }
       const setup = () => { x = [0, 0, 0]; }, now = () => (fine() ? 'the tower is compatible.' : `the residue mod $${fits(1) ? 27 : 9}$ does not lie above the residue mod $${fits(1) ? 9 : 3}$.`), sq = (/** @type {number} */ c) => (fine() ? (root(c) ? true : `the squares are $${x.map((v, i) => mod(v * v, 3 ** (i + 1))).join(',\\ ')}$, but $${c}$ gives $${[3, 9, 27].map((n) => c % n).join(',\\ ')}$.`) : now());
       const goals = fig.goals({
@@ -231,7 +231,7 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => [c()],
         targets: [
-          { goal: 'Find a $c$ with a solution mod $3$, but none mod $9$.', setup, check: () => (S(1).length > 0 && !S(2).length) || now(), hint: 'Then $x$ must be divisible by $3$.', why: 'If $3$ divides $c$, then $3$ divides $x$, and so $9$ divides $x^2$. For $c=3$ or $c=6$ this is not possible mod $9$. At $x=0$ the derivative $2x$ is $0$ mod $3$.' },
+          { goal: 'Find a $c$ with a solution mod $3$, but none mod $9$.', setup, check: () => (S(1).length > 0 && !S(2).length) || now(), hint: 'Then $x$ must be divisible by $3$.', why: 'If $3$ divides $c$, then $3$ divides $x$, and so $9$ divides $x^2$. For $c=3$ or $c=6$ mod $9$ this is not possible. At $x=0$ the derivative $2x$ is $0$ mod $3$.' },
           { goal: 'Find a $c$ with more than three solutions mod $27$.', setup, check: () => S(3).length > 3 || now(), hint: 'Again $x$ must be divisible by $3$.', why: 'For $c=9$ the solution $0$ mod $3$ has three solutions mod $9$ above it. One of them does not lift, and the other two have three lifts each. But in $\\mathbb Z_3$ there are only the two solutions $\\pm3$.' },
           { goal: 'Find a $c$ that is not divisible by $3$, and a solution mod $3$ that does not lift.', setup, impossible: true, check: () => (c() % 3 === 0 ? '$3$ divides $c$.' : stuck() ? now() : `$c=${c()}$: ${S(1).length ? 'each solution lifts in exactly one way.' : 'there is no solution mod $3$.'}`), why: 'If $x\\ne0$ mod $3$, then the three lifts $x+3t$ have the squares $x^2+6xt$ mod $9$. These are three different numbers, because $2x$ is not $0$ mod $3$. So exactly one of them is right, and it is the same in every further step.' },
         ],
@@ -282,7 +282,7 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => [d, z],
         targets: [
-          { goal: 'Find a number of valuation $\\frac12$, in one of the three fields.', setup, check: () => two(z) === 1 || now(), hint: 'Try another field. Which number has the square $3$?', why: '$(\\sqrt3)^2=3$ has the valuation $1$, so $\\sqrt3$ has the valuation $\\frac12$. In this field there are new sizes between those of $\\mathbb Q_3$.' },
+          { goal: 'Find a number of valuation $\\frac12$, in one of the three fields.', setup, check: () => two(z) === 1 || now(), hint: 'Try another field. Which number has the square $3$?', why: 'For example $(\\sqrt3)^2=3$ has the valuation $1$, so $\\sqrt3$ has the valuation $\\frac12$. In such a field there are new sizes between those of $\\mathbb Q_3$.' },
           { goal: 'In $\\mathbb Q_3(\\sqrt2)$, find a number of valuation $1$ with $a\\ne0$ and $b\\ne0$.', setup, check: () => (d === 2 ? (two(z) === 2 && !!z[0] && !!z[1]) || now() : 'choose $\\sqrt2$.'), hint: 'It must be divisible by $3$.', why: 'For example $3+3\\sqrt2=3(1+\\sqrt2)$, and $1+\\sqrt2$ is a unit. In this field the powers of $3$ are still all the sizes.' },
           { goal: 'In $\\mathbb Q_3(\\sqrt2)$, find a number of valuation $\\frac12$.', setup, impossible: true, check: () => (d === 2 ? now() : 'choose $\\sqrt2$.'), why: 'If $3$ divides $a^2-2b^2$ and not $b$, then $(a/b)^2=2$ mod $3$, but $2$ is not a square. So $3$ divides $a$ and $b$, and then $9$ divides the norm. The power of $3$ in the norm is always even.' },
         ],
@@ -306,7 +306,7 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => [q],
         targets: [
-          { goal: 'Find $a$ and $b$ with no solution in $\\mathbb Q_3$ and in $\\mathbb Q_5$, but with solutions in $\\mathbb R$ and $\\mathbb Q_2$.', setup, check: () => ok().join() === 'true,true,false,false' || now(), hint: 'The primes $3$ and $5$ must divide $a$ or $b$.', why: '$3x^2+5y^2=z^2$. Mod $3$ we get $5y^2=z^2$, and $5=2$ is not a square mod $3$. Mod $5$ we get $3x^2=z^2$, and $3$ is not a square mod $5$.' },
+          { goal: 'Find $a$ and $b$ with no solution in $\\mathbb Q_3$ and in $\\mathbb Q_5$, but with solutions in $\\mathbb R$ and $\\mathbb Q_2$.', setup, check: () => ok().join() === 'true,true,false,false' || now(), hint: 'The primes $3$ and $5$ must divide $a$ or $b$.', why: 'For example $3x^2+5y^2=z^2$. Mod $3$ we get $5y^2=z^2$, and $5=2$ is not a square mod $3$. Mod $5$ we get $3x^2=z^2$, and $3$ is not a square mod $5$.' },
           { goal: 'Find an equation with a rational solution, where $a$ and $b$ are not squares.', setup, check: () => (!bad() && !sq(q[0]) && !sq(q[1])) || (bad() ? now() : 'one of the two numbers is a square.'), hint: 'We can look for a solution with $x=y=1$.', why: 'For example $2x^2+2y^2=z^2$ with $(1,1,2)$. The four tests are enough: for the other primes there is always a solution, and by the theorem of Hasse and Minkowski there is then a rational one.' },
           { goal: 'Find $a$ and $b$ for which there is no solution in exactly one of the four fields.', setup, impossible: true, check: () => now(), why: 'The number of fields without a solution is always even. This is Hilbert\'s product formula, and it contains the law of quadratic reciprocity. For odd primes $a=p$ and $b=q$ it compares the tests at $p$, $q$ and $2$.' },
         ],
