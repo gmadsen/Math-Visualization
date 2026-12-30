@@ -12,6 +12,8 @@
 //       * MVQuiz.init('<topic>') called
 //       * quizzes/<topic>.json bank exists on disk
 //       * every placeholder's data-concept resolves to a key in the bank
+//       * every key in the bank has a placeholder (a quiz left out of the page
+//         can never be answered, so its concept can never be mastered)
 //   - Widget count (<svg> or class="widget") > 0 on content pages
 //   - Quiz bank exists but page has no placeholders → warning (orphan bank)
 //
@@ -203,6 +205,9 @@ for (const { name: file, path: abs } of checkedPages) {
     } else {
       for (const id of placeholders) {
         if (!bank.has(id)) fail(`quiz placeholder data-concept="${id}" not in quizzes/${topic}.json`);
+      }
+      for (const id of bank) {
+        if (!placeholders.includes(id)) fail(`quizzes/${topic}.json has a quiz "${id}", but the page has no place for it`);
       }
     }
   } else {
