@@ -91,7 +91,7 @@ const num = (/** @type {number} */ v, d = 2) => { const t = v.toFixed(d); return
 const complex = ([x, y]) => (+num(x) === 0 ? `${num(y)}i` : `${num(x)}+${num(y)}i`);
 /** @param {Mode} mode @param {State} s */
 export function readoutTeX(mode, s) {
-  if (mode === 'torus') return `$\\tau=${complex(s.tau)}$ gives the same torus as $\\tau_0=${complex(reduce(s.tau))}$. At area $1$ its shortest closed curve has length $${num(girth(s.tau), 3)}$.`;
+  if (mode === 'torus') return `$\\tau=${complex(s.tau)}$ gives the same torus as $\\tau_0=${complex(reduce(s.tau))}$. At area $1$ its shortest closed curve that cannot be shrunk has length $${num(girth(s.tau), 3)}$.`;
   if (mode === 'stretch') { const k = dilatation(s.tau); return `$\\tau=${complex(s.tau)}$. The ellipse is $K=${num(k, 3)}$ times as long as wide. The distance from $i$ is $\\tfrac12\\ln K=${num(Math.log(k) / 2, 3)}$.`; }
   return `$\\gamma$ has length $${num(s.l)}$ and the shift is $t=${num(s.t)}$. Then $\\delta$ has length $${num(crossing(s.l, s.t))}$, and $\\delta'$ has length $${num(crossing(s.l, s.t + s.l))}$.`;
 }
@@ -114,7 +114,7 @@ export const GOALS = {
       hint: 'Take another pair of vectors in the square lattice.',
     },
     {
-      goal: 'Find a torus of area $1$ with a closed curve shorter than $0.5$.',
+      goal: 'Find a torus of area $1$ with a closed curve that cannot be shrunk to a point and is shorter than $0.5$.',
       check: ({ tau }) => girth(tau) < 0.5 || `the shortest has length $${num(girth(tau), 3)}$.`,
       why: 'The torus is now long and thin. The green point has left the chart at the top. Such tori lie near the edge of the space of shapes.',
       hint: 'Go down towards the real line, but not just anywhere.',
