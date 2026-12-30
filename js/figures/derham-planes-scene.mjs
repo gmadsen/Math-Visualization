@@ -55,7 +55,7 @@ export const FIGURES = {
   // The differentials at a point of a plane curve.
   fibre: {
     height: 300,
-    desc: 'A plane curve f = 0 and a point P on it. The relation df = 0 at P is a relation between dx and dy. If it is not trivial, one of them is a multiple of the other, and the curve has a tangent at P.',
+    desc: 'A plane curve f = 0 and a point P on it. The relation df = 0 at P is a relation between dx and dy. If it is not trivial, one of them is a multiple of the other, and the curve is smooth at P.',
     draw(fig) {
       const P = fig.plane(150, 145, 57, 2.35); let c = 'cusp', i = 11; const K = () => CURVES[c], z = () => K().points[i], change = () => { goals.update(); draw(); }, b = fig.choice('ka-c', () => c, (/** @type {string} */ v) => { c = v; i = v === 'circle' ? 2 : 11; change(); }), v = () => K().df(z()), n = () => fibre(v());
       function draw() {
@@ -71,7 +71,7 @@ export const FIGURES = {
         state: () => [c, i],
         targets: [
           { goal: 'On the circle, find a point where $dx=0$ and $dy\\ne0$.', setup: setup('circle'), check: () => (c === 'circle' ? (n() === 1 && Math.abs(v()[1]) < 1e-9) || 'the relation contains $dy$.' : 'choose the circle.'), hint: 'The coefficient of $dy$ must be $0$.', why: 'The tangent is vertical there. If we move along the curve, $x$ does not change to first order, so $dx=0$. But $dy$ is not $0$, and it generates the space.' },
-          { goal: 'Find a point where the space has the dimension $2$.', setup: setup('circle'), check: () => n() === 2 || now(), hint: 'Try the other curves, and look for a point without a tangent.', why: 'At $(0,0)$ both derivatives of $f$ are $0$, so there is no relation between $dx$ and $dy$. The point is singular.' },
+          { goal: 'Find a point where the space has the dimension $2$.', setup: setup('circle'), check: () => n() === 2 || now(), hint: 'Try the other curves, and look for a point where both derivatives of $f$ are $0$.', why: 'At $(0,0)$ both derivatives of $f$ are $0$, so there is no relation between $dx$ and $dy$. The point is singular.' },
           { goal: 'Find such a point on the circle.', setup: setup('circle'), impossible: true, check: () => (c === 'circle' ? now() : 'choose the circle.'), why: 'The relation is $2x\\,dx+2y\\,dy=0$. Both coefficients are $0$ only at $(0,0)$, and this point is not on the circle. So the circle is smooth.' },
         ],
         onSelect: () => draw(),
@@ -170,7 +170,7 @@ export const FIGURES = {
         state: () => [t, v],
         targets: [
           { goal: 'Make $c$ a real number, with $n\\ne0$.', setup, check: () => (v[1] !== 0 && v[0] !== 0 && Math.abs(c()[1]) < 1e-9) || (v[1] ? now() : '$n=0$.'), hint: 'Move $\\tau$ to the right.', why: 'If $c$ is real, the class is $c(dz+d\\bar z)=2c\\,dx$. Its values are $m=2c$ and $n=2c\\operatorname{Re}\\tau$. So we need $n=m\\operatorname{Re}\\tau$.' },
-          { goal: 'Make $c$ purely imaginary, but not $0$.', setup, check: () => (v[0] === 0 && v[1] !== 0) || now(), hint: 'The first value is $m=c+\\bar c$.', why: 'Then $m=0$, and the class is a multiple of $dy$. The same class has another $c$ if we change $\\tau$: the integers $m$ and $n$ do not know the complex structure, but $c$ does.' },
+          { goal: 'Make $c$ purely imaginary, but not $0$.', setup, check: () => (v[0] === 0 && v[1] !== 0) || now(), hint: 'The first value is $m=c+\\bar c$.', why: 'Then $m=0$, and the class is a multiple of $dy$. The same class has another $c$ if we change the height of $\\tau$: the integers $m$ and $n$ do not know the complex structure, but $c$ does.' },
           { goal: 'Find a class $(m,n)\\ne(0,0)$ with $c=0$.', setup, impossible: true, check: () => (v[0] || v[1] ? now() : '$(m,n)=(0,0)$.'), why: 'The class is $c\\,dz+\\bar c\\,d\\bar z$. If $c=0$, then also $\\bar c=0$, and the class is $0$. So the line of $dz$ and the line of $d\\bar z$ together give the whole space, and neither of them contains a real class other than $0$.' },
         ],
         onSelect: () => draw(),
@@ -193,7 +193,7 @@ export const FIGURES = {
         state: () => [h],
         targets: [
           { goal: 'Make the diamond of the projective plane. Its Betti numbers are $1,0,1,0,1$.', setup, check: () => (good() && H().b.join() === '1,0,1,0,1') || now(), hint: 'The number in the middle belongs to $b_2$.', why: 'The class of a line generates $H^2$, and it has the type $(1,1)$. For every projective surface $h^{1,1}$ is at least $1$.' },
-          { goal: 'Make a diamond with $b_1=4$, $b_2=6$ and $h^{2,0}=1$.', setup, check: () => (good() && H().b[1] === 4 && H().b[2] === 6 && h[2][0] === 1) || now(), hint: 'By the symmetries $b_1=2h^{1,0}$ and $b_2=2h^{2,0}+h^{1,1}$.', why: 'This is the diamond of a torus $\\mathbb C^2/\\Lambda$, with $h^{1,0}=2$ and $h^{1,1}=4$. The forms $dz_1,dz_2$ generate everything.' },
+          { goal: 'Make a diamond with $b_1=4$, $b_2=6$ and $h^{2,0}=1$.', setup, check: () => (good() && H().b[1] === 4 && H().b[2] === 6 && h[2][0] === 1) || now(), hint: 'By the symmetries $b_1=2h^{1,0}$ and $b_2=2h^{2,0}+h^{1,1}$.', why: 'This is the diamond of a torus $\\mathbb C^2/\\Lambda$, with $h^{1,0}=2$ and $h^{1,1}=4$. The forms $dz_1,dz_2$ and their conjugates generate everything.' },
           { goal: 'Make a diamond with both symmetries in which $b_1$ is odd.', setup, impossible: true, check: () => now(), why: '$b_1=h^{1,0}+h^{0,1}=2h^{1,0}$ is even. So a compact complex surface with $b_1=1$, for example a Hopf surface, is not a projective variety.' },
         ],
         onSelect: () => draw(),
