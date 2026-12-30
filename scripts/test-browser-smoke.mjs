@@ -404,13 +404,20 @@ const PAGES = [
     ],
   },
   {
-    // Number theory. s moved by keys: from 1.5 to 0.5 the alternating series still converges, and a_n = 1 does not.
+    // Number theory. Plane figures of js/figures/dirichlet-planes.mjs, and s moved by keys: from 1.5 to 0.5 the alternating series still converges, and a_n = 1 does not.
     page: 'dirichlet-series-euler-products.html',
     interact: [
       { widget: 'w-halfplane', keys: '#w-halfplane-handle', press: Array(20).fill('ArrowLeft'), verify: chartSays('converges, but not absolutely', 2) },
       { widget: 'w-halfplane', click: '[data-series=zeta]', verify: chartSays('diverges', 2) },
+      { widget: 'w-dz-inverse', click: '#w-dz-inverse-board [data-key="b2"]' },
+      { widget: 'w-dz-mult', click: '#w-dz-mult-board [data-key="a4"]' },
+      { widget: 'w-dz-char', drag: '#w-dz-char-board [data-key="z"]', by: [-100, 0] },
+      { widget: 'w-dz-mellin', click: '#w-dz-mellin-board [data-key="c2"]' },
+      { widget: 'w-dz-perron', drag: '#w-dz-perron-board [data-key="y"]', by: [-70, 0] },
+      { widget: 'w-dz-filter', click: '#w-dz-filter-board [data-key="k1"]' },
     ],
-    outcomes: ['goal w-halfplane#1 met'],
+    outcomes: ['goal w-halfplane#1 met', 'goal w-dz-char#1 met'],
+    quiz: 'euler-product-structure',
   },
   {
     // Real point counts: the bound rises when the prediction is revealed, and n = 4 and 8 show the curve is not Sato–Tate.
