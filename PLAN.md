@@ -143,7 +143,6 @@ Candidate uses, by engine. They are inputs to a page's rework (§ "Design-langua
 ## NPM packages — candidates worth evaluating
 
 - **`cheerio`** over `node-html-parser` — richer for DOM manipulation in `inject-*`/`fix-*` scripts.
-- **Retire `validate-katex.mjs`'s heuristics** — the `katex-mathml` step now typesets every static formula with the pinned KaTeX and fails on one it cannot typeset, so the older validator's source-text checks and its command whitelist (about 70 names in it are not KaTeX commands) duplicate it. Check what each still catches that the real render does not, then remove the rest.
 
 ## Deferred review items
 

@@ -11,7 +11,7 @@ You MUST read, before auditing:
 - The target topic's `concepts/<slug>.json` (for blurbs and concept titles) and `quizzes/<slug>.json`.
 - The target topic's `<slug>.html` at least skim-level, to check whether quiz questions reference content actually on the page.
 
-File fence — read only. You may not edit `quizzes/<slug>.json`, the HTML, or the concept graph. You may run `node scripts/validate-katex.mjs` (and other non-mutating validators) to surface malformed KaTeX in the bank.
+File fence — read only. You may not edit `quizzes/<slug>.json`, the HTML, or the concept graph. You may run `node scripts/validate-katex.mjs` and `node scripts/validate-katex-mathml.mjs` (and other non-mutating validators) to surface malformed KaTeX in the bank.
 
 Audit dimensions per concept entry in the bank:
 
@@ -28,7 +28,7 @@ Audit dimensions per concept entry in the bank:
 
 5. Hint quality. Flag missing `hint` fields where the fallback first-sentence-of-`explain` would be misleading or spoil the answer. Flag hints that restate the question or reveal the answer.
 
-6. Schema sanity. Flag malformed entries (e.g. MCQ `answer` out of range, numeric missing `tol`, multi-select `answer` not an array, ordering `answer` not a permutation of `items` indices). Note: the project already has `scripts/validate-katex.mjs` — surface its output rather than reimplementing KaTeX checks.
+6. Schema sanity. Flag malformed entries (e.g. MCQ `answer` out of range, numeric missing `tol`, multi-select `answer` not an array, ordering `answer` not a permutation of `items` indices). Note: the project already has `scripts/validate-katex.mjs` and `scripts/validate-katex-mathml.mjs` — surface their output rather than reimplementing KaTeX checks.
 
 Output format — a single markdown report, no file writes:
 
