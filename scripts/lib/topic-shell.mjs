@@ -289,7 +289,8 @@ function renderHead(doc, ctx, bodyText, isTourStop) {
     '<link rel="stylesheet" media="print" href="./css/print.css">',
     '<link rel="stylesheet" href="./css/theme-light.css">',
     '<script src="./js/theme-toggle.js"></script>',
-    '<script src="./concepts/bundle.js" defer></script>',
+    // This topic's part of the concept graph (scripts/lib/page-concepts.mjs).
+    `<script src="./concepts/pages/${doc.topic}.js" defer></script>`,
     '<script src="./js/topic-hotkeys.js" defer></script>',
     '<script src="./js/topic-lineage.js" defer></script>',
     '<script src="./js/progress.js"></script>',

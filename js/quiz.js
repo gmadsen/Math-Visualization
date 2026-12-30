@@ -803,7 +803,7 @@
   // ---- "Next up" panel ------------------------------------------------------
   // After v1 mastery, surface 1–3 concepts that just became `ready` because
   // the just-mastered concept was their last blocking prereq. We compute via
-  // window.__MVConcepts (the bundle) — if it isn't loaded, bail silently.
+  // window.__MVConcepts (the page's part of the concept graph) — if it isn't loaded, bail silently.
   function computeNextUp(justMasteredId){
     const bundle = global.__MVConcepts || global.MVConcepts;
     if(!bundle || !bundle.index || !bundle.topics) return [];
