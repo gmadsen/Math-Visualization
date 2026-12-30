@@ -711,6 +711,30 @@ const PAGES = [
     ],
   },
   {
+    // Measure theory, on the teaching patterns: strips, atoms, tiles, staircases, moving boxes,
+    // sections, an infinite table, densities, a hidden measure and an exponent.
+    page: 'measure-theory.html',
+    interact: [
+      { widget: 'w-rvl', click: '#rs-n [data-v="8"]', verify: goalState('met') },
+      { widget: 'w-mt-sigma', click: '[data-key=B0]', verify: goalState('met') },
+      { widget: 'w-outer', click: '[data-key=A1]', verify: goalState('met') },
+      { widget: 'w-cantor', click: '#cn-k [data-v="4"]', verify: goalState('met') },
+      { widget: 'w-preimage', click: '[data-key="2:1"]', verify: goalState('open') },
+      { widget: 'w-simple', range: '#si-a' },
+      { widget: 'w-dct', click: '#sp-h [data-v="1"]', verify: goalState('met') },
+      { widget: 'w-lp-powers', click: '[data-set="a"][data-v="0.5"]', verify: goalState('met') },
+      { widget: 'w-lp', click: '#lb-p [data-v="0.5"]', verify: goalState('open') },
+      { widget: 'w-product', click: '[data-key="q0,0"]', verify: goalState('open') },
+      { widget: 'w-product', click: '[data-key="q0,1"]', verify: goalState('met') },
+      { widget: 'w-fubini', click: '#fs-s [data-v="-1"]', verify: goalState('met') },
+      { widget: 'w-rn', click: '[data-key="p1,2"]', verify: goalState('open') },
+      { widget: 'w-riesz', range: '#te-c' },
+      { widget: 'w-hausdorff', click: '#hd-set [data-v=gasket]', verify: goalState('open') },
+      { widget: 'w-hausdorff', range: '#hd-s' },
+    ],
+    quiz: 'sigma-algebras',
+  },
+  {
     // Algebraic topology. proof-scrubber engine driven by its step buttons.
     // Algebraic topology, on the teaching patterns: paths and loops pushed across cells,
     // lifts, a cover from two permutations, chains, an exact sequence, a surface taken apart.

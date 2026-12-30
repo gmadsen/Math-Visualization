@@ -13,6 +13,7 @@ import { FNS, X_MIN, X_MAX, PAD, START, averageSlope, homeView, meanValuePoints,
 import { SERIES, TERMS, partialSums, planeAt, planeX, planeY, verdict } from '../js/figures/dirichlet-half-planes-scene.mjs';
 import { PAIRS, RUNS, SOURCES, START as BELL_START, TABLES, combine, crossing, estimates, singlet, spread } from '../js/figures/bell-samples-scene.mjs';
 import { BOUNDS, CURVES, DEGREES, averages, limit, staysAway, trace } from '../js/figures/sato-tate-moments-scene.mjs';
+import { GOALS as POWER_GOALS, MARKS as POWER_MARKS, PLACES, POWERS, integral, scene as powerScene } from '../js/figures/power-tails-scene.mjs';
 import { MOST, binEdges, meanCount, tournament } from '../js/figures/tournament-paths-scene.mjs';
 
 test('niceStep picks 1, 2 or 5 times a power of ten with at least the asked spacing', () => {
@@ -346,4 +347,25 @@ test('bell-samples: the exact values, the largest singlet value, and samples tha
       if (n === 1600) assert.equal(runs.some((s) => s > 2), source.key !== 'within');
     }
   });
+});
+
+test('power-tails: the integrals against sums, every goal, and both names in frame and clear at every setting', () => {
+  const states = PLACES.flatMap(([on]) => POWERS.map(([a]) => ({ on, a })));
+  for (const s of states) {
+    for (const p of [1, 2]) {
+      // With x = e^t the interval becomes a half-line and the integrand e^(ct), so the sum converges fast or not at all.
+      const c = (s.on === 'near' ? -1 : 1) * (1 - s.a * p), n = 60000, step = 0.002;
+      let sum = 0;
+      for (let i = 0; i < n; i++) sum += Math.exp(c * (i + 0.5) * step) * step;
+      const exact = integral(s, p);
+      if (exact < Infinity) assert.ok(Math.abs(sum - exact) < 1e-3, `${s.on} a=${s.a} p=${p}: ${sum}`);
+      else assert.ok(sum > 100, `${s.on} a=${s.a} p=${p}: ${sum}`);
+    }
+    for (const [w, h] of [[640, 300], [330, 270]]) {
+      const sc = powerScene(s, w, h);
+      assert.equal(sc.labels.length, POWER_MARKS.length);
+      for (const l of sc.labels) assert.ok(l.ok, `${s.on} a=${s.a} ${w}px: ${l.id}`);
+    }
+  }
+  for (const g of POWER_GOALS) assert.equal(states.some((s) => g.check(s) === true), !g.impossible, g.goal);
 });

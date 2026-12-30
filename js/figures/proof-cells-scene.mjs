@@ -104,7 +104,7 @@ export function chopped(necks, h, n) {
 /** @param {Mode} mode @param {number} [goal] @returns {State} */
 export const opening = (mode, goal = 0) => ({ tree: CLAIMS[goal], apart: [], presses: 0, necks: [2], past: [] });
 /** @param {Mode} mode @returns {[number, number]} */
-export const sizeOf = (mode) => (mode === 'prove' ? [640, 216] : mode === 'copies' ? [480, 200] : [480, 236]);
+export const sizeOf = (mode) => (mode === 'prove' ? [400, 216] : mode === 'copies' ? [480, 200] : [480, 236]);
 /** The buttons there are now, from left to right. @param {Mode} mode @param {State} s @returns {number[]} */
 export const buttons = (mode, s) => (mode === 'prove' ? targets(s.tree).map((_, k) => k) : mode === 'copies' ? cuts(s.apart).map((i) => 2 * i) : heads(s.necks).map((_, k) => k));
 /** The state after button k. @param {Mode} mode @param {State} s @param {number} k @returns {State} */
