@@ -10,10 +10,10 @@
           "choices": [
             "$\\mathbb{P}(\\Omega)=1$",
             "$\\mathbb{P}(\\varnothing)=0$",
-            "$\\mathbb{P}$ is countably additive on disjoint $(A_n)\\subset\\mathcal{F}$",
-            "$\\mathbb{P}(A)>0$ for every $A\\in\\mathcal{F}\\setminus\\{\\varnothing\\}$"
+            "$\\mathbb{P}(A)>0$ for every $A\\in\\mathcal{F}\\setminus\\{\\varnothing\\}$",
+            "$\\mathbb{P}$ is countably additive on disjoint $(A_n)\\subset\\mathcal{F}$"
           ],
-          "answer": 3,
+          "answer": 2,
           "explain": "A non-empty event may have probability $0$: under the uniform measure on $[0,1]$ this holds for every single point. The other three are true for every probability measure. ($\\mathbb{P}(\\varnothing)=0$ follows from countable additivity.)"
         },
         {
@@ -45,12 +45,12 @@
           "type": "mcq",
           "q": "Boole's inequality (the union bound) says $\\mathbb{P}(\\bigcup_{i=1}^nA_i)\\le\\sum_i\\mathbb{P}(A_i)$. When does equality hold?",
           "choices": [
-            "exactly if the $A_i$ all have the same probability",
             "exactly if $\\mathbb{P}(A_i\\cap A_j)=0$ for all $i\\ne j$",
+            "exactly if the $A_i$ all have the same probability",
             "exactly if the $A_i$ are independent",
             "exactly if $\\sum_i\\mathbb{P}(A_i)\\le1$"
           ],
-          "answer": 1,
+          "answer": 0,
           "hint": "What is counted twice on the right side?",
           "explain": "The right side counts an outcome once for every $A_i$ that contains it. The two sides agree exactly if the outcomes that lie in more than one $A_i$ have total probability $0$. Disjoint events are a special case. Independent events of positive probability do overlap."
         },
@@ -72,11 +72,11 @@
           "q": "Events $A$ and $B$ are independent iff:",
           "choices": [
             "$\\mathbb{P}(A\\cup B)=\\mathbb{P}(A)+\\mathbb{P}(B)$",
-            "$\\mathbb{P}(A\\cap B)=\\mathbb{P}(A)\\mathbb{P}(B)$",
+            "$\\mathbb{P}(A\\mid B)=\\mathbb{P}(B\\mid A)$",
             "$A\\cap B=\\varnothing$",
-            "$\\mathbb{P}(A\\mid B)=\\mathbb{P}(B\\mid A)$"
+            "$\\mathbb{P}(A\\cap B)=\\mathbb{P}(A)\\mathbb{P}(B)$"
           ],
-          "answer": 1,
+          "answer": 3,
           "explain": "Independence is exactly the product-factorization $\\mathbb{P}(A\\cap B)=\\mathbb{P}(A)\\mathbb{P}(B)$, which is equivalent to $\\mathbb{P}(A\\mid B)=\\mathbb{P}(A)$ when $\\mathbb{P}(B)>0$."
         },
         {
@@ -112,12 +112,12 @@
           "type": "mcq",
           "q": "Three events $A$, $B$, $C$ are pairwise independent but NOT mutually independent. Which scenario realises this?",
           "choices": [
-            "Flip two fair coins; $A=\\{H_1\\}$, $B=\\{H_2\\}$, $C=\\{H_1=H_2\\}$",
             "$A$, $B$, $C$ all disjoint with equal probability",
+            "Flip two fair coins; $A=\\{H_1\\}$, $B=\\{H_2\\}$, $C=\\{H_1=H_2\\}$",
             "$A=B=C$",
             "Three independent Bernoulli$(1/2)$ events"
           ],
-          "answer": 0,
+          "answer": 1,
           "hint": "Check both $\\mathbb{P}(X\\cap Y)=\\mathbb{P}(X)\\mathbb{P}(Y)$ for each pair and $\\mathbb{P}(A\\cap B\\cap C)=\\mathbb{P}(A)\\mathbb{P}(B)\\mathbb{P}(C)$.",
           "explain": "$A$, $B$ and $C$ have probability $\\tfrac12$. Each two of them happen together only if both coins show heads, which has probability $\\tfrac14=\\tfrac12\\cdot\\tfrac12$. But $A\\cap B\\cap C$ is the same event, and $\\tfrac14\\ne\\tfrac18$."
         },
@@ -139,11 +139,11 @@
           "q": "A random variable $X:\\Omega\\to\\mathbb{R}$ is required to be:",
           "choices": [
             "continuous",
-            "bounded",
             "$(\\mathcal{F},\\mathcal{B}(\\mathbb{R}))$-measurable",
+            "bounded",
             "invertible"
           ],
-          "answer": 2,
+          "answer": 1,
           "explain": "By definition, a random variable is a measurable function into $(\\mathbb{R},\\mathcal{B}(\\mathbb{R}))$; continuity, boundedness, and invertibility are extra hypotheses not required."
         },
         {
@@ -157,12 +157,12 @@
           "type": "mcq",
           "q": "Let $X$ and $Y$ be random variables on the same space. Which of these are always random variables?",
           "choices": [
-            "$X+Y$ and $XY$",
+            "neither in general",
             "$X+Y$, but not always $XY$",
             "$X+Y$ and $XY$, but only if $X$ and $Y$ are independent",
-            "neither in general"
+            "$X+Y$ and $XY$"
           ],
-          "answer": 0,
+          "answer": 3,
           "hint": "Both are of the form $g(X,Y)$ with a continuous function $g\\colon\\mathbb{R}^2\\to\\mathbb{R}$.",
           "explain": "The pair $(X,Y)$ is a measurable map to $\\mathbb{R}^2$, and $(x,y)\\mapsto x+y$ and $(x,y)\\mapsto xy$ are continuous, hence Borel measurable. A composition of measurable maps is measurable. Independence plays no role."
         }
@@ -172,12 +172,12 @@
           "type": "mcq",
           "q": "Why is the indicator $\\mathbf{1}_V$ of a Vitali set $V\\subset[0,1]$ NOT a random variable on $([0,1],\\mathcal{B},m)$?",
           "choices": [
-            "$V$ is uncountable",
             "$V$ is not Borel-measurable",
+            "$V$ is uncountable",
             "$\\mathbf{1}_V$ is unbounded",
             "$V$ has measure zero"
           ],
-          "answer": 1,
+          "answer": 0,
           "hint": "Which subset of $[0,1]$ is $\\{\\mathbf{1}_V=1\\}$?",
           "explain": "The set $\\{\\mathbf{1}_V=1\\}$ is $V$, and a Vitali set is not a Borel set. So the condition fails for $B=\\{1\\}$."
         },
@@ -307,11 +307,11 @@
           "q": "If $X\\sim\\text{Cauchy}(0,1)$, which statement is correct?",
           "choices": [
             "$\\mathbb{E}[X]=0$ by symmetry",
-            "$\\mathbb{E}[X]$ does not exist, because $\\int|x|/(\\pi(1+x^2))\\,dx=\\infty$",
             "$\\mathbb{E}[X]=\\infty$",
+            "$\\mathbb{E}[X]$ does not exist, because $\\int|x|/(\\pi(1+x^2))\\,dx=\\infty$",
             "$\\mathbb{E}[X^2]=1$"
           ],
-          "answer": 1,
+          "answer": 2,
           "hint": "For the Lebesgue integral to exist, we need $\\mathbb{E}[|X|]<\\infty$; symmetry is not enough.",
           "explain": "The density decays like $1/x^2$, so $\\int|x|/(1+x^2)\\,dx=\\infty$. The integral over $[-R,R]$ is $0$ for every $R$ by symmetry, but this limit is not the Lebesgue integral. The expectation is undefined."
         },
@@ -347,12 +347,12 @@
             "Identify first and third terms as $\\text{Var}(X)$ and $\\text{Var}(Y)$"
           ],
           "choices": [
-            "Apply independence: $\\mathbb{E}[(X-\\mu_X)(Y-\\mu_Y)]=\\mathbb{E}[X-\\mu_X]\\cdot\\mathbb{E}[Y-\\mu_Y]=0\\cdot 0=0$",
-            "Invoke the central limit theorem to conclude normality",
             "Differentiate both sides in $\\mu_X$",
+            "Invoke the central limit theorem to conclude normality",
+            "Apply independence: $\\mathbb{E}[(X-\\mu_X)(Y-\\mu_Y)]=\\mathbb{E}[X-\\mu_X]\\cdot\\mathbb{E}[Y-\\mu_Y]=0\\cdot 0=0$",
             "Apply the dominated convergence theorem"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "Independence factorizes the cross term; then $\\mathbb{E}[X-\\mu_X]=0$. Drop the middle term to finish."
         }
       ]
@@ -409,11 +409,11 @@
           "q": "Why does the Cauchy distribution have a characteristic function but NO moment-generating function?",
           "choices": [
             "The Cauchy PDF is not integrable",
-            "$\\mathbb{E}[e^{tX}]=\\infty$ for every $t\\ne 0$ because of the $1/x^2$ tails",
+            "Cauchy is a sub-Gaussian distribution",
             "The Cauchy is discrete",
-            "Cauchy is a sub-Gaussian distribution"
+            "$\\mathbb{E}[e^{tX}]=\\infty$ for every $t\\ne 0$ because of the $1/x^2$ tails"
           ],
-          "answer": 1,
+          "answer": 3,
           "hint": "Check whether $\\int e^{tx}/(\\pi(1+x^2))\\,dx$ converges.",
           "explain": "The heavy $1/x^2$ tails make $\\int e^{tx}/(1+x^2)\\,dx=\\infty$ for any $t\\ne 0$, so the moment generating function is infinite for every $t\\ne0$. The characteristic function $\\mathbb{E}[e^{itX}]=e^{-|t|}$ is fine because $|e^{itX}|=1$ is bounded."
         }
@@ -423,12 +423,12 @@
           "type": "mcq",
           "q": "Suppose that $\\varphi_{X_n}(t)\\to\\varphi(t)$ for every real $t$, where $\\varphi$ is some function. By Lévy's continuity theorem, which further condition ensures that the $X_n$ converge in distribution?",
           "choices": [
-            "$\\varphi$ is continuous at $t=0$",
             "$\\varphi$ is real-valued",
+            "$\\varphi$ is continuous at $t=0$",
             "the $X_n$ are integrable",
             "$\\varphi(0)=1$"
           ],
-          "answer": 0,
+          "answer": 1,
           "hint": "Try $X_n$ with the law $\\mathcal{N}(0,n)$.",
           "explain": "For $X_n\\sim\\mathcal{N}(0,n)$ the functions $e^{-nt^2/2}$ converge to $1$ at $t=0$ and to $0$ elsewhere. This limit is real with $\\varphi(0)=1$, and the $X_n$ are integrable, but there is no limit law. Continuity at $0$ prevents probability from escaping to infinity."
         }
@@ -494,11 +494,11 @@
           "q": "The 'typewriter' sequence $X_n=\\mathbf{1}_{I_n}$ where $I_n\\subset[0,1]$ cycles through dyadic intervals of decreasing length exhibits:",
           "choices": [
             "$X_n\\to 0$ a.s. but not in probability",
-            "$X_n\\to 0$ in probability but NOT almost surely",
+            "$X_n$ does not converge in any mode",
             "$X_n\\to 0$ in $L^2$ but not in distribution",
-            "$X_n$ does not converge in any mode"
+            "$X_n\\to 0$ in probability but NOT almost surely"
           ],
-          "answer": 1,
+          "answer": 3,
           "hint": "For a given $\\omega$, how often is $\\omega\\in I_n$?",
           "explain": "The lengths tend to $0$, so $\\mathbb{P}(X_n\\ne0)\\to0$. But the intervals of each length cover $[0,1]$, so every $\\omega$ is hit once for each length, and therefore infinitely often. $X_n(\\omega)$ does not converge for any $\\omega$."
         }
@@ -546,11 +546,11 @@
           "q": "Kolmogorov's SLLN requires:",
           "choices": [
             "$\\mathbb{E}[X_1^2]<\\infty$",
-            "$\\mathbb{E}|X_1|<\\infty$ and i.i.d.",
             "bounded variance, uniformly in $n$",
+            "$\\mathbb{E}|X_1|<\\infty$ and i.i.d.",
             "a finite moment-generating function"
           ],
-          "answer": 1,
+          "answer": 2,
           "explain": "Kolmogorov's SLLN requires only that $X_1,X_2,\\ldots$ are i.i.d.\\ and $\\mathbb{E}|X_1|<\\infty$; integrability suffices. Finite variance is enough but not necessary."
         }
       ],
@@ -559,12 +559,12 @@
           "type": "mcq",
           "q": "The SLLN FAILS for i.i.d.\\ $X_i\\sim\\text{Cauchy}(0,1)$. The correct reason is:",
           "choices": [
-            "Cauchy variables are not measurable",
             "$\\mathbb{E}|X_1|=\\infty$, so the integrability hypothesis fails",
+            "Cauchy variables are not measurable",
             "Cauchy is a discrete distribution",
             "The law of large numbers needs only $\\mathbb{E}[X_1]=0$"
           ],
-          "answer": 1,
+          "answer": 0,
           "hint": "Check the key hypothesis of Kolmogorov's SLLN.",
           "explain": "$\\mathbb{E}|X_1|=\\int|x|/(\\pi(1+x^2))\\,dx=\\infty$, so the integrability hypothesis of the SLLN fails. In fact, the sample mean of i.i.d.\\ Cauchys is again Cauchy, so $\\bar X_N$ does not concentrate at all."
         },
@@ -577,12 +577,12 @@
             "Apply Chebyshev: $\\mathbb{P}(|\\bar X_N-\\mu|\\ge\\varepsilon)\\le\\text{Var}(\\bar X_N)/\\varepsilon^2$"
           ],
           "choices": [
-            "Let $N\\to\\infty$: $\\sigma^2/(N\\varepsilon^2)\\to 0$, so $\\bar X_N\\to\\mu$ in probability",
+            "Differentiate both sides in $N$",
             "Apply the central limit theorem",
             "Use Jensen's inequality on $\\varepsilon$",
-            "Differentiate both sides in $N$"
+            "Let $N\\to\\infty$: $\\sigma^2/(N\\varepsilon^2)\\to 0$, so $\\bar X_N\\to\\mu$ in probability"
           ],
-          "answer": 0,
+          "answer": 3,
           "hint": "The Chebyshev bound goes to $0$ as $N\\to\\infty$.",
           "explain": "Chebyshev gives $\\mathbb{P}(|\\bar X_N-\\mu|\\ge\\varepsilon)\\le\\sigma^2/(N\\varepsilon^2)\\to 0$ for any $\\varepsilon>0$. That is convergence in probability — the statement of the weak law."
         }
@@ -619,11 +619,11 @@
           "q": "The classical CLT states that if $X_1,X_2,\\ldots$ are i.i.d.\\ with mean $\\mu$ and variance $\\sigma^2\\in(0,\\infty)$, then $\\sqrt{N}(\\bar X_N-\\mu)/\\sigma$ converges:",
           "choices": [
             "almost surely, to a random variable with law $\\mathcal{N}(0,1)$",
-            "in probability, to a random variable with law $\\mathcal{N}(0,1)$",
             "in distribution, to $\\mathcal{N}(0,1)$",
+            "in probability, to a random variable with law $\\mathcal{N}(0,1)$",
             "almost surely, to $0$"
           ],
-          "answer": 2,
+          "answer": 1,
           "explain": "The theorem is about laws: the distribution functions converge. The variables $Z_N$ themselves do not converge, neither almost surely nor in probability."
         },
         {
@@ -638,11 +638,11 @@
           "q": "Which limit theorem for sums of i.i.d. variables applies to laws with <em>infinite</em> variance?",
           "choices": [
             "the classical central limit theorem",
-            "convergence to a stable law, for laws with suitable heavy tails",
+            "the weak law in the form proved with Chebyshev's inequality",
             "the Berry–Esseen theorem",
-            "the weak law in the form proved with Chebyshev's inequality"
+            "convergence to a stable law, for laws with suitable heavy tails"
           ],
-          "answer": 1,
+          "answer": 3,
           "explain": "If the tails decay in a regular way like $|x|^{-\\alpha}$ with $0\\lt\\alpha\\lt2$, suitably scaled and centred sums converge to a stable law of index $\\alpha$. The other three results use a finite variance."
         }
       ],
@@ -664,12 +664,12 @@
           "type": "mcq",
           "q": "For i.i.d. $X_i$ with the Cauchy law of density $\\frac1{\\pi(1+x^2)}$, what is the law of $\\bar X_N=\\frac1N\\sum X_i$?",
           "choices": [
-            "approximately $\\mathcal{N}(0,\\tfrac1N)$",
             "the same Cauchy law, for every $N$",
+            "approximately $\\mathcal{N}(0,\\tfrac1N)$",
             "it tends to the constant $0$",
             "a Cauchy law that is $N$ times as narrow"
           ],
-          "answer": 1,
+          "answer": 0,
           "hint": "The characteristic function of this law is $e^{-|t|}$.",
           "explain": "The characteristic function of $\\bar X_N$ is $\\bigl(e^{-|t|/N}\\bigr)^N=e^{-|t|}$, the same as for one variable. Averaging does not concentrate the law, so neither limit theorem holds here."
         }
@@ -680,11 +680,11 @@
           "q": "Let $F_N$ be the distribution function of the standardized sum of $N$ i.i.d. variables. The Berry–Esseen theorem says $\\sup_x|F_N(x)-\\Phi(x)|\\le C\\rho/(\\sigma^3\\sqrt N)$ with $\\rho=\\mathbb{E}|X_1-\\mu|^3$. What about the rate $N^{-1/2}$?",
           "choices": [
             "it can be improved to $N^{-1}$ for all laws with three finite moments",
-            "it cannot be improved in general, as sums of coin flips show",
             "it holds only for bounded $X_i$",
+            "it cannot be improved in general, as sums of coin flips show",
             "it holds only for symmetric laws"
           ],
-          "answer": 1,
+          "answer": 2,
           "hint": "How large are the jumps of the distribution function for coin flips?",
           "explain": "For coin flips the distribution function of the sum has jumps of order $1/\\sqrt N$, and $\\Phi$ is continuous. So the largest difference is at least of this order. For laws with a density and more finite moments one can say more (Edgeworth expansions)."
         },
@@ -730,11 +730,11 @@
           "q": "The fundamental theorem for irreducible, aperiodic, finite-state Markov chains says:",
           "choices": [
             "$P^n$ has rank $1$",
-            "$P^n\\to\\Pi$ where every row of $\\Pi$ is the unique stationary distribution $\\pi$",
             "the chain returns to its starting state at regular times",
+            "$P^n\\to\\Pi$ where every row of $\\Pi$ is the unique stationary distribution $\\pi$",
             "$\\pi$ is the uniform distribution"
           ],
-          "answer": 1,
+          "answer": 2,
           "explain": "For finite-state irreducible aperiodic chains, $P^n\\to\\Pi$ with $\\Pi_{ij}=\\pi_j$ (every starting state converges to $\\pi$). This is the ergodic theorem for Markov chains."
         }
       ],
@@ -743,12 +743,12 @@
           "type": "mcq",
           "q": "Consider a reducible 2-class chain on $\\{1,2,3,4\\}$: states $\\{1,2\\}$ form one closed class, $\\{3,4\\}$ form another. How many stationary distributions does this chain have?",
           "choices": [
-            "exactly one",
             "infinitely many: a one-parameter family",
+            "exactly one",
             "two",
             "none"
           ],
-          "answer": 1,
+          "answer": 0,
           "hint": "Each closed class has its own stationary distribution; any convex combination is stationary.",
           "explain": "Each closed class has its own stationary distribution $\\pi^{(1)}$ (supported on $\\{1,2\\}$) and $\\pi^{(2)}$ (on $\\{3,4\\}$). Any $\\alpha\\pi^{(1)}+(1-\\alpha)\\pi^{(2)}$ for $\\alpha\\in[0,1]$ is stationary — the space of stationary distributions is a one-dimensional simplex. The stationary distribution is unique exactly when there is only one closed class of states that reach each other. An irreducible chain is the simplest case."
         },
@@ -766,12 +766,12 @@
           "type": "mcq",
           "q": "A Markov chain is reversible w.r.t.\\ $\\pi$ iff $\\pi_i P_{ij}=\\pi_j P_{ji}$ for all $i,j$ (detailed balance). Reversibility:",
           "choices": [
-            "implies $\\pi$ is stationary, but the reverse does not hold",
+            "implies the chain is aperiodic",
             "is equivalent to stationarity",
             "requires the chain to be finite-state",
-            "implies the chain is aperiodic"
+            "implies $\\pi$ is stationary, but the reverse does not hold"
           ],
-          "answer": 0,
+          "answer": 3,
           "hint": "Summing $\\pi_i P_{ij}=\\pi_j P_{ji}$ over $i$ gives stationarity; the reverse needs more.",
           "explain": "Summing $\\pi_iP_{ij}=\\pi_jP_{ji}$ over $i$ gives $\\sum_i\\pi_iP_{ij}=\\pi_j$, so $\\pi$ is stationary. The converse fails: on three states let $1\\to2\\to3\\to1$ with probability $\\tfrac23$ and the opposite direction with probability $\\tfrac13$. The uniform law is stationary, but $\\tfrac13\\cdot\\tfrac23\\ne\\tfrac13\\cdot\\tfrac13$."
         }
@@ -784,12 +784,12 @@
           "type": "mcq",
           "q": "A process $(M_n)_{n\\ge 0}$ adapted to a filtration $(\\mathcal{F}_n)$ is a martingale exactly if:",
           "choices": [
-            "$\\mathbb{E}[M_{n+1}\\mid\\mathcal{F}_n]=M_n$ for all $n$, and each $M_n\\in L^1$",
             "$M_n=M_0$ for all $n$",
+            "$\\mathbb{E}[M_{n+1}\\mid\\mathcal{F}_n]=M_n$ for all $n$, and each $M_n\\in L^1$",
             "the $M_n$ are independent",
             "$\\text{Var}(M_n)$ is constant"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "Martingale definition: adapted, $L^1$, and the conditional expectation of the future given the past equals the present. This captures 'fair game' gambling intuition."
         },
         {
@@ -803,12 +803,12 @@
           "type": "mcq",
           "q": "The optional-stopping theorem (Doob) says $\\mathbb{E}[M_\\tau]=\\mathbb{E}[M_0]$ for a martingale $M$ and stopping time $\\tau$, provided:",
           "choices": [
-            "$\\tau$ is bounded, OR $M$ is uniformly integrable, OR $\\tau<\\infty$ a.s.\\ with $(M_{n\\wedge\\tau})$ bounded",
             "$\\tau$ is finite",
+            "$\\tau$ is bounded, OR $M$ is uniformly integrable, OR $\\tau<\\infty$ a.s.\\ with $(M_{n\\wedge\\tau})$ bounded",
             "$M$ has finite variance",
             "No conditions are needed"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "Each of these conditions is enough. Without any condition the theorem can fail: the simple random walk stopped at $+1$ has $\\mathbb{E}[M_\\tau]=1\\ne 0=\\mathbb{E}[M_0]$."
         }
       ],
@@ -819,10 +819,10 @@
           "choices": [
             "$\\tau$ is not a stopping time",
             "$S_n$ is not a martingale",
-            "$\\tau<\\infty$ a.s.\\ but $\\mathbb{E}[\\tau]=\\infty$, and $(S_{n\\wedge\\tau})$ is not uniformly integrable",
-            "Symmetric random walk is transient"
+            "Symmetric random walk is transient",
+            "$\\tau<\\infty$ a.s.\\ but $\\mathbb{E}[\\tau]=\\infty$, and $(S_{n\\wedge\\tau})$ is not uniformly integrable"
           ],
-          "answer": 2,
+          "answer": 3,
           "hint": "$\\mathbb{E}[S_{n\\wedge\\tau}]=0$ for every $n$. Where is the negative part?",
           "explain": "The walk reaches $1$ almost surely, but $\\mathbb{E}[\\tau]=\\infty$. The stopped walk is at most $1$, and $\\mathbb{E}[S_{n\\wedge\\tau}]=0$. On the rare event $\\{\\tau>n\\}$ it is very negative, and this part keeps a mean close to $-1$ although its probability tends to $0$. So the stopped walk is not uniformly integrable, and in the limit $\\mathbb{E}[S_\\tau]=1$."
         },
@@ -845,12 +845,12 @@
           "type": "mcq",
           "q": "Doob's $L^p$ maximal inequality says: for a non-negative sub-martingale $M$ and $p>1$,",
           "choices": [
-            "$\\|\\max_{k\\le n}M_k\\|_p\\le(p/(p-1))\\|M_n\\|_p$",
-            "$\\mathbb{P}(\\max_{k\\le n}M_k\\ge\\lambda)\\le\\mathbb{E}[M_n]/\\lambda$ only",
             "maximal inequalities hold only for $p=2$",
+            "$\\mathbb{P}(\\max_{k\\le n}M_k\\ge\\lambda)\\le\\mathbb{E}[M_n]/\\lambda$ only",
+            "$\\|\\max_{k\\le n}M_k\\|_p\\le(p/(p-1))\\|M_n\\|_p$",
             "no such inequality exists for martingales"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "Doob's $L^p$ inequality: $\\|\\max_{k\\le n}M_k\\|_p\\le(p/(p-1))\\|M_n\\|_p$ for non-negative sub-martingales and $p>1$. This is the key tool for a.s.\\ convergence proofs and random-time estimates.",
           "hint": "The inequality for probabilities is the other one of Doob's two inequalities."
         },
@@ -858,12 +858,12 @@
           "type": "mcq",
           "q": "An $L^1$-bounded martingale need not converge in $L^1$. The classical counterexample is:",
           "choices": [
-            "$M_n=X_1 X_2\\cdots X_n$ where $X_i$ i.i.d.\\ with $\\mathbb{P}(X_i=2)=\\mathbb{P}(X_i=0)=1/2$",
-            "$M_n=S_n/n$ where $S_n$ is a random walk",
             "$M_n=(\\bar X_n)^2$ for i.i.d.\\ Gaussian $X_i$",
+            "$M_n=S_n/n$ where $S_n$ is a random walk",
+            "$M_n=X_1 X_2\\cdots X_n$ where $X_i$ i.i.d.\\ with $\\mathbb{P}(X_i=2)=\\mathbb{P}(X_i=0)=1/2$",
             "A constant martingale"
           ],
-          "answer": 0,
+          "answer": 2,
           "hint": "Product martingale: when does it hit $0$?",
           "explain": "$M_n$ is a product martingale with $\\mathbb{E}[M_n]=1$. But $M_n=0$ as soon as any $X_i=0$, which happens a.s. So $M_n\\to 0$ a.s.\\ but $\\mathbb{E}[M_n]=1$; convergence fails in $L^1$. UI would rule this out."
         }
@@ -895,12 +895,12 @@
           "type": "mcq",
           "q": "The quadratic variation of Brownian motion on $[0,t]$ is:",
           "choices": [
-            "$t$",
+            "$t^2$",
             "$0$",
             "$\\infty$",
-            "$t^2$"
+            "$t$"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "$\\sum_k(W_{t_{k+1}}-W_{t_k})^2\\to t$ in probability (and a.s.\\ along dyadic refinements) as the mesh shrinks. Infinite variation but finite quadratic variation is the signature of Brownian motion."
         }
       ],
