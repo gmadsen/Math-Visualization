@@ -56,26 +56,19 @@
   // ---------- the concept graph ----------
   var sections = B.sections.sections;
   var capstones = B.capstones.capstones;
-  var graph = new Map();        // id -> { topic, prereqs }, page order within a topic
+  var graph = new Map();        // id -> { topic, prereqs, why }, page order within a topic
   var info = new Map();         // id -> { id, title, blurb, href, topic }
   var topicTitle = {};
-  var dependents = new Map();
   B.index.topics.forEach(function (slug) {
     var t = B.topics[slug];
     if (!t) return;
     topicTitle[t.topic] = t.title;
     t.concepts.forEach(function (c) {
-      graph.set(c.id, { topic: t.topic, prereqs: c.prereqs || [] });
+      graph.set(c.id, { topic: t.topic, prereqs: c.prereqs || [], why: c.why || {} });
       info.set(c.id, {
         id: c.id, title: c.title, blurb: c.blurb || '', topic: t.topic, page: t.page,
         href: './' + t.page + (c.anchor ? '#' + c.anchor : ''),
       });
-    });
-  });
-  graph.forEach(function (c, id) {
-    c.prereqs.forEach(function (p) {
-      if (!dependents.has(p)) dependents.set(p, []);
-      dependents.get(p).push(id);
     });
   });
   var fieldOf = {};
@@ -86,6 +79,7 @@
     var ta = topicTitle[a] || a, tb = topicTitle[b] || b;
     return ta < tb ? -1 : ta > tb ? 1 : 0;
   }
+  function reason(user, used) { return graph.get(user).why[used]; }
   var prereqMap = new Map();
   graph.forEach(function (c, id) { prereqMap.set(id, { prereqs: c.prereqs }); });
   var capByGoal = new Map(capstones.map(function (c) { return [c.goal, c]; }));
@@ -173,12 +167,19 @@
       '<p class="pw-next-title"><a href="' + esc(c.href) + '">' + esc(c.title) + '</a></p>' +
       '<p class="pw-next-where">in ' + esc(topic) + (next === S.goal ? ', and it is the goal itself' : '') + '</p>' +
       (c.blurb ? '<p class="pw-next-blurb">' + esc(c.blurb) + '</p>' : '') +
+      whyNext(next) +
       '<div class="pw-actions">' +
         '<a class="pw-btn pw-primary" href="' + esc(c.href) + '">Study it</a>' +
         '<button type="button" class="pw-btn" data-act="know" data-id="' + esc(next) + '">I know this: mark it mastered</button>' +
         '<button type="button" class="pw-btn pw-quiet" data-act="show" data-id="' + esc(next) + '">Show it in the route</button>' +
       '</div>';
     typeset(box);
+  }
+
+  // The reason for the next step: the first concept after it that uses it and says for what.
+  function whyNext(next) {
+    var u = core.uses(next, S.route.order, graph, reason).filter(function (x) { return x.why; })[0];
+    return u ? '<p class="pw-next-why"><b>Why this step?</b> For ' + esc(info.get(u.id).title) + ': ' + esc(u.why) + '</p>' : '';
   }
 
   // ---------- the route ----------
@@ -191,14 +192,14 @@
     var c = info.get(id);
     var t = tiersOf(id);
     var st = t.state;
-    var inRoute = new Set(S.route.order);
-    function link(p) {
+    function link(p, why) {
       return '<li><button type="button" class="pw-link" data-act="select" data-id="' + esc(p) + '">' +
         ICON[stateOf(p)] + '<span>' + esc(info.get(p).title) + '</span></button>' +
-        '<span class="pw-sr"> (' + stateOf(p) + ')</span></li>';
+        '<span class="pw-sr"> (' + stateOf(p) + ')</span>' + (why ? '<p class="pw-why">' + esc(why) + '</p>' : '') + '</li>';
     }
     var needs = graph.get(id).prereqs.filter(function (p) { return graph.has(p); });
-    var leads = (dependents.get(id) || []).filter(function (d) { return inRoute.has(d); });
+    var leads = core.uses(id, S.route.order, graph, reason);
+    var told = leads.some(function (u) { return u.why; });
     var stateWords = st === 'mastered'
       ? 'Mastered' + (t.expert ? ', with the harder and expert questions passed.' : t.hard ? ', with the harder questions passed.' : '.')
       : st === 'ready' ? (id === next ? 'Ready, and the next one on the route.' : 'Ready: everything it needs is mastered.')
@@ -206,8 +207,8 @@
     return '<p class="pw-d-state">' + stateWords + '</p>' +
       (c.blurb ? '<p class="pw-d-blurb">' + esc(c.blurb) + '</p>' : '') +
       '<div class="pw-d-lists">' +
-        '<div><h4>Needs</h4>' + (needs.length ? '<ul>' + needs.map(link).join('') + '</ul>' : '<p>Nothing else: a place to start.</p>') + '</div>' +
-        (leads.length ? '<div><h4>Leads to, on this route</h4><ul>' + leads.map(link).join('') + '</ul></div>' : '') +
+        '<div><h4>Needs</h4>' + (needs.length ? '<ul>' + needs.map(function (p) { return link(p, reason(id, p)); }).join('') + '</ul>' : '<p>Nothing else: a place to start.</p>') + '</div>' +
+        (leads.length ? '<div><h4>' + (told ? 'Why this step? It is used for' : 'Leads to, on this route') + '</h4><ul>' + leads.map(function (u) { return link(u.id, u.why); }).join('') + '</ul></div>' : '') +
       '</div>' +
       '<div class="pw-actions">' +
         '<a class="pw-btn pw-primary" href="' + esc(c.href) + '">Open it in ' + esc(topicTitle[c.topic] || c.topic) + '</a>' +
