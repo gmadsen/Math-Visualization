@@ -61,6 +61,7 @@ const SKIP = new Set([
   'counterexamples.html',
   'tags.html',
   'tours.html',
+  'gallery.html',
   'widgets.html',
   'review.html',
   'search.html',

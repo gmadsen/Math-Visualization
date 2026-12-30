@@ -1,6 +1,6 @@
 # algebraic-curves-hyperelliptic-cover
 
-Click-on-SVG illustration of a hyperelliptic curve as a 2-to-1 cover of $\mathbb{P}^1$. Used in algebraic-curves-higher-genus.html §5.
+Build a double cover y^2 = f(x) of the projective line by choosing the roots of f and their multiplicities. The figure draws both square roots, real and imaginary, marks the branch points (infinity included) and solves Riemann-Hurwitz for the genus. Four goals, one of them impossible (an odd number of branch points).
 
 Bespoke passthrough entry — `renderMarkup` returns `params.bodyMarkup`
 verbatim and `renderScript` returns `params.bodyScript` verbatim

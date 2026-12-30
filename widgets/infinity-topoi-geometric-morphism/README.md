@@ -1,6 +1,6 @@
 # infinity-topoi-geometric-morphism
 
-Clickable adjunction diagram $f^* \dashv f_*$ with the two triangle identities, used in §4 of infinity-topoi.html (#geometric-morphisms-infty). Clicking an arrow ($f^*$, $f_*$, $\eta$, $\varepsilon$) or one of the triangle identities (T1, T2) updates a readout explaining its role.
+Unit and counit of a geometric morphism, computed on the Sierpinski space. A sheaf of sets there is one map F(X) to F(U), which the reader edits. Four goals ask when the unit or counit is an isomorphism, for the open inclusion, the closed point and the map to a point; the last goal is impossible because an open inclusion is an embedding. Bespoke: bodyMarkup and bodyScript are verbatim artifacts.
 
 This is a **bespoke** registry entry: the widget script is irreducibly
 idiosyncratic (per-widget closures, narrative strings, custom hit geometry)

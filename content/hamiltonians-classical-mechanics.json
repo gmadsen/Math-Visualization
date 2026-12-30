@@ -323,68 +323,19 @@
         },
         {
           "type": "widget",
-          "slug": "hamiltonians-figure",
+          "slug": "button-stepper",
           "params": {
             "widgetId": "w-conserved-quantity-noether",
-            "title": "Conserved quantities under symmetry",
-            "svg": {
-              "id": "nt-svg",
-              "viewBox": "0 -90 440 180",
-              "width": "100%",
-              "height": 220,
-              "ariaLabel": "Conserved quantity"
-            },
-            "output": {
-              "id": "nt-readout",
-              "initial": "Pick a system, then a quantity to track."
-            },
-            "hint": "Watch a quantity evolve along the flow",
-            "preRows": [
+            "title": "Does the symmetry survive?",
+            "hint": "slide the potential along the flow of $f$: does it land on itself? then say whether $f$ is conserved",
+            "layout": [
               {
-                "controls": [
-                  {
-                    "kind": "pick",
-                    "id": "nt-sys",
-                    "label": "System:",
-                    "options": [
-                      {
-                        "value": "osc",
-                        "label": "Harmonic oscillator $H = (p^2+q^2)/2$"
-                      },
-                      {
-                        "value": "cent",
-                        "label": "Central potential (2D), $H = |p|^2/2 - 1/|q|$"
-                      },
-                      {
-                        "value": "grav",
-                        "label": "Uniform gravity $H = p^2/2 + q$"
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "pick",
-                    "id": "nt-quant",
-                    "label": "Track:",
-                    "options": [
-                      {
-                        "value": "H",
-                        "label": "$H$ — energy"
-                      },
-                      {
-                        "value": "p",
-                        "label": "$p$ — linear momentum"
-                      },
-                      {
-                        "value": "L",
-                        "label": "$L$ — angular momentum (2D only)"
-                      }
-                    ]
-                  }
-                ]
+                "kind": "raw",
+                "html": "<div class=\"row\">\n    <label for=\"nt-sys\">potential $V$</label>\n    <select id=\"nt-sys\"><option value=\"grav\">V = y (uniform gravity)</option><option value=\"cent\">V = −1/r (central)</option><option value=\"chan\">V = x²/2 (channel)</option><option value=\"osc\">V = (x² + 3y²)/2 (uneven spring)</option></select>\n    <label for=\"nt-f\">$f$</label>\n    <select id=\"nt-f\"><option value=\"px\">pₓ, moves everything in x</option><option value=\"py\">p_y, moves everything in y</option><option value=\"L\">L, rotates everything</option></select>\n    <label for=\"nt-s\">flow of $f$</label><input id=\"nt-s\" type=\"range\" min=\"0\" max=\"1\" step=\"0.01\" value=\"0\">\n  </div>\n  <div style=\"display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start\">\n    <svg id=\"nt-svg\" viewBox=\"-170 -170 340 340\" width=\"340\" height=\"340\" style=\"flex:0 1 340px\"><title>Level curves of the potential, the same curves moved by the flow of f, and an orbit after the prediction</title></svg>\n    <div style=\"flex:1 1 280px\"><div id=\"nt-teach\"></div><p class=\"small\">grey: level curves of $V$. violet: the same curves after the flow of $f$. The kinetic energy $|p|^2/2$ is unchanged by all three flows.</p></div>\n  </div>"
               }
             ],
-            "sectionComment": "§4 conserved quantity tracker",
-            "bodyScript": "  const svg = document.getElementById(\"nt-svg\");\n  if(!svg) return;\n  const sysSel = document.getElementById(\"nt-sys\");\n  const qSel = document.getElementById(\"nt-quant\");\n  const W = 440, H = 180;\n\n  function flow(sys, q, p, dt){\n    if(sys === \"osc\"){\n      // 1D: dq=p, dp=-q\n      const c = Math.cos(dt), s = Math.sin(dt);\n      const q0 = q[0], p0 = p[0];\n      return [[c*q0 + s*p0], [-s*q0 + c*p0]];\n    }\n    if(sys === \"cent\"){\n      // 2D central potential, RK4 in 10 substeps (no softening: it would change H; this orbit keeps r > 0.9)\n      function rhs(q,p){\n        const r = Math.hypot(q[0],q[1]);\n        return { dq: p.slice(), dp: [-q[0]/(r*r*r), -q[1]/(r*r*r)] };\n      }\n      function add(a,b,s){ return a.map((v,i)=>v + s*b[i]); }\n      const h = dt/10;\n      for(let k=0;k<10;k++){\n        const k1 = rhs(q,p);\n        const k2 = rhs(add(q,k1.dq,h/2), add(p,k1.dp,h/2));\n        const k3 = rhs(add(q,k2.dq,h/2), add(p,k2.dp,h/2));\n        const k4 = rhs(add(q,k3.dq,h),   add(p,k3.dp,h));\n        q = q.map((v,i)=>v + h*(k1.dq[i]+2*k2.dq[i]+2*k3.dq[i]+k4.dq[i])/6);\n        p = p.map((v,i)=>v + h*(k1.dp[i]+2*k2.dp[i]+2*k3.dp[i]+k4.dp[i])/6);\n      }\n      return [q, p];\n    }\n    if(sys === \"grav\"){\n      // 1D: dq=p, dp=-1, solved exactly (an Euler step would gain dt²/2 of energy per step)\n      return [[q[0] + dt*p[0] - dt*dt/2], [p[0] - dt]];\n    }\n  }\n\n  function quantity(sys, q, p){\n    if(sys === \"osc\")  return { H: (p[0]*p[0]+q[0]*q[0])/2, p: p[0], L: NaN };\n    if(sys === \"cent\") return {\n      H: 0.5*(p[0]*p[0]+p[1]*p[1]) - 1/Math.hypot(q[0],q[1]),\n      p: Math.hypot(p[0],p[1]),\n      L: q[0]*p[1] - q[1]*p[0]\n    };\n    if(sys === \"grav\") return { H: p[0]*p[0]/2 + q[0], p: p[0], L: NaN };\n  }\n\n  function simulate(){\n    const sys = sysSel.value;\n    let q, p;\n    if(sys === \"cent\"){ q = [1.2, 0]; p = [0, 0.85]; }\n    else if(sys === \"grav\"){ q = [2]; p = [1.5]; }\n    else { q = [1]; p = [0.5]; }\n    const T = 12, dt = 0.05, N = T/dt;\n    const series = [];\n    for(let i=0;i<N;i++){\n      series.push(quantity(sys,q,p));\n      [q,p] = flow(sys,q,p,dt);\n    }\n    return series;\n  }\n\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const series = simulate();\n    const sys = sysSel.value, key = qSel.value;\n    const ys = series.map(s => s[key]);\n    if(ys.some(isNaN)){\n      svg.appendChild(SVG(\"text\",{x:W/2,y:0,\"font-size\":12,fill:\"var(--mute)\",\"text-anchor\":\"middle\"})).textContent =\n        \"Angular momentum L only defined for the 2D central potential.\";\n      document.getElementById(\"nt-readout\").textContent = \"Pick a 2D system to track L.\";\n      return;\n    }\n    const ymin = Math.min(...ys), ymax = Math.max(...ys);\n    const yrange = ymax - ymin;\n    // The flows above are exact or err by under 1e-11 over this run; a quantity that\n    // truly varies here changes by more than 0.1. So the verdict is span < 1e-9.\n    const isConserved = yrange < 1e-9;\n    const ymid = (ymin + ymax)/2, yscale = isConserved ? 1 : yrange;\n    const name = (sys === \"cent\" && key === \"p\") ? \"|p|\" : key;\n    const pad = 30;\n    function px(i){ return pad + (W - 2*pad) * i/series.length; }\n    function py(v){ return -((v - ymid)/yscale) * 120; }\n    // axes\n    svg.appendChild(SVG(\"line\",{x1:pad,y1:60,x2:W-pad,y2:60,stroke:\"var(--line)\"}));\n    svg.appendChild(SVG(\"text\",{x:W-pad,y:75,\"font-size\":10,fill:\"var(--mute)\",\"text-anchor\":\"end\"})).textContent = \"time →\";\n    // value line\n    const d = \"M\" + ys.map((v,i)=>`${px(i).toFixed(1)} ${py(v).toFixed(1)}`).join(\" L \");\n    const color = isConserved ? \"var(--green)\" : \"var(--pink)\";\n    svg.appendChild(SVG(\"path\",{d,fill:\"none\",stroke:color,\"stroke-width\":1.6}));\n    const labelTxt = isConserved ? \"conserved\" : \"varies\";\n    svg.appendChild(SVG(\"text\",{x:pad+8,y:-65,\"font-size\":11,fill:color})).textContent =\n      `${name}(t)  —  ${labelTxt}  ·  range [${ymin.toFixed(3)}, ${ymax.toFixed(3)}]`;\n    document.getElementById(\"nt-readout\").textContent =\n      `${name} over t∈[0,12]:  min=${ymin.toFixed(3)}, max=${ymax.toFixed(3)}, span=${yrange.toFixed(4)} (${isConserved ? \"constant\" : \"not constant\"})`;\n  }\n\n  sysSel.addEventListener(\"change\", draw);\n  qSel.addEventListener(\"change\", draw);\n  draw();"
+            "sectionComment": "§4 Noether: move the potential, then check f along an orbit",
+            "bodyScript": "  const svg = $('#nt-svg'), sysS = $('#nt-sys'), fS = $('#nt-f'), sS = $('#nt-s');\n  if(!svg) return;\n  const U = 52, range = (a,b,n) => Array.from({length:n + 1},(_,i)=>a + (b - a)*i/n);\n  const oval = (rx,ry) => range(0,2*Math.PI,90).map(t=>[rx*Math.cos(t),ry*Math.sin(t)]);\n  // H = |p|²/2 + V in the plane. grad: ∇V; levels: level curves of V as point lists; start: [x, y, p_x, p_y].\n  // The channel's levels are at equal steps of V, so no shift lays them on each other.\n  const SYS = {\n    grav:{grad:()=>[0,1], levels:range(-6,6,12).map(c=>[[-9,c],[9,c]]), start:[-2.2,-1.2,0.9,2.2], T:4.4},\n    cent:{grad:(x,y)=>{ const r3 = Math.hypot(x,y)**3; return [x/r3,y/r3]; }, levels:[0.6,1.2,1.8,2.4,3].map(r=>oval(r,r)), start:[2,0,0,0.55], T:14},\n    chan:{grad:x=>[x,0], levels:[0,1,2,3,4,5].flatMap(k=>k ? [1.3*Math.sqrt(k),-1.3*Math.sqrt(k)] : [0]).map(c=>[[c,-9],[c,9]]), start:[1.6,-2.8,0,0.45], T:12.4},\n    osc:{grad:(x,y)=>[x,3*y], levels:[0.7,1.4,2.1,2.8].map(r=>oval(r,r/Math.sqrt(3))), start:[2,0.3,0.5,1.7], T:18}\n  };\n  const F = { px:s=>s[2], py:s=>s[3], L:s=>s[0]*s[3] - s[1]*s[2] };\n  const NAME = { px:'p_x', py:'p_y', L:'L' };\n  // the flow of f on positions: translation for p_x, p_y, rotation for L\n  const move = (k,s) => k === 'px' ? ([x,y])=>[x + 1.1*s,y] : k === 'py' ? ([x,y])=>[x,y + 0.7*s] : ([x,y])=>{ const c = Math.cos(1.2*s), n = Math.sin(1.2*s); return [c*x - n*y,n*x + c*y]; };\n  function orbit(){\n    const S = SYS[sysS.value], h = 0.002, out = [S.start]; let s = S.start;\n    const rhs = z => { const g = S.grad(z[0],z[1]); return [z[2],z[3],-g[0],-g[1]]; }, ad = (a,b,k)=>a.map((v,i)=>v + k*b[i]);\n    for(let i = 0; i < S.T/h; i++){\n      const a = rhs(s), b = rhs(ad(s,a,h/2)), c = rhs(ad(s,b,h/2)), e = rhs(ad(s,c,h));\n      s = s.map((v,j)=>v + h*(a[j] + 2*b[j] + 2*c[j] + e[j])/6);\n      if(i % 10 === 9) out.push(s);\n    }\n    return out;\n  }\n  const span = o => { const v = o.map(F[fS.value]); return [Math.min(...v),Math.max(...v)]; };\n  const kept = o => { const [a,b] = span(o); return b - a < 1e-6; };\n  let shown = false;\n  function draw(){\n    svg.querySelectorAll(':scope > :not(title)').forEach(n=>n.remove());\n    const df = SVG('defs'), cp = SVG('clipPath',{id:'nt-clip'}); cp.appendChild(SVG('rect',{x:-160,y:-160,width:320,height:320})); df.appendChild(cp); svg.appendChild(df);\n    svg.appendChild(SVG('rect',{x:-160,y:-160,width:320,height:320,fill:'var(--inset)',stroke:'var(--line)'}));\n    const g = SVG('g',{'clip-path':'url(#nt-clip)'}); svg.appendChild(g);\n    const path = (pts,o) => g.appendChild(SVG('path',{d:pts.map(([x,y],i)=>(i ? 'L' : 'M') + (x*U).toFixed(1) + ' ' + (-y*U).toFixed(1)).join(''),fill:'none',...o}));\n    const S = SYS[sysS.value], mv = move(fS.value,+sS.value);\n    for(const c of S.levels) path(c,{stroke:'var(--mute)','stroke-width':3.4,'stroke-opacity':0.55});\n    for(const c of S.levels) path(c.map(mv),{stroke:'var(--violet)','stroke-width':1.6,'stroke-dasharray':'7 4'});\n    if(shown){\n      const o = orbit(), k = kept(o);\n      path(o,{stroke:k ? 'var(--green)' : 'var(--pink)','stroke-width':2.6});\n      g.appendChild(SVG('circle',{cx:o[0][0]*U,cy:-o[0][1]*U,r:5,fill:'var(--yellow)'}));\n    }\n  }\n  const prompt = () => 'Is $' + NAME[fS.value] + '$ conserved along the orbits?';\n  const ask = MVTeach.commit('#nt-teach', {\n    prompt:prompt(), options:[{value:true,label:'conserved'},{value:false,label:'not conserved'}],\n    answer:()=>kept(orbit()),\n    explain:k=>{ const [a,b] = span(orbit()); return k\n      ? 'On this orbit $' + NAME[fS.value] + '=' + a.toFixed(3) + '$ throughout. The flow of $' + NAME[fS.value] + '$ carries $V$ to itself, so $\\\\{' + NAME[fS.value] + ',H\\\\}=0$.'\n      : 'On this orbit $' + NAME[fS.value] + '$ runs from $' + a.toFixed(2) + '$ to $' + b.toFixed(2) + '$. Its flow moves $V$ off itself, so it is not a symmetry of $H$.'; },\n    onReveal:()=>{ shown = true; draw(); }, onHide:()=>{ shown = false; draw(); }\n  });\n  function change(){ ask.reset(); ask.setPrompt(prompt()); draw(); }\n  sysS.addEventListener('change',change); fS.addEventListener('change',change); sS.addEventListener('input',draw);\n  draw();"
           }
         },
         {
