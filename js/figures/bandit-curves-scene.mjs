@@ -160,7 +160,7 @@ export const GOALS = {
     {
       goal: 'Choose one $m$ for which the regret is less than $30$, whatever the gap is.',
       check: ({ m }) => { const w = worstGap(m); return w.regret < 30 || `at $\\Delta=${w.gap.toFixed(2)}$ the regret is $${w.regret.toFixed(1)}$.`; },
-      why: 'The worst gap is neither large nor tiny: a large one is soon seen, and a tiny one costs little.',
+      why: 'Up to $m=25$ the worst gap is small but not tiny, about $0.12$. From $m=26$ on it is the largest gap, $1$, because every trial of the worse arm costs $1$.',
       hint: 'The chart on the right shows the regret for every gap. The pink point is its highest place.',
     },
     {

@@ -134,7 +134,7 @@ export const GOALS = {
       goal: 'Make the regret at least $6$.',
       impossible: true,
       check: (s) => `the regret is $${regret('leader', s).regret}$.`,
-      why: 'Each error of the learner is also an error of the expert who was leading. So the errors of A and B stay close to each other: if the learner errs $L$ times, the better expert errs at least $\\frac{L-1}2$ times. The regret is at most $\\frac{L+1}2$, and $L\\le10$.',
+      why: 'Each error of the learner is also an error of the expert who was leading. So if the learner errs $L$ times, the better expert errs at least $\\frac{L-1}2$ times. The regret is at most $\\frac{L+1}2$, and $L\\le10$.',
     },
   ],
   halving: [
