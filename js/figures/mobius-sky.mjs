@@ -51,15 +51,17 @@ function mount(widget) {
     },
     describe: () => `S, a star at z = ${plain(value(state.S))}; the heading is ${plain(value(inSky(AXES[state.axis].u)))}. Arrow keys move it.`,
   });
+  const flat = (/** @type {unknown} */ err) => {
+    widget.dataset.stage = 'none';
+    console.info(`figure mobius-sky (#${id}): the plane only:`, err);
+  };
   try {
     stage = startStage(el('stage'), {
+      failed: flat,
       label: 'The sky as a sphere with you in the middle. Lines run from the star S, as seen standing still and as seen moving, to you.',
       solid: () => solid(state), view: VIEW, reach: REACH,
     });
-  } catch (err) {
-    widget.dataset.stage = 'none';
-    console.info(`figure mobius-sky (#${id}): the plane only:`, err);
-  }
+  } catch (err) { flat(err); }
   for (const [part, view] of /** @type {[string, [number, number]][]} */ ([['above', [-90, 89.9]], ['home', VIEW]])) el(part).addEventListener('click', () => stage?.look(...view));
 
   guess.addEventListener('change', draw);

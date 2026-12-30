@@ -8,11 +8,10 @@
 // It draws only when something changed. Colours are the page's tokens, read
 // again when the theme or colour scheme changes. Labels are HTML over the
 // canvas: text the browser sets, readable by the contrast check.
+// Three.js is large, so it is fetched, and the picture made, only when the
+// reader comes near the figure.
 
-import * as Three from '../../vendor/three/three.mjs';
 import { accentText } from './board.mjs';
-
-const T = /** @type {any} */ (Three);
 
 /** @typedef {[number, number, number]} V3  x and y in the plane, t up */
 /**
@@ -31,16 +30,43 @@ export function canDraw3D() {
   } catch { return false; }
 }
 
+/** How far below or above the window a picture is made ready. */
+const NEAR = '800px';
+
 /**
- * Starts the picture in `host` and returns `draw()`, to call after a change
+ * Starts the picture in `host`, once it is nearly in view, and returns `draw()`, to call after a change
  * of state, and `look(az, el)`, which puts the camera at an azimuth and
- * elevation in degrees. Throws when WebGL is missing: the caller keeps its flat view.
+ * elevation in degrees. Throws when WebGL is missing, and calls `failed` when
+ * Three.js cannot be loaded or started later: the caller keeps its flat view.
  * @param {HTMLElement} host
- * @param {{ label: string, solid: () => Solid, view: [number, number], reach: number, sphere?: number }} figure
+ * @param {Figure & { failed: (err: unknown) => void }} figure
  *   `reach`: how far from the middle the picture must show; `sphere`: the radius of the see-through sphere at the middle
  */
-export function startStage(host, { label, solid, view, reach, sphere = 1 }) {
+export function startStage(host, { failed, ...figure }) {
   if (!canDraw3D()) throw new Error('this browser has no WebGL 2');
+  /** @type {ReturnType<typeof makeStage> | null} */
+  let stage = null;
+  let view = figure.view;
+  // Until the first picture is drawn the empty frame says it is not ready.
+  host.setAttribute('aria-busy', 'true');
+  const ready = () => host.removeAttribute('aria-busy');
+  const seen = new IntersectionObserver((entries) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    seen.disconnect();
+    import('../../vendor/three/three.mjs').then((Three) => {
+      stage = makeStage(Three, host, { ...figure, view });
+      requestAnimationFrame(() => requestAnimationFrame(ready));
+    }).catch((err) => { ready(); failed(err); });
+  }, { rootMargin: NEAR });
+  seen.observe(host);
+  return {
+    draw: () => stage?.draw(),
+    look: (/** @type {number} */ az, /** @type {number} */ el) => { view = [az, el]; stage?.look(az, el); },
+  };
+}
+/** @typedef {{ label: string, solid: () => Solid, view: [number, number], reach: number, sphere?: number }} Figure */
+/** @param {any} T  Three.js @param {HTMLElement} host @param {Figure} figure */
+function makeStage(T, host, { label, solid, view, reach, sphere = 1 }) {
   const renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
   const canvas = /** @type {HTMLCanvasElement} */ (renderer.domElement);
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));

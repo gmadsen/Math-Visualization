@@ -1549,6 +1549,8 @@ async function interact(page, step) {
   const label = `widget #${step.widget}`;
   assert((await widget.count()) === 1, `${label} not found`);
   await widget.scrollIntoViewIfNeeded();
+  // A picture in space is fetched and drawn when its figure comes near the window.
+  await widget.locator('.mv-stage[aria-busy]').waitFor({ state: 'detached', timeout: 10000 });
   // Two reads 300 ms apart must agree, otherwise the widget animates by
   // itself and "it changed" would prove nothing about the control.
   const read = () => widget.innerHTML();
