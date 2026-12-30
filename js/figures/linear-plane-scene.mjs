@@ -153,6 +153,8 @@ export const FRAME = {
   map: { half: 4, charts: 2 }, kernel: { half: 4, charts: 2 }, det: { half: 4, charts: 2 },
   basis: { half: 4, charts: 1 }, eigen: { half: 2.5, charts: 1 }, project: { half: 4, charts: 1 }, stretch: { half: 2.5, charts: 1 },
 };
+/** The greatest t for which the point t·W of the line is on its chart. */
+export const REACH = FRAME.project.half / Math.max(...W.map(Math.abs));
 
 /** @param {Cols} m @returns {Cols} */
 const copy = ([a, b]) => [[...a], [...b]];
@@ -192,8 +194,7 @@ export function moved(mode, s, id, z, step) {
     return next;
   }
   if (h.move === 'line') {
-    const most = half / Math.max(...W.map(Math.abs));
-    next.t = Math.min(most, Math.max(-most, snap(dot(z, W) / dot(W, W))));
+    next.t = Math.min(REACH, Math.max(-REACH, snap(dot(z, W) / dot(W, W))));
     return next;
   }
   const to = /** @type {V} */ (z.map((q) => Math.min(half, Math.max(-half, snap(q)))));
@@ -201,6 +202,8 @@ export function moved(mode, s, id, z, step) {
   else if (id === 'c2') next.cols[1] = to;
   else /** @type {any} */ (next)[id] = to;
   if (mode === 'map' && id !== 'g' && apply(next.cols, next.x).some((q) => Math.abs(q) > half)) return null;
+  // The nearest point must be one that p can reach.
+  if (id === 'v' && Math.abs(nearest(next.v)) > REACH) return null;
   return next;
 }
 
@@ -248,7 +251,7 @@ export function readoutTeX(mode, s) {
     }
     case 'eigen': {
       const x = direction(s.angle), y = apply(m, x), off = lineAngle(x, y);
-      const says = norm(y) < EPS ? '$Tx=0$, which lies on the line of $x$.' : off < 1e-6 ? `$Tx=${num(dot(x, y))}\\,x$ stays on the line of $x$.` : `$Tx$ is $${num(off, 0)}^\\circ$ off the line of $x$.`;
+      const says = norm(y) < EPS ? '$Tx=0$, which lies on the line of $x$.' : off < 1e-6 ? `$Tx=${num(dot(x, y))}\\,x$ stays on the line of $x$.` : `$Tx$ is $${num(off, 2)}^\\circ$ off the line of $x$.`;
       return `$T=${mat(m)}$, $\\ x$ at $${num(s.angle, 1)}^\\circ$. ${says}`;
     }
     case 'project': {

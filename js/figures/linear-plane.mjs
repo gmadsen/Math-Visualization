@@ -30,7 +30,7 @@ function question(mode, now) {
   if (mode === 'map') {
     return {
       prompt: `Where does $T$ send $x=${vec(now().x)}$? Put $G$ there.`,
-      commitHint: 'Only $Te_1$ and $Te_2$ are drawn. They are enough.',
+      commitHint: 'Of the vectors, only $e_1$ and $e_2$ have their images drawn. They are enough.',
       describe: () => `Your guess is $G=${vec(now().g)}$.`,
       answer: () => apply(now().cols, now().x),
       same: (/** @type {V} */ a, /** @type {V} */ b) => Math.hypot(a[0] - b[0], a[1] - b[1]) < 0.01,
@@ -58,7 +58,7 @@ function question(mode, now) {
       commitHint: 'The dashed segment is $v-p$. Make it as short as you can.',
       describe: () => `Your point is $p=${combination([now().t, 0], 'u', '')}$.`,
       answer: () => nearest(now().v),
-      same: (/** @type {number} */ a, /** @type {number} */ b) => Math.abs(a - b) <= 0.1,
+      same: (/** @type {number} */ a, /** @type {number} */ b) => Math.abs(a - b) <= 0.1 + 1e-9, // 0.1 either way, in spite of rounding
       explain: (/** @type {number} */ t) => `The nearest point is $Pv=${combination([t, 0], 'u', '')}$, where $v-Pv$ is perpendicular to $W$.`,
     };
   }
@@ -241,6 +241,7 @@ function mount(widget) {
       }
       return best;
     },
+    inPlot: ([x, y]) => cur.charts.some(({ plot }) => x >= plot.x && x <= plot.x + plot.w && y >= plot.y && y <= plot.y + plot.h),
     at: (q) => /** @type {import('./layout.mjs').Pt} */ (cur.dots.find((d) => d.handle && d.id === q)?.p),
     moveTo: (q, p) => move(q, pointAt(cur, handles.find((x) => x.id === q)?.chart ?? 0, p)),
     grab: (q) => points[q].rendNode.focus({ preventScroll: true }), // the arrow keys then act on it

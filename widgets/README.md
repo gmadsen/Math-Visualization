@@ -175,6 +175,8 @@ SVG(tag, attrs)                 // create namespaced SVG element
 ensureArrow(svg, id, color)     // define an arrowhead marker once per svg
 drawArrow(svg, p1, p2, opts)    // curved arrow with optional label, marker auto-defed
 drawNode(svg, x, y, label, opts) // circle + centered label
+dragSurface(svg)                // once per svg the reader drags in: a touch never scrolls the page,
+                                // and a finger near a handle (inline grab/resize cursor) takes it
 setMathHTML(el, html)           // set el's HTML and typeset its $…$ maths with the page's
                                 // KaTeX macros — use it for any readout or label a script
                                 // rewrites (textContent leaves TeX raw)
@@ -223,7 +225,7 @@ For widgets that previously had `yaw`/`pitch` sliders, **remove the slider** —
 Every topic page loads `js/figure-fit.js`. At viewports up to 700 px wide it measures each widget SVG's smallest label as drawn and, if it is under 11 px (W6), gives the figure a minimum width and wraps it in a box that scrolls sideways, with a rail under it (shows the view, pans on press or drag) and a "Whole figure" button. Tables wider than the page scroll in the same box. Above 700 px it does nothing. What it needs from a widget:
 
 - **A `viewBox`, and labels as SVG `<text>`** (or HTML in a `foreignObject`). Canvas text is invisible to it.
-- **A figure you drag or rotate declares `touch-action:none`** on the SVG or on its handles, as the drag engines and `make3DDraggable` do. Without it, a sideways drag on a phone pans the figure instead of moving the point.
+- **A figure you drag or rotate declares `touch-action:none` on the whole SVG**, not only on its handles: call `dragSurface(svg)`, or use a drag engine or `make3DDraggable`, which do it. A touch anywhere in such a figure must not scroll the page. Without it, a drag on a phone scrolls the page or pans the figure instead of moving the point.
 - **Size from the `viewBox`, not from the parent's width**: the SVG's parent may be the scroll box.
 
 ## Consumers

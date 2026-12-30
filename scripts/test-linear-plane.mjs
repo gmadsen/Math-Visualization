@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { boxesOverlap } from '../js/figures/layout.mjs';
-import { FRAME, GOALS, HANDLES, MATRICES, MENUS, apply, at, combination, coordinates, det, direction, dot, inBasis, invariantLines, kernelDirection, lineAngle, moved, nearest, norm, opening, pointAt, rank, readoutTeX, scene, singular, W } from '../js/figures/linear-plane-scene.mjs';
+import { FRAME, GOALS, HANDLES, MATRICES, MENUS, REACH, apply, at, combination, coordinates, det, direction, dot, inBasis, invariantLines, kernelDirection, lineAngle, moved, nearest, norm, opening, pointAt, rank, readoutTeX, scene, singular, W } from '../js/figures/linear-plane-scene.mjs';
 
 const near = (a, b, tol = 1e-9) => assert.ok(Math.abs(a - b) < tol, `${a} vs ${b}`);
 const MODES = Object.keys(HANDLES);
@@ -63,6 +63,26 @@ test('coordinates rebuild the vector, and determinant and trace do not depend on
 
 test('the nearest point of the line leaves a perpendicular difference', () => {
   for (const v of [[1, 3], [-2, 4], [2, 1], [0, 0]]) { const t = nearest(v); near(dot([v[0] - t * W[0], v[1] - t * W[1]], W), 0); }
+});
+
+test('v goes only where p can reach the nearest point', () => {
+  const s = opening('project');
+  let refused = 0, kept = 0;
+  for (const x of grid(4, 0.5)) for (const y of grid(4, 0.5)) {
+    const next = moved('project', s, 'v', [x, y]);
+    if (!next) { refused++; assert.ok(Math.abs(nearest([x, y])) > REACH); continue; }
+    kept++;
+    const t = moved('project', next, 't', [nearest(next.v) * W[0], nearest(next.v) * W[1]]).t;
+    assert.ok(Math.abs(t - nearest(next.v)) <= 0.1 + 1e-9, `v=${next.v}: p stops at ${t}`);
+  }
+  assert.deepEqual([refused, kept], [12, 277]);
+});
+
+test('the eigenvector readout never calls a turned vector unturned', () => {
+  for (const { cols } of Object.values(MATRICES)) for (let angle = 0; angle < 360; angle++) {
+    const said = readoutTeX('eigen', { ...opening('eigen'), cols, angle });
+    assert.ok(!said.includes('$0^\\circ$ off'), `${JSON.stringify(cols)} at ${angle}: ${said}`);
+  }
 });
 
 test('every possible goal can be met with the handles, no goal is met at the start, and the impossible ones never are', () => {

@@ -158,57 +158,19 @@
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "button-stepper",
           "params": {
             "widgetId": "w-dbar",
-            "title": "Hörmander cost: tune the weight",
-            "hint": "strict PSH weight $\\varphi(z) = c|z|^2$; raising $c$ lowers Hörmander's bound $1/c$, in norms weighted by $e^{-\\varphi}$",
-            "controls": [
+            "title": "Choose a solution of $\\bar\\partial u = d\\bar z$",
+            "hint": "drag the zero of $u$: which solution costs least?",
+            "layout": [
               {
-                "type": "slider",
-                "id": "db-c",
-                "label": "weight curvature $c$:",
-                "min": 0.1,
-                "max": "3.0",
-                "value": "1.0",
-                "format": "separate",
-                "step": 0.05
-              },
-              {
-                "type": "span",
-                "id": "db-c-out",
-                "class": "readout",
-                "text": "1.00"
-              },
-              {
-                "type": "slider",
-                "id": "db-r",
-                "label": "disk radius $R$:",
-                "min": 0.5,
-                "max": 2.5,
-                "value": 1.5,
-                "format": "separate",
-                "step": 0.05
-              },
-              {
-                "type": "span",
-                "id": "db-r-out",
-                "class": "readout",
-                "text": "1.50"
+                "kind": "raw",
+                "html": "<div class=\"row\">\n    <label for=\"db-c\">weight $c=$ <output id=\"db-cv\"></output></label><input id=\"db-c\" type=\"range\" min=\"0.3\" max=\"3\" step=\"0.05\" value=\"1\">\n  </div>\n  <div class=\"row\">\n    <label for=\"db-r\">disc radius $R=$ <output id=\"db-rv\"></output></label><input id=\"db-r\" type=\"range\" min=\"0.5\" max=\"2.5\" step=\"0.05\" value=\"1.5\">\n  </div>\n  <div style=\"display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start\">\n    <svg id=\"db-svg\" viewBox=\"0 0 340 400\" width=\"340\" height=\"400\" style=\"flex:0 1 340px;touch-action:none\"><title>The disc shaded by the weighted size of u, with a draggable zero, and bars comparing the cost of u with the bound</title></svg>\n    <div style=\"flex:1 1 280px\"><p class=\"small\">Every $u = \\bar z - \\bar w$ solves the equation, and $w$ is its zero. Shading: $|u|^2e^{-\\varphi}$ with $\\varphi = c|z|^2$. The cost is $\\|u\\|^2_\\varphi / \\|d\\bar z\\|^2_\\varphi$.</p><div id=\"db-teach\"></div></div>\n  </div>"
               }
             ],
-            "svg": {
-              "id": "db-svg",
-              "viewBox": "0 0 620 280",
-              "width": 620,
-              "height": 280,
-              "title": "Hörmander's L² bound as a function of weight curvature"
-            },
-            "readout": {
-              "id": "db-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const svg = $('#db-svg'), cIn = $('#db-c'), rIn = $('#db-r'), cOut = $('#db-c-out'), rOut = $('#db-r-out'), out = $('#db-out');\n  const W = 620, H = 280;\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    svg.appendChild(SVG(\"rect\",{x:0,y:0,width:W,height:H,fill:\"var(--bg)\"}));\n    const c = +cIn.value, R = +rIn.value;\n    cOut.textContent = c.toFixed(2);\n    rOut.textContent = R.toFixed(2);\n    // Bar length is proportional to the bound 1/c; full width is 1/c = 10, its value at the slider's minimum c = 0.1.\n    const ratio = 1 / c;\n    const xMin = 60, xMax = W - 40, y0 = 130;\n    svg.appendChild(SVG(\"line\", {x1: xMin, y1: y0, x2: xMax, y2: y0, stroke: \"var(--mute)\", \"stroke-width\": 1}));\n    // Tick marks for c = 0.1, 0.5, 1, 2, 3\n    [0.1, 0.5, 1, 2, 3].forEach(cv => {\n      const x = xMin + (xMax - xMin) * (cv - 0.1) / 2.9;\n      svg.appendChild(SVG(\"line\", {x1: x, y1: y0 - 4, x2: x, y2: y0 + 4, stroke: \"var(--mute)\", \"stroke-width\": 1}));\n      const t = SVG(\"text\", {x: x, y: y0 + 18, \"font-size\": 11, fill: \"var(--mute)\", \"text-anchor\": \"middle\"});\n      t.textContent = \"c=\" + cv; svg.appendChild(t);\n    });\n    // Marker at current c\n    const xMark = xMin + (xMax - xMin) * (c - 0.1) / 2.9;\n    svg.appendChild(SVG(\"circle\", {cx: xMark, cy: y0, r: 6, fill: \"var(--yellow)\"}));\n    // Bar showing ratio\n    const barTop = 50, barH = 50;\n    const barW = (xMax - xMin) * ratio / 10;\n    svg.appendChild(SVG(\"rect\", {x: xMin, y: barTop, width: barW, height: barH, fill: \"var(--cyan)\", opacity: 0.4}));\n    const lbl = SVG(\"text\", {x: xMin, y: barTop - 6, \"font-size\": 12, fill: \"var(--ink)\"});\n    lbl.textContent = \"Hörmander's bound on ‖u‖² / ‖α‖²:  1 / c   (bar: full width = 10)\";\n    svg.appendChild(lbl);\n    // Header title\n    const hd = SVG(\"text\", {x: 30, y: 30, \"font-size\": 13, fill: \"var(--ink)\"});\n    hd.textContent = \"Bounded disk |z| < R  with weight φ(z) = c|z|²\"; svg.appendChild(hd);\n    // Footer note\n    const fn = SVG(\"text\", {x: xMin, y: H - 30, \"font-size\": 12, fill: \"var(--mute)\"});\n    fn.textContent = \"Higher c → smaller bound 1/c, but the weight exp(−φ) counts u and α less far from 0.\"; svg.appendChild(fn);\n    // Weighted area of the disk: ∫_{|z|<R} e^{−c|z|²} dA = 2π ∫_0^R e^{−cr²} r dr = (π/c)(1 − e^{−cR²}).\n    const area = Math.PI / c * (1 - Math.exp(-c * R * R));\n    setMathHTML(out,\n      `$i\\\\partial\\\\bar\\\\partial\\\\varphi = c\\\\, i\\\\partial\\\\bar\\\\partial|z|^2$ with $c = ${c.toFixed(2)}$, so Hörmander gives a solution with $\\\\|u\\\\|_\\\\varphi^2 \\\\le \\\\tfrac1c \\\\|\\\\alpha\\\\|_\\\\varphi^2 = ${ratio.toFixed(3)}\\\\,\\\\|\\\\alpha\\\\|_\\\\varphi^2$ (an upper bound, not the optimal constant).\\n` +\n      `Weighted area of the disk: $\\\\int_{|z| \\\\lt R} e^{-c|z|^2}\\\\,dA = \\\\tfrac{\\\\pi}{c}\\\\bigl(1 - e^{-cR^2}\\\\bigr) = ${area.toFixed(4)}$ at $R = ${R.toFixed(2)}$.`);\n  }\n  cIn.addEventListener(\"input\", render);\n  rIn.addEventListener(\"input\", render);\n  render();\n})();\n</script>",
-            "wrapperHasId": true
+            "sectionComment": "§3 dbar: the least-norm solution against the Hörmander bound",
+            "bodyScript": "  const svg = $('#db-svg'), cS = $('#db-c'), rS = $('#db-r');\n  if(!svg) return;\n  const U = 62, O = 170, w = {x:0.9,y:0.6};\n  // z̄ is orthogonal to the constants on a disc with a radial weight, so cost(z̄ − w̄) = mean of |z|² + |w|².\n  const st = () => { const c = +cS.value, R = +rS.value, e = Math.exp(-c*R*R), base = 1/c - R*R*e/(1 - e), d = Math.hypot(w.x,w.y); return {c,R,d,base,cost:base + d*d,bound:1/c}; };\n  function text(x,y,s,o){ const t = SVG('text',{x,y,'font-size':14,...o}); t.textContent = s; svg.appendChild(t); }\n  function draw(){\n    const focus = document.activeElement && document.activeElement.id === 'db-w';\n    svg.querySelectorAll(':scope > :not(title)').forEach(n=>n.remove());\n    const s = st(), NR = 14, NT = 40; $('#db-cv').textContent = s.c.toFixed(2); $('#db-rv').textContent = s.R.toFixed(2);\n    const pt = (r,k) => { const t = 2*Math.PI*k/NT; return (O + U*r*Math.cos(t)).toFixed(1) + ' ' + (O - U*r*Math.sin(t)).toFixed(1); };\n    for(let i = 0; i < NR; i++) for(let k = 0; k < NT; k++){\n      const r0 = s.R*i/NR, r1 = s.R*(i + 1)/NR, r = (r0 + r1)/2, t = 2*Math.PI*(k + 0.5)/NT;\n      const v = ((r*Math.cos(t) - w.x)**2 + (r*Math.sin(t) - w.y)**2)*Math.exp(-s.c*r*r), m = Math.round(100*v/(v + 0.6)), col = 'color-mix(in srgb, var(--cyan) ' + m + '%, var(--inset))';\n      svg.appendChild(SVG('path',{d:'M' + pt(r0,k) + 'L' + pt(r1,k) + 'L' + pt(r1,k + 1) + 'L' + pt(r0,k + 1) + 'Z',fill:col,stroke:col,'stroke-width':0.6}));\n    }\n    svg.appendChild(SVG('circle',{cx:O,cy:O,r:U*s.R,fill:'none',stroke:'var(--mute)','stroke-width':1.5}));\n    svg.appendChild(SVG('path',{d:'M' + (O - 5) + ' ' + O + 'h10M' + O + ' ' + (O - 5) + 'v10',stroke:'var(--mute)','stroke-width':1.5}));\n    const h = SVG('circle',{id:'db-w',cx:O + U*w.x,cy:O - U*w.y,r:9,fill:'var(--yellow)',stroke:'var(--panel)','stroke-width':2,tabindex:0,role:'button','aria-label':'zero of u, move with the arrow keys',style:'cursor:grab'});\n    svg.appendChild(h); if(focus) h.focus();\n    text(O + U*w.x + 13,O - U*w.y + 5,'w',{'font-style':'italic','font-weight':700,class:'halo'});\n    const ok = s.cost <= s.bound + 1e-9;\n    [['cost of u',s.cost,ok ? 'var(--green)' : 'var(--pink)',352],['bound 1/c',s.bound,'var(--violet)',378]].forEach(([l,v,col,y])=>{\n      text(76,y + 13,l,{'text-anchor':'end'}); svg.appendChild(SVG('rect',{x:84,y,width:Math.min(200,v*40),height:17,rx:3,fill:col})); text(292,y + 13,v.toFixed(2),{}); });\n  }\n  const over = s => s.cost <= s.bound + 1e-9 ? '' : 'it costs ' + s.cost.toFixed(2) + ', and the bound is ' + s.bound.toFixed(2) + '.';\n  const goals = MVTeach.targets('#db-teach',{ state:st, targets:[\n    { goal:'Find a solution within Hörmander’s bound.', check:s=>over(s) || true, hint:'Try moving $w$ towards the centre.', why:'The theorem promises that one solution fits. Most do not.' },\n    { goal:'Keep $|w| \\\\ge 1$ and stay within the bound.', check:s=>s.d < 0.995 ? 'the zero is only ' + s.d.toFixed(2) + ' from the centre.' : over(s) || true, hint:'The bound is $1/c$. Which way does $c$ have to go?', why:'A flatter weight gives a weaker bound, so more solutions fit under it.' },\n    { goal:'Find a solution that costs less than $u=\\\\bar z$ on the same disc.', impossible:true, check:s=>s.cost < s.base - 1e-9 ? true : '$\\\\bar z$ costs ' + s.base.toFixed(2) + ', and this one costs ' + s.cost.toFixed(2) + '.', why:'$\\\\bar z$ is orthogonal to every holomorphic $h$, so $\\\\|\\\\bar z+h\\\\|^2=\\\\|\\\\bar z\\\\|^2+\\\\|h\\\\|^2$. The least-norm solution is the one orthogonal to $\\\\ker\\\\bar\\\\partial$.' }\n  ]});\n  const change = () => { goals.update(); draw(); };\n  function to(x,y){ const n = Math.hypot(x,y), k = n > 2.5 ? 2.5/n : 1; w.x = x*k; w.y = y*k; if(Math.hypot(w.x,w.y) < 0.06) w.x = w.y = 0; change(); }\n  let drag = false;\n  const move = e => { const p = new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse()); to((p.x - O)/U,(O - p.y)/U); };\n  svg.addEventListener('pointerdown',e=>{ if(e.target.id !== 'db-w') return; drag = true; svg.setPointerCapture(e.pointerId); e.preventDefault(); });\n  svg.addEventListener('pointermove',e=>{ if(drag) move(e); });\n  ['pointerup','pointercancel'].forEach(n=>svg.addEventListener(n,()=>{ drag = false; }));\n  svg.addEventListener('keydown',e=>{ const k = {ArrowLeft:[-0.1,0],ArrowRight:[0.1,0],ArrowUp:[0,0.1],ArrowDown:[0,-0.1]}[e.key]; if(!k || e.target.id !== 'db-w') return; e.preventDefault(); to(w.x + k[0],w.y + k[1]); });\n  cS.addEventListener('input',change); rS.addEventListener('input',change); draw();"
           }
         },
         {
