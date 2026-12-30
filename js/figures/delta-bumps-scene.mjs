@@ -55,7 +55,7 @@ export const GOALS = [
   {
     phi: 'mid', goal: 'Choose a test function and an $n$ so that the integral is exactly $\\varphi(0)$.',
     check: (s) => (gap(s) < 1e-9 || `the difference is $${gap(s).toFixed(gap(s) < EPS ? 6 : 3)}$, not $0$.`), hint: 'Where is the mean equal to the value at the end point?',
-    why: 'On $[0,\\tfrac12]$ the function $\\varphi_3$ is constant. So for $n\\ge2$ the box does not see the difference between itself and $\\delta_0$.',
+    why: 'On $[0,\\tfrac12]$ the function $\\varphi_3$ is constant. So for $n\\ge2$ the test function $\\varphi_3$ cannot tell the box from $\\delta_0$.',
   },
   {
     phi: 'mid', impossible: true, goal: 'Choose an $n$ so that the integral is exactly $\\varphi(0)$ for all three test functions.',

@@ -47,7 +47,7 @@
             "The piecewise-linear $f_n$ that equals $0$ on $[0,\\tfrac12]$, equals $1$ on $[\\tfrac12+\\tfrac1n,1]$, and is linear in between is Cauchy in $L^2$ but its $L^2$ limit $\\mathbf 1_{[1/2,1]}$ is not (a.e. equal to) a continuous function; the completion is $L^2[0,1]$"
           ],
           "answer": 3,
-          "explain": "The piecewise-linear approximations $f_n$ to the step $\\mathbf 1_{[1/2,1]}$ form a Cauchy sequence in $C[0,1]$ under $\\|\\cdot\\|_{L^2}$ (the squared $L^2$ distance between consecutive terms is $O(1/n)$), and they converge in $L^2$ to $\\mathbf 1_{[1/2,1]}$ — which is not equal a.e. to any continuous function. So $C[0,1]$ is not closed under $L^2$ limits; its metric completion is $L^2[0,1]$. (The classic non-witness is $g_n(x)=x^n$: its $L^2$ norm $1/\\sqrt{2n+1}\\to 0$, so $g_n\\to 0$ in $L^2$, and $0$ is continuous — no incompleteness.)"
+          "explain": "The piecewise-linear approximations $f_n$ to the step $\\mathbf 1_{[1/2,1]}$ form a Cauchy sequence in $C[0,1]$ under $\\|\\cdot\\|_{L^2}$ (for $m\\gt n$ the squared $L^2$ distance between $f_n$ and $f_m$ is less than $1/n$), and they converge in $L^2$ to $\\mathbf 1_{[1/2,1]}$ — which is not equal a.e. to any continuous function. So $C[0,1]$ is not closed under $L^2$ limits; its metric completion is $L^2[0,1]$. (The classic non-witness is $g_n(x)=x^n$: its $L^2$ norm $1/\\sqrt{2n+1}\\to 0$, so $g_n\\to 0$ in $L^2$, and $0$ is continuous — no incompleteness.)"
         },
         {
           "type": "mcq",
@@ -367,13 +367,13 @@
           "type": "mcq",
           "q": "A classical application of Banach–Steinhaus (the uniform boundedness principle): there exists a continuous $2\\pi$-periodic function whose Fourier series diverges at a dense set of points. Which functional is 'resonating' in the proof?",
           "choices": [
-            "the $N$-th partial-sum evaluated at $0$: $L_N(f)=S_N f(0)$ on $C(\\mathbb{T})$, whose norm is the $N$-th Lebesgue constant $\\|L_N\\|\\sim\\log N\\to\\infty$",
+            "the $N$-th partial-sum evaluated at $0$: $L_N(f)=S_N f(0)$ on $C(\\mathbb{T})$, whose norm is the $N$-th Lebesgue constant: $\\|L_N\\|$ grows like a constant times $\\log N$, so $\\|L_N\\|\\to\\infty$",
             "the $L^2$ projection onto trigonometric polynomials",
             "the Cesàro mean",
             "the identity on $C(\\mathbb{T})$"
           ],
           "answer": 0,
-          "explain": "Banach–Steinhaus says: if $\\sup_N\\|L_N\\|=\\infty$, then $\\{f:\\sup_N|L_N(f)|<\\infty\\}$ is meager. The Lebesgue constants $\\|L_N\\|=\\int_{-\\pi}^\\pi|D_N(t)|dt/(2\\pi)$ grow like $\\log N$, so the set of $f$ with $S_N f(0)$ bounded is meager — and for generic $f$, the Fourier series diverges at $0$. By translation, divergence occurs on a dense set."
+          "explain": "Banach–Steinhaus says: if $\\sup_N\\|L_N\\|=\\infty$, then $\\{f:\\sup_N|L_N(f)|<\\infty\\}$ is meager. The Lebesgue constants $\\|L_N\\|=\\int_{-\\pi}^\\pi|D_N(t)|dt/(2\\pi)$ grow like a constant times $\\log N$, so the set of $f$ with $S_N f(0)$ bounded is meager — and for generic $f$, the Fourier series diverges at $0$. The same holds at every other point. For a countable dense set of points, the exceptional sets together are still meager, so a generic $f$ has a Fourier series that diverges at all of them."
         },
         {
           "type": "proof-completion",
@@ -796,7 +796,7 @@
             0,
             1
           ],
-          "explain": "$\\ell^p,L^p$ for $1\\lt p<\\infty$ and Hilbert spaces are reflexive. $L^1$ is not ($L^{1**}=L^{\\infty *}\\supsetneq L^1$). $C[0,1]$ is not (its dual is measures, whose dual is much larger). $\\ell^\\infty$ is not (its dual contains Banach limits outside $\\ell^1$)."
+          "explain": "$\\ell^p,L^p$ for $1\\lt p<\\infty$ and Hilbert spaces are reflexive. $L^1$ is not ($L^{1**}=L^{\\infty *}\\supsetneq L^1$). $C[0,1]$ is not (its dual is measures, whose dual is much larger). $\\ell^\\infty$ is not: its dual contains Banach limits outside $\\ell^1$, so $\\ell^1$ is not reflexive, and a Banach space is reflexive exactly if its dual is."
         },
         {
           "type": "mcq",
