@@ -646,6 +646,10 @@ const META_PAGES = [
       await page.locator('#results a[href*="category-theory.html"]').first()
         .waitFor({ timeout: 5000 })
         .catch(() => { throw new Error('search for "Yoneda" returned no category-theory result'); });
+      // The quiz questions are a second file, loaded once a search is typed.
+      await page.locator('#results .hit .label.question').first()
+        .waitFor({ timeout: 5000 })
+        .catch(() => { throw new Error('search for "Yoneda" returned no quiz question'); });
     },
   },
   {
