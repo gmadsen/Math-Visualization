@@ -25,6 +25,14 @@
           "html": "<p>In $d$ dimensions the value in a cell is a normal random number with the mean $0$ and the variance $h^{-d}$. Then the integral of the noise over a region $A$ made of cells has the variance</p>\n$$h^{2d}\\cdot h^{-d}\\cdot(\\text{number of cells in }A)=|A|,$$\n<p>on every grid. In the limit $h\\to0$ there are no values any more, but there are still integrals. So <strong>white noise</strong> is a <a href=\"./sobolev-spaces-distributions.html#test-functions\">distribution</a>: it gives a random number $\\xi(\\varphi)$ to each test function $\\varphi$. These numbers are jointly normal, with the mean $0$ and</p>\n$$E\\left[\\xi(\\varphi)\\,\\xi(\\psi)\\right]=\\int\\varphi\\,\\psi.$$\n<p>In our equation the noise lives in space <em>and</em> time, so a cell is a small piece of space during a short time.</p>\n"
         },
         {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./sobolev-spaces-distributions.html#test-functions\">Test functions and the space of distributions</a></li>\n    <li><a href=\"./stochastic-processes-and-martingales.html#continuous-martingales\">Continuous-time martingales and Brownian motion</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./stochastic-pdes.html#waves\">Stochastic PDEs</a> · Stochastic heat equation</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
           "type": "quiz",
           "concept": "spde-noise",
           "html": "<div class=\"quiz\" data-concept=\"spde-noise\"></div>"
@@ -55,6 +63,14 @@
         {
           "type": "raw",
           "html": "<p>In balance the curve $u$ is a <strong>Brownian bridge</strong>: a <a href=\"./stochastic-processes-and-martingales.html#continuous-martingales\">Brownian motion</a> that is conditioned to be back at $0$ at the end. So the heat equation with noise makes Brownian paths and then keeps changing them. It is a movement in the space of all curves.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./partial-differential-equations.html#heat\">Heat equation and the heat kernel</a></li>\n    <li><a href=\"./stochastic-calculus.html#sde\">Stochastic differential equations</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./stochastic-pdes.html#kernel\">Stochastic PDEs</a> · Mild solution and the variance at a point</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "quiz",
@@ -165,6 +181,10 @@
         },
         {
           "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./stochastic-pdes.html#rough\">Stochastic PDEs</a> · Roughness and parabolic scaling</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
           "html": "</section>"
         }
       ]
@@ -183,6 +203,10 @@
         },
         {
           "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./stochastic-pdes.html#product\">Stochastic PDEs</a> · Multiplicative noise and intermittency</div>\n    <div><a href=\"./stochastic-pdes.html#renormalize\">Stochastic PDEs</a> · Wick square and renormalization</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
           "html": "</section>"
         }
       ]
@@ -193,6 +217,14 @@
         {
           "type": "raw",
           "html": "<section id=\"product\">\n<h2>5. Noise that multiplies</h2>\n<p>In many models the noise acts more strongly where there is more to act on. Think of plants that multiply at random rates and spread. Then the noise is multiplied by the solution:</p>\n$$\\partial_tu=\\tfrac12\\,\\partial_x^2u+u\\,\\xi.$$\n<p>This is the <strong>stochastic heat equation with multiplicative noise</strong>. In one dimension $u$ is a continuous function, and one can define the product as Kiyosi Itô did: the value of $u$ is taken just <em>before</em> the kick. Then the kick has the mean $0$, and the mean $E[u(t,x)]$ solves the usual heat equation. If we begin with $u=1$, the mean stays $1$ for all times.</p>\n<p>But the mean is misleading here. One can show that for large $t$</p>\n$$E\\left[u^2\\right]\\approx e^{t/4},\\qquad\\text{and typically}\\qquad u\\approx e^{-t/24}.$$\n<p>(Both hold up to factors that grow or fall more slowly than any exponential.) So at most places almost nothing is left, and there are a few rare places with enormous peaks. They keep the mean at $1$. This is called <strong>intermittency</strong>.</p>\n<h3>Paths in a random landscape</h3>\n<p>The <a href=\"./stochastic-calculus.html#feynman-kac\">Feynman–Kac formula</a> gives a second picture. The value $u(t,x)$ is a sum over all paths that end in $x$ at the time $t$. Each path has a weight: the exponential of the noise it has met. So a path tries to visit good places, but it must not bend too much. Physicists call this a <em>directed polymer</em> in a random medium. A few good paths carry most of the weight, and this is why there are peaks.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./stochastic-calculus.html#feynman-kac\">Feynman–Kac formula</a></li>\n    <li><a href=\"./stochastic-calculus.html#ito-integral\">Itô integral</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./stochastic-pdes.html#growth\">Stochastic PDEs</a> · KPZ equation</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "quiz",
@@ -226,6 +258,10 @@
           "html": "<p>Now let chance play. Each valley waits for a random time, with the exponential distribution, and then a block falls. After a long time $t$ the surface has a smooth form, and on top of it there are fluctuations. For this model Kurt Johansson showed in 2000 that they have the size $t^{1/3}$ and follow a law from the theory of <a href=\"./random-matrix-theory.html#tracy-widom\">random matrices</a>, the one of Tracy and Widom. Without the second term of the equation, the size would be $t^{1/4}$.</p>\n<table class=\"plain\"><thead><tr><th></th><th>height varies by</th><th>over a distance of</th></tr></thead><tbody><tr><td>heat equation with noise</td><td>$t^{1/4}$</td><td>$t^{1/2}$</td></tr><tr><td>KPZ equation</td><td>$t^{1/3}$</td><td>$t^{2/3}$</td></tr></tbody></table>\n<h3>A hidden infinity</h3>\n<p>What does the KPZ equation mean? In space $h$ is about as rough as a Brownian path. So its slope $\\partial_xh$ is a distribution, like white noise, and its <em>square</em> is infinite. The step from $u$ to $h$ shows the same. If the noise is smoothed on the scale $\\varepsilon$, Itô's formula adds a constant $-C_\\varepsilon$ to the equation, and $C_\\varepsilon\\to\\infty$ as $\\varepsilon\\to0$. So the right equation is, formally,</p>\n$$\\partial_th=\\tfrac12\\,\\partial_x^2h+\\tfrac12\\left(\\left(\\partial_xh\\right)^2-\\infty\\right)+\\xi.$$\n<p>For many years the only way out was to <em>define</em> $h$ as $\\ln u$. In 2013 Martin Hairer gave a meaning to the equation itself.</p>\n"
         },
         {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./random-matrix-theory.html#tracy-widom\">Tracy–Widom and the soft edge</a></li>\n    <li><a href=\"./stochastic-calculus.html#ito-formula\">Itô's formula</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
           "type": "quiz",
           "concept": "spde-growth",
           "html": "<div class=\"quiz\" data-concept=\"spde-growth\"></div>"
@@ -247,6 +283,10 @@
           "type": "quiz",
           "concept": "spde-renormalize",
           "html": "<div class=\"quiz\" data-concept=\"spde-renormalize\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./stochastic-pdes.html#equilibrium\">Stochastic PDEs</a> · Equilibrium of a stochastic PDE</div>\n    <div><a href=\"./stochastic-pdes.html#structures\">Stochastic PDEs</a> · Subcritical equations and regularity structures</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
@@ -278,6 +318,10 @@
         {
           "type": "raw",
           "html": "<section id=\"equilibrium\">\n<h2>9. What happens after a long time?</h2>\n<p>Take a particle in $\\mathbb R^n$ that rolls downhill in a landscape $V$ and is kicked at random:</p>\n$$dx=-\\tfrac12\\nabla V(x)\\,dt+dB.$$\n<p>After a long time its position has the density $\\tfrac1c\\,e^{-V(x)}$, if this function has a finite integral $c$. This is the <a href=\"./statistical-mechanics.html#boltzmann-canonical\">law of Boltzmann</a>. Many stochastic PDEs have the same form, with a function $u$ in place of the point $x$. Let</p>\n$$V(u)=\\int\\left(\\tfrac12|\\nabla u|^2+F(u)\\right)dx.$$\n<p>Then rolling downhill gives $\\partial_tu=\\tfrac12\\Delta u-\\tfrac12F'(u)+\\xi$. For $F=0$ this is the equation of section 1. Its equilibrium has the \"density\" $e^{-\\frac12\\int|\\nabla u|^2}$, and in one dimension this is a way to describe the Brownian bridge. For $F(u)=\\tfrac12u^4$ we get the cubic equation of section 7.</p>\n<p>So an SPDE can be used to build a probability law on functions or distributions: start anywhere, and wait. Giorgio Parisi and Yong-Shi Wu proposed this in 1981 for quantum field theory. It is called <strong>stochastic quantization</strong>. For the cubic equation in two and three dimensions this program has been carried out. For $d=4$ Michael Aizenman and Hugo Duminil-Copin showed in 2021 that one gets nothing new: the laws that arise as limits of lattice models are normal, as if there were no cubic term.</p>\n<h3>Where such equations come from</h3>\n<ul>\n<li><strong>Magnets.</strong> In a plane model of a magnet in which each atom feels many others, the magnetization near the critical temperature follows the cubic equation in two dimensions (Jean-Christophe Mourrat and Hendrik Weber, 2017).</li>\n<li><strong>Fluids.</strong> For the plane <a href=\"./fluid-dynamics.html\">Navier–Stokes equations</a> a random force that acts only on a few long waves can be enough: there is exactly one equilibrium, and the fluid forgets how it started (Martin Hairer and Jonathan Mattingly, 2006).</li>\n<li><strong>Filtering.</strong> To estimate a hidden moving state from noisy data, one follows its probability density. Up to a factor that makes the total $1$, it satisfies a linear SPDE with the data as noise.</li>\n</ul>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./statistical-mechanics.html#boltzmann-canonical\">Boltzmann distribution and the canonical ensemble</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "quiz",
