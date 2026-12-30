@@ -2,10 +2,45 @@
 // ABOUTME: Unit tests for "Drop one condition" on counterexamples.html (js/figures/dropped-{charts,region}-scene.mjs), without
 // ABOUTME: a browser: each claim against a computation of its own, the goals over all states, and labels in the frame.
 
+//
+// The page is hand-written, so the static forms of its three figures (what a
+// reader sees where the modules do not load, as from file://) stand in it as
+// markup. `--write` puts them there from the scenes the live figures use; the
+// last test fails when they differ.
+
 import assert from 'node:assert/strict';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { LABEL_PX, RADIUS, TICK_PX } from '../js/figures/chart-scene.mjs';
 import * as C from '../js/figures/dropped-charts-scene.mjs';
 import * as R from '../js/figures/dropped-region-scene.mjs';
+import { escapeHtml } from '../widgets/_shared/escape.mjs';
+import { figureWidget, staticPanels } from '../widgets/_shared/static-figure.mjs';
+
+const PAGE = new URL('../counterexamples.html', import.meta.url);
+/** The widgets of the page: id, module, mode, title, hint. */
+const WIDGETS = [
+  ['w-drop-slope', 'dropped-charts', 'slope', 'The average slope', 'move a and b along the graph; the dashed line has the average slope, pink circles have no derivative'],
+  ['w-drop-region', 'dropped-region', 'region', 'A region in the complex plane', 'press a square of side 1 to add it to the region or to take it away; the first cross is the point 0; in a hole stands the integral once round it'],
+  ['w-drop-limit', 'dropped-charts', 'limit', 'Heights that grow', 'drag the blue point or use the slider; yellow is the smallest function above all blue ones'],
+];
+function markup([id, figure, mode, title, hint]) {
+  const cells = figure === 'dropped-region', slider = `<span class="mv-slider"><label for="${id}-k">exponent $k$</label><input type="range" id="${id}-k" min="-2" max="1" step="0.25" value="${C.opening().k}"><span id="${id}-k-v">${C.opening().k}</span></span>`;
+  const [w, h] = cells ? R.sizeOf() : C.sizeOf(mode);
+  return figureWidget({
+    widgetId: id, figure, title, hint, boardClass: cells ? 'mv-table-board' : 'mv-board',
+    board: cells ? `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${escapeHtml(title)}"><g class="mv-cells">${R.draw(mode, R.opening(mode))}</g></svg>`
+      : staticPanels({ id, title, desc: 'The opening state of the figure.', w, h, scene: C.scene(mode, C.opening(), w, h), marks: C.MARKS[mode], dotR: RADIUS, labelPx: LABEL_PX, tickPx: TICK_PX }),
+    controls: [`${mode === 'limit' ? slider : ''}<button type="button" id="${id}-reset">Reset</button>`, `<div class="mv-teach" id="${id}-teach" data-runtime="MVTeach"></div>`],
+    readout: escapeHtml(cells ? R.readoutTeX(mode, R.opening(mode)) : C.readoutTeX(mode, C.opening())),
+  }).replace(`data-figure="${figure}"`, `data-figure="${figure}" data-mode="${mode}"`)
+    .replace(/ role="img"><title>([^<]*)<\/title>/, ' role="img" aria-label="$1">'); // the name as fix-a11y.mjs writes it
+}
+const fence = (id) => new RegExp(`(<!-- static-figure ${id} begin -->\n)[\\s\\S]*?(\n<!-- static-figure ${id} end -->)`);
+if (process.argv.includes('--write')) {
+  const html = readFileSync(PAGE, 'utf8');
+  writeFileSync(PAGE, WIDGETS.reduce((t, w) => t.replace(fence(w[0]), (_, a, b) => a + markup(w) + b), html));
+}
 
 const tenths = Array.from({ length: 51 }, (_, i) => +(-2.5 + i / 10).toFixed(1));
 /** @returns {any[]} */
@@ -97,4 +132,9 @@ test('regions: an antiderivative exists exactly when the logarithm can be contin
     if (goal === 0) { assert.ok(met[0] > 0); assert.equal(met[1], 7); } else assert.ok(met[2] > 0);
   }
   for (const g of [0, 1, 2]) assert.notEqual(R.GOALS.region[g].check(R.opening('region', g)), true);
+});
+
+test('the static forms in counterexamples.html are the opening states of the figures', () => {
+  const html = readFileSync(PAGE, 'utf8');
+  for (const w of WIDGETS) assert.ok(html.match(fence(w[0]))?.[0].includes(markup(w)), `${w[0]} is out of date: run node scripts/test-dropped-condition.mjs --write`);
 });

@@ -2,8 +2,8 @@
 // ABOUTME: the figure to break its conclusion and to repair it, with goals (MVTeach); a mode per widget (data-mode).
 // @ts-check
 //
-// The markup is in counterexamples.html, a hand-written page; the static form
-// is drawn here before the live one takes over. The mathematics is in
+// The markup is in counterexamples.html, a hand-written page; its static
+// form is put there by scripts/test-dropped-condition.mjs --write. The mathematics is in
 // dropped-charts-scene.mjs.
 
 import { mountAll } from './board.mjs';
