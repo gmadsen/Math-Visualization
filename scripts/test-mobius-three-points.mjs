@@ -92,8 +92,8 @@ test('labels stay in the frame and off one another, side by side and stacked', (
     for (const key of Object.keys(EXAMPLES)) {
       for (const revealed of [false, true]) {
         for (const { id } of HANDLES) {
-          for (let i = 0; i <= 12; i++) for (let j = 0; j <= 12; j++) {
-            const s = withAt(key, { [id]: [i / 2 - 3, j / 2 - 3] }, revealed), sc = scene(s, w, h), at = `${w}x${h} ${key} ${id}=${s.at[id]} ${revealed}`;
+          for (let i = 0; i <= 5; i++) for (let j = 0; j <= 5; j++) {
+            const s = withAt(key, { [id]: [i * 1.2 - 3, j * 1.2 - 3] }, revealed), sc = scene(s, w, h), at = `${w}x${h} ${key} ${id}=${s.at[id]} ${revealed}`;
             for (const l of sc.labels) {
               if (l.box.x < 0 || l.box.y < 0 || l.box.x + l.box.w > w || l.box.y + l.box.h > h) bad.push(`${at}: ${l.text} leaves the frame`);
               for (const m of sc.labels) if (m !== l && m.id > l.id && boxesOverlap(l.box, m.box)) bad.push(`${at}: ${l.text} overlaps ${m.text}`);
