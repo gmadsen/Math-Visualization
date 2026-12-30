@@ -14,7 +14,7 @@
             "$\\mathbb{P}(A)>0$ for every $A\\in\\mathcal{F}\\setminus\\{\\varnothing\\}$"
           ],
           "answer": 3,
-          "explain": "A probability measure may assign $0$ to non-empty events; e.g. $\\mathbb{P}(\\{x\\})=0$ for every singleton under Lebesgue measure on $[0,1]$. The first three are the defining axioms."
+          "explain": "A non-empty event may have probability $0$: under the uniform measure on $[0,1]$ this holds for every single point. The other three are true for every probability measure. ($\\mathbb{P}(\\varnothing)=0$ follows from countable additivity.)"
         },
         {
           "type": "numeric",
@@ -43,24 +43,24 @@
       "hard": [
         {
           "type": "mcq",
-          "q": "Boole's inequality (the union bound) says $\\mathbb{P}(\\bigcup_{i=1}^n A_i)\\le\\sum_i\\mathbb{P}(A_i)$. Under what condition does equality hold?",
+          "q": "Boole's inequality (the union bound) says $\\mathbb{P}(\\bigcup_{i=1}^nA_i)\\le\\sum_i\\mathbb{P}(A_i)$. When does equality hold?",
           "choices": [
-            "The $A_i$ are identically distributed",
-            "The $A_i$ are pairwise disjoint",
-            "The $A_i$ are independent",
-            "Each $\\mathbb{P}(A_i)=1/n$"
+            "exactly if the $A_i$ all have the same probability",
+            "exactly if $\\mathbb{P}(A_i\\cap A_j)=0$ for all $i\\ne j$",
+            "exactly if the $A_i$ are independent",
+            "exactly if $\\sum_i\\mathbb{P}(A_i)\\le1$"
           ],
           "answer": 1,
-          "hint": "Inclusion-exclusion has only overlap corrections — what makes them vanish?",
-          "explain": "Countable additivity gives $\\mathbb{P}(\\bigsqcup A_i)=\\sum\\mathbb{P}(A_i)$ exactly when the $A_i$ are pairwise disjoint. Otherwise inclusion-exclusion gives a strict inequality."
+          "hint": "What is counted twice on the right side?",
+          "explain": "The right side counts an outcome once for every $A_i$ that contains it. The two sides agree exactly if the outcomes that lie in more than one $A_i$ have total probability $0$. Disjoint events are a special case. Independent events of positive probability do overlap."
         },
         {
           "type": "numeric",
-          "q": "Let $A_n\\downarrow A$ be a decreasing sequence of events with $\\mathbb{P}(A_1)<\\infty$. If $\\mathbb{P}(A_n)=1/n$, what is $\\mathbb{P}(A)$?",
-          "answer": 0,
+          "q": "Let $A_1\\supseteq A_2\\supseteq\\cdots$ be events with $\\mathbb{P}(A_n)=\\tfrac12+\\tfrac1{2n}$. What is $\\mathbb{P}\\bigl(\\bigcap_nA_n\\bigr)$?",
+          "answer": 0.5,
           "tol": 0.000001,
-          "hint": "Use continuity of measure from above.",
-          "explain": "Continuity from above: $\\mathbb{P}(A)=\\lim\\mathbb{P}(A_n)=\\lim 1/n=0$."
+          "hint": "Use continuity of measure for a decreasing sequence.",
+          "explain": "For a decreasing sequence $\\mathbb{P}(\\bigcap_nA_n)=\\lim\\mathbb{P}(A_n)=\\tfrac12$."
         }
       ]
     },
@@ -101,10 +101,10 @@
           ],
           "answer": [
             1,
-            0,
-            2
+            2,
+            0
           ],
-          "explain": "Law of total probability is the partition sum; Bayes flips conditioning; independence is the product rule."
+          "explain": "The law of total probability adds up over a division of $\\Omega$. Bayes' rule exchanges the two events in a conditional probability. Independence is the product rule."
         }
       ],
       "hard": [
@@ -119,15 +119,15 @@
           ],
           "answer": 0,
           "hint": "Check both $\\mathbb{P}(X\\cap Y)=\\mathbb{P}(X)\\mathbb{P}(Y)$ for each pair and $\\mathbb{P}(A\\cap B\\cap C)=\\mathbb{P}(A)\\mathbb{P}(B)\\mathbb{P}(C)$.",
-          "explain": "Each of $A$, $B$, $C$ has probability $1/2$; each pairwise intersection is $\\{H_1H_2\\}$ (probability $1/4=1/2\\cdot 1/2$). But $A\\cap B\\cap C=\\{H_1H_2\\}$ has probability $1/4\\ne 1/8=\\mathbb{P}(A)\\mathbb{P}(B)\\mathbb{P}(C)$."
+          "explain": "$A$, $B$ and $C$ have probability $\\tfrac12$. Each two of them happen together only if both coins show heads, which has probability $\\tfrac14=\\tfrac12\\cdot\\tfrac12$. But $A\\cap B\\cap C$ is the same event, and $\\tfrac14\\ne\\tfrac18$."
         },
         {
           "type": "numeric",
-          "q": "In the Monty Hall problem (3 doors, you pick door 1, host opens door 3 showing a goat), what is $\\mathbb{P}(\\text{car behind door 2}\\mid\\text{host opens 3})$?",
+          "q": "Monty Hall: a car is behind one of three doors, each with probability $\\tfrac13$, and goats are behind the others. You pick door 1. The host, who knows where the car is, always opens another door with a goat, and chooses at random if both are possible. The host opens door 3. What is the probability that the car is behind door 2?",
           "answer": 0.6667,
           "tol": 0.005,
-          "hint": "Condition on where the car is, then apply the host's rule: always open a goat door that isn't yours.",
-          "explain": "By Bayes: the host's choice is uninformative about your initial pick but very informative about door 2; the posterior on door 2 is $2/3\\approx 0.6667$. Always switch."
+          "hint": "How likely is it that the host opens door 3 if the car is behind door 1? If it is behind door 2?",
+          "explain": "If the car is behind door 1, the host opens door 3 with probability $\\tfrac12$. If it is behind door 2, with probability $1$. If it is behind door 3, with probability $0$. By Bayes' rule the answer is $\\dfrac{1\\cdot\\frac13}{\\frac12\\cdot\\frac13+1\\cdot\\frac13+0}=\\tfrac23$."
         }
       ]
     },
@@ -155,16 +155,16 @@
         },
         {
           "type": "mcq",
-          "q": "Which pair of operations preserves measurability of random variables $X,Y$?",
+          "q": "Let $X$ and $Y$ be random variables on the same space. Which of these are always random variables?",
           "choices": [
-            "$X+Y$ and $X\\cdot Y$",
-            "Only sums, not products",
-            "Only compositions with continuous functions",
-            "Neither — measurability fails under arithmetic"
+            "$X+Y$ and $XY$",
+            "$X+Y$, but not always $XY$",
+            "$X+Y$ and $XY$, but only if $X$ and $Y$ are independent",
+            "neither in general"
           ],
           "answer": 0,
-          "hint": "Both sums and products of measurable functions are measurable, since $(\\mathbb{R}^2,\\mathcal{B}\\otimes\\mathcal{B})\\to\\mathbb{R}$ via $(x,y)\\mapsto x+y$ and $(x,y)\\mapsto xy$ are Borel-measurable (in…",
-          "explain": "Both sums and products of measurable functions are measurable, since $(\\mathbb{R}^2,\\mathcal{B}\\otimes\\mathcal{B})\\to\\mathbb{R}$ via $(x,y)\\mapsto x+y$ and $(x,y)\\mapsto xy$ are Borel-measurable (in fact continuous)."
+          "hint": "Both are of the form $g(X,Y)$ with a continuous function $g\\colon\\mathbb{R}^2\\to\\mathbb{R}$.",
+          "explain": "The pair $(X,Y)$ is a measurable map to $\\mathbb{R}^2$, and $(x,y)\\mapsto x+y$ and $(x,y)\\mapsto xy$ are continuous, hence Borel measurable. A composition of measurable maps is measurable. Independence plays no role."
         }
       ],
       "hard": [
@@ -178,16 +178,16 @@
             "$V$ has measure zero"
           ],
           "answer": 1,
-          "hint": "Recall that random variables must have Borel-measurable preimages.",
-          "explain": "$\\mathbf{1}_V^{-1}(\\{1\\})=V$, which is not in $\\mathcal{B}([0,1])$ (Vitali is the canonical non-measurable set). So the preimage condition fails."
+          "hint": "Which subset of $[0,1]$ is $\\{\\mathbf{1}_V=1\\}$?",
+          "explain": "The set $\\{\\mathbf{1}_V=1\\}$ is $V$, and a Vitali set is not a Borel set. So the condition fails for $B=\\{1\\}$."
         },
         {
           "type": "numeric",
-          "q": "Let $X\\sim\\text{Uniform}[0,1]$ and $Y=-\\ln X$. What is $\\mathbb{P}(Y>t)$ for $t\\ge 0$?",
-          "answer": 0.3679,
+          "q": "Let $U$ be uniform on $[0,1]$ and $Y=-\\ln U$. Compute $\\mathbb{P}(Y>1)$ to 3 decimals.",
+          "answer": 0.368,
           "tol": 0.01,
-          "hint": "Set $t=1$; this is the exponential tail formula.",
-          "explain": "At $t=1$: $\\mathbb{P}(Y>1)=\\mathbb{P}(-\\ln X>1)=\\mathbb{P}(X\\lt e^{-1})=e^{-1}\\approx 0.3679$. In general $Y\\sim\\text{Exp}(1)$."
+          "hint": "Write $\\{Y>1\\}$ as a condition on $U$.",
+          "explain": "$-\\ln U>1$ means $U\\lt e^{-1}$, and this has probability $e^{-1}\\approx0.368$. In the same way $\\mathbb{P}(Y>t)=e^{-t}$ for $t\\ge0$, so $Y$ is exponential with $\\lambda=1$."
         }
       ]
     },
@@ -204,7 +204,7 @@
             "$f(x)=\\lambda e^{-\\lambda x}$ for $x>0$"
           ],
           "answer": 1,
-          "explain": "Poisson PMF is $e^{-\\lambda}\\lambda^k/k!$ on the non-negative integers; choice 0 is binomial, choice 3 is exponential (PDF, not PMF)."
+          "explain": "The Poisson law gives $k=0,1,2,\\dots$ the probability $e^{-\\lambda}\\lambda^k/k!$. The first formula is binomial, the third would be uniform on $\\{1,\\dots,\\lambda\\}$, and the last is the density of the exponential law."
         },
         {
           "type": "numeric",
@@ -229,10 +229,10 @@
             "Binomial$(n,p)$"
           ],
           "answer": [
-            3,
-            0,
             1,
-            2
+            2,
+            3,
+            0
           ],
           "explain": "Binomial is supported on $\\{0,\\ldots,n\\}$; Poisson on non-negative integers; Exponential on $[0,\\infty)$; Gaussian on $\\mathbb{R}$."
         }
@@ -275,15 +275,16 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The definition $\\mathbb{E}[X]=\\int_\\Omega X\\,d\\mathbb{P}$ uses:",
+          "q": "Let $X$ and $Y$ be integrable random variables that are <em>not</em> independent. Which equation still holds?",
           "choices": [
-            "the Riemann integral",
-            "the Lebesgue integral with respect to $\\mathbb{P}$",
-            "a formal power series",
-            "the Stieltjes integral only"
+            "$\\mathbb{E}[XY]=\\mathbb{E}[X]\\,\\mathbb{E}[Y]$",
+            "$\\mathbb{E}[X+Y]=\\mathbb{E}[X]+\\mathbb{E}[Y]$",
+            "$\\operatorname{Var}(X+Y)=\\operatorname{Var}(X)+\\operatorname{Var}(Y)$",
+            "$\\mathbb{E}[X^2]=\\mathbb{E}[X]^2$"
           ],
           "answer": 1,
-          "explain": "Expectation is defined as the Lebesgue integral of $X$ against the probability measure $\\mathbb{P}$; finite by definition when $X\\in L^1(\\Omega,\\mathcal{F},\\mathbb{P})$."
+          "explain": "Expectation is an integral, and integrals are linear. The first and third equations hold for independent variables with finite variance, but not in general. The last one says that the variance is $0$.",
+          "hint": "Which of these is a property of every integral?"
         },
         {
           "type": "numeric",
@@ -312,7 +313,7 @@
           ],
           "answer": 1,
           "hint": "For the Lebesgue integral to exist, we need $\\mathbb{E}[|X|]<\\infty$; symmetry is not enough.",
-          "explain": "Cauchy density decays as $1/x^2$, so $\\int|x|/(1+x^2)\\,dx=\\infty$. The principal-value limit is $0$, but that is not the Lebesgue integral. Expectation is undefined."
+          "explain": "The density decays like $1/x^2$, so $\\int|x|/(1+x^2)\\,dx=\\infty$. The integral over $[-R,R]$ is $0$ for every $R$ by symmetry, but this limit is not the Lebesgue integral. The expectation is undefined."
         },
         {
           "type": "numeric",
@@ -326,7 +327,7 @@
       "expert": [
         {
           "type": "mcq",
-          "q": "Jensen's inequality states $\\varphi(\\mathbb{E}[X])\\le\\mathbb{E}[\\varphi(X)]$ for convex $\\varphi$. Which is the sharpest correctly-applied consequence for $X>0$ with $\\mathbb{E}[X]=\\mu$?",
+          "q": "Jensen's inequality says $g(\\mathbb{E}[X])\\le\\mathbb{E}[g(X)]$ for convex $g$. Let $X>0$ have mean $\\mu$, with all the expectations below finite. Which inequality always holds?",
           "choices": [
             "$\\mathbb{E}[1/X]\\ge 1/\\mu$",
             "$\\mathbb{E}[\\ln X]\\ge\\ln\\mu$",
@@ -335,7 +336,7 @@
           ],
           "answer": 0,
           "hint": "$\\varphi(x)=1/x$ is convex on $(0,\\infty)$.",
-          "explain": "$1/x$ is convex on $(0,\\infty)$, so by Jensen $\\mathbb{E}[1/X]\\ge 1/\\mathbb{E}[X]=1/\\mu$. The others have Jensen's inequality the wrong way: $\\ln$ is concave, $x^2$ and $e^x$ are convex (so the inequality in those cases is $\\ge$, not $\\le$)."
+          "explain": "$1/x$ is convex on $(0,\\infty)$, so $\\mathbb{E}[1/X]\\ge1/\\mathbb{E}[X]$. The function $\\ln$ is concave, which gives $\\mathbb{E}[\\ln X]\\le\\ln\\mu$. The functions $x^2$ and $e^x$ are convex, so the last two inequalities also hold in the other direction."
         },
         {
           "type": "proof-completion",
@@ -369,7 +370,7 @@
             "$F_X(x)=\\mathbb{P}(X\\le x)$"
           ],
           "answer": 0,
-          "explain": "$\\varphi_X(t)=\\mathbb{E}[e^{itX}]$ is the characteristic function. The others are the MGF, the PGF, and the CDF, respectively."
+          "explain": "The second is the moment-generating function, the third the probability generating function, and the last the distribution function."
         },
         {
           "type": "numeric",
@@ -420,16 +421,16 @@
       "expert": [
         {
           "type": "mcq",
-          "q": "Lévy's continuity theorem states that $X_n\\xrightarrow{d}X$ iff $\\varphi_{X_n}(t)\\to\\varphi_X(t)$ pointwise AND:",
+          "q": "Suppose that $\\varphi_{X_n}(t)\\to\\varphi(t)$ for every real $t$, where $\\varphi$ is some function. By Lévy's continuity theorem, which further condition ensures that the $X_n$ converge in distribution?",
           "choices": [
-            "the limit is continuous at $t=0$",
-            "the $X_n$ are tight",
+            "$\\varphi$ is continuous at $t=0$",
+            "$\\varphi$ is real-valued",
             "the $X_n$ are integrable",
-            "$\\varphi_X$ is real-valued"
+            "$\\varphi(0)=1$"
           ],
           "answer": 0,
-          "hint": "Continuity at $0$ is equivalent to tightness of the limit and rules out mass escaping to $\\pm\\infty$.",
-          "explain": "The technical hypothesis that rescues convergence-in-distribution from pathologies: $\\varphi_{X_n}(t)\\to\\varphi(t)$ pointwise with $\\varphi$ continuous at $0$. Continuity at $0$ is equivalent to $\\varphi$ being the CF of a probability measure (not a sub-probability one)."
+          "hint": "Try $X_n$ with the law $\\mathcal{N}(0,n)$.",
+          "explain": "For $X_n\\sim\\mathcal{N}(0,n)$ the functions $e^{-nt^2/2}$ converge to $1$ at $t=0$ and to $0$ elsewhere. This limit is real with $\\varphi(0)=1$, and the $X_n$ are integrable, but there is no limit law. Continuity at $0$ prevents probability from escaping to infinity."
         }
       ]
     },
@@ -446,7 +447,7 @@
             "$X_n\\xrightarrow{L^1}X$ implies $X_n\\xrightarrow{a.s.}X$"
           ],
           "answer": 1,
-          "explain": "a.s. implies in-probability by a standard subsequence argument. The reverse implications fail: in-probability doesn't give a.s. (typewriter sequence), and convergence in distribution is weakest."
+          "explain": "If $X_n\\to X$ almost surely, the events $\\{|X_m-X|\\ge\\varepsilon\\text{ for some }m\\ge n\\}$ decrease to an event of probability $0$, so $X_n\\to X$ in probability. Intervals that run round $[0,1]$ with lengths $\\tfrac1n$ show that neither convergence in probability nor convergence in $L^1$ gives almost sure convergence."
         },
         {
           "type": "numeric",
@@ -457,7 +458,7 @@
         },
         {
           "type": "ordering",
-          "q": "Arrange these modes of convergence from STRONGEST to WEAKEST (when the implication holds).",
+          "q": "Arrange these modes of convergence so that each implies the next.",
           "items": [
             "in distribution",
             "almost surely",
@@ -468,26 +469,25 @@
             2,
             0
           ],
-          "explain": "a.s. $\\Rightarrow$ in prob. $\\Rightarrow$ in dist. The chain is strict: each reverse implication fails in general."
+          "explain": "Almost sure convergence implies convergence in probability, which implies convergence in distribution. Neither implication can be reversed."
         }
       ],
       "hard": [
         {
           "type": "multi-select",
-          "q": "Select all modes of convergence strictly WEAKER than almost-sure convergence.",
+          "q": "Which of these follow from almost sure convergence $X_n\\to X$, without further assumptions?",
           "choices": [
-            "convergence in probability",
-            "convergence in $L^1$",
-            "convergence in distribution",
-            "almost-sure convergence of a subsequence"
+            "$X_n\\to X$ in probability",
+            "$X_n\\to X$ in $L^1$",
+            "$X_n\\to X$ in distribution",
+            "$\\mathbb{E}[X_n]\\to\\mathbb{E}[X]$, if all $X_n$ and $X$ are integrable"
           ],
           "answer": [
             0,
-            1,
             2
           ],
-          "hint": "a.s. implies in-probability; what does NOT imply a.s. back?",
-          "explain": "a.s. $\\Rightarrow$ in prob. (strictly); a.s. $\\not\\Leftrightarrow L^1$ (neither implies the other without extra hypotheses, but both are strictly weaker in that a.s. does not imply $L^1$ without UI, and $L^1$ does not imply a.s.); in dist. is weakest. Subsequential a.s. convergence is a consequence of convergence in probability, not strictly weaker."
+          "hint": "Test each with $X_n=n\\,\\mathbf{1}_{(0,1/n)}$.",
+          "explain": "Almost sure convergence implies convergence in probability and hence in distribution. The example $X_n=n\\,\\mathbf{1}_{(0,1/n)}$ on $[0,1]$ converges to $0$ at every point, but $\\mathbb{E}[X_n]=1$. So the means need not converge, and there is no convergence in $L^1$."
         },
         {
           "type": "mcq",
@@ -499,22 +499,23 @@
             "$X_n$ does not converge in any mode"
           ],
           "answer": 1,
-          "hint": "At each $\\omega\\in[0,1]$, how often does $\\omega\\in I_n$?",
-          "explain": "$|I_n|\\to 0$ so $\\mathbb{P}(X_n\\ne 0)\\to 0$ (in probability). But every $\\omega$ is hit infinitely often by the cycling, so $X_n(\\omega)\\not\\to 0$ for every $\\omega$ — convergence fails a.s. everywhere."
+          "hint": "For a given $\\omega$, how often is $\\omega\\in I_n$?",
+          "explain": "The lengths tend to $0$, so $\\mathbb{P}(X_n\\ne0)\\to0$. But the intervals of each length cover $[0,1]$, so every $\\omega$ is hit once for each length, and therefore infinitely often. $X_n(\\omega)$ does not converge for any $\\omega$."
         }
       ],
       "expert": [
         {
           "type": "mcq",
-          "q": "Scheffé's lemma states that if $f_n\\to f$ a.e.\\ with $f_n,f$ probability densities, then $\\int|f_n-f|\\,dm\\to 0$. Which mode of convergence does this give for the associated random variables?",
+          "q": "Scheffé's lemma: if $f_n$ and $f$ are probability densities and $f_n\\to f$ almost everywhere, then $\\int|f_n-f|\\,dx\\to0$. Let $X_n$ have density $f_n$ and $X$ have density $f$. What follows?",
           "choices": [
-            "convergence in distribution",
-            "convergence in total variation (hence in probability and in distribution)",
-            "almost-sure convergence",
-            "$L^2$-convergence"
+            "$X_n\\to X$ in distribution, but not necessarily in probability",
+            "$X_n\\to X$ in probability",
+            "$X_n\\to X$ almost surely",
+            "$X_n\\to X$ in $L^1$"
           ],
-          "answer": 1,
-          "explain": "Total variation distance between laws equals $\\tfrac{1}{2}\\int|f_n-f|\\,dm$. Scheffé says this goes to $0$, which is stronger than convergence in distribution and gives in-probability convergence as well."
+          "answer": 0,
+          "explain": "$|\\mathbb{P}(X_n\\in B)-\\mathbb{P}(X\\in B)|\\le\\int|f_n-f|\\,dx$ for every Borel set $B$, so the laws converge, even in total variation. But the densities do not say how $X_n$ and $X$ are related. If $X$ is $\\mathcal{N}(0,1)$ and $X_n=-X$, all densities are equal, and $X_n$ does not converge to $X$ in probability.",
+          "hint": "Densities determine the laws. Do they say anything about $X_n-X$?"
         }
       ]
     },
@@ -589,16 +590,16 @@
       "expert": [
         {
           "type": "mcq",
-          "q": "Etemadi's proof of the SLLN (1981) removes which hypothesis from Kolmogorov's original proof?",
+          "q": "In Etemadi's proof of the strong law (1981), which hypothesis of Kolmogorov's theorem is weakened?",
           "choices": [
-            "finite variance",
-            "i.i.d.\\ (weakened to pairwise independence)",
-            "integrability",
-            "identical distribution"
+            "$\\mathbb{E}|X_1|\\lt\\infty$",
+            "independence: it is enough that the $X_i$ are pairwise independent",
+            "identical distribution: any laws are allowed",
+            "finite variance: it is no longer needed"
           ],
           "answer": 1,
-          "hint": "Kolmogorov used full independence; Etemadi needs only pairs.",
-          "explain": "Etemadi's clever SLLN proof uses truncation, Chebyshev, and Borel-Cantelli, needing only pairwise independence plus identical distribution plus $\\mathbb{E}|X_1|<\\infty$. Full mutual independence is not needed."
+          "hint": "Kolmogorov's theorem does not assume a finite variance.",
+          "explain": "Etemadi assumes identically distributed, integrable and pairwise independent variables. The proof uses the variance of sums of truncated variables, and for this pairwise independence is enough. Kolmogorov's theorem already works without a finite variance."
         },
         {
           "type": "numeric",
@@ -606,7 +607,7 @@
           "answer": 0.5,
           "tol": 0.05,
           "hint": "Dvoretzky–Kiefer–Wolfowitz inequality.",
-          "explain": "The DKW inequality gives $\\mathbb{P}(\\sup_x|F_N(x)-F(x)|>\\varepsilon)\\le 2e^{-2N\\varepsilon^2}$, so typical deviations are $O(N^{-1/2})$."
+          "explain": "The Dvoretzky–Kiefer–Wolfowitz inequality $\\mathbb{P}(\\sup_x|F_N(x)-F(x)|>\\varepsilon)\\le2e^{-2N\\varepsilon^2}$ shows that the deviation is at most of order $N^{-1/2}$. It is not smaller either: at a fixed $x$ with $0\\lt F(x)\\lt1$, the standard deviation of $F_N(x)$ is $\\sqrt{F(x)(1-F(x))/N}$."
         }
       ]
     },
@@ -617,13 +618,13 @@
           "type": "mcq",
           "q": "The classical CLT states that if $X_1,X_2,\\ldots$ are i.i.d.\\ with mean $\\mu$ and variance $\\sigma^2\\in(0,\\infty)$, then $\\sqrt{N}(\\bar X_N-\\mu)/\\sigma$ converges:",
           "choices": [
-            "almost surely to $\\mathcal{N}(0,1)$",
-            "in probability to $\\mathcal{N}(0,1)$",
-            "in distribution to $\\mathcal{N}(0,1)$",
-            "uniformly to $\\mathcal{N}(0,1)$"
+            "almost surely, to a random variable with law $\\mathcal{N}(0,1)$",
+            "in probability, to a random variable with law $\\mathcal{N}(0,1)$",
+            "in distribution, to $\\mathcal{N}(0,1)$",
+            "almost surely, to $0$"
           ],
           "answer": 2,
-          "explain": "The CLT gives convergence in distribution, not almost-sure or in probability. Almost-sure convergence to a non-degenerate Gaussian would be paradoxical — the sample mean does not converge a.s.\\ to a random limit."
+          "explain": "The theorem is about laws: the distribution functions converge. The variables $Z_N$ themselves do not converge, neither almost surely nor in probability."
         },
         {
           "type": "numeric",
@@ -634,21 +635,21 @@
         },
         {
           "type": "mcq",
-          "q": "Which version of the CLT does NOT require finite variance?",
+          "q": "Which limit theorem for sums of i.i.d. variables applies to laws with <em>infinite</em> variance?",
           "choices": [
-            "The Lindeberg CLT",
-            "The Stable CLT (for heavy-tailed $X_i$, limit is a stable law)",
-            "The Lyapunov CLT",
-            "The Berry-Esseen quantitative CLT"
+            "the classical central limit theorem",
+            "convergence to a stable law, for laws with suitable heavy tails",
+            "the Berry–Esseen theorem",
+            "the weak law in the form proved with Chebyshev's inequality"
           ],
           "answer": 1,
-          "explain": "When $\\text{Var}(X_i)=\\infty$ but tails are regularly varying, suitably normalized sums converge to a non-Gaussian stable distribution. Lindeberg, Lyapunov, and Berry-Esseen all require finite variance."
+          "explain": "If the tails decay in a regular way like $|x|^{-\\alpha}$ with $0\\lt\\alpha\\lt2$, suitably scaled and centred sums converge to a stable law of index $\\alpha$. The other three results use a finite variance."
         }
       ],
       "hard": [
         {
           "type": "spot-the-error",
-          "q": "The following 'proof' of the CLT has exactly one flaw. Click the invalid step.",
+          "q": "This argument for the central limit theorem, with $S_N=Y_1+\\cdots+Y_N$, contains one false step. Which one?",
           "steps": [
             "Let $Y_i=(X_i-\\mu)/\\sigma$, so $\\mathbb{E}[Y_i]=0$ and $\\text{Var}(Y_i)=1$",
             "Compute $\\varphi_{Y_i}(t)=1-t^2/2+o(t^2)$ as $t\\to 0$",
@@ -657,48 +658,48 @@
           ],
           "answer": 3,
           "hint": "What mode of convergence does Lévy's continuity theorem give?",
-          "explain": "Lévy's continuity theorem concludes convergence in DISTRIBUTION, not almost surely. The sample mean does not converge a.s.\\ to a random normal limit (and in fact $S_N/\\sqrt{N}$ does not converge a.s.\\ to any random variable; its limsup is $+\\infty$ by the law of iterated logarithm)."
+          "explain": "Lévy's theorem gives convergence in <em>distribution</em>. In fact $S_N/\\sqrt N$ almost surely does not converge: by the law of the iterated logarithm its $\\limsup$ is $+\\infty$ and its $\\liminf$ is $-\\infty$."
         },
         {
           "type": "mcq",
-          "q": "The CLT fails without finite variance. For i.i.d.\\ $X_i\\sim\\text{Cauchy}(0,1)$, what is the distribution of $\\bar X_N=(1/N)\\sum X_i$?",
+          "q": "For i.i.d. $X_i$ with the Cauchy law of density $\\frac1{\\pi(1+x^2)}$, what is the law of $\\bar X_N=\\frac1N\\sum X_i$?",
           "choices": [
-            "$\\mathcal{N}(0,1/N)$ by the CLT",
-            "$\\text{Cauchy}(0,1)$ for every $N$",
-            "degenerate at $0$",
-            "$\\text{Cauchy}(0,1/N)$"
+            "approximately $\\mathcal{N}(0,\\tfrac1N)$",
+            "the same Cauchy law, for every $N$",
+            "it tends to the constant $0$",
+            "a Cauchy law that is $N$ times as narrow"
           ],
           "answer": 1,
-          "hint": "The Cauchy is stable with index $\\alpha=1$.",
-          "explain": "The Cauchy distribution is stable: sums of i.i.d.\\ Cauchy$(0,1)$ are again Cauchy$(0,N)$, and dividing by $N$ gives Cauchy$(0,1)$. The sample mean does not concentrate — a dramatic failure of both LLN and CLT."
+          "hint": "The characteristic function of this law is $e^{-|t|}$.",
+          "explain": "The characteristic function of $\\bar X_N$ is $\\bigl(e^{-|t|/N}\\bigr)^N=e^{-|t|}$, the same as for one variable. Averaging does not concentrate the law, so neither limit theorem holds here."
         }
       ],
       "expert": [
         {
           "type": "mcq",
-          "q": "The Berry-Esseen theorem gives the quantitative rate $\\sup_x|F_{S_N/\\sqrt{N}}(x)-\\Phi(x)|\\le C\\rho/(\\sigma^3\\sqrt{N})$ where $\\rho=\\mathbb{E}|X_1|^3$. The rate $N^{-1/2}$ is:",
+          "q": "Let $F_N$ be the distribution function of the standardized sum of $N$ i.i.d. variables. The Berry–Esseen theorem says $\\sup_x|F_N(x)-\\Phi(x)|\\le C\\rho/(\\sigma^3\\sqrt N)$ with $\\rho=\\mathbb{E}|X_1-\\mu|^3$. What about the rate $N^{-1/2}$?",
           "choices": [
-            "improvable to $N^{-1}$ in general",
-            "tight: cannot be improved in general (e.g. Bernoulli case achieves it)",
-            "improvable to $N^{-2}$ for Gaussian-like distributions",
-            "only valid for bounded $X_i$"
+            "it can be improved to $N^{-1}$ for all laws with three finite moments",
+            "it cannot be improved in general, as sums of coin flips show",
+            "it holds only for bounded $X_i$",
+            "it holds only for symmetric laws"
           ],
           "answer": 1,
-          "hint": "The Bernoulli case has a lattice distribution.",
-          "explain": "For lattice distributions (e.g. Bernoulli), the CDF has jumps of order $1/\\sqrt{N}$, so the Kolmogorov distance cannot be smaller than $O(1/\\sqrt{N})$. This matches the Berry-Esseen rate up to the constant $C$. For non-lattice distributions one can obtain faster rates (Edgeworth expansions)."
+          "hint": "How large are the jumps of the distribution function for coin flips?",
+          "explain": "For coin flips the distribution function of the sum has jumps of order $1/\\sqrt N$, and $\\Phi$ is continuous. So the largest difference is at least of this order. For laws with a density and more finite moments one can say more (Edgeworth expansions)."
         },
         {
           "type": "mcq",
-          "q": "Lindeberg's condition for the triangular-array CLT says: for $S_n=\\sum_k X_{n,k}$ with $s_n^2=\\sum_k\\text{Var}(X_{n,k})$,",
+          "q": "For each $n$ let $X_{n,1}$ be $\\pm\\sqrt n$ with probability $\\tfrac12$ each, and let $X_{n,2},\\dots,X_{n,n}$ be $\\pm1$ with probability $\\tfrac12$ each, all independent. The sum is divided by its standard deviation $s_n$. Does it converge to $\\mathcal{N}(0,1)$?",
           "choices": [
-            "$\\sum_k X_{n,k}/s_n\\xrightarrow{d}\\mathcal{N}(0,1)$ iff $\\forall\\varepsilon>0$: $\\frac{1}{s_n^2}\\sum_k\\mathbb{E}[X_{n,k}^2\\mathbf{1}_{|X_{n,k}|>\\varepsilon s_n}]\\to 0$",
-            "all $X_{n,k}$ must be identically distributed",
-            "$\\mathbb{E}|X_{n,k}|^3<\\infty$ uniformly in $k$",
-            "the characteristic functions must agree to third order"
+            "yes, since all variances are finite",
+            "no: the first summand keeps about half of the variance, and Lindeberg's condition fails",
+            "yes, since the summands are independent with mean $0$",
+            "no, since $s_n\\to\\infty$"
           ],
-          "answer": 0,
-          "hint": "Lindeberg's condition controls the contribution of 'large' summands.",
-          "explain": "Lindeberg's condition ($L_n(\\varepsilon)\\to 0$ for every $\\varepsilon>0$) is necessary and sufficient (under UAN) for the CLT to hold for non-i.i.d.\\ triangular arrays. It ensures no single summand dominates."
+          "answer": 1,
+          "hint": "$s_n^2=n+(n-1)$. How large is $X_{n,1}/s_n$?",
+          "explain": "$|X_{n,1}|/s_n\\to1/\\sqrt2$. For $\\varepsilon=\\tfrac12$ the first summand alone contributes about $\\tfrac12$ to Lindeberg's sum, which therefore does not tend to $0$. The limit is the law of $\\frac1{\\sqrt2}(\\xi+Z)$ with $\\xi=\\pm1$ and an independent normal $Z$, and this is not normal."
         }
       ]
     },
@@ -707,7 +708,7 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A discrete-time Markov chain satisfies the memoryless property:",
+          "q": "Which equation, for all $n$ and all states, is the Markov property?",
           "choices": [
             "$\\mathbb{P}(X_{n+1}=y\\mid X_0,\\ldots,X_n)=\\mathbb{P}(X_{n+1}=y\\mid X_n)$",
             "$\\mathbb{P}(X_{n+1}=y\\mid X_n)=\\mathbb{P}(X_{n+1}=y)$",
@@ -715,7 +716,7 @@
             "The expectation $\\mathbb{E}[X_{n+1}]=\\mathbb{E}[X_n]$"
           ],
           "answer": 0,
-          "explain": "Markov property: the future depends on the past only through the present. Independence of present from past (choice 1) is too strong; choice 2 is independence of future from present."
+          "explain": "Given the present state, the past gives no further information about the next one. This does not make $X_{n+1}$ independent of $X_n$, as the second and third choices would."
         },
         {
           "type": "numeric",
@@ -730,7 +731,7 @@
           "choices": [
             "$P^n$ has rank $1$",
             "$P^n\\to\\Pi$ where every row of $\\Pi$ is the unique stationary distribution $\\pi$",
-            "the chain always returns to its starting state",
+            "the chain returns to its starting state at regular times",
             "$\\pi$ is the uniform distribution"
           ],
           "answer": 1,
@@ -753,11 +754,11 @@
         },
         {
           "type": "numeric",
-          "q": "A random walk on $\\mathbb{Z}$ with equal steps $\\pm 1$ is recurrent. For a simple random walk on $\\mathbb{Z}^3$ (Pólya's theorem), what is $\\mathbb{P}(\\text{return to origin})\\approx$? Report to 3 decimals.",
-          "answer": 0.34,
-          "tol": 0.02,
-          "hint": "$\\mathbb{Z}^3$ random walks are transient; return probability is $\\approx 0.34$.",
-          "explain": "Pólya's theorem: random walks on $\\mathbb{Z}$ and $\\mathbb{Z}^2$ are recurrent (return probability $1$); on $\\mathbb{Z}^d$ for $d\\ge 3$ they are transient. The return probability for $\\mathbb{Z}^3$ is approximately $0.3405$ (Watson's integrals)."
+          "q": "Take the chain with $P=\\begin{pmatrix}0.7&0.3\\\\0.4&0.6\\end{pmatrix}$. It starts in state $1$, and at time $2$ you see it in state $1$ again. What is the probability that it was in state $1$ at time $1$? Give 2 decimals.",
+          "answer": 0.803,
+          "tol": 0.006,
+          "hint": "Compute $\\mathbb{P}(X_2=1\\mid X_0=1)$ first, and then use the definition of conditional probability.",
+          "explain": "From $1$ back to $1$ in two steps: by way of $1$ with probability $0.7\\cdot0.7=0.49$, by way of $2$ with probability $0.3\\cdot0.4=0.12$. Together this is $0.61$, the entry $(P^2)_{11}$. So the answer is $0.49/0.61\\approx0.80$."
         }
       ],
       "expert": [
@@ -772,7 +773,7 @@
           ],
           "answer": 0,
           "hint": "Summing $\\pi_i P_{ij}=\\pi_j P_{ji}$ over $i$ gives stationarity; the reverse needs more.",
-          "explain": "Summing detailed balance over $i$ gives $\\sum_i\\pi_i P_{ij}=\\pi_j$, so reversibility implies stationarity. But not all stationary chains are reversible: asymmetric random walks on $\\mathbb{Z}$ (with drift) have a stationary measure but fail detailed balance."
+          "explain": "Summing $\\pi_iP_{ij}=\\pi_jP_{ji}$ over $i$ gives $\\sum_i\\pi_iP_{ij}=\\pi_j$, so $\\pi$ is stationary. The converse fails: on three states let $1\\to2\\to3\\to1$ with probability $\\tfrac23$ and the opposite direction with probability $\\tfrac13$. The uniform law is stationary, but $\\tfrac13\\cdot\\tfrac23\\ne\\tfrac13\\cdot\\tfrac13$."
         }
       ]
     },
@@ -822,8 +823,8 @@
             "Symmetric random walk is transient"
           ],
           "answer": 2,
-          "hint": "The stopped process is $L^1$-bounded ($S_{n\\wedge\\tau}\\le 1$ a.s.); what stronger property fails?",
-          "explain": "$\\tau<\\infty$ a.s.\\ (recurrence of 1D walk) but $\\mathbb{E}[\\tau]=\\infty$. The stopped process $S_{n\\wedge\\tau}$ is bounded above by $1$, hence $L^1$-bounded ($\\mathbb{E}|S_{n\\wedge\\tau}|\\le 2$), but it fails to be uniformly integrable: the negative tail $S_{n\\wedge\\tau}^-$ carries unbounded mass on $\\{\\tau>n\\}$, so $\\sup_n\\mathbb{E}[|S_{n\\wedge\\tau}|\\mathbf{1}_{|S_{n\\wedge\\tau}|>K}]\\not\\to 0$ as $K\\to\\infty$. The conclusion $\\mathbb{E}[S_\\tau]=1\\ne 0$ shows the UI hypothesis matters."
+          "hint": "$\\mathbb{E}[S_{n\\wedge\\tau}]=0$ for every $n$. Where is the negative part?",
+          "explain": "The walk reaches $1$ almost surely, but $\\mathbb{E}[\\tau]=\\infty$. The stopped walk is at most $1$, and $\\mathbb{E}[S_{n\\wedge\\tau}]=0$. On the rare event $\\{\\tau>n\\}$ it is very negative, and this part keeps a mean close to $-1$ although its probability tends to $0$. So the stopped walk is not uniformly integrable, and in the limit $\\mathbb{E}[S_\\tau]=1$."
         },
         {
           "type": "mcq",
@@ -850,7 +851,8 @@
             "no such inequality exists for martingales"
           ],
           "answer": 0,
-          "explain": "Doob's $L^p$ inequality: $\\|\\max_{k\\le n}M_k\\|_p\\le(p/(p-1))\\|M_n\\|_p$ for sub-martingales, $p>1$. This is the key tool for a.s.\\ convergence proofs and random-time estimates."
+          "explain": "Doob's $L^p$ inequality: $\\|\\max_{k\\le n}M_k\\|_p\\le(p/(p-1))\\|M_n\\|_p$ for sub-martingales, $p>1$. This is the key tool for a.s.\\ convergence proofs and random-time estimates.",
+          "hint": "The inequality for probabilities is the other one of Doob's two inequalities."
         },
         {
           "type": "mcq",
@@ -918,11 +920,11 @@
         },
         {
           "type": "numeric",
-          "q": "For a scaled random walk approximation: $N=10^4$ steps of $\\pm 1$ per unit time. What is the order of magnitude (exponent $e$ in $N^{e}$) of the step size needed so the process converges to Brownian motion on $[0,1]$?",
+          "q": "A walk makes $N$ independent steps $\\pm s$ per unit of time, with $s=N^{e}$. For which exponent $e$ does it converge to Brownian motion as $N\\to\\infty$?",
           "answer": -0.5,
           "tol": 0.05,
-          "hint": "Diffusive scaling: step size $\\sim 1/\\sqrt{N}$.",
-          "explain": "Diffusive scaling: to match variance $t$ in time $t$ with $Nt$ steps of variance $\\sigma^2$ each, we need $\\sigma^2\\cdot N=1$, so $\\sigma\\sim N^{-1/2}$. Exponent $e=-1/2$."
+          "hint": "The variance at time $1$ is $Ns^2$.",
+          "explain": "The variance at time $1$ has to be $1$: $Ns^2=1$, so $s=N^{-1/2}$."
         }
       ],
       "expert": [
