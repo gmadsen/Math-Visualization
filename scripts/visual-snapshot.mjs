@@ -18,8 +18,8 @@
 //   node scripts/visual-snapshot.mjs capture <outDir> [--only a,b] [--concurrency N] [--root dir] [--browser chromium|firefox]
 //   node scripts/visual-snapshot.mjs compare <baselineDir> <candidateDir> [--max N] [--only a,b]
 //
-// Pages captured: every topic (content/<slug>.json → <slug>.html), every other
-// root-level *.html (meta pages, capstone stories), and sections/*.html.
+// Pages captured: every topic (content/<slug>.json → <slug>.html) and every other
+// root-level *.html (meta pages, capstone stories); sections/ holds only redirects.
 // `--root <dir>` serves and captures another tree of pages instead of the
 // repo (a build-site.mjs output, or the Astro build's app/dist), so two
 // renderers of the same pages can be compared. `--browser` picks the engine
@@ -127,10 +127,7 @@ function listPages(root) {
   const meta = readdirSync(root)
     .filter((f) => f.endsWith('.html') && !topicSet.has(f))
     .sort();
-  const sections = existsSync(join(root, 'sections'))
-    ? readdirSync(join(root, 'sections')).filter((f) => f.endsWith('.html')).sort().map((f) => `sections/${f}`)
-    : [];
-  return [...topics, ...meta, ...sections];
+  return [...topics, ...meta];
 }
 
 const fileNameFor = (page) => page.replace(/\//g, '__').replace(/\.html$/, '');
