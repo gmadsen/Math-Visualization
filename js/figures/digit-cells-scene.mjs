@@ -68,7 +68,7 @@ export function readoutTeX(mode, s) {
   const p = prime(mode);
   if (mode === 'sum') {
     const g = firstGap(carried(s.a, s.b, p), plain(s.a, s.b, p));
-    return g < 0 ? 'The two sums have the same first five digits. Nothing was carried.' : `The two sums differ first at $3^{${g}}$. There a carry comes in from the place before.`;
+    return g < 0 ? 'The two sums have the same first five digits. No carry changes them.' : `The two sums differ first at $3^{${g}}$. There a carry comes in from the place before.`;
   }
   const rows = powers(s.a, p), k = rows.findIndex((r) => same(r, rows[PLACES - 1]));
   return `$a$ begins with the digits $${show(s.a)}$. ${k ? `From $a^{${p ** k}}$ on, the first five digits stay the same` : 'Its first five digits do not change at all'}: $${show(rows[PLACES - 1])}$.`;
