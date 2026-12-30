@@ -134,7 +134,7 @@ export function draw(mode, s, focus = null) {
   /** @param {number} k @param {number} x @param {number} y @param {number} w @param {string} shapes */
   const press = (k, x, y, w, shapes) => out.push(focus === null || !list.includes(k) ? shapes : `<g role="button" class="mv-cell" data-cell="${k}" tabindex="${k === focus ? 0 : -1}" aria-label="${describe(mode, s, k)}">${shapes}<rect class="mv-cell-pad" x="${x}" y="${y}" width="${w}" height="42" rx="5"/></g>`);
   if (mode === 'records') {
-    const U = 66, X = (/** @type {number} */ i) => 42 + U * i, R = records(s.Q), H = 15;
+    const U = 66, X = (/** @type {number} */ i) => 42 + U * i, R = records(s.Q), H = 13.5;
     out.push(text(42, 13, 'press a value: it changes places with the next one', SOFT, 13));
     s.Q.forEach((v, i) => { const r = R.includes(i); out.push(rect(X(i) + 14, 120 - H * v, U - 28, H * v, r ? 'yellow' : ''), r ? text(X(i) + U / 2, 114 - H * v, 'record', MID, 12) : ''); });
     s.Q.forEach((v, i) => press(i, X(i), 126, U, rect(X(i) + 2, 126, U - 4, 42, R.includes(i) ? 'yellow' : 'blue') + text(X(i) + U / 2, 153, v, MID, 17)));
@@ -143,7 +143,7 @@ export function draw(mode, s, focus = null) {
     return out.join('');
   }
   const U = 36, X = (/** @type {number} */ d) => 24 + U * d, wet = high(s.Z);
-  out.push(text(24, 13, 'press a day: a storm begins or not', SOFT, 13));
+  out.push(text(24, 13, 'press a day: a storm begins or not (at most four storms)', SOFT, 13));
   for (let d = 0; d < DAYS - 1; d++) press(d, X(d), 20, U, rect(X(d) + 1, 20, U - 2, 42, s.Z[d] ? 'yellow' : '') + text(X(d) + U / 2, 46, d + 1, MID + (s.Z[d] ? '' : SOFT), 15));
   out.push(text(X(DAYS - 1) + U / 2, 46, DAYS, MID + SOFT, 15));
   for (let d = 0; d < DAYS; d++) out.push(rect(X(d) + 3, wet[d] ? 88 : 136, U - 6, wet[d] ? 62 : 14, wet[d] ? 'blue' : ''));
