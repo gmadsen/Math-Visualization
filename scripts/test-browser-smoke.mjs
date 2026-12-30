@@ -558,6 +558,47 @@ const META_PAGES = [
     },
   },
   {
+    // The figures page: the opening view, a field from the rail, Back, a deep
+    // link, and a picture that opens its live figure.
+    page: 'gallery.html',
+    check: async (page) => {
+      const fields = JSON.parse(readFileSync(join(repoRoot, 'widgets/gallery.json'), 'utf8')).fields;
+      const names = (figures) => figures.map((f) => f.name).join(' | ');
+      const shows = async (heading, figures) => {
+        await page.locator('.gl-pane h2').filter({ hasText: heading }).waitFor({ timeout: 5000 })
+          .catch(() => { throw new AssertionFailure(`the figures page did not show "${heading}"`); });
+        await page.locator('.gl-fig').nth(figures.length - 1).waitFor({ timeout: 5000 }).catch(() => {});
+        const got = await page.locator('.gl-fig .gl-name').allTextContents();
+        assert(got.join(' | ') === names(figures), `"${heading}" shows ${got.join(' | ')}`);
+        // Every picture has something drawn in it, inside its frame.
+        const empty = await page.locator('.gl-fig').evaluateAll((as) => as.filter((a) => {
+          const svg = a.querySelector('svg');
+          const box = svg && svg.getBBox();
+          return !box || box.width * box.height === 0;
+        }).map((a) => a.getAttribute('href')));
+        assert(!empty.length, `nothing drawn for ${empty.join(', ')}`);
+      };
+      await shows('One from each field', fields.map((f) => f.figures[0]));
+      assert((await page.locator('.gl-rail a').count()) === fields.length + 1, 'the rail does not list every field');
+      const analysis = fields.find((f) => f.field === 'analysis').figures;
+      await page.locator('.gl-rail a[href="#analysis"]').click();
+      await shows('Analysis', analysis);
+      assert((await page.locator('.gl-rail a[aria-current]').getAttribute('href')) === '#analysis', 'the rail does not mark Analysis as current');
+      await page.goBack();
+      await shows('One from each field', fields.map((f) => f.figures[0]));
+      await page.goForward();
+      await shows('Analysis', analysis);
+      const { topic, widget } = analysis[0];
+      await Promise.all([page.waitForURL(new RegExp(`${topic}\\.html#${widget}$`), { timeout: NAV_TIMEOUT_MS }), page.locator('.gl-fig').first().click()]);
+      const top = await page.locator(`#${widget}`).evaluate((w) => w.getBoundingClientRect().top);
+      assert(top >= 0 && top < 720, `the picture opened ${topic}.html with its figure ${Math.round(top)}px down, off the screen`);
+      const deepUrl = page.url().replace(/[^/]*$/, '') + 'gallery.html#mathematical-physics';
+      await page.goto('about:blank');
+      await load(page, deepUrl);
+      await shows('Mathematical physics', fields.find((f) => f.field === 'mathematical-physics').figures);
+    },
+  },
+  {
     page: 'topics.html',
     check: async (page) => {
       const cards = await page.locator('a.card').count();
@@ -821,6 +862,7 @@ const PHONE_PAGES = [
   // Both were wider than a phone screen until their widest parts were contained.
   { page: 'latex-cheatsheet.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   { page: 'progress.html', phone: true, meta: true, check: phoneWidthCheck },
+  { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
 ];
 
 async function phoneWidthCheck(page) {
