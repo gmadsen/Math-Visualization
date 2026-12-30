@@ -12,13 +12,14 @@ import { FIGURES as COMPLEX } from '../js/figures/complex-planes-scene.mjs';
 import { FIGURES as PDE, boxHeat, erfc, slopes, twoHumps } from '../js/figures/pde-planes-scene.mjs';
 import { FIGURES as MANIFOLD, MAPS, around, bumps, eight, flow, legs, onCircle, polar, rank, turns } from '../js/figures/manifold-planes-scene.mjs';
 import { COVER, CURVES, FIGURES as ANALYSIS, LISTED, SWING, TERMS, covers, greedy, keeps, mean, partial, rate, smooth, ROUGH, stage, sums, total, variation } from '../js/figures/analysis-planes-scene.mjs';
+import { FIGURES as REPRESENTATIONS, INDUCED, TABLES, clebsch, dimension, fourier, inPower, inner, integrand, orbit as orbitOfColours, partsS3, smaller, spanOfLetters } from '../js/figures/representation-planes-scene.mjs';
 import { FIGURES as ELLIPTIC, SQUARE as LEMNISCATE, TWO, disc, multiples, onCurve, plus, points, roots as cubicRoots, tower } from '../js/figures/elliptic-planes-scene.mjs';
 import { FIGURES as MODULAR, CUBE, SQUARE, area, below, height, orbit, ratio, tau, turned } from '../js/figures/modular-planes-scene.mjs';
 import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, name, norm, product, roots, smallest } from '../js/figures/integer-planes-scene.mjs';
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'complex-planes': COMPLEX, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'complex-planes': COMPLEX, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -112,6 +113,22 @@ test('two humps of a wave: no spike where two halves meet, and the far one reach
   }
   assert.equal(twoHumps(0, 1, true), 0.5);
   for (const [t, effect] of [[2.75, 0], [3, 0.5], [3.75, 0.5], [4, 0]]) assert.equal(twoHumps(0, t, true) - twoHumps(0, t, false), effect);
+});
+
+test('representations: tables, multiplicities, orbits, hook lengths and branching, tensor powers', () => {
+  for (const t of ['s4', 'd4']) { const rows = [...TABLES[t].rows, TABLES[t].last]; rows.forEach((r, i) => rows.forEach((s, j) => assert.equal(inner(t, r, s), i === j ? 1 : 0))); assert.equal(TABLES[t].sizes.reduce((a, b) => a + b), TABLES[t].order); }
+  assert.deepEqual(partsS3([3, 1, 0]), [1, 0, 1]); assert.deepEqual(partsS3([4, 0, 1]), [1, 1, 1]);
+  // The span of the six rearrangements against the rank of their matrix.
+  const rank = (m) => { m = m.map((r) => [...r]); let k = 0; for (let c = 0; c < 3; c++) { const i = m.findIndex((r, j) => j >= k && Math.abs(r[c]) > 1e-9); if (i < 0) continue; [m[k], m[i]] = [m[i], m[k]]; for (let j = k + 1; j < m.length; j++) { const f = m[j][c] / m[k][c]; m[j] = m[j].map((x, q) => x - f * m[k][q]); } k++; } return k; };
+  for (let a = -3; a <= 3; a++) for (let b = -3; b <= 3; b++) for (let c = -3; c <= 3; c++) assert.equal(spanOfLetters([a, b, c]), rank([[a, b, c], [b, a, c], [b, c, a], [c, b, a], [c, a, b], [a, c, b]]));
+  const f = [2, 1, 0, 1]; for (let j = 0; j < 4; j++) { const s = [0, 1, 2, 3].reduce((t, k) => { const [x, y] = fourier(f, k), a = (Math.PI / 2) * j * k; return t + x * Math.cos(a) - y * Math.sin(a); }, 0); assert.ok(Math.abs(s - f[j]) < 1e-9); }
+  let orbits = 0; for (let i = 0; i < 16; i++) { const { orbit: o, fix } = orbitOfColours([0, 1, 2, 3].map((b) => (i >> b) & 1)); assert.equal(o.length * fix.length, 8); orbits += 1 / o.length; } assert.ok(Math.abs(orbits - 6) < 1e-9);
+  // Reciprocity: the irreducible parts of an induced representation have its dimension, and restricting 1, ε, V gives 1, 1, 2.
+  for (const { index, w } of Object.values(INDUCED)) { for (const { m } of w) assert.equal(m[0] + m[1] + 2 * m[2], index); assert.deepEqual([0, 1, 2].map((j) => w.reduce((s, x) => s + x.m[j], 0)), [1, 1, 2]); }
+  const parts = (n, top = n) => (n ? Array.from({ length: Math.min(n, top) }, (_, i) => i + 1).flatMap((k) => parts(n - k, k).map((p) => [k, ...p])) : [[]]);
+  for (let n = 2, order = 2; n <= 6; order *= ++n) { assert.equal(parts(n).reduce((s, p) => s + dimension(p) ** 2, 0), order); for (const p of parts(n)) assert.equal(smaller(p).reduce((s, q) => s + dimension(q), 0), dimension(p)); }
+  assert.equal(dimension([3, 2, 1]), 16); assert.deepEqual(clebsch(3, 2), [5, 3, 1]);
+  for (let k = 0; k <= 6; k++) for (let n = 0; n <= 6; n++) { let s = 0; for (let i = 0; i < 400; i++) s += (integrand(k, n, (Math.PI * (i + 0.5)) / 400) * Math.PI) / 400; assert.ok(Math.abs(s - inPower(k, n)) < 1e-6, `${k} ${n}`); }
 });
 
 test('elliptic curves: the group law, orders, counts modulo 7 and the bound of Hasse, the torus, exact multiples', () => {
