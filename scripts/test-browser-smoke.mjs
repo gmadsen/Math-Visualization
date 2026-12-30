@@ -558,6 +558,24 @@ const PAGES = [
     quiz: 'ol-regret',
   },
   {
+    // Logic. The figure module js/figures/borel-cells.mjs: a coded set, isolated points, a game of three moves.
+    page: 'descriptive-set-theory.html',
+    interact: [
+      { widget: 'w-code', click: '[data-cell="0"]', verify: goalState('met') },
+      { widget: 'w-code', click: '.mv-target-tab >> nth=2', verify: goalState('open') },
+      { widget: 'w-code', click: '.mv-targets-acts .mv-linkbtn', verify: goalState('conceded') },
+      { widget: 'w-diagonal', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-diagonal', click: '.ps-ask .mv-choice >> nth=0', verify: proofStep(true, 2) },
+      { widget: 'w-derive', click: '[data-cell="0"]' },
+      { widget: 'w-derive', keys: '#w-derive-board [data-cell="1"]', press: ['Enter', 'Enter'] },
+      { widget: 'w-derive', click: '[data-cell="2"]', verify: goalState('met') },
+      { widget: 'w-game', click: '[data-cell="4"]' },
+      { widget: 'w-game', keys: '#w-game-board [data-cell="4"]', press: ['ArrowLeft', 'ArrowLeft', 'Enter'], verify: goalState('met') },
+    ],
+    outcomes: ['goal w-code#1 met', 'goal w-code#3 met', 'prediction w-diagonal#2 correct', 'goal w-derive#1 met', 'goal w-game#1 met'],
+    quiz: 'ds-space',
+  },
+  {
     // Number theory. The figure modules js/figures/transcendence-cells.mjs and transcendence-charts.mjs.
     page: 'transcendence.html',
     interact: [
@@ -1310,6 +1328,23 @@ const META_PAGES = [
     check: pathwayCheck,
   },
   {
+    // "Drop one condition": a guess before the first figure, then a goal met in each, by keyboard, by mouse and by slider.
+    page: 'counterexamples.html',
+    check: async (page) => {
+      await page.locator('#w-drop-slope-ask .mv-choice').nth(2).click();
+      await page.locator('#w-drop-slope-ask .mv-commit-reveal').click();
+      assert((await page.locator('#w-drop-slope-ask').innerText()).includes('Your prediction holds'), 'the first guess was not marked');
+      const met = async (id, what) => assert((await page.locator(`#${id}-teach`).innerText()).includes('Done.'), `${what} did not meet goal 1`);
+      await page.locator('#w-drop-slope-board [data-mark="a"]').focus();
+      for (let i = 0; i < 10; i++) await page.keyboard.press('ArrowLeft');
+      await met('w-drop-slope', 'a corner between a and b');
+      for (const k of [5, 7, 10, 11, 12]) await page.locator(`#w-drop-region [data-cell="${k}"]`).click();
+      await met('w-drop-region', 'a ring round the pole');
+      await page.locator('#w-drop-limit-k').fill('1');
+      await met('w-drop-limit', 'the height n');
+    },
+  },
+  {
     page: 'search.html',
     check: async (page) => {
       await page.locator('#q').click();
@@ -1532,6 +1567,8 @@ const PHONE_PAGES = [
   { page: 'fluid-dynamics.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-loop', 'c'], ['w-pair', 'b']], 'w-pair') },
   { page: 'proof-theory.html', phone: true, check: phoneWidthCheck },
   { page: 'transcendence.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-rate', 'm']], 'w-rate') },
+  { page: 'descriptive-set-theory.html', phone: true, check: phoneWidthCheck },
+  { page: 'counterexamples.html', phone: true, meta: true, katex: true, check: (page) => phoneDragCheck(page, 'mark', [['w-drop-slope', 'a']], 'w-drop-slope') },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.
   { page: 'complex-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['w-mobius-drag-board', 'w-contour-board']) },

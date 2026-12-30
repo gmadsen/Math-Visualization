@@ -127,13 +127,13 @@
 .widget[data-figure="delta-bumps"][data-figure-state="live"] .mv-board { cursor: default !important; touch-action: auto !important; }
 @media (max-width: 560px) { .widget[data-figure="delta-bumps"][data-figure-state="live"] .mv-board { aspect-ratio: 100 / 128; } }
 
-/* Figures on one or two planes (js/figures/plane.mjs). The renderer gives both heights:
+/* Figures on one or two planes (js/figures/plane.mjs), which carry data-mode. The renderer gives both heights:
    below 580 px the text stands under the planes. Only a figure with a point to move holds the page. */
-.widget[data-figure$="-planes"] { container-type: inline-size; }
-.widget[data-figure$="-planes"] .mv-board { height: var(--wide); aspect-ratio: auto; min-height: 0; }
-@container (max-width: 579.9px) { .widget[data-figure$="-planes"] .mv-board { height: var(--narrow); } }
-.widget[data-figure$="-planes"][data-figure-state="live"] .mv-board { cursor: default !important; }
-.widget[data-figure$="-planes"][data-figure-state="live"]:not([data-drag]) .mv-board { touch-action: auto !important; }
+.widget[data-figure$="-planes"][data-mode] { container-type: inline-size; }
+.widget[data-figure$="-planes"][data-mode] .mv-board { height: var(--wide); aspect-ratio: auto; min-height: 0; }
+@container (max-width: 579.9px) { .widget[data-figure$="-planes"][data-mode] .mv-board { height: var(--narrow); } }
+.widget[data-figure$="-planes"][data-mode][data-figure-state="live"] .mv-board { cursor: default !important; }
+.widget[data-figure$="-planes"][data-mode][data-figure-state="live"]:not([data-drag]) .mv-board { touch-action: auto !important; }
 .mv-board :is(sub, sup) { font-size: .75em; line-height: 0; }
 
 /* Cauchy's bound on growing circles (js/figures/cauchy-bound.mjs): one chart, set by a slider and buttons. */
@@ -166,7 +166,7 @@
 /* The online learning page: boards of cells in plain SVG (js/figures/online-experts.mjs,
    through cells.mjs) and charts (js/figures/bandit-curves.mjs). A cell is a button; its
    pad on top shows hover and focus. */
-.widget:is([data-figure="online-experts"], [data-figure="bandit-curves"], [data-figure^="sparse-"], [data-figure="fluid-charts"], [data-figure="proof-cells"], [data-figure^="transcendence-"]) .mv-teach { flex: 1 1 100%; min-width: 0; }
+.widget:is([data-figure="online-experts"], [data-figure="bandit-curves"], [data-figure^="sparse-"], [data-figure="fluid-charts"], [data-figure="proof-cells"], [data-figure^="transcendence-"], [data-figure="borel-cells"]) .mv-teach { flex: 1 1 100%; min-width: 0; }
 .mv-table-board { max-width: 560px; margin: 0 auto .4rem; }
 .mv-table-board svg { display: block; width: 100%; height: auto; }
 .mv-cell { cursor: pointer; outline: none; }
@@ -192,6 +192,13 @@
 @media (max-width: 560px) {
   .widget[data-figure="sparse-charts"][data-mode="phase"][data-figure-state="live"] .mv-board { aspect-ratio: 100 / 80; }
   .widget[data-figure="sparse-charts"][data-mode="soft"][data-figure-state="live"] .mv-board { aspect-ratio: 100 / 200; }
+}
+/* "Drop one condition" on counterexamples.html (js/figures/dropped-charts.mjs, dropped-region.mjs). */
+.widget[data-figure^="dropped-"] .mv-teach { flex: 1 1 100%; min-width: 0; }
+.widget[data-figure="dropped-charts"] .mv-board { max-width: 640px; aspect-ratio: 640 / 400; }
+.widget[data-figure="dropped-charts"][data-figure-state="live"] .mv-board { cursor: default !important; touch-action: pan-y !important; }
+@media (max-width: 560px) {
+  .widget[data-figure="dropped-charts"] .mv-board { aspect-ratio: 100 / 85; }
 }
 /* The fluid dynamics page (js/figures/fluid-charts.mjs). */
 .widget[data-figure="fluid-charts"] .mv-board { max-width: 640px; aspect-ratio: 640 / 360; }
