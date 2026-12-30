@@ -73,7 +73,7 @@ export const GOALS = {
 export function draw(mode, s, focus = null) {
   const U = 28, X = (/** @type {number} */ i) => 240 + U * (i - STEPS / 2), Y = (/** @type {number} */ h) => 166 - U * h, H = heights(s), first = heights(opening());
   const line = (/** @type {number[]} */ h) => h.map((v, i) => `${i ? 'L' : 'M'}${X(i)} ${Y(v)}`).join('');
-  const out = ['<text x="16" y="16" font-size="13" fill="var(--mute)">press a valley: a block falls into it</text>'];
+  const out = [];
   const block = (/** @type {number} */ i, /** @type {number} */ low, /** @type {string} */ more) => `<path d="M${X(i)} ${Y(low)}l${U} ${-U}l${-U} ${-U}l${-U} ${U}Z" ${more}/>`;
   for (let i = 1; i < STEPS; i++) for (let v = first[i]; v < H[i]; v += 2) out.push(block(i, v, 'fill="color-mix(in srgb, var(--blue) 28%, var(--panel))" stroke="var(--blue)"'));
   out.push(`<path d="${line(first)}" fill="none" stroke="var(--mute)" stroke-width="2"/>`, `<path d="${line(H)}" fill="none" stroke="var(--yellow)" stroke-width="3.5" stroke-linejoin="round"/>`);
