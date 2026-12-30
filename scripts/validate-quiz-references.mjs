@@ -32,7 +32,6 @@ const PROOFS = new Set(['spot-the-error', 'proof-completion']);
 const KNOWN = new Map([
   // The answer key itself looks wrong, so the text waits for that fix.
   ['differential-forms/exterior-derivative/hard/1/explain', 'key and explanation disagree'],
-  // Banks being reworked in other pull requests when this check was written.
 ]);
 
 const MATH = /\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\$[^$]*\$/g;
