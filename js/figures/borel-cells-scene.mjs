@@ -81,7 +81,7 @@ const size = (/** @type {State} */ s) => s.A.filter(Boolean).length;
 /** @param {Mode} _mode @returns {State} */
 export const opening = (_mode) => ({ f: [false, false, false, false], k: 0, c: 1, d: 0, A: [0, 4].reduce((a, i) => { a[i] = true; return a; }, Array(8).fill(false)) });
 /** @param {Mode} mode @returns {[number, number]} */
-export const sizeOf = (mode) => (mode === 'code' ? [480, 292] : mode === 'derive' ? [480, 176] : [480, 226]);
+export const sizeOf = (mode) => (mode === 'code' ? [480, 292] : mode === 'derive' ? [480, 176] : [480, 242]);
 /** The buttons there are now. @param {Mode} mode @param {State} s @returns {number[]} */
 export const buttons = (mode, s) => (mode === 'code' ? [0, 1, 2, 3] : mode === 'game' ? s.A.map((_, i) => i) : [...(s.k < TOP ? [0] : []), ...(s.c < PARTS ? [1] : []), ...(left(s) >= 0 ? [2] : [])]);
 /** The state after button k. @param {Mode} mode @param {State} s @param {number} k @returns {State} */
@@ -105,7 +105,7 @@ const HOW = ['no point', 'one point', 'two points', 'three points'];
 export function readoutTeX(mode, s) {
   if (mode === 'code') {
     const [outer, inner, low, zero] = s.f;
-    return `All $x$ such that for ${outer ? 'every' : 'some'} $n$, ${inner ? 'every' : 'some'} $m\\${low ? 'le' : 'ge'} n$ has $x_m=${zero ? 0 : 1}$. This form shows a set that is $${levels(s.f)[1].replace(/^(open|closed)$/, '\\text{$1}')}$.`;
+    return `All $x$ such that for ${outer ? 'every' : 'some'} $n$, ${inner ? 'every' : 'some'} $m\\${low ? 'le' : 'ge'} n$ has $x_m=${zero ? 0 : 1}$. This form shows a set that is ${levels(s.f)[1].replace(/^.*_.*$/, '$$$&$$')}.`;
   }
   if (mode === 'game') return `$A$ has $${size(s)}$ of the $8$ runs. ${wins(s.A) ? 'Player I' : 'Player II'} has a winning strategy.`;
   const r = left(s);
@@ -215,7 +215,7 @@ export function draw(mode, s, focus = null) {
   };
   if (mode === 'code') {
     const [outer, inner, low, zero] = s.f, sign = (/** @type {boolean} */ v) => (v ? '∩' : '∪'), show = levels(s.f).map((t) => t.replace('G_\\delta', 'Gδ').replace('F_\\sigma', 'Fσ'));
-    [`${sign(outer)}${sub('n')}`, `${sign(inner)}${sub('m')}`, `m ${low ? '≤' : '≥'} n`, `x${sub('m')} = ${zero ? 0 : 1}`].forEach((t, k) => button(k, 40 + 102 * k, 4, 94, 34, t, 'yellow', 18));
+    [`${sign(outer)}${sub('n')}`, `${sign(inner)}${sub('m')}`, `m ${low ? '≤' : '≥'} n`, `x${sub('m')} = ${zero ? 0 : 1}`].forEach((t, k) => button(k, 40 + 102 * k, 2, 94, 42, t, 'yellow', 18));
     // The tree: the outer operation, its parts for n = 0, 1, 2, and their leaves.
     const X = [90, 200, 310];
     out.push(...X.map((x) => link(200, 74, x, 110)), link(200, 74, 372, 104));
@@ -236,7 +236,7 @@ export function draw(mode, s, focus = null) {
   }
   if (mode === 'derive') {
     const list = buttons(mode, s), r = left(s), HUE = ['blue', 'yellow', 'pink', 'green'], W = 432 / s.c;
-    ['limit of copies', 'one more part', 'take away isolated'].forEach((t, k) => { if (list.includes(k)) button(k, 24 + 146 * k, 4, 138, 34, t, k === 2 ? 'pink' : 'yellow', 14); });
+    ['limit of copies', 'one more part', 'take away isolated'].forEach((t, k) => { if (list.includes(k)) button(k, 24 + 146 * k, 2, 138, 42, t, k === 2 ? 'pink' : 'yellow', 14); });
     out.push(`<path d="M16 100H464" stroke="var(--line)" stroke-width="1.5"/>`);
     for (let j = 0; j < s.c; j++) for (const [x, rank] of points(r, 28 + W * j, 28 + W * j + W * 0.86)) out.push(`<path d="M${x.toFixed(1)} ${100 - 9 - 8 * rank}V${100 + 9 + 8 * rank}" stroke="var(--${HUE[rank]})" stroke-width="${rank ? 2.5 : 1.6}"/>`);
     if (r < 0) out.push(text(240, 92, 'empty', MID + SOFT, 16));
@@ -252,7 +252,7 @@ export function draw(mode, s, focus = null) {
   }
   for (const run of RUNS) { const w = wins(s.A, run), h = w ? 'blue' : 'pink'; out.push(`<circle cx="${X(run)}" cy="${Y[run.length]}" r="13" fill="${wash(h)}" stroke="var(--${h})"/>`, text(X(run), Y[run.length] + 5, w ? 'I' : 'II', MID, 14)); }
   ['I moves', 'II moves', 'I moves'].forEach((t, i) => out.push(text(6, Y[i] - 16, t, SOFT, 13)));
-  s.A.forEach((v, i) => button(i, X(i.toString(2).padStart(3, '0')) - 25, 180, 50, 28, v ? 'A' : '–', v ? 'yellow' : '', 15));
-  out.push(text(240, 223, 'press a run to put it into A or take it out', MID + SOFT, 13));
+  s.A.forEach((v, i) => button(i, X(i.toString(2).padStart(3, '0')) - 25, 180, 50, 42, v ? 'A' : '–', v ? 'yellow' : '', 15));
+  out.push(text(240, 238, 'press a run to put it into A or take it out', MID + SOFT, 13));
   return out.join('');
 }
