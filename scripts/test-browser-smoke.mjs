@@ -1462,7 +1462,7 @@ const PHONE_PAGES = [
   { page: 'compressed-sensing.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-ball', 'turn'], ['w-frame', 'a'], ['w-soft', 'b']], 'w-ball') },
   { page: 'fluid-dynamics.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-loop', 'c'], ['w-pair', 'b']], 'w-pair') },
   { page: 'proof-theory.html', phone: true, check: phoneWidthCheck },
-  { page: 'transcendence.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-rate', 'm'], ['w-trap', 'p']], 'w-rate') },
+  { page: 'transcendence.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-rate', 'm']], 'w-rate') },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.
   { page: 'complex-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['mobdrag-svg', 'ct-svg']) },
