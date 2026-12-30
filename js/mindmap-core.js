@@ -122,6 +122,18 @@
     return firstFree(cands, bounds, [hard, soft]);
   }
 
+  // A disc's name, o = {cx, cy, r, w, h}: under the disc, over it, or beside
+  // it, touching nothing in `hard` or `soft`. Null when none is free: a name
+  // further off, or over a neighbouring disc, would seem to name something else.
+  function placeByDisc(o, bounds, hard, soft) {
+    var w2 = o.w / 2, h2 = o.h / 2, off = o.r + h2 + 2, side = o.r + w2 + 4;
+    var cands = [[0, off], [0, -off], [side, 0], [-side, 0],
+      [w2 * 0.7, off], [-w2 * 0.7, off], [w2 * 0.7, -off], [-w2 * 0.7, -off]].map(function (c) {
+      return { x0: o.cx + c[0] - w2, y0: o.cy + c[1] - h2, x1: o.cx + c[0] + w2, y1: o.cy + c[1] + h2 };
+    });
+    return firstFree(cands, bounds, [hard, soft]);
+  }
+
   // Dots keep a constant on-screen size while zooming in, but shrink when the
   // whole map is squeezed onto a phone so 1,400 dots don't merge into a blob.
   function nodeScale(k) {
@@ -296,13 +308,61 @@
     return { x0: xs[lo], x1: xs[hi], y0: ys[lo], y1: ys[hi] };
   }
 
+  // Discs that stand for a group of concepts, items {x, y, r}: pushed apart
+  // until no two are closer than `gap`, each pair moving equally, so a group
+  // stays as near the middle of its own concepts as its neighbours allow.
+  // Returns new centres, in the order given; the items are left alone.
+  function spreadDiscs(items, gap) {
+    var out = items.map(function (d) { return { x: d.x, y: d.y }; });
+    for (var pass = 0; pass < 200; pass++) {
+      var moved = false;
+      for (var i = 0; i < items.length; i++) {
+        for (var j = i + 1; j < items.length; j++) {
+          var need = items[i].r + items[j].r + gap;
+          var dx = out[j].x - out[i].x, dy = out[j].y - out[i].y;
+          var d = Math.sqrt(dx * dx + dy * dy);
+          if (d >= need - 0.01) continue;
+          // Two discs on one point part along a direction of their own.
+          var ux = d > 1e-6 ? dx / d : Math.cos(i + 2 * j);
+          var uy = d > 1e-6 ? dy / d : Math.sin(i + 2 * j);
+          var push = (need - d) / 2;
+          out[i].x -= ux * push; out[i].y -= uy * push;
+          out[j].x += ux * push; out[j].y += uy * push;
+          moved = true;
+        }
+      }
+      if (!moved) break;
+    }
+    return out;
+  }
+
+  // The links between groups: `groupOf[i]` is concept i's group. One entry
+  // {a, b, n} (a < b) per pair of groups joined by at least `least` links,
+  // whichever way they point; links inside a group are left out.
+  function groupLinks(edges, groupOf, least) {
+    var n = new Map();
+    edges.forEach(function (e) {
+      var a = groupOf[e.from], b = groupOf[e.to];
+      if (a === b) return;
+      var key = Math.min(a, b) + ',' + Math.max(a, b);
+      n.set(key, (n.get(key) || 0) + 1);
+    });
+    var out = [];
+    n.forEach(function (count, key) {
+      if (count < (least || 1)) return;
+      var ab = key.split(',');
+      out.push({ a: +ab[0], b: +ab[1], n: count });
+    });
+    return out;
+  }
+
   var api = {
     TOPIC_K: TOPIC_K, CONCEPT_K: CONCEPT_K, K_MIN: K_MIN, K_MAX: K_MAX,
-    labelTier: labelTier, tierBand: tierBand, placeLabel: placeLabel, placeBox: placeBox, nodeScale: nodeScale, clampK: clampK,
+    labelTier: labelTier, tierBand: tierBand, placeLabel: placeLabel, placeBox: placeBox, placeByDisc: placeByDisc, nodeScale: nodeScale, clampK: clampK,
     fitView: fitView, zoomAbout: zoomAbout, boxOf: boxOf,
     toDisplay: toDisplay, displayDeltaToData: displayDeltaToData,
     prerequisiteClosure: prerequisiteClosure, fold: fold, searchConcepts: searchConcepts,
-    texToText: texToText, trimmedBox: trimmedBox,
+    texToText: texToText, trimmedBox: trimmedBox, spreadDiscs: spreadDiscs, groupLinks: groupLinks,
   };
   global.MVMindmapCore = api;
 })(typeof window !== 'undefined' ? window : globalThis);

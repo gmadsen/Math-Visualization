@@ -45,6 +45,15 @@ export function rank(m) {
   const d = abs(det(m)) / (n * n);
   return d < EPS ? 'one' : d < 0.02 ? 'near' : 'full';
 }
+/**
+ * The matrix times −3, or −1/3 once its entries are large. Tidied to 12
+ * significant digits, not decimals, so 1/3 comes to −1 and 1e-10 is not lost.
+ * @param {Mat} m @returns {Mat}
+ */
+export function rescaled(m) {
+  const by = size(m) < 100 ? -3 : -1 / 3;
+  return /** @type {Mat} */ (m.map((row) => row.map((z) => scale(z, by).map((v) => +v.toPrecision(12) + 0))));
+}
 /** The vector killed by a matrix of determinant 0. @param {Mat} m @returns {[Cx, Cx]} */
 export function kernel([[a, b], [c, d]]) {
   const [p, q] = abs(a) + abs(b) >= abs(c) + abs(d) ? [a, b] : [c, d];

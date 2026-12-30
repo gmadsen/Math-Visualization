@@ -36,6 +36,13 @@ test('M and −3M give the same image at every point', () => {
   }
 });
 
+test('the scale button keeps tiny entries, however often it is pressed, and tidies 1/3 to −1', () => {
+  assert.deepEqual(L.rescaled(mat(1 / 3, 0, 0, 1)), mat(-1, 0, 0, -3));
+  assert.deepEqual(L.rescaled(mat(1e-10, 0, 0, 2e-10)), mat(-3e-10, 0, 0, -6e-10));
+  let m = mat(1e-10, 2e-10, 0, 1e-10);
+  for (let i = 0; i < 40; i++) { m = L.rescaled(m); assert.equal(L.rank(m), 'full'); near(L.image(at(m, 1, 1)), [3, 0]); }
+});
+
 test('the reciprocal exchanges 0 and ∞', () => {
   const m = mat(0, 1, 1, 0);
   assert.equal(L.image(at(m, 0, 1)), null);
