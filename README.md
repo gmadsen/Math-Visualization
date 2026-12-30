@@ -51,6 +51,7 @@ Each concept carries up to three quiz tiers — v1 (required), hard (unlocked af
 - [Type theory and HoTT](https://gmadsen.github.io/Math-Visualization/type-theory-and-hott.html) — Martin-Löf types, identity, univalence, propositions-as-types
 - [Proof theory](https://gmadsen.github.io/Math-Visualization/proof-theory.html) — sequents and derivation trees, proof search, the cut rule and its elimination, Herbrand's theorem, how much longer proofs become without lemmas, detours as computation, Gentzen's consistency proof, hydras and Goodstein's theorem
 - [Forcing and independence](https://gmadsen.github.io/Math-Visualization/forcing-and-independence.html) — generic filters, CH and AC independence, large cardinals
+- [Descriptive set theory](https://gmadsen.github.io/Math-Visualization/descriptive-set-theory.html) — Cantor space, Borel sets and their codes, the Borel hierarchy, Cantor–Bendixson, the Baire property, analytic sets, infinite games and determinacy, projective sets and large cardinals, Borel equivalence relations
 
 ### Algebra & homological
 - [Linear algebra](https://gmadsen.github.io/Math-Visualization/linear-algebra.html) — linear maps, kernel and rank, determinant, change of basis, eigenvectors, Jordan form, projection, the spectral theorem, singular directions
