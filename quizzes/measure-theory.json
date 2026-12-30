@@ -130,7 +130,7 @@
         },
         {
           "type": "numeric",
-          "q": "Let $\\mu_0$ be the length premeasure on the algebra of finite unions of half-open intervals $(a,b]\\subset\\mathbb{R}$. After Carathéodory extension, what is the Lebesgue outer measure of the fat Cantor set obtained by removing middle intervals of length $4^{-n}$ from $[0,1]$ at stage $n$?",
+          "q": "Let $\\mu_0$ be the length premeasure on the algebra of finite unions of intervals $(a,b]$, $(a,\\infty)$ and $(-\\infty,b]$. After Carathéodory extension, what is the Lebesgue outer measure of the fat Cantor set obtained by removing middle intervals of length $4^{-n}$ from $[0,1]$ at stage $n$?",
           "answer": 0.5,
           "tol": 0.000001,
           "explain": "Total removed length is $\\sum_{n=1}^\\infty 2^{n-1}\\cdot 4^{-n}=\\sum_{n=1}^\\infty 2^{-n-1}=1/2$. The remaining closed set has Lebesgue measure $1-1/2=1/2$. The set contains no interval, and still has positive measure."
@@ -392,7 +392,7 @@
           ],
           "answer": 0,
           "hint": "If a dominating $g$ exists, the integrals must tend to $0$. Compute them.",
-          "explain": "Where $\\sqrt n\\,\\mathbf 1_{(0,1/n)}$ is nonzero we have $n<1/x$, so it is at most $g(x)=x^{-1/2}$, and $\\int_0^1 x^{-1/2}\\,dx=2<\\infty$. The other three have integrals $1$, $n$ and $\\tfrac12$, which do not tend to $0$, so by dominated convergence no integrable $g$ can dominate them."
+          "explain": "Where $\\sqrt n\\,\\mathbf 1_{(0,1/n)}$ is nonzero we have $n<1/x$, so it is at most $g(x)=x^{-1/2}$, and $\\int_0^1 x^{-1/2}\\,dx=2<\\infty$. The other three have integrals $n$, $1$ and $\\tfrac12$, which do not tend to $0$, so by dominated convergence no integrable $g$ can dominate them."
         }
       ],
       "hard": [
@@ -418,7 +418,7 @@
         },
         {
           "type": "mcq",
-          "q": "Which is the correct proof-step order for the Monotone Convergence Theorem (for $0\\le f_n\\uparrow f$)?",
+          "q": "Which is the correct proof-step order for a proof of the monotone convergence theorem that does not use Fatou's lemma (for $0\\le f_n\\uparrow f$)?",
           "choices": [
             "Show $\\limsup\\int f_n\\le\\int f$ using simple-function approximations; show $\\int f\\le\\liminf\\int f_n$ by Fatou; conclude equality",
             "Apply dominated convergence with dominator $f$",
@@ -426,7 +426,7 @@
             "Use the Radon–Nikodym theorem to pass the limit inside"
           ],
           "answer": 2,
-          "explain": "Standard MCT proof: monotonicity gives $\\int f_n\\le\\int f$, so $\\limsup\\int f_n\\le\\int f$. For the reverse, fix simple $0\\le s\\le f$ and $c\\in(0,1)$; the sets $E_n=\\{f_n\\ge cs\\}$ increase to $X$; thus $\\int f_n\\ge c\\int_{E_n}s\\,d\\mu\\to c\\int s\\,d\\mu$; let $c\\to 1$ and take sup over $s$ to get $\\liminf\\int f_n\\ge\\int f$."
+          "explain": "Standard MCT proof: monotonicity gives $\\int f_n\\le\\int f$, so $\\limsup\\int f_n\\le\\int f$. For the reverse, fix simple $0\\le s\\le f$ and $c\\in(0,1)$; the sets $E_n=\\{f_n\\ge cs\\}$ increase to $X$; thus $\\int f_n\\ge c\\int_{E_n}s\\,d\\mu\\to c\\int s\\,d\\mu$; let $c\\to 1$ and take sup over $s$ to get $\\liminf\\int f_n\\ge\\int f$. On this page Fatou's lemma is derived from this theorem, so it cannot be used here."
         }
       ]
     },
@@ -644,13 +644,13 @@
           "type": "mcq",
           "q": "Which is the correct proof-step ordering for Fubini (for $f\\in L^1(\\mu\\otimes\\nu)$, $\\sigma$-finite case)?",
           "choices": [
-            "Prove for $\\mathbf{1}_{A\\times B}$; linearity to simple; MCT to $[0,\\infty]$-valued (that is Tonelli); split $f=f^+-f^-$ and use integrability to subtract",
+            "Prove for $\\mathbf{1}_{A\\times B}$; extend to $\\mathbf{1}_E$ for all $E\\in\\mathcal{A}\\otimes\\mathcal{B}$ by a monotone class argument; linearity to simple; MCT to $[0,\\infty]$-valued (that is Tonelli); split $f=f^+-f^-$ and use integrability to subtract",
             "Apply Hahn decomposition to $f$ directly",
             "Use DCT to interchange the order",
             "Reduce to the Riemann integral via uniform continuity"
           ],
           "answer": 0,
-          "explain": "Fubini is built up in layers: indicator rectangles → simple functions → nonneg measurable (Tonelli) → integrable by splitting $f^\\pm$. The $\\sigma$-finiteness hypothesis is used in uniqueness of the product measure and in applying Tonelli to $|f|$ to avoid $\\infty-\\infty$."
+          "explain": "Fubini is built up in layers: rectangles, all measurable sets, simple functions, nonnegative functions (Tonelli), and integrable functions by splitting into $f^\\pm$. $\\sigma$-finiteness is used in the step to all measurable sets. Integrability makes both parts finite, so that no $\\infty-\\infty$ occurs."
         }
       ]
     },
@@ -798,11 +798,11 @@
           "choices": [
             "Hahn decomposition",
             "The Lebesgue differentiation theorem",
-            "Existence of a translation-invariant positive linear functional on $C_c(G)$, which then gives a translation-invariant Radon measure",
+            "Existence of a nonzero translation-invariant positive linear functional on $C_c(G)$, which then gives a translation-invariant Radon measure",
             "The spectral theorem"
           ],
           "answer": 2,
-          "explain": "One shows that $C_c(G)$ admits a translation-invariant positive linear functional $\\Lambda$ (Haar's construction: compare functions by covering them with translates of a small bump, then pass to the limit by a compactness argument), then Riesz representation upgrades $\\Lambda$ to a left-Haar measure. Uniqueness up to scaling is a separate argument."
+          "explain": "One shows that $C_c(G)$ admits a nonzero translation-invariant positive linear functional $\\Lambda$ (Haar's construction: compare functions by covering them with translates of a small bump, then pass to the limit by a compactness argument), then Riesz representation upgrades $\\Lambda$ to a left-Haar measure. Uniqueness up to scaling is a separate argument."
         }
       ]
     },
