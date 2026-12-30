@@ -510,7 +510,7 @@ export const FIGURES = {
         fig.clear(); Q.frame([], []); under(Q, 0, [0, 2, 4, 6, 8, 10, 12]);
         for (const n of got) { const [l, r] = triple(by(n)); area(Q, Math.max(-0.5, l), Math.min(12.1, r), 0.5 + 0.35 * got.indexOf(n), 0.78 + 0.35 * got.indexOf(n), wash('green', 75)); }
         for (const [n, a, b, r] of COVER) { const on = got.includes(n), y = row(r); area(Q, a, b, y - 0.38, y + 0.38, on ? wash('yellow', 55) : wash('blue', 30), on ? 'var(--yellow)' : 'var(--blue)'); Q.text([(a + b) / 2, y], n, { 'font-weight': 700 }, 0, 5); Q.plane.tap(n, `interval ${n}, length ${num(b - a)}`, on, [[a, y - 0.5], [b, y - 0.5], [b, y + 0.5], [a, y + 0.5]].map((z) => Q.at(/** @type {Pt} */ (z))), () => { got = on ? got.filter((x) => x !== n) : [...got, n].sort(); change(); }); }
-        fig.write(290, 228, clash() ? 'two of your intervals meet' : 'your intervals do not meet' + (full() ? ', and no other one fits' : ''), { fill: clash() ? 'var(--pink)' : 'var(--ink)' }); fig.write(290, 254, covers(got) ? 'green: the triples cover all six intervals' : 'green: the triples do not cover everything', { 'font-weight': 700, fill: covers(got) ? 'var(--green)' : 'var(--ink)' });
+        fig.write(290, 228, clash() ? 'two of your intervals meet' : full() ? 'they do not meet, and no other one fits' : 'your intervals do not meet', { fill: clash() ? 'var(--pink)' : 'var(--ink)' }); fig.write(290, 254, covers(got) ? 'green: the triples cover all six intervals' : 'green: the triples do not cover everything', { 'font-weight': 700, fill: covers(got) ? 'var(--green)' : 'var(--ink)' });
       }
       const setup = () => { got = []; };
       const goals = fig.goals({
