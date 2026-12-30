@@ -125,6 +125,7 @@ const STEPS = [
   { name: 'progress-unit', script: 'test-progress.mjs',         fix: false },
   { name: 'quiz-events-unit', script: 'test-quiz-events.mjs', fix: false },
   { name: 'page-helpers-unit', script: 'test-page-helpers.mjs', fix: false },
+  { name: 'page-concepts-unit', script: 'test-page-concepts.mjs', fix: false },
   { name: 'mindmap-core-unit', script: 'test-mindmap-core.mjs', fix: false },
   { name: 'home-core-unit', script: 'test-home-core.mjs',     fix: false },
   { name: 'topics-core-unit', script: 'test-topics-core.mjs', fix: false },
@@ -150,12 +151,9 @@ const STEPS = [
   { name: 'katex-mathml-unit', script: 'test-katex-mathml.mjs', fix: false },
   { name: 'validate',   script: 'validate-concepts.mjs',        fix: false },
   { name: 'concept-latex', script: 'audit-concept-latex.mjs',   fix: false },
-  // --strict promotes an unknown macro in a QUIZ string (a demonstrable render
-  // bug — quiz.js typesets with no page macros) from advisory warning to a
-  // gating error, so a re-introduced quiz-macro leak fails CI. Concept/content
-  // prose stays advisory (it IS resolved against the owning page's macros).
-  { name: 'katex',      script: 'validate-katex.mjs',           fix: false,
-    extraArgs: ['--strict'] },
+  // The mistakes that still typeset: unclosed or empty formulas, doubled
+  // backslashes, typesetting inside <svg>. The next step renders the rest.
+  { name: 'katex',      script: 'validate-katex.mjs',           fix: false },
   // Firefox rejects the MathML KaTeX writes for an operator name that is a
   // whole subscript or accent (`\lambda_{\max}`); Chromium says nothing.
   // Also fails on a formula KaTeX cannot typeset at all, which the pages

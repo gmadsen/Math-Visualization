@@ -118,7 +118,7 @@ try {
   const model = {
     topicIds: ['demo'],
     quizBanks: new Map([['demo', { quizzes: { c: {
-      questions: [{ type: 'mcq', q: 'Fine: $\\pi_{\\mathrm{min}}$', choices: ['$1$'], explain: 'Not on a quiz: $\\Aut(E)$' }],
+      questions: [{ type: 'mcq', q: 'Fine: $\\pi_{\\mathrm{min}}$', choices: ['$1$'], explain: 'The page\'s macro $\\Aut(E)$, and one nobody defines: $\\Autt(E)$' }],
       expert: [{ type: 'mcq', q: 'Which?', choices: ['$$\\lambda_{\\max}$$', '$0$'], explain: '' }],
     } } }]]),
     concepts: new Map([['c', { id: 'c', topic: 'demo', blurb: 'Uses $\\widehat{\\deg}$.' }]]),
@@ -131,8 +131,8 @@ try {
     'content/demo.json sections[0].blocks[0].html a < \\underline{\\Aut}(E) → write \\mathrm{Aut} for the operator name Aut',
     'content/demo.json sections[0].blocks[1].params.title |u|\\le u_{\\max} → write \\mathrm{max} for the operator name max',
     'quizzes/demo.json quizzes.c.expert[0].choices[0] \\lambda_{\\max} → write \\mathrm{max} for the operator name max',
-    // js/quiz.js typesets with no macros at all, so a page macro is undefined there.
-    'quizzes/demo.json quizzes.c.questions[0].explain \\Aut(E) → KaTeX cannot typeset it: Undefined control sequence: \\Aut',
+    // js/quiz.js typesets with the page's macros, so \Aut is fine there.
+    'quizzes/demo.json quizzes.c.questions[0].explain \\Autt(E) → KaTeX cannot typeset it: Undefined control sequence: \\Autt',
   ]);
 } finally {
   rmSync(root, { recursive: true, force: true });
