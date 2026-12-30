@@ -6,7 +6,7 @@ See [`../README.md`](../README.md) for the registry contract.
 
 ## What it does
 
-Bespoke widget for §2 Dvoretzky's theorem on the high-dimensional-geometry topic — slider over dimension n + resample button generate a random 2-D section of the n-dimensional cube ℓ^∞_n, drawing it in an SVG and reporting the radius spread; visually demonstrates the section becoming circular. Slider+button+svg+readout in one widget.
+A random two-dimensional section of the n-dimensional cube (high-dimensional-geometry §2), with n on a logarithmic slider from 3 to 100,000, beside a plot of the ratio r_max/r_min of every section drawn so far. The plot shows how slowly random sections become round.
 
 ## Params
 
