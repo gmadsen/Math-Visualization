@@ -378,7 +378,7 @@ export const FIGURES = {
     draw(fig) {
       const A = chart(fig, 165, 80, 310, 130, [0, 4], [-1.1, 2.2]), B = chart(fig, 165, 232, 310, 130, [0, 4], [-0.4, 1.3]), change = () => { goals.update(); draw(); }, k = knob(fig, 'in-x', 2, change, (v) => 'x = ' + num(v / 4)), X = () => k.v / 4;
       function draw() {
-        k.show(); fig.clear(); A.frame([1, 2, 3], [-1, 0, 1, 2]); B.frame([1, 2, 3], [0, 1]); under(B, -0.4, [0, 1, 2, 3, 4]);
+        k.show(); fig.clear(); A.frame([1, 2, 3], [-1, 0, 2]); A.text([0, 1], '1', { 'font-size': 13 }, 14, 5); B.frame([1, 2, 3], [0, 1]); under(B, -0.4, [0, 1, 2, 3, 4]);
         for (const [a, b, c] of /** @type {[number, number, string][]} */ ([[0, 1, 'green'], [1, 3, 'pink'], [3, 4, 'green']])) { const e = Math.min(b, X()); if (e > a) A.line([[a, 0], ...grid(a, e, 40).map((t) => [t, rate(t)]), [e, 0]], { close: 1, fill: wash(c, 40), stroke: 'none' }); }
         A.graph(rate, BLUE); B.graph(total, { stroke: 'var(--violet)', 'stroke-width': 2.5 }); const x = X(), m = rate(x), h = 0.5 / Math.max(1, Math.abs(m)); A.dot([x, m], 6, 'var(--yellow)'); B.line([[x - h, total(x) - m * h], [x + h, total(x) + m * h]], YELLOW); B.dot([x, total(x)], 6, 'var(--yellow)');
         const w = lines(fig); w(40, 'above: f', ink('blue')); w(64, 'f(x) = ' + num(m, 3), BOLD); w(110, 'below: F(x), the area', ink('violet')); w(134, 'from 0 to x (pink counts −)', ink('violet')); w(158, 'F(x) = ' + num(total(x), 3), BOLD); w(200, 'yellow: the tangent of F', ink('yellow')); w(224, 'slope ' + num(m, 3), BOLD);

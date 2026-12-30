@@ -200,7 +200,7 @@ const PAGES = [
       { widget: 'w-variation', drag: '#w-variation-board [data-key="p1"]', by: [60, 0] },
       { widget: 'w-covering', click: '#w-covering-board [data-key="A"]', verify: goalState('open') },
     ],
-    outcomes: ['goal w-mvt#1 met'],
+    outcomes: ['goal w-mvt#1 met', 'goal w-implicit#1 met'],
   },
   {
     // Combinatorics. The first chart on Observable Plot (js/figures/tournament-paths.mjs):
