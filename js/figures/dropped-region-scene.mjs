@@ -68,7 +68,7 @@ export const GOALS = {
     {
       goal: '$f(z)=\\frac1z$, with its pole at the cross. Choose a connected region on which $f$ has no antiderivative.',
       check: (s) => joined(s) || !primitive(s) || '$f$ has an antiderivative on this region.',
-      why: 'The function has a derivative at every point of the region. But a loop round the pole gives $2\\pi i$, and with an antiderivative it would give $0$. The pole itself is not in the region. The hole is enough.',
+      why: 'The function has a derivative at every point of the region. But a loop once round the pole, counterclockwise, gives $2\\pi i$, and with an antiderivative it would give $0$. The pole itself is not in the region. The hole is enough.',
       hint: 'You want a closed path in the region with the pole inside.',
     },
     {
