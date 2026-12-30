@@ -36,8 +36,9 @@ import { parseTours } from '../build-tours-data.mjs';
 import { SITE_BAR } from './site-nav.mjs';
 
 // Macros every topic page defines. A topic's `katexMacros` adds to these
-// (and wins on a name clash); js/quiz.js typesets quizzes with them too. scripts/validate-katex.mjs resolves page prose
-// against the same merged set.
+// (and wins on a name clash); js/quiz.js typesets quizzes with them too.
+// scripts/validate-katex-mathml.mjs renders every formula with the same
+// merged set.
 export const KATEX_MACROS = {
   '\\Spec': '\\operatorname{Spec}',
   '\\Gal': '\\operatorname{Gal}',

@@ -89,7 +89,7 @@ Outputs marked *(untracked)* are gitignored build outputs, never committed.
 | [`test-widget-hydration.mjs`](./test-widget-hydration.mjs) | jsdom-backed hydration test: for every widget that has a `js/widget-<slug>.js` runtime library, boots the lib, runs the rendered `<script>`, and asserts the host div ends up with ≥1 child element (no script errors). Per-instance fixtures from `content/*.json` + `widgets/<slug>/example.json`. |
 | [`test-gesture-engines.mjs`](./test-gesture-engines.mjs) | Interaction tests for the self-contained gesture engines, which have no `js/widget-*.js` library and so are skipped by the hydration test. Two tiers: the seven multi-home engines (draggable-points-2d, graph-edit-2d, vector-field-flow-2d, sketch-curve-2d, xy-parameter-pad, animated-svg-2d, surface-3d) get gesture drivers — every `content/*.json` instance boots in jsdom with the canonical page helpers + a **non-identity affine** getScreenCTM/createSVGPoint polyfill (catches missing-`.inverse()` bugs), synthetic pointer events drive the gesture, and an observable state change is asserted; the remaining ~23 engines get per-instance boot tests. A guard fails when a self-contained engine adopted by ≥2 topics is in neither tier. |
 | [`test-teach-patterns.mjs`](./test-teach-patterns.mjs) | Unit tests, in jsdom, for the teaching-pattern runtimes: `js/widget-teach.js` (`MVTeach` commit / targets / boundary / contrast / choices), `js/widget-finsets.js` (`MVFinSets` editable finite-set figures) and the faded-worked-example `ask` steps of `js/widget-proof-scrubber.js`. |
-| [`validate-katex.mjs`](./validate-katex.mjs) | Structural + macro-aware KaTeX checks on blurbs, prose, quiz questions. |
+| [`validate-katex.mjs`](./validate-katex.mjs) | The KaTeX mistakes that still typeset, in every string of `lib/math-strings.mjs`: unclosed or orphaned delimiters, empty formulas, a doubled backslash before a letter (a JSON double-escape); and `renderMathInElement` aimed at an `<svg>`, which KaTeX skips, in content scripts and widget renderers. Everything KaTeX itself rejects is the next row's. |
 | [`validate-katex-mathml.mjs`](./validate-katex-mathml.mjs) | Renders every formula (`lib/math-strings.mjs`: page markup, widget params, every quiz tier, blurbs) with the pinned KaTeX and the macros it is typeset with (the page's; none for quiz strings, as `js/quiz.js` renders them), and fails on a formula KaTeX cannot typeset (an undefined command such as `\dddot` renders on the page as its name in red, not as a `.katex-error` badge) and on MathML with the wrong number of children, naming file, formula and rewrite, or with an element still inside a token element (`<mi>`, `<mo>`, …) after `lib/mathml-tokens.mjs`'s rewrite, which an HTML parser would move out of MathML in a page typeset at build time. Firefox logs such markup as an error and Chromium does not; the cause is a KaTeX bug with an operator name as a whole subscript, superscript or accent (`\lambda_{\max}` → `\lambda_{\mathrm{max}}`). Core in `lib/katex-mathml.mjs` and `lib/mathml-tokens.mjs`; unit test `test-katex-mathml.mjs`. |
 | [`test-katex-mathml.mjs`](./test-katex-mathml.mjs) | Unit test for `lib/katex-mathml.mjs` and `lib/mathml-tokens.mjs`: the parse errors and operator-name cases it flags, the forms it passes, each KaTeX construct that nests an element in a token element (rewritten so a spec-compliant parser keeps it MathML; ordinary formulas unchanged byte for byte), and that the walk reaches widget params, expert quiz tiers and entity-escaped formulas. |
 | [`audit-no-inline-widgets.mjs`](./audit-no-inline-widgets.mjs) | Strict gate against regression: counts `<div class="widget">` in `content/*.json` raw blocks and fails CI if any topic exceeds its baseline (`audits/inline-widgets-baseline.json`). New widgets MUST be authored as registry-typed `widget` + `widget-script` blocks referencing `widgets/<slug>/`. The baseline grandfathers 48 pre-existing legacy widgets across 9 topics; entries can drop as those are migrated. Pass `--fix` to rewrite the baseline to the live state (use sparingly, with a code-review explanation). |
@@ -121,6 +121,8 @@ Outputs marked *(untracked)* are gitignored build outputs, never committed.
 | [`test-figure-a11y.mjs`](./test-figure-a11y.mjs) | Unit tests for `lib/figure-a11y.mjs`: name from root `<title>` / widget title, role `img` vs `group`, TeX flattening, idempotence. |
 | [`test-topic-shell.mjs`](./test-topic-shell.mjs) | For every topic: the page shell's pieces (`renderDocPage()`: head contents, body section, body parts, the pieces the Astro build in `app/` writes into its own `<head>` and `<body>`) reassemble to exactly the page `renderDoc()` writes, and the `katex` option moves KaTeX and changes nothing else. |
 | [`test-figure-layout.mjs`](./test-figure-layout.mjs) | The figure modules' pure parts, no browser: tick steps, clipping and label placement in `js/figures/layout.mjs`, the mean value theorem's mathematics and readout, and every label of `w-mvt` inside the frame and clear of other labels, tick numbers and lines for every reachable a and each function, at the page's size and a phone's. |
+| [`test-projective-line.mjs`](./test-projective-line.mjs) | The complex projective line under the Möbius figures (`js/figures/projective-line.mjs`), no browser: the map of one triple to another (exact infinity, collisions, near collisions), the cross-ratio, the fourth point it forces, computed without the map, and the images of lines, drawn by one formula from small circles to straight lines. |
+| [`test-mobius-three-points.mjs`](./test-mobius-three-points.mjs) | The `w-rigid` figure's scene, no browser: each example's answer, the verdict on a guess against the picture, the readout before and after the check, collisions, and its labels inside the frame and apart in every sampled state. |
 | [`test-audit-accessibility.mjs`](./test-audit-accessibility.mjs) | Unit tests for `audit-accessibility.mjs:checkSvgViewbox()` and `checkSvgLabeling()` (widget figures need a name on the element) — bare-svg violation, viewBox skip, tiny-icon skip, `<defs>`/thumb skip, `<script>`/`<pre>`/comment skip, mixed, unbalanced-`<script>` boundary. |
 | [`test-slider-svg-2d.mjs`](./test-slider-svg-2d.mjs) | Unit tests for `widgets/slider-svg-2d/index.mjs` — renderer output shape, SVG `<title>` HTML-escaping, readout suffix invariant, plus a coupling assertion that `'bodyScript' ∈ XSS_LINT_SKIP_KEYS` in `validate-widget-params.mjs` so a future rename of the allowlist constant can't silently break every migrated slider widget. |
 | [`test-inline-links-detect.mjs`](./test-inline-links-detect.mjs) | Unit tests for `lib/inline-links-detect.mjs` (extracted from `audit-inline-links.mjs` so the algorithm is testable against a synthetic vocabulary). Headline check: `isWritable`-dedupe interaction — when the first match in document order lands on widget bytes, detection must skip past it WITHOUT consuming the per-page dedupe slot (the regression PR #227 fixed). Plus self-link / existing-link / blocklist / escAttr / stripAutoLinks / buildAnchorHtml / makeIsWritable property checks. |
@@ -255,40 +257,42 @@ CI: [`.github/workflows/verify.yml`](../.github/workflows/verify.yml) runs `rebu
 41. `test-figure-a11y.mjs`
 42. `test-topic-shell.mjs`
 43. `test-figure-layout.mjs`
-44. `test-theme-literals.mjs`
-45. `test-colour-schemes.mjs`
-46. `test-slider-svg-2d.mjs`
-47. `test-inline-links-detect.mjs`
-48. `test-katex-mathml.mjs`
-49. `validate-concepts.mjs`
-50. `audit-concept-latex.mjs`
-51. `validate-katex.mjs --strict`
-52. `validate-katex-mathml.mjs`
-53. `audit-no-inline-widgets.mjs`
-54. `color-vars.mjs --gate`
-55. `audit-callbacks.mjs --fix --strict`
-56. `inject-used-in-backlinks.mjs --fix`
-57. `build-section-map.mjs --fix`
-58. `inject-index-stats.mjs --fix`
-59. `inject-plan-snapshot.mjs --fix`
-60. `fix-a11y.mjs --fix`
-61. `audit-inline-links.mjs --fix --strict`
-62. `build-pages.mjs` (`--check` under `--no-fix`)
-63. `smoke-test.mjs`
-64. `validate-tour-anchors.mjs`
-65. `test-topic-jsdom.mjs`
-66. `stats-coverage.mjs`
-67. `audit-notation.mjs`
-68. `audit-draft-index-cards.mjs`
-69. `audit-slug-flavored-titles.mjs`
-70. `audit-starter-concepts.mjs`
-71. `audit-worked-examples.mjs`
-72. `audit-blurb-question-alignment.mjs`
-73. `audit-hint-leakage.mjs`
-74. `audit-widget-interactivity.mjs --strict`
-75. `audit-math-rendering-leaks.mjs --strict`
-76. `audit-doc-drift.mjs`
+44. `test-projective-line.mjs`
+45. `test-mobius-three-points.mjs`
+46. `test-theme-literals.mjs`
+47. `test-colour-schemes.mjs`
+48. `test-slider-svg-2d.mjs`
+49. `test-inline-links-detect.mjs`
+50. `test-katex-mathml.mjs`
+51. `validate-concepts.mjs`
+52. `audit-concept-latex.mjs`
+53. `validate-katex.mjs`
+54. `validate-katex-mathml.mjs`
+55. `audit-no-inline-widgets.mjs`
+56. `color-vars.mjs --gate`
+57. `audit-callbacks.mjs --fix --strict`
+58. `inject-used-in-backlinks.mjs --fix`
+59. `build-section-map.mjs --fix`
+60. `inject-index-stats.mjs --fix`
+61. `inject-plan-snapshot.mjs --fix`
+62. `fix-a11y.mjs --fix`
+63. `audit-inline-links.mjs --fix --strict`
+64. `build-pages.mjs` (`--check` under `--no-fix`)
+65. `smoke-test.mjs`
+66. `validate-tour-anchors.mjs`
+67. `test-topic-jsdom.mjs`
+68. `stats-coverage.mjs`
+69. `audit-notation.mjs`
+70. `audit-draft-index-cards.mjs`
+71. `audit-slug-flavored-titles.mjs`
+72. `audit-starter-concepts.mjs`
+73. `audit-worked-examples.mjs`
+74. `audit-blurb-question-alignment.mjs`
+75. `audit-hint-leakage.mjs`
+76. `audit-widget-interactivity.mjs --strict`
+77. `audit-math-rendering-leaks.mjs --strict`
+78. `audit-doc-drift.mjs`
 
 The topic pages are rendered twice. First, so every later step that reads them finds them, even in a fresh clone. Again after the fixers, because they may edit content JSON: smoke and topic-jsdom then check the pages as the fixers left them, not as they were before — otherwise a fixer's edit that broke a page would pass its first rebuild and only fail the next one. Under `--no-fix` nothing edits the JSON, and the second render runs with `--check`: a separate process must produce the same bytes, which is CI's proof that rendering is deterministic.
 
-`--only <step>` runs one step. Valid names: `pages`, `vendor`, `concepts`, `quizzes`, `widgets-bundle`, `search`, `home-index`, `section-indexes`, `meta-pages`, `meta-nav`, `changelogs`, `recent-updates`, `tours-data`, `schema`, `widget-params`, `widget-renderers`, `widget-hydration`, `gesture-engines`, `teach-patterns-unit`, `multi-iife-split`, `html-walk`, `json-block-writer-unit`, `ajv`, `doc-drift-unit`, `progress-unit`, `quiz-events-unit`, `page-helpers-unit`, `mindmap-core-unit`, `home-core-unit`, `topics-core-unit`, `pathway-core-unit`, `widget-design-rules-unit`, `page-history-unit`, `maths-check-unit`, `plan-snapshot-unit`, `tour-anchors-unit`, `built-site-unit`, `site-pages-unit`, `static-server-unit`, `a11y-unit`, `figure-a11y-unit`, `topic-shell-unit`, `figure-layout-unit`, `theme-literals-unit`, `colour-schemes-unit`, `slider-svg-2d-unit`, `inline-links-detect-unit`, `katex-mathml-unit`, `validate`, `concept-latex`, `katex`, `katex-mathml`, `no-inline-widgets`, `theme-literals`, `callbacks`, `backlinks`, `section-map`, `index-stats`, `plan-snapshot`, `a11y`, `inline-links`, `rerender`, `smoke`, `tour-anchors`, `topic-jsdom`, `stats`, `notation`, `draft-cards`, `slug-titles`, `starter`, `worked-examples`, `blurb-question`, `hint-leakage`, `widget-interactivity`, `math-leaks`, `doc-drift`.
+`--only <step>` runs one step. Valid names: `pages`, `vendor`, `concepts`, `quizzes`, `widgets-bundle`, `search`, `home-index`, `section-indexes`, `meta-pages`, `meta-nav`, `changelogs`, `recent-updates`, `tours-data`, `schema`, `widget-params`, `widget-renderers`, `widget-hydration`, `gesture-engines`, `teach-patterns-unit`, `multi-iife-split`, `html-walk`, `json-block-writer-unit`, `ajv`, `doc-drift-unit`, `progress-unit`, `quiz-events-unit`, `page-helpers-unit`, `mindmap-core-unit`, `home-core-unit`, `topics-core-unit`, `pathway-core-unit`, `widget-design-rules-unit`, `page-history-unit`, `maths-check-unit`, `plan-snapshot-unit`, `tour-anchors-unit`, `built-site-unit`, `site-pages-unit`, `static-server-unit`, `a11y-unit`, `figure-a11y-unit`, `topic-shell-unit`, `figure-layout-unit`, `projective-line-unit`, `mobius-three-points-unit`, `theme-literals-unit`, `colour-schemes-unit`, `slider-svg-2d-unit`, `inline-links-detect-unit`, `katex-mathml-unit`, `validate`, `concept-latex`, `katex`, `katex-mathml`, `no-inline-widgets`, `theme-literals`, `callbacks`, `backlinks`, `section-map`, `index-stats`, `plan-snapshot`, `a11y`, `inline-links`, `rerender`, `smoke`, `tour-anchors`, `topic-jsdom`, `stats`, `notation`, `draft-cards`, `slug-titles`, `starter`, `worked-examples`, `blurb-question`, `hint-leakage`, `widget-interactivity`, `math-leaks`, `doc-drift`.

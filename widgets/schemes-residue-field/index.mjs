@@ -45,23 +45,20 @@ export function renderScript(params) {
     `    svg.appendChild(mk('line', {x1:X0-44, y1:Y, x2:X1+8, y2:Y, stroke:'var(--line)'}));\n` +
     `    // generic point (0): residue field ℚ, value = n\n` +
     `    svg.appendChild(mk('circle', {cx:X0-44, cy:Y, r:4, fill:'var(--violet)'}));\n` +
-    `    svg.appendChild(mk('text', {x:X0-44, y:Y-26, 'text-anchor':'middle', 'font-size':10, fill:'var(--violet)'}, '(0)'));\n` +
-    `    svg.appendChild(mk('text', {x:X0-44, y:Y-13, 'text-anchor':'middle', 'font-size':9, fill:'var(--mute)'}, '\\u03ba=\\u211a'));\n` +
-    `    svg.appendChild(mk('text', {x:X0-44, y:Y+20, 'text-anchor':'middle', 'font-size':10, fill:'var(--ink)'}, ''+n));\n` +
+    `    svg.appendChild(mk('text', {x:X0-44, y:Y-26, 'text-anchor':'middle', 'font-size':12, fill:'var(--violet)'}, '(0)'));\n` +
+    `    svg.appendChild(mk('text', {x:X0-44, y:Y-13, 'text-anchor':'middle', 'font-size':11, fill:'var(--mute)'}, '\\u211a'));\n` +
+    `    svg.appendChild(mk('text', {x:X0-44, y:Y+20, 'text-anchor':'middle', 'font-size':12, fill:'var(--ink)'}, ''+n));\n` +
     `    // closed points (p): residue field 𝔽_p, value = n mod p\n` +
     `    var i, np=PRIMES.length; for(i=0;i<np;i++){ var p=PRIMES[i], x=X0+(X1-X0)*i/(np-1), v=n%p, zero=(v===0);\n` +
     `      svg.appendChild(mk('circle', {cx:x, cy:Y, r: zero?5.5:3.5, fill: zero?'var(--yellow)':'var(--cyan)'}));\n` +
-    `      svg.appendChild(mk('text', {x:x, y:Y-26, 'text-anchor':'middle', 'font-size':10, fill:'var(--mute)'}, '('+p+')'));\n` +
-    `      svg.appendChild(mk('text', {x:x, y:Y-13, 'text-anchor':'middle', 'font-size':9, fill:'var(--mute)'}, '\\u03ba=\\ud835\\udd3d_'+p));\n` +
-    `      svg.appendChild(mk('text', {x:x, y:Y+20, 'text-anchor':'middle', 'font-size':10, fill: zero?'var(--yellow)':'var(--ink)'}, ''+v)); }\n` +
-    `    svg.appendChild(mk('text', {x:(X0+X1)/2, y:20, 'text-anchor':'middle', 'font-size':11, fill:'var(--mute)', 'font-style':'italic'}, 'value of f = n at each point  (\\u03ba(p) below, f(p) below that)'));\n` +
+    `      svg.appendChild(mk('text', {x:x, y:Y-26, 'text-anchor':'middle', 'font-size':12, fill:'var(--mute)'}, '('+p+')'));\n` +
+    `      svg.appendChild(mk('text', {x:x, y:Y-13, 'text-anchor':'middle', 'font-size':11, fill:'var(--mute)'}, '\\ud835\\udd3d'+String(p).replace(/\\d/g,function(c){return '\\u2080\\u2081\\u2082\\u2083\\u2084\\u2085\\u2086\\u2087\\u2088\\u2089'[c];})));\n` +
+    `      svg.appendChild(mk('text', {x:x, y:Y+20, 'text-anchor':'middle', 'font-size':12, fill: zero?'var(--yellow)':'var(--ink)'}, ''+v)); }\n` +
+    `    svg.appendChild(mk('text', {x:(X0+X1)/2, y:20, 'text-anchor':'middle', 'font-size':11, fill:'var(--mute)', 'font-style':'italic'}, 'above each point its residue field, below it the value of f there'));\n` +
     `    // readout\n` +
     `    var zeros=PRIMES.filter(function(p){ return n%p===0; }).map(function(p){ return '('+p+')'; });\n` +
-    `    var lines=[];\n` +
-    `    lines.push('\\u03ba(p) = Frac(R/p): at the prime (p) it is \\ud835\\udd3d_p, at the generic point (0) it is \\u211a. Evaluating f \\u2208 R at p means reducing f into \\u03ba(p).');\n` +
-    `    lines.push('f = ' + n + ': at (p) the value is n mod p (in \\ud835\\udd3d_p); at (0) the value is n itself (in \\u211a). The SAME f takes values in different fields at different points.');\n` +
-    `    lines.push('f vanishes at (p) \\u21d4 n \\u2261 0 mod p \\u21d4 p | n. ' + (n===0 ? 'n = 0 vanishes everywhere.' : (n===1? 'n = 1 vanishes nowhere (a unit).' : 'Here f = ' + n + ' vanishes at ' + (zeros.length?zeros.join(', '):'none of these primes') + ' \\u2014 exactly its prime divisors, recovering V(n).')));\n` +
-    `    out.textContent=lines.join('\\n');\n` +
+    `    setMathHTML(out, n===0 ? '$f = 0$ vanishes at every point, the generic one included.' : n===1 ? '$f = 1$ is a unit and vanishes nowhere.'\n` +
+    `      : '$f = '+n+'$ vanishes at '+zeros.map(function(z){ return '$'+z+'$'; }).join(', ')+', the prime'+(zeros.length===1?'':'s')+' dividing it; at $(0)$ its value is $'+n+' \\\\in \\\\mathbb{Q}$, not zero.');\n` +
     `  }\n` +
     `  nIn.addEventListener('input', draw);\n` +
     `  draw();\n` +
