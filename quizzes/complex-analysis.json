@@ -138,7 +138,7 @@
         },
         {
           "type": "mcq",
-          "q": "A Möbius transformation $T$ has exactly one fixed point in $\\hat{\\mathbb{C}}$. Which type is $T$?",
+          "q": "A Möbius transformation $T$ has exactly one fixed point in $\\hat{\\mathbb{C}}$. It is written with $ad-bc=1$, and $\\operatorname{tr}=a+d$. Which type is $T$?",
           "choices": [
             "Elliptic (trace $\\in (-2,2) \\subset \\mathbb{R}$)",
             "Hyperbolic (trace $\\in \\mathbb{R}$, $|\\operatorname{tr}|>2$)",
@@ -304,18 +304,16 @@
             "Identify the contour $\\gamma$ and the region $D$ it encloses; verify $\\gamma$ avoids the singularities of $f$.",
             "List the singularities $z_1, \\dots, z_n$ of $f$ inside $D$ (poles, removable, essential).",
             "Compute the residue $\\mathrm{Res}_{z=z_k} f$ at each — by Laurent coefficient, the simple-pole limit, or the higher-order derivative formula.",
-            "Apply the residue theorem: $\\oint_\\gamma f \\, dz = 2\\pi i \\sum_k \\mathrm{Res}_{z=z_k} f$.",
-            "For real-integral problems with arc completion, pass to the limit on the arc piece via Jordan's lemma to extract the real integral."
+            "Apply the residue theorem: $\\oint_\\gamma f \\, dz = 2\\pi i \\sum_k \\mathrm{Res}_{z=z_k} f$."
           ],
           "answer": [
             0,
             1,
             2,
-            3,
-            4
+            3
           ],
           "hint": "Locate the contour and singularities first, compute residues, then sum and apply the theorem.",
-          "explain": "Standard contour-integration recipe: (1) find the singularities of $f$ and decide which lie inside $\\gamma$, (2) state the residue theorem, (3) compute each residue (here, simple poles via $\\operatorname{Res}(f;z_0)=\\lim_{z\\to z_0}(z-z_0)f(z)$), (4) sum and multiply by $2\\pi i$. The residues cancel here, so the integral is $0$."
+          "explain": "The circle $|z|=2$ avoids the singularities $\\pm i$, and both lie inside. Their residues are $\\tfrac1{2i}$ and $-\\tfrac1{2i}$. The sum is $0$, so the integral is $0$."
         },
         {
           "type": "numeric",
@@ -349,23 +347,21 @@
         },
         {
           "type": "ordering",
-          "q": "Arrange the steps of a standard residue-theorem contour-integral proof into the order they appear in the argument.",
+          "q": "Arrange the steps for computing a real integral over the whole line with the residue theorem.",
           "items": [
-            "Verify that the integrand is meromorphic in the relevant region and identify which poles lie inside the contour.",
-            "Close the real-line integral with a large semicircular arc in the upper half-plane to form a closed contour.",
-            "Show the contribution of the semicircular arc vanishes as its radius tends to infinity.",
-            "Apply the residue theorem: the closed-contour integral equals $2\\pi i$ times the sum of residues inside.",
-            "Equate the limiting closed-contour integral with the real-line integral to read off the desired value."
+            "Close the segment $[-R,R]$ by a half circle in the upper half-plane.",
+            "Find the poles inside this loop and their residues.",
+            "Apply the residue theorem to get the integral round the loop.",
+            "Let $R\\to\\infty$: the half circle contributes $0$ in the limit, so the loop gives the real integral."
           ],
           "answer": [
             0,
             1,
             2,
-            3,
-            4
+            3
           ],
-          "hint": "Think of the workflow: classify singularities first, build the contour, estimate the arc, invoke the theorem, then extract the real answer.",
-          "explain": "The standard playbook proceeds exactly in this order: (1) locate poles of the integrand and decide which are enclosed; (2) close the real axis with a large semicircle so the integral becomes a loop; (3) use Jordan's lemma or a $1/R^k$ decay estimate to kill the arc contribution as $R\\to\\infty$; (4) apply the residue theorem to the closed contour; (5) since the arc vanished, the loop integral equals the real-line integral, giving the answer."
+          "hint": "You need a loop before you can ask which poles are inside. The limit comes last.",
+          "explain": "First make a loop. Then the poles inside it and their residues are known, and the residue theorem gives the integral round the loop. This holds for every large $R$. For $R\\to\\infty$ the half circle contributes $0$, and the real integral is left."
         }
       ]
     },
@@ -1343,7 +1339,7 @@
         },
         {
           "type": "mcq",
-          "q": "Which earlier theorem drives the proof of open mapping?",
+          "q": "Which theorem drives the proof of open mapping?",
           "choices": [
             "Argument principle (or Rouché)",
             "Liouville's theorem",
