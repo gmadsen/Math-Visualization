@@ -1,6 +1,6 @@
 // ricci-soliton-zoo widget — bespoke registry entry.
 //
-// The soliton zoo
+// Three exact 2-D Ricci solitons under the flow: sphere, cigar and hyperbolic disc with marked points; predict, then drag time.
 //
 // Exports:
 //   renderMarkup(params) -> <div class="widget"> ... </div>
