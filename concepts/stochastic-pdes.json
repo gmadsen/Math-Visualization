@@ -1,0 +1,123 @@
+{
+  "topic": "stochastic-pdes",
+  "title": "Stochastic PDEs",
+  "page": "stochastic-pdes.html",
+  "concepts": [
+    {
+      "id": "spde-noise",
+      "title": "White noise in space and time",
+      "anchor": "noise",
+      "prereqs": [
+        "test-functions-distributions",
+        "sp-continuous-martingales"
+      ],
+      "blurb": "White noise has no values, only integrals: over a region $A$ it gives a normal number with the variance $|A|$. On a grid of cells of side $h$ its values have the variance $h^{-d}$.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "spde-waves",
+      "title": "Stochastic heat equation",
+      "anchor": "waves",
+      "prereqs": [
+        "spde-noise",
+        "pde-heat-equation",
+        "sc-sde-existence"
+      ],
+      "blurb": "$\\partial_tu=\\tfrac12\\partial_x^2u+\\xi$ splits into independent equations for the waves. On an interval with fixed ends its equilibrium is the Brownian bridge.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "spde-kernel",
+      "title": "Mild solution and the variance at a point",
+      "anchor": "kernel",
+      "prereqs": [
+        "spde-waves"
+      ],
+      "blurb": "The solution adds up all kicks, spread by the heat kernel. Its variance is $\\int_0^t(4\\pi s)^{-d/2}ds$: finite for $d=1$, infinite for $d\\ge2$.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "spde-rough",
+      "title": "Roughness and parabolic scaling",
+      "anchor": "rough",
+      "prereqs": [
+        "spde-kernel"
+      ],
+      "blurb": "In one dimension the solution is Hölder continuous with exponents below $\\tfrac12$ in space and $\\tfrac14$ in time. Scaling gives the exponent $1-\\tfrac d2$ in $d$ dimensions.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "spde-product",
+      "title": "Multiplicative noise and intermittency",
+      "anchor": "product",
+      "prereqs": [
+        "spde-rough",
+        "sc-ito-integral",
+        "sc-feynman-kac"
+      ],
+      "blurb": "For $\\partial_tu=\\tfrac12\\partial_x^2u+u\\xi$ the mean stays the same, but typical values fall like $e^{-t/24}$. A few high peaks keep the mean.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "spde-growth",
+      "title": "KPZ equation",
+      "anchor": "growth",
+      "prereqs": [
+        "spde-product",
+        "sc-ito-formula",
+        "rmt-tracy-widom"
+      ],
+      "blurb": "The logarithm of the solution with multiplicative noise describes a growing surface. Its fluctuations have the size $t^{1/3}$, and the square of the slope needs an infinite correction.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "spde-renormalize",
+      "title": "Wick square and renormalization",
+      "anchor": "renormalize",
+      "prereqs": [
+        "spde-rough"
+      ],
+      "blurb": "In two dimensions $Z_N^2$ has an infinite mean in the limit, but $Z_N^2-C_N$ converges as a distribution. So equations with $u^3$ make sense after a constant is subtracted.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "spde-structures",
+      "title": "Subcritical equations and regularity structures",
+      "anchor": "structures",
+      "prereqs": [
+        "spde-renormalize"
+      ],
+      "blurb": "If the nonlinear term is less rough than the noise, the solution can be described near each point by a finite list of objects built from the noise. For $u^3$ this works for $d<4$.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "spde-equilibrium",
+      "title": "Equilibrium of a stochastic PDE",
+      "anchor": "equilibrium",
+      "prereqs": [
+        "spde-renormalize",
+        "boltzmann-canonical"
+      ],
+      "blurb": "An equation that rolls downhill in an energy $V$ and is kicked by noise has the equilibrium $e^{-V}$. Stochastic quantization uses this to build laws of random fields.",
+      "tags": [
+        "foundation"
+      ]
+    }
+  ]
+}

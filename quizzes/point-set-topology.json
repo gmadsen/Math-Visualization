@@ -84,7 +84,7 @@
             "$\\{\\{a\\}, \\{b\\}, \\{c\\}, X\\}$"
           ],
           "answer": 1,
-          "explain": "Option (b) contains $\\emptyset$ and $X$, and the union / intersection of any listed opens remains in the family. Option (a) fails because $\\{a\\}\\cup\\{b\\}=\\{a,b\\}$ is missing; (c) fails because $\\{a,b\\}\\cap\\{b,c\\}=\\{b\\}$ is missing; (d) fails because $\\emptyset$ is missing."
+          "explain": "The family $\\{\\emptyset, \\{a\\}, \\{a,b\\}, X\\}$ contains $\\emptyset$ and $X$, and the union / intersection of any listed opens remains in the family. The family with $\\{a\\}$ and $\\{b\\}$ fails because $\\{a\\}\\cup\\{b\\}=\\{a,b\\}$ is missing; the one with $\\{a,b\\}$ and $\\{b,c\\}$ fails because $\\{a,b\\}\\cap\\{b,c\\}=\\{b\\}$ is missing; the one with three singletons fails because $\\emptyset$ is missing."
         },
         {
           "type": "mcq",
@@ -165,7 +165,7 @@
             "$S^1\\times [0,1]$ and the cylinder $\\{(x,y,z):x^2+y^2=1,\\ 0\\le z\\le 1\\}$"
           ],
           "answer": 1,
-          "explain": "$[0,1]$ is compact and $(0,1)$ is not — continuous images of compact sets are compact, so no continuous bijection between them can be a homeomorphism. Meanwhile $(0,1)\\cong \\mathbb{R}$ via $t\\mapsto \\tan(\\pi(t-1/2))$, and both (c) and (d) are homeomorphic pairs."
+          "explain": "$[0,1]$ is compact and $(0,1)$ is not — continuous images of compact sets are compact, so no continuous bijection between them can be a homeomorphism. Meanwhile $(0,1)\\cong \\mathbb{R}$ via $t\\mapsto \\tan(\\pi(t-1/2))$, and the circle with the square's boundary, and $S^1\\times[0,1]$ with the cylinder, are homeomorphic pairs too."
         },
         {
           "type": "mcq",
@@ -239,7 +239,7 @@
             0
           ],
           "hint": "Heine–Borel is the metric-Euclidean shortcut; FIP is the universal reformulation; sequential and limit-point compactness coincide with open-cover compactness in metric spaces.",
-          "explain": "Compactness has many faces. (a) Heine–Borel is specific to $\\mathbb{R}^n$ — closed unit balls in infinite-dimensional Banach spaces are closed and bounded but not compact. (b) Sequential compactness coincides with compactness in metric spaces but not in general (e.g. $\\beta\\mathbb{N}$ is compact but not sequentially compact). (c) Limit-point compactness is strictly weaker without metrizability. (d) FIP is the universal reformulation: $X$ compact $\\iff$ every collection of closed sets with the finite intersection property has nonempty intersection."
+          "explain": "Compactness has many faces. Heine–Borel (closed and bounded) is specific to $\\mathbb{R}^n$ — closed unit balls in infinite-dimensional Banach spaces are closed and bounded but not compact. Sequential compactness coincides with compactness in metric spaces but not in general (e.g. $\\beta\\mathbb{N}$ is compact but not sequentially compact). Limit-point compactness is strictly weaker without metrizability. FIP is the universal reformulation: $X$ compact $\\iff$ every collection of closed sets with the finite intersection property has nonempty intersection."
         },
         {
           "type": "mcq",
@@ -429,7 +429,7 @@
             4
           ],
           "hint": "Urysohn requires regular + $T_2$ + second-countable; compact $T_2$ alone fails (e.g. uncountable products $\\{0,1\\}^I$ are compact $T_2$ but not metrizable). Smirnov is the standard non-second-countable upgrade.",
-          "explain": "Urysohn: regular + $T_2$ + second-countable $\\Rightarrow$ metrizable. (a) and (e) are direct applications. Smirnov metrization: paracompact $T_2$ + locally metrizable $\\Rightarrow$ metrizable. (b) fails: $\\{0,1\\}^{2^{\\mathbb{N}}}$ is compact Hausdorff but not metrizable (not second-countable). (d) is far too weak: $T_0$ is the bottom of the separation ladder."
+          "explain": "Urysohn: regular + $T_2$ + second-countable $\\Rightarrow$ metrizable. A regular Hausdorff second-countable space, and a compact Hausdorff second-countable one, are direct applications. Smirnov metrization: paracompact $T_2$ + locally metrizable $\\Rightarrow$ metrizable. Compact and Hausdorff alone fails: $\\{0,1\\}^{2^{\\mathbb{N}}}$ is compact Hausdorff but not metrizable (not second-countable). $T_0$ and separable is far too weak: $T_0$ is the bottom of the separation ladder."
         }
       ],
       "hard": [

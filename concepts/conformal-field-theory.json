@@ -1,0 +1,136 @@
+{
+  "topic": "conformal-field-theory",
+  "title": "Conformal field theory",
+  "page": "conformal-field-theory.html",
+  "concepts": [
+    {
+      "id": "cft-critical",
+      "title": "Scaling dimension of a field",
+      "anchor": "critical",
+      "prereqs": [
+        "ising-phase-transitions"
+      ],
+      "blurb": "At a critical point correlations fall like powers: $\\langle\\phi(x)\\phi(y)\\rangle=|x-y|^{-2\\Delta}$. The spin of the plane Ising model has $\\Delta=\\tfrac18$, its energy field $\\Delta=1$.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "cft-local",
+      "title": "Primary fields and conformal maps",
+      "anchor": "local",
+      "prereqs": [
+        "cft-critical",
+        "conformal-map"
+      ],
+      "blurb": "A primary field gets a factor $|f'|^\\Delta$ under a conformal map. So the correlations in the plane give those on a cylinder, where they fall exponentially.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "cft-points",
+      "title": "Correlations of three and four fields",
+      "anchor": "points",
+      "prereqs": [
+        "cft-local",
+        "mobius-three-point-rigidity"
+      ],
+      "blurb": "Möbius maps fix the correlations of two and three primary fields up to numbers. With four fields an unknown function of the cross-ratio remains.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "cft-stress",
+      "title": "Stress tensor and the central charge of a theory",
+      "anchor": "stress",
+      "prereqs": [
+        "cft-points",
+        "residue-theorem"
+      ],
+      "blurb": "The holomorphic field $T(z)$ says how the other fields react to a deformation. Its poles give the weights $h$, and $\\langle TT\\rangle=\\tfrac{c/2}{z^4}$ defines the central charge.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "cft-energy",
+      "title": "Schwarzian derivative and the energy of a ring",
+      "anchor": "energy",
+      "prereqs": [
+        "cft-stress"
+      ],
+      "blurb": "$T$ gets an extra term $\\tfrac c{12}\\{f;w\\}$ under a conformal map. So a ring of length $L$ has the lowest energy $-\\tfrac{\\pi c}{6L}$.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "cft-algebra",
+      "title": "Virasoro generators and descendants",
+      "anchor": "algebra",
+      "prereqs": [
+        "cft-stress",
+        "laurent-series",
+        "la-axioms"
+      ],
+      "blurb": "The Laurent coefficients $L_n$ of $T$ form the Virasoro algebra. Those with $n<0$ make a family of descendants from each primary field.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "cft-minimal",
+      "title": "Null states and the unitary minimal models",
+      "anchor": "minimal",
+      "prereqs": [
+        "cft-algebra"
+      ],
+      "blurb": "For $c=1-\\tfrac6{m(m+1)}$ some descendants have the length $0$, and the weights form a finite table. The model $m=3$ is the critical magnet.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "cft-fusion",
+      "title": "Fusion rules and the conformal bootstrap",
+      "anchor": "fusion",
+      "prereqs": [
+        "cft-minimal",
+        "cft-points"
+      ],
+      "blurb": "Two fields close together are a sum of single fields. That the two ways to pair four fields agree is an equation for all dimensions and coefficients.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "cft-torus",
+      "title": "Partition function on a torus",
+      "anchor": "torus",
+      "prereqs": [
+        "cft-fusion",
+        "cft-energy",
+        "sl2z-on-H"
+      ],
+      "blurb": "On a torus the sum over all states must not change under $\\tau\\mapsto\\tau+1$ and $\\tau\\mapsto-\\tfrac1\\tau$. This decides which fields belong together.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "cft-proofs",
+      "title": "Conformal invariance proved for grids",
+      "anchor": "proofs",
+      "prereqs": [
+        "cft-local",
+        "perc-critical-point"
+      ],
+      "blurb": "For percolation on the triangular grid and for the plane Ising model a conformally invariant limit has been proved. Its curves are the random curves $\\mathrm{SLE}_\\kappa$.",
+      "tags": [
+        "foundation"
+      ]
+    }
+  ]
+}

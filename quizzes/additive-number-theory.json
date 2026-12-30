@@ -994,7 +994,7 @@
           ],
           "answer": 1,
           "hint": "Bernoulli numbers grow factorially; truncate for asymptotic accuracy.",
-          "explain": "The Euler-Maclaurin series is typically divergent (asymptotic): the Bernoulli numbers grow like $(2n)!/(2\\pi)^{2n}$, so terms eventually blow up. However, truncating at the smallest term gives exponentially accurate estimates. For polynomial $f$, all high-order derivatives vanish and the series does terminate — making choice 3 partially true only for that special case."
+          "explain": "The Euler-Maclaurin series is typically divergent (asymptotic): the Bernoulli numbers grow like $(2n)!/(2\\pi)^{2n}$, so terms eventually blow up. However, truncating at the smallest term gives exponentially accurate estimates. For polynomial $f$, all high-order derivatives vanish and the series does terminate — so the claim that the series terminates is true, but only in that special case."
         },
         {
           "type": "numeric",
@@ -1036,10 +1036,10 @@
         },
         {
           "type": "numeric",
-          "q": "Using $\\zeta(-1)=-B_2/2=-1/12$ and the reflection $\\zeta(1-s)=2(2\\pi)^{-s}\\cos(\\pi s/2)\\Gamma(s)\\zeta(s)$ at $s=2$, confirm the left-hand side. What is $-1/12$ as a decimal (4 dp)?",
+          "q": "Use the reflection formula $\\zeta(1-s)=2(2\\pi)^{-s}\\cos(\\pi s/2)\\Gamma(s)\\zeta(s)$ at $s=2$, with $\\zeta(2)=\\pi^2/6$, to compute $\\zeta(-1)$. Give a decimal (4 dp).",
           "answer": -0.0833,
           "tol": 0.0005,
-          "explain": "$-1/12\\approx -0.0833$. Plugging $s=2$ on the right gives $2(2\\pi)^{-2}\\cos(\\pi)\\Gamma(2)\\zeta(2)=-\\pi^2/(2\\pi^2)\\cdot \\pi^2/6\\cdot (6/\\pi^2)\\cdot(-1)$... the Bernoulli book-keeping collapses to $-1/12$."
+          "explain": "$2(2\\pi)^{-2}\\cos(\\pi)\\,\\Gamma(2)\\,\\zeta(2)=\\dfrac{1}{2\\pi^2}\\cdot(-1)\\cdot 1\\cdot\\dfrac{\\pi^2}{6}=-\\dfrac1{12}\\approx-0.0833$. This agrees with $\\zeta(-1)=-B_2/2$ and $B_2=1/6$."
         },
         {
           "type": "numeric",
@@ -1057,11 +1057,11 @@
             "$\\Gamma(2k)=(2k-1)!$ is an integer and $\\cos(k\\pi)=\\pm 1$, so the right-hand side is rational times $\\zeta(2k)$, and $\\zeta(2k)/\\pi^{2k}$ is rational by Euler's formula",
             "$(2\\pi)^{-s}$ cancels the $(2\\pi)^{2k}$ in Euler's formula, leaving only Bernoulli numbers",
             "The $\\Gamma$ function always produces rational values at positive integers",
-            "Both A and B describe the same cancellation and are both correct"
+            "The argument from $\\Gamma(2k)$ and $\\cos(k\\pi)$ and the cancellation of $(2\\pi)^{-s}$ describe the same arithmetic, and both are correct"
           ],
           "answer": 3,
           "hint": "All transcendental factors cancel, leaving Bernoulli arithmetic.",
-          "explain": "Both A and B capture the same arithmetic: $(2\\pi)^{-2k}$ in the functional equation cancels $(2\\pi)^{2k}$ from $\\zeta(2k)=(-1)^{k+1}B_{2k}(2\\pi)^{2k}/(2(2k)!)$; $\\Gamma(2k)=(2k-1)!$; $\\cos(k\\pi)=(-1)^k$. All transcendental factors cancel and only $B_{2k}/(2k)!$ times rationals remains, giving $\\zeta(1-2k)=-B_{2k}/(2k)\\in\\mathbb{Q}$."
+          "explain": "Both arguments capture the same arithmetic: $(2\\pi)^{-2k}$ in the functional equation cancels $(2\\pi)^{2k}$ from $\\zeta(2k)=(-1)^{k+1}B_{2k}(2\\pi)^{2k}/(2(2k)!)$; $\\Gamma(2k)=(2k-1)!$; $\\cos(k\\pi)=(-1)^k$. All transcendental factors cancel and only $B_{2k}/(2k)!$ times rationals remains, giving $\\zeta(1-2k)=-B_{2k}/(2k)\\in\\mathbb{Q}$."
         },
         {
           "type": "numeric",

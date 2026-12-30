@@ -132,8 +132,8 @@
             "No counterexample exists; $a\\le c$ is both necessary and sufficient for reduction"
           ],
           "answer": [0, 1],
-          "hint": "Check whether $|b|\\le a$ holds in each option; both A and B violate it independently of the tie-break clause.",
-          "explain": "Both A and B fail the inequality $|b|\\le a$ while satisfying $a\\le c$, so each is a valid counterexample. In A, $a=1, b=-3, c=3$: $|b|=3 > a=1$. In B, $a=1, b=2, c=2$: $|b|=2 > a=1$. The tie-break clauses ($b\\ge 0$ when $|b|=a$ or $a=c$) are irrelevant here since the primary inequality $|b|\\le a$ already fails. C is wrong because $a\\le c$ is necessary but far from sufficient — the $|b|\\le a$ condition can fail independently."
+          "hint": "Check whether $|b|\\le a$ holds in each option; both forms violate it independently of the tie-break clause.",
+          "explain": "Both forms fail the inequality $|b|\\le a$ while satisfying $a\\le c$, so each is a valid counterexample. For $x^2 - 3xy + 3y^2$, $a=1, b=-3, c=3$: $|b|=3 > a=1$. For $x^2+2xy+2y^2$, $a=1, b=2, c=2$: $|b|=2 > a=1$. The tie-break clauses ($b\\ge 0$ when $|b|=a$ or $a=c$) are irrelevant here since the primary inequality $|b|\\le a$ already fails. So counterexamples exist: $a\\le c$ is necessary but far from sufficient — the $|b|\\le a$ condition can fail independently."
         }
       ]
     },
@@ -261,7 +261,7 @@
           ],
           "answer": 0,
           "hint": "Pick a represented value coprime to $D$ before plugging into Legendre.",
-          "explain": "To evaluate $\\chi_5$ we need an $m$ represented by $f$ with $\\gcd(m,D)=\\gcd(m,-20)=1$. Taking $x=1,y=0$ gives $m=1$, which has $\\gcd(1,20)=1$; then $\\left(\\frac{1}{5}\\right)=1$. The second option uses $m=5$ which has $\\gcd(5,20)=5\\ne1$ and is inadmissible."
+          "explain": "To evaluate $\\chi_5$ we need an $m$ represented by $f$ with $\\gcd(m,D)=\\gcd(m,-20)=1$. Taking $x=1,y=0$ gives $m=1$, which has $\\gcd(1,20)=1$; then $\\left(\\frac{1}{5}\\right)=1$. Using $m=5$ does not work: it has $\\gcd(5,20)=5\\ne1$ and is inadmissible."
         },
         {
           "type": "mcq",
@@ -295,12 +295,12 @@
           "type": "mcq",
           "q": "Under the forms-to-ideals bijection, the principal genus corresponds to:",
           "choices": [
-            "principal ideals (the trivial class in the ideal class group)",
+            "the ideal classes that are squares",
             "prime ideals of norm dividing $D$",
-            "ideals of the form $(a)$ with $a$ totally positive"
+            "the principal ideals only, for every $D$"
           ],
           "answer": 0,
-          "explain": "The principal form class maps to the trivial ideal class, and the principal genus maps to the subgroup of squares, matching the structure on both sides."
+          "explain": "The principal genus is the kernel of the genus characters, and Gauss showed that this is the subgroup of squares $\\mathrm{Cl}(D)^2$. The bijection with ideal classes is a group isomorphism, so it carries squares to squares. The principal form goes to the class of principal ideals. That class is always in the principal genus, but it is the whole of it only when each genus contains a single class. For $D=-23$ the class group has order $3$, every class is a square, and the principal genus has three classes."
         },
         {
           "type": "mcq",
@@ -311,7 +311,7 @@
             "$p \\equiv 1 \\pmod{|D|}$"
           ],
           "answer": 0,
-          "hint": "Via the ideal-form isomorphism, $p$ is represented by a principal form iff the prime ideal above $p$ is principal, which happens iff $p$ splits completely in the Hilbert class field — the content of…",
+          "hint": "Under the ideal-form correspondence, $p$ is represented by the principal form when the prime above $p$ is principal. In which extension of $K$ do exactly those primes split completely?",
           "explain": "Via the ideal-form isomorphism, $p$ is represented by a principal form iff the prime ideal above $p$ is principal, which happens iff $p$ splits completely in the Hilbert class field — the content of class field theory."
         }
       ],
