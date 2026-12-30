@@ -156,6 +156,7 @@ export function startPanels(host, { title, description, marks, scene, tickPx, mo
       return best;
     },
     at: (id) => /** @type {Pt} */ (cur.dots.find((d) => d.id === id)?.p),
+    inPlot: ([x, y]) => cur.charts.some(({ plot }) => x >= plot.x && x <= plot.x + plot.w && y >= plot.y && y <= plot.y + plot.h),
     moveTo,
     grab: (id) => dots[id].rendNode.focus({ preventScroll: true }), // the arrow keys then act on it
   });
