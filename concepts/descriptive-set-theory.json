@@ -1,0 +1,124 @@
+{
+  "topic": "descriptive-set-theory",
+  "title": "Descriptive Set Theory",
+  "page": "descriptive-set-theory.html",
+  "concepts": [
+    {
+      "id": "ds-space",
+      "title": "Cantor space and its trees",
+      "anchor": "sequences",
+      "prereqs": [
+        "open-sets",
+        "countability"
+      ],
+      "blurb": "Points are infinite sequences of $0$s and $1$s. A set is open if finitely many digits prove membership. A closed set is the set of infinite branches of a tree.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "ds-borel",
+      "title": "Codes for Borel sets",
+      "anchor": "borel",
+      "prereqs": [
+        "ds-space",
+        "sigma-algebras"
+      ],
+      "blurb": "Borel sets are built from cylinders by countable unions, intersections and complements. A tree of operations is a code. Unions say \"there is\", intersections say \"for every\".",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "ds-hierarchy",
+      "title": "Borel hierarchy",
+      "anchor": "hierarchy",
+      "prereqs": [
+        "ds-borel",
+        "von-neumann-ordinals"
+      ],
+      "blurb": "$\\mathbf\\Sigma_\\alpha$ sets are countable unions of $\\mathbf\\Pi_\\beta$ sets with $\\beta\\lt \\alpha$. A diagonal set shows that each countable level brings new sets.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "ds-derivative",
+      "title": "Cantor–Bendixson theorem",
+      "anchor": "derivative",
+      "prereqs": [
+        "ds-space",
+        "von-neumann-ordinals"
+      ],
+      "blurb": "Taking away isolated points again and again splits a closed set into a countable set and a closed set without isolated points. So a closed set is countable or has as many points as the line.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "ds-category",
+      "title": "Baire property of Borel sets",
+      "anchor": "category",
+      "prereqs": [
+        "ds-borel",
+        "metric-completeness-baire"
+      ],
+      "blurb": "The set of sequences with infinitely many $1$s is $G_\\delta$ but not $F_\\sigma$, by the Baire category theorem. Each Borel set differs from an open set only in a meager set.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "ds-analytic",
+      "title": "Suslin's analytic sets",
+      "anchor": "analytic",
+      "prereqs": [
+        "ds-hierarchy"
+      ],
+      "blurb": "An analytic set is a shadow of a Borel set: there is a sequence $y$ with $(x,y)\\in B$. It need not be Borel. A set is Borel exactly when it and its complement are analytic.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "ds-games",
+      "title": "Determinacy of infinite games",
+      "anchor": "games",
+      "prereqs": [
+        "ds-category"
+      ],
+      "blurb": "Two players write a sequence digit by digit, and player I wins if it is in $A$. If $A$ is Borel, one of them has a winning strategy (Martin, 1975).",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "ds-projective",
+      "title": "Projective sets",
+      "anchor": "projective",
+      "prereqs": [
+        "ds-analytic",
+        "ds-games",
+        "inaccessible-cardinals"
+      ],
+      "blurb": "Shadows and complements in finitely many steps give the projective sets. Whether they are all measurable is not decided by the usual axioms, but by axioms about large cardinals.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "ds-equivalence",
+      "title": "Borel equivalence relations",
+      "anchor": "equivalence",
+      "prereqs": [
+        "ds-borel",
+        "equivalence-relations",
+        "lebesgue-measure"
+      ],
+      "blurb": "Two sequences are $E_0$-equivalent if they differ at finitely many places. No Borel set contains exactly one of each class, so real numbers cannot classify them in a Borel way.",
+      "tags": [
+        "foundation"
+      ]
+    }
+  ]
+}

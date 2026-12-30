@@ -26,7 +26,7 @@
             "$f$ has a left inverse in $\\mathcal{C}$"
           ],
           "answer": 1,
-          "explain": "Isomorphism is a categorical notion: a morphism with a two-sided inverse. Only in $\\mathsf{Set}$ does this specialize to bijection."
+          "explain": "Isomorphism is a categorical notion: a morphism with a two-sided inverse. In $\\mathsf{Set}$ this is bijection; in $\\mathsf{Top}$ a bijective morphism need not be an isomorphism."
         },
         {
           "type": "numeric",
@@ -123,13 +123,13 @@
           "type": "mcq",
           "q": "Arrange the steps to verify that a family $\\eta=\\{\\eta_A\\}$ is a natural transformation $F\\Rightarrow G$. Which ordering is logically correct?",
           "choices": [
-            "Fix $f\\colon A\\to B$; (ii) form $G(f)\\circ\\eta_A$; (iii) form $\\eta_B\\circ F(f)$; (iv) show equality",
+            "Fix $f\\colon A\\to B$; (ii) assume $G(f)\\circ\\eta_A=\\eta_B\\circ F(f)$; (iii) define $\\eta_A$ and $\\eta_B$ from it",
             "Fix $A$; (ii) define $\\eta_A\\colon F(A)\\to G(A)$; (iii) fix $f\\colon A\\to B$; (iv) check $G(f)\\circ\\eta_A=\\eta_B\\circ F(f)$",
             "Show each $\\eta_A$ is an isomorphism; (ii) conclude naturality",
             "Check $\\eta$ commutes with identities; (ii) conclude it commutes with all morphisms by induction"
           ],
           "answer": 1,
-          "explain": "One must first define all components $\\eta_A$, then verify the naturality square for each morphism $f$. Step (i) fixes an arbitrary morphism; steps (ii–iii) spell out both paths around the square; step (iv) proves them equal using the definitions of $F$, $G$, and $\\eta$. Isomorphism is not required for a natural transformation."
+          "explain": "The components come first: steps (i) and (ii) give $\\eta_A$ for an arbitrary object $A$. Only then is there a square to check: step (iii) fixes an arbitrary morphism $f$, and step (iv) shows that the two paths around its square agree. Assuming the square in order to define $\\eta$ is circular, and the components need not be isomorphisms."
         },
         {
           "type": "numeric",
@@ -251,9 +251,9 @@
           "q": "Arrange the canonical steps of a proof that products in a category are unique up to unique isomorphism. Let $P=(A\\times B,\\pi_1,\\pi_2)$ and $Q=(A\\times B,\\rho_1,\\rho_2)$ be two candidate products of the same objects $A$ and $B$.",
           "items": [
             "Apply the universal property of $Q$ to the cone $(\\pi_1,\\pi_2)$ on $P$ to obtain a unique map $u\\colon P\\to Q$ with $\\rho_i\\circ u=\\pi_i$.",
-            "Apply the universal property of $P$ to the cone $(\\rho_1,\\rho_2)$ on $Q$ to obtain a unique map $v\\colon Q\\to P$ with $\\pi_i\\circ v=\\rho_i$.",
+            "Then, in the same way, apply the universal property of $P$ to the cone $(\\rho_1,\\rho_2)$ on $Q$ to obtain a unique map $v\\colon Q\\to P$ with $\\pi_i\\circ v=\\rho_i$.",
             "Use uniqueness in the universal property of $P$ to conclude $v\\circ u=\\mathrm{id}_P$ (both sides are the unique map $P\\to P$ compatible with $\\pi_1,\\pi_2$).",
-            "Use uniqueness in the universal property of $Q$ to conclude $u\\circ v=\\mathrm{id}_Q$ (both sides are the unique map $Q\\to Q$ compatible with $\\rho_1,\\rho_2$)."
+            "Then, in the same way, use uniqueness in the universal property of $Q$ to conclude $u\\circ v=\\mathrm{id}_Q$ (both sides are the unique map $Q\\to Q$ compatible with $\\rho_1,\\rho_2$)."
           ],
           "answer": [
             0,
@@ -261,11 +261,11 @@
             2,
             3
           ],
-          "explain": "First produce $u$ and $v$ in either order (A, then B). Then verify $vu=\\mathrm{id}_P$ via uniqueness inside $P$'s universal property (C), and $uv=\\mathrm{id}_Q$ via uniqueness inside $Q$'s (D). The proof is symmetric between $P$ and $Q$, which is the hallmark of a universal-property argument."
+          "explain": "First produce $u$, then $v$ in the same way. Then verify $vu=\\mathrm{id}_P$ via uniqueness inside $P$'s universal property (C), and $uv=\\mathrm{id}_Q$ via uniqueness inside $Q$'s (D). The proof is symmetric between $P$ and $Q$, which is the hallmark of a universal-property argument."
         },
         {
           "type": "mcq",
-          "q": "Which of the following is a counterexample showing that a left adjoint need not reflect limits?",
+          "q": "Which of the following is a counterexample showing that a left adjoint need not preserve limits?",
           "choices": [
             "The free group functor $F\\colon\\mathsf{Set}\\to\\mathsf{Grp}$ does not send a product of sets to the product of free groups",
             "The forgetful functor $U\\colon\\mathsf{Ab}\\to\\mathsf{Set}$ preserves products",
@@ -274,7 +274,7 @@
           ],
           "answer": 0,
           "hint": "Which direction (limits vs colimits) does a LEFT adjoint preserve?",
-          "explain": "Left adjoints preserve colimits but need not preserve — or reflect — limits. The free group functor $F\\colon\\mathsf{Set}\\to\\mathsf{Grp}$ sends a two-element product $X\\times Y$ to $F(X\\times Y)$, the free group on $X\\times Y$, which is generally not the product $F(X)\\times F(Y)$ in $\\mathsf{Grp}$. This is a concrete illustration that LAPC (left adjoints preserve colimits) has no analogue for limits."
+          "explain": "Left adjoints preserve colimits but need not preserve limits. The free group functor $F\\colon\\mathsf{Set}\\to\\mathsf{Grp}$ sends a product $X\\times Y$ to $F(X\\times Y)$, the free group on $X\\times Y$, which is generally not the product $F(X)\\times F(Y)$ in $\\mathsf{Grp}$. This is a concrete illustration that LAPC (left adjoints preserve colimits) has no analogue for limits."
         },
         {
           "type": "numeric",
@@ -317,7 +317,7 @@
           "q": "How many distinct bracketings of a fourfold tensor product $A\\otimes B\\otimes C\\otimes D$ are there (Catalan number $C_3$)?",
           "answer": 5,
           "tol": 0.000001,
-          "explain": "The Catalan number $C_3 = 5$ counts full binary trees with $4$ leaves — $((AB)C)D,\\ (A(BC))D,\\ (AB)(CD),\\ A((BC)D),\\ A(B(CD))$. Mac Lane's pentagon says all $5$ become equal under $\\alpha$."
+          "explain": "The Catalan number $C_3 = 5$ counts full binary trees with $4$ leaves — $((AB)C)D,\\ (A(BC))D,\\ (AB)(CD),\\ A((BC)D),\\ A(B(CD))$. Under $\\alpha$ all $5$ become canonically isomorphic: Mac Lane's pentagon says the two ways round from the first to the last agree."
         }
       ],
       "hard": [
@@ -331,7 +331,7 @@
             "Pentagon and triangle diagrams hold only when all objects are isomorphic"
           ],
           "answer": 0,
-          "explain": "Mac Lane's coherence theorem says every monoidal category is monoidally equivalent to a strict one (where $\\otimes$ is strictly associative and $I\\otimes A=A=A\\otimes I$ on the nose). This justifies treating parenthesizations as equal 'in practice': any diagram built from associators and unit isomorphisms commutes."
+          "explain": "Mac Lane's coherence theorem says every monoidal category is monoidally equivalent to a strict one (where $\\otimes$ is strictly associative and $I\\otimes A=A=A\\otimes I$ on the nose). This justifies treating parenthesizations as equal 'in practice': every formal diagram built from associators and unit isomorphisms commutes."
         },
         {
           "type": "mcq",
@@ -350,7 +350,7 @@
           "q": "The Catalan number $C_n$ counts the bracketings of an $(n{+}1)$-fold tensor. Using $C_n=\\binom{2n}{n}/(n+1)$, compute $C_4$ (the number of bracketings of a $5$-fold tensor $A\\otimes B\\otimes C\\otimes D\\otimes E$).",
           "answer": 14,
           "tol": 0.000001,
-          "explain": "$C_4=\\binom{8}{4}/5=70/5=14$. These $14$ bracketings all become equal under iterated application of the associator $\\alpha$, by Mac Lane's coherence theorem."
+          "explain": "$C_4=\\binom{8}{4}/5=70/5=14$. These $14$ bracketings all become canonically isomorphic under iterated application of the associator $\\alpha$, by Mac Lane's coherence theorem."
         }
       ]
     },
@@ -413,15 +413,15 @@
         },
         {
           "type": "mcq",
-          "q": "An object $X\\in\\mathcal{C}$ is called a $\\textit{projective generator}$ if $\\operatorname{Hom}(X,-)$ is faithful and preserves epimorphisms. By Yoneda, this is equivalent to saying:",
+          "q": "An object $X\\in\\mathcal{C}$ is called a $\\textit{projective generator}$ if $\\operatorname{Hom}(X,-)$ is faithful and preserves epimorphisms. This is equivalent to saying:",
           "choices": [
             "$h_X$ is naturally isomorphic to the identity functor.",
-            "$h_X\\colon\\mathcal{C}\\to\\mathsf{Set}$ reflects isomorphisms, and the class $\\{X\\}$ is 'enough projectives'.",
+            "Different parallel arrows $A\\to B$ are told apart by some $X\\to A$, and every arrow out of $X$ lifts through every epimorphism onto its target.",
             "$X$ is an initial object.",
             "Every object is a quotient of $X$."
           ],
           "answer": 1,
-          "explain": "Faithfulness of $\\operatorname{Hom}(X,-)$ forces $h_X$ to separate morphisms, and preservation of epis under a representable makes $X$ projective. Together they are the standard 'enough projectives' condition."
+          "explain": "Faithful means that $f\\ne g\\colon A\\to B$ give different maps $\\operatorname{Hom}(X,A)\\to\\operatorname{Hom}(X,B)$, so some $x\\colon X\\to A$ has $fx\\ne gx$: $X$ is a generator. Preserving epimorphisms means that for an epimorphism $B\\to C$ the map $\\operatorname{Hom}(X,B)\\to\\operatorname{Hom}(X,C)$ is onto, so every $X\\to C$ lifts to $B$: $X$ is projective. Not every object need be a quotient of $X$: in $\\mathsf{Ab}$, $\\mathbb{Z}$ is a projective generator, but $\\mathbb{Z}^2$ is not a quotient of it."
         },
         {
           "type": "numeric",
@@ -489,8 +489,8 @@
             "The forgetful functor $U\\colon\\mathsf{Grp}\\to\\mathsf{Set}$ preserves products."
           ],
           "answer": 2,
-          "hint": "A faithful functor can forget just enough structure to reflect isos but not reflect whole limit cones.",
-          "explain": "Faithful functors reflect isomorphisms but not general limits. E.g. $U\\colon\\mathsf{Top}\\to\\mathsf{Set}$ is faithful yet does not reflect products (a non-product topology on $X\\times Y$ still has product underlying set)."
+          "hint": "Faithful functors reflect monomorphisms and epimorphisms. Test each claim on $U\\colon\\mathsf{Top}\\to\\mathsf{Set}$, which forgets the topology.",
+          "explain": "Faithful functors reflect monomorphisms and epimorphisms, but need not reflect isomorphisms or limits. E.g. $U\\colon\\mathsf{Top}\\to\\mathsf{Set}$ is faithful yet does not reflect products (a non-product topology on $X\\times Y$ still has product underlying set)."
         },
         {
           "type": "ordering",
@@ -679,16 +679,16 @@
         },
         {
           "type": "mcq",
-          "q": "Mac Lane's dictum 'all concepts are Kan extensions' is literal: which of the following is NOT an instance of a (co)limit-as-Kan-extension?",
+          "q": "Mac Lane's dictum is that 'all concepts are Kan extensions'. Which of these statements about Kan extensions is false?",
           "choices": [
             "A limit of $D\\colon\\mathcal{J}\\to\\mathcal{C}$ is the right Kan extension of $D$ along $\\mathcal{J}\\to\\mathbf{1}$.",
             "A colimit of $D$ is the left Kan extension of $D$ along $\\mathcal{J}\\to\\mathbf{1}$.",
-            "An adjunction $F\\dashv G$ can be expressed via Kan extensions along identities.",
-            "Every functor is a Kan extension of itself along itself (tautologically)."
+            "For an adjunction $F\\dashv G$, $G=\\operatorname{Lan}_F\\mathrm{id}$ and $F=\\operatorname{Ran}_G\\mathrm{id}$.",
+            "Every functor $G\\colon\\mathcal{B}\\to\\mathcal{C}$ is the left Kan extension of $G\\circ K$ along any $K\\colon\\mathcal{A}\\to\\mathcal{B}$."
           ],
           "answer": 3,
-          "hint": "A Kan extension along $\\mathrm{id}$ is just the functor itself — fine as a tautology. Check whether that counts as a non-trivial 'instance' of a concept.",
-          "explain": "The tautology is true but vacuous — not a genuine $\\textit{instance}$ of a concept being recovered. Limits, colimits, and adjoints really ARE Kan extensions in the substantive sense."
+          "hint": "Try each statement on an extreme case, such as a very small $\\mathcal{A}$ or $\\mathcal{J}$.",
+          "explain": "Restricting $G$ along $K$ can lose information that no extension recovers. When $\\mathcal{A}$ is empty, $G\\circ K$ is the empty functor, and its left Kan extension, if $\\mathcal{C}$ has an initial object, is constant at that object, whatever $G$ was. Limits, colimits and adjoints are Kan extensions exactly as stated."
         },
         {
           "type": "numeric",
@@ -822,7 +822,7 @@
           "q": "Match each choice of $\\mathcal{V}$ with the structure a $\\mathcal{V}$-enriched category recovers.",
           "left": [
             "ordinary category",
-            "additive/pre-additive category",
+            "pre-additive category",
             "$\\mathsf{Cat}$-enriched (strict) 2-category",
             "Lawvere metric space"
           ],
@@ -838,8 +838,8 @@
             3,
             0
           ],
-          "hint": "Lawvere (1973) observed that a metric space is precisely a category enriched over the monoidal poset $([0,\\infty],\\ge)$ with $+$ as tensor: $\\operatorname{Hom}(x,y)=d(x,y)$, composition = triangle…",
-          "explain": "Lawvere (1973) observed that a metric space is precisely a category enriched over the monoidal poset $([0,\\infty],\\ge)$ with $+$ as tensor: $\\operatorname{Hom}(x,y)=d(x,y)$, composition = triangle inequality, identity = $d(x,x)=0$."
+          "hint": "A Lawvere metric space is precisely a category enriched over the monoidal poset $([0,\\infty],\\ge)$ with $+$ as tensor: $\\operatorname{Hom}(x,y)=d(x,y)$, composition = triangle…",
+          "explain": "A Lawvere metric space is precisely a category enriched over the monoidal poset $([0,\\infty],\\ge)$ with $+$ as tensor: $\\operatorname{Hom}(x,y)=d(x,y)$, composition = triangle inequality, identity = $d(x,x)=0$."
         },
         {
           "type": "numeric",
