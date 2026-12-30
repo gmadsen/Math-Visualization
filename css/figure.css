@@ -48,7 +48,8 @@
 .mv-board .mv-handle { cursor: grab !important; touch-action: none !important; }
 .mv-board .mv-name { position: absolute; transform: translateY(-50%); font-size: 13px; color: var(--ink); pointer-events: none; }
 .mv-board .mv-point { font-size: 14px; font-style: italic; }
-.widget[data-figure^="mobius-"] input:is([type="number"], [type="text"]) { width: 5.5rem; }
+.widget[data-figure^="mobius-"] input[type="number"] { width: 5.5rem; }
+.widget[data-figure^="mobius-"] input[type="text"] { width: 3.8rem; }
 .widget[data-figure^="mobius-"] input[aria-invalid="true"] { border-color: var(--pink); }
 @media (max-width: 560px) {
   .widget[data-figure^="mobius-"][data-figure-state="live"] .mv-board { aspect-ratio: 100 / 208; }

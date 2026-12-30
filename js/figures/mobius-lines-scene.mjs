@@ -7,7 +7,7 @@
 // No DOM and no library. Unit tests: scripts/test-mobius-coordinates.mjs.
 
 import { num, tex } from './complex-text.mjs';
-import { aroundPoint, boxAt, clipLine, placeLabels, plotFrame } from './layout.mjs';
+import { aroundPoint, boxAt, clipLine, clipSegment, placeLabels, plotFrame } from './layout.mjs';
 import { EPS, abs, add, arcNear, bracket, det, imageCircle, line, mul, point, scale, sub, value } from './projective-line.mjs';
 
 /** @typedef {import('./layout.mjs').Pt} Pt */
@@ -137,8 +137,11 @@ export function scene(s, w, h, { measure = estimateSize } = {}) {
   ]);
   strokes.push(
     { id: 'kernel', d: seg(kernelLine), css: 'stroke:var(--orange);stroke-width:2;stroke-dasharray:3 4', chart: 0 },
-    { id: 'source', d: seg(source), css: 'stroke:var(--yellow);stroke-width:2.5', chart: 0 },
-    { id: 'target', d: seg(target), css: 'stroke:var(--green);stroke-width:2.5', chart: 1 },
+    { id: 'source', d: seg(source), css: 'stroke:var(--yellow);stroke-width:1.5', chart: 0 },
+    { id: 'v', d: lines ? seg([charts[0].px(0, 0), charts[0].px(s.v[0][0], s.v[1][0])]) : '', css: 'stroke:var(--yellow);stroke-width:4', chart: 0 },
+    { id: 'target', d: seg(target), css: 'stroke:var(--green);stroke-width:1.5', chart: 1 },
+    // The vector Mv itself, cut at the panel's edge when it is longer.
+    { id: 'Mv', d: target ? seg(clipSegment(charts[1].px(0, 0), charts[1].px(Mv[0][0], Mv[1][0]), charts[1].plot)) : '', css: 'stroke:var(--green);stroke-width:4', chart: 1 },
   );
 
   const inView = (/** @type {number} */ a, /** @type {number} */ b) => Math.abs(a) <= HALF + 1e-9 && Math.abs(b) <= HALF + 1e-9;

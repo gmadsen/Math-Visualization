@@ -20,7 +20,7 @@ export const GOALS = {
 /** @type {State} */
 export const START = { deg: 20, goal: 'one', found: [] };
 export const LABEL_PX = 14, TICK_PX = 12, RADIUS = 6;
-const TOP = 4, HALF = 2;
+const TOP = 4, HALF = 2.2;
 
 export const wrap = (/** @type {number} */ deg) => ((deg % 360) + 360) % 360;
 /** cos and sin, exact at multiples of 90°. @param {number} deg @returns {Pt} */
@@ -60,7 +60,7 @@ export function readoutTeX(s) {
 
 /** Back to front; v is the reader's to move, on the circle. */
 export const MARKS = [{ id: 'f0' }, { id: 'f1' }, { id: 'p0' }, { id: 'p1' }, { id: 't', face: 'diamond' }, { id: 'c' }, { id: 'v', name: 'v' }];
-const PAD = { left: 38, right: 8, top: 26, bottom: 24 };
+const PAD = { left: 38, right: 20, top: 26, bottom: 24 };
 /** @param {string} s @param {number} px @returns {[number, number]} */
 const estimateSize = (s, px) => [Math.ceil(s.length * px * 0.62), Math.ceil(px * 1.35)];
 const LIGHT = 'stroke:color-mix(in srgb, var(--mute) 35%, var(--panel));stroke-width:1';
@@ -77,7 +77,7 @@ export function scene(s, w, h, { measure = estimateSize } = {}) {
     const left = (stacked ? 0 : k * cw) + PAD.left + (cw - PAD.left - PAD.right - side) / 2, top = (stacked ? k * ch : 0) + PAD.top;
     return { left, right: w - left - side, top, bottom: h - top - side };
   });
-  const circle = plotFrame({ w, h, pad: pad[0], x: [-HALF, HALF], y: [-HALF, HALF], tickPx: TICK_PX, measure });
+  const circle = plotFrame({ w, h, pad: pad[0], x: [-HALF, HALF], y: [-HALF, HALF], tickPx: TICK_PX, measure, every: { x: 1, y: 1 } });
   const graph = plotFrame({ w, h, pad: pad[1], x: [0, 360], y: [-TOP, TOP], tickPx: TICK_PX, measure, every: { x: 90 } });
   const charts = [circle, { ...graph, tickLabels: graph.tickLabels.map((q) => (q.axis === 'x' ? { ...q, text: `${q.text}°` } : q)) }];
   const M = (/** @type {Pt[] | null} */ ps) => (ps ? `M${ps.map((p) => p.map((v) => v.toFixed(1)).join()).join('L')}` : '');

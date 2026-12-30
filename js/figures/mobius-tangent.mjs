@@ -42,7 +42,9 @@ function mount(widget) {
     onKey: (_, e) => {
       const dir = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
       if (!dir) return false;
-      turnTo(state.deg + dir * (e.shiftKey ? FINE_STEP : KEY_STEP));
+      // To the next multiple of the step, so that the keys never pass over a wanted angle or over 90°.
+      const step = e.shiftKey ? FINE_STEP : KEY_STEP, at = state.deg / step;
+      turnTo(step * (dir > 0 ? Math.floor(at + 1e-9) + 1 : Math.ceil(at - 1e-9) - 1));
       return true;
     },
     describe: () => { const t = slope(state.deg); return `v at ${state.deg} degrees, slope ${t === null ? 'infinity' : +t.toFixed(2)}. Arrow keys turn it.`; },

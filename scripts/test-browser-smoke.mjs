@@ -186,7 +186,7 @@ const PAGES = [
       { widget: 'w-order', keys: '#w-order-board [data-mark=a0]', press: ['End'], verify: figureSays('sends ∞ to 1') },
       { widget: 'w-order', click: '#w-order-reset', verify: figureSays('is your guess') },
       // Tangent: one vector by dragging, the other by keys across 90 degrees.
-      { widget: 'w-tangent', drag: '#w-tangent-board [data-mark=v]', by: [-19, -31], verify: figureSays('there is another') },
+      { widget: 'w-tangent', drag: '#w-tangent-board [data-mark=v]', by: [-17, -27], verify: figureSays('there is another') },
       { widget: 'w-tangent', keys: '#w-tangent-board [data-mark=v]', press: Array(9).fill('ArrowUp'), verify: figureSays('slope ∞') },
       { widget: 'w-tangent', keys: '#w-tangent-board [data-mark=v]', press: Array(27).fill('ArrowUp'), verify: figureSays('That is all', { themes: true }) },
       { widget: 'w-tangent', click: '#w-tangent-reset', verify: figureSays('found: 0') },
