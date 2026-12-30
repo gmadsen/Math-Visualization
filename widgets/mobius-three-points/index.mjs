@@ -5,29 +5,12 @@
 // page (it finds the widget by data-figure), so renderScript is empty.
 
 import { escapeHtml } from '../_shared/escape.mjs';
-import { accentText, figureWidget, svgCircle, svgPlotFrame, svgText } from '../_shared/static-figure.mjs';
-import { EXAMPLES, HANDLES, LABEL_PX, RADIUS, START, TICK_PX, TITLE_PX, opening, readoutTeX, scene } from '../../js/figures/mobius-three-points-scene.mjs';
+import { figureWidget, staticPanels } from '../_shared/static-figure.mjs';
+import { EXAMPLES, HANDLES, LABEL_PX, MARKS, RADIUS, START, TICK_PX, opening, readoutTeX, scene } from '../../js/figures/mobius-three-points-scene.mjs';
 
 const W = 760, H = 384;
 
-function staticSvg(id, title) {
-  const s = scene(opening(START), W, H);
-  const parts = [
-    `<title>${escapeHtml(title)}</title>`,
-    '<desc>Two charts of the complex plane. On the left a square grid with points A, B, C and D; on the right the image of the grid, made of circles, under the Möbius map taking A, B, C to A′, B′, C′, and the point G, a guess for the image of D.</desc>',
-  ];
-  s.charts.forEach((c, k) => {
-    const clip = `${id}-static-${k}`;
-    parts.push(`<clipPath id="${clip}"><rect x="${c.plot.x}" y="${c.plot.y}" width="${c.plot.w}" height="${c.plot.h}"/></clipPath><g clip-path="url(#${clip})" fill="none">`
-      + `<path class="mv-grid-re" d="${c.grid.re}"/><path class="mv-grid-im" d="${c.grid.im}"/><path class="mv-grid-axes" d="${c.grid.axes}"/></g>`);
-    parts.push(svgPlotFrame({ ...c, zero: null }, TICK_PX));
-    const t = s.texts[k];
-    parts.push(`<text x="${t.left}" y="${t.cy + 4}" font-size="${TITLE_PX}" font-style="italic" fill="var(--ink)">${escapeHtml(t.title)}</text>`);
-  });
-  for (const d of s.dots) parts.push(svgCircle(d.p, RADIUS, d.id === 'G' ? { fill: 'var(--panel)', stroke: `var(--${d.color})`, 'stroke-width': 2.5 } : { fill: `var(--${d.color})`, stroke: 'var(--panel)', 'stroke-width': 1.5 }));
-  for (const l of s.labels) parts.push(svgText(l.cx, l.cy, `<i>${l.text}</i>`, LABEL_PX, { fill: accentText(l.color), class: 'halo' }));
-  return `<svg class="mv-static" viewBox="0 0 ${W} ${H}" role="img">${parts.join('')}</svg>`;
-}
+const DESC = 'Two charts of the complex plane. On the left a square grid with points A, B, C and D; on the right the image of the grid, made of circles, under the Möbius map taking A, B, C to A′, B′, C′, and the point G, a guess for the image of D.';
 
 export function renderMarkup(params) {
   const id = params.widgetId;
@@ -39,7 +22,7 @@ export function renderMarkup(params) {
     figure: 'mobius-three-points',
     title: params.title,
     hint: params.hint,
-    board: staticSvg(id, params.title),
+    board: staticPanels({ id, title: params.title, desc: DESC, w: W, h: H, scene: scene(opening(START), W, H), marks: MARKS, dotR: RADIUS, labelPx: LABEL_PX, tickPx: TICK_PX }),
     controls: [
       `<button type="button" id="${id}-check" disabled>Check my guess</button><button type="button" id="${id}-show">Just show me</button>`
         + `<label for="${id}-example">example</label><select id="${id}-example">${examples}</select><button type="button" id="${id}-reset">Reset</button>`,

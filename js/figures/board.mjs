@@ -146,7 +146,8 @@ export function dragAcross(host, { handleAt, moveTo, grab }) {
  * Lets the reader drag any of several points over the plane: `pick(px, reach)`
  * names the one to take at a pressed point, or null; `at(id)` is its place,
  * so a press that is off centre does not move it. A finger takes only a point
- * it lands on (the points' own touch-action keeps the page still, css/figure.css).
+ * it lands on, and then holds the page still: touch-action on the point alone
+ * is not enough, since Chromium still scrolls from an SVG shape.
  * The host outlives its boards: call this once per widget.
  * @template {string} Id
  * @param {HTMLElement} host
@@ -155,10 +156,14 @@ export function dragAcross(host, { handleAt, moveTo, grab }) {
 export function dragPoints(host, { pick, at, moveTo, grab }) {
   /** @type {{ pointer: number, id: Id, off: Pt } | null} */
   let drag = null;
-  const pos = (/** @type {PointerEvent} */ e) => { const r = host.getBoundingClientRect(); return /** @type {Pt} */ ([e.clientX - r.left, e.clientY - r.top]); };
+  const TOUCH_REACH = 26, MOUSE_REACH = 18;
+  const pos = (/** @type {{ clientX: number, clientY: number }} */ e) => { const r = host.getBoundingClientRect(); return /** @type {Pt} */ ([e.clientX - r.left, e.clientY - r.top]); };
+  host.addEventListener('touchstart', (e) => {
+    if (e.touches.length === 1 && pick(pos(e.touches[0]), TOUCH_REACH) !== null) e.preventDefault();
+  }, { passive: false });
   host.addEventListener('pointerdown', (e) => {
     if (!e.isPrimary || e.button !== 0) return;
-    const p = pos(e), id = pick(p, e.pointerType === 'touch' ? 26 : 18);
+    const p = pos(e), id = pick(p, e.pointerType === 'touch' ? TOUCH_REACH : MOUSE_REACH);
     if (id === null) return;
     const q = at(id);
     drag = { pointer: e.pointerId, id, off: [p[0] - q[0], p[1] - q[1]] };

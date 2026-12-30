@@ -4,11 +4,40 @@
   "page": "mobius-transformations.html",
   "concepts": [
     {
+      "id": "mobius-projective-coordinates",
+      "title": "Möbius maps as matrices on lines",
+      "anchor": "projective-coordinates",
+      "prereqs": [
+        "homogeneous-coordinates",
+        "mobius-transformations"
+      ],
+      "blurb": "A number is a line through the origin, infinity is the horizontal one, and a 2×2 matrix acting on lines is the map (ax + b)/(cx + d). Multiples of a matrix give the same map."
+    },
+    {
+      "id": "mobius-composition",
+      "title": "Composition is matrix multiplication",
+      "anchor": "composition",
+      "prereqs": [
+        "mobius-projective-coordinates"
+      ],
+      "blurb": "Composing Möbius maps multiplies their matrices, right-hand factor first, so order matters, inverses are read off, and maps commute when their matrices do up to a scalar."
+    },
+    {
+      "id": "mobius-tangent",
+      "title": "The tangent as a projective coordinate",
+      "anchor": "tangent",
+      "prereqs": [
+        "mobius-composition"
+      ],
+      "blurb": "The tangent depends on the line a unit vector spans, not on the vector, so it repeats after half a turn, and its addition formula is a product of rotation matrices."
+    },
+    {
       "id": "mobius-three-point-rigidity",
       "title": "Three points decide a Möbius map",
       "anchor": "three-points",
       "prereqs": [
         "mobius-transformations",
+        "mobius-composition",
         "cross-ratio"
       ],
       "blurb": "One and only one Möbius map carries an ordered triple of distinct points to another, so the image of a fourth point is forced: it is the point with the same cross-ratio."
