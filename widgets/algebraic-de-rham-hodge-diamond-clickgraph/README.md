@@ -1,6 +1,7 @@
 # algebraic-de-rham-hodge-diamond-clickgraph
 
-Click-on-SVG explorer of the Hodge diamond — pick a $(p,q)$ entry, see the matching cohomology group $H^q(X,\Omega^p)$. Used in algebraic-de-rham-cohomology.html §5.
+An editable Hodge diamond of a surface: tap an entry to change it, see which of the two symmetries break, and
+meet goals stated through Betti numbers. Used in algebraic-de-rham-cohomology §5.
 
 Bespoke passthrough entry — `renderMarkup` returns `params.bodyMarkup`
 verbatim and `renderScript` returns `params.bodyScript` verbatim

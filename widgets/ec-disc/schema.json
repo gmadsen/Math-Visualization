@@ -2,11 +2,11 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://math-vis.local/widgets/ec-disc/schema.json",
   "title": "ec-disc widget params",
-  "description": "The \"Discriminant watch\" widget on the elliptic-curves topic, migrated from a verbatim (opaque bodyMarkup/bodyScript) slug to a semantic renderer. Two sliders a, b drive the discriminant of y^2 = x^3 + a x + b, Delta = -16(4a^3 + 27 b^2); the readout reports the value and classifies the real locus (Delta>0: oval + unbounded component; Delta<0: one unbounded component; Delta~0: node/cusp). Slider ranges, defaults, the header title/hint, and the DOM id prefix are now inspectable params (AJV-validated) rather than buried in an opaque markup string.",
+  "description": "The real curve y^2 = x^3 + a x + b beside its point in the (a, b) plane, on elliptic-curves. The reader drags (a, b) relative to the curve 4a^3 + 27b^2 = 0 and is asked for each shape: two pieces, a node, an isolated point, a cusp.",
   "meta": {
     "family": "ec-disc",
     "dimension": "2d",
-    "gesture": "slider",
+    "gesture": "drag",
     "role": "interactive"
   },
   "type": "object",
@@ -15,7 +15,6 @@
     "widgetId",
     "title",
     "hint",
-    "idPrefix",
     "a",
     "b"
   ],
@@ -23,7 +22,7 @@
     "widgetId": {
       "type": "string",
       "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
-      "description": "DOM id for the widget root div (the migration adds the host id the original inline markup lacked)."
+      "description": "DOM id for the widget root, and the prefix of the ids inside it."
     },
     "title": {
       "type": "string",
@@ -33,26 +32,17 @@
       "type": "string",
       "description": "Header hint rendered in .hd > .hint."
     },
-    "idPrefix": {
-      "type": "string",
-      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
-      "description": "Prefix for the widget's DOM ids (e.g. 'disc' -> disc-a, disc-b, disc-out)."
+    "a": {
+      "type": "number",
+      "minimum": -4,
+      "maximum": 3,
+      "description": "Starting value of a."
     },
-    "a": { "$ref": "#/$defs/axis" },
-    "b": { "$ref": "#/$defs/axis" }
-  },
-  "$defs": {
-    "axis": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["min", "max", "step", "value"],
-      "properties": {
-        "min": { "type": "number" },
-        "max": { "type": "number" },
-        "step": { "type": "number", "exclusiveMinimum": 0 },
-        "value": { "type": "number" }
-      },
-      "description": "Range-slider configuration for one Weierstrass coefficient."
+    "b": {
+      "type": "number",
+      "minimum": -4,
+      "maximum": 4,
+      "description": "Starting value of b."
     }
   }
 }
