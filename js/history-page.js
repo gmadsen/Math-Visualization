@@ -75,8 +75,9 @@
       all.forEach(d => { d.open = on; });
     });
     const openFor = () => {
-      const target = document.getElementById(decodeURIComponent(location.hash.slice(1))), inside = target && target.closest('details.era');
-      if (inside && !inside.open){ inside.open = true; target.scrollIntoView(); }
+      const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      const chapter = target && (target.closest('details.era') || target.querySelector(':scope > details.era'));
+      if (chapter && !chapter.open){ chapter.open = true; target.scrollIntoView(); }
     };
     openFor();
     addEventListener('hashchange', openFor);

@@ -1207,8 +1207,9 @@ const META_PAGES = [
         .catch(() => { throw new AssertionFailure('searching for Princeton did not turn the globe there'); });
       // A chapter opens, its small figures draw, and the globe beside it follows the page.
       const chapter = page.locator('#enlightenment details.era');
-      await chapter.locator('summary').click();
-      assert(await chapter.evaluate((el) => el.open), 'the chapter did not open');
+      await page.locator('.sidetoc a[href="#enlightenment"]').click();
+      await page.locator('#enlightenment details.era[open]').waitFor({ timeout: 5000 })
+        .catch(() => { throw new AssertionFailure('the chapter did not open from its link in the contents rail'); });
       await chapter.locator('.person', { hasText: 'Gauss' }).first().evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
       await page.locator('.hx-side [aria-expanded="true"]').first().waitFor({ timeout: 5000 })
         .catch(() => { throw new AssertionFailure('reading about Gauss opened nothing in the list beside the chapter'); });

@@ -1,5 +1,5 @@
 // ABOUTME: The globe that stands beside the history page's chapters: it shows the chapter being read, lists that
-// ABOUTME: chapter's breakthroughs, and turns to a mathematician's city as their entry is reached or clicked.
+// ABOUTME: chapter's breakthroughs, and turns to a mathematician's city as their entry is reached.
 (function(){
   'use strict';
 
@@ -70,16 +70,6 @@
     }
     addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(read); }, { passive: true });
     addEventListener('resize', read);
-    for (const { el, id } of cards){
-      const go = e => {
-        if (e.target.closest('a')) return;
-        const c = chapters.find(o => o.el.contains(el));
-        show(c);
-        const ev = eventOf(id);
-        if (ev) open(ev.i);
-      };
-      el.addEventListener('click', go);
-    }
     read();
   }
 

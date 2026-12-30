@@ -114,13 +114,11 @@ details[open] .hx-unread{display:block}
 details.era > summary:hover :is(.hx-read,.hx-unread){text-decoration-color:var(--ink)}
 
 /* A mathematician's entry in the text; choosing it turns the globe to their city. */
-.person{display:grid;grid-template-columns:2.6rem 1fr;gap:0 1.1rem;margin:2rem 0;cursor:default}
-.person[data-person-id]{cursor:pointer}
+.person{display:grid;grid-template-columns:2.6rem 1fr;gap:0 1.1rem;margin:2rem 0}
 .person .glyph{display:flex;align-items:flex-start;justify-content:center;padding-top:.2rem;font-family:var(--font-math-display);font-size:1.3rem;
   color:color-mix(in srgb, var(--era-color) var(--accent-text-mix), var(--ink))}
 .person .glyph svg{width:2.6rem;height:2.6rem}
 .person .pname{font-weight:700;color:var(--heading);font-size:1.1rem}
-.person[data-person-id]:hover .pname{text-decoration:underline;text-decoration-color:var(--era-color);text-underline-offset:.2em}
 .person .pmeta{color:var(--mute);font-size:.95rem;font-variant-numeric:tabular-nums}
 .person .pblurb{margin-top:.35rem;line-height:1.6}
 
