@@ -1,32 +1,27 @@
-// probabilistic-method-existence widget — bespoke registry entry.
+// ABOUTME: Renderer for the tournament-paths figure module: the widget chrome, its static form (one tournament with a
+// ABOUTME: Hamilton path marked) and the controls and chart the module brings to life.
 //
-// Bespoke 'existence by averaging' demonstrator: draw random tournaments and watch the average over many trials beat the worst case. Concrete instance of the probabilistic method's central move.
-//
-// Exports:
-//   renderMarkup(params) -> <div class="widget"> ... </div>
-//   renderScript(params) -> <script>\n(function(){ ... })();\n</script>
+// No script: the template loads js/figures/tournament-paths.mjs on the page
+// (it finds the widget by data-figure), so renderScript is empty.
 
-import { escapeHtml } from '../_shared/escape.mjs';
+import { figureWidget } from '../_shared/static-figure.mjs';
+import { N_MAX, N_MIN, START, meanCount, tournamentSvg } from '../../js/figures/tournament-paths-scene.mjs';
 
 export function renderMarkup(params) {
-  const { widgetId, title, hint, bodyMarkup } = params;
-  return (
-    `<div class="widget"` + (widgetId ? ` id="${widgetId}"` : "") + `>\n` +
-    `  <div class="hd"><div class="ttl">${escapeHtml(title)}</div><div class="hint">${escapeHtml(hint)}</div></div>\n` +
-    `${bodyMarkup}\n` +
-    `</div>`
-  );
+  const id = params.widgetId;
+  return figureWidget({
+    widgetId: id,
+    figure: 'tournament-paths',
+    title: params.title,
+    hint: params.hint,
+    boardClass: 'mv-charted',
+    board: `<div id="${id}-graph">${tournamentSvg(START, id)}</div><div id="${id}-chart" class="mv-chart mv-live-only"></div>`,
+    controls: `<label for="${id}-n">vertices $n=$ <output id="${id}-nval">${START.n}</output></label><input type="range" id="${id}-n" min="${N_MIN}" max="${N_MAX}" step="1" value="${START.n}">`
+      + `<button type="button" id="${id}-one">draw one</button><button type="button" id="${id}-many">draw 200</button><button type="button" id="${id}-best">show the best so far</button>`,
+    readout: `This tournament has $X = ${START.count}$. The mean over all tournaments on $${START.n}$ vertices is $n!/2^{n-1} = ${meanCount(START.n)}$.`,
+  });
 }
 
-export function renderScript(params) {
-  const { sectionComment, bodyScript } = params;
-  const commentLine = sectionComment ? `/* ${sectionComment} */\n` : '';
-  return (
-    `<script>\n` +
-    commentLine +
-    `(function(){\n` +
-    `${bodyScript}\n` +
-    `})();\n` +
-    `</script>`
-  );
+export function renderScript() {
+  return '';
 }

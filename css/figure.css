@@ -1,4 +1,4 @@
-/* ABOUTME: Styles for figure-module widgets (js/figures/, on JSXGraph): the swap from static form to live figure, the
+/* ABOUTME: Styles for figure-module widgets (js/figures/, on JSXGraph or Observable Plot): the swap from static form to live figure, the
    ABOUTME: board's frame, and its HTML labels. Linked by the template only on pages that have such a widget. */
 
 /* The static form (widgets/_shared/static-figure.mjs) hides the controls and
@@ -37,6 +37,10 @@
 .mv-zoom { display: inline-flex; align-items: center; gap: .35rem; margin-left: auto; }
 .mv-zoom button { min-width: 2.2rem; padding: .3rem .6rem; }
 
+/* A picture beside an Observable Plot chart (js/figures/chart.mjs), one above
+   the other where the two do not fit. Plot draws the chart at this width. */
+.mv-charted { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; align-items: flex-start; margin: 0 0 .4rem; }
+.mv-charted > * { flex: 1 1 300px; min-width: 0; }
 
 /* The Möbius figures (js/figures/panels.mjs): two charts side by side, one
    above the other on a narrow screen; each scene lays them out by the frame's

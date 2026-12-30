@@ -169,6 +169,16 @@ const PAGES = [
     outcomes: ['goal w-mvt#1 met'],
   },
   {
+    // Combinatorics. The first chart on Observable Plot (js/figures/tournament-paths.mjs):
+    // the bars hold every tournament drawn, and a new n starts the count again.
+    page: 'probabilistic-method.html',
+    interact: [
+      { widget: 'w-existence', click: '#w-existence-one', verify: tournamentsDrawn(2) },
+      { widget: 'w-existence', click: '#w-existence-many', verify: tournamentsDrawn(202) },
+      { widget: 'w-existence', range: '#w-existence-n', verify: tournamentsDrawn(1) },
+    ],
+  },
+  {
     // Analysis. The two-chart figure module (js/figures/mobius-three-points.mjs):
     // a wrong guess, its correction, moved anchors, a collision, infinity, the keyboard.
     page: 'mobius-transformations.html',
@@ -257,6 +267,28 @@ const PAGES = [
     // Logic & foundations. Button-stepper Cantor diagonal.
     page: 'naive-set-theory.html',
     interact: [{ widget: 'w-diag', click: '#diag-next' }],
+  },
+  {
+    // Algebra & homological, on the teaching patterns: goals met by tapping and by
+    // dragging, impossible goals conceded, a prediction, and asked proof steps.
+    page: 'homological.html',
+    interact: [
+      { widget: 'w-cc', click: '[data-key=e02]', verify: goalState('met') },
+      { widget: 'w-ex', click: '[data-key=x8]', verify: goalState('met') },
+      { widget: 'w-ex', click: '#ex-b [data-b="6"]', verify: goalState('open') },
+      { widget: 'w-snake', click: '.ps-chip >> nth=2', verify: proofStep(false) },
+      { widget: 'w-snake', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true) },
+      { widget: 'w-les', click: '[data-key=d2]', verify: goalState('met') },
+      { widget: 'w-proj', click: '.mv-target-tab >> nth=1', verify: goalState('open') },
+      { widget: 'w-proj', click: '.mv-targets-acts .mv-linkbtn', verify: goalState('conceded') },
+      { widget: 'w-extor', click: '#et-b [data-n="9"]', verify: goalState('met') },
+      { widget: 'w-dc', click: '[data-key=v10]' },
+      { widget: 'w-dc', click: '[data-key=v11]', verify: goalState('met') },
+      { widget: 'w-ts', click: '.mv-choice >> nth=1' },
+      { widget: 'w-ts', click: '.mv-commit-reveal' },
+    ],
+    outcomes: ['goal w-cc#1 met', 'goal w-ex#1 met', 'prediction w-snake#3 correct', 'goal w-les#1 met', 'goal w-proj#2 met', 'goal w-extor#1 met', 'goal w-dc#1 met', 'prediction w-ts correct'],
+    quiz: 'chain-complexes',
   },
   {
     // Algebra & homological, on the teaching patterns: goals met with buttons and by
@@ -551,6 +583,16 @@ function mvtState({ from, x, fn, found, says, themes } = {}) {
       }
     }
     assert(!problems.length, `w-mvt labels: ${problems.join('; ')}`);
+  };
+}
+// The histogram is drawn by Plot in the page's own type, beside the picture, and the readout counts `total` draws.
+function tournamentsDrawn(total) {
+  return async (w) => {
+    assert((await w.getAttribute('data-figure-state')) === 'live', 'w-existence: the figure is not live');
+    const readout = await w.locator('#w-existence-out').textContent();
+    assert(readout.includes(`Of ${total} drawn`), `w-existence: the readout does not say ${total} were drawn: ${readout.slice(0, 160)}`);
+    const bars = await w.locator('#w-existence-chart g[aria-label=rect] rect').evaluateAll((rs) => rs.filter((r) => +r.getAttribute('height') > 0).length);
+    assert(total === 1 ? bars === 1 : bars >= (total > 100 ? 4 : 1), `w-existence: ${bars} bars after ${total} draws`);
   };
 }
 // A Möbius figure's readout says `says` (maths read as KaTeX's visible text),
