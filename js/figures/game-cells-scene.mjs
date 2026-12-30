@@ -164,7 +164,7 @@ const WINS = { Left: 'Left wins, whoever begins.', Right: 'Right wins, whoever b
 export function readoutTeX(mode, s) {
   if (mode === 'marks') {
     const l = lost(s.S).flatMap((v, n) => (v ? [n] : []));
-    return s.S.some(Boolean) ? `The player to move loses with $${l.slice(0, 6).join(',\\ ')}${l.length > 6 ? ',\\ \\dots' : ''}$ coins.` : 'No move is allowed, so the player to move always loses.';
+    return s.S.some(Boolean) ? `The player to move loses with $${l.slice(0, 6).join(',\\ ')},\\ \\dots$ coins.` : 'No move is allowed, so the player to move always loses.';
   }
   if (mode === 'nim') {
     if (s.won) return s.won === 'you' ? 'You took the last coin. You win.' : `${s.last} That was the last coin, so the computer wins.`;
@@ -219,7 +219,7 @@ export const GOALS = {
     {
       goal: 'Make one move after which each column has an even number of $1$s.',
       check: (s) => (s.turns ? !xor(s.h) || 'a column still has an odd number of $1$s.' : 'no move has been made.'),
-      why: 'Only the column of $1$s was odd, and only heap $3=11_2$ has a $1$ there. Taking one coin leaves $2=10_2$.',
+      why: 'Only the column of $1$s was odd, and only heap $3=11_2$ has a $1$ there. Take one coin, and $2=10_2$ is left.',
       hint: 'Which column is odd? Which heap has a $1$ in it?',
     },
     {
