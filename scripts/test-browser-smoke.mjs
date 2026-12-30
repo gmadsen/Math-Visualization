@@ -1617,7 +1617,7 @@ async function phoneFigureCheck(page, ids) {
     const y1 = await page.evaluate(() => scrollY);
     assert(y1 === y0, `a swipe inside #${id} scrolled the page by ${y1 - y0}px`);
     const handle = await fig.evaluate((el) => {
-      const h = el.querySelector('[style*="grab"], [role="slider"]')?.getBoundingClientRect();
+      const h = el.querySelector('[style*="grab"], [role="slider"], .mv-handle')?.getBoundingClientRect();
       return h && { x: h.x + h.width / 2, y: h.y + h.height / 2 };
     });
     assert(handle, `no handle found in #${id}`);
