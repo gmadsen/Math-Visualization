@@ -139,7 +139,7 @@ export const FIGURES = {
         state: () => [m, z, w, trail.length],
         targets: [
           { goal: 'For $w^2=z$, walk with $z$ and come back, so that $w$ has the other sign.', setup: () => restart('a'), check: () => other('a') || (trail.length > 0 && back() && !kept()) || now(), hint: 'Look at the pink point.', why: 'One turn around $0$ adds $2\\pi$ to the angle of $z$, but only $\\pi$ to the angle of $w$. The path of $z$ is closed, but the path on the surface is not: it ends on the other sheet.' },
-          { goal: 'For $w^2=z^2-1$, walk once around both pink points and come back.', setup: () => restart('b'), check: () => other('b') || (back() && Math.abs(around()[0]) === 1 && around()[0] === around()[1]) || (back() ? `the turns around $1$ and $-1$ are $${around()[0]}$ and $${around()[1]}$.` : now()), hint: 'Stay outside the dashed line.', why: 'Each point changes the sign once, so together they change nothing. The path never crosses the cut between them, and it stays on one sheet.' },
+          { goal: 'For $w^2=z^2-1$, walk once around both pink points and come back.', setup: () => restart('b'), check: () => other('b') || (back() && Math.abs(around()[0]) === 1 && around()[0] === around()[1]) || (back() ? `the turns around $1$ and $-1$ are $${around()[0]}$ and $${around()[1]}$.` : now()), hint: 'Stay outside the dashed line.', why: 'Each point changes the sign once, so together they change nothing. A path outside the dashed line never crosses the cut, and it stays on one sheet.' },
           { goal: 'For $w^2=z$, come back with the other sign of $w$, without a turn around $0$.', setup: () => restart('a'), impossible: true, check: () => other('a') || (back() ? `the number of turns around $0$ is $${around()[0]}$, and $w$ ${kept() ? 'has its first value' : 'has the other sign'}.` : now()), why: 'The angle of $w$ is half the angle of $z$. Without a turn around $0$ the angle of $z$ comes back to its first value, and the angle of $w$ too.' },
         ],
         onSelect: () => draw(),
@@ -192,7 +192,7 @@ export const FIGURES = {
         state: () => [word, back],
         targets: [
           { goal: 'Make a torus from four sides.', setup: setup(4), check: () => { const r = R(); return (word.length === 4 && r.oriented && r.chi === 0) || (word.length === 4 ? now() : 'choose four sides.'); }, hint: 'If we walk around the polygon, the two arrows of each letter must have opposite senses.', why: 'We glue the first pair and get a tube. Then we glue its two ends. All four corners become one point, and $\\chi=1-2+1=0$.' },
-          { goal: 'Make an orientable surface of genus $2$.', setup: setup(8), check: () => { const r = R(); return (r.oriented && r.chi === -2) || now(); }, hint: 'How do we get $\\chi=-2$ from $V-E+1$?', why: 'Two tori side by side. All eight corners become one point, and $\\chi=1-4+1=-2$.' },
+          { goal: 'Make an orientable surface of genus $2$.', setup: setup(8), check: () => { const r = R(); return (r.oriented && r.chi === -2) || now(); }, hint: 'How do we get $\\chi=-2$ from $V-E+1$?', why: 'Two tori, each with a hole, glued along the edges of the holes. All eight corners become one point, and $\\chi=1-4+1=-2$.' },
           { goal: 'Make an orientable surface for which $\\chi$ is odd.', setup: setup(6), impossible: true, check: () => now(), why: 'An orientable closed surface has $\\chi=2-2g$, an even number. The projective plane has $\\chi=1$, and it is not orientable. So it is not a Riemann surface.' },
         ],
         onSelect: () => draw(),
