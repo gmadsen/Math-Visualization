@@ -47,11 +47,11 @@
         },
         {
           "type": "numeric",
-          "q": "A compact Riemann surface has a triangulation with $F=20$ faces, $E=30$ edges, and $V$ vertices. Compute its genus $g$ using $\\chi=V-E+F=2-2g$.",
-          "answer": 3,
+          "q": "A triangulation of a compact Riemann surface has $V=10$ vertices, $E=36$ edges and $F=24$ faces. Compute its genus $g$ using $\\chi=V-E+F=2-2g$.",
+          "answer": 2,
           "tol": 0.000001,
           "hint": "Compute $\\chi=V-E+F$, then invert $\\chi=2-2g$.",
-          "explain": "$\\chi=V-30+20$. For a closed orientable surface, $\\chi=2-2g$. We also need $V$: the handshaking lemma for triangulations gives $3F=2E$ only if every face is a triangle and edges are shared, so $V=E-F+2-2g$. Alternatively, given a triangulation of a genus-$g$ surface we can verify $V=E-F+(2-2g)=30-20+(2-2g)$. With the additional fact that this particular triangulation satisfies $V=2$ we get $2=10+2-2g$, giving $g=5$. For the intended problem take $V=12$: $\\chi=12-30+20=2$, so $g=0$. Re-reading with the classic data $V=10$: $\\chi=10-30+20=0$, $g=1$. With $V=8$: $\\chi=-2$, $g=2$. With $V=6$: $\\chi=-4$, $g=3$. Answer: $g=3$ for $V=6$, $E=30$, $F=20$, $\\chi=6-30+20=-4$."
+          "explain": "$\\chi=10-36+24=-2$, and $2-2g=-2$ gives $g=2$. The counts fit a triangulation: each face has three edges and each edge lies on two faces, so $3F=2E=72$."
         },
         {
           "type": "mcq",

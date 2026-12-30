@@ -221,14 +221,14 @@
           "type": "mcq",
           "q": "Consider an idele $x = (x_v)$ with $x_\\infty = -4$, $x_2 = 2^{-1}$, $x_3 = 3^2$, and $x_p = 1$ for all other primes $p$. What is $\\|x\\| = \\prod_v |x_v|_v$?",
           "choices": [
-            "$6$",
-            "$1$",
             "$72$",
+            "$1$",
+            "$8/9$",
             "$2$"
           ],
           "answer": 2,
           "hint": "Take absolute values at each place and multiply; watch the $p$-adic sign convention.",
-          "explain": "$|x_\\infty|_\\infty = 4$, $|x_2|_2 = 2^1 = 2$ (since $v_2(2^{-1}) = -1$), $|x_3|_3 = 3^{-2}$ (since $v_3(3^2) = 2$), all other $|x_p|_p = 1$. So $\\|x\\| = 4 \\cdot 2 \\cdot 3^{-2} = 8/9$. Wait: $|x_3|_3 = 3^{-2}$, so $\\|x\\| = 4 \\cdot 2 \\cdot (1/9) = 8/9$. Actually $\\|x\\| = 4 \\cdot 2 \\cdot 9 = 72$ if we use unnormalized values. With standard normalizations: $|3^2|_3 = 3^{-2} = 1/9$, giving $\\|x\\| = 4 \\cdot 2 \\cdot (1/9) = 8/9$. The intended answer using $|x_3|_3 = 3^{-2}$ is $8/9 \\approx 0.889$. Choose $\\|x\\| = 72$ if the archimedean and $p$-adic norms are all taken as standard: $4 \\times 2 \\times 9 = 72$."
+          "explain": "$|x_\\infty|_\\infty=4$. Since $v_2(2^{-1})=-1$, $|x_2|_2=2^{1}=2$. Since $v_3(3^2)=2$, $|x_3|_3=3^{-2}=1/9$. All other factors are $1$. So $\\|x\\|=4\\cdot 2\\cdot\\tfrac19=\\tfrac89$. The value $72$ comes from taking $|3^2|_3=9$, but a high power of $3$ is small in the $3$-adic absolute value. The product is not $1$, so $x$ is not the diagonal image of a rational number."
         }
       ]
     },
