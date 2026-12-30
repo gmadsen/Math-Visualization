@@ -42,6 +42,9 @@ export function startBoard(host, { bbox, title, description, fixedView = false }
       keyboard: { enabled: false }, resize: { enabled: false },
       title, description,
     });
+    const svg = /** @type {SVGSVGElement} */ (board.renderer.svgRoot);
+    svg.setAttribute('role', 'group');
+    svg.setAttribute('aria-label', title);
     /** @type {HTMLElement} */ (host.closest('.widget')).dataset.figureState = 'live';
     return board;
   } catch (err) {

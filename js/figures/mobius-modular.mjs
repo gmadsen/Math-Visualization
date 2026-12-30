@@ -8,7 +8,7 @@
 import { mountAll } from './board.mjs';
 import { plain } from './complex-text.mjs';
 import { publish, setReadout, startPanels } from './panels.mjs';
-import { MARKS, MOST, START, STEP, TICK_PX, arrival, finish, pointAt, readoutTeX, scene, snap } from './mobius-modular-scene.mjs';
+import { MARKS, MOST, START, STEP, TICK_PX, arrival, finish, pointAt, readoutTeX, scene, settled, snap } from './mobius-modular-scene.mjs';
 
 /** @typedef {import('./layout.mjs').Pt} Pt */
 /** @typedef {import('./mobius-modular-scene.mjs').Move} Move */
@@ -31,6 +31,8 @@ function mount(widget) {
     el('show').disabled = !finish(state).length;
     letters.disabled = state.group === 'shift';
     setReadout(el('out'), readoutTeX(state));
+    // The covariance figure offers to go on with this point.
+    widget.dataset.point = settled(state).join(' ');
   }
   /** @param {Move} m */
   function apply(m) {

@@ -64,15 +64,17 @@ function mount(widget) {
     describe: (mark) => `${mark[0]} = ${plain(value(at(mark)))}, in the chart ${mark[1] === '1' ? '1/z' : 'z'}. Arrow keys move it.`,
   });
 
+  const flat = (/** @type {unknown} */ err) => {
+    widget.dataset.stage = 'none';
+    console.info(`figure mobius-orbit (#${id}): the two charts only:`, err);
+  };
   try {
     stage = startStage(el('stage'), {
+      failed: flat,
       label: 'The same points on the sphere, with 0 at the bottom and infinity at the top. Once the guess is checked a curve shows the way the orbit runs.',
       solid: () => solid(state), view: VIEW, reach: REACH,
     });
-  } catch (err) {
-    widget.dataset.stage = 'none';
-    console.info(`figure mobius-orbit (#${id}): the two charts only:`, err);
-  }
+  } catch (err) { flat(err); }
   for (const [part, view] of /** @type {[string, [number, number]][]} */ ([['above', [-90, 89.9]], ['home', VIEW]])) el(part).addEventListener('click', () => stage?.look(...view));
 
   guess.addEventListener('change', draw);
@@ -89,6 +91,8 @@ function mount(widget) {
     timer = window.setInterval(() => step(1), BEAT_MS);
     step(1);
   });
+  // Out of sight the steps stop where they are; the reader starts them again.
+  new IntersectionObserver((seen) => { if (timer && !seen[seen.length - 1].isIntersecting) { halt(); draw(); } }).observe(widget);
   el('move').addEventListener('click', () => { state = { ...state, ...(home() ? { P: finite(-1), Q: finite(1) } : { P: ZERO, Q: INFINITY }), said: '' }; draw(); });
   cloud.addEventListener('change', () => { state = { ...state, cloud: cloud.checked }; draw(); });
   map.addEventListener('change', () => { halt(); guess.value = ''; state = { ...state, map: map.value, n: 0, revealed: false, said: '' }; draw(); });

@@ -48,15 +48,17 @@ function mount(widget) {
     },
     describe: (mark) => `${mark}, an end of the cut, ${angle(mark) === POLE ? 'at N' : `${angle(mark)} degrees round the sphere; N is at 90`}. Arrow keys move it.`,
   });
+  const flat = (/** @type {unknown} */ err) => {
+    widget.dataset.stage = 'none';
+    console.info(`figure mobius-sphere (#${id}): side view only:`, err);
+  };
   try {
     stage = startStage(el('stage'), {
+      failed: flat,
       label: 'The sphere on its plane, cut in a circle. Rays from N carry the circle to its shadow on the plane.',
       solid: () => solid(state), view: VIEW, reach: REACH * 1.08,
     });
-  } catch (err) {
-    widget.dataset.stage = 'none';
-    console.info(`figure mobius-sphere (#${id}): side view only:`, err);
-  }
+  } catch (err) { flat(err); }
   for (const [part, view] of /** @type {[string, [number, number]][]} */ ([['above', [-90, 89.9]], ['home', VIEW]])) el(part).addEventListener('click', () => stage?.look(...view));
   el('pole').addEventListener('click', () => { state = throughN(state); draw(); });
   follow.addEventListener('input', () => { state = { ...state, c: +follow.value }; draw(); });

@@ -15,7 +15,7 @@ import { E4, E6, S, T, act, factor, j, power } from './modular.mjs';
 /** @typedef {import('./layout.mjs').Pt} Pt */
 /** @typedef {{ z: Pt, form: string, map: string, guess: Pt, revealed: boolean }} State  `guess` in units of half the value plane's width */
 
-export const STEP = 0.05, X = /** @type {Pt} */ ([-2, 2]), Y = /** @type {Pt} */ ([0, 2.2]), LOWEST = 0.3;
+export const STEP = 0.05, X = /** @type {Pt} */ ([-2, 2]), Y = /** @type {Pt} */ ([0, 2.2]), LOWEST = 0.3, HIGHEST = 2.1;
 /**
  * The functions on offer. `value` null marks the factor on its own: it has the
  * weight but is no form, and nothing is evaluated for it.
@@ -38,7 +38,7 @@ const ZERO = 1e-9;
 
 const clean = (/** @type {number} */ v) => +v.toFixed(6) + 0;
 /** @param {Pt} p @returns {Pt} */
-export const snap = ([x, y]) => [clean(Math.min(X[1], Math.max(X[0], STEP * Math.round(x / STEP)))), clean(Math.min(2.1, Math.max(LOWEST, STEP * Math.round(y / STEP))))];
+export const snap = ([x, y]) => [clean(Math.min(X[1], Math.max(X[0], STEP * Math.round(x / STEP)))), clean(Math.min(HIGHEST, Math.max(LOWEST, STEP * Math.round(y / STEP))))];
 export const image = (/** @type {State} */ s) => act(MAPS[s.map].m, s.z);
 /** Both sides of the law: `there` = f(γz), summed at γz; `carried` = (cz + d)^k f(z). @param {State} s */
 export function sides(s) {
