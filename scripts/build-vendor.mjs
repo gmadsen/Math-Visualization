@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // ABOUTME: Copies the libraries pages load from the pinned packages in scripts/node_modules into vendor/: KaTeX (every
-// ABOUTME: page) and JSXGraph (pages with a figure module). Untracked build output; the site makes no CDN request.
+// ABOUTME: page), JSXGraph and Three.js (pages whose figures use them). Untracked build output; no page makes a CDN request.
 //
 // The exact pin in scripts/package.json is the one place each version lives:
 // the installed package must match it, so a stale node_modules fails here
@@ -12,12 +12,19 @@
 //   vendor/jsxgraph/  the ES-module build (figure modules import it,
 //                     js/figures/board.mjs) and its licence; its source-map
 //                     comment is dropped, since the map is not shipped
+//   vendor/three/     one minified ES module with the parts of Three.js our
+//                     figures use (THREE_PARTS; js/figures/stage.mjs imports
+//                     it), and its licence. Three.js publishes no minified
+//                     build: as published it is 2.1 MB in two files, so
+//                     esbuild packs it here. It packs this library only; no
+//                     code of ours goes through a bundler.
 //
 // Usage: node scripts/build-vendor.mjs   (rebuild.mjs runs it as `vendor`)
 
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buildSync } from 'esbuild';
 
 const scriptsDir = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(scriptsDir, '..');
@@ -62,5 +69,17 @@ const core = readFileSync(join(jsxgraph.dir, 'distrib', 'jsxgraphcore.mjs'), 'ut
 writeFileSync(join(jsxgraphOut, 'jsxgraphcore.mjs'), core);
 cpSync(join(jsxgraph.dir, 'LICENSE.MIT'), join(jsxgraphOut, 'LICENSE.MIT'));
 
+// What js/figures/ takes from Three.js. Add a name here before importing it there.
+const THREE_PARTS = ['AmbientLight', 'BufferGeometry', 'Color', 'DirectionalLight', 'DoubleSide', 'Float32BufferAttribute', 'Group', 'Line', 'LineBasicMaterial', 'LineSegments',
+  'Mesh', 'MeshBasicMaterial', 'MeshLambertMaterial', 'OrthographicCamera', 'Quaternion', 'Scene', 'SphereGeometry', 'Spherical', 'TubeGeometry', 'CatmullRomCurve3', 'Curve', 'Vector3', 'WebGLRenderer'];
+const three = pinnedPackage('three');
+pinnedPackage('esbuild');
+const threeOut = freshDir('three');
+buildSync({
+  stdin: { contents: `export { ${THREE_PARTS.join(', ')} } from 'three';\nexport { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';\n`, resolveDir: scriptsDir },
+  bundle: true, minify: true, format: 'esm', target: 'es2022', legalComments: 'inline', logLevel: 'warning', outfile: join(threeOut, 'three.mjs'),
+});
+cpSync(join(three.dir, 'LICENSE'), join(threeOut, 'LICENSE'));
+
 console.log(`build-vendor: wrote vendor/katex/ (KaTeX ${katex.version}, ${readdirSync(join(katexOut, 'fonts')).length} font files)` +
-  ` and vendor/jsxgraph/ (JSXGraph ${jsxgraph.version})`);
+  `, vendor/jsxgraph/ (JSXGraph ${jsxgraph.version}) and vendor/three/ (Three.js ${three.version})`);

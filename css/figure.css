@@ -55,8 +55,27 @@
 .widget[data-figure^="mobius-"] input[type="number"] { width: 5.5rem; }
 .widget[data-figure^="mobius-"] input[type="text"] { width: 3.8rem; }
 .widget[data-figure^="mobius-"] input[aria-invalid="true"] { border-color: var(--pink); }
+
+/* A picture in space (js/figures/stage.mjs, on Three.js) beside its flat view.
+   It has a place only while it is live: the static form, and a browser
+   without WebGL (data-stage="none"), show the flat view alone. */
+.mv-pair { display: flex; gap: .75rem; justify-content: center; align-items: center; margin: 0 auto .4rem; }
+.mv-pair .mv-board { flex: 1 1 0; margin: 0; }
+.widget[data-figure="mobius-sphere"] .mv-board { max-width: 400px; aspect-ratio: 400 / 320; min-height: 0; }
+.mv-stage { position: relative; flex: 1 1 0; max-width: 400px; aspect-ratio: 400 / 320; overflow: hidden; }
+.mv-stage canvas { display: block; width: 100%; height: 100%; cursor: grab; border-radius: 6px; }
+.mv-stage canvas:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+.mv-stage .JXGtext {
+  position: absolute; transform: translate(-50%, -50%); font-size: 14px; font-style: italic; line-height: 1.3; white-space: nowrap; pointer-events: none; user-select: none;
+  /* A name may land on a curve, whose colour changes with the view: its own ground keeps it readable. */
+  background: var(--panel); border-radius: 4px; padding: 0 3px; text-shadow: none;
+}
+.widget[data-figure-state="static"] .mv-stage, .widget[data-stage="none"] .mv-stage, .widget[data-stage="none"] .mv-solid-only { display: none; }
 @media (max-width: 560px) {
+  .mv-pair { flex-direction: column; }
+  .mv-pair .mv-board, .mv-stage { flex: none; width: 100%; }
   .widget[data-figure^="mobius-"][data-figure-state="live"] .mv-board { aspect-ratio: 100 / 208; }
   .widget:is([data-figure="mobius-order"], [data-figure="mobius-torus"], [data-figure="mobius-period"], [data-figure="mobius-weight"])[data-figure-state="live"] .mv-board { aspect-ratio: 100 / 150; }
   .widget[data-figure="mobius-modular"][data-figure-state="live"] .mv-board { aspect-ratio: 100 / 128; }
+  .widget[data-figure="mobius-sphere"][data-figure-state="live"] .mv-board { aspect-ratio: 400 / 320; }
 }

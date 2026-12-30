@@ -15,13 +15,13 @@ const pub = join(appDir, 'public');
 
 // Build outputs of the repo's own pipeline that the pages load: the concept
 // graph bundle, each topic's quiz bank (scripts/build-quizzes-bundle.mjs) and
-// changelog rows, and JSXGraph, which figure modules (js/figures/) import
+// changelog rows, and JSXGraph and Three.js, which figure modules (js/figures/) import
 // (scripts/build-vendor.mjs copies it from the pin in scripts/package.json,
 // the one place its version lives).
 const topics = readdirSync(join(repoRoot, 'content')).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5));
 const changelogs = topics.map((t) => `changelogs/${t}.js`);
 const quizzes = topics.map((t) => `quizzes/${t}.js`);
-const generated = ['concepts/bundle.js', ...quizzes, ...changelogs, 'vendor/jsxgraph/jsxgraphcore.mjs', 'vendor/jsxgraph/LICENSE.MIT'];
+const generated = ['concepts/bundle.js', ...quizzes, ...changelogs, 'vendor/jsxgraph/jsxgraphcore.mjs', 'vendor/jsxgraph/LICENSE.MIT', 'vendor/three/three.mjs', 'vendor/three/LICENSE'];
 const missing = generated.filter((f) => !existsSync(join(repoRoot, f)));
 if (missing.length) {
   console.error(`sync-legacy-assets: missing ${missing.slice(0, 5).join(', ')}${missing.length > 5 ? ` and ${missing.length - 5} more` : ''} — run \`node scripts/rebuild.mjs --build-outputs\` at the repo root first.`);

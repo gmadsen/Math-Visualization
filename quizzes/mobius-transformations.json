@@ -177,6 +177,71 @@
         }
       ]
     },
+    "mobius-circles": {
+      "title": "Circles, lines and the pole",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which circle has a straight line for its image under $T(z)=\\dfrac{z+1}{z-2}$?",
+          "choices": [
+            "$|z|=2$",
+            "$|z|=1$",
+            "$|z+1|=1$",
+            "$|z-2|=1$"
+          ],
+          "answer": 0,
+          "hint": "Which point does $T$ send to $\\infty$?",
+          "explain": "The pole is $2$. It lies on $|z|=2$ and on none of the others; it is the centre of the last."
+        },
+        {
+          "type": "numeric",
+          "q": "Under $w=1/z$ the circle $|z-2|=2$ becomes a vertical line $\\operatorname{Re}w=k$. What is $k$?",
+          "answer": 0.25,
+          "tol": 0.001,
+          "hint": "Where does the point of the circle opposite to $0$ go?",
+          "explain": "The circle meets the real axis at $0$ and $4$. The first goes to $\\infty$ and the second to $\\frac14$, and the line is upright by symmetry."
+        },
+        {
+          "type": "mcq",
+          "q": "A circle on the sphere passes through the north pole $N$. What is its shadow on the plane?",
+          "choices": [
+            "A straight line",
+            "A circle through $0$",
+            "A circle with centre $0$",
+            "A single point"
+          ],
+          "answer": 0,
+          "hint": "The rays from $N$ to its points all lie in one plane.",
+          "explain": "That plane meets the ground in a line. The point $N$ itself has no shadow; it is the line's point at $\\infty$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "multi-select",
+          "q": "Which of these have a circle, not a line, for their image under $w=1/z$?",
+          "choices": [
+            "The line $\\operatorname{Re}z=1$",
+            "The real axis",
+            "The circle $|z-1|=2$",
+            "The circle $|z-i|=1$"
+          ],
+          "answer": [
+            0,
+            2
+          ],
+          "hint": "Ask of each, lines included: does it pass through $0$?",
+          "explain": "The line $\\operatorname{Re}z=1$ and the circle $|z-1|=2$ miss $0$. The first becomes the circle through $0$ and $1$ with centre $\\frac12$. The real axis and $|z-i|=1$ pass through $0$, so their images are lines."
+        },
+        {
+          "type": "numeric",
+          "q": "The circle $|z-1|=r$ with $0\\lt r\\lt1$ has as its image under $1/z$ a circle of radius $\\dfrac23$. What is $r$?",
+          "answer": 0.5,
+          "tol": 0.001,
+          "hint": "The ends of a diameter are $1-r$ and $1+r$. Where do they go?",
+          "explain": "They go to $\\frac{1}{1-r}$ and $\\frac1{1+r}$. Half the difference is $\\frac{r}{1-r^2}$, which is $\\frac23$ at $r=\\frac12$: the ends are $2$ and $\\frac23$."
+        }
+      ]
+    },
     "mobius-three-point-rigidity": {
       "title": "Three points decide a Möbius map",
       "questions": [

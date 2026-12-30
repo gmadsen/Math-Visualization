@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://math-vis.local/widgets/mobius-invert/schema.json",
+  "title": "mobius-invert widget params",
+  "description": "A circle and its image under 1/z: the reader says whether the image is a line or a circle, and on which side of 0. A figure module (js/figures/mobius-invert.mjs, on JSXGraph): the build draws its static form, the module makes it live. The mathematics lives in js/figures/mobius-invert-scene.mjs, not in params.",
+  "meta": {
+    "family": "figure-module",
+    "dimension": "2d",
+    "gesture": "drag",
+    "role": "exploratory"
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "widgetId",
+    "title",
+    "hint"
+  ],
+  "properties": {
+    "widgetId": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+      "description": "DOM id on the outer `<div class=\"widget\">`; the board, controls and readout ids are derived from it (`<id>-board`, `<id>-reset`, `<id>-out`, …)."
+    },
+    "title": {
+      "type": "string",
+      "description": "Widget title (plain text; escaped)."
+    },
+    "hint": {
+      "type": "string",
+      "description": "What the reader can do with the live figure, with $…$ maths. The static form shows its own note instead."
+    }
+  }
+}
