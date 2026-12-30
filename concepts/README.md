@@ -62,9 +62,9 @@ Or just run `node scripts/rebuild.mjs`, which runs all three plus the rest of th
 
 ## Why a separate bundle?
 
-Browsers block `fetch()` of local JSON over `file://` to prevent same-origin tricks. The "double-click an HTML file" flow is non-negotiable for this notebook (workshop / offline / no-server contexts), so every `concepts/*.json` is flattened into `concepts/bundle.js` — a single file that assigns the union onto `window.__MVConcepts`. `pathway.html` and the other pages that draw the graph read it.
+Browsers block `fetch()` of local JSON over `file://` to prevent same-origin tricks. The "double-click an HTML file" flow is non-negotiable for this notebook (workshop / offline / no-server contexts), so every `concepts/*.json` is flattened into `concepts/bundle.js` — a single file that assigns the union onto `window.__MVConcepts`. `pathway.html` and the other pages that draw or search the graph read it. A topic page loads only its own part, `concepts/pages/<topic>.js`: its concepts, their direct links in both directions and the concepts its prose links to, in the same shape ([`scripts/lib/page-concepts.mjs`](../scripts/lib/page-concepts.mjs)).
 
-`concepts/bundle.js` is an untracked build output: `node scripts/rebuild.mjs` (or `--build-outputs`) generates it, and a fresh clone needs that before pages work. Same pattern for the per-topic `quizzes/<topic>.js` (see [`../quizzes/README.md`](../quizzes/README.md)) and `widgets/bundle.js`.
+`concepts/bundle.js` and `concepts/pages/` are untracked build outputs: `node scripts/rebuild.mjs` (or `--build-outputs`) generates them, and a fresh clone needs that before pages work. Same pattern for the per-topic `quizzes/<topic>.js` (see [`../quizzes/README.md`](../quizzes/README.md)) and `widgets/bundle.js`.
 
 ## Cross-topic edges and callbacks
 
