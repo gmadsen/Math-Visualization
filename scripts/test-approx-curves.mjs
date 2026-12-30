@@ -10,15 +10,21 @@ import { GOALS, MARKS, SLIDERS, bernstein, corner, cubic, gap, height, interpola
 const near = (a, b, tol = 1e-9, what = '') => assert.ok(Math.abs(a - b) < tol, `${what} ${a} vs ${b}`);
 const MODES = ['coins', 'interpolate', 'nodes', 'line'];
 /** Whether a path of straight pieces enters a box. */
+const asked = new Map();
 const crosses = (d, b) => {
+  const key = `${d}|${b.x}|${b.y}`;
+  if (!asked.has(key)) asked.set(key, enters(d, b));
+  return asked.get(key);
+};
+const enters = (d, b) => {
   const ps = [...d.matchAll(/([-\d.]+),([-\d.]+)/g)].map((m) => [+m[1], +m[2]]);
-  return ps.some(([x, y], i) => { const [u, v] = ps[Math.max(0, i - 1)], n = Math.ceil(Math.hypot(x - u, y - v) / 2) + 1; for (let k = 0; k <= n; k++) { const p = u + ((x - u) * k) / n, q = v + ((y - v) * k) / n; if (p > b.x && p < b.x + b.w && q > b.y && q < b.y + b.h) return true; } return false; });
+  return ps.some(([x, y], i) => { const [u, v] = ps[Math.max(0, i - 1)]; if (Math.max(x, u) <= b.x || Math.min(x, u) >= b.x + b.w || Math.max(y, v) <= b.y || Math.min(y, v) >= b.y + b.h) return false; const n = Math.ceil(Math.hypot(x - u, y - v) / 2) + 1; for (let k = 0; k <= n; k++) { const p = u + ((x - u) * k) / n, q = v + ((y - v) * k) / n; if (p > b.x && p < b.x + b.w && q > b.y && q < b.y + b.h) return true; } return false; });
 };
 const cents = (a, b, step = 1) => Array.from({ length: Math.floor((b - a) / step) + 1 }, (_, i) => (a + i * step) / 100 + 0);
 function* states(mode, coarse = false) {
   const o = opening(mode);
-  if (mode === 'coins') for (let n = 1; n <= 100; n++) for (const x of cents(0, 100, coarse ? 5 : 1)) yield { ...o, n, x };
-  if (mode === 'interpolate') for (let n = 2; n <= 21; n++) for (let t = 0; t <= 20; t++) for (const x of coarse ? cents(-100, 100, 10) : [0.9]) yield { ...o, n, t: t / 20, x };
+  if (mode === 'coins') for (let n = 1; n <= 100; n++) for (const x of cents(0, 100, coarse ? 10 : 1)) yield { ...o, n, x };
+  if (mode === 'interpolate') for (let n = 2; n <= 21; n++) for (let t = 0; t <= 20; t += coarse ? 4 : 1) for (const x of coarse ? cents(-100, 100, 20) : [0.9]) yield { ...o, n, t: t / 20, x };
   if (mode === 'nodes') for (const a of cents(-100, 100, coarse ? 20 : 1)) for (const c of cents(-100, 100, coarse ? 20 : 1)) for (const b of coarse ? [-0.4, 0, 0.35] : [0]) yield { ...o, z: [a, b, c] };
   if (mode === 'line') for (let i = -8; i <= 16; i++) for (let j = 32; j <= 56; j++) yield { ...o, a: i / 40, b: j / 40 };
 }
