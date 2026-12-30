@@ -6,8 +6,9 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { WIDE, box, div, fmt, layout, mul, narrowHeight, num, record, rich } from '../js/figures/plane-scene.mjs';
 import { FIGURES as COMPLEX } from '../js/figures/complex-planes-scene.mjs';
+import { FIGURES as PDE, boxHeat, erfc, slopes } from '../js/figures/pde-planes-scene.mjs';
 
-const PAGES = { 'complex-planes': COMPLEX };
+const PAGES = { 'complex-planes': COMPLEX, 'pde-planes': PDE };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -35,6 +36,16 @@ test('a handle keeps to its grid, its line and its allowed places, and pixels le
   assert.deepEqual(z, [-0.5, 0]);
   drawn.handles.get('z').by([1, 0]);
   assert.deepEqual(z, [0, 0]);
+});
+
+test('partial differential equations: 1 − erf, the spread of a warm interval, characteristic slopes', () => {
+  assert.ok(Math.abs(erfc(1) - 0.15729920705) < 1e-10 && Math.abs(erfc(1.9999) - erfc(2.0001)) < 1e-5 && Math.abs(erfc(4) / 1.541725790e-8 - 1) < 1e-6);
+  // Heat is conserved, and the solution satisfies u_t = u_xx.
+  let sum = 0; for (let x = -30; x < 30; x += 0.01) sum += 0.01 * boxHeat(x, 2, -1, 1);
+  assert.ok(Math.abs(sum - 2) < 1e-6);
+  const h = 1e-3, u = (x, t) => boxHeat(x, t, -1, 1);
+  for (const x of [0, 0.7, 2.5]) assert.ok(Math.abs((u(x, 1 + h) - u(x, 1 - h)) / (2 * h) - (u(x + h, 1) - 2 * u(x, 1) + u(x - h, 1)) / h ** 2) < 1e-4);
+  assert.deepEqual(slopes(1, 1), [1]); assert.deepEqual(slopes(0, 1), []); assert.deepEqual(slopes(0, -1), [1, -1]);
 });
 
 for (const [page, figures] of Object.entries(PAGES)) {

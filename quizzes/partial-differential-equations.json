@@ -32,10 +32,10 @@
           "type": "mcq",
           "q": "True or false: an elliptic equation has real characteristic curves.",
           "choices": [
-            "True",
-            "False"
+            "False",
+            "True"
           ],
-          "answer": 1,
+          "answer": 0,
           "hint": "Characteristic directions are roots of $a\\lambda^2 - 2b\\lambda + c = 0$.",
           "explain": "Elliptic means $b^2-ac<0$, so the characteristic polynomial has no real roots — that is precisely why elliptic problems take Dirichlet/Neumann data on a closed boundary rather than initial data along a curve."
         }
@@ -54,17 +54,17 @@
           ],
           "answer": 0,
           "hint": "The Gaussian variance grows linearly in $t$: $\\sigma^2 = 2t$.",
-          "explain": "The heat kernel is the Gaussian $K_t(x)=(4\\pi t)^{-n/2}\\exp(-|x|^2/4t)$, the unique solution with $K_0=\\delta_0$. The width $\\sqrt{2t}$ shows the diffusive scaling."
+          "explain": "The heat kernel is $K_t(x)=(4\\pi t)^{-n/2}e^{-|x|^2/4t}$. Its integral is $1$ for every $t\\gt0$, and as $t\\to0$ it concentrates at the origin. The second formula solves $u_t=\\tfrac12\\Delta u$ instead."
         },
         {
           "type": "mcq",
           "q": "Suppose $u$ solves $u_t=\\Delta u$ on a bounded domain with continuous data. The maximum principle says the maximum of $u$ is attained:",
           "choices": [
-            "Only in the interior",
             "On the parabolic boundary (initial time + spatial boundary)",
+            "Only in the interior",
             "Strictly inside, by smoothness"
           ],
-          "answer": 1,
+          "answer": 0,
           "hint": "Heat does not spontaneously create hot spots — it can only inherit them.",
           "explain": "The parabolic maximum principle: $\\max u$ is taken on $\\{t=0\\}\\cup(\\partial\\Omega\\times[0,T])$. Diffusion smooths and dampens, never amplifies."
         },
@@ -77,7 +77,7 @@
             "A travelling pulse of speed $1$"
           ],
           "answer": 1,
-          "hint": "Convolution with $\\delta_0$ is the identity.",
+          "hint": "All the heat starts at one point. How does it spread?",
           "explain": "$u(x,t)=K_t*\\delta_0=K_t(x)$, a Gaussian with variance $2t$. Information from a point spreads instantly to all of $\\mathbb{R}^n$ — heat has infinite propagation speed."
         }
       ]
@@ -101,10 +101,10 @@
           "type": "mcq",
           "q": "True or false: the wave equation has finite speed of propagation.",
           "choices": [
-            "True",
-            "False"
+            "False",
+            "True"
           ],
-          "answer": 0,
+          "answer": 1,
           "hint": "Compare with the heat kernel, which is everywhere positive for $t>0$.",
           "explain": "Yes — the value $u(x_0,t_0)$ depends only on data inside the backward light cone $|x-x_0|\\le c t_0$. Disturbances propagate at speed at most $c$."
         },
@@ -112,11 +112,11 @@
           "type": "mcq",
           "q": "Huygens' principle (sharp wavefronts) holds in:",
           "choices": [
-            "All dimensions",
             "Odd dimensions $n\\ge 3$",
+            "All dimensions",
             "Even dimensions only"
           ],
-          "answer": 1,
+          "answer": 0,
           "hint": "In $n=2$ the disturbance leaves a tail; in $n=3$ it does not.",
           "explain": "In odd $n\\ge 3$ the solution at $(x_0,t_0)$ depends only on data on the sphere $|x-x_0|=ct_0$, giving sharp wavefronts. In even dimensions there is a residual tail inside the cone."
         }
@@ -130,10 +130,10 @@
           "q": "A function harmonic on $\\Omega$ and continuous on $\\overline{\\Omega}$ attains its maximum:",
           "choices": [
             "Possibly in the interior",
-            "Only on $\\partial\\Omega$ (unless $u$ is constant)",
-            "Only at critical points"
+            "Only at critical points",
+            "Only on $\\partial\\Omega$ (unless $u$ is constant)"
           ],
-          "answer": 1,
+          "answer": 2,
           "hint": "Mean-value property forces $u$ at any interior point to equal the average over a surrounding sphere.",
           "explain": "The strong maximum principle: a non-constant harmonic function takes its max only on the boundary. This is what makes the Dirichlet problem (prescribe $u|_{\\partial\\Omega}$) well-posed."
         },
@@ -142,22 +142,22 @@
           "q": "On the unit disk, the unique harmonic extension of a continuous boundary value $g$ is given by:",
           "choices": [
             "Convolution with the heat kernel",
-            "The Poisson integral $u(r,\\theta)=\\tfrac{1}{2\\pi}\\int P_r(\\theta-\\phi)g(\\phi)\\,d\\phi$",
-            "Contour integration of $g$"
+            "Contour integration of $g$",
+            "The Poisson integral $u(r,\\theta)=\\tfrac{1}{2\\pi}\\int P_r(\\theta-\\phi)g(\\phi)\\,d\\phi$"
           ],
-          "answer": 1,
-          "hint": "The Poisson kernel $P_r(\\theta)=(1-r^2)/(1-2r\\cos\\theta+r^2)$ is the answer.",
+          "answer": 2,
+          "hint": "The value at a point of the disk is an average of the boundary values, with more weight on the near ones.",
           "explain": "The Poisson integral formula is the explicit solution of the Dirichlet problem on the disk. As $r\\to 1$ the kernel concentrates on the boundary point — recovering $g$."
         },
         {
           "type": "mcq",
           "q": "The Neumann problem $\\Delta u=0$, $\\partial_\\nu u=g$ on a bounded domain is solvable only when:",
           "choices": [
-            "$g$ has compact support",
+            "$\\int_{\\partial\\Omega} g\\,dS = 0$",
             "$g$ is smooth",
-            "$\\int_{\\partial\\Omega} g\\,dS = 0$"
+            "$g$ has compact support"
           ],
-          "answer": 2,
+          "answer": 0,
           "hint": "Integrate $\\Delta u=0$ over $\\Omega$ and use the divergence theorem.",
           "explain": "By divergence, $\\int_{\\partial\\Omega}\\partial_\\nu u\\,dS = \\int_\\Omega \\Delta u\\,dx = 0$, so the prescribed flux must have zero mean. The solution is then unique up to an additive constant."
         }
@@ -170,11 +170,11 @@
           "type": "mcq",
           "q": "A weak solution of $-\\Delta u = f$ with zero Dirichlet data lives in:",
           "choices": [
-            "$C^2(\\Omega)$",
             "$H^1_0(\\Omega)$",
+            "$C^2(\\Omega)$",
             "$L^2(\\Omega)$"
           ],
-          "answer": 1,
+          "answer": 0,
           "hint": "Integration by parts moves one derivative onto the test function — so we need one weak derivative in $L^2$, plus zero trace.",
           "explain": "$H^1_0(\\Omega)$ is exactly the closure of $C_c^\\infty(\\Omega)$ in $H^1$: one weak derivative in $L^2$ and zero boundary trace. It is the natural energy space."
         },
@@ -211,11 +211,11 @@
           "type": "mcq",
           "q": "Lax–Milgram delivers a unique weak solution when the bilinear form $a$ is:",
           "choices": [
-            "Symmetric and bounded",
             "Continuous and coercive on $H^1_0$",
+            "Symmetric and bounded",
             "Compact and self-adjoint"
           ],
-          "answer": 1,
+          "answer": 0,
           "hint": "Coercive means $a(u,u)\\ge\\alpha\\|u\\|^2$ for some $\\alpha>0$.",
           "explain": "Lax–Milgram: continuous + coercive bilinear form on a Hilbert space is invertible. Symmetry is not needed — Lax–Milgram is the non-symmetric Riesz representation theorem."
         },
@@ -223,11 +223,11 @@
           "type": "mcq",
           "q": "Elliptic regularity says: if $-\\Delta u = f$ weakly with $f\\in H^k$ on a smooth domain, then:",
           "choices": [
-            "$u\\in H^k$ as well",
             "$u\\in H^{k+2}$",
+            "$u\\in H^k$ as well",
             "$u\\in C^k$ but not better"
           ],
-          "answer": 1,
+          "answer": 0,
           "hint": "Each Laplacian eats two derivatives — running the equation backwards gains two.",
           "explain": "Interior elliptic regularity: $u$ has two more weak derivatives than $f$. Bootstrapping: if $f\\in C^\\infty$ then $u\\in C^\\infty$."
         },
@@ -236,10 +236,10 @@
           "q": "For $\\Omega\\subset\\mathbb{R}^n$ bounded and smooth, when does $H^k(\\Omega)\\hookrightarrow C^0(\\overline{\\Omega})$ hold?",
           "choices": [
             "For every $k\\ge 1$",
-            "When $k > n/2$",
-            "Only in dimension $n=1$"
+            "Only in dimension $n=1$",
+            "When $k > n/2$"
           ],
-          "answer": 1,
+          "answer": 2,
           "hint": "Sobolev embedding trades $kp$ derivatives in $L^p$ for $\\lfloor k - n/p\\rfloor$ classical derivatives.",
           "explain": "Sobolev: $H^k\\hookrightarrow C^0$ when $k>n/2$ (with $p=2$). In 1D, $k=1$ suffices; in 3D one needs $k\\ge 2$. This is how weak solutions become classical."
         }
