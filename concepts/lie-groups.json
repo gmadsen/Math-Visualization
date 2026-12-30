@@ -12,7 +12,7 @@
         "algebraic-structures",
         "lin-determinant"
       ],
-      "blurb": "Lie groups combine smooth manifolds with group multiplication.",
+      "blurb": "A Lie group is a smooth manifold with a smooth group structure. Every closed subgroup of $\\mathrm{GL}_n(\\mathbb R)$ is an example, such as the rotations of space.",
       "tags": [
         "foundation"
       ]
@@ -25,7 +25,7 @@
         "lie-group-definition",
         "tangent-space-manifolds"
       ],
-      "blurb": "The Lie algebra $\\mathfrak{g} = T_e G$ linearizes a Lie group at the identity; for matrix groups it is cut out by differentiating the defining equation along $A(0)=I$.",
+      "blurb": "The Lie algebra $\\mathfrak g$ is the tangent space of a Lie group at the identity. For a matrix group we find it if we differentiate the condition of the group.",
       "tags": [
         "foundation",
         "lifting"
@@ -38,7 +38,7 @@
       "prereqs": [
         "lie-algebra-tangent"
       ],
-      "blurb": "The exponential map $\\exp:\\mathfrak{g}\\to G$ integrates each $X\\in\\mathfrak g$ to the one-parameter subgroup $t\\mapsto\\exp(tX)$, turning infinitesimal data into group elements.",
+      "blurb": "The exponential map $\\mathfrak g\\to G$ follows a velocity $X$ for the time $1$. The curves $t\\mapsto e^{tX}$ are the one-parameter groups. The map is neither injective nor surjective in general.",
       "tags": [
         "lifting"
       ]
@@ -50,7 +50,7 @@
       "prereqs": [
         "lie-algebra-and-exp"
       ],
-      "blurb": "The commutator $[X,Y]=XY-YX$ measures how $\\exp(X)$ and $\\exp(Y)$ fail to commute; Baker–Campbell–Hausdorff reconstructs the group product as an iterated-bracket series.",
+      "blurb": "$[X,Y]=XY-YX$ is the leading term of $e^{tX}e^{tY}e^{-tX}e^{-tY}$. By the formula of Baker, Campbell and Hausdorff the bracket determines the multiplication near the identity.",
       "tags": [
         "foundation"
       ]
@@ -64,7 +64,7 @@
         "fundamental-group",
         "covering-spaces"
       ],
-      "blurb": "The simply-connected $\\mathrm{SU}(2)=S^3$ is the universal cover of $\\mathrm{SO}(3)=\\mathbb{RP}^3$ with kernel $\\{\\pm I\\}$ — the spinor sign that distinguishes fermions from bosons.",
+      "blurb": "Each rotation of space comes from two unit quaternions $q$ and $-q$. So $\\mathrm{SU}(2)$ and $\\mathrm{SO}(3)$ have the same Lie algebra, but only $\\mathrm{SU}(2)$ is simply connected.",
       "tags": [
         "fibration"
       ]
@@ -77,7 +77,7 @@
         "lie-bracket-bch",
         "group-representations"
       ],
-      "blurb": "Conjugation $\\mathrm{Ad}_g(X)=gXg^{-1}$ gives the adjoint rep; its differential recovers the bracket, and the Killing form $B(X,Y)=\\tr(\\ad_X\\ad_Y)$ detects semisimplicity.",
+      "blurb": "A Lie group acts on its Lie algebra by $X\\mapsto gXg^{-1}$. This action keeps the Killing form $\\operatorname{tr}(\\operatorname{ad}_X\\operatorname{ad}_Y)$, which decides whether $\\mathfrak g$ is semisimple.",
       "tags": [
         "group-action"
       ]
@@ -89,7 +89,7 @@
       "prereqs": [
         "adjoint-representation-killing"
       ],
-      "blurb": "Adjoint representations and root systems classify semisimple behavior.",
+      "blurb": "The roots are the common eigenvalues of the maps $[H,\\,\\cdot\\,]$ for commuting elements $H$. They form a very symmetric set of vectors, and this set determines a semisimple Lie algebra.",
       "tags": [
         "classification",
         "group-action"
