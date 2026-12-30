@@ -293,7 +293,7 @@ export const FIGURES = {
         state: () => c,
         targets: [
           { goal: 'Make the constant coefficient $0$ and the coefficient of $q$ equal to $1728$.', setup, check: () => { const [p, q] = co(); return (!p && q === 1728) || now(); }, hint: 'Both series begin with $1$.', why: '$E_4^3-E_6^2=1728q+\\dots$. If we divide this by $1728$, we get $\\Delta$.' },
-          { goal: 'Make the coefficient of $q$ equal to $0$, with $f\\ne0$.', setup, check: () => zero() || !co()[1] || now(), hint: 'You need $720a=1008b$. Divide by $144$.', why: '$720\\cdot7=1008\\cdot5$. The series begins with $12+0\\cdot q$, so $f$ is not a cusp form.' },
+          { goal: 'Make the coefficient of $q$ equal to $0$, with $f\\ne0$.', setup, check: () => zero() || !co()[1] || now(), hint: 'You need $720a=1008b$. Divide by $144$.', why: '$720\\cdot7=1008\\cdot5$. For $a=7$, $b=5$ the series begins with $12+0\\cdot q$, so $f$ is not a cusp form.' },
           { goal: 'Make the constant coefficient and the coefficient of $q$ both $0$, with $f\\ne0$.', setup, impossible: true, check: () => zero() || now(), why: 'The two lines meet only at $a=b=0$. So a form of weight $12$ is known completely if we know its first two coefficients.' },
         ],
         onSelect: () => draw(),
