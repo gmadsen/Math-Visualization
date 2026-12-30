@@ -259,6 +259,27 @@ const PAGES = [
     quiz: 'algebraic-structures',
   },
   {
+    // Algebra & homological. The plane figure module (js/figures/linear-plane.mjs):
+    // guesses made by dragging and by keyboard, goals met and conceded, an asked proof step.
+    page: 'linear-algebra.html',
+    interact: [
+      { widget: 'w-map', drag: '#w-map-board [data-handle=g]', to: '#w-map-board [data-handle=c1]' },
+      { widget: 'w-map', keys: '#w-map-board [data-handle=g]', press: ['ArrowDown', 'ArrowDown'] },
+      { widget: 'w-map', click: '.mv-commit-reveal' },
+      { widget: 'w-kernel', keys: '#w-kernel-board [data-handle=c2]', press: ['ArrowDown', 'ArrowDown', 'ArrowRight', 'ArrowRight'], verify: goalState('met') },
+      { widget: 'w-kernel', click: '.mv-target-tab >> nth=2', verify: goalState('open') },
+      { widget: 'w-kernel', click: '.mv-targets-acts .mv-linkbtn', verify: goalState('conceded') },
+      { widget: 'w-eigen', kselect: true },
+      { widget: 'w-stretch', drag: '#w-stretch-board [data-handle=angle]', by: [70, 0] },
+      { widget: 'w-stretch', click: '.mv-commit-reveal' },
+      { widget: 'w-jordan', click: '[data-link="1"]', verify: goalState('open') },
+      { widget: 'w-spectral', click: '.ps-chip >> nth=2', verify: proofStep(false, 3) },
+      { widget: 'w-spectral', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true, 3) },
+    ],
+    outcomes: ['prediction w-map correct', 'goal w-kernel#1 met', 'goal w-kernel#3 met', 'prediction w-spectral#3 correct'],
+    quiz: 'lin-maps',
+  },
+  {
     // Higher categories & toposes. Scrubber widget driven by its step buttons.
     page: 'elementary-topos-theory.html',
     interact: [{ widget: 'w-omega-scrub', click: 'button >> nth=2' }],

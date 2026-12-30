@@ -58,3 +58,31 @@
 .mv-board .mv-grid-im { stroke: color-mix(in srgb, var(--violet) 60%, var(--panel)); stroke-width: 1; }
 .mv-board .mv-grid-axes { stroke: var(--mute); stroke-width: 2; }
 .mv-board :is(.mv-grid-re, .mv-grid-im, .mv-grid-axes) { fill: none; }
+
+/* The plane figures of the linear algebra page (js/figures/linear-plane.mjs):
+   two charts or one, by mode. Colours: the vector you move yellow, what
+   answers it green, points with the same image pink. */
+.widget[data-figure="linear-plane"] .mv-board { max-width: 760px; aspect-ratio: 760 / 392; }
+.widget[data-figure="linear-plane"]:is([data-mode="basis"], [data-mode="eigen"], [data-mode="project"], [data-mode="stretch"]) .mv-board { max-width: 440px; aspect-ratio: 1; }
+.widget[data-figure="linear-plane"][data-figure-state="live"] .mv-board { cursor: default !important; }
+.widget[data-figure="linear-plane"] .mv-teach { flex: 1 1 100%; min-width: 0; }
+@media (max-width: 560px) {
+  .widget[data-figure="linear-plane"][data-figure-state="live"]:is([data-mode="map"], [data-mode="kernel"], [data-mode="det"]) .mv-board { aspect-ratio: 100 / 208; }
+}
+.mv-board .mv-vec { font-size: 14px; }
+.mv-board .mv-arrow { fill: none; stroke-width: 2.5; }
+.mv-board .mv-dashed { stroke-dasharray: 5 4; stroke-width: 2; }
+.mv-board :is(.mv-fibre, .mv-fibre-x, .mv-image, .mv-mirror, .mv-circle, .mv-ellipse, .mv-line-x, .mv-right-angle, .mv-nearest) { fill: none; }
+.mv-board .mv-fibre { stroke: color-mix(in srgb, var(--pink) 45%, var(--panel)); stroke-width: 1; }
+.mv-board .mv-fibre-x { stroke: var(--pink); stroke-width: 2.5; }
+.mv-board .mv-fibre-all { fill: color-mix(in srgb, var(--pink) 18%, transparent); stroke: none; }
+.mv-board .mv-image { stroke: var(--green); stroke-width: 2; }
+.mv-board .mv-area { fill: color-mix(in srgb, var(--green) 22%, transparent); stroke: var(--green); stroke-width: 1.5; }
+.mv-board .mv-area-neg { fill: color-mix(in srgb, var(--pink) 22%, transparent); stroke: var(--pink); stroke-width: 1.5; }
+.mv-board .mv-letter { fill: var(--ink); stroke: none; }
+.mv-board .mv-mirror { stroke: var(--mute); stroke-width: 1.5; stroke-dasharray: 2 4; }
+.mv-board .mv-circle { stroke: var(--mute); stroke-width: 1.5; }
+.mv-board .mv-ellipse { stroke: var(--green); stroke-width: 1.5; }
+.mv-board .mv-line-x { stroke: color-mix(in srgb, var(--yellow) 60%, var(--panel)); stroke-width: 1.5; }
+.mv-board .mv-right-angle { stroke: var(--ink); stroke-width: 1.5; }
+.mv-board .mv-nearest { stroke: var(--green); stroke-width: 2.5; }

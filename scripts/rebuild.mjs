@@ -148,6 +148,7 @@ const STEPS = [
   { name: 'figure-layout-unit', script: 'test-figure-layout.mjs', fix: false },
   { name: 'projective-line-unit', script: 'test-projective-line.mjs', fix: false },
   { name: 'mobius-three-points-unit', script: 'test-mobius-three-points.mjs', fix: false },
+  { name: 'linear-plane-unit', script: 'test-linear-plane.mjs', fix: false },
   { name: 'theme-literals-unit', script: 'test-theme-literals.mjs', fix: false },
   { name: 'colour-schemes-unit', script: 'test-colour-schemes.mjs', fix: false },
   { name: 'slider-svg-2d-unit', script: 'test-slider-svg-2d.mjs', fix: false },
