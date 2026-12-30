@@ -347,7 +347,7 @@
         g.appendChild(el('title')).textContent = `${n.label} (${fmtYear(n.y)})`;
         const rect = el('rect', {
           x, y, width: w, height: h, rx: 6, ry: 6,
-          fill: isRoot.has(n.id) ? 'rgba(255,216,102,0.10)' : 'var(--panel)',
+          fill: isRoot.has(n.id) ? 'color-mix(in srgb, var(--yellow) 10%, transparent)' : 'var(--panel)',
           stroke: accent
         });
         g.appendChild(rect);

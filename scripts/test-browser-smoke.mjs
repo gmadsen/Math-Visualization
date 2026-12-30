@@ -76,7 +76,8 @@ const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 //                       dropdown and pick a different option with the mouse
 //   select: sel, value  pick the option `value` of a native <select>
 //   drag: sel, by       mouse-drag from the centre of `sel` (or from the
-//                       fractional point `at` of its box) by [dx, dy] px
+//                       fractional point `at` of its box) by [dx, dy] px, or
+//                       with `to` onto the centre of another element
 //   clickAt: sel, at    mouse-click at fractional point `at` of sel's box
 //   keys: sel, press    focus `sel` and press each key in `press` in turn
 //   code: str           type `str` into the inline-code-cell textarea, Run
@@ -163,6 +164,26 @@ const PAGES = [
       { widget: 'w-mvt', click: '[data-zoom=in]', verify: mvtZoomed },
     ],
     outcomes: ['goal w-mvt#1 met'],
+  },
+  {
+    // Analysis. The two-chart figure module (js/figures/mobius-three-points.mjs):
+    // a wrong guess, its correction, moved anchors, a collision, infinity, the keyboard.
+    page: 'mobius-transformations.html',
+    check: rigidLive,
+    interact: [
+      { widget: 'w-rigid', drag: '#w-rigid-board [aria-label^="G ="]', by: [60, -60], verify: rigidState({ shown: false, says: 'your guess' }) },
+      { widget: 'w-rigid', click: '#w-rigid-check', verify: rigidState({ shown: true, says: 'Not equal' }) },
+      { widget: 'w-rigid', drag: '#w-rigid-board [aria-label^="G ="]', to: '#w-rigid-board .mv-answer', verify: rigidState({ shown: true, says: 'Equal: ' }) },
+      { widget: 'w-rigid', drag: '#w-rigid-board [aria-label^="A′ ="]', by: [30, 40], verify: rigidState({ shown: true, says: 'Not equal' }) },
+      { widget: 'w-rigid', drag: '#w-rigid-board [aria-label^="B′ ="]', to: '#w-rigid-board [aria-label^="A′ ="]', verify: rigidState({ shown: false, map: false, says: 'same point' }) },
+      { widget: 'w-rigid', keys: '#w-rigid-board [aria-label^="B′ ="]', press: Array(8).fill('ArrowRight'), verify: rigidState({ shown: true, says: 'Not equal' }) },
+      { widget: 'w-rigid', click: '#w-rigid-reset', verify: rigidState({ shown: false, G: '−1 − 2i', says: 'your guess' }) },
+      { widget: 'w-rigid', keys: '#w-rigid-board [aria-label^="G ="]', press: [...Array(20).fill('ArrowRight'), ...Array(28).fill('ArrowUp')], verify: rigidState({ shown: false, G: '1 + 0.8i' }) },
+      { widget: 'w-rigid', click: '#w-rigid-check', verify: rigidState({ shown: true, says: 'Equal: ', themes: true }) },
+      { widget: 'w-rigid', click: '#w-rigid-inf', verify: rigidState({ shown: true, G: '∞', says: 'Not equal' }) },
+    ],
+    quiz: 'mobius-three-point-rigidity',
+    outcomes: ['prediction w-rigid wrong', 'prediction w-rigid correct'],
   },
   {
     // Combinatorics & graph theory. graph-edit-2d engine (click empty space
@@ -398,7 +419,11 @@ async function mvtX(w) {
 }
 // Labels and tick numbers of the w-mvt board that leave it or overlap one another.
 async function mvtLabelProblems(w) {
-  return w.evaluate((el) => {
+  return boardLabelProblems(w, ['a', 'b', 'slope at x', 'average slope']);
+}
+// The same for any figure module's board; `wanted` labels must be there.
+async function boardLabelProblems(w, wanted = []) {
+  return w.evaluate((el, wants) => {
     const host = el.querySelector('.mv-board');
     const hb = host.getBoundingClientRect();
     const texts = [...host.querySelectorAll('.JXGtext')].filter((t) => t.getClientRects().length && getComputedStyle(t).visibility !== 'hidden')
@@ -415,9 +440,9 @@ async function mvtLabelProblems(w) {
       }
     }
     const named = texts.map((t) => t.text);
-    for (const want of ['a', 'b', 'slope at x', 'average slope']) if (!named.includes(want)) out.push(`label "${want}" missing`);
+    for (const want of wants) if (!named.includes(want)) out.push(`label "${want}" missing`);
     return out;
-  });
+  }, wanted);
 }
 // `from`: the slider value captured before the step went up / changed; `x`:
 // where x must now be; `fn`: the function now chosen; `found`: how many
@@ -449,6 +474,31 @@ function mvtState({ from, x, fn, found, says, themes } = {}) {
       }
     }
     assert(!problems.length, `w-mvt labels: ${problems.join('; ')}`);
+  };
+}
+// w-rigid: the live figure with both grids drawn and D′ withheld.
+async function rigidLive(page) {
+  const w = page.locator('#w-rigid');
+  assert((await w.getAttribute('data-figure-state')) === 'live', 'w-rigid is not live: the figure module did not start');
+  assert(await w.locator('#w-rigid-check').isDisabled(), 'w-rigid offers to check a guess before one is made');
+  await rigidState({ shown: false, G: '−1 − 2i' })(w);
+}
+// `shown`: whether D′ is drawn; `map`: whether the image grid is; `G`: where
+// the guess is; `says`: what the readout must say; `themes`: also check the labels in the other themes.
+function rigidState({ shown, map = true, G, says, themes } = {}) {
+  return async (w) => {
+    const drawn = (await w.locator('.mv-board .mv-label').evaluateAll((ls) => ls.filter((l) => l.getClientRects().length && getComputedStyle(l).visibility !== 'hidden').map((l) => l.textContent)));
+    assert(drawn.some((t) => t.includes('D′')) === shown, `w-rigid: D′ is ${shown ? 'not ' : ''}drawn (${drawn})`);
+    const grid = await w.locator('.mv-board .mv-grid-re').evaluateAll((ps) => ps.map((p) => (p.getAttribute('d') || '').length > 0));
+    assert(grid.length === 2 && grid[0] && grid[1] === map, `w-rigid: grids drawn: ${grid}`);
+    const readout = await w.locator('#w-rigid-out').textContent();
+    if (says) assert(readout.includes(says), `w-rigid: the readout does not say "${says}": ${readout.slice(0, 160)}`);
+    if (G) { const at = await w.locator('[aria-label^="G ="]').getAttribute('aria-label'); assert(at.startsWith(`G = ${G}.`), `w-rigid: ${at}, expected G = ${G}`); }
+    for (const theme of themes ? ['light', 'contrast', 'dark'] : ['dark']) {
+      if (themes) await w.evaluate((_, m) => { if (m === 'dark') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', m); }, theme);
+      const problems = await boardLabelProblems(w);
+      assert(!problems.length, `w-rigid labels (${theme}): ${problems.join('; ')}`);
+    }
   };
 }
 function litCells(n) {
@@ -1317,7 +1367,8 @@ async function interact(page, step) {
     what = `select ${step.select} = ${step.value}`;
   } else if (step.drag) {
     const from = await boxPoint(widget.locator(step.drag).first(), step.at);
-    const [dx, dy] = step.by;
+    const onto = step.to && await boxPoint(widget.locator(step.to).first());
+    const [dx, dy] = onto ? [onto.x - from.x, onto.y - from.y] : step.by;
     await page.mouse.move(from.x, from.y);
     await page.mouse.down();
     for (let i = 1; i <= 12; i++) await page.mouse.move(from.x + (dx * i) / 12, from.y + (dy * i) / 12);

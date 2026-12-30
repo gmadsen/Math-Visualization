@@ -98,14 +98,17 @@
           "explain": "$\\pi_1(\\mathbb{R}^2)=0$, the trivial group, so its rank is $0$."
         },
         {
-          "type": "complex",
-          "q": "Compute $e^{2\\pi i}$.",
-          "answer": [
-            1,
-            0
+          "type": "mcq",
+          "q": "Let $X\\subset\\mathbb{R}^2$ be the union of two disjoint closed discs. Is $X$ simply connected?",
+          "choices": [
+            "Yes: every loop in $X$ contracts to a point",
+            "Yes: each disc is contractible",
+            "No: a loop around both discs cannot be contracted",
+            "No: $X$ is not path-connected"
           ],
-          "tol": 0.000001,
-          "explain": "A full turn on the unit circle lands back at $1$: $e^{2\\pi i}=1+0i$."
+          "answer": 3,
+          "hint": "The definition has two conditions. Check each one.",
+          "explain": "Simply connected means path-connected <em>and</em> every loop contracts. A loop in $X$ stays in one disc, so it does contract, but no path in $X$ joins one disc to the other, so the first condition fails. A loop drawn around both discs leaves $X$, so it is not a loop in $X$ at all."
         }
       ],
       "hard": [
@@ -166,14 +169,12 @@
           "explain": "The winding number itself is the class in $\\mathbb{Z}$."
         },
         {
-          "type": "complex",
-          "q": "Compute $(e^{i\\pi/3})^3$ as $a+bi$.",
-          "answer": [
-            -1,
-            0
-          ],
+          "type": "numeric",
+          "q": "Loops $\\alpha$ and $\\beta$ on $S^1$, with the same basepoint, wind $2$ and $-5$ times. Which integer represents $[\\alpha]\\,[\\beta]^{-1}[\\alpha]$ in $\\pi_1(S^1)\\cong\\mathbb{Z}$?",
+          "answer": 9,
           "tol": 0.000001,
-          "explain": "$(e^{i\\pi/3})^3=e^{i\\pi}=-1$."
+          "hint": "Concatenating loops adds winding numbers. What does reversing a loop do?",
+          "explain": "Under $\\pi_1(S^1)\\cong\\mathbb{Z}$, concatenation becomes addition and the reversed loop $\\beta^{-1}$ has winding number $-(-5)=5$. The product is $2+5+2=9$."
         }
       ],
       "hard": [
@@ -346,20 +347,18 @@
         },
         {
           "type": "numeric",
-          "q": "Using reduced homology ranks for a torus $T^2$ ($\\beta_0,\\beta_1,\\beta_2)=(1,2,1)$, compute $\\chi(T^2)=\\beta_0-\\beta_1+\\beta_2$.",
+          "q": "Using the homology ranks of a torus $T^2$ ($\\beta_0,\\beta_1,\\beta_2)=(1,2,1)$, compute $\\chi(T^2)=\\beta_0-\\beta_1+\\beta_2$.",
           "answer": 0,
           "tol": 0.000001,
           "explain": "$\\chi(T^2)=1-2+1=0$."
         },
         {
-          "type": "complex",
-          "q": "Compute $\\dfrac{1+i}{1-i}$ as $a+bi$.",
-          "answer": [
-            0,
-            1
-          ],
+          "type": "numeric",
+          "q": "Let $K$ be the simplicial complex made of the $4$ vertices and $6$ edges of a tetrahedron together with just one of its triangular faces. What is the rank of $H_1(K)$?",
+          "answer": 2,
           "tol": 0.000001,
-          "explain": "Multiply numerator/denominator by $1+i$: $\\frac{(1+i)^2}{1+1}=\\frac{1+2i-1}{2}=i$."
+          "hint": "$H_1=\\ker\\partial_1/\\operatorname{im}\\partial_2$. Find the rank of the cycles first, then of the boundaries.",
+          "explain": "$K$ is connected, so $\\partial_1\\colon\\mathbb{Z}^6\\to\\mathbb{Z}^4$ has rank $4-1=3$ and the cycles $\\ker\\partial_1$ have rank $6-3=3$. The one triangle has nonzero boundary, so $\\operatorname{im}\\partial_2$ has rank $1$. Hence $H_1(K)$ has rank $3-1=2$: filling in a face kills one of the three independent loops."
         }
       ],
       "hard": [
