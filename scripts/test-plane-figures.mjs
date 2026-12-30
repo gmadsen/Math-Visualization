@@ -3,7 +3,10 @@
 // ABOUTME: a browser: the arithmetic, the layouts, pixels and points of a plane, and every figure's opening picture.
 
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { topicSlugs } from './lib/site-files.mjs';
 import { WIDE, box, div, fmt, layout, mul, narrowHeight, num, record, rich } from '../js/figures/plane-scene.mjs';
 import { FIGURES as COMPLEX } from '../js/figures/complex-planes-scene.mjs';
 import { FIGURES as PDE, boxHeat, erfc, slopes, twoHumps } from '../js/figures/pde-planes-scene.mjs';
@@ -146,4 +149,36 @@ for (const [page, figures] of Object.entries(PAGES)) {
       }
     });
   }
+}
+
+// A reader reaches many states that no goal asks for. Walk through them with the page's own controls, and read every line of text.
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
+const seeded = (seed) => () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+/** Stand-ins for the controls in a widget's HTML: rows of buttons, sliders, and any other element. */
+function controlsOf(html = '') {
+  const found = new Map(), acts = [], plain = () => ({ textContent: '', innerHTML: '', addEventListener() {}, setAttribute() {}, querySelectorAll: () => [], classList: { toggle() {} } });
+  for (const [, id, inner] of html.matchAll(/<div class="row"[^>]*? id="([^"]+)"[^>]*>(.*?)<\/div>/g)) {
+    const buttons = [...inner.matchAll(/data-v="([^"]*)"/g)].map(([, v]) => { const b = { ...plain(), dataset: { v }, addEventListener: (_, f) => { acts.push(() => f({ currentTarget: b, target: b })); } }; return b; });
+    found.set(id, { ...plain(), querySelectorAll: () => buttons });
+  }
+  for (const [tag, id] of html.matchAll(/<input id="([^"]+)"[^>]*>/g)) {
+    const at = (name) => +tag.match(new RegExp(` ${name}="([^"]*)"`))[1], input = { ...plain(), value: String(at('value')), addEventListener: (_, f) => { acts.push((r) => { input.value = String(at('min') + Math.round(r() * (at('max') - at('min')))); f({ target: input }); }); } };
+    found.set(id, input);
+  }
+  return { acts, control(id) { if (!found.has(id)) found.set(id, plain()); return found.get(id); } };
+}
+const widgets = topicSlugs(ROOT).flatMap((slug) => JSON.parse(readFileSync(new URL(`../content/${slug}.json`, import.meta.url), 'utf8')).sections.flatMap((s) => s.blocks)).filter((b) => b.type === 'widget' && PAGES[b.slug]);
+
+for (const { slug, params } of widgets) {
+  test(`${params.widgetId}: every line of text fits a narrow board, whatever the reader does`, () => {
+    const { acts, control } = controlsOf(params.controls), r = seeded(7); let targets = [], show = () => {};
+    const drawn = record(PAGES[slug][params.figure].draw, { changed() {}, control, goals: (o) => { targets = o.targets; show = () => o.onSelect?.(); return { update() {} }; } });
+    const wide = new Set();
+    for (let n = 0; n < 250; n++) {
+      const moves = [...acts, ...targets.filter((t) => t.setup).map((t) => () => { t.setup(); show(); }), ...drawn.taps.map((t) => () => t.onTap()), ...[...drawn.handles.values()].flatMap((h) => [[1, 0], [-1, 0], [0, 1], [0, -1]].map((d) => () => h.by(d)))];
+      if (moves.length) moves[Math.floor(r() * moves.length)](r);
+      for (const t of layout(drawn, 330).scene.captions) { const w = 0.52 * t.size * t.text.replace(/[_^{}]/g, '').length, x = t.left ?? t.cx - w / 2; if (x < -4 || x + w > 336) wide.add(t.text); }
+    }
+    assert.deepEqual([...wide], []);
+  });
 }
