@@ -1,0 +1,376 @@
+{
+  "topic": "fluid-dynamics",
+  "title": "Fluid Dynamics",
+  "hero": "<section class=\"hero\">\n  <h1>Fluid dynamics: how water moves</h1>\n  <p class=\"sub\">Newton's law for a drop of water gives the Navier–Stokes equations. This page asks what they say about paths and dye, about vortices that carry each other, and about honey in a pipe. Then it asks why nobody could show for so long that a smooth flow stays smooth, although in the plane it is a theorem.</p>\n</section>",
+  "sections": [
+    {
+      "id": "flow",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"flow\">\n<h2>1. Two ways to watch a flow</h2>\n<p>Stand on a bridge and look down at a river. You can keep your eyes on one place and ask how fast the water passes there. Or you can follow a leaf with your eyes. How are the two views connected?</p>\n<p>The first view gives the <strong>velocity field</strong> $u(x,t)$: for every place $x$ and time $t$ the velocity of the fluid there. The second view gives <strong>paths</strong>. The path $X(t)$ of a particle satisfies $\\dot X(t)=u(X(t),t)$, so it is a <a href=\"./smooth-manifolds.html#flows\">flow line</a> of the field.</p>\n<p>How fast does the velocity of the leaf change? By the chain rule</p>\n<p style=\"text-align:center\">$\\dfrac{d}{dt}\\,u(X(t),t)=\\dfrac{\\partial u}{\\partial t}+(u\\cdot\\nabla)u.$</p>\n<p>The right side is written $\\dfrac{Du}{Dt}$ and called the <strong>material derivative</strong>. The second term matters even if nothing changes on the bridge. Where a river becomes narrow, the water at each place always has the same velocity, but a leaf that drifts in gets faster.</p>\n<p>Now let the field change with time. In the figure the fluid moves to the right with speed $1$, and a crosswind blows it up and down: $u=(1,\\,A\\cos t)$, the same at all places. A particle leaves the point $0$ on the left at time $0$. Dye flows out there all the time.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "fluid-charts",
+          "params": {
+            "widgetId": "w-lines",
+            "mode": "lines",
+            "title": "Streamlines, a path and a line of dye",
+            "hint": "drag the particle to move time; change the crosswind; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>So there are three kinds of lines, and in a flow that changes they differ.</p>\n<ul>\n<li>A <strong>streamline</strong> follows the arrows of one moment.</li>\n<li>A <strong>path</strong> is the way of one particle through all moments.</li>\n<li>A <strong>dye line</strong> joins, at one moment, all particles that have passed the same point.</li>\n</ul>\n<p>Smoke in a wind tunnel shows dye lines. Whoever reads them as streamlines is sure to be right only if the flow does not change with time.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./smooth-manifolds.html#flows\">Integral curves and flows</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./fluid-dynamics.html#equations\">Fluid Dynamics</a> · The Navier–Stokes equations</div>\n    <div><a href=\"./fluid-dynamics.html#vorticity\">Fluid Dynamics</a> · Vorticity and circulation</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "fd-flow",
+          "html": "<div class=\"quiz\" data-concept=\"fd-flow\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "vorticity",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"vorticity\">\n<h2>2. Turning without going round</h2>\n<p>Drop a small paddle wheel into the water. It is carried along. Does it also turn?</p>\n<p>Near a point the velocity is given by its matrix of derivatives, $u(x+h)\\approx u(x)+\\nabla u(x)\\,h$. A matrix is the sum of a symmetric and an antisymmetric part. The symmetric part stretches a small ball of fluid along three axes. The antisymmetric part turns it. In the plane this turning is given by one number, the <strong>vorticity</strong></p>\n<p style=\"text-align:center\">$\\omega=\\dfrac{\\partial u_2}{\\partial x}-\\dfrac{\\partial u_1}{\\partial y},$</p>\n<p>and the small wheel turns with the angular speed $\\frac12\\omega$. In space the vorticity is a vector, $\\omega=\\nabla\\times u$, along the axis of the turning.</p>\n<table class=\"plain\">\n<thead><tr><th>flow</th><th>velocity</th><th>vorticity</th><th>what the wheel does</th></tr></thead>\n<tbody>\n<tr><td>a turning plate</td><td>$(-y,\\,x)$</td><td>$2$</td><td>goes round and turns</td></tr>\n<tr><td>a shear</td><td>$(y,\\,0)$</td><td>$-1$</td><td>goes straight and turns</td></tr>\n<tr><td>a vortex</td><td>$\\dfrac{(-y,\\,x)}{x^2+y^2}$</td><td>$0$ outside the centre</td><td>goes round and does not turn</td></tr>\n</tbody>\n</table>\n<p>The trace of $\\nabla u$ is the <strong>divergence</strong> $\\nabla\\cdot u$. It says how fast a small volume grows. Water can hardly be compressed, so for water we take $\\nabla\\cdot u=0$. Such a flow is called <strong>incompressible</strong>.</p>\n<p>To measure rotation on a larger scale, add up the velocity along a closed loop:</p>\n<p style=\"text-align:center\">$\\Gamma=\\displaystyle\\oint_Cu\\cdot dl.$</p>\n<p>This is the <strong>circulation</strong> of the loop. In the figure all vorticity sits in three points of strength $2$, $1$ and $-3$. A vortex of strength $\\Gamma$ gives the velocity $\\frac{\\Gamma}{2\\pi r}$ at distance $r$, at a right angle to the line from the vortex.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "fluid-charts",
+          "params": {
+            "widgetId": "w-loop",
+            "mode": "loop",
+            "title": "Catch the circulation",
+            "hint": "drag the loop by its centre; change its radius; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>What you found is <a href=\"./differential-forms.html#deRham\">Stokes' theorem</a>. The circulation of a loop is the integral of the vorticity over a surface that the loop bounds:</p>\n<p style=\"text-align:center\">$\\displaystyle\\oint_{\\partial S}u\\cdot dl=\\int_S\\omega\\cdot n\\,dS.$</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./differential-forms.html#deRham\">Stokes theorem and de Rham cohomology</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./fluid-dynamics.html#circulation\">Fluid Dynamics</a> · Kelvin's circulation theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "fd-vorticity",
+          "html": "<div class=\"quiz\" data-concept=\"fd-vorticity\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "equations",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"equations\">\n<h2>3. Newton for a drop of fluid</h2>\n<p>What makes the fluid change its velocity? Take a small drop of volume $V$ and density $\\rho$. Its mass is $\\rho V$, and its acceleration is $\\frac{Du}{Dt}$. Three forces act on it.</p>\n<ul>\n<li><em>Pressure.</em> The fluid around it pushes from all sides. If the pressure $p$ is the same everywhere, the pushes cancel. Otherwise the drop is pushed towards lower pressure, with the force $-\\nabla p\\,V$.</li>\n<li><em>Friction.</em> The fluid around it drags it along. If it moves faster than the average around it, it is held back. The Laplace operator compares a value with the average around it, and the force is $\\mu\\,\\Delta u\\,V$. The number $\\mu\\ge0$ is the <strong>viscosity</strong>.</li>\n<li><em>Outside forces</em> such as gravity, $\\rho f\\,V$.</li>\n</ul>\n<p>Divide by $\\rho V$ and write $\\nu=\\frac\\mu\\rho$.</p>\n<div class=\"note\"><strong>The Navier–Stokes equations</strong> for an incompressible fluid of constant density:\n$$\\frac{\\partial u}{\\partial t}+(u\\cdot\\nabla)u=-\\frac1\\rho\\nabla p+\\nu\\,\\Delta u+f,\\qquad\\nabla\\cdot u=0.$$\nFor $\\nu=0$ they are the <strong>Euler equations</strong> of an ideal fluid.</div>\n<p>In space these are four equations for four unknown functions, $u_1,u_2,u_3$ and $p$. There is no equation for the change of $p$. The pressure has another task: it takes at each moment the values that keep the fluid incompressible. If $\\nabla\\cdot f=0$, take the divergence of the first equation. Then $\\Delta p=-\\rho\\sum_{i,j}\\frac{\\partial u_i}{\\partial x_j}\\frac{\\partial u_j}{\\partial x_i}$, a <a href=\"./partial-differential-equations.html#laplace\">Poisson equation</a>. So the pressure at one place depends on the velocity everywhere.</p>\n<h3>Fast and thin</h3>\n<p>Let the flow be steady, that is, unchanged in time, with $\\nu=0$ and $f=0$. Multiply the equation by $u$. Since $u\\cdot(u\\cdot\\nabla)u=u\\cdot\\nabla\\frac{|u|^2}2$, we get</p>\n<p style=\"text-align:center\">$u\\cdot\\nabla\\Big(\\tfrac12|u|^2+\\dfrac p\\rho\\Big)=0.$</p>\n<div class=\"note\"><strong>Bernoulli's law.</strong> In a steady flow of an ideal fluid without outside forces, $\\tfrac12\\rho|u|^2+p$ is constant along every streamline.</div>\n<p>So where the fluid is fast, the pressure is low. An example: water flows with $1$ metre per second through a pipe of diameter $4$ cm, which then narrows to $2$ cm. The area is four times smaller, so the speed is $4$ metres per second. The pressure falls by $\\frac12\\cdot1000\\cdot(4^2-1^2)=7500$ pascal, about $7\\%$ of the pressure of the air. Many instruments measure the speed of a flow in this way.</p>\n<p>The law compares points on <em>one</em> streamline. It does not say that every fast stream has a lower pressure than the air at rest beside it.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./partial-differential-equations.html#laplace\">Laplace equation and the Dirichlet problem</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./fluid-dynamics.html#energy\">Fluid Dynamics</a> · Energy, weak solutions and scaling</div>\n    <div><a href=\"./fluid-dynamics.html#circulation\">Fluid Dynamics</a> · Kelvin's circulation theorem</div>\n    <div><a href=\"./fluid-dynamics.html#viscosity\">Fluid Dynamics</a> · Viscosity and the Reynolds number</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "fd-equations",
+          "html": "<div class=\"quiz\" data-concept=\"fd-equations\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "circulation",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"circulation\">\n<h2>4. A loop that remembers</h2>\n<p>Mark a closed loop of particles in an ideal fluid and let it drift. The loop will be bent and stretched in a complicated way. One number stays the same.</p>\n<div class=\"note\"><strong>Kelvin's theorem.</strong> Let $u$ be a smooth solution of the Euler equations with $f=0$. If the loop $C(t)$ moves with the fluid, its circulation $\\Gamma=\\displaystyle\\oint_{C(t)}u\\cdot dl$ does not change.</div>\n<p>In the proof the loop at time $t$ is the curve $s\\mapsto\\gamma(s,t)$ with $0\\le s\\le1$, and $\\gamma_s$ is its derivative with respect to $s$. The first step is given. Choose the next three yourself.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "proof-scrubber",
+          "params": {
+            "widgetId": "w-kelvin",
+            "title": "Why the circulation does not change",
+            "hint": "step through; in steps 2 to 4, choose each move before it is shown",
+            "viewBox": "20 16 300 154",
+            "steps": [
+              {
+                "title": "Let the loop drift",
+                "body": "The loop moves with the fluid: $\\frac{\\partial}{\\partial t}\\gamma(s,t)=u(\\gamma(s,t),t)$. Its circulation is $\\Gamma=\\int_0^1u(\\gamma,t)\\cdot\\gamma_s\\,ds$, an integral over a fixed interval.",
+                "svgInner": "<path d=\"M52 96 C48 52 96 34 124 52 C150 68 142 116 108 126 C80 134 56 126 52 96 Z\" fill=\"var(--tint-blue)\" stroke=\"var(--blue)\" stroke-width=\"2.4\"/><path d=\"M176 84 C186 40 246 30 276 58 C300 82 268 108 246 122 C222 138 170 124 176 84 Z\" fill=\"var(--tint-blue)\" stroke=\"var(--blue)\" stroke-width=\"2.4\"/><line x1=\"124\" y1=\"52\" x2=\"276\" y2=\"58\" stroke=\"var(--yellow)\" stroke-width=\"2.4\"/><path d=\"M267.2 52.6L276 58L266.8 62.6\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2.4\"/><line x1=\"108\" y1=\"126\" x2=\"246\" y2=\"122\" stroke=\"var(--yellow)\" stroke-width=\"2.4\"/><path d=\"M236.9 117.3L246 122L237.1 127.3\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2.4\"/><text x=\"84\" y=\"92\" font-size=\"13\" font-style=\"italic\">C(t)</text><text x=\"214\" y=\"88\" font-size=\"13\" font-style=\"italic\">C(t′)</text><text x=\"170\" y=\"162\" font-size=\"13\" text-anchor=\"middle\">every point of the loop moves with the fluid</text>"
+              },
+              {
+                "title": "Differentiate",
+                "body": "$\\dfrac{d\\Gamma}{dt}=\\displaystyle\\int_0^1\\frac{Du}{Dt}\\cdot\\gamma_s\\,ds+\\int_0^1u\\cdot\\frac{\\partial}{\\partial s}\\big[u(\\gamma,t)\\big]\\,ds.$ In the second integral the derivatives in $t$ and $s$ have changed places.",
+                "svgInner": "<path d=\"M52 96 C48 52 96 34 124 52 C150 68 142 116 108 126 C80 134 56 126 52 96 Z\" fill=\"var(--tint-blue)\" stroke=\"var(--blue)\" stroke-width=\"2.4\"/><line x1=\"124\" y1=\"52\" x2=\"158\" y2=\"30\" stroke=\"var(--yellow)\" stroke-width=\"2.4\"/><path d=\"M147.7 30.7L158 30L153.2 39.1\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2.4\"/><line x1=\"124\" y1=\"52\" x2=\"146\" y2=\"78\" stroke=\"var(--green)\" stroke-width=\"2.4\"/><path d=\"M144.0 67.9L146 78L136.4 74.4\" fill=\"none\" stroke=\"var(--green)\" stroke-width=\"2.4\"/><text x=\"162\" y=\"30\" font-size=\"13\" font-style=\"italic\">u</text><text x=\"150\" y=\"90\" font-size=\"13\" font-style=\"italic\">γₛ</text><text x=\"84\" y=\"96\" font-size=\"13\" font-style=\"italic\">C(t)</text><text x=\"170\" y=\"162\" font-size=\"13\" text-anchor=\"middle\">u and the direction γₛ of the loop both change</text>",
+                "ask": {
+                  "prompt": "Both factors of $u(\\gamma,t)\\cdot\\gamma_s$ depend on $t$. What is the derivative of the first one, $u(\\gamma(s,t),t)$, for a fixed $s$?",
+                  "options": [
+                    "$\\dfrac{Du}{Dt}$",
+                    "$\\dfrac{\\partial u}{\\partial t}$",
+                    "$0$"
+                  ],
+                  "answer": 0,
+                  "why": "The point $\\gamma(s,t)$ moves with the fluid. So this is the acceleration of a particle, not the change at a fixed place."
+                }
+              },
+              {
+                "title": "The second integral",
+                "body": "$u\\cdot\\dfrac{\\partial u}{\\partial s}=\\dfrac{\\partial}{\\partial s}\\,\\tfrac12|u|^2$. The loop is closed, so its integral is the end value minus the equal starting value, that is, $0$.",
+                "svgInner": "<path d=\"M52 96 C48 52 96 34 124 52 C150 68 142 116 108 126 C80 134 56 126 52 96 Z\" fill=\"var(--tint-blue)\" stroke=\"var(--blue)\" stroke-width=\"2.4\"/><line x1=\"52\" y1=\"96\" x2=\"50\" y2=\"78\" stroke=\"var(--blue)\" stroke-width=\"2.4\"/><path d=\"M46.0 87.5L50 78L56.0 86.4\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"2.4\"/><circle cx=\"124\" cy=\"52\" r=\"5\" fill=\"var(--green)\"/><text x=\"132\" y=\"48\" font-size=\"13\" font-style=\"italic\">start = end</text><text x=\"84\" y=\"96\" font-size=\"13\" font-style=\"italic\">C(t)</text><text x=\"170\" y=\"162\" font-size=\"13\" text-anchor=\"middle\">once round the loop and back to the same value</text>",
+                "ask": {
+                  "prompt": "Why is $\\int_0^1u\\cdot\\frac{\\partial}{\\partial s}[u(\\gamma,t)]\\,ds$ equal to $0$?",
+                  "options": [
+                    "because $u$ is at a right angle to the loop",
+                    "because the fluid is incompressible",
+                    "because it is the integral of a derivative around a closed loop"
+                  ],
+                  "answer": 2,
+                  "why": "$u\\cdot u_s$ is the derivative of $\\frac12|u|^2$, and after one round this function has its old value."
+                }
+              },
+              {
+                "title": "The first integral",
+                "body": "For an ideal fluid $\\frac{Du}{Dt}=-\\frac1\\rho\\nabla p$. And $\\nabla p\\cdot\\gamma_s=\\frac{\\partial}{\\partial s}p(\\gamma,t)$. So this integral is $0$ for the same reason.",
+                "svgInner": "<path d=\"M52 96 C48 52 96 34 124 52 C150 68 142 116 108 126 C80 134 56 126 52 96 Z\" fill=\"var(--tint-blue)\" stroke=\"var(--blue)\" stroke-width=\"2.4\"/><line x1=\"52\" y1=\"96\" x2=\"50\" y2=\"78\" stroke=\"var(--blue)\" stroke-width=\"2.4\"/><path d=\"M46.0 87.5L50 78L56.0 86.4\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"2.4\"/><circle cx=\"124\" cy=\"52\" r=\"5\" fill=\"var(--green)\"/><text x=\"132\" y=\"48\" font-size=\"13\" font-style=\"italic\">start = end</text><text x=\"84\" y=\"96\" font-size=\"13\" font-style=\"italic\">C(t)</text><text x=\"170\" y=\"162\" font-size=\"13\" text-anchor=\"middle\">once round the loop and back to the same value</text>",
+                "ask": {
+                  "prompt": "Now $\\int_0^1\\frac{Du}{Dt}\\cdot\\gamma_s\\,ds$. What do we put in for $\\frac{Du}{Dt}$?",
+                  "options": [
+                    "$0$, because the speed of a particle is constant",
+                    "$-\\frac1\\rho\\nabla p$, because there is no friction and no outside force",
+                    "$\\nu\\,\\Delta u$, because the pressure cancels"
+                  ],
+                  "answer": 1,
+                  "why": "This is the Euler equation. A gradient has no circulation, so pressure cannot make a loop turn."
+                }
+              },
+              {
+                "title": "The result",
+                "body": "$\\dfrac{d\\Gamma}{dt}=0$. $\\ \\blacksquare$",
+                "svgInner": "<path d=\"M52 96 C48 52 96 34 124 52 C150 68 142 116 108 126 C80 134 56 126 52 96 Z\" fill=\"var(--tint-blue)\" stroke=\"var(--blue)\" stroke-width=\"2.4\"/><path d=\"M176 84 C186 40 246 30 276 58 C300 82 268 108 246 122 C222 138 170 124 176 84 Z\" fill=\"var(--tint-blue)\" stroke=\"var(--blue)\" stroke-width=\"2.4\"/><text x=\"76\" y=\"92\" font-size=\"13\" font-style=\"italic\">Γ</text><text x=\"218\" y=\"88\" font-size=\"13\" font-style=\"italic\">Γ</text><text x=\"150\" y=\"92\" font-size=\"18\" text-anchor=\"middle\">=</text><text x=\"170\" y=\"162\" font-size=\"13\" text-anchor=\"middle\">the loop changes its shape, not its circulation</text>"
+              }
+            ]
+          }
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-kelvin"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The proof also shows what can change the circulation. A viscous fluid has the additional term $\\nu\\oint\\Delta u\\cdot dl$, and an outside force adds $\\oint f\\cdot dl$. This is $0$ for gravity, which is a gradient.</p>\n<p>Let the loop be very small. Then the circulation is the vorticity through it times its area. In the plane an incompressible flow keeps areas. So <em>in the plane, every particle of an ideal fluid keeps its vorticity for ever</em>. A flow that begins without vorticity never gets any, if it stays smooth.</p>\n<p>In space a small loop can become smaller or larger, and the vorticity through it then grows or falls. Section 7 returns to this.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "fd-circulation",
+          "html": "<div class=\"quiz\" data-concept=\"fd-circulation\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./fluid-dynamics.html#vortices\">Fluid Dynamics</a> · Point vortices</div>\n    <div><a href=\"./fluid-dynamics.html#stretching\">Fluid Dynamics</a> · Vortex stretching</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "vortices",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"vortices\">\n<h2>5. Vortices that carry each other</h2>\n<p>In the plane the vorticity is carried along by an ideal fluid. Suppose that it is concentrated in a few points. Then we need to follow only these points. This idea of Helmholtz (1858) turns a partial differential equation into a few ordinary ones.</p>\n<p>A vortex of strength $\\Gamma_1$ gives the velocity $\\frac{\\Gamma_1}{2\\pi d}$ at distance $d$, at a right angle to the line between them. It does not move itself. So two vortices push only each other.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "fluid-charts",
+          "params": {
+            "widgetId": "w-pair",
+            "mode": "pair",
+            "title": "Two vortices",
+            "hint": "drag vortex 2; change its strength; vortex 1 has strength 1; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>For $n$ vortices at $(x_i,y_i)$ let $r_{ij}$ be the distance between two of them, and put</p>\n<p style=\"text-align:center\">$H=-\\dfrac1{2\\pi}\\displaystyle\\sum_{i\\lt j}\\Gamma_i\\Gamma_j\\ln r_{ij}.$</p>\n<div class=\"note\"><strong>Kirchhoff's equations.</strong> $\\ \\Gamma_i\\,\\dot x_i=\\dfrac{\\partial H}{\\partial y_i},\\qquad\\Gamma_i\\,\\dot y_i=-\\dfrac{\\partial H}{\\partial x_i}.$</div>\n<p>These are <a href=\"./hamiltonians-classical-mechanics.html#hamilton-eq\">Hamilton's equations</a>, and here the two coordinates in the plane play the parts of position and momentum. So $H$ stays constant. It does not change if all vortices are shifted or turned together, and this gives three more conserved quantities: $\\sum\\Gamma_ix_i$, $\\ \\sum\\Gamma_iy_i$ and $\\sum\\Gamma_i(x_i^2+y_i^2)$. If the sum of the strengths is not $0$, the first two say that the centre stays where it is.</p>\n<p>This is enough to solve the motion of three vortices. Four vortices in the plane can move chaotically.</p>\n<p>A pair with strengths $\\Gamma$ and $-\\Gamma$ travels straight on with the speed $\\frac{|\\Gamma|}{2\\pi d}$. You can see something like it when you pull a spoon through a cup of coffee. The nearer the two are, the faster they go.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./hamiltonians-classical-mechanics.html#hamilton-eq\">Hamilton's equations</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "fd-vortices",
+          "html": "<div class=\"quiz\" data-concept=\"fd-vortices\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "viscosity",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"viscosity\">\n<h2>6. Friction</h2>\n<p>Honey in a pipe moves slowly, and at the wall it does not move at all. This is the boundary condition for a viscous fluid: at a wall at rest $u=0$.</p>\n<p>Let a fluid flow steadily through a round pipe of radius $R$, along the axis everywhere. Let the pressure fall by $G$ per unit of length. Then the term $(u\\cdot\\nabla)u$ is $0$, because along the direction of motion nothing changes. What remains is $\\mu\\,\\Delta u=-G$, and the solution that is $0$ at the wall is</p>\n<p style=\"text-align:center\">$u(r)=\\dfrac{G}{4\\mu}\\,(R^2-r^2).$</p>\n<p>In the figure $G=4$. The dashed curve is the flow at the start.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "fluid-charts",
+          "params": {
+            "widgetId": "w-pipe",
+            "mode": "pipe",
+            "title": "A pipe with a sticky wall",
+            "hint": "drag R to change the radius; change the viscosity; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"note\"><strong>Hagen–Poiseuille law.</strong> The volume that passes per second is $\\ Q=\\dfrac{\\pi\\,G\\,R^4}{8\\mu}.$</div>\n<p>The fourth power has consequences. If the radius of a pipe shrinks by $10\\%$, the flow falls by $34\\%$, since $0.9^4\\approx0.66$.</p>\n<h3>One number for all sizes</h3>\n<p>Can a small model show how a large ship or plane behaves? Measure lengths in units of a typical length $L$, velocities in units of a typical speed $U$, time in units of $\\frac LU$ and pressure in units of $\\rho U^2$. Without outside forces the equations become</p>\n<p style=\"text-align:center\">$\\dfrac{\\partial u}{\\partial t}+(u\\cdot\\nabla)u=-\\nabla p+\\dfrac1{\\mathrm{Re}}\\,\\Delta u,\\qquad\\nabla\\cdot u=0,\\qquad\\mathrm{Re}=\\dfrac{UL}\\nu.$</p>\n<p>Only one number is left, the <strong>Reynolds number</strong>. Two flows of the same shape, with the same start and the same $\\mathrm{Re}$, are the same flow in different units. A model of a car at a fifth of its size, in the same air, must face a wind five times as fast.</p>\n<p>The number compares the term $(u\\cdot\\nabla)u$ with friction. For a swimmer in water, $\\nu\\approx10^{-6}$ square metres per second, $\\mathrm{Re}$ is about $2\\cdot10^6$. For a bacterium it is about $3\\cdot10^{-5}$: when it stops swimming, it stands still at once. In 1883 Reynolds saw that the smooth flow in a pipe breaks up into eddies when his number, with the mean speed and the diameter of the pipe, is above a few thousand.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "fd-viscosity",
+          "html": "<div class=\"quiz\" data-concept=\"fd-viscosity\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./fluid-dynamics.html#stretching\">Fluid Dynamics</a> · Vortex stretching</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "stretching",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"stretching\">\n<h2>7. Why space is harder than the plane</h2>\n<p>Take the curl of the Navier–Stokes equations with $f=0$. The pressure disappears, because a gradient has no curl. For $\\nabla\\cdot u=0$ one gets</p>\n<p style=\"text-align:center\">$\\dfrac{D\\omega}{Dt}=(\\omega\\cdot\\nabla)u+\\nu\\,\\Delta\\omega.$</p>\n<p>In the plane $\\omega$ points out of the plane, and $u$ does not change in that direction. So $(\\omega\\cdot\\nabla)u=0$. The vorticity is carried along and smoothed. In a plane without walls nothing makes it grow: its greatest absolute value never increases. (At a wall where the fluid sticks, friction makes new vorticity.) With this bound one can prove that a smooth start in the plane gives a smooth flow for all time.</p>\n<p>In space the first term on the right is there. If the fluid is pulled apart along the axis of a vortex, the vortex becomes thinner and turns faster, as skaters do when they pull in their arms. Is there a balance with friction? In 1948 Burgers found a flow in which it can be seen exactly. The fluid comes in from all sides with the speed $\\frac{\\alpha r}2$ and leaves along the axis with the speed $\\alpha|z|$. Around the axis it turns with the vorticity</p>\n<p style=\"text-align:center\">$\\omega(r)=\\dfrac{\\Gamma}{\\pi\\delta^2}\\,e^{-r^2/\\delta^2},\\qquad\\delta=\\sqrt{\\dfrac{4\\nu}\\alpha}.$</p>\n<p>The pull $\\alpha$ squeezes the core, the viscosity spreads it, and for the radius $\\delta$ both are equal. In the figure $\\Gamma=\\pi$. You choose $\\delta$ and $\\nu$, and the readout says how strong the pull must be.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "fluid-charts",
+          "params": {
+            "widgetId": "w-stretch",
+            "mode": "stretch",
+            "title": "A vortex held together by stretching",
+            "hint": "drag the core; change the viscosity; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>Here somebody holds the pull $\\alpha$ fixed from outside. The danger is that a flow could do it itself. More vorticity means faster motion nearby, which can stretch other vortices more strongly. Suppose that the pull on a vortex were as large as its own vorticity. Then its size $y$ would satisfy $y'=y^2$, and the solution $y(t)=\\dfrac{y_0}{1-y_0t}$ becomes infinite at the time $\\frac1{y_0}$. This is only a picture, not a proof. In a real flow the directions change, the regions get thinner, and friction gets stronger.</p>\n<p>But vorticity is the right quantity to watch.</p>\n<div class=\"note\"><strong>Beale, Kato and Majda, 1984.</strong> Let a flow of an ideal fluid in space be smooth, with finite energy, up to the time $T$, and let $M(t)$ be its greatest vorticity. If it cannot be continued smoothly beyond $T$, then $\\displaystyle\\int_0^TM(t)\\,dt=\\infty.$</div>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "fd-stretching",
+          "html": "<div class=\"quiz\" data-concept=\"fd-stretching\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./fluid-dynamics.html#question\">Fluid Dynamics</a> · The Navier–Stokes prize problem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "energy",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"energy\">\n<h2>8. What the energy can and cannot do</h2>\n<p>Multiply the Navier–Stokes equations by $u$ and integrate over all of space. Let $f=0$, and let $u$ be smooth and fall off quickly. The terms with $(u\\cdot\\nabla)u$ and $\\nabla p$ integrate to $0$, because $\\nabla\\cdot u=0$. What remains is</p>\n<p style=\"text-align:center\">$\\dfrac{d}{dt}\\displaystyle\\int\\tfrac12|u|^2\\,dx=-\\nu\\int|\\nabla u|^2\\,dx.$</p>\n<p>So the energy never grows, and friction uses it up where the velocity changes quickly. In 1934 Leray built a theory on this one fact.</p>\n<div class=\"note\"><strong>Leray, 1934.</strong> For every start $u_0$ with finite energy and $\\nabla\\cdot u_0=0$, the Navier–Stokes equations in space have a <a href=\"./partial-differential-equations.html#weak-solutions\">weak solution</a> for all times $t\\ge0$. Its energy at time $t$ plus the energy used up by friction until then is at most the energy at the start.</div>\n<p>A weak solution satisfies the equations after they are multiplied by smooth test functions and integrated by parts. It need not have derivatives in the usual sense. If the start is smooth, the solution is smooth for some time. Leray could not show that this lasts. Why is the energy not enough?</p>\n<h3>Zoom in</h3>\n<p>If $u(x,t)$ solves the equations with $f=0$, so does the zoomed flow $u_\\lambda(x,t)=\\lambda\\,u(\\lambda x,\\lambda^2t)$ for every $\\lambda>0$. For large $\\lambda$ it is the same motion on a scale $\\lambda$ times smaller, and $\\lambda$ times as fast. How does its size change? For the norm $\\|u\\|_p=\\left(\\int|u|^pdx\\right)^{1/p}$ in dimension $d$,</p>\n<p style=\"text-align:center\">$\\|u_\\lambda\\|_p=\\lambda^{\\,1-d/p}\\,\\|u\\|_p\\qquad\\text{(at corresponding times).}$</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "fluid-charts",
+          "params": {
+            "widgetId": "w-zoom",
+            "mode": "zoom",
+            "title": "Which norm notices small scales?",
+            "hint": "drag the point p; change the dimension; the grey curves are for d = 2, 3 and 4; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>In the plane the energy is the same on all scales. To put a violent motion into a small region costs as much as anywhere else, and only a limited amount is there. In space it costs less and less. The energy cannot forbid that the motion moves to smaller and smaller scales. For this reason the problem in space is called <strong>supercritical</strong>.</p>\n<p>What is known shows the same border.</p>\n<ul>\n<li>If $\\|u\\|_3$ stays bounded until the time $T$, a smooth solution stays smooth at $T$ (Escauriaza, Seregin and Šverák, 2003). The norm with $p=3$ is the critical one.</li>\n<li>If $\\|u_0\\|_3$ is small enough, compared with $\\nu$, and the start is smooth, the flow is smooth for all time (Kato, 1984).</li>\n<li>For a suitable class of weak solutions, the points $(x,t)$ at which the velocity is unbounded form a very small set. It cannot contain a curve (Caffarelli, Kohn and Nirenberg, 1982).</li>\n</ul>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./partial-differential-equations.html#weak-solutions\">Weak solutions and Galerkin approximation</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./fluid-dynamics.html#question\">Fluid Dynamics</a> · The Navier–Stokes prize problem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "fd-energy",
+          "html": "<div class=\"quiz\" data-concept=\"fd-energy\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "question",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"question\">\n<h2>9. Does a smooth flow stay smooth?</h2>\n<p>In the year 2000 the Clay Mathematics Institute put this question on its list of seven problems. In the official form there are two ways to answer it.</p>\n<div class=\"note\"><strong>The prize problem.</strong> Let $\\nu>0$. Show one of these:\n<ul>\n<li><em>Smooth.</em> For every smooth start $u_0$ with $\\nabla\\cdot u_0=0$ that falls off quickly, and with $f=0$, there is a smooth solution for all $t\\ge0$ with bounded energy.</li>\n<li><em>Breakdown.</em> There are such a start $u_0$ and a smooth force $f$ that falls off quickly, for which no smooth solution with bounded energy exists for all $t\\ge0$.</li>\n</ul>\nBoth may also be shown for flows that are periodic in space.</div>\n<p>The two are not exact opposites, because a force is allowed only in the second. In the autumn of 2026 proofs of breakdown were announced, first with a force. They are being examined. The page on the seven problems says <a href=\"./capstone-millennium-prizes-story.html#status\">where things stand</a>.</p>\n<p>What would a breakdown mean for water? Not that a glass of water explodes. The equations treat the fluid as continuous, and this is an idealization. Long before a speed becomes infinite, the equations stop describing a real fluid.</p>\n<h3>Turbulence</h3>\n<p>For a large Reynolds number a flow has eddies of many sizes, whatever the answer to the question is. In 1941 Kolmogorov proposed a picture. Energy enters at the large scale, passes from larger to smaller eddies at a rate $\\varepsilon$ per unit of mass, and is used up by friction where the eddies are small enough. The size $\\eta$ of the smallest ones can depend only on $\\nu$ and $\\varepsilon$. There is one combination of the two that is a length:</p>\n<p style=\"text-align:center\">$\\eta=\\left(\\dfrac{\\nu^3}\\varepsilon\\right)^{1/4}.$</p>\n<p>With $\\varepsilon\\approx\\frac{U^3}L$ this gives $\\frac L\\eta\\approx\\mathrm{Re}^{3/4}$. To compute such a flow in full detail one needs about $\\left(\\mathrm{Re}^{3/4}\\right)^3=\\mathrm{Re}^{9/4}$ points in space. For $\\mathrm{Re}=10^6$ these are about $3\\cdot10^{13}$. This is why engineers use models of turbulence, and not the equations alone.</p>\n<h3>What to remember</h3>\n<table class=\"plain\">\n<thead><tr><th></th><th>in the plane</th><th>in space</th></tr></thead>\n<tbody>\n<tr><td>vorticity</td><td>carried along and smoothed</td><td>also stretched</td></tr>\n<tr><td>energy under zooming in</td><td>stays the same</td><td>becomes smaller</td></tr>\n<tr><td>smooth start with $\\nu>0$, $f=0$</td><td>smooth for all time (a theorem)</td><td>smooth for some time; for all time is the prize question</td></tr>\n</tbody>\n</table>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "fd-question",
+          "html": "<div class=\"quiz\" data-concept=\"fd-question\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    }
+  ]
+}

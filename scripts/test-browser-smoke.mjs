@@ -588,6 +588,29 @@ const PAGES = [
     interact: [{ widget: 'w-omega-scrub', click: 'button >> nth=2' }],
   },
   {
+    // Mathematical physics. The figure module js/figures/fluid-charts.mjs: dragged points, sliders, goals met and conceded.
+    page: 'fluid-dynamics.html',
+    interact: [
+      { widget: 'w-lines', drag: '#w-lines-board [data-mark=t]', by: [60, 0] },
+      { widget: 'w-lines', range: '#w-lines-A' },
+      { widget: 'w-loop', keys: '#w-loop-board [data-mark=c]', press: ['ArrowRight', 'ArrowUp'] },
+      { widget: 'w-loop', click: '.mv-target-tab >> nth=2', verify: goalState('open') },
+      { widget: 'w-loop', click: '.mv-targets-acts .mv-linkbtn', verify: goalState('conceded') },
+      { widget: 'w-kelvin', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-kelvin', click: '.ps-ask .mv-choice >> nth=0', verify: proofStep(true, 2) },
+      { widget: 'w-pair', drag: '#w-pair-board [data-mark=b]', by: [30, -40] },
+      { widget: 'w-pair', range: '#w-pair-g' },
+      { widget: 'w-pipe', keys: '#w-pipe-board [data-mark=R]', press: ['ArrowRight', 'ArrowRight'], verify: goalState('met') },
+      { widget: 'w-pipe', range: '#w-pipe-mu' },
+      { widget: 'w-stretch', drag: '#w-stretch-board [data-mark=core]', by: [40, 0] },
+      { widget: 'w-stretch', range: '#w-stretch-nu' },
+      { widget: 'w-zoom', keys: '#w-zoom-board [data-mark=p]', press: ['ArrowLeft', 'ArrowLeft', 'ArrowLeft', 'ArrowLeft'], verify: goalState('met') },
+      { widget: 'w-zoom', range: '#w-zoom-d' },
+    ],
+    outcomes: ['goal w-lines#1 met', 'goal w-loop#3 met', 'prediction w-kelvin#2 correct', 'goal w-pipe#1 met', 'goal w-zoom#1 met'],
+    quiz: 'fd-flow',
+  },
+  {
     // Mathematical physics. Slider-driven Kepler orbit.
     page: 'hamiltonians-classical-mechanics.html',
     interact: [{ widget: 'w-kepler-orbits-applications', range: '#kp-E' }],
@@ -647,6 +670,30 @@ const PAGES = [
       { widget: 'w-res', kselect: true },
       { widget: 'w-linecircle', range: '#lc-t' },
     ],
+  },
+  {
+    // Measure theory, on the teaching patterns: strips, atoms, tiles, staircases, moving boxes,
+    // sections, an infinite table, densities, a hidden measure and an exponent.
+    page: 'measure-theory.html',
+    interact: [
+      { widget: 'w-rvl', click: '#rs-n [data-v="8"]', verify: goalState('met') },
+      { widget: 'w-mt-sigma', click: '[data-key=B0]', verify: goalState('met') },
+      { widget: 'w-outer', click: '[data-key=A1]', verify: goalState('met') },
+      { widget: 'w-cantor', click: '#cn-k [data-v="4"]', verify: goalState('met') },
+      { widget: 'w-preimage', click: '[data-key="2:1"]', verify: goalState('open') },
+      { widget: 'w-simple', range: '#si-a' },
+      { widget: 'w-dct', click: '#sp-h [data-v="1"]', verify: goalState('met') },
+      { widget: 'w-lp-powers', click: '[data-set="a"][data-v="0.5"]', verify: goalState('met') },
+      { widget: 'w-lp', click: '#lb-p [data-v="0.5"]', verify: goalState('open') },
+      { widget: 'w-product', click: '[data-key="q0,0"]', verify: goalState('open') },
+      { widget: 'w-product', click: '[data-key="q0,1"]', verify: goalState('met') },
+      { widget: 'w-fubini', click: '#fs-s [data-v="-1"]', verify: goalState('met') },
+      { widget: 'w-rn', click: '[data-key="p1,2"]', verify: goalState('open') },
+      { widget: 'w-riesz', range: '#te-c' },
+      { widget: 'w-hausdorff', click: '#hd-set [data-v=gasket]', verify: goalState('open') },
+      { widget: 'w-hausdorff', range: '#hd-s' },
+    ],
+    quiz: 'sigma-algebras',
   },
   {
     // Algebraic topology. proof-scrubber engine driven by its step buttons.
@@ -1420,6 +1467,7 @@ const PHONE_PAGES = [
   { page: 'percolation.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-crossing', 'p']], 'w-crossing') },
   { page: 'online-learning.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-game', 'p']], 'w-game') },
   { page: 'compressed-sensing.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-ball', 'turn'], ['w-frame', 'a'], ['w-soft', 'b']], 'w-ball') },
+  { page: 'fluid-dynamics.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-loop', 'c'], ['w-pair', 'b']], 'w-pair') },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.
   { page: 'complex-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['mobdrag-svg', 'ct-svg']) },
