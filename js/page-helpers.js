@@ -72,3 +72,30 @@ function drawNode(svg, x, y, label, opts={}){
   t.textContent = label;
   svg.appendChild(t);
 }
+// Call once on an <svg> the reader drags things in. A touch anywhere in it never
+// scrolls the page; a finger that lands within TOUCH_REACH px of a handle (a shape
+// whose own style has a grab or resize cursor) takes it, since on a phone a handle
+// is only a few px across; and the drag stays with the svg when a redraw replaces
+// the pressed shape. Listen for pointer events, and end a drag on pointercancel too.
+function dragSurface(svg){
+  const TOUCH_REACH = 24;
+  svg.style.touchAction = 'none';
+  svg.style.userSelect = svg.style.webkitUserSelect = 'none';   // a drag over labels, or a long press, selects nothing
+  svg.addEventListener('pointerdown', e => {
+    if(e.pointerType === 'mouse' || !e.isPrimary || !e.isTrusted) return;
+    svg.setPointerCapture(e.pointerId);
+    let best = null, least = TOUCH_REACH;
+    for(const h of $$('[style*="grab"], [style*="resize"]', svg)){
+      if(h.contains(e.target)) return;   // on a handle: its own press will do
+      const r = h.getBoundingClientRect(), x = r.x + r.width/2, y = r.y + r.height/2;
+      const d = Math.hypot(e.clientX - x, e.clientY - y);
+      if(d <= least){ least = d; best = {h, x, y}; }
+    }
+    if(!best) return;
+    // Pressed again at the handle's centre in place of this press, so listeners on it and on the svg both find it.
+    e.stopImmediatePropagation();
+    best.h.dispatchEvent(new PointerEvent('pointerdown', {
+      bubbles:true, cancelable:true, pointerId:e.pointerId, pointerType:e.pointerType, isPrimary:true,
+      button:0, buttons:1, clientX:best.x, clientY:best.y }));
+  });
+}
