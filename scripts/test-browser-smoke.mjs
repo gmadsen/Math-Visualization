@@ -305,6 +305,7 @@ const PAGES = [
       { widget: 'w-weight', click: '#w-weight-check', verify: figureSays('Summed at', { there: true, G: true }) },
       { widget: 'w-weight', drag: '#w-weight-board [data-mark=G]', to: '#w-weight-board [data-mark=there]', verify: figureSays('-5.823', { themes: true }) },
       { widget: 'w-weight', keys: '#w-weight-board [data-mark=z]', press: ['ArrowUp', 'ArrowLeft'], verify: figureSays('cz+d=0.95+1.05i') },
+      { widget: 'w-weight', click: '#w-weight-carry', verify: figureSays('cz+d=-0.21+1.18i') },
       { widget: 'w-weight', click: '#w-weight-rho', verify: figureSays('zero stays zero') },
       { widget: 'w-weight', keys: '#w-weight-board [data-mark=z]', press: ['Shift+ArrowUp'], verify: async (w) => { await figureSays('Summed at')(w); assert((await w.locator('.mv-tick', { hasText: /^10$/ }).count()) === 0, 'w-weight: the tick numbers kept the old scale'); } },
       { widget: 'w-weight', click: '#w-weight-reset', verify: figureSays('is your guess', { there: false }) },

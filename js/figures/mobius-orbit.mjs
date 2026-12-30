@@ -91,6 +91,8 @@ function mount(widget) {
     timer = window.setInterval(() => step(1), BEAT_MS);
     step(1);
   });
+  // Out of sight the steps stop where they are; the reader starts them again.
+  new IntersectionObserver((seen) => { if (timer && !seen[seen.length - 1].isIntersecting) { halt(); draw(); } }).observe(widget);
   el('move').addEventListener('click', () => { state = { ...state, ...(home() ? { P: finite(-1), Q: finite(1) } : { P: ZERO, Q: INFINITY }), said: '' }; draw(); });
   cloud.addEventListener('change', () => { state = { ...state, cloud: cloud.checked }; draw(); });
   map.addEventListener('change', () => { halt(); guess.value = ''; state = { ...state, map: map.value, n: 0, revealed: false, said: '' }; draw(); });

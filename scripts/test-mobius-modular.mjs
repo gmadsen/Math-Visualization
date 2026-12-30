@@ -131,6 +131,14 @@ test('w-weight: T has factor 1, a zero has no angle, the bare factor evaluates n
   assert.match(W.readoutTeX({ ...W.START, form: 'j' }), /Weight \$0\$/);
 });
 
+test('w-modular hands on its point in the standard domain, with the same j, whatever was done to it', () => {
+  for (let x = -2; x <= 2; x += 0.35) for (const y of [0.15, 0.5, 1.1]) for (const moves of [[], ['S', 'T'], ['t', 'S', 'S', 'T']]) for (const group of ['both', 'shift']) {
+    const s = { ...I.START, z: [x, y], moves, group }, end = I.settled(s), a = M.j(end), b = M.j([x, y]);
+    assert.equal(M.standing(end), 'in', `${x},${y} ${moves}`);
+    assert.ok(size(sub(a, b)) < 1e-6 * (1 + size(b)), `${x},${y}: j ${a} and ${b}`);
+  }
+});
+
 test('w-weight: the two sides agree wherever the reader can put z', () => {
   for (const form of ['E4', 'E6', 'j']) for (const map of Object.keys(W.MAPS)) for (let x = -2; x <= 2; x += 0.2) for (let y = W.LOWEST; y <= 2.1; y += 0.3) {
     const { carried, there, here } = W.sides({ ...W.START, form, map, z: [x, y] });

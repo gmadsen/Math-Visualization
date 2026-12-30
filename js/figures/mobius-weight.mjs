@@ -8,7 +8,7 @@
 import { mountAll } from './board.mjs';
 import { plain } from './complex-text.mjs';
 import { publish, setReadout, startPanels } from './panels.mjs';
-import { FORMS, MARKS, NEAR, START, STEP, TICK_PX, exact, guessAt, off, pointAt, readoutTeX, scene, snap } from './mobius-weight-scene.mjs';
+import { FORMS, HIGHEST, MARKS, NEAR, START, STEP, TICK_PX, exact, guessAt, off, pointAt, readoutTeX, scene, snap } from './mobius-weight-scene.mjs';
 
 /** @typedef {import('./layout.mjs').Pt} Pt */
 const NAMED = { i: /** @type {Pt} */ ([0, 1]), rho: /** @type {Pt} */ ([-0.5, Math.sqrt(3) / 2]) };
@@ -22,9 +22,16 @@ function mount(widget) {
   const check = /** @type {HTMLButtonElement} */ (el('check')), show = /** @type {HTMLButtonElement} */ (el('show'));
   /** @type {ReturnType<typeof scene>} */ let cur;
   let state = { ...START }, guessed = false;
+  const before = document.querySelector('[data-figure="mobius-modular"]');
 
+  /** Where the reader left z in the figure of the section before, if this chart holds it. @returns {Pt | null} */
+  function carried() {
+    const p = /** @type {HTMLElement | null} */ (before)?.dataset.point?.split(' ').map(Number);
+    return p && p[1] <= HIGHEST ? /** @type {Pt} */ (p) : null;
+  }
   function draw() {
     redraw();
+    el('carry').disabled = !carried();
     const real = !!FORMS[state.form].value;
     check.disabled = !real || (!state.revealed && !guessed);
     check.textContent = real && state.revealed ? 'Hide the answer' : 'Check my guess';
@@ -63,6 +70,8 @@ function mount(widget) {
   show.addEventListener('click', () => { publish(widget, 'prediction', 'shown'); state = { ...state, revealed: true }; draw(); });
   for (const menu of [form, map]) menu.addEventListener('change', () => { state = { ...state, form: form.value, map: map.value, revealed: false }; guessed = false; draw(); });
   for (const [part, z] of Object.entries(NAMED)) el(part).addEventListener('click', () => move('z', z));
+  el('carry').addEventListener('click', () => { const z = carried(); if (z) move('z', z); });
+  if (before) new MutationObserver(draw).observe(before, { attributes: true, attributeFilter: ['data-point'] });
   el('reset').addEventListener('click', () => { state = { ...START, form: form.value, map: map.value }; guessed = false; draw(); });
   draw();
 }

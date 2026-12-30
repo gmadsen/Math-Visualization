@@ -42,6 +42,9 @@ export function finish(s) {
   return Array.from({ length: Math.abs(n) }, () => (n > 0 ? 't' : 'T'));
 }
 
+/** The point of the shaded region that both moves bring z to, for the figure of the next section. @param {State} s */
+export const settled = (s) => reduction(where(s)).end;
+
 /** The word as it is written: the last move on the left. @param {Move[]} moves */
 export function wordTeX(moves) {
   let out = '';

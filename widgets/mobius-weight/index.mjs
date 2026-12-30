@@ -22,7 +22,7 @@ export function renderMarkup(params) {
     board: staticPanels({ id, title: params.title, desc: DESC, w: W, h: H, scene: scene(START, W, H), marks: MARKS, dotR: RADIUS, labelPx: LABEL_PX, tickPx: TICK_PX }),
     controls: [
       `<button type="button" id="${id}-check" disabled>Check my guess</button><button type="button" id="${id}-show">Just show me</button>`
-        + `<button type="button" id="${id}-i">$z=i$</button><button type="button" id="${id}-rho">$z=e^{2\\pi i/3}$</button><button type="button" id="${id}-reset">Reset</button>`,
+        + `<button type="button" id="${id}-i">$z=i$</button><button type="button" id="${id}-rho">$z=e^{2\\pi i/3}$</button><button type="button" id="${id}-carry" disabled>$z$ from the figure before</button><button type="button" id="${id}-reset">Reset</button>`,
       `<span class="mv-field"><label for="${id}-form">$f$</label><select id="${id}-form">${options(FORMS, START.form)}</select></span>`
         + `<span class="mv-field"><label for="${id}-map">$\\gamma z=$</label><select id="${id}-map">${options(MAPS, START.map)}</select></span>`,
     ],
