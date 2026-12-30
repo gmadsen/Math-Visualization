@@ -12,6 +12,7 @@ import { FIGURES as COMPLEX } from '../js/figures/complex-planes-scene.mjs';
 import { FIGURES as PDE, boxHeat, erfc, slopes, twoHumps } from '../js/figures/pde-planes-scene.mjs';
 import { FIGURES as MANIFOLD, MAPS, around, bumps, eight, flow, legs, onCircle, polar, rank, turns } from '../js/figures/manifold-planes-scene.mjs';
 import { COVER, CURVES, FIGURES as ANALYSIS, LISTED, SWING, TERMS, covers, greedy, keeps, mean, partial, rate, smooth, ROUGH, stage, sums, total, variation } from '../js/figures/analysis-planes-scene.mjs';
+import { FIGURES as COHOMOLOGY, cech, degree, jumps, line as onLine, sections, sequence, top as topDegree } from '../js/figures/cohomology-planes-scene.mjs';
 import { FIGURES as REPRESENTATIONS, INDUCED, TABLES, clebsch, dimension, fourier, inPower, inner, integrand, orbit as orbitOfColours, partsS3, smaller, spanOfLetters } from '../js/figures/representation-planes-scene.mjs';
 import { FIGURES as ELLIPTIC, SQUARE as LEMNISCATE, TWO, disc, multiples, onCurve, plus, points, roots as cubicRoots, tower } from '../js/figures/elliptic-planes-scene.mjs';
 import { FIGURES as MODULAR, CUBE, SQUARE, area, below, height, orbit, ratio, tau, turned } from '../js/figures/modular-planes-scene.mjs';
@@ -19,7 +20,7 @@ import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, n
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'complex-planes': COMPLEX, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'complex-planes': COMPLEX, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -113,6 +114,22 @@ test('two humps of a wave: no spike where two halves meet, and the far one reach
   }
   assert.equal(twoHumps(0, 1, true), 0.5);
   for (const [t, effect] of [[2.75, 0], [3, 0.5], [3.75, 0.5], [4, 0]]) assert.equal(twoHumps(0, t, true) - twoHumps(0, t, false), effect);
+});
+
+test('sheaf cohomology: covers of the circle, exact dimensions, monomials on the plane, sections on a curve', () => {
+  for (let k = 1; k <= 4; k++) for (let L = 60; L <= 360; L += 30) {
+    const c = cech(k, L); assert.equal(c.covers, L === 360 || k * L > 360, `${k} ${L}`); if (!c.covers) continue;
+    assert.ok(c.square, 'd after d is 0'); assert.deepEqual(c.h, [1, L === 360 ? 0 : 1], `${k} ${L}`);
+  }
+  assert.deepEqual(cech(2, 210).dim, [2, 2, 0]); assert.deepEqual(cech(3, 150).dim, [3, 3, 0]); assert.deepEqual(cech(3, 270).pairs, [2, 2, 2]);
+  assert.equal(jumps([1, -2, 0], 3).reduce((a, b) => a + b), -3);
+  // The powers of x that are sections over both charts, and over none.
+  for (let d = -8; d <= 8; d++) { const all = Array.from({ length: 41 }, (_, i) => i - 20); assert.deepEqual(onLine(d), [all.filter((k) => k >= 0 && k <= d).length, all.filter((k) => k < 0 && k > d).length]); }
+  // Exactness: each space is the sum of the ranks of the maps to it and from it.
+  for (let d = -5; d <= 6; d++) for (let k = 1; k <= 4; k++) { const { dims, ranks } = sequence(d, k); dims.forEach((n, i) => assert.equal(n, (ranks[i - 1] ?? 0) + (ranks[i] ?? 0), `${d} ${k} ${i}`)); assert.ok(ranks.every((r) => r >= 0)); }
+  for (let d = -8; d <= 4; d++) { let n0 = 0, n2 = 0; for (let a = -12; a <= 12; a++) for (let b = -12; b <= 12; b++) { const g = degree([a, b, d - a - b]); n0 += g === 0; n2 += g === 2; } assert.equal(n2, topDegree(d)); assert.equal(n0, topDegree(-d - 3)); }
+  // Duality and Riemann-Roch: the bounds for L and for its dual twisted by ω match.
+  for (let g = 0; g <= 4; g++) for (let d = -5; d <= 12; d++) assert.deepEqual(sections(g, d).map((h) => h - (d + 1 - g)), sections(g, 2 * g - 2 - d), `${g} ${d}`);
 });
 
 test('representations: tables, multiplicities, orbits, hook lengths and branching, tensor powers', () => {
