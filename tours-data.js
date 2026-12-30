@@ -8,59 +8,59 @@ window.MV_TOURS = [
       {
         "page": "elliptic-curves.html",
         "anchor": "group",
-        "title": "Elliptic curves and the chord–tangent group law"
+        "title": "The group law on an elliptic curve"
       },
       {
         "page": "modular-forms.html",
         "anchor": "forms",
-        "title": "Modular forms on the upper half-plane"
+        "title": "Modular forms"
       },
       {
         "page": "L-functions.html",
         "anchor": "elliptic",
-        "title": "L-functions: $L(E,s)$ and $L(f,s)$"
+        "title": "The $L$-function of an elliptic curve"
       },
       {
         "page": "modularity-and-flt.html",
         "anchor": "modularity",
-        "title": "Modularity: every elliptic curve over $\\mathbb{Q}$ is a modular form"
+        "title": "Modularity"
       },
       {
         "page": "bsd.html",
         "anchor": "bsd-rank-equality",
-        "title": "Birch &amp; Swinnerton-Dyer: analytic rank = algebraic rank"
+        "title": "Birch and Swinnerton-Dyer"
       }
     ]
   },
   {
     "id": "flt-proof",
-    "title": "How Fermat's Last Theorem was proved",
+    "title": "How Fermat’s Last Theorem was proved",
     "color": "yellow",
     "stops": [
       {
         "page": "galois.html",
         "anchor": "solvable",
-        "title": "Galois theory and solvable extensions"
+        "title": "Galois groups"
       },
       {
         "page": "modular-forms.html",
         "anchor": "forms",
-        "title": "Modular forms and newforms of level $N$"
+        "title": "Modular forms"
       },
       {
         "page": "modular-curves.html",
         "anchor": "moduli",
-        "title": "Modular curves $X_0(N)$ as moduli of elliptic curves"
+        "title": "Modular curves"
       },
       {
         "page": "galois-representations.html",
         "anchor": "tate",
-        "title": "Galois representations from the Tate module"
+        "title": "The Tate module"
       },
       {
         "page": "modularity-and-flt.html",
         "anchor": "ribet",
-        "title": "Ribet + Wiles ⇒ FLT"
+        "title": "Level lowering and the contradiction"
       }
     ]
   },
@@ -72,27 +72,27 @@ window.MV_TOURS = [
       {
         "page": "group-cohomology.html",
         "anchor": "h2",
-        "title": "Group cohomology and $H^2$ as central extensions"
+        "title": "Extensions of groups"
       },
       {
         "page": "algebraic-topology.html",
         "anchor": "homology",
-        "title": "Singular homology and cohomology of a space"
+        "title": "Homology of a space"
       },
       {
         "page": "sheaf-cohomology.html",
         "anchor": "cech",
-        "title": "Sheaf cohomology via Čech and derived functors"
+        "title": "Čech cohomology of a sheaf"
       },
       {
         "page": "algebraic-de-rham-cohomology.html",
         "anchor": "comparison-betti",
-        "title": "Algebraic de Rham cohomology and the Hodge filtration"
+        "title": "Algebraic de Rham cohomology"
       },
       {
         "page": "etale-cohomology.html",
         "anchor": "weil",
-        "title": "Étale cohomology and the Weil conjectures"
+        "title": "Étale cohomology"
       }
     ]
   },
@@ -104,32 +104,32 @@ window.MV_TOURS = [
       {
         "page": "naive-set-theory.html",
         "anchor": "sets",
-        "title": "Sets, functions, products, and equivalence relations"
+        "title": "Sets and functions"
       },
       {
         "page": "category-theory.html",
         "anchor": "yoneda",
-        "title": "Categories, functors, Yoneda"
+        "title": "The Yoneda lemma"
       },
       {
         "page": "elementary-topos-theory.html",
         "anchor": "subobject-classifier",
-        "title": "Elementary toposes and the subobject classifier"
+        "title": "The subobject classifier"
       },
       {
         "page": "simplicial-sets-and-nerve.html",
         "anchor": "nerve-of-category",
-        "title": "Simplicial sets and the nerve of a category"
+        "title": "The nerve of a category"
       },
       {
         "page": "infinity-categories.html",
         "anchor": "quasi-category",
-        "title": "$\\infty$-categories as quasi-categories"
+        "title": "Quasi-categories"
       },
       {
         "page": "infinity-topoi.html",
         "anchor": "infty-topos-definition",
-        "title": "$\\infty$-topoi and Lurie's higher topos theory"
+        "title": "∞-topoi"
       }
     ]
   },
@@ -141,22 +141,22 @@ window.MV_TOURS = [
       {
         "page": "harmonic-analysis-fourier.html",
         "anchor": "fourier-transform",
-        "title": "Fourier series and the Fourier transform"
+        "title": "The Fourier transform"
       },
       {
         "page": "sobolev-spaces-distributions.html",
         "anchor": "weak-derivative",
-        "title": "Distributions and weak derivatives"
+        "title": "Weak derivatives"
       },
       {
         "page": "spectral-theory.html",
         "anchor": "self-adjoint",
-        "title": "Spectral theory of self-adjoint operators"
+        "title": "Self-adjoint operators"
       },
       {
         "page": "wavelets.html",
         "anchor": "multiresolution",
-        "title": "Wavelets and multiresolution analysis"
+        "title": "Wavelets"
       }
     ]
   },
@@ -167,28 +167,28 @@ window.MV_TOURS = [
     "stops": [
       {
         "page": "algebraic-number-theory.html",
-        "anchor": "dedekind",
-        "title": "Number fields, rings of integers, Dedekind domains"
+        "anchor": "ramification",
+        "title": "Factoring primes"
       },
       {
         "page": "p-adic-numbers.html",
-        "anchor": "qp",
-        "title": "$p$-adic numbers and Hensel's lemma"
+        "anchor": "localglobal",
+        "title": "The Hasse principle"
       },
       {
         "page": "adeles-and-ideles.html",
         "anchor": "adeles",
-        "title": "Adèles and idèles: all places at once"
+        "title": "Adèles"
       },
       {
         "page": "frobenius-and-reciprocity.html",
         "anchor": "frobenius",
-        "title": "Frobenius elements and Chebotarev density"
+        "title": "Frobenius elements"
       },
       {
         "page": "heights-arithmetic-geometry.html",
         "anchor": "canonical",
-        "title": "Heights, Northcott, and the canonical height"
+        "title": "The canonical height"
       }
     ]
   },
@@ -200,27 +200,27 @@ window.MV_TOURS = [
       {
         "page": "galois.html",
         "anchor": "quintic",
-        "title": "Galois solvability and why the quintic resists radicals"
+        "title": "The quintic"
       },
       {
         "page": "group-cohomology.html",
         "anchor": "h2",
-        "title": "Group cohomology: $H^2$ classifies central extensions"
+        "title": "Gluing two pieces"
       },
       {
         "page": "algebraic-topology.html",
         "anchor": "homology",
-        "title": "Singular homology and the chain-complex pattern"
+        "title": "Homology"
       },
       {
         "page": "infinity-categories.html",
         "anchor": "quasi-category",
-        "title": "∞-categories: spaces ARE ∞-groupoids"
+        "title": "Spaces as groupoids"
       },
       {
         "page": "motives.html",
         "anchor": "motivic-galois",
-        "title": "Motives: the universal Galois group of cohomology"
+        "title": "The motivic Galois group"
       }
     ]
   },
@@ -232,22 +232,22 @@ window.MV_TOURS = [
       {
         "page": "complex-analysis.html",
         "anchor": "holomorphic-function",
-        "title": "Holomorphic functions and the Cauchy–Riemann equations"
+        "title": "Holomorphic functions"
       },
       {
         "page": "algebraic-de-rham-cohomology.html",
         "anchor": "de-rham-complex",
-        "title": "The de Rham complex $\\Omega^\\bullet_{X/k}$ and its hypercohomology"
+        "title": "The de Rham complex"
       },
       {
         "page": "hodge-theory.html",
         "anchor": "decomposition",
-        "title": "The Hodge decomposition theorem"
+        "title": "The Hodge decomposition"
       },
       {
         "page": "hodge-theory.html",
         "anchor": "mixed-hodge",
-        "title": "Mixed Hodge structures (Deligne)"
+        "title": "Mixed Hodge structures"
       },
       {
         "page": "hodge-theory.html",
@@ -269,22 +269,22 @@ window.MV_TOURS = [
       {
         "page": "modular-forms.html",
         "anchor": "forms",
-        "title": "Modular forms and Hecke eigenforms"
+        "title": "Modular forms"
       },
       {
         "page": "L-functions.html",
         "anchor": "unified",
-        "title": "L-functions: Euler products and functional equations"
+        "title": "$L$-functions"
       },
       {
         "page": "class-field-theory.html",
         "anchor": "artin",
-        "title": "Class field theory: Langlands for $\\GL_1$"
+        "title": "The Artin map"
       },
       {
         "page": "langlands-program.html",
         "anchor": "capstone",
-        "title": "The Langlands program — universal reciprocity"
+        "title": "The Langlands program"
       }
     ]
   },
@@ -296,37 +296,37 @@ window.MV_TOURS = [
       {
         "page": "L-functions.html",
         "anchor": "zeta",
-        "title": "Riemann Hypothesis"
+        "title": "The Riemann hypothesis"
       },
       {
         "page": "complexity-theory.html",
-        "anchor": "",
+        "anchor": "p-np",
         "title": "P versus NP"
       },
       {
         "page": "hodge-theory.html",
         "anchor": "hodge-conjecture",
-        "title": "Hodge Conjecture"
+        "title": "The Hodge conjecture"
       },
       {
         "page": "gauge-theory.html",
-        "anchor": "",
-        "title": "Yang–Mills existence and mass gap"
+        "anchor": "curvature-yang-mills",
+        "title": "Yang–Mills and the mass gap"
       },
       {
         "page": "partial-differential-equations.html",
-        "anchor": "",
-        "title": "Navier–Stokes existence and smoothness"
+        "anchor": "weak-solutions",
+        "title": "Navier–Stokes"
       },
       {
         "page": "bsd.html",
-        "anchor": "",
+        "anchor": "bsd-rank-equality",
         "title": "Birch and Swinnerton-Dyer"
       },
       {
         "page": "ricci-flow.html",
         "anchor": "poincare",
-        "title": "Poincaré Conjecture"
+        "title": "The Poincaré conjecture"
       }
     ]
   },
@@ -336,29 +336,56 @@ window.MV_TOURS = [
     "color": "cyan",
     "stops": [
       {
-        "page": "elliptic-curves.html",
-        "anchor": "group",
-        "title": "Elliptic curves and Frobenius traces $a_p(E)$"
+        "page": "sato-tate.html",
+        "anchor": "angle",
+        "title": "The Frobenius angle"
       },
       {
         "page": "sato-tate.html",
         "anchor": "measure",
-        "title": "The Sato–Tate distribution $\\tfrac{2}{\\pi}\\sin^2\\theta\\,d\\theta$"
+        "title": "The Sato–Tate measure"
       },
       {
-        "page": "L-functions.html",
-        "anchor": "modularity",
-        "title": "L-functions of symmetric powers"
+        "page": "sato-tate.html",
+        "anchor": "symn",
+        "title": "Symmetric powers"
       },
       {
         "page": "modularity-and-flt.html",
         "anchor": "modularity",
-        "title": "Modularity and potential modularity"
+        "title": "Modularity"
       },
       {
         "page": "sato-tate.html",
         "anchor": "coda",
-        "title": "The Sato–Tate theorem"
+        "title": "What comes after"
+      }
+    ]
+  },
+  {
+    "id": "one-triangle",
+    "title": "One triangle",
+    "color": "yellow",
+    "stops": [
+      {
+        "page": "simplicial-complexes-combinatorial.html",
+        "anchor": "complex",
+        "title": "The triangle as a list"
+      },
+      {
+        "page": "homological.html",
+        "anchor": "complexes",
+        "title": "Its boundary"
+      },
+      {
+        "page": "differential-forms.html",
+        "anchor": "integration",
+        "title": "An integral round it"
+      },
+      {
+        "page": "differential-forms.html",
+        "anchor": "stokes",
+        "title": "Stokes’ theorem"
       }
     ]
   }
