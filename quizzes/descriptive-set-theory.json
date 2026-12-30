@@ -1,0 +1,362 @@
+{
+  "topic": "descriptive-set-theory",
+  "quizzes": {
+    "ds-space": {
+      "title": "Cantor space and its trees",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which set of sequences is open?",
+          "choices": [
+            "all digits of $x$ are $1$",
+            "$x$ contains the block $11$ somewhere",
+            "$x$ has infinitely many $1$s"
+          ],
+          "answer": 1,
+          "explain": "When the block has appeared, a finite beginning proves it.",
+          "hint": "For which set does a finite beginning prove membership?"
+        },
+        {
+          "type": "mcq",
+          "q": "A closed set is given by its tree of beginnings. When is $x$ in the set?",
+          "choices": [
+            "if some beginning of $x$ is in the tree",
+            "if all beginnings of $x$ are in the tree",
+            "if $x$ is the longest branch"
+          ],
+          "answer": 1,
+          "explain": "$x$ is an infinite branch. For a closed set a point outside is found out after finitely many digits.",
+          "hint": "What is an infinite branch?"
+        },
+        {
+          "type": "numeric",
+          "q": "How many of the $8$ cylinders $[s]$ with three digits meet the set \"no two $1$s stand next to each other\"?",
+          "answer": 5,
+          "tol": 1e-06,
+          "explain": "$000,\\,001,\\,010,\\,100,\\,101$. These are the nodes of the tree at height $3$.",
+          "hint": "List the blocks of length $3$ without $11$."
+        }
+      ]
+    },
+    "ds-borel": {
+      "title": "Codes for Borel sets",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which formula describes the sequences that are $0$ from some place on?",
+          "choices": [
+            "$\\bigcap_n\\bigcup_{m\\ge n}\\{x_m=0\\}$",
+            "$\\bigcup_n\\bigcup_{m\\ge n}\\{x_m=0\\}$",
+            "$\\bigcup_n\\bigcap_{m\\ge n}\\{x_m=0\\}$"
+          ],
+          "answer": 2,
+          "explain": "There is an $n$ such that for every $m\\ge n$ the digit is $0$.",
+          "hint": "Say it with \"there is\" and \"for every\"."
+        },
+        {
+          "type": "mcq",
+          "q": "Which class does the form $\\bigcup_n\\bigcap_{m\\le n}C_m$ show, if all $C_m$ are clopen?",
+          "choices": [
+            "open",
+            "$F_\\sigma$, but no better",
+            "$G_\\delta$, but no better"
+          ],
+          "answer": 0,
+          "explain": "The inner intersections are finite and give clopen sets. A union of clopen sets is open.",
+          "hint": "Which operation is the first infinite one?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why is every countable set of real numbers Borel?",
+          "choices": [
+            "because it is closed",
+            "because it is a countable union of single points, which are closed",
+            "because it has measure $0$"
+          ],
+          "answer": 1,
+          "explain": "So it is $F_\\sigma$. It need not be closed, and measure $0$ alone is not enough.",
+          "hint": "Build it from single points."
+        }
+      ]
+    },
+    "ds-hierarchy": {
+      "title": "Borel hierarchy",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Why does the diagonal set $D=\\{x:x\\notin U_x\\}$ differ from $U_y$?",
+          "choices": [
+            "because $D$ is empty",
+            "because $D$ has more points",
+            "because $D$ and $U_y$ disagree at the point $y$"
+          ],
+          "answer": 2,
+          "explain": "$y\\in D$ if and only if $y\\notin U_y$.",
+          "hint": "Test the point $y$."
+        },
+        {
+          "type": "mcq",
+          "q": "Where do the levels end?",
+          "choices": [
+            "after all countable ordinals",
+            "at $\\omega$",
+            "at level $3$"
+          ],
+          "answer": 0,
+          "explain": "Countably many sets lie on countably many levels, and some countable ordinal is above all of them. So their union is on a countable level too.",
+          "hint": "Take one set from each finite level and form the union."
+        },
+        {
+          "type": "mcq",
+          "q": "How many Borel sets of sequences are there?",
+          "choices": [
+            "countably many",
+            "as many as there are sets of sequences",
+            "as many as there are sequences"
+          ],
+          "answer": 2,
+          "explain": "Each Borel set has a code, and a code is a sequence. There are more sets of sequences than that.",
+          "hint": "Count the codes."
+        }
+      ]
+    },
+    "ds-derivative": {
+      "title": "Cantor–Bendixson theorem",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "Let $F=\\{0\\}\\cup\\{1,\\frac12,\\frac13,\\dots\\}$. After how many steps of taking away the isolated points is it empty?",
+          "answer": 2,
+          "tol": 1e-06,
+          "explain": "First all $\\frac1n$ go away. Then $0$ is alone and isolated.",
+          "hint": "Which points are isolated at the beginning?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which closed set does a step leave unchanged?",
+          "choices": [
+            "$\\{0\\}$",
+            "the interval $[0,1]$",
+            "$\\{0,1\\}$"
+          ],
+          "answer": 1,
+          "explain": "It has no isolated points.",
+          "hint": "Which set has no isolated points?"
+        },
+        {
+          "type": "mcq",
+          "q": "What does the theorem say about the size of a closed set of real numbers?",
+          "choices": [
+            "It is always countable.",
+            "It is countable or as large as the line.",
+            "It can be any size up to that of the line."
+          ],
+          "answer": 1,
+          "explain": "If something is left at the end, it contains a copy of Cantor space.",
+          "hint": "What does a nonempty set without isolated points contain?"
+        }
+      ]
+    },
+    "ds-category": {
+      "title": "Baire property of Borel sets",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which set is meager in Cantor space?",
+          "choices": [
+            "the sequences with infinitely many $1$s",
+            "the sequences with finitely many $1$s",
+            "the sequences that begin with $0$"
+          ],
+          "answer": 1,
+          "explain": "It is countable, and single points are nowhere dense.",
+          "hint": "Which one is a countable union of single points?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why is a closed set $F\\subset S$ nowhere dense, where $S$ is the set of sequences with infinitely many $1$s?",
+          "choices": [
+            "because $F$ is countable",
+            "because $S$ is closed",
+            "because each cylinder contains a sequence outside $F$, and with it a whole cylinder outside $F$"
+          ],
+          "answer": 2,
+          "explain": "The sequence $s000\\dots$ lies in $[s]$ and not in $F$. The complement of $F$ is open.",
+          "hint": "Which sequence of $[s]$ is certainly not in $S$?"
+        },
+        {
+          "type": "mcq",
+          "q": "What does the Baire property of a set $B$ say?",
+          "choices": [
+            "$B$ differs from some open set only in a meager set.",
+            "$B$ is not meager.",
+            "$B$ is a countable intersection of open sets."
+          ],
+          "answer": 0,
+          "explain": "All Borel sets have it, and all analytic sets too.",
+          "hint": "\"Almost open\"."
+        }
+      ]
+    },
+    "ds-analytic": {
+      "title": "Suslin's analytic sets",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What is new in the definition of an analytic set, compared with Borel codes?",
+          "choices": [
+            "\"There is\" speaks about a sequence and not only about a natural number.",
+            "It uses complements.",
+            "It uses infinitely many operations."
+          ],
+          "answer": 0,
+          "explain": "A union over all sequences is uncountable.",
+          "hint": "What is the $y$ in the definition?"
+        },
+        {
+          "type": "mcq",
+          "q": "A set and its complement are both analytic. What follows?",
+          "choices": [
+            "Nothing.",
+            "Both are Borel.",
+            "Both are open."
+          ],
+          "answer": 1,
+          "explain": "This is Suslin's theorem.",
+          "hint": "Compare it with decidable sets."
+        },
+        {
+          "type": "mcq",
+          "q": "Which set of trees is analytic but not Borel?",
+          "choices": [
+            "the trees with an infinite branch",
+            "the trees with at least three nodes",
+            "the trees that contain the node $(0,0)$"
+          ],
+          "answer": 0,
+          "explain": "The two others are open: finitely many answers prove them.",
+          "hint": "Which condition speaks about a whole sequence?"
+        }
+      ]
+    },
+    "ds-games": {
+      "title": "Determinacy of infinite games",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "A game has four moves, each $0$ or $1$, and player I begins. What is the smallest number of runs in $A$ for which player I can have a winning strategy?",
+          "answer": 4,
+          "tol": 1e-06,
+          "explain": "Player I decides moves $1$ and $3$. The two moves of player II give $4$ possible runs, and all of them must be in $A$.",
+          "hint": "How many different runs can player II still cause?"
+        },
+        {
+          "type": "mcq",
+          "q": "In the proof for an open set $A$, what does player II do?",
+          "choices": [
+            "play at random",
+            "copy the last move of player I",
+            "never go to a position from which player I has a winning strategy"
+          ],
+          "answer": 2,
+          "explain": "If the run were in $A$, a finite beginning would prove it, and at that position player I would have a winning strategy.",
+          "hint": "What must be avoided at each step?"
+        },
+        {
+          "type": "mcq",
+          "q": "Is every game with a set $A$ of sequences determined?",
+          "choices": [
+            "No, if we accept the axiom of choice.",
+            "Yes, by Martin's theorem.",
+            "Yes, by going back from the end."
+          ],
+          "answer": 0,
+          "explain": "Martin's theorem is about Borel sets. With choice one can build a set for which no strategy wins.",
+          "hint": "For which sets does Martin's theorem hold?"
+        }
+      ]
+    },
+    "ds-projective": {
+      "title": "Projective sets",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "How do we get the projective sets?",
+          "choices": [
+            "from Borel sets by shadows and complements, in finitely many steps",
+            "from open sets by countable unions",
+            "they are all sets of real numbers"
+          ],
+          "answer": 0,
+          "explain": "Countable unions of Borel sets give only Borel sets again.",
+          "hint": "Which operation leads from Borel to analytic sets?"
+        },
+        {
+          "type": "mcq",
+          "q": "What do the usual axioms say about whether all projective sets are measurable?",
+          "choices": [
+            "They prove it.",
+            "They leave it open: it depends on the universe of sets.",
+            "They refute it."
+          ],
+          "answer": 1,
+          "explain": "In $L$ it is false. In Solovay's universe it is true, if inaccessible cardinals are consistent.",
+          "hint": "Compare Gödel's and Solovay's results."
+        },
+        {
+          "type": "mcq",
+          "q": "What follows if there are enough Woodin cardinals?",
+          "choices": [
+            "All games with projective sets are determined.",
+            "The continuum hypothesis is true.",
+            "All sets of real numbers are measurable."
+          ],
+          "answer": 0,
+          "explain": "Then projective sets are well behaved. Sets from the axiom of choice are still not measurable, and the continuum hypothesis stays undecided.",
+          "hint": "This is the theorem of Martin and Steel."
+        }
+      ]
+    },
+    "ds-equivalence": {
+      "title": "Borel equivalence relations",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which sequences are $E_0$-equivalent to $000\\dots$?",
+          "choices": [
+            "those with infinitely many $0$s",
+            "only $000\\dots$ itself",
+            "those with finitely many $1$s"
+          ],
+          "answer": 2,
+          "explain": "They must differ from $000\\dots$ at finitely many places.",
+          "hint": "At how many places may they differ?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why can a Borel set $T$ with one sequence from each class not exist?",
+          "choices": [
+            "There are too many classes.",
+            "Each class is uncountable.",
+            "Countably many copies with equal measure would have the total measure $1$."
+          ],
+          "answer": 2,
+          "explain": "$t+t+t+\\dots$ is $0$ or infinite, but never $1$.",
+          "hint": "Add up the measures of the sets $T_a$."
+        },
+        {
+          "type": "mcq",
+          "q": "What does the theorem of Harrington, Kechris and Louveau say about $E_0$?",
+          "choices": [
+            "It is the most complicated relation.",
+            "It can be classified by real numbers.",
+            "It is contained in every Borel relation that real numbers cannot classify."
+          ],
+          "answer": 2,
+          "explain": "So it is the simplest obstacle to such a classification.",
+          "hint": "It is an \"either … or\" theorem."
+        }
+      ]
+    }
+  }
+}

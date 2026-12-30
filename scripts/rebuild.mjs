@@ -167,6 +167,7 @@ const STEPS = [
   { name: 'proof-cells-unit', script: 'test-proof-cells.mjs', fix: false },
   { name: 'transcendence-cells-unit', script: 'test-transcendence-cells.mjs', fix: false },
   { name: 'transcendence-charts-unit', script: 'test-transcendence-charts.mjs', fix: false },
+  { name: 'borel-cells-unit', script: 'test-borel-cells.mjs', fix: false },
   { name: 'theme-literals-unit', script: 'test-theme-literals.mjs', fix: false },
   { name: 'colour-schemes-unit', script: 'test-colour-schemes.mjs', fix: false },
   { name: 'slider-svg-2d-unit', script: 'test-slider-svg-2d.mjs', fix: false },
