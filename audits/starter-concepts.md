@@ -12,18 +12,18 @@ reach into upstream foundations or stay within their own cluster.
 | section | concepts | intra edges | cross out | cross in | density |
 |---|---:|---:|---:|---:|---:|
 | Logic & Foundations | 49 | 67 | 5 | 24 | 0.102 |
-| Algebra & homological | 148 | 224 | 25 | 100 | 0.169 |
+| Algebra & homological | 157 | 236 | 25 | 113 | 0.159 |
 | Higher categories & toposes | 45 | 68 | 23 | 4 | 0.511 |
-| Analysis | 234 | 399 | 53 | 82 | 0.226 |
-| Probability & statistics | 76 | 124 | 20 | 49 | 0.263 |
-| Geometry & topology | 160 | 268 | 33 | 101 | 0.206 |
+| Analysis | 234 | 399 | 58 | 82 | 0.248 |
+| Probability & statistics | 76 | 124 | 22 | 49 | 0.289 |
+| Geometry & topology | 160 | 268 | 36 | 101 | 0.225 |
 | Number theory | 128 | 180 | 57 | 40 | 0.445 |
 | Modular forms & L-functions | 116 | 172 | 64 | 32 | 0.552 |
 | Algebraic geometry | 213 | 328 | 76 | 37 | 0.357 |
-| Combinatorics & graph theory | 93 | 95 | 36 | 6 | 0.387 |
+| Combinatorics & graph theory | 93 | 95 | 38 | 6 | 0.409 |
 | Mathematical physics | 81 | 90 | 45 | 5 | 0.556 |
 | Control theory & optimization | 58 | 62 | 23 | 9 | 0.397 |
-| Learning theory & data science | 56 | 60 | 30 | 1 | 0.536 |
+| Learning theory & data science | 56 | 60 | 31 | 1 | 0.554 |
 
 ## EMPTY — concepts with no prereqs (5)
 
@@ -65,4 +65,4 @@ uses these to populate "See also" asides).
 | simplicial-sets-and-nerve | `horn-filling` | Inner-horn filling and quasi-categorical nerves | `kan-complex`, `nerve-of-category` |
 | simplicial-sets-and-nerve | `kan-complex` | Kan complexes | `simplicial-set` |
 
-Foundations excluded from the EMPTY check: `algebra`, `algebraic-topology`, `complex-analysis`, `graph-theory-fundamentals`, `naive-set-theory`, `point-set-topology`, `projective-plane`, `real-analysis`.
+Foundations excluded from the EMPTY check: `algebra`, `algebraic-topology`, `complex-analysis`, `graph-theory-fundamentals`, `linear-algebra`, `naive-set-theory`, `point-set-topology`, `projective-plane`, `real-analysis`.

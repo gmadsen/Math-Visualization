@@ -179,6 +179,24 @@ const PAGES = [
     ],
   },
   {
+    // Number theory. s moved by keys: from 1.5 to 0.5 the alternating series still converges, and a_n = 1 does not.
+    page: 'dirichlet-series-euler-products.html',
+    interact: [
+      { widget: 'w-halfplane', keys: '#w-halfplane-handle', press: Array(20).fill('ArrowLeft'), verify: chartSays('converges, but not absolutely', 2) },
+      { widget: 'w-halfplane', click: '[data-series=zeta]', verify: chartSays('diverges', 2) },
+    ],
+    outcomes: ['goal w-halfplane#1 met'],
+  },
+  {
+    // Real point counts: the bound rises when the prediction is revealed, and n = 4 and 8 show the curve is not Sato–Tate.
+    page: 'sato-tate.html',
+    interact: [
+      { widget: 'w-moments', click: '[data-curve=gauss]', verify: async (w) => { await chartSays('up to', 1)(w); assert(!(await w.locator('#w-moments-x').isVisible()), 'the bound moves before a prediction'); } },
+      { widget: 'w-moments', click: '#w-moments-teach .mv-linkbtn', verify: chartSays('average', 1) },
+    ],
+    outcomes: ['prediction w-moments shown'],
+  },
+  {
     // Analysis. The two-chart figure module (js/figures/mobius-three-points.mjs):
     // a wrong guess, its correction, moved anchors, a collision, infinity, the keyboard.
     page: 'mobius-transformations.html',
@@ -412,6 +430,27 @@ const PAGES = [
     ],
     outcomes: ['prediction w-as correct', 'goal w-dih#1 met', 'goal w-clock#1 met', 'prediction w-eucl#2 correct', 'goal w-quot#1 met', 'goal w-quot#2 met', 'goal w-poly#1 met', 'goal w-jh#1 met', 'goal w-nil#1 met'],
     quiz: 'algebraic-structures',
+  },
+  {
+    // Algebra & homological. The plane figure module (js/figures/linear-plane.mjs):
+    // guesses made by dragging and by keyboard, goals met and conceded, an asked proof step.
+    page: 'linear-algebra.html',
+    interact: [
+      { widget: 'w-map', drag: '#w-map-board [data-handle=g]', to: '#w-map-board [data-handle=c1]' },
+      { widget: 'w-map', keys: '#w-map-board [data-handle=g]', press: ['ArrowDown', 'ArrowDown'] },
+      { widget: 'w-map', click: '.mv-commit-reveal' },
+      { widget: 'w-kernel', keys: '#w-kernel-board [data-handle=c2]', press: ['ArrowDown', 'ArrowDown', 'ArrowRight', 'ArrowRight'], verify: goalState('met') },
+      { widget: 'w-kernel', click: '.mv-target-tab >> nth=2', verify: goalState('open') },
+      { widget: 'w-kernel', click: '.mv-targets-acts .mv-linkbtn', verify: goalState('conceded') },
+      { widget: 'w-eigen', kselect: true },
+      { widget: 'w-stretch', drag: '#w-stretch-board [data-handle=angle]', by: [70, 0] },
+      { widget: 'w-stretch', click: '.mv-commit-reveal' },
+      { widget: 'w-jordan', click: '[data-link="1"]', verify: goalState('open') },
+      { widget: 'w-spectral', click: '.ps-chip >> nth=2', verify: proofStep(false, 3) },
+      { widget: 'w-spectral', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true, 3) },
+    ],
+    outcomes: ['prediction w-map correct', 'goal w-kernel#1 met', 'goal w-kernel#3 met', 'prediction w-stretch wrong', 'prediction w-spectral#3 correct'],
+    quiz: 'lin-maps',
   },
   {
     // Higher categories & toposes. Scrubber widget driven by its step buttons.
@@ -671,6 +710,16 @@ function tournamentsDrawn(total) {
     assert(readout.includes(`Of ${total} drawn`), `w-existence: the readout does not say ${total} were drawn: ${readout.slice(0, 160)}`);
     const bars = await w.locator('#w-existence-chart g[aria-label=rect] rect').evaluateAll((rs) => rs.filter((r) => +r.getAttribute('height') > 0).length);
     assert(total === 1 ? bars === 1 : bars >= (total > 100 ? 4 : 1), `w-existence: ${bars} bars after ${total} draws`);
+  };
+}
+// A live chart figure whose readout says `says`, with `charts` Plot charts drawn.
+function chartSays(says, charts) {
+  return async (w) => {
+    assert((await w.getAttribute('data-figure-state')) === 'live', 'the figure is not live');
+    const readout = await w.locator('.readout').textContent();
+    assert(readout.includes(says), `the readout does not say "${says}": ${readout.slice(0, 200)}`);
+    const drawn = await w.locator('.mv-charted svg[class^=plot]').count();
+    assert(drawn === charts, `${drawn} charts drawn, not ${charts}`);
   };
 }
 // A Möbius figure's readout says `says` (maths read as KaTeX's visible text),
@@ -1171,7 +1220,8 @@ const PHONE_PAGES = [
   // Both were wider than a phone screen until their widest parts were contained.
   { page: 'latex-cheatsheet.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   { page: 'progress.html', phone: true, meta: true, check: phoneWidthCheck },
-  { page: 'mobius-transformations.html', phone: true, check: phoneDragCheck },
+  { page: 'mobius-transformations.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-tangent', 'v'], ['w-rigid', 'G'], ['w-torus', 'tau']], 'w-rigid') },
+  { page: 'linear-algebra.html', phone: true, check: (page) => phoneDragCheck(page, 'handle', [['w-map', 'g'], ['w-kernel', 'c2'], ['w-project', 'v'], ['w-stretch', 'angle']], 'w-det') },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.
   { page: 'complex-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['mobdrag-svg', 'ct-svg']) },
@@ -1181,12 +1231,13 @@ const PHONE_PAGES = [
 
 // A finger that lands on a figure's point moves the point, not the page. Sent
 // as raw touches: Playwright's tap has no drag, and a synthetic DOM event
-// would never make the browser scroll.
-async function phoneDragCheck(page) {
+// would never make the browser scroll. `points` names each one by its widget
+// and its data-<attr>; `swiped` is the widget whose chart is then swiped.
+async function phoneDragCheck(page, attr, points, swiped) {
   await phoneWidthCheck(page);
   const cdp = await page.context().newCDPSession(page);
-  for (const [widget, mark] of [['w-tangent', 'v'], ['w-rigid', 'G'], ['w-torus', 'tau']]) {
-    const handle = page.locator(`#${widget}-board [data-mark=${mark}]`);
+  for (const [widget, mark] of points) {
+    const handle = page.locator(`#${widget}-board [data-${attr}=${mark}]`);
     await handle.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
     await page.waitForTimeout(300);
     const box = await handle.boundingBox(), said = await handle.getAttribute('aria-label');
@@ -1201,7 +1252,7 @@ async function phoneDragCheck(page) {
     assert(await handle.getAttribute('aria-label') !== said && now.y < box.y - 5, `${widget}: ${mark} did not follow the finger`);
   }
   // Off its points a chart still holds the page; the tick numbers beside it scroll it, so a reader can get past.
-  const board = page.locator('#w-rigid-board');
+  const board = page.locator(`#${swiped}-board`);
   for (const [where, x, holds] of [['inside a chart', 0.3, true], ['on the tick numbers', 0.03, false]]) {
     await board.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
     await page.waitForTimeout(300);
@@ -1212,7 +1263,7 @@ async function phoneDragCheck(page) {
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
     await page.waitForTimeout(300);
     const moved = await page.evaluate(() => scrollY) - top;
-    assert((moved === 0) === holds, `w-rigid: a swipe ${where} scrolled the page ${moved}px`);
+    assert((moved === 0) === holds, `${swiped}: a swipe ${where} scrolled the page ${moved}px`);
   }
   // The same for a picture in space: the finger turns it, seen by a name that moves with it.
   const stage = page.locator('#w-orbit-stage canvas');
