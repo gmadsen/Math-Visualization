@@ -107,7 +107,7 @@ export const FIGURES = {
       function draw() {
         fig.clear(); const par = Array.from({ length: 81 }, (_, i) => { const b = -2.4 + 0.06 * i; return [b, b * b]; });
         P.path([[-1.55, 2.4], ...par.filter(([b]) => Math.abs(b) < 1.55), [1.55, 2.4]], { fill: 'color-mix(in srgb, var(--green) 22%, transparent)', stroke: 'none', close: 1 }); P.path(par, { stroke: 'var(--pink)', 'stroke-width': 2.5 });
-        P.text([0, 2], 'elliptic', { fill: 'var(--green)' }); P.text([1.05, -1.5], 'hyperbolic', { fill: 'var(--blue)' }); P.text([-1.4, 0.4], 'parabolic', { fill: 'var(--pink)' });
+        P.text([0, 2], 'elliptic', { fill: 'color-mix(in srgb, var(--green) 60%, var(--ink))' }); P.text([1.05, -1.5], 'hyperbolic', { fill: 'var(--blue)' }); P.text([-1.4, 0.4], 'parabolic', { fill: 'var(--pink)' });
         P.drag('q', 'the point (b, c)', z, { ok: ([b, c]) => Math.abs(b) <= 2 && Math.abs(c) <= 2, say: (w) => 'b = ' + num(w[0]) + ', c = ' + num(w[1]) }, (w) => { z = w; goals.update(); draw(); });
         const m = slopes(z[0], z[1]);
         for (const k of m) for (let s = -14; s <= 14; s++) Q.path([[-3, s - 3 * k], [3, s + 3 * k]], { stroke: 'var(--blue)', 'stroke-width': s ? 1 : 3 });
