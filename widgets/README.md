@@ -15,6 +15,8 @@ widgets/
 
 Both `renderMarkup` and `renderScript` are **pure functions of params** producing the widget's HTML bytes; `scripts/render-topic.mjs` calls them when rendering a topic page. Only structured slugs (data in params, no script body) can be rendered by another frontend from schema + params alone — `examples/react-consumer/` does this for one widget, `composition-explorer`.
 
+`gallery.json`, beside the slugs, is the hand-picked list behind [`gallery.html`](../gallery.html), the readers' page of figures by field: at most twelve per field, best first, each with a plain name and one sentence on what to do. The pictures are drawn from the live figures by `scripts/build-gallery.mjs`, which fails if a listed widget is renamed, removed or stops drawing an SVG as it opens: change or drop its entry in the same commit.
+
 ## Shared and bespoke generic slugs
 
 The table below covers the registry's **shared** modules (one renderer for many widgets via a `oneOf` on `interaction`) and the **bespoke generic** modules (one renderer for one widget that's deliberately reusable). Topic-specific artifact slugs — one renderer per concrete widget on a single topic page, named like `algebraic-curves-jacobian-lattice` — are the long tail (most of the registry) and aren't enumerated here. The per-slug instance count is in `audits/coverage-stats.md` § "Per-slug registry adoption" (generated locally by `node scripts/rebuild.mjs`; not committed). Authors choosing a widget for a new section should pick from this table first; reach for an artifact slug only when the gesture genuinely doesn't fit any of the shared families.
