@@ -65,16 +65,16 @@ export function zoomControls() {
 
 /**
  * The widget around a figure module. `board` is the static picture (an
- * <svg>); `controls` the inner HTML of the controls row; `readout` the
+ * <svg>); `controls` the inner HTML of the controls row, or of each row; `readout` the
  * readout's text for the opening state. `boardClass` names the frame in
- * css/figure.css: mv-board for one plot, mv-charted for a picture beside a chart.
+ * css/figure.css: mv-board for a board, mv-charted for a picture beside a chart.
  */
 export function figureWidget({ widgetId, figure, title, hint, board, controls, readout, boardClass = 'mv-board' }) {
   return [
     `<div class="widget" id="${widgetId}" data-figure="${figure}" data-figure-state="static">`,
     `  <div class="hd"><div class="ttl">${escapeHtml(title)}</div><div class="hint"><span class="mv-live-only">${escapeHtml(hint)}</span><span class="mv-static-only">${STATIC_NOTE}</span></div></div>`,
     `  <div class="${boardClass}" id="${widgetId}-board">${board}</div>`,
-    `  <div class="row mv-live-only">${controls}</div>`,
+    ...[controls].flat().map((row) => `  <div class="row mv-live-only">${row}</div>`),
     `  <div class="readout" id="${widgetId}-out" aria-live="polite">${readout}</div>`,
     '</div>',
   ].join('\n');
