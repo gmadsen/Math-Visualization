@@ -9,6 +9,11 @@ import { GOALS, MARKS, SLIDER, above, below, chance, density, moved, nudged, ope
 
 const near = (a, b, tol = 1e-9, what = '') => assert.ok(Math.abs(a - b) < tol, `${what} ${a} vs ${b}`);
 const MODES = ['max', 'shape', 'flood'];
+/** Whether a path of straight pieces enters a box. */
+const crosses = (d, b) => {
+  const ps = [...d.matchAll(/([-\d.]+),([-\d.]+)/g)].map((m) => [+m[1], +m[2]]);
+  return ps.some(([x, y], i) => { const [u, v] = ps[Math.max(0, i - 1)], n = Math.ceil(Math.hypot(x - u, y - v) / 2) + 1; for (let k = 0; k <= n; k++) { const p = u + ((x - u) * k) / n, q = v + ((y - v) * k) / n; if (p > b.x && p < b.x + b.w && q > b.y && q < b.y + b.h) return true; } return false; });
+};
 function* states(mode) {
   const o = opening(mode);
   if (mode === 'max') for (let k = 0; k <= 10; k++) for (let i = 0; i <= 120; i++) yield { ...o, k, x: i / 10 };
@@ -66,6 +71,7 @@ test('readouts are short, points land where their pixels say, labels stay in the
       assert.ok(!/NaN|undefined|Infinity|-0\.0\$/.test(t) && t.split(' ').length <= 40, t);
       for (const x of sc.strokes) assert.ok(!/NaN|Infinity/.test(x.d));
       for (const m of MARKS[mode]) if (!m.bare) assert.deepEqual(moved(mode, s, m.id, pointAt(mode, sc, sc.dots.find((d) => d.id === m.id).p)), { ...s, x: s.x + 0 });
+      for (const l of sc.labels) if (MARKS[mode].find((m) => m.id === l.id)?.bare) for (const x of sc.strokes) assert.ok(!crosses(x.d, l.box), `${mode}: ${x.id} runs through ${l.id}, ${JSON.stringify(s)}`);
       sc.labels.forEach((l, i) => { all++; if (l.box.x < 0 || l.box.y < 0 || l.box.x + l.box.w > w || l.box.y + l.box.h > h || sc.labels.slice(i + 1).some((k) => boxesOverlap(l.box, k.box))) bad++; });
     }
     assert.ok(bad <= 0.03 * all, `${mode} at ${w}×${h}: ${bad} of ${all} labels are crowded`);
