@@ -210,7 +210,10 @@ export function layout({ planes, items, handles, taps }, w) {
     else if (i.kind === 'dot') stroke(round(x, y, i.r), i);
     else if (i.kind === 'ring') stroke(round(x, y, Math.max(0.1, i.r * s)), i);
     else if (i.kind === 'band') { const [ox, oy] = to(k, [0, 0]); stroke(round(ox, oy, i.r1 * s) + (i.r0 ? round(ox, oy, i.r0 * s) : ''), i); }
-    else if (i.kind === 'cell') { const [cx, cy] = to(k, [i.x, i.y + i.h]); stroke(`M${r1(cx)} ${r1(cy)}h${r1(i.w * s)}v${r1(i.h * s)}h${r1(-i.w * s)}Z`, { ...i, style: { ...i.style, 'shape-rendering': 'crispEdges' } }); }
+    else if (i.kind === 'cell') { // Edges are rounded, not sizes: two cells side by side share one.
+      const [x0, y0] = to(k, [i.x, i.y + i.h]), [x1, y1] = to(k, [i.x + i.w, i.y]);
+      stroke(`M${r1(x0)} ${r1(y0)}H${r1(x1)}V${r1(y1)}H${r1(x0)}Z`, { ...i, style: { ...i.style, 'shape-rendering': 'crispEdges' } });
+    }
     else if (i.kind === 'cross') stroke(`M${r1(x - 6)} ${r1(y - 6)}l12 12m0 -12l-12 12`, i);
     else if (i.kind === 'image') { const [cx, cy] = to(k, [-planes[k].a, planes[k].b]); pictures.push({ id: `i${pictures.length}`, href: i.href, x: cx, y: cy, w: 2 * planes[k].a * s, h: 2 * planes[k].b * s }); }
     else caption([x + i.dx, y + i.dy], i);
