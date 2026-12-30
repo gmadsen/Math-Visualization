@@ -149,6 +149,22 @@ const PAGES = [
     ],
   },
   {
+    // Elliptic curves. Plane figures of js/figures/elliptic-planes.mjs: points that run along a curve, buttons, sliders.
+    page: 'elliptic-curves.html',
+    interact: [
+      { widget: 'disc', drag: '#disc-board [data-key="c"]', by: [-72, 0] },
+      { widget: 'w-ec-infinity', range: '#in-s' },
+      { widget: 'w-gl-drag', drag: '#w-gl-drag-board [data-key="p"]', by: [20, -30] },
+      { widget: 'gl', keys: '#gl-board [data-key="q"]', press: ['ArrowRight'], verify: goalState('open') },
+      { widget: 'rep', keys: '#rep-board [data-key="p"]', press: ['ArrowRight'], verify: goalState('open') },
+      { widget: 'tf', click: '#fi-p [data-v="11"]' },
+      { widget: 'ec-j', drag: '#ec-j-board [data-key="c"]', by: [-42, 23] },
+      { widget: 'lat', keys: '#lat-board [data-key="z"]', press: ['ArrowRight'], verify: goalState('open') },
+      { widget: 'w-ec-lattice', click: '#cm-l [data-v="triangles"]' },
+      { widget: 'ec-mw', range: '#di-n' },
+    ],
+  },
+  {
     // Modular forms. Plane figures of js/figures/modular-planes.mjs: the upper half-plane, lattices, buttons, sliders.
     page: 'modular-forms.html',
     interact: [
