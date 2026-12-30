@@ -633,10 +633,32 @@ const PAGES = [
     interact: [{ widget: 'w-curv-3d', drag: 'svg', by: [140, -40] }],
   },
   {
-    // Probability & statistics. Slider widget plus a quiz (mcq + numeric +
-    // multi-select).
+    // Probability theory, on the teaching patterns: a sigma-algebra built from sets, product rules,
+    // Bayes in whole people, laws, inequalities, modes of convergence, limit theorems, processes.
     page: 'probability-theory.html',
-    interact: [{ widget: 'w-bayes', range: '#b-prior' }],
+    interact: [
+      { widget: 'w-events', click: '[data-key=s14]', verify: goalState('open') },
+      { widget: 'w-events', click: '[data-key=s0]' },
+      { widget: 'w-events', click: '[data-key=s15]', verify: goalState('met') },
+      { widget: 'w-indep', click: '[data-key=B1]', verify: goalState('open') },
+      { widget: 'w-indep', click: '[data-key=B2]', verify: goalState('met') },
+      { widget: 'w-bayes', click: '#by-sens [data-v="100"]', verify: goalState('open') },
+      { widget: 'w-bayes', click: '.mv-targets-acts button >> nth=0', verify: goalState('conceded') },
+      { widget: 'w-cdf', range: '#cd-u' },
+      { widget: 'w-dist', range: '#di-n' },
+      { widget: 'w-scale', click: '[data-key=p3]', verify: goalState('open') },
+      { widget: 'w-uncor', click: '[data-key="g0,0"]', verify: goalState('open') },
+      { widget: 'w-mgf', range: '#cf-t' },
+      { widget: 'w-prob-conv', click: '#cm-at [data-v=walk]', verify: goalState('open') },
+      { widget: 'w-prob-conv', click: '#cm-w [data-v="1"]', verify: goalState('met') },
+      { widget: 'w-lln', click: '#ll-n [data-v="1024"]', verify: goalState('met') },
+      { widget: 'w-clt', click: '#ct-n [data-v="256"]', verify: goalState('met') },
+      { widget: 'w-markov', click: '#mk-b [data-v="0.75"]', verify: goalState('open') },
+      { widget: 'w-markov', click: '#mk-a [data-v="0.25"]', verify: goalState('met') },
+      { widget: 'w-prob-martingale', click: '[data-key="n1,1"]', verify: goalState('met') },
+      { widget: 'w-bm', click: '#bm-n [data-v="1024"]', verify: goalState('open') },
+      { widget: 'w-bm', click: '#bm-s [data-v=half]', verify: goalState('met') },
+    ],
     quiz: 'sample-spaces-events',
   },
   {
