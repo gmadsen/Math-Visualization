@@ -164,7 +164,7 @@ export const FIGURES = {
     height: 300,
     desc: 'A square with its boundary run counterclockwise, the part of each side in the integral, and the integral divided by the area.',
     draw(fig) {
-      const P = fig.plane(145, 145, 54, 2.5), inp = fig.control('sq-h', 1), out = fig.control('sq-h-v'); let form = 'half'; /** @type {Pt} */ let p = [1, 0];
+      const P = fig.plane(145, 145, 51, 2.65), inp = fig.control('sq-h', 1), out = fig.control('sq-h-v'); let form = 'half'; /** @type {Pt} */ let p = [1, 0];
       const change = () => { goals.update(); draw(); }, btn = fig.choice('sq-f', () => form, (v) => { form = v; change(); }), h = () => 2 ** (1 - inp.value), loop = () => along(form, square(p, h())), q = () => loop() / h() ** 2;
       inp.addEventListener('input', () => change());
       function draw() {
