@@ -47,473 +47,76 @@
 <link rel="preload" href="./fonts/charis-sil/charis-sil-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./css/topic.css">
 <link rel="stylesheet" href="./css/page.css">
-<style>
-  :root{
-    --scrub-hover:#fff09a;   /* timeline scrubber under the pointer; light value below */
-    --map-small-label-opacity:0.45;  /* small world-map region labels */
-    /* era palette — derived from accents but distinct enough to be readable as bands */
-    --era-prehistory:#c19a5a;
-    --era-ancient:#d8a657;
-    --era-classical:#7daea3;
-    --era-asian-islamic:#a9b665;
-    --era-medieval:#b5915e;
-    --era-renaissance:#e78a4e;
-    --era-enlightenment:#d3869b;
-    --era-19c:#89b482;
-    --era-20c:#7daea3;
-    --era-modern:#c8a5d4;
-    /* Set by the era-scroll-wash IIFE: tracks the era currently in view.
-       Sidetoc highlight + the body::before stripe pick up this color so the
-       page's accent follows the reader through the chronology. Default
-       (yellow) shows when the reader is above any era (hero / timeline / map)
-       or below the last (lineage / further). */
-    --current-era-color: var(--yellow);
-}
-  html[data-theme="light"]{--scrub-hover:#e0ad1f;--map-small-label-opacity:0.85;}
-  /* The 4-px left stripe under the body that picks up --current-era-color.
-     Scoped to the era sections; we don't bleed the wash into hero / further. */
-  body::before{
-    content:"";position:fixed;left:0;top:0;bottom:0;width:4px;
-    background:var(--current-era-color);
-    transition:background 800ms ease;
-    pointer-events:none;z-index:1;
-    opacity:.55;
-  }
-  /* Sidetoc active link follows the wash. Falls back to yellow when nothing
-     is active so the empty state is unchanged. */
-
-  @media (prefers-reduced-motion: reduce){
-    body::before{ transition:none }
-  }
-
-  .small{font-size:.88rem;color:var(--mute)}
-
-  /* display-prefs hooks */
-  html[data-hide-widgets] .widget { display: none !important; }
-  .mv-display-toggles { display: inline-flex; gap: .6rem; align-items: center; }
-  .mv-display-toggle { background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; cursor: pointer; font-size: 1.05rem; line-height: 1; color: inherit; transition: background 120ms ease, border-color 120ms ease; }
-  .mv-display-toggle:hover { background: var(--panel); border-color: var(--mute); }
-  .mv-display-toggle--off { opacity: 0.35; }
-
-  /* === Era card cluster (sits next to / inside narrative sections) === */
-  .era-card{background:linear-gradient(135deg, color-mix(in srgb, var(--era-color, var(--mute)) 14%, var(--panel)), var(--panel) 60%);
-    border:1px solid var(--line);border-radius:10px;padding:1rem 1.1rem;margin:1rem 0 1.4rem;
-    border-left:4px solid var(--era-color, var(--mute))}
-  .era-card .era-eyebrow{font-size:.8rem;color:color-mix(in srgb, var(--era-color, var(--mute)) var(--accent-text-mix), var(--ink));font-weight:600;margin-bottom:.2rem}
-  .era-card .era-range{color:var(--mute);font-size:.86rem;font-variant-numeric:tabular-nums;margin-left:.5rem}
-  .era-card h2{margin:.1rem 0 .4rem;border-bottom:none;padding-bottom:0}
-  .era-card .era-blurb{color:var(--mute);font-size:.95rem;margin:.3rem 0 .5rem}
-
-  /* === Collapsible-era container ===
-     Each era's narrative is wrapped in <details class="era"> with the
-     era-card as the <summary>. Default closed so first-time readers see
-     a tight overview rather than a 12,000-word wall. The expand-all /
-     collapse-all controls below the world map give one-click access to
-     the long-form view. */
-  details.era{margin:0;padding:0}
-  details.era > summary{list-style:none;cursor:pointer;outline:none}
-  details.era > summary::-webkit-details-marker{display:none}
-  details.era > summary::marker{display:none}
-  details.era > summary > .era-card{position:relative;margin:1rem 0 1rem;
-    transition:border-color 150ms ease, background 150ms ease}
-  details.era > summary > .era-card::after{
-    content:"▾";position:absolute;right:1rem;top:1rem;
-    color:color-mix(in srgb, var(--era-color, var(--mute)) var(--accent-text-mix), var(--ink));font-size:1rem;line-height:1;
-    transition:transform 200ms ease;
-    -webkit-user-select:none;user-select:none;
-  }
-  details.era[open] > summary > .era-card::after{transform:rotate(180deg)}
-  details.era:not([open]) > summary > .era-card .era-blurb{margin-bottom:.2rem}
-  details.era > summary:focus-visible > .era-card{
-    outline:2px solid var(--cyan);outline-offset:2px}
-  details.era[open] > summary > .era-card{
-    border-bottom-left-radius:0;border-bottom-right-radius:0;
-    margin-bottom:0;border-bottom:1px dashed var(--line)}
-  details.era > .era-body{
-    background:color-mix(in srgb, var(--era-color, var(--panel)) 4%, var(--bg));
-    border:1px solid var(--line);border-top:none;border-left:4px solid var(--era-color, var(--mute));
-    border-radius:0 0 10px 10px;padding:.6rem 1.1rem 1rem;margin-bottom:1.4rem}
-  /* Expand-all / collapse-all rail */
-  .era-controls{display:flex;gap:.5rem;align-items:center;margin:1rem 0 .5rem;
-    flex-wrap:wrap;color:var(--mute);font-size:.88rem}
-  .era-controls .small-hint{margin-right:auto}
-  .era-controls button{background:var(--panel2);border:1px solid var(--line);
-    color:var(--ink);border-radius:6px;padding:.32rem .7rem;font-size:.85rem;cursor:pointer;
-    -webkit-user-select:none;user-select:none}
-  .era-controls button:hover{background:var(--hover)}
-  .era-controls button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
-
-  /* === Cross-widget selection halo (bus-highlight) ===
-     Triggered when any surface dispatches MVHistoryBus.selectPerson(id).
-     Pulses the matching event-dot, pin, lineage node, and inline person
-     card — so a click on any one surface glows the same person across all
-     four. Animation is keyed to be brief (1.6s, 2 cycles) so it reads as
-     "look here" rather than as a permanent style. */
-  @keyframes bus-pulse {
-    0%   { filter: drop-shadow(0 0 0 var(--yellow)); }
-    50%  { filter: drop-shadow(0 0 8px var(--yellow)) drop-shadow(0 0 14px var(--yellow)); }
-    100% { filter: drop-shadow(0 0 0 var(--yellow)); }
-  }
-  .bus-highlight{ animation: bus-pulse 0.8s ease-in-out 2; }
-  .bus-highlight circle{ stroke: var(--yellow) !important; stroke-width: 2 !important; }
-  .bus-highlight rect { stroke: var(--yellow) !important; stroke-width: 2.4 !important; }
-  @media (prefers-reduced-motion: reduce){
-    .bus-highlight{ animation: none }
-  }
-
-  /* mathematician inline card */
-  .person{display:grid;grid-template-columns:auto 1fr;gap:.7rem 1rem;align-items:start;
-    background:var(--panel);border:1px solid var(--line);border-radius:8px;
-    padding:.7rem .9rem;margin:.8rem 0;
-    cursor:default}
-  .person[data-person-id]{cursor:pointer;transition:border-color 150ms ease, transform 150ms ease}
-  .person[data-person-id]:hover{border-color:var(--accent, var(--yellow));transform:translateY(-1px)}
-  .person.bus-highlight{
-    border-color: var(--yellow);
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--yellow) 40%, transparent);
-  }
-  .person .glyph{width:46px;height:46px;border-radius:50%;
-    background:var(--panel2);border:1px solid var(--line);
-    display:flex;align-items:center;justify-content:center;
-    font-weight:600;color:var(--accent, var(--yellow));font-size:.95rem;letter-spacing:.02em;
-    flex-shrink:0;overflow:hidden}
-  .person .glyph svg{width:30px;height:30px;color:var(--accent, var(--yellow))}
-  .person .glyph svg text{font-variant-numeric:tabular-nums}
-  .person .pinfo .pname{font-weight:600;color:var(--ink)}
-  .person .pinfo .pmeta{color:var(--mute);font-size:.85rem;font-variant-numeric:tabular-nums}
-  .person .pinfo .pblurb{margin-top:.3rem;color:var(--ink);font-size:.93rem;line-height:1.5}
-
-  /* timeline widget */
-  .timeline-wrap{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:10px;
-    padding:.6rem .8rem 1rem;margin:1rem 0}
-  .timeline-controls{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin-bottom:.6rem}
-  .timeline-controls .era-chip{background:var(--panel2);border:1px solid var(--line);color:var(--ink);
-    border-radius:999px;padding:.2rem .65rem;font-size:.78rem;cursor:pointer;
-    display:inline-flex;align-items:center;gap:.35rem;
-    -webkit-user-select:none;user-select:none}
-  .timeline-controls .era-chip i{width:9px;height:9px;border-radius:50%;
-    background:var(--era-color,var(--mute));display:inline-block}
-  .timeline-controls .era-chip:hover{background:var(--hover)}
-  .timeline-controls .era-chip.muted{opacity:.4}
-  /* Active chip: a 1px colored border on a dark panel was barely visible.
-     Now: a 2px era-color border + a translucent fill in the same hue + a
-     slight era-color glow so the active filter pops at a glance. */
-  .timeline-controls .era-chip.active{
-    border-color:var(--era-color,var(--yellow));
-    border-width:2px;
-    padding:calc(.2rem - 1px) calc(.65rem - 1px);
-    background:color-mix(in srgb, var(--era-color,var(--yellow)) 22%, var(--panel2));
-    /* Use --ink (theme-aware) instead of hardcoded #fff. In light mode
-       --panel2 is cream and the 22%-era-color mix lands in pale-beige —
-       white text on that is illegible. --ink is dark in light theme so
-       the chip stays readable in both. */
-    color:var(--ink);
-    font-weight:600;
-    box-shadow:0 0 8px color-mix(in srgb, var(--era-color,var(--yellow)) 55%, transparent);
-  }
-  /* The era-color dot inside the chip should also glow when active. */
-  .timeline-controls .era-chip.active i{
-    box-shadow:0 0 6px var(--era-color,var(--yellow));
-  }
-  .timeline-search{background:var(--inset);color:var(--ink);border:1px solid var(--line);
-    border-radius:6px;padding:.3rem .55rem;font-size:.85rem;min-width:160px}
-  /* Zoom-control trio (added in the timeline + map widget chip row).
-     Buttons inherit era-chip styling for visual consistency; the
-     symbol-only label gets a tighter padding so + / − / ⌖ don't read
-     as oversized chips. */
-  .zoom-controls{display:inline-flex;gap:.25rem;margin-left:.4rem}
-  .zoom-controls .zoom-btn{padding:.2rem .5rem;min-width:1.8em;
-    font-variant-numeric:tabular-nums;font-size:.95rem;line-height:1.2}
-  .tl-svg-wrap{overflow-x:auto;overflow-y:visible;border-radius:8px;
-    background:var(--inset);border:1px solid var(--line)}
-  svg.tl{display:block;background:transparent;width:100%;height:auto}
-  @media (max-width:880px){ svg.tl{min-width:880px} }
-  /* Default band opacity is .32 so several eras can coexist without the
-     timeline becoming a wash of color. When a filter is active and other
-     bands are dimmed to .06, the still-active band needs to POP, not just
-     stay at the default — bump active bands to .55 and add a 1px outline
-     in their era color so they read as deliberately selected. */
-  .tl .era-band{opacity:.32}
-  .tl .era-band.dim{opacity:.06}
-  .tl .era-band.active-band{opacity:.55;stroke:var(--era-color,var(--yellow));stroke-width:1.5}
-  .tl .era-label.active-label{opacity:1;font-weight:700}
-  .tl .era-label{font-size:11px;fill:var(--ink);font-weight:600;
-    opacity:.85}
-  .tl .axis-tick line{stroke:var(--line)}
-  .tl .axis-tick text{fill:var(--mute);font-size:11px;font-variant-numeric:tabular-nums}
-  .tl .axis-zero line{stroke:var(--mute);stroke-dasharray:3 3}
-  .tl .event-dot{cursor:pointer;outline:none}
-  .tl .event-dot circle{stroke:var(--inset);stroke-width:1.4;transition:r 120ms ease,filter 120ms ease}
-  .tl .event-dot:hover circle{filter:drop-shadow(0 0 6px var(--era-color,var(--yellow)))}
-  .tl .event-dot:focus-visible circle{stroke:var(--cyan);stroke-width:2.2;
-    stroke-dasharray:3 2;filter:drop-shadow(0 0 6px var(--cyan))}
-  .tl .event-dot.selected circle{stroke:var(--yellow);stroke-width:2}
-  .tl .event-dot.match circle{filter:drop-shadow(0 0 8px var(--yellow))}
-  .tl .event-dot.dim{opacity:.18}
-  /* When a filter is active, ALL non-dimmed dots are the selected era —
-     give them a soft halo so the filter result reads at a glance. */
-  .tl[data-era-filter] .event-dot:not(.dim) circle{
-    filter:drop-shadow(0 0 4px var(--era-color,var(--yellow)));
-  }
-  .tl .event-dot text{font-size:10.5px;fill:var(--ink);pointer-events:none}
-  /* Detail card: deliberately keeps the dark hardcoded background even in
-     light theme — adjacent to the dark SVG viewport, lets era-coloured pills
-     read at the same contrast as the dots. The `color:#fff` text inside is
-     paired with that fixed-dark background, not the page --bg. */
-  .tl-detail{margin-top:.7rem;background:var(--inset);border:1px solid var(--line);border-radius:8px;
-    padding:.7rem .9rem;min-height:4.4em;font-size:.93rem;color:var(--ink)}
-  .tl-detail .empty{color:var(--mute);font-style:italic}
-  .tl-detail .ev-title{font-weight:600;color:var(--heading);margin-left:.6rem}
-  .tl-detail .ev-year{color:color-mix(in srgb, var(--era-color,var(--yellow)) var(--accent-text-mix), var(--ink));font-variant-numeric:tabular-nums;font-weight:600;
-    border:1px solid var(--era-color,var(--yellow));border-radius:6px;padding:1px 8px;font-size:.88rem}
-  .tl-detail .ev-meta{color:var(--mute);font-size:.85rem;margin:.3rem 0 .25rem;display:flex;gap:.6rem;flex-wrap:wrap}
-  .tl-detail .ev-meta .pill{margin-right:0}
-  .tl-detail .ev-summary{color:var(--ink);margin:.3rem 0;line-height:1.5}
-  .tl-detail .ev-link{display:inline-block;margin-top:.3rem;color:var(--cyan);
-    text-decoration:none;font-size:.88rem;border-bottom:1px dashed var(--cyan)}
-  .tl-detail .ev-link:hover{color:var(--heading);border-bottom-style:solid}
-
-  /* world map widget */
-  .map-wrap{position:relative;background:var(--panel);border:1px solid var(--line);
-    border-radius:10px;padding:.6rem .8rem 1rem;margin:1rem 0}
-  .map-svg-wrap{background:var(--inset);border:1px solid var(--line);border-radius:8px;
-    overflow:hidden;position:relative}
-  svg.map{display:block;width:100%;background:transparent;cursor:default}
-  .map .graticule{fill:none;stroke:var(--line);stroke-width:.5;opacity:.4}
-  .map .equator{stroke:var(--mute);stroke-dasharray:3 3;stroke-width:.6;opacity:.5}
-  .map .continent{fill:var(--panel2);stroke:var(--line);stroke-width:.7;
-    transition:fill 200ms ease}
-  .map .pin{cursor:pointer;outline:none}
-  /* Pin stroke was `#0b0f16` matching the SVG background, which made each
-     pin look cut OUT of any continent it sat over (a dark halo eaten into
-     the panel-2 continent fill — the "map artifact" effect). Switch to a
-     slightly-lighter ink-toned stroke so the pin reads as a coloured dot
-     with a clean contrast ring on both ocean and continent. */
-  .map .pin circle{stroke:var(--ink);stroke-width:1.2;stroke-opacity:.45;
-    transition:r 120ms ease,filter 120ms ease}
-  .map .pin:hover circle{filter:drop-shadow(0 0 6px var(--era-color,var(--yellow)))}
-  .map .pin:focus-visible circle{stroke:var(--cyan);stroke-width:2.2;stroke-opacity:1;
-    stroke-dasharray:3 2;filter:drop-shadow(0 0 6px var(--cyan))}
-  .map .pin.selected circle{stroke:var(--yellow);stroke-width:2;stroke-opacity:1}
-  .map .pin.scrub-out{opacity:.28}
-  /* Era / lineage filter dims non-matching pins. Drop further (.10) than
-     the previous .18 so the active subset reads as the foreground when a
-     filter is on. */
-  .map .pin.dim{opacity:.10}
-  /* When both flags apply, the explicit era/lineage filter (.dim) wins over
-   * the ambient scrubber dim (.scrub-out). Source order matters: ties on
-   * specificity (0,2,1) → later rule wins. */
-  .map .pin.scrub-out.dim{opacity:.10}
-  /* Era-filter highlighting on the map. Per-ring rather than per-pin: each
-     concentric circle in a multi-event cluster is tagged with `data-era` at
-     construction (widget-history-map.js); applyState() then adds `era-match`
-     to rings whose era is in the active filter set and `era-fade` to the
-     rest. The matching ring grows AND glows in its own color; non-matching
-     rings fade nearly to invisibility, so the active era stands out
-     dramatically — matching the timeline's "dim everything except this era"
-     visual contract.
-       The plain `.map[data-era-filter] .pin circle` rule is the fallback
-     for any defensive-shouldn't-happen path where rings lack the tag. */
-  .map[data-era-filter] .pin:not(.dim) circle{
-    transition:filter 220ms ease, opacity 220ms ease, transform 220ms ease,
-               r 220ms ease, stroke-width 220ms ease;
-  }
-  .map[data-era-filter] .pin:not(.dim) circle:not(.era-fade):not(.era-match){
-    filter:drop-shadow(0 0 4px var(--era-color,var(--yellow)));
-  }
-  .map .pin circle.era-match{
-    /* Bigger + multiple stacked drop-shadows for a strong signal even at
-       small pin sizes (4-11px) on a world map projected to ~675px wide.
-       transform-box=fill-box scales the circle around its own centre so
-       the cx/cy=0 anchor stays put. The stroke is contrast-against-ink
-       at full opacity so low-saturation eras (prehistory's caramel,
-       medieval's tan) get a hard outline that pops independently of
-       the era's fill — the drop-shadow alone isn't enough for a sepia
-       palette.  */
-    transform-box:fill-box;transform-origin:center;transform:scale(1.55);
-    filter:drop-shadow(0 0 4px var(--era-color,var(--yellow)))
-           drop-shadow(0 0 10px var(--era-color,var(--yellow)))
-           drop-shadow(0 0 20px var(--era-color,var(--yellow)));
-    stroke:var(--ink);stroke-width:1.4;stroke-opacity:1;
-  }
-  /* Non-matching rings inside an active pin: nearly invisible so the
-     matching ring isn't visually crowded. */
-  .map .pin circle.era-fade{opacity:0.06}
-  /* Pins with NO events in the active era set are dimmed — kept very faint
-     so the active set is the only visual focus, mirroring the timeline's
-     `.event-dot.dim {opacity:.18}` pattern but pushed further because map
-     pin density is so much higher. */
-  .map[data-era-filter] .pin.dim{opacity:0.06}
-  .map .pin{transition:opacity 200ms ease}
-  /* Scrubber styling */
-  .tl .tl-scrubber{cursor:ew-resize}
-  .tl .tl-scrubber rect{transition:fill 120ms ease}
-  .tl .tl-scrubber:hover rect{fill:var(--scrub-hover)}
-  /* One-time discoverability hint that follows the scrubber until the
-     reader interacts with it. Fades on dismiss so the page doesn't
-     keep nagging once the gesture has been learned.
-     It draws the eye by sliding a little along the drag direction, at full
-     opacity: the light theme's yellow is 3.9:1 on the timeline, so any fade
-     below about 85% is unreadable (a pulse down to 55% failed the theme
-     check whenever it was sampled at the low point). */
-  .tl .tl-scrubber-hint text{
-    animation: tl-scrub-hint-nudge 1.6s ease-in-out infinite;
-    transition: opacity 350ms ease;
-  }
-  .tl .tl-scrubber-hint.dismissed text{ opacity:0; animation:none }
-  @keyframes tl-scrub-hint-nudge{
-    0%, 100% { transform:translateX(-3px) }
-    50%      { transform:translateX(3px) }
-  }
-  @media (prefers-reduced-motion: reduce){
-    .tl .tl-scrubber-hint text{ animation:none }
-  }
-  .map .pin-label{font-size:10px;fill:var(--ink);pointer-events:none;
-    text-shadow:0 0 4px var(--inset), 0 0 4px var(--inset)}
-  .map-legend{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.5rem;color:var(--mute);font-size:.78rem}
-  .map-legend span{display:inline-flex;align-items:center;gap:.3rem}
-  .map-legend i{width:10px;height:10px;border-radius:50%;background:var(--era-color,var(--mute));
-    display:inline-block;border:1px solid var(--inset)}
-
-  /* lineage tree widget */
-  .lineage-wrap{background:var(--panel);border:1px solid var(--line);border-radius:10px;
-    padding:.7rem .9rem 1rem;margin:1rem 0}
-  .lineage-pickrow{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin-bottom:.5rem}
-  .lineage-pick{background:var(--panel2);border:1px solid var(--line);color:var(--ink);
-    border-radius:8px;padding:.32rem .7rem;font-size:.85rem;cursor:pointer}
-  .lineage-pick:hover{background:var(--hover)}
-  .lineage-pick.active{background:var(--yellow);color:var(--on-accent);border-color:var(--yellow)}
-  .lineage-svg-wrap{background:var(--inset);border:1px solid var(--line);border-radius:8px;overflow-x:auto}
-  svg.lineage{display:block;min-width:760px}
-  .lineage .ledge{fill:none;stroke:color-mix(in srgb, var(--line) 60%, var(--ink) 40%);stroke-width:1.2;opacity:.85}
-  .lineage .lnode{outline:none}
-  .lineage .lnode rect{stroke-width:1.5;cursor:pointer;
-    transition:stroke 150ms ease,fill 150ms ease}
-  .lineage .lnode:hover rect{filter:drop-shadow(0 0 8px var(--accent, var(--yellow)))}
-  .lineage .lnode:focus-visible rect{stroke:var(--cyan);stroke-width:2.5;
-    stroke-dasharray:4 2;filter:drop-shadow(0 0 8px var(--cyan))}
-  .lineage .lnode .lname{font-size:12.5px;font-weight:600;fill:var(--heading);pointer-events:none}
-  .lineage .lnode .lyear{font-size:10.5px;fill:var(--mute);font-variant-numeric:tabular-nums;pointer-events:none}
-  .lineage .lroot rect{fill:color-mix(in srgb, var(--yellow) 14%, transparent);stroke:var(--yellow);stroke-width:2}
-
-  /* === Era toys (the 9 inline interactives in era-bodies) ===
-     Promoted from per-toy scratch styling so the row reads as one
-     feature. The inner SVG canvas is theme-tracked (var(--panel2)) so
-     SVG text labels — which use var(--ink) — stay legible against the
-     surface in both dark and light themes. The .tl-detail / .map-svg-wrap
-     / .lineage-svg-wrap "always-dark" pattern used elsewhere on this
-     page is intentionally avoided here because the toy text is
-     theme-coloured. */
-  .era-toy .era-toy-body{display:flex;flex-direction:column;gap:.55rem}
-  .era-toy .era-toy-body .row{gap:.8rem;margin:.2rem 0}
-  .era-toy .era-toy-body input[type="range"]{max-width:220px}
-  .era-toy .era-toy-body input[type="text"],
-  .era-toy .era-toy-body input[type="number"]{width:140px}
-  .era-toy .era-toy-body svg{
-    background:var(--panel2);border:1px solid var(--line);border-radius:6px}
-  .era-toy .era-toy-body button{margin-top:.1rem}
-  .era-toy .era-toy-readout{margin-top:.5rem}
-
-  /* outbound cross-link garden */
-  .crosslinks{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.6rem;margin-top:1rem}
-  .crosslinks a{display:block;padding:.55rem .75rem;background:var(--panel);border:1px solid var(--line);
-    border-radius:8px;color:var(--ink);text-decoration:none;font-size:.92rem;line-height:1.4;
-    transition:border-color 150ms ease, transform 150ms ease}
-  .crosslinks a:hover{border-color:var(--cyan);transform:translateY(-1px)}
-  .crosslinks a .xl-eyebrow{display:block;color:var(--cyan);font-size:.8rem;margin-bottom:.2rem}
-  .crosslinks a .xl-title{font-weight:600;color:var(--ink)}
-
-  /* responsive */
-  @media (max-width:780px){
-
-    svg.tl{min-width:900px}
-    svg.lineage{min-width:680px}
-  }
-
-  /* ----- mastery + era-sync + curriculum links (meta-layer program) ----- */
-  .lineage .lnode.era-dim{opacity:.22}
-  .lineage .lnode .lmastery{fill:var(--green);pointer-events:none}
-  .ev-topics{margin-top:.5rem;font-size:.85rem;color:var(--mute)}
-  .ev-topics a{color:var(--cyan);text-decoration:none;border-bottom:1px dashed var(--cyan)}
-  .ev-topics a:hover{color:var(--yellow);border-bottom-color:var(--yellow)}
-</style>
+<link rel="stylesheet" href="./css/history-eras.css">
+<link rel="stylesheet" href="./css/history.css">
 <link rel="stylesheet" href="./css/theme-light.css">
 </head>
 <body>
 <nav class="toc" aria-label="Notebook"><button type="button" class="sidetoc-drawer-toggle" data-rail-toggle aria-controls="sidetoc-aside" aria-expanded="true">Contents</button><a class="toc-home" href="./index.html"><span class="toc-home-mark" aria-hidden="true">←</span><span class="toc-home-label">Interactive Mathematics Notebook</span></a><div class="breadcrumb"><span class="bc-here">History</span></div><div class="toc-more" id="toc-more"><form class="bar-search" role="search" action="./search.html"><input type="search" name="q" placeholder="Search the notebook" aria-label="Search the notebook"></form><span class="nav-links"><a class="nav-link" href="./topics.html">All topics</a><a class="nav-link" href="./pathway.html">Pathway</a><a class="nav-link" href="./mindmap.html">Mindmap</a><a class="nav-link" href="./progress.html">Your progress</a></span><span class="mv-reader-menu"></span></div>
-  <a href="#timeline">1&nbsp;Timeline</a>
-  <a href="#map">2&nbsp;World map</a>
-  <a href="#prehistory">3&nbsp;Prehistory</a>
-  <a href="#ancient">4&nbsp;Ancient</a>
-  <a href="#classical">5&nbsp;Classical</a>
-  <a href="#asian-islamic">6&nbsp;Asian&nbsp;&amp;&nbsp;Islamic</a>
-  <a href="#medieval">7&nbsp;Medieval</a>
-  <a href="#renaissance">8&nbsp;Renaissance</a>
-  <a href="#enlightenment">9&nbsp;18th–19th&nbsp;C</a>
-  <a href="#twentieth">10&nbsp;20th&nbsp;C</a>
-  <a href="#modern">11&nbsp;21st&nbsp;C</a>
-  <a href="#lineage">12&nbsp;Lineages</a>
-  <a href="#further">13&nbsp;Further</a>
+  <a href="#timeline">·&nbsp;Timeline and globe</a>
+  <a href="#prehistory">1&nbsp;Prehistory</a>
+  <a href="#ancient">2&nbsp;Ancient</a>
+  <a href="#classical">3&nbsp;Classical</a>
+  <a href="#asian-islamic">4&nbsp;Asian&nbsp;&amp;&nbsp;Islamic</a>
+  <a href="#medieval">5&nbsp;Medieval</a>
+  <a href="#renaissance">6&nbsp;Renaissance</a>
+  <a href="#enlightenment">7&nbsp;18th–19th&nbsp;C</a>
+  <a href="#twentieth">8&nbsp;20th&nbsp;C</a>
+  <a href="#modern">9&nbsp;21st&nbsp;C</a>
+  <a href="#lineage">·&nbsp;Lineages</a>
+  <a href="#further">·&nbsp;Where&nbsp;to&nbsp;next</a>
 <button type="button" class="toc-more-btn" aria-expanded="false" aria-controls="toc-more" aria-label="More: search, site pages and display">⋯</button>
 </nav>
-<script>
-const $ = (s,r=document)=>r.querySelector(s);
-const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
-const SVG = (tag,attrs={})=>{
-  const e = document.createElementNS('http://www.w3.org/2000/svg',tag);
-  for(const[k,v] of Object.entries(attrs)) e.setAttribute(k,v);
-  return e;
-};
-</script>
-
 
 <aside class="sidetoc" aria-label="Table of contents"></aside>
 
 <main>
 
-<section class="hero">
-  <h1>A history of mathematics</h1>
-  <p class="sub">Five thousand years of counting bones, clay tablets, dust-board algebra, infinite series, axiomatic foundations, and machine-checked proofs — laid out as a timeline you can scrub, a world map you can pan, and a narrative that connects the people to the ideas they passed forward. For the full cast as a browsable directory, see <a href="./whos-who.html">who's who</a>.</p>
-  <p class="small">The pages elsewhere in the notebook explain <em>what</em> these ideas are. This page is about <em>where</em> and <em>when</em> and <em>by whom</em> — and the threads that tie millennia of work into a single living tradition.</p>
-</section>
-
-<section id="timeline">
-  <h2>1. The timeline</h2>
-  <p>The whole story compressed onto one strip. Each dot is a breakthrough, colored by era; click for a short card with people, place, and a link to wherever the idea is unpacked elsewhere. Filter the chip row to isolate an era, or type into the search box to find a name or a keyword.</p>
-  <div class="widget timeline-wrap" id="tl-widget"></div>
-</section>
-
-<section id="map">
-  <h2>2. The world map of breakthroughs</h2>
-  <p>Mathematics is a universal subject practiced in particular places. The map pins every event from the timeline at the city it's most strongly associated with — Alexandria for Euclid, Baghdad for al-Khwarizmi, Göttingen for Riemann, Princeton for Gödel and Nash. Use the era chips below the map to color-filter; hover a pin for the headline.</p>
-  <div class="widget map-wrap" id="map-widget"></div>
-</section>
-
-<div class="era-controls" role="group" aria-label="Era expand controls">
-  <span class="small-hint">Each era below opens to a long-form essay; click a card to expand it.</span>
-  <button type="button" id="era-expand-all">Expand all</button>
-  <button type="button" id="era-collapse-all">Collapse all</button>
-</div>
-
-<section id="prehistory">
-  <details class="era" id="era-prehistory">
-    <summary>
-      <div class="era-card" style="--era-color:var(--era-prehistory)">
-    <div class="era-eyebrow">Era 1<span class="era-range">~50,000 – 3000 BCE</span></div>
-    <h2>3. Prehistory: marks on bone</h2>
-    <p class="era-blurb">Before writing, before number words even, our ancestors made tally marks on bones. These are not yet "mathematics" the way Euclid is mathematics — but they are the first surviving artifacts of a human keeping track.</p>
+<section class="hero hx-stage" id="timeline">
+  <div class="hx-text">
+    <h1>A history of mathematics</h1>
+    <p class="sub">Drag the timeline to see what was found and when. The globe turns to where. Everyone in the story is in <a href="./whos-who.html">who’s who</a>.</p>
+    <div class="widget hx-now" aria-live="polite">
+      <div class="hx-ev"></div>
+    </div>
   </div>
-    </summary>
-    <div class="era-body" data-era-narrative="prehistory">
-<p>A baboon's leg bone, twenty-nine notches cut into one edge, dug out of a rock shelter in the Lebombo Mountains on the border of Eswatini and South Africa. The carbon date came back at roughly 35,000 BCE — older than agriculture, older than pottery, older than the cave paintings at Lascaux by twenty millennia. Someone, in the late Pleistocene, sat down with a sharp flake and counted to twenty-nine. We don't know what they were counting. We don't know if they considered themselves to be counting. We don't even know if "twenty-nine" was a number in their head, or just the result of stopping when the bone ran out.</p>
+  <div class="widget hx-globe" id="map"></div>
+  <div class="widget hx-time">
+    <div class="hx-bar">
+      <button type="button" class="hx-play" aria-pressed="false"><span>Play</span></button>
+      <button type="button" class="hx-prev">Back</button>
+      <button type="button" class="hx-next">Next</button>
+      <button type="button" class="hx-scale">Draw to scale</button>
+      <input type="search" class="hx-search" placeholder="Name, place or idea" aria-label="Search the timeline">
+    </div>
+    <div class="hx-plot"></div>
+    <p class="hx-note" aria-live="polite"></p>
+  </div>
+</section>
 
+<div class="hx-story">
+<div class="hx-chapters">
+<p class="hx-intro">Nine chapters follow. Each opens with the same number, 29, the way its own age would have put it. <button type="button" class="hx-open-all" aria-pressed="false">Open every chapter</button></p>
+
+<section id="prehistory" class="hx-chapter" style="--era-color:var(--era-prehistory)">
+  <figure class="hx-29"><div class="hx-29-mark"><svg viewBox="0 0 520 92" role="img" aria-label="A bone with twenty-nine notches"><path class="hx-bone" d="M18 30C6 26 4 44 14 47C2 52 8 70 22 65C120 76 380 78 498 62C514 66 518 50 508 46C518 40 510 26 498 31C380 20 120 20 18 30Z"/><path class="hx-notch" d="M52.2 36.4l1.0 22.3M66.6 36.4l-0.3 27.8M79.9 36.8l-0.8 22.8M97.4 36.3l0.3 23.4M111.1 36.8l-1.0 23.5M124.7 38.2l0.2 21.6M140.2 36.2l0.0 21.8M153.9 38.1l0.0 26.0M169.6 37.3l0.4 23.2M183.8 38.1l-1.2 27.5M197.6 35.6l-1.0 22.7M211.2 36.6l-0.3 25.2M227.1 38.7l0.5 22.6M243.0 37.8l1.4 25.9M257.9 35.8l-0.7 27.8M269.5 38.7l1.2 21.1M284.5 38.7l1.4 27.0M300.9 38.0l-0.6 20.1M315.2 38.5l1.3 24.1M327.8 35.7l-0.2 21.8M342.5 35.8l-0.0 21.0M357.4 35.7l-1.4 26.3M374.4 35.8l0.4 27.0M387.0 36.3l1.1 26.1M402.8 38.2l0.2 22.5M417.6 38.1l-1.3 22.6M430.9 38.5l-0.6 25.4M446.0 36.5l-0.0 27.2M461.3 36.6l-1.0 22.8"/></svg></div><figcaption>Twenty-nine: one notch for each thing counted, as on the Lebombo bone.</figcaption></figure>
+  <h2>Prehistory: marks on bone</h2>
+  <p class="hx-when">About 50,000 to 3000 BCE</p>
+  <p class="hx-blurb">Before writing, before number words even, our ancestors made tally marks on bones. These are not yet "mathematics" the way Euclid is mathematics — but they are the first surviving artifacts of a human keeping track.</p>
+  <p>A baboon's leg bone, twenty-nine notches cut into one edge, dug out of a rock shelter in the Lebombo Mountains on the border of Eswatini and South Africa. The carbon date came back at roughly 35,000 BCE — older than agriculture, older than pottery, older than the cave paintings at Lascaux by twenty millennia. Someone, in the late Pleistocene, sat down with a sharp flake and counted to twenty-nine. We don't know what they were counting. We don't know if they considered themselves to be counting. We don't even know if "twenty-nine" was a number in their head, or just the result of stopping when the bone ran out.</p>
+
+  <details class="era" id="era-prehistory">
+    <summary><span class="hx-read">Read the chapter</span><span class="hx-unread">Close the chapter</span>
+      <span class="hx-part">What does it mean for a tally to be mathematics?</span>
+    </summary>
+    <div class="era-body">
 <p>This is where any honest history of mathematics has to begin, and where it has to start hedging. The <strong>Lebombo bone</strong> is the oldest surviving artefact that looks like a record of quantity. The <strong>Ishango bone</strong>, found near the source of the Nile in what is now the Democratic Republic of the Congo and dated to roughly 20,000 BCE, has three columns of marks whose totals — 60, 48, and 60 — are tantalising. One column lists 11, 13, 17, 19: every prime between 10 and 20. Another lists 11, 21, 19, 9: pairs that average to ten. Patterns or coincidence? The literature on this is, charitably, divided.</p>
 
 <div class="person" data-person-id="lebombo">
   <div class="glyph">LB</div>
   <div class="pinfo">
     <div class="pname">Lebombo bone (anonymous)</div>
-    <div class="pmeta">~35,000 BCE · Lebombo Mountains, Eswatini</div>
+    <div class="pmeta">~35,000 BCE, Lebombo Mountains, Eswatini</div>
     <div class="pblurb">A baboon fibula with 29 deliberate tally marks, excavated from Border Cave in the 1970s. Twenty-nine is suggestive — the lunar synodic month is 29.5 days — but a single bone with one column of marks is thin evidence for any specific intention. Still: somebody made these marks for a reason, and the reason was almost certainly to keep track of something that came in discrete units.</div>
   </div>
 </div>
@@ -538,18 +141,20 @@ const SVG = (tag,attrs={})=>{
   </details>
 </section>
 
-<section id="ancient">
-  <details class="era" id="era-ancient">
-    <summary>
-      <div class="era-card" style="--era-color:var(--era-ancient)">
-    <div class="era-eyebrow">Era 2<span class="era-range">3000 – 500 BCE</span></div>
-    <h2>4. Ancient: rope, clay, papyrus</h2>
-    <p class="era-blurb">Egypt and Mesopotamia: the first civilisations to write down arithmetic for taxes, calendars, and field-measurement. They had quadratic equations, Pythagorean triples, and a sexagesimal place-value system — a thousand years before the Greeks would call any of it geometry.</p>
-  </div>
-    </summary>
-    <div class="era-body" data-era-narrative="ancient">
-<p>In 1922 a New York publisher named George Arthur Plimpton bought a clay tablet from a dealer for ten dollars, donated it to Columbia University, and gave the world its single most consequential piece of evidence about Babylonian mathematics. <strong>Plimpton 322</strong> is a fragment of fired clay, roughly the size of a postcard, dated to about 1800 BCE. It has fifteen rows and four columns of cuneiform numerals. The columns, once decoded, list Pythagorean triples — integer solutions to $a^2 + b^2 = c^2$ — twelve hundred years before Pythagoras was born. Row eleven gives 45, 60, 75. Row four gives 12709, 13500, 18541. The scribe who carved this tablet had a method, and the method was not "guess and check."</p>
+<section id="ancient" class="hx-chapter" style="--era-color:var(--era-ancient)">
+  <figure class="hx-29"><div class="hx-29-mark"><svg viewBox="0 0 138 92" role="img" aria-label="Two corner wedges and nine upright wedges"><path class="hx-solid" d="M28 24L6 45L28 66L19 45ZM56 24L34 45L56 66L47 45ZM75 2L89 2L83.4 11L82 29L80.6 11ZM94 2L108 2L102.4 11L101 29L99.6 11ZM113 2L127 2L121.4 11L120 29L118.6 11ZM75 32L89 32L83.4 41L82 59L80.6 41ZM94 32L108 32L102.4 41L101 59L99.6 41ZM113 32L127 32L121.4 41L120 59L118.6 41ZM75 62L89 62L83.4 71L82 89L80.6 71ZM94 62L108 62L102.4 71L101 89L99.6 71ZM113 62L127 62L121.4 71L120 89L118.6 71Z"/></svg></div><figcaption>29 in Babylonian cuneiform: two corner wedges for the tens, nine upright wedges for the ones.</figcaption></figure>
+  <h2>Ancient: rope, clay, papyrus</h2>
+  <p class="hx-when">3000 to 500 BCE</p>
+  <p class="hx-blurb">Egypt and Mesopotamia: the first civilisations to write down arithmetic for taxes, calendars, and field-measurement. They had quadratic equations, Pythagorean triples, and a sexagesimal place-value system — a thousand years before the Greeks would call any of it geometry.</p>
+  <p>In 1922 a New York publisher named George Arthur Plimpton bought a clay tablet from a dealer for ten dollars, donated it to Columbia University, and gave the world its single most consequential piece of evidence about Babylonian mathematics. <strong>Plimpton 322</strong> is a fragment of fired clay, roughly the size of a postcard, dated to about 1800 BCE. It has fifteen rows and four columns of cuneiform numerals. The columns, once decoded, list Pythagorean triples — integer solutions to $a^2 + b^2 = c^2$ — twelve hundred years before Pythagoras was born. Row eleven gives 45, 60, 75. Row four gives 12709, 13500, 18541. The scribe who carved this tablet had a method, and the method was not "guess and check."</p>
 
+  <details class="era" id="era-ancient">
+    <summary><span class="hx-read">Read the chapter</span><span class="hx-unread">Close the chapter</span>
+      <span class="hx-part">Mesopotamia: the place-value civilisation</span>
+      <span class="hx-part">Egypt: the unit-fraction tradition</span>
+      <span class="hx-part">India: the geometry of the altar</span>
+    </summary>
+    <div class="era-body">
 <p>This is the era when mathematics goes from "tally on a bone" to "written tradition you can teach." Three civilisations laid the foundations between 3000 and 500 BCE, and they did it more or less independently: Mesopotamia, Egypt, and Vedic India. The Greeks would later receive everything they wrote and rebuild it as proof-driven geometry, but the substrate the Greeks inherited was already two thousand years deep.</p>
 
 <h3>Mesopotamia: the place-value civilisation</h3>
@@ -562,7 +167,7 @@ const SVG = (tag,attrs={})=>{
   <div class="glyph">P3</div>
   <div class="pinfo">
     <div class="pname">Plimpton 322 (anonymous scribe)</div>
-    <div class="pmeta">c. 1800 BCE · Larsa, Mesopotamia</div>
+    <div class="pmeta">c. 1800 BCE, Larsa, Mesopotamia</div>
     <div class="pblurb">Fifteen rows of <a href="./additive-number-theory.html#fermat">Pythagorean triples</a> $(a, b, c)$ with $a^2 + b^2 = c^2$, listed in order of decreasing ratio $b/a$. Whether the scribe generated them via the parametric family $a = p^2 - q^2$, $b = 2pq$, $c = p^2 + q^2$ or via reciprocal pairs in a sexagesimal table is still actively argued. Either way: they had a system.</div>
   </div>
 </div>
@@ -575,7 +180,7 @@ const SVG = (tag,attrs={})=>{
   <div class="glyph">Ah</div>
   <div class="pinfo">
     <div class="pname">Ahmes</div>
-    <div class="pmeta">fl. c. 1650 BCE · Egypt</div>
+    <div class="pmeta">fl. c. 1650 BCE, Egypt</div>
     <div class="pblurb">The scribe whose name we have on the Rhind Papyrus — a copy, by his own admission, of an older lost text from the Middle Kingdom. He is the earliest mathematician in human history we know by name, which is more an accident of preservation than a sign of unusual greatness. The problems he chose to copy are practical: how to share nine loaves between ten men, how to compute the slope of a pyramid face, how big a granary you need to store $n$ bushels.</div>
   </div>
 </div>
@@ -594,18 +199,20 @@ const SVG = (tag,attrs={})=>{
   </details>
 </section>
 
-<section id="classical">
-  <details class="era" id="era-classical">
-    <summary>
-      <div class="era-card" style="--era-color:var(--era-classical)">
-    <div class="era-eyebrow">Era 3<span class="era-range">600 BCE – 400 CE</span></div>
-    <h2>5. Classical: the Greek invention of proof</h2>
-    <p class="era-blurb">From Thales' eclipse to Diophantus' equations, the Greeks didn't invent arithmetic — they invented the <em>argument that arithmetic facts must be true</em>. Euclid's <em>Elements</em> would be the model for what mathematics is for the next two thousand years.</p>
-  </div>
-    </summary>
-    <div class="era-body" data-era-narrative="classical">
-<p>In 212 BCE a Roman soldier broke into the home of an old man in Syracuse and killed him over a geometric diagram. The old man was Archimedes; the soldier had not understood the request to wait. What gets remembered is the indignity. What gets forgotten is what the diagram was for. Archimedes had asked, in <em>On the Sphere and Cylinder</em>, for a particular figure to be carved on his tomb: a sphere snug inside a cylinder of the same diameter and height. The point was not the picture. The point was the equation it certified — $V_{\text{sphere}} = \tfrac{2}{3}\, V_{\text{cylinder}}$ — and the fact that he could prove it.</p>
+<section id="classical" class="hx-chapter" style="--era-color:var(--era-classical)">
+  <figure class="hx-29"><div class="hx-29-mark"><span class="hx-greek">ΚΘ</span></div><figcaption>29 in Greek numerals: the letter kappa is 20 and theta is 9, with a bar above to say that the letters are a number.</figcaption></figure>
+  <h2>Classical: the Greek invention of proof</h2>
+  <p class="hx-when">600 BCE to 400 CE</p>
+  <p class="hx-blurb">From Thales' eclipse to Diophantus' equations, the Greeks didn't invent arithmetic — they invented the <em>argument that arithmetic facts must be true</em>. Euclid's <em>Elements</em> would be the model for what mathematics is for the next two thousand years.</p>
+  <p>In 212 BCE a Roman soldier broke into the home of an old man in Syracuse and killed him over a geometric diagram. The old man was Archimedes; the soldier had not understood the request to wait. What gets remembered is the indignity. What gets forgotten is what the diagram was for. Archimedes had asked, in <em>On the Sphere and Cylinder</em>, for a particular figure to be carved on his tomb: a sphere snug inside a cylinder of the same diameter and height. The point was not the picture. The point was the equation it certified — $V_{\text{sphere}} = \tfrac{2}{3}\, V_{\text{cylinder}}$ — and the fact that he could prove it.</p>
 
+  <details class="era" id="era-classical">
+    <summary><span class="hx-read">Read the chapter</span><span class="hx-unread">Close the chapter</span>
+      <span class="hx-part">Thales to Eudoxus: the invention of the deductive sentence</span>
+      <span class="hx-part">Alexandria: the textbook, the conics, the algebra</span>
+      <span class="hx-part">Hipparchus, Hero, Ptolemy, Hypatia: the long working day</span>
+    </summary>
+    <div class="era-body">
 <p>The Greek innovation, the thing that distinguishes 600 BCE Ionia from every prior arithmetic culture, is not a particular result. The Babylonians had Pythagorean triples a thousand years before Pythagoras (the tablet <em>Plimpton 322</em>, c. 1800 BCE, lists fifteen of them in sorted order). Egyptian rope-stretchers had been laying out right angles since the Old Kingdom. What the Greeks added was a new species of sentence: <em>and here is why it must be true</em>. Procedure became proof.</p>
 
 <h3>Thales to Eudoxus: the invention of the deductive sentence</h3>
@@ -618,7 +225,7 @@ const SVG = (tag,attrs={})=>{
   <div class="glyph">EU</div>
   <div class="pinfo">
     <div class="pname">Eudoxus of Cnidus</div>
-    <div class="pmeta">c. 408 – 355 BCE · Cnidus and Athens</div>
+    <div class="pmeta">c. 408–355 BCE, Cnidus and Athens</div>
     <div class="pblurb">The mathematician we know least about who matters most. Eudoxus's <em>method of exhaustion</em> trapped an unknown area between sequences of polygonal approximations from inside and out, then argued that anything strictly between the two must equal the area. It is integration without the limit notation: every $\varepsilon$ in modern <a href="./real-analysis.html#real-continuity">real analysis</a> is doing a job Eudoxus invented.</div>
   </div>
 </div>
@@ -627,7 +234,7 @@ const SVG = (tag,attrs={})=>{
   <div class="glyph">AR</div>
   <div class="pinfo">
     <div class="pname">Archimedes of Syracuse</div>
-    <div class="pmeta">c. 287 – 212 BCE · Syracuse, Sicily</div>
+    <div class="pmeta">c. 287–212 BCE, Syracuse, Sicily</div>
     <div class="pblurb">The most powerful working mathematician of antiquity. Volumes by exhaustion, $\pi$ pinned between $\tfrac{223}{71}$ and $\tfrac{22}{7}$, the law of the lever, the principle of buoyancy, war machines that held off a Roman fleet for two years. The lost <em>Method of Mechanical Theorems</em>, recovered from a tenth-century palimpsest, shows him slicing a sphere into infinitesimal disks and balancing them against a cone on a notional lever.</div>
   </div>
 </div>
@@ -650,7 +257,7 @@ const SVG = (tag,attrs={})=>{
 
 <p>The standard story has the Greek tradition collapsing around 400 CE and Europe entering the dark. The reality is more specific and more chastening. <strong>Hypatia</strong> was teaching mathematics in Alexandria in 410 CE — Neoplatonist philosophy, commentaries on Apollonius and Diophantus, astronomy. In March 415 she was dragged from her chariot by a Christian mob led by partisans of the patriarch Cyril, taken to a church, and killed. Mathematics in Alexandria did not end that day, but the institutional culture that had nurtured it for seven hundred years did not recover. The last serious commentator on Diophantus was Hypatia herself.</p>
 
-<div class="person" data-person-id="hypatia"><div class="glyph">HY</div><div class="pinfo"><div class="pname">Hypatia</div><div class="pmeta">c. 355 – 415 CE · Alexandria</div><div class="pblurb">Daughter of Theon, head of the Neoplatonist school in Alexandria. Edited and commented on Apollonius's <em>Conics</em>, Diophantus's <em>Arithmetica</em>, and Ptolemy's <em>Almagest</em>. Built astrolabes; taught a mixed pagan-and-Christian elite. Her death in 415 was a political assassination dressed as religious frenzy; the mathematical loss was incidental but real.</div></div></div>
+<div class="person" data-person-id="hypatia"><div class="glyph">HY</div><div class="pinfo"><div class="pname">Hypatia</div><div class="pmeta">c. 355–415 CE, Alexandria</div><div class="pblurb">Daughter of Theon, head of the Neoplatonist school in Alexandria. Edited and commented on Apollonius's <em>Conics</em>, Diophantus's <em>Arithmetica</em>, and Ptolemy's <em>Almagest</em>. Built astrolabes; taught a mixed pagan-and-Christian elite. Her death in 415 was a political assassination dressed as religious frenzy; the mathematical loss was incidental but real.</div></div></div>
 
 <p>What the Greeks left was an enormous corpus, an unimprovable definition of what counted as a proof, and an attitude — that the right response to a mathematical claim is to ask why it is true. Every page of this notebook inherits it. The next chapter belongs to mathematicians who, on Greek foundations they read in translation, did things the Greeks would not have recognised: place-value arithmetic, symbolic algebra, infinite series.</p>
 <div class="widget era-toy" data-era-toy="classical"></div>
@@ -658,18 +265,20 @@ const SVG = (tag,attrs={})=>{
   </details>
 </section>
 
-<section id="asian-islamic">
-  <details class="era" id="era-asian-islamic">
-    <summary>
-      <div class="era-card" style="--era-color:var(--era-asian-islamic)">
-    <div class="era-eyebrow">Era 4<span class="era-range">200 – 1300 CE</span></div>
-    <h2>6. Asian and Islamic mathematics</h2>
-    <p class="era-blurb">While European libraries were burning, Indian mathematicians invented the decimal place-value system and the symbol for zero; Chinese astronomers solved cubic equations numerically; the House of Wisdom in Baghdad gave us "algebra" and "algorithm" — both literally Arabic words.</p>
-  </div>
-    </summary>
-    <div class="era-body" data-era-narrative="asian-islamic">
-<p>Around 628 CE, an astronomer in the Rajput city of Bhillamāla wrote down rules for arithmetic with debts and fortunes. "A debt minus a debt is a debt; a fortune minus a fortune is a fortune; a debt subtracted from zero is a fortune." He defined zero by what it does — a number plus zero is itself, a number times zero is zero — and treated negative quantities as legitimate answers with the interpretation that owing money is real. The astronomer was <strong>Brahmagupta</strong>, the book the <em>Brāhmasphuṭasiddhānta</em>, and several of his rules are what a fourteen-year-old today learns under the name "the integers". European mathematics waited six hundred years to take negative numbers seriously, a thousand to stop calling them "false roots".</p>
+<section id="asian-islamic" class="hx-chapter" style="--era-color:var(--era-asian-islamic)">
+  <figure class="hx-29"><div class="hx-29-mark"><svg viewBox="0 0 236 92" role="img" aria-label="29 in Devanagari figures and in Arabic figures"><path class="hx-solid" d="M25.7 85 15.9 55.5 16.6 51.3Q21 50 24.8 47.6Q28.6 45.2 30.9 41.9Q33.2 38.7 33.2 34.9Q33.2 30.8 30.4 28Q27.6 25.3 23 25.3Q19.6 25.3 16.4 26.6Q13.2 27.9 10.9 29.6L5.6 22.5Q8.5 20.1 12.3 18.6Q16.1 17.2 19.7 17.2Q23.8 17.2 27.5 19.4Q31.1 21.6 34 24.9Q37.1 28.3 38.8 32.3Q40.5 36.4 40.5 40.6Q40.5 44.7 38.2 48.3Q35.9 51.9 32.1 54.6Q28.3 57.4 23.7 59Q19.1 60.5 14.4 60.5Q12.1 60.5 9.8 59.5Q7.5 58.6 6.1 56.8Q4.6 54.9 4.6 52.2Q4.6 49.9 6.3 48.1Q8 46.3 11.2 46.3Q13.5 46.3 16 48.2Q18.5 50.2 20.7 55.1Q21.3 56.4 22.8 59.2Q24.2 62 26.2 65.8Q28.1 69.6 30.2 73.8Q32.4 78 34.4 82ZM80.3 83.9 72.7 78.7Q75.2 76.5 76.3 74.7Q77.4 72.8 77.4 71Q77.4 67.5 74.6 64.3Q71.7 61.1 67.4 57.3Q63.1 53.6 58.6 48.6Q56.6 46.3 55.3 43.9Q53.9 41.6 53.3 39.1Q52.7 36.7 52.7 34.1Q52.7 29.9 54.7 26.2Q56.7 22.6 60.3 20.3Q63.9 18.1 68.7 18.1Q72.8 18.1 76 19.4Q79.2 20.8 82 23.6Q84.9 26.4 86.2 29.3Q87.6 32.3 87.6 35.6Q87.6 40.5 84.4 43.8Q81.1 47.2 76.1 49Q71.1 50.9 65.9 51.3L59.7 44.5Q65.4 44.5 70.1 43Q74.7 41.4 77.5 38.6Q80.2 35.8 80.2 32.3Q80.2 28.8 78.1 26.7Q75.9 24.6 72.7 24.6Q69 24.6 66.5 26.5Q64 28.5 62.8 31.3Q61.5 34.2 61.5 37Q61.5 40.7 63 43.6Q64.4 46.6 66.7 49Q69 51.4 71.5 53.7Q75.5 57.2 79 60.2Q82.4 63.3 84.6 66.3Q86.8 69.4 86.8 73Q86.8 75.5 85.4 78.2Q84 80.8 80.3 83.9Z"/><path class="hx-solid" transform="translate(140 0)" d="M21.6 80 17.8 79.1Q17.7 69.7 16.9 62.9Q16.1 56 14.5 50.4Q13.2 45.9 11.5 41.8Q9.8 37.7 7.5 33.4Q6.7 31.8 6.7 30.5Q6.7 28.5 8.2 26.5Q9.6 24.5 12.1 23.2Q13.6 25.8 14.9 28.4Q16.1 31 17.1 33.9Q21 36.3 26.8 36.3Q31.2 36.3 33.7 33Q36.1 29.8 36.7 23.3L40.7 24.1Q40.7 29.9 39.7 34Q38.6 38.2 36.4 40.8Q34.7 42.7 32.3 43.7Q29.9 44.7 26.9 44.7Q23 44.7 20.3 43.5Q21.2 47.1 21.8 50.2Q22.4 53.4 22.7 56Q23 58.7 23 60.9Q23 64 22.9 66.7Q22.8 69.3 22.5 72.4Q22.2 75.5 21.6 80ZM81.4 80.1Q79 73.8 77.6 68.9Q76.1 64 75.4 59.6Q74.6 55.2 74.4 50.6Q70.5 52 67.1 52Q61.3 52 57.5 48.1Q53.6 44.3 53.6 38.3Q53.6 34.6 55.8 30.5Q57.9 26.4 61.1 23.9Q64.3 21.5 67.7 21.5Q73.4 21.5 76.4 26.5Q79.4 31.5 79.4 42.5Q79.4 47.8 80.2 52.9Q81.1 58.1 82.9 63.2Q84.6 68.4 87.3 73.8ZM69.9 43.6Q70.8 43.6 71.9 43.5Q72.9 43.3 74.1 43.1L74.2 43Q73.6 36.6 71.4 33.4Q69.1 30.2 65.2 30.2Q63.5 30.2 61.8 31.2Q60.1 32.2 59 33.8Q57.9 35.3 57.9 37Q57.9 39.8 61.3 41.7Q64.6 43.6 69.9 43.6Z"/></svg></div><figcaption>29 in the decimal figures of India and of the Arabic world (in their modern shapes): the 2 means twenty because of where it stands.</figcaption></figure>
+  <h2>Asian and Islamic mathematics</h2>
+  <p class="hx-when">200 to 1300 CE</p>
+  <p class="hx-blurb">While European libraries were burning, Indian mathematicians invented the decimal place-value system and the symbol for zero; Chinese astronomers solved cubic equations numerically; the House of Wisdom in Baghdad gave us "algebra" and "algorithm" — both literally Arabic words.</p>
+  <p>Around 628 CE, an astronomer in the Rajput city of Bhillamāla wrote down rules for arithmetic with debts and fortunes. "A debt minus a debt is a debt; a fortune minus a fortune is a fortune; a debt subtracted from zero is a fortune." He defined zero by what it does — a number plus zero is itself, a number times zero is zero — and treated negative quantities as legitimate answers with the interpretation that owing money is real. The astronomer was <strong>Brahmagupta</strong>, the book the <em>Brāhmasphuṭasiddhānta</em>, and several of his rules are what a fourteen-year-old today learns under the name "the integers". European mathematics waited six hundred years to take negative numbers seriously, a thousand to stop calling them "false roots".</p>
 
+  <details class="era" id="era-asian-islamic">
+    <summary><span class="hx-read">Read the chapter</span><span class="hx-unread">Close the chapter</span>
+      <span class="hx-part">Place value, zero, and the rules of arithmetic</span>
+      <span class="hx-part">Baghdad: algebra as a discipline</span>
+      <span class="hx-part">Conics, cubics, and the calculus before the calculus</span>
+    </summary>
+    <div class="era-body">
 <p>The Eurocentric framing — that Asian and Islamic mathematicians "preserved" the Greek inheritance and handed it back unscathed — gets the story almost exactly backwards. Greek mathematics was translated and commented on, certainly. But the substantive work from <strong>Liu Hui</strong>'s commentary on the <em>Nine Chapters</em> in 263 CE through the Kerala school in 1400 CE is not custodianship. It is original mathematics in territory the Greeks had barely entered: numerical algorithms, place-value arithmetic, symbolic algebra, cubic equations, infinite series. By the time Latin Europe received this material in the twelfth century, it was already a finished technology.</p>
 
 <h3>Place value, zero, and the rules of arithmetic</h3>
@@ -680,7 +289,7 @@ const SVG = (tag,attrs={})=>{
   <div class="glyph">BR</div>
   <div class="pinfo">
     <div class="pname">Brahmagupta</div>
-    <div class="pmeta">598 – 668 CE · Bhillamāla, Rajasthan</div>
+    <div class="pmeta">598–668 CE, Bhillamāla, Rajasthan</div>
     <div class="pblurb">The first mathematician to treat zero and the negatives as numbers in their own right, with closed arithmetic. He gave the cyclic-quadrilateral area formula that bears his name, an integer solution to <a href="./quadratic-reciprocity.html">Pell-type equations</a> $Nx^2 + 1 = y^2$, and a near-modern interpolation method for sines. His one notorious slip — defining $0/0 = 0$ — is the only step he didn't get right.</div>
   </div>
 </div>
@@ -697,7 +306,7 @@ const SVG = (tag,attrs={})=>{
   <div class="glyph">AK</div>
   <div class="pinfo">
     <div class="pname">al-Khwārizmī</div>
-    <div class="pmeta">c. 780 – 850 CE · Baghdad</div>
+    <div class="pmeta">c. 780–850 CE, Baghdad</div>
     <div class="pblurb">Astronomer, geographer, and mathematician at the House of Wisdom. Two of his books — one on Indian numerals, one on equations — gave the words "algorithm" and "algebra" to every European language that has them. A working scientist; the books are textbooks, written for civil servants who needed to compute inheritances, taxes, and surveys.</div>
   </div>
 </div>
@@ -724,18 +333,20 @@ $$\arctan x = x - \frac{x^3}{3} + \frac{x^5}{5} - \frac{x^7}{7} + \cdots$$
   </details>
 </section>
 
-<section id="medieval">
-  <details class="era" id="era-medieval">
-    <summary>
-      <div class="era-card" style="--era-color:var(--era-medieval)">
-    <div class="era-eyebrow">Era 5<span class="era-range">1100 – 1500 CE</span></div>
-    <h2>7. Medieval Europe and early Renaissance</h2>
-    <p class="era-blurb">A merchant's son from Pisa carries Hindu–Arabic numerals across the Alps; Oxford masters draw the first time-velocity graphs; Italian abacus schools rediscover the cubic. The slow re-importation of classical and Islamic mathematics into Latin Europe.</p>
-  </div>
-    </summary>
-    <div class="era-body" data-era-narrative="medieval">
-<p>Latin Europe spent the early middle ages doing arithmetic with Roman numerals and a borrowed abacus, and the result was about what you would expect: tax rolls, dim astronomy, and almost no original mathematics for half a millennium. The interesting story of this era is not what Europe produced from a standing start — it is how Europe slowly absorbed what the Islamic world, India, and the surviving Greek tradition had already worked out, and then, with that scaffolding in place, took its first cautious steps of its own.</p>
+<section id="medieval" class="hx-chapter" style="--era-color:var(--era-medieval)">
+  <figure class="hx-29"><div class="hx-29-mark"><span class="hx-latin">XXIX <small>or</small> 29</span></div><figcaption>29 as a medieval clerk wrote it, and in the new figures Fibonacci brought from North Africa.</figcaption></figure>
+  <h2>Medieval Europe and early Renaissance</h2>
+  <p class="hx-when">1100 to 1500 CE</p>
+  <p class="hx-blurb">A merchant's son from Pisa carries Hindu–Arabic numerals across the Alps; Oxford masters draw the first time-velocity graphs; Italian abacus schools rediscover the cubic. The slow re-importation of classical and Islamic mathematics into Latin Europe.</p>
+  <p>Latin Europe spent the early middle ages doing arithmetic with Roman numerals and a borrowed abacus, and the result was about what you would expect: tax rolls, dim astronomy, and almost no original mathematics for half a millennium. The interesting story of this era is not what Europe produced from a standing start — it is how Europe slowly absorbed what the Islamic world, India, and the surviving Greek tradition had already worked out, and then, with that scaffolding in place, took its first cautious steps of its own.</p>
 
+  <details class="era" id="era-medieval">
+    <summary><span class="hx-read">Read the chapter</span><span class="hx-unread">Close the chapter</span>
+      <span class="hx-part">Fibonacci, the cultural translator</span>
+      <span class="hx-part">Oxford, Paris, and the first graphs</span>
+      <span class="hx-part">The abacus schools and the cubic</span>
+    </summary>
+    <div class="era-body">
 <p>The translation centers were Toledo, Sicily, and the Iberian frontier — places where Christian, Muslim, and Jewish scholars worked in proximity and where Arabic manuscripts had not been burned or lost. By the twelfth century, Gerard of Cremona alone had rendered something like seventy mathematical and astronomical works from Arabic into Latin, including al-Khwārizmī's algebra and Ptolemy's <em>Almagest</em>. The Latin word <em>algorism</em> is just al-Khwārizmī with the vowels worn off; <em>algebra</em> is from <em>al-jabr</em>, "the restoration." The vocabulary itself records the debt.</p>
 
 <aside class="note"><strong>A naming convention worth pausing on.</strong> When a Latin Christian wrote about "Arabic numerals" he meant the digits we use today — <em>0, 1, 2, …, 9</em>, plus a positional decimal system. Those digits and that system were not invented in the Arab world; they came from India through Persia. The name stuck because that is the route the symbols took into Europe. Calling them "Hindu–Arabic" is more honest, and a small reminder that the medieval flow of ideas ran east-to-west long before it ran the other way.</aside>
@@ -744,7 +355,7 @@ $$\arctan x = x - \frac{x^3}{3} + \frac{x^5}{5} - \frac{x^7}{7} + \cdots$$
 
 <p>Leonardo of Pisa — Fibonacci to the textbooks — is the canonical example of the borrowed inheritance becoming a living tradition. His father was a Pisan customs official posted to Bugia in North Africa, and Leonardo grew up doing arithmetic alongside Maghrebi merchants who had been using positional numerals for centuries. When he came home and wrote <em>Liber Abaci</em> in 1202, he was not "discovering" the Hindu–Arabic system; he was campaigning to make Italian merchants drop the Roman-numeral abacus and adopt what their trading partners had been using all along. The book is a 459-page commercial-arithmetic manual: currency conversion, alloying ratios, weights, simple and compound interest, and partnership accounting. The rabbits are an exercise on page 283.</p>
 
-<div class="person" data-person-id="fibonacci"><div class="glyph">LP</div><div class="pinfo"><div class="pname">Leonardo of Pisa (Fibonacci)</div><div class="pmeta">c. 1170 – c. 1250 · Pisa</div><div class="pblurb"><em>Liber Abaci</em> (1202) re-imports the Hindu–Arabic numeral system into European commerce. The famous sequence $1, 1, 2, 3, 5, 8, 13, \ldots$ is one chapter-XII puzzle; the rest of the book made double-entry bookkeeping possible.</div></div></div>
+<div class="person" data-person-id="fibonacci"><div class="glyph">LP</div><div class="pinfo"><div class="pname">Leonardo of Pisa (Fibonacci)</div><div class="pmeta">c. 1170–c. 1250, Pisa</div><div class="pblurb"><em>Liber Abaci</em> (1202) re-imports the Hindu–Arabic numeral system into European commerce. The famous sequence $1, 1, 2, 3, 5, 8, 13, \ldots$ is one chapter-XII puzzle; the rest of the book made double-entry bookkeeping possible.</div></div></div>
 
 <p>Adoption was glacial. Italian merchants liked the new digits; Italian universities and city governments were slower, and the abacus and counting-board persisted into the 1500s. The rivalry between <em>abbacisti</em> (positional numerals, written calculation) and <em>algoristi</em> (older counting-board methods) is the medieval equivalent of a software-platform war. The abbacisti won, but only after about three centuries of bookkeeping and a lot of arguing about whether $0$ was a real number.</p>
 
@@ -754,7 +365,7 @@ $$\arctan x = x - \frac{x^3}{3} + \frac{x^5}{5} - \frac{x^7}{7} + \cdots$$
 
 <p>At Paris, Nicole Oresme took the Mertonian theorem and did something even more striking: he drew it. In <em>Tractatus de configurationibus qualitatum et motuum</em> (~1370) he plotted the intensity of a quality — speed, in the running example — against an extended quantity such as time. The horizontal axis he called <em>longitudo</em>, the vertical <em>latitudo</em>, and the area under the resulting figure represented the total quantity accumulated. This is, in every meaningful sense, the first graph of a function. Descartes was born 226 years later.</p>
 
-<div class="person" data-person-id="oresme"><div class="glyph">NO</div><div class="pinfo"><div class="pname">Nicole Oresme</div><div class="pmeta">c. 1320 – 1382 · Paris / Lisieux</div><div class="pblurb">Drew the first known graphs of a function (latitudo-against-longitudo, ~1370), proved the harmonic series $\sum 1/n$ diverges by grouping terms in dyadic blocks, and defended the rotation of the Earth on epistemic grounds — none of which prevented him from becoming a bishop.</div></div></div>
+<div class="person" data-person-id="oresme"><div class="glyph">NO</div><div class="pinfo"><div class="pname">Nicole Oresme</div><div class="pmeta">c. 1320–1382, Paris / Lisieux</div><div class="pblurb">Drew the first known graphs of a function (latitudo-against-longitudo, ~1370), proved the harmonic series $\sum 1/n$ diverges by grouping terms in dyadic blocks, and defended the rotation of the Earth on epistemic grounds — none of which prevented him from becoming a bishop.</div></div></div>
 
 <p>Oresme's divergence proof is the cleanest piece of mathematics in this era and worth writing down. Group the terms of the harmonic series in blocks of $1, 2, 4, 8, \ldots$ consecutive entries:</p>
 
@@ -768,7 +379,7 @@ $$1 + \underbrace{\tfrac{1}{2}}_{\geq 1/2} + \underbrace{\tfrac{1}{3}+\tfrac{1}{
 
 <p>The other engine of change was bottom-up. From roughly 1300 onward, Italian cities supported <em>scuole d'abaco</em> — vernacular arithmetic schools where merchants' sons learned commercial calculation, mensuration, and a smattering of <a href="./algebra.html">algebra</a> in Italian rather than Latin. The teachers (the <em>maestri d'abaco</em>) wrote textbooks in the local dialect, posed competition problems against rival schools, and treated mathematics as a craft. Out of this milieu came incremental advances on the cubic equation: Master Dardi of Pisa solved several special cubic forms in 1344; the Florentine tradition kept refining tricks for $x^3 + px = q$ for two centuries. By 1500 the general cubic was the standing open problem of the Italian abacus tradition, and the stage was set for Cardano.</p>
 
-<div class="person" data-person-id="regiomontanus"><div class="glyph">RM</div><div class="pinfo"><div class="pname">Regiomontanus</div><div class="pmeta">1436 – 1476 · Königsberg / Nuremberg</div><div class="pblurb"><em>De triangulis omnimodis</em> (composed 1464, printed 1533): the first systematic Western trigonometry textbook, treating plane and spherical triangles as a coherent subject. Without it, Copernicus and Tycho Brahe have nothing to stand on.</div></div></div>
+<div class="person" data-person-id="regiomontanus"><div class="glyph">RM</div><div class="pinfo"><div class="pname">Regiomontanus</div><div class="pmeta">1436–1476, Königsberg / Nuremberg</div><div class="pblurb"><em>De triangulis omnimodis</em> (composed 1464, printed 1533): the first systematic Western trigonometry textbook, treating plane and spherical triangles as a coherent subject. Without it, Copernicus and Tycho Brahe have nothing to stand on.</div></div></div>
 
 <p>The other late-medieval acceleration was trigonometry. Spherical trig had been a working tool of Islamic astronomy since the ninth century — Abū al-Wafāʾ tabulated sines to fifteen decimal places, al-Bīrūnī derived the addition formulas — and by the time Regiomontanus systematized the subject in Latin in 1464 he was, again, mostly translating and consolidating. But consolidation matters: <em>De triangulis omnimodis</em> gave Renaissance astronomers a uniform language for triangle calculations on the sphere, which is what they needed to make Copernicus's heliocentric proposal computationally honest. By the time the book finally went to press in 1533, the transition out of the medieval period was already underway: Cardano was thirty-two, Viète was not yet born, and Latin Europe was about to discover that it could do mathematics of its own.</p>
 <div class="widget era-toy" data-era-toy="medieval"></div>
@@ -776,23 +387,26 @@ $$1 + \underbrace{\tfrac{1}{2}}_{\geq 1/2} + \underbrace{\tfrac{1}{3}+\tfrac{1}{
   </details>
 </section>
 
-<section id="renaissance">
-  <details class="era" id="era-renaissance">
-    <summary>
-      <div class="era-card" style="--era-color:var(--era-renaissance)">
-    <div class="era-eyebrow">Era 6<span class="era-range">1500 – 1700 CE</span></div>
-    <h2>8. Renaissance and Scientific Revolution</h2>
-    <p class="era-blurb">Symbolic algebra, decimals, logarithms, analytic geometry, probability, and finally the calculus — a single century takes mathematics from "art of calculation" to "language of nature." Newton and Leibniz independently invent the same machine for taming change.</p>
-  </div>
-    </summary>
-    <div class="era-body" data-era-narrative="renaissance">
-<p>Two hundred years separate Cardano's <em>Ars Magna</em> from Newton's <em>Principia</em>, and across that span mathematics stopped being a clever extension of arithmetic and became the working language of natural philosophy. Symbolic algebra, decimals, logarithms, analytic geometry, probability, and finally the calculus all arrived in a span shorter than a single human lifetime. The same century that watched the Thirty Years' War and burned witches in Salem also computed the orbit of Mars to arc-second precision. The intellectual energy was extraordinary; the priorities were peculiar.</p>
+<section id="renaissance" class="hx-chapter" style="--era-color:var(--era-renaissance)">
+  <figure class="hx-29"><div class="hx-29-mark">$29 = 5^2 + 2^2$</div><figcaption>Fermat, 1640: a prime that is one more than a multiple of 4 is the sum of two squares.</figcaption></figure>
+  <h2>Renaissance and Scientific Revolution</h2>
+  <p class="hx-when">1500 to 1700 CE</p>
+  <p class="hx-blurb">Symbolic algebra, decimals, logarithms, analytic geometry, probability, and finally the calculus — a single century takes mathematics from "art of calculation" to "language of nature." Newton and Leibniz independently invent the same machine for taming change.</p>
+  <p>Two hundred years separate Cardano's <em>Ars Magna</em> from Newton's <em>Principia</em>, and across that span mathematics stopped being a clever extension of arithmetic and became the working language of natural philosophy. Symbolic algebra, decimals, logarithms, analytic geometry, probability, and finally the calculus all arrived in a span shorter than a single human lifetime. The same century that watched the Thirty Years' War and burned witches in Salem also computed the orbit of Mars to arc-second precision. The intellectual energy was extraordinary; the priorities were peculiar.</p>
 
+  <details class="era" id="era-renaissance">
+    <summary><span class="hx-read">Read the chapter</span><span class="hx-unread">Close the chapter</span>
+      <span class="hx-part">Cardano, the cubic, and the first imaginary number</span>
+      <span class="hx-part">Viète, Napier, and the engineering of calculation</span>
+      <span class="hx-part">Descartes, Fermat, and the marriage of algebra and geometry</span>
+      <span class="hx-part">Newton, Leibniz, and the calculus</span>
+    </summary>
+    <div class="era-body">
 <h3>Cardano, the cubic, and the first imaginary number</h3>
 
 <p>The cubic is a Renaissance soap opera. Scipione del Ferro, a Bolognese professor, found a method for $x^3 + px = q$ around 1515 and told no one but a student. That student dueled Niccolò Fontana — nicknamed Tartaglia, "the stammerer," after a French soldier slashed his face as a child — in a 1535 problem-solving contest; Tartaglia rederived the method overnight and won. Gerolamo Cardano then pried the formula out of Tartaglia under oath of secrecy, broke the oath in 1545 by publishing it in <em>Ars Magna</em> alongside his student Ferrari's quartic solution, and Tartaglia spent the rest of his life writing furious pamphlets. Mathematics moved on.</p>
 
-<div class="person" data-person-id="cardano"><div class="glyph">GC</div><div class="pinfo"><div class="pname">Gerolamo Cardano</div><div class="pmeta">1501 – 1576 · Milan / Bologna</div><div class="pblurb"><em>Ars Magna</em> (1545) gave the cubic and quartic formulas to Latin Europe and contained the first written confrontation with $\sqrt{-1}$. Also wrote the first systematic treatise on games of chance, three decades before Pascal and Fermat would do it again with better notation.</div></div></div>
+<div class="person" data-person-id="cardano"><div class="glyph">GC</div><div class="pinfo"><div class="pname">Gerolamo Cardano</div><div class="pmeta">1501–1576, Milan / Bologna</div><div class="pblurb"><em>Ars Magna</em> (1545) gave the cubic and quartic formulas to Latin Europe and contained the first written confrontation with $\sqrt{-1}$. Also wrote the first systematic treatise on games of chance, three decades before Pascal and Fermat would do it again with better notation.</div></div></div>
 
 <p>The really uncomfortable thing in <em>Ars Magna</em> was not the cubic formula. It was Cardano's "absurd" problem: divide $10$ into two parts whose product is $40$. The answer, by his own algebra, is $5 + \sqrt{-15}$ and $5 - \sqrt{-15}$ — two quantities he multiplied to get $25-(-15)=40$ and then declined to discuss further. Bombelli, reading the book twenty-five years later, noticed something stranger: in the <em>casus irreducibilis</em> of the cubic, where all three roots are real, Cardano's formula forces you through expressions like $\sqrt[3]{2 + \sqrt{-121}}$ to land on an honest real number. Imaginaries were not a curiosity at the boundary; they were the obligatory bridge between two real shores. <a href="./complex-analysis.html">Complex analysis</a> as a discipline would wait for Cauchy and Riemann, but the door was now open.</p>
 
@@ -802,7 +416,7 @@ $$1 + \underbrace{\tfrac{1}{2}}_{\geq 1/2} + \underbrace{\tfrac{1}{3}+\tfrac{1}{
 
 <p>That ontological shift is François Viète's contribution. In <em>In Artem Analyticen Isagoge</em> (1591), Viète proposed a small, devastating notational reform: use vowels for unknowns, consonants for parameters. Suddenly an equation looked like an equation, not a sentence. The convention drifted — Descartes would replace Viète's vowels with the end-of-alphabet $x, y, z$ — but the principle was Viète's. Algebra became the discipline in which symbols stand for symbols, and you can move them around without thinking about what they mean. Without that move, <a href="./galois.html">Galois theory</a> is unthinkable.</p>
 
-<div class="person" data-person-id="viete"><div class="glyph">FV</div><div class="pinfo"><div class="pname">François Viète</div><div class="pmeta">1540 – 1603 · Fontenay-le-Comte / Paris</div><div class="pblurb">A lawyer and royal cryptographer who broke a Spanish cipher so thoroughly that Philip II accused him of witchcraft. His symbolic algebra reform turned equations into objects you can manipulate by rule rather than narrate by hand.</div></div></div>
+<div class="person" data-person-id="viete"><div class="glyph">FV</div><div class="pinfo"><div class="pname">François Viète</div><div class="pmeta">1540–1603, Fontenay-le-Comte / Paris</div><div class="pblurb">A lawyer and royal cryptographer who broke a Spanish cipher so thoroughly that Philip II accused him of witchcraft. His symbolic algebra reform turned equations into objects you can manipulate by rule rather than narrate by hand.</div></div></div>
 
 <p>Napier's logarithms (1614) solved a different bottleneck. By the early seventeenth century European astronomers had Tycho's planetary observations, Kepler's three laws in the wings, and a navigation industry that needed to multiply six-digit numbers all day. Napier's idea is one of the most useful equations ever published:</p>
 
@@ -810,7 +424,7 @@ $$\log(xy) = \log x + \log y.$$
 
 <p>That single identity turns every multiplication into an addition. With a logarithm table at hand, Kepler's calculations on the orbit of Mars — roughly a thousand pages of arithmetic — collapsed to a fraction of the labor. Laplace later said logarithms "doubled the life of the astronomer." They are also, viewed in the right light, the first instance of a group homomorphism $(\mathbb{R}_{>0},\,\cdot\,) \to (\mathbb{R},\,+)$ — though nobody noticed until the nineteenth century.</p>
 
-<div class="person" data-person-id="napier"><div class="glyph">JN</div><div class="pinfo"><div class="pname">John Napier</div><div class="pmeta">1550 – 1617 · Edinburgh</div><div class="pblurb">Scottish laird, Calvinist polemicist, and inventor of logarithms (<em>Mirifici logarithmorum canonis descriptio</em>, 1614). Also designed a multiplication device made of bone rods (Napier's bones) and predicted the apocalypse for 1688 — wrong, but a much better mathematician than theologian.</div></div></div>
+<div class="person" data-person-id="napier"><div class="glyph">JN</div><div class="pinfo"><div class="pname">John Napier</div><div class="pmeta">1550–1617, Edinburgh</div><div class="pblurb">Scottish laird, Calvinist polemicist, and inventor of logarithms (<em>Mirifici logarithmorum canonis descriptio</em>, 1614). Also designed a multiplication device made of bone rods (Napier's bones) and predicted the apocalypse for 1688 — wrong, but a much better mathematician than theologian.</div></div></div>
 
 <h3>Descartes, Fermat, and the marriage of algebra and geometry</h3>
 
@@ -818,7 +432,7 @@ $$\log(xy) = \log x + \log y.$$
 
 <p>Pierre de Fermat, working independently in Toulouse, had reached most of the same ideas a few years earlier and not bothered to publish. Fermat is the classical case of the consequential amateur: a magistrate by profession, a number-theorist on weekends, who corresponded with the entire mathematical world and left almost nothing in print. The marginal annotation in his copy of Diophantus — "I have discovered a truly marvelous proof of this, which this margin is too narrow to contain" — claimed that $a^n + b^n = c^n$ has no positive integer solutions for $n > 2$. The truly marvellous proof was missing for 358 years; the eventual <a href="./modularity-and-flt.html">proof via the modularity theorem</a> required machinery Fermat could not have imagined.</p>
 
-<div class="person" data-person-id="fermat"><div class="glyph">PF</div><div class="pinfo"><div class="pname">Pierre de Fermat</div><div class="pmeta">1607 – 1665 · Toulouse</div><div class="pblurb">Magistrate, polyglot, and the most consequential amateur in mathematical history. Co-founded probability theory in correspondence with Pascal, laid the foundations of analytic geometry independently of Descartes, and seeded a thousand future PhDs with marginal notes in his Diophantus.</div></div></div>
+<div class="person" data-person-id="fermat"><div class="glyph">PF</div><div class="pinfo"><div class="pname">Pierre de Fermat</div><div class="pmeta">1607–1665, Toulouse</div><div class="pblurb">Magistrate, polyglot, and the most consequential amateur in mathematical history. Co-founded probability theory in correspondence with Pascal, laid the foundations of analytic geometry independently of Descartes, and seeded a thousand future PhDs with marginal notes in his Diophantus.</div></div></div>
 
 <p>The other Fermat–Pascal collaboration is their 1654 correspondence on how to fairly divide stakes when a game is interrupted. Their letters worked out expectations, conditional probabilities, and the binomial coefficients of Pascal's triangle. <a href="./probability-theory.html">Probability theory</a> as a discipline starts here; Huygens read the letters, wrote them up as <em>De ratiociniis in ludo aleae</em> (1657), and gave Europe its first textbook.</p>
 
@@ -836,23 +450,25 @@ $$\frac{d}{dx}\int_a^x f(t)\,dt = f(x).$$
   </details>
 </section>
 
-<section id="enlightenment">
-  <details class="era" id="era-enlightenment">
-    <summary>
-      <div class="era-card" style="--era-color:var(--era-enlightenment)">
-    <div class="era-eyebrow">Era 7<span class="era-range">1700 – 1900 CE</span></div>
-    <h2>9. The 18th and 19th centuries</h2>
-    <p class="era-blurb">Euler does everything; Gauss does it more rigorously; Galois invents groups at twenty and dies in a duel; Cauchy and Weierstrass make analysis honest; Riemann opens up curved geometry; Cantor learns to count infinity. By 1900 mathematics is large enough that no one can know all of it.</p>
-  </div>
-    </summary>
-    <div class="era-body" data-era-narrative="enlightenment">
-<p>If the Renaissance gave mathematics the calculus, the two centuries that followed gave it everything else. The eighteenth century lived inside the calculus, expanding it recklessly; the nineteenth came back with a mop and a list of pointed questions. By 1900 the corpus had outgrown what any one person could survey — a state of affairs Hilbert addressed at the Paris ICM by issuing 23 problems and effectively saying, "fine, divide it up among yourselves."</p>
+<section id="enlightenment" class="hx-chapter" style="--era-color:var(--era-enlightenment)">
+  <figure class="hx-29"><div class="hx-29-mark">$29 = (5+2i)(5-2i)$</div><figcaption>Gauss, 1832: among the numbers $a+bi$ with $a$ and $b$ whole, 29 is no longer prime.</figcaption></figure>
+  <h2>The 18th and 19th centuries</h2>
+  <p class="hx-when">1700 to 1900 CE</p>
+  <p class="hx-blurb">Euler does everything; Gauss does it more rigorously; Galois invents groups at twenty and dies in a duel; Cauchy and Weierstrass make analysis honest; Riemann opens up curved geometry; Cantor learns to count infinity. By 1900 mathematics is large enough that no one can know all of it.</p>
+  <p>If the Renaissance gave mathematics the calculus, the two centuries that followed gave it everything else. The eighteenth century lived inside the calculus, expanding it recklessly; the nineteenth came back with a mop and a list of pointed questions. By 1900 the corpus had outgrown what any one person could survey — a state of affairs Hilbert addressed at the Paris ICM by issuing 23 problems and effectively saying, "fine, divide it up among yourselves."</p>
 
+  <details class="era" id="era-enlightenment">
+    <summary><span class="hx-read">Read the chapter</span><span class="hx-unread">Close the chapter</span>
+      <span class="hx-part">Euler, and the explosion of analysis</span>
+      <span class="hx-part">The 19th-century rigorization</span>
+      <span class="hx-part">Foundations and infinity at century's end</span>
+    </summary>
+    <div class="era-body">
 <h3>Euler, and the explosion of analysis</h3>
 
 <p>Leonhard Euler is the throughput problem of mathematical history. Roughly 850 papers and books — 25,000 manuscript pages — across mechanics, optics, fluid dynamics, number theory, graph theory, and every corner of analysis. He fathered thirteen children and reportedly wrote his best papers with one on his lap. He went blind in the right eye in 1738 and lost the left to cataracts in 1771; the productivity rate <em>increased</em>. He dictated to scribes from a head full of formulas. Saint Petersburg was still publishing his backlog fifty years after his death.</p>
 
-<div class="person" data-person-id="euler"><div class="glyph">LE</div><div class="pinfo"><div class="pname">Leonhard Euler</div><div class="pmeta">1707 – 1783 · Basel / St. Petersburg / Berlin</div><div class="pblurb">Solved the <a href="./zeta-values.html">Basel problem</a> in 1735 by computing $\zeta(2)=\pi^2/6$ via a daring product expansion of $\sin x$. Cracked the Königsberg bridges in 1736 by inventing graph theory on the spot. Published $e^{i\pi}+1=0$ in <em>Introductio in analysin infinitorum</em> (1748). Wrote the textbooks the next century learned from.</div></div></div>
+<div class="person" data-person-id="euler"><div class="glyph">LE</div><div class="pinfo"><div class="pname">Leonhard Euler</div><div class="pmeta">1707–1783, Basel / St. Petersburg / Berlin</div><div class="pblurb">Solved the <a href="./zeta-values.html">Basel problem</a> in 1735 by computing $\zeta(2)=\pi^2/6$ via a daring product expansion of $\sin x$. Cracked the Königsberg bridges in 1736 by inventing graph theory on the spot. Published $e^{i\pi}+1=0$ in <em>Introductio in analysin infinitorum</em> (1748). Wrote the textbooks the next century learned from.</div></div></div>
 
 <p>Two Euler results deserve their reputations. The first is his evaluation of the Basel problem, which had defeated the Bernoullis for decades:</p>
 
@@ -874,7 +490,7 @@ $$e^{i\pi} + 1 = 0,$$
 
 <p>Then Gauss arrived, and the temperature dropped. Carl Friedrich Gauss — <em>Princeps Mathematicorum</em> — at 19 proved the regular 17-gon is straightedge-and-compass constructible (the first such advance since the Greeks) and asked for a heptadecagon on his tombstone. The stonemason refused, on the grounds that he could not distinguish it from a circle. At 24, Gauss published <em>Disquisitiones Arithmeticae</em> (1801), which gave us modular arithmetic in its modern form, the first complete proof of <a href="./quadratic-reciprocity.html">quadratic reciprocity</a> (Gauss wrote eight different proofs), and a revolution in <a href="./additive-number-theory.html">number theory</a>.</p>
 
-<div class="person" data-person-id="gauss"><div class="glyph">GG</div><div class="pinfo"><div class="pname">Carl Friedrich Gauss</div><div class="pmeta">1777 – 1855 · Brunswick / Göttingen</div><div class="pblurb"><em>Disquisitiones</em> at 24, the heliotrope and least-squares orbit determination at 30, intrinsic curvature in <em>Disquisitiones generales circa superficies curvas</em> (1827) — the founding theorem of <a href="./differential-geometry.html">differential geometry</a>. Sat on his discovery of non-Euclidean geometry for forty years for fear of the "uproar from the Boeotians." His personal motto was <em>pauca sed matura</em>: few, but ripe.</div></div></div>
+<div class="person" data-person-id="gauss"><div class="glyph">GG</div><div class="pinfo"><div class="pname">Carl Friedrich Gauss</div><div class="pmeta">1777–1855, Brunswick / Göttingen</div><div class="pblurb"><em>Disquisitiones</em> at 24, the heliotrope and least-squares orbit determination at 30, intrinsic curvature in <em>Disquisitiones generales circa superficies curvas</em> (1827) — the founding theorem of <a href="./differential-geometry.html">differential geometry</a>. Sat on his discovery of non-Euclidean geometry for forty years for fear of the "uproar from the Boeotians." His personal motto was <em>pauca sed matura</em>: few, but ripe.</div></div></div>
 
 <p>Gauss's <em>Theorema Egregium</em> said that the curvature of a surface can be computed from measurements made entirely <em>on</em> the surface, without reference to how it sits in space. Pull a flat sheet onto a sphere and you must crumple it: the sphere has positive Gaussian curvature, the sheet zero. This is the seed of <a href="./riemannian-geometry.html">Riemannian geometry</a> and, sixty years later, of general relativity — which is what happens when a physicist needs a geometry that already exists.</p>
 
@@ -890,11 +506,11 @@ $$\forall \varepsilon > 0\ \exists \delta > 0\ : \ |x-x_0|<\delta \implies |f(x)
 
 <p>Évariste Galois compressed a research program into the last sleepless night of his life. On the night of 29 May 1832, age 20, he wrote out a manuscript explaining when polynomial equations are solvable by radicals — solvability of the equation reduces to solvability of an attached group — and at dawn was shot in a duel. Liouville published the manuscript in 1846. The whole of <a href="./galois.html">Galois theory</a>, plus the seed of group theory itself, fits in 60 pages of feverish handwriting. <a href="./algebra.html">Abstract algebra</a> begins here.</p>
 
-<div class="person" data-person-id="galois"><div class="glyph">EG</div><div class="pinfo"><div class="pname">Évariste Galois</div><div class="pmeta">1811 – 1832 · Paris</div><div class="pblurb">Twice rejected from the École Polytechnique, twice imprisoned for republican agitation. Wrote out the foundations of group theory and the solvability criterion for polynomials the night before a duel. Died at 20, leaving a margin note: "Je n'ai pas le temps." There was, however, time enough.</div></div></div>
+<div class="person" data-person-id="galois"><div class="glyph">EG</div><div class="pinfo"><div class="pname">Évariste Galois</div><div class="pmeta">1811–1832, Paris</div><div class="pblurb">Twice rejected from the École Polytechnique, twice imprisoned for republican agitation. Wrote out the foundations of group theory and the solvability criterion for polynomials the night before a duel. Died at 20, leaving a margin note: "Je n'ai pas le temps." There was, however, time enough.</div></div></div>
 
 <p><strong>Sophie Germain</strong>, working in Paris a generation earlier, made the first general result on Fermat's Last Theorem after Euler. Excluded from the École Polytechnique because she was a woman, she corresponded with Lagrange, Legendre, and Gauss under the pseudonym <em>M. LeBlanc</em>; Gauss only learned her real identity when, during the Napoleonic occupation of Hanover in 1807, she wrote to a French general asking him to ensure the safety of one of Europe's foremost mathematicians. (She was, the historian Mary Gray notes, the only person who paid Gauss this courtesy.) Germain proved that for primes $p$ such that $2p+1$ is also prime — what we now call <em>Germain primes</em> — the first case of <a href="./modularity-and-flt.html">Fermat's equation</a> $a^p + b^p = c^p$ has no solutions with $p \nmid abc$. Her work on elasticity, which won the Paris Academy prize in 1816, was no less original.</p>
 
-<div class="person" data-person-id="germain"><div class="glyph">SG</div><div class="pinfo"><div class="pname">Sophie Germain</div><div class="pmeta">1776 – 1831 · Paris</div><div class="pblurb">Self-taught from the family library after the storming of the Bastille made it dangerous to leave the house. First general theorem on FLT (Case I, for Germain primes). Her elasticity work — vibrational modes of a thin plate — won the 1816 Paris Academy prize after three submissions; the prize lecture was read by a colleague because women could not attend the Academy.</div></div></div>
+<div class="person" data-person-id="germain"><div class="glyph">SG</div><div class="pinfo"><div class="pname">Sophie Germain</div><div class="pmeta">1776–1831, Paris</div><div class="pblurb">Self-taught from the family library after the storming of the Bastille made it dangerous to leave the house. First general theorem on FLT (Case I, for Germain primes). Her elasticity work — vibrational modes of a thin plate — won the 1816 Paris Academy prize after three submissions; the prize lecture was read by a colleague because women could not attend the Academy.</div></div></div>
 
 <p>Riemann's habilitation lecture of 1854 laid out, in a single afternoon, the framework of $n$-dimensional manifolds equipped with a metric tensor — the apparatus that would furnish Einstein with general relativity sixty years later. Gauss in the front row called it "deep and original" (he died nine months later). His 1859 paper then gave us the explicit formula linking $\pi(x)$ to the zeros of $\zeta(s)$ and the conjecture that those zeros all lie on $\Re(s)=1/2$. It stood for more than 160 years; a computer-checked proof was announced in November 2026 and is <a href="./capstone-millennium-prizes-story.html#status">still being studied</a>. He wrote one paper on number theory in his life. It was enough. <a href="./riemann-surfaces.html">Riemann surfaces</a>, the multi-sheeted complex domains he introduced for many-valued functions, are the geometric foundation of modern algebraic geometry.</p>
 
@@ -916,7 +532,7 @@ $$\text{Given any list } f:\mathbb{N}\to\mathbb{R},\ \text{set } x_n = \begin{ca
 
 <p>Poincaré's <em>Analysis Situs</em> (1895) named and founded <a href="./algebraic-topology.html">algebraic topology</a>, introducing the <a href="./algebraic-topology.html#pi1" data-auto-inline-link="1" data-concept-id="fundamental-group" data-blurb="π₁(X,x₀): loop classes under concatenation. π₁(S¹)=ℤ, basepoint-change, functoriality.">fundamental group</a>, homology, and the 3-sphere conjecture that would not be settled until Perelman in 2003. Poincaré was the late century's closest thing to Euler in breadth, and identified in his work on the three-body problem the chaotic sensitivity to initial conditions that became the founding observation of dynamical systems.</p>
 
-<div class="person" data-person-id="hilbert"><div class="glyph">DH</div><div class="pinfo"><div class="pname">David Hilbert</div><div class="pmeta">1862 – 1943 · Königsberg / Göttingen</div><div class="pblurb">Closed the Hilbert basis theorem with a non-constructive proof so audacious that Gordan reportedly said "this is not mathematics, this is theology" — and then, three years later, conceded. The 1900 Paris ICM lecture announcing 23 problems set the agenda for the twentieth century. Built Göttingen into the center of mathematical gravity until 1933.</div></div></div>
+<div class="person" data-person-id="hilbert"><div class="glyph">DH</div><div class="pinfo"><div class="pname">David Hilbert</div><div class="pmeta">1862–1943, Königsberg / Göttingen</div><div class="pblurb">Closed the Hilbert basis theorem with a non-constructive proof so audacious that Gordan reportedly said "this is not mathematics, this is theology" — and then, three years later, conceded. The 1900 Paris ICM lecture announcing 23 problems set the agenda for the twentieth century. Built Göttingen into the center of mathematical gravity until 1933.</div></div></div>
 
 <p>Hilbert closes the era and opens the next. On 8 August 1900, at the Paris ICM, he read out 23 unsolved problems chosen to "lift the veil behind which the future lies hidden." The Riemann Hypothesis (problem 8) outlasted the century: a proof was announced only in November 2026. <a href="./zfc-and-ordinals.html#ch" data-auto-inline-link="1" data-concept-id="continuum-hypothesis" data-blurb="CH: $2^{\aleph_0}=\aleph_1$. Gödel (1940) showed CH is consistent with ZFC; Cohen (1963) showed $\neg$CH is too — so CH is independent. Forcing is the technique behind Cohen&#39;s half.">The Continuum Hypothesis</a> (problem 1) turned out to be independent of the usual axioms. Others — Gödel's second incompleteness theorem (a negative answer to problem 2), Matiyasevich's resolution of the 10th (with Davis, Putnam, and Robinson) — became foundational results in their own right. A single lecture drew the map for a century of work, and it largely held. The two hundred years from Euler's <em>Introductio</em> to Hilbert's address are when mathematics became too large for any one mind to hold and discovered, in compensation, that this was fine.</p>
 <div class="widget era-toy" data-era-toy="enlightenment"></div>
@@ -924,29 +540,33 @@ $$\text{Given any list } f:\mathbb{N}\to\mathbb{R},\ \text{set } x_n = \begin{ca
   </details>
 </section>
 
-<section id="twentieth">
-  <details class="era" id="era-twentieth">
-    <summary>
-      <div class="era-card" style="--era-color:var(--era-20c)">
-    <div class="era-eyebrow">Era 8<span class="era-range">1900 – 2000 CE</span></div>
-    <h2>10. The 20th century</h2>
-    <p class="era-blurb">Hilbert's program; Russell's paradox; Gödel's incompleteness; Turing's machine; Bourbaki's structures; Grothendieck's schemes; Atiyah and Singer; Wiles and Fermat. The century that mechanized proof, formalized everything, and revealed that mathematics has limits — and then quietly proved more theorems than the previous five thousand years combined.</p>
-  </div>
-    </summary>
-    <div class="era-body" data-era-narrative="twentieth">
-<p>Hilbert's 23 problems (the previous era's closing scene) were a confident map of the future. The surprising thing was which problems surrendered and which fought back. The first — Cantor's continuum hypothesis — received an answer Hilbert had not anticipated: <em>neither yes nor no</em>. The second — to prove arithmetic consistent by finitary means — was shown impossible. The tenth — a uniform algorithm for diophantine equations — was shown undecidable. The century Hilbert opened in confidence ended with a careful map of the territory mathematics cannot reach. It also produced more theorems than the previous five thousand years combined.</p>
+<section id="twentieth" class="hx-chapter" style="--era-color:var(--era-twentieth)">
+  <figure class="hx-29"><div class="hx-29-mark"><span class="hx-tape" role="img" aria-label="A tape holding 1 1 1 0 1"><i></i><i>1</i><i>1</i><i>1</i><i>0</i><i>1</i><i></i></span></div><figcaption>29 in binary, on the tape of a machine: 16 + 8 + 4 + 1.</figcaption></figure>
+  <h2>The 20th century</h2>
+  <p class="hx-when">1900 to 2000 CE</p>
+  <p class="hx-blurb">Hilbert's program; Russell's paradox; Gödel's incompleteness; Turing's machine; Bourbaki's structures; Grothendieck's schemes; Atiyah and Singer; Wiles and Fermat. The century that mechanized proof, formalized everything, and revealed that mathematics has limits — and then quietly proved more theorems than the previous five thousand years combined.</p>
+  <p>Hilbert's 23 problems (the previous era's closing scene) were a confident map of the future. The surprising thing was which problems surrendered and which fought back. The first — Cantor's continuum hypothesis — received an answer Hilbert had not anticipated: <em>neither yes nor no</em>. The second — to prove arithmetic consistent by finitary means — was shown impossible. The tenth — a uniform algorithm for diophantine equations — was shown undecidable. The century Hilbert opened in confidence ended with a careful map of the territory mathematics cannot reach. It also produced more theorems than the previous five thousand years combined.</p>
 
+  <details class="era" id="era-twentieth">
+    <summary><span class="hx-read">Read the chapter</span><span class="hx-unread">Close the chapter</span>
+      <span class="hx-part">The foundations crisis</span>
+      <span class="hx-part">Noether and the architecture of modern algebra</span>
+      <span class="hx-part">Grothendieck and the second half of the century</span>
+      <span class="hx-part">The discrete and the analytic</span>
+      <span class="hx-part">Wiles, and the long shadow of Fermat</span>
+    </summary>
+    <div class="era-body">
 <h3>The foundations crisis</h3>
 
 <p>The trouble began almost immediately. In 1901 Bertrand Russell wrote to Gottlob Frege with a brief, devastating observation about Frege's freshly published <em>Grundgesetze der Arithmetik</em>. Consider $R = \{x : x \notin x\}$. Is $R \in R$? If yes, then $R \notin R$; if no, then $R \in R$. The contradiction is two lines long and demolishes naive comprehension. Frege added a stricken postscript: "A scientist can hardly meet with anything more undesirable than to have the foundation give way just as the work is finished." See <a href="./naive-set-theory.html">naive set theory</a> for the technical wreckage and the ZFC patch. Hilbert's response was the <em>Hilbertprogramm</em>: encode all of mathematics in a finite formal system, then prove — by finitary string manipulation — that the system is consistent and complete. The bet was that the metatheory would be safer than the theory. In 1931 a 25-year-old logician in Vienna disposed of it in a single paper.</p>
 
-<div class="person" data-person-id="godel"><div class="glyph">KG</div><div class="pinfo"><div class="pname">Kurt Gödel</div><div class="pmeta">1906 – 1978 · Vienna / Princeton</div><div class="pblurb">The incompleteness theorems (1931); the constructible universe $L$; consistency of the continuum hypothesis. Walked to lunch with Einstein at the IAS for two decades. Refused food prepared by anyone but his wife, and starved when she was hospitalised.</div></div></div>
+<div class="person" data-person-id="godel"><div class="glyph">KG</div><div class="pinfo"><div class="pname">Kurt Gödel</div><div class="pmeta">1906–1978, Vienna / Princeton</div><div class="pblurb">The incompleteness theorems (1931); the constructible universe $L$; consistency of the continuum hypothesis. Walked to lunch with Einstein at the IAS for two decades. Refused food prepared by anyone but his wife, and starved when she was hospitalised.</div></div></div>
 
 <p>Gödel's trick was to make a formal system talk about itself. Each formula gets a numerical code; provability becomes an arithmetical relation; one can then write down a sentence $G$ that says, in the system's own language, "this sentence has no proof." If the system is consistent, $G$ is true and unprovable. The second theorem twists the knife: any consistent system rich enough for arithmetic cannot prove its own consistency. Hilbert's program, in the strong form, is dead. Five years later, Alan Turing supplied the missing piece. Hilbert's <em>Entscheidungsproblem</em> asked: is there a mechanical procedure that decides whether any first-order sentence is provable? To say "no," Turing first had to define what a "mechanical procedure" is. His 1936 paper <em>On Computable Numbers</em> introduced the abstract machine that now bears his name — a tape, a head, a finite state table — and proved its halting problem undecidable. As a corollary the <em>Entscheidungsproblem</em> falls. As an unintended consequence, <a href="./computability-and-decidability.html">computer science</a> is born.</p>
 
 <aside class="bad"><strong>What incompleteness is not.</strong> It is not the claim that mathematics is "subjective" or that "anything goes." Most working theorems are provable from ZFC and that is not changing. Incompleteness is a precise statement about the gap between formal provability and arithmetic truth; mathematicians went on proving theorems the next morning.</aside>
 
-<div class="person" data-person-id="turing"><div class="glyph">AT</div><div class="pinfo"><div class="pname">Alan Turing</div><div class="pmeta">1912 – 1954 · Cambridge / Bletchley / Manchester</div><div class="pblurb">The Turing machine and the halting problem (1936); broke German naval Enigma at Bletchley Park; the Turing test; reaction-diffusion equations. Prosecuted for homosexuality in 1952, chemically castrated, dead in 1954 from cyanide at 41. Pardoned posthumously in 2013.</div></div></div>
+<div class="person" data-person-id="turing"><div class="glyph">AT</div><div class="pinfo"><div class="pname">Alan Turing</div><div class="pmeta">1912–1954, Cambridge / Bletchley / Manchester</div><div class="pblurb">The Turing machine and the halting problem (1936); broke German naval Enigma at Bletchley Park; the Turing test; reaction-diffusion equations. Prosecuted for homosexuality in 1952, chemically castrated, dead in 1954 from cyanide at 41. Pardoned posthumously in 2013.</div></div></div>
 
 <p>The third blow to set-theoretic certainty arrived in 1963 from a 29-year-old at Stanford. Paul Cohen invented <a href="./forcing-and-independence.html">forcing</a> — a method for building new models of ZFC by adjoining "generic" sets the way one adjoins transcendentals to a field — and proved the continuum hypothesis independent of ZFC. Combined with Gödel's earlier consistency result, the verdict is final: the size of the continuum is a degree of freedom of the universe of sets, not a fact about it. Cohen received the 1966 Fields Medal — the only one ever awarded in pure logic.</p>
 
@@ -954,7 +574,7 @@ $$\text{Given any list } f:\mathbb{N}\to\mathbb{R},\ \text{set } x_n = \begin{ca
 
 <p>While the foundations were burning, Emmy Noether in Göttingen was inventing the algebraic worldview that would dominate the century. Her 1921 paper on ideals in commutative rings introduced the chain conditions and the structural style — define a property, study the morphisms that preserve it, find the universal example — that everyone now uses without thinking. Her 1918 theorem, written as a service to Hilbert and Klein on conservation laws in the freshly published general relativity, was vastly more general than its commission: every continuous symmetry of a Lagrangian system gives a conservation law. Time-translation gives energy; spatial translation gives momentum; rotation gives angular momentum; gauge invariance gives charge. The whole of <a href="./gauge-theory.html">gauge theory</a> is downstream of this one observation.</p>
 
-<div class="person" data-person-id="emmy-noether"><div class="glyph">EN</div><div class="pinfo"><div class="pname">Emmy Noether</div><div class="pmeta">1882 – 1935 · Erlangen / Göttingen / Bryn Mawr</div><div class="pblurb">Noether's theorem (1918); the founding figure of modern abstract algebra. Lectured at Göttingen for years without pay because the faculty refused to admit a woman to the Habilitation. Hilbert, when challenged, replied: "I do not see that the sex of the candidate is an argument against her admission. We are a university, not a bathing establishment."</div></div></div>
+<div class="person" data-person-id="emmy-noether"><div class="glyph">EN</div><div class="pinfo"><div class="pname">Emmy Noether</div><div class="pmeta">1882–1935, Erlangen / Göttingen / Bryn Mawr</div><div class="pblurb">Noether's theorem (1918); the founding figure of modern abstract algebra. Lectured at Göttingen for years without pay because the faculty refused to admit a woman to the Habilitation. Hilbert, when challenged, replied: "I do not see that the sex of the candidate is an argument against her admission. We are a university, not a bathing establishment."</div></div></div>
 
 <p>Noether's students and Bourbaki — the pseudonymous French collective founded in 1935 by André Weil and friends to fix the unreadable analysis textbooks of the day — exported the structural style across mathematics. By 1960 every undergraduate definition was a triple $(X, +, \cdot)$ with axioms; every theorem a functor; every proof a diagram chase. It is easy to mock Bourbaki for what it leaves out (no pictures, no examples, no acknowledgment of the reader); it is harder to imagine what mathematics would now look like without it.</p>
 
@@ -962,7 +582,7 @@ $$\text{Given any list } f:\mathbb{N}\to\mathbb{R},\ \text{set } x_n = \begin{ca
 
 <p>If the first half of the century belonged to logic and algebra, the second belonged to one man and his program for algebraic geometry. Alexander Grothendieck arrived at the IHÉS in Bures-sur-Yvette in 1959 and over twelve years rebuilt the field from the ground up. Varieties became <a href="./schemes.html">schemes</a> — <a href="./schemes.html#locally-ringed-space" data-auto-inline-link="1" data-concept-id="locally-ringed-space" data-blurb="A locally ringed space is a sheaf of rings whose stalks are local; schemes are precisely those locally isomorphic to Spec of a ring.">locally ringed spaces</a> glued from $\operatorname{Spec}$ of arbitrary commutative rings, nilpotents included — and <a href="./etale-cohomology.html">étale cohomology</a> gave geometers a Weil-style theory adequate to prove the Weil conjectures, the deepest of which (the Riemann hypothesis over finite fields) was settled by Pierre Deligne in 1973. Topoi appeared as a byproduct: a category with the formal properties of "sheaves on a space" turns out to be a perfectly good replacement for the space. A great deal of <a href="./category-theory.html">category theory</a> as now practiced was developed at IHÉS as scaffolding.</p>
 
-<div class="person" data-person-id="grothendieck"><div class="glyph">AG</div><div class="pinfo"><div class="pname">Alexander Grothendieck</div><div class="pmeta">1928 – 2014 · IHÉS (Bures-sur-Yvette)</div><div class="pblurb">Schemes, étale cohomology, topoi, motives, the entire categorical reformulation of algebraic geometry. Stateless until middle age (his German father died in Auschwitz). Resigned from the IHÉS in 1970 over military funding and by 1991 had retreated to a Pyrenean village to write 20,000 pages of meditations on consciousness and meaning. Died refusing to see almost anyone.</div></div></div>
+<div class="person" data-person-id="grothendieck"><div class="glyph">AG</div><div class="pinfo"><div class="pname">Alexander Grothendieck</div><div class="pmeta">1928–2014, IHÉS (Bures-sur-Yvette)</div><div class="pblurb">Schemes, étale cohomology, topoi, motives, the entire categorical reformulation of algebraic geometry. Stateless until middle age (his German father died in Auschwitz). Resigned from the IHÉS in 1970 over military funding and by 1991 had retreated to a Pyrenean village to write 20,000 pages of meditations on consciousness and meaning. Died refusing to see almost anyone.</div></div></div>
 
 <aside class="note"><strong>How "abstract" was it really?</strong> Grothendieck's reputation for stratospheric abstraction is half deserved. Schemes do let $\operatorname{Spec}(\mathbb{Z})$ sit alongside curves over $\mathbb{F}_p$ and over $\mathbb{C}$ as objects of one category — that is the whole point. But each of his big constructions was driven by a concrete target: the Weil conjectures, Riemann–Roch, the étale fundamental group. He was building exactly the machinery his targets demanded, and not a comma more.</aside>
 
@@ -978,7 +598,7 @@ $$\operatorname{ind}_a(D) \;=\; \operatorname{ind}_t(D).$$
 
 <p>The century closed with a 358-year-old itch finally scratched. Fermat's marginal note about $a^n + b^n = c^n$ had survived every attempt since 1637, and by the 1980s number theorists treated it as a curiosity not worth a career. The breakthrough was indirect. In 1955 Yutaka Taniyama and Goro Shimura had conjectured that every elliptic curve over $\mathbb{Q}$ is <em>modular</em>: its $L$-function matches that of a weight-2 cusp form. Three decades later Ken Ribet, building on a 1985 idea of Gerhard Frey, proved that a counterexample to Fermat would yield a non-modular elliptic curve. Modularity therefore implies Fermat. Andrew Wiles, who had wanted to prove Fermat since age 10, retreated to his attic for seven years and emerged in 1993 with a proof of modularity for semistable elliptic curves — exactly the slice required. A gap surfaced; a year later, Wiles and his former student Richard Taylor patched it. See <a href="./modularity-and-flt.html">modularity and FLT</a> for the strategy.</p>
 
-<div class="person" data-person-id="wiles"><div class="glyph">AW</div><div class="pinfo"><div class="pname">Andrew Wiles</div><div class="pmeta">b. 1953 · Princeton / Oxford</div><div class="pblurb">Proved Taniyama–Shimura for semistable elliptic curves (1994/95) and with it Fermat's Last Theorem. Worked alone in his attic for nearly seven years, confiding only in one collaborator. Too old (just) for a Fields Medal; received instead a special IMU plaque in 1998 and the Abel Prize in 2016.</div></div></div>
+<div class="person" data-person-id="wiles"><div class="glyph">AW</div><div class="pinfo"><div class="pname">Andrew Wiles</div><div class="pmeta">b. 1953, Princeton / Oxford</div><div class="pblurb">Proved Taniyama–Shimura for semistable elliptic curves (1994/95) and with it Fermat's Last Theorem. Worked alone in his attic for nearly seven years, confiding only in one collaborator. Too old (just) for a Fields Medal; received instead a special IMU plaque in 1998 and the Abel Prize in 2016.</div></div></div>
 
 <aside class="ok"><strong>What Wiles actually did.</strong> The proof is not "Fermat's." It is a modularity result for a class of elliptic curves over $\mathbb{Q}$, derived by a deformation-theoretic argument about the two-dimensional $\ell$-adic Galois representations attached to those curves; the central technical move is the Taylor–Wiles patching system. Fermat falls out as a corollary because Frey curves cannot be modular. Almost none of this would have been intelligible to anyone before 1970.</aside>
 
@@ -988,18 +608,20 @@ $$\operatorname{ind}_a(D) \;=\; \operatorname{ind}_t(D).$$
   </details>
 </section>
 
-<section id="modern">
-  <details class="era" id="era-modern">
-    <summary>
-      <div class="era-card" style="--era-color:var(--era-modern)">
-    <div class="era-eyebrow">Era 9<span class="era-range">2000 – present</span></div>
-    <h2>11. Into the 21st century</h2>
-    <p class="era-blurb">Perelman's solitary proof of the Poincaré conjecture; the Langlands program continuing to absorb everything; condensed mathematics; machine-checked proofs; the rise of computer-assisted theorem proving and AI as collaborator. The story is still being written.</p>
-  </div>
-    </summary>
-    <div class="era-body" data-era-narrative="modern">
-<p>Wiles closed the door on the nineteenth century's most famous open problem in 1994; the twenty-first opened with a different kind of event entirely. On 11 November 2002, a researcher in St Petersburg uploaded an arXiv preprint titled "The entropy formula for the Ricci flow and its geometric applications," followed by two more in March and July of 2003. There was no journal submission, no press release, no lecture tour. The three papers, totalling sixty-eight pages, claimed to settle Thurston's geometrization conjecture — and as a corollary, the Poincaré conjecture, the only one of the seven Clay Millennium Problems whose solution has been accepted so far. The author was Grigori Perelman, and the way he chose to publish set the tone for the era.</p>
+<section id="modern" class="hx-chapter" style="--era-color:var(--era-modern)">
+  <figure class="hx-29"><div class="hx-29-mark"><code>example : Nat.Prime 29 := by norm_num</code></div><figcaption>29 is prime, stated and proved for the proof checker Lean.</figcaption></figure>
+  <h2>Into the 21st century</h2>
+  <p class="hx-when">2000 to present</p>
+  <p class="hx-blurb">Perelman's solitary proof of the Poincaré conjecture; the Langlands program continuing to absorb everything; condensed mathematics; machine-checked proofs; the rise of computer-assisted theorem proving and AI as collaborator. The story is still being written.</p>
+  <p>Wiles closed the door on the nineteenth century's most famous open problem in 1994; the twenty-first opened with a different kind of event entirely. On 11 November 2002, a researcher in St Petersburg uploaded an arXiv preprint titled "The entropy formula for the Ricci flow and its geometric applications," followed by two more in March and July of 2003. There was no journal submission, no press release, no lecture tour. The three papers, totalling sixty-eight pages, claimed to settle Thurston's geometrization conjecture — and as a corollary, the Poincaré conjecture, the only one of the seven Clay Millennium Problems whose solution has been accepted so far. The author was Grigori Perelman, and the way he chose to publish set the tone for the era.</p>
 
+  <details class="era" id="era-modern">
+    <summary><span class="hx-read">Read the chapter</span><span class="hx-unread">Close the chapter</span>
+      <span class="hx-part">Perelman, Ricci flow, and walking away</span>
+      <span class="hx-part">Primes, dynamics, and a theorem nobody expected</span>
+      <span class="hx-part">Scholze, perfectoid spaces, and the abc problem</span>
+    </summary>
+    <div class="era-body">
 <h3>Perelman, Ricci flow, and walking away</h3>
 
 <p>The strategy was Richard Hamilton's. Treat a Riemannian metric $g_{ij}$ on a closed 3-manifold as a function of time and let it evolve by</p>
@@ -1008,7 +630,7 @@ $$\partial_t g_{ij} = -2 R_{ij},$$
 
 <p>where $R_{ij}$ is the Ricci curvature. The flow smooths out lumps; in good cases the manifold settles into one of Thurston's eight model geometries. The catch is that singularities form — necks pinch off, curvature blows up — and Hamilton's program stalled on how to keep going past them. Perelman's contribution was a monotonicity formula (the entropy of the title), a pointwise non-collapsing theorem, and a procedure called <em>Ricci flow with surgery</em> that excises a singular neck, caps the resulting boundary, and continues the flow. After finite time only the canonical pieces remain. <a href="./ricci-flow.html">Ricci flow</a> went from a tool people hoped might work to one that demonstrably did.</p>
 
-<div class="person" data-person-id="perelman"><div class="glyph">GP</div><div class="pinfo"><div class="pname">Grigori Perelman</div><div class="pmeta">b. 1966 · St Petersburg</div><div class="pblurb">Three arXiv preprints (2002–03) proved the Poincaré conjecture via Hamilton's Ricci flow. Declined the Fields Medal in 2006, declined the Clay Millennium Prize in 2010, withdrew from research mathematics. Lives quietly with his mother. The proof was checked, line by line, by three independent teams over several years; it holds.</div></div></div>
+<div class="person" data-person-id="perelman"><div class="glyph">GP</div><div class="pinfo"><div class="pname">Grigori Perelman</div><div class="pmeta">b. 1966, St Petersburg</div><div class="pblurb">Three arXiv preprints (2002–03) proved the Poincaré conjecture via Hamilton's Ricci flow. Declined the Fields Medal in 2006, declined the Clay Millennium Prize in 2010, withdrew from research mathematics. Lives quietly with his mother. The proof was checked, line by line, by three independent teams over several years; it holds.</div></div></div>
 
 <aside class="note"><strong>What "decline a Fields Medal" means.</strong> Perelman's stated reasons varied across the few interviews he gave — he objected to the politics of credit, to ethical compromises he saw in the discipline, to being made a public figure at all. The point is not that the prizes corrupt mathematics; the point is that one of the most important proofs of the century reached the world without any of the institutional machinery prizes are meant to reward, and its author preferred it that way.</aside>
 
@@ -1016,19 +638,19 @@ $$\partial_t g_{ij} = -2 R_{ij},$$
 
 <p>Two years later, Ben Green and Terence Tao posted a paper proving that the primes contain arbitrarily long arithmetic progressions: for every $k$, there exist $a$ and $d$ with $a, a+d, a+2d, \ldots, a+(k-1)d$ all prime. The result had been conjectured for decades and resisted every classical approach. The Green–Tao argument worked by showing that the primes, despite their thinness, look "pseudo-random" enough inside a slightly larger set that Szemerédi's theorem on dense sets — itself proved by Furstenberg via ergodic theory — can be transported across. <a href="./additive-number-theory.html">Additive number theory</a> absorbed the technique within a few years. The cultural lesson was that the productive boundaries of the century were going to be between subjects, not inside them.</p>
 
-<div class="person" data-person-id="tao"><div class="glyph">TT</div><div class="pinfo"><div class="pname">Terence Tao</div><div class="pmeta">b. 1975 · Adelaide / UCLA</div><div class="pblurb">Fields Medal 2006. Has published roughly three hundred papers across analytic number theory, harmonic analysis, partial differential equations, random matrix theory, and combinatorics. Maintains a blog that doubles as a graduate textbook and an early instance of mathematics-as-public-conversation.</div></div></div>
+<div class="person" data-person-id="tao"><div class="glyph">TT</div><div class="pinfo"><div class="pname">Terence Tao</div><div class="pmeta">b. 1975, Adelaide / UCLA</div><div class="pblurb">Fields Medal 2006. Has published roughly three hundred papers across analytic number theory, harmonic analysis, partial differential equations, random matrix theory, and combinatorics. Maintains a blog that doubles as a graduate textbook and an early instance of mathematics-as-public-conversation.</div></div></div>
 
 <h3>Scholze, perfectoid spaces, and the abc problem</h3>
 
 <p>If the early 2000s belonged to Perelman and Tao, the 2010s belonged to Peter Scholze. As a graduate student in Bonn he introduced <em>perfectoid spaces</em> — a class of analytic spaces over $p$-adic fields engineered so that characteristic-$0$ and characteristic-$p$ phenomena become two views of the same object. The technical heart is a "tilting" equivalence that turns a perfectoid space over $\mathbb{Q}_p$ into one over $\mathbb{F}_p((t))$ and back. Conjectures that had been open for decades — the weight-monodromy conjecture in many cases, the Langlands correspondence for $\mathrm{GL}_n$ over local fields of equal characteristic — began to fall. By 2018 Scholze had a Fields Medal and was midway through, with Dustin Clausen, a much more ambitious project: <em>condensed mathematics</em>, an attempt to redo the foundations of analytic geometry so that topological structure becomes a categorical decoration rather than a parallel theory. The relevant pages here are <a href="./p-adic-numbers.html">$p$-adic numbers</a> and <a href="./moduli-spaces.html">moduli spaces</a>; both are downstream.</p>
 
-<div class="person" data-person-id="scholze"><div class="glyph">PS</div><div class="pinfo"><div class="pname">Peter Scholze</div><div class="pmeta">b. 1987 · Bonn</div><div class="pblurb">Perfectoid spaces (2011); Fields Medal 2018; condensed mathematics with Dustin Clausen (ongoing). Director at the Max Planck Institute for Mathematics in Bonn at age 30. The papers are dense; the lectures are unhurried.</div></div></div>
+<div class="person" data-person-id="scholze"><div class="glyph">PS</div><div class="pinfo"><div class="pname">Peter Scholze</div><div class="pmeta">b. 1987, Bonn</div><div class="pblurb">Perfectoid spaces (2011); Fields Medal 2018; condensed mathematics with Dustin Clausen (ongoing). Director at the Max Planck Institute for Mathematics in Bonn at age 30. The papers are dense; the lectures are unhurried.</div></div></div>
 
 <p>Around the same time, Shinichi Mochizuki at RIMS Kyoto released a four-paper series titled <em>Inter-universal Teichmüller Theory</em>, claiming a proof of the abc conjecture — that for any $\varepsilon > 0$, the inequality $c < \mathrm{rad}(abc)^{1+\varepsilon}$ holds for all but finitely many coprime triples $a + b = c$. The conjecture is one of the spine-pieces of <a href="./heights-arithmetic-geometry.html">heights and arithmetic geometry</a>. The IUT papers were eventually published in 2021 in a journal Mochizuki himself edits; the broader number-theoretic community has not been able to verify the central inequality. Scholze and Jakob Stix flew to Kyoto in 2018, came away unconvinced, and posted a written objection that Mochizuki rejected. The episode is unprecedented — a published proof of a major conjecture that the field at large does not yet accept — and is probably going to be studied as much by sociologists as by number theorists.</p>
 
 <p>Maryam Mirzakhani's work on the dynamics of geodesics on moduli spaces of Riemann surfaces — counting simple closed geodesics, classifying $\mathrm{SL}_2(\mathbb{R})$-orbit closures with Eskin and Mohammadi — earned her the 2014 Fields Medal, the first awarded to a woman. She died of cancer at forty in 2017. From 1936 through 2010, every Fields Medal went to a man; since 2014, Mirzakhani and Maryna Viazovska (2022, sphere packing in dimensions 8 and 24) have begun to change the roster.</p>
 
-<div class="person" data-person-id="mirzakhani"><div class="glyph">MM</div><div class="pinfo"><div class="pname">Maryam Mirzakhani</div><div class="pmeta">1977 – 2017 · Tehran / Stanford</div><div class="pblurb">Won the Iranian national math olympiad as a teenager; PhD at Harvard under McMullen; built a theory of dynamics on $\mathcal{M}_g$, the moduli space of genus-$g$ Riemann surfaces, that connected hyperbolic geometry, ergodic theory, and counting problems.</div></div></div>
+<div class="person" data-person-id="mirzakhani"><div class="glyph">MM</div><div class="pinfo"><div class="pname">Maryam Mirzakhani</div><div class="pmeta">1977–2017, Tehran / Stanford</div><div class="pblurb">Won the Iranian national math olympiad as a teenager; PhD at Harvard under McMullen; built a theory of dynamics on $\mathcal{M}_g$, the moduli space of genus-$g$ Riemann surfaces, that connected hyperbolic geometry, ergodic theory, and counting problems.</div></div></div>
 
 <aside class="ok"><strong>The proof assistants arrive.</strong> In 2014 Thomas Hales completed Flyspeck, a fully formal verification of his earlier proof of the Kepler conjecture — the densest packing of equal spheres in $\mathbb{R}^3$ is the obvious one — in HOL Light and Isabelle. The original 1998 proof had taken referees four years to mostly-but-not-completely check; the formal version closed every gap. In 2020 Scholze posed the <em>Liquid Tensor Experiment</em>: could anyone formalize a key recent theorem of his and Clausen's in Lean? A community led by Johan Commelin finished it in mid-2022 and reported the full result in 2023. The relevance is subtle. Formal verification is no longer a stunt for theorems we already trust; it is becoming a genuine option for results active researchers are unsure of.</aside>
 
@@ -1038,288 +660,47 @@ $$\partial_t g_{ij} = -2 R_{ij},$$
   </details>
 </section>
 
+</div>
+<aside class="hx-side" aria-label="Where and when">
+  <div class="hx-side-stick widget">
+    <div class="hx-side-globe"></div>
+    <p class="hx-side-title"></p>
+    <ol class="hx-list"></ol>
+  </div>
+</aside>
+</div>
+
 <section id="lineage">
-  <h2>12. Lineages: how an idea grows</h2>
-  <p>Big mathematical ideas rarely arrive whole. They accumulate over decades or centuries through chains of teachers, rivals, and successors. Pick an idea below to trace its lineage of contributors — the names you'll see linking together are the ones whose pages elsewhere in the notebook will reward you for clicking.</p>
-  <div class="widget lineage-wrap" id="lineage-widget"></div>
+  <h2>Lineages: how an idea grows</h2>
+  <p>Big ideas rarely arrive whole. They pass through teachers, rivals and successors, sometimes over two thousand years. Pick an idea, then a name in it.</p>
+  <div class="widget hx-lineage" id="lineage-widget">
+    <div class="hx-tabs" role="group" aria-label="Idea"></div>
+    <p class="hx-lineage-note" aria-live="polite"></p>
+    <div class="hx-rows"><svg class="hx-arcs" aria-hidden="true"></svg><ol class="hx-people"></ol></div>
+  </div>
 </section>
 
 <section id="further">
-  <h2>13. Where to next</h2>
-  <p>The history page is a hub — every era links outward into the technical pages of the notebook. A few places to start:</p>
-  <div class="crosslinks" id="further-grid"></div>
-  <p class="small" style="margin-top:1.4rem">For the prerequisite-aware path through the technical content, see the <a href="./pathway.html">pathways graph</a>; for hand-curated narrative tours, see the <a href="./tours.html">tours page</a>.</p>
+  <h2>Where to next</h2>
+  <p>The pages where these ideas are taught. For a route that starts from what you know, see <a href="./pathway.html">the pathway</a>; for guided reading, <a href="./tours.html">the tours</a>.</p>
+  <dl class="hx-further" id="further-grid"></dl>
 </section>
 
-</main>
-
-<!-- The history dataset (eras / people / events / lineages / further) lives
-     in ./history-data.js, shared with whos-who.html. It loads as
-     window.HISTORY_DATA_RAW; the bootstrapper below derives personTopics
-     and hands it to the widgets as window.HISTORY_DATA. -->
-
-<!-- bootstrapper: hands the JSON to each widget renderer -->
-<script src="./history-data.js" defer></script>
-<script src="./js/widget-history-bus.js" defer></script>
-<script src="./js/widget-history-icons.js" defer></script>
-<script src="./js/widget-history-era-toys.js" defer></script>
-<script src="./js/widget-history-timeline.js" defer></script>
-<script src="./js/widget-history-map.js" defer></script>
-<script src="./js/widget-history-lineage.js" defer></script>
-<script>
-document.addEventListener('DOMContentLoaded', function(){
-  const data = window.HISTORY_DATA_RAW;
-  if(!data){
-    console.error('[history] history-data.js did not load — widgets cannot render');
-    return;
-  }
-  // person id → [{href, title}] — derived from event topicAnchors (no new
-  // data to maintain): a person 'owns' every topic their events link to.
-  // Order follows the (chronological) events array, so topics[0] — the
-  // person's PRIMARY topic, which the lineage mastery bar tracks — is
-  // their earliest anchored breakthrough.
-  // Titles come from the concept bundle when present (defer'd, and this
-  // bootstrapper runs on DOMContentLoaded, which fires after defer scripts);
-  // fallback is the de-slugged page name.
-  (function(){
-    const MVC = window.__MVConcepts;
-    const titleOf = href => {
-      const slug = String(href).replace(/^\.\//,'').split('#')[0].replace(/\.html$/,'');
-      const t = MVC && MVC.topics && MVC.topics[slug];
-      return t && t.title ? t.title : slug.replace(/-/g, ' ');
-    };
-    const map = {};
-    for(const ev of (data.events || [])){
-      if(!ev.topicAnchor) continue;
-      // Stamp the resolved topic title onto the event so the timeline search
-      // (and the ?capstone= deep-link that pre-seeds it) can match by topic.
-      ev.topicTitle = titleOf(ev.topicAnchor);
-      for(const pid of (ev.who || [])){
-        (map[pid] = map[pid] || []).push({ href: ev.topicAnchor, title: ev.topicTitle });
-      }
-    }
-    for(const pid of Object.keys(map)){
-      const seen = new Set();
-      map[pid] = map[pid].filter(t => !seen.has(t.href) && seen.add(t.href));
-    }
-    data.personTopics = map;
-  })();
-
-  // ?capstone=<id> (or a bare goal-concept id, mirroring pathway's ?goal=)
-  // pre-seeds the timeline search with the capstone's goal-topic, so the
-  // historical figures behind that capstone spotlight on arrival. No new data
-  // to maintain: the capstone -> goal -> owning-topic -> events chain reuses
-  // the concept bundle + each event's topicAnchor.
-  (function(){
-    const param = new URLSearchParams(location.search).get('capstone');
-    if(!param) return;
-    const MVC = window.__MVConcepts;
-    if(!MVC || !MVC.topics) return;
-    const capList = (MVC.capstones && MVC.capstones.capstones) || [];
-    const cap = capList.find(c => c.id === param);
-    const conceptId = cap ? cap.goal : param;
-    let topic = null;
-    for(const t of Object.values(MVC.topics)){
-      if((t.concepts || []).some(c => (c.id || c) === conceptId)){ topic = t; break; }
-    }
-    if(!topic) return;
-    // Only seed if at least one event actually anchors to that topic — else the
-    // search would dim the whole timeline to an empty result.
-    const slug = topic.topic;
-    const hasEvents = (data.events || []).some(e => e.topicAnchor &&
-      e.topicAnchor.replace(/^\.\//,'').replace(/\.html.*$/,'') === slug);
-    if(!hasEvents) return;
-    data.initialQuery = topic.title;
-    data._capstoneArrival = true;
-  })();
-
-  // ?q=<text> deep-links the timeline's free-text search directly (mirrors
-  // search.html's ?q=). Only used when ?capstone= didn't already seed.
-  if(!data.initialQuery){
-    const q = new URLSearchParams(location.search).get('q');
-    if(q){ data.initialQuery = q; data._capstoneArrival = true; }
-  }
-
-  window.HISTORY_DATA = data;
-  if(window.MVHistoryTimeline) window.MVHistoryTimeline.init(document.getElementById('tl-widget'), data);
-  if(window.MVHistoryMap) window.MVHistoryMap.init(document.getElementById('map-widget'), data);
-  if(window.MVHistoryLineage) window.MVHistoryLineage.init(document.getElementById('lineage-widget'), data);
-
-  // On a ?capstone= arrival, bring the (now-spotlighted) timeline into view.
-  // Instant scroll respects the site-wide reduced-motion stance.
-  if(data._capstoneArrival){
-    const tw = document.getElementById('tl-widget');
-    if(tw) tw.scrollIntoView({ behavior: 'auto', block: 'start' });
-  }
-
-  // populate further-reading cross-link garden
-  const fg = document.getElementById('further-grid');
-  if(fg && Array.isArray(data.further)){
-    for(const x of data.further){
-      const a = document.createElement('a');
-      a.href = x.href;
-      a.innerHTML = `<span class="xl-eyebrow">${x.section || ''}</span><span class="xl-title">${x.title}</span>`;
-      fg.appendChild(a);
-    }
-  }
-
-  // ===== Per-era inline toys =====
-  // Each era-body contains <div class="widget era-toy" data-era-toy="<id>">
-  // — hand it to the toys factory for init. Failures are localised: a
-  // broken toy in one era doesn't kill the rest.
-  if(window.MVHistoryToys){
-    document.querySelectorAll('.era-toy').forEach(host => {
-      window.MVHistoryToys.init(host);
-    });
-  }
-
-  // ===== Person-card sub-icons =====
-  // For ids that have an entry in MVHistoryIcons, swap the 2-letter
-  // monogram out for a hand-drawn SVG glyph. Other cards keep the
-  // monogram fallback. Each card also picks up its mathematician's era
-  // color via --accent, so the glyph + bus-highlight inherit the right
-  // tint instead of falling back to yellow for everyone.
-  const personById = new Map((data.people || []).map(p => [p.id, p]));
-  const eraColorMap = new Map((data.eras || []).map(e => [e.id, e.color]));
-  document.querySelectorAll('.person[data-person-id]').forEach(el => {
-    const id = el.dataset.personId;
-    const person = personById.get(id);
-    if(person){
-      const era = person.era;
-      const color = eraColorMap.get(era);
-      if(color) el.style.setProperty('--accent', color);
-    }
-    if(window.MVHistoryIcons){
-      const svg = window.MVHistoryIcons.get(id);
-      if(svg){
-        const glyph = el.querySelector('.glyph');
-        if(glyph) glyph.innerHTML = svg;
-      }
-    }
-  });
-
-  // ===== Inline `.person` card → cross-widget bus =====
-  // Each `.person[data-person-id]` card is clickable. Wire them to the bus
-  // so clicking a card in the prose pulses the same person on the timeline /
-  // map / lineage. Non-id cards (e.g. Plimpton 322 anonymous) stay inert.
-  document.querySelectorAll('.person[data-person-id]').forEach(el => {
-    const id = el.dataset.personId;
-    const fire = () => {
-      if(window.MVHistoryBus) window.MVHistoryBus.selectPerson(id);
-    };
-    el.addEventListener('click', e => {
-      // Don't hijack inner-link navigation. Without this guard a click on an
-      // `<a href="./topic.html">` inside the card would fire the bus AND
-      // navigate, briefly pulsing siblings before the page changes.
-      if(e.target.closest('a')) return;
-      fire();
-    });
-    el.tabIndex = 0;
-    // Use role=group rather than button — the card already contains
-    // anchor children, and ARIA forbids button > link nesting.
-    el.setAttribute('role', 'group');
-    el.setAttribute('aria-label', 'Card for ' + (el.querySelector('.pname')?.textContent || id) + ' — Enter or click to highlight on the timeline, map, and lineage');
-    el.addEventListener('keydown', e => {
-      // Don't intercept key events that originated inside an <a> child.
-      if(e.target.closest('a')) return;
-      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); fire(); }
-    });
-  });
-  if(window.MVHistoryBus){
-    window.MVHistoryBus.on('select-person', e => {
-      const id = e.detail && e.detail.id;
-      document.querySelectorAll('.person[data-person-id]').forEach(card => {
-        const matches = id && card.dataset.personId === id;
-        card.classList.toggle('bus-highlight', !!matches);
-      });
-    });
-  }
-
-  // ===== Era-color scroll wash =====
-  // As the reader scrolls into each era section, set --current-era-color on
-  // the documentElement to that era's color. The body::before stripe and
-  // sidetoc .active link both inherit the variable, so the page's accent
-  // travels with the reader through the chronology.
-  const eraColorById = new Map((data.eras||[]).map(e => [e.id, e.color]));
-  const eraSectionEls = (data.eras||[])
-    .map(e => ({ id: e.id, el: document.getElementById(e.id) }))
-    .filter(x => x.el);
-  if(eraSectionEls.length && 'IntersectionObserver' in window){
-    const visible = new Set();
-    const lastByY = () => {
-      // Pick the topmost visible era section (smallest top y value still on screen)
-      let best = null, bestTop = Infinity;
-      visible.forEach(id => {
-        const x = eraSectionEls.find(s => s.id === id);
-        if(!x) return;
-        const t = x.el.getBoundingClientRect().top;
-        if(t < bestTop){ bestTop = t; best = id; }
-      });
-      return best;
-    };
-    const obs = new IntersectionObserver(entries => {
-      for(const ent of entries){
-        const id = ent.target.id;
-        if(ent.isIntersecting) visible.add(id);
-        else visible.delete(id);
-      }
-      const active = lastByY();
-      const color = active ? eraColorById.get(active) : null;
-      document.documentElement.style.setProperty(
-        '--current-era-color',
-        color || 'var(--yellow)'
-      );
-    }, { rootMargin: '-30% 0px -50% 0px', threshold: 0 });
-    eraSectionEls.forEach(s => obs.observe(s.el));
-  }
-
-  // ===== Collapsible-era controls =====
-  // Each era is wrapped in <details class="era">. Default state: closed.
-  // (a) "Expand all" / "Collapse all" buttons toggle every era.
-  // (b) When the URL hash points at a section that contains a collapsed
-  //     era — either the section itself or any deep anchor inside the era's
-  //     narrative — auto-open the relevant <details>. This makes both the
-  //     sidetoc links ("#prehistory") and external deep-links land on a
-  //     visible target rather than a closed card.
-  const eraDetails = [...document.querySelectorAll('details.era')];
-  const expandAllBtn = document.getElementById('era-expand-all');
-  const collapseAllBtn = document.getElementById('era-collapse-all');
-  if(expandAllBtn){
-    expandAllBtn.addEventListener('click', () => {
-      eraDetails.forEach(d => { d.open = true; });
-    });
-  }
-  if(collapseAllBtn){
-    collapseAllBtn.addEventListener('click', () => {
-      eraDetails.forEach(d => { d.open = false; });
-    });
-  }
-  function openEraForHash(){
-    const hash = (location.hash || '').replace(/^#/, '');
-    if(!hash) return;
-    // Direct section id (#prehistory, #ancient, ...)
-    const direct = document.getElementById(hash);
-    if(!direct) return;
-    // If the target is itself a <details class="era"> or contains/is contained
-    // by one, open it. closest('details.era') walks up; the section element
-    // can also have an inner details we should open.
-    const ownDetails = direct.closest('details.era');
-    if(ownDetails){ ownDetails.open = true; return; }
-    const innerDetails = direct.querySelector('details.era');
-    if(innerDetails) innerDetails.open = true;
-  }
-  openEraForHash();
-  window.addEventListener('hashchange', () => {
-    openEraForHash();
-    // After expanding, scroll the target into view (browsers don't re-scroll
-    // when the target was hidden at the moment of hashchange).
-    const t = document.getElementById((location.hash || '').replace(/^#/, ''));
-    if(t) requestAnimationFrame(() => t.scrollIntoView({block:'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}));
-  });
-});
-</script>
 <script src="./changelogs/history.js"></script>
 <script src="./js/changelog.js"></script>
+</main>
+
+<!-- The eras, people, events and lineages live in history-data.js, shared with whos-who.html. -->
+<script src="./vendor/d3/d3.min.js" defer></script>
+<script src="./history-data.js" defer></script>
+<script src="./js/history-land.js" defer></script>
+<script src="./js/widget-history-icons.js" defer></script>
+<script src="./js/widget-history-era-toys.js" defer></script>
+<script src="./js/history-globe.js" defer></script>
+<script src="./js/history-stage.js" defer></script>
+<script src="./js/history-side.js" defer></script>
+<script src="./js/history-lineage.js" defer></script>
+<script src="./js/history-page.js" defer></script>
 
 </body>
 </html>

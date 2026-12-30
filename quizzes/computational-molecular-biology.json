@@ -74,7 +74,7 @@
             "The matrix is a Hankel matrix (constant on anti-diagonals)."
           ],
           "answer": 0,
-          "explain": "The LF identity is the 'same-rank' invariant: the $k$-th occurrence of character $c$ in $L$ (the BWT) corresponds to the $k$-th occurrence of $c$ in $F$ (the sorted first column). Choice 2 is true but trivial (both columns are a permutation of $T$); LF is much stronger because it determines a <em>specific</em> bijection, and that bijection is what makes inversion and backward search work.",
+          "explain": "The LF identity is the 'same-rank' invariant: the $k$-th occurrence of character $c$ in $L$ (the BWT) corresponds to the $k$-th occurrence of $c$ in $F$ (the sorted first column). That the two columns have the same character distribution is true but trivial (both columns are a permutation of $T$); LF is much stronger because it determines a <em>specific</em> bijection, and that bijection is what makes inversion and backward search work.",
           "hint": "The whole point of LF is that ranks are preserved across the first and last columns of the BWM."
         }
       ]
@@ -261,7 +261,7 @@
             "Mutual information is computationally intractable for $L > 50$ residues."
           ],
           "answer": [0, 1],
-          "explain": "Direct vs indirect coupling and phylogenetic redundancy are real well-known limitations addressed by DCA and reweighting. Choice 3 is wrong — mutual information is a discrete, non-parametric quantity. Choice 4 is wrong — pairwise MI is $\\Theta(L^2)$ to compute and trivial for any realistic $L$.",
+          "explain": "Direct vs indirect coupling and phylogenetic redundancy are real well-known limitations addressed by DCA and reweighting. No Gaussian assumption is needed — mutual information is a discrete, non-parametric quantity. Nor is it intractable — pairwise MI is $\\Theta(L^2)$ to compute and trivial for any realistic $L$.",
           "hint": "Two of the four reasons are honest practical concerns; the other two are made-up technical claims that don't apply."
         },
         {

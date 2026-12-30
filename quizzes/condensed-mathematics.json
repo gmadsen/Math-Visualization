@@ -92,7 +92,7 @@
           ],
           "answer": [1, 2, 0, 3],
           "hint": "Each step has exactly one piece of upstream machinery it needs: a generic categorical fact about topoi, an abelian-group-object construction, a transport-of-structure argument, and an end-to-end consequence. Sort by which step's output is the next step's input — start from the most general claim, end with the user-facing tool.",
-          "explain": "Order: (1) topos foundation, (2) abelian-group-object construction inside the topos giving $\\mathrm{Cond}(\\mathrm{Ab})$ abelian, (0) transport projectives via free-forgetful adjunction, (3) standard derived-functor formalism follows. Skipping (1) leaves no toposic machinery to invoke; (2) without (1) is illegitimate; (0) without (2) has nothing to transport into; (3) requires all three predecessors to deliver $\\mathrm{Ext}^*$."
+          "explain": "Order: (1) topos foundation, (2) abelian-group-object construction inside the topos giving $\\mathrm{Cond}(\\mathrm{Ab})$ abelian, (3) transport projectives via free-forgetful adjunction, (4) standard derived-functor formalism follows. Skipping (1) leaves no toposic machinery to invoke; (2) without (1) is illegitimate; (3) without (2) has nothing to transport into; (4) requires all three predecessors to deliver $\\mathrm{Ext}^*$."
         }
       ]
     },
@@ -188,7 +188,7 @@
           ],
           "answer": [0, 2, 1, 3],
           "hint": "Each step has exactly one direct dependency on the previous. The construction starts with a functor (no liquidity yet defined), uses the functor to phrase a definition, then verifies the resulting subcategory has good closure properties, then exhibits embedding examples.",
-          "explain": "Order is functor → definition → properties → examples. (0) Define $\\mathcal{M}_p$ first since the structure map needs it. (2) Use it to define $p$-liquid. (1) Verify closure properties of the resulting full subcategory. (3) Verify classical objects embed. Skipping (0) leaves no functor to reference; (2) before (0) is illegitimate; (1) before (2) is verifying properties of an undefined category; (3) without (1) misses the functoriality that the embedding needs."
+          "explain": "Order is functor → definition → properties → examples. (1) Define $\\mathcal{M}_p$ first since the structure map needs it. (2) Use it to define $p$-liquid. (3) Verify closure properties of the resulting full subcategory. (4) Verify classical objects embed. Skipping (1) leaves no functor to reference; (2) before (1) is illegitimate; (3) before (2) is verifying properties of an undefined category; (4) without (3) misses the functoriality that the embedding needs."
         }
       ]
     },
@@ -220,7 +220,7 @@
           ],
           "answer": [2, 1, 3, 0, 4],
           "hint": "Order by year first (2020, 2021, 2021, 2022, 2023+). The May 2021 main inductive theorem and the July 2022 full theorem (with painful base case) have a clear dependency direction since one builds on top of what the other discharges.",
-          "explain": "Order: (2) Dec 2020 challenge → (1) Mar 2021 repo + blueprint → (3) May 2021 main inductive theorem → (0) Jul 2022 full theorem with the painful base case → (4) 2023+ generalisations. The May 2021 / July 2022 ordering matters: the inductive step came first; the base case (the technically painful real-analytic estimate) was discharged afterward. Both were needed for the headline statement to be fully verified."
+          "explain": "Order: (1) Dec 2020 challenge → (2) Mar 2021 repo + blueprint → (3) May 2021 main inductive theorem → (4) Jul 2022 full theorem with the painful base case → (5) 2023+ generalisations. The May 2021 / July 2022 ordering matters: the inductive step came first; the base case (the technically painful real-analytic estimate) was discharged afterward. Both were needed for the headline statement to be fully verified."
         },
         {
           "type": "multi-select",
@@ -234,7 +234,7 @@
           ],
           "answer": [0, 1, 2],
           "hint": "Two of the five options are historical-distinctness claims that overshoot: one ignores prior verification efforts (Four Color, Kepler / Flyspeck, Feit-Thompson), and one mistakes the outcome's polarity. Identify both overreaches; the rest describe widely-cited cultural consequences.",
-          "explain": "The first three are widely-cited reasons for the LTE's cultural impact: (a) Scholze didn't already trust the proof; (b) the resulting infrastructure became the platform for follow-on projects; (c) the blueprint methodology has been adopted as a coordination template. The fourth claim is false — Hales's flyspeck (Kepler conjecture) and the Coq-formalised Four Color Theorem long predate the LTE, and earlier algebraic-topology formalisations exist too. The fifth claim is false — the LTE confirmed a theorem (modulo one patched-up step), it didn't disprove one."
+          "explain": "The first three are widely-cited reasons for the LTE's cultural impact: Scholze didn't already trust the proof; the resulting infrastructure became the platform for follow-on projects; and the blueprint methodology has been adopted as a coordination template. The fourth claim is false — Hales's flyspeck (Kepler conjecture) and the Coq-formalised Four Color Theorem long predate the LTE, and earlier algebraic-topology formalisations exist too. The fifth claim is false — the LTE confirmed a theorem (modulo one patched-up step), it didn't disprove one."
         }
       ]
     },

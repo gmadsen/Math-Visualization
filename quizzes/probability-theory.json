@@ -393,7 +393,7 @@
       "hard": [
         {
           "type": "mcq",
-          "q": "If $X_1,\\ldots,X_n$ are i.i.d.\\ with MGF $M$, the MGF of $S_n=\\sum X_i$ is:",
+          "q": "If $X_1,\\ldots,X_n$ are i.i.d. with MGF $M$, the MGF of $S_n=\\sum X_i$ is:",
           "choices": [
             "$M(t)^n$",
             "$n\\cdot M(t)$",
@@ -524,7 +524,7 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The Weak Law of Large Numbers says: if $X_1,X_2,\\ldots$ are i.i.d.\\ with $\\mathbb{E}[X_1]=\\mu$ and finite variance, then $\\bar X_N$ converges to $\\mu$:",
+          "q": "The Weak Law of Large Numbers says: if $X_1,X_2,\\ldots$ are i.i.d. with $\\mathbb{E}[X_1]=\\mu$ and finite variance, then $\\bar X_N$ converges to $\\mu$:",
           "choices": [
             "almost surely",
             "in $L^2$ only",
@@ -532,7 +532,7 @@
             "uniformly"
           ],
           "answer": 2,
-          "explain": "WLLN concludes convergence in probability; SLLN (Kolmogorov) strengthens this to a.s.\\ convergence, and requires only $\\mathbb{E}|X_1|<\\infty$."
+          "explain": "WLLN concludes convergence in probability; SLLN (Kolmogorov) strengthens this to a.s. convergence, and requires only $\\mathbb{E}|X_1|<\\infty$."
         },
         {
           "type": "numeric",
@@ -551,13 +551,13 @@
             "a finite moment-generating function"
           ],
           "answer": 2,
-          "explain": "Kolmogorov's SLLN requires only that $X_1,X_2,\\ldots$ are i.i.d.\\ and $\\mathbb{E}|X_1|<\\infty$; integrability suffices. Finite variance is enough but not necessary."
+          "explain": "Kolmogorov's SLLN requires only that $X_1,X_2,\\ldots$ are i.i.d. and $\\mathbb{E}|X_1|<\\infty$; integrability suffices. Finite variance is enough but not necessary."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "The SLLN FAILS for i.i.d.\\ $X_i\\sim\\text{Cauchy}(0,1)$. The correct reason is:",
+          "q": "The SLLN FAILS for i.i.d. $X_i\\sim\\text{Cauchy}(0,1)$. The correct reason is:",
           "choices": [
             "$\\mathbb{E}|X_1|=\\infty$, so the integrability hypothesis fails",
             "Cauchy variables are not measurable",
@@ -566,7 +566,7 @@
           ],
           "answer": 0,
           "hint": "Check the key hypothesis of Kolmogorov's SLLN.",
-          "explain": "$\\mathbb{E}|X_1|=\\int|x|/(\\pi(1+x^2))\\,dx=\\infty$, so the integrability hypothesis of the SLLN fails. In fact, the sample mean of i.i.d.\\ Cauchys is again Cauchy, so $\\bar X_N$ does not concentrate at all."
+          "explain": "$\\mathbb{E}|X_1|=\\int|x|/(\\pi(1+x^2))\\,dx=\\infty$, so the integrability hypothesis of the SLLN fails. In fact, the sample mean of i.i.d. Cauchys is again Cauchy, so $\\bar X_N$ does not concentrate at all."
         },
         {
           "type": "proof-completion",
@@ -603,7 +603,7 @@
         },
         {
           "type": "numeric",
-          "q": "Glivenko–Cantelli strengthens the SLLN pointwise to uniform convergence of the empirical CDF: $\\sup_x|F_N(x)-F(x)|\\to 0$ a.s.\\ For $N=1000$ samples from uniform $[0,1]$, what is the expected order of magnitude of $\\sup_x|F_N(x)-x|$? (Report the exponent $e$ in $N^{-e}$.)",
+          "q": "Glivenko–Cantelli strengthens the SLLN pointwise to uniform convergence of the empirical CDF: $\\sup_x|F_N(x)-F(x)|\\to 0$ a.s. For $N=1000$ samples from uniform $[0,1]$, what is the expected order of magnitude of $\\sup_x|F_N(x)-x|$? (Report the exponent $e$ in $N^{-e}$.)",
           "answer": 0.5,
           "tol": 0.05,
           "hint": "Dvoretzky–Kiefer–Wolfowitz inequality.",
@@ -616,7 +616,7 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The classical CLT states that if $X_1,X_2,\\ldots$ are i.i.d.\\ with mean $\\mu$ and variance $\\sigma^2\\in(0,\\infty)$, then $\\sqrt{N}(\\bar X_N-\\mu)/\\sigma$ converges:",
+          "q": "The classical CLT states that if $X_1,X_2,\\ldots$ are i.i.d. with mean $\\mu$ and variance $\\sigma^2\\in(0,\\infty)$, then $\\sqrt{N}(\\bar X_N-\\mu)/\\sigma$ converges:",
           "choices": [
             "almost surely, to a random variable with law $\\mathcal{N}(0,1)$",
             "in distribution, to $\\mathcal{N}(0,1)$",
@@ -628,7 +628,7 @@
         },
         {
           "type": "numeric",
-          "q": "For $S_{100}=\\sum_{i=1}^{100}X_i$ with $X_i$ i.i.d.\\ Bernoulli$(0.5)$, approximate $\\mathbb{P}(S_{100}\\ge 60)$ using the Gaussian approximation. Report to 3 decimals.",
+          "q": "For $S_{100}=\\sum_{i=1}^{100}X_i$ with $X_i$ i.i.d. Bernoulli$(0.5)$, approximate $\\mathbb{P}(S_{100}\\ge 60)$ using the Gaussian approximation. Report to 3 decimals.",
           "answer": 0.023,
           "tol": 0.01,
           "explain": "$\\mathbb{E}[S_{100}]=50$, $\\text{Var}(S_{100})=25$. $Z=(60-50)/5=2$. $\\mathbb{P}(Z\\ge 2)\\approx 0.0228$."
@@ -764,7 +764,7 @@
       "expert": [
         {
           "type": "mcq",
-          "q": "A Markov chain is reversible w.r.t.\\ $\\pi$ iff $\\pi_i P_{ij}=\\pi_j P_{ji}$ for all $i,j$ (detailed balance). Reversibility:",
+          "q": "A Markov chain is reversible w.r.t. $\\pi$ iff $\\pi_i P_{ij}=\\pi_j P_{ji}$ for all $i,j$ (detailed balance). Reversibility:",
           "choices": [
             "implies the chain is aperiodic",
             "is equivalent to stationarity",
@@ -794,7 +794,7 @@
         },
         {
           "type": "numeric",
-          "q": "$S_n=\\sum_{i=1}^n X_i$ where $X_i$ are i.i.d.\\ with $\\mathbb{E}[X_i]=0$. What is $\\mathbb{E}[S_{10}\\mid\\mathcal{F}_5]-S_5$?",
+          "q": "$S_n=\\sum_{i=1}^n X_i$ where $X_i$ are i.i.d. with $\\mathbb{E}[X_i]=0$. What is $\\mathbb{E}[S_{10}\\mid\\mathcal{F}_5]-S_5$?",
           "answer": 0,
           "tol": 0.000001,
           "explain": "By independence: $\\mathbb{E}[S_{10}\\mid\\mathcal{F}_5]=S_5+\\mathbb{E}[X_6+\\cdots+X_{10}\\mid\\mathcal{F}_5]=S_5+0=S_5$. So the difference is $0$: random walk is a martingale."
@@ -804,7 +804,7 @@
           "q": "The optional-stopping theorem (Doob) says $\\mathbb{E}[M_\\tau]=\\mathbb{E}[M_0]$ for a martingale $M$ and stopping time $\\tau$, provided:",
           "choices": [
             "$\\tau$ is finite",
-            "$\\tau$ is bounded, OR $M$ is uniformly integrable, OR $\\tau<\\infty$ a.s.\\ with $(M_{n\\wedge\\tau})$ bounded",
+            "$\\tau$ is bounded, OR $M$ is uniformly integrable, OR $\\tau<\\infty$ a.s. with $(M_{n\\wedge\\tau})$ bounded",
             "$M$ has finite variance",
             "No conditions are needed"
           ],
@@ -820,7 +820,7 @@
             "$\\tau$ is not a stopping time",
             "$S_n$ is not a martingale",
             "Symmetric random walk is transient",
-            "$\\tau<\\infty$ a.s.\\ but $\\mathbb{E}[\\tau]=\\infty$, and $(S_{n\\wedge\\tau})$ is not uniformly integrable"
+            "$\\tau<\\infty$ a.s. but $\\mathbb{E}[\\tau]=\\infty$, and $(S_{n\\wedge\\tau})$ is not uniformly integrable"
           ],
           "answer": 3,
           "hint": "$\\mathbb{E}[S_{n\\wedge\\tau}]=0$ for every $n$. Where is the negative part?",
@@ -837,7 +837,7 @@
           ],
           "answer": 0,
           "hint": "$L^1$-bounded is weaker than uniform integrability.",
-          "explain": "$L^1$-boundedness gives a.s.\\ convergence to an integrable limit. $L^1$ convergence additionally requires uniform integrability. Classic counterexample: $(M_n)$ with $\\mathbb{E}|M_n|=1$ but $M_n\\to 0$ a.s. and $\\mathbb{E}[M_n]=1\\ne 0=\\mathbb{E}[M_\\infty]$."
+          "explain": "$L^1$-boundedness gives a.s. convergence to an integrable limit. $L^1$ convergence additionally requires uniform integrability. Classic counterexample: $(M_n)$ with $\\mathbb{E}|M_n|=1$ but $M_n\\to 0$ a.s. and $\\mathbb{E}[M_n]=1\\ne 0=\\mathbb{E}[M_\\infty]$."
         }
       ],
       "expert": [
@@ -851,21 +851,21 @@
             "no such inequality exists for martingales"
           ],
           "answer": 2,
-          "explain": "Doob's $L^p$ inequality: $\\|\\max_{k\\le n}M_k\\|_p\\le(p/(p-1))\\|M_n\\|_p$ for non-negative sub-martingales and $p>1$. This is the key tool for a.s.\\ convergence proofs and random-time estimates.",
+          "explain": "Doob's $L^p$ inequality: $\\|\\max_{k\\le n}M_k\\|_p\\le(p/(p-1))\\|M_n\\|_p$ for non-negative sub-martingales and $p>1$. This is the key tool for a.s. convergence proofs and random-time estimates.",
           "hint": "The inequality for probabilities is the other one of Doob's two inequalities."
         },
         {
           "type": "mcq",
           "q": "An $L^1$-bounded martingale need not converge in $L^1$. The classical counterexample is:",
           "choices": [
-            "$M_n=(\\bar X_n)^2$ for i.i.d.\\ Gaussian $X_i$",
+            "$M_n=(\\bar X_n)^2$ for i.i.d. Gaussian $X_i$",
             "$M_n=S_n/n$ where $S_n$ is a random walk",
-            "$M_n=X_1 X_2\\cdots X_n$ where $X_i$ i.i.d.\\ with $\\mathbb{P}(X_i=2)=\\mathbb{P}(X_i=0)=1/2$",
+            "$M_n=X_1 X_2\\cdots X_n$ where $X_i$ i.i.d. with $\\mathbb{P}(X_i=2)=\\mathbb{P}(X_i=0)=1/2$",
             "A constant martingale"
           ],
           "answer": 2,
           "hint": "Product martingale: when does it hit $0$?",
-          "explain": "$M_n$ is a product martingale with $\\mathbb{E}[M_n]=1$. But $M_n=0$ as soon as any $X_i=0$, which happens a.s. So $M_n\\to 0$ a.s.\\ but $\\mathbb{E}[M_n]=1$; convergence fails in $L^1$. UI would rule this out."
+          "explain": "$M_n$ is a product martingale with $\\mathbb{E}[M_n]=1$. But $M_n=0$ as soon as any $X_i=0$, which happens a.s. So $M_n\\to 0$ a.s. but $\\mathbb{E}[M_n]=1$; convergence fails in $L^1$. UI would rule this out."
         }
       ]
     },
@@ -901,13 +901,13 @@
             "$t$"
           ],
           "answer": 3,
-          "explain": "$\\sum_k(W_{t_{k+1}}-W_{t_k})^2\\to t$ in probability (and a.s.\\ along dyadic refinements) as the mesh shrinks. Infinite variation but finite quadratic variation is the signature of Brownian motion."
+          "explain": "$\\sum_k(W_{t_{k+1}}-W_{t_k})^2\\to t$ in probability (and a.s. along dyadic refinements) as the mesh shrinks. Infinite variation but finite quadratic variation is the signature of Brownian motion."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "Donsker's invariance principle says: for i.i.d.\\ $X_i$ with $\\mathbb{E}[X_i]=0$ and $\\text{Var}(X_i)=1$, the path $W^{(N)}$ with $W^{(N)}_{k/N}=S_k/\\sqrt N$ and straight lines in between converges to Brownian motion:",
+          "q": "Donsker's invariance principle says: for i.i.d. $X_i$ with $\\mathbb{E}[X_i]=0$ and $\\text{Var}(X_i)=1$, the path $W^{(N)}$ with $W^{(N)}_{k/N}=S_k/\\sqrt N$ and straight lines in between converges to Brownian motion:",
           "choices": [
             "pointwise at $t=1$ (reducing to CLT)",
             "in distribution in $C([0,1])$ (functional CLT)",

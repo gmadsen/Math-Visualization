@@ -186,7 +186,7 @@
             "$b \\Vdash p \\to \\neg\\neg p$"
           ],
           "answer": [0, 2, 3, 4],
-          "explain": "At $b$: (0) $b \\Vdash p$ since $\\llbracket p\\rrbracket(b) \\ne \\varnothing$. (1) $b \\not\\Vdash \\neg p$ since $\\mathrm{id}_b$ forces $p$. (2) $b \\Vdash p \\vee \\neg p$ via the left disjunct. (3) $b \\Vdash \\neg\\neg p \\to p$: every accessible $Y \\to b$ that forces $\\neg\\neg p$ also forces $p$ — direct. (4) $b \\Vdash p \\to \\neg\\neg p$: an intuitionist tautology. So everything except $\\neg p$ is forced at $b$. Note that LEM <em>holds at the maximal world</em> $b$ but <em>fails at the lower world</em> $a$.",
+          "explain": "At $b$, take the formulas in turn. $b \\Vdash p$ since $\\llbracket p\\rrbracket(b) \\ne \\varnothing$. $b \\not\\Vdash \\neg p$ since $\\mathrm{id}_b$ forces $p$. $b \\Vdash p \\vee \\neg p$ via the left disjunct. $b \\Vdash \\neg\\neg p \\to p$: every accessible $Y \\to b$ that forces $\\neg\\neg p$ also forces $p$ — direct. $b \\Vdash p \\to \\neg\\neg p$: an intuitionist tautology. So everything except $\\neg p$ is forced at $b$. Note that LEM <em>holds at the maximal world</em> $b$ but <em>fails at the lower world</em> $a$.",
           "hint": "At the highest world, you can verify $p$ directly; only $\\neg p$ requires no future to ever satisfy $p$, which fails."
         },
         {
