@@ -359,13 +359,13 @@
         // Vector labels.
         const lbl1 = svgEl('text', {
           x: a1.px + 5, y: a1.py - 5,
-          'font-size': '11', fill: 'var(--blue)', 'font-weight': '600',
+          'font-size': '11', fill: 'color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))', 'font-weight': '600',
         });
         lbl1.textContent = 'v₁';
         svg.appendChild(lbl1);
         const lbl2 = svgEl('text', {
           x: a2.px + 5, y: a2.py - 5,
-          'font-size': '11', fill: 'var(--green)', 'font-weight': '600',
+          'font-size': '11', fill: 'color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))', 'font-weight': '600',
         });
         lbl2.textContent = 'v₂';
         svg.appendChild(lbl2);
