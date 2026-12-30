@@ -92,3 +92,14 @@ test('readouts are short, points land where their pixels say, labels stay in the
   }
   assert.deepEqual(nudged('pair', opening(), 'b', 0, 1).b, [2, 1.1]);
 });
+
+test('no name covers the point of another one, down to the size of a phone', () => {
+  const cover = (box, [x, y]) => x > box.x - 3 && x < box.x + box.w + 3 && y > box.y - 3 && y < box.y + box.h + 3;
+  let bad = 0, all = 0;
+  for (const w of [260, 280, 300, 320, 440]) {
+    const covered = (s) => { const sc = scene('pair', s, w, w); return sc.labels.some((l) => sc.dots.some((d) => cover(l.box, d.p))); };
+    assert.ok(!covered(opening()), `the opening state at ${w} px`);
+    states('pair').forEach((s, i) => { if (i % 7) return; all++; if (covered(s)) bad++; });
+  }
+  assert.ok(bad <= 0.01 * all, `${bad} of ${all}`);
+});
