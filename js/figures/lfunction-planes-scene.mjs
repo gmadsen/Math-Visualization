@@ -171,7 +171,7 @@ export const FIGURES = {
         targets: [
           { goal: 'Find a curve and a prime $p$ that does not divide the conductor, with $a_p=1$.', setup: setup(0), check: () => (bad() ? `$${p}$ divides the conductor.` : trace(c, p) === 1 || now()), hint: 'There must be exactly $p$ points, with the point at infinity.', why: 'For $y^2+y=x^3-x^2$ and $p=5$ there are $5$ points. So $a_5=5+1-5=1$.' },
           { goal: 'Take $y^2=x^3-x$. Find a prime $p\\gt3$ with $a_p=0$.', setup: setup(1), check: () => (c !== 1 ? 'this is another curve.' : p <= 3 ? 'this prime is too small.' : trace(1, p) === 0 || now()), hint: 'Look at the primes that leave the remainder $3$ when you divide by $4$.', why: 'For $p\\equiv3\\pmod 4$ the number $-1$ is not a square. So for $x\\ne0,\\pm1$ exactly one of $x$ and $-x$ gives two points, and there are $p+1$ points in all.' },
-          { goal: 'Find a curve and a prime with at least $2(p+1)$ points.', setup: setup(0), impossible: true, check: () => `there are $${n()}$ points, and $2(p+1)=${2 * (p + 1)}$.`, why: 'Hasse proved $|a_p|\\le2\\sqrt p$ for $p$ that does not divide the conductor. So there are at most $p+1+2\\sqrt p$ points, and $2\\sqrt p\\lt p+1$.' },
+          { goal: 'Find a curve and a prime with at least $2(p+1)$ points.', setup: setup(0), impossible: true, check: () => `there are $${n()}$ points, and $2(p+1)=${2 * (p + 1)}$.`, why: 'Hasse proved $|a_p|\\le2\\sqrt p$ for $p$ that does not divide the conductor. So there are at most $p+1+2\\sqrt p$ points, and $2\\sqrt p\\lt p+1$. For the other primes $|a_p|\\le1$.' },
         ],
         onSelect: () => draw(),
       });
@@ -268,7 +268,7 @@ export const FIGURES = {
         state: () => [c, N],
         targets: [
           { goal: 'Take the curve $y^2+y=x^3-x$. Find its form.', setup: setup(2, '11'), check: () => (c !== 2 ? 'this is another curve.' : fits() === 6 || now()), hint: 'The level of the form is the conductor of the curve.', why: 'The form has the level $37$. It is $f_{37}$ of section 6.' },
-          { goal: 'The form of level $11$ fits the curve $y^2+y=x^3-x^2$. Find another curve that it fits.', setup: setup(2, '11'), check: () => (N !== '11' ? 'this is another form.' : c === 0 ? 'this is the first curve.' : fits() === 6 || now()), hint: 'Two curves in the list have the conductor $11$.', why: 'There is a homomorphism of degree $5$ between these two curves. Curves with such a homomorphism over $\\mathbb Q$ have the same number of points modulo each $p$ that does not divide the conductor. By a theorem of Faltings the converse is also true.' },
+          { goal: 'The form of level $11$ fits the curve $y^2+y=x^3-x^2$. Find another curve that it fits.', setup: setup(2, '11'), check: () => (N !== '11' ? 'this is another form.' : c === 0 ? 'this is the first curve.' : fits() === 6 || now()), hint: 'Two curves in the list have the conductor $11$.', why: 'There is a homomorphism between these two curves that is not $0$. Curves with such a homomorphism over $\\mathbb Q$ have the same number of points modulo each $p$ that does not divide the conductor. By a theorem of Faltings the converse is also true.' },
           { goal: 'Find a curve in the list that has no form.', setup: setup(1, '11'), impossible: true, check: () => (fits() === 6 ? now() : now().replace('.', '') + ' for this form. Try the other forms.'), why: 'The modularity theorem says that every elliptic curve over $\\mathbb Q$ has a form.' },
         ],
         onSelect: () => draw(),
