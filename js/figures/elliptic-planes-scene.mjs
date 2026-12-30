@@ -299,7 +299,7 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => [p, +ai.value, +bi.value],
         targets: [
-          { goal: 'Take $p=7$. Find a smooth curve with exactly $p+1=8$ points.', setup, check: () => own() || count() === 8 || now(), hint: 'For which $b$ do $x$ and $-x$ give opposite values?', why: 'For $b=0$ the values for $x$ and $-x$ are opposite. Modulo $7$ the number $-1$ is not a square, so exactly one of two opposite values is a square.' },
+          { goal: 'Take $p=7$. Find a smooth curve with exactly $p+1=8$ points.', setup, check: () => own() || count() === 8 || now(), hint: 'For which $b$ do $x$ and $-x$ give opposite values?', why: 'For $b=0$ the values for $x$ and $-x$ are opposite. Modulo $7$ the number $-1$ is not a square, so exactly one of two opposite values other than $0$ is a square.' },
           { goal: 'Take $p=7$. Find a curve with $13$ points.', setup, check: () => own() || count() === 13 || now(), hint: 'Take $a=0$. The cubes modulo $7$ are only $0,1,-1$, and the squares are $0,1,2,4$.', why: 'Take $y^2=x^3+3$. For $x=0$ the value is $3$, and this is not a square. For the six other $x$ the value is $4$ or $2$, and both are squares. So we get $6\\cdot2=12$ points, and $O$.' },
           { goal: 'Take $p=7$. Find a smooth curve with $14$ points or more.', setup, impossible: true, check: () => own() || now(), why: 'Hasse proved $|a_p|\\le2\\sqrt p$. For $p=7$ there are at most $8+5=13$ points. You could also try all $49$ pairs $(a,b)$.' },
         ],
