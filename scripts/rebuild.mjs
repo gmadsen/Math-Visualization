@@ -84,6 +84,9 @@ const STEPS = [
   // home-index.js: field, topic and concept titles plus the lucky widgets,
   // the small index the home page's typeahead loads instead of the two above.
   { name: 'home-index', script: 'build-home-index.mjs',         fix: false, output: true },
+  // gallery/*.js: gallery.html's hand-picked figures (widgets/gallery.json),
+  // each pictured by its own widget script run on the page rendered above.
+  { name: 'gallery',    script: 'build-gallery.mjs',            fix: false, output: true },
   // Section index pages are derived from concepts/sections.json + topics.html
   // cards. The script writes sections/*.html plus the home page's fields
   // index in index.html. With `fix: true` the unconditional write happens in local
@@ -128,6 +131,7 @@ const STEPS = [
   { name: 'page-concepts-unit', script: 'test-page-concepts.mjs', fix: false },
   { name: 'mindmap-core-unit', script: 'test-mindmap-core.mjs', fix: false },
   { name: 'home-core-unit', script: 'test-home-core.mjs',     fix: false },
+  { name: 'gallery-unit', script: 'test-gallery.mjs', fix: false },
   { name: 'topics-core-unit', script: 'test-topics-core.mjs', fix: false },
   { name: 'pathway-core-unit', script: 'test-pathway-core.mjs', fix: false },
   { name: 'widget-design-rules-unit', script: 'test-widget-design-rules.mjs', fix: false },
@@ -150,6 +154,7 @@ const STEPS = [
   { name: 'mobius-periods-unit', script: 'test-mobius-periods.mjs', fix: false },
   { name: 'mobius-modular-unit', script: 'test-mobius-modular.mjs', fix: false },
   { name: 'mobius-three-points-unit', script: 'test-mobius-three-points.mjs', fix: false },
+  { name: 'linear-plane-unit', script: 'test-linear-plane.mjs', fix: false },
   { name: 'theme-literals-unit', script: 'test-theme-literals.mjs', fix: false },
   { name: 'colour-schemes-unit', script: 'test-colour-schemes.mjs', fix: false },
   { name: 'slider-svg-2d-unit', script: 'test-slider-svg-2d.mjs', fix: false },

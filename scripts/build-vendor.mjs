@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // ABOUTME: Copies the libraries pages load from the pinned packages in scripts/node_modules into vendor/: KaTeX (every
-// ABOUTME: page), JSXGraph and Three.js (pages whose figures use them). Untracked build output; no page makes a CDN request.
+// ABOUTME: page), JSXGraph, D3, Observable Plot and Three.js (pages whose figures use them). Untracked build output; the site makes no CDN request.
 //
 // The exact pin in scripts/package.json is the one place each version lives:
 // the installed package must match it, so a stale node_modules fails here
@@ -18,6 +18,9 @@
 //                     build: as published it is 2.1 MB in two files, so
 //                     esbuild packs it here. It packs this library only; no
 //                     code of ours goes through a bundler.
+//   vendor/d3/, vendor/plot/
+//                     D3 and Observable Plot, which reads it: the plain
+//                     (UMD) builds, imported by js/figures/chart.mjs
 //
 // Usage: node scripts/build-vendor.mjs   (rebuild.mjs runs it as `vendor`)
 
@@ -81,5 +84,12 @@ buildSync({
 });
 cpSync(join(three.dir, 'LICENSE'), join(threeOut, 'LICENSE'));
 
+const d3 = pinnedPackage('d3'), plot = pinnedPackage('@observablehq/plot');
+for (const [{ dir }, rel, file] of [[d3, 'd3', 'd3.min.js'], [plot, 'plot', 'plot.umd.min.js']]) {
+  const out = freshDir(rel);
+  cpSync(join(dir, 'dist', file), join(out, file));
+  cpSync(join(dir, 'LICENSE'), join(out, 'LICENSE'));
+}
+
 console.log(`build-vendor: wrote vendor/katex/ (KaTeX ${katex.version}, ${readdirSync(join(katexOut, 'fonts')).length} font files)` +
-  `, vendor/jsxgraph/ (JSXGraph ${jsxgraph.version}) and vendor/three/ (Three.js ${three.version})`);
+  `, vendor/jsxgraph/ (JSXGraph ${jsxgraph.version}), vendor/d3/ (D3 ${d3.version}), vendor/plot/ (Observable Plot ${plot.version}) and vendor/three/ (Three.js ${three.version})`);

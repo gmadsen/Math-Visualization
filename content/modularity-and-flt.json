@@ -137,24 +137,15 @@
           "slug": "button-stepper",
           "params": {
             "widgetId": "w-mod",
-            "title": "Widget 2 · Modularity correspondence",
-            "hint": "switch curve to compare $a_p(E)$ and $a_p(f_E)$",
+            "title": "Let the modular form count the points",
+            "hint": "read $a_p$ off the $q$-series: how many points must the curve have mod $p$?",
             "layout": [
               {
                 "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"md-pick\">curve</label>\n    <select id=\"md-pick\">\n      <option value=\"11a\" selected>E₁: y²+y = x³−x², conductor 11</option>\n      <option value=\"32a\">E₂: y² = x³ − x, conductor 32 (CM)</option>\n    </select>\n  </div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<div id=\"md-tab\"></div>"
-              },
-              {
-                "kind": "readout",
-                "id": "md-out",
-                "content": "…"
+                "html": "<div class=\"row\">\n    <label for=\"md-pick\">curve</label>\n    <select id=\"md-pick\"><option value=\"11a\">y² + y = x³ − x², conductor 11</option><option value=\"14a\">y² + xy + y = x³ + 4x − 6, conductor 14</option><option value=\"15a\">y² + xy + y = x³ + x² − 10x − 10, conductor 15</option><option value=\"32a\">y² = x³ − x, conductor 32</option><option value=\"36a\">y² = x³ + 1, conductor 36</option></select>\n    <label for=\"md-p\">prime $p$</label><select id=\"md-p\"></select>\n  </div>\n  <div class=\"readout\" id=\"md-q\"></div>\n  <div style=\"display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start\">\n    <svg id=\"md-svg\" viewBox=\"0 0 345 350\" width=\"345\" height=\"350\" style=\"flex:0 1 345px\"><title>The p by p grid of pairs (x, y) mod p, with the points of the curve marked after the prediction</title></svg>\n    <div id=\"md-teach\" style=\"flex:1 1 280px\"></div>\n  </div>"
               }
             ],
-            "bodyScript": "  // a_n for the newform f_{11a} = η(τ)²η(11τ)²  (n=1..20)\n  const F11 = [1,-2,-1,2,1,2,-2,0,-2,-2,1,-2,4,4,-1,-4,-2,4,0,2];\n  // a_p(E) for E: y²+y = x³−x², conductor 11\n  // a_p = p+1 - #E(F_p) for good primes p ≠ 11; a_11 = 1 (split multiplicative)\n  const Ap_E11 = { 2:-2, 3:-1, 5:1, 7:-2, 11:1, 13:4, 17:-2, 19:0 };\n\n  // a_n for the newform associated to y²=x³−x  (conductor 32, CM by Z[i]).\n  // Hardcoded first 20 q-expansion coefficients (LMFDB 32.2.a.a).\n  const F32 = [1,0,0,0,-2,0,0,0,-3,0,0,0,6,0,0,0,2,0,0,0];\n  // a_p(E) for y²=x³−x, conductor 32.\n  // #E(F_p) for p ≠ 2: if p ≡ 3 (mod 4), #E(F_p) = p+1 (supersingular, a_p=0).\n  // if p ≡ 1 (mod 4), write p = a²+b² with a odd, b even, a+b ≡ 1 (mod 4):  a_p = 2a.\n  const Ap_E32 = { 2:0, 3:0, 5:-2, 7:0, 11:0, 13:6, 17:2, 19:0 };\n\n  const SETS = {\n    '11a': {\n      label:'E₁ : y² + y = x³ − x²   (N = 11)',\n      form:'f_E(τ) = η(τ)² η(11τ)² = q − 2q² − q³ + 2q⁴ + q⁵ + 2q⁶ − 2q⁷ + … + q¹¹ + …',\n      coefs: F11, apE: Ap_E11,\n      primes: [2,3,5,7,11,13,17,19]\n    },\n    '32a': {\n      label:'E₂ : y² = x³ − x   (N = 32, CM by ℤ[i])',\n      form:'f_E is the CM newform attached to ℤ[i]; supported on primes p ≡ 1 (mod 4).',\n      coefs: F32, apE: Ap_E32,\n      primes: [2,3,5,7,11,13,17,19]\n    }\n  };\n\n  const pick = $('#md-pick'), tab = $('#md-tab'), out = $('#md-out');\n\n  function render(){\n    const S = SETS[pick.value];\n    let html = '<table class=\"plain\"><thead><tr><th>p</th><th>#E(𝔽_p)</th><th>a_p(E) = p+1−#E</th><th>a_p(f_E)</th><th>match?</th></tr></thead><tbody>';\n    let matches=0, total=0;\n    for(const p of S.primes){\n      const ap = S.apE[p];\n      const af = S.coefs[p-1]; // index p-1 since coefs[0] = a_1\n      const hits = (ap===af);\n      const sharpE = (p===11 && pick.value==='11a') ? '—' : (p+1-ap);\n      if(hits) matches++;\n      total++;\n      html += `<tr><td>${p}</td><td>${sharpE}</td><td>${ap}</td><td>${af}</td>`+\n        `<td class=\"${hits?'match':''}\">${hits?'✓':'✗'}</td></tr>`;\n    }\n    html += '</tbody></table>';\n    tab.innerHTML = html;\n    out.textContent =\n      `${S.label}\\n`+\n      `${S.form}\\n`+\n      `Frobenius traces a_p(E) match Fourier coefficients a_p(f_E): ${matches}/${total} primes shown.\\n`+\n      `This is the modularity theorem in one row at a time.`;\n  }\n  pick.onchange = render;\n  render();"
+            "bodyScript": "  // Two independent computations: a_n from the eta product, and #E(F_p) by trying every (x, y).\n  // w = [a1, a2, a3, a4, a6]: y² + a1 xy + a3 y = x³ + a2 x² + a4 x + a6. eta: the factors η(kτ).\n  const CURVES = {\n    '11a':{w:[0,-1,1,0,0],    eta:[1,1,11,11], tex:'\\\\eta(\\\\tau)^2\\\\eta(11\\\\tau)^2', bad:[11]},\n    '14a':{w:[1,0,1,4,-6],    eta:[1,2,7,14],  tex:'\\\\eta(\\\\tau)\\\\eta(2\\\\tau)\\\\eta(7\\\\tau)\\\\eta(14\\\\tau)', bad:[2,7]},\n    '15a':{w:[1,1,1,-10,-10], eta:[1,3,5,15],  tex:'\\\\eta(\\\\tau)\\\\eta(3\\\\tau)\\\\eta(5\\\\tau)\\\\eta(15\\\\tau)', bad:[3,5]},\n    '32a':{w:[0,0,0,-1,0],    eta:[4,4,8,8],   tex:'\\\\eta(4\\\\tau)^2\\\\eta(8\\\\tau)^2', bad:[2]},\n    '36a':{w:[0,0,0,0,1],     eta:[6,6,6,6],   tex:'\\\\eta(6\\\\tau)^4', bad:[2,3]}\n  };\n  const PRIMES = [2,3,5,7,11,13,17,19,23], N = 23;\n  const pick = $('#md-pick'), pS = $('#md-p'), qOut = $('#md-q'), svg = $('#md-svg');\n  // The exponents 24 | Σk make the leading power q^1: η-product = q · ∏ ∏ (1 − q^{kn}).\n  function series(eta){\n    const c = new Array(N).fill(0); c[0] = 1;\n    for(const k of eta) for(let n = k; n < N; n += k) for(let i = N - 1; i >= n; i--) c[i] -= c[i - n];\n    return c;                         // c[i] is the coefficient of q^{i+1}\n  }\n  function points(w,p){\n    const [a1,a2,a3,a4,a6] = w, out = [], m = v => ((v % p) + p) % p;\n    for(let x = 0; x < p; x++) for(let y = 0; y < p; y++)\n      if(m(y*y + a1*x*y + a3*y - (x*x*x + a2*x*x + a4*x + a6)) === 0) out.push([x,y]);\n    return out;\n  }\n  let shown = false;\n  const C = () => CURVES[pick.value], P = () => +pS.value, ap = () => series(C().eta)[P() - 1];\n  function qText(){\n    const c = series(C().eta), p = P(); let s = '';\n    c.forEach((v,i)=>{ if(!v && i + 1 !== p) return;\n      const n = i + 1, a = Math.abs(v), t = (n > 1 && a === 1 ? '' : a) + 'q' + (n > 1 ? '^{' + n + '}' : '');\n      s += (s ? ' $' + (v < 0 ? '-' : '+') + '\\\\,' : '') + (n === p ? '\\\\boxed{' + (n === 1 ? 'q' : t) + '}' : n === 1 ? 'q' : t) + '$'; });\n    setMathHTML(qOut, '$f=' + C().tex + '=' + s + ' $+\\\\cdots$');\n  }\n  function draw(){\n    svg.querySelectorAll(':scope > :not(title)').forEach(n=>n.remove());\n    const p = P(), u = 290/p, X = x => 45 + (x + 0.5)*u, Y = y => 300 - (y + 0.5)*u, r = Math.min(4, u*0.18);\n    svg.appendChild(SVG('rect',{x:45,y:10,width:290,height:290,fill:'var(--inset)',stroke:'var(--line)'}));\n    for(let x = 0; x < p; x++) for(let y = 0; y < p; y++) svg.appendChild(SVG('circle',{cx:X(x),cy:Y(y),r,fill:'var(--mute)','fill-opacity':0.45}));\n    if(shown) for(const [x,y] of points(C().w,p)) svg.appendChild(SVG('circle',{cx:X(x),cy:Y(y),r:Math.min(11,u*0.42),fill:'var(--yellow)'}));\n    const t = (x,y,s) => { const e = SVG('text',{x,y,'text-anchor':'middle','font-size':14,fill:'var(--mute)'}); e.textContent = s; svg.appendChild(e); };\n    t(190,342,'x mod ' + p); t(10,160,'y');\n    if(p <= 13) for(let k = 0; k < p; k++) if(p < 8 || k % 2 === 0){ t(X(k),319,k); t(32,Y(k) + 5,k); }\n  }\n  let ask = null;\n  function start(){\n    const p = P(), a = ap(), host = $('#md-teach');\n    shown = false; host.innerHTML = '';\n    // the tempting wrong answers: sign the other way, forgetting ∞, ignoring a_p\n    const opts = [...new Set([p + 1 - a, p + 1 + a, p - a, p + 1])];\n    for(let k = 2; opts.length < 4; k++) if(!opts.includes(p + k)) opts.push(p + k);\n    opts.sort((x,y)=>x - y);\n    ask = MVTeach.commit(host, {\n      prompt:'The boxed coefficient is $a_{' + p + '}=' + a + '$. How many points does the curve have over $\\\\mathbb F_{' + p + '}$, counting the one at infinity?',\n      options:opts.map(v=>({value:v,label:String(v)})),\n      answer:()=>points(C().w,p).length + 1,\n      explain:n=>'The grid has $' + (n - 1) + '$ marked points, and $\\\\infty$ makes $' + n + '$. From the form: $p+1-a_p=' + p + '+1-(' + a + ')=' + (p + 1 - a) + '$. ' + (n === p + 1 - a ? 'They agree.' : 'They differ.'),\n      onReveal:()=>{ shown = true; draw(); }, onHide:()=>{ shown = false; draw(); }\n    });\n    qText(); draw();\n  }\n  function curve(){\n    const old = P(), good = PRIMES.filter(p=>!C().bad.includes(p));\n    pS.innerHTML = '';\n    for(const p of good){ const o = document.createElement('option'); o.value = p; o.textContent = p; pS.appendChild(o); }\n    pS.value = good.includes(old) ? old : 5;\n    if(!pS.value) pS.value = good[2];\n    start();\n  }\n  pick.addEventListener('change', curve); pS.addEventListener('change', start);\n  curve();"
           }
         },
         {
@@ -167,42 +158,7 @@
         },
         {
           "type": "raw",
-          "html": "\n\n\n<p class=\"small\">Coefficient matching is local in $p$, but it also encodes an Euler product identity globally. The residual mismatch chart below emphasizes where any failure would first appear.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w-resid",
-            "title": "Trace mismatch meter",
-            "hint": "select displayed prime range",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label>up to prime <input id=\"rs-max\" type=\"range\" min=\"7\" max=\"19\" step=\"2\" value=\"19\"></label>\n    <span id=\"rs-v\" class=\"small\">p ≤ 19</span>\n  </div>"
-              },
-              {
-                "kind": "svg",
-                "id": "rs-svg",
-                "viewBox": "0 0 640 180",
-                "width": 640,
-                "height": 180
-              },
-              {
-                "kind": "readout",
-                "id": "rs-out"
-              }
-            ],
-            "bodyScript": "  const maxSl=$('#rs-max'), vv=$('#rs-v'), svg=$('#rs-svg'), out=$('#rs-out'), pick=$('#md-pick');\n  const data={\n    '11a':{p:[2,3,5,7,11,13,17,19], ap:[-2,-1,1,-2,1,4,-2,0], af:[-2,-1,1,-2,1,4,-2,0]},\n    '32a':{p:[2,3,5,7,11,13,17,19], ap:[0,0,-2,0,0,-6,2,0], af:[0,0,0,0,0,-6,2,0]}\n  };\n  function draw(){\n    const k=pick.value, lim=+maxSl.value; vv.textContent='p ≤ '+lim;\n    const P=[],D=[]; data[k].p.forEach((p,i)=>{ if(p<=lim){ P.push(p); D.push(data[k].ap[i]-data[k].af[i]); }});\n    svg.innerHTML=''; const W=640,H=180,pad=30,pw=W-2*pad; const X=i=>pad+pw*(i+0.5)/Math.max(P.length,1), Y=v=>H/2-30*v;\n    svg.appendChild(SVG('line',{x1:pad,y1:H/2,x2:W-pad,y2:H/2,stroke:'var(--line)'}));\n    for(let i=0;i<P.length;i++){\n      const x=X(i),d=D[i];\n      svg.appendChild(SVG('rect',{x:x-14,y:Math.min(Y(0),Y(d)),width:28,height:Math.abs(Y(d)-Y(0)),fill:d===0?'var(--green)':'var(--pink)',opacity:0.75}));\n      const t=SVG('text',{x,y:H-12,'text-anchor':'middle','font-size':11,fill:'var(--mute)'}); t.textContent=String(P[i]); svg.appendChild(t);\n    }\n    const mism=D.filter(x=>x!==0).length;\n    out.textContent=`Displayed primes: ${P.join(', ')}\nResiduals a_p(E)-a_p(f): [${D.join(', ')}]\nMismatches: ${mism} (should be 0 at good primes for the matched modular pair).`;\n  }\n  maxSl.addEventListener('input',draw); pick.addEventListener('change',draw); draw();"
-          }
-        },
-        {
-          "type": "raw",
           "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-resid"
         },
         {
           "type": "raw",

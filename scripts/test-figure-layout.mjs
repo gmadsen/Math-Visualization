@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// ABOUTME: Unit tests for the figure modules' pure parts (js/figures/layout.mjs and the mean value theorem's scene),
+// ABOUTME: Unit tests for the figure modules' pure parts (js/figures/layout.mjs and the two figures' scenes),
 // ABOUTME: run without a browser: ticks, clipping, label placement, and every label of w-mvt in frame and clear.
 //
 // The label sweep uses the scene's own estimated label sizes, the ones the
@@ -10,6 +10,9 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { niceStep, tickValues, clipLine, clipSegment, boxesOverlap, segmentHitsBox, placeLabels, aroundPoint, alongSegment, plotFrame, clampView, viewContaining, viewOfBBox, zoomOf, MAX_ZOOM, MIN_ZOOM } from '../js/figures/layout.mjs';
 import { FNS, X_MIN, X_MAX, PAD, START, averageSlope, homeView, meanValuePoints, scene, readoutTeX } from '../js/figures/mean-value-theorem-scene.mjs';
+import { SERIES, TERMS, partialSums, planeAt, planeX, planeY, verdict } from '../js/figures/dirichlet-half-planes-scene.mjs';
+import { BOUNDS, CURVES, DEGREES, averages, limit, staysAway, trace } from '../js/figures/sato-tate-moments-scene.mjs';
+import { MOST, binEdges, meanCount, tournament } from '../js/figures/tournament-paths-scene.mjs';
 
 test('niceStep picks 1, 2 or 5 times a power of ten with at least the asked spacing', () => {
   assert.equal(niceStep(3.5, 640, 70), 0.5);
@@ -262,4 +265,63 @@ test('a label goes with what it names when that is out of view', () => {
   const s = scene('poly', 0.2, 640, 340, { view: { x: [0.1, 0.4], y: [-0.5, 0] }, found: meanValuePoints(FNS.poly) });
   for (const id of ['a', 'b', 'c1']) assert.ok(!s.labels.some((l) => l.id === id), id);
   assert.ok(s.labels.some((l) => l.id === 'x'));
+});
+
+test('tournament-paths: the mean over every tournament is n!/2^(n−1), the counts are odd, and the largest is the bound the bins use', () => {
+  for (const n of [3, 4, 5]) {
+    const m = (n * (n - 1)) / 2, counts = [];
+    for (let code = 0; code < 1 << m; code++) {
+      let k = 0;
+      const t = tournament(n, () => ((code >> k++) & 1) === 1);
+      assert.equal(new Set(t.path).size, n);
+      for (let i = 1; i < n; i++) assert.ok(t.beats[t.path[i - 1]][t.path[i]], 'the marked path follows the edges');
+      counts.push(t.count);
+    }
+    assert.equal(counts.reduce((a, b) => a + b, 0) / counts.length, meanCount(n));
+    assert.ok(counts.every((c) => c % 2 === 1));
+    assert.equal(Math.max(...counts), MOST[n]);
+  }
+});
+
+test('tournament-paths: every possible count falls strictly inside a bin', () => {
+  for (const n of Object.keys(MOST).map(Number)) {
+    const edges = binEdges(n);
+    assert.ok(edges[0] === 0 && edges[edges.length - 1] > MOST[n] && edges.length <= 36);
+    assert.ok(edges.every((e) => e % 2 === 0));
+  }
+});
+
+test('dirichlet-half-planes: the verdicts are the known half-planes, edges included', () => {
+  const at = (key, ...sigmas) => sigmas.map((s) => verdict(key, s)).join(' ');
+  assert.equal(at('eta', 0, 0.05, 1, 1.05), 'diverges conditional conditional absolute');
+  assert.equal(at('zeta', 0.95, 1, 1.05), 'diverges diverges absolute');
+  assert.equal(at('root', 0.5, 0.55, 1.5, 1.55), 'diverges conditional conditional absolute');
+  assert.deepEqual(planeAt(planeX(0.35), planeY(-2.5)), { sigma: 0.35, t: -2.5 });
+});
+
+test('dirichlet-half-planes: the partial sums reach the known values, and rows cover every term count', () => {
+  const end = (key, sigma, t) => partialSums(key, sigma, t).at(-1);
+  const eta2 = end('eta', 2, 0), zeta2 = end('zeta', 2, 0), log2 = end('eta', 1, 0);
+  for (const [row, value] of [[eta2, Math.PI ** 2 / 12], [log2, Math.LN2]]) assert.ok(row.lo <= value && value <= row.hi && row.hi - row.lo < 2e-5);
+  assert.ok(Math.abs(zeta2.size - Math.PI ** 2 / 6) < 2 / TERMS && zeta2.size === zeta2.hi);
+  const shifted = end('root', 1.5, 3), plain = end('eta', 1, 3);
+  assert.ok(Math.abs(shifted.lo - plain.lo) < 1e-9, 'the third series is the first moved right by 1/2');
+  for (const key of Object.keys(SERIES)) {
+    const rows = partialSums(key, 0.5, 2);
+    assert.ok(rows.every((r, i) => !i || (r.n > rows[i - 1].n && r.lo <= rows[i - 1].hi && r.hi >= rows[i - 1].lo)), `${key}: a gap between rows`);
+  }
+});
+
+test('sato-tate-moments: a_p counts points, and the averages go where the limits say', () => {
+  for (const { a, b } of Object.values(CURVES)) for (const p of [5, 7, 11, 13, 101]) {
+    let points = 1; // the point at infinity
+    for (let x = 0; x < p; x++) for (let y = 0; y < p; y++) if ((((y * y - x * x * x - a * x - b) % p) + p) % p === 0) points++;
+    assert.equal(trace(a, b, p), p + 1 - points);
+  }
+  assert.equal(staysAway('plain'), '');
+  for (const key of ['gauss', 'cube']) assert.equal(staysAway(key), '4,8');
+  for (const key of Object.keys(CURVES)) {
+    const { means } = averages(key, BOUNDS.at(-1));
+    for (const n of DEGREES) assert.ok(Math.abs(means[n - 1] - limit(key, n)) < 0.07, `${key} n=${n}: ${means[n - 1]}`);
+  }
 });

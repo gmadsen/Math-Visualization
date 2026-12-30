@@ -1,0 +1,349 @@
+{
+  "topic": "linear-algebra",
+  "quizzes": {
+    "lin-maps": {
+      "title": "Linear maps and matrices",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "A linear map $T\\colon\\mathbb{R}^2\\to\\mathbb{R}^2$ has $T(1,1)=(3,0)$ and $T(1,-1)=(1,2)$. What is the first coordinate of $T(1,0)$?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "$(1,0)=\\tfrac12(1,1)+\\tfrac12(1,-1)$, so $T(1,0)=\\tfrac12(3,0)+\\tfrac12(1,2)=(2,1)$.",
+          "hint": "Write $(1,0)$ as a combination of the two vectors whose images you know."
+        },
+        {
+          "type": "multi-select",
+          "q": "Which of these maps are linear over $\\mathbb{R}$?",
+          "choices": [
+            "$(x,y)\\mapsto(x+y,\\,0)$",
+            "$(x,y)\\mapsto(x+1,\\,y)$",
+            "$p\\mapsto p'$ on polynomials",
+            "$(x,y)\\mapsto xy$"
+          ],
+          "answer": [
+            0,
+            2
+          ],
+          "explain": "The second moves $0$. The fourth sends $2(x,y)$ to $4xy$, not $2xy$.",
+          "hint": "Test $T0=0$ first, then what happens to $T(2x)$."
+        },
+        {
+          "type": "mcq",
+          "q": "$R$ is the quarter turn $(x,y)\\mapsto(-y,x)$ and $P$ is the projection $(x,y)\\mapsto(x,0)$. Where does $PR$ send $e_1$?",
+          "choices": [
+            "$e_2$",
+            "$0$",
+            "$-e_1$",
+            "$e_1$"
+          ],
+          "answer": 1,
+          "explain": "$R$ acts first: $Re_1=e_2$. Then $Pe_2=0$. In the other order, $RPe_1=e_2$.",
+          "hint": "In $PR$ the map on the right acts first."
+        }
+      ]
+    },
+    "lin-kernel-rank": {
+      "title": "Kernel, image and rank",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "A linear map $T\\colon\\mathbb{R}^7\\to\\mathbb{R}^4$ is surjective. What is $\\dim\\ker T$?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "The rank is $4$, and $7-4=3$.",
+          "hint": "Surjective tells you the rank."
+        },
+        {
+          "type": "mcq",
+          "q": "$Tx=b$ has the solutions $(1,0,0)$ and $(0,1,0)$, among others. Which vector is certainly in $\\ker T$?",
+          "choices": [
+            "$(1,1,0)$",
+            "$(1,-1,0)$",
+            "$(1,0,0)$",
+            "$(0,0,1)$"
+          ],
+          "answer": 1,
+          "explain": "The difference of two solutions goes to $b-b=0$.",
+          "hint": "What does $T$ do to the difference of two solutions?"
+        },
+        {
+          "type": "numeric",
+          "q": "What is the rank of $\\begin{pmatrix}1&2&3\\\\2&4&6\\\\1&0&1\\end{pmatrix}$?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "The second row is twice the first, and the third is not a multiple of the first, so two rows are independent.",
+          "hint": "Subtract multiples of the first row from the others."
+        }
+      ]
+    },
+    "lin-determinant": {
+      "title": "The determinant",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "$A$ is a $3\\times3$ matrix with $\\det A=5$. What is $\\det(2A)$?",
+          "answer": 40,
+          "tol": 0.000001,
+          "explain": "Each of the three columns is doubled, so the determinant is multiplied by $2^3$.",
+          "hint": "How many columns are doubled?"
+        },
+        {
+          "type": "mcq",
+          "q": "Swap two columns of $A$, then add the first column to the second. What happens to $\\det A$?",
+          "choices": [
+            "it changes sign",
+            "it does not change",
+            "it becomes 0",
+            "it depends on $A$"
+          ],
+          "answer": 0,
+          "explain": "The swap changes the sign. Adding a multiple of one column to another changes nothing.",
+          "hint": "Treat the two operations one at a time."
+        },
+        {
+          "type": "mcq",
+          "q": "$A$ and $B$ are $n\\times n$ matrices and $AB$ is invertible. What can you say about $A$ and $B$?",
+          "choices": [
+            "both are invertible",
+            "at least one is invertible, perhaps not both",
+            "neither needs to be invertible"
+          ],
+          "answer": 0,
+          "explain": "$\\det A\\,\\det B=\\det(AB)\\neq0$, so neither factor is $0$.",
+          "hint": "Take determinants."
+        }
+      ]
+    },
+    "lin-change-of-basis": {
+      "title": "Change of basis and similarity",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "Let $b_1=(1,1)$ and $b_2=(1,-1)$. What is the first coordinate of $v=(5,1)$ in the basis $(b_1,b_2)$?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "$3(1,1)+2(1,-1)=(5,1)$, so $[v]_B=(3,2)$.",
+          "hint": "Solve $x+y=5$ and $x-y=1$."
+        },
+        {
+          "type": "multi-select",
+          "q": "Which of these are the same for $A$ and $P^{-1}AP$, for every invertible $P$?",
+          "choices": [
+            "the determinant",
+            "the top left entry",
+            "the trace",
+            "the rank",
+            "whether the matrix is symmetric"
+          ],
+          "answer": [
+            0,
+            2,
+            3
+          ],
+          "explain": "Determinant, trace and rank belong to the map. Single entries, and symmetry, depend on the basis: conjugating a symmetric matrix by a $P$ that is not orthogonal usually destroys symmetry.",
+          "hint": "Ask whether it can be said without mentioning a basis."
+        },
+        {
+          "type": "mcq",
+          "q": "Which matrix is similar to $\\begin{pmatrix}1&0\\\\0&2\\end{pmatrix}$?",
+          "choices": [
+            "$\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}$",
+            "$\\begin{pmatrix}2&0\\\\0&2\\end{pmatrix}$",
+            "$\\begin{pmatrix}2&0\\\\0&1\\end{pmatrix}$",
+            "$\\begin{pmatrix}0&1\\\\2&0\\end{pmatrix}$"
+          ],
+          "answer": 2,
+          "explain": "Exchange the two basis vectors. The others have a different determinant or a different trace.",
+          "hint": "Compare determinants and traces first."
+        }
+      ]
+    },
+    "lin-eigenvectors": {
+      "title": "Eigenvalues and eigenvectors",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "What is the greatest eigenvalue of $\\begin{pmatrix}4&1\\\\2&3\\end{pmatrix}$?",
+          "answer": 5,
+          "tol": 0.000001,
+          "explain": "$\\lambda^2-7\\lambda+10=(\\lambda-5)(\\lambda-2)$.",
+          "hint": "Use the trace and the determinant."
+        },
+        {
+          "type": "mcq",
+          "q": "$x$ and $y$ are eigenvectors of $T$ with eigenvalues $1$ and $2$. Is $x+y$ an eigenvector?",
+          "choices": [
+            "yes, with eigenvalue 3",
+            "yes, with eigenvalue 1 or 2",
+            "no"
+          ],
+          "answer": 2,
+          "explain": "$T(x+y)=x+2y$. If this were $\\lambda(x+y)$, then independence of $x$ and $y$ would give $\\lambda=1$ and $\\lambda=2$.",
+          "hint": "Compute $T(x+y)$ and use that $x$ and $y$ are independent."
+        },
+        {
+          "type": "numeric",
+          "q": "$T$ is diagonalizable with eigenvalues $1$ and $-1$ only. What is the greatest eigenvalue of $T^{10}$?",
+          "answer": 1,
+          "tol": 0.000001,
+          "explain": "$D^{10}=I$ in a basis of eigenvectors, so $T^{10}=I$.",
+          "hint": "What are the tenth powers of the diagonal entries?"
+        }
+      ]
+    },
+    "lin-jordan-form": {
+      "title": "Generalized eigenvectors and the Jordan form",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "$N$ is nilpotent on a space of dimension $6$, with $\\dim\\ker N=3$ and $\\dim\\ker N^2=5$. What is the size of the largest Jordan block?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "There are $3$ blocks, $2$ of size at least $2$, and $6-5=1$ of size at least $3$: the sizes are $3,2,1$.",
+          "hint": "The differences $3$, $5-3$, … count the blocks of size at least $1,2,\\dots$"
+        },
+        {
+          "type": "multi-select",
+          "q": "Which of these conditions guarantee that a complex $n\\times n$ matrix $A$ is diagonalizable?",
+          "choices": [
+            "$A$ has $n$ distinct eigenvalues",
+            "$A^2=A$",
+            "$A^2=0$",
+            "$A^3=I$"
+          ],
+          "answer": [
+            0,
+            1,
+            3
+          ],
+          "explain": "$x^2-x$ and $x^3-1$ have distinct roots in $\\mathbb{C}$, so the minimal polynomial does too. $A^2=0$ allows a block of size $2$.",
+          "hint": "Look at the roots of a polynomial that $A$ satisfies."
+        },
+        {
+          "type": "mcq",
+          "q": "How many similarity classes of $3\\times3$ complex matrices have characteristic polynomial $(\\lambda-2)^3$?",
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "6"
+          ],
+          "answer": 2,
+          "explain": "The block sizes can be $3$, or $2,1$, or $1,1,1$: the partitions of $3$.",
+          "hint": "Count the ways to divide $3$ into block sizes."
+        }
+      ]
+    },
+    "lin-projection": {
+      "title": "Inner products and orthogonal projection",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "Project $v=(3,4)$ orthogonally onto the line spanned by $(1,1)$. What is the first coordinate of the result?",
+          "answer": 3.5,
+          "tol": 0.000001,
+          "explain": "$\\frac{\\langle v,u\\rangle}{\\langle u,u\\rangle}=\\frac72$, so $Pv=(3.5,\\,3.5)$.",
+          "hint": "$Pv=\\frac{\\langle v,u\\rangle}{\\langle u,u\\rangle}u$."
+        },
+        {
+          "type": "mcq",
+          "q": "$P$ is the orthogonal projection onto a plane in $\\mathbb{R}^3$. What are its eigenvalues, with multiplicity?",
+          "choices": [
+            "$1,1,1$",
+            "$1,1,0$",
+            "$1,0,0$",
+            "$1,1,-1$"
+          ],
+          "answer": 1,
+          "explain": "$P$ fixes the plane, of dimension $2$, and sends the perpendicular line to $0$. The eigenvalues $1,1,-1$ belong to the reflection.",
+          "hint": "What does $P$ do to vectors in the plane, and to vectors perpendicular to it?"
+        },
+        {
+          "type": "mcq",
+          "q": "Fit a constant $c$ to the measurements $b_1,\\dots,b_m$ by least squares. Which $c$ do you get?",
+          "choices": [
+            "the median of the $b_i$",
+            "the mean of the $b_i$",
+            "the midpoint of the least and the greatest"
+          ],
+          "answer": 1,
+          "explain": "Here $A$ is one column of ones. The normal equation is $mc=\\sum b_i$.",
+          "hint": "The matrix $A$ has one column, and every entry is $1$."
+        }
+      ]
+    },
+    "lin-spectral-theorem": {
+      "title": "The spectral theorem for symmetric maps",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "$A$ is real symmetric, $Ax=2x$ and $Ay=5y$. What is $\\langle x,y\\rangle$?",
+          "choices": [
+            "0",
+            "7",
+            "10",
+            "it cannot be determined"
+          ],
+          "answer": 0,
+          "explain": "$2\\langle x,y\\rangle=\\langle Ax,y\\rangle=\\langle x,Ay\\rangle=5\\langle x,y\\rangle$.",
+          "hint": "Compute $\\langle Ax,y\\rangle$ in two ways."
+        },
+        {
+          "type": "numeric",
+          "q": "What is the greatest value of $2x^2+2xy+2y^2$ on the circle $x^2+y^2=1$?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "The matrix is $\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}$, with eigenvalues $3$ and $1$. The maximum is reached at $\\pm(1,1)/\\sqrt2$.",
+          "hint": "Write the form as $x^{\\mathsf T}Ax$ with $A$ symmetric."
+        },
+        {
+          "type": "mcq",
+          "q": "$A$ is real symmetric and $A^4=0$. What is $A$?",
+          "choices": [
+            "$A=0$",
+            "$A$ has rank at most $1$, but need not be $0$",
+            "$A^2=0$, but $A$ need not be $0$"
+          ],
+          "answer": 0,
+          "explain": "The eigenvalues satisfy $\\lambda^4=0$, so all are $0$, and $A$ is diagonalizable, so $A=0$.",
+          "hint": "What are the eigenvalues, and what does the spectral theorem add?"
+        }
+      ]
+    },
+    "lin-singular-directions": {
+      "title": "Singular values and directions",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "What is the greatest singular value of $\\begin{pmatrix}0&3\\\\0&0\\end{pmatrix}$?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "It sends $e_2$ to $3e_1$ and $e_1$ to $0$. Both eigenvalues are $0$, but $\\sigma_1=3$.",
+          "hint": "Which unit vector has the longest image?"
+        },
+        {
+          "type": "mcq",
+          "q": "$Q$ is an orthogonal matrix. What are its singular values?",
+          "choices": [
+            "all equal to 1",
+            "the same as its eigenvalues",
+            "$1$ and $-1$",
+            "they depend on $Q$"
+          ],
+          "answer": 0,
+          "explain": "$Q^{\\mathsf T}Q=I$, whose eigenvalues are all $1$. Singular values are never negative.",
+          "hint": "Compute $Q^{\\mathsf T}Q$."
+        },
+        {
+          "type": "numeric",
+          "q": "A real $2\\times2$ matrix has $\\det T=-6$ and greatest singular value $3$. What is the other singular value?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "$\\sigma_1\\sigma_2=|\\det T|=6$.",
+          "hint": "How is the product of the singular values related to the determinant?"
+        }
+      ]
+    }
+  }
+}

@@ -169,6 +169,34 @@ const PAGES = [
     outcomes: ['goal w-mvt#1 met'],
   },
   {
+    // Combinatorics. The first chart on Observable Plot (js/figures/tournament-paths.mjs):
+    // the bars hold every tournament drawn, and a new n starts the count again.
+    page: 'probabilistic-method.html',
+    interact: [
+      { widget: 'w-existence', click: '#w-existence-one', verify: tournamentsDrawn(2) },
+      { widget: 'w-existence', click: '#w-existence-many', verify: tournamentsDrawn(202) },
+      { widget: 'w-existence', range: '#w-existence-n', verify: tournamentsDrawn(1) },
+    ],
+  },
+  {
+    // Number theory. s moved by keys: from 1.5 to 0.5 the alternating series still converges, and a_n = 1 does not.
+    page: 'dirichlet-series-euler-products.html',
+    interact: [
+      { widget: 'w-halfplane', keys: '#w-halfplane-handle', press: Array(20).fill('ArrowLeft'), verify: chartSays('converges, but not absolutely', 2) },
+      { widget: 'w-halfplane', click: '[data-series=zeta]', verify: chartSays('diverges', 2) },
+    ],
+    outcomes: ['goal w-halfplane#1 met'],
+  },
+  {
+    // Real point counts: the bound rises when the prediction is revealed, and n = 4 and 8 show the curve is not Sato–Tate.
+    page: 'sato-tate.html',
+    interact: [
+      { widget: 'w-moments', click: '[data-curve=gauss]', verify: async (w) => { await chartSays('up to', 1)(w); assert(!(await w.locator('#w-moments-x').isVisible()), 'the bound moves before a prediction'); } },
+      { widget: 'w-moments', click: '#w-moments-teach .mv-linkbtn', verify: chartSays('average', 1) },
+    ],
+    outcomes: ['prediction w-moments shown'],
+  },
+  {
     // Analysis. The two-chart figure module (js/figures/mobius-three-points.mjs):
     // a wrong guess, its correction, moved anchors, a collision, infinity, the keyboard.
     page: 'mobius-transformations.html',
@@ -337,9 +365,92 @@ const PAGES = [
     interact: [{ widget: 'w-jac', click: 'button[data-n="23"]', expect: 'genus g(X₀(N)) = 2' }],
   },
   {
-    // Logic & foundations. Button-stepper Cantor diagonal.
+    // Logic & foundations, on the teaching patterns. A goal met by editing a
+    // relation cell by cell, one met by moving arrows, an impossible goal
+    // conceded, and a faded proof step.
     page: 'naive-set-theory.html',
-    interact: [{ widget: 'w-diag', click: '#diag-next' }],
+    interact: [
+      { widget: 'w-eq', click: '[data-key=r2-1]', verify: goalState('open') },
+      { widget: 'w-eq', click: '[data-key=r3-2]' },
+      { widget: 'w-eq', click: '[data-key=r1-3]' },
+      { widget: 'w-eq', click: '[data-key=r3-1]', verify: goalState('met') },
+      { widget: 'w-fn', click: '[data-key="A:0"]' },
+      { widget: 'w-fn', click: '[data-key="B:1"]', verify: goalState('met') },
+      { widget: 'w-fn', click: '.mv-targets-next', verify: goalState('open') },
+      { widget: 'w-fn', click: '.mv-targets-acts .mv-linkbtn', verify: goalState('conceded') },
+      { widget: 'w-diag', click: '[data-key=dd-4]', verify: goalState('met') },
+      { widget: 'w-nst-choice', click: '.ps-chip >> nth=2', verify: proofStep(false) },
+      { widget: 'w-nst-choice', click: '.ps-ask .mv-choice >> nth=0', verify: proofStep(true) },
+    ],
+    outcomes: ['goal w-eq#1 met', 'goal w-fn#1 met', 'goal w-fn#2 met', 'goal w-diag#1 met', 'prediction w-nst-choice#3 correct'],
+    quiz: 'sets-functions',
+  },
+  {
+    // Algebra & homological, on the teaching patterns: goals met by tapping and by
+    // dragging, impossible goals conceded, a prediction, and asked proof steps.
+    page: 'homological.html',
+    interact: [
+      { widget: 'w-cc', click: '[data-key=e02]', verify: goalState('met') },
+      { widget: 'w-ex', click: '[data-key=x8]', verify: goalState('met') },
+      { widget: 'w-ex', click: '#ex-b [data-b="6"]', verify: goalState('open') },
+      { widget: 'w-snake', click: '.ps-chip >> nth=2', verify: proofStep(false) },
+      { widget: 'w-snake', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true) },
+      { widget: 'w-les', click: '[data-key=d2]', verify: goalState('met') },
+      { widget: 'w-proj', click: '.mv-target-tab >> nth=1', verify: goalState('open') },
+      { widget: 'w-proj', click: '.mv-targets-acts .mv-linkbtn', verify: goalState('conceded') },
+      { widget: 'w-extor', click: '#et-b [data-n="9"]', verify: goalState('met') },
+      { widget: 'w-dc', click: '[data-key=v10]' },
+      { widget: 'w-dc', click: '[data-key=v11]', verify: goalState('met') },
+      { widget: 'w-ts', click: '.mv-choice >> nth=1' },
+      { widget: 'w-ts', click: '.mv-commit-reveal' },
+    ],
+    outcomes: ['goal w-cc#1 met', 'goal w-ex#1 met', 'prediction w-snake#3 correct', 'goal w-les#1 met', 'goal w-proj#2 met', 'goal w-extor#1 met', 'goal w-dc#1 met', 'prediction w-ts correct'],
+    quiz: 'chain-complexes',
+  },
+  {
+    // Algebra & homological, on the teaching patterns: goals met with buttons and by
+    // tapping, an impossible goal conceded, a prediction, and an asked proof step.
+    page: 'algebra.html',
+    interact: [
+      { widget: 'w-as', click: '.mv-choice >> nth=0' },
+      { widget: 'w-as', click: '.mv-commit-reveal' },
+      { widget: 'w-dih', click: '#dh-b [data-v="s"]', verify: goalState('open') },
+      { widget: 'w-dih', click: '#dh-b [data-v="r"]' },
+      { widget: 'w-dih', click: '#dh-b [data-v="s"]', verify: goalState('met') },
+      { widget: 'w-clock', click: '[data-key=c5]', verify: goalState('met') },
+      { widget: 'w-eucl', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-eucl', click: '.ps-ask .mv-choice >> nth=0', verify: proofStep(true, 2) },
+      { widget: 'w-quot', click: '[data-key=A1]', verify: goalState('met') },
+      { widget: 'w-quot', click: '.mv-target-tab >> nth=1', verify: goalState('open') },
+      { widget: 'w-quot', click: '.mv-targets-acts .mv-linkbtn', verify: goalState('conceded') },
+      { widget: 'w-poly', click: '#pl-p [data-v="3"]', verify: goalState('met') },
+      { widget: 'w-jh', click: '[data-key=s2]', verify: goalState('open') },
+      { widget: 'w-jh', click: '[data-key=s4]', verify: goalState('met') },
+      { widget: 'w-nil', click: '#nl-b [data-v="8"]', verify: goalState('met') },
+    ],
+    outcomes: ['prediction w-as correct', 'goal w-dih#1 met', 'goal w-clock#1 met', 'prediction w-eucl#2 correct', 'goal w-quot#1 met', 'goal w-quot#2 met', 'goal w-poly#1 met', 'goal w-jh#1 met', 'goal w-nil#1 met'],
+    quiz: 'algebraic-structures',
+  },
+  {
+    // Algebra & homological. The plane figure module (js/figures/linear-plane.mjs):
+    // guesses made by dragging and by keyboard, goals met and conceded, an asked proof step.
+    page: 'linear-algebra.html',
+    interact: [
+      { widget: 'w-map', drag: '#w-map-board [data-handle=g]', to: '#w-map-board [data-handle=c1]' },
+      { widget: 'w-map', keys: '#w-map-board [data-handle=g]', press: ['ArrowDown', 'ArrowDown'] },
+      { widget: 'w-map', click: '.mv-commit-reveal' },
+      { widget: 'w-kernel', keys: '#w-kernel-board [data-handle=c2]', press: ['ArrowDown', 'ArrowDown', 'ArrowRight', 'ArrowRight'], verify: goalState('met') },
+      { widget: 'w-kernel', click: '.mv-target-tab >> nth=2', verify: goalState('open') },
+      { widget: 'w-kernel', click: '.mv-targets-acts .mv-linkbtn', verify: goalState('conceded') },
+      { widget: 'w-eigen', kselect: true },
+      { widget: 'w-stretch', drag: '#w-stretch-board [data-handle=angle]', by: [70, 0] },
+      { widget: 'w-stretch', click: '.mv-commit-reveal' },
+      { widget: 'w-jordan', click: '[data-link="1"]', verify: goalState('open') },
+      { widget: 'w-spectral', click: '.ps-chip >> nth=2', verify: proofStep(false, 3) },
+      { widget: 'w-spectral', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true, 3) },
+    ],
+    outcomes: ['prediction w-map correct', 'goal w-kernel#1 met', 'goal w-kernel#3 met', 'prediction w-stretch wrong', 'prediction w-spectral#3 correct'],
+    quiz: 'lin-maps',
   },
   {
     // Higher categories & toposes. Scrubber widget driven by its step buttons.
@@ -447,6 +558,12 @@ function typesetReadout(sel) {
 }
 
 // Figure-state checks for the category-theory teaching patterns.
+function goalState(state) {
+  return async (w) => {
+    const got = await w.locator('.mv-targets').getAttribute('data-state');
+    assert(got === state, `goal state is "${got}", expected "${state}"`);
+  };
+}
 function catGoal(state, dashed) {
   return async (w) => {
     const got = await w.locator('.mv-targets').getAttribute('data-state');
@@ -585,6 +702,26 @@ function mvtState({ from, x, fn, found, says, themes } = {}) {
     assert(!problems.length, `w-mvt labels: ${problems.join('; ')}`);
   };
 }
+// The histogram is drawn by Plot in the page's own type, beside the picture, and the readout counts `total` draws.
+function tournamentsDrawn(total) {
+  return async (w) => {
+    assert((await w.getAttribute('data-figure-state')) === 'live', 'w-existence: the figure is not live');
+    const readout = await w.locator('#w-existence-out').textContent();
+    assert(readout.includes(`Of ${total} drawn`), `w-existence: the readout does not say ${total} were drawn: ${readout.slice(0, 160)}`);
+    const bars = await w.locator('#w-existence-chart g[aria-label=rect] rect').evaluateAll((rs) => rs.filter((r) => +r.getAttribute('height') > 0).length);
+    assert(total === 1 ? bars === 1 : bars >= (total > 100 ? 4 : 1), `w-existence: ${bars} bars after ${total} draws`);
+  };
+}
+// A live chart figure whose readout says `says`, with `charts` Plot charts drawn.
+function chartSays(says, charts) {
+  return async (w) => {
+    assert((await w.getAttribute('data-figure-state')) === 'live', 'the figure is not live');
+    const readout = await w.locator('.readout').textContent();
+    assert(readout.includes(says), `the readout does not say "${says}": ${readout.slice(0, 200)}`);
+    const drawn = await w.locator('.mv-charted svg[class^=plot]').count();
+    assert(drawn === charts, `${drawn} charts drawn, not ${charts}`);
+  };
+}
 // A Möbius figure's readout says `says` (maths read as KaTeX's visible text),
 // its labels are in the board and apart, and each point named is drawn or not, as said.
 function figureSays(says, { themes, ...marks } = {}) {
@@ -679,12 +816,12 @@ async function boundaryBroken(w) {
   assert((await w.locator('#enr-svg path[stroke="var(--pink)"]').count()) === 1, 'w-enr: the violated distance is not marked');
   assert((await w.locator('#enr-svg path[stroke-dasharray="7 4"]').count()) === 2, 'w-enr: the two-step path is not marked');
 }
-function proofStep(shown) {
+function proofStep(shown, step = 3) {
   return async (w) => {
     const body = (await w.locator('.ps-step-body').textContent()).trim();
-    assert(shown ? body.length > 0 : body === '', `w-proof step 3 body ${shown ? 'still withheld' : 'shown before its question is answered'}`);
-    const next = await w.locator('.ps-chip >> nth=3').isDisabled();
-    assert(next === !shown, `w-proof step 4 chip is ${next ? 'disabled' : 'enabled'} ${shown ? 'after' : 'before'} the answer`);
+    assert(shown ? body.length > 0 : body === '', `proof step ${step} body ${shown ? 'still withheld' : 'shown before its question is answered'}`);
+    const next = await w.locator(`.ps-chip >> nth=${step}`).isDisabled();
+    assert(next === !shown, `proof step ${step + 1} chip is ${next ? 'disabled' : 'enabled'} ${shown ? 'after' : 'before'} the answer`);
   };
 }
 
@@ -758,6 +895,47 @@ const META_PAGES = [
       await input.click();
       await page.keyboard.type('galois');
       await options.first().waitFor({ timeout: 5000 });
+    },
+  },
+  {
+    // The figures page: the opening view, a field from the rail, Back, a deep
+    // link, and a picture that opens its live figure.
+    page: 'gallery.html',
+    check: async (page) => {
+      const fields = JSON.parse(readFileSync(join(repoRoot, 'widgets/gallery.json'), 'utf8')).fields;
+      const names = (figures) => figures.map((f) => f.name).join(' | ');
+      const shows = async (heading, figures) => {
+        await page.locator('.gl-pane h2').filter({ hasText: heading }).waitFor({ timeout: 5000 })
+          .catch(() => { throw new AssertionFailure(`the figures page did not show "${heading}"`); });
+        await page.locator('.gl-fig').nth(figures.length - 1).waitFor({ timeout: 5000 }).catch(() => {});
+        const got = await page.locator('.gl-fig .gl-name').allTextContents();
+        assert(got.join(' | ') === names(figures), `"${heading}" shows ${got.join(' | ')}`);
+        // Every picture has something drawn in it, inside its frame.
+        const empty = await page.locator('.gl-fig').evaluateAll((as) => as.filter((a) => {
+          const svg = a.querySelector('svg');
+          const box = svg && svg.getBBox();
+          return !box || box.width * box.height === 0;
+        }).map((a) => a.getAttribute('href')));
+        assert(!empty.length, `nothing drawn for ${empty.join(', ')}`);
+      };
+      await shows('One from each field', fields.map((f) => f.figures[0]));
+      assert((await page.locator('.gl-rail a').count()) === fields.length + 1, 'the rail does not list every field');
+      const analysis = fields.find((f) => f.field === 'analysis').figures;
+      await page.locator('.gl-rail a[href="#analysis"]').click();
+      await shows('Analysis', analysis);
+      assert((await page.locator('.gl-rail a[aria-current]').getAttribute('href')) === '#analysis', 'the rail does not mark Analysis as current');
+      await page.goBack();
+      await shows('One from each field', fields.map((f) => f.figures[0]));
+      await page.goForward();
+      await shows('Analysis', analysis);
+      const { topic, widget } = analysis[0];
+      await Promise.all([page.waitForURL(new RegExp(`${topic}\\.html#${widget}$`), { timeout: NAV_TIMEOUT_MS }), page.locator('.gl-fig').first().click()]);
+      const top = await page.locator(`#${widget}`).evaluate((w) => w.getBoundingClientRect().top);
+      assert(top >= 0 && top < 720, `the picture opened ${topic}.html with its figure ${Math.round(top)}px down, off the screen`);
+      const deepUrl = page.url().replace(/[^/]*$/, '') + 'gallery.html#mathematical-physics';
+      await page.goto('about:blank');
+      await load(page, deepUrl);
+      await shows('Mathematical physics', fields.find((f) => f.field === 'mathematical-physics').figures);
     },
   },
   {
@@ -1042,17 +1220,24 @@ const PHONE_PAGES = [
   // Both were wider than a phone screen until their widest parts were contained.
   { page: 'latex-cheatsheet.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   { page: 'progress.html', phone: true, meta: true, check: phoneWidthCheck },
-  { page: 'mobius-transformations.html', phone: true, check: phoneDragCheck },
+  { page: 'mobius-transformations.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-tangent', 'v'], ['w-rigid', 'G'], ['w-torus', 'tau']], 'w-rigid') },
+  { page: 'linear-algebra.html', phone: true, check: (page) => phoneDragCheck(page, 'handle', [['w-map', 'g'], ['w-kernel', 'c2'], ['w-project', 'v'], ['w-stretch', 'angle']], 'w-det') },
+  { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
+  // A shared drag engine's figure, and one whose own script listens for the drag.
+  { page: 'complex-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['mobdrag-svg', 'ct-svg']) },
+  { page: 'real-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['w-mvt-board']) },
+  { page: 'homological.html', phone: true, check: (page) => phoneFigureCheck(page, ['rs-svg']) },
 ];
 
 // A finger that lands on a figure's point moves the point, not the page. Sent
 // as raw touches: Playwright's tap has no drag, and a synthetic DOM event
-// would never make the browser scroll.
-async function phoneDragCheck(page) {
+// would never make the browser scroll. `points` names each one by its widget
+// and its data-<attr>; `swiped` is the widget whose chart is then swiped.
+async function phoneDragCheck(page, attr, points, swiped) {
   await phoneWidthCheck(page);
   const cdp = await page.context().newCDPSession(page);
-  for (const [widget, mark] of [['w-tangent', 'v'], ['w-rigid', 'G'], ['w-torus', 'tau']]) {
-    const handle = page.locator(`#${widget}-board [data-mark=${mark}]`);
+  for (const [widget, mark] of points) {
+    const handle = page.locator(`#${widget}-board [data-${attr}=${mark}]`);
     await handle.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
     await page.waitForTimeout(300);
     const box = await handle.boundingBox(), said = await handle.getAttribute('aria-label');
@@ -1065,6 +1250,20 @@ async function phoneDragCheck(page) {
     const now = await handle.boundingBox(), moved = await page.evaluate(() => scrollY) - top;
     assert(moved === 0, `${widget}: dragging ${mark} with a finger scrolled the page ${moved}px`);
     assert(await handle.getAttribute('aria-label') !== said && now.y < box.y - 5, `${widget}: ${mark} did not follow the finger`);
+  }
+  // Off its points a chart still holds the page; the tick numbers beside it scroll it, so a reader can get past.
+  const board = page.locator(`#${swiped}-board`);
+  for (const [where, x, holds] of [['inside a chart', 0.3, true], ['on the tick numbers', 0.03, false]]) {
+    await board.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await page.waitForTimeout(300);
+    const box = await board.boundingBox(), top = await page.evaluate(() => scrollY);
+    const at = { x: box.x + box.width * x, y: box.y + box.height * 0.4 };
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [at] });
+    for (let i = 1; i <= 8; i++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: at.x, y: at.y - 12 * i }] });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await page.waitForTimeout(300);
+    const moved = await page.evaluate(() => scrollY) - top;
+    assert((moved === 0) === holds, `${swiped}: a swipe ${where} scrolled the page ${moved}px`);
   }
   // The same for a picture in space: the finger turns it, seen by a name that moves with it.
   const stage = page.locator('#w-orbit-stage canvas');
@@ -1084,6 +1283,38 @@ async function phoneDragCheck(page) {
 async function phoneWidthCheck(page) {
   const w = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
   assert(w.sw <= w.cw, `page is ${w.sw}px wide on a ${w.cw}px phone screen`);
+}
+
+// A swipe up inside a figure the reader drags leaves the page where it is, and
+// a finger that lands beside a handle still drags it. Real touches, through
+// the DevTools protocol: Playwright's own touch input only taps.
+async function phoneFigureCheck(page, ids) {
+  const cdp = await page.context().newCDPSession(page);
+  const touch = (type, ...touchPoints) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints });
+  const swipe = async (x, y, dx, dy) => {
+    await touch('touchStart', { x, y });
+    for (let i = 1; i <= 8; i++) { await touch('touchMove', { x: x + (dx * i) / 8, y: y + (dy * i) / 8 }); await page.waitForTimeout(16); }
+    await touch('touchEnd');
+    await page.waitForTimeout(250);
+  };
+  for (const id of ids) {
+    const fig = page.locator(`#${id}`);
+    await fig.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await page.waitForTimeout(250);
+    const box = await fig.boundingBox();
+    const y0 = await page.evaluate(() => scrollY);
+    await swipe(box.x + 12, box.y + box.height - 12, 0, -100);
+    const y1 = await page.evaluate(() => scrollY);
+    assert(y1 === y0, `a swipe inside #${id} scrolled the page by ${y1 - y0}px`);
+    const handle = await fig.evaluate((el) => {
+      const h = el.querySelector('[style*="grab"], [role="slider"]')?.getBoundingClientRect();
+      return h && { x: h.x + h.width / 2, y: h.y + h.height / 2 };
+    });
+    assert(handle, `no handle found in #${id}`);
+    const before = await fig.innerHTML();
+    await swipe(handle.x + 14, handle.y, 25, -10);
+    assert(await fig.innerHTML() !== before, `a finger beside the handle in #${id} did not drag it`);
+  }
 }
 
 async function phoneBarCheck(page) {
@@ -1288,6 +1519,10 @@ const VIEWPORT = { width: 1280, height: 900 };
 const CONCURRENCY = 4;
 // No page needs a third of this (the slowest take about 30 s in Firefox).
 const PAGE_LIMIT_MS = 120000;
+// A page with more interactions than this is tested in parts, each on a fresh
+// load of the page, so that a long chapter stays within the limit and CI's
+// shards share it out.
+const PART_STEPS = 20;
 const NAV_TIMEOUT_MS = 45000;
 const CHANGE_TIMEOUT_MS = 3000;
 
@@ -1687,6 +1922,38 @@ async function checkMasteryPersisted(page, conceptId) {
     .catch(() => { throw new AssertionFailure(`quiz ${conceptId}: "✓ mastered" badge missing after reload`); });
 }
 
+// Splits a spec whose interactions are many into parts of about PART_STEPS,
+// never dividing one widget's steps (they build on each other). Each part
+// checks the outcomes its own widgets publish and the theme after them; the
+// checks of the page as loaded are in the first part, the quiz in the last.
+function inParts(spec) {
+  const steps = spec.interact || [];
+  if (spec.phone || steps.length <= PART_STEPS) return [spec];
+  const byWidget = Map.groupBy(steps, (s) => s.widget);
+  const target = steps.length / Math.ceil(steps.length / PART_STEPS);
+  const groups = [[]];
+  let done = 0;
+  for (const own of byWidget.values()) {
+    // Start the next part where that leaves this one nearer to its share.
+    const share = target * groups.length;
+    if (groups.at(-1).length && Math.abs(done - share) <= Math.abs(done + own.length - share)) groups.push([]);
+    groups.at(-1).push(...own);
+    done += own.length;
+  }
+  const { interact: _, outcomes, quiz, ...page } = spec;
+  const widgetOf = (o) => o.split(' ')[1].replace(/#.*/, '');
+  const lost = (outcomes || []).filter((o) => !byWidget.has(widgetOf(o)));
+  if (lost.length) throw new Error(`${spec.page}: outcomes of widgets no step drives: ${lost.join('; ')}`);
+  return groups.map((interact, i) => {
+    const own = new Set(interact.map((s) => s.widget));
+    return {
+      ...page, interact, part: [i + 1, groups.length],
+      ...(outcomes && { outcomes: outcomes.filter((o) => own.has(widgetOf(o))) }),
+      ...(quiz && i === groups.length - 1 && { quiz }),
+    };
+  });
+}
+
 async function runPage(browser, origin, spec) {
   const context = await browser.newContext(spec.phone
     ? { viewport: PHONE_VIEWPORT, deviceScaleFactor: 1, isMobile: true, hasTouch: true }
@@ -1710,10 +1977,12 @@ async function runPage(browser, origin, spec) {
       return [...errors, ...external];
     }
     await load(page, `${origin}/${spec.page}`);
-    if (!spec.loadOnly) await commonChecks(page, { topic: isTopic, katex: spec.katex });
-    if (!isTopic && handWritten(spec.page)) await frameChecks(page);
-    if (spec.check) await spec.check(page);
-    failures.push(...await themeChecks(page, 'at load', { restore: !!(spec.interact || spec.quiz), schemes: spec.sampled }));
+    if (!spec.part || spec.part[0] === 1) {
+      if (!spec.loadOnly) await commonChecks(page, { topic: isTopic, katex: spec.katex });
+      if (!isTopic && handWritten(spec.page)) await frameChecks(page);
+      if (spec.check) await spec.check(page);
+      failures.push(...await themeChecks(page, 'at load', { restore: !!(spec.interact || spec.quiz), schemes: spec.sampled }));
+    }
     for (const step of spec.interact || []) {
       try {
         await interact(page, step);
@@ -1773,6 +2042,8 @@ async function main() {
     }
     specs = specs.filter((s) => args.only.includes(name(s)));
   }
+  const pages = new Set(specs.map((s) => s.page)).size;
+  specs = specs.flatMap(inParts);
   if (args.shard) {
     // Dealt out in turn, not cut into runs: the sampled pages, which take
     // longest, come first in the list, and this spreads them evenly.
@@ -1780,10 +2051,10 @@ async function main() {
     const total = specs.length;
     specs = specs.filter((_, i) => i % n === k - 1);
     if (!specs.length) {
-      console.error(`test-browser-smoke: shard ${k}/${n} of ${total} page(s) is empty`);
+      console.error(`test-browser-smoke: shard ${k}/${n} of ${total} page test(s) is empty`);
       process.exit(2);
     }
-    console.log(`test-browser-smoke: shard ${k}/${n}, ${specs.length} of ${total} pages`);
+    console.log(`test-browser-smoke: shard ${k}/${n}, ${specs.length} of ${total} tests of ${pages} pages`);
   }
 
   const t0 = Date.now();
@@ -1820,7 +2091,7 @@ async function main() {
         await Promise.race([browser.close().catch(() => {}), new Promise((r) => setTimeout(r, 10000))]);
         browser = await launch();
       }
-      const label = spec.phone ? `${spec.page} (phone)` : spec.page;
+      const label = spec.phone ? `${spec.page} (phone)` : spec.part ? `${spec.page} (part ${spec.part.join(' of ')})` : spec.page;
       results.set(label, failures);
       const ms = Date.now() - t;
       if (failures.length) {
@@ -1837,10 +2108,10 @@ async function main() {
   const failed = [...results].filter(([, f]) => f.length);
   const secs = ((Date.now() - t0) / 1000).toFixed(1);
   if (failed.length) {
-    console.log(`\ntest-browser-smoke: ${failed.length}/${specs.length} page(s) FAILED in ${secs}s: ${failed.map(([p]) => p).join(', ')}`);
+    console.log(`\ntest-browser-smoke: ${failed.length}/${specs.length} page test(s) FAILED in ${secs}s: ${failed.map(([p]) => p).join(', ')}`);
     process.exit(1);
   }
-  console.log(`\ntest-browser-smoke: all ${specs.length} pages passed in ${secs}s`);
+  console.log(`\ntest-browser-smoke: all ${specs.length} page tests passed in ${secs}s`);
 }
 
 await main();
