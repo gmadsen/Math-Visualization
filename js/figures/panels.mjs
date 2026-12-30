@@ -167,7 +167,8 @@ export function startPanels(host, { title, description, marks, scene, tickPx, mo
     grab: (id) => dots[id].rendNode.focus({ preventScroll: true }), // the arrow keys then act on it
   });
   new ResizeObserver(() => {
-    if (board && (host.clientWidth !== w || host.clientHeight !== h)) build();
+    // No size: the figure is hidden, and is built again when it comes back at another one.
+    if (board && host.clientWidth && (host.clientWidth !== w || host.clientHeight !== h)) build();
   }).observe(host);
   // Labels were measured in whatever face had loaded; measure again once the page's fonts are in.
   document.fonts?.ready.then(() => { sizes.clear(); draw(); });

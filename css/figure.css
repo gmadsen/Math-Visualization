@@ -36,7 +36,7 @@
    a touch inside a chart holds the page (board.mjs dragPoints()). The zoom
    buttons sit at the right end of the controls. */
 .widget[data-figure-state="live"] .mv-board { cursor: ew-resize !important; touch-action: none !important; }
-.widget:is([data-figure^="mobius-"], [data-figure="linear-plane"], [data-figure="feedback-loop"])[data-figure-state="live"] .mv-board { touch-action: pan-y !important; }
+.widget:is([data-figure^="mobius-"], [data-figure="linear-plane"], [data-figure="feedback-loop"], [data-figure="percolation-curves"])[data-figure-state="live"] .mv-board { touch-action: pan-y !important; }
 .mv-zoom { display: inline-flex; align-items: center; gap: .35rem; margin-left: auto; }
 .mv-zoom button { min-width: 2.2rem; padding: .3rem .6rem; }
 
@@ -120,6 +120,26 @@
 .widget[data-figure="feedback-loop"] .mv-teach { flex: 1 1 100%; min-width: 0; }
 @media (max-width: 560px) {
   .widget[data-figure="feedback-loop"][data-figure-state="live"]:not([data-mode="plan"], [data-mode="reach"]) .mv-board { aspect-ratio: 100 / 208; }
+}
+
+/* The percolation page: charts (js/figures/percolation-curves.mjs) and grids of
+   links in plain SVG (js/figures/percolation-grid.mjs). A link is a button with a
+   wide invisible pad; hover and focus show it. */
+.widget[data-figure="percolation-curves"] .mv-board { max-width: 760px; aspect-ratio: 760 / 392; }
+.widget[data-figure="percolation-curves"][data-mode="paths"] .mv-board { aspect-ratio: 760 / 340; }
+.widget[data-figure="percolation-curves"][data-mode="crossing"] .mv-board { max-width: 440px; aspect-ratio: 1; }
+.widget[data-figure="percolation-curves"][data-figure-state="live"] .mv-board { cursor: default !important; }
+.widget[data-figure^="percolation-"] .mv-teach { flex: 1 1 100%; min-width: 0; }
+.mv-lattice { max-width: 760px; margin: 0 auto .4rem; }
+.widget:is([data-mode="build"], [data-mode="dual"]) .mv-lattice { max-width: 480px; }
+.widget[data-mode="circuit"] .mv-lattice { max-width: 520px; }
+.mv-lattice svg { display: block; width: 100%; height: auto; }
+.mv-link { cursor: pointer; outline: none; }
+.mv-link rect { fill: transparent; }
+.mv-link:hover rect { fill: color-mix(in srgb, var(--ink) 14%, transparent); }
+.mv-link:focus-visible rect { fill: color-mix(in srgb, var(--ink) 32%, transparent); }
+@media (max-width: 560px) {
+  .widget[data-figure="percolation-curves"][data-mode="tree"][data-figure-state="live"] .mv-board { aspect-ratio: 100 / 208; }
 }
 .mv-board .mv-vec { font-size: 14px; }
 .mv-board .mv-arrow { fill: none; stroke-width: 2.5; }
