@@ -110,7 +110,7 @@ const SCRIPT = String.raw`(function(){
     const p = new DOMPoint(e.clientX,e.clientY).matrixTransform(ab.getScreenCTM().inverse());
     raw = [clamp(A[0] + (p.x - 20)*(A[1] - A[0])/300, A), clamp(B[0] + (320 - p.y)*(B[1] - B[0])/300, B)]; update(0.12);
   }
-  ab.style.touchAction = 'none'; ab.style.cursor = 'grab';
+  dragSurface(ab); ab.style.cursor = 'grab';
   ab.addEventListener('pointerdown', e=>{ held = true; ab.setPointerCapture(e.pointerId); to(e); });
   ab.addEventListener('pointermove', e=>{ if(held) to(e); });
   for(const n of ['pointerup','pointercancel']) ab.addEventListener(n, ()=>{ held = false; });
