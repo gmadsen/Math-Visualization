@@ -43,6 +43,16 @@ test('pair: both vortices move at right angles to the line from the centre, at t
   }
 });
 
+test('pair: the lengths of the two arrows compare the two speeds', () => {
+  const drawn = (sc, id) => { const [a, b] = sc.strokes.find((c) => c.id === id).d.slice(1).split('L').map((p) => p.split(',').map(Number)); return Math.hypot(b[0] - a[0], b[1] - a[1]); };
+  let k = 0;
+  for (const s of states('pair')) {
+    if (s.g === 0 || k++ % 7) continue;
+    const sc = scene('pair', s, 440, 440), va = Math.hypot(...push(s.g, s.b, FIRST)), vb = Math.hypot(...push(1, FIRST, s.b));
+    near(drawn(sc, 'go-a') * vb, drawn(sc, 'go-b') * va, 0.2);
+  }
+});
+
 test('pipe and stretch: the profiles solve their equations, and the totals are the integrals', () => {
   const e = 1e-3, lap = (f, x) => (f(x + e) - 2 * f(x) + f(x - e)) / e ** 2 + (f(x + e) - f(x - e)) / (2 * e * x);
   for (const s of states('pipe')) { near(s.mu * lap((x) => speed(s, x), s.R / 2), -4, 1e-4); let q = 0; for (let i = 0; i < 2000; i++) { const x = ((i + 0.5) * s.R) / 2000; q += (speed(s, x) * 2 * Math.PI * x * s.R) / 2000; } near(q, flux(s), 1e-4); }
