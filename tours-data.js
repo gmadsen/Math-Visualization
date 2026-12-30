@@ -314,8 +314,8 @@ window.MV_TOURS = [
         "title": "Yang–Mills and the mass gap"
       },
       {
-        "page": "partial-differential-equations.html",
-        "anchor": "weak-solutions",
+        "page": "fluid-dynamics.html",
+        "anchor": "energy",
         "title": "Navier–Stokes"
       },
       {

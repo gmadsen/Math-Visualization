@@ -25,6 +25,14 @@
           "html": "<p>So there are three kinds of lines, and in a flow that changes they differ.</p>\n<ul>\n<li>A <strong>streamline</strong> follows the arrows of one moment.</li>\n<li>A <strong>path</strong> is the way of one particle through all moments.</li>\n<li>A <strong>dye line</strong> joins, at one moment, all particles that have passed the same point.</li>\n</ul>\n<p>Smoke in a wind tunnel shows dye lines. Whoever reads them as streamlines is right only if the flow does not change with time.</p>\n"
         },
         {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./smooth-manifolds.html#flows\">Integral curves and flows</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./fluid-dynamics.html#equations\">Fluid Dynamics</a> · The Navier–Stokes equations</div>\n    <div><a href=\"./fluid-dynamics.html#vorticity\">Fluid Dynamics</a> · Vorticity and circulation</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
           "type": "quiz",
           "concept": "fd-flow",
           "html": "<div class=\"quiz\" data-concept=\"fd-flow\"></div>"
@@ -57,6 +65,14 @@
           "html": "<p>What you found is <a href=\"./differential-forms.html#deRham\">Stokes' theorem</a>. The circulation of a loop is the integral of the vorticity over a surface that the loop bounds:</p>\n<p style=\"text-align:center\">$\\displaystyle\\oint_{\\partial S}u\\cdot dl=\\int_S\\omega\\cdot n\\,dS.$</p>\n"
         },
         {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./differential-forms.html#deRham\">Stokes theorem and de Rham cohomology</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./fluid-dynamics.html#circulation\">Fluid Dynamics</a> · Kelvin's circulation theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
           "type": "quiz",
           "concept": "fd-vorticity",
           "html": "<div class=\"quiz\" data-concept=\"fd-vorticity\"></div>"
@@ -73,6 +89,14 @@
         {
           "type": "raw",
           "html": "<section id=\"equations\">\n<h2>3. Newton for a drop of fluid</h2>\n<p>What makes the fluid change its velocity? Take a small drop of volume $V$ and density $\\rho$. Its mass is $\\rho V$, and its acceleration is $\\frac{Du}{Dt}$. Three forces act on it.</p>\n<ul>\n<li><em>Pressure.</em> The fluid around it pushes from all sides. If the pressure $p$ is the same everywhere, the pushes cancel. Otherwise the drop is pushed towards lower pressure, with the force $-\\nabla p\\,V$.</li>\n<li><em>Friction.</em> The fluid around it drags it along. If it moves faster than the average around it, it is held back. The Laplace operator compares a value with the average around it, and the force is $\\mu\\,\\Delta u\\,V$. The number $\\mu\\ge0$ is the <strong>viscosity</strong>.</li>\n<li><em>Outside forces</em> such as gravity, $\\rho f\\,V$.</li>\n</ul>\n<p>Divide by $\\rho V$ and write $\\nu=\\frac\\mu\\rho$.</p>\n<div class=\"note\"><strong>The Navier–Stokes equations</strong> for an incompressible fluid of constant density:\n$$\\frac{\\partial u}{\\partial t}+(u\\cdot\\nabla)u=-\\frac1\\rho\\nabla p+\\nu\\,\\Delta u+f,\\qquad\\nabla\\cdot u=0.$$\nFor $\\nu=0$ they are the <strong>Euler equations</strong> of an ideal fluid.</div>\n<p>In space these are four equations for four unknown functions, $u_1,u_2,u_3$ and $p$. There is no equation for the change of $p$. The pressure has another task: it takes at each moment the values that keep the fluid incompressible. If $\\nabla\\cdot f=0$, take the divergence of the first equation. Then $\\Delta p=-\\rho\\sum_{i,j}\\frac{\\partial u_i}{\\partial x_j}\\frac{\\partial u_j}{\\partial x_i}$, a <a href=\"./partial-differential-equations.html#laplace\">Poisson equation</a>. So the pressure at one place depends on the velocity everywhere.</p>\n<h3>Fast and thin</h3>\n<p>Let the flow be steady, that is, unchanged in time, with $\\nu=0$ and $f=0$. Multiply the equation by $u$. Since $u\\cdot(u\\cdot\\nabla)u=u\\cdot\\nabla\\frac{|u|^2}2$, we get</p>\n<p style=\"text-align:center\">$u\\cdot\\nabla\\Big(\\tfrac12|u|^2+\\dfrac p\\rho\\Big)=0.$</p>\n<div class=\"note\"><strong>Bernoulli's law.</strong> In a steady flow of an ideal fluid without outside forces, $\\tfrac12\\rho|u|^2+p$ is constant along every streamline.</div>\n<p>So where the fluid is fast, the pressure is low. An example: water flows with $1$ metre per second through a pipe of diameter $4$ cm, which then narrows to $2$ cm. The area is four times smaller, so the speed is $4$ metres per second. The pressure falls by $\\frac12\\cdot1000\\cdot(4^2-1^2)=7500$ pascal, about $7\\%$ of the pressure of the air. Many instruments measure the speed of a flow in this way.</p>\n<p>The law compares points on <em>one</em> streamline. It does not say that every fast stream has a lower pressure than the air at rest beside it.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./partial-differential-equations.html#laplace\">Laplace equation and the Dirichlet problem</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./fluid-dynamics.html#energy\">Fluid Dynamics</a> · Energy, weak solutions and scaling</div>\n    <div><a href=\"./fluid-dynamics.html#circulation\">Fluid Dynamics</a> · Kelvin's circulation theorem</div>\n    <div><a href=\"./fluid-dynamics.html#viscosity\">Fluid Dynamics</a> · Viscosity and the Reynolds number</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "quiz",
@@ -174,6 +198,10 @@
         },
         {
           "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./fluid-dynamics.html#vortices\">Fluid Dynamics</a> · Point vortices</div>\n    <div><a href=\"./fluid-dynamics.html#stretching\">Fluid Dynamics</a> · Vortex stretching</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
           "html": "</section>"
         }
       ]
@@ -198,6 +226,10 @@
         {
           "type": "raw",
           "html": "<p>For $n$ vortices at $(x_i,y_i)$ let $r_{ij}$ be the distance between two of them, and put</p>\n<p style=\"text-align:center\">$H=-\\dfrac1{2\\pi}\\displaystyle\\sum_{i\\lt j}\\Gamma_i\\Gamma_j\\ln r_{ij}.$</p>\n<div class=\"note\"><strong>Kirchhoff's equations.</strong> $\\ \\Gamma_i\\,\\dot x_i=\\dfrac{\\partial H}{\\partial y_i},\\qquad\\Gamma_i\\,\\dot y_i=-\\dfrac{\\partial H}{\\partial x_i}.$</div>\n<p>These are <a href=\"./hamiltonians-classical-mechanics.html#hamilton-eq\">Hamilton's equations</a>, and here the two coordinates in the plane play the parts of position and momentum. So $H$ stays constant. It does not change if all vortices are shifted or turned together, and this gives three more conserved quantities: $\\sum\\Gamma_ix_i$, $\\ \\sum\\Gamma_iy_i$ and $\\sum\\Gamma_i(x_i^2+y_i^2)$. If the sum of the strengths is not $0$, the first two say that the centre stays where it is.</p>\n<p>This is enough to solve the motion of three vortices. Four vortices in the plane can move chaotically.</p>\n<p>A pair with strengths $\\Gamma$ and $-\\Gamma$ travels straight on with the speed $\\frac{|\\Gamma|}{2\\pi d}$. You can see something like it when you pull a spoon through a cup of coffee. The nearer the two are, the faster they go.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./hamiltonians-classical-mechanics.html#hamilton-eq\">Hamilton's equations</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "quiz",
@@ -238,6 +270,10 @@
         },
         {
           "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./fluid-dynamics.html#stretching\">Fluid Dynamics</a> · Vortex stretching</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
           "html": "</section>"
         }
       ]
@@ -270,6 +306,10 @@
         },
         {
           "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./fluid-dynamics.html#question\">Fluid Dynamics</a> · The prize problem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
           "html": "</section>"
         }
       ]
@@ -294,6 +334,14 @@
         {
           "type": "raw",
           "html": "<p>In the plane the energy is the same on all scales. To put a violent motion into a small region costs as much as anywhere else, and only a limited amount is there. In space it costs less and less. The energy cannot forbid that the motion moves to smaller and smaller scales. For this reason the problem in space is called <strong>supercritical</strong>.</p>\n<p>What is known shows the same border.</p>\n<ul>\n<li>If $\\|u\\|_3$ stays bounded until the time $T$, a smooth solution stays smooth at $T$ (Escauriaza, Seregin and Šverák, 2003). The norm with $p=3$ is the critical one.</li>\n<li>If $\\|u_0\\|_3$ is small enough, compared with $\\nu$, and the start is smooth, the flow is smooth for all time (Kato, 1984).</li>\n<li>For a suitable class of weak solutions, the points $(x,t)$ at which the velocity is unbounded form a very small set. It cannot contain a curve (Caffarelli, Kohn and Nirenberg, 1982).</li>\n</ul>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./partial-differential-equations.html#weak-solutions\">Weak solutions and Galerkin approximation</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./fluid-dynamics.html#question\">Fluid Dynamics</a> · The prize problem</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "quiz",
