@@ -411,6 +411,27 @@
           "answer": 0,
           "explain": "$x^2+1=(x-i)(x+i)$ first splits in $\\mathbb{Q}(i)$, the smallest field over $\\mathbb{Q}$ containing all its roots; $[\\mathbb{Q}(i):\\mathbb{Q}]=2$.",
           "hint": "Adjoin the roots $\\pm i$ to $\\mathbb{Q}$."
+        },
+        {
+          "type": "mcq",
+          "q": "Let $\\sqrt[3]2$ be the real cube root of $2$. How does $x^3-2$ factor over $\\mathbb{Q}(\\sqrt[3]2)$?",
+          "choices": [
+            "into three linear factors",
+            "It is irreducible.",
+            "into a linear factor and an irreducible quadratic",
+            "into the cube of a linear factor"
+          ],
+          "answer": 2,
+          "explain": "$x^3-2=(x-\\sqrt[3]2)\\left(x^2+\\sqrt[3]2\\,x+\\sqrt[3]4\\right)$. The other two roots are not real, and $\\mathbb{Q}(\\sqrt[3]2)$ lies in $\\mathbb{R}$, so the quadratic has no root there. Adjoining one root is not enough: the splitting field also needs $\\omega=e^{2\\pi i/3}$ and has degree $6$, not $3$.",
+          "hint": "$\\mathbb{Q}(\\sqrt[3]2)$ contains only real numbers. Which roots of $x^3-2$ are real?"
+        },
+        {
+          "type": "numeric",
+          "q": "What is the degree over $\\mathbb{Q}$ of the splitting field of $(x^2-2)(x^2-3)(x^2-6)$?",
+          "answer": 4,
+          "tol": 0.001,
+          "explain": "The roots are $\\pm\\sqrt2$, $\\pm\\sqrt3$ and $\\pm\\sqrt6$, and $\\sqrt6=\\sqrt2\\sqrt3$. So the splitting field is $\\mathbb{Q}(\\sqrt2,\\sqrt3)$, of degree $4$, because $\\sqrt3\\notin\\mathbb{Q}(\\sqrt2)$. The third factor already splits there and adds nothing.",
+          "hint": "Is $\\sqrt6$ already in $\\mathbb{Q}(\\sqrt2,\\sqrt3)$?"
         }
       ]
     },
@@ -429,6 +450,32 @@
           "answer": 0,
           "explain": "Galois's theorem: solvability by radicals corresponds exactly to the splitting field lying in a radical tower, equivalently the Galois group being solvable. Since $S_5$ (with composition factor $A_5$) is not solvable, the general quintic is not solvable by radicals.",
           "hint": "The group-theoretic property shares its name with the conclusion about the polynomial."
+        },
+        {
+          "type": "mcq",
+          "q": "Which is a radical tower over $\\mathbb{Q}$ whose top field contains $\\sqrt[3]{5+\\sqrt2}$?",
+          "choices": [
+            "$\\mathbb{Q}\\subset\\mathbb{Q}(\\sqrt[3]5)\\subset\\mathbb{Q}(\\sqrt[3]5,\\sqrt2)$",
+            "$\\mathbb{Q}\\subset\\mathbb{Q}(\\sqrt2)\\subset\\mathbb{Q}\\left(\\sqrt2,\\sqrt[3]{5+\\sqrt2}\\right)$",
+            "$\\mathbb{Q}\\subset\\mathbb{Q}(\\sqrt2)\\subset\\mathbb{Q}(\\sqrt2,\\sqrt[3]2)$",
+            "None: a root inside a root is not allowed in a radical tower."
+          ],
+          "answer": 1,
+          "explain": "Each step adjoins a root of an element of the field before it. First adjoin $\\sqrt2$; then $5+\\sqrt2$ is in the field, and its cube root can be adjoined. Nested radicals are what the later steps of a tower are for. The first and third are radical towers, but a cube root of a sum is not the sum of cube roots, and neither top field contains $\\sqrt[3]{5+\\sqrt2}$.",
+          "hint": "Build the expression from the inside out."
+        },
+        {
+          "type": "mcq",
+          "q": "Is $x^5-2$ solvable by radicals over $\\mathbb{Q}$?",
+          "choices": [
+            "No, because its degree is $5$.",
+            "No, because its Galois group is $S_5$.",
+            "Yes, because its Galois group is abelian.",
+            "Yes: its roots lie at the top of $\\mathbb{Q}\\subset\\mathbb{Q}(\\zeta_5)\\subset\\mathbb{Q}(\\zeta_5,\\sqrt[5]2)$."
+          ],
+          "answer": 3,
+          "explain": "The roots are $\\zeta_5^k\\sqrt[5]2$ with $\\zeta_5=e^{2\\pi i/5}$. The first step adjoins a fifth root of $1$ and the second a fifth root of $2$, so this is a radical tower. The Galois group has order $20$; it is solvable but not abelian. That some quintics cannot be solved by radicals does not mean that none can.",
+          "hint": "Write down the five roots."
         }
       ]
     }

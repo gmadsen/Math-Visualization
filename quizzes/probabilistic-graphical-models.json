@@ -140,6 +140,19 @@
           ],
           "answer": 1,
           "explain": "On a tree there is a unique path between any two nodes, so messages factor cleanly and a leaves-to-root then root-to-leaves sweep gives exact marginals. On a graph with cycles the same updates can be iterated (loopy BP) as a popular approximation, but messages may double-count evidence circulating around loops, and convergence is not guaranteed."
+        },
+        {
+          "type": "mcq",
+          "q": "You add one edge to a tree-shaped pairwise model, which creates a cycle, and run loopy belief propagation. On this instance the marginals come out right. Which guarantee has still been lost?",
+          "choices": [
+            "that the joint distribution can be normalized",
+            "that each message uses only information from neighbours",
+            "that two sweeps give the exact marginals for every choice of potentials",
+            "None: the correct marginals show that the method is exact on this graph."
+          ],
+          "answer": 2,
+          "explain": "Exactness is proved for trees, where the parts of the graph behind different edges are separate. With a cycle, evidence can return to where it started and be counted again. One good instance proves nothing about the others: three binary variables in a triangle with equal couplings and no preference for either value have marginals $\\tfrac12,\\tfrac12$, and uniform messages give exactly that. Add a preference at one of them and the answer is in general only approximate.",
+          "hint": "Separate what is true of this one instance from what holds for every model on the graph."
         }
       ]
     },
@@ -210,6 +223,19 @@
           ],
           "answer": 1,
           "explain": "Gibbs sampling builds a Markov chain whose transition kernel leaves $p$ invariant (each full-conditional update preserves $p$ as its stationary distribution). For an ergodic chain the marginal converges to that stationary $p$ regardless of the start, and time-averages along the trajectory converge to expectations under $p$. The samples are correlated, not independent — this is the price of MCMC."
+        },
+        {
+          "type": "mcq",
+          "q": "Two binary variables have $p(0,0)=p(1,1)=\\tfrac12$ and $p(0,1)=p(1,0)=0$. You run Gibbs sampling from $(0,0)$, updating one variable at a time. What happens?",
+          "choices": [
+            "The chain stays at $(0,0)$ forever, although every update leaves $p$ invariant.",
+            "The chain converges to $p$, but slowly.",
+            "The updates do not leave $p$ invariant, so the chain converges to a different distribution.",
+            "The full conditionals cannot be computed without $Z$."
+          ],
+          "answer": 0,
+          "explain": "Given that the other variable is $0$, each variable is $0$ with probability $1$, so no single update can move the chain. $p$ is invariant, but the chain is not irreducible: $(1,1)$ cannot be reached from $(0,0)$. Invariance alone does not give convergence; ergodicity is needed as well. With $p(0,1)$ and $p(1,0)$ small but positive the chain would converge, slowly.",
+          "hint": "Compute the full conditional of the first variable when the second is $0$."
         }
       ]
     }
