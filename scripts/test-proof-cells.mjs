@@ -68,6 +68,7 @@ test('readouts are short, the picture fits, and the keyboard reaches every butto
     assert.ok(!/NaN|undefined/.test(t + svg) && t.split(' ').length <= 40, t);
     assert.deepEqual([...svg.matchAll(/data-cell="(\d+)"/g)].map((m) => +m[1]).sort((a, b) => a - b), [...list].sort((a, b) => a - b));
     assert.ok(!draw(mode, s).includes('data-cell'));
+    if (mode === 'prove') for (const [, x] of svg.matchAll(/<text x="([\d.]+)"[^>]*font-size="13"[^>]*>[→∧∨¬]/g)) assert.ok(+x + 24 <= W, `the rule name at ${x} is cut off`);
     if (mode === 'prove') assert.ok(span(s.tree) + 10 <= W && height(s.tree) * 44 <= H, `${span(s.tree)} ${height(s.tree)}`);
     if (!list.length) { assert.equal(settle(mode, s, 0), -1); continue; }
     let at = settle(mode, s, 0); const seen = new Set([at]);
