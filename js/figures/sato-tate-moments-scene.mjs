@@ -4,7 +4,7 @@
 
 /**
  * y² = x³ + ax + b. `cm` says whether the curve has complex multiplication.
- * x³ − x + 1 has none: its j-invariant 6912/23 is not an integer.
+ * x³ − x + 1 has none: its j-invariant −6912/23 is not an integer.
  * @type {Record<string, { tex: string, a: number, b: number, cm: boolean }>}
  */
 export const CURVES = {
