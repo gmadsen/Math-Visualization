@@ -58,7 +58,7 @@ export function startPanels(host, { title, description, marks, scene, tickPx, mo
     sizes.set(k, size);
     return size;
   };
-  const colorNow = (/** @type {string} */ id) => cur.dots.find((d) => d.id === id)?.color ?? 'yellow';
+  const colorNow = (/** @type {string} */ id) => (cur.dots.find((d) => d.id === id) ?? cur.labels.find((l) => l.id === id))?.color ?? 'yellow';
 
   function build() {
     if (board) JXG.JSXGraph.freeBoard(board);

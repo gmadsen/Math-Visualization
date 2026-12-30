@@ -145,9 +145,11 @@ export function scene(s, w, h, { measure = estimateSize } = {}) {
   };
 
   // The surface, scaled to its room at every stage of the gluing.
-  const N = 48, mesh = [];
-  for (let i = 0; i <= 8; i++) mesh.push({ id: i % 8 === 0 ? 'a' : '', pts: Array.from({ length: N + 1 }, (_, j) => [i / 8, j / N]) });
-  for (let j = 0; j <= 12; j++) mesh.push({ id: j % 12 === 0 ? 'b' : '', pts: Array.from({ length: N + 1 }, (_, i) => [i / N, j / 12]) });
+  const N = 48;
+  /** @type {{ id: string, pts: Pt[] }[]} */
+  const mesh = [];
+  for (let i = 0; i <= 8; i++) mesh.push({ id: i % 8 === 0 ? 'a' : '', pts: Array.from({ length: N + 1 }, (_, j) => /** @type {Pt} */ ([i / 8, j / N])) });
+  for (let j = 0; j <= 12; j++) mesh.push({ id: j % 12 === 0 ? 'b' : '', pts: Array.from({ length: N + 1 }, (_, i) => /** @type {Pt} */ ([i / N, j / 12])) });
   const flat = mesh.flatMap((l) => l.pts.map(([a, b]) => glued(a, b, s.glue)));
   const lo = [0, 1].map((k) => Math.min(...flat.map((p) => p[k]))), hi = [0, 1].map((k) => Math.max(...flat.map((p) => p[k])));
   const f = Math.min((room.w - 24) / (hi[0] - lo[0]), (room.h - 24) / (hi[1] - lo[1]));

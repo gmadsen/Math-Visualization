@@ -221,7 +221,7 @@ const PAGES = [
       { widget: 'w-torus', click: '#w-torus-reset', verify: figureSays('z=1.6+0.7τ') },
     ],
     quiz: 'mobius-three-point-rigidity',
-    outcomes: ['prediction w-lines wrong', 'prediction w-order correct', 'goal w-tangent#1 met', 'prediction w-rigid wrong', 'prediction w-rigid correct', 'prediction w-period wrong', 'prediction w-torus wrong', 'prediction w-torus correct'],
+    outcomes: ['prediction w-lines wrong', 'prediction w-order correct', 'goal w-tangent#1 met', 'prediction w-rigid wrong', 'prediction w-rigid correct', 'prediction w-period wrong', 'prediction w-period correct', 'prediction w-torus wrong', 'prediction w-torus correct'],
   },
   {
     // Combinatorics & graph theory. graph-edit-2d engine (click empty space
@@ -515,7 +515,7 @@ function mvtState({ from, x, fn, found, says, themes } = {}) {
   };
 }
 // A Möbius figure's readout says `says` (maths read as KaTeX's visible text),
-// its labels are in the board and apart, and, if given, the image is drawn or not.
+// its labels are in the board and apart, and each point named is drawn or not, as said.
 function figureSays(says, { themes, ...marks } = {}) {
   return async (w) => {
     const squeeze = (t) => t.replace(/[\s$\u200b]/g, '').replaceAll('−', '-');
