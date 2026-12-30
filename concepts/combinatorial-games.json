@@ -1,0 +1,117 @@
+{
+  "topic": "combinatorial-games",
+  "title": "Combinatorial Game Theory",
+  "page": "combinatorial-games.html",
+  "concepts": [
+    {
+      "id": "cg-outcomes",
+      "title": "Lost and won positions of a game",
+      "anchor": "outcomes",
+      "prereqs": [
+        "sets-functions"
+      ],
+      "blurb": "Both players see everything and who cannot move loses. A position is lost if every move leads to a won one, and won if some move leads to a lost one.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "cg-nim",
+      "title": "Nim and the nim-sum",
+      "anchor": "nim",
+      "prereqs": [
+        "cg-outcomes",
+        "algebraic-structures"
+      ],
+      "blurb": "Players take coins from one of several heaps. The nim-sum adds the sizes in binary without carrying. It is $0$ when each column has an even number of $1$s.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "cg-bouton",
+      "title": "Bouton's theorem",
+      "anchor": "bouton",
+      "prereqs": [
+        "cg-nim"
+      ],
+      "blurb": "In Nim the lost positions are those with nim-sum $0$. Every move destroys an even position, and from every other position some move makes it even again.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "cg-values",
+      "title": "Sprague–Grundy theorem",
+      "anchor": "values",
+      "prereqs": [
+        "cg-bouton"
+      ],
+      "blurb": "The value of a position of an impartial game is the smallest number that no option has. In every sum the position behaves like a Nim heap of this size.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "cg-kayles",
+      "title": "Kayles and other splitting games",
+      "anchor": "kayles",
+      "prereqs": [
+        "cg-values"
+      ],
+      "blurb": "When a move splits a row in two, the values of the parts are combined by the nim-sum. The values of Kayles repeat with period $12$ from $71$ pins on.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "cg-partizan",
+      "title": "Partizan games and their four outcomes",
+      "anchor": "two-players",
+      "prereqs": [
+        "cg-outcomes"
+      ],
+      "blurb": "Left and Right have different moves. A game is positive if Left always wins, negative if Right does, zero if the second player wins, and confused with zero if the first does.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "cg-equality",
+      "title": "Equality of games",
+      "anchor": "equality",
+      "prereqs": [
+        "cg-partizan",
+        "ot-posets"
+      ],
+      "blurb": "$G=H$ if the second player wins $G-H$. Then $G$ can be replaced by $H$ in every sum. With this equality games form a partially ordered commutative group.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "cg-numbers",
+      "title": "Games that are numbers",
+      "anchor": "numbers",
+      "prereqs": [
+        "cg-equality"
+      ],
+      "blurb": "If $a\\lt b$ are numbers, $\\{a\\mid b\\}$ is the simplest number between them. Finite Hackenbush stalks give the fractions with a power of $2$ as denominator.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "cg-hot",
+      "title": "Hot games and temperature",
+      "anchor": "hot",
+      "prereqs": [
+        "cg-numbers"
+      ],
+      "blurb": "In a hot game both players want to move first. A switch $\\{x\\mid y\\}$ has the mean $(x+y)/2$ and the temperature $(x-y)/2$. In a sum of switches, play in the hottest.",
+      "tags": [
+        "foundation"
+      ]
+    }
+  ]
+}
