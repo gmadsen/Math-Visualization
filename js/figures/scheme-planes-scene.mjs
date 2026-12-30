@@ -326,7 +326,7 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => d(),
         targets: [
-          { goal: 'Find $d$ with two points over $(5)$ and only one point, with $\\kappa=\\mathbb F_9$, over $(3)$.', setup, check: () => (fibre(d(), 5) === 'two' && fibre(d(), 3) === 'one') || now(5, 3), hint: '$d$ must be a square modulo $5$, but not modulo $3$.', why: 'The squares modulo $5$ are $0,1,4$, and modulo $3$ they are $0,1$. For $d=-1$ we get the ring $\\mathbb Z[i]$: there $5=(2+i)(2-i)$, but $3$ stays prime.' },
+          { goal: 'Find $d$ with two points over $(5)$ and only one point, with $\\kappa=\\mathbb F_9$, over $(3)$.', setup, check: () => (fibre(d(), 5) === 'two' && fibre(d(), 3) === 'one') || now(5, 3), hint: '$d$ must be a square modulo $5$ and not divisible by $5$, and it must not be a square modulo $3$.', why: 'The squares modulo $5$ that are not $0$ are $1$ and $4$, and modulo $3$ the only one is $1$. For $d=-1$ we get the ring $\\mathbb Z[i]$: there $5=(2+i)(2-i)$, but $3$ stays prime.' },
           { goal: 'Find $d\\ne0$ with a double point over $(7)$.', setup, check: () => (d() ? fibre(d(), 7) === 'double' || now(7) : '$d=0$.'), hint: 'When does $x^2-d$ have a double root modulo $7$?', why: 'For $d=7$ or $d=-7$ the equation modulo $7$ is $x^2=0$. The generic fibre is still one point without nilpotents. Only over a few primes something special happens.' },
           { goal: 'Find $d$ with two different points over $(2)$.', setup, impossible: true, check: () => now(2), why: 'Modulo $2$ we have $d^2=d$ and $2xd=0$, so $x^2-d=(x-d)^2$. The fibre over $(2)$ is always a double point.' },
         ],
