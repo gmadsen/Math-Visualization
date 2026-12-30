@@ -97,7 +97,7 @@ The 2026-06-11 meta-layer audit program (defer-race fixes, validate-meta-pages g
 
 ## Missing-topic candidates
 
-Every candidate from the 2026-06-11 catalog cross-check now has a page. The next ones come from the areas without a topic (`node scripts/stats-subjects.mjs`; `audits/subject-coverage.md`, 2026-12-30), chosen where a standard first-year or qualifying course has no page and no page treats the subject in passing. In this order:
+Every candidate from the 2026-06-11 catalog cross-check now has a page. The next ones come from the areas without a topic (`node scripts/stats-subjects.mjs`; `audits/subject-coverage.md`, 2026-12-30), chosen where a standard first-year or qualifying course has no page of its own. Some of these subjects appear on other pages already (group actions and Sylow theorems in `algebra`, the Fredholm alternative in `functional-analysis`, the Mandelbrot set in `dynamical-systems`, the geometry of numbers in `algebraic-number-theory`): link to those sections, do not repeat them. In this order:
 
 1. **Ordinary differential equations** (34A, 34B, 34M): existence and uniqueness, linear systems, Sturm–Liouville theory, singular points.
 2. **Special functions and orthogonal polynomials** (33C, 33E): Bessel, Legendre and hypergeometric functions as solutions, expansions and symmetries.
@@ -105,9 +105,9 @@ Every candidate from the 2026-06-11 catalog cross-check now has a page. The next
 4. **Electromagnetism** (78): Maxwell's equations as one equation for a 2-form, waves, potentials, radiation.
 5. **Linear models and design of experiments** (62J, 62K): regression as projection, analysis of variance, shrinkage.
 6. **Complex dynamics** (37F): Julia sets, the Mandelbrot set, the Fatou components.
-7. **Finite groups and permutation groups** (20B, 20E): actions, Sylow theorems, extensions, the simple groups.
+7. **Finite groups and permutation groups** (20B, 20D): what `algebra` leaves out: primitive and multiply transitive actions, group extensions, transfer, the families of simple groups and what the classification says.
 8. **Real algebraic geometry** (14P): semialgebraic sets, sums of squares, the Positivstellensatz, o-minimality.
-9. **Elasticity** (74), **singularity theory** (58K), **operads** (18M), **quiver representations** (16G), **noncommutative geometry** (58H), **geometry of numbers** (11H).
+9. **Elasticity** (74), **singularity theory** (58K), **operads** (18M), **quiver representations** (16G), **noncommutative geometry** (58B), **geometry of numbers** (11H).
 
 Standing notes:
 
