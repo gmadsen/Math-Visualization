@@ -1,28 +1,50 @@
 {
   "topic": "commutative-algebra",
   "title": "Commutative algebra",
-  "helpers": "function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a}\nfunction lcm(a,b){ if(a===0||b===0) return 0; return Math.abs(a*b)/gcd(a,b); }\nfunction mod(a,n){return ((a%n)+n)%n}\nfunction isPrime(n){ if(n<2) return false; for(let i=2;i*i<=n;i++) if(n%i===0) return false; return true; }\nfunction factorizeInt(n){\n  n=Math.abs(n);\n  if(n<=1) return [];\n  const out=[];\n  for(let p=2;p*p<=n;p++){\n    let e=0; while(n%p===0){n=n/p;e++}\n    if(e) out.push([p,e]);\n  }\n  if(n>1) out.push([n,1]);\n  return out;\n}\n/* all divisors of n, sorted ascending */\nfunction divisors(n){\n  n = Math.abs(n); if(n===0) return [0];\n  const out=[];\n  for(let i=1;i*i<=n;i++){\n    if(n%i===0){ out.push(i); if(i!==n/i) out.push(n/i); }\n  }\n  out.sort((a,b)=>a-b);\n  return out;\n}\n/* ---------- polynomial arithmetic over F_p (coefficients low-to-high) ---------- */\nfunction polyTrim(a){ let i=a.length-1; while(i>0 && a[i]===0) i--; return a.slice(0,i+1); }\nfunction polyAdd(a,b,p){\n  const n=Math.max(a.length,b.length); const r=Array(n).fill(0);\n  for(let i=0;i<n;i++) r[i] = mod((a[i]||0)+(b[i]||0), p);\n  return polyTrim(r);\n}\nfunction polySub(a,b,p){\n  const n=Math.max(a.length,b.length); const r=Array(n).fill(0);\n  for(let i=0;i<n;i++) r[i] = mod((a[i]||0)-(b[i]||0), p);\n  return polyTrim(r);\n}\nfunction polyMul(a,b,p){\n  const r = Array(a.length+b.length-1).fill(0);\n  for(let i=0;i<a.length;i++) for(let j=0;j<b.length;j++){\n    r[i+j] = mod(r[i+j] + a[i]*b[j], p);\n  }\n  return polyTrim(r);\n}\nfunction modInv(a,p){ a = mod(a,p); for(let k=1;k<p;k++) if((a*k)%p===1) return k; return 1; }\nfunction polyDivMod(a,b,p){\n  a = a.slice(); b = polyTrim(b);\n  const db = b.length-1;\n  if(db<0) throw 'div by 0';\n  const lead = b[db]; const invLead = modInv(lead,p);\n  const q = Array(Math.max(0,a.length-db)).fill(0);\n  for(let i=a.length-1; i>=db; i--){\n    if(a[i]===0) continue;\n    const c = mod(a[i]*invLead, p);\n    q[i-db] = c;\n    for(let j=0;j<=db;j++){\n      a[i-db+j] = mod(a[i-db+j] - c*b[j], p);\n    }\n  }\n  return { q: polyTrim(q), r: polyTrim(a.slice(0,db)) };\n}\nfunction polyMod(a,b,p){ return polyDivMod(a,b,p).r; }\nfunction polyGcd(a,b,p){\n  a = polyTrim(a); b = polyTrim(b);\n  while(!(b.length===1 && b[0]===0)){\n    const r = polyMod(a,b,p);\n    a = b; b = r;\n  }\n  // normalize to monic\n  if(a.length>0){\n    const lead = a[a.length-1];\n    const inv = modInv(lead,p);\n    a = a.map(c=>mod(c*inv,p));\n  }\n  return a;\n}\nfunction polyEq(a,b){\n  a = polyTrim(a); b = polyTrim(b);\n  if(a.length!==b.length) return false;\n  for(let i=0;i<a.length;i++) if(a[i]!==b[i]) return false;\n  return true;\n}\nfunction polyIsZero(a){ a=polyTrim(a); return a.length===1 && a[0]===0; }\nfunction polyIsOne(a){ a=polyTrim(a); return a.length===1 && a[0]===1; }\n/* pretty print polynomial over F_p, variable x */\nfunction polyStr(a, v='x'){\n  a = polyTrim(a);\n  if(a.length===1 && a[0]===0) return '0';\n  const parts = [];\n  for(let i=a.length-1;i>=0;i--){\n    const c = a[i]; if(c===0) continue;\n    let s = '';\n    if(i===0) s = `${c}`;\n    else {\n      const cs = c===1 ? '' : `${c}`;\n      const vs = i===1 ? v : `${v}^${i}`;\n      s = cs+vs;\n    }\n    parts.push(s);\n  }\n  return parts.join(' + ');\n}\n/* evaluate poly at x in F_p */\nfunction polyEval(a,x,p){\n  let r = 0;\n  for(let i=a.length-1;i>=0;i--) r = mod(r*x + a[i], p);\n  return r;\n}\n/* partial derivative (single variable) */\nfunction polyDeriv(a,p){\n  if(a.length<=1) return [0];\n  const r = Array(a.length-1).fill(0);\n  for(let i=1;i<a.length;i++) r[i-1] = mod(i*a[i], p);\n  return polyTrim(r);\n}\n/* monic factor enumeration: all monic polys of degree < d over F_p (small only) */\nfunction allMonicPolysUpToDeg(d,p){\n  const out = [[0]]; // zero poly\n  // all polys of degree 0..d-1 (not monic), useful for generators\n  function rec(i, cur){\n    if(i===d){ out.push(cur.slice()); return; }\n    for(let c=0;c<p;c++){ cur.push(c); rec(i+1,cur); cur.pop(); }\n  }\n  rec(0, []);\n  // dedupe (poly [0,0,..] trimmed)\n  const seen = new Set(); const uniq = [];\n  for(const a of out){\n    const t = polyTrim(a); const k = t.join(',');\n    if(!seen.has(k)){ seen.add(k); uniq.push(t); }\n  }\n  return uniq;\n}",
-  "hero": "<section class=\"hero\">\n  <h1>Commutative algebra, from primes to dimension</h1>\n  <p class=\"sub\">Rings, their ideals, and the geometry hiding inside them. A working tour through the six things you actually use: spectra, modules, localization, flatness, Nakayama, and Krull dimension.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Commutative algebra</h1>\n  <p class=\"sub\">In a commutative ring we can add and multiply, but not always divide. The whole numbers are such a ring, and so are the functions on a curve. The same theorems hold for both, so each question about numbers has a picture, and each picture has a calculation.</p>\n</section>",
   "sections": [
     {
       "id": "ideals",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"ideals\">\n<h2>1. Ideals, primes, and the spectrum</h2>\n<p>Every ring in sight is commutative with $1$. A prime ideal $\\mathfrak{p}\\subset A$ is one where $A/\\mathfrak{p}$ is an integral domain; maximal if $A/\\mathfrak{p}$ is a field. The <strong>spectrum</strong></p>\n<p style=\"text-align:center\">$\\Spec(A) = \\{\\mathfrak{p}\\subset A : \\mathfrak{p}\\text{ prime}\\}$</p>\n<p>is a topological space with closed sets $V(I)=\\{\\mathfrak{p}:I\\subseteq\\mathfrak{p}\\}$. Two pictures to keep side by side:</p>\n<p><span class=\"pill\">arithmetic</span> $\\Spec(\\mathbb{Z})$ is the primes $(2),(3),(5),\\dots$ plus a generic point $(0)$. Each closed point is a \"residue $\\mathbb{F}_p$\".</p>\n<p><span class=\"pill\">geometric</span> $\\Spec(k[x,y])$ has closed points $(x-a,y-b)$ (the actual points of $\\mathbb{A}^2_k$), height-1 primes $(f)$ for irreducible $f$ (curves), and the generic point $(0)$.</p>\n<p>Ideals are the fundamental subobjects. Below, the Hasse diagram of ideals for small rings. Primes are the ones sitting \"below\" chain tops in a very particular sense — geometrically, closed irreducible subsets.</p>\n\n"
+          "html": "<section id=\"ideals\">\n<h2>1. Ideals and quotients</h2>\n<p>All rings on this page are commutative with $1$, and $K$ is a field. A homomorphism sends $1$ to $1$.</p>\n<p>In the ring $\\mathbb Z/n$ we calculate modulo $n$. We can make the ring smaller again: from $\\mathbb Z/12$ we can go to $\\mathbb Z/4$, because a number modulo $12$ has a definite remainder modulo $4$. The elements that become $0$ are $0,4,8$. Which sets of elements can become $0$?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "commutative-algebra-ideal-lattice",
+          "slug": "ring-planes",
           "params": {
             "widgetId": "w-lat",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-lat\">\n  <div class=\"hd\"><div class=\"ttl\">Ideal lattice explorer</div><div class=\"hint\">click any node to see its data</div></div>\n  <div class=\"row\">\n    <label for=\"lat-ring\">ring:</label>\n    <select id=\"lat-ring\">\n      <option value=\"Z/12\">ℤ/12ℤ</option>\n      <option value=\"Z/30\">ℤ/30ℤ</option>\n      <option value=\"Z/36\">ℤ/36ℤ</option>\n      <option value=\"Z/8\">ℤ/8ℤ</option>\n      <option value=\"F2x/x3+x+1\">𝔽₂[x]/(x³+x+1)</option>\n      <option value=\"F2x/x2+x\">𝔽₂[x]/(x²+x)</option>\n      <option value=\"F3x/x2+1\">𝔽₃[x]/(x²+1)</option>\n      <option value=\"F2x/x3\">𝔽₂[x]/(x³)</option>\n    </select>\n    <span class=\"small\">\n      <span style=\"color:var(--pink)\">■</span> maximal ·\n      <span style=\"color:var(--yellow)\">■</span> prime ·\n      <span style=\"color:var(--blue)\">■</span> primary ·\n      <span style=\"color:var(--violet)\">■</span> radical ·\n      <span style=\"color:var(--mute)\">■</span> other\n    </span>\n  </div>\n  <div style=\"display:grid;grid-template-columns:1fr 260px;gap:1rem;align-items:start\">\n    <svg id=\"lat-svg\" viewBox=\"0 0 560 420\" width=\"100%\" style=\"max-width:560px\"><title>Ideal lattice explorer</title></svg>\n    <div>\n      <div class=\"readout\" id=\"lat-info\" style=\"min-height:8em\"></div>\n    </div>\n  </div>\n</div>",
-            "bodyScript": "<script>\n/* =============================== SECTION 1: ideal lattice =============================== */\n(function(){\n  const svg = $('#lat-svg'), pick = $('#lat-ring'), info = $('#lat-info');\n\n  /* build lattice data from ring spec */\n  function buildZn(n){\n    const divs = divisors(n);\n    // ideal (d) corresponds to d | n; (d)=(e) iff d=e up to unit, here d is the generator\n    // lattice: (d1) subseteq (d2) iff d2 | d1\n    const primes = new Set(factorizeInt(n).map(([p])=>p));\n    const nodes = divs.map(d=>{\n      const quot = n/d; // |R/I| = d? No: ideal (d) in Z/n has size n/d so |R/(d)| = d\n      // actually: (d) as subset of Z/n equals dZ/nZ, which has n/d elements; quotient has d elements\n      const quotSize = d;\n      // Is (d) prime in Z/n? Iff Z/n / (d) = Z/d is a domain, iff d is prime or d=1? d=1 gives (1)=R, not prime.\n      // Actually quotient Z/n /(d) as a group is Z/d if d | n. Is it a domain? It's Z/d, which is a domain iff d=0 or d prime. d ranges in divisors of n, so d>=1.\n      // So prime iff d is prime. Maximal iff Z/d is a field iff d prime. So prime=maximal here (Artinian).\n      const isPrime = primes.has(d);\n      const isMaximal = isPrime;\n      // primary: (d) primary iff quotient has only one associated prime; in Z/n, (d) primary iff d is a prime power\n      const isPrimePower = (d>1) && factorizeInt(d).length===1;\n      const isPrimary = isPrimePower;\n      // radical of (d) in Z/n: rad = product of distinct primes dividing d (intersected with the primes of n)\n      let rad = 1;\n      for(const [p] of factorizeInt(d)) rad *= p;\n      // but rad in Z/n means smallest d' | n with same prime support as d:\n      let radGen = rad;\n      // if d=1 -> rad = n (the full ideal? No, rad of (1) in Z/n... (1)=unit ideal so rad=(1))\n      if(d===1) radGen = 1;\n      else {\n        // adjust: radGen should divide n\n        while(n%radGen!==0) radGen++;\n      }\n      const isRadical = (d===radGen);\n      return {\n        id: `d${d}`,\n        label: d===1 ? '(1)=R' : (d===n ? `(${d})=(0)` : `(${d})`),\n        gen: d,\n        quotSize,\n        isPrime, isMaximal, isPrimary, isRadical,\n        info: (()=>{\n          const lines = [];\n          lines.push(`ideal (${d}) in ℤ/${n}`);\n          lines.push(`quotient R/I ≅ ℤ/${d}`);\n          lines.push(`|R/I| = ${d}`);\n          if(d===1) lines.push('this is the unit ideal');\n          if(d===n) lines.push('this is the zero ideal');\n          const tags = [];\n          if(isMaximal) tags.push('maximal');\n          else if(isPrime) tags.push('prime');\n          if(isPrimary && !isPrime) tags.push('primary');\n          if(isRadical) tags.push('radical');\n          if(tags.length) lines.push('type: ' + tags.join(', '));\n          return lines.join('\\n');\n        })(),\n      };\n    });\n    // edges: (d1) directly contains (d2) means d2 is a multiple of d1 and d2/d1 is prime\n    const edges = [];\n    for(const a of nodes) for(const b of nodes){\n      if(a.gen!==b.gen && b.gen%a.gen===0){\n        const q = b.gen/a.gen;\n        if(isPrime(q)){\n          // a ⊇ b (bigger ideal contains smaller)\n          edges.push([b.id, a.id]); // draw from smaller (lower) to bigger (upper)\n        }\n      }\n    }\n    return { nodes, edges, title:`ℤ/${n}ℤ`, orderBy:'gen' };\n  }\n\n  function buildPolyQuot(p, f, fDisplay){\n    // ring R = F_p[x] / (f). Ideals correspond to monic divisors g | f.\n    // enumerate all monic divisors of f by trying all monic polys of degree 0..deg f\n    const d = f.length-1;\n    if(d>4){ return null; }\n    // enumerate all monic polys of degree 1..d, and check divides f\n    const divs = [];\n    // divisor (1) i.e. the unit ideal: generator 1\n    divs.push([1]);\n    for(let dg=1; dg<=d; dg++){\n      // iterate over leading-coeff-1 polys of degree dg\n      const coefs = Array(dg).fill(0);\n      function rec(i){\n        if(i===dg){\n          const g = coefs.concat([1]); // leading 1\n          const {q,r} = polyDivMod(f, g, p);\n          if(polyIsZero(r)){\n            divs.push(polyTrim(g));\n          }\n          return;\n        }\n        for(let c=0;c<p;c++){ coefs[i]=c; rec(i+1); }\n      }\n      rec(0);\n    }\n    // dedupe\n    const seen = new Set();\n    const divs2 = [];\n    for(const g of divs){\n      const k = g.join(',');\n      if(!seen.has(k)){ seen.add(k); divs2.push(g); }\n    }\n    // For each divisor g, the ideal (g) in R satisfies (g) ⊇ (h) iff g | h\n    // primes of R are (g) for g monic irreducible factor of f\n    // need to factor f into irreducibles to identify primes\n    // factorization: try all monic polys of degree 1..d/2 and see if divides\n    function factorIrreducible(a){\n      // returns list of [irred factor, multiplicity]\n      const out = [];\n      const da = a.length-1;\n      let cur = a.slice();\n      for(let dg=1; dg<=da; dg++){\n        // iterate monics of degree dg\n        let found = true;\n        while(found){\n          found = false;\n          const coefs = Array(dg).fill(0);\n          let chosen = null;\n          function rec(i){\n            if(chosen) return;\n            if(i===dg){\n              const g = coefs.concat([1]);\n              const {q,r} = polyDivMod(cur, g, p);\n              if(polyIsZero(r) && g.length-1===dg){\n                // check g is irreducible: no divisor of degree 1..dg/2\n                let irr = true;\n                if(dg>1){\n                  for(let dgg=1; dgg<=dg/2 && irr; dgg++){\n                    const coefs2 = Array(dgg).fill(0);\n                    function rec2(j){\n                      if(!irr) return;\n                      if(j===dgg){\n                        const h = coefs2.concat([1]);\n                        const {r:rr2} = polyDivMod(g, h, p);\n                        if(polyIsZero(rr2)) irr = false;\n                        return;\n                      }\n                      for(let c=0;c<p;c++){ coefs2[j]=c; rec2(j+1); }\n                    }\n                    rec2(0);\n                  }\n                }\n                if(irr) chosen = g;\n              }\n              return;\n            }\n            for(let c=0;c<p;c++){ coefs[i]=c; rec(i+1); }\n          }\n          rec(0);\n          if(chosen){\n            const {q} = polyDivMod(cur, chosen, p);\n            cur = q;\n            // add to out\n            const existing = out.find(e=>polyEq(e[0], chosen));\n            if(existing) existing[1]++;\n            else out.push([chosen, 1]);\n            found = true;\n            if(cur.length-1 < dg) break;\n          }\n        }\n      }\n      return out;\n    }\n    const fFact = factorIrreducible(f);\n\n    function isPrimeIdeal(g){\n      // (g) prime iff g is irreducible (in R = F_p[x]/(f), ideal (g) where g | f)\n      // (g) ≠ R requires g != unit\n      if(g.length===1 && g[0]===1) return false;\n      if(g.length-1===0) return false;\n      // g is irreducible iff no divisor of degree 1..deg(g)/2\n      const dg = g.length-1;\n      for(let dgg=1; dgg<=dg/2; dgg++){\n        const coefs = Array(dgg).fill(0);\n        let flag = false;\n        function rec(j){\n          if(flag) return;\n          if(j===dgg){\n            const h = coefs.concat([1]);\n            const {r:rr} = polyDivMod(g, h, p);\n            if(polyIsZero(rr) && g.length-1 > dgg) flag = true;\n            return;\n          }\n          for(let c=0;c<p;c++){ coefs[j]=c; rec(j+1); }\n        }\n        rec(0);\n        if(flag) return false;\n      }\n      return true;\n    }\n\n    function isPrimaryIdeal(g){\n      // in R = F_p[x]/(f), (g) primary iff g is a power of an irreducible\n      // meaning g = q^k for some irreducible q\n      if(g.length===1 && g[0]===1) return false;\n      if(g.length-1===0) return false;\n      // factor g\n      const gf = factorIrreducible(g);\n      return gf.length===1;\n    }\n\n    function radicalOf(g){\n      // radical in R: product of distinct irreducible factors, intersected with structure.\n      // Here rad((g)) = (square-free part of g, reduced mod f)\n      // But in R = F_p[x]/(f), we only consider g | f, so factors are among factors of f.\n      if(g.length===1 && g[0]===1) return [1];\n      const gf = factorIrreducible(g);\n      let r = [1];\n      for(const [q] of gf) r = polyMul(r, q, p);\n      // reduce mod f just in case (though r | f)\n      return polyMod(r, f, p);\n    }\n\n    const nodes = divs2.map(g=>{\n      const isPr = isPrimeIdeal(g);\n      // maximal iff quotient is a field; R/(g) as F_p[x]/(g)... but R = F_p[x]/(f), so R/(g) = F_p[x]/(g) when g|f\n      // R/(g) field iff g irreducible. So maximal iff prime (true in this Artinian quotient).\n      const isMax = isPr;\n      const isPrimary = isPrimaryIdeal(g);\n      const rad = radicalOf(g);\n      const isRad = polyEq(rad, g);\n      const isUnit = g.length===1 && g[0]===1;\n      const isZero = polyEq(g, f);\n      const label = isUnit ? '(1)=R' : (isZero ? `(${polyStr(g)})=(0)` : `(${polyStr(g)})`);\n      const qStr = isUnit ? '0' : (isZero ? `${fDisplay}` : `${fDisplay}/(${polyStr(g)})`);\n      const lines = [];\n      lines.push(`ideal (${polyStr(g)}) in R`);\n      lines.push(`R/I = 𝔽${p===2?'₂':p===3?'₃':p===5?'₅':p}[x] mod (${polyStr(g)})`);\n      const qDeg = g.length-1;\n      if(!isUnit) lines.push(`|R/I| = ${p}^${qDeg}`);\n      const tags = [];\n      if(isMax) tags.push('maximal');\n      else if(isPr) tags.push('prime');\n      if(isPrimary && !isPr) tags.push('primary');\n      if(isRad) tags.push('radical');\n      if(tags.length) lines.push('type: '+tags.join(', '));\n      return {\n        id: 'g'+g.join('_'),\n        label, gen: g,\n        isPrime: isPr, isMaximal: isMax, isPrimary, isRadical: isRad,\n        deg: qDeg,\n        info: lines.join('\\n'),\n      };\n    });\n\n    // edges: (g1) contains (g2) iff g1 | g2 (smaller degree bigger ideal)\n    const edges = [];\n    for(const a of nodes) for(const b of nodes){\n      if(a.id===b.id) continue;\n      // a.gen divides b.gen AND b.gen/a.gen is irreducible\n      const {q,r} = polyDivMod(b.gen, a.gen, p);\n      if(polyIsZero(r)){\n        // check q is irreducible of positive degree\n        if(q.length-1>=1 && isPrimeIdeal(q)){\n          edges.push([b.id, a.id]);\n        }\n      }\n    }\n\n    return { nodes, edges, title: `𝔽${p===2?'₂':p===3?'₃':p}[x]/(${fDisplay})`, orderBy:'deg' };\n  }\n\n  const PRESETS = {\n    'Z/12': ()=>buildZn(12),\n    'Z/30': ()=>buildZn(30),\n    'Z/36': ()=>buildZn(36),\n    'Z/8':  ()=>buildZn(8),\n    'F2x/x3+x+1': ()=>buildPolyQuot(2, [1,1,0,1], 'x³+x+1'),\n    'F2x/x2+x':   ()=>buildPolyQuot(2, [0,1,1],   'x²+x'),\n    'F3x/x2+1':   ()=>buildPolyQuot(3, [1,0,1],   'x²+1'),\n    'F2x/x3':     ()=>buildPolyQuot(2, [0,0,0,1], 'x³'),\n  };\n\n  let selectedId = null;\n\n  function render(){\n    const data = PRESETS[pick.value]();\n    if(!data){ info.textContent = 'unavailable'; return; }\n    // compute layout by rank (number of prime factors of generator / degree)\n    // group nodes by \"level\" = number of primes in generator (with multiplicity)\n    // for Z/n: level = total prime exponent of (n/d) meaning height from bottom\n    // simpler: topo rank from bottom\n    const { nodes, edges, title } = data;\n    const idMap = {};\n    nodes.forEach(n=>idMap[n.id]=n);\n    // compute rank: longest chain from a bottom node (no outgoing edge in 'contained-in' direction)\n    // edges are [lower, upper] meaning lower ⊂ upper\n    const children = {}, parents = {};\n    nodes.forEach(n=>{ children[n.id]=[]; parents[n.id]=[]; });\n    edges.forEach(([lo,up])=>{\n      children[lo].push(up); parents[up].push(lo);\n    });\n    const rank = {};\n    function getRank(id){\n      if(rank[id]!==undefined) return rank[id];\n      if(parents[id].length===0){ rank[id]=0; return 0; }\n      const r = 1 + Math.max(...parents[id].map(getRank));\n      rank[id] = r; return r;\n    }\n    nodes.forEach(n=>getRank(n.id));\n    const maxRank = Math.max(...nodes.map(n=>rank[n.id]));\n    const layers = {};\n    nodes.forEach(n=>{\n      const r = rank[n.id];\n      (layers[r]=layers[r]||[]).push(n);\n    });\n    // layout\n    svg.innerHTML = '';\n    const W=560, H=420;\n    const padT=40, padB=30;\n    // draw title\n    const t = SVG('text',{x:W/2,y:24,'text-anchor':'middle','font-size':15,fill:'var(--ink)','font-weight':600});\n    t.textContent = title;\n    svg.appendChild(t);\n    // position\n    const pos = {};\n    const nLayers = maxRank+1;\n    const yStep = (H-padT-padB) / Math.max(nLayers-1, 1);\n    for(let r=0;r<=maxRank;r++){\n      const layer = layers[r] || [];\n      const count = layer.length;\n      layer.sort((a,b)=>{\n        // sort by generator for stable order\n        const ga = typeof a.gen==='number' ? a.gen : a.gen.join(',');\n        const gb = typeof b.gen==='number' ? b.gen : b.gen.join(',');\n        return ga<gb?-1:ga>gb?1:0;\n      });\n      layer.forEach((n,i)=>{\n        const x = (W/(count+1))*(i+1);\n        // bottom = zero ideal (high rank), top = unit (rank 0)\n        const y = padT + r*yStep;\n        pos[n.id] = [x,y];\n      });\n    }\n    // edges\n    for(const [lo,up] of edges){\n      const [x1,y1]=pos[lo], [x2,y2]=pos[up];\n      svg.appendChild(SVG('line',{x1,y1,x2,y2,stroke:'var(--line)','stroke-width':1.2}));\n    }\n    // nodes\n    for(const n of nodes){\n      const [x,y]=pos[n.id];\n      let fill = 'color-mix(in srgb, var(--mute) 45%, var(--panel))';\n      if(n.isMaximal) fill = 'var(--pink)';\n      else if(n.isPrime) fill = 'var(--yellow)';\n      else if(n.isPrimary) fill = 'var(--blue)';\n      else if(n.isRadical) fill = 'var(--violet)';\n      const g = SVG('g',{});\n      g.style.cursor='pointer';\n      const isSel = selectedId===n.id;\n      const c = SVG('circle',{cx:x,cy:y,r:isSel?10:7,fill,stroke:isSel?'var(--ink)':'#111','stroke-width':isSel?2:1});\n      const lab = SVG('text',{x:x+12,y:y+4,'font-size':12,fill:'var(--ink)'});\n      lab.textContent = n.label;\n      g.appendChild(c); g.appendChild(lab);\n      g.addEventListener('click',()=>{ selectedId=n.id; render(); });\n      svg.appendChild(g);\n    }\n    // info\n    const sel = nodes.find(n=>n.id===selectedId) || nodes[0];\n    info.textContent = sel.info;\n  }\n\n  pick.addEventListener('change',()=>{ selectedId=null; render(); });\n  render();\n})();\n</script>"
+            "title": "The ideals of a finite ring",
+            "hint": "click a box to divide by this ideal",
+            "figure": "lattice",
+            "controls": "<div class=\"row\"><label for=\"la-n\">$n$</label><input id=\"la-n\" type=\"range\" min=\"2\" max=\"36\" step=\"1\" value=\"18\" aria-label=\"The number n\"><span id=\"la-n-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n<p class=\"small\">In $\\mathbb{Z}/n$, the ideals correspond to divisors of $n$: $(d)$ for $d|n$. The prime ideals are $(p)$ for primes $p|n$, and in $\\mathbb{Z}/n$ every prime is maximal (Artinian). The nilradical $\\mathrm{Nil}(A)=\\bigcap\\mathfrak{p}$ is the intersection of all primes.</p>\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>Such a set is closed under addition. And if $x$ becomes $0$, then each multiple of $x$ becomes $0$ too.</p>\n<div class=\"ok\"><strong>Definition.</strong> An <strong>ideal</strong> of a ring $A$ is a subset $I$ with $0\\in I$, with $x+y\\in I$ for all $x,y\\in I$, and with $ax\\in I$ for all $a\\in A$, $x\\in I$. The <strong>quotient ring</strong> $A/I$ has the classes $a+I$ as elements, and we calculate with representatives.</div>\n<p>The ideal generated by $x_1,\\dots,x_r$ is $(x_1,\\dots,x_r)=\\{a_1x_1+\\dots+a_rx_r\\}$. An ideal with one generator is a <strong>principal ideal</strong>. In $\\mathbb Z$ every ideal is principal. In $K[x,y]$ the ideal $(x,y)$ of all polynomials without a constant term is not: a generator would divide both $x$ and $y$, so it would be a constant.</p>\n<p>The kernel of a homomorphism $A\\to B$ is an ideal $I$, and the image is isomorphic to $A/I$. So the ideals are exactly the sets that can become $0$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> The ideals of $A/I$ correspond to the ideals $J$ of $A$ with $I\\subseteq J$, and $(A/I)/(J/I)\\cong A/J$.</div>\n<p><strong>Example.</strong> The ideals of $\\mathbb Z/n$ correspond to the ideals $(d)$ of $\\mathbb Z$ that contain $n$, that is, to the divisors $d$ of $n$. A larger number gives a smaller ideal: $(4)\\subset(2)$.</p>\n<p>For two ideals $I$ and $J$ the sum $I+J$ and the intersection $I\\cap J$ are ideals. The product $IJ$ is the ideal generated by all $xy$ with $x\\in I$, $y\\in J$, and $IJ\\subseteq I\\cap J$. In $\\mathbb Z$ these are $(\\gcd)$, $(\\operatorname{lcm})$ and the ideal of the product.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "ideals-quotients-ca",
+          "html": "<div class=\"quiz\" data-concept=\"ideals-quotients-ca\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -38,16 +60,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n\n"
-        },
-        {
-          "type": "quiz",
-          "concept": "ideals-quotients-ca",
-          "html": "<div class=\"quiz\" data-concept=\"ideals-quotients-ca\"></div>"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -56,20 +73,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"primes-max\">\n<h2>2. Prime vs maximal ideals</h2>\n<p>Two distinguished classes of ideals carry almost all the geometric information. An ideal $\\mathfrak{p}\\subsetneq A$ is <strong>prime</strong> when $A/\\mathfrak{p}$ is an integral domain; <strong>maximal</strong> when $A/\\mathfrak{p}$ is a field. Every maximal ideal is prime (fields are domains), but not vice-versa.</p>\n<div class=\"note\"><strong>Dimension-zero rings.</strong> $A$ is Artinian iff every prime is maximal. Example: $\\mathbb{Z}/n$, $k[x]/(f)$, any finite ring. Contrast with $\\mathbb{Z}$ or $k[x]$ where $(0)$ is prime but not maximal — the generic point.</div>\n<p>Three worked examples to keep next to each other, in increasing dimension:</p>\n<p><span class=\"pill\">$\\mathbb{Z}$, dim 1</span> Primes: $(0)$ (generic, height 0) and $(p)$ for $p$ prime (maximal, height 1). Maximals exactly = $\\{(p)\\}$.</p>\n<p><span class=\"pill\">$\\mathbb{R}[x]$, dim 1</span> Primes: $(0)$ (height 0); $(x-a)$ for $a\\in\\mathbb{R}$ and $(x^2+bx+c)$ with negative discriminant (height 1 maximals with residue field $\\mathbb{R}$ or $\\mathbb{C}$). All height-$1$ primes are maximal.</p>\n<p><span class=\"pill\">$k[x,y]$, dim 2</span> Three tiers: $(0)$ at height $0$; $(f)$ for $f$ irreducible at height $1$ (curves — prime but <em>not</em> maximal); $(x-a,y-b)$ at height $2$ (points — the maximals, by Hilbert's Nullstellensatz when $k=\\overline k$).</p>\n\n"
+          "html": "<section id=\"primes-max\">\n<h2>2. Prime and maximal ideals</h2>\n<p>Take a polynomial $f=x^2+bx+c$ over the field $\\mathbb F_3$ with three elements. The ring $\\mathbb F_3[x]/(f)$ has nine elements $a_0+a_1x$, and we calculate with the rule $x^2=-bx-c$. For which $f$ can we divide in this ring?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "commutative-algebra-prime-vs-maximal",
+          "slug": "ring-planes",
           "params": {
             "widgetId": "w-pm",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-pm\">\n  <div class=\"hd\"><div class=\"ttl\">Prime-vs-maximal explorer</div><div class=\"hint\">click a point in Spec to see its status</div></div>\n  <div class=\"row\">\n    <label for=\"pm-ring\">ring:</label>\n    <select id=\"pm-ring\">\n      <option value=\"Z\">ℤ</option>\n      <option value=\"Rx\">ℝ[x]</option>\n      <option value=\"Cx\">ℂ[x]</option>\n      <option value=\"kxy\">k[x,y] (k algebraically closed)</option>\n      <option value=\"Z12\">ℤ/12</option>\n    </select>\n    <span class=\"small\">\n      <span style=\"color:var(--pink)\">■</span> maximal ·\n      <span style=\"color:var(--yellow)\">■</span> non-maximal prime ·\n      <span style=\"color:var(--violet)\">■</span> generic\n    </span>\n  </div>\n  <div style=\"display:grid;grid-template-columns:1fr 280px;gap:1rem;align-items:start\">\n    <svg id=\"pm-svg\" viewBox=\"0 0 480 300\" width=\"100%\" style=\"max-width:480px\"><title>Prime vs maximal explorer</title></svg>\n    <div class=\"readout\" id=\"pm-info\" style=\"min-height:9em\"></div>\n  </div>\n</div>",
-            "bodyScript": "<script>\n/* =============================== SECTION 2: prime vs maximal explorer =============================== */\n(function(){\n  const DATA = {\n    'Z': {\n      title:'Spec(ℤ)  —  dim 1',\n      primes:[\n        {id:'0', label:'(0)', kind:'generic', pos:[240,150], desc:'generic point · residue field ℚ · height 0\\nclosure = entire Spec'},\n        {id:'2', label:'(2)', kind:'max', pos:[80,80], desc:'maximal · residue field 𝔽₂ · height 1'},\n        {id:'3', label:'(3)', kind:'max', pos:[160,60], desc:'maximal · residue field 𝔽₃ · height 1'},\n        {id:'5', label:'(5)', kind:'max', pos:[240,50], desc:'maximal · residue field 𝔽₅ · height 1'},\n        {id:'7', label:'(7)', kind:'max', pos:[320,60], desc:'maximal · residue field 𝔽₇ · height 1'},\n        {id:'p', label:'(p)…', kind:'max', pos:[400,80], desc:'∞ more closed points, one per prime'}\n      ]\n    },\n    'Rx': {\n      title:'Spec(ℝ[x])  —  dim 1',\n      primes:[\n        {id:'0', label:'(0)', kind:'generic', pos:[240,150], desc:'generic · residue field ℝ(x) · height 0'},\n        {id:'x', label:'(x)', kind:'max', pos:[80,80], desc:'maximal · residue field ℝ · height 1 · point x=0'},\n        {id:'x1', label:'(x−1)', kind:'max', pos:[160,60], desc:'maximal · residue field ℝ · point x=1'},\n        {id:'x2+1', label:'(x²+1)', kind:'max', pos:[280,55], desc:'maximal · residue field ℂ · no real root'},\n        {id:'xab', label:'(x²+bx+c)', kind:'max', pos:[400,80], desc:'max when Δ<0 · residue ℂ'}\n      ]\n    },\n    'Cx': {\n      title:'Spec(ℂ[x])  —  dim 1',\n      primes:[\n        {id:'0', label:'(0)', kind:'generic', pos:[240,150], desc:'generic · residue ℂ(x) · height 0'},\n        {id:'x', label:'(x)', kind:'max', pos:[80,80], desc:'maximal · residue ℂ · point 0'},\n        {id:'x1', label:'(x−1)', kind:'max', pos:[160,60], desc:'maximal · residue ℂ · point 1'},\n        {id:'xi', label:'(x−i)', kind:'max', pos:[280,55], desc:'maximal · residue ℂ · point i'},\n        {id:'xa', label:'(x−a)', kind:'max', pos:[400,80], desc:'∞ more maximals, one per a∈ℂ'}\n      ]\n    },\n    'kxy': {\n      title:'Spec(k[x,y])  —  dim 2',\n      primes:[\n        {id:'0', label:'(0)', kind:'generic', pos:[240,240], desc:'generic of 𝔸² · height 0 · residue k(x,y)'},\n        {id:'x', label:'(x)', kind:'prime', pos:[90,150], desc:'prime, height 1 · curve (y-axis) · residue k(y) · NOT maximal'},\n        {id:'f', label:'(f) irr.', kind:'prime', pos:[240,150], desc:'prime, height 1 · irreducible curve · residue k(V(f)) · NOT maximal'},\n        {id:'xy', label:'(y−x²)', kind:'prime', pos:[390,150], desc:'prime, height 1 · parabola · residue field k(parabola)'},\n        {id:'00', label:'(x,y)', kind:'max', pos:[130,60], desc:'maximal, height 2 · residue field k · point (0,0)'},\n        {id:'ab', label:'(x−a,y−b)', kind:'max', pos:[330,60], desc:'maximal, height 2 · residue k · point (a,b) · Nullstellensatz'}\n      ]\n    },\n    'Z12': {\n      title:'Spec(ℤ/12)  —  dim 0',\n      primes:[\n        {id:'2', label:'(2)', kind:'max', pos:[160,120], desc:'maximal = prime (Artinian) · residue 𝔽₂'},\n        {id:'3', label:'(3)', kind:'max', pos:[320,120], desc:'maximal = prime (Artinian) · residue 𝔽₃'}\n      ]\n    }\n  };\n  const pick = $('#pm-ring'), svg = $('#pm-svg'), info = $('#pm-info');\n  let sel = null;\n  function colorOf(k){\n    if(k==='max') return 'var(--pink)';\n    if(k==='prime') return 'var(--yellow)';\n    return 'var(--violet)';\n  }\n  function draw(){\n    const R = DATA[pick.value];\n    svg.innerHTML = '';\n    const t = SVG('text',{x:240,y:22,'text-anchor':'middle','font-size':15,fill:'var(--ink)','font-weight':600});\n    t.textContent = R.title; svg.appendChild(t);\n    for(const p of R.primes){\n      const g = SVG('g'); g.style.cursor='pointer';\n      const is = sel===p.id;\n      const r = p.kind==='generic' ? 10 : (p.kind==='max' ? 7 : 8);\n      const c = SVG('circle',{cx:p.pos[0],cy:p.pos[1],r: is?r+3:r, fill:colorOf(p.kind), stroke:is?'var(--ink)':'#111','stroke-width':is?2:1});\n      const lab = SVG('text',{x:p.pos[0]+14,y:p.pos[1]+5,'font-size':12,fill:'var(--ink)'});\n      lab.textContent = p.label;\n      g.appendChild(c); g.appendChild(lab);\n      g.addEventListener('click', ()=>{ sel = p.id; draw(); });\n      svg.appendChild(g);\n    }\n    const cur = R.primes.find(p=>p.id===sel) || R.primes[0];\n    info.textContent = `${cur.label}\\n${cur.desc}`;\n  }\n  pick.addEventListener('change', ()=>{ sel=null; draw(); });\n  draw();\n})();\n</script>"
+            "title": "Products that are zero",
+            "hint": "choose the polynomial $x^2+bx+c$ over $\\mathbb F_3$",
+            "figure": "products",
+            "controls": "<div class=\"row\"><label for=\"po-u\">$b$</label><input id=\"po-u\" type=\"range\" min=\"0\" max=\"2\" step=\"1\" value=\"0\" aria-label=\"The coefficient b\"><span id=\"po-u-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"po-v\">$c$</label><input id=\"po-v\" type=\"range\" min=\"0\" max=\"2\" step=\"1\" value=\"2\" aria-label=\"The coefficient c\"><span id=\"po-v-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n<p class=\"small\">For a Noetherian ring, $\\dim A = 0 \\iff A$ is Artinian $\\iff$ every prime is maximal. As dimension grows, the gap between \"prime\" and \"maximal\" widens into an entire lattice of heights.</p>\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Definition.</strong> An element $z\\ne0$ is a <strong>zero divisor</strong> if $zw=0$ for some $w\\ne0$. A ring $A\\ne0$ without zero divisors is an <strong>integral domain</strong>. Let $I\\ne A$ be an ideal. $I$ is <strong>prime</strong> if $A/I$ is an integral domain. $I$ is <strong>maximal</strong> if $A/I$ is a field.</div>\n<p>In terms of elements: $I$ is prime if $ab\\in I$ implies $a\\in I$ or $b\\in I$. And $I$ is maximal if there is no ideal strictly between $I$ and $A$, because a ring is a field exactly if it has only the two ideals $0$ and $A\\ne0$.</p>\n<p>A field has no zero divisors, so every maximal ideal is prime. By Zorn's lemma every ideal $I\\ne A$ lies in a maximal ideal.</p>\n<div class=\"ok\"><strong>Theorem.</strong> A finite integral domain is a field. So in a finite ring every prime ideal is maximal.</div>\n<p><strong>Proof.</strong> Let $z\\ne0$. If $za=zb$, then $z(a-b)=0$, so $a=b$. Multiplication by $z$ is injective on a finite set, so it is surjective, and some $w$ has $zw=1$. $\\square$</p>\n<p>In infinite rings there can be prime ideals that are not maximal:</p>\n<table class=\"plain small\" style=\"max-width:480px\">\n<thead><tr><th>Ring</th><th>Prime, not maximal</th><th>Maximal</th></tr></thead>\n<tbody>\n<tr><th>$\\mathbb Z$</th><td>$(0)$</td><td>$(p)$ for a prime number $p$</td></tr>\n<tr><th>$\\mathbb R[x]$</th><td>$(0)$</td><td>$(x-a)$, and $(x^2+bx+c)$ without real roots</td></tr>\n<tr><th>$\\mathbb C[x,y]$</th><td>$(0)$, and $(f)$ for irreducible $f$</td><td>$(x-a,\\,y-b)$</td></tr>\n</tbody></table>\n<p>In the last row the maximal ideals are the points of the plane, and the ideals $(f)$ are the curves. That there are no other maximal ideals is Hilbert's Nullstellensatz. We come to it in section 12.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -86,19 +117,11 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-pm"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -107,20 +130,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"zariski\">\n<h2>3. Spec and the Zariski topology</h2>\n<p>Given a ring $A$, $\\Spec(A)$ becomes a topological space with closed sets</p>\n<p style=\"text-align:center\">$V(I) = \\{\\mathfrak{p}\\in\\Spec(A) : I\\subseteq\\mathfrak{p}\\}.$</p>\n<p>Open sets have a particularly clean basis: <strong>distinguished opens</strong></p>\n<p style=\"text-align:center\">$D(f) = \\{\\mathfrak{p} : f\\notin\\mathfrak{p}\\} = \\Spec(A_f).$</p>\n<p>Two features make this topology unusual — and useful:</p>\n<div class=\"note\">\n<ul style=\"margin:.2rem 0;padding-left:1.1rem\">\n<li>Points are generally <em>not closed</em>. The closure of $\\{\\mathfrak{p}\\}$ is $V(\\mathfrak{p})$; maximal ideals are closed, but $(0)\\in\\Spec(\\mathbb{Z})$ has closure = whole Spec.</li>\n<li>$\\Spec(A)$ is always <em>quasi-compact</em>, though rarely Hausdorff. Connectedness corresponds algebraically to idempotents: $A = A_1 \\times A_2 \\iff \\Spec(A)$ disconnected.</li>\n</ul>\n</div>\n<p>Irreducible components of $\\Spec(A)$ biject with minimal primes of $A$: each minimal prime $\\mathfrak{p}$ gives the irreducible closed set $V(\\mathfrak{p})$.</p>\n\n"
+          "html": "<section id=\"zariski\">\n<h2>3. The spectrum</h2>\n<p>We read an element $f$ of a ring $A$ as a function. Its points are the prime ideals $\\mathfrak p$, and its value at $\\mathfrak p$ is the class of $f$ in $A/\\mathfrak p$. So $f$ is zero at $\\mathfrak p$ if $f\\in\\mathfrak p$.</p>\n<div class=\"ok\"><strong>Definition.</strong> The <strong>spectrum</strong> $\\Spec(A)$ is the set of all prime ideals of $A$. For an ideal $I$ let $V(I)=\\{\\mathfrak p:\\ I\\subseteq\\mathfrak p\\}$, the points where all elements of $I$ are zero. For $f\\in A$ let $D(f)=\\{\\mathfrak p:\\ f\\notin\\mathfrak p\\}$. The sets $V(I)$ are the closed sets of the <strong>Zariski topology</strong>.</div>\n<p>The sets $D(f)$ are open, and every open set is a union of them. In $\\Spec(\\mathbb Z)$ the points are the $(p)$ and the point $(0)$. The set $D(f)$ contains the prime numbers that do not divide $f$. When do two such sets cover the whole space?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "commutative-algebra-zariski-spec",
+          "slug": "ring-planes",
           "params": {
             "widgetId": "w-zar",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-zar\">\n  <div class=\"hd\"><div class=\"ttl\">Zariski topology explorer</div><div class=\"hint\">toggle closed sets V(I) and opens D(f)</div></div>\n  <div class=\"row\">\n    <label for=\"zar-ring\">ring:</label>\n    <select id=\"zar-ring\">\n      <option value=\"Z\">ℤ (dim 1)</option>\n      <option value=\"Z30\">ℤ/30</option>\n      <option value=\"kxy\">k[x,y]/(xy(x−1))</option>\n    </select>\n    <label for=\"zar-ideal\">ideal:</label>\n    <select id=\"zar-ideal\">\n      <option value=\"I1\">option A</option>\n      <option value=\"I2\">option B</option>\n      <option value=\"I3\">option C</option>\n    </select>\n  </div>\n  <div style=\"display:grid;grid-template-columns:1fr 280px;gap:1rem;align-items:start\">\n    <svg id=\"zar-svg\" viewBox=\"0 0 480 280\" width=\"100%\" style=\"max-width:480px\"><title>Zariski topology explorer</title></svg>\n    <div class=\"readout\" id=\"zar-info\" style=\"min-height:8em\"></div>\n  </div>\n</div>",
-            "bodyScript": "<script>\n/* =============================== SECTION 3: Zariski topology explorer =============================== */\n(function(){\n  const CONFIG = {\n    'Z': {\n      title:'Spec(ℤ)',\n      primes:[\n        {id:'0', label:'(0)', pos:[240,180], kind:'generic'},\n        {id:'2', label:'(2)', pos:[80,80], kind:'max'},\n        {id:'3', label:'(3)', pos:[180,60], kind:'max'},\n        {id:'5', label:'(5)', pos:[280,60], kind:'max'},\n        {id:'7', label:'(7)', pos:[380,80], kind:'max'}\n      ],\n      ideals:[\n        {id:'I1', label:'I=(6)', contains:p=>['2','3'].includes(p.id)||p.id==='0'&&false, V:['2','3']},\n        {id:'I2', label:'I=(0)', contains:p=>true, V:['0','2','3','5','7']},\n        {id:'I3', label:'D(10) open', opensOn:[], D:['3','7','0']}\n      ]\n    },\n    'Z30': {\n      title:'Spec(ℤ/30)',\n      primes:[\n        {id:'2', label:'(2)', pos:[140,120], kind:'max'},\n        {id:'3', label:'(3)', pos:[240,120], kind:'max'},\n        {id:'5', label:'(5)', pos:[340,120], kind:'max'}\n      ],\n      ideals:[\n        {id:'I1', label:'V((2))', V:['2']},\n        {id:'I2', label:'V((6))', V:['2','3']},\n        {id:'I3', label:'D(6) open', D:['5']}\n      ]\n    },\n    'kxy': {\n      title:'Spec(k[x,y]/(xy(x−1)))',\n      primes:[\n        {id:'x', label:'(x) · y-axis', pos:[120,180], kind:'min'},\n        {id:'y', label:'(y) · x-axis', pos:[240,220], kind:'min'},\n        {id:'x1', label:'(x−1) · line', pos:[360,180], kind:'min'},\n        {id:'0y', label:'(x,y) · origin', pos:[180,80], kind:'max'},\n        {id:'1y', label:'(x−1,y)', pos:[360,80], kind:'max'}\n      ],\n      ideals:[\n        {id:'I1', label:'V((x))', V:['x','0y']},\n        {id:'I2', label:'V((y))', V:['y','0y','1y']},\n        {id:'I3', label:'3 irreducible components', V:['x','y','x1','0y','1y']}\n      ]\n    }\n  };\n\n  const pick = $('#zar-ring'), ip = $('#zar-ideal'), svg = $('#zar-svg'), info = $('#zar-info');\n\n  function draw(){\n    const R = CONFIG[pick.value];\n    const chosen = R.ideals.find(i=>i.id===ip.value) || R.ideals[0];\n    const inV = new Set(chosen.V || []);\n    const inD = new Set(chosen.D || []);\n    svg.innerHTML = '';\n    const t = SVG('text',{x:240,y:22,'text-anchor':'middle','font-size':15,fill:'var(--ink)','font-weight':600});\n    t.textContent = R.title; svg.appendChild(t);\n    const sub = SVG('text',{x:240,y:42,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n    sub.textContent = chosen.label; svg.appendChild(sub);\n    for(const p of R.primes){\n      const g = SVG('g');\n      const highlighted = inV.has(p.id) || inD.has(p.id);\n      const col = inV.has(p.id) ? 'var(--pink)' : (inD.has(p.id) ? 'var(--green)' : 'var(--mute)');\n      const c = SVG('circle',{cx:p.pos[0],cy:p.pos[1],r: highlighted?10:7, fill:col, stroke:'#111','stroke-width':1});\n      const lab = SVG('text',{x:p.pos[0]+14,y:p.pos[1]+5,'font-size':12,fill:'var(--ink)'});\n      lab.textContent = p.label;\n      g.appendChild(c); g.appendChild(lab);\n      svg.appendChild(g);\n    }\n    let msg = `ring: ${R.title}\\nchosen: ${chosen.label}\\n\\n`;\n    if(chosen.V){\n      msg += `V contains ${chosen.V.length} primes:\\n`;\n      for(const id of chosen.V){\n        const p = R.primes.find(q=>q.id===id);\n        if(p) msg += `  · ${p.label}\\n`;\n      }\n      msg += '\\nThis is a closed subset of Spec.';\n    } else if(chosen.D){\n      msg += `D(f) contains ${chosen.D.length} primes:\\n`;\n      for(const id of chosen.D){\n        const p = R.primes.find(q=>q.id===id);\n        if(p) msg += `  · ${p.label}\\n`;\n      }\n      msg += '\\nThis is an open subset ≅ Spec(A_f).';\n    }\n    info.textContent = msg;\n  }\n  function repopulate(){\n    const R = CONFIG[pick.value];\n    ip.innerHTML = '';\n    for(const ideal of R.ideals){\n      const o = document.createElement('option');\n      o.value = ideal.id; o.textContent = ideal.label;\n      ip.appendChild(o);\n    }\n    draw();\n  }\n  pick.addEventListener('change', repopulate);\n  ip.addEventListener('change', draw);\n  repopulate();\n})();\n</script>"
+            "title": "Two open sets of the spectrum of ℤ",
+            "hint": "move $f$ and $g$",
+            "figure": "cover",
+            "controls": "<div class=\"row\"><label for=\"zc-f\">$f$</label><input id=\"zc-f\" type=\"range\" min=\"1\" max=\"30\" step=\"1\" value=\"6\" aria-label=\"The number f\"><span id=\"zc-f-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"zc-g\">$g$</label><input id=\"zc-g\" type=\"range\" min=\"1\" max=\"30\" step=\"1\" value=\"15\" aria-label=\"The number g\"><span id=\"zc-g-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n<p class=\"small\">The equivalence $D(f)\\cong\\Spec(A_f)$ packages localization as \"restricting to an open subset\". This is the germ of schemes: $\\Spec(A)$ is glued from its distinguished opens, with structure sheaf $\\mathcal{O}(D(f))=A_f$.</p>\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> The sets $D(f_i)$, $i\\in S$, cover $\\Spec(A)$ if and only if the $f_i$ generate the ideal $A$. Then finitely many of them are enough.</div>\n<p><strong>Proof.</strong> A point outside all $D(f_i)$ is a prime ideal that contains all $f_i$. If the $f_i$ generate a proper ideal, it lies in a maximal ideal, and this is such a point. If they generate $A$, then $1=\\sum r_if_i$ with finitely many terms, and no prime ideal contains all $f_i$ that occur here. $\\square$</p>\n<p>So $\\Spec(A)$ is always <strong>quasi-compact</strong>: every open cover has a finite subcover. But it is rarely a Hausdorff space:</p>\n<ul>\n<li>The closure of the point $\\mathfrak p$ is $V(\\mathfrak p)$. So only the maximal ideals are closed points. In $\\Spec(\\mathbb Z)$ the closure of $(0)$ is the whole space.</li>\n<li>The irreducible components of $\\Spec(A)$ are the $V(\\mathfrak p)$ for the minimal prime ideals $\\mathfrak p$. For $A=K[x,y]/(xy)$ they are $V(x)$ and $V(y)$, the two axes.</li>\n<li>$\\Spec(A)$ is a disjoint union of two nonempty open sets exactly if $A\\cong A_1\\times A_2$ with $A_1,A_2\\ne0$. This means that there is an $e\\ne0,1$ in $A$ with $e^2=e$.</li>\n</ul>\n<p>A homomorphism $\\varphi:A\\to B$ gives a continuous map $\\Spec(B)\\to\\Spec(A)$ in the other direction, $\\mathfrak q\\mapsto\\varphi^{-1}(\\mathfrak q)$. The page on <a href=\"./schemes.html\">schemes</a> starts here.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -137,23 +174,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./commutative-algebra.html#dim\">Commutative algebra</a> · Krull dimension and depth heuristics</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-zar"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -162,20 +195,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"radicals\">\n<h2>4. Nilradical and Jacobson radical</h2>\n<p>Two canonical ideals measure different flavors of \"smallness\":</p>\n<div class=\"note\">\n$$\\mathrm{nil}(A) = \\bigcap_{\\mathfrak{p}\\text{ prime}}\\mathfrak{p} = \\{x\\in A : x^n = 0\\text{ for some }n\\}.$$\n$$\\mathrm{Jac}(A) = \\bigcap_{\\mathfrak{m}\\text{ maximal}}\\mathfrak{m} = \\{x\\in A : 1 - xy\\in A^\\times\\text{ for all }y\\in A\\}.$$\n</div>\n<p>Both are ideals; $\\mathrm{nil}(A)\\subseteq\\mathrm{Jac}(A)$ always, since maximal $\\Rightarrow$ prime. The two coincide in <strong>Jacobson rings</strong> (e.g. any finitely generated $k$-algebra, or $\\mathbb{Z}$): $\\mathrm{nil}(A/I) = \\mathrm{Jac}(A/I)$ for all ideals $I$. A ring with $\\mathrm{nil}(A) = 0$ is called <strong>reduced</strong>.</p>\n<p>Examples:</p>\n<p><span class=\"pill\">$\\mathbb{Z}/72$</span> $72 = 2^3\\cdot 3^2$. Nilradical = $(6)$, Jacobson radical = $(6)$ (Artinian: agree).</p>\n<p><span class=\"pill\">$\\mathbb{Z}$</span> reduced, $\\mathrm{nil} = (0)$. Jacobson: $\\bigcap_p (p) = (0)$ too — $\\mathbb{Z}$ is Jacobson.</p>\n<p><span class=\"pill\">$\\mathbb{Z}_{(p)}$</span> $\\mathrm{nil}=(0)$ (local domain) but $\\mathrm{Jac} = (p)\\ne 0$. Not Jacobson.</p>\n\n"
+          "html": "<section id=\"radicals\">\n<h2>4. Nilpotent elements and units</h2>\n<p>In $\\mathbb Z/12$ we have $6\\ne0$, but $6^2=0$. An element $x$ is <strong>nilpotent</strong> if $x^k=0$ for some $k$. It is a <strong>unit</strong> if it has an inverse. What happens to these properties when we add $1$?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "commutative-algebra-radicals",
+          "slug": "ring-planes",
           "params": {
             "widgetId": "w-rad",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-rad\">\n  <div class=\"hd\"><div class=\"ttl\">Radical computer</div><div class=\"hint\">pick a ring; see nilradical & Jacobson side by side</div></div>\n  <div class=\"row\">\n    <label for=\"rad-ring\">ring:</label>\n    <select id=\"rad-ring\">\n      <option value=\"Z72\">ℤ/72</option>\n      <option value=\"Z100\">ℤ/100</option>\n      <option value=\"Z30\">ℤ/30</option>\n      <option value=\"kxy-x2\">k[x,y]/(x²)</option>\n      <option value=\"kxy-x2y2\">k[x,y]/(x²,y²)</option>\n      <option value=\"Z\">ℤ</option>\n      <option value=\"Zp\">ℤ_(p) (local)</option>\n    </select>\n  </div>\n  <div class=\"readout\" id=\"rad-out\" style=\"min-height:8em\"></div>\n</div>",
-            "bodyScript": "<script>\n/* =============================== SECTION 4: radicals =============================== */\n(function(){\n  function radOfN(n){\n    let r = 1;\n    for(const [p] of factorizeInt(n)) r *= p;\n    return r;\n  }\n  const PRESETS = {\n    'Z72': ()=>{\n      const n = 72; const r = radOfN(n);\n      return {\n        title:'ℤ/72',\n        primes: factorizeInt(n).map(([p])=>`(${p})`).join(', '),\n        max: factorizeInt(n).map(([p])=>`(${p})`).join(', '),\n        nil: `(${r}) = intersection of primes = (2)∩(3) = (6)`,\n        jac: `(${r}) = (6) — agrees with nilradical (Artinian)`,\n        reduced: r===1\n      };\n    },\n    'Z100': ()=>{\n      const n=100; const r=radOfN(n);\n      return { title:'ℤ/100', primes:'(2), (5)', max:'(2), (5)',\n        nil:`(${r}) = (10) — nilpotent = divisible by 10`,\n        jac:`(${r}) = (10) — same (Artinian)`, reduced:r===1 };\n    },\n    'Z30': ()=>({ title:'ℤ/30', primes:'(2), (3), (5)', max:'(2), (3), (5)',\n      nil:'(30)=(0) — no nilpotents beyond 0; ℤ/30 is REDUCED',\n      jac:'(30)=(0) — intersection of all three maximals is 0',\n      reduced:true }),\n    'kxy-x2': ()=>({ title:'k[x,y]/(x²)', primes:'(x) (unique minimal)', max:'(x, y−a) for a∈k',\n      nil:'(x) = the nilpotent ideal; x²=0',\n      jac:'(x) — agrees (Jacobson ring)',\n      reduced:false }),\n    'kxy-x2y2': ()=>({ title:'k[x,y]/(x²,y²)', primes:'(x,y) unique', max:'(x,y)',\n      nil:'(x,y) — both x,y nilpotent',\n      jac:'(x,y) — same (Artinian local)',\n      reduced:false }),\n    'Z': ()=>({ title:'ℤ', primes:'(0), (p) for all primes p', max:'(p) for primes p',\n      nil:'(0) — ℤ is REDUCED',\n      jac:'∩_p (p) = (0) — ℤ is Jacobson',\n      reduced:true }),\n    'Zp': ()=>({ title:'ℤ_(p) · local at p', primes:'(0), (p)', max:'(p) only',\n      nil:'(0) — domain',\n      jac:'(p) — ≠ nilradical! ℤ_(p) is NOT Jacobson',\n      reduced:true })\n  };\n  const pick = $('#rad-ring'), out = $('#rad-out');\n  function draw(){\n    const R = PRESETS[pick.value]();\n    let msg = `ring: ${R.title}\\n\\nprimes: ${R.primes}\\nmaximals: ${R.max}\\n\\n`;\n    msg += `nilradical = ${R.nil}\\n`;\n    msg += `Jacobson = ${R.jac}\\n\\n`;\n    msg += R.reduced ? '→ REDUCED (no nonzero nilpotents)' : '→ NOT reduced';\n    out.textContent = msg;\n  }\n  pick.addEventListener('change', draw);\n  draw();\n})();\n</script>"
+            "title": "Nilpotent elements and units modulo n",
+            "hint": "choose $n$ and click an element $x$",
+            "figure": "nilpotents",
+            "controls": "<div class=\"row\"><label for=\"ni-n\">$n$</label><input id=\"ni-n\" type=\"range\" min=\"2\" max=\"36\" step=\"1\" value=\"12\" aria-label=\"The number n\"><span id=\"ni-n-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n<p class=\"small\">Nilradical is \"algebraic information you can't see geometrically\" — reducing a scheme kills nilpotents but keeps the underlying point set. Jacobson radical is what Nakayama's lemma handles in §9.</p>\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Definition.</strong> The <strong>nilradical</strong> $\\operatorname{nil}(A)$ is the set of all nilpotent elements. The <strong>Jacobson radical</strong> $\\operatorname{Jac}(A)$ is the intersection of all maximal ideals. If $\\operatorname{nil}(A)=0$, then $A$ is <strong>reduced</strong>.</div>\n<div class=\"ok\"><strong>Theorem.</strong> $\\operatorname{nil}(A)$ is the intersection of all prime ideals of $A$. And $x\\in\\operatorname{Jac}(A)$ if and only if $1+ax$ is a unit for every $a\\in A$.</div>\n<p><strong>Proof.</strong> A nilpotent element lies in every prime ideal, because $x^k=0$ lies in it. If $x$ is not nilpotent, then by Zorn's lemma there is an ideal $\\mathfrak p$ that is maximal among the ideals without a power of $x$. If $a,b\\notin\\mathfrak p$, then $\\mathfrak p+(a)$ and $\\mathfrak p+(b)$ both contain a power of $x$, so $\\mathfrak p+(ab)$ contains one, and $ab\\notin\\mathfrak p$. So $\\mathfrak p$ is prime and $x\\notin\\mathfrak p$.</p>\n<p>For the second statement let $x\\in\\operatorname{Jac}(A)$. If $1+ax$ were not a unit, it would lie in a maximal ideal $\\mathfrak m$. But $ax\\in\\mathfrak m$, so $1\\in\\mathfrak m$, which is impossible. If $x\\notin\\mathfrak m$ for some maximal $\\mathfrak m$, then $x$ has an inverse modulo $\\mathfrak m$. So $1+ax\\in\\mathfrak m$ for some $a$, and this is not a unit. $\\square$</p>\n<p>Every maximal ideal is prime, so $\\operatorname{nil}(A)\\subseteq\\operatorname{Jac}(A)$.</p>\n<ul>\n<li>In $\\mathbb Z/72$ both are $(6)$, because the prime ideals are $(2)$ and $(3)$.</li>\n<li>In $\\mathbb Z$ both are $0$. No whole number except $0$ is divisible by all primes.</li>\n<li>Let $A$ be the ring of fractions $\\frac ab$ with odd $b$. It has only one maximal ideal, $(2)$. So $\\operatorname{Jac}(A)=(2)$, but $\\operatorname{nil}(A)=0$.</li>\n</ul>\n<p>In $\\mathbb Z$ and in every finitely generated algebra over a field, the two radicals are equal, also in all quotients.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -184,27 +231,11 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-rad"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-lat"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -213,20 +244,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"modules\">\n<h2>5. Modules and tensor products</h2>\n<p>A module $M$ over $A$ is an abelian group with an $A$-action — \"linear algebra over rings\". When $A$ is a field this is just a vector space; when $A=\\mathbb{Z}$ it is an abelian group. The interesting thing is that over $\\mathbb{Z}$, unlike over a field, modules can have <em>torsion</em>: $2\\cdot \\bar 1 = 0$ in $\\mathbb{Z}/2$.</p>\n<p>The <strong>tensor product</strong> $M\\otimes_A N$ is the universal object through which $A$-bilinear maps $M\\times N\\to P$ factor. Two operational rules do all the work:</p>\n<div class=\"note\">\n$$(m_1+m_2)\\otimes n = m_1\\otimes n + m_2\\otimes n, \\qquad (am)\\otimes n = m\\otimes (an).$$\nConsequence: $\\mathbb{Z}/m \\otimes_\\mathbb{Z} \\mathbb{Z}/n \\;=\\; \\mathbb{Z}/\\gcd(m,n)$. Because $n\\cdot (1\\otimes 1) = 1\\otimes n = 0$ and $m\\cdot(1\\otimes 1)=0$.\n</div>\n<p>For f.g. abelian groups, tensor is additive in each slot; so by the structure theorem you can tensor piece-by-piece. This is a <em>computation</em>, not a theory.</p>\n\n"
+          "html": "<section id=\"modules\">\n<h2>5. Modules and tensor products</h2>\n<div class=\"ok\"><strong>Definition.</strong> A <strong>module</strong> over $A$ is an abelian group $M$ with a multiplication $A\\times M\\to M$ that satisfies the rules of a vector space.</div>\n<p>Over a field modules are vector spaces. Over $\\mathbb Z$ they are abelian groups. An ideal of $A$ is a submodule of $A$, and $A/I$ is a module too. A module is <strong>free</strong> if it has a basis. Unlike vector spaces, many modules have none: in $\\mathbb Z/2$ we have $2\\cdot1=0$.</p>\n<p>A sequence $L\\xrightarrow{f}M\\xrightarrow{g}N$ is <strong>exact</strong> at $M$ if the image of $f$ is the kernel of $g$. So $0\\to L\\to M\\to N\\to0$ is exact if $L$ is a submodule of $M$, and $N$ is the quotient.</p>\n<p>A map $\\beta:M\\times N\\to P$ is bilinear if it is linear in each variable. We look for one module that carries all bilinear maps.</p>\n<div class=\"ok\"><strong>Definition.</strong> The <strong>tensor product</strong> $M\\otimes_AN$ is the module generated by symbols $m\\otimes n$ with the rules\n<p style=\"text-align:center\">$\\displaystyle (m+m')\\otimes n=m\\otimes n+m'\\otimes n,\\quad m\\otimes(n+n')=m\\otimes n+m\\otimes n',\\quad am\\otimes n=m\\otimes an=a(m\\otimes n).$</p>\nBilinear maps $M\\times N\\to P$ are the same as linear maps $M\\otimes_AN\\to P$.</div>\n<p>How large is the tensor product of two finite cyclic groups?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "commutative-algebra-tensor",
+          "slug": "ring-planes",
           "params": {
             "widgetId": "w-tens",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-tens\">\n  <div class=\"hd\"><div class=\"ttl\">Tensor product over ℤ</div><div class=\"hint\">enter M and N as products of cyclic groups</div></div>\n  <div class=\"row\">\n    <label for=\"t-m\">M =</label>\n    <input type=\"text\" id=\"t-m\" value=\"Z + Z/6\" style=\"width:160px\">\n    <label for=\"t-n\">N =</label>\n    <input type=\"text\" id=\"t-n\" value=\"Z/4 + Z/10\" style=\"width:160px\">\n    <span class=\"small\">syntax: <code>Z + Z/4 + Z/6</code></span>\n  </div>\n  <div class=\"row\">\n    <button class=\"preset\" data-m=\"Z/2\" data-n=\"Z/3\">ℤ/2 ⊗ ℤ/3</button>\n    <button class=\"preset\" data-m=\"Z/4\" data-n=\"Z/6\">ℤ/4 ⊗ ℤ/6</button>\n    <button class=\"preset\" data-m=\"Z\" data-n=\"Z/6\">ℤ ⊗ ℤ/6</button>\n    <button class=\"preset\" data-m=\"Z + Z/6\" data-n=\"Z/4 + Z/10\">mixed</button>\n    <button class=\"preset\" data-m=\"Z/12\" data-n=\"Z/18\">ℤ/12 ⊗ ℤ/18</button>\n  </div>\n  <div class=\"readout\" id=\"t-out\"></div>\n</div>",
-            "bodyScript": "<script>\n/* =============================== SECTION 2: tensor product =============================== */\n(function(){\n  function parseGroup(s){\n    // input like \"Z + Z/4 + Z/6\" -> list of orders; 0 means Z (free)\n    return s.split('+').map(x=>x.trim()).filter(Boolean).map(tok=>{\n      if(tok==='Z') return 0;\n      const m = tok.match(/^Z\\/(\\d+)$/);\n      if(!m) return null;\n      const v = parseInt(m[1],10);\n      if(!isFinite(v) || v<1) return null;\n      return v;\n    });\n  }\n  function fmt(ords){\n    // format list of orders into a string\n    if(ords.length===0) return '0';\n    const frees = ords.filter(x=>x===0).length;\n    const tors = ords.filter(x=>x>0).slice().sort((a,b)=>a-b);\n    const parts = [];\n    if(frees===1) parts.push('ℤ');\n    else if(frees>1) parts.push(`ℤ^${frees}`);\n    for(const t of tors) parts.push(`ℤ/${t}`);\n    return parts.join(' ⊕ ');\n  }\n  function tensor(ms, ns){\n    // ms ⊗ ns = direct sum of (m_i ⊗ n_j)\n    // rules: 0 ⊗ x = x (Z tensor X = X, both as Z and as Z/n)\n    //         m ⊗ n = gcd(m,n)-torsion (if m,n > 0)\n    //         0 ⊗ 0 = 0 (Z tensor Z = Z) => represent as 0 in list\n    const out = [];\n    for(const a of ms) for(const b of ns){\n      if(a===0 && b===0) out.push(0);\n      else if(a===0) out.push(b);\n      else if(b===0) out.push(a);\n      else out.push(gcd(a,b));\n    }\n    // drop zeros of the form Z/1 (trivial)\n    return out.filter(x=>x!==1);\n  }\n  function snfLike(ords){\n    // put into \"canonical\" form: list of invariant factors d1 | d2 | ... plus free rank\n    const frees = ords.filter(x=>x===0).length;\n    const tors = ords.filter(x=>x>0);\n    // combine cyclic factors into invariant factors via primary decomposition\n    // collect prime-power components\n    const primePowers = {};\n    for(const t of tors){\n      for(const [p,e] of factorizeInt(t)){\n        const pp = Math.pow(p,e);\n        primePowers[p] = primePowers[p] || [];\n        primePowers[p].push(pp);\n      }\n    }\n    // sort each prime's list descending\n    for(const p in primePowers) primePowers[p].sort((a,b)=>b-a);\n    // number of invariant factors = max length\n    let maxLen = 0;\n    for(const p in primePowers) maxLen = Math.max(maxLen, primePowers[p].length);\n    const inv = Array(maxLen).fill(1);\n    for(const p in primePowers){\n      const list = primePowers[p];\n      for(let i=0;i<list.length;i++){\n        inv[i] *= list[i];\n      }\n    }\n    // filter 1's\n    return { free: frees, inv: inv.filter(x=>x>1) };\n  }\n  function fmtSNF(snf){\n    const parts = [];\n    for(const d of snf.inv) parts.push(`ℤ/${d}`);\n    if(snf.free===1) parts.push('ℤ');\n    else if(snf.free>1) parts.push(`ℤ^${snf.free}`);\n    if(parts.length===0) return '0';\n    return parts.join(' ⊕ ');\n  }\n\n  const mi = $('#t-m'), ni = $('#t-n'), out = $('#t-out');\n  function compute(){\n    const ms = parseGroup(mi.value), ns = parseGroup(ni.value);\n    if(!ms || ms.some(x=>x===null) || !ns || ns.some(x=>x===null)){\n      out.textContent = 'parse error — use \"Z\", \"Z/n\", and \"+\"';\n      return;\n    }\n    const result = tensor(ms, ns);\n    const snf = snfLike(result);\n    let msg = '';\n    msg += `M = ${fmt(ms)}\\n`;\n    msg += `N = ${fmt(ns)}\\n\\n`;\n    msg += `M ⊗_ℤ N, expanded bilinearly:\\n`;\n    const lines = [];\n    for(const a of ms) for(const b of ns){\n      const left = a===0 ? 'ℤ' : `ℤ/${a}`;\n      const right = b===0 ? 'ℤ' : `ℤ/${b}`;\n      let res;\n      if(a===0 && b===0) res = 'ℤ';\n      else if(a===0) res = b===1 ? '0' : `ℤ/${b}`;\n      else if(b===0) res = a===1 ? '0' : `ℤ/${a}`;\n      else { const g = gcd(a,b); res = g===1 ? '0' : `ℤ/${g}`; }\n      lines.push(`  ${left} ⊗ ${right} = ${res}`);\n    }\n    msg += lines.join('\\n');\n    msg += `\\n\\nsum = ${fmt(result)}\\n`;\n    msg += `\\nin invariant-factor form:\\n  M ⊗ N ≅ ${fmtSNF(snf)}`;\n    out.textContent = msg;\n  }\n  mi.addEventListener('input', compute);\n  ni.addEventListener('input', compute);\n  mi.addEventListener('keydown', e=>{ if(e.key==='Enter') compute(); });\n  ni.addEventListener('keydown', e=>{ if(e.key==='Enter') compute(); });\n  $$('.preset', $('#w-tens')).forEach(b=>{\n    b.addEventListener('click',()=>{\n      mi.value = b.dataset.m; ni.value = b.dataset.n; compute();\n    });\n  });\n  compute();\n})();\n</script>"
+            "title": "The tensor product of ℤ/m and ℤ/n",
+            "hint": "choose the two groups",
+            "figure": "tensor",
+            "controls": "<div class=\"row\"><label for=\"te-m\">$m$</label><input id=\"te-m\" type=\"range\" min=\"2\" max=\"8\" step=\"1\" value=\"4\" aria-label=\"The number m\"><span id=\"te-m-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"te-n\">$n$</label><input id=\"te-n\" type=\"range\" min=\"2\" max=\"8\" step=\"1\" value=\"6\" aria-label=\"The number n\"><span id=\"te-n-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p class=\"small\">Two things to notice. (i) <em>Tensoring with $\\mathbb{Q}$ kills torsion</em>: $\\mathbb{Z}/n\\otimes_\\mathbb{Z}\\mathbb{Q}=0$. (ii) $\\mathbb{Z}\\otimes_\\mathbb{Z}\\mathbb{Z}/n=\\mathbb{Z}/n$ (identity). Over $\\mathbb{Z}$ the tensor product is <em>not</em> left-exact — we'll see this bite in §8.</p>\n\n<h3>Submodules, direct sums, exact sequences</h3>\n<p>Submodules $N\\subseteq M$ and quotients $M/N$ work exactly as for groups. Direct sums $M\\oplus N$ exist for any family. A sequence $L\\xrightarrow{f}M\\xrightarrow{g}N$ is <strong>exact at $M$</strong> when $\\ker g = \\mathrm{im}\\,f$; a short exact sequence $0\\to A\\to B\\to C\\to 0$ packages \"$A$ is a submodule with quotient $C$\". For $\\mathbb{Z}$-modules, $0\\to\\mathbb{Z}/2\\to\\mathbb{Z}/6\\to\\mathbb{Z}/3\\to 0$ is exact and <em>splits</em> (since $\\gcd(2,3)=1$), so $\\mathbb{Z}/6\\cong\\mathbb{Z}/2\\oplus\\mathbb{Z}/3$.</p>\n<p>A key identity for tensor: $A/I\\otimes_A A/J\\cong A/(I+J)$. Specialized to $A=\\mathbb{Z}$: $\\mathbb{Z}/m\\otimes\\mathbb{Z}/n\\cong\\mathbb{Z}/\\gcd(m,n)$, exactly the widget above.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> $A/I\\otimes_AA/J\\cong A/(I+J)$ for all ideals $I$ and $J$. In particular $\\mathbb Z/m\\otimes\\mathbb Z/n\\cong\\mathbb Z/\\gcd(m,n)$.</div>\n<p><strong>Proof.</strong> We have $\\bar a\\otimes\\bar b=ab\\,(\\bar1\\otimes\\bar1)$. So $\\bar1\\otimes\\bar1$ generates the module, and it is killed by $I$ and by $J$. This gives a surjective map $A/(I+J)\\to A/I\\otimes A/J$. The bilinear map $(\\bar a,\\bar b)\\mapsto\\overline{ab}$ gives the inverse. $\\square$</p>\n<p>More rules: $A\\otimes_AN\\cong N$, and $(M\\oplus M')\\otimes N\\cong(M\\otimes N)\\oplus(M'\\otimes N)$. For example $\\mathbb Z/n\\otimes\\mathbb Q=0$, because $x\\otimes q=x\\otimes n\\frac qn=nx\\otimes\\frac qn=0$.</p>\n<p>The tensor product is <strong>right exact</strong>: if $L\\to M\\to N\\to0$ is exact, then $L\\otimes P\\to M\\otimes P\\to N\\otimes P\\to0$ is exact. But an injective map $L\\to M$ can become zero. We come back to this in section 10.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -243,19 +288,11 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-tens"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -264,20 +301,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"noetherian\">\n<h2>6. Noetherian rings and the Hilbert basis theorem</h2>\n<p>A ring $A$ is <strong>Noetherian</strong> when every ascending chain of ideals $I_1\\subseteq I_2\\subseteq\\cdots$ eventually stabilizes — equivalently, every ideal is finitely generated. This bounds \"how complicated\" ideals can be and is the single hypothesis most commutative-algebra theorems actually need.</p>\n<div class=\"note\"><strong>Hilbert basis theorem.</strong> If $A$ is Noetherian, so is $A[x]$. Iterating: $k[x_1,\\dots,x_n]$ is Noetherian over any field $k$; every finitely generated $k$-algebra is Noetherian; $\\mathbb{Z}[x_1,\\dots,x_n]$ is Noetherian. All the rings you meet in daily algebra are Noetherian — failures are deliberate constructions ($k[x_1,x_2,\\dots]$ in infinitely many variables, $C(\\mathbb{R})$, huge direct products).</div>\n<p>Three equivalent conditions on $A$:</p>\n<p><span class=\"pill\">ACC</span> every ascending chain of ideals stabilizes.</p>\n<p><span class=\"pill\">f.g.</span> every ideal is finitely generated.</p>\n<p><span class=\"pill\">maximum</span> every nonempty set of ideals has a maximal element.</p>\n<p>The same three conditions define \"Noetherian $A$-module\" (replacing \"ideal\" with \"submodule\"). A submodule or quotient of a Noetherian module is Noetherian; extensions stay Noetherian; so finite direct sums and f.g. modules over a Noetherian ring are Noetherian.</p>\n\n"
+          "html": "<section id=\"noetherian\">\n<h2>6. Noetherian rings</h2>\n<p>In $K[x,y]$ take ideals that are generated by monomials $x^ay^b$. A monomial lies in the ideal exactly if one of the generators divides it. How many generators can such an ideal need, and how often can we make it larger?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "commutative-algebra-noetherian",
+          "slug": "ring-planes",
           "params": {
             "widgetId": "w-noeth",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-noeth\">\n  <div class=\"hd\"><div class=\"ttl\">Ascending chain explorer</div><div class=\"hint\">watch the chain stabilize (or not)</div></div>\n  <div class=\"row\">\n    <label for=\"noeth-pick\">setup:</label>\n    <select id=\"noeth-pick\">\n      <option value=\"kxyz\">k[x,y,z] — chain of monomial ideals</option>\n      <option value=\"Z\">ℤ — divisibility chain</option>\n      <option value=\"polyinf\">k[x₁,x₂,…] — infinite variables (fails!)</option>\n    </select>\n    <button id=\"noeth-step\">step the chain</button>\n    <button id=\"noeth-reset\">reset</button>\n  </div>\n  <div class=\"readout\" id=\"noeth-out\" style=\"min-height:10em\"></div>\n</div>",
-            "bodyScript": "<script>\n/* =============================== SECTION 6: Noetherian ascending chain =============================== */\n(function(){\n  const SETUPS = {\n    'kxyz': {\n      title:'k[x,y,z] — monomial ideals',\n      desc:'A classical chain. Because k[x,y,z] is Noetherian, ANY chain stabilizes.',\n      chain:[\n        '(x)',\n        '(x, y)',\n        '(x, y, z²)',\n        '(x, y, z²) ← stable! height 3 finite',\n      ],\n      stable: 3,\n      total: 4\n    },\n    'Z': {\n      title:'ℤ — divisibility chain',\n      desc:'ℤ is Noetherian (PID). Any ascending chain of ideals = descending chain of divisors.',\n      chain:[\n        '(100)',\n        '(50)  [since 100 = 2·50, (100)⊂(50)]',\n        '(10)',\n        '(2)',\n        '(1) = ℤ ← stable! reached unit',\n      ],\n      stable: 4,\n      total: 5\n    },\n    'polyinf': {\n      title:'k[x₁, x₂, x₃, …] — ACC fails',\n      desc:'Infinitely many variables — NOT Noetherian.',\n      chain:[\n        '(x₁)',\n        '(x₁, x₂)',\n        '(x₁, x₂, x₃)',\n        '(x₁, x₂, x₃, x₄)',\n        '(x₁, …, xₙ) … ← no termination!',\n      ],\n      stable: -1,\n      total: 5\n    }\n  };\n  let key = 'kxyz', step = 0;\n  const pick = $('#noeth-pick'), btnStep = $('#noeth-step'), btnReset = $('#noeth-reset'), out = $('#noeth-out');\n  function draw(){\n    const s = SETUPS[key];\n    let msg = `${s.title}\\n${s.desc}\\n\\nChain progress (step ${step} of ${s.total-1}):\\n`;\n    for(let i=0;i<=Math.min(step, s.total-1);i++){\n      const marker = (i===step) ? '► ' : '  ';\n      msg += `  ${marker}${s.chain[i]}\\n`;\n    }\n    if(s.stable >= 0 && step >= s.stable){\n      msg += `\\n✓ Chain stabilized after ${s.stable+1} steps (Noetherian).`;\n    } else if(s.stable < 0 && step >= s.total-1){\n      msg += `\\n✗ Chain keeps growing — ACC fails.`;\n    }\n    out.textContent = msg;\n  }\n  pick.addEventListener('change', ()=>{ key=pick.value; step=0; draw(); });\n  btnStep.addEventListener('click', ()=>{ const s=SETUPS[key]; if(step<s.total-1) step++; draw(); });\n  btnReset.addEventListener('click', ()=>{ step=0; draw(); });\n  draw();\n})();\n</script>"
+            "title": "Ideals of monomials",
+            "hint": "click a monomial to add it to the ideal",
+            "figure": "stairs",
+            "controls": "<div class=\"row\"><button type=\"button\" id=\"mo-r\">Start again</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n<p class=\"small\">For $k[x_1,x_2,\\dots]$ the chain $(x_1)\\subsetneq(x_1,x_2)\\subsetneq(x_1,x_2,x_3)\\subsetneq\\cdots$ never stabilizes: no ideal contains all $x_i$ finitely. For $k[x,y,z]$ any such chain terminates (Hilbert basis theorem).</p>\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The grid in the figure ends, but the plane of monomials does not. Still, a staircase that goes down can have only finitely many steps.</p>\n<div class=\"ok\"><strong>Theorem and definition.</strong> For a ring $A$ these statements are equivalent. If they hold, $A$ is called <strong>Noetherian</strong>.\n<ol>\n<li>Every ideal of $A$ is generated by finitely many elements.</li>\n<li>Every chain $I_1\\subseteq I_2\\subseteq\\dots$ of ideals becomes constant.</li>\n<li>Every nonempty set of ideals has a maximal element.</li>\n</ol></div>\n<p><strong>Proof.</strong> (1 ⇒ 2) The union of the chain is an ideal. Its finitely many generators already lie in some $I_k$, so the chain is constant from there on. (2 ⇒ 3) Without a maximal element we could choose larger and larger ideals of the set, without end. (3 ⇒ 1) Among the finitely generated ideals inside $I$ take a maximal one $J$. If $x\\in I$, then $J+(x)$ is finitely generated too, so it is $J$. So $J=I$. $\\square$</p>\n<div class=\"ok\"><strong>Hilbert's basis theorem.</strong> If $A$ is Noetherian, then $A[x]$ is Noetherian.</div>\n<p><strong>Proof.</strong> Suppose that the ideal $I\\subseteq A[x]$ is not finitely generated. Choose $f_1\\in I$ of the smallest degree, then $f_2\\in I\\setminus(f_1)$ of the smallest degree, then $f_3\\in I\\setminus(f_1,f_2)$, and so on. Let $a_k$ be the leading coefficient of $f_k$. The ideal $(a_1,a_2,\\dots)$ of $A$ is generated by $a_1,\\dots,a_r$ for some $r$. So $a_{r+1}=\\sum_{k\\le r}c_ka_k$. Then $f_{r+1}-\\sum_kc_kx^{\\deg f_{r+1}-\\deg f_k}f_k$ has a smaller degree, lies in $I$, and does not lie in $(f_1,\\dots,f_r)$. This contradicts the choice of $f_{r+1}$. $\\square$</p>\n<p>A quotient of a Noetherian ring is Noetherian. So every finitely generated algebra over $K$ or over $\\mathbb Z$ is Noetherian. The polynomial ring in infinitely many variables is not: the chain $(x_1)\\subset(x_1,x_2)\\subset\\dots$ never stops.</p>\n<p>A module is Noetherian if all its submodules are finitely generated. Over a Noetherian ring every finitely generated module is Noetherian.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -294,19 +345,11 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-noeth"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -315,20 +358,11 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"artinian-local\">\n<h2>7. Artinian local rings</h2>\n<p>A ring $A$ is <strong>Artinian</strong> when it satisfies the descending chain condition (DCC): every chain of ideals $I_1\\supseteq I_2\\supseteq\\cdots$ eventually stabilizes. The dual of Noetherianness — but the two are <em>not</em> symmetric. The Akizuki–Hopkins theorem gives a much sharper picture:</p>\n<div class=\"note\"><strong>Akizuki–Hopkins.</strong> A commutative ring is Artinian iff it is Noetherian <em>and</em> every prime ideal is maximal (Krull dimension $0$). Equivalently, $A$ has finite length as a module over itself: $\\ell_A(A)<\\infty$.</div>\n<p>So Artinian = Noetherian + dimension zero. In particular every Artinian ring is finite-length, every prime is maximal, and the structure theorem says</p>\n<p style=\"text-align:center\">$A \\;\\cong\\; \\prod_{i=1}^r A_{\\mathfrak{m}_i}$</p>\n<p>is a finite product of <strong>Artinian local</strong> rings — one factor per maximal ideal. So the Artinian local rings are the irreducible building blocks; understanding them gives every Artinian ring.</p>\n\n<p>An <strong>Artinian local $k$-algebra</strong> is an Artinian local ring $(A,\\mathfrak{m})$ together with an isomorphism $A/\\mathfrak{m} \\cong k$ (residue field equal to $k$). The maximal ideal is then automatically nilpotent — there exists $n$ with $\\mathfrak{m}^n = 0$ — and $A$ is finite-dimensional as a $k$-vector space with $\\dim_k A = \\ell_A(A)$. Three families to keep close at hand:</p>\n\n<p><span class=\"pill\">$k[\\epsilon]/(\\epsilon^n)$</span> the truncated polynomial ring. Length $n$, basis $\\{1,\\epsilon,\\dots,\\epsilon^{n-1}\\}$. The case $n=2$ — the <em>dual numbers</em> — is the universal \"first-order thickening\" of $\\Spec\\,k$.</p>\n<p><span class=\"pill\">$k[x,y]/(x,y)^n$</span> $n$-th order thickening of the origin in $\\mathbb{A}^2_k$. Length $\\binom{n+1}{2}$.</p>\n<p><span class=\"pill\">$k[x,y]/(x^2,xy,y^2)$</span> a \"fat point\" with two-dimensional Zariski tangent space — same length as $k[\\epsilon]/(\\epsilon^2) \\times_k k[\\epsilon]/(\\epsilon^2)$ but a different ring, distinguishing tangent directions.</p>\n\n<div class=\"note\"><strong>Why deformation theory cares.</strong> A first-order deformation of a $k$-scheme $X_0$ is a flat lift to $\\Spec\\,k[\\epsilon]/(\\epsilon^2)$. Higher-order deformations probe lifts to $k[\\epsilon]/(\\epsilon^n)$, $k[x,y]/(x,y)^n$, and the entire category $\\mathrm{Art}_k$ of Artinian local $k$-algebras with residue field $k$. Schlessinger's theorem states a representability criterion for the functor $\\mathrm{Def}_{X_0}: \\mathrm{Art}_k \\to \\mathbf{Set}$ in exactly this language — and his \"test rings\" are the small surjections $A' \\twoheadrightarrow A$ inside $\\mathrm{Art}_k$.</div>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "commutative-algebra-artinian-local",
-          "params": {
-            "widgetId": "w-artloc",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-artloc\">\n  <div class=\"hd\"><div class=\"ttl\">Artinian local zoo</div><div class=\"hint\">click a ring to see length, $\\mathfrak{m}^n=0$, and $\\dim_k\\mathfrak{m}/\\mathfrak{m}^2$</div></div>\n  <div class=\"row\">\n    <span class=\"small\">\n      <span style=\"color:var(--cyan)\">■</span> dual-number tower &nbsp;·&nbsp;\n      <span style=\"color:var(--violet)\">■</span> fat point &nbsp;·&nbsp;\n      <span style=\"color:var(--pink)\">■</span> non-curvilinear\n    </span>\n  </div>\n  <div style=\"display:grid;grid-template-columns:1fr 280px;gap:1rem;align-items:start\">\n    <svg id=\"artloc-svg\" viewBox=\"0 0 480 300\" width=\"100%\" style=\"max-width:480px\"><title>Artinian local zoo</title></svg>\n    <div class=\"readout\" id=\"artloc-info\" style=\"min-height:11em\"></div>\n  </div>\n</div>",
-            "bodyScript": "<script>\n/* =============================== SECTION 7: Artinian local zoo =============================== */\n(function(){\n  const RINGS = [\n    {id:'eps2', label:'k[ε]/(ε²)',          kind:'dual', pos:[ 80,200], len:2,  embdim:1, mPow:2,\n      desc:'dual numbers · ℓ=2 · 𝔪=(ε), 𝔪²=0\\nbasis 1, ε · embedding dim 1\\nuniversal first-order thickening of Spec k'},\n    {id:'eps3', label:'k[ε]/(ε³)',          kind:'dual', pos:[200,200], len:3,  embdim:1, mPow:3,\n      desc:'second-order curvilinear · ℓ=3 · 𝔪=(ε), 𝔪³=0\\nbasis 1, ε, ε² · embedding dim 1'},\n    {id:'eps4', label:'k[ε]/(ε⁴)',          kind:'dual', pos:[320,200], len:4,  embdim:1, mPow:4,\n      desc:'third-order curvilinear · ℓ=4 · 𝔪⁴=0\\nembedding dim 1 (still tangent direction = 1)'},\n    {id:'epsn', label:'k[ε]/(εⁿ)',          kind:'dual', pos:[420,200], len:'n', embdim:1, mPow:'n',\n      desc:'n-th order curvilinear · ℓ=n\\nthe whole tower used for higher-order deformations'},\n    {id:'xy2', label:'k[x,y]/(x,y)²',       kind:'fat',  pos:[120,110], len:3,  embdim:2, mPow:2,\n      desc:'first-order fat point at origin · ℓ=3\\nbasis 1, x, y · 𝔪²=0 · embedding dim 2\\ntangent-space dimension 2 — sees both x- and y-directions'},\n    {id:'xy3', label:'k[x,y]/(x,y)³',       kind:'fat',  pos:[280,110], len:6,  embdim:2, mPow:3,\n      desc:'second-order fat point · ℓ=6 = 1+2+3\\nbasis 1, x, y, x², xy, y²\\n𝔪³=0 · embedding dim 2'},\n    {id:'fat',  label:'k[x,y]/(x²,xy,y²)',  kind:'odd',  pos:[400,110], len:3,  embdim:2, mPow:2,\n      desc:'non-curvilinear fat point · ℓ=3 · 𝔪²=0\\nembedding dim 2 yet length 3\\nNOT isomorphic to k[ε]/(ε²) — extra tangent direction'},\n    {id:'k',    label:'k',                  kind:'dual', pos:[ 60, 60], len:1,  embdim:0, mPow:1,\n      desc:'the residue field itself · ℓ=1 · 𝔪=0\\nembedding dim 0 · the trivial deformation\\nthe terminal object of Art_k'}\n  ];\n  const svg = $('#artloc-svg'), info = $('#artloc-info');\n  let sel = 'eps2';\n  function colorOf(k){\n    if(k==='dual') return 'var(--cyan)';\n    if(k==='fat')  return 'var(--violet)';\n    return 'var(--pink)';\n  }\n  function draw(){\n    svg.innerHTML = '';\n    const t = SVG('text',{x:240,y:24,'text-anchor':'middle','font-size':15,fill:'var(--ink)','font-weight':600});\n    t.textContent = 'Art_k — the deformation test rings'; svg.appendChild(t);\n    const tower = RINGS.filter(r=>r.kind==='dual' && r.id!=='k');\n    for(let i=0;i<tower.length-1;i++){\n      const a = tower[i], b = tower[i+1];\n      const arrow = SVG('line',{x1:a.pos[0]+22,y1:a.pos[1],x2:b.pos[0]-22,y2:b.pos[1],\n        stroke:'var(--mute)','stroke-width':1,'stroke-dasharray':'3 3'});\n      svg.appendChild(arrow);\n    }\n    for(const r of RINGS){\n      const g = SVG('g'); g.style.cursor='pointer';\n      const is = sel===r.id;\n      const rad = 8;\n      const c = SVG('circle',{cx:r.pos[0],cy:r.pos[1],r: is?rad+3:rad, fill:colorOf(r.kind), stroke:is?'var(--ink)':'#111','stroke-width':is?2:1});\n      const lab = SVG('text',{x:r.pos[0],y:r.pos[1]+24,'text-anchor':'middle','font-size':11,fill:'var(--ink)'});\n      lab.textContent = r.label;\n      g.appendChild(c); g.appendChild(lab);\n      g.addEventListener('click', ()=>{ sel = r.id; draw(); });\n      svg.appendChild(g);\n    }\n    const cur = RINGS.find(r=>r.id===sel) || RINGS[0];\n    info.textContent = `${cur.label}\\n${cur.desc}`;\n  }\n  draw();\n})();\n</script>"
-          }
+          "html": "<section id=\"artinian-local\">\n<h2>7. Artinian rings</h2>\n<p>Now we look at chains that go down. In $\\mathbb Z$ the chain $(2)\\supset(4)\\supset(8)\\supset\\dots$ never stops, although $\\mathbb Z$ is Noetherian.</p>\n<div class=\"ok\"><strong>Definition.</strong> A ring is <strong>Artinian</strong> if every chain $I_1\\supseteq I_2\\supseteq\\dots$ of ideals becomes constant. The <strong>length</strong> $\\ell(M)$ of a module is the largest $n$ for which there is a chain $0=M_0\\subsetneq M_1\\subsetneq\\dots\\subsetneq M_n=M$ of submodules. It can be infinite.</div>\n<p>All chains that cannot be refined have the same length. Every finite ring is Artinian, and the length of $\\mathbb Z/n$ is the number of prime factors of $n$, counted with multiplicity: in the first figure it is the number of steps from $(0)$ to $(1)$. If $A$ is a $K$-algebra of finite dimension, it is Artinian too, because ideals are subspaces.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Akizuki, Hopkins). For a ring $A$ these statements are equivalent: $A$ is Artinian. $A$ is Noetherian and every prime ideal is maximal. $A$ has finite length as a module over itself.</div>\n<p>In this theorem “Noetherian” cannot be left out. In $K[x_1,x_2,\\dots]/(x_1,x_2,\\dots)^2$ the only prime ideal is $(x_1,x_2,\\dots)$, and it is maximal. But this ring is not Artinian.</p>\n<p>A ring is <strong>local</strong> if it has exactly one maximal ideal $\\mathfrak m$. An Artinian ring has only finitely many maximal ideals, and it is a finite product of local Artinian rings. For example $\\mathbb Z/12\\cong\\mathbb Z/4\\times\\mathbb Z/3$. In a local Artinian ring $\\mathfrak m$ is the only prime ideal, so all elements of $\\mathfrak m$ are nilpotent, and even $\\mathfrak m^k=0$ for some $k$.</p>\n<table class=\"plain small\" style=\"max-width:480px\">\n<thead><tr><th>Local ring</th><th>Basis over $K$</th><th>Length</th><th>$\\mathfrak m^k=0$ from</th><th>$\\dim\\mathfrak m/\\mathfrak m^2$</th></tr></thead>\n<tbody>\n<tr><th>$K[x]/(x^n)$, $n\\ge2$</th><td>$1,x,\\dots,x^{n-1}$</td><td>$n$</td><td>$k=n$</td><td>$1$</td></tr>\n<tr><th>$K[x,y]/(x,y)^2$</th><td>$1,x,y$</td><td>$3$</td><td>$k=2$</td><td>$2$</td></tr>\n<tr><th>$K[x,y]/(x^2,y^2)$</th><td>$1,x,y,xy$</td><td>$4$</td><td>$k=3$</td><td>$2$</td></tr>\n<tr><th>$K[x,y]/(x,y)^3$</th><td>$1,x,y,x^2,xy,y^2$</td><td>$6$</td><td>$k=3$</td><td>$2$</td></tr>\n</tbody></table>\n<p>In these examples $A/\\mathfrak m=K$, so the length is the dimension over $K$. The spectrum is a single point in each case, but the functions on it know more than their value. In $K[\\varepsilon]/(\\varepsilon^2)$ we have $f(a+\\varepsilon)=f(a)+f'(a)\\,\\varepsilon$ for every polynomial $f$. So such a ring sees the point together with a small neighbourhood. The page on <a href=\"./deformation-theory.html\">deformation theory</a> uses these rings to move geometric objects by small steps.</p>"
         },
         {
           "type": "raw",
-          "html": "\n<p class=\"small\">Reading the readout: length $\\ell$ is $\\dim_k A$; the embedding dimension $\\dim_k \\mathfrak{m}/\\mathfrak{m}^2$ is the Zariski tangent-space dimension. Curvilinear quotients $k[\\epsilon]/(\\epsilon^n)$ have embedding dimension $1$; \"fat points\" $k[x,y]/(x,y)^n$ have embedding dimension $2$. Both have $\\mathfrak{m}^n=0$ but $\\mathfrak{m}^{n-1}\\ne 0$.</p>\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -345,19 +379,11 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-artloc"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -366,20 +392,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"localize\">\n<h2>8. Localization</h2>\n<p>Localization is the algebraic shadow of \"zooming in\". Pick a multiplicatively closed set $S\\subset A$ (with $1\\in S$, closed under multiplication, not containing $0$ unless you want to kill the ring). The <strong>localization</strong></p>\n<p style=\"text-align:center\">$S^{-1}A = \\{a/s : a\\in A, s\\in S\\} / \\sim, \\qquad a/s \\sim a'/s' \\iff \\exists t\\in S,\\; t(a s' - a' s) = 0.$</p>\n<p>The extra \"$t$\" is there to handle zero-divisors. Two important special cases:</p>\n<p><span class=\"pill\">$A_f$</span> invert a single element $f$. Geometrically: remove $V(f)$ from $\\Spec$. $\\Spec(A_f) = D(f)$.</p>\n<p><span class=\"pill\">$A_\\mathfrak{p}$</span> invert <em>everything outside</em> a prime $\\mathfrak{p}$. The result is a <em>local ring</em>: one maximal ideal, namely $\\mathfrak{p}A_\\mathfrak{p}$. This is the local ring \"at the point $\\mathfrak{p}$\".</p>\n<div class=\"note\">Primes of $S^{-1}A$ = primes of $A$ disjoint from $S$. Hence $\\Spec(A_\\mathfrak{p})=\\{\\mathfrak{q}\\subseteq\\mathfrak{p}\\}$ and $\\Spec(A_f)=\\{\\mathfrak{q}:f\\notin\\mathfrak{q}\\}$. The residue field $A_\\mathfrak{p}/\\mathfrak{p}A_\\mathfrak{p} = \\mathrm{Frac}(A/\\mathfrak{p})$ is the \"function field of the stalk\".</div>\n\n"
+          "html": "<section id=\"localize\">\n<h2>8. Localization</h2>\n<p>From $\\mathbb Z$ we make fractions. If we allow only the powers of $2$ as denominators, we get $\\mathbb Z[\\frac12]$. Can we do the same with $\\mathbb Z/12$? There is a danger: $2^2\\cdot3=0$ in $\\mathbb Z/12$, and if we may divide by $2$, then $3$ must be $0$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "commutative-algebra-localization",
+          "slug": "ring-planes",
           "params": {
             "widgetId": "w-loc",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-loc\">\n  <div class=\"hd\"><div class=\"ttl\">Localization computer</div><div class=\"hint\">pick a ring, pick what to invert</div></div>\n  <div class=\"row\">\n    <label for=\"loc-ring\">ring:</label>\n    <select id=\"loc-ring\">\n      <option value=\"Z\">ℤ</option>\n      <option value=\"Z12\">ℤ/12</option>\n      <option value=\"Z30\">ℤ/30</option>\n      <option value=\"Z6\">ℤ/6</option>\n    </select>\n    <label for=\"loc-mode\">invert:</label>\n    <select id=\"loc-mode\">\n      <option value=\"f\">single element A_f</option>\n      <option value=\"p\">complement of prime A_𝔭</option>\n    </select>\n    <label for=\"loc-elt\">element:</label>\n    <input type=\"number\" id=\"loc-elt\" value=\"2\" style=\"width:90px\">\n  </div>\n  <div class=\"readout\" id=\"loc-out\"></div>\n</div>",
-            "bodyScript": "<script>\n/* =============================== SECTION 3: localization =============================== */\n(function(){\n  const ringSel = $('#loc-ring'), modeSel = $('#loc-mode'),\n        eltIn = $('#loc-elt'), out = $('#loc-out');\n\n  function compute(){\n    const ring = ringSel.value, mode = modeSel.value;\n    let elt = parseInt(eltIn.value,10);\n    if(!isFinite(elt)){ out.textContent='bad element'; return; }\n    const lines = [];\n\n    if(ring==='Z'){\n      lines.push('A = ℤ');\n      if(mode==='f'){\n        if(elt===0){ lines.push('inverting 0 kills everything: ℤ[1/0] = 0'); out.textContent=lines.join('\\n'); return; }\n        lines.push(`S = {1, ${elt}, ${elt}², …}`);\n        const fact = factorizeInt(Math.abs(elt));\n        const pstr = fact.map(([p,e])=>e===1?`${p}`:`${p}^${e}`).join(' · ') || '1';\n        lines.push(`S^{-1}ℤ = ℤ[1/${elt}]`);\n        if(fact.length){\n          lines.push(`        = ℤ[1/${fact.map(f=>f[0]).join(', 1/')}]`);\n        }\n        lines.push(`Spec = Spec(ℤ) − V(${elt}) = {(p) : p prime, p ∤ ${elt}}`);\n        lines.push(`removed points: ${fact.map(f=>`(${f[0]})`).join(', ') || 'none'}`);\n        lines.push('local? no (infinitely many primes remain)');\n      } else {\n        if(elt===0){\n          lines.push('S = ℤ − (0) = all non-zero integers');\n          lines.push('S^{-1}ℤ = ℚ (fraction field)');\n          lines.push('this is ℤ localized at the generic point (0)');\n          lines.push('local ring: maximal ideal (0), residue field ℚ');\n        } else if(isPrime(Math.abs(elt))){\n          const p = Math.abs(elt);\n          lines.push(`𝔭 = (${p})`);\n          lines.push(`S = ℤ − (${p}) = {integers coprime to ${p}}`);\n          lines.push(`S^{-1}ℤ = ℤ_{(${p})} = {a/b : p ∤ b}`);\n          lines.push(`this is a DVR — local, maximal ideal (${p}), residue field 𝔽${p}`);\n          lines.push(`Spec = {(0), (${p})} — the generic point and the closed point`);\n        } else {\n          lines.push(`(${elt}) is not prime in ℤ — pick a prime or 0`);\n        }\n      }\n    } else {\n      // Z/n\n      const n = ring==='Z12'?12: ring==='Z30'?30: 6;\n      lines.push(`A = ℤ/${n}`);\n      if(mode==='f'){\n        const a = mod(elt, n);\n        const g = gcd(a, n);\n        lines.push(`invert ${a} ∈ ℤ/${n}`);\n        lines.push(`S = {1, ${a}, ${a}², …} mod ${n}`);\n        // In Z/n, inverting a: a has finite powers, eventually periodic. S^{-1}A = A/(ann) essentially.\n        // S^{-1}(Z/n) = Z/(n/gcd(n,a^∞)) where gcd(n,a^∞) = radical stuff.\n        // Actually: inverting a in Z/n gives Z/n[1/a]. Let d = gcd(n, a^k) for large k.\n        // Result: Z/n localized at {powers of a} = Z/(n/d), where d = largest divisor of n whose prime factors divide a.\n        let d = 1;\n        // primes of n dividing a:\n        for(const [p] of factorizeInt(n)){\n          if(a % p === 0){\n            // find largest power of p dividing n\n            let q = 1; while(n % (q*p) === 0) q *= p;\n            d *= q;\n          }\n        }\n        const m = n/d;\n        if(m===1){\n          lines.push(`a eventually generates all primes of ${n}; S hits 0`);\n          lines.push(`S^{-1}A = 0`);\n        } else {\n          lines.push(`primes of ${n} dividing ${a}: ${factorizeInt(n).filter(([p])=>a%p===0).map(f=>f[0]).join(', ') || 'none'}`);\n          lines.push(`\"killed\" factor d = ${d}`);\n          lines.push(`S^{-1}(ℤ/${n}) ≅ ℤ/${m}`);\n          if(m>1 && factorizeInt(m).length===1 && factorizeInt(m)[0][1]===1){\n            lines.push(`local? yes — residue field 𝔽${m}`);\n          }\n        }\n      } else {\n        const p = Math.abs(elt);\n        // check p is prime and divides n\n        if(!isPrime(p) || n%p!==0){\n          lines.push(`(${p}) is not a prime ideal of ℤ/${n} — use a prime dividing ${n}`);\n        } else {\n          lines.push(`𝔭 = (${p})`);\n          lines.push(`S = ℤ/${n} − (${p}) = units ∪ (elements whose gcd with ${n} doesn't include ${p})`);\n          // (Z/n)_𝔭 ≅ Z/p^k where p^k || n\n          let k = 0, N = n; while(N%p===0){ N/=p; k++; }\n          const pk = Math.pow(p,k);\n          lines.push(`(ℤ/${n})_{(${p})} ≅ ℤ/${pk}`);\n          lines.push(`local ring — unique maximal ideal (${p}), residue field 𝔽${p}`);\n          lines.push(`this is the \"stalk at the point (${p}) ∈ Spec(ℤ/${n})\"`);\n        }\n      }\n    }\n    out.textContent = lines.join('\\n');\n  }\n\n  ringSel.addEventListener('change', compute);\n  modeSel.addEventListener('change', compute);\n  eltIn.addEventListener('input', compute);\n  compute();\n})();\n</script>"
+            "title": "Fractions in ℤ/12",
+            "hint": "choose $s$; the powers of $s$ are the denominators",
+            "figure": "kernel",
+            "controls": "<div class=\"row\"><label for=\"lo-s\">$s$</label><input id=\"lo-s\" type=\"range\" min=\"1\" max=\"11\" step=\"1\" value=\"1\" aria-label=\"The number s\"><span id=\"lo-s-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>A clean example worth carrying around: $\\mathbb{Z}_{(p)}$ = rationals with denominator coprime to $p$. It's local, its maximal ideal is $(p)$, its residue field is $\\mathbb{F}_p$. Inverting $p$ instead gives $\\mathbb{Z}[1/p]$, whose Spec is $\\Spec(\\mathbb{Z})\\setminus\\{(p)\\}$.</p>\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Definition.</strong> Let $S\\subseteq A$ contain $1$ and all products of its elements. The <strong>localization</strong> $S^{-1}A$ is the ring of fractions $\\frac as$ with $a\\in A$, $s\\in S$, where\n<p style=\"text-align:center\">$\\displaystyle \\frac as=\\frac{a'}{s'}\\quad\\Longleftrightarrow\\quad t\\,(as'-a's)=0\\ \\text{ for some }t\\in S.$</p></div>\n<p>So $\\frac a1=0$ exactly if $ta=0$ for some $t\\in S$. In an integral domain with $0\\notin S$ this happens only for $a=0$, and we get a subring of the field of fractions $\\operatorname{Frac}(A)$.</p>\n<p>Two choices of $S$ are the most important ones:</p>\n<ul>\n<li>$S=\\{1,f,f^2,\\dots\\}$. We write $A_f$. The denominators are the powers of $f$.</li>\n<li>$S=A\\setminus\\mathfrak p$ for a prime ideal $\\mathfrak p$. We write $A_{\\mathfrak p}$. The denominators are all elements that are not zero at the point $\\mathfrak p$.</li>\n</ul>\n<div class=\"ok\"><strong>Theorem.</strong> The prime ideals of $S^{-1}A$ correspond to the prime ideals of $A$ that contain no element of $S$. So $\\Spec(A_f)$ is $D(f)$, and the prime ideals of $A_{\\mathfrak p}$ correspond to the prime ideals $\\mathfrak q\\subseteq\\mathfrak p$. In particular $A_{\\mathfrak p}$ is a local ring with the maximal ideal $\\mathfrak pA_{\\mathfrak p}$.</div>\n<p>The field $\\kappa(\\mathfrak p)=A_{\\mathfrak p}/\\mathfrak pA_{\\mathfrak p}=\\operatorname{Frac}(A/\\mathfrak p)$ is the <strong>residue field</strong> of the point.</p>\n<p><strong>Example.</strong> $\\mathbb Z_{(p)}$ consists of the fractions whose denominator is not divisible by $p$. It has two prime ideals, $(0)$ and $(p)$, and $\\kappa=\\mathbb F_p$. The ring $\\mathbb Z[\\frac1p]$ is a different one: here $p$ is a unit, and all other primes remain.</p>\n<p>Modules are localized in the same way, $S^{-1}M=S^{-1}A\\otimes_AM$. If a sequence of modules is exact, it is exact after localization.</p>\n<div class=\"ok\"><strong>Theorem.</strong> A module $M$ is $0$ if and only if $M_{\\mathfrak m}=0$ for all maximal ideals $\\mathfrak m$.</div>\n<p><strong>Proof.</strong> Let $x\\ne0$ in $M$. The ideal $\\{a:\\ ax=0\\}$ is not $A$, so it lies in a maximal ideal $\\mathfrak m$. No element outside $\\mathfrak m$ kills $x$, so $\\frac x1\\ne0$ in $M_{\\mathfrak m}$. $\\square$</p>\n<p>So a linear map is injective, or surjective, exactly if it is so at every point.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -396,19 +436,11 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-loc"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -417,7 +449,7 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"completion\">\n<h2>9. Completion</h2>\n\n<p>Completion is the second universal construction (after localization §8): instead of inverting elements, you inject every Cauchy sequence as a limit. For a ring $R$ and an ideal $I$:</p>\n\n$$\\hat R_I \\;=\\; \\varprojlim_{n} R/I^n \\;=\\; \\Big\\{\\,(r_n) \\in \\prod_n R/I^n \\;:\\; r_{n+1} \\equiv r_n \\pmod{I^n}\\,\\Big\\}.$$\n\n<p>The map $R \\to \\hat R_I$, $r \\mapsto (r \\bmod I^n)_n$, is the universal continuous ring map into an $I$-adically complete topological ring.</p>\n\n<div class=\"ok\"><strong>Canonical examples.</strong>\n<ul>\n<li>$R = \\mathbb{Z}$, $I = (p)$ → $\\hat R_I = \\mathbb{Z}_p$, the $p$-adic integers.</li>\n<li>$R = k[x]$, $I = (x)$ → $\\hat R_I = k[\\![x]\\!]$, formal power series.</li>\n<li>$R = \\mathcal{O}_X$, $I = \\mathfrak{m}_x$ → the local ring $\\widehat{\\mathcal{O}}_{X,x}$ at a point of a scheme — the algebraic model of \"infinitesimal neighborhood of $x$.\"</li>\n</ul></div>\n\n<p>For a Noetherian local ring $(R, \\mathfrak{m})$, completion has three structural payoffs:</p>\n\n<ul>\n<li><strong>Faithful flatness.</strong> $\\hat R$ is faithfully flat over $R$, so completion preserves and reflects exact sequences. Proofs about $R$ that go via $\\hat R$ are legitimate.</li>\n<li><strong>Krull's intersection theorem.</strong> $\\bigcap_n \\mathfrak{m}^n = 0$ in any Noetherian local ring — equivalently, $R$ injects into $\\hat R$.</li>\n<li><strong>Hensel's lemma.</strong> If $R$ is complete local, every factorization of a polynomial in $R/\\mathfrak{m}[x]$ as a product of coprime factors lifts to a factorization in $R[x]$. The lifting principle that makes $p$-adic methods work.</li>\n</ul>\n\n<p>Cohen's structure theorem then says every complete Noetherian local ring containing a field is (formally) a power series ring over its residue field modulo regular relations: $\\hat R \\cong k[\\![x_1,\\ldots,x_d]\\!] / (f_1,\\ldots,f_r)$. Local algebra reduces to formal-series algebra after completion.</p>\n\n"
+          "html": "<section id=\"completion\">\n<h2>9. Completion</h2>\n<p>No whole number has the square $-1$. But modulo $5$ the numbers $2$ and $3$ do, because $2^2+1=5$. Can we improve the solution step by step, modulo $25$, then modulo $125$?</p>"
         },
         {
           "type": "raw",
@@ -425,20 +457,26 @@
         },
         {
           "type": "widget",
-          "slug": "commutative-algebra-completion",
+          "slug": "ring-planes",
           "params": {
             "widgetId": "w-commutative-algebra-completion",
-            "title": "The p-adic integers: ℤ_p = lim ℤ/pⁿ",
-            "hint": "Pick a prime and an element; watch the coherent residue tower. −1 = …(p−1)(p−1)."
+            "title": "A square root, digit by digit",
+            "hint": "choose the digits of $x$ in base $5$, from left to right",
+            "figure": "digits",
+            "controls": "<div class=\"row\" id=\"di-e\" role=\"group\" aria-label=\"Choose the equation\"><span class=\"small\">Equation</span><button type=\"button\" data-v=\"-1\">$x^2=-1$</button><button type=\"button\" data-v=\"2\">$x^2=2$</button></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-commutative-algebra-completion"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>For $x^2=-1$ each step has exactly one solution over the one before. The infinite sequence of digits is not a whole number. We make a ring in which it is an element.</p>\n<div class=\"ok\"><strong>Definition.</strong> The <strong>completion</strong> of a ring $A$ at an ideal $I$ is\n<p style=\"text-align:center\">$\\displaystyle \\hat A=\\varprojlim_nA/I^n=\\Bigl\\{(a_1,a_2,\\dots):\\ a_n\\in A/I^n,\\ a_{n+1}\\equiv a_n\\ (\\mathrm{mod}\\ I^n)\\Bigr\\}.$</p>\nThere is a homomorphism $A\\to\\hat A$, $a\\mapsto(a,a,\\dots)$. If it is an isomorphism, $A$ is <strong>complete</strong>.</div>\n<ul>\n<li>For $A=\\mathbb Z$ and $I=(p)$ we get the ring $\\mathbb Z_p$ of <strong>$p$-adic integers</strong>. An element is an infinite sum $c_0+c_1p+c_2p^2+\\dots$ with digits $0\\le c_k\\lt p$.</li>\n<li>For $A=K[x]$ and $I=(x)$ we get the ring $K[[x]]$ of power series.</li>\n</ul>\n<div class=\"ok\"><strong>Hensel's lemma.</strong> Let $A$ be a complete local ring with the maximal ideal $\\mathfrak m$, and let $f\\in A[x]$ be monic. If $\\bar a\\in A/\\mathfrak m$ is a simple root of $f$ modulo $\\mathfrak m$, then $f$ has exactly one root $a\\in A$ in the class $\\bar a$.</div>\n<p><strong>Proof.</strong> Suppose that $f(a_n)\\in\\mathfrak m^n$. We look for $a_{n+1}=a_n+h$ with $h\\in\\mathfrak m^n$. We have $f(a_n+h)\\equiv f(a_n)+f'(a_n)\\,h$ modulo $\\mathfrak m^{n+1}$. The root is simple, so $f'(a_n)\\notin\\mathfrak m$, and it is a unit. So $h=-f(a_n)/f'(a_n)$ works, and modulo $\\mathfrak m^{n+1}$ it is the only choice. $\\square$</p>\n<p>In $\\mathbb Z_5$ the polynomial $x^2+1$ has the two simple roots $2$ and $3$ modulo $5$, so $-1$ has two square roots. In $\\mathbb Z_2$ this argument does not work for $x^2+1$: modulo $2$ it is $(x-1)^2$, a double root.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Krull). In a Noetherian local ring $\\bigcap_n\\mathfrak m^n=0$. So the map $A\\to\\hat A$ for $I=\\mathfrak m$ is injective.</div>\n<p>For a Noetherian ring $A$ and finitely generated modules, completion keeps exact sequences exact, and $\\hat M\\cong\\hat A\\otimes_AM$.</p>\n<p>Completion looks more closely than localization. The curve $y^2=x^3+x^2$ is irreducible, also in the local ring at $(0,0)$. But in $K[[x,y]]$, if $2$ is a unit in $K$, the element $1+x$ has a square root $u$, and $y^2-x^3-x^2=(y-xu)(y+xu)$. So near the origin we see two branches.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -447,7 +485,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -456,32 +498,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"flat\">\n<h2>10. Flatness</h2>\n<p>Tensoring is right-exact but not always left-exact. An $A$-module $M$ is <strong>flat</strong> if tensoring with $M$ preserves injections — equivalently, preserves all short exact sequences:</p>\n<p style=\"text-align:center\">$0\\to N'\\to N\\to N''\\to 0$ remains exact after $-\\otimes_A M$.</p>\n<p>Equivalently: $\\mathrm{Tor}_1^A(M,-)=0$. The implication chain is</p>\n<p style=\"text-align:center\">free $\\Rightarrow$ projective $\\Rightarrow$ flat $\\Rightarrow$ torsion-free,</p>\n<p>and over a PID the last implication reverses, so over $\\mathbb{Z}$: flat = torsion-free. Hence $\\mathbb{Z}/n$ is <em>not</em> flat over $\\mathbb{Z}$ for any $n\\ge 2$.</p>\n\n<div class=\"note\"><strong>The canonical failure.</strong> The sequence $0\\to\\mathbb{Z}\\xrightarrow{n}\\mathbb{Z}\\to\\mathbb{Z}/n\\to 0$ tensored with $\\mathbb{Z}/n$ gives\n$$\\mathbb{Z}/n\\xrightarrow{n=0}\\mathbb{Z}/n\\to\\mathbb{Z}/n\\to 0,$$\nso the first map becomes zero and is no longer injective. The kernel is $\\mathrm{Tor}_1^\\mathbb{Z}(\\mathbb{Z}/n,\\mathbb{Z}/n)=\\mathbb{Z}/n$.</div>\n\n"
+          "html": "<section id=\"flat\">\n<h2>10. Flat modules</h2>\n<p>Take a ring $B$ that contains a parameter $t$, for example $B=K[t,x]/(x^2-t)$. For each number $t_0$ we get a ring $B/(t-t_0)B$, the functions on the points over $t_0$. So $B$ is a family of rings. In a good family the members change without jumps. How can we see this in $B$?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "commutative-algebra-flatness",
+          "slug": "ring-planes",
           "params": {
             "widgetId": "w-flat",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-flat\">\n  <div class=\"hd\"><div class=\"ttl\">Flatness tester</div><div class=\"hint\">tensor a SES with a module M</div></div>\n  <div class=\"row\">\n    <label for=\"fl-a\">SES: 0 →</label>\n    <select id=\"fl-a\"><option value=\"Z\">ℤ</option><option value=\"Z/2\">ℤ/2</option><option value=\"Z/4\">ℤ/4</option><option value=\"Z/6\">ℤ/6</option></select>\n    <label for=\"fl-b\">→</label>\n    <select id=\"fl-b\"><option value=\"Z\">ℤ</option><option value=\"Z/4\">ℤ/4</option><option value=\"Z/8\">ℤ/8</option><option value=\"Z/12\">ℤ/12</option></select>\n    <label>→ ? → 0</label>\n  </div>\n  <div class=\"row\">\n    <label for=\"fl-n\">injection multiplies by n =</label>\n    <input type=\"number\" id=\"fl-n\" value=\"2\" min=\"1\" style=\"width:70px\">\n    <label for=\"fl-m\" style=\"margin-left:1rem\">tensor with M =</label>\n    <select id=\"fl-m\">\n      <option value=\"Z\">ℤ (free, flat)</option>\n      <option value=\"Z/2\" selected>ℤ/2</option>\n      <option value=\"Z/3\">ℤ/3</option>\n      <option value=\"Q\">ℚ</option>\n      <option value=\"Z[1/2]\">ℤ[1/2]</option>\n    </select>\n  </div>\n  <div class=\"readout\" id=\"fl-out\"></div>\n</div>",
-            "bodyScript": "<script>\n/* =============================== SECTION 4: flatness =============================== */\n(function(){\n  // Express each group as its order (0 = Z)\n  function parse(s){\n    if(s==='Z') return 0;\n    if(s==='Q') return -1;            // special: Q\n    if(s==='Z[1/2]') return -2;       // special: Z[1/2]\n    const m = s.match(/^Z\\/(\\d+)$/);\n    if(m) return parseInt(m[1],10);\n    return null;\n  }\n  function fmt(x){\n    if(x===0) return 'ℤ';\n    if(x===-1) return 'ℚ';\n    if(x===-2) return 'ℤ[1/2]';\n    if(x===1) return '0';\n    return `ℤ/${x}`;\n  }\n  // Tensor over Z of two such objects\n  function tens(a,b){\n    // handle Q, Z[1/2]\n    if(a===-1 || b===-1){\n      // ⊗ Q: kills torsion and tensors ranks\n      if(a===-1 && b===-1) return -1;\n      const other = a===-1 ? b : a;\n      if(other===0) return -1;     // Z ⊗ Q = Q\n      if(other>0) return 1;        // torsion ⊗ Q = 0\n    }\n    if(a===-2 || b===-2){\n      // ⊗ Z[1/2]: kills 2-torsion; keeps odd torsion\n      if(a===-2 && b===-2) return -2;\n      const other = a===-2 ? b : a;\n      if(other===0) return -2;\n      if(other>0){\n        // Z/n ⊗ Z[1/2] = Z[1/2]/n = (Z/n)[1/2], which kills 2-power part of n\n        let odd = other; while(odd%2===0) odd/=2;\n        return odd===1 ? 1 : odd;\n        // technically this is (Z/odd)[1/2]=Z/odd, since 2 is a unit mod odd\n      }\n    }\n    if(a===0 && b===0) return 0;\n    if(a===0) return b;\n    if(b===0) return a;\n    if(a===1 || b===1) return 1;\n    return gcd(a,b);\n  }\n  function mulBy(n, M){\n    // \"multiplication by n\" map: M -> M (as an abelian group). Return kernel and image as order values.\n    // For M of order m>0: ker(·n on Z/m) = Z/gcd(n,m); image = n·(Z/m) has order m/gcd(n,m), which as subgroup ≅ Z/(m/gcd(n,m))\n    // For M=Z: ker = 0; image = nZ\n    // For M=Q: ker = 0; image = Q\n    // For M=Z[1/2] with n>0: ker=0 unless n has odd factor? Actually multiplication by n on Z[1/2] has kernel 0 always (torsion-free)\n    if(M===0){ return { ker: 1, coker: n===1?1:n, injective: true }; }\n    if(M===-1){ return { ker:1, coker:1, injective:true }; } // Q torsion-free divisible\n    if(M===-2){\n      let odd = n; while(odd%2===0) odd/=2;\n      return { ker:1, coker: odd===1?1:odd, injective:true };\n    }\n    if(M===1){ return {ker:1, coker:1, injective:true}; }\n    const g = gcd(n, M);\n    // kernel = Z/g; coker = Z/g? Actually:\n    // on Z/m, multiplication by n has kernel = Z/gcd(n,m); image has order m/gcd(n,m); coker has order gcd(n,m).\n    return { ker: g===1?1:g, coker: g===1?1:g, injective: g===1 };\n  }\n\n  const elA = $('#fl-a'), elB = $('#fl-b'), elN = $('#fl-n'), elM = $('#fl-m'),\n        out = $('#fl-out');\n\n  function compute(){\n    const A = parse(elA.value), B = parse(elB.value), M = parse(elM.value);\n    const n = Math.max(1, parseInt(elN.value,10)||1);\n    if(A===null||B===null||M===null){ out.textContent='bad input'; return; }\n    // Is 0 -> A -n-> B -> C -> 0 actually exact? Need: multiplication by n on A -> B is injective, and quotient is C.\n    // For simplicity: require A and B such that ·n: A -> B is well-defined and injective.\n    // A -> B is injective iff multiplication by n kills nobody in A AND image has order |A| (no collapse).\n    // Easiest: just check |A|·n ≤ |B| or similar. Here we just compute assuming user provides a valid SES.\n    const lines = [];\n    lines.push(`SES:  0 → ${fmt(A)} —·${n}→ ${fmt(B)} → C → 0`);\n    // compute C = B / (n·A in B)\n    let C;\n    if(B===0){\n      if(A===0) C = n===1?1:n;\n      else if(A>0) C = 1; // injection of Z/k into Z impossible unless k=1\n      else C = 0; // Q into Z impossible\n    } else if(B>0){\n      if(A===0){\n        // image of n·Z in Z/B is nZ/B = Z/gcd(n,B) if n and B... actually image = n·(Z mod B). subgroup of order B/gcd(n,B), quotient of order gcd(n,B)\n        C = gcd(n,B)===1?1:gcd(n,B);\n      } else {\n        // image of n·(Z/A) in Z/B: makes sense if A | B / gcd(n,B) or something. treat as ker(Z/B -> Z/(B - nA)), for user-selected A>0 we just compute formally as Z/(B / (n·A))\n        // we'll assume valid: C has order B/A (for Z/A -> Z/B via nA=B... hack)\n        // Actually: embed Z/A as the subgroup (B/A)Z/B provided A | B; in that case ·n just describes which subgroup.\n        if(B%A===0){\n          C = A===1?1:(B/A);\n        } else C = null;\n      }\n    }\n    if(C===null){\n      lines.push('(this choice of A, B does not form a valid SES — pick compatible sizes)');\n      out.textContent = lines.join('\\n');\n      return;\n    }\n    lines.push(`        (so C ≅ ${fmt(C)})`);\n    lines.push('');\n    // now tensor with M\n    const tA = tens(A,M), tB = tens(B,M), tC = tens(C,M);\n    lines.push(`tensor with M = ${fmt(M)}:`);\n    lines.push(`      ${fmt(tA)} —·${n}→ ${fmt(tB)} → ${fmt(tC)} → 0`);\n    const mb = mulBy(n, tA);\n    const inj = mb.injective;\n    const ker = mb.ker;\n    lines.push('');\n    lines.push(`ker(·${n} on ${fmt(tA)}) = ${fmt(ker)}`);\n    if(inj){\n      lines.push('');\n      lines.push('exactness preserved at the left end.');\n      if(M===0 || M===-1){\n        lines.push(`(${fmt(M)} is flat — free / torsion-free over ℤ)`);\n      } else if(M===-2){\n        lines.push('ℤ[1/2] is flat (a localization of ℤ).');\n      }\n    } else {\n      lines.push('');\n      lines.push('INJECTIVITY FAILS — multiplication by '+n+' has kernel '+fmt(ker));\n      lines.push(`so 0 → ${fmt(tA)} → ${fmt(tB)} is not exact on the left.`);\n      lines.push(`Tor₁^ℤ(M, C) ≅ ${fmt(ker)} (this is the obstruction)`);\n      lines.push(`→ ${fmt(M)} is NOT flat over ℤ.`);\n    }\n    out.textContent = lines.join('\\n');\n  }\n  [elA,elB,elN,elM].forEach(e=>e.addEventListener('change', compute));\n  elN.addEventListener('input', compute);\n  compute();\n})();\n</script>"
+            "title": "Three families of points",
+            "hint": "choose a family and move $t$",
+            "figure": "families",
+            "controls": "<div class=\"row\" id=\"fa-f\" role=\"group\" aria-label=\"Choose the family\"><span class=\"small\">Family</span><button type=\"button\" data-v=\"square\">$x^2=t$</button><button type=\"button\" data-v=\"extra\">$tx=0,\\ x^2=x$</button><button type=\"button\" data-v=\"inverse\">$tx=1$</button></div><div class=\"row\"><label for=\"fa-t\">$t$</label><input id=\"fa-t\" type=\"range\" min=\"-8\" max=\"8\" step=\"1\" value=\"4\" aria-label=\"The parameter t\"><span id=\"fa-t-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p class=\"small\">Recipe: tensoring with $M$ is a functor, so it turns $0\\to A\\xrightarrow{n}B\\to C\\to 0$ into $A\\otimes M\\xrightarrow{n}B\\otimes M\\to C\\otimes M\\to 0$ (the tail is exact; the head might not be). Injectivity of \"multiplication by $n$\" on $A\\otimes M$ is what flatness of $M$ buys you. Whenever $M$ has $n$-torsion, you lose it.</p>\n<p>Two facts organize the rest of the theory. <strong>Local criterion.</strong> For $A$ Noetherian and $M$ finitely generated, $M$ is flat iff $M_\\mathfrak{p}$ is free over $A_\\mathfrak{p}$ for every prime $\\mathfrak{p}$; equivalently $\\mathrm{Tor}_1^A(A/\\mathfrak{m},M)=0$ at every maximal ideal. <strong>Flat = geometric fibres nice.</strong> A morphism $f\\colon X\\to Y$ is flat iff $\\mathcal{O}_{X,x}$ is flat over $\\mathcal{O}_{Y,f(x)}$ everywhere; in a flat family the Hilbert polynomial of the fibre is locally constant, which is the right notion of \"continuously varying scheme\".</p>\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./homological.html#complexes\">Chain complexes and homology</a></li>\n    <li><a href=\"./homological.html#exact\">Exact sequences</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>In the family with the jump there is an element $x\\ne0$ with $tx=0$. Multiplication by $t$ is injective on $K[t]$, but not on $B$.</p>\n<div class=\"ok\"><strong>Definition.</strong> An $A$-module $M$ is <strong>flat</strong> if for every injective linear map $L\\to N$ the map $L\\otimes_AM\\to N\\otimes_AM$ is injective too.</div>\n<p>The tensor product is right exact. So $M$ is flat exactly if tensoring with $M$ keeps all exact sequences exact. The first obstruction is a module $\\operatorname{Tor}_1^A(N,M)$: <a href=\"./homological.html#derived\">homological algebra</a> gives for $0\\to L\\to N\\to N/L\\to0$ an exact sequence</p>\n<p style=\"text-align:center\">$\\displaystyle \\operatorname{Tor}_1^A(N/L,M)\\to L\\otimes M\\to N\\otimes M\\to N/L\\otimes M\\to0,$</p>\n<p>and $M$ is flat exactly if $\\operatorname{Tor}_1^A(N,M)=0$ for all $N$.</p>\n<p><strong>Example.</strong> $\\mathbb Z/n$ is not flat over $\\mathbb Z$ for $n\\ge2$. The map $\\mathbb Z\\xrightarrow{\\,n\\,}\\mathbb Z$ is injective. After tensoring with $\\mathbb Z/n$ it is the zero map $\\mathbb Z/n\\to\\mathbb Z/n$. The kernel is $\\operatorname{Tor}_1(\\mathbb Z/n,\\mathbb Z/n)\\cong\\mathbb Z/n$.</p>\n<ul>\n<li>Free modules are flat. So are their direct summands, the projective modules.</li>\n<li>Every localization $S^{-1}A$ is flat over $A$. For example $\\mathbb Q$ is flat over $\\mathbb Z$, but not free.</li>\n<li>Over an integral domain a flat module has no torsion: $am=0$ implies $a=0$ or $m=0$. Over a principal ideal domain the converse holds too.</li>\n</ul>\n<div class=\"ok\"><strong>Theorem.</strong> Let $A$ be Noetherian and $M$ finitely generated. $M$ is flat if and only if $M_{\\mathfrak p}$ is free over $A_{\\mathfrak p}$ for every prime ideal $\\mathfrak p$. If $A$ is an integral domain, this holds if and only if the dimension of $M\\otimes_A\\kappa(\\mathfrak p)$ over $\\kappa(\\mathfrak p)$ is the same for all $\\mathfrak p$.</div>\n<p>The first two families in the figure are finitely generated as modules over $K[t]$. The third one is not, and there the dimension can change, although $K[t,\\frac1t]$ is flat.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./commutative-algebra.html#koszul-complex\">Commutative algebra</a> · Koszul complex</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -490,19 +534,27 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-flat"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./homological.html#complexes\">Chain complexes and homology</a></li>\n    <li><a href=\"./homological.html#exact\">Exact sequences</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./commutative-algebra.html#koszul-complex\">Commutative algebra</a> · Koszul complex</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -511,20 +563,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"nakayama\">\n<h2>11. Nakayama's lemma</h2>\n<p>Let $(A,\\mathfrak{m})$ be a local ring (one maximal ideal) with residue field $k=A/\\mathfrak{m}$.</p>\n<div class=\"note\"><strong>Nakayama.</strong> If $M$ is a finitely generated $A$-module with $\\mathfrak{m}M=M$, then $M=0$.</div>\n<p>The standard use: $M/\\mathfrak{m}M$ is a $k$-vector space, and a family $m_1,\\dots,m_r\\in M$ generates $M$ iff their images generate $M/\\mathfrak{m}M$. So <em>the dimension of $M/\\mathfrak{m}M$ is the minimal number of generators</em>.</p>\n<p>Applied to $M=\\mathfrak{m}$ itself: $\\mathfrak{m}/\\mathfrak{m}^2$ is a finite-dimensional $k$-vector space whose dual is the <strong>Zariski tangent space</strong> at the closed point. For a regular local ring this dimension equals $\\dim A$; the discrepancy $\\dim_k(\\mathfrak{m}/\\mathfrak{m}^2) - \\dim A$ measures singularity.</p>\n\n<p>For $A = k[x_1,\\dots,x_n]_{(x_1-a_1,\\dots,x_n-a_n)}/(f)$ (the local ring of $V(f)$ at a point $p=(a_1,\\dots,a_n)$), the Zariski tangent space is simply the kernel of the Jacobian of $f$ evaluated at $p$:</p>\n<p style=\"text-align:center\">$T_pV(f) = \\ker\\left(\\left.\\nabla f\\right|_p\\colon k^n\\to k\\right).$</p>\n<p>If $V(f)$ has dimension $n-1$ and $T_p$ has dimension $n-1$ also, $p$ is smooth. If $T_p = k^n$ — i.e. all partials vanish — $p$ is singular.</p>\n\n"
+          "html": "<section id=\"nakayama\">\n<h2>11. Nakayama's lemma and tangent spaces</h2>\n<p>Take a point $p$ on a plane curve $f(x,y)=0$ over $\\mathbb C$, and the local ring $A$ of the curve at $p$: the ring $\\mathbb C[x,y]/(f)$, localized at the ideal of $p$. Its maximal ideal $\\mathfrak m$ consists of the functions that are $0$ at $p$. It is generated by two elements, $x-p_1$ and $y-p_2$. When is one generator enough?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "commutative-algebra-nakayama",
+          "slug": "ring-planes",
           "params": {
             "widgetId": "w-tan",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-tan\">\n  <div class=\"hd\"><div class=\"ttl\">Zariski tangent space</div><div class=\"hint\">pick a plane curve and a point</div></div>\n  <div class=\"row\">\n    <label for=\"tan-pick\">f(x,y) =</label>\n    <select id=\"tan-pick\">\n      <option value=\"y2-x3-x2\">y² − x³ − x² (nodal cubic)</option>\n      <option value=\"y2-x3\">y² − x³ (cuspidal cubic)</option>\n      <option value=\"xy\">xy (coordinate cross)</option>\n      <option value=\"y2-x3-1\">y² − x³ − 1 (elliptic, smooth)</option>\n      <option value=\"x2+y2-1\">x² + y² − 1 (circle)</option>\n      <option value=\"x2-y2\">x² − y² (two lines crossing at origin)</option>\n    </select>\n  </div>\n  <div class=\"row\">\n    <label for=\"tan-a\">point (a,b) — a:</label>\n    <input type=\"number\" id=\"tan-a\" value=\"0\" step=\"0.5\" style=\"width:80px\">\n    <label for=\"tan-b\">b:</label>\n    <input type=\"number\" id=\"tan-b\" value=\"0\" step=\"0.5\" style=\"width:80px\">\n    <span class=\"small\" id=\"tan-verdict\"></span>\n  </div>\n  <div style=\"display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start\">\n    <svg id=\"tan-svg\" viewBox=\"-140 -140 280 280\" width=\"100%\" style=\"max-width:320px\"><title>Zariski tangent space</title></svg>\n    <div class=\"readout\" id=\"tan-out\"></div>\n  </div>\n</div>",
-            "bodyScript": "<script>\n/* =============================== SECTION 5: tangent space =============================== */\n(function(){\n  const CURVES = {\n    'y2-x3-x2': {\n      f: (x,y)=> y*y - x*x*x - x*x,\n      fx:(x,y)=> -3*x*x - 2*x,\n      fy:(x,y)=> 2*y,\n      label:'y² − x³ − x²',\n      singAt: [[0,0]],\n      xr:[-1.5,2.5], yr:[-2,2]\n    },\n    'y2-x3': {\n      f: (x,y)=> y*y - x*x*x,\n      fx:(x,y)=> -3*x*x,\n      fy:(x,y)=> 2*y,\n      label:'y² − x³',\n      singAt: [[0,0]],\n      xr:[-0.5,2.5], yr:[-2.5,2.5]\n    },\n    'xy': {\n      f: (x,y)=> x*y,\n      fx:(x,y)=> y,\n      fy:(x,y)=> x,\n      label:'xy',\n      singAt:[[0,0]],\n      xr:[-2,2], yr:[-2,2]\n    },\n    'y2-x3-1': {\n      f: (x,y)=> y*y - x*x*x - 1,\n      fx:(x,y)=> -3*x*x,\n      fy:(x,y)=> 2*y,\n      label:'y² − x³ − 1',\n      singAt:[],\n      xr:[-1.5,2.5], yr:[-3,3]\n    },\n    'x2+y2-1': {\n      f:(x,y)=> x*x+y*y-1,\n      fx:(x,y)=> 2*x,\n      fy:(x,y)=> 2*y,\n      label:'x² + y² − 1',\n      singAt:[],\n      xr:[-1.6,1.6], yr:[-1.6,1.6]\n    },\n    'x2-y2': {\n      f:(x,y)=> x*x-y*y,\n      fx:(x,y)=> 2*x,\n      fy:(x,y)=> -2*y,\n      label:'x² − y²',\n      singAt:[[0,0]],\n      xr:[-2,2], yr:[-2,2]\n    }\n  };\n\n  const pick = $('#tan-pick'), aIn = $('#tan-a'), bIn = $('#tan-b'),\n        out = $('#tan-out'), svg = $('#tan-svg'),\n        verdict = $('#tan-verdict');\n\n  function draw(curve, a, b){\n    svg.innerHTML = '';\n    const S = 100; // scale for ±1 math unit -> 100 px\n    const tx = x => x*S;\n    const ty = y => -y*S;\n    // axes\n    svg.appendChild(SVG('line',{x1:-130,y1:0,x2:130,y2:0,stroke:'var(--line)','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:0,y1:-130,x2:0,y2:130,stroke:'var(--line)','stroke-width':1}));\n    // plot curve via marching squares (implicit curve)\n    const N = 120;\n    const xmin=-1.5, xmax=1.5, ymin=-1.5, ymax=1.5;\n    const step = 3/N;\n    for(let i=0;i<N;i++) for(let j=0;j<N;j++){\n      const x0=xmin+i*step, x1=xmin+(i+1)*step;\n      const y0=ymin+j*step, y1=ymin+(j+1)*step;\n      const v00=curve.f(x0,y0), v10=curve.f(x1,y0),\n            v11=curve.f(x1,y1), v01=curve.f(x0,y1);\n      // draw edges where sign changes\n      function isect(va,vb,pa,pb){\n        const t = va/(va-vb);\n        return [pa[0]+t*(pb[0]-pa[0]), pa[1]+t*(pb[1]-pa[1])];\n      }\n      const pts = [];\n      if((v00>0)!==(v10>0)) pts.push(isect(v00,v10,[x0,y0],[x1,y0]));\n      if((v10>0)!==(v11>0)) pts.push(isect(v10,v11,[x1,y0],[x1,y1]));\n      if((v11>0)!==(v01>0)) pts.push(isect(v11,v01,[x1,y1],[x0,y1]));\n      if((v01>0)!==(v00>0)) pts.push(isect(v01,v00,[x0,y1],[x0,y0]));\n      if(pts.length===2){\n        svg.appendChild(SVG('line',{\n          x1:tx(pts[0][0]), y1:ty(pts[0][1]),\n          x2:tx(pts[1][0]), y2:ty(pts[1][1]),\n          stroke:'var(--blue)','stroke-width':1.4\n        }));\n      }\n    }\n    // point\n    if(isFinite(a) && isFinite(b)){\n      const onCurve = Math.abs(curve.f(a,b)) < 1e-6;\n      const fxv = curve.fx(a,b), fyv = curve.fy(a,b);\n      const sing = onCurve && Math.abs(fxv)<1e-9 && Math.abs(fyv)<1e-9;\n      // draw tangent line if smooth & on curve\n      if(onCurve && !sing){\n        // tangent direction: perpendicular to (fx,fy) is (fy,-fx)\n        const dx = fyv, dy = -fxv;\n        const L = Math.hypot(dx,dy);\n        const ux = dx/L, uy = dy/L;\n        const TL = 1.2;\n        svg.appendChild(SVG('line',{\n          x1: tx(a-TL*ux), y1: ty(b-TL*uy),\n          x2: tx(a+TL*ux), y2: ty(b+TL*uy),\n          stroke:'var(--yellow)','stroke-width':1.6, 'stroke-dasharray':'4 3'\n        }));\n      }\n      const col = !onCurve ? 'var(--mute)' : (sing ? 'var(--pink)' : 'var(--green)');\n      svg.appendChild(SVG('circle',{cx:tx(a),cy:ty(b),r:5,fill:col,stroke:'#111','stroke-width':1.5}));\n    }\n  }\n\n  function compute(){\n    const key = pick.value;\n    const curve = CURVES[key];\n    const a = parseFloat(aIn.value), b = parseFloat(bIn.value);\n    const lines = [];\n    lines.push(`f = ${curve.label}`);\n    lines.push(`p = (${a}, ${b})`);\n    const fval = curve.f(a,b);\n    const onCurve = Math.abs(fval) < 1e-6;\n    lines.push(`f(p) = ${fval.toFixed(3)}`);\n    if(!onCurve){\n      lines.push('point is not on V(f) — pick (a,b) satisfying f=0');\n      verdict.textContent = 'off the curve';\n      verdict.style.color = 'var(--mute)';\n      draw(curve,a,b);\n      out.textContent = lines.join('\\n');\n      return;\n    }\n    const fxv = curve.fx(a,b), fyv = curve.fy(a,b);\n    lines.push(`∇f(p) = (${fxv.toFixed(3)}, ${fyv.toFixed(3)})`);\n    const sing = Math.abs(fxv)<1e-9 && Math.abs(fyv)<1e-9;\n    if(sing){\n      lines.push('Jacobian is zero at p — T_p V(f) = k², dim = 2');\n      lines.push('but dim V(f) = 1, so p is SINGULAR');\n      lines.push('(the local ring 𝒪_p is not regular: dim 𝔪/𝔪² = 2 > 1 = dim)');\n      verdict.textContent = 'singular';\n      verdict.style.color = 'var(--pink)';\n    } else {\n      lines.push(`ker(∇f|_p) = line through (${fyv.toFixed(2)}, ${(-fxv).toFixed(2)})`);\n      lines.push('T_p V(f) = 1-dimensional');\n      lines.push('dim V(f) = 1 = dim T_p → p is SMOOTH');\n      lines.push(`(local ring 𝒪_p is a regular local ring of dim 1 — a DVR)`);\n      verdict.textContent = 'smooth';\n      verdict.style.color = 'var(--green)';\n    }\n    draw(curve,a,b);\n    out.textContent = lines.join('\\n');\n  }\n\n  pick.addEventListener('change',()=>{\n    // suggest a natural point\n    const c = CURVES[pick.value];\n    if(c.singAt.length){ aIn.value = c.singAt[0][0]; bIn.value = c.singAt[0][1]; }\n    compute();\n  });\n  aIn.addEventListener('input', compute);\n  bIn.addEventListener('input', compute);\n  compute();\n})();\n</script>"
+            "title": "Where a curve has no single tangent",
+            "hint": "choose a curve and move the point",
+            "figure": "tangents",
+            "controls": "<div class=\"row\" id=\"ta-c\" role=\"group\" aria-label=\"Choose the curve\"><span class=\"small\">Curve</span><button type=\"button\" data-v=\"parabola\">$y=x^2$</button><button type=\"button\" data-v=\"node\">$y^2=x^3+x^2$</button><button type=\"button\" data-v=\"cusp\">$y^2=x^3$</button></div><div class=\"row\"><label for=\"ta-t\">point</label><input id=\"ta-t\" type=\"range\" min=\"-5\" max=\"5\" step=\"1\" value=\"3\" aria-label=\"The position of the point\"><span id=\"ta-t-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n<p>The proof of Nakayama is a one-line determinant trick: if $m_1,\\dots,m_n$ generate $M$ and $\\mathfrak{m}M=M$, write each $m_i=\\sum_j a_{ij}m_j$ with $a_{ij}\\in\\mathfrak{m}$; Cayley–Hamilton applied to the matrix $a=(a_{ij})$ yields $\\det(I-a)\\cdot m_i = 0$ for all $i$. Since $\\det(I-a)\\equiv 1\\pmod{\\mathfrak{m}}$ it is a unit, forcing $M=0$. The same trick gives the determinantal form: if $\\phi\\colon M\\to M$ satisfies $\\phi(M)\\subset\\mathfrak{a}M$ for an ideal $\\mathfrak{a}$, then $\\phi$ satisfies a monic polynomial with non-leading coefficients in $\\mathfrak{a}$.</p>\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>To count generators we need a theorem that turns modules into vector spaces.</p>\n<div class=\"ok\"><strong>Nakayama's lemma.</strong> Let $A$ be a local ring with the maximal ideal $\\mathfrak m$, and let $M$ be a finitely generated module. If $\\mathfrak mM=M$, then $M=0$.</div>\n<p><strong>Proof.</strong> Let $m_1,\\dots,m_r$ be generators, with $r$ as small as possible, and suppose $r\\ge1$. Then $m_r\\in\\mathfrak mM$, so $m_r=a_1m_1+\\dots+a_rm_r$ with $a_i\\in\\mathfrak m$. So $(1-a_r)\\,m_r=a_1m_1+\\dots+a_{r-1}m_{r-1}$. Now $1-a_r$ is not in $\\mathfrak m$, so it is a unit. So $m_r$ is not needed, and $r$ was not the smallest number. $\\square$</p>\n<div class=\"ok\"><strong>Corollary.</strong> Let $\\kappa=A/\\mathfrak m$. Elements $m_1,\\dots,m_r$ generate $M$ if and only if their classes generate the vector space $M/\\mathfrak mM$ over $\\kappa$. So the smallest number of generators of $M$ is $\\dim_\\kappa M/\\mathfrak mM$.</div>\n<p><strong>Proof.</strong> Let $N$ be the submodule generated by the $m_i$. If the classes generate $M/\\mathfrak mM$, then $M=N+\\mathfrak mM$. So $\\mathfrak m(M/N)=M/N$, and $M/N=0$. $\\square$</p>\n<p>“Finitely generated” is needed. $\\mathbb Q$ is a module over $\\mathbb Z_{(p)}$ with $p\\,\\mathbb Q=\\mathbb Q$, and it is not $0$.</p>\n<p>We use this for $M=\\mathfrak m$ in a Noetherian local ring. The vector space $\\mathfrak m/\\mathfrak m^2$ is called the <strong>cotangent space</strong>. Its dual space is the <strong>Zariski tangent space</strong>. For the curve $f=0$ the space $\\mathfrak m/\\mathfrak m^2$ has the generators $x-p_1$ and $y-p_2$ and one relation, the linear part of $f$ at $p$:</p>\n<p style=\"text-align:center\">$\\displaystyle \\frac{\\partial f}{\\partial x}(p)\\,(x-p_1)+\\frac{\\partial f}{\\partial y}(p)\\,(y-p_2)=0.$</p>\n<p>If one of the two derivatives is not $0$, the dimension is $1$. The tangent space is the tangent line, and the curve is <strong>smooth</strong> at $p$. If both are $0$, the dimension is $2$, and $p$ is a <strong>singular</strong> point.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -533,19 +599,11 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-tan"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -554,16 +612,39 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"integral\">\n<h2>12. Integral extensions and Noether normalization</h2>\n<p>Fix a ring extension $A\\subseteq B$. An element $b\\in B$ is <strong>integral over $A$</strong> if it satisfies a monic polynomial</p>\n<p style=\"text-align:center\">$b^n + a_{n-1}b^{n-1} + \\cdots + a_1 b + a_0 = 0,\\qquad a_i\\in A.$</p>\n<p>Equivalently, $A[b]\\subseteq B$ is a finitely generated $A$-module. The set of integral elements is a subring — the <strong>integral closure</strong> of $A$ in $B$ — and $B$ is an <em>integral extension</em> when every element is integral. This generalizes \"algebraic number\" from $\\mathbb{Z}\\subseteq\\overline{\\mathbb{Q}}$ to arbitrary rings; $\\mathcal{O}_K$ is the integral closure of $\\mathbb{Z}$ in the number field $K$.</p>\n<div class=\"note\"><strong>Three foundational theorems.</strong>\n<ul style=\"margin:.4rem 0 .2rem 1.1rem;padding:0\">\n<li><strong>Lying over.</strong> For $A\\subseteq B$ integral and $\\mathfrak{p}\\subset A$ prime, there exists a prime $\\mathfrak{q}\\subset B$ with $\\mathfrak{q}\\cap A=\\mathfrak{p}$; the induced map $\\Spec(B)\\to\\Spec(A)$ is surjective.</li>\n<li><strong>Going up.</strong> A chain $\\mathfrak{p}_0\\subsetneq\\mathfrak{p}_1\\subsetneq\\cdots$ in $A$ lifts to a chain $\\mathfrak{q}_0\\subsetneq\\mathfrak{q}_1\\subsetneq\\cdots$ in $B$ above it; hence $\\dim A=\\dim B$ for integral extensions.</li>\n<li><strong>Incomparability.</strong> If $\\mathfrak{q}\\subsetneq\\mathfrak{q}'$ are primes of $B$ with $\\mathfrak{q}\\cap A=\\mathfrak{q}'\\cap A$, then $\\mathfrak{q}=\\mathfrak{q}'$ — fibers are zero-dimensional.</li>\n</ul></div>\n<p><strong>Noether normalization.</strong> If $B$ is a finitely generated $k$-algebra of Krull dimension $d$, there exist algebraically independent $y_1,\\dots,y_d\\in B$ with $k[y_1,\\dots,y_d]\\hookrightarrow B$ a finite (in particular integral) extension. Geometrically: every affine variety admits a finite surjection to some $\\mathbb{A}^d_k$, projecting it onto a polynomial coordinate system. This is the engine behind Hilbert's Nullstellensatz: maximal ideals of $k[x_1,\\dots,x_n]$ with $k=\\overline k$ are exactly $(x_1-a_1,\\dots,x_n-a_n)$, proved by showing any residue field $k[x_1,\\dots,x_n]/\\mathfrak{m}$ is finite over $k$ via normalization, hence equals $k$.</p>\n<p class=\"small\">Concretely: for $B=k[x,y]/(y^2-x^3-x)$ one can take $y_1=x$; then $B$ is a degree-2 extension of $k[x]$, realized by the covering map $(x,y)\\mapsto x$ that exhibits the elliptic curve as a double cover of the line branched at the roots of $x^3+x$. Going-up is why this projection is surjective on points.</p>\n\n"
+          "html": "<section id=\"integral\">\n<h2>12. Integral extensions</h2>\n<p>We project the hyperbola $xy=1$ to a line. Straight down, with $u=x$, no point of the curve lies above $u=0$. Is this better for other directions, $u=x+cy$? We count complex points, also those that the real picture does not show.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "commutative-algebra-integral-extensions",
+          "slug": "ring-planes",
           "params": {
             "widgetId": "w-int",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-int\">\n  <div class=\"hd\"><div class=\"ttl\">Integrality checker</div><div class=\"hint\">does α satisfy a monic polynomial over A?</div></div>\n  <div class=\"row\">\n    <label for=\"int-ring\">element over ℤ:</label>\n    <select id=\"int-ring\">\n      <option value=\"sqrt-5\">α = √−5</option>\n      <option value=\"cbrt2\">α = ∛2</option>\n      <option value=\"half\">α = 1/2</option>\n      <option value=\"gaussian\">α = i (imaginary unit)</option>\n      <option value=\"third\">α = 1/3</option>\n      <option value=\"phi\">α = (1+√5)/2 (golden ratio)</option>\n      <option value=\"rootof\">α = y with y² = x³+x (over k[x])</option>\n    </select>\n  </div>\n  <div class=\"readout\" id=\"int-out\" style=\"min-height:7em\"></div>\n</div>",
-            "bodyScript": "<script>\n/* =============================== SECTION 10: integrality checker =============================== */\n(function(){\n  const DATA = {\n    'sqrt-5': {\n      label:'α = √−5',\n      monic:'t² + 5 = 0',\n      integral:true,\n      reason:'α² = −5 ∈ ℤ, so α satisfies t² + 5 = 0 (monic, coefficients in ℤ).',\n      ring:'α generates the ring of integers ℤ[√−5] ⊂ ℚ(√−5).'\n    },\n    'cbrt2': {\n      label:'α = ∛2',\n      monic:'t³ − 2 = 0',\n      integral:true,\n      reason:'α³ = 2, so α satisfies t³ − 2 = 0 (monic).',\n      ring:'ℤ[∛2] is the ring of integers of ℚ(∛2).'\n    },\n    'half': {\n      label:'α = 1/2',\n      monic:'no monic integer polynomial vanishes at 1/2',\n      integral:false,\n      reason:'Rational roots of a monic ℤ[t] polynomial must divide the constant term and be integers (rational root theorem) — so the only rational integral elements over ℤ are ordinary integers.',\n      ring:'1/2 is algebraic (satisfies 2t − 1) but not integral.'\n    },\n    'gaussian': {\n      label:'α = i',\n      monic:'t² + 1 = 0',\n      integral:true,\n      reason:'i² = −1, so i satisfies t² + 1 = 0.',\n      ring:'ℤ[i] = Gaussian integers, the integral closure of ℤ in ℚ(i).'\n    },\n    'third': {\n      label:'α = 1/3',\n      monic:'no monic integer polynomial vanishes at 1/3',\n      integral:false,\n      reason:'Same reason as 1/2: rational root theorem blocks non-integer rationals.',\n      ring:'1/3 satisfies 3t − 1 = 0 — non-monic, so not integral.'\n    },\n    'phi': {\n      label:'α = (1+√5)/2',\n      monic:'t² − t − 1 = 0',\n      integral:true,\n      reason:'Direct check: ((1+√5)/2)² = (6+2√5)/4 = (3+√5)/2 = 1 + (1+√5)/2. So α² = α + 1.',\n      ring:'ℤ[α] is the ring of integers of ℚ(√5) — the \"full\" ring, not just ℤ[√5].'\n    },\n    'rootof': {\n      label:'α = y where y² = x³ + x',\n      monic:'t² − (x³+x) = 0 ∈ k[x][t]',\n      integral:true,\n      reason:'y satisfies t² − (x³+x) = 0, monic over k[x].',\n      ring:'k[x,y]/(y²−x³−x) is a degree-2 integral extension of k[x] — the affine elliptic curve, covered 2:1 by projection to the x-line.'\n    }\n  };\n  const pick = $('#int-ring'), out = $('#int-out');\n  function draw(){\n    const D = DATA[pick.value];\n    let msg = `${D.label}\\n\\nmonic relation: ${D.monic}\\n\\nreason: ${D.reason}\\n\\n`;\n    msg += D.integral ? '→ INTEGRAL ✓' : '→ NOT integral ✗';\n    msg += `\\n${D.ring}`;\n    out.textContent = msg;\n  }\n  pick.addEventListener('change', draw);\n  draw();\n})();\n</script>"
+            "title": "Projections of a hyperbola",
+            "hint": "choose the direction $c$ and the number $u$",
+            "figure": "projection",
+            "controls": "<div class=\"row\"><label for=\"no-c\">$c$</label><input id=\"no-c\" type=\"range\" min=\"-2\" max=\"2\" step=\"1\" value=\"0\" aria-label=\"The direction c\"><span id=\"no-c-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"no-u\">$u$</label><input id=\"no-u\" type=\"range\" min=\"-4\" max=\"4\" step=\"1\" value=\"2\" aria-label=\"The number u\"><span id=\"no-u-v\" class=\"small\"></span></div>"
           }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>For $c\\ne0$ the coordinate $x$ satisfies the equation $x^2-ux+c=0$ over $\\mathbb C[u]$, with leading coefficient $1$. This is what makes the difference.</p>\n<div class=\"ok\"><strong>Definition.</strong> Let $A\\subseteq B$ be rings. An element $b\\in B$ is <strong>integral</strong> over $A$ if $b^n+a_{n-1}b^{n-1}+\\dots+a_0=0$ for some $n\\ge1$ and $a_i\\in A$. If all elements of $B$ are integral, $B$ is an <strong>integral extension</strong> of $A$.</div>\n<p>An element $b$ is integral exactly if the ring $A[b]$ is finitely generated as a module over $A$. From this it follows that sums and products of integral elements are integral. So the integral elements form a ring, the <strong>integral closure</strong> of $A$ in $B$. An integral domain is <strong>integrally closed</strong> if it is its own integral closure in its field of fractions. $\\mathbb Z$ is integrally closed. $\\mathbb Z[\\sqrt5]$ is not: $\\frac{1+\\sqrt5}2$ satisfies $b^2-b-1=0$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $B$ be an integral extension of $A$.\n<ul>\n<li><strong>Lying over.</strong> For every prime ideal $\\mathfrak p$ of $A$ there is a prime ideal $\\mathfrak q$ of $B$ with $\\mathfrak q\\cap A=\\mathfrak p$.</li>\n<li><strong>Going up.</strong> If $\\mathfrak p\\subseteq\\mathfrak p'$ and $\\mathfrak q$ lies over $\\mathfrak p$, there is a $\\mathfrak q'\\supseteq\\mathfrak q$ over $\\mathfrak p'$.</li>\n<li><strong>Incomparability.</strong> If $\\mathfrak q\\subseteq\\mathfrak q'$ lie over the same $\\mathfrak p$, then $\\mathfrak q=\\mathfrak q'$.</li>\n</ul></div>\n<p>In the figure we found a direction in which the projection is good. This is always possible:</p>\n<div class=\"ok\"><strong>Noether normalization.</strong> Let $B\\ne0$ be a finitely generated algebra over a field $K$. There are elements $y_1,\\dots,y_d\\in B$ without a polynomial relation between them, such that $B$ is a finitely generated module over $K[y_1,\\dots,y_d]$.</div>\n<p>For $B=K[x,y]/(xy-1)$ we can take $y_1=x+y$, but not $y_1=x$.</p>\n<div class=\"ok\"><strong>Hilbert's Nullstellensatz.</strong> If $K$ is algebraically closed, every maximal ideal of $K[x_1,\\dots,x_n]$ has the form $(x_1-a_1,\\dots,x_n-a_n)$.</div>\n<p><strong>Proof.</strong> $L=K[x_1,\\dots,x_n]/\\mathfrak m$ is a field, and it is integral over some $K[y_1,\\dots,y_d]$. By lying over, every prime ideal of $K[y_1,\\dots,y_d]$ comes from a prime ideal of $L$. But $L$ has only the prime ideal $0$. So $d=0$, and $L$ is a finite extension of $K$. So $L=K$. If $a_i\\in K$ is the class of $x_i$, then $x_i-a_i\\in\\mathfrak m$, and these elements generate a maximal ideal. $\\square$</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "integral-extensions-ca",
+          "html": "<div class=\"quiz\" data-concept=\"integral-extensions-ca\"></div>"
         },
         {
           "type": "raw",
@@ -583,28 +664,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n\n"
-        },
-        {
-          "type": "quiz",
-          "concept": "integral-extensions-ca",
-          "html": "<div class=\"quiz\" data-concept=\"integral-extensions-ca\"></div>"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-int"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -613,20 +677,33 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"dim\">\n<h2>13. Dimension and primary decomposition</h2>\n<p>The <strong>Krull dimension</strong> of a ring $A$ is the supremum of lengths $n$ of chains</p>\n<p style=\"text-align:center\">$\\mathfrak{p}_0\\subsetneq\\mathfrak{p}_1\\subsetneq\\cdots\\subsetneq\\mathfrak{p}_n$</p>\n<p>of prime ideals. It's the algebraic shadow of \"dimension of a variety\". The basic table:</p>\n<div class=\"note\">\n$\\dim \\mathbb{Z} = 1$ (chains $(0)\\subsetneq(p)$) · $\\dim k = 0$ · $\\dim k[x] = 1$ · $\\dim k[x_1,\\dots,x_n] = n$ · $\\dim \\mathbb{Z}[x] = 2$. In general $\\dim A[x]=\\dim A + 1$ for $A$ Noetherian.\n</div>\n\n<p>For <em>quotients</em>: $\\dim A/I$ = longest chain of primes of $A$ <em>containing</em> $I$. Example: $k[x,y]/(xy)$ has $\\dim = 1$: its Spec is two coordinate lines meeting at the origin; the longest chain is (generic point of one line) $\\subsetneq$ (origin).</p>\n\n<p>Primary decomposition generalizes the fundamental theorem of arithmetic. Every ideal in a Noetherian ring admits $I=\\bigcap_i Q_i$ with each $Q_i$ primary; the associated primes $\\sqrt{Q_i}$ are intrinsic. For $(n)\\subset\\mathbb{Z}$ this is just $n=\\prod p_i^{e_i}$.</p>\n\n"
+          "html": "<section id=\"dim\">\n<h2>13. Dimension</h2>\n<p>In space with the coordinates $x,y,z$ the equation $x=0$ is a plane. Each new equation can make the set of solutions smaller. By how much?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "commutative-algebra-krull-dimension",
+          "slug": "ring-planes",
           "params": {
             "widgetId": "w-dim",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-dim\">\n  <div class=\"hd\"><div class=\"ttl\">Krull dimension chain explorer</div><div class=\"hint\">spec as a Hasse diagram · height = dim</div></div>\n  <div class=\"row\">\n    <label for=\"dim-pick\">ring:</label>\n    <select id=\"dim-pick\">\n      <option value=\"Z\">ℤ</option>\n      <option value=\"k[x]\">k[x]</option>\n      <option value=\"k[x,y]\">k[x,y]</option>\n      <option value=\"Z[x]\">ℤ[x]</option>\n      <option value=\"k[x,y]/xy\">k[x,y]/(xy)</option>\n      <option value=\"k[x,y]/y2-x3\">k[x,y]/(y²−x³)</option>\n      <option value=\"k[x,y,z]\">k[x,y,z]</option>\n      <option value=\"Z/12\">ℤ/12</option>\n    </select>\n  </div>\n  <svg id=\"dim-svg\" viewBox=\"0 0 640 340\" width=\"100%\" style=\"max-width:640px\"><title>Krull dimension chain explorer</title></svg>\n  <div class=\"readout\" id=\"dim-out\"></div>\n</div>",
-            "bodyScript": "<script>\n/* =============================== SECTION 6: Krull dimension =============================== */\n(function(){\n  // each preset: list of primes with labels and heights; edges (containment)\n  const RINGS = {\n    'Z': {\n      title:'ℤ',\n      dim:1,\n      primes:[\n        {id:'0', label:'(0)', height:0, desc:'generic point'},\n        {id:'2', label:'(2)', height:1, desc:'closed point, residue 𝔽₂'},\n        {id:'3', label:'(3)', height:1, desc:'closed point, residue 𝔽₃'},\n        {id:'5', label:'(5)', height:1, desc:'closed point, residue 𝔽₅'},\n        {id:'p', label:'(p)…', height:1, desc:'infinitely many closed points'},\n      ],\n      edges:[['0','2'],['0','3'],['0','5'],['0','p']],\n    },\n    'k[x]': {\n      title:'k[x]',\n      dim:1,\n      primes:[\n        {id:'0', label:'(0)', height:0, desc:'generic point'},\n        {id:'x', label:'(x)', height:1, desc:'origin'},\n        {id:'x-1', label:'(x−1)', height:1, desc:'point 1'},\n        {id:'f', label:'(f) irr.', height:1, desc:'non-rational closed points'},\n      ],\n      edges:[['0','x'],['0','x-1'],['0','f']],\n    },\n    'k[x,y]': {\n      title:'k[x,y]',\n      dim:2,\n      primes:[\n        {id:'0', label:'(0)', height:0, desc:'generic point of 𝔸²'},\n        {id:'x', label:'(x)', height:1, desc:'y-axis (curve)'},\n        {id:'y', label:'(y)', height:1, desc:'x-axis (curve)'},\n        {id:'f', label:'(f) irr.', height:1, desc:'irreducible curve'},\n        {id:'xy', label:'(x,y)', height:2, desc:'origin (closed point)'},\n        {id:'xab', label:'(x−a,y−b)', height:2, desc:'closed point (a,b)'},\n      ],\n      edges:[['0','x'],['0','y'],['0','f'],['x','xy'],['y','xy'],['f','xab']],\n    },\n    'Z[x]': {\n      title:'ℤ[x]',\n      dim:2,\n      primes:[\n        {id:'0', label:'(0)', height:0, desc:'generic'},\n        {id:'p', label:'(p)', height:1, desc:'fiber over (p) ∈ Spec ℤ'},\n        {id:'f', label:'(f)', height:1, desc:'irr. poly in ℚ[x]'},\n        {id:'pf', label:'(p, f)', height:2, desc:'closed pt, residue 𝔽_{p^d}'},\n      ],\n      edges:[['0','p'],['0','f'],['p','pf'],['f','pf']],\n    },\n    'k[x,y]/xy': {\n      title:'k[x,y]/(xy)',\n      dim:1,\n      primes:[\n        {id:'x', label:'(x)', height:0, desc:'generic pt of y-axis'},\n        {id:'y', label:'(y)', height:0, desc:'generic pt of x-axis'},\n        {id:'xab', label:'(x,y−b)', height:1, desc:'closed pt on y-axis'},\n        {id:'yab', label:'(x−a,y)', height:1, desc:'closed pt on x-axis'},\n        {id:'00', label:'(x,y)', height:1, desc:'origin — intersection'},\n      ],\n      edges:[['x','xab'],['x','00'],['y','yab'],['y','00']],\n    },\n    'k[x,y]/y2-x3': {\n      title:'k[x,y]/(y²−x³)',\n      dim:1,\n      primes:[\n        {id:'0', label:'(0)', height:0, desc:'generic pt of cuspidal cubic'},\n        {id:'00', label:'(x,y)', height:1, desc:'cusp point — singular'},\n        {id:'p', label:'(x−a,y−b)', height:1, desc:'smooth closed points'},\n      ],\n      edges:[['0','00'],['0','p']],\n    },\n    'k[x,y,z]': {\n      title:'k[x,y,z]',\n      dim:3,\n      primes:[\n        {id:'0', label:'(0)', height:0, desc:'generic of 𝔸³'},\n        {id:'f', label:'(f)', height:1, desc:'irreducible surface'},\n        {id:'fg', label:'(f,g)', height:2, desc:'irreducible curve'},\n        {id:'fgh', label:'(x,y,z)', height:3, desc:'closed point'},\n      ],\n      edges:[['0','f'],['f','fg'],['fg','fgh']],\n    },\n    'Z/12': {\n      title:'ℤ/12',\n      dim:0,\n      primes:[\n        {id:'2', label:'(2)', height:0, desc:'maximal, residue 𝔽₂'},\n        {id:'3', label:'(3)', height:0, desc:'maximal, residue 𝔽₃'},\n      ],\n      edges:[],\n    },\n  };\n\n  const pick = $('#dim-pick'), svg = $('#dim-svg'), out = $('#dim-out');\n  let selectedId = null;\n\n  function render(){\n    const R = RINGS[pick.value];\n    svg.innerHTML = '';\n    const W=640, H=340;\n    // title\n    const t = SVG('text',{x:W/2,y:26,'text-anchor':'middle','font-size':15,fill:'var(--ink)','font-weight':600});\n    t.textContent = `Spec(${R.title})   —   Krull dim = ${R.dim}`;\n    svg.appendChild(t);\n    // group by height\n    const heights = [...new Set(R.primes.map(p=>p.height))].sort((a,b)=>a-b);\n    const maxH = Math.max(...heights, 0);\n    const layers = {};\n    for(const p of R.primes) (layers[p.height]=layers[p.height]||[]).push(p);\n    const pos = {};\n    const padT=50, padB=30;\n    const yStep = maxH===0 ? 0 : (H-padT-padB)/maxH;\n    for(const h of heights){\n      const layer = layers[h];\n      layer.forEach((p,i)=>{\n        const x = W*(i+1)/(layer.length+1);\n        const y = padT + h*yStep;\n        pos[p.id] = [x,y];\n      });\n    }\n    // edges\n    for(const [lo,up] of R.edges){\n      const [x1,y1]=pos[lo], [x2,y2]=pos[up];\n      svg.appendChild(SVG('line',{x1,y1,x2,y2,stroke:'var(--line)','stroke-width':1.2}));\n    }\n    // nodes\n    for(const p of R.primes){\n      const [x,y]=pos[p.id];\n      const size = 6 + 3*p.height;\n      let col = 'var(--blue)';\n      if(p.height===0) col = 'var(--violet)';\n      else if(p.height===maxH) col = 'var(--pink)';\n      else col = 'var(--yellow)';\n      const g = SVG('g'); g.style.cursor='pointer';\n      const isSel = selectedId===p.id;\n      const c = SVG('circle',{cx:x,cy:y,r:isSel?size+3:size, fill:col, stroke:isSel?'var(--ink)':'#111','stroke-width':isSel?2:1});\n      const lab = SVG('text',{x:x+12,y:y+4,'font-size':12,fill:'var(--ink)'});\n      lab.textContent = p.label;\n      g.appendChild(c); g.appendChild(lab);\n      g.addEventListener('click',()=>{ selectedId=p.id; render(); });\n      svg.appendChild(g);\n    }\n    // legend: height bands\n    for(const h of heights){\n      const ytxt = padT + h*yStep;\n      const band = SVG('text',{x:16,y:ytxt+4,'font-size':11,fill:'var(--mute)'});\n      band.textContent = `h=${h}`;\n      svg.appendChild(band);\n    }\n    // info\n    const sel = R.primes.find(p=>p.id===selectedId) || R.primes[0];\n    let info = `ring: ${R.title}\\nKrull dim = ${R.dim}\\n\\n`;\n    info += `selected: ${sel.label}\\n  height = ${sel.height}\\n  ${sel.desc}\\n\\n`;\n    // show longest chain\n    info += 'longest chains:\\n';\n    function chainsFrom(id,path){\n      const outs = R.edges.filter(([a])=>a===id).map(([_,b])=>b);\n      if(outs.length===0) return [path];\n      const all = [];\n      for(const o of outs) all.push(...chainsFrom(o, path.concat(o)));\n      return all;\n    }\n    const mins = R.primes.filter(p=>p.height===0).map(p=>p.id);\n    let chains = [];\n    for(const m of mins) chains.push(...chainsFrom(m,[m]));\n    if(chains.length===0 && mins.length){\n      chains = mins.map(m=>[m]);\n    }\n    chains.sort((a,b)=>b.length-a.length);\n    const top = chains.slice(0, Math.min(3, chains.length));\n    for(const ch of top){\n      info += '  ' + ch.map(id=>R.primes.find(p=>p.id===id).label).join(' ⊂ ') + '\\n';\n    }\n    out.textContent = info;\n  }\n  pick.addEventListener('change',()=>{selectedId=null; render();});\n  render();\n})();\n</script>"
+            "title": "Equations and dimension",
+            "hint": "click the equations you want to use",
+            "figure": "equations"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p class=\"small\">Notice how $k[x,y]/(xy)$ (union of axes) has dimension $1$ even though it sits inside the $2$-dimensional affine plane: Krull dimension sees the biggest component. The height of a prime is its length as a chain ending there; the coheight (dimension of the closure) complements it to $\\dim A$ in nice cases (catenary rings).</p>\n\n<h3>Primary decomposition preview</h3>\n<p>For $I=(xy)\\subset k[x,y]$ the decomposition is $I=(x)\\cap(y)$, recovering the two irreducible components. For $I=(x^2, xy)=(x)\\cap(x,y)^2$ in $k[x,y]$ — two components, one <em>embedded</em> in the other — primary decomposition is how scheme-theoretic multiplicity makes its appearance.</p>\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>We define the dimension with prime ideals. In $K[x,y,z]$ the chain $(0)\\subset(x)\\subset(x,y)\\subset(x,y,z)$ stands for space, a plane, a line in it, and a point on the line.</p>\n<div class=\"ok\"><strong>Definition.</strong> The <strong>Krull dimension</strong> $\\dim A$ is the largest $n$ for which there is a chain $\\mathfrak p_0\\subsetneq\\mathfrak p_1\\subsetneq\\dots\\subsetneq\\mathfrak p_n$ of prime ideals of $A$. It can be infinite. The <strong>height</strong> of $\\mathfrak p$ is the largest length of a chain that ends in $\\mathfrak p$, that is, $\\dim A_{\\mathfrak p}$.</div>\n<table class=\"plain small\" style=\"max-width:480px\">\n<thead><tr><th>Ring</th><th>Dimension</th><th>A longest chain</th></tr></thead>\n<tbody>\n<tr><th>$K$</th><td>$0$</td><td>$(0)$</td></tr>\n<tr><th>$\\mathbb Z$</th><td>$1$</td><td>$(0)\\subset(p)$</td></tr>\n<tr><th>$K[x_1,\\dots,x_n]$</th><td>$n$</td><td>$(0)\\subset(x_1)\\subset\\dots\\subset(x_1,\\dots,x_n)$</td></tr>\n<tr><th>$\\mathbb Z[x]$</th><td>$2$</td><td>$(0)\\subset(p)\\subset(p,x)$</td></tr>\n<tr><th>$K[x,y]/(xy)$</th><td>$1$</td><td>$(x)\\subset(x,y)$</td></tr>\n</tbody></table>\n<p>If $A$ is Noetherian, then $\\dim A[x]=\\dim A+1$. A Noetherian ring has dimension $0$ exactly if it is Artinian and not $0$. If $B$ is an integral extension of $A$, then $\\dim B=\\dim A$: going up lifts chains from $A$ to $B$, and by incomparability a chain in $B$ stays a chain in $A$.</p>\n<div class=\"ok\"><strong>Krull's height theorem.</strong> Let $A$ be Noetherian. If $\\mathfrak p$ is minimal among the prime ideals that contain $f_1,\\dots,f_r$, then the height of $\\mathfrak p$ is at most $r$.</div>\n<p>So $r$ equations lower the dimension of a component by at most $r$. They can lower it by less: $xy=xz=yz=0$ are three equations, and the solutions are three lines.</p>\n<p>For a Noetherian local ring this gives $\\dim A\\le\\dim_\\kappa\\mathfrak m/\\mathfrak m^2$, because $\\mathfrak m$ has this number of generators. If the two are equal, $A$ is called <strong>regular</strong>. The local ring of a curve at a smooth point is regular, at a singular point it is not.</p>\n<h3>Primary decomposition</h3>\n<p>An ideal $Q\\ne A$ is <strong>primary</strong> if $ab\\in Q$ implies $a\\in Q$ or $b^k\\in Q$ for some $k$. In a Noetherian ring every ideal $I\\ne A$ is an intersection of finitely many primary ideals. In $\\mathbb Z$ this is the factorization into prime powers: $(12)=(4)\\cap(3)$. In $K[x,y]$ we have $(xy)=(x)\\cap(y)$, the two axes. And $(x^2,xy)=(x)\\cap(x,y)^2$: this is the line $x=0$ with an extra bit at the origin that we cannot see in the set of points.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -643,19 +720,11 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-dim"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -664,7 +733,7 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"dvr-dedekind\">\n<h2>14. Discrete valuation rings and Dedekind domains</h2>\n\n<p>The arithmetic class of one-dimensional rings: structured enough to admit unique factorization on the ideal level, general enough to capture rings of integers and one-variable polynomials at a single prime.</p>\n\n<div class=\"ok\"><strong>DVR (discrete valuation ring).</strong> A local PID. Equivalently:\n<ul>\n<li>A Noetherian local domain whose maximal ideal $\\mathfrak{m} = (\\pi)$ is principal — $\\pi$ is a <em>uniformizer</em>.</li>\n<li>An integrally closed Noetherian local domain of Krull dimension 1.</li>\n<li>The valuation ring of a discrete valuation $v: K^\\times \\to \\mathbb{Z}$ on its fraction field $K$.</li>\n</ul>\nEvery nonzero element factors uniquely as $u\\pi^n$ ($u$ a unit, $n \\ge 0$); valuation $v(x) = n$.</div>\n\n<div class=\"ok\"><strong>Dedekind domain.</strong> A Noetherian integral domain of Krull dimension 1 (every nonzero prime is maximal) that is integrally closed. Equivalently: every nonzero proper ideal factors uniquely as a product of prime ideals — recovering \"unique factorization at the level of ideals\" even when elements don't factor uniquely.</div>\n\n<p><strong>Why these names matter.</strong> Localizing a Dedekind domain at any nonzero prime $\\mathfrak{p}$ produces a DVR — global Dedekind = local DVR everywhere. So Dedekind domains are exactly the rings whose local-at-each-prime structure is a one-dimensional regular local ring.</p>\n\n<p><strong>Canonical examples.</strong></p>\n<ul>\n<li>$\\mathbb{Z}$ — Dedekind, with $\\mathbb{Z}_{(p)}$ the local DVR at each prime $p$.</li>\n<li>$\\mathcal{O}_K$ — the ring of algebraic integers of a number field $K$ (the prototype).</li>\n<li>$k[t]$ — Dedekind; $k[[t]]$ — DVR.</li>\n<li>The local ring at a smooth point of a curve over a field is a DVR; the coordinate ring of a smooth affine curve over a field is Dedekind. (On a complete smooth projective curve the only global regular functions are constants — Krull dimension 0 — so the Dedekind picture only appears once you remove finitely many points and pass to the affine open.)</li>\n</ul>\n\n<p>The class group $\\mathrm{Cl}(R) = (\\text{fractional ideals}) / (\\text{principal ideals})$ measures how far a Dedekind domain is from a UFD. Finiteness of the class group is one of the deep theorems in number theory — handled in <a href=\"./algebraic-number-theory.html\">algebraic number theory</a>.</p>\n\n"
+          "html": "<section id=\"dvr-dedekind\">\n<h2>14. Valuations and Dedekind domains</h2>\n<p>For a prime number $p$ let $v_p(n)$ say how often $p$ divides $n$. For a fraction let $v_p(\\frac ab)=v_p(a)-v_p(b)$. For products we have $v_p(ab)=v_p(a)+v_p(b)$. What can we say about a sum?</p>"
         },
         {
           "type": "raw",
@@ -672,20 +741,26 @@
         },
         {
           "type": "widget",
-          "slug": "commutative-algebra-dedekind",
+          "slug": "ring-planes",
           "params": {
             "widgetId": "w-commutative-algebra-dedekind",
-            "title": "Dedekind: ideals factor uniquely (ℤ[√−5])",
-            "hint": "6 = 2·3 = (1+√−5)(1−√−5) as elements, but (6) = p₂²p₃p₃′ uniquely as ideals."
+            "title": "The valuation of a sum",
+            "hint": "choose $p$, $a$ and $b$",
+            "figure": "valuation",
+            "controls": "<div class=\"row\" id=\"va-p\" role=\"group\" aria-label=\"Choose the prime\"><span class=\"small\">$p$</span><button type=\"button\" data-v=\"2\">$2$</button><button type=\"button\" data-v=\"3\">$3$</button></div><div class=\"row\"><label for=\"va-a\">$a$</label><input id=\"va-a\" type=\"range\" min=\"1\" max=\"16\" step=\"1\" value=\"4\" aria-label=\"The number a\"><span id=\"va-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"va-b\">$b$</label><input id=\"va-b\" type=\"range\" min=\"1\" max=\"16\" step=\"1\" value=\"6\" aria-label=\"The number b\"><span id=\"va-b-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-commutative-algebra-dedekind"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<div class=\"ok\"><strong>Definition.</strong> A <strong>discrete valuation</strong> on a field $F$ is a surjective map $v:F\\setminus\\{0\\}\\to\\mathbb Z$ with $v(ab)=v(a)+v(b)$, and $v(a+b)\\ge\\min(v(a),v(b))$ if $a+b\\ne0$. The ring $\\{a\\in F:\\ a=0\\text{ or }v(a)\\ge0\\}$ is a <strong>discrete valuation ring</strong> (DVR).</div>\n<p>For $v_p$ on $\\mathbb Q$ this ring is $\\mathbb Z_{(p)}$. For $F=K(x)$ and the order of the zero at $0$ we get the local ring of the line at $0$. Every $a\\ne0$ in a DVR is $a=u\\pi^n$ with a unit $u$, $n=v(a)$, and a fixed element $\\pi$ with $v(\\pi)=1$. So the ideals are $0$ and $(\\pi^n)$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $A$ be a Noetherian local integral domain of dimension $1$. These statements are equivalent: $A$ is a DVR. $\\mathfrak m$ is a principal ideal. $\\dim_\\kappa\\mathfrak m/\\mathfrak m^2=1$. $A$ is integrally closed.</div>\n<p>So for a curve “smooth at $p$”, a statement of geometry, is the same as “integrally closed at $p$”, a statement of arithmetic. For example the curve $y^2=x^3$ is not smooth at the origin. There $\\frac yx$ is integral, because $(\\frac yx)^2=x$, but it is not in the ring.</p>\n<div class=\"ok\"><strong>Definition.</strong> A <strong>Dedekind domain</strong> is an integrally closed Noetherian integral domain of dimension $1$.</div>\n<div class=\"ok\"><strong>Theorem.</strong> In a Dedekind domain every ideal $I\\ne0$ is a product of prime ideals, $I=\\mathfrak p_1^{e_1}\\cdots\\mathfrak p_r^{e_r}$, and up to the order there is only one way to write it. All localizations $A_{\\mathfrak p}$ at $\\mathfrak p\\ne0$ are DVRs, and $e_i$ is the smallest valuation at $\\mathfrak p_i$ of an element of $I$.</div>\n<p>$\\mathbb Z$ and $K[x]$ are Dedekind domains, and so is the ring of functions on a smooth irreducible affine curve. The most important examples are the rings of integers of number fields. There the elements may have different factorizations, but the ideals have only one. The page on <a href=\"./algebraic-number-theory.html#ramification\">algebraic number theory</a> works with this.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -694,11 +769,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./algebraic-k-theory-foundations.html#k0\">Algebraic K-theory foundations</a> · $K_0$ of a ring: the Grothendieck group of projective modules</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -707,20 +790,11 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"trdeg\">\n<h2>15. Transcendence degree and geometric dimension</h2>\n<p>For a field extension $K/k$, the <strong>transcendence degree</strong> $\\mathrm{tr.deg}_k(K)$ is the cardinality of a maximal algebraically independent subset of $K$ over $k$ — the \"number of free parameters\" separating $K$ from $k$. All such subsets have the same size (a Steinitz-style exchange argument). A transcendence basis extends to $K$ via an algebraic extension.</p>\n<div class=\"note\"><strong>The bridge theorem.</strong> If $B$ is a finitely generated integral domain over a field $k$, then\n$$\\dim B = \\mathrm{tr.deg}_k\\,\\mathrm{Frac}(B).$$\nProof: apply Noether normalization to find $k[y_1,\\dots,y_d]\\hookrightarrow B$ finite with $d=\\mathrm{tr.deg}$; integral extensions preserve dimension; $\\dim k[y_1,\\dots,y_d]=d$.</div>\n\n<p>Table of matching dimensions:</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "commutative-algebra-transcendence-degree",
-          "params": {
-            "widgetId": "w-tr",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-tr\">\n  <div class=\"hd\"><div class=\"ttl\">Dimension ↔ transcendence degree</div><div class=\"hint\">pick a variety, see the two agree</div></div>\n  <div class=\"row\">\n    <label for=\"tr-pick\">ring:</label>\n    <select id=\"tr-pick\">\n      <option value=\"kx\">k[x]</option>\n      <option value=\"kxy\">k[x,y]</option>\n      <option value=\"kxy-xy\">k[x,y]/(xy-1) · hyperbola</option>\n      <option value=\"kxyz-S2\">k[x,y,z]/(x²+y²+z²-1) · sphere</option>\n      <option value=\"kxy-y2x3\">k[x,y]/(y²-x³-x) · elliptic curve</option>\n      <option value=\"kxyz\">k[x,y,z]</option>\n    </select>\n  </div>\n  <div class=\"readout\" id=\"tr-out\" style=\"min-height:8em\"></div>\n</div>",
-            "bodyScript": "<script>\n/* =============================== SECTION 12: transcendence degree =============================== */\n(function(){\n  const RINGS = {\n    'kx': { title:'k[x]', dim:1, trdeg:1, basis:'{x}', desc:'affine line — one free parameter' },\n    'kxy': { title:'k[x,y]', dim:2, trdeg:2, basis:'{x, y}', desc:'affine plane — two free parameters' },\n    'kxy-xy': { title:'k[x,y]/(xy-1)', dim:1, trdeg:1, basis:'{x} (y = 1/x is algebraic over k(x))', desc:'hyperbola — 1-dimensional' },\n    'kxyz-S2': { title:'k[x,y,z]/(x²+y²+z²-1)', dim:2, trdeg:2, basis:'{x, y} (z is algebraic: z² = 1 - x² - y²)', desc:'sphere — 2-dimensional' },\n    'kxy-y2x3': { title:'k[x,y]/(y²-x³-x)', dim:1, trdeg:1, basis:'{x} (y² = x³+x makes y algebraic)', desc:'elliptic curve — 1-dimensional' },\n    'kxyz': { title:'k[x,y,z]', dim:3, trdeg:3, basis:'{x, y, z}', desc:'affine 3-space — three free parameters' }\n  };\n  const pick = $('#tr-pick'), out = $('#tr-out');\n  function draw(){\n    const R = RINGS[pick.value];\n    let msg = `ring: ${R.title}\\n${R.desc}\\n\\n`;\n    msg += `Krull dim = ${R.dim}\\n`;\n    msg += `tr.deg_k(Frac(·)) = ${R.trdeg}\\n`;\n    msg += `transcendence basis: ${R.basis}\\n\\n`;\n    msg += (R.dim === R.trdeg)\n      ? '✓ dim = tr.deg (bridge theorem holds)'\n      : '⚠ mismatch (unexpected for f.g. domains)';\n    out.textContent = msg;\n  }\n  pick.addEventListener('change', draw);\n  draw();\n})();\n</script>"
-          }
+          "html": "<section id=\"trdeg\">\n<h2>15. Dimension and transcendence degree</h2>\n<p>There is another way to say that a surface has dimension $2$: a function on it depends on two free parameters. We count free parameters in the field of fractions.</p>\n<div class=\"ok\"><strong>Definition.</strong> Let $K\\subseteq F$ be fields. Elements $y_1,\\dots,y_d\\in F$ are <strong>algebraically independent</strong> over $K$ if $P(y_1,\\dots,y_d)=0$ only for the polynomial $P=0$. The <strong>transcendence degree</strong> of $F$ over $K$ is the largest number of algebraically independent elements.</div>\n<p>As with a basis of a vector space, all maximal families of algebraically independent elements have the same size.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $B$ be an integral domain that is finitely generated as an algebra over $K$. Then $\\dim B$ is the transcendence degree of $\\operatorname{Frac}(B)$ over $K$.</div>\n<p><strong>Proof.</strong> By Noether normalization $B$ is an integral extension of a polynomial ring $K[y_1,\\dots,y_d]$. Integral extensions have the same dimension, so $\\dim B=d$. And $\\operatorname{Frac}(B)$ is algebraic over $K(y_1,\\dots,y_d)$, so its transcendence degree is $d$. $\\square$</p>\n<table class=\"plain small\" style=\"max-width:480px\">\n<thead><tr><th>Ring $B$</th><th>Free parameters</th><th>Dimension</th></tr></thead>\n<tbody>\n<tr><th>$K[x,y]$</th><td>$x,y$</td><td>$2$</td></tr>\n<tr><th>$K[x,y]/(y^2-x^3-1)$</th><td>$x$, and $y$ is algebraic over $K(x)$</td><td>$1$</td></tr>\n<tr><th>$K[x,y,z]/(xy-z^2)$</th><td>$x,z$, and $y=\\frac{z^2}x$</td><td>$2$</td></tr>\n<tr><th>$K[t^2,\\,t^3]$</th><td>$t^2$, and $t^3$ is algebraic over $K(t^2)$</td><td>$1$</td></tr>\n</tbody></table>\n<p>The theorem needs “finitely generated”. The field $K(x)$ has the dimension $0$, but its transcendence degree is $1$.</p>\n<p>Here are two results on irreducible varieties, over an algebraically closed field.</p>\n<ul>\n<li><strong>Intersections.</strong> If $V,W\\subseteq\\mathbb A^n$ have the dimensions $d_1$ and $d_2$, then every component of $V\\cap W$ has at least the dimension $d_1+d_2-n$. The intersection can be empty.</li>\n<li><strong>Fibres.</strong> If the image of $f:X\\to Y$ is dense, every component of a nonempty fibre has at least the dimension $\\dim X-\\dim Y$. Over a nonempty open subset of $Y$ this is the exact dimension.</li>\n</ul>\n<p><strong>Example.</strong> The map $\\mathbb A^2\\to\\mathbb A^2$, $(x,y)\\mapsto(x,xy)$, has a single point over $(a,b)$ with $a\\ne0$. Over $(0,0)$ the fibre is the whole line $x=0$, and over $(0,b)$ with $b\\ne0$ it is empty.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Two corollaries worth remembering:</p>\n<p><span class=\"pill\">dim of intersection</span> If $V, W\\subseteq\\mathbb{A}^n$ are irreducible varieties of dimensions $d_1, d_2$, each irreducible component of $V\\cap W$ has dimension $\\ge d_1+d_2-n$. Equality is \"proper intersection\"; it fails for tangent components (excess intersection).</p>\n<p><span class=\"pill\">dim of fibre</span> For a dominant morphism $f\\colon X\\to Y$ of irreducible varieties, the generic fibre has dimension $\\dim X - \\dim Y$; special fibres can only jump up (upper-semicontinuity).</p>\n\n<p class=\"small\">Transcendence degree also controls the function-field side of the dictionary: birational equivalence of varieties $\\Leftrightarrow$ isomorphism of their fraction fields over $k$. So birational classification of curves ($\\mathrm{tr.deg}=1$) is the classification of one-variable function fields, which Riemann-Roch organizes by genus.</p>\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -729,19 +803,11 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-tr"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p style=\"margin-top:3rem\">The pattern running through these sixteen sections: every classical operation (taking a subvariety, zooming in, linearizing, perturbing, counting parameters) has an exact algebraic shadow — quotient, localization, tangent space via $\\mathfrak{m}/\\mathfrak{m}^2$, flatness, transcendence degree. Commutative algebra is the language that lets you turn geometric questions into finite computations on ideals and modules, and vice versa. The payoff, once you start using schemes seriously, is that the two pictures collapse into one.</p>\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -750,7 +816,7 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"koszul-complex\">\n<h2>16. Koszul complex</h2>\n\n<p>The Koszul complex turns \"regularity of a sequence\" — the most basic tightness condition on commutative-algebra inputs — into a homological vanishing statement. It's the bridge from element-level conditions (ideal-theoretic depth) to module-level resolutions.</p>\n\n<p>Given $R$-module elements $a_1,\\ldots,a_n \\in R$, the <strong>Koszul complex</strong> $K_\\bullet(a_1,\\ldots,a_n)$ is the exterior algebra $\\Lambda^\\bullet R^n$ as a graded $R$-module, with differential</p>\n\n$$d(e_{i_1}\\wedge\\cdots\\wedge e_{i_k}) \\;=\\; \\sum_{j=1}^{k} (-1)^{j-1}\\, a_{i_j}\\, e_{i_1}\\wedge\\cdots\\widehat{e_{i_j}}\\cdots\\wedge e_{i_k}.$$\n\n<p>Concretely $K_0 = R$, $K_n = R$, and $K_k = \\Lambda^k R^n = R^{\\binom{n}{k}}$ in between. The differential satisfies $d^2 = 0$ exactly because $a_i \\cdot a_j = a_j \\cdot a_i$.</p>\n\n<div class=\"ok\"><strong>Regularity ⇔ acyclicity.</strong> $a_1,\\ldots,a_n$ is a <em>regular sequence</em> on $R$ (each $a_i$ is a non-zero-divisor on $R/(a_1,\\ldots,a_{i-1})$) if and only if $K_\\bullet(a_1,\\ldots,a_n)$ is exact in positive degrees, with $H_0 = R/(a_1,\\ldots,a_n)$.</div>\n\n<p><strong>Three uses.</strong></p>\n<ul>\n<li><strong>Free resolutions.</strong> When the sequence is regular, the Koszul complex is a finite free resolution of $R/(a_1,\\ldots,a_n)$ — usable to compute $\\mathrm{Tor}^R_*$ and $\\mathrm{Ext}^*_R$ against the quotient.</li>\n<li><strong>Detecting depth.</strong> $\\mathrm{depth}_I(M)$, the length of the longest $M$-regular sequence in an ideal $I$, equals the smallest $i$ for which $H^i(K^\\bullet(a_1,\\ldots,a_n; M)) \\ne 0$ when $(a_1,\\ldots,a_n)$ generate $I$ — Koszul cohomology computes depth.</li>\n<li><strong>Geometric meaning.</strong> $K_\\bullet(a_1,\\ldots,a_n)$ resolves the structure sheaf of the closed subscheme cut out by $(a_1,\\ldots,a_n)$ when that subscheme is a complete intersection. The Koszul complex is the algebraic shadow of \"intersection of $n$ hypersurfaces.\"</li>\n</ul>\n\n<p>For depth and regular-sequence-style reasoning <em>beyond</em> the regular case, the appropriate generalization is the <a href=\"./homological.html#derived\">derived-functor</a> machinery — Tor, Ext, and resolutions. Koszul is the prototype every Tor calculation specializes to in the simplest geometric case.</p>\n\n"
+          "html": "<section id=\"koszul-complex\">\n<h2>16. The Koszul complex</h2>\n<p>Take two elements $f$ and $g$ of a ring $R$. There is always the relation $g\\cdot f=f\\cdot g$ between them. Are there others that do not come from this one?</p>"
         },
         {
           "type": "raw",
@@ -758,20 +824,25 @@
         },
         {
           "type": "widget",
-          "slug": "commutative-algebra-koszul",
+          "slug": "ring-planes",
           "params": {
             "widgetId": "w-commutative-algebra-koszul",
-            "title": "The Koszul complex K(a₁,…,aₙ)",
-            "hint": "Slide n: ranks are binomials C(n,k) summing to 2ⁿ; regular sequence ⇔ acyclic."
+            "title": "Relations between two monomials",
+            "hint": "drag the two monomials",
+            "figure": "koszul"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-commutative-algebra-koszul"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>We write this as a complex. A relation $uf=vg$ is an element $(u,-v)$ of $R^2$ that goes to $0$.</p>\n<div class=\"ok\"><strong>Definition.</strong> The <strong>Koszul complex</strong> of $f,g\\in R$ is\n<p style=\"text-align:center\">$\\displaystyle 0\\to R\\xrightarrow{\\ c\\mapsto(-cg,\\,cf)\\ }R^2\\xrightarrow{\\ (u,v)\\mapsto uf+vg\\ }R\\to0.$</p>\nFor $a_1,\\dots,a_n\\in R$ it is the complex with $K_k=\\Lambda^kR^n$ and\n<p style=\"text-align:center\">$\\displaystyle d(e_{i_1}\\wedge\\dots\\wedge e_{i_k})=\\sum_{j=1}^k(-1)^{j-1}a_{i_j}\\,e_{i_1}\\wedge\\dots\\wedge\\widehat{e_{i_j}}\\wedge\\dots\\wedge e_{i_k}.$</p></div>\n<p>The hat means that the factor is left out. The module $K_k$ is free of rank $\\binom nk$. We have $d^2=0$, because each pair of factors is left out twice, with opposite signs. The homology $H_1$ is the module of all relations modulo the obvious ones $a_i\\cdot a_j=a_j\\cdot a_i$, and $H_0=R/(a_1,\\dots,a_n)$.</p>\n<div class=\"ok\"><strong>Definition.</strong> $a_1,\\dots,a_n$ is a <strong>regular sequence</strong> if $(a_1,\\dots,a_n)\\ne R$, and for each $i$ multiplication by $a_i$ is injective on $R/(a_1,\\dots,a_{i-1})$.</div>\n<p>Each element of a regular sequence is a new condition: it is not a zero divisor on the solutions of the equations before.</p>\n<div class=\"ok\"><strong>Theorem.</strong> If $a_1,\\dots,a_n$ is a regular sequence, then $H_k(K_\\bullet)=0$ for all $k\\ge1$. If $R$ is a Noetherian local ring and $a_1,\\dots,a_n\\in\\mathfrak m$, the converse holds too, and already $H_1=0$ is enough.</div>\n<p>In a general ring the converse is wrong, because the Koszul homology does not depend on the order of the $a_i$, and regularity can. In $K[x,y,z]$ the sequence $x,\\ y(1-x),\\ z(1-x)$ is regular. But $y(1-x),\\ z(1-x),\\ x$ is not: modulo $y(1-x)$ the product of $z(1-x)$ and $y$ is $0$.</p>\n<p>For a regular sequence the Koszul complex is a <strong>free resolution</strong> of $R/(a_1,\\dots,a_n)$. So we can use it to compute $\\operatorname{Tor}$. For example, take the resolution of $K=K[x,y]/(x,y)$ and tensor it with $K$. All maps become $0$, so $\\operatorname{Tor}_k(K,K)$ has the dimensions $1,2,1$ for $k=0,1,2$.</p>\n<p>The largest length of a regular sequence in the maximal ideal of a Noetherian local ring is called its <strong>depth</strong>. It is at most the dimension. For a regular local ring the two are equal. The page on <a href=\"./homological.html#derived\">homological algebra</a> has the general theory of resolutions.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -780,7 +851,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }
