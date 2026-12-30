@@ -147,10 +147,11 @@ export function alongSegment(a, b, w, h, gap, fractions) {
  * label placed before it; inside `prefer` (the plotted rectangle) if any such
  * candidate is. A label with no such candidate takes the one with the fewest
  * conflicts and `ok: false`, so a caller or a test can see it.
- * @param {{ frame: Box, prefer?: Box, lines: Pt[][], boxes: Box[], labels: LabelRequest[], margin?: number }} spec
+ * `points`: boxes of marked points, worse to cover than a line or a tick label, because a name there reads as the name of that point.
+ * @param {{ frame: Box, prefer?: Box, lines: Pt[][], boxes: Box[], points?: Box[], labels: LabelRequest[], margin?: number }} spec
  * @returns {Record<string, Placement>}
  */
-export function placeLabels({ frame, prefer = frame, lines, boxes, labels, margin = 2 }) {
+export function placeLabels({ frame, prefer = frame, lines, boxes, points = [], labels, margin = 2 }) {
   /** @type {Record<string, Placement>} */
   const out = {};
   /** @type {Box[]} */
@@ -163,6 +164,7 @@ export function placeLabels({ frame, prefer = frame, lines, boxes, labels, margi
       if (grown.x < frame.x || grown.y < frame.y || grown.x + grown.w > frame.x + frame.w || grown.y + grown.h > frame.y + frame.h) cost += 1000;
       for (const pl of lines) for (let i = 1; i < pl.length; i++) if (segmentHitsBox(pl[i - 1], pl[i], grown)) { cost += 1; break; }
       for (const b of boxes) if (boxesOverlap(grown, b)) cost += 1;
+      for (const b of points) if (boxesOverlap(grown, b)) cost += 8;
       for (const b of taken) if (boxesOverlap(grown, b)) cost += 10;
       if (grown.x < prefer.x || grown.y < prefer.y || grown.x + grown.w > prefer.x + prefer.w || grown.y + grown.h > prefer.y + prefer.h) cost += 0.5;
       if (cost < bestCost) { best = { cx, cy, box, ok: cost < 1 }; bestCost = cost; }

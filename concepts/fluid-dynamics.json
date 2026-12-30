@@ -1,0 +1,122 @@
+{
+  "topic": "fluid-dynamics",
+  "title": "Fluid Dynamics",
+  "page": "fluid-dynamics.html",
+  "concepts": [
+    {
+      "id": "fd-flow",
+      "title": "Velocity fields and particle paths",
+      "anchor": "flow",
+      "prereqs": [
+        "vector-field-flows"
+      ],
+      "blurb": "The acceleration of a particle is the material derivative $\\frac{\\partial u}{\\partial t}+(u\\cdot\\nabla)u$. If the field changes with time, streamlines, paths and lines of dye are in general different.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "fd-vorticity",
+      "title": "Vorticity and circulation",
+      "anchor": "vorticity",
+      "prereqs": [
+        "fd-flow",
+        "stokes-derham"
+      ],
+      "blurb": "The vorticity $\\nabla\\times u$ is twice the angular velocity of a small piece of fluid. The circulation of a loop is the integral of the vorticity over a surface it bounds. Fluid can go round without vorticity and turn without going round.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "fd-equations",
+      "title": "The Navier–Stokes equations",
+      "anchor": "equations",
+      "prereqs": [
+        "fd-flow",
+        "pde-laplace-equation"
+      ],
+      "blurb": "Newton's law for a drop of incompressible fluid: pressure, friction and outside forces accelerate it. The pressure keeps the fluid incompressible. In a steady flow without friction and outside forces, $\\frac12\\rho|u|^2+p$ is constant along streamlines.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "fd-circulation",
+      "title": "Kelvin's circulation theorem",
+      "anchor": "circulation",
+      "prereqs": [
+        "fd-vorticity",
+        "fd-equations"
+      ],
+      "blurb": "In an ideal fluid without outside forces, a loop that moves with the fluid keeps its circulation. In the plane every particle therefore keeps its vorticity.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "fd-vortices",
+      "title": "Point vortices",
+      "anchor": "vortices",
+      "prereqs": [
+        "fd-circulation",
+        "hcm-hamilton-equations"
+      ],
+      "blurb": "Point vortices in the plane carry each other. Their equations are Hamilton's, with the two coordinates as position and momentum. Two vortices circle about their centre, or travel straight on if their strengths are opposite.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "fd-viscosity",
+      "title": "Viscosity and the Reynolds number",
+      "anchor": "viscosity",
+      "prereqs": [
+        "fd-equations"
+      ],
+      "blurb": "In a round pipe a smooth viscous flow has a parabolic profile, and the volume per second grows like $R^4$. Flows of the same shape with the same Reynolds number $\\frac{UL}\\nu$ are the same up to units.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "fd-stretching",
+      "title": "Vortex stretching",
+      "anchor": "stretching",
+      "prereqs": [
+        "fd-circulation",
+        "fd-viscosity"
+      ],
+      "blurb": "In space a vortex that is pulled apart along its axis becomes thinner and stronger. In the plane this term is absent, and with viscosity smooth flows there stay smooth for all time.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "fd-energy",
+      "title": "Energy, weak solutions and scaling",
+      "anchor": "energy",
+      "prereqs": [
+        "fd-equations",
+        "pde-weak-solutions"
+      ],
+      "blurb": "The energy bound gives Leray's weak solutions for all time. Under the scaling of the equations the energy is unchanged in the plane, but in space it becomes smaller on small scales, so it does not control them.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "fd-question",
+      "title": "The Navier–Stokes prize problem",
+      "anchor": "question",
+      "prereqs": [
+        "fd-stretching",
+        "fd-energy"
+      ],
+      "blurb": "Does a smooth viscous flow in space stay smooth for all time? The Clay problem accepts a proof that it does, or an example of breakdown, for which a smooth outside force is allowed.",
+      "tags": [
+        "foundation"
+      ]
+    }
+  ]
+}
