@@ -642,6 +642,23 @@ const PAGES = [
     quiz: 'ol-regret',
   },
   {
+    // Algebraic geometry. The figure modules js/figures/root-charts.mjs and digit-cells.mjs: digits, roots of 2, powers, ramification.
+    page: 'perfectoid-spaces.html',
+    interact: [
+      { widget: 'w-sum', click: '[data-cell="20"]' },
+      { widget: 'w-sum', keys: '#w-sum-board [data-cell="21"]', press: ['Enter', 'Enter', 'ArrowRight', 'ArrowRight', 'Enter', 'ArrowRight', 'Enter'] },
+      { widget: 'w-sum', keys: '#w-sum-board [data-cell="11"]', press: ['Enter', 'Enter', 'ArrowRight', 'Enter', 'ArrowRight', 'ArrowRight', 'Enter'], verify: goalState('met') },
+      { widget: 'w-values', keys: '#w-values-n', press: ['ArrowRight'] },
+      { widget: 'w-values', keys: '#w-values-board [data-mark=x]', press: ['ArrowRight'], verify: goalState('met') },
+      { widget: 'w-powers', keys: '#w-powers-board [data-cell="10"]', press: [...Array(4).fill('Enter'), 'ArrowRight', 'Enter'], verify: goalState('met') },
+      { widget: 'w-limit', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-limit', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true, 2) },
+      { widget: 'w-different', keys: '#w-different-board [data-mark=n]', press: Array(4).fill('ArrowRight'), verify: goalState('met') },
+    ],
+    outcomes: ['goal w-sum#1 met', 'goal w-values#1 met', 'goal w-powers#1 met', 'prediction w-limit#2 correct', 'goal w-different#1 met'],
+    quiz: 'pf-digits',
+  },
+  {
     // Mathematical physics. The figure modules js/figures/conformal-charts.mjs and kac-cells.mjs: a cylinder, four points, a ring, minimal models.
     page: 'conformal-field-theory.html',
     interact: [
@@ -1835,6 +1852,7 @@ const PHONE_PAGES = [
   { page: 'teichmueller-theory.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-torus', 'tau'], ['w-stretch', 'tau']], 'w-torus') },
   { page: 'stochastic-pdes.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-dims', 'n']], 'w-average') },
   { page: 'conformal-field-theory.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-cross', 'z']], 'w-ring') },
+  { page: 'perfectoid-spaces.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-values', 'x']], 'w-values') },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'history.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.
