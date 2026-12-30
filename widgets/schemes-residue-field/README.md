@@ -1,31 +1,9 @@
 # schemes-residue-field
 
-Residue-field / evaluation explorer over $\operatorname{Spec}\mathbb{Z}$,
-introduced on `schemes.html` §9. Bespoke semantic module — the arithmetic is
-intrinsic; params carry only chrome.
+Values of a function at points of a scheme, on `schemes` §9 (`w-schemes-residue-field`). The function is a quadratic $f\in\mathbb{Z}[x]$ whose coefficients the reader sets; the points are $(p,x-a)$ for $p=2,3,5$, where the value lies in $\mathbb{F}_p$, $(p)$, where it lies in $\mathbb{F}_p(x)$, and $(0)$, where it lies in $\mathbb{Q}(x)$. Zeros are yellow. Selecting a point says what was set to $0$ there. Three goals ask for $f$ to vanish at chosen points; the last is impossible.
 
-See [../README.md](../README.md) for the registry contract.
-
-## What it does
-
-Slide an integer $f=n$. The widget shows its value at every point of
-$\operatorname{Spec}\mathbb{Z}$: at a prime $(p)$ the residue field is
-$\kappa((p))=\mathbb{F}_p$ and the value is $n\bmod p$; at the generic point
-$(0)$ the residue field is $\kappa((0))=\mathbb{Q}$ and the value is $n$ itself.
-So the *same* function takes values in **different fields** at different points —
-the resolution of "how do you evaluate $f\in R$ when $R$ isn't an algebra over one
-field." And $f$ vanishes at $(p)$ exactly when $p\mid n$, recovering $V(n)$.
+The arithmetic is intrinsic; params carry only chrome.
 
 ## Params
 
-| field | type | purpose |
-|---|---|---|
-| `widgetId` | string | DOM id; script derives `-n/-svg/-out`. |
-| `title` | string | Header title. |
-| `hint` | string (optional) | Short hint. |
-
-## Usage
-
-Add a `widget` block + ref-based `widget-script` block to
-`content/schemes.json`, then `node scripts/rebuild.mjs --only widget-params`
-and `node scripts/rebuild.mjs`.
+See [`schema.json`](./schema.json): `widgetId`, `title`, `hint`. The element ids are `widgetId` with `-a`, `-b`, `-c`, `-f`, `-svg`, `-out`, `-teach`.

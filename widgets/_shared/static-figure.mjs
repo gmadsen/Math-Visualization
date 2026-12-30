@@ -91,14 +91,17 @@ export function zoomControls() {
  * <svg>); `controls` the inner HTML of the controls row, or of each row; `readout` the
  * readout's text for the opening state. `boardClass` names the frame in
  * css/figure.css: mv-board for a board, mv-charted for a picture beside a chart.
+ * `runtime` names the page global (MVTeach) the module puts its questions in
+ * `<widgetId>-teach` with: the template loads a runtime where a page's markup names it.
  */
-export function figureWidget({ widgetId, figure, title, hint, board, controls, readout, boardClass = 'mv-board' }) {
+export function figureWidget({ widgetId, figure, title, hint, board, controls, readout, boardClass = 'mv-board', runtime = '' }) {
   return [
     `<div class="widget" id="${widgetId}" data-figure="${figure}" data-figure-state="static">`,
     `  <div class="hd"><div class="ttl">${escapeHtml(title)}</div><div class="hint"><span class="mv-live-only">${escapeHtml(hint)}</span><span class="mv-static-only">${STATIC_NOTE}</span></div></div>`,
     `  <div class="${boardClass}" id="${widgetId}-board">${board}</div>`,
     ...[controls].flat().map((row) => `  <div class="row mv-live-only">${row}</div>`),
     `  <div class="readout" id="${widgetId}-out" aria-live="polite">${readout}</div>`,
+    ...(runtime ? [`  <div class="mv-live-only" id="${widgetId}-teach" data-runtime="${runtime}"></div>`] : []),
     '</div>',
   ].join('\n');
 }
