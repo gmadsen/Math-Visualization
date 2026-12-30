@@ -1,0 +1,346 @@
+{
+  "topic": "transcendence",
+  "quizzes": {
+    "tr-algebraic": {
+      "title": "Algebraic and transcendental numbers",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which number is algebraic?",
+          "choices": [
+            "Liouville's number $10^{-1!}+10^{-2!}+10^{-3!}+\\dots$",
+            "a number that is a root of no polynomial with integer coefficients except the zero polynomial",
+            "$\\sqrt2+\\sqrt3$"
+          ],
+          "answer": 2,
+          "explain": "$x=\\sqrt2+\\sqrt3$ gives $x^2=5+2\\sqrt6$, so $(x^2-5)^2=24$.",
+          "hint": "Can you find an equation by squaring twice?"
+        },
+        {
+          "type": "numeric",
+          "q": "What is the degree of the algebraic number $\\sqrt{1+\\sqrt2}$?",
+          "answer": 4,
+          "tol": 1e-06,
+          "explain": "It is a root of $x^4-2x^2-1$. This polynomial has no factor of smaller degree with rational coefficients.",
+          "hint": "Think of the second goal of the figure."
+        },
+        {
+          "type": "mcq",
+          "q": "What does Cantor's argument show?",
+          "choices": [
+            "that transcendental numbers exist, because the algebraic ones can be put in a list and the real numbers cannot",
+            "that $\\pi$ is transcendental",
+            "that there are only finitely many algebraic numbers"
+          ],
+          "answer": 0,
+          "explain": "It says nothing about a given number like $\\pi$. The algebraic numbers are infinitely many, but countable.",
+          "hint": "What can be put in a list?"
+        }
+      ]
+    },
+    "tr-integer": {
+      "title": "Irrationality of e by a small integer",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What does \"$N$ is not $0$\" do in the proof?",
+          "choices": [
+            "It makes $N$ an integer.",
+            "It makes $N$ small.",
+            "Without it, $N=0$ would be a small integer, and there would be no contradiction."
+          ],
+          "answer": 2,
+          "explain": "The integers with $|N|\\lt1$ are exactly $N=0$. So this case must be excluded.",
+          "hint": "Which integer has an absolute value less than $1$?"
+        },
+        {
+          "type": "numeric",
+          "q": "In the proof for $e$, let $b=4$. By which number do we multiply $e-1-\\frac1{1!}-\\dots-\\frac1{4!}$?",
+          "answer": 24,
+          "tol": 1e-06,
+          "explain": "By $4!=24$.",
+          "hint": "Which number removes all denominators up to $4!$?"
+        },
+        {
+          "type": "mcq",
+          "q": "Suppose $b=4$. Which bound do we get for $N$?",
+          "choices": [
+            "$N\\lt\\frac14$",
+            "$N\\lt\\frac1{24}$",
+            "$N\\lt4$"
+          ],
+          "answer": 0,
+          "explain": "$\\frac15+\\frac1{5\\cdot6}+\\dots\\lt\\frac15+\\frac1{25}+\\dots=\\frac14$.",
+          "hint": "Add up a geometric series that begins with $\\frac15$."
+        }
+      ]
+    },
+    "tr-rates": {
+      "title": "Approximation rates of algebraic numbers",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Why is $\\big|P\\big(\\frac aq\\big)\\big|\\ge\\frac1{q^d}$ for an integer polynomial $P$ of degree $d$ with $P\\big(\\frac aq\\big)\\ne0$?",
+          "choices": [
+            "because $\\frac aq$ is a good approximation",
+            "because $q^dP\\big(\\frac aq\\big)$ is an integer different from $0$",
+            "because $P$ has at most $d$ roots"
+          ],
+          "answer": 1,
+          "explain": "Each term $a_k\\frac{a^k}{q^k}$ times $q^d$ is an integer.",
+          "hint": "Multiply by $q^d$."
+        },
+        {
+          "type": "numeric",
+          "q": "The sum of the first $3$ terms of Liouville's number is a fraction with denominator $q=10^6$. The next term is $q^{-\\mu}$. What is $\\mu$?",
+          "answer": 4,
+          "tol": 1e-06,
+          "explain": "The next term is $10^{-4!}=10^{-24}=(10^6)^{-4}$.",
+          "hint": "Compare $3!$ and $4!$."
+        },
+        {
+          "type": "mcq",
+          "q": "A number has only finitely many fractions with $\\big|\\alpha-\\frac aq\\big|\\lt q^{-2.1}$. What follows?",
+          "choices": [
+            "Neither: algebraic and transcendental numbers have this property.",
+            "It is algebraic.",
+            "It is transcendental."
+          ],
+          "answer": 0,
+          "explain": "Irrational algebraic numbers have it by Roth's theorem, and the transcendental number $e$ has it too.",
+          "hint": "Compare $\\sqrt2$ and $e$."
+        }
+      ]
+    },
+    "tr-hermite": {
+      "title": "Hermite's proof for e",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Where does the proof use that $e$ satisfies an equation?",
+          "choices": [
+            "in the choice of $f$",
+            "when the terms $a_ke^kF(0)$ add up to $0$",
+            "when $(p-1)!$ beats $M^{p-1}$"
+          ],
+          "answer": 1,
+          "explain": "Everything else is true for all integers $a_k$.",
+          "hint": "At which step does $a_0+a_1e+\\dots+a_ne^n$ appear?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why does $f$ contain $x^{p-1}$ and not $x^p$?",
+          "choices": [
+            "so that $p$ does not divide $F(0)$, and $N\\ne0$",
+            "so that $f$ is smaller",
+            "so that $F(0)$ is an integer"
+          ],
+          "answer": 0,
+          "explain": "With $x^p$ all of $F(0),\\dots,F(n)$ would be multiples of $p$, and $N$ could be $0$.",
+          "hint": "Which derivative at $0$ is not a multiple of $p$?"
+        },
+        {
+          "type": "numeric",
+          "q": "Let $f(x)=\\frac{x^2(x-1)^3}{2!}$, so $n=1$ and $p=3$. What is $f''(0)$?",
+          "answer": -1,
+          "tol": 1e-06,
+          "explain": "Near $0$, $f(x)=\\frac{x^2}2\\cdot(-1)+\\dots$, so $f''(0)=-1$. This is $\\big((-1)^1\\cdot1!\\big)^3$.",
+          "hint": "Only the term with $x^2$ counts."
+        }
+      ]
+    },
+    "tr-lindemann": {
+      "title": "Lindemann–Weierstrass theorem",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "How does $e^{i\\pi}=-1$ show that $\\pi$ is transcendental?",
+          "choices": [
+            "$i\\pi$ is transcendental because $i$ is.",
+            "The right side is negative, so $\\pi$ is irrational.",
+            "If $\\pi$ were algebraic, $i\\pi$ would be algebraic and not $0$, and $e^{i\\pi}$ would be transcendental."
+          ],
+          "answer": 2,
+          "explain": "But $-1$ is algebraic. Note that $i$ is algebraic too.",
+          "hint": "Apply Lindemann's theorem to $\\alpha=i\\pi$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which of these does Lindemann's theorem <em>not</em> settle?",
+          "choices": [
+            "$e^\\pi$",
+            "$e^{\\sqrt2}$",
+            "$\\ln3$"
+          ],
+          "answer": 0,
+          "explain": "The exponent $\\pi$ is not algebraic. A later theorem settles $e^\\pi$.",
+          "hint": "Is the exponent algebraic?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which sum can be $0$ for algebraic numbers $\\beta_k$ that are not all $0$?",
+          "choices": [
+            "$\\beta_1e^{\\ln2}+\\beta_2e^{0}$",
+            "$\\beta_1e+\\beta_2e^2$",
+            "$\\beta_1e^{\\sqrt2}+\\beta_2e^{\\sqrt3}+\\beta_3$"
+          ],
+          "answer": 0,
+          "explain": "$e^{\\ln2}-2e^0=0$. The exponent $\\ln2$ is not algebraic, so the theorem allows it.",
+          "hint": "In which sum is an exponent not algebraic?"
+        }
+      ]
+    },
+    "tr-circle": {
+      "title": "Squaring the circle",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Why can the circle not be squared with straightedge and compass?",
+          "choices": [
+            "because $\\pi$ is irrational",
+            "because nobody has been clever enough",
+            "because constructed lengths are algebraic and $\\sqrt\\pi$ is not"
+          ],
+          "answer": 2,
+          "explain": "To be irrational is not enough: $\\sqrt2$ is irrational and easy to construct.",
+          "hint": "Which property do all constructed lengths share?"
+        },
+        {
+          "type": "mcq",
+          "q": "Can $\\sqrt[3]2$ be constructed?",
+          "choices": [
+            "Yes, because it is algebraic.",
+            "No, because its degree $3$ is not a power of $2$.",
+            "Yes, because $\\sqrt2$ can be constructed."
+          ],
+          "answer": 1,
+          "explain": "To be algebraic is necessary, but it is not enough.",
+          "hint": "Which degrees can a construction give?"
+        },
+        {
+          "type": "mcq",
+          "q": "Somebody shows you a construction of a length $3.14159265\\dots$ What is true?",
+          "choices": [
+            "The construction must contain an error.",
+            "It may be exactly $\\pi$.",
+            "The length differs from $\\pi$ at some later digit."
+          ],
+          "answer": 2,
+          "explain": "A constructed length is algebraic, so it is not $\\pi$. But it may be as close as you like.",
+          "hint": "Good approximations are allowed."
+        }
+      ]
+    },
+    "tr-gelfond": {
+      "title": "Gelfond–Schneider theorem",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Why does the theorem not apply to $\\big(\\sqrt2^{\\sqrt2}\\big)^{\\sqrt2}$?",
+          "choices": [
+            "because the exponent is irrational",
+            "because the base $\\sqrt2^{\\sqrt2}$ is not algebraic",
+            "because the base is smaller than $2$"
+          ],
+          "answer": 1,
+          "explain": "The value is $2$. By the theorem itself, the base is transcendental.",
+          "hint": "Check each condition of the theorem."
+        },
+        {
+          "type": "mcq",
+          "q": "How is $e^\\pi$ a case of the theorem?",
+          "choices": [
+            "$e$ and $\\pi$ are both transcendental.",
+            "$\\pi$ is irrational and $e$ is not $0$ or $1$.",
+            "It is a value of $(-1)^{-i}$."
+          ],
+          "answer": 2,
+          "explain": "The base $-1$ and the exponent $-i$ are algebraic, and $-i$ is not rational.",
+          "hint": "Write $-1=e^{i\\pi}$."
+        },
+        {
+          "type": "numeric",
+          "q": "What is $4^{\\log_23}$?",
+          "answer": 9,
+          "tol": 1e-06,
+          "explain": "$4^{\\log_23}=\\big(2^{\\log_23}\\big)^2=9$. So a transcendental exponent can give an integer.",
+          "hint": "Write $4=2^2$."
+        }
+      ]
+    },
+    "tr-baker": {
+      "title": "Baker's theorem on logarithms",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Why does the difference between $2^a$ and $3^b$ become large?",
+          "choices": [
+            "In proportion it stays above $1\\,\\%$.",
+            "In proportion it is at least about $a^{-C}$, and $2^a$ grows much faster than $a^C$.",
+            "One of the numbers is even and the other is odd."
+          ],
+          "answer": 1,
+          "explain": "In proportion the difference can become as small as you like, but not quickly. The last answer shows only that the difference is not $0$.",
+          "hint": "Multiply the bound by $2^a$."
+        },
+        {
+          "type": "mcq",
+          "q": "What is new in Baker's bound, compared with $\\Lambda\\ne0$?",
+          "choices": [
+            "It gives a limit that can be computed, so that one can find all solutions of an equation.",
+            "It holds for more than one logarithm.",
+            "It shows that $\\Lambda$ is irrational."
+          ],
+          "answer": 0,
+          "explain": "From \"not $0$\" alone one gets no limit for the size of the solutions.",
+          "hint": "What do you need in order to check all cases?"
+        },
+        {
+          "type": "numeric",
+          "q": "$2^a-3^b=5$ with positive integers: $2^3-3=5$ is one solution. There is one more with $a=5$. What is $b$?",
+          "answer": 3,
+          "tol": 1e-06,
+          "explain": "$32-27=5$.",
+          "hint": "What is $32-5$?"
+        }
+      ]
+    },
+    "tr-schanuel": {
+      "title": "Schanuel's conjecture",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What do we know from the polynomial $x^2-(e+\\pi)x+e\\pi$ alone?",
+          "choices": [
+            "$e+\\pi$ is transcendental.",
+            "At least one of $e+\\pi$ and $e\\pi$ is transcendental.",
+            "$e+\\pi$ and $e\\pi$ are both transcendental."
+          ],
+          "answer": 1,
+          "explain": "If both were algebraic, its root $e$ would be algebraic.",
+          "hint": "What would follow if both coefficients were algebraic?"
+        },
+        {
+          "type": "numeric",
+          "q": "In Schanuel's conjecture take $x_1=1$ and $x_2=e$. The four numbers are $1,\\,e,\\,e,\\,e^e$. How many of them, at least, are algebraically independent?",
+          "answer": 2,
+          "tol": 1e-06,
+          "explain": "There are $n=2$ numbers $x_k$. So $e$ and $e^e$ would be independent, and $e^e$ would be transcendental.",
+          "hint": "How many $x_k$ are there?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why must $x_1,\\dots,x_n$ satisfy no linear relation with integers?",
+          "choices": [
+            "because then all $x_k$ are algebraic",
+            "because otherwise the exponentials satisfy a relation too, for example $e^{2x}=(e^x)^2$",
+            "because otherwise all $e^{x_k}$ would be equal"
+          ],
+          "answer": 1,
+          "explain": "With $x_1=x$ and $x_2=2x$ nothing new comes from the second number.",
+          "hint": "Try $x_2=2x_1$."
+        }
+      ]
+    }
+  }
+}

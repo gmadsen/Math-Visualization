@@ -556,6 +556,27 @@ const PAGES = [
     quiz: 'ol-regret',
   },
   {
+    // Number theory. The figure modules js/figures/transcendence-cells.mjs and transcendence-charts.mjs.
+    page: 'transcendence.html',
+    interact: [
+      { widget: 'w-poly', click: '[data-cell="4"]' },
+      { widget: 'w-poly', click: '[data-cell="0"]' },
+      { widget: 'w-poly', keys: '#w-poly-board [data-cell="3"]', press: ['Enter', 'Enter', 'Enter'], verify: goalState('met') },
+      { widget: 'w-poly', click: '.mv-target-tab >> nth=2', verify: goalState('open') },
+      { widget: 'w-poly', click: '.mv-targets-acts .mv-linkbtn', verify: goalState('conceded') },
+      { widget: 'w-rate', drag: '#w-rate-board [data-mark=m]', by: [0, 60] },
+      { widget: 'w-rate', click: '#w-rate-reset', verify: goalState('open') },
+      { widget: 'w-hermite', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-hermite', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true, 2) },
+      { widget: 'w-trap', keys: '#w-trap-board [data-mark=p]', press: ['ArrowRight', 'ArrowRight'], verify: goalState('met') },
+      { widget: 'w-sort', click: '.mv-target-tab >> nth=1' },
+      { widget: 'w-sort', click: '[data-cell="5"]' },
+      { widget: 'w-sort', keys: '#w-sort-board [data-cell="8"]', press: ['Enter', 'Enter'], verify: goalState('met') },
+    ],
+    outcomes: ['goal w-poly#1 met', 'goal w-poly#3 met', 'prediction w-hermite#2 correct', 'goal w-trap#1 met', 'goal w-sort#2 met'],
+    quiz: 'tr-algebraic',
+  },
+  {
     // Logic. The figure module js/figures/proof-cells.mjs: a derivation built, cuts removed, heads cut; goals met and conceded.
     page: 'proof-theory.html',
     interact: [
@@ -1504,6 +1525,7 @@ const PHONE_PAGES = [
   { page: 'compressed-sensing.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-ball', 'turn'], ['w-frame', 'a'], ['w-soft', 'b']], 'w-ball') },
   { page: 'fluid-dynamics.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-loop', 'c'], ['w-pair', 'b']], 'w-pair') },
   { page: 'proof-theory.html', phone: true, check: phoneWidthCheck },
+  { page: 'transcendence.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-rate', 'm']], 'w-rate') },
   { page: 'counterexamples.html', phone: true, meta: true, katex: true, check: (page) => phoneDragCheck(page, 'mark', [['w-drop-slope', 'a']], 'w-drop-slope') },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.
