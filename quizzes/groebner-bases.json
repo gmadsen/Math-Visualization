@@ -14,7 +14,7 @@
             "$5 x^2$"
           ],
           "answer": 1,
-          "explain": "Under lex with $x > y$, monomials are compared by exponent of $x$ first. $x^2$ has $x$-exponent $2$; $xy^2$ and $y^5$ have $x$-exponents $1$ and $0$. So $\\mathrm{LM}(f) = x^2$. Choice 0 ($y^5$) confuses lex with grlex (which orders by total degree). Choice 2 ($xy^2$) is just second in line. Choice 3 ($5x^2$) confuses leading **term** (coefficient × monomial) with leading **monomial** — the LM is the monomial $x^2$, and the LT is $5 x^2$.",
+          "explain": "Under lex with $x > y$, monomials are compared by exponent of $x$ first. $x^2$ has $x$-exponent $2$; $xy^2$ and $y^5$ have $x$-exponents $1$ and $0$. So $\\mathrm{LM}(f) = x^2$. Choosing $y^5$ confuses lex with grlex (which orders by total degree). $xy^2$ is just second in line. $5x^2$ confuses leading **term** (coefficient × monomial) with leading **monomial** — the LM is the monomial $x^2$, and the LT is $5 x^2$.",
           "hint": "Lex sorts by the exponent of the first variable, breaking ties with the next."
         },
         {
@@ -43,7 +43,7 @@
             "They are equal under grevlex."
           ],
           "answer": 1,
-          "explain": "$x^2 y^2$ has total degree $4$; $xy^4$ has total degree $5$. Grlex and grevlex both order by total degree first, so $xy^4 > x^2 y^2$ — the higher-degree monomial wins outright. The grevlex tie-breaker (right-most exponent) only applies when total degrees agree, which they don't here. Choice 0 confuses grevlex with lex (lex would compare $x$-exponent first). Choice 2 invokes the tie-break rule but the degrees aren't tied. Choice 3 is just wrong — distinct monomials are never equal under any monomial order (orders are total).",
+          "explain": "$x^2 y^2$ has total degree $4$; $xy^4$ has total degree $5$. Grlex and grevlex both order by total degree first, so $xy^4 > x^2 y^2$ — the higher-degree monomial wins outright. The grevlex tie-breaker (right-most exponent) only applies when total degrees agree, which they don't here. Preferring $x^2y^2$ for its higher power of $x$ confuses grevlex with lex (lex would compare $x$-exponent first). The answer with 'same total degree $5$' invokes the tie-break rule but the degrees aren't tied. Nor can the two be equal — distinct monomials never are under any monomial order (orders are total).",
           "hint": "Compute the total degree of each monomial first; if they differ under grlex/grevlex, that's already decisive."
         }
       ]
@@ -137,7 +137,7 @@
             "It is not guaranteed in general; only for principal ideals."
           ],
           "answer": 1,
-          "explain": "Existence is non-constructive: $\\langle\\mathrm{LT}(I)\\rangle$ is a monomial ideal, and Dickson's lemma says monomial ideals are finitely generated. Pick polynomials in $I$ whose leading terms generate $\\langle\\mathrm{LT}(I)\\rangle$; that finite set is a Gröbner basis. Choice 0 is wrong because $k$ being a field doesn't make $I$ principal once $n \\ge 2$ — e.g. $\\langle x, y\\rangle\\subset k[x,y]$ is not principal. Choice 2 is wrong: Buchberger has no $n$-step bound — Mayr–Meyer shows the running time is doubly exponential in $n$. Choice 3 is just false (the theorem is for *all* ideals, not only principal ones)."
+          "explain": "Existence is non-constructive: $\\langle\\mathrm{LT}(I)\\rangle$ is a monomial ideal, and Dickson's lemma says monomial ideals are finitely generated. Pick polynomials in $I$ whose leading terms generate $\\langle\\mathrm{LT}(I)\\rangle$; that finite set is a Gröbner basis. $k$ being a field doesn't make $I$ principal once $n \\ge 2$ — e.g. $\\langle x, y\\rangle\\subset k[x,y]$ is not principal. Buchberger has no $n$-step bound — Mayr–Meyer shows the running time is doubly exponential in $n$. And existence is guaranteed for *all* ideals, not only principal ones."
         }
       ]
     },
@@ -154,7 +154,7 @@
             "$y\\cdot f - x\\cdot g = y \\cdot x - x \\cdot y = 0$"
           ],
           "answer": 2,
-          "explain": "$\\mathrm{LM}(f)=x^2 y$, $\\mathrm{LM}(g)=x y^2$, $\\gamma = \\mathrm{lcm} = x^2 y^2$, multipliers $\\gamma/\\mathrm{LT}(f) = y$ and $\\gamma/\\mathrm{LT}(g) = x$. So $S(f,g) = y(x^2 y + x) - x(x y^2 + y) = (x^2 y^2 + xy) - (x^2 y^2 + xy) = 0$. The leading terms cancel by construction; here so does everything else, so $S(f,g)=0$ — Buchberger's criterion is automatic for this pair. Choice 0 shows the right cancellation arithmetic but omits the multipliers. Choice 1 swaps the multipliers ($x\\cdot f$ vs $y\\cdot g$) and gets a nonzero polynomial — testing whether the student internalized $\\gamma/\\mathrm{LT}(f)$ vs $\\gamma/\\mathrm{LT}(g)$. Choice 3 multiplies by single variables instead of the lcm-quotient, missing the design entirely.",
+          "explain": "$\\mathrm{LM}(f)=x^2 y$, $\\mathrm{LM}(g)=x y^2$, $\\gamma = \\mathrm{lcm} = x^2 y^2$, multipliers $\\gamma/\\mathrm{LT}(f) = y$ and $\\gamma/\\mathrm{LT}(g) = x$. So $S(f,g) = y(x^2 y + x) - x(x y^2 + y) = (x^2 y^2 + xy) - (x^2 y^2 + xy) = 0$. The leading terms cancel by construction; here so does everything else, so $S(f,g)=0$ — Buchberger's criterion is automatic for this pair. The first line shows the right cancellation arithmetic but omits the multipliers. The line marked 'multipliers swapped' uses the wrong ones ($x\\cdot f$ vs $y\\cdot g$) and gets a nonzero polynomial — testing whether the student internalized $\\gamma/\\mathrm{LT}(f)$ vs $\\gamma/\\mathrm{LT}(g)$. $y\\cdot x - x\\cdot y$ multiplies single variables instead of the lcm-quotient, missing the design entirely.",
           "hint": "Compute $\\mathrm{lcm}$ of the leading monomials, divide, multiply, subtract."
         },
         {
@@ -267,7 +267,7 @@
             "Replace $g_2$ by $g_2 - g_1$."
           ],
           "answer": 0,
-          "explain": "Minimization: drop any generator whose leading term is divisible by another's. Here $\\mathrm{LT}(g_3) = x^3$ is divisible by $\\mathrm{LT}(g_1) = x^2$, so $g_3$ is redundant — its leading term contributes no new generator to $\\langle\\mathrm{LT}(I)\\rangle$. After this minimization, the second step (interreduction) replaces each remaining $g_i$ by its remainder modulo the others, then normalizes leading coefficients to $1$. Choice (b) is backwards — minimization keeps the smallest leading-monomial generator and drops the redundant larger ones, not the other way around. Choice (c) is impossible: monomial orders are total, so two distinct monomials cannot become equal under any rescaling. Choice (d) confuses minimization with interreduction — replacing $g_2$ by $g_2 - g_1$ is the second-phase concern (interreduction), not minimization.",
+          "explain": "Minimization: drop any generator whose leading term is divisible by another's. Here $\\mathrm{LT}(g_3) = x^3$ is divisible by $\\mathrm{LT}(g_1) = x^2$, so $g_3$ is redundant — its leading term contributes no new generator to $\\langle\\mathrm{LT}(I)\\rangle$. After this minimization, the second step (interreduction) replaces each remaining $g_i$ by its remainder modulo the others, then normalizes leading coefficients to $1$. Dropping $g_1$ is backwards — minimization keeps the smallest leading-monomial generator and drops the redundant larger ones, not the other way around. Making $\\mathrm{LT}(g_1)$ match $\\mathrm{LT}(g_2)$ is impossible: monomial orders are total, so two distinct monomials cannot become equal under any rescaling. The last choice confuses minimization with interreduction — replacing $g_2$ by $g_2 - g_1$ is the second-phase concern (interreduction), not minimization.",
           "hint": "Reduction has two phases: minimize (drop redundant generators) then interreduce (clean tails)."
         }
       ]
@@ -344,7 +344,7 @@
             "$\\langle y - x^2,\\; xz - y^2\\rangle$"
           ],
           "answer": 0,
-          "explain": "Take $J = \\langle x - t,\\; y - t^2,\\; z - t^3\\rangle\\subset k[t,x,y,z]$ and eliminate $t$ under lex with $t > x > y > z$. Substituting $t = x$ (from $x - t = 0$) into the other generators gives $\\{y - x^2,\\; z - x^3\\}$ as the elements of $J$ that lie in $k[x,y,z]$, and these generate the twisted-cubic ideal. (Caveat: $\\{t - x,\\; y - x^2,\\; z - x^3\\}$ is *not* itself a reduced lex Gröbner basis of $J$ — Buchberger on the pair $(t - x,\\; y - x^2)$ gives a non-zero residue $xy - z$, so the full reduced lex GB is strictly larger. Only the eliminated piece $J\\cap k[x,y,z] = \\langle y - x^2,\\; z - x^3\\rangle$ matters here, and that part is correct.) The other distractors: choice 1 is $J$ itself (in $k[t,x,y,z]$, not yet eliminated). Choice 2 $\\langle xz - y^2,\\; y^3 - z^2\\rangle$ vanishes on the twisted cubic but its zero set is the union of the twisted cubic and the $x$-axis $\\{y = z = 0\\}$ (any point $(a, 0, 0)$ satisfies both equations) — a union of two curves, strictly larger than the cubic. Choice 3 $\\langle y - x^2,\\; xz - y^2\\rangle$ vanishes on the twisted cubic, but $V$ of this ideal is the twisted cubic *together with the $z$-axis* $\\{x=y=0\\}$ (since at $x=0,\\; y=0$ both generators vanish for any $z$); so the elimination ideal is strictly larger than this."
+          "explain": "Take $J = \\langle x - t,\\; y - t^2,\\; z - t^3\\rangle\\subset k[t,x,y,z]$ and eliminate $t$ under lex with $t > x > y > z$. Substituting $t = x$ (from $x - t = 0$) into the other generators gives $\\{y - x^2,\\; z - x^3\\}$ as the elements of $J$ that lie in $k[x,y,z]$, and these generate the twisted-cubic ideal. (Caveat: $\\{t - x,\\; y - x^2,\\; z - x^3\\}$ is *not* itself a reduced lex Gröbner basis of $J$ — Buchberger on the pair $(t - x,\\; y - x^2)$ gives a non-zero residue $xy - z$, so the full reduced lex GB is strictly larger. Only the eliminated piece $J\\cap k[x,y,z] = \\langle y - x^2,\\; z - x^3\\rangle$ matters here, and that part is correct.) The other distractors: $\\langle x - t,\\; y - t^2,\\; z - t^3 \\rangle$ is $J$ itself (in $k[t,x,y,z]$, not yet eliminated). $\\langle xz - y^2,\\; y^3 - z^2\\rangle$ vanishes on the twisted cubic but its zero set is the union of the twisted cubic and the $x$-axis $\\{y = z = 0\\}$ (any point $(a, 0, 0)$ satisfies both equations) — a union of two curves, strictly larger than the cubic. $\\langle y - x^2,\\; xz - y^2\\rangle$ vanishes on the twisted cubic, but $V$ of this ideal is the twisted cubic *together with the $z$-axis* $\\{x=y=0\\}$ (since at $x=0,\\; y=0$ both generators vanish for any $z$); so the elimination ideal is strictly larger than this."
         },
         {
           "type": "multi-select",

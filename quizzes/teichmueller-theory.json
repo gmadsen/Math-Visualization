@@ -1,0 +1,371 @@
+{
+  "topic": "teichmueller-theory",
+  "quizzes": {
+    "tt-tori": {
+      "title": "Conformal shapes of a torus",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which point gives the same torus as $\\tau=2i$?",
+          "choices": [
+            "$i$",
+            "$\\tfrac i2$",
+            "$4i$"
+          ],
+          "answer": 1,
+          "explain": "$-\\tfrac1\\tau=-\\tfrac1{2i}=\\tfrac i2$. The lattice of $1$ and $\\tfrac i2$ is the lattice of $1$ and $2i$, turned and scaled.",
+          "hint": "Apply $\\tau\\mapsto-\\tfrac1\\tau$."
+        },
+        {
+          "type": "numeric",
+          "q": "The torus of $\\tau=\\tfrac12+\\tfrac14i$ has a point $\\tau_0$ in the standard region. What is its imaginary part?",
+          "answer": 1,
+          "tol": 1e-06,
+          "explain": "$-\\tfrac1\\tau=-\\tfrac{\\frac12-\\frac14i}{5/16}=-\\tfrac85+\\tfrac45i$. Adding $2$ gives $\\tfrac25+\\tfrac45i$, and $-\\tfrac1{2/5+4i/5}=-\\tfrac12+i$.",
+          "hint": "Apply $\\tau\\mapsto-\\tfrac1\\tau$, shift the result near $0$, and repeat."
+        },
+        {
+          "type": "mcq",
+          "q": "What does a conformal structure on a torus not tell us?",
+          "choices": [
+            "the area",
+            "the angles between curves",
+            "the ratio of the sides of a rectangle that gives the torus"
+          ],
+          "answer": 0,
+          "explain": "Scaling keeps all angles. So the torus of area $1$ and the torus of area $5$ with the same $\\tau$ are the same.",
+          "hint": "What changes if one scales a lattice?"
+        }
+      ]
+    },
+    "tt-marking": {
+      "title": "Marked surfaces and Teichmüller space",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "On $\\mathcal T_1=\\mathbb H$ the points $i$ and $1+i$ are different. What is different?",
+          "choices": [
+            "the marking of the torus",
+            "the area of the torus",
+            "the conformal structure of the torus"
+          ],
+          "answer": 0,
+          "explain": "The torus is the same, but the second basis vector is another one.",
+          "hint": "Compare the two lattices."
+        },
+        {
+          "type": "mcq",
+          "q": "How does one get the moduli space from Teichmüller space?",
+          "choices": [
+            "One divides by the mapping class group.",
+            "One adds the surfaces with nodes.",
+            "One removes the surfaces with symmetries."
+          ],
+          "answer": 0,
+          "explain": "Mapping classes change the marking and not the surface.",
+          "hint": "What must one forget?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why do we use markings at all?",
+          "choices": [
+            "Without them there is no conformal structure.",
+            "They let us compare the same closed curve on two surfaces.",
+            "They make the space compact."
+          ],
+          "answer": 1,
+          "explain": "For example, the length of \"the image of this curve\" is a function on Teichmüller space, but not on moduli space.",
+          "hint": "What does $f:S\\to X$ do with a curve on $S$?"
+        }
+      ]
+    },
+    "tt-stretch": {
+      "title": "Quasiconformal maps and dilatation",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "The linear map $(x,y)\\mapsto(6x,2y)$. What is its dilatation $K$?",
+          "answer": 3,
+          "tol": 1e-06,
+          "explain": "A circle becomes an ellipse with the half axes $6$ and $2$.",
+          "hint": "Divide the long axis by the short one."
+        },
+        {
+          "type": "numeric",
+          "q": "The points $4i$ and $yi$, with $0\\lt y<1$, have the same distance from $i$. What is $y$?",
+          "answer": 0.25,
+          "tol": 1e-06,
+          "explain": "Both have $K=4$. For $yi$ with $y<1$ we have $K=\\tfrac1y$, so $y=\\tfrac14$.",
+          "hint": "Compute $K$ for $yi$."
+        },
+        {
+          "type": "mcq",
+          "q": "A map with $K=2$ is followed by a map with $K=3$. What is true for the result?",
+          "choices": [
+            "$K$ is exactly $5$.",
+            "$K$ is at most $6$.",
+            "$K$ is at least $6$."
+          ],
+          "answer": 1,
+          "explain": "The second map may stretch in the same direction, and then $K=6$. Or it may undo a part of the first one.",
+          "hint": "Can the second map undo the first?"
+        }
+      ]
+    },
+    "tt-grotzsch": {
+      "title": "Grötzsch problem and the length–area method",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "What is the smallest $K$ for maps from a rectangle with the sides $2$ and $1$ to one with the sides $5$ and $1$, each side to the matching side?",
+          "answer": 2.5,
+          "tol": 1e-06,
+          "explain": "$K\\ge\\tfrac ba=\\tfrac52$, and the linear map reaches it.",
+          "hint": "Use $\\tfrac ba$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which inequality of the proof uses the dilatation?",
+          "choices": [
+            "$b\\le\\int|f_x|\\,dx$",
+            "$|f_x|^2\\le K\\,J$",
+            "the Cauchy–Schwarz inequality"
+          ],
+          "answer": 1,
+          "explain": "It says that an ellipse that is long must also have a certain area.",
+          "hint": "Which one contains $K$?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why is there no conformal map that takes left to left, right to right, top to top and bottom to bottom if $a\\ne b$?",
+          "choices": [
+            "The two rectangles have different angles.",
+            "Conformal maps keep the area.",
+            "It would have $K=1$, but $K\\ge\\tfrac ba>1$ in one of the two directions."
+          ],
+          "answer": 2,
+          "explain": "If $b\\lt a$, use the inverse map. It is conformal too.",
+          "hint": "What is $K$ for a conformal map?"
+        }
+      ]
+    },
+    "tt-extremal": {
+      "title": "Teichmüller's theorem on extremal maps",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "What is the real dimension of the Teichmüller space of closed surfaces of genus $4$?",
+          "answer": 18,
+          "tol": 1e-06,
+          "explain": "$6g-6=18$.",
+          "hint": "Use $6g-6$."
+        },
+        {
+          "type": "mcq",
+          "q": "What does the best map look like?",
+          "choices": [
+            "In suitable coordinates it stretches one direction and shrinks the other, by the same factors everywhere.",
+            "It is an isometry of hyperbolic metrics.",
+            "It stretches most near the zeros of $q$."
+          ],
+          "answer": 0,
+          "explain": "The factors are $\\sqrt K$ and $\\tfrac1{\\sqrt K}$. The zeros of $q$ are the only points without such coordinates.",
+          "hint": "Think of the linear map between tori."
+        },
+        {
+          "type": "numeric",
+          "q": "How many zeros does a quadratic differential on a surface of genus $3$ have, counted with their orders?",
+          "answer": 8,
+          "tol": 1e-06,
+          "explain": "$4g-4=8$.",
+          "hint": "Use $4g-4$."
+        }
+      ]
+    },
+    "tt-pants": {
+      "title": "Pants decomposition of a hyperbolic surface",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "How many pairs of pants does one need for a closed surface of genus $5$?",
+          "answer": 8,
+          "tol": 1e-06,
+          "explain": "$2g-2=8$.",
+          "hint": "Each pair of pants has the area $2\\pi$, and the surface $4\\pi(g-1)$."
+        },
+        {
+          "type": "mcq",
+          "q": "Three numbers $2,3,10$ are given. Is there a pair of pants with borders of these lengths?",
+          "choices": [
+            "Yes, and only one.",
+            "No, because $2+3<10$.",
+            "Yes, infinitely many."
+          ],
+          "answer": 0,
+          "explain": "There is no triangle inequality for the borders. Any three positive numbers work.",
+          "hint": "Read the fact about pants again."
+        },
+        {
+          "type": "mcq",
+          "q": "Why do all pairs of pants with geodesic borders have the same area?",
+          "choices": [
+            "They are all isometric.",
+            "The curvature is constant, and by Gauss and Bonnet the area depends only on the topology.",
+            "Their borders have the same length."
+          ],
+          "answer": 1,
+          "explain": "The area is $-2\\pi\\chi$, and $\\chi=-1$.",
+          "hint": "Which theorem connects curvature and topology?"
+        }
+      ]
+    },
+    "tt-twist": {
+      "title": "Fenchel–Nielsen coordinates",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "We change one shift from $t$ to $t+\\ell$. What changes?",
+          "choices": [
+            "the hyperbolic surface",
+            "nothing at all",
+            "only the marking"
+          ],
+          "answer": 2,
+          "explain": "A full turn gives the same surface. But curves that cross get another name: this is a Dehn twist.",
+          "hint": "How do the two borders lie after a full turn?"
+        },
+        {
+          "type": "numeric",
+          "q": "How many of the Fenchel–Nielsen coordinates of a closed surface of genus $3$ are shifts?",
+          "answer": 6,
+          "tol": 1e-06,
+          "explain": "There are $3g-3=6$ curves, and each has one length and one shift.",
+          "hint": "Count the curves."
+        },
+        {
+          "type": "mcq",
+          "q": "How does the length of a curve that crosses $\\gamma$ depend on the shift at $\\gamma$?",
+          "choices": [
+            "It is periodic.",
+            "It always grows with $t$.",
+            "It is a convex function."
+          ],
+          "answer": 2,
+          "explain": "In the figure it has one lowest point and grows on both sides.",
+          "hint": "Look at the blue curve in the figure."
+        }
+      ]
+    },
+    "tt-collar": {
+      "title": "Collar lemma",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "A closed geodesic $\\gamma$ becomes shorter and shorter. What happens to the closed geodesics that cross it?",
+          "choices": [
+            "They become shorter too.",
+            "Their lengths stay bounded.",
+            "They become longer without limit."
+          ],
+          "answer": 2,
+          "explain": "They must go through the cylinder around $\\gamma$, and it becomes wider and wider.",
+          "hint": "How wide is the cylinder?"
+        },
+        {
+          "type": "numeric",
+          "q": "At most how many simple closed geodesics shorter than $1.7$ can a closed surface of genus $2$ have?",
+          "answer": 3,
+          "tol": 1e-06,
+          "explain": "They do not cross, and there is no place for more than $3g-3=3$ of them.",
+          "hint": "Can two of them cross?"
+        },
+        {
+          "type": "mcq",
+          "q": "All closed geodesics of a sequence of surfaces of genus $g$ are longer than $0.1$. What follows?",
+          "choices": [
+            "The surfaces are all isometric.",
+            "The sequence converges in moduli space.",
+            "Some subsequence converges in moduli space."
+          ],
+          "answer": 2,
+          "explain": "By Mumford's theorem the surfaces lie in a compact set.",
+          "hint": "What does compact mean for sequences?"
+        }
+      ]
+    },
+    "tt-motion": {
+      "title": "Mapping classes as isometries of Teichmüller space",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "A mapping class $\\varphi$ has a fixed point in Teichmüller space. What do we know?",
+          "choices": [
+            "$\\varphi$ has finite order.",
+            "$\\varphi$ is a Dehn twist.",
+            "$\\varphi$ is pseudo-Anosov."
+          ],
+          "answer": 0,
+          "explain": "It comes from a symmetry of one surface, and for $g\\ge2$ a surface has only finitely many.",
+          "hint": "What does it mean that $\\varphi(X)=X$?"
+        },
+        {
+          "type": "numeric",
+          "q": "A pseudo-Anosov class stretches by $\\lambda=3$. What is the smallest $K$ of a map in this class from some surface $X$ to itself?",
+          "answer": 9,
+          "tol": 1e-06,
+          "explain": "One direction is stretched by $3$, the other one shrunk by $3$, so $K=\\lambda^2$.",
+          "hint": "Which ellipse is the image of a circle?"
+        },
+        {
+          "type": "mcq",
+          "q": "For a Dehn twist along $\\gamma$ the smallest distance is $0$ and is not reached. On which surfaces does the twist move the point only a little?",
+          "choices": [
+            "on surfaces with many symmetries",
+            "on surfaces where $\\gamma$ is very short",
+            "on surfaces where $\\gamma$ is very long"
+          ],
+          "answer": 1,
+          "explain": "Then the twist can be spread over a very wide cylinder.",
+          "hint": "Where is there much room for the twist?"
+        }
+      ]
+    },
+    "tt-volume": {
+      "title": "Weil–Petersson volume",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "A surface has a cutting curve of length $0.2$. How large is the interval of shifts at this curve that give different surfaces, at most?",
+          "answer": 0.2,
+          "tol": 1e-06,
+          "explain": "A shift by the full length gives the same surface again.",
+          "hint": "What does a full turn do?"
+        },
+        {
+          "type": "mcq",
+          "q": "For a closed surface of genus $2$, how does the number of simple closed geodesics up to the length $L$ grow?",
+          "choices": [
+            "like $L^2$",
+            "like $\\tfrac{e^L}L$",
+            "like $L^6$"
+          ],
+          "answer": 2,
+          "explain": "$6g-6=6$. The number of all closed geodesics grows like $\\tfrac{e^L}L$.",
+          "hint": "Which exponent did Mirzakhani find?"
+        },
+        {
+          "type": "mcq",
+          "q": "Wolpert's formula $\\omega=\\sum d\\ell_i\\wedge dt_i$ is surprising. Why?",
+          "choices": [
+            "The right side seems to depend on the cutting curves, but it does not.",
+            "It shows that moduli space is compact.",
+            "It holds only for one way to cut the surface."
+          ],
+          "answer": 0,
+          "explain": "One can cut a surface in infinitely many ways, and each gives other coordinates.",
+          "hint": "What did we choose to define $\\ell_i$ and $t_i$?"
+        }
+      ]
+    }
+  }
+}
