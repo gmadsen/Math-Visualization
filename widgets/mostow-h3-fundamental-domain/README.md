@@ -6,7 +6,7 @@ See [`../README.md`](../README.md) for the registry contract.
 
 ## What it does
 
-Bespoke widget for the §2 H^3 fundamental-domain figure on the mostow-rigidity topic — a slider over the trace parameter deforms a Dirichlet polyhedron in the upper half-space model and the SVG shows face identifications of the resulting hyperbolic 3-manifold.
+Five copies of a regular hyperbolic dodecahedron around a common edge, drawn in the ball model in the plane perpendicular to that edge (mostow-rigidity §2). A slider sets the dihedral angle, and with it the size; the copies close up only at 72°, the Seifert–Weber dodecahedron. The gap or overlap is shaded.
 
 ## Params
 
