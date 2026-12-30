@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Build a flat client-side search index across every topic page in the notebook.
+// Build the client-side search index across every topic page in the notebook.
 //
 // Walks:
 //   • each registered topic (from concepts/index.json) — extracts <title> and every
@@ -7,16 +7,21 @@
 //     rather than read from <topic>.html: in fix mode the fixers later in the
 //     chain may edit the JSON, so the on-disk page can be stale until the
 //     second render.
-//   • concepts/<topic>.json — one record per concept (title + blurb + anchor)
+//   • concepts/<topic>.json — one record per concept (title + blurb + anchor +
+//     prereqs, from which search.html works out what is ready to learn)
 //   • quizzes/<topic>.json — one record per question (v1, hard, expert tiers)
 //
 // Skips SPECIAL pages (index, pathway, progress, review, latex-cheatsheet, search,
 // sections/*): those aren't topic pages and don't belong in the search corpus.
 //
-// Writes search-index.json at the repo root — consumed by search.html over file://.
+// Writes two files at the repo root, consumed by search.html:
+//   • search-index.json — topic, section and concept records, loaded with the page
+//   • search-questions.json — { concept id: [[question, explanation + hint], …] },
+//     several times larger, loaded once the reader types. A question's topic and
+//     address are its concept's, so they are not repeated here.
 //
 // Usage:  node scripts/build-search-index.mjs
-// Output: search-index.json (overwritten)
+// Output: search-index.json, search-questions.json (overwritten)
 
 import { readFileSync, writeFileSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -71,14 +76,9 @@ function extractSections(html) {
   return out;
 }
 
-// Flatten a quiz question into a single searchable text blob: q + explain + hint.
-// Callers decide which fields to expose in the record itself.
-function flattenQuestion(q) {
-  const parts = [];
-  if (q.q) parts.push(stripHtml(q.q));
-  if (q.explain) parts.push(stripHtml(q.explain));
-  if (q.hint) parts.push(stripHtml(q.hint));
-  return parts.join(' ');
+// A quiz question as [what a result shows, the rest of its searchable text].
+function questionText(q) {
+  return [stripHtml(q.q), [q.explain, q.hint].map(stripHtml).filter(Boolean).join(' ')];
 }
 
 // ── walk ──────────────────────────────────────────────────────────────────
@@ -87,6 +87,7 @@ const indexRaw = readFileSync(join(conceptsDir, 'index.json'), 'utf8');
 const topicList = JSON.parse(indexRaw).topics;
 
 const records = [];
+const questions = {};
 let topicCount = 0, sectionCount = 0, conceptCount = 0, questionCount = 0;
 
 for (const topic of topicList) {
@@ -146,6 +147,7 @@ for (const topic of topicList) {
         id: c.id,
         title: c.title || '',
         blurb: stripHtml(c.blurb || ''),
+        prereqs: c.prereqs || [],
         url: `${pageUrl}${c.anchor ? '#' + c.anchor : ''}`
       });
       conceptCount++;
@@ -161,43 +163,28 @@ for (const topic of topicList) {
     quizData = null;
   }
   if (quizData && quizData.quizzes) {
+    const owned = new Set((conceptsData?.concepts ?? []).map((c) => c.id));
     for (const [conceptId, bank] of Object.entries(quizData.quizzes)) {
-      const concept = conceptsData && Array.isArray(conceptsData.concepts)
-        ? conceptsData.concepts.find((c) => c.id === conceptId)
-        : null;
-      const anchor = concept && concept.anchor ? concept.anchor : '';
-      const url = anchor ? `${pageUrl}#${anchor}` : pageUrl;
-      const tiers = [
-        ['v1', bank.questions],
-        ['hard', bank.hard],
-        ['expert', bank.expert]
-      ];
-      for (const [tier, arr] of tiers) {
-        if (!Array.isArray(arr)) continue;
-        for (const q of arr) {
-          const text = flattenQuestion(q);
-          if (!text) continue;
-          records.push({
-            type: 'question',
-            topic,
-            concept: conceptId,
-            tier,
-            q: stripHtml(q.q || ''),
-            text,
-            url
-          });
-          questionCount++;
-        }
+      if (!owned.has(conceptId)) {
+        throw new Error(`build-search-index: quizzes/${topic}.json has a bank for "${conceptId}", which concepts/${topic}.json does not define`);
       }
+      const texts = [bank.questions, bank.hard, bank.expert]
+        .flatMap((tier) => tier ?? [])
+        .map(questionText)
+        .filter(([q, rest]) => q || rest);
+      if (texts.length) questions[conceptId] = texts;
+      questionCount += texts.length;
     }
   }
 }
 
-const outPath = join(repoRoot, 'search-index.json');
-writeFileSync(outPath, JSON.stringify(records));
-
-const sizeKB = Math.round(statSync(outPath).size / 1024);
+const write = (name, data) => {
+  const path = join(repoRoot, name);
+  writeFileSync(path, JSON.stringify(data));
+  return `${name} (${Math.round(statSync(path).size / 1024)} KB)`;
+};
 console.log(
-  `wrote ${outPath} — ${records.length} records ` +
-  `(${topicCount} topic, ${sectionCount} section, ${conceptCount} concept, ${questionCount} question) · ${sizeKB} KB`
+  `wrote ${write('search-index.json', records)} — ` +
+  `${topicCount} topic, ${sectionCount} section, ${conceptCount} concept records; ` +
+  `${write('search-questions.json', questions)} — ${questionCount} questions`
 );
