@@ -106,7 +106,7 @@ export const SLIDER = {
   soft: { key: 'lam', label: 'weight $\\lambda$', min: 0, max: 3, step: 0.1 },
 };
 /** @param {Mode} mode @returns {State} */
-export const opening = (mode) => ({ turn: 60, p: mode === 'ball' ? 2 : 1, ang: [20, 50, 160], k: 3, m: 20, b: 2.5, lam: 1 });
+export const opening = (mode) => ({ turn: 30, p: mode === 'ball' ? 2 : 1, ang: [20, 50, 160], k: 3, m: 20, b: 2.5, lam: 1 });
 const deg = (/** @type {V} */ [x, y]) => (Math.round((Math.atan2(y, x) * 180) / Math.PI) + 360) % 360;
 const clamp = (/** @type {number} */ v, /** @type {number} */ lo, /** @type {number} */ hi) => Math.min(hi, Math.max(lo, v));
 /** The state after the reader took point `id` to z. @param {Mode} mode @param {State} s @param {string} id @param {V} z @returns {State} */

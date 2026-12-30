@@ -25,6 +25,14 @@
           "html": "<p>What must a matrix satisfy, so that no two $k$-sparse vectors give the same data?</p>\n<div class=\"note\"><strong>When sparse solutions are unique.</strong> Let $2k\\le n$. The data $Ax$ determine every $k$-sparse $x$ among all $k$-sparse vectors exactly when every $2k$ columns of $A$ are linearly independent. This needs $m\\ge2k$.</div>\n<p><em>Proof.</em> If $x\\ne x'$ are $k$-sparse and $Ax=Ax'$, then $h=x-x'$ is not $0$, has at most $2k$ entries different from $0$, and $Ah=0$. So at most $2k$ columns are dependent. Conversely, if some $2k$ columns are dependent, there is such an $h$. Give $k$ of its $2k$ places to $x$ and the others, with the opposite sign, to $x'$. Then $Ax=Ax'$. $\\ \\blacksquare$</p>\n<p>And $m=2k$ is enough for some matrices. Take $n$ different positive numbers $t_1,\\dots,t_n$ and let the $i$-th row be $t_1^{i-1},\\dots,t_n^{i-1}$. Any $2k$ columns form a Vandermonde matrix, whose determinant is not $0$.</p>\n<p>So the answer is hidden in very few numbers. But how do we find it? We could try every set of $k$ places. For $n=100$ and $k=5$ there are $75{,}287{,}520$ sets. In general, to find the sparsest solution of $Az=b$ is NP-hard, as Natarajan showed in 1995. We need a better idea, or a better matrix. This page needs both.</p>\n"
         },
         {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./linear-algebra.html#kernel\">Kernel, image and rank</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./compressed-sensing.html#l1\">Compressed Sensing</a> · The ℓ¹ norm finds corners</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
           "type": "quiz",
           "concept": "cs-sparse",
           "html": "<div class=\"quiz\" data-concept=\"cs-sparse\"></div>"
@@ -55,6 +63,14 @@
         {
           "type": "raw",
           "html": "<p>The ball of the $\\ell^1$ norm has corners, and the corners are on the axes, where coordinates are $0$. In $n$ dimensions it has $2n$ corners, and its edges and faces consist of vectors with some coordinates equal to $0$. A plane of solutions that touches the ball usually touches it there.</p>\n<div class=\"note\"><strong>Basis pursuit.</strong> Take the $z$ with the least $\\|z\\|_1$ among all $z$ with $Az=b$.</div>\n<p>Chen, Donoho and Saunders gave the method this name in 1998. It can be computed for large $n$. Write $z=u-v$ with $u,v\\ge0$ and make the sum of all entries of $u$ and $v$ as small as possible. This is a linear program.</p>\n<p>Why is the solution sparse? Suppose $z$ is the <em>only</em> solution of least $\\ell^1$ norm. Then the columns of $A$ at the places where $z_i\\ne0$ are independent. Otherwise there is an $h\\ne0$ with $Ah=0$ that lives on those places only. For small $s$, $\\|z+sh\\|_1$ changes in proportion to $s$. So in one of the two directions it does not grow, and $z$ was not the only solution of least norm. Hence $z$ has at most $m$ entries different from $0$.</p>\n<p>So we get a sparse vector. But is it the vector $x$ we started with? That depends on $A$.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./convex-optimization.html#convex-sets-functions\">Convex sets, functions, and the Legendre–Fenchel transform</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./compressed-sensing.html#null-space\">Compressed Sensing</a> · The null space property</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "quiz",
@@ -180,6 +196,10 @@
         },
         {
           "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./compressed-sensing.html#coherence\">Compressed Sensing</a> · Coherence</div>\n    <div><a href=\"./compressed-sensing.html#fourier\">Compressed Sensing</a> · Random frequencies</div>\n    <div><a href=\"./compressed-sensing.html#rip\">Compressed Sensing</a> · Restricted isometry and random matrices</div>\n    <div><a href=\"./compressed-sensing.html#phase\">Compressed Sensing</a> · The phase transition</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
           "html": "</section>"
         }
       ]
@@ -222,6 +242,14 @@
         {
           "type": "raw",
           "html": "<section id=\"rip\">\n<h2>5. Choose the matrix at random</h2>\n<p>Coherence looks at two columns at a time. It is better to look at $2k$ columns together and to ask that they are nearly at right angles <em>as a group</em>: the matrix should hardly change the length of a sparse vector.</p>\n<div class=\"note\"><strong>Restricted isometry.</strong> Let $\\delta_k$ be the smallest number with\n$$(1-\\delta_k)\\|x\\|_2^2\\le\\|Ax\\|_2^2\\le(1+\\delta_k)\\|x\\|_2^2\\qquad\\text{for all }k\\text{-sparse }x.$$</div>\n<p>If $\\delta_{2k}<1$, no $2k$-sparse vector except $0$ is in the kernel, so $k$-sparse solutions are unique by section 1. A little more gives the $\\ell^1$ method as well.</p>\n<div class=\"note\"><strong>Candès, 2008.</strong> If $\\delta_{2k}\\lt \\sqrt2-1$, every $k$-sparse $x$ is the only solution of least $\\ell^1$ norm of $Az=Ax$. Cai and Zhang showed in 2014 that $\\delta_{2k}\\lt \\frac1{\\sqrt2}$ is enough, and that this number cannot be made larger.</div>\n<p>Which matrices have a small $\\delta_{2k}$? Nobody knows how to write down good ones with $m$ close to the best possible. But it is easy to find them by chance.</p>\n<div class=\"note\"><strong>Random matrices.</strong> Let the entries of $A$ be independent and normal with mean $0$ and variance $\\frac1m$. For every $\\delta$ in $(0,1)$ there are constants $C,c>0$ such that\n$$m\\ge C\\,k\\ln\\frac{en}k\\quad\\text{implies}\\quad\\delta_k\\le\\delta\\ \\text{ with probability at least }1-2e^{-cm}.$$</div>\n<p><em>Idea of the proof.</em> There are three steps.</p>\n<ul>\n<li><em>One vector.</em> For a fixed $x$, $\\|Ax\\|_2^2$ has mean $\\|x\\|_2^2$. A relative error of more than $\\varepsilon$ has probability at most $2e^{-m(\\varepsilon^2/4-\\varepsilon^3/6)}$. This is the inequality behind the <a href=\"./high-dimensional-geometry.html#jl\">Johnson–Lindenstrauss lemma</a>.</li>\n<li><em>One set of $k$ places.</em> The vectors of length $1$ on it form a sphere. It has $9^k$ points or fewer such that every other point is within distance $\\frac14$ of one of them. If the error is small at these points, it is at most twice as large on the whole sphere.</li>\n<li><em>All sets.</em> There are $\\binom nk\\le\\left(\\frac{en}k\\right)^k$ of them.</li>\n</ul>\n<p>So the probability of a failure is at most $2\\left(\\frac{9en}k\\right)^ke^{-c'm}$, where $c'$ depends on $\\delta$. It is tiny as soon as $m$ is a large enough multiple of $k\\ln\\frac{en}k$. $\\ \\blacksquare$</p>\n<p>The square has gone. For fixed $k$ the number of measurements grows only like $\\ln n$. And this cannot be improved: if the $\\ell^1$ method recovers all $k$-sparse vectors and $k\\ge2$, the matrix has at least a constant times $k\\ln\\frac{en}k$ rows. Compared with the $2k$ of section 1, the logarithm is the price of this method. It also buys safety against errors, as section 8 will show.</p>\n<p>There is one weak point. For a given matrix we cannot check $\\delta_{2k}$ in practice. We know only that a random one is very probably good.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./high-dimensional-geometry.html#jl\">Johnson–Lindenstrauss</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./compressed-sensing.html#noise\">Compressed Sensing</a> · Noise and the LASSO</div>\n    <div><a href=\"./high-dimensional-geometry.html#applications\">High-dimensional geometry</a> · Applications</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "quiz",
@@ -320,6 +348,14 @@
           "html": "<p>The function on the left is called <strong>soft thresholding</strong>:</p>\n<p style=\"text-align:center\">$S_\\lambda(b)=\\begin{cases}b-\\lambda&\\text{if }b>\\lambda,\\\\0&\\text{if }|b|\\le\\lambda,\\\\b+\\lambda&\\text{if }b<-\\lambda.\\end{cases}$</p>\n<p>A squared penalty $\\frac\\lambda2z^2$ in place of $\\lambda|z|$ would give $\\frac b{1+\\lambda}$. That makes everything smaller and nothing $0$.</p>\n<h3>Many unknowns</h3>\n<p>For a general $A$ the unknowns are mixed. But we can take turns: a step against the gradient of the squared term, then a soft threshold in every coordinate.</p>\n<p style=\"text-align:center\">$z\\ \\leftarrow\\ S_{t\\lambda}\\big(z-t\\,A^{\\mathsf T}(Az-b)\\big).$</p>\n<p>This is the <a href=\"./convex-optimization.html#gradient-proximal\">proximal gradient method</a>, here called <strong>ISTA</strong>. Let the step size be $t=1/\\|A\\|^2$, where $\\|A\\|$ is the largest singular value of $A$. After $j$ steps from $z_0$ the cost is at most $\\frac{\\|z_0-z^*\\|_2^2}{2t\\,j}$ above the least cost, which is reached at $z^*$. A small change of the method, <strong>FISTA</strong> by Beck and Teboulle (2009), improves this to $\\frac{2\\|z_0-z^*\\|_2^2}{t\\,(j+1)^2}$.</p>\n"
         },
         {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./convex-optimization.html#gradient-proximal\">Gradient and proximal methods</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./compressed-sensing.html#beyond\">Compressed Sensing</a> · Low-rank matrices</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
           "type": "quiz",
           "concept": "cs-noise",
           "html": "<div class=\"quiz\" data-concept=\"cs-noise\"></div>"
@@ -336,6 +372,10 @@
         {
           "type": "raw",
           "html": "<section id=\"beyond\">\n<h2>9. The same idea for matrices</h2>\n<p>A film service knows some ratings: which viewer gave which film how many stars. Most places of the table are empty. Can they be filled in?</p>\n<p>Not without a further assumption. Suppose that taste depends on a few things only, say on $r$ of them. Then the table is, at least nearly, a matrix of <a href=\"./linear-algebra.html#kernel\">rank</a> $r$. A matrix with $n$ rows and $n$ columns has $n^2$ entries, but one of rank $r$ depends on only $r(2n-r)$ numbers. So we look for the matrix of least rank that agrees with the known entries.</p>\n<p>The rank is the number of singular values different from $0$. So it is the matrix form of \"how many entries are different from $0$\", and to make it small is again NP-hard in general. The way out is also the same: use the <em>sum</em> of the singular values, the <strong>nuclear norm</strong> $\\|X\\|_*$.</p>\n<table class=\"plain\">\n<thead><tr><th>vectors</th><th>matrices</th></tr></thead>\n<tbody>\n<tr><td>few entries different from $0$</td><td>small rank</td></tr>\n<tr><td>$\\|z\\|_1$, the sum of the $|z_i|$</td><td>$\\|X\\|_*$, the sum of the singular values</td></tr>\n<tr><td>corners of the ball: $\\pm$ the unit vectors</td><td>extreme points of the ball: matrices $uv^{\\mathsf T}$ with $\\|u\\|_2=\\|v\\|_2=1$</td></tr>\n<tr><td>soft threshold of the entries</td><td>soft threshold of the singular values</td></tr>\n</tbody>\n</table>\n<p>But some matrices of small rank cannot be found. If only one entry of the table is not $0$, its rank is $1$, and we learn nothing until we look at that entry. The singular vectors must be spread over many places.</p>\n<div class=\"note\"><strong>Matrix completion</strong> (Candès and Recht, 2009; in this form Recht, 2011). Let $X$ have $n$ rows, $n$ columns and rank $r$, and let its singular vectors be spread out. If at least $C\\,n\\,r\\,(\\ln n)^2$ entries at random places are known, then $X$ is the only matrix of least nuclear norm that agrees with them, with probability close to $1$ for large $n$. The number $C$ depends on how well the singular vectors are spread.</div>\n<h3>Greedy methods</h3>\n<p>One can also look for the places one by one. <strong>Orthogonal matching pursuit</strong> takes the column that fits the remaining data best, solves the least squares problem on all columns taken so far, subtracts, and repeats. If the columns have length $1$ and $k\\lt \\frac12(1+\\frac1\\mu)$, it finds every $k$-sparse $x$ in at most $k$ steps, as Tropp showed in 2004. This is the condition of section 4.</p>\n<h3>What to remember</h3>\n<p>Three things work together. The signal has few degrees of freedom. The measurements are spread out, most easily by chance, so that no sparse signal is invisible. And a convex problem finds the signal, because its ball has corners in the right places.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./spectral-methods-data.html#svd\">Singular value decomposition and Eckart–Young</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "quiz",

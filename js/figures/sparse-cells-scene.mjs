@@ -162,7 +162,7 @@ export function draw(mode, s, focus = null) {
       out.push(text(x, 16, String(c + 1), MID + SOFT));
       out.push(rect(X + W * c, 166, W - 4, 26, bad.has(c) ? wash('pink') : wash('green')), text(x, 184, bad.has(c) ? '?' : '✓', MID));
     }
-    out.push(text(2, 16, 'coin', SOFT), text(2, 184, 'identified'), text(X, 212, 'pink: another coin gives the same results', SOFT));
+    out.push(text(2, 16, 'coin', SOFT), text(2, 184, 'identified'), text(X, 212, 'pink: never weighed, or the same results as another coin', SOFT));
     for (let r = 0; r < WEIGHINGS; r++) {
       out.push(text(2, 26 + H * r + 26, `weighing ${r + 1}`));
       for (let c = 0; c < COINS; c++) { const k = r * COINS + c, x = X + W * c, y = 26 + H * r; cell(k, rect(x, y, W - 4, H - 4, s.on[k] ? wash('yellow') : 'var(--panel)', s.on[k] ? 'var(--yellow)' : 'var(--line)') + text(x + (W - 4) / 2, y + 26, String(s.on[k]), MID + (s.on[k] ? '' : SOFT)), [x, y, W - 4, H - 4]); }

@@ -8,7 +8,7 @@
           "type": "numeric",
           "q": "At least how many rows must $A$ have, so that $Ax$ determines every $3$-sparse $x$ among the $3$-sparse vectors? Let $n\\ge6$.",
           "answer": 6,
-          "tol": 0.000001,
+          "tol": 1e-06,
           "explain": "Every $2\\cdot3=6$ columns must be independent, and that needs $6$ rows.",
           "hint": "How many entries can the difference of two $3$-sparse vectors have?"
         },
@@ -16,11 +16,11 @@
           "type": "mcq",
           "q": "Two columns of $A$ are equal. Which vectors can no longer be found from $Ax$, even if we know that they are $1$-sparse?",
           "choices": [
-            "those whose nonzero entry is at one of these two places",
             "all",
-            "none, as long as $m\\ge2$"
+            "none, as long as $m\\ge2$",
+            "those whose nonzero entry is at one of these two places"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "An entry at the first place gives the same data as the same entry at the second. A nonzero entry at another place is not affected by this.",
           "hint": "Compare a vector with entry $5$ at the first place and one with entry $5$ at the second."
         },
@@ -28,11 +28,11 @@
           "type": "mcq",
           "q": "Why do we not simply try all sets of $k$ places?",
           "choices": [
-            "because the least squares problem on $k$ places cannot be solved",
             "because there are far too many sets",
+            "because the least squares problem on $k$ places cannot be solved",
             "because the right set would not be recognised"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "Each single set is easy to test. But there are $\\binom nk$ of them.",
           "hint": "How many sets of $5$ places out of $100$ are there?"
         }
@@ -45,7 +45,7 @@
           "type": "numeric",
           "q": "Among the points with $3z_1+z_2=6$, one has the least $\\ell^1$ norm. What is its norm?",
           "answer": 2,
-          "tol": 0.000001,
+          "tol": 1e-06,
           "explain": "The corner on the $z_1$ axis is $(2,0)$ with norm $2$, the other one is $(0,6)$ with norm $6$.",
           "hint": "Compare the two points on the axes."
         },
@@ -53,11 +53,11 @@
           "type": "mcq",
           "q": "For which equation is the solution of least $\\ell^1$ norm not unique?",
           "choices": [
-            "$2z_1+z_2=1$",
             "$z_1-z_2=1$",
+            "$2z_1+z_2=1$",
             "$z_2=1$"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "The line has slope $1$ and touches the ball along a whole side, from $(1,0)$ to $(0,-1)$. All these points have norm $1$.",
           "hint": "Which line is parallel to a side of the square?"
         },
@@ -65,11 +65,11 @@
           "type": "mcq",
           "q": "What makes basis pursuit practical?",
           "choices": [
-            "it is a linear program",
             "it has a formula in terms of $A^{\\mathsf T}$",
-            "it tests all sets of places quickly"
+            "it tests all sets of places quickly",
+            "it is a linear program"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "With $z=u-v$ and $u,v\\ge0$ both the aim and the conditions are linear.",
           "hint": "What kind of problem do we get with $z=u-v$?"
         }
@@ -107,10 +107,10 @@
           "q": "Where does the proof use that $x$ is $0$ outside $S$?",
           "choices": [
             "to show that $h$ is in the kernel",
-            "to know that the rival must pay for all of $h$ outside $S$",
-            "to show that $\\|h_S\\|_1$ is small"
+            "to show that $\\|h_S\\|_1$ is small",
+            "to know that the rival must pay for all of $h$ outside $S$"
           ],
-          "answer": 1,
+          "answer": 2,
           "explain": "There $|x_i+h_i|=|h_i|$. If $x_i$ were not $0$, a part of $h_i$ could cancel it.",
           "hint": "Which step looks at the places outside $S$?"
         }
@@ -123,7 +123,7 @@
           "type": "numeric",
           "q": "A matrix has coherence $\\mu=0.1$. What is the largest $k$ for which the theorem guarantees recovery?",
           "answer": 5,
-          "tol": 0.000001,
+          "tol": 1e-06,
           "explain": "$\\frac12(1+10)=5.5$, and $k$ must be less.",
           "hint": "Compute $\\frac12\\left(1+\\frac1\\mu\\right)$."
         },
@@ -131,11 +131,11 @@
           "type": "mcq",
           "q": "A matrix has $m$ rows and $n>m$ columns of length $1$. Can its coherence be $0$?",
           "choices": [
-            "yes, if the columns are chosen well",
             "no",
+            "yes, if the columns are chosen well",
             "only if $n=2m$"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "Then $n$ vectors in $m$ dimensions would be at right angles to one another, which is impossible for $n>m$. The Welch bound says more: how far from $0$ the coherence must be.",
           "hint": "How many vectors in $\\mathbb{R}^m$ can be at right angles to one another?"
         },
@@ -143,11 +143,11 @@
           "type": "mcq",
           "q": "The coherence of $A$ is $0.5$. What follows for $k=2$?",
           "choices": [
+            "nothing",
             "some $2$-sparse vector is not recovered",
-            "every $2$-sparse vector is recovered",
-            "nothing"
+            "every $2$-sparse vector is recovered"
           ],
-          "answer": 2,
+          "answer": 0,
           "explain": "$\\frac12(1+2)=1.5$, so the theorem does not cover $k=2$. The condition is sufficient, not necessary.",
           "hint": "Is the condition necessary?"
         }
@@ -172,11 +172,11 @@
           "type": "mcq",
           "q": "Why does $\\delta_{2k}<1$ make $k$-sparse solutions unique?",
           "choices": [
-            "the difference of two of them is $2k$-sparse and not in the kernel, unless it is $0$",
             "the matrix is then invertible",
+            "the difference of two of them is $2k$-sparse and not in the kernel, unless it is $0$",
             "the columns are then at right angles"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "$\\|Ah\\|_2^2\\ge(1-\\delta_{2k})\\|h\\|_2^2>0$ for such a difference $h\\ne0$.",
           "hint": "Apply the left inequality to the difference of two solutions."
         },
@@ -209,11 +209,11 @@
           "type": "mcq",
           "q": "The kernel of $A$ contains a direction in which the $\\ell^1$ norm does not grow when we leave $x$. What follows?",
           "choices": [
-            "$x$ is not the only solution of least norm",
             "$x$ is not sparse",
-            "the solution of least norm is $0$"
+            "the solution of least norm is $0$",
+            "$x$ is not the only solution of least norm"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "A step in this direction gives another solution whose norm is not larger.",
           "hint": "What do $x$ and $x+h$ have in common if $Ah=0$?"
         },
@@ -238,7 +238,7 @@
           "type": "numeric",
           "q": "A signal of length $N=100$ has $10$ entries different from $0$. At least how many of its $100$ frequencies are not $0$?",
           "answer": 10,
-          "tol": 0.000001,
+          "tol": 1e-06,
           "explain": "$W\\ge\\frac N T=\\frac{100}{10}=10$. The comb reaches this.",
           "hint": "Use $T\\cdot W\\ge N$."
         },
@@ -247,10 +247,10 @@
           "q": "$N=100$, and $x_t=1$ for $t=0,10,20,\\dots,90$. You measure the frequencies $1$ to $9$. What do you see?",
           "choices": [
             "nine equal numbers different from $0$",
-            "only zeros",
-            "nine different numbers"
+            "nine different numbers",
+            "only zeros"
           ],
-          "answer": 1,
+          "answer": 2,
           "explain": "$\\hat x(\\omega)$ is not $0$ only if $\\omega$ is a multiple of $10$.",
           "hint": "What is the Fourier transform of a comb?"
         },
@@ -259,10 +259,10 @@
           "q": "Why does the bad example not contradict the theorem of Candès, Romberg and Tao?",
           "choices": [
             "the comb is not sparse",
-            "in the theorem the set of frequencies is random, and the bad set is very improbable",
-            "the theorem holds only if $N$ is prime"
+            "the theorem holds only if $N$ is prime",
+            "in the theorem the set of frequencies is random, and the bad set is very improbable"
           ],
-          "answer": 1,
+          "answer": 2,
           "explain": "A random set of the size in the theorem contains, with high probability, enough of the frequencies at which the comb is seen.",
           "hint": "How were the frequencies chosen in each case?"
         }
@@ -275,7 +275,7 @@
           "type": "numeric",
           "q": "What is $S_\\lambda(b)$ for $b=-3$ and $\\lambda=1.2$?",
           "answer": -1.8,
-          "tol": 0.000001,
+          "tol": 1e-06,
           "explain": "$b<-\\lambda$, so $S_\\lambda(b)=b+\\lambda=-1.8$.",
           "hint": "The estimate moves towards $0$ by $\\lambda$."
         },
@@ -295,7 +295,7 @@
           "type": "numeric",
           "q": "The bound for ISTA is $\\frac{\\|z_0-z^*\\|^2}{2tj}$. How many times as many steps does it take to make the bound $10$ times smaller?",
           "answer": 10,
-          "tol": 0.000001,
+          "tol": 1e-06,
           "explain": "The bound is proportional to $\\frac1j$. With FISTA it would be about $\\sqrt{10}\\approx3.2$ times as many.",
           "hint": "How does the bound depend on $j$?"
         }
@@ -308,7 +308,7 @@
           "type": "numeric",
           "q": "What is the nuclear norm of the diagonal matrix with entries $3$, $-4$ and $0$?",
           "answer": 7,
-          "tol": 0.000001,
+          "tol": 1e-06,
           "explain": "The singular values are $4$, $3$ and $0$.",
           "hint": "The singular values of a diagonal matrix are the absolute values of its entries."
         },
@@ -328,7 +328,7 @@
           "type": "numeric",
           "q": "On how many numbers does a matrix with $100$ rows, $100$ columns and rank $2$ depend?",
           "answer": 396,
-          "tol": 0.000001,
+          "tol": 1e-06,
           "explain": "$r(2n-r)=2\\cdot198=396$, out of $10{,}000$ entries.",
           "hint": "Use $r(2n-r)$."
         }
