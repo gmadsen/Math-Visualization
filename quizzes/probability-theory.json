@@ -37,7 +37,7 @@
             1,
             3
           ],
-          "explain": "Option 2 fails: $\\{a\\}\\cup\\{b\\}=\\{a,b\\}$ is not included, so the collection is not closed under unions. The other three are all valid $\\sigma$-algebras."
+          "explain": "The collection $\\{\\varnothing,\\{a\\},\\{b\\},\\Omega\\}$ fails: $\\{a\\}\\cup\\{b\\}=\\{a,b\\}$ is not included, so the collection is not closed under unions. The other three are all valid $\\sigma$-algebras."
         }
       ],
       "hard": [
@@ -415,7 +415,7 @@
           ],
           "answer": 1,
           "hint": "Check whether $\\int e^{tx}/(\\pi(1+x^2))\\,dx$ converges.",
-          "explain": "The heavy $1/x^2$ tails make $\\int e^{tx}/(1+x^2)\\,dx=\\infty$ for any $t\\ne 0$, so the MGF is undefined. The characteristic function $\\mathbb{E}[e^{itX}]=e^{-|t|}$ is fine because $|e^{itX}|=1$ is bounded."
+          "explain": "The heavy $1/x^2$ tails make $\\int e^{tx}/(1+x^2)\\,dx=\\infty$ for any $t\\ne 0$, so the moment generating function is infinite for every $t\\ne0$. The characteristic function $\\mathbb{E}[e^{itX}]=e^{-|t|}$ is fine because $|e^{itX}|=1$ is bounded."
         }
       ],
       "expert": [
@@ -584,7 +584,7 @@
           ],
           "answer": 0,
           "hint": "The Chebyshev bound goes to $0$ as $N\\to\\infty$.",
-          "explain": "Chebyshev gives $\\mathbb{P}(|\\bar X_N-\\mu|\\ge\\varepsilon)\\le\\sigma^2/(N\\varepsilon^2)\\to 0$ for any $\\varepsilon>0$. That is convergence in probability — the definition of WLLN."
+          "explain": "Chebyshev gives $\\mathbb{P}(|\\bar X_N-\\mu|\\ge\\varepsilon)\\le\\sigma^2/(N\\varepsilon^2)\\to 0$ for any $\\varepsilon>0$. That is convergence in probability — the statement of the weak law."
         }
       ],
       "expert": [
@@ -750,7 +750,7 @@
           ],
           "answer": 1,
           "hint": "Each closed class has its own stationary distribution; any convex combination is stationary.",
-          "explain": "Each closed class has its own stationary distribution $\\pi^{(1)}$ (supported on $\\{1,2\\}$) and $\\pi^{(2)}$ (on $\\{3,4\\}$). Any $\\alpha\\pi^{(1)}+(1-\\alpha)\\pi^{(2)}$ for $\\alpha\\in[0,1]$ is stationary — the space of stationary distributions is a one-dimensional simplex. Uniqueness requires irreducibility."
+          "explain": "Each closed class has its own stationary distribution $\\pi^{(1)}$ (supported on $\\{1,2\\}$) and $\\pi^{(2)}$ (on $\\{3,4\\}$). Any $\\alpha\\pi^{(1)}+(1-\\alpha)\\pi^{(2)}$ for $\\alpha\\in[0,1]$ is stationary — the space of stationary distributions is a one-dimensional simplex. The stationary distribution is unique exactly when there is only one closed class of states that reach each other. An irreducible chain is the simplest case."
         },
         {
           "type": "numeric",
@@ -782,7 +782,7 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A process $(M_n)_{n\\ge 0}$ adapted to a filtration $(\\mathcal{F}_n)$ is a martingale if:",
+          "q": "A process $(M_n)_{n\\ge 0}$ adapted to a filtration $(\\mathcal{F}_n)$ is a martingale exactly if:",
           "choices": [
             "$\\mathbb{E}[M_{n+1}\\mid\\mathcal{F}_n]=M_n$ for all $n$, and each $M_n\\in L^1$",
             "$M_n=M_0$ for all $n$",
@@ -809,7 +809,7 @@
             "No conditions are needed"
           ],
           "answer": 0,
-          "explain": "At least one of these conditions is required; otherwise optional-stopping fails (e.g.\\ simple random walk stopped at $+1$ has $\\mathbb{E}[M_\\tau]=1\\ne 0=\\mathbb{E}[M_0]$)."
+          "explain": "Each of these conditions is enough. Without any condition the theorem can fail: the simple random walk stopped at $+1$ has $\\mathbb{E}[M_\\tau]=1\\ne 0=\\mathbb{E}[M_0]$."
         }
       ],
       "hard": [
@@ -851,7 +851,7 @@
             "no such inequality exists for martingales"
           ],
           "answer": 0,
-          "explain": "Doob's $L^p$ inequality: $\\|\\max_{k\\le n}M_k\\|_p\\le(p/(p-1))\\|M_n\\|_p$ for sub-martingales, $p>1$. This is the key tool for a.s.\\ convergence proofs and random-time estimates.",
+          "explain": "Doob's $L^p$ inequality: $\\|\\max_{k\\le n}M_k\\|_p\\le(p/(p-1))\\|M_n\\|_p$ for non-negative sub-martingales and $p>1$. This is the key tool for a.s.\\ convergence proofs and random-time estimates.",
           "hint": "The inequality for probabilities is the other one of Doob's two inequalities."
         },
         {
@@ -907,7 +907,7 @@
       "hard": [
         {
           "type": "mcq",
-          "q": "Donsker's invariance principle says: for i.i.d.\\ $X_i$ with $\\mathbb{E}[X_i]=0$ and $\\text{Var}(X_i)=1$, the scaled random walk $W^{(N)}_t=S_{\\lfloor Nt\\rfloor}/\\sqrt{N}$ converges to Brownian motion:",
+          "q": "Donsker's invariance principle says: for i.i.d.\\ $X_i$ with $\\mathbb{E}[X_i]=0$ and $\\text{Var}(X_i)=1$, the path $W^{(N)}$ with $W^{(N)}_{k/N}=S_k/\\sqrt N$ and straight lines in between converges to Brownian motion:",
           "choices": [
             "pointwise at $t=1$ (reducing to CLT)",
             "in distribution in $C([0,1])$ (functional CLT)",
