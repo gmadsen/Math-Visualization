@@ -97,15 +97,15 @@
         },
         {
           "type": "mcq",
-          "q": "$E$ is an elliptic curve with the root number $w=-1$. What follows?",
+          "q": "$f$ is a newform of weight $2$ with the root number $w=-1$. What follows?",
           "choices": [
-            "$L(E,1)\\ne0$",
-            "$L(E,s)$ has a pole at $s=1$",
-            "$L(E,2)=0$",
-            "$L(E,1)=0$"
+            "$L(f,1)\\ne0$",
+            "$L(f,s)$ has a pole at $s=1$",
+            "$L(f,2)=0$",
+            "$L(f,1)=0$"
           ],
           "answer": 3,
-          "explain": "$\\Lambda(E,1)=-\\Lambda(E,1)$, so $\\Lambda(E,1)=0$. The other factors are not $0$ at $s=1$."
+          "explain": "$\\Lambda(f,1)=-\\Lambda(f,1)$, so $\\Lambda(f,1)=0$. The other factors are not $0$ at $s=1$."
         }
       ],
       "hard": [
@@ -281,16 +281,16 @@
         },
         {
           "type": "mcq",
-          "q": "$E$ is an elliptic curve over $\\mathbb Q$. How do we know that $L(E,s)$ has a continuation to $\\mathbb C$?",
+          "q": "$L(f,s)=\\frac{(2\\pi)^s}{N^{s/2}\\,\\Gamma(s)}\\,\\Lambda(f,s)$ for a newform $f$. Why does the right side have no poles?",
           "choices": [
-            "From Hasse's bound $|a_p|\\le2\\sqrt p$",
-            "From the Euler product",
-            "From the equality $L(E,s)=L(f,s)$ with a modular form $f$",
-            "From the group law on $E$"
+            "Because $\\Gamma(s)$ has no poles",
+            "Because $\\Lambda(f,s)$ is $0$ at the poles of $\\Gamma(s)$",
+            "Because $\\Lambda(f,s)$ and $\\frac1{\\Gamma(s)}$ are holomorphic everywhere",
+            "Because the series for $L(f,s)$ converges everywhere"
           ],
           "answer": 2,
-          "explain": "Hasse's bound gives the convergence for $\\operatorname{Re}s\\gt\\frac32$ only. The integral over $f$ gives the rest.",
-          "hint": "Which of the two sides has a symmetry $t\\mapsto\\frac1t$?"
+          "explain": "The integral for $\\Lambda(f,s)$ converges for every $s$, and $\\Gamma$ has no zeros, so $\\frac1\\Gamma$ has no poles.",
+          "hint": "Look at each factor alone."
         }
       ]
     },
