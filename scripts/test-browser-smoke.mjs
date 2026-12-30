@@ -629,7 +629,7 @@ const PAGES = [
     // Analysis. The figure modules js/figures/ode-charts.mjs and series-cells.mjs: a slope field, Picard steps, resonance, a string, Hermite's equation.
     page: 'ordinary-differential-equations.html',
     interact: [
-      { widget: 'w-slope', keys: '#w-slope-board [data-mark=p]', press: ['PageUp'], verify: goalState('met') },
+      { widget: 'w-slope', keys: '#w-slope-board [data-mark=p]', press: Array(10).fill('ArrowUp'), verify: goalState('met') },
       { widget: 'w-wait', keys: '#w-wait-board [data-mark=c]', press: ['PageUp'], verify: goalState('met') },
       { widget: 'w-iterate', keys: '#w-iterate-n', press: Array(4).fill('ArrowRight'), verify: goalState('met') },
       { widget: 'w-contract', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },

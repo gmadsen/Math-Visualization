@@ -281,7 +281,14 @@ export function scene(mode, s, w, h, { measure } = {}) {
     curve('e', 0, [[Math.PI, u], [Math.PI, u]], `stroke:var(--${u === 0 ? 'green' : 'pink'})${DOT}`, false);
     mark('n-e', 't = π', 'mute', 0, [[Math.PI, 1.46]], true);
   }
-  return fig.finish();
+  const out = fig.finish();
+  // In the slope field the name of the point stands free: the short strokes under it are left out.
+  const name = mode === 'slope' && out.labels[0]?.box;
+  if (name) for (const k of out.strokes) if (/^s\d/.test(k.id)) {
+    const n = [...k.d.matchAll(/-?[\d.]+/g)].map(Number), [l, r, a, b] = [Math.min(n[0], n[2]), Math.max(n[0], n[2]), Math.min(n[1], n[3]), Math.max(n[1], n[3])];
+    if (r > name.x - 2 && l < name.x + name.w + 2 && b > name.y && a < name.y + name.h) k.d = '';
+  }
+  return out;
 }
 
 /** The point of the first chart under a pixel. @param {Mode} mode @param {ReturnType<typeof scene>} sc @param {Pt} at @returns {V} */

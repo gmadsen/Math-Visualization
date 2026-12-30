@@ -52,7 +52,7 @@ export function neighbour(_mode, k, dx, dy) {
 /** @param {Mode} _mode @param {State} s @param {number} k */
 export const settle = (_mode, s, k) => (k < 10 ? 10 + s.l : k);
 /** @param {Mode} _mode @returns {[number, number]} */
-export const sizeOf = (_mode) => [400, 262];
+export const sizeOf = (_mode) => [400, 236];
 
 const tex = (/** @type {Q} */ [p, q]) => (q === 1 ? `${p}` : `${p < 0 ? '-' : ''}\\tfrac{${Math.abs(p)}}{${q}}`);
 const power = (/** @type {number} */ k) => (k === 0 ? '' : k === 1 ? 't' : `t^{${k}}`);
