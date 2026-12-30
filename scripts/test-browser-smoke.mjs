@@ -1797,7 +1797,7 @@ const PHONE_PAGES = [
   { page: 'approximation-theory.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-line', 'a'], ['w-line', 'b']], 'w-coins') },
   { page: 'teichmueller-theory.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-torus', 'tau'], ['w-stretch', 'tau']], 'w-torus') },
   { page: 'stochastic-pdes.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-dims', 'n']], 'w-average') },
-  { page: 'conformal-field-theory.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-levels', 'l']], 'w-ring') },
+  { page: 'conformal-field-theory.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-cross', 'z']], 'w-ring') },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'history.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.

@@ -85,7 +85,7 @@ const name = (/** @type {number} */ m, /** @type {Cell} */ f) => { const h = wei
 export function readoutTeX(mode, s) {
   if (mode === 'weights') {
     const h = weight(s.m, s.a);
-    return `$m=${s.m}$, $c=${tex(charge(s.m))}$, ${cells(s.m).length / 2} fields. The field in row $r=${s.a[0]}$ and column $s=${s.a[1]}$ has $h=${tex(h)}$. If $\\bar h=h$, its scaling dimension is $${tex(reduced(2 * h[0], h[1]))}$.`;
+    return `$m=${s.m}$, $c=${tex(charge(s.m))}$, ${cells(s.m).length / 2} fields. The field in row $r=${s.a[0]}$ and column $s=${s.a[1]}$ has $h=${tex(h)}$. With $\\bar h=h$ its scaling dimension is $${tex(reduced(2 * h[0], h[1]))}$.`;
   }
   return `$${name(s.m, s.a)}\\times ${name(s.m, s.b)}=${product(s.m, s.a, s.b).map((f) => name(s.m, f)).join('+')}$. The next press sets the ${s.second ? 'second' : 'first'} factor.`;
 }
