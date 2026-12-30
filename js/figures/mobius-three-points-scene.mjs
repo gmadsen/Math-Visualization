@@ -11,13 +11,14 @@
 // scripts/test-mobius-three-points.mjs.
 
 import { aroundPoint, boxAt, placeLabels, plotFrame } from './layout.mjs';
+import { num, tex } from './complex-text.mjs';
 import { EPS, INFINITY, apply, arcNear, crossRatio, distance, finite, fourthPoint, imageCircle, line, mapOfTriples, separation, value } from './projective-line.mjs';
 
 /** @typedef {import('./layout.mjs').Pt} Pt */
 /** @typedef {import('./projective-line.mjs').Cx} Cx */
 /** @typedef {import('./projective-line.mjs').P1} P1 */
 /** @typedef {'A' | 'B' | 'C' | 'D' | 'A2' | 'B2' | 'C2' | 'G'} Id */
-/** @typedef {Cx | null} Val  a value in the chart, or null for infinity */
+/** @typedef {import('./complex-text.mjs').Val} Val */
 /** @typedef {{ at: Record<Id, Val>, revealed: boolean }} State */
 
 /** Every point the reader moves, in tab order. @type {{ id: Id, name: string, tex: string, chart: 0 | 1 }[]} */
@@ -27,6 +28,8 @@ export const HANDLES = [
   { id: 'A2', name: 'A′', tex: "A'", chart: 1 }, { id: 'B2', name: 'B′', tex: "B'", chart: 1 }, { id: 'C2', name: 'C′', tex: "C'", chart: 1 },
   { id: 'G', name: 'G', tex: 'G', chart: 1 },
 ];
+/** Every point the figure draws, back to front: D′, which nobody moves, under G. */
+export const MARKS = [{ id: 'D2', face: 'diamond' }, ...HANDLES.map(({ id, name }) => ({ id, name, hollow: id === 'G' }))];
 const SOURCE = /** @type {const} */ (['A', 'B', 'C']), TARGET = /** @type {const} */ (['A2', 'B2', 'C2']);
 
 /** @type {(s: [Val, Val, Val, Val], t: [Val, Val, Val, Val]) => Record<Id, Val>} */
@@ -96,22 +99,6 @@ export function verdict(s) {
   return { forced, off: Math.hypot(forced[0] - g[0], forced[1] - g[1]) };
 }
 
-/** @param {number} v @param {number} digits */
-const num = (v, digits) => {
-  const r = Math.abs(v) >= 1000 ? +v.toPrecision(4) : +v.toFixed(digits);
-  return Math.abs(r) >= 1e5 ? r.toExponential(1).replace(/\.0?e\+?(-?)(\d+)/, ' \\cdot 10^{$1$2}').replace(/e\+?(-?)(\d+)/, ' \\cdot 10^{$1$2}') : String(r === 0 ? 0 : r);
-};
-/** A complex number the way a person writes it, in TeX. @param {Val} z @param {number} [digits] */
-export function tex(z, digits = 2) {
-  if (!z) return '\\infty';
-  const re = num(z[0], digits), im = num(Math.abs(z[1]), digits);
-  if (im === '0') return re;
-  const i = im === '1' ? 'i' : `${im}i`;
-  return re === '0' ? `${z[1] < 0 ? '-' : ''}${i}` : `${re} ${z[1] < 0 ? '-' : '+'} ${i}`;
-}
-/** The same for a screen reader and the figure's own text. @param {Val} z */
-export const plain = (z) => tex(z).replace('\\infty', '∞').replaceAll('-', '−').replace(/ \\cdot 10\^\{(−?\d+)\}/g, ' × 10^$1');
-
 const T = (/** @type {Id} */ id) => HANDLES.find((h) => h.id === id)?.tex;
 export const nameOf = (/** @type {Id} */ id) => HANDLES.find((h) => h.id === id)?.name ?? id;
 
@@ -130,12 +117,18 @@ export function readoutTeX(s) {
   return `${left}, $\\ ${right.slice(1)}\n${says}${care}`;
 }
 
-export const LABEL_PX = 14, TICK_PX = 12, TITLE_PX = 13;
+export const LABEL_PX = 14, TICK_PX = 12;
 export const RADIUS = 6;
 const PAD = { left: 38, right: 8, top: 26, bottom: 24 };
 /** @param {string} t @param {number} px @returns {[number, number]} */
 const estimateSize = (t, px) => [Math.ceil(t.length * px * 0.62), Math.ceil(px * 1.35)];
 
+// Re z constant, Im z constant, and the two axes stronger, so that squares can be counted from them.
+const GRID_CSS = /** @type {Record<string, string>} */ ({
+  re: 'stroke:color-mix(in srgb, var(--blue) 60%, var(--panel));stroke-width:1',
+  im: 'stroke:color-mix(in srgb, var(--violet) 60%, var(--panel));stroke-width:1',
+  axes: 'stroke:var(--mute);stroke-width:2',
+});
 const COLOR = /** @type {Record<string, string>} */ ({ D: 'pink', G: 'pink', D2: 'green' });
 export const colorOf = (/** @type {string} */ id) => COLOR[id] ?? 'yellow';
 
@@ -154,7 +147,7 @@ export function scene(s, w, h, { measure = estimateSize } = {}) {
   const charts = [0, 1].map((k) => {
     const left = (stacked ? 0 : k * cw) + PAD.left + (cw - PAD.left - PAD.right - side) / 2, top = (stacked ? k * ch : 0) + PAD.top;
     const frame = plotFrame({ w, h, pad: { left, right: w - left - side, top, bottom: h - top - side }, x: [-HALF, HALF], y: [-HALF, HALF], tickPx: TICK_PX, measure });
-    /** @type {Record<'re' | 'im' | 'axes', string>} */
+    /** @type {Record<string, string>} */
     const grid = { re: '', im: '', axes: '' };
     if (k === 0 || m) {
       for (let i = -HALF / GRID; i <= HALF / GRID; i++) {
@@ -181,17 +174,22 @@ export function scene(s, w, h, { measure = estimateSize } = {}) {
   const gap = gd[0] && gd[1] && !matched ? /** @type {[Pt, Pt]} */ (gd) : null;
 
   // Above each chart: its name, and the points that have no place in it.
-  const texts = charts.map((c, k) => {
+  const captions = charts.map((c, k) => {
     const out = all.filter((q) => q.chart === k && !inView(q.z)).map((q) => (q.z ? `${q.name} is outside` : `${q.name} = ∞`)).join(' · ');
-    return { title: k === 0 ? 'z' : 'w = T(z)', note: out, left: c.plot.x, right: c.plot.x + c.plot.w, cy: c.plot.y - 12 };
+    const cy = c.plot.y - 12;
+    return [{ id: `title${k}`, text: k === 0 ? 'z' : 'w = T(z)', italic: true, left: c.plot.x, cy }, { id: `note${k}`, text: out, right: w - c.plot.x - c.plot.w, cy }];
   });
+  const strokes = [
+    ...charts.flatMap((c, k) => Object.entries(c.grid).map(([kind, d]) => ({ id: `${kind}${k}`, d, css: GRID_CSS[kind], chart: k }))),
+    { id: 'gap', d: gap ? `M${gap[0].join()}L${gap[1].join()}` : '', css: 'stroke:var(--green);stroke-width:2;stroke-dasharray:5 4', chart: null },
+  ];
 
   const labelled = dots.filter((d) => !(matched && d.id === 'G'));
   const requests = labelled.map((d) => { const [lw, lh] = measure(d.name, LABEL_PX); return { id: d.id, w: lw, h: lh, candidates: aroundPoint(d.p, RADIUS, lw, lh) }; });
   const boxes = [...charts.flatMap((c) => c.tickLabels.map((t) => t.box)), ...dots.map((d) => boxAt(d.p[0], d.p[1], 2 * RADIUS + 2, 2 * RADIUS + 2))];
   const placed = requests.length ? placeLabels({ frame: { x: 0, y: 0, w, h }, lines: gap ? [gap] : [], boxes: [...boxes, ...charts.map((c) => boxAt(c.plot.x + c.plot.w / 2, c.plot.y - 14, c.plot.w, 24))], labels: requests }) : {};
   const labels = labelled.map((d) => ({ id: d.id, text: d.name, color: d.color, ...placed[d.id] }));
-  return { w, h, charts, dots, labels, gap, texts, matched, hasMap: !!m };
+  return { w, h, charts, strokes, dots, labels, captions: captions.flat(), matched, hasMap: !!m };
 }
 
 /** The value under a pixel of a chart, to the drag's step of 0.05, kept in the chart. @param {ReturnType<typeof scene>} sc @param {0 | 1} chart @param {Pt} px @returns {Cx} */

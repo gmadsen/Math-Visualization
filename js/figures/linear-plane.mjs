@@ -8,7 +8,7 @@
 // linear-plane-scene.mjs.
 
 import { JXG, STILL, accentText, dragPoints, frameDrawer, mountAll, startBoard, textSize } from './board.mjs';
-import { GOALS, HANDLES, MATRICES, MENUS, RADIUS, TICK_PX, W, apply, arrowPaths, at, direction, invariantLines, lineAngle, moved, nearest, num, opening, pointAt, readoutTeX, scene, singular, vec } from './linear-plane-scene.mjs';
+import { GOALS, HANDLES, MATRICES, RADIUS, TICK_PX, W, apply, arrowPaths, at, combination, direction, invariantLines, lineAngle, moved, nearest, num, opening, pointAt, readoutTeX, scene, singular, vec } from './linear-plane-scene.mjs';
 
 /** @typedef {import('./linear-plane-scene.mjs').Mode} Mode */
 /** @typedef {import('./linear-plane-scene.mjs').State} State */
@@ -34,7 +34,7 @@ function question(mode, now) {
       describe: () => `Your guess is $G=${vec(now().g)}$.`,
       answer: () => apply(now().cols, now().x),
       same: (/** @type {V} */ a, /** @type {V} */ b) => Math.hypot(a[0] - b[0], a[1] - b[1]) < 0.01,
-      explain: (/** @type {V} */ y) => { const { x } = now(); return `$Tx=${num(x[0])}\\,Te_1${x[1] < 0 ? '-' : '+'}${num(Math.abs(x[1]))}\\,Te_2=${vec(y)}$: the dashed steps use the same coefficients as $x$ does.`; },
+      explain: (/** @type {V} */ y) => { const { x } = now(); return `$Tx=${combination(x, 'Te_1', 'Te_2')}=${vec(y)}$: the dashed steps use the same coefficients as $x$ does.`; },
     };
   }
   if (mode === 'eigen') {
@@ -56,10 +56,10 @@ function question(mode, now) {
     return {
       prompt: 'Slide $p$ along $W$ to the point nearest to $v$.',
       commitHint: 'The dashed segment is $v-p$. Make it as short as you can.',
-      describe: () => `Your point is $p=${num(now().t)}\\,u$.`,
+      describe: () => `Your point is $p=${combination([now().t, 0], 'u', '')}$.`,
       answer: () => nearest(now().v),
       same: (/** @type {number} */ a, /** @type {number} */ b) => Math.abs(a - b) <= 0.1,
-      explain: (/** @type {number} */ t) => `The nearest point is $Pv=${num(t)}\\,u$, where $v-Pv$ is perpendicular to $W$.`,
+      explain: (/** @type {number} */ t) => `The nearest point is $Pv=${combination([t, 0], 'u', '')}$, where $v-Pv$ is perpendicular to $W$.`,
     };
   }
   if (mode === 'stretch') {

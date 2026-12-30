@@ -91,7 +91,7 @@ export function singular(m) {
   const [p, q] = m, g = /** @type {Cols} */ ([[dot(p, p), dot(p, q)], [dot(p, q), dot(q, q)]]);
   const lines = invariantLines(g);
   if (lines === 'every') return { v1: /** @type {V} */ ([1, 0]), v2: /** @type {V} */ ([0, 1]), s1: norm(p), s2: norm(p), equal: true };
-  const v1 = lines[0].dir, v2 = /** @type {V} */ ([-v1[1], v1[0]]);
+  const d = lines[0].dir, v1 = d[1] < -EPS ? scale(d, -1) : d, v2 = /** @type {V} */ ([-v1[1], v1[0]]);
   return { v1, v2, s1: norm(apply(m, v1)), s2: norm(apply(m, v2)), equal: false };
 }
 
@@ -160,7 +160,7 @@ const copy = ([a, b]) => [[...a], [...b]];
 export function opening(mode) {
   return {
     cols: copy(MATRICES[mode === 'basis' ? 'swap' : 'shear'].cols),
-    x: mode === 'kernel' ? [1, 2] : [2, -1], g: [-2, 2], b1: [1, 0], b2: [0, 1],
+    x: mode === 'kernel' ? [1, 1] : [2, -1], g: [-2, 2], b1: [1, 0], b2: [0, 1],
     v: mode === 'project' ? [1, 3] : [3, 1], t: -1, angle: mode === 'stretch' ? 150 : 110, revealed: false,
   };
 }
@@ -253,7 +253,7 @@ export function readoutTeX(mode, s) {
     }
     case 'project': {
       const p = scale(W, s.t), r = add(s.v, scale(p, -1));
-      return s.revealed ? `$|v-p|=${num(norm(r))}$, $\\ \\langle v-p,\\,u\\rangle=${num(dot(r, W))}$ for $u=${vec(W)}$.` : `$v=${vec(s.v)}$, $\\ p=${num(s.t)}\\,u=${vec(p)}$ with $u=${vec(W)}$.`;
+      return s.revealed ? `$|v-p|=${num(norm(r))}$, $\\ \\langle v-p,\\,u\\rangle=${num(dot(r, W))}$ for $u=${vec(W)}$.` : `$v=${vec(s.v)}$, $\\ p=${combination([s.t, 0], 'u', '')}=${vec(p)}$ with $u=${vec(W)}$.`;
     }
     case 'stretch': {
       const x = direction(s.angle), y = apply(m, x);
