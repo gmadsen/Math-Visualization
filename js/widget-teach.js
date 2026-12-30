@@ -56,7 +56,10 @@
   // Typeset with the page's KaTeX setup when page-helpers.js is present; the
   // first render runs before KaTeX loads and the template's page-wide pass
   // typesets it then (see setMathHTML in js/page-helpers.js).
+  // A full stop or comma after a short formula stays on the formula's line.
   function setHTML(node, html){
+    if(!html.includes('$$')) html = html.replace(/\$([^$]+)\$[.,;:!?)]+/g, (all, tex) =>
+      tex.replace(/\\[a-z]+/gi, 'x').replace(/[{}\\\s]/g, '').length <= 20 ? '<span class="math-end">' + all + '</span>' : all);
     if(typeof global.setMathHTML === 'function') global.setMathHTML(node, html);
     else node.innerHTML = html;
   }

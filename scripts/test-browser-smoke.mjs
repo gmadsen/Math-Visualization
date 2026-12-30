@@ -149,6 +149,18 @@ const PAGES = [
     ],
   },
   {
+    // Analysis. Plane and chart figures of js/figures/pde-planes.mjs: a slider, a dragged point, tapped cells.
+    page: 'partial-differential-equations.html',
+    interact: [
+      { widget: 'w-pde-transport', range: '#tr-x' },
+      { widget: 'w-classify', keys: '#w-classify-board [data-key="q"]', press: ['ArrowRight', 'ArrowDown'], verify: goalState('met') },
+      { widget: 'w-heat', range: '#ht-t' },
+      { widget: 'w-wave', drag: '#w-wave-board [data-key="z"]', by: [-60, -60] },
+      { widget: 'w-laplace', click: '#w-laplace-board [data-key="u1"]', verify: goalState('open') },
+      { widget: 'w-pde-resonance', range: '#rs-l' },
+    ],
+  },
+  {
     // Analysis. The first figure module (js/figures/mean-value-theorem.mjs, on
     // JSXGraph): the reader moves x until its slope equals the average slope.
     // c stays unmarked until then; on the second function there are two.
@@ -556,6 +568,25 @@ const PAGES = [
     ],
     outcomes: ['goal w-leader#3 met', 'prediction w-descent#2 correct', 'goal w-commit#1 met', 'prediction w-race correct'],
     quiz: 'ol-regret',
+  },
+  {
+    // Probability. The figure modules js/figures/queue-cells.mjs and queue-curves.mjs: arrivals, orders, load, uneven service.
+    page: 'queueing-theory.html',
+    interact: [
+      { widget: 'w-slots', click: '[data-cell="1"]' },
+      { widget: 'w-slots', keys: '#w-slots-board [data-cell="4"]', press: ['Enter', 'ArrowRight', 'ArrowRight', 'Enter', 'ArrowRight', 'ArrowRight', 'Enter'], verify: goalState('met') },
+      { widget: 'w-little', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-little', click: '.ps-ask .mv-choice >> nth=0', verify: proofStep(true, 2) },
+      { widget: 'w-cut', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-load', keys: '#w-load-board [data-mark=r]', press: ['PageUp', 'PageUp'], verify: goalState('met') },
+      { widget: 'w-spread', keys: '#w-spread-board [data-mark=v]', press: ['PageUp', 'PageUp'], verify: goalState('met') },
+      { widget: 'w-order', click: '[data-cell="0"]' },
+      { widget: 'w-order', click: '[data-cell="2"]' },
+      { widget: 'w-order', click: '[data-cell="1"]' },
+      { widget: 'w-order', click: '[data-cell="2"]', verify: goalState('met') },
+    ],
+    outcomes: ['goal w-slots#1 met', 'prediction w-little#2 correct', 'goal w-load#1 met', 'goal w-spread#1 met', 'goal w-order#1 met'],
+    quiz: 'qt-lindley',
   },
   {
     // Combinatorics. The figure module js/figures/game-cells.mjs: allowed moves, Nim against the computer, values, dominoes, stalks.
@@ -1590,6 +1621,7 @@ const PHONE_PAGES = [
   { page: 'descriptive-set-theory.html', phone: true, check: phoneWidthCheck },
   { page: 'counterexamples.html', phone: true, meta: true, katex: true, check: (page) => phoneDragCheck(page, 'mark', [['w-drop-slope', 'a']], 'w-drop-slope') },
   { page: 'combinatorial-games.html', phone: true, check: phoneWidthCheck },
+  { page: 'queueing-theory.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-load', 'r'], ['w-spread', 'v']], 'w-load') },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.
   { page: 'complex-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['w-mobius-drag-board', 'w-contour-board']) },
