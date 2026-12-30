@@ -84,7 +84,7 @@ The target is coverage of whole fields up to the research frontier — an order 
 3. **Bounded page payload (S7).** A topic page loads only its own part of the concept graph (`concepts/pages/<topic>.js`). Still growing linearly with the corpus: the whole graph (`concepts/bundle.js`, about 1 MB), which the hand-written pages that draw or list it load, and search, which loads 0.8 MB of titles and blurbs, then 2.4 MB of quiz questions once the reader types.
 4. **Topic packages (S1).** Content, concepts, quiz bank and a topic's own widgets live in four parallel directories keyed by slug; 683 of 712 widget slugs are used by one topic. Move each topic's files into one directory so a topic is added, reviewed and removed as a unit, leaving `widgets/` for shared engines.
 5. **Navigation with bounded choice (S2, S3).** The home page now leads with search, the reader's next steps (Continue) and the thirteen fields; `topics.html` shows one field at a time beside a rail of all thirteen, its topics grouped by level (the largest group is 17, Algebraic geometry's advanced topics). Still to do: an area level between field and topic once level groups outgrow about fifteen.
-6. **Build and test cost proportional to the change (S7).** The all-pages browser test is about 0.4 s a page; at ten times the corpus it needs sharding or change-scoped runs.
+6. **Build and test cost proportional to the change (S7).** The all-pages browser test is split over four machines in CI (`--shard`), about a minute each; at ten times the corpus it needs more shards or change-scoped runs.
 
 ## Near-term tasks
 
