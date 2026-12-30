@@ -1,0 +1,371 @@
+{
+  "topic": "ordinary-differential-equations",
+  "title": "Ordinary differential equations",
+  "hero": "<section class=\"hero\">\n  <h1>From a rule for change to the whole future</h1>\n  <p class=\"sub\">A differential equation says how something changes at each moment. When does this decide everything that follows, for how long, and what can we say about a solution that nobody can write down?</p>\n</section>",
+  "sections": [
+    {
+      "id": "fields",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"fields\">\n<h2>1. A slope at every point</h2>\n<p>A cup of coffee cools. We do not know its temperature at every time, but we know a rule: the hotter it is compared with the room, the faster it cools. If $x$ is the difference to the room, then $x'=-kx$. Many laws of nature have this form. They do not say what happens, but how things change at each moment.</p>\n<p>An <strong>ordinary differential equation</strong> of first order is such a rule,</p>\n$$x'(t)=f(t,x(t)).$$\n<p>To every point $(t,x)$ of the plane it gives a number $f(t,x)$, a slope. A <strong>solution</strong> is a differentiable function on an interval whose graph has the given slope at each of its points. With a start value $x(t_0)=x_0$ we speak of an <strong>initial value problem</strong>.</p>\n<p>The figure shows the slopes for $x'=x-t$. Choose a start point and look where the solution goes. Try to find the one straight line before you use any formula.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "ode-charts",
+          "params": {
+            "widgetId": "w-slope",
+            "mode": "slope",
+            "title": "Follow the slopes",
+            "hint": "drag the start point, or move it with the arrow keys; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>Here there is a formula. The solutions are</p>\n$$x(t)=t+1+Ce^{t},$$\n<p>with one number $C$ that the start value decides. You can check it: $x'=1+Ce^t=x-t$. For most equations there is no such formula, and then the picture of the slopes is where one begins.</p>\n<p>What about equations with a second derivative, as in mechanics? One takes the speed as a new unknown. The equation $x''=-x$ of a spring becomes, with $v=x'$,</p>\n$$\\begin{pmatrix}x\\\\v\\end{pmatrix}'=\\begin{pmatrix}v\\\\-x\\end{pmatrix}.$$\n<p>So it is enough to study $x'=f(t,x)$, where $x$ may be a vector in $\\mathbb R^n$. A start value is then a vector as well: for the spring, a position and a speed. When $f$ does not depend on $t$, one can forget the time and draw only the paths in $\\mathbb R^n$. This is the view of <a href=\"./dynamical-systems.html#orbits\">dynamical systems</a>.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./real-analysis.html#real-differentiation\">Differentiation</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./ordinary-differential-equations.html#unique\">Ordinary differential equations</a> · Existence and uniqueness of solutions</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "ode-fields",
+          "html": "<div class=\"quiz\" data-concept=\"ode-fields\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "unique",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"unique\">\n<h2>2. One solution, or many?</h2>\n<p>You find an empty bucket with a hole in the bottom. When did the last water run out? You cannot tell. All the stories “it became empty at noon”, “it became empty at one” end in the same state.</p>\n<p>The law for the height $h$ of the water is $h'=-k\\sqrt h$ with a constant $k>0$. If we let the time run backwards and choose the units well, this is $x'=2\\sqrt{|x|}$. The start value $x(0)=0$ does not decide what comes next. The solution may stay at $0$ for a while and then leave as a parabola.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "ode-charts",
+          "params": {
+            "widgetId": "w-wait",
+            "mode": "wait",
+            "title": "When does it leave zero?",
+            "hint": "drag the point c along the axis, or move it with the arrow keys; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>What is wrong with $2\\sqrt{|x|}$? It is continuous, but near $x=0$ it is infinitely steep. A very small change of $x$ changes the slope by much more. We say that $f$ satisfies a <strong>Lipschitz condition</strong> in $x$ on a region if there is a number $L$ with</p>\n$$|f(t,x)-f(t,y)|\\le L\\,|x-y|$$\n<p>for all points of the region. If $f$ has continuous partial derivatives in $x$, this is true near every point.</p>\n<div class=\"note\"><strong>Theorem.</strong> Let $f$ be continuous near $(t_0,x_0)$.\n<ul>\n<li>(Peano) The initial value problem has at least one solution on some interval around $t_0$.</li>\n<li>(Picard–Lindelöf) If $f$ also satisfies a Lipschitz condition in $x$ near $(t_0,x_0)$, then there is exactly one solution on some interval around $t_0$.</li>\n</ul></div>\n<table class=\"plain\"><thead><tr><th>equation</th><th>start</th><th>solutions near the start</th><th>why</th></tr></thead><tbody>\n<tr><td>$x'=x-t$</td><td>any</td><td>one</td><td>Lipschitz with $L=1$</td></tr>\n<tr><td>$x'=x^2$</td><td>any</td><td>one</td><td>the derivative $2x$ is continuous</td></tr>\n<tr><td>$x'=|x|$</td><td>$x(0)=0$</td><td>one</td><td>Lipschitz with $L=1$, though not differentiable</td></tr>\n<tr><td>$x'=2\\sqrt{|x|}$</td><td>$x(0)=0$</td><td>infinitely many</td><td>no Lipschitz condition at $0$</td></tr>\n<tr><td>$x'=2\\sqrt{|x|}$</td><td>$x(0)=1$</td><td>one</td><td>Lipschitz near $x=1$</td></tr>\n</tbody></table>\n<p>Uniqueness has a simple picture: two solutions never meet. If they had one point in common, they would be equal as long as both exist.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./real-analysis.html#real-continuity\">Continuity on R</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./ordinary-differential-equations.html#continue\">Ordinary differential equations</a> · Blow-up and Gronwall’s lemma</div>\n    <div><a href=\"./ordinary-differential-equations.html#picard\">Ordinary differential equations</a> · Picard iteration</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "ode-unique",
+          "html": "<div class=\"quiz\" data-concept=\"ode-unique\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "picard",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"picard\">\n<h2>3. Solving by repetition</h2>\n<p>How can one prove that a solution exists without having a formula? The first idea is to get rid of the derivative. A continuous function $x$ solves the initial value problem exactly when</p>\n$$x(t)=x_0+\\int_{t_0}^{t}f(s,x(s))\\,ds.$$\n<p>Now $x$ stands on both sides. So we guess a function, put it in on the right, and get a new function on the left. Then we put in the new one. These are the <strong>Picard steps</strong>:</p>\n$$x_{n+1}(t)=x_0+\\int_{t_0}^{t}f(s,x_n(s))\\,ds.$$\n<p>The figure does it for $x'=1+x^2$ with $x(0)=0$, starting with $x_0(t)=0$. The solution is $\\tan t$. Predict where the steps are good first.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "ode-charts",
+          "params": {
+            "widgetId": "w-iterate",
+            "mode": "iterate",
+            "title": "Step by step to the tangent",
+            "hint": "choose the step with the slider, and drag the point t to compare; the arrow keys move it too; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>Why do the steps come to rest? Because putting in a function makes differences smaller. In the next figure the picture is for $x'=x$ with $x(0)=1$ on the interval from $0$ to $\\tfrac12$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "proof-scrubber",
+          "params": {
+            "widgetId": "w-contract",
+            "title": "Why there is exactly one solution",
+            "hint": "step through; in steps 2 to 4, choose each move before it is shown",
+            "viewBox": "0 0 322 112",
+            "steps": [
+              {
+                "title": "What we look for",
+                "body": "Let $f$ be continuous with $|f(t,x)-f(t,y)|\\le L|x-y|$ everywhere. We look for a function $x$ on $[0,h]$ with $x=Tx$, where $(Tx)(t)=x_0+\\int_0^tf(s,x(s))\\,ds$.",
+                "svgInner": "<path d=\"M30,10V104H252\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"22\" y=\"102.2\" font-size=\"14\" text-anchor=\"end\">1</text><path d=\"M30.0,97.2L35.3,96.8L40.5,96.3L45.8,95.9L51.0,95.5L56.3,95.0L61.5,94.6L66.8,94.1L72.0,93.6L77.3,93.2L82.5,92.7L87.8,92.2L93.0,91.7L98.3,91.2L103.5,90.7L108.8,90.2L114.0,89.7L119.3,89.1L124.5,88.6L129.8,88.1L135.0,87.5L140.3,87.0L145.5,86.4L150.8,85.9L156.0,85.3L161.3,84.7L166.5,84.1L171.8,83.6L177.0,83.0L182.3,82.3L187.5,81.7L192.8,81.1L198.0,80.5L203.3,79.8L208.5,79.2L213.8,78.5L219.0,77.9L224.3,77.2L229.5,76.5L234.8,75.8L240.0,75.1\" fill=\"none\" style=\"stroke:var(--blue);stroke-width:2.6\"/><text x=\"262\" y=\"80.14347679619564\" font-size=\"16\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">x</text><circle cx=\"30\" cy=\"97.2\" r=\"4.5\" fill=\"var(--yellow)\"/>"
+              },
+              {
+                "title": "Measure distances",
+                "body": "For two continuous functions let $d(u,v)$ be the largest value of $|u(t)-v(t)|$ on $[0,h]$. In the picture $h=\\tfrac12$ and $d(u,v)=2$. With this distance the continuous functions form a complete space.",
+                "svgInner": "<path d=\"M30,10V104H252\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"22\" y=\"102.2\" font-size=\"14\" text-anchor=\"end\">1</text><path d=\"M30.0,97.2L35.3,95.5L40.5,93.8L45.8,92.1L51.0,90.4L56.3,88.7L61.5,87.0L66.8,85.3L72.0,83.6L77.3,81.9L82.5,80.2L87.8,78.5L93.0,76.8L98.3,75.1L103.5,73.4L108.8,71.7L114.0,70.0L119.3,68.3L124.5,66.6L129.8,64.9L135.0,63.2L140.3,61.5L145.5,59.8L150.8,58.1L156.0,56.4L161.3,54.7L166.5,53.0L171.8,51.3L177.0,49.6L182.3,47.9L187.5,46.2L192.8,44.5L198.0,42.8L203.3,41.1L208.5,39.4L213.8,37.7L219.0,36.0L224.3,34.3L229.5,32.6L234.8,30.9L240.0,29.2\" fill=\"none\" style=\"stroke:var(--green);stroke-width:2.6\"/><path d=\"M30.0,97.2L35.3,97.2L40.5,97.2L45.8,97.2L51.0,97.2L56.3,97.2L61.5,97.2L66.8,97.2L72.0,97.2L77.3,97.2L82.5,97.2L87.8,97.2L93.0,97.2L98.3,97.2L103.5,97.2L108.8,97.2L114.0,97.2L119.3,97.2L124.5,97.2L129.8,97.2L135.0,97.2L140.3,97.2L145.5,97.2L150.8,97.2L156.0,97.2L161.3,97.2L166.5,97.2L171.8,97.2L177.0,97.2L182.3,97.2L187.5,97.2L192.8,97.2L198.0,97.2L203.3,97.2L208.5,97.2L213.8,97.2L219.0,97.2L224.3,97.2L229.5,97.2L234.8,97.2L240.0,97.2\" fill=\"none\" style=\"stroke:var(--violet);stroke-width:2.6;stroke-dasharray:7 4\"/><path d=\"M252,29.2V97.2\" stroke=\"var(--pink)\" stroke-width=\"4\" fill=\"none\"/><text x=\"264\" y=\"68.19999999999999\" font-size=\"16\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">2</text><circle cx=\"30\" cy=\"97.2\" r=\"4.5\" fill=\"var(--yellow)\"/>",
+                "ask": {
+                  "prompt": "How far apart are two functions $u$ and $v$? Which distance has the property that a limit of continuous functions is continuous again?",
+                  "options": [
+                    "the largest value of $|u(t)-v(t)|$",
+                    "the value $|u(0)-v(0)|$",
+                    "the area between the two graphs"
+                  ],
+                  "answer": 0,
+                  "why": "A small largest value means that the functions are close everywhere at once. This is uniform convergence, and it keeps continuity."
+                }
+              },
+              {
+                "title": "Put both in",
+                "body": "$|Tu(t)-Tv(t)|\\le\\int_0^tL\\,|u(s)-v(s)|\\,ds\\le Lh\\,d(u,v)$. So $d(Tu,Tv)\\le Lh\\,d(u,v)$. In the picture $L=1$: the distance falls from $2$ to $\\tfrac12$.",
+                "svgInner": "<path d=\"M30,10V104H252\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"22\" y=\"102.2\" font-size=\"14\" text-anchor=\"end\">1</text><path d=\"M30.0,97.2L35.3,96.8L40.5,96.3L45.8,95.8L51.0,95.3L56.3,94.8L61.5,94.3L66.8,93.7L72.0,93.1L77.3,92.5L82.5,91.9L87.8,91.2L93.0,90.6L98.3,89.9L103.5,89.2L108.8,88.4L114.0,87.7L119.3,86.9L124.5,86.1L129.8,85.3L135.0,84.5L140.3,83.6L145.5,82.7L150.8,81.8L156.0,80.9L161.3,79.9L166.5,79.0L171.8,78.0L177.0,77.0L182.3,75.9L187.5,74.9L192.8,73.8L198.0,72.7L203.3,71.6L208.5,70.5L213.8,69.3L219.0,68.1L224.3,66.9L229.5,65.7L234.8,64.5L240.0,63.2\" fill=\"none\" style=\"stroke:var(--green);stroke-width:2.6\"/><path d=\"M30.0,97.2L35.3,96.8L40.5,96.4L45.8,95.9L51.0,95.5L56.3,95.1L61.5,94.7L66.8,94.2L72.0,93.8L77.3,93.4L82.5,93.0L87.8,92.5L93.0,92.1L98.3,91.7L103.5,91.3L108.8,90.8L114.0,90.4L119.3,90.0L124.5,89.5L129.8,89.1L135.0,88.7L140.3,88.3L145.5,87.9L150.8,87.4L156.0,87.0L161.3,86.6L166.5,86.2L171.8,85.7L177.0,85.3L182.3,84.9L187.5,84.5L192.8,84.0L198.0,83.6L203.3,83.2L208.5,82.8L213.8,82.3L219.0,81.9L224.3,81.5L229.5,81.0L234.8,80.6L240.0,80.2\" fill=\"none\" style=\"stroke:var(--violet);stroke-width:2.6;stroke-dasharray:7 4\"/><path d=\"M252,63.2V80.2\" stroke=\"var(--pink)\" stroke-width=\"4\" fill=\"none\"/><text x=\"264\" y=\"76.7\" font-size=\"16\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">1/2</text><circle cx=\"30\" cy=\"97.2\" r=\"4.5\" fill=\"var(--yellow)\"/>",
+                "ask": {
+                  "prompt": "By which factor is $d(Tu,Tv)$ at most as large as $d(u,v)$?",
+                  "options": [
+                    "$L$",
+                    "$1$",
+                    "$Lh$"
+                  ],
+                  "answer": 2,
+                  "why": "Under the integral the difference is at most $L\\,d(u,v)$, and the interval has at most the length $h$."
+                }
+              },
+              {
+                "title": "Repeat",
+                "body": "Take $h<1/L$. Then $T$ makes all distances smaller by a fixed factor less than $1$. By <a href=\"./fixed-point-theorems.html#banach\">Banach’s theorem</a> there is exactly one $x$ with $Tx=x$, and the Picard steps go to it from every start.",
+                "svgInner": "<path d=\"M30,10V104H252\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"22\" y=\"102.2\" font-size=\"14\" text-anchor=\"end\">1</text><path d=\"M30.0,97.2L35.3,96.8L40.5,96.3L45.8,95.9L51.0,95.5L56.3,95.0L61.5,94.5L66.8,94.1L72.0,93.6L77.3,93.1L82.5,92.6L87.8,92.1L93.0,91.6L98.3,91.1L103.5,90.6L108.8,90.1L114.0,89.5L119.3,89.0L124.5,88.4L129.8,87.9L135.0,87.3L140.3,86.7L145.5,86.1L150.8,85.5L156.0,84.9L161.3,84.2L166.5,83.6L171.8,82.9L177.0,82.2L182.3,81.6L187.5,80.9L192.8,80.2L198.0,79.4L203.3,78.7L208.5,77.9L213.8,77.2L219.0,76.4L224.3,75.6L229.5,74.8L234.8,74.0L240.0,73.1\" fill=\"none\" style=\"stroke:var(--green);stroke-width:2.6\"/><path d=\"M30.0,97.2L35.3,96.8L40.5,96.3L45.8,95.9L51.0,95.5L56.3,95.0L61.5,94.6L66.8,94.1L72.0,93.6L77.3,93.2L82.5,92.7L87.8,92.2L93.0,91.7L98.3,91.2L103.5,90.7L108.8,90.2L114.0,89.7L119.3,89.2L124.5,88.7L129.8,88.2L135.0,87.6L140.3,87.1L145.5,86.6L150.8,86.0L156.0,85.5L161.3,84.9L166.5,84.4L171.8,83.8L177.0,83.2L182.3,82.6L187.5,82.1L192.8,81.5L198.0,80.9L203.3,80.3L208.5,79.7L213.8,79.1L219.0,78.5L224.3,77.8L229.5,77.2L234.8,76.6L240.0,76.0\" fill=\"none\" style=\"stroke:var(--violet);stroke-width:2.6;stroke-dasharray:7 4\"/><path d=\"M252,73.1V76.0\" stroke=\"var(--pink)\" stroke-width=\"4\" fill=\"none\"/><text x=\"264\" y=\"79.53333333333333\" font-size=\"16\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">1/12</text><circle cx=\"30\" cy=\"97.2\" r=\"4.5\" fill=\"var(--yellow)\"/>",
+                "ask": {
+                  "prompt": "For which $h$ does the argument work?",
+                  "options": [
+                    "for every $h$",
+                    "for $h<1/L$",
+                    "only for $h=0$"
+                  ],
+                  "answer": 1,
+                  "why": "Then $Lh<1$. For a longer interval, start again at the end point $h$ and put the pieces together."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-contract"
+        },
+        {
+          "type": "raw",
+          "html": "<p>In general $f$ satisfies the Lipschitz condition only near the start point. Then one works in a small box around $(t_0,x_0)$ and takes $h$ so small that no step leaves it. So the theorem gives a solution for a short time only. The next section asks how long it lives.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./fixed-point-theorems.html#banach\">Banach contraction principle</a></li>\n    <li><a href=\"./real-analysis.html#ftc-both-parts\">Fundamental theorem of calculus (both parts)</a></li>\n    <li><a href=\"./real-analysis.html#uniform-convergence\">Uniform convergence</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "ode-picard",
+          "html": "<div class=\"quiz\" data-concept=\"ode-picard\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "continue",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"continue\">\n<h2>4. How long, and how stable?</h2>\n<p>The equation $x'=x^2$ with $x(0)=1$ looks harmless. Its solution is</p>\n$$x(t)=\\frac1{1-t}.$$\n<p>At the time $t=1$ it is gone. It goes to infinity in finite time, although nothing in the equation points to $t=1$. This is called <strong>blow-up</strong>.</p>\n<p>In general, glue together all solutions with the same start value. With uniqueness they fit, and we get one <strong>maximal solution</strong> on an open interval $(\\alpha,\\beta)$. If $f$ is defined on all of $\\mathbb R\\times\\mathbb R^n$ and $\\beta$ is finite, there is only one way to die:</p>\n$$|x(t)|\\to\\infty\\quad\\text{for }t\\to\\beta.$$\n<p>So a solution that we can keep bounded on every bounded interval lives for all time. How do we bound something we do not know? The tool is a small lemma.</p>\n<div class=\"note\"><strong>Gronwall’s lemma.</strong> Let $u$ be continuous, $L\\ge0$ and $u(t)\\le a+L\\int_0^tu(s)\\,ds$ for all $t$ in $[0,T]$. Then $u(t)\\le a\\,e^{Lt}$ on $[0,T]$.</div>\n<p>In words: what grows at most in proportion to itself grows at most exponentially. Two results follow.</p>\n<p><strong>Long life.</strong> If $f$ is continuous and $|f(t,x)|\\le a+b|x|$ for all $t$ and $x$, then every solution exists for all time. The square in $x^2$ is too much for this, but $x\\sin x$ is allowed.</p>\n<p><strong>Dependence on the start.</strong> Let $L$ be a Lipschitz constant for $f$. Two solutions satisfy</p>\n$$|x(t)-y(t)|\\le|x(0)-y(0)|\\,e^{Lt}\\qquad(t\\ge0).$$\n<p>For $x'=x-t$ this is an equality with $L=1$, as you can see in the figure “Follow the slopes” in section 1.</p>\n<table class=\"plain\"><thead><tr><th>equation, $x(0)=1$</th><th>solution</th><th>how long?</th></tr></thead><tbody>\n<tr><td>$x'=x$</td><td>$e^t$</td><td>for all time</td></tr>\n<tr><td>$x'=x^2$</td><td>$\\tfrac1{1-t}$</td><td>until $t=1$</td></tr>\n<tr><td>$x'=-x^2$</td><td>$\\tfrac1{1+t}$</td><td>for all $t\\ge0$, but backwards only to $t=-1$</td></tr>\n<tr><td>$x'=x^3$</td><td>$\\tfrac1{\\sqrt{1-2t}}$</td><td>until $t=\\tfrac12$</td></tr>\n</tbody></table>\n<p>The bound has two sides. A small error in the start value gives a small error at a fixed time, so prediction makes sense. But the error may grow like $e^{Lt}$. When it really does so and the solutions stay bounded, one speaks of <a href=\"./dynamical-systems.html#chaos\">chaos</a>, and predictions for a long time are not possible.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "ode-continue",
+          "html": "<div class=\"quiz\" data-concept=\"ode-continue\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./ordinary-differential-equations.html#linear\">Ordinary differential equations</a> · Matrix exponential and Wronskian</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "linear",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"linear\">\n<h2>5. Linear systems</h2>\n<p>There is one large class of equations about which we know nearly everything. In a <strong>linear system</strong> the right side is linear in $x$:</p>\n$$x'=A(t)\\,x,\\qquad x\\in\\mathbb R^n,$$\n<p>with a matrix $A(t)$ that is continuous in $t$ on an interval. By the last section its solutions exist on the whole interval. Sums and multiples of solutions are solutions, and each solution is fixed by its value at one time. So the solutions form a vector space of dimension $n$, and it is enough to know $n$ independent ones.</p>\n<p>If $A$ is constant, the scalar case tells us what to try. The solution of $x'=ax$ is $e^{ta}x(0)$. For a matrix one takes the same series,</p>\n$$e^{tA}=I+tA+\\frac{t^2A^2}{2!}+\\frac{t^3A^3}{3!}+\\cdots,$$\n<p>which converges for every $A$. Its derivative is $Ae^{tA}$, so $x(t)=e^{tA}x(0)$ is the solution.</p>\n<table class=\"plain\"><thead><tr><th>$A$</th><th>$e^{tA}$</th><th>what it does</th></tr></thead><tbody>\n<tr><td>$\\begin{pmatrix}a&0\\\\0&b\\end{pmatrix}$</td><td>$\\begin{pmatrix}e^{at}&0\\\\0&e^{bt}\\end{pmatrix}$</td><td>stretches each axis on its own</td></tr>\n<tr><td>$\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$</td><td>$\\begin{pmatrix}\\cos t&-\\sin t\\\\\\sin t&\\cos t\\end{pmatrix}$</td><td>turns by the angle $t$</td></tr>\n<tr><td>$\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$</td><td>$\\begin{pmatrix}1&t\\\\0&1\\end{pmatrix}$</td><td>shears; here $A^2=0$ and the series stops</td></tr>\n</tbody></table>\n<p>For other matrices one changes the <a href=\"./linear-algebra.html#eigen\">basis</a>. An eigenvector $v$ with $Av=\\lambda v$ gives the solution $e^{\\lambda t}v$. If there are not enough eigenvectors, the <a href=\"./linear-algebra.html#jordan\">Jordan form</a> adds factors $t,t^2,\\dots$ All solutions go to $0$ exactly when every eigenvalue has a negative real part.</p>\n<p>One rule for numbers fails: $e^{A+B}=e^Ae^B$ is true if $AB=BA$, but not in general. For the same reason there is no simple formula like $e^{\\int A}$ when $A(t)$ depends on $t$.</p>\n<p>What can we still say for every $A(t)$? Put $n$ solutions as columns in a matrix $X(t)$. Its determinant $W$ is called the <strong>Wronskian</strong>. It is the volume that the $n$ solutions span, and it satisfies an equation of its own:</p>\n$$W'=\\operatorname{tr}A(t)\\cdot W,\\qquad W(t)=W(0)\\,\\exp\\int_0^t\\operatorname{tr}A(s)\\,ds.$$\n<p>This is <strong>Liouville’s formula</strong>. So $W$ is either never $0$ or always $0$: solutions that are independent at one time are independent at every time.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./linear-algebra.html#det\">The determinant</a></li>\n    <li><a href=\"./linear-algebra.html#jordan\">Generalized eigenvectors and the Jordan form</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./ordinary-differential-equations.html#series\">Ordinary differential equations</a> · Series solutions at regular singular points</div>\n    <div><a href=\"./ordinary-differential-equations.html#sturm\">Ordinary differential equations</a> · Sturm–Liouville problems</div>\n    <div><a href=\"./ordinary-differential-equations.html#forced\">Ordinary differential equations</a> · Variation of constants and resonance</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "ode-linear",
+          "html": "<div class=\"quiz\" data-concept=\"ode-linear\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "forced",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"forced\">\n<h2>6. A push from outside</h2>\n<p>Now a force acts on a linear system: $x'=Ax+b(t)$. How do we find the solution if we know $e^{tA}$?</p>\n<p>Think of the force as many small pushes. In the short time $ds$ around $s$ it changes $x$ by $b(s)\\,ds$. From then on this change moves freely, and at the time $t$ it has become $e^{(t-s)A}b(s)\\,ds$. The system is linear, so we may add up everything:</p>\n$$x(t)=e^{tA}x(0)+\\int_0^te^{(t-s)A}\\,b(s)\\,ds.$$\n<p>This is the formula of the <strong>variation of constants</strong>. The first part is the free motion, the second one the answer to the force.</p>\n<p>The most important force is a periodic one. A weight on a spring with friction $\\gamma>0$ satisfies</p>\n$$x''+2\\gamma x'+x=\\cos\\omega t.$$\n<p>By itself it would swing with a frequency near $1$ and come to rest. After a long time only the answer to the force remains. It has the frequency $\\omega$ of the force, and we can find its size by trying $x=\\operatorname{Re}(c\\,e^{i\\omega t})$. This gives $c\\,(1-\\omega^2+2i\\gamma\\omega)=1$, so</p>\n$$|c|=\\frac1{\\sqrt{(1-\\omega^2)^2+4\\gamma^2\\omega^2}}.$$\n<p>At which frequency is it largest? Guess, and then try it.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "ode-charts",
+          "params": {
+            "widgetId": "w-resonance",
+            "mode": "resonance",
+            "title": "Push at the right moment",
+            "hint": "choose the friction with the slider, and drag the point ω along the curve; the arrow keys move it too; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>For small friction the curve has its top at $\\omega^2=1-2\\gamma^2$, a little to the left of $1$. The height there is $\\tfrac1{2\\gamma\\sqrt{1-\\gamma^2}}$, which is large if $\\gamma$ is small.</p>\n<p>And without friction? For $\\gamma=0$ and $\\omega=1$ our attempt fails, since $c\\cdot0=1$ has no solution. The variation of constants still works. It gives, for a start at rest,</p>\n$$x''+x=\\cos t:\\qquad x(t)=\\tfrac12\\,t\\sin t.$$\n<p>The oscillation grows without bound. The factor $t$ appears for the same reason as in the Jordan form: the force meets an eigenvalue of the system.</p>\n<p>Engineers describe the same thing with the <a href=\"./feedback-control.html#frequency\">transfer function</a>.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "ode-forced",
+          "html": "<div class=\"quiz\" data-concept=\"ode-forced\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "sturm",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"sturm\">\n<h2>7. Fixed at both ends</h2>\n<p>A string of a guitar is held at both ends. Let $u(t)$ be its shape, where $t$ now is a place and not a time. When it swings with one pure tone, its shape satisfies</p>\n$$-u''=\\lambda u,\\qquad u(0)=0,\\quad u(\\pi)=0,$$\n<p>and $\\sqrt\\lambda$ is the frequency in suitable units. This is a <strong>boundary value problem</strong>. We do not prescribe position and slope at one end, but one value at each end. The theorem of section 2 does not help here. The solution $u=0$ always exists. Is there another one?</p>\n<p>We can aim. Start at $0$ with some slope and follow the solution to $t=\\pi$. It lands somewhere, and we change $\\lambda$ until it lands on $0$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "ode-charts",
+          "params": {
+            "widgetId": "w-shoot",
+            "mode": "shoot",
+            "title": "Hit zero at the other end",
+            "hint": "change λ with the slider and watch the end of the curve and its zeros; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>Only the numbers $\\lambda=1,4,9,\\dots$ work. They are the <strong>eigenvalues</strong>, and the solutions $\\sin nt$ are the <strong>eigenfunctions</strong>. For the string they are the tones it can play. This is not special to the string.</p>\n<div class=\"note\"><strong>Theorem</strong> (Sturm–Liouville). Let $p$, $q$ and $w$ be continuous on $[a,b]$, $p$ with a continuous derivative, $p>0$ and $w>0$. Then the problem\n$$-(p\\,u')'+q\\,u=\\lambda\\,w\\,u,\\qquad u(a)=u(b)=0$$\nhas eigenvalues $\\lambda_1\\lt \\lambda_2\\lt \\cdots\\to\\infty$. For each of them the eigenfunction $u_n$ is unique up to a factor, and\n<ul>\n<li>$u_n$ has exactly $n-1$ zeros between $a$ and $b$,</li>\n<li>$\\int_a^bu_m\\,u_n\\,w\\,dt=0$ for $m\\ne n$,</li>\n<li>every $g$ with $\\int_a^b|g|^2w\\,dt\\lt \\infty$ is a series $\\sum c_nu_n$, which converges in the mean square.</li>\n</ul></div>\n<p>For the string the third point is the <a href=\"./harmonic-analysis-fourier.html#fourier-series\">Fourier series</a>, with sines only.</p>\n<p>The second point is a short calculation. Write $Lu=-(pu')'+qu$. Integrate by parts twice; the terms at the ends are $0$, and so</p>\n$$\\int_a^b(Lu)\\,v\\,dt=\\int_a^bu\\,(Lv)\\,dt.$$\n<p>The operator is symmetric, like a symmetric matrix. With $u=u_m$ and $v=u_n$ this gives $(\\lambda_m-\\lambda_n)\\int u_mu_nw\\,dt=0$. The third point uses that the inverse of $L$, after adding a multiple of $w$ to $q$ if necessary, is an integral operator that is <a href=\"./spectral-theory.html#spectral-compact\">compact and symmetric</a>.</p>\n<p>The first point one can see in the figure. When $\\lambda$ grows, all zeros move to the left, and a new one comes in through the right end exactly when $\\lambda$ passes an eigenvalue.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./harmonic-analysis-fourier.html#fourier-series\">Fourier series on the circle</a></li>\n    <li><a href=\"./spectral-theory.html#spectral-compact\">Spectral theorem (compact self-adjoint)</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "ode-sturm",
+          "html": "<div class=\"quiz\" data-concept=\"ode-sturm\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "series",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"series\">\n<h2>8. Solving with power series</h2>\n<p>Many equations of physics have no solutions among the functions we know from school. Then one can write the solution as a power series and compute its coefficients one after another. Take <strong>Hermite’s equation</strong></p>\n$$u''-2t\\,u'+2\\lambda\\,u=0.$$\n<p>It comes from the <a href=\"./schrodinger-equation.html#ho\">quantum oscillator</a>. Put in $u=\\sum a_kt^k$ and compare the coefficients of $t^k$. This gives</p>\n$$a_{k+2}=\\frac{2(k-\\lambda)}{(k+1)(k+2)}\\,a_k.$$\n<p>We may choose $a_0=u(0)$ and $a_1=u'(0)$. All others follow. The rule jumps by two, so the even and the odd coefficients form two separate chains. When does a chain stop?</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "series-cells",
+          "params": {
+            "widgetId": "w-series",
+            "mode": "hermite",
+            "title": "Coefficient by coefficient",
+            "hint": "press a number λ, and press a₀ and a₁ to switch them between 0 and 1; the arrow keys and Enter work too; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>If $\\lambda$ is a whole number $n\\ge0$, one chain stops, and we get a polynomial of degree $n$, a multiple of the <strong>Hermite polynomial</strong> $H_n$. In physics only these solutions are allowed, because the others grow too fast. This is why the energy of the oscillator takes only the values $n+\\tfrac12$, in suitable units.</p>\n<p>In general, let $u''+p(t)u'+q(t)u=0$, where $p$ and $q$ are power series that converge for $|t|\\lt R$. Then every solution is a power series that converges at least for $|t|\\lt R$.</p>\n<p>What if $p$ or $q$ has a pole at $0$? Look at <strong>Bessel’s equation</strong>, which describes the skin of a round drum:</p>\n$$t^2u''+t\\,u'+(t^2-\\nu^2)\\,u=0.$$\n<p>Near $t=0$ we try $u=t^r(1+c_1t+c_2t^2+\\cdots)$. The lowest power gives a condition on $r$, the <strong>indicial equation</strong>:</p>\n$$r(r-1)+r-\\nu^2=0,\\qquad r=\\pm\\nu.$$\n<p>This works whenever $t\\,p(t)$ and $t^2q(t)$ are power series that converge near $0$. Then $0$ is called a <strong>regular singular point</strong>. There is always a solution of this form for the root $r$ with the larger real part. If the two roots differ by a whole number, the second solution may contain a logarithm. For $\\nu=0$ it does: one solution is $J_0(t)=1-\\tfrac{t^2}4+\\cdots$, and every solution that is not a multiple of it behaves like a multiple of $\\log t$ near $0$.</p>\n<p>At worse points the method can break down completely. The equation $t^2x'=x-t$ is solved by the series</p>\n$$x=t+1!\\,t^2+2!\\,t^3+3!\\,t^4+\\cdots,$$\n<p>if one only compares coefficients. But this series converges for no $t\\ne0$. It still tells us something: near $0$ its first terms are very good approximations to true solutions.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./real-analysis.html#power-series-real\">Power series & radius of convergence</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./ordinary-differential-equations.html#complex\">Ordinary differential equations</a> · Monodromy of a linear equation</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "ode-series",
+          "html": "<div class=\"quiz\" data-concept=\"ode-series\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "complex",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"complex\">\n<h2>9. Around a singular point</h2>\n<p>Let us allow <a href=\"./complex-analysis.html#complex-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"complex-numbers\" data-blurb=\"Arithmetic on $\\mathbb{C} = \\mathbb{R}^2$ with multiplication; polar form $z = re^{i\\theta}$ and the one-point compactification to the Riemann sphere $\\hat{\\mathbb{C}}$ via stereographic projection.\">complex numbers</a> for $t$, and call the variable $z$. For a linear equation $x'=A(z)x$ whose coefficients are holomorphic, a solution can be continued along every path that avoids the singular points of $A$. But when the path returns to its start, the solution may have changed.</p>\n<p>The simplest example is</p>\n$$z\\,x'=\\tfrac12\\,x,\\qquad x=\\sqrt z.$$\n<p>Go once around $0$, and $\\sqrt z$ becomes $-\\sqrt z$. In general, the solutions near a point form a vector space of dimension $n$, and a closed path gives an invertible linear map of this space. It depends only on the class of the path in the <a href=\"./algebraic-topology.html#pi1\">fundamental group</a>. These maps are the <strong>monodromy</strong> of the equation.</p>\n<table class=\"plain\"><thead><tr><th>equation</th><th>solutions</th><th>once around $0$</th></tr></thead><tbody>\n<tr><td>$z\\,x'=x$</td><td>$cz$</td><td>nothing changes</td></tr>\n<tr><td>$z\\,x'=\\tfrac12x$</td><td>$c\\sqrt z$</td><td>times $-1$</td></tr>\n<tr><td>$z\\,x'=a\\,x$</td><td>$cz^a$</td><td>times $e^{2\\pi ia}$</td></tr>\n<tr><td>$z\\,u''+u'=0$</td><td>$c_1+c_2\\log z$</td><td>$c_1$ becomes $c_1+2\\pi i\\,c_2$</td></tr>\n<tr><td>$z\\,X'=AX$, $A$ a constant matrix</td><td>$e^{A\\log z}\\,c$</td><td>$c$ becomes $e^{2\\pi iA}c$</td></tr>\n</tbody></table>\n<p>Can one find an equation if its monodromy is given? This is the question behind the <a href=\"./d-modules.html#riemann-hilbert\">Riemann–Hilbert correspondence</a>.</p>\n<p>For equations that are not linear, something new happens. The solution of $x'=x^2$ is $x=\\tfrac1{c-z}$. It has a pole at $c$, and $c$ depends on the start value. One says that the singular point is <strong>movable</strong>. For linear equations this never happens. Painlevé asked which equations of second order have no movable singular points except poles. Among equations $u''=R(z,u,u')$ with a rational function $R$ in $u$ and $u'$, there are six that lead to really new functions. The first is $u''=6u^2+z$. They are now called the <strong>Painlevé equations</strong>.</p>\n<p>At last: can one always write down a solution if one works hard enough? No. Liouville showed in 1841 that $x'=x^2+t$ has no solution that can be built from elementary functions by algebraic operations, exponentials and integrals. For linear equations one can decide the question with a group, as Galois did for polynomials. The solutions can be written down in this sense only if the group, the <strong>differential Galois group</strong>, has a solvable identity component. For Airy’s equation $u''=zu$ it is $\\mathrm{SL}_2(\\mathbb C)$, so there is no formula. But we have the theorems of this page, and they tell us that the solutions exist, that they are unique, and how they behave.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-topology.html#pi1\">Fundamental group</a></li>\n    <li><a href=\"./analytic-continuation.html#path\">Continuation along a path</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "ode-complex",
+          "html": "<div class=\"quiz\" data-concept=\"ode-complex\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    }
+  ]
+}
