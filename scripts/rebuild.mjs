@@ -150,6 +150,7 @@ const STEPS = [
   { name: 'mobius-coordinates-unit', script: 'test-mobius-coordinates.mjs', fix: false },
   { name: 'mobius-circles-unit', script: 'test-mobius-circles.mjs', fix: false },
   { name: 'mobius-dynamics-unit', script: 'test-mobius-dynamics.mjs', fix: false },
+  { name: 'mobius-celestial-unit', script: 'test-mobius-celestial.mjs', fix: false },
   { name: 'mobius-periods-unit', script: 'test-mobius-periods.mjs', fix: false },
   { name: 'mobius-modular-unit', script: 'test-mobius-modular.mjs', fix: false },
   { name: 'mobius-three-points-unit', script: 'test-mobius-three-points.mjs', fix: false },

@@ -1,7 +1,7 @@
 {
   "topic": "mobius-transformations",
   "title": "Möbius transformations",
-  "hero": "<section class=\"hero\">\n  <h1>Möbius transformations</h1>\n  <p class=\"sub\">The maps $z\\mapsto\\frac{az+b}{cz+d}$ are matrices in disguise. Seen that way, infinity is an ordinary point, composing is multiplying, the tangent repeats after half a turn, a line is a circle through infinity, three points decide everything, and two fixed points tell you what happens when you repeat the map.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Möbius transformations</h1>\n  <p class=\"sub\">The maps $z\\mapsto\\frac{az+b}{cz+d}$ are matrices in disguise. Seen that way, infinity is an ordinary point, composing is multiplying, the tangent repeats after half a turn, a line is a circle through infinity, three points decide everything, two fixed points tell you what happens when you repeat the map, and the night sky moves by such a map when you do.</p>\n</section>",
   "sections": [
     {
       "id": "projective-coordinates",
@@ -146,6 +146,10 @@
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./complex-analysis.html#riemann-sphere\">Riemann sphere</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mobius-transformations.html#celestial-sphere\">Möbius transformations</a> · The sky of a moving observer</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
           "type": "quiz",
           "concept": "mobius-circles",
           "html": "<div class=\"quiz\" data-concept=\"mobius-circles\"></div>"
@@ -219,6 +223,10 @@
           "type": "quiz",
           "concept": "mobius-iteration",
           "html": "<div class=\"quiz\" data-concept=\"mobius-iteration\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mobius-transformations.html#celestial-sphere\">Möbius transformations</a> · The sky of a moving observer</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
@@ -371,6 +379,41 @@
           "type": "quiz",
           "concept": "mobius-modular-covariance",
           "html": "<div class=\"quiz\" data-concept=\"mobius-modular-covariance\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n</section>\n"
+        }
+      ]
+    },
+    {
+      "id": "celestial-sphere",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"celestial-sphere\">\n<h2>11. What a moving observer sees</h2>\n<p>Look up at the stars. What you see of a star is a direction, and the directions form a sphere with you in the middle, the <strong>celestial sphere</strong>. Section 4 turned a sphere into the <a href=\"./complex-analysis.html#complex-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"complex-numbers\" data-blurb=\"Arithmetic on $\\mathbb{C} = \\mathbb{R}^2$ with multiplication; polar form $z = re^{i\\theta}$ and the one-point compactification to the Riemann sphere $\\hat{\\mathbb{C}}$ via stereographic projection.\">complex numbers</a> with $\\infty$, so every star has a number. If the unit vector $n=(n_1,n_2,n_3)$ points from you to the star, the number is</p>\n<p>$$z=\\frac{n_1+i\\,n_2}{1-n_3}.$$</p>\n<p>Straight up is $\\infty$, straight down is $0$, and the horizon is $|z|=1$.</p>\n<p>Now someone flies past you at high speed, straight up. At the moment you meet, the same starlight reaches both of you. Do both see it come from the same directions?</p>\n\n<h3>Say where the star is seen</h3>\n<p>In the figure the star $S$ is on the horizon, at right angles to the heading. The speed is $0.6$ of the speed of light. Where does the moving observer see $S$?</p>\n\n"
+        },
+        {
+          "type": "widget",
+          "slug": "mobius-sky",
+          "params": {
+            "widgetId": "w-sky",
+            "title": "Where do you see the star?",
+            "hint": "Say where you will see $S$, then check. Then change the speed and the heading, and drag $S$."
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n\n<p>The star is seen nearer to the heading, at $53^\\circ$ in place of $90^\\circ$. Rain does the same: run, and it seems to come from in front. For light this is called <strong>aberration</strong>, and it moves every star but two. Make the speed larger and the whole sky crowds together ahead. Fly backwards, with a negative rapidity, and it crowds together behind.</p>\n\n<h3>One multiplication moves the whole sky</h3>\n<p>The <a href=\"./special-relativity.html#lorentz\">Lorentz transformation</a> for speed $\\beta$ (light has speed $1$) takes a star whose direction has height $n_3$ to one of height</p>\n<p>$$n_3'=\\frac{n_3+\\beta}{1+\\beta n_3}.$$</p>\n<p>Add this to $1$, subtract it from $1$, and divide:</p>\n<p>$$\\frac{1+n_3'}{1-n_3'}=\\frac{1+\\beta}{1-\\beta}\\cdot\\frac{1+n_3}{1-n_3}.$$</p>\n<p>The last fraction is $|z|^2$, because $n_1^2+n_2^2=1-n_3^2$. So $|z|$ is multiplied by a constant. The star does not turn about the heading, by symmetry, so the angle of $z$ stays. Write the constant as $e^\\eta$ and the map is</p>\n<p>$$z'=e^{\\eta}z,\\qquad e^{2\\eta}=\\frac{1+\\beta}{1-\\beta},\\qquad \\beta=\\tanh\\eta.$$</p>\n<p>The number $\\eta$ is the <strong>rapidity</strong>. Speeds do not add, and rapidities on one heading do, because the factors $e^\\eta$ multiply.</p>\n\n<h3>Any other heading</h3>\n<p>Choose another heading $u$ in the figure. The formula is no longer a multiplication, but we know what kind of map it is. The two stars that do not move are the one dead ahead and the one dead behind. They are the fixed points of a <strong>hyperbolic</strong> map, as in section 6: ahead attracts, with factor $e^{-\\eta}$, and behind repels, with factor $e^{\\eta}$.</p>\n<p>This has a consequence that is hard to guess from the formulas of relativity. Möbius maps send circles to circles. So a ball, whose outline in the sky is a circle, has a round outline for every observer, however fast. It is seen larger or smaller, and never flattened.</p>\n\n<h3>Where the matrix comes from</h3>\n<p>Light from the direction $n$ has the four-vector $k=(1,n)$, time first. It is light-like: $1-n_1^2-n_2^2-n_3^2=0$. Put it into a matrix, whose determinant is that same expression:</p>\n<p>$$K=\\begin{pmatrix}1+n_3&n_1+i\\,n_2\\\\n_1-i\\,n_2&1-n_3\\end{pmatrix},\\qquad \\det K=0.$$</p>\n<p>A matrix of this kind with determinant $0$ is a column times its own conjugate row, $K=vv^*$, and the column is $v=(X,Y)$ with $X/Y=z$. A complex matrix $B$ of determinant $1$ acts by $K\\mapsto BKB^*$. That keeps <a href=\"./linear-algebra.html#det\" data-auto-inline-link=\"1\" data-concept-id=\"lin-determinant\" data-blurb=\"The signed factor by which a linear map scales volume: the one alternating multilinear function of the columns that is $1$ on the identity. It is multiplicative, and non-zero exactly when the map is invertible.\">the determinant</a>, so light stays light. On the column it is $v\\mapsto Bv$, and on $z$ it is the Möbius map of $B$. For a boost along $u$,</p>\n<p>$$B=\\cosh\\tfrac\\eta2\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}+\\sinh\\tfrac\\eta2\\begin{pmatrix}u_3&u_1+i\\,u_2\\\\u_1-i\\,u_2&-u_3\\end{pmatrix}.$$</p>\n<p>Straight up, this is the diagonal matrix with entries $e^{\\eta/2}$ and $e^{-\\eta/2}$. The readout shows $B$ and the four-vector for the star you chose. Rotations fit in too, as the elliptic maps, and together they give every Möbius map. The matrices $B$ and $-B$ move the sky in the same way, as $I$ and $-I$ did in section 3.</p>\n\n<div class=\"note\"><strong>Which sign?</strong> Light travels from the star to you, so its momentum points along $-n$, not $n$. In the coordinates of someone moving along $u$, the part of the momentum along $u$ becomes $\\gamma(p-\\beta E)$, with a minus sign and $\\gamma=1/\\sqrt{1-\\beta^2}$. The star is seen in the direction opposite to that momentum, and turning round changes the minus into the plus above. So the star moves <em>towards</em> the heading. The colour and brightness of the stars change as well; the figure leaves that out.</div>\n\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./special-relativity.html#lorentz\">Lorentz transformations</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "mobius-celestial-sphere",
+          "html": "<div class=\"quiz\" data-concept=\"mobius-celestial-sphere\"></div>"
         },
         {
           "type": "raw",
