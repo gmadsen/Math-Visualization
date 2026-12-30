@@ -246,11 +246,12 @@ const TICK_LEN = 5;
  * the plotted rectangle inset by `pad`, a spine down its left side and one
  * along its bottom with outward ticks, their numbers in the margins (where
  * no line of the plot reaches them), and a zero line across the rectangle
- * when y = 0 is inside it. `measure(text, px)` gives a tick number's size.
+ * when y = 0 is inside it. `measure(text, px)` gives a tick number's size;
+ * `every` fixes the tick steps where a round number is the wrong one (90°).
  * @param {{ w: number, h: number, pad: { left: number, right: number, top: number, bottom: number },
- *   x: [number, number], y: [number, number], tickPx: number, measure: (text: string, px: number) => [number, number] }} spec
+ *   x: [number, number], y: [number, number], tickPx: number, measure: (text: string, px: number) => [number, number], every?: { x?: number, y?: number } }} spec
  */
-export function plotFrame({ w, h, pad, x: [x0, x1], y: [y0, y1], tickPx, measure }) {
+export function plotFrame({ w, h, pad, x: [x0, x1], y: [y0, y1], tickPx, measure, every = {} }) {
   /** @type {Box} */
   const plot = { x: pad.left, y: pad.top, w: w - pad.left - pad.right, h: h - pad.top - pad.bottom };
   const kx = plot.w / (x1 - x0), ky = plot.h / (y1 - y0);
@@ -258,7 +259,7 @@ export function plotFrame({ w, h, pad, x: [x0, x1], y: [y0, y1], tickPx, measure
   const px = (x, y) => [plot.x + (x - x0) * kx, plot.y + (y1 - y) * ky];
   /** @type {[number, number, number, number]} [xmin, ymax, xmax, ymin], JSXGraph's order */
   const bbox = [x0 - pad.left / kx, y1 + pad.top / ky, x1 + pad.right / kx, y0 - pad.bottom / ky];
-  const xStep = niceStep(x1 - x0, plot.w, 56), yStep = niceStep(y1 - y0, plot.h, 28);
+  const xStep = every.x ?? niceStep(x1 - x0, plot.w, 56), yStep = every.y ?? niceStep(y1 - y0, plot.h, 28);
   const left = plot.x, bottom = plot.y + plot.h, right = plot.x + plot.w;
   /** @type {[Pt, Pt][]} */
   const spines = [[[left, plot.y], [left, bottom]], [[left, bottom], [right, bottom]]];

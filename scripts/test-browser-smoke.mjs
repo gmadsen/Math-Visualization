@@ -80,6 +80,7 @@ const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 //   drag: sel, by       mouse-drag from the centre of `sel` (or from the
 //                       fractional point `at` of its box) by [dx, dy] px, or
 //                       with `to` onto the centre of another element
+//   type: sel, text     type `text` into a field and leave it
 //   clickAt: sel, at    mouse-click at fractional point `at` of sel's box
 //   keys: sel, press    focus `sel` and press each key in `press` in turn
 //   code: str           type `str` into the inline-code-cell textarea, Run
@@ -168,14 +169,47 @@ const PAGES = [
     outcomes: ['goal w-mvt#1 met'],
   },
   {
+    // Combinatorics. The first chart on Observable Plot (js/figures/tournament-paths.mjs):
+    // the bars hold every tournament drawn, and a new n starts the count again.
+    page: 'probabilistic-method.html',
+    interact: [
+      { widget: 'w-existence', click: '#w-existence-one', verify: tournamentsDrawn(2) },
+      { widget: 'w-existence', click: '#w-existence-many', verify: tournamentsDrawn(202) },
+      { widget: 'w-existence', range: '#w-existence-n', verify: tournamentsDrawn(1) },
+    ],
+  },
+  {
     // Analysis. The two-chart figure module (js/figures/mobius-three-points.mjs):
     // a wrong guess, its correction, moved anchors, a collision, infinity, the keyboard.
     page: 'mobius-transformations.html',
     check: rigidLive,
     interact: [
+      // The matrix on lines: a wrong guess, its correction, scaling, the pole, a complex entry.
+      { widget: 'w-lines', keys: '#w-lines-board [data-mark=G]', press: ['ArrowRight'], verify: figureSays('G is your guess', { image: false }) },
+      { widget: 'w-lines', click: '#w-lines-check', verify: figureSays('from G', { image: true }) },
+      { widget: 'w-lines', drag: '#w-lines-board [data-mark=G]', to: '#w-lines-board [data-mark=image]', verify: figureSays('T(x)=2: your G') },
+      { widget: 'w-lines', click: '#w-lines-scale', verify: figureSays('T(x)=2: your G') },
+      { widget: 'w-lines', drag: '#w-lines-board [data-mark=v]', by: [-57, 0], verify: figureSays('T(x)=∞') },
+      // G at infinity has no dot; the button brings it back. A typed entry keeps its digits.
+      { widget: 'w-lines', click: '#w-lines-ginf', verify: lineFields({ button: 'Guess a number' }) },
+      { widget: 'w-lines', click: '#w-lines-ginf', verify: lineFields({ button: 'Guess ∞', G: true }) },
+      { widget: 'w-lines', type: '#w-lines-b', text: '1/1000', verify: lineFields({ b: '1/1000' }) },
+      { widget: 'w-lines', click: '#w-lines-scale', verify: lineFields({ b: '−0.003' }) },
+      { widget: 'w-lines', type: '#w-lines-a', text: '1+i', verify: figureSays('T(z)=') },
+      { widget: 'w-lines', click: '#w-lines-reset', verify: figureSays('is your guess', { image: false }) },
+      // Order: 2 ends at 1/3 the other way round; the keyboard reaches infinity.
+      { widget: 'w-order', keys: '#w-order-board [data-mark=G]', press: Array(23).fill('ArrowRight'), verify: figureSays('is your guess') },
+      { widget: 'w-order', click: '#w-order-check', verify: figureSays('0.33: your G') },
+      { widget: 'w-order', keys: '#w-order-board [data-mark=a0]', press: ['End'], verify: figureSays('sends ∞ to 1') },
+      { widget: 'w-order', click: '#w-order-reset', verify: figureSays('is your guess') },
+      // Tangent: one vector by dragging, the other by keys across 90 degrees.
+      { widget: 'w-tangent', drag: '#w-tangent-board [data-mark=v]', by: [-17, -27], verify: figureSays('there is another') },
+      { widget: 'w-tangent', keys: '#w-tangent-board [data-mark=v]', press: Array(9).fill('ArrowUp'), verify: figureSays('slope ∞') },
+      { widget: 'w-tangent', keys: '#w-tangent-board [data-mark=v]', press: Array(27).fill('ArrowUp'), verify: figureSays('That is all', { themes: true }) },
+      { widget: 'w-tangent', click: '#w-tangent-reset', verify: figureSays('found: 0') },
       { widget: 'w-rigid', drag: '#w-rigid-board [aria-label^="G ="]', by: [60, -60], verify: rigidState({ shown: false, says: 'your guess' }) },
       { widget: 'w-rigid', click: '#w-rigid-check', verify: rigidState({ shown: true, says: 'Not equal' }) },
-      { widget: 'w-rigid', drag: '#w-rigid-board [aria-label^="G ="]', to: '#w-rigid-board .mv-answer', verify: rigidState({ shown: true, says: 'Equal: ' }) },
+      { widget: 'w-rigid', drag: '#w-rigid-board [aria-label^="G ="]', to: '#w-rigid-board [data-mark=D2]', verify: rigidState({ shown: true, says: 'Equal: ' }) },
       { widget: 'w-rigid', drag: '#w-rigid-board [aria-label^="A′ ="]', by: [30, 40], verify: rigidState({ shown: true, says: 'Not equal' }) },
       { widget: 'w-rigid', drag: '#w-rigid-board [aria-label^="B′ ="]', to: '#w-rigid-board [aria-label^="A′ ="]', verify: rigidState({ shown: false, map: false, says: 'same point' }) },
       { widget: 'w-rigid', keys: '#w-rigid-board [aria-label^="B′ ="]', press: Array(8).fill('ArrowRight'), verify: rigidState({ shown: true, says: 'Not equal' }) },
@@ -185,7 +219,7 @@ const PAGES = [
       { widget: 'w-rigid', click: '#w-rigid-inf', verify: rigidState({ shown: true, G: '∞', says: 'Not equal' }) },
     ],
     quiz: 'mobius-three-point-rigidity',
-    outcomes: ['prediction w-rigid wrong', 'prediction w-rigid correct'],
+    outcomes: ['prediction w-lines wrong', 'prediction w-order correct', 'goal w-tangent#1 met', 'prediction w-rigid wrong', 'prediction w-rigid correct'],
   },
   {
     // Combinatorics & graph theory. graph-edit-2d engine (click empty space
@@ -233,6 +267,28 @@ const PAGES = [
     // Logic & foundations. Button-stepper Cantor diagonal.
     page: 'naive-set-theory.html',
     interact: [{ widget: 'w-diag', click: '#diag-next' }],
+  },
+  {
+    // Algebra & homological, on the teaching patterns: goals met by tapping and by
+    // dragging, impossible goals conceded, a prediction, and asked proof steps.
+    page: 'homological.html',
+    interact: [
+      { widget: 'w-cc', click: '[data-key=e02]', verify: goalState('met') },
+      { widget: 'w-ex', click: '[data-key=x8]', verify: goalState('met') },
+      { widget: 'w-ex', click: '#ex-b [data-b="6"]', verify: goalState('open') },
+      { widget: 'w-snake', click: '.ps-chip >> nth=2', verify: proofStep(false) },
+      { widget: 'w-snake', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true) },
+      { widget: 'w-les', click: '[data-key=d2]', verify: goalState('met') },
+      { widget: 'w-proj', click: '.mv-target-tab >> nth=1', verify: goalState('open') },
+      { widget: 'w-proj', click: '.mv-targets-acts .mv-linkbtn', verify: goalState('conceded') },
+      { widget: 'w-extor', click: '#et-b [data-n="9"]', verify: goalState('met') },
+      { widget: 'w-dc', click: '[data-key=v10]' },
+      { widget: 'w-dc', click: '[data-key=v11]', verify: goalState('met') },
+      { widget: 'w-ts', click: '.mv-choice >> nth=1' },
+      { widget: 'w-ts', click: '.mv-commit-reveal' },
+    ],
+    outcomes: ['goal w-cc#1 met', 'goal w-ex#1 met', 'prediction w-snake#3 correct', 'goal w-les#1 met', 'goal w-proj#2 met', 'goal w-extor#1 met', 'goal w-dc#1 met', 'prediction w-ts correct'],
+    quiz: 'chain-complexes',
   },
   {
     // Algebra & homological, on the teaching patterns: goals met with buttons and by
@@ -508,6 +564,40 @@ function mvtState({ from, x, fn, found, says, themes } = {}) {
     assert(!problems.length, `w-mvt labels: ${problems.join('; ')}`);
   };
 }
+// The histogram is drawn by Plot in the page's own type, beside the picture, and the readout counts `total` draws.
+function tournamentsDrawn(total) {
+  return async (w) => {
+    assert((await w.getAttribute('data-figure-state')) === 'live', 'w-existence: the figure is not live');
+    const readout = await w.locator('#w-existence-out').textContent();
+    assert(readout.includes(`Of ${total} drawn`), `w-existence: the readout does not say ${total} were drawn: ${readout.slice(0, 160)}`);
+    const bars = await w.locator('#w-existence-chart g[aria-label=rect] rect').evaluateAll((rs) => rs.filter((r) => +r.getAttribute('height') > 0).length);
+    assert(total === 1 ? bars === 1 : bars >= (total > 100 ? 4 : 1), `w-existence: ${bars} bars after ${total} draws`);
+  };
+}
+// A Möbius figure's readout says `says` (maths read as KaTeX's visible text),
+// its labels are in the board and apart, and, if given, the image is drawn or not.
+function figureSays(says, { image, themes } = {}) {
+  return async (w) => {
+    const squeeze = (t) => t.replace(/[\s$\u200b]/g, '').replaceAll('−', '-');
+    const readout = await w.locator('.readout').evaluate((el) => { const c = el.cloneNode(true); c.querySelectorAll('.katex-mathml').forEach((m) => m.remove()); return c.textContent; });
+    assert(squeeze(readout).includes(squeeze(says)), `the readout does not say "${says}": ${readout.slice(0, 200)}`);
+    if (image !== undefined) assert((await w.locator('[data-mark=image]').isVisible()) === image, `the image is ${image ? 'not ' : ''}drawn`);
+    for (const theme of themes ? ['light', 'contrast', 'dark'] : ['dark']) {
+      if (themes) await w.evaluate((_, m) => { if (m === 'dark') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', m); }, theme);
+      const problems = await boardLabelProblems(w);
+      assert(!problems.length, `labels (${theme}): ${problems.join('; ')}`);
+    }
+  };
+}
+// w-lines: what the "Guess ∞" button offers, whether G has a dot, and what the field of b shows.
+function lineFields({ button, G = false, b }) {
+  return async (w) => {
+    const text = await w.locator('#w-lines-ginf').evaluate((el) => { const c = el.cloneNode(true); c.querySelectorAll('.katex-mathml').forEach((m) => m.remove()); return c.textContent; });
+    if (button) assert(text === button, `w-lines: the button says "${text}", not "${button}"`);
+    if (button) assert((await w.locator('#w-lines-board [data-mark=G]').isVisible()) === G, `w-lines: G is ${G ? 'not ' : ''}drawn`);
+    if (b) assert((await w.locator('#w-lines-b').inputValue()) === b, `w-lines: b shows ${await w.locator('#w-lines-b').inputValue()}, not ${b}`);
+  };
+}
 // w-rigid: the live figure with both grids drawn and D′ withheld.
 async function rigidLive(page) {
   const w = page.locator('#w-rigid');
@@ -521,7 +611,7 @@ function rigidState({ shown, map = true, G, says, themes } = {}) {
   return async (w) => {
     const drawn = (await w.locator('.mv-board .mv-label').evaluateAll((ls) => ls.filter((l) => l.getClientRects().length && getComputedStyle(l).visibility !== 'hidden').map((l) => l.textContent)));
     assert(drawn.some((t) => t.includes('D′')) === shown, `w-rigid: D′ is ${shown ? 'not ' : ''}drawn (${drawn})`);
-    const grid = await w.locator('.mv-board .mv-grid-re').evaluateAll((ps) => ps.map((p) => (p.getAttribute('d') || '').length > 0));
+    const grid = await w.locator('.mv-board [data-stroke^=re]').evaluateAll((ps) => ps.map((p) => (p.getAttribute('d') || '').length > 0));
     assert(grid.length === 2 && grid[0] && grid[1] === map, `w-rigid: grids drawn: ${grid}`);
     const readout = await w.locator('#w-rigid-out').textContent();
     if (says) assert(readout.includes(says), `w-rigid: the readout does not say "${says}": ${readout.slice(0, 160)}`);
@@ -962,11 +1052,49 @@ const PHONE_PAGES = [
   // Both were wider than a phone screen until their widest parts were contained.
   { page: 'latex-cheatsheet.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   { page: 'progress.html', phone: true, meta: true, check: phoneWidthCheck },
+  { page: 'mobius-transformations.html', phone: true, check: phoneDragCheck },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.
-  { page: 'complex-analysis.html', phone: true, check: (page) => phoneDragCheck(page, ['mobdrag-svg', 'ct-svg']) },
-  { page: 'real-analysis.html', phone: true, check: (page) => phoneDragCheck(page, ['w-mvt-board']) },
+  { page: 'complex-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['mobdrag-svg', 'ct-svg']) },
+  { page: 'real-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['w-mvt-board']) },
 ];
+
+// A finger that lands on a figure's point moves the point, not the page. Sent
+// as raw touches: Playwright's tap has no drag, and a synthetic DOM event
+// would never make the browser scroll.
+async function phoneDragCheck(page) {
+  await phoneWidthCheck(page);
+  const cdp = await page.context().newCDPSession(page);
+  for (const [widget, mark] of [['w-tangent', 'v'], ['w-rigid', 'G']]) {
+    const handle = page.locator(`#${widget}-board [data-mark=${mark}]`);
+    await handle.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await page.waitForTimeout(300);
+    const box = await handle.boundingBox(), said = await handle.getAttribute('aria-label');
+    const x = box.x + box.width / 2, y = box.y + box.height / 2, top = await page.evaluate(() => scrollY);
+    const touch = (type, touchPoints) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints });
+    await touch('touchStart', [{ x, y }]);
+    for (let i = 1; i <= 8; i++) await touch('touchMove', [{ x: x + 3 * i, y: y - 5 * i }]);
+    await touch('touchEnd', []);
+    await page.waitForTimeout(200);
+    const now = await handle.boundingBox(), moved = await page.evaluate(() => scrollY) - top;
+    assert(moved === 0, `${widget}: dragging ${mark} with a finger scrolled the page ${moved}px`);
+    assert(await handle.getAttribute('aria-label') !== said && now.y < box.y - 5, `${widget}: ${mark} did not follow the finger`);
+  }
+  // Off its points a chart still holds the page; the tick numbers beside it scroll it, so a reader can get past.
+  const board = page.locator('#w-rigid-board');
+  for (const [where, x, holds] of [['inside a chart', 0.3, true], ['on the tick numbers', 0.03, false]]) {
+    await board.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await page.waitForTimeout(300);
+    const box = await board.boundingBox(), top = await page.evaluate(() => scrollY);
+    const at = { x: box.x + box.width * x, y: box.y + box.height * 0.4 };
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [at] });
+    for (let i = 1; i <= 8; i++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: at.x, y: at.y - 12 * i }] });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await page.waitForTimeout(300);
+    const moved = await page.evaluate(() => scrollY) - top;
+    assert((moved === 0) === holds, `w-rigid: a swipe ${where} scrolled the page ${moved}px`);
+  }
+}
 
 async function phoneWidthCheck(page) {
   const w = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
@@ -976,7 +1104,7 @@ async function phoneWidthCheck(page) {
 // A swipe up inside a figure the reader drags leaves the page where it is, and
 // a finger that lands beside a handle still drags it. Real touches, through
 // the DevTools protocol: Playwright's own touch input only taps.
-async function phoneDragCheck(page, ids) {
+async function phoneFigureCheck(page, ids) {
   const cdp = await page.context().newCDPSession(page);
   const touch = (type, ...touchPoints) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints });
   const swipe = async (x, y, dx, dy) => {
@@ -1508,6 +1636,10 @@ async function interact(page, step) {
     for (let i = 1; i <= 12; i++) await page.mouse.move(from.x + (dx * i) / 12, from.y + (dy * i) / 12);
     await page.mouse.up();
     what = `drag ${step.drag} by ${dx},${dy}`;
+  } else if (step.type) {
+    await widget.locator(step.type).fill(step.text);
+    await widget.locator(step.type).press('Tab');
+    what = `type ${step.text} into ${step.type}`;
   } else if (step.clickAt) {
     const p = await boxPoint(widget.locator(step.clickAt).first(), step.at);
     await page.mouse.click(p.x, p.y);

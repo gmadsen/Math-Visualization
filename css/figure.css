@@ -1,4 +1,4 @@
-/* ABOUTME: Styles for figure-module widgets (js/figures/, on JSXGraph): the swap from static form to live figure, the
+/* ABOUTME: Styles for figure-module widgets (js/figures/, on JSXGraph or Observable Plot): the swap from static form to live figure, the
    ABOUTME: board's frame, and its HTML labels. Linked by the template only on pages that have such a widget. */
 
 /* The static form (widgets/_shared/static-figure.mjs) hides the controls and
@@ -32,31 +32,34 @@
 /* A press anywhere on the plot moves its point sideways (board.mjs
    dragAcross()), and a touch in it never scrolls the page. JSXGraph writes its
    own touch-action and cursor inline, hence !important. The Möbius charts,
-   stacked, nearly fill a phone's screen, so a swipe off their points still
-   scrolls. The zoom buttons sit at the right end of the controls. */
+   stacked, nearly fill a phone's screen, so there only a touch inside a chart
+   holds the page (board.mjs dragPoints()). The zoom buttons sit at the right end of the
+   controls. */
 .widget[data-figure-state="live"] .mv-board { cursor: ew-resize !important; touch-action: none !important; }
 .widget[data-figure^="mobius-"][data-figure-state="live"] .mv-board { touch-action: pan-y !important; }
 .mv-zoom { display: inline-flex; align-items: center; gap: .35rem; margin-left: auto; }
 .mv-zoom button { min-width: 2.2rem; padding: .3rem .6rem; }
 
+/* A picture beside an Observable Plot chart (js/figures/chart.mjs), one above
+   the other where the two do not fit. Plot draws the chart at this width. */
+.mv-charted { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; align-items: flex-start; margin: 0 0 .4rem; }
+.mv-charted > * { flex: 1 1 300px; min-width: 0; }
 
-/* Two charts side by side, one above the other on a narrow screen
-   (js/figures/mobius-three-points-scene.mjs lays them out by the frame's
-   shape). Its points move freely, so a press off them leaves the page alone. */
-.widget[data-figure="mobius-three-points"] .mv-board { max-width: 760px; aspect-ratio: 760 / 384; }
+/* The Möbius figures (js/figures/panels.mjs): two charts side by side, one
+   above the other on a narrow screen; each scene lays them out by the frame's
+   shape. Their points move freely, so a press off them moves nothing. */
+.widget[data-figure^="mobius-"] .mv-board { max-width: 760px; aspect-ratio: 760 / 384; }
+.widget[data-figure="mobius-order"] .mv-board { aspect-ratio: 760 / 290; }
+.widget[data-figure^="mobius-"][data-figure-state="live"] .mv-board { cursor: default !important; }
 .widget[data-figure] button:disabled { color: var(--mute); border-style: dashed; cursor: not-allowed; }
-.widget[data-figure="mobius-three-points"][data-figure-state="live"] .mv-board { cursor: default !important; }
+.mv-field { display: inline-flex; align-items: center; gap: .5rem; }
 .mv-board .mv-handle { cursor: grab !important; touch-action: none !important; }
 .mv-board .mv-name { position: absolute; transform: translateY(-50%); font-size: 13px; color: var(--ink); pointer-events: none; }
 .mv-board .mv-point { font-size: 14px; font-style: italic; }
-.widget[data-figure="mobius-three-points"] input[type="number"] { width: 5.5rem; }
+.widget[data-figure^="mobius-"] input[type="number"] { width: 5.5rem; }
+.widget[data-figure^="mobius-"] input[type="text"] { width: 3.8rem; }
+.widget[data-figure^="mobius-"] input[aria-invalid="true"] { border-color: var(--pink); }
 @media (max-width: 560px) {
-  .widget[data-figure="mobius-three-points"][data-figure-state="live"] .mv-board { aspect-ratio: 100 / 208; }
+  .widget[data-figure^="mobius-"][data-figure-state="live"] .mv-board { aspect-ratio: 100 / 208; }
+  .widget[data-figure="mobius-order"][data-figure-state="live"] .mv-board { aspect-ratio: 100 / 150; }
 }
-
-/* The coordinate grid and its image: Re z constant, Im z constant, and the
-   two axes stronger so that the squares can be counted from them. */
-.mv-board .mv-grid-re { stroke: color-mix(in srgb, var(--blue) 60%, var(--panel)); stroke-width: 1; }
-.mv-board .mv-grid-im { stroke: color-mix(in srgb, var(--violet) 60%, var(--panel)); stroke-width: 1; }
-.mv-board .mv-grid-axes { stroke: var(--mute); stroke-width: 2; }
-.mv-board :is(.mv-grid-re, .mv-grid-im, .mv-grid-axes) { fill: none; }

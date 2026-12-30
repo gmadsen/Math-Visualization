@@ -1,4 +1,4 @@
-// ABOUTME: The thin layer every figure module shares over JSXGraph: find the page's widgets for a figure, start a
+// ABOUTME: The thin layer function plots share over JSXGraph: start a
 // ABOUTME: board in the notebook's style (axes, tick numbers, HTML labels in colour tokens), swap out the static form.
 // @ts-check
 //
@@ -10,27 +10,10 @@ import JXG from '../../vendor/jsxgraph/jsxgraphcore.mjs';
 import { MAX_ZOOM, MIN_ZOOM, clampView, viewOfBBox } from './layout.mjs';
 
 export { JXG };
+export { accentText, mountAll } from './mount.mjs';
 
 /** @typedef {import('./layout.mjs').Pt} Pt */
 /** @typedef {[number, number, number, number]} BBox  [xmin, ymax, xmax, ymin], JSXGraph's order */
-
-/** Accent text readable on the panel in every theme (AGENTS.md § House conventions → SVG). @param {string} hue */
-export const accentText = (hue) => `color-mix(in srgb, var(--${hue}) var(--accent-text-mix), var(--ink))`;
-
-/**
- * Runs `mount(widget)` for each widget on the page that names `figure` in
- * data-figure. A widget whose mount throws keeps its static form.
- * @param {string} figure @param {(widget: HTMLElement) => void} mount
- */
-export function mountAll(figure, mount) {
-  for (const widget of /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll(`.widget[data-figure="${figure}"]`))) {
-    try {
-      mount(widget);
-    } catch (err) {
-      console.error(`figure ${figure} (#${widget.id}) stays static:`, err);
-    }
-  }
-}
 
 /**
  * Starts a JSXGraph board in `host` (the widget's .mv-board), replacing the
@@ -134,20 +117,28 @@ export function dragAcross(host, { handleAt, moveTo, grab }) {
 /**
  * Lets the reader drag any of several points over the plane: `pick(px, reach)`
  * names the one to take at a pressed point, or null; `at(id)` is its place,
- * so a press that is off centre does not move it. A finger takes only a point
- * it lands on (the points' own touch-action keeps the page still, css/figure.css).
+ * so a press that is off centre does not move it. A finger on a point, or
+ * anywhere `inPlot(px)` says is inside a chart, holds the page still; the rest
+ * of the host (tick numbers, captions, the gap between two charts) scrolls it,
+ * as stacked charts can fill a phone's screen.
  * The host outlives its boards: call this once per widget.
  * @template {string} Id
  * @param {HTMLElement} host
- * @param {{ pick: (px: Pt, reach: number) => Id | null, at: (id: Id) => Pt, moveTo: (id: Id, px: Pt) => void, grab: (id: Id) => void }} points
+ * @param {{ pick: (px: Pt, reach: number) => Id | null, at: (id: Id) => Pt, inPlot: (px: Pt) => boolean, moveTo: (id: Id, px: Pt) => void, grab: (id: Id) => void }} points
  */
-export function dragPoints(host, { pick, at, moveTo, grab }) {
+export function dragPoints(host, { pick, at, inPlot, moveTo, grab }) {
   /** @type {{ pointer: number, id: Id, off: Pt } | null} */
   let drag = null;
-  const pos = (/** @type {PointerEvent} */ e) => { const r = host.getBoundingClientRect(); return /** @type {Pt} */ ([e.clientX - r.left, e.clientY - r.top]); };
+  const TOUCH_REACH = 26, MOUSE_REACH = 18;
+  const pos = (/** @type {{ clientX: number, clientY: number }} */ e) => { const r = host.getBoundingClientRect(); return /** @type {Pt} */ ([e.clientX - r.left, e.clientY - r.top]); };
+  host.addEventListener('touchstart', (e) => {
+    if (e.touches.length !== 1) return;
+    const p = pos(e.touches[0]);
+    if (inPlot(p) || pick(p, TOUCH_REACH) !== null) e.preventDefault();
+  }, { passive: false });
   host.addEventListener('pointerdown', (e) => {
     if (!e.isPrimary || e.button !== 0) return;
-    const p = pos(e), id = pick(p, e.pointerType === 'touch' ? 26 : 18);
+    const p = pos(e), id = pick(p, e.pointerType === 'touch' ? TOUCH_REACH : MOUSE_REACH);
     if (id === null) return;
     const q = at(id);
     drag = { pointer: e.pointerId, id, off: [p[0] - q[0], p[1] - q[1]] };
