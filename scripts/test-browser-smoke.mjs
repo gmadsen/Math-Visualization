@@ -590,6 +590,24 @@ const PAGES = [
     quiz: 'ol-regret',
   },
   {
+    // Analysis. The figure module js/figures/approx-curves.mjs: Bernstein polynomials, Runge's function, good nodes, the best line.
+    page: 'approximation-theory.html',
+    interact: [
+      { widget: 'w-bernstein', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-bernstein', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true, 2) },
+      { widget: 'w-coins', keys: '#w-coins-n', press: ['PageUp', 'PageUp', 'PageUp', 'PageUp', 'PageUp', 'ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowRight'], verify: goalState('met') },
+      { widget: 'w-interpolate', keys: '#w-interpolate-t', press: ['End'] },
+      { widget: 'w-interpolate', keys: '#w-interpolate-t', press: ['Home'] },
+      { widget: 'w-interpolate', keys: '#w-interpolate-n', press: ['ArrowLeft', 'ArrowLeft', 'ArrowLeft'], verify: goalState('met') },
+      { widget: 'w-nodes', keys: '#w-nodes-board [data-mark=z0]', press: ['PageDown', 'PageDown', ...Array(7).fill('ArrowLeft')] },
+      { widget: 'w-nodes', keys: '#w-nodes-board [data-mark=z2]', press: ['PageUp', 'PageUp', ...Array(7).fill('ArrowRight')], verify: goalState('met') },
+      { widget: 'w-minimal', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-line', keys: '#w-line-board [data-mark=b]', press: Array(8).fill('ArrowUp'), verify: goalState('met') },
+    ],
+    outcomes: ['prediction w-bernstein#2 correct', 'goal w-coins#1 met', 'goal w-interpolate#1 met', 'goal w-nodes#1 met', 'goal w-line#1 met'],
+    quiz: 'ap-weierstrass',
+  },
+  {
     // Probability. The figure modules js/figures/extreme-cells.mjs and extreme-curves.mjs: records, maxima, shapes, floods, clusters.
     page: 'extreme-value-theory.html',
     interact: [
@@ -1712,6 +1730,7 @@ const PHONE_PAGES = [
   { page: 'combinatorial-games.html', phone: true, check: phoneWidthCheck },
   { page: 'queueing-theory.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-load', 'r'], ['w-spread', 'v']], 'w-load') },
   { page: 'extreme-value-theory.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-max', 'x']], 'w-max') },
+  { page: 'approximation-theory.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-line', 'a'], ['w-line', 'b']], 'w-coins') },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'history.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.
