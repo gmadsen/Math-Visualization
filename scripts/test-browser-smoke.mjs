@@ -48,6 +48,8 @@
 //   node scripts/test-browser-smoke.mjs --all-pages     also every other served page (topic checks / errors only)
 //   node scripts/test-browser-smoke.mjs --root <dir>    serve <dir> (a build-site.mjs output) instead of the repo
 //   node scripts/test-browser-smoke.mjs --browser chromium   Chromium instead of Firefox, with the phone check
+//   node scripts/test-browser-smoke.mjs --all-pages --shard 2/4   the second quarter of those pages; shards 1/4 to 4/4
+//                                                       together test every page once (CI runs them on separate machines)
 //   node scripts/test-browser-smoke.mjs --headed        show the browser (debugging)
 //
 // Deliberately NOT part of scripts/rebuild.mjs: the rebuild chain stays
@@ -1243,15 +1245,22 @@ function topicSlugs() {
 }
 
 function parseArgs(argv) {
-  const out = { only: null, headed: false, allPages: false, root: repoRoot, browser: 'firefox' };
+  const out = { only: null, headed: false, allPages: false, root: repoRoot, browser: 'firefox', shard: null };
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--only') out.only = argv[++i].split(',').map((s) => s.trim().replace(/\.html$/, ''));
     else if (argv[i] === '--headed') out.headed = true;
     else if (argv[i] === '--all-pages') out.allPages = true;
     else if (argv[i] === '--root') out.root = resolve(argv[++i]);
     else if (argv[i] === '--browser' && ['chromium', 'firefox'].includes(argv[i + 1])) out.browser = argv[++i];
-    else if (argv[i] === '--help' || argv[i] === '-h') {
-      console.log('usage: node scripts/test-browser-smoke.mjs [--only page1,page2] [--all-pages] [--root dir] [--browser firefox|chromium] [--headed]');
+    else if (argv[i] === '--shard') {
+      const [, k, n] = (argv[++i] || '').match(/^([1-9]\d*)\/([1-9]\d*)$/) || [];
+      if (!k || +k > +n) {
+        console.error('--shard takes k/n with 1 <= k <= n, such as 2/4');
+        process.exit(2);
+      }
+      out.shard = { k: +k, n: +n };
+    } else if (argv[i] === '--help' || argv[i] === '-h') {
+      console.log('usage: node scripts/test-browser-smoke.mjs [--only page1,page2] [--all-pages] [--root dir] [--browser firefox|chromium] [--shard k/n] [--headed]');
       process.exit(0);
     } else {
       console.error(`unknown argument: ${argv[i]}`);
@@ -1690,6 +1699,18 @@ async function main() {
       process.exit(2);
     }
     specs = specs.filter((s) => args.only.includes(name(s)));
+  }
+  if (args.shard) {
+    // Dealt out in turn, not cut into runs: the sampled pages, which take
+    // longest, come first in the list, and this spreads them evenly.
+    const { k, n } = args.shard;
+    const total = specs.length;
+    specs = specs.filter((_, i) => i % n === k - 1);
+    if (!specs.length) {
+      console.error(`test-browser-smoke: shard ${k}/${n} of ${total} page(s) is empty`);
+      process.exit(2);
+    }
+    console.log(`test-browser-smoke: shard ${k}/${n}, ${specs.length} of ${total} pages`);
   }
 
   const t0 = Date.now();
