@@ -43,7 +43,8 @@
     const dotLayer = svg.append('g');
     const flag = svg.append('text').attr('class', 'hx-flag');
 
-    const GUTTER = 84, R = 4.2, GAP = 2 * R + 1.2;
+    const GUTTER = 84;
+    let R = 4.2, GAP = 9.6, PAD = 8, narrow = false;
     const rows = REGIONS.map(name => ({ name, events: events.filter(ev => regionOf(ev) === name) }));
     let bottom = 0, height = 0;
     const stretched = () => d3.scaleLinear().domain(YEARS).range(SHARE.map(s => GUTTER + s * (width - GUTTER - 14)));
@@ -55,6 +56,8 @@
     // Every mark sits on its region's row, moved up or down only as far as its neighbours need.
     function layout(){
       const s = stretched();
+      // On a phone the marks and rows close up, so that the globe stays on the screen above them.
+      narrow = width < 560; R = narrow ? 3 : 4.2; GAP = 2 * R + (narrow ? 0.6 : 1.2); PAD = narrow ? 4 : 8;
       let top = 24;
       for (const row of rows){
         const done = [];
@@ -66,7 +69,7 @@
           ev.dy = off(k); done.push({ px, dy: ev.dy });
         }
         const lo = Math.min(...done.map(o => o.dy)), hi = Math.max(...done.map(o => o.dy));
-        row.top = top; row.mid = top + 8 - lo; row.end = row.mid + hi + 8; top = row.end;
+        row.top = top; row.mid = top + PAD + R - 4.2 - lo + (narrow ? 4 : 0); row.end = row.mid + hi + PAD + (narrow ? 3 : 0); top = row.end;
       }
       bottom = top + 4; height = bottom + 66;
     }
@@ -79,7 +82,8 @@
         g.select('text').attr('x', 0).attr('y', row.mid + 4).text(row.name);
       });
       let free = -99;
-      const ticks = (mix > 0.5 ? TRUE_TICKS : TICKS).map(y => ({ y, px: x(y) })).filter(t => t.px - free > 52 && (free = t.px));
+      const ticks = (mix > 0.5 ? TRUE_TICKS : TICKS).map(y => ({ y, px: x(y), half: year(y).length * 3.3 }))
+        .filter(t => t.px - t.half > free + 6 && (free = t.px + t.half));
       axisLayer.selectAll('text').data(ticks, t => t.y).join('text').attr('class', 'hx-tick').attr('x', t => t.px).attr('y', bottom + 16).text(t => year(t.y));
       const lanes = [-99, -99];
       const bars = data.eras.map(era => {
@@ -95,7 +99,15 @@
       }).style('--era-color', b => b.era.color);
       g.select('rect').attr('x', b => b.a + 1).attr('width', b => Math.max(1.5, b.b - b.a - 2)).attr('y', b => bottom + 26 + b.lane * 21);
       g.select('text').attr('x', b => (b.a + b.b) / 2).attr('y', b => bottom + 42 + b.lane * 21)
-        .text(b => [b.era.label, b.era.short].find(s => s && s.length * 6.4 + 6 < room(b)) || '');
+        .text(b => narrow ? '' : [b.era.label, b.era.short].find(s => s && s.length * 6.4 + 6 < room(b)) || '');
+      nameEra();
+    }
+    // A phone has room for one era's name: the one under the playhead.
+    function nameEra(){
+      if (!narrow) return;
+      eraLayer.selectAll('a').select('text').attr('y', bottom + 62)
+        .attr('x', b => { const half = b.era.label.length * 3.4; return Math.max(half, Math.min(width - half, (b.a + b.b) / 2)); })
+        .text(b => b.era.id === events[at].era ? b.era.label : '');
     }
 
     function drawDots(){
@@ -137,7 +149,7 @@
     function go(i, ms = 260){
       const from = x(events[at].year);
       at = Math.max(0, Math.min(events.length - 1, i));
-      drawCard(); drawDots();
+      drawCard(); drawDots(); nameEra();
       const past = events.slice(0, at + 1);
       globe.show(past, events[at], hits && hits.size && hits.has(at) ? past.slice(-3) : past.slice(-6));
       const to = x(events[at].year);

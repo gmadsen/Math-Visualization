@@ -35,7 +35,8 @@
       const n = id && nodes.find(o => o.id === id);
       const count = (k, one, many) => `${k} ${k === 1 ? one : many}`;
       note.textContent = !n ? 'Choose a name to see what it came from and where it led.'
-        : !from.size ? `${n.label} is where this lineage starts; it reaches ${count(to.size, 'person', 'people')}.`
+        : !from.size ? `${n === nodes[0] ? `${n.label} is where this lineage starts` : `Nobody earlier here leads to ${n.label}`}; ` +
+          (to.size ? `the idea goes on to ${count(to.size, 'person', 'people')}.` : 'the line ends here.')
           : `${n.label} draws on ${count(from.size, 'person', 'people')} here, going back to ${year(Math.min(...nodes.filter(o => from.has(o.id)).map(o => o.y)))}` +
             (to.size ? `, and reaches ${to.size}.` : ', and ends the line.');
     }

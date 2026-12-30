@@ -86,7 +86,8 @@ circle.hx-ev.is-hit{fill:var(--era-color);stroke:var(--ink);stroke-opacity:1}
 .hx-intro + .hx-chapter{margin-top:3.5rem}
 .hx-29{margin:0 0 2rem}
 .hx-29-mark{display:flex;align-items:center;min-height:6rem;color:var(--era-text);font-family:var(--font-math-display);font-size:3.3rem;line-height:1.1}
-.hx-29-mark .katex{font-size:1em}
+.hx-29{container-type:inline-size}
+.hx-29-mark .katex{font-size:min(1em, 9.8cqi);white-space:nowrap}
 .hx-29-mark svg{height:6rem;width:auto;margin:0}
 .hx-29 figcaption{margin-top:.5rem;color:var(--mute);font-size:.95rem;font-style:italic;line-height:1.45;max-width:34rem}
 .hx-solid{fill:currentColor}
@@ -194,10 +195,15 @@ main > #lineage{margin-top:7rem}
   .hx-stage{display:flex;flex-direction:column;align-items:stretch}
   .hx-text{display:contents}
   .hx-stage h1{margin:0}
-  .hx-stage .hx-globe{order:1;width:min(100%,22rem);align-self:center}
+  .hx-stage .hx-globe{order:1;width:min(80%,17rem);align-self:center}
   .hx-time{order:2}
   .hx-now{order:3}
-  main .hx-search{margin-left:0;flex:1}
+  /* The globe, the buttons and the line share one phone screen; search follows. */
+  .hx-time{display:grid;grid-template-columns:auto auto auto minmax(0,1fr);gap:.4rem}
+  .hx-bar{display:contents}
+  .hx-bar > button{min-width:0;padding-inline:.7rem;font-size:.95rem}
+  .hx-plot,.hx-note,main .hx-search{grid-column:1 / -1}
+  main .hx-search{order:1;width:100%;margin:0}
   .hx-plot{overflow-x:auto}
   .hx-rows{grid-template-columns:60px minmax(0,1fr)}
   .hx-further{grid-template-columns:1fr;gap:.1rem}
