@@ -12,12 +12,13 @@ import { FIGURES as COMPLEX } from '../js/figures/complex-planes-scene.mjs';
 import { FIGURES as PDE, boxHeat, erfc, slopes, twoHumps } from '../js/figures/pde-planes-scene.mjs';
 import { FIGURES as MANIFOLD, MAPS, around, bumps, eight, flow, legs, onCircle, polar, rank, turns } from '../js/figures/manifold-planes-scene.mjs';
 import { COVER, CURVES, FIGURES as ANALYSIS, LISTED, SWING, TERMS, covers, greedy, keeps, mean, partial, rate, smooth, ROUGH, stage, sums, total, variation } from '../js/figures/analysis-planes-scene.mjs';
+import { FIGURES as ELLIPTIC, SQUARE as LEMNISCATE, TWO, disc, multiples, onCurve, plus, points, roots as cubicRoots, tower } from '../js/figures/elliptic-planes-scene.mjs';
 import { FIGURES as MODULAR, CUBE, SQUARE, area, below, height, orbit, ratio, tau, turned } from '../js/figures/modular-planes-scene.mjs';
 import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, name, norm, product, roots, smallest } from '../js/figures/integer-planes-scene.mjs';
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'complex-planes': COMPLEX, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'complex-planes': COMPLEX, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -111,6 +112,18 @@ test('two humps of a wave: no spike where two halves meet, and the far one reach
   }
   assert.equal(twoHumps(0, 1, true), 0.5);
   for (const [t, effect] of [[2.75, 0], [3, 0.5], [3.75, 0.5], [4, 0]]) assert.equal(twoHumps(0, t, true) - twoHumps(0, t, false), effect);
+});
+
+test('elliptic curves: the group law, orders, counts modulo 7 and the bound of Hasse, the torus, exact multiples', () => {
+  const near = (a, b) => assert.ok(a && b ? Math.hypot(a[0] - b[0], a[1] - b[1]) < 1e-6 * (1 + Math.hypot(...b)) : a === b, `${a} is not ${b}`), on = ({ a, b }, x, s) => [x, s * Math.sqrt(x ** 3 + a * x + b)];
+  near(plus(TWO, [-1, 2], [0, 1]), [2, 1]); assert.equal(plus(TWO, [-1, 2], [-1, -2]), null);
+  const P = [-1.4, -0.6, 0.1, 2.2, 3].flatMap((x) => [on(TWO, x, 1), on(TWO, x, -1)]); for (const p of P) for (const q of P) for (const r of P) { const l = plus(TWO, plus(TWO, p, q), r), m = plus(TWO, p, plus(TWO, q, r)); if (l && m && Math.hypot(...l) < 1e4) near(l, m); }
+  assert.deepEqual(multiples({ a: 0, b: 1 }, [2, 3], 6), [[2, 3], [0, 1], [-1, 0], [0, -1], [2, -3], null]);
+  assert.equal(disc({ a: -3, b: 2 }), 0); near(cubicRoots({ a: -3, b: 2 }), [-2, 1]); assert.equal(cubicRoots(TWO).length, 3);
+  for (const p of [5, 7, 11, 13]) for (let a = 0; a < p; a++) for (let b = 0; b < p; b++) if (disc({ a, b }) % p) { const n = points({ a, b }, p).length + 1; assert.ok(Math.abs(p + 1 - n) <= 2 * Math.sqrt(p)); if (p === 7 && n === 13) assert.equal(a, 0); }
+  assert.equal(points({ a: 0, b: 3 }, 7).length + 1, 13);
+  for (const z of [[1 / 8, 0], [5 / 24, 0.5], [7 / 12, 0], [0.75, 0.5]]) { const [x, y] = onCurve(z); assert.ok(Math.abs(y * y - x ** 3 + x) < 1e-9); for (const w of [[1 / 6, 0], [11 / 24, 0.5]]) near(plus(LEMNISCATE, [x, y], onCurve(w)), onCurve([z[0] + w[0], z[1] + w[1]])); }
+  assert.deepEqual(tower(3).slice(0, 2), [[3n, 1n], [129n, 100n]]); assert.ok(tower(12).slice(1).every(([, d]) => d !== 1n));
 });
 
 test('modular forms: weights from q-series, cancelling directions, weight 12, the coefficients of Δ, the tail of the integral', () => {
