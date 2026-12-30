@@ -88,9 +88,8 @@
   .cheat-controls .chip{font-size:.82rem;padding:.2rem .65rem;border-radius:999px;
     border:1px solid var(--line);background:var(--panel2);color:var(--mute);cursor:pointer;
     user-select:none;transition:color 120ms ease, border-color 120ms ease, background 120ms ease}
-  .cheat-controls .chip.on{color:var(--on-accent);background:var(--yellow);border-color:var(--yellow)}
-  .cheat-controls .chip:hover{color:var(--ink)}
-  .cheat-controls .chip.on:hover{color:var(--on-accent)}
+  .cheat-controls .chip:hover{color:var(--ink);background:var(--hover)}
+  .cheat-controls .chip[aria-pressed="true"]{color:var(--yellow-soft);background:var(--tint-yellow);border-color:var(--yellow)}
   .cheat-controls .count{color:var(--mute);font-size:.85rem;margin-left:.4rem}
   section.cat.hidden{display:none}
   section.cat .empty{color:var(--mute);font-style:italic;padding:.6rem .2rem;display:none}
@@ -127,10 +126,10 @@
 
 <section class="hero">
   <h1>LaTeX / KaTeX macro cheatsheet</h1>
-  <p class="sub">Every command the notebook's maths can use, grouped by kind. Use the <em>live search</em> to filter by source or rendered form, and the <em>category chips</em> to toggle sections on and off.</p>
+  <p class="sub">Every command the notebook's maths can use, grouped by kind. Type to search the commands and their notes, or pick one or more kinds to see only those.</p>
 
   <div class="widget" id="w-controls">
-    <div class="hd"><div class="ttl">Filter the cheatsheet</div><div class="hint">live search + category chips</div></div>
+    <div class="hd"><div class="ttl">Filter the cheatsheet</div><div class="hint">search, or pick kinds</div></div>
     <div class="cheat-controls">
       <div class="srow">
         <input type="text" class="search" id="cheat-search" placeholder="type to filter (e.g. alpha, arrow, mathbb)…" autocomplete="off" aria-label="Filter macros">
@@ -138,7 +137,7 @@
         <span class="count" id="cheat-count"></span>
       </div>
       <div class="srow">
-        <div class="chips" id="cheat-chips" role="group" aria-label="Category filters"></div>
+        <div class="chips" id="cheat-chips" role="group" aria-label="Show only these kinds"></div>
       </div>
     </div>
   </div>
@@ -938,7 +937,7 @@
 </main>
 
 <script>
-/* Cheatsheet filter: live text search + category chip toggles. */
+/* Cheatsheet filter: live text search, and chips that pick kinds of command. */
 (function(){
   const $ = (s,r=document)=>r.querySelector(s);
   const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
@@ -949,18 +948,21 @@
   const countEl = $('#cheat-count');
   const chipsEl = $('#cheat-chips');
 
-  // Build chips from the sections' data-label / data-cat. Chips start "on".
-  const active = new Set(sections.map(s => s.dataset.cat));
+  // One chip per section (data-label / data-cat). None picked shows every
+  // section; picking some shows only those.
+  const picked = new Set();
+  const isOn = s => !picked.size || picked.has(s.dataset.cat);
+  const setChip = (btn, on) => btn.setAttribute('aria-pressed', String(on));
   sections.forEach(s => {
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'chip on';
+    btn.className = 'chip';
+    setChip(btn, false);
     btn.dataset.cat = s.dataset.cat;
     btn.textContent = s.dataset.label;
     btn.addEventListener('click', () => {
-      if (active.has(s.dataset.cat)) active.delete(s.dataset.cat);
-      else active.add(s.dataset.cat);
-      btn.classList.toggle('on');
+      if (!picked.delete(s.dataset.cat)) picked.add(s.dataset.cat);
+      setChip(btn, picked.has(s.dataset.cat));
       apply();
     });
     chipsEl.appendChild(btn);
@@ -989,7 +991,7 @@
     // Toggle rows
     for (const r of rows) {
       total++;
-      const catOn = active.has(r.sec.dataset.cat);
+      const catOn = isOn(r.sec);
       const matches = !q || r.key.indexOf(q) !== -1;
       const visible = catOn && matches;
       r.tr.classList.toggle('hidden', !visible);
@@ -998,23 +1000,22 @@
         perSecShown.set(r.sec, (perSecShown.get(r.sec) || 0) + 1);
       }
     }
-    // Toggle sections themselves: hide entirely if chip is off; mark "no-matches" if chip on but zero matches.
+    // Toggle sections themselves: hide the ones not picked; mark "no-matches" on a shown one with none.
     sections.forEach(sec => {
-      const catOn = active.has(sec.dataset.cat);
+      const catOn = isOn(sec);
       sec.classList.toggle('hidden', !catOn);
       sec.classList.toggle('no-matches', catOn && perSecShown.get(sec) === 0 && !!q);
     });
-    countEl.textContent = q || active.size !== sections.length
-      ? `${shown} / ${total} macros · ${active.size} / ${sections.length} categories`
-      : `${total} macros across ${sections.length} categories`;
+    countEl.textContent = q || picked.size
+      ? `${shown} of ${total} commands`
+      : `${total} commands of ${sections.length} kinds`;
   }
 
   search.addEventListener('input', apply);
   resetBtn.addEventListener('click', () => {
     search.value = '';
-    active.clear();
-    sections.forEach(s => active.add(s.dataset.cat));
-    $$('.chip', chipsEl).forEach(c => c.classList.add('on'));
+    picked.clear();
+    $$('.chip', chipsEl).forEach(c => setChip(c, false));
     apply();
   });
 

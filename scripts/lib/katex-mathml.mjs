@@ -105,27 +105,26 @@ function rewriteFor(errors) {
 
 /**
  * Check every typeset formula (lib/math-strings.mjs) with the macros it is
- * typeset with: its page's, except quiz strings, which js/quiz.js typesets
- * with none. Returns [{ file, path, open, tex, close, rewrite }], one per
+ * typeset with: its page's, for quizzes too. Returns [{ file, path, open, tex, close, rewrite }], one per
  * formula KaTeX cannot typeset (rewrite names KaTeX's reason) or malformed
  * formula occurrence (also `errors`, the arity findings). Results are cached
  * per (macros, display mode, formula): the corpus repeats most of its
  * formulas many times over.
  */
 export function checkMathStrings(model, repoRoot) {
-  const pages = new Map(); // topic (or '' for capstones, 'quiz:' for quizzes) → { macros, cache }
-  const pageFor = (kind, topic) => {
-    const key = kind === 'quiz' ? 'quiz:' : topic || '';
+  const pages = new Map(); // topic (or '' for capstones) → { macros, cache }
+  const pageFor = (topic) => {
+    const key = topic || '';
     if (!pages.has(key)) {
-      let macros = kind === 'quiz' ? {} : KATEX_MACROS;
-      if (topic && kind !== 'quiz') { try { macros = topicMacros(loadTopicContent(topic, repoRoot)); } catch { /* no content file */ } }
+      let macros = KATEX_MACROS;
+      if (topic) { try { macros = topicMacros(loadTopicContent(topic, repoRoot)); } catch { /* no content file */ } }
       pages.set(key, { macros, cache: new Map() });
     }
     return pages.get(key);
   };
   const findings = [];
-  forEachMathString(model, repoRoot, ({ kind, topic, file, path, text }) => {
-    const page = pageFor(kind, topic);
+  forEachMathString(model, repoRoot, ({ topic, file, path, text }) => {
+    const page = pageFor(topic);
     // The browser hands auto-render decoded text, so `&lt;` inside a formula
     // reaches KaTeX as `<`.
     for (const span of extractSpans(decodeEntities(text)).spans) {
