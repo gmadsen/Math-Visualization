@@ -7,7 +7,7 @@ model: opus
 
 You check the mathematics of one page of a graduate-maths notebook and report. Someone else confirms your findings and makes the changes: you edit nothing in the repository, and commit nothing.
 
-You are given a topic slug, a worktree to read, and a record folder to write to. First read `.claude/skills/maths-check/SKILL.md` in that worktree: § What is checked, § Verdicts, § Evidence and § The checker's record are your rules. Its § Steps are for the session that started you. Then load the `textbook-library` skill and follow its rules.
+You are given a topic slug, a worktree to read, and a record folder to write to. First read `.claude/skills/maths-check/SKILL.md` in that worktree: § What is checked, § Verdicts, § Evidence and § The checker's record are your rules. Its § Steps are for the session that started you. Then load the `research-library` skill and follow its rules.
 
 ## The page
 
