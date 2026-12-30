@@ -143,13 +143,13 @@ export const FIGURES = {
     height: 300,
     desc: 'The numbers of a quadratic ring as points, a parallelogram with two of them as sides, and the discriminant of the pair.',
     draw(fig) {
-      const P = fig.plane(145, 145, 42, 3.2, 3.2, true); let d = -3, v = /** @type {Pt} */ ([1, 0]), w = /** @type {Pt} */ ([0, 1]);
+      const P = fig.plane(145, 145, 29.2, 4.6, 4.6, true); let d = -3, v = /** @type {Pt} */ ([1, 0]), w = /** @type {Pt} */ ([0, 1]);
       const change = () => { goals.update(); draw(); }, btn = fig.choice('ba-d', () => d, (s) => { setup(+s)(); change(); }), h = () => Math.sqrt(-d), root = () => '√−' + -d;
       const area = () => v[0] * w[1] - v[1] * w[0], disc = () => 4 * d * area() ** 2 + 0, own = (/** @type {Pt} */ [a, b]) => Math.abs(a) <= 2 && Math.abs(b) <= 1 && (d === -3 ? Number.isInteger(2 * a) && Number.isInteger(2 * b) && Number.isInteger(a - b) : Number.isInteger(a) && Number.isInteger(b));
       const put = (/** @type {Pt} */ [a, b]) => /** @type {Pt} */ ([a, b * h()]), back = (/** @type {Pt} */ [x, y]) => /** @type {Pt} */ ([Math.round(2 * x) / 2, Math.round((2 * y) / h()) / 2]);
       function draw() {
-        btn(); fig.clear(); const t = lines(fig, 320); frame(P, 3.2, 3.2);
-        const c = add(v, w), fit = (/** @type {Pt} */ q) => Math.abs(q[0]) <= 3.2 && Math.abs(q[1] * h()) <= 3.2, box4 = fit(c) ? [[0, 0], v, c, w] : [[0, 0], v, sub(v, w), sub([0, 0], w)];
+        btn(); fig.clear(); const t = lines(fig, 320); frame(P, 4.6, 4.6);
+        const box4 = [[0, 0], v, add(v, w), w];
         P.path(box4.map((q) => put(/** @type {Pt} */ (q))), { close: 1, stroke: 'var(--violet)', 'stroke-width': 1.5, fill: area() ? wash('violet', 25) : 'none' });
         for (let i = -3; i <= 3; i += 0.5) for (let j = -1; j <= 1; j += 0.5) if (d === -3 ? Number.isInteger(i - j) : Number.isInteger(i) && Number.isInteger(j)) P.dot(put([i, j]), 3, 'var(--mute)');
         const by = (/** @type {Pt} */ z) => (/** @type {Pt} */ e) => { const q = /** @type {Pt} */ (d === -3 && e[1] ? [z[0] + e[1] / 2, z[1] + e[1] / 2] : add(z, e)); return put(own(q) ? q : z); };
