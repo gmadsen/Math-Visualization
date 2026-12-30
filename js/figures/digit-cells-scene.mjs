@@ -60,7 +60,7 @@ export const settle = (_mode, _s, k) => (k < 10 ? 10 : k);
 /** Room for the names beside the rows. @type {Record<Mode, number>} */
 const LEFT = { sum: 132, powers: 74 };
 /** @param {Mode} mode @returns {[number, number]} */
-export const sizeOf = (mode) => [LEFT[mode] + 58 * PLACES + 8, mode === 'sum' ? 200 : 236];
+export const sizeOf = (mode) => [LEFT[mode] + 58 * PLACES + 8, mode === 'sum' ? 232 : 266];
 
 const show = (/** @type {Digits} */ d) => d.join('\\,');
 /** @param {Mode} mode @param {State} s */
@@ -126,7 +126,7 @@ export const GOALS = {
 const UP = ['⁰', '¹', '²', '³', '⁴'];
 /** The shapes of the picture; with `focus` null (the static form) no part is a button. @param {Mode} mode @param {State} s @param {number | null} [focus] */
 export function draw(mode, s, focus = null) {
-  const W = 58, H = 34, left = LEFT[mode], p = prime(mode), out = /** @type {string[]} */ ([]);
+  const W = 58, H = 42, left = LEFT[mode], p = prime(mode), out = /** @type {string[]} */ ([]);
   const text = (/** @type {number} */ x, /** @type {number} */ y, /** @type {string} */ t, fill = 'var(--ink)', anchor = 'middle') => `<text x="${x}" y="${y}" font-size="18" text-anchor="${anchor}" dominant-baseline="central" fill="${fill}">${t}</text>`;
   const row = (/** @type {number} */ y, /** @type {string} */ name, /** @type {Digits} */ d, /** @type {(i: number) => string} */ paint, /** @type {number | null} */ first) => {
     out.push(text(left - 16, y + H / 2, name, 'var(--ink)', 'end'));
@@ -140,12 +140,12 @@ export function draw(mode, s, focus = null) {
   for (let i = 0; i < PLACES; i++) out.push(text(left + W * (i + 0.5), 14, `${p}${UP[i]}`, 'var(--mute)'));
   if (mode === 'sum') {
     const x = carried(s.a, s.b, p), y = plain(s.a, s.b, p), off = (/** @type {number} */ i) => (x[i] !== y[i] ? wash('pink') : wash('green'));
-    row(30, 'a', s.a, none, 10); row(68, 'b', s.b, none, 20);
-    out.push(`<path d="M${left} 112H${left + W * PLACES}" stroke="var(--mute)" stroke-width="1.5"/>`);
-    row(122, 'with carrying', x, off, null); row(160, 'without', y, off, null);
+    row(30, 'a', s.a, none, 10); row(76, 'b', s.b, none, 20);
+    out.push(`<path d="M${left} 127H${left + W * PLACES}" stroke="var(--mute)" stroke-width="1.5"/>`);
+    row(136, 'with carrying', x, off, null); row(182, 'without', y, off, null);
   } else {
     const rows = powers(s.a, p), last = rows[PLACES - 1];
-    rows.forEach((d, m) => { const g = firstGap(d, last); row(30 + 42 * m, m ? `a${['', '⁵', '²⁵', '¹²⁵', '⁶²⁵'][m]}` : 'a', d, (i) => (g < 0 || i < g ? wash('green') : 'var(--panel)'), m ? null : 10); });
+    rows.forEach((d, m) => { const g = firstGap(d, last); row(30 + 47 * m, m ? `a${['', '⁵', '²⁵', '¹²⁵', '⁶²⁵'][m]}` : 'a', d, (i) => (g < 0 || i < g ? wash('green') : 'var(--panel)'), m ? null : 10); });
   }
   return out.join('');
 }
