@@ -1,0 +1,356 @@
+{
+  "topic": "online-learning",
+  "title": "Online Learning and Bandits",
+  "hero": "<section class=\"hero\">\n  <h1>Online learning and bandits: decide first, find out later</h1>\n  <p class=\"sub\">You choose, then you see how good the choice was, then you choose again. How close can you come to the best fixed choice, if nobody tells you anything about the future? This page measures the answer by regret. It first plays against an opponent, then against chance, and ends with the case in which you see only the result of what you tried.</p>\n</section>",
+  "sections": [
+    {
+      "id": "regret",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"regret\">\n<h2>1. Regret</h2>\n<p>Each morning you must decide whether to take an umbrella, and two forecasters tell you what they think. You know nothing about how good they are. In the evening you see who was right. Can you do nearly as well as the better of them, although you learn only at the end who that is?</p>\n<p>Here is the general form. There are $N$ experts and $T$ rounds. In round $t$ you choose an expert. Then the losses $\\ell_{t,1},\\dots,\\ell_{t,N}$ become visible, each in $[0,1]$, and you pay the loss of the one you chose. We assume nothing about how the losses arise. They may even be chosen by an opponent who knows your method.</p>\n<div class=\"note\"><strong>Regret.</strong> The regret after $T$ rounds is your total loss minus the total loss of the best single expert:\n$$R_T=\\sum_{t=1}^T(\\text{your loss in round }t)\\ -\\ \\min_i\\sum_{t=1}^T\\ell_{t,i}.$$\nA method <em>learns</em> if $R_T/T\\to0$ whatever the losses are.</div>\n<p>The comparison is with one expert for all rounds. Why not with the best expert of each round? Let a fair coin decide in each round which of two experts errs. Someone who sees the future never errs. You err in half of the rounds on average, whatever you do. So against that rival the regret grows like $\\frac T2$, and nothing can be learned. Against a fixed expert the question is fair, because that expert cannot foresee the coin either.</p>\n<p>The first idea is to follow the expert with the fewest errors so far. Be the opponent, and choose who errs in each round. If A and B are level, the learner follows A.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "online-experts",
+          "params": {
+            "widgetId": "w-leader",
+            "mode": "leader",
+            "title": "Follow the leader",
+            "hint": "click a cell to let that expert err in that round, or use the arrow keys and Enter; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>The trouble is not special to this rule. If your choice can be foreseen, the opponent lets exactly the expert you choose err. With two experts you then lose $T$, and the better one loses at most $\\frac T2$. So <em>every</em> rule without randomness can be forced to a regret of $\\frac T2$.</p>\n<p>The way out is to choose at random. The opponent may know the probabilities, but not the outcome of your coin. From now on, your loss means the expected loss. If you follow expert $i$ with probability $p_{t,i}$, it is $\\sum_ip_{t,i}\\ell_{t,i}$.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "ol-regret",
+          "html": "<div class=\"quiz\" data-concept=\"ol-regret\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "experts",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"experts\">\n<h2>2. Trust that shrinks</h2>\n<p>Before we use randomness, look at an easier case. The experts say $0$ or $1$ each day, and we know that one of them is always right. We do not know which one. How many errors must we make before we have found out?</p>\n<p>Take the vote of all experts without an error so far. This is the <strong>halving</strong> rule. In the figure you choose the outcome of each day. A tie counts as $1$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "online-experts",
+          "params": {
+            "widgetId": "w-halving",
+            "mode": "halving",
+            "title": "Eight experts, one vote",
+            "hint": "click an outcome to change it; an expert who has erred drops out from the next day on; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"note\"><strong>Halving.</strong> If one of $N$ experts is always right, the majority of the experts without an error errs at most $\\log_2N$ times.</div>\n<p>The number of days does not appear. A thousand experts cost at most $9$ errors, a million at most $19$.</p>\n<h3>When nobody is perfect</h3>\n<p>To throw out an expert after one error is too strict if all of them err now and then. So keep all experts, but let trust shrink. Every expert starts with weight $1$, and each error multiplies the weight by $\\frac12$. Follow the side with more weight. This is the <strong>weighted majority</strong> rule of Littlestone and Warmuth.</p>\n<p>Suppose the rule errs $M$ times and the best expert $m$ times. When the rule errs, at least half of the total weight was on the wrong side, and that half is halved. So the total falls to at most $\\frac34$ of what it was. It began at $N$. At the end it is at least the weight of the best expert, $\\left(\\frac12\\right)^m$. Hence</p>\n<p style=\"text-align:center\">$\\left(\\tfrac12\\right)^m\\le N\\left(\\tfrac34\\right)^M,\\qquad\\text{that is,}\\qquad M\\le\\dfrac{m+\\log_2N}{\\log_2\\frac43}\\approx2.41\\,(m+\\log_2N).$</p>\n<p>With a milder penalty the factor $2.41$ comes as close to $2$ as we like, but not below. Take one expert who always says $0$ and one who always says $1$, and an outcome that always contradicts your prediction. You err every time, and the better of the two at most half of the time. To get rid of the factor $2$ we need the coin.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "ol-experts",
+          "html": "<div class=\"quiz\" data-concept=\"ol-experts\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "hedge",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"hedge\">\n<h2>3. Hedge</h2>\n<p>Keep the weights, and use them as probabilities. The rule <strong>Hedge</strong>, also called <em>multiplicative weights</em>, follows expert $i$ with a probability proportional to</p>\n<p style=\"text-align:center\">$w_{t,i}=e^{-\\eta\\,(\\text{loss of expert }i\\text{ before round }t)}.$</p>\n<p>The number $\\eta>0$ is the <strong>learning rate</strong>. It says how quickly trust shrinks. In the figure there are two experts and $10$ rounds, and exactly one of them errs in each round. Again you play the opponent.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "online-experts",
+          "params": {
+            "widgetId": "w-hedge",
+            "mode": "hedge",
+            "title": "Try to hurt a learner who hedges",
+            "hint": "click a cell to let that expert err; change η; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>Too small a rate reacts too late. Too large a rate jumps back and forth. How good is a rate in between, for the worst losses?</p>\n<div class=\"note\"><strong>Regret of Hedge.</strong> For all losses in $[0,1]$, $\\ R_T\\le\\dfrac{\\ln N}{\\eta}+\\dfrac{\\eta T}8.$ With $\\eta=\\sqrt{\\dfrac{8\\ln N}{T}}$ this is $R_T\\le\\sqrt{\\tfrac12\\,T\\ln N}$.</div>\n<p><em>Proof.</em> Let $W_t=\\sum_iw_{t,i}$. We measure $\\ln W_{T+1}$ from two sides, as before.</p>\n<p><em>From below.</em> $W_{T+1}$ is at least the weight of the best expert. If the best expert loses $L^*$ in total, then $\\ln W_{T+1}\\ge-\\eta L^*$. And $\\ln W_1=\\ln N$.</p>\n<p><em>From above.</em> One round changes $W_t$ by the factor $\\sum_ip_{t,i}e^{-\\eta\\ell_{t,i}}$. This is the mean of $e^{-\\eta\\ell}$, where $\\ell$ is the loss of the expert drawn. For a random variable $\\ell$ in $[0,1]$, <strong>Hoeffding's lemma</strong> says that the logarithm of this mean is at most $-\\eta\\,\\mathbb{E}\\ell+\\frac{\\eta^2}8$. And $\\mathbb{E}\\ell$ is your loss in this round. If you lose $L$ in total, then $\\ln W_{T+1}\\le\\ln N-\\eta L+\\frac{\\eta^2T}8$.</p>\n<p>Together: $-\\eta L^*\\le\\ln N-\\eta L+\\frac{\\eta^2T}8$. Divide by $\\eta$. $\\ \\blacksquare$</p>\n<p>So the regret per round tends to $0$ for every sequence of losses, and the number of experts enters only through $\\ln N$. With $1000$ experts and $10{,}000$ rounds you lose at most $186$ more than the best of them, less than $0.02$ per round. If $T$ is not known in advance, a rate that falls like $\\frac1{\\sqrt t}$ costs only a constant factor.</p>\n<h3>Why not better than $\\sqrt T$?</h3>\n<p>Let a fair coin decide who of two experts errs. Then every learner loses $\\frac T2$ on average. But the number of heads is rarely exactly $\\frac T2$, so the better expert loses less: on average about $\\frac T2-\\sqrt{\\frac{T}{2\\pi}}$. So for every learner there are losses with a regret of about $0.4\\sqrt T$ or more. The factor $\\sqrt T$ is the size of pure chance, and no method can remove it.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "ol-hedge",
+          "html": "<div class=\"quiz\" data-concept=\"ol-hedge\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "games",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"games\">\n<h2>4. Learning finds the value of a game</h2>\n<p>A keeper faces a penalty kick. The keeper jumps left or right, the kicker shoots left or right, and the chance of a goal is</p>\n<table class=\"plain\">\n<thead><tr><th></th><th>kicker left</th><th>kicker right</th></tr></thead>\n<tbody><tr><td>keeper left</td><td>$0.4$</td><td>$0.85$</td></tr><tr><td>keeper right</td><td>$0.9$</td><td>$0.6$</td></tr></tbody>\n</table>\n<p>The keeper jumps left with probability $p$. Suppose the kicker knows $p$, though not the jump itself. Which $p$ is best?</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "bandit-curves",
+          "params": {
+            "widgetId": "w-game",
+            "mode": "game",
+            "title": "A keeper whose habits are known",
+            "hint": "drag the yellow point along the higher of the two lines; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>The keeper can hold the kicker to $0.7$ although $p$ is known, and the kicker can secure $0.7$ although the kicker's own habits are known. That these two numbers agree in every game of this kind is von Neumann's <a href=\"./game-theory.html#minimax\">minimax theorem</a>. Let $A(p,q)$ be the mean loss of the first player when the players use the probabilities $p$ and $q$.</p>\n<div class=\"note\"><strong>Minimax theorem (1928).</strong> For a finite game of two players in which one wins what the other loses, $\\ \\displaystyle\\min_p\\max_qA(p,q)=\\max_q\\min_pA(p,q).$</div>\n<p>It is clear that the left side is not smaller: it is no advantage to be the one who is known. For the other direction, let a learner play. We may assume that the entries of the table are in $[0,1]$.</p>\n<p>In round $t$ the first player uses Hedge with the rows as experts, and gets $p_t$. The second player knows $p_t$ and answers with the best column $j_t$. Let $\\bar p$ be the average of the $p_t$, and $\\bar q$ the vector of the fractions of rounds in which each column was used. Then</p>\n<p style=\"text-align:center\">$\\displaystyle\\max_qA(\\bar p,q)\\ \\le\\ \\frac1T\\sum_{t=1}^TA(p_t,j_t)\\ \\le\\ \\min_pA(p,\\bar q)+\\frac{R_T}T\\ \\le\\ \\max_q\\min_pA(p,q)+\\frac{R_T}T.$</p>\n<p>The first step holds because each $j_t$ is the best answer to $p_t$, and one fixed answer to all rounds cannot do better on average. The second step is the definition of regret: the average loss of the best fixed row is $\\min_pA(p,\\bar q)$. Since $\\frac{R_T}T\\to0$, we get $\\min_p\\max_qA\\le\\max_q\\min_pA$. $\\ \\blacksquare$</p>\n<p>The proof also computes. After $T$ rounds, $\\bar p$ is within $\\sqrt{\\frac{\\ln N}{2T}}$ of the best possible guarantee, where $N$ is the number of rows. Only the averages settle down. The $p_t$ themselves may go round in circles for ever.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "ol-games",
+          "html": "<div class=\"quiz\" data-concept=\"ol-games\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "descent",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"descent\">\n<h2>5. Gradient descent without a fixed target</h2>\n<p>Often the choice is not one of $N$ experts but a point: the parameters of a model, or a price. Let $K$ be a closed convex set in $\\mathbb{R}^d$ in which any two points are at distance at most $D$. In round $t$ you choose $x_t\\in K$. Then a convex function $f_t$ becomes visible, and you pay $f_t(x_t)$. The regret compares you with the best fixed point:</p>\n<p style=\"text-align:center\">$\\displaystyle R_T=\\sum_{t=1}^Tf_t(x_t)-\\min_{u\\in K}\\sum_{t=1}^Tf_t(u).$</p>\n<p>The rule is <strong>online gradient descent</strong>. Step against the gradient $g_t=\\nabla f_t(x_t)$, and if you leave $K$, go to the nearest point of $K$:</p>\n<p style=\"text-align:center\">$x_{t+1}=\\Pi_K(x_t-\\eta g_t).$</p>\n<p>Each $f_t$ may be quite different from the one before, so nothing converges. In 2003 Zinkevich showed that the regret is still small. Assume $\\|g_t\\|\\le G$. In the picture $x=x_t$, $\\ y=x-\\eta g$, $\\ x'=x_{t+1}$, and $u$ is any rival in $K$. The proof watches the distance to $u$. The first step is given. Choose the next three yourself.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "proof-scrubber",
+          "params": {
+            "widgetId": "w-descent",
+            "title": "Why gradient descent has small regret",
+            "hint": "step through; in steps 2 to 4, choose each move before it is shown",
+            "viewBox": "30 10 280 172",
+            "steps": [
+              {
+                "title": "Compare with a rival",
+                "body": "A convex function lies above its tangents. So $f_t(u)\\ge f_t(x)+g\\cdot(u-x)$, that is, $f_t(x)-f_t(u)\\le g\\cdot(x-u)$. It is enough to bound the sum of the numbers $g\\cdot(x-u)$.",
+                "svgInner": "<path d=\"M60 40 L170 26 L226 70 L206 134 L96 146 Z\" fill=\"var(--tint-blue)\" stroke=\"var(--blue)\" stroke-width=\"2\"/><text x=\"78\" y=\"62\" font-size=\"14\" font-style=\"italic\">K</text><line x1=\"112\" y1=\"116\" x2=\"194\" y2=\"92\" stroke=\"var(--mute)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><circle cx=\"194\" cy=\"92\" r=\"5\" fill=\"var(--yellow)\"/><text x=\"190\" y=\"111\" font-size=\"14\" font-style=\"italic\">x</text><circle cx=\"112\" cy=\"116\" r=\"5\" fill=\"var(--green)\"/><text x=\"98\" y=\"120\" font-size=\"14\" font-style=\"italic\">u</text><text x=\"170\" y=\"172\" font-size=\"13\" text-anchor=\"middle\">the current point x and a rival u</text>"
+              },
+              {
+                "title": "Take the step",
+                "body": "$\\|y-u\\|^2=\\|x-u\\|^2-2\\eta\\,g\\cdot(x-u)+\\eta^2\\|g\\|^2$. If $g\\cdot(x-u)$ is large, the step brings us much closer to $u$.",
+                "svgInner": "<path d=\"M60 40 L170 26 L226 70 L206 134 L96 146 Z\" fill=\"var(--tint-blue)\" stroke=\"var(--blue)\" stroke-width=\"2\"/><text x=\"78\" y=\"62\" font-size=\"14\" font-style=\"italic\">K</text><line x1=\"194\" y1=\"92\" x2=\"250\" y2=\"50\" stroke=\"var(--pink)\" stroke-width=\"2.5\"/><line x1=\"112\" y1=\"116\" x2=\"194\" y2=\"92\" stroke=\"var(--mute)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"112\" y1=\"116\" x2=\"250\" y2=\"50\" stroke=\"var(--mute)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><circle cx=\"194\" cy=\"92\" r=\"5\" fill=\"var(--yellow)\"/><text x=\"190\" y=\"111\" font-size=\"14\" font-style=\"italic\">x</text><circle cx=\"112\" cy=\"116\" r=\"5\" fill=\"var(--green)\"/><text x=\"98\" y=\"120\" font-size=\"14\" font-style=\"italic\">u</text><circle cx=\"250\" cy=\"50\" r=\"5\" fill=\"var(--pink)\"/><text x=\"259\" y=\"43\" font-size=\"14\" font-style=\"italic\">y</text><text x=\"170\" y=\"172\" font-size=\"13\" text-anchor=\"middle\">y = x − ηg may lie outside K</text>",
+                "ask": {
+                  "prompt": "Let $y=x-\\eta g$. What is $\\|y-u\\|^2$?",
+                  "options": [
+                    "$\\|x-u\\|^2+\\eta^2\\|g\\|^2$",
+                    "$\\|x-u\\|^2-2\\eta\\,g\\cdot(x-u)+\\eta^2\\|g\\|^2$",
+                    "$\\|x-u\\|^2-2\\eta\\,g\\cdot(x-u)$"
+                  ],
+                  "answer": 1,
+                  "why": "Expand the square of $(x-u)-\\eta g$. The mixed term is the one we want to bound, and it appears because $g$ and $x-u$ need not be at right angles."
+                }
+              },
+              {
+                "title": "Return to the set",
+                "body": "$\\|x'-u\\|\\le\\|y-u\\|$. At $x'$ the angle between the directions to $y$ and to $u$ is at least a right angle, because $K$ is convex. So in the triangle $u,x',y$ the side from $u$ to $y$ is the longest.",
+                "svgInner": "<path d=\"M60 40 L170 26 L226 70 L206 134 L96 146 Z\" fill=\"var(--tint-blue)\" stroke=\"var(--blue)\" stroke-width=\"2\"/><text x=\"78\" y=\"62\" font-size=\"14\" font-style=\"italic\">K</text><line x1=\"250\" y1=\"50\" x2=\"231\" y2=\"74\" stroke=\"var(--orange)\" stroke-width=\"2.5\"/><line x1=\"112\" y1=\"116\" x2=\"231\" y2=\"74\" stroke=\"var(--green)\" stroke-width=\"2.5\"/><line x1=\"112\" y1=\"116\" x2=\"250\" y2=\"50\" stroke=\"var(--mute)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><circle cx=\"112\" cy=\"116\" r=\"5\" fill=\"var(--green)\"/><text x=\"98\" y=\"120\" font-size=\"14\" font-style=\"italic\">u</text><circle cx=\"250\" cy=\"50\" r=\"5\" fill=\"var(--pink)\"/><text x=\"259\" y=\"43\" font-size=\"14\" font-style=\"italic\">y</text><circle cx=\"231\" cy=\"74\" r=\"5\" fill=\"var(--orange)\"/><text x=\"235\" y=\"64\" font-size=\"14\" font-style=\"italic\">x′</text><text x=\"170\" y=\"172\" font-size=\"13\" text-anchor=\"middle\">x′ is the point of K nearest to y</text>",
+                "ask": {
+                  "prompt": "Now replace $y$ by the nearest point $x'$ of $K$. The rival $u$ is in $K$. What happens to the distance to $u$?",
+                  "options": [
+                    "it may grow, if $y$ was close to $u$",
+                    "it does not grow",
+                    "it stays the same"
+                  ],
+                  "answer": 1,
+                  "why": "All of $K$, and so $u$, lies on the far side of the line through $x'$ at a right angle to $yx'$. Hence $u$ is at least as close to $x'$ as to $y$."
+                }
+              },
+              {
+                "title": "Add all rounds",
+                "body": "So $g_t\\cdot(x_t-u)\\le\\dfrac{\\|x_t-u\\|^2-\\|x_{t+1}-u\\|^2}{2\\eta}+\\dfrac\\eta2G^2$. In the sum over $t$ the distances cancel in pairs. What remains is at most $\\dfrac{D^2}{2\\eta}+\\dfrac{\\eta G^2T}2$.",
+                "svgInner": "<path d=\"M60 40 L170 26 L226 70 L206 134 L96 146 Z\" fill=\"var(--tint-blue)\" stroke=\"var(--blue)\" stroke-width=\"2\"/><text x=\"78\" y=\"62\" font-size=\"14\" font-style=\"italic\">K</text><line x1=\"112\" y1=\"116\" x2=\"194\" y2=\"92\" stroke=\"var(--mute)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"112\" y1=\"116\" x2=\"231\" y2=\"74\" stroke=\"var(--green)\" stroke-width=\"2.5\"/><circle cx=\"194\" cy=\"92\" r=\"5\" fill=\"var(--yellow)\"/><text x=\"190\" y=\"111\" font-size=\"14\" font-style=\"italic\">x</text><circle cx=\"112\" cy=\"116\" r=\"5\" fill=\"var(--green)\"/><text x=\"98\" y=\"120\" font-size=\"14\" font-style=\"italic\">u</text><circle cx=\"231\" cy=\"74\" r=\"5\" fill=\"var(--orange)\"/><text x=\"235\" y=\"64\" font-size=\"14\" font-style=\"italic\">x′</text><text x=\"170\" y=\"172\" font-size=\"13\" text-anchor=\"middle\">the distances to u before and after the round</text>",
+                "ask": {
+                  "prompt": "Steps 2 and 3 give $g_t\\cdot(x_t-u)\\le\\frac{\\|x_t-u\\|^2-\\|x_{t+1}-u\\|^2}{2\\eta}+\\frac\\eta2\\|g_t\\|^2$. We add this for $t=1,\\dots,T$. What remains of the distances?",
+                  "options": [
+                    "at most $\\frac{T D^2}{2\\eta}$, because each of the $T$ rounds contributes one",
+                    "at most $\\frac{D^2}{2\\eta}$, because all but the first and the last cancel",
+                    "nothing"
+                  ],
+                  "answer": 1,
+                  "why": "Each distance appears once with a plus sign and once with a minus sign, except the first and the last. The last has a minus sign, so we may drop it."
+                }
+              },
+              {
+                "title": "Choose the rate",
+                "body": "The two terms are equal for $\\eta=\\dfrac D{G\\sqrt T}$, and the bound becomes $R_T\\le DG\\sqrt T$.",
+                "svgInner": "<path d=\"M60 40 L170 26 L226 70 L206 134 L96 146 Z\" fill=\"var(--tint-blue)\" stroke=\"var(--blue)\" stroke-width=\"2\"/><text x=\"78\" y=\"62\" font-size=\"14\" font-style=\"italic\">K</text><circle cx=\"194\" cy=\"92\" r=\"5\" fill=\"var(--yellow)\"/><text x=\"190\" y=\"111\" font-size=\"14\" font-style=\"italic\">x</text><circle cx=\"112\" cy=\"116\" r=\"5\" fill=\"var(--green)\"/><text x=\"98\" y=\"120\" font-size=\"14\" font-style=\"italic\">u</text><text x=\"170\" y=\"172\" font-size=\"13\" text-anchor=\"middle\">regret at most DG√T</text>"
+              }
+            ]
+          }
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-descent"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"note\"><strong>Zinkevich's theorem.</strong> With $\\eta=\\dfrac{D}{G\\sqrt T}$, online gradient descent has $R_T\\le DG\\sqrt T$ for all convex $f_t$ with $\\|\\nabla f_t\\|\\le G$ on $K$.</div>\n<p>The dimension $d$ does not appear. If there is no gradient at a corner of $f_t$, a <a href=\"./convex-optimization.html#subgradients\">subgradient</a> will do.</p>\n<h3>Two uses</h3>\n<p><em>Experts again.</em> Let $K$ be the set of probability vectors and $f_t(p)=\\sum_ip_i\\ell_{t,i}$. This is the problem of section 3. Here $D=\\sqrt2$ and $G=\\sqrt N$, and the bound is $\\sqrt{2NT}$. For many experts Hedge is much better, because $\\ln N$ replaces $N$. Hedge is gradient descent too, with another notion of distance. The <a href=\"./convex-optimization.html#stochastic-online\">page on convex optimization</a> explains this under the name mirror descent.</p>\n<p><em>Training on random data.</em> Let $f_t$ be the error on the $t$-th example, drawn independently from a fixed distribution, and let $F$ be the mean of $f_t$. Then online gradient descent is stochastic gradient descent, and the average $\\bar x$ of the points $x_1,\\dots,x_T$ satisfies $\\mathbb{E}F(\\bar x)-\\min_KF\\le\\frac{DG}{\\sqrt T}$. A result about an opponent gives a result about chance for free.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "ol-gradient",
+          "html": "<div class=\"quiz\" data-concept=\"ol-gradient\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "bandits",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"bandits\">\n<h2>6. You see only what you try</h2>\n<p>A doctor has two treatments. After each patient the doctor learns how the treatment given worked, but not how the other one would have worked. So far we saw the losses of all experts after each round. Now we see one number only, for the choice we made.</p>\n<p>This is the <strong>multi-armed bandit</strong>, named after slot machines. There are $K$ arms. Arm $a$ pays random rewards, independent and always from the same distribution, with mean $\\mu_a$. You do not know the means. Let $\\mu^*$ be the largest and $\\Delta_a=\\mu^*-\\mu_a$ the <strong>gap</strong> of arm $a$. We now speak of rewards, not of losses, and measure the regret by the means.</p>\n<div class=\"note\"><strong>Regret of a bandit rule.</strong> If $N_a$ is the number of times arm $a$ is pulled in $n$ rounds, then\n$$R_n=n\\mu^*-\\mathbb{E}\\big[\\text{sum of the rewards}\\big]=\\sum_a\\Delta_a\\,\\mathbb{E}N_a.$$</div>\n<p>So the task is to pull the bad arms rarely. But to know that an arm is bad, you must pull it. This conflict has a name: <em>explore or exploit</em>.</p>\n<p>The simplest plan does one after the other. <strong>Explore, then commit:</strong> pull each arm $m$ times, then pull the arm with the best average for the rest of the time. In the figure there are two arms with gap $\\Delta$, $1000$ pulls in all, and normal rewards with standard deviation $\\frac12$. What is a good $m$?</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "bandit-curves",
+          "params": {
+            "widgetId": "w-commit",
+            "mode": "commit",
+            "title": "How long should you explore?",
+            "hint": "drag the yellow point m on the left; move the gap; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>For two arms the regret is at most</p>\n<p style=\"text-align:center\">$m\\Delta+n\\Delta\\,e^{-m\\Delta^2}.$</p>\n<p>The first term is the price of exploring. The second is the price of a wrong decision, which has probability at most $e^{-m\\Delta^2}$, by the usual <a href=\"./probabilistic-method.html#concentration\">bounds on large deviations</a>. If you know $\\Delta$, take $m$ near $\\frac{\\ln(n\\Delta^2)}{\\Delta^2}$. The regret is then of the order $\\frac{\\ln(n\\Delta^2)}\\Delta$, as long as $n\\Delta^2$ is large. If you do not know $\\Delta$, the best $m$ against the worst gap is of the order $n^{2/3}$, and so is the regret. That is far more than the $\\sqrt n$ we may hope for.</p>\n<p>The weakness is clear. The plan fixes in advance when to stop. It would be better to stop when the data say so.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "ol-bandits",
+          "html": "<div class=\"quiz\" data-concept=\"ol-bandits\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "ucb",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"ucb\">\n<h2>7. Optimism</h2>\n<p>Suppose the rewards are in $[0,1]$. After $t$ pulls, arm $a$ has been pulled $N_a$ times and has the average $\\hat\\mu_a$. The true mean is probably not far from it. By Hoeffding's inequality, $\\mu_a$ exceeds</p>\n<p style=\"text-align:center\">$U_a=\\hat\\mu_a+\\sqrt{\\dfrac{2\\ln t}{N_a}}$</p>\n<p>only with a probability of at most $t^{-4}$, for a fixed number $N_a$. So $U_a$ is an <strong>upper confidence bound</strong>: the best value that is still plausible.</p>\n<p>The rule <strong>UCB</strong> is: <em>pull the arm with the greatest upper bound.</em> There are two reasons why a bound may be great. The arm is good, or we know little about it. In both cases a pull is well spent.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "online-experts",
+          "params": {
+            "widgetId": "w-ucb",
+            "mode": "arms",
+            "title": "Pull the arm with the best prospects",
+            "hint": "click an arm to pull it; blue is its average, yellow the width added to it; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>Why does it work? Suppose for a moment that all averages are within their widths $\\sqrt{2\\ln t/N_a}$ of the true means. If a bad arm $a$ is pulled at time $t$, its bound was at least that of the best arm, and that one is at least $\\mu^*$. So</p>\n<p style=\"text-align:center\">$\\mu_a+2\\sqrt{\\dfrac{2\\ln t}{N_a}}\\ \\ge\\ U_a\\ \\ge\\ \\mu^*,\\qquad\\text{hence}\\qquad N_a\\le\\dfrac{8\\ln t}{\\Delta_a^2}.$</p>\n<p>After that many pulls, arm $a$ is pulled only when one of the averages is outside its width. The probabilities of this add up to a constant.</p>\n<div class=\"note\"><strong>Auer, Cesa-Bianchi and Fischer, 2002.</strong> For rewards in $[0,1]$, UCB has\n$$R_n\\le\\sum_{a:\\,\\Delta_a>0}\\frac{8\\ln n}{\\Delta_a}+\\Big(1+\\frac{\\pi^2}3\\Big)\\sum_a\\Delta_a.$$</div>\n<p>The rule does not know the gaps, and the regret grows only like $\\ln n$. For a fixed $n$ the bound is large if a gap is tiny. But an arm with a tiny gap costs at most $n\\Delta_a$. Using the better of the two for each arm, one finds that the regret is at most of the order $\\sqrt{Kn\\ln n}$ for all gaps.</p>\n<p>Compare a rule that always pulls the arm with the better average, but in a fixed fraction $\\varepsilon$ of the rounds pulls a random arm. With two arms it chooses the worse one in at least $\\frac{\\varepsilon n}2$ rounds, on average. So its regret grows like $n$: it never stops paying for exploration.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "ol-ucb",
+          "html": "<div class=\"quiz\" data-concept=\"ol-ucb\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "lower-bound",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"lower-bound\">\n<h2>8. What no rule can beat</h2>\n<p>Is $\\ln n$ the end of the story? A rule could always pull arm $1$. If arm $1$ is the best, its regret is $0$. To exclude such lucky guesses, ask for a rule that is good for all means: for every choice of the $\\mu_a$ and every $c>0$, its regret is less than $n^c$ for large $n$. Such a rule is called <strong>consistent</strong>.</p>\n<p>Let the rewards be $0$ or $1$, so arm $a$ pays $1$ with probability $\\mu_a$. Recall the <a href=\"./information-theory.html#kl-divergence\">divergence</a> between two such arms,</p>\n<p style=\"text-align:center\">$\\mathrm{kl}(\\mu,\\nu)=\\mu\\ln\\dfrac\\mu\\nu+(1-\\mu)\\ln\\dfrac{1-\\mu}{1-\\nu}.$</p>\n<p>It says how much evidence one reward gives on average, if the truth is $\\mu$, against the claim that it is $\\nu$.</p>\n<div class=\"note\"><strong>Lai and Robbins, 1985.</strong> Let $0\\lt \\mu_a\\lt \\mu^*<1$. For every consistent rule,\n$$\\liminf_{n\\to\\infty}\\frac{\\mathbb{E}N_a}{\\ln n}\\ \\ge\\ \\frac1{\\mathrm{kl}(\\mu_a,\\mu^*)}.$$</div>\n<p><em>The idea.</em> Think of a second world in which arm $a$ is a little better than the best arm, and all other arms are as before. A consistent rule must pull $a$ in that world almost always. So in our world it may neglect $a$ only if it is very sure that it is not in the second world. The chance of a mistake must be about $\\frac1n$. For this it needs evidence of size $\\ln n$, and only pulls of $a$ give any, about $\\mathrm{kl}(\\mu_a,\\mu^*)$ each.</p>\n<p>Since $\\mathrm{kl}(\\mu_a,\\mu^*)\\ge2\\Delta_a^2$, the bound asks for at most $\\frac{\\ln n}{2\\Delta_a^2}$ pulls. The guarantee for UCB was $\\frac{8\\ln n}{\\Delta_a^2}$. There is room between them, and an old rule fills it.</p>\n<h3>Thompson's rule</h3>\n<p>In 1933 Thompson proposed: <em>pull each arm with the probability that it is the best one, given what you have seen.</em> For rewards $0$ and $1$ begin with a uniform prior for each $\\mu_a$. After $s$ ones and $f$ zeros the posterior is the Beta distribution with parameters $1+s$ and $1+f$. Draw one number from the posterior of each arm, and pull the arm with the largest number. That is all.</p>\n<p>In the figure, four rules play $2000$ rounds with two arms. The rewards are normal with standard deviation $\\frac12$. The curves are averages of $200$ simulated runs.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "bandit-curves",
+          "params": {
+            "widgetId": "w-race",
+            "mode": "race",
+            "title": "Four rules, one problem",
+            "hint": "predict first; then change the gap"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>Greedy does well in most runs. In the others, about a quarter of them for $\\Delta=0.2$, it stays with the worse arm for ever, so its mean regret grows like $n$. The regret of the rule that pulls at random with probability $0.1$ grows like $n$ too, with a smaller slope. The curves of UCB and Thompson bend.</p>\n<div class=\"note\"><strong>Kaufmann, Korda and Munos, 2012.</strong> For rewards $0$ and $1$, Thompson's rule with uniform priors reaches the bound of Lai and Robbins: $\\mathbb{E}N_a/\\ln n\\to1/\\mathrm{kl}(\\mu_a,\\mu^*)$ for each arm with $\\mu_a\\lt \\mu^*$, if $0\\lt \\mu_a$ and $\\mu^*<1$ and only one arm is the best.</div>\n<p>There are also versions of UCB with narrower widths, built from $\\mathrm{kl}$, that reach it.</p>\n<p>The bound of Lai and Robbins speaks about one fixed problem and $n\\to\\infty$. If the opponent chooses the means after $n$ is fixed, another bound holds: for every rule there are means for which the regret is at least a constant times $\\sqrt{Kn}$, if $n\\ge K\\ge2$. The gaps are then of the order $\\sqrt{K/n}$, just too small to be seen in $n$ pulls.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "ol-lower-bound",
+          "html": "<div class=\"quiz\" data-concept=\"ol-lower-bound\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "exp3",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"exp3\">\n<h2>9. Bandits with an opponent</h2>\n<p>Now put the two halves of the page together. The losses $\\ell_{t,a}\\in[0,1]$ are fixed in advance by an opponent, as in section 3, but you see only the loss of the arm you pull, as in section 6. The averages of section 7 are of no use here, because an arm that was good yesterday may be bad today.</p>\n<p>We would like to run Hedge. It needs the losses of all arms, and we have one. The trick is to <em>estimate</em> the others. If arm $a$ is pulled with probability $p_a$ and has loss $\\ell_a$, put</p>\n<p style=\"text-align:center\">$\\hat\\ell_a=\\begin{cases}\\ell_a/p_a&\\text{if arm }a\\text{ was pulled,}\\\\0&\\text{if not.}\\end{cases}$</p>\n<p>The figure shows one arm with the true loss $0.6$. The bars are the two possible values of the estimate, with their probabilities.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "bandit-curves",
+          "params": {
+            "widgetId": "w-weigh",
+            "mode": "weigh",
+            "title": "Guess a loss you mostly do not see",
+            "hint": "move p; the dashed green line is the mean of the estimate; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>The estimate is right on average for every arm. It is wild for the arms that are rarely pulled. The rule <strong>Exp3</strong> runs Hedge with $\\hat\\ell$ in place of $\\ell$.</p>\n<div class=\"note\"><strong>Regret of Exp3.</strong> With $\\eta=\\sqrt{\\dfrac{2\\ln K}{nK}}$, for all losses in $[0,1]$ fixed in advance, the expected regret against every arm is at most $\\sqrt{2nK\\ln K}$.</div>\n<p><em>Proof.</em> The estimates can be larger than $1$, so Hoeffding's lemma does not help. Use $e^{-x}\\le1-x+\\frac{x^2}2$ for $x\\ge0$ in its place. The proof of section 3 then gives, for the estimated losses,</p>\n<p style=\"text-align:center\">$\\displaystyle\\text{regret}\\ \\le\\ \\frac{\\ln K}\\eta+\\frac\\eta2\\sum_{t=1}^n\\sum_ap_{t,a}\\,\\hat\\ell_{t,a}^{\\,2}.$</p>\n<p>Take the mean. On the left the estimates become the true losses. On the right, the mean of $\\hat\\ell_{t,a}^{\\,2}$ is $\\ell_{t,a}^2/p_{t,a}$, and the factor $p_{t,a}$ cancels the dangerous denominator. So the inner sum has mean at most $K$, and the bound is $\\frac{\\ln K}\\eta+\\frac{\\eta nK}2$. Choose $\\eta$. $\\ \\blacksquare$</p>\n<p>If you saw all losses, the bound would be $\\sqrt{\\frac12n\\ln K}$. To see one loss out of $K$ costs a factor $2\\sqrt K$ in these bounds. The factor $\\sqrt{\\ln K}$ can be removed by a different choice of weights, but by section 8 the order $\\sqrt{Kn}$ cannot be improved.</p>\n<table class=\"plain\">\n<thead><tr><th>what you see</th><th>who decides</th><th>rule</th><th>regret at most, up to constants</th></tr></thead>\n<tbody>\n<tr><td>all losses</td><td>an opponent</td><td>Hedge</td><td>$\\sqrt{n\\ln K}$</td></tr>\n<tr><td>gradients</td><td>an opponent</td><td>online gradient descent</td><td>$DG\\sqrt n$</td></tr>\n<tr><td>one reward</td><td>chance, fixed means</td><td>UCB, Thompson</td><td>$\\sum_a\\frac{\\ln n}{\\Delta_a}$</td></tr>\n<tr><td>one loss</td><td>an opponent</td><td>Exp3</td><td>$\\sqrt{nK\\ln K}$</td></tr>\n</tbody>\n</table>\n<p>For Thompson's rule the third line is for rewards $0$ and $1$.</p>\n<h3>Where this leads</h3>\n<p>In a bandit problem your choice today does not change the choices you have tomorrow. If it does, because a move leads to a new position, you have a <a href=\"./markov-decision-processes.html#formulation\">Markov decision process</a>, and to learn in one is <a href=\"./reinforcement-learning.html#setup\">reinforcement learning</a>. The conflict between exploring and exploiting is the same there, and optimism and Thompson's rule are used against it as well.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "ol-exp3",
+          "html": "<div class=\"quiz\" data-concept=\"ol-exp3\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    }
+  ]
+}
