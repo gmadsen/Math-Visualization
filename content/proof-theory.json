@@ -1,0 +1,340 @@
+{
+  "topic": "proof-theory",
+  "title": "Proof Theory",
+  "hero": "<section class=\"hero\">\n  <h1>Proof theory: what is inside a proof</h1>\n  <p class=\"sub\">A proof can be an object that we take apart and rebuild. This page builds proofs as trees, removes the lemmas from them, and counts what that costs. The same idea shows why arithmetic does not contradict itself, and names a true statement about numbers that arithmetic cannot prove.</p>\n</section>",
+  "sections": [
+    {
+      "id": "sequents",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"sequents\">\n<h2>1. A proof is a tree</h2>\n<p>A mathematician writes a proof as a text. Can we make the proof itself into an object, like a number or a graph, that we can count, cut and rearrange?</p>\n<p>We begin with a line that says what follows from what. A <strong>sequent</strong> $\\Gamma\\vdash\\Delta$ has a finite list of formulas on each side. It is read like this: <em>if all formulas of $\\Gamma$ are true, then at least one formula of $\\Delta$ is true</em>. The order in the lists does not matter.</p>\n<p>Which sequents need no proof? Those with the same formula on both sides: $p,\\,\\Gamma\\vdash\\Delta,\\,p$. They are the <strong>axioms</strong>. We ask for this only when $p$ is atomic, that is, without connectives. All other sequents are derived by rules. Each connective has one rule for the left side and one for the right. A rule has its <em>premises</em> above the line and its <em>conclusion</em> below.</p>\n<table class=\"plain\">\n<thead><tr><th></th><th>on the left</th><th>on the right</th></tr></thead>\n<tbody>\n<tr><td>$\\to$</td><td>$\\dfrac{\\Gamma\\vdash\\Delta,A\\qquad B,\\Gamma\\vdash\\Delta}{A\\to B,\\,\\Gamma\\vdash\\Delta}$</td><td>$\\dfrac{A,\\Gamma\\vdash\\Delta,B}{\\Gamma\\vdash\\Delta,\\,A\\to B}$</td></tr>\n<tr><td>$\\land$</td><td>$\\dfrac{A,B,\\Gamma\\vdash\\Delta}{A\\land B,\\,\\Gamma\\vdash\\Delta}$</td><td>$\\dfrac{\\Gamma\\vdash\\Delta,A\\qquad \\Gamma\\vdash\\Delta,B}{\\Gamma\\vdash\\Delta,\\,A\\land B}$</td></tr>\n<tr><td>$\\lor$</td><td>$\\dfrac{A,\\Gamma\\vdash\\Delta\\qquad B,\\Gamma\\vdash\\Delta}{A\\lor B,\\,\\Gamma\\vdash\\Delta}$</td><td>$\\dfrac{\\Gamma\\vdash\\Delta,A,B}{\\Gamma\\vdash\\Delta,\\,A\\lor B}$</td></tr>\n<tr><td>$\\neg$</td><td>$\\dfrac{\\Gamma\\vdash\\Delta,A}{\\neg A,\\,\\Gamma\\vdash\\Delta}$</td><td>$\\dfrac{A,\\Gamma\\vdash\\Delta}{\\Gamma\\vdash\\Delta,\\,\\neg A}$</td></tr>\n</tbody>\n</table>\n<p>A <strong>derivation</strong> is a tree. At its root, at the bottom, stands the sequent we prove. Each step goes from the conclusion of a rule up to its premises. Every branch ends in an axiom.</p>\n<p>In the figure you build derivations from the bottom up. Press a formula to put the premises of its rule above it. A branch with the same letter on both sides closes by itself.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "proof-cells",
+          "params": {
+            "widgetId": "w-prove",
+            "mode": "prove",
+            "title": "Take a sequent apart",
+            "hint": "press a yellow formula to use its rule; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>Look at a rule again and compare the two sides of the line. In each case of truth values, the conclusion is true exactly when all premises are true. So the rules go wrong in neither direction: a derivation proves something true, and by going up we lose nothing.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./first-order-logic-and-completeness.html#deduction\">Deduction: proof systems and soundness</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./proof-theory.html#search\">Proof Theory</a> · Proof search with sequents</div>\n    <div><a href=\"./proof-theory.html#cut\">Proof Theory</a> · The cut rule</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "pt-sequent",
+          "html": "<div class=\"quiz\" data-concept=\"pt-sequent\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "search",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"search\">\n<h2>2. A search that always ends</h2>\n<p>In the figure you never had to be clever. You could choose a bad order and get a longer tree, but could you get stuck although the claim was true?</p>\n<p>No. Each step removes one connective, and the premises have fewer connectives than the conclusion. So the search ends after finitely many steps, in whatever order. Then every branch has only letters. There are two cases.</p>\n<ul>\n<li>All branches are closed. Then the tree is a derivation.</li>\n<li>A branch is open: no letter stands on both sides. Make all letters on its left true and all others false. In this case the sequent at the top of the branch is false, and so is every sequent below it, down to the root.</li>\n</ul>\n<div class=\"note\"><strong>Completeness for propositional logic.</strong> A sequent without quantifiers has a derivation by these rules exactly when it is true in every case.</div>\n<p>So one search gives a proof or a counterexample. It can be long. Each rule with two premises can double the number of branches. Is there a system in which every true sequent has a proof whose length is at most a polynomial in its own? This is open. Cook and Reckhow showed that such a system exists exactly if $\\mathsf{NP}$ is closed under complements, a neighbour of the question <a href=\"./complexity-theory.html#p-np\">$\\mathsf P$ against $\\mathsf{NP}$</a>.</p>\n<h3>With quantifiers the search may not end</h3>\n<p>For $\\forall$ there are two more rules. $A(t)$ is the formula $A$ with the term $t$ put for $x$.</p>\n<p style=\"text-align:center\">$\\dfrac{A(t),\\,\\forall x\\,A(x),\\,\\Gamma\\vdash\\Delta}{\\forall x\\,A(x),\\,\\Gamma\\vdash\\Delta}\\qquad\\qquad\\dfrac{\\Gamma\\vdash\\Delta,\\,A(a)}{\\Gamma\\vdash\\Delta,\\,\\forall x\\,A(x)}\\ \\ (a\\text{ new})$</p>\n<p>On the right, $a$ is a variable that occurs nowhere else in the conclusion: what we prove about it holds for everything. On the left we may choose <em>any</em> term $t$. The formula $\\forall x\\,A(x)$ stays in the premise, because we may need it again for another $t$. The rules for $\\exists$ are the same with the sides exchanged.</p>\n<p>So here the premise is not simpler than the conclusion. If we try all terms in turn, we find a derivation whenever there is one. This is <a href=\"./first-order-logic-and-completeness.html#completeness\">Gödel's completeness theorem</a> again. If there is none, the search may go on for ever. No other method can always decide the question, as Church and Turing showed in 1936. See <a href=\"./computability-and-decidability.html#reductions\">undecidable problems</a>.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./first-order-logic-and-completeness.html#completeness\">Gödel's completeness theorem</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "pt-search",
+          "html": "<div class=\"quiz\" data-concept=\"pt-search\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"cut\">\n<h2>3. Lemmas</h2>\n<p>Something is missing in our rules. Nobody writes a longer proof without lemmas. We prove $A$ once, and then we use it.</p>\n<div class=\"note\"><strong>The cut rule.</strong>\n$$\\dfrac{\\Gamma\\vdash\\Delta,\\,A\\qquad A,\\,\\Gamma\\vdash\\Delta}{\\Gamma\\vdash\\Delta}$$\nOn the left $A$ is proved, on the right it is used. In the conclusion it is gone. $A$ is called the <strong>cut formula</strong>.</div>\n<p>The rule is sound: if $A$ is true, use the right premise, and otherwise the left one. But it is unlike all others. Try to go from the conclusion up to the premises. Which formula is $A$? The conclusion does not say. A lemma has to be invented.</p>\n<p>All other rules only take apart what is already there. This gives the first reason to like derivations without cut.</p>\n<div class=\"note\"><strong>The subformula property.</strong> In a derivation without cut, every formula is a part of a formula of the last sequent, possibly with other terms put for its variables.</div>\n<p>A proof without cut of a theorem about addition does not mention anything but addition. It makes no detour through other ideas.</p>\n<h3>Why logic does not contradict itself</h3>\n<p>If logic proved both $A$ and $\\neg A$, then from $\\vdash A$ and $\\vdash\\neg A$ we could derive the empty sequent $\\vdash$, with nothing on either side. It says that something out of nothing is true, so it is false.</p>\n<p>Can $\\vdash$ have a derivation without cut? Look at the last step. The conclusion of each rule except cut contains at least one formula, the one that the rule has built. An axiom contains formulas too. So the answer is no, and we have not talked about truth at all. We have only looked at the shape of the rules.</p>\n<p>What about derivations with cuts? For them the argument says nothing. Everything would be settled if we could remove the cuts.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "pt-cut",
+          "html": "<div class=\"quiz\" data-concept=\"pt-cut\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./proof-theory.html#elimination\">Proof Theory</a> · Cut elimination</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "elimination",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"elimination\">\n<h2>4. Lemmas can be removed</h2>\n<div class=\"note\"><strong>Cut elimination</strong> (Gentzen, 1935). If a sequent has a derivation with cuts, it has one without cuts. There is a procedure that turns the first into the second.</div>\n<p>This theorem is the centre of the subject. Gentzen called it the <em>Hauptsatz</em>, the main theorem.</p>\n<p>How does one remove a lemma $A$? Look at the two derivations above the cut. If the last rule on one side did not touch $A$, the cut can be moved up past that rule. There it stands nearer to the axioms. If a premise is an axiom, the cut disappears, or it moves up on the other side. The interesting case is left: on both sides the last rule has built the cut formula. Here is this case for $A\\to B$. The first step is given. Choose the others yourself.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "proof-scrubber",
+          "params": {
+            "widgetId": "w-reduce",
+            "title": "A cut on an implication",
+            "hint": "step through; in steps 2 to 5, choose each move before it is shown",
+            "viewBox": "0 6 420 112",
+            "steps": [
+              {
+                "title": "The cut",
+                "body": "The left side proves $A\\to B$, the right side uses it. We want a derivation of $\\Gamma\\vdash\\Delta$ without this cut.",
+                "svgInner": "<text x=\"110\" y=\"80\" font-size=\"14\" text-anchor=\"middle\">Γ ⊢ Δ, A → B</text><text x=\"280\" y=\"80\" font-size=\"14\" text-anchor=\"middle\">A → B, Γ ⊢ Δ</text><line x1=\"55\" y1=\"90\" x2=\"335\" y2=\"90\" stroke=\"var(--mute)\" stroke-width=\"1.4\"/><text x=\"340\" y=\"94\" font-size=\"12\" fill=\"var(--mute)\">cut A → B</text><text x=\"195\" y=\"108\" font-size=\"14\" text-anchor=\"middle\">Γ ⊢ Δ</text>"
+              },
+              {
+                "title": "One line higher",
+                "body": "$A\\to B$ was built on both sides. So we have derivations of the three sequents at the top.",
+                "svgInner": "<text x=\"80\" y=\"30\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">A, Γ ⊢ Δ, B</text><text x=\"230\" y=\"30\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))\">Γ ⊢ Δ, A</text><text x=\"330\" y=\"30\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">B, Γ ⊢ Δ</text><line x1=\"25\" y1=\"40\" x2=\"135\" y2=\"40\" stroke=\"var(--mute)\" stroke-width=\"1.4\"/><text x=\"140\" y=\"44\" font-size=\"12\" fill=\"var(--mute)\">→R</text><line x1=\"195\" y1=\"40\" x2=\"365\" y2=\"40\" stroke=\"var(--mute)\" stroke-width=\"1.4\"/><text x=\"370\" y=\"44\" font-size=\"12\" fill=\"var(--mute)\">→L</text><text x=\"80\" y=\"58\" font-size=\"14\" text-anchor=\"middle\">Γ ⊢ Δ, A → B</text><text x=\"280\" y=\"58\" font-size=\"14\" text-anchor=\"middle\">A → B, Γ ⊢ Δ</text><line x1=\"45\" y1=\"68\" x2=\"345\" y2=\"68\" stroke=\"var(--mute)\" stroke-width=\"1.4\"/><text x=\"350\" y=\"72\" font-size=\"12\" fill=\"var(--mute)\">cut A → B</text><text x=\"195\" y=\"86\" font-size=\"14\" text-anchor=\"middle\">Γ ⊢ Δ</text>",
+                "ask": {
+                  "prompt": "On the left, the last rule was the rule for $\\to$ on the right side of the sequent. What stands above it?",
+                  "options": [
+                    "$A,\\,\\Gamma\\vdash\\Delta,\\,B$",
+                    "$\\Gamma\\vdash\\Delta,\\,A$ and $B,\\,\\Gamma\\vdash\\Delta$",
+                    "$\\Gamma\\vdash\\Delta,\\,B$"
+                  ],
+                  "answer": 0,
+                  "why": "To prove $A\\to B$, assume $A$ and prove $B$."
+                }
+              },
+              {
+                "title": "What to use instead",
+                "body": "We never need $A\\to B$ itself. The three sequents at the top know everything about $A$ and $B$.",
+                "svgInner": "<text x=\"80\" y=\"30\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">A, Γ ⊢ Δ, B</text><text x=\"230\" y=\"30\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))\">Γ ⊢ Δ, A</text><text x=\"330\" y=\"30\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">B, Γ ⊢ Δ</text><line x1=\"25\" y1=\"40\" x2=\"135\" y2=\"40\" stroke=\"var(--mute)\" stroke-width=\"1.4\"/><text x=\"140\" y=\"44\" font-size=\"12\" fill=\"var(--mute)\">→R</text><line x1=\"195\" y1=\"40\" x2=\"365\" y2=\"40\" stroke=\"var(--mute)\" stroke-width=\"1.4\"/><text x=\"370\" y=\"44\" font-size=\"12\" fill=\"var(--mute)\">→L</text><text x=\"80\" y=\"58\" font-size=\"14\" text-anchor=\"middle\">Γ ⊢ Δ, A → B</text><text x=\"280\" y=\"58\" font-size=\"14\" text-anchor=\"middle\">A → B, Γ ⊢ Δ</text><line x1=\"45\" y1=\"68\" x2=\"345\" y2=\"68\" stroke=\"var(--mute)\" stroke-width=\"1.4\"/><text x=\"350\" y=\"72\" font-size=\"12\" fill=\"var(--mute)\">cut A → B</text><text x=\"195\" y=\"86\" font-size=\"14\" text-anchor=\"middle\">Γ ⊢ Δ</text>",
+                "ask": {
+                  "prompt": "What can take the place of the cut on $A\\to B$?",
+                  "options": [
+                    "a cut on $\\neg A\\lor B$",
+                    "no cut at all",
+                    "a cut on $A$ and a cut on $B$"
+                  ],
+                  "answer": 2,
+                  "why": "The right side has proved $A$ and has used $B$. The left side gets from $A$ to $B$. The first option is no progress, because the new formula is not simpler."
+                }
+              },
+              {
+                "title": "The first new cut",
+                "body": "Add $B$ on the right side everywhere in the derivation of $\\Gamma\\vdash\\Delta,A$. This does no harm. Then a cut on $A$ gives $\\Gamma\\vdash\\Delta,\\,B$.",
+                "svgInner": "<text x=\"80\" y=\"30\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))\">Γ ⊢ Δ, B, A</text><text x=\"210\" y=\"30\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">A, Γ ⊢ Δ, B</text><line x1=\"40\" y1=\"40\" x2=\"250\" y2=\"40\" stroke=\"var(--mute)\" stroke-width=\"1.4\"/><text x=\"255\" y=\"44\" font-size=\"12\" fill=\"var(--mute)\">cut A</text><text x=\"145\" y=\"58\" font-size=\"14\" text-anchor=\"middle\">Γ ⊢ Δ, B</text><text x=\"330\" y=\"58\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">B, Γ ⊢ Δ</text>",
+                "ask": {
+                  "prompt": "After the cut on $A$ we have $\\Gamma\\vdash\\Delta,\\,B$. With which sequent do we make the second cut?",
+                  "options": [
+                    "$\\Gamma\\vdash\\Delta,\\,A$",
+                    "$B,\\,\\Gamma\\vdash\\Delta$",
+                    "$A\\to B,\\,\\Gamma\\vdash\\Delta$"
+                  ],
+                  "answer": 1,
+                  "why": "The formula $B$ is now proved. This sequent uses it."
+                }
+              },
+              {
+                "title": "Both cuts",
+                "body": "One cut has become two. $A$ and $B$ both have fewer connectives than $A\\to B$. $\\ \\blacksquare$",
+                "svgInner": "<text x=\"80\" y=\"30\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))\">Γ ⊢ Δ, B, A</text><text x=\"210\" y=\"30\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">A, Γ ⊢ Δ, B</text><line x1=\"40\" y1=\"40\" x2=\"250\" y2=\"40\" stroke=\"var(--mute)\" stroke-width=\"1.4\"/><text x=\"255\" y=\"44\" font-size=\"12\" fill=\"var(--mute)\">cut A</text><text x=\"145\" y=\"58\" font-size=\"14\" text-anchor=\"middle\">Γ ⊢ Δ, B</text><text x=\"330\" y=\"58\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">B, Γ ⊢ Δ</text><line x1=\"95\" y1=\"68\" x2=\"375\" y2=\"68\" stroke=\"var(--mute)\" stroke-width=\"1.4\"/><text x=\"380\" y=\"72\" font-size=\"12\" fill=\"var(--mute)\">cut B</text><text x=\"235\" y=\"86\" font-size=\"14\" text-anchor=\"middle\">Γ ⊢ Δ</text>",
+                "ask": {
+                  "prompt": "Now there are two cuts where there was one. Why is this progress?",
+                  "options": [
+                    "The derivation has become shorter.",
+                    "The new cut formulas are simpler.",
+                    "The new cuts stand nearer to the axioms."
+                  ],
+                  "answer": 1,
+                  "why": "At the end there are only cuts on letters, and these can be moved up until they disappear."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-reduce"
+        },
+        {
+          "type": "raw",
+          "html": "<p>Why does the whole procedure end? Take a cut whose formula has the most connectives and quantifiers, with no other such cut above it. Move it up until it disappears or is replaced by simpler ones. Then there is one cut less of the greatest kind. Repeat this until no cut of this kind is left, and go on with the next kind.</p>\n<h3>Something is copied</h3>\n<p>For $\\forall$ a new thing happens. A lemma $\\forall x\\,A(x)$ can be used several times, for different terms $t_1$, $t_2$ and so on. Without the lemma we have to prove $A(t_1)$, $A(t_2)$, … each for itself. For this we take the proof of the lemma, put $t_1$ for the variable, and then once more with $t_2$. So the proof of the lemma is written down as many times as it was used. This is where the price of the theorem comes from.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "pt-elimination",
+          "html": "<div class=\"quiz\" data-concept=\"pt-elimination\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./proof-theory.html#programs\">Proof Theory</a> · Detours in proofs as computation</div>\n    <div><a href=\"./proof-theory.html#arithmetic\">Proof Theory</a> · Gentzen's consistency proof</div>\n    <div><a href=\"./proof-theory.html#herbrand\">Proof Theory</a> · Herbrand's theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "herbrand",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"herbrand\">\n<h2>5. Which one is it?</h2>\n<p>Suppose we have proved $\\exists x\\,A(x)$. Do we know an $x$? A proof with lemmas may keep silent about it. A proof without cuts cannot.</p>\n<div class=\"note\"><strong>Herbrand's theorem</strong> (1930). Let $A$ be a formula without quantifiers. If $\\exists x\\,A(x)$ is provable in pure logic, then there are finitely many terms $t_1,\\dots,t_n$ such that\n$$A(t_1)\\lor A(t_2)\\lor\\dots\\lor A(t_n)$$\nis true for every choice of truth values of its atomic parts.</div>\n<p>To see this, take a derivation of $\\vdash\\exists x\\,A(x)$ without cuts. The only rule for a quantifier in it is the one for $\\exists$ on the right, and each use of it names a term. Collect these terms. If you erase the quantified formula everywhere, the derivation proves the sequent $\\vdash A(t_1),\\dots,A(t_n)$.</p>\n<h3>One term may not be enough</h3>\n<p>Take the formula $\\exists x\\,\\big(P(x)\\to P(f(x))\\big)$. For which $x$ is it true? Let $c$ be any object.</p>\n<ul>\n<li>If $P(f(c))$ is true, then $x=c$ will do.</li>\n<li>If $P(f(c))$ is false, then $x=f(c)$ will do, because an implication with a false first part is true.</li>\n</ul>\n<p>So the formula is always true, and the two terms $c$ and $f(c)$ are enough:</p>\n<p style=\"text-align:center\">$\\big(P(c)\\to P(f(c))\\big)\\lor\\big(P(f(c))\\to P(f(f(c)))\\big).$</p>\n<p>No single term is enough. For any term $t$ there is a world in which $P(t)$ is true and $P(f(t))$ is false. A proof in <a href=\"./first-order-logic-and-completeness.html#deduction\">classical logic</a> can narrow $x$ down to a list without telling us which entry is right.</p>\n<p>The theorem works for assumptions too. If $\\forall x\\,A(x)$ proves $B$, and $A$ and $B$ have no quantifiers inside, then finitely many cases $A(t_1),\\dots,A(t_n)$ already prove $B$. We will need this at once.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./first-order-logic-and-completeness.html#semantics\">Tarski semantics and structures</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./proof-theory.html#growth\">Proof Theory</a> · The length of proofs without cuts</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "pt-herbrand",
+          "html": "<div class=\"quiz\" data-concept=\"pt-herbrand\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "growth",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"growth\">\n<h2>6. The price</h2>\n<p>How much longer does a proof become without its lemmas? Here is an example that we can count. We are given $P(0)$ and the step $\\forall x\\,\\big(P(x)\\to P(x+1)\\big)$. We want to prove $P(16)$.</p>\n<p>One way is to use the step $16$ times. Another way uses lemmas. First show that one can go two steps at once, $\\forall x\\,\\big(P(x)\\to P(x+2)\\big)$. Use this lemma twice to go four steps, use that one twice to go eight, and that one twice to go sixteen. In the figure a box $+8$ stands for a proof that one can go eight steps. It is made of the two boxes above it. A dashed box says \"the same lemma once more\", so nothing has to be written there.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "proof-cells",
+          "params": {
+            "widgetId": "w-copies",
+            "mode": "copies",
+            "title": "Live without lemmas",
+            "hint": "press a yellow lemma to remove its cut; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>With $n$ lemmas we reach $P(2^{n+1})$, and the proof grows only in proportion to $n$. And without cuts?</p>\n<div class=\"note\"><strong>Claim.</strong> Every derivation without cuts of $P(N)$ from $P(0)$ and $\\forall x\\,\\big(P(x)\\to P(x+1)\\big)$ uses the step for each of $x=0,1,\\dots,N-1$.</div>\n<p>Suppose the step is not used for $x=k$, where $k\\lt N$. Let $P$ be true for the numbers $0,\\dots,k$ and false for all larger ones. Then $P(0)$ is true. All steps that were used are true, because the only false one is the step from $k$ to $k+1$. But $P(N)$ is false. So the cases that were used do not prove $P(N)$, against Herbrand's theorem. $\\ \\blacksquare$</p>\n<p>So $n$ lemmas take the place of $2^{n+1}$ single steps. For $100$ lemmas the proof without cuts could not be written on all the paper of the world.</p>\n<h3>Much worse</h3>\n<p>Our lemmas are about numbers. A lemma can also be about properties: \"if a property passes from $x$ to $x+k$ for all $x$, then …\". With lemmas nested in this way, the length can become a <em>tower</em></p>\n<p style=\"text-align:center\">$2,\\quad 2^2=4,\\quad 2^{2^2}=16,\\quad 2^{2^{2^2}}=65536,\\quad\\dots$</p>\n<p>Statman and Orevkov found such examples in 1979: a sequence of theorems whose proofs with lemmas stay short, while the shortest proofs without cuts grow faster than any tower of a fixed height. The procedure of section 4 gives an upper bound of the same kind. The height of the tower is about the depth of the most complicated lemma.</p>\n<p>So lemmas are not needed in principle, and in practice nothing works without them.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "pt-growth",
+          "html": "<div class=\"quiz\" data-concept=\"pt-growth\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "programs",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"programs\">\n<h2>7. Removing detours is computing</h2>\n<p>Gentzen's second system is closer to how we argue. In <strong>natural deduction</strong> each connective has a rule to <em>introduce</em> it and a rule to <em>use</em> it. To prove $A\\to B$, assume $A$ and prove $B$. To use $A\\to B$, prove $A$ and conclude $B$.</p>\n<p>A <strong>detour</strong> introduces something and uses it immediately. We prove $A\\to B$ from an assumption $A$, then we prove $A$, and conclude $B$. Shorter: take the proof of $B$ and put the proof of $A$ in every place where the assumption was used.</p>\n<p>Anybody who writes programs has seen this. Read a proof of $A\\to B$ as a function that turns a proof of $A$ into a proof of $B$:</p>\n<table class=\"plain\">\n<thead><tr><th>logic</th><th>programs</th></tr></thead>\n<tbody>\n<tr><td>formula</td><td>type</td></tr>\n<tr><td>proof of $A\\to B$</td><td>function from $A$ to $B$</td></tr>\n<tr><td>proof of $A\\land B$</td><td>pair</td></tr>\n<tr><td>proof of $A\\lor B$</td><td>a value with a mark that says \"left\" or \"right\"</td></tr>\n<tr><td>detour</td><td>function applied to an argument, $(\\lambda x.\\,b)\\,a$</td></tr>\n<tr><td>removal of the detour</td><td>one step of running it, $b[a/x]$</td></tr>\n<tr><td>proof without detours</td><td>a value: nothing is left to run</td></tr>\n</tbody>\n</table>\n<p>If $x$ occurs three times in $b$, then $a$ is copied three times. This is the copying of section 6. This correspondence, named after Curry and Howard, is the starting point of <a href=\"./type-theory-and-hott.html#pi-sigma\">type theory</a>.</p>\n<h3>One formula on the right</h3>\n<p>The proofs of this table belong to <strong>intuitionistic</strong> logic. In sequents it is described by one restriction: at most one formula stands on the right side. The rule for $\\lor$ on the right then has to choose: from $\\Gamma\\vdash A$ or from $\\Gamma\\vdash B$ derive $\\Gamma\\vdash A\\lor B$. Cuts can be removed here too, and this has a strong consequence.</p>\n<div class=\"note\"><strong>The disjunction property.</strong> If $A\\lor B$ is provable in intuitionistic logic without assumptions, then $A$ or $B$ is provable.</div>\n<p>Look at the last rule of a derivation of $\\vdash A\\lor B$ without cuts. There is nothing on the left. So the rule was the one for $\\lor$ on the right, and it has chosen a side.</p>\n<p>In particular $p\\lor\\neg p$ is not provable, since neither $p$ nor $\\neg p$ is. Peirce's law $((p\\to q)\\to p)\\to p$ from section 1 is not provable either: its proof needed two formulas on the right. Classical logic can say \"one of the two\" without knowing which one.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./type-theory-and-hott.html#judgments\">Judgments and contexts</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "pt-programs",
+          "html": "<div class=\"quiz\" data-concept=\"pt-programs\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "arithmetic",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"arithmetic\">\n<h2>8. Counting beyond the numbers</h2>\n<p>In pure logic we now know that no contradiction can be derived. What about mathematics? The first test is <strong>Peano arithmetic</strong>, $\\mathsf{PA}$: the usual rules for $0$, $+1$, $+$ and $\\cdot$, together with induction for every formula $A$,</p>\n<p style=\"text-align:center\">$A(0)\\land\\forall x\\,\\big(A(x)\\to A(x+1)\\big)\\ \\to\\ \\forall x\\,A(x).$</p>\n<p>Now a cut can stand on an induction, and it cannot be moved past it. For a single number, induction can be unfolded: $A(3)$ follows from $A(0)$ and three steps. For all numbers together, the unfolding never ends.</p>\n<p>The way out is to let it be infinite. Replace the rule for $\\forall$ on the right by one with infinitely many premises:</p>\n<p style=\"text-align:center\">$\\dfrac{\\Gamma\\vdash\\Delta,A(0)\\qquad\\Gamma\\vdash\\Delta,A(1)\\qquad\\Gamma\\vdash\\Delta,A(2)\\qquad\\cdots}{\\Gamma\\vdash\\Delta,\\,\\forall x\\,A(x)}$</p>\n<p>With this rule induction is derivable, and the cuts can be removed again. The derivations are now infinite trees in which every branch is finite. How tall is such a tree? A number is not enough, but an <a href=\"./zfc-and-ordinals.html#ordinals\">ordinal</a> is.</p>\n<p>The bound that matters is $\\varepsilon_0=\\sup\\{\\omega,\\ \\omega^\\omega,\\ \\omega^{\\omega^\\omega},\\ \\dots\\}$.</p>\n<ul>\n<li>Every proof in $\\mathsf{PA}$ becomes a tree whose height is below $\\varepsilon_0$. The number of connectives and quantifiers in its cut formulas is bounded.</li>\n<li>To remove all cuts of the most complicated kind, the height grows from $\\alpha$ to at most $\\omega^\\alpha$. If $\\alpha\\lt \\varepsilon_0$, then $\\omega^\\alpha\\lt \\varepsilon_0$ too.</li>\n<li>After finitely many rounds there is no cut left, and the height is still below $\\varepsilon_0$.</li>\n</ul>\n<p>A derivation of $0=1$ without cuts does not exist, for the same reason as in section 3. So $\\mathsf{PA}$ does not contradict itself.</p>\n<div class=\"note\"><strong>Gentzen's theorem</strong> (1936). $\\mathsf{PA}$ is consistent. Apart from elementary finite reasoning, the proof uses one principle: there is no infinite descending sequence of ordinals below $\\varepsilon_0$.</div>\n<h3>A game with the same reason</h3>\n<p>Why does a process end that makes copies all the time? The <strong>hydra</strong> of Kirby and Paris shows it. A hydra is a tree. You cut off one head. If this is your cut number $n$ and the head was on a neck, then what is left of this neck grows back in $n$ more copies. A head that sits on the body itself does not grow back.</p>\n<p>Give a neck with $k$ heads the value $\\omega^k$, a head on the body the value $1$, and add up, the largest first.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "proof-cells",
+          "params": {
+            "widgetId": "w-hydra",
+            "mode": "hydra",
+            "title": "Cut heads off a hydra",
+            "hint": "press a head to cut it off; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>For $k\\ge1$ a cut replaces $\\omega^k$ by $\\omega^{k-1}\\cdot(n+1)$, which is smaller, however large $n$ is. The number of heads can grow, but the ordinal falls. And ordinals cannot fall for ever.</p>\n<p>In larger hydras, necks grow out of necks. Then exponents have exponents, $\\omega^{\\omega^{\\omega+1}}$ for example, and every ordinal below $\\varepsilon_0$ belongs to some hydra. Removing cuts in arithmetic is a game of this kind.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./zfc-and-ordinals.html#ordinal-arith\">Ordinal arithmetic</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./proof-theory.html#limits\">Proof Theory</a> · Goodstein's theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "pt-arithmetic",
+          "html": "<div class=\"quiz\" data-concept=\"pt-arithmetic\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"limits\">\n<h2>9. What arithmetic cannot see</h2>\n<p>Gödel's second <a href=\"./computability-and-decidability.html#godel\">incompleteness theorem</a> says: if $\\mathsf{PA}$ is consistent, it cannot prove that it is. Gentzen proved the consistency. So his proof must use something that $\\mathsf{PA}$ does not have.</p>\n<p>There is only one candidate. The finite reasoning can be done in $\\mathsf{PA}$. Therefore $\\mathsf{PA}$ cannot prove that descending sequences below $\\varepsilon_0$ end. This bound is sharp: for each single ordinal $\\alpha\\lt \\varepsilon_0$, $\\mathsf{PA}$ does prove induction up to $\\alpha$ (Gentzen, 1943). In this sense $\\varepsilon_0$ measures the strength of arithmetic.</p>\n<h3>A statement about numbers only</h3>\n<p>Is this only a matter of strange ordinals? Take a number and write it in base $2$, the exponents too, and the exponents of the exponents. For example $4=2^2$. Now repeat: replace each $2$ by $3$ and subtract $1$; write the result in base $3$ in the same way, replace each $3$ by $4$ and subtract $1$; and so on. This is the <strong>Goodstein sequence</strong> of the number. If we begin with $3$:</p>\n<table class=\"plain\">\n<thead><tr><th>base</th><th>number</th><th>written in this base</th><th>base replaced by $\\omega$</th></tr></thead>\n<tbody>\n<tr><td>$2$</td><td>$3$</td><td>$2+1$</td><td>$\\omega+1$</td></tr>\n<tr><td>$3$</td><td>$3$</td><td>$3$</td><td>$\\omega$</td></tr>\n<tr><td>$4$</td><td>$3$</td><td>$3$</td><td>$3$</td></tr>\n<tr><td>$5$</td><td>$2$</td><td>$2$</td><td>$2$</td></tr>\n<tr><td>$6$</td><td>$1$</td><td>$1$</td><td>$1$</td></tr>\n<tr><td>$7$</td><td>$0$</td><td>$0$</td><td>$0$</td></tr>\n</tbody>\n</table>\n<p>If we begin with $4$, the numbers are $4,\\,26,\\,41,\\,60,\\,83,\\,109,\\dots$ They grow for a very long time.</p>\n<div class=\"note\"><strong>Goodstein's theorem</strong> (1944). Every Goodstein sequence reaches $0$.</div>\n<p>The last column of the table is the proof. A change of the base does not change the ordinal. Subtracting $1$ makes it smaller. So the sequence of ordinals falls, and it must end. For the start $4$ the number of steps has more than $100$ million digits.</p>\n<div class=\"note\"><strong>Kirby and Paris</strong> (1982). $\\mathsf{PA}$ cannot prove Goodstein's theorem. It also cannot prove that every battle with every hydra ends.</div>\n<p>For each single start, $\\mathsf{PA}$ can prove that the sequence ends: one can write down all its steps. What it cannot prove is the statement for all starts together. The small hydra of section 8 is no difficulty for $\\mathsf{PA}$ either. Its ordinals are at most $\\omega^2$, far below $\\varepsilon_0$.</p>\n<p>So proof theory turns a question about proofs into a question about size. Other theories have other ordinals, and the ordinal says which processes the theory can see to their end.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./computability-and-decidability.html#godel\">Gödel incompleteness — computability lens</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "pt-limits",
+          "html": "<div class=\"quiz\" data-concept=\"pt-limits\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    }
+  ]
+}

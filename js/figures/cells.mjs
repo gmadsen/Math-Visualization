@@ -2,7 +2,7 @@
 // ABOUTME: Reset, the readout and the goals (MVTeach). The figure's scene module says what a press does and draws the picture.
 // @ts-check
 //
-// Used by js/figures/online-experts.mjs. In the picture a button is a
+// Used by js/figures/online-experts.mjs, sparse-cells.mjs and proof-cells.mjs. In the picture a button is a
 // <g role="button" data-cell="k">; draw(mode, state, focus) puts the one the
 // keyboard is at into the tab order. The static form is the same picture in
 // <g class="mv-cells">.
@@ -13,9 +13,10 @@ import { setReadout } from './panels.mjs';
 /**
  * @template S
  * @typedef {object} CellScene
- * @property {(mode: any) => S} opening
+ * @property {(mode: any, goal?: number) => S} opening  the first state, of a goal for the modes in `fresh`
  * @property {(mode: any, s: S, k: number) => S} pressed  the state after button k
- * @property {(mode: any, k: number, dx: number, dy: number) => number} neighbour
+ * @property {(mode: any, k: number, dx: number, dy: number, s: S) => number} neighbour
+ * @property {(mode: any, s: S, k: number) => number} [settle]  the button to go to when button k may be gone; -1 if none is left
  * @property {(mode: any, s: S, focus?: number | null) => string} draw
  * @property {(mode: any, s: S) => string} readoutTeX
  * @property {Record<string, any[]>} GOALS
@@ -36,15 +37,16 @@ export function mountCells(name, scene, { sliders = {}, fresh = [] } = {}) {
     const MVTeach = /** @type {any} */ (globalThis).MVTeach;
     if (!MVTeach) throw new Error('js/widget-teach.js is not loaded');
     const svg = /** @type {SVGSVGElement} */ (el('board').querySelector('svg')), shapes = /** @type {SVGGElement} */ (svg.querySelector('.mv-cells'));
-    let state = /** @type {any} */ (scene.opening(mode)), focus = 0;
+    let state = /** @type {any} */ (scene.opening(mode)), focus = 0, at = 0;
     /** @type {any} */ let goals = null;
 
     const node = (/** @type {number} */ k) => /** @type {SVGGElement | null} */ (shapes.querySelector(`[data-cell="${k}"]`));
     const cellOf = (/** @type {Event} */ e) => { const hit = /** @type {SVGGElement | null} */ (/** @type {SVGElement} */ (e.target).closest('[data-cell]')); return hit ? +(hit.dataset.cell ?? 0) : null; };
     function show() {
       const had = shapes.contains(document.activeElement);
+      focus = scene.settle?.(mode, state, focus) ?? focus;
       shapes.innerHTML = scene.draw(mode, state, focus);
-      if (had) node(focus)?.focus({ preventScroll: true });
+      if (had) (node(focus) ?? el('reset')).focus({ preventScroll: true });
       if (slider) { el(slider.key).value = String(state[slider.key]); el(`${slider.key}-v`).textContent = state[slider.key].toFixed(slider.digits); }
       setReadout(el('out'), scene.readoutTeX(mode, state));
     }
@@ -59,7 +61,7 @@ export function mountCells(name, scene, { sliders = {}, fresh = [] } = {}) {
       if (cellOf(e) === null) return;
       if (dir) {
         node(focus)?.setAttribute('tabindex', '-1');
-        focus = scene.neighbour(mode, focus, dir[0], dir[1]);
+        focus = scene.neighbour(mode, focus, dir[0], dir[1], state);
         node(focus)?.setAttribute('tabindex', '0');
         node(focus)?.focus({ preventScroll: true });
       } else if (e.key === 'Enter' || e.key === ' ') change(scene.pressed(mode, state, focus));
@@ -67,10 +69,10 @@ export function mountCells(name, scene, { sliders = {}, fresh = [] } = {}) {
       e.preventDefault();
     });
     if (slider) el(slider.key).addEventListener('input', () => change({ ...state, [slider.key]: +(+el(slider.key).value).toFixed(slider.digits) }));
-    el('reset').addEventListener('click', () => change(scene.opening(mode)));
+    el('reset').addEventListener('click', () => change(scene.opening(mode, at)));
 
-    const setup = fresh.includes(mode) ? () => { state = scene.opening(mode); show(); } : undefined;
-    goals = MVTeach.targets(el('teach'), { targets: scene.GOALS[mode].map((g) => ({ ...g, setup })), state: () => state });
+    const setup = (/** @type {number} */ i) => (fresh.includes(mode) ? () => { at = i; state = scene.opening(mode, i); show(); } : undefined);
+    goals = MVTeach.targets(el('teach'), { targets: scene.GOALS[mode].map((g, i) => ({ ...g, setup: setup(i) })), state: () => state });
     widget.dataset.figureState = 'live';
     show();
   });

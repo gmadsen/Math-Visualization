@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://math-vis.local/widgets/proof-cells/schema.json",
+  "title": "proof-cells widget params",
+  "description": "Boards about derivations and what happens to them step by step, in one of three modes. A figure module (js/figures/proof-cells.mjs, plain SVG): the build draws its static form, the module makes it live. The rules and the goals live in js/figures/proof-cells-scene.mjs, not in params.",
+  "meta": {
+    "family": "figure-module",
+    "dimension": "2d",
+    "gesture": "click-choose",
+    "role": "exploratory"
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "widgetId",
+    "mode",
+    "title",
+    "hint"
+  ],
+  "properties": {
+    "widgetId": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+      "description": "DOM id on the outer `<div class=\"widget\">`; the other ids are derived from it (`<id>-board`, `<id>-reset`, `<id>-teach`, `<id>-out`, and one per slider or button)."
+    },
+    "mode": {
+      "enum": [
+        "prove",
+        "copies",
+        "hydra"
+      ],
+      "description": "prove: a sequent whose formulas are taken apart until every branch is closed. copies: a proof with three lemmas whose cuts are removed one by one. hydra: a hydra of height two whose heads are cut off. Each has three goals, one of them impossible; every goal starts afresh."
+    },
+    "title": {
+      "type": "string",
+      "description": "Widget title (plain text; escaped)."
+    },
+    "hint": {
+      "type": "string",
+      "description": "What the reader can do with the live figure, with $…$ maths. The static form shows its own note instead."
+    }
+  }
+}

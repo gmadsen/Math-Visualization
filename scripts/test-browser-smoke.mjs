@@ -556,6 +556,26 @@ const PAGES = [
     quiz: 'ol-regret',
   },
   {
+    // Logic. The figure module js/figures/proof-cells.mjs: a derivation built, cuts removed, heads cut; goals met and conceded.
+    page: 'proof-theory.html',
+    interact: [
+      { widget: 'w-prove', click: '[data-cell="0"]' },
+      { widget: 'w-prove', keys: '#w-prove-board [data-cell="0"]', press: ['Enter', 'Enter'], verify: goalState('met') },
+      { widget: 'w-prove', click: '.mv-target-tab >> nth=2', verify: goalState('open') },
+      { widget: 'w-prove', click: '.mv-targets-acts .mv-linkbtn', verify: goalState('conceded') },
+      { widget: 'w-reduce', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-reduce', click: '.ps-ask .mv-choice >> nth=0', verify: proofStep(true, 2) },
+      { widget: 'w-copies', click: '[data-cell="8"]' },
+      { widget: 'w-copies', click: '[data-cell="4"]' },
+      { widget: 'w-copies', click: '[data-cell="2"]', verify: goalState('met') },
+      { widget: 'w-hydra', click: '[data-cell="1"]' },
+      { widget: 'w-hydra', keys: '#w-hydra-board [data-cell="1"]', press: ['ArrowLeft', 'Enter'] },
+      { widget: 'w-hydra', click: '#w-hydra-reset', verify: goalState('open') },
+    ],
+    outcomes: ['goal w-prove#1 met', 'goal w-prove#3 met', 'prediction w-reduce#2 correct', 'goal w-copies#1 met'],
+    quiz: 'pt-sequent',
+  },
+  {
     // Learning theory. The figure modules js/figures/sparse-cells.mjs and sparse-charts.mjs:
     // cells pressed by click and keyboard, dragged points, sliders, goals met and conceded.
     page: 'compressed-sensing.html',
@@ -1418,6 +1438,7 @@ const PHONE_PAGES = [
   { page: 'online-learning.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-game', 'p']], 'w-game') },
   { page: 'compressed-sensing.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-ball', 'turn'], ['w-frame', 'a'], ['w-soft', 'b']], 'w-ball') },
   { page: 'fluid-dynamics.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-loop', 'c'], ['w-pair', 'b']], 'w-pair') },
+  { page: 'proof-theory.html', phone: true, check: phoneWidthCheck },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.
   { page: 'complex-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['mobdrag-svg', 'ct-svg']) },
