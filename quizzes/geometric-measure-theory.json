@@ -14,8 +14,8 @@
             "$u\\in W^{1,1}(\\Omega)$ — every $\\mathrm{BV}$ function lies in the Sobolev space $W^{1,1}$."
           ],
           "answer": 1,
-          "hint": "Test each definition against the Heaviside function $H=\\mathbf{1}_{x>0}$: the page asserts $H\\in\\mathrm{BV}\\setminus W^{1,1}$ because $H'=\\delta_0$ is a finite Radon measure but is not in $L^1$. Which choice's definition accepts $H$? Eliminate the others by feeding them this single example.",
-          "explain": "BV is exactly $L^1$-functions whose distributional derivative is a finite Radon measure. Differentiability a.e. with $\\nabla u\\in L^1$ is offered as a description of a strict subset (functions with absolutely continuous gradient — i.e. $W^{1,1}$). Continuity with bounded oscillation is the 1D classical definition restricted to continuous oscillation, which doesn't match the multivariable distributional formulation. BV is not contained in $W^{1,1}$: the inclusion $W^{1,1}\\subset\\mathrm{BV}$ is strict — Heaviside and the Cantor function lie in BV but not $W^{1,1}$."
+          "hint": "Test each definition on two examples: one jump, as in the Heaviside function on $(-1,1)$, and infinitely many jumps whose sizes add up to $\\infty$. The first should be accepted and the second refused.",
+          "explain": "BV consists of the $L^1$ functions whose distributional derivative is a finite Radon measure. Being differentiable almost everywhere with $\\nabla u\\in L^1$ is not enough, because the pointwise derivative does not see jumps: a step function on $(0,1)$ with infinitely many jumps, of sizes $1,-\\frac12,\\frac13,-\\frac14,\\dots$, has $u'=0$ almost everywhere but infinite total variation. Continuity is neither needed nor enough: a step function is in BV, and $x\\sin(1/x)$ on $(0,1)$ is continuous and bounded but not in BV. BV is not contained in $W^{1,1}$ either. The inclusion $W^{1,1}\\subset\\mathrm{BV}$ is strict: on $(-1,1)$ the Heaviside function lies in BV but not in $W^{1,1}$."
         },
         {
           "type": "multi-select",
@@ -37,16 +37,16 @@
         },
         {
           "type": "spot-the-error",
-          "q": "Find the error in this attempted proof: 'Suppose $u\\in\\mathrm{BV}([0,1])$ has $|Du|([0,1])=0$. Since the total variation measure is zero, $Du=0$ as a measure. So $u$ has zero distributional derivative, hence is constant. Therefore every BV function whose total variation vanishes is constant.'",
+          "q": "Find the error in this attempted proof: 'Suppose $u\\in\\mathrm{BV}((0,1))$ has $u'(x)=0$ at almost every $x$. The density of $Du$ is $u'$, so $Du=0$. So $u$ has zero distributional derivative and agrees almost everywhere with a constant.'",
           "steps": [
-            "$u\\in\\mathrm{BV}([0,1])$ with $|Du|([0,1])=0$.",
-            "$|Du|$ is the total variation measure, so $|Du|=0$ implies $Du = 0$ as a vector measure.",
-            "If $Du=0$ as a distribution, $u$ is locally constant; on a connected interval $[0,1]$ this means $u$ is constant.",
-            "Therefore: any $u\\in\\mathrm{BV}$ with $|Du|=0$ is constant — but only up to modification on a Lebesgue-null set; the equivalence class is the constant function."
+            "Since $u\\in\\mathrm{BV}((0,1))$, $Du$ is a finite measure, and $Du=D^a u+D^s u$, where $D^a u$ is absolutely continuous and $D^s u$ is singular with respect to Lebesgue measure.",
+            "The density of $D^a u$ is the pointwise derivative $u'$, which exists almost everywhere, so $D^a u=0$.",
+            "Since $u'=0$ almost everywhere, $Du=0$ as a measure.",
+            "A function on an interval whose distributional derivative is $0$ agrees almost everywhere with a constant, so $u$ does."
           ],
-          "answer": 3,
-          "hint": "Reread each step as a standalone claim and ask: is the assertion already proved by an earlier step? An error can be a false weakening dressed up as added rigor — find the step that does work that was already done.",
-          "explain": "Step 4 'corrects' a non-error: BV functions are equivalence classes modulo Lebesgue-null modifications, but the conclusion that the equivalence class is the constant function is exactly what step 3 already proved. The flagged step pretends to add a refinement but the argument was already correct in step 3 — the 'only up to modification' is redundant verbiage hiding behind a fake epsilon of rigor. The error is the false suggestion that the conclusion needed weakening."
+          "answer": 2,
+          "hint": "Try the argument on the Cantor function, or on a single jump. Which step treats one part of $Du$ as if it were all of it?",
+          "explain": "Step 3 is the error. The pointwise derivative gives only the absolutely continuous part $D^a u$. The singular part $D^s u$, made of jumps and the Cantor part, can still be nonzero. The Cantor function has $u'=0$ almost everywhere, but $|Du|((0,1))=1$ and it is not constant. A step function is a simpler example. Step 4 is a true statement: if the whole of $Du$ is $0$, then $u$ is constant almost everywhere."
         }
       ]
     },
@@ -240,14 +240,14 @@
           "type": "spot-the-error",
           "q": "Find the error in this attempted argument: 'Federer-Fleming says any sequence of integral currents with bounded mass admits a weakly convergent subsequence in the integral-current class. So minimizing sequences for Plateau's problem always have integral-current weak limits, and existence is automatic.'",
           "steps": [
-            "State Federer-Fleming with the exact hypotheses: bounded mass and bounded boundary mass.",
+            "State Federer-Fleming: any sequence of integral currents with bounded mass, supported in a fixed compact set, has a subsequence that converges weakly to an integral current.",
             "For Plateau, minimizing sequences are bounded in mass (any competitor is an upper bound for the minimum).",
             "For Plateau, minimizing sequences also have FIXED boundary $\\partial T_j = \\Gamma$, so $\\mathbf{M}(\\partial T_j) = \\mathbf{M}(\\Gamma) < \\infty$ is automatic.",
             "By Federer-Fleming, extract a weakly convergent subsequence with limit an integral current; weak limit of $\\partial T_j$ is $\\Gamma$ by continuity of $\\partial$, so the limit also has boundary $\\Gamma$. Existence is now mechanical."
           ],
           "answer": 0,
           "hint": "Some arguments are *internally* consistent but built on a mis-stated theorem. Read the statement of Federer-Fleming on its own (no Plateau context) and write down its precise hypotheses; then compare against what each step quotes. The original formulation, not the application, is where misquotation hides.",
-          "explain": "Step 1 (the summary) is incomplete: it says 'bounded mass' but Federer-Fleming requires BOTH bounded mass AND bounded boundary mass. The argument later (step 3) uses the boundary-mass bound implicitly when invoking $\\partial T_j = \\Gamma$ — but the original opening statement was wrong as written. Mass bound alone is not enough: a sequence with bounded mass but boundary masses going to $\\infty$ can have no weakly convergent subsequence in the integral-current class. The full theorem is a two-quantity bound; the summary dropped one."
+          "explain": "Step 1 is wrong as stated: Federer-Fleming needs bounded mass AND bounded boundary mass. A mass bound alone still gives a weakly convergent subsequence, but the limit need not be an integral current. For example, spread $n$ upward segments of length $1/n$, with multiplicity one, evenly over a square. The mass is $1$ and the boundary mass is $2n$. The limit is a current spread over the whole square, not carried by a curve. In Plateau's problem the missing bound is supplied by step 3, since the boundary is fixed, so the conclusion is right."
         }
       ]
     },
