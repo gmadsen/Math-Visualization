@@ -7,8 +7,9 @@ import { test } from 'node:test';
 import { WIDE, box, div, fmt, layout, mul, narrowHeight, num, record, rich } from '../js/figures/plane-scene.mjs';
 import { FIGURES as COMPLEX } from '../js/figures/complex-planes-scene.mjs';
 import { FIGURES as PDE, boxHeat, erfc, slopes } from '../js/figures/pde-planes-scene.mjs';
+import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'complex-planes': COMPLEX, 'pde-planes': PDE };
+const PAGES = { 'complex-planes': COMPLEX, 'pde-planes': PDE, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
