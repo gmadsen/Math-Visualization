@@ -14,16 +14,20 @@ import { JXG, STILL, accentText, dragPoints, frameDrawer, setVisible, startBoard
 /** A curve: an SVG path in pixels, cut to chart `chart` unless that is null. @typedef {{ id: string, d: string, css: string, chart: number | null }} Stroke */
 /** @typedef {{ id: string, p: Pt, color: string }} Dot */
 /** @typedef {{ id: string, text: string, color: string, cx: number, cy: number }} Label */
-/** Plain text above a chart; `right` measures from the frame's right edge. @typedef {{ id: string, text: string, italic?: boolean, left?: number, right?: number, cy: number }} Caption */
+/** Plain text above a chart; `right` measures from the frame's right edge, `cx` is its middle; `html` and `css` replace the plain look. @typedef {{ id: string, text: string, html?: string, css?: string, italic?: boolean, left?: number, right?: number, cx?: number, cy: number }} Caption */
+/** A region the reader taps, outlined by an SVG path in pixels. @typedef {{ id: string, label: string, pressed: boolean | null, d: string, onTap: () => void }} Tap */
+/** A bitmap under everything else. @typedef {{ id: string, href: string, x: number, y: number, w: number, h: number }} Picture */
 /**
  * @typedef {object} Scene
  * @property {{ plot: Box, spines: [Pt, Pt][], ticks: [Pt, Pt][], tickLabels: import('./layout.mjs').TickLabel[] }[]} charts
- * @property {Stroke[]} strokes  the same ids in every state, back to front; an empty `d` hides one
+ * @property {Stroke[]} strokes  back to front; a new id goes on top; an empty `d` hides one
  * @property {Dot[]} dots
  * @property {Label[]} labels
- * @property {Caption[]} captions  the same ids in every state
+ * @property {Caption[]} captions
+ * @property {Tap[]} [taps]
+ * @property {Picture[]} [pictures]
  */
-/** A point the figure can show; those with a `name` are the reader's to move. @typedef {{ id: string, name?: string, face?: string, hollow?: boolean }} Mark */
+/** A point the figure can show; those with a `name` are the reader's to move. @typedef {{ id: string, name?: string, face?: string, hollow?: boolean, size?: number }} Mark */
 
 export const DOT_R = 6;
 const NS = 'http://www.w3.org/2000/svg';
@@ -48,6 +52,10 @@ export function startPanels(host, { title, description, marks, scene, tickPx, mo
   /** @type {Record<string, any>} */ let labels = {};
   /** @type {Record<string, SVGPathElement>} */ let paths = {};
   /** @type {Record<string, HTMLElement>} */ let captions = {};
+  /** @type {Record<string, SVGGElement>} */ let taps = {};
+  /** @type {Record<string, SVGImageElement>} */ let pictures = {};
+  /** @type {SVGGElement} */ let under;
+  /** @type {SVGGElement} */ let over;
   /** @type {Scene} */ let cur;
   /** @type {ReturnType<typeof frameDrawer>} */ let drawFrame;
   // The tick numbers on the board: a chart may change its scale.
@@ -71,36 +79,26 @@ export function startPanels(host, { title, description, marks, scene, tickPx, mo
     board = startBoard(host, { bbox: [0, 0, w, -h], fixedView: true, title, description });
     board.suspendUpdate();
     const svg = /** @type {SVGSVGElement} */ (board.renderer.svgRoot);
-    const under = document.createElementNS(NS, 'g');
+    under = document.createElementNS(NS, 'g');
+    over = document.createElementNS(NS, 'g');
     cur.charts.forEach(({ plot }, k) => {
       const clip = svg.appendChild(document.createElementNS(NS, 'clipPath')), rect = clip.appendChild(document.createElementNS(NS, 'rect'));
       clip.id = `${host.id}-chart-${k}`;
       for (const [name, v] of Object.entries({ x: plot.x, y: plot.y, width: plot.w, height: plot.h })) rect.setAttribute(name, String(v));
     });
-    paths = Object.fromEntries(cur.strokes.map((s) => {
-      const path = under.appendChild(document.createElementNS(NS, 'path'));
-      if (s.chart !== null) path.setAttribute('clip-path', `url(#${host.id}-chart-${s.chart})`);
-      path.dataset.stroke = s.id;
-      return [s.id, path];
-    }));
     drawFrame = frameDrawer(board);
     framed = '';
     svg.prepend(under);
-    captions = Object.fromEntries(cur.captions.map((c) => {
-      const div = document.createElement('div');
-      div.className = 'JXGtext mv-name';
-      if (c.italic) div.style.fontStyle = 'italic';
-      host.append(div);
-      return [c.id, div];
-    }));
-    dots = {}; labels = {};
+    svg.append(over);
+    for (const div of Object.values(captions)) div.remove();
+    paths = {}; captions = {}; taps = {}; pictures = {}; dots = {}; labels = {};
     for (const m of marks) {
       dots[m.id] = board.create('point', [0, 0], {
-        ...STILL, name: '', withLabel: false, showInfobox: false, size: DOT_R, face: m.face ?? 'circle',
+        ...STILL, name: '', withLabel: false, showInfobox: false, size: m.size ?? DOT_R, face: m.face ?? 'circle',
         fillColor: () => (m.hollow ? 'var(--panel)' : `var(--${colorNow(m.id)})`),
         strokeColor: () => (m.hollow ? `var(--${colorNow(m.id)})` : 'var(--panel)'), strokeWidth: m.hollow ? 2.5 : 1.5,
       });
-      dots[m.id].rendNode.dataset.mark = m.id;
+      dots[m.id].rendNode.dataset.mark = dots[m.id].rendNode.dataset.key = m.id;
       labels[m.id] = text(board, m.name ?? m.id, 'mv-label mv-point', () => accentText(colorNow(m.id)));
     }
     board.unsuspendUpdate();
@@ -116,10 +114,47 @@ export function startPanels(host, { title, description, marks, scene, tickPx, mo
       drawFrame({ spines: cur.charts.flatMap((c) => c.spines), ticks: cur.charts.flatMap((c) => c.ticks), zero: null, tickLabels });
       framed = now;
     }
-    for (const s of cur.strokes) { paths[s.id].setAttribute('d', s.d); paths[s.id].style.cssText = `fill:none;${s.css}`; }
+    keep(pictures, cur.pictures ?? [], () => { const image = document.createElementNS(NS, 'image'); under.prepend(image); return image; });
+    for (const p of cur.pictures ?? []) for (const [name, v] of Object.entries({ href: p.href, x: p.x, y: p.y, width: p.w, height: p.h })) pictures[p.id].setAttribute(name, String(v));
+    keep(paths, cur.strokes, (s) => {
+      const path = under.appendChild(document.createElementNS(NS, 'path'));
+      path.dataset.stroke = s.id;
+      return path;
+    });
+    for (const s of cur.strokes) {
+      const path = paths[s.id];
+      if (s.chart === null) path.removeAttribute('clip-path'); else path.setAttribute('clip-path', `url(#${host.id}-chart-${s.chart})`);
+      path.setAttribute('d', s.d);
+      path.style.cssText = `fill:none;${s.css}`;
+    }
+    keep(taps, cur.taps ?? [], (t) => {
+      const g = over.appendChild(document.createElementNS(NS, 'g')), ring = g.appendChild(document.createElementNS(NS, 'path'));
+      for (const [name, v] of Object.entries({ class: 'mv-hit', role: 'button', tabindex: '0', 'data-key': t.id })) g.setAttribute(name, v);
+      ring.setAttribute('class', 'mv-ring');
+      const act = (/** @type {Event} */ e) => { e.preventDefault(); cur.taps?.find((x) => x.id === t.id)?.onTap(); };
+      g.addEventListener('click', act);
+      g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') act(e); });
+      // dragPoints() holds the page by cancelling a touch, and a cancelled touch never becomes a click.
+      g.addEventListener('touchstart', (e) => e.stopPropagation(), { passive: true });
+      return g;
+    });
+    for (const t of cur.taps ?? []) {
+      taps[t.id].setAttribute('aria-label', t.label);
+      if (t.pressed !== null) taps[t.id].setAttribute('aria-pressed', String(t.pressed));
+      /** @type {SVGPathElement} */ (taps[t.id].firstChild).setAttribute('d', t.d);
+    }
+    keep(captions, cur.captions, () => {
+      const div = document.createElement('div');
+      div.className = 'JXGtext mv-name';
+      host.append(div);
+      return div;
+    });
     for (const c of cur.captions) {
       const { style } = captions[c.id];
-      captions[c.id].textContent = c.text;
+      if (c.html === undefined) captions[c.id].textContent = c.text; else captions[c.id].innerHTML = c.html;
+      style.cssText = c.css ?? '';
+      style.fontStyle = c.italic ? 'italic' : '';
+      if (c.cx !== undefined) { style.left = `${c.cx}px`; style.top = `${c.cy}px`; style.transform = 'translate(-50%, -50%)'; continue; }
       style.left = c.left === undefined ? '' : `${c.left}px`;
       style.right = c.right === undefined ? '' : `${c.right}px`;
       style.top = `${c.cy}px`;
@@ -148,7 +183,7 @@ export function startPanels(host, { title, description, marks, scene, tickPx, mo
     node.addEventListener('blur', () => point.setAttribute({ strokeColor: m.hollow ? `var(--${colorNow(m.id)})` : 'var(--panel)', strokeWidth: m.hollow ? 2.5 : 1.5 }));
   }
 
-  dragPoints(host, {
+  if (marks.some((m) => m.name)) dragPoints(host, {
     pick: (p, reach) => {
       /** @type {string | null} */ let best = null;
       let least = reach;
@@ -174,6 +209,17 @@ export function startPanels(host, { title, description, marks, scene, tickPx, mo
   document.fonts?.ready.then(() => { sizes.clear(); draw(); });
   build();
   return draw;
+}
+
+/**
+ * Matches a picture's elements to a list with ids: makes the missing ones, removes those no longer listed.
+ * @template {Element} E @template {{ id: string }} I
+ * @param {Record<string, E>} have @param {I[]} list @param {(item: I) => E} make
+ */
+function keep(have, list, make) {
+  const ids = new Set(list.map((x) => x.id));
+  for (const id of Object.keys(have)) if (!ids.has(id)) { have[id].remove(); delete have[id]; }
+  for (const x of list) have[x.id] ??= make(x);
 }
 
 /** Writes a readout, typesetting its $…$. @param {HTMLElement} out @param {string} tex */

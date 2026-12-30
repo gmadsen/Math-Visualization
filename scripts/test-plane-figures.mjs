@@ -1,0 +1,56 @@
+#!/usr/bin/env node
+// ABOUTME: Unit tests for the figures drawn on planes (js/figures/plane-scene.mjs and the pages' scene files), without
+// ABOUTME: a browser: the arithmetic, the layouts, pixels and points of a plane, and every figure's opening picture.
+
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { WIDE, box, div, fmt, layout, mul, narrowHeight, num, record, rich } from '../js/figures/plane-scene.mjs';
+import { FIGURES as COMPLEX } from '../js/figures/complex-planes-scene.mjs';
+
+const PAGES = { 'complex-planes': COMPLEX };
+
+test('complex arithmetic and how a number is written', () => {
+  assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
+  assert.deepEqual(div([5, 5], [3, -1]), [1, 2]);
+  assert.equal(num(-0.001), '0');
+  assert.equal(fmt([0, -1]), '−i');
+  assert.equal(fmt([1.5, 1]), '1.5 + i');
+  assert.equal(rich('a^{2} < b_n'), 'a<sup>2</sup> &lt; b<sub>n</sub>');
+});
+
+test('a handle keeps to its grid, its line and its allowed places, and pixels lead back to points', () => {
+  let z = [1, 0];
+  const drawn = record((fig) => {
+    const P = fig.plane(145, 140, 50, 2);
+    const draw = () => { fig.clear(); P.drag('z', 'z', z, { ok: box(1.5), flat: true }, (w) => { z = w; draw(); }); };
+    draw();
+  });
+  for (const w of [WIDE, 640, 330]) {
+    const { scene, unit } = layout(drawn, w), at = unit('z', scene.dots[0].p);
+    assert.ok(Math.hypot(at[0] - z[0], at[1] - z[1]) < 1e-9);
+  }
+  drawn.handles.get('z').go([-0.6, 1.4]);
+  assert.deepEqual(z, [-0.5, 0]);
+  drawn.handles.get('z').go([3, 0]);
+  assert.deepEqual(z, [-0.5, 0]);
+  drawn.handles.get('z').by([1, 0]);
+  assert.deepEqual(z, [0, 0]);
+});
+
+for (const [page, figures] of Object.entries(PAGES)) {
+  for (const [name, { draw, desc, height, last }] of Object.entries(figures)) {
+    test(`${page} ${name}: the opening picture is whole, and lies inside its frame on a wide and a narrow board`, () => {
+      const drawn = record(draw);
+      assert.ok(desc.length > 20);
+      for (const [w, h] of [[640, height], [WIDE, height], [330, narrowHeight(drawn, last)]]) {
+        const { scene } = layout(drawn, w);
+        assert.ok(scene.strokes.length && !/NaN|undefined|Infinity/.test(JSON.stringify(scene)), `w = ${w}: a number is missing`);
+        for (const { plot } of scene.charts) assert.ok(plot.x >= 0 && plot.x + plot.w <= w && plot.y + plot.h <= h, `w = ${w}: a plane leaves the frame`);
+        for (const t of scene.captions) {
+          const wide = 0.52 * t.size * t.text.replace(/[_^{}]/g, '').length, x = t.left ?? t.cx - wide / 2;
+          assert.ok(x >= -4 && x + wide <= w + 6 && t.cy > 0 && t.cy < h, `w = ${w}: "${t.text}" leaves the frame (${Math.round(x)}–${Math.round(x + wide)}, ${t.cy} of ${h})`);
+        }
+      }
+    });
+  }
+}

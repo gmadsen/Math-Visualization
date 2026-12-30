@@ -382,7 +382,6 @@ const BOOT_ONLY = [
   'bifurcation-1d',
   'build-a-formula',
   'complex-map-2d',
-  'contour-residue-2d',
   'cup-product-grid',
   'eigenvector-explorer-2d',
   'elliptic-group-law-2d',
