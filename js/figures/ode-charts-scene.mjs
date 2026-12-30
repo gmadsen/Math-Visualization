@@ -140,7 +140,7 @@ export const GOALS = {
       goal: 'Find a solution that is positive at $t=0$ and is $0$ at some time between $1$ and $2$.',
       check: ({ p }) => { const a = through(p, 0); return a <= 0 ? 'it is not positive at $t=0$.' : through(p, 1) <= 0 ? 'it is $0$ before $t=1$.' : through(p, 2) < 0 || 'it is still not $0$ at $t=2$.'; },
       why: 'Below the line $x=t+1$ every solution turns down in the end. The closer it starts to the line, the later it turns.',
-      hint: 'Start at $t=0$, a little below $x=1$.',
+      hint: 'Start at $t=0$, about halfway between $x=0$ and $x=1$.',
     },
     {
       goal: 'Find a solution that is above the line $x=t+1$ at $t=0$ and below it at $t=2$.',
