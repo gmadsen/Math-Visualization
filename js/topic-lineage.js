@@ -1,5 +1,5 @@
 // ABOUTME: The page opening's "Builds on" and "Leads to" lines: the other topics whose concepts this page's
-// ABOUTME: concepts need, and those that need them, read from the concept graph (concepts/bundle.js).
+// ABOUTME: concepts need, and those that need them, read from the page's part of the concept graph (concepts/pages/<topic>.js).
 //
 // Renders into the <div id="mv-lineage-mount"> that scripts/lib/topic-shell.mjs
 // puts under the lede. Each line names topics, not concepts: a link goes to
@@ -7,7 +7,7 @@
 // MAX_SHOWN topics per line, most-connected first; the rest are behind an
 // "and N more" button that lists them in place.
 //
-// Reads window.__MVConcepts. If the bundle isn't loaded, the page isn't a
+// Reads window.__MVConcepts. If it isn't loaded, the page isn't a
 // registered topic, or there is nothing on either side, the mount stays
 // hidden. html[data-hide-lineage] (js/display-prefs.js, "Links to other
 // topics") hides it with the margin references.

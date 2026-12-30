@@ -23,10 +23,6 @@
 //      >= 5 times across >= 3 distinct topic slugs is flagged as a macro
 //      candidate (consider defining `\Foo` in a KaTeX `macros` loader block).
 //
-//   3. UNUSED USER MACROS — read `validate-katex.mjs`'s `USER_MACROS` set;
-//      if non-empty, any declared macro that never appears in the corpus
-//      is reported.
-//
 // CLI:
 //   node scripts/audit-notation.mjs             # summary report
 //   node scripts/audit-notation.mjs --verbose   # per-file counts for each variant
@@ -300,29 +296,6 @@ for (const [name, rec] of opnameStats) {
 macroCandidates.sort((a, b) => b.total - a.total || a.name.localeCompare(b.name));
 
 // ─────────────────────────────────────────────────────────────────────────
-// Unused user macros: read validate-katex.mjs, parse USER_MACROS, report any
-// declared macro that never appears in the corpus.
-
-const unusedMacros = [];
-try {
-  const vk = readFileSync(join(repoRoot, 'scripts', 'validate-katex.mjs'), 'utf8');
-  const m = vk.match(/USER_MACROS\s*=\s*new\s+Set\(\[([\s\S]*?)\]\)/);
-  if (m) {
-    const body = m[1];
-    const names = [];
-    for (const lit of body.matchAll(/['"]([A-Za-z]+)['"]/g)) {
-      names.push(lit[1]);
-    }
-    for (const name of names) {
-      const useRe = new RegExp(`\\\\${name}(?![A-Za-z])`, 'g');
-      let total = 0;
-      for (const { text } of sources) total += countMatches(text, useRe);
-      if (total === 0) unusedMacros.push(name);
-    }
-  }
-} catch (_) { /* missing validate-katex.mjs — skip */ }
-
-// ─────────────────────────────────────────────────────────────────────────
 // Report.
 
 const inconsistencies = []; // one per pair that has >1 variant nonzero
@@ -334,7 +307,6 @@ for (let i = 0; i < PAIRS.length; i++) {
 
 console.log(
   `audit-notation: ${inconsistencies.length} inconsistenc${inconsistencies.length === 1 ? 'y' : 'ies'}, ${macroCandidates.length} macro suggestion${macroCandidates.length === 1 ? '' : 's'}`
-    + (unusedMacros.length ? `, ${unusedMacros.length} unused macro${unusedMacros.length === 1 ? '' : 's'}` : ''),
 );
 console.log(`(scanned ${sources.length} source${sources.length === 1 ? '' : 's'})`);
 console.log('');
@@ -378,13 +350,7 @@ if (macroCandidates.length > 0) {
   console.log('');
 }
 
-if (unusedMacros.length > 0) {
-  console.log('Unused user macros (declared in validate-katex.mjs but never used):');
-  for (const name of unusedMacros) console.log(`  \\${name}`);
-  console.log('');
-}
-
-if (inconsistencies.length === 0 && macroCandidates.length === 0 && unusedMacros.length === 0) {
+if (inconsistencies.length === 0 && macroCandidates.length === 0) {
   console.log('No notation inconsistencies detected.');
 }
 
