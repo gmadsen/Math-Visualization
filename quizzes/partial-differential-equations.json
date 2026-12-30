@@ -37,7 +37,7 @@
           ],
           "answer": 0,
           "hint": "Characteristic directions are roots of $a\\lambda^2 - 2b\\lambda + c = 0$.",
-          "explain": "Elliptic means $b^2-ac<0$, so the characteristic polynomial has no real roots — that is precisely why elliptic problems take Dirichlet/Neumann data on a closed boundary rather than initial data along a curve."
+          "explain": "Elliptic means $b^2-ac<0$, so the characteristic polynomial has no real roots — this fits the fact that elliptic problems take Dirichlet/Neumann data on a closed boundary rather than initial data along a curve."
         }
       ]
     },
@@ -127,7 +127,7 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A function harmonic on $\\Omega$ and continuous on $\\overline{\\Omega}$ attains its maximum:",
+          "q": "Let $\\Omega$ be bounded and connected. A function harmonic on $\\Omega$ and continuous on $\\overline\\Omega$ attains its maximum:",
           "choices": [
             "Possibly in the interior",
             "Only at critical points",
@@ -135,7 +135,7 @@
           ],
           "answer": 2,
           "hint": "Mean-value property forces $u$ at any interior point to equal the average over a surrounding sphere.",
-          "explain": "The strong maximum principle: a non-constant harmonic function takes its max only on the boundary. This is what makes the Dirichlet problem (prescribe $u|_{\\partial\\Omega}$) well-posed."
+          "explain": "This is the strong maximum principle: a non-constant harmonic function takes its maximum only on the boundary. So the Dirichlet problem has at most one solution, and it changes little if the boundary values change little."
         },
         {
           "type": "mcq",
@@ -155,7 +155,7 @@
           "choices": [
             "$\\int_{\\partial\\Omega} g\\,dS = 0$",
             "$g$ is smooth",
-            "$g$ has compact support"
+            "$g\\ge0$ on $\\partial\\Omega$"
           ],
           "answer": 0,
           "hint": "Integrate $\\Delta u=0$ over $\\Omega$ and use the divergence theorem.",
@@ -221,15 +221,15 @@
         },
         {
           "type": "mcq",
-          "q": "Elliptic regularity says: if $-\\Delta u = f$ weakly with $f\\in H^k$ on a smooth domain, then:",
+          "q": "Let $\\Omega$ be bounded with smooth boundary, and let $u\\in H^1_0(\\Omega)$ be the weak solution of $-\\Delta u=f$ with $f\\in H^k(\\Omega)$. What does elliptic regularity say?",
           "choices": [
-            "$u\\in H^{k+2}$",
-            "$u\\in H^k$ as well",
-            "$u\\in C^k$ but not better"
+            "$u\\in H^{k+2}(\\Omega)$",
+            "$u\\in H^k(\\Omega)$, but in general no better",
+            "$u\\in C^k(\\overline\\Omega)$, but in general no better"
           ],
           "answer": 0,
           "hint": "Each Laplacian eats two derivatives — running the equation backwards gains two.",
-          "explain": "Interior elliptic regularity: $u$ has two more weak derivatives than $f$. Bootstrapping: if $f\\in C^\\infty$ then $u\\in C^\\infty$."
+          "explain": "$u$ has two more weak derivatives than $f$, up to the boundary. If $f$ is smooth on $\\overline\\Omega$, so is $u$. Without a boundary condition this holds only inside $\\Omega$."
         },
         {
           "type": "mcq",
@@ -240,7 +240,7 @@
             "When $k > n/2$"
           ],
           "answer": 2,
-          "hint": "Sobolev embedding trades $kp$ derivatives in $L^p$ for $\\lfloor k - n/p\\rfloor$ classical derivatives.",
+          "hint": "With $k$ weak derivatives in $L^p$, a function has $m$ continuous derivatives if $m\\lt k-n/p$. Here $p=2$ and $m=0$.",
           "explain": "Sobolev: $H^k\\hookrightarrow C^0$ when $k>n/2$ (with $p=2$). In 1D, $k=1$ suffices; in 3D one needs $k\\ge 2$. This is how weak solutions become classical."
         }
       ]
