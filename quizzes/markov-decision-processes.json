@@ -33,7 +33,7 @@
             "Every policy must change its action choice over time to be useful"
           ],
           "answer": [0, 1, 2],
-          "explain": "A deterministic stationary policy is a state-to-action map; a stochastic one gives a distribution over actions per state; and once a policy is fixed the MDP reduces to the Markov chain $P^\\pi(s'\\mid s)=\\sum_a\\pi(a\\mid s)P(s'\\mid s,a)$. Statement 4 is false — for discounted MDPs a single stationary (time-invariant) policy is optimal."
+          "explain": "A deterministic stationary policy is a state-to-action map; a stochastic one gives a distribution over actions per state; and once a policy is fixed the MDP reduces to the Markov chain $P^\\pi(s'\\mid s)=\\sum_a\\pi(a\\mid s)P(s'\\mid s,a)$. A useful policy need not change over time — for discounted MDPs a single stationary (time-invariant) policy is optimal."
         }
       ]
     },
@@ -105,7 +105,7 @@
             "V*(s) = max over policies of V^π(s)"
           ],
           "answer": [0, 1, 3],
-          "explain": "Finite discounted MDPs admit a deterministic stationary optimal policy that is optimal from every state, and $V^*(s)=\\max_\\pi V^\\pi(s)$ by definition. Statement 3 is false: the $\\max_a$ makes the optimality equation nonlinear (it has a kink), which is why a matrix inverse does not solve it."
+          "explain": "Finite discounted MDPs admit a deterministic stationary optimal policy that is optimal from every state, and $V^*(s)=\\max_\\pi V^\\pi(s)$ by definition. The optimality equation is not linear in $V^*$: the $\\max_a$ makes it nonlinear (it has a kink), which is why a matrix inverse does not solve it."
         }
       ]
     },
@@ -182,7 +182,7 @@
             "Policy iteration can never reach the optimal policy"
           ],
           "answer": [0, 1, 2],
-          "explain": "Value iteration repeats cheap one-step backups, converging only in the limit at rate $\\gamma^k$; policy iteration solves an exact linear system per round but converges in a small finite number of rounds. Both are points on the generalized-policy-iteration spectrum. Statement 4 is false — policy iteration terminates exactly at $\\pi^*$."
+          "explain": "Value iteration repeats cheap one-step backups, converging only in the limit at rate $\\gamma^k$; policy iteration solves an exact linear system per round but converges in a small finite number of rounds. Both are points on the generalized-policy-iteration spectrum. So policy iteration does reach the optimal policy: it terminates exactly at $\\pi^*$."
         }
       ]
     },

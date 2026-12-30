@@ -1,0 +1,334 @@
+{
+  "topic": "stochastic-pdes",
+  "quizzes": {
+    "spde-noise": {
+      "title": "White noise in space and time",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "White noise in the plane is put on a grid with squares of side $0.1$. What is the variance of a value?",
+          "answer": 100,
+          "tol": 1e-06,
+          "explain": "$h^{-d}=0.1^{-2}=100$.",
+          "hint": "How large is the area of a cell?"
+        },
+        {
+          "type": "numeric",
+          "q": "What is the variance of the <em>average</em> of white noise over a region of area $4$?",
+          "answer": 0.25,
+          "tol": 1e-06,
+          "explain": "The integral has the variance $4$. The average is the integral divided by $4$, so its variance is $\\tfrac4{16}$.",
+          "hint": "Dividing by $4$ divides the variance by $16$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does white noise have no value at a point?",
+          "choices": [
+            "Its mean is $0$ everywhere.",
+            "The averages over smaller and smaller cells do not settle down.",
+            "It is known only on a grid."
+          ],
+          "answer": 1,
+          "explain": "Their variance is $1$ divided by the size of the cell, and this goes to infinity.",
+          "hint": "What happens to an average when the window shrinks?"
+        }
+      ]
+    },
+    "spde-waves": {
+      "title": "Stochastic heat equation",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Why are the short waves small in balance?",
+          "choices": [
+            "They are pulled back faster.",
+            "They get weaker kicks.",
+            "They cancel one another."
+          ],
+          "answer": 0,
+          "explain": "All waves get kicks of the same strength, but the pull is $\\tfrac12k^2\\pi^2$.",
+          "hint": "Look at the equation for $a_k$."
+        },
+        {
+          "type": "numeric",
+          "q": "The first wave has the variance $\\tfrac1{\\pi^2}$ in balance. By which factor is the variance of the fifth wave smaller?",
+          "answer": 25,
+          "tol": 1e-06,
+          "explain": "The variance is $\\tfrac1{k^2\\pi^2}$.",
+          "hint": "How does the variance depend on $k$?"
+        },
+        {
+          "type": "mcq",
+          "q": "What does the solution look like after a long time, at one moment?",
+          "choices": [
+            "like a smooth curve",
+            "like a Brownian path with both ends at $0$",
+            "like the zero function"
+          ],
+          "answer": 1,
+          "explain": "It is a Brownian bridge. The noise goes on, so the curve never comes to rest.",
+          "hint": "What does the sum of all waves give?"
+        }
+      ]
+    },
+    "spde-kernel": {
+      "title": "Mild solution and the variance at a point",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which kicks make the variance infinite for $d\\ge2$?",
+          "choices": [
+            "the oldest ones",
+            "the most recent ones",
+            "the ones far away"
+          ],
+          "answer": 1,
+          "explain": "The integral $\\int s^{-d/2}ds$ diverges at $s=0$, and $s$ is the time since the kick.",
+          "hint": "Where is $s^{-d/2}$ large?"
+        },
+        {
+          "type": "numeric",
+          "q": "For $d=1$ the variance at the time $t$ is $\\sqrt{t/\\pi}$. By which factor does it grow when $t$ becomes $9$ times as large?",
+          "answer": 3,
+          "tol": 1e-06,
+          "explain": "$\\sqrt9=3$.",
+          "hint": "Take the root of the factor."
+        },
+        {
+          "type": "mcq",
+          "q": "What is true for the linear equation in three dimensions?",
+          "choices": [
+            "It has no solution at all.",
+            "Its solution is a smooth function.",
+            "It has a solution, but this is a distribution and not a function."
+          ],
+          "answer": 2,
+          "explain": "Averages over balls have a finite variance, values at points have not.",
+          "hint": "What can one still ask for?"
+        }
+      ]
+    },
+    "spde-rough": {
+      "title": "Roughness and parabolic scaling",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "A step $\\delta$ in time changes the solution by about $\\delta^{1/4}$. By which factor must $\\delta$ be divided so that the change is halved?",
+          "answer": 16,
+          "tol": 1e-06,
+          "explain": "$2^4=16$.",
+          "hint": "Solve $q^{1/4}=2$."
+        },
+        {
+          "type": "mcq",
+          "q": "One stretches space by $\\lambda$. By which factor must one stretch time so that the heat equation stays the same?",
+          "choices": [
+            "$\\lambda^2$",
+            "$\\lambda$",
+            "$\\sqrt\\lambda$"
+          ],
+          "answer": 0,
+          "explain": "One derivative in time stands against two in space.",
+          "hint": "Count the derivatives."
+        },
+        {
+          "type": "numeric",
+          "q": "What does the rule $1-\\tfrac d2$ give for the values of the solution in $4$ dimensions?",
+          "answer": -1,
+          "tol": 1e-06,
+          "explain": "$1-\\tfrac42=-1$. The values grow like $\\tfrac1\\delta$ when one looks at the scale $\\delta$.",
+          "hint": "Put in $d=4$."
+        }
+      ]
+    },
+    "spde-product": {
+      "title": "Multiplicative noise and intermittency",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "The mean of $u(t,x)$ stays $1$, but typically $u$ is tiny for large $t$. How is this possible?",
+          "choices": [
+            "The solution also takes negative values.",
+            "The mean is computed over a short time only.",
+            "Rare places with very large values keep the mean."
+          ],
+          "answer": 2,
+          "explain": "The mean of $u^2$ grows like $e^{t/4}$, and this comes from the peaks.",
+          "hint": "Think of a lottery: most tickets win nothing."
+        },
+        {
+          "type": "mcq",
+          "q": "What does Itô's way to multiply $u$ and the noise give?",
+          "choices": [
+            "The product is a smooth function.",
+            "The kick at a moment does not know the value of $u$ just before it.",
+            "The solution does not depend on the noise."
+          ],
+          "answer": 1,
+          "explain": "So the product has the mean $0$, and the mean of $u$ solves the heat equation without noise.",
+          "hint": "At which moment is the value of $u$ taken?"
+        },
+        {
+          "type": "mcq",
+          "q": "What do the good paths of the directed polymer do?",
+          "choices": [
+            "They visit places with high noise without bending too much.",
+            "They are straight lines.",
+            "They avoid all noise."
+          ],
+          "answer": 0,
+          "explain": "The weight of a path grows with the noise it meets, but strongly bent paths are rare.",
+          "hint": "What gives a path its weight?"
+        }
+      ]
+    },
+    "spde-growth": {
+      "title": "KPZ equation",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which term of the KPZ equation makes slopes climb faster than flat parts?",
+          "choices": [
+            "$\\tfrac12\\partial_x^2h$",
+            "$\\xi$",
+            "$\\tfrac12(\\partial_xh)^2$"
+          ],
+          "answer": 2,
+          "explain": "It is $0$ on flat parts and positive on slopes, up or down.",
+          "hint": "Which term depends only on the slope?"
+        },
+        {
+          "type": "numeric",
+          "q": "The fluctuations of a KPZ surface grow like $t^{1/3}$. By which factor do they grow while $t$ becomes $1000$ times as large?",
+          "answer": 10,
+          "tol": 1e-06,
+          "explain": "$1000^{1/3}=10$.",
+          "hint": "Take the third root."
+        },
+        {
+          "type": "mcq",
+          "q": "Why is $(\\partial_xh)^2$ a problem?",
+          "choices": [
+            "$h$ becomes infinite after a finite time.",
+            "The slope is as rough as white noise, and its square is infinite.",
+            "The slope is always $0$."
+          ],
+          "answer": 1,
+          "explain": "In space $h$ is about as rough as a Brownian path, so its derivative is a distribution.",
+          "hint": "How rough is $h$ in space?"
+        }
+      ]
+    },
+    "spde-renormalize": {
+      "title": "Wick square and renormalization",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "$X$ is normal with the mean $0$ and the variance $5$. What is the mean of $X^2-5$?",
+          "answer": 0,
+          "tol": 1e-06,
+          "explain": "$E[X^2]=5$. This is the idea of the Wick square: subtract the mean.",
+          "hint": "What is $E[X^2]$?"
+        },
+        {
+          "type": "numeric",
+          "q": "$X$ and $Y$ are normal with the mean $0$, and $E[XY]=3$. What is the covariance of $X^2$ and $Y^2$?",
+          "answer": 18,
+          "tol": 1e-06,
+          "explain": "$2\\,E[XY]^2=2\\cdot9$.",
+          "hint": "Use the formula of this section."
+        },
+        {
+          "type": "mcq",
+          "q": "What exactly is infinite in $Z^2$ for $d=2$?",
+          "choices": [
+            "the variance of its average over a ball, even after the mean is subtracted",
+            "its mean",
+            "nothing"
+          ],
+          "answer": 1,
+          "explain": "After the mean $C_N$ is subtracted, all averages have finite limits.",
+          "hint": "What does one subtract?"
+        }
+      ]
+    },
+    "spde-structures": {
+      "title": "Subcritical equations and regularity structures",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "In $d=3$ white noise in space and time has a roughness just below $-\\tfrac52$. What is the number for the linear solution $Z$?",
+          "answer": -0.5,
+          "tol": 1e-06,
+          "explain": "The heat equation gains $2$: $-\\tfrac52+2=-\\tfrac12$.",
+          "hint": "How much does the heat equation gain?"
+        },
+        {
+          "type": "mcq",
+          "q": "A function of roughness $0.3$ is to be multiplied by a distribution of roughness $-0.5$. What does the rule say?",
+          "choices": [
+            "The rule does not guarantee the product.",
+            "The product is always defined.",
+            "The product has the roughness $0.8$."
+          ],
+          "answer": 0,
+          "explain": "$0.3-0.5<0$. Extra knowledge about the two factors is needed.",
+          "hint": "Add the two numbers."
+        },
+        {
+          "type": "mcq",
+          "q": "What takes the place of Taylor polynomials in Hairer's theory?",
+          "choices": [
+            "sums that also contain objects built from the noise",
+            "polynomials of higher degree",
+            "Fourier series of the solution"
+          ],
+          "answer": 0,
+          "explain": "Near each point the solution looks like these objects, not like a polynomial.",
+          "hint": "What does the solution look like through a microscope?"
+        }
+      ]
+    },
+    "spde-equilibrium": {
+      "title": "Equilibrium of a stochastic PDE",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "A particle satisfies $dx=-\\tfrac12V'(x)\\,dt+dB$ with $V(x)=x^2$. What is its equilibrium?",
+          "choices": [
+            "the point $0$",
+            "a normal law with the variance $2$",
+            "a normal law with the variance $\\tfrac12$"
+          ],
+          "answer": 2,
+          "explain": "The density is proportional to $e^{-x^2}$, and this is $e^{-x^2/2\\sigma^2}$ with $\\sigma^2=\\tfrac12$.",
+          "hint": "Compare $e^{-V}$ with the normal density."
+        },
+        {
+          "type": "mcq",
+          "q": "What is the idea of stochastic quantization?",
+          "choices": [
+            "One replaces a random field by its mean.",
+            "One solves an SPDE on a quantum computer.",
+            "One gets the law of a random field as the equilibrium of an SPDE."
+          ],
+          "answer": 2,
+          "explain": "The equation is chosen so that $e^{-V}$ is its equilibrium.",
+          "hint": "What does the solution do after a long time?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which energy belongs to $\\partial_tu=\\tfrac12\\Delta u-u^3+\\xi$?",
+          "choices": [
+            "$\\int(\\tfrac12|\\nabla u|^2+\\tfrac12u^4)$",
+            "$\\int(\\tfrac12|\\nabla u|^2+u^3)$",
+            "$\\int(\\tfrac12|\\nabla u|^2-u^4)$"
+          ],
+          "answer": 0,
+          "explain": "$\\tfrac12F'(u)=u^3$ gives $F(u)=\\tfrac12u^4$.",
+          "hint": "Which $F$ has $\\tfrac12F'(u)=u^3$?"
+        }
+      ]
+    }
+  }
+}

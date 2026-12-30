@@ -172,6 +172,12 @@ Any question type may carry a `hint` field — a short nudge the learner can rev
 
 `scripts/generate-hints.mjs` (and the `generate-hints` skill) auto-derives missing hints for hard-tier questions from their `explain` text.
 
+A hint is a whole sentence. Don't cut the explanation off with "…".
+
+## Naming the options
+
+In `explain`, `hint` and the choices themselves, name an option by what it says ("$S_3$ fails because …"), never by a number or a letter ("option 2", "choice (b)", "both (A) and (C)"). The page shows the choices of `mcq`, `multi-select` and `proof-completion` as plain buttons with no label. What it does number: the steps of a proof and the positions of an ordering, both from 1, while the bank's `answer` counts from 0; so the flawed step of a `spot-the-error` with `"answer": 2` is "step 3". Labels that the question itself defines can be used. `scripts/validate-quiz-references.mjs` (rebuild step `quiz-references`) fails on a reference the reader cannot follow.
+
 ## Three-tier mastery model
 
 `js/progress.js` tracks **three tiers per concept**: `'v1'`, `'hard'`, `'expert'`. The full API surface and storage-coercion rules live in JSDoc at the top of [`js/progress.js`](../js/progress.js). The operational rules:

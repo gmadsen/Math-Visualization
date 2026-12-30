@@ -1,0 +1,363 @@
+{
+  "topic": "conformal-field-theory",
+  "quizzes": {
+    "cft-critical": {
+      "title": "Scaling dimension of a field",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "A field has the scaling dimension $\\Delta=\\tfrac12$. By which factor does the correlation $\\langle\\phi(x)\\phi(y)\\rangle$ fall when the distance becomes $5$ times as large?",
+          "answer": 5,
+          "tol": 1e-06,
+          "explain": "The correlation is $r^{-2\\Delta}=r^{-1}$.",
+          "hint": "What is $r^{-2\\Delta}$ here?"
+        },
+        {
+          "type": "mcq",
+          "q": "What is special about the critical temperature?",
+          "choices": [
+            "Distant magnets are independent.",
+            "All magnets point the same way.",
+            "The correlations have no length of their own."
+          ],
+          "answer": 2,
+          "explain": "A power stays the same power if the unit of length is changed. An exponential contains a length.",
+          "hint": "Compare a power with an exponential."
+        },
+        {
+          "type": "numeric",
+          "q": "In a plane model $\\Delta_\\sigma=\\tfrac3{40}$ and $\\Delta_\\varepsilon=\\tfrac15$. What is $\\beta=\\frac{\\Delta_\\sigma}{2-\\Delta_\\varepsilon}$?",
+          "answer": 0.041666666666666664,
+          "tol": 0.0002,
+          "explain": "$\\tfrac3{40}:\\tfrac95=\\tfrac3{40}\\cdot\\tfrac59=\\tfrac1{24}\\approx0.0417$.",
+          "hint": "First compute $2-\\Delta_\\varepsilon$."
+        }
+      ]
+    },
+    "cft-local": {
+      "title": "Primary fields and conformal maps",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "A primary field has $\\Delta=1$. The map is $f(w)=3w$. What is $\\langle\\phi(0)\\phi(1)\\rangle$ if one computes it with $f$: the factor $|f'|^\\Delta$ for both points, times $\\langle\\phi(0)\\phi(3)\\rangle$?",
+          "answer": 1,
+          "tol": 1e-06,
+          "explain": "$3\\cdot3\\cdot3^{-2}=1$, as it must be: $1^{-2}=1$.",
+          "hint": "$\\langle\\phi(0)\\phi(3)\\rangle=3^{-2}$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why is the plane special for this theory?",
+          "choices": [
+            "Magnets exist only in the plane.",
+            "There all correlations are constant.",
+            "There every holomorphic function gives a conformal map."
+          ],
+          "answer": 2,
+          "explain": "In three and more dimensions only finitely many parameters are left.",
+          "hint": "How many conformal maps are there?"
+        },
+        {
+          "type": "mcq",
+          "q": "On a cylinder the correlation falls exponentially, although the model is critical. Why?",
+          "choices": [
+            "The map makes the magnets weaker.",
+            "The circumference is a length, and the correlation can depend on it.",
+            "The model is not critical on a cylinder."
+          ],
+          "answer": 1,
+          "explain": "For distances much smaller than the circumference the power is still there.",
+          "hint": "Which length is there now?"
+        }
+      ]
+    },
+    "cft-points": {
+      "title": "Correlations of three and four fields",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "What is the cross-ratio $x=\\frac{z_{12}z_{34}}{z_{13}z_{24}}$ of the points $0,1,3,4$ in this order?",
+          "answer": 0.1111111111111111,
+          "tol": 0.001,
+          "explain": "$\\frac{(-1)(-1)}{(-3)(-3)}=\\tfrac19$.",
+          "hint": "$z_{12}=0-1$."
+        },
+        {
+          "type": "mcq",
+          "q": "What does symmetry leave open in a correlation of three primary fields?",
+          "choices": [
+            "a function of the cross-ratio",
+            "one number",
+            "nothing"
+          ],
+          "answer": 1,
+          "explain": "A Möbius map takes any three points to any other three, so the dependence on the points is fixed.",
+          "hint": "Is there a cross-ratio of three points?"
+        },
+        {
+          "type": "mcq",
+          "q": "Two primary fields have the scaling dimensions $\\tfrac18$ and $1$. What is their correlation in the plane?",
+          "choices": [
+            "$0$",
+            "$r^{-9/8}$",
+            "$r^{-1/4}$"
+          ],
+          "answer": 0,
+          "explain": "Primary fields with different scaling dimensions are not correlated.",
+          "hint": "Look at the rule for two points."
+        }
+      ]
+    },
+    "cft-stress": {
+      "title": "Stress tensor and the central charge of a theory",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "A field has the weights $h=\\tfrac32$ and $\\bar h=\\tfrac12$. What is its scaling dimension?",
+          "answer": 2,
+          "tol": 1e-06,
+          "explain": "$\\Delta=h+\\bar h=2$, and its spin is $1$.",
+          "hint": "Add the weights."
+        },
+        {
+          "type": "numeric",
+          "q": "Three critical magnets lie on top of one another and do not notice each other. What is the central charge?",
+          "answer": 1.5,
+          "tol": 1e-06,
+          "explain": "Central charges add up: $3\\cdot\\tfrac12$.",
+          "hint": "What is $c$ for one magnet?"
+        },
+        {
+          "type": "mcq",
+          "q": "What do the poles of $T(z)$ at another field say?",
+          "choices": [
+            "how the field reacts to a deformation of the plane",
+            "where the field is $0$",
+            "how large the plane is"
+          ],
+          "answer": 0,
+          "explain": "The double pole gives the weight, the simple pole the derivative.",
+          "hint": "What is $T$ made for?"
+        }
+      ]
+    },
+    "cft-energy": {
+      "title": "Schwarzian derivative and the energy of a ring",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "For which maps is the extra term of $T$ equal to $0$?",
+          "choices": [
+            "for all conformal maps",
+            "for the Möbius maps",
+            "only for the map that moves nothing"
+          ],
+          "answer": 1,
+          "explain": "The Schwarzian derivative is $0$ exactly for Möbius maps.",
+          "hint": "The plane as a whole is not changed by them."
+        },
+        {
+          "type": "numeric",
+          "q": "The lowest energy of a ring is $-\\tfrac{\\pi c}{6L}$. A ring of length $L=\\pi$ has the lowest energy $-0.2$. What is $c$?",
+          "answer": 1.2,
+          "tol": 0.001,
+          "explain": "$\\tfrac c6=0.2$.",
+          "hint": "Put in $L=\\pi$."
+        },
+        {
+          "type": "mcq",
+          "q": "One measures the distances of the energy levels of a ring from the lowest one. What do their ratios give?",
+          "choices": [
+            "the ratios of the scaling dimensions",
+            "the length of the ring",
+            "the temperature"
+          ],
+          "answer": 0,
+          "explain": "Each distance is $\\tfrac{2\\pi}L\\Delta$, and $L$ cancels in the ratio.",
+          "hint": "Which factor do all distances have in common?"
+        }
+      ]
+    },
+    "cft-algebra": {
+      "title": "Virasoro generators and descendants",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "How many partitions does the number $4$ have? This is the number of descendants at the level $4$ if these states are all independent.",
+          "answer": 5,
+          "tol": 1e-06,
+          "explain": "$4$, $3+1$, $2+2$, $2+1+1$ and $1+1+1+1$.",
+          "hint": "Begin with the largest part."
+        },
+        {
+          "type": "numeric",
+          "q": "What is the squared length of $L_{-1}|h\\rangle$ for $h=\\tfrac3{80}$? The state $|h\\rangle$ has the length $1$.",
+          "answer": 0.075,
+          "tol": 0.0001,
+          "explain": "It is $2h$.",
+          "hint": "Use $[L_1,L_{-1}]=2L_0$."
+        },
+        {
+          "type": "mcq",
+          "q": "What does $L_{-3}$ do to the weight of a state?",
+          "choices": [
+            "It lowers it by $3$.",
+            "It multiplies it by $3$.",
+            "It raises it by $3$."
+          ],
+          "answer": 2,
+          "explain": "$[L_0,L_{-3}]=3L_{-3}$.",
+          "hint": "Look at $[L_0,L_{-n}]$."
+        }
+      ]
+    },
+    "cft-minimal": {
+      "title": "Null states and the unitary minimal models",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "What is the central charge $1-\\frac6{m(m+1)}$ for $m=4$?",
+          "answer": 0.7,
+          "tol": 0.0001,
+          "explain": "$1-\\tfrac6{20}=\\tfrac7{10}$.",
+          "hint": "$m(m+1)=20$."
+        },
+        {
+          "type": "mcq",
+          "q": "What is a null state good for?",
+          "choices": [
+            "It has the lowest energy.",
+            "It gives a differential equation for correlations.",
+            "It makes the central charge $0$."
+          ],
+          "answer": 1,
+          "explain": "The state is $0$, and so a combination of derivatives of the correlation is $0$ too.",
+          "hint": "What do $L_{-1}$ and $L_{-2}$ do in a correlation?"
+        },
+        {
+          "type": "numeric",
+          "q": "How many different fields does the table of the model $m=6$ have? Each field stands in two cells.",
+          "answer": 15,
+          "tol": 1e-06,
+          "explain": "$5\\cdot6=30$ cells, and half of that.",
+          "hint": "The table has $m-1$ rows and $m$ columns."
+        }
+      ]
+    },
+    "cft-fusion": {
+      "title": "Fusion rules and the conformal bootstrap",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Two energy fields of the critical magnet come close together. Which primary fields can one see from far away?",
+          "choices": [
+            "$1$ and $\\varepsilon$",
+            "$\\sigma$",
+            "only $1$"
+          ],
+          "answer": 2,
+          "explain": "$\\varepsilon\\times\\varepsilon=1$.",
+          "hint": "Look at the three fusion rules."
+        },
+        {
+          "type": "mcq",
+          "q": "Why is $\\langle\\sigma\\sigma\\sigma\\rangle=0$ for the magnet?",
+          "choices": [
+            "$\\sigma\\times\\sigma$ does not contain $\\sigma$.",
+            "Three points have no cross-ratio.",
+            "The field $\\sigma$ has a scaling dimension below $1$."
+          ],
+          "answer": 0,
+          "explain": "After two spins have met, there is $1$ or $\\varepsilon$, and neither is correlated with $\\sigma$. One can also turn all magnets around.",
+          "hint": "Let two of them meet first."
+        },
+        {
+          "type": "mcq",
+          "q": "What does crossing symmetry compare?",
+          "choices": [
+            "two ways to bring four fields together in pairs",
+            "a theory and its mirror image",
+            "the plane and the cylinder"
+          ],
+          "answer": 0,
+          "explain": "Both sums must give the same correlation of four fields.",
+          "hint": "In which order can the fields meet?"
+        }
+      ]
+    },
+    "cft-torus": {
+      "title": "Partition function on a torus",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Why must $Z(\\tau)=Z(-\\tfrac1\\tau)$ hold?",
+          "choices": [
+            "Both numbers have the same imaginary part.",
+            "The central charge is less than $1$.",
+            "Both numbers describe the same torus."
+          ],
+          "answer": 2,
+          "explain": "One can choose either direction of the torus as time.",
+          "hint": "What do $\\tau$ and $-\\tfrac1\\tau$ have in common?"
+        },
+        {
+          "type": "numeric",
+          "q": "The matrix $S$ of the magnet has the first row $\\tfrac12(1,1,\\sqrt2)$. What is the sum of the squares of this row?",
+          "answer": 1,
+          "tol": 1e-06,
+          "explain": "$\\tfrac14(1+1+2)=1$. The matrix is orthogonal.",
+          "hint": "Square each entry."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does the family of $h=0$ in the magnet have no state at the level $1$?",
+          "choices": [
+            "The level $1$ belongs to $\\varepsilon$.",
+            "Its state $L_{-1}|0\\rangle$ has the length $0$.",
+            "The central charge is $\\tfrac12$."
+          ],
+          "answer": 1,
+          "explain": "$\\|L_{-1}|h\\rangle\\|^2=2h$, and here $h=0$. A shift does not change the empty plane.",
+          "hint": "Use the formula $2h$."
+        }
+      ]
+    },
+    "cft-proofs": {
+      "title": "Conformal invariance proved for grids",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "What does $c=\\frac{(3\\kappa-8)(6-\\kappa)}{2\\kappa}$ give for $\\kappa=2$?",
+          "answer": -2,
+          "tol": 1e-06,
+          "explain": "$\\frac{(-2)\\cdot4}4=-2$.",
+          "hint": "Put in $\\kappa=2$."
+        },
+        {
+          "type": "mcq",
+          "q": "For which model is conformal invariance <em>not</em> yet proved?",
+          "choices": [
+            "percolation on the square grid",
+            "percolation on the triangular grid",
+            "the Ising model on the square grid"
+          ],
+          "answer": 0,
+          "explain": "Smirnov's proof uses a special property of the triangular grid.",
+          "hint": "Smirnov treated two of them."
+        },
+        {
+          "type": "mcq",
+          "q": "What did Schramm assume about the border of an island?",
+          "choices": [
+            "that it is a smooth curve",
+            "that it is conformally invariant",
+            "that it is a straight line at large scales"
+          ],
+          "answer": 1,
+          "explain": "Together with a property of the grid models this leaves only one parameter $\\kappa$.",
+          "hint": "Which symmetry is this page about?"
+        }
+      ]
+    }
+  }
+}

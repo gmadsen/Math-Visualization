@@ -1,0 +1,397 @@
+{
+  "topic": "approximation-theory",
+  "title": "Approximation Theory",
+  "hero": "<section class=\"hero\">\n  <h1>As close as a polynomial can come</h1>\n  <p class=\"sub\">A computer knows a function only through simple ones that are close to it. How close can a polynomial come? This page builds polynomials from coins, falls into Runge's trap, finds the best places to measure, and sees how the smoothness of a function sets the price.</p>\n</section>",
+  "sections": [
+    {
+      "id": "weierstrass",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"weierstrass\">\n<h2>1. Every continuous function</h2>\n<p>A computer can add and multiply. With these two operations alone it can compute polynomials, and nothing else. How does it find $\\sin x$ or $\\sqrt x$? It uses a polynomial that is close enough. This page asks how close a polynomial can come, how to find a good one, and what the price is.</p>\n<p>We measure the distance of two functions on an interval by the <em>largest</em> error, $\\max_x|f(x)-p(x)|$. A small distance means that $p$ is good everywhere, and not only on average.</p>\n<div class=\"note\"><strong>Theorem</strong> (Weierstrass, 1885). Let $f$ be continuous on $[a,b]$. For each $\\varepsilon>0$ there is a polynomial $p$ with $|f(x)-p(x)|\\lt \\varepsilon$ for all $x$ in $[a,b]$.</div>\n<p>The function may have corners, or even a corner at every point. The Taylor series does not help here, since it needs derivatives. In 1912 Sergei Bernstein found a proof with coins.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "proof-scrubber",
+          "params": {
+            "widgetId": "w-bernstein",
+            "title": "A polynomial from throwing coins",
+            "hint": "step through; in steps 2 to 4, choose each move before it is shown",
+            "viewBox": "0 0 420 126",
+            "steps": [
+              {
+                "title": "Throw a coin",
+                "body": "Let $f$ be continuous on $[0,1]$. Take a coin that shows heads with probability $x$, and throw it $n$ times. Let $S$ be the number of heads. The bars show the chances of $S/n$ for $n=20$ and $x=0.3$.",
+                "svgInner": "<path d=\"M60 96H360\" stroke=\"var(--mute)\" stroke-width=\"1.5\"/><path d=\"M75 96v-2.1\" stroke=\"var(--blue)\" stroke-width=\"8\"/><path d=\"M90 96v-8.4\" stroke=\"var(--blue)\" stroke-width=\"8\"/><path d=\"M105 96v-21.5\" stroke=\"var(--blue)\" stroke-width=\"8\"/><path d=\"M120 96v-39.1\" stroke=\"var(--blue)\" stroke-width=\"8\"/><path d=\"M135 96v-53.7\" stroke=\"var(--blue)\" stroke-width=\"8\"/><path d=\"M150 96v-57.5\" stroke=\"var(--blue)\" stroke-width=\"8\"/><path d=\"M165 96v-49.3\" stroke=\"var(--blue)\" stroke-width=\"8\"/><path d=\"M180 96v-34.3\" stroke=\"var(--blue)\" stroke-width=\"8\"/><path d=\"M195 96v-19.6\" stroke=\"var(--blue)\" stroke-width=\"8\"/><path d=\"M210 96v-9.2\" stroke=\"var(--blue)\" stroke-width=\"8\"/><path d=\"M225 96v-3.6\" stroke=\"var(--blue)\" stroke-width=\"8\"/><path d=\"M240 96v-1.2\" stroke=\"var(--blue)\" stroke-width=\"8\"/><path d=\"M150 96v7\" stroke=\"var(--ink)\" stroke-width=\"1.5\"/><text x=\"150\" y=\"116\" font-size=\"14\" text-anchor=\"middle\">x</text><text x=\"60\" y=\"116\" font-size=\"13\" text-anchor=\"middle\">0</text><text x=\"360\" y=\"116\" font-size=\"13\" text-anchor=\"middle\">1</text><text x=\"220\" y=\"116\" font-size=\"13\" text-anchor=\"middle\">S/n</text>"
+              },
+              {
+                "title": "The mean is a polynomial",
+                "body": "$B_n(x)=E\\left[f\\left(\\tfrac Sn\\right)\\right]=\\sum_{k=0}^nf\\left(\\tfrac kn\\right)\\binom nkx^k(1-x)^{n-k}$. This is <strong>Bernstein's polynomial</strong> of $f$.",
+                "svgInner": "<path d=\"M60 96H360\" stroke=\"var(--mute)\" stroke-width=\"1.5\"/><path d=\"M75 96v-2.1\" stroke=\"var(--blue)\" stroke-width=\"8\"/><path d=\"M90 96v-8.4\" stroke=\"var(--blue)\" stroke-width=\"8\"/><path d=\"M105 96v-21.5\" stroke=\"var(--blue)\" stroke-width=\"8\"/><path d=\"M120 96v-39.1\" stroke=\"var(--blue)\" stroke-width=\"8\"/><path d=\"M135 96v-53.7\" stroke=\"var(--blue)\" stroke-width=\"8\"/><path d=\"M150 96v-57.5\" stroke=\"var(--blue)\" stroke-width=\"8\"/><path d=\"M165 96v-49.3\" stroke=\"var(--blue)\" stroke-width=\"8\"/><path d=\"M180 96v-34.3\" stroke=\"var(--blue)\" stroke-width=\"8\"/><path d=\"M195 96v-19.6\" stroke=\"var(--blue)\" stroke-width=\"8\"/><path d=\"M210 96v-9.2\" stroke=\"var(--blue)\" stroke-width=\"8\"/><path d=\"M225 96v-3.6\" stroke=\"var(--blue)\" stroke-width=\"8\"/><path d=\"M240 96v-1.2\" stroke=\"var(--blue)\" stroke-width=\"8\"/><path d=\"M60.0 41.9L65.0 39.9L70.0 38.0L75.0 36.3L80.0 34.6L85.0 33.0L90.0 31.6L95.0 30.4L100.0 29.2L105.0 28.3L110.0 27.5L115.0 26.8L120.0 26.4L125.0 26.1L130.0 26.0L135.0 26.1L140.0 26.3L145.0 26.8L150.0 27.4L155.0 28.2L160.0 29.1L165.0 30.2L170.0 31.5L175.0 32.9L180.0 34.4L185.0 36.1L190.0 37.9L195.0 39.7L200.0 41.7L205.0 43.7L210.0 45.8L215.0 47.9L220.0 50.1L225.0 52.2L230.0 54.4L235.0 56.5L240.0 58.6L245.0 60.7L250.0 62.7L255.0 64.7L260.0 66.5L265.0 68.2L270.0 69.9L275.0 71.4L280.0 72.8L285.0 74.0L290.0 75.1L295.0 76.0L300.0 76.7L305.0 77.3L310.0 77.7L315.0 77.9L320.0 78.0L325.0 77.9L330.0 77.5L335.0 77.1L340.0 76.4L345.0 75.5L350.0 74.6L355.0 73.4L360.0 72.1\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"2.2\"/><text x=\"366\" y=\"50\" font-size=\"15\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">f</text><path d=\"M150 96v7\" stroke=\"var(--ink)\" stroke-width=\"1.5\"/><text x=\"150\" y=\"116\" font-size=\"14\" text-anchor=\"middle\">x</text><text x=\"60\" y=\"116\" font-size=\"13\" text-anchor=\"middle\">0</text><text x=\"360\" y=\"116\" font-size=\"13\" text-anchor=\"middle\">1</text><text x=\"220\" y=\"116\" font-size=\"13\" text-anchor=\"middle\">S/n</text>",
+                "ask": {
+                  "prompt": "The mean of $f(S/n)$ depends on $x$. What kind of function of $x$ is it?",
+                  "options": [
+                    "a step function",
+                    "a polynomial of degree at most $n$",
+                    "the function $f$ itself"
+                  ],
+                  "answer": 1,
+                  "why": "The chance of $k$ heads is $\\binom nkx^k(1-x)^{n-k}$. The numbers $f(k/n)$ do not depend on $x$."
+                }
+              },
+              {
+                "title": "Where is S/n?",
+                "body": "The variance of $S/n$ is $\\tfrac{x(1-x)}n\\le\\tfrac1{4n}$. So for large $n$ the point $S/n$ is very probably near $x$, and equally well for all $x$.",
+                "svgInner": "<path d=\"M60 96H360\" stroke=\"var(--mute)\" stroke-width=\"1.5\"/><path d=\"M75 96v-2.1\" stroke=\"var(--blue)\" stroke-width=\"8\"/><path d=\"M90 96v-8.4\" stroke=\"var(--blue)\" stroke-width=\"8\"/><path d=\"M105 96v-21.5\" stroke=\"var(--yellow)\" stroke-width=\"8\"/><path d=\"M120 96v-39.1\" stroke=\"var(--yellow)\" stroke-width=\"8\"/><path d=\"M135 96v-53.7\" stroke=\"var(--yellow)\" stroke-width=\"8\"/><path d=\"M150 96v-57.5\" stroke=\"var(--yellow)\" stroke-width=\"8\"/><path d=\"M165 96v-49.3\" stroke=\"var(--yellow)\" stroke-width=\"8\"/><path d=\"M180 96v-34.3\" stroke=\"var(--yellow)\" stroke-width=\"8\"/><path d=\"M195 96v-19.6\" stroke=\"var(--yellow)\" stroke-width=\"8\"/><path d=\"M210 96v-9.2\" stroke=\"var(--blue)\" stroke-width=\"8\"/><path d=\"M225 96v-3.6\" stroke=\"var(--blue)\" stroke-width=\"8\"/><path d=\"M240 96v-1.2\" stroke=\"var(--blue)\" stroke-width=\"8\"/><path d=\"M60.0 41.9L65.0 39.9L70.0 38.0L75.0 36.3L80.0 34.6L85.0 33.0L90.0 31.6L95.0 30.4L100.0 29.2L105.0 28.3L110.0 27.5L115.0 26.8L120.0 26.4L125.0 26.1L130.0 26.0L135.0 26.1L140.0 26.3L145.0 26.8L150.0 27.4L155.0 28.2L160.0 29.1L165.0 30.2L170.0 31.5L175.0 32.9L180.0 34.4L185.0 36.1L190.0 37.9L195.0 39.7L200.0 41.7L205.0 43.7L210.0 45.8L215.0 47.9L220.0 50.1L225.0 52.2L230.0 54.4L235.0 56.5L240.0 58.6L245.0 60.7L250.0 62.7L255.0 64.7L260.0 66.5L265.0 68.2L270.0 69.9L275.0 71.4L280.0 72.8L285.0 74.0L290.0 75.1L295.0 76.0L300.0 76.7L305.0 77.3L310.0 77.7L315.0 77.9L320.0 78.0L325.0 77.9L330.0 77.5L335.0 77.1L340.0 76.4L345.0 75.5L350.0 74.6L355.0 73.4L360.0 72.1\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"2.2\"/><text x=\"366\" y=\"50\" font-size=\"15\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">f</text><path d=\"M150 96v7\" stroke=\"var(--ink)\" stroke-width=\"1.5\"/><text x=\"150\" y=\"116\" font-size=\"14\" text-anchor=\"middle\">x</text><text x=\"60\" y=\"116\" font-size=\"13\" text-anchor=\"middle\">0</text><text x=\"360\" y=\"116\" font-size=\"13\" text-anchor=\"middle\">1</text><text x=\"220\" y=\"116\" font-size=\"13\" text-anchor=\"middle\">S/n</text>",
+                "ask": {
+                  "prompt": "Where does $S/n$ lie for large $n$?",
+                  "options": [
+                    "very probably near $x$",
+                    "very probably near $\\tfrac12$",
+                    "anywhere between $0$ and $1$"
+                  ],
+                  "answer": 0,
+                  "why": "This is the law of large numbers."
+                }
+              },
+              {
+                "title": "The error is small",
+                "body": "Near $x$ the values of $f$ are close to $f(x)$. The rare cases where $S/n$ is far away count little, because $f$ is bounded. So $B_n(x)$ is close to $f(x)$, for all $x$ at once. $\\ \\blacksquare$",
+                "svgInner": "<path d=\"M60 96H360\" stroke=\"var(--mute)\" stroke-width=\"1.5\"/><path d=\"M75 96v-2.1\" stroke=\"var(--blue)\" stroke-width=\"8\"/><path d=\"M90 96v-8.4\" stroke=\"var(--blue)\" stroke-width=\"8\"/><path d=\"M105 96v-21.5\" stroke=\"var(--yellow)\" stroke-width=\"8\"/><path d=\"M120 96v-39.1\" stroke=\"var(--yellow)\" stroke-width=\"8\"/><path d=\"M135 96v-53.7\" stroke=\"var(--yellow)\" stroke-width=\"8\"/><path d=\"M150 96v-57.5\" stroke=\"var(--yellow)\" stroke-width=\"8\"/><path d=\"M165 96v-49.3\" stroke=\"var(--yellow)\" stroke-width=\"8\"/><path d=\"M180 96v-34.3\" stroke=\"var(--yellow)\" stroke-width=\"8\"/><path d=\"M195 96v-19.6\" stroke=\"var(--yellow)\" stroke-width=\"8\"/><path d=\"M210 96v-9.2\" stroke=\"var(--blue)\" stroke-width=\"8\"/><path d=\"M225 96v-3.6\" stroke=\"var(--blue)\" stroke-width=\"8\"/><path d=\"M240 96v-1.2\" stroke=\"var(--blue)\" stroke-width=\"8\"/><path d=\"M60.0 41.9L65.0 39.9L70.0 38.0L75.0 36.3L80.0 34.6L85.0 33.0L90.0 31.6L95.0 30.4L100.0 29.2L105.0 28.3L110.0 27.5L115.0 26.8L120.0 26.4L125.0 26.1L130.0 26.0L135.0 26.1L140.0 26.3L145.0 26.8L150.0 27.4L155.0 28.2L160.0 29.1L165.0 30.2L170.0 31.5L175.0 32.9L180.0 34.4L185.0 36.1L190.0 37.9L195.0 39.7L200.0 41.7L205.0 43.7L210.0 45.8L215.0 47.9L220.0 50.1L225.0 52.2L230.0 54.4L235.0 56.5L240.0 58.6L245.0 60.7L250.0 62.7L255.0 64.7L260.0 66.5L265.0 68.2L270.0 69.9L275.0 71.4L280.0 72.8L285.0 74.0L290.0 75.1L295.0 76.0L300.0 76.7L305.0 77.3L310.0 77.7L315.0 77.9L320.0 78.0L325.0 77.9L330.0 77.5L335.0 77.1L340.0 76.4L345.0 75.5L350.0 74.6L355.0 73.4L360.0 72.1\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"2.2\"/><text x=\"366\" y=\"50\" font-size=\"15\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">f</text><path d=\"M150 96v7\" stroke=\"var(--ink)\" stroke-width=\"1.5\"/><text x=\"150\" y=\"116\" font-size=\"14\" text-anchor=\"middle\">x</text><text x=\"60\" y=\"116\" font-size=\"13\" text-anchor=\"middle\">0</text><text x=\"360\" y=\"116\" font-size=\"13\" text-anchor=\"middle\">1</text><text x=\"220\" y=\"116\" font-size=\"13\" text-anchor=\"middle\">S/n</text>",
+                "ask": {
+                  "prompt": "Where do we need that $f$ is continuous?",
+                  "options": [
+                    "so that $f$ has a derivative",
+                    "so that $B_n$ is a polynomial",
+                    "so that $f(S/n)$ is near $f(x)$ when $S/n$ is near $x$"
+                  ],
+                  "answer": 2,
+                  "why": "On a closed interval a continuous function is even uniformly continuous. So one distance works for all $x$."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-bernstein"
+        },
+        {
+          "type": "widget",
+          "slug": "approx-curves",
+          "params": {
+            "widgetId": "w-coins",
+            "mode": "coins",
+            "title": "How fast does it work?",
+            "hint": "drag the point or use the arrow keys, and choose the degree; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>So the proof gives a polynomial, but not a good one. In the figure degree $64$ is needed for an error of $0.1$. The rest of the page looks for better ways.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./probability-theory.html#lln\">Law of large numbers</a></li>\n    <li><a href=\"./real-analysis.html#uniform-convergence\">Uniform convergence</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./approximation-theory.html#runge\">Approximation Theory</a> · Interpolation and Runge's phenomenon</div>\n    <div><a href=\"./approximation-theory.html#dense\">Approximation Theory</a> · Stone–Weierstrass theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "ap-weierstrass",
+          "html": "<div class=\"quiz\" data-concept=\"ap-weierstrass\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "runge",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"runge\">\n<h2>2. A trap</h2>\n<p>Here is a natural idea. Measure $f$ at $n$ points, the <strong>nodes</strong>, and take the polynomial of degree less than $n$ that has the same values there. There is exactly one: two of them would differ by a polynomial of degree less than $n$ with $n$ zeros, and that is $0$. This is called <strong>interpolation</strong>. With more and more nodes it should become better and better. Try it with a harmless function.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "approx-curves",
+          "params": {
+            "widgetId": "w-interpolate",
+            "mode": "interpolate",
+            "title": "More nodes, better polynomial?",
+            "hint": "choose the number of nodes, move them towards the ends, and drag the point; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>With equal distances the error grows without limit. Carl Runge found this in 1901, so it is called <strong>Runge's phenomenon</strong>. The function has derivatives of every order, and still it goes wrong. The same values, taken at other places, give an excellent result.</p>\n<p>So Weierstrass's theorem says that good polynomials exist. It does not say that a natural method finds them.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "ap-runge",
+          "html": "<div class=\"quiz\" data-concept=\"ap-runge\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./approximation-theory.html#chebyshev\">Approximation Theory</a> · Chebyshev polynomials</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "chebyshev",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"chebyshev\">\n<h2>3. Where to put the nodes</h2>\n<p>Why are the ends dangerous? If $f$ has $n$ derivatives, the error of the interpolation at the nodes $x_1,\\dots,x_n$ is</p>\n$$f(x)-p(x)=\\frac{f^{(n)}(\\xi)}{n!}\\,(x-x_1)(x-x_2)\\cdots(x-x_n)$$\n<p>for some $\\xi$ that depends on $x$. We cannot change $f$. But we can choose the nodes so that the product $w(x)=(x-x_1)\\cdots(x-x_n)$ stays small on the whole interval. Try it for three nodes.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "approx-curves",
+          "params": {
+            "widgetId": "w-nodes",
+            "mode": "nodes",
+            "title": "Keep the product small",
+            "hint": "drag the three zeros or use the arrow keys; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>The best curve swings between two heights and touches both as often as possible. We know such curves: the cosine does this. The <strong>Chebyshev polynomial</strong> $T_n$ is defined by</p>\n$$T_n(\\cos\\theta)=\\cos(n\\theta).$$\n<p>From $\\cos((n+1)\\theta)+\\cos((n-1)\\theta)=2\\cos\\theta\\cos(n\\theta)$ we get $T_{n+1}(x)=2x\\,T_n(x)-T_{n-1}(x)$, with $T_0=1$ and $T_1=x$. So $T_2=2x^2-1$ and $T_3=4x^3-3x$. For $n\\ge1$ the leading coefficient of $T_n$ is $2^{n-1}$. The zeros are $\\cos\\frac{(2k-1)\\pi}{2n}$ for $k=1,\\dots,n$: equal steps on a circle, seen from the side. That is why they crowd near the ends.</p>\n<div class=\"note\"><strong>Theorem</strong> (Chebyshev). Among all polynomials $x^n+\\dots$ with leading coefficient $1$, the polynomial $2^{1-n}T_n$ has the smallest maximum on $[-1,1]$. This maximum is $2^{1-n}$.</div>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "proof-scrubber",
+          "params": {
+            "widgetId": "w-minimal",
+            "title": "Nobody does better",
+            "hint": "step through; in steps 2 to 4, choose each move before it is shown",
+            "viewBox": "0 0 420 130",
+            "steps": [
+              {
+                "title": "The best curve",
+                "body": "The blue curve is $2^{1-n}T_n$, here with $n=4$. At $n+1$ points it takes the values $\\pm2^{1-n}$, with alternating signs.",
+                "svgInner": "<path d=\"M60 22H360\" stroke=\"var(--pink)\" stroke-width=\"1.3\" stroke-dasharray=\"5 4\"/><path d=\"M60 102H360\" stroke=\"var(--pink)\" stroke-width=\"1.3\" stroke-dasharray=\"5 4\"/><text x=\"52\" y=\"27\" font-size=\"13\" text-anchor=\"end\">1/8</text><text x=\"52\" y=\"107\" font-size=\"13\" text-anchor=\"end\">−1/8</text><path d=\"M60.0 22.0L61.9 29.8L63.8 37.0L65.6 43.8L67.5 50.2L69.4 56.1L71.3 61.5L73.1 66.6L75.0 71.2L76.9 75.5L78.8 79.4L80.6 83.0L82.5 86.2L84.4 89.0L86.3 91.6L88.1 93.8L90.0 95.7L91.9 97.4L93.8 98.8L95.6 99.9L97.5 100.8L99.4 101.4L101.3 101.8L103.1 102.0L105.0 102.0L106.9 101.8L108.8 101.4L110.6 100.8L112.5 100.1L114.4 99.2L116.3 98.2L118.1 97.0L120.0 95.7L121.9 94.3L123.8 92.8L125.6 91.2L127.5 89.5L129.4 87.7L131.3 85.9L133.1 84.0L135.0 82.0L136.9 80.0L138.8 77.9L140.6 75.8L142.5 73.7L144.4 71.5L146.3 69.4L148.1 67.2L150.0 65.0L151.9 62.8L153.8 60.7L155.6 58.5L157.5 56.4L159.4 54.3L161.3 52.2L163.1 50.2L165.0 48.2L166.9 46.3L168.8 44.4L170.6 42.5L172.5 40.8L174.4 39.0L176.3 37.4L178.1 35.8L180.0 34.3L181.9 32.9L183.8 31.5L185.6 30.2L187.5 29.0L189.4 27.9L191.3 26.9L193.1 26.0L195.0 25.2L196.9 24.4L198.8 23.8L200.6 23.2L202.5 22.8L204.4 22.4L206.3 22.2L208.1 22.0L210.0 22.0L211.9 22.0L213.8 22.2L215.6 22.4L217.5 22.8L219.4 23.2L221.3 23.8L223.1 24.4L225.0 25.2L226.9 26.0L228.8 26.9L230.6 27.9L232.5 29.0L234.4 30.2L236.3 31.5L238.1 32.9L240.0 34.3L241.9 35.8L243.8 37.4L245.6 39.0L247.5 40.8L249.4 42.5L251.3 44.4L253.1 46.3L255.0 48.2L256.9 50.2L258.8 52.2L260.6 54.3L262.5 56.4L264.4 58.5L266.3 60.7L268.1 62.8L270.0 65.0L271.9 67.2L273.8 69.4L275.6 71.5L277.5 73.7L279.4 75.8L281.3 77.9L283.1 80.0L285.0 82.0L286.9 84.0L288.8 85.9L290.6 87.7L292.5 89.5L294.4 91.2L296.3 92.8L298.1 94.3L300.0 95.7L301.9 97.0L303.8 98.2L305.6 99.2L307.5 100.1L309.4 100.8L311.3 101.4L313.1 101.8L315.0 102.0L316.9 102.0L318.8 101.8L320.6 101.4L322.5 100.8L324.4 99.9L326.3 98.8L328.1 97.4L330.0 95.7L331.9 93.8L333.8 91.6L335.6 89.0L337.5 86.2L339.4 83.0L341.3 79.4L343.1 75.5L345.0 71.2L346.9 66.6L348.8 61.5L350.6 56.1L352.5 50.2L354.4 43.8L356.3 37.0L358.1 29.8L360.0 22.0\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"2.6\"/><circle cx=\"360.0\" cy=\"22.0\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"316.1\" cy=\"102.0\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"210.0\" cy=\"22.0\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"103.9\" cy=\"102.0\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"60.0\" cy=\"22.0\" r=\"4.5\" fill=\"var(--blue)\"/><text x=\"60\" y=\"122\" font-size=\"13\" text-anchor=\"middle\">−1</text><text x=\"360\" y=\"122\" font-size=\"13\" text-anchor=\"middle\">1</text>"
+              },
+              {
+                "title": "Suppose there is a better one",
+                "body": "Let $p=x^n+\\dots$ stay strictly between the dashed lines, like the green curve. (The green curve is only a sketch. The proof shows that it cannot have this leading coefficient.) Look at the difference $d=2^{1-n}T_n-p$. Its degree is at most $n-1$.",
+                "svgInner": "<path d=\"M60 22H360\" stroke=\"var(--pink)\" stroke-width=\"1.3\" stroke-dasharray=\"5 4\"/><path d=\"M60 102H360\" stroke=\"var(--pink)\" stroke-width=\"1.3\" stroke-dasharray=\"5 4\"/><text x=\"52\" y=\"27\" font-size=\"13\" text-anchor=\"end\">1/8</text><text x=\"52\" y=\"107\" font-size=\"13\" text-anchor=\"end\">−1/8</text><path d=\"M60.0 22.0L61.9 29.8L63.8 37.0L65.6 43.8L67.5 50.2L69.4 56.1L71.3 61.5L73.1 66.6L75.0 71.2L76.9 75.5L78.8 79.4L80.6 83.0L82.5 86.2L84.4 89.0L86.3 91.6L88.1 93.8L90.0 95.7L91.9 97.4L93.8 98.8L95.6 99.9L97.5 100.8L99.4 101.4L101.3 101.8L103.1 102.0L105.0 102.0L106.9 101.8L108.8 101.4L110.6 100.8L112.5 100.1L114.4 99.2L116.3 98.2L118.1 97.0L120.0 95.7L121.9 94.3L123.8 92.8L125.6 91.2L127.5 89.5L129.4 87.7L131.3 85.9L133.1 84.0L135.0 82.0L136.9 80.0L138.8 77.9L140.6 75.8L142.5 73.7L144.4 71.5L146.3 69.4L148.1 67.2L150.0 65.0L151.9 62.8L153.8 60.7L155.6 58.5L157.5 56.4L159.4 54.3L161.3 52.2L163.1 50.2L165.0 48.2L166.9 46.3L168.8 44.4L170.6 42.5L172.5 40.8L174.4 39.0L176.3 37.4L178.1 35.8L180.0 34.3L181.9 32.9L183.8 31.5L185.6 30.2L187.5 29.0L189.4 27.9L191.3 26.9L193.1 26.0L195.0 25.2L196.9 24.4L198.8 23.8L200.6 23.2L202.5 22.8L204.4 22.4L206.3 22.2L208.1 22.0L210.0 22.0L211.9 22.0L213.8 22.2L215.6 22.4L217.5 22.8L219.4 23.2L221.3 23.8L223.1 24.4L225.0 25.2L226.9 26.0L228.8 26.9L230.6 27.9L232.5 29.0L234.4 30.2L236.3 31.5L238.1 32.9L240.0 34.3L241.9 35.8L243.8 37.4L245.6 39.0L247.5 40.8L249.4 42.5L251.3 44.4L253.1 46.3L255.0 48.2L256.9 50.2L258.8 52.2L260.6 54.3L262.5 56.4L264.4 58.5L266.3 60.7L268.1 62.8L270.0 65.0L271.9 67.2L273.8 69.4L275.6 71.5L277.5 73.7L279.4 75.8L281.3 77.9L283.1 80.0L285.0 82.0L286.9 84.0L288.8 85.9L290.6 87.7L292.5 89.5L294.4 91.2L296.3 92.8L298.1 94.3L300.0 95.7L301.9 97.0L303.8 98.2L305.6 99.2L307.5 100.1L309.4 100.8L311.3 101.4L313.1 101.8L315.0 102.0L316.9 102.0L318.8 101.8L320.6 101.4L322.5 100.8L324.4 99.9L326.3 98.8L328.1 97.4L330.0 95.7L331.9 93.8L333.8 91.6L335.6 89.0L337.5 86.2L339.4 83.0L341.3 79.4L343.1 75.5L345.0 71.2L346.9 66.6L348.8 61.5L350.6 56.1L352.5 50.2L354.4 43.8L356.3 37.0L358.1 29.8L360.0 22.0\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"2.6\"/><path d=\"M60.0 31.6L61.9 36.2L63.8 40.5L65.6 44.5L67.5 48.3L69.4 51.8L71.3 55.1L73.1 58.1L75.0 61.0L76.9 63.6L78.8 66.0L80.6 68.2L82.5 70.2L84.4 72.0L86.3 73.7L88.1 75.1L90.0 76.4L91.9 77.6L93.8 78.5L95.6 79.4L97.5 80.1L99.4 80.6L101.3 81.1L103.1 81.4L105.0 81.6L106.9 81.6L108.8 81.6L110.6 81.5L112.5 81.3L114.4 81.0L116.3 80.6L118.1 80.1L120.0 79.6L121.9 79.0L123.8 78.3L125.6 77.6L127.5 76.8L129.4 76.0L131.3 75.1L133.1 74.2L135.0 73.2L136.9 72.2L138.8 71.2L140.6 70.2L142.5 69.1L144.4 68.1L146.3 67.0L148.1 65.9L150.0 64.8L151.9 63.7L153.8 62.6L155.6 61.5L157.5 60.4L159.4 59.4L161.3 58.3L163.1 57.2L165.0 56.2L166.9 55.2L168.8 54.2L170.6 53.3L172.5 52.3L174.4 51.4L176.3 50.6L178.1 49.8L180.0 49.0L181.9 48.2L183.8 47.5L185.6 46.8L187.5 46.2L189.4 45.6L191.3 45.0L193.1 44.5L195.0 44.1L196.9 43.7L198.8 43.3L200.6 43.0L202.5 42.7L204.4 42.5L206.3 42.4L208.1 42.3L210.0 42.2L211.9 42.2L213.8 42.2L215.6 42.3L217.5 42.5L219.4 42.7L221.3 42.9L223.1 43.2L225.0 43.5L226.9 43.9L228.8 44.4L230.6 44.9L232.5 45.4L234.4 45.9L236.3 46.6L238.1 47.2L240.0 47.9L241.9 48.6L243.8 49.4L245.6 50.2L247.5 51.0L249.4 51.9L251.3 52.8L253.1 53.7L255.0 54.6L256.9 55.6L258.8 56.6L260.6 57.6L262.5 58.6L264.4 59.6L266.3 60.6L268.1 61.7L270.0 62.7L271.9 63.7L273.8 64.7L275.6 65.8L277.5 66.8L279.4 67.7L281.3 68.7L283.1 69.7L285.0 70.6L286.9 71.5L288.8 72.3L290.6 73.1L292.5 73.9L294.4 74.6L296.3 75.3L298.1 75.9L300.0 76.4L301.9 76.9L303.8 77.3L305.6 77.6L307.5 77.8L309.4 78.0L311.3 78.1L313.1 78.0L315.0 77.9L316.9 77.6L318.8 77.2L320.6 76.7L322.5 76.1L324.4 75.3L326.3 74.4L328.1 73.4L330.0 72.2L331.9 70.8L333.8 69.3L335.6 67.6L337.5 65.7L339.4 63.6L341.3 61.4L343.1 58.9L345.0 56.2L346.9 53.3L348.8 50.2L350.6 46.9L352.5 43.3L354.4 39.4L356.3 35.3L358.1 31.0L360.0 26.4\" fill=\"none\" stroke=\"var(--green)\" stroke-width=\"2\"/><circle cx=\"360.0\" cy=\"22.0\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"316.1\" cy=\"102.0\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"210.0\" cy=\"22.0\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"103.9\" cy=\"102.0\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"60.0\" cy=\"22.0\" r=\"4.5\" fill=\"var(--blue)\"/><text x=\"60\" y=\"122\" font-size=\"13\" text-anchor=\"middle\">−1</text><text x=\"360\" y=\"122\" font-size=\"13\" text-anchor=\"middle\">1</text>",
+                "ask": {
+                  "prompt": "Both polynomials begin with $x^n$. What is the degree of their difference?",
+                  "options": [
+                    "exactly $n$",
+                    "at most $n-1$",
+                    "$2n$"
+                  ],
+                  "answer": 1,
+                  "why": "The two terms $x^n$ cancel."
+                }
+              },
+              {
+                "title": "Compare at the blue points",
+                "body": "At a high blue point $d>0$, and at a low one $d<0$. So $d$ changes its sign between neighbouring blue points.",
+                "svgInner": "<path d=\"M60 22H360\" stroke=\"var(--pink)\" stroke-width=\"1.3\" stroke-dasharray=\"5 4\"/><path d=\"M60 102H360\" stroke=\"var(--pink)\" stroke-width=\"1.3\" stroke-dasharray=\"5 4\"/><text x=\"52\" y=\"27\" font-size=\"13\" text-anchor=\"end\">1/8</text><text x=\"52\" y=\"107\" font-size=\"13\" text-anchor=\"end\">−1/8</text><path d=\"M60.0 22.0L61.9 29.8L63.8 37.0L65.6 43.8L67.5 50.2L69.4 56.1L71.3 61.5L73.1 66.6L75.0 71.2L76.9 75.5L78.8 79.4L80.6 83.0L82.5 86.2L84.4 89.0L86.3 91.6L88.1 93.8L90.0 95.7L91.9 97.4L93.8 98.8L95.6 99.9L97.5 100.8L99.4 101.4L101.3 101.8L103.1 102.0L105.0 102.0L106.9 101.8L108.8 101.4L110.6 100.8L112.5 100.1L114.4 99.2L116.3 98.2L118.1 97.0L120.0 95.7L121.9 94.3L123.8 92.8L125.6 91.2L127.5 89.5L129.4 87.7L131.3 85.9L133.1 84.0L135.0 82.0L136.9 80.0L138.8 77.9L140.6 75.8L142.5 73.7L144.4 71.5L146.3 69.4L148.1 67.2L150.0 65.0L151.9 62.8L153.8 60.7L155.6 58.5L157.5 56.4L159.4 54.3L161.3 52.2L163.1 50.2L165.0 48.2L166.9 46.3L168.8 44.4L170.6 42.5L172.5 40.8L174.4 39.0L176.3 37.4L178.1 35.8L180.0 34.3L181.9 32.9L183.8 31.5L185.6 30.2L187.5 29.0L189.4 27.9L191.3 26.9L193.1 26.0L195.0 25.2L196.9 24.4L198.8 23.8L200.6 23.2L202.5 22.8L204.4 22.4L206.3 22.2L208.1 22.0L210.0 22.0L211.9 22.0L213.8 22.2L215.6 22.4L217.5 22.8L219.4 23.2L221.3 23.8L223.1 24.4L225.0 25.2L226.9 26.0L228.8 26.9L230.6 27.9L232.5 29.0L234.4 30.2L236.3 31.5L238.1 32.9L240.0 34.3L241.9 35.8L243.8 37.4L245.6 39.0L247.5 40.8L249.4 42.5L251.3 44.4L253.1 46.3L255.0 48.2L256.9 50.2L258.8 52.2L260.6 54.3L262.5 56.4L264.4 58.5L266.3 60.7L268.1 62.8L270.0 65.0L271.9 67.2L273.8 69.4L275.6 71.5L277.5 73.7L279.4 75.8L281.3 77.9L283.1 80.0L285.0 82.0L286.9 84.0L288.8 85.9L290.6 87.7L292.5 89.5L294.4 91.2L296.3 92.8L298.1 94.3L300.0 95.7L301.9 97.0L303.8 98.2L305.6 99.2L307.5 100.1L309.4 100.8L311.3 101.4L313.1 101.8L315.0 102.0L316.9 102.0L318.8 101.8L320.6 101.4L322.5 100.8L324.4 99.9L326.3 98.8L328.1 97.4L330.0 95.7L331.9 93.8L333.8 91.6L335.6 89.0L337.5 86.2L339.4 83.0L341.3 79.4L343.1 75.5L345.0 71.2L346.9 66.6L348.8 61.5L350.6 56.1L352.5 50.2L354.4 43.8L356.3 37.0L358.1 29.8L360.0 22.0\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"2.6\"/><path d=\"M60.0 31.6L61.9 36.2L63.8 40.5L65.6 44.5L67.5 48.3L69.4 51.8L71.3 55.1L73.1 58.1L75.0 61.0L76.9 63.6L78.8 66.0L80.6 68.2L82.5 70.2L84.4 72.0L86.3 73.7L88.1 75.1L90.0 76.4L91.9 77.6L93.8 78.5L95.6 79.4L97.5 80.1L99.4 80.6L101.3 81.1L103.1 81.4L105.0 81.6L106.9 81.6L108.8 81.6L110.6 81.5L112.5 81.3L114.4 81.0L116.3 80.6L118.1 80.1L120.0 79.6L121.9 79.0L123.8 78.3L125.6 77.6L127.5 76.8L129.4 76.0L131.3 75.1L133.1 74.2L135.0 73.2L136.9 72.2L138.8 71.2L140.6 70.2L142.5 69.1L144.4 68.1L146.3 67.0L148.1 65.9L150.0 64.8L151.9 63.7L153.8 62.6L155.6 61.5L157.5 60.4L159.4 59.4L161.3 58.3L163.1 57.2L165.0 56.2L166.9 55.2L168.8 54.2L170.6 53.3L172.5 52.3L174.4 51.4L176.3 50.6L178.1 49.8L180.0 49.0L181.9 48.2L183.8 47.5L185.6 46.8L187.5 46.2L189.4 45.6L191.3 45.0L193.1 44.5L195.0 44.1L196.9 43.7L198.8 43.3L200.6 43.0L202.5 42.7L204.4 42.5L206.3 42.4L208.1 42.3L210.0 42.2L211.9 42.2L213.8 42.2L215.6 42.3L217.5 42.5L219.4 42.7L221.3 42.9L223.1 43.2L225.0 43.5L226.9 43.9L228.8 44.4L230.6 44.9L232.5 45.4L234.4 45.9L236.3 46.6L238.1 47.2L240.0 47.9L241.9 48.6L243.8 49.4L245.6 50.2L247.5 51.0L249.4 51.9L251.3 52.8L253.1 53.7L255.0 54.6L256.9 55.6L258.8 56.6L260.6 57.6L262.5 58.6L264.4 59.6L266.3 60.6L268.1 61.7L270.0 62.7L271.9 63.7L273.8 64.7L275.6 65.8L277.5 66.8L279.4 67.7L281.3 68.7L283.1 69.7L285.0 70.6L286.9 71.5L288.8 72.3L290.6 73.1L292.5 73.9L294.4 74.6L296.3 75.3L298.1 75.9L300.0 76.4L301.9 76.9L303.8 77.3L305.6 77.6L307.5 77.8L309.4 78.0L311.3 78.1L313.1 78.0L315.0 77.9L316.9 77.6L318.8 77.2L320.6 76.7L322.5 76.1L324.4 75.3L326.3 74.4L328.1 73.4L330.0 72.2L331.9 70.8L333.8 69.3L335.6 67.6L337.5 65.7L339.4 63.6L341.3 61.4L343.1 58.9L345.0 56.2L346.9 53.3L348.8 50.2L350.6 46.9L352.5 43.3L354.4 39.4L356.3 35.3L358.1 31.0L360.0 26.4\" fill=\"none\" stroke=\"var(--green)\" stroke-width=\"2\"/><circle cx=\"360.0\" cy=\"22.0\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"316.1\" cy=\"102.0\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"210.0\" cy=\"22.0\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"103.9\" cy=\"102.0\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"60.0\" cy=\"22.0\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"66.4\" cy=\"46.4\" r=\"6\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2.4\"/><circle cx=\"150.4\" cy=\"64.6\" r=\"6\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2.4\"/><circle cx=\"266.3\" cy=\"60.7\" r=\"6\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2.4\"/><circle cx=\"357.4\" cy=\"32.7\" r=\"6\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2.4\"/><text x=\"60\" y=\"122\" font-size=\"13\" text-anchor=\"middle\">−1</text><text x=\"360\" y=\"122\" font-size=\"13\" text-anchor=\"middle\">1</text>",
+                "ask": {
+                  "prompt": "Which sign has $d$ where the blue curve is at its highest?",
+                  "options": [
+                    "negative",
+                    "it can be $0$",
+                    "positive"
+                  ],
+                  "answer": 2,
+                  "why": "There the blue curve is at the upper dashed line, and $p$ is strictly below it."
+                }
+              },
+              {
+                "title": "Too many zeros",
+                "body": "There are $n+1$ blue points, so $d$ has at least $n$ zeros. But its degree is at most $n-1$. So $d=0$, and this contradicts $d>0$ at a high point. $\\ \\blacksquare$",
+                "svgInner": "<path d=\"M60 22H360\" stroke=\"var(--pink)\" stroke-width=\"1.3\" stroke-dasharray=\"5 4\"/><path d=\"M60 102H360\" stroke=\"var(--pink)\" stroke-width=\"1.3\" stroke-dasharray=\"5 4\"/><text x=\"52\" y=\"27\" font-size=\"13\" text-anchor=\"end\">1/8</text><text x=\"52\" y=\"107\" font-size=\"13\" text-anchor=\"end\">−1/8</text><path d=\"M60.0 22.0L61.9 29.8L63.8 37.0L65.6 43.8L67.5 50.2L69.4 56.1L71.3 61.5L73.1 66.6L75.0 71.2L76.9 75.5L78.8 79.4L80.6 83.0L82.5 86.2L84.4 89.0L86.3 91.6L88.1 93.8L90.0 95.7L91.9 97.4L93.8 98.8L95.6 99.9L97.5 100.8L99.4 101.4L101.3 101.8L103.1 102.0L105.0 102.0L106.9 101.8L108.8 101.4L110.6 100.8L112.5 100.1L114.4 99.2L116.3 98.2L118.1 97.0L120.0 95.7L121.9 94.3L123.8 92.8L125.6 91.2L127.5 89.5L129.4 87.7L131.3 85.9L133.1 84.0L135.0 82.0L136.9 80.0L138.8 77.9L140.6 75.8L142.5 73.7L144.4 71.5L146.3 69.4L148.1 67.2L150.0 65.0L151.9 62.8L153.8 60.7L155.6 58.5L157.5 56.4L159.4 54.3L161.3 52.2L163.1 50.2L165.0 48.2L166.9 46.3L168.8 44.4L170.6 42.5L172.5 40.8L174.4 39.0L176.3 37.4L178.1 35.8L180.0 34.3L181.9 32.9L183.8 31.5L185.6 30.2L187.5 29.0L189.4 27.9L191.3 26.9L193.1 26.0L195.0 25.2L196.9 24.4L198.8 23.8L200.6 23.2L202.5 22.8L204.4 22.4L206.3 22.2L208.1 22.0L210.0 22.0L211.9 22.0L213.8 22.2L215.6 22.4L217.5 22.8L219.4 23.2L221.3 23.8L223.1 24.4L225.0 25.2L226.9 26.0L228.8 26.9L230.6 27.9L232.5 29.0L234.4 30.2L236.3 31.5L238.1 32.9L240.0 34.3L241.9 35.8L243.8 37.4L245.6 39.0L247.5 40.8L249.4 42.5L251.3 44.4L253.1 46.3L255.0 48.2L256.9 50.2L258.8 52.2L260.6 54.3L262.5 56.4L264.4 58.5L266.3 60.7L268.1 62.8L270.0 65.0L271.9 67.2L273.8 69.4L275.6 71.5L277.5 73.7L279.4 75.8L281.3 77.9L283.1 80.0L285.0 82.0L286.9 84.0L288.8 85.9L290.6 87.7L292.5 89.5L294.4 91.2L296.3 92.8L298.1 94.3L300.0 95.7L301.9 97.0L303.8 98.2L305.6 99.2L307.5 100.1L309.4 100.8L311.3 101.4L313.1 101.8L315.0 102.0L316.9 102.0L318.8 101.8L320.6 101.4L322.5 100.8L324.4 99.9L326.3 98.8L328.1 97.4L330.0 95.7L331.9 93.8L333.8 91.6L335.6 89.0L337.5 86.2L339.4 83.0L341.3 79.4L343.1 75.5L345.0 71.2L346.9 66.6L348.8 61.5L350.6 56.1L352.5 50.2L354.4 43.8L356.3 37.0L358.1 29.8L360.0 22.0\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"2.6\"/><path d=\"M60.0 31.6L61.9 36.2L63.8 40.5L65.6 44.5L67.5 48.3L69.4 51.8L71.3 55.1L73.1 58.1L75.0 61.0L76.9 63.6L78.8 66.0L80.6 68.2L82.5 70.2L84.4 72.0L86.3 73.7L88.1 75.1L90.0 76.4L91.9 77.6L93.8 78.5L95.6 79.4L97.5 80.1L99.4 80.6L101.3 81.1L103.1 81.4L105.0 81.6L106.9 81.6L108.8 81.6L110.6 81.5L112.5 81.3L114.4 81.0L116.3 80.6L118.1 80.1L120.0 79.6L121.9 79.0L123.8 78.3L125.6 77.6L127.5 76.8L129.4 76.0L131.3 75.1L133.1 74.2L135.0 73.2L136.9 72.2L138.8 71.2L140.6 70.2L142.5 69.1L144.4 68.1L146.3 67.0L148.1 65.9L150.0 64.8L151.9 63.7L153.8 62.6L155.6 61.5L157.5 60.4L159.4 59.4L161.3 58.3L163.1 57.2L165.0 56.2L166.9 55.2L168.8 54.2L170.6 53.3L172.5 52.3L174.4 51.4L176.3 50.6L178.1 49.8L180.0 49.0L181.9 48.2L183.8 47.5L185.6 46.8L187.5 46.2L189.4 45.6L191.3 45.0L193.1 44.5L195.0 44.1L196.9 43.7L198.8 43.3L200.6 43.0L202.5 42.7L204.4 42.5L206.3 42.4L208.1 42.3L210.0 42.2L211.9 42.2L213.8 42.2L215.6 42.3L217.5 42.5L219.4 42.7L221.3 42.9L223.1 43.2L225.0 43.5L226.9 43.9L228.8 44.4L230.6 44.9L232.5 45.4L234.4 45.9L236.3 46.6L238.1 47.2L240.0 47.9L241.9 48.6L243.8 49.4L245.6 50.2L247.5 51.0L249.4 51.9L251.3 52.8L253.1 53.7L255.0 54.6L256.9 55.6L258.8 56.6L260.6 57.6L262.5 58.6L264.4 59.6L266.3 60.6L268.1 61.7L270.0 62.7L271.9 63.7L273.8 64.7L275.6 65.8L277.5 66.8L279.4 67.7L281.3 68.7L283.1 69.7L285.0 70.6L286.9 71.5L288.8 72.3L290.6 73.1L292.5 73.9L294.4 74.6L296.3 75.3L298.1 75.9L300.0 76.4L301.9 76.9L303.8 77.3L305.6 77.6L307.5 77.8L309.4 78.0L311.3 78.1L313.1 78.0L315.0 77.9L316.9 77.6L318.8 77.2L320.6 76.7L322.5 76.1L324.4 75.3L326.3 74.4L328.1 73.4L330.0 72.2L331.9 70.8L333.8 69.3L335.6 67.6L337.5 65.7L339.4 63.6L341.3 61.4L343.1 58.9L345.0 56.2L346.9 53.3L348.8 50.2L350.6 46.9L352.5 43.3L354.4 39.4L356.3 35.3L358.1 31.0L360.0 26.4\" fill=\"none\" stroke=\"var(--green)\" stroke-width=\"2\"/><circle cx=\"360.0\" cy=\"22.0\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"316.1\" cy=\"102.0\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"210.0\" cy=\"22.0\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"103.9\" cy=\"102.0\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"60.0\" cy=\"22.0\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"66.4\" cy=\"46.4\" r=\"6\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2.4\"/><circle cx=\"150.4\" cy=\"64.6\" r=\"6\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2.4\"/><circle cx=\"266.3\" cy=\"60.7\" r=\"6\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2.4\"/><circle cx=\"357.4\" cy=\"32.7\" r=\"6\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2.4\"/><text x=\"60\" y=\"122\" font-size=\"13\" text-anchor=\"middle\">−1</text><text x=\"360\" y=\"122\" font-size=\"13\" text-anchor=\"middle\">1</text>",
+                "ask": {
+                  "prompt": "How many zeros must $d$ have at least?",
+                  "options": [
+                    "$n$",
+                    "$n+1$",
+                    "$1$"
+                  ],
+                  "answer": 0,
+                  "why": "There is one between each of the $n+1$ points and the next."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-minimal"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./real-analysis.html#real-differentiation\">Differentiation</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./approximation-theory.html#best\">Approximation Theory</a> · Equioscillation theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "ap-chebyshev",
+          "html": "<div class=\"quiz\" data-concept=\"ap-chebyshev\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "best",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"best\">\n<h2>4. The best polynomial</h2>\n<p>Now we ask for the best. Among all polynomials of degree at most $n$, which one is closest to $f$? Begin with the line that is closest to $\\sqrt x$ on $[0,1]$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "approx-curves",
+          "params": {
+            "widgetId": "w-line",
+            "mode": "line",
+            "title": "The best line",
+            "hint": "drag the two ends of the line or use the arrow keys; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>The best line is not the one through both ends of the curve. It makes the same error three times, with alternating signs. This is always so.</p>\n<div class=\"note\"><strong>Equioscillation theorem.</strong> Let $f$ be continuous on $[a,b]$. There is exactly one polynomial $p$ of degree at most $n$ with the smallest possible largest error $E_n(f)$. A polynomial $p$ is this one if and only if there are at least $n+2$ points $x_0\\lt \\dots\\lt x_{n+1}$ in $[a,b]$ at which $f-p$ takes the values $\\pm\\max|f-p|$ with alternating signs.</div>\n<p>Chebyshev found this in the 1850s, when he studied the rods and joints of steam engines. Complete proofs came only after 1900. One half of the proof is the argument of the last section: a better polynomial would cross $p$ at least $n+1$ times, and this is too often for degree $n$.</p>\n<p>Weaker information is useful too. If any polynomial $q$ of degree at most $n$ has errors with alternating signs at $n+2$ points, then $E_n(f)$ is at least as large as the <em>smallest</em> of these errors in absolute value (de la Vallée Poussin). So one can see how far a given polynomial is from the best one, without knowing the best one. The algorithm of Remez (1934) uses this: it moves the $n+2$ points until all errors are equal.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "ap-best",
+          "html": "<div class=\"quiz\" data-concept=\"ap-best\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./approximation-theory.html#mean\">Approximation Theory</a> · Approximation in the mean</div>\n    <div><a href=\"./approximation-theory.html#lebesgue\">Approximation Theory</a> · Lebesgue constant of interpolation</div>\n    <div><a href=\"./approximation-theory.html#rates\">Approximation Theory</a> · Smoothness and the rate of approximation</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "lebesgue",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"lebesgue\">\n<h2>5. Good enough</h2>\n<p>The best polynomial is hard to compute. Interpolation is easy. How much do we lose?</p>\n<p>Fix $n$ nodes, and let $L f$ be the polynomial of degree less than $n$ through the values of $f$. Let $\\Lambda$ be the largest value that $|Lf|$ can reach on the interval if $|f|\\le1$. This number depends only on the nodes. It is called the <strong>Lebesgue constant</strong>. Let $p$ be the best polynomial of degree less than $n$. Then $Lp=p$, so</p>\n$$|f-Lf|\\le|f-p|+|L(p-f)|\\le(1+\\Lambda)\\,E_{n-1}(f).$$\n<p>So $\\Lambda$ tells us how much worse than the best our polynomial can be. Now compare two sets of nodes on $[-1,1]$.</p>\n<table class=\"plain\"><thead><tr><th>nodes</th><th>5</th><th>10</th><th>20</th></tr></thead><tbody><tr><td>equal distances</td><td>2.2</td><td>17.8</td><td>5890</td></tr><tr><td>zeros of $T_n$</td><td>2.0</td><td>2.4</td><td>2.9</td></tr></tbody></table>\n<p>For equal distances $\\Lambda$ grows nearly like $2^n$. This explains Runge's phenomenon, and it also makes every small error of measurement enormous. For Chebyshev's nodes $\\Lambda$ grows only like $\\tfrac2\\pi\\ln n$. Even with a million nodes we lose only a factor of about ten.</p>\n<p>Can one find nodes for which $\\Lambda$ stays bounded? No. It always grows at least like $\\tfrac2\\pi\\ln n$. From this and the principle of uniform boundedness follows a theorem of Faber (1914): for <em>every</em> choice of nodes there is a continuous function for which the interpolating polynomials do not converge uniformly. But such a function must be quite rough. If $f$ is Lipschitz continuous, for example, then interpolation at Chebyshev's nodes always converges.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./functional-analysis.html#bigfour\">The big four theorems</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "ap-lebesgue",
+          "html": "<div class=\"quiz\" data-concept=\"ap-lebesgue\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "rates",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"rates\">\n<h2>6. Smooth functions are easy</h2>\n<p>How fast does the best error $E_n(f)$ go to $0$? It depends on how smooth $f$ is. Here are three functions on $[-1,1]$.</p>\n<table class=\"plain\"><thead><tr><th>degree $n$</th><th>$|x|$</th><th>$\\dfrac1{1+25x^2}$</th><th>$e^x$</th></tr></thead><tbody><tr><td>2</td><td>0.125</td><td>0.32</td><td>0.045</td></tr><tr><td>4</td><td>0.068</td><td>0.22</td><td>0.00055</td></tr><tr><td>10</td><td>0.028</td><td>0.066</td><td>$2.5\\cdot10^{-11}$</td></tr><tr><td>20</td><td>0.014</td><td>0.009</td><td>$2\\cdot10^{-26}$</td></tr></tbody></table>\n<ul>\n<li><strong>A few derivatives.</strong> If $f$ has $k$ derivatives, and the last one is Lipschitz continuous, then $E_n(f)\\le\\dfrac C{n^{k+1}}$ (Jackson, 1911). For $|x|$ we have $k=0$, and in fact $n\\,E_n\\to0.2801\\dots$ (Bernstein, 1914).</li>\n<li><strong>Analytic functions.</strong> Here $E_n\\le C\\rho^{-n}$ with some $\\rho>1$. Each new degree divides the error by about the same factor.</li>\n<li><strong>Even better.</strong> For $e^x$ the error falls faster than every $\\rho^{-n}$. It is about $\\dfrac1{2^n(n+1)!}$.</li>\n</ul>\n<p>Bernstein also showed a converse: from the speed of $E_n$ one can read off how smooth $f$ is inside the interval. Near the ends polynomials do better: $\\sqrt{1-x^2}$ is approximated about as fast as $|x|$, although its slope is infinite at $\\pm1$.</p>\n<h3>The complex plane decides</h3>\n<p>How large is $\\rho$ for an analytic function? Draw ellipses in the complex plane with the foci $-1$ and $1$. Let $\\rho$ be the sum of the two half axes. Take the largest ellipse inside which $f$ is analytic. Then the rule holds for every $\\rho$ smaller than its sum, and for no larger one. Runge's function has poles at $\\pm\\tfrac i5$. The ellipse through them has the half axes $\\tfrac15$ and $\\sqrt{1+\\tfrac1{25}}$, so the limit is $\\rho\\approx1.22$. On the real line we see no reason for the slow convergence. But the poles are near.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./real-analysis.html#power-series-real\">Power series & radius of convergence</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./approximation-theory.html#rational\">Approximation Theory</a> · Approximation by rational functions</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "ap-rates",
+          "html": "<div class=\"quiz\" data-concept=\"ap-rates\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "rational",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"rational\">\n<h2>7. Dividing helps</h2>\n<p>A computer can also divide. Let us use quotients $\\dfrac{p(x)}{q(x)}$ of two polynomials of degree at most $n$. For smooth functions polynomials are often good enough, although a quotient can help much when there are poles nearby, as for Runge's function. For a function with a corner it changes everything.</p>\n<div class=\"note\"><strong>Theorem</strong> (Newman, 1964). For $|x|$ on $[-1,1]$ and $n\\ge5$, the best error $R_n$ with rational functions of degree $n$ satisfies\n$$\\tfrac12e^{-9\\sqrt n}\\le R_n\\le3e^{-\\sqrt n}.$$</div>\n<p>Polynomials reach only $\\tfrac{0.28}n$. Later Stahl found the exact speed: $R_n\\approx8\\,e^{-\\pi\\sqrt n}$ for large $n$ (1992). For $n=20$ this is about $0.000006$, while the best polynomial of degree $20$ is off by $0.014$.</p>\n<p>Why is this possible? A polynomial must treat all points of the interval nearly alike. A rational function can put its poles where they are needed. In Newman's functions for $|x|$ they lie on the imaginary axis, and they crowd towards $0$, where the corner is. Each group of poles takes care of one scale. The same idea lies behind methods that make their steps smaller near a difficult point.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "ap-rational",
+          "html": "<div class=\"quiz\" data-concept=\"ap-rational\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "mean",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"mean\">\n<h2>8. Small on average</h2>\n<p>Sometimes the largest error is not what matters. Data have noise, and one wild value should not decide everything. Then one makes the <em>mean square</em> error small:</p>\n$$\\int_{-1}^1(f(x)-p(x))^2\\,w(x)\\,dx,\\qquad\\text{with a weight }w(x)>0.$$\n<p>This is much easier. With the scalar product $\\langle f,g\\rangle=\\int f\\,g\\,w$ the best $p$ is the <a href=\"./linear-algebra.html#projection\">orthogonal projection</a> of $f$ onto the polynomials of degree at most $n$. If $P_0,P_1,\\dots$ are orthogonal polynomials of the degrees $0,1,\\dots$, then</p>\n$$p=\\sum_{k=0}^n\\frac{\\langle f,P_k\\rangle}{\\langle P_k,P_k\\rangle}\\,P_k.$$\n<p>To go one degree higher, one only adds one term. For $w=1$ the $P_k$ are Legendre's polynomials. For $w=\\dfrac1{\\sqrt{1-x^2}}$ they are Chebyshev's. With $x=\\cos\\theta$ this is a <a href=\"./harmonic-analysis-fourier.html\">Fourier series</a>: the function $f(\\cos\\theta)$ is even and has the period $2\\pi$, and $T_k(\\cos\\theta)=\\cos k\\theta$.</p>\n<p>The two goals give different answers. Approximate $x^2$ on $[-1,1]$ by a constant. The smallest largest error is reached by $\\tfrac12$, the smallest mean square error (with $w=1$) by $\\tfrac13$.</p>\n<p>But they are not far apart. If we cut off the Chebyshev series of $f$ after degree $n\\ge1$, the largest error is at most $\\left(4+\\tfrac4{\\pi^2}\\ln(n+1)\\right)E_n(f)$. For all degrees up to a million this is less than $10\\,E_n(f)$: we lose at most one decimal digit. So in practice one computes a Chebyshev series, and does not look for the best polynomial.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./harmonic-analysis-fourier.html#fourier-series\">Fourier series on the circle</a></li>\n    <li><a href=\"./linear-algebra.html#projection\">Inner products and orthogonal projection</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "ap-mean",
+          "html": "<div class=\"quiz\" data-concept=\"ap-mean\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "dense",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"dense\">\n<h2>9. Which building blocks are enough?</h2>\n<p>Weierstrass's theorem is about polynomials on an interval. What is really needed?</p>\n<div class=\"note\"><strong>Stone–Weierstrass theorem</strong> (Stone, 1937). Let $K$ be a compact space, and let $A$ be a set of real continuous functions on $K$ that contains the constants and is closed under sums, products and multiples. If for each two points of $K$ some function of $A$ takes different values there, then each real continuous function on $K$ can be approximated uniformly by functions of $A$.</div>\n<p>So polynomials in several variables work on every closed and bounded set, and sums of $\\cos kx$ and $\\sin kx$ work on the circle. The condition about two points is clearly necessary: if all functions of $A$ agree at two points, so do their limits.</p>\n<h3>Do we need all powers?</h3>\n<p>Take only the powers $1,x^{\\lambda_1},x^{\\lambda_2},\\dots$ on $[0,1]$, with $0\\lt \\lambda_1\\lt \\lambda_2\\lt \\dots\\to\\infty$. By a theorem of Müntz (1914) their combinations reach every continuous function if and only if</p>\n$$\\sum_k\\frac1{\\lambda_k}=\\infty.$$\n<p>So the even powers are enough, and even the powers with prime exponents. The powers $1,x,x^4,x^9,x^{16},\\dots$ are not enough.</p>\n<h3>Three warnings</h3>\n<ul>\n<li><strong>The interval must be bounded.</strong> On the whole real line a polynomial that is not constant leaves every bound. So $\\sin x$ cannot be approximated uniformly there.</li>\n<li><strong>Complex functions are different.</strong> On the circle $|z|=1$ the function $\\tfrac1z$ is continuous. But each polynomial $p(z)$ is off by at least $1$ somewhere. The function $1-z\\,p(z)$ is $1$ at $z=0$, so by the maximum principle its absolute value is at least $1$ somewhere on the circle. Stone's theorem for complex functions also asks that $A$ contains the conjugate of each of its functions.</li>\n<li><strong>To exist is not to be found.</strong> Neural networks with one hidden layer can approximate every continuous function on a cube, if the activation function is continuous and not a polynomial (Cybenko 1989 for sigmoid functions; Leshno, Lin, Pinkus and Schocken 1993 in general). As with Weierstrass, this says nothing about how large the network must be, or whether training finds it.</li>\n</ul>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "ap-dense",
+          "html": "<div class=\"quiz\" data-concept=\"ap-dense\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    }
+  ]
+}

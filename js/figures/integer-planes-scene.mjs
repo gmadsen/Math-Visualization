@@ -130,7 +130,7 @@ export const FIGURES = {
         state: () => [d, z],
         targets: [
           { goal: 'Take $\\sqrt{-3}$. Find an $\\alpha$ between the blue points whose polynomial has whole coefficients.', setup: setup(-3), check: () => not(-3) || (whole() && split()) || now(), hint: 'The sum with the conjugate is $2a$. What if both coordinates are halves?', why: '$\\alpha=\\frac{1+\\sqrt{-3}}2$ is a root of $x^2-x+1$. So it is an algebraic integer, although it has a denominator.' },
-          { goal: 'Take $\\sqrt{-7}$. Find an $\\alpha$ with whole coefficients and $\\alpha\\cdot\\overline\\alpha=2$.', setup: setup(-7), check: () => not(-7) || (norm(z, d) === 2 && whole()) || '$\\alpha\\cdot\\overline\\alpha=' + num(norm(z, d)) + '$.', hint: 'You need $a^2+7b^2=2$.', why: '$\\frac{1+\\sqrt{-7}}2\\cdot\\frac{1-\\sqrt{-7}}2=\\frac{1+7}4=2$. In this ring the number $2$ is not prime.' },
+          { goal: 'Take $\\sqrt{-7}$. Find an $\\alpha$ whose polynomial has whole coefficients, with $\\alpha\\cdot\\overline\\alpha=2$.', setup: setup(-7), check: () => not(-7) || (norm(z, d) === 2 && whole()) || '$\\alpha\\cdot\\overline\\alpha=' + num(norm(z, d)) + '$.', hint: 'You need $a^2+7b^2=2$.', why: '$\\frac{1+\\sqrt{-7}}2\\cdot\\frac{1-\\sqrt{-7}}2=\\frac{1+7}4=2$. In this ring the number $2$ is not prime.' },
           { goal: 'Take $\\sqrt{-5}$. Find an $\\alpha$ between the blue points whose polynomial has whole coefficients.', setup: setup(-5), impossible: true, check: () => not(-5) || now(), why: 'With $a=\\frac m2$ and $b=\\frac n2$ the product is $\\frac{m^2+5n^2}4$. A square leaves the remainder $0$ or $1$ on division by $4$, so this is whole only if $m$ and $n$ are even.' },
         ],
         onSelect: () => draw(),
@@ -143,13 +143,13 @@ export const FIGURES = {
     height: 300,
     desc: 'The numbers of a quadratic ring as points, a parallelogram with two of them as sides, and the discriminant of the pair.',
     draw(fig) {
-      const P = fig.plane(145, 145, 42, 3.2, 3.2, true); let d = -3, v = /** @type {Pt} */ ([1, 0]), w = /** @type {Pt} */ ([0, 1]);
+      const P = fig.plane(145, 145, 29.2, 4.6, 4.6, true); let d = -3, v = /** @type {Pt} */ ([1, 0]), w = /** @type {Pt} */ ([0, 1]);
       const change = () => { goals.update(); draw(); }, btn = fig.choice('ba-d', () => d, (s) => { setup(+s)(); change(); }), h = () => Math.sqrt(-d), root = () => '√−' + -d;
       const area = () => v[0] * w[1] - v[1] * w[0], disc = () => 4 * d * area() ** 2 + 0, own = (/** @type {Pt} */ [a, b]) => Math.abs(a) <= 2 && Math.abs(b) <= 1 && (d === -3 ? Number.isInteger(2 * a) && Number.isInteger(2 * b) && Number.isInteger(a - b) : Number.isInteger(a) && Number.isInteger(b));
       const put = (/** @type {Pt} */ [a, b]) => /** @type {Pt} */ ([a, b * h()]), back = (/** @type {Pt} */ [x, y]) => /** @type {Pt} */ ([Math.round(2 * x) / 2, Math.round((2 * y) / h()) / 2]);
       function draw() {
-        btn(); fig.clear(); const t = lines(fig, 320); frame(P, 3.2, 3.2);
-        const c = add(v, w), fit = (/** @type {Pt} */ q) => Math.abs(q[0]) <= 3.2 && Math.abs(q[1] * h()) <= 3.2, box4 = fit(c) ? [[0, 0], v, c, w] : [[0, 0], v, sub(v, w), sub([0, 0], w)];
+        btn(); fig.clear(); const t = lines(fig, 320); frame(P, 4.6, 4.6);
+        const box4 = [[0, 0], v, add(v, w), w];
         P.path(box4.map((q) => put(/** @type {Pt} */ (q))), { close: 1, stroke: 'var(--violet)', 'stroke-width': 1.5, fill: area() ? wash('violet', 25) : 'none' });
         for (let i = -3; i <= 3; i += 0.5) for (let j = -1; j <= 1; j += 0.5) if (d === -3 ? Number.isInteger(i - j) : Number.isInteger(i) && Number.isInteger(j)) P.dot(put([i, j]), 3, 'var(--mute)');
         const by = (/** @type {Pt} */ z) => (/** @type {Pt} */ e) => { const q = /** @type {Pt} */ (d === -3 && e[1] ? [z[0] + e[1] / 2, z[1] + e[1] / 2] : add(z, e)); return put(own(q) ? q : z); };
@@ -189,7 +189,7 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => [a, b],
         targets: [
-          { goal: 'Make an ideal with the norm $2$.', setup, check: () => index(I()) === 2 || now(), hint: 'Keep $\\alpha=2$. Which $\\beta$ adds only half of the missing points?', why: '$(2,\\,1+\\sqrt{-5})$ contains the numbers $a+b\\sqrt{-5}$ with $a+b$ even. No single number generates it, because no number has the norm $2$.' },
+          { goal: 'Make an ideal with the norm $2$.', setup, check: () => index(I()) === 2 || now(), hint: 'Keep $\\alpha=2$. Which $\\beta$ adds only one third of the missing points?', why: '$(2,\\,1+\\sqrt{-5})$ contains the numbers $a+b\\sqrt{-5}$ with $a+b$ even. No single number generates it, because no number has the norm $2$.' },
           { goal: 'Make the whole ring, with neither $\\alpha$ nor $\\beta$ equal to $\\pm1$.', setup, check: () => ([a, b].some((z) => norm(z, -5) === 1) ? 'one of the numbers is $\\pm1$.' : index(I()) === 1 || now()), hint: 'You need $1$ as a sum of multiples. Try two ordinary whole numbers.', why: 'For example, $3-2=1$. If $1$ lies in an ideal, then every number lies in it.' },
           { goal: 'Make an ideal that contains $2$ and $1+\\sqrt{-5}$, but is neither $(2,\\,1+\\sqrt{-5})$ nor the whole ring.', setup, impossible: true, check: () => { const J = I(); return !has(J, [2, 0]) ? '$2$ is not in $I$.' : !has(J, [1, 1]) ? '$1+\\sqrt{-5}$ is not in $I$.' : index(J) === 1 ? 'this is the whole ring.' : 'this is $(2,\\,1+\\sqrt{-5})$.'; }, why: 'Half of all points belong to $(2,\\,1+\\sqrt{-5})$. If we add one more point $\\gamma$, then all other points come too, because each of them is $\\gamma$ plus a point of the ideal. So this ideal is maximal.' },
         ],
