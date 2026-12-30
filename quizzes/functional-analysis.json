@@ -20,19 +20,19 @@
           "type": "mcq",
           "q": "A norm $\\|\\cdot\\|$ on a real vector space arises from an inner product if and only if it satisfies:",
           "choices": [
-            "the triangle inequality",
             "the parallelogram law $\\|x+y\\|^2+\\|x-y\\|^2=2\\|x\\|^2+2\\|y\\|^2$",
+            "the triangle inequality",
             "the Cauchy–Schwarz inequality",
             "$\\|\\alpha x\\|=|\\alpha|\\|x\\|$"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "The Jordan–von Neumann theorem: a norm comes from an inner product iff it obeys the parallelogram law. The inner product is then recovered by polarization."
         },
         {
           "type": "numeric",
           "q": "In $\\ell^2$, compute $\\|x\\|_2$ for $x=(1,2,2,0,0,\\ldots)$.",
           "answer": 3,
-          "tol": 1e-06,
+          "tol": 0.000001,
           "explain": "$\\|x\\|_2=\\sqrt{1^2+2^2+2^2}=\\sqrt{9}=3$."
         }
       ],
@@ -42,12 +42,12 @@
           "q": "The space $C[0,1]$ with the $L^2$ norm is NOT a Banach space. Which is the correct reason, and which is its completion?",
           "choices": [
             "The $L^2$ norm fails the triangle inequality on $C[0,1]$; the completion is $C^1[0,1]$",
-            "The piecewise-linear $f_n$ that equals $0$ on $[0,\\tfrac12]$, equals $1$ on $[\\tfrac12+\\tfrac1n,1]$, and is linear in between is Cauchy in $L^2$ but its $L^2$ limit $\\mathbf 1_{[1/2,1]}$ is not (a.e. equal to) a continuous function; the completion is $L^2[0,1]$",
+            "$C[0,1]$ is already a Banach space under the $L^2$ norm because it is finite-dimensional",
             "There are no Cauchy sequences in $C[0,1]$ under $\\|\\cdot\\|_{L^2}$, so completeness is vacuously false",
-            "$C[0,1]$ is already a Banach space under the $L^2$ norm because it is finite-dimensional"
+            "The piecewise-linear $f_n$ that equals $0$ on $[0,\\tfrac12]$, equals $1$ on $[\\tfrac12+\\tfrac1n,1]$, and is linear in between is Cauchy in $L^2$ but its $L^2$ limit $\\mathbf 1_{[1/2,1]}$ is not (a.e. equal to) a continuous function; the completion is $L^2[0,1]$"
           ],
-          "answer": 1,
-          "explain": "The piecewise-linear approximations $f_n$ to the step $\\mathbf 1_{[1/2,1]}$ form a Cauchy sequence in $C[0,1]$ under $\\|\\cdot\\|_{L^2}$ (the squared $L^2$ distance between consecutive terms is $O(1/n)$), and they converge in $L^2$ to $\\mathbf 1_{[1/2,1]}$ — which is not equal a.e. to any continuous function. So $C[0,1]$ is not closed under $L^2$ limits; its metric completion is $L^2[0,1]$. (The classic non-witness is $g_n(x)=x^n$: its $L^2$ norm $1/\\sqrt{2n+1}\\to 0$, so $g_n\\to 0$ in $L^2$, and $0$ is continuous — no incompleteness.)"
+          "answer": 3,
+          "explain": "The piecewise-linear approximations $f_n$ to the step $\\mathbf 1_{[1/2,1]}$ form a Cauchy sequence in $C[0,1]$ under $\\|\\cdot\\|_{L^2}$ (for $m\\gt n$ the squared $L^2$ distance between $f_n$ and $f_m$ is less than $1/n$), and they converge in $L^2$ to $\\mathbf 1_{[1/2,1]}$ — which is not equal a.e. to any continuous function. So $C[0,1]$ is not closed under $L^2$ limits; its metric completion is $L^2[0,1]$. (The classic non-witness is $g_n(x)=x^n$: its $L^2$ norm $1/\\sqrt{2n+1}\\to 0$, so $g_n\\to 0$ in $L^2$, and $0$ is continuous — no incompleteness.)"
         },
         {
           "type": "mcq",
@@ -65,7 +65,7 @@
           "type": "numeric",
           "q": "Let $e_1,e_2\\in\\ell^2$ be the first two standard basis vectors. Using the polarization identity $\\langle x,y\\rangle=\\tfrac{1}{4}(\\|x+y\\|^2-\\|x-y\\|^2)$ (real case), compute $\\langle e_1+2e_2,\\, 3e_1-e_2\\rangle$.",
           "answer": 1,
-          "tol": 1e-06,
+          "tol": 0.000001,
           "explain": "$\\langle e_1+2e_2,3e_1-e_2\\rangle=1\\cdot 3+2\\cdot(-1)=3-2=1$. Verify with polarization: $\\|x+y\\|^2=\\|(4e_1+e_2)\\|^2=17$, $\\|x-y\\|^2=\\|(-2e_1+3e_2)\\|^2=13$; $(17-13)/4=1$."
         }
       ]
@@ -89,14 +89,14 @@
           "type": "numeric",
           "q": "On $\\mathbb{R}^2$ with Euclidean norm, what is the operator norm of the diagonal matrix $T=\\mathrm{diag}(3,-4)$?",
           "answer": 4,
-          "tol": 1e-06,
+          "tol": 0.000001,
           "explain": "For a real diagonal matrix, $\\|T\\|=\\max_i|t_i|$ since the singular values are $|t_i|$. Here $\\max(3,4)=4$."
         },
         {
           "type": "numeric",
           "q": "Compute the operator norm of $T=\\begin{pmatrix}1&2\\\\2&1\\end{pmatrix}$ (symmetric, so $\\|T\\|=\\max|\\lambda_i|$).",
           "answer": 3,
-          "tol": 1e-06,
+          "tol": 0.000001,
           "explain": "Eigenvalues of the symmetric matrix satisfy $(1-\\lambda)^2-4=0$, so $\\lambda=3$ or $\\lambda=-1$. The operator norm is $\\max(|3|,|-1|)=3$."
         }
       ],
@@ -118,7 +118,7 @@
           "type": "numeric",
           "q": "Let $T=\\begin{pmatrix}3&4\\\\0&0\\end{pmatrix}$ on $\\mathbb{R}^2$ (Euclidean). Compute $\\|T\\|$ via the largest singular value.",
           "answer": 5,
-          "tol": 1e-06,
+          "tol": 0.000001,
           "hint": "Compute $T^\\top T$ and find its largest eigenvalue, then take square root.",
           "explain": "$T^\\top T=\\begin{pmatrix}9&12\\\\12&16\\end{pmatrix}$ has eigenvalues $25$ and $0$. Largest singular value is $\\sqrt{25}=5$. Matches: the single nonzero row has norm $\\sqrt{9+16}=5$."
         },
@@ -128,10 +128,10 @@
           "choices": [
             "the identity operator",
             "the right shift $S$",
-            "the left shift $S^*$",
-            "a compact operator"
+            "a compact operator",
+            "the left shift $S^*$"
           ],
-          "answer": 2,
+          "answer": 3,
           "explain": "$S^*$ (left shift) has $\\|S^*\\|=1$ and $\\|(S^*)^n\\|=1$ for all $n$, yet $(S^*)^n x\\to 0$ for every $x\\in\\ell^2$ since only the tail past index $n$ remains. This is the prototypical \"strongly convergent but not uniformly convergent\" example, showing operator-norm convergence is strictly stronger than pointwise/strong."
         }
       ]
@@ -143,12 +143,12 @@
           "type": "mcq",
           "q": "For a linear map $T\\colon X\\to Y$ between normed spaces, which of the following is NOT equivalent to the others?",
           "choices": [
-            "$T$ is continuous at $0$",
+            "$T$ is injective",
             "$T$ is continuous everywhere",
             "$\\sup_{\\|x\\|\\le 1}\\|Tx\\|<\\infty$",
-            "$T$ is injective"
+            "$T$ is continuous at $0$"
           ],
-          "answer": 3,
+          "answer": 0,
           "explain": "Continuity at a point, continuity everywhere, and boundedness are equivalent for linear maps. Injectivity is unrelated: the zero map is bounded and continuous but not injective."
         },
         {
@@ -156,18 +156,18 @@
           "q": "The adjoint $T^*$ of a bounded operator on a Hilbert space satisfies the $C^*$-identity:",
           "choices": [
             "$\\|T^*T\\|=\\|T\\|$",
-            "$\\|T^*T\\|=\\|T\\|^2$",
             "$T^*T=I$ for every $T$",
+            "$\\|T^*T\\|=\\|T\\|^2$",
             "$\\|T^*\\|=2\\|T\\|$"
           ],
-          "answer": 1,
+          "answer": 2,
           "explain": "The defining $C^*$-identity is $\\|T^*T\\|=\\|T\\|^2$. Combined with $\\|T^*\\|=\\|T\\|$, it pins down the Hilbert-space operator norm."
         },
         {
           "type": "numeric",
           "q": "On $\\ell^2$, let $S$ be the unilateral (right) shift $S(x_1,x_2,\\ldots)=(0,x_1,x_2,\\ldots)$. What is the operator norm $\\|S\\|$?",
           "answer": 1,
-          "tol": 1e-06,
+          "tol": 0.000001,
           "explain": "$S$ is an isometry: $\\|Sx\\|_2=\\|x\\|_2$ for every $x\\in\\ell^2$, so $\\|S\\|=1$."
         }
       ],
@@ -190,19 +190,20 @@
           "q": "The Open Mapping Theorem requires both domain and codomain to be Banach spaces. Which example shows that it can fail if the codomain is not complete?",
           "choices": [
             "The identity map $\\mathrm{id}:(\\mathbb{R}^n,\\|\\cdot\\|_1)\\to(\\mathbb{R}^n,\\|\\cdot\\|_2)$ is bijective and bounded but not open",
-            "The identity map $\\mathrm{id}:(\\ell^1,\\|\\cdot\\|_1)\\to(\\ell^1,\\|\\cdot\\|_2)$ is bijective and bounded but not open",
             "The inclusion $(c_{00},\\|\\cdot\\|_2)\\hookrightarrow\\ell^2$ is surjective and bounded but not open",
+            "The identity map $\\mathrm{id}:(\\ell^1,\\|\\cdot\\|_1)\\to(\\ell^1,\\|\\cdot\\|_2)$ is bijective and bounded but not open",
             "Differentiation $d/dx:C^1[0,1]\\to C[0,1]$ (with the $C^1$ norm on the domain) is surjective and bounded but not open"
           ],
-          "answer": 1,
+          "answer": 2,
           "explain": "$\\|x\\|_2\\le\\|x\\|_1$, so the identity is bounded, and it is a bijection of $\\ell^1$ with itself. Its inverse is unbounded: $x=(1,\\ldots,1,0,\\ldots)$ with $n$ ones has $\\|x\\|_1/\\|x\\|_2=\\sqrt n$. So it is not open; $\\ell^1$ is not complete in the norm $\\|\\cdot\\|_2$. The other three are false: norms on $\\mathbb{R}^n$ are equivalent, the inclusion of $c_{00}$ is not surjective, and $d/dx$ is open by the theorem itself."
         },
         {
           "type": "numeric",
-          "q": "Let $T$ be the $2\\times 2$ matrix $\\begin{pmatrix}3&4\\\\0&0\\end{pmatrix}$ viewed as an operator $\\mathbb{R}^2\\to\\mathbb{R}^2$ with the Euclidean norm. Compute $\\|T\\|$ (the operator norm), which equals the largest singular value of $T$.",
+          "q": "On $C[0,1]$ with the maximum norm, let $\\ell(f)=3f(0)-2f(1)$. What is $\\|\\ell\\|$?",
           "answer": 5,
-          "tol": 1e-06,
-          "explain": "The singular values of $T$ are the square roots of the eigenvalues of $T^\\top T=\\begin{pmatrix}9&12\\\\12&16\\end{pmatrix}$. Its eigenvalues are $25$ and $0$, so the largest singular value — and hence the operator norm — is $\\sqrt{25}=5$."
+          "tol": 0.000001,
+          "hint": "Which continuous $f$ with $|f|\\le1$ makes $\\ell(f)$ as large as possible?",
+          "explain": "$|\\ell(f)|\\le3|f(0)|+2|f(1)|\\le5\\,\\|f\\|_\\infty$. For $f(x)=1-2x$ we have $\\|f\\|_\\infty=1$ and $\\ell(f)=3+2=5$. So the norm is $5$."
         }
       ]
     },
@@ -213,12 +214,12 @@
           "type": "mcq",
           "q": "On a Hilbert space $H$, the adjoint $T^*$ of $T\\in B(H)$ is the unique operator satisfying:",
           "choices": [
-            "$\\|T^*x\\|=\\|Tx\\|$ for every $x$",
             "$\\langle Tx,y\\rangle=\\langle x,T^*y\\rangle$ for all $x,y\\in H$",
+            "$\\|T^*x\\|=\\|Tx\\|$ for every $x$",
             "$T^*=T^{-1}$ when $T$ is invertible",
             "$T^*T=I$"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "The defining identity of the adjoint is $\\langle Tx,y\\rangle=\\langle x,T^*y\\rangle$. Existence and uniqueness follow from the Riesz representation theorem applied, for each fixed $y$, to the bounded linear functional $x\\mapsto\\langle Tx,y\\rangle$."
         },
         {
@@ -241,7 +242,7 @@
           "type": "numeric",
           "q": "For $T=\\begin{pmatrix}2&i\\\\ 3&0\\end{pmatrix}$ on $\\mathbb{C}^2$, compute $(T^*)_{12}$ (the top-right entry of the adjoint). Give your answer as a real number (it happens to be real here).",
           "answer": 3,
-          "tol": 1e-06,
+          "tol": 0.000001,
           "explain": "The adjoint is the conjugate transpose: $T^*=\\begin{pmatrix}\\bar 2&\\bar 3\\\\ \\overline{i}&\\bar 0\\end{pmatrix}=\\begin{pmatrix}2&3\\\\-i&0\\end{pmatrix}$. So $(T^*)_{12}=3$."
         }
       ],
@@ -252,10 +253,10 @@
           "choices": [
             "self-adjoint but not unitary",
             "unitary but not self-adjoint",
-            "both self-adjoint AND unitary (so $U^2=I$ and spectrum $\\subset\\{\\pm 1\\}$)",
-            "normal but neither self-adjoint nor unitary"
+            "normal but neither self-adjoint nor unitary",
+            "both self-adjoint AND unitary (so $U^2=I$ and spectrum $\\subset\\{\\pm 1\\}$)"
           ],
-          "answer": 2,
+          "answer": 3,
           "hint": "Compute $U^\\top U$ and check whether $U^\\top=U$.",
           "explain": "$U^\\top=U$ (real symmetric, hence self-adjoint). Also $U^\\top U=\\tfrac{1}{2}\\begin{pmatrix}2&0\\\\0&2\\end{pmatrix}=I$, so $U$ is unitary. A self-adjoint unitary is called a reflection: $U^2=I$, eigenvalues $\\pm 1$."
         },
@@ -320,8 +321,8 @@
             3,
             0
           ],
-          "hint": "Hahn–Banach extends functionals; Open Mapping gives openness (so inverses of bijections are bounded); Closed Graph turns a a-priori estimate into continuity; Banach–Steinhaus (uniform boundedness)…",
-          "explain": "Hahn–Banach extends functionals; Open Mapping gives openness (so inverses of bijections are bounded); Closed Graph turns a a-priori estimate into continuity; Banach–Steinhaus (uniform boundedness) upgrades pointwise bounds to norm bounds."
+          "hint": "Which theorem is about functionals, which about images of open sets, which about a family of operators?",
+          "explain": "Hahn–Banach extends functionals. The open mapping theorem says that images of open sets are open, so a bounded bijection has a bounded inverse. The closed graph theorem lets you assume that $Tx_n$ converges when you prove continuity. Banach–Steinhaus (uniform boundedness) turns bounds at each point into a bound for the norms."
         },
         {
           "type": "mcq",
@@ -353,12 +354,12 @@
           "type": "mcq",
           "q": "The Closed Graph Theorem is often used contrapositively: if $T\\colon X\\to Y$ is linear between Banach spaces but UNbounded, then its graph is not closed. What does this translate to concretely?",
           "choices": [
-            "There exist $x_n\\to 0$ in $X$ with $Tx_n\\to y\\ne 0$ in $Y$ — convergence is 'lost' under $T$",
+            "The unit ball of $X$ is unbounded",
             "$T$ has eigenvalues accumulating at infinity",
             "$T$ has no adjoint",
-            "The unit ball of $X$ is unbounded"
+            "There exist $x_n\\to 0$ in $X$ with $Tx_n\\to y\\ne 0$ in $Y$ — convergence is 'lost' under $T$"
           ],
-          "answer": 0,
+          "answer": 3,
           "hint": "Graph-closedness says: if both $x_n\\to x$ and $Tx_n\\to y$, then $y=Tx$. Failure means $y$ exists but $y\\ne Tx$.",
           "explain": "If the graph is not closed, there is a sequence with $x_n\\to x$ and $Tx_n\\to y$ but $y\\ne Tx$. Replacing $x_n$ by $x_n-x$ gives $x_n\\to 0$ with $Tx_n\\to y-Tx\\ne 0$: a bounded $T$ cannot do this. Both spaces must be complete: differentiation from $C^1[0,1]$ to $C[0,1]$, with the sup norm on both, is unbounded and yet has a closed graph, because $C^1[0,1]$ is not complete in the sup norm."
         },
@@ -366,13 +367,13 @@
           "type": "mcq",
           "q": "A classical application of Banach–Steinhaus (the uniform boundedness principle): there exists a continuous $2\\pi$-periodic function whose Fourier series diverges at a dense set of points. Which functional is 'resonating' in the proof?",
           "choices": [
+            "the $N$-th partial-sum evaluated at $0$: $L_N(f)=S_N f(0)$ on $C(\\mathbb{T})$, whose norm is the $N$-th Lebesgue constant: $\\|L_N\\|$ grows like a constant times $\\log N$, so $\\|L_N\\|\\to\\infty$",
             "the $L^2$ projection onto trigonometric polynomials",
-            "the $N$-th partial-sum evaluated at $0$: $L_N(f)=S_N f(0)$ on $C(\\mathbb{T})$, whose norm is the $N$-th Lebesgue constant $\\|L_N\\|\\sim\\log N\\to\\infty$",
             "the Cesàro mean",
             "the identity on $C(\\mathbb{T})$"
           ],
-          "answer": 1,
-          "explain": "Banach–Steinhaus says: if $\\sup_N\\|L_N\\|=\\infty$, then $\\{f:\\sup_N|L_N(f)|<\\infty\\}$ is meager. The Lebesgue constants $\\|L_N\\|=\\int_{-\\pi}^\\pi|D_N(t)|dt/(2\\pi)$ grow like $\\log N$, so the set of $f$ with $S_N f(0)$ bounded is meager — and for generic $f$, the Fourier series diverges at $0$. By translation, divergence occurs on a dense set."
+          "answer": 0,
+          "explain": "Banach–Steinhaus says: if $\\sup_N\\|L_N\\|=\\infty$, then $\\{f:\\sup_N|L_N(f)|<\\infty\\}$ is meager. The Lebesgue constants $\\|L_N\\|=\\int_{-\\pi}^\\pi|D_N(t)|dt/(2\\pi)$ grow like a constant times $\\log N$, so the set of $f$ with $S_N f(0)$ bounded is meager — and for generic $f$, the Fourier series diverges at $0$. The same holds at every other point. For a countable dense set of points, the exceptional sets together are still meager, so a generic $f$ has a Fourier series that diverges at all of them."
         },
         {
           "type": "proof-completion",
@@ -383,11 +384,11 @@
           ],
           "choices": [
             "Apply Banach–Steinhaus to the family $\\{T^{-1}\\}$.",
-            "The map $T^{-1}\\colon Y\\to X$ is continuous iff the preimage of every open set under $T^{-1}$ is open, i.e., iff $T$ sends open sets to open sets — which we just established in step 2.",
             "Invoke the spectral theorem on $T$.",
+            "The map $T^{-1}\\colon Y\\to X$ is continuous iff the preimage of every open set under $T^{-1}$ is open, i.e., iff $T$ sends open sets to open sets — which we just established in step 2.",
             "Observe that $T$ has closed range; conclude by Closed Graph."
           ],
-          "answer": 1,
+          "answer": 2,
           "explain": "Step 3 unpacks: $T^{-1}$ continuous $\\iff (T^{-1})^{-1}(U)=T(U)$ is open for every open $U$ — exactly openness of $T$. So openness of $T$ (step 2) IS the boundedness of $T^{-1}$. This is the Inverse Mapping Theorem as a corollary of the Open Mapping Theorem."
         }
       ]
@@ -432,8 +433,8 @@
             "solutions exist iff $y$ is an eigenvector of $T$"
           ],
           "answer": 1,
-          "hint": "Fredholm alternative dichotomy: for $\\lambda\\ne 0$ in $\\sigma(T)\\cup\\rho(T)$, either $T-\\lambda I$ is a bijection, or $\\dim\\ker(T-\\lambda I)=\\dim\\mathrm{coker}(T-\\lambda I)<\\infty$ and solvability is…",
-          "explain": "Fredholm alternative dichotomy: for $\\lambda\\ne 0$ in $\\sigma(T)\\cup\\rho(T)$, either $T-\\lambda I$ is a bijection, or $\\dim\\ker(T-\\lambda I)=\\dim\\mathrm{coker}(T-\\lambda I)<\\infty$ and solvability is equivalent to a finite family of orthogonality conditions."
+          "hint": "Think of a square matrix: when does $Ax=y$ have a solution, and when is it unique?",
+          "explain": "For compact $T$ and $\\lambda\\ne0$, either $T-\\lambda I$ is a bijection, or its kernel is not $\\{0\\}$ and has a finite dimension. In the second case the equation can be solved exactly if $y$ satisfies finitely many conditions: it must be orthogonal to $\\ker(T^*-\\bar\\lambda I)$."
         }
       ],
       "hard": [
@@ -441,12 +442,12 @@
           "type": "mcq",
           "q": "Which statement about the spectrum of a compact operator $T$ on an infinite-dimensional Banach space is FALSE?",
           "choices": [
-            "$0\\in\\sigma(T)$",
+            "$\\sigma(T)$ is always connected",
             "every nonzero $\\lambda\\in\\sigma(T)$ is an eigenvalue with finite-dimensional generalized eigenspace",
             "$\\sigma(T)$ is at most countable with $0$ as the only possible accumulation point",
-            "$\\sigma(T)$ is always connected"
+            "$0\\in\\sigma(T)$"
           ],
-          "answer": 3,
+          "answer": 0,
           "hint": "Compact operators can have two distinct isolated nonzero eigenvalues.",
           "explain": "The spectrum of a compact operator is typically disconnected: a discrete sequence $\\{\\lambda_n\\}_n$ accumulating only at $0$, together with $0$ itself. For instance, $T=\\mathrm{diag}(1,1/2,1/3,\\ldots)$ on $\\ell^2$ has $\\sigma(T)=\\{0,1,1/2,1/3,\\ldots\\}$, highly disconnected."
         },
@@ -454,12 +455,12 @@
           "type": "mcq",
           "q": "Rellich's theorem: the inclusion $H^1_0(\\Omega)\\hookrightarrow L^2(\\Omega)$ for a bounded domain $\\Omega\\subset\\mathbb{R}^n$ is compact. Combined with the spectral theorem, what does this give for the Dirichlet Laplacian $-\\Delta$ on $\\Omega$?",
           "choices": [
-            "An orthonormal basis $\\{\\phi_k\\}$ of $L^2(\\Omega)$ with $-\\Delta\\phi_k=\\lambda_k\\phi_k$ and $0<\\lambda_1\\le\\lambda_2\\le\\cdots\\to\\infty$",
+            "$-\\Delta$ has no eigenfunctions",
             "The Dirichlet Laplacian is compact",
             "The spectrum of $-\\Delta$ is continuous",
-            "$-\\Delta$ has no eigenfunctions"
+            "An orthonormal basis $\\{\\phi_k\\}$ of $L^2(\\Omega)$ with $-\\Delta\\phi_k=\\lambda_k\\phi_k$ and $0<\\lambda_1\\le\\lambda_2\\le\\cdots\\to\\infty$"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "The resolvent $(-\\Delta)^{-1}$ (Green's operator) is bounded $L^2\\to H^1_0$ by Lax–Milgram, and $H^1_0\\hookrightarrow L^2$ is compact by Rellich. So $(-\\Delta)^{-1}$ is compact self-adjoint on $L^2$; Hilbert–Schmidt gives an ONB of eigenfunctions with eigenvalues of $(-\\Delta)^{-1}$ accumulating at $0$, i.e. eigenvalues of $-\\Delta$ tending to $+\\infty$."
         },
         {
@@ -478,12 +479,12 @@
           "type": "mcq",
           "q": "The spectrum of a self-adjoint bounded operator $T$ on a Hilbert space is always:",
           "choices": [
-            "a subset of $\\mathbb{R}$",
             "a subset of the unit circle $\\{|z|=1\\}$",
+            "a subset of $\\mathbb{R}$",
             "a single point",
             "empty"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "Self-adjoint operators have real spectrum. Unitary operators have spectrum on the unit circle; bounded operator spectra on complex Hilbert spaces are always nonempty and compact."
         },
         {
@@ -491,11 +492,11 @@
           "q": "The multiplication form of the spectral theorem says every bounded self-adjoint $T$ on a separable Hilbert space is unitarily equivalent to:",
           "choices": [
             "the identity operator",
-            "a compact operator",
             "multiplication by a real $g\\in L^\\infty(X,\\mu)$ on $L^2(X,\\mu)$",
+            "a compact operator",
             "a finite-rank projection"
           ],
-          "answer": 2,
+          "answer": 1,
           "explain": "After a unitary change of coordinates, every bounded self-adjoint operator becomes multiplication by a bounded real-valued function on an $L^2$ space."
         },
         {
@@ -505,7 +506,7 @@
             -1,
             0
           ],
-          "tol": 1e-06,
+          "tol": 0.000001,
           "explain": "The Pauli matrix $\\sigma_y$ has eigenvalues $+1$ and $-1$; their product equals $\\det(\\sigma_y)=-1=-1+0i$, matching the general fact $\\det T=\\prod\\lambda_i$."
         }
       ],
@@ -514,31 +515,31 @@
           "type": "mcq",
           "q": "Which argument proves, straight from the definition of self-adjointness, that the eigenvalues of a self-adjoint operator $T$ on a Hilbert space are real?",
           "choices": [
-            "Assume $Tv=\\lambda v$, $v\\ne 0$ → compute $\\langle Tv,v\\rangle=\\lambda\\|v\\|^2$ → use $T=T^*$ to get $\\langle Tv,v\\rangle=\\langle v,Tv\\rangle=\\overline{\\lambda}\\|v\\|^2$ → conclude $\\lambda=\\overline{\\lambda}$",
+            "Invoke Banach–Steinhaus to bound $\\lambda$ → use the closed graph theorem to force $\\lambda\\in\\mathbb{R}$",
             "Use the spectral theorem to diagonalise $T$ → read off real diagonal entries",
             "Apply the Cayley transform $U=(T-i)(T+i)^{-1}$ → note $U$ is unitary → eigenvalues of $U$ on the unit circle → invert to get $\\lambda\\in\\mathbb{R}$",
-            "Invoke Banach–Steinhaus to bound $\\lambda$ → use the closed graph theorem to force $\\lambda\\in\\mathbb{R}$"
+            "Assume $Tv=\\lambda v$, $v\\ne 0$ → compute $\\langle Tv,v\\rangle=\\lambda\\|v\\|^2$ → use $T=T^*$ to get $\\langle Tv,v\\rangle=\\langle v,Tv\\rangle=\\overline{\\lambda}\\|v\\|^2$ → conclude $\\lambda=\\overline{\\lambda}$"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "The elementary proof: $\\langle Tv,v\\rangle=\\lambda\\|v\\|^2$ from the eigenvalue equation, and $\\langle Tv,v\\rangle=\\langle v,T^*v\\rangle=\\langle v,Tv\\rangle=\\overline{\\lambda}\\|v\\|^2$ from self-adjointness. So $\\lambda=\\overline{\\lambda}$, i.e., $\\lambda\\in\\mathbb{R}$. The spectral theorem and the Cayley transform also give the result, but both are much heavier tools, and their usual proofs start from this computation."
         },
         {
           "type": "mcq",
           "q": "Let $M_g$ be the multiplication operator $(M_g f)(x)=g(x)f(x)$ on $L^2[0,1]$ with $g(x)=x$. Which statement about its spectrum is correct?",
           "choices": [
-            "$\\sigma(M_g)=\\{0,1\\}$ — only the endpoints",
             "$\\sigma(M_g)=[0,1]$ — the entire range of $g$, and $M_g$ has no eigenvalues",
+            "$\\sigma(M_g)=\\{0,1\\}$ — only the endpoints",
             "$\\sigma(M_g)=\\emptyset$ — the operator is compact",
             "$\\sigma(M_g)=\\mathbb{R}$ — multiplication operators always have full real spectrum"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "$M_g-\\lambda$ is invertible iff $g-\\lambda$ is bounded away from $0$ a.e., i.e., $\\lambda\\notin\\operatorname{ess-range}(g)=[0,1]$. So $\\sigma(M_g)=[0,1]$. For any $\\lambda\\in[0,1]$, $M_g-\\lambda$ is injective (the set $\\{x=\\lambda\\}$ has measure $0$), so $\\lambda$ is not an eigenvalue — yet $\\lambda$ is in the spectrum because $M_g-\\lambda$ is not bounded below."
         },
         {
           "type": "numeric",
           "q": "The spectral projections of $T=\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}$ onto eigenspaces $\\lambda=+1$ and $\\lambda=-1$ are $P_+=\\begin{pmatrix}1&0\\\\0&0\\end{pmatrix}$ and $P_-=\\begin{pmatrix}0&0\\\\0&1\\end{pmatrix}$. Compute $\\|T\\|^2=\\|T^*T\\|$ using the spectral decomposition $T=P_+-P_-$.",
           "answer": 1,
-          "tol": 1e-06,
+          "tol": 0.000001,
           "explain": "$T^*T=T^2=(P_+-P_-)^2=P_++P_-=I$ (since $P_+P_-=0$ and $P_\\pm^2=P_\\pm$). Thus $\\|T^*T\\|=\\|I\\|=1$, so $\\|T\\|^2=1$ and $\\|T\\|=1$. This matches $\\|T\\|=\\max(|+1|,|-1|)=1$."
         }
       ]
@@ -583,12 +584,12 @@
           "q": "The RESOLVENT set $\\rho(T)$ and the spectrum $\\sigma(T)$ partition $\\mathbb{C}$. Which is TRUE?",
           "choices": [
             "$\\rho(T)$ is always finite",
-            "$\\rho(T)$ is open and $\\sigma(T)$ is compact; moreover $\\sigma(T)\\subset\\{|\\lambda|\\le\\|T\\|\\}$",
             "$\\sigma(T)$ is always countable",
+            "$\\rho(T)$ is open and $\\sigma(T)$ is compact; moreover $\\sigma(T)\\subset\\{|\\lambda|\\le\\|T\\|\\}$",
             "$\\rho(T)$ is closed"
           ],
-          "answer": 1,
-          "explain": "The resolvent set is open (perturbing $T-\\lambda I$ slightly keeps invertibility by a Neumann-series argument), so the spectrum is closed. It is also bounded by $\\|T\\|$ (for $|\\lambda|>\\|T\\|$, the Neumann series $\\sum(T/\\lambda)^n/\\lambda$ inverts $T-\\lambda I$). Hence $\\sigma(T)$ is compact, non-empty, and countable iff dictated by extra structure (e.g., compactness of $T$)."
+          "answer": 2,
+          "explain": "If $T-\\lambda I$ has a bounded inverse, so has every operator close to it. This makes the resolvent set open and the spectrum closed. For $|\\lambda|\\gt\\|T\\|$ the series $-\\sum_{n\\ge0}T^n/\\lambda^{n+1}$ converges to the inverse of $T-\\lambda I$. So the spectrum lies in the disk $|\\lambda|\\le\\|T\\|$, and it is compact. It can be uncountable, as for the shift."
         }
       ],
       "hard": [
@@ -596,12 +597,12 @@
           "type": "mcq",
           "q": "On $\\ell^2$, the right shift $S$ and the left shift $S^*$. Which statement correctly classifies $\\lambda=0$ in each spectrum?",
           "choices": [
-            "$0$ is in the point spectrum of both, since the kernels are both $\\{0\\}$",
             "$0\\in\\sigma_r(S)$ (residual) because $S$ is injective with range $\\{x:x_1=0\\}$ (not dense in $\\ell^2$); and $0\\in\\sigma_p(S^*)$ (point) since $S^*e_1=0$",
+            "$0$ is in the point spectrum of both, since the kernels are both $\\{0\\}$",
             "$0$ is in the continuous spectrum of both",
             "$0\\in\\rho(S)$ because $S$ is injective"
           ],
-          "answer": 1,
+          "answer": 0,
           "hint": "Compute the range of $S$ and the kernel of $S^*$ separately.",
           "explain": "$S$ is injective but $\\mathrm{ran}(S)=\\{x\\in\\ell^2:x_1=0\\}$ is closed but not dense, so $0\\in\\sigma_r(S)$. $S^*e_1=0$, so $e_1$ is an eigenvector of $S^*$ with eigenvalue $0$, giving $0\\in\\sigma_p(S^*)$. This is the canonical example where residual spectrum of $T$ = conjugate of point spectrum of $T^*$."
         },
@@ -610,11 +611,11 @@
           "q": "For self-adjoint $T$ on a Hilbert space, which pieces of the spectrum CAN be nonempty?",
           "choices": [
             "point, continuous, AND residual",
-            "point and continuous only (residual is empty)",
+            "point only",
             "continuous only (point is empty)",
-            "point only"
+            "point and continuous only (residual is empty)"
           ],
-          "answer": 1,
+          "answer": 3,
           "hint": "Use the relation $\\sigma_r(T)\\subseteq\\overline{\\sigma_p(T^*)}$.",
           "explain": "A theorem: self-adjoint operators have empty residual spectrum. Proof: if $\\lambda\\in\\sigma_r(T)$ (real, since $\\sigma(T)\\subset\\mathbb{R}$), then $\\mathrm{ran}(T-\\lambda)^\\perp=\\ker(T^*-\\lambda)=\\ker(T-\\lambda)\\ne\\{0\\}$, forcing $\\lambda\\in\\sigma_p(T)$ — contradiction. So for self-adjoint $T$, spectrum splits into point $\\cup$ continuous."
         },
@@ -622,7 +623,7 @@
           "type": "numeric",
           "q": "On $L^2[0,1]$, the multiplication operator $(M_x f)(x)=xf(x)$ has $\\sigma(M_x)=[0,1]$. What is the Lebesgue measure of its POINT spectrum $\\sigma_p(M_x)$?",
           "answer": 0,
-          "tol": 1e-09,
+          "tol": 1e-9,
           "explain": "$M_x$ has no eigenvalues: $(M_x-\\lambda)f=0$ forces $f(x)=0$ for a.e. $x\\ne\\lambda$, so $f=0$ in $L^2$. Thus $\\sigma_p(M_x)=\\emptyset$, and its measure is $0$. The entire spectrum $[0,1]$ is continuous spectrum: $M_x-\\lambda$ is injective with dense range but not surjective for $\\lambda\\in[0,1]$."
         }
       ]
@@ -652,14 +653,14 @@
             "$L^\\infty$ for every $p$"
           ],
           "answer": 1,
-          "hint": "The pairing $\\langle f,g\\rangle=\\int fg\\,d\\mu$ is bounded by Hölder with constant $\\|g\\|_q$, and every bounded functional on $L^p$ arises this way — this is the content of the Riesz representation…",
+          "hint": "Which $g$ make $\\int fg\\,d\\mu$ finite for all $f\\in L^p$? Think of Hölder's inequality.",
           "explain": "The pairing $\\langle f,g\\rangle=\\int fg\\,d\\mu$ is bounded by Hölder with constant $\\|g\\|_q$, and every bounded functional on $L^p$ arises this way — this is the content of the Riesz representation for $L^p$."
         },
         {
           "type": "numeric",
           "q": "On $\\ell^2$ let $\\ell(x)=2x_1+x_2-2x_3$ for $x=(x_1,x_2,x_3,0,\\ldots)$. By Riesz, $\\ell(x)=\\langle x,y\\rangle$ for some $y\\in\\ell^2$. Compute $\\|\\ell\\|=\\|y\\|_2$.",
           "answer": 3,
-          "tol": 1e-06,
+          "tol": 0.000001,
           "explain": "The representing vector is $y=(2,1,-2,0,\\ldots)$ (real, so no conjugation), and $\\|y\\|_2=\\sqrt{4+1+4}=\\sqrt{9}=3$. Riesz makes $\\|\\ell\\|_{H^*}=\\|y\\|_H$."
         }
       ],
@@ -669,11 +670,11 @@
           "q": "The duality $(L^p)^*\\cong L^q$ breaks down at $p=\\infty$: $(L^1)^*\\cong L^\\infty$, but $(L^\\infty)^*$ is strictly larger than $L^1$. Which functional on $L^\\infty[0,1]$ shows this?",
           "choices": [
             "The norm functional $f\\mapsto\\|f\\|_{L^\\infty}$ is in $(L^\\infty)^*$ but is not given by any $L^1$ function",
-            "A Hahn–Banach extension to $L^\\infty[0,1]$ of evaluation at $0$ on $C[0,1]$, $f\\mapsto f(0)$, is bounded but not given by any $L^1$ function",
+            "The zero functional is in $(L^\\infty)^*$ but not in $L^1$",
             "The identity map $L^\\infty\\to L^\\infty$ is a bounded functional not represented by any $g\\in L^1$",
-            "The zero functional is in $(L^\\infty)^*$ but not in $L^1$"
+            "A Hahn–Banach extension to $L^\\infty[0,1]$ of evaluation at $0$ on $C[0,1]$, $f\\mapsto f(0)$, is bounded but not given by any $L^1$ function"
           ],
-          "answer": 1,
+          "answer": 3,
           "explain": "Evaluation at $0$ is not defined on $L^\\infty$, whose elements are functions up to null sets, but it is a bounded functional on the subspace $C[0,1]$, so Hahn–Banach extends it to some $\\Lambda$ with $\\|\\Lambda\\|=1$. If $\\Lambda f=\\int fg$ with $g\\in L^1$, take $f_n(x)=\\max(0,1-nx)$: $\\Lambda f_n=f_n(0)=1$ for every $n$, while $\\int f_n g\\to 0$ by dominated convergence. The norm is not linear, the identity is not scalar-valued, and the zero functional is given by $g=0$. On $\\ell^\\infty$, Banach limits play the same role."
         },
         {
@@ -705,11 +706,11 @@
           "q": "A sequence $(x_n)$ in a Banach space $X$ converges weakly to $x$ when:",
           "choices": [
             "$\\|x_n-x\\|\\to 0$",
-            "$\\ell(x_n)\\to\\ell(x)$ for every $\\ell\\in X^*$",
             "$x_n\\to x$ in some $L^p$ norm",
+            "$\\ell(x_n)\\to\\ell(x)$ for every $\\ell\\in X^*$",
             "$x_n=x$ eventually"
           ],
-          "answer": 1,
+          "answer": 2,
           "explain": "Weak convergence $x_n\\rightharpoonup x$ means $\\ell(x_n)\\to\\ell(x)$ for every bounded linear functional $\\ell$. Norm convergence is strictly stronger."
         },
         {
@@ -717,18 +718,18 @@
           "q": "The Banach–Alaoglu theorem states that the closed unit ball of $X^*$ is:",
           "choices": [
             "norm-compact",
-            "weak-* compact",
             "always finite-dimensional",
+            "weak-* compact",
             "dense in $X^{**}$"
           ],
-          "answer": 1,
+          "answer": 2,
           "explain": "Banach–Alaoglu: $B_{X^*}$ is compact in the weak-* topology, proved by embedding it in the product $\\prod_{x\\in X}\\overline{D(0,\\|x\\|)}$ and applying Tychonoff. Norm-compactness of the unit ball fails in every infinite-dimensional Banach space."
         },
         {
           "type": "numeric",
           "q": "In $\\ell^2$, let $e_n$ be the $n$-th standard basis vector. The sequence $(e_n)$ does NOT converge in norm, but does converge weakly to a unique limit $w\\in\\ell^2$. Compute $\\|w\\|_2$.",
           "answer": 0,
-          "tol": 1e-06,
+          "tol": 0.000001,
           "explain": "For each $y\\in\\ell^2$, $\\langle e_n,y\\rangle=\\overline{y_n}\\to 0$, so $e_n\\rightharpoonup 0$. Yet $\\|e_n-0\\|_2=1$, so there is no norm convergence — a textbook illustration that weak limit $\\ne$ strong limit."
         }
       ],
@@ -737,12 +738,12 @@
           "type": "mcq",
           "q": "Mazur's theorem states that for a convex set $C$ in a Banach space, weak closure equals norm closure. Which consequence is most directly useful in optimization?",
           "choices": [
-            "Every weakly closed set is bounded",
             "If a sequence $x_n\\rightharpoonup x$ weakly and each $x_n\\in C$ (convex, norm-closed), then $x\\in C$ — so norm-closed convex sets are closed under weak limits",
+            "Every weakly closed set is bounded",
             "Every norm-bounded sequence has a weakly convergent subsequence",
             "Weak convergence implies norm convergence for convex sequences"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "Mazur: for convex $C$, weak-closure $=$ norm-closure. The key corollary: if $C$ is convex and norm-closed, it is also weakly closed, so weak limits of sequences in $C$ remain in $C$. This is indispensable in calculus of variations — one finds minimizers as weak limits in a reflexive space, then uses convexity to stay inside feasible sets."
         },
         {
@@ -750,12 +751,12 @@
           "q": "Let $X=\\ell^1$ and consider its dual $X^*=\\ell^\\infty$. A sequence $(\\ell_n)$ in $B_{\\ell^\\infty}$ converges weak-* to $\\ell$ iff:",
           "choices": [
             "$\\|\\ell_n-\\ell\\|_\\infty\\to 0$",
-            "$\\ell_n(x)\\to\\ell(x)$ for every $x\\in\\ell^1$, i.e., $\\sum_k (\\ell_n)_k x_k\\to\\sum_k \\ell_k x_k$ for all $x\\in\\ell^1$",
+            "$(\\ell_n)$ is eventually constant in every coordinate",
             "$\\ell_n(x)\\to\\ell(x)$ for every $x\\in\\ell^\\infty$",
-            "$(\\ell_n)$ is eventually constant in every coordinate"
+            "$\\ell_n(x)\\to\\ell(x)$ for every $x\\in\\ell^1$, i.e., $\\sum_k (\\ell_n)_k x_k\\to\\sum_k \\ell_k x_k$ for all $x\\in\\ell^1$"
           ],
-          "answer": 1,
-          "explain": "Weak-* convergence in $X^*=\\ell^\\infty$ is convergence on every $x\\in X=\\ell^1$. Norm convergence (choice A) is strictly stronger. Convergence on all of $\\ell^\\infty$ (choice C) would be weak convergence in $\\ell^\\infty$ itself — a finer topology. Concretely, $\\delta_n\\rightharpoonup^* 0$ in $\\ell^\\infty$ since $\\delta_n(x)=x_n\\to 0$ for every $x\\in\\ell^1$, but $\\|\\delta_n\\|_\\infty=1\\not\\to 0$."
+          "answer": 3,
+          "explain": "Weak-* convergence in $X^*=\\ell^\\infty$ is convergence at every $x\\in X=\\ell^1$. Norm convergence is stronger. An example: let $\\delta_n$ be the sequence with a $1$ in place $n$ and zeros elsewhere. Then $\\delta_n(x)=x_n\\to0$ for every $x\\in\\ell^1$, so $\\delta_n\\to0$ in the weak-* sense. But $\\|\\delta_n\\|_\\infty=1$."
         },
         {
           "type": "numeric",
@@ -795,7 +796,7 @@
             0,
             1
           ],
-          "explain": "$\\ell^p,L^p$ for $1\\lt p<\\infty$ and Hilbert spaces are reflexive. $L^1$ is not ($L^{1**}=L^{\\infty *}\\supsetneq L^1$). $C[0,1]$ is not (its dual is measures, whose dual is much larger). $\\ell^\\infty$ is not (its dual contains Banach limits outside $\\ell^1$)."
+          "explain": "$\\ell^p,L^p$ for $1\\lt p<\\infty$ and Hilbert spaces are reflexive. $L^1$ is not ($L^{1**}=L^{\\infty *}\\supsetneq L^1$). $C[0,1]$ is not (its dual is measures, whose dual is much larger). $\\ell^\\infty$ is not: its dual contains Banach limits outside $\\ell^1$, so $\\ell^1$ is not reflexive, and a Banach space is reflexive exactly if its dual is."
         },
         {
           "type": "mcq",
@@ -815,12 +816,12 @@
           "type": "mcq",
           "q": "Why is $c_0$ (sequences tending to $0$, with sup norm) NOT reflexive? Pick the crispest reason.",
           "choices": [
-            "$c_0^{**}=\\ell^\\infty$ (since $c_0^*=\\ell^1$ and $(\\ell^1)^*=\\ell^\\infty$) strictly larger than $c_0$ — e.g., the constant sequence $(1,1,1,\\ldots)\\in\\ell^\\infty\\setminus c_0$",
+            "$c_0$ is finite-dimensional",
             "$c_0$ is not complete",
             "$c_0$ has no Schauder basis",
-            "$c_0$ is finite-dimensional"
+            "$c_0^{**}=\\ell^\\infty$ (since $c_0^*=\\ell^1$ and $(\\ell^1)^*=\\ell^\\infty$) strictly larger than $c_0$ — e.g., the constant sequence $(1,1,1,\\ldots)\\in\\ell^\\infty\\setminus c_0$"
           ],
-          "answer": 0,
+          "answer": 3,
           "hint": "Chase the duals twice.",
           "explain": "The canonical chain $c_0\\hookrightarrow c_0^{**}\\cong\\ell^\\infty$ is strict because sequences not tending to $0$ (e.g., constants) lie in $\\ell^\\infty\\setminus c_0$. So $J$ is not surjective. The sequence $(1,1,\\ldots)\\in\\ell^\\infty$ corresponds to a functional on $c_0^*=\\ell^1$ that is NOT evaluation at any element of $c_0$."
         },
@@ -828,12 +829,12 @@
           "type": "mcq",
           "q": "Which theorem about reflexive spaces is the foundation of the direct method in the calculus of variations?",
           "choices": [
-            "Banach–Steinhaus",
             "In a reflexive space, bounded sequences have weakly convergent subsequences (consequence of Banach–Alaoglu + Kakutani + Eberlein–Šmulian)",
+            "Banach–Steinhaus",
             "Hahn–Banach",
             "Open Mapping"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "In a reflexive Banach space, the unit ball is weakly compact, so any bounded sequence has a weakly convergent subsequence. Coupling this with weak lower semicontinuity of a convex energy functional $F$ produces a minimizer: take a minimizing sequence, extract a weak limit $x^*$, and use $F(x^*)\\le\\liminf F(x_n)$."
         },
         {
@@ -841,11 +842,11 @@
           "q": "Let $X$ be a reflexive Banach space. Which property holds automatically?",
           "choices": [
             "every continuous convex function on $X$ is differentiable everywhere",
-            "every nonempty closed convex set contains a (not necessarily unique) best approximation to each point of $X$",
             "the norm is Fréchet-differentiable",
+            "every nonempty closed convex set contains a (not necessarily unique) best approximation to each point of $X$",
             "the space is separable"
           ],
-          "answer": 1,
+          "answer": 2,
           "hint": "Use weak compactness of bounded sets + weak lower semicontinuity of the norm.",
           "explain": "For a nonempty closed convex $C\\subset X$ reflexive and any $x\\in X$, the infimum $\\inf_{c\\in C}\\|x-c\\|$ is attained. Take a minimizing sequence $(c_n)$; it is bounded so has a weakly convergent subsequence $c_{n_k}\\rightharpoonup c^*\\in C$ (Mazur + norm-closure of convex $C$); weak lower semicontinuity of the norm gives $\\|x-c^*\\|\\le\\liminf\\|x-c_{n_k}\\|$. Non-reflexive spaces generally lack this."
         }
@@ -859,11 +860,11 @@
           "q": "A distribution on $\\mathbb{R}$ is:",
           "choices": [
             "a function in $L^1_{\\mathrm{loc}}(\\mathbb{R})$",
-            "a continuous linear functional on the space $C_c^\\infty(\\mathbb{R})$ of smooth compactly supported test functions",
             "a probability measure",
+            "a continuous linear functional on the space $C_c^\\infty(\\mathbb{R})$ of smooth compactly supported test functions",
             "an element of $L^\\infty(\\mathbb{R})$"
           ],
-          "answer": 1,
+          "answer": 2,
           "explain": "The space $\\mathcal{D}'(\\mathbb{R})=(C_c^\\infty(\\mathbb{R}))^*$ is, by definition, the continuous linear functionals on test functions (with a specific inductive-limit topology). Every locally integrable function $f$ defines a distribution $\\phi\\mapsto\\int f\\phi$, but distributions are strictly more general — they include $\\delta$ and its derivatives."
         },
         {
@@ -882,7 +883,7 @@
           "type": "numeric",
           "q": "Compute $\\langle\\delta_0^{(1)},\\phi\\rangle$ where $\\delta_0^{(1)}$ is the distributional derivative of $\\delta_0$ and $\\phi$ is a test function with $\\phi(x)=x^2-3x+5$ near $0$. Recall $\\langle\\delta_0^{(1)},\\phi\\rangle=-\\phi'(0)$.",
           "answer": 3,
-          "tol": 1e-06,
+          "tol": 0.000001,
           "explain": "Distributional differentiation: $\\langle T',\\phi\\rangle=-\\langle T,\\phi'\\rangle$. For $T=\\delta_0$, $\\langle\\delta_0',\\phi\\rangle=-\\langle\\delta_0,\\phi'\\rangle=-\\phi'(0)$. With $\\phi(x)=x^2-3x+5$, $\\phi'(x)=2x-3$, $\\phi'(0)=-3$, so $-\\phi'(0)=3$."
         }
       ],
@@ -892,11 +893,11 @@
           "q": "The principal value distribution $\\mathrm{p.v.}\\,\\tfrac{1}{x}$ is defined by $\\langle\\mathrm{p.v.}\\tfrac{1}{x},\\phi\\rangle=\\lim_{\\varepsilon\\to 0^+}\\int_{|x|>\\varepsilon}\\phi(x)/x\\,dx$. Which identity relates the distributional derivative of $\\log|x|$ to it?",
           "choices": [
             "$\\tfrac{d}{dx}\\log|x|=\\delta_0$",
-            "$\\tfrac{d}{dx}\\log|x|=\\mathrm{p.v.}\\tfrac{1}{x}$ (in $\\mathcal{D}'(\\mathbb{R})$)",
+            "$\\tfrac{d}{dx}\\log|x|$ is not a distribution",
             "$\\tfrac{d}{dx}\\log|x|=0$",
-            "$\\tfrac{d}{dx}\\log|x|$ is not a distribution"
+            "$\\tfrac{d}{dx}\\log|x|=\\mathrm{p.v.}\\tfrac{1}{x}$ (in $\\mathcal{D}'(\\mathbb{R})$)"
           ],
-          "answer": 1,
+          "answer": 3,
           "hint": "Pair the derivative with a test function and integrate by parts away from $0$, taking a symmetric limit.",
           "explain": "For $\\phi\\in C_c^\\infty$: $\\langle(\\log|x|)',\\phi\\rangle=-\\langle\\log|x|,\\phi'\\rangle=-\\lim_{\\varepsilon\\to 0}\\int_{|x|>\\varepsilon}\\log|x|\\phi'(x)dx$. Integrate by parts; boundary terms $\\log\\varepsilon(\\phi(\\varepsilon)-\\phi(-\\varepsilon))\\to 0$ because $\\phi(\\varepsilon)-\\phi(-\\varepsilon)=O(\\varepsilon)$. The remaining integral is $\\lim_{\\varepsilon\\to 0}\\int_{|x|>\\varepsilon}\\phi(x)/x\\,dx=\\langle\\mathrm{p.v.}\\tfrac{1}{x},\\phi\\rangle$. The singularity at $0$ is regularized by the principal-value cancellation."
         },
@@ -934,37 +935,37 @@
       "questions": [
         {
           "type": "mcq",
-          "answer": 1,
+          "answer": 3,
           "explain": "The weak-$*$ topology — the coarsest topology on $X^*$ making evaluation $\\ell \\mapsto \\ell(x)$ continuous for each fixed $x \\in X$. Norm-compactness fails for the unit ball as soon as $X^*$ is infinite-dimensional.",
           "q": "Banach–Alaoglu states that the closed unit ball of $X^*$ is compact in which topology?",
           "choices": [
             "Norm topology",
-            "Weak-$*$ topology",
+            "Mackey topology",
             "Weak topology on $X^*$",
-            "Mackey topology"
+            "Weak-$*$ topology"
           ]
         },
         {
           "type": "mcq",
-          "answer": 1,
+          "answer": 0,
           "explain": "The unit ball $B_{X^*}$ embeds into a product $\\prod_x \\overline{D}_{\\|x\\|}$ of compact disks; that product is compact by Tychonoff. The image is closed in the product, hence compact.",
           "q": "Which fundamental result drives the proof of Banach–Alaoglu?",
           "choices": [
-            "Hahn–Banach extension",
             "Tychonoff's theorem",
+            "Hahn–Banach extension",
             "Open mapping theorem",
             "Riesz representation"
           ]
         },
         {
           "type": "mcq",
-          "answer": 1,
+          "answer": 2,
           "explain": "If $X$ has a countable dense set $\\{x_n\\}$, then $B_{X^*}$ is metrized by $d(\\ell,\\ell') = \\sum 2^{-n}|\\ell(x_n) - \\ell'(x_n)|/(1+|\\ldots|)$. Every bounded sequence in $X^*$ then has a weakly-$*$ convergent subsequence.",
           "q": "For which Banach spaces $X$, exactly, is the weak-$*$ topology on $B_{X^*}$ metrizable, so that compactness gives sequential compactness?",
           "choices": [
             "For every $X$",
-            "For the separable $X$",
             "For the reflexive $X$",
+            "For the separable $X$",
             "Only for the finite-dimensional $X$"
           ]
         }
@@ -975,38 +976,38 @@
       "questions": [
         {
           "type": "mcq",
-          "answer": 1,
+          "answer": 2,
           "explain": "$K = \\overline{\\mathrm{conv}}\\,\\mathrm{ext}(K)$. The extreme points alone need not cover $K$ — they generate it under closed convex combinations.",
           "q": "Krein–Milman expresses a compact convex set $K$ as:",
           "choices": [
             "The union of its extreme points",
-            "The closed convex hull of its extreme points",
             "The interior of its boundary",
+            "The closed convex hull of its extreme points",
             "The closure of its interior"
           ]
         },
         {
           "type": "mcq",
-          "answer": 1,
+          "answer": 0,
           "explain": "An extreme point may be an endpoint of segments in $K$, but it lies inside none: it is not the midpoint of any segment with distinct endpoints in $K$.",
           "q": "A point $e \\in K$ is an extreme point when $e = \\tfrac{1}{2}(x+y)$ with $x, y \\in K$ forces:",
           "choices": [
-            "$x = -y$",
             "$x = y = e$",
+            "$x = -y$",
             "$x \\ne y$",
             "$x$ and $y$ lie on the boundary of $K$"
           ]
         },
         {
           "type": "mcq",
-          "answer": 1,
+          "answer": 3,
           "explain": "If $L^1$ were a dual space, Banach–Alaoglu + Krein–Milman would make its unit ball the weak-$*$ closed convex hull of its extreme points. The ball has none, so $L^1[0,1]$ is not a dual space.",
           "q": "The closed unit ball of $L^1[0,1]$ has no extreme points. What does this show, by Krein–Milman and Banach–Alaoglu?",
           "choices": [
             "$L^1$ is not separable",
-            "$L^1$ is not the dual of any Banach space",
+            "$L^1$ has no nonzero functionals",
             "$L^1$ is reflexive",
-            "$L^1$ has no nonzero functionals"
+            "$L^1$ is not the dual of any Banach space"
           ]
         }
       ],
