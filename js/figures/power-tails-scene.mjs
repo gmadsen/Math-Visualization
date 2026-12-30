@@ -70,9 +70,9 @@ export function scene(s, w, h, { measure } = {}) {
   // Closer together near the left end, where a peak at 0 is steep.
   const xs = range(200).map((t) => x0 + (x1 - x0) * Math.max(t * t, near ? 1e-4 : 0));
   sc.curve('sq', 0, xs.map(at(2)), 'stroke:var(--pink);stroke-width:3');
-  sc.curve('f', 0, xs.map(at(1)), 'stroke:var(--cyan);stroke-width:3');
+  sc.curve('f', 0, xs.map(at(1)), 'stroke:var(--blue);stroke-width:3');
   const places = (near ? [0.5, 0.35, 0.65, 0.25, 0.8, 0.15] : [0.35, 0.2, 0.5, 0.7, 0.9]).map((t) => x0 + (x1 - x0) * t);
-  sc.mark('f', 'f', 'cyan', 0, places.map(at(1)), true);
+  sc.mark('f', 'f', 'blue', 0, places.map(at(1)), true);
   sc.mark('sq', 'f²', 'pink', 0, places.map(at(2)), true);
   return sc.finish();
 }
