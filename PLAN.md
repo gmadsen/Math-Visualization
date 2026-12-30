@@ -81,7 +81,7 @@ The trial did not cover the redesigned shell, any interaction, the theme check, 
 
 The target is coverage of whole fields up to the research frontier — an order of magnitude or more beyond today's corpus. What breaks first, and the order to fix it in (rule ids from the design principles):
 
-1. **Coverage skeleton (S2, S5).** A field → area tree above today's 13 flat sections, each topic mapped to Mathematics Subject Classification codes, and a computed report of empty areas. This replaces the hand-kept missing-topic list below and tells every later step what "all" means.
+1. **Coverage skeleton (S2, S5).** Every topic has its Mathematics Subject Classification codes in `concepts/subjects.json`, and `node scripts/stats-subjects.mjs` writes the areas without a topic to `audits/subject-coverage.md`. Still to do: a field → area tree a reader sees above today's 13 flat sections (item 5).
 2. **Declared maturity (S6).** A per-topic status (stub / draft / reviewed) shown to the reader, so breadth can grow before depth without pretending.
 3. **Bounded page payload (S7).** A topic page loads only its own part of the concept graph (`concepts/pages/<topic>.js`). Still growing linearly with the corpus: the whole graph (`concepts/bundle.js`, about 1 MB), which the hand-written pages that draw or list it load, and search, which loads 0.8 MB of titles and blurbs, then 2.4 MB of quiz questions once the reader types.
 4. **Topic packages (S1).** Content, concepts, quiz bank and a topic's own widgets live in four parallel directories keyed by slug; 640 of 702 widget slugs are used by one topic. Move each topic's files into one directory so a topic is added, reviewed and removed as a unit, leaving `widgets/` for shared engines.
@@ -97,7 +97,19 @@ The 2026-06-11 meta-layer audit program (defer-race fixes, validate-meta-pages g
 
 ## Missing-topic candidates
 
-Re-prime this list after the next Harvard / Princeton / MIT / Berkeley / Caltech catalog comparison. Every candidate from the 2026-06-11 catalog cross-check now has a page. Standing notes:
+Every candidate from the 2026-06-11 catalog cross-check now has a page. The next ones come from the areas without a topic (`node scripts/stats-subjects.mjs`; `audits/subject-coverage.md`, 2026-12-30), chosen where a standard first-year or qualifying course has no page of its own. Some of these subjects appear on other pages already (group actions and Sylow theorems in `algebra`, the Fredholm alternative in `functional-analysis`, the Mandelbrot set in `dynamical-systems`, the geometry of numbers in `algebraic-number-theory`): link to those sections, do not repeat them. In this order:
+
+1. **Ordinary differential equations** (34A, 34B, 34M): existence and uniqueness, linear systems, Sturm–Liouville theory, singular points.
+2. **Special functions and orthogonal polynomials** (33C, 33E): Bessel, Legendre and hypergeometric functions as solutions, expansions and symmetries.
+3. **Integral transforms and integral equations** (44, 45): Laplace, Mellin and Radon transforms, Fredholm and Volterra equations.
+4. **Electromagnetism** (78): Maxwell's equations as one equation for a 2-form, waves, potentials, radiation.
+5. **Linear models and design of experiments** (62J, 62K): regression as projection, analysis of variance, shrinkage.
+6. **Complex dynamics** (37F): Julia sets, the Mandelbrot set, the Fatou components.
+7. **Finite groups and permutation groups** (20B, 20D): what `algebra` leaves out: primitive and multiply transitive actions, group extensions, transfer, the families of simple groups and what the classification says.
+8. **Real algebraic geometry** (14P): semialgebraic sets, sums of squares, the Positivstellensatz, o-minimality.
+9. **Elasticity** (74), **singularity theory** (58K), **operads** (18M), **quiver representations** (16G), **noncommutative geometry** (58B), **geometry of numbers** (11H).
+
+Standing notes:
 
 - **Sieve methods** are covered by `analytic-number-theory` (concepts "Sieve methods", "The large sieve inequality") — not a missing topic.
 - **Arithmetic geometry** is already covered in depth (~18 topics across Number theory + Algebraic geometry + Modular forms, incl. `heights-arithmetic-geometry`). No standalone page needed unless the corpus wants a connective landing.
