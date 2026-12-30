@@ -994,7 +994,7 @@
           ],
           "answer": 1,
           "hint": "Bernoulli numbers grow factorially; truncate for asymptotic accuracy.",
-          "explain": "The Euler-Maclaurin series is typically divergent (asymptotic): the Bernoulli numbers grow like $(2n)!/(2\\pi)^{2n}$, so terms eventually blow up. However, truncating at the smallest term gives exponentially accurate estimates. For polynomial $f$, all high-order derivatives vanish and the series does terminate — making choice 3 partially true only for that special case."
+          "explain": "The Euler-Maclaurin series is typically divergent (asymptotic): the Bernoulli numbers grow like $(2n)!/(2\\pi)^{2n}$, so terms eventually blow up. However, truncating at the smallest term gives exponentially accurate estimates. For polynomial $f$, all high-order derivatives vanish and the series does terminate — so the claim that the series terminates is true, but only in that special case."
         },
         {
           "type": "numeric",
@@ -1057,11 +1057,11 @@
             "$\\Gamma(2k)=(2k-1)!$ is an integer and $\\cos(k\\pi)=\\pm 1$, so the right-hand side is rational times $\\zeta(2k)$, and $\\zeta(2k)/\\pi^{2k}$ is rational by Euler's formula",
             "$(2\\pi)^{-s}$ cancels the $(2\\pi)^{2k}$ in Euler's formula, leaving only Bernoulli numbers",
             "The $\\Gamma$ function always produces rational values at positive integers",
-            "Both A and B describe the same cancellation and are both correct"
+            "The argument from $\\Gamma(2k)$ and $\\cos(k\\pi)$ and the cancellation of $(2\\pi)^{-s}$ describe the same arithmetic, and both are correct"
           ],
           "answer": 3,
           "hint": "All transcendental factors cancel, leaving Bernoulli arithmetic.",
-          "explain": "Both A and B capture the same arithmetic: $(2\\pi)^{-2k}$ in the functional equation cancels $(2\\pi)^{2k}$ from $\\zeta(2k)=(-1)^{k+1}B_{2k}(2\\pi)^{2k}/(2(2k)!)$; $\\Gamma(2k)=(2k-1)!$; $\\cos(k\\pi)=(-1)^k$. All transcendental factors cancel and only $B_{2k}/(2k)!$ times rationals remains, giving $\\zeta(1-2k)=-B_{2k}/(2k)\\in\\mathbb{Q}$."
+          "explain": "Both arguments capture the same arithmetic: $(2\\pi)^{-2k}$ in the functional equation cancels $(2\\pi)^{2k}$ from $\\zeta(2k)=(-1)^{k+1}B_{2k}(2\\pi)^{2k}/(2(2k)!)$; $\\Gamma(2k)=(2k-1)!$; $\\cos(k\\pi)=(-1)^k$. All transcendental factors cancel and only $B_{2k}/(2k)!$ times rationals remains, giving $\\zeta(1-2k)=-B_{2k}/(2k)\\in\\mathbb{Q}$."
         },
         {
           "type": "numeric",

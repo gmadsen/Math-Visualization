@@ -100,7 +100,7 @@
         },
         {
           "type": "mcq",
-          "q": "In Sanov's theorem, the empirical distribution of $n$ i.i.d.\\ samples from $\\mu$ deviates to a set $A$ of distributions with probability decaying like $e^{-n\\cdot(\\,\\cdot\\,)}$. The exponent is:",
+          "q": "In Sanov's theorem, the empirical distribution of $n$ i.i.d. samples from $\\mu$ deviates to a set $A$ of distributions with probability decaying like $e^{-n\\cdot(\\,\\cdot\\,)}$. The exponent is:",
           "choices": [
             "$H(\\mu)$",
             "$\\inf_{\\nu\\in A} D(\\nu\\,\\|\\,\\mu)$",
@@ -118,7 +118,7 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Shannon's source-coding theorem says: for an i.i.d.\\ source with entropy $H(X)$, the minimum expected bits per symbol of any lossless code is:",
+          "q": "Shannon's source-coding theorem says: for an i.i.d. source with entropy $H(X)$, the minimum expected bits per symbol of any lossless code is:",
           "choices": [
             "Exactly $H(X)$",
             "At least $H(X)$, and rates approaching $H(X)$ are achievable as block length grows",
@@ -139,7 +139,7 @@
         },
         {
           "type": "mcq",
-          "q": "The asymptotic equipartition property (AEP) states that for $n$ i.i.d.\\ samples from $X$, the typical set has size approximately:",
+          "q": "The asymptotic equipartition property (AEP) states that for $n$ i.i.d. samples from $X$, the typical set has size approximately:",
           "choices": [
             "$2^{nH(X)}$",
             "$n^{H(X)}$",
@@ -230,7 +230,7 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The AEP for i.i.d.\\ $X_1,\\ldots,X_n\\sim p$ states that as $n\\to\\infty$, $-\\tfrac{1}{n}\\log p(X_1,\\ldots,X_n)$ converges in probability to:",
+          "q": "The AEP for i.i.d. $X_1,\\ldots,X_n\\sim p$ states that as $n\\to\\infty$, $-\\tfrac{1}{n}\\log p(X_1,\\ldots,X_n)$ converges in probability to:",
           "choices": [
             "$0$",
             "$\\log n$",
@@ -238,12 +238,12 @@
             "the variance of $X$"
           ],
           "answer": 2,
-          "hint": "Apply the law of large numbers to the i.i.d.\\ random variables $Y_i = -\\log p(X_i)$ and note $\\mathbb{E}[Y_i] = H(X)$.",
+          "hint": "Apply the law of large numbers to the i.i.d. random variables $Y_i = -\\log p(X_i)$ and note $\\mathbb{E}[Y_i] = H(X)$.",
           "explain": "Since the $X_i$ are i.i.d., so are $Y_i = -\\log p(X_i)$, and $\\mathbb{E}[Y_i] = -\\sum_x p(x)\\log p(x) = H(X)$. The weak law of large numbers gives $-\\tfrac{1}{n}\\log p(X_1,\\ldots,X_n) = \\tfrac{1}{n}\\sum Y_i \\to H(X)$ in probability — the AEP is just LLN in the entropy regime."
         },
         {
           "type": "numeric",
-          "q": "For i.i.d.\\ Bernoulli($1/4$) bits, the AEP says the typical set $A_\\varepsilon^{(n)}$ has size $\\approx 2^{nH}$. Compute $H$ in bits per symbol (round to 3 decimals).",
+          "q": "For i.i.d. Bernoulli($1/4$) bits, the AEP says the typical set $A_\\varepsilon^{(n)}$ has size $\\approx 2^{nH}$. Compute $H$ in bits per symbol (round to 3 decimals).",
           "answer": 0.811,
           "tol": 0.005,
           "hint": "$H = h(1/4) = -\\tfrac{1}{4}\\log_2\\tfrac{1}{4} - \\tfrac{3}{4}\\log_2\\tfrac{3}{4}$.",
@@ -251,7 +251,7 @@
         },
         {
           "type": "matching",
-          "q": "Match each property of the typical set $A_\\varepsilon^{(n)}$ for an i.i.d.\\ source with entropy $H$ to its precise statement.",
+          "q": "Match each property of the typical set $A_\\varepsilon^{(n)}$ for an i.i.d. source with entropy $H$ to its precise statement.",
           "left": [
             "$\\Pr(A_\\varepsilon^{(n)})\\to 1$",
             "$|A_\\varepsilon^{(n)}|\\le 2^{n(H+\\varepsilon)}$",
@@ -275,10 +275,10 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "For $X\\sim\\mathcal{N}(\\theta,\\sigma^2)$ with $\\sigma^2$ known, the Fisher information about $\\theta$ from a single sample is $I(\\theta) = 1/\\sigma^2$. The sample mean $\\bar X_n$ of $n$ i.i.d.\\ samples is unbiased for $\\theta$. What is the Cramér–Rao lower bound on $\\mathrm{Var}(\\bar X_n)$ when $n=10$ and $\\sigma^2=4$ (round to 3 decimals)?",
+          "q": "For $X\\sim\\mathcal{N}(\\theta,\\sigma^2)$ with $\\sigma^2$ known, the Fisher information about $\\theta$ from a single sample is $I(\\theta) = 1/\\sigma^2$. The sample mean $\\bar X_n$ of $n$ i.i.d. samples is unbiased for $\\theta$. What is the Cramér–Rao lower bound on $\\mathrm{Var}(\\bar X_n)$ when $n=10$ and $\\sigma^2=4$ (round to 3 decimals)?",
           "answer": 0.4,
           "tol": 0.005,
-          "hint": "Fisher information from $n$ i.i.d.\\ samples is $n\\cdot I(\\theta)$, so the CR bound is $\\sigma^2/n$.",
+          "hint": "Fisher information from $n$ i.i.d. samples is $n\\cdot I(\\theta)$, so the CR bound is $\\sigma^2/n$.",
           "explain": "Fisher additivity gives $I_n(\\theta) = n/\\sigma^2$, so the CR bound is $1/I_n(\\theta) = \\sigma^2/n = 4/10 = 0.4$. The sample mean attains it exactly: $\\mathrm{Var}(\\bar X_n) = \\sigma^2/n$, so $\\bar X_n$ is the minimum-variance unbiased estimator of $\\theta$."
         },
         {
