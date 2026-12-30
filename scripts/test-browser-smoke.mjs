@@ -577,7 +577,7 @@ const PAGES = [
       { widget: 'w-soft', drag: '#w-soft-board [data-mark=b]', by: [-60, 0] },
       { widget: 'w-soft', range: '#w-soft-lam' },
     ],
-    outcomes: ['goal w-weigh#3 met', 'prediction w-nullproof#2 correct', 'goal w-freq#1 met'],
+    outcomes: ['goal w-weigh#3 met', 'prediction w-nullproof#2 correct', 'goal w-freq#1 met', 'goal w-soft#1 met'],
     quiz: 'cs-sparse',
   },
   {
