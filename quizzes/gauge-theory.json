@@ -14,7 +14,7 @@
             "$dA = 0$ and $A$ is fiberwise constant."
           ],
           "answer": 1,
-          "explain": "A connection is a $\\mathfrak{g}$-valued 1-form on the total space $P$ satisfying two axioms: (i) $G$-equivariance under right translation, $R_g^* A = \\mathrm{Ad}(g^{-1})A$, and (ii) reproducing fundamental vector fields, $A(\\xi^*) = \\xi$ for $\\xi\\in\\mathfrak{g}$. Choice (a) drops the adjoint twist that makes the equivariance compatible with the fiber action. Choice (c) is the *gauge-transformation* law for the pulled-back connection on the base via a section, not the equivariance condition on $P$ itself.",
+          "explain": "A connection is a $\\mathfrak{g}$-valued 1-form on the total space $P$ satisfying two axioms: (i) $G$-equivariance under right translation, $R_g^* A = \\mathrm{Ad}(g^{-1})A$, and (ii) reproducing fundamental vector fields, $A(\\xi^*) = \\xi$ for $\\xi\\in\\mathfrak{g}$. The condition $R_g^* A = A$ drops the adjoint twist that makes the equivariance compatible with the fiber action. The rule with the extra $g^{-1}dg$ term is the *gauge-transformation* law for the pulled-back connection on the base via a section, not the equivariance condition on $P$ itself.",
           "hint": "There are two axioms — equivariance under $R_g$ and a normalization on vertical vectors."
         },
         {
@@ -42,7 +42,7 @@
             "Because the connection 1-form is closed."
           ],
           "answer": 1,
-          "explain": "Parallel transport solves $\\dot{\\tilde\\gamma}\\in H_{\\tilde\\gamma}$ with prescribed initial point — equivalent to a first-order ODE in the fiber direction. ODE existence/uniqueness gives a unique horizontal lift $\\tilde\\gamma$, hence a diffeomorphism $\\pi^{-1}(\\gamma(0))\\to\\pi^{-1}(\\gamma(1))$ of fibers. Local triviality (c) is *needed* but not sufficient; you also need horizontality, which is the connection. The connection is generally not closed (d): its failure is curvature.",
+          "explain": "Parallel transport solves $\\dot{\\tilde\\gamma}\\in H_{\\tilde\\gamma}$ with prescribed initial point — equivalent to a first-order ODE in the fiber direction. ODE existence/uniqueness gives a unique horizontal lift $\\tilde\\gamma$, hence a diffeomorphism $\\pi^{-1}(\\gamma(0))\\to\\pi^{-1}(\\gamma(1))$ of fibers. Local triviality is *needed* but not sufficient; you also need horizontality, which is the connection. The connection is generally not closed: its failure is curvature.",
           "hint": "Horizontal lift is an ODE with prescribed initial condition."
         }
       ]
@@ -76,7 +76,7 @@
             1,
             2
           ],
-          "explain": "(a) Bianchi follows from $d^2 = 0$ and the structure equations. (b) The inhomogeneous gauge term $g^{-1}dg$ is killed in $F$ — that is the design. (c) Flatness is curvature zero; the holonomy then depends only on homotopy class of loops. (d) is false: $d^*F = 0$ is the Yang-Mills equation of motion, which extremizes the action — it does not hold for arbitrary $A$.",
+          "explain": "Bianchi follows from $d^2 = 0$ and the structure equations. The inhomogeneous gauge term $g^{-1}dg$ is killed in $F$ — that is the design. Flatness is curvature zero; the holonomy then depends only on homotopy class of loops. The off-shell claim is false: $d^*F = 0$ is the Yang-Mills equation of motion, which extremizes the action — it does not hold for arbitrary $A$.",
           "hint": "Three of these are universal truths; one is on-shell only."
         },
         {
@@ -102,7 +102,7 @@
             "$A\\mapsto A + g^{-1}dg$"
           ],
           "answer": 2,
-          "explain": "The inhomogeneous transformation law $A\\mapsto g^{-1}Ag + g^{-1}dg$ is forced by the requirement that horizontal subspaces (defined by $\\ker A$) transform compatibly under $G$-equivariance of the bundle. The pure conjugation $A\\mapsto g^{-1}Ag$ would be the law for an *ad-valued tensor* (like $F$), but $A$ is not a tensor — it is a connection. Choice (d) is the abelian-gauge-theory ($U(1)$, electromagnetism) special case where $g^{-1}Ag = A$ since the group is commutative.",
+          "explain": "The inhomogeneous transformation law $A\\mapsto g^{-1}Ag + g^{-1}dg$ is forced by the requirement that horizontal subspaces (defined by $\\ker A$) transform compatibly under $G$-equivariance of the bundle. The pure conjugation $A\\mapsto g^{-1}Ag$ would be the law for an *ad-valued tensor* (like $F$), but $A$ is not a tensor — it is a connection. The rule $A\\mapsto A + g^{-1}dg$ is the abelian-gauge-theory ($U(1)$, electromagnetism) special case where $g^{-1}Ag = A$ since the group is commutative.",
           "hint": "$A$ is not a tensor; $F$ is. Compare both transformation laws."
         },
         {
@@ -221,7 +221,7 @@
             1,
             2
           ],
-          "explain": "(a) Metric independence: $\\omega_{CS}$ uses only $\\wedge$ and $d$, no $*$ — pure topological action. (b) Wilson loops $W_j(\\gamma) = \\operatorname{tr}_{V_j}\\mathrm{Hol}_A(\\gamma)$ recover the colored Jones polynomial when computed in CS at level $k$ — Witten's 1989 derivation. (c) Diffeomorphism-invariance is automatic: there's no metric, so any diffeomorphism is a symmetry. (d) is false: the gauge group $\\mathcal{G}$ acts by $A\\mapsto g^{-1}Ag + g^{-1}dg$ (non-abelian) — that is precisely what makes the theory rich; if it were abelian we'd just get linking numbers."
+          "explain": "Metric independence: $\\omega_{CS}$ uses only $\\wedge$ and $d$, no $*$ — pure topological action. Wilson loops $W_j(\\gamma) = \\operatorname{tr}_{V_j}\\mathrm{Hol}_A(\\gamma)$ recover the colored Jones polynomial when computed in CS at level $k$ — Witten's 1989 derivation. Diffeomorphism-invariance is automatic: there's no metric, so any diffeomorphism is a symmetry. The gauge transformations are not an abelian group: the gauge group $\\mathcal{G}$ acts by $A\\mapsto g^{-1}Ag + g^{-1}dg$ (non-abelian) — that is precisely what makes the theory rich; if it were abelian we'd just get linking numbers."
         }
       ]
     },
@@ -267,7 +267,7 @@
             1,
             2
           ],
-          "explain": "Wilson's choice has three killer features: (a) exact gauge invariance for any $a > 0$ (no gauge fixing during simulation), (b) the right continuum limit, (c) compact group $\\Rightarrow$ finite Haar measure on each link, no Faddeev-Popov ghosts. The cost: lattice violates Lorentz invariance and must be recovered as $a\\to 0$. Choice (d) is false — the action receives $O(a^2)$ corrections from the BCH expansion of the plaquette, an issue addressed by 'Symanzik improvement' programs."
+          "explain": "Wilson's choice has three killer features: exact gauge invariance for any $a > 0$ (no gauge fixing during simulation), the right continuum limit, and, for a compact group, $\\Rightarrow$ finite Haar measure on each link, no Faddeev-Popov ghosts. The cost: lattice violates Lorentz invariance and must be recovered as $a\\to 0$. It is not exactly the continuum action at finite spacing — the action receives $O(a^2)$ corrections from the BCH expansion of the plaquette, an issue addressed by 'Symanzik improvement' programs."
         }
       ]
     },
@@ -284,7 +284,7 @@
             "The fundamental group $\\pi_1(X)$."
           ],
           "answer": 1,
-          "explain": "Donaldson (1983, 1986): for a closed oriented simply-connected 4-manifold $X$ with $b_2^+(X) > 1$, the moduli space $\\mathcal{M}_k$ of charge-$k$ ASD $SU(2)$ instantons is a finite-dimensional manifold of expected dimension $8k - 3(1 + b_2^+(X))$. Cohomology classes on $\\mathcal{M}_k$ obtained from $\\mu\\colon H_2(X)\\to H^2(\\mathcal{M}_k)$ pair against the fundamental class of $\\mathcal{M}_k$ (after suitable compactification) to produce numerical invariants $D_X(\\alpha_1,\\dots,\\alpha_d)\\in\\mathbb{Q}$ that distinguish smooth structures. (a), (c), and (d) are *homotopy* invariants (or quotients thereof) and don't see exotic smooth structures.",
+          "explain": "Donaldson (1983, 1986): for a closed oriented simply-connected 4-manifold $X$ with $b_2^+(X) > 1$, the moduli space $\\mathcal{M}_k$ of charge-$k$ ASD $SU(2)$ instantons is a finite-dimensional manifold of expected dimension $8k - 3(1 + b_2^+(X))$. Cohomology classes on $\\mathcal{M}_k$ obtained from $\\mu\\colon H_2(X)\\to H^2(\\mathcal{M}_k)$ pair against the fundamental class of $\\mathcal{M}_k$ (after suitable compactification) to produce numerical invariants $D_X(\\alpha_1,\\dots,\\alpha_d)\\in\\mathbb{Q}$ that distinguish smooth structures. The cohomology ring, the Euler characteristic and signature, and $\\pi_1(X)$ are *homotopy* invariants (or quotients thereof) and don't see exotic smooth structures.",
           "hint": "It is essential that the construction uses the smooth structure (via gauge theory), not just topology."
         },
         {
@@ -301,7 +301,7 @@
             1,
             2
           ],
-          "explain": "(a) The two theories trade non-abelian complexity for abelian simplicity: SW couples a $U(1)$ connection $A$ on the determinant of a Spin$^c$ structure to a positive spinor $\\phi$, with two coupled equations $D_A\\phi = 0$ and $F_A^+ = \\sigma(\\phi)$. (b) The mass term in the spinor equation forbids bubbling, so SW moduli are typically compact zero-dimensional manifolds (signed point counts). (c) Witten's relation reduces Donaldson computations to SW. (d) is false: many simply-connected 4-manifolds with $b_2^+\\ge 2$ have nonzero Donaldson invariants — that is what makes them useful."
+          "explain": "The two theories trade non-abelian complexity for abelian simplicity: SW couples a $U(1)$ connection $A$ on the determinant of a Spin$^c$ structure to a positive spinor $\\phi$, with two coupled equations $D_A\\phi = 0$ and $F_A^+ = \\sigma(\\phi)$. The mass term in the spinor equation forbids bubbling, so SW moduli are typically compact zero-dimensional manifolds (signed point counts). Witten's relation reduces Donaldson computations to SW. Donaldson invariants do not all vanish: many simply-connected 4-manifolds with $b_2^+\\ge 2$ have nonzero Donaldson invariants — that is what makes them useful."
         },
         {
           "type": "mcq",
