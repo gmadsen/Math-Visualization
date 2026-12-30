@@ -282,7 +282,7 @@
             "$I(x) = \\Lambda(x)$",
             "$I(x) = \\Lambda^*(x) = \\sup_\\theta(\\theta x - \\Lambda(\\theta))$ — the Legendre transform of the cumulant generating function.",
             "$I(x) = -\\Lambda(x)$",
-            "$I(x) = \\sigma^{-2}(x - \\mu)^2$ — Gaussian regardless of distribution."
+            "$I(x) = (x - \\mu)^2/(2\\sigma^2)$ — Gaussian regardless of distribution."
           ],
           "answer": 1,
           "explain": "Cramér's theorem: $P(\\bar X_n \\approx x)\\asymp e^{-nI(x)}$ where $I = \\Lambda^*$ is the Legendre transform of $\\Lambda$. The rate is convex, vanishes at the mean, and recovers Gaussian behaviour $I(x) \\approx (x-\\mu)^2/(2\\sigma^2)$ near the mean (so the Gaussian answer is correct only locally). Far from the mean the tail is exponential, not Gaussian: large deviations are dominated by the *most likely improbable path*, not by the central-limit fluctuations.",
