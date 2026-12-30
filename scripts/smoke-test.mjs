@@ -29,9 +29,9 @@ const __filename = fileURLToPath(import.meta.url);
 const repoRoot = resolve(dirname(__filename), '..');
 
 // Pages we don't smoke-test the same way (index is the search-first home, topics the card grid, pathway is the DAG,
-// widgets is the catalog page populated at runtime from widgets/bundle.js,
+// gallery and widgets are filled at runtime: gallery from gallery/*.js, widgets is the catalog page populated at runtime from widgets/bundle.js,
 // mindmap is the free-explore concept-graph view).
-const SPECIAL = new Set(['index.html', 'topics.html', 'pathway.html', 'widgets.html', 'mindmap.html', 'tags.html', 'search.html', 'updates.html', 'whos-who.html', 'open-problems.html', 'counterexamples.html']);
+const SPECIAL = new Set(['index.html', 'topics.html', 'pathway.html', 'gallery.html', 'widgets.html', 'mindmap.html', 'tags.html', 'search.html', 'updates.html', 'whos-who.html', 'open-problems.html', 'counterexamples.html']);
 
 const errors = []; // [{ page, msg }]
 const warnings = [];
