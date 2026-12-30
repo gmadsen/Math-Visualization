@@ -300,7 +300,7 @@ const PAGES = [
       { widget: 'w-spectral', click: '.ps-chip >> nth=2', verify: proofStep(false, 3) },
       { widget: 'w-spectral', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true, 3) },
     ],
-    outcomes: ['prediction w-map correct', 'goal w-kernel#1 met', 'goal w-kernel#3 met', 'prediction w-spectral#3 correct'],
+    outcomes: ['prediction w-map correct', 'goal w-kernel#1 met', 'goal w-kernel#3 met', 'prediction w-stretch wrong', 'prediction w-spectral#3 correct'],
     quiz: 'lin-maps',
   },
   {
