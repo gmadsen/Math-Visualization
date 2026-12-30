@@ -133,13 +133,13 @@ export const FIGURES = {
     height: 350,
     desc: 'Two views of a parallelogram in space with the sides v and w: from above, in the coordinates x and y, and from the front, in x and z.',
     draw(fig) {
-      const P = fig.plane(145, 130, 48, 2.6), Q = fig.plane(425, 130, 48, 2.6); let v = [1, 0, 0], w = [1, 1, 1]; const change = () => { goals.update(); draw(); }, m = () => minors(v, w);
+      const P = fig.plane(145, 130, 30, 4.2), Q = fig.plane(425, 130, 30, 4.2); let v = [1, 0, 0], w = [1, 1, 1]; const change = () => { goals.update(); draw(); }, m = () => minors(v, w);
       function draw() {
         fig.clear(); const color = (/** @type {number} */ s) => (s > 0 ? 'green' : 'pink'), say = (/** @type {number[]} */ u) => '(' + u.map((x) => num(x)).join(', ') + ')';
         [[P, 1, 'y', m()[0]], [Q, 2, 'z', m()[1]]].forEach(([R, j, name, area]) => {
           const a = /** @type {Pt} */ ([v[0], v[j]]), b = /** @type {Pt} */ ([w[0], w[j]]);
           R.path([[0, 0], a, add(a, b), b], { close: 1, stroke: 'var(--mute)', 'stroke-width': 1.5, fill: area ? wash(color(area), 32) : 'none' }); arrow(R, [0, 0], a, 'var(--yellow)'); arrow(R, [0, 0], b, 'var(--blue)');
-          R.text([2.6, 0], 'x', { fill: 'var(--mute)' }, -9, -7); R.text([0, 2.6], name, { fill: 'var(--mute)' }, 11, 16);
+          R.text([4.2, 0], 'x', { fill: 'var(--mute)' }, -9, -7); R.text([0, 4.2], name, { fill: 'var(--mute)' }, 11, 16);
           const go = (/** @type {number[]} */ u, /** @type {Pt} */ z) => u.map((x, i) => (i === 0 ? z[0] : i === j ? z[1] : x));
           R.drag('w' + name, `the tip of w, coordinates x and ${name}`, b, { ok: box(2), step: 1, color: 'var(--blue)', say: () => 'w = ' + say(w) }, (/** @type {Pt} */ z) => { w = go(w, z); change(); });
           R.drag('v' + name, `the tip of v, coordinates x and ${name}`, a, { ok: box(2), step: 1, r: 7, say: () => 'v = ' + say(v) }, (/** @type {Pt} */ z) => { v = go(v, z); change(); });
@@ -170,7 +170,7 @@ export const FIGURES = {
       function draw() {
         btn(); fig.clear(); out.textContent = 'h = ' + num(h(), 3); const zs = square(p, h()), color = ['var(--mute)', 'var(--green)', 'var(--mute)', 'var(--violet)'], sides = ['bottom', 'right', 'top', 'left'];
         P.path(zs, { close: 1, stroke: 'none', fill: wash('blue', 25) }); zs.slice(1).forEach((b, i) => step(P, zs[i], b, color[i]));
-        P.drag('p', 'the lower left corner p', p, { ok: box(2), r: 7, say: pair }, (/** @type {Pt} */ z) => { p = z; change(); });
+        P.drag('p', 'the lower left corner p', p, { ok: (/** @type {Pt} */ z) => box(2)(z) && z[0] <= 1.5 && z[1] <= 1.5, r: 7, say: pair }, (/** @type {Pt} */ z) => { p = z; change(); });
         const w = lines(fig, 320); w(44, 'ω = ' + NAME[form], BOLD); w(68, 'p = ' + pair(p), ink('yellow'));
         zs.slice(1).forEach((b, i) => w(104 + 24 * i, `${sides[i]}: ${num(STEP[form](zs[i], b), 3)}`, { ...START, fill: color[i] === 'var(--mute)' ? 'var(--ink)' : color[i] })); w(212, 'round the square: ' + num(loop(), 4)); w(244, 'divided by the area: ' + num(q(), 3), BOLD);
       }
