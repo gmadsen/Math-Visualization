@@ -1,0 +1,138 @@
+{
+  "topic": "teichmueller-theory",
+  "title": "Teichmüller Theory",
+  "page": "teichmueller-theory.html",
+  "concepts": [
+    {
+      "id": "tt-tori",
+      "title": "Conformal shapes of a torus",
+      "anchor": "tori",
+      "prereqs": [
+        "riemann-surface-definition",
+        "sl2r-action-on-H"
+      ],
+      "blurb": "Each torus with a conformal structure comes from a point $\\tau$ of the upper half-plane. Two points give the same torus if and only if the modular group takes one to the other.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "tt-marking",
+      "title": "Marked surfaces and Teichmüller space",
+      "anchor": "marking",
+      "prereqs": [
+        "tt-tori",
+        "mcg-modular"
+      ],
+      "blurb": "A marking gives a name to every closed curve of a surface. Teichmüller space is the set of marked surfaces. Divided by the mapping class group it gives the moduli space.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "tt-stretch",
+      "title": "Quasiconformal maps and dilatation",
+      "anchor": "stretch",
+      "prereqs": [
+        "tt-marking",
+        "conformal-map",
+        "hyperbolic-metric"
+      ],
+      "blurb": "A map is $K$-quasiconformal if it takes small circles to ellipses with the ratio of axes at most $K$. The Teichmüller distance is $\\tfrac12\\ln K$ for the best map.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "tt-grotzsch",
+      "title": "Grötzsch problem and the length–area method",
+      "anchor": "grotzsch",
+      "prereqs": [
+        "tt-stretch"
+      ],
+      "blurb": "Among all maps between two rectangles that take each side to the matching side, the linear one has the smallest dilatation. The proof compares lengths with areas.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "tt-extremal",
+      "title": "Teichmüller's theorem on extremal maps",
+      "anchor": "extremal",
+      "prereqs": [
+        "tt-grotzsch",
+        "riemann-roch"
+      ],
+      "blurb": "Between two marked surfaces of genus $g\\ge2$ there is exactly one best map. It is linear in the coordinates of a quadratic differential. So $\\mathcal T_g$ is homeomorphic to $\\mathbb R^{6g-6}$.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "tt-pants",
+      "title": "Pants decomposition of a hyperbolic surface",
+      "anchor": "pants",
+      "prereqs": [
+        "geodesics-in-H",
+        "gauss-bonnet",
+        "riemann-hurwitz-uniformization"
+      ],
+      "blurb": "$3g-3$ simple closed geodesics cut a surface of genus $g$ into $2g-2$ pairs of pants. The three border lengths fix a pair of pants.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "tt-twist",
+      "title": "Fenchel–Nielsen coordinates",
+      "anchor": "twist",
+      "prereqs": [
+        "tt-pants",
+        "tt-marking",
+        "mcg-dehn"
+      ],
+      "blurb": "The lengths of the cutting curves and the shifts at which the pants are glued are $6g-6$ coordinates on Teichmüller space.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "tt-collar",
+      "title": "Collar lemma",
+      "anchor": "collar",
+      "prereqs": [
+        "tt-twist"
+      ],
+      "blurb": "A simple closed geodesic of length $\\ell$ has a cylinder of width $w$ on each side, with $\\sinh w=1/\\sinh(\\ell/2)$. A surface can run off to infinity in moduli space only if a curve becomes short.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "tt-motion",
+      "title": "Mapping classes as isometries of Teichmüller space",
+      "anchor": "motion",
+      "prereqs": [
+        "tt-extremal",
+        "tt-collar",
+        "mcg-nielsen-thurston"
+      ],
+      "blurb": "The smallest distance by which a mapping class moves a point, and whether it is reached, gives Thurston's three types. A pseudo-Anosov class moves along a line by $\\ln\\lambda$.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "tt-volume",
+      "title": "Weil–Petersson volume",
+      "anchor": "volume",
+      "prereqs": [
+        "tt-twist"
+      ],
+      "blurb": "The form $\\sum d\\ell_i\\wedge dt_i$ does not depend on the cutting curves. The volumes of moduli spaces are polynomials in the squares of the border lengths, and they count simple closed geodesics.",
+      "tags": [
+        "foundation"
+      ]
+    }
+  ]
+}

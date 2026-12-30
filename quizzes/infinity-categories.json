@@ -130,7 +130,7 @@
             "A continuous map between the realizations $|\\mathcal{C}| \\to |\\mathcal{D}|$."
           ],
           "answer": 0,
-          "explain": "By definition, an $\\infty$-functor is just a map of simplicial sets — the higher-coherence data (compositors, associators, etc.) is automatically encoded by compatibility with face maps in dimensions $\\geq 2$. The pentagon-style data of choice (b) is what you'd write down for a homotopy-coherent functor between strict $2$-categories, but in the quasi-category model it is built into the simplicial-set structure.",
+          "explain": "By definition, an $\\infty$-functor is just a map of simplicial sets — the higher-coherence data (compositors, associators, etc.) is automatically encoded by compatibility with face maps in dimensions $\\geq 2$. The pentagon-style data attached to the pair $(F_0, F_1)$ is what you'd write down for a homotopy-coherent functor between strict $2$-categories, but in the quasi-category model it is built into the simplicial-set structure.",
           "hint": "The simplicial-set definition is genuinely just 'a map of simplicial sets.'"
         },
         {
@@ -143,7 +143,7 @@
             "$F$ being an equivalence of quasi-categories is equivalent to $h(F)$ being an equivalence of $1$-categories <em>and</em> $F$ inducing equivalences on all mapping spaces $\\mathrm{Map}_{\\mathcal{C}}(x, y) \\to \\mathrm{Map}_{\\mathcal{D}}(F(x), F(y))$."
           ],
           "answer": 3,
-          "explain": "$h(F)$ is built from $F_0$ and $F_1$ together with the homotopy relation, so $F_0$ and $F_1$ are <em>not</em> sufficient on their own — you need the existence-of-witnessing-$2$-simplices structure. $F$ is far from determined by $h(F)$: all higher coherence data lives above $h(F)$. The correct equivalence criterion is the conjunction in (d): $h(F)$ is essentially surjective and bijective on $\\pi_0$ of mapping spaces, plus $F$ is fully faithful at higher levels.",
+          "explain": "$h(F)$ is built from $F_0$ and $F_1$ together with the homotopy relation, so $F_0$ and $F_1$ are <em>not</em> sufficient on their own — you need the existence-of-witnessing-$2$-simplices structure. $F$ is far from determined by $h(F)$: all higher coherence data lives above $h(F)$. The correct equivalence criterion is the conjunction: $h(F)$ is essentially surjective and bijective on $\\pi_0$ of mapping spaces, plus $F$ is fully faithful at higher levels.",
           "hint": "$h$ forgets higher mapping-space data, so $h(F)$ being an equivalence is necessary but not sufficient."
         },
         {
@@ -156,7 +156,7 @@
             "In bijection with discrete $\\pi_0$ data."
           ],
           "answer": 1,
-          "explain": "By a theorem of Lurie (HTT 4.2), $\\mathrm{Fun}(N(C), \\mathcal{S})$ is equivalent to the $\\infty$-categorical localization of $\\mathrm{Fun}(C, \\mathrm{Top})$ at pointwise weak equivalences. So $\\infty$-functors out of $N(C)$ are precisely homotopy-coherent diagrams of spaces — which is the canonical replacement for the strict notion in homotopy theory. (a) collapses to set-valued functors, missing the homotopy data; (c) and (d) ignore that the <em>target</em> $\\mathcal{S}$ has rich higher structure even when the source is a $1$-category.",
+          "explain": "By a theorem of Lurie (HTT 4.2), $\\mathrm{Fun}(N(C), \\mathcal{S})$ is equivalent to the $\\infty$-categorical localization of $\\mathrm{Fun}(C, \\mathrm{Top})$ at pointwise weak equivalences. So $\\infty$-functors out of $N(C)$ are precisely homotopy-coherent diagrams of spaces — which is the canonical replacement for the strict notion in homotopy theory. Ordinary functors $C \\to \\mathrm{Set}$ miss the homotopy data; the answers 'always trivial' and 'discrete $\\pi_0$ data' ignore that the <em>target</em> $\\mathcal{S}$ has rich higher structure even when the source is a $1$-category.",
           "hint": "The source has unique fillers but the target $\\mathcal{S}$ does not."
         }
       ]
@@ -200,7 +200,7 @@
             "$\\mathcal{C} \\cong \\mathcal{S}$."
           ],
           "answer": 0,
-          "explain": "Cocompleteness means colimits exist for diagrams indexed by arbitrary small simplicial sets — not just $1$-categorical shapes — because $\\infty$-categorical diagrams have higher coherence data that needs to be matched in the colimit. (b) is just binary coproducts, way too weak; (c) misses the higher-shape diagrams (e.g. those indexed by $\\Delta^{\\mathrm{op}}$, the geometric-realization shape). (d) is much too strong.",
+          "explain": "Cocompleteness means colimits exist for diagrams indexed by arbitrary small simplicial sets — not just $1$-categorical shapes — because $\\infty$-categorical diagrams have higher coherence data that needs to be matched in the colimit. Diagrams from $\\Delta^0 \\cup \\Delta^0$ give just binary coproducts, way too weak; diagrams from a $1$-category miss the higher-shape diagrams (e.g. those indexed by $\\Delta^{\\mathrm{op}}$, the geometric-realization shape). Asking for $\\mathcal{C} \\cong \\mathcal{S}$ is much too strong.",
           "hint": "$\\infty$-categorical cocompleteness uses arbitrary simplicial sets as indexing shapes."
         }
       ],
@@ -259,7 +259,7 @@
             "A strict equation between morphisms in $h(\\mathcal{D})$."
           ],
           "answer": 1,
-          "explain": "The defining characteristic of $\\infty$-adjunctions: triangle identities are weakened from strict equations to homotopies, encoded as $2$-simplices, and the coherence of these homotopies (e.g. that the two ways to compose a $3$-simplex agree up to a $4$-simplex) is part of the data, supplied by higher simplices. (a) collapses the homotopy weakening; (c) is asymmetric and wrong; (d) only holds in $h(\\mathcal{D})$ — but the $\\infty$-adjunction supplies more data than the homotopy category sees.",
+          "explain": "The defining characteristic of $\\infty$-adjunctions: triangle identities are weakened from strict equations to homotopies, encoded as $2$-simplices, and the coherence of these homotopies (e.g. that the two ways to compose a $3$-simplex agree up to a $4$-simplex) is part of the data, supplied by higher simplices. An equality of $1$-simplices collapses the homotopy weakening; a property of $\\eta$ alone is asymmetric and wrong; the strict equation only holds in $h(\\mathcal{D})$ — but the $\\infty$-adjunction supplies more data than the homotopy category sees.",
           "hint": "Up-to-homotopy = $2$-simplex witness, plus coherence between different witnesses = higher simplices."
         },
         {
@@ -272,7 +272,7 @@
             "$\\mathcal{D}$ is the $\\infty$-category of spaces $\\mathcal{S}$."
           ],
           "answer": 1,
-          "explain": "The adjoint functor theorem in the presentable $\\infty$-categorical setting: $g$ has a left adjoint iff it preserves small limits and is accessible. The dual is: $g$ has a right adjoint iff it preserves small colimits and is accessible. Choice (a) corresponds to the existence of a right adjoint, not a left one. Accessibility is the genuine extra hypothesis over the $1$-categorical SAFT.",
+          "explain": "The adjoint functor theorem in the presentable $\\infty$-categorical setting: $g$ has a left adjoint iff it preserves small limits and is accessible. The dual is: $g$ has a right adjoint iff it preserves small colimits and is accessible. Preserving small colimits corresponds to the existence of a right adjoint, not a left one. Accessibility is the genuine extra hypothesis over the $1$-categorical SAFT.",
           "hint": "Right adjoints preserve limits — so a left adjoint exists when $g$ preserves limits (plus accessibility)."
         }
       ]
@@ -350,7 +350,7 @@
             "$\\mathcal{P}(\\mathcal{C})$ is a localization of $\\mathcal{C}$."
           ],
           "answer": 0,
-          "explain": "The universal property of the $\\infty$-presheaf category (Lurie HTT 5.1.5.6): precomposition with the Yoneda embedding induces an equivalence between the $\\infty$-category of <em>colimit-preserving</em> functors $\\mathcal{P}(\\mathcal{C}) \\to \\mathcal{E}$ (for $\\mathcal{E}$ cocomplete) and the $\\infty$-category of all functors $\\mathcal{C} \\to \\mathcal{E}$. Equivalently, $\\mathrm{Lan}_y$ is an equivalence on these subcategories. (b) is wrong — $\\mathcal{P}(\\mathcal{C})$ is not initial; it's universal for the \"colimit-preserving\" property. (c) drops the colimit-preserving hypothesis, which is the key.",
+          "explain": "The universal property of the $\\infty$-presheaf category (Lurie HTT 5.1.5.6): precomposition with the Yoneda embedding induces an equivalence between the $\\infty$-category of <em>colimit-preserving</em> functors $\\mathcal{P}(\\mathcal{C}) \\to \\mathcal{E}$ (for $\\mathcal{E}$ cocomplete) and the $\\infty$-category of all functors $\\mathcal{C} \\to \\mathcal{E}$. Equivalently, $\\mathrm{Lan}_y$ is an equivalence on these subcategories. $\\mathcal{P}(\\mathcal{C})$ is not initial; it's universal for the \"colimit-preserving\" property. The version with $\\mathrm{Fun}$ in place of $\\mathrm{Fun}^L$ drops the colimit-preserving hypothesis, which is the key.",
           "hint": "The universal property is about <em>colimit-preserving</em> functors out of $\\mathcal{P}(\\mathcal{C})$, not arbitrary functors."
         }
       ]

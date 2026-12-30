@@ -1,0 +1,119 @@
+{
+  "topic": "queueing-theory",
+  "title": "Queueing Theory",
+  "page": "queueing-theory.html",
+  "concepts": [
+    {
+      "id": "qt-lindley",
+      "title": "Load and Lindley's recursion",
+      "anchor": "waiting",
+      "prereqs": [
+        "expectation-moments"
+      ],
+      "blurb": "$W_{n+1}=\\max(0,W_n+S_n-A_n)$. The load $\\rho$ is the part of the time in which the server is busy. Even for $\\rho<1$ irregular arrivals make customers wait.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "qt-little",
+      "title": "Little's law",
+      "anchor": "little",
+      "prereqs": [
+        "qt-lindley"
+      ],
+      "blurb": "$L=\\lambda W$: the mean number of customers there is the arrival rate times the mean stay. The same area is counted by customers and by time.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "qt-poisson",
+      "title": "Poisson arrivals and the bus paradox",
+      "anchor": "arrivals",
+      "prereqs": [
+        "random-variables",
+        "expectation-moments"
+      ],
+      "blurb": "Arrivals by pure chance have exponential gaps, which have no memory. A random moment falls into a long gap more often, so the mean wait for the next arrival is $E[X^2]/(2E[X])$.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "qt-mm1",
+      "title": "The queue M/M/1",
+      "anchor": "one-server",
+      "prereqs": [
+        "qt-little",
+        "qt-poisson",
+        "markov-chains"
+      ],
+      "blurb": "With Poisson arrivals and exponential service, cuts between neighbouring states give $p_n=(1-\\rho)\\rho^n$. The mean stay is $1/(\\mu-\\lambda)$.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "qt-load",
+      "title": "Heavy load and shared lines",
+      "anchor": "load",
+      "prereqs": [
+        "qt-mm1"
+      ],
+      "blurb": "The mean wait $\\rho/(1-\\rho)$ explodes near $\\rho=1$. Many servers with one common line can be busy and fast at the same time.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "qt-loss",
+      "title": "Erlang's loss formula",
+      "anchor": "loss",
+      "prereqs": [
+        "qt-mm1"
+      ],
+      "blurb": "If nobody can wait, the part of the calls that is lost with $c$ lines is $\\frac{a^c/c!}{\\sum_{k\\le c}a^k/k!}$. It depends on the call durations only through their mean.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "qt-spread",
+      "title": "Pollaczek–Khinchine formula",
+      "anchor": "spread",
+      "prereqs": [
+        "qt-mm1"
+      ],
+      "blurb": "With Poisson arrivals and any service time the mean wait is $\\lambda E[S^2]/(2(1-\\rho))$. Uneven service times make the line longer at the same load.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "qt-order",
+      "title": "Shortest job first",
+      "anchor": "order",
+      "prereqs": [
+        "qt-lindley"
+      ],
+      "blurb": "Exchanging two neighbours shows that the total wait is smallest when short jobs go first. With costs, serve by cost per minute of work. The total work stays the same.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "qt-networks",
+      "title": "Jackson networks",
+      "anchor": "networks",
+      "prereqs": [
+        "qt-mm1",
+        "rw-stationary-distribution"
+      ],
+      "blurb": "Departures from an M/M/1 queue are again a Poisson process. In a network with random routes the stations are independent at a fixed moment, if each load is below $1$.",
+      "tags": [
+        "foundation"
+      ]
+    }
+  ]
+}

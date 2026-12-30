@@ -50,11 +50,11 @@
         },
         {
           "type": "numeric",
-          "q": "For the curve $E:y^2=x^3-x$ over $\\mathbb{F}_3$, the points are $(0,0),(1,0),(2,0)$ plus the point at infinity. Compute $a_3$.",
-          "answer": -1,
+          "q": "For the curve $E:y^2=x^3-x$ over $\\mathbb{F}_3$, the points are $(0,0),(1,0),(2,0)$ and the point at infinity. Compute $a_3$.",
+          "answer": 0,
           "tol": 1e-9,
-          "hint": "Count affine points and apply $a_p = p + 1 - |E(\\mathbb{F}_p)|$.",
-          "explain": "$\\#E(\\mathbb{F}_3)=4$ (three affine points plus $\\infty$). $a_3=3+1-4=0$. Wait — re-check: only the points satisfying $y^2=x^3-x$ mod $3$ count. $x=0$: $y^2=0$, so $(0,0)$; $x=1$: $y^2=0$, so $(1,0)$; $x=2$: $y^2=8-2=6\\equiv0$, so $(2,0)$. That gives $\\#E(\\mathbb{F}_3)=4$, so $a_3=3+1-4=0$."
+          "hint": "Count all the points and apply $a_p = p + 1 - |E(\\mathbb{F}_p)|$.",
+          "explain": "$x^3-x=0$ for every $x\\in\\mathbb{F}_3$, so each $x$ gives only $y=0$: three affine points. With the point at infinity, $\\#E(\\mathbb{F}_3)=4$, so $a_3=3+1-4=0$."
         },
         {
           "type": "mcq",
