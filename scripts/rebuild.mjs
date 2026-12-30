@@ -182,6 +182,8 @@ const STEPS = [
   { name: 'kac-cells-unit', script: 'test-kac-cells.mjs', fix: false },
   { name: 'root-charts-unit', script: 'test-root-charts.mjs', fix: false },
   { name: 'digit-cells-unit', script: 'test-digit-cells.mjs', fix: false },
+  { name: 'ode-charts-unit', script: 'test-ode-charts.mjs', fix: false },
+  { name: 'series-cells-unit', script: 'test-series-cells.mjs', fix: false },
   { name: 'subjects-unit', script: 'test-subjects.mjs', fix: false },
   { name: 'theme-literals-unit', script: 'test-theme-literals.mjs', fix: false },
   { name: 'colour-schemes-unit', script: 'test-colour-schemes.mjs', fix: false },
