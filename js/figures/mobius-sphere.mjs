@@ -8,7 +8,7 @@
 
 import { mountAll } from './board.mjs';
 import { publish, setReadout, startPanels } from './panels.mjs';
-import { MARKS, POLE, REACH, START, TICK_PX, VIEW, angleAt, isLine, readoutTeX, scene, solid, turned } from './mobius-sphere-scene.mjs';
+import { MARKS, POLE, REACH, START, TICK_PX, VIEW, angleAt, isLine, readoutTeX, scene, solid, throughN, turned } from './mobius-sphere-scene.mjs';
 import { startStage } from './stage.mjs';
 
 /** @param {HTMLElement} widget */
@@ -58,7 +58,7 @@ function mount(widget) {
     console.info(`figure mobius-sphere (#${id}): side view only:`, err);
   }
   for (const [part, view] of /** @type {[string, [number, number]][]} */ ([['above', [-90, 89.9]], ['home', VIEW]])) el(part).addEventListener('click', () => stage?.look(...view));
-  el('pole').addEventListener('click', () => { state = turned(state, 'b', POLE); draw(); });
+  el('pole').addEventListener('click', () => { state = throughN(state); draw(); });
   follow.addEventListener('input', () => { state = { ...state, c: +follow.value }; draw(); });
   el('reset').addEventListener('click', () => { state = { ...START }; follow.value = String(START.c); stage?.look(...VIEW); draw(); });
   draw();
