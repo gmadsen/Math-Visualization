@@ -6,7 +6,7 @@ See [`../README.md`](../README.md) for the registry contract.
 
 ## What it does
 
-Binary entropy h(p) curve with draggable probability slider.
+Entropy as an area: four letters share a bar of width 1, three draggable cuts set their probabilities, and each letter carries a block of height log2(1/p). Goals ask for given values of H.
 
 ## Params
 
