@@ -105,7 +105,7 @@
           "q": "Symmetric random walk $S_0=0$, $\\tau=\\inf\\{n:S_n\\in\\{-3,5\\}\\}$. Use optional stopping on $S_n$ to compute $\\mathbb{P}(S_\\tau=5)$.",
           "answer": 0.375,
           "tol": 0.005,
-          "hint": "$\\tau$ is bounded a.s. and $(S_{n\\wedge\\tau})$ is bounded by $\\max(|-3|,5)=5$, so optional stopping gives $0=\\mathbb{E}[S_\\tau]=5p+(-3)(1-p)$.",
+          "hint": "$\\tau$ is finite a.s. (though not bounded), and the stopped walk $S_{n\\wedge\\tau}$ is bounded by $\\max(|-3|,5)=5$, so optional stopping gives $0=\\mathbb{E}[S_\\tau]=5p+(-3)(1-p)$.",
           "explain": "Optional stopping (case (c)): $0=\\mathbb{E}[S_0]=\\mathbb{E}[S_\\tau]=5p-3(1-p)=8p-3$, so $p=3/8=0.375$. The same trick with $S_n^2-n$ gives $\\mathbb{E}[\\tau]=15$."
         },
         {
