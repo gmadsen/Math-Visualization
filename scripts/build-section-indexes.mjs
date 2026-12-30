@@ -1,24 +1,13 @@
 #!/usr/bin/env node
-// Build one focused landing page per section under sections/<slug>.html.
+// Write what follows from the fields on topics.html:
 //
-// Semantics:
-//   - topics.html groups every topic card under its section header (`.sec` divs).
-//     For readers studying just one area, each section gets its own mini-index
-//     page that mirrors the main grid but contains only that section's cards.
+//   - sections/<slug>.html, one per field: a redirect to topics.html#<field id>.
+//     They were one-field topic lists; nothing links to them any more, and
+//     bookmarks and links from outside still arrive at them.
 //
-//   - Each generated page copies topics.html's <head> verbatim (KaTeX loader,
-//     stylesheets, full <style> block) so styling stays in lock-step, carries
-//     the notebook's top bar (renderSiteBar, as every page does), then
-//     rewrites relative asset/link paths from ./ → ../ because the page is one
-//     level deeper.
-//
-//   - The generated body is fenced by
-//       <!-- section-index-auto-begin --> ... <!-- section-index-auto-end -->
-//     so re-runs replace it wholesale (idempotent).
-//
-//   - After writing every section page, write the home page's fields index
-//     (one link per field into topics.html#<section id>, with its topic count
-//     and accent colour) into index.html, between the fences
+//   - the home page's fields index in index.html (one link per field into
+//     topics.html#<section id>, with its topic count and accent colour),
+//     between the fences
 //       <!-- section-links-auto-begin --> ... <!-- section-links-auto-end -->
 //
 // Mirrors the file-level style of scripts/audit-callbacks.mjs. Zero dependencies.
@@ -26,7 +15,6 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { renderSiteBar } from './lib/topic-shell.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const repoRoot = resolve(dirname(__filename), '..');
@@ -41,15 +29,11 @@ const sectionsDir = join(repoRoot, 'sections');
 const FIX = process.argv.includes('--fix');
 const driftedFiles = [];
 
-// ----- 1-sentence description per section (sourced from sections.json) -----
-// Each entry in concepts/sections.json carries a `description` field; we
-// build a lookup keyed by display title. Sections without a description
-// surface a build-time warning rather than a hard error so a new section
-// can be wired in without blocking the build on prose.
+// ----- Each field's id and colour, by display title (concepts/sections.json) -----
 const sectionsJsonPath = join(repoRoot, 'concepts', 'sections.json');
 const SECTION_COLORS = Object.create(null);
 const SECTION_IDS = Object.create(null);
-const SECTION_BLURBS = (() => {
+{
   let data;
   try {
     data = JSON.parse(readFileSync(sectionsJsonPath, 'utf8'));
@@ -60,16 +44,13 @@ const SECTION_BLURBS = (() => {
     );
     process.exit(1);
   }
-  const out = Object.create(null);
   for (const sec of data.sections || []) {
     if (sec && sec.title) {
-      out[sec.title] = sec.description || '';
       SECTION_COLORS[sec.title] = sec.color || 'b';
       SECTION_IDS[sec.title] = sec.id;
     }
   }
-  return out;
-})();
+}
 
 // ----- Utilities -----
 function slugify(title) {
@@ -88,32 +69,8 @@ function decodeEntities(s) {
   return s.replace(/&amp;/g, '&');
 }
 
-// ----- Parse topics.html into <head> + sections{title, cards[]} -----
+// ----- Parse topics.html into sections{title, cardCount} -----
 const topicsHtml = readFileSync(topicsPath, 'utf8');
-
-const headMatch = topicsHtml.match(/<head>([\s\S]*?)<\/head>/i);
-if (!headMatch) {
-  console.error('FAIL: could not locate <head>…</head> in topics.html');
-  process.exit(1);
-}
-const origHeadInner = headMatch[1];
-
-// Rewrite the <head> for the sections/ subdirectory: every relative path
-// (stylesheets, scripts, ./vendor/katex/) moves one level up.
-// Apply to href="./…" and src="./…" uniformly.
-function rewriteHead(headInner) {
-  return headInner
-    .replace(/href="\.\/(?!\/)/g, 'href="../')
-    .replace(/src="\.\/(?!\/)/g, 'src="../');
-}
-
-// Retitle (keep everything else in <head> untouched).
-function retitle(headInner, sectionTitle) {
-  return headInner.replace(
-    /<title>[\s\S]*?<\/title>/i,
-    `<title>${sectionTitle} · Interactive Mathematics Notebook</title>`
-  );
-}
 
 // Collect all `.sec` headers and their absolute offsets.
 const secRe = /<div class="sec">([\s\S]*?)<\/div>/g;
@@ -178,24 +135,17 @@ function countCards(innerHtml) {
   return n;
 }
 
-// Rewrite card hrefs: href="./foo.html" -> href="../foo.html".
-// Only rewrites strings starting with "./"; leaves http(s):// alone.
-function rewriteCardHrefs(innerHtml) {
-  return innerHtml.replace(/(href|action)="\.\/(?!\/)/g, '$1="../');
-}
-
 const parsedSections = secHeaders.map((h, i) => {
   const next = secHeaders[i + 1];
   const searchFrom = h.headerEnd;
   const grid = extractGridBlock(topicsHtml, searchFrom);
-  if (!grid) return { ...h, cards: '', cardCount: 0, empty: true };
+  if (!grid) return { ...h, cardCount: 0, empty: true };
   // Sanity: grid must start before the next `.sec` header.
   if (next && grid.gridOpenStart >= next.start) {
-    return { ...h, cards: '', cardCount: 0, empty: true };
+    return { ...h, cardCount: 0, empty: true };
   }
   return {
     ...h,
-    cards: grid.innerHtml,
     cardCount: countCards(grid.innerHtml),
     empty: countCards(grid.innerHtml) === 0,
   };
@@ -209,39 +159,24 @@ const emptySections = [];
 
 for (const sec of parsedSections) {
   const slug = slugify(sec.title);
-  const blurb = SECTION_BLURBS[sec.title] || '';
-  if (!blurb) {
-    console.warn(`  warn: no blurb mapping for section "${sec.title}" — using empty string`);
-  }
-
-  const headInner = retitle(rewriteHead(origHeadInner), sec.title);
-  const cardsInner = rewriteCardHrefs(sec.cards);
-
-  // Compose body between fences.
-  const fieldHref = `../topics.html#${SECTION_IDS[sec.title] || slug}`;
-  const body = [
-    `<body class="page-wide" data-section="${SECTION_IDS[sec.title] || slug}">`,
-    '<!-- section-index-auto-begin -->',
-    rewriteCardHrefs(renderSiteBar({ here: sec.title })),
-    '<main>',
-    '  <section class="hero">',
-    `    <h1>${sec.title}</h1>`,
-    `    <p class="sub">${blurb}</p>`,
-    '  </section>',
-    '  <div class="page-context">',
-    `    <p class="ctx-row"><span class="ctx-label">By level</span><span class="ctx-value"><a href="${fieldHref}">This field on All topics</a></span></p>`,
-    '  </div>',
-    '',
-    '  <div class="grid">',
-    cardsInner.replace(/\n?\s*$/, ''),
-    '  </div>',
-    '</main>',
-    '<!-- section-index-auto-end -->',
-    '</body>',
-    '</html>',
-  ].join('\n');
-
-  const out = `<!doctype html>\n<html lang="en" data-display="theme">\n<head>${headInner}</head>\n${body}\n`;
+  // Relative, so it works from file:// and under any base path; the link is
+  // for a browser that does not follow it.
+  const to = `../topics.html#${SECTION_IDS[sec.title] || slug}`;
+  const title = sec.title.replace(/&/g, '&amp;');
+  const out = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta http-equiv="refresh" content="0; url=${to}">
+<title>${title} · Interactive Mathematics Notebook</title>
+</head>
+<body>
+<p>${title} is now on the All topics page: <a href="${to}">${title}</a>.</p>
+</body>
+</html>
+`;
 
   const outPath = join(sectionsDir, `${slug}.html`);
   const existing = existsSync(outPath) ? readFileSync(outPath, 'utf8') : null;
@@ -260,8 +195,7 @@ for (const sec of parsedSections) {
 // ----- The home page's fields index, in index.html -----
 // One link per field: name, topic count, and the field's accent colour (a
 // c-<letter> class index.html styles). Each opens that field on topics.html
-// (topics.html#<section id>, where js/topics-page.js groups it by level);
-// the sections/ pages stay as plain one-field lists for old links.
+// (topics.html#<section id>, where js/topics-page.js groups it by level).
 // Regenerated whole between the fences, so the counts follow topics.html.
 const fieldsHtml = [
   '<!-- section-links-auto-begin -->',

@@ -11,7 +11,7 @@
 //
 // It is a deliberately chosen sample (see PAGES / META_PAGES below), not the
 // whole corpus — the whole-corpus before/after tool is visual-snapshot.mjs.
-// `--all-pages` adds every other served page (root and sections/): each
+// `--all-pages` adds every other served page (at the root, and the redirects in sections/): each
 // fails if it throws, logs a console error, or has a failed/external request
 // at load, and each topic page must also pass the checks every topic page
 // passes (KaTeX rendered, no raw TeX, sidetoc and changelog populated), and
@@ -1143,10 +1143,21 @@ async function rawTexLeaks(page) {
   });
 }
 
-// A hand-written page (at the root, or a field page under sections/) is held
-// to the topic pages' frame: the same top bar, the body text in Charis SIL,
+// A hand-written page is held to the topic pages' frame: the same top bar, the body text in Charis SIL,
 // nothing wider than the window, and a rail with links where it has one.
-const handWritten = (p) => !p.includes('/') || p.startsWith('sections/');
+const handWritten = (p) => !p.includes('/');
+// The old one-field pages only send the reader on, to that field on topics.html.
+const isRedirect = (p) => p.startsWith('sections/');
+async function redirectCheck(page, url) {
+  await page.goto(url);
+  await page.waitForURL(/\/topics\.html#[a-z-]+$/, { timeout: 8000 })
+    .catch(() => { throw new AssertionFailure(`did not redirect to a field on topics.html (at ${page.url()})`); });
+  await page.waitForLoadState('load');
+  const field = decodeURIComponent(new URL(page.url()).hash.slice(1));
+  const want = await page.evaluate((id) => document.querySelector(`.section-jump a[href="#${id}"]`)?.textContent.trim(), field);
+  const shown = (await page.locator('.sec').evaluateAll((els) => els.filter((e) => e.checkVisibility()).map((e) => e.textContent.trim())));
+  assert(want && shown.length === 1 && shown[0].startsWith(want), `topics.html#${field} shows ${JSON.stringify(shown)}, expected ${want}`);
+}
 async function frameChecks(page) {
   const f = await page.evaluate(() => ({
     bar: !!document.querySelector('nav.toc[aria-label="Notebook"] a.toc-home'),
@@ -1412,6 +1423,11 @@ async function runPage(browser, origin, spec) {
   const failures = [];
   const isTopic = !spec.meta;
   try {
+    if (isRedirect(spec.page)) {
+      await redirectCheck(page, `${origin}/${spec.page}`);
+      await context.close();
+      return [...errors, ...external];
+    }
     await load(page, `${origin}/${spec.page}`);
     if (!spec.loadOnly) await commonChecks(page, { topic: isTopic, katex: spec.katex });
     if (!isTopic && handWritten(spec.page)) await frameChecks(page);
