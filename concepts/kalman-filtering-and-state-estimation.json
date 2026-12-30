@@ -57,7 +57,8 @@
       "title": "The Kalman gain as optimal mixing",
       "anchor": "gain",
       "prereqs": [
-        "kf-vector"
+        "kf-vector",
+        "fb-observability"
       ],
       "blurb": "The gain $K_t = \\Sigma_{t\\mid t-1}H^\\top(H\\Sigma_{t\\mid t-1}H^\\top+R)^{-1}$ is exactly the value that minimises the trace of the posterior covariance — equivalently, the MAP estimate, MMSE estimate, and weighted-least-squares solution all agree under the linear-Gaussian assumption. Large $R$ (noisy sensor) pulls $K$ toward $0$ and the filter trusts its prediction; small $R$ (sharp sensor) pulls $K$ toward $H^{-1}$ and the filter snaps to the measurement.",
       "tags": [

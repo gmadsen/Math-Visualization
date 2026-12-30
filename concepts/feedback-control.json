@@ -1,0 +1,119 @@
+{
+  "topic": "feedback-control",
+  "title": "Linear systems & feedback control",
+  "page": "feedback-control.html",
+  "concepts": [
+    {
+      "id": "fb-feedback-loop",
+      "title": "Open loop and closed loop",
+      "anchor": "loop",
+      "prereqs": [],
+      "blurb": "A plan computed in advance fails on an unstable system if the model is slightly wrong. Feedback $u=-kx$ changes the equation itself, and tolerates the error.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "fb-poles-response",
+      "title": "Poles and stability of a linear system",
+      "anchor": "poles",
+      "prereqs": [
+        "fb-feedback-loop",
+        "lin-jordan-form"
+      ],
+      "blurb": "The eigenvalues of $A$ decide the motions of $x'=Ax$: real parts are rates of growth, imaginary parts are speeds of rotation. All solutions tend to $0$ exactly when every real part is negative.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "fb-state-feedback",
+      "title": "State feedback",
+      "anchor": "gains",
+      "prereqs": [
+        "fb-poles-response"
+      ],
+      "blurb": "With $u=-Kx$ the system $x'=Ax+Bu$ becomes $x'=(A-BK)x$, and the gains move its poles.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "fb-controllability",
+      "title": "Controllability",
+      "anchor": "reach",
+      "prereqs": [
+        "fb-state-feedback",
+        "lin-kernel-rank"
+      ],
+      "blurb": "Every state can be steered to every other exactly when $(B\\ AB\\ \\cdots\\ A^{n-1}B)$ has rank $n$. The states reachable from $0$ form a subspace that $A$ sends into itself.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "fb-pole-placement",
+      "title": "Pole placement",
+      "anchor": "placement",
+      "prereqs": [
+        "fb-controllability",
+        "lin-change-of-basis"
+      ],
+      "blurb": "$(A,B)$ is controllable exactly when state feedback can give $A-BK$ any monic real characteristic polynomial; Ackermann's formula computes $K$ for one input.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "fb-observability",
+      "title": "Observability and observers",
+      "anchor": "observe",
+      "prereqs": [
+        "fb-pole-placement"
+      ],
+      "blurb": "An output $y=Cx$ determines the state exactly when $(A^{\\mathsf T},C^{\\mathsf T})$ is controllable. An observer then estimates the state, and its poles separate from those of the feedback.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "fb-transfer-function",
+      "title": "Transfer functions and frequency response",
+      "anchor": "frequency",
+      "prereqs": [
+        "fb-observability"
+      ],
+      "blurb": "$G(s)=C(s-A)^{-1}B$ multiplies the input $e^{st}$. On the imaginary axis it gives the enlargement and the shift of a sine wave.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "fb-nyquist",
+      "title": "The Nyquist criterion",
+      "anchor": "nyquist",
+      "prereqs": [
+        "fb-transfer-function",
+        "argument-principle"
+      ],
+      "blurb": "The number of unstable poles of a closed loop is read from the turns of the curve $G(i\\omega)$ round $-1/k$, by the argument principle; its distance from that point measures the margin.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "fb-lyapunov",
+      "title": "Lyapunov functions",
+      "anchor": "lyapunov",
+      "prereqs": [
+        "fb-state-feedback",
+        "lin-spectral-theorem",
+        "dyn-fixed-linearization"
+      ],
+      "blurb": "A positive function that falls along every motion proves stability without solving the equation. For a stable linear system $A^{\\mathsf T}P+PA=-Q$ always gives one.",
+      "tags": [
+        "foundation"
+      ]
+    }
+  ]
+}
