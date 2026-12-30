@@ -6,10 +6,10 @@
 // form come from widgets/mobius-lines/index.mjs.
 
 import { mountAll } from './board.mjs';
-import { parse, plain } from './complex-text.mjs';
+import { field, parse, plain } from './complex-text.mjs';
 import { publish, setReadout, startPanels } from './panels.mjs';
 import { mul, scale } from './projective-line.mjs';
-import { CATCH, HALF, MARKS, NEAR, START, TICK_PX, isReal, opening, placeAt, readoutTeX, scene, verdict } from './mobius-lines-scene.mjs';
+import { CATCH, EXAMPLES, HALF, MARKS, NEAR, START, TICK_PX, isReal, opening, placeAt, readoutTeX, scene, verdict } from './mobius-lines-scene.mjs';
 
 /** @typedef {import('./projective-line.mjs').Cx} Cx */
 /** @typedef {import('./projective-line.mjs').Mat} Mat */
@@ -24,6 +24,9 @@ function mount(widget) {
   const entries = /** @type {HTMLInputElement[]} */ (['a', 'b', 'c', 'd'].map(el));
   /** @type {ReturnType<typeof scene>} */ let cur;
   let state = opening(START), guessed = false;
+  /** An entry as the reader typed it (1/3, not 0.333…), until the matrix is changed some other way. @type {(string | undefined)[]} */
+  let typed = [];
+  let offers = 'infinity';
 
   function draw() {
     redraw();
@@ -32,8 +35,11 @@ function mount(widget) {
     check.textContent = state.revealed ? 'Hide the answer' : 'Check my guess';
     show.disabled = state.revealed || !has;
     view.value = state.view;
+    // G at infinity has no dot to drag, so the same button brings it back.
+    const offer = state.guess ? 'infinity' : 'number';
+    if (offer !== offers) { offers = offer; setReadout(el('ginf'), offer === 'number' ? 'Guess a number' : 'Guess $\\infty$'); }
     /** @type {HTMLOptionElement} */ (view.options[0]).disabled = !isReal(state.m.flat());
-    state.m.flat().forEach((z, k) => { if (document.activeElement !== entries[k]) { entries[k].value = plain(z).replaceAll(' ', ''); entries[k].removeAttribute('aria-invalid'); } });
+    state.m.flat().forEach((z, k) => { if (document.activeElement !== entries[k]) { entries[k].value = typed[k] ?? field(z); entries[k].removeAttribute('aria-invalid'); } });
     setReadout(el('out'), readoutTeX(state));
   }
   /** @param {number} within */
@@ -79,10 +85,16 @@ function mount(widget) {
     draw();
   });
   show.addEventListener('click', () => { publish(widget, 'prediction', 'shown'); state.revealed = true; draw(); });
-  el('ginf').addEventListener('click', () => { state.guess = null; guessed = true; draw(); });
+  el('ginf').addEventListener('click', () => {
+    const back = /** @type {Cx} */ (EXAMPLES[example.value].guess);
+    state.guess = state.guess ? null : state.view === 'lines' ? [back[0], 0] : back;
+    guessed = true;
+    draw();
+  });
   el('scale').addEventListener('click', () => {
     const by = Math.max(...state.m.flat().map((z) => Math.hypot(...z))) < 100 ? -3 : -1 / 3;
     state.m = /** @type {Mat} */ (state.m.map((row) => row.map((z) => /** @type {Cx} */ (scale(z, by).map((v) => +v.toFixed(9) + 0)))));
+    typed = [];
     draw();
   });
   entries.forEach((input, k) => {
@@ -92,6 +104,7 @@ function mount(widget) {
       input.removeAttribute('aria-invalid');
       const m = /** @type {Mat} */ (state.m.map((row) => row.slice()));
       m[k >> 1][k & 1] = z;
+      typed[k] = input.value.trim();
       state.m = m;
       if (!isReal(m.flat())) look('chart');
       draw();
@@ -108,7 +121,7 @@ function mount(widget) {
     else { if (!isReal([X, Y])) state.v = [[X[0], 0], [1, 0]]; if (state.guess) state.guess = [state.guess[0], 0]; }
   }
   view.addEventListener('change', () => { look(view.value); draw(); });
-  const restart = () => { state = opening(example.value); guessed = false; draw(); };
+  const restart = () => { state = opening(example.value); guessed = false; typed = []; draw(); };
   example.addEventListener('change', restart);
   el('reset').addEventListener('click', restart);
   draw();

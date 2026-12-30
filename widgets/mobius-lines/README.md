@@ -2,7 +2,7 @@
 
 After using this, the reader can predict the image of a point under a matrix, infinity included, and say what multiplying the matrix by a number changes (`mobius-transformations`, `w-lines`). A line through 0, spanned by v, meets Y = 1 at x; the reader puts G where they think its image under M meets Y = 1, and checks. Then the image line and the vector Mv are drawn.
 
-The four entries are typed (`2`, `-1.5`, `1/2`, `i`, `1+2i`; up to 10⁶). With a complex entry the lines cannot be drawn, so the figure shows the charts of z = X/Y and T(z) instead; "draw" switches by hand. With determinant 0 the kernel is a dashed line and has no image; a determinant below 0.02 of the largest entry squared is called nearly 0. The verdict computes (ax + b)/(cx + d); the picture applies the matrix to the vector.
+The four entries are typed (`2`, `-1.5`, `1/2`, `i`, `1+2i`; up to 10⁶) and shown unrounded. “Guess ∞” becomes “Guess a number” while G is at infinity, where it has no dot to drag. With a complex entry the lines cannot be drawn, so the figure shows the charts of z = X/Y and T(z) instead; "draw" switches by hand. With determinant 0 the kernel is a dashed line and has no image; a determinant below 0.02 of the largest entry squared is called nearly 0. The verdict computes (ax + b)/(cx + d); the picture applies the matrix to the vector.
 
 Checking publishes a `prediction` outcome.
 

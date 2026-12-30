@@ -23,6 +23,18 @@ export function tex(z, digits = 2) {
 /** The same for a screen reader and the figure's own text. @param {Val} z */
 export const plain = (z) => tex(z).replace('\\infty', '∞').replaceAll('-', '−').replace(/ \\cdot 10\^\{(−?\d+)\}/g, ' × 10^$1');
 
+/** Every digit of a number of 0 or more, without an exponent, which parse() does not read. @param {number} v */
+function digits(v) {
+  const [m, e] = String(v).split('e');
+  return e ? `0.${'0'.repeat(-e - 1)}${m.replace('.', '')}` : m;
+}
+/** A complex number for a field the reader can edit: nothing rounded, so parse() gives back z (below 10^21). @param {Cx} z */
+export function field([re, im]) {
+  const sign = (/** @type {number} */ v) => (v < 0 ? '−' : ''), a = Math.abs(re), b = Math.abs(im);
+  if (b === 0) return sign(re) + digits(a);
+  const i = `${b === 1 ? '' : digits(b)}i`;
+  return a === 0 ? sign(im) + i : `${sign(re)}${digits(a)}${im < 0 ? '−' : '+'}${i}`;
+}
 
 /**
  * What a reader typed: 2, -1.5, i, -3i, 1+2i, 1/2; null if it is not a number.
