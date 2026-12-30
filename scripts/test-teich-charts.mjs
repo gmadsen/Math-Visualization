@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { boxesOverlap } from '../js/figures/layout.mjs';
-import { GOALS, MARKS, SLIDERS, crossing, dilatation, girth, moved, nudged, opening, pointAt, readoutTeX, reduce, scene, sizeOf } from '../js/figures/teich-charts-scene.mjs';
+import { GOALS, LATTICE, MARKS, SLIDERS, crossing, dilatation, girth, moved, nudged, opening, pointAt, readoutTeX, reduce, scene, sizeOf } from '../js/figures/teich-charts-scene.mjs';
 
 const near = (a, b, tol = 1e-9, what = '') => assert.ok(Math.abs(a - b) < tol, `${what} ${a} vs ${b}`);
 const MODES = ['torus', 'stretch', 'twist'];
@@ -23,6 +23,10 @@ test('torus: the shortest vector by search, the reduced point in the standard re
     const r = reduce([x, y]); assert.ok(Math.abs(r[0]) <= 0.5 + 1e-9 && Math.hypot(...r) > 1 - 1e-6);
     near(girth([x, y]), 1 / Math.sqrt(r[1]), 1e-6); assert.ok(girth([x, y]) < 1.0747);
   }
+});
+
+test('torus: the vectors 1 and τ at area 1 end inside the lattice chart for every τ', () => {
+  for (const { tau: [x, y] } of states('torus')) assert.ok(Math.max(1, Math.abs(x), y) / Math.sqrt(y) < LATTICE, `${x} ${y}`);
 });
 
 test('stretch: K is the ratio of the axes, and ln K is the hyperbolic distance from i', () => {

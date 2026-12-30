@@ -1278,6 +1278,55 @@ function proofStep(shown, step = 3) {
 // rendered KaTeX on the page.
 const META_PAGES = [
   {
+    // The history page: one breakthrough shown by the timeline, the globe and
+    // the text together; true scale; search; a chapter with its globe; lineages.
+    page: 'history.html',
+    katex: true,
+    check: async (page) => {
+      const title = page.locator('.hx-now .hx-ev-title'), line = page.locator('.hx-line');
+      const current = (host) => page.locator(`${host} svg text.is-now`);
+      const shows = async (name, city) => {
+        await title.filter({ hasText: name }).waitFor({ timeout: 5000 })
+          .catch(async () => { throw new AssertionFailure(`the timeline shows "${await title.textContent()}", expected "${name}"`); });
+        await current('.hx-globe').filter({ hasText: city }).waitFor({ timeout: 5000 })
+          .catch(() => { throw new AssertionFailure(`the globe does not name ${city} for "${name}"`); });
+      };
+      await shows('Algebra', 'Baghdad');
+      await line.focus();
+      await page.keyboard.press('ArrowRight');
+      await shows('al-Karajī', 'Baghdad');
+      const said = await line.getAttribute('aria-valuetext');
+      await line.scrollIntoViewIfNeeded();
+      const box = await line.boundingBox();
+      await page.mouse.move(box.x + box.width * 0.4, box.y + box.height / 2);
+      await page.mouse.down();
+      await page.mouse.move(box.x + box.width * 0.8, box.y + box.height / 2, { steps: 8 });
+      await page.mouse.up();
+      const year = Number((await line.getAttribute('aria-valuetext')).match(/^\d+/)?.[0]);
+      assert(year > 1850 && year < 1950, `dragging the timeline to 80% shows "${await line.getAttribute('aria-valuetext')}" (was "${said}")`);
+      await page.locator('.hx-scale').click();
+      await page.locator('.hx-note').filter({ hasText: /^To scale/ }).waitFor({ timeout: 5000 })
+        .catch(() => { throw new AssertionFailure('the timeline was not drawn to scale'); });
+      await page.locator('.hx-scale').click();
+      await page.locator('.hx-search').fill('Princeton');
+      await page.locator('.hx-note').filter({ hasText: /match “Princeton”/ }).waitFor({ timeout: 5000 })
+        .catch(() => { throw new AssertionFailure('searching for Princeton counted no matches'); });
+      await current('.hx-globe').filter({ hasText: 'Princeton' }).waitFor({ timeout: 5000 })
+        .catch(() => { throw new AssertionFailure('searching for Princeton did not turn the globe there'); });
+      // A chapter opens, its small figures draw, and the globe beside it follows the page.
+      const chapter = page.locator('#enlightenment details.era');
+      await page.locator('.sidetoc a[href="#enlightenment"]').click();
+      await page.locator('#enlightenment details.era[open]').waitFor({ timeout: 5000 })
+        .catch(() => { throw new AssertionFailure('the chapter did not open from its link in the contents rail'); });
+      await chapter.locator('.person', { hasText: 'Gauss' }).first().evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      await page.locator('.hx-side [aria-expanded="true"]').first().waitFor({ timeout: 5000 })
+        .catch(() => { throw new AssertionFailure('reading about Gauss opened nothing in the list beside the chapter'); });
+      const undrawn = await page.locator('.era-toy').evaluateAll((ts) => ts.filter((t) => !t.querySelector('svg, input, button')).length);
+      assert(!undrawn, `${undrawn} of the chapters' small figures drew nothing`);
+      assert((await page.locator('#lineage svg path').count()) > 20, 'the lineages drew no arcs');
+    },
+  },
+  {
     page: 'index.html',
     check: async (page) => {
       const input = page.locator('#q');
@@ -1716,6 +1765,7 @@ const PHONE_PAGES = [
   { page: 'teichmueller-theory.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-torus', 'tau'], ['w-stretch', 'tau']], 'w-torus') },
   { page: 'stochastic-pdes.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-dims', 'n']], 'w-average') },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
+  { page: 'history.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.
   { page: 'complex-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['w-mobius-drag-board', 'w-contour-board']) },
   { page: 'real-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['w-mvt-board']) },
