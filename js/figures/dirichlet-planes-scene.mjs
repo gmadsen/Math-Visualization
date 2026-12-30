@@ -101,7 +101,7 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => a,
         targets: [
-          { goal: 'Make $a_6=1$ and $a_{12}=-1$.', setup, check: () => want([[6, 1], [12, -1]]), hint: '$a_6=a_2a_3$. What is $a_{12}$?', why: '$a_{12}=a_4a_3$, and $a_4$ can be chosen independently of $a_2$. A multiplicative sequence need not have $a_4=a_2^2$.' },
+          { goal: 'Make $a_2=1$, $a_6=1$ and $a_{12}=-1$.', setup, check: () => want([[2, 1], [6, 1], [12, -1]]), hint: '$a_6=a_2a_3$. What is $a_{12}$?', why: '$a_{12}=a_4a_3$, and $a_4$ can be chosen independently of $a_2$. A multiplicative sequence need not have $a_4=a_2^2$.' },
           { goal: 'Make the sequence completely multiplicative up to $15$ with $a_2=-1$ and $a_3=0$.', setup, check: () => { const w = want([[2, -1], [3, 0]]); return w !== true ? w : complete(a) || 'the rule $a_{mn}=a_ma_n$ does not hold for all $m,n$.'; }, hint: 'The rule must also hold for $4=2\\cdot2$, $8=2\\cdot4$ and $9=3\\cdot3$.', why: 'Now the values at the prime numbers determine everything: $a_4=1$, $a_8=-1$, $a_9=0$.' },
           { goal: 'Make $a_6=1$, $a_{10}=1$ and $a_{15}=-1$.', setup, impossible: true, check: () => want([[6, 1], [10, 1], [15, -1]]), why: '$a_6a_{10}a_{15}=(a_2a_3)(a_2a_5)(a_3a_5)=(a_2a_3a_5)^2$. This is a square of a whole number, so it cannot be $-1$.' },
         ],
@@ -187,7 +187,7 @@ export const FIGURES = {
         state: () => [T, j],
         targets: [
           { goal: '$T=50$: find a number $y$ for which the integral is between $0.4$ and $0.6$.', setup, check: () => (T !== 50 ? 'choose $T=50$.' : Math.abs(v() - 0.5) < 0.1 || says()), hint: 'The curve is steep at one place.', why: 'At $y=1$ the integral is close to $\\frac12$. At all other $y$ it is already near $0$ or $1$.' },
-          { goal: '$T=10$: find a number $y$ for which the integral is greater than $1.05$.', setup, check: () => (T !== 10 ? 'choose $T=10$.' : v() > 1.05 || says()), hint: 'Look at the waves of the curve to the right of $1$.', why: 'The curve goes too high just after the jump. If $T$ grows, this place moves towards $1$. For every fixed $y\\gt1$ the integral still goes to $1$.' },
+          { goal: '$T=10$: find a number $y$ for which the integral is greater than $1.05$.', setup, check: () => (T !== 10 ? 'choose $T=10$.' : v() > 1.05 || says()), hint: 'Look at the waves of the curve to the right of $1$.', why: 'The curve has waves to the right of the jump, and some go too high. If $T$ grows, they move towards $1$. For every fixed $y\\gt1$ the integral still goes to $1$.' },
           { goal: '$y=1$: choose $T$ so that the integral is exactly $\\frac12$.', setup, impossible: true, check: () => (j !== 10 ? 'move $y$ to $1$.' : `the integral is $${num(v(), 4)}$, less than $\\frac12$.`), why: 'For $y=1$ we integrate $\\frac1s$. The result is $\\frac1\\pi\\arctan T$. This is less than $\\frac12$ for every $T$, and it goes to $\\frac12$.' },
         ],
         onSelect: () => draw(),
@@ -217,7 +217,7 @@ export const FIGURES = {
         state: () => c,
         targets: [
           { goal: 'Make the sum $0$ everywhere except at $n=3$.', setup, check: () => only([1]), hint: 'At $n=3$ all four terms should have the same sign.', why: 'Each coefficient is $\\overline{\\chi(3)}$, or each is its negative. At $3$ all four terms agree, and at the other classes they cancel.' },
-          { goal: 'Make the sum $0$ at $n=3$ and $n=7$, but not at $n=1$ and $n=5$.', setup, check: () => only([0, 2]), hint: 'Two characters are enough. Which character separates $1,5$ from $3,7$?', why: '$\\chi_0+\\chi_1$ is $2$ at $1$ and $5$, and $0$ at $3$ and $7$. These are the classes with $n\\equiv1$ modulo $4$.' },
+          { goal: 'Make the sum $0$ at $n=3$ and $n=7$, but not at $n=1$ and $n=5$.', setup, check: () => only([0, 2]), hint: 'Two characters are enough. Which character separates $1,5$ from $3,7$?', why: 'For example, $\\chi_0+\\chi_1$ is $2$ at $1$ and $5$, and $0$ at $3$ and $7$. These are the classes with $n\\equiv1$ modulo $4$.' },
           { goal: 'With the coefficient $0$ at $\\chi_0$, make no sum negative and at least one sum positive.', setup, impossible: true, check: () => (c[0] ? 'the coefficient of $\\chi_0$ is not $0$.' : v().some((e) => e < 0) ? 'one of the sums is negative.' : 'all sums are $0$.'), why: 'The values of $\\chi_1,\\chi_2,\\chi_3$ each add up to $0$ over the four classes. So the four sums add up to $0$ too. To filter a class we need $\\chi_0$.' },
         ],
         onSelect: () => draw(),
