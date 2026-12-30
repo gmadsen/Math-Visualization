@@ -6,68 +6,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "For good primes $p$, $a_p(E)$ is computed from point counts as:",
+          "q": "In the Euler product of $\\zeta(s)$ we keep only the factors at $2$ and $5$. Which terms $n^{-s}$ remain?",
           "choices": [
-            "$a_p=p-\\#E(\\mathbb{F}_p)$",
-            "$a_p=p+1-\\#E(\\mathbb{F}_p)$",
-            "$a_p=\\#E(\\mathbb{F}_p)-p-1$ only when $p=2$"
+            "$n=2$ and $n=5$",
+            "All $n$ that are divisible by $2$ or by $5$",
+            "All $n=2^i5^j$ with $i,j\\ge0$",
+            "All $n$ that are not divisible by $2$ or $5$"
           ],
-          "answer": 1,
-          "explain": "The trace is $a_p=p+1-\\#E(\\mathbb{F}_p)$."
+          "answer": 2,
+          "explain": "The product of the two geometric series contains each $2^i5^j$ exactly once, also $1$."
         },
         {
           "type": "numeric",
-          "q": "If $\\#E(\\mathbb{F}_5)=9$, then $a_5=$ ?",
-          "answer": -3,
-          "tol": 1e-9,
-          "explain": "$a_5=5+1-9=-3$."
+          "q": "The coefficients of an L-function satisfy $a_4=3$ and $a_9=-2$. What is $a_{36}$?",
+          "answer": -6,
+          "tol": 0.000001,
+          "explain": "$4$ and $9$ have no common divisor, so $a_{36}=a_4\\,a_9$."
         },
         {
           "type": "mcq",
-          "q": "The Euler product for $L(E,s)$ is built from:",
+          "q": "Which property of an L-function can we check with one prime at a time?",
           "choices": [
-            "Local factors at each prime",
-            "Only archimedean factors",
-            "Only bad primes"
+            "The form of the Euler factor",
+            "The analytic continuation",
+            "The position of the zeros",
+            "The functional equation"
           ],
           "answer": 0,
-          "explain": "An $L$-function is assembled from local data prime-by-prime."
+          "explain": "The other three properties concern the function that all factors make together."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "For a prime $p$ of bad reduction for $E$, the local Euler factor differs from the good-reduction factor. Which factor is used at a prime $p$ of multiplicative reduction?",
+          "q": "We leave out the factor at $3$ in $\\zeta(s)$. Which function do we get?",
           "choices": [
-            "$(1-a_pp^{-s})^{-1}$ with $a_p=0$",
-            "$(1-a_pp^{-s})^{-1}$ with $a_p=\\pm1$",
-            "$(1-a_pp^{-s})^{-1}(1-p^{1-2s})^{-1}$, same as good reduction",
-            "The factor is set to $1$ and the prime is ignored"
+            "$\\zeta(s)-3^{-s}$",
+            "$3^{-s}\\,\\zeta(s)$",
+            "$\\frac{\\zeta(s)}{1-3^{-s}}$",
+            "$(1-3^{-s})\\,\\zeta(s)$"
           ],
-          "answer": 1,
-          "hint": "Bad primes split into split/nonsplit multiplicative and additive types.",
-          "explain": "At a prime of multiplicative reduction, $a_p=+1$ (split) or $a_p=-1$ (non-split), giving a single linear factor $(1-a_pp^{-s})^{-1}$. The quadratic good-reduction factor would erroneously imply smoothness there."
+          "answer": 3,
+          "explain": "We divide by the factor $\\frac1{1-3^{-s}}$. The terms with $3\\mid n$ disappear, and $3^{-s}\\zeta(s)$ is the sum of these terms.",
+          "hint": "To remove a factor we divide by it."
         },
         {
           "type": "numeric",
-          "q": "For the curve $E:y^2=x^3-x$ over $\\mathbb{F}_3$, the points are $(0,0),(1,0),(2,0)$ plus the point at infinity. Compute $a_3$.",
-          "answer": -1,
-          "tol": 1e-9,
-          "hint": "Count affine points and apply $a_p = p + 1 - |E(\\mathbb{F}_p)|$.",
-          "explain": "$\\#E(\\mathbb{F}_3)=4$ (three affine points plus $\\infty$). $a_3=3+1-4=0$. Wait — re-check: only the points satisfying $y^2=x^3-x$ mod $3$ count. $x=0$: $y^2=0$, so $(0,0)$; $x=1$: $y^2=0$, so $(1,0)$; $x=2$: $y^2=8-2=6\\equiv0$, so $(2,0)$. That gives $\\#E(\\mathbb{F}_3)=4$, so $a_3=3+1-4=0$."
+          "q": "The factor at $2$ is $\\frac1{1-3X+2X^2}$ with $X=2^{-s}$. What is $a_8$?",
+          "answer": 15,
+          "tol": 0.000001,
+          "explain": "$1-3X+2X^2=(1-X)(1-2X)$, so $a_{2^j}=1+2+\\dots+2^j$. Or by the recursion: $1,3,7,15$.",
+          "hint": "Use $a_{2^{j+1}}=3a_{2^j}-2a_{2^{j-1}}$."
         },
         {
           "type": "mcq",
-          "q": "Which chain of implications is correct for the Euler product of $L(E,s)$?",
+          "q": "Let $P$ be a finite product of factors $\\frac1{1-p^{-s}}$. Which statement is true?",
           "choices": [
-            "Hasse bound $|a_p|\\le2\\sqrt{p}$ $\\Rightarrow$ each Euler factor converges for $\\mathrm{Re}\\,s>1$ $\\Rightarrow$ product converges absolutely for $\\mathrm{Re}\\,s>3/2$",
-            "Hasse bound $\\Rightarrow$ product converges for all $s\\in\\mathbb{C}$ $\\Rightarrow$ no analytic continuation needed",
-            "Euler product converges for $\\mathrm{Re}\\,s>1/2$ by the Riemann hypothesis for $E$",
-            "Each local factor $(1-a_pp^{-s}+p^{1-2s})^{-1}$ has a pole on the line $\\mathrm{Re}\\,s=1$"
+            "$P$ has a pole at $s=1$",
+            "$P$ has no zeros",
+            "$P$ satisfies $P(s)=P(1-s)$",
+            "$P$ converges only for $\\operatorname{Re}s\\gt1$"
           ],
-          "answer": 0,
-          "hint": "Multiplicativity of good Fourier coefficients forces the Euler product.",
-          "explain": "The Hasse bound gives $|a_p|\\le2p^{1/2}$, so the logarithm of each local factor is $O(p^{1/2-\\sigma})$. Summing over primes gives absolute convergence of the product for $\\sigma=\\mathrm{Re}\\,s>3/2$. Continuation to $\\mathrm{Re}\\,s\\le3/2$ requires modularity (Wiles et al.)."
+          "answer": 1,
+          "explain": "$P$ is one divided by a finite product of numbers $1-p^{-s}$. So it is never $0$. Its poles have $\\operatorname{Re}s=0$.",
+          "hint": "When can $\\frac1{1-p^{-s}}$ be $0$?"
         }
       ]
     },
@@ -76,68 +78,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "For a normalized eigenform $f(q)=\\sum a_n q^n$, its $L$-series is:",
+          "q": "What does the substitution $t\\mapsto\\frac1t$ do in the integral for $\\Lambda(f,s)$?",
           "choices": [
-            "$L(f,s)=\\sum a_n n^{-s}$",
-            "$L(f,s)=\\sum a_n q^n$",
-            "$L(f,s)=\\prod_n (1-a_nn^{-s})$"
+            "It changes $s$ into $-s$",
+            "It changes $s$ into $k-s$, up to the sign $w$",
+            "It changes $f$ into $\\frac1f$",
+            "Nothing, the integral stays the same for each $s$"
           ],
-          "answer": 0,
-          "explain": "The Mellin/Dirichlet form is $\\sum a_n n^{-s}$."
-        },
-        {
-          "type": "mcq",
-          "q": "Hecke eigenform coefficients satisfy multiplicative relations, which enable:",
-          "choices": [
-            "Euler product factorization",
-            "Automatic convergence for all $s$",
-            "Trivial functional equation"
-          ],
-          "answer": 0,
-          "explain": "Multiplicativity is exactly what supports an Euler product."
+          "answer": 1,
+          "explain": "The symmetry of $f$ gives the factor $w\\,t^k$, and $t^{-s}$ becomes $t^{k-s}$ together with it."
         },
         {
           "type": "numeric",
-          "q": "If $a_1=1$ for a normalized eigenform, what is $a_1$?",
-          "answer": 1,
-          "tol": 1e-9,
-          "explain": "Normalization sets the first coefficient to 1."
+          "q": "$f$ is a newform of weight $12$ and level $1$. For which $s$ is $\\Lambda(f,s)$ up to the sign equal to $\\Lambda(f,4)$, with $s\\ne4$?",
+          "answer": 8,
+          "tol": 0.000001,
+          "explain": "$k-s=12-4=8$."
+        },
+        {
+          "type": "mcq",
+          "q": "$E$ is an elliptic curve with the root number $w=-1$. What follows?",
+          "choices": [
+            "$L(E,1)\\ne0$",
+            "$L(E,s)$ has a pole at $s=1$",
+            "$L(E,2)=0$",
+            "$L(E,1)=0$"
+          ],
+          "answer": 3,
+          "explain": "$\\Lambda(E,1)=-\\Lambda(E,1)$, so $\\Lambda(E,1)=0$. The other factors are not $0$ at $s=1$."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "For a Hecke eigenform of weight $k$, the multiplicative relation for $a_p$ at a prime $p$ (good) satisfies $a_{p^2}=a_p^2-p^{k-1}$. What does this imply about the local Euler factor at $p$?",
+          "q": "The sign is $w=1$. What do we know about the order $r$ of the zero of $\\Lambda(f,s)$ at the centre?",
           "choices": [
-            "The local factor is linear: $(1-a_pp^{-s})^{-1}$",
-            "The local factor is quadratic: $(1-a_pp^{-s}+p^{k-1-2s})^{-1}$, encoding both roots $\\alpha_p,\\beta_p$ with $\\alpha_p\\beta_p=p^{k-1}$",
-            "The Hecke relation forces $a_{p^n}=a_p^n$ for all $n$, giving a geometric series",
-            "The local factor has degree $k$ in $p^{-s}$"
+            "$r$ is even",
+            "$r$ is odd",
+            "$r\\ge2$",
+            "$r=0$"
           ],
-          "answer": 1,
-          "hint": "The Hecke recursion relates $a_{p^2}$ to $a_p$ and $p^{k-1}$.",
-          "explain": "Writing $1-a_pX+p^{k-1}X^2=(1-\\alpha_pX)(1-\\beta_pX)$, the relation $a_{p^2}=a_p^2-p^{k-1}$ follows from $\\alpha_p^2+\\beta_p^2=(\\alpha_p+\\beta_p)^2-2\\alpha_p\\beta_p$. The local factor is the reciprocal quadratic $(1-\\alpha_pp^{-s})^{-1}(1-\\beta_pp^{-s})^{-1}$."
+          "answer": 0,
+          "explain": "$\\Lambda$ is an even function of $s-\\frac k2$. So only even powers appear in its Taylor series, and $r$ can be $0$, $2$, $4$ and so on.",
+          "hint": "Write $\\Lambda$ as a power series in $s-\\frac k2$."
         },
         {
           "type": "mcq",
-          "q": "Which is the correct chain of steps proving $L(f,s)$ has an Euler product?",
+          "q": "Why does the integral $\\int_0^\\infty f\\bigl(\\frac{it}{\\sqrt N}\\bigr)t^s\\frac{dt}t$ converge at $t\\to0$ for every $s$?",
           "choices": [
-            "Normalization $a_1=1$ $\\Rightarrow$ all $a_n=1$ $\\Rightarrow$ product is $\\zeta(s)$",
-            "Hecke operators $T_p$ act on eigenforms $\\Rightarrow$ $a_{mn}=a_ma_n$ for $(m,n)=1$ and Hecke recursion at $p$ $\\Rightarrow$ the formal Dirichlet series factors as a product of local factors over primes",
-            "Modular transformation $f(-1/z)=(cz+d)^kf(z)$ directly yields the Euler product",
-            "The Euler product follows solely from the functional equation without any multiplicativity assumption"
+            "Because $t^s$ is small there",
+            "Because $f$ is bounded and $\\frac{dt}t$ is finite near $0$",
+            "Because by the symmetry $f$ decreases there like $t^{-k}e^{-c/t}$",
+            "Because $\\Gamma(s)$ has no zeros"
           ],
-          "answer": 1,
-          "hint": "Use Hecke recursion for $a_{p^r}$; match the two-variable generating function.",
-          "explain": "The key input is that $f$ is a simultaneous eigenfunction of all Hecke operators $T_p$. This forces complete multiplicativity $a_{mn}=a_ma_n$ for coprime $m,n$ and the recursion $a_{p^{r+1}}=a_pa_{p^r}-p^{k-1}a_{p^{r-1}}$, which together allow the Dirichlet series to be written as $\\prod_p(\\text{local factor})^{-1}$."
+          "answer": 2,
+          "explain": "The symmetry gives $f\\bigl(\\frac{it}{\\sqrt N}\\bigr)=w\\,t^{-k}f\\bigl(\\frac i{t\\sqrt N}\\bigr)$, and $f$ decreases exponentially at $i\\infty$.",
+          "hint": "What does the symmetry say about small $t$?"
         },
         {
           "type": "numeric",
-          "q": "Let $f$ be a normalized eigenform of weight $12$ for $\\mathrm{SL}_2(\\mathbb{Z})$ (the Ramanujan $\\Delta$ function). If $a_2=\\tau(2)=-24$, use the Hecke relation $a_{p^2}=a_p^2-p^{k-1}$ with $p=2, k=12$ to compute $\\tau(4)$.",
-          "answer": -1472,
-          "tol": 1e-9,
-          "hint": "Tau of $4$ comes from the Hecke recursion at $p=2$.",
-          "explain": "$\\tau(4)=a_2^2-2^{11}=(-24)^2-2048=576-2048=-1472$."
+          "q": "$\\Lambda(s)=\\pi^{-s/2}\\Gamma(\\frac s2)\\zeta(s)$ satisfies $\\Lambda(s)=\\Lambda(1-s)$. For which $s\\ne3$ is $\\Lambda(s)=\\Lambda(3)$ by this equation?",
+          "answer": -2,
+          "tol": 0.000001,
+          "explain": "$1-3=-2$. Here $\\Gamma(\\frac s2)$ has a pole, and $\\zeta(-2)=0$. The product is finite and not $0$.",
+          "hint": "Compute $1-s$."
         }
       ]
     },
@@ -145,69 +149,71 @@
       "title": "Completed $L$-function",
       "questions": [
         {
-          "type": "mcq",
-          "q": "For an elliptic curve over $\\mathbb{Q}$, the completed function $\\Lambda(E,s)$ satisfies:",
-          "choices": [
-            "$\\Lambda(s)=\\Lambda(-s)$",
-            "$\\Lambda(E,s)=w\\Lambda(E,2-s)$",
-            "$\\Lambda(E,s)=\\Lambda(E,s+1)$"
-          ],
-          "answer": 1,
-          "explain": "In the elliptic-curve normalization, the involution is $s\\leftrightarrow 2-s$, centered at $s=1$."
-        },
-        {
-          "type": "mcq",
-          "q": "The sign $w\\in\\{\\pm1\\}$ in the functional equation is called the:",
-          "choices": [
-            "Hasse invariant",
-            "root number",
-            "class number"
-          ],
-          "answer": 1,
-          "explain": "The root number controls parity phenomena at the center."
-        },
-        {
           "type": "numeric",
-          "q": "The central point of $s\\leftrightarrow 2-s$ symmetry is $s=$ ?",
-          "answer": 1,
-          "tol": 1e-9,
-          "explain": "$s=1$ is fixed by $s\\mapsto 2-s$, so it is the center of symmetry."
+          "q": "An elliptic curve has $9$ points modulo $7$, with the point at infinity. What is $a_7$?",
+          "answer": -1,
+          "tol": 0.000001,
+          "explain": "$a_7=7+1-9=-1$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which numbers do we compare in the modularity theorem?",
+          "choices": [
+            "The rank of $E$ and the weight of $f$",
+            "The coefficients of the equation of $E$ and the coefficients of $f$",
+            "The point counts of $E$ modulo $p$ and the coefficients of $f$",
+            "The rational points of $E$ and the zeros of $f$"
+          ],
+          "answer": 2,
+          "explain": "$a_p(E)=p+1-\\#E(\\mathbb F_p)$ is equal to the coefficient of $q^p$ in $f$."
+        },
+        {
+          "type": "mcq",
+          "q": "$E$ has the conductor $37$. Which weight and which level has its newform?",
+          "choices": [
+            "Weight $2$, level $37$",
+            "Weight $12$, level $37$",
+            "Weight $2$, level $1$",
+            "Weight $37$, level $2$"
+          ],
+          "answer": 0,
+          "explain": "The weight is always $2$, and the level is the conductor."
         }
       ],
       "hard": [
         {
+          "type": "numeric",
+          "q": "$E$ has good reduction at $3$ and $a_3=-1$. What is $a_9$?",
+          "answer": -2,
+          "tol": 0.000001,
+          "explain": "$a_9=a_3^2-3=1-3=-2$.",
+          "hint": "$a_{p^2}=a_p^2-p$ for good reduction."
+        },
+        {
           "type": "mcq",
-          "q": "The gamma factor $\\Gamma_\\mathbb{R}(s)=\\pi^{-s/2}\\Gamma(s/2)$ appears in $\\Lambda(E,s)$. What is the role of this archimedean factor?",
+          "q": "Two elliptic curves over $\\mathbb Q$ have the same L-function. What follows?",
           "choices": [
-            "It encodes the conductor of $E$ at finite primes",
-            "It is the local Euler factor at the archimedean place $\\mathbb{R}$, needed to complete the product over all places and obtain the functional equation",
-            "It provides absolute convergence on $\\mathrm{Re}\\,s>0$",
-            "It removes the zeros on the critical line"
+            "They have the same number of rational points of finite order",
+            "They are isomorphic over $\\mathbb Q$",
+            "They have the same equation",
+            "There is a homomorphism between them that is not $0$, defined over $\\mathbb Q$"
+          ],
+          "answer": 3,
+          "explain": "This is a theorem of Faltings. The curves $y^2+y=x^3-x^2$ and $y^2+y=x^3-x^2-10x-20$ are an example, and they are not isomorphic.",
+          "hint": "Think of the two curves of conductor $11$."
+        },
+        {
+          "type": "mcq",
+          "q": "$E$ is given by an equation whose discriminant is as small as possible, and modulo $p$ the curve has a cusp. What is the factor of $L(E,s)$ at $p$?",
+          "choices": [
+            "$\\frac1{1-p^{-s}}$",
+            "$1$",
+            "$\\frac1{1+p^{-s}}$",
+            "$\\frac1{1+p^{1-2s}}$"
           ],
           "answer": 1,
-          "hint": "The gamma factor is the archimedean Euler factor.",
-          "explain": "The completed $L$-function $\\Lambda(E,s)$ includes local factors at every place of $\\mathbb{Q}$, including the archimedean place. The gamma factor $\\Gamma_\\mathbb{R}(s)^2$ (for weight-$2$ forms) is precisely the archimedean Euler factor, completing the picture and enabling the global functional equation $\\Lambda(E,s)=w\\,N^{1-s}\\Lambda(E,2-s)$."
-        },
-        {
-          "type": "mcq",
-          "q": "Which ordering of steps correctly constructs the completed $L$-function $\\Lambda(E,s)$ and verifies its functional equation?",
-          "choices": [
-            "Define $\\Lambda=\\Gamma$-factor $\\times$ $L(E,s)$ $\\Rightarrow$ write as Mellin transform of the modular form $f_E$ $\\Rightarrow$ split integral at $y=1$ and apply $f_E(-1/Niy)=(Ny)^2f_E(iy)$ $\\Rightarrow$ obtain $\\Lambda(E,s)=w\\,N^{1-s}\\Lambda(E,2-s)$",
-            "Write down the functional equation first $\\Rightarrow$ define $\\Lambda$ to satisfy it $\\Rightarrow$ prove $L(E,s)$ exists",
-            "Compute all $a_p$ by computer $\\Rightarrow$ verify BSD numerically $\\Rightarrow$ conclude the functional equation holds",
-            "Apply the Riemann Hypothesis for $E$ $\\Rightarrow$ deduce analytic continuation $\\Rightarrow$ read off the functional equation"
-          ],
-          "answer": 0,
-          "hint": "Analytic continuation first, then gamma factor, then functional equation.",
-          "explain": "The standard proof: multiply $L(E,s)$ by the gamma factor to form $\\Lambda$, recognize it as a Mellin transform of the associated weight-$2$ newform $f_E$, split $\\int_0^\\infty=\\int_0^{1/\\sqrt{N}}+\\int_{1/\\sqrt{N}}^\\infty$, and apply the modular symmetry $f_E(-1/Niz)=wN z^2 f_E(iz)$ to the first piece to get the functional equation."
-        },
-        {
-          "type": "numeric",
-          "q": "Suppose $w=-1$ for an elliptic curve $E$. At the center $s=1$, the functional equation forces $\\Lambda(E,1)=w\\Lambda(E,1)=-\\Lambda(E,1)$. What value must $\\Lambda(E,1)$ take?",
-          "answer": 0,
-          "tol": 1e-9,
-          "hint": "When $w = -1$, forced vanishing gives odd-order behavior at the center.",
-          "explain": "$\\Lambda(E,1)=-\\Lambda(E,1)$ implies $2\\Lambda(E,1)=0$, so $\\Lambda(E,1)=0$. Root number $w=-1$ forces an odd-order zero at the center, predicting an odd Mordell–Weil rank by BSD."
+          "explain": "For a cusp $a_p=0$, and there is no term with $p^{1-2s}$ for bad primes.",
+          "hint": "What is $a_p$ for a cusp?"
         }
       ]
     },
@@ -216,70 +222,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The Dirichlet series $L(E,s)=\\sum a_n n^{-s}$ for an elliptic curve converges absolutely on:",
+          "q": "Where does the series $\\sum n^{-s}$ converge?",
           "choices": [
-            "$\\mathrm{Re}\\,s > 1/2$",
-            "$\\mathrm{Re}\\,s > 3/2$",
-            "all of $\\mathbb{C}$",
-            "only at integers"
+            "For all $s\\ne1$",
+            "For $\\operatorname{Re}s\\gt1$",
+            "For $\\operatorname{Re}s\\gt0$",
+            "For $\\operatorname{Re}s\\ge\\frac12$"
           ],
           "answer": 1,
-          "explain": "The Hasse bound $|a_p|\\le 2\\sqrt{p}$ gives absolute convergence on $\\mathrm{Re}\\,s > 3/2$; continuation past that needs modularity."
+          "explain": "For real $s$ this is the comparison with the integral of $x^{-s}$. The function $\\zeta$ is defined for all $s\\ne1$, but the series is not."
         },
         {
           "type": "mcq",
-          "q": "What analytic input is the standard route to continuing $L(f,s)$ of a cusp form $f$ to all of $\\mathbb{C}$?",
+          "q": "Why is there at most one continuation of $\\zeta$ to $\\mathbb C$ without the point $1$?",
           "choices": [
-            "Writing it as a contour integral around $s=1$",
-            "Its Mellin transform expression $(2\\pi)^{-s}\\Gamma(s)L(f,s)=\\int_0^\\infty f(iy)\\,y^{s-1}\\,dy$",
-            "Differentiating the series term by term",
-            "Applying the Cauchy residue theorem at integers"
+            "Every function has at most one zero",
+            "A holomorphic function on $\\mathbb C$ is bounded",
+            "The series converges everywhere except at $1$",
+            "Two holomorphic functions on a connected region that agree on a disk are equal"
           ],
-          "answer": 1,
-          "explain": "Split the Mellin integral at $y=1$, apply $y\\mapsto 1/y$, and the modular transformation of $f$ makes the integral entire in $s$."
+          "answer": 3,
+          "explain": "This is the identity theorem."
         },
         {
-          "type": "numeric",
-          "q": "How many poles does the completed $\\Lambda(f,s)$ of a weight-$k$ cusp form have in $\\mathbb{C}$?",
+          "type": "mcq",
+          "q": "$\\zeta(0)=-\\frac12$. What does this mean?",
+          "choices": [
+            "The holomorphic function that continues the series has the value $-\\frac12$ at $0$",
+            "The sum $1+1+1+\\cdots$ converges to $-\\frac12$",
+            "The Euler product converges at $s=0$",
+            "$\\zeta$ has a pole at $0$"
+          ],
           "answer": 0,
-          "tol": 1e-9,
-          "explain": "For a genuine cusp form $f$, the decay at both cusps makes the Mellin transform entire: $\\Lambda(f,s)$ is holomorphic on all of $\\mathbb{C}$."
+          "explain": "The series diverges at $s=0$. The value belongs to the continued function."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "In the Mellin-transform proof of analytic continuation, the integral $\\int_0^\\infty f(iy)y^{s-1}dy$ is split at $y=1$. What is the key step that makes the piece $\\int_0^1 f(iy)y^{s-1}dy$ extend to an entire function?",
+          "q": "$L(f,s)$ is the L-function of a newform. Where are its trivial zeros?",
           "choices": [
-            "Dominated convergence, using the fact that $f$ decays faster than any polynomial at $y=0$",
-            "The substitution $y\\mapsto 1/y$ and the modular identity $f(i/y)=\\pm y^k f(iy)$, which converts the integral over $(0,1)$ into an integral over $(1,\\infty)$",
-            "Integration by parts $k$ times to eliminate all poles from the gamma function",
-            "Expansion of $f$ in its Fourier series and term-by-term Mellin transform, valid for all $s$"
+            "At $s=1,2,3,\\dots$",
+            "At all $s$ with $\\operatorname{Re}s=\\frac k2$",
+            "At $s=0,-1,-2,\\dots$",
+            "It has none"
           ],
-          "answer": 1,
-          "hint": "Modular symmetry lets you use the same Mellin transform on both halves.",
-          "explain": "Substitute $y\\to 1/y$ in $\\int_0^1 f(iy)y^{s-1}dy$: you get $\\int_1^\\infty f(i/y)y^{-(s-1)}y^{-2}dy\\cdot (-1)$. The modular identity transforms $f(i/y)$ to $\\pm N^{?}y^k f(iy)$ (or $i^{-k}y^k f(iy)$ for $\\Gamma_0(1)$), yielding an integral over $(1,\\infty)$ against a well-decaying integrand, which is entire in $s$."
-        },
-        {
-          "type": "mcq",
-          "q": "The Riemann zeta function $\\zeta(s)$ is the $L$-function of the trivial character. It has a pole at $s=1$. Why does $\\Lambda(\\zeta,s)=\\pi^{-s/2}\\Gamma(s/2)\\zeta(s)$ have poles, while $\\Lambda(f,s)$ for a cusp form is entire?",
-          "choices": [
-            "Cusp forms decay exponentially at $i\\infty$, making the Mellin integral convergent everywhere; the constant function ($f\\equiv1$, corresponding to $\\zeta$) does not decay, creating the pole",
-            "The gamma factor $\\Gamma(s/2)$ introduces the poles and $\\zeta(s)$ is actually entire",
-            "Cusp forms are zero at all cusps, so their $L$-functions automatically vanish at $s=1$",
-            "The pole of $\\Lambda(\\zeta,s)$ is removable; it is entire as well"
-          ],
-          "answer": 0,
-          "hint": "Subtract the pole contribution to make $\\Lambda$ entire.",
-          "explain": "The source of analyticity is the behavior of $f$ at the cusp $i\\infty$. A cusp form vanishes there (exponential decay), so both pieces of the split Mellin integral converge absolutely for all $s$. The Eisenstein series (and the constant term) do not decay, giving a residue and a simple pole in $\\Lambda$."
+          "answer": 2,
+          "explain": "$\\Lambda(f,s)$ is holomorphic there, and $\\frac1{\\Gamma(s)}$ is $0$.",
+          "hint": "Where does $\\Gamma$ have poles?"
         },
         {
           "type": "numeric",
-          "q": "The Dirichlet series $\\sum_{n=1}^\\infty a_n n^{-s}$ for an elliptic curve $L$-function converges absolutely for $\\mathrm{Re}\\,s>3/2$. If $|a_p|\\le 2\\sqrt{p}$ (Hasse) and $|a_{p^r}|\\le (r+1)p^{r/2}$, which minimal half-integer $\\sigma_0=k/2$ (integer $k$) gives absolute convergence of the product $\\prod_p|\\text{local factor}|$ on $\\mathrm{Re}\\,s>\\sigma_0$?",
-          "answer": 1.5,
-          "tol": 1e-9,
-          "hint": "Deligne bounds $|a_p| \\le 2\\sqrt{p}$, pushing convergence past $\\mathrm{Re}\\,s > 3/2$.",
-          "explain": "The dominant term in the local factor expansion is $|a_pp^{-s}|\\le 2p^{1/2-\\sigma}$. Summing $\\sum_p 2p^{1/2-\\sigma}$ over primes converges when $1/2-\\sigma<-1$, i.e., $\\sigma>3/2$. So $\\sigma_0=3/2$."
+          "q": "For real $s$ the sums $\\sum_{n\\le N}n^{-s}$ grow like $\\frac{N^{1-s}}{1-s}$ if $s\\lt1$. By which factor does this expression grow at $s=\\frac12$ if we take $100$ times as many terms?",
+          "answer": 10,
+          "tol": 0.000001,
+          "explain": "$\\frac{N^{1/2}}{1/2}=2\\sqrt N$, and $\\sqrt{100}=10$.",
+          "hint": "Put $s=\\frac12$."
+        },
+        {
+          "type": "mcq",
+          "q": "$E$ is an elliptic curve over $\\mathbb Q$. How do we know that $L(E,s)$ has a continuation to $\\mathbb C$?",
+          "choices": [
+            "From Hasse's bound $|a_p|\\le2\\sqrt p$",
+            "From the Euler product",
+            "From the equality $L(E,s)=L(f,s)$ with a modular form $f$",
+            "From the group law on $E$"
+          ],
+          "answer": 2,
+          "explain": "Hasse's bound gives the convergence for $\\operatorname{Re}s\\gt\\frac32$ only. The integral over $f$ gives the rest.",
+          "hint": "Which of the two sides has a symmetry $t\\mapsto\\frac1t$?"
         }
       ]
     },
@@ -287,71 +298,71 @@
       "title": "Special values",
       "questions": [
         {
-          "type": "numeric",
-          "q": "Euler's evaluation gives $\\zeta(2)=\\pi^2/k$ for which integer $k$?",
-          "answer": 6,
-          "tol": 1e-9,
-          "explain": "$\\zeta(2)=\\pi^2/6$ — a prototype special value linking $L$ at an integer to a transcendental constant."
-        },
-        {
           "type": "mcq",
-          "q": "The Birch–Swinnerton-Dyer conjecture predicts that for an elliptic curve $E/\\mathbb{Q}$,",
+          "q": "Which number of an imaginary quadratic field $K$ can we compute from $L(1,\\chi)$ and $d$?",
           "choices": [
-            "$L(E,1)$ equals the discriminant of $E$",
-            "$\\mathrm{ord}_{s=1}L(E,s)=\\mathrm{rank}\\,E(\\mathbb{Q})$",
-            "$L(E,s)$ has a pole at $s=1$",
-            "$L(E,2)$ is always zero"
-          ],
-          "answer": 1,
-          "explain": "BSD ties the order of vanishing of $L(E,s)$ at the center $s=1$ of the functional equation to the Mordell–Weil rank."
-        },
-        {
-          "type": "mcq",
-          "q": "Dirichlet's class number formula expresses $L(1,\\chi)$ for a nontrivial Dirichlet character in terms of:",
-          "choices": [
-            "a regulator and class number of the associated number field",
-            "the Riemann zeta function at $s=2$",
-            "a purely archimedean gamma factor",
-            "the discriminant alone, with no arithmetic invariant"
+            "The class number",
+            "The degree of $K$",
+            "The number of primes that split in $K$",
+            "The number of subfields of $K$"
           ],
           "answer": 0,
-          "explain": "Special values of $L(s,\\chi)$ at $s=1$ encode class numbers, regulators, and unit information of the corresponding abelian extension of $\\mathbb{Q}$."
+          "explain": "$h=\\frac{w\\sqrt{|d|}}{2\\pi}\\,L(1,\\chi)$."
+        },
+        {
+          "type": "numeric",
+          "q": "For $d=-20$ we have $w=2$ and $L(1,\\chi)=\\frac{2\\pi}{\\sqrt{20}}$. What is the class number?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "$\\frac{2\\pi h}{2\\sqrt{20}}=\\frac{2\\pi}{\\sqrt{20}}$ gives $h=2$."
+        },
+        {
+          "type": "mcq",
+          "q": "What does the conjecture of Birch and Swinnerton-Dyer compare with the rank of $E(\\mathbb Q)$?",
+          "choices": [
+            "The value $L(E,2)$",
+            "The conductor of $E$",
+            "The number of primes with $a_p=0$",
+            "The order of the zero of $L(E,s)$ at $s=1$"
+          ],
+          "answer": 3,
+          "explain": "$s=1$ is the centre of the functional equation."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "The BSD conjecture predicts that if $\\mathrm{rank}\\,E(\\mathbb{Q})=2$, then which behavior does $L(E,s)$ exhibit near $s=1$?",
+          "q": "Why is $L(1,\\chi)\\ne0$ for the character of an imaginary quadratic field?",
           "choices": [
-            "$L(E,1)\\ne0$ and $L'(E,1)\\ne0$",
-            "$L(E,1)=L'(E,1)=0$ and $L''(E,1)\\ne0$, i.e., a zero of order exactly $2$",
-            "$L(E,s)$ has a double pole at $s=1$",
-            "$L(E,s)$ is identically zero"
+            "Because all terms of the series are positive",
+            "Because it is a positive number times $h$, and $h\\ge1$",
+            "Because $\\chi(1)=1$",
+            "Because the series converges"
           ],
           "answer": 1,
-          "hint": "BSD relates the order of vanishing of $L(E,s)$ at $s=1$ to the Mordell-Weil rank.",
-          "explain": "BSD predicts $\\mathrm{ord}_{s=1}L(E,s)=\\mathrm{rank}\\,E(\\mathbb{Q})$. Rank $2$ means $L$ vanishes to order exactly $2$ at $s=1$: the first non-zero Taylor coefficient is $L^{(2)}(E,1)/2!$, and BSD also predicts this leading coefficient explicitly in terms of the Shafarevich–Tate group, regulator, and other invariants."
-        },
-        {
-          "type": "mcq",
-          "q": "Which statement about $\\zeta(2k)$ for positive integers $k$ is correct, and which step in Euler's proof is essential?",
-          "choices": [
-            "$\\zeta(2k)=0$ for all $k\\ge1$ because the functional equation maps $s\\mapsto1-s$",
-            "$\\zeta(2k)=(-1)^{k+1}\\frac{(2\\pi)^{2k}}{2(2k)!}B_{2k}$, obtained by comparing the Weierstrass product of $\\sin(\\pi x)/\\pi x$ with its Taylor series to read off the even zeta values",
-            "$\\zeta(2k)$ is irrational for all $k$, proved by Apéry's method",
-            "$\\zeta(2k)$ is an integer multiple of $\\pi$ for all $k\\ge1$"
-          ],
-          "answer": 1,
-          "hint": "Euler used the sine factorization to compare coefficients.",
-          "explain": "Euler factors $\\sin(\\pi x)=\\pi x\\prod_{n=1}^\\infty(1-x^2/n^2)$, takes logarithms, compares the Taylor expansion of $\\ln\\sin$, and reads off $\\zeta(2k)=(-1)^{k+1}(2\\pi)^{2k}B_{2k}/(2(2k)!)$ from the Bernoulli numbers. The key step is matching the Taylor coefficient of $x^{2k}$ on both sides."
+          "explain": "The class group contains at least the trivial class. The terms $\\frac{\\chi(n)}n$ have both signs.",
+          "hint": "Use the class number formula."
         },
         {
           "type": "numeric",
-          "q": "The leading Taylor coefficient of $L(E,s)$ near $s=1$ when $\\mathrm{rank}\\,E(\\mathbb{Q})=1$ is $L'(E,1)$. If BSD holds and the Shafarevich–Tate group is trivial, $L'(E,1)=\\frac{\\Omega\\cdot R}{\\#E(\\mathbb{Q})_{\\mathrm{tors}}^2}$ (schematically). How many rational points of infinite order appear in this formula directly?",
+          "q": "For $d=-4$ the series is $1-\\frac13+\\frac15-\\frac17+\\cdots=\\frac\\pi4$. How many roots of unity does the class number formula give, with $h=1$?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "$\\frac{2\\pi}{w\\cdot2}=\\frac\\pi4$, so $w=4$. These are $1,-1,i,-i$.",
+          "hint": "Solve $\\frac{2\\pi h}{w\\sqrt{|d|}}=\\frac\\pi4$ for $w$."
+        },
+        {
+          "type": "mcq",
+          "q": "$E$ is an elliptic curve over $\\mathbb Q$ with root number $-1$. What does the conjecture of Birch and Swinnerton-Dyer predict?",
+          "choices": [
+            "$E(\\mathbb Q)$ has exactly one point",
+            "$E(\\mathbb Q)$ has infinitely many points",
+            "$E(\\mathbb Q)$ has rank $0$ or $2$",
+            "$E(\\mathbb Q)$ is finite"
+          ],
           "answer": 1,
-          "tol": 1e-9,
-          "hint": "The leading term mixes regulator, Sha, torsion, and Tamagawa numbers.",
-          "explain": "When the rank is $1$, the Mordell–Weil group modulo torsion is generated by a single point $P$ of infinite order. The regulator $R=\\hat{h}(P)$ is the canonical height of that generator — one generator, one point of infinite order."
+          "explain": "The order of the zero at $s=1$ is odd, so the rank is odd. Hence it is at least $1$.",
+          "hint": "Is the order of the zero even or odd?"
         }
       ]
     }

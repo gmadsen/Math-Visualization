@@ -13,6 +13,7 @@ import { FIGURES as PDE, boxHeat, erfc, slopes, twoHumps } from '../js/figures/p
 import { FIGURES as MANIFOLD, MAPS, around, bumps, eight, flow, legs, onCircle, polar, rank, turns } from '../js/figures/manifold-planes-scene.mjs';
 import { COVER, CURVES, FIGURES as ANALYSIS, LISTED, SWING, TERMS, covers, greedy, keeps, mean, partial, rate, smooth, ROUGH, stage, sums, total, variation } from '../js/figures/analysis-planes-scene.mjs';
 import { FIGURES as COHOMOLOGY, cech, degree, jumps, line as onLine, sections, sequence, top as topDegree } from '../js/figures/cohomology-planes-scene.mjs';
+import { CURVES as CUBICS, FIELDS, FIGURES as LFUNCTIONS, FORMS as EIGENFORMS, atOne, classNumber, corrected, curveCoefficients, curvePoints, etaProduct, kept, kronecker, lambda, onAxis, powers as primePowers, product as eulerProduct, trace as curveTrace, zeta } from '../js/figures/lfunction-planes-scene.mjs';
 import { FIGURES as SCHEMES, TILES, chainOf, cubic, fibre, meet, primesOf, valueAt } from '../js/figures/scheme-planes-scene.mjs';
 import { FIGURES as REPRESENTATIONS, INDUCED, TABLES, clebsch, dimension, fourier, inPower, inner, integrand, orbit as orbitOfColours, partsS3, smaller, spanOfLetters } from '../js/figures/representation-planes-scene.mjs';
 import { FIGURES as ELLIPTIC, SQUARE as LEMNISCATE, TWO, disc, multiples, onCurve, plus, points, roots as cubicRoots, tower } from '../js/figures/elliptic-planes-scene.mjs';
@@ -21,7 +22,7 @@ import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, n
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'complex-planes': COMPLEX, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'complex-planes': COMPLEX, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -115,6 +116,25 @@ test('two humps of a wave: no spike where two halves meet, and the far one reach
   }
   assert.equal(twoHumps(0, 1, true), 0.5);
   for (const [t, effect] of [[2.75, 0], [3, 0.5], [3.75, 0.5], [4, 0]]) assert.equal(twoHumps(0, t, true) - twoHumps(0, t, false), effect);
+});
+
+test('L-functions: factors, point counts against forms, the functional equation, zeta, class numbers', () => {
+  const on = [true, false, true, false, true]; for (let m = 1; m <= 12; m++) for (let n = 1; n <= 12; n++) assert.equal(kept(m * n, on), kept(m, on) && kept(n, on));
+  assert.ok(Math.abs(zeta(2) - Math.PI ** 2 / 6) < 1e-9); assert.ok(Math.abs(zeta(0) + 0.5) < 1e-9); assert.ok(Math.abs(zeta(-1) + 1 / 12) < 1e-9); assert.ok(Math.abs(zeta(0.5) + 1.4603545088) < 1e-8);
+  assert.ok(zeta(2) - eulerProduct(2, 4) < 0.05 && zeta(2) - eulerProduct(2, 3) > 0.05); assert.ok(eulerProduct(1, 5) < 5 && eulerProduct(1, 6) > 5); assert.ok(Math.abs(corrected(0.5, 30) - zeta(0.5)) < 0.001);
+  // The product formulas of the forms of levels 11 and 32 against counted points, and Hasse's bound.
+  assert.deepEqual(curveCoefficients(0, 60), EIGENFORMS.f11.a); assert.deepEqual(curveCoefficients(3, 60), EIGENFORMS.f11.a); assert.deepEqual(curveCoefficients(1, 60), etaProduct([[4, 2], [8, 2]], 60).map((x) => x + 0));
+  assert.deepEqual(curveCoefficients(2, 13), [0, 1, -2, -3, 2, -2, 6, -1, 0, 6, 4, -5, -6, -2]);
+  for (let c = 0; c < 4; c++) for (const p of [2, 3, 5, 7, 11, 13]) { assert.ok(Math.abs(curveTrace(c, p)) <= 2 * Math.sqrt(p)); assert.ok(curvePoints(c, p).length + 1 < 2 * (p + 1)); if (CUBICS[c].N % p === 0) assert.ok(Math.abs(curveTrace(c, p)) <= 1); }
+  assert.deepEqual(EIGENFORMS.delta.a.slice(0, 6), [0, 1, -24, 252, -1472, 4830]); assert.deepEqual(primePowers(-24, 2 ** 11, 2), [1, -24, -1472]);
+  // The symmetry of each form, from its series on both sides of t = 1, and of Λ.
+  for (const f of Object.values(EIGENFORMS)) {
+    const series = (t) => f.a.reduce((x, c, n) => x + c * Math.exp((-2 * Math.PI * n * t) / Math.sqrt(f.N)), 0);
+    for (const t of [0.7, 0.85]) assert.ok(Math.abs(series(t) - onAxis(f, t)) < 1e-6 * Math.max(1, Math.abs(series(t))), `${f.name} at ${t}`);
+    for (let j = 0; j <= 4; j++) assert.ok(Math.abs(lambda(f, (f.k + j) / 2) - f.w * lambda(f, (f.k - j) / 2)) < 1e-9);
+  }
+  assert.deepEqual(FIELDS.map(classNumber), [1, 1, 1, 1, 1, 2, 1, 2, 3, 2, 1]);
+  for (const d of FIELDS) { let x = 0; for (let n = 1; n <= 20000; n++) x += kronecker(d, n) / n; assert.ok(Math.abs(x - atOne(d)) < 0.002, `${d}`); }
 });
 
 test('schemes: primes, values of fractions, zeros, intersections, chains, fibres', () => {
