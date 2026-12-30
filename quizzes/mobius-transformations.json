@@ -251,6 +251,71 @@
         }
       ]
     },
+    "mobius-iteration": {
+      "title": "Repeating a Möbius map",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Let $T(z)=\\dfrac{2z}{z+1}$, with fixed points $0$ and $1$. Where does the orbit of $5$ go?",
+          "choices": [
+            "To $1$",
+            "To $0$",
+            "To $\\infty$",
+            "Round and round"
+          ],
+          "answer": 0,
+          "hint": "Find $T'$ at each fixed point. Which one shrinks distances?",
+          "explain": "$T'(z)=\\frac{2}{(z+1)^2}$, so the factor is $2$ at $0$ and $\\frac12$ at $1$. The orbit is drawn to $1$: $5,\\ 1.67,\\ 1.25,\\ 1.11,\\dots$"
+        },
+        {
+          "type": "numeric",
+          "q": "Let $T(z)=\\dfrac{z-1}{z+1}$. After how many steps does the orbit of $0$ first return to $0$?",
+          "answer": 4,
+          "tol": 0.000001,
+          "hint": "Follow the points, $\\infty$ included.",
+          "explain": "$0\\mapsto-1\\mapsto\\infty\\mapsto1\\mapsto0$. The fixed points are $\\pm i$, with factors $\\mp i$: a quarter turn in disguise."
+        },
+        {
+          "type": "multi-select",
+          "q": "Which maps have exactly one fixed point on the sphere?",
+          "choices": [
+            "$z+3$",
+            "$3z$",
+            "$\\dfrac{z}{z+1}$",
+            "$\\dfrac1z$"
+          ],
+          "answer": [
+            0,
+            2
+          ],
+          "hint": "Look at $\\infty$ separately, then at the quadratic.",
+          "explain": "$z+3$ fixes only $\\infty$. For $\\frac{z}{z+1}$ the equation is $z^2=0$, a double root. $3z$ fixes $0$ and $\\infty$, and $\\frac1z$ fixes $1$ and $-1$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "What kind of map does $M=\\begin{pmatrix}3i&0\\\\0&-i/3\\end{pmatrix}$ give, in the convention of this section?",
+          "choices": [
+            "Elliptic",
+            "Hyperbolic",
+            "Loxodromic",
+            "Parabolic"
+          ],
+          "answer": 2,
+          "hint": "Divide the two eigenvalues.",
+          "explain": "$T(z)=\\frac{3i}{-i/3}z=-9z$. The size is not $1$ and the factor is not positive, so each step stretches and makes half a turn."
+        },
+        {
+          "type": "numeric",
+          "q": "$M$ multiplies the vectors of the line $P$ by $3$ and those of the line $Q$ by $6i$. By what number are small distances near the fixed point $P$ multiplied at each step?",
+          "answer": 2,
+          "tol": 0.000001,
+          "hint": "Which ratio of eigenvalues belongs to $P$? For $kw$, with $P=0$, the eigenvalue on $(0,1)$ is $1$ and on $(1,0)$ it is $k$.",
+          "explain": "The factor at $P$ is $\\frac{6i}{3}=2i$, of size $2$. So $P$ repels."
+        }
+      ]
+    },
     "mobius-one-period": {
       "title": "One period and the variable q",
       "questions": [

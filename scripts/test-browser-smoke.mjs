@@ -235,6 +235,21 @@ const PAGES = [
       { widget: 'w-rigid', keys: '#w-rigid-board [aria-label^="G ="]', press: [...Array(20).fill('ArrowRight'), ...Array(28).fill('ArrowUp')], verify: rigidState({ shown: false, G: '1 + 0.8i' }) },
       { widget: 'w-rigid', click: '#w-rigid-check', verify: rigidState({ shown: true, says: 'Equal: ', themes: true }) },
       { widget: 'w-rigid', click: '#w-rigid-inf', verify: rigidState({ shown: true, G: '∞', says: 'Not equal' }) },
+      // Orbit: a wrong guess about the quarter turn, four steps home, the fixed points moved, z on a
+      // fixed point through the chart at infinity, another map guessed right, the start over.
+      { widget: 'w-orbit', select: '#w-orbit-guess', value: 'Q', verify: figureSays('What will the orbit', { now0: false }) },
+      { widget: 'w-orbit', click: '#w-orbit-check', verify: figureSays('comes back after 4 steps, not what you said') },
+      { widget: 'w-orbit', click: '#w-orbit-step', verify: figureSays('T1(z)=-0.5+1.5i', { now0: true, now1: true }) },
+      { widget: 'w-orbit', click: '#w-orbit-back', verify: figureSays('Step to watch', { now0: false }) },
+      { widget: 'w-orbit', click: '#w-orbit-play', verify: async (w) => { await w.locator('#w-orbit-play', { hasText: 'Pause' }).waitFor({ timeout: 2000 }); await w.locator('#w-orbit-out', { hasText: 'T4' }).waitFor({ timeout: 6000 }).catch(() => {}); await w.locator('#w-orbit-play').click(); await w.locator('#w-orbit-play', { hasText: 'Play' }).waitFor({ timeout: 2000 }); } },
+      { widget: 'w-orbit', click: '#w-orbit-move', verify: figureSays('P=-1, Q=1', { themes: true }) },
+      { widget: 'w-orbit', click: '#w-orbit-cloud', verify: figureSays('comes back after 4 steps') },
+      { widget: 'w-orbit', drag: '#w-orbit-board [data-mark=z1]', to: '#w-orbit-board [data-mark=Q1]', verify: figureSays('never leaves z') },
+      { widget: 'w-orbit', kselect: true, verify: figureSays('What will the orbit', { now0: false }) },
+      { widget: 'w-orbit', click: '#w-orbit-reset', verify: figureSays('z=1.5+0.5i') },
+      { widget: 'w-orbit', select: '#w-orbit-guess', value: 'round', verify: figureSays('What will the orbit') },
+      { widget: 'w-orbit', click: '#w-orbit-check', verify: figureSays('has not closed after 24 steps, as you said') },
+      { widget: 'w-orbit', keys: '#w-orbit-board [data-mark=z0]', press: ['ArrowRight', 'Shift+ArrowUp'], verify: figureSays('z=1.6+0.51i', { themes: true }) },
       // One period: a wrong guess, its correction, a step of 1 (q stays) and of i (q shrinks), the keyboard.
       { widget: 'w-period', keys: '#w-period-board [data-mark=G]', press: ['ArrowRight'], verify: figureSays('is your guess', { t1: false }) },
       { widget: 'w-period', click: '#w-period-check', verify: figureSays('another size', { t1: true }) },
@@ -276,7 +291,7 @@ const PAGES = [
       { widget: 'w-weight', click: '#w-weight-reset', verify: figureSays('is your guess', { there: false }) },
     ],
     quiz: 'mobius-three-point-rigidity',
-    outcomes: ['prediction w-lines wrong', 'prediction w-order correct', 'goal w-tangent#1 met', 'prediction w-rigid wrong', 'prediction w-rigid correct', 'prediction w-period wrong', 'prediction w-period correct', 'prediction w-torus wrong', 'prediction w-torus correct', 'goal w-modular#1 met', 'prediction w-weight wrong'],
+    outcomes: ['prediction w-lines wrong', 'prediction w-order correct', 'goal w-tangent#1 met', 'prediction w-rigid wrong', 'prediction w-rigid correct', 'prediction w-orbit wrong', 'prediction w-orbit correct', 'prediction w-period wrong', 'prediction w-period correct', 'prediction w-torus wrong', 'prediction w-torus correct', 'goal w-modular#1 met', 'prediction w-weight wrong'],
   },
   {
     // Combinatorics & graph theory. graph-edit-2d engine (click empty space
@@ -1442,6 +1457,10 @@ const VIEWPORT = { width: 1280, height: 900 };
 const CONCURRENCY = 4;
 // No page needs a third of this (the slowest take about 30 s in Firefox).
 const PAGE_LIMIT_MS = 120000;
+// A page with more interactions than this is tested in parts, each on a fresh
+// load of the page, so that a long chapter stays within the limit and CI's
+// shards share it out.
+const PART_STEPS = 20;
 const NAV_TIMEOUT_MS = 45000;
 const CHANGE_TIMEOUT_MS = 3000;
 
@@ -1830,6 +1849,38 @@ async function checkMasteryPersisted(page, conceptId) {
     .catch(() => { throw new AssertionFailure(`quiz ${conceptId}: "✓ mastered" badge missing after reload`); });
 }
 
+// Splits a spec whose interactions are many into parts of about PART_STEPS,
+// never dividing one widget's steps (they build on each other). Each part
+// checks the outcomes its own widgets publish and the theme after them; the
+// checks of the page as loaded are in the first part, the quiz in the last.
+function inParts(spec) {
+  const steps = spec.interact || [];
+  if (spec.phone || steps.length <= PART_STEPS) return [spec];
+  const byWidget = Map.groupBy(steps, (s) => s.widget);
+  const target = steps.length / Math.ceil(steps.length / PART_STEPS);
+  const groups = [[]];
+  let done = 0;
+  for (const own of byWidget.values()) {
+    // Start the next part where that leaves this one nearer to its share.
+    const share = target * groups.length;
+    if (groups.at(-1).length && Math.abs(done - share) <= Math.abs(done + own.length - share)) groups.push([]);
+    groups.at(-1).push(...own);
+    done += own.length;
+  }
+  const { interact: _, outcomes, quiz, ...page } = spec;
+  const widgetOf = (o) => o.split(' ')[1].replace(/#.*/, '');
+  const lost = (outcomes || []).filter((o) => !byWidget.has(widgetOf(o)));
+  if (lost.length) throw new Error(`${spec.page}: outcomes of widgets no step drives: ${lost.join('; ')}`);
+  return groups.map((interact, i) => {
+    const own = new Set(interact.map((s) => s.widget));
+    return {
+      ...page, interact, part: [i + 1, groups.length],
+      ...(outcomes && { outcomes: outcomes.filter((o) => own.has(widgetOf(o))) }),
+      ...(quiz && i === groups.length - 1 && { quiz }),
+    };
+  });
+}
+
 async function runPage(browser, origin, spec) {
   const context = await browser.newContext(spec.phone
     ? { viewport: PHONE_VIEWPORT, deviceScaleFactor: 1, isMobile: true, hasTouch: true }
@@ -1853,10 +1904,12 @@ async function runPage(browser, origin, spec) {
       return [...errors, ...external];
     }
     await load(page, `${origin}/${spec.page}`);
-    if (!spec.loadOnly) await commonChecks(page, { topic: isTopic, katex: spec.katex });
-    if (!isTopic && handWritten(spec.page)) await frameChecks(page);
-    if (spec.check) await spec.check(page);
-    failures.push(...await themeChecks(page, 'at load', { restore: !!(spec.interact || spec.quiz), schemes: spec.sampled }));
+    if (!spec.part || spec.part[0] === 1) {
+      if (!spec.loadOnly) await commonChecks(page, { topic: isTopic, katex: spec.katex });
+      if (!isTopic && handWritten(spec.page)) await frameChecks(page);
+      if (spec.check) await spec.check(page);
+      failures.push(...await themeChecks(page, 'at load', { restore: !!(spec.interact || spec.quiz), schemes: spec.sampled }));
+    }
     for (const step of spec.interact || []) {
       try {
         await interact(page, step);
@@ -1916,6 +1969,8 @@ async function main() {
     }
     specs = specs.filter((s) => args.only.includes(name(s)));
   }
+  const pages = new Set(specs.map((s) => s.page)).size;
+  specs = specs.flatMap(inParts);
   if (args.shard) {
     // Dealt out in turn, not cut into runs: the sampled pages, which take
     // longest, come first in the list, and this spreads them evenly.
@@ -1923,10 +1978,10 @@ async function main() {
     const total = specs.length;
     specs = specs.filter((_, i) => i % n === k - 1);
     if (!specs.length) {
-      console.error(`test-browser-smoke: shard ${k}/${n} of ${total} page(s) is empty`);
+      console.error(`test-browser-smoke: shard ${k}/${n} of ${total} page test(s) is empty`);
       process.exit(2);
     }
-    console.log(`test-browser-smoke: shard ${k}/${n}, ${specs.length} of ${total} pages`);
+    console.log(`test-browser-smoke: shard ${k}/${n}, ${specs.length} of ${total} tests of ${pages} pages`);
   }
 
   const t0 = Date.now();
@@ -1963,7 +2018,7 @@ async function main() {
         await Promise.race([browser.close().catch(() => {}), new Promise((r) => setTimeout(r, 10000))]);
         browser = await launch();
       }
-      const label = spec.phone ? `${spec.page} (phone)` : spec.page;
+      const label = spec.phone ? `${spec.page} (phone)` : spec.part ? `${spec.page} (part ${spec.part.join(' of ')})` : spec.page;
       results.set(label, failures);
       const ms = Date.now() - t;
       if (failures.length) {
@@ -1980,10 +2035,10 @@ async function main() {
   const failed = [...results].filter(([, f]) => f.length);
   const secs = ((Date.now() - t0) / 1000).toFixed(1);
   if (failed.length) {
-    console.log(`\ntest-browser-smoke: ${failed.length}/${specs.length} page(s) FAILED in ${secs}s: ${failed.map(([p]) => p).join(', ')}`);
+    console.log(`\ntest-browser-smoke: ${failed.length}/${specs.length} page test(s) FAILED in ${secs}s: ${failed.map(([p]) => p).join(', ')}`);
     process.exit(1);
   }
-  console.log(`\ntest-browser-smoke: all ${specs.length} pages passed in ${secs}s`);
+  console.log(`\ntest-browser-smoke: all ${specs.length} page tests passed in ${secs}s`);
 }
 
 await main();
