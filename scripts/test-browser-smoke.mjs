@@ -556,6 +556,31 @@ const PAGES = [
     quiz: 'ol-regret',
   },
   {
+    // Learning theory. The figure modules js/figures/sparse-cells.mjs and sparse-charts.mjs:
+    // cells pressed by click and keyboard, dragged points, sliders, goals met and conceded.
+    page: 'compressed-sensing.html',
+    interact: [
+      { widget: 'w-weigh', click: '[data-cell="0"]' },
+      { widget: 'w-weigh', keys: '#w-weigh-board [data-cell="0"]', press: ['ArrowDown', 'Enter'] },
+      { widget: 'w-weigh', click: '.mv-target-tab >> nth=2', verify: goalState('open') },
+      { widget: 'w-weigh', click: '.mv-targets-acts .mv-linkbtn', verify: goalState('conceded') },
+      { widget: 'w-ball', range: '#w-ball-p' },
+      { widget: 'w-ball', drag: '#w-ball-board [data-mark=turn]', by: [-40, -10] },
+      { widget: 'w-kernel', click: '[data-cell="2"]' },
+      { widget: 'w-nullproof', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-nullproof', click: '.ps-ask .mv-choice >> nth=2', verify: proofStep(true, 2) },
+      { widget: 'w-frame', keys: '#w-frame-board [data-mark=c]', press: ['PageDown', 'PageDown', 'PageDown'] },
+      { widget: 'w-phase', drag: '#w-phase-board [data-mark=m]', by: [-60, 0] },
+      { widget: 'w-phase', range: '#w-phase-k' },
+      { widget: 'w-freq', click: '[data-cell="6"]' },
+      { widget: 'w-freq', click: '[data-cell="1"]', verify: goalState('met') },
+      { widget: 'w-soft', drag: '#w-soft-board [data-mark=b]', by: [-60, 0] },
+      { widget: 'w-soft', range: '#w-soft-lam' },
+    ],
+    outcomes: ['goal w-weigh#3 met', 'prediction w-nullproof#2 correct', 'goal w-freq#1 met'],
+    quiz: 'cs-sparse',
+  },
+  {
     // Higher categories & toposes. Scrubber widget driven by its step buttons.
     page: 'elementary-topos-theory.html',
     interact: [{ widget: 'w-omega-scrub', click: 'button >> nth=2' }],
@@ -1341,6 +1366,7 @@ const PHONE_PAGES = [
   { page: 'feedback-control.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-poles', 'p1'], ['w-gains', 'K'], ['w-reach', 'B'], ['w-hidden', 'b']], 'w-poles') },
   { page: 'percolation.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-crossing', 'p']], 'w-crossing') },
   { page: 'online-learning.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-game', 'p']], 'w-game') },
+  { page: 'compressed-sensing.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-ball', 'turn'], ['w-frame', 'a'], ['w-soft', 'b']], 'w-ball') },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.
   { page: 'complex-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['mobdrag-svg', 'ct-svg']) },

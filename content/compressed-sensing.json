@@ -1,0 +1,352 @@
+{
+  "topic": "compressed-sensing",
+  "title": "Compressed Sensing",
+  "hero": "<section class=\"hero\">\n  <h1>Compressed sensing: more unknowns than equations</h1>\n  <p class=\"sub\">With fewer equations than unknowns, a linear system has many solutions. But if we know that most unknowns are $0$, the right one can often be found, although nobody tells us where the zeros are. This page shows why a norm with corners finds it, which measurements are good, and why chance makes better ones than care.</p>\n</section>",
+  "sections": [
+    {
+      "id": "sparse",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"sparse\">\n<h2>1. Few unknowns, but which?</h2>\n<p>Seven coins look the same, and one of them is fake: its weight differs from the normal weight by an unknown amount. Your scale shows the total weight of the coins you put on it. You could weigh each coin alone, $7$ times. Can you find the fake coin, and how much it is off, with only $3$ weighings?</p>\n<p>Subtract the normal weights. What remains is a vector $x$ of $7$ errors, of which only one is not $0$. Each weighing gives the sum of some of the entries of $x$. The three sums together are $b=Ax$, where $A$ is a table with $3$ rows and $7$ columns.</p>\n<p>Here is the general form. We know a matrix $A$ with $m$ rows and $n$ columns and the vector $b=Ax$, and we look for $x$. If $m\\lt n$, the equation $Az=b$ has many solutions, so $b$ alone does not determine $x$. But we know one thing more: most entries of $x$ are $0$. Call $x$ <strong>$k$-sparse</strong> if at most $k$ of its entries are different from $0$. Their places are not known.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "sparse-cells",
+          "params": {
+            "widgetId": "w-weigh",
+            "mode": "weigh",
+            "title": "Seven coins, three weighings",
+            "hint": "click a cell to put a coin on the scale in that weighing or to take it off; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>What must a matrix satisfy, so that no two $k$-sparse vectors give the same data?</p>\n<div class=\"note\"><strong>When sparse solutions are unique.</strong> Let $2k\\le n$. The data $Ax$ determine every $k$-sparse $x$ among all $k$-sparse vectors exactly when every $2k$ columns of $A$ are linearly independent. This needs $m\\ge2k$.</div>\n<p><em>Proof.</em> If $x\\ne x'$ are $k$-sparse and $Ax=Ax'$, then $h=x-x'$ is not $0$, has at most $2k$ entries different from $0$, and $Ah=0$. So at most $2k$ columns are dependent. Conversely, if some $2k$ columns are dependent, there is such an $h$. Give $k$ of its $2k$ places to $x$ and the others, with the opposite sign, to $x'$. Then $Ax=Ax'$. $\\ \\blacksquare$</p>\n<p>And $m=2k$ is enough for some matrices. Take $n$ different positive numbers $t_1,\\dots,t_n$ and let the $i$-th row be $t_1^{i-1},\\dots,t_n^{i-1}$. Any $2k$ columns form a Vandermonde matrix, whose determinant is not $0$.</p>\n<p>So the answer is hidden in very few numbers. But how do we find it? We could try every set of $k$ places. For $n=100$ and $k=5$ there are $75{,}287{,}520$ sets. In general, to find the sparsest solution of $Az=b$ is NP-hard, as Natarajan showed in 1995. We need a better idea, or a better matrix. This page needs both.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "cs-sparse",
+          "html": "<div class=\"quiz\" data-concept=\"cs-sparse\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "l1",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"l1\">\n<h2>2. A ball with corners</h2>\n<p>Among all solutions of $Az=b$, which one should we take? A usual choice is the shortest one, with the least $\\|z\\|_2=\\sqrt{\\sum z_i^2}$. There is a formula for it, but it is hardly ever sparse. Let us see what happens if we measure the size in another way:</p>\n<p style=\"text-align:center\">$\\|z\\|_p=\\Big(\\sum_i|z_i|^p\\Big)^{1/p},\\qquad\\text{in particular}\\qquad\\|z\\|_1=\\sum_i|z_i|.$</p>\n<p>In the figure there are two unknowns and one equation, so the solutions form a line. The violet curve is the set of all points of equal size. It is as large as it must be to touch the line.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "sparse-charts",
+          "params": {
+            "widgetId": "w-ball",
+            "mode": "ball",
+            "title": "Blow up a ball until it touches a line",
+            "hint": "drag the yellow point to turn the line; change p; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>The ball of the $\\ell^1$ norm has corners, and the corners are on the axes, where coordinates are $0$. In $n$ dimensions it has $2n$ corners, and its edges and faces consist of vectors with some coordinates equal to $0$. A plane of solutions that touches the ball usually touches it there.</p>\n<div class=\"note\"><strong>Basis pursuit.</strong> Take the $z$ with the least $\\|z\\|_1$ among all $z$ with $Az=b$.</div>\n<p>Chen, Donoho and Saunders gave the method this name in 1998. It can be computed for large $n$. Write $z=u-v$ with $u,v\\ge0$ and make the sum of all entries of $u$ and $v$ as small as possible. This is a linear program.</p>\n<p>Why is the solution sparse? Suppose $z$ is the <em>only</em> solution of least $\\ell^1$ norm. Then the columns of $A$ at the places where $z_i\\ne0$ are independent. Otherwise there is an $h\\ne0$ with $Ah=0$ that lives on those places only. For small $s$, $\\|z+sh\\|_1$ changes in proportion to $s$. So in one of the two directions it does not grow, and $z$ was not the only solution of least norm. Hence $z$ has at most $m$ entries different from $0$.</p>\n<p>So we get a sparse vector. But is it the vector $x$ we started with? That depends on $A$.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "cs-l1",
+          "html": "<div class=\"quiz\" data-concept=\"cs-l1\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "null-space",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"null-space\">\n<h2>3. What the kernel must not contain</h2>\n<p>Two solutions of $Az=b$ differ by a vector $h$ in the <a href=\"./linear-algebra.html#kernel\">kernel</a> of $A$, that is, $Ah=0$. So the question is whether $\\|x+h\\|_1$ can be as small as $\\|x\\|_1$. For a set $S$ of places, let $h_S$ be $h$ with all entries outside $S$ replaced by $0$, and let $S^c$ be the set of the other places.</p>\n<div class=\"note\"><strong>Null space property.</strong> Every $k$-sparse $x$ is the only solution of least $\\ell^1$ norm of $Az=Ax$ exactly when\n$$\\|h_S\\|_1\\lt \\|h_{S^c}\\|_1$$\nfor every $h\\ne0$ with $Ah=0$ and every set $S$ of $k$ places.</div>\n<p>In words: no $k$ entries of a kernel vector weigh as much as all the others together. It is enough to look at the $k$ largest ones. In the figure, $A$ has five columns, and its kernel consists of the multiples of one vector $h$. You choose the sizes of its entries. The signs do not matter.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "sparse-cells",
+          "params": {
+            "widgetId": "w-kernel",
+            "mode": "kernel",
+            "title": "Shape the kernel",
+            "hint": "click a bar to make the entry larger, after 5 it starts again at 0; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>Now the proof. In the pictures $S$ consists of the first two places. The first step is given. Choose the next four yourself.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "proof-scrubber",
+          "params": {
+            "widgetId": "w-nullproof",
+            "title": "Why the kernel decides",
+            "hint": "step through; in steps 2 to 5, choose each move before it is shown",
+            "viewBox": "16 2 300 172",
+            "steps": [
+              {
+                "title": "Take a rival",
+                "body": "Let $x$ be zero outside $S$, and let $z\\ne x$ be another solution. Then $z=x+h$ with $Ah=0$ and $h\\ne0$. We want $\\|x+h\\|_1>\\|x\\|_1$.",
+                "svgInner": "<rect x=\"26\" y=\"22\" width=\"112\" height=\"124\" rx=\"6\" fill=\"var(--tint-neutral)\"/><text x=\"36\" y=\"38\" font-size=\"14\" font-style=\"italic\">S</text><line x1=\"26\" y1=\"88\" x2=\"306\" y2=\"88\" stroke=\"var(--mute)\" stroke-width=\"1.2\"/><rect x=\"150\" y=\"8\" width=\"11\" height=\"11\" fill=\"var(--yellow)\"/><text x=\"165\" y=\"18\" font-size=\"13\" font-style=\"italic\">x</text><rect x=\"202\" y=\"8\" width=\"11\" height=\"11\" fill=\"var(--blue)\"/><text x=\"217\" y=\"18\" font-size=\"13\" font-style=\"italic\">h</text><rect x=\"34\" y=\"43\" width=\"13\" height=\"45\" fill=\"var(--yellow)\"/><rect x=\"90\" y=\"88\" width=\"13\" height=\"30\" fill=\"var(--yellow)\"/><rect x=\"49\" y=\"88\" width=\"13\" height=\"15\" fill=\"var(--blue)\"/><rect x=\"105\" y=\"73\" width=\"13\" height=\"15\" fill=\"var(--blue)\"/><rect x=\"161\" y=\"65.5\" width=\"13\" height=\"22.5\" fill=\"var(--blue)\"/><rect x=\"217\" y=\"88\" width=\"13\" height=\"15\" fill=\"var(--blue)\"/><rect x=\"273\" y=\"80.5\" width=\"13\" height=\"7.5\" fill=\"var(--blue)\"/><text x=\"166\" y=\"166\" font-size=\"13\" text-anchor=\"middle\">x lives on S, h may live everywhere</text>"
+              },
+              {
+                "title": "Look outside S",
+                "body": "Outside $S$ we have $x_i=0$, so the rival has the entries $h_i$ there. They cost $\\|h_{S^c}\\|_1$.",
+                "svgInner": "<rect x=\"26\" y=\"22\" width=\"112\" height=\"124\" rx=\"6\" fill=\"var(--tint-neutral)\"/><text x=\"36\" y=\"38\" font-size=\"14\" font-style=\"italic\">S</text><line x1=\"26\" y1=\"88\" x2=\"306\" y2=\"88\" stroke=\"var(--mute)\" stroke-width=\"1.2\"/><rect x=\"150\" y=\"8\" width=\"11\" height=\"11\" fill=\"var(--yellow)\"/><text x=\"165\" y=\"18\" font-size=\"13\" font-style=\"italic\">x</text><rect x=\"202\" y=\"8\" width=\"11\" height=\"11\" fill=\"var(--green)\"/><text x=\"217\" y=\"18\" font-size=\"13\" font-style=\"italic\">x+h</text><rect x=\"34\" y=\"43\" width=\"13\" height=\"45\" fill=\"var(--yellow)\"/><rect x=\"90\" y=\"88\" width=\"13\" height=\"30\" fill=\"var(--yellow)\"/><rect x=\"49\" y=\"58\" width=\"13\" height=\"30\" fill=\"var(--green)\"/><rect x=\"105\" y=\"88\" width=\"13\" height=\"15\" fill=\"var(--green)\"/><rect x=\"161\" y=\"65.5\" width=\"13\" height=\"22.5\" fill=\"var(--green)\"/><rect x=\"217\" y=\"88\" width=\"13\" height=\"15\" fill=\"var(--green)\"/><rect x=\"273\" y=\"80.5\" width=\"13\" height=\"7.5\" fill=\"var(--green)\"/><text x=\"166\" y=\"166\" font-size=\"13\" text-anchor=\"middle\">outside S the rival pays for all of h</text>",
+                "ask": {
+                  "prompt": "How much do the places outside $S$ contribute to $\\|x+h\\|_1$?",
+                  "options": [
+                    "nothing",
+                    "at most $\\|x\\|_1$",
+                    "exactly $\\|h_{S^c}\\|_1$"
+                  ],
+                  "answer": 2,
+                  "why": "$|x_i+h_i|=|h_i|$, because $x_i=0$ there."
+                }
+              },
+              {
+                "title": "Look inside S",
+                "body": "$|x_i+h_i|\\ge|x_i|-|h_i|$. So on $S$ the rival can save at most $\\|h_S\\|_1$ compared with $x$.",
+                "svgInner": "<rect x=\"26\" y=\"22\" width=\"112\" height=\"124\" rx=\"6\" fill=\"var(--tint-neutral)\"/><text x=\"36\" y=\"38\" font-size=\"14\" font-style=\"italic\">S</text><line x1=\"26\" y1=\"88\" x2=\"306\" y2=\"88\" stroke=\"var(--mute)\" stroke-width=\"1.2\"/><rect x=\"150\" y=\"8\" width=\"11\" height=\"11\" fill=\"var(--yellow)\"/><text x=\"165\" y=\"18\" font-size=\"13\" font-style=\"italic\">x</text><rect x=\"202\" y=\"8\" width=\"11\" height=\"11\" fill=\"var(--blue)\"/><text x=\"217\" y=\"18\" font-size=\"13\" font-style=\"italic\">h</text><rect x=\"254\" y=\"8\" width=\"11\" height=\"11\" fill=\"var(--green)\"/><text x=\"269\" y=\"18\" font-size=\"13\" font-style=\"italic\">x+h</text><rect x=\"34\" y=\"43\" width=\"13\" height=\"45\" fill=\"var(--yellow)\"/><rect x=\"90\" y=\"88\" width=\"13\" height=\"30\" fill=\"var(--yellow)\"/><rect x=\"48\" y=\"88\" width=\"13\" height=\"15\" fill=\"var(--blue)\"/><rect x=\"104\" y=\"73\" width=\"13\" height=\"15\" fill=\"var(--blue)\"/><rect x=\"160\" y=\"65.5\" width=\"13\" height=\"22.5\" fill=\"var(--blue)\"/><rect x=\"216\" y=\"88\" width=\"13\" height=\"15\" fill=\"var(--blue)\"/><rect x=\"272\" y=\"80.5\" width=\"13\" height=\"7.5\" fill=\"var(--blue)\"/><rect x=\"62\" y=\"58\" width=\"13\" height=\"30\" fill=\"var(--green)\"/><rect x=\"118\" y=\"88\" width=\"13\" height=\"15\" fill=\"var(--green)\"/><rect x=\"174\" y=\"65.5\" width=\"13\" height=\"22.5\" fill=\"var(--green)\"/><rect x=\"230\" y=\"88\" width=\"13\" height=\"15\" fill=\"var(--green)\"/><rect x=\"286\" y=\"80.5\" width=\"13\" height=\"7.5\" fill=\"var(--green)\"/><text x=\"166\" y=\"166\" font-size=\"13\" text-anchor=\"middle\">inside S, h can cancel a part of x</text>",
+                "ask": {
+                  "prompt": "Inside $S$ the rival may be smaller than $x$. By how much at most, summed over $S$?",
+                  "options": [
+                    "by $\\|h_S\\|_1$",
+                    "by $\\|x\\|_1-\\|h_S\\|_1$",
+                    "by $\\|h_{S^c}\\|_1$"
+                  ],
+                  "answer": 0,
+                  "why": "The best that $h_i$ can do is to have the opposite sign of $x_i$ and to take away $|h_i|$."
+                }
+              },
+              {
+                "title": "Compare",
+                "body": "$\\|x+h\\|_1\\ge\\|x\\|_1-\\|h_S\\|_1+\\|h_{S^c}\\|_1>\\|x\\|_1$. So every rival is larger, and $x$ is the only solution of least norm.",
+                "svgInner": "<rect x=\"26\" y=\"22\" width=\"112\" height=\"124\" rx=\"6\" fill=\"var(--tint-neutral)\"/><text x=\"36\" y=\"38\" font-size=\"14\" font-style=\"italic\">S</text><line x1=\"26\" y1=\"88\" x2=\"306\" y2=\"88\" stroke=\"var(--mute)\" stroke-width=\"1.2\"/><rect x=\"150\" y=\"8\" width=\"11\" height=\"11\" fill=\"var(--yellow)\"/><text x=\"165\" y=\"18\" font-size=\"13\" font-style=\"italic\">x</text><rect x=\"202\" y=\"8\" width=\"11\" height=\"11\" fill=\"var(--green)\"/><text x=\"217\" y=\"18\" font-size=\"13\" font-style=\"italic\">x+h</text><rect x=\"34\" y=\"43\" width=\"13\" height=\"45\" fill=\"var(--yellow)\"/><rect x=\"90\" y=\"88\" width=\"13\" height=\"30\" fill=\"var(--yellow)\"/><rect x=\"49\" y=\"58\" width=\"13\" height=\"30\" fill=\"var(--green)\"/><rect x=\"105\" y=\"88\" width=\"13\" height=\"15\" fill=\"var(--green)\"/><rect x=\"161\" y=\"65.5\" width=\"13\" height=\"22.5\" fill=\"var(--green)\"/><rect x=\"217\" y=\"88\" width=\"13\" height=\"15\" fill=\"var(--green)\"/><rect x=\"273\" y=\"80.5\" width=\"13\" height=\"7.5\" fill=\"var(--green)\"/><text x=\"166\" y=\"166\" font-size=\"13\" text-anchor=\"middle\">here 5 for x, 6 for x + h</text>",
+                "ask": {
+                  "prompt": "Put the two together. When is $\\|x+h\\|_1>\\|x\\|_1$ certain, whatever $x$ is on $S$?",
+                  "options": [
+                    "if $\\|h_S\\|_1>\\|h_{S^c}\\|_1$",
+                    "if $\\|h_S\\|_1\\lt \\|h_{S^c}\\|_1$",
+                    "if $\\|h\\|_1\\lt \\|x\\|_1$"
+                  ],
+                  "answer": 1,
+                  "why": "The rival saves at most $\\|h_S\\|_1$ and pays $\\|h_{S^c}\\|_1$."
+                }
+              },
+              {
+                "title": "The condition is needed",
+                "body": "Since $Ah_S+Ah_{S^c}=0$, the vectors $-h_S$ and $h_{S^c}$ give the same data. If $\\|h_S\\|_1\\ge\\|h_{S^c}\\|_1$, then $x=-h_S$ is not the only solution of least norm. $\\ \\blacksquare$",
+                "svgInner": "<rect x=\"26\" y=\"22\" width=\"112\" height=\"124\" rx=\"6\" fill=\"var(--tint-neutral)\"/><text x=\"36\" y=\"38\" font-size=\"14\" font-style=\"italic\">S</text><line x1=\"26\" y1=\"88\" x2=\"306\" y2=\"88\" stroke=\"var(--mute)\" stroke-width=\"1.2\"/><rect x=\"150\" y=\"8\" width=\"11\" height=\"11\" fill=\"var(--yellow)\"/><text x=\"165\" y=\"18\" font-size=\"13\" font-style=\"italic\">−h on S</text><rect x=\"222\" y=\"8\" width=\"11\" height=\"11\" fill=\"var(--green)\"/><text x=\"237\" y=\"18\" font-size=\"13\" font-style=\"italic\">h outside</text><rect x=\"41\" y=\"88\" width=\"13\" height=\"45\" fill=\"var(--yellow)\"/><rect x=\"97\" y=\"58\" width=\"13\" height=\"30\" fill=\"var(--yellow)\"/><rect x=\"153\" y=\"73\" width=\"13\" height=\"15\" fill=\"var(--green)\"/><rect x=\"209\" y=\"88\" width=\"13\" height=\"15\" fill=\"var(--green)\"/><rect x=\"265\" y=\"73\" width=\"13\" height=\"15\" fill=\"var(--green)\"/><text x=\"166\" y=\"166\" font-size=\"13\" text-anchor=\"middle\">same data, sizes 5 and 3</text>",
+                "ask": {
+                  "prompt": "Now suppose $\\|h_S\\|_1\\ge\\|h_{S^c}\\|_1$ for some $h\\ne0$ in the kernel. Which $x$ on $S$ is not recovered?",
+                  "options": [
+                    "$x=h$",
+                    "$x=0$",
+                    "$x=-h_S$"
+                  ],
+                  "answer": 2,
+                  "why": "$x=h$ need not be zero outside $S$, and $x=0$ is always recovered. Which other vector gives the same data as $-h_S$?"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-nullproof"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The property settles the question for small examples. For a large matrix it is of little direct use: the kernel contains infinitely many vectors, there are very many sets $S$, and to decide whether the property holds is NP-hard in general. The next sections give conditions that are easier to check, or that hold for nearly all matrices.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "cs-null-space",
+          "html": "<div class=\"quiz\" data-concept=\"cs-null-space\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "coherence",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"coherence\">\n<h2>4. Columns that point in different directions</h2>\n<p>Let all columns $a_1,\\dots,a_n$ of $A$ have length $1$. If two of them are nearly parallel, the data can hardly tell which of the two was used. The <strong>coherence</strong> of $A$ measures the worst pair:</p>\n<p style=\"text-align:center\">$\\mu=\\max_{i\\ne j}|a_i\\cdot a_j|.$</p>\n<p>It can be computed from $A$ in a moment. A small coherence is good. How small can it be if the columns are three vectors in the plane?</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "sparse-charts",
+          "params": {
+            "widgetId": "w-frame",
+            "mode": "frame",
+            "title": "Three vectors in the plane",
+            "hint": "drag the points a, b and c around the circle; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"note\"><strong>Small coherence is enough.</strong> If $\\ k\\lt \\dfrac12\\left(1+\\dfrac1\\mu\\right)$, every $k$-sparse $x$ is the only solution of least $\\ell^1$ norm of $Az=Ax$.</div>\n<p><em>Proof.</em> Let $Ah=0$ and $h\\ne0$, that is, $\\sum_jh_ja_j=0$. Take the inner product with $a_i$. Since $a_i\\cdot a_i=1$, we get $h_i=-\\sum_{j\\ne i}h_j\\,(a_i\\cdot a_j)$, and so</p>\n<p style=\"text-align:center\">$|h_i|\\le\\mu\\,\\big(\\|h\\|_1-|h_i|\\big),\\qquad\\text{that is,}\\qquad|h_i|\\le\\dfrac{\\mu}{1+\\mu}\\,\\|h\\|_1.$</p>\n<p>No entry of a kernel vector is large compared with the whole. Add this over a set $S$ of $k$ places: $\\|h_S\\|_1\\le\\frac{k\\mu}{1+\\mu}\\|h\\|_1$. By the assumption the factor is less than $\\frac12$. So $S$ has less than half of the total weight, and this is the null space property. $\\ \\blacksquare$</p>\n<h3>The limit of this argument</h3>\n<p>If there are more columns than rows, the columns cannot all be at right angles. The <strong>Welch bound</strong> says how close to it they can be:</p>\n<p style=\"text-align:center\">$\\mu\\ge\\sqrt{\\dfrac{n-m}{m\\,(n-1)}}.$</p>\n<p>For $n=3$ and $m=2$ this is $\\frac12$, as you found. If $n\\ge2m$, it gives $\\mu\\ge\\frac1{\\sqrt{2m}}$. Then the theorem covers only $k\\lt \\frac12(1+\\sqrt{2m})$. With $m=200$ measurements this is $k\\le10$. To be sure of $k$ entries in this way we need about $2k^2$ measurements. Section 1 asked for $2k$. Is the square really necessary?</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "cs-coherence",
+          "html": "<div class=\"quiz\" data-concept=\"cs-coherence\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "rip",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"rip\">\n<h2>5. Choose the matrix at random</h2>\n<p>Coherence looks at two columns at a time. It is better to look at $2k$ columns together and to ask that they are nearly at right angles <em>as a group</em>: the matrix should hardly change the length of a sparse vector.</p>\n<div class=\"note\"><strong>Restricted isometry.</strong> Let $\\delta_k$ be the smallest number with\n$$(1-\\delta_k)\\|x\\|_2^2\\le\\|Ax\\|_2^2\\le(1+\\delta_k)\\|x\\|_2^2\\qquad\\text{for all }k\\text{-sparse }x.$$</div>\n<p>If $\\delta_{2k}<1$, no $2k$-sparse vector except $0$ is in the kernel, so $k$-sparse solutions are unique by section 1. A little more gives the $\\ell^1$ method as well.</p>\n<div class=\"note\"><strong>Candès, 2008.</strong> If $\\delta_{2k}\\lt \\sqrt2-1$, every $k$-sparse $x$ is the only solution of least $\\ell^1$ norm of $Az=Ax$. Cai and Zhang showed in 2014 that $\\delta_{2k}\\lt \\frac1{\\sqrt2}$ is enough, and that this number cannot be made larger.</div>\n<p>Which matrices have a small $\\delta_{2k}$? Nobody knows how to write down good ones with $m$ close to the best possible. But it is easy to find them by chance.</p>\n<div class=\"note\"><strong>Random matrices.</strong> Let the entries of $A$ be independent and normal with mean $0$ and variance $\\frac1m$. For every $\\delta$ in $(0,1)$ there are constants $C,c>0$ such that\n$$m\\ge C\\,k\\ln\\frac{en}k\\quad\\text{implies}\\quad\\delta_k\\le\\delta\\ \\text{ with probability at least }1-2e^{-cm}.$$</div>\n<p><em>Idea of the proof.</em> There are three steps.</p>\n<ul>\n<li><em>One vector.</em> For a fixed $x$, $\\|Ax\\|_2^2$ has mean $\\|x\\|_2^2$. A relative error of more than $\\varepsilon$ has probability at most $2e^{-m(\\varepsilon^2/4-\\varepsilon^3/6)}$. This is the inequality behind the <a href=\"./high-dimensional-geometry.html#jl\">Johnson–Lindenstrauss lemma</a>.</li>\n<li><em>One set of $k$ places.</em> The vectors of length $1$ on it form a sphere. It has $9^k$ points or fewer such that every other point is within distance $\\frac14$ of one of them. If the error is small at these points, it is at most twice as large on the whole sphere.</li>\n<li><em>All sets.</em> There are $\\binom nk\\le\\left(\\frac{en}k\\right)^k$ of them.</li>\n</ul>\n<p>So the probability of a failure is at most $2\\left(\\frac{9en}k\\right)^ke^{-c'm}$, where $c'$ depends on $\\delta$. It is tiny as soon as $m$ is a large enough multiple of $k\\ln\\frac{en}k$. $\\ \\blacksquare$</p>\n<p>The square has gone. For fixed $k$ the number of measurements grows only like $\\ln n$. And this cannot be improved: if the $\\ell^1$ method recovers all $k$-sparse vectors and $k\\ge2$, the matrix has at least a constant times $k\\ln\\frac{en}k$ rows. Compared with the $2k$ of section 1, the logarithm is the price of this method. It also buys safety against errors, as section 8 will show.</p>\n<p>There is one weak point. For a given matrix we cannot check $\\delta_{2k}$ in practice. We know only that a random one is very probably good.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "cs-rip",
+          "html": "<div class=\"quiz\" data-concept=\"cs-rip\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "phase",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"phase\">\n<h2>6. A sharp change</h2>\n<p>The constant $C$ of the last section is not small, and the theorem speaks of all $k$-sparse vectors at once. What happens in practice, for one vector? For the figure we took $n=40$ and, for each $k$ and $m$, $400$ random vectors with $k$ entries different from $0$, each with a new random matrix. All entries were normal. The curve shows how often the solution of least $\\ell^1$ norm was the right one.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "sparse-charts",
+          "params": {
+            "widgetId": "w-phase",
+            "mode": "phase",
+            "title": "How many measurements does it take?",
+            "hint": "drag the yellow point m; change k; grey curves are for k = 1, 4, 8 and 12; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>With few measurements the method nearly always fails, with many it nearly always works, and the change happens in a narrow range. For larger $n$ this range is narrower still, compared with $n$. Donoho and Tanner found the place of the change by counting the faces of random polytopes. In 2014 Amelunxen, Lotz, McCoy and Tropp gave a general reason.</p>\n<p>Think of all directions in which one can move from $x$ without making the $\\ell^1$ norm larger. They form a cone. The method fails exactly when the kernel of $A$ contains one of these directions. For a random $A$ the kernel is a random subspace of dimension $n-m$. Will a random subspace meet a cone? That depends on how large the cone is, and one number $d$ measures this, its <em>statistical dimension</em>. For a subspace it is the usual dimension.</p>\n<div class=\"note\"><strong>Phase transition.</strong> Let the entries of $A$ be independent and standard normal, and let $d$ be the statistical dimension of the cone at $x$. For $0\\lt \\eta<1$ put $a=\\sqrt{8\\ln\\frac4\\eta}$. The $\\ell^1$ method recovers $x$ with probability at least $1-\\eta$ if $m\\ge d+a\\sqrt n$, and with probability at most $\\eta$ if $m\\le d-a\\sqrt n$.</div>\n<p>For large $n$ the ratio $\\frac dn$ depends only on $\\frac kn$. Here are some values.</p>\n<table class=\"plain\">\n<thead><tr><th>$k/n$: entries different from $0$</th><th>$1\\%$</th><th>$5\\%$</th><th>$10\\%$</th><th>$20\\%$</th><th>$50\\%$</th></tr></thead>\n<tbody><tr><td>$d/n$: measurements at the change</td><td>$6\\%$</td><td>$20\\%$</td><td>$33\\%$</td><td>$51\\%$</td><td>$83\\%$</td></tr></tbody>\n</table>\n<p>A useful estimate for all $k$ and $n$ is $d\\le2k\\ln\\frac nk+\\frac54k$. So the logarithm of section 5 is here too, now with a small constant.</p>\n<p>In the simulation the theorem itself says little, because $\\sqrt n$ is not small compared with $n=40$. But the place is right. For $k=8$ the exact value of $d$ is about $20.4$, and at $m=20$ the method worked in $214$ of $400$ trials.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "cs-phase",
+          "html": "<div class=\"quiz\" data-concept=\"cs-phase\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "fourier",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"fourier\">\n<h2>7. Measuring frequencies</h2>\n<p>In magnetic resonance imaging one cannot choose any matrix one likes. The machine measures the Fourier transform of the picture, a few frequencies at a time, and this is slow. For a signal $x_0,\\dots,x_{N-1}$ the measurement at the frequency $\\omega$ is</p>\n<p style=\"text-align:center\">$\\hat x(\\omega)=\\sum_{t=0}^{N-1}x_t\\,e^{-2\\pi i\\omega t/N}.$</p>\n<p>If $x$ is sparse, a part of the frequencies should do. Which part? Start with a single spike of unknown height at an unknown place, and $N=12$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "sparse-cells",
+          "params": {
+            "widgetId": "w-freq",
+            "mode": "freq",
+            "title": "Which frequencies find the spike?",
+            "hint": "click a frequency to measure it or not; places of the same colour give the same data; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>For $k$ spikes, any $2k$ neighbouring frequencies are enough in theory. The reason is that of section 1: any $2k$ columns form a Vandermonde matrix with different nodes, up to a nonzero factor in each column. But if two spikes are close together, small errors in the data then spoil the result.</p>\n<h3>A regular signal is dangerous</h3>\n<p>Now let $N=L^2$, and let $x$ be the comb with $x_t=1$ if $t$ is a multiple of $L$, and $0$ otherwise. It has $L$ spikes. Its Fourier transform is again a comb: $\\hat x(\\omega)=L$ if $\\omega$ is a multiple of $L$, and $0$ otherwise. So if you measure exactly the other $N-L$ frequencies, nearly all of them, you see only zeros. No method can tell this $x$ from $0$.</p>\n<p>The comb is the extreme case of an uncertainty principle.</p>\n<div class=\"note\"><strong>Donoho and Stark, 1989.</strong> If $x\\ne0$, let $x$ have $T$ entries different from $0$, and $\\hat x$ have $W$. Then $\\ T\\cdot W\\ge N$.</div>\n<p><em>Proof.</em> Let $M$ be the largest $|x_t|$. Every $|\\hat x(\\omega)|$ is at most $T M$. By the inversion formula $x_t=\\frac1N\\sum_\\omega\\hat x(\\omega)e^{2\\pi i\\omega t/N}$, so $M\\le\\frac1N\\,W\\,TM$. Divide by $M$. $\\ \\blacksquare$</p>\n<h3>Chance helps again</h3>\n<p>The bad set of frequencies fits the comb. If the set is chosen at random after the signal, it hardly ever fits.</p>\n<div class=\"note\"><strong>Candès, Romberg and Tao, 2006.</strong> Let $x$ be $k$-sparse, and measure a random set of $m$ frequencies. If $m\\ge C\\,k\\ln N$, then $x$ is the only solution of least $\\ell^1$ norm, with probability at least $1-\\frac1N$. Here $C$ is a constant.</div>\n<p>A picture of an organ is not sparse as it stands, since most of its points are not black. But its <a href=\"./wavelets.html#dwt\">wavelet coefficients</a> are nearly so. If $x=\\Psi c$ with $c$ sparse, one looks for $c$ and uses the matrix $A\\Psi$ in place of $A$. In 2007 Lustig, Donoho and Pauly used this to shorten the time in the scanner.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "cs-fourier",
+          "html": "<div class=\"quiz\" data-concept=\"cs-fourier\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "noise",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"noise\">\n<h2>8. Real data</h2>\n<p>Real data have errors, and real signals have many small entries in place of zeros. So let $b=Ax+e$ with $\\|e\\|_2\\le\\varepsilon$. We no longer ask for $Az=b$, but take the $z$ with the least $\\|z\\|_1$ among those with $\\|Az-b\\|_2\\le\\varepsilon$. Let $\\sigma_k(x)$ be the sum of all $|x_i|$ except the $k$ largest.</p>\n<div class=\"note\"><strong>Stable recovery (Candès, 2008).</strong> If $\\delta_{2k}\\lt \\sqrt2-1$, the solution $z$ satisfies\n$$\\|z-x\\|_2\\le C_1\\,\\frac{\\sigma_k(x)}{\\sqrt k}+C_2\\,\\varepsilon,$$\nwhere $C_1$ and $C_2$ depend only on $\\delta_{2k}$.</div>\n<p>If $x$ is $k$-sparse and $\\varepsilon=0$, the right side is $0$, and we are back at section 5. Otherwise the error is not much worse than it must be.</p>\n<h3>The LASSO</h3>\n<p>In practice one often puts both aims into one cost, as Tibshirani proposed in 1996:</p>\n<p style=\"text-align:center\">$\\tfrac12\\|Az-b\\|_2^2+\\lambda\\|z\\|_1\\ \\to\\ \\min.$</p>\n<p>The weight $\\lambda\\ge0$ decides how much a nonzero entry must be worth. Begin with one unknown and $A=1$. On the right you see the cost, on the left the best $z$ for each $b$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "sparse-charts",
+          "params": {
+            "widgetId": "w-soft",
+            "mode": "soft",
+            "title": "What the ℓ¹ norm does to one number",
+            "hint": "drag the yellow point b; change λ; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>The function on the left is called <strong>soft thresholding</strong>:</p>\n<p style=\"text-align:center\">$S_\\lambda(b)=\\begin{cases}b-\\lambda&\\text{if }b>\\lambda,\\\\0&\\text{if }|b|\\le\\lambda,\\\\b+\\lambda&\\text{if }b<-\\lambda.\\end{cases}$</p>\n<p>A squared penalty $\\frac\\lambda2z^2$ in place of $\\lambda|z|$ would give $\\frac b{1+\\lambda}$. That makes everything smaller and nothing $0$.</p>\n<h3>Many unknowns</h3>\n<p>For a general $A$ the unknowns are mixed. But we can take turns: a step against the gradient of the squared term, then a soft threshold in every coordinate.</p>\n<p style=\"text-align:center\">$z\\ \\leftarrow\\ S_{t\\lambda}\\big(z-t\\,A^{\\mathsf T}(Az-b)\\big).$</p>\n<p>This is the <a href=\"./convex-optimization.html#gradient-proximal\">proximal gradient method</a>, here called <strong>ISTA</strong>. Let the step size be $t=1/\\|A\\|^2$, where $\\|A\\|$ is the largest singular value of $A$. After $j$ steps from $z_0$ the cost is at most $\\frac{\\|z_0-z^*\\|_2^2}{2t\\,j}$ above the least cost, which is reached at $z^*$. A small change of the method, <strong>FISTA</strong> by Beck and Teboulle (2009), improves this to $\\frac{2\\|z_0-z^*\\|_2^2}{t\\,(j+1)^2}$.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "cs-noise",
+          "html": "<div class=\"quiz\" data-concept=\"cs-noise\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "beyond",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"beyond\">\n<h2>9. The same idea for matrices</h2>\n<p>A film service knows some ratings: which viewer gave which film how many stars. Most places of the table are empty. Can they be filled in?</p>\n<p>Not without a further assumption. Suppose that taste depends on a few things only, say on $r$ of them. Then the table is, at least nearly, a matrix of <a href=\"./linear-algebra.html#kernel\">rank</a> $r$. A matrix with $n$ rows and $n$ columns has $n^2$ entries, but one of rank $r$ depends on only $r(2n-r)$ numbers. So we look for the matrix of least rank that agrees with the known entries.</p>\n<p>The rank is the number of singular values different from $0$. So it is the matrix form of \"how many entries are different from $0$\", and to make it small is again NP-hard in general. The way out is also the same: use the <em>sum</em> of the singular values, the <strong>nuclear norm</strong> $\\|X\\|_*$.</p>\n<table class=\"plain\">\n<thead><tr><th>vectors</th><th>matrices</th></tr></thead>\n<tbody>\n<tr><td>few entries different from $0$</td><td>small rank</td></tr>\n<tr><td>$\\|z\\|_1$, the sum of the $|z_i|$</td><td>$\\|X\\|_*$, the sum of the singular values</td></tr>\n<tr><td>corners of the ball: $\\pm$ the unit vectors</td><td>extreme points of the ball: matrices $uv^{\\mathsf T}$ with $\\|u\\|_2=\\|v\\|_2=1$</td></tr>\n<tr><td>soft threshold of the entries</td><td>soft threshold of the singular values</td></tr>\n</tbody>\n</table>\n<p>But some matrices of small rank cannot be found. If only one entry of the table is not $0$, its rank is $1$, and we learn nothing until we look at that entry. The singular vectors must be spread over many places.</p>\n<div class=\"note\"><strong>Matrix completion</strong> (Candès and Recht, 2009; in this form Recht, 2011). Let $X$ have $n$ rows, $n$ columns and rank $r$, and let its singular vectors be spread out. If at least $C\\,n\\,r\\,(\\ln n)^2$ entries at random places are known, then $X$ is the only matrix of least nuclear norm that agrees with them, with probability close to $1$ for large $n$. The number $C$ depends on how well the singular vectors are spread.</div>\n<h3>Greedy methods</h3>\n<p>One can also look for the places one by one. <strong>Orthogonal matching pursuit</strong> takes the column that fits the remaining data best, solves the least squares problem on all columns taken so far, subtracts, and repeats. If the columns have length $1$ and $k\\lt \\frac12(1+\\frac1\\mu)$, it finds every $k$-sparse $x$ in at most $k$ steps, as Tropp showed in 2004. This is the condition of section 4.</p>\n<h3>What to remember</h3>\n<p>Three things work together. The signal has few degrees of freedom. The measurements are spread out, most easily by chance, so that no sparse signal is invisible. And a convex problem finds the signal, because its ball has corners in the right places.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "cs-low-rank",
+          "html": "<div class=\"quiz\" data-concept=\"cs-low-rank\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    }
+  ]
+}
