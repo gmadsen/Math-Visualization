@@ -1132,6 +1132,19 @@ const META_PAGES = [
     check: async (page) => {
       const tours = await page.locator('section[id]').count();
       assert(tours >= 10, `tours shows ${tours} tour sections, expected ≥ 10`);
+      // A card opens its tour alone, the bar above it stays in view on scrolling, and "All tours" goes back.
+      await page.locator('.tour-card[data-tour="one-triangle"]').click();
+      const open = () => page.locator('section.tour:visible').evaluateAll((els) => els.map((e) => e.id).join());
+      assert(await open() === 'one-triangle', `the card opened "${await open()}"`);
+      await page.locator('section.tour:visible details summary').click();
+      await page.waitForTimeout(600);
+      const under = await page.evaluate(() => {
+        const r = document.querySelector('#tour-back .back-btn').getBoundingClientRect();
+        return document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.className;
+      });
+      assert(under === 'back-btn', `"All tours" is covered by "${under}"`);
+      await page.locator('#tour-back .back-btn').click();
+      assert(await open() === '', `"All tours" left "${await open()}" open`);
     },
   },
   {
