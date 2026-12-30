@@ -33,7 +33,7 @@ export function witnesses(s) {
   const all = s.goal === 0 ? (a >= 0 || b <= 0 ? [(a + b) / 2] : [])
     : s.goal === 1 ? [...(Math.abs(m) > 1 ? [m] : []), ...(Math.abs(m) < 1 ? [-m] : [])]
       : [-1, 1].map((q) => q * (3 * m) ** -1.5);
-  return all.filter((c) => a < c && c < b);
+  return all.filter((c) => a + 1e-9 < c && c < b - 1e-9); // an end does not count, and rounding must not let it in
 }
 
 /** limit: goals 1 and 2 are about n^k x^n on [0, 1], goal 3 about a box of width 1 and height n^k that starts at n. @param {State} s */
@@ -60,7 +60,7 @@ export const chartOf = (mode, s) => (mode === 'slope'
   ? { x: [-2.5, 2.5], y: [-1.6, 2.8], title: 'the graph of f', every: { x: 1, y: 1 } }
   : boxes(s)
     ? { x: [0, 9], y: [0, 4.5], title: 'f₁ to f₈ in blue, and g above all of them', every: { x: 1, y: 1 } }
-    : { x: [0, 1], y: [0, 4.5], title: 'f₁ to f₈ in blue, and g above all of them', every: { x: 0.25, y: 1 } });
+    : { x: [0, 1.1], y: [0, 4.5], title: 'f₁ to f₈ in blue, and g above all of them', every: { x: 0.25, y: 1 } });
 /** @type {Record<Mode, import('./chart-scene.mjs').FigureMark[]>} */
 export const MARKS = {
   slope: [{ id: 'a', name: 'a', chart: 0 }, { id: 'b', name: 'b', chart: 0 }],
@@ -169,10 +169,10 @@ export function scene(mode, s, w, h, { measure } = {}) {
     mark('a', 'a', 'yellow', 0, [at(s.a)]); mark('b', 'b', 'yellow', 0, [at(s.b)]);
   } else {
     const box = boxes(s);
-    curve('g', 0, box ? range(N - 1).flatMap((q) => { const n = 1 + Math.round(q * (N - 1)); return /** @type {V[]} */ ([[n, n ** s.k], [n + 1, n ** s.k]]); }) : range(300).map((q) => { const x = 1 - (1 - q) ** 2 * 0.999 - 0.001; return /** @type {V} */ ([x, Math.min(20, top(s, x))]); }), 'stroke:var(--yellow);stroke-width:5', false);
+    curve('g', 0, box ? range(N - 1).flatMap((q) => { const n = 1 + Math.round(q * (N - 1)); return /** @type {V[]} */ ([[n, n ** s.k], [n + 1, n ** s.k]]); }) : range(300).map((q) => { const x = 1 - (1 - q) ** 2 * 0.999 - 0.001; return /** @type {V} */ ([x, Math.min(20, top(s, x))]); }), 'stroke:var(--yellow);stroke-width:5');
     for (let n = 1; n <= N; n++) {
       const y = n ** s.k;
-      curve(`f${n}`, 0, box ? [[n, 0], [n, y], [n + 1, y], [n + 1, 0]] : range(100).map((q) => [q, term(s, n, q)]), `stroke:color-mix(in srgb, var(--blue) ${n === 4 ? 100 : 60}%, var(--panel));stroke-width:${n === 4 ? 2.5 : 1.5}`, n === 4);
+      curve(`f${n}`, 0, box ? [[n, 0], [n, y], [n + 1, y], [n + 1, 0]] : range(100).map((q) => [q, term(s, n, q)]), `stroke:color-mix(in srgb, var(--blue) ${n === 4 ? 100 : 60}%, var(--panel));stroke-width:${n === 4 ? 2.5 : 1.5}`);
     }
     mark('n-g', 'g', 'yellow', 0, box ? [[1.5, 1]] : [[0.05, Math.max(top(s, 0.05), 0.05)]], true);
     mark('k', 'f₄', 'blue', 0, [box ? [4, 4 ** s.k] : [1, 4 ** s.k]]);

@@ -65,6 +65,10 @@ test('mean value theorem: a point has the average slope exactly when a fine swee
   }
 });
 
+test('mean value theorem: an end of the interval is never given as a point between', () => {
+  for (const goal of [0, 1, 2]) for (const s of intervals(goal)) for (const c of C.witnesses(s)) assert.ok(Math.min(c - s.a, s.b - c) > 1e-6, `${goal} ${s.a} ${s.b} ${c}`);
+});
+
 test('mean value theorem: where the theorem applies there is a witness, and the goals', () => {
   for (const goal of [0, 1, 2]) for (const s of intervals(goal)) if (!C.corners(s).length) assert.ok(C.witnesses(s).length, `${goal} ${s.a} ${s.b}`);
   const met = (/** @type {number} */ g) => intervals(g).filter((s) => C.GOALS.slope[g].check(s) === true);
@@ -102,6 +106,7 @@ test('charts: labels inside the frame, the same strokes in every state, no start
         ids ||= now; assert.equal(now, ids);
         assert.ok(!sc.strokes.some((x) => /NaN|Infinity/.test(x.d)));
         for (const l of sc.labels) assert.ok(l.cx > 0 && l.cx < w && l.cy > 0 && l.cy < h, `${mode} ${l.id}`);
+        if (mode === 'limit') assert.ok(sc.labels.every((l) => l.ok), `goal ${goal}, k = ${s.k}, ${w} px: a name lies on a curve`);
         assert.ok(C.readoutTeX(mode, s).replace(/\$[^$]*\$/g, 'x').split(' ').length < 45);
       }
     }
