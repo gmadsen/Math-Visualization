@@ -74,7 +74,7 @@
           ],
           "answer": 1,
           "hint": "The diagonal embedding $r\\mapsto\\mathrm{diag}(r,1,\\ldots)$ realizes any $r\\in R^\\times$ as an element of $K_1$; consider how this constrains surjectivity vs. injectivity separately. Which of the four claims correctly characterizes the failure of one of those two properties?",
-          "explain": "The determinant map $\\det\\colon K_1(R)\\to R^\\times$ is split surjective via $r\\mapsto[\\mathrm{diag}(r,1,\\ldots)]$, so $K_1(R)\\cong R^\\times\\oplus SK_1(R)$ where $SK_1(R)$ is the special-linear summand. For fields $SK_1=0$ and the determinant is an iso (Whitehead determinant theorem); for Dedekind domains $SK_1$ vanishes too (Bass-Milnor-Serre); but in general $SK_1$ is nonzero — e.g. $SK_1(\\mathbb{Z}[Q_8])$ is nontrivial for the integral group ring of the order-8 quaternion group (Magurn)."
+          "explain": "The determinant map $\\det\\colon K_1(R)\\to R^\\times$ is split surjective via $r\\mapsto[\\mathrm{diag}(r,1,\\ldots)]$, so $K_1(R)\\cong R^\\times\\oplus SK_1(R)$ where $SK_1(R)$ is the special-linear summand. For fields $SK_1=0$ and the determinant is an iso (Whitehead determinant theorem); for rings of integers of number fields $SK_1$ vanishes too (Bass-Milnor-Serre). In general it can be nonzero: for $R=\\mathbb{R}[x,y]/(x^2+y^2-1)$, the polynomial functions on the circle, $SK_1(R)\\cong\\mathbb{Z}/2$."
         },
         {
           "type": "ordering",
@@ -276,7 +276,7 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The Bass-Quillen theorem (Serre's conjecture for regular Noetherian rings) says: for $R$ a regular Noetherian ring, every finitely generated projective $R[t]$-module is:",
+          "q": "The Bass-Quillen conjecture (Serre's conjecture for regular Noetherian rings) says: for $R$ a regular Noetherian ring, every finitely generated projective $R[t]$-module is:",
           "choices": [
             "Free of finite rank.",
             "Extended from $R$ — i.e. of the form $P\\otimes_R R[t]$ for some f.g. projective $R$-module $P$.",
@@ -284,8 +284,8 @@
             "Trivial: zero unless $R[t]$ has trivial Picard group."
           ],
           "answer": 1,
-          "hint": "Three of the four phrasings are statements specific to a more restricted class — fields, Dedekind, or zero rank — but Bass-Quillen explicitly addresses adding a polynomial variable to a regular ring. The right answer expresses the theorem in functorial language.",
-          "explain": "Bass-Quillen says every f.g. projective $R[t]$-module is extended from $R$: $P_{R[t]} \\cong P_R\\otimes_R R[t]$. Being free is the stronger Serre conjecture (Quillen-Suslin) for $R=k[x_1,\\dots,x_n]$ (a polynomial ring over a field, where extension also forces freeness). A direct sum of invertible ideals is the Dedekind characterization. Triviality is wrong even for $\\mathbb{Z}[t]$, where projectives are free of nonzero rank."
+          "hint": "Three of the four phrasings are statements specific to a more restricted class — fields, Dedekind, or zero rank — but Bass-Quillen explicitly addresses adding a polynomial variable to a regular ring. The right answer expresses the conjecture in functorial language.",
+          "explain": "The conjecture says every f.g. projective $R[t]$-module is extended from $R$ (it is proved when $\\dim R\\le 2$ and in many other cases): $P_{R[t]} \\cong P_R\\otimes_R R[t]$. Being free is the stronger Serre conjecture (Quillen-Suslin) for $R=k[x_1,\\dots,x_n]$ (a polynomial ring over a field, where extension also forces freeness). A direct sum of invertible ideals is the Dedekind characterization. Triviality is wrong even for $\\mathbb{Z}[t]$, where projectives are free of nonzero rank."
         },
         {
           "type": "matching",

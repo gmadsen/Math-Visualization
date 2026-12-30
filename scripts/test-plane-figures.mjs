@@ -11,9 +11,10 @@ import { WIDE, box, div, fmt, layout, mul, narrowHeight, num, record, rich } fro
 import { FIGURES as COMPLEX } from '../js/figures/complex-planes-scene.mjs';
 import { FIGURES as PDE, boxHeat, erfc, slopes, twoHumps } from '../js/figures/pde-planes-scene.mjs';
 import { FIGURES as MANIFOLD, MAPS, around, bumps, eight, flow, legs, onCircle, polar, rank, turns } from '../js/figures/manifold-planes-scene.mjs';
+import { COVER, CURVES, FIGURES as ANALYSIS, LISTED, SWING, TERMS, covers, greedy, keeps, mean, partial, rate, smooth, ROUGH, stage, sums, total, variation } from '../js/figures/analysis-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'complex-planes': COMPLEX, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'complex-planes': COMPLEX, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -73,6 +74,31 @@ test('smooth manifolds: differentials of the maps, a field round the circle, bum
   assert.equal(turns([1, 1, 0, -1, -1, 1]), 2); assert.equal(turns([1, 0, 1, 1, 1, 1]), 0); assert.equal(around([2, -1], 0), 2); assert.equal(around([2, -1], 1), -1); assert.equal(around([2, -1], 2), 2);
   assert.deepEqual(bumps(2, 1), [0, 0, 0]); assert.equal(bumps(3, 1.5)[1], 1);
   assert.ok(Math.hypot(...eight(3.1)) < 0.1 && Math.hypot(...eight(1.5)) > 0.9);
+});
+
+test('real analysis: δ for 1/x, upper and lower sums, partial sums, the swing of a family, averages', () => {
+  const near = (a, b, e = 1e-6) => assert.ok(Math.abs(a - b) < e, `${a} is not ${b}`);
+  // keeps() against the definition, on a fine grid of x.
+  for (const [a, d] of [[1, 0.3], [1, 0.35], [0.5, 0.1], [0.5, 0.15], [0.2, 0.05]]) assert.equal(keeps(a, d, 0.5), Array.from({ length: 1999 }, (_, i) => a - d + (d * (i + 1)) / 1000).every((x) => x > 0 && Math.abs(1 / x - 1 / a) < 0.5));
+  for (const n of [1, 7, 8]) { let U = 0; for (let i = 1; i <= n; i++) U += (i / n) ** 2 / n; near(sums(n).U, U); near(sums(n).U - sums(n).L, 1 / n); }
+  assert.ok(sums(7).U >= 0.4 && sums(8).U < 0.4);
+  for (const [x, N] of [[0.5, 4], [1.2, 3]]) near(Math.abs(partial(x, N) - 1 / (1 + x * x)), x ** (2 * N + 2) / (1 + x * x));
+  for (const f of ['harmonic', 'geometric']) { let s = 0; for (let k = 0; k < 4000; k++) s += TERMS[f][0](k) + TERMS[f][1](k); near(s, f === 'harmonic' ? Math.LN2 : 2 / 3, 1e-3); }
+  assert.ok(SWING.powers(20, 0.03) < 0.5 && SWING.powers(20, 0.04) > 0.5 && [1, 2, 3, 9].every((n) => SWING.waves(n, 0.4) <= 0.4 + 1e-9));
+  near(smooth(ROUGH.jump, 0, 0.3), 0.5, 1e-3); near(smooth(ROUGH.jump, 0.5, 0.5), 1); near(smooth(ROUGH.corner, 0, 0.4), 2 * smooth(ROUGH.corner, 0, 0.2));
+  assert.deepEqual([mean(0, 1), mean(0.5, 0.5), mean(-0.5, 1), mean(-1, 0.5)], [0.5, 1, 0.25, 0]);
+  for (const x of [0, 1, 2.3]) near((total(x + 1e-5) - total(x - 1e-5)) / 2e-5, rate(x));
+});
+
+test('real analysis: points on the two curves, the zigzag, the Cantor set, the covering', () => {
+  for (const [x, y] of CURVES.circle.spots) assert.ok(Math.abs(x * x + y * y - 1) < 1e-9);
+  for (const [x, y] of CURVES.leaf.spots) assert.ok(Math.abs(x ** 3 + y ** 3 - 3 * x * y) < 1e-9 && Math.abs(x) < 2.4 && Math.abs(y) < 2.4);
+  // No partition of the zigzag beats its turns, and none is below the difference of the ends.
+  const P = [0.5, 1, 1.5, 2, 2.5, 3, 3.5], all = P.flatMap((a) => P.flatMap((b) => P.map((c) => [a, b, c]))).filter(([a, b, c]) => a <= b && b <= c).map(variation);
+  assert.equal(Math.max(...all), 5); assert.equal(Math.min(...all), 1); assert.equal(variation([1, 2, 3]), 5);
+  assert.ok(Math.abs(stage(5).reduce((s, [a, b]) => s + b - a, 0) - (2 / 3) ** 5) < 1e-9);
+  assert.equal(new Set(LISTED.map(([p, q]) => p / q)).size, LISTED.length);
+  assert.ok(covers(greedy()) && !covers(['B', 'D', 'E']) && COVER.length === 6);
 });
 
 test('two humps of a wave: no spike where two halves meet, and the far one reaches 0 from t = 3 until t = 4', () => {
