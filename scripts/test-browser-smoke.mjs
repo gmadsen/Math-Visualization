@@ -1406,6 +1406,10 @@ const VIEWPORT = { width: 1280, height: 900 };
 const CONCURRENCY = 4;
 // No page needs a third of this (the slowest take about 30 s in Firefox).
 const PAGE_LIMIT_MS = 120000;
+// A page with more interactions than this is tested in parts, each on a fresh
+// load of the page, so that a long chapter stays within the limit and CI's
+// shards share it out.
+const PART_STEPS = 20;
 const NAV_TIMEOUT_MS = 45000;
 const CHANGE_TIMEOUT_MS = 3000;
 
@@ -1794,6 +1798,38 @@ async function checkMasteryPersisted(page, conceptId) {
     .catch(() => { throw new AssertionFailure(`quiz ${conceptId}: "✓ mastered" badge missing after reload`); });
 }
 
+// Splits a spec whose interactions are many into parts of about PART_STEPS,
+// never dividing one widget's steps (they build on each other). Each part
+// checks the outcomes its own widgets publish and the theme after them; the
+// checks of the page as loaded are in the first part, the quiz in the last.
+function inParts(spec) {
+  const steps = spec.interact || [];
+  if (spec.phone || steps.length <= PART_STEPS) return [spec];
+  const byWidget = Map.groupBy(steps, (s) => s.widget);
+  const target = steps.length / Math.ceil(steps.length / PART_STEPS);
+  const groups = [[]];
+  let done = 0;
+  for (const own of byWidget.values()) {
+    // Start the next part where that leaves this one nearer to its share.
+    const share = target * groups.length;
+    if (groups.at(-1).length && Math.abs(done - share) <= Math.abs(done + own.length - share)) groups.push([]);
+    groups.at(-1).push(...own);
+    done += own.length;
+  }
+  const { interact: _, outcomes, quiz, ...page } = spec;
+  const widgetOf = (o) => o.split(' ')[1].replace(/#.*/, '');
+  const lost = (outcomes || []).filter((o) => !byWidget.has(widgetOf(o)));
+  if (lost.length) throw new Error(`${spec.page}: outcomes of widgets no step drives: ${lost.join('; ')}`);
+  return groups.map((interact, i) => {
+    const own = new Set(interact.map((s) => s.widget));
+    return {
+      ...page, interact, part: [i + 1, groups.length],
+      ...(outcomes && { outcomes: outcomes.filter((o) => own.has(widgetOf(o))) }),
+      ...(quiz && i === groups.length - 1 && { quiz }),
+    };
+  });
+}
+
 async function runPage(browser, origin, spec) {
   const context = await browser.newContext(spec.phone
     ? { viewport: PHONE_VIEWPORT, deviceScaleFactor: 1, isMobile: true, hasTouch: true }
@@ -1817,10 +1853,12 @@ async function runPage(browser, origin, spec) {
       return [...errors, ...external];
     }
     await load(page, `${origin}/${spec.page}`);
-    if (!spec.loadOnly) await commonChecks(page, { topic: isTopic, katex: spec.katex });
-    if (!isTopic && handWritten(spec.page)) await frameChecks(page);
-    if (spec.check) await spec.check(page);
-    failures.push(...await themeChecks(page, 'at load', { restore: !!(spec.interact || spec.quiz), schemes: spec.sampled }));
+    if (!spec.part || spec.part[0] === 1) {
+      if (!spec.loadOnly) await commonChecks(page, { topic: isTopic, katex: spec.katex });
+      if (!isTopic && handWritten(spec.page)) await frameChecks(page);
+      if (spec.check) await spec.check(page);
+      failures.push(...await themeChecks(page, 'at load', { restore: !!(spec.interact || spec.quiz), schemes: spec.sampled }));
+    }
     for (const step of spec.interact || []) {
       try {
         await interact(page, step);
@@ -1880,6 +1918,8 @@ async function main() {
     }
     specs = specs.filter((s) => args.only.includes(name(s)));
   }
+  const pages = new Set(specs.map((s) => s.page)).size;
+  specs = specs.flatMap(inParts);
   if (args.shard) {
     // Dealt out in turn, not cut into runs: the sampled pages, which take
     // longest, come first in the list, and this spreads them evenly.
@@ -1887,10 +1927,10 @@ async function main() {
     const total = specs.length;
     specs = specs.filter((_, i) => i % n === k - 1);
     if (!specs.length) {
-      console.error(`test-browser-smoke: shard ${k}/${n} of ${total} page(s) is empty`);
+      console.error(`test-browser-smoke: shard ${k}/${n} of ${total} page test(s) is empty`);
       process.exit(2);
     }
-    console.log(`test-browser-smoke: shard ${k}/${n}, ${specs.length} of ${total} pages`);
+    console.log(`test-browser-smoke: shard ${k}/${n}, ${specs.length} of ${total} tests of ${pages} pages`);
   }
 
   const t0 = Date.now();
@@ -1927,7 +1967,7 @@ async function main() {
         await Promise.race([browser.close().catch(() => {}), new Promise((r) => setTimeout(r, 10000))]);
         browser = await launch();
       }
-      const label = spec.phone ? `${spec.page} (phone)` : spec.page;
+      const label = spec.phone ? `${spec.page} (phone)` : spec.part ? `${spec.page} (part ${spec.part.join(' of ')})` : spec.page;
       results.set(label, failures);
       const ms = Date.now() - t;
       if (failures.length) {
@@ -1944,10 +1984,10 @@ async function main() {
   const failed = [...results].filter(([, f]) => f.length);
   const secs = ((Date.now() - t0) / 1000).toFixed(1);
   if (failed.length) {
-    console.log(`\ntest-browser-smoke: ${failed.length}/${specs.length} page(s) FAILED in ${secs}s: ${failed.map(([p]) => p).join(', ')}`);
+    console.log(`\ntest-browser-smoke: ${failed.length}/${specs.length} page test(s) FAILED in ${secs}s: ${failed.map(([p]) => p).join(', ')}`);
     process.exit(1);
   }
-  console.log(`\ntest-browser-smoke: all ${specs.length} pages passed in ${secs}s`);
+  console.log(`\ntest-browser-smoke: all ${specs.length} page tests passed in ${secs}s`);
 }
 
 await main();
