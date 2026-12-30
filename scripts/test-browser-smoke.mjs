@@ -178,6 +178,11 @@ const PAGES = [
       { widget: 'w-lines', drag: '#w-lines-board [data-mark=G]', to: '#w-lines-board [data-mark=image]', verify: figureSays('T(x)=2: your G') },
       { widget: 'w-lines', click: '#w-lines-scale', verify: figureSays('T(x)=2: your G') },
       { widget: 'w-lines', drag: '#w-lines-board [data-mark=v]', by: [-57, 0], verify: figureSays('T(x)=∞') },
+      // G at infinity has no dot; the button brings it back. A typed entry keeps its digits.
+      { widget: 'w-lines', click: '#w-lines-ginf', verify: lineFields({ button: 'Guess a number' }) },
+      { widget: 'w-lines', click: '#w-lines-ginf', verify: lineFields({ button: 'Guess ∞', G: true }) },
+      { widget: 'w-lines', type: '#w-lines-b', text: '1/1000', verify: lineFields({ b: '1/1000' }) },
+      { widget: 'w-lines', click: '#w-lines-scale', verify: lineFields({ b: '−0.003' }) },
       { widget: 'w-lines', type: '#w-lines-a', text: '1+i', verify: figureSays('T(z)=') },
       { widget: 'w-lines', click: '#w-lines-reset', verify: figureSays('is your guess', { image: false }) },
       // Order: 2 ends at 1/3 the other way round; the keyboard reaches infinity.
@@ -547,6 +552,15 @@ function figureSays(says, { themes, ...marks } = {}) {
       const problems = await boardLabelProblems(w);
       assert(!problems.length, `labels (${theme}): ${problems.join('; ')}`);
     }
+  };
+}
+// w-lines: what the "Guess ∞" button offers, whether G has a dot, and what the field of b shows.
+function lineFields({ button, G = false, b }) {
+  return async (w) => {
+    const text = await w.locator('#w-lines-ginf').evaluate((el) => { const c = el.cloneNode(true); c.querySelectorAll('.katex-mathml').forEach((m) => m.remove()); return c.textContent; });
+    if (button) assert(text === button, `w-lines: the button says "${text}", not "${button}"`);
+    if (button) assert((await w.locator('#w-lines-board [data-mark=G]').isVisible()) === G, `w-lines: G is ${G ? 'not ' : ''}drawn`);
+    if (b) assert((await w.locator('#w-lines-b').inputValue()) === b, `w-lines: b shows ${await w.locator('#w-lines-b').inputValue()}, not ${b}`);
   };
 }
 // w-rigid: the live figure with both grids drawn and D′ withheld.

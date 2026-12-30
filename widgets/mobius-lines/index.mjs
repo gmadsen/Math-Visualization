@@ -6,7 +6,7 @@
 
 import { escapeHtml } from '../_shared/escape.mjs';
 import { figureWidget, staticPanels } from '../_shared/static-figure.mjs';
-import { plain } from '../../js/figures/complex-text.mjs';
+import { field } from '../../js/figures/complex-text.mjs';
 import { EXAMPLES, LABEL_PX, MARKS, RADIUS, START, TICK_PX, opening, readoutTeX, scene } from '../../js/figures/mobius-lines-scene.mjs';
 
 const W = 760, H = 384;
@@ -24,7 +24,7 @@ export function renderMarkup(params) {
     controls: [
       `<button type="button" id="${id}-check" disabled>Check my guess</button><button type="button" id="${id}-show">Just show me</button><button type="button" id="${id}-ginf">Guess $\\infty$</button>`
         + `<label for="${id}-example">matrix</label><select id="${id}-example">${options(EXAMPLES, START)}</select><button type="button" id="${id}-reset">Reset</button>`,
-      ['a', 'b', 'c', 'd'].map((e, k) => `<label for="${id}-${e}">$${e}$</label><input type="text" id="${id}-${e}" value="${plain(opening(START).m.flat()[k])}" autocomplete="off" spellcheck="false">`).join('')
+      ['a', 'b', 'c', 'd'].map((e, k) => `<label for="${id}-${e}">$${e}$</label><input type="text" id="${id}-${e}" value="${field(opening(START).m.flat()[k])}" autocomplete="off" spellcheck="false">`).join('')
         + `<button type="button" id="${id}-scale">Multiply $M$ by $-3$</button>`
         + `<label for="${id}-view">draw</label><select id="${id}-view"><option value="lines" selected>lines in the real plane</option><option value="chart">points of the complex plane</option></select>`,
     ],
