@@ -142,6 +142,14 @@
     return { goal: goal, order: order, groups: groups };
   }
 
+  // Why `id` is on the route: the later concepts that use it directly, in route
+  // order, each with its sentence ('' where none is written yet).
+  // reason(user, id) -> the sentence. The goal comes last.
+  function uses(id, order, graph, reason) {
+    return order.filter(function (u) { return u !== id && graph.get(u).prereqs.indexOf(id) >= 0; })
+      .map(function (u) { return { id: u, why: reason(u, id) || '' }; });
+  }
+
   // The first concept in route order the reader can study now.
   function nextStep(order, stateOf) {
     for (var i = 0; i < order.length; i++) if (stateOf(order[i]) === 'ready') return order[i];
@@ -219,7 +227,7 @@
   }
 
   global.MVPathwayCore = {
-    closure: closure, route: route, nextStep: nextStep, counts: counts,
+    closure: closure, route: route, uses: uses, nextStep: nextStep, counts: counts,
     chooseOpen: chooseOpen, resolveGoal: resolveGoal, planMarkdown: planMarkdown,
     masteredMarkdown: masteredMarkdown,
   };

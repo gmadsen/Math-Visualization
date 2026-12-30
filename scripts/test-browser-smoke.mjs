@@ -1772,6 +1772,15 @@ async function pathwayCheck(page) {
   await page.locator('.pw-terminus .pw-row').click();
   await page.locator('.pw-terminus .pw-detail:not([hidden])').waitFor({ timeout: 3000 })
     .catch(() => { throw new AssertionFailure("clicking the goal's row did not show its details"); });
+
+  // The route whose steps say what they are for (concepts' `why`): the next
+  // concept's line, and a sentence under every concept the goal needs.
+  await load(page, page.url().replace(/\?.*$/, '') + '?goal=solvability-by-radicals');
+  await terminus.waitFor({ timeout: 8000 });
+  assert(/^Why this step\? For .+: .+/.test(await page.locator('#pw-next-body .pw-next-why').innerText()), 'the next concept does not say why it is on the route');
+  await terminus.click();
+  const whys = await page.locator('.pw-terminus .pw-detail li').evaluateAll((ls) => ls.map((l) => !!l.querySelector('.pw-why')));
+  assert(whys.length > 0 && whys.every(Boolean), `${whys.filter((w) => !w).length} of the goal's ${whys.length} prerequisites do not say what they are for`);
 }
 
 async function pathwayPhoneCheck(page) {

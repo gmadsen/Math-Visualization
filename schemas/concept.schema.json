@@ -54,6 +54,12 @@
           "description": "Concept ids this concept depends on. May cross topic boundaries. Empty array for foundational concepts.",
           "items": { "type": "string", "minLength": 1 }
         },
+        "why": {
+          "type": "object",
+          "description": "Optional: for some of the prereqs, one sentence that says what this concept uses it for (KaTeX allowed). Shown on pathway.html as \"Why this step?\". Keys must be ids in prereqs.",
+          "minProperties": 1,
+          "additionalProperties": { "type": "string", "minLength": 1, "maxLength": 200 }
+        },
         "blurb": {
           "type": "string",
           "minLength": 1,
