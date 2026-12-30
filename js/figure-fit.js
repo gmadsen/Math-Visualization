@@ -198,7 +198,7 @@
 
   function figures(root) {
     return [...root.querySelectorAll('svg')].filter((s) =>
-      !s.parentElement.closest('svg') && !s.closest('button, label, select, .ks-button, .quiz') && s.viewBox && s.viewBox.baseVal && s.viewBox.baseVal.width > 0);
+      !s.parentElement.closest('svg') && !s.closest('.katex, button, label, select, .ks-button, .quiz') && s.viewBox && s.viewBox.baseVal && s.viewBox.baseVal.width > 0);
   }
 
   function fitWithin(root) {

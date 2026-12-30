@@ -1,6 +1,6 @@
 // computability-rec-vs-re-venn widget — bespoke registry entry.
 //
-// Venn-style diagram showing recursive sets as a strict subset of recursively enumerable sets, with clickable example placements (halting, complement, decidable predicates). Bespoke because the labelled regions and example callouts encode the specific recursive-vs-r.e. taxonomy.
+// Two overlapping ellipses, r.e. and co-r.e. The reader places nine decision problems by tapping a region; a wrong tap names the first clause it gets wrong (can a machine confirm the yes-instances? the no-instances?) and lets the reader try again.
 //
 // Exports:
 //   renderMarkup(params) -> <div class="widget"> ... </div>
