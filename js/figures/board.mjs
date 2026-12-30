@@ -101,43 +101,32 @@ export function trackView(board, { w, h, pad, home }, relayout) {
  * gets the pointer's x within the host. Pressed on the handle itself
  * (`handleAt()` is its x), the drag keeps the offset, so a press alone does
  * not move it. `grab()` runs when a drag starts, for the keyboard focus.
- * On a touch screen a vertical swipe scrolls the page (css/figure.css), so a
- * finger takes the handle only once it moves sideways, or with a tap.
+ * A touch on the plot never scrolls the page (css/figure.css); a second finger
+ * ends the drag, for a pinch.
  * The host outlives its boards: call this once per widget.
  * @param {HTMLElement} host
  * @param {{ handleAt: () => number, moveTo: (px: number) => void, grab: () => void }} handle
  */
 export function dragAcross(host, { handleAt, moveTo, grab }) {
-  const ON_HANDLE = 12, TOUCH_SLOP = 6;
-  /** @type {{ id: number, from: number, offset: number, moving: boolean } | null} */
+  const ON_HANDLE = 12;
+  /** @type {{ id: number, offset: number } | null} */
   let drag = null;
   const at = (/** @type {PointerEvent} */ e) => e.clientX - host.getBoundingClientRect().left;
-  const start = (/** @type {number} */ px) => {
-    if (!drag) return;
-    drag.moving = true;
-    grab();
-    moveTo(px - drag.offset);
-  };
   host.addEventListener('pointerdown', (e) => {
     if (!e.isPrimary) { drag = null; return; } // a second finger: a pinch
     if (e.button !== 0 || e.shiftKey || e.ctrlKey) return;
     const px = at(e), off = px - handleAt();
-    drag = { id: e.pointerId, from: px, offset: Math.abs(off) <= ON_HANDLE ? off : 0, moving: false };
+    drag = { id: e.pointerId, offset: Math.abs(off) <= ON_HANDLE ? off : 0 };
     host.setPointerCapture(e.pointerId);
-    if (e.pointerType !== 'touch') start(px);
+    grab();
+    moveTo(px - drag.offset);
   });
   host.addEventListener('pointermove', (e) => {
     if (drag?.id !== e.pointerId) return;
     if (e.buttons === 0) { drag = null; return; } // released where no pointerup reached us
-    const px = at(e);
-    if (drag.moving) moveTo(px - drag.offset);
-    else if (Math.abs(px - drag.from) >= TOUCH_SLOP) start(px);
+    moveTo(at(e) - drag.offset);
   });
-  host.addEventListener('pointerup', (e) => {
-    if (drag?.id === e.pointerId && !drag.moving) start(at(e));
-    drag = null;
-  });
-  host.addEventListener('pointercancel', () => { drag = null; });
+  for (const end of /** @type {const} */ (['pointerup', 'pointercancel'])) host.addEventListener(end, () => { drag = null; });
   // The press's default action would take the focus off the handle again.
   host.addEventListener('mousedown', (e) => e.preventDefault());
 }

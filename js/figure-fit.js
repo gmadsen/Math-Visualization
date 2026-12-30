@@ -18,7 +18,7 @@
 // Labels themselves are never enlarged: tried, and a larger label overruns
 // the box or mark it was fitted to. A plain figure (touch-action auto) pans
 // with a sideways swipe while a vertical one scrolls the page. A figure you
-// drag or rotate declares touch-action:none (the drag engines,
+// drag or rotate declares touch-action:none (dragSurface(), the drag engines,
 // make3DDraggable), so the browser hands it the gesture; it opens in the
 // whole-figure view, and once zoomed in the reader pans from the rail. A
 // figure with tappable parts also opens whole. Above NARROW_QUERY nothing is touched,

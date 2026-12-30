@@ -963,11 +963,46 @@ const PHONE_PAGES = [
   { page: 'latex-cheatsheet.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   { page: 'progress.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
+  // A shared drag engine's figure, and one whose own script listens for the drag.
+  { page: 'complex-analysis.html', phone: true, check: (page) => phoneDragCheck(page, ['mobdrag-svg', 'ct-svg']) },
+  { page: 'real-analysis.html', phone: true, check: (page) => phoneDragCheck(page, ['w-mvt-board']) },
 ];
 
 async function phoneWidthCheck(page) {
   const w = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
   assert(w.sw <= w.cw, `page is ${w.sw}px wide on a ${w.cw}px phone screen`);
+}
+
+// A swipe up inside a figure the reader drags leaves the page where it is, and
+// a finger that lands beside a handle still drags it. Real touches, through
+// the DevTools protocol: Playwright's own touch input only taps.
+async function phoneDragCheck(page, ids) {
+  const cdp = await page.context().newCDPSession(page);
+  const touch = (type, ...touchPoints) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints });
+  const swipe = async (x, y, dx, dy) => {
+    await touch('touchStart', { x, y });
+    for (let i = 1; i <= 8; i++) { await touch('touchMove', { x: x + (dx * i) / 8, y: y + (dy * i) / 8 }); await page.waitForTimeout(16); }
+    await touch('touchEnd');
+    await page.waitForTimeout(250);
+  };
+  for (const id of ids) {
+    const fig = page.locator(`#${id}`);
+    await fig.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await page.waitForTimeout(250);
+    const box = await fig.boundingBox();
+    const y0 = await page.evaluate(() => scrollY);
+    await swipe(box.x + 12, box.y + box.height - 12, 0, -100);
+    const y1 = await page.evaluate(() => scrollY);
+    assert(y1 === y0, `a swipe inside #${id} scrolled the page by ${y1 - y0}px`);
+    const handle = await fig.evaluate((el) => {
+      const h = el.querySelector('[style*="grab"], [role="slider"]')?.getBoundingClientRect();
+      return h && { x: h.x + h.width / 2, y: h.y + h.height / 2 };
+    });
+    assert(handle, `no handle found in #${id}`);
+    const before = await fig.innerHTML();
+    await swipe(handle.x + 14, handle.y, 25, -10);
+    assert(await fig.innerHTML() !== before, `a finger beside the handle in #${id} did not drag it`);
+  }
 }
 
 async function phoneBarCheck(page) {

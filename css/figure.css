@@ -30,10 +30,12 @@
 .mv-board .mv-label { font-size: 13px; }
 
 /* A press anywhere on the plot moves its point sideways (board.mjs
-   dragAcross()); a vertical swipe still scrolls the page. JSXGraph writes its
-   own touch-action and cursor inline, hence !important. The zoom buttons sit
-   at the right end of the controls. */
-.widget[data-figure-state="live"] .mv-board { cursor: ew-resize !important; touch-action: pan-y !important; }
+   dragAcross()), and a touch in it never scrolls the page. JSXGraph writes its
+   own touch-action and cursor inline, hence !important. The Möbius charts,
+   stacked, nearly fill a phone's screen, so a swipe off their points still
+   scrolls. The zoom buttons sit at the right end of the controls. */
+.widget[data-figure-state="live"] .mv-board { cursor: ew-resize !important; touch-action: none !important; }
+.widget[data-figure^="mobius-"][data-figure-state="live"] .mv-board { touch-action: pan-y !important; }
 .mv-zoom { display: inline-flex; align-items: center; gap: .35rem; margin-left: auto; }
 .mv-zoom button { min-width: 2.2rem; padding: .3rem .6rem; }
 
