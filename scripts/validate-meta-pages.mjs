@@ -29,7 +29,9 @@
 // a level-badge check: every topics.html topic card's badge matches the
 // topic's level in concepts/index.json `levels`; and a check that every entry
 // of concepts/lucky-widgets.json (the home page's "something to play with"
-// button) names a registered topic whose page has a widget with that id.
+// button) names a registered topic whose page has a widget with that id; and a
+// check that no hand-written page but the widget catalogue, which is for
+// authors, shows a note to maintainers (design principle P7).
 //
 // Bespoke raw-byte reader by design (like inject-index-stats): the surfaces
 // validated here are meta-page internals the content model doesn't expose.
@@ -39,7 +41,8 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { readTopicPage } from './lib/site-files.mjs';
+import { parse } from 'node-html-parser';
+import { handWrittenPages, readTopicPage } from './lib/site-files.mjs';
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const issues = [];
@@ -259,6 +262,19 @@ let luckyCount = 0;
       issues.push(`concepts/lucky-widgets.json: ${key} — ${topic}.html has no .widget element with id="${widget}"`);
     }
   }
+}
+
+// ----- 10. no notes to maintainers in the text a reader sees -----
+// Source file names, build commands and editing instructions belong in a code
+// comment or in console.error. Messages a script writes are not seen here.
+const MAINTAINER_NOTE = /[\w*-]+\.(?:m?js|json)\b|\bnode scripts\/|\bpython3? -m\b|\bedit (?:it |them )?there\b|\brebuild (?:the (?:bundle|repo)|with)\b|\bTODO\b|\bFIXME\b|\bfor (?:people maintaining|maintainers|authors)\b/i;
+for (const page of handWrittenPages(repoRoot)) {
+  if (page === 'widgets.html') continue;
+  const body = parse(readFileSync(join(repoRoot, page), 'utf8'), { comment: false }).querySelector('body');
+  for (const el of body.querySelectorAll('script, style')) el.remove();
+  const text = body.structuredText;
+  const m = text.match(MAINTAINER_NOTE);
+  if (m) issues.push(`${page}: reader sees a note to maintainers: "…${text.slice(Math.max(0, m.index - 60), m.index + 60).replace(/\s+/g, ' ')}…" (move it to a code comment)`);
 }
 
 // ----- report -----
