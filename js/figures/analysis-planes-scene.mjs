@@ -356,9 +356,9 @@ export const FIGURES = {
       fig.press('ns-b', (/** @type {string} */ v) => { if (v === 'again') path = []; else if (path.length < 5) path = [...path, +v]; change(); });
       const name = (/** @type {number[]} */ [p, q]) => (q === 1 ? String(p) : p + '/' + q);
       function draw() {
-        fig.clear(); Q.frame([], []); for (const [p, q] of LISTED.slice(0, 9)) { Q.line([[p / q, 0], [p / q, 6]], { stroke: 'var(--pink)', 'stroke-width': 1.2, 'stroke-dasharray': '3 4' }); Q.text([p / q, 0], name([p, q]), { fill: 'var(--pink)', 'font-size': 13 }, 0, 17); }
+        fig.clear(); Q.frame([], []); for (const [p, q] of LISTED.slice(0, 9)) { const row = LISTED.slice(0, 9).filter(([m, n]) => m / n < p / q).length % 2; Q.line([[p / q, 0], [p / q, 6]], { stroke: 'var(--pink)', 'stroke-width': 1.2, 'stroke-dasharray': '3 4' }); Q.text([p / q, 0], name([p, q]), { fill: 'var(--pink)', 'font-size': 13 }, 0, 17 + 17 * row); }
         chain().forEach(([a, b], i) => { Q.line([[a, 5.4 - i], [b, 5.4 - i]], { stroke: i === path.length ? 'var(--yellow)' : 'var(--blue)', 'stroke-width': 5 }); if ((b - a) < 0.02) Q.dot([(a + b) / 2, 5.4 - i], 4, i === path.length ? 'var(--yellow)' : 'var(--blue)'); });
-        const [a, b] = now(), l = left(9); fig.write(290, 186, `yellow: [${num(a, 4)}, ${num(b, 4)}]`, { 'font-weight': 700 }); fig.write(290, 212, l.length > 5 ? l.length + ' of these fractions are in it' : l.length ? 'fractions in it: ' + l.map(name).join(', ') : 'none of these fractions is in it', { fill: l.length ? 'var(--pink)' : 'var(--green)' });
+        const [a, b] = now(), l = left(9); fig.write(290, 194, `yellow: [${num(a, 4)}, ${num(b, 4)}]`, { 'font-weight': 700 }); fig.write(290, 220, l.length > 5 ? l.length + ' of these fractions are in it' : l.length ? 'fractions in it: ' + l.map(name).join(', ') : 'none of these fractions is in it', { fill: l.length ? 'var(--pink)' : 'var(--green)' });
       }
       const setup = () => { path = []; };
       const goals = fig.goals({
