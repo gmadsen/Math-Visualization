@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// ABOUTME: Unit tests for the Teichmüller theory page's charts (js/figures/teich-planes-scene.mjs), without a browser: lattices,
+// ABOUTME: Unit tests for the Teichmüller theory page's charts (js/figures/teich-charts-scene.mjs), without a browser: lattices,
 // ABOUTME: dilatation and lengths against direct computation, the goals, and labels in frame and apart.
 
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { boxesOverlap } from '../js/figures/layout.mjs';
-import { GOALS, MARKS, SLIDERS, crossing, dilatation, girth, moved, nudged, opening, pointAt, readoutTeX, reduce, scene, sizeOf } from '../js/figures/teich-planes-scene.mjs';
+import { GOALS, MARKS, SLIDERS, crossing, dilatation, girth, moved, nudged, opening, pointAt, readoutTeX, reduce, scene, sizeOf } from '../js/figures/teich-charts-scene.mjs';
 
 const near = (a, b, tol = 1e-9, what = '') => assert.ok(Math.abs(a - b) < tol, `${what} ${a} vs ${b}`);
 const MODES = ['torus', 'stretch', 'twist'];

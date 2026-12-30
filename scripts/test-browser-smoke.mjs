@@ -570,7 +570,7 @@ const PAGES = [
     quiz: 'ol-regret',
   },
   {
-    // Geometry. The figure module js/figures/teich-planes.mjs: shapes of a torus, the least stretching, lengths under a twist.
+    // Geometry. The figure module js/figures/teich-charts.mjs: shapes of a torus, the least stretching, lengths under a twist.
     page: 'teichmueller-theory.html',
     interact: [
       { widget: 'w-torus', keys: '#w-torus-board [data-mark=tau]', press: ['PageUp', ...Array(4).fill('ArrowRight'), ...Array(4).fill('ArrowDown')], verify: goalState('met') },
@@ -579,7 +579,7 @@ const PAGES = [
       { widget: 'w-grotzsch', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true, 2) },
       { widget: 'w-twist', keys: '#w-twist-board [data-mark=t]', press: ['PageDown', 'PageDown', 'PageDown'], verify: goalState('met') },
     ],
-    outcomes: ['prediction w-grotzsch#2 correct', 'goal w-torus#1 met', 'goal w-stretch#1 met', 'goal w-twist#1 met'],
+    outcomes: ['goal w-torus#1 met', 'goal w-stretch#1 met', 'prediction w-grotzsch#2 correct', 'goal w-twist#1 met'],
     quiz: 'tt-tori',
   },
   {

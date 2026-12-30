@@ -1,6 +1,6 @@
-# teich-planes
+# teich-charts
 
-Three charts about the shapes of surfaces. A figure module on JSXGraph ([`js/figures/teich-planes.mjs`](../../js/figures/teich-planes.mjs)); its mathematics, goals and picture are in [`teich-planes-scene.mjs`](../../js/figures/teich-planes-scene.mjs), which the build also uses for the static form.
+Three charts about the shapes of surfaces. A figure module on JSXGraph ([`js/figures/teich-charts.mjs`](../../js/figures/teich-charts.mjs)); its mathematics, goals and picture are in [`teich-charts-scene.mjs`](../../js/figures/teich-charts-scene.mjs), which the build also uses for the static form.
 
 | `mode` | shows | the reader |
 |---|---|---|
@@ -10,4 +10,4 @@ Three charts about the shapes of surfaces. A figure module on JSXGraph ([`js/fig
 
 In each mode one of the three goals is impossible. A green point above the chart is named with an arrow. Params: `widgetId`, `mode`, `title`, `hint` (see `schema.json`). Points are dragged or moved with the arrow keys. Goals use `MVTeach`; the markup names it (`data-runtime`), so the template loads it.
 
-Unit tests: `scripts/test-teich-planes.mjs`.
+Unit tests: `scripts/test-teich-charts.mjs`.

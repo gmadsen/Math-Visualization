@@ -3,8 +3,8 @@
 // @ts-check
 //
 // No DOM and no library: the build draws the static form from scene() and the
-// live figure (teich-planes.mjs) uses the same call. Unit tests:
-// scripts/test-teich-planes.mjs.
+// live figure (teich-charts.mjs) uses the same call. Unit tests:
+// scripts/test-teich-charts.mjs.
 
 import { chartScene } from './chart-scene.mjs';
 

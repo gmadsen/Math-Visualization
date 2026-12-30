@@ -3,17 +3,17 @@
 // @ts-check
 //
 // The page loads this module because a widget says
-// data-figure="teich-planes"; its markup comes from
-// widgets/teich-planes/index.mjs. All mathematics is in
-// teich-planes-scene.mjs.
+// data-figure="teich-charts"; its markup comes from
+// widgets/teich-charts/index.mjs. All mathematics is in
+// teich-charts-scene.mjs.
 
 import { mountAll } from './board.mjs';
 import { TICK_PX } from './chart-scene.mjs';
 import { setReadout, startPanels } from './panels.mjs';
-import { GOALS, MARKS, SLIDERS, describe, moved, nudged, opening, pointAt, readoutTeX, scene } from './teich-planes-scene.mjs';
+import { GOALS, MARKS, SLIDERS, describe, moved, nudged, opening, pointAt, readoutTeX, scene } from './teich-charts-scene.mjs';
 
-/** @typedef {import('./teich-planes-scene.mjs').Mode} Mode */
-/** @typedef {import('./teich-planes-scene.mjs').State} State */
+/** @typedef {import('./teich-charts-scene.mjs').Mode} Mode */
+/** @typedef {import('./teich-charts-scene.mjs').State} State */
 
 const DESCRIPTIONS = {
   torus: 'Left, a point τ of the upper half-plane and the point τ₀ of the standard region that gives the same torus. Right, the lattice of 1 and τ at area 1, with its shortest vector.',
@@ -56,4 +56,4 @@ function mount(widget) {
   draw();
 }
 
-mountAll('teich-planes', mount);
+mountAll('teich-charts', mount);
