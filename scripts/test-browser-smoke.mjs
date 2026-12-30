@@ -205,6 +205,21 @@ const PAGES = [
       { widget: 'w-rigid', keys: '#w-rigid-board [aria-label^="G ="]', press: [...Array(20).fill('ArrowRight'), ...Array(28).fill('ArrowUp')], verify: rigidState({ shown: false, G: '1 + 0.8i' }) },
       { widget: 'w-rigid', click: '#w-rigid-check', verify: rigidState({ shown: true, says: 'Equal: ', themes: true }) },
       { widget: 'w-rigid', click: '#w-rigid-inf', verify: rigidState({ shown: true, G: '∞', says: 'Not equal' }) },
+      // Orbit: a wrong guess about the quarter turn, four steps home, the fixed points moved, z on a
+      // fixed point through the chart at infinity, another map guessed right, the start over.
+      { widget: 'w-orbit', select: '#w-orbit-guess', value: 'Q', verify: figureSays('What will the orbit', { now0: false }) },
+      { widget: 'w-orbit', click: '#w-orbit-check', verify: figureSays('comes back after 4 steps, not what you said') },
+      { widget: 'w-orbit', click: '#w-orbit-step', verify: figureSays('T1(z)=-0.5+1.5i', { now0: true, now1: true }) },
+      { widget: 'w-orbit', click: '#w-orbit-back', verify: figureSays('Step to watch', { now0: false }) },
+      { widget: 'w-orbit', click: '#w-orbit-play', verify: async (w) => { await w.locator('#w-orbit-play', { hasText: 'Pause' }).waitFor({ timeout: 2000 }); await w.locator('#w-orbit-out', { hasText: 'T4' }).waitFor({ timeout: 6000 }).catch(() => {}); await w.locator('#w-orbit-play').click(); await w.locator('#w-orbit-play', { hasText: 'Play' }).waitFor({ timeout: 2000 }); } },
+      { widget: 'w-orbit', click: '#w-orbit-move', verify: figureSays('P=-1, Q=1', { themes: true }) },
+      { widget: 'w-orbit', click: '#w-orbit-cloud', verify: figureSays('comes back after 4 steps') },
+      { widget: 'w-orbit', drag: '#w-orbit-board [data-mark=z1]', to: '#w-orbit-board [data-mark=Q1]', verify: figureSays('never leaves z') },
+      { widget: 'w-orbit', kselect: true, verify: figureSays('What will the orbit', { now0: false }) },
+      { widget: 'w-orbit', click: '#w-orbit-reset', verify: figureSays('z=1.5+0.5i') },
+      { widget: 'w-orbit', select: '#w-orbit-guess', value: 'round', verify: figureSays('What will the orbit') },
+      { widget: 'w-orbit', click: '#w-orbit-check', verify: figureSays('has not closed after 24 steps, as you said') },
+      { widget: 'w-orbit', keys: '#w-orbit-board [data-mark=z0]', press: ['ArrowRight', 'Shift+ArrowUp'], verify: figureSays('z=1.6+0.51i', { themes: true }) },
       // One period: a wrong guess, its correction, a step of 1 (q stays) and of i (q shrinks), the keyboard.
       { widget: 'w-period', keys: '#w-period-board [data-mark=G]', press: ['ArrowRight'], verify: figureSays('is your guess', { t1: false }) },
       { widget: 'w-period', click: '#w-period-check', verify: figureSays('another size', { t1: true }) },
@@ -246,7 +261,7 @@ const PAGES = [
       { widget: 'w-weight', click: '#w-weight-reset', verify: figureSays('is your guess', { there: false }) },
     ],
     quiz: 'mobius-three-point-rigidity',
-    outcomes: ['prediction w-lines wrong', 'prediction w-order correct', 'goal w-tangent#1 met', 'prediction w-rigid wrong', 'prediction w-rigid correct', 'prediction w-period wrong', 'prediction w-period correct', 'prediction w-torus wrong', 'prediction w-torus correct', 'goal w-modular#1 met', 'prediction w-weight wrong'],
+    outcomes: ['prediction w-lines wrong', 'prediction w-order correct', 'goal w-tangent#1 met', 'prediction w-rigid wrong', 'prediction w-rigid correct', 'prediction w-orbit wrong', 'prediction w-orbit correct', 'prediction w-period wrong', 'prediction w-period correct', 'prediction w-torus wrong', 'prediction w-torus correct', 'goal w-modular#1 met', 'prediction w-weight wrong'],
   },
   {
     // Combinatorics & graph theory. graph-edit-2d engine (click empty space

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://math-vis.local/widgets/mobius-orbit/schema.json",
+  "title": "mobius-orbit widget params",
+  "description": "A Möbius map repeated, drawn in the charts z and 1/z: the reader says what the orbit of a point will do, steps it, and moves the two fixed points. A figure module (js/figures/mobius-orbit.mjs, on JSXGraph): the build draws its static form, the module makes it live. The mathematics lives in js/figures/mobius-orbit-scene.mjs and js/figures/dynamics.mjs, not in params.",
+  "meta": {
+    "family": "figure-module",
+    "dimension": "2d",
+    "gesture": "drag",
+    "role": "exploratory"
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "widgetId",
+    "title",
+    "hint"
+  ],
+  "properties": {
+    "widgetId": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+      "description": "DOM id on the outer `<div class=\"widget\">`; the board, controls and readout ids are derived from it (`<id>-board`, `<id>-reset`, `<id>-out`, …)."
+    },
+    "title": {
+      "type": "string",
+      "description": "Widget title (plain text; escaped)."
+    },
+    "hint": {
+      "type": "string",
+      "description": "What the reader can do with the live figure, with $…$ maths. The static form shows its own note instead."
+    }
+  }
+}
