@@ -39,15 +39,15 @@
       "hard": [
         {
           "type": "mcq",
-          "q": "The circle $S^1$ admits a smooth atlas with two charts. Which statement is a correct counterexample showing that a single chart cannot cover $S^1$?",
+          "q": "The circle $S^1$ has a smooth atlas with two charts. Why is one chart not enough?",
           "choices": [
             "The transition map of a single-chart atlas would not be smooth",
             "A single chart is disallowed by the definition of manifold regardless of topology",
             "No open subset of $\\mathbb{R}$ can be diffeomorphic to an arc of $S^1$",
-            "A single chart would require a homeomorphism $S^1\\to\\mathbb{R}$, but $S^1$ is compact and $\\mathbb{R}$ is not"
+            "One chart would be a homeomorphism from $S^1$ onto an open subset of $\\mathbb R$, but $S^1$ is compact and no non-empty open subset of $\\mathbb R$ is"
           ],
           "answer": 3,
-          "explain": "A single chart would require a homeomorphism from all of $S^1$ onto an open subset of $\\mathbb{R}$. But $S^1$ is compact and a continuous bijection from a compact space to a Hausdorff space is a homeomorphism onto its image; no open subset of $\\mathbb{R}$ is compact, so no such homeomorphism exists."
+          "explain": "One chart would be a homeomorphism from all of $S^1$ onto an open subset of $\\mathbb{R}$. The circle is compact, so its image would be compact and not empty. But no non-empty open subset of $\\mathbb{R}$ is compact, so there is no such chart."
         },
         {
           "type": "numeric",
@@ -58,15 +58,15 @@
         },
         {
           "type": "mcq",
-          "q": "Which of the following is the correct order of steps in verifying that two charts $(U,\\varphi)$ and $(V,\\psi)$ are smoothly compatible?",
+          "q": "How do we verify that two charts $(U,\\varphi)$ and $(V,\\psi)$ are smoothly compatible?",
           "choices": [
             "Check $\\varphi\\circ\\psi^{-1}$ is $C^\\infty$, then verify $U$ and $V$ are disjoint",
-            "Check $U\\cap V\\ne\\emptyset$, then verify $\\psi\\circ\\varphi^{-1}$ is $C^\\infty$ on $\\varphi(U\\cap V)$, then verify $\\varphi\\circ\\psi^{-1}$ is $C^\\infty$ on $\\psi(U\\cap V)$",
+            "If $U\\cap V\\ne\\emptyset$, verify that $\\psi\\circ\\varphi^{-1}$ is $C^\\infty$ on $\\varphi(U\\cap V)$ and that $\\varphi\\circ\\psi^{-1}$ is $C^\\infty$ on $\\psi(U\\cap V)$",
             "Verify $\\varphi=\\psi$ on $U\\cap V$, then check surjectivity",
-            "Verify $U\\cap V=\\emptyset$, then the charts are automatically compatible"
+            "Check that $U\\cap V$ is connected, then the charts are automatically compatible"
           ],
           "answer": 1,
-          "explain": "Two charts are smoothly compatible when their overlap is open (possibly empty) and both transition maps $\\psi\\circ\\varphi^{-1}$ and $\\varphi\\circ\\psi^{-1}$ are $C^\\infty$. If the overlap is empty they are trivially compatible, skipping the smoothness check."
+          "explain": "Two charts are smoothly compatible when both transition maps $\\psi\\circ\\varphi^{-1}$ and $\\varphi\\circ\\psi^{-1}$ are $C^\\infty$ on the images of the overlap. If the overlap is empty, there is nothing to check."
         }
       ]
     },
@@ -250,7 +250,7 @@
             "Use the chart map to reduce to $\\mathbb{R}^n$, then apply Leibniz for partial derivatives before pulling back"
           ],
           "answer": 0,
-          "explain": "$\\gamma'(0)(fg)=\\frac{d}{dt}\\big|_{t=0}(fg\\circ\\gamma)=f(p)\\,g'(0)+g(p)\\,f'(0)=f(p)\\,\\gamma'(0)(g)+g(p)\\,\\gamma'(0)(f)$ by the real product rule, confirming Leibniz directly without passing to a chart."
+          "explain": "$\\gamma'(0)(fg)=\\frac{d}{dt}\\big|_{t=0}(fg\\circ\\gamma)=f(p)\\,(g\\circ\\gamma)'(0)+g(p)\\,(f\\circ\\gamma)'(0)=f(p)\\,\\gamma'(0)(g)+g(p)\\,\\gamma'(0)(f)$ by the real product rule, confirming Leibniz directly without passing to a chart."
         },
         {
           "type": "numeric",
@@ -319,7 +319,7 @@
             "$S^1$, $S^3$, and $S^7$ are the only parallelizable spheres (a theorem of Adams / Bott–Milnor / Kervaire)"
           ],
           "answer": 3,
-          "explain": "A classical theorem: $S^n$ is parallelizable iff $n\\in\\{1,3,7\\}$, corresponding to the multiplicative structures on $\\mathbb{C},\\mathbb{H},\\mathbb{O}$. The hairy-ball theorem handles $S^2$; more is needed for higher dimensions."
+          "explain": "A classical theorem: $S^n$ is parallelizable iff $n\\in\\{1,3,7\\}$, corresponding to the multiplicative structures on $\\mathbb{C},\\mathbb{H},\\mathbb{O}$. The hairy ball theorem excludes all even $n\\ge2$. For odd $n$ more is needed."
         },
         {
           "type": "numeric",
@@ -458,7 +458,7 @@
           ],
           "answer": 1,
           "hint": "Escape to infinity is fine; incompleteness needs blow-up in finite time.",
-          "explain": "The ODE $\\dot x=x^2$, $x(0)=1$ has solution $x(t)=1/(1-t)$, which escapes to $+\\infty$ as $t\\to 1^-$. So the maximal interval of existence is $(-\\infty,1)$ — strictly less than $\\mathbb{R}$ — and $X=x^2\\partial_x$ on $\\mathbb{R}$ is incomplete. Leaving compact sets in finite time per se is fine (A, D) as long as the curve stays in $M$; only blow-up in finite time breaks completeness."
+          "explain": "The ODE $\\dot x=x^2$, $x(0)=1$ has solution $x(t)=1/(1-t)$, which escapes to $+\\infty$ as $t\\to 1^-$. So the maximal interval of existence is $(-\\infty,1)$ — strictly less than $\\mathbb{R}$ — and $X=x^2\\partial_x$ on $\\mathbb{R}$ is incomplete. The curves of $\\partial_x$ and of $\\partial_x+\\partial_y$ also leave every compact set, but they exist for all times. So these fields are complete."
         },
         {
           "type": "mcq",
@@ -519,7 +519,7 @@
             2
           ],
           "hint": "Antisymmetry + Jacobi makes $\\mathfrak{X}(M)$ a Lie algebra; the bracket is $\\mathbb{R}$-bilinear but not $C^\\infty$-bilinear — pulling out a function picks up a derivation term.",
-          "explain": "Antisymmetry and Jacobi together make $\\mathfrak{X}(M)$ a Lie algebra over $\\mathbb{R}$. From antisymmetry, $[X,X]=0$ — so options (3) and (4) fail. The bracket is not $C^\\infty$-bilinear: $[fX,Y]=f[X,Y]-Y(f)X$, with the extra $-Y(f)X$ term reflecting the fact that $Y$ differentiates the coefficient $f$. This is why the Lie bracket is a differential operator, not a tensor."
+          "explain": "Antisymmetry and Jacobi together make $\\mathfrak{X}(M)$ a Lie algebra over $\\mathbb{R}$. From antisymmetry, $[X,X]=0$. So $[X,Y]=[Y,X]$ and $[X,X]=X$ fail in general. The bracket is not $C^\\infty$-bilinear: $[fX,Y]=f[X,Y]-Y(f)X$, with the extra $-Y(f)X$ term reflecting the fact that $Y$ differentiates the coefficient $f$. This is why the Lie bracket is a differential operator, not a tensor."
         }
       ],
       "hard": [
@@ -587,7 +587,7 @@
             "only submanifolds of $\\mathbb{R}^n$"
           ],
           "answer": 2,
-          "hint": "Smooth partitions of unity exist on any paracompact smooth manifold; our definition already assumes second countability + Hausdorff, which imply paracompactness, so every smooth manifold in this…",
+          "hint": "Think of the proof. We need small charts and a cover that is locally finite. Which condition gives us such covers?",
           "explain": "Smooth partitions of unity exist on any paracompact smooth manifold; our definition already assumes second countability + Hausdorff, which imply paracompactness, so every smooth manifold in this notebook admits them. Compactness and orientability are irrelevant."
         },
         {
@@ -621,7 +621,7 @@
             "Because complex manifolds fail to be Hausdorff"
           ],
           "answer": 0,
-          "explain": "Smooth bumps exist because $C^\\infty$ is extremely flexible — non-analytic functions like $e^{-1/x^2}$ can vanish on open sets. Holomorphic functions obey the identity theorem / maximum principle, so a non-zero holomorphic function with compact support would have to be zero on an open set and hence identically zero. This rigidity kills holomorphic partitions of unity and is why sheaf cohomology and \\v{C}ech methods replace them on complex manifolds."
+          "explain": "Smooth bumps exist because a smooth function can be $0$ on an open set without being $0$ everywhere, for example $e^{-1/x}$ for $x>0$ and $0$ for $x\\le0$. By the identity theorem, a holomorphic function on a connected manifold that is $0$ on a non-empty open set is $0$ everywhere. So there are no holomorphic bumps, and sheaf cohomology measures how far gluing can fail."
         }
       ]
     },
@@ -638,7 +638,7 @@
             "$M$ admits a smooth atlas whose every transition map has positive Jacobian determinant"
           ],
           "answer": 3,
-          "hint": "Orientability is equivalent to the existence of an oriented atlas — one for which every transition $\\varphi_\\beta\\circ\\varphi_\\alpha^{-1}$ has $\\det D(\\varphi_\\beta\\circ\\varphi_\\alpha^{-1})>0$ on its…",
+          "hint": "An orientation is a choice of direction in each chart. What must a change of charts not do?",
           "explain": "Orientability is equivalent to the existence of an oriented atlas — one for which every transition $\\varphi_\\beta\\circ\\varphi_\\alpha^{-1}$ has $\\det D(\\varphi_\\beta\\circ\\varphi_\\alpha^{-1})>0$ on its domain. Equivalently, $M$ admits a nowhere-vanishing top-degree form."
         },
         {
@@ -691,7 +691,7 @@
             "$M$ admits a nowhere-vanishing smooth $n$-form (where $n=\\dim M$)"
           ],
           "answer": 3,
-          "explain": "The standard equivalence: $M$ is orientable iff $\\Lambda^n T^*M$ has a nowhere-zero smooth section, i.e. there is a volume form. Every smooth manifold admits a Riemannian metric (via partitions of unity), so (B) is not equivalent. Trivial $TM$ (parallelizability) is strictly stronger than orientability — e.g. $S^2$ is orientable but not parallelizable."
+          "explain": "The standard equivalence: $M$ is orientable iff $\\Lambda^n T^*M$ has a nowhere-zero smooth section, i.e. there is a volume form. Every smooth manifold admits a Riemannian metric (via partitions of unity), also a non-orientable one, so a metric does not help. Trivial $TM$ (parallelizability) is strictly stronger than orientability — e.g. $S^2$ is orientable but not parallelizable."
         }
       ]
     }
