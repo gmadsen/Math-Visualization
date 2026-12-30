@@ -149,6 +149,22 @@ const PAGES = [
     ],
   },
   {
+    // Sheaf cohomology. Plane figures of js/figures/cohomology-planes.mjs: pieces of graphs to move, tapped arrows, buttons, sliders.
+    page: 'sheaf-cohomology.html',
+    interact: [
+      { widget: 'w-branches', keys: '#w-branches-board [data-key="h1"]', press: ['ArrowDown'], verify: goalState('open') },
+      { widget: 'w-cochain', click: '#co-g [data-v="hole"]' },
+      { widget: 'w-cech-p1', range: '#la-d' },
+      { widget: 'w-pic', click: '#w-pic-board [data-key="e1"]', verify: goalState('met') },
+      { widget: 'w-sheaf-cohomology-acyclic', range: '#pr-a' },
+      { widget: 'w-les', range: '#se-d' },
+      { widget: 'w-cech-de-rham', drag: '#w-cech-de-rham-board [data-key="h1"]', by: [0, 40] },
+      { widget: 'w-sheaf-cohomology-leray', range: '#ar-k' },
+      { widget: 'w-table', drag: '#w-table-board [data-key="m"]', by: [30, 30] },
+      { widget: 'w-sheaf-cohomology-serre-duality', range: '#cu-g' },
+    ],
+  },
+  {
     // Representation theory. Plane figures of js/figures/representation-planes.mjs: points, tapped tables and diagrams, buttons, sliders.
     page: 'representation-theory.html',
     interact: [
