@@ -578,14 +578,27 @@ const PAGES = [
     interact: [{ widget: 'w-pi1-s1', click: 'button >> nth=2' }],
   },
   {
-    // The picture follows the family of open sets however it was set: a
-    // preset, "clear", or a subset button.
+    // Point-set topology, on the teaching patterns: families of open sets, a finite
+    // map, sets chosen by two taps, a subcover, a cut, and an asked proof step.
     page: 'point-set-topology.html',
     interact: [
-      { widget: 'w-top', click: '#top-ex1', verify: openSetsDrawn(15) },
-      { widget: 'w-top', click: '#top-clear', verify: openSetsDrawn(0) },
-      { widget: 'w-top', click: '#top-grid button >> nth=3', verify: openSetsDrawn(1) },
+      { widget: 'w-top', click: '[data-key=o3]', verify: goalState('met') },
+      { widget: 'w-cont', click: '[data-key="X:0"]' },
+      { widget: 'w-cont', click: '[data-key="S:0"]', verify: goalState('met') },
+      { widget: 'w-wrap', click: '[data-key=l0]', verify: goalState('open') },
+      { widget: 'w-wrap', click: '[data-key=l3]', verify: goalState('met') },
+      { widget: 'w-cut', click: '[data-key=v2]', verify: goalState('met') },
+      { widget: 'w-comp', click: '[data-key=n0]', verify: goalState('open') },
+      { widget: 'w-comp', click: '[data-key=n7]', verify: goalState('met') },
+      { widget: 'w-hb', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-hb', click: '.ps-ask .mv-choice >> nth=0', verify: proofStep(true, 2) },
+      { widget: 'w-conn', click: '.mv-target-tab >> nth=2', verify: goalState('open') },
+      { widget: 'w-conn', click: '.mv-targets-acts .mv-linkbtn', verify: goalState('conceded') },
+      { widget: 'w-ladder', click: '.mv-choice >> nth=2' },
+      { widget: 'w-ladder', click: '.mv-commit-reveal' },
     ],
+    outcomes: ['goal w-top#1 met', 'goal w-cont#1 met', 'goal w-wrap#1 met', 'goal w-cut#1 met', 'goal w-comp#1 met', 'prediction w-hb#2 correct', 'goal w-conn#3 met', 'prediction w-ladder correct'],
+    quiz: 'open-sets',
   },
   {
     // Modular forms & L-functions. Readouts rewritten through setMathHTML must
@@ -871,14 +884,6 @@ function litCells(n) {
   return async (w) => {
     const got = await w.locator('#pb-svg .pb-in').count();
     assert(got === n, `w-pb lights ${got} pullback cells, expected ${n}`);
-  };
-}
-// w-top draws one outline per non-empty open set, around the points in it.
-function openSetsDrawn(n) {
-  return async (w) => {
-    const got = await w.locator('#top-svg rect').count();
-    const points = await w.locator('#top-svg circle').count();
-    assert(got === n && points === 4, `w-top draws ${got} open sets and ${points} points, expected ${n} and 4`);
   };
 }
 function diffMarks(n) {
