@@ -15,7 +15,7 @@
           ],
           "answer": 1,
           "hint": "Two of the choices fail because they ignore the frequency direction $\\xi_0$ entirely; one fails because it confuses pointwise vanishing with rapid decay on a cone.",
-          "explain": "The definition cuts off near $x_0$, then asks for rapid decay of the Fourier transform on a CONICAL neighborhood of $\\xi_0$ — both a physical-space window and a frequency-space cone. (0) ignores frequency content entirely. (2) demands vanishing at a single point, which is far weaker than rapid decay on a cone. (3) is the analytic-wavefront variant, which is strictly finer."
+          "explain": "The definition cuts off near $x_0$, then asks for rapid decay of the Fourier transform on a CONICAL neighborhood of $\\xi_0$ — both a physical-space window and a frequency-space cone. Finiteness of $u(x_0)$ ignores frequency content entirely. Asking for $\\widehat{\\phi u}(\\xi_0)=0$ demands vanishing at a single point, which is far weaker than rapid decay on a cone. Real-analyticity near $x_0$ is the analytic-wavefront variant, which is strictly finer."
         },
         {
           "type": "mcq",
@@ -52,7 +52,7 @@
             1
           ],
           "hint": "Two of these have hypersurface singular support (codim 1); one has a single-point singular support; one is smooth. Match each by what its singular support is, then check the direction.",
-          "explain": "(0)→1: $\\delta_0$ — point singularity, isotropic. (1)→3: hyperplane jump — singular only on the hyperplane, with conormal direction $\\xi=t\\,e_1$. (2)→0: smooth functions have empty WF. (3)→2: a hypersurface measure is singular on the surface, with conormal pointing radially. The pattern: $\\mathrm{WF}$ of an indicator/measure on a smooth submanifold $S$ is the conormal bundle $N^*S\\setminus 0$."
+          "explain": "$\\delta_0$ — point singularity, isotropic. Hyperplane jump — singular only on the hyperplane, with conormal direction $\\xi=t\\,e_1$. Smooth functions have empty WF. A hypersurface measure is singular on the surface, with conormal pointing radially. The pattern: $\\mathrm{WF}$ of an indicator/measure on a smooth submanifold $S$ is the conormal bundle $N^*S\\setminus 0$."
         }
       ]
     },
@@ -87,7 +87,7 @@
             2
           ],
           "hint": "The principal-symbol composition formula and the *full*-symbol composition formula are not the same. Which choice would only be correct if you stopped at the leading term?",
-          "explain": "(0,1,2) are core. (3) is wrong: the FULL composition symbol is the asymptotic series $p\\#q\\sim p\\,q + (\\partial_\\xi p)(\\partial_x q)/i + \\cdots$; the pointwise product is correct only at the PRINCIPAL-symbol level (top order). The lower-order terms are exactly the structure that makes the calculus interesting — they generate non-trivial commutators $[P,Q]$ at order $m_1+m_2-1$."
+          "explain": "The composition rule, the $H^s$ bounds and the inclusion of differential operators are core. The full symbol is not the pointwise product: the FULL composition symbol is the asymptotic series $p\\#q\\sim p\\,q + (\\partial_\\xi p)(\\partial_x q)/i + \\cdots$; the pointwise product is correct only at the PRINCIPAL-symbol level (top order). The lower-order terms are exactly the structure that makes the calculus interesting — they generate non-trivial commutators $[P,Q]$ at order $m_1+m_2-1$."
         },
         {
           "type": "matching",
@@ -111,7 +111,7 @@
             0
           ],
           "hint": "Two of these are objects (operator / function-class), two are derived constructions (principal symbol / adjoint). For the derived ones, ask 'what does taking adjoints / leading terms give?'.",
-          "explain": "(0)→3: principal symbol is the coordinate-invariant top-order data on $T^*\\mathbb{R}^n\\setminus 0$. (1)→2: smoothing operators have $C^\\infty$ kernel and map every $H^s$ into $C^\\infty$. (2)→0: the adjoint's principal symbol is the conjugate of the original's. (3)→1: the symbol class is the function space the operator's kernel comes from after Fourier inversion."
+          "explain": "Principal symbol is the coordinate-invariant top-order data on $T^*\\mathbb{R}^n\\setminus 0$. Smoothing operators have $C^\\infty$ kernel and map every $H^s$ into $C^\\infty$. The adjoint's principal symbol is the conjugate of the original's. The symbol class is the function space the operator's kernel comes from after Fourier inversion."
         }
       ]
     },
@@ -150,7 +150,7 @@
           ],
           "answer": 2,
           "hint": "One step takes for granted that any property of an invariant set passes to its projection. Test that step against a small example: pick two cotangent points above the same $x$ and trace where the bicharacteristic flow sends them.",
-          "explain": "Step 2 is the error. Bicharacteristic flow lives on $T^*M\\setminus 0$, NOT on $M$: two distinct $\\xi$ at the same $x$ flow to different cotangent points whose base projections diverge. There is no well-defined 'projected flow' on $M$ — the geometry that propagation describes is genuinely cotangent-bundle, not base-manifold. This is the conceptual win of microlocal analysis over the older 'singularities follow characteristics' picture: the curves live in phase space, not configuration space."
+          "explain": "Step 3 is the error. Bicharacteristic flow lives on $T^*M\\setminus 0$, NOT on $M$: two distinct $\\xi$ at the same $x$ flow to different cotangent points whose base projections diverge. There is no well-defined 'projected flow' on $M$ — the geometry that propagation describes is genuinely cotangent-bundle, not base-manifold. This is the conceptual win of microlocal analysis over the older 'singularities follow characteristics' picture: the curves live in phase space, not configuration space."
         }
       ]
     },
@@ -168,7 +168,7 @@
           ],
           "answer": 1,
           "hint": "An elliptic ΨDO is rarely literally invertible (e.g. $-\\Delta$ has zero modes on a torus). The right condition relaxes 'exact inverse' to 'inverse modulo something harmless'. What is the natural class of harmless errors?",
-          "explain": "Smoothing remainders are the right error class: $R\\in\\Psi^{-\\infty}$ maps every $H^s$ into $C^\\infty$, so $R\\,u$ is automatically smoother than anything in sight. A parametrix gives a left and right inverse modulo this. (0) is too strong — global zero modes / boundary conditions break it. (2) misses that $Q$ inherits structure all the way down. (3) elliptic doesn't require self-adjoint."
+          "explain": "Smoothing remainders are the right error class: $R\\in\\Psi^{-\\infty}$ maps every $H^s$ into $C^\\infty$, so $R\\,u$ is automatically smoother than anything in sight. A parametrix gives a left and right inverse modulo this. An exact inverse is too strong — global zero modes / boundary conditions break it. Matching only the principal symbol misses that $Q$ inherits structure all the way down. And elliptic doesn't require self-adjoint."
         },
         {
           "type": "multi-select",
@@ -185,7 +185,7 @@
             2
           ],
           "hint": "Three of the four follow from chasing the parametrix identity through the Sobolev mapping bound. The fourth would only hold for a specific value of $m$.",
-          "explain": "(0,1,2) follow from $u=Qf-R u$: $Qf$ is in $H^{s+m}$ when $f\\in H^s$, and the smoothing remainder is in $C^\\infty$. Iterating gives full $C^\\infty$ for $C^\\infty$ data, and the WF equality on the elliptic set. (3) is wrong: $P\\in\\Psi^m$ is bounded $H^s\\to H^{s-m}$, in particular $L^2\\to L^2$ only when $m\\le 0$; for $m=2$ (Laplacian) it maps $H^2\\to L^2$, not $L^2\\to L^2$."
+          "explain": "The three regularity statements follow from $u=Qf-R u$: $Qf$ is in $H^{s+m}$ when $f\\in H^s$, and the smoothing remainder is in $C^\\infty$. Iterating gives full $C^\\infty$ for $C^\\infty$ data, and the WF equality on the elliptic set. $P$ is not always bounded on $L^2$: $P\\in\\Psi^m$ is bounded $H^s\\to H^{s-m}$, in particular $L^2\\to L^2$ only when $m\\le 0$; for $m=2$ (Laplacian) it maps $H^2\\to L^2$, not $L^2\\to L^2$."
         },
         {
           "type": "ordering",
@@ -205,7 +205,7 @@
             0
           ],
           "hint": "One step is purely a hypothesis check; one is purely a leading-order definition; two are recursive lower-order constructions; one is the final verification. Order them by what depends on what — the lower-order corrections need the leading term first.",
-          "explain": "(3) Check ellipticity. (2) Define the leading symbol $q_0=1/p_m$. (4) Solve the order-by-order corrections so the composition $q\\#p$ matches $1$ to all orders. (1) Sum the asymptotic series via Borel summation to get a genuine symbol. (0) Verify the remainder is smoothing. Skipping any step breaks the construction: e.g. defining $q_0$ before checking ellipticity divides by zero on the characteristic variety."
+          "explain": "(1) Check ellipticity. (2) Define the leading symbol $q_0=1/p_m$. (3) Solve the order-by-order corrections so the composition $q\\#p$ matches $1$ to all orders. (4) Sum the asymptotic series via Borel summation to get a genuine symbol. (5) Verify the remainder is smoothing. Skipping any step breaks the construction: e.g. defining $q_0$ before checking ellipticity divides by zero on the characteristic variety."
         }
       ]
     },
@@ -223,7 +223,7 @@
           ],
           "answer": 0,
           "hint": "Stationary phase says only the critical points of $\\phi$ in the integration variables contribute. What constraint does that critical-point condition place on the cotangent points $(x,\\cdot)$ and $(y,\\cdot)$ that the FIO relates?",
-          "explain": "Stationary phase localizes on $d_\\xi\\phi=0$ (the critical set $C_\\phi$); on this set the cotangent points $(x,d_x\\phi)$ and $(y,-d_y\\phi)$ are paired, and the resulting relation is automatically Lagrangian by the non-degeneracy of $\\phi$. (1) is the special case $\\phi=(x-y)\\cdot\\xi$ giving the diagonal — i.e. ΨDOs. (2) the amplitude controls smoothness, not the canonical relation. (3) gives no constraint, defeating the purpose."
+          "explain": "Stationary phase localizes on $d_\\xi\\phi=0$ (the critical set $C_\\phi$); on this set the cotangent points $(x,d_x\\phi)$ and $(y,-d_y\\phi)$ are paired, and the resulting relation is automatically Lagrangian by the non-degeneracy of $\\phi$. The diagonal is the special case $\\phi=(x-y)\\cdot\\xi$ — i.e. ΨDOs. The amplitude controls smoothness, not the canonical relation. The entire product gives no constraint, defeating the purpose."
         },
         {
           "type": "multi-select",
@@ -240,7 +240,7 @@
             2
           ],
           "hint": "Three of these are textbook structural facts about FIOs as wavefront-set movers. The fourth conflates 'is an FIO' with 'is bounded on $L^2$' without checking the order.",
-          "explain": "(0,1,2) are the textbook story. (3) is wrong: an FIO of order $m$ maps $H^s\\to H^{s-m}$ just like a ΨDO; only zero-order FIOs map $L^2\\to L^2$, and even those need the canonical relation to be a graph (the local-graph condition of Hörmander). FIOs of positive order are not $L^2$-bounded."
+          "explain": "The first three are the textbook story. Not every FIO is bounded on $L^2$: an FIO of order $m$ maps $H^s\\to H^{s-m}$ just like a ΨDO; only zero-order FIOs map $L^2\\to L^2$, and even those need the canonical relation to be a graph (the local-graph condition of Hörmander). FIOs of positive order are not $L^2$-bounded."
         },
         {
           "type": "matching",
@@ -264,7 +264,7 @@
             1
           ],
           "hint": "Two of these are functions you write down (a phase and an amplitude); two are derived geometric objects (a critical set and the Lagrangian it defines). For each, ask: which controls geometry, and which controls smoothness/order?",
-          "explain": "(0)→2: the phase is the geometric input — its differentials define the canonical relation. (1)→3: the amplitude is the analytic input — its order controls the operator's mapping behavior. (2)→1: the Lagrangian is the geometric output — the submanifold of $T^*X\\times T^*Y$ that the operator quantizes. (3)→0: the critical set is the bridge — it's where stationary phase concentrates and parameterizes $\\Lambda$."
+          "explain": "The phase is the geometric input — its differentials define the canonical relation. The amplitude is the analytic input — its order controls the operator's mapping behavior. The Lagrangian is the geometric output — the submanifold of $T^*X\\times T^*Y$ that the operator quantizes. The critical set is the bridge — it's where stationary phase concentrates and parameterizes $\\Lambda$."
         }
       ]
     },
@@ -315,7 +315,7 @@
             0
           ],
           "hint": "Two of the steps are diagnostic (compute, observe what fails); two are remedial (impose a condition, then conclude); one is the prerequisite that the rest depend on. Group them, then sequence inside each group.",
-          "explain": "(4) State the equation. (1) Compute the full symbol — discovers the semiclassical characteristic sphere $|\\xi|=k$ (the principal symbol $-|\\xi|^2$ alone is elliptic). (2) Diagnose the failure: $1/p$ blows up on $|\\xi|=k$, no naive parametrix. (3) Impose the radiation condition — selects outgoing bicharacteristics. (0) Apply Hörmander on the selected sheet to extract well-posedness. The order is forced: you can't apply propagation before selecting the sheet, can't select before knowing what fails, can't diagnose before computing the symbol, can't compute the symbol before writing the equation."
+          "explain": "(1) State the equation. (2) Compute the full symbol — discovers the semiclassical characteristic sphere $|\\xi|=k$ (the principal symbol $-|\\xi|^2$ alone is elliptic). (3) Diagnose the failure: $1/p$ blows up on $|\\xi|=k$, no naive parametrix. (4) Impose the radiation condition — selects outgoing bicharacteristics. (5) Apply Hörmander on the selected sheet to extract well-posedness. The order is forced: you can't apply propagation before selecting the sheet, can't select before knowing what fails, can't diagnose before computing the symbol, can't compute the symbol before writing the equation."
         }
       ]
     }

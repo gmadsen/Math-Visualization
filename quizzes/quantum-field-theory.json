@@ -15,7 +15,7 @@
           ],
           "answer": 0,
           "hint": "The classical Poisson bracket $\\{\\phi(\\vec x),\\pi(\\vec y)\\}_{\\mathrm{PB}}$ is a $\\delta$-function; quantization promotes brackets to operator commutators or anticommutators. Spin-statistics decides which.",
-          "explain": "$[\\phi(\\vec x),\\pi(\\vec y)] = i\\hbar\\,\\delta^3(\\vec x-\\vec y)$ is the field-theoretic analogue of $[\\hat q,\\hat p] = i\\hbar$ in QM, with the Kronecker delta upgraded to a Dirac delta. Choice 1 would mean classical commuting variables — no quantum theory. Choice 2 is the canonical relation for fermion fields ($\\{\\psi_\\alpha,\\psi^\\dagger_\\beta\\} = \\delta_{\\alpha\\beta}\\delta^3$), forced by spin-statistics. Choice 3 mistakes which pair gets the delta — $[\\phi,\\phi]$ at equal times vanishes."
+          "explain": "$[\\phi(\\vec x),\\pi(\\vec y)] = i\\hbar\\,\\delta^3(\\vec x-\\vec y)$ is the field-theoretic analogue of $[\\hat q,\\hat p] = i\\hbar$ in QM, with the Kronecker delta upgraded to a Dirac delta. A zero commutator would mean classical commuting variables — no quantum theory. The anticommutator is the canonical relation for fermion fields ($\\{\\psi_\\alpha,\\psi^\\dagger_\\beta\\} = \\delta_{\\alpha\\beta}\\delta^3$), forced by spin-statistics. Putting the delta in $[\\phi,\\phi]$ mistakes which pair gets the delta — $[\\phi,\\phi]$ at equal times vanishes."
         },
         {
           "type": "multi-select",
@@ -32,7 +32,7 @@
             2
           ],
           "hint": "The mode-expansion machinery doesn't delete anything by hand. What does the negative-energy branch get reinterpreted AS, and what conserved quantity gets recoordinated alongside?",
-          "explain": "(0) Both signs of $E$ are kept, but only one sign of energy appears in the spectrum: $a_p^\\dagger$ raises energy by $E_p>0$. (1) Normal ordering subtracts the zero-point divergence $\\sum_p \\tfrac12 E_p$; what remains is a non-negative number operator. (2) The current $j^\\mu$ is a charge current (number minus antinumber weighted by $U(1)$ charge), so $j^0$ being indefinite is exactly correct. (3) is the pre-QFT misreading — modern formalism keeps both branches and reinterprets, it does not project."
+          "explain": "Both signs of $E$ are kept, but only one sign of energy appears in the spectrum: $a_p^\\dagger$ raises energy by $E_p>0$. Normal ordering subtracts the zero-point divergence $\\sum_p \\tfrac12 E_p$; what remains is a non-negative number operator. The current $j^\\mu$ is a charge current (number minus antinumber weighted by $U(1)$ charge), so $j^0$ being indefinite is exactly correct. Projecting out the negative-energy waves by hand is the pre-QFT misreading — modern formalism keeps both branches and reinterprets, it does not project."
         },
         {
           "type": "ordering",
@@ -50,7 +50,7 @@
             0
           ],
           "hint": "Which step depends on which? You can't define a vacuum until something exists to annihilate; you can't extract creation operators until you have an algebra to decompose.",
-          "explain": "(1) Promotion to operators is the conceptual leap. (2) The canonical bracket fixes the algebra. (3) Mode expansion diagonalizes the free Hamiltonian and exhibits the harmonic-oscillator structure. (0) The vacuum is the kernel of all annihilation operators, and Fock space is built from it. Out of order: e.g. trying to define $|0\\rangle$ before having the $a_p$ algebra is circular — there's nothing to annihilate."
+          "explain": "(1) Promotion to operators is the conceptual leap. (2) The canonical bracket fixes the algebra. (3) Mode expansion diagonalizes the free Hamiltonian and exhibits the harmonic-oscillator structure. (4) The vacuum is the kernel of all annihilation operators, and Fock space is built from it. Out of order: e.g. trying to define $|0\\rangle$ before having the $a_p$ algebra is circular — there's nothing to annihilate."
         }
       ]
     },
@@ -68,7 +68,7 @@
           ],
           "answer": 1,
           "hint": "Bosons commute. Compute $a_p^\\dagger a_q^\\dagger - a_q^\\dagger a_p^\\dagger$ from the canonical commutation relations; this fixes which symmetry the multi-particle states inherit.",
-          "explain": "$[a_p^\\dagger,a_q^\\dagger] = 0$ for bosons forces $a_p^\\dagger a_q^\\dagger|0\\rangle = a_q^\\dagger a_p^\\dagger|0\\rangle$, i.e. the two-particle state is symmetric under particle exchange. Iterating, the $n$-particle subspace is exactly $\\mathrm{Sym}^n\\mathcal{H}_1$. (2) is the fermion case (anticommuting $b_p^\\dagger$). (3) is the classical-statistics misreading: dropping labels via $S_n$ orbits gives Maxwell-Boltzmann counting, but bosonic interference requires the genuine symmetric tensor structure (the empirically falsified Gibbs paradox resolution before quantum statistics)."
+          "explain": "$[a_p^\\dagger,a_q^\\dagger] = 0$ for bosons forces $a_p^\\dagger a_q^\\dagger|0\\rangle = a_q^\\dagger a_p^\\dagger|0\\rangle$, i.e. the two-particle state is symmetric under particle exchange. Iterating, the $n$-particle subspace is exactly $\\mathrm{Sym}^n\\mathcal{H}_1$. $\\Lambda^n\\mathcal{H}_1$ is the fermion case (anticommuting $b_p^\\dagger$). The orbit space is the classical-statistics misreading: dropping labels via $S_n$ orbits gives Maxwell-Boltzmann counting, but bosonic interference requires the genuine symmetric tensor structure (the empirically falsified Gibbs paradox resolution before quantum statistics)."
         },
         {
           "type": "mcq",
@@ -105,7 +105,7 @@
             1
           ],
           "hint": "Two of these objects are spaces / vectors (a Hilbert space and a single state); one is an operator (eigenvalue gives a count); one is a foundational theorem (statement, not object). Sort by category first.",
-          "explain": "(0)→2: Fock space is the direct sum over all particle numbers. (1)→3: the vacuum is the no-particle state, killed by every annihilation operator. (2)→1: the number operator's eigenvalue on a multi-particle Fock state is the total particle count. (3)→0: the spin-statistics theorem is the Lorentz-invariance-plus-microcausality constraint that pins which spins go with commutators vs anticommutators."
+          "explain": "Fock space is the direct sum over all particle numbers. The vacuum is the no-particle state, killed by every annihilation operator. The number operator's eigenvalue on a multi-particle Fock state is the total particle count. The spin-statistics theorem is the Lorentz-invariance-plus-microcausality constraint that pins which spins go with commutators vs anticommutators."
         }
       ]
     },
@@ -123,7 +123,7 @@
           ],
           "answer": 1,
           "hint": "Feynman's path integral is famous for what it sums over. Once you remember that, the right weight (whose $\\hbar\\to 0$ stationary phase recovers the Euler-Lagrange equation) picks itself out.",
-          "explain": "$\\int\\mathcal{D}\\phi\\,e^{iS[\\phi]/\\hbar}$ sums over every $\\phi(x)$ — classical solutions, near-misses, wildly non-classical paths — weighted by the phase $e^{iS}$. As $\\hbar\\to 0$, stationary phase localizes the integral on $\\delta S = 0$ (the Euler-Lagrange equation), recovering classical mechanics. (0) Restricting to classical paths drops the quantum content entirely. (2) $|S|^2$ would be a probability weight, not a phase, and would not interfere. (3) Drops the integration that makes it quantum."
+          "explain": "$\\int\\mathcal{D}\\phi\\,e^{iS[\\phi]/\\hbar}$ sums over every $\\phi(x)$ — classical solutions, near-misses, wildly non-classical paths — weighted by the phase $e^{iS}$. As $\\hbar\\to 0$, stationary phase localizes the integral on $\\delta S = 0$ (the Euler-Lagrange equation), recovering classical mechanics. Restricting to classical paths drops the quantum content entirely. $|S|^2$ would be a probability weight, not a phase, and would not interfere. A single classical-action exponential drops the integration that makes it quantum."
         },
         {
           "type": "spot-the-error",
@@ -136,7 +136,7 @@
           ],
           "answer": 2,
           "hint": "Stationary-phase asymptotics localizes on a particular condition involving derivatives of the exponent. Re-read each step against that condition; only one step misstates it.",
-          "explain": "Step 2 confuses 'zero action' with 'stationary action'. Stationary phase localizes $\\int e^{iS/\\hbar}$ on the configurations where $\\delta S/\\delta\\phi = 0$ — the Euler-Lagrange equation — NOT on $S = 0$. A path with $S[\\phi]\\ne 0$ but $\\delta S = 0$ (a non-trivial classical solution) is the dominant contribution. The classical principle is 'stationary action' for a reason. The fix: replace 'paths with $S=0$' by 'paths satisfying $\\delta S/\\delta\\phi = 0$'."
+          "explain": "Step 3 confuses 'zero action' with 'stationary action'. Stationary phase localizes $\\int e^{iS/\\hbar}$ on the configurations where $\\delta S/\\delta\\phi = 0$ — the Euler-Lagrange equation — NOT on $S = 0$. A path with $S[\\phi]\\ne 0$ but $\\delta S = 0$ (a non-trivial classical solution) is the dominant contribution. The classical principle is 'stationary action' for a reason. The fix: replace 'paths with $S=0$' by 'paths satisfying $\\delta S/\\delta\\phi = 0$'."
         },
         {
           "type": "mcq",
@@ -149,7 +149,7 @@
           ],
           "answer": 0,
           "hint": "Compare $e^{iS/\\hbar}$ to the Wick-rotated form when $S_E > 0$. Which standard distribution from statistical mechanics has the same functional shape?",
-          "explain": "$iS \\to -S_E$ converts the oscillating weight $e^{iS/\\hbar}$ to a decaying weight $e^{-S_E/\\hbar}$, identical in form to a Boltzmann factor with $\\beta\\hbar \\leftrightarrow 1$. This is the duality between Euclidean QFT and classical statistical mechanics in $d+1$ dimensions: phase transitions in spin systems map to RG flow in the dual QFT, lattice regularizations of QFT compute thermodynamic quantities, and Monte Carlo methods cross over freely. (1) Wrong sign — Euclidean rotation REGULATES the integral, doesn't make it divergent. (2) The Euclidean integral is mathematically well-defined; unitary Lorentzian results are recovered by analytic continuation back."
+          "explain": "$iS \\to -S_E$ converts the oscillating weight $e^{iS/\\hbar}$ to a decaying weight $e^{-S_E/\\hbar}$, identical in form to a Boltzmann factor with $\\beta\\hbar \\leftrightarrow 1$. This is the duality between Euclidean QFT and classical statistical mechanics in $d+1$ dimensions: phase transitions in spin systems map to RG flow in the dual QFT, lattice regularizations of QFT compute thermodynamic quantities, and Monte Carlo methods cross over freely. The weight $e^{+S_E/\\hbar}$ has the wrong sign — Euclidean rotation REGULATES the integral, doesn't make it divergent. Nor is it undefined: the Euclidean integral is mathematically well-defined; unitary Lorentzian results are recovered by analytic continuation back."
         }
       ]
     },
@@ -167,7 +167,7 @@
           ],
           "answer": 0,
           "hint": "The propagator is the Green's function of the free equation of motion. For a massive scalar that's $(\\Box+m^2)G(x)=-i\\delta^4(x)$; Fourier-transforming gives the momentum-space propagator. The $+i\\epsilon$ prescription enforces causal/Feynman boundary conditions.",
-          "explain": "$i/(p^2-m^2+i\\epsilon)$ is the Feynman propagator — the Green's function of $(\\Box+m^2)$ with the $+i\\epsilon$ contour displacing poles into the lower-left and upper-right of the complex $p^0$ plane, so the contour integration picks up positive-energy modes propagating forward in time and negative-energy modes (=antiparticles) propagating backward. (1) is Euclidean. (2) is the on-shell delta function (LSZ external states), not an internal-line propagator. (3) is a plane wave, not a Green's function."
+          "explain": "$i/(p^2-m^2+i\\epsilon)$ is the Feynman propagator — the Green's function of $(\\Box+m^2)$ with the $+i\\epsilon$ contour displacing poles into the lower-left and upper-right of the complex $p^0$ plane, so the contour integration picks up positive-energy modes propagating forward in time and negative-energy modes (=antiparticles) propagating backward. $1/(p^2+m^2)$ is Euclidean. $\\delta(p^2-m^2)$ is the on-shell delta function (LSZ external states), not an internal-line propagator. $e^{-ip\\cdot x}$ is a plane wave, not a Green's function."
         },
         {
           "type": "numeric",
@@ -199,7 +199,7 @@
             1
           ],
           "hint": "Two of the diagram pieces are point-like (interaction terms or scattering endpoints) and two carry momenta (on-shell external, off-shell virtual / loop). Sort by 'Is this on-shell?' first, then by 'Does this introduce an integration?'.",
-          "explain": "(0)→2: internal lines = propagators, off-shell. (1)→3: vertices = couplings from the interaction Lagrangian. (2)→1: external lines = on-shell wave functions from LSZ. (3)→0: closed loops introduce momentum integrals and are responsible for both the running coupling and the UV divergences that need renormalization. Tree-level diagrams have $L=0$ and recover classical scattering; loops are quantum corrections."
+          "explain": "Internal lines = propagators, off-shell. Vertices = couplings from the interaction Lagrangian. External lines = on-shell wave functions from LSZ. Closed loops introduce momentum integrals and are responsible for both the running coupling and the UV divergences that need renormalization. Tree-level diagrams have $L=0$ and recover classical scattering; loops are quantum corrections."
         }
       ]
     },
@@ -217,7 +217,7 @@
           ],
           "answer": 1,
           "hint": "Sign of $\\beta$ tells you the direction of running. Solve $d\\alpha/d\\ln\\mu = +2\\alpha^2/(3\\pi)$ for $\\alpha(\\mu_2)$ in terms of $\\alpha(\\mu_1)$; does the right-hand side push $\\alpha$ up or down with $\\mu$?",
-          "explain": "Integrating $d\\alpha/d\\ln\\mu = 2\\alpha^2/(3\\pi)$ gives $1/\\alpha(\\mu_2) = 1/\\alpha(\\mu_1) - (2/3\\pi)\\ln(\\mu_2/\\mu_1)$. Since the right side decreases with $\\mu_2 > \\mu_1$, $\\alpha(\\mu_2) > \\alpha(\\mu_1)$. Numerically, $\\alpha(M_Z) \\approx 1/128$ vs $\\alpha(0) \\approx 1/137$ — the running has been measured at LEP. (3) is the Landau pole: $\\alpha$ does diverge at a finite scale (the Landau scale, $\\sim 10^{286}\\,\\mathrm{GeV}$ in pure QED), but it's astronomically far above any physical scale, and embedding QED in the Standard Model fixes it (the U(1)_Y of the SM merges with SU(2)_L)."
+          "explain": "Integrating $d\\alpha/d\\ln\\mu = 2\\alpha^2/(3\\pi)$ gives $1/\\alpha(\\mu_2) = 1/\\alpha(\\mu_1) - (2/3\\pi)\\ln(\\mu_2/\\mu_1)$. Since the right side decreases with $\\mu_2 > \\mu_1$, $\\alpha(\\mu_2) > \\alpha(\\mu_1)$. Numerically, $\\alpha(M_Z) \\approx 1/128$ vs $\\alpha(0) \\approx 1/137$ — the running has been measured at LEP. The coupling does not blow up at every scale, but there is a Landau pole: $\\alpha$ does diverge at a finite scale (the Landau scale, $\\sim 10^{286}\\,\\mathrm{GeV}$ in pure QED), but it's astronomically far above any physical scale, and embedding QED in the Standard Model fixes it (the U(1)_Y of the SM merges with SU(2)_L)."
         },
         {
           "type": "multi-select",
@@ -234,7 +234,7 @@
             2
           ],
           "hint": "Three of these are textbook statements; one mischaracterizes what renormalization actually does (especially in light of Wilson's effective-field-theory reframing).",
-          "explain": "(0,1,2) are the standard story. (3) is wrong on the modern reading: Wilson reframed renormalization as integrating out modes above scale $\\Lambda$; the resulting effective theory is sensitive to high-scale physics through the values of low-energy couplings, not through divergences. The 'infinities' aren't inconsistencies — they signal that perturbation theory loses meaning above some scale, and the cure is matching to a UV completion. Even non-renormalizable theories make sense as effective field theories below a cutoff."
+          "explain": "The regulators, the counterterms and the finiteness condition are the standard story. The last statement is wrong on the modern reading: Wilson reframed renormalization as integrating out modes above scale $\\Lambda$; the resulting effective theory is sensitive to high-scale physics through the values of low-energy couplings, not through divergences. The 'infinities' aren't inconsistencies — they signal that perturbation theory loses meaning above some scale, and the cure is matching to a UV completion. Even non-renormalizable theories make sense as effective field theories below a cutoff."
         },
         {
           "type": "ordering",
@@ -254,7 +254,7 @@
             0
           ],
           "hint": "One of these steps is purely formal (no physics yet); one is purely a calculation; two are bookkeeping (counterterms vs scheme choice — which constrains the other?). Sort by what depends on what.",
-          "explain": "(2) Regulator first — without one, the integral is formally infinite and you can't manipulate it. (1) Compute, find the divergence as $\\epsilon\\to 0$ or $\\Lambda\\to\\infty$. (4) Counterterms are designed to cancel the divergence — but their finite parts are scheme-dependent. (3) The scheme fixes the finite remainder. (0) The result is then a finite expression in the renormalized coupling at scale $\\mu$. Skipping the scheme (3) would leave the answer ambiguous up to a finite redefinition; that ambiguity is exactly the renormalization-group freedom."
+          "explain": "(1) Regulator first — without one, the integral is formally infinite and you can't manipulate it. (2) Compute, find the divergence as $\\epsilon\\to 0$ or $\\Lambda\\to\\infty$. (3) Counterterms are designed to cancel the divergence — but their finite parts are scheme-dependent. (4) The scheme fixes the finite remainder. (5) The result is then a finite expression in the renormalized coupling at scale $\\mu$. Skipping the scheme (4) would leave the answer ambiguous up to a finite redefinition; that ambiguity is exactly the renormalization-group freedom."
         }
       ]
     },
@@ -296,7 +296,7 @@
             1
           ],
           "hint": "Count gauge generators: $\\dim\\mathfrak{su}(N) = N^2-1$, $\\dim\\mathfrak{u}(1) = 1$. Match to the boson counts on the right. The Higgs is a mechanism, not a gauge factor — it acts on the previous three.",
-          "explain": "(0)→2: $\\dim\\mathfrak{su}(3) = 8$ — 8 gluons, color-charged because $\\mathfrak{su}(3)$ is non-Abelian. (1)→3: $\\dim\\mathfrak{su}(2) = 3$ — three weak bosons; $W^\\pm$ are the charged combinations and $W^3$ mixes with $B$. (2)→0: $\\dim\\mathfrak{u}(1) = 1$ — single hypercharge boson. (3)→1: the Higgs mechanism is the dynamics breaking $\\mathrm{SU}(2)_L\\times\\mathrm{U}(1)_Y\\to\\mathrm{U}(1)_{\\mathrm{em}}$, giving $W^\\pm,Z$ masses while preserving renormalizability — and was directly confirmed at the LHC in 2012."
+          "explain": "$\\dim\\mathfrak{su}(3) = 8$ — 8 gluons, color-charged because $\\mathfrak{su}(3)$ is non-Abelian. $\\dim\\mathfrak{su}(2) = 3$ — three weak bosons; $W^\\pm$ are the charged combinations and $W^3$ mixes with $B$. $\\dim\\mathfrak{u}(1) = 1$ — single hypercharge boson. The Higgs mechanism is the dynamics breaking $\\mathrm{SU}(2)_L\\times\\mathrm{U}(1)_Y\\to\\mathrm{U}(1)_{\\mathrm{em}}$, giving $W^\\pm,Z$ masses while preserving renormalizability — and was directly confirmed at the LHC in 2012."
         },
         {
           "type": "spot-the-error",
@@ -309,7 +309,7 @@
           ],
           "answer": 2,
           "hint": "Compute the electric charge $Q = I_3 + Y$ (in the $Y$-defined-as-$2(Q-I_3)$ convention used here) of the Higgs vev in its electroweak quantum numbers. Which generator (and therefore which gauge boson) annihilates $\\langle\\phi\\rangle$?",
-          "explain": "Step 2 is the error. The Higgs vev $\\langle\\phi\\rangle$ has electroweak quantum numbers $(I_3,Y) = (-1/2, +1)$, so the electric charge $Q = I_3 + Y/2 = 0$ on the vev. The combination of $W^3$ and $B$ that couples to $Q$ is the photon $A_\\mu = \\sin\\theta_W W^3_\\mu + \\cos\\theta_W B_\\mu$, and since $Q\\langle\\phi\\rangle = 0$, the photon does NOT couple to the vev and therefore remains exactly massless — the unbroken $\\mathrm{U}(1)_{\\mathrm{em}}$. Experimental photon-mass bounds are $m_\\gamma < 10^{-18}\\,\\mathrm{eV}$, indistinguishable from zero — masslessness is a structural consequence of the Higgs mechanism, not an approximation."
+          "explain": "Step 3 is the error. The Higgs vev $\\langle\\phi\\rangle$ has electroweak quantum numbers $(I_3,Y) = (-1/2, +1)$, so the electric charge $Q = I_3 + Y/2 = 0$ on the vev. The combination of $W^3$ and $B$ that couples to $Q$ is the photon $A_\\mu = \\sin\\theta_W W^3_\\mu + \\cos\\theta_W B_\\mu$, and since $Q\\langle\\phi\\rangle = 0$, the photon does NOT couple to the vev and therefore remains exactly massless — the unbroken $\\mathrm{U}(1)_{\\mathrm{em}}$. Experimental photon-mass bounds are $m_\\gamma < 10^{-18}\\,\\mathrm{eV}$, indistinguishable from zero — masslessness is a structural consequence of the Higgs mechanism, not an approximation."
         }
       ]
     }
