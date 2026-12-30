@@ -15,6 +15,7 @@ import { COVER, CURVES, FIGURES as ANALYSIS, LISTED, SWING, TERMS, covers, greed
 import { FIGURES as COHOMOLOGY, cech, degree, jumps, line as onLine, sections, sequence, top as topDegree } from '../js/figures/cohomology-planes-scene.mjs';
 import { CURVES as CUBICS, FIELDS, FIGURES as LFUNCTIONS, FORMS as EIGENFORMS, atOne, classNumber, corrected, curveCoefficients, curvePoints, etaProduct, kept, kronecker, lambda, onAxis, powers as primePowers, product as eulerProduct, trace as curveTrace, zeta } from '../js/figures/lfunction-planes-scene.mjs';
 import { CLASSES, FIELDS as ADJOINED, FIGURES as GALOIS, ROOTS4, SERIES, SIGNS, auto, conjugates, factored, fixed, generated, kept as keptRelations, order as orderOf, phi, powerOfTwo, realRoots } from '../js/figures/galois-planes-scene.mjs';
+import { FIGURES as SHEAVES, agrees, axioms, equalOn, fibres, runs, zeroIn } from '../js/figures/sheaf-planes-scene.mjs';
 import { FIGURES as DIRICHLET, combine, complete, divisorSums, multiplicative, perron, powers, primePowers as splitPowers, series } from '../js/figures/dirichlet-planes-scene.mjs';
 import { CURVES as PLANE, FIGURES as DERHAM, exact, fibre as differentials, fraction, hasPrimitive, hodge, part, reduce } from '../js/figures/derham-planes-scene.mjs';
 import { FIGURES as PADIC, ball, nearest as nearestNumber, order, place, sides, size, solvable, squares, val as power, witness } from '../js/figures/padic-planes-scene.mjs';
@@ -29,7 +30,7 @@ import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, n
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -374,6 +375,13 @@ for (const [page, figures] of Object.entries(PAGES)) {
     });
   }
 }
+
+test('sheaves: gluing, the two axioms, germs, connected parts, units and fibres', () => {
+  assert.deepEqual([agrees([0, 1, 0, 1.5]), agrees([1, 1, 0, 1.5])], [[true, true], [false, true]]);
+  assert.deepEqual([axioms([[1, 0], [0, 1]]), axioms([[1, 2], [1, 1]])], [{ locality: true, gluing: false }, { locality: false, gluing: true }]);
+  assert.deepEqual([equalOn('abs', 0.5, 0.5), equalOn('abs', 0.5, 1), equalOn('poly', 0.5, 0.25)], [true, false, false]);
+  assert.deepEqual(runs([true, true, false, true]), [[0, 1], [3, 3]]); assert.deepEqual([zeroIn(0, 1), zeroIn(0.9, 0.25)], [false, true]); assert.deepEqual(fibres(1, [0, 0, 0, 1]), [1, 1, 1, 2]);
+});
 
 test('Dirichlet series: sums over divisors, multiplicative sequences, characters and Perron\'s integral', () => {
   assert.deepEqual(divisorSums([1, -1, -1, 0, -1, 1, -1, 0, 0, 1]), [1, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
