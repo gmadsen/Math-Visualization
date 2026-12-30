@@ -65,7 +65,7 @@ export const clash = (s) => s.marks[SUM] === 1 && s.marks[PRODUCT] === 1;
 /** @param {Mode} mode @param {number} [goal] @returns {State} */
 export const opening = (mode, goal = 0) => ({ goal, c: mode === 'poly' ? Array.from({ length: NUMBERS[goal].degree + 1 }, (_, i) => (i === 1 ? 1 : i === 0 ? -2 : 0)) : [], marks: mode === 'sort' ? Array(9).fill(0) : [] });
 /** @param {Mode} mode @returns {[number, number]} */
-export const sizeOf = (mode) => (mode === 'poly' ? [480, 250] : [480, 236]);
+export const sizeOf = (mode) => (mode === 'poly' ? [480, 268] : [480, 236]);
 /** The buttons there are now. In poly, 2i raises the coefficient of x^i and 2i + 1 lowers it. @param {Mode} mode @param {State} s @returns {number[]} */
 export const buttons = (mode, s) => (mode === 'sort' ? s.marks.map((_, k) => k) : s.c.flatMap((v, i) => [...(v < LIMIT ? [2 * i] : []), ...(v > -LIMIT ? [2 * i + 1] : [])]));
 /** The state after button k. @param {Mode} mode @param {State} s @param {number} k @returns {State} */
@@ -181,12 +181,12 @@ export function draw(mode, s, focus = null) {
   const n = s.c.length, W = 80, left = 240 - (W * n) / 2, v = value(s), root = isRoot(s), zero = s.c.every((x) => x === 0);
   for (let j = 0; j < n; j++) {
     const i = n - 1 - j, x = left + W * j + 8, w = W - 16, list = buttons(mode, s);
-    if (list.includes(2 * i)) cell(2 * i, rect(x, 30, w, 28, wash('yellow'), 'var(--yellow)') + text(x + w / 2, 50, '+', MID, 18), [x, 30, w, 28]);
-    out.push(text(x + w / 2, 84, String(s.c[i]).replace('-', '−'), MID, 20), text(x + w / 2, 18, i ? POWER[i] : '1', MID + SOFT));
-    if (list.includes(2 * i + 1)) cell(2 * i + 1, rect(x, 98, w, 28, wash('yellow'), 'var(--yellow)') + text(x + w / 2, 118, '−', MID, 18), [x, 98, w, 28]);
+    if (list.includes(2 * i)) cell(2 * i, rect(x, 28, w, 40, wash('yellow'), 'var(--yellow)') + text(x + w / 2, 54, '+', MID, 18), [x, 28, w, 40]);
+    out.push(text(x + w / 2, 93, String(s.c[i]).replace('-', '−'), MID, 20), text(x + w / 2, 18, i ? POWER[i] : '1', MID + SOFT));
+    if (list.includes(2 * i + 1)) cell(2 * i + 1, rect(x, 104, w, 40, wash('yellow'), 'var(--yellow)') + text(x + w / 2, 130, '−', MID, 18), [x, 104, w, 40]);
   }
-  const at = (/** @type {number} */ t) => 240 + 50 * t, y = 206, out4 = Math.abs(v) > 4;
-  out.push(text(240, 158, `P(${NUMBERS[s.goal].svg})${root && !zero ? ' = 0' : ''}`, MID));
+  const at = (/** @type {number} */ t) => 240 + 50 * t, y = 224, out4 = Math.abs(v) > 4;
+  out.push(text(240, 176, `P(${NUMBERS[s.goal].svg})${root && !zero ? ' = 0' : ''}`, MID));
   out.push(`<line x1="${at(-4.4)}" y1="${y}" x2="${at(4.4)}" y2="${y}" stroke="var(--mute)" stroke-width="1.5"/>`);
   for (let t = -4; t <= 4; t++) out.push(`<line x1="${at(t)}" y1="${y - (t ? 4 : 9)}" x2="${at(t)}" y2="${y + (t ? 4 : 9)}" stroke="var(--mute)" stroke-width="1.5"/>`, text(at(t), y + 26, String(t).replace('-', '−'), MID + SOFT, 13));
   const cx = +at(Math.max(-4.5, Math.min(4.5, v))).toFixed(1), d = Math.sign(v), hue = root && !zero ? 'green' : 'pink';
