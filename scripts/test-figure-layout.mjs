@@ -13,6 +13,7 @@ import { FNS, X_MIN, X_MAX, PAD, START, averageSlope, homeView, meanValuePoints,
 import { SERIES, TERMS, partialSums, planeAt, planeX, planeY, verdict } from '../js/figures/dirichlet-half-planes-scene.mjs';
 import { PAIRS, RUNS, SOURCES, START as BELL_START, TABLES, combine, crossing, estimates, singlet, spread } from '../js/figures/bell-samples-scene.mjs';
 import { BOUNDS, CURVES, DEGREES, averages, limit, staysAway, trace } from '../js/figures/sato-tate-moments-scene.mjs';
+import { FNS as CAUCHY_FNS, GOALS as CAUCHY_GOALS, K_MAX, bound, radius, scene as cauchyScene } from '../js/figures/cauchy-bound-scene.mjs';
 import { MOST, binEdges, meanCount, tournament } from '../js/figures/tournament-paths-scene.mjs';
 
 test('niceStep picks 1, 2 or 5 times a power of ten with at least the asked spacing', () => {
@@ -346,4 +347,20 @@ test('bell-samples: the exact values, the largest singlet value, and samples tha
       if (n === 1600) assert.equal(runs.some((s) => s > 2), source.key !== 'within');
     }
   });
+});
+
+test('cauchy-bound: the bound never falls below the true value, every goal, and names in frame and clear at every radius', () => {
+  const states = /** @type {(keyof typeof CAUCHY_FNS)[]} */ (Object.keys(CAUCHY_FNS)).flatMap((fn) => Array.from({ length: K_MAX + 1 }, (_, k) => ({ fn, k })));
+  for (const s of states) {
+    assert.ok(bound(s) >= CAUCHY_FNS[s.fn].slope, `${s.fn} k=${s.k}`);
+    for (const [w, h] of [[640, 300], [330, 270]]) for (const l of cauchyScene(s, w, h).labels) assert.ok(l.ok, `${s.fn} k=${s.k} ${w}px: ${l.id}`);
+  }
+  // The maxima of |1 + z/4| and |sin z| over the circle, against a sample of it.
+  for (const r of [1, 2, 4]) {
+    let lin = 0, sin = 0;
+    for (let i = 0; i < 720; i++) { const x = r * Math.cos(i * Math.PI / 360), y = r * Math.sin(i * Math.PI / 360); lin = Math.max(lin, Math.hypot(1 + x / 4, y / 4)); sin = Math.max(sin, Math.hypot(Math.sin(x) * Math.cosh(y), Math.cos(x) * Math.sinh(y))); }
+    assert.ok(Math.abs(lin - CAUCHY_FNS.lin.max(r)) < 1e-9 && Math.abs(sin - CAUCHY_FNS.sin.max(r)) < 1e-9, `r=${r}`);
+  }
+  assert.equal(radius({ fn: 'two', k: 5 }), 32);
+  for (const g of CAUCHY_GOALS) assert.equal(states.some((s) => g.check(s) === true), !g.impossible, g.goal);
 });

@@ -137,13 +137,15 @@ const PAGES = [
     ],
   },
   {
-    // Analysis. draggable-points-2d engine: drag the z handle of the Möbius map.
+    // Analysis. Points moved in the plane by keys and by the mouse, a goal
+    // whose correct answer is that it cannot be done, and a figure module.
     page: 'complex-analysis.html',
     interact: [
-      { widget: 'w-mobius-drag', drag: '#mobdrag-svg circle[style*="grab"]', by: [-60, 40] },
-      { widget: 'w-arithmetic', range: '#w-arithmetic-za' },
-      // The one function on the amplitwist menu with no derivative: the readout says so.
-      { widget: 'w-amp', select: '#amp-fn', value: 'conj', expect: 'Not complex-differentiable' },
+      { widget: 'w-mobius-drag', drag: '#mobdrag-svg [data-key="z"]', by: [-60, 40] },
+      { widget: 'w-arithmetic', keys: '#ar-svg [data-key="w"]', press: ['ArrowLeft', 'ArrowLeft', 'ArrowUp'], verify: goalState('met') },
+      { widget: 'w-contour', click: '#ct-teach .mv-targets-acts button >> nth=0', verify: goalState('conceded') },
+      { widget: 'w-liouville', range: '#w-liouville-k' },
+      { widget: 'w-singularity', click: '#sg-svg [data-key="d4"]', verify: goalState('met') },
     ],
   },
   {
