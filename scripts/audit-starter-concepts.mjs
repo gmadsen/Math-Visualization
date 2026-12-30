@@ -92,10 +92,7 @@ for (const [t, d] of topicData) {
 }
 
 // --- Per-section structural stats ---
-// Single source of truth: scripts/lib/section-stats.mjs. mindmap.html
-// reads the same numbers via __MVConcepts.sectionStats (precomputed at
-// bundle-build time using the same lib). This audit emits the table
-// into audits/starter-concepts.md.
+// From scripts/lib/section-stats.mjs, into audits/starter-concepts.md.
 const sectionsJson = JSON.parse(readFileSync(join(conceptsDir, 'sections.json'), 'utf8'));
 const SECTION_ORDER = sectionsJson.sections.map((s) => s.title);
 const TOPIC_SECTION = topicSectionFromSectionsJson(sectionsJson);

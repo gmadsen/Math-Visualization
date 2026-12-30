@@ -88,7 +88,7 @@
 
 <div id="directory"></div>
 
-<footer>Data shared with <a href="./history.html">history.html</a> via <code>history-data.js</code> — edit there, both pages update.</footer>
+<!-- The people, eras and events live in history-data.js, shared with history.html: edit them there. -->
 </main>
 
 <script>
@@ -97,7 +97,8 @@
     const data = window.HISTORY_DATA_RAW;
     const dir = document.getElementById('directory');
     if(!data || !Array.isArray(data.people)){
-      dir.innerHTML = '<div class="empty-state">Could not load history-data.js — reload, or rebuild the repo.</div>';
+      dir.innerHTML = '<div class="empty-state">The directory did not load. Reload the page to try again.</div>';
+      console.error('[whos-who] history-data.js did not load');
       return;
     }
     const eras = data.eras || [];

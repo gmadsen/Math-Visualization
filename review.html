@@ -177,7 +177,7 @@
       </tr>
     </tbody>
   </table>
-  <p>A concept is <em>due</em> the first time $\Delta t$ crosses one of its intervals and stays due until re-quizzed. On a pass, the <code>at</code> stamp resets; the scheduler then advances to the next rung of the ladder. Falling off the end (past the final interval) keeps the concept due indefinitely.</p>
+  <p>A concept is <em>due</em> the first time $\Delta t$ crosses one of its intervals and stays due until re-quizzed. On a pass, the timestamp resets; the scheduler then advances to the next rung of the ladder. Falling off the end (past the final interval) keeps the concept due indefinitely.</p>
   <p class="note">For the highest tier a concept has mastered, that tier's ladder applies. So if you cleared v1 and hard, the hard ladder drives its reviews — v1 is considered subsumed.</p>
 </div>
 
@@ -254,7 +254,8 @@
   const dueReadout = $('#due-readout');
   if(!MVC || !MVC.topics){
     dueReadout.textContent =
-      'Could not load concepts/bundle.js.\nRun `node scripts/build-concepts-bundle.mjs` and reload.';
+      'Your review queue could not be shown, because the list of concepts did not load. Reload the page to try again.';
+    console.error('[review] concepts/bundle.js did not load; build it with node scripts/build-concepts-bundle.mjs');
     return;
   }
 

@@ -23,6 +23,7 @@ Neither is a learning theory. The rules below take their substance from instruct
 - **P4 — Prose explains, widgets show.** What to try and what to predict goes before a widget; what the reader should have seen, and why it is true, goes after it. Explanation never lives inside the widget.
 - **P5 — Say what you need and where it leads.** Prerequisites and consequences are links to the sections that teach them, generated from the concept graph, never hand-maintained lists.
 - **P6 — Check by retrieval.** The quiz asks the reader to produce or decide something, not to recognise a sentence from the page.
+- **P7 — Pages speak to the reader only.** No file names, build commands or editing instructions in what a reader sees, error messages included: say what did not work and what the reader can do. Notes for maintainers go in a code comment, and the technical cause in `console.error`. The widget catalogue, which is for authors, is the one exception.
 
 ## Widget rules
 

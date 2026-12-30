@@ -273,11 +273,11 @@
   }
 
   function onError(err){
-    statusEl.textContent = 'index unavailable';
+    statusEl.textContent = 'search unavailable';
     resultsEl.innerHTML =
-      '<div class="empty-state">Could not load <code>search-index.json</code>. ' +
-      'Run <code>node scripts/build-search-index.mjs</code> (or a local server: ' +
-      '<code>python3 -m http.server</code>) and reload.</div>';
+      '<div class="empty-state">Search did not load. Reload the page to try again. ' +
+      'Every topic is also listed under <a href="./topics.html">All topics</a>.</div>';
+    // Opened from file:// or before a build, the index is missing: see scripts/build-search-index.mjs.
     console.error('search: ' + (err && err.message || err));
   }
 
