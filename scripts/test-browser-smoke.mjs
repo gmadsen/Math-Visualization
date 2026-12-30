@@ -590,6 +590,26 @@ const PAGES = [
     quiz: 'ol-regret',
   },
   {
+    // Combinatorics. The figure module js/figures/game-cells.mjs: allowed moves, Nim against the computer, values, dominoes, stalks.
+    page: 'combinatorial-games.html',
+    interact: [
+      { widget: 'w-marks', click: '[data-cell="2"]', verify: goalState('met') },
+      { widget: 'w-nim', click: '[data-cell="2"]', verify: goalState('met') },
+      { widget: 'w-nim', click: '.mv-target-tab >> nth=2', verify: goalState('open') },
+      { widget: 'w-nim', click: '[data-cell="0"]' },
+      { widget: 'w-nim', click: '.mv-targets-acts .mv-linkbtn', verify: goalState('conceded') },
+      { widget: 'w-bouton', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-bouton', click: '.ps-ask .mv-choice >> nth=0', verify: proofStep(true, 2) },
+      { widget: 'w-mex', keys: '#w-mex-board [data-cell="0"]', press: ['Enter', 'ArrowRight', 'ArrowRight', 'Enter'], verify: goalState('met') },
+      { widget: 'w-domino', click: '[data-cell="1"]', verify: goalState('met') },
+      { widget: 'w-half', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-stalk', click: '[data-cell="7"]' },
+      { widget: 'w-stalk', click: '[data-cell="2"]', verify: goalState('met') },
+    ],
+    outcomes: ['goal w-marks#1 met', 'goal w-nim#1 met', 'goal w-nim#3 met', 'prediction w-bouton#2 correct', 'goal w-mex#1 met', 'goal w-domino#1 met', 'goal w-stalk#1 met'],
+    quiz: 'cg-outcomes',
+  },
+  {
     // Logic. The figure module js/figures/borel-cells.mjs: a coded set, isolated points, a game of three moves.
     page: 'descriptive-set-theory.html',
     interact: [
@@ -785,6 +805,27 @@ const PAGES = [
       { widget: 'w-hausdorff', range: '#hd-s' },
     ],
     quiz: 'sigma-algebras',
+  },
+  {
+    // Functional analysis, on the teaching patterns: unit balls, a nearest point, shares of a norm,
+    // extensions of a functional, a solvable equation, shifts, weak limits, extreme points, boxes.
+    page: 'functional-analysis.html',
+    interact: [
+      { widget: 'w-ball', click: '#bl-p [data-v="Infinity"]', verify: goalState('open') },
+      { widget: 'w-fs', click: '[data-key=k1]', verify: goalState('open') },
+      { widget: 'w-fs', click: '[data-key=k3]', verify: goalState('met') },
+      { widget: 'w-opnorm', range: '#op-a' },
+      { widget: 'w-fa-bounded-continuous', range: '#bd-n' },
+      { widget: 'w-adjoint', click: '[data-key=m1]', verify: goalState('open') },
+      { widget: 'w-fa-bigfour', range: '#hb-s' },
+      { widget: 'w-spec', click: '[data-key=y1]', verify: goalState('met') },
+      { widget: 'w-specclass', click: '#sp-t [data-v="M"]', verify: goalState('open') },
+      { widget: 'w-fa-weak', range: '#wk-n' },
+      { widget: 'w-refl', click: '#rf-b [data-v="one"]', verify: goalState('met') },
+      { widget: 'w-fa-krein-milman', click: '[data-key=A]', verify: goalState('open') },
+      { widget: 'w-delta', click: '[data-phi="flat"]', verify: goalState('open') },
+    ],
+    quiz: 'banach-hilbert-spaces',
   },
   {
     // Algebraic topology. proof-scrubber engine driven by its step buttons.
@@ -1580,6 +1621,7 @@ const PHONE_PAGES = [
   { page: 'transcendence.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-rate', 'm']], 'w-rate') },
   { page: 'descriptive-set-theory.html', phone: true, check: phoneWidthCheck },
   { page: 'counterexamples.html', phone: true, meta: true, katex: true, check: (page) => phoneDragCheck(page, 'mark', [['w-drop-slope', 'a']], 'w-drop-slope') },
+  { page: 'combinatorial-games.html', phone: true, check: phoneWidthCheck },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.
   { page: 'complex-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['w-mobius-drag-board', 'w-contour-board']) },
