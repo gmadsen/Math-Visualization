@@ -45,7 +45,8 @@ export const moved = (s, p) => apply(boostMatrix(headingOf(s), s.eta), p);
 /** What happens to S, as a key of ANSWERS, by the four-vector. @param {State} s @returns {'ahead' | 'same' | 'behind'} */
 export function answer(s) {
   const u = headingOf(s), n = direction(s.S), d = angle(n, u) - angle(seen(n, u, s.eta), u);
-  return Math.abs(d) < 1e-6 ? 'same' : d > 0 ? 'ahead' : 'behind';
+  // Degrees. An angle near 0 or 180 is good to about 1e-6 only; the least real change on the drag grid is 0.18.
+  return Math.abs(d) < 1e-4 ? 'same' : d > 0 ? 'ahead' : 'behind';
 }
 /** The way S takes as the speed grows from 0: the curve of the map done part of the way. @param {State} s */
 const way = (s) => (Math.abs(s.eta) < 1e-9 ? [] : flow([Math.exp(s.eta), 0], inSky(opposite(headingOf(s))), inSky(headingOf(s)), s.S, 1).ahead);

@@ -83,6 +83,17 @@ test('w-sky: the verdict, from the four-vector, agrees with where the matrix dra
   assert.equal(S.answer({ ...S.START, S: finite(0) }), 'same');
 });
 
+test('w-sky: a star dead ahead or dead behind stays at every speed, and one a fine key step away does not', () => {
+  assert.equal(S.answer({ ...S.START, axis: 'tilted', eta: -1.1, S: finite(-0.5, -0.5) }), 'same');
+  const fixed = { up: [[0, 0]], one: [[1, 0], [-1, 0]], i: [[0, 1], [0, -1]], tilted: [[1, 1], [-0.5, -0.5]] };
+  for (const axis of Object.keys(S.AXES)) for (let k = -20; k <= 20; k++) for (const [x, y] of fixed[axis]) {
+    if (k === 0) continue;
+    const at = (dx, dy) => S.answer({ ...S.START, axis, eta: k / 10, S: finite(x + dx, y + dy) });
+    assert.equal(at(0, 0), 'same', `${axis} ${k / 10} ${x} ${y}`);
+    for (const [dx, dy] of [[0.01, 0], [-0.01, 0], [0, 0.01], [0, -0.01]]) assert.equal(at(dx, dy), k > 0 ? 'ahead' : 'behind', `${axis} ${k / 10} ${x + dx} ${y + dy}`);
+  }
+});
+
 test('w-sky: nothing of the answer shows before the guess, and the readout then judges it', () => {
   const sc = S.scene(S.START, 400, 320), sol = S.solid(S.START);
   assert.ok(!sc.dots.some((d) => d.id === 'S1') && !sol.dots.some((d) => d.id === 'S1') && sc.strokes.find((x) => x.id === 'seen').d === '');

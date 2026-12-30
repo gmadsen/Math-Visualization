@@ -5,8 +5,8 @@
 // Fixed points are the lines a matrix keeps, so they come from
 // c z² + (d − a) z − b = 0 in the chart, with infinity, a double root and the
 // identity handled apart. The kind of map is read from the factor at a fixed
-// point, never from the trace: for complex matrices a real threshold on the
-// trace says nothing.
+// point, not from the size of the trace, which settles it only for real
+// matrices of determinant 1.
 //
 // Tolerances, relative to the largest entry n: an entry or difference below
 // EPS n counts as 0; a discriminant below 1e-12 n² is a double root (roots
