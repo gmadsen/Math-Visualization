@@ -179,6 +179,24 @@ const PAGES = [
     ],
   },
   {
+    // Number theory. s moved by keys: from 1.5 to 0.5 the alternating series still converges, and a_n = 1 does not.
+    page: 'dirichlet-series-euler-products.html',
+    interact: [
+      { widget: 'w-halfplane', keys: '#w-halfplane-handle', press: Array(20).fill('ArrowLeft'), verify: chartSays('converges, but not absolutely', 2) },
+      { widget: 'w-halfplane', click: '[data-series=zeta]', verify: chartSays('diverges', 2) },
+    ],
+    outcomes: ['goal w-halfplane#1 met'],
+  },
+  {
+    // Real point counts: the bound rises when the prediction is revealed, and n = 4 and 8 show the curve is not Sato–Tate.
+    page: 'sato-tate.html',
+    interact: [
+      { widget: 'w-moments', click: '[data-curve=gauss]', verify: async (w) => { await chartSays('up to', 1)(w); assert(!(await w.locator('#w-moments-x').isVisible()), 'the bound moves before a prediction'); } },
+      { widget: 'w-moments', click: '#w-moments-teach .mv-linkbtn', verify: chartSays('average', 1) },
+    ],
+    outcomes: ['prediction w-moments shown'],
+  },
+  {
     // Analysis. The two-chart figure module (js/figures/mobius-three-points.mjs):
     // a wrong guess, its correction, moved anchors, a collision, infinity, the keyboard.
     page: 'mobius-transformations.html',
@@ -627,6 +645,16 @@ function tournamentsDrawn(total) {
     assert(readout.includes(`Of ${total} drawn`), `w-existence: the readout does not say ${total} were drawn: ${readout.slice(0, 160)}`);
     const bars = await w.locator('#w-existence-chart g[aria-label=rect] rect').evaluateAll((rs) => rs.filter((r) => +r.getAttribute('height') > 0).length);
     assert(total === 1 ? bars === 1 : bars >= (total > 100 ? 4 : 1), `w-existence: ${bars} bars after ${total} draws`);
+  };
+}
+// A live chart figure whose readout says `says`, with `charts` Plot charts drawn.
+function chartSays(says, charts) {
+  return async (w) => {
+    assert((await w.getAttribute('data-figure-state')) === 'live', 'the figure is not live');
+    const readout = await w.locator('.readout').textContent();
+    assert(readout.includes(says), `the readout does not say "${says}": ${readout.slice(0, 200)}`);
+    const drawn = await w.locator('.mv-charted svg[class^=plot]').count();
+    assert(drawn === charts, `${drawn} charts drawn, not ${charts}`);
   };
 }
 // A Möbius figure's readout says `says` (maths read as KaTeX's visible text),
