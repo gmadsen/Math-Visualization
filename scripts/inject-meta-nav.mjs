@@ -51,6 +51,7 @@ const BAR_PAGES = new Map([
   ['open-problems.html', 'Open problems'],
   ['counterexamples.html', 'Counterexamples'],
   ['updates.html', 'Updates'],
+  ['gallery.html', 'Figures'],
   ['widgets.html', 'Widget catalogue'],
   ['latex-cheatsheet.html', 'LaTeX cheatsheet'],
   ['capstone-bsd-story.html', 'Story'],

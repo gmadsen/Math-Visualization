@@ -30,7 +30,7 @@ The schema dispatches via `oneOf` on `interaction`:
 
 - **`standard`** — the canonical shape. Header + one `.row` of mixed
   sliders + selects + `<svg>` + `.readout`. Used by `w-defect`, `w-geo`,
-  `w-gb`, `w-poly`, `w-hol` on `differential-geometry`.
+  `w-gb`, `w-hol` on `differential-geometry`.
 - **`bare`** — whole widget inner HTML carried as `bodyMarkup` artifact.
   Used for widgets whose layout the structured form can't cover (e.g.
   `w-su2path` on `lie-groups` has a nested SVG + matrix readout row).

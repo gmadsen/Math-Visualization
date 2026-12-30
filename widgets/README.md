@@ -15,6 +15,8 @@ widgets/
 
 Both `renderMarkup` and `renderScript` are **pure functions of params** producing the widget's HTML bytes; `scripts/render-topic.mjs` calls them when rendering a topic page. Only structured slugs (data in params, no script body) can be rendered by another frontend from schema + params alone — `examples/react-consumer/` does this for one widget, `composition-explorer`.
 
+`gallery.json`, beside the slugs, is the hand-picked list behind [`gallery.html`](../gallery.html), the readers' page of figures by field: at most twelve per field, best first, each with a plain name and one sentence on what to do. The pictures are drawn from the live figures by `scripts/build-gallery.mjs`, which fails if a listed widget is renamed, removed or stops drawing an SVG as it opens: change or drop its entry in the same commit.
+
 ## Shared and bespoke generic slugs
 
 The table below covers the registry's **shared** modules (one renderer for many widgets via a `oneOf` on `interaction`) and the **bespoke generic** modules (one renderer for one widget that's deliberately reusable). Topic-specific artifact slugs — one renderer per concrete widget on a single topic page, named like `algebraic-curves-jacobian-lattice` — are the long tail (most of the registry) and aren't enumerated here. The per-slug instance count is in `audits/coverage-stats.md` § "Per-slug registry adoption" (generated locally by `node scripts/rebuild.mjs`; not committed). Authors choosing a widget for a new section should pick from this table first; reach for an artifact slug only when the gesture genuinely doesn't fit any of the shared families.
@@ -128,7 +130,7 @@ Quickstart: `node scripts/new-widget.mjs <slug> [--family <f>] [--dimension 2d|3
 
 ## Figure modules
 
-A figure drawn by a library (JSXGraph for function plots, PLAN.md § "Web app") is a **figure module**: an ES module in `js/figures/`, not a plain script, under a registry slug like any widget. The first is `mean-value-theorem` (`w-mvt` on `real-analysis`). One figure has three parts:
+A figure drawn by a library (JSXGraph for function plots, Observable Plot with D3 for statistical plots, PLAN.md § "Web app") is a **figure module**: an ES module in `js/figures/`, not a plain script, under a registry slug like any widget. The first is `mean-value-theorem` (`w-mvt` on `real-analysis`). One figure has three parts:
 
 - `widgets/<slug>/` (schema, README, `index.mjs`): `renderMarkup` returns `figureWidget(…)` from [`_shared/static-figure.mjs`](./_shared/static-figure.mjs) with the figure's **static form**, an SVG of its opening state with its labels; `renderScript` returns `''`. No `widget-script` block in the content.
 - `js/figures/<name>-scene.mjs`: the mathematics and the picture laid out in pixels (the plot's frame with its tick numbers in the margins, lines clipped to the plotted rectangle, label places, all from [`js/figures/layout.mjs`](../js/figures/layout.mjs)), with no DOM and no library, so the build draws the static form from it and the live figure places its labels by the same call.
@@ -136,7 +138,9 @@ A figure drawn by a library (JSXGraph for function plots, PLAN.md § "Web app") 
 
 A figure of one or more fixed charts whose points the reader moves is drawn by `startPanels` ([`js/figures/panels.mjs`](../js/figures/panels.mjs)) and its static form by `staticPanels` (`_shared/static-figure.mjs`), both from the scene its layout returns; the `mobius-*` figures are the examples. A plot with one handle calls `dragAcross` (`js/figures/board.mjs`): a press or drag anywhere on the plot moves the handle, so the reader never has to hit a small dot, and a plain drag never pans (Shift + drag does). A function plot zooms and pans: put `zoomControls()` (`_shared/static-figure.mjs`) in its controls, take the view as a parameter of the scene, and call `trackView` and `wireZoomButtons` (`js/figures/board.mjs`), which keep the axes, clipping and labels right at every zoom. The plain wheel is left to the page.
 
-Every figure module has a static form, and it must be a true picture: it is what a reader sees with scripts off, until the module has loaded, and on a page opened by double-click, where browsers refuse module scripts (the offline bundle's `serve.sh` gives the live figure). While static, the hint says it is a still picture and the controls are hidden (`css/figure.css`), so no control is dead. The template loads `css/figure.css` and `<script type="module" src="./js/figures/<name>.mjs">` on a page whose widgets name `data-figure="<name>"`; nothing else loads the library. JSXGraph is pinned in `scripts/package.json` and copied to `vendor/jsxgraph/` by `scripts/build-vendor.mjs`. The modules are typed with JSDoc (`// @ts-check`), checked by `npm run check` in `app/`, so no compile step enters the rebuild chain. Test the scene without a browser (`scripts/test-figure-layout.mjs`: every label in the frame and clear, over every state the controls reach) and drive the live figure in `scripts/test-browser-smoke.mjs`'s sample.
+Every figure module has a static form, and it must be a true picture: it is what a reader sees with scripts off, until the module has loaded, and on a page opened by double-click, where browsers refuse module scripts (the offline bundle's `serve.sh` gives the live figure). For a chart, the static form is the part of the picture that needs no chart. While static, the hint says it is a still picture and the controls are hidden (`css/figure.css`), so no control is dead. The template loads `css/figure.css` and `<script type="module" src="./js/figures/<name>.mjs">` on a page whose widgets name `data-figure="<name>"`; nothing else loads the library. JSXGraph is pinned in `scripts/package.json` and copied to `vendor/jsxgraph/` by `scripts/build-vendor.mjs`, as D3 and Observable Plot are to `vendor/d3/` and `vendor/plot/`. The modules are typed with JSDoc (`// @ts-check`), checked by `npm run check` in `app/`, so no compile step enters the rebuild chain. Test the scene without a browser (`scripts/test-figure-layout.mjs`: every label in the frame and clear, over every state the controls reach) and drive the live figure in `scripts/test-browser-smoke.mjs`'s sample.
+
+**Statistical plots** (histograms, scatter plots, densities, bars) use Observable Plot through [`js/figures/chart.mjs`](../js/figures/chart.mjs): `chart(host, options)` returns a redraw function, takes Plot's options and gives the chart the notebook's type, the width of its host and a redraw when that changes. Colours are `var(--token)` strings. The model is `probabilistic-method-existence` (`w-existence` on `probabilistic-method`). Such a module imports `mountAll` from [`js/figures/mount.mjs`](../js/figures/mount.mjs), not from `board.mjs`, which loads JSXGraph. Pass `boardClass: 'mv-charted'` to `figureWidget` for a picture beside a chart.
 
 ## Presentational "artifact" params
 
@@ -171,6 +175,8 @@ SVG(tag, attrs)                 // create namespaced SVG element
 ensureArrow(svg, id, color)     // define an arrowhead marker once per svg
 drawArrow(svg, p1, p2, opts)    // curved arrow with optional label, marker auto-defed
 drawNode(svg, x, y, label, opts) // circle + centered label
+dragSurface(svg)                // once per svg the reader drags in: a touch never scrolls the page,
+                                // and a finger near a handle (inline grab/resize cursor) takes it
 setMathHTML(el, html)           // set el's HTML and typeset its $…$ maths with the page's
                                 // KaTeX macros — use it for any readout or label a script
                                 // rewrites (textContent leaves TeX raw)
@@ -219,7 +225,7 @@ For widgets that previously had `yaw`/`pitch` sliders, **remove the slider** —
 Every topic page loads `js/figure-fit.js`. At viewports up to 700 px wide it measures each widget SVG's smallest label as drawn and, if it is under 11 px (W6), gives the figure a minimum width and wraps it in a box that scrolls sideways, with a rail under it (shows the view, pans on press or drag) and a "Whole figure" button. Tables wider than the page scroll in the same box. Above 700 px it does nothing. What it needs from a widget:
 
 - **A `viewBox`, and labels as SVG `<text>`** (or HTML in a `foreignObject`). Canvas text is invisible to it.
-- **A figure you drag or rotate declares `touch-action:none`** on the SVG or on its handles, as the drag engines and `make3DDraggable` do. Without it, a sideways drag on a phone pans the figure instead of moving the point.
+- **A figure you drag or rotate declares `touch-action:none` on the whole SVG**, not only on its handles: call `dragSurface(svg)`, or use a drag engine or `make3DDraggable`, which do it. A touch anywhere in such a figure must not scroll the page. Without it, a drag on a phone scrolls the page or pans the figure instead of moving the point.
 - **Size from the `viewBox`, not from the parent's width**: the SVG's parent may be the scroll box.
 
 ## Consumers
