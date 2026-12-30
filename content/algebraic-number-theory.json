@@ -1,53 +1,28 @@
 {
   "topic": "algebraic-number-theory",
   "title": "Algebraic number theory — number fields, ideals, and units",
-  "helpers": "function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a}\nfunction mod(a,n){return ((a%n)+n)%n}\nfunction isSquarefree(n){\n  n = Math.abs(n);\n  if(n<=1) return n===1;\n  for(let p=2;p*p<=n;p++){ if(n%(p*p)===0) return false; }\n  return true;\n}\nfunction legendre(a,p){\n  // quadratic residue symbol for odd prime p\n  a = mod(a,p);\n  if(a===0) return 0;\n  // Euler criterion via repeated squaring\n  let r = 1, e = (p-1)/2, base = a;\n  while(e>0){ if(e&1) r = (r*base)%p; base = (base*base)%p; e = Math.floor(e/2); }\n  return r===1 ? 1 : -1;\n}",
-  "hero": "<section class=\"hero\">\n  <h1>Number fields, ideals, and units</h1>\n  <p class=\"sub\">Unique factorization fails in $\\mathbb{Z}[\\sqrt{-5}]$, so we repair it — by promoting elements to ideals. Along the way the ring of integers becomes a Dedekind domain, primes split in predictable ways, the class group measures the failure, and Dirichlet's theorem counts the units.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Algebraic number theory</h1>\n  <p class=\"sub\">With $\\sqrt{-5}$ we can factor $6$ in two different ways. Does arithmetic break down here? Dedekind saved it: he factored ideals instead of numbers. On this page we do the same, measure the difference between ideals and numbers, and then find all units. The main tool at the end is a picture of points in the plane.</p>\n</section>",
   "sections": [
     {
       "id": "intro",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"intro\">\n<h2>1. Number fields and rings of integers</h2>\n<p>A <strong>number field</strong> is a finite extension $K/\\mathbb{Q}$; its dimension $n=[K:\\mathbb{Q}]$ is the <em>degree</em>. By the <a href=\"./galois.html#primitive\" data-auto-inline-link=\"1\" data-concept-id=\"primitive-element-theorem\" data-blurb=\"Every finite separable extension $L/K$ is simple: $L=K(\\alpha)$ for some $\\alpha$, so Galois theory over characteristic zero reduces to the study of a single minimal polynomial.\">primitive element theorem</a>, $K=\\mathbb{Q}(\\alpha)$ for some algebraic $\\alpha\\in K$ whose minimal polynomial $m_\\alpha\\in\\mathbb{Q}[x]$ has degree $n$. The Galois-theoretic reflex of $K$ is recorded by the $n$ embeddings $\\sigma\\colon K\\hookrightarrow\\mathbb{C}$; we split them into $r_1$ real embeddings and $r_2$ conjugate pairs of complex embeddings, with $n=r_1+2r_2$.</p>\n\n<p>Inside $K$ sits a distinguished subring, the <strong>ring of integers</strong></p>\n<p style=\"text-align:center\">$\\mathcal{O}_K = \\{\\alpha\\in K : \\alpha \\text{ is a root of a monic polynomial in } \\mathbb{Z}[x]\\}$.</p>\n<p>This is the integral closure of $\\mathbb{Z}$ in $K$. It is a subring (sums and products of integral elements are integral — a slick consequence of the fact that $\\alpha$ is integral iff $\\mathbb{Z}[\\alpha]$ is a finitely generated $\\mathbb{Z}$-module).</p>\n\n<div class=\"note\"><strong>Structure theorem.</strong> $\\mathcal{O}_K$ is a <em>free</em> $\\mathbb{Z}$-module of rank $n$. A $\\mathbb{Z}$-basis $\\omega_1,\\dots,\\omega_n$ is called an <em>integral basis</em>. The determinant of $(\\sigma_i(\\omega_j))$ is well-defined up to sign and its square is the <strong>discriminant</strong> $\\Delta_K\\in\\mathbb{Z}$.</div>\n\n<p>The discriminant is the single most important invariant of $K$. It measures (among other things) which rational primes ramify: $p$ ramifies in $K$ iff $p\\mid \\Delta_K$. And Minkowski showed $|\\Delta_K|>1$ whenever $n\\ge 2$ — there is no nontrivial unramified extension of $\\mathbb{Q}$.</p>\n\n<h3 id=\"discriminant\">The discriminant in one paragraph</h3>\n<p>Fix an integral basis $\\omega_1,\\dots,\\omega_n$ of $\\mathcal{O}_K$ and label the $n$ embeddings $\\sigma_1,\\dots,\\sigma_n\\colon K\\hookrightarrow\\mathbb{C}$. The <strong>discriminant</strong> is the integer</p>\n<p style=\"text-align:center\">$\\Delta_K \\;=\\; \\det\\bigl(\\sigma_i(\\omega_j)\\bigr)^2 \\;=\\; \\det\\bigl(\\mathrm{Tr}_{K/\\mathbb{Q}}(\\omega_i\\omega_j)\\bigr)\\;\\in\\;\\mathbb{Z}$,</p>\n<p>independent of the choice of basis (different bases change the matrix by $\\mathrm{GL}_n(\\mathbb{Z})$, whose determinant squares to $1$). Concretely: $\\Delta_{\\mathbb{Q}(\\sqrt{d})}=d$ when $d\\equiv 1\\pmod 4$ and $4d$ otherwise; $\\Delta_{\\mathbb{Q}(\\zeta_p)}=(-1)^{(p-1)/2}p^{p-2}$ for an odd prime $p$.</p>\n<p>The discriminant is an <em>arithmetic</em> invariant that sees ramification: <strong>a rational prime $p$ ramifies in $K$ iff $p\\mid\\Delta_K$</strong>. And it is an <em>analytic</em> invariant — it governs the Minkowski bound $M_K\\propto\\sqrt{|\\Delta_K|}$ and the leading term of $\\zeta_K(s)$ at $s=1$. The Hermite–Minkowski theorem $|\\Delta_K|\\ge\\bigl(\\tfrac{n^n}{n!}\\bigr)^2\\bigl(\\tfrac{\\pi}{4}\\bigr)^{n}$ in particular forces $|\\Delta_K|\\to\\infty$ as $n\\to\\infty$ and rules out any unramified extension of $\\mathbb{Q}$.</p>\n"
+          "html": "<section id=\"intro\">\n<h2>1. Six in two ways</h2>\n<p>Every whole number greater than $1$ is a product of primes in only one way. Now we allow one more number, $\\sqrt{-5}$. We calculate with all numbers $a+b\\sqrt{-5}$, where $a$ and $b$ are whole. Together they form a ring, $\\mathbb Z[\\sqrt{-5}]$.</p>\n<p>To see which numbers divide others we use the <strong>norm</strong>. It is the product of a number with its conjugate:</p>\n<p style=\"text-align:center\">$N(a+b\\sqrt{-5})=(a+b\\sqrt{-5})(a-b\\sqrt{-5})=a^2+5b^2,\\qquad N(\\alpha\\beta)=N(\\alpha)\\,N(\\beta).$</p>\n<p>So if $\\alpha$ divides $6$, then $N(\\alpha)$ divides $N(6)=36$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "integer-planes",
           "params": {
-            "widgetId": "w-disc",
-            "wrapperHasId": true,
-            "title": "Discriminant as ramification fingerprint",
-            "hint": "pick $\\mathbb{Q}(\\sqrt{d})$ — which primes ramify?",
-            "controls": [
-              {
-                "type": "select",
-                "id": "disc-d",
-                "label": "quadratic field:",
-                "optionsHtml": "<option value=\"-1\">d = −1 — ℚ(i), Gaussian</option><option value=\"-3\">d = −3 — Eisenstein</option><option value=\"5\">d = 5</option><option value=\"-5\" selected>d = −5 — class number 2</option><option value=\"2\">d = 2</option><option value=\"-7\">d = −7</option><option value=\"6\">d = 6</option><option value=\"13\">d = 13</option><option value=\"17\">d = 17</option><option value=\"-23\">d = −23 — class number 3</option>"
-              }
-            ],
-            "svg": {
-              "id": "disc-svg",
-              "viewBox": "0 0 720 280",
-              "width": 720,
-              "height": 280,
-              "title": "Discriminant and ramified primes"
-            },
-            "readout": {
-              "id": "disc-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const sel = $('#disc-d'), svg = $('#disc-svg'), out = $('#disc-out');\n  if(!sel || !svg || !out) return;\n  const PRIMES = [2,3,5,7,11,13,17,19,23,29,31];\n  const COL = { ram:'var(--pink)', split:'var(--green)', inert:'var(--blue)' };\n  const WORD = { ram:'ramifies', split:'splits', inert:'inert' };\n  const SHAPE = { ram:'(p) = \\uD835\\uDD2D\\u00B2', split:'(p) = \\uD835\\uDD2D\\u00B7\\uD835\\uDD2D\\u2032', inert:'(p) = \\uD835\\uDD2D' };\n\n  // Legendre symbol (a/p) for an odd prime p with p \\u2224 a: +1 if a is a QR, \\u22121 otherwise.\n  function legendre(a,p){\n    a = mod(a,p); if(a===0) return 0;\n    let r=1, e=(p-1)/2, b=a;\n    while(e>0){ if(e&1) r=(r*b)%p; b=(b*b)%p; e>>=1; }\n    return r===1 ? 1 : -1;\n  }\n  // Prime factorization of |n| as [[p,e],...].\n  function factor(n){ n=Math.abs(n); const f=[]; for(let p=2;p*p<=n;p++){ if(n%p===0){ let e=0; while(n%p===0){ n/=p; e++; } f.push([p,e]); } } if(n>1) f.push([n,1]); return f; }\n  // p in Q(\\u221ad): ramified iff p | \\u0394_K; else split/inert by the Kronecker symbol\n  // (odd p: Legendre (d/p); p=2 when 2\\u2224\\u0394 means d\\u22611 mod 4, split iff d\\u22611 mod 8).\n  function classify(d, disc, p){\n    if(disc % p === 0) return 'ram';\n    if(p===2) return mod(d,8)===1 ? 'split' : 'inert';\n    return legendre(d,p)===1 ? 'split' : 'inert';\n  }\n  const sup = n => String(n).replace(/[0-9]/g, c => '\\u2070\\u00B9\\u00B2\\u00B3\\u2074\\u2075\\u2076\\u2077\\u2078\\u2079'[+c]);\n  function discStr(disc){\n    const sign = disc<0 ? '\\u2212' : '';\n    const f = factor(disc).map(([p,e]) => e===1 ? ''+p : p+sup(e)).join('\\u00B7');\n    return sign + Math.abs(disc) + ' = ' + sign + f;\n  }\n\n  function render(){\n    const d = parseInt(sel.value,10);\n    const dm4 = mod(d,4);\n    const disc = (dm4===1) ? d : 4*d;\n    let s = '';\n    const BW=60, GAP=4, x0=10, yTop=86, BH=104;\n    // header line\n    s += '<text x=\"10\" y=\"30\" font-size=\"16\" font-weight=\"600\" fill=\"var(--ink)\">K = \\u211a(\\u221a'+d+')</text>';\n    s += '<text x=\"10\" y=\"54\" font-size=\"15\" fill=\"var(--mute)\">discriminant  \\u0394_K = '+discStr(disc)+'   (d \\u2261 '+dm4+' mod 4)</text>';\n    const ram = [];\n    PRIMES.forEach((p,i)=>{\n      const st = classify(d, disc, p);\n      if(st==='ram') ram.push(p);\n      const x = x0 + i*(BW+GAP);\n      const c = COL[st];\n      s += '<rect x=\"'+x+'\" y=\"'+yTop+'\" width=\"'+BW+'\" height=\"'+BH+'\" rx=\"7\" fill=\"'+c+'\" fill-opacity=\"'+(st==='ram'?0.30:0.14)+'\" stroke=\"'+c+'\" stroke-width=\"'+(st==='ram'?2.4:1.2)+'\"/>';\n      s += '<text x=\"'+(x+BW/2)+'\" y=\"'+(yTop+34)+'\" text-anchor=\"middle\" font-size=\"23\" font-weight=\"700\" fill=\"var(--ink)\">'+p+'</text>';\n      s += '<text x=\"'+(x+BW/2)+'\" y=\"'+(yTop+57)+'\" text-anchor=\"middle\" font-size=\"11\" fill=\"color-mix(in srgb, '+c+' var(--accent-text-mix), var(--ink))\" font-weight=\"600\">'+WORD[st]+'</text>';\n      s += '<text x=\"'+(x+BW/2)+'\" y=\"'+(yTop+80)+'\" text-anchor=\"middle\" font-size=\"12\" fill=\"'+(st==='ram'?'var(--ink)':'var(--mute)')+'\">'+SHAPE[st]+'</text>';\n    });\n    // legend\n    const ly = yTop+BH+34;\n    const leg = [['ram','ramified \\u2014 p | \\u0394_K'],['split','split'],['inert','inert']];\n    let lx = 10;\n    leg.forEach(([k,lab])=>{\n      s += '<rect x=\"'+lx+'\" y=\"'+(ly-12)+'\" width=\"16\" height=\"16\" rx=\"3\" fill=\"'+COL[k]+'\" fill-opacity=\"0.30\" stroke=\"'+COL[k]+'\"/>';\n      s += '<text x=\"'+(lx+22)+'\" y=\"'+(ly+1)+'\" font-size=\"12.5\" fill=\"var(--ink)\">'+lab+'</text>';\n      lx += 34 + lab.length*7.0;\n    });\n    svg.innerHTML = s;\n    out.textContent = 'The ramified primes are exactly the prime divisors of \\u0394_K = '\n      + discStr(disc).split(' = ')[0] + '. Here they are { ' + ram.join(', ') + ' }. '\n      + 'Every other prime is unramified: an odd p splits as (p)=\\uD835\\uDD2D\\uD835\\uDD2D\\u2032 when d is a square mod p, '\n      + 'and is inert as (p)=\\uD835\\uDD2D otherwise; here p=2 splits exactly when d ≡ 1 (mod 8). Minkowski: |\\u0394_K| > 1 forces at least one ramified prime, '\n      + 'so \\u211a has no unramified extension.';\n  }\n  sel.addEventListener('change', render);\n  render();\n})();\n</script>"
+            "widgetId": "w-factor",
+            "title": "The divisors of 6",
+            "hint": "drag the yellow number $\\alpha$; the blue one is $\\beta=6/\\alpha$",
+            "figure": "factor"
           }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-disc"
-        },
-        {
-          "type": "quiz",
-          "concept": "discriminant-ant",
-          "html": "<div class=\"quiz\" data-concept=\"discriminant-ant\"></div>"
         },
         {
           "type": "raw",
@@ -55,11 +30,15 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./algebraic-number-theory.html#ramification\">Algebraic number theory</a> · Ideal factorization and ramification</div>\n    <div><a href=\"./algebraic-number-theory.html#minkowski\">Algebraic number theory</a> · Minkowski bound and geometry of numbers</div>\n    <div><a href=\"./arithmetic-statistics.html#counting-fields\">Arithmetic statistics</a> · Counting number fields</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<p>We have found</p>\n<p style=\"text-align:center\">$6=2\\cdot3=(1+\\sqrt{-5})(1-\\sqrt{-5}).$</p>\n<p>None of the four factors can be split any further. And they are really different: the only numbers with the norm $1$ are $\\pm1$, so $2$ is not $1\\pm\\sqrt{-5}$ times a number with an inverse in the ring. In $\\mathbb Z[\\sqrt{-5}]$ unique factorization fails.</p>\n<p>This was a serious problem in the 19th century, because some attempts to prove Fermat's last theorem had used unique factorization in such rings. The way out has three steps. We choose the right ring (section 2), we replace numbers by ideals (sections 4 and 5), and we count how many ideals do not come from numbers (sections 6 and 7).</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n\n<p>Two features distinguish number fields from $\\mathbb{Q}$ itself:</p>\n<ul>\n  <li><em>Unique factorization of <strong>elements</strong> can fail.</em> The simplest example lives in $\\mathbb{Z}[\\sqrt{-5}]$: $\\;6=2\\cdot 3=(1+\\sqrt{-5})(1-\\sqrt{-5})$ with all four factors irreducible and non-associate.</li>\n  <li><em>The unit group can be infinite.</em> In $\\mathbb{Z}[\\sqrt{2}]$ the element $\\varepsilon=1+\\sqrt{2}$ is a unit of infinite order: $\\varepsilon(\\sqrt{2}-1)=1$, and all powers $\\varepsilon^k$ are distinct units.</li>\n</ul>\n<p>The rest of this page is the story of how to tame both phenomena. We will replace elements by ideals (sections 3–5) and classify the units (section 7). The geometry of the embedding $K\\hookrightarrow\\mathbb{R}^{r_1}\\times\\mathbb{C}^{r_2}$ glues the two stories together (section 6).</p>\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -68,38 +47,39 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"examples\">\n<h2>2. Quadratic rings of integers</h2>\n<p>Let $d\\ne 0,1$ be a squarefree integer and set $K=\\mathbb{Q}(\\sqrt{d})$; then $[K:\\mathbb{Q}]=2$. The ring of integers depends on $d\\bmod 4$:</p>\n<p style=\"text-align:center\">$\\mathcal{O}_K = \\begin{cases}\\mathbb{Z}[\\sqrt{d}] & d\\equiv 2,3\\pmod 4,\\\\ \\mathbb{Z}\\!\\left[\\tfrac{1+\\sqrt{d}}{2}\\right] & d\\equiv 1\\pmod 4.\\end{cases}$</p>\n<p>The extra element $\\tfrac{1+\\sqrt{d}}{2}$ only becomes integral when $d\\equiv 1\\pmod 4$; its minimal polynomial is $x^2-x+\\tfrac{1-d}{4}$, which lives in $\\mathbb{Z}[x]$ precisely in that case. The discriminant is</p>\n<p style=\"text-align:center\">$\\Delta_K = \\begin{cases} 4d & d\\equiv 2,3\\pmod 4,\\\\ d & d\\equiv 1\\pmod 4.\\end{cases}$</p>\n\n<p>Two classical examples deserve names:</p>\n<ul>\n  <li>$d=-1$: $\\mathcal{O}_K=\\mathbb{Z}[i]$, the <strong>Gaussian integers</strong>. Norm $N(a+bi)=a^2+b^2$. A Euclidean domain, hence a PID, hence a UFD.</li>\n  <li>$d=-3$: $\\mathcal{O}_K=\\mathbb{Z}[\\omega]$ with $\\omega=\\tfrac{-1+\\sqrt{-3}}{2}=e^{2\\pi i/3}$ a primitive <em>third</em> root of unity (so $-\\omega=\\tfrac{1+\\sqrt{-3}}{2}=e^{\\pi i/3}$ is a primitive <em>sixth</em> root, and the unit group $\\mathcal{O}_K^\\times=\\langle-\\omega\\rangle$ has order 6) — the <strong>Eisenstein integers</strong>. Also Euclidean with norm $a^2-ab+b^2$.</li>\n</ul>\n\n<p>Geometrically, for $d<0$ the embedding $\\sqrt{d}\\mapsto i\\sqrt{|d|}$ realizes $\\mathcal{O}_K\\subset\\mathbb{C}$ as a rank-2 lattice. Its fundamental domain is a parallelogram of area $\\sqrt{|\\Delta_K|}/2$. For $d>0$ the two real embeddings give a lattice in $\\mathbb{R}^2$ via $(\\sigma_1,\\sigma_2)$; the natural picture is harder to eyeball because the lattice is <em>log-periodic</em> under multiplication by units (section 7).</p>\n\n"
+          "html": "<section id=\"examples\">\n<h2>2. The right ring</h2>\n<p>A <strong>number field</strong> $K$ is a field that contains $\\mathbb Q$ and has finite dimension $n$ as a vector space over $\\mathbb Q$. The number $n=[K:\\mathbb Q]$ is its degree. The simplest examples after $\\mathbb Q$ are the quadratic fields $\\mathbb Q(\\sqrt d)=\\{a+b\\sqrt d: a,b\\in\\mathbb Q\\}$, where $d\\ne0,1$ is a whole number that no square greater than $1$ divides.</p>\n<p>Which elements of $K$ are the “whole numbers” of $K$? They should form a ring, and a fraction from $\\mathbb Q$ should not be among them. The right condition is this: $\\alpha$ is an <strong>algebraic integer</strong> if it is a root of a polynomial</p>\n<p style=\"text-align:center\">$x^m+c_{m-1}x^{m-1}+\\dots+c_0,\\qquad c_i\\in\\mathbb Z.$</p>\n<p>The first coefficient must be $1$. For $\\alpha=a+b\\sqrt d$ with $b\\ne0$ it is enough to look at the polynomial with the two roots $\\alpha$ and $\\overline\\alpha=a-b\\sqrt d$. It is $x^2-2a\\,x+(a^2-db^2)$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "integer-planes",
           "params": {
-            "widgetId": "w-ring",
-            "title": "Ring of integers for $\\mathbb{Q}(\\sqrt{d})$",
-            "hint": "squarefree $d$, $-10\\le d\\le 10$, $d\\ne 0,1$",
-            "svgId": "ring-svg",
-            "viewBox": "0 0 720 360",
-            "readoutId": "ring-out",
-            "sectionComment": "=============================== SECTION 2: ring of integers ===============================",
-            "bodyScript": "  const svg = $('#ring-svg'), out = $('#ring-out'), dSlider = $('#ring-d');\n  const dVal = $('#ring-d-val'), prev = $('#ring-d-prev'), next = $('#ring-d-next');\n\n  function stepD(dir){\n    let d = parseInt(dSlider.value,10);\n    while(true){\n      d += dir;\n      if(d<-10 || d>10){ d = parseInt(dSlider.value,10); break; }\n      if(d===0 || d===1) continue;\n      if(isSquarefree(d)) break;\n    }\n    dSlider.value = d;\n    render();\n  }\n  prev.addEventListener('click', ()=>stepD(-1));\n  next.addEventListener('click', ()=>stepD(+1));\n  dSlider.addEventListener('input', render);\n\n  function render(){\n    let d = parseInt(dSlider.value,10);\n    if(d===0) d = -1;\n    if(d===1) d = 2;\n    const sf = isSquarefree(d);\n    dVal.textContent = 'd = ' + d + (sf ? '' : '  (not squarefree — choose another)');\n    svg.innerHTML = '';\n    if(!sf){\n      out.textContent = 'd = '+d+' is not squarefree; K = Q(√d) is not a quadratic field for this d.';\n      return;\n    }\n    const dmod4 = mod(d,4);\n    const type = (dmod4===1) ? '1 mod 4' : (dmod4===2 ? '2 mod 4' : '3 mod 4');\n    const basis = (dmod4===1) ? '{ 1, (1+√d)/2 }' : '{ 1, √d }';\n    const disc = (dmod4===1) ? d : 4*d;\n    const K = 'Q(√'+d+')';\n\n    // Draw lattice\n    const W=720, H=360, cx=W/2, cy=H/2;\n    // choose scale so basis vectors span ~100 px\n    let v1, v2; // two basis vectors as complex numbers (real, imag)\n    if(d<0){\n      const s = Math.sqrt(-d);\n      if(dmod4===1){\n        v1 = [1,0];\n        v2 = [0.5, s/2];\n      } else {\n        v1 = [1,0];\n        v2 = [0, s];\n      }\n    } else {\n      const s = Math.sqrt(d);\n      // real quadratic: plot as (σ1(ω), σ2(ω)) = (a+b√d, a-b√d) for basis element ω=a+b√d\n      if(dmod4===1){\n        v1 = [1,1];\n        v2 = [(1+s)/2, (1-s)/2];\n      } else {\n        v1 = [1,1];\n        v2 = [s,-s];\n      }\n    }\n    // determine a reasonable pixel scale\n    const maxLen = Math.max(Math.hypot(...v1), Math.hypot(...v2));\n    const scale = 80 / Math.max(1, maxLen);\n\n    // draw axes\n    svg.appendChild(SVG('line',{x1:30,y1:cy,x2:W-30,y2:cy,stroke:'var(--line)','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:cx,y1:20,x2:cx,y2:H-20,stroke:'var(--line)','stroke-width':1}));\n    const axLbl = SVG('text',{x:W-18,y:cy-6,'text-anchor':'end','font-size':11,fill:'var(--mute)'});\n    axLbl.textContent = d<0 ? 'Re' : 'σ₁';\n    svg.appendChild(axLbl);\n    const ayLbl = SVG('text',{x:cx+6,y:28,'font-size':11,fill:'var(--mute)'});\n    ayLbl.textContent = d<0 ? 'Im' : 'σ₂';\n    svg.appendChild(ayLbl);\n\n    // draw lattice points for a,b in a small range\n    const R = 5;\n    for(let a=-R;a<=R;a++){\n      for(let b=-R;b<=R;b++){\n        const x = a*v1[0] + b*v2[0];\n        const y = a*v1[1] + b*v2[1];\n        const px = cx + x*scale;\n        const py = cy - y*scale;\n        if(px<10 || px>W-10 || py<10 || py>H-10) continue;\n        const isZero = (a===0 && b===0);\n        const isBasis = ((a===1 && b===0) || (a===0 && b===1));\n        const c = isBasis ? 'var(--yellow)' : (isZero ? 'var(--cyan)' : 'var(--blue)');\n        svg.appendChild(SVG('circle',{cx:px,cy:py,r:isBasis?4.5:(isZero?4:2.4),fill:c,opacity:isBasis||isZero?1:0.78}));\n      }\n    }\n    // draw basis vectors from origin\n    function drawBasisVec(v, color, label, dx=10, dy=-6){\n      const x = v[0]*scale, y = -v[1]*scale;\n      svg.appendChild(SVG('line',{x1:cx,y1:cy,x2:cx+x,y2:cy+y,stroke:color,'stroke-width':1.5,opacity:0.9}));\n      const t = SVG('text',{x:cx+x+dx,y:cy+y+dy,'font-size':12,fill:color,'font-style':'italic'});\n      t.textContent = label;\n      svg.appendChild(t);\n    }\n    drawBasisVec(v1, 'var(--yellow)', 'ω₁');\n    drawBasisVec(v2, 'var(--green)',  'ω₂');\n\n    // heading\n    const h = SVG('text',{x:W/2,y:18,'text-anchor':'middle','font-size':13,fill:'var(--ink)','font-weight':600});\n    h.textContent = 'K = '+K+',  O_K = '+(dmod4===1?'Z[(1+√d)/2]':'Z[√d]');\n    svg.appendChild(h);\n\n    const lines = [\n      'K = Q(√'+d+'),   d = '+d+'   ('+type+')',\n      'ring of integers O_K = '+(dmod4===1?'Z[(1+√'+d+')/2]':'Z[√'+d+']'),\n      'integral basis: '+basis,\n      'discriminant Δ_K = '+disc,\n      d<0\n        ? 'imaginary quadratic:  O_K ⊂ C is a rank-2 lattice; fundamental domain area = √|Δ|/2 = '+(Math.sqrt(Math.abs(disc))/2).toFixed(4)\n        : 'real quadratic:  embed by (σ₁,σ₂); covolume = √Δ = '+Math.sqrt(disc).toFixed(4)+'.  Fundamental unit gives nontrivial multiplicative symmetry.'\n    ];\n    out.textContent = lines.join('\\n');\n  }\n\n  render();",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"ring-d\">d:</label>\n    <input id=\"ring-d\" type=\"range\" min=\"-10\" max=\"10\" step=\"1\" value=\"-5\" />\n    <span class=\"small\" id=\"ring-d-val\"></span>\n    <button id=\"ring-d-prev\">◀</button>\n    <button id=\"ring-d-next\">▶</button>\n  </div>"
-              },
-              {
-                "kind": "svg",
-                "id": "ring-svg",
-                "viewBox": "0 0 720 360",
-                "width": 720,
-                "height": 360
-              },
-              {
-                "kind": "readout",
-                "id": "ring-out"
-              }
-            ]
+            "widgetId": "w-integers",
+            "title": "Whole, although it is a fraction",
+            "hint": "choose a field, and drag $\\alpha$; the blue points have whole coordinates",
+            "figure": "integers",
+            "controls": "<div class=\"row\" id=\"in-d\" role=\"group\" aria-label=\"The field\"><span class=\"small\">the field with</span><button type=\"button\" data-v=\"-3\">$\\sqrt{-3}$</button><button type=\"button\" data-v=\"-5\">$\\sqrt{-5}$</button><button type=\"button\" data-v=\"-7\">$\\sqrt{-7}$</button></div>"
           }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> The algebraic integers in a number field $K$ form a ring $\\mathcal O_K$, the <strong>ring of integers</strong> of $K$. There are $\\omega_1,\\dots,\\omega_n\\in\\mathcal O_K$ such that each element of $\\mathcal O_K$ is $m_1\\omega_1+\\dots+m_n\\omega_n$ with $m_i\\in\\mathbb Z$ in exactly one way. Here $n$ is the degree of $K$.</div>\n<p>Such numbers $\\omega_1,\\dots,\\omega_n$ are called an <strong>integral basis</strong>. Why is a sum of algebraic integers again one? The reason is that $\\alpha$ is an algebraic integer exactly if the ring $\\mathbb Z[\\alpha]$ is generated by finitely many elements as a $\\mathbb Z$-module. If $\\mathbb Z[\\alpha]$ and $\\mathbb Z[\\beta]$ have this property, then $\\mathbb Z[\\alpha,\\beta]$ has it too, and it contains $\\alpha+\\beta$ and $\\alpha\\beta$.</p>\n<p>For quadratic fields the experiment shows the general result:</p>\n<p style=\"text-align:center\">$\\mathcal O_K=\\begin{cases}\\mathbb Z[\\sqrt d]&\\text{if }d\\equiv2,3\\pmod4,\\\\[2pt]\\mathbb Z\\bigl[\\tfrac{1+\\sqrt d}2\\bigr]&\\text{if }d\\equiv1\\pmod4.\\end{cases}$</p>\n<p>For $d=-1$ we get the <strong>Gaussian integers</strong> $\\mathbb Z[i]$. For $d=-3$ we get the <strong>Eisenstein integers</strong> $\\mathbb Z[\\omega]$ with $\\omega=\\frac{-1+\\sqrt{-3}}2$. In these two rings we can divide with remainder, so numbers have unique factorization there. In $\\mathbb Z[\\sqrt{-5}]$ this is not possible.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "number-fields-integers",
+          "html": "<div class=\"quiz\" data-concept=\"number-fields-integers\"></div>"
         },
         {
           "type": "raw",
@@ -119,28 +99,68 @@
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
+        }
+      ]
+    },
+    {
+      "id": "discriminant",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"discriminant\">\n<h2>3. The discriminant</h2>\n<p>For $d\\lt0$ the ring $\\mathcal O_K$ is a grid of points in the complex plane, a <strong>lattice</strong>. How dense is it? We take two numbers $\\omega_1,\\omega_2$ of the ring and look at the parallelogram with these sides. Up to the sign, its area appears in <a href=\"./linear-algebra.html#det\" data-auto-inline-link=\"1\" data-concept-id=\"lin-determinant\" data-blurb=\"The signed factor by which a linear map scales volume: the one alternating multilinear function of the columns that is $1$ on the identity. It is multiplicative, and non-zero exactly when the map is invertible.\">the determinant</a></p>\n<p style=\"text-align:center\">$D(\\omega_1,\\omega_2)=\\det\\begin{pmatrix}\\omega_1&\\omega_2\\\\\\overline{\\omega_1}&\\overline{\\omega_2}\\end{pmatrix}^2=-4\\cdot\\text{area}^2.$</p>\n<p>We call $D$ the discriminant of the pair. The square makes it a whole number, and it does not depend on the order of the two numbers.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "integer-planes",
+          "params": {
+            "widgetId": "w-basis",
+            "title": "How large is one cell?",
+            "hint": "choose a ring, and drag the two numbers",
+            "figure": "basis",
+            "controls": "<div class=\"row\" id=\"ba-d\" role=\"group\" aria-label=\"The ring\"><span class=\"small\">the ring with</span><button type=\"button\" data-v=\"-3\">$\\sqrt{-3}$</button><button type=\"button\" data-v=\"-5\">$\\sqrt{-5}$</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>For a field of degree $n$ there are $n$ embeddings $\\sigma_1,\\dots,\\sigma_n\\colon K\\to\\mathbb C$. For $\\mathbb Q(\\sqrt d)$ they are the identity and the conjugation $\\sqrt d\\mapsto-\\sqrt d$. If $\\omega_1,\\dots,\\omega_n$ is an integral basis, then</p>\n<p style=\"text-align:center\">$\\Delta_K=\\det\\bigl(\\sigma_i(\\omega_j)\\bigr)^2$</p>\n<p>is the <strong>discriminant</strong> of $K$. It is a whole number other than $0$. A change from one integral basis to another has a matrix with whole entries and the determinant $\\pm1$. Its square is $1$, so $\\Delta_K$ depends only on $K$.</p>\n<p>For quadratic fields we get</p>\n<p style=\"text-align:center\">$\\Delta_K=\\begin{cases}4d&\\text{if }d\\equiv2,3\\pmod4,\\\\[2pt]d&\\text{if }d\\equiv1\\pmod4.\\end{cases}$</p>\n<p>For the field $\\mathbb Q(\\zeta_p)$ with a primitive $p$-th root of unity $\\zeta_p$, $p$ an odd prime, $\\Delta_K=(-1)^{(p-1)/2}\\,p^{p-2}$.</p>\n<p>The primes that divide $\\Delta_K$ are special, as we will see in section 5.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
-          "concept": "number-fields-integers",
-          "html": "<div class=\"quiz\" data-concept=\"number-fields-integers\"></div>"
+          "concept": "discriminant-ant",
+          "html": "<div class=\"quiz\" data-concept=\"discriminant-ant\"></div>"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-ring"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./algebraic-number-theory.html#ramification\">Algebraic number theory</a> · Ideal factorization and ramification</div>\n    <div><a href=\"./algebraic-number-theory.html#minkowski\">Algebraic number theory</a> · Minkowski bound and geometry of numbers</div>\n    <div><a href=\"./arithmetic-statistics.html#counting-fields\">Arithmetic statistics</a> · Counting number fields</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -149,7 +169,37 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"dedekind\">\n<h2>3. Dedekind domains</h2>\n<p>The failure of UFD in $\\mathbb{Z}[\\sqrt{-5}]$ is not fatal — it is exactly the sort of failure that <em>ideal theory</em> was invented to repair. Rings of integers are the archetypal examples of the following:</p>\n\n<div class=\"note\"><strong>Definition.</strong> An integral domain $R$ is a <strong>Dedekind domain</strong> if it is\n<ol style=\"margin:.3rem 0 .3rem 1.2rem\">\n  <li>Noetherian,</li>\n  <li>integrally closed in its fraction field, and</li>\n  <li>of Krull dimension $\\le 1$ (every nonzero prime ideal is maximal).</li>\n</ol>\n</div>\n\n<p>This trio of axioms looks innocuous. Its punchline is the <strong>unique factorization of ideals</strong>:</p>\n\n<p><strong>Theorem (Dedekind).</strong> In a Dedekind domain $R$, every nonzero proper ideal $I$ factors uniquely (up to order) as a product of nonzero prime ideals:</p>\n<p style=\"text-align:center\">$I=\\mathfrak{p}_1^{a_1}\\mathfrak{p}_2^{a_2}\\cdots \\mathfrak{p}_k^{a_k}$.</p>\n\n<p>Four equivalent characterizations are worth remembering — any is a valid definition:</p>\n<table class=\"plain\">\n<thead><tr><th>flavor</th><th>condition</th></tr></thead>\n<tbody>\n<tr><td>axiomatic</td><td>Noetherian + integrally closed + Krull dim $\\le 1$</td></tr>\n<tr><td>ideal-theoretic</td><td>every nonzero ideal factors uniquely into primes</td></tr>\n<tr><td>invertible ideals</td><td>every nonzero ideal is invertible in the monoid of fractional ideals</td></tr>\n<tr><td>local</td><td>$R$ is Noetherian and every localization $R_\\mathfrak{p}$ at a nonzero prime is a DVR</td></tr>\n</tbody>\n</table>\n\n<p>The \"local\" characterization is the one you use in practice: to check something about ideals, reduce to a DVR and do the calculation there.</p>\n\n<p>Let us see why $\\mathcal{O}_K$ meets all three axioms. Noetherian is immediate because $\\mathcal{O}_K$ is a finitely generated $\\mathbb{Z}$-module (rank $n$), so every submodule — every ideal, in particular — is finitely generated. Integrally closed is by construction: $\\mathcal{O}_K$ is the integral closure of $\\mathbb{Z}$ in $K$, and integral closure is idempotent. Dim $=1$ follows because $\\mathbb{Z}\\hookrightarrow \\mathcal{O}_K$ is an integral extension and $\\dim\\mathbb{Z}=1$, or more directly: a nonzero prime $\\mathfrak{p}\\subset\\mathcal{O}_K$ contains some prime $p\\in\\mathbb{Z}$, and $\\mathcal{O}_K/\\mathfrak{p}$ is a finite integral domain over $\\mathbb{F}_p$, hence a field.</p>\n\n<div class=\"ok\"><strong>Takeaway.</strong> Dedekind domains recover unique factorization at the level of ideals. In a PID, every ideal is principal, so that recovers unique factorization of <em>elements</em> as a corollary. The gap between \"every ideal\" and \"every principal ideal\" is measured by the class group (section 5).</div>\n\n<p>For $\\mathcal{O}_K$, the primes $\\mathfrak{p}\\subset\\mathcal{O}_K$ above a rational prime $p$ sit in the finite set described by the factorization of $p\\mathcal{O}_K$. Section 4 makes this explicit.</p>\n\n<h3>Fractional ideals</h3>\n<p>A <strong>fractional ideal</strong> of $\\mathcal{O}_K$ is a finitely generated $\\mathcal{O}_K$-submodule $I\\subset K$. Equivalently, $I=\\tfrac{1}{c} J$ for some nonzero $c\\in\\mathcal{O}_K$ and some (integral) ideal $J$. Under multiplication the nonzero fractional ideals form a group $\\mathcal{I}_K$; the principal ones $(\\alpha)=\\alpha\\mathcal{O}_K$ (for $\\alpha\\in K^\\times$) form a subgroup $\\mathcal{P}_K$. The quotient</p>\n<p style=\"text-align:center\">$\\mathrm{Cl}(\\mathcal{O}_K) := \\mathcal{I}_K / \\mathcal{P}_K$</p>\n<p>is the <em>ideal class group</em>, the single most important invariant of $K$ after the discriminant. Its triviality $\\mathrm{Cl}(\\mathcal{O}_K)=1$ is the condition that $\\mathcal{O}_K$ be a PID — equivalently, a UFD (in a Dedekind domain those two conditions coincide).</p>\n</section>\n\n"
+          "html": "<section id=\"dedekind\">\n<h2>4. Ideals instead of numbers</h2>\n<p>In $\\mathbb Z[\\sqrt{-5}]$ the numbers $2$ and $1+\\sqrt{-5}$ have no common divisor except $\\pm1$. But both divide $6$, and it looks as if something common is missing. Dedekind's idea was to describe the missing divisor by the set of all its multiples.</p>\n<p>An <strong>ideal</strong> of a ring is a set that contains $0$, all sums of its elements, and all products of its elements with elements of the ring. The multiples of one number $\\alpha$ form the <strong>principal</strong> ideal $(\\alpha)$. The ideal $(\\alpha,\\beta)$ consists of all sums $x\\alpha+y\\beta$ with $x,y$ in the ring.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "integer-planes",
+          "params": {
+            "widgetId": "w-ideal",
+            "title": "What do two numbers generate?",
+            "hint": "drag $\\alpha$ (yellow) and $\\beta$ (blue)",
+            "figure": "ideal"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The <strong>norm</strong> $N(I)$ of an ideal $I\\ne0$ of $\\mathcal O_K$ is the number of classes modulo $I$, that is, the number of elements of $\\mathcal O_K/I$. It is always finite. For a principal ideal it agrees with the norm of the number: $N((\\alpha))=|N(\\alpha)|$. The product $IJ$ of two ideals consists of all sums of products $xy$ with $x\\in I$ and $y\\in J$, and $N(IJ)=N(I)\\,N(J)$.</p>\n<p>An ideal $\\mathfrak p$ is <strong>prime</strong> if it is not the whole ring, and if $xy\\in\\mathfrak p$ implies $x\\in\\mathfrak p$ or $y\\in\\mathfrak p$. In $\\mathcal O_K$ every prime ideal other than $0$ is maximal: there is no ideal between it and the whole ring. The ideal $(2,1+\\sqrt{-5})$ of the experiment is an example.</p>\n<div class=\"ok\"><strong>Theorem of Dedekind.</strong> Every ideal of $\\mathcal O_K$ other than $0$ and the whole ring is a product of prime ideals, and up to the order there is only one such product.</div>\n<p>Which properties of $\\mathcal O_K$ does the proof use? There are three:</p>\n<ul>\n  <li>every ideal is generated by finitely many elements ($\\mathcal O_K$ is Noetherian);</li>\n  <li>an element of $K$ that is a root of a polynomial with the first coefficient $1$ and all coefficients in $\\mathcal O_K$ lies in $\\mathcal O_K$ ($\\mathcal O_K$ is integrally closed);</li>\n  <li>every prime ideal other than $0$ is maximal.</li>\n</ul>\n<p>An integral domain with these properties is called a <strong>Dedekind domain</strong>, and the theorem holds in each of them. The page <a href=\"./commutative-algebra.html\">commutative algebra</a> says more about these three conditions. The ring $\\mathbb Z[\\sqrt{-3}]$ is not a Dedekind domain. It is not integrally closed, because $\\frac{1+\\sqrt{-3}}2$ is missing.</p>\n<p>Now back to $6$. Let $\\mathfrak p=(2,1+\\sqrt{-5})$, $\\mathfrak q=(3,1+\\sqrt{-5})$ and $\\overline{\\mathfrak q}=(3,1-\\sqrt{-5})$. Their norms are $2$, $3$ and $3$. A calculation gives</p>\n<p style=\"text-align:center\">$(2)=\\mathfrak p^2,\\quad(3)=\\mathfrak q\\,\\overline{\\mathfrak q},\\quad(1+\\sqrt{-5})=\\mathfrak p\\,\\mathfrak q,\\quad(1-\\sqrt{-5})=\\mathfrak p\\,\\overline{\\mathfrak q}.$</p>\n<p>So $(6)=\\mathfrak p^2\\,\\mathfrak q\\,\\overline{\\mathfrak q}$. The two factorizations of $6$ only put the same four prime factors into different pairs.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -158,27 +208,30 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"ramification\">\n<h2>4. Ramification of primes</h2>\n<p>Take $\\mathcal{O}_K$ of degree $n=[K:\\mathbb{Q}]$ and a rational prime $p$. The ideal $p\\mathcal{O}_K$ factors uniquely:</p>\n<p style=\"text-align:center\">$p\\mathcal{O}_K \\;=\\; \\mathfrak{p}_1^{e_1}\\mathfrak{p}_2^{e_2}\\cdots\\mathfrak{p}_g^{e_g}$,</p>\n<p>where the $\\mathfrak{p}_i$ are the distinct primes of $\\mathcal{O}_K$ lying above $p$. Each $\\mathfrak{p}_i$ sits in a tower $\\mathbb{Z}/p\\mathbb{Z}\\hookrightarrow \\mathcal{O}_K/\\mathfrak{p}_i$, and the residue extension has a degree $f_i=[\\mathcal{O}_K/\\mathfrak{p}_i:\\mathbb{F}_p]$ called the <strong>residue degree</strong>. The $e_i$ is the <strong>ramification index</strong>.</p>\n\n<p><strong>Fundamental equality.</strong> In any number field,</p>\n<p style=\"text-align:center\">$\\displaystyle \\sum_{i=1}^g e_i f_i = n$.</p>\n\n<p>This is a counting statement: $p\\mathcal{O}_K$ is an ideal of index $p^n$ (since $\\mathcal{O}_K/p\\mathcal{O}_K$ is a vector space of dimension $n$ over $\\mathbb{F}_p$), and factoring gives $\\prod(\\mathcal{O}_K/\\mathfrak{p}_i)^{e_i}$ as $\\mathbb{F}_p$-modules of total dimension $\\sum e_i f_i$.</p>\n\n<div class=\"note\"><strong>Classification.</strong>\n<ul style=\"margin:.3rem 0 .3rem 1.2rem\">\n  <li><strong>Splits completely</strong> if $g=n$, so all $e_i=f_i=1$.</li>\n  <li><strong>Inert</strong> if $g=1$, $e=1$, $f=n$. (The prime $p$ stays prime in $\\mathcal{O}_K$.)</li>\n  <li><strong>Totally ramified</strong> if $g=1$, $e=n$, $f=1$.</li>\n  <li><strong>Ramified</strong> means any $e_i\\ge 2$. This happens iff $p\\mid \\Delta_K$.</li>\n</ul>\n</div>\n\n<p>For quadratic $K=\\mathbb{Q}(\\sqrt{d})$ (with $d$ squarefree) and an odd prime $p\\nmid d$, the trichotomy is controlled by <a href=\"./quadratic-reciprocity.html#legendre\" data-auto-inline-link=\"1\" data-concept-id=\"legendre-symbol\" data-blurb=\"For odd prime p, the symbol (a/p) detects whether a is a square mod p, taking values 1, -1, or 0.\">the Legendre symbol</a> $(d/p)$:</p>\n<table class=\"plain\">\n<thead><tr><th>condition</th><th>behavior</th><th>factorization in $\\mathcal{O}_K$</th></tr></thead>\n<tbody>\n<tr><td>$(d/p)=+1$</td><td>splits</td><td>$p\\mathcal{O}_K=\\mathfrak{p}_1\\mathfrak{p}_2$, $e=f=1$</td></tr>\n<tr><td>$(d/p)=-1$</td><td>inert</td><td>$p\\mathcal{O}_K=\\mathfrak{p}$, $e=1, f=2$</td></tr>\n<tr><td>$p\\mid d$</td><td>ramifies</td><td>$p\\mathcal{O}_K=\\mathfrak{p}^2$, $e=2, f=1$</td></tr>\n</tbody>\n</table>\n\n<p>The prime $p=2$ is exceptional; its behavior depends on $d\\bmod 8$. (For $d\\equiv 1\\pmod 8$ it splits; for $d\\equiv 5\\pmod 8$ it is inert; for $d\\equiv 2,3\\pmod 4$ it ramifies.)</p>\n\n<p>The concrete generators are supplied by <strong>Kummer–Dedekind</strong>: if $\\mathcal{O}_K=\\mathbb{Z}[\\alpha]$ with minimal polynomial $m_\\alpha(x)\\in\\mathbb{Z}[x]$, then for any prime $p$ not dividing the index $[\\mathcal{O}_K:\\mathbb{Z}[\\alpha]]$, the factorization $\\bar m_\\alpha(x)=\\prod \\bar g_i(x)^{e_i}\\in\\mathbb{F}_p[x]$ mirrors the factorization of $p\\mathcal{O}_K$: $\\mathfrak{p}_i=(p,g_i(\\alpha))$. For $K=\\mathbb{Q}(\\sqrt{d})$ one has $m_\\alpha(x)=x^2-d$ or $x^2-x+(1-d)/4$, and factoring those in $\\mathbb{F}_p[x]$ delivers the trichotomy above.</p>\n\n"
+          "html": "<section id=\"ramification\">\n<h2>5. What happens to a prime</h2>\n<p>A prime number $p$ gives the ideal $(p)=p\\,\\mathcal O_K$. How does it factor? All information is in the finite ring $\\mathcal O_K/(p)$. For $\\mathcal O_K=\\mathbb Z[\\sqrt d]$ it has $p^2$ classes $a+b\\sqrt d$ with $a,b$ modulo $p$. We compare two rings, $\\mathbb Z[i]$ and $\\mathbb Z[\\sqrt{-5}]$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "id": "w-ram",
-          "slug": "clickable-diagram",
+          "slug": "integer-planes",
           "params": {
-            "interaction": "svg-diagram",
-            "widgetId": "w-ram",
-            "title": "Prime factorization in $\\mathcal{O}_K$",
-            "hint": "pick $K$ and $p$",
-            "svgId": "ram-svg",
-            "svgViewBox": "0 0 720 220",
-            "svgWidthAttr": "720",
-            "svgHeightAttr": "220",
-            "svgTitle": "Prime factorization in $\\mathcal{O}_K$",
-            "outputId": "ram-out",
-            "layout": "controls-first",
-            "controlsLiteral": "    <label for=\"ram-d\">K = Q(√d), d:</label>\n    <select id=\"ram-d\">\n      <option value=\"-1\">−1  (Gaussian)</option>\n      <option value=\"-2\">−2</option>\n      <option value=\"-3\">−3  (Eisenstein)</option>\n      <option value=\"-5\" selected>−5  (class # 2)</option>\n      <option value=\"-7\">−7</option>\n      <option value=\"2\">2</option>\n      <option value=\"3\">3</option>\n      <option value=\"5\">5</option>\n      <option value=\"6\">6</option>\n    </select>\n    <label for=\"ram-p\">prime p:</label>\n    <select id=\"ram-p\">\n      <option>2</option><option>3</option><option>5</option>\n      <option selected>7</option><option>11</option><option>13</option>\n    </select>",
-            "scriptBodyLiteral": "/* =============================== SECTION 4: ramification =============================== */\n(function(){\n  const svg = $('#ram-svg'), out = $('#ram-out');\n  const dSel = $('#ram-d'), pSel = $('#ram-p');\n\n  function classify(d, p){\n    d = parseInt(d,10); p = parseInt(p,10);\n    const dmod4 = mod(d,4);\n    // ramification: p | Δ_K\n    const disc = (dmod4===1) ? d : 4*d;\n    const ramifies = (mod(disc, p) === 0);\n    let behavior, e, f, g, factors;\n    if(p === 2){\n      // handle p=2 by explicit cases based on d mod 8 for d odd; d even always ramifies\n      if(mod(d,2)===0){\n        behavior='ramifies'; e=2; f=1; g=1;\n        factors = ['p₁ = (2, √'+d+')'];\n      } else {\n        const d8 = mod(d,8);\n        if(d8===1){ behavior='splits'; e=1; f=1; g=2;\n          factors = ['p₁ = (2, (1+√'+d+')/2)', 'p₂ = (2, (1−√'+d+')/2)']; }\n        else if(d8===5){ behavior='inert'; e=1; f=2; g=1;\n          factors = ['p = (2)']; }\n        else { behavior='ramifies'; e=2; f=1; g=1;\n          factors = ['p₁ = (2, 1+√'+d+')']; }\n      }\n    } else {\n      if(ramifies){\n        behavior='ramifies'; e=2; f=1; g=1;\n        factors = ['p₁ = ('+p+', √'+d+')'];\n      } else {\n        const sym = legendre(d, p);\n        if(sym === 1){\n          // split: find r with r^2 ≡ d (mod p)\n          let r = 0;\n          for(let k=1;k<p;k++){ if(mod(k*k - d, p)===0){ r=k; break; } }\n          behavior='splits'; e=1; f=1; g=2;\n          factors = ['p₁ = ('+p+', '+r+' − √'+d+')', 'p₂ = ('+p+', '+r+' + √'+d+')'];\n        } else {\n          behavior='inert'; e=1; f=2; g=1;\n          factors = ['p = ('+p+')'];\n        }\n      }\n    }\n    return {behavior, e, f, g, factors, sum: e*f*g};\n  }\n\n  function render(){\n    svg.innerHTML = '';\n    const d = dSel.value, p = pSel.value;\n    const info = classify(d, p);\n    const W=720, H=220;\n\n    // draw the rational prime p on the left, and the primes above it on the right\n    const px = 130, py = 110;\n    drawNode(svg, px, py, 'p='+p, {r:28, stroke:'var(--violet)', fontSize:14});\n    const t1 = SVG('text',{x:px, y:py+58,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n    t1.textContent = 'in Z';\n    svg.appendChild(t1);\n\n    const gx = 520;\n    for(let i=0;i<info.g;i++){\n      const gy = info.g===1 ? py : (info.g===2 ? (i===0 ? 60 : 160) : 110);\n      drawNode(svg, gx, gy, 'p'+(info.g>1?'_'+(i+1):''), {r:28, stroke:'var(--yellow)', fontSize:14});\n      const exp = info.e>1 ? ' (e='+info.e+')' : '';\n      const rez = info.f>1 ? ' (f='+info.f+')' : '';\n      drawArrow(svg, [px, py], [gx, gy], {\n        color:'var(--blue)', curve: info.g===2 ? (i===0?-25:25) : 0,\n        label: exp+rez, markerId:'ram'+i,\n        pad1: 32, pad2: 32\n      });\n    }\n    const t2 = SVG('text',{x:gx, y:py+58,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n    t2.textContent = 'in O_K';\n    svg.appendChild(t2);\n\n    // behavior badge\n    const col = info.behavior==='splits' ? 'var(--green)'\n               : info.behavior==='inert' ? 'var(--cyan)'\n               : 'var(--pink)';\n    const bx = SVG('rect',{x:W/2-54,y:12,width:108,height:26,rx:13,fill:'var(--panel2)',stroke:col,'stroke-width':1.4});\n    svg.appendChild(bx);\n    const bt = SVG('text',{x:W/2,y:29,'text-anchor':'middle','font-size':13,fill:col,'font-weight':600});\n    bt.textContent = info.behavior.toUpperCase();\n    svg.appendChild(bt);\n\n    const dmod4 = mod(parseInt(d,10),4);\n    const dmod8 = mod(parseInt(d,10),8);\n    const disc = (dmod4===1) ? parseInt(d,10) : 4*parseInt(d,10);\n    const lines = [\n      'K = Q(√'+d+'),  p = '+p,\n      'discriminant Δ_K = '+disc,\n      (parseInt(p,10)===2)\n        ? 'p=2 case (d mod 8 = '+dmod8+')'\n        : 'Legendre symbol  (d/p) = '+ (mod(disc,parseInt(p,10))===0 ? '0 (p | Δ)' : legendre(parseInt(d,10),parseInt(p,10))),\n      'factorization: p O_K = '+info.factors.map((s,i)=>{\n        const exp = info.e>1 ? '^'+info.e : '';\n        return '('+s+')'+exp;\n      }).join(' · '),\n      'ramification data:  e = '+info.e+',  f = '+info.f+',  g = '+info.g,\n      'check  Σ eᵢ fᵢ = '+info.sum+' = [K:Q] = 2   '+(info.sum===2?'✓':'✗')\n    ];\n    out.textContent = lines.join('\\n');\n  }\n\n  dSel.addEventListener('change', render);\n  pSel.addEventListener('change', render);\n  render();\n})();"
+            "widgetId": "w-split",
+            "title": "One prime in two rings",
+            "hint": "choose a ring and a prime, and drag $z$; $a$ grows to the right and $b$ upwards",
+            "figure": "split",
+            "controls": "<div class=\"row\" id=\"sp-d\" role=\"group\" aria-label=\"The ring\"><span class=\"small\">the ring</span><button type=\"button\" data-v=\"-1\">$\\mathbb Z[i]$</button><button type=\"button\" data-v=\"-5\">$\\mathbb Z[\\sqrt{-5}]$</button></div><div class=\"row\"><label for=\"sp-p\">$p$</label><input id=\"sp-p\" type=\"range\" min=\"0\" max=\"5\" step=\"1\" value=\"2\" aria-label=\"The prime p: 2, 3, 5, 7, 11 or 13\"><span id=\"sp-p-v\" class=\"small\"></span></div>"
           }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>In a quadratic ring there are three cases.</p>\n<table class=\"plain\">\n<thead><tr><th>$p$</th><th>$(p)$ is</th><th>the ring modulo $p$ is</th><th>zero divisors other than $0$</th></tr></thead>\n<tbody>\n<tr><td><strong>splits</strong></td><td>$\\mathfrak p_1\\mathfrak p_2$ with $\\mathfrak p_1\\ne\\mathfrak p_2$</td><td>$\\mathbb F_p\\times\\mathbb F_p$</td><td>$2(p-1)$</td></tr>\n<tr><td>is <strong>inert</strong></td><td>a prime ideal</td><td>the field $\\mathbb F_{p^2}$</td><td>none</td></tr>\n<tr><td><strong>ramifies</strong></td><td>$\\mathfrak p^2$</td><td>$\\mathbb F_p[x]/(x^2)$</td><td>$p-1$, each with the square $0$</td></tr>\n</tbody>\n</table>\n<p>For an odd prime $p$ and $K=\\mathbb Q(\\sqrt d)$, the <a href=\"./quadratic-reciprocity.html#legendre\">Legendre symbol</a> decides. If $p$ divides $d$, then $p$ ramifies. Otherwise $p$ splits if $d$ is a square modulo $p$, and it is inert if not. The prime $2$ ramifies for $d\\equiv2,3\\pmod4$, splits for $d\\equiv1\\pmod8$ and is inert for $d\\equiv5\\pmod8$.</p>\n<p>In a field of degree $n$ we write</p>\n<p style=\"text-align:center\">$p\\,\\mathcal O_K=\\mathfrak p_1^{e_1}\\cdots\\mathfrak p_g^{e_g},\\qquad N(\\mathfrak p_i)=p^{f_i},$</p>\n<p>with different prime ideals $\\mathfrak p_i$. The number $e_i$ is the <strong>ramification index</strong>, and $f_i$ is the <strong>residue degree</strong>: the field $\\mathcal O_K/\\mathfrak p_i$ has $p^{f_i}$ elements. The norm of $p\\,\\mathcal O_K$ is $p^n$, and norms multiply, so</p>\n<p style=\"text-align:center\">$e_1f_1+\\dots+e_gf_g=n.$</p>\n<p>We say that $p$ ramifies if some $e_i$ is greater than $1$.</p>\n<div class=\"ok\"><strong>Theorem (Kummer, Dedekind).</strong> Let $\\alpha\\in\\mathcal O_K$ with $K=\\mathbb Q(\\alpha)$ and the minimal polynomial $m(x)$, and let $p$ be a prime that does not divide the index $[\\mathcal O_K:\\mathbb Z[\\alpha]]$. If\n<p style=\"text-align:center\">$m(x)\\equiv g_1(x)^{e_1}\\cdots g_r(x)^{e_r}\\pmod p$</p>\nwith different irreducible polynomials $g_i$ that have whole coefficients and the first coefficient $1$, then $p\\,\\mathcal O_K=\\mathfrak p_1^{e_1}\\cdots\\mathfrak p_r^{e_r}$ with the different prime ideals $\\mathfrak p_i=(p,\\,g_i(\\alpha))$, and $f_i$ is the degree of $g_i$.</div>\n<p>For example, $x^2+5\\equiv(x+1)(x-1)\\pmod3$. So $(3)=(3,1+\\sqrt{-5})(3,-1+\\sqrt{-5})$, and this is $\\mathfrak q\\,\\overline{\\mathfrak q}$ from section 4.</p>\n<div class=\"ok\"><strong>Theorem of Dedekind on the discriminant.</strong> A prime $p$ ramifies in $K$ if and only if $p$ divides $\\Delta_K$.</div>\n<p>So only finitely many primes ramify. For $\\mathbb Z[\\sqrt{-5}]$ we have $\\Delta_K=-20$, and the primes are $2$ and $5$.</p>"
         },
         {
           "type": "raw",
@@ -199,19 +252,11 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-ram"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -220,84 +265,38 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"class\">\n<h2>5. The ideal class group</h2>\n<p>Recall: $\\mathcal{I}_K$ is the group of nonzero fractional ideals; $\\mathcal{P}_K$ is the subgroup of principal ones; the <strong>class group</strong> is the quotient $\\mathrm{Cl}(\\mathcal{O}_K)=\\mathcal{I}_K/\\mathcal{P}_K$. Two ideals are equivalent in $\\mathrm{Cl}(\\mathcal{O}_K)$ iff $I=(\\alpha)J$ for some $\\alpha\\in K^\\times$.</p>\n\n<p><strong>Theorem (Minkowski).</strong> The class group $\\mathrm{Cl}(\\mathcal{O}_K)$ is <em>finite</em>. Its order $h_K$ is the <strong>class number</strong>.</p>\n\n<p>The proof uses the geometry of numbers (section 6). The idea: in every ideal class one can find a representative integral ideal $I$ with $N(I)\\le M_K$, where $M_K$ is the <em>Minkowski bound</em></p>\n<p style=\"text-align:center\">$M_K \\;=\\; \\left(\\tfrac{4}{\\pi}\\right)^{r_2}\\!\\tfrac{n!}{n^n}\\sqrt{|\\Delta_K|}$.</p>\n<p>Since there are finitely many ideals of bounded norm, $\\mathrm{Cl}$ is finite. For the practical algorithm — enumerate primes of norm $\\le M_K$, record their classes, impose the relations coming from factorizations of small elements.</p>\n\n<h3>The $\\mathbb{Z}[\\sqrt{-5}]$ tragedy (and its resolution)</h3>\n<p>Consider $K=\\mathbb{Q}(\\sqrt{-5})$, so $\\mathcal{O}_K=\\mathbb{Z}[\\sqrt{-5}]$. Here $-5\\equiv 3\\pmod 4$. The element $6$ factors in two ways:</p>\n<p style=\"text-align:center\">$6 = 2\\cdot 3 = (1+\\sqrt{-5})(1-\\sqrt{-5})$.</p>\n<p>All four factors are irreducible. (Check norms: $N(2)=4$, $N(3)=9$, $N(1\\pm\\sqrt{-5})=6$; none factors further over $\\mathbb{Z}[\\sqrt{-5}]$.) This is the cleanest example of the failure of UFD.</p>\n\n<p>But consider the <em>ideals</em>. Let $\\mathfrak{p}=(2,1+\\sqrt{-5})$. One computes</p>\n<p style=\"text-align:center\">$\\mathfrak{p}^2 = (4, 2+2\\sqrt{-5}, -4+2\\sqrt{-5}) = (2)$, </p>\n<p>so $(2)=\\mathfrak{p}^2$. Similarly set $\\mathfrak{q}_1=(3,1+\\sqrt{-5})$, $\\mathfrak{q}_2=(3,1-\\sqrt{-5})$; one checks $\\mathfrak{q}_1\\mathfrak{q}_2=(3)$. Finally $(1+\\sqrt{-5})=\\mathfrak{p}\\mathfrak{q}_1$ and $(1-\\sqrt{-5})=\\mathfrak{p}\\mathfrak{q}_2$. So</p>\n<p style=\"text-align:center\">$(6) \\;=\\; (2)(3) \\;=\\; \\mathfrak{p}^2\\mathfrak{q}_1\\mathfrak{q}_2 \\;=\\; (\\mathfrak{p}\\mathfrak{q}_1)(\\mathfrak{p}\\mathfrak{q}_2) \\;=\\; (1+\\sqrt{-5})(1-\\sqrt{-5})$.</p>\n<p>Unique factorization of <em>ideals</em> is restored; the two element factorizations are simply two different ways of grouping the prime ideals into principal products.</p>\n\n<div class=\"ok\"><strong>Class number of $\\mathbb{Q}(\\sqrt{-5})$.</strong> $h=2$. Generator: the class $[\\mathfrak{p}]$. It is nonprincipal (there is no $\\alpha\\in\\mathcal{O}_K$ with $N(\\alpha)=2$: no solution to $a^2+5b^2=2$), and $[\\mathfrak{p}]^2=[(2)]=1$.</div>\n\n<p>The class group is precisely the obstruction to unique factorization in $\\mathcal{O}_K$. When $h_K=1$ we get a PID (hence a UFD); when $h_K>1$ the \"rearrangements\" exhibited above can occur, and they are parameterized by $\\mathrm{Cl}$.</p>\n\n<p>For imaginary quadratic fields the list of $d<0$ (squarefree) with class number one is remarkably short: $d\\in\\{-1,-2,-3,-7,-11,-19,-43,-67,-163\\}$ — the <strong>Heegner numbers</strong>. For real quadratic fields it is conjectured (and supported by extensive computation) that infinitely many have class number one, but this is unproven.</p>\n\n"
+          "html": "<section id=\"class\">\n<h2>6. The class group</h2>\n<p>Ideals have unique factorization, and numbers need not have it. The difference comes from the ideals that are not principal. How many are there? If there is one, there are infinitely many, because we can multiply it by any number other than $0$. So we do not count ideals that differ only by a number.</p>\n<p>Two ideals $I,J\\ne0$ belong to the same <strong>class</strong> if $\\alpha I=\\beta J$ for some numbers $\\alpha,\\beta\\ne0$ of the ring. For $d\\lt0$ we can see this. Multiplication by a number turns the plane and scales it, so ideals of the same class have the same shape.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "id": "w-class",
-          "slug": "button-stepper",
+          "slug": "integer-planes",
           "params": {
             "widgetId": "w-class",
-            "title": "Nonprincipal ideal in $\\mathbb{Z}[\\sqrt{-5}]$",
-            "hint": "lattice · sub-lattice · norm test",
-            "svgId": "class-svg",
-            "viewBox": "0 0 720 360",
-            "readoutId": "class-out",
-            "buttons": [
-              {
-                "label": "lattice of $\\mathbb{Z}[\\sqrt{-5}]$",
-                "id": "class-showring",
-                "className": "active"
-              },
-              {
-                "label": "sub-lattice of $\\mathfrak{p}=(2,1+\\sqrt{-5})$",
-                "id": "class-showideal"
-              },
-              {
-                "label": "$\\mathfrak{p}^2=(2)$",
-                "id": "class-showsquare"
-              }
-            ],
-            "sectionComment": "=============================== SECTION 5: class group widget ===============================",
-            "layout": [
-              {
-                "kind": "row",
-                "buttons": [
-                  {
-                    "label": "lattice of $\\mathbb{Z}[\\sqrt{-5}]$",
-                    "id": "class-showring",
-                    "className": "active"
-                  },
-                  {
-                    "label": "sub-lattice of $\\mathfrak{p}=(2,1+\\sqrt{-5})$",
-                    "id": "class-showideal"
-                  },
-                  {
-                    "label": "$\\mathfrak{p}^2=(2)$",
-                    "id": "class-showsquare"
-                  }
-                ]
-              },
-              {
-                "kind": "svg",
-                "id": "class-svg",
-                "viewBox": "0 0 720 360",
-                "width": 720,
-                "height": 360
-              },
-              {
-                "kind": "readout",
-                "id": "class-out"
-              }
-            ],
-            "bodyScript": "  const svg = $('#class-svg'), out = $('#class-out');\n  const btnR = $('#class-showring'), btnI = $('#class-showideal'), btnS = $('#class-showsquare');\n  let mode = 'ring';\n\n  function activate(which){\n    [btnR,btnI,btnS].forEach(b=>b.classList.remove('active'));\n    ({ring:btnR,ideal:btnI,square:btnS})[which].classList.add('active');\n    mode = which;\n    render();\n  }\n  btnR.addEventListener('click', ()=>activate('ring'));\n  btnI.addEventListener('click', ()=>activate('ideal'));\n  btnS.addEventListener('click', ()=>activate('square'));\n\n  // O_K = Z + Z√-5; embed via √-5 → i√5\n  const v1 = [1,0], v2 = [0, Math.sqrt(5)];\n  const W=720, H=360, cx=W/2, cy=H/2;\n  const scale = 42;\n\n  function inIdeal(a,b){\n    // p = (2, 1+√-5)  =>  Z-module gen: {2, 1+√-5, 2√-5 (since p is of index 2)} -> generated as Z-module\n    // A rank-2 sublattice with basis (2, 0), (1, 1) in (a,b) coordinates → index 2 in Z^2\n    // So (a,b) ∈ p iff a + b ≡ 0 (mod 2).\n    return mod(a+b, 2) === 0;\n  }\n  function inIdealSq(a,b){\n    // p^2 = (2)  =>  (a,b) ∈ (2) iff a,b both even\n    return mod(a,2)===0 && mod(b,2)===0;\n  }\n\n  function render(){\n    svg.innerHTML = '';\n    // axes\n    svg.appendChild(SVG('line',{x1:30,y1:cy,x2:W-30,y2:cy,stroke:'var(--line)','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:cx,y1:20,x2:cx,y2:H-20,stroke:'var(--line)','stroke-width':1}));\n    const rx = SVG('text',{x:W-20,y:cy-6,'text-anchor':'end','font-size':11,fill:'var(--mute)'});\n    rx.textContent='Re'; svg.appendChild(rx);\n    const ry = SVG('text',{x:cx+6,y:30,'font-size':11,fill:'var(--mute)'});\n    ry.textContent='Im (√5 units)'; svg.appendChild(ry);\n\n    let inside, extra;\n    if(mode==='ring'){ inside = ()=>true; extra=''; }\n    else if(mode==='ideal'){ inside = inIdeal; extra='(highlighting p — index 2)'; }\n    else { inside = inIdealSq; extra='(highlighting p² = (2) — index 4)'; }\n\n    for(let a=-6;a<=6;a++){\n      for(let b=-4;b<=4;b++){\n        const x = a*v1[0] + b*v2[0];\n        const y = a*v1[1] + b*v2[1];\n        const px = cx + x*scale;\n        const py = cy - y*scale;\n        if(px<10 || px>W-10 || py<10 || py>H-10) continue;\n        const on = inside(a,b);\n        const isZero = (a===0 && b===0);\n        const color = isZero ? 'var(--cyan)' : (on ? 'var(--yellow)' : 'var(--mute)');\n        const r = isZero ? 5 : (on ? 4 : 2.2);\n        const op = isZero ? 1 : (on ? 1 : 0.45);\n        svg.appendChild(SVG('circle',{cx:px,cy:py,r,fill:color,opacity:op}));\n      }\n    }\n    // label a few\n    const lbl = (a,b,txt,c)=>{\n      const x = a*v1[0] + b*v2[0];\n      const y = a*v1[1] + b*v2[1];\n      const t = SVG('text',{x:cx+x*scale+8,y:cy-y*scale-6,'font-size':11,fill:c});\n      t.textContent=txt; svg.appendChild(t);\n    };\n    lbl(1,0,'1','var(--yellow)');\n    lbl(0,1,'√-5','var(--yellow)');\n    lbl(1,1,'1+√-5','var(--green)');\n    lbl(2,0,'2','var(--green)');\n\n    // title\n    const title = SVG('text',{x:W/2,y:18,'text-anchor':'middle','font-size':13,fill:'var(--ink)','font-weight':600});\n    if(mode==='ring') title.textContent = 'O_K = Z[√-5] embedded in C';\n    else if(mode==='ideal') title.textContent = 'p = (2, 1+√-5):  a+b ≡ 0 (mod 2),  index 2';\n    else title.textContent = 'p² = (2):  both a,b even,  index 4';\n    svg.appendChild(title);\n\n    const norms = [];\n    for(let a=-3;a<=3;a++){\n      for(let b=-3;b<=3;b++){\n        if(a===0 && b===0) continue;\n        norms.push([a,b,a*a+5*b*b]);\n      }\n    }\n    norms.sort((x,y)=>x[2]-y[2]);\n    const noN2 = norms.filter(x=>x[2]===2).length;\n\n    const lines = [\n      'K = Q(√-5),  O_K = Z[√-5]  (d = -5 ≡ 3 mod 4),  Δ_K = -20',\n      'ideal p = (2, 1+√-5):  Z-basis {2, 1+√-5},  norm N(p)=2',\n      mode==='ring'\n        ? 'full lattice shown. |α|²=a²+5b². No element of norm 2 exists — so p is NOT principal.'\n        : mode==='ideal'\n        ? 'sub-lattice of index 2 = N(p). These are exactly the (a,b) with a+b even.'\n        : 'sub-lattice of index 4 = N(p²) = N((2)) = 4. Generated by the principal 2.',\n      'small α ∈ O_K and their norms:',\n      '   '+norms.slice(0,7).map(([a,b,n])=>'('+a+','+b+')→'+n).join('  '),\n      '→ there are '+noN2+' elements of norm 2.  (class number h(Q(√-5)) = 2.)'\n    ];\n    out.textContent = lines.join('\\n');\n  }\n  render();"
+            "title": "Multiply two ideals",
+            "hint": "choose I and J; green: their product, yellow: a number of smallest norm in it",
+            "figure": "product",
+            "controls": "<div class=\"row\" id=\"pr-i\" role=\"group\" aria-label=\"The ideal I\"><span class=\"small\">$I=$</span><button type=\"button\" data-v=\"one\">$(1)$</button><button type=\"button\" data-v=\"two\">$(2,1+\\sqrt{-5})$</button><button type=\"button\" data-v=\"up\">$(3,1+\\sqrt{-5})$</button><button type=\"button\" data-v=\"down\">$(3,1-\\sqrt{-5})$</button></div><div class=\"row\" id=\"pr-j\" role=\"group\" aria-label=\"The ideal J\"><span class=\"small\">$J=$</span><button type=\"button\" data-v=\"one\">$(1)$</button><button type=\"button\" data-v=\"two\">$(2,1+\\sqrt{-5})$</button><button type=\"button\" data-v=\"up\">$(3,1+\\sqrt{-5})$</button><button type=\"button\" data-v=\"down\">$(3,1-\\sqrt{-5})$</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-class"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>Why does the smallest number decide? If $\\gamma\\in I$ and $\\gamma\\ne0$, then $(\\gamma)$ is contained in $I$, so $|N(\\gamma)|\\ge N(I)$. The two norms are equal exactly if $(\\gamma)=I$.</p>\n<p>Classes can be multiplied: the class of $I$ times the class of $J$ is the class of $IJ$. The class of the principal ideals is the neutral element. Each class also has an inverse, because for every ideal $I\\ne0$ there is an ideal $J\\ne0$ such that $IJ$ is principal. So the classes form an abelian group, the <strong>ideal class group</strong> $\\mathrm{Cl}(\\mathcal O_K)$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> The class group of a number field is finite. Its order $h_K$ is the <strong>class number</strong>. The following are equivalent:\n<ul>\n  <li>$h_K=1$;</li>\n  <li>every ideal of $\\mathcal O_K$ is principal;</li>\n  <li>every number of $\\mathcal O_K$ other than $0$ and the units is a product of irreducible numbers in only one way, up to the order and units.</li>\n</ul></div>\n<p>For $\\mathbb Z[\\sqrt{-5}]$ the class number is $2$. We will prove this in the next section.</p>\n<p class=\"note\">Another way to say it is with <strong>fractional ideals</strong>. These are the sets $\\frac1c I$ with an ideal $I\\ne0$ and a number $c\\ne0$ of the ring. They form a group under multiplication, the principal ones $\\alpha\\,\\mathcal O_K$ with $\\alpha\\in K$, $\\alpha\\ne0$, form a subgroup, and $\\mathrm{Cl}(\\mathcal O_K)$ is the quotient.</p>\n<p>For which $d$ is the class number $1$? For $d\\lt0$ there are exactly nine cases:</p>\n<p style=\"text-align:center\">$d=-1,-2,-3,-7,-11,-19,-43,-67,-163.$</p>\n<p>Gauss already knew these examples, and the proof that there are no others was finished only in the 20th century, by Heegner, Baker and Stark. For $d\\gt0$ we do not know whether there are infinitely many fields with class number $1$. Gauss expected this, and all computations agree with it.</p>"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -306,42 +305,29 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"minkowski\">\n<h2>6. Minkowski's theorem</h2>\n<p>Here is the geometric engine that powers both finiteness of the class group and Dirichlet's unit theorem.</p>\n\n<div class=\"note\"><strong>Minkowski's convex body theorem.</strong> Let $\\Lambda\\subset\\mathbb{R}^n$ be a full lattice of covolume $V_\\Lambda=|\\det\\Lambda|$, and let $S\\subset\\mathbb{R}^n$ be a centrally symmetric ($S=-S$), convex, measurable body. If\n<p style=\"text-align:center\">$\\operatorname{vol}(S) > 2^n\\, V_\\Lambda$,</p>\nthen $S$ contains a nonzero lattice point.</div>\n\n<p>The proof is a beautiful pigeonhole: translate $\\tfrac12 S$ by elements of $\\Lambda$; if these translates were all disjoint mod $\\Lambda$ they would fit inside a fundamental domain of volume $V_\\Lambda$, contradicting $\\operatorname{vol}(\\tfrac12 S)=\\operatorname{vol}(S)/2^n>V_\\Lambda$.</p>\n\n<p>The application to number theory: view a number field $K$ of signature $(r_1,r_2)$ inside</p>\n<p style=\"text-align:center\">$K\\otimes_\\mathbb{Q}\\mathbb{R} \\;\\cong\\; \\mathbb{R}^{r_1}\\times\\mathbb{C}^{r_2} \\;\\cong\\; \\mathbb{R}^n$</p>\n<p>via the Minkowski embedding $\\alpha\\mapsto(\\sigma_1\\alpha,\\dots,\\sigma_{r_1}\\alpha;\\sigma_{r_1+1}\\alpha,\\dots,\\sigma_{r_1+r_2}\\alpha)$. Under this map, $\\mathcal{O}_K$ becomes a lattice of covolume $2^{-r_2}\\sqrt{|\\Delta_K|}$. Any fractional ideal $I$ becomes a sub-lattice of covolume $N(I)\\cdot 2^{-r_2}\\sqrt{|\\Delta_K|}$.</p>\n\n<p>Applying Minkowski's theorem to a cleverly chosen body (the \"Arakelov simplex\" $\\{|x_i|\\le t_i\\}$ with $\\prod t_i$ maximized) one extracts a nonzero $\\alpha\\in I$ whose norm is bounded: $|N(\\alpha)|\\le M_K\\cdot N(I)$. Since $(\\alpha)=I\\cdot J$ for some integral ideal $J$ with $N(J)=|N(\\alpha)|/N(I)\\le M_K$, every ideal class contains an integral representative of norm $\\le M_K$. Finitely many such — done.</p>\n\n<p>The same geometric machine, applied to the <em>logarithm</em> map on units, proves Dirichlet's theorem below. Minkowski: the lattice-body theorem that handles both the multiplicative and additive sides of number theory.</p>\n\n"
+          "html": "<section id=\"minkowski\">\n<h2>7. Minkowski and the lattice</h2>\n<p>To find the class group we need small numbers in ideals. Minkowski found them with geometry. Take a body in the plane that is symmetric about $0$ and has no dents. How large can it be if it contains no lattice point except $0$?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "integer-planes",
           "params": {
             "widgetId": "w-mink",
-            "title": "Minkowski lattice-body visualizer",
-            "hint": "basis · radius · $\\ell^p$ ball",
-            "svgId": "mink-svg",
-            "viewBox": "0 0 720 460",
-            "readoutId": "mink-out",
-            "sectionComment": "=============================== SECTION 6: Minkowski widget ===============================",
-            "bodyScript": "  const svg = $('#mink-svg'), out = $('#mink-out');\n  const a1In=$('#mink-a1'), b1In=$('#mink-b1'), a2In=$('#mink-a2'), b2In=$('#mink-b2');\n  const rIn=$('#mink-r'), pIn=$('#mink-p'), rv=$('#mink-rv'), pv=$('#mink-pv');\n  [a1In,b1In,a2In,b2In,rIn,pIn].forEach(el=>el.addEventListener('input', render));\n  const W=720, H=460, cx=W/2, cy=H/2;\n\n  // lgamma approximation for Γ function via Stirling\n  function lgamma(x){\n    // Lanczos g=7 coefficients\n    const g=7;\n    const c=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,\n             -176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];\n    if(x<0.5){\n      return Math.log(Math.PI/Math.sin(Math.PI*x)) - lgamma(1-x);\n    }\n    x -= 1;\n    let a=c[0];\n    const t=x+g+0.5;\n    for(let i=1;i<c.length;i++) a += c[i]/(x+i);\n    return 0.5*Math.log(2*Math.PI) + (x+0.5)*Math.log(t) - t + Math.log(a);\n  }\n  function gamma(x){ return Math.exp(lgamma(x)); }\n\n  // 2D volume of ℓ^p ball of radius r: 4 r^2 · Γ(1+1/p)^2 / Γ(1+2/p)\n  function ballVol(r,p){\n    const g1 = gamma(1 + 1/p);\n    const g2 = gamma(1 + 2/p);\n    return 4 * r*r * g1*g1 / g2;\n  }\n\n  function render(){\n    svg.innerHTML = '';\n    const a1=parseFloat(a1In.value)||0, b1=parseFloat(b1In.value)||0;\n    const a2=parseFloat(a2In.value)||0, b2=parseFloat(b2In.value)||0;\n    const r=parseFloat(rIn.value), p=parseFloat(pIn.value);\n    rv.textContent = 'r = '+r.toFixed(2);\n    pv.textContent = 'p = '+p.toFixed(2);\n\n    const det = Math.abs(a1*b2 - a2*b1);\n    const vol = ballVol(r,p);\n    const thresh = 4 * det;   // 2^n · covol for n=2\n    const meets = vol > thresh;\n\n    // axes\n    svg.appendChild(SVG('line',{x1:30,y1:cy,x2:W-30,y2:cy,stroke:'var(--line)','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:cx,y1:20,x2:cx,y2:H-20,stroke:'var(--line)','stroke-width':1}));\n    const scale = 60;\n\n    // draw the ℓ^p ball as a polygon\n    const N = 200;\n    const pts = [];\n    for(let k=0;k<N;k++){\n      const th = 2*Math.PI*k/N;\n      // parametrize: point on unit ℓ^p ball along angle th: (r cosθ, r sinθ) scaled so that ℓ^p norm = 1 (for direction)\n      const c = Math.cos(th), s = Math.sin(th);\n      const nrm = Math.pow(Math.pow(Math.abs(c),p)+Math.pow(Math.abs(s),p), 1/p);\n      const rx = r * c / nrm;\n      const ry = r * s / nrm;\n      pts.push([cx + rx*scale, cy - ry*scale]);\n    }\n    const ballPath = SVG('polygon',{\n      points: pts.map(q=>q.join(',')).join(' '),\n      fill: meets ? 'color-mix(in srgb, var(--green) 12%, transparent)' : 'color-mix(in srgb, var(--pink) 10%, transparent)',\n      stroke: meets ? 'var(--green)' : 'var(--pink)','stroke-width':1.4\n    });\n    svg.appendChild(ballPath);\n\n    // lattice points, find the smallest nonzero in the body\n    let witness = null; let bestDist = Infinity;\n    for(let i=-10;i<=10;i++){\n      for(let j=-10;j<=10;j++){\n        const x = i*a1 + j*a2;\n        const y = i*b1 + j*b2;\n        const px = cx + x*scale;\n        const py = cy - y*scale;\n        if(px<10 || px>W-10 || py<10 || py>H-10) continue;\n        // is (x,y) inside the ℓ^p ball of radius r?\n        const nrm = Math.pow(Math.pow(Math.abs(x),p)+Math.pow(Math.abs(y),p), 1/p);\n        const inBody = (nrm < r);\n        const isZero = (i===0 && j===0);\n        const c = isZero ? 'var(--cyan)' : (inBody ? 'var(--yellow)' : 'var(--ink)');\n        svg.appendChild(SVG('circle',{cx:px,cy:py,r:isZero?5:(inBody?4.5:2.6),fill:c,opacity:isZero||inBody?1:0.7}));\n        if(inBody && !isZero){\n          const d = Math.hypot(x,y);\n          if(d<bestDist){ bestDist=d; witness=[i,j,x,y,px,py]; }\n        }\n      }\n    }\n    // highlight witness\n    if(witness){\n      const [i,j,wx,wy,px,py] = witness;\n      svg.appendChild(SVG('circle',{cx:px,cy:py,r:10,fill:'none',stroke:'var(--yellow)','stroke-width':2}));\n      const t = SVG('text',{x:px+14,y:py+4,'font-size':12,fill:'var(--yellow)'});\n      t.textContent = '('+i+','+j+')';\n      svg.appendChild(t);\n    }\n\n    // draw basis vectors\n    svg.appendChild(SVG('line',{x1:cx,y1:cy,x2:cx+a1*scale,y2:cy-b1*scale,stroke:'var(--blue)','stroke-width':1.8}));\n    svg.appendChild(SVG('line',{x1:cx,y1:cy,x2:cx+a2*scale,y2:cy-b2*scale,stroke:'var(--violet)','stroke-width':1.8}));\n\n    const lines = [\n      'lattice basis:  v₁ = ('+a1+','+b1+'),  v₂ = ('+a2+','+b2+')',\n      'covolume |det(v₁,v₂)| = '+det.toFixed(4),\n      'ℓ^'+p.toFixed(2)+' ball of radius '+r.toFixed(2)+'  volume = '+vol.toFixed(4),\n      '2ⁿ · covol = 4 · '+det.toFixed(4)+' = '+thresh.toFixed(4),\n      meets\n        ? '✓ vol > 2ⁿ covol  — Minkowski guarantees a nonzero lattice point in the body'\n        : '✗ vol ≤ 2ⁿ covol  — Minkowski gives no guarantee (body may still contain a point)',\n      witness\n        ? 'found nonzero point '+(witness[0])+'·v₁ + '+(witness[1])+'·v₂ = ('+witness[2].toFixed(3)+', '+witness[3].toFixed(3)+')'\n        : 'no nonzero lattice point currently inside'\n    ];\n    out.textContent = lines.join('\\n');\n  }\n\n  render();",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"mink-a1\">v₁ = (a₁,b₁):</label>\n    <input id=\"mink-a1\" type=\"number\" value=\"1\" step=\"0.5\" style=\"width:4.2em\" aria-label=\"a₁ (first component of v₁)\">\n    <input id=\"mink-b1\" type=\"number\" value=\"0\" step=\"0.5\" style=\"width:4.2em\" aria-label=\"b₁ (second component of v₁)\">\n    <label for=\"mink-a2\">v₂ = (a₂,b₂):</label>\n    <input id=\"mink-a2\" type=\"number\" value=\"0.5\" step=\"0.5\" style=\"width:4.2em\" aria-label=\"a₂ (first component of v₂)\">\n    <input id=\"mink-b2\" type=\"number\" value=\"1.5\" step=\"0.5\" style=\"width:4.2em\" aria-label=\"b₂ (second component of v₂)\">\n  </div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"mink-r\">radius r:</label>\n    <input id=\"mink-r\" type=\"range\" min=\"0.4\" max=\"4\" step=\"0.05\" value=\"1.6\">\n    <span class=\"small\" id=\"mink-rv\"></span>\n    <label for=\"mink-p\">ℓ^p norm, p:</label>\n    <input id=\"mink-p\" type=\"range\" min=\"1\" max=\"8\" step=\"0.1\" value=\"2\">\n    <span class=\"small\" id=\"mink-pv\"></span>\n  </div>"
-              },
-              {
-                "kind": "svg",
-                "id": "mink-svg",
-                "viewBox": "0 0 720 460",
-                "width": 720,
-                "height": 460
-              },
-              {
-                "kind": "readout",
-                "id": "mink-out"
-              }
-            ]
+            "title": "Avoid the lattice points",
+            "hint": "drag the middle of a side (yellow or blue)",
+            "figure": "body"
           }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Minkowski's theorem.</strong> Let $\\Lambda\\subset\\mathbb R^n$ be a lattice whose cells have the volume $V$. Let $S\\subset\\mathbb R^n$ be convex and symmetric: if $x\\in S$, then $-x\\in S$. If $\\operatorname{vol}(S)\\gt2^nV$, then $S$ contains a point of $\\Lambda$ other than $0$. If $S$ is also compact, $\\operatorname{vol}(S)=2^nV$ is enough.</div>\n<p><strong>Why is it true?</strong> The body $\\frac12S$ has a volume larger than $V$. So its copies, moved by all points of $\\Lambda$, cannot all be disjoint. Two copies meet, and this gives $x,y\\in\\frac12S$ such that $x-y\\ne0$ is a point of $\\Lambda$. Now $2x$ and $-2y$ lie in $S$. Their middle is $x-y$, and it lies in $S$ because $S$ is convex.</p>\n<p>How do we use this for a number field? Of the $n$ embeddings $K\\to\\mathbb C$, let $r_1$ be real, and let the others form $r_2$ pairs of conjugate embeddings. So $n=r_1+2r_2$. We take all real embeddings and one from each pair. Together they map $K$ to $\\mathbb R^{r_1}\\times\\mathbb C^{r_2}$, a real space of dimension $n$. The image of $\\mathcal O_K$ is a lattice, and its cells have the volume $2^{-r_2}\\sqrt{|\\Delta_K|}$. For an ideal $I$ the cells are $N(I)$ times as large.</p>\n<p>Minkowski's theorem, for a good choice of the body, gives a number $\\alpha\\ne0$ in each ideal $I\\ne0$ with</p>\n<p style=\"text-align:center\">$|N(\\alpha)|\\le M_K\\,N(I),\\qquad M_K=\\Bigl(\\frac4\\pi\\Bigr)^{r_2}\\frac{n!}{n^n}\\sqrt{|\\Delta_K|}.$</p>\n<p>Then $(\\alpha)=IJ$ for an ideal $J$ with $N(J)\\le M_K$, and $J$ lies in the inverse class of $I$. As $I$ can be in any class, we get:</p>\n<div class=\"ok\"><strong>Theorem.</strong> Every ideal class contains an ideal with a norm of at most $M_K$, the <strong>Minkowski bound</strong>.</div>\n<p>There are only finitely many ideals with a given norm. So the class group is finite, and we can calculate it.</p>\n<ul>\n  <li><strong>$\\mathbb Q(\\sqrt{-5})$.</strong> Here $n=2$, $r_2=1$, $\\Delta_K=-20$, so $M_K=\\frac4\\pi\\cdot\\frac12\\cdot\\sqrt{20}\\approx2.85$. Each class contains an ideal of norm $1$ or $2$. There is only one of each: $(1)$, and $\\mathfrak p=(2,1+\\sqrt{-5})$, because $(2)=\\mathfrak p^2$. The ideal $\\mathfrak p$ is not principal, because no number has the norm $2$. So $h_K=2$.</li>\n  <li><strong>$\\mathbb Q(\\sqrt{-19})$.</strong> Here $\\Delta_K=-19$ and $M_K\\approx2.77$. But $-19\\equiv5\\pmod8$, so $2$ is inert, and there is no ideal of norm $2$. So $h_K=1$.</li>\n</ul>\n<p>There is one more consequence. The number $M_K$ must be at least $1$. So $\\sqrt{|\\Delta_K|}\\ge\\bigl(\\frac\\pi4\\bigr)^{r_2}\\frac{n^n}{n!}$, and for $n\\ge2$ this gives $|\\Delta_K|\\gt1$. Then some prime divides $\\Delta_K$: in every number field except $\\mathbb Q$, at least one prime ramifies.</p>"
         },
         {
           "type": "raw",
@@ -362,19 +348,11 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-mink"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -383,74 +361,30 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"units\">\n<h2>7. Dirichlet's unit theorem</h2>\n<p>The unit group $\\mathcal{O}_K^\\times$ is always nonempty — it contains $\\pm 1$ — but it can be infinite. Dirichlet pinned down its structure:</p>\n\n<p><strong>Dirichlet's unit theorem.</strong> Let $K$ be a number field of signature $(r_1,r_2)$, so $[K:\\mathbb{Q}]=r_1+2r_2$. Then</p>\n<p style=\"text-align:center\">$\\mathcal{O}_K^\\times \\;\\cong\\; \\mu_K \\,\\times\\, \\mathbb{Z}^{r_1+r_2-1}$,</p>\n<p>where $\\mu_K$ is the finite group of roots of unity in $K$. The free rank $r_1+r_2-1$ is the <strong>unit rank</strong>.</p>\n\n<p>The proof goes via the logarithm map</p>\n<p style=\"text-align:center\">$L: \\mathcal{O}_K^\\times \\to \\mathbb{R}^{r_1+r_2},\\quad \\alpha\\mapsto\\bigl(\\log|\\sigma_1\\alpha|,\\dots,\\log|\\sigma_{r_1}\\alpha|,\\;\\log|\\tau_1\\alpha|^2,\\dots,\\log|\\tau_{r_2}\\alpha|^2\\bigr)$.</p>\n<p>The kernel of $L$ is $\\mu_K$ (units mapped to the compact torus, and a discrete subgroup of a torus is finite). The image lies in the hyperplane $\\{\\sum x_i=0\\}$ because $|N(\\alpha)|=1$ for units, giving $\\sum\\log|\\sigma_i\\alpha|+\\sum\\log|\\tau_j\\alpha|^2=0$. Dirichlet shows the image is a <em>full</em> lattice in this $(r_1+r_2-1)$-dimensional subspace — again via Minkowski's theorem in an exponentially warped body.</p>\n\n<p>Case-by-case counts of the rank:</p>\n<table class=\"plain\">\n<thead><tr><th>$K$</th><th>$(r_1,r_2)$</th><th>unit rank</th><th>units look like</th></tr></thead>\n<tbody>\n<tr><td>$\\mathbb{Q}$</td><td>$(1,0)$</td><td>$0$</td><td>$\\{\\pm 1\\}$</td></tr>\n<tr><td>$\\mathbb{Q}(\\sqrt{d})$, $d<0$</td><td>$(0,1)$</td><td>$0$</td><td>$\\mu_K$ only (mostly $\\pm 1$)</td></tr>\n<tr><td>$\\mathbb{Q}(\\sqrt{d})$, $d>0$</td><td>$(2,0)$</td><td>$1$</td><td>$\\pm\\varepsilon^\\mathbb{Z}$ (fundamental unit $\\varepsilon$)</td></tr>\n<tr><td>$\\mathbb{Q}(\\zeta_n)$</td><td>$(0,\\varphi(n)/2)$</td><td>$\\varphi(n)/2 - 1$</td><td>cyclotomic units</td></tr>\n</tbody>\n</table>\n\n<h3>Real quadratic: Pell's equation</h3>\n<p>For $K=\\mathbb{Q}(\\sqrt{d})$ with $d>0$ squarefree and $d\\equiv 2,3\\pmod 4$, the fundamental unit $\\varepsilon=x+y\\sqrt{d}$ is the smallest unit $>1$. It satisfies $x^2-dy^2=\\pm 1$ — <em>Pell's equation</em>. The continued-fraction expansion of $\\sqrt{d}$ is eventually periodic; one reads $\\varepsilon$ off its period.</p>\n\n"
+          "html": "<section id=\"units\">\n<h2>8. Units</h2>\n<p>A <strong>unit</strong> is a number of the ring whose inverse is also in the ring. In $\\mathbb Z$ the units are $1$ and $-1$. A number $\\alpha\\in\\mathcal O_K$ is a unit exactly if $N(\\alpha)=\\pm1$, where the norm is the product of all $\\sigma_i(\\alpha)$.</p>\n<p>In $\\mathbb Z[\\sqrt2]$ the norm is $a^2-2b^2$. So we look for points with whole coordinates on two hyperbolas.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "integer-planes",
           "params": {
-            "widgetId": "w-funit",
-            "title": "Fundamental unit of $\\mathbb{Z}[\\sqrt{d}]$ ($d>0$)",
-            "hint": "continued-fraction approach to Pell",
-            "svgId": "funit-svg",
-            "viewBox": "0 0 720 170",
-            "readoutId": "funit-out",
-            "sectionComment": "=============================== SECTION 7a: real-quadratic fundamental unit ===============================",
-            "bodyScript": "  const svg = $('#funit-svg'), out = $('#funit-out');\n  const dSel = $('#funit-d');\n\n  function contFracPell(d){\n    // Solve x^2 - d y^2 = ±1 by computing the continued fraction of √d and collecting convergents\n    // d positive non-square\n    const sqrtD = Math.sqrt(d);\n    const a0 = Math.floor(sqrtD);\n    if(a0*a0 === d){ return null; }\n    // (P, Q) state: root = (sqrt(d) + P)/Q\n    let P = 0, Q = 1, a = a0;\n    let h1 = 1, h0 = 0, k1 = 0, k0 = 1;\n    // first convergent h = a0, k = 1\n    let h = a0, k = 1;\n    h1 = h; k1 = k; h0 = 1; k0 = 0;\n    const seq = [a0];\n    for(let step=0; step<80; step++){\n      // check  h^2 - d k^2\n      const N = h*h - d*k*k;\n      if(N === 1 || N === -1){\n        return {x:h, y:k, N, period: seq.length-1, seq};\n      }\n      // next\n      P = a*Q - P;\n      Q = (d - P*P) / Q;\n      a = Math.floor((a0 + P) / Q);\n      seq.push(a);\n      const hNew = a*h1 + h0;\n      const kNew = a*k1 + k0;\n      h0 = h1; k0 = k1; h1 = hNew; k1 = kNew;\n      h = hNew; k = kNew;\n    }\n    return null;\n  }\n\n  function render(){\n    svg.innerHTML = '';\n    const d = parseInt(dSel.value,10);\n    const r = contFracPell(d);\n    const W=720, H=170, cx=W/2, cy=100;\n\n    // log axis\n    svg.appendChild(SVG('line',{x1:40,y1:cy,x2:W-40,y2:cy,stroke:'var(--line)','stroke-width':1.5}));\n    // tick at 0\n    svg.appendChild(SVG('line',{x1:cx,y1:cy-8,x2:cx,y2:cy+8,stroke:'var(--mute)','stroke-width':1}));\n    const zt = SVG('text',{x:cx,y:cy+24,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n    zt.textContent = 'log|ε| = 0';\n    svg.appendChild(zt);\n    const axL = SVG('text',{x:40,y:cy-12,'font-size':11,fill:'var(--mute)'});\n    axL.textContent = 'log |·|'; svg.appendChild(axL);\n\n    if(!r){\n      out.textContent = 'could not compute fundamental unit for d = '+d;\n      return;\n    }\n    const eps = r.x + r.y * Math.sqrt(d);\n    const logEps = Math.log(Math.abs(eps));\n    // place log ε on axis\n    const maxLog = 6;\n    const sx = (val) => cx + (val / maxLog) * (W/2 - 60);\n    const epsPx = sx(logEps);\n    // plot ε, ε^2, ε^-1, ε^-2\n    const pts = [\n      {k:-2, col:'var(--pink)'},\n      {k:-1, col:'var(--cyan)'},\n      {k: 1, col:'var(--yellow)'},\n      {k: 2, col:'var(--green)'}\n    ];\n    pts.forEach(pt => {\n      const v = pt.k * logEps;\n      if(Math.abs(v) > maxLog*0.95) return;\n      const px = sx(v);\n      svg.appendChild(SVG('circle',{cx:px,cy:cy,r:6,fill:pt.col}));\n      const t = SVG('text',{x:px,y:cy-14,'text-anchor':'middle','font-size':11,fill:pt.col});\n      t.textContent = 'ε'+(pt.k===1?'':pt.k===-1?'⁻¹':pt.k===2?'²':'⁻²');\n      svg.appendChild(t);\n    });\n    // unit circle reference\n    const title = SVG('text',{x:W/2,y:26,'text-anchor':'middle','font-size':13,fill:'var(--ink)','font-weight':600});\n    title.textContent = 'The rank-1 unit lattice: a 1D line with log ε as generator';\n    svg.appendChild(title);\n\n    const eps2 = eps*eps;\n    const epsInv = 1/eps;\n    const lines = [\n      'K = Q(√'+d+'),  signature (2,0),  unit rank = 1',\n      'continued fraction of √'+d+':  ['+r.seq[0]+'; '+r.seq.slice(1).join(',')+'] (period '+r.period+')',\n      'fundamental unit  ε = '+r.x+' + '+r.y+'·√'+d+'  ≈ '+eps.toFixed(6),\n      'norm  N(ε) = ε·ε̄ = x² − d y² = '+r.N+'   '+(r.N===1?'(Pell, norm +1)':'(negative Pell, norm −1)'),\n      '  ε²  = '+eps2.toFixed(6)+',   ε⁻¹ = '+epsInv.toFixed(6)+' = '+r.N*(r.x - r.y*Math.sqrt(d)).toFixed(6),\n      '  log|ε| = '+logEps.toFixed(6)+'   (generator of the rank-1 unit lattice in R)'\n    ];\n    out.textContent = lines.join('\\n');\n  }\n\n  dSel.addEventListener('change', render);\n  render();",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"funit-d\">d:</label>\n    <select id=\"funit-d\">\n      <option>2</option><option>3</option><option selected>5</option>\n      <option>6</option><option>7</option><option>10</option>\n      <option>11</option><option>13</option>\n    </select>\n  </div>"
-              },
-              {
-                "kind": "svg",
-                "id": "funit-svg",
-                "viewBox": "0 0 720 170",
-                "width": 720,
-                "height": 170,
-                "titleText": "Fundamental unit of $\\mathbb{Z}[\\sqrt{d}]$ ($d&gt;0$)"
-              },
-              {
-                "kind": "readout",
-                "id": "funit-out"
-              }
-            ]
+            "widgetId": "w-units",
+            "title": "Whole points on hyperbolas",
+            "hint": "choose a ring, and drag the point $(a,b)$",
+            "figure": "units",
+            "controls": "<div class=\"row\" id=\"un-d\" role=\"group\" aria-label=\"The ring\"><span class=\"small\">the ring</span><button type=\"button\" data-v=\"2\">$\\mathbb Z[\\sqrt2]$</button><button type=\"button\" data-v=\"3\">$\\mathbb Z[\\sqrt3]$</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<h3>Imaginary quadratic: just roots of unity</h3>\n<p>For $d<0$ squarefree the signature is $(0,1)$ so the unit rank is $0$: the unit group is finite, equal to $\\mu_K$. Apart from $\\pm 1$ we only pick up extra roots of unity for the two exceptional fields:</p>\n<ul>\n  <li>$d=-1$: $\\mathcal{O}_K=\\mathbb{Z}[i]$; units $\\{\\pm 1, \\pm i\\}$, a cyclic group of order $4$.</li>\n  <li>$d=-3$: $\\mathcal{O}_K=\\mathbb{Z}[\\omega]$ with $\\omega=\\tfrac{-1+\\sqrt{-3}}{2}=e^{2\\pi i/3}$ a primitive third root of unity; units $\\{\\pm 1, \\pm\\omega, \\pm\\omega^2\\}$, cyclic of order $6$ generated by the primitive sixth root $-\\omega=e^{\\pi i/3}$, so $\\mathcal{O}_K^\\times=\\langle-\\omega\\rangle\\cong\\mathbb{Z}/6$.</li>\n  <li>Every other $d<0$: units are $\\{\\pm 1\\}$ only.</li>\n</ul>\n\n"
+          "html": "\n"
         },
         {
-          "type": "widget",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w-iunit",
-            "title": "Imaginary-quadratic units",
-            "hint": "the units of $\\mathcal{O}_K$ on the unit circle",
-            "svgId": "iunit-svg",
-            "viewBox": "0 0 720 360",
-            "readoutId": "iunit-out",
-            "sectionComment": "=============================== SECTION 7b: imaginary-quadratic units ===============================",
-            "bodyScript": "  const svg = $('#iunit-svg'), out = $('#iunit-out');\n  const dSel = $('#iunit-d');\n\n  function unitsOf(d){\n    // d squarefree, negative\n    if(d===-1) return [[1,0],[-1,0],[0,1],[0,-1]].map(([a,b])=>({a,b,text:(a?(a===1?'1':'-1'):'')+(b?((b===1?'+i':'-i')):'')}))\n      .map(u=>({...u, label: formatZi(u.a,u.b)}));\n    if(d===-3){\n      // units: ±1, ±ω, ±ω², where ω=(-1+√-3)/2\n      // ω^k for k=0..5 as complex numbers\n      const pts = [];\n      for(let k=0;k<6;k++){\n        const theta = 2*Math.PI*k/6;\n        const x = Math.cos(theta), y = Math.sin(theta);\n        const lab = k===0?'1':k===1?'-ω²':k===2?'ω':k===3?'-1':k===4?'ω²':'-ω';\n        pts.push({x, y, label: lab});\n      }\n      return pts;\n    }\n    // only ±1\n    return [{x:1,y:0,label:'1'},{x:-1,y:0,label:'-1'}];\n  }\n  function formatZi(a,b){\n    if(b===0) return ''+a;\n    if(a===0) return (b===1?'i':b===-1?'-i':b+'i');\n    return a + (b>0?'+':'') + (b===1?'i':b===-1?'-i':b+'i');\n  }\n\n  function render(){\n    svg.innerHTML='';\n    const d = parseInt(dSel.value,10);\n    const W=720,H=360,cx=W/2,cy=H/2,R=130;\n    // axes\n    svg.appendChild(SVG('line',{x1:30,y1:cy,x2:W-30,y2:cy,stroke:'var(--line)','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:cx,y1:20,x2:cx,y2:H-20,stroke:'var(--line)','stroke-width':1}));\n    const rx=SVG('text',{x:W-20,y:cy-6,'text-anchor':'end','font-size':11,fill:'var(--mute)'});\n    rx.textContent='Re'; svg.appendChild(rx);\n    const ry=SVG('text',{x:cx+6,y:30,'font-size':11,fill:'var(--mute)'});\n    ry.textContent='Im'; svg.appendChild(ry);\n    // unit circle\n    svg.appendChild(SVG('circle',{cx,cy,r:R,fill:'none',stroke:'var(--cyan)','stroke-width':1.3,opacity:0.55}));\n\n    let pts;\n    if(d===-1){\n      pts = [{x:1,y:0,label:'1'},{x:0,y:1,label:'i'},{x:-1,y:0,label:'-1'},{x:0,y:-1,label:'-i'}];\n    } else if(d===-3){\n      pts = [];\n      const labs = ['1','-ω²','ω','-1','ω²','-ω'];\n      for(let k=0;k<6;k++){\n        const th = 2*Math.PI*k/6;\n        pts.push({x:Math.cos(th),y:Math.sin(th),label:labs[k]});\n      }\n    } else {\n      pts = [{x:1,y:0,label:'1'},{x:-1,y:0,label:'-1'}];\n    }\n\n    pts.forEach(p=>{\n      const px = cx + p.x*R;\n      const py = cy - p.y*R;\n      svg.appendChild(SVG('circle',{cx:px,cy:py,r:7,fill:'var(--yellow)',stroke:'var(--ink)','stroke-width':1}));\n      const off = 20;\n      const lx = cx + p.x*(R+off);\n      const ly = cy - p.y*(R+off);\n      const t = SVG('text',{x:lx,y:ly+4,'text-anchor':'middle','font-size':13,fill:'var(--yellow)','font-weight':600});\n      t.textContent = p.label;\n      svg.appendChild(t);\n    });\n\n    // lattice-of-OK sketch: a few lattice points\n    const isD1mod4 = mod(d,4)===1;\n    // basis {1, √d} if d ≡ 2,3 (mod 4); {1, (1+√d)/2} if d ≡ 1 (mod 4)\n    const s = Math.sqrt(-d);\n    const v1 = [1,0];\n    const v2 = isD1mod4 ? [0.5, s/2] : [0, s];\n    const sc = R / Math.max(Math.hypot(...v1), Math.hypot(...v2), 1) * 0.5;\n    for(let a=-4;a<=4;a++){\n      for(let b=-4;b<=4;b++){\n        const x = a*v1[0] + b*v2[0];\n        const y = a*v1[1] + b*v2[1];\n        const px = cx + x*sc;\n        const py = cy - y*sc;\n        if(px<10 || px>W-10 || py<10 || py>H-10) continue;\n        if(Math.hypot(x,y) > 4) continue;\n        const isZero = (a===0 && b===0);\n        const isUnit = pts.some(p => Math.abs(p.x*R - x*sc) < 1.5 && Math.abs(p.y*R - y*sc) < 1.5);\n        if(isUnit) continue;\n        const c = isZero ? 'var(--cyan)' : 'var(--mute)';\n        svg.appendChild(SVG('circle',{cx:px,cy:py,r:isZero?4:2,fill:c,opacity:isZero?1:0.6}));\n      }\n    }\n\n    const title = SVG('text',{x:W/2,y:20,'text-anchor':'middle','font-size':13,fill:'var(--ink)','font-weight':600});\n    title.textContent = 'O_K units for d = '+d+' on |z|=1 (yellow); lattice points (grey)';\n    svg.appendChild(title);\n\n    let size, descr;\n    if(d===-1){ size=4; descr='μ_K = ⟨i⟩ ≅ Z/4'; }\n    else if(d===-3){ size=6; descr='μ_K = ⟨-ω⟩ ≅ Z/6,  generated by ζ₆ = -ω = (1+√-3)/2  (ω = (-1+√-3)/2 = e^(2πi/3) is the primitive 3rd root)'; }\n    else { size=2; descr='μ_K = {±1} ≅ Z/2'; }\n\n    const lines = [\n      'K = Q(√'+d+'),  signature (0,1),  unit rank = '+(0+1-1)+' = 0',\n      '=> O_K^× = μ_K  is finite',\n      '|O_K^×| = '+size+'.  '+descr,\n      'general imaginary quadratic: extra roots of unity only for d = -1 (i) and d = -3 (ω).'\n    ];\n    out.textContent = lines.join('\\n');\n  }\n\n  dSel.addEventListener('change', render);\n  render();",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"iunit-d\">d:</label>\n    <select id=\"iunit-d\">\n      <option>-1</option><option>-2</option><option selected>-3</option>\n      <option>-7</option><option>-11</option>\n    </select>\n  </div>"
-              },
-              {
-                "kind": "svg",
-                "id": "iunit-svg",
-                "viewBox": "0 0 720 360",
-                "width": 720,
-                "height": 360
-              },
-              {
-                "kind": "readout",
-                "id": "iunit-out"
-              }
-            ]
-          }
+          "type": "raw",
+          "html": "<p>In $\\mathbb Z[\\sqrt2]$ every unit is $\\pm(1+\\sqrt2)^k$ with $k\\in\\mathbb Z$. In a real quadratic field, the smallest unit greater than $1$ is called the <strong>fundamental unit</strong>. In $\\mathbb Z[\\sqrt3]$ it is $2+\\sqrt3$. For a whole number $d\\gt1$ that is not a square, the equation $a^2-db^2=1$ is called <strong>Pell's equation</strong>. The page <a href=\"./continued-fractions.html\">continued fractions</a> shows how to find the solutions.</p>\n<p>If $d\\lt0$, the two hyperbolas become one ellipse, and it contains only finitely many whole points. (For $d\\equiv1\\pmod4$ the coordinates can also be halves, but there are still only finitely many points.) The units are then $\\pm1$, with two exceptions: $\\mathbb Z[i]$ has the four units $\\pm1,\\pm i$, and the Eisenstein integers have the six units $\\pm1,\\pm\\omega,\\pm\\omega^2$.</p>\n<div class=\"ok\"><strong>Dirichlet's unit theorem.</strong> Let $K$ have $r_1$ real embeddings and $r_2$ pairs of complex ones. Then\n<p style=\"text-align:center\">$\\mathcal O_K^\\times\\cong\\mu_K\\times\\mathbb Z^{\\,r_1+r_2-1},$</p>\nwhere $\\mu_K$ is the finite group of the roots of unity in $K$.</div>\n<table class=\"plain\">\n<thead><tr><th>$K$</th><th>$r_1$</th><th>$r_2$</th><th>rank $r_1+r_2-1$</th></tr></thead>\n<tbody>\n<tr><td>$\\mathbb Q$</td><td>$1$</td><td>$0$</td><td>$0$</td></tr>\n<tr><td>$\\mathbb Q(\\sqrt d)$ with $d\\lt0$</td><td>$0$</td><td>$1$</td><td>$0$</td></tr>\n<tr><td>$\\mathbb Q(\\sqrt d)$ with $d\\gt0$</td><td>$2$</td><td>$0$</td><td>$1$</td></tr>\n<tr><td>$\\mathbb Q(\\sqrt[3]2)$</td><td>$1$</td><td>$1$</td><td>$1$</td></tr>\n<tr><td>$\\mathbb Q(\\zeta_p)$ with an odd prime $p$</td><td>$0$</td><td>$\\frac{p-1}2$</td><td>$\\frac{p-3}2$</td></tr>\n</tbody>\n</table>\n<p>The idea of the proof is to turn products into sums. For each real embedding we take $\\log|\\sigma(\\alpha)|$, and for each complex pair $2\\log|\\sigma(\\alpha)|$. For a unit these $r_1+r_2$ numbers have the sum $\\log|N(\\alpha)|=0$. So the units go to a subspace of dimension $r_1+r_2-1$. Only the roots of unity go to $0$. The image is a lattice, and with Minkowski's theorem we can show that it fills the subspace in every direction. The page <a href=\"./dirichlet-unit-theorem.html\">Dirichlet unit theorem</a> gives the details.</p>"
         },
         {
           "type": "raw",
@@ -471,27 +405,11 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-funit"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-iunit"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -500,7 +418,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"outro\">\n<h2>8. Connections</h2>\n<p>Algebraic number theory is a hinge between several parts of the notebook.</p>\n\n<h3>Galois theory</h3>\n<p>If $K/\\mathbb{Q}$ is Galois (as $\\mathbb{Q}(\\sqrt{d})$ always is, and $\\mathbb{Q}(\\zeta_n)$ always is), then $\\Gal(K/\\mathbb{Q})$ acts on the set of primes $\\mathfrak{p}$ above any given rational prime $p$, and the action is <em>transitive</em>. So all $\\mathfrak{p}_i$ above $p$ share the same ramification index $e$ and residue degree $f$: the fundamental equality simplifies to $efg=n$. To each unramified $\\mathfrak{p}$ there is attached a <strong>Frobenius element</strong> $\\mathrm{Frob}_\\mathfrak{p}\\in\\Gal(K/\\mathbb{Q})$, characterized by $\\mathrm{Frob}_\\mathfrak{p}(x)\\equiv x^p\\pmod{\\mathfrak{p}}$. For abelian $K$ the map $p\\mapsto\\mathrm{Frob}_p$ is <em>class field theory</em> in miniature. See <a href=\"./galois.html\">Galois and constructibility</a>.</p>\n\n<h3>Schemes</h3>\n<p>The scheme $\\Spec\\,\\mathcal{O}_K$ is a Dedekind scheme of Krull dimension $1$: an \"arithmetic curve\". Its closed points are the nonzero primes $\\mathfrak{p}$ of $\\mathcal{O}_K$, each with residue field $\\mathcal{O}_K/\\mathfrak{p}$ of characteristic some rational prime $p$. The map $\\Spec\\,\\mathcal{O}_K\\to\\Spec\\,\\mathbb{Z}$ is a finite flat cover; above each prime $p\\in\\Spec\\,\\mathbb{Z}$ the fibre is $\\Spec(\\mathcal{O}_K/p\\mathcal{O}_K)$, whose structure is precisely the factorization data $(e_i,f_i)$. Ramified primes are the points where the cover is not étale. See <a href=\"./schemes.html\">Schemes</a>.</p>\n\n<h3>Elliptic curves over number fields</h3>\n<p>The <a href=\"./bsd.html#mordell-weil\" data-auto-inline-link=\"1\" data-concept-id=\"mordell-weil\" data-blurb=\"E(Q) is finitely generated: E(Q) ≅ Z^r ⊕ E(Q)_tors. The rank r is a deep invariant; the torsion is tame (Mazur).\">Mordell–Weil theorem</a> says $E(K)$ is a finitely generated abelian group for an elliptic curve $E/K$: a higher-dimensional avatar of Dirichlet's unit theorem. Constructively, you lift heights using the Néron–Tate pairing; abstractly, you use the finiteness of $\\mathrm{Sel}(E/K)$ which relies on finiteness of the class group (and of $\\mathcal{O}_K^\\times$ mod $n$-th powers). See <a href=\"./elliptic-curves.html\">Elliptic curves</a>.</p>\n\n<h3>Beyond</h3>\n<p>Next stops: $L$-functions $L(s,\\chi)$ attached to Dirichlet characters and their number-field analogues $\\zeta_K(s)$; the analytic class-number formula that ties $h_K\\cdot R_K$ (class number times regulator) to the residue of $\\zeta_K$ at $s=1$; local fields $K_\\mathfrak{p}$ (completions at a prime); adeles and ideles; class field theory.</p>\n\n<div class=\"note\"><strong>One sentence.</strong> Algebraic number theory is what happens when you try to do arithmetic in a number field, find that elements don't factor uniquely, replace them with ideals, measure the difference with the class group, and discover that all of this is controlled by the geometry of lattices in $\\mathbb{R}^n$.</div>\n\n<p class=\"small\">Recommended further reading: Neukirch, <em>Algebraic Number Theory</em>; Marcus, <em>Number Fields</em>; Milne's lecture notes on <em>Algebraic Number Theory</em> and <em>Class Field Theory</em>.</p>\n</section>\n"
+          "html": "<section id=\"outro\">\n<h2>9. Where to go next</h2>\n<ul>\n  <li><strong>Galois theory.</strong> If $K/\\mathbb Q$ is a <a href=\"./galois.html\">Galois extension</a>, its group permutes the prime ideals over $p$, and it can move each of them to each other. So all $e_i$ are equal and all $f_i$ are equal, and $efg=n$. For a prime ideal over a prime $p$ that does not ramify there is a special element of the group, the <a href=\"./frobenius-and-reciprocity.html#decomposition\">Frobenius element</a>.</li>\n  <li><strong>Class fields.</strong> <a href=\"./class-field-theory.html#hcf\">Class field theory</a> finds the largest abelian extension of $K$ in which nothing ramifies. Its Galois group is the class group. For $K=\\mathbb Q(\\sqrt{-5})$ it is $K(i)$.</li>\n  <li><strong>One prime at a time.</strong> For each prime ideal there is a completion of $K$, as the <a href=\"./p-adic-numbers.html\">$p$-adic numbers</a> for $\\mathbb Q$. The <a href=\"./adeles-and-ideles.html\">adèles</a> put all of them together, with the real and complex numbers.</li>\n  <li><strong>Geometry.</strong> The prime ideals of $\\mathcal O_K$ are the points of a <a href=\"./schemes.html\">scheme</a> of dimension $1$. It lies over the primes of $\\mathbb Z$, and over a ramified prime the sheets come together.</li>\n  <li><strong>Analysis.</strong> The class number and the size of the units appear together in one limit, the <a href=\"./dirichlet-unit-theorem.html#class-number-formula\">analytic class number formula</a>.</li>\n</ul>\n<p class=\"small\">Books: Marcus, <em>Number Fields</em>; Neukirch, <em>Algebraic Number Theory</em>; Milne's lecture notes <em>Algebraic Number Theory</em>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }
