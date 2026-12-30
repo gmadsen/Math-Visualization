@@ -84,43 +84,32 @@ export function trackView(board, { w, h, pad, home }, relayout) {
  * gets the pointer's x within the host. Pressed on the handle itself
  * (`handleAt()` is its x), the drag keeps the offset, so a press alone does
  * not move it. `grab()` runs when a drag starts, for the keyboard focus.
- * On a touch screen a vertical swipe scrolls the page (css/figure.css), so a
- * finger takes the handle only once it moves sideways, or with a tap.
+ * A touch on the plot never scrolls the page (css/figure.css); a second finger
+ * ends the drag, for a pinch.
  * The host outlives its boards: call this once per widget.
  * @param {HTMLElement} host
  * @param {{ handleAt: () => number, moveTo: (px: number) => void, grab: () => void }} handle
  */
 export function dragAcross(host, { handleAt, moveTo, grab }) {
-  const ON_HANDLE = 12, TOUCH_SLOP = 6;
-  /** @type {{ id: number, from: number, offset: number, moving: boolean } | null} */
+  const ON_HANDLE = 12;
+  /** @type {{ id: number, offset: number } | null} */
   let drag = null;
   const at = (/** @type {PointerEvent} */ e) => e.clientX - host.getBoundingClientRect().left;
-  const start = (/** @type {number} */ px) => {
-    if (!drag) return;
-    drag.moving = true;
-    grab();
-    moveTo(px - drag.offset);
-  };
   host.addEventListener('pointerdown', (e) => {
     if (!e.isPrimary) { drag = null; return; } // a second finger: a pinch
     if (e.button !== 0 || e.shiftKey || e.ctrlKey) return;
     const px = at(e), off = px - handleAt();
-    drag = { id: e.pointerId, from: px, offset: Math.abs(off) <= ON_HANDLE ? off : 0, moving: false };
+    drag = { id: e.pointerId, offset: Math.abs(off) <= ON_HANDLE ? off : 0 };
     host.setPointerCapture(e.pointerId);
-    if (e.pointerType !== 'touch') start(px);
+    grab();
+    moveTo(px - drag.offset);
   });
   host.addEventListener('pointermove', (e) => {
     if (drag?.id !== e.pointerId) return;
     if (e.buttons === 0) { drag = null; return; } // released where no pointerup reached us
-    const px = at(e);
-    if (drag.moving) moveTo(px - drag.offset);
-    else if (Math.abs(px - drag.from) >= TOUCH_SLOP) start(px);
+    moveTo(at(e) - drag.offset);
   });
-  host.addEventListener('pointerup', (e) => {
-    if (drag?.id === e.pointerId && !drag.moving) start(at(e));
-    drag = null;
-  });
-  host.addEventListener('pointercancel', () => { drag = null; });
+  for (const end of /** @type {const} */ (['pointerup', 'pointercancel'])) host.addEventListener(end, () => { drag = null; });
   // The press's default action would take the focus off the handle again.
   host.addEventListener('mousedown', (e) => e.preventDefault());
 }
@@ -128,21 +117,24 @@ export function dragAcross(host, { handleAt, moveTo, grab }) {
 /**
  * Lets the reader drag any of several points over the plane: `pick(px, reach)`
  * names the one to take at a pressed point, or null; `at(id)` is its place,
- * so a press that is off centre does not move it. A finger takes only a point
- * it lands on, and then holds the page still: touch-action on the point alone
- * is not enough, since Chromium still scrolls from an SVG shape.
+ * so a press that is off centre does not move it. A finger on a point, or
+ * anywhere `inPlot(px)` says is inside a chart, holds the page still; the rest
+ * of the host (tick numbers, captions, the gap between two charts) scrolls it,
+ * as stacked charts can fill a phone's screen.
  * The host outlives its boards: call this once per widget.
  * @template {string} Id
  * @param {HTMLElement} host
- * @param {{ pick: (px: Pt, reach: number) => Id | null, at: (id: Id) => Pt, moveTo: (id: Id, px: Pt) => void, grab: (id: Id) => void }} points
+ * @param {{ pick: (px: Pt, reach: number) => Id | null, at: (id: Id) => Pt, inPlot: (px: Pt) => boolean, moveTo: (id: Id, px: Pt) => void, grab: (id: Id) => void }} points
  */
-export function dragPoints(host, { pick, at, moveTo, grab }) {
+export function dragPoints(host, { pick, at, inPlot, moveTo, grab }) {
   /** @type {{ pointer: number, id: Id, off: Pt } | null} */
   let drag = null;
   const TOUCH_REACH = 26, MOUSE_REACH = 18;
   const pos = (/** @type {{ clientX: number, clientY: number }} */ e) => { const r = host.getBoundingClientRect(); return /** @type {Pt} */ ([e.clientX - r.left, e.clientY - r.top]); };
   host.addEventListener('touchstart', (e) => {
-    if (e.touches.length === 1 && pick(pos(e.touches[0]), TOUCH_REACH) !== null) e.preventDefault();
+    if (e.touches.length !== 1) return;
+    const p = pos(e.touches[0]);
+    if (inPlot(p) || pick(p, TOUCH_REACH) !== null) e.preventDefault();
   }, { passive: false });
   host.addEventListener('pointerdown', (e) => {
     if (!e.isPrimary || e.button !== 0) return;
