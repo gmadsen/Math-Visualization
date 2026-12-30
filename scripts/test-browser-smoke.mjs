@@ -500,6 +500,35 @@ const PAGES = [
     quiz: 'fb-feedback-loop',
   },
   {
+    // Probability & statistics. The figure modules js/figures/percolation-grid.mjs and
+    // percolation-curves.mjs: links opened by click and keyboard, sliders, a dragged point, predictions.
+    page: 'percolation.html',
+    interact: [
+      { widget: 'w-build', click: '[data-link="12"]' },
+      { widget: 'w-build', keys: '#w-build-board [data-link="12"]', press: ['ArrowRight', 'Enter'] },
+      { widget: 'w-build', click: '.mv-target-tab >> nth=2', verify: goalState('open') },
+      { widget: 'w-build', click: '.mv-targets-acts .mv-linkbtn', verify: goalState('conceded') },
+      { widget: 'w-couple', range: '#w-couple-p' },
+      { widget: 'w-couple', click: '#w-couple-sample' },
+      { widget: 'w-paths', range: '#w-paths-p' },
+      { widget: 'w-circuit', click: '[data-link="66"]' },
+      { widget: 'w-peierls', click: '.ps-chip >> nth=2', verify: proofStep(false, 3) },
+      { widget: 'w-peierls', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true, 3) },
+      { widget: 'w-tree', drag: '#w-tree-board [data-mark=p]', by: [120, 0] },
+      { widget: 'w-tree', keys: '#w-tree-board [data-mark=p]', press: ['PageDown'] },
+      { widget: 'w-dual', click: '#w-dual-many' },
+      { widget: 'w-dual', click: '.mv-choice >> nth=1' },
+      { widget: 'w-dual', click: '.mv-commit-reveal' },
+      { widget: 'w-crossing', keys: '#w-crossing-board [data-mark=p]', press: ['PageUp'], verify: goalState('met') },
+      { widget: 'w-crossing', range: '#w-crossing-n' },
+      { widget: 'w-graph', click: '.mv-choice >> nth=2' },
+      { widget: 'w-graph', click: '.mv-commit-reveal' },
+      { widget: 'w-graph', range: '#w-graph-p' },
+    ],
+    outcomes: ['goal w-build#3 met', 'prediction w-peierls#3 correct', 'prediction w-dual correct', 'goal w-crossing#1 met', 'prediction w-graph correct'],
+    quiz: 'perc-open-clusters',
+  },
+  {
     // Higher categories & toposes. Scrubber widget driven by its step buttons.
     page: 'elementary-topos-theory.html',
     interact: [{ widget: 'w-omega-scrub', click: 'button >> nth=2' }],
@@ -1270,6 +1299,7 @@ const PHONE_PAGES = [
   { page: 'mobius-transformations.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-tangent', 'v'], ['w-rigid', 'G'], ['w-torus', 'tau']], 'w-rigid') },
   { page: 'linear-algebra.html', phone: true, check: (page) => phoneDragCheck(page, 'handle', [['w-map', 'g'], ['w-kernel', 'c2'], ['w-project', 'v'], ['w-stretch', 'angle']], 'w-det') },
   { page: 'feedback-control.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-poles', 'p1'], ['w-gains', 'K'], ['w-reach', 'B'], ['w-hidden', 'b']], 'w-poles') },
+  { page: 'percolation.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-crossing', 'p']], 'w-crossing') },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.
   { page: 'complex-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['mobdrag-svg', 'ct-svg']) },
