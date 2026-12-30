@@ -14,14 +14,14 @@ reach into upstream foundations or stay within their own cluster.
 | Logic & Foundations | 67 | 95 | 9 | 26 | 0.134 |
 | Algebra & homological | 157 | 236 | 25 | 121 | 0.159 |
 | Higher categories & toposes | 45 | 68 | 23 | 4 | 0.511 |
-| Analysis | 243 | 412 | 61 | 90 | 0.251 |
-| Probability & statistics | 103 | 162 | 25 | 54 | 0.243 |
+| Analysis | 243 | 412 | 61 | 92 | 0.251 |
+| Probability & statistics | 112 | 176 | 28 | 54 | 0.250 |
 | Geometry & topology | 170 | 285 | 40 | 104 | 0.235 |
 | Number theory | 137 | 189 | 59 | 40 | 0.431 |
 | Modular forms & L-functions | 116 | 172 | 64 | 35 | 0.552 |
 | Algebraic geometry | 213 | 328 | 76 | 37 | 0.357 |
 | Combinatorics & graph theory | 102 | 104 | 40 | 10 | 0.392 |
-| Mathematical physics | 92 | 105 | 50 | 5 | 0.543 |
+| Mathematical physics | 92 | 105 | 50 | 6 | 0.543 |
 | Control theory & optimization | 67 | 72 | 30 | 14 | 0.448 |
 | Learning theory & data science | 74 | 78 | 41 | 3 | 0.554 |
 

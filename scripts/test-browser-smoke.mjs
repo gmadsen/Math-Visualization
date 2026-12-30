@@ -605,6 +605,24 @@ const PAGES = [
     quiz: 'ol-regret',
   },
   {
+    // Probability. The figure modules js/figures/noise-charts.mjs and growth-cells.mjs: white noise, waves, variances, a growing surface.
+    page: 'stochastic-pdes.html',
+    interact: [
+      { widget: 'w-average', keys: '#w-average-m', press: ['ArrowRight', 'ArrowRight'], verify: goalState('met') },
+      { widget: 'w-average', keys: '#w-average-board [data-mark=w]', press: ['ArrowLeft'] },
+      { widget: 'w-sum', keys: '#w-sum-board [data-mark=x]', press: ['PageUp', 'PageUp'] },
+      { widget: 'w-sum', keys: '#w-sum-n', press: Array(8).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-variance', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-variance', click: '.ps-ask .mv-choice >> nth=2', verify: proofStep(true, 2) },
+      { widget: 'w-dims', keys: '#w-dims-board [data-mark=n]', press: ['ArrowLeft'], verify: goalState('met') },
+      { widget: 'w-growth', click: '[data-cell="5"]' },
+      { widget: 'w-growth', keys: '#w-growth-board [data-cell="4"]', press: ['Enter', 'ArrowRight', 'Enter'] },
+      ...[5, 3, 4, 7, 6, 5].map((k) => ({ widget: 'w-growth', click: `[data-cell="${k}"]` })),
+    ],
+    outcomes: ['goal w-average#1 met', 'goal w-sum#1 met', 'prediction w-variance#2 correct', 'goal w-dims#1 met', 'goal w-growth#1 met'],
+    quiz: 'spde-noise',
+  },
+  {
     // Geometry. The figure module js/figures/teich-charts.mjs: shapes of a torus, the least stretching, lengths under a twist.
     page: 'teichmueller-theory.html',
     interact: [
@@ -1760,6 +1778,7 @@ const PHONE_PAGES = [
   { page: 'extreme-value-theory.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-max', 'x']], 'w-max') },
   { page: 'approximation-theory.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-line', 'a'], ['w-line', 'b']], 'w-coins') },
   { page: 'teichmueller-theory.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-torus', 'tau'], ['w-stretch', 'tau']], 'w-torus') },
+  { page: 'stochastic-pdes.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-dims', 'n']], 'w-average') },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'history.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.

@@ -176,6 +176,8 @@ const STEPS = [
   { name: 'extreme-curves-unit', script: 'test-extreme-curves.mjs', fix: false },
   { name: 'approx-curves-unit', script: 'test-approx-curves.mjs', fix: false },
   { name: 'teich-charts-unit', script: 'test-teich-charts.mjs', fix: false },
+  { name: 'noise-charts-unit', script: 'test-noise-charts.mjs', fix: false },
+  { name: 'growth-cells-unit', script: 'test-growth-cells.mjs', fix: false },
   { name: 'theme-literals-unit', script: 'test-theme-literals.mjs', fix: false },
   { name: 'colour-schemes-unit', script: 'test-colour-schemes.mjs', fix: false },
   { name: 'slider-svg-2d-unit', script: 'test-slider-svg-2d.mjs', fix: false },
