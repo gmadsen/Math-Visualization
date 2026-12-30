@@ -241,3 +241,40 @@ test('placeLabel with force uses any free row before overlapping', () => {
     placed.push(r);
   }
 });
+
+test('spreadDiscs parts overlapping discs and leaves separate ones alone', () => {
+  const gap = 5;
+  const items = [
+    { x: 0, y: 0, r: 20 }, { x: 10, y: 0, r: 20 }, { x: 10, y: 0, r: 8 }, { x: 3, y: 12, r: 14 },
+    { x: 500, y: 500, r: 30 },
+  ];
+  const before = JSON.stringify(items);
+  const out = M.spreadDiscs(items, gap);
+  for (let i = 0; i < items.length; i++) {
+    for (let j = i + 1; j < items.length; j++) {
+      const d = Math.hypot(out[i].x - out[j].x, out[i].y - out[j].y);
+      assert.ok(d >= items[i].r + items[j].r + gap - 0.05, `discs ${i} and ${j} are ${d} apart`);
+    }
+  }
+  assert.deepEqual(out[4], { x: 500, y: 500 });
+  assert.equal(JSON.stringify(items), before, 'the items given were changed');
+});
+
+test('groupLinks counts links between groups, either way, and drops the weak ones', () => {
+  const groupOf = [0, 0, 1, 2];
+  const edges = [[0, 1], [0, 2], [2, 1], [3, 0]].map(([from, to]) => ({ from, to }));
+  assert.deepEqual(M.groupLinks(edges, groupOf, 1), [{ a: 0, b: 1, n: 2 }, { a: 0, b: 2, n: 1 }]);
+  assert.deepEqual(M.groupLinks(edges, groupOf, 2), [{ a: 0, b: 1, n: 2 }]);
+});
+
+test('placeByDisc names a disc beside it or not at all', () => {
+  const o = { cx: 300, cy: 200, r: 20, w: 80, h: 16 };
+  const overlaps = (p, q) => p.x0 < q.x1 && p.x1 > q.x0 && p.y0 < q.y1 && p.y1 > q.y0;
+  const stage = { x0: 0, y0: 0, x1: 600, y1: 400 };
+  const own = { x0: 281, y0: 181, x1: 319, y1: 219 };
+  const under = M.placeByDisc(o, stage, [own], []);
+  assert.ok(under.y0 >= 220 && close((under.x0 + under.x1) / 2, 300));
+  const above = M.placeByDisc(o, stage, [own], [{ x0: 200, y0: 221, x1: 400, y1: 260 }]);
+  assert.ok(above.y1 <= 200 - 20 && !overlaps(above, own));
+  assert.equal(M.placeByDisc(o, stage, [own], [{ x0: 100, y0: 100, x1: 500, y1: 300 }]), null);
+});
