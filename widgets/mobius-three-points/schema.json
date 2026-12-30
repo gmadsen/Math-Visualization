@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://math-vis.local/widgets/mobius-three-points/schema.json",
+  "title": "mobius-three-points widget params",
+  "description": "Three-point rigidity of Möbius maps: two charts, three anchors and their targets, a fourth point D, and the reader's guess G for its image, checked by the cross-ratio. A figure module (js/figures/mobius-three-points.mjs, on JSXGraph): the build draws its static form, the module makes it live. The mathematics lives in js/figures/mobius-three-points-scene.mjs and projective-line.mjs, not in params.",
+  "meta": {
+    "family": "figure-module",
+    "dimension": "2d",
+    "gesture": "drag",
+    "role": "exploratory"
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["widgetId", "title", "hint"],
+  "properties": {
+    "widgetId": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+      "description": "DOM id on the outer `<div class=\"widget\">`; the board, controls and readout ids are derived from it (`<id>-board`, `<id>-check`, `<id>-point`, `<id>-out`, …)."
+    },
+    "title": {
+      "type": "string",
+      "description": "Widget title (plain text; escaped)."
+    },
+    "hint": {
+      "type": "string",
+      "description": "What the reader can do with the live figure, with $…$ maths. The static form shows its own note instead."
+    }
+  }
+}

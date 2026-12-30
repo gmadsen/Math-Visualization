@@ -1,0 +1,42 @@
+{
+  "topic": "mobius-transformations",
+  "title": "Möbius transformations",
+  "hero": "<section class=\"hero\">\n  <h1>Möbius transformations</h1>\n  <p class=\"sub\">The maps $z\\mapsto\\frac{az+b}{cz+d}$ bend a square grid into circles, yet three points pin one down completely. Work out where a fourth point has to go, then see why.</p>\n</section>",
+  "sections": [
+    {
+      "id": "three-points",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"three-points\">\n<h2>1. Three points decide the map</h2>\n<p>A Möbius transformation $T(z)=\\dfrac{az+b}{cz+d}$, with $ad-bc\\neq0$, is written with four numbers, but multiplying all four by the same constant changes nothing. That leaves three to choose. So here is a question to settle by hand: if you are free to say where three points go, how much freedom is left for a fourth?</p>\n<p>Two conventions first. The map acts on the <strong><a href=\"./complex-analysis.html#riemann-sphere\" data-auto-inline-link=\"1\" data-concept-id=\"riemann-sphere\" data-blurb=\"Stereographic projection; ∞ as a point; circles/lines unified.\">Riemann sphere</a></strong> $\\hat{\\mathbb C}=\\mathbb C\\cup\\{\\infty\\}$, with $T(\\infty)=a/c$ and $T(-d/c)=\\infty$, or $T(\\infty)=\\infty$ when $c=0$. And triples are <em>ordered</em>: \"$A,B,C$ to $A',B',C'$\" means $A$ goes to $A'$, $B$ to $B'$ and $C$ to $C'$.</p>\n\n<h3>Say where the fourth point goes</h3>\n<p>On the left is a square grid with three anchors $A,B,C$ and a fourth point $D$. On the right is the image of that grid under the Möbius map that takes the anchors to $A',B',C'$. The straight lines have become circles, but the pattern of crossings survives: $D$ sits where two grid lines cross, so its image sits where their images cross. Count squares from the two heavy axes, put $G$ on the crossing you think is right, and check it.</p>\n\n"
+        },
+        {
+          "type": "widget",
+          "slug": "mobius-three-points",
+          "params": {
+            "widgetId": "w-rigid",
+            "title": "Where must the fourth point go?",
+            "hint": "Drag $G$ to where you think the map sends $D$, then check. Drag any other point too, and watch which points follow."
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n\n<p>Only one position of $G$ passes. (The images of two grid lines can cross twice. The other crossing is always $T(\\infty)$, because every straight line passes through $\\infty$; send $D$ there to see it.) Now, with the answer showing, drag $A'$: the whole grid moves and $D'$ goes with it, while $G$ stays behind. There is no handle on $D'$ because there is nothing left to choose. Two more things to try:</p>\n<ul>\n  <li>Choose $0,1,\\infty\\mapsto\\infty,1,0$. This is $1/z$, so $D=2$ must land on $\\tfrac12$. Move $D$ to $2i$ and predict again; the answer is not $\\tfrac{i}{2}$.</li>\n  <li>Drag $B'$ onto $A'$. The grid disappears, because no Möbius map sends two points to one. Pull them apart and it returns.</li>\n</ul>\n\n<h3>Why there is exactly one map</h3>\n<p><strong>At least one.</strong> Take three distinct points $A,B,C$ and define</p>\n<p>$$N_{ABC}(z)=\\frac{(A-C)(B-z)}{(A-z)(B-C)}.$$</p>\n<p>It is a Möbius map, and substituting shows that it sends $A,B,C$ to $\\infty,0,1$. (If one of the three is $\\infty$, drop the two factors that contain it: $N_{\\infty BC}(z)=\\frac{B-z}{B-C}$.) Do the same for the targets and go through the middle:</p>\n<p>$$T=N_{A'B'C'}^{-1}\\circ N_{ABC}\\colon\\quad (A,B,C)\\longmapsto(\\infty,0,1)\\longmapsto(A',B',C').$$</p>\n<p><strong>At most one.</strong> If $S$ and $T$ both do the job, $S^{-1}\\circ T$ fixes $A$, $B$ and $C$. Move them to $\\infty,0,1$ with $N_{ABC}$: the result is a Möbius map that fixes $\\infty$, $0$ and $1$. Fixing $\\infty$ makes it $z\\mapsto az+b$, fixing $0$ gives $b=0$, and fixing $1$ gives $a=1$. It is the identity, so $S=T$.</p>\n\n<h3>The number the fourth point carries</h3>\n<p>The normalising map is worth a name of its own. Its value at $D$ is the <strong>cross-ratio</strong></p>\n<p>$$[A,B;C,D]=N_{ABC}(D)=\\frac{(A-C)(B-D)}{(A-D)(B-C)}.$$</p>\n<p>Because $T$ was built as $N_{A'B'C'}^{-1}\\circ N_{ABC}$, applying $N_{A'B'C'}$ to both sides gives, for every $D$,</p>\n<p>$$[A',B';C',T(D)]=[A,B;C,D].$$</p>\n<p>So a Möbius map cannot change a cross-ratio, and the equation has exactly one solution $T(D)$, since $N_{A'B'C'}$ is a bijection. That is how the figure judges your guess: it compares the two numbers. It also answers the opening question for good. <em>Four distinct points can be sent to four distinct points, in order, exactly when their cross-ratios agree.</em></p>\n\n<h3>A worked example</h3>\n<p>Find the map with $0,1,\\infty\\mapsto-1,0,1$, and say where $2i$ goes. The zero is at $1$, so the numerator is a multiple of $z-1$. The value at $\\infty$ is $1$, so numerator and denominator have the same leading coefficient: $T(z)=\\frac{z-1}{z+d}$. Finally $T(0)=-1/d=-1$ gives $d=1$, so</p>\n<p>$$T(z)=\\frac{z-1}{z+1},\\qquad T(2i)=\\frac{2i-1}{2i+1}=\\frac{(2i-1)(1-2i)}{5}=\\frac{3+4i}{5}.$$</p>\n<p>The answer has modulus $1$, and that is no accident. The imaginary axis is a line through $\\infty$ and $0$, so its image passes through $1$ and $-1$; with $T(i)=i$ on it as well, it can only be the unit circle. Choose this example in the figure and look for the heavy circle.</p>\n\n<div class=\"note\">Where this is used: asking a Möbius map to preserve the unit disk as well leaves only the <a href=\"./complex-analysis.html#disk-automorphisms\">automorphisms of the disk</a>. The cross-ratio's life on a projective line, including what happens when the four points are permuted, is in <a href=\"./projective-plane.html#cross-ratio\">Projective plane</a>.</div>\n\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./complex-analysis.html#mobius-transformations\">Möbius transformations</a></li>\n    <li><a href=\"./projective-plane.html#cross-ratio\">The cross-ratio</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "mobius-three-point-rigidity",
+          "html": "<div class=\"quiz\" data-concept=\"mobius-three-point-rigidity\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n</section>\n"
+        }
+      ]
+    }
+  ]
+}

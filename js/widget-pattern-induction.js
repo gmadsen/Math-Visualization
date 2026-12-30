@@ -179,7 +179,7 @@
                class="mvpi-formula"
                maxlength="${MAX_FORMULA_LEN}"
                spellcheck="false" autocomplete="off"
-               placeholder="e.g. n*(n+1)/2" />
+               placeholder="for example 2*n + 1" />
         <span class="small mvpi-formhint" style="color:var(--mute)">
           ≤ ${MAX_FORMULA_LEN} chars; use <code>n</code>, <code>+ − × / %</code>, <code>**</code>, parens
         </span>
@@ -312,6 +312,20 @@
       }
       lines.push('');
       lines.push('score: '+pass+' / '+total);
+      // Say where a wrong formula first parts from the data the learner can see.
+      if(fn && pass < total){
+        const at = examples.find(([x, y]) => {
+          let v; try { v = fn(x); } catch(_e){ v = NaN; }
+          return !(typeof v === 'number' && nearlyEqual(v, y, tol));
+        });
+        if(at){
+          let v = null; try { v = fn(at[0]); } catch(_e){ /* no value to show */ }
+          lines.push('first mismatch in the table above: at n='+fmtValue(at[0], inputKind)
+            +' your formula gives '+(v == null ? 'no value' : fmtValue(v, outputKind))+', the table says '+fmtValue(at[1], outputKind));
+        } else {
+          lines.push('your formula fits every visible example, but not the hidden inputs');
+        }
+      }
 
       out.textContent = lines.join('\n');
 
