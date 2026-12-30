@@ -6,35 +6,35 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "Compute the covolume of the lattice $\\Lambda = \\mathbb{Z}v_1 + \\mathbb{Z}v_2$ with $v_1=(2,0)$ and $v_2=(1,3)$ (i.e. $|\\det[v_1\\,v_2]|$).",
+          "q": "The lattice $\\Lambda$ has the basis $\\omega_1=2$, $\\omega_2=1+3i$. What is the area of its parallelogram?",
           "answer": 6,
-          "tol": 0.001,
-          "explain": "Stack the basis vectors as columns of a $2\\times 2$ matrix: $\\det\\begin{pmatrix}2&1\\\\0&3\\end{pmatrix} = 2\\cdot 3 - 1\\cdot 0 = 6$. The covolume is the absolute value, $6$. Geometrically this is the area of the fundamental parallelogram, and it is independent of the chosen basis — any other basis of the same $\\Lambda$ differs by a matrix of determinant $\\pm 1$."
+          "tol": 1e-06,
+          "explain": "The sides are $(2,0)$ and $(1,3)$, and $2\\cdot3-0\\cdot1=6$. Every other basis of $\\Lambda$ gives the same area."
         },
         {
           "type": "mcq",
-          "q": "Two ordered bases of the same lattice $\\Lambda$ are $(v_1,v_2)$ and $(v_1',v_2') = (v_1+v_2,\\, v_1+2v_2)$. Which matrix $M \\in \\mathrm{SL}_2(\\mathbb{Z})$ realizes the change of basis $(v_1',v_2') = (v_1,v_2)\\,M$?",
+          "q": "Which pair is also a basis of the lattice $\\mathbb Z+\\mathbb Z\\tau$?",
           "choices": [
-            "$M = \\begin{pmatrix}1&1\\\\1&2\\end{pmatrix}$",
-            "$M = \\begin{pmatrix}1&2\\\\1&1\\end{pmatrix}$",
-            "$M = \\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}$",
-            "$M = \\begin{pmatrix}1&1\\\\2&1\\end{pmatrix}$"
+            "$2,\\ \\tau$",
+            "$1+\\tau,\\ 2+2\\tau$",
+            "$1+\\tau,\\ 2+3\\tau$",
+            "$1+\\tau,\\ 1-\\tau$"
           ],
-          "answer": 0,
-          "explain": "Reading off coefficients: $v_1' = 1\\cdot v_1 + 1\\cdot v_2$ gives the first column $(1,1)^T$; $v_2' = 1\\cdot v_1 + 2\\cdot v_2$ gives the second column $(1,2)^T$. So $M=\\begin{pmatrix}1&1\\\\1&2\\end{pmatrix}$, and $\\det M = 1\\cdot 2 - 1\\cdot 1 = 1$, confirming $M\\in\\mathrm{SL}_2(\\mathbb{Z})$."
+          "answer": 2,
+          "explain": "The determinant of the coefficients must be $\\pm1$. For $1+\\tau$ and $2+3\\tau$ it is $1\\cdot3-1\\cdot2=1$. The others give $2$, $0$ and $-2$."
         },
         {
           "type": "mcq",
-          "q": "Two lattices $\\Lambda,\\Lambda'\\subset\\mathbb{C}$ give isomorphic complex tori $\\mathbb{C}/\\Lambda\\cong\\mathbb{C}/\\Lambda'$ exactly when:",
+          "q": "When are the lattices $\\Lambda$ and $\\Lambda'$ homothetic?",
           "choices": [
-            "$\\Lambda'=\\alpha\\Lambda$ for some $\\alpha\\in\\mathbb{C}^\\times$ (homothety)",
-            "$\\Lambda=\\Lambda'$ identically",
-            "they have the same covolume",
-            "they share a shortest vector"
+            "If $\\Lambda'=\\alpha\\Lambda$ for some complex $\\alpha\\ne0$",
+            "Only if $\\Lambda=\\Lambda'$",
+            "If their parallelograms have the same area",
+            "If they have a common point other than $0$"
           ],
           "answer": 0,
-          "explain": "A holomorphic isomorphism of tori lifts to multiplication by some $\\alpha\\in\\mathbb{C}^\\times$, so $\\Lambda'=\\alpha\\Lambda$. This homothety equivalence is why the moduli of tori is $\\mathbb{H}/\\mathrm{SL}_2(\\mathbb{Z})$ via $\\tau=\\omega_2/\\omega_1$.",
-          "hint": "An isomorphism of tori is multiplication by a complex scalar."
+          "explain": "We may turn and scale a lattice. The area alone does not decide: a lattice of squares and a lattice of triangles can have the same area, but they do not have the same shape.",
+          "hint": "What may we do with a lattice if size and direction do not count?"
         }
       ]
     },
@@ -42,69 +42,76 @@
       "title": "SL2(Z) on H",
       "questions": [
         {
-          "type": "mcq",
-          "q": "The group $\\mathrm{SL}_2(\\mathbb{Z})$ acts on the upper half-plane $\\mathbb{H}$ by:",
-          "choices": [
-            "$\\tau\\mapsto\\dfrac{a\\tau+b}{c\\tau+d}$ for the matrix with rows $(a,b),(c,d)$",
-            "$\\tau\\mapsto a\\tau+b$",
-            "$\\tau\\mapsto\\tau+1$ only",
-            "matrix multiplication on $\\tau$ as a column vector"
-          ],
-          "answer": 0,
-          "explain": "Fractional-linear (Möbius) transformations; $\\operatorname{Im}(\\gamma\\tau)=\\operatorname{Im}(\\tau)/|c\\tau+d|^2>0$ preserves $\\mathbb{H}$. Since $-I$ acts trivially, the faithful action is by $\\mathrm{PSL}_2(\\mathbb{Z})$.",
-          "hint": "Möbius transformations of the half-plane."
-        },
-        {
           "type": "numeric",
-          "q": "Compute $S(i)=-1/i$.",
-          "answer": 1,
-          "tol": 0.001,
-          "explain": "$-1/i=i$."
+          "q": "Let $\\gamma=\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}$. What is the height of $\\gamma i$, that is, $\\operatorname{Im}(\\gamma i)$?",
+          "answer": 0.5,
+          "tol": 1e-06,
+          "explain": "$\\operatorname{Im}(\\gamma i)=\\frac{\\operatorname{Im}i}{|1\\cdot i+1|^2}=\\frac12$."
         },
         {
           "type": "mcq",
-          "q": "Points in the same $SL_2(\\mathbb Z)$ orbit represent:",
+          "q": "What does $S\\colon\\tau\\mapsto-1/\\tau$ do with the point $2i$?",
           "choices": [
-            "the same modular data",
-            "different weights",
-            "different q-variables"
+            "It sends it to $-2i$",
+            "It sends it to $\\tfrac12$",
+            "It fixes it",
+            "It sends it to $\\tfrac i2$"
           ],
-          "answer": 0,
-          "explain": "Modular invariance identifies orbit-equivalent points."
+          "answer": 3,
+          "explain": "$-\\frac1{2i}=\\frac{i}2$. The point was outside the unit circle, and now it is inside."
+        },
+        {
+          "type": "mcq",
+          "q": "The points $\\tau$ and $\\tau'$ lie in the same orbit of $\\mathrm{SL}_2(\\mathbb Z)$. What follows for the lattices $\\mathbb Z+\\mathbb Z\\tau$ and $\\mathbb Z+\\mathbb Z\\tau'$?",
+          "choices": [
+            "They are equal",
+            "They are homothetic",
+            "Their parallelograms have the same area",
+            "One contains the other"
+          ],
+          "answer": 1,
+          "explain": "If $\\tau'=\\frac{a\\tau+b}{c\\tau+d}$, then $(c\\tau+d)(\\mathbb Z+\\mathbb Z\\tau')=\\mathbb Z+\\mathbb Z\\tau$. For $\\tau'=\\tau+1$ they are even equal, but for $-1/\\tau$ in general not."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "The fundamental domain $\\mathcal{F}$ for $SL_2(\\mathbb{Z})$ acting on $\\mathfrak{H}$ is $\\{\\tau:\\,|\\tau|\\ge 1,\\,|\\Re\\tau|\\le 1/2\\}$. Which statement correctly identifies an orbit-equivalence on the boundary?",
+          "q": "Which two different points of $F$ lie in the same orbit?",
           "choices": [
-            "$\\tau$ and $\\tau+1$ are always identified by $T$, but so are $\\tau$ and $-\\bar\\tau$",
-            "The left edge $\\Re\\tau=-1/2$ is identified with the right edge $\\Re\\tau=1/2$ via $T$, and the arc $|\\tau|=1$ is identified with itself via $S$",
-            "Every point on $\\partial\\mathcal{F}$ is its own orbit representative",
-            "$S$ identifies $i$ with $\\infty$"
+            "$i$ and $2i$",
+            "$-\\tfrac12+2i$ and $\\tfrac12+2i$",
+            "$\\tfrac14+2i$ and $-\\tfrac14+2i$",
+            "$i$ and $\\tfrac12+\\tfrac{\\sqrt3}2i$"
           ],
           "answer": 1,
-          "explain": "$T:\\tau\\mapsto\\tau+1$ glues $\\Re\\tau=-1/2$ to $\\Re\\tau=1/2$. On the circular arc $|\\tau|=1$, the involution $S:\\tau\\mapsto -1/\\tau$ identifies $\\tau$ with $-1/\\tau$, which also lies on the arc (since $|-1/\\tau|=1$). This makes $\\mathcal{F}$ topologically a sphere with one puncture at $i\\infty$."
+          "explain": "$T$ sends $-\\frac12+2i$ to $\\frac12+2i$. In the other pairs at least one point is not on the edge of $F$, except for $i$ and $\\tfrac12+\\tfrac{\\sqrt3}2i$. These two are on the arc, but $S$ fixes $i$.",
+          "hint": "Different points of $F$ in one orbit are always on the edge."
         },
         {
           "type": "numeric",
-          "q": "Let $\\rho=e^{2\\pi i/3}=(-1+i\\sqrt{3})/2$. Compute $|S(\\rho)|$ where $S(\\tau)=-1/\\tau$.",
+          "q": "Bring $\\tau=\\frac{2+i}5$ into $F$ with the moves $S$, $T$ and $T^{-1}$. What is the height of the point that you reach?",
           "answer": 1,
-          "tol": 0.001,
-          "explain": "$S(\\rho)=-1/\\rho$. Since $|\\rho|=1$ we have $|-1/\\rho|=1/|\\rho|=1$. Indeed $\\rho$ lies on the arc $|\\tau|=1$, so $S$ maps it back to the arc."
+          "tol": 1e-06,
+          "explain": "$-\\frac1\\tau=-\\frac5{2+i}=-2+i$, and $T^2$ sends this to $i$. The height is $1$.",
+          "hint": "Begin with $S$. What is $\\frac5{2+i}$?"
         },
         {
-          "type": "mcq",
-          "q": "Which is the correct order of steps in showing that every $\\tau\\in\\mathfrak{H}$ is $SL_2(\\mathbb{Z})$-equivalent to a point in $\\mathcal{F}$?",
-          "choices": [
-            "Apply $S$ first to maximize $\\Im\\tau$, then apply $T^n$ to center $\\Re\\tau$, repeating until stable",
-            "Apply $T^n$ to bring $\\Re\\tau$ into $[-1/2,1/2]$, then if $|\\tau|<1$ apply $S$ to increase $\\Im\\tau$; repeat — the process terminates because $\\Im(S(\\tau))=\\Im\\tau/|\\tau|^2>\\Im\\tau$ when $|\\tau|<1$",
-            "Apply $S$ repeatedly until $\\Im\\tau>1$, then center with $T^n$",
-            "The reduction works only for $\\tau$ with $\\Im\\tau>1$"
+          "type": "ordering",
+          "q": "Arrange the steps of the proof that every orbit has a point in $F$.",
+          "items": [
+            "For a given $\\tau$, only finitely many pairs of whole numbers $c,d$ satisfy $|c\\tau+d|\\le1$.",
+            "So there is a point with the largest height in the orbit.",
+            "With a power of $T$ we move this point to $|\\operatorname{Re}\\tau|\\le\\frac12$. The height does not change.",
+            "If $|\\tau|\\lt1$, then $S\\tau$ would be higher. So $|\\tau|\\ge1$, and the point lies in $F$."
           ],
-          "answer": 1,
-          "hint": "Use $T$ to control $\\Re\\tau$ and $S$ to push $\\Im\\tau$ upward.",
-          "explain": "The standard reduction algorithm: (1) translate by $T^n$ to put $\\Re\\tau\\in[-1/2,1/2]$; (2) if $|\\tau|<1$, apply $S$ — this strictly increases $\\Im\\tau$ since $\\Im(S\\tau)=\\Im\\tau/|\\tau|^2>\\Im\\tau$; (3) repeat. The imaginary part is bounded above in each $SL_2(\\mathbb{Z})$-orbit, so the algorithm terminates."
+          "answer": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "hint": "Which point of the orbit do we choose, and why does it exist?",
+          "explain": "The formula $\\operatorname{Im}(\\gamma\\tau)=\\operatorname{Im}\\tau/|c\\tau+d|^2$ shows that only finitely many heights are at least $\\operatorname{Im}\\tau$. So there is a largest one. The two conditions for $F$ then come from $T$ and $S$."
         }
       ]
     },
@@ -113,13 +120,13 @@
       "questions": [
         {
           "type": "multi-select",
-          "q": "Select every statement that is part of the definition of a weight-$k$ modular form $f$ on $SL_2(\\mathbb Z)$ with $\\gamma=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}\\in SL_2(\\mathbb Z)$.",
+          "q": "Let $f$ be a modular form of weight $k=4$ for $\\mathrm{SL}_2(\\mathbb Z)$. Which statements are true?",
           "choices": [
-            "$f$ is holomorphic on the upper half-plane $\\mathcal H=\\{\\tau:\\Im\\tau>0\\}$.",
-            "$f(\\gamma\\tau)=(c\\tau+d)^k f(\\tau)$ for all $\\gamma\\in SL_2(\\mathbb Z)$.",
-            "$f$ is holomorphic at the cusp $\\tau=i\\infty$ — equivalently, the Fourier expansion $f(\\tau)=\\sum_{n\\ge 0}a_n q^n$ has only nonnegative powers of $q=e^{2\\pi i\\tau}$.",
-            "$f(\\gamma\\tau)=f(\\tau)$ for all $\\gamma\\in SL_2(\\mathbb Z)$ (i.e., $f$ is $SL_2(\\mathbb Z)$-invariant).",
-            "$f(-1/\\tau) = \\tau^k f(\\tau)$ and $f(\\tau+1) = f(\\tau)$, since $S=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$ and $T=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$ generate."
+            "$f$ is holomorphic on $\\mathcal H$.",
+            "$f(-1/\\tau)=\\tau^4f(\\tau)$.",
+            "$f$ is a power series in $q=e^{2\\pi i\\tau}$, without negative powers.",
+            "$f(\\gamma\\tau)=f(\\tau)$ for all $\\gamma\\in\\mathrm{SL}_2(\\mathbb Z)$.",
+            "$f(\\tau+1)=f(\\tau)$."
           ],
           "answer": [
             0,
@@ -127,59 +134,63 @@
             2,
             4
           ],
-          "hint": "The three pillars: holomorphic on $\\mathcal H$, transforms by the slash $|_k\\gamma$ action with factor $(c\\tau+d)^{-k}$, and holomorphic at the cusp. $SL_2(\\mathbb Z)$-invariance only happens at weight $0$.",
-          "explain": "A weight-$k$ modular form satisfies holomorphy on $\\mathcal H$, the transformation law $f(\\gamma\\tau)=(c\\tau+d)^k f(\\tau)$, and holomorphy at $\\infty$. Strict invariance under $SL_2(\\mathbb Z)$ is the weight-$0$ case (modular functions when meromorphic; constants when also holomorphic). The two conditions for $-1/\\tau$ and $\\tau+1$ are correct because $S$ and $T$ generate $SL_2(\\mathbb Z)$, so checking these two suffices."
+          "hint": "Write the rule for $S$ and for $T$.",
+          "explain": "For $T$ we have $c=0$, $d=1$, so $f(\\tau+1)=f(\\tau)$. For $S$ the factor is $\\tau^4$. So $f$ is in general not constant on the orbits: this is true only for the weight $0$."
         },
         {
           "type": "mcq",
-          "q": "\"Holomorphic at infinity\" is tested using which variable?",
+          "q": "What happens to $q=e^{2\\pi i\\tau}$ when $\\operatorname{Im}\\tau\\to\\infty$?",
           "choices": [
-            "$q=e^{2\\pi i\\tau}$",
-            "$x=\\Re\\tau$",
-            "$y=\\Im\\tau$"
+            "$|q|\\to1$",
+            "$q$ does not change",
+            "$|q|\\to\\infty$",
+            "$q\\to0$"
           ],
-          "answer": 0,
-          "explain": "One checks regularity of the Fourier expansion in $q$."
+          "answer": 3,
+          "explain": "$|q|=e^{-2\\pi\\operatorname{Im}\\tau}$, and this goes to $0$."
         },
         {
           "type": "numeric",
-          "q": "If $f$ is a cusp form, what is its constant $q^0$ coefficient?",
-          "answer": 0,
-          "tol": 0.001,
-          "explain": "Cusp forms vanish at the cusp."
+          "q": "Let $f$ have the weight $4$ and $g$ the weight $6$. What is the weight of $f^2g$?",
+          "answer": 14,
+          "tol": 1e-06,
+          "explain": "Weights add when we multiply: $4+4+6=14$."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "The space $M_k(SL_2(\\mathbb{Z}))$ of weight-$k$ modular forms is zero for $k$ odd and $k<0$. Which additional value of $k$ gives $M_k=0$?",
+          "q": "Let $f$ be a modular form of weight $6$. What is $f(i)$?",
           "choices": [
-            "$k=2$",
-            "$k=4$",
-            "$k=1$",
-            "$k=6$"
+            "$0$",
+            "$1$",
+            "$i$",
+            "It depends on $f$"
           ],
-          "answer": 2,
-          "explain": "For $SL_2(\\mathbb{Z})$, the dimension formula gives $\\dim M_k=0$ for odd $k$ (since $-I$ acts as $(-1)^k$), and in particular $M_1=0$. The first nonzero spaces are $M_4$ and $M_6$ (each 1-dimensional), spanned by $E_4$ and $E_6$ respectively."
+          "answer": 0,
+          "explain": "$S$ fixes $i$, so $f(i)=f(-1/i)=i^6f(i)=-f(i)$. Hence $f(i)=0$.",
+          "hint": "Put $\\tau=i$ into the rule for $S$."
         },
         {
           "type": "mcq",
-          "q": "Why does applying the weight-$k$ slash operator twice, $f|_{k}\\gamma_1|_{k}\\gamma_2$, equal $f|_{k}(\\gamma_1\\gamma_2)$? Which step in the chain is critical?",
+          "q": "Let $f$ satisfy $f(\\gamma\\tau)=(c\\tau+d)^kf(\\tau)$ for two matrices $\\gamma_1$ and $\\gamma_2$. Why is it true for $\\gamma_1\\gamma_2$ too? Write $\\mu(\\gamma,\\tau)=c\\tau+d$.",
           "choices": [
-            "The cocycle identity $(c_1\\gamma_2\\tau+d_1)(c_2\\tau+d_2)=(c_{12}\\tau+d_{12})$ for matrix multiplication $\\gamma_1\\gamma_2$",
-            "Holomorphicity of $f$ ensures commutativity of the operators",
-            "The identity follows from $|c\\tau+d|=1$ on the fundamental domain",
-            "It uses the fact that $\\det\\gamma=1$ to cancel cross-terms"
+            "Because $f$ is holomorphic",
+            "Because $\\mu(\\gamma_1\\gamma_2,\\tau)=\\mu(\\gamma_1,\\tau)+\\mu(\\gamma_2,\\tau)$",
+            "Because $\\mu(\\gamma_1\\gamma_2,\\tau)=\\mu(\\gamma_1,\\gamma_2\\tau)\\,\\mu(\\gamma_2,\\tau)$",
+            "Because $|\\mu(\\gamma,\\tau)|=1$ on $F$"
           ],
-          "answer": 0,
-          "explain": "The slash operator is $(f|_k\\gamma)(\\tau)=(c\\tau+d)^{-k}f(\\gamma\\tau)$. Composing two slashes yields a factor $(c_1(\\gamma_2\\tau)+d_1)^{-k}(c_2\\tau+d_2)^{-k}$. The cocycle identity for $GL_2$ shows this product equals $(c_{12}\\tau+d_{12})^{-k}$ where $\\gamma_{12}=\\gamma_1\\gamma_2$, making the slash action a genuine group action."
+          "answer": 2,
+          "explain": "$f(\\gamma_1\\gamma_2\\tau)=\\mu(\\gamma_1,\\gamma_2\\tau)^kf(\\gamma_2\\tau)=\\mu(\\gamma_1,\\gamma_2\\tau)^k\\mu(\\gamma_2,\\tau)^kf(\\tau)$. This is why it is enough to check $S$ and $T$.",
+          "hint": "Apply the rule for $\\gamma_1$ at the point $\\gamma_2\\tau$."
         },
         {
           "type": "numeric",
-          "q": "Using the dimension formula $\\dim M_k = \\lfloor k/12\\rfloor + 1$ for $k\\ge 4$ even and $k\\not\\equiv 2\\pmod{12}$ (approximately), estimate $\\dim M_{12}$.",
-          "answer": 2,
-          "tol": 0.5,
-          "explain": "$\\dim M_{12}=\\lfloor 12/12\\rfloor+1=1+1=2$. Indeed $M_{12}$ is spanned by $E_{12}$ and $\\Delta$, confirming dimension $2$."
+          "q": "$f=1+240q+\\cdots$ is a modular form of weight $4$, and $g=1-504q-\\cdots$ is a modular form of weight $6$. What is the coefficient of $q$ in $f^3-g^2$?",
+          "answer": 1728,
+          "tol": 1e-06,
+          "explain": "$f^3=1+720q+\\cdots$ and $g^2=1-1008q+\\cdots$, so the difference is $1728q+\\cdots$. Both $f^3$ and $g^2$ have weight $12$. So $f^3-g^2$ is a modular form of weight $12$, and it is a cusp form because its constant term is $0$.",
+          "hint": "Expand $f^3$ and $g^2$ up to $q$."
         }
       ]
     },
@@ -188,7 +199,7 @@
       "questions": [
         {
           "type": "matching",
-          "q": "Match each level-$1$ Eisenstein series with its weight (where $\\sigma_k(n)=\\sum_{d\\mid n}d^k$).",
+          "q": "Match each Eisenstein series $E_k$ with its weight $k$. Here $\\sigma_r(n)=\\sum_{d\\mid n}d^r$.",
           "left": [
             "weight $4$",
             "weight $6$",
@@ -196,10 +207,10 @@
             "weight $12$"
           ],
           "right": [
-            "$E_6(\\tau) = 1 - 504\\sum_{n\\ge 1}\\sigma_5(n)\\,q^n$",
-            "$E_8(\\tau) = 1 + 480\\sum_{n\\ge 1}\\sigma_7(n)\\,q^n$",
-            "$E_{12}(\\tau) = 1 + \\tfrac{65520}{691}\\sum_{n\\ge 1}\\sigma_{11}(n)\\,q^n$",
-            "$E_4(\\tau) = 1 + 240\\sum_{n\\ge 1}\\sigma_3(n)\\,q^n$"
+            "$1 - 504\\sum_{n\\ge 1}\\sigma_5(n)\\,q^n$",
+            "$1 + 480\\sum_{n\\ge 1}\\sigma_7(n)\\,q^n$",
+            "$1 + \\tfrac{65520}{691}\\sum_{n\\ge 1}\\sigma_{11}(n)\\,q^n$",
+            "$1 + 240\\sum_{n\\ge 1}\\sigma_3(n)\\,q^n$"
           ],
           "answer": [
             1,
@@ -207,60 +218,63 @@
             3,
             0
           ],
-          "hint": "Normalized $E_k = 1 - (2k/B_k)\\sum\\sigma_{k-1}(n)q^n$; the divisor power equals $k-1$. The $691$ denominator at weight $12$ is the famous Ramanujan congruence input.",
+          "hint": "In $E_k=1-\\frac{2k}{B_k}\\sum\\sigma_{k-1}(n)q^n$, look at the power of the divisors.",
           "explain": "The normalized Eisenstein series of weight $k\\ge 4$ even is $E_k(\\tau)=1-\\frac{2k}{B_k}\\sum_{n\\ge 1}\\sigma_{k-1}(n)q^n$. Coefficients: $-2\\cdot 4/B_4=240$, $-2\\cdot 6/B_6=-504$, $-2\\cdot 8/B_8=480$, $-2\\cdot 12/B_{12}=65520/691$. Note $E_8=E_4^2$ as modular forms (the weight-$8$ space is $1$-dimensional), giving the identity $\\sigma_7(n)=\\sigma_3(n)+120\\sum_{m=1}^{n-1}\\sigma_3(m)\\sigma_3(n-m)$."
         },
         {
           "type": "numeric",
-          "q": "What is the constant term of normalized $E_4(q)$?",
-          "answer": 1,
-          "tol": 0.001,
-          "explain": "Normalized Eisenstein series start with 1."
+          "q": "What is the coefficient of $q^2$ in $E_4=1+240\\sum_{n\\ge1}\\sigma_3(n)q^n$?",
+          "answer": 2160,
+          "tol": 1e-06,
+          "explain": "$\\sigma_3(2)=1^3+2^3=9$, and $240\\cdot9=2160$."
         },
         {
           "type": "mcq",
-          "q": "Eisenstein series are examples of:",
+          "q": "Why do we define $E_k$ only for even $k$?",
           "choices": [
-            "meromorphic-only forms",
-            "explicit modular forms",
-            "non-holomorphic Maass forms"
+            "For odd $k$ the series does not converge",
+            "For odd $k$ the sum is not holomorphic",
+            "For odd $k$ the terms for $(m,n)$ and $(-m,-n)$ cancel, and the sum is $0$",
+            "For odd $k$ the sum is a form of an even weight"
           ],
-          "answer": 1,
-          "explain": "They are concrete holomorphic modular forms."
+          "answer": 2,
+          "explain": "$\\frac1{(-m\\tau-n)^k}=-\\frac1{(m\\tau+n)^k}$ for odd $k$."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "$E_2(\\tau)=1-24\\sum_{n=1}^\\infty\\sigma_1(n)q^n$ is NOT a modular form of weight 2 for $SL_2(\\mathbb{Z})$. Which transformation law does it satisfy instead?",
+          "q": "Why does the proof that $E_k$ is a modular form not work for $k=2$?",
           "choices": [
-            "$E_2(\\gamma\\tau)=(c\\tau+d)^2 E_2(\\tau)$ exactly, so it is a genuine weight-2 form",
-            "$E_2(\\gamma\\tau)=(c\\tau+d)^2 E_2(\\tau) - \\frac{6ic}{\\pi}(c\\tau+d)$, showing a non-trivial correction term",
-            "$E_2(\\gamma\\tau)=E_2(\\tau)$ for all $\\gamma\\in SL_2(\\mathbb{Z})$, making it weight 0",
-            "$E_2$ diverges at the cusp, so no transformation law exists"
+            "The series does not converge absolutely, so we must not change the order of its terms",
+            "The terms are not holomorphic",
+            "$\\zeta(2)=0$",
+            "All terms cancel in pairs"
           ],
-          "answer": 1,
-          "hint": "The defining sum isn't absolutely convergent, so some cocycle term survives.",
-          "explain": "$E_2$ transforms with the anomalous correction $-(6ic/\\pi)(c\\tau+d)$. This makes $E_2$ a quasi-modular form. The combination $E_2^*(\\tau)=E_2(\\tau)-3/(\\pi\\Im\\tau)$ is non-holomorphic but transforms correctly; $E_2$ itself is the holomorphic shadow."
+          "answer": 0,
+          "explain": "For $\\gamma\\tau$ we get the same terms in another order. For $k\\ge3$ this does not matter. For $k=2$ it does, and a correction term appears.",
+          "hint": "What does $\\gamma$ do with the terms of the series?"
         },
         {
           "type": "numeric",
-          "q": "The $q$-expansion of $E_4$ begins $1+240q+\\cdots$. What is the coefficient of $q$ (i.e., the $n=1$ term)?",
-          "answer": 240,
-          "tol": 0.5,
-          "explain": "The $q^n$ coefficient of normalized $E_4$ is $240\\sigma_3(n)$. For $n=1$: $\\sigma_3(1)=1$, so the coefficient is $240$."
+          "q": "$E_4^2=E_8=1+480\\sum\\sigma_7(n)q^n$. Use $E_4=1+240q+2160q^2+\\cdots$ to compute the coefficient of $q^2$ in $E_4^2$.",
+          "answer": 61920,
+          "tol": 1e-06,
+          "explain": "$2\\cdot2160+240^2=4320+57600=61920$. This is $480\\,\\sigma_7(2)=480\\cdot129$.",
+          "hint": "Three products give $q^2$."
         },
         {
           "type": "mcq",
-          "q": "The discriminant form $\\Delta=\\frac{E_4^3-E_6^2}{1728}$ is a weight-12 cusp form. Which argument correctly shows $\\Delta\\ne 0$ on $\\mathfrak{H}$?",
+          "q": "$E_6^2=1-1008q+\\cdots$ and $E_{12}=1+\\frac{65520}{691}q+\\cdots$. What follows?",
           "choices": [
-            "$\\Delta$ vanishes wherever $E_4^3=E_6^2$, but there are no such $\\tau$ in $\\mathfrak{H}$",
-            "$\\Delta(\\tau)=(2\\pi)^{12}\\eta(\\tau)^{24}$ where $\\eta$ is the Dedekind eta function, which is nowhere-zero on $\\mathfrak{H}$ because $\\eta(\\tau)^{24}$ equals an absolutely convergent product $q\\prod(1-q^n)^{24}$ with no zeros for $|q|<1$",
-            "$\\Delta$ is a cusp form, so it must vanish on $\\mathfrak{H}$ by definition",
-            "$\\Delta\\ne 0$ because its $q$-expansion has positive leading coefficient"
+            "$E_6^2$ is not a modular form",
+            "$E_6^2$ has weight $36$, and $E_{12}$ has weight $12$",
+            "The two expansions are equal after a change of $q$",
+            "There are two different modular forms of weight $12$ with constant term $1$"
           ],
-          "answer": 1,
-          "explain": "The Dedekind eta function $\\eta(\\tau)=q^{1/24}\\prod_{n=1}^\\infty(1-q^n)$ has no zeros on $\\mathfrak{H}$ since the infinite product converges absolutely and each factor $1-q^n\\ne 0$ for $|q|<1$. Hence $\\Delta=(2\\pi)^{12}\\eta^{24}\\ne 0$ on $\\mathfrak{H}$; it only vanishes at the cusp $i\\infty$."
+          "answer": 3,
+          "explain": "A product of modular forms of weight $6$ has weight $6+6=12$. So both are modular forms of weight $12$, and their coefficients of $q$ differ. In weight $8$ this did not happen: there $E_4^2=E_8$.",
+          "hint": "What is the weight of a product of two modular forms?"
         }
       ]
     },
@@ -269,31 +283,32 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The symbol $q$ stands for:",
+          "q": "$f=\\sum a_nq^n$ and $g=\\sum b_nq^n$ are modular forms of weight $4$, and $a_0=b_0$. What follows?",
           "choices": [
-            "$e^{\\pi i\\tau}$",
-            "$e^{2\\pi i\\tau}$",
-            "$\\tau^2$"
+            "Nothing",
+            "$f=g$",
+            "$f-g$ is a cusp form, but it need not be $0$",
+            "$f=-g$"
           ],
           "answer": 1,
-          "explain": "By convention $q=e^{2\\pi i\\tau}$."
+          "explain": "$f-g$ is a cusp form of weight $4$. There is no cusp form of weight $4$ except $0$, because $M_4$ has dimension $1$ and contains $E_4$."
         },
         {
           "type": "numeric",
-          "q": "If $\\tau=i$, compute $|q|=|e^{2\\pi i\\tau}|$ to 3 decimals.",
-          "answer": 0.001867,
-          "tol": 0.0005,
-          "explain": "$|q|=e^{-2\\pi}\\approx 0.001867$."
+          "q": "Let $f=\\sum a_nq^n$ be a modular form of weight $k=12$, and let $T_2f=\\sum b_nq^n$. For $f=\\Delta$, with $a_2=-24$ and $a_1=1$, what is $b_1$?",
+          "answer": -24,
+          "tol": 1e-06,
+          "explain": "$b_1=a_{2\\cdot1}+2^{11}a_{1/2}=a_2=-24$."
         },
         {
           "type": "multi-select",
-          "q": "Select every statement that is true about $q$-expansions $f(\\tau)=\\sum_{n\\ge 0}a_n q^n$ of holomorphic modular forms at level $1$.",
+          "q": "Which statements about the $q$-expansion $f=\\sum_{n\\ge0}a_nq^n$ of a modular form for $\\mathrm{SL}_2(\\mathbb Z)$ are true?",
           "choices": [
-            "The Fourier coefficients $a_n$ encode all arithmetic information used by Hecke operators and L-functions.",
-            "The constant term $a_0$ vanishes for cusp forms.",
-            "Convergence on the upper half-plane $\\Im\\tau>0$ corresponds to $|q|<1$.",
-            "$q$-expansions only exist for weight-$0$ modular forms.",
-            "The product $E_8 = E_4\\cdot E_4$ holds at the level of $q$-expansions, giving the identity $1+480\\sum\\sigma_7(n)q^n = (1+240\\sum\\sigma_3(n)q^n)^2$."
+            "The series converges for all $q$ with $|q|\\lt1$.",
+            "For a cusp form, $a_0=0$.",
+            "Two forms with the same coefficients are equal.",
+            "Only forms of weight $0$ have such a series.",
+            "The series of $fg$ is the product of the series of $f$ and $g$."
           ],
           "answer": [
             0,
@@ -301,42 +316,39 @@
             2,
             4
           ],
-          "hint": "$q$-expansions exist for any holomorphic modular form (any weight) and convert holomorphic-at-$\\infty$ into a power series in $q$ with $|q|<1$. Cusp forms vanish at $\\infty$, so $a_0=0$. Coefficient products mirror form products.",
-          "explain": "$q$-expansions carry all arithmetic since Hecke acts on coefficients, the constant term vanishes iff cusp form, and $|q|=e^{-2\\pi\\Im\\tau}<1$ gives convergence on the upper half-plane. They are not limited to weight $0$: every holomorphic modular form at level 1 has a $q$-expansion regardless of weight. The product $E_8=E_4\\cdot E_4$ is true and yields a beautiful $\\sigma$-convolution identity."
+          "hint": "Which property of $f$ gives the series?",
+          "explain": "The series comes from $f(\\tau+1)=f(\\tau)$, and this is true for every weight. The points of $\\mathcal H$ correspond to $0\\lt|q|\\lt1$."
         }
       ],
       "hard": [
         {
-          "type": "mcq",
-          "q": "The $q$-expansion principle says a modular form is determined by its $q$-expansion. Which statement is the correct precise version?",
-          "choices": [
-            "Two modular forms of the same weight are equal if and only if their $q$-expansions agree in the first $\\lfloor k/12\\rfloor+1$ coefficients",
-            "A modular form $f$ of weight $k$ for $SL_2(\\mathbb{Z})$ is identically zero if and only if its $q$-expansion $\\sum a_n q^n$ is the zero power series, because the map $f\\mapsto\\sum a_n q^n$ is injective",
-            "The $q$-expansion determines $f$ only on the arc $|\\tau|=1$",
-            "Two forms agree if $a_0=b_0$ (constant terms match)"
-          ],
-          "answer": 1,
-          "explain": "The $q$-expansion $f(\\tau)\\mapsto\\sum_{n\\ge 0}a_n q^n$ is injective on $M_k$: a holomorphic modular form that vanishes as $q\\to 0$ (i.e., $a_n=0$ for all $n$) must be identically zero, since vanishing to infinite order at $i\\infty$ and holomorphicity on $\\mathfrak{H}$ force $f\\equiv 0$ by the identity principle."
+          "type": "numeric",
+          "q": "Use $\\tau(2)=-24$ and $\\tau(p)\\,\\tau(n)=\\tau(pn)+p^{11}\\tau(n/p)$ with $p=n=2$ to compute $\\tau(4)$.",
+          "answer": -1472,
+          "tol": 1e-06,
+          "explain": "$\\tau(4)=\\tau(2)^2-2^{11}\\tau(1)=576-2048=-1472$.",
+          "hint": "$2^{11}=2048$."
         },
         {
           "type": "numeric",
-          "q": "The Ramanujan tau function $\\tau(n)$ gives the $q$-expansion $\\Delta=\\sum_{n=1}^\\infty\\tau(n)q^n$. What is $\\tau(1)$?",
-          "answer": 1,
-          "tol": 0.5,
-          "explain": "$\\Delta=q\\prod_{n=1}^\\infty(1-q^n)^{24}=q-24q^2+\\cdots$. The leading coefficient is $\\tau(1)=1$."
+          "q": "$\\tau(3)=252$ and $\\tau(4)=-1472$. What is $\\tau(12)$?",
+          "answer": -370944,
+          "tol": 1e-06,
+          "explain": "$3$ and $4$ have no common divisor, so $\\tau(12)=\\tau(3)\\,\\tau(4)=252\\cdot(-1472)=-370944$.",
+          "hint": "Do $3$ and $4$ have a common divisor?"
         },
         {
           "type": "mcq",
-          "q": "A newform $f=\\sum a_n q^n\\in S_k(\\Gamma_0(N))$ satisfies $a_{mn}=a_m a_n$ when $\\gcd(m,n)=1$. Which property of Hecke operators explains this multiplicativity?",
+          "q": "Why is $\\Delta$ an eigenform of every Hecke operator $T_p$?",
           "choices": [
-            "Hecke operators $T_m$ and $T_n$ commute and $T_{mn}=T_m T_n$ for $\\gcd(m,n)=1$, so their common eigenvalue satisfies $a_{mn}=a_m a_n$",
-            "The $q$-expansion is periodic, so coefficients repeat multiplicatively",
-            "Multiplicativity follows from the cusp-form vanishing condition $a_0=0$",
-            "All weight-$k$ forms have multiplicative coefficients by definition"
+            "Because its coefficients are whole numbers",
+            "Because $T_p$ maps $S_{12}$ to itself, and $S_{12}$ has dimension $1$",
+            "Because $\\Delta$ has no zeros in $\\mathcal H$",
+            "Because every modular form is an eigenform"
           ],
-          "answer": 0,
-          "hint": "The $a_n$ are eigenvalues of $T_n$ acting on a common eigenvector.",
-          "explain": "For $\\gcd(m,n)=1$ the Hecke operators satisfy $T_m T_n=T_{mn}$. A newform is a simultaneous eigenfunction: $T_n f=a_n f$. Applying $T_m T_n=T_{mn}$ to $f$ gives $a_m a_n f=a_{mn}f$, so $a_{mn}=a_m a_n$. This is the source of the Euler product for the associated $L$-function."
+          "answer": 1,
+          "explain": "$T_p\\Delta$ is a cusp form of weight $12$, so it is a multiple of $\\Delta$. But for example $E_4^3$ is not an eigenform.",
+          "hint": "What is the dimension of $S_{12}$?"
         }
       ]
     },
@@ -345,65 +357,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The Petersson inner product on $S_k$ is defined by which integrand against $dx\\,dy$?",
+          "q": "$f$ and $g$ are modular forms of weight $k$, and $y=\\operatorname{Im}\\tau$. Which function has the same value on every orbit?",
           "choices": [
             "$f(\\tau)\\,\\overline{g(\\tau)}$",
-            "$f(\\tau)\\,\\overline{g(\\tau)}\\, y^{k-2}$",
-            "$f(\\tau)\\,g(\\tau)\\, y^{k}$"
+            "$f(\\tau)\\,\\overline{g(\\tau)}\\,y^k$",
+            "$f(\\tau)\\,g(\\tau)\\,y^k$",
+            "$f(\\tau)\\,\\overline{g(\\tau)}\\,y^{-k}$"
           ],
           "answer": 1,
-          "explain": "The factor $y^{k-2}$ combines the weight-$k$ transformation with the hyperbolic measure $y^{-2}dx\\,dy$ so the whole thing is $\\Gamma$-invariant."
+          "explain": "$f\\overline g$ gets the factor $|c\\tau+d|^{2k}$, and $y^k$ gets the factor $|c\\tau+d|^{-2k}$. Without the bar the first factor would be $(c\\tau+d)^{2k}$, and its absolute value alone would not be enough."
         },
         {
           "type": "mcq",
-          "q": "Why does $\\langle f,g\\rangle$ converge for cusp forms but fail for general modular forms?",
+          "q": "Why does $\\langle E_4,E_4\\rangle$ not exist?",
           "choices": [
-            "Cusp forms are real-valued",
-            "Cusp forms decay exponentially at $i\\infty$, beating the growth of $y^{k-2}$",
-            "The measure $y^{-2}dx\\,dy$ vanishes at the cusp"
+            "Because $E_4$ has a zero at $\\rho$",
+            "Because $E_4$ is not real",
+            "Because $F$ has infinite hyperbolic area",
+            "Because $E_4$ is close to $1$ for large $y$, and $y^{2}$ is not integrable up to infinity"
           ],
-          "answer": 1,
-          "explain": "Near $i\\infty$, $|f|\\ll e^{-2\\pi y}$, so $|f|^2 y^{k-2}$ is integrable; Eisenstein series lack this decay and the integral diverges."
+          "answer": 3,
+          "explain": "The integrand is about $y^{k-2}=y^2$ for large $y$. The hyperbolic area of $F$ is finite, $\\frac\\pi3$."
         },
         {
           "type": "numeric",
-          "q": "If $f,g$ are two distinct normalized Hecke eigenforms in $S_k$ with different eigenvalue systems, what is $\\langle f,g\\rangle$?",
-          "answer": 0,
-          "tol": 1e-9,
-          "explain": "Hecke operators are self-adjoint for the Petersson product, so eigenspaces for distinct eigenvalue systems are orthogonal."
+          "q": "$S_{24}$ has dimension $2$. How many eigenforms with $a_1=1$ does it contain?",
+          "answer": 2,
+          "tol": 1e-06,
+          "explain": "There is a basis of eigenforms, and each can be scaled to $a_1=1$. Different ones have different eigenvalues for some $T_p$, so no other combination is an eigenform."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "The Petersson inner product integrates over a fundamental domain $\\mathcal{F}$. Which argument shows the integral is independent of the choice of fundamental domain?",
+          "q": "Why can we integrate over $\\gamma F$ instead of $F$, for any $\\gamma\\in\\mathrm{SL}_2(\\mathbb Z)$, without changing $\\langle f,g\\rangle$?",
           "choices": [
-            "The integrand $f(\\tau)\\overline{g(\\tau)}y^{k-2}\\,dx\\,dy$ is $SL_2(\\mathbb{Z})$-invariant, so integrating over any two fundamental domains gives the same value",
-            "The integral depends on the domain but different choices give values differing by an integer",
-            "Independence holds only when $k=12$",
-            "One must always use the standard fundamental domain $\\{|\\tau|\\ge 1,\\,|\\Re\\tau|\\le 1/2\\}$"
+            "Because $f\\overline g\\,y^k$ and $\\frac{dx\\,dy}{y^2}$ do not change under $\\gamma$",
+            "Because $F$ and $\\gamma F$ have the same shape for the eye",
+            "Because $f$ is $0$ outside $F$",
+            "Because the integral over $\\mathcal H$ is finite"
           ],
           "answer": 0,
-          "explain": "Under $\\tau\\mapsto\\gamma\\tau$, the hyperbolic measure transforms as $y^{-2}dx\\,dy\\to y^{-2}dx\\,dy$ (it is $SL_2(\\mathbb{R})$-invariant), and $f(\\gamma\\tau)\\overline{g(\\gamma\\tau)}y^k$ picks up $(|c\\tau+d|^{-2k})(|c\\tau+d|^{2k})=1$. So the integrand is $\\Gamma$-invariant, and any two fundamental domains tile $\\mathfrak{H}$ the same way, giving identical integrals."
+          "explain": "We substitute $\\tau=\\gamma\\tau'$. Both parts of the integrand stay the same, so the two integrals are equal.",
+          "hint": "Write $y^{k-2}\\,dx\\,dy=y^k\\cdot\\frac{dx\\,dy}{y^2}$."
         },
         {
           "type": "mcq",
-          "q": "The Petersson norm $\\lVert f\\rVert^2=\\langle f,f\\rangle$ satisfies $\\lVert f\\rVert^2>0$ for $f\\ne 0$. Which step in the proof is key?",
+          "q": "Let $T$ be self-adjoint, $Tf=\\lambda f$ and $Tg=\\mu g$ with real numbers $\\lambda\\ne\\mu$. Why is $\\langle f,g\\rangle=0$?",
           "choices": [
-            "$|f(\\tau)|^2 y^{k-2}\\ge 0$ everywhere with equality only if $f(\\tau)=0$ pointwise, and a holomorphic function vanishing on an open set is identically zero",
-            "Cusp forms have real Fourier coefficients, so $\\langle f,f\\rangle=\\sum|a_n|^2>0$",
-            "The hyperbolic metric gives $\\mathcal{F}$ finite area, ensuring positivity",
-            "Positivity follows from the Cauchy–Schwarz inequality"
+            "Because $f$ and $g$ have different weights",
+            "Because $f+g$ is not an eigenform",
+            "Because $\\lambda\\langle f,g\\rangle=\\langle Tf,g\\rangle=\\langle f,Tg\\rangle=\\mu\\langle f,g\\rangle$",
+            "Because $\\langle f,f\\rangle\\gt0$"
           ],
-          "answer": 0,
-          "explain": "The integrand $|f(\\tau)|^2 y^{k-2}$ is non-negative and equals zero only where $f=0$. If $f\\not\\equiv 0$, there is an open set where $|f|>0$ (by the identity principle for holomorphic functions). That set has positive hyperbolic measure, so the integral is strictly positive."
+          "answer": 2,
+          "explain": "$(\\lambda-\\mu)\\langle f,g\\rangle=0$, and $\\lambda-\\mu\\ne0$.",
+          "hint": "Compute $\\langle Tf,g\\rangle$ in two ways."
         },
         {
           "type": "numeric",
-          "q": "The space $S_{12}(SL_2(\\mathbb{Z}))$ is 1-dimensional, spanned by the normalized newform $\\Delta$. If $\\langle\\Delta,\\Delta\\rangle=C$ for some constant $C>0$, and $f=3\\Delta$, what is $\\langle f,f\\rangle/C$?",
+          "q": "Let $f=3i\\,\\Delta$. Then $\\langle f,f\\rangle=c\\,\\langle\\Delta,\\Delta\\rangle$. What is $c$?",
           "answer": 9,
           "tol": 0.001,
-          "explain": "$\\langle 3\\Delta,3\\Delta\\rangle=9\\langle\\Delta,\\Delta\\rangle=9C$, so $\\langle f,f\\rangle/C=9$. The Petersson product is sesquilinear, so scaling by $3$ multiplies the norm-squared by $|3|^2=9$."
+          "explain": "$\\langle3i\\Delta,3i\\Delta\\rangle=3i\\cdot\\overline{3i}\\,\\langle\\Delta,\\Delta\\rangle=9\\,\\langle\\Delta,\\Delta\\rangle$.",
+          "hint": "The second factor comes out with a bar."
         }
       ]
     }
