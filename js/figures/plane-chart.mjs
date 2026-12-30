@@ -35,3 +35,20 @@ export function arrow(P, p, v, color, at = (z) => z, w = 3) {
   P.path([a, foot], { stroke: color, 'stroke-width': w });
   P.path([b, add(foot, o), sub(foot, o)], { close: 1, fill: color, stroke: color, 'stroke-width': 1 });
 }
+
+const PLACES = [[0, -13], [0, 23], [18, 5], [-18, 5], [16, -9], [-16, -9], [16, 19], [-16, 19], [0, -30], [0, 40]];
+/**
+ * Names beside dots: each stands at the first place where it covers no dot and no other name and stays in the frame, on a wide and on a narrow board. A name without such a place is left out.
+ * @param {any} P a plane @param {number} a half width in units @param {number} b half height in units @param {[Pt, number][]} dots the dots with their radius in pixels @param {[Pt, string, any][]} names
+ */
+export function nameDots(P, a, b, dots, names) {
+  /** @type {{ z: Pt, dx: number, dy: number, w: number }[]} */ const set = [];
+  for (const [z, s, style] of names) {
+    const w = 4.5 * s.length + 1, free = PLACES.map(([dx, dy]) => [dx ? Math.sign(dx) * (Math.abs(dx) + w - 5) : 0, dy]).find(([dx, dy]) => [1, 0.57].every((k) => {
+      const u = k * P.u, x = u * z[0] + dx, y = u * z[1] - dy + 5;
+      return Math.abs(x) + w < u * a && Math.abs(y) + 6 < u * b && dots.every(([q, r]) => Math.hypot(Math.max(0, Math.abs(x - u * q[0]) - w), Math.max(0, Math.abs(y - u * q[1]) - 6)) > r) && set.every((t) => Math.abs(x - u * t.z[0] - t.dx) > w + t.w || Math.abs(y - u * t.z[1] + t.dy - 5) > 13);
+    }));
+    if (!free) continue;
+    set.push({ z, dx: free[0], dy: free[1], w }); P.text(z, s, style, free[0], free[1]);
+  }
+}
