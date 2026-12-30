@@ -149,6 +149,20 @@ const PAGES = [
     ],
   },
   {
+    // Number theory. Plane figures of js/figures/integer-planes.mjs: numbers of quadratic rings as points, buttons, a slider.
+    page: 'algebraic-number-theory.html',
+    interact: [
+      { widget: 'w-factor', drag: '#w-factor-board [data-key="z"]', by: [-22, -48] },
+      { widget: 'w-integers', keys: '#w-integers-board [data-key="z"]', press: ['ArrowUp'], verify: goalState('open') },
+      { widget: 'w-basis', keys: '#w-basis-board [data-key="w"]', press: ['ArrowDown'], verify: goalState('met') },
+      { widget: 'w-ideal', drag: '#w-ideal-board [data-key="b"]', by: [-22, 0] },
+      { widget: 'w-split', range: '#sp-p' },
+      { widget: 'w-class', click: '#pr-i [data-v="two"]', verify: goalState('open') },
+      { widget: 'w-mink', drag: '#w-mink-board [data-key="u"]', by: [22, 0] },
+      { widget: 'w-units', click: '#un-d [data-v="3"]' },
+    ],
+  },
+  {
     // Geometry. Plane and chart figures of js/figures/form-planes.mjs: dragged points, tapped triangles and squares, buttons.
     page: 'differential-forms.html',
     interact: [
