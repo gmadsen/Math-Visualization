@@ -7,12 +7,9 @@ See [`../README.md`](../README.md) for the registry contract.
 
 ## What it does
 
-Three preset buttons select among the $L_1$ halo, $L_2$ halo, and $L_4$
-tadpole librations of the Sun–Earth circular restricted three-body problem.
-An amplitude slider scales the orbit; the SVG animates a spacecraft on the
-chosen libration orbit and a readout reports the amplitude in km (so JWST's
-$\sim 10^5$-km halo amplitude becomes a tactile reference). A trailing
-`<p class="small">` carries mission-context provenance.
+The reader sets the launch speed of a spacecraft near the Sun–Earth point $L_2$ and the script integrates
+Hill's equations in the plane. Goals: lose it to deep space, make it go once around $L_2$, and (impossible to
+the nearest m/s) twice around.
 
 ## Params
 
