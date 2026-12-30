@@ -6,7 +6,7 @@ See [`../README.md`](../README.md) for the registry contract.
 
 ## What it does
 
-Bespoke widget for §2 of galois-cohomology-and-brauer: pick a square-class twist d in Q^x/(Q^x)^2, see the corresponding principal mu_2-torsor over Spec Q rendered as an etale double cover (two sheets, swapped by Galois). Shape: select + bespoke SVG bundle diagram + readout + bracketing prose. Doesn't fit any shared slug.
+The two square roots of d as a mu_2-torsor over a field K. The reader picks d and K (Q, Q(i), Q(sqrt 2), R or Q_5), predicts whether the torsor is trivial, and sees whether the two geometric points stay separate or form one closed point. Whether d is a square in K is computed, with the reason given.
 
 ## Params
 

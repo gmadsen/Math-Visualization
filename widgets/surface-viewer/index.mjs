@@ -7,7 +7,7 @@
 // Two interactions:
 //
 //   "standard" — header + single `.row` of mixed selects/sliders + SVG host
-//                + readout. Used by w-defect, w-geo, w-gb, w-poly, w-hol on
+//                + readout. Used by w-defect, w-geo, w-gb, w-hol on
 //                differential-geometry.
 //
 //   "bare"     — opaque `bodyMarkup` artifact (full widget inner HTML as a
