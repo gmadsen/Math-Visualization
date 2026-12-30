@@ -188,6 +188,13 @@
   .widget[data-figure="sparse-charts"][data-mode="phase"][data-figure-state="live"] .mv-board { aspect-ratio: 100 / 80; }
   .widget[data-figure="sparse-charts"][data-mode="soft"][data-figure-state="live"] .mv-board { aspect-ratio: 100 / 200; }
 }
+/* "Drop one condition" on counterexamples.html (js/figures/dropped-charts.mjs, dropped-region.mjs). */
+.widget[data-figure^="dropped-"] .mv-teach { flex: 1 1 100%; min-width: 0; }
+.widget[data-figure="dropped-charts"] .mv-board { max-width: 640px; aspect-ratio: 640 / 400; }
+.widget[data-figure="dropped-charts"][data-figure-state="live"] .mv-board { cursor: default !important; touch-action: pan-y !important; }
+@media (max-width: 560px) {
+  .widget[data-figure="dropped-charts"] .mv-board { aspect-ratio: 100 / 85; }
+}
 /* The fluid dynamics page (js/figures/fluid-charts.mjs). */
 .widget[data-figure="fluid-charts"] .mv-board { max-width: 640px; aspect-ratio: 640 / 360; }
 .widget[data-figure="fluid-charts"]:is([data-mode="loop"], [data-mode="pair"]) .mv-board { max-width: 440px; aspect-ratio: 1; }

@@ -1307,6 +1307,23 @@ const META_PAGES = [
     check: pathwayCheck,
   },
   {
+    // "Drop one condition": a guess before the first figure, then a goal met in each, by keyboard, by mouse and by slider.
+    page: 'counterexamples.html',
+    check: async (page) => {
+      await page.locator('#w-drop-slope-ask .mv-choice').nth(2).click();
+      await page.locator('#w-drop-slope-ask .mv-commit-reveal').click();
+      assert((await page.locator('#w-drop-slope-ask').innerText()).includes('Your prediction holds'), 'the first guess was not marked');
+      const met = async (id, what) => assert((await page.locator(`#${id}-teach`).innerText()).includes('Done.'), `${what} did not meet goal 1`);
+      await page.locator('#w-drop-slope-board [data-mark="a"]').focus();
+      for (let i = 0; i < 10; i++) await page.keyboard.press('ArrowLeft');
+      await met('w-drop-slope', 'a corner between a and b');
+      for (const k of [5, 7, 10, 11, 12]) await page.locator(`#w-drop-region [data-cell="${k}"]`).click();
+      await met('w-drop-region', 'a ring round the pole');
+      await page.locator('#w-drop-limit-k').fill('1');
+      await met('w-drop-limit', 'the height n');
+    },
+  },
+  {
     page: 'search.html',
     check: async (page) => {
       await page.locator('#q').click();
@@ -1530,6 +1547,7 @@ const PHONE_PAGES = [
   { page: 'proof-theory.html', phone: true, check: phoneWidthCheck },
   { page: 'transcendence.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-rate', 'm']], 'w-rate') },
   { page: 'descriptive-set-theory.html', phone: true, check: phoneWidthCheck },
+  { page: 'counterexamples.html', phone: true, meta: true, katex: true, check: (page) => phoneDragCheck(page, 'mark', [['w-drop-slope', 'a']], 'w-drop-slope') },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.
   { page: 'complex-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['w-mobius-drag-board', 'w-contour-board']) },
