@@ -112,11 +112,11 @@
       "hard": [
         {
           "type": "numeric",
-          "q": "Start with the principal branch of $\\log z$ at $z_0=1$. Continue along the path $\\gamma(t)=e^{-4\\pi i t}$ for $t\\in[0,1]$ (two full clockwise loops). What is $\\operatorname{Im}(\\log 1)$ after traversal?",
+          "q": "Start with the principal branch of $\\log z$ at $z_0=1$. Continue along the path $\\gamma(t)=e^{-4\\pi i t}$ for $t\\in[0,1]$ (two full clockwise loops). The value at the end of the path is $\\log 1=k\\pi i$. What is $k$?",
           "answer": -4,
           "tol": 0.000001,
           "hint": "Each full clockwise loop subtracts $2\\pi i$ from the log.",
-          "explain": "Each clockwise loop contributes $-2\\pi i$ to the imaginary part. Two loops: $\\operatorname{Im} = 0 + 2\\times(-2\\pi)/\\pi = -4$ when expressed as imaginary part divided by $\\pi$... wait — the answer is the imaginary part itself: $0-4\\pi$. But dividing by $\\pi$: $-4$. The question asks for the raw $\\operatorname{Im}$, which equals $-4\\pi$. Enter $-4\\pi / \\pi = $ $-4$."
+          "explain": "Along the path the continued logarithm is $\\log\\gamma(t)=-4\\pi i t$, since this is continuous and equals $0$ at $t=0$. At $t=1$ it is $-4\\pi i$, so $k=-4$. Each clockwise loop contributes $-2\\pi i$."
         },
         {
           "type": "mcq",
@@ -268,12 +268,12 @@
           "explain": "Schwarz reflection gives $\\tilde f(z)=\\overline{f(\\bar z)}$ on $D^-$, and $\\tilde f = f$ on the real segment. The resulting extension is holomorphic on all of $D$. By the identity theorem, $\\tilde f$ vanishes on the accumulation sequence $\\{i/k\\}\\cup\\{-i/k\\}$ accumulating at $0\\in D$, forcing $\\tilde f\\equiv 0$ on the connected disk $D$."
         },
         {
-          "type": "numeric",
-          "q": "Schwarz reflection across a circle: $f$ maps the upper half of the disk $|z|<1$ holomorphically with $f$ real on $|z|=1\\cap\\{\\operatorname{Im}z>0\\}$. The reflection across the unit circle sends $z\\mapsto 1/\\bar z$. If $f(e^{i\\pi/4})=5$, what is $\\tilde f(2e^{-i\\pi/4})$?",
-          "answer": 5,
+          "type": "complex",
+          "q": "Let $f$ be holomorphic on the upper half of the disk $|z|<1$, continuous up to the arc $\\{|z|=1,\\ \\operatorname{Im}z>0\\}$, and real on that arc. Schwarz reflection extends $f$ across the arc to a function $\\tilde f$. If $f(\\tfrac12 e^{i\\pi/4})=3+2i$, what is $\\tilde f(2e^{i\\pi/4})$?",
+          "answer": [3, -2],
           "tol": 0.000001,
-          "hint": "The reflection is through the unit circle: $z \\mapsto 1/\\bar{z}$.",
-          "explain": "The point $2e^{-i\\pi/4}$ is the reflection of $e^{i\\pi/4}$ through the unit circle via $z\\mapsto 1/\\bar z$: $1/\\overline{e^{i\\pi/4}}=1/e^{-i\\pi/4}=e^{i\\pi/4}$... so the reflected point is $r^{-1}e^{i\\theta}$ when $z=re^{-i\\theta}$. For $z=2e^{-i\\pi/4}$, the reflection is $(1/2)e^{i\\pi/4}$, not $e^{i\\pi/4}$. Correction: the formula for reflection of $z$ across the unit circle is $1/\\bar z$; so the preimage of $2e^{-i\\pi/4}$ under this reflection is $1/\\overline{2e^{-i\\pi/4}}=1/(2e^{i\\pi/4})=(1/2)e^{-i\\pi/4}$. The value $f((1/2)e^{-i\\pi/4})$ is not specified. This question requires $f(e^{i\\pi/4})=5$ on the circle boundary; the reflection of that boundary point $(1)e^{i\\pi/4}$ is itself. The reflected extension satisfies $\\tilde f(1/\\bar z)=\\overline{f(z)}$; on the real boundary $f$ is real so $\\tilde f=f=5$ at that boundary point. The answer is $5$."
+          "hint": "Reflection in the unit circle sends $z$ to $1/\\bar z$. The value is conjugated too, as in reflection across the real axis.",
+          "explain": "The extension outside the disk is $\\tilde f(z)=\\overline{f(1/\\bar z)}$. It is holomorphic, and it agrees with $f$ on the arc, because there $1/\\bar z=z$ and $f$ is real. For $z=2e^{i\\pi/4}$, $1/\\bar z=1/(2e^{-i\\pi/4})=\\tfrac12e^{i\\pi/4}$. So $\\tilde f(2e^{i\\pi/4})=\\overline{3+2i}=3-2i$."
         },
         {
           "type": "mcq",

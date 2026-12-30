@@ -32,12 +32,6 @@ const PROOFS = new Set(['spot-the-error', 'proof-completion']);
 const KNOWN = new Map([
   // The answer key itself looks wrong, so the text waits for that fix.
   ['differential-forms/exterior-derivative/hard/1/explain', 'key and explanation disagree'],
-  // Banks being reworked in other pull requests when this check was written.
-  ['smooth-manifolds/vector-field-flows/hard/0/explain', 'page rework'],
-  ['smooth-manifolds/lie-bracket-fields/questions/2/explain', 'page rework'],
-  ['smooth-manifolds/partition-of-unity/questions/1/hint', 'page rework'],
-  ['smooth-manifolds/orientation/questions/0/hint', 'page rework'],
-  ['smooth-manifolds/orientation/hard/2/explain', 'page rework'],
 ]);
 
 const MATH = /\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\$[^$]*\$/g;
