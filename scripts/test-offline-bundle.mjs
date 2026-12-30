@@ -225,7 +225,7 @@ if (extractOk) {
       if (!mustExist.includes(m[1])) mustExist.push(m[1]);
     }
   }
-  for (const rel of ['concepts/bundle.js', 'quizzes/category-theory.js', 'js/progress.js', 'js/quiz.js']) {
+  for (const rel of ['concepts/pages/category-theory.js', 'quizzes/category-theory.js', 'js/progress.js', 'js/quiz.js']) {
     if (!mustExist.includes(rel)) fail(`${TOPIC_PAGE} no longer loads ${rel}; update this test`);
   }
   for (const rel of mustExist) {

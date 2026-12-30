@@ -5,7 +5,7 @@
 // Why, parse errors: the pages typeset with throwOnError:false, so an
 // undefined command (`\dddot`, an undeclared page macro) shows as its name in
 // red inside the formula, not as the `.katex-error` badge the browser test
-// counts. Quiz strings are checked with no macros, as js/quiz.js renders them.
+// counts. Quiz strings are checked with their page's macros, as js/quiz.js renders them.
 //
 // Why, arity: Firefox (the reader's browser) rejects what Chromium tolerates. A
 // KaTeX bug writes an operator name that is the whole of a subscript,

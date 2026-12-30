@@ -1,5 +1,5 @@
 // ABOUTME: Finds theme-insensitive colour literals in a CSS string: hex / rgb() / hsl() / named colours used for text,
-// ABOUTME: backgrounds, borders or SVG paint outside a token block. Used by color-vars.mjs --gate (rebuild step).
+// ABOUTME: backgrounds, borders or SVG paint outside a token block; and copies of the dark palette in widget code. For color-vars.mjs --gate.
 //
 // A literal there renders the same in the dark, light and high-contrast
 // themes, which is how white headings ended up on the light theme's paper.
@@ -89,4 +89,31 @@ function isScrim(property, literal) {
   if (!property.startsWith('background')) return false;
   const m = literal.match(/^rgba\(\s*0\s*,\s*0\s*,\s*0\s*,\s*([\d.]+)\s*\)$/i);
   return !!m && parseFloat(m[1]) >= 0.3;
+}
+
+/**
+ * Copies of the dark palette's own values in widget markup or script `source`:
+ * a palette hex, or an rgb()/rgba() of the same colour (`rgba(255,216,102,0.18)`,
+ * a template literal's alpha included). Each has an exact token form, and
+ * written out it keeps the dark theme's luminous accent on the light theme's
+ * paper, where washes and hairlines disappear. Other literals (heatmap ramps,
+ * outlines in black) are not flagged: whether they are wrong depends on what
+ * they paint. `palette` maps token name to dark hex. Comments are ignored.
+ * Returns [{ literal, token, offset }].
+ */
+export function paletteCopies(source, palette) {
+  const masked = source
+    .replace(/\/\*[\s\S]*?\*\//g, blank)
+    .replace(/(^|[^:"'`])\/\/[^\n]*/g, (m, lead) => lead + blank(m.slice(lead.length)));
+  const byRgb = new Map(Object.entries(palette).map(([token, hex]) => {
+    const n = parseInt(hex.slice(1), 16);
+    return [`${n >> 16},${(n >> 8) & 255},${n & 255}`, token];
+  }));
+  const byHex = new Map(Object.entries(palette).map(([token, hex]) => [hex.toLowerCase(), token]));
+  const hits = [];
+  for (const m of masked.matchAll(/(?<![&\w])#[0-9a-fA-F]{6}(?![-\w])|\brgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(?:,[^)`]*)?\)/g)) {
+    const token = m[1] === undefined ? byHex.get(m[0].toLowerCase()) : byRgb.get(`${m[1]},${m[2]},${m[3]}`);
+    if (token) hits.push({ literal: m[0], token, offset: m.index });
+  }
+  return hits;
 }

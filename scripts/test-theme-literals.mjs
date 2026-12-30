@@ -2,7 +2,7 @@
 // ABOUTME: Unit test for scripts/lib/theme-literals.mjs, the static gate against theme-insensitive colour literals
 // ABOUTME: in CSS: what it flags (paint properties) and what it deliberately allows (token blocks, shadows, print, scrims).
 
-import { themeLiterals } from './lib/theme-literals.mjs';
+import { paletteCopies, themeLiterals } from './lib/theme-literals.mjs';
 
 let failures = 0;
 function check(name, css, expected) {
@@ -35,6 +35,20 @@ check('faint black wash is theme-sensitive', '.foot{background:rgba(0,0,0,0.22)}
 check('var() fallback literal is flagged (dead or wrong)', 'a{color:var(--mute,#8c9aa6)}', ['color:#8c9aa6']);
 check('comments ignored', '/* color:#fff */ a{color:var(--ink)}', []);
 check('hex inside url() is not a colour', '.a{background:url(#grad)}', []);
+
+const PALETTE = { '--yellow': '#ffd866', '--line': '#2a3242' };
+function checkCopies(name, source, expected) {
+  const got = paletteCopies(source, PALETTE).map((h) => `${h.literal}=${h.token}`);
+  if (JSON.stringify(got) !== JSON.stringify(expected)) {
+    failures++;
+    console.error(`FAIL ${name}\n  expected ${JSON.stringify(expected)}\n  got      ${JSON.stringify(got)}`);
+  }
+}
+checkCopies('palette hex in a widget script', "SVG('line',{stroke:'#2A3242'})", ['#2A3242=--line']);
+checkCopies('rgba of a palette colour', "fill:'rgba(255, 216, 102, 0.18)'", ['rgba(255, 216, 102, 0.18)=--yellow']);
+checkCopies('rgba with a computed alpha', 'fill=`rgba(255,216,102,${a})`', ['rgba(255,216,102,${a})=--yellow']);
+checkCopies('tokens, other literals and comments pass',
+  "// was #ffd866\nfill:'color-mix(in srgb, var(--yellow) 18%, transparent)',stroke:'#111',c:'rgb(60,40,120)' /* #2a3242 */", []);
 
 if (failures) {
   console.error(`test-theme-literals: ${failures} failure(s)`);
