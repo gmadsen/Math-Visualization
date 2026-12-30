@@ -1,0 +1,115 @@
+{
+  "topic": "linear-algebra",
+  "title": "Linear algebra",
+  "page": "linear-algebra.html",
+  "concepts": [
+    {
+      "id": "lin-maps",
+      "title": "Linear maps and matrices",
+      "anchor": "maps",
+      "prereqs": [],
+      "blurb": "A linear map is determined by the images of a basis, which can be chosen freely; written as columns they are its matrix, and composing maps multiplies matrices.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "lin-kernel-rank",
+      "title": "Kernel, image and rank",
+      "anchor": "kernel",
+      "prereqs": [
+        "lin-maps"
+      ],
+      "blurb": "Points with the same image differ by an element of the kernel, and $\\dim\\ker T+\\operatorname{rank}T=\\dim V$; row reduction finds both.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "lin-determinant",
+      "title": "The determinant",
+      "anchor": "det",
+      "prereqs": [
+        "lin-kernel-rank"
+      ],
+      "blurb": "The signed factor by which a linear map scales volume: the one alternating multilinear function of the columns that is $1$ on the identity. It is multiplicative, and non-zero exactly when the map is invertible.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "lin-change-of-basis",
+      "title": "Change of basis and similarity",
+      "anchor": "basis",
+      "prereqs": [
+        "lin-determinant"
+      ],
+      "blurb": "Coordinates and matrices depend on a basis: $[v]_B=P^{-1}v$ and $[S]_B=P^{-1}SP$. Determinant, trace and rank do not depend on it.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "lin-eigenvectors",
+      "title": "Eigenvalues and eigenvectors",
+      "anchor": "eigen",
+      "prereqs": [
+        "lin-change-of-basis"
+      ],
+      "blurb": "The lines a linear map sends into themselves, found from the roots of the characteristic polynomial $\\det(\\lambda-T)$; a basis of eigenvectors makes the matrix diagonal.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "lin-jordan-form",
+      "title": "Generalized eigenvectors and the Jordan form",
+      "anchor": "jordan",
+      "prereqs": [
+        "lin-eigenvectors"
+      ],
+      "blurb": "When eigenvectors run out, chains of generalized eigenvectors take their place. The dimensions of $\\ker(T-\\lambda)^j$ fix the block sizes, which classify matrices up to similarity over $\\mathbb{C}$.",
+      "tags": [
+        "foundation",
+        "classification"
+      ]
+    },
+    {
+      "id": "lin-projection",
+      "title": "Inner products and orthogonal projection",
+      "anchor": "projection",
+      "prereqs": [
+        "lin-kernel-rank"
+      ],
+      "blurb": "The nearest point of a subspace is the one whose difference from the vector is perpendicular to the subspace. Orthonormal bases, Gram–Schmidt and least squares follow from it.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "lin-spectral-theorem",
+      "title": "The spectral theorem for symmetric maps",
+      "anchor": "spectral",
+      "prereqs": [
+        "lin-eigenvectors",
+        "lin-projection"
+      ],
+      "blurb": "A self-adjoint map on a finite-dimensional inner product space has an orthonormal basis of eigenvectors and real eigenvalues; a symmetric matrix is a stretch along perpendicular axes.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "lin-singular-directions",
+      "title": "Singular values and directions",
+      "anchor": "singular",
+      "prereqs": [
+        "lin-spectral-theorem"
+      ],
+      "blurb": "The directions a map stretches most and least are eigenvectors of $T^*T$. In a suitable pair of orthonormal bases every linear map is a list of stretches $\\sigma_1\\ge\\sigma_2\\ge\\dots$",
+      "tags": [
+        "foundation"
+      ]
+    }
+  ]
+}
