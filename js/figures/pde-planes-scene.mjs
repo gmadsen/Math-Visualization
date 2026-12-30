@@ -42,6 +42,16 @@ export const slopes = (b, c) => { const d = b * b - c; return d < 0 ? [] : d ===
 
 const hump = (/** @type {number} */ x) => Math.max(0, 1 - Math.abs(x));
 
+/**
+ * The wave with speed 1 that starts at rest from the hump on [-1, 1), and with `far` also from the one on [3, 4).
+ * The right ends are left out: where two halves meet, only one of them counts.
+ * @param {number} x @param {number} t @param {boolean} far
+ */
+export function twoHumps(x, t, far) {
+  const f = (/** @type {number} */ s) => (s >= -1 && s < 1) || (far && s >= 3 && s < 4) ? 1 : 0;
+  return 0.5 * (f(x - t) + f(x + t));
+}
+
 export const FIGURES = {
   // u_t + c u_x = 0: the value at (x, t) is found on the initial line, x - ct.
   transport: {
@@ -177,7 +187,7 @@ export const FIGURES = {
       const W = chart(fig, 165, 78, 310, 100, [-5, 5], [-0.1, 1.2]), H = chart(fig, 165, 226, 310, 100, [-5, 5], [-0.1, 1.2]), inp = fig.control('cm-t', 1), out = fig.control('cm-t-v');
       let far = 'on'; const btn = fig.choice('cm-f', () => far, (v) => { far = v; goals.update(); draw(); }), t = () => inp.value / 4;
       inp.addEventListener('input', () => { goals.update(); draw(); });
-      const wave = (x, on) => { const f = (s) => (Math.abs(s) <= 1 ? 1 : 0) + (on && s >= 3 && s <= 4 ? 1 : 0); return 0.5 * (f(x - t()) + f(x + t())); }, heat = (x, on) => boxHeat(x, t(), -1, 1) + (on ? boxHeat(x, t(), 3, 4) : 0);
+      const wave = (x, on) => twoHumps(x, t(), on), heat = (x, on) => boxHeat(x, t(), -1, 1) + (on ? boxHeat(x, t(), 3, 4) : 0);
       const dw = () => wave(0, true) - wave(0, false), dh = () => (t() ? boxHeat(0, t(), 3, 4) : 0);
       function draw() {
         btn(); fig.clear(); out.textContent = 't = ' + num(t()); const on = far === 'on';
@@ -192,7 +202,7 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => [far, +inp.value],
         targets: [
-          { goal: 'Wave equation: find a time when the far hump has an effect at $x=0$.', setup, check: () => dw() > 0 || 'the effect is $0$ at this time.', hint: 'The hump begins at $x=3$, and the speed is $1$.', why: 'The hump needs the time $3$ to reach $x=0$. It is there from $t=3$ to $t=4$.' },
+          { goal: 'Wave equation: find a time when the far hump has an effect at $x=0$.', setup, check: () => dw() > 0 || 'the effect is $0$ at this time.', hint: 'The hump begins at $x=3$, and the speed is $1$.', why: 'The hump needs the time $3$ to reach $x=0$. It is there from $t=3$ until $t=4$, when it has passed.' },
           { goal: 'Heat equation: find a time when the effect at $x=0$ is larger than $0.01$.', setup, check: () => dh() > 0.01 || 'the effect is still smaller.', hint: 'Look at the last number.', why: 'The effect is there from the beginning, but for small $t$ it is tiny: at $t=\\tfrac14$ about $10^{-5}$. In practice heat needs some time as well.' },
           { goal: 'Heat equation: find a time $t\\gt0$ when the effect at $x=0$ is exactly $0$.', setup, impossible: true, check: () => t() ? 'the effect is not $0$.' : 'here $t=0$.', why: 'By linearity the effect is itself a solution of the heat equation, with the far hump as start. It is positive everywhere for $t\\gt0$.' },
         ],
