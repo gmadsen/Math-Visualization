@@ -53,7 +53,8 @@ export function chartScene(specs, w, h, measure = estimateSize) {
       const dots = marks.filter((m) => !m.bare).map(({ id, at, color }) => ({ id, p: at[0], color }));
       const placed = placeLabels({
         frame: { x: 0, y: 0, w, h }, lines,
-        boxes: [...charts.flatMap((c) => c.tickLabels.map((t) => t.box)), ...dots.map((d) => boxAt(d.p[0], d.p[1], 2 * RADIUS + 2, 2 * RADIUS + 2)), ...charts.map((c) => boxAt(c.plot.x + c.plot.w / 2, c.plot.y - 14, c.plot.w, 22))],
+        boxes: [...charts.flatMap((c) => c.tickLabels.map((t) => t.box)), ...charts.map((c) => boxAt(c.plot.x + c.plot.w / 2, c.plot.y - 14, c.plot.w, 22))],
+        points: dots.map((d) => boxAt(d.p[0], d.p[1], 2 * RADIUS + 2, 2 * RADIUS + 2)),
         labels: marks.map((m) => { const [lw, lh] = measure(m.text, LABEL_PX); return { id: m.id, w: lw, h: lh, candidates: m.bare === 'right' ? [[m.at[0][0] + 4 + lw / 2, m.at[0][1]]] : m.at.flatMap((p) => aroundPoint(p, m.bare ? 0 : RADIUS, lw, lh)) }; }),
       });
       const labels = marks.map((m) => ({ id: m.id, text: m.text, color: m.color, ...placed[m.id] }));

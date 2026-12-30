@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://math-vis.local/widgets/fluid-charts/schema.json",
+  "title": "fluid-charts widget params",
+  "description": "Six charts about the motion of fluids. A figure module (js/figures/fluid-charts.mjs, on JSXGraph): the build draws its static form, the module makes it live. The mathematics and the goals live in js/figures/fluid-charts-scene.mjs, not in params.",
+  "meta": {
+    "family": "figure-module",
+    "dimension": "2d",
+    "gesture": "drag",
+    "role": "exploratory"
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "widgetId",
+    "mode",
+    "title",
+    "hint"
+  ],
+  "properties": {
+    "widgetId": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+      "description": "DOM id on the outer `<div class=\"widget\">`; the other ids are derived from it (`<id>-board`, `<id>-reset`, `<id>-teach`, `<id>-out`, and one per slider or button)."
+    },
+    "mode": {
+      "enum": [
+        "lines",
+        "loop",
+        "pair",
+        "pipe",
+        "stretch",
+        "zoom"
+      ],
+      "description": "lines: streamlines, path and dye line in a flow that changes with time. loop: the circulation of a loop around vortices. pair: two vortices that carry each other. pipe: the speed of a viscous fluid in a pipe. stretch: a vortex held together by stretching. zoom: how norms change under the scaling of the equations. Each has three goals, one of them impossible."
+    },
+    "title": {
+      "type": "string",
+      "description": "Widget title (plain text; escaped)."
+    },
+    "hint": {
+      "type": "string",
+      "description": "What the reader can do with the live figure, with $…$ maths. The static form shows its own note instead."
+    }
+  }
+}

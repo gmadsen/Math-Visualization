@@ -556,9 +556,57 @@ const PAGES = [
     quiz: 'ol-regret',
   },
   {
+    // Learning theory. The figure modules js/figures/sparse-cells.mjs and sparse-charts.mjs:
+    // cells pressed by click and keyboard, dragged points, sliders, goals met and conceded.
+    page: 'compressed-sensing.html',
+    interact: [
+      { widget: 'w-weigh', click: '[data-cell="0"]' },
+      { widget: 'w-weigh', keys: '#w-weigh-board [data-cell="0"]', press: ['ArrowDown', 'Enter'] },
+      { widget: 'w-weigh', click: '.mv-target-tab >> nth=2', verify: goalState('open') },
+      { widget: 'w-weigh', click: '.mv-targets-acts .mv-linkbtn', verify: goalState('conceded') },
+      { widget: 'w-ball', range: '#w-ball-p' },
+      { widget: 'w-ball', drag: '#w-ball-board [data-mark=turn]', by: [-40, -10] },
+      { widget: 'w-kernel', click: '[data-cell="2"]' },
+      { widget: 'w-nullproof', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-nullproof', click: '.ps-ask .mv-choice >> nth=2', verify: proofStep(true, 2) },
+      { widget: 'w-frame', keys: '#w-frame-board [data-mark=c]', press: ['PageDown', 'PageDown', 'PageDown'] },
+      { widget: 'w-phase', drag: '#w-phase-board [data-mark=m]', by: [-60, 0] },
+      { widget: 'w-phase', range: '#w-phase-k' },
+      { widget: 'w-freq', click: '[data-cell="6"]' },
+      { widget: 'w-freq', click: '[data-cell="1"]', verify: goalState('met') },
+      { widget: 'w-soft', drag: '#w-soft-board [data-mark=b]', by: [-60, 0] },
+      { widget: 'w-soft', range: '#w-soft-lam' },
+    ],
+    outcomes: ['goal w-weigh#3 met', 'prediction w-nullproof#2 correct', 'goal w-freq#1 met', 'goal w-soft#1 met'],
+    quiz: 'cs-sparse',
+  },
+  {
     // Higher categories & toposes. Scrubber widget driven by its step buttons.
     page: 'elementary-topos-theory.html',
     interact: [{ widget: 'w-omega-scrub', click: 'button >> nth=2' }],
+  },
+  {
+    // Mathematical physics. The figure module js/figures/fluid-charts.mjs: dragged points, sliders, goals met and conceded.
+    page: 'fluid-dynamics.html',
+    interact: [
+      { widget: 'w-lines', drag: '#w-lines-board [data-mark=t]', by: [60, 0] },
+      { widget: 'w-lines', range: '#w-lines-A' },
+      { widget: 'w-loop', keys: '#w-loop-board [data-mark=c]', press: ['ArrowRight', 'ArrowUp'] },
+      { widget: 'w-loop', click: '.mv-target-tab >> nth=2', verify: goalState('open') },
+      { widget: 'w-loop', click: '.mv-targets-acts .mv-linkbtn', verify: goalState('conceded') },
+      { widget: 'w-kelvin', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-kelvin', click: '.ps-ask .mv-choice >> nth=0', verify: proofStep(true, 2) },
+      { widget: 'w-pair', drag: '#w-pair-board [data-mark=b]', by: [30, -40] },
+      { widget: 'w-pair', range: '#w-pair-g' },
+      { widget: 'w-pipe', keys: '#w-pipe-board [data-mark=R]', press: ['ArrowRight', 'ArrowRight'], verify: goalState('met') },
+      { widget: 'w-pipe', range: '#w-pipe-mu' },
+      { widget: 'w-stretch', drag: '#w-stretch-board [data-mark=core]', by: [40, 0] },
+      { widget: 'w-stretch', range: '#w-stretch-nu' },
+      { widget: 'w-zoom', keys: '#w-zoom-board [data-mark=p]', press: ['ArrowLeft', 'ArrowLeft', 'ArrowLeft', 'ArrowLeft'], verify: goalState('met') },
+      { widget: 'w-zoom', range: '#w-zoom-d' },
+    ],
+    outcomes: ['goal w-lines#1 met', 'goal w-loop#3 met', 'prediction w-kelvin#2 correct', 'goal w-pipe#1 met', 'goal w-zoom#1 met'],
+    quiz: 'fd-flow',
   },
   {
     // Mathematical physics. Slider-driven Kepler orbit.
@@ -585,10 +633,32 @@ const PAGES = [
     interact: [{ widget: 'w-curv-3d', drag: 'svg', by: [140, -40] }],
   },
   {
-    // Probability & statistics. Slider widget plus a quiz (mcq + numeric +
-    // multi-select).
+    // Probability theory, on the teaching patterns: a sigma-algebra built from sets, product rules,
+    // Bayes in whole people, laws, inequalities, modes of convergence, limit theorems, processes.
     page: 'probability-theory.html',
-    interact: [{ widget: 'w-bayes', range: '#b-prior' }],
+    interact: [
+      { widget: 'w-events', click: '[data-key=s14]', verify: goalState('open') },
+      { widget: 'w-events', click: '[data-key=s0]' },
+      { widget: 'w-events', click: '[data-key=s15]', verify: goalState('met') },
+      { widget: 'w-indep', click: '[data-key=B1]', verify: goalState('open') },
+      { widget: 'w-indep', click: '[data-key=B2]', verify: goalState('met') },
+      { widget: 'w-bayes', click: '#by-sens [data-v="100"]', verify: goalState('open') },
+      { widget: 'w-bayes', click: '.mv-targets-acts button >> nth=0', verify: goalState('conceded') },
+      { widget: 'w-cdf', range: '#cd-u' },
+      { widget: 'w-dist', range: '#di-n' },
+      { widget: 'w-scale', click: '[data-key=p3]', verify: goalState('open') },
+      { widget: 'w-uncor', click: '[data-key="g0,0"]', verify: goalState('open') },
+      { widget: 'w-mgf', range: '#cf-t' },
+      { widget: 'w-prob-conv', click: '#cm-at [data-v=walk]', verify: goalState('open') },
+      { widget: 'w-prob-conv', click: '#cm-w [data-v="1"]', verify: goalState('met') },
+      { widget: 'w-lln', click: '#ll-n [data-v="1024"]', verify: goalState('met') },
+      { widget: 'w-clt', click: '#ct-n [data-v="256"]', verify: goalState('met') },
+      { widget: 'w-markov', click: '#mk-b [data-v="0.75"]', verify: goalState('open') },
+      { widget: 'w-markov', click: '#mk-a [data-v="0.25"]', verify: goalState('met') },
+      { widget: 'w-prob-martingale', click: '[data-key="n1,1"]', verify: goalState('met') },
+      { widget: 'w-bm', click: '#bm-n [data-v="1024"]', verify: goalState('open') },
+      { widget: 'w-bm', click: '#bm-s [data-v=half]', verify: goalState('met') },
+    ],
     quiz: 'sample-spaces-events',
   },
   {
@@ -1394,6 +1464,8 @@ const PHONE_PAGES = [
   { page: 'feedback-control.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-poles', 'p1'], ['w-gains', 'K'], ['w-reach', 'B'], ['w-hidden', 'b']], 'w-poles') },
   { page: 'percolation.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-crossing', 'p']], 'w-crossing') },
   { page: 'online-learning.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-game', 'p']], 'w-game') },
+  { page: 'compressed-sensing.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-ball', 'turn'], ['w-frame', 'a'], ['w-soft', 'b']], 'w-ball') },
+  { page: 'fluid-dynamics.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-loop', 'c'], ['w-pair', 'b']], 'w-pair') },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.
   { page: 'complex-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['mobdrag-svg', 'ct-svg']) },
