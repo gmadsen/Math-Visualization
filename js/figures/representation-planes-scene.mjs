@@ -201,9 +201,9 @@ export const FIGURES = {
     desc: 'A class function on the group of permutations of three letters: three movable values, on the identity, the transpositions and the 3-cycles. Beside it, its products with the three irreducible characters.',
     draw(fig) {
       const U = 23, K = chart(fig, 145, 130, 240, 230, [0.3, 3.7], [-3.5, 6.5]); let f = [1, 2, 1];
-      const change = () => { goals.update(); draw(); }, parts = () => partsS3(f), norm = () => (f[0] ** 2 + 3 * f[1] ** 2 + 2 * f[2] ** 2) / 6, real = () => parts().every((m) => m >= -1e-9 && zero(m - Math.round(m))) && f[0] > 0;
+      const change = () => { goals.update(); draw(); }, parts = () => partsS3(f), norm = () => (f[0] ** 2 + 3 * f[1] ** 2 + 2 * f[2] ** 2) / 6, real = () => parts().every((m) => m >= -1e-9 && zero(m - Math.round(m)));
       const third = (/** @type {number} */ x) => { const n = Math.round(6 * x), g = [6, 3, 2, 1].find((k) => n % k === 0) ?? 1; return g === 6 ? num(n / 6) : `${num(n / g)}/${6 / g}`; };
-      const show = () => { const s = parts().map((m, i) => { const n = Math.round(m); return n ? `${n === 1 ? '' : n}${['1', 'ε', 'V'][i] === '1' && n > 1 ? '·1' : ['1', 'ε', 'V'][i]}` : ''; }).filter(Boolean); return s.join(' ⊕ '); };
+      const show = () => { const s = parts().map((m, i) => { const n = Math.round(m); return n ? `${n === 1 ? '' : n}${['1', 'ε', 'V'][i] === '1' && n > 1 ? '·1' : ['1', 'ε', 'V'][i]}` : ''; }).filter(Boolean); return s.join(' ⊕ ') || 'the representation 0'; };
       function draw() {
         fig.clear(); const w = lines(fig, 310), m = parts(); K.frame([], [-3, -2, -1, 0, 1, 2, 3, 4, 5, 6]); values(K, U, f, [-3, 6], ['the value at e', 'the value at the transpositions', 'the value at the 3-cycles'], (i, x) => { f = f.map((y, j) => (j === i ? x : y)); change(); });
         ['e', '(12)', '(123)'].forEach((s, i) => K.text([i + 1, -3.5], s, { 'font-size': 13 }, 0, 18));
