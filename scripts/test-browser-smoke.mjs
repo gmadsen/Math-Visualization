@@ -611,7 +611,7 @@ const PAGES = [
       { widget: 'w-preimage', click: '[data-key="2:1"]', verify: goalState('open') },
       { widget: 'w-simple', range: '#si-a' },
       { widget: 'w-dct', click: '#sp-h [data-v="1"]', verify: goalState('met') },
-      { widget: 'w-lp-powers', click: '#pw-a [data-v="0.5"]', verify: goalState('met') },
+      { widget: 'w-lp-powers', click: '[data-set="a"][data-v="0.5"]', verify: goalState('met') },
       { widget: 'w-lp', click: '#lb-p [data-v="0.5"]', verify: goalState('open') },
       { widget: 'w-product', click: '[data-key="q0,0"]', verify: goalState('open') },
       { widget: 'w-product', click: '[data-key="q0,1"]', verify: goalState('met') },
