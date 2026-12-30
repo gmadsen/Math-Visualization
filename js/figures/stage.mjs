@@ -19,7 +19,7 @@ const T = /** @type {any} */ (Three);
  * @typedef {object} Solid
  * @property {{ id: string, points: V3[], color: string, width: number }[]} curves  width as a radius, in the figure's units
  * @property {{ id: string, corners: V3[], color: string, opacity: number }[]} faces  convex, corners in order
- * @property {{ id: string, p: V3, color: string, text?: string }[]} dots
+ * @property {{ id: string, p: V3, color: string, text?: string, r?: number }[]} dots  r: the radius, in the figure's units
  */
 
 /** Whether this browser can draw in 3D at all. */
@@ -62,8 +62,8 @@ export function startStage(host, { label, solid, view, reach, sphere = 1 }) {
   controls.enablePan = controls.enableZoom = false;
   controls.listenToKeyEvents(canvas);
   controls.keyRotateSpeed = 3;
-  // A sideways swipe turns the picture; an up-and-down one still scrolls the page.
-  canvas.style.touchAction = 'pan-y';
+  // A finger on the picture turns it whichever way it goes, and never scrolls the page.
+  canvas.style.touchAction = 'none';
 
   let w = 0, h = 0, waiting = false;
   /** @type {Solid} */ let cur;
@@ -107,7 +107,7 @@ export function startStage(host, { label, solid, view, reach, sphere = 1 }) {
       content.add(new T.Mesh(new T.TubeGeometry(path, c.points.length === 2 ? 1 : 2 * c.points.length, c.width, 8), new T.MeshBasicMaterial({ color: color(c.color) })));
     }
     for (const d of cur.dots) {
-      const m = new T.Mesh(new T.SphereGeometry(reach * 0.028, 16, 12), new T.MeshBasicMaterial({ color: color(d.color) }));
+      const m = new T.Mesh(new T.SphereGeometry(d.r ?? reach * 0.028, 16, 12), new T.MeshBasicMaterial({ color: color(d.color) }));
       m.position.copy(at(d.p));
       content.add(m);
     }
@@ -126,7 +126,7 @@ export function startStage(host, { label, solid, view, reach, sphere = 1 }) {
     const taken = [];
     const spots = cur.dots.map((d) => { const v = at(d.p).project(camera); return { d, x: ((v.x + 1) / 2) * w, y: ((1 - v.y) / 2) * h }; });
     const px = (/** @type {V3} */ p) => { const v = at(p).project(camera); return [((v.x + 1) / 2) * w, ((1 - v.y) / 2) * h]; };
-    const drawn = cur.curves.filter((c) => c.width > 0.01).flatMap((c) => (c.points.length > 2 ? c.points.map(px) : Array.from({ length: 13 }, (_, i) => px(/** @type {V3} */ (c.points[0].map((v, k) => v + (i / 12) * (c.points[1][k] - v)))))));
+    const drawn = cur.curves.filter((c) => c.width > 0.01 && c.points.length > 1).flatMap((c) => (c.points.length > 2 ? c.points.map(px) : Array.from({ length: 13 }, (_, i) => px(/** @type {V3} */ (c.points[0].map((v, k) => v + (i / 12) * (c.points[1][k] - v)))))));
     for (const { d, x, y } of spots) {
       const el = /** @type {HTMLElement | null} */ (names.querySelector(`[data-dot="${d.id}"]`));
       if (!el) continue;

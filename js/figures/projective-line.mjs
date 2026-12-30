@@ -56,6 +56,11 @@ export const bracket = (p, q) => sub(mul(p[0], q[1]), mul(p[1], q[0]));
 /** Chordal distance, in [0, 1]. @param {P1} p @param {P1} q */
 export const distance = (p, q) => abs(bracket(p, q));
 
+/** The point on the unit sphere, [x, y, height]: 0 at the bottom, infinity at the top, |z| = 1 on the equator. @param {P1} p @returns {[number, number, number]} */
+export function onSphere([X, Y]) {
+  const a = X[0] ** 2 + X[1] ** 2, b = Y[0] ** 2 + Y[1] ** 2, c = mul(X, conj(Y));
+  return [(2 * c[0]) / (a + b), (2 * c[1]) / (a + b), (a - b) / (a + b)];
+}
 /** The smallest distance between two points of a triple. @param {P1[]} t */
 export const separation = ([a, b, c]) => Math.min(distance(a, b), distance(a, c), distance(b, c));
 

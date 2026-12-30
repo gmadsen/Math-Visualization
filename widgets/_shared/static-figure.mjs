@@ -90,15 +90,16 @@ export function zoomControls() {
  * The widget around a figure module. `board` is the static picture (an
  * <svg>); `controls` the inner HTML of the controls row, or of each row; `readout` the
  * readout's text for the opening state. `stage` puts an empty place for a
- * picture in space (js/figures/stage.mjs) beside the board; it shows only when live.
+ * picture in space (js/figures/stage.mjs) beside the board, or with 'below' under it; it shows only when live.
  */
 export function figureWidget({ widgetId, figure, title, hint, stageHint = '', board, stage = false, controls, readout }) {
+  const place = `  <div class="mv-stage" id="${widgetId}-stage"></div>`;
   return [
     `<div class="widget" id="${widgetId}" data-figure="${figure}" data-figure-state="static">`,
     `  <div class="hd"><div class="ttl">${escapeHtml(title)}</div><div class="hint"><span class="mv-live-only">${escapeHtml(hint)}${stageHint ? `<span class="mv-solid-only"> ${escapeHtml(stageHint)}</span>` : ''}</span><span class="mv-static-only">${STATIC_NOTE}</span></div></div>`,
-    ...(stage ? ['  <div class="mv-pair">', `  <div class="mv-stage" id="${widgetId}-stage"></div>`] : []),
+    ...(stage === 'below' || !stage ? [] : ['  <div class="mv-pair">', place]),
     `  <div class="mv-board" id="${widgetId}-board">${board}</div>`,
-    ...(stage ? ['  </div>'] : []),
+    ...(stage === 'below' ? [place] : stage ? ['  </div>'] : []),
     ...[controls].flat().map((row) => `  <div class="row mv-live-only">${row}</div>`),
     `  <div class="readout" id="${widgetId}-out" aria-live="polite">${readout}</div>`,
     '</div>',

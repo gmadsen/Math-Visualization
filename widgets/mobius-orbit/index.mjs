@@ -18,6 +18,8 @@ export function renderMarkup(params) {
     figure: 'mobius-orbit',
     title: params.title,
     hint: params.hint,
+    stageHint: 'Drag the sphere to turn it; that only changes where you look from.',
+    stage: 'below',
     board: staticPanels({ id, title: params.title, desc: DESC, w: W, h: H, scene: scene(START, W, H), marks: MARKS, dotR: RADIUS, labelPx: LABEL_PX, tickPx: TICK_PX }),
     controls: [
       `<span class="mv-field"><label for="${id}-map">map</label><select id="${id}-map">${Object.entries(MAPS).map(([k, o]) => `<option value="${k}"${k === START.map ? ' selected' : ''}>${escapeHtml(o.label)}</option>`).join('')}</select></span>`
@@ -25,7 +27,8 @@ export function renderMarkup(params) {
         + `<button type="button" id="${id}-check" disabled>Check my guess</button><button type="button" id="${id}-show">Just show me</button>`,
       `<button type="button" id="${id}-step" disabled>Step</button><button type="button" id="${id}-back" disabled>Back</button><button type="button" id="${id}-play" disabled>Play</button><button type="button" id="${id}-reset">Reset</button>`
         + `<button type="button" id="${id}-move">Move $P$ to $-1$ and $Q$ to $1$</button>`
-        + `<span class="mv-field"><input type="checkbox" id="${id}-cloud"><label for="${id}-cloud">60 more points</label></span>`,
+        + `<span class="mv-field"><input type="checkbox" id="${id}-cloud"><label for="${id}-cloud">60 more points</label></span>`
+        + `<span class="mv-field mv-solid-only">sphere <button type="button" id="${id}-above">from above</button><button type="button" id="${id}-home">as at first</button></span>`,
     ],
     readout: escapeHtml(readoutTeX(START)),
   });
