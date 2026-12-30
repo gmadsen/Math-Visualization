@@ -50,11 +50,11 @@ const TABLE = [
   [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 4, 7, 11, 19, 30, 47, 73, 111, 165, 242, 349, 496, 695, 960, 1308, 1759, 2336, 3062, 3965, 5072, 6413, 8013, 9899, 12090, 14603, 17445, 20618, 24111, 27904, 31967, 36261, 40736, 45336, 50000],
 ];
 export const MAX_N = TABLE.length;
-/** The probability of the crossing at a p on the 0.01 grid. For p above 1/2 the dual crossing has the probability of 1 − p. @param {number} n @param {number} p */
+/** The probability of the crossing at a p on the 0.01 grid. An entry 0 of the table is a chance that rounds to 0, so it stays above 0 here. For p above 1/2 the dual crossing has the probability of 1 − p. @param {number} n @param {number} p */
 export function crossing(n, p) {
   const k = Math.round(100 * p);
   if (k <= 0) return 0;
-  return k <= 50 ? TABLE[n - 1][k - 1] / 1e5 : 1 - crossing(n, (100 - k) / 100);
+  return k <= 50 ? Math.max(TABLE[n - 1][k - 1], 0.1) / 1e5 : 1 - crossing(n, (100 - k) / 100);
 }
 
 // ---------------------------------------------------------------------------
@@ -113,7 +113,7 @@ export const GOALS = {
     {
       goal: 'Find a $p$ at which the bound grows, but the true mean number of paths still tends to $0$.',
       check: ({ p }) => (3 * p <= 1 ? 'the bound does not grow.' : p < PATHS_DIE ? true : 'the mean number of paths grows too.'),
-      why: 'Not every choice of three avoids the points already used. The true number of paths grows like $\\mu^n$ with $\\mu\\approx2.638$, so the mean tends to $0$ for $p<1/\\mu\\approx0.379$.',
+      why: 'Not every choice of three avoids the points already used. The true number of paths grows like $\\mu^n$ with $\\mu\\approx2.638$, so the mean tends to $0$ for $p<1/\\mu\\approx0.379$. Close to $0.379$ the mean first grows, and falls only for larger $n$ than the figure shows.',
       hint: 'Go a little above $\\frac13$ and compare the two curves for large $n$.',
     },
     {
@@ -150,7 +150,7 @@ export const GOALS = {
     {
       goal: 'Keep $p\\ge0.4$. Make a crossing less likely than $\\frac18$.',
       check: ({ p, n }) => (p < 0.4 ? '$p$ is less than $0.4$.' : crossing(n, p) < 0.125 ? true : `the chance is ${chance(crossing(n, p))}.`),
-      why: 'Below $\\frac12$ a larger box is harder to cross. In the limit the chance is $0$, for every $p\\lt \\frac12$.',
+      why: 'In the figure, below $\\frac12$ a larger box is harder to cross. In the limit the chance is $0$, for every $p\\lt \\frac12$.',
       hint: 'You may change the size of the box.',
     },
     {
@@ -220,6 +220,8 @@ export function scene(mode, s, w, h, { measure = estimateSize } = {}) {
     // From q = 0 to the curve, to the diagonal, and so on: q after 1, 2, … levels.
     const web = /** @type {V[]} */ ([[0, 0]]);
     for (let q = 0, i = 0; i < 60; i++) { const y = f(q); web.push([q, y], [y, y]); q = y; }
+    // Near p = 1/2 the steps get tiny before they get there: the rest of them lie along the diagonal.
+    web.push([dies(s.p), dies(s.p)]);
     curve('web', 0, web, 'stroke:var(--blue);stroke-width:1.5', false);
     curve('theta', 1, range(100).map((p) => [p, theta(p)]), `stroke:var(--green);${CURVE}`);
     all.push({ id: 'q', text: 'q', p: px(0, [dies(s.p), dies(s.p)]), color: 'blue' }, { id: 'p', text: 'p', p: px(1, [s.p, theta(s.p)]), color: 'yellow' });

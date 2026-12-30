@@ -45,6 +45,8 @@ test('the crossing table agrees with the transfer matrix', () => {
   };
   for (let n = 1; n <= MAX_N; n++) for (const p of n < 7 ? [0.05, 0.3, 0.4, 0.5, 0.77] : [0.4, 0.5]) near(crossing(n, p), chanceOf(n, p), 6e-6, `n=${n} p=${p}`);
   for (let n = 1; n <= MAX_N; n++) { near(crossing(n, 0.5), 0.5); for (let k = 1; k <= 100; k++) assert.ok(crossing(n, k / 100) >= crossing(n, (k - 1) / 100)); }
+  // A chance that the table rounds to 0 or 1 is not one: every pattern has positive probability.
+  for (let n = 1; n <= MAX_N; n++) for (let k = 1; k < 100; k++) { const c = crossing(n, k / 100); assert.ok(c > 0 && c < 1 && !/\$[01]\$/.test(chance(c)), `n=${n} k=${k}`); }
 });
 
 test('each possible goal is met by some state the reader can reach, and no impossible one is', () => {
