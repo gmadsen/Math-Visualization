@@ -245,7 +245,7 @@ export const GOALS = {
     {
       goal: 'Give $G$ an option of value $4$, and put at least $2$ coins beside it so that the player to move loses.',
       check: (s) => (!s.E[4] ? 'there is no option of value $4$.' : s.H < 2 ? 'the heap has fewer than $2$ coins.' : mex(s.E) === s.H || 'the player to move wins.'),
-      why: 'A move to the option of value $4$ does not help: the other player moves from there to a position whose value is the size of the heap.',
+      why: 'A move to the option of value $4$ does not help. The other player makes the two values equal again, by a move in $G$ or in the heap.',
       hint: 'When does $G$ balance a heap?',
     },
     {
