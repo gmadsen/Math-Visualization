@@ -42,7 +42,7 @@
             "a quasi-isomorphism must preserve the underlying modules"
           ],
           "answer": 0,
-          "explain": "Over a general ring a quasi-isomorphism is invertible only after formally inverting quasi-isos to form the derived category; it need not be a homotopy equivalence (these coincide for bounded complexes of projectives).",
+          "explain": "Over a general ring a quasi-isomorphism need not be invertible until one formally inverts quasi-isos to form the derived category; it need not be a homotopy equivalence (these coincide for bounded complexes of projectives).",
           "hint": "Why must one localize to build the derived category?"
         },
         {
@@ -50,7 +50,7 @@
           "q": "Let $C_\\bullet$ be the chain complex $0\\to\\mathbb{Z}\\xrightarrow{\\cdot 3}\\mathbb{Z}\\to 0$ concentrated in degrees $1$ and $0$. Compute $|H_0(C_\\bullet)|$ (the order of $H_0$).",
           "answer": 3,
           "tol": 0.000001,
-          "explain": "$H_0=\\ker(C_{-1}\\to C_{-2})/\\operatorname{im}(\\partial_1)=\\mathbb{Z}/3\\mathbb{Z}$, which has order $3$."
+          "explain": "$H_0=\\ker(C_0\\to C_{-1})/\\operatorname{im}(\\partial_1)=\\mathbb{Z}/3\\mathbb{Z}$, which has order $3$."
         },
         {
           "type": "mcq",
@@ -84,7 +84,7 @@
             2
           ],
           "hint": "Short exactness needs $f$ injective, $g$ surjective, AND $\\operatorname{im}f=\\ker g$. Just $g\\circ f=0$ gives only the inclusion $\\operatorname{im}f\\subseteq\\ker g$.",
-          "explain": "Short exactness asserts $f$ injective, $g$ surjective, and $\\operatorname{im}f=\\ker g$ — equivalently, $f$ identifies $A$ with $\\ker g$ and $g$ induces $B/f(A)\\cong C$. (1) is false: $g\\circ f=0$ gives only $\\operatorname{im}f\\subseteq\\ker g$, missing the reverse inclusion. (3) is too weak. (4) describes a (very) special split case. So (0) and (2) are correct."
+          "explain": "Short exactness asserts $f$ injective, $g$ surjective, and $\\operatorname{im}f=\\ker g$ — equivalently, $f$ identifies $A$ with $\\ker g$ and $g$ induces $B/f(A)\\cong C$. The condition $g\\circ f=0$ gives only $\\operatorname{im}f\\subseteq\\ker g$, so it is not enough, alone or with $f$ injective and $g$ surjective. If $f$ and $g$ are both isomorphisms, exactness forces all three groups to be $0$."
         },
         {
           "type": "mcq",
@@ -96,7 +96,7 @@
             "exact only over $\\mathbb{Q}$"
           ],
           "answer": 2,
-          "explain": "$\\operatorname{im}(\\cdot n)=n\\mathbb{Z}=\\ker(\\text{mod }n)$, so it is short exact. A splitting would require a homomorphism $\\mathbb{Z}/n\\to\\mathbb{Z}$, and there is none for $n\\ge 2$ (any image is torsion-free). So it splits iff $n=1$, where the sequence is trivial."
+          "explain": "$\\operatorname{im}(\\cdot n)=n\\mathbb{Z}=\\ker(\\text{mod }n)$, so it is short exact. A splitting would require a non-zero homomorphism $\\mathbb{Z}/n\\to\\mathbb{Z}$, and there is none for $n\\ge 2$ (any image is torsion-free). So it splits iff $n=1$, where the sequence is trivial."
         },
         {
           "type": "numeric",
@@ -117,14 +117,14 @@
             "$0\\to 0\\to\\mathbb{Z}/3\\to\\mathbb{Z}/3\\to 0$"
           ],
           "answer": 1,
-          "explain": "$0\\to\\mathbb{Z}\\xrightarrow{\\cdot 2}\\mathbb{Z}\\to\\mathbb{Z}/2\\to 0$ is short exact but does not split: a splitting would require a homomorphism $\\mathbb{Z}/2\\to\\mathbb{Z}$, which is impossible since $\\mathbb{Z}$ is torsion-free."
+          "explain": "$0\\to\\mathbb{Z}\\xrightarrow{\\cdot 2}\\mathbb{Z}\\to\\mathbb{Z}/2\\to 0$ is short exact but does not split: a splitting would require a non-zero homomorphism $\\mathbb{Z}/2\\to\\mathbb{Z}$, which is impossible since $\\mathbb{Z}$ is torsion-free."
         },
         {
           "type": "numeric",
-          "q": "In the long exact sequence arising from $0\\to A_\\bullet\\to B_\\bullet\\to C_\\bullet\\to 0$, suppose $H_1(B)=0$, $H_1(C)=\\mathbb{Z}^2$, $H_0(A)=\\mathbb{Z}^3$, and the connecting map $\\partial:H_1(C)\\to H_0(A)$ is injective. What is $\\dim_{\\mathbb{Q}}\\operatorname{coker}(\\partial)$?",
+          "q": "In the long exact sequence arising from $0\\to A_\\bullet\\to B_\\bullet\\to C_\\bullet\\to 0$, suppose $H_1(B)=0$, $H_1(C)=\\mathbb{Z}^2$, $H_0(A)=\\mathbb{Z}^3$, and the connecting map $\\partial:H_1(C)\\to H_0(A)$ is injective. What is the rank of $\\operatorname{coker}(\\partial)$?",
           "answer": 1,
           "tol": 0.000001,
-          "explain": "$\\partial:\\mathbb{Z}^2\\hookrightarrow\\mathbb{Z}^3$ is injective (since $H_1(B)=0$ forces exactness). Its cokernel has rank $3-2=1$ over $\\mathbb{Q}$."
+          "explain": "$\\partial:\\mathbb{Z}^2\\hookrightarrow\\mathbb{Z}^3$ is injective (by exactness, since $H_1(B)=0$). Its cokernel has rank $3-2=1$."
         },
         {
           "type": "mcq",
@@ -192,12 +192,12 @@
           "q": "In the snake-lemma diagram, which is the correct order of steps to construct $\\delta(c)\\in\\operatorname{coker}\\alpha$ from $c\\in\\ker\\gamma$?",
           "choices": [
             "Apply $\\gamma$ to $c$, lift to $B'$, then apply $\\beta^{-1}$",
-            "Lift $c$ to $b\\in B$ via $j$ (exactness), apply $\\beta(b)$, note $j'(\\beta(b))=\\gamma(c)=0$, pull $\\beta(b)$ back to $A'$ via $i'$, project to $\\operatorname{coker}\\alpha$",
+            "Lift $c$ to $b\\in B$ via $p$ (surjectivity), apply $\\beta$ to get $\\beta(b)$, note $p'(\\beta(b))=\\gamma(c)=0$, pull $\\beta(b)$ back to $A'$ via $i'$, project to $\\operatorname{coker}\\alpha$",
             "Push $c$ forward via $\\gamma$, factor through $B$, then take $\\ker\\alpha$",
-            "Apply $\\alpha^{-1}$ to $c$, then compose with $j$"
+            "Apply $\\alpha^{-1}$ to $c$, then compose with $p$"
           ],
           "answer": 1,
-          "explain": "The snake recipe: (1) lift $c$ to some $b\\in B$ using surjectivity from $j$, (2) compute $\\beta(b)\\in B'$, (3) since $j'(\\beta(b))=\\gamma(j(b))=\\gamma(c)=0$, exactness gives $\\beta(b)=i'(a')$ for a unique $a'\\in A'$, (4) $\\delta(c)=[a']\\in\\operatorname{coker}\\alpha$. Another lift differs by some $i(a)$, which changes $a'$ by $\\alpha(a)$ and so does not change its class."
+          "explain": "The snake recipe: (1) lift $c$ to some $b\\in B$ using surjectivity of $p$, (2) compute $\\beta(b)\\in B'$, (3) since $p'(\\beta(b))=\\gamma(p(b))=\\gamma(c)=0$, exactness gives $\\beta(b)=i'(a')$ for a unique $a'\\in A'$, (4) $\\delta(c)=[a']\\in\\operatorname{coker}\\alpha$. Another lift differs by some $i(a)$, which changes $a'$ by $\\alpha(a)$ and so does not change its class."
         },
         {
           "type": "multi-select",
@@ -226,10 +226,10 @@
           "q": "A student is building the connecting map $\\delta:\\ker\\gamma\\to\\operatorname{coker}\\alpha$ in the snake lemma. Exactly one step contains a logical flaw — find it.",
           "steps": [
             "Pick $c\\in\\ker\\gamma\\subseteq C$.",
-            "Use surjectivity of $j\\colon B\\twoheadrightarrow C$ to lift $c$ to some $b\\in B$ with $j(b)=c$.",
-            "Compute $\\beta(b)\\in B'$; by commutativity of the diagram, $j'(\\beta(b))=\\gamma(j(b))=\\gamma(c)=0$.",
-            "By exactness at $B'$, $\\beta(b)\\in\\ker(j')=\\operatorname{im}(i')$, so $\\beta(b)=i'(a')$ for a unique $a'\\in A'$; define $\\delta(c) = a'$ as an element of $A'$ (not of $\\operatorname{coker}\\alpha$).",
-            "Independence of the lift $b$: a different lift $\\tilde b$ satisfies $b-\\tilde b\\in\\ker(j)=\\operatorname{im}(i)$, so $b-\\tilde b=i(a)$ and $\\beta(b-\\tilde b)=i'(\\alpha(a))$, i.e. the two choices of $a'$ differ by $\\alpha(a)\\in\\operatorname{im}\\alpha$."
+            "Use surjectivity of $p\\colon B\\twoheadrightarrow C$ to lift $c$ to some $b\\in B$ with $p(b)=c$.",
+            "Compute $\\beta(b)\\in B'$; by commutativity of the diagram, $p'(\\beta(b))=\\gamma(p(b))=\\gamma(c)=0$.",
+            "By exactness at $B'$, $\\beta(b)\\in\\ker(p')=\\operatorname{im}(i')$, so $\\beta(b)=i'(a')$ for a unique $a'\\in A'$; define $\\delta(c) = a'$ as an element of $A'$ (not of $\\operatorname{coker}\\alpha$).",
+            "Independence of the lift $b$: a different lift $\\tilde b$ satisfies $b-\\tilde b\\in\\ker(p)=\\operatorname{im}(i)$, so $b-\\tilde b=i(a)$ and $\\beta(b-\\tilde b)=i'(\\alpha(a))$, i.e. the two choices of $a'$ differ by $\\alpha(a)\\in\\operatorname{im}\\alpha$."
           ],
           "answer": 3,
           "hint": "Compare target spaces: $\\delta$ must land in a quotient, not in $A'$ itself.",
@@ -307,14 +307,14 @@
           "type": "mcq",
           "q": "The five lemma in an abelian category is proved by:",
           "choices": [
-            "element-free diagram chases using subobjects / generalized elements (Mitchell's embedding theorem says it suffices to verify in $\\mathsf{Ab}$)",
+            "element-free diagram chases using subobjects / generalized elements (or by the Freyd–Mitchell embedding theorem, which reduces it to modules over a ring)",
             "choosing a basis in each object",
             "Yoneda's lemma and a double limit",
             "applying Freyd–Mitchell and then quoting Zorn's lemma"
           ],
           "answer": 0,
-          "hint": "Mitchell's theorem lets you run the same chase you'd do in $\\mathsf{Ab}$.",
-          "explain": "In an abelian category one either uses element-free chases with generalized elements (morphisms out of a 'test object') or, via Freyd–Mitchell embedding, reduces to $\\mathsf{Ab}$ where ordinary element chases work."
+          "hint": "Mitchell's theorem lets you run the same chase you would do with modules.",
+          "explain": "In an abelian category one either uses element-free chases with generalized elements (morphisms out of a 'test object') or, via the Freyd–Mitchell embedding, reduces to a category of $R$-modules, where ordinary element chases work."
         }
       ]
     },
@@ -344,7 +344,7 @@
           "q": "Use the Mayer–Vietoris long exact sequence and induction to compute $\\dim_\\mathbb{Q} H_n(S^n;\\mathbb{Q})$ for $n\\ge 1$.",
           "answer": 1,
           "tol": 0.000001,
-          "explain": "Covering $S^n$ by two contractible hemispheres $U,V$ with $U\\cap V\\simeq S^{n-1}$, the MV sequence gives $H_n(S^n)\\cong H_{n-1}(S^{n-1})$ for $n\\ge 2$, and $H_1(S^1)\\cong\\mathbb{Z}$ directly. Inductively $\\dim H_n(S^n;\\mathbb{Q})=1$."
+          "explain": "Covering $S^n$ by two contractible open sets $U,V$, each slightly larger than a hemisphere, with $U\\cap V\\simeq S^{n-1}$, the MV sequence gives $H_n(S^n)\\cong H_{n-1}(S^{n-1})$ for $n\\ge 2$, and $H_1(S^1)\\cong\\mathbb{Z}$ directly. Inductively $\\dim H_n(S^n;\\mathbb{Q})=1$."
         },
         {
           "type": "mcq",
@@ -362,15 +362,15 @@
       "hard": [
         {
           "type": "mcq",
-          "q": "The Mayer–Vietoris sequence for $X=A\\cup B$ has connecting map $\\partial:H_n(A\\cup B)\\to H_{n-1}(A\\cap B)$. Which description of the connecting map is correct?",
+          "q": "The Mayer–Vietoris sequence for $X=A\\cup B$, where the interiors of $A$ and $B$ cover $X$, has connecting map $\\partial:H_n(A\\cup B)\\to H_{n-1}(A\\cap B)$. Which description of the connecting map is correct?",
           "choices": [
-            "Take a cycle $z\\in Z_n(X)$, write $z=a+b$ with $a\\in C_n(A),b\\in C_n(B)$, then $\\partial a = -\\partial b \\in Z_{n-1}(A\\cap B)$ defines the class",
+            "Represent the class by a cycle $z=a+b$ with $a\\in C_n(A),b\\in C_n(B)$, then $\\partial a = -\\partial b \\in Z_{n-1}(A\\cap B)$ defines the class",
             "Push the cycle forward through the inclusion $A\\hookrightarrow X$",
             "Apply the boundary map $\\partial_n$ of the ambient complex directly",
             "Restrict a cocycle to $A\\cap B$ and take homology"
           ],
           "answer": 0,
-          "explain": "A cycle $z$ on $X$ can be written $z=a+b$ (with chains supported in $A$ and $B$ respectively). Then $\\partial a = -\\partial b$ is a cycle in $A\\cap B$; its homology class is $\\partial[z]$. This is the snake-lemma connecting map applied to the Mayer–Vietoris short exact sequence of chain complexes."
+          "explain": "Every class on $X$ contains a cycle of the form $z=a+b$ (with chains supported in $A$ and $B$ respectively). Then $\\partial a = -\\partial b$ is a cycle in $A\\cap B$; its homology class is $\\partial[z]$. This is the snake-lemma connecting map applied to the Mayer–Vietoris short exact sequence of chain complexes."
         },
         {
           "type": "numeric",
@@ -406,7 +406,7 @@
             "$\\operatorname{Hom}(-,P)$ is exact"
           ],
           "answer": 1,
-          "hint": "The characterizations: $P$ projective $\\iff$ every surjection $M\\twoheadrightarrow P$ splits $\\iff$ $\\operatorname{Hom}(P,-)$ is exact (both left and right) $\\iff$ $P$ is a direct summand of a free…",
+          "hint": "Take a surjection from a free module onto $P$. What happens to it if $P$ is projective?",
           "explain": "The characterizations: $P$ projective $\\iff$ every surjection $M\\twoheadrightarrow P$ splits $\\iff$ $\\operatorname{Hom}(P,-)$ is exact (both left and right) $\\iff$ $P$ is a direct summand of a free module. Free is strictly stronger in general (though not over a PID)."
         },
         {
@@ -431,7 +431,7 @@
             "any free abelian group"
           ],
           "answer": 2,
-          "explain": "Over a PID, projective $\\iff$ free. $\\mathbb{Z}/2$ is not free (it has torsion), and the surjection $\\mathbb{Z}\\twoheadrightarrow\\mathbb{Z}/2$ does not split (no homomorphism $\\mathbb{Z}/2\\to\\mathbb{Z}$). Hence $\\mathbb{Z}/2$ is not projective."
+          "explain": "Over a PID, projective $\\iff$ free. $\\mathbb{Z}/2$ is not free (it has torsion), and the surjection $\\mathbb{Z}\\twoheadrightarrow\\mathbb{Z}/2$ does not split (there is no non-zero homomorphism $\\mathbb{Z}/2\\to\\mathbb{Z}$). Hence $\\mathbb{Z}/2$ is not projective."
         }
       ],
       "hard": [
@@ -486,7 +486,7 @@
         },
         {
           "type": "mcq",
-          "q": "Baer's criterion says: to verify $I$ is injective over a ring $R$, it suffices to check the extension property for:",
+          "q": "Baer's criterion says: to verify $I$ is injective over a commutative ring $R$, it suffices to check the extension property for:",
           "choices": [
             "finitely generated ideals $\\mathfrak{a}\\hookrightarrow R$ only",
             "all ideals $\\mathfrak{a}\\hookrightarrow R$ and all maps $\\mathfrak{a}\\to I$",
@@ -520,7 +520,7 @@
             "Because $\\mathbb{Z}$ has global dimension $1$."
           ],
           "answer": 0,
-          "hint": "Lift the generator of $(n)$ and see what's needed.",
+          "hint": "A map $(n)\\to I$ is given by the image $a$ of $n$. If it extends to $\\mathbb{Z}$, where can $1$ go?",
           "explain": "Baer: extension to $\\mathbb{Z}$ of a map $(n)\\to I$ sending $n\\mapsto a$ requires $x\\in I$ with $nx = a$. That is exactly divisibility of $a\\in I$ by $n$. Since every ideal of $\\mathbb{Z}$ is some $(n)$, injectivity $\\iff$ divisibility."
         },
         {
@@ -607,7 +607,7 @@
             "direct summands of injective modules"
           ],
           "answer": 1,
-          "explain": "Lazard's theorem: $M$ is flat $\\iff$ $M$ is a filtered colimit of finitely generated free modules. This is why flatness is 'locally free' in a categorical sense, and why tensor products preserve filtered colimits commute cleanly."
+          "explain": "Lazard's theorem: $M$ is flat $\\iff$ $M$ is a filtered colimit of finitely generated free modules. One direction is easy: tensor products preserve colimits and filtered colimits are exact, so a filtered colimit of free modules is flat."
         },
         {
           "type": "numeric",
@@ -725,18 +725,18 @@
           "choices": [
             "$0\\to R\\to k\\to 0$ (length $0$)",
             "$0\\to R\\xrightarrow{\\varepsilon}R\\to k\\to 0$ (length $1$)",
-            "$\\cdots\\to R\\xrightarrow{\\varepsilon}R\\xrightarrow{\\varepsilon}R\\to k\\to 0$ (infinite, $2$-periodic)",
+            "$\\cdots\\to R\\xrightarrow{\\varepsilon}R\\xrightarrow{\\varepsilon}R\\to k\\to 0$ (infinite, periodic)",
             "$0\\to R^2\\to R\\to k\\to 0$ (length $1$ with rank $2$)"
           ],
           "answer": 2,
-          "explain": "$R=k[\\varepsilon]/(\\varepsilon^2)$ has global dimension $\\infty$: $k$ has an infinite $2$-periodic free resolution $\\cdots\\xrightarrow{\\varepsilon}R\\xrightarrow{\\varepsilon}R\\to k$. Consequently $\\operatorname{Ext}^i_R(k,k)=k$ for all $i\\ge 0$ (not eventually zero). This is a typical non-regular local ring."
+          "explain": "$R=k[\\varepsilon]/(\\varepsilon^2)$ has global dimension $\\infty$: $k$ has an infinite periodic free resolution $\\cdots\\xrightarrow{\\varepsilon}R\\xrightarrow{\\varepsilon}R\\to k$. Consequently $\\operatorname{Ext}^i_R(k,k)=k$ for all $i\\ge 0$ (not eventually zero). This is a typical non-regular local ring."
         },
         {
           "type": "numeric",
           "q": "Over a PID $R$, every finitely generated module has a free resolution of length at most what?",
           "answer": 1,
           "tol": 0.000001,
-          "explain": "Over a PID, submodules of free modules are free (Smith normal form), so a finitely generated module $M$ has a resolution $0\\to R^r\\to R^s\\to M\\to 0$ of length $1$. Hence global dimension of a PID is $\\le 1$."
+          "explain": "Over a PID, submodules of finitely generated free modules are free, so a finitely generated module $M$ has a resolution $0\\to R^r\\to R^s\\to M\\to 0$ of length $1$. Hence global dimension of a PID is $\\le 1$."
         },
         {
           "type": "mcq",
@@ -803,7 +803,7 @@
             "the category of fields"
           ],
           "answer": 2,
-          "hint": "Abelianness is inherited objectwise in a sheaf setting.",
+          "hint": "For sheaves, kernels are computed section by section. What must be done to cokernels?",
           "explain": "Sheaves of abelian groups form an abelian category (kernels are taken section-wise; cokernels require sheafification). The other examples fail: in groups a subgroup that is not normal is not a kernel; Top has no zero object; fields lack zero objects / biproducts."
         },
         {
@@ -812,11 +812,11 @@
           "choices": [
             "It is the zero category.",
             "Every short exact sequence in it splits.",
-            "It has enough injectives.",
+            "It is equivalent to the category of vector spaces over some field.",
             "All its objects are isomorphic to their shifts."
           ],
           "answer": 1,
-          "explain": "In a triangulated category every monomorphism is the inclusion of a direct summand, so in an abelian one every short exact sequence splits. Vector spaces over a field are an example. $\\mathsf{Ab}$ is not, since $0\\to\\mathbb{Z}\\xrightarrow{2}\\mathbb{Z}\\to\\mathbb{Z}/2\\to 0$ does not split; $D(\\mathsf{Ab})$ is triangulated but not abelian."
+          "explain": "In a triangulated category every monomorphism is the inclusion of a direct summand, so in an abelian one every short exact sequence splits. Vector spaces over a field are an example, and so are pairs of vector spaces, which are not equivalent to the vector spaces over any field. $\\mathsf{Ab}$ is not, since $0\\to\\mathbb{Z}\\xrightarrow{2}\\mathbb{Z}\\to\\mathbb{Z}/2\\to 0$ does not split; $D(\\mathsf{Ab})$ is triangulated but not abelian."
         },
         {
           "type": "mcq",
@@ -858,11 +858,11 @@
             "the filtration on $H^\\bullet$ is trivial"
           ],
           "answer": 1,
-          "explain": "Degeneration at $E_2$ means $d_r=0$ for all $r\\ge 2$, so $E_\\infty=E_2$. The abutment $H^n$ is then the associated graded of some filtration with graded pieces $E_2^{p,n-p}$ — you still have an extension problem, but the entries are pinned down."
+          "explain": "Degeneration at $E_2$ means $d_r=0$ for all $r\\ge 2$, so $E_\\infty=E_2$. The abutment $H^n$ then has a filtration with graded pieces $E_2^{p,n-p}$ — you still have an extension problem, but the entries are pinned down."
         },
         {
           "type": "numeric",
-          "q": "Consider the double complex $C^{0,0}=C^{1,0}=C^{0,1}=C^{1,1}=\\mathbb{Z}$, with horizontal maps multiplication by $2$ and vertical maps multiplication by $3$. Taking horizontal homology first, what is the rank of $E_1^{0,0}$ as an abelian group?",
+          "q": "Consider the double complex $C^{0,0}=C^{1,0}=C^{0,1}=C^{1,1}=\\mathbb{Z}$, with horizontal maps multiplication by $2$ and vertical maps multiplication by $3$ and $-3$. Taking horizontal homology first, what is the rank of $E_1^{0,0}$ as an abelian group?",
           "answer": 0,
           "tol": 0.000001,
           "explain": "The horizontal map $\\mathbb{Z}\\xrightarrow{2}\\mathbb{Z}$ is injective, so its kernel is $0$. Thus $E_1^{0,0}=\\ker(2)=0$, which has rank $0$ (and is in fact the zero group)."
@@ -871,7 +871,7 @@
       "hard": [
         {
           "type": "mcq",
-          "q": "The Serre spectral sequence for a fibration $F\\to E\\to B$ has $E_2$-page $E_2^{p,q}=H^p(B;H^q(F))$. If $F=S^1$ and $B=S^2$, which groups are the only potentially nonzero entries on $E_2$?",
+          "q": "The Serre spectral sequence for a fibration $F\\to E\\to B$ with $B$ simply connected has $E_2$-page $E_2^{p,q}=H^p(B;H^q(F))$. If $F=S^1$ and $B=S^2$, which groups are the only potentially nonzero entries on $E_2$?",
           "choices": [
             "$E_2^{p,q}$ for $(p,q)\\in\\{(0,0),(2,0),(0,1),(2,1)\\}$",
             "$E_2^{p,q}$ for all $p,q\\ge 0$",
@@ -939,7 +939,7 @@
             "Zero — they require additional structure"
           ],
           "answer": 1,
-          "explain": "Filtering by columns first then rows, vs rows first then columns, gives two spectral sequences, both converging to the same total cohomology. The 'two ways to compute' identity drives Tor balancing, Grothendieck spectral sequence, etc."
+          "explain": "Filtering by columns gives one spectral sequence and filtering by rows gives another, both converging to the same total cohomology. The 'two ways to compute' identity drives Tor balancing, Grothendieck spectral sequence, etc."
         }
       ]
     },
@@ -968,11 +968,11 @@
             "Localization"
           ],
           "answer": 1,
-          "explain": "Take projective resolutions $P_\\bullet \\to M$ and $Q_\\bullet \\to N$, form $P_\\bullet \\otimes Q_\\bullet$, compute the total cohomology two ways."
+          "explain": "Take projective resolutions $P_\\bullet \\to M$ and $Q_\\bullet \\to N$, form $P_\\bullet \\otimes Q_\\bullet$, compute the total homology two ways."
         },
         {
           "type": "mcq",
-          "q": "Tor symmetry is a special case of which broader principle?",
+          "q": "Which principle, together with $M\\otimes_R N\\cong N\\otimes_R M$ over a commutative ring, gives the symmetry of Tor?",
           "choices": [
             "Cohomology equals homology",
             "$\\otimes_R$ is a balanced derived bifunctor",
