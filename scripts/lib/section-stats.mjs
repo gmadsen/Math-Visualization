@@ -6,14 +6,8 @@
 // `concepts/sections.json`.
 //
 // Used by:
-//   - scripts/build-concepts-bundle.mjs (Node, build-time): computes once
-//     and embeds the result in `__MVConcepts.sectionStats` so browser
-//     consumers don't need to recompute or duplicate the algorithm.
 //   - scripts/audit-starter-concepts.mjs (Node): calls directly to
 //     populate the `audits/starter-concepts.md` per-section table.
-//   - mindmap.html (browser): reads `__MVConcepts.sectionStats` instead
-//     of recomputing — that's what eliminates the previous duplicated-
-//     algorithm-with-subtle-divergence risk that was flagged in PR review.
 //
 // Input shape — keep this loose and library-friendly:
 //   topics       Object|Map  topicId → { concepts: [{ id, prereqs?: string[] }, ...] }

@@ -49,7 +49,8 @@
   var B = window.__MVConcepts;
   if (!B || !core || !window.MVProgress) {
     $('pw').innerHTML = '<p class="pw-fail">The concept data did not load, so the route cannot be drawn. ' +
-      'Rebuild it with <code>node scripts/rebuild.mjs --build-outputs</code>, or reload the page.</p>';
+      'Reload the page to try again.</p>';
+    console.error('[pathway] concepts/bundle.js did not load; build it with node scripts/rebuild.mjs --build-outputs');
     return;
   }
 
