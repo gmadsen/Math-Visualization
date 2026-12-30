@@ -1,0 +1,121 @@
+{
+  "topic": "online-learning",
+  "title": "Online Learning and Bandits",
+  "page": "online-learning.html",
+  "concepts": [
+    {
+      "id": "ol-regret",
+      "title": "Regret",
+      "anchor": "regret",
+      "prereqs": [
+        "expectation-moments"
+      ],
+      "blurb": "Regret compares your total loss with that of the best single expert, not with a rival who sees the future. Every rule without randomness can be forced to a regret of $\\frac T2$ by two experts.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "ol-experts",
+      "title": "Halving and weighted majority",
+      "anchor": "experts",
+      "prereqs": [
+        "ol-regret"
+      ],
+      "blurb": "If one of $N$ experts is always right, the halving rule errs at most $\\log_2N$ times. Halving weights in place of removing experts gives $M\\le2.41\\,(m+\\log_2N)$, where $m$ is the number of errors of the best expert.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "ol-hedge",
+      "title": "Hedge",
+      "anchor": "hedge",
+      "prereqs": [
+        "ol-experts",
+        "concentration-inequalities"
+      ],
+      "blurb": "Follow each expert with probability proportional to $e^{-\\eta\\cdot\\text{loss}}$. With the right $\\eta$ the regret is at most $\\sqrt{\\frac12T\\ln N}$ for all losses in $[0,1]$, and the order $\\sqrt T$ cannot be improved.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "ol-games",
+      "title": "The minimax theorem from regret",
+      "anchor": "games",
+      "prereqs": [
+        "ol-hedge",
+        "gt-minimax"
+      ],
+      "blurb": "If one player of a finite zero-sum game uses Hedge and the other answers in the best way, the averages of their choices come close to the value. This proves the minimax theorem.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "ol-gradient",
+      "title": "Online gradient descent",
+      "anchor": "descent",
+      "prereqs": [
+        "ol-regret",
+        "co-subgradients"
+      ],
+      "blurb": "For convex losses on a convex set of diameter $D$ with gradients at most $G$, gradient steps followed by projection have regret at most $DG\\sqrt T$, in every dimension.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "ol-bandits",
+      "title": "Bandits: explore or exploit",
+      "anchor": "bandits",
+      "prereqs": [
+        "ol-regret",
+        "concentration-inequalities"
+      ],
+      "blurb": "You see only the reward of the arm you pull. The regret is $\\sum_a\\Delta_a\\mathbb{E}N_a$. To explore for a fixed time and then commit costs of the order $n^{2/3}$ if all we know is that the gap is at most $1$.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "ol-ucb",
+      "title": "Upper confidence bounds",
+      "anchor": "ucb",
+      "prereqs": [
+        "ol-bandits"
+      ],
+      "blurb": "Pull the arm with the greatest value that is still plausible. For rewards in $[0,1]$ the regret is at most of the order $\\sum_a\\frac{\\ln n}{\\Delta_a}$, although the gaps are not known.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "ol-lower-bound",
+      "title": "The Lai–Robbins bound and Thompson sampling",
+      "anchor": "lower-bound",
+      "prereqs": [
+        "ol-ucb",
+        "it-kl-divergence"
+      ],
+      "blurb": "A rule that is good for all means must pull a worse arm at least about $\\frac{\\ln n}{\\mathrm{kl}(\\mu_a,\\mu^*)}$ times. Thompson's rule reaches this for rewards $0$ and $1$.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "ol-exp3",
+      "title": "Exp3: bandits with an opponent",
+      "anchor": "exp3",
+      "prereqs": [
+        "ol-hedge",
+        "ol-bandits"
+      ],
+      "blurb": "Divide a loss you see by the probability of seeing it. The estimate is right on average, and Hedge with these estimates has regret at most $\\sqrt{2nK\\ln K}$.",
+      "tags": [
+        "foundation"
+      ]
+    }
+  ]
+}

@@ -124,6 +124,8 @@ Learner sees the first N proof `steps` (numbered list, read-only) and picks the 
 
 `left` and `right` are the two item arrays (they may differ in semantic role); the widget renders `left` labeled `A, B, C, …` and puts a dropdown next to each `right` row asking which letter pairs with it. `answer[i]` is the index into `left` that pairs with `right[i]`. Wrong-answer feedback reports `"N of M pairs correct"` (never reveals which pair is wrong). `left` and `right` must have the same length.
 
+**Which way the answer points.** Read `answer` down the `right` column: for each `right[i]`, write the position in `left` of its partner. It is not the list of partners of `left[0]`, `left[1]`, …; that list is the inverse permutation, and for most answers it marks a correct reader wrong. In the example below, `right[0]` ("implication X") pairs with `left[2]` ("theorem C"), so the answer starts with `2`. To check a new question, read off `right[i]` ↔ `left[answer[i]]` for every `i`, or answer it once in the browser. No validator can catch a reversed answer. `validate-schema.mjs` does check that the pairing is one-to-one and that no two rows are identical, since a reader could not tell those apart.
+
 ```json
 { "type": "matching", "q": "...",
   "left":  ["theorem A", "theorem B", "theorem C"],
