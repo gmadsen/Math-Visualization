@@ -91,13 +91,13 @@ export const FIGURES = {
     height: 320,
     desc: 'Left, the lattice of all a + bi with whole a and b, and two movable numbers of it. Right, the upper half-plane with the ratio of the two numbers.',
     draw(fig) {
-      const P = fig.plane(145, 135, 46, 2.7, 2.7, true), H = half(fig, 435, 135, 40, 3, 3); let a = /** @type {Pt} */ ([1, 0]), b = /** @type {Pt} */ ([0, 1]);
+      const P = fig.plane(145, 135, 29, 4.3, 4.3, true), H = half(fig, 435, 135, 40, 3, 3); let a = /** @type {Pt} */ ([1, 0]), b = /** @type {Pt} */ ([0, 1]);
       const change = () => { goals.update(); draw(); }, D = () => area(a, b), tauOf = () => div(b, a);
       function draw() {
-        fig.clear(); P.path([[-2.7, -2.7], [2.7, -2.7], [2.7, 2.7], [-2.7, 2.7]], { close: 1, fill: 'var(--inset)', stroke: 'var(--line)' }); H.frame([-2, -1, 0, 1, 2]);
-        const c = add(a, b), quad = Math.max(Math.abs(c[0]), Math.abs(c[1])) <= 2.7 ? [[0, 0], a, c, b] : [[0, 0], a, sub(a, b), sub([0, 0], b)];
+        fig.clear(); P.path([[-4.3, -4.3], [4.3, -4.3], [4.3, 4.3], [-4.3, 4.3]], { close: 1, fill: 'var(--inset)', stroke: 'var(--line)' }); H.frame([-2, -1, 0, 1, 2]);
+        const quad = [[0, 0], a, add(a, b), b];
         P.path(quad, { close: 1, stroke: 'var(--violet)', 'stroke-width': 1.5, fill: D() ? wash('violet', 25) : 'none' });
-        for (let x = -2; x <= 2; x++) for (let y = -2; y <= 2; y++) P.dot([x, y], 3, 'var(--mute)');
+        for (let x = -4; x <= 4; x++) for (let y = -4; y <= 4; y++) P.dot([x, y], 2.5, 'var(--mute)');
         arrow(P, [0, 0], b, 'var(--blue)'); arrow(P, [0, 0], a, 'var(--yellow)');
         const o = { ok: (/** @type {Pt} */ z) => box(2)(z) && (z[0] !== 0 || z[1] !== 0), step: 1 };
         P.drag('b', 'the number ω₂', b, { ...o, color: 'var(--blue)' }, (/** @type {Pt} */ z) => { b = z; change(); }); P.drag('a', 'the number ω₁', a, { ...o, r: 7 }, (/** @type {Pt} */ z) => { a = z; change(); });

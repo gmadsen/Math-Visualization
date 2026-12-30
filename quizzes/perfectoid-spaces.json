@@ -1,0 +1,350 @@
+{
+  "topic": "perfectoid-spaces",
+  "quizzes": {
+    "pf-digits": {
+      "title": "Sums with and without carrying",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "In $\\mathbb Z_5$ we add $3$ and $4$. Which digit stands at the place $5^1$ of the sum?",
+          "answer": 1,
+          "tol": 1e-06,
+          "explain": "$7=2+1\\cdot5$. In $\\mathbb F_5[[t]]$ the sum would be $2$, with the digit $0$ at $t^1$.",
+          "hint": "Write $7$ with the base $5$."
+        },
+        {
+          "type": "mcq",
+          "q": "What do $\\mathbb Z_p$ and $\\mathbb F_p[[t]]$ have in common?",
+          "choices": [
+            "the sum of any two elements",
+            "the number $p$, which is not $0$ in either",
+            "the quotients $\\mathbb Z_p/p$ and $\\mathbb F_p[[t]]/t$"
+          ],
+          "answer": 2,
+          "explain": "Both quotients are $\\mathbb F_p$: only the first digit is left.",
+          "hint": "Where is nothing carried in?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why does $(x+y)^p=x^p+y^p$ hold in $\\mathbb F_p[[t]]$?",
+          "choices": [
+            "Every element is its own $p$-th power.",
+            "The other binomial coefficients are divisible by $p$.",
+            "Power series have no constant term."
+          ],
+          "answer": 1,
+          "explain": "For $0\\lt k\\lt p$ the prime $p$ divides $\\binom pk$, and $p=0$ there.",
+          "hint": "Write out the binomial formula."
+        }
+      ]
+    },
+    "pf-roots": {
+      "title": "Adjoining all p-power roots of p",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "Let $v(3)=1$. What is the smallest positive valuation in the field $\\mathbb Q_3(3^{1/9})$?",
+          "answer": 0.1111111111111111,
+          "tol": 0.001,
+          "explain": "The valuations are the multiples of $\\tfrac19$.",
+          "hint": "Which valuation has $3^{1/9}$?"
+        },
+        {
+          "type": "mcq",
+          "q": "How many elements has $\\mathbb Z_2[2^{1/4}]/2$?",
+          "choices": [
+            "$16$",
+            "$2$",
+            "$4$"
+          ],
+          "answer": 0,
+          "explain": "It is $\\mathbb F_2[x]/(x^4)$: four digits, each $0$ or $1$.",
+          "hint": "How many digits go through the door?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which number is a valuation in $\\mathbb Q_2(2^{1/2^\\infty})$, if $v(2)=1$?",
+          "choices": [
+            "$\\tfrac5{16}$",
+            "$\\tfrac25$",
+            "$\\tfrac13$"
+          ],
+          "answer": 0,
+          "explain": "It is the valuation of $2^{5/16}$. The number below must be a power of $2$.",
+          "hint": "Look at the fractions with a power of $2$ below."
+        }
+      ]
+    },
+    "pf-frobenius": {
+      "title": "Definition of a perfectoid field",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Why is $\\mathbb Q_p$ not perfectoid?",
+          "choices": [
+            "It is not complete.",
+            "Its valuation is discrete.",
+            "Frobenius is not surjective modulo $p$."
+          ],
+          "answer": 1,
+          "explain": "Modulo $p$ we have the field $\\mathbb F_p$, and there $x^p=x$. But the valuations are integers.",
+          "hint": "Check the three conditions one by one."
+        },
+        {
+          "type": "mcq",
+          "q": "Which element is a $p$-th root of $1+p^{1/p}$ modulo $p$ in $\\mathcal O_K$, with $K=\\mathbb Q_p(p^{1/p^\\infty})^\\wedge$?",
+          "choices": [
+            "$1+p$",
+            "$1+\\tfrac1p\\,p^{1/p}$",
+            "$1+p^{1/p^2}$"
+          ],
+          "answer": 2,
+          "explain": "$(1+p^{1/p^2})^p\\equiv1+p^{1/p}$ modulo $p$.",
+          "hint": "Take a root of each term."
+        },
+        {
+          "type": "mcq",
+          "q": "Let $K$ be complete with a valuation that is not discrete, and let $p=0$ in $K$. When is $K$ perfectoid?",
+          "choices": [
+            "always",
+            "never",
+            "if every element has a $p$-th root in $K$"
+          ],
+          "answer": 2,
+          "explain": "Then $\\mathcal O_K/p=\\mathcal O_K$, and Frobenius must be surjective on it.",
+          "hint": "What is $\\mathcal O_K/p$ now?"
+        }
+      ]
+    },
+    "pf-tilt": {
+      "title": "Tilt of a perfectoid field",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "Let $p=3$ and $a\\equiv b$ modulo $3$. Modulo which power of $3$ do $a^{27}$ and $b^{27}$ agree at least? Give the exponent.",
+          "answer": 4,
+          "tol": 1e-06,
+          "explain": "$27=3^3$, and each cube gives one more factor: $1+3=4$.",
+          "hint": "How often do we take the third power?"
+        },
+        {
+          "type": "mcq",
+          "q": "Let $x=(x_0,x_1,\\dots)$ and $y=(y_0,y_1,\\dots)$ be in $K^\\flat$. What is always equal to $x_0y_0$?",
+          "choices": [
+            "$(x+y)^\\sharp$",
+            "$(xy)^\\sharp$",
+            "$x_1y_1$"
+          ],
+          "answer": 1,
+          "explain": "Products are taken term by term, so sharp respects them. It does not respect sums.",
+          "hint": "What is the first term of $xy$?"
+        },
+        {
+          "type": "mcq",
+          "q": "What is $1+1+\\cdots+1$ with $p$ terms in $K^\\flat$?",
+          "choices": [
+            "$t$",
+            "$(p,p,p,\\dots)$",
+            "$0$"
+          ],
+          "answer": 2,
+          "explain": "The limit of $p^{p^n}$ is $0$. The sequence $(p,p,\\dots)$ is not even in $K^\\flat$ if $p\\ne0$ in $K$.",
+          "hint": "Use the limit formula for the sum."
+        }
+      ]
+    },
+    "pf-untilt": {
+      "title": "Untilts and the Fargues–Fontaine curve",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What does it show that $\\mathbb Q_p(p^{1/p^\\infty})^\\wedge$ and $\\mathbb Q_p(\\zeta_{p^\\infty})^\\wedge$ have the same tilt?",
+          "choices": [
+            "The two fields are the same.",
+            "Neither field is perfectoid.",
+            "The tilt alone does not determine the field."
+          ],
+          "answer": 2,
+          "explain": "To go back one also needs the equation $\\xi=0$.",
+          "hint": "Can one go back from the tilt?"
+        },
+        {
+          "type": "mcq",
+          "q": "Where does $\\theta$ send $p-[t]$, if $t^\\sharp=p$?",
+          "choices": [
+            "to $0$",
+            "to $p$",
+            "to $1$"
+          ],
+          "answer": 0,
+          "explain": "$\\theta(p)=p$ and $\\theta([t])=t^\\sharp=p$.",
+          "hint": "Apply $\\theta$ to each term."
+        },
+        {
+          "type": "numeric",
+          "q": "Let $\\varepsilon=(1,\\zeta_3,\\zeta_9,\\dots)$ for $p=3$. The valuation of $\\varepsilon-1$ is the limit of $3^n\\,v(\\zeta_{3^n}-1)$, and $v(\\zeta_{3^n}-1)=\\frac1{2\\cdot3^{n-1}}$. What is the limit?",
+          "answer": 1.5,
+          "tol": 1e-06,
+          "explain": "$\\frac{3^n}{2\\cdot3^{n-1}}=\\tfrac32$ for every $n\\ge1$.",
+          "hint": "Cancel the powers of $3$."
+        }
+      ]
+    },
+    "pf-galois": {
+      "title": "Fontaine–Wintenberger theorem",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "An extension $L$ of a perfectoid field $K$ has the degree $6$. What is the degree of $L^\\flat$ over $K^\\flat$?",
+          "answer": 6,
+          "tol": 1e-06,
+          "explain": "Tilting keeps the degree.",
+          "hint": "Read the theorem again."
+        },
+        {
+          "type": "mcq",
+          "q": "What is the same for $K$ and $K^\\flat$?",
+          "choices": [
+            "the value of $1+1+\\cdots+1$ with $p$ terms",
+            "the absolute Galois group",
+            "the addition"
+          ],
+          "answer": 1,
+          "explain": "The finite extensions correspond to each other, and with them their symmetries.",
+          "hint": "Is $p=0$ in both fields?"
+        },
+        {
+          "type": "mcq",
+          "q": "Let $K=\\mathbb Q_5(5^{1/5^\\infty})^\\wedge$. Which extension of $K^\\flat$ belongs to $K(\\sqrt5)$?",
+          "choices": [
+            "$K^\\flat(\\sqrt t)$",
+            "$K^\\flat(\\sqrt5)$",
+            "$K^\\flat(t^{1/5})$"
+          ],
+          "answer": 0,
+          "explain": "Here $t=(5,5^{1/5},\\dots)$ plays the role of $5$. In $K^\\flat$ we have $5=0$, and $t^{1/5}$ is there already.",
+          "hint": "What takes the place of $5$?"
+        }
+      ]
+    },
+    "pf-almost": {
+      "title": "Almost mathematics of Faltings",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Why is $\\mathfrak m^2=\\mathfrak m$ for a perfectoid field?",
+          "choices": [
+            "$\\mathfrak m$ is generated by $p$.",
+            "Every element of $\\mathfrak m$ is a product of two elements with smaller positive valuations.",
+            "$\\mathfrak m=0$."
+          ],
+          "answer": 1,
+          "explain": "The values are not discrete, so one can always split off an element with a smaller positive valuation.",
+          "hint": "Can a positive valuation be split into two?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which $\\mathcal O_K$-module is almost zero?",
+          "choices": [
+            "$\\mathcal O_K/\\mathfrak m$",
+            "$\\mathcal O_K$",
+            "$\\mathcal O_K/p$"
+          ],
+          "answer": 0,
+          "explain": "Every element of $\\mathfrak m$ takes it to $0$. In $\\mathcal O_K/p$ the element $p^{1/p}$ does not take $1$ to $0$.",
+          "hint": "Multiply $1$ by an element of $\\mathfrak m$."
+        },
+        {
+          "type": "numeric",
+          "q": "We add $\\sqrt[5]2$ to $\\mathbb Q_2(2^{1/8})$. What is the valuation of the different, if $v(2)=1$?",
+          "answer": 0.1,
+          "tol": 0.0001,
+          "explain": "$\\tfrac45\\cdot\\tfrac18=\\tfrac1{10}$.",
+          "hint": "Use $e=5$ and $2^n=8$."
+        }
+      ]
+    },
+    "pf-spaces": {
+      "title": "Tilting equivalence for perfectoid spaces",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What is the same for a perfectoid space $X$ and its tilt $X^\\flat$?",
+          "choices": [
+            "the ring of functions",
+            "the points and the open sets",
+            "the field over which they live"
+          ],
+          "answer": 1,
+          "explain": "Also the étale covers are the same. The functions on $X^\\flat$ satisfy $p=0$.",
+          "hint": "What does the theorem of Scholze say?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why is the usual projective line over $K$ not perfectoid?",
+          "choices": [
+            "Its coordinate $T$ has no $p$-th root, not even modulo $p$.",
+            "$K$ is not algebraically closed.",
+            "It has too many points."
+          ],
+          "answer": 0,
+          "explain": "So the Frobenius map is not surjective on $\\mathcal O_K\\langle T\\rangle/p$.",
+          "hint": "Check the condition on Frobenius."
+        },
+        {
+          "type": "mcq",
+          "q": "Which space has the same points and open sets as the limit of $\\cdots\\to\\mathbb P^1_K\\to\\mathbb P^1_K$ under $T\\mapsto T^p$?",
+          "choices": [
+            "$\\mathbb P^1_K$",
+            "$\\mathbb P^1_{K^\\flat}$",
+            "a single point"
+          ],
+          "answer": 1,
+          "explain": "On $\\mathbb P^1_{K^\\flat}$ the map $T\\mapsto T^p$ does not change the shape, so one copy is enough there.",
+          "hint": "Tilt the limit."
+        }
+      ]
+    },
+    "pf-uses": {
+      "title": "Applications of perfectoid methods",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "How did Scholze prove cases of the weight-monodromy conjecture?",
+          "choices": [
+            "He computed all examples.",
+            "He deduced them from complex Hodge theory.",
+            "He carried them over from fields of power series, where the statement was known."
+          ],
+          "answer": 2,
+          "explain": "Deligne had proved the main case of the statement for fields with $p=0$.",
+          "hint": "On which side was the theorem known?"
+        },
+        {
+          "type": "mcq",
+          "q": "What does the direct summand theorem say about a regular ring $A$ and a larger ring $B$ that is finite over $A$?",
+          "choices": [
+            "$B$ is regular.",
+            "$A$ and $B$ have the same Galois group.",
+            "$A$ is a direct summand of $B$ as an $A$-module."
+          ],
+          "answer": 2,
+          "explain": "Hochster asked for it, and André proved the case that was left.",
+          "hint": "The name of the theorem says it."
+        },
+        {
+          "type": "mcq",
+          "q": "Let $X$ be a smooth proper curve of genus $2$ over a finite extension of $\\mathbb Q_p$. Which dimensions have the two parts $H^1(X,\\mathcal O)$ and $H^0(X,\\Omega^1)$ of $H^1$?",
+          "choices": [
+            "$2$ and $2$",
+            "$4$ and $0$",
+            "$1$ and $3$"
+          ],
+          "answer": 0,
+          "explain": "As over the complex numbers, both have the dimension $g=2$, and $H^1$ has the dimension $4$.",
+          "hint": "What are they for a complex curve?"
+        }
+      ]
+    }
+  }
+}
