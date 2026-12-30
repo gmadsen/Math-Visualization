@@ -3,13 +3,17 @@
 // ABOUTME: a browser: the arithmetic, the layouts, pixels and points of a plane, and every figure's opening picture.
 
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { topicSlugs } from './lib/site-files.mjs';
 import { WIDE, box, div, fmt, layout, mul, narrowHeight, num, record, rich } from '../js/figures/plane-scene.mjs';
 import { FIGURES as COMPLEX } from '../js/figures/complex-planes-scene.mjs';
 import { FIGURES as PDE, boxHeat, erfc, slopes, twoHumps } from '../js/figures/pde-planes-scene.mjs';
+import { FIGURES as MANIFOLD, MAPS, around, bumps, eight, flow, legs, onCircle, polar, rank, turns } from '../js/figures/manifold-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'complex-planes': COMPLEX, 'pde-planes': PDE, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'complex-planes': COMPLEX, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -49,6 +53,28 @@ test('partial differential equations: 1 − erf, the spread of a warm interval, 
   assert.deepEqual(slopes(1, 1), [1]); assert.deepEqual(slopes(0, 1), []); assert.deepEqual(slopes(0, -1), [1, -1]);
 });
 
+test('smooth manifolds: the transition map, the polar components, flows, the walk of four legs', () => {
+  const near = (a, b, e = 1e-6) => assert.ok(Math.abs(a - b) < e, `${a} is not ${b}`);
+  // A line from N through the point meets the axis in u, one from S in 1/u.
+  for (const u of [-2, 0.5, 3]) { const [x, y] = onCircle(u); near(x * x + y * y, 1); near(x / (1 - y), u); near(x / (1 + y), 1 / u); }
+  // The components in polar coordinates are the velocities of r and θ along a curve with the velocity v.
+  const h = 1e-6, p = [1, 2], v = [-1, 0.5], at = (s) => [p[0] + s * v[0], p[1] + s * v[1]], [dr, da] = polar(p, v);
+  near((Math.hypot(...at(h)) - Math.hypot(...at(-h))) / (2 * h), dr); near((Math.atan2(...at(h).reverse()) - Math.atan2(...at(-h).reverse())) / (2 * h), da);
+  for (const [field, X] of [['x', (x) => x], ['x2', (x) => x * x]]) near((flow(field, 0.5, 1 + h) - flow(field, 0.5, 1 - h)) / (2 * h), X(flow(field, 0.5, 1)));
+  assert.ok(Number.isNaN(flow('x2', 0.5, 2)) && Number.isNaN(flow('x2', -1, -1)));
+  const gap = (Y, q, t) => { const l = legs(Y, q, t); return [l[4][0] - q[0], l[4][1] - q[1]]; };
+  assert.deepEqual(gap('xdy', [1, -1], 0.5), [0, 0.25]); assert.deepEqual(gap('dy', [1, -1], 1), [0, 0]); near(gap('sq', [-1, 0], 0.01)[1] / 1e-4, -1, 0.01);
+});
+
+test('smooth manifolds: differentials of the maps, a field round the circle, bumps, the figure eight', () => {
+  const h = 1e-6, p = [0.5, -1];
+  for (const { f, d } of Object.values(MAPS)) d(p).forEach((col, j) => { const q = p.map((c, k) => c + (k === j ? h : 0)); f(q).forEach((c, k) => assert.ok(Math.abs((c - f(p)[k]) / h - col[k]) < 1e-5)); });
+  assert.equal(rank(MAPS.fold.d([1, 0])), 1); assert.equal(rank(MAPS.pinch.d([0, 1])), 1); assert.equal(rank(MAPS.pinch.d([-1, 0])), 2);
+  assert.equal(turns([1, 1, 0, -1, -1, 1]), 2); assert.equal(turns([1, 0, 1, 1, 1, 1]), 0); assert.equal(around([2, -1], 0), 2); assert.equal(around([2, -1], 1), -1); assert.equal(around([2, -1], 2), 2);
+  assert.deepEqual(bumps(2, 1), [0, 0, 0]); assert.equal(bumps(3, 1.5)[1], 1);
+  assert.ok(Math.hypot(...eight(3.1)) < 0.1 && Math.hypot(...eight(1.5)) > 0.9);
+});
+
 test('two humps of a wave: no spike where two halves meet, and the far one reaches 0 from t = 3 until t = 4', () => {
   for (const t of [0.5, 1]) for (let x = -5; x <= 5; x += 0.25) {
     const beside = Math.max(twoHumps(x - 0.01, t, true), twoHumps(x + 0.01, t, true));
@@ -74,4 +100,36 @@ for (const [page, figures] of Object.entries(PAGES)) {
       }
     });
   }
+}
+
+// A reader reaches many states that no goal asks for. Walk through them with the page's own controls, and read every line of text.
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
+const seeded = (seed) => () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+/** Stand-ins for the controls in a widget's HTML: rows of buttons, sliders, and any other element. */
+function controlsOf(html = '') {
+  const found = new Map(), acts = [], plain = () => ({ textContent: '', innerHTML: '', addEventListener() {}, setAttribute() {}, querySelectorAll: () => [], classList: { toggle() {} } });
+  for (const [, id, inner] of html.matchAll(/<div class="row"[^>]*? id="([^"]+)"[^>]*>(.*?)<\/div>/g)) {
+    const buttons = [...inner.matchAll(/data-v="([^"]*)"/g)].map(([, v]) => { const b = { ...plain(), dataset: { v }, addEventListener: (_, f) => { acts.push(() => f({ currentTarget: b, target: b })); } }; return b; });
+    found.set(id, { ...plain(), querySelectorAll: () => buttons });
+  }
+  for (const [tag, id] of html.matchAll(/<input id="([^"]+)"[^>]*>/g)) {
+    const at = (name) => +tag.match(new RegExp(` ${name}="([^"]*)"`))[1], input = { ...plain(), value: String(at('value')), addEventListener: (_, f) => { acts.push((r) => { input.value = String(at('min') + Math.round(r() * (at('max') - at('min')))); f({ target: input }); }); } };
+    found.set(id, input);
+  }
+  return { acts, control(id) { if (!found.has(id)) found.set(id, plain()); return found.get(id); } };
+}
+const widgets = topicSlugs(ROOT).flatMap((slug) => JSON.parse(readFileSync(new URL(`../content/${slug}.json`, import.meta.url), 'utf8')).sections.flatMap((s) => s.blocks)).filter((b) => b.type === 'widget' && PAGES[b.slug]);
+
+for (const { slug, params } of widgets) {
+  test(`${params.widgetId}: every line of text fits a narrow board, whatever the reader does`, () => {
+    const { acts, control } = controlsOf(params.controls), r = seeded(7); let targets = [], show = () => {};
+    const drawn = record(PAGES[slug][params.figure].draw, { changed() {}, control, goals: (o) => { targets = o.targets; show = () => o.onSelect?.(); return { update() {} }; } });
+    const wide = new Set();
+    for (let n = 0; n < 250; n++) {
+      const moves = [...acts, ...targets.filter((t) => t.setup).map((t) => () => { t.setup(); show(); }), ...drawn.taps.map((t) => () => t.onTap()), ...[...drawn.handles.values()].flatMap((h) => [[1, 0], [-1, 0], [0, 1], [0, -1]].map((d) => () => h.by(d)))];
+      if (moves.length) moves[Math.floor(r() * moves.length)](r);
+      for (const t of layout(drawn, 330).scene.captions) { const w = 0.52 * t.size * t.text.replace(/[_^{}]/g, '').length, x = t.left ?? t.cx - w / 2; if (x < -4 || x + w > 336) wide.add(t.text); }
+    }
+    assert.deepEqual([...wide], []);
+  });
 }

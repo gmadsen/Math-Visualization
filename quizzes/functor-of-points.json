@@ -48,7 +48,7 @@
           ],
           "answer": 1,
           "hint": "A ring map is determined by images of generators subject to relations.",
-          "explain": "We need $v^2 = u^3 + 1$ in $\\mathbb{Z}[t,t^{-1}]$. Choice (b): $u=0, v=1$ gives $1 = 0 + 1$ ✓. Choice (a): $0 = t^3 + 1$ is false in a polynomial ring. Choices (c) and (d) similarly fail numerically."
+          "explain": "We need $v^2 = u^3 + 1$ in $\\mathbb{Z}[t,t^{-1}]$. Taking $u=0, v=1$ gives $1 = 0 + 1$ ✓. Taking $u=t, v=0$ would need $0 = t^3 + 1$, which is false in this ring. The other two similarly fail: neither $t^6 = t^6 + 1$ nor $t^{-4} = t^{-3} + 1$ holds."
         },
         {
           "type": "numeric",
@@ -133,7 +133,7 @@
           ],
           "answer": 2,
           "hint": "Nonrepresentable functors usually fail descent or Zariski-sheafhood.",
-          "explain": "The functor in (c) is the functor of rank-1 projective modules; taking isomorphism classes rather than objects destroys the sheaf/descent condition (exactly as with $\\mathcal{M}_{1,1}$), so it is not representable by a scheme. The others: (a) $= \\mathbb{A}^1$, (b) $= \\mathbb{A}^1$ again, (d) $= \\mathbb{G}_m$."
+          "explain": "The functor of idempotents up to $\\sim$ is the functor of rank-1 projective modules; taking isomorphism classes rather than objects destroys the sheaf/descent condition (exactly as with $\\mathcal{M}_{1,1}$), so it is not representable by a scheme. The others are representable: $R \\mapsto R$ is $\\mathbb{A}^1$, $\\operatorname{Hom}(\\mathbb{Z}[x], R)$ is $\\mathbb{A}^1$ again, and $R^\\times$ is $\\mathbb{G}_m$."
         },
         {
           "type": "numeric",
@@ -230,7 +230,7 @@
             "neither full nor faithful"
           ],
           "answer": 2,
-          "hint": "The Yoneda lemma gives $\\mathrm{Nat}(h_X, h_Y) \\cong \\operatorname{Hom}_{\\mathsf{Sch}}(X,Y)$ naturally, so $X \\mapsto h_X$ is fully faithful: every natural transformation between representables comes from…",
+          "hint": "What does the Yoneda lemma say about natural transformations $h_X \\to h_Y$?",
           "explain": "The Yoneda lemma gives $\\mathrm{Nat}(h_X, h_Y) \\cong \\operatorname{Hom}_{\\mathsf{Sch}}(X,Y)$ naturally, so $X \\mapsto h_X$ is fully faithful: every natural transformation between representables comes from a unique scheme map."
         },
         {

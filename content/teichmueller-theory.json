@@ -25,14 +25,6 @@
           "html": "<p>Different points can give the same torus, because a lattice has many bases. The points $\\tau$ and $\\tau'$ give the same torus if and only if</p>\n$$\\tau'=\\frac{p\\tau+q}{r\\tau+s}\\qquad\\text{with integers }p,q,r,s\\text{ and }ps-qr=1.$$\n<p>These maps form the <a href=\"./upper-half-plane-hyperbolic.html#sl2z\">modular group</a>. Each torus has a point in the region $|\\operatorname{Re}\\tau|\\le\\tfrac12$, $|\\tau|\\ge1$ of the left chart, and only points on the border of this region can give the same torus as another point of it. So the region is a map of all shapes.</p>\n"
         },
         {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./riemann-surfaces.html#intro\">Riemann surfaces as 1D complex manifolds</a></li>\n    <li><a href=\"./upper-half-plane-hyperbolic.html#sl2z\">SL2(R) action and modular preview</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./teichmueller-theory.html#marking\">Teichmüller Theory</a> · Marked surfaces and Teichmüller space</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
           "type": "quiz",
           "concept": "tt-tori",
           "html": "<div class=\"quiz\" data-concept=\"tt-tori\"></div>"
@@ -49,14 +41,6 @@
         {
           "type": "raw",
           "html": "<section id=\"marking\">\n<h2>2. Remember the curves</h2>\n<p>There is something odd here. The half-plane $\\mathbb H$ is simple. The set of shapes is $\\mathbb H$ divided by a group, and it has two special points, $i$ and $\\tfrac12+\\tfrac{\\sqrt3}2i$, whose tori have more symmetries than the others. What do the points of $\\mathbb H$ itself describe?</p>\n<p>They describe a torus <em>together with a basis</em> of its lattice. The basis tells us which closed curve on the torus is \"the first\" and which is \"the second\". For other surfaces we do the same. Fix a closed oriented surface $S$ of genus $g$.</p>\n<div class=\"note\"><strong>Definition.</strong> A <strong>marked surface</strong> is a Riemann surface $X$ with an orientation-preserving homeomorphism $f:S\\to X$. Two marked surfaces $(X,f)$ and $(Y,h)$ count as equal if there is a conformal map $c:X\\to Y$ such that $c\\circ f$ can be deformed continuously into $h$. The set of all marked surfaces is the <strong>Teichmüller space</strong> $\\mathcal T_g$.</div>\n<p>The marking $f$ gives a name to every closed curve: \"the image of this curve of $S$\". So on two marked surfaces we can compare the same curve. For the torus, $\\mathcal T_1=\\mathbb H$.</p>\n<p>If we forget the marking, we get the <strong>moduli space</strong> $\\mathcal M_g$ of all shapes. To forget it means to divide by the <a href=\"./mapping-class-groups.html#modular\">mapping class group</a>, which changes the names of the curves:</p>\n$$\\mathcal M_g=\\mathcal T_g/\\mathrm{Mod}(S).$$\n<p>We shall see that $\\mathcal T_g$ has no holes: it can be deformed to a point. All the complicated topology of $\\mathcal M_g$ comes from the group. The special points of $\\mathcal M_g$ are the surfaces with extra symmetries: there some change of names can be undone by a conformal map.</p>\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./mapping-class-groups.html#modular\">The mapping class group $\\mathrm{Mod}(S)$</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./teichmueller-theory.html#twist\">Teichmüller Theory</a> · Fenchel–Nielsen coordinates</div>\n    <div><a href=\"./teichmueller-theory.html#stretch\">Teichmüller Theory</a> · Quasiconformal maps and dilatation</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "quiz",
@@ -89,14 +73,6 @@
         {
           "type": "raw",
           "html": "<p>For the linear map one finds</p>\n$$K=\\frac{|\\tau+i|+|\\tau-i|}{|\\tau+i|-|\\tau-i|},\\qquad \\ln K=d_{\\mathbb H}(i,\\tau),$$\n<p>where $d_{\\mathbb H}$ is the distance in the <a href=\"./upper-half-plane-hyperbolic.html#metric\">hyperbolic plane</a>. We did not put this geometry in. It comes from asking how much a map must stretch.</p>\n<p>Two maps one after the other, with $K_1$ and $K_2$, have a dilatation of at most $K_1K_2$. So $\\ln K$ behaves like a length, and it is natural to define</p>\n$$d(X,Y)=\\tfrac12\\ln\\,(\\text{the smallest possible }K),$$\n<p>where we use only maps that respect the markings. This is the <strong>Teichmüller distance</strong>. But is the linear map really the best one?</p>\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./complex-analysis.html#conformal-map\">Conformal maps</a></li>\n    <li><a href=\"./upper-half-plane-hyperbolic.html#metric\">The hyperbolic metric</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./teichmueller-theory.html#grotzsch\">Teichmüller Theory</a> · Grötzsch problem and the length–area method</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "quiz",
@@ -193,10 +169,6 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./teichmueller-theory.html#extremal\">Teichmüller Theory</a> · Teichmüller's theorem on extremal maps</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "raw",
           "html": "</section>"
         }
       ]
@@ -206,15 +178,7 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"extremal\">\n<h2>5. The best map between two surfaces</h2>\n<p>On a surface of genus $g\\ge2$ there are no linear maps. Oswald Teichmüller found out in 1939 what takes their place.</p>\n<p>A <strong>quadratic differential</strong> $q$ on a Riemann surface looks like $q(z)\\,dz^2$ in each chart, where $q(z)$ is holomorphic. Away from its zeros we can use the coordinate $w=\\int\\sqrt{q(z)}\\,dz$, and there $q=dw^2$. This coordinate is fixed up to its sign and an added constant. So we know what \"horizontal\" and \"vertical\" mean on the surface, and we can stretch in these directions. At a zero of order $k$ not four but $2(k+2)$ such directions meet. There are $4g-4$ zeros, if we count them with their orders.</p>\n<div class=\"note\"><strong>Teichmüller's theorem.</strong> Let $X$ and $Y$ be marked surfaces of genus $g\\ge2$. Among the maps from $X$ to $Y$ that respect the markings there is exactly one with the smallest $K$. If it is not conformal, there is a quadratic differential $q$ on $X$, unique up to a positive factor, so that in its coordinate $w$ the map multiplies horizontal lengths by $\\sqrt K$ and vertical lengths by $\\tfrac1{\\sqrt K}$ (for a suitable $q$ on $Y$).</div>\n<p>So the best map is linear almost everywhere, in the right coordinates. Uniqueness is proved by a length–area argument like Grötzsch's. Existence is harder. Teichmüller gave a proof in 1943, and Lars Ahlfors a new one in 1953.</p>\n<p>How large is Teichmüller space? By the <a href=\"./riemann-surfaces.html#divisors\">theorem of Riemann and Roch</a> the quadratic differentials on $X$ form a complex vector space of dimension $3g-3$. To reach $Y$ from $X$ we choose a direction $q$ and a $K$. Each choice gives exactly one $Y$. So</p>\n$$\\mathcal T_g\\text{ is homeomorphic to }\\mathbb R^{6g-6}\\qquad(g\\ge2).$$\n<p>Bernhard Riemann had already counted these $3g-3$ <a href=\"./complex-analysis.html#complex-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"complex-numbers\" data-blurb=\"Arithmetic on $\\mathbb{C} = \\mathbb{R}^2$ with multiplication; polar form $z = re^{i\\theta}$ and the one-point compactification to the Riemann sphere $\\hat{\\mathbb{C}}$ via stereographic projection.\">complex numbers</a> in 1857. He called them <em>moduli</em>.</p>\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./riemann-surfaces.html#divisors\">Divisors and the Riemann–Roch theorem</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./teichmueller-theory.html#motion\">Teichmüller Theory</a> · Mapping classes as isometries of Teichmüller space</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<section id=\"extremal\">\n<h2>5. The best map between two surfaces</h2>\n<p>On a surface of genus $g\\ge2$ there are no linear maps. Oswald Teichmüller found out in 1939 what takes their place.</p>\n<p>A <strong>quadratic differential</strong> $q$ on a Riemann surface looks like $q(z)\\,dz^2$ in each chart, where $q(z)$ is holomorphic. Away from its zeros we can use the coordinate $w=\\int\\sqrt{q(z)}\\,dz$, and there $q=dw^2$. This coordinate is fixed up to its sign and an added constant. So we know what \"horizontal\" and \"vertical\" mean on the surface, and we can stretch in these directions. At a zero of order $k$ not four but $2(k+2)$ such directions meet. There are $4g-4$ zeros, if we count them with their orders.</p>\n<div class=\"note\"><strong>Teichmüller's theorem.</strong> Let $X$ and $Y$ be marked surfaces of genus $g\\ge2$. Among the maps from $X$ to $Y$ that respect the markings there is exactly one with the smallest $K$. If it is not conformal, there is a quadratic differential $q$ on $X$, unique up to a positive factor, so that in its coordinate $w$ the map multiplies horizontal lengths by $\\sqrt K$ and vertical lengths by $\\tfrac1{\\sqrt K}$ (for a suitable $q$ on $Y$).</div>\n<p>So the best map is linear almost everywhere, in the right coordinates. Uniqueness is proved by a length–area argument like Grötzsch's. Existence is harder. Teichmüller gave a proof in 1943, and Lars Ahlfors a new one in 1953.</p>\n<p>How large is Teichmüller space? By the <a href=\"./riemann-surfaces.html#divisors\">theorem of Riemann and Roch</a> the quadratic differentials on $X$ form a complex vector space of dimension $3g-3$. To reach $Y$ from $X$ we choose a direction $q$ and a $K$. Each choice gives exactly one $Y$. So</p>\n$$\\mathcal T_g\\text{ is homeomorphic to }\\mathbb R^{6g-6}\\qquad(g\\ge2).$$\n<p>Bernhard Riemann had already counted these $3g-3$ complex numbers in 1857. He called them <em>moduli</em>.</p>\n"
         },
         {
           "type": "quiz",
@@ -233,14 +197,6 @@
         {
           "type": "raw",
           "html": "<section id=\"pants\">\n<h2>6. Cut the surface into pants</h2>\n<p>There is a second way to see the number $6g-6$. By the uniformization theorem each conformal structure on a closed surface of genus $g\\ge2$ contains exactly one metric of constant curvature $-1$. So we can use hyperbolic geometry. In this metric each closed curve that cannot be shrunk to a point can be pulled tight in exactly one way: there is one closed geodesic to which it can be deformed. Now lengths make sense.</p>\n<p>Take as many simple closed geodesics as possible that do not meet and are all different. There are always $3g-3$ of them. They cut the surface into $2g-2$ pieces, and each piece is a sphere with three holes. Such a piece is called a <strong>pair of pants</strong>.</p>\n<table class=\"plain\"><thead><tr><th>genus</th><th>curves $3g-3$</th><th>pants $2g-2$</th><th>area $4\\pi(g-1)$</th></tr></thead><tbody><tr><td>2</td><td>3</td><td>2</td><td>$4\\pi$</td></tr><tr><td>3</td><td>6</td><td>4</td><td>$8\\pi$</td></tr><tr><td>10</td><td>27</td><td>18</td><td>$36\\pi$</td></tr></tbody></table>\n<p>The area comes from the <a href=\"./differential-geometry.html\">theorem of Gauss and Bonnet</a>. Each pair of pants has the area $2\\pi$, whatever its shape.</p>\n<div class=\"note\"><strong>Fact.</strong> For each three positive numbers there is a hyperbolic pair of pants with geodesic borders of these lengths, and up to isometry there is only one.</div>\n<p>Why? Join each two borders by the shortest line between them. These three lines cut the pants into two hexagons in which all angles are right. In the hyperbolic plane such a hexagon is fixed by three of its sides, if we take every second one. Both hexagons share the three joining lines, so they are equal, and each one gets half of each border.</p>\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./differential-geometry.html#gaussbonnet\">Gauss–Bonnet theorem</a></li>\n    <li><a href=\"./riemann-surfaces.html#uniform\">Riemann–Hurwitz and uniformization</a></li>\n    <li><a href=\"./upper-half-plane-hyperbolic.html#geod\">Geodesics in H</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./teichmueller-theory.html#twist\">Teichmüller Theory</a> · Fenchel–Nielsen coordinates</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "quiz",
@@ -275,14 +231,6 @@
           "html": "<p>The figure uses $\\cosh\\tfrac{\\ell(\\delta)}2=\\coth\\tfrac{\\ell(\\gamma)}2\\,\\cosh\\tfrac t2$. Set $x=2\\cosh\\tfrac{\\ell(\\gamma)}2$, and define $y$ and $z$ in the same way for $\\delta$ and $\\delta'$. Then $x^2+y^2+z^2=xyz$. The most symmetric torus has $x=y=z=3$. After division by $3$ this is the equation of Markov from number theory, $x^2+y^2+z^2=3xyz$.</p>\n<p>In the chart the lengths of $\\delta$ and $\\delta'$ are convex functions of the shift. This holds for all closed geodesics on all surfaces. Steven Kerckhoff used it in 1983 to solve a problem of Nielsen: every finite group of mapping classes comes from the symmetries of a single hyperbolic surface.</p>\n"
         },
         {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./mapping-class-groups.html#dehn\">Dehn twists and generation</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./teichmueller-theory.html#collar\">Teichmüller Theory</a> · Collar lemma</div>\n    <div><a href=\"./teichmueller-theory.html#volume\">Teichmüller Theory</a> · Weil–Petersson volume</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
           "type": "quiz",
           "concept": "tt-twist",
           "html": "<div class=\"quiz\" data-concept=\"tt-twist\"></div>"
@@ -307,10 +255,6 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./teichmueller-theory.html#motion\">Teichmüller Theory</a> · Mapping classes as isometries of Teichmüller space</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "raw",
           "html": "</section>"
         }
       ]
@@ -321,10 +265,6 @@
         {
           "type": "raw",
           "html": "<section id=\"motion\">\n<h2>9. Maps that move every shape</h2>\n<p>A mapping class $\\varphi$ changes the marking, so it moves the points of $\\mathcal T_g$. It keeps all Teichmüller distances. How far must it move a point at least?</p>\n<p>On $\\mathcal T_1=\\mathbb H$ we know the answer. Take the matrix $A=\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}$. It has the eigenvalues $\\lambda=\\tfrac{3+\\sqrt5}2$ and $\\tfrac1\\lambda$. The map stretches one direction of the torus by $\\lambda$ and shrinks another one by $\\lambda$. If we choose the torus on which these two directions are perpendicular, then $K=\\lambda^2$. So $A$ moves this torus by $\\tfrac12\\ln\\lambda^2=\\ln\\lambda\\approx0.962$, and it moves no torus less.</p>\n<p>For $g\\ge2$ Lipman Bers (1978) asked in the same way: what is the smallest distance between $X$ and $\\varphi(X)$, and is it reached? This gives Thurston's three types.</p>\n<ul>\n<li><strong>It is $0$ and is reached.</strong> Then $\\varphi$ fixes a point $X$. It comes from a symmetry of the surface $X$ and has finite order.</li>\n<li><strong>It is positive and is reached.</strong> Then $\\varphi$ is <a href=\"./mapping-class-groups.html#nielsen-thurston\">pseudo-Anosov</a>. It moves the points of one line in $\\mathcal T_g$ along this line, by $\\ln\\lambda$. Its best map stretches by $\\lambda$ along one family of curves and shrinks by $\\lambda$ along another.</li>\n<li><strong>It is not reached.</strong> Then the surfaces that are moved less and less have shorter and shorter curves. So $\\varphi$ permutes some system of simple closed curves that do not meet, and one can cut the surface along them.</li>\n</ul>\n<p>The space $\\mathcal T_g$ looks like a hyperbolic space in many ways, but not in all. For $g\\ge2$ its Teichmüller distance does not have nonpositive curvature (Howard Masur, 1975). And for $g\\ge3$ the mapping classes are the only holomorphic maps from $\\mathcal T_g$ onto itself that have an inverse (Halsey Royden, 1971).</p>\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./mapping-class-groups.html#nielsen-thurston\">Nielsen–Thurston classification</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "quiz",

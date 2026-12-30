@@ -65,11 +65,11 @@
             "Define $|\\cdot|_p$ on $\\mathbb{Q}$ → form all Cauchy sequences → quotient by null sequences → verify field axioms",
             "Form all Cauchy sequences → define $|\\cdot|_p$ on them → quotient by sequences converging to $1$ → extend multiplication",
             "Quotient $\\mathbb{Z}$ by $(p^n)$ for each $n$ → take inverse limit $\\varprojlim \\mathbb{Z}/p^n\\mathbb{Z}$ → this gives $\\mathbb{Q}_p$ directly",
-            "Both (a) and (c) are valid constructions yielding isomorphic completions"
+            "Both the null-sequence quotient of Cauchy sequences and the inverse limit $\\varprojlim \\mathbb{Z}/p^n\\mathbb{Z}$ are valid constructions yielding isomorphic completions"
           ],
           "answer": 3,
           "hint": "Analytic Cauchy and inverse-limit routes both succeed.",
-          "explain": "Step (a) is the standard analytic completion: define the norm, take Cauchy sequences, quotient by null sequences, check the result is a field. Step (c) is the profinite / inverse-limit construction, which yields $\\mathbb{Z}_p$; inverting $p$ then gives $\\mathbb{Q}_p$. Both routes produce canonically isomorphic objects."
+          "explain": "Quotienting Cauchy sequences by null sequences is the standard analytic completion: define the norm, take Cauchy sequences, quotient by null sequences, check the result is a field. Taking the limit of the $\\mathbb{Z}/p^n\\mathbb{Z}$ is the profinite / inverse-limit construction, which yields $\\mathbb{Z}_p$; inverting $p$ then gives $\\mathbb{Q}_p$. Both routes produce canonically isomorphic objects."
         }
       ]
     },
@@ -116,11 +116,11 @@
             "The complement of $B(a,r)=\\{x:|x-a|_p < r\\}$ is open: for any $y\\notin B(a,r)$ the ball $B(y,|y-a|_p)$ is disjoint from $B(a,r)$ by the nesting property, so the complement is a union of open balls",
             "Open balls are closed because $\\mathbb{Q}_p$ is compact",
             "The boundary of every ball is empty since there are no points with $|x-a|_p = r$ for most values of $r$, so open and closed balls coincide trivially for all $r$",
-            "Both (a) and (c) together give the correct argument"
+            "The disjoint-balls argument and the empty-boundary argument together give the correct argument"
           ],
           "answer": 3,
           "hint": "Nesting makes complements open; discrete radii trivialize boundary spheres.",
-          "explain": "Both parts contribute. (a): the nesting/disjointness of ultrametric balls makes the complement a union of open balls, hence open — so $B(a,r)$ is closed. (c): the $p$-adic norm takes values in $\\{p^n:n\\in\\mathbb{Z}\\}\\cup\\{0\\}$, so for $r$ not a power of $p$ the 'sphere' $\\{|x-a|_p=r\\}$ is empty and the open and closed balls of that radius coincide trivially. Both observations together explain clopen-ness for all radii."
+          "explain": "Both parts contribute. First, the nesting/disjointness of ultrametric balls makes the complement a union of open balls, hence open — so $B(a,r)$ is closed. Second, the $p$-adic norm takes values in $\\{p^n:n\\in\\mathbb{Z}\\}\\cup\\{0\\}$, so for $r$ not a power of $p$ the 'sphere' $\\{|x-a|_p=r\\}$ is empty and the open and closed balls of that radius coincide trivially. Both observations together explain clopen-ness for all radii."
         },
         {
           "type": "mcq",
@@ -173,7 +173,7 @@
           "choices": [
             "their first $n$ digits agree and the $n$th disagrees",
             "$x$ and $y$ are congruent mod $p^n$ but differ mod $p^{n+1}$",
-            "both (a) and (b)",
+            "both the digit condition and the congruence condition hold (they are equivalent)",
             "they agree only on $a_0$"
           ],
           "answer": 2,
