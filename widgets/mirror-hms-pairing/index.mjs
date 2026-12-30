@@ -1,6 +1,6 @@
 // mirror-hms-pairing widget — bespoke registry entry.
 //
-// Homological-mirror-symmetry pairing widget: clicking a B-side coherent sheaf on a Calabi-Yau X reveals its conjectured A-side Lagrangian mirror on the dual Y, illustrating the equivalence D^bCoh(X) = Fuk(Y).
+// Homological mirror symmetry on an elliptic curve (Polishchuk–Zaslow). The reader picks two stable sheaves, predicts the total dimension of Ext between them, and checks it against the crossings of their mirror lines on a flat torus, counted from the drawn curves. A slider tensors both by a power of L, which shears both lines and leaves the count alone.
 //
 // Exports:
 //   renderMarkup(params) -> <div class="widget"> ... </div>
