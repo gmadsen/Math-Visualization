@@ -197,6 +197,28 @@ const PAGES = [
     outcomes: ['prediction w-moments shown'],
   },
   {
+    // Mathematical physics. Goals met by keyboard, taps and a drag, impossible ones conceded, and
+    // seeded samples (js/figures/bell-samples.mjs) that appear only after a prediction.
+    page: 'quantum-information.html',
+    interact: [
+      { widget: 'w-bell-joint', keys: '[data-key=b]', press: Array(18).fill('ArrowLeft'), verify: goalState('met') },
+      { widget: 'w-bell-joint', click: '.mv-target-tab >> nth=2', verify: goalState('open') },
+      { widget: 'w-bell-joint', click: '.mv-targets-acts .mv-linkbtn', verify: goalState('conceded') },
+      { widget: 'w-bell-tables', click: '[data-key=t2]', verify: goalState('met') },
+      { widget: 'w-bell-tables', click: '.mv-target-tab >> nth=2', verify: goalState('open') },
+      { widget: 'w-bell-tables', click: '#bt-add', verify: goalState('open') },
+      { widget: 'w-bell-tables', click: '[data-key=t2]' },
+      { widget: 'w-bell-tables', click: '#bt-add', verify: goalState('met') },
+      { widget: 'w-bell-directions', keys: '[data-key=b1]', press: Array(15).fill('ArrowLeft'), verify: goalState('met') },
+      { widget: 'w-bell-directions', drag: '[data-key=a1]', by: [40, 60], verify: goalState('met') },
+      { widget: 'w-bell-samples', click: '.mv-choice >> nth=0', verify: async (w) => assert(!(await w.locator('#w-bell-samples-n').isVisible()), 'the samples move before a prediction') },
+      { widget: 'w-bell-samples', click: '.mv-commit-reveal', verify: chartSays('17 from tables', 1) },
+      { widget: 'w-bell-samples', range: '#w-bell-samples-n', verify: chartSays('Estimates above', 1) },
+    ],
+    outcomes: ['goal w-bell-joint#1 met', 'goal w-bell-joint#3 met', 'goal w-bell-tables#1 met', 'goal w-bell-tables#3 met', 'goal w-bell-directions#1 met', 'prediction w-bell-samples wrong'],
+    quiz: 'qi-chsh',
+  },
+  {
     // Analysis. The two-chart figure module (js/figures/mobius-three-points.mjs):
     // a wrong guess, its correction, moved anchors, a collision, infinity, the keyboard.
     page: 'mobius-transformations.html',
@@ -578,14 +600,27 @@ const PAGES = [
     quiz: 'simply-connected',
   },
   {
-    // The picture follows the family of open sets however it was set: a
-    // preset, "clear", or a subset button.
+    // Point-set topology, on the teaching patterns: families of open sets, a finite
+    // map, sets chosen by two taps, a subcover, a cut, and an asked proof step.
     page: 'point-set-topology.html',
     interact: [
-      { widget: 'w-top', click: '#top-ex1', verify: openSetsDrawn(15) },
-      { widget: 'w-top', click: '#top-clear', verify: openSetsDrawn(0) },
-      { widget: 'w-top', click: '#top-grid button >> nth=3', verify: openSetsDrawn(1) },
+      { widget: 'w-top', click: '[data-key=o3]', verify: goalState('met') },
+      { widget: 'w-cont', click: '[data-key="X:0"]' },
+      { widget: 'w-cont', click: '[data-key="S:0"]', verify: goalState('met') },
+      { widget: 'w-wrap', click: '[data-key=l0]', verify: goalState('open') },
+      { widget: 'w-wrap', click: '[data-key=l3]', verify: goalState('met') },
+      { widget: 'w-cut', click: '[data-key=v2]', verify: goalState('met') },
+      { widget: 'w-comp', click: '[data-key=n0]', verify: goalState('open') },
+      { widget: 'w-comp', click: '[data-key=n7]', verify: goalState('met') },
+      { widget: 'w-hb', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-hb', click: '.ps-ask .mv-choice >> nth=0', verify: proofStep(true, 2) },
+      { widget: 'w-conn', click: '.mv-target-tab >> nth=2', verify: goalState('open') },
+      { widget: 'w-conn', click: '.mv-targets-acts .mv-linkbtn', verify: goalState('conceded') },
+      { widget: 'w-ladder', click: '.mv-choice >> nth=2' },
+      { widget: 'w-ladder', click: '.mv-commit-reveal' },
     ],
+    outcomes: ['goal w-top#1 met', 'goal w-cont#1 met', 'goal w-wrap#1 met', 'goal w-cut#1 met', 'goal w-comp#1 met', 'prediction w-hb#2 correct', 'goal w-conn#3 met', 'prediction w-ladder correct'],
+    quiz: 'open-sets',
   },
   {
     // Modular forms & L-functions. Readouts rewritten through setMathHTML must
@@ -873,14 +908,6 @@ function litCells(n) {
     assert(got === n, `w-pb lights ${got} pullback cells, expected ${n}`);
   };
 }
-// w-top draws one outline per non-empty open set, around the points in it.
-function openSetsDrawn(n) {
-  return async (w) => {
-    const got = await w.locator('#top-svg rect').count();
-    const points = await w.locator('#top-svg circle').count();
-    assert(got === n && points === 4, `w-top draws ${got} open sets and ${points} points, expected ${n} and 4`);
-  };
-}
 function diffMarks(n) {
   return async (w) => {
     const got = await w.locator('svg .mv-diff').count();
@@ -1154,6 +1181,19 @@ const META_PAGES = [
     check: async (page) => {
       const tours = await page.locator('section[id]').count();
       assert(tours >= 10, `tours shows ${tours} tour sections, expected ≥ 10`);
+      // A card opens its tour alone, the bar above it stays in view on scrolling, and "All tours" goes back.
+      await page.locator('.tour-card[data-tour="one-triangle"]').click();
+      const open = () => page.locator('section.tour:visible').evaluateAll((els) => els.map((e) => e.id).join());
+      assert(await open() === 'one-triangle', `the card opened "${await open()}"`);
+      await page.locator('section.tour:visible details summary').click();
+      await page.waitForTimeout(600);
+      const under = await page.evaluate(() => {
+        const r = document.querySelector('#tour-back .back-btn').getBoundingClientRect();
+        return document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.className;
+      });
+      assert(under === 'back-btn', `"All tours" is covered by "${under}"`);
+      await page.locator('#tour-back .back-btn').click();
+      assert(await open() === '', `"All tours" left "${await open()}" open`);
     },
   },
   {
