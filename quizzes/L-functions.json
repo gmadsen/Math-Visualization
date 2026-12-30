@@ -193,13 +193,13 @@
           "type": "mcq",
           "q": "Two elliptic curves over $\\mathbb Q$ have the same L-function. What follows?",
           "choices": [
-            "They have the same number of rational points of finite order",
+            "There is a homomorphism between them that is not $0$, defined over $\\mathbb Q$",
             "They are isomorphic over $\\mathbb Q$",
             "They have the same equation",
-            "There is a homomorphism between them that is not $0$, defined over $\\mathbb Q$"
+            "They have the same number of rational points of finite order"
           ],
-          "answer": 3,
-          "explain": "This is a theorem of Faltings. The curves $y^2+y=x^3-x^2$ and $y^2+y=x^3-x^2-10x-20$ are an example, and they are not isomorphic.",
+          "answer": 0,
+          "explain": "This is a theorem of Faltings. The curves $y^2+y=x^3-x^2$ and $y^2+y=x^3-x^2-10x-20$ are an example, and they are not isomorphic. The curve $y^2+y=x^3-x^2-7820x-263580$ has the same L-function too, but it has only one rational point of finite order, and the first two have five.",
           "hint": "Think of the two curves of conductor $11$."
         },
         {
@@ -207,11 +207,11 @@
           "q": "$E$ is given by an equation whose discriminant is as small as possible, and modulo $p$ the curve has a cusp. What is the factor of $L(E,s)$ at $p$?",
           "choices": [
             "$\\frac1{1-p^{-s}}$",
-            "$1$",
+            "$\\frac1{1+p^{1-2s}}$",
             "$\\frac1{1+p^{-s}}$",
-            "$\\frac1{1+p^{1-2s}}$"
+            "$1$"
           ],
-          "answer": 1,
+          "answer": 3,
           "explain": "For a cusp $a_p=0$, and there is no term with $p^{1-2s}$ for bad primes.",
           "hint": "What is $a_p$ for a cusp?"
         }
@@ -236,24 +236,24 @@
           "type": "mcq",
           "q": "Why is there at most one continuation of $\\zeta$ to $\\mathbb C$ without the point $1$?",
           "choices": [
-            "Every function has at most one zero",
             "A holomorphic function on $\\mathbb C$ is bounded",
+            "Two holomorphic functions on a connected region that agree on a disk are equal",
             "The series converges everywhere except at $1$",
-            "Two holomorphic functions on a connected region that agree on a disk are equal"
+            "Every function has at most one zero"
           ],
-          "answer": 3,
+          "answer": 1,
           "explain": "This is the identity theorem."
         },
         {
           "type": "mcq",
           "q": "$\\zeta(0)=-\\frac12$. What does this mean?",
           "choices": [
-            "The holomorphic function that continues the series has the value $-\\frac12$ at $0$",
             "The sum $1+1+1+\\cdots$ converges to $-\\frac12$",
+            "$\\zeta$ has a pole at $0$",
             "The Euler product converges at $s=0$",
-            "$\\zeta$ has a pole at $0$"
+            "The holomorphic function that continues the series has the value $-\\frac12$ at $0$"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "The series diverges at $s=0$. The value belongs to the continued function."
         }
       ],
@@ -262,12 +262,12 @@
           "type": "mcq",
           "q": "$L(f,s)$ is the L-function of a newform. Where are its trivial zeros?",
           "choices": [
-            "At $s=1,2,3,\\dots$",
-            "At all $s$ with $\\operatorname{Re}s=\\frac k2$",
             "At $s=0,-1,-2,\\dots$",
+            "At all $s$ with $\\operatorname{Re}s=\\frac k2$",
+            "At $s=1,2,3,\\dots$",
             "It has none"
           ],
-          "answer": 2,
+          "answer": 0,
           "explain": "$\\Lambda(f,s)$ is holomorphic there, and $\\frac1{\\Gamma(s)}$ is $0$.",
           "hint": "Where does $\\Gamma$ have poles?"
         },
@@ -301,12 +301,12 @@
           "type": "mcq",
           "q": "Which number of an imaginary quadratic field $K$ can we compute from $L(1,\\chi)$ and $d$?",
           "choices": [
-            "The class number",
-            "The degree of $K$",
             "The number of primes that split in $K$",
+            "The degree of $K$",
+            "The class number",
             "The number of subfields of $K$"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "$h=\\frac{w\\sqrt{|d|}}{2\\pi}\\,L(1,\\chi)$."
         },
         {
@@ -320,12 +320,12 @@
           "type": "mcq",
           "q": "What does the conjecture of Birch and Swinnerton-Dyer compare with the rank of $E(\\mathbb Q)$?",
           "choices": [
-            "The value $L(E,2)$",
+            "The order of the zero of $L(E,s)$ at $s=1$",
             "The conductor of $E$",
             "The number of primes with $a_p=0$",
-            "The order of the zero of $L(E,s)$ at $s=1$"
+            "The value $L(E,2)$"
           ],
-          "answer": 3,
+          "answer": 0,
           "explain": "$s=1$ is the centre of the functional equation."
         }
       ],
@@ -335,11 +335,11 @@
           "q": "Why is $L(1,\\chi)\\ne0$ for the character of an imaginary quadratic field?",
           "choices": [
             "Because all terms of the series are positive",
-            "Because it is a positive number times $h$, and $h\\ge1$",
+            "Because the series converges",
             "Because $\\chi(1)=1$",
-            "Because the series converges"
+            "Because it is a positive number times $h$, and $h\\ge1$"
           ],
-          "answer": 1,
+          "answer": 3,
           "explain": "The class group contains at least the trivial class. The terms $\\frac{\\chi(n)}n$ have both signs.",
           "hint": "Use the class number formula."
         },
