@@ -141,11 +141,11 @@ const PAGES = [
     // whose correct answer is that it cannot be done, and a figure module.
     page: 'complex-analysis.html',
     interact: [
-      { widget: 'w-mobius-drag', drag: '#mobdrag-svg [data-key="z"]', by: [-60, 40] },
-      { widget: 'w-arithmetic', keys: '#ar-svg [data-key="w"]', press: ['ArrowLeft', 'ArrowLeft', 'ArrowUp'], verify: goalState('met') },
-      { widget: 'w-contour', click: '#ct-teach .mv-targets-acts button >> nth=0', verify: goalState('conceded') },
+      { widget: 'w-mobius-drag', drag: '#w-mobius-drag-board [data-key="z"]', by: [-60, 40] },
+      { widget: 'w-arithmetic', keys: '#w-arithmetic-board [data-key="w"]', press: ['ArrowLeft', 'ArrowLeft', 'ArrowUp'], verify: goalState('met') },
+      { widget: 'w-contour', click: '#w-contour-teach .mv-targets-acts button >> nth=0', verify: goalState('conceded') },
       { widget: 'w-liouville', range: '#w-liouville-k' },
-      { widget: 'w-singularity', click: '#sg-svg [data-key="d4"]', verify: goalState('met') },
+      { widget: 'w-singularity', click: '#w-singularity-board [data-key="d4"]', verify: goalState('met') },
     ],
   },
   {
@@ -1470,7 +1470,7 @@ const PHONE_PAGES = [
   { page: 'fluid-dynamics.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-loop', 'c'], ['w-pair', 'b']], 'w-pair') },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.
-  { page: 'complex-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['mobdrag-svg', 'ct-svg']) },
+  { page: 'complex-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['w-mobius-drag-board', 'w-contour-board']) },
   { page: 'real-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['w-mvt-board']) },
   { page: 'homological.html', phone: true, check: (page) => phoneFigureCheck(page, ['rs-svg']) },
 ];
