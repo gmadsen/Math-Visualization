@@ -222,8 +222,8 @@ const PAGES = [
       { widget: 'w-dih', click: '#dh-b [data-v="r"]' },
       { widget: 'w-dih', click: '#dh-b [data-v="s"]', verify: goalState('met') },
       { widget: 'w-clock', click: '[data-key=c5]', verify: goalState('met') },
-      { widget: 'w-eucl', click: '.ps-chip >> nth=1', verify: proofStep(false) },
-      { widget: 'w-eucl', click: '.ps-ask .mv-choice >> nth=0', verify: proofStep(true) },
+      { widget: 'w-eucl', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-eucl', click: '.ps-ask .mv-choice >> nth=0', verify: proofStep(true, 2) },
       { widget: 'w-quot', click: '[data-key=A1]', verify: goalState('met') },
       { widget: 'w-quot', click: '.mv-target-tab >> nth=1', verify: goalState('open') },
       { widget: 'w-quot', click: '.mv-targets-acts .mv-linkbtn', verify: goalState('conceded') },
@@ -506,12 +506,12 @@ async function boundaryBroken(w) {
   assert((await w.locator('#enr-svg path[stroke="var(--pink)"]').count()) === 1, 'w-enr: the violated distance is not marked');
   assert((await w.locator('#enr-svg path[stroke-dasharray="7 4"]').count()) === 2, 'w-enr: the two-step path is not marked');
 }
-function proofStep(shown) {
+function proofStep(shown, step = 3) {
   return async (w) => {
     const body = (await w.locator('.ps-step-body').textContent()).trim();
-    assert(shown ? body.length > 0 : body === '', `w-proof step 3 body ${shown ? 'still withheld' : 'shown before its question is answered'}`);
-    const next = await w.locator('.ps-chip >> nth=3').isDisabled();
-    assert(next === !shown, `w-proof step 4 chip is ${next ? 'disabled' : 'enabled'} ${shown ? 'after' : 'before'} the answer`);
+    assert(shown ? body.length > 0 : body === '', `proof step ${step} body ${shown ? 'still withheld' : 'shown before its question is answered'}`);
+    const next = await w.locator(`.ps-chip >> nth=${step}`).isDisabled();
+    assert(next === !shown, `proof step ${step + 1} chip is ${next ? 'disabled' : 'enabled'} ${shown ? 'after' : 'before'} the answer`);
   };
 }
 
