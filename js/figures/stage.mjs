@@ -134,6 +134,8 @@ export function startStage(host, { label, solid, view, reach, sphere = 1 }) {
       const tries = [[away + lw / 2, 0], [-away - lw / 2, 0], [0, -away - lh / 2], [0, away + lh / 2], [away + lw / 2, -lh], [-away - lw / 2, -lh], [away + lw / 2, lh], [-away - lw / 2, lh]].map(([a, b]) => ({ x: x + a, y: y + b, w: lw, h: lh }));
       const hits = (/** @type {typeof tries[0]} */ r) => taken.filter((o) => Math.abs(o.x - r.x) < (o.w + r.w) / 2 && Math.abs(o.y - r.y) < (o.h + r.h) / 2).length * 10
         + spots.filter((s) => Math.abs(s.x - r.x) < r.w / 2 + 5 && Math.abs(s.y - r.y) < r.h / 2 + 5).length
+        // A name nearer to another point than to its own reads as that point's.
+        + spots.filter((s) => Math.hypot(s.x - x, s.y - y) > 1 && s.d.text && Math.hypot(s.x - r.x, s.y - r.y) < Math.hypot(x - r.x, y - r.y)).length * 3
         + Math.min(3, drawn.filter(([a, b]) => Math.abs(a - r.x) < r.w / 2 + 2 && Math.abs(b - r.y) < r.h / 2 + 2).length) * 0.5
         + (r.x - r.w / 2 < 0 || r.x + r.w / 2 > w || r.y - r.h / 2 < 0 || r.y + r.h / 2 > h ? 100 : 0);
       const best = tries.reduce((a, b) => (hits(b) < hits(a) ? b : a));

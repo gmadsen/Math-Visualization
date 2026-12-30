@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://math-vis.local/widgets/mobius-sky/schema.json",
+  "title": "mobius-sky widget params",
+  "description": "Where a moving observer sees a star: the sky as a sphere and as the complex plane, moved by a boost. The reader predicts, then changes the speed, the heading and the star. A figure module (js/figures/mobius-sky.mjs): the plane on JSXGraph and the sphere on Three.js; the build draws the plane as its static form. The mathematics lives in js/figures/celestial.mjs and js/figures/mobius-sky-scene.mjs, not in params.",
+  "meta": {
+    "family": "figure-module",
+    "dimension": "3d",
+    "gesture": "drag",
+    "role": "exploratory"
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "widgetId",
+    "title",
+    "hint"
+  ],
+  "properties": {
+    "widgetId": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+      "description": "DOM id on the outer `<div class=\"widget\">`; the board, controls and readout ids are derived from it (`<id>-board`, `<id>-reset`, `<id>-out`, …)."
+    },
+    "title": {
+      "type": "string",
+      "description": "Widget title (plain text; escaped)."
+    },
+    "hint": {
+      "type": "string",
+      "description": "What the reader can do with the live figure, with $…$ maths. The static form shows its own note instead."
+    }
+  }
+}

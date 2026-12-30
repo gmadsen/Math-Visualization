@@ -613,6 +613,68 @@
           "explain": "$S$ fixes $i$ with factor $i^{10}=-1$, so $f(i)=-f(i)$. For weight $12$ the factor would be $1$ and the law would say nothing."
         }
       ]
+    },
+    "mobius-celestial-sphere": {
+      "title": "The sky of a moving observer",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "You see a star exactly behind you, opposite to your heading. You double your rapidity. Where do you see the star now?",
+          "choices": [
+            "Still exactly behind",
+            "A little to one side",
+            "At right angles to the heading",
+            "Ahead"
+          ],
+          "answer": 0,
+          "hint": "Which directions are the fixed points of the map?",
+          "explain": "The direction behind is a fixed point. It repels: stars near it move away from it, but a star exactly there stays."
+        },
+        {
+          "type": "numeric",
+          "q": "Standing still you see a star at $90^\\circ$ from the direction you will fly in. Moving, you see it at $60^\\circ$. What is your speed $\\beta$, as a fraction of the speed of light?",
+          "answer": 0.5,
+          "tol": 0.005,
+          "hint": "At right angles the star's height along the heading is $0$. What does the formula for $n_3'$ give?",
+          "explain": "With $n_3=0$ the new height is $n_3'=\\beta$. The height is the cosine of the angle from the heading, and $\\cos60^\\circ=\\frac12$."
+        },
+        {
+          "type": "mcq",
+          "q": "Standing still you see twelve stars that lie on one circle in the sky. What does a fast observer see?",
+          "choices": [
+            "Twelve stars on one circle, perhaps of another size",
+            "Twelve stars on an ellipse, flattened along the heading",
+            "Twelve stars on a circle only if the heading is its centre",
+            "Twelve stars on no particular curve"
+          ],
+          "answer": 0,
+          "hint": "What kind of map moves the sky, and what does it do to circles?",
+          "explain": "The sky moves by a Möbius map, and those send circles on the sphere to circles, whatever the heading."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "You fly straight up and the sky moves by $z\\mapsto2z$. From your ship a probe flies straight up, and its sky moves by a further $z\\mapsto3z$. How fast does the probe move for someone on the ground? Give $\\beta$ to three decimals.",
+          "answer": 0.946,
+          "tol": 0.002,
+          "hint": "The two maps compose to $z\\mapsto6z$, so $e^\\eta=6$.",
+          "explain": "From $e^{2\\eta}=\\frac{1+\\beta}{1-\\beta}=36$ comes $\\beta=\\frac{35}{37}\\approx0.946$. The single speeds are $0.6$ and $0.8$: they do not add, and the result stays below $1$."
+        },
+        {
+          "type": "mcq",
+          "q": "The sky of an observer moves by $z\\mapsto\\dfrac{5z+3}{3z+5}$. Which number is the heading?",
+          "choices": [
+            "$1$",
+            "$-1$",
+            "$\\frac35$",
+            "$\\infty$"
+          ],
+          "answer": 0,
+          "hint": "Find the two fixed points. Which one attracts?",
+          "explain": "The fixed points solve $3z^2-3=0$, so they are $1$ and $-1$. The vectors $(1,1)$ and $(-1,1)$ are multiplied by $8$ and $2$, so the factor at $1$ is $\\frac28=\\frac14$: it attracts. The stars crowd towards $1$, with $e^\\eta=4$."
+        }
+      ]
     }
   }
 }
