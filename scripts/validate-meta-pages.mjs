@@ -137,7 +137,7 @@ for (const s of sections) {
 const META_PAGES = [
   'index.html', 'topics.html', 'pathway.html', 'mindmap.html', 'tours.html', 'history.html',
   'search.html', 'tags.html', 'progress.html', 'review.html', 'updates.html',
-  'widgets.html', 'latex-cheatsheet.html', 'whos-who.html', 'open-problems.html',
+  'gallery.html', 'widgets.html', 'latex-cheatsheet.html', 'whos-who.html', 'open-problems.html',
   'counterexamples.html',
 ];
 const STALE = [

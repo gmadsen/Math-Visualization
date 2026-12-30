@@ -1,14 +1,119 @@
 {
   "topic": "mobius-transformations",
   "title": "Möbius transformations",
-  "hero": "<section class=\"hero\">\n  <h1>Möbius transformations</h1>\n  <p class=\"sub\">The maps $z\\mapsto\\frac{az+b}{cz+d}$ bend a square grid into circles, yet three points pin one down completely. Work out where a fourth point has to go, then see why.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Möbius transformations</h1>\n  <p class=\"sub\">The maps $z\\mapsto\\frac{az+b}{cz+d}$ are matrices in disguise. Seen that way, infinity is an ordinary point, composing is multiplying, the tangent repeats after half a turn, and three points decide everything.</p>\n</section>",
   "sections": [
+    {
+      "id": "projective-coordinates",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"projective-coordinates\">\n<h2>1. A matrix becomes a fraction</h2>\n<p>The formula $\\frac{1}{z}$ breaks at $0$, and the usual repair is to declare $\\frac10=\\infty$. It works, but it looks like a rule made up for the occasion. There is a way of writing numbers in which nothing breaks and nothing has to be declared.</p>\n<p>Draw the plane with coordinates $(X,Y)$ and the horizontal line $Y=1$. A line through the origin meets $Y=1$ in one point $(x,1)$, so <em>lines through the origin stand for numbers</em>. The line spanned by $(X,Y)$ stands for $x=X/Y$, and any other vector on it gives the same ratio. Write $[X:Y]$ for the line, so that $[1:2]=[2:4]=[-1:-2]$ all mean $\\tfrac12$. One line never meets $Y=1$: the horizontal one, $[1:0]$. It is as good a line as the others, and it is what we call $\\infty$. The set of all these lines is the <strong>projective line</strong>.</p>\n<p>Now let a matrix act. An invertible matrix $M=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}$ takes lines through the origin to lines through the origin. What does it do to the numbers they stand for?</p>\n\n<h3>Turn the line, predict the number</h3>\n<p>The figure opens with $M=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$, which swaps the two coordinates, and the line for $x=\\tfrac12$. Before you touch anything, decide where the swapped line will meet $Y=1$, and put $G$ there.</p>\n\n"
+        },
+        {
+          "type": "widget",
+          "slug": "mobius-lines",
+          "params": {
+            "widgetId": "w-lines",
+            "title": "From a matrix to a fraction",
+            "hint": "Drag $G$ to where you think the image of the line meets $Y=1$, then check. Then turn $v$ and change $M$: watch which changes move $T(x)$ and which do not."
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n\n<p>The vector $(x,1)$ goes to $(ax+b,\\;cx+d)$, and the line through that meets $Y=1$ where the ratio says:</p>\n<p>$$[X:Y]\\longmapsto[aX+bY:cX+dY],\\qquad x\\longmapsto\\frac{ax+b}{cx+d}.$$</p>\n<p>So a Möbius map is a linear map, looked at through the chart $Y=1$. The denominator is only the act of scaling back to height $1$. With the answer showing, three experiments:</p>\n<ul>\n  <li><strong>Multiply $M$ by $-3$.</strong> The vector $Mv$, the thick part of the line, turns round and grows, but it stays on the same line, so $T(x)$ does not move. A matrix and its non-zero multiples are the same Möbius map.</li>\n  <li><strong>Lay the line flat</strong>, with $v=(1,0)$. That is $x=\\infty$, and the reciprocal takes it to $0$. Stand it upright for the other half of the exchange. No division by zero took place.</li>\n  <li><strong>Choose determinant zero.</strong> Every line lands on the same image, so the map has forgotten $x$. The dashed line is worse off: its vectors go to $0$, which spans nothing, and that $x$ has no image at all. This is why the definition asks for $ad-bc\\neq0$.</li>\n</ul>\n\n<div class=\"note\"><strong>What the picture leaves out.</strong> The plane drawn here is $\\mathbb R^2$. When the entries are complex, $X$ and $Y$ are complex too, the \"lines\" live in $\\mathbb C^2$, and there is no drawing them. The algebra is unchanged, and the number $z=X/Y$ is now a point of a plane of its own. Choose the rotation $iz$, or draw \"points of the complex plane\", to see that chart instead. The set of complex lines is the Riemann sphere, $\\hat{\\mathbb C}=\\mathbb C\\cup\\{\\infty\\}$.</div>\n\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./complex-analysis.html#mobius-transformations\">Möbius transformations</a></li>\n    <li><a href=\"./projective-plane.html#homog\">Homogeneous equations and charts</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mobius-transformations.html#composition\">Möbius transformations</a> · Composition is matrix multiplication</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "mobius-projective-coordinates",
+          "html": "<div class=\"quiz\" data-concept=\"mobius-projective-coordinates\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n</section>\n"
+        }
+      ]
+    },
+    {
+      "id": "composition",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"composition\">\n<h2>2. Composition is multiplication</h2>\n<p>Substitute one fraction into another, say $\\frac{1}{z+1}$ into $\\frac{2z+1}{z-3}$, and you get a page of clearing denominators. But both maps are matrices acting on lines, and doing one matrix after another is multiplying them. If $M$ gives $S$ and $N$ gives $T$, then</p>\n<p>$$S\\circ T\\ \\text{ is given by }\\ MN,\\qquad\\text{with the right-hand factor acting first,}$$</p>\n<p>just as $T$ acts first in $S(T(z))$. Matrix products depend on their order. Does the order of two Möbius maps matter as well?</p>\n\n<h3>The same two maps, both ways round</h3>\n<p>On the left $2$ goes through $P(z)=1/z$ and then through $Q(z)=z+1$. On the right it will go through $Q$ first. Work out where it ends and put $G$ there.</p>\n\n"
+        },
+        {
+          "type": "widget",
+          "slug": "mobius-order",
+          "params": {
+            "widgetId": "w-order",
+            "title": "Does the order matter?",
+            "hint": "Drag $G$ to where you think $z$ ends when $Q$ goes first, then check. Then look for two maps that can be swapped."
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n\n<p>One way round $2\\mapsto\\tfrac12\\mapsto\\tfrac32$, the other $2\\mapsto3\\mapsto\\tfrac13$. So $1+\\frac1z$ and $\\frac{1}{1+z}$ are different maps, and their matrices $\\begin{pmatrix}1&1\\\\1&0\\end{pmatrix}$ and $\\begin{pmatrix}0&1\\\\1&1\\end{pmatrix}$ are not multiples of one another.</p>\n<p>Look for pairs where the order makes no difference. $-z$ and $2z$ are one. A better one is $-z$ and $\\frac1z$: the two products are</p>\n<p>$$\\begin{pmatrix}-1&0\\\\0&1\\end{pmatrix}\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix},\\qquad\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}\\begin{pmatrix}-1&0\\\\0&1\\end{pmatrix}=\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}.$$</p>\n<p>The matrices differ, by the factor $-1$, and the maps are equal: both are $-\\frac1z$. Two Möbius maps commute exactly when their matrices commute <em>up to a scalar</em>.</p>\n<p>The same dictionary gives inverses for free. The inverse matrix is $\\frac{1}{ad-bc}\\begin{pmatrix}d&-b\\\\-c&a\\end{pmatrix}$, and the factor in front does not matter, so</p>\n<p>$$T(z)=\\frac{az+b}{cz+d}\\quad\\Longrightarrow\\quad T^{-1}(z)=\\frac{dz-b}{-cz+a}.$$</p>\n<p>Möbius maps therefore form a group: the invertible $2\\times2$ matrices, with multiples of one another counted as one. Its name is $\\mathrm{PGL}_2(\\mathbb C)$.</p>\n\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "mobius-composition",
+          "html": "<div class=\"quiz\" data-concept=\"mobius-composition\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mobius-transformations.html#tangent\">Möbius transformations</a> · The tangent as a projective coordinate</div>\n    <div><a href=\"./mobius-transformations.html#three-points\">Möbius transformations</a> · Three points decide a Möbius map</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n</section>\n"
+        }
+      ]
+    },
+    {
+      "id": "tangent",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"tangent\">\n<h2>3. Why the tangent repeats after half a turn</h2>\n<p>Sine and cosine need a full turn, $360^\\circ$, before they repeat. The tangent is their quotient, and it repeats after $180^\\circ$. Where did the other half go?</p>\n<p>Sine and cosine are the coordinates of a unit <em>vector</em> $v$. The tangent is the slope of the <em>line</em> that $v$ spans. To read the slope, let the line meet the vertical line $x=1$: the height there is $y/x$. This is a chart on the projective line like the one in section 1, except that it uses $y/x$ where section 1 used $X/Y$. Here the vertical line is the one at infinity.</p>\n\n<h3>Find every vector with a given slope</h3>\n<p>How many unit vectors have slope $1$? Decide first, then turn $v$ until you have found them all.</p>\n\n"
+        },
+        {
+          "type": "widget",
+          "slug": "mobius-tangent",
+          "params": {
+            "widgetId": "w-tangent",
+            "title": "Which vectors have this slope?",
+            "hint": "Drag $v$ round the circle until its line has the slope you are looking for. Keep going: watch how the graph and the vector repeat."
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n\n<p>There are two, at $45^\\circ$ and $225^\\circ$, and they are opposite: $v$ and $-v$. They are different vectors on the same line, so every function of the line agrees on them. The matrix says it too. Turning by $180^\\circ$ is $R_{180^\\circ}=-I$, which moves every vector and no line. The shorter period is no accident of division: the tangent is a function on a smaller space.</p>\n<p>Look for slope $\\infty$ as well. At $90^\\circ$ the line is parallel to $x=1$ and the graph has no point, but the line is there on the left like any other. The gap in the graph belongs to the chart, not to the circle of lines.</p>\n\n<h3>The addition formula is a matrix product</h3>\n<p>Turning by $\\alpha$ sends $(x,y)$ to $(x\\cos\\alpha-y\\sin\\alpha,\\;x\\sin\\alpha+y\\cos\\alpha)$. Divide to see what happens to the slope $t=y/x$:</p>\n<p>$$t\\longmapsto\\frac{x\\sin\\alpha+y\\cos\\alpha}{x\\cos\\alpha-y\\sin\\alpha}=\\frac{t+\\tan\\alpha}{1-t\\tan\\alpha}.$$</p>\n<p>A rotation of the plane is a Möbius map of slopes. Start from the line at angle $\\beta$, where $t=\\tan\\beta$. Since $R_\\alpha R_\\beta=R_{\\alpha+\\beta}$, the result has to be the slope at $\\alpha+\\beta$:</p>\n<p>$$\\tan(\\alpha+\\beta)=\\frac{\\tan\\alpha+\\tan\\beta}{1-\\tan\\alpha\\tan\\beta}.$$</p>\n<p>For $\\alpha=45^\\circ$ the map is $t\\mapsto\\frac{t+1}{1-t}$. Stop $v$ at $45^\\circ$ and press \"Turn by $45^\\circ$\" four times: the slope runs $1\\to\\infty\\to-1\\to0\\to1$, back where it began, while $v$ has only got as far as $-v$.</p>\n\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "mobius-tangent",
+          "html": "<div class=\"quiz\" data-concept=\"mobius-tangent\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n</section>\n"
+        }
+      ]
+    },
     {
       "id": "three-points",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"three-points\">\n<h2>1. Three points decide the map</h2>\n<p>A Möbius transformation $T(z)=\\dfrac{az+b}{cz+d}$, with $ad-bc\\neq0$, is written with four numbers, but multiplying all four by the same constant changes nothing. That leaves three to choose. So here is a question to settle by hand: if you are free to say where three points go, how much freedom is left for a fourth?</p>\n<p>Two conventions first. The map acts on the <strong><a href=\"./complex-analysis.html#riemann-sphere\" data-auto-inline-link=\"1\" data-concept-id=\"riemann-sphere\" data-blurb=\"Stereographic projection; ∞ as a point; circles/lines unified.\">Riemann sphere</a></strong> $\\hat{\\mathbb C}=\\mathbb C\\cup\\{\\infty\\}$, with $T(\\infty)=a/c$ and $T(-d/c)=\\infty$, or $T(\\infty)=\\infty$ when $c=0$. And triples are <em>ordered</em>: \"$A,B,C$ to $A',B',C'$\" means $A$ goes to $A'$, $B$ to $B'$ and $C$ to $C'$.</p>\n\n<h3>Say where the fourth point goes</h3>\n<p>On the left is a square grid with three anchors $A,B,C$ and a fourth point $D$. On the right is the image of that grid under the Möbius map that takes the anchors to $A',B',C'$. The straight lines have become circles, but the pattern of crossings survives: $D$ sits where two grid lines cross, so its image sits where their images cross. Count squares from the two heavy axes, put $G$ on the crossing you think is right, and check it.</p>\n\n"
+          "html": "<section id=\"three-points\">\n<h2>4. Three points decide the map</h2>\n<p>A Möbius transformation $T(z)=\\dfrac{az+b}{cz+d}$, with $ad-bc\\neq0$, is written with four numbers, but multiplying all four by the same constant changes nothing. That leaves three to choose. So here is a question to settle by hand: if you are free to say where three points go, how much freedom is left for a fourth?</p>\n<p>Two conventions first. As in section 1, the map acts on the <strong><a href=\"./complex-analysis.html#riemann-sphere\" data-auto-inline-link=\"1\" data-concept-id=\"riemann-sphere\" data-blurb=\"Stereographic projection; ∞ as a point; circles/lines unified.\">Riemann sphere</a></strong> $\\hat{\\mathbb C}=\\mathbb C\\cup\\{\\infty\\}$, with $T(\\infty)=a/c$ and $T(-d/c)=\\infty$, or $T(\\infty)=\\infty$ when $c=0$. And triples are <em>ordered</em>: \"$A,B,C$ to $A',B',C'$\" means $A$ goes to $A'$, $B$ to $B'$ and $C$ to $C'$.</p>\n\n<h3>Say where the fourth point goes</h3>\n<p>On the left is a square grid with three anchors $A,B,C$ and a fourth point $D$. On the right is the image of that grid under the Möbius map that takes the anchors to $A',B',C'$. The straight lines have become circles, but the pattern of crossings survives: $D$ sits where two grid lines cross, so its image sits where their images cross. Count squares from the two heavy axes, put $G$ on the crossing you think is right, and check it.</p>\n\n"
         },
         {
           "type": "widget",
