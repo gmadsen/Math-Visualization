@@ -50,6 +50,8 @@
    shape. Their points move freely, so a press off them moves nothing. */
 .widget[data-figure^="mobius-"] .mv-board { max-width: 760px; aspect-ratio: 760 / 384; }
 .widget:is([data-figure="mobius-order"], [data-figure="mobius-torus"]) .mv-board { aspect-ratio: 760 / 290; }
+.widget[data-figure="mobius-modular"] .mv-board { aspect-ratio: 760 / 300; }
+.widget[data-figure="mobius-weight"] .mv-board { aspect-ratio: 760 / 290; }
 .widget[data-figure="mobius-period"] .mv-board { aspect-ratio: 760 / 250; min-height: 0; }
 .widget[data-figure^="mobius-"][data-figure-state="live"] .mv-board { cursor: default !important; }
 .widget[data-figure] button:disabled { color: var(--mute); border-style: dashed; cursor: not-allowed; }
@@ -62,5 +64,6 @@
 .widget[data-figure^="mobius-"] input[aria-invalid="true"] { border-color: var(--pink); }
 @media (max-width: 560px) {
   .widget[data-figure^="mobius-"][data-figure-state="live"] .mv-board { aspect-ratio: 100 / 208; }
-  .widget:is([data-figure="mobius-order"], [data-figure="mobius-torus"], [data-figure="mobius-period"])[data-figure-state="live"] .mv-board { aspect-ratio: 100 / 150; }
+  .widget:is([data-figure="mobius-order"], [data-figure="mobius-torus"], [data-figure="mobius-period"], [data-figure="mobius-weight"])[data-figure-state="live"] .mv-board { aspect-ratio: 100 / 150; }
+  .widget[data-figure="mobius-modular"][data-figure-state="live"] .mv-board { aspect-ratio: 100 / 128; }
 }

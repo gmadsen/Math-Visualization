@@ -207,9 +207,87 @@
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./complex-analysis.html#liouville\">Liouville's theorem</a></li>\n    <li><a href=\"./modular-forms.html#lattices-in-C\">Lattices in C</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mobius-transformations.html#modular-invariance\">Möbius transformations</a> · Modular invariance: q against j</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
           "type": "quiz",
           "concept": "mobius-two-periods",
           "html": "<div class=\"quiz\" data-concept=\"mobius-two-periods\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n</section>\n"
+        }
+      ]
+    },
+    {
+      "id": "modular-invariance",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"modular-invariance\">\n<h2>7. Allow inversion as well</h2>\n<p>We have added steps to steps, and the plane rolled up neatly each time. Now mix a step with something that is not a step. On the upper half-plane take</p>\n<p>$$T(z)=z+1,\\qquad S(z)=-\\frac1z.$$</p>\n<p>$S$ swaps the inside and the outside of the unit circle and keeps $i$ where it is. Both are matrices with whole entries and determinant $1$,</p>\n<p>$$T=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix},\\qquad S=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix},$$</p>\n<p>and together they generate all such matrices. As maps they satisfy $S^2=1$ and $(ST)^3=1$; the matrices themselves give $-I$ both times, which is the identity map. Can a function survive both moves?</p>\n\n<h3>Bring the point into the shaded region</h3>\n<p>The shaded region lies above the unit circle, between $\\operatorname{Re}z=-\\tfrac12$ and $\\operatorname{Re}z=\\tfrac12$. Steer $z$ into it with $T$, $T^{-1}$ and $S$. Before each move decide which mark on the right will jump: the one for $q=e^{2\\pi iz}$, or the one for the function $j$.</p>\n\n"
+        },
+        {
+          "type": "widget",
+          "slug": "mobius-modular",
+          "params": {
+            "widgetId": "w-modular",
+            "title": "Which number survives every move?",
+            "hint": "Use the moves to carry $z$ into the shaded region. Watch $q$ and $j$ after each one. Then drag $z$ and try again."
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n\n<p>There is a method. Shift until the point is in the middle strip; if it is now inside the unit circle, apply $S$, which lifts it, because</p>\n<p>$$\\operatorname{Im}\\left(-\\frac1z\\right)=\\frac{\\operatorname{Im}z}{|z|^2}.$$</p>\n<p>Repeat. The point rises with each $S$, and it cannot do so for ever, so it arrives. Every point of the upper half-plane has a copy in the region, and the copies of the region under all the moves tile the half-plane. Move the slider to grow the tiling, one letter at a time.</p>\n<p>Now the two marks. $T$ moves neither. $S$ moves $q$ and leaves $j$ alone. The number $q$ belongs to the cylinder of section 5, which knows about $T$ only; choose \"$T$ alone\" to go back there. The function $j$ belongs to the smaller space in which $z$ and $-1/z$ count as one point as well. We say that $j$ is <strong>invariant</strong> under the modular group.</p>\n\n<h3>One point from each orbit</h3>\n<p>Points on the edge of the region can still be copies of each other: $T$ joins the two sides, and $S$ folds the arc over at $i$. To count each once, keep only the left side and the left half of the arc, drawn in orange. Two points are special:</p>\n<ul>\n  <li>At $z=i$ the move $S$ does nothing. There $j(i)=1728$.</li>\n  <li>At $z=e^{2\\pi i/3}$ apply $T$ and then $S$, and you are back where you started. There $j(e^{2\\pi i/3})=0$.</li>\n</ul>\n\n<div class=\"note\"><strong>How the values are found.</strong> The figure adds up the series $j=\\frac1q+744+196884\\,q+\\cdots$ in the form $E_4^3/\\Delta$, separately at $z$ and at the point it has reached. The moves are not used to get the second value from the first, so the agreement in the readout is a test. High up, $j$ grows like $e^{2\\pi\\operatorname{Im}z}$; the disk on the right squeezes the whole range in, with $\\infty$ on the rim.</div>\n\n<p>Where does such a function come from? Section 6 has the answer: $z$ and $-1/z$ describe lattices of the same shape, and so do $z$ and $z+1$. The function $j$ is a number attached to the shape, and it tells <a href=\"./modular-forms.html#jinv\">different shapes apart</a>.</p>\n\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./modular-forms.html#sl2z\">SL2(Z) action on the upper half-plane</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mobius-transformations.html#modular-covariance\">Möbius transformations</a> · Modular covariance and weight</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "mobius-modular-invariance",
+          "html": "<div class=\"quiz\" data-concept=\"mobius-modular-invariance\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n</section>\n"
+        }
+      ]
+    },
+    {
+      "id": "modular-covariance",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"modular-covariance\">\n<h2>8. Not invariant, but predictable</h2>\n<p>Invariant functions like $j$ are rare: a holomorphic one that stays bounded high up is constant. Allow a little less. Suppose $f$ does change when $z$ moves to $\\gamma z=\\frac{az+b}{cz+d}$, but by a factor you can foresee:</p>\n<p>$$f(\\gamma z)=(cz+d)^k\\,f(z).$$</p>\n<p>Such an $f$ is said to have <strong>weight</strong> $k$, and to be <strong>covariant</strong>. The factor is nothing new. It is the denominator that section 1 used to scale a vector back to height $1$: $\\gamma$ sends $(z,1)$ to $(cz+d)\\cdot(\\gamma z,1)$.</p>\n<p>The <a href=\"./modular-forms.html#eisen\">Eisenstein series</a> $E_4$ and $E_6$ are examples, of weights $4$ and $6$.</p>\n\n<h3>Predict the second value</h3>\n<p>In the figure $z=1+i$ and $\\gamma z=-1/z$, so $cz+d=z$. The value $E_4(z)\\approx1.46$ is marked on the right. A complex factor turns and stretches. How far does $(1+i)^4$ turn, and by how much does it stretch? Put $G$ where $E_4(-1/z)$ should be.</p>\n\n"
+        },
+        {
+          "type": "widget",
+          "slug": "mobius-weight",
+          "params": {
+            "widgetId": "w-weight",
+            "title": "Where does the value go?",
+            "hint": "Drag $G$ to where you expect $f(\\gamma z)$, then check. Then move $z$, and change $f$ and $\\gamma$: watch how far the value turns."
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n\n<p>The number $1+i$ has size $\\sqrt2$ and angle $45^\\circ$. Its fourth power has size $4$ and angle $180^\\circ$, so it is $-4$, and $E_4(-1/z)=-4\\,E_4(z)\\approx-5.82$. In general the value turns by $k$ times the angle of $cz+d$ and is stretched by $|cz+d|^k$. The dashed path follows the factor from $f(z)$; the green point is the series added up at $\\gamma z$. They meet.</p>\n<ul>\n  <li><strong>Choose $z+1$.</strong> Here $c=0$ and $d=1$, so the factor is $1$: a form of any weight has period $1$, and is a function of $q$.</li>\n  <li><strong>Choose weight $0$.</strong> The factor is $1$ whatever $\\gamma$ is. That is the invariance of section 7.</li>\n  <li><strong>Choose $E_6$ and $z=i$.</strong> The point does not move, and the factor is $i^6=-1$. So $E_6(i)=-E_6(i)$, which leaves only $E_6(i)=0$. The law alone has found a zero. In the same way $E_4$ vanishes at $e^{2\\pi i/3}$.</li>\n  <li><strong>Choose only the factor.</strong> The number $(cz+d)^4$ makes sense by itself, for every $z$ and $\\gamma$. It is a rule for changing values, not a function that obeys the rule. That one exists is the content of the theory.</li>\n</ul>\n\n<h3>Covariant pieces make invariant ones</h3>\n<p>Divide two forms of the same weight and the factors cancel. With $\\Delta=\\frac{E_4^3-E_6^2}{1728}$, which has weight $12$,</p>\n<p>$$j=\\frac{E_4^3}{\\Delta},\\qquad j(\\gamma z)=\\frac{(cz+d)^{12}E_4(z)^3}{(cz+d)^{12}\\Delta(z)}=j(z).$$</p>\n<p>It is how ratios of coordinates worked in section 1. A single coordinate $X$ or $Y$ changes when the vector is rescaled, and $X/Y$ does not. Values at the zeros agree too: $E_4(e^{2\\pi i/3})=0$ gives $j=0$, and $E_6(i)=0$ gives $\\Delta(i)=E_4(i)^3/1728$, that is $j(i)=1728$.</p>\n\n<div class=\"note\"><strong>Points, functions, forms.</strong> Three things have been moving in this chapter. A Möbius map moves <em>points</em>. An <em>invariant</em> function gives the same value at a point and its image, like $q$ under $T$ or $j$ under the whole modular group. A <em>covariant</em> one, a modular form, gives values that differ by $(cz+d)^k$. Functions that transform like this under a group of Möbius maps are called automorphic.</div>\n\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./modular-forms.html#eisen\">Eisenstein series</a></li>\n    <li><a href=\"./modular-forms.html#forms\">Definition of modular forms</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "mobius-modular-covariance",
+          "html": "<div class=\"quiz\" data-concept=\"mobius-modular-covariance\"></div>"
         },
         {
           "type": "raw",
