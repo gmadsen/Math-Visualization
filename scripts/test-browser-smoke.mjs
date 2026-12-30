@@ -48,6 +48,8 @@
 //   node scripts/test-browser-smoke.mjs --all-pages     also every other served page (topic checks / errors only)
 //   node scripts/test-browser-smoke.mjs --root <dir>    serve <dir> (a build-site.mjs output) instead of the repo
 //   node scripts/test-browser-smoke.mjs --browser chromium   Chromium instead of Firefox, with the phone check
+//   node scripts/test-browser-smoke.mjs --all-pages --shard 2/4   the second quarter of those pages; shards 1/4 to 4/4
+//                                                       together test every page once (CI runs them on separate machines)
 //   node scripts/test-browser-smoke.mjs --headed        show the browser (debugging)
 //
 // Deliberately NOT part of scripts/rebuild.mjs: the rebuild chain stays
@@ -243,6 +245,30 @@ const PAGES = [
     interact: [{ widget: 'w-diag', click: '#diag-next' }],
   },
   {
+    // Algebra & homological, on the teaching patterns: goals met with buttons and by
+    // tapping, an impossible goal conceded, a prediction, and an asked proof step.
+    page: 'algebra.html',
+    interact: [
+      { widget: 'w-as', click: '.mv-choice >> nth=0' },
+      { widget: 'w-as', click: '.mv-commit-reveal' },
+      { widget: 'w-dih', click: '#dh-b [data-v="s"]', verify: goalState('open') },
+      { widget: 'w-dih', click: '#dh-b [data-v="r"]' },
+      { widget: 'w-dih', click: '#dh-b [data-v="s"]', verify: goalState('met') },
+      { widget: 'w-clock', click: '[data-key=c5]', verify: goalState('met') },
+      { widget: 'w-eucl', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-eucl', click: '.ps-ask .mv-choice >> nth=0', verify: proofStep(true, 2) },
+      { widget: 'w-quot', click: '[data-key=A1]', verify: goalState('met') },
+      { widget: 'w-quot', click: '.mv-target-tab >> nth=1', verify: goalState('open') },
+      { widget: 'w-quot', click: '.mv-targets-acts .mv-linkbtn', verify: goalState('conceded') },
+      { widget: 'w-poly', click: '#pl-p [data-v="3"]', verify: goalState('met') },
+      { widget: 'w-jh', click: '[data-key=s2]', verify: goalState('open') },
+      { widget: 'w-jh', click: '[data-key=s4]', verify: goalState('met') },
+      { widget: 'w-nil', click: '#nl-b [data-v="8"]', verify: goalState('met') },
+    ],
+    outcomes: ['prediction w-as correct', 'goal w-dih#1 met', 'goal w-clock#1 met', 'prediction w-eucl#2 correct', 'goal w-quot#1 met', 'goal w-quot#2 met', 'goal w-poly#1 met', 'goal w-jh#1 met', 'goal w-nil#1 met'],
+    quiz: 'algebraic-structures',
+  },
+  {
     // Higher categories & toposes. Scrubber widget driven by its step buttons.
     page: 'elementary-topos-theory.html',
     interact: [{ widget: 'w-omega-scrub', click: 'button >> nth=2' }],
@@ -348,6 +374,12 @@ function typesetReadout(sel) {
 }
 
 // Figure-state checks for the category-theory teaching patterns.
+function goalState(state) {
+  return async (w) => {
+    const got = await w.locator('.mv-targets').getAttribute('data-state');
+    assert(got === state, `goal state is "${got}", expected "${state}"`);
+  };
+}
 function catGoal(state, dashed) {
   return async (w) => {
     const got = await w.locator('.mv-targets').getAttribute('data-state');
@@ -546,12 +578,12 @@ async function boundaryBroken(w) {
   assert((await w.locator('#enr-svg path[stroke="var(--pink)"]').count()) === 1, 'w-enr: the violated distance is not marked');
   assert((await w.locator('#enr-svg path[stroke-dasharray="7 4"]').count()) === 2, 'w-enr: the two-step path is not marked');
 }
-function proofStep(shown) {
+function proofStep(shown, step = 3) {
   return async (w) => {
     const body = (await w.locator('.ps-step-body').textContent()).trim();
-    assert(shown ? body.length > 0 : body === '', `w-proof step 3 body ${shown ? 'still withheld' : 'shown before its question is answered'}`);
-    const next = await w.locator('.ps-chip >> nth=3').isDisabled();
-    assert(next === !shown, `w-proof step 4 chip is ${next ? 'disabled' : 'enabled'} ${shown ? 'after' : 'before'} the answer`);
+    assert(shown ? body.length > 0 : body === '', `proof step ${step} body ${shown ? 'still withheld' : 'shown before its question is answered'}`);
+    const next = await w.locator(`.ps-chip >> nth=${step}`).isDisabled();
+    assert(next === !shown, `proof step ${step + 1} chip is ${next ? 'disabled' : 'enabled'} ${shown ? 'after' : 'before'} the answer`);
   };
 }
 
@@ -625,6 +657,47 @@ const META_PAGES = [
       await input.click();
       await page.keyboard.type('galois');
       await options.first().waitFor({ timeout: 5000 });
+    },
+  },
+  {
+    // The figures page: the opening view, a field from the rail, Back, a deep
+    // link, and a picture that opens its live figure.
+    page: 'gallery.html',
+    check: async (page) => {
+      const fields = JSON.parse(readFileSync(join(repoRoot, 'widgets/gallery.json'), 'utf8')).fields;
+      const names = (figures) => figures.map((f) => f.name).join(' | ');
+      const shows = async (heading, figures) => {
+        await page.locator('.gl-pane h2').filter({ hasText: heading }).waitFor({ timeout: 5000 })
+          .catch(() => { throw new AssertionFailure(`the figures page did not show "${heading}"`); });
+        await page.locator('.gl-fig').nth(figures.length - 1).waitFor({ timeout: 5000 }).catch(() => {});
+        const got = await page.locator('.gl-fig .gl-name').allTextContents();
+        assert(got.join(' | ') === names(figures), `"${heading}" shows ${got.join(' | ')}`);
+        // Every picture has something drawn in it, inside its frame.
+        const empty = await page.locator('.gl-fig').evaluateAll((as) => as.filter((a) => {
+          const svg = a.querySelector('svg');
+          const box = svg && svg.getBBox();
+          return !box || box.width * box.height === 0;
+        }).map((a) => a.getAttribute('href')));
+        assert(!empty.length, `nothing drawn for ${empty.join(', ')}`);
+      };
+      await shows('One from each field', fields.map((f) => f.figures[0]));
+      assert((await page.locator('.gl-rail a').count()) === fields.length + 1, 'the rail does not list every field');
+      const analysis = fields.find((f) => f.field === 'analysis').figures;
+      await page.locator('.gl-rail a[href="#analysis"]').click();
+      await shows('Analysis', analysis);
+      assert((await page.locator('.gl-rail a[aria-current]').getAttribute('href')) === '#analysis', 'the rail does not mark Analysis as current');
+      await page.goBack();
+      await shows('One from each field', fields.map((f) => f.figures[0]));
+      await page.goForward();
+      await shows('Analysis', analysis);
+      const { topic, widget } = analysis[0];
+      await Promise.all([page.waitForURL(new RegExp(`${topic}\\.html#${widget}$`), { timeout: NAV_TIMEOUT_MS }), page.locator('.gl-fig').first().click()]);
+      const top = await page.locator(`#${widget}`).evaluate((w) => w.getBoundingClientRect().top);
+      assert(top >= 0 && top < 720, `the picture opened ${topic}.html with its figure ${Math.round(top)}px down, off the screen`);
+      const deepUrl = page.url().replace(/[^/]*$/, '') + 'gallery.html#mathematical-physics';
+      await page.goto('about:blank');
+      await load(page, deepUrl);
+      await shows('Mathematical physics', fields.find((f) => f.field === 'mathematical-physics').figures);
     },
   },
   {
@@ -909,6 +982,7 @@ const PHONE_PAGES = [
   // Both were wider than a phone screen until their widest parts were contained.
   { page: 'latex-cheatsheet.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   { page: 'progress.html', phone: true, meta: true, check: phoneWidthCheck },
+  { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
 ];
 
 async function phoneWidthCheck(page) {
@@ -1137,15 +1211,22 @@ function topicSlugs() {
 }
 
 function parseArgs(argv) {
-  const out = { only: null, headed: false, allPages: false, root: repoRoot, browser: 'firefox' };
+  const out = { only: null, headed: false, allPages: false, root: repoRoot, browser: 'firefox', shard: null };
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--only') out.only = argv[++i].split(',').map((s) => s.trim().replace(/\.html$/, ''));
     else if (argv[i] === '--headed') out.headed = true;
     else if (argv[i] === '--all-pages') out.allPages = true;
     else if (argv[i] === '--root') out.root = resolve(argv[++i]);
     else if (argv[i] === '--browser' && ['chromium', 'firefox'].includes(argv[i + 1])) out.browser = argv[++i];
-    else if (argv[i] === '--help' || argv[i] === '-h') {
-      console.log('usage: node scripts/test-browser-smoke.mjs [--only page1,page2] [--all-pages] [--root dir] [--browser firefox|chromium] [--headed]');
+    else if (argv[i] === '--shard') {
+      const [, k, n] = (argv[++i] || '').match(/^([1-9]\d*)\/([1-9]\d*)$/) || [];
+      if (!k || +k > +n) {
+        console.error('--shard takes k/n with 1 <= k <= n, such as 2/4');
+        process.exit(2);
+      }
+      out.shard = { k: +k, n: +n };
+    } else if (argv[i] === '--help' || argv[i] === '-h') {
+      console.log('usage: node scripts/test-browser-smoke.mjs [--only page1,page2] [--all-pages] [--root dir] [--browser firefox|chromium] [--shard k/n] [--headed]');
       process.exit(0);
     } else {
       console.error(`unknown argument: ${argv[i]}`);
@@ -1580,6 +1661,18 @@ async function main() {
       process.exit(2);
     }
     specs = specs.filter((s) => args.only.includes(name(s)));
+  }
+  if (args.shard) {
+    // Dealt out in turn, not cut into runs: the sampled pages, which take
+    // longest, come first in the list, and this spreads them evenly.
+    const { k, n } = args.shard;
+    const total = specs.length;
+    specs = specs.filter((_, i) => i % n === k - 1);
+    if (!specs.length) {
+      console.error(`test-browser-smoke: shard ${k}/${n} of ${total} page(s) is empty`);
+      process.exit(2);
+    }
+    console.log(`test-browser-smoke: shard ${k}/${n}, ${specs.length} of ${total} pages`);
   }
 
   const t0 = Date.now();
