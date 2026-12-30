@@ -259,6 +259,28 @@ const PAGES = [
     interact: [{ widget: 'w-diag', click: '#diag-next' }],
   },
   {
+    // Algebra & homological, on the teaching patterns: goals met by tapping and by
+    // dragging, impossible goals conceded, a prediction, and asked proof steps.
+    page: 'homological.html',
+    interact: [
+      { widget: 'w-cc', click: '[data-key=e02]', verify: goalState('met') },
+      { widget: 'w-ex', click: '[data-key=x8]', verify: goalState('met') },
+      { widget: 'w-ex', click: '#ex-b [data-b="6"]', verify: goalState('open') },
+      { widget: 'w-snake', click: '.ps-chip >> nth=2', verify: proofStep(false) },
+      { widget: 'w-snake', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true) },
+      { widget: 'w-les', click: '[data-key=d2]', verify: goalState('met') },
+      { widget: 'w-proj', click: '.mv-target-tab >> nth=1', verify: goalState('open') },
+      { widget: 'w-proj', click: '.mv-targets-acts .mv-linkbtn', verify: goalState('conceded') },
+      { widget: 'w-extor', click: '#et-b [data-n="9"]', verify: goalState('met') },
+      { widget: 'w-dc', click: '[data-key=v10]' },
+      { widget: 'w-dc', click: '[data-key=v11]', verify: goalState('met') },
+      { widget: 'w-ts', click: '.mv-choice >> nth=1' },
+      { widget: 'w-ts', click: '.mv-commit-reveal' },
+    ],
+    outcomes: ['goal w-cc#1 met', 'goal w-ex#1 met', 'prediction w-snake#3 correct', 'goal w-les#1 met', 'goal w-proj#2 met', 'goal w-extor#1 met', 'goal w-dc#1 met', 'prediction w-ts correct'],
+    quiz: 'chain-complexes',
+  },
+  {
     // Algebra & homological, on the teaching patterns: goals met with buttons and by
     // tapping, an impossible goal conceded, a prediction, and an asked proof step.
     page: 'algebra.html',
