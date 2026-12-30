@@ -1,0 +1,61 @@
+<!doctype html>
+<!-- ABOUTME: A lab for issue 615. Open directly after checkout, no build needed. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where must the fourth point go? · Möbius lab</title>
+<link rel="stylesheet" href="../drawing-libraries/vendor/jsxgraph-1.14.4/jsxgraph.css">
+<style>
+*{box-sizing:border-box}
+body{background:#101824;color:#eff3fa;margin:auto;max-width:1000px;padding:3vh 4vw;font:16px/1.5 system-ui}
+h1,h2{font-family:Georgia,serif;font-weight:normal;margin:.2em 0}
+h1{font-size:clamp(30px,4vw,48px)}
+p{margin:.5em 0 1em;max-width:78ch}
+small{letter-spacing:.13em;color:#72dacf}
+nav,.edit{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+button,select,input{font:inherit;color:inherit;background:#1a283a;border:1px solid #536680;border-radius:6px;padding:6px 10px}
+button,select{cursor:pointer}
+button:hover,button[aria-pressed=true]{border-color:#72dacf}
+button:disabled{opacity:.5}
+:focus-visible{outline:3px solid #fdca63}
+input[type=number]{width:6em}
+#check{background:#8fe5d8;color:#102639;font-weight:600}
+section{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+article{min-width:0}
+.jxgbox{width:100%;aspect-ratio:1;background:#152131;border:1px solid #33465f;border-radius:10px}
+output{display:block;font-variant-numeric:tabular-nums;color:#b7d0ea}
+#result{color:#ffda88;font-size:18px}
+details{border-top:1px solid #33465f;margin-top:16px;padding-top:10px}
+summary{cursor:pointer}
+@media(max-width:620px){section{grid-template-columns:1fr;gap:4px}body{padding:12px}}
+</style>
+<main>
+<small>COMPLEX ANALYSIS &nbsp; / &nbsp; MÖBIUS TRANSFORMATIONS</small>
+<h1>Where must the fourth point go?</h1>
+<p>Drag A′, B′ or C′ to bend the grid. Each intersection follows the same map as its partner on the left. Move the gold guess to where you think D lands, then check.</p>
+<nav aria-label="Examples"><button id="reset">Reset</button><button id="identity">Identity</button><button id="inverse">Reciprocal</button><button id="check">Check prediction</button></nav>
+<section>
+<article><h2>Source</h2><div class="jxgbox" id="source" aria-label="Source complex plane"></div><output id="left"></output></article>
+<article><h2>Image</h2><div class="jxgbox" id="image" aria-label="Image complex plane"></div><output id="right"></output></article>
+</section>
+<div class="edit">
+<select id="which" aria-label="Edit point"></select>
+<label>Real <input id="re" type="number" step="any"></label>
+<label>Imaginary <input id="im" type="number" step="any"></label>
+<label><input id="inf" type="checkbox"> ∞</label>
+<button id="apply">Set point</button>
+</div>
+<output id="result" aria-live="polite"></output>
+<output id="ratios"></output>
+<details><summary>Why do three points force the fourth?</summary>
+<p>There is a unique Möbius map carrying any ordered triple of distinct points to 0, 1 and ∞. For finite anchors it is</p>
+<p><i>N</i>(z) = (z − A)(B − C) / ((z − C)(B − A)).</p>
+<p>Normalize both triples this way. Apply the source normalization and undo the image normalization. Any other solution would differ in normalized coordinates by a map fixing 0, 1 and ∞. Fixing ∞ makes it affine, fixing 0 removes the translation and fixing 1 leaves the identity.</p>
+<p>Check your guess independently with the cross-ratio (A − C)(B − D) / ((A − D)(B − C)). Substitution cancels the factors introduced by the map. When one point is ∞, cancel its two factors by taking the limit. Distinct anchors make this ratio a one-to-one function of D, so only one guess can match it exactly.</p>
+<p>Try Reciprocal. If 2 goes to ½, where does 2<i>i</i> go? Check your prediction by setting D to (0, 2).</p>
+</details>
+</main>
+<script src="../drawing-libraries/vendor/jsxgraph-1.14.4/jsxgraphcore.js"></script>
+<script src="projective.js"></script>
+<script src="lab.js"></script>
+</html>
