@@ -9,20 +9,21 @@
  *
  * history.html's bootstrapper derives data.personTopics from
  * events[].topicAnchor × events[].who at load; whos-who.html does the same.
- * Edit THIS file to change the dataset; both pages pick it up.
+ * Edit THIS file to change the dataset; both pages pick it up. An era's color
+ * names a token of css/history-eras.css, which both pages load.
  */
 window.HISTORY_DATA_RAW =
 {
   "eras": [
-    { "id":"prehistory",    "label":"Prehistory",          "yearStart":-50000, "yearEnd":-3000, "color":"#c19a5a", "blurb":"Tally bones and the first abstraction: that 'three' is a property shared by three antelopes and three suns." },
-    { "id":"ancient",       "label":"Ancient",             "yearStart":-3000,  "yearEnd":-500,  "color":"#d8a657", "blurb":"Egypt and Mesopotamia, then India and China: writing-down arithmetic for taxes, calendars, and surveying." },
-    { "id":"classical",     "label":"Classical",           "yearStart":-600,   "yearEnd":400,   "color":"#7daea3", "blurb":"Greek geometry, the invention of proof, conic sections, the first careful infinity." },
-    { "id":"asian-islamic", "label":"Asian & Islamic",     "yearStart":200,    "yearEnd":1300,  "color":"#a9b665", "blurb":"India invents zero and place value; China cracks numerical algorithms; the House of Wisdom in Baghdad gives us 'algebra'." },
-    { "id":"medieval",      "label":"Medieval",            "yearStart":1100,   "yearEnd":1500,  "color":"#b5915e", "blurb":"Latin Europe slowly re-imports Greek and Arabic mathematics. Fibonacci, Oresme, the Mertonians." },
-    { "id":"renaissance",   "label":"Renaissance & Sci-Rev","yearStart":1500,  "yearEnd":1700,  "color":"#e78a4e", "blurb":"Symbolic algebra, decimals, logarithms, analytic geometry, probability — and the calculus." },
-    { "id":"enlightenment", "label":"18th–19th C",         "yearStart":1700,   "yearEnd":1900,  "color":"#d3869b", "blurb":"Euler does everything; Gauss does it more rigorously; Galois invents groups; Cantor counts infinity." },
-    { "id":"twentieth",     "label":"20th C",              "yearStart":1900,   "yearEnd":2000,  "color":"#7daea3", "blurb":"Hilbert, Russell, Gödel, Turing, Bourbaki, Grothendieck, Atiyah, Wiles. Foundations and structure." },
-    { "id":"modern",        "label":"21st C",              "yearStart":2000,   "yearEnd":2025,  "color":"#c8a5d4", "blurb":"Perelman, Mochizuki, Scholze, machine-checked proofs, AI as collaborator. The story is still being written." }
+    { "id":"prehistory",    "label":"Prehistory",          "yearStart":-50000, "yearEnd":-3000, "color":"var(--era-prehistory)", "blurb":"Tally bones and the first abstraction: that 'three' is a property shared by three antelopes and three suns." },
+    { "id":"ancient",       "label":"Ancient",             "yearStart":-3000,  "yearEnd":-500,  "color":"var(--era-ancient)", "blurb":"Egypt and Mesopotamia, then India and China: writing-down arithmetic for taxes, calendars, and surveying." },
+    { "id":"classical",     "label":"Classical",           "yearStart":-600,   "yearEnd":400,   "color":"var(--era-classical)", "blurb":"Greek geometry, the invention of proof, conic sections, the first careful infinity." },
+    { "id":"asian-islamic", "label":"Asian & Islamic",     "yearStart":200,    "yearEnd":1300,  "color":"var(--era-asian-islamic)", "blurb":"India invents zero and place value; China cracks numerical algorithms; the House of Wisdom in Baghdad gives us 'algebra'." },
+    { "id":"medieval",      "label":"Medieval",            "yearStart":1100,   "yearEnd":1500,  "color":"var(--era-medieval)", "blurb":"Latin Europe slowly re-imports Greek and Arabic mathematics. Fibonacci, Oresme, the Mertonians." },
+    { "id":"renaissance",   "label":"Renaissance","yearStart":1500,  "yearEnd":1700,  "color":"var(--era-renaissance)", "blurb":"Symbolic algebra, decimals, logarithms, analytic geometry, probability — and the calculus." },
+    { "id":"enlightenment", "label":"18th–19th C",         "yearStart":1700,   "yearEnd":1900,  "color":"var(--era-enlightenment)", "blurb":"Euler does everything; Gauss does it more rigorously; Galois invents groups; Cantor counts infinity." },
+    { "id":"twentieth",     "label":"20th C",              "yearStart":1900,   "yearEnd":2000,  "color":"var(--era-twentieth)", "blurb":"Hilbert, Russell, Gödel, Turing, Bourbaki, Grothendieck, Atiyah, Wiles. Foundations and structure." },
+    { "id":"modern",        "label":"21st C",              "yearStart":2000,   "yearEnd":2025,  "color":"var(--era-modern)", "blurb":"Perelman, Mochizuki, Scholze, machine-checked proofs, AI as collaborator. The story is still being written." }
   ],
 
   "people": [

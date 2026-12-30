@@ -1,0 +1,326 @@
+{
+  "topic": "queueing-theory",
+  "quizzes": {
+    "qt-lindley": {
+      "title": "Load and Lindley's recursion",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "A customer waits $3$ minutes and is then served for $2$ minutes. The next one comes $4$ minutes after the first. How many minutes does the next one wait?",
+          "answer": 1,
+          "tol": 1e-06,
+          "explain": "$\\max(0,3+2-4)=1$.",
+          "hint": "When does the server become free?"
+        },
+        {
+          "type": "mcq",
+          "q": "The load is $\\rho=0.7$. What does this mean?",
+          "choices": [
+            "$70\\,\\%$ of the customers must wait.",
+            "The server is busy for $70\\,\\%$ of the time.",
+            "On average $0.7$ customers are in the line."
+          ],
+          "answer": 1,
+          "explain": "Work comes in at the rate $\\rho$, and each minute the server can do one minute of work.",
+          "hint": "Compare the work that comes with the time there is."
+        },
+        {
+          "type": "mcq",
+          "q": "Why can there be a line although $\\rho<1$?",
+          "choices": [
+            "The server becomes slower.",
+            "Idle time cannot be saved for the next crowd.",
+            "$\\rho$ is then larger than $1$ on average."
+          ],
+          "answer": 1,
+          "explain": "When many come at once, the free minutes before are already lost.",
+          "hint": "Think of a gap followed by a crowd."
+        }
+      ]
+    },
+    "qt-little": {
+      "title": "Little's law",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "$30$ customers come to a shop per hour, and each stays $12$ minutes on average. How many are there on average?",
+          "answer": 6,
+          "tol": 1e-06,
+          "explain": "$12$ minutes are $0.2$ hours, and $30\\cdot0.2=6$.",
+          "hint": "Use the same unit of time for both."
+        },
+        {
+          "type": "mcq",
+          "q": "For which systems does Little's law hold?",
+          "choices": [
+            "only for one server",
+            "only for arrivals by pure chance",
+            "for every system with long-run averages"
+          ],
+          "answer": 2,
+          "explain": "The proof only uses when customers come and go.",
+          "hint": "What did the proof assume?"
+        },
+        {
+          "type": "numeric",
+          "q": "In a line there are $8$ people on average, and $2$ people join it per minute. What is the mean wait in minutes?",
+          "answer": 4,
+          "tol": 1e-06,
+          "explain": "$W=L/\\lambda=8/2$.",
+          "hint": "Solve $L=\\lambda W$ for $W$."
+        }
+      ]
+    },
+    "qt-poisson": {
+      "title": "Poisson arrivals and the bus paradox",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "Buses come by pure chance, on average every $15$ minutes. The last one left $5$ minutes ago. How long is the mean wait for the next one, in minutes?",
+          "answer": 15,
+          "tol": 1e-06,
+          "explain": "The exponential distribution has no memory. The $5$ minutes do not count.",
+          "hint": "What does \"no memory\" say?"
+        },
+        {
+          "type": "numeric",
+          "q": "The gaps between buses are $5$ or $15$ minutes, each with probability $\\tfrac12$. How long is the mean wait from a random moment, in minutes?",
+          "answer": 6.25,
+          "tol": 1e-06,
+          "explain": "$E[X^2]=\\tfrac12(25+225)=125$ and $E[X]=10$, so $125/20=6.25$.",
+          "hint": "Use $E[X^2]/(2E[X])$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why is the gap that you meet longer than the mean gap?",
+          "choices": [
+            "Buses are usually late.",
+            "The gaps grow with time.",
+            "A random moment falls into long gaps more often."
+          ],
+          "answer": 2,
+          "explain": "A gap that is three times as long is met three times as often.",
+          "hint": "Which gaps take up more of the time?"
+        }
+      ]
+    },
+    "qt-mm1": {
+      "title": "The queue M/M/1",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "Customers come with rate $4$ per hour, and one server can serve $5$ per hour (both without memory). How long is the mean stay, in hours?",
+          "answer": 1,
+          "tol": 1e-06,
+          "explain": "$1/(\\mu-\\lambda)=1/(5-4)$. That is five service times.",
+          "hint": "$W=1/(\\mu-\\lambda)$."
+        },
+        {
+          "type": "numeric",
+          "q": "In the same queue, for which part of the time is nobody there?",
+          "answer": 0.2,
+          "tol": 1e-06,
+          "explain": "$p_0=1-\\rho=1-\\tfrac45$.",
+          "hint": "What is the load?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why does $\\lambda p_n=\\mu p_{n+1}$ hold?",
+          "choices": [
+            "All states are equally likely.",
+            "Arrivals and departures happen at the same moments.",
+            "In the long run there are as many steps up as down over the cut."
+          ],
+          "answer": 2,
+          "explain": "Between two steps up over the cut there is one step down.",
+          "hint": "What do both sides count?"
+        }
+      ]
+    },
+    "qt-load": {
+      "title": "Heavy load and shared lines",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "In an $M/M/1$ queue the load rises from $0.8$ to $0.9$. By which factor does the mean wait grow?",
+          "answer": 2.25,
+          "tol": 1e-06,
+          "explain": "From $0.8/0.2=4$ to $0.9/0.1=9$ service times.",
+          "hint": "Compute $\\rho/(1-\\rho)$ twice."
+        },
+        {
+          "type": "mcq",
+          "q": "Why is one common line for two servers better than two separate lines?",
+          "choices": [
+            "The servers work faster.",
+            "Fewer customers come.",
+            "No server is idle while somebody waits."
+          ],
+          "answer": 2,
+          "explain": "With separate lines one server can be free while people wait at the other one.",
+          "hint": "Which waste is possible with two lines?"
+        },
+        {
+          "type": "mcq",
+          "q": "A system with $100$ servers has the load $0.9$. What is true, compared with one server at the same load?",
+          "choices": [
+            "The mean wait is much shorter.",
+            "The mean wait is about the same.",
+            "The mean wait is $100$ times as long."
+          ],
+          "answer": 0,
+          "explain": "It is $C/(c(1-\\rho))$ service times with $c=100$, so less than a tenth of a service time.",
+          "hint": "How soon does one of the servers become free?"
+        }
+      ]
+    },
+    "qt-loss": {
+      "title": "Erlang's loss formula",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "There are $2$ lines and $a=1$. Which part of the calls is lost?",
+          "answer": 0.2,
+          "tol": 1e-06,
+          "explain": "$\\dfrac{1/2}{1+1+1/2}=\\dfrac15$.",
+          "hint": "Put $c=2$ and $a=1$ into the formula."
+        },
+        {
+          "type": "mcq",
+          "q": "The calls become more uneven in length, but their mean stays the same. What happens to the part of lost calls?",
+          "choices": [
+            "It stays the same.",
+            "It grows.",
+            "It becomes smaller."
+          ],
+          "answer": 0,
+          "explain": "The loss formula only depends on the mean. This is insensitivity.",
+          "hint": "Which property of the durations occurs in the formula?"
+        },
+        {
+          "type": "mcq",
+          "q": "What happens to a call that finds all lines busy, in this model?",
+          "choices": [
+            "It waits for a free line.",
+            "It is lost and does not come back.",
+            "It interrupts another call."
+          ],
+          "answer": 1,
+          "explain": "There is no waiting line. This makes the model different from $M/M/c$.",
+          "hint": "What is the title of the section?"
+        }
+      ]
+    },
+    "qt-spread": {
+      "title": "Pollaczek–Khinchine formula",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "Poisson arrivals, load $\\rho=0.5$, and each service takes exactly $1$ minute. How long is the mean wait, in minutes?",
+          "answer": 0.5,
+          "tol": 1e-06,
+          "explain": "$\\frac{0.5}{0.5}\\cdot\\frac{1+0}2\\cdot1=\\tfrac12$.",
+          "hint": "What is $v$ if all service times are equal?"
+        },
+        {
+          "type": "mcq",
+          "q": "Two servers have the same load and the same mean service time. Why can the lines be very different?",
+          "choices": [
+            "One of them can have more uneven service times.",
+            "The formula is only an approximation.",
+            "Then the arrival rates must be different."
+          ],
+          "answer": 0,
+          "explain": "The wait is proportional to $1+v$.",
+          "hint": "Which third quantity occurs in the formula?"
+        },
+        {
+          "type": "mcq",
+          "q": "Where does the term $\\tfrac12\\lambda E[S^2]$ come from?",
+          "choices": [
+            "from the rest of the service that is going on",
+            "from the customers in the line",
+            "from the customer's own service"
+          ],
+          "answer": 0,
+          "explain": "One meets a service in progress with probability $\\rho$, and its mean rest is $E[S^2]/(2E[S])$.",
+          "hint": "Compare it with the bus paradox."
+        }
+      ]
+    },
+    "qt-order": {
+      "title": "Shortest job first",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "Three jobs of $4$, $1$ and $2$ minutes are there. What is the smallest possible sum of their waits before they start, in minutes?",
+          "answer": 4,
+          "tol": 1e-06,
+          "explain": "In the order $1,2,4$ they wait $0$, $1$ and $3$ minutes.",
+          "hint": "Which order is the best?"
+        },
+        {
+          "type": "mcq",
+          "q": "Job $A$ takes $8$ minutes and costs $4$ per minute of waiting, job $B$ takes $1$ minute and costs $1$. Which one goes first?",
+          "choices": [
+            "$A$, because it costs more per minute",
+            "$B$, because $\\tfrac11>\\tfrac48$",
+            "It makes no difference."
+          ],
+          "answer": 1,
+          "explain": "With $A$ first, $B$ waits $8$ minutes and costs $8$. With $B$ first, $A$ waits $1$ minute and costs $4$.",
+          "hint": "Divide the cost by the time."
+        },
+        {
+          "type": "mcq",
+          "q": "What does not depend on the order, if the server never rests while there is work?",
+          "choices": [
+            "the mean wait",
+            "the amount of work that is left",
+            "the number of customers there"
+          ],
+          "answer": 1,
+          "explain": "Each minute one minute of work is done, whoever is served.",
+          "hint": "What does the server do each minute?"
+        }
+      ]
+    },
+    "qt-networks": {
+      "title": "Jackson networks",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "Customers come with rate $2$, first to a server with rate $3$ and then to one with rate $4$ (all without memory). How many are in the system on average?",
+          "answer": 3,
+          "tol": 1e-06,
+          "explain": "The loads are $\\tfrac23$ and $\\tfrac12$. So $\\tfrac{2/3}{1/3}+\\tfrac{1/2}{1/2}=2+1$.",
+          "hint": "Both stations are $M/M/1$ queues with $\\lambda=2$."
+        },
+        {
+          "type": "mcq",
+          "q": "What are the departures from an $M/M/1$ queue in the long run?",
+          "choices": [
+            "a Poisson process with rate $\\lambda$",
+            "a Poisson process with rate $\\mu$",
+            "regular, with gaps of $1/\\mu$"
+          ],
+          "answer": 0,
+          "explain": "They are the arrivals in the film that runs backwards.",
+          "hint": "How many leave per hour, if none are lost?"
+        },
+        {
+          "type": "mcq",
+          "q": "Each station of a network has a load below $1$. Does this always keep the number of customers from growing without limit?",
+          "choices": [
+            "Yes, by Little's law.",
+            "Yes, because each station has enough time.",
+            "No, with bad priorities it can still grow."
+          ],
+          "answer": 2,
+          "explain": "Examples with two stations are known. The stations keep each other from working.",
+          "hint": "Think of the end of section 9."
+        }
+      ]
+    }
+  }
+}
