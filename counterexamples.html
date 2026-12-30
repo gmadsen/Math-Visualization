@@ -10,11 +10,15 @@
 <script src="./js/theme-toggle.js"></script>
 <script src="./js/breadcrumb.js"></script>
 <script src="./js/display-prefs.js"></script>
+<script src="./js/page-helpers.js"></script>
+<script src="./js/widget-teach.js"></script>
 <script defer src="./js/progress.js"></script>
 <script defer src="./concepts/bundle.js"></script>
 <link rel="preload" href="./fonts/charis-sil/charis-sil-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./css/topic.css">
 <link rel="stylesheet" href="./css/page.css">
+<link rel="stylesheet" href="./css/widget-teach.css">
+<link rel="stylesheet" href="./css/figure.css">
 <style>
 
   .cex{background:var(--panel);border:1px solid var(--line);border-radius:10px;
@@ -39,6 +43,8 @@
     border-radius:0 6px 6px 0;font-size:.95rem}
   .cx-fails .breaks{font-size:.8rem;
     font-variant-numeric:tabular-nums;color:var(--green);margin-right:.5rem}
+  /* The condition a figure drops. */
+  .cx-drop{color:inherit;background:var(--tint-yellow);border-bottom:2px solid var(--yellow);padding:0 .15em}
   .cx-links{margin-top:.55rem;font-size:.85rem;color:var(--mute)}
   .cx-links a{color:var(--cyan);text-decoration:none;border-bottom:1px dashed var(--cyan)}
   .cx-links a:hover{color:var(--yellow);border-bottom-color:var(--yellow)}
@@ -56,6 +62,50 @@
 <section class="hero">
   <h1>Counterexamples gallery</h1>
   <p class="sub">A plausible implication, and the object that kills it. Each card states a tempting claim, names the single hypothesis that has to break, and links to the page where the notebook builds the counterexample. In the spirit of <em>Counterexamples in Analysis / Topology</em> — the fastest way to learn what a theorem really needs is to see what happens when you drop one assumption. A green check marks counterexamples whose home concept you've mastered.</p>
+</section>
+
+<section id="drop-one">
+<h2>Drop one condition</h2>
+<p>A theorem has conditions. What is each one for? Take one away and try to break the theorem. Here are three theorems from different fields. For each of them, first guess what can go wrong. Then build an example.</p>
+
+<h3>A slope that must occur</h3>
+<p><strong>Mean value theorem.</strong> Let $f$ be continuous on $[a,b]$ and <mark class="cx-drop">have a derivative at every point between $a$ and $b$</mark>. Then at some point between them the slope of $f$ is the average slope from $a$ to $b$. (<a href="./real-analysis.html#real-differentiation">Real analysis</a>)</p>
+<div class="mv-teach" id="w-drop-slope-ask" data-runtime="MVTeach"></div>
+<div class="widget" id="w-drop-slope" data-figure="dropped-charts" data-mode="slope" data-figure-state="static">
+  <div class="hd"><div class="ttl">The average slope</div><div class="hint">move a and b along the graph; the dashed line has the average slope, pink circles have no derivative</div></div>
+  <div class="mv-board" id="w-drop-slope-board"></div>
+  <div class="row mv-live-only"><button type="button" id="w-drop-slope-reset">Reset</button></div>
+  <div class="row mv-live-only"><div class="mv-teach" id="w-drop-slope-teach" data-runtime="MVTeach"></div></div>
+  <div class="readout" id="w-drop-slope-out" aria-live="polite"></div>
+</div>
+
+<h3>An antiderivative that must exist</h3>
+<p><strong>A form of Cauchy's theorem.</strong> Let $f$ have a complex derivative at every point of a connected open region <mark class="cx-drop">that has no holes</mark>. Then $f$ has an antiderivative on this region. (<a href="./complex-analysis.html#cauchy-theorem">Complex analysis</a>)</p>
+<div class="mv-teach" id="w-drop-region-ask" data-runtime="MVTeach"></div>
+<div class="widget" id="w-drop-region" data-figure="dropped-region" data-mode="region" data-figure-state="static">
+  <div class="hd"><div class="ttl">A region in the complex plane</div><div class="hint">press a square of side 1 to add it to the region or to take it away; the first cross is the point 0; in a hole stands the integral once round it</div></div>
+  <div class="mv-table-board" id="w-drop-region-board"><svg viewBox="0 0 480 200" role="img" aria-label="A region in the complex plane"><g class="mv-cells"></g></svg></div>
+  <div class="row mv-live-only"><button type="button" id="w-drop-region-reset">Reset</button></div>
+  <div class="row mv-live-only"><div class="mv-teach" id="w-drop-region-teach" data-runtime="MVTeach"></div></div>
+  <div class="readout" id="w-drop-region-out" aria-live="polite"></div>
+</div>
+
+<h3>An area that must disappear</h3>
+<p><strong>Dominated convergence.</strong> Let $f_n(x)\to0$ for almost every $x$, and <mark class="cx-drop">let one function $g$ with a finite integral lie above all $|f_n|$</mark>. Then the integrals of $f_n$ tend to $0$. (<a href="./measure-theory.html#convergence">Measure theory</a>)</p>
+<div class="mv-teach" id="w-drop-limit-ask" data-runtime="MVTeach"></div>
+<div class="widget" id="w-drop-limit" data-figure="dropped-charts" data-mode="limit" data-figure-state="static">
+  <div class="hd"><div class="ttl">Heights that grow</div><div class="hint">drag the blue point or use the slider; yellow is the smallest function above all blue ones</div></div>
+  <div class="mv-board" id="w-drop-limit-board"></div>
+  <div class="row mv-live-only"><span class="mv-slider"><label for="w-drop-limit-k">exponent $k$</label><input type="range" id="w-drop-limit-k" min="-2" max="1" step="0.25" value="-0.5"><span id="w-drop-limit-k-v">-0.5</span></span><button type="button" id="w-drop-limit-reset">Reset</button></div>
+  <div class="row mv-live-only"><div class="mv-teach" id="w-drop-limit-teach" data-runtime="MVTeach"></div></div>
+  <div class="readout" id="w-drop-limit-out" aria-live="polite"></div>
+</div>
+
+<h3>What the three have in common</h3>
+<p>Each condition closes one way out. Without a corner, the slope cannot jump over a value. Without a hole, a path cannot come back with something left over. Under one graph of finite area, no area can escape.</p>
+<p>In every third goal the condition failed and the conclusion was still true. So a missing condition does not make the conclusion false. It only takes the guarantee away. To show that a condition is needed, one example that breaks the conclusion is enough.</p>
+<p>Now a theorem that was not in a figure. The <strong>intermediate value theorem</strong> says: if $f$ is continuous on $[a,b]$, with $f(a)\lt0\lt f(b)$, then $f(x)=0$ for some $x$ between.</p>
+<div class="mv-teach" id="w-drop-last-ask" data-runtime="MVTeach"></div>
 </section>
 
 <div id="gallery"></div>
@@ -234,7 +284,7 @@
 
     if(typeof window.renderMathInElement === 'function'){
       try {
-        window.renderMathInElement(host, {
+        window.renderMathInElement(document.querySelector('main'), {
           delimiters:[
             {left:'$$',right:'$$',display:true},
             {left:'$',right:'$',display:false},
@@ -250,5 +300,35 @@
   else init();
 })();
 </script>
+<script>
+// Before each figure of "Drop one condition" the reader says what can go wrong.
+(function(){
+  const ask = (id, prompt, options, right, why) => MVTeach.commit('#' + id + '-ask', {
+    prompt, options: options.map((label, value) => ({ value, label })), answer: () => right, explain: () => why,
+  });
+  ask('w-drop-slope', 'Drop the marked condition. What can go wrong?', [
+    'There may be no average slope.',
+    '$f$ may miss a value between $f(a)$ and $f(b)$.',
+    'There may be an average slope that the graph has nowhere.',
+  ], 2, 'The average slope needs only the two ends, and $f$ is still continuous, so it takes all values between. But at a point without a derivative the slope can jump.');
+  ask('w-drop-region', 'Drop the marked condition. What can go wrong?', [
+    'The integral of $f$ along a closed path may be different from $0$.',
+    '$f$ may have no integral along some paths.',
+    '$f$ may have a pole in the region.',
+  ], 0, 'The function is as good as before at every point of the region, so it has no pole there and all integrals exist. But an antiderivative would make every integral along a closed path $0$, and a path round a hole can give something else.');
+  ask('w-drop-limit', 'Drop the marked condition. What can go wrong?', [
+    '$f_n(x)$ may tend to something else than $0$.',
+    'The integrals may stay away from $0$, although $f_n\\to0$.',
+    'The limit may have no integral.',
+  ], 1, 'The limit is still $0$ almost everywhere, and its integral is $0$. But the area under $f_n$ can move away: to a single point, or to infinity.');
+  ask('w-drop-last', 'Let $f(x)=x^2-2$, but allow only rational numbers $x$. Then $f(0)\\lt0\\lt f(2)$, and $f(x)=0$ has no solution. What is missing?', [
+    '$f$ is not continuous on the rational numbers.',
+    'The numbers between $0$ and $2$ have gaps.',
+    '$f$ does not change its sign.',
+  ], 1, '$f$ is continuous and changes its sign, but $\\sqrt2$ is not there. The theorem needs an interval of real numbers, which has no gaps. This is again a way out that a condition closes: $f$ goes from negative to positive through the gap.');
+})();
+</script>
+<script type="module" src="./js/figures/dropped-charts.mjs"></script>
+<script type="module" src="./js/figures/dropped-region.mjs"></script>
 </body>
 </html>
