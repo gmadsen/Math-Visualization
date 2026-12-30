@@ -9,6 +9,6 @@ Four charts about approximation by polynomials. A figure module on JSXGraph ([`j
 | `nodes` | the cubic $(x-x_1)(x-x_2)(x-x_3)$ on $[-1,1]$ | moves its three zeros |
 | `line` | $\sqrt x$ and a line, and their difference | moves both ends of the line |
 
-In each mode one of the three goals is impossible. Params: `widgetId`, `mode`, `title`, `hint` (see `schema.json`). Points are dragged or moved with the arrow keys. Goals use `MVTeach`; the markup names it (`data-runtime`), so the template loads it.
+In each mode one of the three goals is impossible. A point above or below the chart is drawn at its edge, with an arrow in its name. Params: `widgetId`, `mode`, `title`, `hint` (see `schema.json`). Points are dragged or moved with the arrow keys. Goals use `MVTeach`; the markup names it (`data-runtime`), so the template loads it.
 
 Unit tests: `scripts/test-approx-curves.mjs`.

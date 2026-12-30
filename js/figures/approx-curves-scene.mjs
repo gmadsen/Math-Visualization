@@ -78,7 +78,7 @@ export function gap(a, b) {
 
 /** @type {Record<Mode, import('./chart-scene.mjs').ChartSpec[]>} */
 export const CHARTS = {
-  coins: [{ x: [0, 1], y: [0, 1.3], title: 'x across, value up', every: { x: 0.2, y: 0.2 } }],
+  coins: [{ x: [0, 1], y: [0, 1.4], title: 'x across, value up', every: { x: 0.2, y: 0.2 } }],
   interpolate: [{ x: [-1, 1], y: [-1, 2], title: 'x across, value up', every: { x: 0.5, y: 0.5 } }],
   nodes: [{ x: [-1, 1], y: [-1, 1], title: 'x across, (x−x₁)(x−x₂)(x−x₃) up', every: { x: 0.5, y: 0.5 } }],
   line: [{ x: [-0.1, 1.1], y: [-0.2, 1.4], title: '√x and the line', every: { x: 0.5, y: 0.5 } }, { x: [-0.1, 1.1], y: [-0.4, 0.4], title: '√x − line', every: { x: 0.5, y: 0.2 } }],
@@ -242,14 +242,14 @@ export function scene(mode, s, w, h, { measure } = {}) {
   const beside = (/** @type {V} */ [x, y], /** @type {number} */ up) => [0, 1, 2].map((i) => /** @type {V} */ ([x, y + i * up]));
   if (mode === 'coins') {
     curve('f', 0, graph(corner, 0, 1), GREY); curve('p', 0, graph((x) => bernstein(s.n, x), 0, 1), BLUE);
-    key('n-f', '|2x − 1|', 'mute', 0.33, 1.2); key('n-p', `degree ${s.n}`, 'blue', 0.33, 1.05);
-    mark('x', `x = ${num(s.x)}`, 'yellow', 0, beside([s.x, bernstein(s.n, s.x)], 0.07));
+    key('n-f', '|2x − 1|', 'mute', 0.33, 1.32); key('n-p', `degree ${s.n}`, 'blue', 0.33, 1.17);
+    mark('x', 'x', 'yellow', 0, beside([s.x, bernstein(s.n, s.x)], 0.07));
   } else if (mode === 'interpolate') {
     const at = nodesOf(s.n, s.t), p = interpolant(at, runge);
     curve('f', 0, graph(runge, -1, 1), GREY); curve('p', 0, graph(p, -1, 1), BLUE);
     for (let i = 0; i < 21; i++) curve(`node${i}`, 0, i < s.n ? [[at[i], runge(at[i])], [at[i], runge(at[i])]] : [], 'stroke:var(--blue);stroke-width:7;stroke-linecap:round', false);
     key('n-f', '1/(1 + 25x²)', 'mute', -0.38, 1.83); key('n-p', `${s.n} nodes`, 'blue', -0.38, 1.5);
-    mark('x', `x = ${num(s.x).replace('-', '−')}`, 'yellow', 0, beside([s.x, clamp(-0.95, 1.95, p(s.x))], 0.12));
+    mark('x', `x${p(s.x) > 1.95 ? ' ↑' : p(s.x) < -0.95 ? ' ↓' : ''}`, 'yellow', 0, beside([s.x, clamp(-0.95, 1.95, p(s.x))], 0.12));
   } else if (mode === 'nodes') {
     curve('up', 0, [[-1, 0.25], [1, 0.25]], DASH, false); curve('down', 0, [[-1, -0.25], [1, -0.25]], DASH, false);
     curve('p', 0, graph((x) => cubic(s.z, x), -1, 1), BLUE);
