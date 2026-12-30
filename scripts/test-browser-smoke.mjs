@@ -556,6 +556,25 @@ const PAGES = [
     quiz: 'ol-regret',
   },
   {
+    // Probability. The figure modules js/figures/queue-cells.mjs and queue-curves.mjs: arrivals, orders, load, uneven service.
+    page: 'queueing-theory.html',
+    interact: [
+      { widget: 'w-slots', click: '[data-cell="1"]' },
+      { widget: 'w-slots', keys: '#w-slots-board [data-cell="4"]', press: ['Enter', 'ArrowRight', 'ArrowRight', 'Enter', 'ArrowRight', 'ArrowRight', 'Enter'], verify: goalState('met') },
+      { widget: 'w-little', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-little', click: '.ps-ask .mv-choice >> nth=0', verify: proofStep(true, 2) },
+      { widget: 'w-cut', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-load', keys: '#w-load-board [data-mark=r]', press: ['PageUp', 'PageUp'], verify: goalState('met') },
+      { widget: 'w-spread', keys: '#w-spread-board [data-mark=v]', press: ['PageUp', 'PageUp'], verify: goalState('met') },
+      { widget: 'w-order', click: '[data-cell="0"]' },
+      { widget: 'w-order', click: '[data-cell="2"]' },
+      { widget: 'w-order', click: '[data-cell="1"]' },
+      { widget: 'w-order', click: '[data-cell="2"]', verify: goalState('met') },
+    ],
+    outcomes: ['goal w-slots#1 met', 'prediction w-little#2 correct', 'goal w-load#1 met', 'goal w-spread#1 met', 'goal w-order#1 met'],
+    quiz: 'qt-lindley',
+  },
+  {
     // Combinatorics. The figure module js/figures/game-cells.mjs: allowed moves, Nim against the computer, values, dominoes, stalks.
     page: 'combinatorial-games.html',
     interact: [
@@ -1567,6 +1586,7 @@ const PHONE_PAGES = [
   { page: 'descriptive-set-theory.html', phone: true, check: phoneWidthCheck },
   { page: 'counterexamples.html', phone: true, meta: true, katex: true, check: (page) => phoneDragCheck(page, 'mark', [['w-drop-slope', 'a']], 'w-drop-slope') },
   { page: 'combinatorial-games.html', phone: true, check: phoneWidthCheck },
+  { page: 'queueing-theory.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-load', 'r'], ['w-spread', 'v']], 'w-load') },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.
   { page: 'complex-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['mobdrag-svg', 'ct-svg']) },
