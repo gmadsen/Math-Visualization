@@ -35,10 +35,11 @@
 //     what is deliberately allowed) in: css/*.css except print.css, every
 //     meta page's <style> blocks and style="" attributes (root pages that are
 //     not topics, plus sections/*.html), and each content/<topic>.json `css`
-//     field. It leaves alone widget markup and scripts inside topic content
-//     (hundreds of literals, most of them harmless curve colours); the
-//     browser contrast check in test-browser-smoke.mjs covers what those make
-//     unreadable.
+//     field. In widget markup and scripts (topic content, widgets/*/index.mjs,
+//     js/widget-*.js) it fails only on a copy of a dark-palette value, which
+//     always has a token form; other literals there (heatmap ramps, black
+//     outlines) are left alone, and the browser contrast check in
+//     test-browser-smoke.mjs covers the text those make unreadable.
 //
 //   node scripts/color-vars.mjs --help
 //     Print usage + palette + caveats.
@@ -65,7 +66,7 @@
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { themeLiterals } from './lib/theme-literals.mjs';
+import { paletteCopies, themeLiterals } from './lib/theme-literals.mjs';
 import { allPages, handWrittenPages } from './lib/site-files.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -479,6 +480,9 @@ function runGate() {
       offenders.push(`${file}:${lineAt(text, base + h.offset)}  ${h.selector} { ${h.property}: ${h.literal} }`);
     }
   };
+  const reportCopies = (where, source) => {
+    for (const h of paletteCopies(source, PALETTE)) offenders.push(`${where}:${lineAt(source, h.offset)}  ${h.literal} is the dark value of ${h.token}`);
+  };
   for (const f of readdirSync(join(repoRoot, 'css')).filter((f) => f.endsWith('.css') && f !== 'print.css').sort()) {
     const text = readFileSync(join(repoRoot, 'css', f), 'utf8');
     report(`css/${f}`, text, 0, text);
@@ -501,12 +505,21 @@ function runGate() {
     }
   }
   for (const f of readdirSync(join(repoRoot, 'content')).filter((f) => f.endsWith('.json')).sort()) {
-    const css = JSON.parse(readFileSync(join(repoRoot, 'content', f), 'utf8')).css;
-    if (!css) continue;
-    for (const h of themeLiterals(css)) {
+    const { css, ...rest } = JSON.parse(readFileSync(join(repoRoot, 'content', f), 'utf8'));
+    for (const h of themeLiterals(css || '')) {
       offenders.push(`content/${f} (css)  ${h.selector} { ${h.property}: ${h.literal} }`);
     }
+    const strings = (v, path) => {
+      if (typeof v === 'string') reportCopies(`content/${f} (${path})`, v);
+      else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) strings(x, path ? `${path}.${k}` : k);
+    };
+    strings(rest, '');
   }
+  const widgetCode = [
+    ...readdirSync(join(repoRoot, 'widgets'), { recursive: true }).map(String).filter((f) => f.endsWith('.mjs')).map((f) => join('widgets', f)),
+    ...readdirSync(join(repoRoot, 'js')).filter((f) => /^widget-.*\.js$/.test(f)).map((f) => join('js', f)),
+  ].sort();
+  for (const f of widgetCode) reportCopies(f, readFileSync(join(repoRoot, f), 'utf8'));
   if (offenders.length) {
     console.error(`color-vars --gate: ${offenders.length} theme-insensitive colour literal(s). They render the same in`);
     console.error('the dark, light and high-contrast themes; use a palette or role token (css/notebook.css :root,');
@@ -514,7 +527,7 @@ function runGate() {
     for (const o of offenders) console.error(`  ${o}`);
     process.exit(1);
   }
-  console.log('color-vars --gate: OK (no theme-insensitive colour literals in shared CSS, meta-page styles or topic css)');
+  console.log('color-vars --gate: OK (no theme-insensitive colour literals in shared CSS, meta-page styles or topic css, no copied palette values in widget code)');
   process.exit(0);
 }
 

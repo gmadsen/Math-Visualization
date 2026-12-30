@@ -1,5 +1,5 @@
 // ABOUTME: Copies what the legacy page runtime needs into public/ before a build: the repo's css/, js/ and fonts/ as they
-// ABOUTME: are, the concept bundle, quiz banks, changelogs and JSXGraph (existing build outputs), and KaTeX from node_modules.
+// ABOUTME: are, each topic's part of the concept graph, quiz banks, changelogs and JSXGraph (existing build outputs), and KaTeX from node_modules.
 //
 // Copies rather than symlinks: Vite's public dir copy and Docker's build
 // context both treat symlinks inconsistently, and a copy makes the served
@@ -13,15 +13,16 @@ const appDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const repoRoot = resolve(process.env.MV_REPO_ROOT || join(appDir, '..'));
 const pub = join(appDir, 'public');
 
-// Build outputs of the repo's own pipeline that the pages load: the concept
-// graph bundle, each topic's quiz bank (scripts/build-quizzes-bundle.mjs) and
-// changelog rows, and JSXGraph, which figure modules (js/figures/) import
+// Build outputs of the repo's own pipeline that the pages load: each topic's
+// part of the concept graph (scripts/build-concepts-bundle.mjs), its quiz bank
+// (scripts/build-quizzes-bundle.mjs) and changelog rows, and JSXGraph, which figure modules (js/figures/) import
 // (scripts/build-vendor.mjs copies it from the pin in scripts/package.json,
 // the one place its version lives).
 const topics = readdirSync(join(repoRoot, 'content')).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5));
 const changelogs = topics.map((t) => `changelogs/${t}.js`);
 const quizzes = topics.map((t) => `quizzes/${t}.js`);
-const generated = ['concepts/bundle.js', ...quizzes, ...changelogs, 'vendor/jsxgraph/jsxgraphcore.mjs', 'vendor/jsxgraph/LICENSE.MIT'];
+const concepts = topics.map((t) => `concepts/pages/${t}.js`);
+const generated = [...concepts, ...quizzes, ...changelogs, 'vendor/jsxgraph/jsxgraphcore.mjs', 'vendor/jsxgraph/LICENSE.MIT'];
 const missing = generated.filter((f) => !existsSync(join(repoRoot, f)));
 if (missing.length) {
   console.error(`sync-legacy-assets: missing ${missing.slice(0, 5).join(', ')}${missing.length > 5 ? ` and ${missing.length - 5} more` : ''} — run \`node scripts/rebuild.mjs --build-outputs\` at the repo root first.`);
@@ -44,4 +45,4 @@ cpSync(join(katex, 'katex.min.js'), join(vendor, 'katex.min.js'));
 cpSync(join(katex, 'contrib', 'auto-render.min.js'), join(vendor, 'contrib', 'auto-render.min.js'));
 cpSync(join(katex, 'fonts'), join(vendor, 'fonts'), { recursive: true });
 
-console.log(`sync-legacy-assets: copied css/, js/, fonts/, concepts/bundle.js, ${quizzes.length} quiz banks, ${changelogs.length} changelogs, JSXGraph and KaTeX into public/`);
+console.log(`sync-legacy-assets: copied css/, js/, fonts/, ${concepts.length} concept files, ${quizzes.length} quiz banks, ${changelogs.length} changelogs, JSXGraph and KaTeX into public/`);

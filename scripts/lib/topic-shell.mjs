@@ -36,8 +36,9 @@ import { parseTours } from '../build-tours-data.mjs';
 import { SITE_BAR } from './site-nav.mjs';
 
 // Macros every topic page defines. A topic's `katexMacros` adds to these
-// (and wins on a name clash). scripts/validate-katex.mjs resolves page prose
-// against the same merged set.
+// (and wins on a name clash); js/quiz.js typesets quizzes with them too.
+// scripts/validate-katex-mathml.mjs renders every formula with the same
+// merged set.
 export const KATEX_MACROS = {
   '\\Spec': '\\operatorname{Spec}',
   '\\Gal': '\\operatorname{Gal}',
@@ -45,6 +46,9 @@ export const KATEX_MACROS = {
   '\\tr': '\\operatorname{tr}',
   '\\ad': '\\operatorname{ad}',
   '\\ind': '\\operatorname{ind}',
+  // KaTeX draws these as the Fraktur ℜ and ℑ; the notebook writes Re and Im.
+  '\\Re': '\\operatorname{Re}',
+  '\\Im': '\\operatorname{Im}',
 };
 
 export function topicMacros(doc) {
@@ -289,7 +293,8 @@ function renderHead(doc, ctx, bodyText, isTourStop) {
     '<link rel="stylesheet" media="print" href="./css/print.css">',
     '<link rel="stylesheet" href="./css/theme-light.css">',
     '<script src="./js/theme-toggle.js"></script>',
-    '<script src="./concepts/bundle.js" defer></script>',
+    // This topic's part of the concept graph (scripts/lib/page-concepts.mjs).
+    `<script src="./concepts/pages/${doc.topic}.js" defer></script>`,
     '<script src="./js/topic-hotkeys.js" defer></script>',
     '<script src="./js/topic-lineage.js" defer></script>',
     '<script src="./js/progress.js"></script>',
