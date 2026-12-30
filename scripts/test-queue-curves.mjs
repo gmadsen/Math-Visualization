@@ -9,6 +9,11 @@ import { GOALS, MARKS, SLIDER, moved, mustWait, nudged, opening, pointAt, readou
 
 const near = (a, b, tol = 1e-9, what = '') => assert.ok(Math.abs(a - b) < tol, `${what} ${a} vs ${b}`);
 const MODES = ['load', 'spread'];
+/** Whether a path of straight pieces enters a box. */
+const crosses = (d, b) => {
+  const ps = [...d.matchAll(/([-\d.]+),([-\d.]+)/g)].map((m) => [+m[1], +m[2]]);
+  return ps.some(([x, y], i) => { const [u, v] = ps[Math.max(0, i - 1)], n = Math.ceil(Math.hypot(x - u, y - v) / 2) + 1; for (let k = 0; k <= n; k++) { const p = u + ((x - u) * k) / n, q = v + ((y - v) * k) / n; if (p > b.x && p < b.x + b.w && q > b.y && q < b.y + b.h) return true; } return false; });
+};
 function* states(mode) {
   if (mode === 'load') for (let c = 1; c <= 10; c++) for (let i = 0; i <= 98; i++) yield { ...opening(mode), c, r: i / 100 };
   else for (let i = 10; i <= 18; i++) for (let j = 0; j <= 50; j++) yield { ...opening(mode), r: +(i / 20).toFixed(2), v: j / 10 };
@@ -49,14 +54,18 @@ test('each possible goal is met by some state, no impossible one is, and none at
 
 test('readouts are short, points land where their pixels say, labels stay in the frame and apart', () => {
   for (const mode of MODES) for (const [w, h] of [sizeOf(), [320, 256]]) {
-    let bad = 0, all = 0;
+    let bad = 0, all = 0, far = 0;
     for (const s of states(mode)) {
       const t = readoutTeX(mode, s), sc = scene(mode, s, w, h);
       assert.ok(!/NaN|undefined|Infinity/.test(t) && t.split(' ').length <= 40, t);
       for (const x of sc.strokes) assert.ok(!/NaN|Infinity/.test(x.d));
       for (const m of MARKS[mode]) if (!m.bare) assert.deepEqual(moved(mode, s, m.id, pointAt(mode, sc, sc.dots.find((d) => d.id === m.id).p)), s);
+      // No curve runs through a name of the key, and the point's name stays beside its point.
+      for (const l of sc.labels) if (MARKS[mode].find((m) => m.id === l.id)?.bare) for (const x of sc.strokes) assert.ok(!crosses(x.d, l.box), `${mode}: ${x.id} runs through ${l.id}`);
+      for (const d of sc.dots) { const b = sc.labels.find((l) => l.id === d.id).box, dx = Math.max(b.x - d.p[0], d.p[0] - b.x - b.w, 0), dy = Math.max(b.y - d.p[1], d.p[1] - b.y - b.h, 0); far = Math.max(far, Math.hypot(dx, dy)); }
       sc.labels.forEach((l, i) => { all++; if (l.box.x < 0 || l.box.y < 0 || l.box.x + l.box.w > w || l.box.y + l.box.h > h || sc.labels.slice(i + 1).some((k) => boxesOverlap(l.box, k.box))) bad++; });
     }
+    assert.ok(far < 32, `${mode} at ${w}×${h}: a name is ${far.toFixed(0)} px from its point`);
     assert.ok(bad <= 0.03 * all, `${mode} at ${w}×${h}: ${bad} of ${all} labels are crowded`);
   }
   assert.equal(nudged('load', opening('load'), 'r', 1, 0).r, 0.61); assert.equal(nudged('spread', opening('spread'), 'v', -1, 0).v, 0.9);
