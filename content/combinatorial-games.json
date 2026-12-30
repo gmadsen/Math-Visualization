@@ -25,6 +25,14 @@
           "html": "<p>With finitely many moves the pattern of lost numbers always repeats itself in the end. For the next numbers depend only on the last $m$ marks, where $m$ is the largest move. There are only $2^m$ rows of $m$ marks, so one of them comes again.</p>\n<h3>Won, but how?</h3>\n<p>Sometimes we know who wins and do not know how. Take a bar of chocolate, with more than one piece. A move is to choose a piece and eat it together with all pieces above it and to the right of it. The piece in the lower left corner is poisoned, and who must eat it loses. This game is called <strong>Chomp</strong>.</p>\n<p>The first player wins. For suppose the position is lost. Then after eating only the piece in the upper right corner, the other player has a winning answer. But this answer eats the upper right corner too. So the first player could have made this move at once. This is a contradiction. The proof gives no winning move, and for large bars no simple rule for one is known.</p>\n<p>In this page both players see everything and there is no chance. In <a href=\"./game-theory.html#normal-form\">game theory</a> in the sense of von Neumann and Nash both choose at the same time, and then mixing at random helps. Here it never does.</p>\n"
         },
         {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./naive-set-theory.html#sets\">Sets and functions</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./combinatorial-games.html#nim\">Combinatorial Game Theory</a> · Nim and the nim-sum</div>\n    <div><a href=\"./combinatorial-games.html#two-players\">Combinatorial Game Theory</a> · Partizan games and their four outcomes</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
           "type": "quiz",
           "concept": "cg-outcomes",
           "html": "<div class=\"quiz\" data-concept=\"cg-outcomes\"></div>"
@@ -55,6 +63,14 @@
         {
           "type": "raw",
           "html": "<p>Call a position <strong>even</strong> if every column has an even number of $1$s. There is a short way to say this. Add the sizes in binary, but <em>without carrying</em>: in each column $1+1=0$. This sum is called the <strong>nim-sum</strong> and is written $\\oplus$. For example $3\\oplus5=6$:</p>\n$$\\begin{array}{r}011\\\\ \\oplus\\ 101\\\\ \\hline 110\\end{array}$$\n<p>A position is even if and only if its nim-sum is $0$. The nim-sum is addition in a <a href=\"./algebra.html#abelian\">group</a> in which every number is its own inverse: $a\\oplus a=0$. The same addition is used in <a href=\"./coding-theory.html#hamming\">codes that correct errors</a>.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebra.html#intro\">Groups, rings, and fields</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./combinatorial-games.html#bouton\">Combinatorial Game Theory</a> · Bouton's theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "quiz",
@@ -166,6 +182,10 @@
         },
         {
           "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./combinatorial-games.html#values\">Combinatorial Game Theory</a> · Sprague–Grundy theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
           "html": "</section>"
         }
       ]
@@ -195,6 +215,10 @@
           "type": "quiz",
           "concept": "cg-values",
           "html": "<div class=\"quiz\" data-concept=\"cg-values\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./combinatorial-games.html#kayles\">Combinatorial Game Theory</a> · Kayles and other splitting games</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
@@ -245,6 +269,10 @@
           "type": "quiz",
           "concept": "cg-partizan",
           "html": "<div class=\"quiz\" data-concept=\"cg-partizan\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./combinatorial-games.html#equality\">Combinatorial Game Theory</a> · Equality of games</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
@@ -331,6 +359,14 @@
           "ref": "w-half"
         },
         {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./order-theory-and-lattices.html#posets\">Posets, Hasse diagrams, chains & antichains</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./combinatorial-games.html#numbers\">Combinatorial Game Theory</a> · Games that are numbers</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
           "type": "quiz",
           "concept": "cg-equality",
           "html": "<div class=\"quiz\" data-concept=\"cg-equality\"></div>"
@@ -360,12 +396,16 @@
         },
         {
           "type": "raw",
-          "html": "<p>The rule in the figure is due to Berlekamp. The pieces up to the first change of colour count $1$ each. After that each piece counts half as much as the one before it. Blue counts plus and pink counts minus.</p>\n<p>Where does it come from? Look at the best cuts. Left can leave a number $a$, Right can leave a number $b$, and always $a\\lt b$: whoever cuts gives something away. For such games there is a general rule.</p>\n<div class=\"note\"><strong>Simplest number.</strong> Let $a\\lt b$ be numbers. Then $\\{a\\mid b\\}$ is the simplest number strictly between them: the integer closest to $0$ if there is an integer between them, and otherwise the fraction whose denominator is the smallest power of $2$.</div>\n<p>So $\\{0\\mid1\\}=\\tfrac12$, $\\{\\tfrac12\\mid1\\}=\\tfrac34$ and $\\{1\\mid4\\}=2$. Surprisingly, $\\{-1\\mid5\\}=0$: nobody wants to begin there.</p>\n<p>Fractions with a power of $2$ below the line are the only numbers that finite games can be. But a stalk can also be infinite, and still every play ends, because each cut leaves a finite stalk. The infinite stalk blue, pink, blue, pink, … has the value</p>\n$$1-\\tfrac12+\\tfrac14-\\tfrac18+\\dots=\\tfrac23.$$\n<p>In this way we get all real numbers. An infinite blue stalk is larger than every integer. Conway built a whole world of numbers from this idea in 1976, the <strong>surreal numbers</strong>. They contain the real numbers and all <a href=\"./zfc-and-ordinals.html#ordinals\">ordinals</a>, and one can add, multiply and divide in it.</p>\n"
+          "html": "<p>The rule in the figure is due to Berlekamp. The pieces up to the first change of colour count $1$ each. After that each piece counts half as much as the one before it. Blue counts plus and pink counts minus.</p>\n<p>Where does it come from? Look at the best cuts. Left can leave a number $a$, Right can leave a number $b$, and always $a\\lt b$: whoever cuts gives something away. For such games there is a general rule.</p>\n<div class=\"note\"><strong>Simplest number.</strong> Let $a\\lt b$ be numbers. Then $\\{a\\mid b\\}$ is the simplest number strictly between them: the integer closest to $0$ if there is an integer between them, and otherwise the fraction whose denominator is the smallest power of $2$.</div>\n<p>So $\\{0\\mid1\\}=\\tfrac12$, $\\{\\tfrac12\\mid1\\}=\\tfrac34$ and $\\{1\\mid4\\}=2$. Surprisingly, $\\{-1\\mid5\\}=0$: nobody wants to begin there.</p>\n<p>Fractions with a power of $2$ below the line are the only numbers that finite games can be. But a stalk can also be infinite, and still every play ends, because each cut leaves a finite stalk. The infinite stalk blue, pink, blue, pink, … has the value</p>\n$$1-\\tfrac12+\\tfrac14-\\tfrac18+\\dots=\\tfrac23.$$\n<p>In this way we get all <a href=\"./real-analysis.html#real-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"real-numbers\" data-blurb=\"The complete ordered field: least-upper-bound property, sequences and Cauchy completeness, and why Q isn&#39;t enough.\">real numbers</a>. An infinite blue stalk is larger than every integer. Conway built a whole world of numbers from this idea in 1976, the <strong>surreal numbers</strong>. They contain the real numbers and all <a href=\"./zfc-and-ordinals.html#ordinals\">ordinals</a>, and one can add, multiply and divide in it.</p>\n"
         },
         {
           "type": "quiz",
           "concept": "cg-numbers",
           "html": "<div class=\"quiz\" data-concept=\"cg-numbers\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./combinatorial-games.html#hot\">Combinatorial Game Theory</a> · Hot games and temperature</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
