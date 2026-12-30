@@ -23,6 +23,8 @@ function knob(fig, id, at, change, say) {
   input.addEventListener('input', () => change());
   return { get v() { return +input.value; }, set v(x) { input.value = x; }, show() { out.textContent = say(+input.value); } };
 }
+/** Three decimals, or five for a number that would be shown as 1. @param {number} x */
+const near = (x) => num(x, x < 1 - 1e-9 && x > 0.999 ? 5 : 3);
 /** n + 1 equally spaced numbers from a to b. @param {number} a @param {number} b @param {number} n */
 const grid = (a, b, n) => Array.from({ length: n + 1 }, (_, i) => a + ((b - a) * i) / n);
 /** The place in a list nearest to w. @param {Pt[]} zs @param {Pt} w */
@@ -297,11 +299,11 @@ export const FIGURES = {
     height: 290,
     desc: 'The partial sums of a series as a path. After each step the reader takes the next positive or the next negative term.',
     draw(fig) {
-      const Q = chart(fig, 165, 135, 310, 230, [-2.4, 24], [-1.1, 2.1]); let s = 'harmonic'; /** @type {boolean[]} */ let steps = []; const change = () => { goals.update(); draw(); };
+      const Q = chart(fig, 165, 135, 310, 230, [-2.4, 24], [-2, 2.7]); let s = 'harmonic'; /** @type {boolean[]} */ let steps = []; const change = () => { goals.update(); draw(); };
       const btn = fig.choice('re-s', () => s, (v) => { s = v; steps = []; change(); }), sumsOf = () => { let a = 0, b = 0, x = 0; return [0, ...steps.map((up) => (x += up ? TERMS[s][0](a++) : TERMS[s][1](b++)))]; }, S = () => sumsOf()[steps.length];
       fig.press('re-b', (/** @type {string} */ v) => { if (v === 'again') steps = []; else if (steps.length < 24) steps = [...steps, v === 'plus']; change(); });
       function draw() {
-        btn(); fig.clear(); Q.frame([], [-1, 0, 1, 2]); under(Q, -1.1, [0, 8, 16, 24]); const xs = sumsOf(); xs.slice(1).forEach((y, i) => Q.line([[i, xs[i]], [i + 1, y]], { stroke: steps[i] ? 'var(--green)' : 'var(--pink)', 'stroke-width': 2.5 })); Q.dot([steps.length, S()], 7, 'var(--yellow)');
+        btn(); fig.clear(); Q.frame([], [-1, 0, 1, 2]); under(Q, -2, [0, 8, 16, 24]); const xs = sumsOf(); xs.slice(1).forEach((y, i) => Q.line([[i, xs[i]], [i + 1, y]], { stroke: steps[i] ? 'var(--green)' : 'var(--pink)', 'stroke-width': 2.5 })); Q.dot([steps.length, S()], 7, 'var(--yellow)');
         const f = (/** @type {number} */ k, /** @type {boolean} */ up) => { const x = Math.abs(TERMS[s][up ? 0 : 1](k)); return x === 1 ? '1' : '1/' + Math.round(1 / x); }, a = steps.filter((v) => v).length, b = steps.length - a, w = lines(fig);
         w(48, s === 'harmonic' ? '1 − 1/2 + 1/3 − 1/4 + …' : '1 − 1/2 + 1/4 − 1/8 + …', BOLD); w(90, 'terms so far: ' + steps.length); w(114, 'sum so far: ' + num(S(), 3), bold('yellow')); w(156, 'next positive: +' + f(a, true), ink('green')); w(180, 'next negative: −' + f(b, false), ink('pink')); if (steps.length === 24) w(216, 'the picture is full');
       }
@@ -407,13 +409,13 @@ export const FIGURES = {
         btn(); e.show(); fig.clear(); Q.frame([-1, 0, 1], [0, 1]); under(Q, -0.3, [-1, 0, 1]); const S = { stroke: 'var(--blue)', 'stroke-width': 2.5 };
         if (f === 'jump') { Q.line([[-1.5, 0], [0, 0]], S); Q.line([[0, 1], [1.5, 1]], S); } else Q.line([[-1.5, 1.5], [0, 0], [1.5, 1.5]], S);
         Q.line(grid(-1.5, 1.5, 150).map((x) => [x, at(x)]), YELLOW); Q.line(grid(-E(), E(), 80).map((x) => [x, -0.28 + 0.22 * Math.E * bump(x / E())]), { stroke: 'var(--violet)', 'stroke-width': 2 });
-        const w = lines(fig); w(48, 'blue: f', ink('blue')); w(72, 'yellow: the average f_{ε}', ink('yellow')); w(96, 'violet: the weight, width 2ε', ink('violet')); w(138, 'f_{ε}(0.5) = ' + num(at(0.5), 3)); w(180, f === 'jump' ? '|f_{ε} − f| comes near to' : 'largest |f_{ε} − f|:'); w(204, num(far(), 3), BOLD);
+        const w = lines(fig); w(48, 'blue: f', ink('blue')); w(72, 'yellow: the average f_{ε}', ink('yellow')); w(96, 'violet: the weight, width 2ε', ink('violet')); w(138, 'f_{ε}(0.5) = ' + near(at(0.5))); w(180, f === 'jump' ? '|f_{ε} − f| comes near to' : 'largest |f_{ε} − f|:'); w(204, num(far(), 3), BOLD);
       }
       const setup = (/** @type {string} */ g) => () => { f = g; e.v = 16; };
       const goals = fig.goals({
         state: () => [f, e.v],
         targets: [
-          { goal: 'Take the jump. Find an $\\varepsilon$ with $f_\\varepsilon(0.5)=1$ exactly.', setup: setup('jump'), check: () => f !== 'jump' ? 'this is the other function.' : E() <= 0.5 + 1e-9 || '$f_\\varepsilon(0.5)=' + num(at(0.5), 3) + '$.', hint: 'The average at $0.5$ must not see the jump at $0$.', why: 'For $\\varepsilon\\le0.5$ the weight round $0.5$ lies in the part where $f=1$. So $f_\\varepsilon$ differs from $f$ only at a distance less than $\\varepsilon$ from the jump.' },
+          { goal: 'Take the jump. Find an $\\varepsilon$ with $f_\\varepsilon(0.5)=1$ exactly.', setup: setup('jump'), check: () => f !== 'jump' ? 'this is the other function.' : E() <= 0.5 + 1e-9 || '$f_\\varepsilon(0.5)=' + near(at(0.5)) + '$.', hint: 'The average at $0.5$ must not see the jump at $0$.', why: 'For $\\varepsilon\\le0.5$ the weight round $0.5$ lies in the part where $f=1$. So $f_\\varepsilon$ differs from $f$ only at a distance less than $\\varepsilon$ from the jump.' },
           { goal: 'Take the corner. Make the largest distance smaller than $0.1$.', setup: setup('corner'), check: () => f !== 'corner' ? 'this is the other function.' : far() < 0.1 || 'the largest distance is $' + num(far(), 3) + '$.', hint: 'Make the weight narrower.', why: 'The distance is largest at $0$, and it is a fixed number times $\\varepsilon$. For a continuous $f$ the averages converge uniformly on every bounded interval.' },
           { goal: 'Take the jump. Make $|f_\\varepsilon(x)-f(x)|\\lt0.4$ for all $x\\ne0$.', setup: setup('jump'), impossible: true, check: () => f !== 'jump' ? 'this is the other function.' : 'very near $0$ the distance is almost $\\tfrac12$.', why: '$f_\\varepsilon(0)=\\tfrac12$ for every $\\varepsilon$, because half of the weight is on each side. $f_\\varepsilon$ is continuous, so near $0$ its values are near $\\tfrac12$. But $f$ is $0$ or $1$ there.' },
         ],
