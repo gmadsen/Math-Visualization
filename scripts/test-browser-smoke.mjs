@@ -1073,6 +1073,7 @@ const PHONE_PAGES = [
   // A shared drag engine's figure, and one whose own script listens for the drag.
   { page: 'complex-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['mobdrag-svg', 'ct-svg']) },
   { page: 'real-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['w-mvt-board']) },
+  { page: 'homological.html', phone: true, check: (page) => phoneFigureCheck(page, ['rs-svg']) },
 ];
 
 // A finger that lands on a figure's point moves the point, not the page. Sent
