@@ -93,8 +93,10 @@ export function zoomControls() {
  * css/figure.css: mv-board for a board, mv-charted for a picture beside a chart.
  * `stage` puts an empty place for a picture in space (js/figures/stage.mjs)
  * beside the board, or with 'below' under it; it shows only when live.
+ * `runtime` names the page global (MVTeach) the module puts its questions in
+ * `<widgetId>-teach` with: the template loads a runtime where a page's markup names it.
  */
-export function figureWidget({ widgetId, figure, title, hint, stageHint = '', board, stage = false, controls, readout, boardClass = 'mv-board' }) {
+export function figureWidget({ widgetId, figure, title, hint, stageHint = '', board, stage = false, controls, readout, boardClass = 'mv-board', runtime = '' }) {
   const place = `  <div class="mv-stage" id="${widgetId}-stage"></div>`;
   return [
     `<div class="widget" id="${widgetId}" data-figure="${figure}" data-figure-state="static">`,
@@ -104,6 +106,7 @@ export function figureWidget({ widgetId, figure, title, hint, stageHint = '', bo
     ...(stage === 'below' ? [place] : stage ? ['  </div>'] : []),
     ...[controls].flat().map((row) => `  <div class="row mv-live-only">${row}</div>`),
     `  <div class="readout" id="${widgetId}-out" aria-live="polite">${readout}</div>`,
+    ...(runtime ? [`  <div class="mv-live-only" id="${widgetId}-teach" data-runtime="${runtime}"></div>`] : []),
     '</div>',
   ].join('\n');
 }
