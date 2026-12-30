@@ -32,6 +32,20 @@
       "blurb": "Measuring $|\\psi\\rangle$ in an orthonormal basis $\\{|e_k\\rangle\\}$ returns outcome $k$ with probability $|\\langle e_k|\\psi\\rangle|^2$ (the Born rule) and collapses the state to $|e_k\\rangle$. Measurement is irreversible and basis-dependent. Linearity of quantum mechanics forbids a universal copier: the no-cloning theorem says no unitary can map $|\\psi\\rangle|0\\rangle\\mapsto|\\psi\\rangle|\\psi\\rangle$ for all $|\\psi\\rangle$ — the foundation of quantum key distribution."
     },
     {
+      "id": "qi-bell-correlations",
+      "title": "Bell pairs and no-signalling",
+      "anchor": "bell-pairs",
+      "prereqs": ["qi-entanglement", "qi-measurement"],
+      "blurb": "Measuring the two qubits of a singlet $\\tfrac1{\\sqrt2}(|01\\rangle-|10\\rangle)$ along Bloch directions $a$ and $b$ gives results $\\pm1$ whose product averages $E(a,b)=-a\\cdot b$. Along equal directions the results are always opposite. Each side alone sees a fair coin whatever the other side measures, so the correlation cannot carry a message."
+    },
+    {
+      "id": "qi-chsh",
+      "title": "The CHSH inequality",
+      "anchor": "chsh",
+      "prereqs": ["qi-bell-correlations"],
+      "blurb": "If the results $\\pm1$ of two possible measurements on each side are fixed in advance, locally and independently of the choice of measurement, then $S=E(a_0,b_0)+E(a_0,b_1)+E(a_1,b_0)-E(a_1,b_1)$ satisfies $|S|\\le2$. The singlet reaches $2\\sqrt2$, the largest value quantum mechanics allows (Tsirelson). The bound holds for exact averages; a finite sample can exceed it by chance."
+    },
+    {
       "id": "qi-algorithms",
       "title": "Quantum algorithms: interference and Grover",
       "anchor": "algorithms",
