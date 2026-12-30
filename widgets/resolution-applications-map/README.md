@@ -3,8 +3,7 @@
 Bespoke widget for `resolution-of-singularities.html` (§6 *Applications and frontiers*, concept
 `ros-applications`). A **clickable thread-map** of the applications and open frontiers of
 resolution of singularities — the survey/landscape navigation pattern for a section that resists
-a single computational toy (cf. `advanced-complex-analysis-landscape`,
-`functional-analysis-bigfour`). Single module, not part of a shared family.
+a single computational toy (cf. `advanced-complex-analysis-landscape`). Single module, not part of a shared family.
 
 See [../README.md](../README.md) for the registry contract and the bespoke-vs-shared
 distinction.
