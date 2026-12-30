@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { WIDE, box, div, fmt, layout, mul, narrowHeight, num, record, rich } from '../js/figures/plane-scene.mjs';
 import { FIGURES as COMPLEX } from '../js/figures/complex-planes-scene.mjs';
-import { FIGURES as PDE, boxHeat, erfc, slopes } from '../js/figures/pde-planes-scene.mjs';
+import { FIGURES as PDE, boxHeat, erfc, slopes, twoHumps } from '../js/figures/pde-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
 const PAGES = { 'complex-planes': COMPLEX, 'pde-planes': PDE, 'functional-planes': FUNCTIONAL };
@@ -47,6 +47,15 @@ test('partial differential equations: 1 − erf, the spread of a warm interval, 
   const h = 1e-3, u = (x, t) => boxHeat(x, t, -1, 1);
   for (const x of [0, 0.7, 2.5]) assert.ok(Math.abs((u(x, 1 + h) - u(x, 1 - h)) / (2 * h) - (u(x + h, 1) - 2 * u(x, 1) + u(x - h, 1)) / h ** 2) < 1e-4);
   assert.deepEqual(slopes(1, 1), [1]); assert.deepEqual(slopes(0, 1), []); assert.deepEqual(slopes(0, -1), [1, -1]);
+});
+
+test('two humps of a wave: no spike where two halves meet, and the far one reaches 0 from t = 3 until t = 4', () => {
+  for (const t of [0.5, 1]) for (let x = -5; x <= 5; x += 0.25) {
+    const beside = Math.max(twoHumps(x - 0.01, t, true), twoHumps(x + 0.01, t, true));
+    assert.ok(twoHumps(x, t, true) <= beside, `a spike at x = ${x}, t = ${t}`);
+  }
+  assert.equal(twoHumps(0, 1, true), 0.5);
+  for (const [t, effect] of [[2.75, 0], [3, 0.5], [3.75, 0.5], [4, 0]]) assert.equal(twoHumps(0, t, true) - twoHumps(0, t, false), effect);
 });
 
 for (const [page, figures] of Object.entries(PAGES)) {
