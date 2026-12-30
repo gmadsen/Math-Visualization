@@ -1,0 +1,119 @@
+{
+  "topic": "compressed-sensing",
+  "title": "Compressed Sensing",
+  "page": "compressed-sensing.html",
+  "concepts": [
+    {
+      "id": "cs-sparse",
+      "title": "Sparse solutions",
+      "anchor": "sparse",
+      "prereqs": [
+        "lin-kernel-rank"
+      ],
+      "blurb": "A vector is $k$-sparse if at most $k$ entries are not $0$. The data $Ax$ determine every $k$-sparse $x$ among the $k$-sparse vectors exactly when every $2k$ columns of $A$ are independent, which needs $m\\ge2k$ rows. To find the sparsest solution is NP-hard in general.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "cs-l1",
+      "title": "The ℓ¹ norm finds corners",
+      "anchor": "l1",
+      "prereqs": [
+        "cs-sparse",
+        "co-convex-sets-functions"
+      ],
+      "blurb": "Basis pursuit takes the solution of $Az=b$ with the least $\\|z\\|_1$, a linear program. If this solution is unique, its nonzero entries belong to independent columns, so there are at most $m$ of them.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "cs-null-space",
+      "title": "The null space property",
+      "anchor": "null-space",
+      "prereqs": [
+        "cs-l1"
+      ],
+      "blurb": "The $\\ell^1$ method recovers every $k$-sparse $x$ exactly when $\\|h_S\\|_1\\lt \\|h_{S^c}\\|_1$ for every nonzero kernel vector $h$ and every set $S$ of $k$ places.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "cs-coherence",
+      "title": "Coherence of a matrix",
+      "anchor": "coherence",
+      "prereqs": [
+        "cs-null-space"
+      ],
+      "blurb": "For columns of length $1$, the coherence $\\mu$ is the largest $|a_i\\cdot a_j|$ with $i\\ne j$. If $k\\lt \\frac12(1+\\frac1\\mu)$, the $\\ell^1$ method recovers every $k$-sparse vector. The Welch bound limits this to $k$ of the order $\\sqrt m$ when $n\\ge2m$.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "cs-rip",
+      "title": "Restricted isometry and random matrices",
+      "anchor": "rip",
+      "prereqs": [
+        "cs-null-space",
+        "hdg-johnson-lindenstrauss"
+      ],
+      "blurb": "If $A$ nearly keeps the length of all $2k$-sparse vectors, the $\\ell^1$ method recovers every $k$-sparse one. A random normal matrix does so with high probability once $m\\ge C\\,k\\ln\\frac{en}k$.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "cs-phase",
+      "title": "The phase transition",
+      "anchor": "phase",
+      "prereqs": [
+        "cs-null-space"
+      ],
+      "blurb": "For a random normal matrix, recovery of one sparse vector changes from nearly never to nearly always in a narrow range of $m$ around the statistical dimension of a cone, which is at most $2k\\ln\\frac nk+\\frac54k$.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "cs-fourier",
+      "title": "Random frequencies",
+      "anchor": "fourier",
+      "prereqs": [
+        "cs-null-space"
+      ],
+      "blurb": "A signal of length $N$ and its Fourier transform have $T$ and $W$ nonzero entries with $TW\\ge N$. Regular sets of frequencies can miss a sparse signal, but a random set of $C\\,k\\ln N$ of them recovers a given $k$-sparse one with high probability.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "cs-noise",
+      "title": "Noise and the LASSO",
+      "anchor": "noise",
+      "prereqs": [
+        "cs-rip",
+        "co-gradient-proximal"
+      ],
+      "blurb": "With errors in the data, recovery stays stable. The LASSO minimizes $\\frac12\\|Az-b\\|_2^2+\\lambda\\|z\\|_1$. In one variable this is soft thresholding, and with gradient steps between it gives ISTA.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "cs-low-rank",
+      "title": "Low-rank matrices",
+      "anchor": "beyond",
+      "prereqs": [
+        "cs-noise",
+        "svd-eckart-young"
+      ],
+      "blurb": "For matrices, rank replaces the number of nonzero entries, and the nuclear norm, the sum of the singular values, replaces the $\\ell^1$ norm. It fills in a matrix of low rank from few random entries if the singular vectors are spread out.",
+      "tags": [
+        "foundation"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://math-vis.local/widgets/sparse-charts/schema.json",
+  "title": "sparse-charts widget params",
+  "description": "Four charts about recovering sparse vectors. A figure module (js/figures/sparse-charts.mjs, on JSXGraph): the build draws its static form, the module makes it live. The mathematics and the goals live in js/figures/sparse-charts-scene.mjs, not in params.",
+  "meta": {
+    "family": "figure-module",
+    "dimension": "2d",
+    "gesture": "drag",
+    "role": "exploratory"
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "widgetId",
+    "mode",
+    "title",
+    "hint"
+  ],
+  "properties": {
+    "widgetId": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+      "description": "DOM id on the outer `<div class=\"widget\">`; the other ids are derived from it (`<id>-board`, `<id>-reset`, `<id>-teach`, `<id>-out`, and one per slider or button)."
+    },
+    "mode": {
+      "enum": [
+        "ball",
+        "frame",
+        "phase",
+        "soft"
+      ],
+      "description": "ball: a line and the ball of a p-norm that touches it. frame: three unit vectors in the plane and their coherence. phase: how often a random sparse vector is recovered. soft: soft thresholding. Each has three goals, one of them impossible."
+    },
+    "title": {
+      "type": "string",
+      "description": "Widget title (plain text; escaped)."
+    },
+    "hint": {
+      "type": "string",
+      "description": "What the reader can do with the live figure, with $…$ maths. The static form shows its own note instead."
+    }
+  }
+}

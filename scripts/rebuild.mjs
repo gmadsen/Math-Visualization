@@ -160,6 +160,8 @@ const STEPS = [
   { name: 'percolation-curves-unit', script: 'test-percolation-curves.mjs', fix: false },
   { name: 'online-experts-unit', script: 'test-online-experts.mjs', fix: false },
   { name: 'bandit-curves-unit', script: 'test-bandit-curves.mjs', fix: false },
+  { name: 'sparse-cells-unit', script: 'test-sparse-cells.mjs', fix: false },
+  { name: 'sparse-charts-unit', script: 'test-sparse-charts.mjs', fix: false },
   { name: 'theme-literals-unit', script: 'test-theme-literals.mjs', fix: false },
   { name: 'colour-schemes-unit', script: 'test-colour-schemes.mjs', fix: false },
   { name: 'slider-svg-2d-unit', script: 'test-slider-svg-2d.mjs', fix: false },
