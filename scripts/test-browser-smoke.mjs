@@ -529,6 +529,33 @@ const PAGES = [
     quiz: 'perc-open-clusters',
   },
   {
+    // Learning theory. The figure modules js/figures/online-experts.mjs and bandit-curves.mjs:
+    // cells and arms pressed by click and keyboard, a dragged point, sliders, a prediction.
+    page: 'online-learning.html',
+    interact: [
+      { widget: 'w-leader', click: '[data-cell="0"]' },
+      { widget: 'w-leader', keys: '#w-leader-board [data-cell="0"]', press: ['ArrowRight', 'Enter'] },
+      { widget: 'w-leader', click: '.mv-target-tab >> nth=2', verify: goalState('open') },
+      { widget: 'w-leader', click: '.mv-targets-acts .mv-linkbtn', verify: goalState('conceded') },
+      { widget: 'w-halving', click: '[data-cell="0"]' },
+      { widget: 'w-hedge', range: '#w-hedge-eta' },
+      { widget: 'w-hedge', click: '[data-cell="13"]' },
+      { widget: 'w-game', drag: '#w-game-board [data-mark=p]', by: [-60, 0] },
+      { widget: 'w-game', keys: '#w-game-board [data-mark=p]', press: ['PageDown'] },
+      { widget: 'w-descent', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-descent', click: '.ps-ask .mv-choice >> nth=2', verify: proofStep(true, 2) },
+      { widget: 'w-commit', keys: '#w-commit-board [data-mark=m]', press: ['PageDown', 'PageDown', 'PageDown'], verify: goalState('met') },
+      { widget: 'w-commit', range: '#w-commit-gap' },
+      { widget: 'w-ucb', click: '[data-cell="1"]' },
+      { widget: 'w-race', click: '.mv-choice >> nth=0' },
+      { widget: 'w-race', click: '.mv-commit-reveal' },
+      { widget: 'w-race', range: '#w-race-gap' },
+      { widget: 'w-weigh', range: '#w-weigh-p' },
+    ],
+    outcomes: ['goal w-leader#3 met', 'prediction w-descent#2 correct', 'goal w-commit#1 met', 'prediction w-race correct'],
+    quiz: 'ol-regret',
+  },
+  {
     // Higher categories & toposes. Scrubber widget driven by its step buttons.
     page: 'elementary-topos-theory.html',
     interact: [{ widget: 'w-omega-scrub', click: 'button >> nth=2' }],
@@ -1340,6 +1367,7 @@ const PHONE_PAGES = [
   { page: 'linear-algebra.html', phone: true, check: (page) => phoneDragCheck(page, 'handle', [['w-map', 'g'], ['w-kernel', 'c2'], ['w-project', 'v'], ['w-stretch', 'angle']], 'w-det') },
   { page: 'feedback-control.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-poles', 'p1'], ['w-gains', 'K'], ['w-reach', 'B'], ['w-hidden', 'b']], 'w-poles') },
   { page: 'percolation.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-crossing', 'p']], 'w-crossing') },
+  { page: 'online-learning.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-game', 'p']], 'w-game') },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.
   { page: 'complex-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['mobdrag-svg', 'ct-svg']) },

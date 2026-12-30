@@ -1,0 +1,338 @@
+{
+  "topic": "online-learning",
+  "quizzes": {
+    "ol-regret": {
+      "title": "Regret",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "In $100$ rounds you lose $42$. Three experts lose $35$, $50$ and $61$. What is your regret?",
+          "answer": 7,
+          "tol": 1e-06,
+          "explain": "The best single expert loses $35$, and $42-35=7$.",
+          "hint": "Compare with the best expert only."
+        },
+        {
+          "type": "mcq",
+          "q": "A fair coin decides in each round which of two experts errs. You compare yourself with a rival who chooses the right expert in every round. How does the difference in loss grow?",
+          "choices": [
+            "like $\\sqrt T$",
+            "like $\\frac T2$",
+            "it stays bounded"
+          ],
+          "answer": 1,
+          "explain": "The rival loses $0$, and every learner loses $\\frac T2$ on average. This is why regret compares with one fixed expert.",
+          "hint": "How much does the rival lose? How much do you lose on average?"
+        },
+        {
+          "type": "mcq",
+          "q": "Can the regret be negative?",
+          "choices": [
+            "yes, if you change between experts at the right moments",
+            "no, because nobody beats the best expert",
+            "yes, but only with randomness"
+          ],
+          "answer": 0,
+          "explain": "If A errs in the first half and B in the second, then someone who follows B first and A later loses nothing, while each expert loses $\\frac T2$.",
+          "hint": "The best expert is fixed for all rounds. Are you?"
+        }
+      ]
+    },
+    "ol-experts": {
+      "title": "Halving and weighted majority",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "One of $100$ experts is always right. At most how many errors does the halving rule make?",
+          "answer": 6,
+          "tol": 1e-06,
+          "explain": "After $k$ errors at most $\\frac{100}{2^k}$ experts are left, and at least one is. So $2^k\\le100$ and $k\\le6$.",
+          "hint": "How many times can you halve $100$ before less than $1$ is left?"
+        },
+        {
+          "type": "mcq",
+          "q": "Weighted majority halves the weight of each expert who errs. When the rule itself errs, the total weight falls",
+          "choices": [
+            "to at most $\\frac34$ of its value",
+            "to at most $\\frac12$ of its value",
+            "by an amount that can be as small as we like"
+          ],
+          "answer": 0,
+          "explain": "At least half of the weight was on the wrong side, and that part is halved: $\\frac12+\\frac12\\cdot\\frac12=\\frac34$.",
+          "hint": "At least which part of the weight is halved?"
+        },
+        {
+          "type": "mcq",
+          "q": "Two experts always disagree. The outcome is always the opposite of what a rule without randomness predicts. After $T$ days,",
+          "choices": [
+            "the rule and the better expert have erred equally often",
+            "the rule has erred at most $\\frac T2$ times",
+            "the rule has erred $T$ times, and the better expert at most $\\frac T2$ times"
+          ],
+          "answer": 2,
+          "explain": "Each day exactly one expert errs, so the two have $T$ errors together.",
+          "hint": "How many errors do the two experts make together?"
+        }
+      ]
+    },
+    "ol-hedge": {
+      "title": "Hedge",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "Expert A has erred $3$ times and B once. Hedge uses $\\eta=\\ln2$. With which probability does it follow A?",
+          "answer": 0.2,
+          "tol": 0.001,
+          "explain": "The weights are $2^{-3}=\\frac18$ and $2^{-1}=\\frac12$. So $p=\\frac{1/8}{1/8+1/2}=\\frac15$.",
+          "hint": "Compute $e^{-\\eta\\cdot\\text{errors}}$ for both."
+        },
+        {
+          "type": "mcq",
+          "q": "The number of rounds is multiplied by $4$, with $\\eta$ chosen anew. What happens to the bound for the regret <em>per round</em>?",
+          "choices": [
+            "it stays the same",
+            "it is divided by $4$",
+            "it is halved"
+          ],
+          "answer": 2,
+          "explain": "$\\frac1T\\sqrt{\\frac12T\\ln N}=\\sqrt{\\frac{\\ln N}{2T}}$.",
+          "hint": "Divide $\\sqrt{\\frac12T\\ln N}$ by $T$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why can no learner guarantee a regret much smaller than $\\sqrt T$?",
+          "choices": [
+            "because the learner does not know $T$",
+            "because with random losses the best of several experts is lucky by about $\\sqrt T$",
+            "because Hoeffding's lemma is not sharp"
+          ],
+          "answer": 1,
+          "explain": "If a coin decides, every learner loses $\\frac T2$ on average, but the better of two experts loses about $0.4\\sqrt T$ less.",
+          "hint": "What happens if a fair coin decides who errs?"
+        }
+      ]
+    },
+    "ol-games": {
+      "title": "The minimax theorem from regret",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "The loss of the first player is $0$ if both players choose the same side, and $1$ if not. What is the value of the game?",
+          "answer": 0.5,
+          "tol": 1e-06,
+          "explain": "With $p=\\frac12$ the loss is $\\frac12$ whatever the other player does. The other player can secure $\\frac12$ in the same way.",
+          "hint": "What can the first player guarantee with a fair coin?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which inequality is true for every function $A$ for which these minima and maxima exist, without any theorem?",
+          "choices": [
+            "$\\min_p\\max_qA\\le\\max_q\\min_pA$",
+            "neither",
+            "$\\min_p\\max_qA\\ge\\max_q\\min_pA$"
+          ],
+          "answer": 2,
+          "explain": "For all $p$ and $q$, $\\max_{q'}A(p,q')\\ge A(p,q)\\ge\\min_{p'}A(p',q)$. It is no advantage to choose first and be known.",
+          "hint": "Is it better to move first or second?"
+        },
+        {
+          "type": "mcq",
+          "q": "One player uses Hedge, and the other always gives the best answer. For which vector does the proof give a guarantee?",
+          "choices": [
+            "the last $p_t$",
+            "the average of all $p_t$",
+            "the first $p_t$"
+          ],
+          "answer": 1,
+          "explain": "The proof bounds $\\max_qA(\\bar p,q)$ for the average $\\bar p$. The first $p_t$ is uniform, whatever the game is.",
+          "hint": "Which vector appears in the first inequality of the proof?"
+        }
+      ]
+    },
+    "ol-gradient": {
+      "title": "Online gradient descent",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "$K$ has diameter $2$, all gradients have length at most $3$, and $T=100$. What is the bound $DG\\sqrt T$ for the regret?",
+          "answer": 60,
+          "tol": 1e-06,
+          "explain": "$2\\cdot3\\cdot10=60$, that is $0.6$ per round.",
+          "hint": "Insert the numbers."
+        },
+        {
+          "type": "mcq",
+          "q": "Where does the proof use that $K$ is convex?",
+          "choices": [
+            "to be sure that $f_t$ has a gradient",
+            "to choose $\\eta$",
+            "to be sure that the projection does not move away from the rival $u$"
+          ],
+          "answer": 2,
+          "explain": "For a set that is not convex, the nearest point can be further from $u$ than $y$ was.",
+          "hint": "Which step speaks about returning to the set?"
+        },
+        {
+          "type": "mcq",
+          "q": "The bound is $\\frac{D^2}{2\\eta}+\\frac{\\eta G^2T}2$. You use a rate twice as large as the best one. By which factor does the bound grow?",
+          "choices": [
+            "$\\frac54$",
+            "$2$",
+            "$4$"
+          ],
+          "answer": 0,
+          "explain": "At the best rate both terms are equal. One is halved and the other doubled: $\\frac12\\left(\\frac12+2\\right)=\\frac54$. The rate need not be exact.",
+          "hint": "At the best rate the two terms are equal. What happens to each?"
+        }
+      ]
+    },
+    "ol-bandits": {
+      "title": "Bandits: explore or exploit",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "Three arms have means $0.9$, $0.8$ and $0.5$. In $100$ rounds they are pulled $70$, $20$ and $10$ times on average. What is the regret?",
+          "answer": 6,
+          "tol": 1e-06,
+          "explain": "$20\\cdot0.1+10\\cdot0.4=2+4=6$.",
+          "hint": "Multiply each gap by the mean number of pulls."
+        },
+        {
+          "type": "mcq",
+          "q": "With explore-then-commit, why is a very large $m$ bad?",
+          "choices": [
+            "the averages become less exact",
+            "each trial of the worse arm costs $\\Delta$",
+            "the probability of a wrong decision grows"
+          ],
+          "answer": 1,
+          "explain": "The term $m\\Delta$ grows without bound. The decision itself only gets better.",
+          "hint": "Look at the two terms of the bound."
+        },
+        {
+          "type": "mcq",
+          "q": "What is the difference between the experts of section 3 and a bandit?",
+          "choices": [
+            "with a bandit you see only the result of your own choice",
+            "a bandit has more choices",
+            "with a bandit the regret can be negative"
+          ],
+          "answer": 0,
+          "explain": "Everything else follows from this: you must sometimes try an arm only in order to learn about it.",
+          "hint": "What do you see at the end of a round?"
+        }
+      ]
+    },
+    "ol-ucb": {
+      "title": "Upper confidence bounds",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Arm $1$ has average $0.7$ after $100$ pulls, arm $2$ has average $0.5$ after $4$ pulls. Which arm does UCB pull at $t=104$?",
+          "choices": [
+            "arm $2$",
+            "arm $1$",
+            "either, with equal probability"
+          ],
+          "answer": 0,
+          "explain": "$\\ln104\\approx4.64$. The bounds are $0.7+\\sqrt{\\frac{9.29}{100}}\\approx1.00$ and $0.5+\\sqrt{\\frac{9.29}4}\\approx2.02$.",
+          "hint": "Compute $\\sqrt{\\frac{2\\ln t}{N_a}}$ for both."
+        },
+        {
+          "type": "mcq",
+          "q": "An arm is not pulled for a long time. What happens to its upper bound?",
+          "choices": [
+            "it falls",
+            "it rises slowly",
+            "it stays the same"
+          ],
+          "answer": 1,
+          "explain": "$\\hat\\mu_a$ and $N_a$ do not change, and $\\ln t$ grows. So UCB comes back to every arm again and again.",
+          "hint": "Which part of $\\hat\\mu_a+\\sqrt{\\frac{2\\ln t}{N_a}}$ changes?"
+        },
+        {
+          "type": "mcq",
+          "q": "The gap of the only bad arm is halved. What happens to the main term $\\frac{8\\ln n}{\\Delta}$ of the bound for the regret?",
+          "choices": [
+            "it is halved",
+            "it is doubled",
+            "it is multiplied by $4$"
+          ],
+          "answer": 1,
+          "explain": "The arm is pulled up to $4$ times as often, because it is harder to tell apart, but each pull costs half as much.",
+          "hint": "How does $\\frac1\\Delta$ change?"
+        }
+      ]
+    },
+    "ol-lower-bound": {
+      "title": "The Lai–Robbins bound and Thompson sampling",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "Two arms pay $1$ with probability $0.6$ and $0.4$, and $0$ otherwise. For a consistent rule, $\\mathbb{E}N_2$ is at least about $c\\ln n$. What is $c$? One decimal is enough.",
+          "answer": 12.33,
+          "tol": 0.1,
+          "explain": "$\\mathrm{kl}(0.4,0.6)=0.4\\ln\\frac{0.4}{0.6}+0.6\\ln\\frac{0.6}{0.4}=0.2\\ln1.5\\approx0.0811$, and $\\frac1{0.0811}\\approx12.3$.",
+          "hint": "Compute $\\mathrm{kl}(0.4,0.6)$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does the theorem speak only about consistent rules?",
+          "choices": [
+            "because other rules may do well for some means by luck, as the rule that always pulls arm $1$",
+            "because other rules have no regret",
+            "because $\\mathrm{kl}$ is defined only for them"
+          ],
+          "answer": 0,
+          "explain": "If arm $1$ is the best, that rule never pulls another arm. It pays with a regret of the order $n$ when arm $1$ is not the best.",
+          "hint": "Think of a rule that ignores all data."
+        },
+        {
+          "type": "mcq",
+          "q": "Thompson's rule with uniform priors has seen from an arm $3$ ones and $1$ zero. From which distribution does it draw for this arm?",
+          "choices": [
+            "Beta with parameters $3$ and $1$",
+            "it uses the average $\\frac34$",
+            "Beta with parameters $4$ and $2$"
+          ],
+          "answer": 2,
+          "explain": "The uniform prior is Beta$(1,1)$. Each one adds $1$ to the first parameter, each zero $1$ to the second.",
+          "hint": "What are the parameters before any data?"
+        }
+      ]
+    },
+    "ol-exp3": {
+      "title": "Exp3: bandits with an opponent",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "An arm is pulled with probability $\\frac14$. It is pulled, and its loss is $0.5$. What is the estimate $\\hat\\ell$?",
+          "answer": 2,
+          "tol": 1e-06,
+          "explain": "$\\frac{0.5}{1/4}=2$. It may be larger than every true loss.",
+          "hint": "Divide the loss by the probability."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does Exp3 divide by $p_a$?",
+          "choices": [
+            "so that the estimate is at most $1$",
+            "so that rarely pulled arms get a larger probability at once",
+            "so that the mean of the estimate is the true loss"
+          ],
+          "answer": 2,
+          "explain": "$p_a\\cdot\\frac{\\ell_a}{p_a}+(1-p_a)\\cdot0=\\ell_a$.",
+          "hint": "Compute the mean of $\\hat\\ell_a$."
+        },
+        {
+          "type": "numeric",
+          "q": "There are $16$ arms. By which factor is the bound $\\sqrt{2nK\\ln K}$ of Exp3 larger than the bound $\\sqrt{\\frac12n\\ln K}$ of Hedge?",
+          "answer": 8,
+          "tol": 1e-06,
+          "explain": "$\\sqrt{\\frac{2K}{1/2}}=2\\sqrt K=8$.",
+          "hint": "Divide the two bounds."
+        }
+      ]
+    }
+  }
+}
