@@ -626,6 +626,24 @@ const PAGES = [
     quiz: 'ol-regret',
   },
   {
+    // Mathematical physics. The figure modules js/figures/conformal-charts.mjs and kac-cells.mjs: a cylinder, four points, a ring, minimal models.
+    page: 'conformal-field-theory.html',
+    interact: [
+      { widget: 'w-ring', keys: '#w-ring-l', press: ['ArrowRight'] },
+      { widget: 'w-ring', keys: '#w-ring-board [data-mark=u]', press: ['PageUp', 'PageUp', ...Array(4).fill('ArrowRight')], verify: goalState('met') },
+      { widget: 'w-cross', keys: '#w-cross-board [data-mark=z]', press: ['PageDown', 'PageDown'], verify: goalState('met') },
+      { widget: 'w-casimir', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-casimir', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true, 2) },
+      { widget: 'w-levels', keys: '#w-levels-board [data-mark=l]', press: ['PageUp', 'PageUp', ...Array(2).fill('ArrowRight')], verify: goalState('met') },
+      { widget: 'w-weights', click: '[data-cell="103"]' },
+      { widget: 'w-weights', keys: '#w-weights-board [data-cell="11"]', press: ['ArrowRight', 'Enter'], verify: goalState('met') },
+      { widget: 'w-product', click: '[data-cell="14"]' },
+      { widget: 'w-product', click: '[data-cell="31"]', verify: goalState('met') },
+    ],
+    outcomes: ['goal w-ring#1 met', 'goal w-cross#1 met', 'prediction w-casimir#2 correct', 'goal w-levels#1 met', 'goal w-weights#1 met', 'goal w-product#1 met'],
+    quiz: 'cft-critical',
+  },
+  {
     // Probability. The figure modules js/figures/noise-charts.mjs and growth-cells.mjs: white noise, waves, variances, a growing surface.
     page: 'stochastic-pdes.html',
     interact: [
@@ -1800,6 +1818,7 @@ const PHONE_PAGES = [
   { page: 'approximation-theory.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-line', 'a'], ['w-line', 'b']], 'w-coins') },
   { page: 'teichmueller-theory.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-torus', 'tau'], ['w-stretch', 'tau']], 'w-torus') },
   { page: 'stochastic-pdes.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-dims', 'n']], 'w-average') },
+  { page: 'conformal-field-theory.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-cross', 'z']], 'w-ring') },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'history.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.
