@@ -60,7 +60,7 @@ export const first = (n) => PRIMES.find((p) => closes(n, p)) ?? NaN;
 /** @type {Record<Mode, import('./chart-scene.mjs').ChartSpec[]>} */
 export const CHARTS = {
   rate: [{ x: [0, 26], y: [0, 130], title: 'digits of q across, digits that agree up', every: { x: 5, y: 20 } }],
-  trap: [{ x: [0, 30], y: [-12, 6], title: 'prime p across, power of 10 that bounds |N| up', every: { x: 5, y: 3 } }],
+  trap: [{ x: [0, 30], y: [-12, 6], title: 'prime p across, log₁₀ of the bound up', every: { x: 5, y: 3 } }],
 };
 /** The size the build draws each mode at. @returns {[number, number]} */
 export const sizeOf = () => [640, 360];
