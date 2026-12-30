@@ -1,0 +1,121 @@
+{
+  "topic": "approximation-theory",
+  "title": "Approximation Theory",
+  "page": "approximation-theory.html",
+  "concepts": [
+    {
+      "id": "ap-weierstrass",
+      "title": "Weierstrass approximation theorem",
+      "anchor": "weierstrass",
+      "prereqs": [
+        "uniform-convergence",
+        "law-of-large-numbers"
+      ],
+      "blurb": "On a closed interval each continuous function is a uniform limit of polynomials. Bernstein's proof takes the mean of $f(S/n)$ for $n$ throws of a coin.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "ap-runge",
+      "title": "Interpolation and Runge's phenomenon",
+      "anchor": "runge",
+      "prereqs": [
+        "ap-weierstrass"
+      ],
+      "blurb": "Exactly one polynomial of degree less than $n$ goes through $n$ given values. With equal distances between the nodes it can become worse and worse when $n$ grows.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "ap-chebyshev",
+      "title": "Chebyshev polynomials",
+      "anchor": "chebyshev",
+      "prereqs": [
+        "ap-runge",
+        "real-differentiation"
+      ],
+      "blurb": "$T_n(\\cos\\theta)=\\cos n\\theta$. Among the polynomials $x^n+\\dots$, $2^{1-n}T_n$ stays closest to $0$ on $[-1,1]$. Its zeros are good nodes.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "ap-best",
+      "title": "Equioscillation theorem",
+      "anchor": "best",
+      "prereqs": [
+        "ap-chebyshev"
+      ],
+      "blurb": "A polynomial of degree at most $n$ is the best one if and only if its largest error is reached at $n+2$ points with alternating signs.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "ap-lebesgue",
+      "title": "Lebesgue constant of interpolation",
+      "anchor": "lebesgue",
+      "prereqs": [
+        "ap-best",
+        "big-four-theorems"
+      ],
+      "blurb": "Interpolation loses at most the factor $1+\\Lambda$ against the best polynomial. $\\Lambda$ grows nearly like $2^n$ for equal distances, and like $\\tfrac2\\pi\\ln n$ for Chebyshev's nodes.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "ap-rates",
+      "title": "Smoothness and the rate of approximation",
+      "anchor": "rates",
+      "prereqs": [
+        "ap-best",
+        "power-series-real"
+      ],
+      "blurb": "With $k$ derivatives, the last one Lipschitz, $E_n\\le C/n^{k+1}$. For analytic functions $E_n\\le C\\rho^{-n}$, where the nearest singularity in the complex plane sets $\\rho$.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "ap-rational",
+      "title": "Rational approximation",
+      "anchor": "rational",
+      "prereqs": [
+        "ap-rates"
+      ],
+      "blurb": "For $|x|$ quotients of polynomials reach the error $8e^{-\\pi\\sqrt n}$, while polynomials reach only $0.28/n$. The poles crowd near the corner.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "ap-mean",
+      "title": "Approximation in the mean",
+      "anchor": "mean",
+      "prereqs": [
+        "ap-best",
+        "lin-projection",
+        "fourier-series-circle"
+      ],
+      "blurb": "The best polynomial for the mean square error is an orthogonal projection. A Chebyshev series that is cut off is nearly best for the largest error too.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "ap-dense",
+      "title": "Stone–Weierstrass theorem",
+      "anchor": "dense",
+      "prereqs": [
+        "ap-weierstrass"
+      ],
+      "blurb": "On a compact space, an algebra of real continuous functions with the constants reaches every continuous function if it can tell any two points apart.",
+      "tags": [
+        "foundation"
+      ]
+    }
+  ]
+}

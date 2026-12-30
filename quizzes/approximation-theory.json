@@ -1,0 +1,334 @@
+{
+  "topic": "approximation-theory",
+  "quizzes": {
+    "ap-weierstrass": {
+      "title": "Weierstrass approximation theorem",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which functions on $[0,1]$ are uniform limits of polynomials?",
+          "choices": [
+            "only those with a Taylor series",
+            "exactly the continuous ones",
+            "only those with a derivative"
+          ],
+          "answer": 1,
+          "explain": "Weierstrass gives every continuous function. And a uniform limit of continuous functions is continuous.",
+          "hint": "Think also of functions with corners."
+        },
+        {
+          "type": "numeric",
+          "q": "$f(x)=x^2$. Compute Bernstein's polynomial $B_2$ of $f$ at $x=\\tfrac12$.",
+          "answer": 0.375,
+          "tol": 1e-06,
+          "explain": "$f(0)\\cdot\\tfrac14+f(\\tfrac12)\\cdot\\tfrac12+f(1)\\cdot\\tfrac14=\\tfrac18+\\tfrac14=\\tfrac38$.",
+          "hint": "Throw a fair coin twice and take the mean of $f(S/2)$."
+        },
+        {
+          "type": "mcq",
+          "q": "Bernstein's polynomials have an error of size $1/\\sqrt n$ at a corner. What must one do to divide it by $10$?",
+          "choices": [
+            "multiply the degree by $10$",
+            "multiply the degree by $100$",
+            "add $10$ to the degree"
+          ],
+          "answer": 1,
+          "explain": "$\\sqrt{100}=10$.",
+          "hint": "By which factor must $\\sqrt n$ grow?"
+        }
+      ]
+    },
+    "ap-runge": {
+      "title": "Interpolation and Runge's phenomenon",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "The polynomial $p$ of degree at most $2$ has $p(-1)=1$, $p(0)=0$ and $p(1)=3$. What is its coefficient of $x^2$?",
+          "answer": 2,
+          "tol": 1e-06,
+          "explain": "$p=ax^2+bx$ with $a-b=1$ and $a+b=3$, so $a=2$.",
+          "hint": "Add the conditions at $1$ and $-1$."
+        },
+        {
+          "type": "mcq",
+          "q": "Where are the errors largest when one interpolates $\\tfrac1{1+25x^2}$ at many nodes with equal distances?",
+          "choices": [
+            "near $0$",
+            "exactly at the nodes",
+            "near the ends of the interval"
+          ],
+          "answer": 2,
+          "explain": "Near the ends the polynomial swings more and more. At the nodes the error is $0$.",
+          "hint": "Look at the figure with $15$ nodes."
+        },
+        {
+          "type": "mcq",
+          "q": "Why is there only one polynomial of degree less than $n$ through $n$ given values?",
+          "choices": [
+            "A difference of two would have $n$ zeros.",
+            "The values determine all derivatives.",
+            "Because the function is continuous."
+          ],
+          "answer": 0,
+          "explain": "A polynomial of degree less than $n$ with $n$ zeros is $0$.",
+          "hint": "Subtract one from the other."
+        }
+      ]
+    },
+    "ap-chebyshev": {
+      "title": "Chebyshev polynomials",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "Compute $T_4\\left(\\tfrac12\\right)$.",
+          "answer": -0.5,
+          "tol": 1e-06,
+          "explain": "$\\tfrac12=\\cos60^\\circ$, so $T_4(\\tfrac12)=\\cos240^\\circ=-\\tfrac12$.",
+          "hint": "Which angle has the cosine $\\tfrac12$?"
+        },
+        {
+          "type": "numeric",
+          "q": "Among all polynomials $x^5+\\dots$, what is the smallest possible maximum of $|p|$ on $[-1,1]$?",
+          "answer": 0.0625,
+          "tol": 1e-06,
+          "explain": "$2^{1-5}=\\tfrac1{16}$.",
+          "hint": "Use $2^{1-n}$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why do the zeros of $T_n$ crowd near $-1$ and $1$?",
+          "choices": [
+            "$T_n$ is steepest in the middle.",
+            "They are the best places for every function.",
+            "They come from equal steps on a circle, seen from the side."
+          ],
+          "answer": 2,
+          "explain": "They are the cosines of angles with equal distances. Near the ends the cosine changes slowly.",
+          "hint": "Look at the formula for the zeros."
+        }
+      ]
+    },
+    "ap-best": {
+      "title": "Equioscillation theorem",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "At how many points at least must the best polynomial of degree at most $3$ reach its largest error, with alternating signs?",
+          "answer": 5,
+          "tol": 1e-06,
+          "explain": "$n+2$ with $n=3$.",
+          "hint": "For a line there were three."
+        },
+        {
+          "type": "numeric",
+          "q": "What is the best constant for $f(x)=x^2$ on $[0,2]$, if the largest error counts?",
+          "answer": 2,
+          "tol": 1e-06,
+          "explain": "The values go from $0$ to $4$. The constant $2$ is off by $2$ at both ends, with different signs.",
+          "hint": "Two points with opposite errors are needed."
+        },
+        {
+          "type": "mcq",
+          "q": "A line $q$ has the errors $0.10$, $-0.08$ and $0.12$ at three points, from left to right. What do we know about the best line for $f$?",
+          "choices": [
+            "Its largest error is exactly $0.10$.",
+            "Its largest error is at most $0.08$.",
+            "Its largest error is at least $0.08$."
+          ],
+          "answer": 2,
+          "explain": "This is the statement of de la Vallée Poussin: the smallest of the alternating errors is a lower bound.",
+          "hint": "Could a better line be better at all three points?"
+        }
+      ]
+    },
+    "ap-lebesgue": {
+      "title": "Lebesgue constant of interpolation",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What does the Lebesgue constant depend on?",
+          "choices": [
+            "on the function",
+            "only on the nodes and the interval",
+            "on the largest derivative of the function"
+          ],
+          "answer": 1,
+          "explain": "It is the norm of the map from $f$ to its interpolating polynomial.",
+          "hint": "How is $\\Lambda$ defined?"
+        },
+        {
+          "type": "numeric",
+          "q": "For some nodes $\\Lambda=3$, and the best polynomial is off by $0.01$. How large can the error of the interpolation be at most?",
+          "answer": 0.04,
+          "tol": 1e-06,
+          "explain": "$(1+\\Lambda)E=4\\cdot0.01$.",
+          "hint": "Do not forget the $1$."
+        },
+        {
+          "type": "mcq",
+          "q": "What does Faber's theorem say?",
+          "choices": [
+            "Interpolation at Chebyshev's nodes works for all continuous functions.",
+            "For all nodes there is a continuous function for which interpolation fails.",
+            "Interpolation fails for every function with a corner."
+          ],
+          "answer": 1,
+          "explain": "For $|x|$ the nodes of Chebyshev work well. But no choice of nodes works for all continuous functions.",
+          "hint": "Can $\\Lambda$ stay bounded?"
+        }
+      ]
+    },
+    "ap-rates": {
+      "title": "Smoothness and the rate of approximation",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "$E_n(f)$ is about $\\dfrac1{n}$ for one function and $\\dfrac1{3^n}$ for another one. Which one is smoother?",
+          "choices": [
+            "the second one: it is analytic",
+            "the first one",
+            "This cannot be decided."
+          ],
+          "answer": 0,
+          "explain": "A speed of $\\rho^{-n}$ with $\\rho>1$ occurs only for analytic functions.",
+          "hint": "What did Bernstein show?"
+        },
+        {
+          "type": "numeric",
+          "q": "A function has a pole at $\\tfrac54$ and is analytic elsewhere. How large is $\\rho$ for the interval $[-1,1]$?",
+          "answer": 2,
+          "tol": 1e-06,
+          "explain": "The ellipse through $\\tfrac54$ has the half axes $\\tfrac54$ and $\\sqrt{\\tfrac{25}{16}-1}=\\tfrac34$. Their sum is $2$.",
+          "hint": "For foci at $\\pm1$ the half axes satisfy $a^2-b^2=1$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why is $\\tfrac1{1+25x^2}$ harder to approximate than $e^x$?",
+          "choices": [
+            "It has no derivative at $0$.",
+            "It takes larger values.",
+            "It has poles near the interval, in the complex plane."
+          ],
+          "answer": 2,
+          "explain": "The poles are at $\\pm\\tfrac i5$. The function $e^x$ has no singularity at all.",
+          "hint": "Where does the denominator become $0$?"
+        }
+      ]
+    },
+    "ap-rational": {
+      "title": "Rational approximation",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "For which of these functions on $[-1,1]$ do quotients of polynomials help most, compared with polynomials?",
+          "choices": [
+            "$x^3$",
+            "$|x|$",
+            "$e^x$"
+          ],
+          "answer": 1,
+          "explain": "For $|x|$ the error falls from $0.28/n$ to about $8e^{-\\pi\\sqrt n}$.",
+          "hint": "Which one has a corner?"
+        },
+        {
+          "type": "mcq",
+          "q": "Where are the poles of the good rational functions for $|x|$?",
+          "choices": [
+            "on the imaginary axis, crowded near $0$",
+            "near the ends $\\pm1$",
+            "at equal distances on the real line"
+          ],
+          "answer": 0,
+          "explain": "They are needed where the corner is.",
+          "hint": "Where is the difficult point?"
+        },
+        {
+          "type": "numeric",
+          "q": "The error is about $8e^{-\\pi\\sqrt n}$. By which factor must $n$ grow so that the exponent $\\pi\\sqrt n$ is doubled?",
+          "answer": 4,
+          "tol": 1e-06,
+          "explain": "$\\sqrt{4n}=2\\sqrt n$.",
+          "hint": "What happens to $\\sqrt n$?"
+        }
+      ]
+    },
+    "ap-mean": {
+      "title": "Approximation in the mean",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "Which constant is the best for $f(x)=x$ on $[0,1]$ in the mean square, with weight $1$?",
+          "answer": 0.5,
+          "tol": 1e-06,
+          "explain": "The projection onto the constants is the mean value, $\\int_0^1x\\,dx=\\tfrac12$.",
+          "hint": "Project onto the constants."
+        },
+        {
+          "type": "mcq",
+          "q": "What is the best polynomial in the mean square, seen geometrically?",
+          "choices": [
+            "an orthogonal projection",
+            "a rotation",
+            "a point of largest distance"
+          ],
+          "answer": 0,
+          "explain": "The error $f-p$ is orthogonal to all polynomials of degree at most $n$.",
+          "hint": "Think of the nearest point of a plane."
+        },
+        {
+          "type": "mcq",
+          "q": "What does the Chebyshev series of $f$ become with $x=\\cos\\theta$?",
+          "choices": [
+            "the Taylor series of $f$",
+            "a power series in $\\theta$",
+            "the Fourier series of $f(\\cos\\theta)$"
+          ],
+          "answer": 2,
+          "explain": "$T_k(\\cos\\theta)=\\cos k\\theta$.",
+          "hint": "What is $T_k(\\cos\\theta)$?"
+        }
+      ]
+    },
+    "ap-dense": {
+      "title": "Stone–Weierstrass theorem",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Why are the polynomials in $x^2$ not enough for the continuous functions on $[-1,1]$?",
+          "choices": [
+            "They take the same value at $x$ and $-x$.",
+            "They do not contain the constants.",
+            "Products of them are not polynomials in $x^2$."
+          ],
+          "answer": 0,
+          "explain": "So their limits are even functions. On $[0,1]$ they are enough.",
+          "hint": "Which two points can they not tell apart?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which powers, together with $1$, are enough for the continuous functions on $[0,1]$?",
+          "choices": [
+            "$x,x^2,x^4,x^8,\\dots$",
+            "$x^{10},x^{20},x^{30},\\dots$",
+            "$x,x^4,x^9,x^{16},\\dots$"
+          ],
+          "answer": 1,
+          "explain": "$\\sum\\tfrac1{10k}=\\infty$. The other two sums are finite.",
+          "hint": "Use the theorem of Müntz."
+        },
+        {
+          "type": "mcq",
+          "q": "What does the approximation theorem for neural networks not tell us?",
+          "choices": [
+            "how large the network must be",
+            "that continuous functions can be approximated",
+            "that the activation must not be a polynomial"
+          ],
+          "answer": 0,
+          "explain": "It only says that some network exists.",
+          "hint": "Compare it with Weierstrass's theorem."
+        }
+      ]
+    }
+  }
+}
