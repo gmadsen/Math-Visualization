@@ -30,13 +30,13 @@
             "There is a tournament on $n$ vertices with at least $\\lceil n!/2^{n-1}\\rceil$ Hamilton paths",
             "Every tournament on $n$ vertices has at least $n!/2^{n-1}$ Hamilton paths",
             "There exists a $2$-colouring of $K_n$ with no monochromatic $K_k$ whenever $\\binom{n}{k} 2^{1-\\binom{k}{2}} < 1$",
-            "There is a polynomial-time algorithm to construct the colouring of (3)"
+            "There is a polynomial-time algorithm to construct such a colouring with no monochromatic $K_k$"
           ],
           "answer": [
             0,
             2
           ],
-          "explain": "Items 1 and 3 are direct existence-by-expectation/union-bound statements. Item 2 is wrong — the existence principle never says \\emph{every} object has the property, only that one does. Item 4 misreads existence as constructiveness; the probabilistic method gives no algorithm by itself."
+          "explain": "That some tournament has many Hamilton paths and that a good colouring exists are direct existence-by-expectation/union-bound statements. The claim about every tournament is wrong — the existence principle never says <em>every</em> object has the property, only that one does. The claim of an algorithm misreads existence as constructiveness; the probabilistic method gives no algorithm by itself."
         }
       ]
     },
@@ -96,7 +96,7 @@
           "q": "In $G(n,1/2)$ with $n=10$, what is the expected number of independent sets of size exactly $k=4$?",
           "answer": 3.28125,
           "tol": 0.001,
-          "hint": "$\\mathbb{E}[\\#\\{4\\text{-indep sets}\\}] = \\binom{10}{4}\\cdot 2^{-\\binom{4}{2}} = 210 \\cdot 2^{-6} = 210/64 = 3.28125$ — the count is non-zero in expectation, so the first-moment method is inconclusive…",
+          "hint": "Count the sets of $4$ vertices, and multiply by the probability that all $\\binom{4}{2}$ possible edges inside one such set are missing.",
           "explain": "$\\mathbb{E}[\\#\\{4\\text{-indep sets}\\}] = \\binom{10}{4}\\cdot 2^{-\\binom{4}{2}} = 210 \\cdot 2^{-6} = 210/64 = 3.28125$ — the count is non-zero in expectation, so the first-moment method is inconclusive at this $k$. Pushing $k$ up to $\\lceil 2\\log_2 10\\rceil = 7$ drives the expectation below $1$."
         },
         {
@@ -112,7 +112,7 @@
             0,
             2
           ],
-          "explain": "Linearity holds with no independence — item 1 is correct, item 2 is the trap. Item 3 is the first-moment principle. Item 4 confuses mean with deterministic value; the variable can fluctuate around $5$."
+          "explain": "Linearity holds with no independence, so the triangle count formula is right for any $p$; asking for independent triangles is the trap. That a sum with expectation $<1$ is $0$ with positive probability is the first-moment principle. Saying it equals $5$ on every sample point confuses mean with deterministic value; the variable can fluctuate around $5$."
         }
       ]
     },
@@ -156,7 +156,7 @@
             1,
             2
           ],
-          "explain": "The deletion method is non-constructive (item 2): you know an object exists, but the proof gives no efficient construction. It often beats the basic method (item 3) because it works with denser/looser random objects. It is not equivalent to the LLL (item 4) — LLL handles many overlapping bad events without alteration; alteration handles few isolated ones."
+          "explain": "The deletion method is non-constructive: you know an object exists, but the proof gives no efficient construction. It often beats the basic method because it works with denser/looser random objects. It is not equivalent to the LLL — LLL handles many overlapping bad events without alteration; alteration handles few isolated ones."
         }
       ]
     },
@@ -237,7 +237,7 @@
             1,
             2
           ],
-          "explain": "Items 1, 2, 3 are foundational facts of Erdős–Rényi. Item 4 is wrong — connectivity ($\\log n/n$), triangle-containment ($1/n$), and Hamiltonicity ($\\log n/n$) all have different thresholds; the threshold depends on the property."
+          "explain": "The Poisson triangle count, the connectivity threshold and the giant component are foundational facts of Erdős–Rényi. Monotone properties do not share one threshold — connectivity ($\\log n/n$), triangle-containment ($1/n$), and Hamiltonicity ($\\log n/n$) all have different thresholds; the threshold depends on the property."
         }
       ]
     },
@@ -266,7 +266,7 @@
             "$\\mathbb{P}(S_n = \\mathbb{E}S_n) = 1$"
           ],
           "answer": 1,
-          "explain": "Hoeffding: independent bounded variables have a sub-Gaussian tail. Item 1 is Chebyshev (polynomial decay), item 3 is Markov, item 4 is the law of large numbers as a single point — all weaker than Hoeffding's exponential bound."
+          "explain": "Hoeffding: independent bounded variables have a sub-Gaussian tail. The bound $\\sigma^2/t^2$ is Chebyshev (polynomial decay), $\\mathbb{E}S_n/t$ is Markov, and $\\mathbb{P}(S_n = \\mathbb{E}S_n) = 1$ is the law of large numbers as a single point — all weaker than Hoeffding's exponential bound."
         },
         {
           "type": "mcq",

@@ -330,12 +330,11 @@
         },
         {
           "type": "numeric",
-          "q": "Use the Hardy–Ramanujan asymptotic $p(n)\\approx \\dfrac{1}{4n\\sqrt{3}}e^{\\pi\\sqrt{2n/3}}$ to estimate $p(100)$ to the nearest power of $10$. (Compute the exponent; $\\pi\\sqrt{200/3}\\approx 25.66$.)",
-          "answer": 10,
-          "tol": 9,
+          "q": "Use the Hardy–Ramanujan asymptotic $p(n)\\approx \\dfrac{1}{4n\\sqrt{3}}e^{\\pi\\sqrt{2n/3}}$ to estimate $p(100)$. Which power $10^k$ is nearest to the estimate? Enter the exponent $k$. ($\\pi\\sqrt{200/3}\\approx 25.65$.)",
+          "answer": 8,
+          "tol": 0.000001,
           "hint": "Use $\\sqrt{2 \\cdot 100 / 3} \\approx 8.165$ and exponentiate.",
-          "explain": "$e^{25.66}\\approx 1.4\\times 10^{11}$; dividing by $4\\cdot 100\\cdot\\sqrt{3}\\approx 693$ gives $\\approx 2\\times 10^8$. The true value is $p(100)=190{,}569{,}292\\approx 2\\times 10^8$. So the nearest power of $10$ is $10^8$. (Answer $10^8$ accepted; the numeric answer field stores the exponent $8$ — but as written the question asks for the leading order magnitude rounded to the nearest integer power-of-ten, answered as the exponent $8$; tol set wide.)",
-          "tol_note": "Accept answers in [1,19] mapping to $10^8$ estimate being an order-of-magnitude approximation"
+          "explain": "$e^{25.65}\\approx 1.38\\times 10^{11}$, and $4\\cdot 100\\cdot\\sqrt{3}\\approx 693$. The quotient is about $2\\times 10^8$, so $k=8$. The exact value is $p(100)=190{,}569{,}292$."
         },
         {
           "type": "mcq",
