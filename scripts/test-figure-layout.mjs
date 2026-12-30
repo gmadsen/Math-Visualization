@@ -15,6 +15,7 @@ import { PAIRS, RUNS, SOURCES, START as BELL_START, TABLES, combine, crossing, e
 import { BOUNDS, CURVES, DEGREES, averages, limit, staysAway, trace } from '../js/figures/sato-tate-moments-scene.mjs';
 import { FNS as CAUCHY_FNS, GOALS as CAUCHY_GOALS, K_MAX, bound, radius, scene as cauchyScene } from '../js/figures/cauchy-bound-scene.mjs';
 import { GOALS as POWER_GOALS, MARKS as POWER_MARKS, PLACES, POWERS, integral, scene as powerScene } from '../js/figures/power-tails-scene.mjs';
+import { GOALS as DELTA_GOALS, K_MAX as DELTA_K, PHIS, gap, pairing, scene as deltaScene } from '../js/figures/delta-bumps-scene.mjs';
 import { MOST, binEdges, meanCount, tournament } from '../js/figures/tournament-paths-scene.mjs';
 
 test('niceStep picks 1, 2 or 5 times a power of ten with at least the asked spacing', () => {
@@ -348,6 +349,17 @@ test('bell-samples: the exact values, the largest singlet value, and samples tha
       if (n === 1600) assert.equal(runs.some((s) => s > 2), source.key !== 'within');
     }
   });
+});
+
+test('delta-bumps: test functions, pairings that tend to φ(0), every goal, and the name in frame and clear', () => {
+  const phis = /** @type {(keyof typeof PHIS)[]} */ (Object.keys(PHIS)), states = phis.flatMap((phi) => Array.from({ length: DELTA_K + 1 }, (_, k) => ({ phi, k })));
+  for (const phi of phis) {
+    assert.equal(PHIS[phi].f(-1.2), 0); assert.equal(PHIS[phi].f(1.3), 0);
+    for (let k = 1; k <= DELTA_K; k++) assert.ok(gap({ phi, k }) <= gap({ phi, k: k - 1 }), `${phi} k=${k}`);
+  }
+  assert.ok(Math.abs(pairing({ phi: 'mid', k: 5 }) - 1) < 1e-3 && gap({ phi: 'mid', k: 5 }) > 1e-5);
+  for (const s of states) for (const [w, h] of [[640, 260], [330, 420]]) for (const l of deltaScene(s, w, h).labels) assert.ok(l.ok, `${s.phi} k=${s.k} ${w}px: ${l.id}`);
+  for (const g of DELTA_GOALS) assert.equal(states.some((s) => g.check(s) === true), !g.impossible, g.goal);
 });
 
 test('cauchy-bound: the bound never falls below the true value, every goal, and names in frame and clear at every radius', () => {

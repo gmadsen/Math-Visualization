@@ -1057,7 +1057,8 @@
       try { bank = await fetch(`./quizzes/${topicId}.json`).then(r=>r.json()); }
       catch(e){
         placeholders.forEach(ph => ph.innerHTML =
-          `<div class="bad">could not load ./quizzes/${topicId}.json — run <code>node scripts/rebuild.mjs --build-outputs</code> or serve over http://</div>`);
+          `<div class="bad">The quiz did not load. Reload the page to try again.</div>`);
+        console.error(`[quiz] no bank for ${topicId}: build quizzes/${topicId}.js with node scripts/rebuild.mjs --build-outputs`, e);
         return;
       }
     }

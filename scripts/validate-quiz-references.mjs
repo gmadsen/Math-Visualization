@@ -33,10 +33,6 @@ const KNOWN = new Map([
   // The answer key itself looks wrong, so the text waits for that fix.
   ['differential-forms/exterior-derivative/hard/1/explain', 'key and explanation disagree'],
   // Banks being reworked in other pull requests when this check was written.
-  ['functional-analysis/big-four-theorems/questions/0/hint', 'page rework'],
-  ['functional-analysis/compact-operators/questions/2/hint', 'page rework'],
-  ['functional-analysis/riesz-representation/questions/1/hint', 'page rework'],
-  ['functional-analysis/weak-topology/hard/1/explain', 'page rework'],
   ['smooth-manifolds/vector-field-flows/hard/0/explain', 'page rework'],
   ['smooth-manifolds/lie-bracket-fields/questions/2/explain', 'page rework'],
   ['smooth-manifolds/partition-of-unity/questions/1/hint', 'page rework'],
