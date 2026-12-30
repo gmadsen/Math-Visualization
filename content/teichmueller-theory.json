@@ -1,0 +1,359 @@
+{
+  "topic": "teichmueller-theory",
+  "title": "Teichmüller Theory",
+  "hero": "<section class=\"hero\">\n  <h1>The space of all shapes</h1>\n  <p class=\"sub\">A surface can be bent into many shapes. This page collects them all in one space and measures the distances between them. We begin with tori, ask how much a map must stretch, cut surfaces into pairs of pants, and find the only way in which a shape can run off to infinity.</p>\n</section>",
+  "sections": [
+    {
+      "id": "tori",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"tori\">\n<h2>1. The shapes of a torus</h2>\n<p>Two surfaces can be the same for a topologist and still have different shapes. How many shapes are there? Can we draw a map of all of them, with distances between them? Teichmüller theory answers these questions. We begin with the torus, where everything can be computed.</p>\n<p>By a <em>shape</em> we mean a <strong>conformal structure</strong>: we know all angles, but not the scale. A surface with such a structure and an orientation is the same as a <a href=\"./riemann-surfaces.html\">Riemann surface</a>. Each torus of this kind is $\\mathbb C/\\Lambda$ for a lattice $\\Lambda$. We can turn and scale the lattice until one of its basis vectors is $1$. The other one, $\\tau$, can be chosen in the upper half-plane $\\mathbb H$. So each point $\\tau$ of $\\mathbb H$ gives a torus.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "teich-charts",
+          "params": {
+            "widgetId": "w-torus",
+            "mode": "torus",
+            "title": "Which point, which torus?",
+            "hint": "drag the point or use the arrow keys; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>Different points can give the same torus, because a lattice has many bases. The points $\\tau$ and $\\tau'$ give the same torus if and only if</p>\n$$\\tau'=\\frac{p\\tau+q}{r\\tau+s}\\qquad\\text{with integers }p,q,r,s\\text{ and }ps-qr=1.$$\n<p>These maps form the <a href=\"./upper-half-plane-hyperbolic.html#sl2z\">modular group</a>. Each torus has a point in the region $|\\operatorname{Re}\\tau|\\le\\tfrac12$, $|\\tau|\\ge1$ of the left chart, and only points on the border of this region can give the same torus as another point of it. So the region is a map of all shapes.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./riemann-surfaces.html#intro\">Riemann surfaces as 1D complex manifolds</a></li>\n    <li><a href=\"./upper-half-plane-hyperbolic.html#sl2z\">SL2(R) action and modular preview</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./teichmueller-theory.html#marking\">Teichmüller Theory</a> · Marked surfaces and Teichmüller space</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "tt-tori",
+          "html": "<div class=\"quiz\" data-concept=\"tt-tori\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "marking",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"marking\">\n<h2>2. Remember the curves</h2>\n<p>There is something odd here. The half-plane $\\mathbb H$ is simple. The set of shapes is $\\mathbb H$ divided by a group, and it has two special points, $i$ and $\\tfrac12+\\tfrac{\\sqrt3}2i$, whose tori have more symmetries than the others. What do the points of $\\mathbb H$ itself describe?</p>\n<p>They describe a torus <em>together with a basis</em> of its lattice. The basis tells us which closed curve on the torus is \"the first\" and which is \"the second\". For other surfaces we do the same. Fix a closed oriented surface $S$ of genus $g$.</p>\n<div class=\"note\"><strong>Definition.</strong> A <strong>marked surface</strong> is a Riemann surface $X$ with an orientation-preserving homeomorphism $f:S\\to X$. Two marked surfaces $(X,f)$ and $(Y,h)$ count as equal if there is a conformal map $c:X\\to Y$ such that $c\\circ f$ can be deformed continuously into $h$. The set of all marked surfaces is the <strong>Teichmüller space</strong> $\\mathcal T_g$.</div>\n<p>The marking $f$ gives a name to every closed curve: \"the image of this curve of $S$\". So on two marked surfaces we can compare the same curve. For the torus, $\\mathcal T_1=\\mathbb H$.</p>\n<p>If we forget the marking, we get the <strong>moduli space</strong> $\\mathcal M_g$ of all shapes. To forget it means to divide by the <a href=\"./mapping-class-groups.html#modular\">mapping class group</a>, which changes the names of the curves:</p>\n$$\\mathcal M_g=\\mathcal T_g/\\mathrm{Mod}(S).$$\n<p>We shall see that $\\mathcal T_g$ has no holes: it can be deformed to a point. All the complicated topology of $\\mathcal M_g$ comes from the group. The special points of $\\mathcal M_g$ are the surfaces with more symmetries than the others: there additional changes of names can be undone by a conformal map. (For genus $1$ and $2$ every surface has one symmetry, a half turn.)</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./mapping-class-groups.html#modular\">The mapping class group $\\mathrm{Mod}(S)$</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./teichmueller-theory.html#twist\">Teichmüller Theory</a> · Fenchel–Nielsen coordinates</div>\n    <div><a href=\"./teichmueller-theory.html#stretch\">Teichmüller Theory</a> · Quasiconformal maps and dilatation</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "tt-marking",
+          "html": "<div class=\"quiz\" data-concept=\"tt-marking\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "stretch",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"stretch\">\n<h2>3. How much must one stretch?</h2>\n<p>How far apart are two shapes? We take a map from one to the other and ask how much it distorts angles. A smooth map takes very small circles to very small ellipses. The ratio of the long axis to the short axis is the <strong>dilatation</strong> at this point. If it is at most $K$ everywhere, the map is called $K$-<strong>quasiconformal</strong>. For $K=1$ circles stay circles, and the map is conformal.</p>\n<p>Take the square torus, with $\\tau=i$, and another torus. The simplest map between them is linear: it keeps $1$ and takes $i$ to $\\tau$. It takes all circles to ellipses of the same form.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "teich-charts",
+          "params": {
+            "widgetId": "w-stretch",
+            "mode": "stretch",
+            "title": "From a circle to an ellipse",
+            "hint": "drag the point or use the arrow keys; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>For the linear map one finds</p>\n$$K=\\frac{|\\tau+i|+|\\tau-i|}{|\\tau+i|-|\\tau-i|},\\qquad \\ln K=d_{\\mathbb H}(i,\\tau),$$\n<p>where $d_{\\mathbb H}$ is the distance in the <a href=\"./upper-half-plane-hyperbolic.html#metric\">hyperbolic plane</a>. We did not put this geometry in. It comes from asking how much a map must stretch.</p>\n<p>Two maps one after the other, with $K_1$ and $K_2$, have a dilatation of at most $K_1K_2$. So $\\ln K$ behaves like a length, and it is natural to define</p>\n$$d(X,Y)=\\tfrac12\\ln\\,(\\text{the smallest possible }K),$$\n<p>where we use only maps that respect the markings. This is the <strong>Teichmüller distance</strong>. But is the linear map really the best one?</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./complex-analysis.html#conformal-map\">Conformal maps</a></li>\n    <li><a href=\"./upper-half-plane-hyperbolic.html#metric\">The hyperbolic metric</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./teichmueller-theory.html#grotzsch\">Teichmüller Theory</a> · Grötzsch problem and the length–area method</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "tt-stretch",
+          "html": "<div class=\"quiz\" data-concept=\"tt-stretch\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "grotzsch",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"grotzsch\">\n<h2>4. Grötzsch's question</h2>\n<p>In 1928 Herbert Grötzsch asked this for rectangles. Take a rectangle with the sides $a$ and $1$, and another one with the sides $b$ and $1$, where $b>a$. Find a map from the first to the second that takes the left side to the left side, the right to the right, the top to the top and the bottom to the bottom, and that distorts angles as little as possible. No conformal map does it. The linear map has $K=\\tfrac ba$. Can a clever curved map do better?</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "proof-scrubber",
+          "params": {
+            "widgetId": "w-grotzsch",
+            "title": "No map does better than the linear one",
+            "hint": "step through; in steps 2 to 4, choose each move before it is shown",
+            "viewBox": "0 0 322 126",
+            "steps": [
+              {
+                "title": "The question",
+                "body": "Let $f$ be a smooth one-to-one map from the left rectangle to the right one that keeps the orientation and takes left to left, right to right, top to top and bottom to bottom. Let its dilatation be at most $K$. We show $K\\ge\\tfrac ba$.",
+                "svgInner": "<rect x=\"20\" y=\"20\" width=\"88\" height=\"80\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"1.6\"/><rect x=\"156\" y=\"20\" width=\"146\" height=\"80\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"1.6\"/><path d=\"M114 60H146M139 54L147 60L139 66\" fill=\"none\" stroke=\"var(--mute)\" stroke-width=\"1.6\"/><text x=\"131\" y=\"48\" font-size=\"14\" text-anchor=\"middle\">f</text><text x=\"64\" y=\"118\" font-size=\"14\" text-anchor=\"middle\">a</text><text x=\"229\" y=\"118\" font-size=\"14\" text-anchor=\"middle\">b</text><text x=\"10\" y=\"65\" font-size=\"14\" text-anchor=\"middle\">1</text><text x=\"312\" y=\"65\" font-size=\"14\" text-anchor=\"middle\">1</text>"
+              },
+              {
+                "title": "Look at horizontal lines",
+                "body": "A horizontal line has the length $a$. Its image goes from the left side to the right side, so $b\\le\\int_0^a|f_x|\\,dx$. This holds at each height. We take the integral over all heights from $0$ to $1$: $\\ b\\le\\iint|f_x|\\,dx\\,dy$.",
+                "svgInner": "<rect x=\"20\" y=\"20\" width=\"88\" height=\"80\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"1.6\"/><rect x=\"156\" y=\"20\" width=\"146\" height=\"80\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"1.6\"/><path d=\"M114 60H146M139 54L147 60L139 66\" fill=\"none\" stroke=\"var(--mute)\" stroke-width=\"1.6\"/><text x=\"131\" y=\"48\" font-size=\"14\" text-anchor=\"middle\">f</text><text x=\"64\" y=\"118\" font-size=\"14\" text-anchor=\"middle\">a</text><text x=\"229\" y=\"118\" font-size=\"14\" text-anchor=\"middle\">b</text><text x=\"10\" y=\"65\" font-size=\"14\" text-anchor=\"middle\">1</text><text x=\"312\" y=\"65\" font-size=\"14\" text-anchor=\"middle\">1</text><path d=\"M20.0 40.0L22.2 40.0L24.4 40.0L26.6 40.0L28.8 40.0L31.0 40.0L33.2 40.0L35.4 40.0L37.6 40.0L39.8 40.0L42.0 40.0L44.2 40.0L46.4 40.0L48.6 40.0L50.8 40.0L53.0 40.0L55.2 40.0L57.4 40.0L59.6 40.0L61.8 40.0L64.0 40.0L66.2 40.0L68.4 40.0L70.6 40.0L72.8 40.0L75.0 40.0L77.2 40.0L79.4 40.0L81.6 40.0L83.8 40.0L86.0 40.0L88.2 40.0L90.4 40.0L92.6 40.0L94.8 40.0L97.0 40.0L99.2 40.0L101.4 40.0L103.6 40.0L105.8 40.0L108.0 40.0\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.8\"/><path d=\"M156.0 44.8L160.8 45.1L165.5 45.4L170.2 45.5L174.8 45.6L179.3 45.6L183.7 45.6L188.0 45.4L192.0 45.1L195.9 44.8L199.7 44.4L203.2 43.9L206.6 43.4L209.9 42.8L212.9 42.2L215.8 41.5L218.6 40.8L221.3 40.1L223.9 39.4L226.5 38.7L229.0 38.0L231.5 37.4L234.1 36.8L236.7 36.2L239.4 35.7L242.2 35.3L245.1 34.9L248.1 34.7L251.4 34.5L254.8 34.4L258.3 34.3L262.1 34.4L266.0 34.6L270.0 34.8L274.3 35.1L278.7 35.5L283.2 36.0L287.8 36.5L292.5 37.1L297.2 37.8L302.0 38.4\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.8\"/><path d=\"M20.0 60.0L22.2 60.0L24.4 60.0L26.6 60.0L28.8 60.0L31.0 60.0L33.2 60.0L35.4 60.0L37.6 60.0L39.8 60.0L42.0 60.0L44.2 60.0L46.4 60.0L48.6 60.0L50.8 60.0L53.0 60.0L55.2 60.0L57.4 60.0L59.6 60.0L61.8 60.0L64.0 60.0L66.2 60.0L68.4 60.0L70.6 60.0L72.8 60.0L75.0 60.0L77.2 60.0L79.4 60.0L81.6 60.0L83.8 60.0L86.0 60.0L88.2 60.0L90.4 60.0L92.6 60.0L94.8 60.0L97.0 60.0L99.2 60.0L101.4 60.0L103.6 60.0L105.8 60.0L108.0 60.0\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.8\"/><path d=\"M156.0 66.7L160.3 67.2L164.7 67.6L168.9 67.8L173.2 68.0L177.3 68.0L181.4 67.9L185.4 67.6L189.4 67.3L193.2 66.8L196.9 66.2L200.5 65.5L204.0 64.8L207.3 64.0L210.6 63.1L213.8 62.1L217.0 61.1L220.0 60.1L223.1 59.1L226.0 58.1L229.0 57.2L232.0 56.3L234.9 55.4L238.0 54.6L241.0 53.9L244.2 53.3L247.4 52.8L250.7 52.5L254.0 52.2L257.5 52.0L261.1 52.0L264.8 52.1L268.6 52.3L272.6 52.7L276.6 53.1L280.7 53.7L284.8 54.4L289.1 55.1L293.3 55.9L297.7 56.8L302.0 57.8\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.8\"/><path d=\"M20.0 80.0L22.2 80.0L24.4 80.0L26.6 80.0L28.8 80.0L31.0 80.0L33.2 80.0L35.4 80.0L37.6 80.0L39.8 80.0L42.0 80.0L44.2 80.0L46.4 80.0L48.6 80.0L50.8 80.0L53.0 80.0L55.2 80.0L57.4 80.0L59.6 80.0L61.8 80.0L64.0 80.0L66.2 80.0L68.4 80.0L70.6 80.0L72.8 80.0L75.0 80.0L77.2 80.0L79.4 80.0L81.6 80.0L83.8 80.0L86.0 80.0L88.2 80.0L90.4 80.0L92.6 80.0L94.8 80.0L97.0 80.0L99.2 80.0L101.4 80.0L103.6 80.0L105.8 80.0L108.0 80.0\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.8\"/><path d=\"M156.0 84.8L159.5 85.1L163.1 85.4L166.6 85.5L170.1 85.6L173.7 85.6L177.3 85.6L180.8 85.4L184.4 85.1L188.1 84.8L191.7 84.4L195.4 83.9L199.0 83.4L202.7 82.8L206.5 82.2L210.2 81.5L213.9 80.8L217.7 80.1L221.5 79.4L225.2 78.7L229.0 78.0L232.8 77.4L236.5 76.8L240.3 76.2L244.1 75.7L247.8 75.3L251.5 74.9L255.3 74.7L259.0 74.5L262.6 74.4L266.3 74.3L269.9 74.4L273.6 74.6L277.2 74.8L280.7 75.1L284.3 75.5L287.9 76.0L291.4 76.5L294.9 77.1L298.5 77.8L302.0 78.4\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.8\"/>",
+                "ask": {
+                  "prompt": "What do we know about the image of a horizontal line?",
+                  "options": [
+                    "It is again a straight line.",
+                    "Its length is at least $b$.",
+                    "Its length is exactly $b$."
+                  ],
+                  "answer": 1,
+                  "why": "It joins the left side to the right side, but it may take detours."
+                }
+              },
+              {
+                "title": "Compare length with area",
+                "body": "Let $J$ be the factor by which $f$ changes small areas. The image of a small circle of radius $r$ is an ellipse. Its long half axis is at least $r|f_x|$, and its short one is at least $\\tfrac1K$ of the long one. So $|f_x|^2\\le K\\,J$.",
+                "svgInner": "<rect x=\"20\" y=\"20\" width=\"88\" height=\"80\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"1.6\"/><rect x=\"156\" y=\"20\" width=\"146\" height=\"80\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"1.6\"/><path d=\"M114 60H146M139 54L147 60L139 66\" fill=\"none\" stroke=\"var(--mute)\" stroke-width=\"1.6\"/><text x=\"131\" y=\"48\" font-size=\"14\" text-anchor=\"middle\">f</text><text x=\"64\" y=\"118\" font-size=\"14\" text-anchor=\"middle\">a</text><text x=\"229\" y=\"118\" font-size=\"14\" text-anchor=\"middle\">b</text><text x=\"10\" y=\"65\" font-size=\"14\" text-anchor=\"middle\">1</text><text x=\"312\" y=\"65\" font-size=\"14\" text-anchor=\"middle\">1</text><path d=\"M20.0 40.0L22.2 40.0L24.4 40.0L26.6 40.0L28.8 40.0L31.0 40.0L33.2 40.0L35.4 40.0L37.6 40.0L39.8 40.0L42.0 40.0L44.2 40.0L46.4 40.0L48.6 40.0L50.8 40.0L53.0 40.0L55.2 40.0L57.4 40.0L59.6 40.0L61.8 40.0L64.0 40.0L66.2 40.0L68.4 40.0L70.6 40.0L72.8 40.0L75.0 40.0L77.2 40.0L79.4 40.0L81.6 40.0L83.8 40.0L86.0 40.0L88.2 40.0L90.4 40.0L92.6 40.0L94.8 40.0L97.0 40.0L99.2 40.0L101.4 40.0L103.6 40.0L105.8 40.0L108.0 40.0\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.8\"/><path d=\"M156.0 44.8L160.8 45.1L165.5 45.4L170.2 45.5L174.8 45.6L179.3 45.6L183.7 45.6L188.0 45.4L192.0 45.1L195.9 44.8L199.7 44.4L203.2 43.9L206.6 43.4L209.9 42.8L212.9 42.2L215.8 41.5L218.6 40.8L221.3 40.1L223.9 39.4L226.5 38.7L229.0 38.0L231.5 37.4L234.1 36.8L236.7 36.2L239.4 35.7L242.2 35.3L245.1 34.9L248.1 34.7L251.4 34.5L254.8 34.4L258.3 34.3L262.1 34.4L266.0 34.6L270.0 34.8L274.3 35.1L278.7 35.5L283.2 36.0L287.8 36.5L292.5 37.1L297.2 37.8L302.0 38.4\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.8\"/><path d=\"M20.0 60.0L22.2 60.0L24.4 60.0L26.6 60.0L28.8 60.0L31.0 60.0L33.2 60.0L35.4 60.0L37.6 60.0L39.8 60.0L42.0 60.0L44.2 60.0L46.4 60.0L48.6 60.0L50.8 60.0L53.0 60.0L55.2 60.0L57.4 60.0L59.6 60.0L61.8 60.0L64.0 60.0L66.2 60.0L68.4 60.0L70.6 60.0L72.8 60.0L75.0 60.0L77.2 60.0L79.4 60.0L81.6 60.0L83.8 60.0L86.0 60.0L88.2 60.0L90.4 60.0L92.6 60.0L94.8 60.0L97.0 60.0L99.2 60.0L101.4 60.0L103.6 60.0L105.8 60.0L108.0 60.0\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.8\"/><path d=\"M156.0 66.7L160.3 67.2L164.7 67.6L168.9 67.8L173.2 68.0L177.3 68.0L181.4 67.9L185.4 67.6L189.4 67.3L193.2 66.8L196.9 66.2L200.5 65.5L204.0 64.8L207.3 64.0L210.6 63.1L213.8 62.1L217.0 61.1L220.0 60.1L223.1 59.1L226.0 58.1L229.0 57.2L232.0 56.3L234.9 55.4L238.0 54.6L241.0 53.9L244.2 53.3L247.4 52.8L250.7 52.5L254.0 52.2L257.5 52.0L261.1 52.0L264.8 52.1L268.6 52.3L272.6 52.7L276.6 53.1L280.7 53.7L284.8 54.4L289.1 55.1L293.3 55.9L297.7 56.8L302.0 57.8\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.8\"/><path d=\"M20.0 80.0L22.2 80.0L24.4 80.0L26.6 80.0L28.8 80.0L31.0 80.0L33.2 80.0L35.4 80.0L37.6 80.0L39.8 80.0L42.0 80.0L44.2 80.0L46.4 80.0L48.6 80.0L50.8 80.0L53.0 80.0L55.2 80.0L57.4 80.0L59.6 80.0L61.8 80.0L64.0 80.0L66.2 80.0L68.4 80.0L70.6 80.0L72.8 80.0L75.0 80.0L77.2 80.0L79.4 80.0L81.6 80.0L83.8 80.0L86.0 80.0L88.2 80.0L90.4 80.0L92.6 80.0L94.8 80.0L97.0 80.0L99.2 80.0L101.4 80.0L103.6 80.0L105.8 80.0L108.0 80.0\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.8\"/><path d=\"M156.0 84.8L159.5 85.1L163.1 85.4L166.6 85.5L170.1 85.6L173.7 85.6L177.3 85.6L180.8 85.4L184.4 85.1L188.1 84.8L191.7 84.4L195.4 83.9L199.0 83.4L202.7 82.8L206.5 82.2L210.2 81.5L213.9 80.8L217.7 80.1L221.5 79.4L225.2 78.7L229.0 78.0L232.8 77.4L236.5 76.8L240.3 76.2L244.1 75.7L247.8 75.3L251.5 74.9L255.3 74.7L259.0 74.5L262.6 74.4L266.3 74.3L269.9 74.4L273.6 74.6L277.2 74.8L280.7 75.1L284.3 75.5L287.9 76.0L291.4 76.5L294.9 77.1L298.5 77.8L302.0 78.4\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.8\"/><path d=\"M44.6 40.0L44.5 41.1L44.3 42.2L43.8 43.2L43.3 44.1L42.5 44.9L41.7 45.7L40.8 46.2L39.8 46.7L38.7 46.9L37.6 47.0L36.5 46.9L35.4 46.7L34.4 46.2L33.5 45.7L32.7 44.9L31.9 44.1L31.4 43.2L30.9 42.2L30.7 41.1L30.6 40.0L30.7 38.9L30.9 37.8L31.4 36.8L31.9 35.9L32.7 35.1L33.5 34.3L34.4 33.8L35.4 33.3L36.5 33.1L37.6 33.0L38.7 33.1L39.8 33.3L40.8 33.8L41.7 34.3L42.5 35.1L43.3 35.9L43.8 36.8L44.3 37.8L44.5 38.9L44.6 40.0\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"1.8\"/><path d=\"M203.9 43.8L203.7 45.1L203.2 46.4L202.5 47.7L201.5 48.9L200.2 50.0L198.8 51.0L197.1 51.9L195.3 52.6L193.4 53.1L191.5 53.3L189.5 53.4L187.5 53.3L185.7 52.9L183.9 52.3L182.3 51.5L181.0 50.6L179.9 49.5L179.1 48.3L178.7 47.0L178.5 45.7L178.7 44.3L179.3 43.0L180.1 41.7L181.3 40.5L182.7 39.5L184.4 38.5L186.2 37.8L188.1 37.2L190.1 36.8L192.1 36.6L194.1 36.6L196.0 36.8L197.7 37.1L199.3 37.7L200.7 38.4L201.9 39.3L202.8 40.3L203.4 41.4L203.8 42.6L203.9 43.8\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"1.8\"/><path d=\"M71.0 40.0L70.9 41.1L70.7 42.2L70.2 43.2L69.7 44.1L68.9 44.9L68.1 45.7L67.2 46.2L66.2 46.7L65.1 46.9L64.0 47.0L62.9 46.9L61.8 46.7L60.8 46.2L59.9 45.7L59.1 44.9L58.3 44.1L57.8 43.2L57.3 42.2L57.1 41.1L57.0 40.0L57.1 38.9L57.3 37.8L57.8 36.8L58.3 35.9L59.1 35.1L59.9 34.3L60.8 33.8L61.8 33.3L62.9 33.1L64.0 33.0L65.1 33.1L66.2 33.3L67.2 33.8L68.1 34.3L68.9 35.1L69.7 35.9L70.2 36.8L70.7 37.8L70.9 38.9L71.0 40.0\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"1.8\"/><path d=\"M237.2 36.1L237.1 37.1L236.8 38.1L236.3 39.0L235.7 40.0L234.9 41.0L233.9 41.9L232.8 42.7L231.6 43.5L230.3 44.1L229.0 44.6L227.7 44.9L226.4 45.0L225.2 45.0L224.1 44.8L223.1 44.4L222.3 43.9L221.7 43.2L221.2 42.3L220.9 41.3L220.8 40.2L221.0 39.1L221.3 37.9L221.8 36.8L222.5 35.7L223.3 34.7L224.3 33.8L225.4 33.0L226.5 32.4L227.8 31.9L229.0 31.6L230.2 31.5L231.5 31.5L232.6 31.7L233.7 32.0L234.7 32.4L235.5 32.9L236.2 33.6L236.7 34.4L237.0 35.2L237.2 36.1\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"1.8\"/><path d=\"M97.4 40.0L97.3 41.1L97.1 42.2L96.6 43.2L96.1 44.1L95.3 44.9L94.5 45.7L93.6 46.2L92.6 46.7L91.5 46.9L90.4 47.0L89.3 46.9L88.2 46.7L87.2 46.2L86.3 45.7L85.5 44.9L84.7 44.1L84.2 43.2L83.7 42.2L83.5 41.1L83.4 40.0L83.5 38.9L83.7 37.8L84.2 36.8L84.7 35.9L85.5 35.1L86.3 34.3L87.2 33.8L88.2 33.3L89.3 33.1L90.4 33.0L91.5 33.1L92.6 33.3L93.6 33.8L94.5 34.3L95.3 35.1L96.1 35.9L96.6 36.8L97.1 37.8L97.3 38.9L97.4 40.0\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"1.8\"/><path d=\"M279.5 35.6L279.3 36.5L278.9 37.4L278.1 38.1L277.0 38.8L275.7 39.4L274.1 39.8L272.3 40.1L270.5 40.3L268.5 40.4L266.5 40.3L264.6 40.1L262.7 39.8L260.9 39.4L259.2 38.9L257.8 38.3L256.5 37.6L255.5 36.9L254.8 36.1L254.3 35.2L254.1 34.4L254.2 33.5L254.6 32.7L255.2 31.9L256.1 31.2L257.3 30.6L258.7 30.1L260.3 29.7L262.0 29.4L263.9 29.3L265.9 29.3L267.9 29.4L269.9 29.7L271.8 30.1L273.6 30.6L275.3 31.3L276.7 32.1L277.9 32.9L278.7 33.8L279.3 34.7L279.5 35.6\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"1.8\"/><path d=\"M44.6 60.0L44.5 61.1L44.3 62.2L43.8 63.2L43.3 64.1L42.5 64.9L41.7 65.7L40.8 66.2L39.8 66.7L38.7 66.9L37.6 67.0L36.5 66.9L35.4 66.7L34.4 66.2L33.5 65.7L32.7 64.9L31.9 64.1L31.4 63.2L30.9 62.2L30.7 61.1L30.6 60.0L30.7 58.9L30.9 57.8L31.4 56.8L31.9 55.9L32.7 55.1L33.5 54.3L34.4 53.8L35.4 53.3L36.5 53.1L37.6 53.0L38.7 53.1L39.8 53.3L40.8 53.8L41.7 54.3L42.5 55.1L43.3 55.9L43.8 56.8L44.3 57.8L44.5 58.9L44.6 60.0\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"1.8\"/><path d=\"M201.1 65.4L200.7 66.5L200.1 67.7L199.2 68.8L198.0 69.9L196.6 70.9L195.1 71.8L193.4 72.6L191.5 73.2L189.7 73.7L187.8 74.0L185.9 74.1L184.1 74.0L182.4 73.8L180.9 73.3L179.5 72.7L178.4 72.0L177.5 71.1L176.9 70.1L176.6 69.1L176.6 68.0L176.9 66.9L177.6 65.8L178.5 64.7L179.7 63.7L181.2 62.8L182.9 62.0L184.7 61.3L186.7 60.7L188.7 60.3L190.7 60.0L192.6 59.9L194.4 59.9L196.1 60.1L197.5 60.5L198.8 61.0L199.8 61.7L200.5 62.4L201.0 63.3L201.2 64.3L201.1 65.4\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"1.8\"/><path d=\"M71.0 60.0L70.9 61.1L70.7 62.2L70.2 63.2L69.7 64.1L68.9 64.9L68.1 65.7L67.2 66.2L66.2 66.7L65.1 66.9L64.0 67.0L62.9 66.9L61.8 66.7L60.8 66.2L59.9 65.7L59.1 64.9L58.3 64.1L57.8 63.2L57.3 62.2L57.1 61.1L57.0 60.0L57.1 58.9L57.3 57.8L57.8 56.8L58.3 55.9L59.1 55.1L59.9 54.3L60.8 53.8L61.8 53.3L62.9 53.1L64.0 53.0L65.1 53.1L66.2 53.3L67.2 53.8L68.1 54.3L68.9 55.1L69.7 55.9L70.2 56.8L70.7 57.8L70.9 58.9L71.0 60.0\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"1.8\"/><path d=\"M238.5 54.5L238.5 55.6L238.3 56.8L237.8 58.0L237.1 59.1L236.1 60.3L234.9 61.3L233.6 62.3L232.2 63.1L230.6 63.8L229.0 64.3L227.4 64.7L225.8 64.9L224.4 64.9L223.1 64.7L221.9 64.3L220.9 63.8L220.2 63.1L219.7 62.3L219.5 61.4L219.5 60.3L219.7 59.2L220.2 58.0L220.8 56.8L221.7 55.6L222.6 54.4L223.8 53.4L225.0 52.4L226.3 51.5L227.6 50.8L229.0 50.3L230.4 49.9L231.7 49.8L233.0 49.8L234.2 50.0L235.4 50.4L236.3 50.9L237.2 51.6L237.8 52.5L238.3 53.4L238.5 54.5\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"1.8\"/><path d=\"M97.4 60.0L97.3 61.1L97.1 62.2L96.6 63.2L96.1 64.1L95.3 64.9L94.5 65.7L93.6 66.2L92.6 66.7L91.5 66.9L90.4 67.0L89.3 66.9L88.2 66.7L87.2 66.2L86.3 65.7L85.5 64.9L84.7 64.1L84.2 63.2L83.7 62.2L83.5 61.1L83.4 60.0L83.5 58.9L83.7 57.8L84.2 56.8L84.7 55.9L85.5 55.1L86.3 54.3L87.2 53.8L88.2 53.3L89.3 53.1L90.4 53.0L91.5 53.1L92.6 53.3L93.6 53.8L94.5 54.3L95.3 55.1L96.1 55.9L96.6 56.8L97.1 57.8L97.3 58.9L97.4 60.0\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"1.8\"/><path d=\"M281.4 53.8L281.4 54.9L281.1 55.9L280.5 56.8L279.6 57.6L278.5 58.3L277.1 58.9L275.6 59.3L273.9 59.6L272.1 59.7L270.2 59.6L268.3 59.4L266.5 59.0L264.6 58.5L262.9 57.9L261.4 57.1L260.0 56.2L258.8 55.3L257.9 54.2L257.3 53.1L256.9 52.0L256.8 51.0L257.0 49.9L257.5 48.9L258.2 48.0L259.2 47.2L260.5 46.5L261.9 46.0L263.6 45.7L265.4 45.6L267.3 45.6L269.3 45.8L271.3 46.3L273.3 46.8L275.1 47.6L276.8 48.4L278.3 49.4L279.5 50.5L280.4 51.6L281.1 52.7L281.4 53.8\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"1.8\"/><path d=\"M44.6 80.0L44.5 81.1L44.3 82.2L43.8 83.2L43.3 84.1L42.5 84.9L41.7 85.7L40.8 86.2L39.8 86.7L38.7 86.9L37.6 87.0L36.5 86.9L35.4 86.7L34.4 86.2L33.5 85.7L32.7 84.9L31.9 84.1L31.4 83.2L30.9 82.2L30.7 81.1L30.6 80.0L30.7 78.9L30.9 77.8L31.4 76.8L31.9 75.9L32.7 75.1L33.5 74.3L34.4 73.8L35.4 73.3L36.5 73.1L37.6 73.0L38.7 73.1L39.8 73.3L40.8 73.8L41.7 74.3L42.5 75.1L43.3 75.9L43.8 76.8L44.3 77.8L44.5 78.9L44.6 80.0\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"1.8\"/><path d=\"M196.0 83.8L195.6 84.8L194.9 85.7L193.9 86.7L192.7 87.5L191.3 88.3L189.7 89.0L188.0 89.6L186.3 90.1L184.5 90.4L182.7 90.6L181.0 90.6L179.3 90.5L177.8 90.2L176.5 89.9L175.3 89.4L174.4 88.8L173.7 88.1L173.2 87.3L173.0 86.5L173.0 85.7L173.4 84.8L174.0 83.9L174.9 83.1L176.1 82.3L177.4 81.6L179.0 81.0L180.7 80.4L182.5 79.9L184.4 79.6L186.3 79.3L188.1 79.2L189.8 79.2L191.4 79.4L192.8 79.7L194.0 80.1L194.9 80.6L195.6 81.3L196.0 82.1L196.2 82.9L196.0 83.8\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"1.8\"/><path d=\"M71.0 80.0L70.9 81.1L70.7 82.2L70.2 83.2L69.7 84.1L68.9 84.9L68.1 85.7L67.2 86.2L66.2 86.7L65.1 86.9L64.0 87.0L62.9 86.9L61.8 86.7L60.8 86.2L59.9 85.7L59.1 84.9L58.3 84.1L57.8 83.2L57.3 82.2L57.1 81.1L57.0 80.0L57.1 78.9L57.3 77.8L57.8 76.8L58.3 75.9L59.1 75.1L59.9 74.3L60.8 73.8L61.8 73.3L62.9 73.1L64.0 73.0L65.1 73.1L66.2 73.3L67.2 73.8L68.1 74.3L68.9 75.1L69.7 75.9L70.2 76.8L70.7 77.8L70.9 78.9L71.0 80.0\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"1.8\"/><path d=\"M241.0 76.1L241.0 77.4L240.7 78.7L240.1 80.0L239.1 81.2L237.9 82.3L236.5 83.3L234.8 84.1L233.0 84.8L231.0 85.3L229.0 85.6L227.0 85.8L225.0 85.7L223.2 85.5L221.5 85.1L220.1 84.6L218.9 83.9L217.9 83.2L217.3 82.3L217.0 81.3L217.0 80.2L217.3 79.1L217.9 78.0L218.7 76.8L219.7 75.6L221.0 74.5L222.4 73.5L223.9 72.5L225.6 71.7L227.3 71.1L229.0 70.6L230.7 70.2L232.4 70.1L234.1 70.2L235.6 70.6L237.0 71.1L238.3 71.8L239.3 72.7L240.1 73.7L240.7 74.9L241.0 76.1\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"1.8\"/><path d=\"M97.4 80.0L97.3 81.1L97.1 82.2L96.6 83.2L96.1 84.1L95.3 84.9L94.5 85.7L93.6 86.2L92.6 86.7L91.5 86.9L90.4 87.0L89.3 86.9L88.2 86.7L87.2 86.2L86.3 85.7L85.5 84.9L84.7 84.1L84.2 83.2L83.7 82.2L83.5 81.1L83.4 80.0L83.5 78.9L83.7 77.8L84.2 76.8L84.7 75.9L85.5 75.1L86.3 74.3L87.2 73.8L88.2 73.3L89.3 73.1L90.4 73.0L91.5 73.1L92.6 73.3L93.6 73.8L94.5 74.3L95.3 75.1L96.1 75.9L96.6 76.8L97.1 77.8L97.3 78.9L97.4 80.0\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"1.8\"/><path d=\"M285.0 75.6L285.0 76.9L284.8 78.1L284.3 79.2L283.6 80.3L282.7 81.2L281.5 82.0L280.2 82.6L278.7 83.0L277.0 83.2L275.3 83.3L273.5 83.1L271.7 82.7L270.0 82.1L268.3 81.4L266.7 80.5L265.3 79.4L264.1 78.3L263.1 77.0L262.4 75.7L262.0 74.4L261.8 73.0L262.0 71.7L262.4 70.5L263.1 69.4L264.0 68.4L265.2 67.6L266.6 66.9L268.2 66.5L269.9 66.3L271.7 66.3L273.6 66.5L275.5 67.0L277.3 67.6L279.0 68.5L280.6 69.5L281.9 70.6L283.1 71.8L284.0 73.0L284.6 74.3L285.0 75.6\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"1.8\"/>",
+                "ask": {
+                  "prompt": "At a point $f$ stretches the horizontal direction by $|f_x|$. How large must the factor for the area be there?",
+                  "options": [
+                    "at least $\\tfrac1K|f_x|^2$",
+                    "at most $\\tfrac1K|f_x|^2$",
+                    "exactly $|f_x|^2$"
+                  ],
+                  "answer": 0,
+                  "why": "If the ellipse is long, it cannot be arbitrarily thin: the dilatation is at most $K$."
+                }
+              },
+              {
+                "title": "Put it together",
+                "body": "By the Cauchy–Schwarz inequality $b^2\\le\\left(\\iint|f_x|\\cdot1\\right)^2\\le\\iint|f_x|^2\\cdot a\\le K\\iint J\\cdot a=K\\cdot b\\cdot a$. So $K\\ge\\tfrac ba$. $\\ \\blacksquare$",
+                "svgInner": "<rect x=\"20\" y=\"20\" width=\"88\" height=\"80\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"1.6\"/><rect x=\"156\" y=\"20\" width=\"146\" height=\"80\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"1.6\"/><path d=\"M114 60H146M139 54L147 60L139 66\" fill=\"none\" stroke=\"var(--mute)\" stroke-width=\"1.6\"/><text x=\"131\" y=\"48\" font-size=\"14\" text-anchor=\"middle\">f</text><text x=\"64\" y=\"118\" font-size=\"14\" text-anchor=\"middle\">a</text><text x=\"229\" y=\"118\" font-size=\"14\" text-anchor=\"middle\">b</text><text x=\"10\" y=\"65\" font-size=\"14\" text-anchor=\"middle\">1</text><text x=\"312\" y=\"65\" font-size=\"14\" text-anchor=\"middle\">1</text><path d=\"M20.0 40.0L22.2 40.0L24.4 40.0L26.6 40.0L28.8 40.0L31.0 40.0L33.2 40.0L35.4 40.0L37.6 40.0L39.8 40.0L42.0 40.0L44.2 40.0L46.4 40.0L48.6 40.0L50.8 40.0L53.0 40.0L55.2 40.0L57.4 40.0L59.6 40.0L61.8 40.0L64.0 40.0L66.2 40.0L68.4 40.0L70.6 40.0L72.8 40.0L75.0 40.0L77.2 40.0L79.4 40.0L81.6 40.0L83.8 40.0L86.0 40.0L88.2 40.0L90.4 40.0L92.6 40.0L94.8 40.0L97.0 40.0L99.2 40.0L101.4 40.0L103.6 40.0L105.8 40.0L108.0 40.0\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.8\"/><path d=\"M156.0 40.0L159.7 40.0L163.3 40.0L166.9 40.0L170.6 40.0L174.3 40.0L177.9 40.0L181.6 40.0L185.2 40.0L188.8 40.0L192.5 40.0L196.2 40.0L199.8 40.0L203.4 40.0L207.1 40.0L210.8 40.0L214.4 40.0L218.1 40.0L221.7 40.0L225.3 40.0L229.0 40.0L232.7 40.0L236.3 40.0L239.9 40.0L243.6 40.0L247.3 40.0L250.9 40.0L254.6 40.0L258.2 40.0L261.9 40.0L265.5 40.0L269.1 40.0L272.8 40.0L276.4 40.0L280.1 40.0L283.8 40.0L287.4 40.0L291.1 40.0L294.7 40.0L298.4 40.0L302.0 40.0\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.8\"/><path d=\"M20.0 60.0L22.2 60.0L24.4 60.0L26.6 60.0L28.8 60.0L31.0 60.0L33.2 60.0L35.4 60.0L37.6 60.0L39.8 60.0L42.0 60.0L44.2 60.0L46.4 60.0L48.6 60.0L50.8 60.0L53.0 60.0L55.2 60.0L57.4 60.0L59.6 60.0L61.8 60.0L64.0 60.0L66.2 60.0L68.4 60.0L70.6 60.0L72.8 60.0L75.0 60.0L77.2 60.0L79.4 60.0L81.6 60.0L83.8 60.0L86.0 60.0L88.2 60.0L90.4 60.0L92.6 60.0L94.8 60.0L97.0 60.0L99.2 60.0L101.4 60.0L103.6 60.0L105.8 60.0L108.0 60.0\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.8\"/><path d=\"M156.0 60.0L159.7 60.0L163.3 60.0L166.9 60.0L170.6 60.0L174.3 60.0L177.9 60.0L181.6 60.0L185.2 60.0L188.8 60.0L192.5 60.0L196.2 60.0L199.8 60.0L203.4 60.0L207.1 60.0L210.8 60.0L214.4 60.0L218.1 60.0L221.7 60.0L225.3 60.0L229.0 60.0L232.7 60.0L236.3 60.0L239.9 60.0L243.6 60.0L247.3 60.0L250.9 60.0L254.6 60.0L258.2 60.0L261.9 60.0L265.5 60.0L269.1 60.0L272.8 60.0L276.4 60.0L280.1 60.0L283.8 60.0L287.4 60.0L291.1 60.0L294.7 60.0L298.4 60.0L302.0 60.0\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.8\"/><path d=\"M20.0 80.0L22.2 80.0L24.4 80.0L26.6 80.0L28.8 80.0L31.0 80.0L33.2 80.0L35.4 80.0L37.6 80.0L39.8 80.0L42.0 80.0L44.2 80.0L46.4 80.0L48.6 80.0L50.8 80.0L53.0 80.0L55.2 80.0L57.4 80.0L59.6 80.0L61.8 80.0L64.0 80.0L66.2 80.0L68.4 80.0L70.6 80.0L72.8 80.0L75.0 80.0L77.2 80.0L79.4 80.0L81.6 80.0L83.8 80.0L86.0 80.0L88.2 80.0L90.4 80.0L92.6 80.0L94.8 80.0L97.0 80.0L99.2 80.0L101.4 80.0L103.6 80.0L105.8 80.0L108.0 80.0\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.8\"/><path d=\"M156.0 80.0L159.7 80.0L163.3 80.0L166.9 80.0L170.6 80.0L174.3 80.0L177.9 80.0L181.6 80.0L185.2 80.0L188.8 80.0L192.5 80.0L196.2 80.0L199.8 80.0L203.4 80.0L207.1 80.0L210.8 80.0L214.4 80.0L218.1 80.0L221.7 80.0L225.3 80.0L229.0 80.0L232.7 80.0L236.3 80.0L239.9 80.0L243.6 80.0L247.3 80.0L250.9 80.0L254.6 80.0L258.2 80.0L261.9 80.0L265.5 80.0L269.1 80.0L272.8 80.0L276.4 80.0L280.1 80.0L283.8 80.0L287.4 80.0L291.1 80.0L294.7 80.0L298.4 80.0L302.0 80.0\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.8\"/><path d=\"M44.6 40.0L44.5 41.1L44.3 42.2L43.8 43.2L43.3 44.1L42.5 44.9L41.7 45.7L40.8 46.2L39.8 46.7L38.7 46.9L37.6 47.0L36.5 46.9L35.4 46.7L34.4 46.2L33.5 45.7L32.7 44.9L31.9 44.1L31.4 43.2L30.9 42.2L30.7 41.1L30.6 40.0L30.7 38.9L30.9 37.8L31.4 36.8L31.9 35.9L32.7 35.1L33.5 34.3L34.4 33.8L35.4 33.3L36.5 33.1L37.6 33.0L38.7 33.1L39.8 33.3L40.8 33.8L41.7 34.3L42.5 35.1L43.3 35.9L43.8 36.8L44.3 37.8L44.5 38.9L44.6 40.0\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"1.8\"/><path d=\"M196.8 40.0L196.7 41.1L196.2 42.2L195.5 43.2L194.6 44.1L193.4 44.9L192.0 45.7L190.5 46.2L188.8 46.7L187.0 46.9L185.2 47.0L183.4 46.9L181.6 46.7L179.9 46.2L178.4 45.7L177.0 44.9L175.8 44.1L174.9 43.2L174.2 42.2L173.7 41.1L173.6 40.0L173.7 38.9L174.2 37.8L174.9 36.8L175.8 35.9L177.0 35.1L178.4 34.3L179.9 33.8L181.6 33.3L183.4 33.1L185.2 33.0L187.0 33.1L188.8 33.3L190.5 33.8L192.0 34.3L193.4 35.1L194.6 35.9L195.5 36.8L196.2 37.8L196.7 38.9L196.8 40.0\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"1.8\"/><path d=\"M71.0 40.0L70.9 41.1L70.7 42.2L70.2 43.2L69.7 44.1L68.9 44.9L68.1 45.7L67.2 46.2L66.2 46.7L65.1 46.9L64.0 47.0L62.9 46.9L61.8 46.7L60.8 46.2L59.9 45.7L59.1 44.9L58.3 44.1L57.8 43.2L57.3 42.2L57.1 41.1L57.0 40.0L57.1 38.9L57.3 37.8L57.8 36.8L58.3 35.9L59.1 35.1L59.9 34.3L60.8 33.8L61.8 33.3L62.9 33.1L64.0 33.0L65.1 33.1L66.2 33.3L67.2 33.8L68.1 34.3L68.9 35.1L69.7 35.9L70.2 36.8L70.7 37.8L70.9 38.9L71.0 40.0\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"1.8\"/><path d=\"M240.6 40.0L240.5 41.1L240.0 42.2L239.3 43.2L238.4 44.1L237.2 44.9L235.8 45.7L234.3 46.2L232.6 46.7L230.8 46.9L229.0 47.0L227.2 46.9L225.4 46.7L223.7 46.2L222.2 45.7L220.8 44.9L219.6 44.1L218.7 43.2L218.0 42.2L217.5 41.1L217.4 40.0L217.5 38.9L218.0 37.8L218.7 36.8L219.6 35.9L220.8 35.1L222.2 34.3L223.7 33.8L225.4 33.3L227.2 33.1L229.0 33.0L230.8 33.1L232.6 33.3L234.3 33.8L235.8 34.3L237.2 35.1L238.4 35.9L239.3 36.8L240.0 37.8L240.5 38.9L240.6 40.0\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"1.8\"/><path d=\"M97.4 40.0L97.3 41.1L97.1 42.2L96.6 43.2L96.1 44.1L95.3 44.9L94.5 45.7L93.6 46.2L92.6 46.7L91.5 46.9L90.4 47.0L89.3 46.9L88.2 46.7L87.2 46.2L86.3 45.7L85.5 44.9L84.7 44.1L84.2 43.2L83.7 42.2L83.5 41.1L83.4 40.0L83.5 38.9L83.7 37.8L84.2 36.8L84.7 35.9L85.5 35.1L86.3 34.3L87.2 33.8L88.2 33.3L89.3 33.1L90.4 33.0L91.5 33.1L92.6 33.3L93.6 33.8L94.5 34.3L95.3 35.1L96.1 35.9L96.6 36.8L97.1 37.8L97.3 38.9L97.4 40.0\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"1.8\"/><path d=\"M284.4 40.0L284.3 41.1L283.8 42.2L283.1 43.2L282.2 44.1L281.0 44.9L279.6 45.7L278.1 46.2L276.4 46.7L274.6 46.9L272.8 47.0L271.0 46.9L269.2 46.7L267.5 46.2L266.0 45.7L264.6 44.9L263.4 44.1L262.5 43.2L261.8 42.2L261.3 41.1L261.2 40.0L261.3 38.9L261.8 37.8L262.5 36.8L263.4 35.9L264.6 35.1L266.0 34.3L267.5 33.8L269.2 33.3L271.0 33.1L272.8 33.0L274.6 33.1L276.4 33.3L278.1 33.8L279.6 34.3L281.0 35.1L282.2 35.9L283.1 36.8L283.8 37.8L284.3 38.9L284.4 40.0\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"1.8\"/><path d=\"M44.6 60.0L44.5 61.1L44.3 62.2L43.8 63.2L43.3 64.1L42.5 64.9L41.7 65.7L40.8 66.2L39.8 66.7L38.7 66.9L37.6 67.0L36.5 66.9L35.4 66.7L34.4 66.2L33.5 65.7L32.7 64.9L31.9 64.1L31.4 63.2L30.9 62.2L30.7 61.1L30.6 60.0L30.7 58.9L30.9 57.8L31.4 56.8L31.9 55.9L32.7 55.1L33.5 54.3L34.4 53.8L35.4 53.3L36.5 53.1L37.6 53.0L38.7 53.1L39.8 53.3L40.8 53.8L41.7 54.3L42.5 55.1L43.3 55.9L43.8 56.8L44.3 57.8L44.5 58.9L44.6 60.0\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"1.8\"/><path d=\"M196.8 60.0L196.7 61.1L196.2 62.2L195.5 63.2L194.6 64.1L193.4 64.9L192.0 65.7L190.5 66.2L188.8 66.7L187.0 66.9L185.2 67.0L183.4 66.9L181.6 66.7L179.9 66.2L178.4 65.7L177.0 64.9L175.8 64.1L174.9 63.2L174.2 62.2L173.7 61.1L173.6 60.0L173.7 58.9L174.2 57.8L174.9 56.8L175.8 55.9L177.0 55.1L178.4 54.3L179.9 53.8L181.6 53.3L183.4 53.1L185.2 53.0L187.0 53.1L188.8 53.3L190.5 53.8L192.0 54.3L193.4 55.1L194.6 55.9L195.5 56.8L196.2 57.8L196.7 58.9L196.8 60.0\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"1.8\"/><path d=\"M71.0 60.0L70.9 61.1L70.7 62.2L70.2 63.2L69.7 64.1L68.9 64.9L68.1 65.7L67.2 66.2L66.2 66.7L65.1 66.9L64.0 67.0L62.9 66.9L61.8 66.7L60.8 66.2L59.9 65.7L59.1 64.9L58.3 64.1L57.8 63.2L57.3 62.2L57.1 61.1L57.0 60.0L57.1 58.9L57.3 57.8L57.8 56.8L58.3 55.9L59.1 55.1L59.9 54.3L60.8 53.8L61.8 53.3L62.9 53.1L64.0 53.0L65.1 53.1L66.2 53.3L67.2 53.8L68.1 54.3L68.9 55.1L69.7 55.9L70.2 56.8L70.7 57.8L70.9 58.9L71.0 60.0\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"1.8\"/><path d=\"M240.6 60.0L240.5 61.1L240.0 62.2L239.3 63.2L238.4 64.1L237.2 64.9L235.8 65.7L234.3 66.2L232.6 66.7L230.8 66.9L229.0 67.0L227.2 66.9L225.4 66.7L223.7 66.2L222.2 65.7L220.8 64.9L219.6 64.1L218.7 63.2L218.0 62.2L217.5 61.1L217.4 60.0L217.5 58.9L218.0 57.8L218.7 56.8L219.6 55.9L220.8 55.1L222.2 54.3L223.7 53.8L225.4 53.3L227.2 53.1L229.0 53.0L230.8 53.1L232.6 53.3L234.3 53.8L235.8 54.3L237.2 55.1L238.4 55.9L239.3 56.8L240.0 57.8L240.5 58.9L240.6 60.0\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"1.8\"/><path d=\"M97.4 60.0L97.3 61.1L97.1 62.2L96.6 63.2L96.1 64.1L95.3 64.9L94.5 65.7L93.6 66.2L92.6 66.7L91.5 66.9L90.4 67.0L89.3 66.9L88.2 66.7L87.2 66.2L86.3 65.7L85.5 64.9L84.7 64.1L84.2 63.2L83.7 62.2L83.5 61.1L83.4 60.0L83.5 58.9L83.7 57.8L84.2 56.8L84.7 55.9L85.5 55.1L86.3 54.3L87.2 53.8L88.2 53.3L89.3 53.1L90.4 53.0L91.5 53.1L92.6 53.3L93.6 53.8L94.5 54.3L95.3 55.1L96.1 55.9L96.6 56.8L97.1 57.8L97.3 58.9L97.4 60.0\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"1.8\"/><path d=\"M284.4 60.0L284.3 61.1L283.8 62.2L283.1 63.2L282.2 64.1L281.0 64.9L279.6 65.7L278.1 66.2L276.4 66.7L274.6 66.9L272.8 67.0L271.0 66.9L269.2 66.7L267.5 66.2L266.0 65.7L264.6 64.9L263.4 64.1L262.5 63.2L261.8 62.2L261.3 61.1L261.2 60.0L261.3 58.9L261.8 57.8L262.5 56.8L263.4 55.9L264.6 55.1L266.0 54.3L267.5 53.8L269.2 53.3L271.0 53.1L272.8 53.0L274.6 53.1L276.4 53.3L278.1 53.8L279.6 54.3L281.0 55.1L282.2 55.9L283.1 56.8L283.8 57.8L284.3 58.9L284.4 60.0\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"1.8\"/><path d=\"M44.6 80.0L44.5 81.1L44.3 82.2L43.8 83.2L43.3 84.1L42.5 84.9L41.7 85.7L40.8 86.2L39.8 86.7L38.7 86.9L37.6 87.0L36.5 86.9L35.4 86.7L34.4 86.2L33.5 85.7L32.7 84.9L31.9 84.1L31.4 83.2L30.9 82.2L30.7 81.1L30.6 80.0L30.7 78.9L30.9 77.8L31.4 76.8L31.9 75.9L32.7 75.1L33.5 74.3L34.4 73.8L35.4 73.3L36.5 73.1L37.6 73.0L38.7 73.1L39.8 73.3L40.8 73.8L41.7 74.3L42.5 75.1L43.3 75.9L43.8 76.8L44.3 77.8L44.5 78.9L44.6 80.0\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"1.8\"/><path d=\"M196.8 80.0L196.7 81.1L196.2 82.2L195.5 83.2L194.6 84.1L193.4 84.9L192.0 85.7L190.5 86.2L188.8 86.7L187.0 86.9L185.2 87.0L183.4 86.9L181.6 86.7L179.9 86.2L178.4 85.7L177.0 84.9L175.8 84.1L174.9 83.2L174.2 82.2L173.7 81.1L173.6 80.0L173.7 78.9L174.2 77.8L174.9 76.8L175.8 75.9L177.0 75.1L178.4 74.3L179.9 73.8L181.6 73.3L183.4 73.1L185.2 73.0L187.0 73.1L188.8 73.3L190.5 73.8L192.0 74.3L193.4 75.1L194.6 75.9L195.5 76.8L196.2 77.8L196.7 78.9L196.8 80.0\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"1.8\"/><path d=\"M71.0 80.0L70.9 81.1L70.7 82.2L70.2 83.2L69.7 84.1L68.9 84.9L68.1 85.7L67.2 86.2L66.2 86.7L65.1 86.9L64.0 87.0L62.9 86.9L61.8 86.7L60.8 86.2L59.9 85.7L59.1 84.9L58.3 84.1L57.8 83.2L57.3 82.2L57.1 81.1L57.0 80.0L57.1 78.9L57.3 77.8L57.8 76.8L58.3 75.9L59.1 75.1L59.9 74.3L60.8 73.8L61.8 73.3L62.9 73.1L64.0 73.0L65.1 73.1L66.2 73.3L67.2 73.8L68.1 74.3L68.9 75.1L69.7 75.9L70.2 76.8L70.7 77.8L70.9 78.9L71.0 80.0\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"1.8\"/><path d=\"M240.6 80.0L240.5 81.1L240.0 82.2L239.3 83.2L238.4 84.1L237.2 84.9L235.8 85.7L234.3 86.2L232.6 86.7L230.8 86.9L229.0 87.0L227.2 86.9L225.4 86.7L223.7 86.2L222.2 85.7L220.8 84.9L219.6 84.1L218.7 83.2L218.0 82.2L217.5 81.1L217.4 80.0L217.5 78.9L218.0 77.8L218.7 76.8L219.6 75.9L220.8 75.1L222.2 74.3L223.7 73.8L225.4 73.3L227.2 73.1L229.0 73.0L230.8 73.1L232.6 73.3L234.3 73.8L235.8 74.3L237.2 75.1L238.4 75.9L239.3 76.8L240.0 77.8L240.5 78.9L240.6 80.0\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"1.8\"/><path d=\"M97.4 80.0L97.3 81.1L97.1 82.2L96.6 83.2L96.1 84.1L95.3 84.9L94.5 85.7L93.6 86.2L92.6 86.7L91.5 86.9L90.4 87.0L89.3 86.9L88.2 86.7L87.2 86.2L86.3 85.7L85.5 84.9L84.7 84.1L84.2 83.2L83.7 82.2L83.5 81.1L83.4 80.0L83.5 78.9L83.7 77.8L84.2 76.8L84.7 75.9L85.5 75.1L86.3 74.3L87.2 73.8L88.2 73.3L89.3 73.1L90.4 73.0L91.5 73.1L92.6 73.3L93.6 73.8L94.5 74.3L95.3 75.1L96.1 75.9L96.6 76.8L97.1 77.8L97.3 78.9L97.4 80.0\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"1.8\"/><path d=\"M284.4 80.0L284.3 81.1L283.8 82.2L283.1 83.2L282.2 84.1L281.0 84.9L279.6 85.7L278.1 86.2L276.4 86.7L274.6 86.9L272.8 87.0L271.0 86.9L269.2 86.7L267.5 86.2L266.0 85.7L264.6 84.9L263.4 84.1L262.5 83.2L261.8 82.2L261.3 81.1L261.2 80.0L261.3 78.9L261.8 77.8L262.5 76.8L263.4 75.9L264.6 75.1L266.0 74.3L267.5 73.8L269.2 73.3L271.0 73.1L272.8 73.0L274.6 73.1L276.4 73.3L278.1 73.8L279.6 74.3L281.0 75.1L282.2 75.9L283.1 76.8L283.8 77.8L284.3 78.9L284.4 80.0\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"1.8\"/>",
+                "ask": {
+                  "prompt": "What is $\\iint J\\,dx\\,dy$ over the left rectangle?",
+                  "options": [
+                    "its area $a$",
+                    "the number $K$",
+                    "the area $b$ of the right rectangle"
+                  ],
+                  "answer": 2,
+                  "why": "The map is one-to-one and covers the whole right rectangle."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-grotzsch"
+        },
+        {
+          "type": "raw",
+          "html": "<p>If we have equality, then every line must go straight across and $|f_x|$ must be constant. So the linear map is the only best one. The proof compares lengths with areas. This idea is called the <strong>length–area method</strong>, and it works for the torus too: the linear maps of the last section are the best ones. So for tori the Teichmüller distance is half the hyperbolic distance.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "tt-grotzsch",
+          "html": "<div class=\"quiz\" data-concept=\"tt-grotzsch\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./teichmueller-theory.html#extremal\">Teichmüller Theory</a> · Teichmüller's theorem on extremal maps</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "extremal",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"extremal\">\n<h2>5. The best map between two surfaces</h2>\n<p>On a surface of genus $g\\ge2$ there are no linear maps. Oswald Teichmüller found out in 1939 what takes their place.</p>\n<p>A <strong>quadratic differential</strong> $q$ on a Riemann surface looks like $q(z)\\,dz^2$ in each chart, where $q(z)$ is holomorphic. Away from its zeros we can use the coordinate $w=\\int\\sqrt{q(z)}\\,dz$, and there $q=dw^2$. This coordinate is fixed up to its sign and an added constant. So we know what \"horizontal\" and \"vertical\" mean on the surface, and we can stretch in these directions. At a zero of order $k$ not four but $2(k+2)$ such directions meet. There are $4g-4$ zeros, if we count them with their orders.</p>\n<div class=\"note\"><strong>Teichmüller's theorem.</strong> Let $X$ and $Y$ be marked surfaces of genus $g\\ge2$. Among the maps from $X$ to $Y$ that respect the markings there is exactly one with the smallest $K$. If it is not conformal, there is a quadratic differential $q$ on $X$, unique up to a positive factor, so that in its coordinate $w$ the map multiplies horizontal lengths by $\\sqrt K$ and vertical lengths by $\\tfrac1{\\sqrt K}$ (for a suitable $q$ on $Y$).</div>\n<p>So the best map is linear almost everywhere, in the right coordinates. Uniqueness is proved by a length–area argument like Grötzsch's. Existence is harder. Teichmüller gave a proof in 1943, and Lars Ahlfors a new one in 1953.</p>\n<p>How large is Teichmüller space? By the <a href=\"./riemann-surfaces.html#divisors\">theorem of Riemann and Roch</a> the quadratic differentials on $X$ form a complex vector space of dimension $3g-3$. To reach $Y$ from $X$ we choose a direction $q$ and a $K$. Each choice gives exactly one $Y$. So</p>\n$$\\mathcal T_g\\text{ is homeomorphic to }\\mathbb R^{6g-6}\\qquad(g\\ge2).$$\n<p>Bernhard Riemann had already counted these $3g-3$ <a href=\"./complex-analysis.html#complex-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"complex-numbers\" data-blurb=\"Arithmetic on $\\mathbb{C} = \\mathbb{R}^2$ with multiplication; polar form $z = re^{i\\theta}$ and the one-point compactification to the Riemann sphere $\\hat{\\mathbb{C}}$ via stereographic projection.\">complex numbers</a> in 1857. He called them <em>moduli</em>.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./riemann-surfaces.html#divisors\">Divisors and the Riemann–Roch theorem</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./teichmueller-theory.html#motion\">Teichmüller Theory</a> · Mapping classes as isometries of Teichmüller space</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "tt-extremal",
+          "html": "<div class=\"quiz\" data-concept=\"tt-extremal\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "pants",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"pants\">\n<h2>6. Cut the surface into pants</h2>\n<p>There is a second way to see the number $6g-6$. By the uniformization theorem each conformal structure on a closed surface of genus $g\\ge2$ contains exactly one metric of constant curvature $-1$. So we can use hyperbolic geometry. In this metric each closed curve that cannot be shrunk to a point can be pulled tight in exactly one way: there is one closed geodesic to which it can be deformed. Now lengths make sense.</p>\n<p>Take as many simple closed geodesics as possible that do not meet and are all different. There are always $3g-3$ of them. They cut the surface into $2g-2$ pieces, and each piece is a sphere with three holes. Such a piece is called a <strong>pair of pants</strong>.</p>\n<table class=\"plain\"><thead><tr><th>genus</th><th>curves $3g-3$</th><th>pants $2g-2$</th><th>area $4\\pi(g-1)$</th></tr></thead><tbody><tr><td>2</td><td>3</td><td>2</td><td>$4\\pi$</td></tr><tr><td>3</td><td>6</td><td>4</td><td>$8\\pi$</td></tr><tr><td>10</td><td>27</td><td>18</td><td>$36\\pi$</td></tr></tbody></table>\n<p>The area comes from the <a href=\"./differential-geometry.html\">theorem of Gauss and Bonnet</a>. Each pair of pants has the area $2\\pi$, whatever its shape.</p>\n<div class=\"note\"><strong>Fact.</strong> For each three positive numbers there is a hyperbolic pair of pants with geodesic borders of these lengths, and up to isometry there is only one.</div>\n<p>Why? Join each two borders by the shortest line between them. These three lines cut the pants into two hexagons in which all angles are right. In the hyperbolic plane such a hexagon is fixed by three of its sides, if we take every second one. Both hexagons share the three joining lines, so they are equal, and each one gets half of each border.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./differential-geometry.html#gaussbonnet\">Gauss–Bonnet theorem</a></li>\n    <li><a href=\"./riemann-surfaces.html#uniform\">Riemann–Hurwitz and uniformization</a></li>\n    <li><a href=\"./upper-half-plane-hyperbolic.html#geod\">Geodesics in H</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./teichmueller-theory.html#twist\">Teichmüller Theory</a> · Fenchel–Nielsen coordinates</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "tt-pants",
+          "html": "<div class=\"quiz\" data-concept=\"tt-pants\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "twist",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"twist\">\n<h2>7. Lengths and twists</h2>\n<p>To build a surface we choose the lengths $\\ell_1,\\dots,\\ell_{3g-3}$ of the cutting curves. Then we glue the pants together. But at each curve we can still turn one side against the other before we glue. Let $t_i$ be this shift, measured as a length. It can be any real number. A full turn, $t_i=\\ell_i$, gives the same surface again, but with another marking: it is a <a href=\"./mapping-class-groups.html#dehn\">Dehn twist</a>.</p>\n<div class=\"note\"><strong>Theorem</strong> (Fenchel and Nielsen). The numbers $\\ell_i>0$ and $t_i\\in\\mathbb R$, for $i=1,\\dots,3g-3$, are coordinates on all of $\\mathcal T_g$.</div>\n<p>These are again $6g-6$ numbers. The figure shows the smallest case, a torus with one <em>cusp</em>, that is, with one point removed to infinity. There is one curve $\\gamma$ to cut, so there are two numbers. The curve $\\delta$ crosses $\\gamma$ once, and $\\delta'$ is its image under a Dehn twist along $\\gamma$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "teich-charts",
+          "params": {
+            "widgetId": "w-twist",
+            "mode": "twist",
+            "title": "Turn before you glue",
+            "hint": "drag the point or use the arrow keys, and choose the length of γ; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>The figure uses $\\cosh\\tfrac{\\ell(\\delta)}2=\\coth\\tfrac{\\ell(\\gamma)}2\\,\\cosh\\tfrac t2$. Set $x=2\\cosh\\tfrac{\\ell(\\gamma)}2$, and define $y$ and $z$ in the same way for $\\delta$ and $\\delta'$. Then $x^2+y^2+z^2=xyz$. The most symmetric torus has $x=y=z=3$. After division by $3$ this is the equation of Markov from number theory, $x^2+y^2+z^2=3xyz$.</p>\n<p>In the chart the lengths of $\\delta$ and $\\delta'$ are convex functions of the shift. This holds for all closed geodesics on all surfaces. Steven Kerckhoff used it in 1983 to solve a problem of Nielsen: every finite group of mapping classes comes from the symmetries of a single hyperbolic surface.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./mapping-class-groups.html#dehn\">Dehn twists and generation</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./teichmueller-theory.html#collar\">Teichmüller Theory</a> · Collar lemma</div>\n    <div><a href=\"./teichmueller-theory.html#volume\">Teichmüller Theory</a> · Weil–Petersson volume</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "tt-twist",
+          "html": "<div class=\"quiz\" data-concept=\"tt-twist\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "collar",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"collar\">\n<h2>8. Short curves have wide collars</h2>\n<p>In the last figure a short $\\gamma$ made $\\delta$ long. This is a general law of hyperbolic surfaces.</p>\n<div class=\"note\"><strong>Collar lemma.</strong> Let $\\gamma$ be a simple closed geodesic of length $\\ell$ on a hyperbolic surface. All points at a distance less than $w$ from $\\gamma$ form a cylinder around $\\gamma$, where\n$$\\sinh w=\\frac1{\\sinh(\\ell/2)}.$$\nThe cylinders of simple closed geodesics that do not meet do not meet either.</div>\n<p>A closed geodesic that crosses $\\gamma$ must go through the whole cylinder, so its length is at least $2w$. For small $\\ell$ this is about $2\\ln\\tfrac4\\ell$.</p>\n<table class=\"plain\"><thead><tr><th>length $\\ell$ of $\\gamma$</th><th>$1$</th><th>$0.1$</th><th>$0.01$</th></tr></thead><tbody><tr><td>width $2w$ of the cylinder</td><td>2.81</td><td>7.38</td><td>11.98</td></tr></tbody></table>\n<p>So two simple closed geodesics that are both shorter than $2\\operatorname{arsinh}1\\approx1.76$ never cross. On a surface of genus $g$ there are at most $3g-3$ of them.</p>\n<h3>The only way to infinity</h3>\n<p>The moduli space $\\mathcal M_g$ is not compact: a curve can become shorter and shorter, and the surface gets a long thin neck. For the torus this was the point $\\tau_0$ that left the chart at the top. This is the only thing that can happen.</p>\n<div class=\"note\"><strong>Theorem</strong> (Mumford, 1971). Let $\\varepsilon>0$. The surfaces of genus $g\\ge2$ on which all closed geodesics have at least the length $\\varepsilon$ form a compact subset of $\\mathcal M_g$.</div>\n<p>If we allow necks of length $0$, which means surfaces with nodes, we get a compact space. This is the <a href=\"./moduli-spaces.html#higher\">compactification of Deligne and Mumford</a>.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "tt-collar",
+          "html": "<div class=\"quiz\" data-concept=\"tt-collar\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./teichmueller-theory.html#motion\">Teichmüller Theory</a> · Mapping classes as isometries of Teichmüller space</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "motion",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"motion\">\n<h2>9. Maps that move every shape</h2>\n<p>A mapping class $\\varphi$ changes the marking, so it moves the points of $\\mathcal T_g$. It keeps all Teichmüller distances. How far must it move a point at least?</p>\n<p>On $\\mathcal T_1=\\mathbb H$ we know the answer. Take the matrix $A=\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}$. It has the eigenvalues $\\lambda=\\tfrac{3+\\sqrt5}2$ and $\\tfrac1\\lambda$. The map stretches one direction of the torus by $\\lambda$ and shrinks another one by $\\lambda$. If we choose the torus on which these two directions are perpendicular, then $K=\\lambda^2$. So $A$ moves this torus by $\\tfrac12\\ln\\lambda^2=\\ln\\lambda\\approx0.962$, and it moves no torus less.</p>\n<p>For $g\\ge2$ Lipman Bers (1978) asked in the same way: what is the smallest distance between $X$ and $\\varphi(X)$, and is it reached? This gives Thurston's three types.</p>\n<ul>\n<li><strong>It is $0$ and is reached.</strong> Then $\\varphi$ fixes a point $X$. It comes from a symmetry of the surface $X$ and has finite order.</li>\n<li><strong>It is positive and is reached.</strong> Then $\\varphi$ is <a href=\"./mapping-class-groups.html#nielsen-thurston\">pseudo-Anosov</a>. It moves the points of one line in $\\mathcal T_g$ along this line, by $\\ln\\lambda$. Its best map stretches by $\\lambda$ along one family of curves and shrinks by $\\lambda$ along another.</li>\n<li><strong>It is not reached.</strong> Then the surfaces that are moved less and less have shorter and shorter curves. So $\\varphi$ permutes some system of simple closed curves that do not meet, and one can cut the surface along them.</li>\n</ul>\n<p>The space $\\mathcal T_g$ looks like a hyperbolic space in many ways, but not in all. For $g\\ge2$ its Teichmüller distance does not have nonpositive curvature (Howard Masur, 1975). And for $g\\ge3$ the mapping classes are the only holomorphic maps from $\\mathcal T_g$ onto itself that have an inverse (Halsey Royden, 1971).</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./mapping-class-groups.html#nielsen-thurston\">Nielsen–Thurston classification</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "tt-motion",
+          "html": "<div class=\"quiz\" data-concept=\"tt-motion\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "volume",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"volume\">\n<h2>10. How many shapes are there?</h2>\n<p>There are infinitely many shapes. But we can ask for the <em>volume</em> of the space of all shapes. For this we need a way to measure volume that does not depend on a choice. The <strong>Weil–Petersson form</strong> gives one. By a theorem of Scott Wolpert it looks the same for every way to cut the surface into pants:</p>\n$$\\omega=\\sum_{i=1}^{3g-3}d\\ell_i\\wedge dt_i.$$\n<p>The moduli space has a finite volume, although it is not compact. A short curve of length $\\ell$ allows only the shifts $0\\le t\\lt \\ell$, since a full turn gives the same surface. So the thin part is small.</p>\n<div class=\"note\"><strong>Theorem</strong> (Maryam Mirzakhani, 2007). Take hyperbolic surfaces of genus $g$ with $n$ geodesic borders of the lengths $L_1,\\dots,L_n$. The volume of their moduli space is a polynomial in $L_1^2,\\dots,L_n^2$, and its coefficients are rational multiples of powers of $\\pi^2$.</div>\n<p>For a torus with one border of length $L$ the volume is $\\tfrac1{24}\\left(L^2+4\\pi^2\\right)$. (Each such torus has a half turn as a symmetry. Some authors therefore divide by $2$.) Mirzakhani found a rule that computes all these polynomials step by step, by cutting off one pair of pants at a time.</p>\n<h3>Counting curves on one surface</h3>\n<p>The volumes answer a question about a single surface. How many closed geodesics are not longer than $L$? If they may cross themselves, there are about $\\tfrac{e^L}L$ of them, counted once for each direction. Mirzakhani showed in 2008 that the <em>simple</em> ones, which never cross themselves, are much rarer. On a surface of genus $g$ their number is about</p>\n$$c\\,L^{6g-6},$$\n<p>where $c>0$ depends on the surface. The exponent is the dimension of Teichmüller space. In 2014 she received the Fields Medal for her work on Riemann surfaces and their moduli spaces.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "tt-volume",
+          "html": "<div class=\"quiz\" data-concept=\"tt-volume\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    }
+  ]
+}
