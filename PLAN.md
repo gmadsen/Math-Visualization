@@ -91,9 +91,8 @@ The target is coverage of whole fields up to the research frontier — an order 
 The 2026-06-11 meta-layer audit program (defer-race fixes, validate-meta-pages gate, mastery-awareness on every meta page, who's-who, open-problems, tags theme bars) shipped in full over #512–#519 — `git log` is the record. The explicit open queue, roughly in value order:
 
 1. **Meta-page candidates (not yet greenlit — ask before building):** syllabus builder (pathway copy-plan grown into a self-checking checklist page), exam mode (timed mixed quiz over mastered concepts — check review.html's role first).
-2. **Themes / display polish:** light-theme widget eyeball pass (dark-tuned `fill-opacity`/glows wash out).
-3. **Hand-written pages whose structure needs rethinking** (they now share the bar and typeface; nothing else about them changed): the mindmap (draws every concept at low zoom), tours (repeats the stories' prose), the widget catalogue (written for authors, not readers), and the LaTeX cheatsheet's filter chips (heavy in the light theme).
-4. **Maths a widget writes at run time is checked only where a browser test loads it.** The `katex-mathml` step typesets every formula in content and quiz banks with the pinned KaTeX and fails on one it cannot typeset; a formula a widget script builds is seen only by `test-browser-smoke.mjs`, as loaded, which fails on an error badge or a command drawn in red.
+2. **Hand-written pages whose structure needs rethinking** (they now share the bar and typeface; nothing else about them changed): the mindmap (draws every concept at low zoom), tours (repeats the stories' prose), the widget catalogue (written for authors, not readers), and the LaTeX cheatsheet's filter chips (heavy in the light theme).
+3. **Maths a widget writes at run time is checked only where a browser test loads it.** The `katex-mathml` step typesets every formula in content and quiz banks with the pinned KaTeX and fails on one it cannot typeset; a formula a widget script builds is seen only by `test-browser-smoke.mjs`, as loaded, which fails on an error badge or a command drawn in red.
 
 ## Missing-topic candidates
 
