@@ -1,0 +1,120 @@
+{
+  "topic": "proof-theory",
+  "title": "Proof Theory",
+  "page": "proof-theory.html",
+  "concepts": [
+    {
+      "id": "pt-sequent",
+      "title": "Sequents and derivation trees",
+      "anchor": "sequents",
+      "prereqs": [
+        "fol-deduction"
+      ],
+      "blurb": "A sequent $\\Gamma\\vdash\\Delta$ says that if all of $\\Gamma$ is true, then some formula of $\\Delta$ is. A derivation is a tree of sequents. Each connective has one rule for the left side and one for the right.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "pt-search",
+      "title": "Proof search with sequents",
+      "anchor": "search",
+      "prereqs": [
+        "pt-sequent",
+        "fol-completeness"
+      ],
+      "blurb": "Without quantifiers, reading the rules upward always ends, in a derivation or in a case that makes the claim false. With quantifiers the search finds every proof that exists, but it may not end.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "pt-cut",
+      "title": "The cut rule",
+      "anchor": "cut",
+      "prereqs": [
+        "pt-sequent"
+      ],
+      "blurb": "The cut rule uses a lemma $A$ that does not occur in the conclusion. Without cuts, only parts of the last sequent occur in a derivation, and the empty sequent has none.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "pt-elimination",
+      "title": "Cut elimination",
+      "anchor": "elimination",
+      "prereqs": [
+        "pt-cut"
+      ],
+      "blurb": "Every derivation with cuts can be turned into one without. A cut on $A\\to B$ is replaced by cuts on $A$ and $B$. A lemma $\\forall x\\,A(x)$ is copied for each term it was used for.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "pt-herbrand",
+      "title": "Herbrand's theorem",
+      "anchor": "herbrand",
+      "prereqs": [
+        "pt-elimination",
+        "fol-semantics"
+      ],
+      "blurb": "If $\\exists x\\,A(x)$ is provable in pure logic and $A$ has no quantifiers, then $A(t_1)\\lor\\dots\\lor A(t_n)$ is a tautology for finitely many terms. One term may not be enough.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "pt-growth",
+      "title": "The length of proofs without cuts",
+      "anchor": "growth",
+      "prereqs": [
+        "pt-herbrand"
+      ],
+      "blurb": "$n$ lemmas, each used twice, can take the place of $2^{n+1}$ single steps. With nested lemmas, the shortest proof without cuts can be longer than a tower of exponentials.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "pt-programs",
+      "title": "Detours in proofs as computation",
+      "anchor": "programs",
+      "prereqs": [
+        "pt-elimination",
+        "tt-judgments"
+      ],
+      "blurb": "A proof of $A\\to B$ is a function, and to remove a detour is to run a program. In intuitionistic logic a proof of $A\\lor B$ without assumptions gives a proof of $A$ or a proof of $B$.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "pt-arithmetic",
+      "title": "Gentzen's consistency proof",
+      "anchor": "arithmetic",
+      "prereqs": [
+        "pt-elimination",
+        "ordinal-arithmetic"
+      ],
+      "blurb": "Proofs in Peano arithmetic become infinite trees with a height below $\\varepsilon_0$. Removing the cuts keeps the height below $\\varepsilon_0$. So arithmetic is consistent, if descending sequences of these ordinals end.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "pt-limits",
+      "title": "Goodstein's theorem",
+      "anchor": "limits",
+      "prereqs": [
+        "pt-arithmetic",
+        "comp-godel-incompleteness"
+      ],
+      "blurb": "Every Goodstein sequence reaches $0$, because its ordinals fall. Peano arithmetic cannot prove this, and it cannot prove induction up to $\\varepsilon_0$.",
+      "tags": [
+        "foundation"
+      ]
+    }
+  ]
+}

@@ -35,7 +35,7 @@ Each `<topic>.html` is generated from `content/<topic>.json` — the page's hero
 
 ## Learning pathways
 
-Start from [`pathway.html`](./pathway.html) to work toward a goal: pick one of the 34 capstone results (by field, then goal) and it shows how far along you are, the next concept to study with a link to it, and the route to the goal — every concept it needs, grouped by topic in an order that respects prerequisites. For free-form exploration over the entire 1513-concept graph (no goal required), [`mindmap.html`](./mindmap.html) lays the whole graph out as thirteen section islands that fill the window: click a section's name to fly there, find or click a concept to see what it needs first and what it leads to (and jump to the section that teaches it), filter by section, level or your mastery; a folded-away statistics panel at the bottom surfaces uneven prereq density for maintainers. Both views read the same concept graph; pathway is goal-targeted, mindmap is free-explore.
+Start from [`pathway.html`](./pathway.html) to work toward a goal: pick one of the 34 capstone results (by field, then goal) and it shows how far along you are, the next concept to study with a link to it, and the route to the goal — every concept it needs, grouped by topic in an order that respects prerequisites. For free-form exploration over the entire 1522-concept graph (no goal required), [`mindmap.html`](./mindmap.html) lays the whole graph out as thirteen section islands that fill the window: click a section's name to fly there, find or click a concept to see what it needs first and what it leads to (and jump to the section that teaches it), filter by section, level or your mastery; a folded-away statistics panel at the bottom surfaces uneven prereq density for maintainers. Both views read the same concept graph; pathway is goal-targeted, mindmap is free-explore.
 
 Each concept carries up to three quiz tiers — v1 (required), hard (unlocked after v1), and expert (unlocked after hard). Mastery is tracked in `localStorage` and lights up downstream concepts `locked → ready → mastered`, Brilliant-style. Topic cards on [`topics.html`](./topics.html) (all topics, by field) may carry a level badge: `prereq`, `advanced`, or `capstone`.
 
@@ -49,6 +49,7 @@ Each concept carries up to three quiz tiers — v1 (required), hard (unlocked af
 - [Computability theory](https://gmadsen.github.io/Math-Visualization/computability-and-decidability.html) — Turing machines, halting problem, recursion theorem, $m$-degrees
 - [Complexity theory](https://gmadsen.github.io/Math-Visualization/complexity-theory.html) — P, NP, polynomial reductions, oracles, P vs NP barriers
 - [Type theory and HoTT](https://gmadsen.github.io/Math-Visualization/type-theory-and-hott.html) — Martin-Löf types, identity, univalence, propositions-as-types
+- [Proof theory](https://gmadsen.github.io/Math-Visualization/proof-theory.html) — sequents and derivation trees, proof search, the cut rule and its elimination, Herbrand's theorem, how much longer proofs become without lemmas, detours as computation, Gentzen's consistency proof, hydras and Goodstein's theorem
 - [Forcing and independence](https://gmadsen.github.io/Math-Visualization/forcing-and-independence.html) — generic filters, CH and AC independence, large cardinals
 
 ### Algebra & homological

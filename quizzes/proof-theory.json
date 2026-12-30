@@ -1,0 +1,350 @@
+{
+  "topic": "proof-theory",
+  "quizzes": {
+    "pt-sequent": {
+      "title": "Sequents and derivation trees",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What does the sequent $p,\\,q\\vdash r,\\,s$ say?",
+          "choices": [
+            "If $p$ and $q$ are true, then $r$ and $s$ are true.",
+            "If $p$ or $q$ is true, then $r$ or $s$ is true.",
+            "If $p$ and $q$ are true, then $r$ or $s$ is true."
+          ],
+          "answer": 2,
+          "explain": "A comma means \"and\" on the left and \"or\" on the right.",
+          "hint": "How is a list read on each side?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which rule has two premises?",
+          "choices": [
+            "$\\lor$ on the right",
+            "$\\to$ on the left",
+            "$\\to$ on the right"
+          ],
+          "answer": 1,
+          "explain": "To use $A\\to B$ we have to prove $A$, and then we may use $B$. These are two branches.",
+          "hint": "Which formula gives you two things to do?"
+        },
+        {
+          "type": "numeric",
+          "q": "How many sequents does a derivation of $\\vdash p\\to(q\\to p)$ have?",
+          "answer": 3,
+          "tol": 1e-06,
+          "explain": "From the bottom up: $\\vdash p\\to(q\\to p)$, then $p\\vdash q\\to p$, then $q,\\,p\\vdash p$, which is an axiom.",
+          "hint": "Take the formula apart from the outside."
+        }
+      ]
+    },
+    "pt-search": {
+      "title": "Proof search with sequents",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "A search without quantifiers ends in an open branch $p\\vdash q,\\,r$. What do you know?",
+          "choices": [
+            "The claim is false when $p$ is true and $q$ and $r$ are false.",
+            "You should try the rules in another order.",
+            "The claim is false in every case."
+          ],
+          "answer": 0,
+          "explain": "An open branch gives a case in which the root is false. Then no order of the rules can help.",
+          "hint": "Make the left side true and the right side false."
+        },
+        {
+          "type": "mcq",
+          "q": "Why can the search go on for ever when there are quantifiers?",
+          "choices": [
+            "because $\\forall x\\,A(x)$ on the left stays in the premise and can be used for more and more terms",
+            "because formulas become longer and longer",
+            "because the rule for $\\forall$ on the right has infinitely many premises"
+          ],
+          "answer": 0,
+          "explain": "There is always another term to try, and the search does not know that none will help.",
+          "hint": "Compare the premise and the conclusion of the rule for $\\forall$ on the left."
+        },
+        {
+          "type": "numeric",
+          "q": "A sequent has $5$ connectives and no quantifiers. At most how many branches can its search tree have?",
+          "answer": 32,
+          "tol": 1e-06,
+          "explain": "Each rule removes one connective and at most doubles the branches: $2^5=32$. In most cases there are fewer.",
+          "hint": "How often can a branch split on its way up?"
+        }
+      ]
+    },
+    "pt-cut": {
+      "title": "The cut rule",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What makes the cut rule different from all other rules?",
+          "choices": [
+            "It has two premises.",
+            "Its premises contain a formula that the conclusion does not show.",
+            "It is not sound."
+          ],
+          "answer": 1,
+          "explain": "The cut formula disappears. Whoever reads the rule upward has to invent it.",
+          "hint": "Try to use the rule from the bottom up."
+        },
+        {
+          "type": "mcq",
+          "q": "Which formula can stand in a derivation without cuts of $\\vdash(p\\land q)\\to p$?",
+          "choices": [
+            "$p\\land q$",
+            "$p\\lor q$",
+            "$q\\to p$"
+          ],
+          "answer": 0,
+          "explain": "Only parts of the last sequent occur. $p\\land q$ is one, the others are not.",
+          "hint": "Use the subformula property."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does the empty sequent $\\vdash$ have no derivation without cuts?",
+          "choices": [
+            "Each axiom, and each conclusion of another rule than cut, contains a formula.",
+            "It has too few connectives for a search.",
+            "It is true, but its derivation would be infinite."
+          ],
+          "answer": 0,
+          "explain": "Each rule except cut builds a formula, and this formula is in its conclusion.",
+          "hint": "What could the last step be?"
+        }
+      ]
+    },
+    "pt-elimination": {
+      "title": "Cut elimination",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "A cut on $A\\to B$ is removed, and both sides have built the formula. What takes its place?",
+          "choices": [
+            "one cut on $A\\land B$",
+            "cuts on $A$ and on $B$",
+            "nothing, because the cut disappears at once"
+          ],
+          "answer": 1,
+          "explain": "The right side proves $A$ and uses $B$. The left side leads from $A$ to $B$.",
+          "hint": "Which formulas do the premises contain?"
+        },
+        {
+          "type": "mcq",
+          "q": "What does the theorem say?",
+          "choices": [
+            "Every derivation with cuts contains a mistake.",
+            "Derivations without cuts are shorter.",
+            "Whatever can be derived with cuts can be derived without them."
+          ],
+          "answer": 2,
+          "explain": "The derivation without cuts is often much longer, but it always exists.",
+          "hint": "Does the theorem speak about length?"
+        },
+        {
+          "type": "numeric",
+          "q": "A lemma $\\forall x\\,A(x)$ is proved once, without cuts, and used for $7$ different terms. How many copies of its proof does the derivation contain when the cut is removed?",
+          "answer": 7,
+          "tol": 1e-06,
+          "explain": "Each term needs a proof of $A(t)$, and we get it by putting $t$ into the proof of the lemma.",
+          "hint": "What do you need in place of $\\forall x\\,A(x)$?"
+        }
+      ]
+    },
+    "pt-herbrand": {
+      "title": "Herbrand's theorem",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "$\\exists x\\,A(x)$ is provable in pure logic, and $A$ has no quantifiers. What does a proof without cuts give?",
+          "choices": [
+            "one term $t$ for which $A(t)$ is provable",
+            "a finite list of terms such that $A$ is true for at least one of them in every case",
+            "an infinite list of possible terms"
+          ],
+          "answer": 1,
+          "explain": "Which of the terms works can depend on the case.",
+          "hint": "Think of $\\exists x\\,(P(x)\\to P(f(x)))$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which terms are enough for $\\exists x\\,\\big(P(f(x))\\to P(x)\\big)$?",
+          "choices": [
+            "$c$ alone",
+            "$f(c)$ alone",
+            "$c$ and $f(c)$ together"
+          ],
+          "answer": 2,
+          "explain": "If $P(f(c))$ is false, then $x=c$ works. If it is true, then $x=f(c)$ works, because $P(f(f(c)))\\to P(f(c))$ has a true second part.",
+          "hint": "Look at the two cases for $P(f(c))$."
+        },
+        {
+          "type": "mcq",
+          "q": "Where do the terms of Herbrand's theorem come from?",
+          "choices": [
+            "from the axioms",
+            "from the cut formulas",
+            "from the rule for $\\exists$ on the right, which names a term each time"
+          ],
+          "answer": 2,
+          "explain": "In a derivation without cuts of $\\vdash\\exists x\\,A(x)$ this is the only quantifier rule.",
+          "hint": "Which rule removes $\\exists$ when you read upward?"
+        }
+      ]
+    },
+    "pt-growth": {
+      "title": "The length of proofs without cuts",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "Lemmas for $+2$, $+4$, $+8$, $+16$ and $+32$ are each used twice, the last one to go from $0$ to $64$. How many times does the proof without cuts use the step from $x$ to $x+1$?",
+          "answer": 64,
+          "tol": 1e-06,
+          "explain": "Once for each $x$ from $0$ to $63$.",
+          "hint": "How far do we go, and how far does one step go?"
+        },
+        {
+          "type": "mcq",
+          "q": "Lemma $A$ is used twice in the proof of lemma $B$, and $B$ is used twice. In which order do we remove fewer cuts?",
+          "choices": [
+            "first $B$, then the copies of $A$",
+            "first $A$, then $B$",
+            "it makes no difference"
+          ],
+          "answer": 1,
+          "explain": "If $B$ is copied first, its proof still contains a cut on $A$, and this cut is copied too. Then there are three cuts to remove rather than two.",
+          "hint": "What is inside the proof of $B$ when you copy it?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why can no proof without cuts of $P(N)$ leave out the step from $k$ to $k+1$, for $k\\lt N$?",
+          "choices": [
+            "because all other steps are also true when $P$ holds up to $k$ and fails afterwards",
+            "because the rules use the steps in their order",
+            "because the search tries all numbers"
+          ],
+          "answer": 0,
+          "explain": "In this case $P(0)$ and all other steps are true, but $P(N)$ is false. So they do not prove it.",
+          "hint": "Find a $P$ for which only this step is false."
+        }
+      ]
+    },
+    "pt-programs": {
+      "title": "Detours in proofs as computation",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What is a proof of $A\\to B$ as a program?",
+          "choices": [
+            "a function that turns proofs of $A$ into proofs of $B$",
+            "a pair of an $A$ and a $B$",
+            "a test whether $A$ is true"
+          ],
+          "answer": 0,
+          "explain": "To introduce $A\\to B$ we assume $A$, the argument, and prove $B$, the result.",
+          "hint": "What do you do with $A\\to B$ when you have $A$?"
+        },
+        {
+          "type": "numeric",
+          "q": "In $(\\lambda x.\\,b)\\,a$ the variable $x$ occurs $3$ times in $b$. How many copies of $a$ are there after one step of running it?",
+          "answer": 3,
+          "tol": 1e-06,
+          "explain": "The step replaces every $x$ in $b$ by $a$.",
+          "hint": "The result is $b[a/x]$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why can intuitionistic logic not prove $p\\lor\\neg p$?",
+          "choices": [
+            "because $p\\lor\\neg p$ is false in some case",
+            "because its rules allow no negation",
+            "because it would have to prove $p$ or prove $\\neg p$"
+          ],
+          "answer": 2,
+          "explain": "A proof without cuts of $\\vdash p\\lor\\neg p$ would end with a choice of a side. But neither $p$ nor $\\neg p$ is provable for a letter $p$.",
+          "hint": "Use the disjunction property."
+        }
+      ]
+    },
+    "pt-arithmetic": {
+      "title": "Gentzen's consistency proof",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Why does the proof on this page need ordinals and not only numbers?",
+          "choices": [
+            "because the derivations become infinite trees, whose height is an ordinal",
+            "because $\\mathsf{PA}$ speaks about ordinals",
+            "because the proofs of $\\mathsf{PA}$ are infinitely long"
+          ],
+          "answer": 0,
+          "explain": "A proof in $\\mathsf{PA}$ is finite. It becomes infinite when induction is unfolded for all numbers at once.",
+          "hint": "What happens to the rule for $\\forall$ on the right?"
+        },
+        {
+          "type": "mcq",
+          "q": "A hydra has the value $\\omega^2+\\omega$. With cut number $5$ you take a head from the neck with two heads. What is its new value?",
+          "choices": [
+            "$\\omega^2+5$",
+            "$\\omega\\cdot7$",
+            "$\\omega\\cdot5$"
+          ],
+          "answer": 1,
+          "explain": "The neck has one head left, and $5$ more copies of it grow: $\\omega\\cdot6$. Together with the other $\\omega$ this is $\\omega\\cdot7$.",
+          "hint": "Count the necks with one head after the cut."
+        },
+        {
+          "type": "mcq",
+          "q": "Which principle does the proof use that goes beyond elementary finite reasoning?",
+          "choices": [
+            "the axiom of choice",
+            "the existence of uncountable sets",
+            "that there is no infinite descending sequence of ordinals below $\\varepsilon_0$"
+          ],
+          "answer": 2,
+          "explain": "All these ordinals are countable, and they can be written down as finite expressions.",
+          "hint": "Why does the removal of cuts end?"
+        }
+      ]
+    },
+    "pt-limits": {
+      "title": "Goodstein's theorem",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "A Goodstein sequence begins with $4=2^2$ in base $2$. What is the next number?",
+          "answer": 26,
+          "tol": 1e-06,
+          "explain": "Replace each $2$ by $3$: $3^3=27$. Then subtract $1$.",
+          "hint": "The exponent is changed too."
+        },
+        {
+          "type": "mcq",
+          "q": "What can $\\mathsf{PA}$ prove about Goodstein sequences?",
+          "choices": [
+            "for all starts together, that the sequences reach $0$",
+            "nothing about the start $4$, because its sequence is too long",
+            "for each single start, that the sequence reaches $0$"
+          ],
+          "answer": 2,
+          "explain": "For one start the finite list of steps is a proof, however long it is. The general statement is not provable in $\\mathsf{PA}$.",
+          "hint": "Compare \"for each number there is a proof\" with \"there is one proof for all numbers\"."
+        },
+        {
+          "type": "mcq",
+          "q": "Gödel: $\\mathsf{PA}$ cannot prove its own consistency. Gentzen: $\\mathsf{PA}$ is consistent. How do these fit together?",
+          "choices": [
+            "Gentzen's proof has a gap.",
+            "Gentzen's proof uses induction up to $\\varepsilon_0$, which $\\mathsf{PA}$ cannot prove.",
+            "Gödel's theorem holds only for theories without induction."
+          ],
+          "answer": 1,
+          "explain": "So the two theorems together show that $\\mathsf{PA}$ cannot prove this induction.",
+          "hint": "What does Gentzen use that $\\mathsf{PA}$ does not have?"
+        }
+      ]
+    }
+  }
+}
