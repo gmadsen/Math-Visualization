@@ -180,6 +180,8 @@ const STEPS = [
   { name: 'growth-cells-unit', script: 'test-growth-cells.mjs', fix: false },
   { name: 'conformal-charts-unit', script: 'test-conformal-charts.mjs', fix: false },
   { name: 'kac-cells-unit', script: 'test-kac-cells.mjs', fix: false },
+  { name: 'root-charts-unit', script: 'test-root-charts.mjs', fix: false },
+  { name: 'digit-cells-unit', script: 'test-digit-cells.mjs', fix: false },
   { name: 'theme-literals-unit', script: 'test-theme-literals.mjs', fix: false },
   { name: 'colour-schemes-unit', script: 'test-colour-schemes.mjs', fix: false },
   { name: 'slider-svg-2d-unit', script: 'test-slider-svg-2d.mjs', fix: false },
