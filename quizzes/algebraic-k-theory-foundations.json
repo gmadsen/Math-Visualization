@@ -28,15 +28,15 @@
           ],
           "right": [
             "$\\mathbb{Z}\\oplus\\mathbb{Z}/2$ — the rank summand plus the nontrivial class group of order $2$.",
-            "$\\mathbb{Z}$ — every f.g. projective is free of a definite rank.",
+            "$\\mathbb{Z}$ — every f.g. module, projective or not, is free of a definite rank.",
             "$\\mathbb{Z}$ — every f.g. projective is free (Quillen-Suslin) so only rank survives.",
             "$\\mathbb{Z}$ — every f.g. projective over a PID is free, only rank survives."
           ],
           "answer": [
-            1,
-            3,
+            2,
             0,
-            2
+            3,
+            1
           ],
           "hint": "Three of these four rings have a structural reason every f.g. projective is free; one does not. Sort first by which rings are PIDs (or PID-like) versus which fail that property — only one row needs an extra summand beyond rank.",
           "explain": "(0)→1: over a field every module is free, $K_0=\\mathbb{Z}$. (1)→3: $\\mathbb{Z}$ is a PID; projectives are free; rank classifies. (2)→0: $\\mathbb{Z}[\\sqrt{-5}]$ is Dedekind with class number $2$; the non-principal ideal $(2,1+\\sqrt{-5})$ gives the nontrivial class, so $K_0=\\mathbb{Z}\\oplus\\mathrm{Cl}\\cong\\mathbb{Z}\\oplus\\mathbb{Z}/2$. (3)→2: Quillen-Suslin says projective over $k[x_1,\\dots,x_n]$ implies free. The Dedekind decomposition $K_0=\\mathbb{Z}\\oplus\\mathrm{Cl}(R)$ is the canonical example where K-theory sees more than rank."
@@ -110,10 +110,10 @@
             "Lives in $K_1(\\mathbb{Z}[\\pi_1])/(\\pm \\pi_1^{\\mathrm{ab}})$ — the Whitehead-group-valued obstruction."
           ],
           "answer": [
-            1,
-            3,
+            2,
             0,
-            2
+            3,
+            1
           ],
           "hint": "Each row lands in one of three places: a Whitehead-style quotient of $K_1(\\mathbb{Z}[G])$, the determinant image $R^\\times$, or somewhere outside $K_1$ entirely. Identify each row's natural target by the structure on the input (chain complex / cobordism / unit / line bundle) and match.",
           "explain": "(0)→1 and (1)→3: both Reidemeister torsion and the s-cobordism obstruction land in the Whitehead group $\\mathrm{Wh}(G)$, which kills the trivially-realizable units $\\pm g$. (2)→0: the determinant of a unit is exactly the simplest $K_1$ class — the splitting $R^\\times\\hookrightarrow K_1(R)$. (3)→2: line bundles' first Chern classes are not directly $K_1$-theoretic (they show up in $K^0$ via the Bott element), so the match is the contrast row about indirect access."
@@ -209,10 +209,10 @@
             "A ring $R$, encoded via stable invertible matrices $GL(R)$."
           ],
           "answer": [
-            3,
-            0,
             1,
-            2
+            2,
+            3,
+            0
           ],
           "hint": "Match by INPUT, not output: each definition consumes a different structure. Some need full ring data, others only an exact-category structure, others only a monoidal groupoid. Read each option's required input and pair it with the definition that consumes that input.",
           "explain": "(0)→3: the plus-construction takes a ring and forms $BGL(R)^+$. (1)→0: Q is built on exact categories — objects with admissible monos/epis. (2)→1: $S_\\bullet$ generalizes further to categories with cofibrations + weak equivalences (so chain complexes, simplicial objects all fit). (3)→2: group completion takes a symmetric-monoidal groupoid (the most permissive: just isomorphisms and a sum bifunctor). Each definition trades generality for accessibility — Q sits in the middle."

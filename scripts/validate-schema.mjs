@@ -106,6 +106,25 @@ function validateFile(absPath, fileRel, validator) {
   return true;
 }
 
+// A matching answer pairs every right row with its own left item: `left`, `right`
+// and `answer` have one length, and every index is in range. (The schema already
+// requires distinct entries.) JSON Schema cannot compare two arrays.
+function checkMatching(absPath, fileRel) {
+  let ok = true;
+  for (const [concept, entry] of Object.entries(readJson(absPath).quizzes)) {
+    for (const tier of ['questions', 'hard', 'expert']) {
+      (entry[tier] || []).forEach((q, i) => {
+        if (q.type !== 'matching') return;
+        const n = q.left.length;
+        if (q.right.length === n && q.answer.length === n && q.answer.every((v) => v < n)) return;
+        err(`${fileRel}: ${concept} ${tier}[${i}]: a matching question needs left, right and answer of one length, with answer[i] an index into left`);
+        ok = false;
+      });
+    }
+  }
+  return ok;
+}
+
 // concepts/*.json — skip registry files (index, capstones, sections, tags) and
 // the built bundle. These have their own shapes; only topic concept files get
 // validated against schemas/concept.schema.json.
@@ -123,7 +142,7 @@ const quizFiles = listJsonFiles(quizzesDir);
 let quizOk = 0;
 for (const f of quizFiles) {
   const abs = join(quizzesDir, f);
-  if (validateFile(abs, `quizzes/${f}`, validateQuiz)) quizOk++;
+  if (validateFile(abs, `quizzes/${f}`, validateQuiz) && checkMatching(abs, `quizzes/${f}`)) quizOk++;
 }
 
 const contentFiles = listJsonFiles(contentDir);
