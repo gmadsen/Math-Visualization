@@ -47,12 +47,12 @@
           "q": "Path concatenation $\\alpha*\\beta$ is associative up to homotopy rel endpoints. Which statement is a correct counterexample showing it fails on the nose (not just up to homotopy)?",
           "choices": [
             "$(\\alpha*\\beta)*\\gamma$ and $\\alpha*(\\beta*\\gamma)$ always differ by a non-continuous reparametrisation",
-            "$(\\alpha*\\beta)*\\gamma$ traverses $\\alpha$ on $[0,1/4]$ while $\\alpha*(\\beta*\\gamma)$ traverses $\\alpha$ on $[0,1/2]$, so they are unequal as functions $[0,1]\\to X$",
+            "$(\\alpha*\\beta)*\\gamma$ traverses $\\alpha$ on $[0,1/4]$ while $\\alpha*(\\beta*\\gamma)$ traverses $\\alpha$ on $[0,1/2]$, so in general they are unequal as functions $[0,1]\\to X$",
             "Concatenation is strictly associative whenever $X$ is a metric space",
             "Associativity fails only for loops, not for paths with distinct endpoints"
           ],
           "answer": 1,
-          "explain": "$(\\alpha*\\beta)*\\gamma$ spends the first quarter of $[0,1]$ on $\\alpha$, the second on $\\beta$, and the last half on $\\gamma$, whereas $\\alpha*(\\beta*\\gamma)$ spends the first half on $\\alpha$. The functions are genuinely different even though they are homotopic rel endpoints via a linear reparametrisation homotopy."
+          "explain": "$(\\alpha*\\beta)*\\gamma$ spends the first quarter of $[0,1]$ on $\\alpha$, the second on $\\beta$, and the last half on $\\gamma$, whereas $\\alpha*(\\beta*\\gamma)$ spends the first half on $\\alpha$. The functions are in general different even though they are homotopic rel endpoints via a linear reparametrisation homotopy."
         },
         {
           "type": "numeric",
@@ -283,10 +283,10 @@
         },
         {
           "type": "numeric",
-          "q": "For $p_n:S^1\\to S^1$, $p_n(z)=z^n$, how many points lie over a generic point of the target circle when $n=5$?",
+          "q": "For $p_n:S^1\\to S^1$, $p_n(z)=z^n$, how many points lie over a point of the target circle when $n=5$?",
           "answer": 5,
           "tol": 0.000001,
-          "explain": "The map $z\\mapsto z^n$ is an $n$-sheeted cover, so generic fibers have $n$ points."
+          "explain": "The map $z\\mapsto z^n$ is an $n$-sheeted cover, so every fiber has $n$ points."
         },
         {
           "type": "complex",
@@ -352,7 +352,7 @@
             1
           ],
           "hint": "Build the SES of chain complexes, verify exactness, identify the third term with $C_*(X)$ via subdivision, then take homology.",
-          "explain": "Mayer–Vietoris flow: (a) build the SES of chain complexes from the inclusion data, (b) check exactness, (c) replace the third term $C_*(A)+C_*(B)$ by $C_*(X)$ in homology — content of the small-simplices theorem (every chain in $X$ is homologous to one supported in $A$ or $B$), (d) the snake lemma converts the SES of chain complexes into the LES in homology with connecting morphism $\\partial_*\\colon H_n(X)\\to H_{n-1}(A\\cap B)$."
+          "explain": "Mayer–Vietoris flow: (a) build the SES of chain complexes from the inclusion data, (b) check exactness, (c) replace the third term $C_*(A)+C_*(B)$ by $C_*(X)$ in homology — content of the small-simplices theorem (every cycle in $X$ is homologous to a sum of a chain in $A$ and a chain in $B$), (d) the snake lemma converts the SES of chain complexes into the LES in homology with connecting morphism $\\partial_*\\colon H_n(X)\\to H_{n-1}(A\\cap B)$."
         },
         {
           "type": "numeric",
