@@ -294,7 +294,10 @@
         delimiters:[
           {left:'$$',right:'$$',display:true},
           {left:'$',right:'$',display:false}
-        ], throwOnError:false
+        ], throwOnError:false,
+        // The page's macros (scripts/lib/topic-shell.mjs), so a formula reads
+        // the same in a question as in the text above it.
+        macros: Object.assign({}, global.MVKatexMacros)
       });
     }
   }
