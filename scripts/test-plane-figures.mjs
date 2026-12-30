@@ -12,9 +12,10 @@ import { FIGURES as COMPLEX } from '../js/figures/complex-planes-scene.mjs';
 import { FIGURES as PDE, boxHeat, erfc, slopes, twoHumps } from '../js/figures/pde-planes-scene.mjs';
 import { FIGURES as MANIFOLD, MAPS, around, bumps, eight, flow, legs, onCircle, polar, rank, turns } from '../js/figures/manifold-planes-scene.mjs';
 import { COVER, CURVES, FIGURES as ANALYSIS, LISTED, SWING, TERMS, covers, greedy, keeps, mean, partial, rate, smooth, ROUGH, stage, sums, total, variation } from '../js/figures/analysis-planes-scene.mjs';
+import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'complex-planes': COMPLEX, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'complex-planes': COMPLEX, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -108,6 +109,28 @@ test('two humps of a wave: no spike where two halves meet, and the far one reach
   }
   assert.equal(twoHumps(0, 1, true), 0.5);
   for (const [t, effect] of [[2.75, 0], [3, 0.5], [3.75, 0.5], [4, 0]]) assert.equal(twoHumps(0, t, true) - twoHumps(0, t, false), effect);
+});
+
+test('differential forms: integrals along steps, small squares, Stokes on squares, clocks, rings', () => {
+  const near = (a, b, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} is not ${b}`);
+  // The closed formulas agree with sums over many small steps.
+  const value = { xdy: ([x], d) => x * d[1], half: ([x], d) => (x * x * d[1]) / 2, exact: ([x, y], d) => y * d[0] + x * d[1] };
+  for (const form of Object.keys(value)) {
+    const a = [-1, 0.5], b = [2, -1], n = 4000, d = [3 / n, -1.5 / n]; let s = 0;
+    for (let i = 0; i < n; i++) s += value[form]([a[0] + d[0] * (i + 0.5), a[1] + d[1] * (i + 0.5)], d);
+    near(along(form, [a, b]), s, 1e-6);
+  }
+  near(along('xdy', [[-1, -1], [2, -1], [2, 2]]), 6); near(along('exact', [[-1, -1], [0, 2], [1, -2], [2, 2]]), 3);
+  for (const h of [2, 1, 0.125]) { near(along('half', square([1, -1], h)) / h ** 2, 1 + h / 2); near(along('exact', square([1, -1], h)), 0); }
+  // Stokes for every region of a 3 × 2 board, with holes and separate pieces.
+  const board = [-2, -1, 0].flatMap((x) => [0, 1].map((y) => [x, y]));
+  for (let bits = 0; bits < 64; bits++) { const cells = board.filter((_, i) => (bits >> i) & 1); for (const form of ['xdy', 'half']) near(rim(cells).reduce((s, [a, b]) => s + along(form, [a, b]), 0), cells.reduce((s, c) => s + INSIDE[form](c), 0)); }
+  assert.equal(rim([[-1, -1], [0, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [0, 1], [1, 1]]).length, 16);
+  // The integral of the pulled-back form does not depend on the clock.
+  for (const c of [[0, 0.5, 1], [0, 1.25, 1], [0, -0.25, 1], [1, 0.25, 0]]) { let s = 0; const n = 2000; for (let i = 0; i < n; i++) { const x = (i + 0.5) / n; s += pulled(c, x, x < 0.5 ? 0 : 1) / n; } near(s, (clock(c, 1) ** 3 - clock(c, 0) ** 3) / 3, 1e-5); }
+  assert.deepEqual(minors([0, 1, 0], [0, 0, 1]), [0, 0, 1]); assert.deepEqual(minors([1, 0, 0], [0, -2, 0]), [-2, 0, 0]);
+  assert.equal(clashes([1, -1, 1, -1]), 4); assert.equal(clashes([1, -1, 1, 1]), 2);
+  assert.deepEqual(fits('hill', [0, 2, 1, -1]), [true, true, true, true]); assert.deepEqual(fits('turn', [0, 1, 2, 3]), [true, true, true, false]);
 });
 
 for (const [page, figures] of Object.entries(PAGES)) {

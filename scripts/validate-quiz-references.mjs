@@ -30,8 +30,6 @@ const PROOFS = new Set(['spot-the-error', 'proof-completion']);
 // Texts known to fail, by `topic/concept/tier/index/field`. Delete a line when
 // its text is fixed; an entry that no longer fails is reported, not an error.
 const KNOWN = new Map([
-  // The answer key itself looks wrong, so the text waits for that fix.
-  ['differential-forms/exterior-derivative/hard/1/explain', 'key and explanation disagree'],
 ]);
 
 const MATH = /\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\$[^$]*\$/g;

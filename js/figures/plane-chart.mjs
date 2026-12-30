@@ -1,7 +1,7 @@
-// ABOUTME: A chart with its own scale on each axis, drawn on one of the planes of plane-scene.mjs.
+// ABOUTME: A chart with its own scale on each axis, drawn on one of the planes of plane-scene.mjs, and an arrow.
 // @ts-check
 
-import { num } from './plane-scene.mjs';
+import { abs, add, num, sub } from './plane-scene.mjs';
 
 /** @typedef {[number, number]} Pt */
 
@@ -25,4 +25,13 @@ export function chart(fig, cx, cy, w, h, [x0, x1], [y0, y1]) {
     dot: (/** @type {Pt} */ z, /** @type {number} */ r, /** @type {string} */ fill) => P.dot(at(z), r, fill),
     text: (/** @type {Pt} */ z, /** @type {string} */ s, /** @type {any} */ style, dx = 0, dy = 0) => P.text(at(z), s, style, dx, dy),
   };
+}
+
+/** An arrow from p along v, on a plane or a chart (`at` gives its plane points). @param {any} P @param {Pt} p @param {Pt} v @param {string} color @param {(z: Pt) => Pt} [at] @param {number} [w] */
+export function arrow(P, p, v, color, at = (z) => z, w = 3) {
+  const a = at(p), b = at(add(p, v)), d = sub(b, a), n = abs(d), h = 9 / P.u;
+  if (n * P.u < 1) return;
+  const e = /** @type {Pt} */ ([d[0] / n, d[1] / n]), s = Math.min(h, n * 0.6), foot = /** @type {Pt} */ ([b[0] - s * e[0], b[1] - s * e[1]]), o = /** @type {Pt} */ ([-e[1] * s * 0.55, e[0] * s * 0.55]);
+  P.path([a, foot], { stroke: color, 'stroke-width': w });
+  P.path([b, add(foot, o), sub(foot, o)], { close: 1, fill: color, stroke: color, 'stroke-width': 1 });
 }
