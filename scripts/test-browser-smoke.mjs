@@ -698,6 +698,10 @@ const META_PAGES = [
       await page.locator('#results a[href*="category-theory.html"]').first()
         .waitFor({ timeout: 5000 })
         .catch(() => { throw new Error('search for "Yoneda" returned no category-theory result'); });
+      // The quiz questions are a second file, loaded once a search is typed.
+      await page.locator('#results .hit .label.question').first()
+        .waitFor({ timeout: 5000 })
+        .catch(() => { throw new Error('search for "Yoneda" returned no quiz question'); });
     },
   },
   {
@@ -755,10 +759,16 @@ const META_PAGES = [
     // also covers the details panel and the focus labels.
     page: 'mindmap.html',
     check: async (page) => {
-      await page.locator('#nodes g.node').first().waitFor({ timeout: 8000 });
+      await page.locator('#nodes g.node').first().waitFor({ state: 'attached', timeout: 8000 });
       await page.locator('#loading').waitFor({ state: 'hidden', timeout: 30000 });
       const n = await page.locator('#nodes g.node').count();
-      assert(n > 500, `mindmap drew only ${n} concept nodes`);
+      assert(n > 500, `mindmap has only ${n} concept nodes`);
+      // The whole map draws a disc per field and nothing smaller.
+      const drawn = () => page.evaluate(() => Object.fromEntries(['field-discs', 'topic-discs', 'nodes'].map((id) =>
+        [id, [...document.querySelectorAll(`#${id} > .disc, #${id} > .node`)].filter((g) => g.getClientRects().length && g.getBoundingClientRect().width).length])));
+      const atRest = await drawn();
+      assert(atRest['field-discs'] === 13 && !atRest['topic-discs'] && !atRest.nodes,
+        `the whole map should draw 13 fields only, drew ${JSON.stringify(atRest)}`);
       assert(!(await page.locator('#error-banner').isVisible()), 'mindmap error banner is visible');
       const stage = await page.locator('#stage').boundingBox();
       assert(stage.y < 140 && stage.height > VIEWPORT.height * 0.75,
@@ -774,7 +784,7 @@ const META_PAGES = [
         const st = document.getElementById('stage').getBoundingClientRect();
         const ids = new Set(window.__MVConcepts.sections.sections.find((s) => s.title === 'Number theory').topics);
         let inside = 0, total = 0;
-        for (const g of document.querySelectorAll('#nodes g.node')) {
+        for (const g of document.querySelectorAll('#topic-discs .disc')) {
           if (!ids.has(g.dataset.topic)) continue;
           total++;
           const r = g.getBoundingClientRect();
@@ -784,6 +794,7 @@ const META_PAGES = [
       });
       assert(ntShown > 0.8, `after the landmark click only ${(ntShown * 100).toFixed(0)}% of Number theory is on screen`);
       assert(await tier() === 'topics', `a section click landed on the "${await tier()}" tier, expected topic names`);
+      assert(!(await drawn()).nodes, 'the topics view still draws concepts');
 
       // Topic name: a drag that starts on it pans and is not a click; a click
       // flies to that topic's concepts.
@@ -802,9 +813,16 @@ const META_PAGES = [
       await page.locator('.tname:visible', { hasText: topicTitle }).first().click();
       await waitForChange(page, tier, 'topics', `clicking the topic name "${topicTitle}"`);
       assert(await tier() === 'concepts', `a topic click landed on the "${await tier()}" tier, expected concept titles`);
+      assert((await drawn()).nodes === n, 'a topic click did not bring in the concepts');
       await page.getByRole('button', { name: 'Show the whole map' }).click();
       await page.waitForTimeout(700);
       assert(await tier() === 'sections', 'the fit button did not return to the whole map');
+      // The disc itself is a target too, away from its name.
+      const disc = await page.locator('#field-discs .disc[data-field="Analysis"] .body').boundingBox();
+      await page.mouse.click(disc.x + disc.width / 2, disc.y + disc.height * 0.85);
+      await waitForChange(page, tier, 'sections', 'clicking the Analysis disc');
+      await page.getByRole('button', { name: 'Show the whole map' }).click();
+      await page.waitForTimeout(700);
 
       // Search → result → panel.
       await page.locator('#search').click();
