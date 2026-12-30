@@ -62,7 +62,7 @@ const indexHtml = readFileSync(join(repoRoot, 'index.html'), 'utf8');
 const topicsHtml = readFileSync(join(repoRoot, 'topics.html'), 'utf8');
 const enc = (t) => t.replace(/&/g, '&amp;');
 
-// Section landing pages are named slugify(title), NOT <id>.html — keep this
+// The sections/ redirects are named slugify(title), NOT <id>.html — keep this
 // in lockstep with build-section-indexes.mjs § slugify (the generator).
 function slugify(title) {
   return title
