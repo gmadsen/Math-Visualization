@@ -88,13 +88,13 @@ export const FIGURES = {
     height: 300,
     desc: 'A circle with the vector v and its images under the powers of a turn by the angle θ.',
     draw(fig) {
-      const P = fig.plane(145, 145, 100, 1.35, 1.35, true), ti = fig.control('re-t', 2), to = fig.control('re-t-v'), t = () => +ti.value, good = () => (6 * t()) % 24 === 0, order = () => { let n = 1; while ((n * t()) % 24) n++; return n; }, change = () => { goals.update(); draw(); };
+      const P = fig.plane(150, 145, 80, 1.82, 1.7, true), ti = fig.control('re-t', 2), to = fig.control('re-t-v'), t = () => +ti.value, good = () => (6 * t()) % 24 === 0, order = () => { let n = 1; while ((n * t()) % 24) n++; return n; }, change = () => { goals.update(); draw(); };
       ti.addEventListener('input', change);
       function draw() {
-        fig.clear(); to.textContent = `θ = ${15 * t()}°`; const w = lines(fig, 310), at = (/** @type {number} */ k, r = 1) => pol(r, (Math.PI / 12) * t() * k); panel(P, 1.35, 1.35); P.ring([0, 0], 1, { stroke: 'var(--line)' });
+        fig.clear(); to.textContent = `θ = ${15 * t()}°`; const w = lines(fig, 316), at = (/** @type {number} */ k, r = 1) => pol(r, (Math.PI / 12) * t() * k); panel(P, 1.82, 1.7); P.ring([0, 0], 1, { stroke: 'var(--line)' });
         for (let k = 0; k < 6; k++) if (t()) P.path([at(k), at(k + 1)], { stroke: 'var(--blue)', 'stroke-width': 1.5 });
         /** @type {Map<number, number[]>} */ const names = new Map(); for (let k = 0; k <= 6; k++) { const a = (k * t()) % 24; names.set(a, [...(names.get(a) ?? []), k]); }
-        for (const [a, ks] of names) { const last = ks.includes(6), z = pol(1, (Math.PI / 12) * a); P.dot(z, ks[0] ? 6 : 8, ks[0] === 0 ? 'var(--yellow)' : last ? 'var(--pink)' : 'var(--blue)'); P.text(pol(1.2, (Math.PI / 12) * a), ks.length > 3 ? '0 to 6' : ks.join(', '), { 'font-size': 13, fill: ks[0] === 0 ? 'var(--yellow)' : last ? 'var(--pink)' : 'var(--ink)' }, 0, 5); }
+        for (const [a, ks] of names) { const s = ks.length > 3 ? '0 to 6' : ks.join(', '), last = ks.includes(6), z = pol(1, (Math.PI / 12) * a); P.dot(z, ks[0] ? 6 : 8, ks[0] === 0 ? 'var(--yellow)' : last ? 'var(--pink)' : 'var(--blue)'); P.text(z, s, { 'font-size': 13, fill: ks[0] === 0 ? 'var(--yellow)' : last ? 'var(--pink)' : 'var(--ink)' }, (10 + 3.5 * s.length) * z[0], 5 - 17 * z[1]); }
         w(44, `ρ(g) = the turn by ${15 * t()}°`, BOLD); w(76, 'the point k is ρ(g)^k v'); w(116, `ρ(g)^6 = the turn by ${90 * t()}°`, ink(good() ? 'yellow' : 'pink')); w(140, good() ? 'this is the identity:' : 'this is not the identity:'); w(164, good() ? 'a representation of C_6' : 'no representation of C_6', bold(good() ? 'green' : 'pink')); if (good()) w(204, `ρ(G) has ${order()} element${order() === 1 ? '' : 's'}`);
       }
       const setup = () => { ti.value = 2; }, not = () => !good() && `$\\rho(g)^6$ is the turn by $${90 * t()}^\\circ$, and this is not the identity.`;
@@ -115,12 +115,12 @@ export const FIGURES = {
     height: 330,
     desc: 'Left, the three coordinates of a vector v as movable points. Right, the six vectors that we get by permuting the coordinates, seen along the line of the constant vectors.',
     draw(fig) {
-      const U = 230 / 7, K = chart(fig, 145, 130, 230, 230, [0, 3.7], [-3.5, 3.5]), P = fig.plane(435, 130, 23, 5, 5, true); let v = [2, 1, 0];
+      const U = 230 / 7, K = chart(fig, 145, 130, 230, 230, [0, 3.7], [-3.5, 3.5]), P = fig.plane(435, 130, 21, 5.5, 5.5, true); let v = [2, 1, 0];
       const change = () => { goals.update(); draw(); }, dim = () => spanOfLetters(v), AX = [90, 210, 330].map((d) => pol(Math.sqrt(2 / 3), (d * Math.PI) / 180)), flat = (/** @type {number[]} */ u) => u.reduce((s, x, i) => add(s, [x * AX[i][0], x * AX[i][1]]), /** @type {Pt} */ ([0, 0]));
       const ORDER = [[0, 1, 2], [1, 0, 2], [1, 2, 0], [2, 1, 0], [2, 0, 1], [0, 2, 1]];
       function draw() {
         fig.clear(); K.frame([], [-3, -2, -1, 0, 1, 2, 3]); values(K, U, v, [-3, 3], ['the first coordinate', 'the second coordinate', 'the third coordinate'], (i, x) => { v = v.map((y, j) => (j === i ? x : y)); change(); });
-        panel(P, 5, 5); AX.forEach((a, i) => { P.path([[0, 0], [a[0] * 5.2, a[1] * 5.2]], { stroke: 'var(--line)', 'stroke-width': 1 }); P.text([a[0] * 5.4, a[1] * 5.4], 'e_' + (i + 1), TICK, i ? 0 : 14, i ? 12 : 8); });
+        panel(P, 5.5, 5.5); AX.forEach((a, i) => { P.path([[0, 0], [a[0] * 5.2, a[1] * 5.2]], { stroke: 'var(--line)', 'stroke-width': 1 }); P.text([a[0] * 5.4, a[1] * 5.4], 'e_' + (i + 1), TICK, i ? 0 : 14, i ? 12 : 8); });
         const pts = ORDER.map((o) => flat(o.map((i) => v[i]))); P.path([...pts].sort((a, b) => Math.atan2(a[1], a[0]) - Math.atan2(b[1], b[0])), { close: 1, stroke: 'var(--green)', 'stroke-width': 1.5, fill: wash('green', 12) }); pts.forEach((z, i) => P.dot(z, i ? 5 : 8, i ? 'var(--green)' : 'var(--yellow)'));
         const m = (v[0] + v[1] + v[2]) / 3; fig.write(145, 274, `v = ${list(v)}`, { ...THICK, fill: 'var(--yellow)' }); fig.write(435, 274, `average of the coordinates: ${num(m)}`); fig.write(290, 312, dim() ? `the images span a space of dimension ${dim()}` : 'v = 0', { ...THICK, 'font-size': 14 });
       }
@@ -171,14 +171,14 @@ export const FIGURES = {
     height: 320,
     desc: 'A triangle with the corners 1, 2, 3 and its image under a linear map T. The images of the two basis vectors are movable.',
     draw(fig) {
-      const P = fig.plane(145, 145, 48, 2.7); let G = 's3', a = /** @type {Pt} */ ([1, 0.5]), b = /** @type {Pt} */ ([0.5, 1.5]);
+      const P = fig.plane(145, 145, 40, 3.3); let G = 's3', a = /** @type {Pt} */ ([1, 0.5]), b = /** @type {Pt} */ ([0.5, 1.5]);
       const change = () => { goals.update(); draw(); }, btn = fig.choice('sc-g', () => G, (/** @type {string} */ v) => { G = v; change(); }), T = (/** @type {Pt} */ [x, y]) => /** @type {Pt} */ ([x * a[0] + y * b[0], x * a[1] + y * b[1]]), PTS = [90, 210, 330].map((t) => pol(1, (t * Math.PI) / 180));
       const turns = () => zero(b[0] + a[1]) && zero(b[1] - a[0]), mirrors = () => zero(a[1]) && zero(b[0]), scalar = () => mirrors() && zero(b[1] - a[0]), none = () => near(a, [0, 0]) && near(b, [0, 0]), all = () => turns() && (G === 'c3' || mirrors());
       function draw() {
         btn(); fig.clear(); const w = lines(fig, 310), im = PTS.map(T);
         P.path(PTS, { close: 1, stroke: 'var(--mute)', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }); P.path(im, { close: 1, stroke: 'var(--green)', 'stroke-width': 2, fill: wash('green', 14) });
-        PTS.forEach((z, i) => { P.dot(z, 3, 'var(--mute)'); P.text([z[0] * 0.72, z[1] * 0.72], String(i + 1), TICK, 0, 5); }); im.forEach((z, i) => { const n = abs(z) || 1; P.text(z, String(i + 1), { fill: 'var(--green)', 'font-weight': 700 }, (17 * z[0]) / n, 5 - (17 * z[1]) / n); });
-        P.path([[0, 0], a], { stroke: 'var(--yellow)', 'stroke-width': 1.5 }); P.path([[0, 0], b], { stroke: 'var(--blue)', 'stroke-width': 1.5 }); const ok = (/** @type {Pt} */ z) => Math.max(Math.abs(z[0]), Math.abs(z[1])) <= 2.5;
+        /** @type {Pt[]} */ const taken = [a, b]; im.forEach((z, i) => { const at = add(z, z.map((x) => (0.42 * x) / (abs(z) || 1))); if (taken.some((q) => abs(sub(q, at)) < 0.5)) return; taken.push(at); P.text(at, String(i + 1), { fill: 'var(--green)', 'font-weight': 700 }, 0, 5); }); PTS.forEach((z, i) => { P.dot(z, 3, 'var(--mute)'); const at = /** @type {Pt} */ ([z[0] * 0.65, z[1] * 0.65]); if (taken.every((q) => abs(sub(q, at)) > 0.45)) P.text(at, String(i + 1), TICK, 0, 5); });
+        P.path([[0, 0], a], { stroke: 'var(--yellow)', 'stroke-width': 1.5 }); P.path([[0, 0], b], { stroke: 'var(--blue)', 'stroke-width': 1.5 }); const ok = (/** @type {Pt} */ z) => Math.max(Math.abs(z[0]), Math.abs(z[1])) <= 2;
         P.drag('b', 'the image of the second basis vector', b, { ok, step: 0.5, color: 'var(--blue)' }, (/** @type {Pt} */ z) => { b = z; change(); }); P.drag('a', 'the image of the first basis vector', a, { ok, step: 0.5, r: 7 }, (/** @type {Pt} */ z) => { a = z; change(); });
         w(40, `T(1, 0) = ${list(a)}`, bold('yellow')); w(64, `T(0, 1) = ${list(b)}`, bold('blue')); w(104, `T commutes with the turns: ${turns() ? 'yes' : 'no'}`); if (G === 's3') w(128, `T commutes with the mirrors: ${mirrors() && turns() ? 'yes' : 'no'}`); w(168, all() ? 'T is an intertwiner' : 'T is not an intertwiner', bold(all() ? 'green' : 'pink')); w(200, 'green: the image of the triangle', ink('green'));
       }
@@ -201,9 +201,9 @@ export const FIGURES = {
     desc: 'A class function on the group of permutations of three letters: three movable values, on the identity, the transpositions and the 3-cycles. Beside it, its products with the three irreducible characters.',
     draw(fig) {
       const U = 23, K = chart(fig, 145, 130, 240, 230, [0.3, 3.7], [-3.5, 6.5]); let f = [1, 2, 1];
-      const change = () => { goals.update(); draw(); }, parts = () => partsS3(f), norm = () => (f[0] ** 2 + 3 * f[1] ** 2 + 2 * f[2] ** 2) / 6, real = () => parts().every((m) => m >= -1e-9 && zero(m - Math.round(m))) && f[0] > 0;
+      const change = () => { goals.update(); draw(); }, parts = () => partsS3(f), norm = () => (f[0] ** 2 + 3 * f[1] ** 2 + 2 * f[2] ** 2) / 6, real = () => parts().every((m) => m >= -1e-9 && zero(m - Math.round(m)));
       const third = (/** @type {number} */ x) => { const n = Math.round(6 * x), g = [6, 3, 2, 1].find((k) => n % k === 0) ?? 1; return g === 6 ? num(n / 6) : `${num(n / g)}/${6 / g}`; };
-      const show = () => { const s = parts().map((m, i) => { const n = Math.round(m); return n ? `${n === 1 ? '' : n}${['1', 'ε', 'V'][i] === '1' && n > 1 ? '·1' : ['1', 'ε', 'V'][i]}` : ''; }).filter(Boolean); return s.join(' ⊕ '); };
+      const show = () => { const s = parts().map((m, i) => { const n = Math.round(m); return n ? `${n === 1 ? '' : n}${['1', 'ε', 'V'][i] === '1' && n > 1 ? '·1' : ['1', 'ε', 'V'][i]}` : ''; }).filter(Boolean); return s.join(' ⊕ ') || 'the representation 0'; };
       function draw() {
         fig.clear(); const w = lines(fig, 310), m = parts(); K.frame([], [-3, -2, -1, 0, 1, 2, 3, 4, 5, 6]); values(K, U, f, [-3, 6], ['the value at e', 'the value at the transpositions', 'the value at the 3-cycles'], (i, x) => { f = f.map((y, j) => (j === i ? x : y)); change(); });
         ['e', '(12)', '(123)'].forEach((s, i) => K.text([i + 1, -3.5], s, { 'font-size': 13 }, 0, 18));
@@ -233,7 +233,7 @@ export const FIGURES = {
       const NAME = { square: 'V ⊗ V', dual: 'V ⊗ V*', wedge: 'Λ^2V' };
       function draw() {
         btn(); fig.clear(); for (const P of [L, R]) { panel(P, 1.35, 1.35); P.path([[-1.35, 0], [1.35, 0]], { stroke: 'var(--line)', 'stroke-width': 1 }); P.path([[0, -1.35], [0, 1.35]], { stroke: 'var(--line)', 'stroke-width': 1 }); P.ring([0, 0], 1); P.text([1, 0], '1', TICK, 9, 15); }
-        /** @type {Map<number, number>} */ const n = new Map(); for (const t of all()) n.set(t, (n.get(t) ?? 0) + 1); for (const [t, m] of n) { R.dot(at(t), 8, 'var(--green)'); if (m > 1) R.text(at(t, 0.76), '×' + m, { fill: 'var(--green)', 'font-weight': 700 }, 0, 5); }
+        /** @type {Map<number, number>} */ const n = new Map(); for (const t of all()) n.set(t, (n.get(t) ?? 0) + 1); for (const [t, m] of n) { R.dot(at(t), 8, 'var(--green)'); if (m > 1) R.text(at(t), '×' + m, { fill: 'var(--green)', 'font-weight': 700 }, -23 * at(t)[0], 5 + 21 * at(t)[1]); }
         move('b', 'the second eigenvalue', b, 'var(--blue)', 10, (t) => { b = t; }); move('a', 'the first eigenvalue', a, 'var(--yellow)', a === b ? 6 : 8, (t) => { a = t; });
         fig.write(145, 284, `trace on V: ${fmt(chi())}`, THICK); fig.write(435, 284, `trace on ${NAME[/** @type {keyof typeof NAME} */ (k)]}: ${fmt(trace())}`, { ...THICK, fill: 'var(--green)' });
       }
@@ -417,15 +417,15 @@ export const FIGURES = {
   // The chain of a highest weight vector.
   chain: {
     height: 260,
-    desc: 'The vectors v, Fv, F²v up to F⁷v in a row with their weights. F leads to the right, E to the left, with a factor that depends on the highest weight λ.',
+    desc: 'The vectors v, Fv, F²v up to F⁵v in a row with their weights. F leads to the right, E to the left, with a factor that depends on the highest weight λ.',
     draw(fig) {
-      const P = fig.plane(290, 85, 1, 230, 78, true), li = fig.control('hw-l', 2), lo = fig.control('hw-l-v'), l = () => +li.value / 2, change = () => { goals.update(); draw(); }, f = (/** @type {number} */ k) => k * (l() - k + 1), stop = () => (Number.isInteger(l()) && l() >= 0 ? l() + 1 : 0), X = (/** @type {number} */ k) => -203 + 58 * k;
+      const P = fig.plane(290, 85, 1, 230, 78, true), li = fig.control('hw-l', 2), lo = fig.control('hw-l-v'), l = () => +li.value / 2, change = () => { goals.update(); draw(); }, f = (/** @type {number} */ k) => k * (l() - k + 1), stop = () => (Number.isInteger(l()) && l() >= 0 ? l() + 1 : 0), X = (/** @type {number} */ k) => -190 + 76 * k;
       li.addEventListener('input', change);
       function draw() {
         fig.clear(); lo.textContent = 'λ = ' + num(l()); panel(P, 230, 78); const s = stop();
-        for (let k = 0; k < 8; k++) {
+        for (let k = 0; k < 6; k++) {
           const off = s && k >= s, c = off ? 'var(--mute)' : 'var(--yellow)'; P.dot([X(k), 0], 7, c); P.text([X(k), 50], num(l() - 2 * k), { 'font-size': 13, 'font-weight': 700, fill: c }, 0, 5); P.text([X(k), -58], k ? (k > 1 ? `F^${k}v` : 'Fv') : 'v', { 'font-size': 13, fill: c }, 0, 5);
-          if (k) { arrow(P, [X(k - 1) + 10, 9], [38, 0], 'var(--blue)', undefined, 1.5); if (f(k)) arrow(P, [X(k) - 10, -9], [-38, 0], 'var(--green)', undefined, 1.5); P.text([X(k) - 29, -28], num(f(k)), { 'font-size': 13, fill: f(k) ? 'var(--green)' : 'var(--pink)', 'font-weight': f(k) ? 400 : 700 }, 0, 5); }
+          if (k) { arrow(P, [X(k - 1) + 10, 9], [56, 0], 'var(--blue)', undefined, 1.5); if (f(k)) arrow(P, [X(k) - 10, -9], [-56, 0], 'var(--green)', undefined, 1.5); P.text([X(k) - 38, -28], num(f(k)), { 'font-size': 13, fill: f(k) ? 'var(--green)' : 'var(--pink)', 'font-weight': f(k) ? 400 : 700 }, 0, 5); }
         }
         fig.write(290, 188, 'blue: F; green: E with its factor'); fig.write(290, 216, s ? `E sends ${s > 1 ? `F^${s}v` : 'Fv'} to 0` : 'E sends no F^kv with k ≥ 1 to 0', { ...THICK, fill: s ? 'var(--pink)' : 'var(--ink)' }); fig.write(290, 242, s ? `with ${s > 1 ? `F^${s}v` : 'Fv'} = 0 we get V_${s - 1}, of dimension ${s}` : 'the chain never ends', THICK);
       }
@@ -444,20 +444,20 @@ export const FIGURES = {
   },
   // Weights of a tensor product.
   weights: {
-    height: 330,
+    height: 370,
     desc: 'Left, the products of the weight vectors of V_m and V_n as a grid, coloured in L-shaped strips. Right, the same weights sorted into rows, one row for each irreducible part.',
     draw(fig) {
-      const L = fig.plane(145, 130, 1, 118, 118, true), R = fig.plane(435, 130, 1, 135, 118, true), mi = fig.control('cg-m', 2), mo = fig.control('cg-m-v'), ni = fig.control('cg-n', 1), no = fig.control('cg-n-v'), m = () => +mi.value, n = () => +ni.value, change = () => { goals.update(); draw(); };
+      const L = fig.plane(150, 150, 1, 140, 140, true), R = fig.plane(440, 150, 1, 125, 140, true), mi = fig.control('cg-m', 2), mo = fig.control('cg-m-v'), ni = fig.control('cg-n', 1), no = fig.control('cg-n-v'), m = () => +mi.value, n = () => +ni.value, change = () => { goals.update(); draw(); };
       for (const el of [mi, ni]) el.addEventListener('input', change);
       function draw() {
-        fig.clear(); mo.textContent = 'm = ' + m(); no.textContent = 'n = ' + n(); panel(L, 118, 118); panel(R, 135, 118); const all = clebsch(m(), n()), X = (/** @type {number} */ i) => -68 + 43 * i, Y = (/** @type {number} */ j) => 68 - 43 * j;
-        for (let i = 0; i <= m(); i++) L.text([X(i), 104], num(m() - 2 * i), TICK, 0, 5); for (let j = 0; j <= n(); j++) L.text([-104, Y(j)], num(n() - 2 * j), TICK, 0, 5);
+        fig.clear(); mo.textContent = 'm = ' + m(); no.textContent = 'n = ' + n(); panel(L, 140, 140); panel(R, 125, 140); const all = clebsch(m(), n()), X = (/** @type {number} */ i) => -76 + 48 * i, Y = (/** @type {number} */ j) => 76 - 48 * j;
+        for (let i = 0; i <= m(); i++) L.text([X(i), 121], num(m() - 2 * i), TICK, 0, 5); for (let j = 0; j <= n(); j++) L.text([-122, Y(j)], num(n() - 2 * j), TICK, 0, 5);
         all.forEach((top, r) => {
           const strip = /** @type {Pt[]} */ ([]); for (let j = 0; j <= n() - r; j++) strip.push([r, j]); for (let i = r + 1; i <= m(); i++) strip.push([i, n() - r]); const c = `var(--${ROW[r]})`;
-          L.path(strip.map(([i, j]) => [X(i), Y(j)]), { stroke: c, 'stroke-width': 3, opacity: 0.6 }); for (const [i, j] of strip) { L.dot([X(i), Y(j)], 11.5, 'var(--panel)', { stroke: c, 'stroke-width': 2 }); L.text([X(i), Y(j)], num(m() + n() - 2 * i - 2 * j), { 'font-size': 13, fill: c }, 0, 5); }
-          const y = 90 - 44 * r; if (top) R.path([[-11 * top, y], [11 * top, y]], { stroke: c, 'stroke-width': 2 }); for (let w = -top; w <= top; w += 2) R.dot([11 * w, y], 5, c); R.text([-119, y], 'V_' + top, { fill: c, 'font-weight': 700, 'font-size': 14 }, 0, 5);
+          L.path(strip.map(([i, j]) => [X(i), Y(j)]), { stroke: c, 'stroke-width': 3, opacity: 0.6 }); for (const [i, j] of strip) { L.dot([X(i), Y(j)], 11.5, 'var(--panel)', { stroke: c, 'stroke-width': 2 }); L.text([X(i), Y(j)], num(m() + n() - 2 * i - 2 * j), { 'font-size': 12, fill: c }, 0, 5); }
+          const y = 104 - 50 * r; if (top) R.path([[-10.5 * top, y], [10.5 * top, y]], { stroke: c, 'stroke-width': 2 }); for (let w = -top; w <= top; w += 2) R.dot([10.5 * w, y], 4, c); R.text([-108, y], 'V_' + top, { fill: c, 'font-weight': 700, 'font-size': 14 }, 0, 5);
         });
-        fig.write(290, 278, `V_${m()} ⊗ V_${n()} = ${all.map((x) => 'V_' + x).join(' ⊕ ')}`, THICK); fig.write(290, 306, `${m() + 1} · ${n() + 1} = ${all.map((x) => x + 1).join(' + ')}`);
+        fig.write(290, 320, `V_${m()} ⊗ V_${n()} = ${all.map((x) => 'V_' + x).join(' ⊕ ')}`, THICK); fig.write(290, 348, `${m() + 1} · ${n() + 1} = ${all.map((x) => x + 1).join(' + ')}`);
       }
       const setup = () => { mi.value = 2; ni.value = 1; }, now = () => `the parts are $${clebsch(m(), n()).map((x) => 'V_' + x).join(',')}$.`;
       const goals = fig.goals({
