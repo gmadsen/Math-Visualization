@@ -6,13 +6,14 @@ This file documents the per-concept schema, the anchor contract that links a con
 
 ## Per-concept schema
 
-Every entry in `concepts/<topic>.json`'s `concepts` array must carry exactly these fields:
+Every entry in `concepts/<topic>.json`'s `concepts` array must carry these fields (`why` is optional):
 
 - **`id`** — unique concept id across the whole notebook, kebab-case (e.g. `sato-tate-measure`). Other concepts' `prereqs` reference this id, possibly across topic files. Duplicates are a hard validation failure.
 - **`title`** — short human-readable title shown in `pathway.html`'s route and in a concept's details there.
 - **`anchor`** — matches an `id="..."` attribute on the corresponding `<section>` of the topic page (its markup lives in `content/<topic>.json`). See "Anchor contract" below.
 - **`prereqs`** — array of concept ids (may reference concepts from other topic files). Drives the `locked → ready → mastered` state machine on `pathway.html`. Cycles are a hard validation failure.
 - **`blurb`** — 1–2 sentence summary, shown in a concept's details on the pathway.
+- **`why`** — optional: `{ "<prereq id>": "<sentence>" }`, for each prereq one sentence (`$…$` maths allowed, at most 200 characters) that says what this concept uses it for. The pathway shows it as "Why this step?" beside the next concept and in both concepts' details. Take it from the section's text: if the section never uses the prereq, that is a finding about the prereq, not a sentence to write. Written so far for the route to `solvability-by-radicals` only. `validate-concepts.mjs` rejects a key that is not a prereq.
 
 JSON Schema lives at `schemas/concept.schema.json` and is enforced by `scripts/validate-schema.mjs`.
 
