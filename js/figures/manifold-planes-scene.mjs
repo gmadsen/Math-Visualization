@@ -93,7 +93,7 @@ export const FIGURES = {
         P.ring([0, 0], 1, { stroke: 'var(--ink)', 'stroke-width': 2.5 });
         if (near(u())) { P.path([[0, 1], z[1] < 0 ? z : [u(), 0]], { stroke: 'var(--blue)', 'stroke-width': 2 }); P.dot([u(), 0], 6, 'var(--blue)'); }
         if (near(v())) { P.path([[0, -1], z[1] > 0 ? z : [v(), 0]], { stroke: 'var(--pink)', 'stroke-width': 2 }); P.dot([v(), 0], 6, 'var(--pink)'); }
-        P.dot([0, 1], 4, 'var(--blue)'); P.dot([0, -1], 4, 'var(--pink)'); P.text([0, 1], 'N', { fill: 'var(--blue)' }, 0, -12); P.text([0, -1], 'S', { fill: 'var(--pink)' }, 0, 22);
+        P.dot([0, 1], 4, 'var(--blue)'); P.dot([0, -1], 4, 'var(--pink)'); P.text([0, 1], 'N', { fill: 'var(--blue)' }, 0, -12); P.text([0, -1], 'S', { fill: 'var(--pink)' }, 0, 28);
         P.drag('p', 'the point on the circle', z, { ok: () => true, step: 0.05, by: (/** @type {Pt} */ d) => US[(i + (d[0] + d[1] > 0 ? 1 : 11)) % 12], say: () => `u = ${near(u()) ? frac(u()) : 'none'}, v = ${near(v()) ? frac(v()) : 'none'}` }, (/** @type {any} */ w) => go(Array.isArray(w) ? nearest(US.map(onCircle), /** @type {Pt} */ (w)) : US.indexOf(w)));
         const w = lines(fig, 350); w(64, 'blue: the line from N', ink('blue')); w(88, near(u()) ? 'coordinate u = ' + frac(u()) : 'N itself has no u', BOLD); w(136, 'pink: the line from S', ink('pink')); w(160, near(v()) ? 'coordinate v = ' + frac(v()) : 'S itself has no v', BOLD);
         w(208, near(u()) && near(v()) ? `u · v = ${u() < 0 ? `(${frac(u())}) · (${frac(v())})` : `${frac(u())} · ${frac(v())}`} = 1` : 'only one chart sees this point');
@@ -182,15 +182,15 @@ export const FIGURES = {
     height: 330,
     desc: 'Left, a point and a vector in the plane. Right, the same point and vector in the chart of polar coordinates.',
     draw(fig) {
-      const P = fig.plane(150, 130, 38, 3), Q = chart(fig, 430, 130, 250, 228, [0, 3.6], [-4.2, 4.2]); /** @type {Pt} */ let p = [1, 1]; /** @type {Pt} */ let v = [-1, 0];
+      const P = fig.plane(150, 130, 35, 3.3), Q = chart(fig, 430, 130, 250, 228, [0, 4.5], [-4.2, 4.2]); /** @type {Pt} */ let p = [1, 1]; /** @type {Pt} */ let v = [-1, 0];
       const free = (/** @type {Pt} */ z) => Math.max(Math.abs(z[0]), Math.abs(z[1])) <= 2 && !(z[1] === 0 && z[0] <= 0), w = () => polar(p, v), c = (/** @type {number} */ x) => num(x, 2);
       function draw() {
         fig.clear(); const q = /** @type {Pt} */ ([abs(p), Math.atan2(p[1], p[0])]);
-        P.path([[0, 0], [-3, 0]], { stroke: 'var(--inset)', 'stroke-width': 4 }); P.path([[0, 0], [-3, 0]], { stroke: 'var(--mute)', 'stroke-width': 1.5, 'stroke-dasharray': '4 4' });
+        P.path([[0, 0], [-3.3, 0]], { stroke: 'var(--inset)', 'stroke-width': 4 }); P.path([[0, 0], [-3.3, 0]], { stroke: 'var(--mute)', 'stroke-width': 1.5, 'stroke-dasharray': '4 4' });
         P.ring([0, 0], q[0], { stroke: 'var(--violet)', 'stroke-width': 1, 'stroke-dasharray': '3 4' }); P.path([[0, 0], [p[0] * 1.2 , p[1] * 1.2]], { stroke: 'var(--violet)', 'stroke-width': 1, 'stroke-dasharray': '3 4' });
-        Q.frame([1, 2, 3], [-2, -1, 0, 1, 2]); for (const [y, s] of /** @type {[number, string][]} */ ([[Math.PI, 'π'], [-Math.PI, '−π']])) Q.text([3.6, y], s, { fill: 'var(--mute)', 'font-size': 13 }, -14, -6); for (const x of [1, 2, 3]) Q.text([x, -4.2], num(x), { fill: 'var(--mute)', 'font-size': 13 }, 0, 17);
-        Q.line([[0, Math.PI], [3.6, Math.PI]], { stroke: 'var(--mute)', 'stroke-width': 1.5, 'stroke-dasharray': '4 4' }); Q.line([[0, -Math.PI], [3.6, -Math.PI]], { stroke: 'var(--mute)', 'stroke-width': 1.5, 'stroke-dasharray': '4 4' });
-        P.text([3, 0], 'x', { fill: 'var(--mute)' }, -10, -7); P.text([0, 3], 'y', { fill: 'var(--mute)' }, 11, 16); Q.text([3.6, 0], 'r', { fill: 'var(--mute)' }, -9, -7); Q.text([0, 4.2], 'θ', { fill: 'var(--mute)' }, 14, 13);
+        Q.frame([1, 2, 3, 4], [-2, -1, 0, 1, 2]); for (const [y, s] of /** @type {[number, string][]} */ ([[Math.PI, 'π'], [-Math.PI, '−π']])) Q.text([4.5, y], s, { fill: 'var(--mute)', 'font-size': 13 }, -14, -6); for (const x of [1, 2, 3, 4]) Q.text([x, -4.2], num(x), { fill: 'var(--mute)', 'font-size': 13 }, 0, 17);
+        Q.line([[0, Math.PI], [4.5, Math.PI]], { stroke: 'var(--mute)', 'stroke-width': 1.5, 'stroke-dasharray': '4 4' }); Q.line([[0, -Math.PI], [4.5, -Math.PI]], { stroke: 'var(--mute)', 'stroke-width': 1.5, 'stroke-dasharray': '4 4' });
+        P.text([3.3, 0], 'x', { fill: 'var(--mute)' }, -10, -7); P.text([0, 3.3], 'y', { fill: 'var(--mute)' }, 11, 16); Q.text([4.5, 0], 'r', { fill: 'var(--mute)' }, -9, 17); Q.text([0, 4.2], 'θ', { fill: 'var(--mute)' }, 14, 13);
         arrow(P, p, v, 'var(--green)'); const W = w(), end = Q.at(add(q, W)), start = Q.at(q); arrow(Q.plane, start, sub(end, start), 'var(--green)'); Q.dot(q, 5, 'var(--yellow)');
         P.drag('p', 'the point p', p, { ok: free, step: 1, say: pair }, (/** @type {Pt} */ z) => { p = z; goals.update(); draw(); });
         P.drag('v', 'the tip of the vector', add(p, v), { ok: (/** @type {Pt} */ z) => { const d = sub(z, p); return Math.max(Math.abs(d[0]), Math.abs(d[1])) <= 1; }, step: 1, color: 'var(--green)', r: 7, say: () => 'vector ' + pair(v) }, (/** @type {Pt} */ z) => { v = sub(z, p); goals.update(); draw(); });
@@ -370,7 +370,7 @@ export const FIGURES = {
       for (const i of [inx, inw]) i.addEventListener('input', () => { read(); goals.update(); draw(); });
       const sum = (/** @type {number} */ s) => bumps(s, w).reduce((a, b) => a + b, 0), rho = (/** @type {number} */ s, /** @type {number} */ k) => (sum(s) ? bumps(s, w)[k] / sum(s) : NaN), covers = () => w > 1;
       function draw() {
-        read(); fig.clear(); ox.textContent = 'x = ' + num(x); ow.textContent = 'w = ' + num(w); A.frame([1, 2, 3, 4, 5], [0, 1]); B.frame([1, 2, 3, 4, 5], [0, 1]);
+        read(); fig.clear(); ox.textContent = 'x = ' + num(x); ow.textContent = 'w = ' + num(w); A.frame([1, 2, 3, 4, 5], [0, 1]); B.frame([1, 2, 3, 4, 5], [0]); B.line([[0, 1], [6, 1]], { stroke: 'var(--line)', 'stroke-width': 0.7 }); B.text([6, 1], '1', { fill: 'var(--mute)', 'font-size': 13 }, -8, -6);
         for (const s of [0, 1, 2, 3, 4, 5, 6]) B.text([s, -0.1], num(s), { fill: 'var(--mute)', 'font-size': 13 }, 0, 17);
         HUE.forEach((h, k) => {
           A.graph((s) => bumps(s, w)[k], { stroke: h, 'stroke-width': 2.5 });
@@ -410,7 +410,7 @@ export const FIGURES = {
         arrow(P, [-2, -0.7], [0, 1.4], 'var(--violet)'); arrow(P, [2, -0.7 * m], [0, 1.4 * m], 'var(--violet)');
         arrow(P, [0, 0], [0.38, 0], 'var(--mute)', undefined, 2); arrow(P, [0, 0], [0, 0.45], 'var(--mute)', undefined, 2);
         arrow(P, [x, 0], [0.38, 0], 'var(--blue)'); arrow(P, [x, 0], [0, 0.45 * flip()], 'var(--pink)'); P.dot([x, 0], 7, 'var(--yellow)');
-        fig.write(290, 210, 'grey: the pair at the start'); fig.write(290, 240, !back() ? 'the pair is on its way' : flip() > 0 ? 'back at the start: the same pair' : 'back at the start: the pink arrow is turned round', { 'font-weight': 700 });
+        fig.write(290, 210, 'grey: the pair at the start'); fig.write(290, 240, !back() ? 'the pair is on its way' : flip() > 0 ? 'back: the same pair as at the start' : 'back: the pink arrow is turned round', { 'font-weight': 700 });
       }
       const setup = (/** @type {string} */ k) => () => { kind = k; inp.value = 0; s = 0; };
       const goals = fig.goals({
