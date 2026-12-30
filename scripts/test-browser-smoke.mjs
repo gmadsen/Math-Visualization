@@ -149,6 +149,21 @@ const PAGES = [
     ],
   },
   {
+    // Geometry. Plane and chart figures of js/figures/form-planes.mjs: dragged points, tapped triangles and squares, buttons.
+    page: 'differential-forms.html',
+    interact: [
+      { widget: 'w-path', drag: '#w-path-board [data-key="c0"]', by: [50, 50] },
+      { widget: 'w-covector', drag: '#w-covector-board [data-key="v"]', by: [-60, 60] },
+      { widget: 'w-shadows', keys: '#w-shadows-board [data-key="wy"]', press: ['ArrowDown'], verify: goalState('open') },
+      { widget: 'w-square', range: '#sq-h' },
+      { widget: 'w-clock', keys: '#w-clock-board [data-key="h"]', press: ['ArrowUp'], verify: goalState('open') },
+      { widget: 'w-triangles', click: '#w-triangles-board [data-key="t1"]', verify: goalState('open') },
+      { widget: 'w-cells', click: '#w-cells-board [data-key="0,0.5"]', verify: goalState('open') },
+      { widget: 'w-stairs', click: '#st-d [data-v="1"]', verify: goalState('open') },
+      { widget: 'w-holes', range: '#ho-a' },
+    ],
+  },
+  {
     // Geometry. Plane and chart figures of js/figures/manifold-planes.mjs: points on curves, sliders, buttons.
     page: 'smooth-manifolds.html',
     interact: [

@@ -374,7 +374,6 @@ const BOOT_ONLY = [
   'functional-equation-mirror',
   'grid-world-mdp',
   'knot-crossing-toggle',
-  'linear-transform-2d',
   'osculating-circle-2d',
   'q-learning-grid-world',
   'sampling-box',
