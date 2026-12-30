@@ -166,22 +166,27 @@
       "questions": [
         {
           "type": "matching",
-          "q": "Match each gadget on the left with the gadget on the right that it equals (for $X$ smooth proper over $\\mathbb{C}$, by $E_1$-degeneration of the Hodge spectral sequence).",
+          "q": "Let $X$ be smooth and proper over $\\mathbb{C}$, so that the Hodge spectral sequence degenerates at $E_1$, and let $0 < p < n$. Match each piece of the Hodge filtration on $H^n_{dR}(X)$ with what it is isomorphic to.",
           "left": [
-            "$\\mathrm{gr}^p_F H^n_{dR}(X)$",
-            "$F^p H^n_{dR}(X) / F^{p+1} H^n_{dR}(X)$",
-            "$H^q(X, \\Omega^p_X)$",
-            "$H^{p, q}(X)$"
+            "$F^0 H^n_{dR}(X)$",
+            "$F^n H^n_{dR}(X)$",
+            "$F^{n+1} H^n_{dR}(X)$",
+            "$\\mathrm{gr}^p_F H^n_{dR}(X)$"
           ],
           "right": [
             "$H^{n-p}(X, \\Omega^p_X)$",
-            "$E_\\infty^{p, n-p}$",
-            "$h^{p, q}$ in dimension",
-            "$\\dim H^q(X, \\Omega^p_X)$ in dimension"
+            "$H^n_{dR}(X)$",
+            "$H^0(X, \\Omega^n_X)$",
+            "$0$"
           ],
-          "answer": [0, 0, 1, 2],
-          "explain": "By definition, $\\mathrm{gr}^p_F H^n = F^p / F^{p+1}$ (so the first two entries match the same right entry — but the question is structural: <em>both</em> equal $H^{n-p}(X, \\Omega^p)$ once you accept $E_1$-degeneration). $H^q(X, \\Omega^p) = H^{p, q}$ by the Dolbeault-style notation, with dimension $h^{p, q}$. Note: a clean Matching uses each right entry once — the intent here is the chain $\\mathrm{gr}^p_F = E_\\infty^{p, n-p} = E_1^{p, n-p} = H^{n-p}(X, \\Omega^p) = H^{p, n-p}$.",
-          "hint": "$E_1$-degeneration says $E_\\infty = E_1$, and the associated graded of the Hodge filtration on $H^n_{dR}$ is exactly $\\bigoplus_p E_\\infty^{p, n-p}$."
+          "answer": [
+            3,
+            0,
+            1,
+            2
+          ],
+          "hint": "$E_1$-degeneration gives $F^p/F^{p+1} \\cong H^{n-p}(X, \\Omega^p_X)$ for every $p$. Which steps of the filtration are the first and the last?",
+          "explain": "The filtration decreases from $F^0 H^n = H^n_{dR}(X)$ to $F^{n+1} H^n = 0$. Its graded pieces are $\\mathrm{gr}^p_F H^n = F^p/F^{p+1} = E_\\infty^{p,n-p}$, and degeneration says $E_\\infty^{p,n-p} = E_1^{p,n-p} = H^{n-p}(X, \\Omega^p_X)$. For $p=n$ this gives $F^n H^n = F^n/F^{n+1} \\cong H^0(X, \\Omega^n_X)$, the global holomorphic $n$-forms."
         },
         {
           "type": "mcq",

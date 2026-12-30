@@ -204,7 +204,7 @@
             "Bounded-perturbation semigroup $T(t)=e^{tA}$, $A\\in B(X)$"
           ],
           "right": [
-            "Defined for all $t\\in\\mathbb{R}$; uniformly bounded; norm-continuous in $t$.",
+            "Defined for all $t\\in\\mathbb{R}$; continuous in $t$ in the operator norm.",
             "Defined for all $t\\in\\mathbb{R}$; isometric on the energy norm; finite speed of propagation, no smoothing.",
             "Defined for all $t\\in\\mathbb{R}$; unitary on $L^2$; no smoothing — singularities disperse but persist.",
             "Defined only for $t\\ge 0$; analytic on a sector; instantly smoothing — $T(t)L^2\\subset C^\\infty$ for $t>0$."
@@ -242,7 +242,7 @@
           "left": [
             "Heat equation $u_t = \\Delta u$ on $\\mathbb{R}^n$",
             "Wave equation $u_{tt} = \\Delta u$ on $\\mathbb{R}^n$",
-            "Free Schrödinger $i u_t = -\\Delta u$ on $\\mathbb{R}^n$",
+            "Free Schrödinger $i u_t = \\Delta u$ on $\\mathbb{R}^n$",
             "Advection-diffusion $u_t = \\Delta u - b\\cdot\\nabla u$"
           ],
           "right": [
@@ -252,10 +252,10 @@
             "$X = L^2$, $A = \\Delta$ with $D(A)=H^2$"
           ],
           "answer": [
-            3,
-            0,
             1,
-            2
+            2,
+            3,
+            0
           ],
           "hint": "First sort by structural transformation: which PDE is second-order in $t$ and therefore needs a doubled state space? The remaining three keep $X=L^2$ but differ in how $A$ relates to $\\Delta$ — by a constant, a drift, or an imaginary unit.",
           "explain": "(0)→3: heat — straightforward $A=\\Delta$. (1)→0: wave is second-order in $t$; standard trick is the doubled state $(u,u_t)$ on $H^1\\times L^2$ with the matrix generator. (2)→1: Schrödinger has $A=-i\\Delta$ (skew-symmetric, generates a unitary group). (3)→2: advection-diffusion adds a first-order drift, generator is still 2nd-order elliptic when $b$ is bounded. The choice of $X$ encodes the natural energy/conservation law."
