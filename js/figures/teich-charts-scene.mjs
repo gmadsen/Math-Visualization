@@ -60,12 +60,12 @@ export const crossing = (l, t) => 2 * Math.acosh(Math.cosh(t / 2) / Math.tanh(l 
 
 /** @type {Record<Mode, import('./chart-scene.mjs').ChartSpec[]>} */
 export const CHARTS = {
-  torus: [{ x: [-1.5, 1.5], y: [0, 3], square: true, title: 'the point τ', every: { x: 0.5, y: 0.5 } }, { x: [-2.5, 2.5], y: [-2.5, 2.5], square: true, title: 'the lattice, area 1', every: { x: 1, y: 1 } }],
+  torus: [{ x: [-1.5, 1.5], y: [0, 3], square: true, title: 'the point τ', every: { x: 0.5, y: 0.5 } }, { x: [-2.5, 2.5], y: [-2.5, 2.5], square: true, title: 'area 1; green: the shortest vector', every: { x: 1, y: 1 } }],
   stretch: [{ x: [-1.5, 1.5], y: [0, 3], square: true, title: 'the point τ', every: { x: 0.5, y: 0.5 } }, { x: [-3.4, 3.4], y: [-3.4, 3.4], square: true, title: 'a circle and its image', every: { x: 1, y: 1 } }],
   twist: [{ x: [-4, 4], y: [0, 8], title: 'shift t across, length up', every: { x: 1, y: 1 } }],
 };
-/** The size the build draws each mode at. @returns {[number, number]} */
-export const sizeOf = () => [640, 360];
+/** The size the build draws each mode at. @param {Mode} mode @returns {[number, number]} */
+export const sizeOf = (mode) => [640, mode === 'twist' ? 360 : 320];
 /** @type {Record<Mode, import('./chart-scene.mjs').FigureMark[]>} */
 export const MARKS = {
   torus: [{ id: 'tau', name: 'τ', chart: 0 }, { id: 'n-r', chart: 0, bare: true }],
@@ -214,7 +214,7 @@ export function scene(mode, s, w, h, { measure } = {}) {
     curve('g', 0, [[-4, s.l], [4, s.l]], 'stroke:var(--pink);stroke-width:2.2');
     curve('d', 0, across.map((t) => [t, crossing(s.l, t)]), 'stroke:var(--blue);stroke-width:2.8');
     curve('e', 0, across.map((t) => [t, crossing(s.l, t + s.l)]), 'stroke:var(--green);stroke-width:2.2;stroke-dasharray:6 4');
-    curve('at', 0, [[s.t, 0], [s.t, 8]], 'stroke:var(--mute);stroke-width:1;stroke-dasharray:2 4', false);
+    curve('at', 0, [[s.t, 0], [s.t, 6.9]], 'stroke:var(--mute);stroke-width:1;stroke-dasharray:2 4', false);
     [['g', 'γ', 'pink'], ['d', 'δ', 'blue'], ['e', "δ'", 'green']].forEach(([id, name, hue], i) => {
       curve(`k-${id}`, 0, [[-1.1 + 0.9 * i, 7.5], [-0.8 + 0.9 * i, 7.5]], `stroke:var(--${hue});stroke-width:2.5${id === 'e' ? ';stroke-dasharray:6 4' : ''}`, false);
       mark(`n-${id}`, name, hue, 0, [[-0.78 + 0.9 * i, 7.5]], 'right');

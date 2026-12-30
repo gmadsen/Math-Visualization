@@ -54,7 +54,7 @@ test('each possible goal is met by some state, no impossible one is, and none at
 });
 
 test('readouts are short, points land where their pixels say, labels stay in the frame and apart', () => {
-  for (const mode of MODES) for (const [w, h] of [sizeOf(), [320, 512]]) {
+  for (const mode of MODES) for (const [w, h] of [sizeOf(mode), [320, 512]]) {
     let bad = 0, all = 0;
     for (const s of states(mode, true)) {
       const t = readoutTeX(mode, s), sc = scene(mode, s, w, h);

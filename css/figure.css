@@ -212,6 +212,7 @@
 /* The charts of the transcendence, queueing, extreme value, approximation and Teichmüller theory pages (js/figures/transcendence-charts.mjs, queue-curves.mjs, extreme-curves.mjs, approx-curves.mjs, teich-charts.mjs). */
 .widget:is([data-figure="transcendence-charts"], [data-figure="queue-curves"], [data-figure="extreme-curves"], [data-figure="approx-curves"], [data-figure="teich-charts"]) .mv-board { max-width: 640px; aspect-ratio: 640 / 360; }
 .widget:is([data-figure="transcendence-charts"], [data-figure="queue-curves"], [data-figure="extreme-curves"], [data-figure="approx-curves"], [data-figure="teich-charts"])[data-figure-state="live"] .mv-board { cursor: default !important; }
+.widget[data-figure="teich-charts"]:not([data-mode="twist"]) .mv-board { aspect-ratio: 640 / 320; }
 @media (max-width: 560px) {
   .widget:is([data-figure="transcendence-charts"], [data-figure="queue-curves"], [data-figure="extreme-curves"], [data-figure="approx-curves"], [data-figure="teich-charts"])[data-figure-state="live"] .mv-board { aspect-ratio: 100 / 80; }
   .widget[data-figure="teich-charts"]:not([data-mode="twist"])[data-figure-state="live"] .mv-board { aspect-ratio: 100 / 192; }
