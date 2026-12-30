@@ -122,6 +122,10 @@
   .widget[data-figure="feedback-loop"][data-figure-state="live"]:not([data-mode="plan"], [data-mode="reach"]) .mv-board { aspect-ratio: 100 / 208; }
 }
 
+/* Powers and their squares (js/figures/power-tails.mjs): one chart, set by buttons. */
+.widget[data-figure="power-tails"] .mv-board { aspect-ratio: 640 / 300; }
+.widget[data-figure="power-tails"][data-figure-state="live"] .mv-board { cursor: default !important; touch-action: auto !important; }
+
 /* The percolation page: charts (js/figures/percolation-curves.mjs) and grids of
    links in plain SVG (js/figures/percolation-grid.mjs). A link is a button with a
    wide invisible pad; hover and focus show it. */
@@ -180,7 +184,7 @@
   .widget[data-figure="fluid-charts"]:not([data-mode="loop"], [data-mode="pair"])[data-figure-state="live"] .mv-board { aspect-ratio: 100 / 80; }
 }
 /* The proof theory page: boards of cells (js/figures/proof-cells.mjs). */
-.widget[data-figure="proof-cells"][data-mode="prove"] .mv-table-board { max-width: 720px; }
+.widget[data-figure="proof-cells"][data-mode="prove"] .mv-table-board { max-width: 450px; }
 /* The transcendence page's charts (js/figures/transcendence-charts.mjs). */
 .widget[data-figure="transcendence-charts"] .mv-board { max-width: 640px; aspect-ratio: 640 / 360; }
 .widget[data-figure="transcendence-charts"][data-figure-state="live"] .mv-board { cursor: default !important; }

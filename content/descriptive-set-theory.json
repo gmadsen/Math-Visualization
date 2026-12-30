@@ -1,14 +1,22 @@
 {
   "topic": "descriptive-set-theory",
   "title": "Descriptive Set Theory",
-  "hero": "<section class=\"hero\">\n  <h1>Sets that we can describe, and how they behave</h1>\n  <p class=\"sub\">A set of real numbers can be very strange. But the sets that we can build step by step are not. This page builds sets from countable operations, measures how complicated they are, plays infinite games with them, and finds the point where the usual axioms of mathematics no longer answer.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Sets that we can describe, and how they behave</h1>\n  <p class=\"sub\">A set of <a href=\"./real-analysis.html#real-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"real-numbers\" data-blurb=\"The complete ordered field: least-upper-bound property, sequences and Cauchy completeness, and why Q isn&#39;t enough.\">real numbers</a> can be very strange. But the sets that we can build step by step are not. This page builds sets from countable operations, measures how complicated they are, plays infinite games with them, and finds the point where the usual axioms of mathematics no longer answer.</p>\n</section>",
   "sections": [
     {
       "id": "sequences",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"sequences\">\n<h2>1. Points that are sequences</h2>\n<p>With the axiom of choice one can prove that very strange sets of real numbers exist: sets without a length, for example. Nobody has ever described one by a formula in the usual way. Are the sets that we can describe better behaved? This is the question of descriptive set theory.</p>\n<p>It is easier to work with sequences than with real numbers. Let $X$ be the set of all infinite sequences $x=x_0x_1x_2\\dots$ of $0$s and $1$s. It is called <strong>Cantor space</strong>. If all natural numbers are allowed as entries, we get <strong>Baire space</strong>. It is the same as the space of irrational numbers, by <a href=\"./continued-fractions.html#convergents\">continued fractions</a>.</p>\n<p>We never see a whole sequence. We see a finite beginning $s$, for example $s=011$. All sequences that begin with $s$ form a <strong>cylinder</strong> $[s]$. The cylinders play the role of small intervals.</p>\n<ul>\n<li>A set is <strong>open</strong> if it is a union of cylinders. If $x$ is in it, we find out after finitely many digits. \"There is a $1$ in $x$\" is of this kind.</li>\n<li>A set is <strong>closed</strong> if its complement is open. If $x$ is <em>not</em> in it, we find out after finitely many digits. \"All digits are $1$\" is of this kind.</li>\n<li>A set is <strong>clopen</strong> if it is both. In Cantor space this means that a fixed number of digits decides, as in \"$x_3=1$\".</li>\n</ul>\n<h3>Closed sets are trees</h3>\n<p>Take a closed set $F$ and write down all finite beginnings of its elements. If $s$ is in the list, all beginnings of $s$ are too. So the list is a <strong>tree</strong>. And $F$ is the set of all infinite branches of this tree: if every beginning of $x$ occurs in $F$, then we never find a reason why $x$ should not be in $F$, and since $F$ is closed, it is.</p>\n<p>So a closed set, which may have uncountably many points, is described by a countable object. We will do the same for much more complicated sets.</p>\n"
+          "html": "<section id=\"sequences\">\n<h2>1. Points that are sequences</h2>\n<p>With <a href=\"./zfc-and-ordinals.html#choice\" data-auto-inline-link=\"1\" data-concept-id=\"axiom-of-choice\" data-blurb=\"AC, Zorn&#39;s lemma, and the well-ordering theorem are equivalent over ZF. Tychonoff&#39;s product theorem, existence of a Hamel basis for $\\mathbb R/\\mathbb Q$, and a non-measurable set all need it.\">the axiom of choice</a> one can prove that very strange sets of real numbers exist: sets without a length, for example. Nobody has ever described one by a formula in the usual way. Are the sets that we can describe better behaved? This is the question of descriptive set theory.</p>\n<p>It is easier to work with sequences than with real numbers. Let $X$ be the set of all infinite sequences $x=x_0x_1x_2\\dots$ of $0$s and $1$s. It is called <strong>Cantor space</strong>. If all natural numbers are allowed as entries, we get <strong>Baire space</strong>. It is the same as the space of irrational numbers, by <a href=\"./continued-fractions.html#convergents\">continued fractions</a>.</p>\n<p>We never see a whole sequence. We see a finite beginning $s$, for example $s=011$. All sequences that begin with $s$ form a <strong>cylinder</strong> $[s]$. The cylinders play the role of small intervals.</p>\n<ul>\n<li>A set is <strong>open</strong> if it is a union of cylinders. If $x$ is in it, we find out after finitely many digits. \"There is a $1$ in $x$\" is of this kind.</li>\n<li>A set is <strong>closed</strong> if its complement is open. If $x$ is <em>not</em> in it, we find out after finitely many digits. \"All digits are $1$\" is of this kind.</li>\n<li>A set is <strong>clopen</strong> if it is both. In Cantor space this means that a fixed number of digits decides, as in \"$x_3=1$\".</li>\n</ul>\n<h3>Closed sets are trees</h3>\n<p>Take a closed set $F$ and write down all finite beginnings of its elements. If $s$ is in the list, all beginnings of $s$ are too. So the list is a <strong>tree</strong>. And $F$ is the set of all infinite branches of this tree: if every beginning of $x$ occurs in $F$, then we never find a reason why $x$ should not be in $F$, and since $F$ is closed, it is.</p>\n<p>So a closed set, which may have uncountably many points, is described by a countable object. We will do the same for much more complicated sets.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./naive-set-theory.html#countable\">Countability</a></li>\n    <li><a href=\"./point-set-topology.html#open\">Topological spaces</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./descriptive-set-theory.html#derivative\">Descriptive Set Theory</a> · Cantor–Bendixson theorem</div>\n    <div><a href=\"./descriptive-set-theory.html#borel\">Descriptive Set Theory</a> · Codes for Borel sets</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "quiz",
@@ -41,6 +49,14 @@
         {
           "type": "raw",
           "html": "<p>In general the nodes of a code have infinitely many branches below them, but each single path down ends at a leaf after finitely many steps. A code is a countable object, and so it can itself be written as one sequence of $0$s and $1$s. We will need this.</p>\n<p>Nearly all sets that occur in analysis are Borel: the points where a function is continuous (a $G_\\delta$ set), the points where a sequence of continuous functions converges, the numbers in which all digits occur equally often in the limit. The Borel sets are the smallest <a href=\"./measure-theory.html#sigma\">$\\sigma$-algebra</a> that contains the open sets.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./measure-theory.html#sigma\">σ-algebras and measures</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./descriptive-set-theory.html#category\">Descriptive Set Theory</a> · Baire property of Borel sets</div>\n    <div><a href=\"./descriptive-set-theory.html#equivalence\">Descriptive Set Theory</a> · Borel equivalence relations</div>\n    <div><a href=\"./descriptive-set-theory.html#hierarchy\">Descriptive Set Theory</a> · Borel hierarchy</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "quiz",
@@ -146,6 +162,14 @@
           "html": "<div class=\"note\"><strong>The hierarchy theorem</strong> (Lebesgue, 1905). For each countable ordinal $\\alpha\\ge1$ there is a $\\mathbf\\Pi_\\alpha$ set of sequences that is not $\\mathbf\\Sigma_\\alpha$.</div>\n<p>Codes also tell us how many Borel sets there are. There are only as many as there are sequences. But by Cantor there are more sets of sequences than sequences. So most sets are not Borel.</p>\n"
         },
         {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./zfc-and-ordinals.html#ordinals\">Von Neumann ordinals</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./descriptive-set-theory.html#analytic\">Descriptive Set Theory</a> · Suslin's analytic sets</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
           "type": "quiz",
           "concept": "ds-hierarchy",
           "html": "<div class=\"quiz\" data-concept=\"ds-hierarchy\"></div>"
@@ -178,6 +202,10 @@
           "html": "<p>One can also put sets that need $1,2,3,\\dots$ steps next to each other, with smaller and smaller size, and a limit point at the end. After all finite steps this last point is still there. So we need a step number $\\omega$, and then $\\omega+1$. Cantor invented the <a href=\"./zfc-and-ordinals.html#ordinals\">ordinals</a> when he studied such sets.</p>\n<p>When does it stop? There are only countably many intervals with rational ends. Each point that we take away has such an interval for itself at this moment, and later no other point can use the same one. So we take away only countably many points altogether, and after countably many steps nothing changes any more.</p>\n<div class=\"note\"><strong>Cantor–Bendixson theorem</strong> (1883). Each closed set of real numbers is the union of a countable set and a closed set $P$ without isolated points.</div>\n<p>If $P$ is empty, the set was countable. If not, take a point of $P$. It is not isolated, so there is a second one. Choose two small intervals around them that do not meet. In each of them find two points of $P$ again, and so on. This gives a tree that branches in two at every level. Each infinite branch leads to a point of $P$, and different branches lead to different points. So $P$ contains a copy of Cantor space, and it has as many points as the real line.</p>\n<p>So a closed set is countable or as large as the line. A counterexample to the <a href=\"./zfc-and-ordinals.html#ch\">continuum hypothesis</a> cannot be closed.</p>\n"
         },
         {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./zfc-and-ordinals.html#ordinals\">Von Neumann ordinals</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
           "type": "quiz",
           "concept": "ds-derivative",
           "html": "<div class=\"quiz\" data-concept=\"ds-derivative\"></div>"
@@ -194,6 +222,14 @@
         {
           "type": "raw",
           "html": "<section id=\"category\">\n<h2>5. Why a set is not F-sigma</h2>\n<p>In section 2 we had the set $S$ of sequences with infinitely many $1$s. It is $G_\\delta$. One goal asked for another form of the same set, with a union outside, and it could not be reached. Now we show that no such form exists, whatever closed sets are used.</p>\n<p>We need a notion of a small set. A set is <strong>nowhere dense</strong> if every cylinder contains a smaller cylinder that does not meet it. A countable union of nowhere dense sets is called <strong>meager</strong>. The <a href=\"./real-analysis.html#metric-completeness-baire\">Baire category theorem</a> says that Cantor space is not meager.</p>\n<div class=\"note\"><strong>Claim.</strong> $S$ is not $F_\\sigma$.</div>\n<p>Suppose $S=F_0\\cup F_1\\cup\\dots$ with closed sets $F_i$. Each cylinder $[s]$ contains the sequence $s000\\dots$, which has only finitely many $1$s and is not in $F_i$. Since $F_i$ is closed, a whole cylinder around this sequence does not meet $F_i$. So $F_i$ is nowhere dense, and $S$ is meager.</p>\n<p>The complement of $S$ contains the sequences with finitely many $1$s. There are only countably many of them, and a single point is nowhere dense. So the complement is meager too. Then the whole space is meager, against Baire's theorem. $\\ \\blacksquare$</p>\n<p>In the same way one sees that the rational numbers are not a $G_\\delta$ set. So there is no function on the real line that is continuous exactly at the rational points.</p>\n<h3>Borel sets are well behaved</h3>\n<p>Each Borel set $B$ is almost open: there is an open set $U$ such that $B$ and $U$ differ only in a meager set. This is called the <strong>Baire property</strong>. Open sets have it. And if countably many sets have it, so does their union, and so do their complements. In the same way one shows that each Borel set is <a href=\"./measure-theory.html#lebesgue\">Lebesgue measurable</a>. So the strange sets of section 1 are not Borel.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./real-analysis.html#metric-completeness-baire\">Metric completeness & Baire category</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./descriptive-set-theory.html#games\">Descriptive Set Theory</a> · Determinacy of infinite games</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "quiz",
@@ -220,6 +256,10 @@
         },
         {
           "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./descriptive-set-theory.html#projective\">Descriptive Set Theory</a> · Projective sets</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
           "html": "</section>"
         }
       ]
@@ -243,12 +283,16 @@
         },
         {
           "type": "raw",
-          "html": "<p>For a game with infinitely many moves there is no last move from which we could go back. The question becomes difficult, and it depends on the set $A$. The game is called <strong>determined</strong> if one of the players has a winning strategy.</p>\n<div class=\"note\"><strong>Gale and Stewart</strong> (1953). If $A$ is open or closed, the game is determined.</div>\n<p>Let $A$ be open, and suppose player I has no winning strategy. Then player II plays like this: never go to a position from which player I has a winning strategy. This is always possible. If every answer of player II led to such a position, player I would have had a winning strategy already before. Can player I still win against this? If the sequence is in the open set $A$, some finite beginning proves it. At that position player I has won for certain, so he has a winning strategy there. But player II never came to such a position. $\\ \\blacksquare$</p>\n<p>In 1975 Martin proved the same for <strong>all Borel sets</strong>. The proof is of an unusual kind. Friedman had shown before that it cannot be done without very large sets: one has to form the set of all subsets again and again, more often than any given countable number of times, although the theorem speaks only about sequences.</p>\n<p>And for all sets? With the axiom of choice one can build a set $A$ for which nobody has a winning strategy. There are as many strategies as sequences, and one goes through them one after another and spoils each.</p>\n<h3>What a game can prove</h3>\n<p>Change the rules a little. In each move player I writes a finite block of digits, and player II only a single digit. If player I has a winning strategy for $A$, then the different answers of player II give a tree that branches again and again, and all its branches are in $A$. So $A$ contains a copy of Cantor space. If player II has one, then $A$ is countable (Davis, 1964). So if the game for $A$ is determined, $A$ cannot have a size in between.</p>\n"
+          "html": "<p>For a game with infinitely many moves there is no last move from which we could go back. The question becomes difficult, and it depends on the set $A$. The game is called <strong>determined</strong> if one of the players has a winning strategy.</p>\n<div class=\"note\"><strong>Gale and Stewart</strong> (1953). If $A$ is open or closed, the game is determined.</div>\n<p>Let $A$ be open, and suppose player I has no winning strategy. Then player II plays like this: never go to a position from which player I has a winning strategy. This is always possible. If every answer of player II led to such a position, player I would have had a winning strategy already before. Can player I still win against this? If the sequence is in the open set $A$, some finite beginning proves it. At that position player I has won for certain, so he has a winning strategy there. But player II never came to such a position. $\\ \\blacksquare$</p>\n<p>In 1975 Martin proved the same for <strong>all Borel sets</strong>. The proof is of an unusual kind. Friedman had shown before that it cannot be done without very large sets: one has to form the set of all subsets again and again, more often than any given countable number of times, although the theorem speaks only about sequences.</p>\n<p>And for all sets? With the <a href=\"./naive-set-theory.html#choice\" data-auto-inline-link=\"1\" data-concept-id=\"axiom-of-choice-intuition\" data-blurb=\"A choice function exists for every family of non-empty sets. Equivalent to Zorn&#39;s lemma and the well-ordering theorem; behind the general theorems that bases and maximal ideals exist and that products of compact spaces are compact.\">axiom of choice</a> one can build a set $A$ for which nobody has a winning strategy. There are as many strategies as sequences, and one goes through them one after another and spoils each.</p>\n<h3>What a game can prove</h3>\n<p>Change the rules a little. In each move player I writes a finite block of digits, and player II only a single digit. If player I has a winning strategy for $A$, then the different answers of player II give a tree that branches again and again, and all its branches are in $A$. So $A$ contains a copy of Cantor space. If player II has one, then $A$ is countable (Davis, 1964). So if the game for $A$ is determined, $A$ cannot have a size in between.</p>\n"
         },
         {
           "type": "quiz",
           "concept": "ds-games",
           "html": "<div class=\"quiz\" data-concept=\"ds-games\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./descriptive-set-theory.html#projective\">Descriptive Set Theory</a> · Projective sets</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
@@ -262,6 +306,10 @@
         {
           "type": "raw",
           "html": "<section id=\"projective\">\n<h2>8. Where the usual axioms stop</h2>\n<p>Take the complement of an analytic set, then a shadow, then a complement, and so on. All sets that we get in finitely many steps are the <strong>projective sets</strong>. We can still describe them all by formulas. Are they well behaved too?</p>\n<p>Luzin wrote in 1925 that one does not know and will never know whether they are all measurable. In a certain sense he was right. The usual axioms $\\mathsf{ZFC}$ do not decide it, not even for the first shadow after analytic sets and their complements.</p>\n<ul>\n<li>Gödel's universe $L$ contains only the sets that are really needed. If all sets are in $L$, there is a projective set that is not measurable. It comes from a well-ordering of the real numbers that can be described by a formula.</li>\n<li>Solovay (1970) built another universe in which all projective sets are measurable. He needed an <a href=\"./zfc-and-ordinals.html#inaccessibles\">inaccessible cardinal</a> for this. Shelah showed later that something like it is necessary.</li>\n</ul>\n<p>So we can add an axiom. Which one? Games give an answer. If all games with projective sets are determined, then all projective sets are measurable, have the Baire property, and are countable or contain a copy of Cantor space. Martin and Steel proved in the 1980s that these games are determined if there are enough very large cardinals, called Woodin cardinals. So axioms about sets that are larger than all we can imagine decide questions about sets of real numbers.</p>\n<p>They do not decide everything. The <a href=\"./forcing-and-independence.html#not-ch\">continuum hypothesis</a> stays undecided even with such axioms. A set of size in between, if there is one, is just not projective.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./zfc-and-ordinals.html#inaccessibles\">Inaccessible cardinals</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "quiz",
@@ -280,6 +328,10 @@
         {
           "type": "raw",
           "html": "<section id=\"equivalence\">\n<h2>9. Can we choose one of each?</h2>\n<p>Classifying means: say when two objects are the same, and give each class a name. When is this possible with a Borel construction? We take a simple example. Call two sequences $x$ and $y$ equivalent if they differ at only finitely many places. This relation is called $E_0$.</p>\n<p>Each class is countable. With the axiom of choice there is a set $T$ that contains exactly one sequence from each class. Can $T$ be Borel?</p>\n<div class=\"note\"><strong>Claim.</strong> No Borel set contains exactly one sequence of each $E_0$-class.</div>\n<p>Toss a fair coin for each digit. This gives a measure on Cantor space, and the whole space has measure $1$. If $T$ is Borel, it has a measure $t$. For a finite set $a$ of places let $T_a$ be the set that we get when we change the digits at these places in all sequences of $T$. A fair coin does not notice such a change, so $T_a$ has the measure $t$ too.</p>\n<p>The sets $T_a$ do not meet each other, because $T$ has only one sequence from each class. Together they are the whole space. There are countably many of them. So $1=t+t+t+\\dots$ If $t=0$ the sum is $0$, and if $t>0$ it is infinite. $\\ \\blacksquare$</p>\n<p>This is Vitali's argument for a set without a length. Here it says more: there is no Borel function that gives equivalent sequences the same real number and different classes different ones. A classification of this kind by numbers is impossible, even though the relation is as simple as this.</p>\n<div class=\"note\"><strong>Harrington, Kechris and Louveau</strong> (1990). Let $E$ be a Borel equivalence relation. Either its classes can be classified by real numbers with a Borel function, or $E$ contains a copy of $E_0$.</div>\n<p>So $E_0$ is the simplest obstacle, and the only one. With such results one can prove that a classification problem is hopeless in a precise sense. For example, the finitely generated groups, up to isomorphism, cannot be classified by real numbers in a Borel way. This is a question of algebra, and the answer comes from the theory of definable sets.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./measure-theory.html#lebesgue\">Lebesgue measure</a></li>\n    <li><a href=\"./naive-set-theory.html#equivalence\">Equivalence relations and quotients</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "quiz",
