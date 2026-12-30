@@ -149,6 +149,7 @@ const STEPS = [
   { name: 'projective-line-unit', script: 'test-projective-line.mjs', fix: false },
   { name: 'mobius-coordinates-unit', script: 'test-mobius-coordinates.mjs', fix: false },
   { name: 'mobius-periods-unit', script: 'test-mobius-periods.mjs', fix: false },
+  { name: 'mobius-modular-unit', script: 'test-mobius-modular.mjs', fix: false },
   { name: 'mobius-three-points-unit', script: 'test-mobius-three-points.mjs', fix: false },
   { name: 'linear-plane-unit', script: 'test-linear-plane.mjs', fix: false },
   { name: 'theme-literals-unit', script: 'test-theme-literals.mjs', fix: false },
