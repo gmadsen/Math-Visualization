@@ -69,7 +69,7 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mobius-transformations.html#tangent\">Möbius transformations</a> · The tangent as a projective coordinate</div>\n    <div><a href=\"./mobius-transformations.html#three-points\">Möbius transformations</a> · Three points decide a Möbius map</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mobius-transformations.html#one-period\">Möbius transformations</a> · One period and the variable q</div>\n    <div><a href=\"./mobius-transformations.html#tangent\">Möbius transformations</a> · The tangent as a projective coordinate</div>\n    <div><a href=\"./mobius-transformations.html#three-points\">Möbius transformations</a> · Three points decide a Möbius map</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
@@ -136,6 +136,80 @@
           "type": "quiz",
           "concept": "mobius-three-point-rigidity",
           "html": "<div class=\"quiz\" data-concept=\"mobius-three-point-rigidity\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n</section>\n"
+        }
+      ]
+    },
+    {
+      "id": "one-period",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"one-period\">\n<h2>5. One period rolls up the plane</h2>\n<p>So far maps moved points. Now ask what a <em>function</em> notices. The Möbius map $z\\mapsto z+1$ moves every point of the plane, yet $\\sin2\\pi z$ does not change under it. We say $1$ is a period of $\\sin 2\\pi z$. The simplest function with that period is</p>\n<p>$$q=e^{2\\pi iz}.$$</p>\n<p>Write $z=x+iy$. Then $|q|=e^{-2\\pi y}$ depends only on the height, and the angle of $q$ is $x$ full turns. Two things can happen to $z$, sideways and upwards, and $q$ treats them quite differently.</p>\n\n<h3>Find another point with the same $q$</h3>\n<p>The figure cuts the plane into strips of width $1$ and marks $q$ on the right. Which points other than $z$ have the same $q$? Put $G$ on one of them and check.</p>\n\n"
+        },
+        {
+          "type": "widget",
+          "slug": "mobius-period",
+          "params": {
+            "widgetId": "w-period",
+            "title": "Which other points have this q?",
+            "hint": "Drag $G$ to a second point with the same $q$ as $z$, then check. Then move $z$ sideways and upwards: watch what $q$ does."
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n\n<p>The angle repeats after a whole turn, so $q(z)=q(z+n)$ for every whole number $n$. No other points qualify, because the height is fixed by $|q|$. Two buttons show the contrast:</p>\n<ul>\n  <li><strong>Add $1$.</strong> The point enters the next strip and $q$ stays where it is.</li>\n  <li><strong>Add $i$.</strong> The direction of $q$ stays, and its size is multiplied by $e^{-2\\pi}\\approx0.0019$. One step up takes $q$ almost to $0$, but never onto it.</li>\n</ul>\n\n<h3>The space that is left</h3>\n<p>Call two points the same when they differ by a whole number, and write $\\mathbb C/\\mathbb Z$ for the result. One strip holds every point once, except that its two edges, the orange lines, are the same line. Glue them and you have the cylinder in the middle. The map $q$ flattens that cylinder onto the plane: the seam becomes the positive real axis, the lower end spreads out to $\\infty$, and the upper end closes in on $0$. Since $e^w$ takes every value except $0$, this is a bijection</p>\n<p>$$\\mathbb C/\\mathbb Z\\;\\cong\\;\\mathbb C^\\times=\\mathbb C\\setminus\\{0\\}.$$</p>\n<p>Now keep only the points above the real line, $y>0$. There $|q|\\lt1$, so the upper half of the cylinder goes to the unit disk without its centre:</p>\n<p>$$\\mathcal H/\\mathbb Z\\;\\cong\\;\\{q:0\\lt|q|\\lt1\\}.$$</p>\n<p>The two are easy to mix up. All of $\\mathbb C$ gives the plane with one point missing; the upper half-plane gives the <em>punctured disk</em>. The missing centre is what you approach as $y\\to\\infty$.</p>\n\n<h3>What a period buys</h3>\n<p>If $f$ has period $1$, its value depends only on the point of the cylinder, so it is a function of $q$: $f(z)=g(q)$. For instance $\\cos2\\pi z=\\tfrac12\\left(q+\\tfrac1q\\right)$. If $f$ is holomorphic on $\\mathcal H$, then $g$ is holomorphic on the punctured disk and has a Laurent series there:</p>\n<p>$$f(z)=\\sum_{n=-\\infty}^{\\infty}a_nq^n=\\sum_{n=-\\infty}^{\\infty}a_ne^{2\\pi inz}.$$</p>\n<p>A Fourier series is a Laurent series on the rolled-up plane. This is where the <a href=\"./modular-forms.html#qexp\">$q$-expansions</a> of modular forms come from.</p>\n\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./complex-analysis.html#laurent-series\">Laurent series</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mobius-transformations.html#two-periods\">Möbius transformations</a> · Two periods and the torus</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "mobius-one-period",
+          "html": "<div class=\"quiz\" data-concept=\"mobius-one-period\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n</section>\n"
+        }
+      ]
+    },
+    {
+      "id": "two-periods",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"two-periods\">\n<h2>6. Two periods close it up</h2>\n<p>A cylinder still runs off to infinity at both ends. Ask for a second period in another direction, a complex number $\\tau$ with $\\operatorname{Im}\\tau>0$. The steps $1$ and $\\tau$ together generate the <strong>lattice</strong></p>\n<p>$$\\Lambda=\\{m+n\\tau: m,n\\in\\mathbb Z\\},$$</p>\n<p>and two points now count as the same when they differ by any $m+n\\tau$. Every point can be written $z=s+t\\tau$ with real $s$ and $t$. How do you find the one copy of it that lies in the parallelogram with corners $0$, $1$, $1+\\tau$, $\\tau$?</p>\n\n<h3>Bring the point home</h3>\n<p>In the figure $z=1.6+0.7\\tau$ lies outside the parallelogram. Put $G$ on the point inside that counts as the same.</p>\n\n"
+        },
+        {
+          "type": "widget",
+          "slug": "mobius-torus",
+          "params": {
+            "widgetId": "w-torus",
+            "title": "Which point of the parallelogram is this?",
+            "hint": "Drag $G$ to the point of the parallelogram that is the same as $z$, then check. Then drag $z$ across an edge and watch the torus. Drag $\\tau$ to change the lattice."
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n\n<p>Drop the whole parts of $s$ and $t$: $1.6+0.7\\tau$ becomes $0.6+0.7\\tau$. Taking a lattice step changes $s$ or $t$ by $1$, so the fractional parts are exactly what the lattice leaves alone. Three experiments, with the answer showing:</p>\n<ul>\n  <li><strong>Cross a seam.</strong> Drag $z$ out over the edge $a$ on the right. Its home copy leaves by one edge $a$ and comes in by the other, at the same height, and on the torus nothing special happens. Crossing $b$ is the same story.</li>\n  <li><strong>Glue it yourself.</strong> Pull the slider back to the left and push it over again. Joining $a$ to $a$ gives a tube; joining its ends, $b$ to $b$, gives a torus, written $\\mathbb C/\\Lambda$. The arrows say which way round each pair is matched.</li>\n  <li><strong>Shear the lattice.</strong> Drag $\\tau$ sideways. The parallelogram leans, but the numbers $s$ and $t$ still name the same point of the torus.</li>\n</ul>\n\n<div class=\"note\"><strong>What the picture leaves out.</strong> The doughnut shows the shape and nothing else. Its inner rim is shorter than its outer one, while on $\\mathbb C/\\Lambda$ all lines parallel to $a$ are equally long. The angle and proportions of the parallelogram do matter: a different $\\tau$ may give a different <a href=\"./elliptic-curves.html#complex\">complex torus</a>, though the doughnut looks the same.</div>\n\n<h3>Functions with two periods must blow up</h3>\n<p>A function with periods $1$ and $\\tau$ is a function on the torus. Suppose it were holomorphic everywhere. On the closed parallelogram it is continuous, so it is bounded there, and by periodicity it is bounded on all of $\\mathbb C$. By Liouville's theorem it is constant. So a non-constant function with two periods needs poles. These functions are called <strong>elliptic</strong>, and the basic one is the Weierstrass function</p>\n<p>$$\\wp(z)=\\frac1{z^2}+\\sum_{\\lambda\\in\\Lambda,\\;\\lambda\\neq0}\\left(\\frac1{(z-\\lambda)^2}-\\frac1{\\lambda^2}\\right),$$</p>\n<p>with a double pole at each lattice point: one pole on the torus. Compare section 5. With one period, $e^{2\\pi iz}$ was periodic and had no pole at all. The second period takes that freedom away.</p>\n\n<h3>One lattice, many choices of $\\tau$</h3>\n<p>Move $\\tau$ by exactly $1$. The parallelogram changes and the lattice points do not, since $1$ and $\\tau+1$ generate the same $\\Lambda$. The pair $\\tau,-1$ does too, and dividing by $\\tau$ turns it into $1,-1/\\tau$. So the number $\\tau$ says more than the lattice's shape knows, and the maps $\\tau\\mapsto\\tau+1$ and $\\tau\\mapsto-1/\\tau$ are Möbius transformations that a function of lattice <em>shapes</em> cannot see. That is the idea behind <a href=\"./modular-forms.html#sl2z\">modular functions</a>.</p>\n\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./complex-analysis.html#liouville\">Liouville's theorem</a></li>\n    <li><a href=\"./modular-forms.html#lattices-in-C\">Lattices in C</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "mobius-two-periods",
+          "html": "<div class=\"quiz\" data-concept=\"mobius-two-periods\"></div>"
         },
         {
           "type": "raw",

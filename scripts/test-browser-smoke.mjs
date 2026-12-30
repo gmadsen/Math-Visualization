@@ -217,9 +217,28 @@ const PAGES = [
       { widget: 'w-rigid', keys: '#w-rigid-board [aria-label^="G ="]', press: [...Array(20).fill('ArrowRight'), ...Array(28).fill('ArrowUp')], verify: rigidState({ shown: false, G: '1 + 0.8i' }) },
       { widget: 'w-rigid', click: '#w-rigid-check', verify: rigidState({ shown: true, says: 'Equal: ', themes: true }) },
       { widget: 'w-rigid', click: '#w-rigid-inf', verify: rigidState({ shown: true, G: '∞', says: 'Not equal' }) },
+      // One period: a wrong guess, its correction, a step of 1 (q stays) and of i (q shrinks), the keyboard.
+      { widget: 'w-period', keys: '#w-period-board [data-mark=G]', press: ['ArrowRight'], verify: figureSays('is your guess', { t1: false }) },
+      { widget: 'w-period', click: '#w-period-check', verify: figureSays('another size', { t1: true }) },
+      { widget: 'w-period', drag: '#w-period-board [data-mark=G]', to: '#w-period-board [data-mark=t1]', verify: figureSays('G=z+1') },
+      { widget: 'w-period', click: '#w-period-one', verify: figureSays('z=1.3+0.15i') },
+      { widget: 'w-period', click: '#w-period-i', verify: figureSays('q=7.3⋅10') },
+      { widget: 'w-period', click: '#w-period-reset', verify: figureSays('is your guess', { t1: false }) },
+      { widget: 'w-period', keys: '#w-period-board [data-mark=G]', press: [...Array(3).fill('ArrowLeft'), ...Array(11).fill('ArrowDown')], verify: figureSays('is your guess') },
+      { widget: 'w-period', click: '#w-period-check', verify: figureSays('G=z-1', { themes: true }) },
+      // Two periods: a wrong guess, its correction, z over a seam, a skew lattice, the gluing, the next point by keys.
+      { widget: 'w-torus', keys: '#w-torus-board [data-mark=G]', press: ['ArrowRight'], verify: figureSays('is your guess', { r: false }) },
+      { widget: 'w-torus', click: '#w-torus-check', verify: figureSays('another point', { r: true }) },
+      { widget: 'w-torus', drag: '#w-torus-board [data-mark=G]', to: '#w-torus-board [data-mark=r]', verify: figureSays('is the same point') },
+      { widget: 'w-torus', drag: '#w-torus-board [data-mark=tau]', by: [-60, 20], verify: figureSays('is the same point') },
+      { widget: 'w-torus', range: '#w-torus-glue', verify: figureSays('is the same point') },
+      { widget: 'w-torus', click: '#w-torus-next', verify: figureSays('z=−0.3+1.6τ') },
+      { widget: 'w-torus', keys: '#w-torus-board [data-mark=G]', press: [...Array(4).fill('ArrowRight'), ...Array(4).fill('ArrowUp')], verify: figureSays('is your guess') },
+      { widget: 'w-torus', click: '#w-torus-check', verify: figureSays('is the same point', { themes: true }) },
+      { widget: 'w-torus', click: '#w-torus-reset', verify: figureSays('z=1.6+0.7τ') },
     ],
     quiz: 'mobius-three-point-rigidity',
-    outcomes: ['prediction w-lines wrong', 'prediction w-order correct', 'goal w-tangent#1 met', 'prediction w-rigid wrong', 'prediction w-rigid correct'],
+    outcomes: ['prediction w-lines wrong', 'prediction w-order correct', 'goal w-tangent#1 met', 'prediction w-rigid wrong', 'prediction w-rigid correct', 'prediction w-period wrong', 'prediction w-period correct', 'prediction w-torus wrong', 'prediction w-torus correct'],
   },
   {
     // Combinatorics & graph theory. graph-edit-2d engine (click empty space
@@ -591,13 +610,13 @@ function tournamentsDrawn(total) {
   };
 }
 // A Möbius figure's readout says `says` (maths read as KaTeX's visible text),
-// its labels are in the board and apart, and, if given, the image is drawn or not.
-function figureSays(says, { image, themes } = {}) {
+// its labels are in the board and apart, and each point named is drawn or not, as said.
+function figureSays(says, { themes, ...marks } = {}) {
   return async (w) => {
     const squeeze = (t) => t.replace(/[\s$\u200b]/g, '').replaceAll('−', '-');
     const readout = await w.locator('.readout').evaluate((el) => { const c = el.cloneNode(true); c.querySelectorAll('.katex-mathml').forEach((m) => m.remove()); return c.textContent; });
     assert(squeeze(readout).includes(squeeze(says)), `the readout does not say "${says}": ${readout.slice(0, 200)}`);
-    if (image !== undefined) assert((await w.locator('[data-mark=image]').isVisible()) === image, `the image is ${image ? 'not ' : ''}drawn`);
+    for (const [mark, shown] of Object.entries(marks)) assert((await w.locator(`[data-mark=${mark}]`).isVisible()) === shown, `the point ${mark} is ${shown ? 'not ' : ''}drawn`);
     for (const theme of themes ? ['light', 'contrast', 'dark'] : ['dark']) {
       if (themes) await w.evaluate((_, m) => { if (m === 'dark') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', m); }, theme);
       const problems = await boardLabelProblems(w);
@@ -1082,7 +1101,7 @@ const PHONE_PAGES = [
 async function phoneDragCheck(page) {
   await phoneWidthCheck(page);
   const cdp = await page.context().newCDPSession(page);
-  for (const [widget, mark] of [['w-tangent', 'v'], ['w-rigid', 'G']]) {
+  for (const [widget, mark] of [['w-tangent', 'v'], ['w-rigid', 'G'], ['w-torus', 'tau']]) {
     const handle = page.locator(`#${widget}-board [data-mark=${mark}]`);
     await handle.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
     await page.waitForTimeout(300);
