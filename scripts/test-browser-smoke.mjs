@@ -207,9 +207,25 @@ const PAGES = [
     interact: [{ widget: 'w-jac', click: 'button[data-n="23"]', expect: 'genus g(X₀(N)) = 2' }],
   },
   {
-    // Logic & foundations. Button-stepper Cantor diagonal.
+    // Logic & foundations, on the teaching patterns. A goal met by editing a
+    // relation cell by cell, one met by moving arrows, an impossible goal
+    // conceded, and a faded proof step.
     page: 'naive-set-theory.html',
-    interact: [{ widget: 'w-diag', click: '#diag-next' }],
+    interact: [
+      { widget: 'w-eq', click: '[data-key=r2-1]', verify: goalState('open') },
+      { widget: 'w-eq', click: '[data-key=r3-2]' },
+      { widget: 'w-eq', click: '[data-key=r1-3]' },
+      { widget: 'w-eq', click: '[data-key=r3-1]', verify: goalState('met') },
+      { widget: 'w-fn', click: '[data-key="A:0"]' },
+      { widget: 'w-fn', click: '[data-key="B:1"]', verify: goalState('met') },
+      { widget: 'w-fn', click: '.mv-targets-next', verify: goalState('open') },
+      { widget: 'w-fn', click: '.mv-targets-acts .mv-linkbtn', verify: goalState('conceded') },
+      { widget: 'w-diag', click: '[data-key=dd-4]', verify: goalState('met') },
+      { widget: 'w-nst-choice', click: '.ps-chip >> nth=2', verify: proofStep(false) },
+      { widget: 'w-nst-choice', click: '.ps-ask .mv-choice >> nth=0', verify: proofStep(true) },
+    ],
+    outcomes: ['goal w-eq#1 met', 'goal w-fn#1 met', 'goal w-fn#2 met', 'goal w-diag#1 met', 'prediction w-nst-choice#3 correct'],
+    quiz: 'sets-functions',
   },
   {
     // Higher categories & toposes. Scrubber widget driven by its step buttons.
@@ -317,6 +333,12 @@ function typesetReadout(sel) {
 }
 
 // Figure-state checks for the category-theory teaching patterns.
+function goalState(state) {
+  return async (w) => {
+    const got = await w.locator('.mv-targets').getAttribute('data-state');
+    assert(got === state, `goal state is "${got}", expected "${state}"`);
+  };
+}
 function catGoal(state, dashed) {
   return async (w) => {
     const got = await w.locator('.mv-targets').getAttribute('data-state');
