@@ -212,6 +212,30 @@ const PAGES = [
     interact: [{ widget: 'w-diag', click: '#diag-next' }],
   },
   {
+    // Algebra & homological, on the teaching patterns: goals met with buttons and by
+    // tapping, an impossible goal conceded, a prediction, and an asked proof step.
+    page: 'algebra.html',
+    interact: [
+      { widget: 'w-as', click: '.mv-choice >> nth=0' },
+      { widget: 'w-as', click: '.mv-commit-reveal' },
+      { widget: 'w-dih', click: '#dh-b [data-v="s"]', verify: goalState('open') },
+      { widget: 'w-dih', click: '#dh-b [data-v="r"]' },
+      { widget: 'w-dih', click: '#dh-b [data-v="s"]', verify: goalState('met') },
+      { widget: 'w-clock', click: '[data-key=c5]', verify: goalState('met') },
+      { widget: 'w-eucl', click: '.ps-chip >> nth=1', verify: proofStep(false) },
+      { widget: 'w-eucl', click: '.ps-ask .mv-choice >> nth=0', verify: proofStep(true) },
+      { widget: 'w-quot', click: '[data-key=A1]', verify: goalState('met') },
+      { widget: 'w-quot', click: '.mv-target-tab >> nth=1', verify: goalState('open') },
+      { widget: 'w-quot', click: '.mv-targets-acts .mv-linkbtn', verify: goalState('conceded') },
+      { widget: 'w-poly', click: '#pl-p [data-v="3"]', verify: goalState('met') },
+      { widget: 'w-jh', click: '[data-key=s2]', verify: goalState('open') },
+      { widget: 'w-jh', click: '[data-key=s4]', verify: goalState('met') },
+      { widget: 'w-nil', click: '#nl-b [data-v="8"]', verify: goalState('met') },
+    ],
+    outcomes: ['prediction w-as correct', 'goal w-dih#1 met', 'goal w-clock#1 met', 'prediction w-eucl#2 correct', 'goal w-quot#1 met', 'goal w-quot#2 met', 'goal w-poly#1 met', 'goal w-jh#1 met', 'goal w-nil#1 met'],
+    quiz: 'algebraic-structures',
+  },
+  {
     // Higher categories & toposes. Scrubber widget driven by its step buttons.
     page: 'elementary-topos-theory.html',
     interact: [{ widget: 'w-omega-scrub', click: 'button >> nth=2' }],
@@ -317,6 +341,12 @@ function typesetReadout(sel) {
 }
 
 // Figure-state checks for the category-theory teaching patterns.
+function goalState(state) {
+  return async (w) => {
+    const got = await w.locator('.mv-targets').getAttribute('data-state');
+    assert(got === state, `goal state is "${got}", expected "${state}"`);
+  };
+}
 function catGoal(state, dashed) {
   return async (w) => {
     const got = await w.locator('.mv-targets').getAttribute('data-state');

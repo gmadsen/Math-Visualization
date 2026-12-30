@@ -50,11 +50,11 @@
         },
         {
           "type": "numeric",
-          "q": "Let $G$ be a group of order $35$. By Lagrange's theorem, every element's order divides $|G|=35$. If no element has order $35$, the possible nontrivial orders are $5$ and $7$. How many elements of order $5$ must exist if there is exactly one subgroup of order $7$?",
-          "answer": 28,
+          "q": "In the additive group $\\mathbb{Z}/35\\mathbb{Z}$, how many elements have order exactly $5$?",
+          "answer": 4,
           "tol": 1e-9,
-          "hint": "Count which elements are used up by the order-$7$ subgroup; the rest must have order $5$.",
-          "explain": "The unique subgroup of order $7$ contributes $6$ elements of order $7$ plus the identity. The remaining $35-7=28$ non-identity elements all have order $5$ (since their order must divide $35$ and cannot be $7$ or $35$). So there are $28$ elements of order $5$."
+          "hint": "An element $x$ has order dividing $5$ when $5x\\equiv 0\\pmod{35}$.",
+          "explain": "$5x\\equiv 0\\pmod{35}$ means $7\\mid x$, so $x\\in\\{0,7,14,21,28\\}$. All of these except $0$ have order $5$, which gives $4$ elements. They form, with $0$, the only subgroup of order $5$."
         },
         {
           "type": "mcq",
@@ -144,10 +144,11 @@
         },
         {
           "type": "numeric",
-          "q": "Using the Cayley table for $\\mathbb{Z}/8\\mathbb{Z}$, the element $3$ has an order. Meanwhile the number of subgroups of $\\mathbb{Z}/8\\mathbb{Z}$ equals the number of divisors of $8$. What is that count?",
+          "q": "How many subgroups does the cyclic group $\\mathbb{Z}/8\\mathbb{Z}$ have, counting $\\{0\\}$ and the whole group?",
           "answer": 4,
           "tol": 1e-9,
-          "explain": "The divisors of $8$ are $1,2,4,8$, giving four subgroups: $\\{0\\}$, $\\{0,4\\}$, $\\{0,2,4,6\\}$, and $\\mathbb{Z}/8\\mathbb{Z}$ itself. Cyclic groups of order $n$ have exactly one subgroup per divisor of $n$."
+          "explain": "The divisors of $8$ are $1,2,4,8$, giving four subgroups: $\\{0\\}$, $\\{0,4\\}$, $\\{0,2,4,6\\}$, and $\\mathbb{Z}/8\\mathbb{Z}$ itself. Cyclic groups of order $n$ have exactly one subgroup per divisor of $n$.",
+          "hint": "A cyclic group of order $n$ has exactly one subgroup of each order that divides $n$."
         },
         {
           "type": "numeric",
@@ -339,7 +340,7 @@
       "hard": [
         {
           "type": "numeric",
-          "q": "Let $\\alpha$ be a root of the irreducible $p(x)=x^4-2x^2-2\\in\\mathbb{Q}[x]$ (irreducible by Eisenstein shifted: $p(x+1)=x^4+4x^3+4x^2-4$ — or confirm by rational-root test plus irreducibility mod $3$). What is $[\\mathbb{Q}(\\alpha):\\mathbb{Q}]$?",
+          "q": "Let $\\alpha$ be a root of the irreducible $p(x)=x^4-2x^2-2\\in\\mathbb{Q}[x]$ (irreducible by Eisenstein at the prime $2$). What is $[\\mathbb{Q}(\\alpha):\\mathbb{Q}]$?",
           "answer": 4,
           "tol": 1e-9,
           "explain": "Since $p(x)$ is irreducible over $\\mathbb{Q}$ and $\\alpha$ is a root, $\\mathbb{Q}(\\alpha)\\cong\\mathbb{Q}[x]/(p(x))$ and $[\\mathbb{Q}(\\alpha):\\mathbb{Q}]=\\deg p=4$. The Tower Law is not needed here — the extension degree equals the degree of the minimal polynomial."
@@ -418,7 +419,7 @@
           "q": "Let $H,K\\le G$ be finite subgroups with $\\gcd(|H|,|K|)=1$. What is $|H\\cap K|$?",
           "choices": [
             "$|H\\cap K|=1$ (trivial)",
-            "$|H\\cap K|=\\gcd(|H|,|K|)=1$ vacuously, so it could be any divisor of $1$ — namely $1$",
+            "$|H\\cap K|=|H|\\cdot|K|$",
             "$|H\\cap K|=\\min(|H|,|K|)$",
             "$|H\\cap K|$ depends on $G$ and cannot be determined"
           ],
@@ -507,9 +508,9 @@
         },
         {
           "type": "mcq",
-          "q": "Why is the alternating group $A_n$ (for $n\\ge 5$) a witness to failure of the converse of Lagrange for quotients?",
+          "q": "For $n\\ge 5$ the alternating group $A_n$ has many subgroups, but its only quotient groups are $A_n$ itself and the trivial group. Why?",
           "choices": [
-            "$A_n$ is simple for $n\\ge 5$, so it has no nontrivial normal subgroups — hence no nontrivial quotient groups, even though it has plenty of subgroups with proper divisor orders",
+            "$A_n$ is simple for $n\\ge 5$, so none of its proper nontrivial subgroups is normal, and only normal subgroups give quotient groups",
             "$A_n$ is abelian for $n\\ge 5$",
             "$A_n$ has trivial center",
             "$A_n$ contains $\\mathbb{Z}/n\\mathbb{Z}$"
@@ -577,7 +578,7 @@
           ],
           "answer": 0,
           "hint": "Burnside is an averaging argument; averaging over an infinite group needs the group to be (at least) locally finite or measure-preserving.",
-          "explain": "Burnside's lemma relies on averaging fixed-point counts over a finite group. For infinite $G$, both numerator and denominator can be infinite. Infinite groups certainly can act on finite sets — e.g. $\\mathbb{Z}$ acts on $\\{0,1\\}$ via $n\\mapsto n\\bmod 2$."
+          "explain": "Burnside's lemma relies on averaging fixed-point counts over a finite group. For infinite $G$, both numerator and denominator can be infinite. Infinite groups certainly can act on finite sets — e.g. $\\mathbb{Z}$ acts on $\\{0,1\\}$ by $n\\cdot x=(x+n)\\bmod 2$."
         },
         {
           "type": "numeric",
@@ -669,7 +670,7 @@
           "answer": 2,
           "tol": 1e-9,
           "hint": "Divisors of $8$: $1,2,4,8$. Which are $\\equiv 1\\pmod 7$?",
-          "explain": "Among $\\{1,2,4,8\\}$, the ones $\\equiv 1\\pmod 7$ are $1$ and $8$, so $n_7\\in\\{1,8\\}$ — two possibilities. (A classical counting argument then forces $n_7=1$, but the raw Sylow constraint allows two.)"
+          "explain": "Among $\\{1,2,4,8\\}$, the ones $\\equiv 1\\pmod 7$ are $1$ and $8$, so $n_7\\in\\{1,8\\}$ — two possibilities. (Both occur. If $n_7=8$, there are $8\\cdot 6=48$ elements of order $7$, and the remaining $8$ elements must be the only Sylow $2$-subgroup. So a group of order $56$ always has a normal Sylow subgroup, for $7$ or for $2$.)"
         }
       ]
     },
@@ -716,7 +717,7 @@
           "type": "mcq",
           "q": "Which abelian group has invariant factors $(2,4,12)$ (i.e., is isomorphic to $\\mathbb{Z}/2\\oplus\\mathbb{Z}/4\\oplus\\mathbb{Z}/12$)?",
           "choices": [
-            "An abelian group of order $96$ with elementary-divisor form $\\mathbb{Z}/2\\oplus\\mathbb{Z}/4\\oplus\\mathbb{Z}/4\\oplus\\mathbb{Z}/2\\oplus\\mathbb{Z}/3$",
+            "An abelian group of order $96$ with elementary-divisor form $\\mathbb{Z}/2\\oplus\\mathbb{Z}/4\\oplus\\mathbb{Z}/4\\oplus\\mathbb{Z}/3$",
             "$\\mathbb{Z}/96$, cyclic",
             "An abelian group of order $18$",
             "It is not a valid invariant-factor tuple because $2\\nmid 4$"
@@ -727,9 +728,9 @@
         },
         {
           "type": "mcq",
-          "q": "Why is the classification uniquely determined by the elementary divisors (i.e., the multiset of prime-power cyclic summands)?",
+          "q": "Why is a finite abelian group determined up to isomorphism by the elementary divisors (i.e., the multiset of prime-power cyclic summands)?",
           "choices": [
-            "Every finitely generated abelian group has a unique decomposition into cyclic groups of prime-power order, up to reordering — this is the structure theorem for PIDs applied to $\\mathbb{Z}$",
+            "Every finite abelian group has a unique decomposition into cyclic groups of prime-power order, up to reordering — this is the structure theorem for PIDs applied to $\\mathbb{Z}$",
             "$\\mathbb{Z}$ is an algebraically closed field",
             "Only cyclic groups are abelian",
             "The decomposition is unique because $\\mathbb{Z}$ is finite"
@@ -779,7 +780,7 @@
           "type": "mcq",
           "q": "Consider $f(x)=x^4+1\\in\\mathbb{Q}[x]$. Which of the following is correct?",
           "choices": [
-            "$f$ is irreducible over $\\mathbb{Q}$ (no rational roots, no real quadratic factorization over $\\mathbb{Q}$)",
+            "$f$ is irreducible over $\\mathbb{Q}$ (no rational roots, and no factorization into two quadratics over $\\mathbb{Q}$)",
             "$f$ factors as $(x^2+1)^2$",
             "$f$ factors as $(x^2-\\sqrt{2}x+1)(x^2+\\sqrt{2}x+1)$ over $\\mathbb{Q}$",
             "$f=(x-1)(x+1)(x^2+1)$ over $\\mathbb{Q}$"
@@ -880,7 +881,7 @@
           "answer": 2,
           "tol": 1e-9,
           "hint": "$\\mathrm{Aut}(\\mathbb{Z}/7)\\cong\\mathbb{Z}/6$. How many subgroups of order dividing $3$?",
-          "explain": "Homomorphisms $\\mathbb{Z}/3\\to\\mathrm{Aut}(\\mathbb{Z}/7)\\cong\\mathbb{Z}/6$ correspond to elements of order dividing $3$ in $\\mathbb{Z}/6$, which form the unique subgroup of order $3$. So there are $3$ homomorphisms, but two of the nontrivial ones give isomorphic semidirect products (they differ by an automorphism of $\\mathbb{Z}/3$). Thus there are $2$ isomorphism classes: the trivial one ($\\mathbb{Z}/21$) and the nonabelian one (order $21$)."
+          "explain": "Homomorphisms $\\mathbb{Z}/3\\to\\mathrm{Aut}(\\mathbb{Z}/7)\\cong\\mathbb{Z}/6$ correspond to elements of order dividing $3$ in $\\mathbb{Z}/6$, which form the unique subgroup of order $3$. So there are $3$ homomorphisms, but the two nontrivial ones give isomorphic semidirect products (they differ by an automorphism of $\\mathbb{Z}/3$). Thus there are $2$ isomorphism classes: the trivial one ($\\mathbb{Z}/21$) and the nonabelian one (order $21$)."
         }
       ]
     },
@@ -971,7 +972,7 @@
             "The discriminant of a generic quintic is irrational."
           ],
           "answer": 0,
-          "explain": "Galois theory gives a bijection between radical extensions and solvable Galois groups. A generic quintic has Galois group $S_5$, whose derived series is $S_5 \\triangleright A_5 \\triangleright A_5 \\triangleright \\cdots$ — it never reaches $\\{e\\}$ because $A_5$ is perfect (its commutator subgroup equals itself). Hence no radical formula exists."
+          "explain": "In characteristic $0$, a polynomial is solvable by radicals exactly when its Galois group is solvable. A generic quintic has Galois group $S_5$, whose derived series is $S_5 \\triangleright A_5 \\triangleright A_5 \\triangleright \\cdots$ — it never reaches $\\{e\\}$ because $A_5$ is perfect (its commutator subgroup equals itself). Hence no radical formula exists."
         }
       ]
     },
