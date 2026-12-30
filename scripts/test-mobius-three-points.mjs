@@ -21,6 +21,11 @@ test('each example has a map, and its answer can be placed in the chart but is n
   }
 });
 
+test('identical triples give the identity, at infinity too', () => {
+  for (let x = -2.5; x <= 2.5; x += 0.5) for (let y = -2.5; y <= 2.5; y += 0.5) near(imageOfD(withAt('same', { D: [x, y] })), [x, y]);
+  assert.equal(imageOfD(withAt('same', { D: null })), null);
+});
+
 test('the answers of the examples', () => {
   near(imageOfD(opening('same')), [1, 1]);
   near(imageOfD(opening('reciprocal')), [0.5, 0]);

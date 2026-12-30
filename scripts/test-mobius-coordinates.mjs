@@ -128,6 +128,15 @@ test('exactly two whole-degree vectors meet each goal, half a turn apart', () =>
   }
 });
 
+test('turning by α and then β adds the angles: the tangent addition formula, 90° and the pole included', () => {
+  // In the slope chart y/x a turn by β sends t to (t + tan β)/(1 − t tan β), which is the matrix (cos β, sin β; −sin β, cos β).
+  const turn = (b) => { const [c, s] = T.unit(b); return mat(c, s, -s, c); };
+  for (let a = 0; a < 360; a += 15) for (let b = 0; b < 360; b += 15) {
+    const [x, y] = T.unit(a), got = L.image(at(turn(b), y, x)), want = T.slope(T.wrap(a + b));
+    if (want === null) assert.ok(got === null || Math.hypot(...got) > 1e12, `${a} + ${b}: ${got}`); else near(got, [want, 0], 1e-9);
+  }
+});
+
 test('the tangent graph is drawn in three branches, none crossing 90° or 270°', () => {
   const s = T.scene(T.START, 760, 384), [, g] = s.charts, poles = [90, 270].map((d) => g.plot.x + (d / 360) * g.plot.w);
   const branches = s.strokes.find((q) => q.id === 'tangent').d.split('M').filter(Boolean).map((b) => b.split('L').map((p) => +p.split(',')[0]));
