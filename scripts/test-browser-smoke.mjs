@@ -165,6 +165,16 @@ const PAGES = [
     outcomes: ['goal w-mvt#1 met'],
   },
   {
+    // Combinatorics. The first chart on Observable Plot (js/figures/tournament-paths.mjs):
+    // the bars hold every tournament drawn, and a new n starts the count again.
+    page: 'probabilistic-method.html',
+    interact: [
+      { widget: 'w-existence', click: '#w-existence-one', verify: tournamentsDrawn(2) },
+      { widget: 'w-existence', click: '#w-existence-many', verify: tournamentsDrawn(202) },
+      { widget: 'w-existence', range: '#w-existence-n', verify: tournamentsDrawn(1) },
+    ],
+  },
+  {
     // Combinatorics & graph theory. graph-edit-2d engine (click empty space
     // adds a vertex) plus a mixed-type quiz (numeric + mcq + multi-select).
     page: 'graph-theory-fundamentals.html',
@@ -449,6 +459,16 @@ function mvtState({ from, x, fn, found, says, themes } = {}) {
       }
     }
     assert(!problems.length, `w-mvt labels: ${problems.join('; ')}`);
+  };
+}
+// The histogram is drawn by Plot in the page's own type, beside the picture, and the readout counts `total` draws.
+function tournamentsDrawn(total) {
+  return async (w) => {
+    assert((await w.getAttribute('data-figure-state')) === 'live', 'w-existence: the figure is not live');
+    const readout = await w.locator('#w-existence-out').textContent();
+    assert(readout.includes(`Of ${total} drawn`), `w-existence: the readout does not say ${total} were drawn: ${readout.slice(0, 160)}`);
+    const bars = await w.locator('#w-existence-chart g[aria-label=rect] rect').evaluateAll((rs) => rs.filter((r) => +r.getAttribute('height') > 0).length);
+    assert(total === 1 ? bars === 1 : bars >= (total > 100 ? 4 : 1), `w-existence: ${bars} bars after ${total} draws`);
   };
 }
 function litCells(n) {

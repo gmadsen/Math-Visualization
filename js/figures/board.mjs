@@ -1,4 +1,4 @@
-// ABOUTME: The thin layer every figure module shares over JSXGraph: find the page's widgets for a figure, start a
+// ABOUTME: The thin layer function plots share over JSXGraph: start a
 // ABOUTME: board in the notebook's style (axes, tick numbers, HTML labels in colour tokens), swap out the static form.
 // @ts-check
 //
@@ -10,27 +10,10 @@ import JXG from '../../vendor/jsxgraph/jsxgraphcore.mjs';
 import { MAX_ZOOM, MIN_ZOOM, clampView, viewOfBBox } from './layout.mjs';
 
 export { JXG };
+export { accentText, mountAll } from './mount.mjs';
 
 /** @typedef {import('./layout.mjs').Pt} Pt */
 /** @typedef {[number, number, number, number]} BBox  [xmin, ymax, xmax, ymin], JSXGraph's order */
-
-/** Accent text readable on the panel in every theme (AGENTS.md § House conventions → SVG). @param {string} hue */
-export const accentText = (hue) => `color-mix(in srgb, var(--${hue}) var(--accent-text-mix), var(--ink))`;
-
-/**
- * Runs `mount(widget)` for each widget on the page that names `figure` in
- * data-figure. A widget whose mount throws keeps its static form.
- * @param {string} figure @param {(widget: HTMLElement) => void} mount
- */
-export function mountAll(figure, mount) {
-  for (const widget of /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll(`.widget[data-figure="${figure}"]`))) {
-    try {
-      mount(widget);
-    } catch (err) {
-      console.error(`figure ${figure} (#${widget.id}) stays static:`, err);
-    }
-  }
-}
 
 /**
  * Starts a JSXGraph board in `host` (the widget's .mv-board), replacing the
