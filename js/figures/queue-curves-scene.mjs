@@ -97,7 +97,7 @@ export const GOALS = {
       goal: 'Find a number of servers for which the mean wait stays below $4$ at every load below $1$.',
       impossible: true,
       check: ({ c }) => { let r = 0.9; while (wait(c, r) < 4) r += (1 - r) / 2; return `with $${c}$ ${c === 1 ? 'server' : 'servers'} it is above $4$ at load $${r.toFixed(3)}$.`; },
-      why: 'The mean wait is (probability to wait) divided by $c(1-\\rho)$. When $\\rho$ goes to $1$, the probability goes to $1$ and the denominator to $0$. More servers only move the wall closer to $1$.',
+      why: 'The mean wait is (probability to wait) divided by $c(1-\\rho)$. When $\\rho$ goes to $1$, the probability goes to $1$ and the denominator to $0$. With more servers the steep rise only starts closer to $1$.',
     },
   ],
   spread: [
