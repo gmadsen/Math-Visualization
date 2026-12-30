@@ -192,6 +192,13 @@ const PAGES = [
       { widget: 'w-mvt', click: '#w-mvt-show', verify: mvtState({ x: 0.634, found: 1, says: 'has another' }) },
       { widget: 'w-mvt', click: '#w-mvt-show', verify: mvtState({ x: 2.366, found: 2, says: 'found both' }) },
       { widget: 'w-mvt', click: '[data-zoom=in]', verify: mvtZoomed },
+      // Plane and chart figures of js/figures/analysis-planes.mjs: sliders, buttons, points on a curve, tapped intervals.
+      { widget: 'w-cband', range: '#bn-d' },
+      { widget: 'w-corner', click: '#cn-f [data-v="abs"]' },
+      { widget: 'w-implicit', keys: '#w-implicit-board [data-key="p"]', press: ['ArrowDown', 'ArrowDown'], verify: goalState('met') },
+      { widget: 'w-rearrange', click: '#re-b [data-v="plus"]', verify: goalState('open') },
+      { widget: 'w-variation', drag: '#w-variation-board [data-key="p1"]', by: [60, 0] },
+      { widget: 'w-covering', click: '#w-covering-board [data-key="A"]', verify: goalState('open') },
     ],
     outcomes: ['goal w-mvt#1 met'],
   },

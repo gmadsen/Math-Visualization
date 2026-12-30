@@ -28,11 +28,11 @@
           "q": "Which statement is equivalent to $\\mathbb{R}$ being Cauchy-complete?",
           "choices": [
             "Every bounded sequence converges",
-            "Every Cauchy sequence converges",
             "Every monotone sequence converges",
+            "Every Cauchy sequence converges",
             "Every sequence has a convergent subsequence"
           ],
-          "answer": 1,
+          "answer": 2,
           "explain": "Cauchy completeness is exactly the statement that every Cauchy sequence has a limit in the space. Bounded sequences need not converge ($(-1)^n$); monotone-bounded sequences do, and bounded sequences have convergent subsequences (Bolzano–Weierstrass) — but those are consequences, not definitions."
         }
       ],
@@ -66,11 +66,11 @@
           "q": "If $f\\colon[0,1]\\to\\mathbb{R}$ is continuous with $f(0)=-1$ and $f(1)=2$, which theorem guarantees a root of $f$?",
           "choices": [
             "Extreme value theorem",
-            "Intermediate value theorem",
+            "Heine–Borel",
             "Mean value theorem",
-            "Heine–Borel"
+            "Intermediate value theorem"
           ],
-          "answer": 1,
+          "answer": 3,
           "explain": "IVT: a continuous function on $[a,b]$ takes every value between $f(a)$ and $f(b)$. Since $0$ lies between $-1$ and $2$, some $c\\in[0,1]$ has $f(c)=0$."
         },
         {
@@ -85,29 +85,31 @@
           "q": "Which of these is NOT guaranteed for a continuous $f\\colon[0,1]\\to\\mathbb{R}$?",
           "choices": [
             "$f$ attains its maximum on $[0,1]$",
-            "$f$ is uniformly continuous on $[0,1]$",
             "$f$ is differentiable on $(0,1)$",
+            "$f$ is uniformly continuous on $[0,1]$",
             "$f([0,1])$ is a closed bounded interval"
           ],
-          "answer": 2,
+          "answer": 1,
           "explain": "Continuity on a closed bounded interval gives EVT (attains max/min), uniform continuity (via compactness), and that the image is compact and connected (so a closed bounded interval). Differentiability is a strictly stronger condition — e.g., $f(x)=|x-1/2|$ is continuous on $[0,1]$ but not differentiable at $1/2$."
         }
       ],
       "hard": [
         {
           "type": "ordering",
-          "q": "Arrange the steps of the proof that every Cauchy sequence in $\\mathbb{R}$ converges.",
+          "q": "Arrange the steps of the proof that a continuous function $f\\colon[a,b]\\to\\mathbb R$ that is bounded above has a largest value.",
           "items": [
-            "Show that the Cauchy sequence $(a_n)$ is bounded (take $\\varepsilon=1$ in the Cauchy condition and use finitely many initial terms to bound the rest).",
-            "Apply the Bolzano–Weierstrass theorem to extract a convergent subsequence $a_{n_k}\\to L$.",
-            "Use the Cauchy condition once more: given $\\varepsilon>0$, pick $N$ with $|a_m-a_n|<\\varepsilon/2$ for $m,n\\ge N$, and pick $k$ with $n_k\\ge N$ and $|a_{n_k}-L|<\\varepsilon/2$; conclude $|a_n-L|<\\varepsilon$ for all $n\\ge N$, so the whole sequence converges to $L$."
+            "Let $M=\\sup f([a,b])$. By completeness, this number exists.",
+            "For each $n$, choose $x_n\\in[a,b]$ with $f(x_n)\\gt M-\\frac1n$.",
+            "Choose a subsequence of $(x_n)$ that converges to a point $c\\in[a,b]$.",
+            "By continuity, $f$ of the subsequence converges to $f(c)$. So $f(c)=M$."
           ],
           "answer": [
             0,
             1,
-            2
+            2,
+            3
           ],
-          "explain": "Boundedness gives B–W a compact interval to work in; B–W produces a convergent subsequence; the Cauchy condition then promotes subsequential convergence to convergence of the whole sequence. Each step uses the previous one's conclusion, so the order is forced."
+          "explain": "First we need the number $M$. Then we need points whose values come near to it. The interval is closed and bounded, so a subsequence of these points has a limit $c$ in it. At the end, continuity gives $f(c)=M$."
         },
         {
           "type": "numeric",
@@ -118,7 +120,7 @@
         },
         {
           "type": "proof-completion",
-          "q": "You are proving the intermediate value theorem: if $f\\colon[a,b]\\to\\mathbb{R}$ is continuous with $f(a)<0\\lt f(b)$, then some $c\\in(a,b)$ has $f(c)=0$. The steps so far use the nested-interval bisection idea.",
+          "q": "You are proving the intermediate value theorem: if $f\\colon[a,b]\\to\\mathbb{R}$ is continuous with $f(a)<0\\lt f(b)$, then some $c\\in(a,b)$ has $f(c)=0$. Here are the first steps. How does the proof go on?",
           "steps": [
             "Set $S = \\{x\\in[a,b] : f(x) < 0\\}$. Since $a\\in S$, $S$ is nonempty, and $S$ is bounded above by $b$.",
             "Let $c = \\sup S \\in [a,b]$. By the least-upper-bound property of $\\mathbb{R}$, $c$ exists.",
@@ -156,7 +158,7 @@
             "The area under $f$ from $0$ to $a$"
           ],
           "answer": 1,
-          "hint": "The derivative is the best-linear-approximation characterization: $f'(a)$ is the (scalar) coefficient of the unique linear $L\\colon\\mathbb{R}\\to\\mathbb{R}$ for which the remainder is little-o of…",
+          "hint": "Which description still makes sense for a map between $\\mathbb R^n$ and $\\mathbb R^m$?",
           "explain": "The derivative is the best-linear-approximation characterization: $f'(a)$ is the (scalar) coefficient of the unique linear $L\\colon\\mathbb{R}\\to\\mathbb{R}$ for which the remainder is little-o of $|h|$. This is the formulation that generalizes to the Jacobian in several variables."
         },
         {
@@ -172,12 +174,12 @@
           "type": "mcq",
           "q": "Which is the correct proof-step order for the Mean Value Theorem applied to $f\\colon[a,b]\\to\\mathbb{R}$ differentiable on $(a,b)$?",
           "choices": [
-            "Define $g(x)=f(x)-f(a)-\\tfrac{f(b)-f(a)}{b-a}(x-a)$ → note $g(a)=g(b)=0$ → apply Rolle's theorem to obtain $c\\in(a,b)$ with $g'(c)=0$ → conclude $f'(c)=\\tfrac{f(b)-f(a)}{b-a}$",
+            "Apply Rolle directly to $f$ without any auxiliary function",
             "Apply the Extreme Value Theorem → set $f'=0$ → recover the average slope",
             "Use the FTC to write $f(b)-f(a)=\\int_a^b f'$ → bound the integral → obtain $c$ by IVT",
-            "Apply Rolle directly to $f$ without any auxiliary function"
+            "Define $g(x)=f(x)-f(a)-\\tfrac{f(b)-f(a)}{b-a}(x-a)$ → note $g(a)=g(b)=0$ → apply Rolle's theorem to obtain $c\\in(a,b)$ with $g'(c)=0$ → conclude $f'(c)=\\tfrac{f(b)-f(a)}{b-a}$"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "The standard proof introduces the auxiliary function $g$ that measures deviation from the secant line. $g(a)=g(b)=0$ satisfies Rolle's hypothesis (continuous on $[a,b]$, differentiable on $(a,b)$). Rolle gives $c$ with $g'(c)=0$, which unpacks to $f'(c)=(f(b)-f(a))/(b-a)$."
         },
         {
@@ -196,12 +198,12 @@
           "type": "mcq",
           "q": "Let $f_n(x)=x^n$ on $[0,1]$. Which statement is correct?",
           "choices": [
-            "$f_n$ converges uniformly to $0$ on $[0,1]$",
             "$f_n$ converges pointwise but not uniformly on $[0,1]$",
+            "$f_n$ converges uniformly to $0$ on $[0,1]$",
             "$f_n$ does not converge pointwise on $[0,1]$",
             "$f_n$ converges uniformly on $[0,1]$ to a discontinuous limit"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "For $x\\in[0,1)$, $x^n\\to 0$; at $x=1$, $f_n(1)=1\\to 1$. Pointwise limit is discontinuous. Since $\\sup_{[0,1]}|f_n-f|=1$ for every $n$, convergence is not uniform — uniform convergence preserves continuity."
         },
         {
@@ -216,11 +218,11 @@
           "q": "Suppose $f_n\\colon[0,1]\\to\\mathbb{R}$ are continuous and $f_n\\to f$ uniformly. Which is TRUE?",
           "choices": [
             "$f$ need not be continuous",
-            "$f$ is continuous and $\\int_0^1 f_n \\to \\int_0^1 f$",
             "$f$ is always differentiable",
+            "$f$ is continuous and $\\int_0^1 f_n \\to \\int_0^1 f$",
             "The convergence is automatically pointwise-but-not-uniform"
           ],
-          "answer": 1,
+          "answer": 2,
           "explain": "Uniform limits of continuous functions are continuous (standard $\\varepsilon/3$ argument), and uniform convergence on $[a,b]$ lets you swap limit and Riemann integral. Uniform convergence does NOT in general preserve differentiability — additional hypotheses are needed there."
         }
       ],
@@ -230,11 +232,11 @@
           "q": "Which chain of implications is correct for sequences of functions on $[0,1]$?",
           "choices": [
             "Uniform convergence $\\Rightarrow$ pointwise convergence; pointwise convergence $\\Rightarrow$ uniform convergence",
-            "Uniform convergence $\\Rightarrow$ pointwise convergence; pointwise convergence $\\not\\Rightarrow$ uniform convergence",
             "Pointwise convergence $\\Rightarrow$ uniform convergence $\\Rightarrow$ convergence in $L^2$",
+            "Uniform convergence $\\Rightarrow$ pointwise convergence; pointwise convergence $\\not\\Rightarrow$ uniform convergence",
             "Uniform convergence and pointwise convergence are equivalent on compact sets"
           ],
-          "answer": 1,
+          "answer": 2,
           "explain": "Uniform convergence is strictly stronger: $\\|f_n-f\\|_\\infty\\to 0$ forces pointwise convergence. The converse fails — $f_n(x)=x^n$ converges pointwise to the discontinuous indicator of $\\{1\\}$, but $\\sup|f_n-f|=1$ for all $n$."
         },
         {
@@ -253,12 +255,12 @@
           "type": "mcq",
           "q": "Which function is NOT Riemann-integrable on $[0,1]$?",
           "choices": [
-            "A continuous function",
+            "The indicator $\\mathbf{1}_{\\mathbb{Q}\\cap[0,1]}$ of the rationals",
             "A bounded monotone function",
             "A bounded function with only countably many discontinuities",
-            "The indicator $\\mathbf{1}_{\\mathbb{Q}\\cap[0,1]}$ of the rationals"
+            "A continuous function"
           ],
-          "answer": 3,
+          "answer": 0,
           "explain": "Continuous functions, monotone functions, and bounded functions discontinuous on a measure-zero set are all Riemann-integrable (Lebesgue's criterion). The Dirichlet indicator is discontinuous everywhere in $[0,1]$, and its upper sum is always $1$, lower sum always $0$ — not Riemann-integrable."
         },
         {
@@ -282,19 +284,19 @@
           "q": "Which correctly orders the steps to prove the Fundamental Theorem of Calculus (Part 1): if $f$ is continuous on $[a,b]$, then $F(x)=\\int_a^x f(t)\\,dt$ satisfies $F'(x)=f(x)$?",
           "choices": [
             "Write $F(x+h)-F(x)=\\int_x^{x+h}f(t)\\,dt$ → bound by $h\\cdot\\sup|f|$ → take $h\\to 0$",
-            "Write $F(x+h)-F(x)=\\int_x^{x+h}f(t)\\,dt$ → apply MVT for integrals to get $f(c_h)\\cdot h$ for some $c_h$ between $x$ and $x+h$ → use continuity of $f$ to take $h\\to 0$ and obtain $f(x)$",
+            "Apply Fubini's theorem to swap order of integration",
             "Differentiate under the integral sign using the Leibniz rule directly",
-            "Apply Fubini's theorem to swap order of integration"
+            "Write $F(x+h)-F(x)=\\int_x^{x+h}f(t)\\,dt$ → apply MVT for integrals to get $f(c_h)\\cdot h$ for some $c_h$ between $x$ and $x+h$ → use continuity of $f$ to take $h\\to 0$ and obtain $f(x)$"
           ],
-          "answer": 1,
+          "answer": 3,
           "explain": "The clean proof uses the MVT for integrals: $\\frac{F(x+h)-F(x)}{h}=\\frac{1}{h}\\int_x^{x+h}f(t)\\,dt=f(c_h)$ where $c_h$ lies between $x$ and $x+h$. As $h\\to 0$, $c_h\\to x$, and continuity of $f$ gives $f(c_h)\\to f(x)$."
         },
         {
           "type": "numeric",
-          "q": "Let $f(x) = \\begin{cases}x\\sin(1/x) & x\\ne 0 \\\\ 0 & x=0\\end{cases}$. Is $f$ Riemann-integrable on $[-1,1]$? Compute $\\int_{-1}^1 |f(x)|\\,dx$ to 4 decimal places. (Hint: the integral equals $2\\int_0^1 x|\\sin(1/x)|\\,dx\\approx 0.8536$.)",
-          "answer": 0.8536,
-          "tol": 0.005,
-          "explain": "$f$ is bounded and continuous except at $0$ (a single point, measure zero), so it is Riemann-integrable by Lebesgue's criterion. Numerically, $\\int_0^1 x|\\sin(1/x)|\\,dx\\approx 0.4268$, so $\\int_{-1}^1 |x\\sin(1/x)|\\,dx=2\\int_0^1 x|\\sin(1/x)|\\,dx\\approx 0.8536$."
+          "q": "Let $f(x)=x$ if $x$ is rational and $f(x)=0$ if $x$ is irrational. What is the infimum of all upper sums of $f$ on $[0,1]$?",
+          "answer": 0.5,
+          "tol": 0.001,
+          "explain": "On every interval $[x_{k-1},x_k]$ the supremum of $f$ is $x_k$, because there are rational numbers as near to $x_k$ as we like. So the upper sums of $f$ are the upper sums of the function $x$, with infimum $\\int_0^1x\\,dx=\\tfrac12$. All lower sums are $0$, so $f$ is not Riemann integrable."
         }
       ]
     },
@@ -306,11 +308,11 @@
           "q": "For $F\\colon\\mathbb{R}^n\\to\\mathbb{R}^m$, the total derivative $DF(a)$ is:",
           "choices": [
             "A scalar",
-            "The vector of partial derivatives at $a$",
             "A linear map $\\mathbb{R}^n\\to\\mathbb{R}^m$ represented by the Jacobian matrix",
+            "The vector of partial derivatives at $a$",
             "The determinant of the Jacobian"
           ],
-          "answer": 2,
+          "answer": 1,
           "explain": "$DF(a)$ is the best linear approximation — a linear map from $\\mathbb{R}^n$ to $\\mathbb{R}^m$. In the standard bases it is the Jacobian matrix $[\\partial F^i/\\partial x_j]$. For scalar-valued $F$ ($m=1$) the Jacobian is a row vector, not a scalar."
         },
         {
@@ -325,11 +327,11 @@
           "q": "Existence of all partial derivatives of $f\\colon\\mathbb{R}^2\\to\\mathbb{R}$ at $a$ implies:",
           "choices": [
             "$f$ is differentiable at $a$",
-            "$f$ is continuous at $a$",
             "Nothing about differentiability or continuity at $a$",
+            "$f$ is continuous at $a$",
             "$f$ is $C^1$ near $a$"
           ],
-          "answer": 2,
+          "answer": 1,
           "explain": "Bare existence of partials is too weak. The standard counterexample $f(x,y) = xy/(x^2+y^2)$ (with $f(0,0)=0$) has both partials at the origin yet fails to be continuous — let alone differentiable — there. Continuity of the partials in a neighborhood is the standard sufficient condition."
         }
       ],
@@ -339,11 +341,11 @@
           "q": "Which is a valid counterexample showing that existence of all directional derivatives at a point does NOT imply differentiability?",
           "choices": [
             "$f(x,y)=x^2+y^2$ at the origin",
-            "$f(x,y)=\\frac{x^2y}{x^4+y^2}$ (extended by $0$ at the origin) — all directional derivatives exist at $(0,0)$ yet $f$ is not continuous there",
+            "$f(x,y)=|x|+|y|$ at the origin",
             "$f(x,y)=xy$ at the origin",
-            "$f(x,y)=|x|+|y|$ at the origin"
+            "$f(x,y)=\\frac{x^2y}{x^4+y^2}$ (extended by $0$ at the origin) — all directional derivatives exist at $(0,0)$ yet $f$ is not continuous there"
           ],
-          "answer": 1,
+          "answer": 3,
           "hint": "Straight lines see zero; try a parabolic path into the origin instead.",
           "explain": "Along any ray $(t\\cos\\theta, t\\sin\\theta)$, the function $f$ tends to $0$ as $t\\to 0$, and all directional derivatives at the origin exist: $D_vf(0)=v_1^2/v_2$ if $v_2\\ne 0$, and $0$ if $v_2=0$. But along the parabolic curve $y=x^2$, $f(x,x^2)=1/2\\not\\to 0$. Thus $f$ is not continuous (let alone differentiable) at the origin."
         },
@@ -370,12 +372,12 @@
           "type": "mcq",
           "q": "Fubini's theorem (Riemann form) lets you swap iterated integrals $\\iint_{[a,b]\\times[c,d]} f$ when:",
           "choices": [
-            "$f$ is any function",
             "$f$ is Riemann-integrable on the box and each slice is Riemann-integrable",
+            "$f$ is any function",
             "$f$ is unbounded",
             "$f$ takes only nonnegative values"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "Fubini in the Riemann setting requires integrability on the box plus integrability of slices. Continuity of $f$ is the usual sufficient hypothesis. Tonelli's theorem handles nonnegative measurable functions in the Lebesgue setting without requiring a priori integrability."
         },
         {
@@ -392,11 +394,11 @@
           "q": "Fubini's theorem can fail for signed integrands. Which is the standard counterexample showing $\\int_0^1\\int_0^1 f(x,y)\\,dx\\,dy \\ne \\int_0^1\\int_0^1 f(x,y)\\,dy\\,dx$?",
           "choices": [
             "$f(x,y)=x-y$ on $[0,1]^2$",
-            "$f(x,y)=\\frac{x^2-y^2}{(x^2+y^2)^2}$ on $[0,1]^2$, where $\\int_0^1\\int_0^1 f\\,dx\\,dy=-\\pi/4$ and $\\int_0^1\\int_0^1 f\\,dy\\,dx=\\pi/4$",
             "$f(x,y)=e^{-(x+y)}$ on $[0,\\infty)^2$",
+            "$f(x,y)=\\frac{x^2-y^2}{(x^2+y^2)^2}$ on $[0,1]^2$, where $\\int_0^1\\int_0^1 f\\,dx\\,dy=-\\pi/4$ and $\\int_0^1\\int_0^1 f\\,dy\\,dx=\\pi/4$",
             "$f(x,y)=\\sin(xy)$ on $[0,1]^2$"
           ],
-          "answer": 1,
+          "answer": 2,
           "hint": "Look for an integrand where $\\iint|f|$ diverges near the origin.",
           "explain": "Fubini requires $\\iint|f|<\\infty$. For $f=(x^2-y^2)/(x^2+y^2)^2$ on $[0,1]^2$ the double integral of $|f|$ diverges, so Tonelli's condition fails and the two iterated integrals differ by a sign: $-\\pi/4$ with $dx$ inside, $\\pi/4$ with $dy$ inside."
         },
@@ -417,12 +419,12 @@
           "q": "Let $F\\colon\\mathbb{R}^n\\to\\mathbb{R}^n$ be $C^1$. The inverse function theorem says $F$ is a local diffeomorphism near $a$ when:",
           "choices": [
             "$F(a) = 0$",
-            "$\\det J_F(a) \\neq 0$",
             "$J_F(a) = I$",
+            "$\\det J_F(a) \\neq 0$",
             "$F$ is injective on some neighborhood of $a$"
           ],
-          "answer": 1,
-          "hint": "IFT: if $F$ is $C^1$ on an open neighborhood of $a$ and the Jacobian $J_F(a)$ is invertible (equivalently, $\\det J_F(a)\\neq 0$), then $F$ restricts to a $C^1$-diffeomorphism between open…",
+          "answer": 2,
+          "hint": "For which linear maps is there an inverse map?",
           "explain": "IFT: if $F$ is $C^1$ on an open neighborhood of $a$ and the Jacobian $J_F(a)$ is invertible (equivalently, $\\det J_F(a)\\neq 0$), then $F$ restricts to a $C^1$-diffeomorphism between open neighborhoods of $a$ and $F(a)$."
         },
         {
@@ -436,12 +438,12 @@
           "type": "mcq",
           "q": "Let $F$ be $C^1$ near $(x_0,y_0)$ with $F(x_0,y_0)=0$. The implicit function theorem fails to guarantee a local solution $y = g(x)$ of $F(x,y) = 0$ precisely when:",
           "choices": [
-            "$\\partial F/\\partial y(x_0, y_0) \\neq 0$",
             "$\\partial F/\\partial y(x_0, y_0) = 0$",
+            "$\\partial F/\\partial y(x_0, y_0) \\neq 0$",
             "$\\partial F/\\partial x(x_0, y_0) = 0$",
             "$\\partial F/\\partial x(x_0, y_0) \\neq 0$"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "The $y$-block Jacobian (here $\\partial F/\\partial y$) must be invertible. If $\\partial F/\\partial y(x_0, y_0) = 0$, IFT does not apply. If $\\partial F/\\partial x\\ne 0$ there, the tangent to $\\{F=0\\}$ is vertical, and the curve may fail to be locally a graph $y = g(x)$ (e.g., the unit circle at $(\\pm 1, 0)$)."
         }
       ],
@@ -450,12 +452,12 @@
           "type": "mcq",
           "q": "Which is the correct proof-step order for the Inverse Function Theorem (IFT) for $F\\colon\\mathbb{R}^n\\to\\mathbb{R}^n$, $C^1$, $\\det J_F(a)\\ne 0$?",
           "choices": [
-            "Continuity of $\\det J_F$ near $a$ → $J_F$ invertible on a neighborhood $U$ → apply the contraction mapping principle to construct a local $C^1$ inverse $G$ → verify $DG(F(x))=(J_F(x))^{-1}$",
+            "Show $\\ker J_F(a)=0$ → integrate along paths to define $G$ → verify continuity",
             "Apply the implicit function theorem to $G\\circ F=\\mathrm{id}$ to recover $G$ → use the chain rule",
             "Show $F$ is injective globally → conclude a global inverse exists → restrict to a neighborhood",
-            "Show $\\ker J_F(a)=0$ → integrate along paths to define $G$ → verify continuity"
+            "Continuity of $\\det J_F$ near $a$ → $J_F$ invertible on a neighborhood $U$ → apply the contraction mapping principle to construct a local $C^1$ inverse $G$ → verify $DG(F(x))=(J_F(x))^{-1}$"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "Standard proof chain: (1) $\\det J_F$ is continuous, so $J_F$ stays invertible near $a$. (2) Use the contraction mapping theorem (Banach fixed-point) on a suitable ball to produce a unique local inverse. (3) Differentiate $G(F(x))=x$ via the chain rule to get $DG(y)=(J_F(G(y)))^{-1}$, establishing $C^1$ regularity."
         },
         {
@@ -475,11 +477,11 @@
           "q": "Which test most cleanly shows that $\\sum_{n\\ge 0} 1/n!$ converges?",
           "choices": [
             "Comparison test against $\\sum 1/n$",
-            "Integral test against $\\int 1/x\\,dx$",
             "Ratio test: $|a_{n+1}/a_n| = 1/(n+1) \\to 0 < 1$",
+            "Integral test against $\\int 1/x\\,dx$",
             "Divergence test: $a_n \\not\\to 0$"
           ],
-          "answer": 2,
+          "answer": 1,
           "explain": "The ratio $a_{n+1}/a_n = (1/(n+1)!)/(1/n!) = 1/(n+1) \\to 0$. Since $L=0<1$, the ratio test gives absolute convergence (here to $e$). Comparison against $1/n$ fails in the wrong direction, and the integral test needs a nice integrable function on $[1,\\infty)$."
         },
         {
@@ -508,11 +510,11 @@
           "q": "Which example shows the root test can succeed when the ratio test is inconclusive?",
           "choices": [
             "$\\sum 1/n^2$ (both succeed)",
-            "$a_n = 2^{-n}$ if $n$ even, $a_n = 2^{-n+1}$ if $n$ odd: ratios oscillate (limit does not exist) but $\\limsup |a_n|^{1/n} = 1/2 < 1$",
+            "$\\sum n!$",
             "$\\sum 1/n$ (both fail)",
-            "$\\sum n!$"
+            "$a_n = 2^{-n}$ if $n$ even, $a_n = 2^{-n+1}$ if $n$ odd: ratios oscillate (limit does not exist) but $\\limsup |a_n|^{1/n} = 1/2 < 1$"
           ],
-          "answer": 1,
+          "answer": 3,
           "hint": "Pick $a_n$ where the ratio oscillates but $|a_n|^{1/n}$ has a clean limsup.",
           "explain": "For the oscillating sequence, consecutive ratios toggle between $1$ and $1/4$, so $\\lim |a_{n+1}/a_n|$ does not exist and the ratio test is inconclusive. But $|a_n|^{1/n} \\to 1/2 < 1$, so the root test certifies convergence. In general $\\limsup |a_n|^{1/n} \\le \\limsup |a_{n+1}/a_n|$, so root is at least as powerful as ratio."
         },
@@ -549,12 +551,12 @@
           "type": "mcq",
           "q": "Which power series has radius of convergence $R = \\infty$?",
           "choices": [
-            "$\\sum x^n$",
-            "$\\sum x^n/n$",
             "$\\sum x^n/n!$",
+            "$\\sum x^n/n$",
+            "$\\sum x^n$",
             "$\\sum n!\\,x^n$"
           ],
-          "answer": 2,
+          "answer": 0,
           "explain": "For $\\sum x^n/n!$, the ratio $|a_{n+1}/a_n| = 1/(n+1) \\to 0$, so $1/R = 0$ and $R = \\infty$. This is the exponential series. By contrast $\\sum n!\\,x^n$ has $R=0$, and $\\sum x^n$, $\\sum x^n/n$ both have $R=1$."
         },
         {
@@ -571,11 +573,11 @@
           "q": "On the boundary of the disk of convergence, behavior can differ. Which description is correct for $\\sum x^n/n$ at $x = \\pm 1$?",
           "choices": [
             "Converges at both $x=1$ and $x=-1$",
-            "Converges at $x=-1$ (alternating harmonic), diverges at $x=1$ (harmonic)",
             "Diverges at both endpoints",
+            "Converges at $x=-1$ (alternating harmonic), diverges at $x=1$ (harmonic)",
             "The series is not defined at $\\pm 1$"
           ],
-          "answer": 1,
+          "answer": 2,
           "hint": "Plug in each endpoint and recognize the resulting numeric series.",
           "explain": "At $x=1$ the series becomes $\\sum 1/n$ (harmonic, divergent). At $x=-1$ it becomes $\\sum (-1)^n/n$ (alternating harmonic, conditionally convergent). The radius $R=1$ alone does not determine boundary behavior; Abel's theorem handles the convergent endpoint."
         },
@@ -587,12 +589,12 @@
             "By definition of limsup, for all but finitely many $n$ we have $|a_n|^{1/n} < 1/\\rho$."
           ],
           "choices": [
-            "Conclude $|a_n x^n| < (|x|/\\rho)^n$ for large $n$; since $|x|/\\rho < 1$, the geometric series dominates, so $\\sum a_n x^n$ converges absolutely.",
-            "Differentiate term by term and apply Fubini.",
             "Use the root test at $x = R$ itself, concluding convergence on the closed disk.",
+            "Differentiate term by term and apply Fubini.",
+            "Conclude $|a_n x^n| < (|x|/\\rho)^n$ for large $n$; since $|x|/\\rho < 1$, the geometric series dominates, so $\\sum a_n x^n$ converges absolutely.",
             "Note $a_n$ is bounded, so the series converges by comparison with $\\sum 1/n^2$."
           ],
-          "answer": 0,
+          "answer": 2,
           "hint": "You need a geometric bound on $|a_n x^n|$.",
           "explain": "Multiplying the bound $|a_n| < \\rho^{-n}$ by $|x|^n$ gives $|a_n x^n| < (|x|/\\rho)^n$, a convergent geometric series. So the power series converges absolutely for $|x|\\lt R$. The reverse direction (divergence for $|x|>R$) uses a symmetric argument: infinitely many $|a_n|^{1/n}$ are near $1/R$, making terms not go to zero."
         }
@@ -605,12 +607,12 @@
           "type": "mcq",
           "q": "A subset $A$ of a metric space $X$ is \"nowhere dense\" iff:",
           "choices": [
-            "$A$ is finite",
             "The closure $\\overline{A}$ has empty interior",
+            "$A$ is finite",
             "$A$ is disjoint from every open set",
             "$A$ is both open and closed"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "Nowhere dense means $\\mathrm{int}(\\overline{A}) = \\varnothing$: the closure contains no open ball. Equivalently, every nonempty open set has a nonempty open subset disjoint from $A$. Finite sets in $\\mathbb{R}$ qualify, but so do Cantor-like sets, which are uncountable."
         },
         {
@@ -631,10 +633,10 @@
           "choices": [
             "The union is not countable.",
             "Singletons are not nowhere dense in $[0,1]$.",
-            "$\\mathbb{Q}\\cap[0,1]$ is not complete, so Baire's theorem does not apply to it.",
-            "$\\mathbb{Q}\\cap[0,1]$ is closed in $[0,1]$."
+            "$\\mathbb{Q}\\cap[0,1]$ is closed in $[0,1]$.",
+            "$\\mathbb{Q}\\cap[0,1]$ is not complete, so Baire's theorem does not apply to it."
           ],
-          "answer": 2,
+          "answer": 3,
           "hint": "Which hypothesis of Baire's theorem does $\\mathbb{Q}\\cap[0,1]$ fail?",
           "explain": "$\\mathbb{Q}\\cap[0,1]$ is countable, so it is a countable union of nowhere-dense singletons: it is meager. Baire's theorem says a nonempty <em>complete</em> metric space is never such a union of sets nowhere dense in it, and $\\mathbb{Q}\\cap[0,1]$ is not complete. For $[0,1]$, which is complete, the theorem shows that countably many nowhere-dense sets never fill it, so irrationals must exist."
         }
@@ -645,11 +647,11 @@
           "q": "Why doesn't Baire's theorem give a contradiction when applied to $\\mathbb{Q}$ (with the subspace metric from $\\mathbb{R}$)?",
           "choices": [
             "$\\mathbb{Q}$ is not a metric space",
-            "$\\mathbb{Q}$ is complete under the subspace metric",
             "$\\mathbb{Q}$ is not complete, so Baire does not apply",
+            "$\\mathbb{Q}$ is complete under the subspace metric",
             "Singletons in $\\mathbb{Q}$ are not nowhere dense"
           ],
-          "answer": 2,
+          "answer": 1,
           "hint": "What goes wrong with Cauchy sequences of rationals?",
           "explain": "$\\mathbb{Q}$ is a countable union of singletons, each of which is nowhere dense (in $\\mathbb{Q}$, because between any two rationals lies another). If Baire applied, $\\mathbb{Q}$ would be non-meager in itself — contradiction. The resolution: $\\mathbb{Q}$ is not complete ($(1, 1.4, 1.41, 1.414, \\dots)$ is Cauchy in $\\mathbb{Q}$ with no rational limit), so Baire's hypothesis fails."
         },
@@ -703,12 +705,12 @@
           "type": "mcq",
           "q": "The Cantor function (devil's staircase) $c\\colon[0,1]\\to[0,1]$ is continuous, nondecreasing, with $c(0)=0$ and $c(1)=1$, and $c'(x) = 0$ almost everywhere (on the complement of the Cantor set). What does this imply?",
           "choices": [
-            "FTC Part II fails for $c$: $\\int_0^1 c'(x)\\,dx = 0 \\ne 1 = c(1) - c(0)$",
+            "$c$ has no derivative anywhere",
             "FTC Part II still holds because $c$ is continuous",
             "$c$ is not Riemann-integrable",
-            "$c$ has no derivative anywhere"
+            "FTC Part II fails for $c$: $\\int_0^1 c'(x)\\,dx = 0 \\ne 1 = c(1) - c(0)$"
           ],
-          "answer": 0,
+          "answer": 3,
           "hint": "Check whether $\\int c' = c(1) - c(0)$.",
           "explain": "$c'=0$ a.e. gives $\\int_0^1 c'=0$ in Lebesgue, yet $c(1)-c(0)=1$. FTC Part II fails because $c$ is continuous but not absolutely continuous. The class where FTC Part II holds in Lebesgue theory is AC: $F$ absolutely continuous on $[a,b]$ iff $F'$ exists a.e., is integrable, and $\\int_a^x F' = F(x) - F(a)$."
         },
@@ -738,12 +740,12 @@
           "type": "mcq",
           "q": "Why can a nonzero polynomial never be compactly supported?",
           "choices": [
-            "Polynomials are always bounded",
             "A polynomial vanishing on an open interval is identically zero (identity theorem)",
+            "Polynomials are always bounded",
             "Polynomials have no derivatives",
             "Polynomials are discontinuous"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "If $p$ is a polynomial with compact support, then $p$ vanishes outside some bounded interval — in particular, on an open half-line. A polynomial vanishing on an infinite set is the zero polynomial (or more strongly, vanishing on an open set). Smooth bumps like $\\exp(-1/(1-x^2))$ dodge this by being non-analytic at $x=\\pm 1$."
         },
         {
@@ -758,11 +760,11 @@
           "q": "$C^\\infty_c(\\mathbb{R})$ (smooth compactly supported functions) is dense in which space?",
           "choices": [
             "Only in $C^\\infty(\\mathbb{R})$",
-            "In $L^p(\\mathbb{R})$ for every $1 \\le p < \\infty$",
             "In $L^\\infty(\\mathbb{R})$ with the sup norm",
+            "In $L^p(\\mathbb{R})$ for every $1 \\le p < \\infty$",
             "In nowhere — it is a strict subspace"
           ],
-          "answer": 1,
+          "answer": 2,
           "explain": "$C^\\infty_c$ is dense in $L^p$ for $1 \\le p < \\infty$, via mollification plus truncation. It is NOT dense in $L^\\infty$ (the sup-norm closure of compactly supported functions is $C_0$, functions vanishing at infinity). This density is why distributional derivatives and Sobolev approximations work."
         }
       ],
@@ -776,25 +778,25 @@
             "Each $f_n$ is smooth with $f_n^{(n)}(0) = a_n$ and $f_n^{(k)}(0) = 0$ for $k < n$."
           ],
           "choices": [
-            "Choose $\\lambda_n$ large enough so that $\\|f_n^{(k)}\\|_\\infty < 2^{-n}$ for all $k < n$; then $f = \\sum f_n$ converges in $C^\\infty$ and $f^{(n)}(0) = a_n$.",
-            "Set $\\lambda_n = 1$ and apply the closed graph theorem.",
             "Let $f = \\sum a_n x^n / n!$ (the Taylor series) and invoke uniform convergence on compact sets.",
+            "Set $\\lambda_n = 1$ and apply the closed graph theorem.",
+            "Choose $\\lambda_n$ large enough so that $\\|f_n^{(k)}\\|_\\infty < 2^{-n}$ for all $k < n$; then $f = \\sum f_n$ converges in $C^\\infty$ and $f^{(n)}(0) = a_n$.",
             "Use the inverse function theorem to produce $f$ directly from the sequence."
           ],
-          "answer": 0,
+          "answer": 2,
           "hint": "The key issue is making the tail sum's $k$-th derivatives converge.",
-          "explain": "The delicate step is controlling all lower derivatives. Scaling the cutoff support very narrowly (large $\\lambda_n$) makes each $f_n$'s $k$-th derivatives for $k\\lt n$ tiny in sup norm. Choosing $\\lambda_n$ to enforce $\\|f_n^{(k)}\\|_\\infty < 2^{-n}$ for all $k\\lt n$ makes $\\sum f_n^{(k)}$ converge uniformly for every $k$. Hence $f=\\sum f_n$ is smooth with the prescribed derivatives at $0$. The naive Taylor series (choice 3) can diverge everywhere except $x=0$."
+          "explain": "The delicate step is controlling all lower derivatives. Scaling the cutoff support very narrowly (large $\\lambda_n$) makes each $f_n$'s $k$-th derivatives for $k\\lt n$ tiny in sup norm. Choosing $\\lambda_n$ to enforce $\\|f_n^{(k)}\\|_\\infty < 2^{-n}$ for all $k\\lt n$ makes $\\sum f_n^{(k)}$ converge uniformly for every $k$. Hence $f=\\sum f_n$ is smooth with the prescribed derivatives at $0$. The Taylor series alone can diverge everywhere except $x=0$."
         },
         {
           "type": "mcq",
           "q": "A student argues: \"Mollifying $f \\in L^1(\\mathbb{R})$ by $\\eta_\\varepsilon$ gives $f_\\varepsilon \\to f$ in $L^1$, so $f_\\varepsilon(x) \\to f(x)$ pointwise for every $x$.\" Where does this reasoning go wrong?",
           "choices": [
-            "Mollification does not converge in $L^1$",
             "$L^1$ convergence does NOT imply pointwise convergence; only pointwise a.e. convergence along a subsequence",
+            "Mollification does not converge in $L^1$",
             "Mollifiers are not integrable",
             "$f_\\varepsilon$ is never smooth"
           ],
-          "answer": 1,
+          "answer": 0,
           "hint": "$L^1$ convergence and pointwise convergence disagree.",
           "explain": "$L^1$ convergence controls $\\int |f_\\varepsilon - f|$, not $|f_\\varepsilon(x) - f(x)|$ at any individual $x$. The classic sliding-bump example in $L^1$ converges to $0$ without converging pointwise anywhere. From $L^1$ convergence alone one gets a.e. convergence only along a subsequence. For mollifiers the whole family does converge at almost every $x$ (at every Lebesgue point of $f$), but that is a separate theorem, and it still says nothing at the remaining points. For continuous $f$, however, $f_\\varepsilon \\to f$ uniformly on compacts."
         }
@@ -813,18 +815,18 @@
             "$\\sup_{f\\in\\mathcal{F}} \\|f\\|_\\infty < \\infty$"
           ],
           "answer": 1,
-          "explain": "Equicontinuity is uniform continuity with the $\\delta$ shared across all members of the family. Merely being continuous (even uniformly continuous individually) is not enough — the $\\delta$ must not depend on which $f\\in\\mathcal{F}$ you picked. Pointwise boundedness (choice 4) is the second Arzelà–Ascoli hypothesis, not equicontinuity."
+          "explain": "Equicontinuity is uniform continuity with the $\\delta$ shared across all members of the family. Merely being continuous (even uniformly continuous individually) is not enough — the $\\delta$ must not depend on which $f\\in\\mathcal{F}$ you picked. Boundedness is the second Arzelà–Ascoli hypothesis, not equicontinuity."
         },
         {
           "type": "mcq",
           "q": "$C[a,b]$ with the sup norm $\\|f\\|_\\infty = \\sup_{x\\in[a,b]} |f(x)|$ is:",
           "choices": [
-            "A Banach space (complete normed)",
+            "Not a vector space",
             "A Hilbert space",
             "A non-complete normed space",
-            "Not a vector space"
+            "A Banach space (complete normed)"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "$C[a,b]$ is complete under the sup norm because uniform limits of continuous functions are continuous (§4). So it is a Banach space. It is NOT a Hilbert space in general — the sup norm is not induced by an inner product (the parallelogram law fails)."
         },
         {
@@ -885,12 +887,12 @@
           "q": "Which function on $[0,1]$ has $V_0^1(f) = +\\infty$?",
           "choices": [
             "$f(x)=x^2$",
-            "$f(x)=|x-1/2|$",
             "$f(x)=x\\sin(1/x)$ for $x>0$, $f(0)=0$",
+            "$f(x)=|x-1/2|$",
             "Any monotone function"
           ],
-          "answer": 2,
-          "hint": "Look for a function whose oscillations on $(0,1]$ have summable amplitudes — or not.",
+          "answer": 1,
+          "hint": "Add the changes between the turns. For which function is the sum infinite?",
           "explain": "On the partition $x_k=2/((2k+1)\\pi)$, $|f(x_k)-f(x_{k+1})|\\sim 2/((2k+1)\\pi)$, and $\\sum 1/(2k+1)$ diverges. So $V_0^1(f)=\\infty$ even though $f$ is continuous. Both $x^2$ and $|x-1/2|$ are piecewise monotone with finite TV; monotone functions on $[a,b]$ always have $V=|f(b)-f(a)|<\\infty$."
         },
         {
@@ -924,7 +926,7 @@
             "$f$ is Lipschitz."
           ],
           "answer": 1,
-          "hint": "AC strengthens uniform continuity from \"one interval\" to \"finitely many disjoint intervals of small total length\".",
+          "hint": "Uniform continuity speaks about one short interval. What must change so that the Cantor function is excluded?",
           "explain": "AC is uniform continuity upgraded to disjoint unions: small total length forces small total variation. Lipschitz $\\Rightarrow$ AC $\\Rightarrow$ BV $\\cap$ continuous, but neither converse holds. The Cantor function is continuous + BV but not AC."
         },
         {
@@ -963,11 +965,11 @@
           "choices": [
             "$\\mathcal V$ is finite and covers $E$.",
             "Every $x\\in E$ belongs to some interval of $\\mathcal V$.",
-            "For every $x\\in E$ and every $\\varepsilon>0$ there is an interval $I\\in\\mathcal V$ with $x\\in I$ and $|I|<\\varepsilon$.",
-            "All intervals of $\\mathcal V$ have the same length."
+            "All intervals of $\\mathcal V$ have the same length.",
+            "For every $x\\in E$ and every $\\varepsilon>0$ there is an interval $I\\in\\mathcal V$ with $x\\in I$ and $|I|<\\varepsilon$."
           ],
-          "answer": 2,
-          "hint": "The defining feature is \"arbitrarily small intervals through every point\".",
+          "answer": 3,
+          "hint": "What do we need, so that we can always avoid the intervals that we already have?",
           "explain": "Vitali requires that every point of $E$ lie in intervals of $\\mathcal V$ of arbitrarily small length. This is what makes the disjoint-extraction argument work: at each stage one can find an interval avoiding what's already been picked."
         },
         {
@@ -990,7 +992,7 @@
             0,
             1
           ],
-          "explain": "Vitali underwrites the a.e. differentiability of monotone functions (the upper/lower derivative comparison reduces to a Vitali-style covering of \"bad\" Dini-derivative sets) and the Lebesgue differentiation theorem (controlling $|\\{x:Mf(x)>\\lambda\\}|$). The third option is incoherent: Vitali asserts the *existence* of an almost-covering disjoint family, not a counterexample to it. The fourth option confuses Vitali with compactness; Vitali says nothing about finite subcovers."
+          "explain": "The differentiation theorem uses the lemma for the bound of the maximal function. The derivative of monotone functions needs a covering argument of the same kind. The lemma gives disjoint intervals that cover almost everything, so it is not a counterexample to Heine–Borel. It also says nothing about finite covers of a set of measure $0$."
         }
       ]
     },
@@ -1001,12 +1003,12 @@
           "type": "mcq",
           "q": "The Lebesgue differentiation theorem states: for $f\\in L^1_{\\mathrm{loc}}(\\mathbb{R})$,",
           "choices": [
-            "$\\lim_{r\\to 0}\\frac{1}{2r}\\int_{x-r}^{x+r} f(t)\\,dt = f(x)$ for every $x\\in\\mathbb{R}$.",
             "$\\lim_{r\\to 0}\\frac{1}{2r}\\int_{x-r}^{x+r} f(t)\\,dt = f(x)$ for almost every $x\\in\\mathbb{R}$.",
+            "$\\lim_{r\\to 0}\\frac{1}{2r}\\int_{x-r}^{x+r} f(t)\\,dt = f(x)$ for every $x\\in\\mathbb{R}$.",
             "$\\lim_{r\\to 0}\\frac{1}{2r}\\int_{x-r}^{x+r} f(t)\\,dt$ exists at every $x$ but need not equal $f(x)$.",
             "The averages converge to the essential supremum of $f$ near $x$."
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "The conclusion holds at almost every $x$ (the Lebesgue points), not everywhere. For $f$ continuous it holds at every $x$; for general $L^1_{\\mathrm{loc}}$ one cannot improve beyond \"almost every\" — at points of essential discontinuity the average can fail to track $f(x)$."
         },
         {
@@ -1031,7 +1033,7 @@
             2,
             3
           ],
-          "explain": "(0) The difference quotient of $F$ is the average of $f$ over $[x,x+h]$, which tends to $f(x)$ at every Lebesgue point. (2) Apply LDT to $f=\\mathbf 1_E$: the average over $[x-r,x+r]$ is $|E\\cap[x-r,x+r]|/(2r)$, converging to $1$ at a.e. point of $E$. (3) Differentiate $F(x)=\\int_a^x f$: $F'=f$ a.e. by (0), and $F\\equiv 0$ forces $F'=0$ a.e., i.e. $f=0$ a.e. The remaining option (\"every $f\\in L^1_{\\mathrm{loc}}$ is continuous a.e.\") is false — e.g. $\\mathbf 1_{\\mathbb Q}\\in L^1_{\\mathrm{loc}}$ is discontinuous everywhere — so it is not part of LDT's content."
+          "explain": "For the derivative of $F$: the difference quotient is the average of $f$ over $[x,x+h]$, and it tends to $f(x)$ at almost every $x$. For the density points: apply the theorem to $\\mathbf 1_E$. If $\\int_a^xf=0$ for all $x$, then $F=0$, so $f=F'=0$ almost everywhere. The statement about continuity is false: $\\mathbf 1_{\\mathbb Q}$ is not continuous at any point."
         }
       ]
     }
