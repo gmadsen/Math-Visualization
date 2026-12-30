@@ -137,13 +137,15 @@ const PAGES = [
     ],
   },
   {
-    // Analysis. draggable-points-2d engine: drag the z handle of the Möbius map.
+    // Analysis. Points moved in the plane by keys and by the mouse, a goal
+    // whose correct answer is that it cannot be done, and a figure module.
     page: 'complex-analysis.html',
     interact: [
-      { widget: 'w-mobius-drag', drag: '#mobdrag-svg circle[style*="grab"]', by: [-60, 40] },
-      { widget: 'w-arithmetic', range: '#w-arithmetic-za' },
-      // The one function on the amplitwist menu with no derivative: the readout says so.
-      { widget: 'w-amp', select: '#amp-fn', value: 'conj', expect: 'Not complex-differentiable' },
+      { widget: 'w-mobius-drag', drag: '#w-mobius-drag-board [data-key="z"]', by: [-60, 40] },
+      { widget: 'w-arithmetic', keys: '#w-arithmetic-board [data-key="w"]', press: ['ArrowLeft', 'ArrowLeft', 'ArrowUp'], verify: goalState('met') },
+      { widget: 'w-contour', click: '#w-contour-teach .mv-targets-acts button >> nth=0', verify: goalState('conceded') },
+      { widget: 'w-liouville', range: '#w-liouville-k' },
+      { widget: 'w-singularity', click: '#w-singularity-board [data-key="d4"]', verify: goalState('met') },
     ],
   },
   {
@@ -1569,7 +1571,7 @@ const PHONE_PAGES = [
   { page: 'combinatorial-games.html', phone: true, check: phoneWidthCheck },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.
-  { page: 'complex-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['mobdrag-svg', 'ct-svg']) },
+  { page: 'complex-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['w-mobius-drag-board', 'w-contour-board']) },
   { page: 'real-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['w-mvt-board']) },
   { page: 'homological.html', phone: true, check: (page) => phoneFigureCheck(page, ['rs-svg']) },
 ];
@@ -1652,7 +1654,7 @@ async function phoneFigureCheck(page, ids) {
     const y1 = await page.evaluate(() => scrollY);
     assert(y1 === y0, `a swipe inside #${id} scrolled the page by ${y1 - y0}px`);
     const handle = await fig.evaluate((el) => {
-      const h = el.querySelector('[style*="grab"], [role="slider"]')?.getBoundingClientRect();
+      const h = el.querySelector('[style*="grab"], [role="slider"], .mv-handle')?.getBoundingClientRect();
       return h && { x: h.x + h.width / 2, y: h.y + h.height / 2 };
     });
     assert(handle, `no handle found in #${id}`);
