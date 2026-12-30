@@ -180,7 +180,7 @@
             4
           ],
           "hint": "Kernels are normal; images are subgroups; the First Isomorphism Theorem ties them together; Lagrange via the quotient gives the size identity. Injectivity is special — equivalent to trivial kernel.",
-          "explain": "(0) $\\ker\\varphi\\trianglelefteq G$ (kernels of group homomorphisms are always normal). (1) $\\operatorname{im}\\varphi\\le H$ (the image is a subgroup). (2) First Isomorphism Theorem: $G/\\ker\\varphi\\cong\\operatorname{im}\\varphi$. (3) is FALSE in general — $\\varphi$ injective iff $\\ker\\varphi$ trivial. (4) follows from Lagrange: $|G|=|\\ker\\varphi|\\cdot[G:\\ker\\varphi]=|\\ker\\varphi|\\cdot|\\operatorname{im}\\varphi|$."
+          "explain": "Kernels are always normal, images are always subgroups, and the First Isomorphism Theorem gives $G/\\ker\\varphi\\cong\\operatorname{im}\\varphi$. Injectivity is not automatic: $\\varphi$ is injective iff $\\ker\\varphi$ is trivial. The size formula follows from Lagrange: $|G|=|\\ker\\varphi|\\cdot[G:\\ker\\varphi]=|\\ker\\varphi|\\cdot|\\operatorname{im}\\varphi|$."
         },
         {
           "type": "numeric",
@@ -577,7 +577,7 @@
             "Burnside requires $G$ to be abelian"
           ],
           "answer": 0,
-          "hint": "Burnside is an averaging argument; averaging over an infinite group needs the group to be (at least) locally finite or measure-preserving.",
+          "hint": "What are $|G|$ and the sum when $G$ is infinite?",
           "explain": "Burnside's lemma relies on averaging fixed-point counts over a finite group. For infinite $G$, both numerator and denominator can be infinite. Infinite groups certainly can act on finite sets — e.g. $\\mathbb{Z}$ acts on $\\{0,1\\}$ by $n\\cdot x=(x+n)\\bmod 2$."
         },
         {
@@ -824,7 +824,7 @@
         },
         {
           "type": "mcq",
-          "q": "Which group is $\\mathbb{Z}/n\\rtimes_\\varphi\\mathbb{Z}/2$ when $\\varphi$ sends the generator of $\\mathbb{Z}/2$ to the inversion automorphism $a\\mapsto -a$ of $\\mathbb{Z}/n$?",
+          "q": "Let $n\\ge 4$. Which group is $\\mathbb{Z}/n\\rtimes_\\varphi\\mathbb{Z}/2$ when $\\varphi$ sends the generator of $\\mathbb{Z}/2$ to the inversion automorphism $a\\mapsto -a$ of $\\mathbb{Z}/n$?",
           "choices": [
             "The dihedral group $D_n$ of order $2n$",
             "$\\mathbb{Z}/(2n)$, cyclic of order $2n$",
@@ -832,7 +832,7 @@
             "$S_n$, the symmetric group"
           ],
           "answer": 0,
-          "hint": "By construction $D_n=\\langle r,s\\mid r^n=s^2=e,\\,srs=r^{-1}\\rangle$; with $N=\\langle r\\rangle\\cong\\mathbb{Z}/n$ and $H=\\langle s\\rangle\\cong\\mathbb{Z}/2$ and $\\varphi(s)=$ inversion, the twisted…",
+          "hint": "Let $r$ generate $\\mathbb{Z}/n$ and $s$ generate $\\mathbb{Z}/2$. What does the twist say about $srs^{-1}$?",
           "explain": "By construction $D_n=\\langle r,s\\mid r^n=s^2=e,\\,srs=r^{-1}\\rangle$; with $N=\\langle r\\rangle\\cong\\mathbb{Z}/n$ and $H=\\langle s\\rangle\\cong\\mathbb{Z}/2$ and $\\varphi(s)=$ inversion, the twisted product reproduces the dihedral relations exactly."
         },
         {
@@ -845,7 +845,7 @@
             "$|H|$ divides $|N|$"
           ],
           "answer": 0,
-          "explain": "Splitting means the quotient map has a homomorphism section. Equivalently, $G$ is isomorphic to a semidirect product $N\\rtimes H$."
+          "explain": "Splitting means the quotient map has a homomorphism section. Equivalently, $G$ is isomorphic to a semidirect product $N\\rtimes H$, compatibly with the maps from $N$ and to $H$."
         }
       ],
       "hard": [
@@ -899,14 +899,14 @@
           ],
           "answer": 0,
           "hint": "Compute each successive quotient. The multiset is unordered — $\\{a,b,c\\} = \\{b,c,a\\}$ as multisets.",
-          "explain": "Series (A) factors: $\\langle 15\\rangle/\\{0\\}\\cong\\mathbb{Z}/2$, $\\langle 3\\rangle/\\langle 15\\rangle\\cong\\mathbb{Z}/5$, $\\mathbb{Z}/30/\\langle 3\\rangle\\cong\\mathbb{Z}/3$. Series (B) factors: $\\langle 10\\rangle/\\{0\\}\\cong\\mathbb{Z}/3$, $\\langle 2\\rangle/\\langle 10\\rangle\\cong\\mathbb{Z}/5$, $\\mathbb{Z}/30/\\langle 2\\rangle\\cong\\mathbb{Z}/2$. As multisets both are $\\{\\mathbb{Z}/2,\\mathbb{Z}/3,\\mathbb{Z}/5\\}$ — identical. Option 1 misreads multisets as ordered tuples; Jordan–Hölder gives multiset (unordered) equality, not chain isomorphism (option 2) — distinct chains routinely pass through different intermediate subgroups."
+          "explain": "Series (A) factors: $\\langle 15\\rangle/\\{0\\}\\cong\\mathbb{Z}/2$, $\\langle 3\\rangle/\\langle 15\\rangle\\cong\\mathbb{Z}/5$, $\\mathbb{Z}/30/\\langle 3\\rangle\\cong\\mathbb{Z}/3$. Series (B) factors: $\\langle 10\\rangle/\\{0\\}\\cong\\mathbb{Z}/3$, $\\langle 2\\rangle/\\langle 10\\rangle\\cong\\mathbb{Z}/5$, $\\mathbb{Z}/30/\\langle 2\\rangle\\cong\\mathbb{Z}/2$. As multisets both are $\\{\\mathbb{Z}/2,\\mathbb{Z}/3,\\mathbb{Z}/5\\}$ — identical. Listing the factors in a different order does not change the multiset. The chains themselves need not match: distinct chains routinely pass through different intermediate subgroups."
         },
         {
           "type": "numeric",
           "q": "How many composition factors (counted with multiplicity) does $\\mathbb{Z}/12\\mathbb{Z}$ have?",
           "answer": 3,
           "tol": 1e-9,
-          "hint": "Factor $12 = 2^2 \\cdot 3$. Each prime factor of $|G|$ contributes one cyclic-of-prime-order composition factor per occurrence.",
+          "hint": "Factor $12 = 2^2 \\cdot 3$. In a cyclic group, each prime factor of $|G|$ contributes one cyclic-of-prime-order composition factor per occurrence.",
           "explain": "Any composition series of $\\mathbb{Z}/12\\mathbb{Z}$ has factors $\\mathbb{Z}/2,\\mathbb{Z}/2,\\mathbb{Z}/3$ in some order — three simple factors total. For instance $0 \\triangleleft \\langle 6 \\rangle \\triangleleft \\langle 3 \\rangle \\triangleleft \\mathbb{Z}/12$ gives factors of orders $2, 2, 3$."
         },
         {
