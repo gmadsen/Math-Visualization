@@ -8,7 +8,6 @@
 <script defer src="./vendor/katex/katex.min.js"></script>
 <script defer src="./vendor/katex/contrib/auto-render.min.js"></script>
 <script defer src="./js/progress.js"></script>
-<script defer src="./concepts/bundle.js"></script>
 <script>
 (function(){
   function renderAll(){
@@ -178,28 +177,21 @@
   const DEBOUNCE_MS = 120;
 
   // ── mastery model (meta-layer program) ──────────────────────────────────
-  // concept id → 'mastered' | 'ready' | 'locked', plus per-topic counts.
-  // progress.js + concepts/bundle.js are defer'd while this script is inline.
-  // Most search() calls come from user input (post-DOMContentLoaded), but the
-  // ?q= deep-link path runs from the index fetch continuation, which can win
-  // the race against the deferred bundle (the bundle queues behind the KaTeX
-  // CDN scripts). So: memoize the model only once it EXISTS — a miss returns
-  // null for that render and retries on the next keystroke. Missing globals →
-  // helpers return null and the page renders exactly as before.
+  // concept id → 'mastered' | 'ready' | 'locked', plus per-topic counts, from
+  // the index's concept records. progress.js is defer'd while this script is
+  // inline, and the ?q= deep link can search before it has run, so a miss
+  // returns null for that render and is retried on the next. Without it the
+  // page renders with no badges.
   function masteryModel(){
     if(masteryModel._m) return masteryModel._m;
-    const MVC = window.__MVConcepts;
-    if(!MVC || !MVC.topics || !window.MVProgress) return null;
+    if(!records || !window.MVProgress) return null;
     const prereqs = new Map();
     const byTopic = new Map();
-    for(const key of Object.keys(MVC.topics)){
-      const t = MVC.topics[key];
-      const ids = [];
-      for(const c of (t.concepts || [])){
-        prereqs.set(c.id, c.prereqs || []);
-        ids.push(c.id);
-      }
-      byTopic.set(key, ids);
+    for(const rec of records){
+      if(rec.type !== 'concept') continue;
+      prereqs.set(rec.id, rec.prereqs);
+      if(!byTopic.has(rec.topic)) byTopic.set(rec.topic, []);
+      byTopic.get(rec.topic).push(rec.id);
     }
     return (masteryModel._m = { prereqs, byTopic });
   }
@@ -223,50 +215,54 @@
     const ids = m.byTopic.get(slug);
     return { mastered: ids.filter(id => masteredSet.has(id)).length, total: ids.length };
   }
-  // Within the concept group: what you can act on first. Concept records
-  // whose id is missing from the bundle (stale search index) rank with
-  // locked — the fail-safe middle band.
+  // Within the concept group: what you can act on first.
   const STATE_RANK = { ready: 0, locked: 1, mastered: 2 };
 
-  // ── load the bundled index ────────────────────────────────────────────
+  // ── load the index ────────────────────────────────────────────────────
+  // Two files: topics, sections and concepts with the page; the quiz
+  // questions, several times larger, once the reader types.
   let records = null;
   let ready = false;
+  let questions = null;          // question records, once loaded
+  let questionsState = 'idle';   // 'idle' | 'loading' | 'ready' | 'failed'
+
+  // `no-cache` asks the server whether the copy the browser holds is current,
+  // so a second visit does not download it again.
+  async function loadJSON(url){
+    const r = await fetch(url, { cache: 'no-cache' });
+    if(!r.ok) throw new Error(url + ': status ' + r.status);
+    return r.json();
+  }
 
   async function load(){
-    // Try fetch first (dev server), fall back to a <script> tag inject so
-    // file:// double-clicks keep working. The bundle path search-index.json is
-    // fetchable over localhost; for file:// we embed via XHR (works for JSON).
+    try { records = await loadJSON('./search-index.json'); }
+    catch(err){ onError(err); return; }
+    onReady();
+  }
+
+  async function loadQuestions(){
+    if(questionsState !== 'idle') return;
+    questionsState = 'loading';
     try {
-      const r = await fetch('./search-index.json', { cache: 'no-store' });
-      if(!r.ok) throw new Error('fetch failed: ' + r.status);
-      records = await r.json();
-      onReady();
-      return;
-    } catch (e) {
-      // fallback to XHR (Chrome & Firefox still allow local JSON via XHR on
-      // file:// with --allow-file-access-from-files; most users can't set that,
-      // so we show a friendly error and a mitigation hint)
-      try {
-        const xhr = new XMLHttpRequest();
-        xhr.open('GET', './search-index.json', true);
-        xhr.onload = () => {
-          if(xhr.status === 0 || xhr.status === 200){
-            try { records = JSON.parse(xhr.responseText); onReady(); }
-            catch(err){ onError(err); }
-          } else onError(new Error('xhr status ' + xhr.status));
-        };
-        xhr.onerror = () => onError(new Error('xhr error'));
-        xhr.send();
-        return;
-      } catch (err) {
-        onError(err);
+      const [byConcept] = await Promise.all([loadJSON('./search-questions.json'), indexLoaded]);
+      questions = [];
+      for(const rec of records || []){
+        if(rec.type !== 'concept') continue;
+        for(const [q, rest] of byConcept[rec.id] || []){
+          questions.push({ type: 'question', topic: rec.topic, concept: rec.id, q, text: q + ' ' + rest, url: rec.url });
+        }
       }
+      questionsState = 'ready';
+    } catch(err){
+      questionsState = 'failed';
+      console.error('search: ' + (err && err.message || err));
     }
+    if(ready) addQuestions();
   }
 
   function onReady(){
     ready = true;
-    statusEl.textContent = records.length.toLocaleString() + ' records indexed';
+    statusEl.textContent = '';
     qEl.removeAttribute('disabled');
     // Respect ?q= param for deep-linking / tests.
     const params = new URLSearchParams(window.location.search);
@@ -476,12 +472,13 @@
     }
     recentSec.style.display = 'none';
 
+    loadQuestions();
+
     if(!ready){
       resultsEl.innerHTML = '<div class="empty-state">still loading index…</div>';
       return;
     }
 
-    const rawLower = rawTrim.toLowerCase();
     const tokens = tokenize(rawTrim);
     if(tokens.length === 0){
       resultsEl.innerHTML = '';
@@ -493,13 +490,7 @@
     // Set, never localStorage.
     refreshMasterySnapshot();
 
-    // Score every record. (Brute force over ~2k records — fast enough.)
-    const scored = [];
-    for(const rec of records){
-      const s = scoreRecord(rec, tokens, rawLower);
-      if(s > 0) scored.push([s, rec]);
-    }
-    scored.sort((a,b) => b[0] - a[0]);
+    const scored = scoreAll(records.concat(questions || []), rawTrim);
 
     // Group by type.
     const groups = { topic: [], concept: [], section: [], question: [] };
@@ -518,9 +509,39 @@
       });
     }
 
-    countEl.textContent = scored.length + ' result' + (scored.length === 1 ? '' : 's');
-
+    showCount(scored.length);
     renderResults(groups, tokens);
+  }
+
+  // Score every record against a query, best first. (Brute force; fast enough.)
+  function scoreAll(recs, rawTrim){
+    const rawLower = rawTrim.toLowerCase();
+    const tokens = tokenize(rawTrim);
+    const scored = [];
+    for(const rec of recs){
+      const s = scoreRecord(rec, tokens, rawLower);
+      if(s > 0) scored.push([s, rec]);
+    }
+    return scored.sort((a,b) => b[0] - a[0]);
+  }
+
+  let shown = 0;
+  function showCount(n){
+    shown = n;
+    countEl.textContent = n + ' result' + (n === 1 ? '' : 's') +
+      (questionsState === 'loading' ? ', still loading quiz questions…' :
+       questionsState === 'failed' ? ' (quiz questions could not be loaded)' : '');
+  }
+
+  // The quiz questions have arrived (or failed) under results already on
+  // screen: add their group below, leaving the rest and the reader's place alone.
+  function addQuestions(){
+    const rawTrim = currentQuery.trim();
+    if(!tokenize(rawTrim).length) return;
+    if(shown === 0){ search(currentQuery); return; }
+    const hits = questions ? scoreAll(questions, rawTrim) : [];
+    showCount(shown + hits.length);
+    if(hits.length) typeset(renderGroup('question', hits, tokenize(rawTrim)));
   }
 
   function highlight(text, tokens){
@@ -547,6 +568,10 @@
     let total = 0;
     for(const t of TYPE_ORDER) total += groups[t].length;
 
+    if(total === 0 && questionsState === 'loading'){
+      resultsEl.innerHTML = '<div class="empty-state">Looking through the quiz questions…</div>';
+      return;
+    }
     if(total === 0){
       const safeQ = currentQuery.replace(/&/g,'&amp;').replace(/</g,'&lt;');
       const sug = suggestCorrection(currentQuery.trim());
@@ -565,53 +590,59 @@
     }
 
     for(const t of TYPE_ORDER){
-      const hits = groups[t];
-      if(hits.length === 0) continue;
-
-      const wrap = document.createElement('div');
-      wrap.className = 'group';
-      const head = document.createElement('div');
-      head.className = 'group-header';
-      head.innerHTML =
-        '<span class="g-name">' + TYPE_LABELS[t] + '</span>' +
-        '<span class="g-count">' + hits.length + (hits.length > TOP_PER_GROUP ? ' · top ' + TOP_PER_GROUP : '') + '</span>';
-      wrap.appendChild(head);
-
-      const ul = document.createElement('ul');
-      ul.className = 'hits';
-      // buildHit is the single hit renderer — the show-more path below uses
-      // the same one, so badges/markup can't drift between the two.
-      for(const [score, rec] of hits.slice(0, TOP_PER_GROUP)){
-        const a = buildHit(rec, score, tokens);
-        ul.appendChild(a);
-        flatHits.push(a);
-      }
-      wrap.appendChild(ul);
-
-      if(hits.length > TOP_PER_GROUP){
-        const more = document.createElement('div');
-        more.className = 'load-more';
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.textContent = 'show ' + (hits.length - TOP_PER_GROUP) + ' more';
-        btn.addEventListener('click', () => {
-          more.remove();
-          for(const [score, rec] of hits.slice(TOP_PER_GROUP)){
-            const a = buildHit(rec, score, tokens);
-            ul.appendChild(a);
-            flatHits.push(a);
-          }
-        });
-        more.appendChild(btn);
-        wrap.appendChild(more);
-      }
-      resultsEl.appendChild(wrap);
+      if(groups[t].length) renderGroup(t, groups[t], tokens);
     }
+    typeset(resultsEl);
+  }
 
-    // Re-render KaTeX inside the results (titles and blurbs can contain math).
+  function renderGroup(t, hits, tokens){
+    const wrap = document.createElement('div');
+    wrap.className = 'group';
+    const head = document.createElement('div');
+    head.className = 'group-header';
+    head.innerHTML =
+      '<span class="g-name">' + TYPE_LABELS[t] + '</span>' +
+      '<span class="g-count">' + hits.length + (hits.length > TOP_PER_GROUP ? ' · top ' + TOP_PER_GROUP : '') + '</span>';
+    wrap.appendChild(head);
+
+    const ul = document.createElement('ul');
+    ul.className = 'hits';
+    // buildHit is the single hit renderer — the show-more path below uses
+    // the same one, so badges/markup can't drift between the two.
+    for(const [score, rec] of hits.slice(0, TOP_PER_GROUP)){
+      const a = buildHit(rec, score, tokens);
+      ul.appendChild(a);
+      flatHits.push(a);
+    }
+    wrap.appendChild(ul);
+
+    if(hits.length > TOP_PER_GROUP){
+      const more = document.createElement('div');
+      more.className = 'load-more';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = 'show ' + (hits.length - TOP_PER_GROUP) + ' more';
+      btn.addEventListener('click', () => {
+        more.remove();
+        for(const [score, rec] of hits.slice(TOP_PER_GROUP)) ul.appendChild(buildHit(rec, score, tokens));
+        typeset(ul);
+        // The arrow keys follow the order on the page.
+        const active = flatHits[activeIndex];
+        flatHits = $$('.hit', resultsEl);
+        activeIndex = flatHits.indexOf(active);
+      });
+      more.appendChild(btn);
+      wrap.appendChild(more);
+    }
+    resultsEl.appendChild(wrap);
+    return wrap;
+  }
+
+  // Titles, blurbs and questions can contain maths.
+  function typeset(el){
     if(typeof window.renderMathInElement === 'function'){
       try {
-        window.renderMathInElement(resultsEl, {
+        window.renderMathInElement(el, {
           delimiters:[
             {left:'$$',right:'$$',display:true},
             {left:'$',right:'$',display:false},
@@ -750,7 +781,7 @@
   });
 
   qEl.setAttribute('disabled', '');
-  load();
+  const indexLoaded = load();
 })();
 </script>
 
