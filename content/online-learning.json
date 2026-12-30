@@ -25,6 +25,14 @@
           "html": "<p>The trouble is not special to this rule. If your choice can be foreseen, the opponent lets exactly the expert you choose err. With two experts you then lose $T$, and the better one loses at most $\\frac T2$. So <em>every</em> rule without randomness can be forced to a regret of $\\frac T2$.</p>\n<p>The way out is to choose at random. The opponent may know the probabilities, but not the outcome of your coin. From now on, your loss means the expected loss. If you follow expert $i$ with probability $p_{t,i}$, it is $\\sum_ip_{t,i}\\ell_{t,i}$.</p>\n"
         },
         {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./probability-theory.html#expectation\">Expectation, variance, and moments</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./online-learning.html#bandits\">Online Learning and Bandits</a> · Bandits: explore or exploit</div>\n    <div><a href=\"./online-learning.html#experts\">Online Learning and Bandits</a> · Halving and weighted majority</div>\n    <div><a href=\"./online-learning.html#descent\">Online Learning and Bandits</a> · Online gradient descent</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
           "type": "quiz",
           "concept": "ol-regret",
           "html": "<div class=\"quiz\" data-concept=\"ol-regret\"></div>"
@@ -63,6 +71,10 @@
         },
         {
           "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./online-learning.html#hedge\">Online Learning and Bandits</a> · Hedge</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
           "html": "</section>"
         }
       ]
@@ -87,6 +99,14 @@
         {
           "type": "raw",
           "html": "<p>Too small a rate reacts too late. Too large a rate jumps back and forth. How good is a rate in between, for the worst losses?</p>\n<div class=\"note\"><strong>Regret of Hedge.</strong> For all losses in $[0,1]$, $\\ R_T\\le\\dfrac{\\ln N}{\\eta}+\\dfrac{\\eta T}8.$ With $\\eta=\\sqrt{\\dfrac{8\\ln N}{T}}$ this is $R_T\\le\\sqrt{\\tfrac12\\,T\\ln N}$.</div>\n<p><em>Proof.</em> Let $W_t=\\sum_iw_{t,i}$. We measure $\\ln W_{T+1}$ from two sides, as before.</p>\n<p><em>From below.</em> $W_{T+1}$ is at least the weight of the best expert. If the best expert loses $L^*$ in total, then $\\ln W_{T+1}\\ge-\\eta L^*$. And $\\ln W_1=\\ln N$.</p>\n<p><em>From above.</em> One round changes $W_t$ by the factor $\\sum_ip_{t,i}e^{-\\eta\\ell_{t,i}}$. This is the mean of $e^{-\\eta\\ell}$, where $\\ell$ is the loss of the expert drawn. For a random variable $\\ell$ in $[0,1]$, <strong>Hoeffding's lemma</strong> says that the logarithm of this mean is at most $-\\eta\\,\\mathbb{E}\\ell+\\frac{\\eta^2}8$. And $\\mathbb{E}\\ell$ is your loss in this round. If you lose $L$ in total, then $\\ln W_{T+1}\\le\\ln N-\\eta L+\\frac{\\eta^2T}8$.</p>\n<p>Together: $-\\eta L^*\\le\\ln N-\\eta L+\\frac{\\eta^2T}8$. Divide by $\\eta$. $\\ \\blacksquare$</p>\n<p>So the regret per round tends to $0$ for every sequence of losses, and the number of experts enters only through $\\ln N$. With $1000$ experts and $10{,}000$ rounds you lose at most $186$ more than the best of them, less than $0.02$ per round. If $T$ is not known in advance, a rate that falls like $\\frac1{\\sqrt t}$ costs only a constant factor.</p>\n<h3>Why not better than $\\sqrt T$?</h3>\n<p>Let a fair coin decide who of two experts errs. Then every learner loses $\\frac T2$ on average. But the number of heads is rarely exactly $\\frac T2$, so the better expert loses less: on average about $\\frac T2-\\sqrt{\\frac{T}{2\\pi}}$. So for every learner there are losses with a regret of about $0.4\\sqrt T$ or more. The factor $\\sqrt T$ is the size of pure chance, and no method can remove it.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./probabilistic-method.html#concentration\">Concentration: Markov, Chebyshev, Chernoff, Azuma</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./online-learning.html#exp3\">Online Learning and Bandits</a> · Exp3: bandits with an opponent</div>\n    <div><a href=\"./online-learning.html#games\">Online Learning and Bandits</a> · The minimax theorem from regret</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "quiz",
@@ -119,6 +139,10 @@
         {
           "type": "raw",
           "html": "<p>The keeper can hold the kicker to $0.7$ although $p$ is known, and the kicker can secure $0.7$ although the kicker's own habits are known. That these two numbers agree in every game of this kind is von Neumann's <a href=\"./game-theory.html#minimax\">minimax theorem</a>. Let $A(p,q)$ be the mean loss of the first player when the players use the probabilities $p$ and $q$.</p>\n<div class=\"note\"><strong>Minimax theorem (1928).</strong> For a finite game of two players in which one wins what the other loses, $\\ \\displaystyle\\min_p\\max_qA(p,q)=\\max_q\\min_pA(p,q).$</div>\n<p>It is clear that the left side is not smaller: it is no advantage to be the one who is known. For the other direction, let a learner play. We may assume that the entries of the table are in $[0,1]$.</p>\n<p>In round $t$ the first player uses Hedge with the rows as experts, and gets $p_t$. The second player knows $p_t$ and answers with the best column $j_t$. Let $\\bar p$ be the average of the $p_t$, and $\\bar q$ the vector of the fractions of rounds in which each column was used. Then</p>\n<p style=\"text-align:center\">$\\displaystyle\\max_qA(\\bar p,q)\\ \\le\\ \\frac1T\\sum_{t=1}^TA(p_t,j_t)\\ \\le\\ \\min_pA(p,\\bar q)+\\frac{R_T}T\\ \\le\\ \\max_q\\min_pA(p,q)+\\frac{R_T}T.$</p>\n<p>The first step holds because each $j_t$ is the best answer to $p_t$, and one fixed answer to all rounds cannot do better on average. The second step is the definition of regret: the average loss of the best fixed row is $\\min_pA(p,\\bar q)$. Since $\\frac{R_T}T\\to0$, we get $\\min_p\\max_qA\\le\\max_q\\min_pA$. $\\ \\blacksquare$</p>\n<p>The proof also computes. After $T$ rounds, $\\bar p$ is within $\\sqrt{\\frac{\\ln N}{2T}}$ of the best possible guarantee, where $N$ is the number of rows. Only the averages settle down. The $p_t$ themselves may go round in circles for ever.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./game-theory.html#minimax\">Zero-sum games & the minimax theorem</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "quiz",
@@ -214,6 +238,10 @@
           "html": "<div class=\"note\"><strong>Zinkevich's theorem.</strong> With $\\eta=\\dfrac{D}{G\\sqrt T}$, online gradient descent has $R_T\\le DG\\sqrt T$ for all convex $f_t$ with $\\|\\nabla f_t\\|\\le G$ on $K$.</div>\n<p>The dimension $d$ does not appear. If there is no gradient at a corner of $f_t$, a <a href=\"./convex-optimization.html#subgradients\">subgradient</a> will do.</p>\n<h3>Two uses</h3>\n<p><em>Experts again.</em> Let $K$ be the set of probability vectors and $f_t(p)=\\sum_ip_i\\ell_{t,i}$. This is the problem of section 3. Here $D=\\sqrt2$ and $G=\\sqrt N$, and the bound is $\\sqrt{2NT}$. For many experts Hedge is much better, because $\\ln N$ replaces $N$. Hedge is gradient descent too, with another notion of distance. The <a href=\"./convex-optimization.html#stochastic-online\">page on convex optimization</a> explains this under the name mirror descent.</p>\n<p><em>Training on random data.</em> Let $f_t$ be the error on the $t$-th example, drawn independently from a fixed distribution, and let $F$ be the mean of $f_t$. Then online gradient descent is stochastic gradient descent, and the average $\\bar x$ of the points $x_1,\\dots,x_T$ satisfies $\\mathbb{E}F(\\bar x)-\\min_KF\\le\\frac{DG}{\\sqrt T}$. A result about an opponent gives a result about chance for free.</p>\n"
         },
         {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./convex-optimization.html#subgradients\">Subgradients and first-order optimality</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
           "type": "quiz",
           "concept": "ol-gradient",
           "html": "<div class=\"quiz\" data-concept=\"ol-gradient\"></div>"
@@ -244,6 +272,14 @@
         {
           "type": "raw",
           "html": "<p>For two arms the regret is at most</p>\n<p style=\"text-align:center\">$m\\Delta+n\\Delta\\,e^{-m\\Delta^2}.$</p>\n<p>The first term is the price of exploring. The second is the price of a wrong decision, which has probability at most $e^{-m\\Delta^2}$, by the usual <a href=\"./probabilistic-method.html#concentration\">bounds on large deviations</a>. If you know $\\Delta$, take $m$ near $\\frac{\\ln(n\\Delta^2)}{\\Delta^2}$. The regret is then of the order $\\frac{\\ln(n\\Delta^2)}\\Delta$, as long as $n\\Delta^2$ is large. If you do not know $\\Delta$, the best $m$ against the worst gap is of the order $n^{2/3}$, and so is the regret. That is far more than the $\\sqrt n$ we may hope for.</p>\n<p>The weakness is clear. The plan fixes in advance when to stop. It would be better to stop when the data say so.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./probabilistic-method.html#concentration\">Concentration: Markov, Chebyshev, Chernoff, Azuma</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./online-learning.html#exp3\">Online Learning and Bandits</a> · Exp3: bandits with an opponent</div>\n    <div><a href=\"./online-learning.html#ucb\">Online Learning and Bandits</a> · Upper confidence bounds</div>\n    <div><a href=\"./reinforcement-learning.html#q-learning\">Reinforcement learning</a> · Q-learning &amp; SARSA</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "quiz",
@@ -284,6 +320,10 @@
         },
         {
           "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./online-learning.html#lower-bound\">Online Learning and Bandits</a> · The Lai–Robbins bound and Thompson sampling</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
           "html": "</section>"
         }
       ]
@@ -308,6 +348,10 @@
         {
           "type": "raw",
           "html": "<p>Greedy does well in most runs. In the others, about a quarter of them for $\\Delta=0.2$, it stays with the worse arm for ever, so its mean regret grows like $n$. The regret of the rule that pulls at random with probability $0.1$ grows like $n$ too, with a smaller slope. The curves of UCB and Thompson bend.</p>\n<div class=\"note\"><strong>Kaufmann, Korda and Munos, 2012.</strong> For rewards $0$ and $1$, Thompson's rule with uniform priors reaches the bound of Lai and Robbins: $\\mathbb{E}N_a/\\ln n\\to1/\\mathrm{kl}(\\mu_a,\\mu^*)$ for each arm with $\\mu_a\\lt \\mu^*$, if $0\\lt \\mu_a$ and $\\mu^*<1$ and only one arm is the best.</div>\n<p>There are also versions of UCB with narrower widths, built from $\\mathrm{kl}$, that reach it.</p>\n<p>The bound of Lai and Robbins speaks about one fixed problem and $n\\to\\infty$. If the opponent chooses the means after $n$ is fixed, another bound holds: for every rule there are means for which the regret is at least a constant times $\\sqrt{Kn}$, if $n\\ge K\\ge2$. The gaps are then of the order $\\sqrt{K/n}$, just too small to be seen in $n$ pulls.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./information-theory.html#kl-divergence\">Kullback–Leibler divergence</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "quiz",

@@ -93,7 +93,7 @@ export const CHARTS = {
   game: [{ x: [0, 1], y: [0, 1], square: true, title: 'p across, chance of a goal up', every: { x: 0.2, y: 0.2 } }],
   commit: [{ x: [0, 100], y: [0, 140], square: false, title: 'm across, regret up', every: { x: 20, y: 20 } }, { x: [0, 1], y: [0, 140], square: false, title: 'gap across, regret up', every: { x: 0.2, y: 20 } }],
   race: [{ x: [0, RACE], y: [0, 120], square: false, title: 'pulls across, regret up', every: { x: 500, y: 20 } }],
-  weigh: [{ x: [-1, 12], y: [0, 1], square: false, title: 'estimate across, probability up', every: { x: 2, y: 0.5 } }],
+  weigh: [{ x: [-1.4, 12], y: [0, 1], square: false, title: 'estimate across, probability up', every: { x: 2, y: 0.5 } }],
 };
 /** The size the build draws each mode at. @param {Mode} mode @returns {[number, number]} */
 export const sizeOf = (mode) => (mode === 'game' ? [440, 440] : mode === 'weigh' ? [760, 240] : [760, 340]);
@@ -231,7 +231,7 @@ export function scene(mode, s, w, h, { measure = estimateSize } = {}) {
   /** @type {{ id: string, text: string, p: Pt, color: string, r?: number, more?: Pt[] }[]} */
   const all = [];
   /** @type {Pt[][]} */
-  const lines = [];
+  const lines = charts.flatMap((c) => c.spines);
   const px = (/** @type {number} */ c, /** @type {V} */ z) => charts[c].px(z[0], z[1]);
   /** @param {string} id @param {number} c @param {V[]} zs @param {string} css @param {boolean} [clear]  whether labels keep off it */
   const curve = (id, c, zs, css, clear = true) => {
@@ -247,7 +247,7 @@ export function scene(mode, s, w, h, { measure = estimateSize } = {}) {
     curve('left', 0, [[0, scored(0, 0)], [1, scored(1, 0)]], `stroke:var(--blue);${CURVE}`);
     curve('right', 0, [[0, scored(0, 1)], [1, scored(1, 1)]], `stroke:var(--pink);${CURVE}`);
     all.push({ id: 'p', text: 'p', p: px(0, [s.p, worst(s.p)]), color: 'yellow' });
-    all.push({ id: 'left', text: 'kicker left', p: px(0, [0.8, scored(0.8, 0)]), color: 'blue', r: 0 }, { id: 'right', text: 'kicker right', p: px(0, [0.18, scored(0.18, 1)]), color: 'pink', r: 0 });
+    all.push({ id: 'left', text: 'kicker left', p: px(0, [0.8, scored(0.8, 0)]), color: 'blue', r: 0 }, { id: 'right', text: 'kicker right', p: px(0, [0.18, scored(0.18, 1)]), color: 'pink', r: 0, more: [px(0, [0.24, scored(0.24, 1)]), px(0, [0.3, scored(0.3, 1)])] });
   } else if (mode === 'commit') {
     const w0 = worstGap(s.m);
     curve('by-m', 0, Array.from({ length: 100 }, (_, i) => /** @type {V} */ ([i + 1, commitRegret(i + 1, s.gap)])), `stroke:var(--green);${CURVE}`);

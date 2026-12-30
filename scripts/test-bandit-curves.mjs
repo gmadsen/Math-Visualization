@@ -60,7 +60,7 @@ test('each possible goal is met by some state the reader can reach, and no impos
 });
 
 test('readouts are short, the point lands where its pixel says, labels stay in the frame and apart', () => {
-  for (const mode of MODES) for (const [w, h] of [sizeOf(mode), mode === 'commit' ? [340, 620] : [340, 340]]) {
+  for (const mode of MODES) for (const [w, h] of [sizeOf(mode), /** @type {Record<string, number[]>} */ ({ commit: [340, 578], race: [340, 400], weigh: [300, 240] })[mode] ?? [300, 300]]) {
     const ids = scene(mode, opening(mode), w, h).strokes.map((s) => s.id).join();
     let bad = 0, all = 0;
     for (const s of states(mode)) {
