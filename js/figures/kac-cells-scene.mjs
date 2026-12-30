@@ -76,7 +76,7 @@ export function neighbour(mode, k, dx, dy, s) {
 /** @param {Mode} mode @param {State} s @param {number} k */
 export const settle = (mode, s, k) => (buttons(mode, s).includes(k) ? k : mode === 'weights' && k > 100 ? 100 + s.m : code([1, 1]));
 /** @returns {[number, number]} */
-export const sizeOf = (/** @type {Mode} */ mode) => (mode === 'weights' ? [480, 316] : [480, 216]);
+export const sizeOf = (/** @type {Mode} */ mode) => (mode === 'weights' ? [480, 326] : [480, 222]);
 
 const plain = (/** @type {[number, number]} */ [p, q]) => (q === 1 ? `${p}` : `${p}/${q}`);
 const tex = (/** @type {[number, number]} */ [p, q]) => (q === 1 ? `${p}` : `\\tfrac{${p}}{${q}}`);
@@ -144,7 +144,7 @@ export const GOALS = {
 
 /** The shapes of the picture; with `focus` null (the static form) no part is a button. @param {Mode} mode @param {State} s @param {number | null} [focus] */
 export function draw(mode, s, focus = null) {
-  const W = 66, H = 38, top = mode === 'weights' ? 92 : 40, left = 240 - (s.m * W) / 2 + 12;
+  const W = 66, H = 46, top = mode === 'weights' ? 92 : 40, left = 240 - (s.m * W) / 2 + 12;
   const text = (/** @type {number} */ x, /** @type {number} */ y, /** @type {string} */ t, fill = 'var(--ink)', px = 18) => `<text x="${x}" y="${y}" font-size="${px}" text-anchor="middle" dominant-baseline="central" fill="${fill}">${t}</text>`;
   const button = (/** @type {number} */ k, /** @type {string} */ label, /** @type {boolean} */ on, /** @type {string} */ inside, /** @type {string} */ pad) => (focus === null ? inside : `<g role="button" class="mv-cell" data-cell="${k}" tabindex="${k === focus ? 0 : -1}" aria-pressed="${on}" aria-label="${label}">${inside}${pad}</g>`);
   const out = [];
@@ -166,7 +166,7 @@ export function draw(mode, s, focus = null) {
     out.push(button(code(cell), `row ${r}, column ${c}, weight ${h}${role ? `, ${role}` : ''}`, isA || isB, shape + text(x + W / 2, y + H / 2 + 1, h, chosen ? 'var(--on-accent)' : 'var(--ink)'), `<rect ${box} class="mv-cell-pad"/>`));
   }
   if (mode === 'product') {
-    const key = (/** @type {number} */ x, /** @type {string} */ t, /** @type {string} */ paint) => out.push(`<rect x="${x}" y="177" width="22" height="22" rx="4" ${paint}/><text x="${x + 30}" y="189" font-size="18" dominant-baseline="central" fill="var(--ink)">${t}</text>`);
+    const key = (/** @type {number} */ x, /** @type {string} */ t, /** @type {string} */ paint) => out.push(`<rect x="${x}" y="190" width="22" height="22" rx="4" ${paint}/><text x="${x + 30}" y="202" font-size="18" dominant-baseline="central" fill="var(--ink)">${t}</text>`);
     key(84, 'first', 'fill="none" stroke="var(--yellow)" stroke-width="3"'); key(194, 'second', 'fill="none" stroke="var(--blue)" stroke-width="3"'); key(324, 'product', 'fill="color-mix(in srgb, var(--green) 24%, var(--panel))" stroke="var(--line)" stroke-width="1.5"');
   }
   return out.join('');
