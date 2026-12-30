@@ -49,7 +49,7 @@ export const sizeOf = () => [640, 360];
 /** @type {Record<Mode, import('./chart-scene.mjs').FigureMark[]>} */
 export const MARKS = {
   load: [{ id: 'r', name: 'load', chart: 0 }, { id: 'n-one', chart: 0, bare: true }, { id: 'n-more', chart: 0, bare: true }],
-  spread: [{ id: 'v', name: 'v', chart: 0 }, { id: 'n-exp', chart: 0, bare: true }, { id: 'n-line', chart: 0, bare: true }],
+  spread: [{ id: 'v', name: 'v', chart: 0 }, { id: 'n-exp', chart: 0, bare: true }],
 };
 /** @type {Record<Mode, { key: 'c' | 'r', label: string, min: number, max: number, step: number, digits: number }>} */
 export const SLIDER = {
@@ -138,17 +138,18 @@ export function scene(mode, s, w, h, { measure } = {}) {
     mark(id, name, hue, 0, [[x + 0.06 * span, y]], 'right');
   };
   if (mode === 'load') {
-    const line = (/** @type {number} */ c) => { const out = /** @type {V[]} */ ([]); for (let i = 0; i <= 990; i++) { const y = wait(c, i / 1000); out.push([i / 1000, Math.min(14, y)]); if (y > 14) break; } return out; };
+    const line = (/** @type {number} */ c) => { const out = /** @type {V[]} */ ([]); for (let i = 0; i < 1000; i++) { const y = wait(c, i / 1000); out.push([i / 1000, Math.min(14, y)]); if (y > 14) break; } return out; };
     curve('one', 0, line(1), 'stroke:var(--mute);stroke-width:1.8');
     curve('more', 0, line(s.c), 'stroke:var(--blue);stroke-width:2.8');
     key('n-one', 'one server', 'mute', 0.03, 11.2, 1);
     key('n-more', s.c === 1 ? 'your choice: the same' : `${s.c} servers`, 'blue', 0.03, 9.8, 1);
-    mark('r', `ρ = ${s.r.toFixed(2)}${wait(s.c, s.r) > 11.7 ? ' ↑' : ''}`, 'yellow', 0, [0, 0.8, 1.6, 2.6, 4].map((up) => /** @type {V} */ ([s.r, Math.min(11.7, wait(s.c, s.r) + up)])));
+    // Only the letter: beside a full "ρ = 0.90" there is no room between the two curves on a phone.
+    mark('r', `ρ${wait(s.c, s.r) > 11.7 ? ' ↑' : ''}`, 'yellow', 0, [[s.r, Math.min(11.7, wait(s.c, s.r))]]);
   } else {
     curve('exp', 0, [[1, 0], [1, 16]], 'stroke:var(--mute);stroke-width:1.5;stroke-dasharray:4 4');
     curve('line', 0, [[0, spreadWait(s.r, 0)], [5, spreadWait(s.r, 5)]], 'stroke:var(--blue);stroke-width:2.8');
-    key('n-exp', 'v = 1: exponential', 'mute', 1.2, 15.2, 5);
-    key('n-line', `load ${s.r.toFixed(2)}`, 'blue', 1.2, 13.4, 5);
+    // Below the line of every load on the slider.
+    key('n-exp', 'exponential', 'mute', 2.5, 0.85, 5);
     mark('v', `v = ${s.v.toFixed(1)}${spreadWait(s.r, s.v) > 15.6 ? ' ↑' : ''}`, 'yellow', 0, [[s.v, Math.min(15.6, spreadWait(s.r, s.v))]]);
   }
   return fig.finish();
