@@ -217,11 +217,11 @@ export function scene(mode, s, w, h, { measure } = {}) {
     const y = sum(s.s, s.n, s.x);
     mark('x', 'x', 'yellow', 0, [[s.x, y], [s.x, y + 0.12], [s.x, y - 0.12]]);
   } else {
-    const HUES = ['blue', 'green', 'pink'], y = SPREAD[2][s.n];
-    curve('at', 0, [[s.n, 0], [s.n, Math.min(3, y)]], 'stroke:var(--mute);stroke-width:1;stroke-dasharray:2 4', false);
+    const HUES = ['blue', 'green', 'pink'], y = SPREAD[1][s.n], top = SPREAD[2][s.n];
+    curve('at', 0, [[s.n, 0], [s.n, top > 3 ? y : top]], 'stroke:var(--mute);stroke-width:1;stroke-dasharray:2 4', false);
     SPREAD.forEach((v, d) => curve(`d${d + 1}`, 0, v.slice(1).map((u, i) => [i + 1, u]), `stroke:var(--${HUES[d]});stroke-width:2.6`));
     ['3 dimensions', '2 dimensions', '1 dimension'].forEach((name, i) => key(`n-${3 - i}`, name, HUES[2 - i], 16, 2.65 - 0.35 * i));
-    mark('n', y > 2.95 ? 'N ↑' : 'N', 'yellow', 0, [[s.n, Math.min(2.95, y)], [s.n, Math.min(2.95, y) - 0.15]]);
+    mark('n', 'N', 'yellow', 0, [[s.n, y], [s.n, y + 0.12]]);
   }
   return fig.finish();
 }
