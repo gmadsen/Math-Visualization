@@ -58,9 +58,11 @@ export const crossing = (l, t) => 2 * Math.acosh(Math.cosh(t / 2) / Math.tanh(l 
 // The modes.
 // ---------------------------------------------------------------------------
 
+/** The lattice chart reaches this far each way: the vector τ/√(Im τ) of every τ the reader can take is shorter. */
+export const LATTICE = 3.5;
 /** @type {Record<Mode, import('./chart-scene.mjs').ChartSpec[]>} */
 export const CHARTS = {
-  torus: [{ x: [-1.5, 1.5], y: [0, 3], square: true, title: 'the point τ', every: { x: 0.5, y: 0.5 } }, { x: [-2.5, 2.5], y: [-2.5, 2.5], square: true, title: 'area 1; green: the shortest vector', every: { x: 1, y: 1 } }],
+  torus: [{ x: [-1.5, 1.5], y: [0, 3], square: true, title: 'the point τ', every: { x: 0.5, y: 0.5 } }, { x: [-LATTICE, LATTICE], y: [-LATTICE, LATTICE], square: true, title: 'area 1; green: the shortest vector', every: { x: 1, y: 1 } }],
   stretch: [{ x: [-1.5, 1.5], y: [0, 3], square: true, title: 'the point τ', every: { x: 0.5, y: 0.5 } }, { x: [-3.4, 3.4], y: [-3.4, 3.4], square: true, title: 'a circle and its image', every: { x: 1, y: 1 } }],
   twist: [{ x: [-4, 4], y: [0, 8], title: 'shift t across, length up', every: { x: 1, y: 1 } }],
 };
@@ -130,7 +132,7 @@ export const GOALS = {
     {
       goal: 'Find a $\\tau$ with $K=2$ that is not straight above or below $i$.',
       check: ({ tau }) => (tau[0] === 0 ? 'the point is straight above or below $i$.' : Math.abs(dilatation(tau) - 2) < 0.02 || `here $K=${num(dilatation(tau), 3)}$.`),
-      why: 'All points with the same $K$ lie on a circle around $i$ in the hyperbolic plane. To our eyes its centre looks too high.',
+      why: 'All points with the same $K$ lie on a circle around $i$ in the hyperbolic plane. To our eyes $i$ lies too low to be its centre.',
       hint: 'The dashed curve goes through all points with the same $K$. Where should it cut the line above $i$?',
     },
     {
@@ -172,7 +174,7 @@ export const GOALS = {
 // The picture.
 // ---------------------------------------------------------------------------
 
-const DOTS = 45;
+const DOTS = 70;
 /**
  * The figure in a w×h px frame, in the form js/figures/panels.mjs draws.
  * @param {Mode} mode @param {State} s @param {number} w @param {number} h
@@ -190,10 +192,10 @@ export function scene(mode, s, w, h, { measure } = {}) {
     curve('arc', 0, ring((a) => [Math.cos(a), Math.sin(a)], Math.PI / 3, (2 * Math.PI) / 3), GREY);
     curve('same', 0, far || same ? [] : dot(r), `stroke:var(--green)${ROUND}`, false);
     let n = 0;
-    const reach = Math.ceil(2.5 / (k * tau[1])) + 1;
-    for (let q = -reach; q <= reach; q++) for (let p = Math.ceil(-2.5 / k - q * tau[0]); p <= 2.5 / k - q * tau[0]; p++) {
+    const reach = Math.ceil(LATTICE / (k * tau[1])) + 1;
+    for (let q = -reach; q <= reach; q++) for (let p = Math.ceil(-LATTICE / k - q * tau[0]); p <= LATTICE / k - q * tau[0]; p++) {
       const y = q * tau[1] * k;
-      if (Math.abs(y) <= 2.5 && n < DOTS) curve(`p${n++}`, 1, dot([(p + q * tau[0]) * k, y]), 'stroke:var(--mute);stroke-width:6;stroke-linecap:round', false);
+      if (Math.abs(y) <= LATTICE && n < DOTS) curve(`p${n++}`, 1, dot([(p + q * tau[0]) * k, y]), 'stroke:var(--mute);stroke-width:6;stroke-linecap:round', false);
     }
     while (n < DOTS) curve(`p${n++}`, 1, [], 'stroke:var(--mute);stroke-width:6;stroke-linecap:round', false);
     const u = shortest(tau);
