@@ -619,6 +619,19 @@ const PAGES = [
     quiz: 'ol-regret',
   },
   {
+    // Geometry. The figure module js/figures/teich-charts.mjs: shapes of a torus, the least stretching, lengths under a twist.
+    page: 'teichmueller-theory.html',
+    interact: [
+      { widget: 'w-torus', keys: '#w-torus-board [data-mark=tau]', press: ['PageUp', ...Array(4).fill('ArrowRight'), ...Array(4).fill('ArrowDown')], verify: goalState('met') },
+      { widget: 'w-stretch', keys: '#w-stretch-board [data-mark=tau]', press: [...Array(5).fill('ArrowRight'), ...Array(5).fill('ArrowDown')], verify: goalState('met') },
+      { widget: 'w-grotzsch', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-grotzsch', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true, 2) },
+      { widget: 'w-twist', keys: '#w-twist-board [data-mark=t]', press: ['PageDown', 'PageDown', 'PageDown'], verify: goalState('met') },
+    ],
+    outcomes: ['goal w-torus#1 met', 'goal w-stretch#1 met', 'prediction w-grotzsch#2 correct', 'goal w-twist#1 met'],
+    quiz: 'tt-tori',
+  },
+  {
     // Analysis. The figure module js/figures/approx-curves.mjs: Bernstein polynomials, Runge's function, good nodes, the best line.
     page: 'approximation-theory.html',
     interact: [
@@ -1760,6 +1773,7 @@ const PHONE_PAGES = [
   { page: 'queueing-theory.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-load', 'r'], ['w-spread', 'v']], 'w-load') },
   { page: 'extreme-value-theory.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-max', 'x']], 'w-max') },
   { page: 'approximation-theory.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-line', 'a'], ['w-line', 'b']], 'w-coins') },
+  { page: 'teichmueller-theory.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-torus', 'tau'], ['w-stretch', 'tau']], 'w-torus') },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'history.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.
