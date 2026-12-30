@@ -137,13 +137,15 @@ const PAGES = [
     ],
   },
   {
-    // Analysis. draggable-points-2d engine: drag the z handle of the Möbius map.
+    // Analysis. Points moved in the plane by keys and by the mouse, a goal
+    // whose correct answer is that it cannot be done, and a figure module.
     page: 'complex-analysis.html',
     interact: [
-      { widget: 'w-mobius-drag', drag: '#mobdrag-svg circle[style*="grab"]', by: [-60, 40] },
-      { widget: 'w-arithmetic', range: '#w-arithmetic-za' },
-      // The one function on the amplitwist menu with no derivative: the readout says so.
-      { widget: 'w-amp', select: '#amp-fn', value: 'conj', expect: 'Not complex-differentiable' },
+      { widget: 'w-mobius-drag', drag: '#w-mobius-drag-board [data-key="z"]', by: [-60, 40] },
+      { widget: 'w-arithmetic', keys: '#w-arithmetic-board [data-key="w"]', press: ['ArrowLeft', 'ArrowLeft', 'ArrowUp'], verify: goalState('met') },
+      { widget: 'w-contour', click: '#w-contour-teach .mv-targets-acts button >> nth=0', verify: goalState('conceded') },
+      { widget: 'w-liouville', range: '#w-liouville-k' },
+      { widget: 'w-singularity', click: '#w-singularity-board [data-key="d4"]', verify: goalState('met') },
     ],
   },
   {
@@ -554,6 +556,47 @@ const PAGES = [
     ],
     outcomes: ['goal w-leader#3 met', 'prediction w-descent#2 correct', 'goal w-commit#1 met', 'prediction w-race correct'],
     quiz: 'ol-regret',
+  },
+  {
+    // Number theory. The figure modules js/figures/transcendence-cells.mjs and transcendence-charts.mjs.
+    page: 'transcendence.html',
+    interact: [
+      { widget: 'w-poly', click: '[data-cell="4"]' },
+      { widget: 'w-poly', click: '[data-cell="0"]' },
+      { widget: 'w-poly', keys: '#w-poly-board [data-cell="3"]', press: ['Enter', 'Enter', 'Enter'], verify: goalState('met') },
+      { widget: 'w-poly', click: '.mv-target-tab >> nth=2', verify: goalState('open') },
+      { widget: 'w-poly', click: '.mv-targets-acts .mv-linkbtn', verify: goalState('conceded') },
+      { widget: 'w-rate', drag: '#w-rate-board [data-mark=m]', by: [0, 60] },
+      { widget: 'w-rate', click: '#w-rate-reset', verify: goalState('open') },
+      { widget: 'w-hermite', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-hermite', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true, 2) },
+      { widget: 'w-trap', keys: '#w-trap-board [data-mark=p]', press: ['ArrowRight', 'ArrowRight'], verify: goalState('met') },
+      { widget: 'w-sort', click: '.mv-target-tab >> nth=1' },
+      { widget: 'w-sort', click: '[data-cell="5"]' },
+      { widget: 'w-sort', keys: '#w-sort-board [data-cell="8"]', press: ['Enter', 'Enter'], verify: goalState('met') },
+    ],
+    outcomes: ['goal w-poly#1 met', 'goal w-poly#3 met', 'prediction w-hermite#2 correct', 'goal w-trap#1 met', 'goal w-sort#2 met'],
+    quiz: 'tr-algebraic',
+  },
+  {
+    // Logic. The figure module js/figures/proof-cells.mjs: a derivation built, cuts removed, heads cut; goals met and conceded.
+    page: 'proof-theory.html',
+    interact: [
+      { widget: 'w-prove', click: '[data-cell="0"]' },
+      { widget: 'w-prove', keys: '#w-prove-board [data-cell="0"]', press: ['Enter', 'Enter'], verify: goalState('met') },
+      { widget: 'w-prove', click: '.mv-target-tab >> nth=2', verify: goalState('open') },
+      { widget: 'w-prove', click: '.mv-targets-acts .mv-linkbtn', verify: goalState('conceded') },
+      { widget: 'w-reduce', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-reduce', click: '.ps-ask .mv-choice >> nth=0', verify: proofStep(true, 2) },
+      { widget: 'w-copies', click: '[data-cell="8"]' },
+      { widget: 'w-copies', click: '[data-cell="4"]' },
+      { widget: 'w-copies', click: '[data-cell="2"]', verify: goalState('met') },
+      { widget: 'w-hydra', click: '[data-cell="1"]' },
+      { widget: 'w-hydra', keys: '#w-hydra-board [data-cell="1"]', press: ['ArrowLeft', 'Enter'] },
+      { widget: 'w-hydra', click: '#w-hydra-reset', verify: goalState('open') },
+    ],
+    outcomes: ['goal w-prove#1 met', 'goal w-prove#3 met', 'prediction w-reduce#2 correct', 'goal w-copies#1 met'],
+    quiz: 'pt-sequent',
   },
   {
     // Learning theory. The figure modules js/figures/sparse-cells.mjs and sparse-charts.mjs:
@@ -1487,9 +1530,11 @@ const PHONE_PAGES = [
   { page: 'online-learning.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-game', 'p']], 'w-game') },
   { page: 'compressed-sensing.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-ball', 'turn'], ['w-frame', 'a'], ['w-soft', 'b']], 'w-ball') },
   { page: 'fluid-dynamics.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-loop', 'c'], ['w-pair', 'b']], 'w-pair') },
+  { page: 'proof-theory.html', phone: true, check: phoneWidthCheck },
+  { page: 'transcendence.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-rate', 'm']], 'w-rate') },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.
-  { page: 'complex-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['mobdrag-svg', 'ct-svg']) },
+  { page: 'complex-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['w-mobius-drag-board', 'w-contour-board']) },
   { page: 'real-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['w-mvt-board']) },
   { page: 'homological.html', phone: true, check: (page) => phoneFigureCheck(page, ['rs-svg']) },
 ];
@@ -1750,6 +1795,15 @@ async function pathwayCheck(page) {
   await page.locator('.pw-terminus .pw-row').click();
   await page.locator('.pw-terminus .pw-detail:not([hidden])').waitFor({ timeout: 3000 })
     .catch(() => { throw new AssertionFailure("clicking the goal's row did not show its details"); });
+
+  // The route whose steps say what they are for (concepts' `why`): the next
+  // concept's line, and a sentence under every concept the goal needs.
+  await load(page, page.url().replace(/\?.*$/, '') + '?goal=solvability-by-radicals');
+  await terminus.waitFor({ timeout: 8000 });
+  assert(/^Why this step\? For .+: .+/.test(await page.locator('#pw-next-body .pw-next-why').innerText()), 'the next concept does not say why it is on the route');
+  await terminus.click();
+  const whys = await page.locator('.pw-terminus .pw-detail li').evaluateAll((ls) => ls.map((l) => !!l.querySelector('.pw-why')));
+  assert(whys.length > 0 && whys.every(Boolean), `${whys.filter((w) => !w).length} of the goal's ${whys.length} prerequisites do not say what they are for`);
 }
 
 async function pathwayPhoneCheck(page) {

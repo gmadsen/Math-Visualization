@@ -16,39 +16,14 @@
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "functional-planes",
           "params": {
             "widgetId": "w-ball",
             "title": "Is the ball convex?",
             "hint": "choose p, and drag the points x and y in the ball",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\" id=\"bl-p\" role=\"group\" aria-label=\"The number p\"><span class=\"small\">$p=$</span><button type=\"button\" data-v=\"0.5\">$\\tfrac12$</button><button type=\"button\" data-v=\"1\">$1$</button><button type=\"button\" data-v=\"2\">$2$</button><button type=\"button\" data-v=\"4\">$4$</button><button type=\"button\" data-v=\"Infinity\">$\\infty$</button></div>"
-              },
-              {
-                "kind": "svg",
-                "id": "bl-svg",
-                "viewBox": "0 0 580 280",
-                "width": 580,
-                "height": 280,
-                "titleText": "The unit ball of a p-norm in the plane, two of its points and their midpoint."
-              },
-              {
-                "kind": "raw",
-                "html": "<div id=\"bl-teach\"></div>"
-              }
-            ],
-            "bodyScript": "  // The unit ball of the p-\"norm\" in the plane, two points of it, and their midpoint.\n  const svg = $('#bl-svg'), P = faPlane(svg, 145, 140, 88, 1.5), side = SVG('g', {}), drag = faDragger(svg); svg.appendChild(side);\n  let p = 2, x = [1, 0], y = [0, 1]; const btn = faButtons('#bl-p', () => p, (v) => { p = +v; const ok = (z) => N(z) <= 1 + 1e-9; if(!ok(x)) x = [1, 0]; if(!ok(y)) y = [0, 1]; goals.update(); draw(); });\n  const N = (z) => p === Infinity ? Math.max(Math.abs(z[0]), Math.abs(z[1])) : (Math.abs(z[0]) ** p + Math.abs(z[1]) ** p) ** (1 / p), mid = () => [(x[0] + y[0]) / 2, (x[1] + y[1]) / 2], out = () => N(mid()) > 1 + 1e-9;\n  function draw(){\n    btn(); P.g.innerHTML = side.innerHTML = '';\n    P.path(Array.from({ length: 721 }, (_, i) => { const e = faPol(1, i * Math.PI / 360), r = N(e); return [e[0] / r, e[1] / r]; }), { close: 1, stroke: 'var(--blue)', 'stroke-width': 2.5, fill: 'color-mix(in srgb, var(--blue) 18%, transparent)' });\n    P.path([x, y], { stroke: 'var(--mute)', 'stroke-width': 2 }); const ok = (z) => N(z) <= 1 + 1e-9;\n    drag(P, 'x', 'the point x', x, { step: 0.25, ok }, (z) => { x = z; goals.update(); draw(); }); drag(P, 'y', 'the point y', y, { step: 0.25, ok, color: 'var(--green)' }, (z) => { y = z; goals.update(); draw(); });\n    P.dot(mid(), 7, out() ? 'var(--pink)' : 'var(--ink)');\n    const L = { 'text-anchor': 'start' }, t = (h, s, o) => faText(side, 306, h, s, Object.assign({}, L, o)), pt = (z) => '(' + faNum(z[0], 3) + ', ' + faNum(z[1], 3) + ')';\n    t(50, 'blue: all points of size at most 1'); t(92, 'yellow: x = ' + pt(x)); t(116, 'green: y = ' + pt(y)); t(140, 'midpoint: ' + pt(mid())); t(182, 'size of the midpoint: ' + faNum(N(mid())), { 'font-weight': 700 }); t(206, out() ? 'it is outside' : 'it is in the ball', { 'font-weight': 700, fill: out() ? 'var(--pink)' : 'var(--ink)' });\n  }\n  const start = (k) => () => { p = k; x = [1, 0]; y = [-1, 0]; };\n  const goals = MVTeach.targets('#bl-teach', {\n    state: () => [p, x, y],\n    targets: [\n      { goal: 'Take $p=\\\\tfrac12$. Find two points of the ball whose midpoint is outside.', setup: start(0.5), check: () => p !== 0.5 ? 'here $p$ is not $\\\\tfrac12$.' : out() || 'the midpoint is in the ball.', hint: 'Try two of the four tips.', why: '$x=(1,0)$ and $y=(0,1)$ have size $1$, but $\\\\tfrac12(x+y)$ has size $\\\\bigl(\\\\tfrac1{\\\\sqrt2}+\\\\tfrac1{\\\\sqrt2}\\\\bigr)^2=2$. So the triangle inequality fails, and for $p\\\\lt1$ the formula does not give a norm.' },\n      { goal: 'Find a $p$ for which the point $(\\\\tfrac34,\\\\tfrac34)$ is in the ball, and move $x$ there.', setup: start(2), check: () => (Math.abs(x[0]) === 0.75 && Math.abs(x[1]) === 0.75) || '$x$ is not there yet.', hint: 'The balls grow with $p$.', why: 'The size of this point is $\\\\tfrac34\\\\cdot2^{1/p}$, and for $p=\\\\infty$ it is $\\\\tfrac34$. The same vector can have different lengths in different norms.' },\n      { goal: 'Do goal 1 again with $p=1$: two points of the ball, midpoint outside.', setup: start(1), impossible: true, check: () => p !== 1 ? 'here $p$ is not $1$.' : 'the midpoint is in the ball.', why: 'The triangle inequality gives $\\\\|\\\\tfrac12(x+y)\\\\|\\\\le\\\\tfrac12\\\\|x\\\\|+\\\\tfrac12\\\\|y\\\\|\\\\le1$. The unit ball of every norm is convex.' },\n    ],\n    onSelect: () => draw(),\n  });\n  draw();"
+            "figure": "ball",
+            "controls": "<div class=\"row\" id=\"bl-p\" role=\"group\" aria-label=\"The number p\"><span class=\"small\">$p=$</span><button type=\"button\" data-v=\"0.5\">$\\tfrac12$</button><button type=\"button\" data-v=\"1\">$1$</button><button type=\"button\" data-v=\"2\">$2$</button><button type=\"button\" data-v=\"4\">$4$</button><button type=\"button\" data-v=\"Infinity\">$\\infty$</button></div>"
           }
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-ball"
         },
         {
           "type": "raw",
@@ -81,39 +56,14 @@
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "functional-planes",
           "params": {
             "widgetId": "w-proj",
             "title": "The nearest point",
             "hint": "choose the set M, and drag the point x",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\" id=\"pj-m\" role=\"group\" aria-label=\"The set M\"><span class=\"small\">$M$:</span><button type=\"button\" data-v=\"line\">a line through 0</button><button type=\"button\" data-v=\"circle\">a circle</button></div>"
-              },
-              {
-                "kind": "svg",
-                "id": "pj-svg",
-                "viewBox": "0 0 580 280",
-                "width": 580,
-                "height": 280,
-                "titleText": "A point x in the plane and its nearest point in a line or in a circle."
-              },
-              {
-                "kind": "raw",
-                "html": "<div id=\"pj-teach\"></div>"
-              }
-            ],
-            "bodyScript": "  // The nearest points of a set M (a line through 0, or a circle) to a point x that the reader drags.\n  const svg = $('#pj-svg'), P = faPlane(svg, 145, 140, 40, 3.3), side = SVG('g', {}), drag = faDragger(svg); svg.appendChild(side);\n  let M = 'line', x = [2, 2.5]; const btn = faButtons('#pj-m', () => M, (v) => { M = v; goals.update(); draw(); }), R = 2;\n  const many = () => M === 'circle' && !faAbs(x), Px = () => M === 'line' ? (() => { const c = (2 * x[0] + x[1]) / 5; return [2 * c, c]; })() : [R * x[0] / faAbs(x), R * x[1] / faAbs(x)];\n  function draw(){\n    btn(); P.g.innerHTML = side.innerHTML = '';\n    if(M === 'line') P.path([[-8, -4], [8, 4]], { stroke: 'var(--blue)', 'stroke-width': 3 }); else P.ring([0, 0], R, { stroke: 'var(--blue)', 'stroke-width': many() ? 5 : 3 });\n    if(!many()){ const q = Px(), d = faSub(x, q); if(M === 'line'){ P.path([[0, 0], x], { stroke: 'var(--mute)' }); if(faAbs(d) > 0.4){ const a = faPol(0.22, Math.atan2(1, 2)), b = [d[0] / faAbs(d) * 0.22, d[1] / faAbs(d) * 0.22]; P.path([faAdd(q, a), faAdd(faAdd(q, a), b), faAdd(q, b)], { stroke: 'var(--ink)', 'stroke-width': 1.5 }); } } P.path([q, x], { stroke: 'var(--pink)', 'stroke-width': 3 }); P.dot(q, 7, 'var(--green)'); }\n    drag(P, 'x', 'the point x', x, { ok: faBox(3) }, (z) => { x = z; goals.update(); draw(); });\n    const L = { 'text-anchor': 'start' }, t = (h, s, o) => faText(side, 306, h, s, Object.assign({}, L, o)), sq = (z) => faNum(z[0] * z[0] + z[1] * z[1]);\n    t(50, 'blue: the set M'); t(74, 'yellow: x = (' + faNum(x[0]) + ', ' + faNum(x[1]) + ')');\n    if(many()){ t(116, 'every point of the circle', { 'font-weight': 700 }); t(140, 'is nearest to x', { 'font-weight': 700 }); return; }\n    const q = Px(), d = faSub(x, q); t(98, 'green: nearest point p of M'); t(122, 'pink: x − p');\n    if(M === 'line'){ t(164, '|x|^2 = ' + sq(x)); t(188, '|p|^2 + |x − p|^2 = ' + sq(q) + ' + ' + sq(d)); } else t(164, 'distance |x − p| = ' + faNum(faAbs(d)));\n  }\n  const start = (k) => () => { M = k; x = [2, 2.5]; };\n  const goals = MVTeach.targets('#pj-teach', {\n    state: () => [M, x],\n    targets: [\n      { goal: 'Let $M$ be the line. Find an $x\\\\ne0$ whose nearest point in $M$ is $0$.', setup: start('line'), check: () => M !== 'line' ? 'here $M$ is not the line.' : !faAbs(x) ? '$x$ is $0$.' : faAbs(Px()) < 1e-9 || 'the nearest point is not $0$.', hint: 'The pink segment always meets the line at a right angle.', why: 'These $x$ are exactly the vectors orthogonal to $M$. They form the line $M^\\\\perp$.' },\n      { goal: 'Let $M$ be the line. Find an $x$ with two different nearest points.', setup: start('line'), impossible: true, check: () => M !== 'line' ? 'here $M$ is not the line.' : 'there is one nearest point.', why: 'If $m_1$ and $m_2$ were both nearest, their midpoint would lie in $M$ and would be nearer to $x$. The parallelogram law proves this in every inner product space.' },\n      { goal: 'Let $M$ be the circle. Find an $x$ with two different nearest points.', setup: start('circle'), check: () => M !== 'circle' ? 'here $M$ is not the circle.' : many() || 'there is one nearest point.', hint: 'Where are all distances equal?', why: 'The centre has the same distance from all points of the circle. The circle is not convex: the midpoint of two of its points is not on it. So the proof does not apply.' },\n    ],\n    onSelect: () => draw(),\n  });\n  draw();"
+            "figure": "proj",
+            "controls": "<div class=\"row\" id=\"pj-m\" role=\"group\" aria-label=\"The set M\"><span class=\"small\">$M$:</span><button type=\"button\" data-v=\"line\">a line through 0</button><button type=\"button\" data-v=\"circle\">a circle</button></div>"
           }
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-proj"
         },
         {
           "type": "raw",
@@ -215,39 +165,14 @@
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "functional-planes",
           "params": {
             "widgetId": "w-opnorm",
             "title": "How long can Tx be?",
             "hint": "choose a matrix, and turn the unit vector x",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\" id=\"op-t\" role=\"group\" aria-label=\"The matrix T\"><span class=\"small\">$T=$</span><button type=\"button\" data-v=\"sym\">$\\begin{pmatrix}1&2\\\\2&1\\end{pmatrix}$</button><button type=\"button\" data-v=\"shear\">$\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$</button><button type=\"button\" data-v=\"row\">$\\begin{pmatrix}\\tfrac32&2\\\\0&0\\end{pmatrix}$</button></div><div class=\"row\"><label for=\"op-a\">angle of x</label><input id=\"op-a\" type=\"range\" min=\"0\" max=\"23\" step=\"1\" value=\"0\" aria-label=\"Angle of the vector x, in steps of 15 degrees\"><span id=\"op-a-v\" class=\"small\"></span></div>"
-              },
-              {
-                "kind": "svg",
-                "id": "op-svg",
-                "viewBox": "0 0 580 280",
-                "width": 580,
-                "height": 280,
-                "titleText": "The unit circle and its image, an ellipse or a segment, with a vector x and its image Tx."
-              },
-              {
-                "kind": "raw",
-                "html": "<div id=\"op-teach\"></div>"
-              }
-            ],
-            "bodyScript": "  // A unit vector x and its image Tx; the ellipse is the image of the unit circle.\n  const svg = $('#op-svg'), P = faPlane(svg, 145, 140, 40, 3.3), side = SVG('g', {}); svg.appendChild(side); const inp = $('#op-a'), out = $('#op-a-v');\n  let k = 'sym'; const T = { sym: [1, 2, 2, 1], shear: [1, 1, 0, 1], row: [1.5, 2, 0, 0] }, NORM = { sym: 3, shear: (1 + Math.sqrt(5)) / 2, row: 2.5 }, btn = faButtons('#op-t', () => k, (v) => { k = v; goals.update(); draw(); });\n  const im = (z) => { const m = T[k]; return [m[0] * z[0] + m[1] * z[1], m[2] * z[0] + m[3] * z[1]]; }, x = () => faPol(1, inp.value * Math.PI / 12), s = () => faAbs(im(x())); inp.addEventListener('input', () => { goals.update(); draw(); });\n  function draw(){\n    btn(); out.textContent = faNum(15 * inp.value) + '°'; P.g.innerHTML = side.innerHTML = '';\n    P.path(faCircle([0, 0], 1, 240).map(im), { stroke: 'var(--pink)', 'stroke-width': 2.5 }); P.ring([0, 0], 1, { stroke: 'var(--blue)', 'stroke-width': 2.5 });\n    P.path([[0, 0], x()], { stroke: 'var(--blue)', 'stroke-width': 3 }); P.path([[0, 0], im(x())], { stroke: 'var(--pink)', 'stroke-width': 3 }); P.dot(x(), 6, 'var(--blue)'); P.dot(im(x()), 6, 'var(--pink)');\n    const L = { 'text-anchor': 'start' }, t = (h, a, o) => faText(side, 306, h, a, Object.assign({}, L, o)); t(56, 'blue: the unit circle, and x', { fill: 'var(--blue)' }); t(80, 'pink: the images, and Tx', { fill: 'var(--pink)' }); t(128, '|Tx| = ' + faNum(s(), 3), { 'font-weight': 700 }); t(170, 'norm of T: the largest |Tx|'); t(192, 'for |x| ≤ 1');\n  }\n  const start = (m) => () => { k = m; inp.value = 0; }, NAME = { sym: '\\\\begin{pmatrix}1&2\\\\\\\\2&1\\\\end{pmatrix}', shear: '\\\\begin{pmatrix}1&1\\\\\\\\0&1\\\\end{pmatrix}' }, need = (m) => k === m ? null : 'this goal is about another matrix.', say = () => '$|Tx|=' + s().toFixed(3) + '$.';\n  const goals = MVTeach.targets('#op-teach', {\n    state: () => [k, +inp.value],\n    targets: [\n      { goal: 'For $T=' + NAME.sym + '$, make $|Tx|$ as large as possible.', setup: start('sym'), check: () => need('sym') || s() > 3 - 1e-9 || say() + ' Another $x$ gives more.', hint: 'Which $x$ points along the long axis of the ellipse?', why: 'At $45^\\\\circ$ we have $Tx=3x$, and $\\\\|T\\\\|=3$. For a symmetric matrix the norm is the largest $|\\\\lambda|$ of an eigenvalue. Here the eigenvalues are $3$ and $-1$.' },\n      { goal: 'For $T=' + NAME.shear + '$, find $x$ with $|Tx|\\\\gt1.6$.', setup: start('shear'), check: () => need('shear') || s() > 1.6 || say(), hint: 'Try angles near $60^\\\\circ$.', why: 'All entries of $T$ are at most $1$, and the only eigenvalue is $1$. Still $\\\\|T\\\\|=\\\\tfrac{1+\\\\sqrt5}2\\\\approx1.618$. In general the norm is the largest singular value.' },\n      { goal: 'For $T=' + NAME.sym + '$, find $x$ with $|x|=1$ and $|Tx|\\\\gt3$.', setup: start('sym'), impossible: true, check: () => need('sym') || say(), why: 'Write $x=a\\\\,u+b\\\\,v$ with the orthonormal eigenvectors $u,v$. Then $|Tx|^2=9a^2+b^2\\\\le9(a^2+b^2)=9$. So $|Tx|\\\\le3|x|$ for all $x$, and $3$ is the smallest number with this property.' },\n    ],\n    onSelect: () => draw(),\n  });\n  draw();"
+            "figure": "opnorm",
+            "controls": "<div class=\"row\" id=\"op-t\" role=\"group\" aria-label=\"The matrix T\"><span class=\"small\">$T=$</span><button type=\"button\" data-v=\"sym\">$\\begin{pmatrix}1&2\\\\2&1\\end{pmatrix}$</button><button type=\"button\" data-v=\"shear\">$\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$</button><button type=\"button\" data-v=\"row\">$\\begin{pmatrix}\\tfrac32&2\\\\0&0\\end{pmatrix}$</button></div><div class=\"row\"><label for=\"op-a\">angle of x</label><input id=\"op-a\" type=\"range\" min=\"0\" max=\"23\" step=\"1\" value=\"0\" aria-label=\"Angle of the vector x, in steps of 15 degrees\"><span id=\"op-a-v\" class=\"small\"></span></div>"
           }
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-opnorm"
         },
         {
           "type": "raw",
@@ -395,35 +320,13 @@
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "functional-planes",
           "params": {
             "widgetId": "w-fa-riesz",
             "title": "Which vector is the functional?",
             "hint": "drag the vector y",
-            "layout": [
-              {
-                "kind": "svg",
-                "id": "rz-svg",
-                "viewBox": "0 0 580 280",
-                "width": 580,
-                "height": 280,
-                "titleText": "Level lines of a linear functional and a vector y, with a table comparing the functional and the inner product with y."
-              },
-              {
-                "kind": "raw",
-                "html": "<div id=\"rz-teach\"></div>"
-              }
-            ],
-            "bodyScript": "  // The functional l(x) = 2 x1 + x2 against the inner product with a vector y that the reader drags.\n  const svg = $('#rz-svg'), P = faPlane(svg, 145, 140, 40, 3.3), side = SVG('g', {}), drag = faDragger(svg); svg.appendChild(side); let y = [1, 2];\n  const TEST = [[1, 0], [0, 1], [1, 1], [-1, 2]], l = (x) => 2 * x[0] + x[1], ip = (x) => x[0] * y[0] + x[1] * y[1], ok = (i) => Math.abs(l(TEST[i]) - ip(TEST[i])) < 1e-9;\n  function draw(){\n    P.g.innerHTML = side.innerHTML = ''; for(let c = -8; c <= 8; c += 2) P.path([[c / 2 - 2, 4], [c / 2 + 2, -4]], { stroke: 'var(--blue)', 'stroke-width': c ? 1.2 : 3 });\n    P.path([[0, 0], y], { stroke: 'var(--yellow)', 'stroke-width': 3 }); drag(P, 'y', 'the vector y', y, { ok: faBox(3) }, (z) => { y = z; goals.update(); draw(); });\n    const L = { 'text-anchor': 'start' }, t = (x, h, s, o) => faText(side, x, h, s, Object.assign({}, L, o)); t(300, 34, 'y = (' + faNum(y[0]) + ', ' + faNum(y[1]) + ')', { 'font-weight': 700 }); t(300, 74, 'x', { fill: 'var(--mute)' }); t(380, 74, 'ℓ(x)', { fill: 'var(--blue)' }); t(450, 74, '⟨x, y⟩', { fill: 'var(--yellow)' });\n    TEST.forEach((x, i) => { const h = 102 + 26 * i; t(300, h, '(' + faNum(x[0]) + ', ' + faNum(x[1]) + ')'); t(380, h, faNum(l(x))); t(450, h, faNum(ip(x))); t(510, h, ok(i) ? '=' : '≠', { 'font-weight': 700, fill: ok(i) ? 'var(--green)' : 'var(--pink)' }); });\n    t(300, 226, 'blue lines: ℓ(x) = constant'); t(300, 248, 'thick: ℓ(x) = 0');\n  }\n  const setup = () => { y = [1, 2]; }, all = () => TEST.every((_, i) => ok(i));\n  const goals = MVTeach.targets('#rz-teach', {\n    state: () => y,\n    targets: [\n      { goal: 'Make $\\\\langle x,y\\\\rangle=\\\\ell(x)$ in the first row, but not in the second.', setup, check: () => !ok(0) ? 'the first row does not agree.' : !ok(1) || 'the second row agrees too.', hint: 'The first row only sees $y_1$.', why: '$\\\\langle e_1,y\\\\rangle=y_1$ has to be $\\\\ell(e_1)=2$. The second coordinate of $y$ is still free.' },\n      { goal: 'Make $\\\\langle x,y\\\\rangle=\\\\ell(x)$ in all rows.', setup, check: () => all() || 'some rows do not agree.', hint: 'Read off both coordinates from the first two rows.', why: '$y=(2,1)$. It is orthogonal to the thick line, the kernel of $\\\\ell$. That is how the proof of the theorem finds $y$ in any Hilbert space.' },\n      { goal: 'Make the first two rows agree, but not the third.', setup, impossible: true, check: () => !ok(0) || !ok(1) ? 'the first two rows do not both agree.' : 'the third row agrees too.', why: 'Both sides are linear in $x$. If they agree at $e_1$ and $e_2$, they agree everywhere. So there is exactly one $y$ for $\\\\ell$.' },\n    ],\n    onSelect: () => draw(),\n  });\n  draw();"
+            "figure": "riesz"
           }
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-fa-riesz"
         },
         {
           "type": "raw",
@@ -559,39 +462,14 @@
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "functional-planes",
           "params": {
             "widgetId": "w-fa-bigfour",
             "title": "Extend without growing",
             "hint": "choose the norm, and tilt the line",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\" id=\"hb-p\" role=\"group\" aria-label=\"The norm\"><span class=\"small\">norm:</span><button type=\"button\" data-v=\"1\">$p=1$</button><button type=\"button\" data-v=\"2\">$p=2$</button><button type=\"button\" data-v=\"Infinity\">$p=\\infty$</button></div><div class=\"row\"><label for=\"hb-s\">tilt</label><input id=\"hb-s\" type=\"range\" min=\"-6\" max=\"6\" step=\"1\" value=\"0\" aria-label=\"The number t, in quarters\"><span id=\"hb-s-v\" class=\"small\"></span></div>"
-              },
-              {
-                "kind": "svg",
-                "id": "hb-svg",
-                "viewBox": "0 0 580 280",
-                "width": 580,
-                "height": 280,
-                "titleText": "The unit ball of a norm in the plane, the horizontal axis, and the line on which the extended functional has the value 1."
-              },
-              {
-                "kind": "raw",
-                "html": "<div id=\"hb-teach\"></div>"
-              }
-            ],
-            "bodyScript": "  // Extensions l(x, y) = x + t y of the functional x on the horizontal axis, and the unit ball of three norms.\n  const svg = $('#hb-svg'), P = faPlane(svg, 145, 140, 62, 2.1), side = SVG('g', {}); svg.appendChild(side); const inp = $('#hb-s'), out = $('#hb-s-v'); let p = 1; const btn = faButtons('#hb-p', () => p, (v) => { p = +v; goals.update(); draw(); });\n  const t = () => inp.value / 4, N = () => p === 1 ? Math.max(1, Math.abs(t())) : p === 2 ? Math.hypot(1, t()) : 1 + Math.abs(t()); inp.addEventListener('input', () => { goals.update(); draw(); });\n  function draw(){\n    btn(); out.textContent = 't = ' + faNum(t()); P.g.innerHTML = side.innerHTML = ''; const at = { stroke: 'var(--blue)', 'stroke-width': 2.5, fill: 'color-mix(in srgb, var(--blue) 20%, transparent)' };\n    if(p === 2) P.ring([0, 0], 1, at); else P.path(p === 1 ? [[1, 0], [0, 1], [-1, 0], [0, -1]] : [[1, 1], [-1, 1], [-1, -1], [1, -1]], Object.assign({ close: 1 }, at));\n    P.path([[-3, 0], [3, 0]], { stroke: 'var(--green)', 'stroke-width': 3 }); const cut = N() > 1 + 1e-9; P.path([[1 + 3 * t(), -3], [1 - 3 * t(), 3]], { stroke: cut ? 'var(--pink)' : 'var(--yellow)', 'stroke-width': 3 }); P.dot([1, 0], 6, 'var(--ink)');\n    const L = { 'text-anchor': 'start' }, w = (h, s, o) => faText(side, 306, h, s, Object.assign({}, L, o)), a = Math.abs(t()); w(50, 'green: the subspace M', { fill: 'var(--green)' }); w(74, 'blue: the unit ball', { fill: 'var(--blue)' }); w(116, 'extension:'); w(138, 'ℓ(x, y) = x' + (t() ? (t() < 0 ? ' − ' : ' + ') + (a === 1 ? '' : faNum(a) + ' ') + 'y' : ''), { 'font-weight': 700 }); w(180, 'steep line: ℓ = 1'); w(202, cut ? 'it cuts through the ball' : 'it only touches the ball', { fill: cut ? 'var(--pink)' : 'var(--ink)' }); w(236, 'norm of ℓ: ' + faNum(N()), { 'font-weight': 700 });\n  }\n  const start = (k) => () => { p = k; inp.value = 0; }, need = (k) => p === k ? null : 'this goal is about another norm.';\n  const goals = MVTeach.targets('#hb-teach', {\n    state: () => [p, t()],\n    targets: [\n      { goal: 'For $\\\\|\\\\cdot\\\\|_1$, find an extension of norm $1$ with $t\\\\ne0$.', setup: start(1), check: () => need(1) || (!t() ? 'here $t=0$.' : N() === 1 || 'the norm is $' + N() + '$.'), hint: 'Tilt the line a little. The ball has a corner there.', why: 'Every $t$ with $|t|\\\\le1$ works. So a norm-preserving extension exists, but it need not be unique.' },\n      { goal: 'For $\\\\|\\\\cdot\\\\|_2$, find an extension of norm $1$ with $t\\\\ne0$.', setup: start(2), impossible: true, check: () => need(2) || (!t() ? 'here $t=0$.' : 'the norm is $' + N().toFixed(3) + '$.'), why: 'The norm is $\\\\sqrt{1+t^2}$. The disk is round at $(1,0)$, and only the vertical line touches it there. In a Hilbert space the extension of the same norm is unique.' },\n      { goal: 'For $\\\\|\\\\cdot\\\\|_\\\\infty$, find an extension of norm $\\\\tfrac32$.', setup: start(Infinity), check: () => need(Infinity) || N() === 1.5 || 'the norm is $' + N() + '$.', hint: 'Evaluate $\\\\ell$ at the corners of the square.', why: 'The largest value on the square is at a corner, $1+|t|$. So the norm is $\\\\tfrac32$ for $t=\\\\pm\\\\tfrac12$.' },\n      { goal: 'For any of the three norms, find an extension of norm less than $1$.', setup: start(1), impossible: true, check: () => 'the norm is $' + N().toFixed(2) + '$.', why: 'The point $(1,0)$ lies in $M$, has norm $1$, and $\\\\ell$ is $1$ there. An extension can never have a smaller norm than the functional on $M$. Hahn–Banach says that it need not have a larger one.' },\n    ],\n    onSelect: () => draw(),\n  });\n  draw();"
+            "figure": "bigfour",
+            "controls": "<div class=\"row\" id=\"hb-p\" role=\"group\" aria-label=\"The norm\"><span class=\"small\">norm:</span><button type=\"button\" data-v=\"1\">$p=1$</button><button type=\"button\" data-v=\"2\">$p=2$</button><button type=\"button\" data-v=\"Infinity\">$p=\\infty$</button></div><div class=\"row\"><label for=\"hb-s\">tilt</label><input id=\"hb-s\" type=\"range\" min=\"-6\" max=\"6\" step=\"1\" value=\"0\" aria-label=\"The number t, in quarters\"><span id=\"hb-s-v\" class=\"small\"></span></div>"
           }
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-fa-bigfour"
         },
         {
           "type": "raw",
@@ -723,35 +601,13 @@
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "functional-planes",
           "params": {
             "widgetId": "w-sym",
             "title": "Choose a function of T",
             "hint": "drag the three yellow points up or down",
-            "layout": [
-              {
-                "kind": "svg",
-                "id": "sy-svg",
-                "viewBox": "0 0 580 284",
-                "width": 580,
-                "height": 284,
-                "titleText": "The eigenvalues of T on a horizontal axis, and above or below each one the chosen value of the function f."
-              },
-              {
-                "kind": "raw",
-                "html": "<div id=\"sy-teach\"></div>"
-              }
-            ],
-            "bodyScript": "  // T has eigenvalues -1, 1, 2 on three orthogonal axes; the reader chooses f there, and f(T) is read off.\n  const svg = $('#sy-svg'), P = faPlane(svg, 140, 140, 28, 3.5, 4.6), side = SVG('g', {}), drag = faDragger(svg); svg.appendChild(side); const E = [-1, 1, 2]; let f = [-1, 1, 2];\n  const is = (g) => E.every((l, i) => f[i] === g(l)), proj = () => f.every((v) => v === 0 || v === 1);\n  const say = () => is((l) => l) ? 'T itself' : is(() => 1) ? 'the identity' : is(() => 0) ? 'zero' : is((l) => l * l) ? 'T^2' : proj() ? 'an orthogonal projection' : f.every((v) => Math.abs(v) === 1) ? 'unitary' : f.every((v) => v >= 0) ? 'positive' : 'self-adjoint';\n  function draw(){\n    P.g.innerHTML = side.innerHTML = ''; E.forEach((l, i) => { P.path([[l, 0], [l, f[i]]], { stroke: 'var(--blue)', 'stroke-width': 3 }); }); E.forEach((l, i) => drag(P, 'f' + i, 'the value of f at ' + faNum(l), [l, f[i]], { step: 1, vert: true, ok: (z) => Math.abs(z[1]) <= 4 }, (z) => { f[i] = z[1]; goals.update(); draw(); })); E.forEach((l, i) => faText(P.g, P.X(l), P.Y(0) + (f[i] < 0 ? -10 : 20), faNum(l), { class: 'halo' }));\n    const L = { 'text-anchor': 'start' }, t = (h, s, o) => faText(side, 290, h, s, Object.assign({}, L, o)); t(46, 'on the axis: the eigenvalues of T'); t(70, 'yellow: the chosen values of f'); E.forEach((l, i) => t(112 + 24 * i, 'f(T) v_' + (i + 1) + ' = ' + (f[i] === 0 ? '0' : (f[i] === 1 ? '' : f[i] === -1 ? '−' : faNum(f[i]) + ' ') + 'v_' + (i + 1)))); t(202, 'f(T) is ' + say(), { 'font-weight': 700 }); t(226, 'norm of f(T): ' + Math.max(...f.map(Math.abs)));\n  }\n  const setup = () => { f = [-1, 1, 2]; };\n  const goals = MVTeach.targets('#sy-teach', {\n    state: () => f,\n    targets: [\n      { goal: 'Make $f(T)=T^2$.', setup, check: () => is((l) => l * l) || 'some value of $f$ is not right.', hint: '$T^2v=\\\\lambda^2v$ for an eigenvector $v$.', why: 'Only the values of $f$ on the spectrum matter. For $f(\\\\lambda)=\\\\lambda^2$ they are $1,1,4$.' },\n      { goal: 'Make $f(T)$ the orthogonal projection onto the eigenspace of $2$.', setup, check: () => is((l) => l === 2 ? 1 : 0) || '$f(T)$ has to fix $v_3$ and to send $v_1$ and $v_2$ to $0$.', hint: 'Use only the values $0$ and $1$.', why: '$f$ is the indicator function of $\\\\{2\\\\}$. In this way every part of the spectrum has its projection. These projections are the building blocks of the spectral theorem.' },\n      { goal: 'Make $f(T)$ a self-adjoint operator whose square is $T$.', setup, impossible: true, check: () => 'the square of $f(T)$ is not $T$.', why: 'At the eigenvalue $-1$ we would need a real number $f(-1)$ with $f(-1)^2=-1$. The square of a self-adjoint operator is always positive: $\\\\langle S^2x,x\\\\rangle=\\\\|Sx\\\\|^2\\\\ge0$. A self-adjoint operator with spectrum in $[0,\\\\infty)$ does have such a root.' },\n    ],\n    onSelect: () => draw(),\n  });\n  draw();"
+            "figure": "sym"
           }
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-sym"
         },
         {
           "type": "raw",
@@ -801,39 +657,14 @@
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "functional-planes",
           "params": {
             "widgetId": "w-specclass",
             "title": "Which kind of spectrum?",
             "hint": "choose an operator, and drag the number λ",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\" id=\"sp-t\" role=\"group\" aria-label=\"Operator\"><span class=\"small\">operator:</span><button type=\"button\" data-v=\"S\">right shift $S$</button><button type=\"button\" data-v=\"T\">left shift $S^*$</button><button type=\"button\" data-v=\"M\">multiplication $M_x$</button></div>"
-              },
-              {
-                "kind": "svg",
-                "id": "sp-svg",
-                "viewBox": "0 0 580 280",
-                "width": 580,
-                "height": 280,
-                "titleText": "The spectrum of an operator in the complex plane, and a movable number lambda."
-              },
-              {
-                "kind": "raw",
-                "html": "<div id=\"sp-teach\"></div>"
-              }
-            ],
-            "bodyScript": "  // Where a number lambda lies in the spectrum of the right shift S, the left shift S* and multiplication by x.\n  const svg = $('#sp-svg'), P = faPlane(svg, 145, 140, 78, 1.7), side = SVG('g', {}), drag = faDragger(svg); svg.appendChild(side); let op = 'S', z = [1.25, 0.5]; const btn = faButtons('#sp-t', () => op, (v) => { op = v; goals.update(); draw(); });\n  const kind = () => { const r = faAbs(z); if(op === 'M') return z[1] === 0 && z[0] >= 0 && z[0] <= 1 ? 'c' : 'n'; return r > 1 + 1e-9 ? 'n' : r > 1 - 1e-9 ? 'c' : op === 'S' ? 'r' : 'p'; };\n  const TXT = { n: ['not in the spectrum'], c: ['continuous spectrum:', 'the range is dense, not closed'], r: ['residual spectrum:', 'the range is not dense'], p: ['point spectrum:', 'λ is an eigenvalue'] }, COL = { n: 'var(--ink)', c: 'var(--blue)', r: 'var(--pink)', p: 'var(--green)' };\n  function draw(){\n    btn(); P.g.innerHTML = side.innerHTML = ''; if(op === 'M') P.path([[0, 0], [1, 0]], { stroke: 'var(--blue)', 'stroke-width': 7, 'stroke-linecap': 'round' }); else P.ring([0, 0], 1, { stroke: 'var(--blue)', 'stroke-width': 3.5, fill: 'color-mix(in srgb, var(--' + (op === 'S' ? 'pink' : 'green') + ') 24%, transparent)' });\n    drag(P, 'l', 'the number lambda', z, { step: 0.25, ok: faBox(1.5) }, (v) => { z = v; goals.update(); draw(); });\n    const L = { 'text-anchor': 'start' }, t = (h, s, o) => faText(side, 300, h, s, Object.assign({}, L, o)), k = kind(); t(44, 'λ = ' + faFmt(z), { 'font-weight': 700 }); TXT[k].forEach((s, i) => t(74 + 24 * i, s, { fill: COL[k], 'font-weight': i ? 400 : 700 }));\n    if(op === 'T'){ const r = faAbs(z); t(146, '(1, λ, λ^2, …) has sizes |λ|^n:'); for(let i = 0; i < 9; i++){ const h = Math.min(70, 40 * r ** i); side.appendChild(SVG('rect', { x: 302 + 26 * i, y: 236 - h, width: 18, height: Math.max(1, h), fill: k === 'p' ? 'var(--green)' : 'var(--mute)' })); } t(258, k === 'p' ? 'they shrink: a vector of ℓ^2' : 'not a vector of ℓ^2'); }\n    if(op === 'S') { t(146, 'S x = λx would force'); t(168, 'x_1 = 0, x_2 = 0, …'); t(190, 'so S has no eigenvector'); } if(op === 'M'){ t(146, 'x f(x) = λ f(x) forces'); t(168, 'f = 0 away from x = λ,'); t(190, 'so f = 0 in L^2'); }\n  }\n  const start = (k) => () => { op = k; z = [1.25, 0.5]; }, NAME = { S: 'S', T: 'S^*', M: 'M_x' }, need = (k) => op === k ? null : 'this goal is about $' + NAME[k] + '$.';\n  const goals = MVTeach.targets('#sp-teach', {\n    state: () => [op, z],\n    targets: [\n      { goal: 'Find an eigenvalue of the left shift $S^*(x_1,x_2,\\\\dots)=(x_2,x_3,\\\\dots)$ other than $0$.', setup: start('T'), check: () => need('T') || (!faAbs(z) ? 'this is $0$.' : kind() === 'p' || 'this is not an eigenvalue.'), hint: 'The eigenvector would be $(1,\\\\lambda,\\\\lambda^2,\\\\dots)$.', why: 'The sequence $(1,\\\\lambda,\\\\lambda^2,\\\\dots)$ lies in $\\\\ell^2$ exactly for $|\\\\lambda|\\\\lt1$. So every point of the open disk is an eigenvalue.' },\n      { goal: 'Find an eigenvalue of the right shift $S(x_1,x_2,\\\\dots)=(0,x_1,x_2,\\\\dots)$.', setup: start('S'), impossible: true, check: () => need('S') || 'this is not an eigenvalue.', why: 'If $Sx=\\\\lambda x$, then $0=\\\\lambda x_1$, $x_1=\\\\lambda x_2$ and so on. For $\\\\lambda\\\\ne0$ this gives $x_1=0$, then $x_2=0$, … For $\\\\lambda=0$ it gives $x=0$ at once. Still the whole closed disk is in the spectrum.' },\n      { goal: 'Find a $\\\\lambda$ that belongs to the spectrum of multiplication by $x$ on $L^2[0,1]$.', setup: start('M'), check: () => need('M') || kind() === 'c' || '$\\\\tfrac1{x-\\\\lambda}$ is bounded on $[0,1]$, so $M_x-\\\\lambda$ has an inverse.', hint: 'When is $\\\\tfrac1{x-\\\\lambda}$ unbounded on $[0,1]$?', why: 'The spectrum is the interval $[0,1]$, all the values of the function $x$. There is no eigenvalue, but there are functions concentrated near $x=\\\\lambda$ that are almost eigenvectors.' },\n    ],\n    onSelect: () => draw(),\n  });\n  draw();"
+            "figure": "specclass",
+            "controls": "<div class=\"row\" id=\"sp-t\" role=\"group\" aria-label=\"Operator\"><span class=\"small\">operator:</span><button type=\"button\" data-v=\"S\">right shift $S$</button><button type=\"button\" data-v=\"T\">left shift $S^*$</button><button type=\"button\" data-v=\"M\">multiplication $M_x$</button></div>"
           }
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-specclass"
         },
         {
           "type": "raw",
@@ -883,39 +714,14 @@
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "functional-planes",
           "params": {
             "widgetId": "w-dual",
             "title": "As large as possible",
             "hint": "choose the ball, and drag x inside it",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\" id=\"du-p\" role=\"group\" aria-label=\"Norm for x\"><span class=\"small\">ball for:</span><button type=\"button\" data-v=\"1\">$p=1$</button><button type=\"button\" data-v=\"2\">$p=2$</button><button type=\"button\" data-v=\"Infinity\">$p=\\infty$</button></div>"
-              },
-              {
-                "kind": "svg",
-                "id": "du-svg",
-                "viewBox": "0 0 580 280",
-                "width": 580,
-                "height": 280,
-                "titleText": "A unit ball, a fixed vector y, and the line of all points with the same inner product with y as x."
-              },
-              {
-                "kind": "raw",
-                "html": "<div id=\"du-teach\"></div>"
-              }
-            ],
-            "bodyScript": "  // The largest value of <x, y> for x in the unit ball of the p-norm, y = (2, 1).\n  const svg = $('#du-svg'), P = faPlane(svg, 145, 140, 62, 2.1), side = SVG('g', {}), drag = faDragger(svg); svg.appendChild(side); let p = 1, x = [0, 0]; const inside = (z) => p === 1 ? Math.abs(z[0]) + Math.abs(z[1]) <= 1 + 1e-9 : p === 2 ? faAbs(z) <= 1 + 1e-9 : Math.max(Math.abs(z[0]), Math.abs(z[1])) <= 1 + 1e-9;\n  const btn = faButtons('#du-p', () => p, (v) => { p = +v; if(!inside(x)) x = [0, 0]; goals.update(); draw(); }), v = () => 2 * x[0] + x[1], Q = { 1: '∞', 2: '2', Infinity: '1' }, D = { 1: '2', 2: '√5 = 2.236', Infinity: '3' };\n  function draw(){\n    btn(); P.g.innerHTML = side.innerHTML = ''; const at = { stroke: 'var(--blue)', 'stroke-width': 2.5, fill: 'color-mix(in srgb, var(--blue) 20%, transparent)' }; if(p === 2) P.ring([0, 0], 1, at); else P.path(p === 1 ? [[1, 0], [0, 1], [-1, 0], [0, -1]] : [[1, 1], [-1, 1], [-1, -1], [1, -1]], Object.assign({ close: 1 }, at));\n    const c = v() / 2; P.path([[c - 2, 4], [c + 2, -4]], { stroke: 'var(--pink)', 'stroke-width': 2.5 }); P.path([[0, 0], [2, 1]], { stroke: 'var(--green)', 'stroke-width': 3 }); P.dot([2, 1], 6, 'var(--green)');\n    drag(P, 'x', 'the vector x', x, { step: 0.25, ok: inside }, (z) => { x = z; goals.update(); draw(); });\n    const L = { 'text-anchor': 'start' }, t = (h, s, o) => faText(side, 306, h, s, Object.assign({}, L, o)); t(50, 'green: y = (2, 1)', { fill: 'var(--green)' }); t(74, 'blue: ||x||_{' + (p === Infinity ? '∞' : p) + '} ≤ 1', { fill: 'var(--blue)' }); t(98, 'yellow: x = (' + faNum(x[0]) + ', ' + faNum(x[1]) + ')'); t(140, '⟨x, y⟩ = 2x_1 + x_2 = ' + faNum(v()), { 'font-weight': 700 }); t(164, 'pink: all x with this value', { fill: 'var(--pink)' }); t(206, '||y||_{' + Q[p] + '} = ' + D[p], { 'font-weight': 700 });\n  }\n  const start = (k) => () => { p = k; x = [0, 0]; }, need = (k) => p === k ? null : 'this goal is about another ball.', say = () => '$\\\\langle x,y\\\\rangle=' + v() + '$.';\n  const goals = MVTeach.targets('#du-teach', {\n    state: () => [p, x],\n    targets: [\n      { goal: 'For $\\\\|x\\\\|_1\\\\le1$, make $\\\\langle x,y\\\\rangle$ as large as possible.', setup: start(1), check: () => need(1) || v() === 2 || say() + ' More is possible.', hint: 'Push the pink line as far as you can.', why: 'The best $x$ is the corner $(1,0)$. It puts everything on the largest entry of $y$. So the functional $\\\\langle\\\\cdot,y\\\\rangle$ has norm $\\\\|y\\\\|_\\\\infty=2$.' },\n      { goal: 'For $\\\\|x\\\\|_\\\\infty\\\\le1$, make $\\\\langle x,y\\\\rangle$ as large as possible.', setup: start(Infinity), check: () => need(Infinity) || v() === 3 || say() + ' More is possible.', hint: 'Every entry of $x$ may be $1$ at the same time.', why: 'At $(1,1)$ the value is $2+1=\\\\|y\\\\|_1$. The norms for $1$ and $\\\\infty$ are dual to each other.' },\n      { goal: 'For $\\\\|x\\\\|_2\\\\le1$, make $\\\\langle x,y\\\\rangle$ larger than $\\\\|y\\\\|_2=\\\\sqrt5$.', setup: start(2), impossible: true, check: () => need(2) || say(), why: 'Cauchy–Schwarz: $|\\\\langle x,y\\\\rangle|\\\\le\\\\|x\\\\|_2\\\\,\\\\|y\\\\|_2$. The value $\\\\sqrt5$ is reached when $x$ points in the direction of $y$, at $\\\\tfrac1{\\\\sqrt5}(2,1)$. Hölder’s inequality is the same statement for $p$ and $q$.' },\n    ],\n    onSelect: () => draw(),\n  });\n  draw();"
+            "figure": "dual",
+            "controls": "<div class=\"row\" id=\"du-p\" role=\"group\" aria-label=\"Norm for x\"><span class=\"small\">ball for:</span><button type=\"button\" data-v=\"1\">$p=1$</button><button type=\"button\" data-v=\"2\">$p=2$</button><button type=\"button\" data-v=\"Infinity\">$p=\\infty$</button></div>"
           }
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-dual"
         },
         {
           "type": "raw",
@@ -1336,5 +1142,5 @@
       ]
     }
   ],
-  "helpers": "// Shared by this page's figures: SVG text, a tappable mark that keeps the keyboard focus\n// when its owner redraws, rows of choice buttons, complex arithmetic, planes, points to drag.\nfunction faText(layer, x, y, s, attrs){\n  const t = SVG('text', Object.assign({ x, y, 'font-size': 15, 'text-anchor': 'middle' }, attrs || {}));\n  // a^{b} and a_{b} (or one character without braces) are raised and lowered.\n  let back = 0; for(const part of String(s).split(/([_^](?:\\{[^}]*\\}|.))/)){ if(!part) continue; const up = part[0] === '^', off = up || part[0] === '_', dy = (off ? (up ? -5 : 4) : 0) - back; back += dy;\n    const e = SVG('tspan', dy ? { dy } : {}); e.textContent = off ? part.slice(1).replace(/[{}]/g, '') : part; if(off) e.setAttribute('font-size', '0.75em'); t.appendChild(e); }\n  layer.appendChild(t); return t;\n}\nfunction faTap(layer, key, label, pressed, onTap){\n  const g = SVG('g', { class: 'mv-hit', tabindex: 0, role: 'button', 'data-key': key, 'aria-label': label });\n  if(pressed != null) g.setAttribute('aria-pressed', pressed ? 'true' : 'false');\n  const act = (e) => { e.preventDefault(); onTap(); const again = layer.querySelector('[data-key=\"' + key + '\"]'); if(again) again.focus({ preventScroll: true }); };\n  g.addEventListener('click', act);\n  g.addEventListener('keydown', (e) => { if(e.key === 'Enter' || e.key === ' ') act(e); });\n  layer.appendChild(g); return g;\n}\nfunction faButtons(sel, get, set){\n  const btns = [...document.querySelectorAll(sel + ' button')];\n  btns.forEach((b) => b.addEventListener('click', () => set(b.dataset.v)));\n  return () => btns.forEach((b) => { const on = b.dataset.v === String(get()); b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });\n}\nfunction faLine(layer, x1, y1, x2, y2, color, width, dash){\n  const l = SVG('line', { x1, y1, x2, y2, stroke: color, 'stroke-width': width || 1.5 }); if(dash) l.setAttribute('stroke-dasharray', dash);\n  layer.appendChild(l); return l;\n}\n// Complex numbers are pairs [x, y].\nconst faMul = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]], faAdd = (a, b) => [a[0] + b[0], a[1] + b[1]], faSub = (a, b) => [a[0] - b[0], a[1] - b[1]];\nconst faAbs = (a) => Math.hypot(a[0], a[1]), faPol = (r, t) => [r * Math.cos(t), r * Math.sin(t)];\nconst faDiv = (a, b) => { const d = b[0] * b[0] + b[1] * b[1]; return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d]; };\nconst faNum = (x, k) => String(+x.toFixed(k == null ? 2 : k)).replace(/^-0$/, '0').replace('-', '−');\nfunction faFmt(z, k){\n  const x = +z[0].toFixed(k == null ? 2 : k), y = +z[1].toFixed(k == null ? 2 : k), im = (Math.abs(y) === 1 ? '' : faNum(Math.abs(y), k)) + 'i';\n  return !y ? faNum(x, k) : !x ? (y < 0 ? '−' : '') + im : faNum(x, k) + (y < 0 ? ' − ' : ' + ') + im;\n}\n// A framed, clipped plane: centre pixel (cx, cy), u pixels per unit, half width a and half height b in units.\nlet faFrames = 0;\nfunction faPlane(svg, cx, cy, u, a, b, bare){\n  const id = 'fa-clip-' + (++faFrames), w = a * u, h = (b || a) * u, c = SVG('clipPath', { id }), box = { x: cx - w, y: cy - h, width: 2 * w, height: 2 * h };\n  c.appendChild(SVG('rect', box)); svg.appendChild(c);\n  const back = SVG('g', {}), g = SVG('g', { 'clip-path': 'url(#' + id + ')' }); svg.append(back, g);\n  const P = { g, X: (x) => cx + u * x, Y: (y) => cy - u * y, u };\n  if(!bare){\n    back.appendChild(SVG('rect', Object.assign({ fill: 'var(--inset)', stroke: 'var(--line)' }, box)));\n    for(let i = -Math.floor(a); i <= a; i++) faLine(back, P.X(i), cy - h, P.X(i), cy + h, i ? 'var(--line)' : 'var(--mute)', i ? 0.7 : 1);\n    for(let j = -Math.floor(b || a); j <= (b || a); j++) faLine(back, cx - w, P.Y(j), cx + w, P.Y(j), j ? 'var(--line)' : 'var(--mute)', j ? 0.7 : 1);\n  }\n  P.at = (e) => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse()); return [(p.x - cx) / u, (cy - p.y) / u]; };\n  P.path = (zs, attrs, layer) => { const d = zs.map((z, i) => (i ? 'L' : 'M') + P.X(z[0]).toFixed(1) + ' ' + P.Y(z[1]).toFixed(1)).join(''), e = SVG('path', Object.assign({ fill: 'none', stroke: 'var(--blue)', 'stroke-width': 2 }, attrs)); e.setAttribute('d', d + (attrs && attrs.close ? 'Z' : '')); e.removeAttribute('close'); (layer || g).appendChild(e); return e; };\n  P.dot = (z, r, fill, attrs) => { const e = SVG('circle', Object.assign({ cx: P.X(z[0]), cy: P.Y(z[1]), r, fill, 'pointer-events': 'none' }, attrs)); g.appendChild(e); return e; };\n  P.ring = (z, r, attrs) => { const e = SVG('circle', Object.assign({ cx: P.X(z[0]), cy: P.Y(z[1]), r: r * u, fill: 'none', stroke: 'var(--mute)', 'stroke-width': 1.5 }, attrs)); g.appendChild(e); return e; };\n  P.cross = (z, color) => { const x = P.X(z[0]), y = P.Y(z[1]); faLine(g, x - 6, y - 6, x + 6, y + 6, color, 3); faLine(g, x - 6, y + 6, x + 6, y - 6, color, 3); };\n  P.text = (z, s, attrs, dx, dy) => faText(g, P.X(z[0]) + (dx || 0), P.Y(z[1]) + (dy || 0), s, Object.assign({ class: 'halo', 'pointer-events': 'none' }, attrs));\n  return P;\n}\nconst faCircle = (c, r, n) => Array.from({ length: (n || 120) + 1 }, (_, i) => faAdd(c, faPol(r, 2 * Math.PI * i / (n || 120))));\n// Points the reader drags in a plane, with the mouse, a finger or the arrow keys. `ok` says which grid points are allowed.\nfunction faDragger(svg){\n  dragSurface(svg); let act = null;\n  svg.addEventListener('pointermove', (e) => { if(act) act(e); });\n  for(const t of ['pointerup', 'pointercancel']) svg.addEventListener(t, () => { act = null; });\n  return (P, key, label, z, o, move) => {\n    const s = o.step || 0.5, g = SVG('g', { tabindex: 0, role: 'slider', 'data-key': key, 'aria-label': label, 'aria-valuenow': z[0], 'aria-valuetext': faFmt(z), class: 'mv-hit' }); g.style.cursor = 'grab';\n    const go = (w) => { const v = w.map((c) => Math.round(c / s) * s + 0); if(o.flat) v[1] = z[1]; if(o.vert) v[0] = z[0]; if(!o.ok(v)) return; z = v; move(v); };\n    g.addEventListener('pointerdown', (e) => { e.preventDefault(); svg.setPointerCapture(e.pointerId); act = (m) => { const w = P.at(m), old = z; go(w); if(z === old) return; }; });\n    g.addEventListener('keydown', (e) => { const d = { ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, s], ArrowDown: [0, -s] }[e.key]; if(!d) return; e.preventDefault(); go(faAdd(z, d)); const again = svg.querySelector('[data-key=\"' + key + '\"]'); if(again) again.focus({ preventScroll: true }); });\n    const at = { cx: P.X(z[0]), cy: P.Y(z[1]) };\n    g.appendChild(SVG('circle', Object.assign({ r: 18, fill: 'transparent' }, at))); g.appendChild(SVG('circle', Object.assign({ r: 9, fill: o.color || 'var(--yellow)', stroke: 'var(--panel)', 'stroke-width': 2 }, at))); g.appendChild(SVG('circle', Object.assign({ r: 14, class: 'mv-ring', fill: 'none' }, at)));\n    P.g.appendChild(g); return g;\n  };\n}\nconst faBox = (a, b) => (z) => Math.abs(z[0]) <= a && Math.abs(z[1]) <= (b == null ? a : b);"
+  "helpers": "// Shared by this page's figures: SVG text, a tappable mark that keeps the keyboard focus\n// when its owner redraws, rows of choice buttons. The figures on a plane are in js/figures/functional-planes-scene.mjs.\nfunction faText(layer, x, y, s, attrs){\n  const t = SVG('text', Object.assign({ x, y, 'font-size': 15, 'text-anchor': 'middle' }, attrs || {}));\n  // a^{b} and a_{b} (or one character without braces) are raised and lowered.\n  let back = 0; for(const part of String(s).split(/([_^](?:\\{[^}]*\\}|.))/)){ if(!part) continue; const up = part[0] === '^', off = up || part[0] === '_', dy = (off ? (up ? -5 : 4) : 0) - back; back += dy;\n    const e = SVG('tspan', dy ? { dy } : {}); e.textContent = off ? part.slice(1).replace(/[{}]/g, '') : part; if(off) e.setAttribute('font-size', '0.75em'); t.appendChild(e); }\n  layer.appendChild(t); return t;\n}\nfunction faTap(layer, key, label, pressed, onTap){\n  const g = SVG('g', { class: 'mv-hit', tabindex: 0, role: 'button', 'data-key': key, 'aria-label': label });\n  if(pressed != null) g.setAttribute('aria-pressed', pressed ? 'true' : 'false');\n  const act = (e) => { e.preventDefault(); onTap(); const again = layer.querySelector('[data-key=\"' + key + '\"]'); if(again) again.focus({ preventScroll: true }); };\n  g.addEventListener('click', act);\n  g.addEventListener('keydown', (e) => { if(e.key === 'Enter' || e.key === ' ') act(e); });\n  layer.appendChild(g); return g;\n}\nfunction faButtons(sel, get, set){\n  const btns = [...document.querySelectorAll(sel + ' button')];\n  btns.forEach((b) => b.addEventListener('click', () => set(b.dataset.v)));\n  return () => btns.forEach((b) => { const on = b.dataset.v === String(get()); b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });\n}\nfunction faLine(layer, x1, y1, x2, y2, color, width, dash){\n  const l = SVG('line', { x1, y1, x2, y2, stroke: color, 'stroke-width': width || 1.5 }); if(dash) l.setAttribute('stroke-dasharray', dash);\n  layer.appendChild(l); return l;\n}\nconst faNum = (x, k) => String(+x.toFixed(k == null ? 2 : k)).replace(/^-0$/, '0').replace('-', '−');"
 }
