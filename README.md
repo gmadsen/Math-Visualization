@@ -103,7 +103,7 @@ Each concept carries up to three quiz tiers — v1 (required), hard (unlocked af
 - [Mathematical chaos](https://gmadsen.github.io/Math-Visualization/mathematical-chaos.html) — Lyapunov exponents (Oseledec), Feigenbaum universality of period-doubling, strange attractors + Smale's horseshoe, symbolic dynamics + topological entropy, ergodic theory + SRB measures, KAM + Chirikov standard map, Sharkovsky's order
 - [Optimal transport](https://gmadsen.github.io/Math-Visualization/optimal-transport.html) — moving mass at least cost: the Monge and Kantorovich problems, Kantorovich duality, Wasserstein distances, Brenier maps, displacement geodesics, and diffusion as a gradient flow.
 - [Ergodic theory](https://gmadsen.github.io/Math-Visualization/ergodic-theory.html) — the long-run statistics of measure-preserving dynamics: Poincaré recurrence, ergodicity and Birkhoff's theorem, the mixing hierarchy, Kolmogorov–Sinai entropy, and Weyl equidistribution.
-- [Möbius transformations](https://gmadsen.github.io/Math-Visualization/mobius-transformations.html) — why three points decide a Möbius map, where a fourth must then go, and the cross-ratio that says so.
+- [Möbius transformations](https://gmadsen.github.io/Math-Visualization/mobius-transformations.html) — Möbius maps as matrices acting on lines, composition as multiplication, the tangent as a projective coordinate, and why three points decide the map.
 
 ### Probability & statistics
 - [Probability theory](https://gmadsen.github.io/Math-Visualization/probability-theory.html) — measure-theoretic foundations, expectation, independence, limit theorems, characteristic functions

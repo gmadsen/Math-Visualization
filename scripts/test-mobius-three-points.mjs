@@ -4,8 +4,9 @@
 
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { plain, tex } from '../js/figures/complex-text.mjs';
 import { boxesOverlap } from '../js/figures/layout.mjs';
-import { EXAMPLES, HALF, HANDLES, START, collision, imageOfD, opening, plain, ratios, readoutTeX, scene, tex, valueAt, verdict } from '../js/figures/mobius-three-points-scene.mjs';
+import { EXAMPLES, HALF, HANDLES, START, collision, imageOfD, opening, ratios, readoutTeX, scene, valueAt, verdict } from '../js/figures/mobius-three-points-scene.mjs';
 import { value } from '../js/figures/projective-line.mjs';
 
 const near = (a, b, tol = 1e-9) => assert.ok(Math.hypot(a[0] - b[0], a[1] - b[1]) < tol, `${a} vs ${b}`);

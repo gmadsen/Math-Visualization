@@ -78,6 +78,7 @@ const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 //   drag: sel, by       mouse-drag from the centre of `sel` (or from the
 //                       fractional point `at` of its box) by [dx, dy] px, or
 //                       with `to` onto the centre of another element
+//   type: sel, text     type `text` into a field and leave it
 //   clickAt: sel, at    mouse-click at fractional point `at` of sel's box
 //   keys: sel, press    focus `sel` and press each key in `press` in turn
 //   code: str           type `str` into the inline-code-cell textarea, Run
@@ -171,6 +172,24 @@ const PAGES = [
     page: 'mobius-transformations.html',
     check: rigidLive,
     interact: [
+      // The matrix on lines: a wrong guess, its correction, scaling, the pole, a complex entry.
+      { widget: 'w-lines', keys: '#w-lines-board [data-mark=G]', press: ['ArrowRight'], verify: figureSays('G is your guess', { image: false }) },
+      { widget: 'w-lines', click: '#w-lines-check', verify: figureSays('from G', { image: true }) },
+      { widget: 'w-lines', drag: '#w-lines-board [data-mark=G]', to: '#w-lines-board [data-mark=image]', verify: figureSays('T(x)=2: your G') },
+      { widget: 'w-lines', click: '#w-lines-scale', verify: figureSays('T(x)=2: your G') },
+      { widget: 'w-lines', drag: '#w-lines-board [data-mark=v]', by: [-57, 0], verify: figureSays('T(x)=∞') },
+      { widget: 'w-lines', type: '#w-lines-a', text: '1+i', verify: figureSays('T(z)=') },
+      { widget: 'w-lines', click: '#w-lines-reset', verify: figureSays('is your guess', { image: false }) },
+      // Order: 2 ends at 1/3 the other way round; the keyboard reaches infinity.
+      { widget: 'w-order', keys: '#w-order-board [data-mark=G]', press: Array(23).fill('ArrowRight'), verify: figureSays('is your guess') },
+      { widget: 'w-order', click: '#w-order-check', verify: figureSays('0.33: your G') },
+      { widget: 'w-order', keys: '#w-order-board [data-mark=a0]', press: ['End'], verify: figureSays('sends ∞ to 1') },
+      { widget: 'w-order', click: '#w-order-reset', verify: figureSays('is your guess') },
+      // Tangent: one vector by dragging, the other by keys across 90 degrees.
+      { widget: 'w-tangent', drag: '#w-tangent-board [data-mark=v]', by: [-19, -31], verify: figureSays('there is another') },
+      { widget: 'w-tangent', keys: '#w-tangent-board [data-mark=v]', press: Array(9).fill('ArrowUp'), verify: figureSays('slope ∞') },
+      { widget: 'w-tangent', keys: '#w-tangent-board [data-mark=v]', press: Array(27).fill('ArrowUp'), verify: figureSays('That is all', { themes: true }) },
+      { widget: 'w-tangent', click: '#w-tangent-reset', verify: figureSays('found: 0') },
       { widget: 'w-rigid', drag: '#w-rigid-board [aria-label^="G ="]', by: [60, -60], verify: rigidState({ shown: false, says: 'your guess' }) },
       { widget: 'w-rigid', click: '#w-rigid-check', verify: rigidState({ shown: true, says: 'Not equal' }) },
       { widget: 'w-rigid', drag: '#w-rigid-board [aria-label^="G ="]', to: '#w-rigid-board [data-mark=D2]', verify: rigidState({ shown: true, says: 'Equal: ' }) },
@@ -183,7 +202,7 @@ const PAGES = [
       { widget: 'w-rigid', click: '#w-rigid-inf', verify: rigidState({ shown: true, G: '∞', says: 'Not equal' }) },
     ],
     quiz: 'mobius-three-point-rigidity',
-    outcomes: ['prediction w-rigid wrong', 'prediction w-rigid correct'],
+    outcomes: ['prediction w-lines wrong', 'prediction w-order correct', 'goal w-tangent#1 met', 'prediction w-rigid wrong', 'prediction w-rigid correct'],
   },
   {
     // Combinatorics & graph theory. graph-edit-2d engine (click empty space
@@ -474,6 +493,21 @@ function mvtState({ from, x, fn, found, says, themes } = {}) {
       }
     }
     assert(!problems.length, `w-mvt labels: ${problems.join('; ')}`);
+  };
+}
+// A Möbius figure's readout says `says` (maths read as KaTeX's visible text),
+// its labels are in the board and apart, and, if given, the image is drawn or not.
+function figureSays(says, { image, themes } = {}) {
+  return async (w) => {
+    const squeeze = (t) => t.replace(/[\s$\u200b]/g, '').replaceAll('−', '-');
+    const readout = await w.locator('.readout').evaluate((el) => { const c = el.cloneNode(true); c.querySelectorAll('.katex-mathml').forEach((m) => m.remove()); return c.textContent; });
+    assert(squeeze(readout).includes(squeeze(says)), `the readout does not say "${says}": ${readout.slice(0, 200)}`);
+    if (image !== undefined) assert((await w.locator('[data-mark=image]').isVisible()) === image, `the image is ${image ? 'not ' : ''}drawn`);
+    for (const theme of themes ? ['light', 'contrast', 'dark'] : ['dark']) {
+      if (themes) await w.evaluate((_, m) => { if (m === 'dark') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', m); }, theme);
+      const problems = await boardLabelProblems(w);
+      assert(!problems.length, `labels (${theme}): ${problems.join('; ')}`);
+    }
   };
 }
 // w-rigid: the live figure with both grids drawn and D′ withheld.
@@ -1363,6 +1397,10 @@ async function interact(page, step) {
     for (let i = 1; i <= 12; i++) await page.mouse.move(from.x + (dx * i) / 12, from.y + (dy * i) / 12);
     await page.mouse.up();
     what = `drag ${step.drag} by ${dx},${dy}`;
+  } else if (step.type) {
+    await widget.locator(step.type).fill(step.text);
+    await widget.locator(step.type).press('Tab');
+    what = `type ${step.text} into ${step.type}`;
   } else if (step.clickAt) {
     const p = await boxPoint(widget.locator(step.clickAt).first(), step.at);
     await page.mouse.click(p.x, p.y);

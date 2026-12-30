@@ -38,16 +38,19 @@
 .mv-zoom button { min-width: 2.2rem; padding: .3rem .6rem; }
 
 
-/* Two charts side by side, one above the other on a narrow screen
-   (js/figures/mobius-three-points-scene.mjs lays them out by the frame's
-   shape). Its points move freely, so a press off them leaves the page alone. */
-.widget[data-figure="mobius-three-points"] .mv-board { max-width: 760px; aspect-ratio: 760 / 384; }
+/* The Möbius figures (js/figures/panels.mjs): two charts side by side, one
+   above the other on a narrow screen; each scene lays them out by the frame's
+   shape. Their points move freely, so a press off them leaves the page alone. */
+.widget[data-figure^="mobius-"] .mv-board { max-width: 760px; aspect-ratio: 760 / 384; }
+.widget[data-figure="mobius-order"] .mv-board { aspect-ratio: 760 / 290; }
+.widget[data-figure^="mobius-"][data-figure-state="live"] .mv-board { cursor: default !important; }
 .widget[data-figure] button:disabled { color: var(--mute); border-style: dashed; cursor: not-allowed; }
-.widget[data-figure="mobius-three-points"][data-figure-state="live"] .mv-board { cursor: default !important; }
 .mv-board .mv-handle { cursor: grab !important; touch-action: none !important; }
 .mv-board .mv-name { position: absolute; transform: translateY(-50%); font-size: 13px; color: var(--ink); pointer-events: none; }
 .mv-board .mv-point { font-size: 14px; font-style: italic; }
-.widget[data-figure="mobius-three-points"] input[type="number"] { width: 5.5rem; }
+.widget[data-figure^="mobius-"] input:is([type="number"], [type="text"]) { width: 5.5rem; }
+.widget[data-figure^="mobius-"] input[aria-invalid="true"] { border-color: var(--pink); }
 @media (max-width: 560px) {
-  .widget[data-figure="mobius-three-points"][data-figure-state="live"] .mv-board { aspect-ratio: 100 / 208; }
+  .widget[data-figure^="mobius-"][data-figure-state="live"] .mv-board { aspect-ratio: 100 / 208; }
+  .widget[data-figure="mobius-order"][data-figure-state="live"] .mv-board { aspect-ratio: 100 / 150; }
 }

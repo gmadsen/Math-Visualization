@@ -11,13 +11,14 @@
 // scripts/test-mobius-three-points.mjs.
 
 import { aroundPoint, boxAt, placeLabels, plotFrame } from './layout.mjs';
+import { num, tex } from './complex-text.mjs';
 import { EPS, INFINITY, apply, arcNear, crossRatio, distance, finite, fourthPoint, imageCircle, line, mapOfTriples, separation, value } from './projective-line.mjs';
 
 /** @typedef {import('./layout.mjs').Pt} Pt */
 /** @typedef {import('./projective-line.mjs').Cx} Cx */
 /** @typedef {import('./projective-line.mjs').P1} P1 */
 /** @typedef {'A' | 'B' | 'C' | 'D' | 'A2' | 'B2' | 'C2' | 'G'} Id */
-/** @typedef {Cx | null} Val  a value in the chart, or null for infinity */
+/** @typedef {import('./complex-text.mjs').Val} Val */
 /** @typedef {{ at: Record<Id, Val>, revealed: boolean }} State */
 
 /** Every point the reader moves, in tab order. @type {{ id: Id, name: string, tex: string, chart: 0 | 1 }[]} */
@@ -97,22 +98,6 @@ export function verdict(s) {
   if (!forced || !g) return { forced, off: forced === g ? 0 : null };
   return { forced, off: Math.hypot(forced[0] - g[0], forced[1] - g[1]) };
 }
-
-/** @param {number} v @param {number} digits */
-const num = (v, digits) => {
-  const r = Math.abs(v) >= 1000 ? +v.toPrecision(4) : +v.toFixed(digits);
-  return Math.abs(r) >= 1e5 ? r.toExponential(1).replace(/\.0?e\+?(-?)(\d+)/, ' \\cdot 10^{$1$2}').replace(/e\+?(-?)(\d+)/, ' \\cdot 10^{$1$2}') : String(r === 0 ? 0 : r);
-};
-/** A complex number the way a person writes it, in TeX. @param {Val} z @param {number} [digits] */
-export function tex(z, digits = 2) {
-  if (!z) return '\\infty';
-  const re = num(z[0], digits), im = num(Math.abs(z[1]), digits);
-  if (im === '0') return re;
-  const i = im === '1' ? 'i' : `${im}i`;
-  return re === '0' ? `${z[1] < 0 ? '-' : ''}${i}` : `${re} ${z[1] < 0 ? '-' : '+'} ${i}`;
-}
-/** The same for a screen reader and the figure's own text. @param {Val} z */
-export const plain = (z) => tex(z).replace('\\infty', '∞').replaceAll('-', '−').replace(/ \\cdot 10\^\{(−?\d+)\}/g, ' × 10^$1');
 
 const T = (/** @type {Id} */ id) => HANDLES.find((h) => h.id === id)?.tex;
 export const nameOf = (/** @type {Id} */ id) => HANDLES.find((h) => h.id === id)?.name ?? id;

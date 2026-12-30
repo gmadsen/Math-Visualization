@@ -7,11 +7,12 @@
 // included, comes from widgets/mobius-three-points/index.mjs.
 
 import { mountAll } from './board.mjs';
+import { plain } from './complex-text.mjs';
 import { publish, setReadout, startPanels } from './panels.mjs';
-import { CATCH, HALF, HANDLES, MARKS, NEAR, START, TICK_PX, collision, opening, plain, readoutTeX, scene, valueAt, verdict } from './mobius-three-points-scene.mjs';
+import { CATCH, HALF, HANDLES, MARKS, NEAR, START, TICK_PX, collision, opening, readoutTeX, scene, valueAt, verdict } from './mobius-three-points-scene.mjs';
 
 /** @typedef {import('./mobius-three-points-scene.mjs').Id} Id */
-/** @typedef {import('./mobius-three-points-scene.mjs').Val} Val */
+/** @typedef {import('./complex-text.mjs').Val} Val */
 
 const KEY_STEP = 0.1, FINE_STEP = 0.01;
 const MAX_TYPED = 1e6; // projective-line.mjs: far inside the range where a value stays distinct from infinity
