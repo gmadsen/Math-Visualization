@@ -48,6 +48,8 @@
 //   node scripts/test-browser-smoke.mjs --all-pages     also every other served page (topic checks / errors only)
 //   node scripts/test-browser-smoke.mjs --root <dir>    serve <dir> (a build-site.mjs output) instead of the repo
 //   node scripts/test-browser-smoke.mjs --browser chromium   Chromium instead of Firefox, with the phone check
+//   node scripts/test-browser-smoke.mjs --all-pages --shard 2/4   the second quarter of those pages; shards 1/4 to 4/4
+//                                                       together test every page once (CI runs them on separate machines)
 //   node scripts/test-browser-smoke.mjs --headed        show the browser (debugging)
 //
 // Deliberately NOT part of scripts/rebuild.mjs: the rebuild chain stays
@@ -757,10 +759,16 @@ const META_PAGES = [
     // also covers the details panel and the focus labels.
     page: 'mindmap.html',
     check: async (page) => {
-      await page.locator('#nodes g.node').first().waitFor({ timeout: 8000 });
+      await page.locator('#nodes g.node').first().waitFor({ state: 'attached', timeout: 8000 });
       await page.locator('#loading').waitFor({ state: 'hidden', timeout: 30000 });
       const n = await page.locator('#nodes g.node').count();
-      assert(n > 500, `mindmap drew only ${n} concept nodes`);
+      assert(n > 500, `mindmap has only ${n} concept nodes`);
+      // The whole map draws a disc per field and nothing smaller.
+      const drawn = () => page.evaluate(() => Object.fromEntries(['field-discs', 'topic-discs', 'nodes'].map((id) =>
+        [id, [...document.querySelectorAll(`#${id} > .disc, #${id} > .node`)].filter((g) => g.getClientRects().length && g.getBoundingClientRect().width).length])));
+      const atRest = await drawn();
+      assert(atRest['field-discs'] === 13 && !atRest['topic-discs'] && !atRest.nodes,
+        `the whole map should draw 13 fields only, drew ${JSON.stringify(atRest)}`);
       assert(!(await page.locator('#error-banner').isVisible()), 'mindmap error banner is visible');
       const stage = await page.locator('#stage').boundingBox();
       assert(stage.y < 140 && stage.height > VIEWPORT.height * 0.75,
@@ -776,7 +784,7 @@ const META_PAGES = [
         const st = document.getElementById('stage').getBoundingClientRect();
         const ids = new Set(window.__MVConcepts.sections.sections.find((s) => s.title === 'Number theory').topics);
         let inside = 0, total = 0;
-        for (const g of document.querySelectorAll('#nodes g.node')) {
+        for (const g of document.querySelectorAll('#topic-discs .disc')) {
           if (!ids.has(g.dataset.topic)) continue;
           total++;
           const r = g.getBoundingClientRect();
@@ -786,6 +794,7 @@ const META_PAGES = [
       });
       assert(ntShown > 0.8, `after the landmark click only ${(ntShown * 100).toFixed(0)}% of Number theory is on screen`);
       assert(await tier() === 'topics', `a section click landed on the "${await tier()}" tier, expected topic names`);
+      assert(!(await drawn()).nodes, 'the topics view still draws concepts');
 
       // Topic name: a drag that starts on it pans and is not a click; a click
       // flies to that topic's concepts.
@@ -804,9 +813,16 @@ const META_PAGES = [
       await page.locator('.tname:visible', { hasText: topicTitle }).first().click();
       await waitForChange(page, tier, 'topics', `clicking the topic name "${topicTitle}"`);
       assert(await tier() === 'concepts', `a topic click landed on the "${await tier()}" tier, expected concept titles`);
+      assert((await drawn()).nodes === n, 'a topic click did not bring in the concepts');
       await page.getByRole('button', { name: 'Show the whole map' }).click();
       await page.waitForTimeout(700);
       assert(await tier() === 'sections', 'the fit button did not return to the whole map');
+      // The disc itself is a target too, away from its name.
+      const disc = await page.locator('#field-discs .disc[data-field="Analysis"] .body').boundingBox();
+      await page.mouse.click(disc.x + disc.width / 2, disc.y + disc.height * 0.85);
+      await waitForChange(page, tier, 'sections', 'clicking the Analysis disc');
+      await page.getByRole('button', { name: 'Show the whole map' }).click();
+      await page.waitForTimeout(700);
 
       // Search → result → panel.
       await page.locator('#search').click();
@@ -1103,15 +1119,22 @@ function topicSlugs() {
 }
 
 function parseArgs(argv) {
-  const out = { only: null, headed: false, allPages: false, root: repoRoot, browser: 'firefox' };
+  const out = { only: null, headed: false, allPages: false, root: repoRoot, browser: 'firefox', shard: null };
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--only') out.only = argv[++i].split(',').map((s) => s.trim().replace(/\.html$/, ''));
     else if (argv[i] === '--headed') out.headed = true;
     else if (argv[i] === '--all-pages') out.allPages = true;
     else if (argv[i] === '--root') out.root = resolve(argv[++i]);
     else if (argv[i] === '--browser' && ['chromium', 'firefox'].includes(argv[i + 1])) out.browser = argv[++i];
-    else if (argv[i] === '--help' || argv[i] === '-h') {
-      console.log('usage: node scripts/test-browser-smoke.mjs [--only page1,page2] [--all-pages] [--root dir] [--browser firefox|chromium] [--headed]');
+    else if (argv[i] === '--shard') {
+      const [, k, n] = (argv[++i] || '').match(/^([1-9]\d*)\/([1-9]\d*)$/) || [];
+      if (!k || +k > +n) {
+        console.error('--shard takes k/n with 1 <= k <= n, such as 2/4');
+        process.exit(2);
+      }
+      out.shard = { k: +k, n: +n };
+    } else if (argv[i] === '--help' || argv[i] === '-h') {
+      console.log('usage: node scripts/test-browser-smoke.mjs [--only page1,page2] [--all-pages] [--root dir] [--browser firefox|chromium] [--shard k/n] [--headed]');
       process.exit(0);
     } else {
       console.error(`unknown argument: ${argv[i]}`);
@@ -1546,6 +1569,18 @@ async function main() {
       process.exit(2);
     }
     specs = specs.filter((s) => args.only.includes(name(s)));
+  }
+  if (args.shard) {
+    // Dealt out in turn, not cut into runs: the sampled pages, which take
+    // longest, come first in the list, and this spreads them evenly.
+    const { k, n } = args.shard;
+    const total = specs.length;
+    specs = specs.filter((_, i) => i % n === k - 1);
+    if (!specs.length) {
+      console.error(`test-browser-smoke: shard ${k}/${n} of ${total} page(s) is empty`);
+      process.exit(2);
+    }
+    console.log(`test-browser-smoke: shard ${k}/${n}, ${specs.length} of ${total} pages`);
   }
 
   const t0 = Date.now();
