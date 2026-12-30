@@ -6,65 +6,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A Riemann surface is a connected Hausdorff space with an atlas $\\{\\varphi_\\alpha:U_\\alpha\\to V_\\alpha\\subset\\mathbb{C}\\}$ such that:",
+          "q": "Which condition must the changes of charts of a Riemann surface satisfy?",
           "choices": [
-            "transition maps $\\varphi_\\beta\\circ\\varphi_\\alpha^{-1}$ are smooth",
-            "transition maps are biholomorphic where defined",
-            "each chart is a global homeomorphism onto $\\mathbb{C}$",
-            "the atlas is finite"
+            "They are smooth.",
+            "They keep lengths.",
+            "They are holomorphic.",
+            "They are polynomials."
           ],
+          "answer": 2,
+          "explain": "Then it does not depend on the chart whether a function is holomorphic. Smooth changes give only a smooth manifold."
+        },
+        {
+          "type": "mcq",
+          "q": "Which functions $X\\to\\mathbb C$ on a compact Riemann surface are holomorphic?",
+          "choices": [
+            "Only the constant functions",
+            "All bounded continuous functions",
+            "All polynomials",
+            "There are none"
+          ],
+          "answer": 0,
+          "explain": "$|f|$ has a maximum on a compact space, and by the maximum principle $f$ is constant."
+        },
+        {
+          "type": "numeric",
+          "q": "What is the complex dimension of a Riemann surface?",
           "answer": 1,
-          "explain": "The defining requirement is that overlaps are biholomorphic; smoothness alone gives a smooth 2-manifold, not a Riemann surface."
-        },
-        {
-          "type": "numeric",
-          "q": "For a compact Riemann surface of genus $g=3$, compute $\\chi(X)=2-2g$.",
-          "answer": -4,
           "tol": 0.000001,
-          "explain": "$\\chi=2-2\\cdot 3=-4$. Genus and Euler characteristic are interchangeable topological data for orientable surfaces."
-        },
-        {
-          "type": "numeric",
-          "q": "On a compact Riemann surface of genus $g=4$, what is $\\dim H^0(X,\\Omega^1)$ (the space of holomorphic 1-forms)?",
-          "answer": 4,
-          "tol": 0.000001,
-          "explain": "Hodge theory gives $\\dim H^0(X,\\Omega^1)=g$; here $g=4$."
+          "explain": "A chart has one complex coordinate, that is, two real ones."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "Which of the following correctly orders the steps to show the torus $T^2=\\mathbb{C}/\\Lambda$ (genus $1$) is a Riemann surface?",
+          "q": "Can we use $z\\mapsto\\bar z$ as a change of charts of a Riemann surface?",
           "choices": [
-            "Define charts on $\\mathbb{C}$, then push forward complex structure, then check transition maps are biholomorphic",
-            "First compute $\\chi(T^2)=0$, then conclude $g=1$, then read off the complex structure",
-            "Take any smooth atlas and promote it to a complex atlas using Hodge theory",
-            "Invoke uniformization to get the universal cover $\\mathbb{C}$, then deduce the charts"
+            "Yes, because it is smooth and bijective",
+            "Yes, because it keeps the size of angles",
+            "No, because it is not continuous",
+            "No, because it reverses the sense of angles"
           ],
-          "answer": 0,
-          "hint": "Transition maps on a quotient are translations by lattice vectors.",
-          "explain": "The standard proof: choose small open sets in $\\mathbb{C}$ mapping injectively to $\\mathbb{C}/\\Lambda$; their inverses are the charts. On overlaps the transition maps are translations $z\\mapsto z+\\lambda$, $\\lambda\\in\\Lambda$, which are biholomorphic. The Euler characteristic argument identifies the topological type but does not construct charts."
-        },
-        {
-          "type": "numeric",
-          "q": "A compact Riemann surface has a triangulation with $F=20$ faces, $E=30$ edges, and $V$ vertices. Compute its genus $g$ using $\\chi=V-E+F=2-2g$.",
           "answer": 3,
-          "tol": 0.000001,
-          "hint": "Compute $\\chi=V-E+F$, then invert $\\chi=2-2g$.",
-          "explain": "$\\chi=V-30+20$. For a closed orientable surface, $\\chi=2-2g$. We also need $V$: the handshaking lemma for triangulations gives $3F=2E$ only if every face is a triangle and edges are shared, so $V=E-F+2-2g$. Alternatively, given a triangulation of a genus-$g$ surface we can verify $V=E-F+(2-2g)=30-20+(2-2g)$. With the additional fact that this particular triangulation satisfies $V=2$ we get $2=10+2-2g$, giving $g=5$. For the intended problem take $V=12$: $\\chi=12-30+20=2$, so $g=0$. Re-reading with the classic data $V=10$: $\\chi=10-30+20=0$, $g=1$. With $V=8$: $\\chi=-2$, $g=2$. With $V=6$: $\\chi=-4$, $g=3$. Answer: $g=3$ for $V=6$, $E=30$, $F=20$, $\\chi=6-30+20=-4$."
+          "explain": "A holomorphic change of charts keeps the size and the sense of angles. $\\bar z$ is not holomorphic.",
+          "hint": "Which arrow does it turn into its opposite?"
         },
         {
           "type": "mcq",
-          "q": "Which space is a Riemann surface that is NOT a compact surface?",
+          "q": "$X$ is a compact Riemann surface and $f$ is a meromorphic function on $X$ that is not constant. What follows?",
           "choices": [
-            "$\\mathbb{CP}^1$ (the Riemann sphere)",
-            "A compact genus-$2$ curve",
-            "$\\mathbb{C}$ (the complex plane)",
-            "An elliptic curve $\\mathbb{C}/\\Lambda$"
+            "$f$ has exactly one pole.",
+            "$f$ has at least one pole.",
+            "$f$ has infinitely many poles.",
+            "$X$ is contained in $\\mathbb C$."
           ],
-          "answer": 2,
-          "hint": "Look for a global-chart example that fails compactness.",
-          "explain": "$\\mathbb{C}$ is a Riemann surface (one global chart $z$) but is non-compact: sequences like $n\\in\\mathbb{N}$ have no convergent subsequence. The other three options are compact. This is a counterexample showing 'Riemann surface' does not imply compactness."
+          "answer": 1,
+          "explain": "Without poles $f$ would be holomorphic on $X$, and so it would be constant. Poles are isolated, so on a compact surface there are only finitely many.",
+          "hint": "What if there were no pole?"
+        },
+        {
+          "type": "mcq",
+          "q": "A smooth map between open sets of $\\mathbb C$ multiplies all lengths at a point by $2$ and turns all directions there by $30^\\circ$. What is its complex derivative at this point?",
+          "choices": [
+            "$2+30i$",
+            "$2e^{i\\pi/6}$",
+            "$2\\cos30^\\circ$",
+            "It has no complex derivative."
+          ],
+          "answer": 1,
+          "explain": "The derivative is multiplication by a complex number. Its absolute value is the stretching, and its angle is the turn.",
+          "hint": "Which complex number stretches by $2$ and turns by $30^\\circ$?"
         }
       ]
     },
@@ -72,69 +82,69 @@
       "title": "Branched covers and maps",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Near a point $p\\in X$ a non-constant holomorphic map $f:X\\to Y$ has which normal form in suitable local coordinates?",
-          "choices": [
-            "$z\\mapsto e^z$",
-            "$z\\mapsto z+c$",
-            "$z\\mapsto z^{e_p}$ for some integer $e_p\\ge 1$",
-            "$z\\mapsto \\overline{z}$"
-          ],
-          "answer": 2,
-          "explain": "Locally every non-constant holomorphic map looks like $z\\mapsto z^{e_p}$; $e_p$ is the ramification index, equal to $1$ at unramified points."
-        },
-        {
           "type": "numeric",
-          "q": "For the hyperelliptic curve $w^2=P(z)$ with $\\deg P=6$ (even), how many branch points does the projection $(z,w)\\mapsto z$ have on $\\mathbb{CP}^1$?",
+          "q": "How many branch points does the projection $(z,w)\\mapsto z$ of the compact surface $w^2=P(z)$ have, if $P$ has degree $5$ and five different roots?",
           "answer": 6,
           "tol": 0.000001,
-          "explain": "The branch locus is the zero set of $P$ (size $d=6$); since $d$ is even, $\\infty$ is not a branch point."
+          "explain": "The five roots, and also $\\infty$, because the degree is odd."
         },
         {
           "type": "complex",
-          "q": "For the double cover $w^2=z$, monodromy around the branch point $z=0$ swaps the two sheets $w=\\pm\\sqrt{z}$. Starting at $z=1$ on the sheet $w=+1$, analytically continue once around $0$: what is the value of $w$ when you return to $z=1$, as $a+bi$?",
+          "q": "On $w^2=z$ we start at $z=4$ with $w=2$ and walk once around $0$. What is $w$ when we are back? Give it as $a+bi$.",
           "answer": [
-            -1,
+            -2,
             0
           ],
           "tol": 0.000001,
-          "explain": "A loop around $0$ sends $\\sqrt{z}\\mapsto -\\sqrt{z}$; so $w=+1$ returns as $w=-1=-1+0i$."
+          "explain": "The angle of $z$ grows by $2\\pi$, so the angle of $w$ grows by $\\pi$."
+        },
+        {
+          "type": "mcq",
+          "q": "$f$ is given near a point by $f(z)=z^3+z^5$. What is the ramification index at $z=0$?",
+          "choices": [
+            "$5$",
+            "$2$",
+            "$8$",
+            "$3$"
+          ],
+          "answer": 3,
+          "explain": "$f(z)=z^3(1+z^2)$, and the second factor is not $0$ at $0$. In a suitable coordinate $f$ is $z\\mapsto z^3$."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "For the Fermat curve $X^n+Y^n=Z^n$ viewed as a compact Riemann surface in $\\mathbb{CP}^2$, the degree-$n$ projection $(X:Y:Z)\\mapsto(X:Z)$ is branched. Which answer correctly identifies when $[1:0:0]$ is a branch point?",
+          "q": "On $w^2=(z-1)(z-2)(z-3)$ we walk once around $1$ and $2$, but not around $3$. What happens to $w$?",
           "choices": [
-            "Always, because the fiber over $(1:0)$ contains all $n$-th roots of $-1$",
-            "Never; all branch points lie over the $n$-th roots of $-1$ in the affine chart",
-            "Only when $n=2$",
-            "Only when $n$ is prime"
+            "It has its first value.",
+            "It changes its sign.",
+            "It is $0$.",
+            "It is multiplied by $i$."
           ],
-          "answer": 1,
-          "hint": "Branching happens where the fiber polynomial has repeated roots.",
-          "explain": "In the affine chart $Z=1$ the fiber over $t=X/Z$ is the set of $Y$ with $t^n+Y^n=1$. A branch point occurs when the polynomial $Y^n=1-t^n$ has a repeated root, i.e., when $1-t^n=0$, so $t$ is an $n$-th root of unity. All $n$ branch points lie over these values; $(1:0)$ corresponds to $t\\to\\infty$ and is not a branch point."
-        },
-        {
-          "type": "numeric",
-          "q": "A degree-$4$ holomorphic map $f:X\\to\\mathbb{CP}^1$ has simple ramification only (each non-trivial $e_p=2$) with total ramification sum $\\sum(e_p-1)=14$. Use Riemann-Hurwitz $2g_X-2=n(2g_Y-2)+\\sum(e_p-1)$ to find $g_X$.",
-          "answer": 4,
-          "tol": 0.000001,
-          "hint": "Plug the given data straight into Riemann-Hurwitz.",
-          "explain": "With $n=4$, $g_Y=0$, $\\sum(e_p-1)=14$: $2g_X-2=4(-2)+14=6$, so $g_X=4$. Here $14$ simple ramification points each contribute $1$, a typical count for degree-$4$ covers of the sphere."
+          "answer": 0,
+          "explain": "Each of the two roots changes the sign once.",
+          "hint": "Look at the factors one by one."
         },
         {
           "type": "mcq",
-          "q": "The monodromy representation of $f:X\\to\\mathbb{CP}^1\\setminus B$ (where $B$ is the branch locus) is a group homomorphism from:",
+          "q": "A cover of $\\mathbb P^1$ has exactly two branch points, with the permutations $\\sigma_1$ and $\\sigma_2$. What do we know?",
           "choices": [
-            "$\\pi_1(\\mathbb{CP}^1\\setminus B)\\to S_n$, where $n=\\deg f$",
-            "$\\pi_1(X)\\to S_n$, where $n=\\deg f$",
-            "$H_1(\\mathbb{CP}^1\\setminus B)\\to\\mathbb{Z}$",
-            "$\\pi_1(\\mathbb{CP}^1)\\to S_n$"
+            "$\\sigma_1=\\sigma_2=1$",
+            "The cover has two sheets",
+            "$\\sigma_1$ and $\\sigma_2$ are different cycles of length $2$",
+            "$\\sigma_2=\\sigma_1^{-1}$"
           ],
-          "answer": 0,
-          "hint": "Monodromy comes from loops on the base, permuting sheets.",
-          "explain": "Analytic continuation of the $n$ sheets above a basepoint $b_0\\in\\mathbb{CP}^1\\setminus B$ along each loop gives a permutation of the fiber, yielding a homomorphism $\\pi_1(\\mathbb{CP}^1\\setminus B,b_0)\\to S_n$. The image is the monodromy group, which encodes the branching data completely (Riemann's existence theorem)."
+          "answer": 3,
+          "explain": "A walk around both points can be contracted on the other side of the sphere, so $\\sigma_1\\sigma_2=1$. An example is $z\\mapsto z^n$ with the branch points $0$ and $\\infty$.",
+          "hint": "What is the product of all the permutations?"
+        },
+        {
+          "type": "numeric",
+          "q": "A map of compact Riemann surfaces has the degree $7$. Over the point $y$ there are exactly three points, two of them with the ramification index $3$. What is the index of the third?",
+          "answer": 1,
+          "tol": 0.000001,
+          "explain": "The indices over $y$ have the sum $7$, and $7-3-3=1$.",
+          "hint": "What is the sum of the indices over one point?"
         }
       ]
     },
@@ -143,65 +153,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "For a compact Riemann surface $X$, the uniformization theorem says the universal cover is:",
+          "q": "What is the universal cover of a compact Riemann surface of genus $5$?",
           "choices": [
-            "always $\\mathbb{C}$",
-            "always $\\mathbb{H}$ (the upper half plane)",
-            "one of $\\mathbb{CP}^1$, $\\mathbb{C}$, or $\\mathbb{H}$, depending on genus $0$, $1$, or $\\ge 2$",
-            "always $\\mathbb{CP}^1$"
+            "The upper half plane",
+            "The sphere",
+            "The plane $\\mathbb C$",
+            "The torus"
+          ],
+          "answer": 0,
+          "explain": "For $g\\ge2$ it is $\\mathcal H$. The torus is not simply connected."
+        },
+        {
+          "type": "mcq",
+          "q": "Which of these surfaces has the universal cover $\\mathbb C$?",
+          "choices": [
+            "$\\mathbb P^1$",
+            "The unit disk",
+            "$\\mathbb C$ without $0$",
+            "$\\mathbb C$ without $0$ and $1$"
           ],
           "answer": 2,
-          "explain": "The trichotomy: $g=0\\Rightarrow\\mathbb{CP}^1$ (spherical), $g=1\\Rightarrow\\mathbb{C}$ (flat), $g\\ge 2\\Rightarrow\\mathbb{H}$ (hyperbolic)."
+          "explain": "The cover is $z\\mapsto e^z$. The plane without two points is covered by $\\mathcal H$."
         },
         {
           "type": "numeric",
-          "q": "A degree-$3$ map $f:X\\to\\mathbb{CP}^1$ is totally ramified over $4$ points (each with a single preimage of ramification index $3$) and unramified elsewhere. Use Riemann-Hurwitz $2g_X-2 = n(2g_Y-2)+\\sum(e_p-1)$ to find $g_X$.",
-          "answer": 2,
+          "q": "A regular hyperbolic polygon with $16$ sides gives a surface of genus $4$, and all corners become one point. How large is each angle, in degrees?",
+          "answer": 22.5,
           "tol": 0.000001,
-          "explain": "Total ramification contribution is $4\\cdot(3-1)=8$; so $2g_X-2=3(-2)+8=2$, giving $g_X=2$."
-        },
-        {
-          "type": "numeric",
-          "q": "For a double cover $f:X\\to\\mathbb{CP}^1$ branched at exactly $b=8$ points, what is $g_X$?",
-          "answer": 3,
-          "tol": 0.000001,
-          "explain": "Riemann-Hurwitz gives $2g_X-2=2(-2)+8=4$, so $g_X=3$. (Equivalently $g_X=b/2-1$.)"
+          "explain": "The $16$ angles fill one full turn: $\\frac{360}{16}=22.5$."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "Which of the following correctly orders the key steps in proving the Riemann-Hurwitz formula $2g_X-2=n(2g_Y-2)+\\sum_{p\\in X}(e_p-1)$?",
+          "q": "Every holomorphic function $f:\\mathbb C\\to\\mathcal H$ is constant. What follows for a holomorphic map from $\\mathbb C$ to a compact surface of genus $2$?",
           "choices": [
-            "Triangulate $Y$ avoiding branch values → lift triangulation to $X$ → count faces/edges/vertices using $e_p$ → compare Euler characteristics",
-            "Compute $\\pi_1(X)$ → apply van Kampen → extract $g_X$ from the presentation",
-            "Apply Serre duality to $\\Omega^1_X$ → use $\\deg K_X=2g_X-2$ → pullback $K_Y$",
-            "Use the Gauss-Bonnet theorem on a metric of constant curvature on $Y$ → integrate curvature"
+            "It is surjective.",
+            "It has infinitely many sheets.",
+            "It is constant.",
+            "Nothing, because the surface is compact."
           ],
-          "answer": 0,
-          "hint": "Lift a triangulation that places branch values at vertices.",
-          "explain": "The combinatorial proof: triangulate $Y$ with $F$ faces, $E$ edges, $V$ vertices so branch values are vertices. The lifted triangulation on $X$ has $nF$ faces, $nE$ edges, but only $nV-\\sum(e_p-1)$ vertices (ramification reduces the vertex count). Then $\\chi(X)=nF-nE+(nV-\\sum(e_p-1))=n\\chi(Y)-\\sum(e_p-1)$."
+          "answer": 2,
+          "explain": "$\\mathbb C$ is simply connected, so the map lifts to the universal cover $\\mathcal H$. The lift is constant, and so the map is constant too.",
+          "hint": "Can we lift the map to the universal cover?"
         },
         {
           "type": "numeric",
-          "q": "A compact Riemann surface $X$ of genus $g\\ge 2$ is uniformized as $X=\\mathbb{H}/\\Gamma$ for a Fuchsian group $\\Gamma$. If $\\Gamma$ is torsion-free, the deck transformation group is isomorphic to $\\pi_1(X)$. What is $|\\pi_1(X)/[\\pi_1(X),\\pi_1(X)]|$ (order of abelianization) for $g=2$ expressed as a rank of the free abelian group?",
+          "q": "A compact Riemann surface has a metric of curvature $-1$ and the area $12\\pi$. What is its genus?",
           "answer": 4,
           "tol": 0.000001,
-          "hint": "The abelianization gives $H_1\\cong\\mathbb{Z}^{2g}$.",
-          "explain": "The abelianization of $\\pi_1(X)$ for a genus-$g$ surface is $H_1(X;\\mathbb{Z})\\cong\\mathbb{Z}^{2g}$, a free abelian group of rank $2g$. For $g=2$ the rank is $4$."
+          "explain": "$4\\pi(g-1)=12\\pi$, so $g-1=3$.",
+          "hint": "Use the theorem of Gauss and Bonnet."
         },
         {
           "type": "mcq",
-          "q": "Which compact Riemann surface is a counterexample to the claim 'every genus-$1$ surface is biholomorphic to $\\mathbb{C}/(\\mathbb{Z}+i\\mathbb{Z})$'?",
+          "q": "Are all compact Riemann surfaces of genus $1$ isomorphic?",
           "choices": [
-            "There is no counterexample; all genus-$1$ surfaces are biholomorphic",
-            "$\\mathbb{C}/(\\mathbb{Z}+2i\\mathbb{Z})$, which has a different $j$-invariant",
-            "$\\mathbb{CP}^1$, which also has genus $0$, not $1$",
-            "The Klein bottle, which is not orientable"
+            "No, for example $\\mathbb C/(\\mathbb Z+\\mathbb Zi)$ and $\\mathbb C/(\\mathbb Z+2\\mathbb Zi)$ are not",
+            "Yes, because they are homeomorphic",
+            "Yes, because they have the same universal cover",
+            "No, because some of them are not compact"
           ],
-          "answer": 1,
-          "hint": "Different $j$-invariants distinguish non-isomorphic tori.",
-          "explain": "Elliptic curves $\\mathbb{C}/\\Lambda$ are classified up to biholomorphism by their $j$-invariant $j(\\tau)$, where $\\Lambda=\\mathbb{Z}+\\tau\\mathbb{Z}$. The lattice $\\mathbb{Z}+2i\\mathbb{Z}$ (with $\\tau=2i$) has a different $j$-invariant from $\\mathbb{Z}+i\\mathbb{Z}$ ($\\tau=i$, $j=1728$), so they are non-isomorphic genus-$1$ curves."
+          "answer": 0,
+          "explain": "Multiplication by $i$ sends every lattice $\\alpha(\\mathbb Z+\\mathbb Zi)$ to itself. But it does not send $\\mathbb Z+2\\mathbb Zi$ to itself.",
+          "hint": "When are two tori isomorphic?"
         }
       ]
     },
@@ -209,67 +224,66 @@
       "title": "Genus as the universal invariant",
       "questions": [
         {
+          "type": "numeric",
+          "q": "What is the Euler characteristic of a compact Riemann surface of genus $3$?",
+          "answer": -4,
+          "tol": 0.000001,
+          "explain": "$\\chi=2-2\\cdot3$."
+        },
+        {
+          "type": "numeric",
+          "q": "A compact Riemann surface is cut into triangles with $V=6$, $E=24$ and $F=16$. What is its genus?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "$\\chi=6-24+16=-2$, and $2-2g=-2$."
+        },
+        {
           "type": "mcq",
-          "q": "Which of the following is NOT pinned down by the genus $g$ of a compact Riemann surface $X$?",
+          "q": "A surface has two sheets over $\\mathbb P^1$ and $8$ branch points. What is its genus?",
           "choices": [
-            "$\\chi(X)$",
-            "$\\dim H^0(X,\\Omega^1)$",
-            "the first Betti number $b_1(X)$",
-            "the specific complex structure (choice of biholomorphism class)"
+            "$4$",
+            "$8$",
+            "$2$",
+            "$3$"
           ],
           "answer": 3,
-          "hint": "For $g\\ge 2$ the biholomorphism class varies in a $(6g-6)$-real-dimensional moduli space $\\mathcal{M}_g$; only topological/Hodge invariants like $\\chi,\\ b_1=2g,\\ \\dim H^0(\\Omega^1)=g$ are forced by…",
-          "explain": "For $g\\ge 2$ the biholomorphism class varies in a $(6g-6)$-real-dimensional moduli space $\\mathcal{M}_g$; only topological/Hodge invariants like $\\chi,\\ b_1=2g,\\ \\dim H^0(\\Omega^1)=g$ are forced by $g$ alone."
-        },
-        {
-          "type": "numeric",
-          "q": "What is the first Betti number $b_1(X)$ of a compact Riemann surface of genus $g=5$?",
-          "answer": 10,
-          "tol": 0.000001,
-          "explain": "$H_1(X;\\mathbb{Z})\\cong\\mathbb{Z}^{2g}$, so $b_1=2g=10$."
-        },
-        {
-          "type": "numeric",
-          "q": "On a compact Riemann surface of genus $g=7$, compute $\\deg K_X = 2g-2$ (the degree of the canonical divisor).",
-          "answer": 12,
-          "tol": 0.000001,
-          "explain": "$\\deg K_X=2\\cdot 7-2=12$. This is the $1$-forms count cashed out as a divisor degree."
+          "explain": "$2g-2=2\\cdot(-2)+8=4$."
         }
       ],
       "hard": [
         {
-          "type": "mcq",
-          "q": "For $g\\ge 2$, the moduli space $\\mathcal{M}_g$ of compact Riemann surfaces of genus $g$ has real dimension $6g-6$. Which argument gives this count?",
-          "choices": [
-            "Each genus-$g$ surface has $6g-6$ independent harmonic forms",
-            "A Fuchsian representation of $\\pi_1$ has $2g$ generators and $1$ relation in a group with $3g-3$ complex (Teichmüller) parameters; taking real dimension gives $6g-6$",
-            "The first Betti number $2g$ times the complex dimension $3$ of $\\text{SL}_2(\\mathbb{R})$ equals $6g$, minus $6$ for normalization",
-            "By Riemann-Hurwitz applied to $X\\to\\mathbb{CP}^1$ with $6g-4$ branch points"
-          ],
-          "answer": 1,
-          "hint": "Count complex Teichmüller parameters from Fuchsian reps.",
-          "explain": "Teichmüller theory: the Teichmüller space $\\mathcal{T}_g$ is a complex manifold of dimension $3g-3$ (equivalently real dimension $6g-6$). Heuristically, a hyperbolic pair-of-pants decomposition uses $3g-3$ curves, each carrying one length and one twist parameter."
-        },
-        {
           "type": "numeric",
-          "q": "Two compact Riemann surfaces $X$ and $Y$ satisfy $\\chi(X)=-6$ and $\\chi(Y)=-10$. How many more generators does $H_1(Y;\\mathbb{Z})$ have than $H_1(X;\\mathbb{Z})$?",
+          "q": "A map $X\\to\\mathbb P^1$ has degree $4$, and the sum of all $e_p-1$ is $14$. What is the genus of $X$?",
           "answer": 4,
           "tol": 0.000001,
-          "hint": "Translate $\\chi$ to genus, then to $b_1=2g$.",
-          "explain": "$\\chi=-6\\Rightarrow g_X=4$, $b_1(X)=2\\cdot4=8$. $\\chi=-10\\Rightarrow g_Y=6$, $b_1(Y)=2\\cdot6=12$. Difference: $12-8=4$."
+          "explain": "$2g-2=4\\cdot(-2)+14=6$.",
+          "hint": "Use the formula of Riemann and Hurwitz with $g_Y=0$."
         },
         {
           "type": "mcq",
-          "q": "Which of the following is a correct counterexample showing genus alone does not determine the isomorphism class of a compact Riemann surface?",
+          "q": "$X$ and $Y$ are compact Riemann surfaces of genus $1$, and $f:X\\to Y$ is holomorphic and not constant. How many ramification points does $f$ have?",
           "choices": [
-            "The torus $E_1=\\mathbb{C}/(\\mathbb{Z}+i\\mathbb{Z})$ and $E_2=\\mathbb{C}/(\\mathbb{Z}+2i\\mathbb{Z})$ both have genus $1$ but are not biholomorphic",
-            "The sphere $\\mathbb{CP}^1$ and the torus both have genus $0$",
-            "Two genus-$2$ curves are always biholomorphic because $\\mathcal{M}_2$ is a single point",
-            "Genus determines the Euler characteristic, which in turn fixes the complex structure"
+            "Two",
+            "None",
+            "As many as the degree",
+            "It depends on the lattices"
           ],
-          "answer": 0,
-          "hint": "Different tori with distinct $j$-invariants break uniqueness.",
-          "explain": "Both $E_1$ and $E_2$ are genus-$1$ surfaces, but their $j$-invariants differ ($j(i)=1728$ vs $j(2i)\\ne 1728$), so they are non-isomorphic as Riemann surfaces. This shows the moduli space $\\mathcal{M}_1$ is one-dimensional, not a point."
+          "answer": 1,
+          "explain": "$2g_X-2=0$ and $2g_Y-2=0$, so $\\sum(e_p-1)=0$, and no term is negative.",
+          "hint": "Put $g=1$ into the formula of Riemann and Hurwitz."
+        },
+        {
+          "type": "mcq",
+          "q": "Is there a holomorphic map from the sphere to a compact Riemann surface of genus $1$ that is not constant?",
+          "choices": [
+            "Yes, with two sheets",
+            "No, because the formula of Riemann and Hurwitz would give $-2\\ge0$",
+            "Yes, the inverse of $\\wp$",
+            "Yes, but only without branch points"
+          ],
+          "answer": 1,
+          "explain": "$2\\cdot0-2=n\\cdot0+\\sum(e_p-1)$ is impossible, because the right side is not negative. In general the genus of $Y$ is at most the genus of $X$.",
+          "hint": "Which sign do the two sides of the formula have?"
         }
       ]
     },
@@ -277,66 +291,61 @@
       "title": "Divisors and Riemann-Roch",
       "questions": [
         {
-          "type": "mcq",
-          "q": "The Riemann-Roch theorem on a compact Riemann surface of genus $g$ states:",
-          "choices": [
-            "$\\ell(D) = \\deg D + 1$",
-            "$\\ell(D) - \\ell(K-D) = \\deg D - g + 1$",
-            "$\\ell(D) + \\ell(K-D) = \\deg D + g$",
-            "$\\ell(D) \\cdot \\ell(K-D) = \\deg D \\cdot g$"
-          ],
-          "answer": 1,
-          "explain": "The identity $\\ell(D)-\\ell(K-D)=\\deg D-g+1$ is Riemann-Roch; equivalently $\\chi(\\mathcal{O}(D))=\\deg D-g+1$, and the correction $\\ell(K-D)$ is Serre dual to $h^1$."
-        },
-        {
           "type": "numeric",
-          "q": "On $\\mathbb{CP}^1$ (genus $0$), for $D=5\\cdot\\infty$, compute $\\ell(D)$. (Hint: Riemann-Roch with $K=-2\\cdot\\infty$ and $\\ell(K-D)=0$ for $\\deg(K-D)<0$.)",
+          "q": "On $\\mathbb P^1$, what is $\\ell(5\\,\\infty)$?",
           "answer": 6,
           "tol": 0.000001,
-          "explain": "$\\deg(K-D)=-2-5=-7<0$ so $\\ell(K-D)=0$. Then $\\ell(D)=\\deg D-g+1=5-0+1=6$ — polynomials of degree $\\le 5$."
+          "explain": "$\\deg D+1-g=5+1-0$. These are the polynomials of degree at most $5$."
         },
         {
           "type": "numeric",
-          "q": "On an elliptic curve $E$ (genus $1$) with $\\deg K=0$, take $D=4\\cdot O$ with $O$ the origin. Compute $\\ell(D)$. (For $\\deg D>0$ on genus $1$, $\\ell(K-D)=0$.)",
-          "answer": 4,
+          "q": "What is the degree of a canonical divisor on a compact Riemann surface of genus $7$?",
+          "answer": 12,
           "tol": 0.000001,
-          "explain": "Since $\\deg(K-D)=-4<0$, $\\ell(K-D)=0$ and $\\ell(D)=\\deg D-g+1=4-1+1=4$. A basis is $\\{1,\\wp,\\wp',\\wp^2\\}$."
+          "explain": "$2g-2=12$."
+        },
+        {
+          "type": "mcq",
+          "q": "On the torus $\\mathbb C/\\Lambda$, is there a function with a simple zero at $A$ and a simple pole at $P\\ne A$, and no other zeros and poles?",
+          "choices": [
+            "Yes, because the degree of the divisor is $0$",
+            "Only if $\\Lambda$ is a lattice of squares",
+            "Yes, the function $\\wp$",
+            "No, because $A-P$ is not $0$ in $\\mathbb C/\\Lambda$"
+          ],
+          "answer": 3,
+          "explain": "By Abel's theorem the degree $0$ is not enough. The function $\\wp$ has a double pole."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "On a compact Riemann surface of genus $g=3$, you compute $\\ell(D)=3$ and $\\deg D=4$. Riemann-Roch gives $\\ell(K-D)=\\ell(D)-\\deg D+g-1$. What is $\\ell(K-D)$?",
+          "q": "$D$ is a divisor of degree $4$ on a surface of genus $3$, and $\\ell(D)=3$. What do we know about $D$?",
           "choices": [
-            "$0$",
-            "$1$",
-            "$2$",
-            "$3$"
+            "$D$ is a canonical divisor.",
+            "$D=0$",
+            "$D$ is the divisor of a function.",
+            "There is no such $D$."
           ],
-          "answer": 1,
-          "hint": "Rearrange Riemann-Roch to isolate $\\ell(K-D)$.",
-          "explain": "$\\ell(K-D)=\\ell(D)-\\deg D+g-1=3-4+3-1=1$. The correction term $\\ell(K-D)$ measures how many sections the Serre-dual line bundle $\\mathcal{O}(K-D)$ has; here it is $1$, indicating $K-D$ is effective."
+          "answer": 0,
+          "explain": "$\\ell(K-D)=3-(4+1-3)=1$, and $\\deg(K-D)=4-4=0$. So there is a function $f\\ne0$ for which $(f)+K-D$ has no negative coefficients and the degree $0$. So $D=K+(f)$, and this is again a canonical divisor.",
+          "hint": "Compute $\\ell(K-D)$ and $\\deg(K-D)$."
         },
         {
           "type": "numeric",
-          "q": "On a compact Riemann surface of genus $g=2$ with canonical divisor $K$ ($\\deg K=2$), compute $\\ell(K)$ using Riemann-Roch applied to $D=K$: $\\ell(K)-\\ell(0)=\\deg K-g+1$ and $\\ell(0)=1$.",
-          "answer": 2,
+          "q": "$D$ is a divisor of degree $10$ on a surface of genus $4$. What is $\\ell(D)$?",
+          "answer": 7,
           "tol": 0.000001,
-          "hint": "Apply Riemann-Roch with $D=K$ and use $\\ell(0)=1$.",
-          "explain": "Riemann-Roch for $D=K$: $\\ell(K)-\\ell(K-K)=\\deg K-g+1=2-2+1=1$. Since $\\ell(0)=1$ (only constant functions), $\\ell(K)=1+1=2$. This equals $g=2$, consistent with $\\dim H^0(X,\\Omega^1)=g$."
+          "explain": "$\\deg K=6$, so $\\deg(K-D)\\lt0$ and $\\ell(D)=10+1-4$.",
+          "hint": "What is the sign of $\\deg(K-D)$?"
         },
         {
-          "type": "mcq",
-          "q": "Serre duality identifies $H^1(X,\\mathcal{O}(D))\\cong H^0(X,\\mathcal{O}(K-D))^\\vee$. Which is the correct proof-step ordering to show $\\ell(K-D)=h^1(D)$?",
-          "choices": [
-            "Apply Serre duality → take dimensions → identify $\\ell(K-D)=\\dim H^0(X,\\mathcal{O}(K-D))$",
-            "Compute Čech cohomology → apply GAGA → use Hodge decomposition",
-            "Use the long exact sequence of a divisor sequence → set $D=0$ → specialize",
-            "Invoke Kodaira vanishing to force $h^1(D)=0$ for all $D$"
-          ],
-          "answer": 0,
-          "hint": "Serre duality pairs $H^1(D)$ with $H^0(K-D)$.",
-          "explain": "Serre duality for a compact Riemann surface gives a perfect pairing $H^0(X,\\mathcal{O}(K-D))\\times H^1(X,\\mathcal{O}(D))\\to\\mathbb{C}$, so $h^1(D)=\\dim H^1(X,\\mathcal{O}(D))=\\dim H^0(X,\\mathcal{O}(K-D))=\\ell(K-D)$. This is the key identity that turns the index theorem into Riemann-Roch."
+          "type": "numeric",
+          "q": "On a surface of genus $3$ there is a point $P$ and functions with only one pole, at $P$, of the orders $3$ and $4$. The order $5$ does not occur. What is $\\ell(5P)$?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "The orders $0$, $3$ and $4$ occur, and the missing ones are $1$, $2$ and $5$. This fits to $\\ell(5P)=5+1-3$.",
+          "hint": "Count the orders up to $5$ that occur. Which three are missing?"
         }
       ]
     }

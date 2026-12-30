@@ -1,23 +1,28 @@
 {
   "topic": "riemann-surfaces",
   "title": "Riemann surfaces — complex curves as topology",
-  "css": "  /* page colours beyond the shared tokens; light values on the next line */\n  :root{--rs-disc:#101722;}\n  html[data-theme=\"light\"]{--rs-disc:var(--inset);}\n  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin:1rem 0}\n  .card{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:.8rem}\n  .card h4{margin:.2rem 0 .4rem;color:var(--heading);font-size:.98rem}\n  .card .tag{font-size:.78rem;color:var(--mute);text-transform:uppercase;letter-spacing:.08em}\n  @media (max-width:720px){ .cards{grid-template-columns:1fr} }",
-  "hero": "<section class=\"hero\">\n  <h1>Riemann surfaces</h1>\n  <p class=\"sub\">A Riemann surface is a one-complex-dimensional manifold — equivalently, a real surface with complex-analytic transition maps. The subject is where complex analysis, algebraic geometry, and low-dimensional topology become the same story told in three dialects.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Riemann surfaces</h1>\n  <p class=\"sub\">The square root of a complex number has two values. On the plane we cannot choose one of them everywhere, but on another surface we can. A Riemann surface is a surface that looks like the complex plane near each point, so that we can do complex analysis on it.</p>\n</section>",
   "sections": [
     {
       "id": "intro",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"intro\">\n<h2>1. What is a Riemann surface?</h2>\n<p>A <strong>Riemann surface</strong> $X$ is a connected Hausdorff space equipped with an atlas of charts $\\varphi_\\alpha\\colon U_\\alpha\\to V_\\alpha\\subset\\mathbb{C}$ whose transition maps $\\varphi_\\beta\\circ\\varphi_\\alpha^{-1}$ are biholomorphic wherever defined. Since a biholomorphism of open sets in $\\mathbb{C}\\cong\\mathbb{R}^2$ is in particular a smooth orientation-preserving diffeomorphism, every Riemann surface is canonically an oriented real $2$-manifold.</p>\n\n<p>Two perspectives sit on top of this definition and will not go away:</p>\n<ul>\n  <li><strong>Analytic.</strong> A Riemann surface is exactly the natural domain for multi-valued holomorphic functions: the locus where $\\sqrt{z}$, $\\log z$, or $\\wp$-inverses become single-valued and well-behaved.</li>\n  <li><strong>Algebraic.</strong> A compact Riemann surface is the same thing as a smooth projective algebraic curve over $\\mathbb{C}$. The functor from one to the other is an equivalence of categories; in either direction, meromorphic functions correspond to rational functions.</li>\n</ul>\n\n<p>The miracle that makes the subject work is that on a compact Riemann surface, the complex-analytic structure rigidifies the topology: the Riemann-surface structures on a surface of genus $g\\ge 2$ form a finite-dimensional family (Teichmüller's theorem: a $(6g-6)$-real-dimensional moduli space), but the genus itself is a pure topological invariant, computed by $\\chi = 2 - 2g$.</p>\n\n<div class=\"note\">The right mental image of a Riemann surface is a donut (or pretzel, or sphere) that <em>knows</em> what it means for a function on it to be holomorphic. Almost every deep theorem in the subject is about how this local notion of holomorphy pins down global data: cohomology, degrees of line bundles, dimensions of spaces of meromorphic functions.</div>\n\n<h3>Why the term \"complex curve\"?</h3>\n<p>Complex dimension $1$ is real dimension $2$, so when algebraic geometers call it a <em>curve</em> they mean the complex-analytic dimension. A genus-$2$ surface — a two-holed donut to a topologist — is a \"curve\" to an algebraic geometer. Live with the terminology; it rewards you.</p>\n\n<h3>The basic invariants and where they live</h3>\n<p>For a compact Riemann surface $X$ of genus $g$ the fundamental invariants we will compute or cite below are:</p>\n<table class=\"plain\">\n<thead><tr><th>invariant</th><th>value</th><th>character</th></tr></thead>\n<tbody>\n<tr><td>genus $g$</td><td>$g \\ge 0$</td><td>topological (and hence conformal)</td></tr>\n<tr><td>Euler characteristic $\\chi$</td><td>$2-2g$</td><td>topological</td></tr>\n<tr><td>$\\dim H^0(X,\\Omega^1)$</td><td>$g$</td><td>complex-analytic (Hodge)</td></tr>\n<tr><td>$\\deg K_X$</td><td>$2g-2$</td><td>algebro-geometric (canonical divisor)</td></tr>\n<tr><td>$\\dim \\mathcal{M}_g$ (for $g\\ge 2$)</td><td>$3g-3$ (complex)</td><td>moduli-theoretic</td></tr>\n</tbody>\n</table>\n\n<p>The pattern you should notice: every single complex-analytic number is a function of the topological invariant $g$ alone. Everything below is machinery to make that statement precise, and to turn it into effective computations.</p>\n\n"
+          "html": "<section id=\"intro\">\n<h2>1. Surfaces made of pieces of the plane</h2>\n<p>An atlas shows the earth on many flat maps. Where two maps overlap, each place has two pairs of coordinates, and there is a rule that changes one pair into the other. We want to do the same with pieces of the complex plane. Then a function on the surface should be holomorphic if it is holomorphic on each map. But the answer must not depend on the map. So which changes of maps can we allow?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "riemann-surfaces-chart-atlas",
+          "slug": "riemann-planes",
           "params": {
-            "widgetId": "w-rs-atlas",
-            "title": "Two-chart atlas of the Riemann sphere",
-            "hint": "slide $|z|$ and $\\arg z$; watch the point in both charts and the transition $w=1/z$"
+            "widgetId": "w-rs-charts",
+            "title": "What happens to a right angle",
+            "hint": "choose a map and drag $z$",
+            "figure": "charts",
+            "controls": "<div class=\"row\" id=\"ch-m\" role=\"group\" aria-label=\"Choose the map\"><span class=\"small\">map</span><button type=\"button\" data-v=\"inv\">$w=\\frac1z$</button><button type=\"button\" data-v=\"sq\">$w=\\frac12z^2$</button><button type=\"button\" data-v=\"conj\">$w=\\bar z$</button><button type=\"button\" data-v=\"shear\">shear</button></div>"
           }
         },
         {
@@ -25,12 +30,21 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-rs-atlas"
+          "type": "raw",
+          "html": "<p>If a smooth map with a smooth inverse keeps all angles and their sense, then it is <a href=\"./complex-analysis.html#conformal-map\">holomorphic</a>, and its derivative is never $0$. The converse is true too. And if $w$ is a holomorphic function of $z$, then a holomorphic function of $w$ is also a holomorphic function of $z$.</p>\n<div class=\"ok\"><strong>Definition.</strong> A <strong>Riemann surface</strong> $X$ is a connected Hausdorff space with a cover by open sets $U_i$ and homeomorphisms $\\varphi_i$ from $U_i$ to open subsets of $\\mathbb C$, the <strong>charts</strong>. The changes of charts $\\varphi_j\\circ\\varphi_i^{-1}$ must be holomorphic where they are defined.</div>\n<p>The inverse of a change of charts is also a change of charts. So all of them are bijective and holomorphic in both directions. We call such a map <strong>biholomorphic</strong>. Their derivatives are never $0$, so angles have a meaning on $X$, and also the positive sense of a turn. So $X$ is an oriented <a href=\"./smooth-manifolds.html#intro\">smooth manifold</a> of real dimension $2$. Its complex dimension is $1$, and this is why it is also called a complex <em>curve</em>.</p>\n<div class=\"ok\"><strong>Definition.</strong> A continuous map $f:X\\to Y$ of Riemann surfaces is <strong>holomorphic</strong> if it is holomorphic in charts. An <strong>isomorphism</strong> is a bijective holomorphic map. Its inverse is then holomorphic too.</div>\n<p>Every open connected subset of $\\mathbb C$ is a Riemann surface with one chart. A compact surface needs more than one.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Every holomorphic function $f:X\\to\\mathbb C$ on a compact Riemann surface is constant.</div>\n<p><strong>Proof.</strong> The continuous function $|f|$ has a maximum on the compact space $X$. By the <a href=\"./complex-analysis.html#maximum-modulus\">maximum principle</a> in a chart, $f$ is constant near a point where the maximum is reached. The set of the points near which $f$ is equal to this constant is open and closed, by the identity theorem. $X$ is connected, so this set is $X$. $\\square$</p>\n<p>So on a compact surface we must allow poles. A <strong>meromorphic function</strong> is a function that is holomorphic except for isolated points, where it has poles.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "riemann-surface-definition",
+          "html": "<div class=\"quiz\" data-concept=\"riemann-surface-definition\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -46,16 +60,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n\n"
-        },
-        {
-          "type": "quiz",
-          "concept": "riemann-surface-definition",
-          "html": "<div class=\"quiz\" data-concept=\"riemann-surface-definition\"></div>"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n<!-- end section intro -->\n\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -64,91 +73,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"sphere\">\n<h2>2. The simplest examples: sphere and torus</h2>\n\n<h3>The Riemann sphere $\\mathbb{CP}^1$</h3>\n<p>Glue two copies of $\\mathbb{C}$ along $\\mathbb{C}^\\times$ by the transition $w = 1/z$. The result is topologically $S^2$ and is called the <em><a href=\"./complex-analysis.html#riemann-sphere\" data-auto-inline-link=\"1\" data-concept-id=\"riemann-sphere\" data-blurb=\"Stereographic projection; ∞ as a point; circles/lines unified.\">Riemann sphere</a></em>; with coordinates it is the complex projective line $\\mathbb{CP}^1$. The point added to $\\mathbb{C}$ at infinity is genuinely a point of $X$ once you do this — in the $w$-chart it is just $w = 0$.</p>\n\n"
+          "html": "<section id=\"sphere\">\n<h2>2. The sphere and the torus</h2>\n<p>Take two copies of $\\mathbb C$, one with the coordinate $z$ and one with the coordinate $w$. We glue them where both are not $0$, by the rule $w=\\frac1z$. The result is the <strong><a href=\"./complex-analysis.html#riemann-sphere\" data-auto-inline-link=\"1\" data-concept-id=\"riemann-sphere\" data-blurb=\"Stereographic projection; ∞ as a point; circles/lines unified.\">Riemann sphere</a></strong> $\\mathbb P^1=\\mathbb C\\cup\\{\\infty\\}$. The point $\\infty$ has $w=0$. How does a line of the first chart look in the second one?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "svg-illustration",
+          "slug": "riemann-planes",
           "params": {
             "widgetId": "w-sphere",
-            "svgId": "svg-sphere",
-            "viewBox": "0 0 760 300",
-            "title": "Stereographic chart · sphere vs plane",
-            "hint": "drag the point in the plane",
-            "svgInner": "",
-            "caption": {
-              "kind": "readout",
-              "id": "out-sphere"
-            }
+            "title": "One sphere, two charts",
+            "hint": "drag $A$ and $B$",
+            "figure": "sphere"
           }
-        },
-        {
-          "type": "raw",
-          "html": "\n\n<p>The two charts cover $\\mathbb{CP}^1$, their intersection is $\\mathbb{C}^\\times$ in either picture, and the transition $w = 1/z$ is visibly biholomorphic there. Stereographic projection from the north pole gives the map $z \\leftrightarrow $ point of the sphere concretely; as $|z|\\to\\infty$ the corresponding point on the sphere approaches the north pole, which is the point $w = 0$ in the other chart.</p>\n\n"
-        },
-        {
-          "type": "widget-script",
-          "forWidget": "w-sphere",
-          "html": "<script>\n(function(){\n  const svg = document.getElementById('svg-sphere');\n  const out = document.getElementById('out-sphere');\n  if(!svg || !out) return;\n\n  // plane on left, sphere on right\n  const planeCX = 170, planeCY = 150, planeR = 110;\n  const sphX = 540, sphY = 150, sphR = 100;\n\n  // plane frame\n  const planeBox = SVG('rect',{x:planeCX-planeR-10,y:planeCY-planeR-10,width:2*planeR+20,height:2*planeR+20,\n    fill:'var(--bg)',stroke:'var(--line)','stroke-width':1,rx:6});\n  svg.appendChild(planeBox);\n  // axes\n  svg.appendChild(SVG('line',{x1:planeCX-planeR,y1:planeCY,x2:planeCX+planeR,y2:planeCY,stroke:'var(--line)'}));\n  svg.appendChild(SVG('line',{x1:planeCX,y1:planeCY-planeR,x2:planeCX,y2:planeCY+planeR,stroke:'var(--line)'}));\n  // unit circle on plane\n  svg.appendChild(SVG('circle',{cx:planeCX,cy:planeCY,r:planeR*0.35,\n    fill:'none',stroke:'var(--line)','stroke-dasharray':'3 3'}));\n  // labels\n  const planeTitle = SVG('text',{x:planeCX,y:planeCY-planeR-20,'text-anchor':'middle','font-size':13,fill:'var(--mute)'});\n  planeTitle.textContent = 'z-chart: C'; svg.appendChild(planeTitle);\n  const planeAx = SVG('text',{x:planeCX+planeR+6,y:planeCY+4,'font-size':11,fill:'var(--mute)'});\n  planeAx.textContent = 'Re'; svg.appendChild(planeAx);\n  const planeAy = SVG('text',{x:planeCX+4,y:planeCY-planeR-2,'font-size':11,fill:'var(--mute)'});\n  planeAy.textContent = 'Im'; svg.appendChild(planeAy);\n\n  // sphere\n  svg.appendChild(SVG('circle',{cx:sphX,cy:sphY,r:sphR,fill:'var(--rs-disc)',stroke:'var(--line)','stroke-width':1.2}));\n  // equator\n  svg.appendChild(SVG('ellipse',{cx:sphX,cy:sphY,rx:sphR,ry:sphR*0.3,fill:'none',stroke:'var(--line)','stroke-dasharray':'3 3'}));\n  // meridian\n  svg.appendChild(SVG('ellipse',{cx:sphX,cy:sphY,rx:sphR*0.3,ry:sphR,fill:'none',stroke:'var(--line)','stroke-dasharray':'3 3'}));\n  // north/south poles\n  svg.appendChild(SVG('circle',{cx:sphX,cy:sphY-sphR,r:3,fill:'var(--pink)'}));\n  svg.appendChild(SVG('circle',{cx:sphX,cy:sphY+sphR,r:3,fill:'var(--cyan)'}));\n  const nLbl = SVG('text',{x:sphX+8,y:sphY-sphR+2,'font-size':11,fill:'var(--pink)'});\n  nLbl.textContent = 'N = ∞'; svg.appendChild(nLbl);\n  const sLbl = SVG('text',{x:sphX+8,y:sphY+sphR+2,'font-size':11,fill:'var(--cyan)'});\n  sLbl.textContent = 'S = 0'; svg.appendChild(sLbl);\n  const sTitle = SVG('text',{x:sphX,y:sphY-sphR-20,'text-anchor':'middle','font-size':13,fill:'var(--mute)'});\n  sTitle.textContent = 'CP¹ = S²'; svg.appendChild(sTitle);\n\n  // draggable point on plane\n  const pt = SVG('circle',{cx:planeCX+30,cy:planeCY-20,r:6,fill:'var(--yellow)',stroke:'#111','stroke-width':1.5,style:'cursor:grab'});\n  svg.appendChild(pt);\n  // corresponding point on sphere\n  const ptS = SVG('circle',{r:6,fill:'var(--yellow)',stroke:'#111','stroke-width':1.5});\n  svg.appendChild(ptS);\n\n  function spherePos(px, py){\n    // complex z = (px - cx)/planeR * scale,  use scale = 1 so unit disk is 35% of radius? We'll use a different mapping:\n    // let normalized u = (px-planeCX)/(planeR*0.35), same v. Then (u,v)=z. Stereographic from north:\n    //   X = 2u/(1+u²+v²), Y = 2v/(1+u²+v²), Z = (u²+v²-1)/(1+u²+v²).\n    const u = (px - planeCX)/(planeR*0.35);\n    const v = -(py - planeCY)/(planeR*0.35); // flip y for math convention\n    const d = 1 + u*u + v*v;\n    const X = 2*u/d, Y = 2*v/d, Z = (u*u + v*v - 1)/d;\n    // project sphere to screen: (X,Y,Z) with Z up, Y into screen (isometric-ish).\n    // screen x = sphX + sphR * X;   screen y = sphY - sphR*Z + sphR*0.25*Y (slight tilt)\n    const sx = sphX + sphR * X * 1.0;\n    const sy = sphY - sphR * Z + sphR*0.18 * Y;\n    return {sx, sy, u, v};\n  }\n\n  function update(){\n    const px = +pt.getAttribute('cx'), py = +pt.getAttribute('cy');\n    const {sx,sy,u,v} = spherePos(px,py);\n    ptS.setAttribute('cx', sx); ptS.setAttribute('cy', sy);\n    const mod = Math.hypot(u,v);\n    const zStr = `${u.toFixed(3)} ${v>=0?'+':'−'} ${Math.abs(v).toFixed(3)} i`;\n    const wMod = mod > 1e-9 ? (1/mod).toFixed(3) : '∞';\n    out.textContent =\n      `z = ${zStr}     |z| = ${mod.toFixed(3)}\\n` +\n      `w = 1/z        |w| = ${wMod}\\n` +\n      (mod > 8 ? 'near north pole: best to describe in w-chart' :\n       mod < 0.12 ? 'near south pole: z-chart is best here' :\n       'both charts are fine in this region');\n  }\n\n  // dragging\n  let dragging = false;\n  dragSurface(svg);\n  pt.addEventListener('pointerdown', e => { dragging = true; e.preventDefault(); });\n  svg.addEventListener('pointermove', e => {\n    if(!dragging) return;\n    const r = svg.getBoundingClientRect();\n    // map to svg coords (viewBox 760x300)\n    const sx = (e.clientX - r.left) * (760/r.width);\n    const sy = (e.clientY - r.top) * (300/r.height);\n    // clamp into plane box\n    const minX = planeCX - planeR, maxX = planeCX + planeR;\n    const minY = planeCY - planeR, maxY = planeCY + planeR;\n    pt.setAttribute('cx', Math.max(minX, Math.min(maxX, sx)));\n    pt.setAttribute('cy', Math.max(minY, Math.min(maxY, sy)));\n    update();\n  });\n  window.addEventListener('pointerup', () => { dragging = false; });\n  window.addEventListener('pointercancel', () => { dragging = false; });\n  update();\n})();\n</script>"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n<h3>The torus $\\mathbb{C}/\\Lambda$</h3>\n<p>Pick a lattice $\\Lambda = \\mathbb{Z}\\omega_1 \\oplus \\mathbb{Z}\\omega_2$ with $\\omega_1,\\omega_2\\in\\mathbb{C}$ linearly independent over $\\mathbb{R}$. The quotient $\\mathbb{C}/\\Lambda$ inherits charts from $\\mathbb{C}$ because translations are biholomorphic; topologically it is a torus. The conformal class of this torus depends only on the <strong>modular parameter</strong> $\\tau = \\omega_2/\\omega_1$, and we may always arrange $\\mathrm{Im}\\,\\tau > 0$ by swapping $\\omega_1\\leftrightarrow \\omega_2$ if necessary. Two lattices give biholomorphic tori iff their $\\tau$'s are related by the $\\mathrm{SL}_2(\\mathbb{Z})$ action $\\tau\\mapsto \\frac{a\\tau+b}{c\\tau+d}$, so the <em>moduli space</em> of complex tori is $\\mathbb{H}/\\mathrm{SL}_2(\\mathbb{Z})$.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "svg-illustration",
-          "params": {
-            "widgetId": "w-torus",
-            "svgId": "svg-torus",
-            "viewBox": "0 0 760 320",
-            "title": "Lattice, parallelogram, and τ",
-            "hint": "drag the tips of ω₁ (yellow) and ω₂ (blue)",
-            "svgInner": "",
-            "caption": {
-              "kind": "readout",
-              "id": "out-torus"
-            }
-          }
-        },
-        {
-          "type": "widget-script",
-          "forWidget": "w-torus",
-          "html": "\n\n<script>\n(function(){\n  const svg = document.getElementById('svg-torus');\n  const out = document.getElementById('out-torus');\n  if(!svg || !out) return;\n\n  // left: C with lattice & parallelogram; right: H with τ.\n  const cCX = 190, cCY = 180, cR = 120;\n  const hCX = 540, hCY = 210, hW = 180;\n  const hBaseY = hCY + 80; // real axis\n  // frames\n  svg.appendChild(SVG('rect',{x:cCX-cR-10,y:cCY-cR-10,width:2*cR+20,height:2*cR+20,\n    fill:'var(--bg)',stroke:'var(--line)',rx:6}));\n  svg.appendChild(SVG('rect',{x:hCX-hW,y:hCY-120,width:2*hW,height:200,\n    fill:'var(--bg)',stroke:'var(--line)',rx:6}));\n  // axes on left\n  svg.appendChild(SVG('line',{x1:cCX-cR,y1:cCY,x2:cCX+cR,y2:cCY,stroke:'var(--line)'}));\n  svg.appendChild(SVG('line',{x1:cCX,y1:cCY-cR,x2:cCX,y2:cCY+cR,stroke:'var(--line)'}));\n  const t1 = SVG('text',{x:cCX,y:cCY-cR-22,'text-anchor':'middle','font-size':13,fill:'var(--mute)'});\n  t1.textContent = 'C — lattice basis'; svg.appendChild(t1);\n\n  // upper half-plane right\n  svg.appendChild(SVG('line',{x1:hCX-hW,y1:hBaseY,x2:hCX+hW,y2:hBaseY,stroke:'var(--line)','stroke-width':1.2}));\n  const t2 = SVG('text',{x:hCX,y:hCY-120-8,'text-anchor':'middle','font-size':13,fill:'var(--mute)'});\n  t2.textContent = 'upper half-plane H — τ = ω₂/ω₁'; svg.appendChild(t2);\n  // fundamental domain boundary\n  // |τ|=1 arc (from (-1/2, √3/2) to (1/2, √3/2))\n  // in screen coords: τ_screen_x = hCX + scale*Re(τ), y = hBaseY - scale*Im(τ)\n  const sc = 80;\n  const domainPath = SVG('path',{\n    d:`M${hCX-sc*0.5} ${hBaseY-sc*Math.sqrt(3)/2}\n       A${sc} ${sc} 0 0 0 ${hCX+sc*0.5} ${hBaseY-sc*Math.sqrt(3)/2}\n       L${hCX+sc*0.5} ${hBaseY-180}\n       L${hCX-sc*0.5} ${hBaseY-180} Z`,\n    fill:'color-mix(in srgb, var(--green) 8%, transparent)',stroke:'var(--green)','stroke-width':1,'stroke-dasharray':'4 3'});\n  svg.appendChild(domainPath);\n\n  // draggable tips for ω₁ (yellow) and ω₂ (blue)\n  let w1 = {x: 70, y: 0};    // complex units scale\n  let w2 = {x: 25, y: 60};\n  const w1dot = SVG('circle',{r:6,fill:'var(--yellow)',stroke:'#111','stroke-width':1.5,style:'cursor:grab'});\n  const w2dot = SVG('circle',{r:6,fill:'var(--blue)',stroke:'#111','stroke-width':1.5,style:'cursor:grab'});\n  // parallelogram group\n  const poly = SVG('path',{fill:'color-mix(in srgb, var(--yellow) 8%, transparent)',stroke:'var(--ink)','stroke-width':1.2});\n  const w1line = SVG('line',{stroke:'var(--yellow)','stroke-width':2});\n  const w2line = SVG('line',{stroke:'var(--blue)','stroke-width':2});\n  svg.appendChild(poly); svg.appendChild(w1line); svg.appendChild(w2line);\n  svg.appendChild(w1dot); svg.appendChild(w2dot);\n\n  // edge-identification arrows (draw small arrowheads along midpoints)\n  const idEdgeA1 = SVG('path',{fill:'none',stroke:'var(--green)','stroke-width':1.5,'marker-end':'url(#tarra)'});\n  const idEdgeA2 = SVG('path',{fill:'none',stroke:'var(--green)','stroke-width':1.5,'marker-end':'url(#tarra)'});\n  const idEdgeB1 = SVG('path',{fill:'none',stroke:'var(--pink)','stroke-width':1.5,'marker-end':'url(#tarrb)'});\n  const idEdgeB2 = SVG('path',{fill:'none',stroke:'var(--pink)','stroke-width':1.5,'marker-end':'url(#tarrb)'});\n  svg.appendChild(idEdgeA1); svg.appendChild(idEdgeA2);\n  svg.appendChild(idEdgeB1); svg.appendChild(idEdgeB2);\n  ensureArrow(svg,'tarra','var(--green)');\n  ensureArrow(svg,'tarrb','var(--pink)');\n\n  // τ dot in H\n  const tauDot = SVG('circle',{r:6,fill:'var(--violet)',stroke:'#111','stroke-width':1.5});\n  svg.appendChild(tauDot);\n\n  function update(){\n    // scale factor: 1 complex unit = 1 screen unit already; keep it small\n    const scl = 1.0;\n    const p0 = {x: cCX, y: cCY};\n    const p1 = {x: cCX + w1.x*scl, y: cCY - w1.y*scl};\n    const p2 = {x: cCX + w2.x*scl, y: cCY - w2.y*scl};\n    const p12 = {x: p1.x + (p2.x - p0.x), y: p1.y + (p2.y - p0.y)};\n    poly.setAttribute('d',`M${p0.x} ${p0.y} L${p1.x} ${p1.y} L${p12.x} ${p12.y} L${p2.x} ${p2.y} Z`);\n    w1line.setAttribute('x1',p0.x); w1line.setAttribute('y1',p0.y);\n    w1line.setAttribute('x2',p1.x); w1line.setAttribute('y2',p1.y);\n    w2line.setAttribute('x1',p0.x); w2line.setAttribute('y1',p0.y);\n    w2line.setAttribute('x2',p2.x); w2line.setAttribute('y2',p2.y);\n    w1dot.setAttribute('cx',p1.x); w1dot.setAttribute('cy',p1.y);\n    w2dot.setAttribute('cx',p2.x); w2dot.setAttribute('cy',p2.y);\n\n    // identification arrows on opposite edges (green = ω₁ edges, pink = ω₂ edges)\n    const midA1 = {x:(p0.x+p1.x)/2, y:(p0.y+p1.y)/2};\n    const midA2 = {x:(p2.x+p12.x)/2, y:(p2.y+p12.y)/2};\n    const offA = {x:(p1.x-p0.x)*0.15, y:(p1.y-p0.y)*0.15};\n    idEdgeA1.setAttribute('d',`M${midA1.x-offA.x} ${midA1.y-offA.y} L${midA1.x+offA.x} ${midA1.y+offA.y}`);\n    idEdgeA2.setAttribute('d',`M${midA2.x-offA.x} ${midA2.y-offA.y} L${midA2.x+offA.x} ${midA2.y+offA.y}`);\n    const midB1 = {x:(p0.x+p2.x)/2, y:(p0.y+p2.y)/2};\n    const midB2 = {x:(p1.x+p12.x)/2, y:(p1.y+p12.y)/2};\n    const offB = {x:(p2.x-p0.x)*0.15, y:(p2.y-p0.y)*0.15};\n    idEdgeB1.setAttribute('d',`M${midB1.x-offB.x} ${midB1.y-offB.y} L${midB1.x+offB.x} ${midB1.y+offB.y}`);\n    idEdgeB2.setAttribute('d',`M${midB2.x-offB.x} ${midB2.y-offB.y} L${midB2.x+offB.x} ${midB2.y+offB.y}`);\n\n    // τ = ω₂ / ω₁ ; here we treat w.x+iw.y as a complex number\n    const a = w1.x, b = w1.y, c = w2.x, d = w2.y;\n    const den = a*a + b*b;\n    let tRe = (a*c + b*d)/den;\n    let tIm = (a*d - b*c)/den;\n    let swapped = false;\n    if(tIm < 0){ tRe = -tRe; tIm = -tIm; swapped = true; } // τ -> -τ to put τ in upper half-plane (basis swap is τ -> 1/τ; both negate Im sign so this lands in H either way)\n    // plot τ in H\n    const scl2 = 80;\n    const txS = hCX + scl2*tRe;\n    const tyS = hBaseY - scl2*tIm;\n    tauDot.setAttribute('cx',txS); tauDot.setAttribute('cy',tyS);\n    // clamp if off box\n    const inBoxX = txS >= hCX-hW+4 && txS <= hCX+hW-4;\n    const inBoxY = tyS >= hCY-120+4 && tyS <= hBaseY-4;\n    tauDot.setAttribute('opacity', inBoxX && inBoxY ? 1 : 0.25);\n\n    // Check fundamental domain: |τ|≥1, |Re τ|≤1/2, Im τ>0\n    const inFD = (tRe*tRe + tIm*tIm >= 1 - 1e-6) && (Math.abs(tRe) <= 0.5 + 1e-6);\n    const statusColor = inFD ? 'var(--green)' : 'var(--yellow)';\n    out.style.color = statusColor;\n    const tauStr = `${tRe.toFixed(3)} ${tIm>=0?'+':'−'} ${Math.abs(tIm).toFixed(3)} i`;\n    out.textContent =\n      `ω₁ = ${a.toFixed(2)} + ${b.toFixed(2)} i    ω₂ = ${c.toFixed(2)} + ${d.toFixed(2)} i\\n` +\n      (swapped ? '(basis swapped so Im τ > 0)\\n' : '') +\n      `τ  = ω₂ / ω₁ = ${tauStr}\\n` +\n      (inFD\n        ? 'τ lies in standard fundamental domain |τ|≥1, |Re τ|≤½'\n        : 'τ outside standard fundamental domain — apply an SL₂(Z) move');\n  }\n\n  dragSurface(svg);\n  function bindDrag(dot, which){\n    let dragging=false;\n    dot.addEventListener('pointerdown', e => { dragging=true; e.preventDefault(); });\n    svg.addEventListener('pointermove', e => {\n      if(!dragging) return;\n      const r = svg.getBoundingClientRect();\n      const sx = (e.clientX-r.left)*(760/r.width);\n      const sy = (e.clientY-r.top)*(320/r.height);\n      const dx = sx - cCX, dy = -(sy - cCY);\n      // clamp into circle-ish area\n      const mag = Math.hypot(dx,dy);\n      const cap = cR - 6;\n      let nx = dx, ny = dy;\n      if(mag > cap){ nx = dx/mag*cap; ny = dy/mag*cap; }\n      if(which===1){ w1 = {x:nx, y:ny}; }\n      else         { w2 = {x:nx, y:ny}; }\n      update();\n    });\n    window.addEventListener('pointerup', () => { dragging=false; });\n    window.addEventListener('pointercancel', () => { dragging=false; });\n  }\n  bindDrag(w1dot, 1);\n  bindDrag(w2dot, 2);\n  update();\n})();\n</script>"
-        },
-        {
-          "type": "widget",
-          "slug": "lattice-visualizer",
-          "params": {
-            "widgetId": "w-rs-lattice",
-            "title": "The torus $\\mathbb{C}/\\Lambda$ as a Riemann surface",
-            "hint": "drag $\\omega_1, \\omega_2$; the moduli of complex tori is $\\mathbb{H}/\\mathrm{SL}_2(\\mathbb{Z})$ via $\\tau = \\omega_2/\\omega_1$",
-            "viewBox": "0 0 360 320",
-            "basis": {
-              "v1": {
-                "x": 1,
-                "y": 0
-              },
-              "v2": {
-                "x": 0,
-                "y": 1
-              }
-            },
-            "viewWindow": {
-              "xRange": [
-                -3,
-                3
-              ],
-              "yRange": [
-                -3,
-                3
-              ]
-            }
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-rs-lattice"
         },
         {
           "type": "raw",
@@ -156,7 +95,15 @@
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The Weierstrass $\\wp$-function supplies an explicit biholomorphism $\\mathbb{C}/\\Lambda \\xrightarrow{\\sim} E_\\Lambda\\subset\\mathbb{CP}^2$ onto the elliptic curve $y^2 = 4x^3 - g_2 x - g_3$, matching the complex-analytic torus to a smooth plane cubic. This is the first and cleanest example of \"Riemann surfaces = algebraic curves.\"</p>\n\n<h3>Why only two charts suffice for the sphere</h3>\n<p>In general an atlas on a Riemann surface can have many charts, but $\\mathbb{CP}^1$ admits one with just two. That is because $\\mathbb{CP}^1\\smallsetminus\\{\\infty\\}$ is biholomorphic to $\\mathbb{C}$, which is itself a chart — the obstruction to having a single global chart is precisely the topology (a sphere is not contractible). The general statement is that $X$ is biholomorphic to an open subset of $\\mathbb{C}$ iff $X$ is simply connected and non-compact — part of the conclusion of uniformization, §5.</p>\n</section>\n<!-- end section sphere -->\n\n"
+          "html": "<p>So $\\infty$ is a point like all others. A function $f$ near $\\infty$ is studied as the function $f(\\frac1w)$ near $w=0$. For example, $f(z)=z^2$ becomes $\\frac1{w^2}$, so it has a double pole at $\\infty$.</p>\n<p>A meromorphic function on $X$ is the same as a holomorphic map $X\\to\\mathbb P^1$ that is not constant with the value $\\infty$: a pole is a point with the value $\\infty$. The meromorphic functions on $\\mathbb P^1$ itself are the quotients of two polynomials.</p>\n<h3>The torus</h3>\n<p>Let $\\Lambda=\\mathbb Z\\omega_1+\\mathbb Z\\omega_2$ be a lattice in $\\mathbb C$. We identify two numbers if their difference lies in $\\Lambda$, and get the torus $\\mathbb C/\\Lambda$. A small disk in $\\mathbb C$ is a chart. The changes of charts are the shifts $z\\mapsto z+\\lambda$, and they are holomorphic.</p>\n<div class=\"ok\"><strong>Theorem.</strong> The tori $\\mathbb C/\\Lambda$ and $\\mathbb C/\\Lambda'$ are isomorphic if and only if $\\Lambda'=\\alpha\\Lambda$ for a complex number $\\alpha\\ne0$.</div>\n<p><strong>Idea of the proof.</strong> After a shift, an isomorphism sends $0$ to $0$. It lifts to a biholomorphic map $\\mathbb C\\to\\mathbb C$ of the universal covers, and such a map is $z\\mapsto\\alpha z+\\beta$. $\\square$</p>\n<p>All tori are the same for a topologist, but not here. We can make $\\Lambda=\\mathbb Z+\\mathbb Z\\tau$ with $\\operatorname{Im}\\tau\\gt0$. Then two numbers $\\tau$ give the same torus exactly if they lie in the same orbit of $\\mathrm{SL}_2(\\mathbb Z)$. The page on <a href=\"./modular-forms.html#lattices-in-C\">modular forms</a> studies this. Each torus is also a cubic curve $y^2=x^3+ax+b$ with a point at infinity: see <a href=\"./elliptic-curves.html#complex\">elliptic curves</a>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -165,42 +112,58 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"branched\">\n<h2>3. Branched covers from $w^2 = P(z)$</h2>\n\n<p>Let $P(z)\\in\\mathbb{C}[z]$ be a squarefree polynomial of degree $d$. The equation $w^2 = P(z)$ defines a curve whose smooth model is a compact Riemann surface $X$ admitting a map $\\pi\\colon X\\to \\mathbb{CP}^1$, $(z,w)\\mapsto z$. Away from the roots of $P$ (and, if $d$ is odd, also $\\infty$) the map $\\pi$ is a $2$-to-$1$ local biholomorphism. Over a root $z_0$ of $P$ we have $w=0$ and the two sheets come together: $z_0$ is a <strong>branch point</strong>.</p>\n\n<p>The standard picture is a two-sheeted cover of $\\mathbb{CP}^1$ glued along branch cuts joining pairs of branch points. A small loop around an odd number of branch points swaps sheets; a loop around an even number returns to the same sheet. This is the <strong>monodromy</strong> of the cover.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w-branch",
-            "title": "Two-sheet cover and monodromy",
-            "hint": "pick a polynomial · drag the test loop",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"branch-pick\">polynomial</label>\n    <select id=\"branch-pick\">\n      <option value=\"sqrt\">w² = z  (branch at 0, ∞)</option>\n      <option value=\"z2m1\" selected>w² = z² − 1  (branch at ±1)</option>\n      <option value=\"legendre\">w² = z(z−1)(z−λ)  (elliptic)</option>\n    </select>\n    <span id=\"branch-lam-wrap\" style=\"display:none\">\n      <label for=\"branch-lam\">λ</label>\n      <input type=\"range\" id=\"branch-lam\" min=\"-1.8\" max=\"1.8\" step=\"0.02\" value=\"0.6\" />\n      <span id=\"branch-lam-val\" class=\"small\">0.60</span>\n    </span>\n  </div>"
-              },
-              {
-                "kind": "svg",
-                "id": "svg-branch",
-                "viewBox": "0 0 760 300",
-                "width": 760,
-                "height": 300
-              },
-              {
-                "kind": "readout",
-                "id": "out-branch"
-              }
-            ],
-            "bodyScript": "  const svg = document.getElementById('svg-branch');\n  const out = document.getElementById('out-branch');\n  const pick = document.getElementById('branch-pick');\n  const lamWrap = document.getElementById('branch-lam-wrap');\n  const lamSl = document.getElementById('branch-lam');\n  const lamVal = document.getElementById('branch-lam-val');\n  if(!svg || !out) return;\n\n  const cx = 380, cy = 150;\n  const scale = 60;\n\n  function branches(){\n    const v = pick.value;\n    if(v==='sqrt')     return [{re:0,im:0,label:'0'}, {re:null,im:null,label:'∞'}];\n    if(v==='z2m1')     return [{re:-1,im:0,label:'−1'}, {re:1,im:0,label:'1'}];\n    const lam = parseFloat(lamSl.value);\n    return [{re:0,im:0,label:'0'}, {re:1,im:0,label:'1'}, {re:lam,im:0,label:'λ'}, {re:null,im:null,label:'∞'}];\n  }\n\n  // loop is a circle in z-plane the user can drag\n  let loopC = {x: 0.3, y: 0.3, r: 0.8};\n\n  dragSurface(svg);\n  function render(){\n    svg.innerHTML = '';\n    // frame\n    svg.appendChild(SVG('rect',{x:cx-280,y:cy-120,width:560,height:260,\n      fill:'var(--bg)',stroke:'var(--line)',rx:6}));\n    // axes\n    svg.appendChild(SVG('line',{x1:cx-260,y1:cy,x2:cx+260,y2:cy,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:cx,y1:cy-110,x2:cx,y2:cy+110,stroke:'var(--line)'}));\n\n    const bs = branches();\n    const finites = bs.filter(b=>b.re!==null);\n    // draw branch points\n    for(const b of bs){\n      if(b.re===null){\n        // draw ∞ marker at top corner\n        svg.appendChild(SVG('circle',{cx:cx+240,cy:cy-95,r:5,fill:'var(--pink)'}));\n        const lb = SVG('text',{x:cx+230,y:cy-100,'text-anchor':'end','font-size':11,fill:'var(--pink)'});\n        lb.textContent = '∞ (branch)'; svg.appendChild(lb);\n      } else {\n        const px = cx + b.re*scale, py = cy - b.im*scale;\n        svg.appendChild(SVG('circle',{cx:px,cy:py,r:6,fill:'var(--pink)',stroke:'#111','stroke-width':1.5}));\n        const lb = SVG('text',{x:px+8,y:py-8,'font-size':11,fill:'var(--pink)'});\n        lb.textContent = b.label; svg.appendChild(lb);\n      }\n    }\n    // draw branch cuts (pair them up greedily)\n    // finite pairs; if an odd number of finites, pair last with ∞ off to the right\n    const pts = finites.map(b=>({x:cx+b.re*scale,y:cy-b.im*scale}));\n    const pairs = [];\n    for(let i=0;i+1<pts.length;i+=2) pairs.push([pts[i],pts[i+1]]);\n    if(pts.length%2===1){ pairs.push([pts[pts.length-1], {x:cx+240,y:cy-95}]); }\n    if(finites.length===0 && bs.length===2){\n      // w² = z case: cut from 0 to ∞\n      pairs.push([{x:cx,y:cy},{x:cx+240,y:cy-95}]);\n    }\n    for(const [a,b] of pairs){\n      svg.appendChild(SVG('path',{\n        d:`M${a.x} ${a.y} L${b.x} ${b.y}`,\n        stroke:'var(--yellow)','stroke-width':3,'stroke-linecap':'round',opacity:0.7}));\n    }\n\n    // draw the draggable loop\n    const lx = cx + loopC.x*scale;\n    const ly = cy - loopC.y*scale;\n    const lr = Math.abs(loopC.r)*scale;\n    svg.appendChild(SVG('circle',{cx:lx,cy:ly,r:lr,\n      fill:'color-mix(in srgb, var(--blue) 8%, transparent)',stroke:'var(--blue)','stroke-width':2,'stroke-dasharray':'4 3'}));\n    // center handle\n    const h = SVG('circle',{cx:lx,cy:ly,r:5,fill:'var(--blue)',stroke:'#111','stroke-width':1.5,style:'cursor:grab',id:'loop-h'});\n    svg.appendChild(h);\n    // radius handle\n    const rh = SVG('circle',{cx:lx+lr,cy:ly,r:5,fill:'var(--cyan)',stroke:'#111','stroke-width':1.5,style:'cursor:ew-resize',id:'loop-rh'});\n    svg.appendChild(rh);\n\n    // count branch points inside loop\n    let inside = 0;\n    for(const b of finites){\n      const dx = b.re - loopC.x, dy = b.im - loopC.y;\n      if(dx*dx+dy*dy < loopC.r*loopC.r) inside++;\n    }\n    // include ∞: if sum of all-finite-branches is odd total (odd # of total branch points odd → ∞ is a branch),\n    // then \"outside loop enclosing ∞\" contributes. Simpler rule: ∞ is in the complement of any bounded loop; it's \"outside\".\n    const totalBr = bs.length;\n    const infIsBranch = bs.some(b=>b.re===null);\n    // Monodromy: sheet swap iff odd # of enclosed branch points (counting those inside the loop).\n    const swap = (inside % 2) === 1;\n\n    // genus via Riemann–Hurwitz: g = (total_branch_points / 2) − 1 for a double cover of P¹\n    const g = totalBr/2 - 1;\n\n    // title labels\n    const t = SVG('text',{x:cx,y:cy-120-6,'text-anchor':'middle','font-size':13,fill:'var(--mute)'});\n    t.textContent = 'z-plane — two sheets glued along yellow cuts'; svg.appendChild(t);\n\n    // sheet indicator boxes\n    const aStr = SVG('text',{x:cx-250,y:cy+125,'font-size':12,fill:'var(--mute)'});\n    aStr.textContent = `branch points: ${totalBr}   inside loop: ${inside}`; svg.appendChild(aStr);\n    const bStr = SVG('text',{x:cx+250,y:cy+125,'text-anchor':'end','font-size':12,\n      fill: swap ? 'var(--pink)' : 'var(--green)'});\n    bStr.textContent = swap ? 'loop swaps sheets (σ)' : 'loop returns to same sheet (id)'; svg.appendChild(bStr);\n\n    out.textContent =\n      `total branch points (incl. ∞ if needed): ${totalBr}\\n` +\n      `inside loop: ${inside}   →   monodromy: ${swap ? 'sheet-swap' : 'identity'}\\n` +\n      `Riemann–Hurwitz gives g(X) = ${totalBr/2} − 1 = ${g}`;\n    out.style.color = 'var(--ink)';\n\n    // hook up drags\n    let dc=false, dr=false;\n    h.addEventListener('pointerdown', e => { dc=true; e.preventDefault(); });\n    rh.addEventListener('pointerdown', e => { dr=true; e.preventDefault(); });\n    svg.addEventListener('pointermove', e => {\n      if(!dc && !dr) return;\n      const R = svg.getBoundingClientRect();\n      // Clamped: a point dragged past the edge could not be picked up again.\n      const sx = Math.max(8, Math.min(752, (e.clientX-R.left)*(760/R.width)));\n      const sy = Math.max(8, Math.min(292, (e.clientY-R.top)*(300/R.height)));\n      if(dc){\n        loopC.x = (sx - cx)/scale;\n        loopC.y = -(sy - cy)/scale;\n      } else if(dr){\n        const dx = (sx - cx)/scale - loopC.x;\n        const dy = -(sy - cy)/scale - loopC.y;\n        loopC.r = Math.max(0.1, Math.hypot(dx,dy));\n      }\n      render();\n    });\n    window.addEventListener('pointerup', () => { dc=false; dr=false; });\n    window.addEventListener('pointercancel', () => { dc=false; dr=false; });\n  }\n\n  pick.addEventListener('change', () => {\n    lamWrap.style.display = pick.value==='legendre' ? '' : 'none';\n    render();\n  });\n  lamSl.addEventListener('input', () => {\n    lamVal.textContent = parseFloat(lamSl.value).toFixed(2);\n    render();\n  });\n  render();"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-branch"
+          "html": "<section id=\"branched\">\n<h2>3. A function with two values</h2>\n<p>For each $z\\ne0$ there are two numbers $w$ with $w^2=z$. If $z$ moves, we can move $w$ along with it without jumps. What happens if $z$ comes back?</p>\n<p>Here is a picture of all pairs $(z,w)$. Take two copies of the plane, the <strong>sheets</strong>, and cut both along the same line from $0$ to $\\infty$. On one sheet we write one square root, on the other sheet the opposite one. At the cut the values do not fit, but the upper edge of each cut fits to the lower edge of the other sheet. We glue them so. For example, at $z=-1$ the values are $i$ and $-i$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>For the hyperelliptic family $w^2 = P(z)$ with $\\deg P = d$, the number of branch points is $d$ (plus $\\infty$ if $d$ is odd). Riemann–Hurwitz will give genus $\\lfloor (d-1)/2\\rfloor$, so: $d=2$ gives a sphere, $d=3,4$ give a torus, $d=5,6$ give genus $2$, and so on. The Legendre form $w^2 = z(z-1)(z-\\lambda)$ is an elliptic curve for every $\\lambda\\in\\mathbb{C}\\smallsetminus\\{0,1\\}$; different $\\lambda$ give different complex structures, related by the $\\Gamma(2)$ action.</p>\n\n<h3>Monodromy, more seriously</h3>\n<p>The complement $\\mathbb{CP}^1\\smallsetminus B$ of the branch locus $B = \\{b_1,\\ldots,b_r\\}$ has fundamental group freely generated by small loops $\\gamma_1,\\ldots,\\gamma_r$ around the $b_i$, modulo the single relation $\\gamma_1\\cdots\\gamma_r = 1$. The unramified cover $X\\smallsetminus \\pi^{-1}(B)\\to \\mathbb{CP}^1\\smallsetminus B$ is classified by the <strong>monodromy representation</strong> $\\rho\\colon \\pi_1(\\mathbb{CP}^1\\smallsetminus B, *) \\to S_n$, where $n$ is the degree of the cover. For double covers $n=2$, so $\\rho$ lands in $S_2 = \\{1,\\sigma\\}$, and $\\rho(\\gamma_i) = \\sigma$ at each branch point. The relation $\\prod\\gamma_i = 1$ becomes $\\sigma^r = 1$, which forces $r$ to be even.</p>\n\n<p>For higher-degree covers the local contribution is the cycle structure of $\\rho(\\gamma_i)$. This is the same data as specifying the partition of $n$ given by the ramification indices over $b_i$ — exactly the numbers that feed into the Riemann–Hurwitz calculator in §4.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "svg-illustration",
+          "params": {
+            "widgetId": "w-rs-glue",
+            "svgId": "svg-rs-glue",
+            "viewBox": "0 0 760 250",
+            "title": "Two sheets with a cut",
+            "hint": "edges of the same colour are glued",
+            "svgInner": "<rect x=\"50\" y=\"20\" width=\"300\" height=\"210\" rx=\"4\" style=\"fill:var(--inset);stroke:var(--yellow);stroke-width:2\"/><path d=\"M200 125 L51 111 L51 139 Z\" style=\"fill:var(--panel);stroke:none\"/><path d=\"M200 125 L51 111\" style=\"stroke:var(--green);stroke-width:4;fill:none\"/><path d=\"M200 125 L51 139\" style=\"stroke:var(--pink);stroke-width:4;fill:none\"/><circle cx=\"200\" cy=\"125\" r=\"5\" style=\"fill:var(--mute)\"/><text x=\"214\" y=\"130\">0</text><text x=\"110\" y=\"101\" text-anchor=\"middle\" style=\"fill:var(--green);font-weight:700\">w = i</text><text x=\"110\" y=\"163\" text-anchor=\"middle\" style=\"fill:var(--pink);font-weight:700\">w = −i</text><text x=\"335\" y=\"46\" text-anchor=\"end\" style=\"fill:var(--yellow);font-weight:700\">first sheet</text><text x=\"268\" y=\"185\" text-anchor=\"middle\">at z = 1: w = 1</text><rect x=\"410\" y=\"20\" width=\"300\" height=\"210\" rx=\"4\" style=\"fill:var(--inset);stroke:var(--blue);stroke-width:2\"/><path d=\"M560 125 L411 111 L411 139 Z\" style=\"fill:var(--panel);stroke:none\"/><path d=\"M560 125 L411 111\" style=\"stroke:var(--pink);stroke-width:4;fill:none\"/><path d=\"M560 125 L411 139\" style=\"stroke:var(--green);stroke-width:4;fill:none\"/><circle cx=\"560\" cy=\"125\" r=\"5\" style=\"fill:var(--mute)\"/><text x=\"574\" y=\"130\">0</text><text x=\"470\" y=\"101\" text-anchor=\"middle\" style=\"fill:var(--pink);font-weight:700\">w = −i</text><text x=\"470\" y=\"163\" text-anchor=\"middle\" style=\"fill:var(--green);font-weight:700\">w = i</text><text x=\"695\" y=\"46\" text-anchor=\"end\" style=\"fill:var(--blue);font-weight:700\">second sheet</text><text x=\"628\" y=\"185\" text-anchor=\"middle\">at z = 1: w = −1</text>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>In the next figure we walk on this surface. The path is yellow on the first sheet and blue on the second one.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "riemann-planes",
+          "params": {
+            "widgetId": "w-branch",
+            "title": "Walk on two sheets",
+            "hint": "drag $z$ step by step; choose the equation",
+            "figure": "sheets",
+            "controls": "<div class=\"row\" id=\"sh-m\" role=\"group\" aria-label=\"Choose the equation\"><span class=\"small\">equation</span><button type=\"button\" data-v=\"a\">$w^2=z$</button><button type=\"button\" data-v=\"b\">$w^2=z^2-1$</button><button type=\"button\" data-v=\"c\">$w^2=z^3-z$</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>On the glued surface $w$ is a function with one value at each point. Near the point $(0,0)$ we cannot use $z$ as a coordinate, but we can use $w$. Then the projection to $z$ is $w\\mapsto w^2$. This is typical.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $f:X\\to Y$ be a holomorphic map that is not constant, and let $p\\in X$. There are charts at $p$ and $f(p)$, both with the value $0$ there, in which $f$ is $z\\mapsto z^e$ with a whole number $e\\ge1$.</div>\n<p><strong>Proof.</strong> In any charts with these values $f(z)=z^eg(z)$ with $g(0)\\ne0$. Near $0$ there is a holomorphic $h$ with $h^e=g$. We take $z\\,h(z)$ as the new coordinate. Its derivative at $0$ is $h(0)\\ne0$. $\\square$</p>\n<p>The number $e=e_p$ is the <strong>ramification index</strong> of $f$ at $p$. If $e_p\\gt1$, we call $p$ a <strong>ramification point</strong> and $f(p)$ a <strong>branch point</strong>. If $X$ is compact, then $Y$ is compact too, there are only finitely many of them, and the number</p>\n<p style=\"text-align:center\">$\\displaystyle n=\\sum_{p:\\,f(p)=y}e_p$</p>\n<p>is the same for all $y\\in Y$. It is the <strong>degree</strong> of $f$. So over each point that is not a branch point there are exactly $n$ points, and $X$ is a <strong>branched cover</strong> of $Y$ with $n$ sheets.</p>\n<h3>Curves with two sheets</h3>\n<p>Let $P$ be a polynomial of degree $d\\ge1$ with $d$ different roots. The pairs $(z,w)$ with $w^2=P(z)$ form a Riemann surface. We make it compact with points over $z=\\infty$. A large circle goes around all $d$ roots, so $w$ changes its sign $d$ times. If $d$ is even, there are two points over $\\infty$. If $d$ is odd, there is one, and $\\infty$ is a branch point too. So the number of branch points is always even.</p>\n<h3>Walks around the branch points</h3>\n<p>Let $f:X\\to\\mathbb P^1$ have $n$ sheets, and let $b_1,\\dots,b_r$ be the branch points. If we walk around $b_i$, the sheets are permuted. This gives a permutation $\\sigma_i\\in S_n$, and the lengths of its cycles are the ramification indices over $b_i$. A walk around all branch points can be contracted on the other side of the sphere, so for a suitable order $\\sigma_1\\cdots\\sigma_r=1$. $X$ is connected, so we can reach each sheet from each other one.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Riemann's existence theorem). Let $b_1,\\dots,b_r$ be points of $\\mathbb P^1$, and let $\\sigma_1,\\dots,\\sigma_r\\in S_n$ with $\\sigma_1\\cdots\\sigma_r=1$, such that the group that they generate moves each sheet to each other sheet. Then there is a compact Riemann surface with a map to $\\mathbb P^1$ that has these permutations and no other branch points. It is unique up to isomorphism.</div>\n<p>So we can build a surface from a few permutations.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -217,7 +180,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n</section>\n<!-- end section branched -->\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -226,86 +193,57 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"rh\">\n<h2>4. Riemann–Hurwitz and genus</h2>\n\n<p>Let $f\\colon X\\to Y$ be a non-constant holomorphic map of compact Riemann surfaces, of degree $n$. At each point $p\\in X$ there is a local form $z \\mapsto z^{e_p}$ in suitable coordinates; the integer $e_p\\ge 1$ is the <strong>ramification index</strong> at $p$. The set of $p$ with $e_p > 1$ is finite.</p>\n\n<div class=\"note\">\nThe Riemann–Hurwitz formula:\n$$ 2g_X - 2 \\;=\\; n\\,(2g_Y - 2) \\;+\\; \\sum_{p\\in X}(e_p - 1). $$\nEquivalently, $\\chi(X) = n\\,\\chi(Y) - \\sum(e_p - 1)$: each ramification eats one of the $n$ Euler-characteristic copies.\n</div>\n\n<p>Two sanity checks:</p>\n<ul>\n  <li><strong>Unramified cover.</strong> If $e_p \\equiv 1$, the ramification sum is $0$ and $\\chi(X) = n\\chi(Y)$. This is just the covering-space relation: an $n$-fold cover multiplies Euler characteristic by $n$.</li>\n  <li><strong>Double cover of $\\mathbb{CP}^1$.</strong> $n=2$, $g_Y=0$, each ramified point has $e_p=2$ contributing $1$. With $b$ branch points we get $2g_X - 2 = 2(-2) + b$, i.e. $g_X = b/2 - 1$. So $b$ must be even (and it is, by the topology of the cover).</li>\n</ul>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w-rh",
-            "title": "Riemann–Hurwitz calculator",
-            "hint": "enter degree, base genus, ramification indices",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"rh-n\">deg n</label> <input type=\"number\" id=\"rh-n\" value=\"2\" min=\"1\" max=\"20\" style=\"width:4em\"/>\n    <label for=\"rh-gy\">g(Y)</label>  <input type=\"number\" id=\"rh-gy\" value=\"0\" min=\"0\" max=\"20\" style=\"width:4em\"/>\n    <label for=\"rh-eps\">ramification indices (comma-sep)</label>\n    <input type=\"text\" id=\"rh-eps\" value=\"2,2,2,2\" style=\"flex:1;min-width:12em\"/>\n    <button id=\"rh-go\">compute</button>\n  </div>"
-              },
-              {
-                "kind": "readout",
-                "id": "out-rh"
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"small\" style=\"margin-top:.4rem;color:var(--mute)\">\n    Examples:\n    <button data-ex=\"hyper6\">hyperelliptic w²=deg-6 poly</button>\n    <button data-ex=\"cubic\">trigonal cover</button>\n    <button data-ex=\"ellcover\">bielliptic cover of torus</button>\n    <button data-ex=\"exotic\">weird mixed</button>\n  </div>"
-              }
-            ],
-            "bodyScript": "  const nEl = document.getElementById('rh-n');\n  const gyEl = document.getElementById('rh-gy');\n  const epsEl = document.getElementById('rh-eps');\n  const go = document.getElementById('rh-go');\n  const out = document.getElementById('out-rh');\n  const exBtns = document.querySelectorAll('#w-rh [data-ex]');\n  if(!out) return;\n\n  const examples = {\n    hyper6: {n:2, gy:0, eps:'2,2,2,2,2,2',\n      note:'six simple branch points → genus 2 hyperelliptic curve'},\n    cubic:  {n:3, gy:0, eps:'2,2,2,2,2,2',\n      note:'a degree-3 cover of P¹ with 6 simple (e=2) ramification points → genus 2 trigonal curve'},\n    ellcover:{n:2, gy:1, eps:'2,2',\n      note:'double cover of a torus branched at 2 points → genus 2 surface (this is how bielliptic curves arise; an *unramified* double cover of a torus would just be another torus)'},\n    exotic: {n:4, gy:1, eps:'3,3,2',\n      note:'exotic mixed ramification on a torus base'}\n  };\n\n  function compute(){\n    const n = parseInt(nEl.value,10);\n    const gy = parseInt(gyEl.value,10);\n    const raw = (epsEl.value||'').split(',').map(s=>s.trim()).filter(Boolean);\n    const eps = raw.map(s=>parseInt(s,10)).filter(x=>x>=1 && Number.isFinite(x));\n    const sum = eps.reduce((a,x)=>a+(x-1),0);\n    const chiY = 2 - 2*gy;\n    const chiX = n*chiY - sum;\n    const halfRam = sum/2;\n    const gx = 1 + n*(gy - 1) + halfRam;\n    let lines = [];\n    lines.push(`n = ${n}   g(Y) = ${gy}   ramification indices = [${eps.join(', ')||'—'}]`);\n    lines.push(`Σ (e_p − 1) = ${sum}`);\n    lines.push(`χ(X) = n·χ(Y) − Σ (e_p−1) = ${n}·${chiY} − ${sum} = ${chiX}`);\n    lines.push(`g(X) = 1 + n(g(Y)−1) + ½ Σ (e_p−1) = 1 + ${n}·${gy-1} + ${halfRam} = ${gx}`);\n    const issue = !Number.isInteger(gx) || gx < 0;\n    if(issue) lines.push('⚠ result not a non-negative integer — check that Σ(e_p−1) is even and ramification is consistent');\n    out.textContent = lines.join('\\n');\n    out.style.color = issue ? 'var(--pink)' : 'var(--green)';\n  }\n\n  go.addEventListener('click', compute);\n  [nEl,gyEl,epsEl].forEach(el => el.addEventListener('keydown', e => { if(e.key==='Enter') compute(); }));\n  for(const b of exBtns){\n    b.addEventListener('click', () => {\n      const ex = examples[b.dataset.ex];\n      nEl.value = ex.n; gyEl.value = ex.gy; epsEl.value = ex.eps;\n      compute();\n      out.textContent += `\\n\\nnote: ${ex.note}`;\n    });\n  }\n  compute();"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-rh"
+          "html": "<section id=\"rh\">\n<h2>4. How many holes?</h2>\n<p>A compact Riemann surface is a compact oriented surface. Such a surface is a sphere with $g$ handles, and $g$ is its <strong>genus</strong>. The sphere has $g=0$, the torus $g=1$. We cut the surface into triangles, or into other polygons, and count the corners $V$, the edges $E$ and the faces $F$. The <a href=\"./algebraic-topology.html#chi\">Euler characteristic</a> does not depend on the way we cut:</p>\n<p style=\"text-align:center\">$\\displaystyle \\chi=V-E+F=2-2g.$</p>\n<p>Even one polygon is enough, if we glue its sides in pairs.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>One of the key uses of Riemann–Hurwitz: given any compact Riemann surface $X$ of genus $g\\ge 1$, a non-constant meromorphic function $f\\in K(X)$ realises $X$ as a branched cover of $\\mathbb{CP}^1$, and the formula constrains the possible genera and degrees.</p>\n\n<h3>Genus as the universal topological invariant</h3>\n<p>For a compact oriented surface, the <strong>genus</strong> $g\\in\\mathbb{Z}_{\\ge 0}$ is literally the number of handles: $g=0$ is the sphere, $g=1$ the torus, $g=2$ the two-holed donut, and so on. It is a homeomorphism invariant, but on a Riemann surface it is also what every complex-analytic number is secretly counting. The standard dictionary:</p>\n<ul>\n  <li><strong>Euler characteristic</strong> $\\chi(X) = 2 - 2g$.</li>\n  <li><strong>Betti numbers</strong> $b_0 = b_2 = 1$, $b_1 = 2g$, so $H_1(X;\\mathbb{Z})\\cong \\mathbb{Z}^{2g}$.</li>\n  <li><strong>Fundamental group</strong> $\\pi_1(X) = \\langle a_1,b_1,\\ldots,a_g,b_g\\mid \\prod[a_i,b_i]=1\\rangle$.</li>\n  <li><strong>Holomorphic $1$-forms</strong> $\\dim_\\mathbb{C} H^0(X,\\Omega^1) = g$.</li>\n  <li><strong>Canonical divisor degree</strong> $\\deg K_X = 2g-2$.</li>\n</ul>\n<p>All of these are manifestly different-flavoured objects — two pieces of real homology, one complex-analytic dimension, one algebro-geometric degree — and yet all are rigidly determined by the single number $g$. That coincidence is <em>the</em> reason Riemann surfaces occupy a miraculous corner of mathematics: the topology is so restrictive that it pins down the rest.</p>\n\n<p>Riemann–Hurwitz is the first incarnation of this rigidity: once $g_Y$, the degree $n$, and the ramification profile are fixed, $g_X$ is forced. In §6 we will see Riemann–Roch, which is the same rigidity dressed up as an equation for $\\ell(D)$ in terms of $g$.</p>\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n<p>Riemann–Hurwitz reads a genus off a <em>map</em>. Here is the dual, purely combinatorial picture of the same invariant: every compact surface is a polygon with its edges glued in pairs — a <strong>gluing word</strong>. Glue the corners, count the vertex classes $V$, edges $E$ (one per letter) and the single face $F=1$; the Euler characteristic $\\chi = V - E + F$ then fixes the genus through $\\chi = 2 - 2g$ (orientable) or $\\chi = 2 - k$ (a connected sum of $k$ projective planes). Click an edge to flip its arrow and watch the surface jump — flipping a single edge of the torus word $aba^{-1}b^{-1}$ makes the pairing $aa$ instead of $a\\,a^{-1}$, and the torus becomes a Klein bottle.</p>\n"
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "fold-the-polygon",
+          "slug": "riemann-planes",
           "params": {
             "widgetId": "w-fold",
-            "svgId": "fold-svg",
-            "outputId": "fold-out",
-            "title": "Fold the polygon: glue the edges, read off the surface",
-            "hint": "each letter labels two edges that get glued; the arrow says which way. <strong>Click an edge</strong> to flip its arrow. The corner numbers are the vertex classes after gluing ($V$); the readout computes $\\chi = V - E + F$ and names the surface. Orientable iff every letter appears once forward and once backward.",
-            "svgTitle": "A polygon with directed, paired edges spelling a gluing word; clicking an edge flips its arrow and the readout reclassifies the resulting surface.",
-            "presets": [
-              {
-                "label": "torus  a b a⁻¹ b⁻¹",
-                "word": "a b a' b'"
-              },
-              {
-                "label": "sphere  a a⁻¹",
-                "word": "a a'"
-              },
-              {
-                "label": "ℝP²  a a",
-                "word": "a a"
-              },
-              {
-                "label": "Klein  a b a b⁻¹",
-                "word": "a b a b'"
-              },
-              {
-                "label": "genus 2  a b a⁻¹ b⁻¹ c d c⁻¹ d⁻¹",
-                "word": "a b a' b' c d c' d'"
-              }
-            ],
-            "initial": 0
+            "title": "Glue the sides",
+            "hint": "click a side to turn its arrow; choose the number of sides",
+            "figure": "polygon",
+            "controls": "<div class=\"row\" id=\"po-n\" role=\"group\" aria-label=\"Choose the number of sides\"><span class=\"small\">sides</span><button type=\"button\" data-v=\"4\">$4$</button><button type=\"button\" data-v=\"6\">$6$</button><button type=\"button\" data-v=\"8\">$8$</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-topology.html#pi1\">Fundamental group</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>Every compact oriented surface of genus $g\\ge1$ comes from a polygon with $4g$ sides whose corners all become one point. The sides are $2g$ closed paths. They generate the <a href=\"./algebraic-topology.html#pi1\">fundamental group</a>, and the polygon gives one relation:</p>\n<p style=\"text-align:center\">$\\displaystyle \\pi_1(X)=\\langle a_1,b_1,\\dots,a_g,b_g\\mid a_1b_1a_1^{-1}b_1^{-1}\\cdots a_gb_ga_g^{-1}b_g^{-1}=1\\rangle.$</p>\n<h3>The genus of a cover</h3>\n<p>Now let $f:X\\to\\mathbb P^1$ be a branched cover. In the next figure each line is a sheet, and at each of six places some sheets can meet. The figure does not check if there is a cover with these data. It only computes what the genus would be.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "riemann-planes",
+          "params": {
+            "widgetId": "w-rh",
+            "title": "Count the sheets",
+            "hint": "click a place to change how the sheets meet there; choose $n$",
+            "figure": "cover",
+            "controls": "<div class=\"row\" id=\"co-n\" role=\"group\" aria-label=\"Choose the number of sheets\"><span class=\"small\">$n$</span><button type=\"button\" data-v=\"2\">$2$</button><button type=\"button\" data-v=\"3\">$3$</button><button type=\"button\" data-v=\"4\">$4$</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem</strong> (Riemann and Hurwitz). Let $f:X\\to Y$ be a holomorphic map of degree $n\\ge1$ between compact Riemann surfaces. Then\n<p style=\"text-align:center\">$\\displaystyle 2g_X-2=n\\,(2g_Y-2)+\\sum_{p\\in X}(e_p-1).$</p></div>\n<p><strong>Proof.</strong> Cut $Y$ into triangles so that every branch point is a corner. The inverse images of the triangles cut $X$ into triangles. Over each open edge and over the inside of each triangle $f$ is a cover without branch points, so $X$ has $nE$ edges and $nF$ faces. Over a corner $y$ there are $n-\\sum(e_p-1)$ points instead of $n$, where we sum over the points $p$ over $y$. So $\\chi(X)=n\\,\\chi(Y)-\\sum_p(e_p-1)$. $\\square$</p>\n<p><strong>Example.</strong> For $w^2=P(z)$ with $b$ branch points we get $2g-2=-4+b$, so $g=\\frac b2-1$. If $P$ has the degree $3$ or $4$, the surface is a torus. For the degrees $5$ and $6$ the genus is $2$. In general $g$ is the largest whole number that is at most $\\frac{d-1}2$. So there are surfaces of every genus.</p>\n<p>The formula is necessary, but not sufficient. Take $n=4$, and let the sheets meet as $2+2$, $2+2$ and $3+1$ at three points. The sum is $6$, and the formula gives $g=0$. But there is no such cover. The permutations of the type $2+2$ form a group together with the identity, so the product of two of them is never a cycle of length $3$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -313,12 +251,20 @@
           "html": "<div class=\"quiz\" data-concept=\"genus-invariant\"></div>"
         },
         {
-          "type": "widget-script",
-          "ref": "w-fold"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n<!-- end section rh -->\n\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-topology.html#pi1\">Fundamental group</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -327,35 +273,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"uniform\">\n<h2>5. Uniformization</h2>\n\n<p>Every Riemann surface $X$ has a universal cover $\\widetilde X$, and $\\widetilde X$ inherits a Riemann-surface structure making $\\widetilde X \\to X$ holomorphic. The deepest theorem in the subject — the <strong>uniformization theorem</strong> of Koebe and Poincaré — identifies the list of possible $\\widetilde X$ up to biholomorphism.</p>\n\n<div class=\"note\">\nEvery simply connected Riemann surface is biholomorphic to exactly one of\n$$\\mathbb{CP}^1,\\quad \\mathbb{C},\\quad \\mathbb{H} = \\{\\tau\\in\\mathbb{C}:\\mathrm{Im}\\,\\tau > 0\\}.$$\nHence every Riemann surface $X$ is a quotient $\\widetilde X / \\Gamma$ where $\\Gamma = \\pi_1(X)$ acts freely and properly discontinuously by biholomorphisms of $\\widetilde X$.\n</div>\n\n<p>The three universal covers correspond to three geometric signatures:</p>\n<ul>\n  <li>$\\mathbb{CP}^1$ → spherical: genus $0$, positive curvature.</li>\n  <li>$\\mathbb{C}$ → Euclidean: genus $1$ tori $\\mathbb{C}/\\Lambda$, flat.</li>\n  <li>$\\mathbb{H}$ → hyperbolic: genus $\\ge 2$ and most non-compact surfaces, negative curvature.</li>\n</ul>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w-uniform",
-            "title": "The trichotomy",
-            "hint": "three worlds one list",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"cards\">\n    <div class=\"card\">\n      <div class=\"tag\">positive curvature · genus 0</div>\n      <h3>$\\mathbb{CP}^1$ only</h3>\n      <svg id=\"svg-un1\" viewBox=\"0 0 160 140\" width=\"160\" height=\"140\"><title>The trichotomy</title></svg>\n      <div class=\"small\">One point: only $\\mathbb{CP}^1$ itself covers $\\mathbb{CP}^1$. Automorphism group $\\mathrm{PGL}_2(\\mathbb{C})$.</div>\n    </div>\n    <div class=\"card\">\n      <div class=\"tag\">flat · genus 1</div>\n      <h3>$\\mathbb{C}/\\Lambda$</h3>\n      <svg id=\"svg-un2\" viewBox=\"0 0 160 140\" width=\"160\" height=\"140\"><title>The trichotomy</title></svg>\n      <div class=\"small\">Every torus. Moduli space $\\mathbb{H}/\\mathrm{SL}_2(\\mathbb{Z})$.</div>\n    </div>\n    <div class=\"card\">\n      <div class=\"tag\">negative curvature · g ≥ 2</div>\n      <h3>$\\mathbb{H}/\\Gamma$</h3>\n      <svg id=\"svg-un3\" viewBox=\"0 0 160 140\" width=\"160\" height=\"140\"><title>The trichotomy</title></svg>\n      <div class=\"small\">The \"most surfaces\" case. For genus $g\\ge 2$, Teichmüller dim $= 6g-6$.</div>\n    </div>\n  </div>"
-              },
-              {
-                "kind": "readout",
-                "id": "out-un"
-              }
-            ],
-            "bodyScript": "  // card 1: sphere\n  const s1 = document.getElementById('svg-un1');\n  if(s1){\n    s1.appendChild(SVG('circle',{cx:80,cy:70,r:50,fill:'var(--rs-disc)',stroke:'var(--pink)','stroke-width':1.5}));\n    s1.appendChild(SVG('ellipse',{cx:80,cy:70,rx:50,ry:15,fill:'none',stroke:'var(--line)','stroke-dasharray':'3 3'}));\n    s1.appendChild(SVG('ellipse',{cx:80,cy:70,rx:15,ry:50,fill:'none',stroke:'var(--line)','stroke-dasharray':'3 3'}));\n    const t = SVG('text',{x:80,y:135,'text-anchor':'middle','font-size':12,fill:'var(--pink)'});\n    t.textContent = 'S² · κ > 0'; s1.appendChild(t);\n  }\n  // card 2: torus as parallelogram\n  const s2 = document.getElementById('svg-un2');\n  if(s2){\n    // draggable small lattice\n    let w1 = {x:60,y:0}, w2 = {x:18,y:40};\n    const cx=45, cy=90;\n    const poly = SVG('path',{fill:'color-mix(in srgb, var(--yellow) 8%, transparent)',stroke:'var(--yellow)','stroke-width':1.4});\n    const w1dot = SVG('circle',{r:5,fill:'var(--yellow)',stroke:'#111',style:'cursor:grab'});\n    const w2dot = SVG('circle',{r:5,fill:'var(--blue)',stroke:'#111',style:'cursor:grab'});\n    s2.appendChild(poly); s2.appendChild(w1dot); s2.appendChild(w2dot);\n    const t = SVG('text',{x:80,y:135,'text-anchor':'middle','font-size':12,fill:'var(--yellow)'});\n    t.textContent = 'T² · κ = 0'; s2.appendChild(t);\n    function up(){\n      const p0={x:cx,y:cy};\n      const p1={x:cx+w1.x,y:cy-w1.y};\n      const p2={x:cx+w2.x,y:cy-w2.y};\n      const p12={x:p1.x+(p2.x-p0.x),y:p1.y+(p2.y-p0.y)};\n      poly.setAttribute('d',`M${p0.x} ${p0.y} L${p1.x} ${p1.y} L${p12.x} ${p12.y} L${p2.x} ${p2.y} Z`);\n      w1dot.setAttribute('cx',p1.x); w1dot.setAttribute('cy',p1.y);\n      w2dot.setAttribute('cx',p2.x); w2dot.setAttribute('cy',p2.y);\n    }\n    dragSurface(s2);\n    function bind(dot, which){\n      let dr=false;\n      dot.addEventListener('pointerdown', e => { dr=true; e.preventDefault(); });\n      s2.addEventListener('pointermove', e => {\n        if(!dr) return;\n        const r=s2.getBoundingClientRect();\n        const sx=(e.clientX-r.left)*(160/r.width);\n        const sy=(e.clientY-r.top)*(140/r.height);\n        const dx=sx-cx, dy=-(sy-cy);\n        const cap = 60;\n        const m=Math.hypot(dx,dy);\n        const nx = m>cap?dx/m*cap:dx;\n        const ny = m>cap?dy/m*cap:dy;\n        if(which===1){ w1={x:nx,y:ny}; } else { w2={x:nx,y:ny}; }\n        up();\n      });\n      window.addEventListener('pointerup',()=>dr=false);\n      window.addEventListener('pointercancel', ()=>dr=false);\n    }\n    bind(w1dot,1); bind(w2dot,2);\n    up();\n  }\n  // card 3: octagon in Poincaré disk\n  const s3 = document.getElementById('svg-un3');\n  if(s3){\n    const cx=80, cy=70, R=55;\n    s3.appendChild(SVG('circle',{cx,cy,r:R,fill:'var(--rs-disc)',stroke:'var(--violet)','stroke-width':1.5}));\n    // regular octagon at Euclidean scale for the hint\n    const n=8;\n    const pts=[];\n    for(let i=0;i<n;i++){\n      const a = Math.PI/n + i*2*Math.PI/n;\n      pts.push([cx+R*0.82*Math.cos(a), cy+R*0.82*Math.sin(a)]);\n    }\n    // color pairs of edges (a,b,a⁻¹,b⁻¹,c,d,c⁻¹,d⁻¹ pattern)\n    const pairColors = ['var(--green)','var(--pink)','var(--cyan)','var(--yellow)',\n                        'var(--green)','var(--pink)','var(--cyan)','var(--yellow)'];\n    for(let i=0;i<n;i++){\n      const a = pts[i], b = pts[(i+1)%n];\n      s3.appendChild(SVG('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],\n        stroke:pairColors[i],'stroke-width':1.8}));\n      const mid=[(a[0]+b[0])/2,(a[1]+b[1])/2];\n      const mdot = SVG('circle',{cx:mid[0],cy:mid[1],r:2.2,fill:pairColors[i]});\n      s3.appendChild(mdot);\n    }\n    const t = SVG('text',{x:80,y:135,'text-anchor':'middle','font-size':12,fill:'var(--violet)'});\n    t.textContent = 'H/Γ · κ < 0'; s3.appendChild(t);\n  }\n  const out = document.getElementById('out-un');\n  if(out){\n    out.textContent =\n      'Every Riemann surface is a quotient of exactly one of {CP¹, C, H}.\\n' +\n      'Compact case: genus 0 → CP¹; genus 1 → C/Λ; genus ≥2 → H/Γ with Γ a Fuchsian group.';\n  }"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-uniform"
+          "html": "<section id=\"uniform\">\n<h2>5. Three surfaces above all others</h2>\n<p>We saw the torus as $\\mathbb C/\\Lambda$. Then the corners of a parallelogram meet in one point, and their four angles together are $360^\\circ$. For genus $2$ we need a polygon with eight sides, and all eight corners meet in one point. In the Euclidean plane the angles of such a polygon have the sum $1080^\\circ$. This is too much. In the hyperbolic plane large polygons have small angles.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Some flavour of the hyperbolic case: a surface of genus $g\\ge 2$ has universal cover $\\mathbb{H}$, and the deck group $\\Gamma\\subset\\mathrm{PSL}_2(\\mathbb{R})$ is a <em>Fuchsian group</em>. The surface is tiled by a fundamental polygon (for genus $g$, a regular $4g$-gon with side identifications $a_1 b_1 a_1^{-1} b_1^{-1} \\cdots a_g b_g a_g^{-1} b_g^{-1}$); the card above shows the $4\\cdot 2 = 8$-gon for genus $2$. This is the hyperbolic-geometry face of the moduli space $\\mathcal{M}_g$.</p>\n\n<h3>The Gauss–Bonnet check</h3>\n<p>The trichotomy is enforced by a curvature integral. If $X$ carries a metric of constant curvature $\\kappa$ compatible with its complex structure, Gauss–Bonnet says $\\int_X \\kappa\\,dA = 2\\pi\\chi(X) = 2\\pi(2-2g)$. For $g=0$, the integral is positive and $\\kappa > 0$; for $g=1$ it vanishes and $\\kappa = 0$; for $g\\ge 2$ it is negative and $\\kappa < 0$. Uniformization is the statement that such a metric always exists and is unique in its conformal class, up to the obvious symmetries.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "riemann-planes",
+          "params": {
+            "widgetId": "w-uniform",
+            "title": "Make the corners fit",
+            "hint": "move $r$, the distance of the corners from the centre",
+            "figure": "disk",
+            "controls": "<div class=\"row\" id=\"di-g\" role=\"group\" aria-label=\"Choose the genus\"><span class=\"small\">genus</span><button type=\"button\" data-v=\"1\">$1$</button><button type=\"button\" data-v=\"2\">$2$</button><button type=\"button\" data-v=\"3\">$3$</button></div><div class=\"row\"><label for=\"di-r\">$r$</label><input id=\"di-r\" type=\"range\" min=\"30\" max=\"96\" step=\"1\" value=\"50\" aria-label=\"The distance r of the corners from the centre\"><span id=\"di-r-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>With the right polygon we can cover the whole disk with copies of it, without gaps. The surface is the disk modulo the group of the motions that move the copies to each other. The disk is isomorphic to the upper half plane $\\mathcal H=\\{\\tau\\in\\mathbb C:\\operatorname{Im}\\tau\\gt0\\}$.</p>\n<div class=\"ok\"><strong>Uniformization theorem</strong> (Koebe, Poincaré, 1907). Every simply connected Riemann surface is isomorphic to exactly one of these three: the sphere $\\mathbb P^1$, the plane $\\mathbb C$, the half plane $\\mathcal H$.</div>\n<p>Every Riemann surface $X$ has a <a href=\"./algebraic-topology.html#covers\">universal cover</a>, and this is a simply connected Riemann surface. So $X$ is one of the three modulo a group $\\Gamma\\cong\\pi_1(X)$ of automorphisms that acts without fixed points.</p>\n<table class=\"plain small\" style=\"max-width:480px\">\n<thead><tr><th>Cover</th><th>Surfaces</th><th>Compact ones</th><th>Curvature</th></tr></thead>\n<tbody>\n<tr><th>$\\mathbb P^1$</th><td>only $\\mathbb P^1$</td><td>$g=0$</td><td>$1$</td></tr>\n<tr><th>$\\mathbb C$</th><td>$\\mathbb C$, $\\ \\mathbb C\\setminus\\{0\\}$, and the tori</td><td>$g=1$</td><td>$0$</td></tr>\n<tr><th>$\\mathcal H$</th><td>all others</td><td>$g\\ge2$</td><td>$-1$</td></tr>\n</tbody></table>\n<p>The three covers have metrics of constant curvature $K$ that fit to the angles, and the groups $\\Gamma$ can be chosen to keep them. So every Riemann surface has such a metric. For a compact $X$ the <a href=\"./differential-geometry.html#gaussbonnet\">theorem of Gauss and Bonnet</a> says</p>\n<p style=\"text-align:center\">$\\displaystyle \\int_XK\\,dA=2\\pi\\,\\chi(X)=2\\pi(2-2g).$</p>\n<p>So the genus decides the sign of $K$. And if $K=-1$, the area is $4\\pi(g-1)$. It depends only on the genus.</p>\n<h3>How many surfaces of genus $g$ are there?</h3>\n<p>For $g=0$ there is only one compact surface up to isomorphism. For $g=1$ the tori depend on one complex number. For $g\\ge2$ Riemann found that one needs $3g-3$ <a href=\"./complex-analysis.html#complex-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"complex-numbers\" data-blurb=\"Arithmetic on $\\mathbb{C} = \\mathbb{R}^2$ with multiplication; polar form $z = re^{i\\theta}$ and the one-point compactification to the Riemann sphere $\\hat{\\mathbb{C}}$ via stereographic projection.\">complex numbers</a>. We can check this for $g=2$, where every surface is given by $w^2=P(z)$ with six branch points. A <a href=\"./complex-analysis.html#mobius-transformations\">Möbius transformation</a> moves three of them to $0,1,\\infty$, so $6-3=3$ numbers are left.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -372,7 +317,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n</section>\n<!-- end section uniform -->\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -381,31 +330,66 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"divisors\">\n<h2>6. Divisors and a peek at Riemann–Roch</h2>\n\n<p>A <strong>divisor</strong> on a Riemann surface $X$ is a formal $\\mathbb{Z}$-linear sum $D = \\sum_{P\\in X} n_P \\cdot P$ with $n_P = 0$ for all but finitely many $P$. The <em>degree</em> of $D$ is $\\deg D = \\sum n_P\\in\\mathbb{Z}$. Divisors form the free abelian group $\\mathrm{Div}(X)$; the subgroup of <strong>principal</strong> divisors $(f) = \\sum \\mathrm{ord}_P(f)\\cdot P$ of meromorphic functions sits inside the kernel of the degree map (on a compact $X$ every $(f)$ has degree $0$) — but the inclusion is in general strict. Quotienting by principals gives the <em>divisor class group</em> (Picard group) $\\mathrm{Pic}(X) = \\mathrm{Div}(X)/\\mathrm{princ}$, and the further quotient $\\mathrm{Pic}^0(X) = \\ker(\\deg)/\\mathrm{princ}$ — the degree-zero classes mod principal — is the nontrivial Jacobian, not a point.</p>\n\n<p>Divisors are the algebraic bookkeeping for \"orders of zero and pole\" and show up everywhere: every line bundle $\\mathcal{L}$ on $X$ is $\\mathcal{O}(D)$ for some divisor $D$, and the degree of the line bundle equals $\\deg D$.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w-div",
-            "title": "Which divisors come from functions?",
-            "hint": "tap the torus to add zeros and poles; which patterns can a function have?",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\"><span class=\"small\">tap adds</span>\n    <button id=\"div-plus\" type=\"button\" class=\"active\" aria-pressed=\"true\">+1 (green)</button><button id=\"div-minus\" type=\"button\" aria-pressed=\"false\">−1 (pink)</button>\n    <button id=\"div-clear\" type=\"button\">clear</button></div>\n  <div style=\"display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start\">\n    <svg id=\"svg-div\" viewBox=\"0 0 350 350\" width=\"350\" height=\"350\" style=\"flex:0 1 350px\"><title>The torus C/Λ as a square with opposite sides glued; points of the divisor sit on an 8 by 8 grid</title></svg>\n    <div style=\"flex:1 1 280px\"><div id=\"div-teach\"></div><div class=\"readout\" id=\"out-div\" aria-live=\"polite\"></div></div>\n  </div>"
-              }
-            ],
-            "bodyScript": "  const svg = $('#svg-div'), out = $('#out-div'), plus = $('#div-plus'), minus = $('#div-minus'), clearBtn = $('#div-clear');\n  if(!svg) return;\n  // E = C/Λ with Λ = Z + Zi. Points of D lie on the 8-torsion grid, so sums in the group law are exact.\n  const N = 8, M = 25, U = 300/N, at = (i,j) => [M + i*U, M + 300 - j*U], key = (i,j) => i + ',' + j;\n  let D = new Map(), step = 1, cur = null;\n  const list = () => [...D].map(([k,n])=>{ const [i,j] = k.split(',').map(Number); return {i,j,n}; });\n  // Genus 1: ℓ(D) is deg D when that is positive, 0 when negative; in degree 0 it is 1 exactly when D is\n  // principal, and by Abel that means the points add up to 0 in the group.\n  function facts(){\n    const p = list(), m = v => ((v % N) + N) % N;\n    const deg = p.reduce((s,q)=>s + q.n, 0), si = m(p.reduce((s,q)=>s + q.n*q.i, 0)), sj = m(p.reduce((s,q)=>s + q.n*q.j, 0));\n    const principal = deg === 0 && si === 0 && sj === 0;\n    return { p, deg, si, sj, principal, ell: deg > 0 ? deg : deg < 0 ? 0 : principal ? 1 : 0 };\n  }\n  const layer = SVG('g',{'pointer-events':'none'});\n  svg.appendChild(SVG('rect',{x:M,y:M,width:300,height:300,fill:'var(--inset)',stroke:'var(--violet)','stroke-width':1.8}));\n  for(let i = 0; i <= N; i++) for(let j = 0; j <= N; j++){ const [x,y] = at(i,j); svg.appendChild(SVG('circle',{cx:x,cy:y,r:1.8,fill:'var(--mute)'})); }\n  for(const y of [M,M+300]) svg.appendChild(SVG('path',{d:'M'+(M+168)+' '+(y-5)+'l7 5l-7 5',fill:'none',stroke:'var(--violet)','stroke-width':1.8}));\n  for(const x of [M,M+300]) for(const q of [0,6]) svg.appendChild(SVG('path',{d:'M'+(x-5)+' '+(M+134+q)+'l5 -7l5 7',fill:'none',stroke:'var(--violet)','stroke-width':1.8}));\n  svg.appendChild(layer);\n  // A point on the glued edge is drawn at each of its copies.\n  function copies(i,j,fn){ for(const a of i === 0 ? [0,N] : [i]) for(const b of j === 0 ? [0,N] : [j]) fn(...at(a,b)); }\n  function draw(){\n    layer.innerHTML = '';\n    const f = facts();\n    copies(0,0,(x,y)=>{ if(!D.has('0,0')) layer.appendChild(SVG('circle',{cx:x,cy:y,r:5,fill:'none',stroke:'var(--ink)','stroke-width':1.6})); });\n    for(const q of f.p) copies(q.i,q.j,(x,y)=>{\n      layer.appendChild(SVG('circle',{cx:x,cy:y,r:13,fill:q.n > 0 ? 'var(--green)' : 'var(--pink)',stroke:'var(--panel)','stroke-width':1.5}));\n      const t = SVG('text',{x,y:y+5,'text-anchor':'middle','font-size':13,'font-weight':700,fill:'var(--on-accent)'});\n      t.textContent = (q.n > 0 ? '+' : '−') + Math.abs(q.n); layer.appendChild(t);\n    });\n    if(f.p.length && f.deg === 0) copies(f.si,f.sj,(x,y)=>layer.appendChild(SVG('rect',{x:x-17,y:y-17,width:34,height:34,rx:4,fill:'none',stroke:'var(--yellow)','stroke-width':3})));\n    if(cur) copies(cur[0],cur[1],(x,y)=>layer.appendChild(SVG('circle',{cx:x,cy:y,r:18,fill:'none',stroke:'var(--ink)','stroke-width':1.6,'stroke-dasharray':'3 3'})));\n    setMathHTML(out, '$\\\\deg D=' + f.deg + '$, $\\\\ell(D)=' + f.ell + '$' + (!f.p.length ? '<br>$D=0$; the ring marks $0\\\\in E$, one point drawn at all four corners' :\n      f.deg !== 0 ? '' : '<br>yellow square: where the points add up to in $E$' + (f.principal ? '; it is at $0$, so $D=(f)$' : '; not $0$, so $D$ is not principal')));\n  }\n  const frac = v => v === 0 ? '0' : v % 4 === 0 ? '1/2' : v % 2 === 0 ? v/2 + '/4' : v + '/8';\n  function why(f){ return f.deg !== 0 ? 'the degree is $' + f.deg + '$, not $0$.' : 'the points add up to $(' + frac(f.si) + ',\\\\ ' + frac(f.sj) + ')$, not to $0$.'; }\n  const poles = f => f.p.filter(q=>q.n < 0).reduce((s,q)=>s - q.n, 0);\n  const goals = MVTeach.targets('#div-teach', {\n    state: facts,\n    targets: [\n      { goal:'Find $D$ with $\\\\ell(D)=2$: two independent functions.', check:f=>f.ell === 2 ? true : '$\\\\ell(D)=' + f.ell + '$.',\n        hint:'Allow poles: $+n$ at $P$ lets $f$ have a pole of order up to $n$ there.', why:'Degree 2 always gives $\\\\ell(D)=2$. For $D=2\\\\cdot O$ the extra function is $\\\\wp$.' },\n      { goal:'Find $D$ of degree $0$ with $\\\\ell(D)=0$.', check:f=>f.deg !== 0 ? 'the degree is $' + f.deg + '$.' : f.ell === 0 ? true : '$\\\\ell(D)=1$: $D$ is principal.',\n        hint:'One $+1$ and one $-1$ will do.', why:'Degree $0$ is not enough: this $D$ is not the divisor of any function.' },\n      { goal:'Find a divisor $D\\\\neq 0$ that <em>is</em> the divisor of a function.', check:f=>!f.p.length ? '$D=0$.' : f.principal ? true : why(f),\n        hint:'Match the zeros and poles so that the yellow square lands on $0$.', why:'Abel: zeros minus poles must balance in number and add up to $0$ in $E$. Nothing else is needed.' },\n      { goal:'Find a function whose only pole is one simple pole.', impossible:true,\n        check:f=>poles(f) !== 1 ? 'the poles count $' + poles(f) + '$, not $1$.' : f.principal ? true : why(f),\n        why:'One pole $P$ needs one zero $Q$, and $Q-P=0$ in $E$ forces $Q=P$, where they cancel.' }\n    ],\n    onSelect: () => draw()\n  });\n  function tap(i,j){\n    const k = key(i % N, j % N), n = (D.get(k) || 0) + step;\n    if(n) D.set(k,n); else D.delete(k);\n    goals.update(); draw();\n  }\n  svg.style.cursor = 'pointer';\n  svg.addEventListener('click', e=>{\n    const p = new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());\n    const i = Math.round((p.x - M)/U), j = Math.round((M + 300 - p.y)/U);\n    if(i < 0 || j < 0 || i > N || j > N) return;\n    cur = null; tap(i,j);\n  });\n  // keyboard: arrows move a cursor, Enter or space taps there\n  svg.setAttribute('tabindex',0); svg.setAttribute('role','application'); svg.setAttribute('aria-label','grid of points on the torus; arrow keys move, Enter adds');\n  svg.addEventListener('keydown', e=>{\n    const m = {ArrowLeft:[N-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,N-1]}[e.key];\n    if(m){ e.preventDefault(); cur = cur ? [(cur[0]+m[0]) % N,(cur[1]+m[1]) % N] : [0,0]; draw(); }\n    else if((e.key === 'Enter' || e.key === ' ') && cur){ e.preventDefault(); tap(...cur); }\n  });\n  function mode(s){ step = s; plus.classList.toggle('active',s > 0); minus.classList.toggle('active',s < 0); plus.setAttribute('aria-pressed',String(s > 0)); minus.setAttribute('aria-pressed',String(s < 0)); }\n  plus.addEventListener('click',()=>mode(1)); minus.addEventListener('click',()=>mode(-1));\n  clearBtn.addEventListener('click',()=>{ D = new Map(); goals.update(); draw(); });\n  draw();"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-div"
+          "html": "<section id=\"divisors\">\n<h2>6. Zeros and poles</h2>\n<p>On a compact surface a meromorphic function $f\\ne0$ is determined, up to a constant factor, by its zeros and poles: the quotient of two such functions has no poles, so it is constant. Which zeros and poles can we prescribe?</p>\n<div class=\"ok\"><strong>Definition.</strong> A <strong>divisor</strong> on a compact Riemann surface $X$ is a finite sum $D=\\sum n_P\\,P$ of points with whole coefficients. Its <strong>degree</strong> is $\\deg D=\\sum n_P$. The divisor $(f)$ of a meromorphic function $f\\ne0$ has the coefficient $n$ at a zero of order $n$, and $-n$ at a pole of order $n$.</div>\n<p>The degree of $(f)$ is $0$. For a constant this is clear. Otherwise $f$ is a map to $\\mathbb P^1$. It takes each value $n$ times, if we count with the ramification indices, where $n$ is the degree of the map. So it has as many zeros as poles.</p>\n<p>On the sphere this is the only condition: $\\prod(z-a_i)^{n_i}$ has the zeros and poles that we want. Now look at the torus.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The central result relating divisors to complex analysis is:</p>\n\n<div class=\"note\">\n<strong>Riemann–Roch.</strong> Let $X$ be a compact Riemann surface of genus $g$, $K$ a canonical divisor (i.e. the divisor of any meromorphic $1$-form), and $D$ any divisor on $X$. Then\n$$ \\ell(D) - \\ell(K - D) \\;=\\; \\deg D - g + 1, $$\nwhere $\\ell(D) = \\dim_\\mathbb{C} H^0(X, \\mathcal{O}(D))$ is the dimension of the space of meromorphic functions $f$ with $(f) + D \\ge 0$.\n</div>\n\n<p>Two quick consequences, just to feel it:</p>\n<ul>\n  <li><strong>Genus $0$.</strong> On $\\mathbb{CP}^1$, $g=0$ and $K = -2\\cdot \\infty$. For $D = n\\cdot \\infty$ we get $\\ell(D) = n+1$: polynomials of degree $\\le n$.</li>\n  <li><strong>Genus $1$.</strong> On an elliptic curve, $\\deg K = 2g-2 = 0$ and in fact $K \\sim 0$. For $\\deg D > 0$, $\\ell(K-D)=0$ and $\\ell(D) = \\deg D$: this is where the theory of elliptic functions with prescribed poles lives.</li>\n</ul>\n\n<p>The qualitative content: $\\ell(D) \\ge \\deg D - g + 1$ always, with equality when $\\deg D$ is large enough. The correction term $\\ell(K-D)$ is what makes the theorem powerful — it encodes exactly how the first-order count fails, and the answer is that it fails by sections of the canonical bundle twisted by $-D$.</p>\n\n<h3>A worked example on a genus-$1$ surface</h3>\n<p>Fix an elliptic curve $E = \\mathbb{C}/\\Lambda$ with origin $O$ (the identity of the group law). On $E$ we have $g=1$, $K \\sim 0$, and Abel's theorem identifies $\\mathrm{Pic}^0(E)$ with $E$ itself. Consider divisors of the form $D_n = n\\cdot O$ for $n\\ge 1$.</p>\n<table class=\"plain\">\n<thead><tr><th>$D$</th><th>$\\deg D$</th><th>$\\ell(D)$</th><th>basis of $L(D)$</th></tr></thead>\n<tbody>\n<tr><td>$0$</td><td>$0$</td><td>$1$</td><td>$\\{1\\}$</td></tr>\n<tr><td>$O$</td><td>$1$</td><td>$1$</td><td>$\\{1\\}$ — no nonconstant function with a single simple pole</td></tr>\n<tr><td>$2\\cdot O$</td><td>$2$</td><td>$2$</td><td>$\\{1, \\wp\\}$ — the Weierstrass $\\wp$</td></tr>\n<tr><td>$3\\cdot O$</td><td>$3$</td><td>$3$</td><td>$\\{1, \\wp, \\wp'\\}$</td></tr>\n<tr><td>$n\\cdot O\\;(n\\ge 1)$</td><td>$n$</td><td>$n$</td><td>polynomials of degree $\\le n$ in $\\wp,\\wp'$ with poles only at $O$</td></tr>\n</tbody>\n</table>\n<p>Row 2 is the tell-tale feature of non-zero genus: even though $\\deg D = 1 > 0 = g - 1$, you do <em>not</em> get a section with a simple pole at a single prescribed point (such a function would be a biholomorphism $E\\to\\mathbb{CP}^1$). The Riemann–Roch formula records this as the case where $\\ell(K-D) = \\ell(-O)$ jumps — except $\\ell(-O) = 0$, and the correction is hidden in the subtler statement that the degree-$0$ divisor $P - O$ is principal iff $P = O$ (Abel's theorem). Equivalently, no meromorphic function on $E$ has divisor $1\\cdot O - 1\\cdot P$ for $P\\ne O$, so there is no nonconstant function with a single simple pole at $O$. For genus $0$ the analogous phenomenon doesn't happen: $L(1\\cdot\\infty) = \\langle 1, z\\rangle$ — the function $z$ has divisor $1\\cdot 0 - 1\\cdot \\infty$, so it lies in $L(1\\cdot\\infty)$ — and $\\ell(1\\cdot\\infty) = 2$.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "riemann-planes",
+          "params": {
+            "widgetId": "w-div",
+            "title": "Zeros and poles on a torus",
+            "hint": "drag the zeros $A$, $B$ and the poles $P$, $Q$",
+            "figure": "torus",
+            "controls": "<div class=\"row\" id=\"to-n\" role=\"group\" aria-label=\"Choose the number of zeros and poles\"><span class=\"small\">zeros and poles</span><button type=\"button\" data-v=\"1\">one of each</button><button type=\"button\" data-v=\"2\">two of each</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem</strong> (Abel, for the torus). A divisor $\\sum n_P\\,P$ on $\\mathbb C/\\Lambda$ is the divisor of a function if and only if $\\sum n_P=0$ and the sum $\\sum n_P\\,P$, computed with the addition of $\\mathbb C/\\Lambda$, is $0$.</div>\n<p>For example, the Weierstrass function $\\wp$ has a double pole at $0$ and two zeros $A$ and $-A$.</p>\n<h3>Counting functions</h3>\n<p>We now fix a limit for the poles and count. For a divisor $D$ let $L(D)$ be the vector space of the functions $f$ for which all coefficients of $(f)+D$ are at least $0$, together with $f=0$. If $D=3P$, these are the functions with at most a triple pole at $P$ and no other poles. Let $\\ell(D)$ be the dimension of $L(D)$. It is finite. If $\\deg D\\lt0$, then $\\ell(D)=0$, because $(f)$ has the degree $0$.</p>\n<p>We also need differentials. A <strong>meromorphic $1$-form</strong> $\\omega$ is given in each chart by $h(z)\\,dz$ with a meromorphic function $h$, and the pieces fit by the rule $dw=\\frac{dw}{dz}\\,dz$. Its divisor is given by the zeros and poles of $h$. A divisor $K$ of a $1$-form $\\omega\\ne0$ is called a <strong>canonical divisor</strong>. On the sphere $\\omega=dz$ has no zeros and poles in $\\mathbb C$. With $w=\\frac1z$ we have $dz=-\\frac{dw}{w^2}$, so $K=-2\\,\\infty$. On the torus $dz$ has no zeros and poles at all, so $K=0$.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Riemann and Roch). Let $X$ be a compact Riemann surface of genus $g$, $K$ a canonical divisor, and $D$ any divisor. Then\n<p style=\"text-align:center\">$\\displaystyle \\ell(D)-\\ell(K-D)=\\deg D+1-g.$</p></div>\n<p>We do not prove it here. The page on <a href=\"./sheaf-cohomology.html#serre\">sheaf cohomology</a> explains where the two terms on the left come from. Here is what it gives:</p>\n<ul>\n<li>$D=0$: the only functions without poles are the constants, so $\\ell(0)=1$ and $\\ell(K)=g$. If we divide a holomorphic $1$-form by $\\omega$, we get a function in $L(K)$. So the space of <strong>holomorphic $1$-forms</strong> has the dimension $g$.</li>\n<li>$D=K$: $g-1=\\deg K+1-g$, so $\\deg K=2g-2$.</li>\n<li>If $\\deg D\\ge2g-1$, then $\\deg(K-D)\\lt0$ and $\\ell(D)=\\deg D+1-g$.</li>\n<li>If $g=0$ and $D=P$ is one point, then $\\ell(P)=2$. So there is a function with a single simple pole. It is a map to $\\mathbb P^1$ of degree $1$, that is, an isomorphism. Every compact surface of genus $0$ is isomorphic to the sphere.</li>\n</ul>\n<h3>One pole</h3>\n<p>Fix a point $P$. Which orders can the pole of a function have, if it has no pole outside $P$? If $f$ and $h$ have poles of the orders $a$ and $b$, then $fh$ has a pole of the order $a+b$. In the figure a green cell $n$ means that the order $n$ occurs. The cells with a dashed frame are fixed.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "riemann-planes",
+          "params": {
+            "widgetId": "w-gaps",
+            "title": "Which orders occur?",
+            "hint": "click a cell; choose the genus",
+            "figure": "gaps",
+            "controls": "<div class=\"row\" id=\"ga-g\" role=\"group\" aria-label=\"Choose the genus\"><span class=\"small\">genus</span><button type=\"button\" data-v=\"1\">$1$</button><button type=\"button\" data-v=\"2\">$2$</button><button type=\"button\" data-v=\"3\">$3$</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem</strong> (Weierstrass). On a compact Riemann surface of genus $g\\ge1$, for each point $P$ exactly $g$ numbers $n\\ge1$ are not the order of the only pole of a function at $P$. They all lie between $1$ and $2g-1$.</div>\n<p><strong>Proof.</strong> The order $n$ occurs exactly if $\\ell(nP)=\\ell((n-1)P)+1$, and otherwise the two numbers are equal. We have $\\ell(0)=1$ and $\\ell((2g-1)P)=g$. So among the $2g-1$ steps from $0$ to $2g-1$ exactly $g-1$ increase the dimension, and $g$ do not. After that $\\ell(nP)=n+1-g$, and every step increases it. $\\square$</p>\n<p>On a torus only the order $1$ is missing. The functions $1,\\wp,\\wp',\\wp^2,\\dots$ have poles of the orders $0,2,3,4,\\dots$ at $0$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "riemann-roch",
+          "html": "<div class=\"quiz\" data-concept=\"riemann-roch\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -421,16 +405,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n\n"
-        },
-        {
-          "type": "quiz",
-          "concept": "riemann-roch",
-          "html": "<div class=\"quiz\" data-concept=\"riemann-roch\"></div>"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n<!-- end section divisors -->\n\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -439,7 +418,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"outro\">\n<h2>7. Connections</h2>\n\n<p>Riemann surfaces glue together the rest of the mathematics in the notebook.</p>\n\n<h3>Differential forms and holomorphic $1$-forms</h3>\n<p>The sheaf $\\Omega^1_X$ of holomorphic $1$-forms on a compact Riemann surface $X$ of genus $g$ has $H^0(X,\\Omega^1) = g$-dimensional. This is the Hodge / de Rham content: the canonical line bundle $K_X = \\Omega^1_X$ has degree $2g-2$, and its global sections give Abel–Jacobi maps and the period lattice.</p>\n\n<h3>Sheaf cohomology and Serre duality</h3>\n<p>Riemann–Roch is the Euler-characteristic identity $\\chi(\\mathcal{O}(D)) = \\deg D - g + 1$ together with <strong>Serre duality</strong> $H^1(X,\\mathcal{O}(D))^* \\cong H^0(X,\\Omega^1(-D))$. The whole machinery of sheaf cohomology is forced onto you by trying to make the counting work.</p>\n\n<h3>Elliptic curves and modular forms</h3>\n<p>A compact Riemann surface of genus $1$ with a chosen base point is precisely an <em>elliptic curve</em>. The moduli space $\\mathcal{M}_{1,1} = \\mathbb{H}/\\mathrm{SL}_2(\\mathbb{Z})$ of such objects is the home of modular forms; meromorphic sections of powers of the Hodge bundle over $\\mathcal{M}_{1,1}$ <em>are</em> modular forms.</p>\n\n<h3>Algebraic geometry and schemes</h3>\n<p>Every compact Riemann surface is the complex points of a unique smooth projective algebraic curve over $\\mathbb{C}$, and this equivalence is functorial: the category of compact Riemann surfaces with non-constant holomorphic maps is equivalent to the category of smooth projective curves with non-constant morphisms. Push further: arbitrary Riemann surfaces correspond to smooth $1$-dimensional complex-analytic spaces, and the right setting to generalise over arbitrary base is the theory of arithmetic surfaces and the étale site.</p>\n\n<h3>Topology</h3>\n<p>The underlying topology — genus, the fundamental group $\\pi_1 = \\langle a_1,b_1,\\ldots,a_g,b_g \\mid \\prod [a_i,b_i]\\rangle$, the mapping class group — controls everything non-analytic. Teichmüller theory lifts the moduli space $\\mathcal{M}_g$ to a contractible space $\\mathcal{T}_g\\cong\\mathbb{R}^{6g-6}$ on which the mapping class group acts.</p>\n\n<h3>Where to next</h3>\n<p>A reasonable next step is to pin down any one of these faces with more care:</p>\n<ul>\n  <li><strong>Analytic</strong>: work through Forster's <em>Lectures on Riemann surfaces</em>, or Donaldson's treatment — the sheaf-theoretic proof of Riemann–Roch, Abel–Jacobi, and the Jacobian.</li>\n  <li><strong>Algebraic</strong>: Hartshorne IV, or Vakil's chapter on curves — the same theorems in the language of schemes, degenerations, and moduli.</li>\n  <li><strong>Hyperbolic</strong>: Farb–Margalit, <em>Primer on mapping class groups</em>, to see how Teichmüller space, Dehn twists, and the curve complex encode the topology of $\\mathcal{M}_g$.</li>\n</ul>\n<p>None of the three perspectives makes the others obsolete. You need the whole triangle to do real work.</p>\n\n<div class=\"ok\">\nThe slogan to take away: <em>a compact Riemann surface is a single object with three faces</em> — a complex manifold, an algebraic curve, and a hyperbolic (or Euclidean, or spherical) geometry — and the subject consists of theorems that let you translate freely between those faces.\n</div>\n\n<p class=\"small\">Next doors in the notebook: elliptic curves (for the genus-$1$ story), sheaf cohomology (for the machinery behind Riemann–Roch), and algebraic geometry / schemes (for the arithmetic generalisation).</p>\n</section>\n<!-- end section outro -->\n"
+          "html": "<section id=\"outro\">\n<h2>7. Where to go next</h2>\n<p>A compact Riemann surface has three faces. It is a complex manifold. It is a quotient of the sphere, the plane or the half plane by a group of motions. And it is an algebraic curve.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Every compact Riemann surface is isomorphic to a smooth projective algebraic curve over $\\mathbb C$. The holomorphic maps between two such curves are exactly the algebraic ones.</div>\n<p>The hard part is to find enough meromorphic functions, and this is what the theorem of Riemann and Roch gives us.</p>\n<ul>\n<li><strong>Curves.</strong> The page on <a href=\"./algebraic-curves-higher-genus.html\">curves of higher genus</a> uses divisors to put curves into projective space.</li>\n<li><strong>Cohomology.</strong> In <a href=\"./sheaf-cohomology.html#serre\">sheaf cohomology</a>, $\\ell(D)$ and $\\ell(K-D)$ are the dimensions of $H^0$ and $H^1$ of one sheaf.</li>\n<li><strong>Genus $1$.</strong> <a href=\"./elliptic-curves.html\">Elliptic curves</a> are tori, and <a href=\"./modular-forms.html\">modular forms</a> are functions of their lattices.</li>\n<li><strong>All surfaces together.</strong> The page on <a href=\"./teichmueller-theory.html\">Teichmüller theory</a> studies the space of all Riemann surfaces of a genus.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }
