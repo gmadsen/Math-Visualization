@@ -6,10 +6,10 @@ When something ships, delete its bullet here. Don't keep a "Shipped recently" lo
 
 ## Next (set 2026-12-14)
 
-Two pieces of work. They are not independent: a page's figures move onto the chosen libraries when the page is reworked (§ "Web app", Stack), so a rework that draws plots waits until its library ships with the site. JSXGraph does, with the first figure module (`w-mvt` on `real-analysis`, `widgets/README.md` § "Figure modules"); Observable Plot, D3 and Three.js are still vendored only for the comparison in `lab/`. The checks already see what the libraries draw: HTML labels over a figure, text on a 2D canvas, and what a WebGL canvas paints under a label (text drawn inside a WebGL scene stays unreadable to any check; W6 rules it out).
+Two pieces of work. They are not independent: a page's figures move onto the chosen libraries when the page is reworked (§ "Web app", Stack), so a rework that draws plots waits until its library ships with the site. JSXGraph does, with the first figure module (`w-mvt` on `real-analysis`, `widgets/README.md` § "Figure modules"), and so do Observable Plot and D3 (`w-existence` on `probabilistic-method`); Three.js is still vendored only for the comparison in `lab/`. The checks already see what the libraries draw: HTML labels over a figure, text on a 2D canvas, and what a WebGL canvas paints under a label (text drawn inside a WebGL scene stays unreadable to any check; W6 rules it out).
 
 1. **The app stack.** Move the site onto the stack decided in § "Web app". The owner judged the first figure module (`w-mvt` on `real-analysis`, on JSXGraph) and accepted it on 2026-12-15: it is the model for function plots (the reader is asked to find something, and what is found is marked only then; a press anywhere on the plot moves the point). The next figures to move are named to the owner first.
-2. **The content rework.** Section by section, by concept: § "Design-language program", item 2. Pages whose figures are discrete (sets, arrows, diagrams, built on `MVTeach` / `MVFinSets` as `category-theory` is) do not wait on the stack, only on the owner's go (item 2 there). Pages built on plots, which is most of analysis and probability and most of the "worst pages" list, follow the model of `w-mvt`; statistical plots wait for Observable Plot and D3 to ship.
+2. **The content rework.** Section by section, by concept: § "Design-language program", item 2. Pages whose figures are discrete (sets, arrows, diagrams, built on `MVTeach` / `MVFinSets` as `category-theory` is) do not wait on the stack, only on the owner's go (item 2 there). Pages built on plots, which is most of analysis and probability and most of the "worst pages" list, follow the model of `w-mvt`, and statistical plots that of `w-existence` on `probabilistic-method`.
 
 The reader-facing design both build on is in place: topic pages (one column, Charis SIL text, three reading views), the pathway page (a goal's route as a list in study order) and every hand-written page share one bar, typeface and vocabulary.
 
@@ -57,6 +57,7 @@ Open: where it is hosted once it is more than the owner's machine.
 **Shipped with the site** (pinned in `scripts/package.json`, copied to `vendor/` by `scripts/build-vendor.mjs`, no request leaves the site):
 
 - **JSXGraph 1.14.4** — function plots in figure modules (`js/figures/`). Its ES-module build, `vendor/jsxgraph/jsxgraphcore.mjs`: 1.03 MB, 258 KB gzipped. Loaded only by pages with a figure module (today `real-analysis` and `mobius-transformations`); its stylesheet is not used (`css/figure.css` styles the board).
+- **Observable Plot 0.6.19 with D3 7.9.2** — statistical plots in figure modules, through `js/figures/chart.mjs`. The plain builds, `vendor/plot/plot.umd.min.js` and `vendor/d3/d3.min.js`: 492 KB, 162 KB gzipped together. Loaded only by pages with such a chart (today `probabilistic-method`).
 
 **Stack (decided 2026-12-13 from the prototype in `app/` and `service/`: `category-theory` built by Astro from the content JSON in place, with the reader's history recorded by a service; run it with `docker compose up --build`, see `app/README.md`).**
 
