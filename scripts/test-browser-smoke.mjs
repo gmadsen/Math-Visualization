@@ -814,6 +814,27 @@ const PAGES = [
     quiz: 'sigma-algebras',
   },
   {
+    // Functional analysis, on the teaching patterns: unit balls, a nearest point, shares of a norm,
+    // extensions of a functional, a solvable equation, shifts, weak limits, extreme points, boxes.
+    page: 'functional-analysis.html',
+    interact: [
+      { widget: 'w-ball', click: '#bl-p [data-v="Infinity"]', verify: goalState('open') },
+      { widget: 'w-fs', click: '[data-key=k1]', verify: goalState('open') },
+      { widget: 'w-fs', click: '[data-key=k3]', verify: goalState('met') },
+      { widget: 'w-opnorm', range: '#op-a' },
+      { widget: 'w-fa-bounded-continuous', range: '#bd-n' },
+      { widget: 'w-adjoint', click: '[data-key=m1]', verify: goalState('open') },
+      { widget: 'w-fa-bigfour', range: '#hb-s' },
+      { widget: 'w-spec', click: '[data-key=y1]', verify: goalState('met') },
+      { widget: 'w-specclass', click: '#sp-t [data-v="M"]', verify: goalState('open') },
+      { widget: 'w-fa-weak', range: '#wk-n' },
+      { widget: 'w-refl', click: '#rf-b [data-v="one"]', verify: goalState('met') },
+      { widget: 'w-fa-krein-milman', click: '[data-key=A]', verify: goalState('open') },
+      { widget: 'w-delta', click: '[data-phi="flat"]', verify: goalState('open') },
+    ],
+    quiz: 'banach-hilbert-spaces',
+  },
+  {
     // Algebraic topology. proof-scrubber engine driven by its step buttons.
     // Algebraic topology, on the teaching patterns: paths and loops pushed across cells,
     // lifts, a cover from two permutations, chains, an exact sequence, a surface taken apart.

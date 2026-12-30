@@ -18,7 +18,6 @@ import { mkdirSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from 
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { linkedConceptIds, pageConcepts } from './lib/page-concepts.mjs';
-import { computeSectionStats, topicSectionFromSectionsJson } from './lib/section-stats.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const repoRoot = resolve(dirname(__filename), '..');
@@ -60,21 +59,7 @@ const levels = index.levels || {};
 // entirely (along with the THIN-NEW pass).
 const newArc = Array.isArray(index.newArc) ? index.newArc.slice() : [];
 
-// Precompute per-section structural stats and embed them in the bundle.
-// Single source of truth: scripts/lib/section-stats.mjs. mindmap.html
-// reads __MVConcepts.sectionStats instead of recomputing — that's what
-// eliminates the duplicated-algorithm-with-subtle-divergence risk
-// flagged in PR review. audit-starter-concepts.mjs uses the same lib
-// for its `audits/starter-concepts.md` snapshot.
-const topicSection = topicSectionFromSectionsJson(sections);
-const sectionOrder = (sections.sections || []).map((s) => s.title);
-const { stats: sectionStats } = computeSectionStats({
-  topics,
-  topicSection,
-  sectionOrder,
-});
-
-const payload = { index, topics, capstones, sections, tags, levels, newArc, sectionStats };
+const payload = { index, topics, capstones, sections, tags, levels, newArc };
 const body = JSON.stringify(payload, null, 2);
 
 const js =

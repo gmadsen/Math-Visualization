@@ -122,6 +122,11 @@
   .widget[data-figure="feedback-loop"][data-figure-state="live"]:not([data-mode="plan"], [data-mode="reach"]) .mv-board { aspect-ratio: 100 / 208; }
 }
 
+/* Boxes shrinking to a point mass (js/figures/delta-bumps.mjs): two charts, set by a slider and buttons. */
+.widget[data-figure="delta-bumps"] .mv-board { aspect-ratio: 640 / 260; }
+.widget[data-figure="delta-bumps"][data-figure-state="live"] .mv-board { cursor: default !important; touch-action: auto !important; }
+@media (max-width: 560px) { .widget[data-figure="delta-bumps"][data-figure-state="live"] .mv-board { aspect-ratio: 100 / 128; } }
+
 /* Figures on one or two planes (js/figures/plane.mjs), which carry data-mode. The renderer gives both heights:
    below 580 px the text stands under the planes. Only a figure with a point to move holds the page. */
 .widget[data-figure$="-planes"][data-mode] { container-type: inline-size; }
