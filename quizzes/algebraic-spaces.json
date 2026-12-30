@@ -30,7 +30,7 @@
             1,
             3
           ],
-          "hint": "It is a sheaf (étale-sheafification of the presheaf quotient), and the natural projection $\\mathbb{A}^1 \\twoheadrightarrow \\mathbb{A}^1/\\mathbb{Z}$ is étale and surjective; combined with the diagonal…",
+          "hint": "Test each condition separately: is the projection $\\mathbb{A}^1 \\to \\mathbb{A}^1/\\mathbb{Z}$ étale and surjective, what is the pullback $R = \\mathbb{A}^1\\times_X \\mathbb{A}^1$, and is the diagonal quasi-compact when the group is infinite?",
           "explain": "It is a sheaf (étale-sheafification of the presheaf quotient), and the natural projection $\\mathbb{A}^1 \\twoheadrightarrow \\mathbb{A}^1/\\mathbb{Z}$ is étale and surjective; combined with the diagonal pullback $R = \\mathbb{Z}\\times\\mathbb{A}^1$ being a scheme, $X$ is an algebraic space. It is <em>not</em> quasi-separated, because $\\Delta_X$ is not quasi-compact."
         },
         {
@@ -61,7 +61,7 @@
             "$R \\subset \\mathbb{A}^1 \\times \\mathbb{A}^1$ defined by $\\{(x, y) : y = x + 1\\}$ alone."
           ],
           "answer": 3,
-          "explain": "Choices A, B, and C are all valid étale equivalence relations: the diagonal (trivial), free finite group action, and the codiagonal (i.e. $\\pi_0$ collapses to a point). Choice D fails transitivity — $x \\sim x+1$ and $x+1 \\sim x+2$ should imply $x \\sim x+2$, but $(x, x+2) \\not\\in R$. To make this an equivalence relation you would need $R = \\bigcup_{n \\in \\mathbb{Z}} \\{(x, x+n)\\} = \\mathbb{Z} \\times \\mathbb{A}^1$ — the relation generating $\\mathbb{A}^1/\\mathbb{Z}$."
+          "explain": "Three of the four are valid étale equivalence relations: the diagonal (trivial), free finite group action, and the codiagonal (i.e. $\\pi_0$ collapses to a point). The relation $y = x+1$ alone fails transitivity — $x \\sim x+1$ and $x+1 \\sim x+2$ should imply $x \\sim x+2$, but $(x, x+2) \\not\\in R$. To make this an equivalence relation you would need $R = \\bigcup_{n \\in \\mathbb{Z}} \\{(x, x+n)\\} = \\mathbb{Z} \\times \\mathbb{A}^1$ — the relation generating $\\mathbb{A}^1/\\mathbb{Z}$."
         },
         {
           "type": "matching",
@@ -113,7 +113,7 @@
             "A locally ringed space with a covering by spectra of commutative rings."
           ],
           "answer": 1,
-          "explain": "By definition (Knutson, after Artin), an algebraic space is exactly a sheaf $X$ on $(\\mathrm{Sch})_{\\acute e t}$ with (1) representable diagonal and (2) an étale-surjective scheme atlas. Choice A is the definition of (a quasi-affine) scheme. Choice C describes DM stacks. Choice D is the classical definition of a scheme."
+          "explain": "By definition (Knutson, after Artin), an algebraic space is exactly a sheaf $X$ on $(\\mathrm{Sch})_{\\acute e t}$ with (1) representable diagonal and (2) an étale-surjective scheme atlas. A Zariski cover by affines is the definition of (a quasi-affine) scheme. A stack with finite automorphism groups describes DM stacks. A locally ringed space covered by spectra is the classical definition of a scheme."
         },
         {
           "type": "ordering",
@@ -130,7 +130,7 @@
             1,
             0
           ],
-          "hint": "Logical order: first $X$ is required to be an étale sheaf; then $\\Delta_X$ is asked to be representable; this turns any test atlas $U$ into a representable picture, with $R = U\\times_X U$ a scheme;…",
+          "hint": "Each condition needs the one before it to make sense: you need a sheaf before you can speak of its diagonal, and a representable diagonal before you can say what an étale map from a scheme is.",
           "explain": "Logical order: first $X$ is required to be an étale sheaf; then $\\Delta_X$ is asked to be representable; this turns any test atlas $U$ into a representable picture, with $R = U\\times_X U$ a scheme; and finally the existence of an étale surjective $U \\twoheadrightarrow X$ closes the definition. (Some textbooks phrase it as $X = U/R$ for an étale equivalence relation; that's the equivalent étale-quotient form.)"
         },
         {
@@ -308,7 +308,7 @@
             "The stack is quasi-compact."
           ],
           "answer": 1,
-          "explain": "An Artin stack is an algebraic space iff every geometric stabiliser is trivial — iff $\\Delta_{\\mathcal X}$ is a monomorphism. Choice A characterises DM stacks; choice C is necessary but not sufficient (DM stacks also have étale atlases by schemes, e.g. $B(\\mathbb{Z}/2)$ has the trivial étale cover from a point times $\\mathbb{Z}/2$); choice D is unrelated."
+          "explain": "An Artin stack is an algebraic space iff every geometric stabiliser is trivial — iff $\\Delta_{\\mathcal X}$ is a monomorphism. Finite stabilisers characterise DM stacks; an étale atlas by a scheme is necessary but not sufficient (DM stacks also have étale atlases by schemes, e.g. $B(\\mathbb{Z}/2)$ has the trivial étale cover from a point times $\\mathbb{Z}/2$); quasi-compactness is unrelated."
         },
         {
           "type": "matching",
@@ -331,7 +331,7 @@
             3,
             0
           ],
-          "hint": "The hierarchy is fully captured by progressively weaker conditions on the diagonal: locally closed immersion (schemes) $\\Rightarrow$ monomorphism (algebraic spaces) $\\Rightarrow$ unramified (DM)…",
+          "hint": "The more automorphisms the points may have, the weaker the condition on the diagonal. Order the four kinds of object from fewest automorphisms to most.",
           "explain": "The hierarchy is fully captured by progressively weaker conditions on the diagonal: locally closed immersion (schemes) $\\Rightarrow$ monomorphism (algebraic spaces) $\\Rightarrow$ unramified (DM) $\\Rightarrow$ representable (Artin). Each weakening corresponds to allowing more structure in the geometric stabilisers (none, none, finite étale, any algebraic group)."
         },
         {
@@ -358,7 +358,7 @@
             "$\\mathcal X$ is DM iff its coarse moduli space is a scheme."
           ],
           "answer": 0,
-          "explain": "The clean characterisation is: $\\mathcal X$ is DM $\\Leftrightarrow$ $\\Delta_{\\mathcal X}$ is unramified $\\Leftrightarrow$ all geometric stabilisers are finite étale group schemes (and an étale atlas exists). Choice B is wrong: algebraic spaces have $\\Delta$ a <em>monomorphism</em>, not étale (étale + mono = open immersion, too strong). Choices C and D are unrelated to the standard characterisations."
+          "explain": "The clean characterisation is: $\\mathcal X$ is DM $\\Leftrightarrow$ $\\Delta_{\\mathcal X}$ is unramified $\\Leftrightarrow$ all geometric stabilisers are finite étale group schemes (and an étale atlas exists). An étale $\\Delta$ is the wrong condition for an algebraic space: algebraic spaces have $\\Delta$ a <em>monomorphism</em>, not étale (étale + mono = open immersion, too strong). The claims about finite $\\Delta$ and about the coarse moduli space are unrelated to the standard characterisations."
         },
         {
           "type": "multi-select",

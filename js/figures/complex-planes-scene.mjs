@@ -116,7 +116,7 @@ export const FIGURES = {
         P.drag('z', 'the point z', z, { r: 5, ok: box(1.5) }, (v) => { z = v; goals.update(); draw(); });
         fig.write(140, 292, 'z = ' + fmt(z), { 'font-weight': 700 }); const d = D[fn] && !bad() && D[fn](z);
         fig.write(440, 292, bad() ? '1/z is not defined at 0' : 'f(z) = ' + fmt(F[fn](z)), { 'font-weight': 700 });
-        fig.write(290, 318, bad() ? '' : !d ? 'the square is turned over' : 'f′(z) = ' + fmt(d) + (abs(d) ? ': turn ' + num(turn(d)) + '°, stretch by ' + num(abs(d)) : '; the image is drawn 8 times larger'));
+        fig.write(290, 318, bad() ? '' : !d ? 'the square is turned over' : 'f′(z) = ' + fmt(d) + (abs(d) ? ': turn ' + num(turn(d)) + '°, size × ' + num(abs(d)) : '; the image is drawn 8 times larger'));
       }
       const start = (k) => () => { fn = k; z = [1, 0.5]; }, need = (k, t) => fn === k ? null : 'this goal is about $' + t + '$.';
       const goals = fig.goals({

@@ -149,6 +149,19 @@ const PAGES = [
     ],
   },
   {
+    // Geometry. Plane and chart figures of js/figures/manifold-planes.mjs: points on curves, sliders, buttons.
+    page: 'smooth-manifolds.html',
+    interact: [
+      { widget: 'w-charts', drag: '#w-charts-board [data-key="p"]', by: [40, -60] },
+      { widget: 'w-sm-local', click: '#lc-s [data-v="tee"]' },
+      { widget: 'w-tangent', keys: '#w-tangent-board [data-key="v"]', press: ['ArrowUp'], verify: goalState('met') },
+      { widget: 'w-vf', keys: '#w-vf-board [data-key="v1"]', press: ['ArrowDown'], verify: goalState('open') },
+      { widget: 'w-flow', drag: '#w-flow-board [data-key="p"]', by: [0, 60] },
+      { widget: 'w-pou', range: '#pu-x' },
+      { widget: 'w-or', range: '#bd-s' },
+    ],
+  },
+  {
     // Analysis. Plane and chart figures of js/figures/pde-planes.mjs: a slider, a dragged point, tapped cells.
     page: 'partial-differential-equations.html',
     interact: [

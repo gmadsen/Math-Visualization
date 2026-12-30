@@ -156,7 +156,7 @@
             "The area under $f$ from $0$ to $a$"
           ],
           "answer": 1,
-          "hint": "The derivative is the best-linear-approximation characterization: $f'(a)$ is the (scalar) coefficient of the unique linear $L\\colon\\mathbb{R}\\to\\mathbb{R}$ for which the remainder is little-o of…",
+          "hint": "The derivative is the slope of the best linear approximation. How small must the error $f(a+h)-f(a)-f'(a)h$ be compared with $h$?",
           "explain": "The derivative is the best-linear-approximation characterization: $f'(a)$ is the (scalar) coefficient of the unique linear $L\\colon\\mathbb{R}\\to\\mathbb{R}$ for which the remainder is little-o of $|h|$. This is the formulation that generalizes to the Jacobian in several variables."
         },
         {
@@ -422,7 +422,7 @@
             "$F$ is injective on some neighborhood of $a$"
           ],
           "answer": 1,
-          "hint": "IFT: if $F$ is $C^1$ on an open neighborhood of $a$ and the Jacobian $J_F(a)$ is invertible (equivalently, $\\det J_F(a)\\neq 0$), then $F$ restricts to a $C^1$-diffeomorphism between open…",
+          "hint": "The linear approximation at $a$ is $J_F(a)$. What must be true of it for $F$ to be invertible near $a$, and is the conclusion local or global?",
           "explain": "IFT: if $F$ is $C^1$ on an open neighborhood of $a$ and the Jacobian $J_F(a)$ is invertible (equivalently, $\\det J_F(a)\\neq 0$), then $F$ restricts to a $C^1$-diffeomorphism between open neighborhoods of $a$ and $F(a)$."
         },
         {
@@ -783,7 +783,7 @@
           ],
           "answer": 0,
           "hint": "The key issue is making the tail sum's $k$-th derivatives converge.",
-          "explain": "The delicate step is controlling all lower derivatives. Scaling the cutoff support very narrowly (large $\\lambda_n$) makes each $f_n$'s $k$-th derivatives for $k\\lt n$ tiny in sup norm. Choosing $\\lambda_n$ to enforce $\\|f_n^{(k)}\\|_\\infty < 2^{-n}$ for all $k\\lt n$ makes $\\sum f_n^{(k)}$ converge uniformly for every $k$. Hence $f=\\sum f_n$ is smooth with the prescribed derivatives at $0$. The naive Taylor series (choice 3) can diverge everywhere except $x=0$."
+          "explain": "The delicate step is controlling all lower derivatives. Scaling the cutoff support very narrowly (large $\\lambda_n$) makes each $f_n$'s $k$-th derivatives for $k\\lt n$ tiny in sup norm. Choosing $\\lambda_n$ to enforce $\\|f_n^{(k)}\\|_\\infty < 2^{-n}$ for all $k\\lt n$ makes $\\sum f_n^{(k)}$ converge uniformly for every $k$. Hence $f=\\sum f_n$ is smooth with the prescribed derivatives at $0$. The naive Taylor series $\\sum a_n x^n/n!$ can diverge everywhere except $x=0$."
         },
         {
           "type": "mcq",
@@ -813,7 +813,7 @@
             "$\\sup_{f\\in\\mathcal{F}} \\|f\\|_\\infty < \\infty$"
           ],
           "answer": 1,
-          "explain": "Equicontinuity is uniform continuity with the $\\delta$ shared across all members of the family. Merely being continuous (even uniformly continuous individually) is not enough — the $\\delta$ must not depend on which $f\\in\\mathcal{F}$ you picked. Pointwise boundedness (choice 4) is the second Arzelà–Ascoli hypothesis, not equicontinuity."
+          "explain": "Equicontinuity is uniform continuity with the $\\delta$ shared across all members of the family. Merely being continuous (even uniformly continuous individually) is not enough — the $\\delta$ must not depend on which $f\\in\\mathcal{F}$ you picked. Boundedness of the family is the second Arzelà–Ascoli hypothesis, not equicontinuity."
         },
         {
           "type": "mcq",
@@ -1031,7 +1031,7 @@
             2,
             3
           ],
-          "explain": "(0) The difference quotient of $F$ is the average of $f$ over $[x,x+h]$, which tends to $f(x)$ at every Lebesgue point. (2) Apply LDT to $f=\\mathbf 1_E$: the average over $[x-r,x+r]$ is $|E\\cap[x-r,x+r]|/(2r)$, converging to $1$ at a.e. point of $E$. (3) Differentiate $F(x)=\\int_a^x f$: $F'=f$ a.e. by (0), and $F\\equiv 0$ forces $F'=0$ a.e., i.e. $f=0$ a.e. The remaining option (\"every $f\\in L^1_{\\mathrm{loc}}$ is continuous a.e.\") is false — e.g. $\\mathbf 1_{\\mathbb Q}\\in L^1_{\\mathrm{loc}}$ is discontinuous everywhere — so it is not part of LDT's content."
+          "explain": "The difference quotient of $F$ is the average of $f$ over $[x,x+h]$, which tends to $f(x)$ at every Lebesgue point. For density points, apply LDT to $f=\\mathbf 1_E$: the average over $[x-r,x+r]$ is $|E\\cap[x-r,x+r]|/(2r)$, converging to $1$ at a.e. point of $E$. For the last statement, differentiate $F(x)=\\int_a^x f$: $F'=f$ a.e. as above, and $F\\equiv 0$ forces $F'=0$ a.e., i.e. $f=0$ a.e. The remaining option (\"every $f\\in L^1_{\\mathrm{loc}}$ is continuous a.e.\") is false — e.g. $\\mathbf 1_{\\mathbb Q}\\in L^1_{\\mathrm{loc}}$ is discontinuous everywhere — so it is not part of LDT's content."
         }
       ]
     }

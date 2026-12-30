@@ -15,7 +15,7 @@
           ],
           "answer": 1,
           "hint": "Test each definition against the Heaviside function $H=\\mathbf{1}_{x>0}$: the page asserts $H\\in\\mathrm{BV}\\setminus W^{1,1}$ because $H'=\\delta_0$ is a finite Radon measure but is not in $L^1$. Which choice's definition accepts $H$? Eliminate the others by feeding them this single example.",
-          "explain": "BV is exactly $L^1$-functions whose distributional derivative is a finite Radon measure. (0) describes a strict subset (functions with absolutely continuous gradient — i.e. $W^{1,1}$). (2) is the 1D classical definition restricted to continuous oscillation, which doesn't match the multivariable distributional formulation. (3) the inclusion $W^{1,1}\\subset\\mathrm{BV}$ is strict — Heaviside and the Cantor function lie in BV but not $W^{1,1}$."
+          "explain": "BV is exactly $L^1$-functions whose distributional derivative is a finite Radon measure. Differentiability a.e. with $\\nabla u\\in L^1$ is offered as a description of a strict subset (functions with absolutely continuous gradient — i.e. $W^{1,1}$). Continuity with bounded oscillation is the 1D classical definition restricted to continuous oscillation, which doesn't match the multivariable distributional formulation. BV is not contained in $W^{1,1}$: the inclusion $W^{1,1}\\subset\\mathrm{BV}$ is strict — Heaviside and the Cantor function lie in BV but not $W^{1,1}$."
         },
         {
           "type": "multi-select",
@@ -33,7 +33,7 @@
             3
           ],
           "hint": "Each term is supported on a different geometric object: full-dimensional ($\\mathcal{L}^n$), codimension-1 ($\\mathcal{H}^{n-1}\\restriction J_u$), or invisible to both. Test each choice against that classification.",
-          "explain": "All four are correct. (0,1,2) restate the canonical Lebesgue decomposition of $Du$ relative to $\\mathcal{L}^n$ and $\\mathcal{H}^{n-1}\\restriction J_u$. (3) characterizes $W^{1,1}$ inside BV: gradient measure is absolutely continuous, so $D^j u = D^c u = 0$. The Cantor function is the textbook BV-but-not-$W^{1,1}$ example: $\\nabla u\\equiv 0$ a.e., $J_u=\\emptyset$, all variation in $D^c u$."
+          "explain": "All four are correct. The descriptions of the three terms restate the canonical Lebesgue decomposition of $Du$ relative to $\\mathcal{L}^n$ and $\\mathcal{H}^{n-1}\\restriction J_u$. The last statement characterizes $W^{1,1}$ inside BV: the gradient measure is absolutely continuous, so $D^j u = D^c u = 0$. The Cantor function is the textbook BV-but-not-$W^{1,1}$ example: $\\nabla u\\equiv 0$ a.e., $J_u=\\emptyset$, all variation in $D^c u$."
         },
         {
           "type": "spot-the-error",
@@ -46,7 +46,7 @@
           ],
           "answer": 3,
           "hint": "Reread each step as a standalone claim and ask: is the assertion already proved by an earlier step? An error can be a false weakening dressed up as added rigor — find the step that does work that was already done.",
-          "explain": "Step 3 'corrects' a non-error: BV functions are equivalence classes modulo Lebesgue-null modifications, but the conclusion that the equivalence class is the constant function is exactly what step 2 already proved. The flagged step pretends to add a refinement but the argument was already correct in step 2 — the 'only up to modification' is redundant verbiage hiding behind a fake epsilon of rigor. The error is the false suggestion that the conclusion needed weakening."
+          "explain": "Step 4 'corrects' a non-error: BV functions are equivalence classes modulo Lebesgue-null modifications, but the conclusion that the equivalence class is the constant function is exactly what step 3 already proved. The flagged step pretends to add a refinement but the argument was already correct in step 3 — the 'only up to modification' is redundant verbiage hiding behind a fake epsilon of rigor. The error is the false suggestion that the conclusion needed weakening."
         }
       ]
     },
@@ -64,7 +64,7 @@
           ],
           "answer": 0,
           "hint": "Smooth boundaries are nice in two ways at once: every point has a classical normal, and the boundary is a hypersurface. For each choice, ask which of those two facts it would have to violate, then check the dimensionality claim against the divergence theorem $|D\\chi_E|(\\mathbb{R}^n) = \\int_{\\partial E} 1\\,d\\mathcal{H}^?$.",
-          "explain": "For smooth $\\partial E$, the divergence theorem gives $|D\\chi_E|(\\mathbb{R}^n)=\\mathcal{H}^{n-1}(\\partial E)$, and the reduced boundary equals the topological boundary because the measure-theoretic normal exists everywhere. (1) wrong dimension — perimeter is $(n-1)$-dimensional, not $n$. (2) smooth boundaries are rectifiable. (3) perimeter and Lebesgue measure are different objects on different spaces."
+          "explain": "For smooth $\\partial E$, the divergence theorem gives $|D\\chi_E|(\\mathbb{R}^n)=\\mathcal{H}^{n-1}(\\partial E)$, and the reduced boundary equals the topological boundary because the measure-theoretic normal exists everywhere. $\\mathcal{H}^n(\\partial E)$ has the wrong dimension — perimeter is $(n-1)$-dimensional, not $n$. Smooth boundaries are rectifiable, so the perimeter is not infinite for that reason. Perimeter and Lebesgue measure are different objects on different spaces."
         },
         {
           "type": "matching",
@@ -88,7 +88,7 @@
             0
           ],
           "hint": "For each set on the left, ask two questions: (a) is its boundary fractal — that is, does the pre-fractal perimeter sequence diverge? (b) if not, which points along its boundary fail to admit a measure-theoretic normal? The answers determine whether $P$ is finite and whether $\\partial^*E$ equals the topological boundary, smooth or corner-y.",
-          "explain": "(0)→3: square has $P=4$ and the four corners are codimension-2 (a finite point set in $\\mathbb{R}^2$ is $\\mathcal{H}^1$-null). (1)→1: smooth disk, $P=2\\pi$, $\\partial^*E = \\partial B_1$. (2)→0: Koch limit has $P=\\infty$ — finite-perimeter sets explicitly exclude such fractals. (3)→2: half-space ∩ ball has piecewise-smooth boundary, every smooth piece contributes its $\\mathcal{H}^{n-1}$-measure to $P$."
+          "explain": "Square has $P=4$ and the four corners are codimension-2 (a finite point set in $\\mathbb{R}^2$ is $\\mathcal{H}^1$-null). Smooth disk, $P=2\\pi$, $\\partial^*E = \\partial B_1$. Koch limit has $P=\\infty$ — finite-perimeter sets explicitly exclude such fractals. Half-space ∩ ball has piecewise-smooth boundary, every smooth piece contributes its $\\mathcal{H}^{n-1}$-measure to $P$."
         },
         {
           "type": "numeric",
@@ -114,7 +114,7 @@
           ],
           "answer": 1,
           "hint": "For each choice, ask: does it admit corners? Does it admit countably many smooth pieces? The 4-corner Cantor set in §3's widget has $\\dim_H = 1$ exactly but is purely unrectifiable — which choice would mistakenly call it $1$-rectifiable?",
-          "explain": "Lipschitz is the right regularity: Rademacher's theorem gives differentiability a.e., enough for the area formula and approximate tangent planes. (0) is too restrictive: rectifiable sets need not be smooth manifolds anywhere — corners are allowed. (2) Hausdorff dimension $k$ is necessary but not sufficient: purely unrectifiable sets like the 4-corner Cantor set have dimension exactly $1$. (3) is one example, not the definition."
+          "explain": "Lipschitz is the right regularity: Rademacher's theorem gives differentiability a.e., enough for the area formula and approximate tangent planes. Asking for a smooth submanifold is too restrictive: rectifiable sets need not be smooth manifolds anywhere — corners are allowed. Hausdorff dimension $k$ is necessary but not sufficient: purely unrectifiable sets like the 4-corner Cantor set have dimension exactly $1$. The boundary of a set of finite perimeter is one example, not the definition."
         },
         {
           "type": "ordering",
@@ -132,7 +132,7 @@
             0
           ],
           "hint": "Each step depends on the previous one's output. Start from definitions, do the local analysis (blow-up to flat models), then assemble globally.",
-          "explain": "The proof outline: (3) Define $\\partial^*E$. (1) Blow-up at each point produces a half-space — local flatness in a measure-theoretic sense. (2) Lipschitz-graph local cover follows from the half-space blow-up plus a quantitative density argument (Whitney-type). (0) Conclusion: rectifiability + $|D\\chi_E|=\\mathcal{H}^{n-1}\\restriction\\partial^*E$ falls out from the local cover. Skipping any step breaks the chain — e.g. without blow-up there's no candidate tangent hyperplane to graph over."
+          "explain": "The proof outline: (1) Define $\\partial^*E$. (2) Blow-up at each point produces a half-space — local flatness in a measure-theoretic sense. (3) Lipschitz-graph local cover follows from the half-space blow-up plus a quantitative density argument (Whitney-type). (4) Conclusion: rectifiability + $|D\\chi_E|=\\mathcal{H}^{n-1}\\restriction\\partial^*E$ falls out from the local cover. Skipping any step breaks the chain — e.g. without blow-up there's no candidate tangent hyperplane to graph over."
         },
         {
           "type": "multi-select",
@@ -149,7 +149,7 @@
             3
           ],
           "hint": "Apply the §3 page test: a set is countably $1$-rectifiable iff its $1$-density equals $1$ a.e. (equivalently, projects to positive measure on a non-null set of lines). For each choice, decide whether the set passes — without assuming any particular cardinality of yes/no answers.",
-          "explain": "(0,1) are smooth/Lipschitz curves, both Lipschitz images of $[0,1]$. (3) finite union of rectifiable sets is rectifiable. (2) wrong: the 4-corner Cantor set has $\\mathcal{H}^1$-measure positive and finite (Hausdorff dimension exactly $1$), but is purely $1$-unrectifiable — the Besicovitch projection theorem says it projects to Lebesgue-null on almost every line, which is incompatible with being a countable Lipschitz image of $\\mathbb{R}^1$."
+          "explain": "The circle and the Lipschitz curve are both Lipschitz images of $[0,1]$. A smooth curve plus a Lipschitz curve is a finite union of rectifiable sets, so rectifiable. The 4-corner Cantor set has $\\mathcal{H}^1$-measure positive and finite (Hausdorff dimension exactly $1$), but is purely $1$-unrectifiable — the Besicovitch projection theorem says it projects to Lebesgue-null on almost every line, which is incompatible with being a countable Lipschitz image of $\\mathbb{R}^1$."
         }
       ]
     },
@@ -167,7 +167,7 @@
           ],
           "answer": 1,
           "hint": "The area formula has to handle non-injective $f$ — for example $f(x)=x^2$ on $[-1,1]$, where every $y\\in(0,1]$ has two preimages. For each choice, ask: would the equation hold for that example? Cross-check by setting $f$ injective and seeing which choice degenerates to the classical change-of-variables.",
-          "explain": "$\\mathcal{H}^0$ is counting measure: $\\mathcal{H}^0(A\\cap f^{-1}(y))$ is the cardinality of the preimage. When $f$ is injective this is $\\chi_{f(A)}(y)$ and the area formula reduces to $\\int_A J_f = \\mathcal{H}^k(f(A))$ — choice (0). For non-injective $f$, multiplicity matters and is exactly the counting correction. (2,3) are not the area formula — invented identities."
+          "explain": "$\\mathcal{H}^0$ is counting measure: $\\mathcal{H}^0(A\\cap f^{-1}(y))$ is the cardinality of the preimage. When $f$ is injective this is $\\chi_{f(A)}(y)$ and the area formula reduces to $\\int_A J_f = \\mathcal{H}^k(f(A))$ , the formula without a multiplicity correction. For non-injective $f$, multiplicity matters and is exactly the counting correction. The formula symmetric in $f$ and $J_f$ and the one with squares are not the area formula — they are invented identities."
         },
         {
           "type": "multi-select",
@@ -184,7 +184,7 @@
             2
           ],
           "hint": "For each choice, ask: is the claim asserted for *almost every* level value, or for *every* level value? Critical values of $u$ form a Lebesgue-null set on which level-set regularity can fail — one choice forgets that exception.",
-          "explain": "(0) is the special case $m=1$, $g=1$. (1) is the rectifiability conclusion (a Sard-style statement) needed to integrate $\\mathcal{H}^{n-m}$ over the level set. (2) is the BV upgrade extending the smooth coarea identity to BV-superlevel sets — the operational core of GMT. (3) is wrong: the level set is rectifiable a.e., not smooth at every value. Critical values of $u$ form a Lebesgue-null exceptional set."
+          "explain": "The formula for a real-valued Lipschitz $u$ is the special case $m=1$, $g=1$. Rectifiability of almost every level set is the conclusion (a Sard-style statement) needed to integrate $\\mathcal{H}^{n-m}$ over the level set. The formula for $|Du|(\\Omega)$ is the BV upgrade extending the smooth coarea identity to BV-superlevel sets — the operational core of GMT. Smoothness for every $y$ is wrong: the level set is rectifiable a.e., not smooth at every value. Critical values of $u$ form a Lebesgue-null exceptional set."
         },
         {
           "type": "numeric",
@@ -210,7 +210,7 @@
           ],
           "answer": 0,
           "hint": "$\\partial$ on currents must be the distributional adjoint of *some* operator on forms. Two natural candidates: $d$ (exterior derivative) and a topological-boundary operator on forms (which doesn't really exist). Which adjoint definition makes $\\partial[M]=[\\partial M]$ for an oriented submanifold $M$?",
-          "explain": "$\\langle\\partial T,\\eta\\rangle = \\langle T,d\\eta\\rangle$ is the distributional adjoint of the exterior derivative. For an integration current $[M]$, $\\langle [M],d\\eta\\rangle = \\int_M d\\eta = \\int_{\\partial M}\\eta = \\langle [\\partial M],\\eta\\rangle$, so $\\partial[M]=[\\partial M]$ — Stokes built into the definition. (1) misses the duality role (and the formula even drops the test object). (2) backwards. (3) trivially wrong dimension."
+          "explain": "$\\langle\\partial T,\\eta\\rangle = \\langle T,d\\eta\\rangle$ is the distributional adjoint of the exterior derivative. For an integration current $[M]$, $\\langle [M],d\\eta\\rangle = \\int_M d\\eta = \\int_{\\partial M}\\eta = \\langle [\\partial M],\\eta\\rangle$, so $\\partial[M]=[\\partial M]$ — Stokes built into the definition. $\\partial T = T\\circ d$ misses the duality role (and the formula even drops the test object). $T(\\partial\\omega)$ is backwards: forms have no boundary to feed in. $\\partial T=-T$ trivially has the wrong dimension."
         },
         {
           "type": "matching",
@@ -234,7 +234,7 @@
             1
           ],
           "hint": "For each left item, ask what kind of object it is: a sup over forms (size of $T$), a sup over forms applied to $\\partial T$ (size of $\\partial T$), a class of currents (structural), or a topology on currents (structural). Match scalars to scalar descriptions and structures to structural descriptions.",
-          "explain": "(0)→2: mass is the dual sup over unit-norm forms. (1)→3: boundary mass is a separate scalar; the compactness theorem requires both bounded uniformly to extract a subsequence. (2)→1: integral currents are the rectifiable + integer-multiplicity class — small enough to have a coherent boundary calculus, large enough to be closed under weak limits with bounded mass+boundary mass. (3)→0: weak convergence is pairing-by-pairing convergence, the right topology to make Federer-Fleming work."
+          "explain": "Mass is the dual sup over unit-norm forms. Boundary mass is a separate scalar; the compactness theorem requires both bounded uniformly to extract a subsequence. Integral currents are the rectifiable + integer-multiplicity class — small enough to have a coherent boundary calculus, large enough to be closed under weak limits with bounded mass+boundary mass. Weak convergence is pairing-by-pairing convergence, the right topology to make Federer-Fleming work."
         },
         {
           "type": "spot-the-error",
@@ -247,7 +247,7 @@
           ],
           "answer": 0,
           "hint": "Some arguments are *internally* consistent but built on a mis-stated theorem. Read the statement of Federer-Fleming on its own (no Plateau context) and write down its precise hypotheses; then compare against what each step quotes. The original formulation, not the application, is where misquotation hides.",
-          "explain": "Step 0 (the summary) is incomplete: it says 'bounded mass' but Federer-Fleming requires BOTH bounded mass AND bounded boundary mass. The argument later (step 2) uses the boundary-mass bound implicitly when invoking $\\partial T_j = \\Gamma$ — but the original opening statement was wrong as written. Mass bound alone is not enough: a sequence with bounded mass but boundary masses going to $\\infty$ can have no weakly convergent subsequence in the integral-current class. The full theorem is a two-quantity bound; the summary dropped one."
+          "explain": "Step 1 (the summary) is incomplete: it says 'bounded mass' but Federer-Fleming requires BOTH bounded mass AND bounded boundary mass. The argument later (step 3) uses the boundary-mass bound implicitly when invoking $\\partial T_j = \\Gamma$ — but the original opening statement was wrong as written. Mass bound alone is not enough: a sequence with bounded mass but boundary masses going to $\\infty$ can have no weakly convergent subsequence in the integral-current class. The full theorem is a two-quantity bound; the summary dropped one."
         }
       ]
     },
@@ -265,7 +265,7 @@
           ],
           "answer": 1,
           "hint": "The Simons cone in $\\mathbb{R}^8$ is a mass-minimizer with a *singular* point at the origin. For each choice, ask whether the Simons cone is a counterexample: does the choice survive that one example, or does it over-claim?",
-          "explain": "Allard's theorem: the support of a stationary integral varifold is a $C^{1,\\alpha}$-submanifold off a $\\mathcal{H}^k$-null singular set. Higher regularity (smooth in dimensions $n\\le 7$, with the Simons cone giving the first singular minimizer in $\\mathbb{R}^8$) follows from later results. (0) over-claims: singular sets can occur. (2) Federer-Fleming gives existence regardless of $\\Gamma$ smoothness; Allard handles the regularity conclusion separately. (3) classical mean curvature isn't even defined at singular points."
+          "explain": "Allard's theorem: the support of a stationary integral varifold is a $C^{1,\\alpha}$-submanifold off a $\\mathcal{H}^k$-null singular set. Higher regularity (smooth in dimensions $n\\le 7$, with the Simons cone giving the first singular minimizer in $\\mathbb{R}^8$) follows from later results. Smoothness everywhere over-claims: singular sets can occur. Federer-Fleming gives existence regardless of $\\Gamma$ smoothness; Allard handles the regularity conclusion separately. Classical mean curvature isn't even defined at singular points."
         },
         {
           "type": "ordering",
@@ -285,7 +285,7 @@
             4
           ],
           "hint": "This is a direct-method argument. The direct method has a fixed skeleton: state energy, reformulate in the right function class, apply compactness, apply lower-semicontinuity, conclude. Identify which of the five items plays each role; the linear order falls out of dependencies.",
-          "explain": "(1) State the energy. (2) Reformulate via SBV — the 'no Cantor part' condition is what makes minimizing sequences relatively compact. (0) Apply SBV compactness to extract a limit. (3) Lower-semicontinuity makes the energy $\\le$ liminf along the subsequence, so the limit minimizes. (4) Conclude existence; the closed-set form requires the density estimate that $\\overline{J_u}\\setminus J_u$ is $\\mathcal{H}^{n-1}$-null. The direct method runs in this exact order."
+          "explain": "(1) State the energy. (2) Reformulate via SBV — the 'no Cantor part' condition is what makes minimizing sequences relatively compact. (3) Apply SBV compactness to extract a limit. (4) Lower-semicontinuity makes the energy $\\le$ liminf along the subsequence, so the limit minimizes. (5) Conclude existence; the closed-set form requires the density estimate that $\\overline{J_u}\\setminus J_u$ is $\\mathcal{H}^{n-1}$-null. The direct method runs in this exact order."
         },
         {
           "type": "multi-select",
@@ -302,7 +302,7 @@
             2
           ],
           "hint": "For each choice, ask two questions: (i) does formulating the *existence* problem need a function class beyond $W^{1,p}$? (ii) is the operator involved related to perimeter / total variation, or to a different geometric quantity? Both criteria have to bend in the same direction for a problem to belong to GMT.",
-          "explain": "(0) Plateau is the textbook GMT application. (1) Mumford-Shah needs SBV (a BV subclass) for existence. (2) Cheeger constant is literally a perimeter-volume quotient, lower-bounding the spectral gap of $-\\Delta$ — a GMT-flavored isoperimetric inequality. (3) FFT-based Radon inversion is microlocal/Fourier analysis on $L^2$ — no BV / perimeter content; this is the microlocal-analysis topic, not GMT."
+          "explain": "Plateau is the textbook GMT application. Mumford-Shah needs SBV (a BV subclass) for existence. The Cheeger constant is literally a perimeter-volume quotient, lower-bounding the spectral gap of $-\\Delta$ — a GMT-flavored isoperimetric inequality. FFT-based Radon inversion is microlocal/Fourier analysis on $L^2$ — no BV / perimeter content; this is the microlocal-analysis topic, not GMT."
         }
       ]
     }
