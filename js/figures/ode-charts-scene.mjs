@@ -159,7 +159,7 @@ export const GOALS = {
     {
       goal: 'Find a solution that is still $0$ at $t=2$ but not at $t=3$.',
       check: ({ c }) => (c < 2 ? 'it is positive at $t=2$.' : c < 3 || 'it is still $0$ at $t=3$.'),
-      why: 'Every number $c$ from $2$ up to $3$ does it. So even if we know $x$ at all times up to $2$, we do not know $x(3)$.',
+      why: 'Every number $c$ with $2\\le c<3$ does it. So even if we know $x$ at all times up to $2$, we do not know $x(3)$.',
       hint: 'Move the point to the right.',
     },
     {
