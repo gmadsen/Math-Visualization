@@ -134,6 +134,7 @@ const STEPS = [
   { name: 'gallery-unit', script: 'test-gallery.mjs', fix: false },
   { name: 'topics-core-unit', script: 'test-topics-core.mjs', fix: false },
   { name: 'pathway-core-unit', script: 'test-pathway-core.mjs', fix: false },
+  { name: 'dropped-condition-unit', script: 'test-dropped-condition.mjs', fix: false },
   { name: 'widget-design-rules-unit', script: 'test-widget-design-rules.mjs', fix: false },
   { name: 'page-history-unit', script: 'test-page-history.mjs', fix: false },
   { name: 'maths-check-unit', script: 'test-maths-check.mjs', fix: false },

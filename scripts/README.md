@@ -109,6 +109,7 @@ Outputs marked *(untracked)* are gitignored build outputs, never committed.
 | [`test-gallery.mjs`](./test-gallery.mjs) | Unit tests for the figures page's build: the rules for `widgets/gallery.json` and the files made from it (`lib/gallery.mjs`), and the pictures (`lib/figure-snapshot.mjs`): prefixed ids, a topic's own css kept, the same picture every run. |
 | [`test-topics-core.mjs`](./test-topics-core.mjs) | Unit tests for `js/topics-core.js`, the logic behind `topics.html`: grouping a field's topics by level (and, on the live corpus, no level group much over fifteen), the filter's matching across fields, progress counts and their words, and which field opens first. |
 | [`test-pathway-core.mjs`](./test-pathway-core.mjs) | Unit tests for `js/pathway-core.js`, the logic behind `pathway.html`: the route to a goal in study order grouped by topic (prerequisites respected even when topics interleave), the next concept to study, which topics open so the route fits, the goal a visit opens on, and the Markdown the page copies. |
+| [`test-dropped-condition.mjs`](./test-dropped-condition.mjs) | "Drop one condition" on `counterexamples.html` (`dropped-charts`, `dropped-region`), no browser: which intervals, regions and exponents break a theorem against computations of their own, the goals over all states, labels inside the frame, and the static forms in the page (`--write` renews them). |
 | [`test-page-concepts.mjs`](./test-page-concepts.mjs) | Unit tests for `lib/page-concepts.mjs`, the part of the concept graph a topic page loads, and a check that every page's "Builds on" / "Leads to" lines are the same from it as from the whole graph. |
 | [`test-mindmap-core.mjs`](./test-mindmap-core.mjs) | Unit tests for `js/mindmap-core.js`, the DOM-free logic behind `mindmap.html`: ranked concept search (including the obvious hit first on the live concept graph), camera fit and zoom-about-a-point, the section → topic → concept label tiers, prerequisite closure, the portrait quarter-turn and its inverse, title TeX to plain text for SVG labels, the outlier-trimmed section box, and the field and topic discs (spread apart, links counted between groups, names beside their disc). |
 | [`test-widget-design-rules.mjs`](./test-widget-design-rules.mjs) | Unit tests for `lib/widget-design-rules.mjs`, the pure rules behind `audit-widget-design.mjs`: untypeset-maths patterns against TeX hits and prose non-hits, shouted capitals, hint cues, readout change statistics, frame cut-offs (invisible, clipped, `<defs>` and background elements never count; long curves and patterns cropped by the frame are allowed; HTML and canvas labels judged like SVG ones, an unclipped HTML label reported as spilling) and per-widget rule failures. |
@@ -271,74 +272,75 @@ CI: [`.github/workflows/verify.yml`](../.github/workflows/verify.yml) runs `rebu
 32. `test-gallery.mjs`
 33. `test-topics-core.mjs`
 34. `test-pathway-core.mjs`
-35. `test-widget-design-rules.mjs`
-36. `test-page-history.mjs`
-37. `test-maths-check.mjs`
-38. `test-inject-plan-snapshot.mjs`
-39. `test-validate-tour-anchors.mjs`
-40. `test-validate-built-site.mjs`
-41. `test-site-pages.mjs`
-42. `test-static-server.mjs`
-43. `test-audit-accessibility.mjs`
-44. `test-figure-a11y.mjs`
-45. `test-topic-shell.mjs`
-46. `test-figure-layout.mjs`
-47. `test-projective-line.mjs`
-48. `test-mobius-coordinates.mjs`
-49. `test-mobius-circles.mjs`
-50. `test-mobius-dynamics.mjs`
-51. `test-mobius-celestial.mjs`
-52. `test-mobius-periods.mjs`
-53. `test-mobius-modular.mjs`
-54. `test-mobius-three-points.mjs`
-55. `test-linear-plane.mjs`
-56. `test-feedback-loop.mjs`
-57. `test-percolation-grid.mjs`
-58. `test-percolation-curves.mjs`
-59. `test-online-experts.mjs`
-60. `test-bandit-curves.mjs`
-61. `test-sparse-cells.mjs`
-62. `test-sparse-charts.mjs`
-63. `test-fluid-charts.mjs`
-64. `test-proof-cells.mjs`
-65. `test-transcendence-cells.mjs`
-66. `test-transcendence-charts.mjs`
-67. `test-borel-cells.mjs`
-68. `test-game-cells.mjs`
-69. `test-theme-literals.mjs`
-70. `test-colour-schemes.mjs`
-71. `test-slider-svg-2d.mjs`
-72. `test-inline-links-detect.mjs`
-73. `test-katex-mathml.mjs`
-74. `validate-concepts.mjs`
-75. `audit-concept-latex.mjs`
-76. `validate-katex.mjs`
-77. `validate-katex-mathml.mjs`
-78. `audit-no-inline-widgets.mjs`
-79. `color-vars.mjs --gate`
-80. `audit-callbacks.mjs --fix --strict`
-81. `inject-used-in-backlinks.mjs --fix`
-82. `build-section-map.mjs --fix`
-83. `inject-index-stats.mjs --fix`
-84. `inject-plan-snapshot.mjs --fix`
-85. `fix-a11y.mjs --fix`
-86. `audit-inline-links.mjs --fix --strict`
-87. `build-pages.mjs` (`--check` under `--no-fix`)
-88. `smoke-test.mjs`
-89. `validate-tour-anchors.mjs`
-90. `test-topic-jsdom.mjs`
-91. `stats-coverage.mjs`
-92. `audit-notation.mjs`
-93. `audit-draft-index-cards.mjs`
-94. `audit-slug-flavored-titles.mjs`
-95. `audit-starter-concepts.mjs`
-96. `audit-worked-examples.mjs`
-97. `audit-blurb-question-alignment.mjs`
-98. `audit-hint-leakage.mjs`
-99. `audit-widget-interactivity.mjs --strict`
-100. `audit-math-rendering-leaks.mjs --strict`
-101. `audit-doc-drift.mjs`
+35. `test-dropped-condition.mjs`
+36. `test-widget-design-rules.mjs`
+37. `test-page-history.mjs`
+38. `test-maths-check.mjs`
+39. `test-inject-plan-snapshot.mjs`
+40. `test-validate-tour-anchors.mjs`
+41. `test-validate-built-site.mjs`
+42. `test-site-pages.mjs`
+43. `test-static-server.mjs`
+44. `test-audit-accessibility.mjs`
+45. `test-figure-a11y.mjs`
+46. `test-topic-shell.mjs`
+47. `test-figure-layout.mjs`
+48. `test-projective-line.mjs`
+49. `test-mobius-coordinates.mjs`
+50. `test-mobius-circles.mjs`
+51. `test-mobius-dynamics.mjs`
+52. `test-mobius-celestial.mjs`
+53. `test-mobius-periods.mjs`
+54. `test-mobius-modular.mjs`
+55. `test-mobius-three-points.mjs`
+56. `test-linear-plane.mjs`
+57. `test-feedback-loop.mjs`
+58. `test-percolation-grid.mjs`
+59. `test-percolation-curves.mjs`
+60. `test-online-experts.mjs`
+61. `test-bandit-curves.mjs`
+62. `test-sparse-cells.mjs`
+63. `test-sparse-charts.mjs`
+64. `test-fluid-charts.mjs`
+65. `test-proof-cells.mjs`
+66. `test-transcendence-cells.mjs`
+67. `test-transcendence-charts.mjs`
+68. `test-borel-cells.mjs`
+69. `test-game-cells.mjs`
+70. `test-theme-literals.mjs`
+71. `test-colour-schemes.mjs`
+72. `test-slider-svg-2d.mjs`
+73. `test-inline-links-detect.mjs`
+74. `test-katex-mathml.mjs`
+75. `validate-concepts.mjs`
+76. `audit-concept-latex.mjs`
+77. `validate-katex.mjs`
+78. `validate-katex-mathml.mjs`
+79. `audit-no-inline-widgets.mjs`
+80. `color-vars.mjs --gate`
+81. `audit-callbacks.mjs --fix --strict`
+82. `inject-used-in-backlinks.mjs --fix`
+83. `build-section-map.mjs --fix`
+84. `inject-index-stats.mjs --fix`
+85. `inject-plan-snapshot.mjs --fix`
+86. `fix-a11y.mjs --fix`
+87. `audit-inline-links.mjs --fix --strict`
+88. `build-pages.mjs` (`--check` under `--no-fix`)
+89. `smoke-test.mjs`
+90. `validate-tour-anchors.mjs`
+91. `test-topic-jsdom.mjs`
+92. `stats-coverage.mjs`
+93. `audit-notation.mjs`
+94. `audit-draft-index-cards.mjs`
+95. `audit-slug-flavored-titles.mjs`
+96. `audit-starter-concepts.mjs`
+97. `audit-worked-examples.mjs`
+98. `audit-blurb-question-alignment.mjs`
+99. `audit-hint-leakage.mjs`
+100. `audit-widget-interactivity.mjs --strict`
+101. `audit-math-rendering-leaks.mjs --strict`
+102. `audit-doc-drift.mjs`
 
 The topic pages are rendered twice. First, so every later step that reads them finds them, even in a fresh clone. Again after the fixers, because they may edit content JSON: smoke and topic-jsdom then check the pages as the fixers left them, not as they were before — otherwise a fixer's edit that broke a page would pass its first rebuild and only fail the next one. Under `--no-fix` nothing edits the JSON, and the second render runs with `--check`: a separate process must produce the same bytes, which is CI's proof that rendering is deterministic.
 
-`--only <step>` runs one step. Valid names: `pages`, `vendor`, `concepts`, `quizzes`, `widgets-bundle`, `search`, `home-index`, `gallery`, `section-indexes`, `meta-pages`, `meta-nav`, `changelogs`, `recent-updates`, `tours-data`, `schema`, `widget-params`, `widget-renderers`, `widget-hydration`, `gesture-engines`, `teach-patterns-unit`, `multi-iife-split`, `html-walk`, `json-block-writer-unit`, `ajv`, `doc-drift-unit`, `progress-unit`, `quiz-events-unit`, `page-helpers-unit`, `page-concepts-unit`, `mindmap-core-unit`, `home-core-unit`, `gallery-unit`, `topics-core-unit`, `pathway-core-unit`, `widget-design-rules-unit`, `page-history-unit`, `maths-check-unit`, `plan-snapshot-unit`, `tour-anchors-unit`, `built-site-unit`, `site-pages-unit`, `static-server-unit`, `a11y-unit`, `figure-a11y-unit`, `topic-shell-unit`, `figure-layout-unit`, `projective-line-unit`, `mobius-coordinates-unit`, `mobius-circles-unit`, `mobius-dynamics-unit`, `mobius-celestial-unit`, `mobius-periods-unit`, `mobius-modular-unit`, `mobius-three-points-unit`, `linear-plane-unit`, `feedback-loop-unit`, `percolation-grid-unit`, `percolation-curves-unit`, `online-experts-unit`, `bandit-curves-unit`, `sparse-cells-unit`, `sparse-charts-unit`, `fluid-charts-unit`, `proof-cells-unit`, `transcendence-cells-unit`, `transcendence-charts-unit`, `borel-cells-unit`, `game-cells-unit`, `theme-literals-unit`, `colour-schemes-unit`, `slider-svg-2d-unit`, `inline-links-detect-unit`, `katex-mathml-unit`, `validate`, `concept-latex`, `katex`, `katex-mathml`, `no-inline-widgets`, `theme-literals`, `callbacks`, `backlinks`, `section-map`, `index-stats`, `plan-snapshot`, `a11y`, `inline-links`, `rerender`, `smoke`, `tour-anchors`, `topic-jsdom`, `stats`, `notation`, `draft-cards`, `slug-titles`, `starter`, `worked-examples`, `blurb-question`, `hint-leakage`, `widget-interactivity`, `math-leaks`, `doc-drift`.
+`--only <step>` runs one step. Valid names: `pages`, `vendor`, `concepts`, `quizzes`, `widgets-bundle`, `search`, `home-index`, `gallery`, `section-indexes`, `meta-pages`, `meta-nav`, `changelogs`, `recent-updates`, `tours-data`, `schema`, `widget-params`, `widget-renderers`, `widget-hydration`, `gesture-engines`, `teach-patterns-unit`, `multi-iife-split`, `html-walk`, `json-block-writer-unit`, `ajv`, `doc-drift-unit`, `progress-unit`, `quiz-events-unit`, `page-helpers-unit`, `page-concepts-unit`, `mindmap-core-unit`, `home-core-unit`, `gallery-unit`, `topics-core-unit`, `pathway-core-unit`, `dropped-condition-unit`, `widget-design-rules-unit`, `page-history-unit`, `maths-check-unit`, `plan-snapshot-unit`, `tour-anchors-unit`, `built-site-unit`, `site-pages-unit`, `static-server-unit`, `a11y-unit`, `figure-a11y-unit`, `topic-shell-unit`, `figure-layout-unit`, `projective-line-unit`, `mobius-coordinates-unit`, `mobius-circles-unit`, `mobius-dynamics-unit`, `mobius-celestial-unit`, `mobius-periods-unit`, `mobius-modular-unit`, `mobius-three-points-unit`, `linear-plane-unit`, `feedback-loop-unit`, `percolation-grid-unit`, `percolation-curves-unit`, `online-experts-unit`, `bandit-curves-unit`, `sparse-cells-unit`, `sparse-charts-unit`, `fluid-charts-unit`, `proof-cells-unit`, `transcendence-cells-unit`, `transcendence-charts-unit`, `borel-cells-unit`, `game-cells-unit`, `theme-literals-unit`, `colour-schemes-unit`, `slider-svg-2d-unit`, `inline-links-detect-unit`, `katex-mathml-unit`, `validate`, `concept-latex`, `katex`, `katex-mathml`, `no-inline-widgets`, `theme-literals`, `callbacks`, `backlinks`, `section-map`, `index-stats`, `plan-snapshot`, `a11y`, `inline-links`, `rerender`, `smoke`, `tour-anchors`, `topic-jsdom`, `stats`, `notation`, `draft-cards`, `slug-titles`, `starter`, `worked-examples`, `blurb-question`, `hint-leakage`, `widget-interactivity`, `math-leaks`, `doc-drift`.
