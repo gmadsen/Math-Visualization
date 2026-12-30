@@ -118,13 +118,13 @@
           "type": "mcq",
           "q": "On a curve $C$ of genus $g$, the linear system $|D|$ defines a morphism $\\varphi_D\\colon C \\to \\mathbb{P}^{r}$ where $r = h^0(D) - 1$. For $|D|$ to give a closed embedding, the standard sufficient condition is:",
           "choices": [
-            "$\\deg D \\ge 2g$ (then $|D|$ is very ample).",
-            "$\\deg D \\ge g + 1$.",
+            "$\\deg D \\ge 2g + 1$.",
+            "$\\deg D \\ge 2g$.",
             "$D$ is effective.",
             "$h^0(D) \\ge 2$."
           ],
           "answer": 0,
-          "explain": "On a smooth projective curve, $\\deg D \\ge 2g + 1$ guarantees very ample (and $\\ge 2g$ guarantees base-point-free + injective on tangent vectors generically). The standard cleanest threshold is $2g + 1$ ⇒ very ample, so 'at least $2g$' is the correct intuition. Of the four options, (a) is the canonical sufficient condition for very ampleness."
+          "explain": "$|D|$ gives a closed embedding exactly when $h^0(D-P-Q)=h^0(D)-2$ for all points $P,Q$, including $P=Q$. If $\\deg D\\ge 2g+1$, then $D$ and $D-P-Q$ both have degree at least $2g-1$, so neither has $h^1$ and Riemann–Roch gives the drop of $2$. Degree $2g$ is enough only for base-point-freeness: on a curve of genus $1$, a divisor of degree $2$ gives a map $C\\to\\mathbb{P}^1$ of degree $2$, not an embedding. An effective $D$, or one with $h^0(D)\\ge 2$, need not even be base-point-free."
         }
       ]
     },
@@ -166,11 +166,11 @@
           "choices": [
             "Every genus-3 curve embeds canonically as a smooth quartic in $\\mathbb{P}^2$.",
             "Non-hyperelliptic genus-3 ⇒ smooth quartic in $\\mathbb{P}^2$; hyperelliptic genus-3 ⇒ canonical image is a smooth conic, mapped $2:1$.",
-            "Every genus-3 curve embeds canonically in $\\mathbb{P}^3$ as a (2, 3) complete intersection.",
+            "Every genus-3 curve embeds canonically in $\\mathbb{P}^3$ as a $(2,3)$ complete intersection.",
             "Genus-3 curves never have a canonical embedding."
           ],
           "answer": 1,
-          "explain": "For $g = 3$: non-hyperelliptic curves embed as smooth plane quartics ($\\deg = 2g-2 = 4$ in $\\mathbb{P}^{g-1} = \\mathbb{P}^2$); hyperelliptic curves have $\\varphi_K$ factoring through $C \\xrightarrow{2:1} \\mathbb{P}^1 \\hookrightarrow \\mathbb{P}^2$ as a smooth conic. Choice (c) is the genus-4 dichotomy."
+          "explain": "For $g = 3$: non-hyperelliptic curves embed as smooth plane quartics ($\\deg = 2g-2 = 4$ in $\\mathbb{P}^{g-1} = \\mathbb{P}^2$); hyperelliptic curves have $\\varphi_K$ factoring through $C \\xrightarrow{2:1} \\mathbb{P}^1 \\hookrightarrow \\mathbb{P}^2$ as a smooth conic. A $(2,3)$ complete intersection in $\\mathbb{P}^3$ is the canonical model in genus 4, not genus 3."
         },
         {
           "type": "numeric",
@@ -207,7 +207,7 @@
             2,
             3
           ],
-          "explain": "(a) $y^2 = $ (degree 5) is hyperelliptic of genus 2. (c) $y^2 = $ (degree 7) is hyperelliptic of genus 3. (d) every genus-2 curve is hyperelliptic (canonical map is the unique $g^1_2$). The smooth plane quartic in (b) is the canonical model of a non-hyperelliptic genus-3 curve (generic case).",
+          "explain": "$y^2 = x^5 + x + 1$ (degree 5) is hyperelliptic of genus 2. $y^2 = x^7 + x^3 + 1$ (degree 7) is hyperelliptic of genus 3. Every genus-2 curve is hyperelliptic (canonical map is the unique $g^1_2$). The smooth plane quartic $x^4 + y^4 = 1$ is the canonical model of a non-hyperelliptic genus-3 curve (generic case).",
           "hint": "Hyperelliptic ⇔ $y^2 = f(x)$ with $f$ separable of degree $2g+1$ or $2g+2$, OR genus $\\le 2$."
         },
         {

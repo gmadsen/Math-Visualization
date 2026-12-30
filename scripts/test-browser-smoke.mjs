@@ -745,6 +745,129 @@ const PAGES = [
     quiz: 'ol-regret',
   },
   {
+    // Algebraic geometry. The figure modules js/figures/root-charts.mjs and digit-cells.mjs: digits, roots of 2, powers, ramification.
+    page: 'perfectoid-spaces.html',
+    interact: [
+      { widget: 'w-sum', click: '[data-cell="20"]' },
+      { widget: 'w-sum', keys: '#w-sum-board [data-cell="21"]', press: ['Enter', 'Enter', 'ArrowRight', 'ArrowRight', 'Enter', 'ArrowRight', 'Enter'] },
+      { widget: 'w-sum', keys: '#w-sum-board [data-cell="11"]', press: ['Enter', 'Enter', 'ArrowRight', 'Enter', 'ArrowRight', 'ArrowRight', 'Enter'], verify: goalState('met') },
+      { widget: 'w-values', keys: '#w-values-n', press: ['ArrowRight'] },
+      { widget: 'w-values', keys: '#w-values-board [data-mark=x]', press: ['ArrowRight'], verify: goalState('met') },
+      { widget: 'w-powers', keys: '#w-powers-board [data-cell="10"]', press: [...Array(4).fill('Enter'), 'ArrowRight', 'Enter'], verify: goalState('met') },
+      { widget: 'w-limit', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-limit', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true, 2) },
+      { widget: 'w-different', keys: '#w-different-board [data-mark=n]', press: Array(4).fill('ArrowRight'), verify: goalState('met') },
+    ],
+    outcomes: ['goal w-sum#1 met', 'goal w-values#1 met', 'goal w-powers#1 met', 'prediction w-limit#2 correct', 'goal w-different#1 met'],
+    quiz: 'pf-digits',
+  },
+  {
+    // Mathematical physics. The figure modules js/figures/conformal-charts.mjs and kac-cells.mjs: a cylinder, four points, a ring, minimal models.
+    page: 'conformal-field-theory.html',
+    interact: [
+      { widget: 'w-ring', keys: '#w-ring-l', press: ['ArrowRight'] },
+      { widget: 'w-ring', keys: '#w-ring-board [data-mark=u]', press: ['PageUp', 'PageUp', ...Array(4).fill('ArrowRight')], verify: goalState('met') },
+      { widget: 'w-cross', keys: '#w-cross-board [data-mark=z]', press: ['PageDown', 'PageDown'], verify: goalState('met') },
+      { widget: 'w-casimir', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-casimir', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true, 2) },
+      { widget: 'w-levels', keys: '#w-levels-board [data-mark=l]', press: ['PageUp', 'PageUp', ...Array(2).fill('ArrowRight')], verify: goalState('met') },
+      { widget: 'w-weights', click: '[data-cell="103"]' },
+      { widget: 'w-weights', keys: '#w-weights-board [data-cell="11"]', press: ['ArrowRight', 'Enter'], verify: goalState('met') },
+      { widget: 'w-product', click: '[data-cell="14"]' },
+      { widget: 'w-product', click: '[data-cell="31"]', verify: goalState('met') },
+    ],
+    outcomes: ['goal w-ring#1 met', 'goal w-cross#1 met', 'prediction w-casimir#2 correct', 'goal w-levels#1 met', 'goal w-weights#1 met', 'goal w-product#1 met'],
+    quiz: 'cft-critical',
+  },
+  {
+    // Probability. The figure modules js/figures/noise-charts.mjs and growth-cells.mjs: white noise, waves, variances, a growing surface.
+    page: 'stochastic-pdes.html',
+    interact: [
+      { widget: 'w-average', keys: '#w-average-m', press: ['ArrowRight', 'ArrowRight'], verify: goalState('met') },
+      { widget: 'w-average', keys: '#w-average-board [data-mark=w]', press: ['ArrowLeft'] },
+      { widget: 'w-sum', keys: '#w-sum-board [data-mark=x]', press: ['PageUp', 'PageUp'] },
+      { widget: 'w-sum', keys: '#w-sum-n', press: Array(8).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-variance', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-variance', click: '.ps-ask .mv-choice >> nth=2', verify: proofStep(true, 2) },
+      { widget: 'w-dims', keys: '#w-dims-board [data-mark=n]', press: ['ArrowLeft'], verify: goalState('met') },
+      { widget: 'w-growth', click: '[data-cell="5"]' },
+      { widget: 'w-growth', keys: '#w-growth-board [data-cell="4"]', press: ['Enter', 'ArrowRight', 'Enter'] },
+      ...[5, 3, 4, 7, 6, 5].map((k) => ({ widget: 'w-growth', click: `[data-cell="${k}"]` })),
+    ],
+    outcomes: ['goal w-average#1 met', 'goal w-sum#1 met', 'prediction w-variance#2 correct', 'goal w-dims#1 met', 'goal w-growth#1 met'],
+    quiz: 'spde-noise',
+  },
+  {
+    // Geometry. The figure module js/figures/teich-charts.mjs: shapes of a torus, the least stretching, lengths under a twist.
+    page: 'teichmueller-theory.html',
+    interact: [
+      { widget: 'w-torus', keys: '#w-torus-board [data-mark=tau]', press: ['PageUp', ...Array(4).fill('ArrowRight'), ...Array(4).fill('ArrowDown')], verify: goalState('met') },
+      { widget: 'w-stretch', keys: '#w-stretch-board [data-mark=tau]', press: [...Array(5).fill('ArrowRight'), ...Array(5).fill('ArrowDown')], verify: goalState('met') },
+      { widget: 'w-grotzsch', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-grotzsch', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true, 2) },
+      { widget: 'w-twist', keys: '#w-twist-board [data-mark=t]', press: ['PageDown', 'PageDown', 'PageDown'], verify: goalState('met') },
+    ],
+    outcomes: ['goal w-torus#1 met', 'goal w-stretch#1 met', 'prediction w-grotzsch#2 correct', 'goal w-twist#1 met'],
+    quiz: 'tt-tori',
+  },
+  {
+    // Analysis. The figure module js/figures/approx-curves.mjs: Bernstein polynomials, Runge's function, good nodes, the best line.
+    page: 'approximation-theory.html',
+    interact: [
+      { widget: 'w-bernstein', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-bernstein', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true, 2) },
+      { widget: 'w-coins', keys: '#w-coins-n', press: ['PageUp', 'PageUp', 'PageUp', 'PageUp', 'PageUp', 'ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowRight'], verify: goalState('met') },
+      { widget: 'w-interpolate', keys: '#w-interpolate-t', press: ['End'] },
+      { widget: 'w-interpolate', keys: '#w-interpolate-t', press: ['Home'] },
+      { widget: 'w-interpolate', keys: '#w-interpolate-n', press: ['ArrowLeft', 'ArrowLeft', 'ArrowLeft'], verify: goalState('met') },
+      { widget: 'w-nodes', keys: '#w-nodes-board [data-mark=z0]', press: ['PageDown', 'PageDown', ...Array(7).fill('ArrowLeft')] },
+      { widget: 'w-nodes', keys: '#w-nodes-board [data-mark=z2]', press: ['PageUp', 'PageUp', ...Array(7).fill('ArrowRight')], verify: goalState('met') },
+      { widget: 'w-minimal', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-line', keys: '#w-line-board [data-mark=b]', press: Array(8).fill('ArrowUp'), verify: goalState('met') },
+    ],
+    outcomes: ['prediction w-bernstein#2 correct', 'goal w-coins#1 met', 'goal w-interpolate#1 met', 'goal w-nodes#1 met', 'goal w-line#1 met'],
+    quiz: 'ap-weierstrass',
+  },
+  {
+    // Probability. The figure modules js/figures/extreme-cells.mjs and extreme-curves.mjs: records, maxima, shapes, floods, clusters.
+    page: 'extreme-value-theory.html',
+    interact: [
+      { widget: 'w-max', keys: '#w-max-board [data-mark=x]', press: ['PageUp', 'ArrowRight'] },
+      { widget: 'w-records', click: '[data-cell="3"]' },
+      { widget: 'w-records', keys: '#w-records-board [data-cell="3"]', press: ['ArrowLeft', 'Enter', 'ArrowLeft', 'Enter', 'ArrowLeft', 'Enter'], verify: goalState('met') },
+      { widget: 'w-harmonic', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-harmonic', click: '.ps-ask .mv-choice >> nth=2', verify: proofStep(true, 2) },
+      { widget: 'w-gumbel', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-shape', keys: '#w-shape-s', press: Array(5).fill('ArrowLeft'), verify: goalState('met') },
+      { widget: 'w-flood', keys: '#w-flood-N', press: Array(20).fill('ArrowRight') },
+      { widget: 'w-flood', keys: '#w-flood-board [data-mark=T]', press: ['ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowRight'], verify: goalState('met') },
+      { widget: 'w-clusters', click: '[data-cell="2"]' },
+      { widget: 'w-clusters', click: '[data-cell="6"]' },
+      { widget: 'w-clusters', click: '[data-cell="3"]', verify: goalState('met') },
+    ],
+    outcomes: ['goal w-records#1 met', 'prediction w-harmonic#2 correct', 'goal w-shape#1 met', 'goal w-flood#1 met', 'goal w-clusters#1 met'],
+    quiz: 'evt-maximum',
+  },
+  {
+    // Probability. The figure modules js/figures/queue-cells.mjs and queue-curves.mjs: arrivals, orders, load, uneven service.
+    page: 'queueing-theory.html',
+    interact: [
+      { widget: 'w-slots', click: '[data-cell="1"]' },
+      { widget: 'w-slots', keys: '#w-slots-board [data-cell="4"]', press: ['Enter', 'ArrowRight', 'ArrowRight', 'Enter', 'ArrowRight', 'ArrowRight', 'Enter'], verify: goalState('met') },
+      { widget: 'w-little', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-little', click: '.ps-ask .mv-choice >> nth=0', verify: proofStep(true, 2) },
+      { widget: 'w-cut', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-load', keys: '#w-load-board [data-mark=r]', press: ['PageUp', 'PageUp'], verify: goalState('met') },
+      { widget: 'w-spread', keys: '#w-spread-board [data-mark=v]', press: ['PageUp', 'PageUp'], verify: goalState('met') },
+      { widget: 'w-order', click: '[data-cell="0"]' },
+      { widget: 'w-order', click: '[data-cell="2"]' },
+      { widget: 'w-order', click: '[data-cell="1"]' },
+      { widget: 'w-order', click: '[data-cell="2"]', verify: goalState('met') },
+    ],
+    outcomes: ['goal w-slots#1 met', 'prediction w-little#2 correct', 'goal w-load#1 met', 'goal w-spread#1 met', 'goal w-order#1 met'],
+    quiz: 'qt-lindley',
+  },
+  {
     // Combinatorics. The figure module js/figures/game-cells.mjs: allowed moves, Nim against the computer, values, dominoes, stalks.
     page: 'combinatorial-games.html',
     interact: [
@@ -1345,6 +1468,55 @@ function proofStep(shown, step = 3) {
 // rendered KaTeX on the page.
 const META_PAGES = [
   {
+    // The history page: one breakthrough shown by the timeline, the globe and
+    // the text together; true scale; search; a chapter with its globe; lineages.
+    page: 'history.html',
+    katex: true,
+    check: async (page) => {
+      const title = page.locator('.hx-now .hx-ev-title'), line = page.locator('.hx-line');
+      const current = (host) => page.locator(`${host} svg text.is-now`);
+      const shows = async (name, city) => {
+        await title.filter({ hasText: name }).waitFor({ timeout: 5000 })
+          .catch(async () => { throw new AssertionFailure(`the timeline shows "${await title.textContent()}", expected "${name}"`); });
+        await current('.hx-globe').filter({ hasText: city }).waitFor({ timeout: 5000 })
+          .catch(() => { throw new AssertionFailure(`the globe does not name ${city} for "${name}"`); });
+      };
+      await shows('Algebra', 'Baghdad');
+      await line.focus();
+      await page.keyboard.press('ArrowRight');
+      await shows('al-Karajī', 'Baghdad');
+      const said = await line.getAttribute('aria-valuetext');
+      await line.scrollIntoViewIfNeeded();
+      const box = await line.boundingBox();
+      await page.mouse.move(box.x + box.width * 0.4, box.y + box.height / 2);
+      await page.mouse.down();
+      await page.mouse.move(box.x + box.width * 0.8, box.y + box.height / 2, { steps: 8 });
+      await page.mouse.up();
+      const year = Number((await line.getAttribute('aria-valuetext')).match(/^\d+/)?.[0]);
+      assert(year > 1850 && year < 1950, `dragging the timeline to 80% shows "${await line.getAttribute('aria-valuetext')}" (was "${said}")`);
+      await page.locator('.hx-scale').click();
+      await page.locator('.hx-note').filter({ hasText: /^To scale/ }).waitFor({ timeout: 5000 })
+        .catch(() => { throw new AssertionFailure('the timeline was not drawn to scale'); });
+      await page.locator('.hx-scale').click();
+      await page.locator('.hx-search').fill('Princeton');
+      await page.locator('.hx-note').filter({ hasText: /match “Princeton”/ }).waitFor({ timeout: 5000 })
+        .catch(() => { throw new AssertionFailure('searching for Princeton counted no matches'); });
+      await current('.hx-globe').filter({ hasText: 'Princeton' }).waitFor({ timeout: 5000 })
+        .catch(() => { throw new AssertionFailure('searching for Princeton did not turn the globe there'); });
+      // A chapter opens, its small figures draw, and the globe beside it follows the page.
+      const chapter = page.locator('#enlightenment details.era');
+      await page.locator('.sidetoc a[href="#enlightenment"]').click();
+      await page.locator('#enlightenment details.era[open]').waitFor({ timeout: 5000 })
+        .catch(() => { throw new AssertionFailure('the chapter did not open from its link in the contents rail'); });
+      await chapter.locator('.person', { hasText: 'Gauss' }).first().evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      await page.locator('.hx-side [aria-expanded="true"]').first().waitFor({ timeout: 5000 })
+        .catch(() => { throw new AssertionFailure('reading about Gauss opened nothing in the list beside the chapter'); });
+      const undrawn = await page.locator('.era-toy').evaluateAll((ts) => ts.filter((t) => !t.querySelector('svg, input, button')).length);
+      assert(!undrawn, `${undrawn} of the chapters' small figures drew nothing`);
+      assert((await page.locator('#lineage svg path').count()) > 20, 'the lineages drew no arcs');
+    },
+  },
+  {
     page: 'index.html',
     check: async (page) => {
       const input = page.locator('#q');
@@ -1777,7 +1949,15 @@ const PHONE_PAGES = [
   { page: 'descriptive-set-theory.html', phone: true, check: phoneWidthCheck },
   { page: 'counterexamples.html', phone: true, meta: true, katex: true, check: (page) => phoneDragCheck(page, 'mark', [['w-drop-slope', 'a']], 'w-drop-slope') },
   { page: 'combinatorial-games.html', phone: true, check: phoneWidthCheck },
+  { page: 'queueing-theory.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-load', 'r'], ['w-spread', 'v']], 'w-load') },
+  { page: 'extreme-value-theory.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-max', 'x']], 'w-max') },
+  { page: 'approximation-theory.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-line', 'a'], ['w-line', 'b']], 'w-coins') },
+  { page: 'teichmueller-theory.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-torus', 'tau'], ['w-stretch', 'tau']], 'w-torus') },
+  { page: 'stochastic-pdes.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-dims', 'n']], 'w-average') },
+  { page: 'conformal-field-theory.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-cross', 'z']], 'w-ring') },
+  { page: 'perfectoid-spaces.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-values', 'x']], 'w-values') },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
+  { page: 'history.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.
   { page: 'complex-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['w-mobius-drag-board', 'w-contour-board']) },
   { page: 'real-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['w-mvt-board']) },

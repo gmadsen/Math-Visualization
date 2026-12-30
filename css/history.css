@@ -1,0 +1,219 @@
+/* ABOUTME: The history page's own styles: the opening figure (text, globe, timeline), the chapters with their globe
+   ABOUTME: beside them, the lineages. Loaded by history.html after css/page.css; era colours in css/history-eras.css. */
+
+:root{
+  --hx-sea:color-mix(in srgb, var(--ink) 5%, var(--bg));
+  --hx-land:color-mix(in srgb, var(--mute) 32%, var(--bg));
+  --hx-coast:color-mix(in srgb, var(--mute) 58%, var(--bg));
+}
+html[data-theme="light"]{--hx-land:color-mix(in srgb, var(--ink) 13%, var(--bg))}
+/* Era colour as text. */
+.hx-era text,.hx-29,.hx-list-year,.hx-p-year,.hx-side-title{--era-text:color-mix(in srgb, var(--era-color) var(--accent-text-mix), var(--ink))}
+
+/* ---------- The page's columns ---------- */
+/* Wider than a topic page: the rail, then everything the screen has. */
+@media (min-width:1181px){
+  :root{--frame-w:min(88rem, 100vw - 4rem)}
+  body > main{width:calc(var(--frame-w) - var(--rail-w) - var(--rail-gap));
+    margin-left:calc(var(--frame-left) + var(--rail-w) + var(--rail-gap));margin-right:0}
+  html[data-hide-rail] body > main{margin-left:auto;margin-right:auto}
+  main{padding-top:1.9rem}
+}
+main > section > p{max-width:44rem}
+
+/* A figure of this page has no frame: it stands on the page itself. */
+main .widget:is(.hx-now,.hx-globe,.hx-time,.hx-side-stick,.hx-lineage){background:none;border:0;border-radius:0;padding:0;margin:0}
+
+/* ---------- Opening ---------- */
+.hx-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,25rem);column-gap:3rem;row-gap:.7rem;align-items:start}
+.hx-stage h1{margin-bottom:.6rem}
+.hx-stage .sub{max-width:36rem;margin-bottom:1.1rem;font-size:1.15rem;line-height:1.5}
+.hx-stage .hx-globe{align-self:center}
+.hx-time{grid-column:1 / -1}
+.hx-now{min-height:14rem}
+/* The breakthrough under the playhead is the headline of the figure. */
+main .hx-ev-title{font-family:var(--font-math-display);font-weight:400;font-size:1.95rem;line-height:1.2;margin:0;color:var(--heading)}
+.hx-ev-place{margin:.3rem 0 .6rem;color:var(--mute)}
+.hx-ev-text{margin:0;max-width:34rem}
+.hx-ev-more{display:flex;flex-wrap:wrap;gap:.2rem 1.6rem;margin:.5rem 0 0}
+.hx-globe-svg{width:100%;height:auto;touch-action:none;cursor:grab}
+.hx-globe-svg.is-held{cursor:grabbing}
+.hx-sea{fill:var(--hx-sea)}
+.hx-land{fill:var(--hx-land);stroke:var(--hx-coast);stroke-width:.7;stroke-linejoin:round}
+.hx-grid{fill:none;stroke:var(--ink);stroke-width:.5;opacity:.09}
+.hx-rim{fill:none;stroke:var(--hx-coast);stroke-width:1}
+.hx-city{cursor:pointer}
+.hx-dot{fill:var(--era-color);opacity:.62}
+.hx-ring{fill:transparent;stroke:none}
+.hx-city.is-now .hx-dot{opacity:1;stroke:var(--bg);stroke-width:1.5}
+.hx-city.is-now .hx-ring{stroke:var(--era-color);stroke-width:1.5}
+svg .hx-name{fill:var(--ink);paint-order:stroke;stroke:var(--hx-sea);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+svg .hx-name.is-now{font-weight:700}
+.hx-shade-in{stop-color:var(--bg);stop-opacity:0}
+.hx-shade-out{stop-color:var(--bg);stop-opacity:.55}
+
+.hx-bar{display:flex;align-items:center;gap:.6rem 1rem;flex-wrap:wrap;margin-bottom:.4rem}
+.hx-play{min-width:5.2rem;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hx-play:hover{background:var(--heading)}
+.hx-scale{min-width:9.4rem}
+main .hx-search{width:13rem;margin-left:auto;font-size:.95rem;padding:.35rem .6rem}
+.hx-line{margin:0;max-width:none;touch-action:none;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.hx-line:focus{outline:none}
+.hx-line:focus-visible{outline:2px solid var(--yellow);outline-offset:4px;border-radius:2px}
+.hx-line line{stroke:var(--line)}
+.hx-line text{font-size:12px;fill:var(--mute)}
+.hx-line .hx-tick,.hx-line .hx-era text{text-anchor:middle}
+.hx-era{cursor:pointer}
+.hx-era rect{fill:var(--era-color)}
+.hx-line .hx-era text{fill:var(--era-text)}
+.hx-era:hover text{text-decoration:underline}
+.hx-line .hx-head line{stroke:var(--ink)}
+.hx-line .hx-head circle{fill:var(--ink)}
+.hx-line .hx-flag{fill:var(--ink);font-size:13px;font-weight:700}
+circle.hx-ev{fill:var(--bg);stroke:var(--era-color);stroke-width:1.2;stroke-opacity:.55;cursor:pointer}
+circle.hx-ev.is-past{fill:var(--era-color);stroke-opacity:1}
+circle.hx-ev.is-now{stroke:var(--ink);stroke-width:2}
+circle.hx-ev.is-out{opacity:.22}
+circle.hx-ev.is-hit{fill:var(--era-color);stroke:var(--ink);stroke-opacity:1}
+.hx-note{margin:.2rem 0 0;color:var(--mute);font-size:.95rem}
+
+/* ---------- Chapters, and the globe beside them ---------- */
+.hx-story{display:grid;grid-template-columns:minmax(0,41rem) minmax(17rem,24rem);justify-content:space-between;column-gap:3rem;margin-top:5rem}
+.hx-intro{font-size:1.15rem;margin:0}
+.hx-open-all{background:none;border:0;padding:0;color:var(--blue);text-decoration:underline;text-underline-offset:.18em}
+.hx-open-all:hover{background:none;color:var(--ink)}
+.hx-chapter{margin-top:6.5rem}
+.hx-intro + .hx-chapter{margin-top:3.5rem}
+.hx-29{margin:0 0 2rem}
+.hx-29-mark{display:flex;align-items:center;min-height:6rem;color:var(--era-text);font-family:var(--font-math-display);font-size:3.3rem;line-height:1.1}
+.hx-29{container-type:inline-size}
+.hx-29-mark .katex{font-size:min(1em, 9.8cqi);white-space:nowrap}
+.hx-29-mark svg{height:6rem;width:auto;margin:0}
+.hx-29 figcaption{margin-top:.5rem;color:var(--mute);font-size:.95rem;font-style:italic;line-height:1.45;max-width:34rem}
+.hx-solid{fill:currentColor}
+.hx-bone{fill:color-mix(in srgb, currentColor 24%, var(--bg));stroke:currentColor;stroke-width:1.4}
+.hx-notch{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+.hx-greek,.hx-latin{font-size:5rem;line-height:1}
+.hx-greek{border-top:3px solid currentColor;padding-top:.35rem}
+.hx-latin small{font-family:var(--font-body);font-size:1.15rem;font-style:italic;color:var(--mute);margin:0 .6rem}
+.hx-tape{display:flex}
+.hx-tape i{display:grid;place-items:center;width:4rem;height:4.6rem;border:2px solid currentColor;border-right-width:0;font-style:normal}
+.hx-tape i:first-child{border-left:0}
+.hx-29-mark code{font-family:var(--font-mono);background:none;padding:0;color:var(--era-text);font-size:1.35rem;overflow-wrap:anywhere}
+.hx-chapter h2{font-size:2.3rem;margin:0}
+.hx-when{margin:.35rem 0 1.2rem;color:var(--mute);font-variant-numeric:tabular-nums}
+.hx-blurb{font-size:1.25rem;line-height:1.55;color:var(--lede-ink);margin:0 0 1.2rem}
+.hx-chapter > p,.era-body > :is(p,.note,.ok,.bad){font-size:var(--text-size)}
+.hx-chapter > .hx-when{font-size:1rem}
+.hx-chapter > .hx-blurb{font-size:1.25rem}
+details.era > summary{list-style:none;cursor:pointer;margin-top:1.4rem;padding:.8rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+details.era > summary::-webkit-details-marker{display:none}
+.hx-read,.hx-unread{display:block;margin-bottom:.2rem;font-weight:700;color:var(--heading);text-decoration:underline;text-decoration-color:var(--era-color);text-decoration-thickness:2px;text-underline-offset:.25em}
+.hx-unread,details[open] .hx-read,details[open] .hx-part{display:none}
+details[open] .hx-unread{display:block}
+.hx-part{display:block;color:var(--mute);line-height:1.6}
+details.era > summary:hover :is(.hx-read,.hx-unread){text-decoration-color:var(--ink)}
+
+/* A mathematician's entry in the text; choosing it turns the globe to their city. */
+.person{display:grid;grid-template-columns:2.6rem 1fr;gap:0 1.1rem;margin:2rem 0}
+.person .glyph{display:flex;align-items:flex-start;justify-content:center;padding-top:.2rem;font-family:var(--font-math-display);font-size:1.3rem;
+  color:color-mix(in srgb, var(--era-color) var(--accent-text-mix), var(--ink))}
+.person .glyph svg{width:2.6rem;height:2.6rem}
+.person .pname{font-weight:700;color:var(--heading);font-size:1.1rem}
+.person .pmeta{color:var(--mute);font-size:.95rem;font-variant-numeric:tabular-nums}
+.person .pblurb{margin-top:.35rem;line-height:1.6}
+
+.hx-side-stick{position:sticky;top:calc(var(--toc-h,3.2rem) + 1.2rem);display:flex;flex-direction:column;max-height:calc(100vh - var(--toc-h,3.2rem) - 2.4rem)}
+.hx-side-globe{flex:none;width:min(100%, 46vh);margin:0 auto}
+.hx-side-title{margin:1rem 0 .3rem;font-family:var(--font-math-display);font-size:1.3rem;color:var(--era-text)}
+.hx-list{list-style:none;margin:0;padding:0 .4rem 0 0;overflow-y:auto;min-height:6rem;scrollbar-width:thin;position:relative}
+.hx-list li + li{border-top:1px solid var(--line)}
+.hx-list button{display:grid;grid-template-columns:7.2rem 1fr;gap:.4rem;width:100%;background:none;border:0;border-radius:0;padding:.38rem 0;text-align:left;line-height:1.35;font-size:.95rem}
+.hx-list button:hover .hx-list-title{text-decoration:underline}
+.hx-list button[aria-expanded="true"] .hx-list-title{font-weight:700;color:var(--heading)}
+.hx-list-year{color:var(--era-text);font-variant-numeric:tabular-nums}
+.hx-list-more{padding:0 0 .7rem 7.6rem;font-size:.92rem;line-height:1.5}
+
+/* The chapters' small figures stand on the page, as its large ones do. */
+main .era-toy.widget{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:1.2rem 0 0;margin:2.6rem 0 0}
+.era-toy .era-toy-body .row{gap:.8rem;margin:.2rem 0}
+.era-toy .era-toy-body input[type="range"]{max-width:220px}
+.era-toy .era-toy-body :is(input[type="text"],input[type="number"]){width:140px}
+.era-toy .era-toy-body svg{margin:.55rem 0;background:var(--panel2);border-radius:6px}
+.era-toy .era-toy-body button{margin:0 .5rem 0 0}
+.era-toy .era-toy-readout{background:none;border:0;padding:0;margin-top:.7rem;color:var(--ink);font-family:var(--font-body);font-size:.98rem}
+
+/* ---------- Lineages ---------- */
+main > #lineage{margin-top:7rem}
+.hx-tabs{display:flex;flex-wrap:wrap;gap:.2rem 1.6rem;margin:1.6rem 0 0}
+.hx-tabs button{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:.3rem 0;color:var(--mute);font-size:1.05rem}
+.hx-tabs button:hover{color:var(--ink)}
+.hx-tabs button[aria-pressed="true"]{color:var(--heading);border-bottom-color:var(--ink)}
+.hx-lineage-note{margin:.8rem 0 1.4rem;color:var(--mute);font-style:italic}
+.hx-rows{display:grid;grid-template-columns:150px minmax(0,1fr)}
+.hx-arcs{margin:0;max-width:none;overflow:visible}
+.hx-arcs path{fill:none;stroke:var(--era-color);stroke-width:1.5;opacity:.6}
+.hx-arcs path:is(.is-from,.is-to){opacity:1;stroke-width:2.4}
+.hx-arcs path.is-out{opacity:.12}
+.hx-people{list-style:none;margin:0;padding:0}
+.hx-people li{position:relative;display:grid;grid-template-columns:18rem minmax(0,1fr);gap:0 1.5rem;align-items:baseline;padding:.55rem 0 .55rem 1.4rem}
+.hx-node{position:absolute;left:-6px;top:1rem;width:12px;height:12px;border-radius:50%;background:var(--era-color)}
+.is-key .hx-node{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--era-color)}
+.hx-people button{display:grid;grid-template-columns:5.4rem 1fr;gap:.4rem;background:none;border:0;padding:0;text-align:left;line-height:1.35}
+.hx-p-year{color:var(--era-text);font-variant-numeric:tabular-nums}
+.hx-p-name{color:var(--heading);font-weight:700}
+.hx-people button:hover .hx-p-name,.is-now .hx-p-name{text-decoration:underline;text-decoration-color:var(--era-color);text-underline-offset:.2em}
+.hx-people p{margin:0;font-size:.95rem;line-height:1.5;color:var(--mute)}
+.is-now p{color:var(--ink)}
+
+/* ---------- Where to next ---------- */
+.hx-further{display:grid;grid-template-columns:13rem minmax(0,1fr);gap:.55rem 1.5rem;margin:1.4rem 0 0}
+.hx-further dt{color:var(--mute);font-style:italic}
+.hx-further dd{margin:0}
+
+/* ---------- Narrower windows ---------- */
+@media (max-width:1399px){
+  .hx-stage{grid-template-columns:minmax(0,1fr) minmax(0,21rem);column-gap:2rem}
+  .hx-stage h1{font-size:2.5rem}
+}
+/* On a low screen the globe and the text give height to the timeline. */
+@media (min-width:761px) and (max-height:820px){
+  .hx-stage{grid-template-columns:minmax(0,1fr) minmax(0,19.5rem);row-gap:.4rem}
+  .hx-stage h1{font-size:2.3rem;margin-bottom:.3rem}
+  .hx-stage .sub{margin-bottom:.8rem;font-size:1.05rem}
+  .hx-now{min-height:12.5rem}
+}
+@media (max-width:1180px){
+  body > main{max-width:60rem}
+}
+@media (max-width:960px){
+  .hx-story{display:block}
+  .hx-side{display:none}
+  .hx-people li{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .hx-stage{display:flex;flex-direction:column;align-items:stretch}
+  .hx-text{display:contents}
+  .hx-stage h1{margin:0}
+  .hx-stage .hx-globe{order:1;width:min(80%,17rem);align-self:center}
+  .hx-time{order:2}
+  .hx-now{order:3}
+  /* The globe, the buttons and the line share one phone screen; search follows. */
+  .hx-time{display:grid;grid-template-columns:auto auto auto minmax(0,1fr);gap:.4rem}
+  .hx-bar{display:contents}
+  .hx-bar > button{min-width:0;padding-inline:.7rem;font-size:.95rem}
+  .hx-plot,.hx-note,main .hx-search{grid-column:1 / -1}
+  main .hx-search{order:1;width:100%;margin:0}
+  .hx-plot{overflow-x:auto}
+  .hx-rows{grid-template-columns:60px minmax(0,1fr)}
+  .hx-further{grid-template-columns:1fr;gap:.1rem}
+  .hx-further dd{margin-bottom:.7rem}
+  .hx-29-mark{font-size:2rem}
+  .hx-29-mark svg{max-width:100%;height:auto;max-height:6rem}
+  .hx-greek,.hx-latin{font-size:3.4rem}
+  .hx-tape i{width:2.5rem;height:3.1rem}
+  .hx-chapter h2{font-size:1.9rem}
+}
+@media (prefers-reduced-motion:no-preference){
+  .hx-people li,.hx-arcs path{transition:opacity 160ms}
+}
