@@ -6,6 +6,11 @@ on:
   pull_request:
     branches: [main]
 
+# A new push to a PR cancels the run it replaces; every push to main runs.
+concurrency:
+  group: verify-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   verify:
     runs-on: ubuntu-latest
