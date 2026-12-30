@@ -277,40 +277,9 @@
   .error-banner code{font-family:var(--font-mono);
     font-size:.86rem;background:var(--panel2);padding:.05rem .35rem;border-radius:3px;color:var(--ink)}
 
-  /* ---------- below the map: maintainer diagnostics + changelog ---------- */
+  /* ---------- below the map: changelog ---------- */
   .mm-below{max-width:1280px;margin:0 auto;padding:1rem 1.2rem 3rem}
-  .mm-diag{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:.2rem .9rem}
-  .mm-diag > summary{cursor:pointer;padding:.55rem 0;color:var(--ink);font-weight:600}
-  .mm-diag > summary span{color:var(--mute);font-weight:400}
-  .mm-diag[open] > summary{border-bottom:1px solid var(--line);margin-bottom:.8rem}
-  .stats-row{display:flex;flex-wrap:wrap;gap:.7rem .9rem;margin-bottom:.7rem;color:var(--mute);font-size:.85rem}
-  .stats-row b{color:var(--ink);font-weight:600}
-  .section-stats,.gap-list{background:var(--panel2);border:1px solid var(--line);border-radius:8px;
-    padding:.7rem .9rem;margin-top:1rem;font-size:.86rem;color:var(--ink);overflow-x:auto}
-  .section-stats h3{margin:0 0 .5rem;font-size:.9rem;color:var(--ink);font-weight:600}
-  .section-stats table{width:100%;border-collapse:collapse;font-size:.82rem;font-variant-numeric:tabular-nums}
-  .section-stats th{text-align:left;color:var(--mute);font-weight:500;padding:.25rem .55rem;border-bottom:1px solid var(--line)}
-  .section-stats th.num{text-align:right}
-  .section-stats td{padding:.28rem .55rem;border-bottom:1px solid var(--line)}
-  .section-stats td.num{text-align:right;color:var(--ink);font-weight:500}
-  .section-stats td.num.zero{color:var(--mute);font-weight:400}
-  .section-stats td.num.high{color:var(--yellow)}
-  .section-stats tr:last-child td{border-bottom:none}
-  .section-stats .swatch{display:inline-block;width:9px;height:9px;border-radius:2px;
-    margin-right:.45rem;vertical-align:middle;border:1px solid var(--line)}
-  .gap-list h3{margin:0 0 .4rem;font-size:.9rem;color:var(--ink);font-weight:600}
-  .gap-list ul{margin:0;padding:0;list-style:none;color:var(--mute)}
-  .gap-list ul li{margin:.18rem 0;padding:.32rem .55rem;border-radius:5px;border:1px solid transparent;cursor:pointer}
-  .gap-list ul li:hover{background:var(--panel);border-color:var(--line)}
-  .gap-list ul li:focus-visible{outline:2px solid var(--yellow);outline-offset:-2px}
-  .gap-list ul li .gtopic{color:var(--ink);font-weight:500}
-  .gap-list ul li code{font-family:var(--font-mono);font-size:.82rem;color:var(--violet)}
-  .gap-list ul li .gopen{color:var(--mute);text-decoration:none;margin-left:.4rem;font-size:.78rem}
-  .gap-list ul li .gopen:hover{color:var(--yellow)}
-  .footer-note{color:var(--mute);font-size:.84rem;margin:1rem 0 .6rem;line-height:1.6}
-  .footer-note code{font-family:var(--font-mono);
-    font-size:.82rem;background:var(--panel2);padding:.05rem .35rem;border-radius:3px}
-  .mm-reseed{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:.35rem .7rem;margin:0 0 .8rem}
+  .mm-reseed{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:.35rem .7rem;margin:.8rem 0 0}
 
   /* ---------- phone ---------- */
   @media (max-width: 720px){
@@ -448,6 +417,7 @@
         <dt><kbd>Ctrl</kbd>/<kbd>⌘</kbd>-click</dt><dd>mark a concept mastered or not</dd>
         <dt>double-click</dt><dd>open the concept in its topic page</dd>
       </dl>
+      <button type="button" class="mm-reseed" id="reseed-layout">Lay the map out again</button>
     </div>
 
     <div class="landmarks" id="landmarks"></div>
@@ -466,39 +436,6 @@
 </div>
 
 <main class="mm-below">
-  <details class="mm-diag" id="diagnostics">
-    <summary>Graph statistics <span>— for people maintaining the concept graph</span></summary>
-    <div class="stats-row" id="stats-row"></div>
-
-    <div class="section-stats" id="section-stats">
-      <h3>Per-section structural stats</h3>
-      <table>
-        <thead>
-          <tr>
-            <th>section</th>
-            <th class="num">concepts</th>
-            <th class="num">intra edges</th>
-            <th class="num">cross out</th>
-            <th class="num">cross in</th>
-            <th class="num" title="cross-topic edges out per concept">density</th>
-          </tr>
-        </thead>
-        <tbody id="section-stats-tbody"></tbody>
-      </table>
-    </div>
-
-    <div class="gap-list" id="gap-list" hidden>
-      <h3 id="gap-orphan-h" hidden>Topics with zero cross-topic prereqs</h3>
-      <ul id="gap-orphan-ul" hidden></ul>
-      <h3 id="gap-cap-h" hidden style="margin-top:.8rem">Capstones with smallest ancestor closures</h3>
-      <ul id="gap-cap-ul" hidden></ul>
-    </div>
-
-    <p class="footer-note">
-      The layout is force-directed and cached in <code>localStorage</code> (keyed to a content hash), so only the first visit after the graph changes waits for it. Faint edges are intra-topic; the stronger ones cross topic boundaries (the spine of <a href="./pathway.html">pathway</a>). The "smallest ancestor closures" list surfaces capstones whose prerequisite chain looks suspiciously thin — a guide for cross-topic prereq passes, not a hard signal.
-    </p>
-    <button class="mm-reseed" id="reseed-layout">Recompute the layout from scratch</button>
-  </details>
   <script src="./changelogs/mindmap.js"></script>
   <script src="./js/changelog.js"></script>
 </main>
@@ -553,10 +490,7 @@
   // Args are split so dynamic content can never reach innerHTML:
   //   title          — plain string, rendered via textContent
   //   bodyHtml       — trusted static HTML (caller controls; may contain <code>)
-  //   dynamicSuffix  — optional plain string (e.g. an Error.message),
-  //                    appended as a text node so any markup in it gets
-  //                    visibly escaped instead of corrupting the structure.
-  function showError(title, bodyHtml, dynamicSuffix){
+  function showError(title, bodyHtml){
     const loading = document.getElementById('loading');
     const banner  = document.getElementById('error-banner');
     if(loading) loading.style.display = 'none';
@@ -566,9 +500,6 @@
     h2.textContent = title;
     const p = document.createElement('p');
     p.innerHTML = bodyHtml;
-    if(dynamicSuffix){
-      p.appendChild(document.createTextNode(' ' + dynamicSuffix));
-    }
     banner.appendChild(h2);
     banner.appendChild(p);
     banner.hidden = false;
@@ -598,23 +529,19 @@
       sectionsData = await fetch('./concepts/sections.json').then(r=>r.json());
     } catch(e){
       showError(
-        'Couldn\'t load the concept graph',
-        'Tried <code>./concepts/bundle.js</code> first, then live JSON fetch — both failed. ' +
-        'If you opened this file via <code>file://</code>, regenerate the bundle with ' +
-        '<code>node scripts/build-concepts-bundle.mjs</code> or serve the directory via ' +
-        '<code>python3 -m http.server</code>.',
-        'Browser error: ' + (e && e.message ? e.message : String(e))
+        'The map did not load',
+        'Reload the page to try again.'
       );
+      console.error('[mindmap] neither concepts/bundle.js nor the JSON files loaded; build with node scripts/build-concepts-bundle.mjs');
       throw e;
     }
   }
   if(!topicsArr || topicsArr.length === 0){
     showError(
-      'Concept graph is empty',
-      'The bundle loaded but contains zero topics. Check that ' +
-      '<code>concepts/index.json</code> lists topics and that ' +
-      '<code>build-concepts-bundle.mjs</code> ran without errors.'
+      'The map did not load',
+      'Reload the page to try again.'
     );
+    console.error('[mindmap] concepts/bundle.js holds no topics; check concepts/index.json');
     return;
   }
 
@@ -2111,224 +2038,15 @@
     }
   });
 
-  // ---------- stats + gap detection ----------
+  // ---------- counts under the title ----------
   function updateStats(){
     const totalNodes = nodes.length;
-    const totalEdges = edges.length;
-    const crossEdges = edges.filter(e => e.cross).length;
-    const capCount = nodes.filter(n => n.isCap).length;
     const topicCount = new Set(nodes.map(n => n.topicId)).size;
     const masteredCount = window.MVProgress
       ? nodes.filter(n => MVProgress.isMastered(n.id, 'v1')).length : 0;
-    document.getElementById('stats-row').innerHTML = `
-      <span class="stat"><b>${totalNodes}</b> concepts</span>
-      <span class="stat"><b>${totalEdges}</b> prereq edges</span>
-      <span class="stat"><b>${crossEdges}</b> cross-topic</span>
-      <span class="stat"><b>${capCount}</b> capstones</span>
-      <span class="stat"><b>${masteredCount}</b> mastered</span>
-    `;
     document.getElementById('sub-summary').innerHTML =
       `<b>${totalNodes.toLocaleString('en')}</b> concepts in <b>${topicCount}</b> topics` +
       (masteredCount ? ` · you've mastered <b>${masteredCount}</b>` : '');
-  }
-
-  // Surface two structural signals that suggest incomplete prereq wiring:
-  //   1. Topics where every concept's prereqs stay inside the same topic
-  //      (zero cross-topic edges out). Foundation/prereq topics like
-  //      naive-set-theory and algebra are legitimately self-contained, so we
-  //      annotate "(prereq topic)" rather than hide them — readers can judge.
-  //   2. Capstones with the smallest ancestor closures. These aren't always
-  //      gaps (some capstones really do depend on a small subgraph), but
-  //      they're the right place to look first when auditing.
-  function buildGapList(){
-    // ---- Orphan topics ----
-    // Tally cross-topic prereq count per topic.
-    const topicCrossOut = new Map();
-    const topicNodes = new Map();
-    for(const n of nodes){
-      topicCrossOut.set(n.topicId, topicCrossOut.get(n.topicId) || 0);
-      topicNodes.set(n.topicId, (topicNodes.get(n.topicId) || 0) + 1);
-      const prereqs = byId.get(n.id)?.prereqs || [];
-      for(const p of prereqs){
-        const owner = byId.get(p);
-        if(owner && owner.topicId !== n.topicId){
-          topicCrossOut.set(n.topicId, topicCrossOut.get(n.topicId) + 1);
-        }
-      }
-    }
-    // Topic display name from sectionsData fallback.
-    const topicDisplay = new Map();
-    for(const t of topicsArr) topicDisplay.set(t.topic, t.title);
-
-    // PREREQ_TOPICS: topics that legitimately have no cross-topic prereqs out
-    // because they're foundation-level. Marked but not hidden.
-    const PREREQ_TOPICS = new Set(['naive-set-theory','algebra']);
-
-    const orphanRows = [...topicCrossOut.entries()]
-      .filter(([, n]) => n === 0)
-      .map(([t]) => ({
-        topic: t,
-        title: topicDisplay.get(t) || t,
-        section: sectionOf(t),
-        conceptCount: topicNodes.get(t) || 0,
-        isPrereq: PREREQ_TOPICS.has(t)
-      }))
-      .sort((a, b) => {
-        // legitimate prereq topics last; otherwise alphabetic by section then title
-        if(a.isPrereq !== b.isPrereq) return a.isPrereq ? 1 : -1;
-        const s = a.section.localeCompare(b.section);
-        if(s !== 0) return s;
-        return a.title.localeCompare(b.title);
-      });
-
-    const orphanUl = document.getElementById('gap-orphan-ul');
-    const orphanH = document.getElementById('gap-orphan-h');
-    if(orphanRows.length > 0){
-      orphanUl.innerHTML = orphanRows.map(r => {
-        const tag = r.isPrereq
-          ? '<span style="color:var(--mute);font-style:italic">(prereq topic — likely fine)</span>'
-          : `<span style="color:var(--pink)">${r.conceptCount} concept${r.conceptCount === 1 ? '' : 's'} · no cross-topic edges</span>`;
-        // data-topic-search drives the click handler: searches by topic title
-        // so the mindmap highlights every concept of the topic.
-        return `<li tabindex="0" role="button" aria-label="Filter mindmap by ${escHtml(r.title)}" data-topic-search="${escHtml(r.title)}" data-topic-page="${escHtml(r.topic)}.html"><span class="gtopic">${escHtml(r.title)}</span> — <span style="color:var(--mute)">${escHtml(r.section)}</span> · ${tag} <a class="gopen" href="./${escHtml(r.topic)}.html" target="_blank" rel="noopener" title="Open topic page in new tab">↗ page</a></li>`;
-      }).join('');
-      orphanUl.hidden = false; orphanH.hidden = false;
-    }
-
-    // ---- Smallest capstone closures ----
-    const capRows = [];
-    for(const cap of capstones){
-      const idx = nodeIndex.get(cap.goal);
-      if(idx == null) continue;
-      const seen = new Set([idx]);
-      const queue = [idx];
-      while(queue.length){
-        const u = queue.shift();
-        for(const v of inAdj[u]){
-          if(seen.has(v)) continue;
-          seen.add(v); queue.push(v);
-        }
-      }
-      const ancestorCount = seen.size - 1;
-      // Cross-topic edge density inside the closure.
-      let crossInClosure = 0;
-      for(const i of seen){
-        for(const p of inAdj[i]){
-          if(nodes[p].topicId !== nodes[i].topicId) crossInClosure++;
-        }
-      }
-      capRows.push({ cap, ancestorCount, crossInClosure, idx });
-    }
-    capRows.sort((a, b) => a.ancestorCount - b.ancestorCount);
-    // Show the bottom 6 OR everything below the median, whichever is smaller.
-    const median = capRows[Math.floor(capRows.length / 2)]?.ancestorCount ?? 0;
-    const SHOW_N = Math.min(6, capRows.filter(r => r.ancestorCount <= median).length);
-    const capDisplayed = capRows.slice(0, SHOW_N);
-
-    const capUl = document.getElementById('gap-cap-ul');
-    const capH = document.getElementById('gap-cap-h');
-    if(capDisplayed.length > 0){
-      capUl.innerHTML = capDisplayed.map(r => {
-        const n = nodes[r.idx];
-        return `<li tabindex="0" role="button" aria-label="Focus ${escHtml(r.cap.title)} on the mindmap" data-focus-id="${escHtml(r.cap.goal)}"><span class="gtopic">${escHtml(r.cap.title)}</span> <code>${escHtml(r.cap.goal)}</code> — <span style="color:var(--mute)">${escHtml(n.topicTitle)} · ${r.ancestorCount} ancestor${r.ancestorCount === 1 ? '' : 's'}, ${r.crossInClosure} cross-topic edge${r.crossInClosure === 1 ? '' : 's'} in closure</span> <a class="gopen" href="./${escHtml(n.topicPage)}#${escHtml(n.anchor)}" target="_blank" rel="noopener" title="Open page at this concept">↗ page</a></li>`;
-      }).join('');
-      capUl.hidden = false; capH.hidden = false;
-    }
-
-    if(orphanRows.length === 0 && capDisplayed.length === 0){
-      document.getElementById('gap-list').hidden = true;
-      return;
-    }
-    document.getElementById('gap-list').hidden = false;
-    whenKatexReady(() => {
-      renderKatex(orphanUl);
-      renderKatex(capUl);
-    });
-  }
-
-  // ---------- gap-list wiring ----------
-  // Click + Enter/Space activate a gap-list row; the "↗ page" affordance
-  // opens the topic page in a new tab. Bindings live at module scope so a
-  // future re-render of the gap-list (currently unreachable but defensive)
-  // doesn't stack listeners — the previous implementation re-bound on
-  // every buildGapList() call, flagged P3 in PR review.
-  function activateGapRow(li){
-    [...document.querySelectorAll('#gap-list li.active')].forEach(el => el.classList.remove('active'));
-    li.classList.add('active');
-  }
-  function handleGapRowActivation(li){
-    const focusId = li.dataset.focusId;
-    const topicSearch = li.dataset.topicSearch;
-    if(focusId){
-      const idx = nodeIndex.get(focusId);
-      if(idx == null) return;
-      selectNode(idx, { fly: true });
-    } else if(topicSearch){
-      // Topic-level cluster: clearer to light up the whole topic through the
-      // search box than to focus a single representative concept.
-      clearFocus();
-      searchEl.value = topicSearch;
-      runSearch();
-      closeResults();
-    } else {
-      return;
-    }
-    activateGapRow(li);
-    stage.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
-  }
-  (function wireGapListListeners(){
-    const gapList = document.getElementById('gap-list');
-    if(!gapList) return;
-    gapList.addEventListener('click', (ev) => {
-      if(ev.target.closest('.gopen')){ ev.stopPropagation(); return; }
-      const li = ev.target.closest('li');
-      if(!li) return;
-      handleGapRowActivation(li);
-    });
-    gapList.addEventListener('keydown', (ev) => {
-      if(ev.key !== 'Enter' && ev.key !== ' ') return;
-      const li = ev.target.closest('li');
-      if(!li || !gapList.contains(li)) return;
-      ev.preventDefault();
-      handleGapRowActivation(li);
-    });
-  })();
-
-  // ---------- per-section structural stats ----------
-  // Reads precomputed `__MVConcepts.sectionStats` (built by
-  // scripts/build-concepts-bundle.mjs via scripts/lib/section-stats.mjs).
-  // The browser does no recomputation here — eliminating the duplicated-
-  // algorithm-with-subtle-divergence risk flagged in PR review. The
-  // single source of truth is the lib; audit-starter-concepts.mjs reads
-  // the same lib for its CI snapshot.
-  function buildSectionStats(){
-    const tbody = document.getElementById('section-stats-tbody');
-    if(!tbody) return;
-    const precomputed = (window.__MVConcepts && window.__MVConcepts.sectionStats) || null;
-    if(!precomputed){
-      tbody.innerHTML =
-        '<tr><td colspan="6" style="color:var(--mute);font-style:italic">' +
-        'section stats unavailable — concepts/bundle.js is stale; run ' +
-        '<code>node scripts/build-concepts-bundle.mjs</code></td></tr>';
-      return;
-    }
-    const allOut = SECTION_ORDER.map(s => (precomputed[s]?.crossOut) || 0);
-    const maxOut = Math.max(...allOut, 1);
-    const rows = SECTION_ORDER.map(sec => {
-      const r = precomputed[sec] || { concepts: 0, intra: 0, crossOut: 0, crossIn: 0, density: 0 };
-      const density = typeof r.density === 'number' ? r.density : (r.concepts > 0 ? r.crossOut / r.concepts : 0);
-      const densityCls = density >= 0.5 ? 'high' : (density === 0 ? 'zero' : '');
-      const outCls = r.crossOut === maxOut && maxOut > 5 ? 'high' : (r.crossOut === 0 ? 'zero' : '');
-      return `<tr>
-        <td><span class="swatch" style="background:${SECTION_COLOR[sec]}"></span>${escHtml(sec)}</td>
-        <td class="num">${r.concepts}</td>
-        <td class="num ${r.intra === 0 ? 'zero' : ''}">${r.intra}</td>
-        <td class="num ${outCls}">${r.crossOut}</td>
-        <td class="num ${r.crossIn === 0 ? 'zero' : ''}">${r.crossIn}</td>
-        <td class="num ${densityCls}">${density.toFixed(2)}</td>
-      </tr>`;
-    });
-    tbody.innerHTML = rows.join('');
   }
 
   // After force layout settles, recenter + scale-down (never up) the bbox so
@@ -2384,8 +2102,9 @@
     saveCachedLayout();
   }
 
-  // Recompute layout: a maintainer action, so it lives with the statistics.
+  // Lay the map out again: also puts back dots the reader dragged.
   document.getElementById('reseed-layout').addEventListener('click', async () => {
+    closePopovers();
     clearCachedLayout();
     document.getElementById('loading').style.display = 'flex';
     stage.scrollIntoView({ block: 'start' });
@@ -2431,8 +2150,6 @@
   }
 
   // ---------- run ----------
-  buildSectionStats();
-  buildGapList();
   updateStats();
   buildEdges();
   buildNodes();
@@ -2476,9 +2193,6 @@
     } catch(_) { /* ignore */ }
   })();
 
-  // Diagnostics and other static text with math (the panel, results and
-  // tooltip typeset themselves when they render).
-  whenKatexReady(() => renderKatex(document.querySelector('.mm-below')));
 })();
 </script>
 </body>

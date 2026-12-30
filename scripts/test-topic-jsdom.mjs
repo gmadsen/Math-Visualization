@@ -682,14 +682,12 @@ if (RUN_EXTRAS) describe('pathway.html jsdom', () => {
 // topic boot test would mis-fire. Targeted regression checks:
 //   - boots without script errors
 //   - the concept graph renders (≥ 500 edges)
-//   - per-section stats table populates with 13 section rows (one per section)
-//   - gap-list orphan + capstone panels populate
 //   - Enter in the search box focuses the top result and opens its details
 //     panel, and the "Everything it builds on" control lights up its whole
 //     prerequisite chain (the real-input version of this path, with layout
 //     and camera, is in test-browser-smoke.mjs)
 if (RUN_EXTRAS) describe('mindmap.html jsdom', () => {
-  test('boots, layout completes, section-stats and gap-list populate', async () => {
+  test('boots, layout completes, search opens a concept', async () => {
     const file = 'mindmap.html';
     const abs = join(repoRoot, file);
     if (!existsSync(abs)) return;
@@ -759,28 +757,6 @@ if (RUN_EXTRAS) describe('mindmap.html jsdom', () => {
     assert.ok(
       edgeCount >= 500,
       `expected ≥ 500 mindmap edges; got ${edgeCount}`,
-    );
-
-    // Section-stats table populates with one row per section in sections.json.
-    const statRows = doc.querySelectorAll('#section-stats-tbody tr');
-    assert.equal(
-      statRows.length,
-      13,
-      `expected 13 section-stats rows (one per section); got ${statRows.length}`,
-    );
-
-    // Gap-list panels populate. Orphan list should at least surface the two
-    // legitimate prereq topics (algebra, naive-set-theory). Smallest-capstone
-    // list should always have entries (capstones never get to 0).
-    const orphanRows = doc.querySelectorAll('#gap-orphan-ul li');
-    const capRows = doc.querySelectorAll('#gap-cap-ul li');
-    assert.ok(
-      orphanRows.length >= 2,
-      `expected ≥ 2 orphan rows (the legit prereq foundations); got ${orphanRows.length}`,
-    );
-    assert.ok(
-      capRows.length > 0,
-      `expected smallest-capstone list to have entries; got ${capRows.length}`,
     );
 
     // Search → Enter → details panel for the top result.

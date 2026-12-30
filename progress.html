@@ -249,7 +249,8 @@
 
   if(!MVC || !MVC.topics){
     totalsReadout.textContent =
-      'Could not load concepts/bundle.js.\nRun `node scripts/build-concepts-bundle.mjs` and reload.';
+      'Your progress could not be shown, because the list of concepts did not load. Reload the page to try again.';
+    console.error('[progress] concepts/bundle.js did not load; build it with node scripts/build-concepts-bundle.mjs');
     return;
   }
 
