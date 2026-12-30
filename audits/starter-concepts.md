@@ -21,7 +21,7 @@ reach into upstream foundations or stay within their own cluster.
 | Modular forms & L-functions | 116 | 172 | 64 | 32 | 0.552 |
 | Algebraic geometry | 213 | 328 | 76 | 37 | 0.357 |
 | Combinatorics & graph theory | 93 | 95 | 38 | 6 | 0.409 |
-| Mathematical physics | 81 | 90 | 45 | 5 | 0.556 |
+| Mathematical physics | 83 | 93 | 45 | 5 | 0.542 |
 | Control theory & optimization | 67 | 72 | 29 | 10 | 0.433 |
 | Learning theory & data science | 56 | 60 | 31 | 1 | 0.554 |
 
