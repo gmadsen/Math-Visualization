@@ -5,7 +5,7 @@ description: Check a topic page's mathematics against textbooks and correct it -
 
 `/maths-check <slug>…` checks those pages. `node scripts/maths-check.mjs` shows every page's state: unchecked, in progress, checked, or changed since its check.
 
-Needs the `textbook-library` skill, which is on the owner's machine only. Without it, stop and say so: a check from memory is not a check.
+Needs the `research-library` skill, which is on the owner's machine only. Without it, stop and say so: a check from memory is not a check.
 
 ## What is checked
 
