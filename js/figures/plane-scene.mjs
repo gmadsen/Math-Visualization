@@ -94,18 +94,18 @@ export function record(figure, page = null) {
       /** A region the reader taps. @param {string} key @param {string} label @param {boolean | null} pressed @param {Pt[]} outline @param {() => void} onTap */
       tap: (key, label, pressed, outline, onTap) => { taps.push({ key, label, pressed, outline, onTap, plane: k }); },
       /**
-       * A point the reader moves on a grid of `step`, among the places `ok` allows; `flat` and `vert` keep it on a line. `say` words its place for a screen reader.
+       * A point the reader moves on a grid of `step`, among the places `ok` allows; `flat` and `vert` keep it on a line. `say` words its place for a screen reader; `by` replaces the step of the arrow keys (d is ±1 in one direction), and `move` gets what it returns.
        * @param {string} key @param {string} label @param {Pt} z
-       * @param {{ ok: (z: Pt) => boolean, step?: number, flat?: boolean, vert?: boolean, color?: string, r?: number, say?: (z: Pt) => string }} o @param {(z: Pt) => void} move
+       * @param {{ ok: (z: Pt) => boolean, step?: number, flat?: boolean, vert?: boolean, color?: string, r?: number, say?: (z: Pt) => string, by?: (d: Pt) => any }} o @param {(z: Pt) => void} move
        */
-      drag(key, label, z, { ok, step = 0.5, flat = false, vert = false, color = 'var(--yellow)', r = 9, say = fmt }, move) {
+      drag(key, label, z, { ok, step = 0.5, flat = false, vert = false, color = 'var(--yellow)', r = 9, say = fmt, by }, move) {
         const go = (/** @type {Pt} */ w) => {
           const v = /** @type {Pt} */ (w.map((c) => Math.round(c / step) * step + 0));
           if (flat) v[1] = z[1];
           if (vert) v[0] = z[0];
           if (ok(v) && (v[0] !== z[0] || v[1] !== z[1])) move(v);
         };
-        handles.set(key, { key, label, z, said: say(z), color, r, plane: k, go, by: (d) => go(add(z, [d[0] * step, d[1] * step])) });
+        handles.set(key, { key, label, z, said: say(z), color, r, plane: k, go, by: by ? (d) => move(by(d)) : (d) => go(add(z, [d[0] * step, d[1] * step])) });
       },
     };
   }
