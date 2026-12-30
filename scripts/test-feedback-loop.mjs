@@ -67,9 +67,14 @@ test('the pendulum comes to rest exactly when both poles are to the left', () =>
     const [p, q] = gainPoles(K), right = Math.max(p[0], q[0]);
     near(p[0] + q[0], -K[1]); near(p[0] * q[0] - p[1] * q[1], K[0] - 1);
     assert.equal(fate(K) === 'rest', right < -1e-9, `K=${K}`);
+    if (fate(K) === 'stops') assert.ok(p[0] === 0 && p[1] === 0 && q[0] < 0);
     if (fate(K) === 'swings') assert.ok(p[0] === 0 && p[1] !== 0);
     for (const z of [p, q]) assert.ok(z[0] >= -5 && z[0] <= 2 && Math.abs(z[1]) <= 3.5, `the pole ${z} is off the chart`);
   }
+});
+
+test('what the pendulum does at k = 1 depends on d', () => {
+  assert.deepEqual([[1, 1], [1, 0], [1, -1], [0, 2], [2, 0], [2, 1]].map(fate), ['stops', 'falls', 'falls', 'falls', 'swings', 'rest']);
 });
 
 test('rank 1 happens exactly on the two eigenlines, which A keeps', () => {

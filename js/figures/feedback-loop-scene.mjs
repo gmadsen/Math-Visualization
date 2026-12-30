@@ -63,9 +63,11 @@ export function roots(b, c) {
 }
 /** The poles of θ″ = θ − kθ − dθ′. @param {V} K */
 export const gainPoles = ([k, d]) => roots(d, k - 1);
-/** What that pendulum does. @param {V} K @returns {'rest' | 'swings' | 'falls'} */
+/** What that pendulum does. @param {V} K @returns {'rest' | 'stops' | 'swings' | 'falls'} */
 export function fate([k, d]) {
   if (k > 1 + EPS && d > EPS) return 'rest';
+  // θ″ + dθ′ = 0: the speed dies out, and θ tends to θ₀ + ω₀/d.
+  if (Math.abs(k - 1) < EPS && d > EPS) return 'stops';
   return k > 1 + EPS && Math.abs(d) < EPS ? 'swings' : 'falls';
 }
 
@@ -229,7 +231,7 @@ export function pairTeX(p, q) {
   if (p[1] !== 0) { const im = num(Math.abs(p[1]), 2); return `${p[0] === 0 ? '' : num(p[0], 2)}\\pm ${im === '1' ? '' : im}i`; }
   return p[0] === q[0] ? `${tex(p)}\\text{ twice}` : `${tex(p)},\\ ${tex(q)}`;
 }
-const FATE = { rest: 'The pendulum comes to rest upright.', swings: 'It swings for ever.', falls: 'It falls.' };
+const FATE = { rest: 'The pendulum comes to rest upright.', stops: 'It stops, but not upright.', swings: 'It swings for ever.', falls: 'It falls.' };
 const degrees = (/** @type {number} */ r) => num((r * 180) / Math.PI, 1);
 
 /** @param {Mode} mode @param {State} s */
@@ -381,7 +383,7 @@ export const GOALS = {
     },
     {
       goal: 'Choose the damping so that no frequency comes out larger than it went in.',
-      check: ({ zeta }) => (peak(zeta) <= 1 + EPS ? true : `the peak of the curve is $${num(peak(zeta), 3)}$.`),
+      check: ({ zeta }) => (peak(zeta) <= 1 + EPS ? true : `the peak of the curve is $${num(peak(zeta), 4)}$.`),
       why: 'The peak disappears at $\\zeta=1/\\sqrt2\\approx0.71$.',
     },
     {
@@ -512,7 +514,7 @@ export function scene(mode, s, w, h, { measure = estimateSize } = {}) {
     const mid = -s.K[1] / 2;
     add('locus', 1, poly(1, [[mid, -3.5], [mid, 3.5]]) + poly(1, [[-5, 0], [2, 0]]), `stroke:var(--violet);stroke-width:2;${DASH}`);
     lines.push([px(1, [mid, -3.5]), px(1, [mid, 3.5])]);
-    const [p, q] = gainPoles(s.K), color = { rest: 'green', swings: 'yellow', falls: 'pink' }[fate(s.K)];
+    const [p, q] = gainPoles(s.K), color = { rest: 'green', stops: 'yellow', swings: 'yellow', falls: 'pink' }[fate(s.K)];
     dot('r2', 'p₂', 1, q, color); dot('r1', 'p₁', 1, p, color);
     dot('K', 'K', 0, s.K, 'yellow');
   } else if (mode === 'reach') {
