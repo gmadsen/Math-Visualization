@@ -949,7 +949,9 @@ function stageShows(says, { themes, names = [] } = {}) {
   return async (w) => {
     await figureSays(says, { themes })(w);
     if ((await w.getAttribute('data-stage')) === 'none') { assert(!(await w.locator('.mv-stage').isVisible()), 'the empty stage is shown'); return; }
-    const got = await w.locator('.mv-stage').evaluate((el) => {
+    const got = await w.locator('.mv-stage').evaluate(async (el) => {
+      // A change replaces the names at once and places them in the next animation frame, before anything is painted.
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
       const canvas = el.querySelector('canvas'), box = el.getBoundingClientRect(), probe = document.createElement('canvas');
       probe.width = 80; probe.height = 64;
       const ctx = probe.getContext('2d');

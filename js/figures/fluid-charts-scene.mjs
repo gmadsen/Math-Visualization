@@ -294,8 +294,10 @@ export function scene(mode, s, w, h, { measure } = {}) {
     const way = (/** @type {V} */ at, /** @type {V} */ v) => (o ? (dist(o, at) < 1e-9 ? [] : circle(o, dist(o, at))) : far(at, v));
     curve('way-a', 0, way(FIRST, va), 'stroke:var(--blue);stroke-width:1.5;stroke-dasharray:5 4');
     curve('way-b', 0, way(s.b, vb), 'stroke:var(--yellow);stroke-width:1.5;stroke-dasharray:5 4');
+    // One scale for both arrows, so that their lengths compare the speeds.
+    const scale = Math.min(14, 2 / Math.max(Math.hypot(...va), Math.hypot(...vb), 1e-9));
     const arrow = (/** @type {string} */ id, /** @type {V} */ at, /** @type {V} */ v, /** @type {string} */ color) => {
-      const n = Math.hypot(...v), len = Math.min(2, 14 * n), u = /** @type {V} */ ([v[0] / n, v[1] / n]), tip = /** @type {V} */ ([at[0] + len * u[0], at[1] + len * u[1]]), k = Math.min(0.25, len / 2);
+      const n = Math.hypot(...v), len = scale * n, u = /** @type {V} */ ([v[0] / n, v[1] / n]), tip = /** @type {V} */ ([at[0] + len * u[0], at[1] + len * u[1]]), k = Math.min(0.25, len / 2);
       curve(id, 0, n === 0 ? [] : [at, tip, [tip[0] - k * (u[0] - 0.6 * u[1]), tip[1] - k * (u[1] + 0.6 * u[0])], tip, [tip[0] - k * (u[0] + 0.6 * u[1]), tip[1] - k * (u[1] - 0.6 * u[0])]], `stroke:var(--${color});stroke-width:3`);
     };
     arrow('go-a', FIRST, va, 'blue'); arrow('go-b', s.b, vb, 'yellow');
