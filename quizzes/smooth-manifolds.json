@@ -9,11 +9,11 @@
           "q": "A smooth atlas on $M$ is a collection of charts $\\{(U_\\alpha,\\varphi_\\alpha)\\}$ covering $M$ such that:",
           "choices": [
             "each $\\varphi_\\alpha$ is a linear isomorphism",
-            "the transition maps $\\varphi_\\beta\\circ\\varphi_\\alpha^{-1}$ are $C^\\infty$ diffeomorphisms between open subsets of $\\mathbb{R}^n$",
             "the charts are pairwise disjoint",
+            "the transition maps $\\varphi_\\beta\\circ\\varphi_\\alpha^{-1}$ are $C^\\infty$ diffeomorphisms between open subsets of $\\mathbb{R}^n$",
             "$M$ is compact"
           ],
-          "answer": 1,
+          "answer": 2,
           "explain": "Smoothness of transition maps between Euclidean patches is exactly what lifts calculus from $\\mathbb{R}^n$ to $M$. No disjointness, compactness, or linearity is required."
         },
         {
@@ -27,12 +27,12 @@
           "type": "mcq",
           "q": "The transition map between the two stereographic charts on $S^2$ is:",
           "choices": [
-            "the identity map",
             "inversion in the unit circle, $(u,v)\\mapsto (u,v)/(u^2+v^2)$",
+            "the identity map",
             "a rotation by $\\pi$",
             "only continuous, not smooth"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "Composing the two stereographic projections gives $(u,v)\\mapsto(u,v)/(u^2+v^2)$, a $C^\\infty$ diffeomorphism of $\\mathbb{R}^2\\setminus\\{0\\}$."
         }
       ],
@@ -41,12 +41,12 @@
           "type": "mcq",
           "q": "The circle $S^1$ admits a smooth atlas with two charts. Which statement is a correct counterexample showing that a single chart cannot cover $S^1$?",
           "choices": [
-            "A single chart would require a homeomorphism $S^1\\to\\mathbb{R}$, but $S^1$ is compact and $\\mathbb{R}$ is not",
+            "The transition map of a single-chart atlas would not be smooth",
             "A single chart is disallowed by the definition of manifold regardless of topology",
             "No open subset of $\\mathbb{R}$ can be diffeomorphic to an arc of $S^1$",
-            "The transition map of a single-chart atlas would not be smooth"
+            "A single chart would require a homeomorphism $S^1\\to\\mathbb{R}$, but $S^1$ is compact and $\\mathbb{R}$ is not"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "A single chart would require a homeomorphism from all of $S^1$ onto an open subset of $\\mathbb{R}$. But $S^1$ is compact and a continuous bijection from a compact space to a Hausdorff space is a homeomorphism onto its image; no open subset of $\\mathbb{R}$ is compact, so no such homeomorphism exists."
         },
         {
@@ -60,12 +60,12 @@
           "type": "mcq",
           "q": "Which of the following is the correct order of steps in verifying that two charts $(U,\\varphi)$ and $(V,\\psi)$ are smoothly compatible?",
           "choices": [
-            "Check $U\\cap V\\ne\\emptyset$, then verify $\\psi\\circ\\varphi^{-1}$ is $C^\\infty$ on $\\varphi(U\\cap V)$, then verify $\\varphi\\circ\\psi^{-1}$ is $C^\\infty$ on $\\psi(U\\cap V)$",
             "Check $\\varphi\\circ\\psi^{-1}$ is $C^\\infty$, then verify $U$ and $V$ are disjoint",
+            "Check $U\\cap V\\ne\\emptyset$, then verify $\\psi\\circ\\varphi^{-1}$ is $C^\\infty$ on $\\varphi(U\\cap V)$, then verify $\\varphi\\circ\\psi^{-1}$ is $C^\\infty$ on $\\psi(U\\cap V)$",
             "Verify $\\varphi=\\psi$ on $U\\cap V$, then check surjectivity",
             "Verify $U\\cap V=\\emptyset$, then the charts are automatically compatible"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "Two charts are smoothly compatible when their overlap is open (possibly empty) and both transition maps $\\psi\\circ\\varphi^{-1}$ and $\\varphi\\circ\\psi^{-1}$ are $C^\\infty$. If the overlap is empty they are trivially compatible, skipping the smoothness check."
         }
       ]
@@ -75,10 +75,10 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "What is the dimension of the matrix Lie group $\\mathrm{SO}(n)$?",
+          "q": "What is the dimension of the matrix group $\\mathrm{SO}(3)$?",
           "answer": 3,
           "tol": 0.000001,
-          "explain": "$\\mathrm{SO}(n)$ has dimension $n(n-1)/2$; for $n=3$ this is $3(3-1)/2=3$ — reflecting the three Euler angles."
+          "explain": "$\\mathrm{SO}(n)$ has dimension $n(n-1)/2$. For $n=3$ this is $3$: an axis (two numbers) and an angle (one number)."
         },
         {
           "type": "mcq",
@@ -106,18 +106,18 @@
           "q": "The unitary group $\\mathrm{U}(n)$ is cut out of $\\mathrm{GL}_n(\\mathbb{C})$ by $A^*A=I$. What is its real dimension for $n=2$?",
           "answer": 4,
           "tol": 0.000001,
-          "explain": "$\\mathrm{U}(n)$ has real dimension $n^2$. For $n=2$ this gives $4$. (Concretely: $\\mathrm{U}(2)\\cong \\mathrm{U}(1)\\times\\mathrm{SU}(2)/\\mathbb{Z}_2$, with $\\dim\\mathrm{U}(1)=1$ and $\\dim\\mathrm{SU}(2)=3$.)"
+          "explain": "$\\mathrm U(n)$ has real dimension $n^2$, so $4$ for $n=2$. (Also $\\mathrm U(2)\\cong(\\mathrm U(1)\\times\\mathrm{SU}(2))/\\{\\pm1\\}$, with the dimensions $1+3$.)"
         },
         {
           "type": "mcq",
           "q": "Why is the cone $C=\\{(x,y,z):z^2=x^2+y^2\\}\\subset\\mathbb{R}^3$ NOT a smooth manifold near the apex $(0,0,0)$?",
           "choices": [
             "The cone is not connected near the apex",
-            "Any neighbourhood of the apex in $C$ is not homeomorphic to an open subset of $\\mathbb{R}^2$ — removing the apex disconnects it into two components, while removing a point from a $2$-disk leaves one component",
+            "Smoothness requires an analytic parametrization, which the cone does not admit",
             "The cone fails to be Hausdorff at the apex",
-            "Smoothness requires an analytic parametrization, which the cone does not admit"
+            "Any neighbourhood of the apex in $C$ is not homeomorphic to an open subset of $\\mathbb{R}^2$ — removing the apex disconnects it into two components, while removing a point from a $2$-disk leaves one component"
           ],
-          "answer": 1,
+          "answer": 3,
           "explain": "Take any small neighbourhood $U$ of the apex in $C$. Then $U\\setminus\\{0\\}$ has two connected components (the two half-cones). But for any point in a smooth $2$-manifold, removing it leaves a connected punctured disk. So no such neighbourhood is homeomorphic to $\\mathbb{R}^2$, and $C$ fails even to be a topological manifold at the apex — smoothness is not the issue, the topology is."
         },
         {
@@ -142,7 +142,7 @@
           "q": "A map $f\\colon M\\to N$ between smooth manifolds is smooth iff:",
           "choices": [
             "$f$ is continuous",
-            "for every chart $(U,\\varphi)$ on $M$ and $(V,\\psi)$ on $N$ with $f(U)\\subseteq V$, the coordinate representative $\\psi\\circ f\\circ\\varphi^{-1}$ is $C^\\infty$",
+            "$f$ is continuous, and for every chart $(U,\\varphi)$ on $M$ and $(V,\\psi)$ on $N$ the map $\\psi\\circ f\\circ\\varphi^{-1}$ is $C^\\infty$ where it is defined",
             "$f$ is a homeomorphism onto its image",
             "$f$ is linear in some chart"
           ],
@@ -154,11 +154,11 @@
           "q": "A diffeomorphism $f\\colon M\\to N$ is:",
           "choices": [
             "a smooth map",
-            "a smooth bijection whose inverse is also smooth",
             "any homeomorphism",
+            "a smooth bijection whose inverse is also smooth",
             "a linear bijection"
           ],
-          "answer": 1,
+          "answer": 2,
           "explain": "Diffeomorphisms are the isomorphisms of the smooth category: smooth, bijective, with smooth inverse. A smooth bijection need not be a diffeomorphism — consider $x\\mapsto x^3$ on $\\mathbb{R}$, whose inverse is not smooth at $0$."
         },
         {
@@ -186,13 +186,13 @@
           "type": "mcq",
           "q": "Which condition on a smooth map $f\\colon M\\to N$ is necessary AND sufficient for $f$ to be a local diffeomorphism at $p\\in M$?",
           "choices": [
-            "$f$ is injective near $p$",
             "$df_p\\colon T_pM\\to T_{f(p)}N$ is an isomorphism (in particular, $\\dim M = \\dim N$)",
+            "$f$ is injective near $p$",
             "$f$ is surjective onto $N$",
             "$f$ pulls back smooth functions to smooth functions"
           ],
-          "answer": 1,
-          "explain": "The inverse function theorem: $f$ is a local diffeomorphism at $p$ iff $df_p$ is a linear isomorphism, which forces $\\dim M=\\dim N$. Injectivity near $p$ is implied but not sufficient (think $x\\mapsto x^3$). Every smooth map pulls back smooth functions."
+          "answer": 0,
+          "explain": "By the inverse function theorem, $f$ is a local diffeomorphism at $p$ if $df_p$ is an isomorphism. The chain rule gives the converse. Then $\\dim M=\\dim N$. Injectivity near $p$ is necessary but not sufficient, as $x\\mapsto x^3$ shows. Every smooth map pulls back smooth functions to smooth functions."
         },
         {
           "type": "numeric",
@@ -226,7 +226,7 @@
         },
         {
           "type": "numeric",
-          "q": "What is the dimension of the tangent bundle $TM$ of a smooth $n$-manifold $M$?",
+          "q": "What is the dimension of the tangent bundle $TM$ of a smooth $3$-manifold $M$?",
           "answer": 6,
           "tol": 0.000001,
           "explain": "$TM$ has dimension $2n$; for $n=3$ this is $6$."
@@ -263,12 +263,12 @@
           "type": "mcq",
           "q": "Which is a correct counterexample showing that the tangent bundle $TS^2$ is not trivial (i.e., $TS^2\\ncong S^2\\times\\mathbb{R}^2$)?",
           "choices": [
-            "The hairy ball theorem: every smooth vector field on $S^2$ must vanish somewhere, so no global frame exists",
+            "$TS^2$ has the wrong Euler characteristic to be trivial",
             "$S^2$ is compact, and compact manifolds never have trivial tangent bundles",
             "A rank-$2$ bundle over a $2$-manifold is always non-trivial",
-            "$TS^2$ has the wrong Euler characteristic to be trivial"
+            "The hairy ball theorem: every smooth vector field on $S^2$ must vanish somewhere, so no global frame exists"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "A trivial rank-$n$ bundle admits $n$ everywhere-linearly-independent global sections, i.e., a global frame. The hairy ball theorem asserts every tangent vector field on $S^2$ vanishes somewhere, so no non-vanishing global section exists, let alone a full frame. Hence $TS^2$ is non-trivial."
         }
       ]
@@ -280,12 +280,12 @@
           "type": "mcq",
           "q": "The tangent bundle $TM$ of a smooth $n$-manifold $M$ is:",
           "choices": [
-            "a rank-$n$ real vector bundle over $M$; its total space is a smooth $2n$-manifold whose fibre over $p$ is $T_pM$",
             "a subset of $M\\times\\mathbb{R}^n$ isomorphic to $M\\times\\mathbb{R}^n$ for every $M$",
+            "a rank-$n$ real vector bundle over $M$; its total space is a smooth $2n$-manifold whose fibre over $p$ is $T_pM$",
             "a rank-$2n$ vector bundle over $M$",
             "the dual of the cotangent bundle only when $M$ is orientable"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "$TM=\\bigsqcup_{p\\in M}T_pM$ is a rank-$n$ vector bundle over $M$; each fibre is an $n$-plane, and the total space is a smooth manifold of dimension $2n$. $TM$ is trivial ($\\cong M\\times\\mathbb{R}^n$) iff $M$ is parallelizable — false in general (e.g. $S^2$)."
         },
         {
@@ -314,11 +314,11 @@
           "q": "A smooth manifold $M$ is called parallelizable if $TM$ is trivial (isomorphic to $M\\times\\mathbb{R}^n$). Which list is correct?",
           "choices": [
             "Every sphere $S^n$ is parallelizable",
-            "$S^1$, $S^3$, and $S^7$ are the only parallelizable spheres (a theorem of Adams / Bott–Milnor / Kervaire)",
+            "$S^n$ is parallelizable iff $n$ is even",
             "No sphere is parallelizable",
-            "$S^n$ is parallelizable iff $n$ is even"
+            "$S^1$, $S^3$, and $S^7$ are the only parallelizable spheres (a theorem of Adams / Bott–Milnor / Kervaire)"
           ],
-          "answer": 1,
+          "answer": 3,
           "explain": "A classical theorem: $S^n$ is parallelizable iff $n\\in\\{1,3,7\\}$, corresponding to the multiplicative structures on $\\mathbb{C},\\mathbb{H},\\mathbb{O}$. The hairy-ball theorem handles $S^2$; more is needed for higher dimensions."
         },
         {
@@ -332,12 +332,12 @@
           "type": "mcq",
           "q": "Let $X\\in\\mathfrak{X}(M)$ act on $C^\\infty(M)$ as a derivation. Which property is NOT required?",
           "choices": [
-            "$\\mathbb{R}$-linearity: $X(af+bg)=aXf+bXg$",
-            "Leibniz: $X(fg)=fX(g)+gX(f)$",
             "Multiplicativity: $X(fg)=X(f)X(g)$",
+            "Leibniz: $X(fg)=fX(g)+gX(f)$",
+            "$\\mathbb{R}$-linearity: $X(af+bg)=aXf+bXg$",
             "$X$ is local: if $f=g$ near $p$ then $(Xf)(p)=(Xg)(p)$"
           ],
-          "answer": 2,
+          "answer": 0,
           "explain": "Derivations are $\\mathbb{R}$-linear Leibniz operators, automatically local (locality follows from Leibniz applied to bump functions). Multiplicativity $X(fg)=X(f)X(g)$ is the defining property of a ring homomorphism, not a derivation; derivations detect infinitesimal deformations, homomorphisms detect point evaluations."
         }
       ]
@@ -350,11 +350,11 @@
           "q": "A smooth map $f\\colon M^m\\to N^n$ is an immersion at $p$ iff $df_p$:",
           "choices": [
             "is surjective",
-            "is injective (equivalently, has rank $m$)",
             "has rank $n$",
+            "is injective (equivalently, has rank $m$)",
             "is the zero map"
           ],
-          "answer": 1,
+          "answer": 2,
           "explain": "Immersion = injective differential, rank $m$. Submersion is the surjective case with rank $n$."
         },
         {
@@ -374,21 +374,21 @@
             "no Euclidean space in general"
           ],
           "answer": 2,
-          "explain": "Whitney (1944): every smooth $n$-manifold embeds smoothly in $\\mathbb{R}^{2n}$, and immerses in $\\mathbb{R}^{2n-1}$."
+          "explain": "Whitney (1944): every smooth $n$-manifold with $n\\ge1$ embeds in $\\mathbb R^{2n}$. For $n\\ge2$ it immerses in $\\mathbb R^{2n-1}$."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "The figure-eight $f:\\mathbb{R}\\to\\mathbb{R}^2$, $f(t)=(\\sin 2t,\\sin t)$, is an injective immersion but not an embedding. Which property fails?",
+          "q": "The map $f\\colon(-\\pi,\\pi)\\to\\mathbb R^2$, $f(t)=(\\sin2t,\\sin t)$, is an injective immersion but not an embedding. Which property fails?",
           "choices": [
+            "$f$ is not a homeomorphism onto its image: points with $t$ near $\\pi$ come close to $f(0)$",
+            "$f$ is not an immersion: $f'(t)=0$ for some $t$",
             "$f$ is not injective: $f(0)=f(\\pi)$",
-            "$f$ is not an immersion: $df_t$ is zero at some $t$",
-            "$f$ is not a topological embedding: the induced topology on $f(\\mathbb{R})$ differs from the subspace topology of $\\mathbb{R}^2$ near the crossing point",
-            "$f(\\mathbb{R})$ is not a manifold of any dimension"
+            "$f$ is not smooth at the crossing"
           ],
-          "answer": 2,
-          "explain": "$f$ is injective and $df_t$ is everywhere non-zero, so it is an injective immersion. However, the image is a figure-eight whose crossing point has a neighbourhood in $f(\\mathbb{R})$ that is not homeomorphic to an interval: nearby points in the domain map to four branches meeting at the origin, whereas the subspace topology sees all four. Thus $f$ is not a homeomorphism onto its image and fails to be an embedding."
+          "answer": 0,
+          "explain": "$f$ is injective on the open interval, since $\\pi$ does not belong to it, and $f'(t)=(2\\cos2t,\\cos t)$ is never $0$. But for $t\\to\\pi$ we have $f(t)\\to f(0)$, although $t$ stays far from $0$. So the inverse map from the image to the interval is not continuous."
         },
         {
           "type": "numeric",
@@ -419,11 +419,11 @@
           "q": "An integral curve of a smooth vector field $X\\in\\mathfrak{X}(M)$ through $p$ is a smooth curve $\\gamma\\colon I\\to M$ with $\\gamma(0)=p$ satisfying:",
           "choices": [
             "$\\gamma'(t)=0$ for all $t$",
-            "$\\gamma'(t)=X_{\\gamma(t)}$ for all $t\\in I$",
+            "$\\gamma(t)\\in\\operatorname{supp}(X)$ for all $t$",
             "$X_{\\gamma(t)}=0$ for all $t\\in I$",
-            "$\\gamma(t)\\in\\operatorname{supp}(X)$ for all $t$"
+            "$\\gamma'(t)=X_{\\gamma(t)}$ for all $t\\in I$"
           ],
-          "answer": 1,
+          "answer": 3,
           "explain": "An integral curve is a trajectory that follows the vector field: its velocity at every time equals the value of $X$ at the current position, i.e. $\\gamma'(t)=X_{\\gamma(t)}$."
         },
         {
@@ -464,12 +464,12 @@
           "type": "mcq",
           "q": "The flow $\\Phi^X_t$ of a complete vector field $X$ satisfies which identity?",
           "choices": [
-            "$\\Phi^X_s\\circ\\Phi^X_t=\\Phi^X_{s+t}$, i.e. the flow is a one-parameter group of diffeomorphisms",
+            "$\\Phi^X_t$ is a linear map for every $t$",
             "$\\Phi^X_s\\circ\\Phi^X_t=\\Phi^X_{st}$",
             "$\\Phi^X_{-t}=-\\Phi^X_t$",
-            "$\\Phi^X_t$ is a linear map for every $t$"
+            "$\\Phi^X_s\\circ\\Phi^X_t=\\Phi^X_{s+t}$, i.e. the flow is a one-parameter group of diffeomorphisms"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "Uniqueness of ODE solutions, together with time-translation invariance, forces $\\Phi^X_{s+t}=\\Phi^X_s\\circ\\Phi^X_t$ wherever both sides are defined; when $X$ is complete this holds on all of $M\\times\\mathbb{R}^2$, making $\\{\\Phi^X_t\\}_{t\\in\\mathbb{R}}$ a one-parameter group of diffeomorphisms of $M$."
         },
         {
@@ -539,12 +539,12 @@
           "type": "mcq",
           "q": "Two smooth vector fields $X,Y$ on $M$ have flows that commute, $\\Phi^X_s\\circ\\Phi^Y_t=\\Phi^Y_t\\circ\\Phi^X_s$ for all small $s,t$, iff:",
           "choices": [
-            "$X = Y$",
             "$[X,Y] = 0$ identically",
+            "$X = Y$",
             "$X$ and $Y$ are both complete",
             "$X$ and $Y$ are parallel at one point"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "This is the flow-commutativity theorem: the flows commute (on overlapping domains) iff the bracket $[X,Y]$ vanishes identically. The infinitesimal obstruction to flow commutativity is exactly the bracket, consistent with $\\Phi^{-Y}_t\\Phi^{-X}_t\\Phi^Y_t\\Phi^X_t(p)=p+t^2[X,Y]_p+O(t^3)$."
         },
         {
@@ -568,12 +568,12 @@
             "Form the locally finite sum $\\Psi = \\sum_\\beta \\psi_\\beta$, which is smooth and strictly positive everywhere on $M$ since the $\\{W_\\beta\\}$ cover $M$."
           ],
           "choices": [
-            "Define $\\rho_\\beta = \\psi_\\beta / \\Psi$; then each $\\rho_\\beta$ is smooth with $\\operatorname{supp}\\rho_\\beta\\subset V_\\beta$, $0\\le\\rho_\\beta\\le 1$, and $\\sum_\\beta\\rho_\\beta = 1$.",
-            "Define $\\rho_\\beta = \\psi_\\beta$; the locally finite sum being everywhere positive already gives $\\sum_\\beta\\psi_\\beta = 1$.",
             "Replace each $\\psi_\\beta$ by the characteristic function $\\mathbf{1}_{V_\\beta}$ to ensure $\\sum = 1$.",
+            "Define $\\rho_\\beta = \\psi_\\beta$; the locally finite sum being everywhere positive already gives $\\sum_\\beta\\psi_\\beta = 1$.",
+            "Define $\\rho_\\beta = \\psi_\\beta / \\Psi$; then each $\\rho_\\beta$ is smooth with $\\operatorname{supp}\\rho_\\beta\\subset V_\\beta$, $0\\le\\rho_\\beta\\le 1$, and $\\sum_\\beta\\rho_\\beta = 1$.",
             "Use a metric to define $\\rho_\\beta$ as the distance to the complement of $V_\\beta$."
           ],
-          "answer": 0,
+          "answer": 2,
           "hint": "Normalize each bump by the locally finite (smooth, positive) sum.",
           "explain": "The final step is normalization: $\\rho_\\beta := \\psi_\\beta/\\Psi$ is smooth (denominator is smooth and positive), satisfies $\\operatorname{supp}\\rho_\\beta\\subset V_\\beta$, and $\\sum_\\beta\\rho_\\beta = \\Psi/\\Psi = 1$. Local finiteness of $\\{V_\\beta\\}$ guarantees the pointwise sum has only finitely many nonzero terms. The result is a smooth partition of unity subordinate to the (refined) cover."
         },
@@ -603,12 +603,12 @@
           "type": "mcq",
           "q": "Which is the standard use of a partition of unity in the proof that every smooth manifold admits a Riemannian metric?",
           "choices": [
-            "Choose local Riemannian metrics $g_\\alpha$ in each chart; glue via $g=\\sum_\\alpha\\rho_\\alpha g_\\alpha$, which is a positive-definite tensor because a convex combination of positive-definite forms is positive-definite",
-            "Use $\\rho_\\alpha$ to extend a single chart's Euclidean metric to all of $M$",
             "Deduce existence from Whitney embedding, bypassing partitions of unity entirely",
+            "Use $\\rho_\\alpha$ to extend a single chart's Euclidean metric to all of $M$",
+            "Choose local Riemannian metrics $g_\\alpha$ in each chart; glue via $g=\\sum_\\alpha\\rho_\\alpha g_\\alpha$, which is a positive-definite tensor because a convex combination of positive-definite forms is positive-definite",
             "Average the metric over the Lie group of diffeomorphisms of $M$"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "On each chart domain $U_\\alpha$ pull back the Euclidean metric to get a local Riemannian metric $g_\\alpha$. A convex combination $\\sum_\\alpha\\rho_\\alpha g_\\alpha$ of positive-definite symmetric forms with non-negative weights summing to $1$ is itself positive-definite wherever the sum is non-empty, which is everywhere because $\\sum\\rho_\\alpha=1$. Smoothness follows from local finiteness."
         },
         {
@@ -633,11 +633,11 @@
           "q": "A smooth manifold $M$ is orientable iff:",
           "choices": [
             "$M$ is compact",
-            "$M$ admits a smooth atlas whose every transition map has positive Jacobian determinant",
+            "$M$ embeds into $\\mathbb{R}^n$ for some $n$",
             "$M$ is simply connected",
-            "$M$ embeds into $\\mathbb{R}^n$ for some $n$"
+            "$M$ admits a smooth atlas whose every transition map has positive Jacobian determinant"
           ],
-          "answer": 1,
+          "answer": 3,
           "hint": "Orientability is equivalent to the existence of an oriented atlas — one for which every transition $\\varphi_\\beta\\circ\\varphi_\\alpha^{-1}$ has $\\det D(\\varphi_\\beta\\circ\\varphi_\\alpha^{-1})>0$ on its…",
           "explain": "Orientability is equivalent to the existence of an oriented atlas — one for which every transition $\\varphi_\\beta\\circ\\varphi_\\alpha^{-1}$ has $\\det D(\\varphi_\\beta\\circ\\varphi_\\alpha^{-1})>0$ on its domain. Equivalently, $M$ admits a nowhere-vanishing top-degree form."
         },
@@ -646,11 +646,11 @@
           "q": "Which of the following manifolds is NOT orientable?",
           "choices": [
             "the 2-sphere $S^2$",
-            "the 2-torus $T^2$",
             "the Möbius band",
+            "the 2-torus $T^2$",
             "real projective 3-space $\\mathbb{RP}^3$"
           ],
-          "answer": 2,
+          "answer": 1,
           "explain": "The Möbius band has a single side: going once around the core circle and returning flips a local frame's handedness, so no consistent orientation exists. $S^2$, $T^2$, and $\\mathbb{RP}^3$ are orientable ($\\mathbb{RP}^n$ is orientable iff $n$ is odd)."
         },
         {
@@ -685,12 +685,12 @@
           "type": "mcq",
           "q": "Which of the following is equivalent to the manifold $M$ being orientable?",
           "choices": [
-            "$M$ admits a nowhere-vanishing smooth $n$-form (where $n=\\dim M$)",
+            "the tangent bundle $TM$ is trivial",
             "$M$ admits a Riemannian metric",
             "$M$ is connected",
-            "the tangent bundle $TM$ is trivial"
+            "$M$ admits a nowhere-vanishing smooth $n$-form (where $n=\\dim M$)"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "The standard equivalence: $M$ is orientable iff $\\Lambda^n T^*M$ has a nowhere-zero smooth section, i.e. there is a volume form. Every smooth manifold admits a Riemannian metric (via partitions of unity), so (B) is not equivalent. Trivial $TM$ (parallelizability) is strictly stronger than orientability — e.g. $S^2$ is orientable but not parallelizable."
         }
       ]

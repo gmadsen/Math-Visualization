@@ -7,8 +7,9 @@ import { test } from 'node:test';
 import { WIDE, box, div, fmt, layout, mul, narrowHeight, num, record, rich } from '../js/figures/plane-scene.mjs';
 import { FIGURES as COMPLEX } from '../js/figures/complex-planes-scene.mjs';
 import { FIGURES as PDE, boxHeat, erfc, slopes } from '../js/figures/pde-planes-scene.mjs';
+import { FIGURES as MANIFOLD, MAPS, around, bumps, eight, flow, legs, onCircle, polar, rank, turns } from '../js/figures/manifold-planes-scene.mjs';
 
-const PAGES = { 'complex-planes': COMPLEX, 'pde-planes': PDE };
+const PAGES = { 'complex-planes': COMPLEX, 'pde-planes': PDE, 'manifold-planes': MANIFOLD };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -46,6 +47,28 @@ test('partial differential equations: 1 − erf, the spread of a warm interval, 
   const h = 1e-3, u = (x, t) => boxHeat(x, t, -1, 1);
   for (const x of [0, 0.7, 2.5]) assert.ok(Math.abs((u(x, 1 + h) - u(x, 1 - h)) / (2 * h) - (u(x + h, 1) - 2 * u(x, 1) + u(x - h, 1)) / h ** 2) < 1e-4);
   assert.deepEqual(slopes(1, 1), [1]); assert.deepEqual(slopes(0, 1), []); assert.deepEqual(slopes(0, -1), [1, -1]);
+});
+
+test('smooth manifolds: the transition map, the polar components, flows, the walk of four legs', () => {
+  const near = (a, b, e = 1e-6) => assert.ok(Math.abs(a - b) < e, `${a} is not ${b}`);
+  // A line from N through the point meets the axis in u, one from S in 1/u.
+  for (const u of [-2, 0.5, 3]) { const [x, y] = onCircle(u); near(x * x + y * y, 1); near(x / (1 - y), u); near(x / (1 + y), 1 / u); }
+  // The components in polar coordinates are the velocities of r and θ along a curve with the velocity v.
+  const h = 1e-6, p = [1, 2], v = [-1, 0.5], at = (s) => [p[0] + s * v[0], p[1] + s * v[1]], [dr, da] = polar(p, v);
+  near((Math.hypot(...at(h)) - Math.hypot(...at(-h))) / (2 * h), dr); near((Math.atan2(...at(h).reverse()) - Math.atan2(...at(-h).reverse())) / (2 * h), da);
+  for (const [field, X] of [['x', (x) => x], ['x2', (x) => x * x]]) near((flow(field, 0.5, 1 + h) - flow(field, 0.5, 1 - h)) / (2 * h), X(flow(field, 0.5, 1)));
+  assert.ok(Number.isNaN(flow('x2', 0.5, 2)) && Number.isNaN(flow('x2', -1, -1)));
+  const gap = (Y, q, t) => { const l = legs(Y, q, t); return [l[4][0] - q[0], l[4][1] - q[1]]; };
+  assert.deepEqual(gap('xdy', [1, -1], 0.5), [0, 0.25]); assert.deepEqual(gap('dy', [1, -1], 1), [0, 0]); near(gap('sq', [-1, 0], 0.01)[1] / 1e-4, -1, 0.01);
+});
+
+test('smooth manifolds: differentials of the maps, a field round the circle, bumps, the figure eight', () => {
+  const h = 1e-6, p = [0.5, -1];
+  for (const { f, d } of Object.values(MAPS)) d(p).forEach((col, j) => { const q = p.map((c, k) => c + (k === j ? h : 0)); f(q).forEach((c, k) => assert.ok(Math.abs((c - f(p)[k]) / h - col[k]) < 1e-5)); });
+  assert.equal(rank(MAPS.fold.d([1, 0])), 1); assert.equal(rank(MAPS.pinch.d([0, 1])), 1); assert.equal(rank(MAPS.pinch.d([-1, 0])), 2);
+  assert.equal(turns([1, 1, 0, -1, -1, 1]), 2); assert.equal(turns([1, 0, 1, 1, 1, 1]), 0); assert.equal(around([2, -1], 0), 2); assert.equal(around([2, -1], 1), -1); assert.equal(around([2, -1], 2), 2);
+  assert.deepEqual(bumps(2, 1), [0, 0, 0]); assert.equal(bumps(3, 1.5)[1], 1);
+  assert.ok(Math.hypot(...eight(3.1)) < 0.1 && Math.hypot(...eight(1.5)) > 0.9);
 });
 
 for (const [page, figures] of Object.entries(PAGES)) {
