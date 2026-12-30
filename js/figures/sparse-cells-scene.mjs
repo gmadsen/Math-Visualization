@@ -69,7 +69,7 @@ const list = (xs, from = 1) => xs.map((x) => `$${x + from}$`).join(', ');
 /** @param {Mode} mode @param {State} s */
 export function readoutTeX(mode, s) {
   if (mode === 'weigh') { const c = confused(s.on); return c.length ? `Not identified if fake: coin${c.length > 1 ? 's' : ''} ${list(c)}.` : 'Every coin gives results of its own.'; }
-  if (mode === 'kernel') return [1, 2].map((k) => { const [a, b] = split(s.h, k); return `$k=${k}$: largest $${a}$, others $${b}$${a < b ? ', recovered' : ', not always recovered'}`; }).join('. ') + '.';
+  if (mode === 'kernel') return s.h.every((v) => v === 0) ? 'All entries are $0$. But $h$ must not be $0$, because it spans the kernel.' : [1, 2].map((k) => { const [a, b] = split(s.h, k); return `$k=${k}$: largest $${a}$, others $${b}$${a < b ? ', recovered' : ', not always recovered'}`; }).join('. ') + '.';
   const w = chosen(s.on), p = period(s.on);
   return `Measured: ${w.length ? list(w, 0) : 'nothing'}. ${p === N ? 'Every place of the spike gives data of its own.' : p === 1 ? 'All places give the same data, up to the unknown height.' : `Places that differ by a multiple of $${p}$ look the same.`}`;
 }
