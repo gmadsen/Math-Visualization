@@ -6,7 +6,7 @@
 // is that of the wide frame, `last` the lowest line of text a state can write.
 
 import { abs, add, circle, num, pol, sub } from './plane-scene.mjs';
-import { chart } from './plane-chart.mjs';
+import { arrow, chart } from './plane-chart.mjs';
 
 /** @typedef {[number, number]} Pt */
 
@@ -16,14 +16,6 @@ const ink = (/** @type {string} */ c) => ({ ...START, fill: `var(--${c})` });
 const lines = (fig, x) => (/** @type {number} */ y, /** @type {string} */ s, /** @type {any} */ style = START) => fig.write(x, y, s, style);
 /** A pair of numbers, as text and for a screen reader. @param {Pt} z */
 export const pair = (z, k = 2) => `(${num(z[0], k)}, ${num(z[1], k)})`;
-/** An arrow from p along v, on a plane or a chart (`at` gives its plane points). @param {any} P @param {Pt} p @param {Pt} v @param {string} color @param {(z: Pt) => Pt} [at] @param {number} [w] */
-function arrow(P, p, v, color, at = (z) => z, w = 3) {
-  const a = at(p), b = at(add(p, v)), d = sub(b, a), n = abs(d), h = 9 / P.u;
-  if (n * P.u < 1) return;
-  const e = /** @type {Pt} */ ([d[0] / n, d[1] / n]), s = Math.min(h, n * 0.6), foot = /** @type {Pt} */ ([b[0] - s * e[0], b[1] - s * e[1]]), o = /** @type {Pt} */ ([-e[1] * s * 0.55, e[0] * s * 0.55]);
-  P.path([a, foot], { stroke: color, 'stroke-width': w });
-  P.path([b, add(foot, o), sub(foot, o)], { close: 1, fill: color, stroke: color, 'stroke-width': 1 });
-}
 /** The place in a list nearest to w. @param {Pt[]} zs @param {Pt} w */
 const nearest = (zs, w) => zs.reduce((best, z, i) => (abs(sub(z, w)) < abs(sub(zs[best], w)) ? i : best), 0);
 
