@@ -214,17 +214,20 @@
         "left": {
           "type": "array",
           "minItems": 2,
+          "uniqueItems": true,
           "items": { "type": "string", "minLength": 1 }
         },
         "right": {
           "type": "array",
           "minItems": 2,
+          "uniqueItems": true,
           "items": { "type": "string", "minLength": 1 }
         },
         "answer": {
           "type": "array",
           "items": { "type": "integer", "minimum": 0 },
-          "description": "answer[i] is the index into `left` pairing with right[i]. Must have length == len(right)."
+          "uniqueItems": true,
+          "description": "answer[i] is the index into `left` pairing with right[i] (not the other way round). A one-to-one pairing: a permutation of 0..n-1, with n == len(left) == len(right); validate-schema.mjs checks the length and range."
         },
         "explain": { "$ref": "#/$defs/explainField" },
         "hint": { "$ref": "#/$defs/hintField" }

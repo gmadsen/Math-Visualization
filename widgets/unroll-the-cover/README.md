@@ -17,7 +17,8 @@ thing your hand does — wind, and watch the integer appear.
 ## The gesture
 
 - **Drag the point $\gamma$ around the circle.** Each full loop raises the lift
-  one integer level; drag clockwise to wind the other way (negative). **Close the
+  one integer level; drag clockwise to wind the other way (negative). The buttons **quarter turn on** and
+  **quarter turn back** do the same from the keyboard. **Close the
   loop** snaps $\gamma$ back to the basepoint (rounding the lift to the *nearest
   completed turn*) so it lands exactly on its integer; **Reset** returns to $0$.
 

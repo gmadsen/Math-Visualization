@@ -54,11 +54,11 @@
             "If two of $f$, $g$, $gf$ are weak equivalences, the third is too."
           ],
           "answer": [
-            3,
             4,
-            1,
             2,
-            0
+            3,
+            0,
+            1
           ],
           "hint": "Each right-hand entry names a single axiom by its diagrammatic content. Read each entry, articulate which Quillen axiom (M1–M5) it states, and pair off.",
           "explain": "(0)→3: M1 is the (co)completeness assumption — needed so that pushouts/pullbacks/limits used by the rest of the axioms exist. (1)→4: M2 is 2-of-3 verbatim. (2)→1: M3 is retract closure for all three classes. (3)→2: M4 is the existence of two functorial factorizations through trivial-fib/cof, generating cofibrant and fibrant replacements. (4)→0: M5 is the lifting calculus encoding $C \\perp F_W$ and $C_W \\perp F$."
@@ -97,10 +97,10 @@
             "Weak homotopy equivalences (maps inducing iso on $\\pi_n$ for all basepoints, all $n$)."
           ],
           "answer": [
-            3,
             2,
-            0,
-            1
+            3,
+            1,
+            0
           ],
           "hint": "Two of the four model structures live on the same underlying category $\\mathrm{sSet}$ but pick different weak equivalences — that's the whole point of the Joyal–Quillen distinction. The other two structures are on $\\mathrm{Top}$ and $\\mathrm{Ch}(R)$ and have the names you'd expect from those subjects. Sort first by the underlying category, then disambiguate the two $\\mathrm{sSet}$ structures by what they want to model.",
           "explain": "(0)→3: Quillen on $\\mathrm{Top}$ uses weak homotopy equivalences. (1)→2: Kan–Quillen detects equivalence by passing through geometric realization; equivalently, by inducing iso on $\\pi_n$ of $|X|$. (2)→0: $\\mathrm{Ch}(R)$ projective uses quasi-isos. (3)→1: Joyal's structure on $\\mathrm{sSet}$ replaces Kan's notion of equivalence with the categorical-equivalence-of-quasi-categories notion — the same underlying category, very different $W$, and that distinction is exactly what models $(\\infty,1)$-categories vs.\\ $\\infty$-groupoids."
@@ -217,22 +217,22 @@
             "$- \\otimes_R N \\dashv \\mathrm{Hom}_R(N, -)$ on $\\mathrm{Ch}(R)$ (with $N$ a fixed $R$-module)",
             "$|\\cdot| \\dashv \\mathrm{Sing}: \\mathrm{sSet} \\rightleftarrows \\mathrm{Top}$",
             "Free–forgetful $F \\dashv U: \\mathrm{Set} \\rightleftarrows \\mathrm{Grp}$ — assuming both sides are model categories with weak equivalences = isos",
-            "Constant–colimit $\\Delta \\dashv \\mathrm{colim}$ on the diagram category $\\mathcal{M}^I$"
+            "Colimit–constant $\\mathrm{colim} \\dashv \\Delta$ between $\\mathcal{M}^I$ and $\\mathcal{M}$"
           ],
           "right": [
             "Identifies the $\\infty$-groupoid presentation of spaces with its CW realization in $\\mathrm{Ho}(\\mathrm{Top})$.",
             "Computes the homotopy colimit $\\mathrm{hocolim}_I = \\mathbb{L}\\,\\mathrm{colim}$ as a corrected colimit on the cofibrantly-replaced diagram.",
             "Computes $\\mathrm{Tor}^R(M, N) = \\mathbb{L}(- \\otimes_R N)(M)$ on the left, $\\mathrm{Ext}^*_R(N, -)$ on the right.",
-            "Is a Quillen equivalence (trivially, since both sides are 1-categories with $W = \\mathrm{iso}$, no derivation happens)."
+            "Derives to itself: with $W = \\mathrm{iso}$ on both sides, every object already serves as its own replacement."
           ],
           "answer": [
-            2,
-            0,
+            1,
             3,
-            1
+            0,
+            2
           ],
           "hint": "Each Quillen pair is named by its left adjoint. Identify the homotopy-theoretic invariant the left adjoint computes after derivation. One pair is intentionally degenerate — find the one where derivation is a no-op.",
-          "explain": "(0)→2: The tensor–Hom adjunction on chain complexes derives to Tor on the left and Ext on the right — the standard homological tower. (1)→0: realization–Sing identifies $\\mathrm{Ho}(\\mathrm{sSet})$ with $\\mathrm{Ho}(\\mathrm{Top})$ at the level of CW-spaces. (2)→1: when $W = \\mathrm{iso}$ on both sides, every Quillen pair derives to itself unchanged — the degenerate but instructive case. (3)→3: cofibrant replacement on the diagram category is exactly Bousfield–Kan's recipe for homotopy colimits as derived colimits."
+          "explain": "(0)→2: The tensor–Hom adjunction on chain complexes derives to Tor on the left and Ext on the right — the standard homological tower. (1)→0: realization–Sing identifies $\\mathrm{Ho}(\\mathrm{sSet})$ with $\\mathrm{Ho}(\\mathrm{Top})$ at the level of CW-spaces. (2)→3: when $W = \\mathrm{iso}$ on both sides, every Quillen pair derives to itself unchanged — the degenerate but instructive case. (It is not a Quillen equivalence, since sets and groups are not equivalent categories.) (3)→1: cofibrant replacement on the diagram category is exactly Bousfield–Kan's recipe for homotopy colimits as derived colimits."
         }
       ]
     },
@@ -339,13 +339,13 @@
             "An $\\infty$-categorical functor $L_\\infty: \\mathcal{M}_\\infty \\to \\mathcal{N}_\\infty$."
           ],
           "answer": [
-            2,
-            0,
+            1,
             3,
-            1
+            0,
+            2
           ],
           "hint": "In $\\mathcal{M}_\\infty$, every model-categorical scaffolding becomes the corresponding $\\infty$-categorical primitive. Match by which $\\infty$-categorical concept makes the model-categorical construction redundant.",
-          "explain": "(0)→3: in $\\mathcal{M}_\\infty$, the homotopy type of $X$ is captured by any cofibrant–fibrant model — replacement chooses a 'preferred' such model. (1)→0: Quillen equivalence is the model-categorical witness for $(\\infty,1)$-equivalence. (2)→2: total derived functors descend to honest $\\infty$-functors. (3)→1: homotopy colimits in $\\mathcal{M}$ are exactly $\\infty$-colimits in $\\mathcal{M}_\\infty$ — Bousfield–Kan's machinery is one calculational implementation of the $\\infty$-categorical universal property."
+          "explain": "(0)→2: in $\\mathcal{M}_\\infty$, the homotopy type of $X$ is captured by any cofibrant–fibrant model — replacement chooses a 'preferred' such model. (1)→0: Quillen equivalence is the model-categorical witness for $(\\infty,1)$-equivalence. (2)→3: total derived functors descend to honest $\\infty$-functors. (3)→1: homotopy colimits in $\\mathcal{M}$ are exactly $\\infty$-colimits in $\\mathcal{M}_\\infty$ — Bousfield–Kan's machinery is one calculational implementation of the $\\infty$-categorical universal property."
         }
       ]
     }

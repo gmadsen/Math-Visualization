@@ -601,8 +601,30 @@ const PAGES = [
   },
   {
     // Algebraic topology. proof-scrubber engine driven by its step buttons.
+    // Algebraic topology, on the teaching patterns: paths and loops pushed across cells,
+    // lifts, a cover from two permutations, chains, an exact sequence, a surface taken apart.
     page: 'algebraic-topology.html',
-    interact: [{ widget: 'w-pi1-s1', click: 'button >> nth=2' }],
+    interact: [
+      { widget: 'w-paths', click: '[data-key=c00]', verify: goalState('open') },
+      { widget: 'w-paths', click: '[data-key=c10]' },
+      { widget: 'w-paths', click: '[data-key=c20]' },
+      { widget: 'w-paths', click: '[data-key=c30]', verify: goalState('met') },
+      { widget: 'w-simpconn', click: '.mv-target-tab >> nth=1', verify: goalState('open') },
+      { widget: 'w-simpconn', click: '.mv-targets-acts .mv-linkbtn', verify: goalState('conceded') },
+      { widget: 'w-unroll', click: '#w-unroll-on' },
+      { widget: 'w-lift', click: '#lf-e [data-v="1"]', verify: goalState('met') },
+      { widget: 'w-pi1-s1', click: 'button >> nth=2' },
+      { widget: 'w-cov', click: '#cv-a [data-v="t12"]', verify: goalState('open') },
+      { widget: 'w-cov', click: '#cv-b [data-v="t23"]', verify: goalState('met') },
+      { widget: 'w-tree', click: '#tr-b [data-v="b"]' },
+      { widget: 'w-tree', click: '#tr-b [data-v="a"]', verify: goalState('met') },
+      { widget: 'w-simp', click: '[data-key=e3] line >> nth=1' },
+      { widget: 'w-mv', click: '[data-key=h2]', verify: goalState('open') },
+      { widget: 'w-mv', click: '[data-key=h0]', verify: goalState('met') },
+      { widget: 'w-chi', click: '.mv-target-tab >> nth=2', verify: goalState('open') },
+    ],
+    outcomes: ['goal w-paths#1 met', 'goal w-simpconn#2 met', 'goal w-lift#1 met', 'goal w-cov#1 met', 'goal w-tree#1 met', 'goal w-mv#1 met'],
+    quiz: 'simply-connected',
   },
   {
     // Point-set topology, on the teaching patterns: families of open sets, a finite

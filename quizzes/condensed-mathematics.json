@@ -27,14 +27,14 @@
             "$T = S^1$ (circle) probed by $S = \\mathbb{Z}_p$"
           ],
           "right": [
-            "$\\mu_{p^\\infty}$ — the Prüfer $p$-group, since every continuous map factors through finite quotients of $\\mathbb{Z}_p$",
+            "continuous circle-valued functions on the $p$-adic integers; the group homomorphisms among them form the Prüfer $p$-group $\\mu_{p^\\infty}$",
             "$\\{*\\}$ — a singleton, since maps to a point are unique",
-            "locally constant $\\mathbb{Z}_p$-valued functions (continuous = locally constant for a totally-disconnected target)",
+            "continuous $\\mathbb{Z}_p$-valued functions: the uniform limits of the locally constant ones",
             "$\\mathbb{R} \\times \\mathbb{R}$ — by the descent / disjoint-union axiom"
           ],
           "answer": [3, 2, 1, 0],
           "hint": "Each row falls to one of two levers: an axiom that splits the value across a decomposition of the source, or an exploitation of how the receiving space behaves under continuity. Decide for every row which lever is the cleanest, and let the remaining row inherit by elimination.",
-          "explain": "Row 0 ($\\mathbb{R}, \\{a,b\\}$): descent gives $\\underline T(\\{a\\} \\sqcup \\{b\\}) = \\mathbb{R} \\times \\mathbb{R}$ — pairs of values. Row 1 ($\\mathbb{Z}_p$, Cantor): both totally disconnected, so $\\mathrm{Cont} = $ locally constant. Row 2 (point, $\\mathbb{Z}_p$): there is a unique map from anywhere to a point. Row 3 ($S^1$, $\\mathbb{Z}_p$): every continuous map factors through finite cyclic quotients $\\mu_{p^n}$ of $S^1$, with colimit the Prüfer $p$-group $\\mu_{p^\\infty}$."
+          "explain": "Row 0 ($\\mathbb{R}, \\{a,b\\}$): descent gives $\\underline T(\\{a\\} \\sqcup \\{b\\}) = \\mathbb{R} \\times \\mathbb{R}$ — pairs of values. Row 1 ($\\mathbb{Z}_p$, Cantor): reducing mod $p^n$ makes a continuous map locally constant, so every one is a uniform limit of locally constant maps. It need not be locally constant itself: a homeomorphism from the Cantor set to $\\mathbb{Z}_p$ is not. Row 2 (point, $\\mathbb{Z}_p$): there is a unique map from anywhere to a point. Row 3 ($S^1$, $\\mathbb{Z}_p$): the probe sees all continuous maps $\\mathbb{Z}_p \\to S^1$. Those that are group homomorphisms factor through a finite quotient $\\mathbb{Z}/p^n$, and together they form the Prüfer $p$-group $\\mu_{p^\\infty}$."
         },
         {
           "type": "multi-select",
@@ -141,7 +141,7 @@
             "NOT solid — same archimedean obstruction; this is why the parallel theory is called liquid",
             "solid by the Mittag-Leffler limit construction (sequential profinite limit with surjective transitions)"
           ],
-          "answer": [1, 3, 0, 2],
+          "answer": [2, 0, 3, 1],
           "hint": "Two of the rows on the left are non-archimedean (and therefore solid) and two are archimedean (and therefore not solid). For the solid rows, decide whether the group is fundamentally a non-archimedean field-extension construction or a profinite-limit construction — those give different right-side justifications.",
           "explain": "Left 0 ($\\mathbb{Q}_p$) → Right 1: solid as $\\mathbb{Z}_p$-module, $p$-adic completion. Left 1 ($\\widehat{\\mathbb{Z}}$) → Right 3: explicit profinite Mittag-Leffler limit. Left 2 ($\\mathbb{R}$) → Right 0: archimedean obstruction, prototypical non-solid example. Left 3 (Banach space) → Right 2: same archimedean obstruction; the matching theory built for these is liquid, not solid."
         }
@@ -269,7 +269,7 @@
             "$D(\\mathrm{Solid}(\\mathbb{Q}_p[t]))$ — non-archimedean coefficients, polynomial structure preserved",
             "$D(\\mathrm{Solid}(\\mathbb{Z}_p\\langle x \\rangle))$ — solid Tate algebra, six-functor formalism on rigid disk"
           ],
-          "answer": [2, 0, 3, 1],
+          "answer": [1, 3, 0, 2],
           "hint": "First sort the four rings by the topology of their coefficients (archimedean vs non-archimedean) — that selects between the two competing condensed frameworks. Within the same framework, the remaining algebraic shape (polynomial / completed convergent / formal-power-series) distinguishes the rest.",
           "explain": "Left 0 ($\\mathbb{Q}_p[t]$) → Right 2: $p$-adic coefficients, polynomial in $t$. Left 1 ($\\mathbb{R}[t]$) → Right 0: archimedean, requires liquid. Left 2 ($\\mathbb{Z}_p\\langle x\\rangle$) → Right 3: Tate algebra of the rigid disk. Left 3 ($\\mathbb{Z}_p[[x]]$) → Right 1: formal-power-series, the canonical Mittag-Leffler example. The grouping is non-archimedean → solid, archimedean → liquid; within solid, the algebraic shape selects the specific instantiation."
         },
