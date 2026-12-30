@@ -149,6 +149,18 @@ const PAGES = [
     ],
   },
   {
+    // Analysis. Plane and chart figures of js/figures/pde-planes.mjs: a slider, a dragged point, tapped cells.
+    page: 'partial-differential-equations.html',
+    interact: [
+      { widget: 'w-pde-transport', range: '#tr-x' },
+      { widget: 'w-classify', keys: '#w-classify-board [data-key="q"]', press: ['ArrowRight', 'ArrowDown'], verify: goalState('met') },
+      { widget: 'w-heat', range: '#ht-t' },
+      { widget: 'w-wave', drag: '#w-wave-board [data-key="z"]', by: [-60, -60] },
+      { widget: 'w-laplace', click: '#w-laplace-board [data-key="u1"]', verify: goalState('open') },
+      { widget: 'w-pde-resonance', range: '#rs-l' },
+    ],
+  },
+  {
     // Analysis. The first figure module (js/figures/mean-value-theorem.mjs, on
     // JSXGraph): the reader moves x until its slope equals the average slope.
     // c stays unmarked until then; on the second function there are two.
