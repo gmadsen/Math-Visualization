@@ -151,6 +151,7 @@ const STEPS = [
   { name: 'mobius-periods-unit', script: 'test-mobius-periods.mjs', fix: false },
   { name: 'mobius-modular-unit', script: 'test-mobius-modular.mjs', fix: false },
   { name: 'mobius-three-points-unit', script: 'test-mobius-three-points.mjs', fix: false },
+  { name: 'linear-plane-unit', script: 'test-linear-plane.mjs', fix: false },
   { name: 'theme-literals-unit', script: 'test-theme-literals.mjs', fix: false },
   { name: 'colour-schemes-unit', script: 'test-colour-schemes.mjs', fix: false },
   { name: 'slider-svg-2d-unit', script: 'test-slider-svg-2d.mjs', fix: false },
