@@ -55,7 +55,7 @@
 <section class="hero">
   <div class="byline">An essay on a Clay Millennium problem</div>
   <h1>The million-dollar zero</h1>
-  <p class="sub">The Birch &amp; Swinnerton-Dyer conjecture predicts that the arithmetic of an elliptic curve is governed by the analytic behavior of its $L$-function at $s=1$ — a bridge across the Langlands divide that we can test, but not cross.</p>
+  <p class="sub">The Birch &amp; Swinnerton-Dyer conjecture predicts that the arithmetic of an elliptic curve is governed by the analytic behavior of its $L$-function at $s=1$ — a bridge across the Langlands divide that was tested for sixty years before anyone claimed to have crossed it.</p>
 </section>
 <div class="page-context">
 <p class="ctx-row"><span class="ctx-label">Topic page</span><span class="ctx-value"><a href="./bsd.html">Birch &amp; Swinnerton-Dyer</a></span></p>
@@ -63,7 +63,9 @@
 </div>
 
 
-<p class="lede">In the early 1960s Bryan Birch and Peter Swinnerton-Dyer sat down with the EDSAC computer at Cambridge and began counting. Not abstract counting: they counted solutions to Diophantine equations $y^2 = x^3 + ax + b$ modulo prime after prime, and watched what happened to the products. What they found has a weight wildly disproportionate to its setup. A coarse numerical pattern on paper tape hinted at a correspondence between how many rational solutions an elliptic curve has — a purely algebraic question — and how fast a certain analytic function shrinks to zero at a specific complex number. That hint is now, sixty years on, one of the seven Clay Millennium Problems, and we still can't prove it in general.</p>
+<p class="lede">In the early 1960s Bryan Birch and Peter Swinnerton-Dyer sat down with the EDSAC computer at Cambridge and began counting. Not abstract counting: they counted solutions to Diophantine equations $y^2 = x^3 + ax + b$ modulo prime after prime, and watched what happened to the products. What they found has a weight wildly disproportionate to its setup. A coarse numerical pattern on paper tape hinted at a correspondence between how many rational solutions an elliptic curve has — a purely algebraic question — and how fast a certain analytic function shrinks to zero at a specific complex number. That hint is now, sixty years on, one of the seven Clay Millennium Problems.</p>
+
+<div class="note" id="status"><strong>Where it stands on 30 December 2026.</strong> On 19 December 2026 OpenAI released a proof that rank and order of vanishing agree for every elliptic curve over $\mathbb{Q}$, with a formal version that <a href="https://math.mit.edu/~drew/openai-bsd/">outside checkers ran</a> and that passed. A claim to the full formula followed a week later. The written proofs have not been peer reviewed, and the Clay Institute <a href="https://www.claymath.org/news/millennium-prize-problems-update-2/">has awarded no prize</a>. This essay describes what was known before.</div>
 
 <p>This essay tells that story. It is a companion to the concept page <a href="./bsd.html">BSD: ranks, L-values, and a million-dollar zero</a>, which is where the widgets live; here we stay with the prose.</p>
 
@@ -189,7 +191,7 @@ The integer $r_{\mathrm{an}} = \mathrm{ord}_{s=1} L(E,s)$ — the order of vanis
   $$r_{\mathrm{an}}(E) \;=\; \mathrm{rank}\, E(\mathbb{Q}).$$
 </div>
 
-<p>The analytic rank equals the algebraic rank. This is the arithmetic-governs-analysis assertion, and already in this weak form it is wide open in general.</p>
+<p>The analytic rank equals the algebraic rank. This is the arithmetic-governs-analysis assertion, and even this weak form had no general proof before the one announced in December 2026.</p>
 
 <p>The strong form predicts not just the order but the <em>leading coefficient</em>. The Taylor coefficient $c_r$ is claimed to factor as a product of arithmetic invariants:</p>
 
@@ -242,18 +244,18 @@ The integer $r_{\mathrm{an}} = \mathrm{ord}_{s=1} L(E,s)$ — the order of vanis
 <section id="whats-known">
 <h2><span class="num">§5.</span> What's known</h2>
 
-<p>BSD is proven in some cases and open in most. Here is the honest scorecard.</p>
+<p>Here is the scorecard as it stood before the proofs <a href="#status">announced in December 2026</a>.</p>
 
 <p><strong>Analytic rank 0.</strong> If $L(E,1) \ne 0$, then $\mathrm{rank}\, E(\mathbb{Q}) = 0$, and moreover $\text{Ш}(E/\mathbb{Q})$ is finite. This is a theorem of <em>Kolyvagin</em> (1988), using his theory of Euler systems built from Heegner points, combined with Gross–Zagier and Rubin. It is one direction of the weak conjecture for rank 0.</p>
 
 <p><strong>Analytic rank 1.</strong> If $\mathrm{ord}_{s=1} L(E,s) = 1$, then $\mathrm{rank}\, E(\mathbb{Q}) = 1$ and $\text{Ш}$ is finite. This combines two landmarks: the <em>Gross–Zagier formula</em> (1986), which expresses $L'(E, 1)$ as (a period times) the height of a Heegner point on $E$, and <em>Kolyvagin's</em> Euler system argument again. If the Heegner point is nontorsion, the Mordell–Weil group has a nontorsion element, so rank $\ge 1$; combined with an upper bound, one gets equality.</p>
 
-<p><strong>Analytic rank $\ge 2$.</strong> Essentially nothing is proven in general. There is no known individual elliptic curve over $\mathbb{Q}$ of analytic rank $\ge 2$ for which BSD is <em>proven</em> — one always believes it on the strength of numerical evidence and Heegner-height heuristics. Bhargava and Shankar have shown (2010s) that a positive proportion of elliptic curves, ordered by height, have rank 0 <em>and</em> satisfy BSD in that range, and that the average rank is bounded; but specific high-rank curves remain conjectural.</p>
+<p><strong>Analytic rank $\ge 2$.</strong> Essentially nothing was proven in general. One believed the conjecture for a given curve on the strength of numerical evidence and Heegner-height heuristics. Bhargava and Shankar have shown (2010s) that a positive proportion of elliptic curves, ordered by height, have rank 0 <em>and</em> satisfy BSD in that range, and that the average rank is bounded.</p>
 
-<p><strong>The $p$-part of BSD.</strong> For many curves, the $p$-part of the Tate–Shafarevich conjecture — the piece of the strong form at a single prime $p$ — is known via Iwasawa-theoretic methods (Skinner–Urban, Kato, Wan), often assuming rank $\le 1$ and avoiding a small set of bad primes. The pieces of the strong form that remain most stubborn are the full finiteness of $\text{Ш}$ in rank $\ge 2$ and the exact $p$-part at primes of supersingular reduction.</p>
+<p><strong>The $p$-part of BSD.</strong> For many curves, the $p$-part of the Tate–Shafarevich conjecture — the piece of the strong form at a single prime $p$ — is known via Iwasawa-theoretic methods (Skinner–Urban, Kato, Wan), often assuming rank $\le 1$ and avoiding a small set of bad primes. The pieces of the strong form that stayed most stubborn were the full finiteness of $\text{Ш}$ in rank $\ge 2$ and the exact $p$-part at primes of supersingular reduction.</p>
 
 <div class="note">
-Hasse–Weil $\to$ modularity $\to$ Gross–Zagier $\to$ Kolyvagin is the backbone of everything we know. Each step alone took years and a generation of mathematicians. The conjecture in rank $\ge 2$ waits for new machinery.
+Hasse–Weil $\to$ modularity $\to$ Gross–Zagier $\to$ Kolyvagin is the backbone of the results on this page. Each step alone took years and a generation of mathematicians. None of it reaches rank $\ge 2$, which needs new machinery.
 </div>
 
 <aside class="callback">
@@ -296,7 +298,7 @@ bracketing the rank between things one can compute and things one cannot. The <e
 
 <p><strong>Heegner points and Shimura curves.</strong> The concrete generators in rank 1 come from CM points on modular curves, lifted to $E$ via a modular parametrization. Their heights satisfy the Gross–Zagier formula. The entire story moves onto Shimura curves when one works over totally real fields.</p>
 
-<p>Each of these connections is a reason BSD has become a target for so much machinery: proving it even in a single new family would require technology that, once built, would rearrange the field.</p>
+<p>Each of these connections is a reason BSD has become a target for so much machinery: proving it even in a single new family was expected to need technology that, once built, would rearrange the field.</p>
 
 <aside class="callback">
   <div class="ttl">See also</div>
@@ -311,7 +313,7 @@ bracketing the rank between things one can compute and things one cannot. The <e
 <hr class="endrule"/>
 
 <p class="colophon">
-The EDSAC tapes of 1963 are still legible; the conjecture they gave rise to is still open. What Birch and Swinnerton-Dyer noticed was not "arithmetic equals analysis" but something stranger: that two entirely different calculations, done with entirely different tools, agree to a precision no finite computation could exhaust. That agreement has outlasted its discoverers, and is, arguably, the single cleanest statement of what number theorists mean when they say "everything is connected." The Clay Millennium committee priced it at a million dollars. The mathematics behind even the known cases is worth more.
+The EDSAC tapes of 1963 are still legible; the conjecture they gave rise to stood without a claimed proof until December 2026. What Birch and Swinnerton-Dyer noticed was not "arithmetic equals analysis" but something stranger: that two entirely different calculations, done with entirely different tools, agree to a precision no finite computation could exhaust. That agreement has outlasted its discoverers, and is, arguably, the single cleanest statement of what number theorists mean when they say "everything is connected." The Clay Millennium committee priced it at a million dollars. The mathematics behind even the known cases is worth more.
 </p>
 
 <h3>Further reading</h3>

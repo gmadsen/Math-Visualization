@@ -25,6 +25,7 @@
     font-variant-numeric:tabular-nums;padding:2px 9px;border-radius:999px;
     border:1px solid var(--line);color:var(--mute);background:var(--panel2)}
   .pb-chip.open{color:var(--yellow);border-color:color-mix(in srgb, var(--yellow) 50%, var(--line))}
+  .pb-chip.claimed{color:var(--orange);border-color:color-mix(in srgb, var(--orange) 50%, var(--line))}
   .pb-chip.solved{color:var(--green);border-color:color-mix(in srgb, var(--green) 50%, var(--line))}
   .pb-chip.independent{color:var(--violet);border-color:color-mix(in srgb, var(--violet) 50%, var(--line))}
   .pb-chip.prize{color:var(--cyan);border-color:color-mix(in srgb, var(--cyan) 50%, var(--line))}
@@ -56,33 +57,33 @@
 <main>
 <section class="hero">
   <h1>Open problems</h1>
-  <p class="sub">The famous unsolved (and famously solved, and famously <em>unsolvable</em>) problems — what each one asks, why it's hard, and how far this notebook takes you toward genuinely understanding the statement. The green bars are yours: they measure your mastered concepts along each problem's prerequisite road, so they grow as you learn. The narrative tour of the seven Clay problems is <a href="./tours.html#millennium-prizes">Tour 10</a>.</p>
+  <p class="sub">The famous unsolved (and famously solved, and famously <em>unsolvable</em>) problems — what each one asks, why it's hard, and how far this notebook takes you toward genuinely understanding the statement. The green bars are yours: they measure your mastered concepts along each problem's prerequisite road, so they grow as you learn. The narrative tour of the seven Clay problems is <a href="./tours.html#millennium-prizes">Tour 10</a>, and <a href="./capstone-millennium-prizes-story.html#status">where the seven stand</a> gives the sources for their status on 30 December 2026.</p>
 </section>
 
 <div id="problems"></div>
 
-<p class="note">A "road" here is the prerequisite closure of the problem's goal concept in the <a href="./pathway.html">pathway graph</a> where the notebook carries the statement as a capstone, or the union of the linked topics' concepts where it doesn't. Reaching 100% means you've mastered the background the notebook offers — not that you're ready to solve the problem; nobody is, that's the point.</p>
+<p class="note">A "road" here is the prerequisite closure of the problem's goal concept in the <a href="./pathway.html">pathway graph</a> where the notebook carries the statement as a capstone, or the union of the linked topics' concepts where it doesn't. Reaching 100% means you've mastered the background the notebook offers — not that you're ready to solve the problem.</p>
 
 <footer>Statements are deliberately informal — follow the topic links for the precise versions.</footer>
 </main>
 
 <script>
 (function(){
-  // Each problem: status open|solved|independent; either `goal` (a concept id
+  // Each problem: status open|claimed|solved|independent; either `goal` (a concept id
   // whose prerequisite closure in the concept graph is "the road") or
   // `topics` (slugs whose concept union is the road); optional story/tour
   // links and a prize chip. Statements are informal by design — the precise
   // versions live behind the topic links.
   const PROBLEMS = {
     millennium: [
-      { title:'Riemann Hypothesis', status:'open', prize:'Clay $1M',
+      { title:'Riemann Hypothesis', status:'claimed', prize:'Clay $1M',
         statement:'Every nontrivial zero of the Riemann zeta function $\\zeta(s)$ lies on the critical line $\\mathrm{Re}\\,s = \\tfrac12$.',
-        why:'The error term in the prime number theorem is controlled exactly by how far the zeros can stray from the critical line: RH is the statement that the primes are as regular as they could possibly be.',
+        why:'The error term in the prime number theorem is controlled exactly by how far the zeros can stray from the critical line: RH is the statement that the primes are as regular as they could possibly be. A computer-checked proof was announced on 20 November 2026; mathematicians are still working to understand it.',
         goal:'zeta-functional-equation',
         links:[['./analytic-continuation.html','Analytic continuation'],['./zeta-values.html','Zeta values'],['./analytic-number-theory.html','Analytic number theory'],['./capstone-millennium-prizes-story.html','Millennium story']] },
-      { title:'Birch & Swinnerton-Dyer', status:'open', prize:'Clay $1M',
+      { title:'Birch & Swinnerton-Dyer', status:'claimed', prize:'Clay $1M',
         statement:'For an elliptic curve $E/\\mathbb{Q}$, the order of vanishing of $L(E,s)$ at $s=1$ equals the rank of $E(\\mathbb{Q})$.',
-        why:'An analytic quantity you can compute meets an algebraic one you cannot: the conjecture says the $L$-function secretly knows the arithmetic. Proven only for analytic rank $\\le 1$ (Gross–Zagier, Kolyvagin).',
+        why:'An analytic quantity you can compute meets an algebraic one you cannot: the conjecture says the $L$-function secretly knows the arithmetic. Gross–Zagier and Kolyvagin proved it for analytic rank $\\le 1$. A computer-checked proof for every rank was announced on 19 December 2026 and is not yet peer reviewed.',
         goal:'bsd-rank-equality',
         links:[['./bsd.html','BSD'],['./elliptic-curves.html','Elliptic curves'],['./capstone-bsd-story.html','BSD story']] },
       { title:'Hodge conjecture', status:'open', prize:'Clay $1M',
@@ -95,19 +96,19 @@
         why:'Thousands of natural problems are NP-complete: crack one in polynomial time and you crack them all. Almost everyone believes $\\mathsf{P} \\ne \\mathsf{NP}$; nobody can rule out a clever algorithm.',
         topics:['complexity-theory'],
         links:[['./complexity-theory.html','Complexity theory'],['./capstone-millennium-prizes-story.html','Millennium story']] },
-      { title:'Navier–Stokes existence & smoothness', status:'open', prize:'Clay $1M',
+      { title:'Navier–Stokes existence & smoothness', status:'claimed', prize:'Clay $1M',
         statement:'Do smooth initial data for the 3-D incompressible Navier–Stokes equations always evolve into smooth solutions for all time?',
-        why:'The equations governing every glass of stirred water might generate infinite velocities in finite time — or might not. We cannot decide, because turbulence cascades energy across scales faster than current estimates can follow.',
+        why:'The equations governing every glass of stirred water might generate infinite velocities in finite time. The question is hard because turbulence cascades energy across scales faster than the known estimates can follow. Two proofs that the answer is no, one with an outside force and one without, were announced on 8 September and 20 November 2026 and are being examined.',
         topics:['partial-differential-equations','sobolev-spaces-distributions'],
         links:[['./partial-differential-equations.html','PDE'],['./sobolev-spaces-distributions.html','Sobolev spaces'],['./capstone-millennium-prizes-story.html','Millennium story']] },
       { title:'Yang–Mills existence & mass gap', status:'open', prize:'Clay $1M',
         statement:'For any compact simple gauge group, construct quantum Yang–Mills theory on $\\mathbb{R}^4$ rigorously and show its lightest excitation has strictly positive mass $\\Delta > 0$.',
-        why:'Physicists compute with the theory daily and the gap is visible on the lattice — but no mathematically rigorous construction of the theory exists at all. The prize is really for inventing the missing mathematics.',
+        why:'Physicists compute with the theory daily and the gap is visible on the lattice — but for decades no mathematically rigorous construction of the theory existed at all. In November 2026 a committee of experts reported that a computer-checked proof constructs it. The mass gap is still unproved, so the prize problem is open.',
         topics:['gauge-theory','quantum-field-theory'],
         links:[['./gauge-theory.html','Gauge theory'],['./quantum-field-theory.html','QFT'],['./capstone-millennium-prizes-story.html','Millennium story']] },
       { title:'Poincaré conjecture', status:'solved', solvedBy:'Perelman, 2003', prize:'Clay $1M (declined)',
         statement:'Every closed, simply connected 3-manifold is homeomorphic to the 3-sphere $S^3$.',
-        why:'The one that fell. Perelman ran Hamilton’s Ricci flow with surgery past its singularities and classified what remains — proving Thurston geometrization and, with it, Poincaré.',
+        why:'The one with an accepted solution. Perelman ran Hamilton’s Ricci flow with surgery past its singularities and classified what remains — proving Thurston geometrization and, with it, Poincaré.',
         topics:['ricci-flow'],
         links:[['./ricci-flow.html','Ricci flow'],['./capstone-millennium-prizes-story.html','Millennium story']] }
     ],
@@ -200,7 +201,7 @@
     }
 
     const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-    const STATUS_LABEL = { open:'open', solved:'solved', independent:'independent of ZFC' };
+    const STATUS_LABEL = { open:'open', claimed:'proof announced, not yet accepted', solved:'solved', independent:'independent of ZFC' };
 
     for(const [key, heading] of SECTIONS){
       const h2 = document.createElement('h2');

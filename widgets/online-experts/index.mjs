@@ -10,7 +10,7 @@ import { SLIDER, draw, opening, readoutTeX, sizeOf } from '../../js/figures/onli
 
 const DESC = {
   leader: 'A table of ten rounds. In each round one of the experts A and B errs. The bottom row shows whom the learner follows, pink where it errs.',
-  halving: 'A table of what eight experts say on five days, with the vote of the majority and the outcome below. An expert who has erred is crossed out from the next day on.',
+  halving: 'A table of what eight experts say on five days, with the vote of the majority and the outcome below. An expert who has erred has a dash in place of an answer from the next day on.',
   hedge: 'A table of ten rounds. In each round one of the experts A and B errs. The bottom row shows the probability with which the learner follows A.',
   arms: 'Three arms. A blue bar shows the average reward of each, and a yellow bar the width added to it. They end at the upper bound.',
 };
