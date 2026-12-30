@@ -12,11 +12,12 @@ import { FIGURES as COMPLEX } from '../js/figures/complex-planes-scene.mjs';
 import { FIGURES as PDE, boxHeat, erfc, slopes, twoHumps } from '../js/figures/pde-planes-scene.mjs';
 import { FIGURES as MANIFOLD, MAPS, around, bumps, eight, flow, legs, onCircle, polar, rank, turns } from '../js/figures/manifold-planes-scene.mjs';
 import { COVER, CURVES, FIGURES as ANALYSIS, LISTED, SWING, TERMS, covers, greedy, keeps, mean, partial, rate, smooth, ROUGH, stage, sums, total, variation } from '../js/figures/analysis-planes-scene.mjs';
+import { FIGURES as MODULAR, CUBE, SQUARE, area, below, height, orbit, ratio, tau, turned } from '../js/figures/modular-planes-scene.mjs';
 import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, name, norm, product, roots, smallest } from '../js/figures/integer-planes-scene.mjs';
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'complex-planes': COMPLEX, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'complex-planes': COMPLEX, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -110,6 +111,19 @@ test('two humps of a wave: no spike where two halves meet, and the far one reach
   }
   assert.equal(twoHumps(0, 1, true), 0.5);
   for (const [t, effect] of [[2.75, 0], [3, 0.5], [3.75, 0.5], [4, 0]]) assert.equal(twoHumps(0, t, true) - twoHumps(0, t, false), effect);
+});
+
+test('modular forms: weights from q-series, cancelling directions, weight 12, the coefficients of Δ, the tail of the integral', () => {
+  const pol = (a) => [Math.cos(a), Math.sin(a)], pw = (z, k) => { let p = [1, 0]; for (let i = 0; i < k; i++) p = [p[0] * z[0] - p[1] * z[1], p[0] * z[1] + p[1] * z[0]]; return p; }, near = (a, b) => assert.ok(Math.hypot(a[0] - b[0], a[1] - b[1]) < 1e-6, `${a} is not ${b}`);
+  for (const [f, k] of [['e4', 4], ['e6', 6], ['delta', 12]]) for (const d of [63, 75, 88, 111]) { const z = pol((d * Math.PI) / 180); near(ratio(f, z), pw(z, k)); }
+  assert.equal(ratio('e6', [0, 1]), null);
+  // No single power fits E4 + E6 at two angles.
+  for (let k = 0; k <= 14; k++) assert.ok([63, 75].some((d) => { const z = pol((d * Math.PI) / 180), r = ratio('sum', z), p = pw(z, k); return Math.hypot(r[0] - p[0], r[1] - p[1]) > 1e-3; }));
+  for (const [n, zero] of [[4, [6]], [6, [4, 8]]]) for (const k of [3, 4, 5, 6, 7, 8, 9]) { const s = turned([2, 1], n, k).reduce((a, b) => [a[0] + b[0], a[1] + b[1]], [0, 0]); assert.equal(Math.hypot(...s) < 1e-9, k % 2 === 1 || zero.includes(k), `${n} ${k}`); }
+  assert.equal(orbit([1, 0], 4).length, 4); assert.equal(area([1, 1], [0, 1]), 1);
+  const c = tau(16).map(Number); assert.deepEqual(c.slice(0, 6), [1, -24, 252, -1472, 4830, -6048]); assert.equal(c[1] * c[3], c[7] + 2 ** 11 * c[1]);
+  for (let i = 0; i < 4; i++) assert.equal(CUBE[i] - SQUARE[i], 1728 * [0, 1, -24, 252][i]);
+  assert.ok(below('delta', 6) / below('delta', 2) < 1.01); assert.ok(below('e4', 6) / below('e4', 2) > 10); assert.ok(height('delta', 2.5) < 1e-3 * height('delta', 1));
 });
 
 test('algebraic number theory: ideals by counting, products of ideals, primes, Minkowski on quarter steps', () => {

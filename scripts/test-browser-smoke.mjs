@@ -149,6 +149,21 @@ const PAGES = [
     ],
   },
   {
+    // Modular forms. Plane figures of js/figures/modular-planes.mjs: the upper half-plane, lattices, buttons, sliders.
+    page: 'modular-forms.html',
+    interact: [
+      { widget: 'w-modular-lattice', keys: '#w-modular-lattice-board [data-key="b"]', press: ['ArrowRight'], verify: goalState('met') },
+      { widget: 'w-gen', click: '#wo-m [data-v="T"]', verify: goalState('open') },
+      { widget: 'w-tile', drag: '#w-tile-board [data-key="z"]', by: [-50, 20] },
+      { widget: 'w-wk', range: '#wt-k' },
+      { widget: 'w-qbar', click: '#or-l [data-v="rho"]' },
+      { widget: 'w-j', drag: '#w-j-board [data-key="w"]', by: [-29, 29] },
+      { widget: 'w-dim', keys: '#w-dim-board [data-key="c"]', press: ['ArrowLeft'], verify: goalState('open') },
+      { widget: 'w-id', keys: '#w-id-board [data-key="c"]', press: ['ArrowUp'], verify: goalState('met') },
+      { widget: 'w-petersson', range: '#ta-y' },
+    ],
+  },
+  {
     // Number theory. Plane figures of js/figures/integer-planes.mjs: numbers of quadratic rings as points, buttons, a slider.
     page: 'algebraic-number-theory.html',
     interact: [
@@ -434,14 +449,6 @@ const PAGES = [
     interact: [
       { widget: 'w-phase-flow', clickAt: 'svg', at: [0.3, 0.35] },
       { widget: 'w-logistic-chaos', range: 'input[type=range]' },
-    ],
-  },
-  {
-    // Modular forms & L-functions. lattice-visualizer + matrix-word buttons.
-    page: 'modular-forms.html',
-    interact: [
-      { widget: 'w-modular-lattice', range: 'input[type=range]' },
-      { widget: 'w-gen', click: 'button >> nth=0' },
     ],
   },
   {
