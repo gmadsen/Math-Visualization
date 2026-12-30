@@ -107,7 +107,7 @@ export const FIGURES = {
         targets: [
           { goal: 'For $x^4-2$, find an automorphism that is not the identity, but fixes a real root.', setup: setup(4), check: () => other(4) || (still() > 0 && still() < 4 && p()[0] === 0) || now(), hint: 'If $\\alpha$ stays, what can still move?', why: '$\\alpha\\mapsto\\alpha$ and $i\\mapsto-i$. This is complex conjugation. It fixes the field $\\mathbb Q(\\alpha)$, and exchanges the two roots that are not real.' },
           { goal: 'For $x^3-2$, find an automorphism of order $3$.', setup: setup(3), check: () => other(3) || order(p()) === 3 || now(), hint: 'It must move all three roots in a circle.', why: '$\\alpha\\mapsto\\omega\\alpha$ and $\\omega\\mapsto\\omega$. The six automorphisms give all six permutations of the roots.' },
-          { goal: 'For $x^4-2$, find an automorphism that fixes exactly one root.', setup: setup(4), impossible: true, check: () => other(4) || now(), why: 'The roots are $\\pm\\alpha$ and $\\pm i\\alpha$. If $\\alpha$ stays, then $-\\alpha$ stays too. So only $8$ of the $24$ permutations of the roots come from automorphisms.' },
+          { goal: 'For $x^4-2$, find an automorphism that fixes exactly one root.', setup: setup(4), impossible: true, check: () => other(4) || now(), why: 'The roots are $\\pm\\alpha$ and $\\pm i\\alpha$. If a root stays, then its negative stays too. So only $8$ of the $24$ permutations of the roots come from automorphisms.' },
         ],
         onSelect: () => draw(),
       });
@@ -198,7 +198,7 @@ export const FIGURES = {
         state: () => [g, k()],
         targets: [
           { goal: 'Find a group that needs exactly three steps to reach $1$ element. Show all three steps.', setup: setup('S3'), check: () => (k() === 3 && at(3) === 1 && at(2) > 1) || now(), hint: 'It is the group of the general equation of degree $4$.', why: '$S_4\\supset A_4\\supset V\\supset1$ with the orders $24,12,4,1$. The quotients have the orders $2,3,4$ and are abelian.' },
-          { goal: 'Find a group in which a step changes nothing.', setup: setup('S3'), check: () => (k() > 0 && at(k()) > 1 && at(k()) === at(k() - 1)) || now(), hint: 'Look at five letters.', why: 'Every element of $A_5$ is a product of commutators. So $A_5$ is its own derived group, and all later steps give $A_5$ again.' },
+          { goal: 'Find a group in which a step changes nothing.', setup: setup('S3'), check: () => (k() > 0 && at(k()) > 1 && at(k()) === at(k() - 1)) || now(), hint: 'Look at five letters.', why: 'Every element of $A_5$ is a product of commutators. So $A_5$ is its own commutator subgroup, and all later steps give $A_5$ again.' },
           { goal: 'Take enough steps in $S_5$ to reach $1$ element.', setup: setup('S5'), impossible: true, check: () => (g !== 'S5' ? 'this is another group.' : now()), why: 'The first step gives $A_5$, and from there on nothing changes. $S_5$ is not solvable.' },
         ],
         onSelect: () => draw(),
