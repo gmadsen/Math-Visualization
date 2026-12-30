@@ -149,6 +149,22 @@ const PAGES = [
     ],
   },
   {
+    // Galois theory. Plane figures of js/figures/galois-planes.mjs: tapped tiles, buttons, sliders.
+    page: 'galois.html',
+    interact: [
+      { widget: 'w-permute', click: '#w-permute-board [data-key="i0"]' },
+      { widget: 'w-gal', click: '#ro-f [data-v="true"]', verify: goalState('met') },
+      { widget: 'w-galois-normsep', click: '#ad-f [data-v="cube"]', verify: goalState('met') },
+      { widget: 'w-galois-primitive', range: '#co-c' },
+      { widget: 'w-solv', click: '#w-solv-board [data-key="st"]', verify: goalState('met') },
+      { widget: 'w-quintic-branching', click: '#se-g [data-v="S4"]', verify: goalState('open') },
+      { widget: 'w-a5', click: '#w-a5-board [data-key="c1"]', verify: goalState('met') },
+      { widget: 'w-quintic-roots', range: '#qu-a' },
+      { widget: 'w-cs', range: '#he-a' },
+      { widget: 'w-ngon', range: '#ng-n' },
+    ],
+  },
+  {
     // Commutative algebra. Plane figures of js/figures/ring-planes.mjs: tapped tiles, buttons, sliders, points to drag.
     page: 'commutative-algebra.html',
     interact: [

@@ -14,6 +14,7 @@ import { FIGURES as MANIFOLD, MAPS, around, bumps, eight, flow, legs, onCircle, 
 import { COVER, CURVES, FIGURES as ANALYSIS, LISTED, SWING, TERMS, covers, greedy, keeps, mean, partial, rate, smooth, ROUGH, stage, sums, total, variation } from '../js/figures/analysis-planes-scene.mjs';
 import { FIGURES as COHOMOLOGY, cech, degree, jumps, line as onLine, sections, sequence, top as topDegree } from '../js/figures/cohomology-planes-scene.mjs';
 import { CURVES as CUBICS, FIELDS, FIGURES as LFUNCTIONS, FORMS as EIGENFORMS, atOne, classNumber, corrected, curveCoefficients, curvePoints, etaProduct, kept, kronecker, lambda, onAxis, powers as primePowers, product as eulerProduct, trace as curveTrace, zeta } from '../js/figures/lfunction-planes-scene.mjs';
+import { CLASSES, FIELDS as ADJOINED, FIGURES as GALOIS, ROOTS4, SERIES, SIGNS, auto, conjugates, factored, fixed, generated, kept as keptRelations, order as orderOf, phi, powerOfTwo, realRoots } from '../js/figures/galois-planes-scene.mjs';
 import { EQUATIONS, FIGURES as RINGS, NONZERO, PLANE_CURVES, above, away, bezout, colength, components, depth5, factors, fibreDim, minimal, primes as primeFactors, quotient, times, val } from '../js/figures/ring-planes-scene.mjs';
 import { FIGURES as SCHEMES, TILES, chainOf, cubic, fibre, meet, primesOf, valueAt } from '../js/figures/scheme-planes-scene.mjs';
 import { FIGURES as REPRESENTATIONS, INDUCED, TABLES, clebsch, dimension, fourier, inPower, inner, integrand, orbit as orbitOfColours, partsS3, smaller, spanOfLetters } from '../js/figures/representation-planes-scene.mjs';
@@ -23,7 +24,7 @@ import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, n
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'complex-planes': COMPLEX, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'complex-planes': COMPLEX, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -136,6 +137,24 @@ test('L-functions: factors, point counts against forms, the functional equation,
   }
   assert.deepEqual(FIELDS.map(classNumber), [1, 1, 1, 1, 1, 2, 1, 2, 3, 2, 1]);
   for (const d of FIELDS) { let x = 0; for (let n = 1; n <= 20000; n++) x += kronecker(d, n) / n; assert.ok(Math.abs(x - atOne(d)) < 0.002, `${d}`); }
+});
+
+test('Galois theory: permutations, automorphisms, fixed fields, derived series, classes, polygons', () => {
+  const perms = (n) => (n ? perms(n - 1).flatMap((p) => Array.from({ length: n }, (_, i) => [...p.slice(0, i), n - 1, ...p.slice(i)])) : [[]]), then = (p, q) => q.map((i) => p[i]), key = (p) => p.join();
+  assert.equal(perms(4).filter((p) => keptRelations(p).every(Boolean)).length, 4); assert.equal(ROOTS4.length, 4);
+  for (const n of [3, 4]) { const G = [0, 1].flatMap((f) => Array.from({ length: n }, (_, k) => auto(n, k, !!f))), S = new Set(G.map(key)); assert.equal(S.size, 2 * n); for (const p of G) for (const q of G) assert.ok(S.has(key(then(p, q)))); }
+  assert.ok([0, 1, 2, 3].every((k) => [true, false].every((f) => auto(4, k, f).filter((x, i) => x === i).length !== 1))); assert.equal(orderOf(auto(3, 1, false)), 3);
+  for (const c of [ADJOINED.cos]) for (const [x] of c.roots) assert.ok(Math.abs(x ** 3 - 3 * x + 1) < 1e-9 && c.roots.some(([y]) => Math.abs(x * x - 2 - y) < 1e-9));
+  for (let c = -9; c <= 9; c++) assert.equal(conjugates(c).length, Math.abs(c) === 1 ? 2 : 4);
+  for (let k = 0; k < 8; k++) { const H = generated(['s', 't', 'st'].filter((_, i) => k & (1 << i))); assert.equal(H.length * fixed(H).length, 4); for (const a of H) for (const b of H) assert.ok(H.some((h) => SIGNS[h].every((x, i) => x === SIGNS[a][i] * SIGNS[b][i]))); }
+  // Derived series and conjugacy classes, from the permutations themselves.
+  const even = (p) => p.reduce((s, x, i) => s + p.slice(i).filter((y) => y < x).length, 0) % 2 === 0, inverse = (p) => p.map((_, i) => p.indexOf(i));
+  const closure = (gens, n) => { const S = new Map([[key(perms(n).find((p) => p.every((x, i) => x === i))), Array.from({ length: n }, (_, i) => i)]]); for (const p of S.values()) for (const g of gens) { const q = then(p, g); if (!S.has(key(q))) S.set(key(q), q); } return [...S.values()]; };
+  const GROUPS = { S3: perms(3), A4: perms(4).filter(even), S4: perms(4), A5: perms(5).filter(even), S5: perms(5), D4: [0, 1].flatMap((f) => [0, 1, 2, 3].map((k) => auto(4, k, !!f))) };
+  for (const [name, orders] of Object.entries(SERIES)) { let G = GROUPS[name]; for (const o of orders) { assert.equal(G.length, o, name); const C = new Map(); for (const a of G) for (const b of G) { const c = then(then(a, b), then(inverse(a), inverse(b))); C.set(key(c), c); } G = closure([...C.values()], G[0].length); } assert.equal(G.length, orders.at(-1)); }
+  for (const [name, sizes] of Object.entries(CLASSES)) { const G = GROUPS[name], seen = new Set(), out = []; for (const a of G) { if (seen.has(key(a))) continue; const c = new Set(G.map((g) => key(then(then(g, a), inverse(g))))); c.forEach((x) => seen.add(x)); out.push(c.size); } assert.deepEqual(out.sort((a, b) => a - b), sizes); }
+  assert.deepEqual([0, 2, 4, 6, 8, 10].map((a) => realRoots(a).length), [1, 1, 3, 3, 3, 3]);
+  assert.deepEqual(Array.from({ length: 58 }, (_, i) => i + 3).filter((n) => powerOfTwo(phi(n))), [3, 4, 5, 6, 8, 10, 12, 15, 16, 17, 20, 24, 30, 32, 34, 40, 48, 51, 60]); assert.equal(factored(60), '2^2 · 3 · 5');
 });
 
 test('commutative algebra: quotients, fractions, monomial ideals, digits, curves, components, valuations', () => {
