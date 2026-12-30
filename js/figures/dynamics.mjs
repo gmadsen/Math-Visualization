@@ -86,6 +86,35 @@ export function orbit(m, z, n) {
 }
 
 /**
+ * The curve through z that every step stays on: the map done t times for real
+ * t, sampled from z both ways. It is a circle for a turn or a shift, an arc
+ * from one fixed point to the other for a stretch, and a spiral between them
+ * for both. `k` as in withFixed, or null for the shift at Q. `ahead` is its
+ * part from z to the n-th step, once round at most; both are empty where z stays.
+ * @param {Cx | null} k @param {P1} P @param {P1} Q @param {P1} z @param {number} n
+ * @returns {{ all: P1[], ahead: P1[] }}
+ */
+export function flow(k, P, Q, z, n) {
+  if (k && abs(sub(k, ONE)) < UNIT) return { all: [], ahead: [] };
+  if (distance(z, Q) < UNIT || (k && distance(z, P) < UNIT)) return { all: [], ahead: [] };
+  const grow = k ? Math.log(abs(k)) : 0, turn = k ? Math.atan2(k[1], k[0]) : 0;
+  const N = k ? null : shiftFixing(Q);
+  const at = (/** @type {number} */ t) => {
+    if (N) return apply([[add(ONE, scale(sub(N[0][0], ONE), t)), scale(N[0][1], t)], [scale(N[1][0], t), add(ONE, scale(sub(N[1][1], ONE), t))]], z);
+    const r = Math.exp(t * grow);
+    return apply(withFixed([r * Math.cos(t * turn), r * Math.sin(t * turn)], P, Q), z);
+  };
+  const run = (/** @type {number} */ from, /** @type {number} */ to, /** @type {number} */ count) => Array.from({ length: count + 1 }, (_, i) => at(from + (i / count) * (to - from)));
+  if (N) {
+    // Equal steps of an angle, not of t, reach the far ends evenly.
+    const tan = (/** @type {number} */ a, /** @type {number} */ b) => Array.from({ length: 97 }, (_, i) => at(Math.tan(a + (i / 96) * (b - a))));
+    return { all: [Q, ...tan(-1.55, 1.55), Q], ahead: n ? tan(0, Math.atan(n)) : [] };
+  }
+  const once = pull(/** @type {Cx} */ (k)) === 0 ? (2 * Math.PI) / Math.abs(turn) : Infinity, far = 12 / Math.abs(grow);
+  return { all: once < Infinity ? run(0, once, 96) : [...run(-far, 0, 160), ...run(0, far, 160).slice(1)], ahead: n ? run(0, Math.min(n, once, far), 160) : [] };
+}
+
+/**
  * Where the orbit of z goes, from the fixed points and their factors alone:
  * no step is taken. A turn that has not closed after `most` steps is 'round'.
  * @param {Mat} m @param {P1} z @param {number} most

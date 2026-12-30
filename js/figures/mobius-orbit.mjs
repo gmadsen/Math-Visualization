@@ -4,13 +4,15 @@
 //
 // Loaded because a widget says data-figure="mobius-orbit"; markup and static
 // form come from widgets/mobius-orbit/index.mjs. Play takes one step at a
-// time and nothing slides, so it is the same with reduced motion.
+// time and nothing slides, so it is the same with reduced motion. Without
+// WebGL the two charts and all controls still work, and the sphere is left out.
 
 import { mountAll } from './board.mjs';
 import { plain } from './complex-text.mjs';
 import { publish, setReadout, startPanels } from './panels.mjs';
 import { INFINITY, distance, finite, value } from './projective-line.mjs';
-import { HALF, MARKS, MOST, START, TICK_PX, ZERO, answer, coordinate, moved, named, pointAt, pointIn, readoutTeX, scene } from './mobius-orbit-scene.mjs';
+import { HALF, MARKS, MOST, START, TICK_PX, REACH, VIEW, ZERO, answer, coordinate, moved, named, pointAt, pointIn, readoutTeX, scene, solid } from './mobius-orbit-scene.mjs';
+import { startStage } from './stage.mjs';
 
 const KEY_STEP = 0.1, FINE_STEP = 0.01, BEAT_MS = 700;
 
@@ -20,11 +22,13 @@ function mount(widget) {
   const el = (/** @type {string} */ part) => /** @type {any} */ (document.getElementById(`${id}-${part}`));
   const guess = /** @type {HTMLSelectElement} */ (el('guess')), map = /** @type {HTMLSelectElement} */ (el('map')), cloud = /** @type {HTMLInputElement} */ (el('cloud'));
   /** @type {ReturnType<typeof scene>} */ let cur;
+  /** @type {ReturnType<typeof startStage> | null} */ let stage = null;
   let state = { ...START }, timer = 0, offers = 'apart';
   const home = () => distance(state.P, ZERO) < 1e-9 && distance(state.Q, INFINITY) < 1e-9;
 
   function draw() {
     redraw();
+    stage?.draw();
     if (state.n >= MOST) halt();
     el('check').disabled = state.revealed || !guess.value;
     el('show').disabled = guess.disabled = state.revealed;
@@ -59,6 +63,17 @@ function mount(widget) {
     },
     describe: (mark) => `${mark[0]} = ${plain(value(at(mark)))}, in the chart ${mark[1] === '1' ? '1/z' : 'z'}. Arrow keys move it.`,
   });
+
+  try {
+    stage = startStage(el('stage'), {
+      label: 'The same points on the sphere, with 0 at the bottom and infinity at the top. Once the guess is checked a curve shows the way the orbit runs.',
+      solid: () => solid(state), view: VIEW, reach: REACH,
+    });
+  } catch (err) {
+    widget.dataset.stage = 'none';
+    console.info(`figure mobius-orbit (#${id}): the two charts only:`, err);
+  }
+  for (const [part, view] of /** @type {[string, [number, number]][]} */ ([['above', [-90, 89.9]], ['home', VIEW]])) el(part).addEventListener('click', () => stage?.look(...view));
 
   guess.addEventListener('change', draw);
   el('check').addEventListener('click', () => {

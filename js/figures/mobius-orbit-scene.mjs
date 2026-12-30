@@ -7,9 +7,9 @@
 // No DOM and no library. Unit tests: scripts/test-mobius-dynamics.mjs.
 
 import { tex } from './complex-text.mjs';
-import { fate, fixedPoints, kindOf, orbit, pull, shiftFixing, withFixed } from './dynamics.mjs';
+import { fate, fixedPoints, flow, kindOf, orbit, pull, shiftFixing, withFixed } from './dynamics.mjs';
 import { aroundPoint, boxAt, clipSegment, placeLabels, plotFrame } from './layout.mjs';
-import { EPS, INFINITY, abs, conj, distance, finite, mul, point, scale, value } from './projective-line.mjs';
+import { EPS, INFINITY, abs, conj, distance, finite, mul, onSphere, point, scale, value } from './projective-line.mjs';
 
 /** @typedef {import('./layout.mjs').Pt} Pt */
 /** @typedef {import('./projective-line.mjs').Cx} Cx */
@@ -154,6 +154,40 @@ export function scene(s, w, h, { measure = estimateSize } = {}) {
     { id: `note${k}`, text: says, right: w - c.plot.x - c.plot.w, cy: c.plot.y - 12 },
   ]);
   return { w, h, charts, strokes, dots, labels, captions };
+}
+
+/** Degrees the camera opens at, round and up, and how far from the middle it shows. */
+export const VIEW = /** @type {[number, number]} */ ([-62, 20]), REACH = 1.3;
+/** The same points on the sphere, and once the guess is judged the curve the orbit runs along. @param {State} s @returns {import('./stage.mjs').Solid} */
+export function solid(s) {
+  const m = matrix(s), steps = orbit(m, s.z, s.n), fixed = fixedPoints(m);
+  const ring = (/** @type {(a: number) => import('./stage.mjs').V3} */ f) => Array.from({ length: 65 }, (_, i) => f((i * Math.PI) / 32));
+  // The ends of a curve crowd round a fixed point; points on top of one another make no tube.
+  const along = (/** @type {P1[]} */ ps) => ps.map(onSphere).filter((p, i, all) => i === 0 || Math.hypot(...p.map((v, j) => v - all[i - 1][j])) > 1e-4);
+  const run = s.revealed ? flow(MAPS[s.map].k, s.P, s.Q, s.z, s.n) : { all: [], ahead: [] };
+  const names = named(s).map((name) => {
+    const f = fixed === 'all' ? undefined : fixed.find((x) => nameOf(s, x.at) === name), way = f && s.revealed ? pull(f.factor) : 0;
+    return { id: name, p: onSphere(s[name]), text: name, color: way === 0 ? 'blue' : way < 0 ? 'green' : 'orange' };
+  });
+  const homes = [{ id: 'zero', at: ZERO, text: '0' }, { id: 'inf', at: INFINITY, text: '∞' }].filter((h) => !named(s).some((q) => distance(s[q], h.at) < 0.05));
+  return {
+    faces: [],
+    curves: [
+      { id: 'unit', points: ring((a) => [Math.cos(a), Math.sin(a), 0]), color: 'blue', width: 0.007 },
+      { id: 'real', points: ring((a) => [Math.cos(a), 0, Math.sin(a)]), color: 'mute', width: 0.005 },
+      { id: 'imag', points: ring((a) => [0, Math.cos(a), Math.sin(a)]), color: 'mute', width: 0.005 },
+      { id: 'curve', points: along(run.all), color: 'yellow', width: 0.009 },
+      { id: 'ahead', points: along(run.ahead), color: 'pink', width: 0.02 },
+    ],
+    dots: [
+      ...names,
+      { id: 'z', p: onSphere(s.z), color: 'yellow', text: 'z' },
+      ...(s.n ? [{ id: 'now', p: onSphere(steps[s.n]), color: 'pink', text: `T${s.n === 1 ? '' : raised(s.n)}(z)` }] : []),
+      ...homes.map((h) => ({ id: h.id, p: onSphere(h.at), color: 'mute', text: h.text, r: 0.02 })),
+      ...steps.slice(1, -1).map((p, i) => ({ id: `t${i}`, p: onSphere(p), color: 'pink', r: 0.026 })),
+      ...(s.cloud ? CLOUD.map((p, i) => ({ id: `c${i}`, p: onSphere(orbit(m, p, s.n)[s.n]), color: 'mute', r: 0.018 })) : []),
+    ],
+  };
 }
 
 /** The point of the sphere under a pixel of chart k, in steps of 0.05 there. @param {ReturnType<typeof scene>} sc @param {number} k @param {Pt} px */

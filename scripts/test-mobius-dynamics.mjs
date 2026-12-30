@@ -4,10 +4,10 @@
 
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { divide, fate, fixedPoints, kindOf, orbit, pull, shiftFixing, withFixed } from '../js/figures/dynamics.mjs';
+import { divide, fate, fixedPoints, flow, kindOf, orbit, pull, shiftFixing, withFixed } from '../js/figures/dynamics.mjs';
 import { boxesOverlap } from '../js/figures/layout.mjs';
 import * as S from '../js/figures/mobius-orbit-scene.mjs';
-import { INFINITY, abs, add, apply, compose, det, distance, finite, mul, sub, value } from '../js/figures/projective-line.mjs';
+import { INFINITY, abs, add, apply, compose, det, distance, finite, mul, onSphere, sub, value } from '../js/figures/projective-line.mjs';
 
 const same = (p, q, tol = 1e-9) => assert.ok(distance(p, q) < tol, `${value(p)} vs ${value(q)}`);
 const cx = (z) => (Array.isArray(z) ? z : [z, 0]);
@@ -132,6 +132,40 @@ test('both charts show one point: the coordinates are reciprocal', () => {
   assert.equal(S.coordinate(INFINITY, 0), null);
   assert.deepEqual(add(S.coordinate(INFINITY, 1), [0, 0]), [0, 0]);
   same(S.pointIn([0, 0], 1), INFINITY);
+});
+
+test('the sphere: 0 at the bottom, infinity at the top, |z| = 1 on the equator, and distance is half the chord', () => {
+  assert.deepEqual([ZERO, INFINITY, finite(1), finite(0, -1)].map((p) => onSphere(p).map((v) => v + 0)), [[0, 0, -1], [0, 0, 1], [1, 0, 0], [0, -1, 0]]);
+  for (const [p, q] of pairs) {
+    const a = onSphere(p), b = onSphere(q);
+    assert.ok(Math.abs(Math.hypot(...a) - 1) < 1e-12);
+    assert.ok(Math.abs(Math.hypot(...a.map((v, i) => v - b[i])) - 2 * distance(p, q)) < 1e-9);
+  }
+});
+
+test('the curve on the sphere passes through every step the matrix makes, and joins the fixed points', () => {
+  const near = (p, c, tol) => assert.ok(Math.min(...c.map((q) => distance(p, q))) < tol, `${value(p)} is off the curve`);
+  for (const k of [...KS, null]) for (const [P, Q] of [[ZERO, INFINITY], [finite(-1), finite(1)], [finite(0.5, 2), finite(-2.5, -0.35)]]) {
+    const z = finite(1.5, 0.5), m = k ? withFixed(k, P, Q) : shiftFixing(Q), steps = orbit(m, z, 5), { all, ahead } = flow(k, P, Q, z, 5);
+    for (const p of steps) { near(p, all, 0.09); near(p, ahead, 0.06); }
+    same(ahead[0], z);
+    if (!k || pull(k)) { near(Q, all, 1e-2); near(k ? P : Q, all, 1e-2); } else same(all[0], all[all.length - 1]);
+  }
+  // Whole steps are met exactly, not only nearly.
+  same(flow([0, 2], finite(-1), finite(1), finite(1.5, 0.5), 5).ahead.at(-1), orbit(withFixed([0, 2], finite(-1), finite(1)), finite(1.5, 0.5), 5)[5]);
+  assert.deepEqual([flow([1, 0], ZERO, INFINITY, finite(2), 3), flow([2, 0], ZERO, INFINITY, INFINITY, 3), flow(null, ZERO, INFINITY, INFINITY, 3)].map((f) => f.all.length + f.ahead.length), [0, 0, 0]);
+});
+
+test('w-orbit on the sphere: the same points, and no curve before the guess', () => {
+  for (const map of Object.keys(S.MAPS)) for (const revealed of [false, true]) {
+    const st = { ...S.START, map, revealed, n: revealed ? 3 : 0, cloud: true }, sol = S.solid(st), curve = sol.curves.find((c) => c.id === 'curve');
+    assert.equal(curve.points.length > 1, revealed && map !== 'identity', map);
+    for (const c of sol.curves) for (const p of c.points) assert.ok(p.every(Number.isFinite));
+    const now = sol.dots.find((d) => d.id === 'now');
+    if (!revealed) assert.equal(now, undefined); else onSphere(orbit(S.matrix(st), st.z, 3)[3]).forEach((v, i) => assert.ok(Math.abs(v - now.p[i]) < 1e-9));
+    assert.equal(sol.dots.filter((d) => d.id[0] === 'c').length, 60);
+  }
+  assert.deepEqual(S.solid(S.moved({ ...S.START }, 'P', finite(-1))).dots.map((d) => d.text).filter(Boolean), ['P', 'Q', 'z', '0']);
 });
 
 test('names stay in the frame and off one another, side by side and stacked', () => {

@@ -258,9 +258,10 @@ const PAGES = [
       { widget: 'w-orbit', select: '#w-orbit-guess', value: 'Q', verify: figureSays('What will the orbit', { now0: false }) },
       { widget: 'w-orbit', click: '#w-orbit-check', verify: figureSays('comes back after 4 steps, not what you said') },
       { widget: 'w-orbit', click: '#w-orbit-step', verify: figureSays('T1(z)=-0.5+1.5i', { now0: true, now1: true }) },
+      { widget: 'w-orbit', turn: '#w-orbit-stage canvas', verify: stageShows('T1(z)=-0.5+1.5i', { names: ['P', 'Q', 'z', 'T(z)'] }) },
       { widget: 'w-orbit', click: '#w-orbit-back', verify: figureSays('Step to watch', { now0: false }) },
       { widget: 'w-orbit', click: '#w-orbit-play', verify: async (w) => { await w.locator('#w-orbit-play', { hasText: 'Pause' }).waitFor({ timeout: 2000 }); await w.locator('#w-orbit-out', { hasText: 'T4' }).waitFor({ timeout: 6000 }).catch(() => {}); await w.locator('#w-orbit-play').click(); await w.locator('#w-orbit-play', { hasText: 'Play' }).waitFor({ timeout: 2000 }); } },
-      { widget: 'w-orbit', click: '#w-orbit-move', verify: figureSays('P=-1, Q=1', { themes: true }) },
+      { widget: 'w-orbit', click: '#w-orbit-move', verify: stageShows('P=-1, Q=1', { themes: true, names: ['P', 'Q', 'z', '0', '∞'] }) },
       { widget: 'w-orbit', click: '#w-orbit-cloud', verify: figureSays('comes back after 4 steps') },
       { widget: 'w-orbit', drag: '#w-orbit-board [data-mark=z1]', to: '#w-orbit-board [data-mark=Q1]', verify: figureSays('never leaves z') },
       { widget: 'w-orbit', kselect: true, verify: figureSays('What will the orbit', { now0: false }) },
@@ -1254,6 +1255,19 @@ async function phoneDragCheck(page, attr, points, swiped) {
     const moved = await page.evaluate(() => scrollY) - top;
     assert((moved === 0) === holds, `${swiped}: a swipe ${where} scrolled the page ${moved}px`);
   }
+  // The same for a picture in space: the finger turns it, seen by a name that moves with it.
+  const stage = page.locator('#w-orbit-stage canvas');
+  if (!(await stage.count())) return;
+  await stage.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await page.waitForTimeout(300);
+  const box = await stage.boundingBox(), top = await page.evaluate(() => scrollY), x = box.x + box.width / 2, y = box.y + box.height / 2;
+  const nameTop = () => page.locator('#w-orbit-stage [data-dot=P]').evaluate((el) => el.style.top), before = await nameTop();
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+  for (let i = 1; i <= 8; i++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: y - 8 * i }] });
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await page.waitForTimeout(300);
+  assert(await page.evaluate(() => scrollY) === top, 'w-orbit: a finger on the sphere scrolled the page');
+  assert(before && await nameTop() !== before, 'w-orbit: a finger did not turn the sphere');
 }
 
 async function phoneWidthCheck(page) {
