@@ -24,14 +24,12 @@
           "explain": "Use finite additivity with overlap correction: $\\mu(A\\cup B)=\\mu(A)+\\mu(B)-\\mu(A\\cap B)=3+4-1=6$."
         },
         {
-          "type": "complex",
-          "q": "Write $e^{i\\pi}$ as $a+bi$.",
-          "answer": [
-            -1,
-            0
-          ],
+          "type": "numeric",
+          "q": "Let $X=\\{1,2,3,4\\}$ and let $\\mathcal A$ be the smallest $\\sigma$-algebra on $X$ containing $\\{1\\}$ and $\\{2\\}$. How many sets does $\\mathcal A$ have?",
+          "answer": 8,
           "tol": 0.000001,
-          "explain": "Euler's formula gives $e^{i\\theta}=\\cos\\theta+i\\sin\\theta$, so $e^{i\\pi}=\\cos\\pi+i\\sin\\pi=-1+0i$."
+          "hint": "Which points of $X$ can the sets $\\{1\\}$ and $\\{2\\}$ not tell apart?",
+          "explain": "Complements and unions of $\\{1\\}$ and $\\{2\\}$ give $\\{3,4\\}$, but nothing separates $3$ from $4$. So $\\mathcal A$ consists of all unions of the three blocks $\\{1\\}$, $\\{2\\}$, $\\{3,4\\}$, and there are $2^3=8$ of them, counting $\\varnothing$ and $X$."
         }
       ],
       "hard": [
@@ -161,14 +159,12 @@
           "explain": "Intervals are measured by length: $m([a,b])=b-a$, so $m([2,5])=5-2=3$."
         },
         {
-          "type": "complex",
-          "q": "Compute $(1+i)^2$.",
-          "answer": [
-            0,
-            2
-          ],
+          "type": "numeric",
+          "q": "Let $E=([0,2]\\setminus\\mathbb{Q})\\cup[1,4]$. Compute $m(E)$.",
+          "answer": 4,
           "tol": 0.000001,
-          "explain": "$(1+i)^2=1+2i+i^2=2i$, so the real part is $0$ and imaginary part is $2$."
+          "hint": "Which points of $[0,4]$ are missing from $E$, and what is the measure of that set?",
+          "explain": "The only points of $[0,4]$ missing from $E$ are the rationals in $[0,1)$. They form a countable set, a countable union of points of measure $0$, so by countable additivity they have measure $0$. Hence $m(E)=m([0,4])=4$. Adding $2+3=5$ counts the overlap of the two pieces twice."
         }
       ],
       "hard": [
@@ -228,14 +224,20 @@
           "explain": "The indicator integral equals measure of the set: $\\int \\mathbf 1_E\\,dm = m(E)$, so $m([0,2])=2$."
         },
         {
-          "type": "complex",
-          "q": "Compute $\\overline{(3-4i)}$.",
-          "answer": [
-            3,
-            4
+          "type": "multi-select",
+          "q": "Let $X=\\{1,2,3\\}$ with the $\\sigma$-algebra $\\mathcal A=\\{\\varnothing,\\{1\\},\\{2,3\\},X\\}$. Select every function $f\\colon X\\to\\mathbb{R}$ that is measurable.",
+          "choices": [
+            "$f(1)=5,\\ f(2)=0,\\ f(3)=0$",
+            "$f(1)=1,\\ f(2)=2,\\ f(3)=3$",
+            "$f(1)=f(2)=f(3)=7$",
+            "$f(1)=0,\\ f(2)=1,\\ f(3)=0$"
           ],
-          "tol": 0.000001,
-          "explain": "Complex conjugation flips the sign of the imaginary part: $\\overline{a+bi}=a-bi$."
+          "answer": [
+            0,
+            2
+          ],
+          "hint": "For each function, find the preimage of each single value it takes.",
+          "explain": "Every preimage must be one of the four sets in $\\mathcal A$, so $f$ must take the same value at $2$ and $3$. The first function has preimages $\\{1\\}$ and $\\{2,3\\}$, and the constant function has only $\\varnothing$ and $X$, so both are measurable. The second and fourth each have $f^{-1}(B)=\\{2\\}$ for a suitable Borel set $B$ ($\\{2\\}$ and $\\{1\\}$ respectively), and $\\{2\\}\\notin\\mathcal A$."
         }
       ],
       "hard": [
@@ -374,14 +376,17 @@
           "explain": "$\\int_0^1 x^n\\,dx = 1/(n+1)$, so for $n=9$ the value is $1/10=0.1$."
         },
         {
-          "type": "complex",
-          "q": "Compute $i^5$ as $a+bi$.",
-          "answer": [
-            0,
-            1
+          "type": "mcq",
+          "q": "Each sequence below tends to $0$ at every point of $(0,1]$. For which one is there an integrable $g$ with $|f_n|\\le g$ for all $n$, so that dominated convergence gives $\\int_0^1 f_n\\,dm\\to 0$?",
+          "choices": [
+            "$f_n=n\\,\\mathbf 1_{(0,1/n)}$",
+            "$f_n=n^2\\,\\mathbf 1_{(0,1/n)}$",
+            "$f_n=\\sqrt n\\,\\mathbf 1_{(0,1/n)}$",
+            "$f_n=n\\,\\mathbf 1_{(1/(2n),\\,1/n)}$"
           ],
-          "tol": 0.000001,
-          "explain": "Powers of $i$ cycle every $4$: $i^5=i^{4+1}=i$."
+          "answer": 2,
+          "hint": "If a dominating $g$ exists, the integrals must tend to $0$. Compute them.",
+          "explain": "Where $\\sqrt n\\,\\mathbf 1_{(0,1/n)}$ is nonzero we have $n<1/x$, so it is at most $g(x)=x^{-1/2}$, and $\\int_0^1 x^{-1/2}\\,dx=2<\\infty$. The other three have integrals $1$, $n$ and $\\tfrac12$, which do not tend to $0$, so by dominated convergence no integrable $g$ can dominate them."
         }
       ],
       "hard": [
@@ -811,7 +816,7 @@
         },
         {
           "type": "numeric",
-          "q": "Compute the Hausdorff dimension of the middle-thirds Cantor set $C$. Report as a decimal to 3 places. (Answer: $\\log 2/\\log 3$.)",
+          "q": "Compute the Hausdorff dimension of the middle-thirds Cantor set $C$. Report it as a decimal to 3 places.",
           "answer": 0.6309297536,
           "tol": 0.001,
           "explain": "$C$ is self-similar with two similarities of ratio $1/3$. The Moran equation $2\\cdot(1/3)^s=1$ gives $s=\\log 2/\\log 3\\approx 0.6309$."

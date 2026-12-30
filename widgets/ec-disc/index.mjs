@@ -44,11 +44,14 @@ export function renderScript(params) {
     `    Av.textContent = a.toFixed(2);\n` +
     `    Bv.textContent = b.toFixed(2);\n` +
     `    const d = -16*(4*a*a*a + 27*b*b);\n` +
-    `    let msg = 'Delta = -16(4a^3 + 27 b^2) = ' + d.toFixed(4);\n` +
-    `    if(Math.abs(d) < 1e-3) msg += '\\nnear-singular: curve has a node or cusp.';\n` +
-    `    else if(d > 0) msg += '\\nsmooth; real locus has two components (oval + unbounded).';\n` +
-    `    else msg += '\\nsmooth; real locus has one unbounded component.';\n` +
-    `    out.textContent = msg;\n` +
+    `    let msg = '$\\\\Delta = -16(4a^3 + 27b^2) = ' + (Math.abs(d) < 1e-9 ? '0' : d.toFixed(2)) + '$\\n';\n` +
+    `    // On the slider grid a non-zero discriminant is at least 0.008 in size, so 1e-9 only absorbs rounding.\n` +
+    `    if(Math.abs(d) < 1e-9){\n` +
+    `      const r = a === 0 ? 0 : -3*b/(2*a);   // double root of x^3 + ax + b\n` +
+    `      msg += 'Singular: ' + (r === 0 ? 'a cusp at $(0, 0)$.' : (r > 0 ? 'a node at' : 'a node whose real picture is an isolated point, at') + ' $(' + (+r.toFixed(3)) + ', 0)$.');\n` +
+    `    } else if(d > 0) msg += 'Smooth, and the real points form two components: an oval and an unbounded arm.';\n` +
+    `    else msg += 'Smooth, and the real points form one unbounded component.';\n` +
+    `    setMathHTML(out, msg);\n` +
     `  }\n` +
     `  A.addEventListener('input', upd);\n` +
     `  B.addEventListener('input', upd);\n` +

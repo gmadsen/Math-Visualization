@@ -40,21 +40,21 @@ export function mountAll(figure, mount) {
  * and must scroll.
  * JSXGraph's navigation bar and keyboard handling are off: the figure's
  * handles bring their own keys, and a stray arrow key must not scroll the
- * plot away.
- * @param {HTMLElement} host @param {{ bbox: BBox, title: string, description: string }} opts
+ * plot away. A figure whose view never changes passes `fixedView`: no pan, no zoom.
+ * @param {HTMLElement} host @param {{ bbox: BBox, title: string, description: string, fixedView?: boolean }} opts
  */
-export function startBoard(host, { bbox, title, description }) {
+export function startBoard(host, { bbox, title, description, fixedView = false }) {
   const stat = host.querySelector('svg.mv-static');
   stat?.remove();
   try {
     const board = JXG.JSXGraph.initBoard(host.id, {
       boundingbox: bbox, keepaspectratio: false, axis: false, grid: false,
       showCopyright: false, showNavigation: false, showInfobox: false,
-      pan: { enabled: true, needShift: true, needTwoFingers: true }, browserPan: { enabled: true },
+      pan: { enabled: !fixedView, needShift: true, needTwoFingers: true }, browserPan: { enabled: true },
       // JSXGraph refuses a step once past its limits; trackView() sets the exact ones.
       zoom: {
-        enabled: true, wheel: true, needShift: false, needCtrl: true, factorX: 1.25, factorY: 1.25,
-        max: MAX_ZOOM * 0.99, min: MIN_ZOOM * 1.01, pinch: true, pinchHorizontal: false, pinchVertical: false,
+        enabled: !fixedView, wheel: !fixedView, needShift: false, needCtrl: true, factorX: 1.25, factorY: 1.25,
+        max: MAX_ZOOM * 0.99, min: MIN_ZOOM * 1.01, pinch: !fixedView, pinchHorizontal: false, pinchVertical: false,
       },
       keyboard: { enabled: false }, resize: { enabled: false },
       title, description,
@@ -139,6 +139,40 @@ export function dragAcross(host, { handleAt, moveTo, grab }) {
   });
   host.addEventListener('pointercancel', () => { drag = null; });
   // The press's default action would take the focus off the handle again.
+  host.addEventListener('mousedown', (e) => e.preventDefault());
+}
+
+/**
+ * Lets the reader drag any of several points over the plane: `pick(px, reach)`
+ * names the one to take at a pressed point, or null; `at(id)` is its place,
+ * so a press that is off centre does not move it. A finger takes only a point
+ * it lands on (the points' own touch-action keeps the page still, css/figure.css).
+ * The host outlives its boards: call this once per widget.
+ * @template {string} Id
+ * @param {HTMLElement} host
+ * @param {{ pick: (px: Pt, reach: number) => Id | null, at: (id: Id) => Pt, moveTo: (id: Id, px: Pt) => void, grab: (id: Id) => void }} points
+ */
+export function dragPoints(host, { pick, at, moveTo, grab }) {
+  /** @type {{ pointer: number, id: Id, off: Pt } | null} */
+  let drag = null;
+  const pos = (/** @type {PointerEvent} */ e) => { const r = host.getBoundingClientRect(); return /** @type {Pt} */ ([e.clientX - r.left, e.clientY - r.top]); };
+  host.addEventListener('pointerdown', (e) => {
+    if (!e.isPrimary || e.button !== 0) return;
+    const p = pos(e), id = pick(p, e.pointerType === 'touch' ? 26 : 18);
+    if (id === null) return;
+    const q = at(id);
+    drag = { pointer: e.pointerId, id, off: [p[0] - q[0], p[1] - q[1]] };
+    host.setPointerCapture(e.pointerId);
+    grab(id);
+  });
+  host.addEventListener('pointermove', (e) => {
+    if (drag?.pointer !== e.pointerId) return;
+    if (e.buttons === 0) { drag = null; return; } // released where no pointerup reached us
+    const p = pos(e);
+    moveTo(drag.id, [p[0] - drag.off[0], p[1] - drag.off[1]]);
+  });
+  for (const end of /** @type {const} */ (['pointerup', 'pointercancel'])) host.addEventListener(end, () => { drag = null; });
+  // The press's default action would take the focus off the point again.
   host.addEventListener('mousedown', (e) => e.preventDefault());
 }
 
