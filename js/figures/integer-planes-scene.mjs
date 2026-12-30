@@ -130,7 +130,7 @@ export const FIGURES = {
         state: () => [d, z],
         targets: [
           { goal: 'Take $\\sqrt{-3}$. Find an $\\alpha$ between the blue points whose polynomial has whole coefficients.', setup: setup(-3), check: () => not(-3) || (whole() && split()) || now(), hint: 'The sum with the conjugate is $2a$. What if both coordinates are halves?', why: '$\\alpha=\\frac{1+\\sqrt{-3}}2$ is a root of $x^2-x+1$. So it is an algebraic integer, although it has a denominator.' },
-          { goal: 'Take $\\sqrt{-7}$. Find an $\\alpha$ with whole coefficients and $\\alpha\\cdot\\overline\\alpha=2$.', setup: setup(-7), check: () => not(-7) || (norm(z, d) === 2 && whole()) || '$\\alpha\\cdot\\overline\\alpha=' + num(norm(z, d)) + '$.', hint: 'You need $a^2+7b^2=2$.', why: '$\\frac{1+\\sqrt{-7}}2\\cdot\\frac{1-\\sqrt{-7}}2=\\frac{1+7}4=2$. In this ring the number $2$ is not prime.' },
+          { goal: 'Take $\\sqrt{-7}$. Find an $\\alpha$ whose polynomial has whole coefficients, with $\\alpha\\cdot\\overline\\alpha=2$.', setup: setup(-7), check: () => not(-7) || (norm(z, d) === 2 && whole()) || '$\\alpha\\cdot\\overline\\alpha=' + num(norm(z, d)) + '$.', hint: 'You need $a^2+7b^2=2$.', why: '$\\frac{1+\\sqrt{-7}}2\\cdot\\frac{1-\\sqrt{-7}}2=\\frac{1+7}4=2$. In this ring the number $2$ is not prime.' },
           { goal: 'Take $\\sqrt{-5}$. Find an $\\alpha$ between the blue points whose polynomial has whole coefficients.', setup: setup(-5), impossible: true, check: () => not(-5) || now(), why: 'With $a=\\frac m2$ and $b=\\frac n2$ the product is $\\frac{m^2+5n^2}4$. A square leaves the remainder $0$ or $1$ on division by $4$, so this is whole only if $m$ and $n$ are even.' },
         ],
         onSelect: () => draw(),
@@ -189,7 +189,7 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => [a, b],
         targets: [
-          { goal: 'Make an ideal with the norm $2$.', setup, check: () => index(I()) === 2 || now(), hint: 'Keep $\\alpha=2$. Which $\\beta$ adds only half of the missing points?', why: '$(2,\\,1+\\sqrt{-5})$ contains the numbers $a+b\\sqrt{-5}$ with $a+b$ even. No single number generates it, because no number has the norm $2$.' },
+          { goal: 'Make an ideal with the norm $2$.', setup, check: () => index(I()) === 2 || now(), hint: 'Keep $\\alpha=2$. Which $\\beta$ adds only one third of the missing points?', why: '$(2,\\,1+\\sqrt{-5})$ contains the numbers $a+b\\sqrt{-5}$ with $a+b$ even. No single number generates it, because no number has the norm $2$.' },
           { goal: 'Make the whole ring, with neither $\\alpha$ nor $\\beta$ equal to $\\pm1$.', setup, check: () => ([a, b].some((z) => norm(z, -5) === 1) ? 'one of the numbers is $\\pm1$.' : index(I()) === 1 || now()), hint: 'You need $1$ as a sum of multiples. Try two ordinary whole numbers.', why: 'For example, $3-2=1$. If $1$ lies in an ideal, then every number lies in it.' },
           { goal: 'Make an ideal that contains $2$ and $1+\\sqrt{-5}$, but is neither $(2,\\,1+\\sqrt{-5})$ nor the whole ring.', setup, impossible: true, check: () => { const J = I(); return !has(J, [2, 0]) ? '$2$ is not in $I$.' : !has(J, [1, 1]) ? '$1+\\sqrt{-5}$ is not in $I$.' : index(J) === 1 ? 'this is the whole ring.' : 'this is $(2,\\,1+\\sqrt{-5})$.'; }, why: 'Half of all points belong to $(2,\\,1+\\sqrt{-5})$. If we add one more point $\\gamma$, then all other points come too, because each of them is $\\gamma$ plus a point of the ideal. So this ideal is maximal.' },
         ],
