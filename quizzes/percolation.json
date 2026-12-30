@@ -1,0 +1,336 @@
+{
+  "topic": "percolation",
+  "quizzes": {
+    "perc-open-clusters": {
+      "title": "Open links and clusters",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "Four points are the corners of a square, joined by its four sides. Each side is open with probability $\\frac12$. With which probability are two opposite corners in the same cluster?",
+          "answer": 0.4375,
+          "tol": 0.001,
+          "explain": "Each of the two ways round is open with probability $\\frac14$, and they use different links. So the probability is $1-\\left(\\frac34\\right)^2=\\frac7{16}$.",
+          "hint": "There are two ways round. When do both fail?"
+        },
+        {
+          "type": "mcq",
+          "q": "In a finite box with at least one link, how does the probability of an open crossing depend on $p$?",
+          "choices": [
+            "it is $0$ up to some value of $p$ and positive after it",
+            "it is a polynomial in $p$",
+            "it jumps at one value of $p$"
+          ],
+          "answer": 1,
+          "explain": "It is a finite sum of terms $p^k(1-p)^{E-k}$, one for each pattern that has a crossing, where $k$ is its number of open links out of $E$. Sudden changes need infinitely many links.",
+          "hint": "Write the probability as a sum over all patterns with a crossing."
+        },
+        {
+          "type": "mcq",
+          "q": "In a box of the square grid, one cluster joins the left side to the right side. Another path of open links joins top and bottom. What follows?",
+          "choices": [
+            "they are in the same cluster",
+            "they are in different clusters",
+            "nothing"
+          ],
+          "answer": 0,
+          "explain": "The two paths must meet, and they can only meet at a point of the grid.",
+          "hint": "Can two such paths avoid each other in the plane?"
+        }
+      ]
+    },
+    "perc-critical-probability": {
+      "title": "The critical probability",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Why is $\\theta(p)\\le\\theta(p')$ for $p\\lt p'$?",
+          "choices": [
+            "because $\\theta$ is a polynomial in $p$",
+            "because both models can be built from the same heights $U_e$, and then every link open at $p$ is open at $p'$",
+            "because the two patterns are independent"
+          ],
+          "answer": 1,
+          "explain": "With $U_e$ fixed, the set of open links grows with $p$, so an infinite cluster stays infinite.",
+          "hint": "How can the two models be compared pattern by pattern?"
+        },
+        {
+          "type": "mcq",
+          "q": "Suppose $\\theta(p)=0.2$ on $\\mathbb{Z}^2$. What is the probability that there is an infinite cluster somewhere?",
+          "choices": [
+            "$0.2$",
+            "$0.8$",
+            "$1$",
+            "it cannot be computed from this"
+          ],
+          "answer": 2,
+          "explain": "It is at least $0.2$, and by the zero–one law it is $0$ or $1$.",
+          "hint": "Can a finite number of links decide whether an infinite cluster exists?"
+        },
+        {
+          "type": "numeric",
+          "q": "What is $p_c$ for the graph $\\mathbb{Z}$, a line?",
+          "answer": 1,
+          "tol": 0.000001,
+          "explain": "For $p<1$ there are surely closed links on both sides of $0$, so the cluster of $0$ is finite.",
+          "hint": "What does one closed link do on a line?"
+        }
+      ]
+    },
+    "perc-path-counting": {
+      "title": "Counting open paths",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "Which lower bound for $p_c$ does the path count give for $\\mathbb{Z}^3$?",
+          "answer": 0.2,
+          "tol": 0.000001,
+          "explain": "Each point has $6$ links, so after the first step there are at most $5$ choices. The bound tends to $0$ when $5p<1$.",
+          "hint": "How many choices has a path in $\\mathbb{Z}^3$ if it does not go straight back?"
+        },
+        {
+          "type": "mcq",
+          "q": "At some $p$ the mean number of open paths with $n$ links tends to infinity as $n$ grows. What does this prove about $\\theta(p)$?",
+          "choices": [
+            "$\\theta(p)>0$",
+            "$\\theta(p)=1$",
+            "nothing by itself"
+          ],
+          "answer": 2,
+          "explain": "On $\\mathbb{Z}^2$ this happens at $p=0.4$, and there $\\theta(0.4)=0$, since $p_c=\\frac12$. A few patterns with very many paths carry the mean.",
+          "hint": "Can a variable have a large mean and still be $0$ with high probability?"
+        },
+        {
+          "type": "numeric",
+          "q": "How many self-avoiding paths with $3$ links start at a point of $\\mathbb{Z}^2$?",
+          "answer": 36,
+          "tol": 0.000001,
+          "explain": "$4\\cdot3\\cdot3=36$. With three links a path that never goes straight back cannot meet itself. With four links it can: $c_4=100<108$.",
+          "hint": "Can a path with three links return to a point without going straight back?"
+        }
+      ]
+    },
+    "perc-dual-circuits": {
+      "title": "Dual circuits and the Peierls argument",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "The cluster of $0$ consists of two neighbouring points. How many links has the closed circuit round it?",
+          "answer": 6,
+          "tol": 0.000001,
+          "explain": "The two points have $8$ ends of links between them. The open link uses two of these, and the other $6$ links are closed.",
+          "hint": "Draw the two points and mark every link that leaves the pair."
+        },
+        {
+          "type": "numeric",
+          "q": "With which probability is the cluster of $0$ in $\\mathbb{Z}^2$ a single point, at $p=\\frac12$?",
+          "answer": 0.0625,
+          "tol": 0.001,
+          "explain": "All four links at $0$ must be closed: $\\left(\\frac12\\right)^4$. This is the shortest circuit.",
+          "hint": "Which links must be closed?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why does the Peierls argument not show that $\\theta(p)>0$ for all $p>\\frac12$?",
+          "choices": [
+            "because for such $p$ the cluster of $0$ may be finite without a closed circuit round it",
+            "because it bounds the number of circuits by $n\\,3^{n-1}$, and the sum converges only for $p>\\frac23$",
+            "because $\\theta(p)=0$ for $\\frac12\\lt p\\lt \\frac23$"
+          ],
+          "answer": 1,
+          "explain": "The statement is true for all $p>\\frac12$, but this count is too rough to see it.",
+          "hint": "Where was the condition $p>\\frac23$ used?"
+        }
+      ]
+    },
+    "perc-tree": {
+      "title": "Percolation on a tree and branching processes",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "In a tree each point has $4$ links up. What is $p_c$?",
+          "answer": 0.25,
+          "tol": 0.000001,
+          "explain": "The mean number of open links up is $4p$. It is greater than $1$ exactly when $p>\\frac14$.",
+          "hint": "When does a point have more than one open link up on average?"
+        },
+        {
+          "type": "numeric",
+          "q": "Binary tree, $p=\\frac34$. With which probability is the cluster of the root finite?",
+          "answer": 0.1111111111111111,
+          "tol": 0.001,
+          "explain": "$\\left(\\frac{1-p}{p}\\right)^2=\\left(\\frac13\\right)^2$.",
+          "hint": "Solve $q=(1-p+pq)^2$ and take the smaller solution."
+        },
+        {
+          "type": "mcq",
+          "q": "Each member of a population has $0$ or $2$ children, each with probability $\\frac12$. What happens?",
+          "choices": [
+            "it dies out surely",
+            "it survives with probability $\\frac12$",
+            "it survives surely"
+          ],
+          "answer": 0,
+          "explain": "The mean is $1$ and the number of children is random. Here $f(q)=\\frac12+\\frac12q^2$ touches the diagonal at $q=1$, and there is no smaller solution.",
+          "hint": "What is the mean? Solve $q=\\frac12+\\frac12q^2$."
+        }
+      ]
+    },
+    "perc-self-duality": {
+      "title": "Duality at one half",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "A box has $11$ columns and $10$ rows of points, and $p=\\frac12$. With which probability does an open path cross from left to right?",
+          "answer": 0.5,
+          "tol": 0.000001,
+          "explain": "The dual of this box is the same box turned by a right angle, so the size does not matter.",
+          "hint": "Which box is the dual of this one?"
+        },
+        {
+          "type": "mcq",
+          "q": "The box with $n+1$ columns and $n$ rows is crossed from left to right with probability $0.3$ at some $p$. What is the probability at $1-p$?",
+          "choices": [
+            "$0.3$",
+            "$0.7$",
+            "it depends on $n$"
+          ],
+          "answer": 1,
+          "explain": "At $1-p$ the links are open with the probability with which they were closed before. So the open crossing at $1-p$ has the probability of the closed dual crossing at $p$, which is $1-0.3$.",
+          "hint": "Exchange the words open and closed."
+        },
+        {
+          "type": "mcq",
+          "q": "A box has $10$ columns and $10$ rows, and $p=\\frac12$. What is the probability of an open path from left to right?",
+          "choices": [
+            "exactly $\\frac12$",
+            "more than $\\frac12$",
+            "less than $\\frac12$"
+          ],
+          "answer": 1,
+          "explain": "A box with $11$ columns and $10$ rows is crossed with probability $\\frac12$. One column less is easier: every crossing of the longer box contains one of the shorter.",
+          "hint": "Compare it with the box that has one more column."
+        }
+      ]
+    },
+    "perc-phases": {
+      "title": "Below and above the critical probability",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "On $\\mathbb{Z}^2$ at $p=0.7$, how many infinite clusters are there?",
+          "choices": [
+            "none, with probability $1$",
+            "exactly one, with probability $1$",
+            "infinitely many, with probability $1$",
+            "a random number"
+          ],
+          "answer": 1,
+          "explain": "$0.7>p_c=\\frac12$, so there is an infinite cluster, and it is unique.",
+          "hint": "Compare $p$ with $p_c$, then use the theorem about the number of infinite clusters."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does the proof of uniqueness fail for the binary tree?",
+          "choices": [
+            "the links of a tree are not independent",
+            "in a tree the surface of a large ball is not small compared with its volume",
+            "a tree has no infinite clusters"
+          ],
+          "answer": 1,
+          "explain": "Half of all points of a finite binary tree are at its ends, so there is room for many points where three branches meet.",
+          "hint": "Which count does the proof compare with which?"
+        },
+        {
+          "type": "mcq",
+          "q": "At $p=0.49$ on $\\mathbb{Z}^2$, a box with $n+1$ columns and $n$ rows is crossed with some probability $P_n$. What does $P_n$ do when $n$ grows?",
+          "choices": [
+            "it tends to $0$",
+            "it tends to $0.49$",
+            "it stays near $\\frac12$"
+          ],
+          "answer": 0,
+          "explain": "$0.49\\lt p_c$, so connections decay exponentially, and $P_n\\le n\\,e^{-an}$. For small $n$ it is still close to $\\frac12$: the constant $a$ is very small here.",
+          "hint": "Is $p$ below or above $p_c$?"
+        }
+      ]
+    },
+    "perc-giant-component": {
+      "title": "The giant component",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "A random graph has $n=10^6$ points, and each pair is linked with probability $p=\\frac{1}{2n}$. How large is the largest cluster, typically?",
+          "choices": [
+            "about half of all points",
+            "at most of the order of $\\log n$",
+            "about $n^{2/3}$"
+          ],
+          "answer": 1,
+          "explain": "Here $c=\\frac12<1$.",
+          "hint": "How many links has a point on average?"
+        },
+        {
+          "type": "numeric",
+          "q": "For which $c$ does the giant cluster contain half of all points, when $n$ is large? Give two decimals.",
+          "answer": 1.386,
+          "tol": 0.01,
+          "explain": "$\\frac12=1-e^{-c/2}$ gives $c=2\\log2\\approx1.386$.",
+          "hint": "Put $\\zeta=\\frac12$ into $\\zeta=1-e^{-c\\zeta}$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why can there not be two giant clusters?",
+          "choices": [
+            "because each point has only a few links",
+            "because there would be of the order of $n^2$ pairs between them, all without a link",
+            "because the second would have to contain the point where we began"
+          ],
+          "answer": 1,
+          "explain": "Each pair has a link with probability $\\frac cn$. That about $\\varepsilon n^2$ pairs all have none has probability about $e^{-\\varepsilon cn}$.",
+          "hint": "Count the pairs with one point in each."
+        }
+      ]
+    },
+    "perc-critical-point": {
+      "title": "Critical behaviour and universality",
+      "questions": [
+        {
+          "type": "multi-select",
+          "q": "Which of these are expected to be the same for bond percolation on the square grid and on the triangular grid?",
+          "choices": [
+            "the critical probability",
+            "the exponent in $\\theta(p)\\approx(p-p_c)^{\\beta}$",
+            "the exponent in $\\mathbb{P}_{p_c}(0\\text{ is joined to distance }n)\\approx n^{-a}$",
+            "the value of $\\theta(0.6)$"
+          ],
+          "answer": [
+            1,
+            2
+          ],
+          "explain": "The critical probabilities are $\\frac12$ and about $0.347$. Exponents describe what is seen from far away, and are expected to depend only on the dimension.",
+          "hint": "Which of these change when you change the grid only locally?"
+        },
+        {
+          "type": "numeric",
+          "q": "For the binary tree, $\\theta(p)=\\frac{2p-1}{p^2}$ for $p\\ge\\frac12$. Which power of $p-p_c$ describes it near $p_c$?",
+          "answer": 1,
+          "tol": 0.000001,
+          "explain": "$2p-1=2(p-\\frac12)$, and $\\frac1{p^2}$ is close to $4$. So $\\theta(p)\\approx8(p-\\frac12)$.",
+          "hint": "Expand near $p=\\frac12$."
+        },
+        {
+          "type": "mcq",
+          "q": "The triangular grid has $p_c\\approx0.347$ for links. What is $p_c$ for its dual, the hexagonal grid?",
+          "choices": [
+            "also about $0.347$",
+            "about $0.653$",
+            "$\\frac12$"
+          ],
+          "answer": 1,
+          "explain": "In dual planar grids like these, $p_c+p_c^*=1$. The square grid is its own dual, which gives $\\frac12$.",
+          "hint": "A dual link is closed when the link is closed. What is the value for a grid that is its own dual?"
+        }
+      ]
+    }
+  }
+}

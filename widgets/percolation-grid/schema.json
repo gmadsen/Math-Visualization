@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://math-vis.local/widgets/percolation-grid/schema.json",
+  "title": "percolation-grid widget params",
+  "description": "Links of a grid, or of a random graph, that are open or closed, in one of five modes. A figure module (js/figures/percolation-grid.mjs, plain SVG): the build draws its static form, the module makes it live. The mathematics and the goals live in js/figures/percolation-grid-scene.mjs, not in params.",
+  "meta": {
+    "family": "figure-module",
+    "dimension": "2d",
+    "gesture": "graph-edit",
+    "role": "exploratory"
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "widgetId",
+    "mode",
+    "title",
+    "hint"
+  ],
+  "properties": {
+    "widgetId": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+      "description": "DOM id on the outer `<div class=\"widget\">`; the other ids are derived from it (`<id>-board`, `<id>-reset`, `<id>-teach`, `<id>-out`, and one per slider or button)."
+    },
+    "mode": {
+      "enum": [
+        "build",
+        "couple",
+        "circuit",
+        "dual",
+        "graph"
+      ],
+      "description": "build, circuit: goals met by opening and closing links, one of them impossible. couple: goals met with the slider p on a fixed sample. dual: links or random patterns, and a prediction. graph: a random graph with a slider for the mean number of links, and a prediction."
+    },
+    "title": {
+      "type": "string",
+      "description": "Widget title (plain text; escaped)."
+    },
+    "hint": {
+      "type": "string",
+      "description": "What the reader can do with the live figure, with $\u2026$ maths. The static form shows its own note instead."
+    }
+  }
+}

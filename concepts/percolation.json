@@ -1,0 +1,120 @@
+{
+  "topic": "percolation",
+  "title": "Percolation",
+  "page": "percolation.html",
+  "concepts": [
+    {
+      "id": "perc-open-clusters",
+      "title": "Open links and clusters",
+      "anchor": "open",
+      "prereqs": [
+        "sample-spaces-events"
+      ],
+      "blurb": "Each link of a grid is open with probability $p$, independently. Clusters are the sets of points joined by open links. In the plane, a left–right path and a top–bottom path always meet.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "perc-critical-probability",
+      "title": "The critical probability",
+      "anchor": "critical",
+      "prereqs": [
+        "perc-open-clusters",
+        "random-variables"
+      ],
+      "blurb": "A coupling shows that $\\theta(p)=\\mathbb{P}_p(\\text{the cluster of }0\\text{ is infinite})$ never decreases, so there is one threshold $p_c$. Above it an infinite cluster exists with probability $1$.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "perc-path-counting",
+      "title": "Counting open paths",
+      "anchor": "paths",
+      "prereqs": [
+        "perc-critical-probability",
+        "linearity-of-expectation"
+      ],
+      "blurb": "There are at most $4\\cdot3^{n-1}$ self-avoiding paths with $n$ links, each open with probability $p^n$. So $p_c\\ge\\frac13$ on the square grid.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "perc-dual-circuits",
+      "title": "Dual circuits and the Peierls argument",
+      "anchor": "circuits",
+      "prereqs": [
+        "perc-path-counting"
+      ],
+      "blurb": "A cluster is finite exactly when a circuit of closed dual links runs round it. Counting circuits gives $p_c\\le\\frac23$ on the square grid.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "perc-tree",
+      "title": "Percolation on a tree and branching processes",
+      "anchor": "tree",
+      "prereqs": [
+        "perc-critical-probability",
+        "expectation-moments"
+      ],
+      "blurb": "The probability of dying out is the smallest solution of $q=f(q)$. A tree with $b$ links up has $p_c=1/b$, and, unless every member has exactly one child, a branching process survives with positive probability exactly when its mean is greater than $1$.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "perc-self-duality",
+      "title": "Duality at one half",
+      "anchor": "duality",
+      "prereqs": [
+        "perc-dual-circuits"
+      ],
+      "blurb": "Either an open path crosses a box from left to right or a closed dual path crosses it from top to bottom. At $p=\\frac12$ the two are equally likely, so a box with $n+1$ columns and $n$ rows is crossed with probability $\\frac12$.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "perc-phases",
+      "title": "Below and above the critical probability",
+      "anchor": "phases",
+      "prereqs": [
+        "perc-self-duality"
+      ],
+      "blurb": "Below $p_c$ connections decay exponentially, and above it there is exactly one infinite cluster. With duality this gives $p_c=\\frac12$ for the square grid.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "perc-giant-component",
+      "title": "The giant component",
+      "anchor": "giant",
+      "prereqs": [
+        "perc-tree",
+        "random-graph-thresholds"
+      ],
+      "blurb": "In $G(n,c/n)$ all clusters have size $O(\\log n)$ for $c<1$. For $c>1$ exactly one contains a fraction $\\zeta$ of all points, with $\\zeta=1-e^{-c\\zeta}$.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "perc-critical-point",
+      "title": "Critical behaviour and universality",
+      "anchor": "critical-point",
+      "prereqs": [
+        "perc-phases",
+        "perc-tree"
+      ],
+      "blurb": "At $p_c$ probabilities follow power laws. Their exponents are expected to depend on the dimension and not on the grid, although $p_c$ does.",
+      "tags": [
+        "foundation"
+      ]
+    }
+  ]
+}
