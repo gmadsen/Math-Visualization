@@ -40,7 +40,7 @@
             "$\\mathcal{P}(C) \\simeq \\widehat{C} = \\mathrm{Fun}(C^{\\mathrm{op}}, \\mathsf{Set})$ — same as the 1-categorical presheaf topos."
           ],
           "answer": [0, 1, 2],
-          "explain": "(1) Presentable: $\\mathcal{P}(C)$ is presentable as a functor $\\infty$-category from a small source. (2) Density: HTT 5.1.5.6, every $F$ is the colimit of its representables — the higher density theorem. (3) $\\mathcal{P}(C)$ is the prototype $\\infty$-topos, satisfying all $\\infty$-Giraud axioms. (4) is FALSE: $\\widehat C$ is the 1-truncated piece $\\tau_{\\leq 0} \\mathcal{P}(C)$ — $\\mathcal{P}(C)$ has nontrivial higher homotopy in mapping spaces.",
+          "explain": "Presentable: $\\mathcal{P}(C)$ is presentable as a functor $\\infty$-category from a small source. Density: HTT 5.1.5.6, every $F$ is the colimit of its representables — the higher density theorem. $\\mathcal{P}(C)$ is the prototype $\\infty$-topos, satisfying all $\\infty$-Giraud axioms. It is NOT the 1-categorical presheaf topos: $\\widehat C$ is the 1-truncated piece $\\tau_{\\leq 0} \\mathcal{P}(C)$ — $\\mathcal{P}(C)$ has nontrivial higher homotopy in mapping spaces.",
           "hint": "Compare $\\mathsf{Set}$ to $\\mathcal{S}$ — the latter has higher homotopy."
         }
       ]
@@ -58,7 +58,7 @@
             "$D(\\mathcal{A})$ — the derived $\\infty$-category of an abelian category $\\mathcal{A}$ (e.g. $\\mathcal{A} = \\mathrm{Mod}_R$ for a ring $R$)."
           ],
           "answer": [0, 1],
-          "explain": "(1) $\\mathcal{S} = \\mathcal{P}(*)$ is the prototype $\\infty$-topos. (2) $\\mathcal{P}(C)$ is the prototype too — by definition. (3) $\\mathrm{Mod}_R$ is presentable and stable but FAILS disjoint coproducts: in a stable $\\infty$-cat, $X \\oplus Y$ is the biproduct, not a disjoint coproduct (it equals the product). Stable $\\infty$-cats are NEVER $\\infty$-topoi (other than the trivial $\\{*\\}$). (4) Same: $D(\\mathcal{A})$ is stable, hence not an $\\infty$-topos in general. (Stable categories live on the OTHER side of the unstable/stable divide.)",
+          "explain": "$\\mathcal{S} = \\mathcal{P}(*)$ is the prototype $\\infty$-topos. $\\mathcal{P}(C)$ is the prototype too — by definition. $\\mathrm{Mod}_R$ is presentable and stable but FAILS disjoint coproducts: in a stable $\\infty$-cat, $X \\oplus Y$ is the biproduct, not a disjoint coproduct (it equals the product). Stable $\\infty$-cats are NEVER $\\infty$-topoi (other than the trivial $\\{*\\}$). The same goes for $D(\\mathcal{A})$: $D(\\mathcal{A})$ is stable, hence not an $\\infty$-topos in general. (Stable categories live on the OTHER side of the unstable/stable divide.)",
           "hint": "An $\\infty$-topos has disjoint coproducts $X \\sqcup Y$. In a stable category, $X \\oplus Y$ is the BIPRODUCT (= product = coproduct) — that's the wrong sort of coproduct."
         },
         {
@@ -71,7 +71,7 @@
             "$L$ is conservative."
           ],
           "answer": 1,
-          "explain": "The defining extra is that $L$ is left exact — preserves finite $\\infty$-limits (the empty product $\\Rightarrow$ $L$ preserves the terminal object; binary product; pullback). Without left-exactness $\\mathcal{X}$ is just a presentable reflective subcategory. (Note: the LEFT adjoint $L$ automatically preserves all colimits, since it has a right adjoint $i$. So (3) is automatic, not extra. (1) and (4) would be wrong directions.)",
+          "explain": "The defining extra is that $L$ is left exact — preserves finite $\\infty$-limits (the empty product $\\Rightarrow$ $L$ preserves the terminal object; binary product; pullback). Without left-exactness $\\mathcal{X}$ is just a presentable reflective subcategory. (Note: the LEFT adjoint $L$ automatically preserves all colimits, since it has a right adjoint $i$. So preserving all $\\infty$-colimits is automatic, not extra. Faithful and conservative would be wrong directions.)",
           "hint": "What separates 'sheafification' from 'arbitrary localization' in 1-categorical sheaf theory?"
         },
         {
@@ -84,8 +84,8 @@
             "$F(U) = \\mathrm{colim}_i F(U_i)$ — a colimit."
           ],
           "answer": 2,
-          "explain": "The $\\infty$-sheaf condition is descent against the FULL Čech nerve $U_\\bullet$ — the totalization $F(U) = \\mathrm{Tot}(F(U_\\bullet))$ records sections plus 1-coherences (gluing on overlaps) plus 2-coherences plus … all higher coherences. (2) is the 1-categorical (set-valued) sheaf condition, which is the truncation of (3) at level 0. (1) misses gluing entirely. (4) is wrong direction.",
-          "hint": "For 1-sheaves, gluing requires sections on $U_i$ + agreement on overlaps $U_{ij}$. For $\\infty$-sheaves, you ALSO need triple agreements on $U_{ijk}$, quadruple on $U_{ijkl}$, …"
+          "explain": "The $\\infty$-sheaf condition is descent against the FULL Čech nerve $U_\\bullet$ — the totalization $F(U) = \\mathrm{Tot}(F(U_\\bullet))$ records sections plus 1-coherences (gluing on overlaps) plus 2-coherences plus … all higher coherences. The equalizer is the 1-categorical (set-valued) sheaf condition, which is the truncation of the totalization at level 0. The bare product misses gluing entirely. The colimit goes in the wrong direction.",
+          "hint": "For $1$-sheaves, gluing needs sections on the $U_i$ and agreement on the overlaps $U_{ij}$. For $\\infty$-sheaves you also need compatible data on triple overlaps $U_{ijk}$, on quadruple overlaps, and so on at every level."
         }
       ],
       "hard": [
@@ -131,7 +131,7 @@
             "$\\mathcal{X}$ is locally cartesian closed (pullback preserves all colimits)."
           ],
           "answer": [0, 1, 2, 3],
-          "explain": "All four are the $\\infty$-Giraud axioms (G1–G4): (1) presentability, (2) universal disjoint coproducts, (3) effective groupoid objects, (4) universal colimits = local cartesian closure. The 1-categorical Giraud axioms ask for effective EQUIVALENCE RELATIONS instead of groupoid objects — the homotopy-coherent generalization.",
+          "explain": "All four are the $\\infty$-Giraud axioms (G1–G4): presentability, universal disjoint coproducts, effective groupoid objects, and universal colimits = local cartesian closure. The 1-categorical Giraud axioms ask for effective EQUIVALENCE RELATIONS instead of groupoid objects — the homotopy-coherent generalization.",
           "hint": "All four are correct — none of them is a 1-categorical axiom that fails to lift."
         },
         {
@@ -229,7 +229,7 @@
             "Every left exact, accessible functor $\\mathcal{E} \\to \\mathcal{F}$ between $\\infty$-topoi is the inverse-image part of a unique geometric morphism."
           ],
           "answer": [0, 1, 2, 3],
-          "explain": "All four are correct: (1) is the standard definition of surjective; (2) is the fact that étale morphisms are equivalent to objects (HTT 6.3.5); (3) is the convention for 2-cells in $\\infty\\mathsf{Topoi}$; (4) is the corepresentability statement — by accessibility, a lex-accessible functor has a right adjoint (adjoint functor theorem) and so produces a geometric morphism.",
+          "explain": "All four are correct: conservativity of $f^*$ is the standard definition of surjective; the statement on étale morphisms is the fact that étale morphisms are equivalent to objects (HTT 6.3.5); the direction of the 2-cells is the convention for 2-cells in $\\infty\\mathsf{Topoi}$; the last is the corepresentability statement — by accessibility, a lex-accessible functor has a right adjoint (adjoint functor theorem) and so produces a geometric morphism.",
           "hint": "All four are standard facts in HTT chapter 6."
         }
       ]
@@ -247,7 +247,7 @@
             "$\\mathcal{X}$ has a generator."
           ],
           "answer": 1,
-          "explain": "Hypercompleteness IS the internal Whitehead theorem: $\\infty$-connective $\\Rightarrow$ equivalence. (3) and (4) are automatic for $\\infty$-topoi anyway (G1). (1) is far too strong (limits and colimits don't commute in general). The defining feature of hypercompletion is that it forces 'all homotopy sheaves agree' to imply 'objects are equivalent'.",
+          "explain": "Hypercompleteness IS the internal Whitehead theorem: $\\infty$-connective $\\Rightarrow$ equivalence. Presentability and a generator are automatic for $\\infty$-topoi anyway (G1). Asking every limit to commute with every colimit is far too strong. The defining feature of hypercompletion is that it forces 'all homotopy sheaves agree' to imply 'objects are equivalent'.",
           "hint": "Whitehead's classical theorem: $\\pi_n$-iso for all $n$ ⇒ homotopy equivalence."
         },
         {
@@ -273,7 +273,7 @@
             "$f$ is an equivalence iff $f$ becomes an iso after $0$-truncation."
           ],
           "answer": 1,
-          "explain": "The homotopy SHEAF $\\pi_n(X)$ is the sheafification of the presheaf $U \\mapsto \\pi_n(\\Gamma(U; X))$ — a 0-truncated object of $\\mathcal{X}$. (1) is wrong: cohomology rings classify only certain features. (3) is too coarse: global-section iso doesn't suffice (a sheaf need not be detected globally). (4) is far too coarse: $0$-truncation kills all higher homotopy.",
+          "explain": "The homotopy SHEAF $\\pi_n(X)$ is the sheafification of the presheaf $U \\mapsto \\pi_n(\\Gamma(U; X))$ — a 0-truncated object of $\\mathcal{X}$. Cohomology rings are not enough: they classify only certain features. Global sections are too coarse: an iso there doesn't suffice (a sheaf need not be detected globally). $0$-truncation is far too coarse: it kills all higher homotopy.",
           "hint": "Whitehead's theorem is about each $\\pi_n$ pointwise, made internal by sheafifying."
         }
       ],
@@ -392,7 +392,7 @@
             "It is the étale 1-topos $\\mathrm{Sh}((\\operatorname{Spec}\\,\\mathbb{Z})_{\\mathrm{ét}})$ — the $\\infty$-version coincides with the 1-version for $\\operatorname{Spec}\\,\\mathbb{Z}$."
           ],
           "answer": 1,
-          "explain": "The étale $\\infty$-topos of $\\operatorname{Spec}\\,\\mathbb{Z}$ packages: a generic point $\\eta = (0)$ with local data $\\bar{\\mathbb{Q}}$ and Galois group $G_\\mathbb{Q}$; a closed point for each prime $p$ with local data $\\bar{\\mathbb{F}}_p$ and Galois group $G_{\\mathbb{F}_p} = \\widehat{\\mathbb{Z}}$. (1) is wrong: only $\\operatorname{Spec}\\,\\bar{k}$ for $\\bar k$ algebraically closed has étale $\\infty$-topos $\\simeq \\mathcal{S}$. (4) is wrong: the $\\infty$-version is genuinely larger and contains the 1-version as the 0-truncation.",
+          "explain": "The étale $\\infty$-topos of $\\operatorname{Spec}\\,\\mathbb{Z}$ packages: a generic point $\\eta = (0)$ with local data $\\bar{\\mathbb{Q}}$ and Galois group $G_\\mathbb{Q}$; a closed point for each prime $p$ with local data $\\bar{\\mathbb{F}}_p$ and Galois group $G_{\\mathbb{F}_p} = \\widehat{\\mathbb{Z}}$. It is not $\\mathcal{S}$: only $\\operatorname{Spec}\\,\\bar{k}$ for $\\bar k$ algebraically closed has étale $\\infty$-topos $\\simeq \\mathcal{S}$. Nor is it the étale 1-topos: the $\\infty$-version is genuinely larger and contains the 1-version as the 0-truncation.",
           "hint": "Each prime gives a closed point; the generic point is at $(0)$."
         },
         {
@@ -418,7 +418,7 @@
             "By the étale-homotopy-type reconstruction theorem (Artin–Mazur / Hoyois shape / Lurie SAG), it determines $X$ up to a profinite Galois twist."
           ],
           "answer": [0, 1, 2, 3],
-          "explain": "All four hold. (1) Finite Krull dimension is enough for hypercompletion to be automatic / harmless. (2) Truncation always recovers the 1-topos. (3) Derived étale theory naturally lives here. (4) The étale-homotopy-type reconstruction (Artin–Mazur LNM 100, 1969; Hoyois, J. Pure Appl. Algebra 2018; Lurie SAG) recovers $X$ from $\\mathrm{Sh}_\\infty(X_\\mathrm{ét})^\\wedge$ up to profinite Galois twist — étale homotopy type in modern language. (HTT §7.3 itself is proper base change, not the reconstruction theorem.)",
+          "explain": "All four hold. Finite Krull dimension is enough for hypercompletion to be automatic / harmless. Truncation always recovers the 1-topos. Derived étale theory naturally lives here. The étale-homotopy-type reconstruction (Artin–Mazur LNM 100, 1969; Hoyois, J. Pure Appl. Algebra 2018; Lurie SAG) recovers $X$ from $\\mathrm{Sh}_\\infty(X_\\mathrm{ét})^\\wedge$ up to profinite Galois twist — étale homotopy type in modern language. (HTT §7.3 itself is proper base change, not the reconstruction theorem.)",
           "hint": "All four are core facts about the étale $\\infty$-topos."
         }
       ]
