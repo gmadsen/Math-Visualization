@@ -2,9 +2,13 @@
 # ABOUTME: only — deploys to GitHub Pages exactly the artifact that passed those checks.
 name: site
 
-# One definition of build → check → package (the `build` job), shared by PR
-# checks and the real deploy, so a PR run exercises everything the deploy does
-# except the final publish. Reproduce it locally with:
+# One definition of build → check → package, shared by PR checks and the real
+# deploy, so a PR run exercises everything the deploy does except the final
+# publish. `site` builds and packages the site once; the `firefox` and
+# `chromium` jobs download that package and test it side by side (the browser
+# tests are most of the time, so they are split over machines); `build` passes
+# only if all of them did, and is the check to require on main; `deploy`
+# publishes the package they tested. Reproduce it locally with:
 #
 #   npm ci --prefix scripts
 #   (cd scripts && npx playwright install firefox chromium)
@@ -23,8 +27,7 @@ name: site
 # Astro, and what only the app produces) into a fresh directory, fails if the
 # app's copies of shared files have drifted from the repository's, and runs
 # validate-built-site.mjs on it. The browser test then serves that directory
-# with no network access (the site loads nothing from a third party), and the
-# same directory is what gets uploaded. Every page is checked in Firefox, the
+# with no network access (the site loads nothing from a third party). Every page is checked in Firefox, the
 # reader's browser; Chromium runs the curated sample and the phone check,
 # which Playwright's Firefox cannot emulate. No Jekyll: the legacy builder
 # choked on KaTeX `{{` in topic HTML.
@@ -44,16 +47,14 @@ permissions:
 # behind the first instead of colliding (the legacy builder's failure mode).
 # Job-level concurrency on `deploy` alone would not keep that order: a later
 # push whose build finished first could be overwritten by an earlier one.
-# PR runs get a group per PR so they never wait on a deploy.
+# PR runs get a group per PR so they never wait on a deploy, and a new push to
+# the PR cancels the run it replaces.
 concurrency:
   group: ${{ github.event_name == 'pull_request' && format('site-{0}', github.ref) || 'pages' }}
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  build:
-    # Pinned image, not ubuntu-latest: the Playwright version pinned in
-    # scripts/package.json only installs its browsers on OS releases it knows,
-    # so the image and that pin move together.
+  site:
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout
@@ -68,31 +69,98 @@ jobs:
           node-version: 24
       - name: Install script dependencies
         run: npm ci --prefix scripts
-      - name: Install Firefox and Chromium for Playwright
+      - name: Install the web app's dependencies
+        working-directory: app
+        run: npm ci
+      - name: Build and validate the site
+        run: node scripts/build-site.mjs "$RUNNER_TEMP/site"
+      - name: Offline bundle of the built site, served by its own serve.sh
+        run: node scripts/test-offline-bundle.mjs --site "$RUNNER_TEMP/site" --serve
+      - name: Package the Pages artifact
+        # On PRs too (a plain workflow artifact, fine with a fork's read-only
+        # token): it is what the browser jobs test.
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ runner.temp }}/site
+
+  firefox:
+    name: firefox ${{ matrix.shard }}/${{ strategy.job-total }}
+    needs: site
+    # Pinned image, not ubuntu-latest: the Playwright version pinned in
+    # scripts/package.json only installs its browsers on OS releases it knows,
+    # so the image and that pin move together.
+    runs-on: ubuntu-24.04
+    strategy:
+      # Let every shard finish, so one run names every failing page.
+      fail-fast: false
+      matrix:
+        # The shard count is this list's length (strategy.job-total).
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Install script dependencies
+        run: npm ci --prefix scripts
+      - name: Install Firefox for Playwright
         working-directory: scripts
         # --with-deps runs `apt-get update` over every repository the runner image lists, and an
         # outage in a third-party one this job never uses (packages.microsoft.com answering 403)
         # fails the install. Keep only Ubuntu's own archive.
         run: |
           sudo find /etc/apt/sources.list.d -type f ! -name 'ubuntu.sources' -print -delete
-          npx playwright install --with-deps firefox chromium
-      - name: Install the web app's dependencies
-        working-directory: app
-        run: npm ci
-      - name: Build and validate the site
-        run: node scripts/build-site.mjs "$RUNNER_TEMP/site"
-      - name: Browser smoke test against the built site, every page, Firefox
-        run: node scripts/test-browser-smoke.mjs --root "$RUNNER_TEMP/site" --all-pages
-      - name: Browser smoke test against the built site, curated sample and phone check, Chromium
-        run: node scripts/test-browser-smoke.mjs --root "$RUNNER_TEMP/site" --browser chromium
-      - name: Offline bundle of the built site, served by its own serve.sh
-        run: node scripts/test-offline-bundle.mjs --site "$RUNNER_TEMP/site" --serve
-      - name: Package the Pages artifact
-        # Runs on PRs too (a plain workflow artifact, fine with a fork's
-        # read-only token), so packaging is exercised before it matters.
-        uses: actions/upload-pages-artifact@v5
+          npx playwright install --with-deps firefox
+      - name: Download the packaged site
+        uses: actions/download-artifact@v8
         with:
-          path: ${{ runner.temp }}/site
+          name: github-pages
+          path: ${{ runner.temp }}/package
+      - name: Unpack it
+        run: mkdir "$RUNNER_TEMP/site" && tar -xf "$RUNNER_TEMP/package/artifact.tar" -C "$RUNNER_TEMP/site"
+      - name: Browser smoke test, every page split over the shards
+        run: node scripts/test-browser-smoke.mjs --root "$RUNNER_TEMP/site" --all-pages --shard ${{ matrix.shard }}/${{ strategy.job-total }}
+
+  chromium:
+    name: chromium
+    needs: site
+    runs-on: ubuntu-24.04 # pinned, as in `firefox`
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Install script dependencies
+        run: npm ci --prefix scripts
+      - name: Install Chromium for Playwright
+        working-directory: scripts
+        run: |
+          sudo find /etc/apt/sources.list.d -type f ! -name 'ubuntu.sources' -print -delete
+          npx playwright install --with-deps chromium
+      - name: Download the packaged site
+        uses: actions/download-artifact@v8
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/package
+      - name: Unpack it
+        run: mkdir "$RUNNER_TEMP/site" && tar -xf "$RUNNER_TEMP/package/artifact.tar" -C "$RUNNER_TEMP/site"
+      - name: Browser smoke test, curated sample and phone check
+        run: node scripts/test-browser-smoke.mjs --root "$RUNNER_TEMP/site" --browser chromium
+
+  build:
+    # One result for all of the above, under the name a rule on main can
+    # require. always(): GitHub counts a skipped required check as passed, so
+    # this must run, and fail, when a job before it failed or was cancelled.
+    needs: [site, firefox, chromium]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every job above passed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "site, firefox, chromium: $RESULTS"
+          [ "$RESULTS" = "success success success" ]
 
   deploy:
     # needs: a failed build, validation or smoke test means no deploy.
