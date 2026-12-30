@@ -137,12 +137,24 @@ export function record(figure, page = null) {
 /** Where each plane's pixels go on a board `w` wide: a scale and the plane's top left corner. @param {Frame[]} planes @param {number} w */
 function places(planes, w) {
   if (w >= WIDE) return planes.map(({ cx, cy, u, a, b }) => ({ k: 1, x: cx - a * u + (w - WIDE) / 2, y: cy - b * u }));
+  // Planes one above the other stay so.
+  if (planes.length > 1 && planes.every((p) => p.cx === planes[0].cx)) {
+    const k = Math.min(1, (Math.min(w, NARROW) - 2) / Math.max(...planes.map(({ u, a }) => 2 * a * u)));
+    let y = 1;
+    return planes.map(({ u, a, b }) => { const at = { k, x: w / 2 - k * a * u, y }; y += 2 * k * b * u + 20; return at; });
+  }
   const wide = planes.map(({ u, a }) => 2 * a * u), room = Math.min(w, NARROW) - 2 - GAP * (planes.length - 1);
   const k = Math.min(1, room / wide.reduce((s, x) => s + x, 0));
   let x = (w - k * wide.reduce((s, v) => s + v, 0) - GAP * (planes.length - 1)) / 2;
   return wide.map((v) => { const at = { k, x, y: 1 }; x += k * v + GAP; return at; });
 }
 const planesEnd = (/** @type {Frame[]} */ planes, /** @type {number} */ w) => Math.max(...places(planes, w).map(({ k, y }, i) => y + 2 * k * planes[i].b * planes[i].u));
+
+/** The space below the planes before the text: more if numbers stand under an axis. @param {Frame[]} planes @param {any[]} items @param {number} w */
+const under = (planes, items, w) => {
+  const at = places(planes, w), end = planesEnd(planes, w);
+  return Math.max(12, ...items.filter((i) => i.kind === 'text' && i.plane !== null).map((i) => at[i.plane].y + at[i.plane].k * planes[i.plane].u * (planes[i.plane].b - i.z[1]) + i.dy + 8 - end));
+};
 
 /** The text and bars beside the planes, and how they are placed below them on a narrow board. @param {any[]} items */
 function beside(items) {
@@ -155,7 +167,7 @@ function beside(items) {
  * @param {ReturnType<typeof record>} drawn @param {number} [last]
  */
 export function narrowHeight({ planes, items }, last) {
-  const { side, rows, top } = beside(items), end = planesEnd(planes, NARROW) + 12;
+  const { side, rows, top } = beside(items), end = planesEnd(planes, NARROW) + under(planes, items, NARROW);
   if (!side.length) return Math.ceil(end);
   return Math.ceil(end + (rows ? ROW * side.length : (last ?? Math.max(...side.map((i) => i.y + (i.h ?? 0)))) - top + 10));
 }
@@ -173,7 +185,7 @@ export function layout({ planes, items, handles, taps }, w) {
   const at = places(planes, w), narrow = w < WIDE;
   const to = (/** @type {number} */ k, /** @type {Pt} */ [x, y]) => /** @type {Pt} */ ([at[k].x + at[k].k * planes[k].u * (x + planes[k].a), at[k].y + at[k].k * planes[k].u * (planes[k].b - y)]);
   const line = (/** @type {number} */ k, /** @type {Pt[]} */ zs, /** @type {boolean} */ close) => zs.map((z, i) => { const [x, y] = to(k, z); return `${i ? 'L' : 'M'}${r1(x)} ${r1(y)}`; }).join('') + (close ? 'Z' : '');
-  const { side, rows, left, right, top } = beside(items), below = planesEnd(planes, w) + 12, squeeze = narrow ? Math.min(1, (w - 34) / Math.max(1, right - left)) : 1;
+  const { side, rows, left, right, top } = beside(items), below = planesEnd(planes, w) + under(planes, items, w), squeeze = narrow ? Math.min(1, (w - 34) / Math.max(1, right - left)) : 1;
   /** A place beside the planes. @param {any} i @param {number} n its number among the texts @returns {Pt} */
   const aside = (i, n) => (!narrow ? [i.x + (w - WIDE) / 2, i.y] : rows ? [w / 2, below + ROW * n + 16] : [(i.style['text-anchor'] === 'start' || i.kind === 'bar' ? 4 : 17) + squeeze * (i.x - left), below + i.y - top]);
   /** @type {import('./panels.mjs').Stroke[]} */ const strokes = [];

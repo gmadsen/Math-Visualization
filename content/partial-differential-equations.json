@@ -1,26 +1,85 @@
 {
   "topic": "partial-differential-equations",
   "title": "Partial differential equations",
-  "hero": "<section class=\"hero\">\n  <h1>Partial differential equations</h1>\n  <p class=\"sub\">Three model equations — Laplace, heat, wave — set the type signature for everything else: their discriminant says whether information sits still, smooths out, or travels along characteristics. Weak solutions and Lax–Milgram turn each into a Hilbert-space problem; elliptic regularity and Sobolev embedding hand the smoothness back.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Partial differential equations</h1>\n  <p class=\"sub\">An equation between an unknown function and its partial derivatives. Heat, waves and equilibrium lead to three basic equations, and their solutions behave in three different ways. Which data determine a solution, and what happens if the solution is not smooth?</p>\n</section>",
   "sections": [
+    {
+      "id": "intro",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"intro\">\n<h2>1. Equations for functions of several variables</h2>\n<p>A <strong>partial differential equation</strong> (PDE) relates an unknown function $u$ of several variables to its partial derivatives. We write $u_t$ for $\\partial u/\\partial t$ and $u_{xx}$ for $\\partial^2u/\\partial x^2$. The simplest interesting example is the <strong>transport equation</strong></p>\n<p style=\"text-align:center\">$u_t+c\\,u_x=0,$</p>\n<p>with a constant $c$. It has many solutions. To get one, we also give the values of $u$ at the time $t=0$.</p>\n<p>How do these values determine $u$? Follow the point $x=x_0+ct$ as time goes on. By the chain rule the value there changes at the rate $c\\,u_x+u_t=0$. So $u$ is constant along this line, and you can read off its value at $t=0$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "pde-planes",
+          "params": {
+            "widgetId": "w-pde-transport",
+            "title": "Follow the line back",
+            "hint": "choose c, and move the point (x, t)",
+            "figure": "transport",
+            "controls": "<div class=\"row\" id=\"tr-c\" role=\"group\" aria-label=\"The number c\"><span class=\"small\">$c=$</span><button type=\"button\" data-v=\"1\">$1$</button><button type=\"button\" data-v=\"0\">$0$</button><button type=\"button\" data-v=\"-1\">$-1$</button></div><div class=\"row\"><label for=\"tr-x\">place</label><input id=\"tr-x\" type=\"range\" min=\"-12\" max=\"12\" step=\"1\" value=\"0\" aria-label=\"The place x, in quarters\"><span id=\"tr-x-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"tr-t\">time</label><input id=\"tr-t\" type=\"range\" min=\"0\" max=\"12\" step=\"1\" value=\"6\" aria-label=\"The time t, in quarters\"><span id=\"tr-t-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>So $u(x,t)=u(x-ct,0)$. The lines are called <strong>characteristics</strong>.</p>\n<p>For every PDE we ask the same three questions. Is there a solution for the given data? Is there only one? Does it change only a little if the data change a little? If all three answers are yes, the problem is <strong>well posed</strong>. Which data are the right ones depends on the equation, as the next sections show.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
+        }
+      ]
+    },
     {
       "id": "classification",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"classification\">\n<h2>1. Classification: elliptic / parabolic / hyperbolic</h2>\n\n<p>A second-order linear PDE in two variables, written symmetrically as</p>\n$$a(x,y)\\,u_{xx} + 2b(x,y)\\,u_{xy} + c(x,y)\\,u_{yy} + (\\text{lower order}) = 0,$$\n<p>has a single number — the <strong>discriminant</strong> $\\Delta = b^2 - ac$ — that controls almost every qualitative feature of its solutions. The sign of $\\Delta$ partitions linear PDE into three universes:</p>\n\n<table class=\"plain\">\n<thead><tr><th>$\\Delta$</th><th>type</th><th>model</th><th>characteristics</th><th>well-posed data</th></tr></thead>\n<tbody>\n<tr><td>$<0$</td><td>elliptic</td><td>$\\Delta u = 0$</td><td>none real</td><td>boundary values on $\\partial\\Omega$</td></tr>\n<tr><td>$=0$</td><td>parabolic</td><td>$u_t = \\Delta u$</td><td>one family</td><td>initial $+$ lateral data</td></tr>\n<tr><td>$>0$</td><td>hyperbolic</td><td>$u_{tt} = c^2\\Delta u$</td><td>two families</td><td>Cauchy data on a non-characteristic curve</td></tr>\n</tbody>\n</table>\n\n<p>The characteristic curves are the integral curves of $a\\,dy^2 - 2b\\,dx\\,dy + c\\,dx^2 = 0$. Real roots exist exactly when $\\Delta\\ge 0$; the wave equation has two of them (the light-cone slopes $\\pm 1/c$), the heat equation has the degenerate single family $t=\\text{const}$, and Laplace has none — which is why elliptic problems take all-around boundary data instead of evolving in any direction.</p>\n\n"
+          "html": "<section id=\"classification\">\n<h2>2. Three types of second-order equations</h2>\n<p>Many equations of physics have second derivatives. Here are the three models, with a constant speed set to $1$. The <strong>Laplace operator</strong> $\\Delta u$ is the sum of the second derivatives in the space variables.</p>\n<ul>\n  <li><strong>Laplace equation</strong> $\\Delta u=0$: a state of equilibrium.</li>\n  <li><strong>Heat equation</strong> $u_t=\\Delta u$: temperature that spreads out.</li>\n  <li><strong>Wave equation</strong> $u_{tt}=\\Delta u$: a string, a membrane, sound.</li>\n</ul>\n<p>In two variables, take an equation with constant coefficients that are not all $0$:</p>\n<p style=\"text-align:center\">$a\\,u_{xx}+2b\\,u_{xy}+c\\,u_{yy}+(\\text{terms with }u_x,u_y,u)=0.$</p>\n<p>Its type depends only on the number $b^2-ac$. It is <strong>elliptic</strong> if $b^2-ac\\lt0$, <strong>parabolic</strong> if $b^2-ac=0$, and <strong>hyperbolic</strong> if $b^2-ac\\gt0$. A line with slope $m$ is <strong>characteristic</strong> if $a\\,m^2-2b\\,m+c=0$. If $a=0$, the vertical lines are characteristic too. In the figure $a=1$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "pde-classifier",
+          "slug": "pde-planes",
           "params": {
             "widgetId": "w-classify",
-            "title": "Discriminant calculator",
-            "hint": "pick coefficients; classify the PDE; trace its characteristics",
-            "bodyMarkup": "  <svg id=\"cl-svg\" viewBox=\"0 0 580 320\" width=\"580\" height=\"320\"><title>PDE classification visualizer</title></svg>\n  <div class=\"row\">\n    <label for=\"cl-preset\">preset</label>\n    <select id=\"cl-preset\">\n      <option value=\"laplace\" selected>Laplace: $u_{xx}+u_{yy}=0$</option>\n      <option value=\"wave\">Wave: $u_{tt}-u_{xx}=0$</option>\n      <option value=\"heat\">Heat (parabolic spatial template $u_{xx}=0$; first-order $u_t$ not encodable here)</option>\n      <option value=\"tricomi\">Elliptic example: $\\tfrac{1}{2}u_{xx}+u_{yy}=0$</option>\n    </select>\n  </div>\n  <div class=\"row\">\n    <label for=\"cl-a\">$a$</label>\n    <input type=\"range\" id=\"cl-a\" min=\"-2\" max=\"2\" step=\"0.1\" value=\"1\">\n    <span class=\"readout\" id=\"cl-a-out\" style=\"min-width:60px;flex:0 0 auto\">a = 1.0</span>\n  </div>\n  <div class=\"row\">\n    <label for=\"cl-b\">$b$</label>\n    <input type=\"range\" id=\"cl-b\" min=\"-2\" max=\"2\" step=\"0.1\" value=\"0\">\n    <span class=\"readout\" id=\"cl-b-out\" style=\"min-width:60px;flex:0 0 auto\">b = 0.0</span>\n  </div>\n  <div class=\"row\">\n    <label for=\"cl-c\">$c$</label>\n    <input type=\"range\" id=\"cl-c\" min=\"-2\" max=\"2\" step=\"0.1\" value=\"1\">\n    <span class=\"readout\" id=\"cl-c-out\" style=\"min-width:60px;flex:0 0 auto\">c = 1.0</span>\n  </div>\n  <div class=\"readout\" id=\"cl-out\"></div>",
-            "sectionComment": "============================ §1 classification widget ============================",
-            "bodyScript": "  const svg = $('#cl-svg'), aS=$('#cl-a'), bS=$('#cl-b'), cS=$('#cl-c'),\n        aO=$('#cl-a-out'), bO=$('#cl-b-out'), cO=$('#cl-c-out'),\n        out=$('#cl-out'), pre=$('#cl-preset');\n  const W=580, H=320, padL=46, padR=20, padT=20, padB=30;\n  const xmin=-3, xmax=3, ymin=-3, ymax=3;\n  const sx = x => padL + (x-xmin)/(xmax-xmin)*(W-padL-padR);\n  const sy = y => padT + (ymax-y)/(ymax-ymin)*(H-padT-padB);\n\n  const presets = {\n    laplace:  {a:1, b:0, c:1},\n    wave:     {a:1, b:0, c:-1},\n    heat:     {a:1, b:0, c:0},\n    tricomi:  {a:0.5, b:0, c:1}\n  };\n\n  function render(){\n    svg.innerHTML=\"\";\n    const a = parseFloat(aS.value), b = parseFloat(bS.value), c = parseFloat(cS.value);\n    aO.textContent = `a = ${a.toFixed(1)}`;\n    bO.textContent = `b = ${b.toFixed(1)}`;\n    cO.textContent = `c = ${c.toFixed(1)}`;\n\n    const disc = b*b - a*c;\n    let label, color;\n    if(disc < -1e-9){ label = \"elliptic\"; color = \"var(--cyan)\"; }\n    else if(disc > 1e-9){ label = \"hyperbolic\"; color = \"var(--pink)\"; }\n    else { label = \"parabolic\"; color = \"var(--yellow)\"; }\n\n    // axes\n    svg.appendChild(SVG('line',{x1:padL,y1:sy(0),x2:W-padR,y2:sy(0),stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:sx(0),y1:padT,x2:sx(0),y2:H-padB,stroke:'var(--line)'}));\n    for(const xv of [-2,-1,1,2]){\n      svg.appendChild(SVG('line',{x1:sx(xv),y1:sy(0)-3,x2:sx(xv),y2:sy(0)+3,stroke:'var(--mute)'}));\n      svg.appendChild(SVG('line',{x1:sx(0)-3,y1:sy(xv),x2:sx(0)+3,y2:sy(xv),stroke:'var(--mute)'}));\n    }\n    // characteristic directions: a λ² - 2b λ + c = 0  (with λ = dy/dx)\n    // Real characteristics need disc ≥ 0; draw lines through origin at slopes λ.\n    if(disc >= -1e-9){\n      const sqrtD = Math.sqrt(Math.max(0, disc));\n      const lambdas = [];\n      if(Math.abs(a) > 1e-9){\n        lambdas.push((b + sqrtD)/a);\n        if(disc > 1e-9) lambdas.push((b - sqrtD)/a);\n      } else if(Math.abs(b) > 1e-9){\n        // 2bλ = c → λ = c/(2b); plus the degenerate vertical line\n        lambdas.push(c/(2*b));\n      } else if(Math.abs(c) > 1e-9){\n        // a=b=0; characteristic equation reduces to c·dx² = 0 → vertical lines (y free)\n        // draw vertical \"characteristic\"\n      }\n      for(const lam of lambdas){\n        if(!isFinite(lam)) continue;\n        const x1=xmin, x2=xmax;\n        const y1=lam*x1, y2=lam*x2;\n        svg.appendChild(SVG('line',{x1:sx(x1),y1:sy(y1),x2:sx(x2),y2:sy(y2),\n          stroke:color,'stroke-width':2,'stroke-opacity':0.85}));\n      }\n      if(Math.abs(a) < 1e-9 && Math.abs(b) < 1e-9 && Math.abs(c) > 1e-9){\n        // vertical characteristic family\n        for(const xv of [-2,-1,0,1,2]){\n          svg.appendChild(SVG('line',{x1:sx(xv),y1:sy(ymin),x2:sx(xv),y2:sy(ymax),\n            stroke:color,'stroke-width':1.4,'stroke-opacity':0.55}));\n        }\n      }\n      // extra parallel lines for parabolic/heat to show the single family\n      if(Math.abs(disc) <= 1e-9 && lambdas.length===1){\n        const lam = lambdas[0];\n        for(const off of [-2,-1,1,2]){\n          const x1=xmin, x2=xmax;\n          const y1=lam*x1+off, y2=lam*x2+off;\n          svg.appendChild(SVG('line',{x1:sx(x1),y1:sy(y1),x2:sx(x2),y2:sy(y2),\n            stroke:color,'stroke-width':1.2,'stroke-opacity':0.45}));\n        }\n      } else if(disc > 1e-9){\n        // hyperbolic: light-cone style fan\n        for(const lam of lambdas){\n          for(const off of [-1.5,-0.7,0.7,1.5]){\n            const x1=xmin, x2=xmax;\n            const y1=lam*x1+off, y2=lam*x2+off;\n            svg.appendChild(SVG('line',{x1:sx(x1),y1:sy(y1),x2:sx(x2),y2:sy(y2),\n              stroke:color,'stroke-width':1.0,'stroke-opacity':0.32}));\n          }\n        }\n      }\n    } else {\n      // elliptic: no real characteristics — draw a few level circles for flavor\n      for(const r of [0.6,1.2,1.8,2.4]){\n        svg.appendChild(SVG('circle',{cx:sx(0),cy:sy(0),r:(W-padL-padR)/(xmax-xmin)*r,\n          fill:'none',stroke:color,'stroke-width':1.2,'stroke-opacity':0.45}));\n      }\n    }\n\n    // header label\n    const hd = SVG('text',{x:W-padR-10,y:padT+18,'text-anchor':'end','font-size':14,\n      fill:color,'font-weight':600});\n    hd.textContent = label.toUpperCase();\n    svg.appendChild(hd);\n    const sub = SVG('text',{x:W-padR-10,y:padT+34,'text-anchor':'end','font-size':12,fill:'var(--mute)'});\n    sub.textContent = `b² − ac = ${disc.toFixed(2)}`;\n    svg.appendChild(sub);\n\n    out.textContent =\n      `${a.toFixed(1)}·u_xx + ${(2*b).toFixed(1)}·u_xy + ${c.toFixed(1)}·u_yy = 0`\n      + `\\nDiscriminant b² − ac = ${disc.toFixed(2)} → ${label}.`\n      + (disc < -1e-9\n          ? \"\\nNo real characteristics — Dirichlet data on ∂Ω is the natural problem.\"\n          : disc > 1e-9\n            ? \"\\nTwo real characteristic families — information travels along them at finite speed.\"\n            : \"\\nOne degenerate family — diffusive smoothing in the time direction.\");\n  }\n  pre.addEventListener('change', () => {\n    const p = presets[pre.value];\n    if(!p) return;\n    aS.value = p.a; bS.value = p.b; cS.value = p.c;\n    render();\n  });\n  for(const el of [aS,bS,cS]) el.addEventListener('input', render);\n  render();"
+            "title": "Move the coefficients",
+            "hint": "drag the point (b, c) on the left",
+            "figure": "classify"
           }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>So a hyperbolic equation has two families of characteristic lines, a parabolic one has one family, and an elliptic one has none.</p>\n<table class=\"plain\">\n<thead><tr><th>type</th><th>model</th><th>typical data</th></tr></thead>\n<tbody>\n<tr><td>elliptic</td><td>$u_{xx}+u_{yy}=0$</td><td>values on the whole boundary of a region</td></tr>\n<tr><td>parabolic</td><td>$u_t=u_{xx}$</td><td>values at $t=0$, and at the ends for later times</td></tr>\n<tr><td>hyperbolic</td><td>$u_{tt}=u_{xx}$</td><td>$u$ and $u_t$ at $t=0$, and values at the ends if there are any</td></tr>\n</tbody>\n</table>\n<p>If $a,b,c$ depend on $x$ and $y$, the type can change from point to point. An example is Tricomi's equation $u_{yy}=y\\,u_{xx}$. It is hyperbolic for $y\\gt0$ and elliptic for $y\\lt0$.</p>\n<p>Giving other data can go wrong. For the Laplace equation in the half plane $y\\gt0$, give $u=0$ and $u_y=\\tfrac1n\\sin nx$ on the line $y=0$. The solution is $\\tfrac1{n^2}\\sin nx\\,\\sinh ny$. For large $n$ the data are tiny, but the solution is huge at any fixed $y\\gt0$. This is <strong>Hadamard's example</strong> of a problem that is not well posed.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "pde-classification",
+          "html": "<div class=\"quiz\" data-concept=\"pde-classification\"></div>"
         },
         {
           "type": "raw",
@@ -32,28 +91,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./atiyah-singer-index-theorem.html#elliptic\">The Atiyah–Singer index theorem</a> · Elliptic operators and Fredholm property</div>\n    <div><a href=\"./d-modules.html#pde\">D-modules and the Riemann-Hilbert correspondence</a> · D-modules and PDE: hypergeometric systems</div>\n    <div><a href=\"./general-relativity.html#einstein-eq\">General relativity</a> · Einstein field equations</div>\n    <div><a href=\"./integrable-systems.html#kdv\">Integrable systems</a> · The KdV equation and solitons</div>\n    <div><a href=\"./mirror-symmetry.html#periods\">Mirror symmetry</a> · B-model: periods and Picard–Fuchs</div>\n    <div><a href=\"./numerical-analysis.html#fd\">Numerical analysis</a> · Finite differences and CFL stability</div>\n    <div class=\"more\">… and 7 more.</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
-          "type": "quiz",
-          "concept": "pde-classification",
-          "html": "<div class=\"quiz\" data-concept=\"pde-classification\"></div>"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-classify"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -62,18 +112,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"heat\">\n<h2>2. Heat equation and the heat kernel</h2>\n\n<p>The <strong>heat equation</strong></p>\n$$u_t = \\Delta u, \\qquad u(x,0) = u_0(x)$$\n<p>describes how a temperature distribution $u_0$ on $\\mathbb{R}^n$ relaxes toward equilibrium. Plugging in the Gaussian ansatz $u(x,t) = (4\\pi t)^{-n/2} e^{-|x|^2/4t}$ and computing both sides shows it solves $u_t=\\Delta u$ for $t>0$, and as $t\\to 0^+$ it concentrates at the origin: this is the <strong>heat kernel</strong></p>\n$$K_t(x) \\;=\\; \\frac{1}{(4\\pi t)^{n/2}}\\,e^{-|x|^2/4t}, \\qquad K_0 = \\delta_0.$$\n<p>Convolution gives the general solution: $u(x,t) = (K_t * u_0)(x)$. Three properties are immediate.</p>\n\n<div class=\"note\">\n<p><strong>Smoothing.</strong> Even if $u_0$ is merely $L^1$ or a distribution, $u(\\cdot,t)\\in C^\\infty(\\mathbb{R}^n)$ for every $t>0$. Heat kills singularities; rough data becomes analytic instantly.</p>\n</div>\n<div class=\"note\">\n<p><strong>Infinite propagation speed.</strong> $K_t(x)>0$ for every $x\\in\\mathbb{R}^n$ and every $t>0$. A point of heat at the origin is felt — however faintly — everywhere, immediately. This is the qualitative opposite of the wave equation.</p>\n</div>\n<div class=\"note\">\n<p><strong>Maximum principle.</strong> On a bounded cylinder $\\Omega\\times[0,T]$, $\\max u$ is taken on the parabolic boundary $\\{t=0\\}\\cup(\\partial\\Omega\\times[0,T])$ — never strictly inside, unless $u$ is constant. Heat dampens; it cannot create new hot spots.</p>\n</div>\n\n"
+          "html": "<section id=\"heat\">\n<h2>3. The heat equation</h2>\n<p>Let $u(x,t)$ be the temperature of a long thin rod. Heat flows from hot to cold, and the equation is $u_t=u_{xx}$. At a hollow of the graph $u_{xx}\\gt0$, and the temperature rises. At a hump it falls.</p>\n<p>In $\\mathbb{R}^n$ one solution explains all the others, the <strong>heat kernel</strong></p>\n<p style=\"text-align:center\">$K_t(x)=\\frac1{(4\\pi t)^{n/2}}\\,e^{-|x|^2/4t}\\qquad(t\\gt0).$</p>\n<p>It is the temperature at time $t$ if one unit of heat starts at the point $0$. The kernel is a bell of width about $\\sqrt{2t}$, and its integral is $1$ for every $t$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $u_0$ be bounded and continuous on $\\mathbb{R}^n$. Then $u(x,t)=\\int K_t(x-y)\\,u_0(y)\\,dy$ is smooth for $t\\gt0$, solves $u_t=\\Delta u$, and tends to $u_0(x)$ as $t\\to0$. It is the only bounded solution. Without a bound on the growth of $u$ there are other solutions.</div>\n<p><strong>Proof idea.</strong> You can check by differentiation that $K_t$ solves the equation for $t\\gt0$. Differentiating under the integral gives the same for $u$. For small $t$ almost all the weight of the kernel lies near $y=x$, so the average is close to $u_0(x)$. Uniqueness follows from a maximum principle.</p>\n<p>So the temperature at $x$ is a weighted average of all starting temperatures. In the figure the start is $1$ on $[-1,1]$ and $0$ elsewhere. It has two jumps, but the formula still works.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "pde-heat-kernel",
+          "slug": "pde-planes",
           "params": {
             "widgetId": "w-heat",
-            "title": "Heat-kernel evolution from initial data",
-            "hint": "slide $t$ to watch the Gaussian widen; switch to a sum of two deltas",
-            "bodyMarkup": "  <svg id=\"ht-svg\" viewBox=\"0 0 580 320\" width=\"580\" height=\"320\"><title>Heat equation evolution visualizer</title></svg>\n  <div class=\"row\">\n    <label for=\"ht-init\">initial data $u_0$</label>\n    <select id=\"ht-init\">\n      <option value=\"delta\" selected>$\\delta_0$ (single spike)</option>\n      <option value=\"two\">$\\delta_{-1} + \\delta_{1}$ (two spikes)</option>\n      <option value=\"step\">step: $H(x)$</option>\n    </select>\n  </div>\n  <div class=\"row\">\n    <label for=\"ht-t\">time $t$</label>\n    <input type=\"range\" id=\"ht-t\" min=\"0.01\" max=\"1.5\" step=\"0.01\" value=\"0.05\">\n    <span class=\"readout\" id=\"ht-t-out\" style=\"min-width:90px;flex:0 0 auto\">t = 0.05</span>\n  </div>\n  <div class=\"readout\" id=\"ht-out\"></div>",
-            "sectionComment": "============================ §2 heat-kernel widget ============================",
-            "bodyScript": "  const svg=$('#ht-svg'), sel=$('#ht-init'), tS=$('#ht-t'), tO=$('#ht-t-out'), out=$('#ht-out');\n  const W=580, H=320, padL=46, padR=20, padT=20, padB=30;\n  const xmin=-4, xmax=4, ymin=0, ymax=2.2;\n  const sx = x => padL + (x-xmin)/(xmax-xmin)*(W-padL-padR);\n  const sy = y => padT + (ymax-y)/(ymax-ymin)*(H-padT-padB);\n\n  function K(t,x){ return Math.exp(-x*x/(4*t))/Math.sqrt(4*Math.PI*t); }\n\n  function eval0(kind, x, t){\n    if(kind===\"delta\") return K(t, x);\n    if(kind===\"two\")   return K(t, x+1) + K(t, x-1);\n    if(kind===\"step\"){\n      // u = ∫_0^∞ K_t(x-y) dy = (1/2)(1 + erf(x/(2 sqrt t)))\n      return 0.5 * (1 + erf(x/(2*Math.sqrt(t))));\n    }\n    return 0;\n  }\n  // small erf approximation (Abramowitz & Stegun 7.1.26)\n  function erf(x){\n    const sign = x<0 ? -1 : 1;\n    x = Math.abs(x);\n    const a1=0.254829592,a2=-0.284496736,a3=1.421413741,a4=-1.453152027,a5=1.061405429,p=0.3275911;\n    const tt = 1/(1+p*x);\n    const y = 1 - (((((a5*tt + a4)*tt) + a3)*tt + a2)*tt + a1)*tt*Math.exp(-x*x);\n    return sign*y;\n  }\n\n  function render(){\n    svg.innerHTML=\"\";\n    const t = parseFloat(tS.value);\n    tO.textContent = `t = ${t.toFixed(2)}`;\n    const kind = sel.value;\n\n    // axes\n    svg.appendChild(SVG('line',{x1:padL,y1:sy(0),x2:W-padR,y2:sy(0),stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:sx(0),y1:padT,x2:sx(0),y2:H-padB,stroke:'var(--line)'}));\n    for(const xv of [-3,-2,-1,1,2,3]){\n      svg.appendChild(SVG('line',{x1:sx(xv),y1:sy(0)-3,x2:sx(xv),y2:sy(0)+3,stroke:'var(--mute)'}));\n      const tx=SVG('text',{x:sx(xv),y:sy(0)+16,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n      tx.textContent=String(xv); svg.appendChild(tx);\n    }\n\n    // initial-data marker(s) (cyan)\n    if(kind===\"delta\" || kind===\"two\"){\n      const sites = kind===\"delta\" ? [0] : [-1,1];\n      for(const s of sites){\n        svg.appendChild(SVG('line',{x1:sx(s),y1:sy(0),x2:sx(s),y2:sy(2),\n          stroke:'var(--cyan)','stroke-width':2.4}));\n        svg.appendChild(SVG('polygon',{\n          points:`${sx(s)-6},${sy(2)} ${sx(s)+6},${sy(2)} ${sx(s)},${sy(2.18)}`,\n          fill:'var(--cyan)'}));\n      }\n    } else if(kind===\"step\"){\n      svg.appendChild(SVG('line',{x1:sx(0),y1:sy(0),x2:sx(xmax),y2:sy(0),\n        stroke:'var(--cyan)','stroke-width':2,'stroke-dasharray':'4 3'}));\n      svg.appendChild(SVG('line',{x1:sx(0),y1:sy(0),x2:sx(0),y2:sy(1),\n        stroke:'var(--cyan)','stroke-width':2,'stroke-dasharray':'4 3'}));\n      svg.appendChild(SVG('line',{x1:sx(0),y1:sy(1),x2:sx(xmax),y2:sy(1),\n        stroke:'var(--cyan)','stroke-width':2,'stroke-dasharray':'4 3'}));\n    }\n\n    // u(·, t) trace (yellow)\n    const M=600;\n    const pts=[];\n    let peak=0;\n    for(let i=0;i<=M;i++){\n      const x = xmin + i*(xmax-xmin)/M;\n      const y = eval0(kind, x, t);\n      if(y>peak) peak=y;\n      pts.push([sx(x), sy(Math.min(ymax-0.05, y))]);\n    }\n    const d = pts.map((p,i)=>`${i===0?'M':'L'}${p[0]} ${p[1]}`).join(' ');\n    svg.appendChild(SVG('path',{d, fill:'var(--yellow)','fill-opacity':0.16,\n      stroke:'var(--yellow)','stroke-width':2}));\n\n    // legend\n    const lg1 = SVG('text',{x:W-padR-10,y:padT+14,'text-anchor':'end','font-size':12,fill:'var(--cyan)'});\n    lg1.textContent = \"u₀ (initial)\"; svg.appendChild(lg1);\n    const lg2 = SVG('text',{x:W-padR-10,y:padT+30,'text-anchor':'end','font-size':12,fill:'var(--yellow)'});\n    lg2.textContent = \"u(·, t)\"; svg.appendChild(lg2);\n\n    const sigma = Math.sqrt(2*t);\n    out.textContent =\n        `K_t(x) = (4π t)^(−1/2) exp(−x²/4t)`\n      + `\\nGaussian width σ = √(2t) ≈ ${sigma.toFixed(3)};   peak ≈ ${peak.toFixed(3)}`\n      + (kind===\"delta\"\n          ? \"\\nThe initial δ₀ has spread to a Gaussian: smoothing is instantaneous.\"\n          : kind===\"two\"\n            ? \"\\nTwo Gaussians, one per spike — they merge as σ grows past their separation.\"\n            : \"\\nThe step is smoothed by erf — discontinuity becomes analytic for any t > 0.\");\n  }\n  sel.addEventListener('change', render);\n  tS.addEventListener('input', render);\n  render();"
+            "title": "Heat spreads out",
+            "hint": "move the time, and the place that you watch",
+            "figure": "heat",
+            "controls": "<div class=\"row\"><label for=\"ht-t\">time</label><input id=\"ht-t\" type=\"range\" min=\"0\" max=\"13\" step=\"1\" value=\"3\" aria-label=\"The time t, one of fourteen values\"><span id=\"ht-t-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"ht-x\">place</label><input id=\"ht-x\" type=\"range\" min=\"-12\" max=\"12\" step=\"1\" value=\"6\" aria-label=\"The place x, in halves\"><span id=\"ht-x-v\" class=\"small\"></span></div>"
           }
         },
         {
@@ -82,11 +135,7 @@
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./measure-theory.html#convergence\">Convergence theorems</a></li>\n    <li><a href=\"./harmonic-functions.html#maximum\">Maximum principle</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mathematical-finance.html#bs-pde\">Mathematical finance &amp; stochastic control</a> · The Black–Scholes PDE</div>\n    <div><a href=\"./numerical-analysis.html#fd\">Numerical analysis</a> · Finite differences and CFL stability</div>\n    <div><a href=\"./optimal-transport.html#gradient-flows\">Optimal transport</a> · Otto calculus and JKO gradient flows</div>\n    <div><a href=\"./ricci-flow.html#equation\">Ricci flow</a> · The Ricci flow equation</div>\n    <div><a href=\"./stochastic-calculus.html#feynman-kac\">Stochastic calculus</a> · Feynman–Kac formula</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<p>Three facts about the heat equation are visible here.</p>\n<ul>\n  <li><strong>Smoothing.</strong> The jumps are gone at once. For every $t\\gt0$ the solution has derivatives of all orders.</li>\n  <li><strong>No limit on the speed.</strong> The temperature is positive everywhere for every $t\\gt0$, though it is extremely small far away.</li>\n  <li><strong>No new extremes.</strong> The temperature never rises above the largest starting value.</li>\n</ul>\n<p>On a bounded region $\\Omega$ the last fact is the <strong>maximum principle</strong>. If $u$ is continuous on $\\overline\\Omega\\times[0,T]$ and solves the heat equation inside, then it takes its maximum at $t=0$ or on the boundary of $\\Omega$.</p>\n<p>The heat equation cannot be run backwards in general. A solution at time $0$ that came from earlier times would have to be smooth, and small errors would grow without bound.</p>"
         },
         {
           "type": "raw",
@@ -99,19 +148,27 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-heat"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./measure-theory.html#convergence\">Convergence theorems</a></li>\n    <li><a href=\"./harmonic-functions.html#maximum\">Maximum principle</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mathematical-finance.html#bs-pde\">Mathematical finance &amp; stochastic control</a> · The Black–Scholes PDE</div>\n    <div><a href=\"./numerical-analysis.html#fd\">Numerical analysis</a> · Finite differences and CFL stability</div>\n    <div><a href=\"./optimal-transport.html#gradient-flows\">Optimal transport</a> · Otto calculus and JKO gradient flows</div>\n    <div><a href=\"./ricci-flow.html#equation\">Ricci flow</a> · The Ricci flow equation</div>\n    <div><a href=\"./stochastic-calculus.html#feynman-kac\">Stochastic calculus</a> · Feynman–Kac formula</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -120,19 +177,30 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"wave\">\n<h2>3. Wave equation and d'Alembert</h2>\n\n<p>The <strong>wave equation</strong> $u_{tt} = c^2\\Delta u$ is the prototype hyperbolic equation. In one space dimension it factors:</p>\n$$\\partial_t^2 - c^2\\partial_x^2 \\;=\\; (\\partial_t - c\\partial_x)(\\partial_t + c\\partial_x),$$\n<p>which says the operator annihilates anything constant along $x \\pm ct$. The general solution is therefore $u(x,t) = F(x-ct) + G(x+ct)$ — a right-mover plus a left-mover. Matching the initial data $u(x,0)=f$, $u_t(x,0)=g$ produces <strong>d'Alembert's formula</strong>:</p>\n$$u(x,t) \\;=\\; \\tfrac{1}{2}\\bigl[f(x-ct) + f(x+ct)\\bigr] \\;+\\; \\frac{1}{2c}\\!\\int_{x-ct}^{x+ct}\\!g(s)\\,ds.$$\n<p>Two halves of the position datum travel in opposite directions; the velocity datum spreads as an integrated pulse between the two characteristics.</p>\n\n<p><strong>Finite speed of propagation.</strong> $u(x_0,t_0)$ depends only on data inside the segment $[x_0-ct_0, x_0+ct_0]$ — its <em>backward light cone</em>. A signal cannot outrun $c$.</p>\n\n<p><strong>Huygens' principle.</strong> In odd $n\\ge 3$ the dependence shrinks further — to the <em>boundary</em> of the cone. A pulse on $\\mathbb{R}^3$ has a sharp leading and trailing edge: that is why we hear discrete claps rather than infinite reverberation. In even dimensions there is a residual tail and Huygens fails.</p>\n\n"
+          "html": "<section id=\"wave\">\n<h2>4. The wave equation</h2>\n<p>Let $u(x,t)$ be the height of a long string. The equation $u_{tt}=c^2u_{xx}$ says that the string is accelerated upwards where it is curved upwards. We give the starting position $u(x,0)=f(x)$ and the starting velocity $u_t(x,0)=g(x)$.</p>\n<p>The operator splits into two transport operators:</p>\n<p style=\"text-align:center\">$\\partial_t^2-c^2\\partial_x^2=(\\partial_t-c\\,\\partial_x)(\\partial_t+c\\,\\partial_x).$</p>\n<p>So every solution has the form $u(x,t)=F(x-ct)+G(x+ct)$, one shape that moves to the right and one that moves to the left. The data determine both.</p>\n<div class=\"ok\"><strong>D'Alembert's formula.</strong> If $f$ has two continuous derivatives and $g$ has one, the only solution is $$u(x,t)=\\tfrac12\\bigl(f(x-ct)+f(x+ct)\\bigr)+\\frac1{2c}\\int_{x-ct}^{x+ct}g(s)\\,ds.$$</div>\n<p><strong>Proof.</strong> From $F+G=f$ and $c(G'-F')=g$ we get $G-F=\\tfrac1c\\int_0^xg\\,ds+C$. Solve for $F$ and $G$ and add. The constant $C$ cancels.</p>\n<p>The value at $(x,t)$ uses only the data between $x-ct$ and $x+ct$. In the figure $c=1$, and the data jump. The formula still gives a value.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "pde-wave-dalembert",
+          "slug": "pde-planes",
           "params": {
             "widgetId": "w-wave",
-            "title": "d'Alembert: traveling-wave decomposition",
-            "hint": "scrub $t$; the yellow profile is the sum of a left and right copy",
-            "bodyMarkup": "  <svg id=\"wv-svg\" viewBox=\"0 0 580 320\" width=\"580\" height=\"320\"><title>d'Alembert wave decomposition</title></svg>\n  <div class=\"row\">\n    <label for=\"wv-init\">initial profile $f(x)$</label>\n    <select id=\"wv-init\">\n      <option value=\"bump\" selected>Gaussian bump</option>\n      <option value=\"rect\">rectangle pulse</option>\n      <option value=\"sin\">half sine pulse</option>\n    </select>\n  </div>\n  <div class=\"row\">\n    <label for=\"wv-t\">time $t$</label>\n    <input type=\"range\" id=\"wv-t\" min=\"0\" max=\"3\" step=\"0.02\" value=\"0\">\n    <span class=\"readout\" id=\"wv-t-out\" style=\"min-width:90px;flex:0 0 auto\">t = 0.00</span>\n  </div>\n  <div class=\"readout\" id=\"wv-out\"></div>",
-            "sectionComment": "============================ §3 d'Alembert wave widget ============================",
-            "bodyScript": "  const svg=$('#wv-svg'), sel=$('#wv-init'), tS=$('#wv-t'), tO=$('#wv-t-out'), out=$('#wv-out');\n  const W=580, H=320, padL=46, padR=20, padT=20, padB=30;\n  const xmin=-4, xmax=4, ymin=-0.6, ymax=1.4;\n  const sx = x => padL + (x-xmin)/(xmax-xmin)*(W-padL-padR);\n  const sy = y => padT + (ymax-y)/(ymax-ymin)*(H-padT-padB);\n  const c = 1;\n\n  function f(x, kind){\n    if(kind===\"bump\") return Math.exp(-4*x*x);\n    if(kind===\"rect\") return Math.abs(x)<0.5 ? 1 : 0;\n    if(kind===\"sin\")  return Math.abs(x)<0.7 ? Math.cos(Math.PI*x/(2*0.7)) : 0;\n    return 0;\n  }\n\n  function render(){\n    svg.innerHTML=\"\";\n    const t = parseFloat(tS.value);\n    tO.textContent = `t = ${t.toFixed(2)}`;\n    const kind = sel.value;\n\n    // axes\n    svg.appendChild(SVG('line',{x1:padL,y1:sy(0),x2:W-padR,y2:sy(0),stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:sx(0),y1:padT,x2:sx(0),y2:H-padB,stroke:'var(--line)'}));\n    for(const xv of [-3,-2,-1,1,2,3]){\n      svg.appendChild(SVG('line',{x1:sx(xv),y1:sy(0)-3,x2:sx(xv),y2:sy(0)+3,stroke:'var(--mute)'}));\n      const tx=SVG('text',{x:sx(xv),y:sy(0)+16,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n      tx.textContent=String(xv); svg.appendChild(tx);\n    }\n\n    const M=600;\n    const ptsR=[], ptsL=[], ptsSum=[];\n    for(let i=0;i<=M;i++){\n      const x = xmin + i*(xmax-xmin)/M;\n      const fr = 0.5*f(x - c*t, kind);\n      const fl = 0.5*f(x + c*t, kind);\n      ptsR.push([sx(x), sy(fr)]);\n      ptsL.push([sx(x), sy(fl)]);\n      ptsSum.push([sx(x), sy(fr+fl)]);\n    }\n    function poly(pts){ return pts.map((p,i)=>`${i===0?'M':'L'}${p[0]} ${p[1]}`).join(' '); }\n\n    // right-mover (cyan, dashed)\n    svg.appendChild(SVG('path',{d:poly(ptsR), fill:'none',\n      stroke:'var(--cyan)','stroke-width':1.6,'stroke-dasharray':'4 3','stroke-opacity':0.85}));\n    // left-mover (pink, dashed)\n    svg.appendChild(SVG('path',{d:poly(ptsL), fill:'none',\n      stroke:'var(--pink)','stroke-width':1.6,'stroke-dasharray':'4 3','stroke-opacity':0.85}));\n    // sum (yellow, solid)\n    svg.appendChild(SVG('path',{d:poly(ptsSum), fill:'var(--yellow)','fill-opacity':0.12,\n      stroke:'var(--yellow)','stroke-width':2.2}));\n\n    // legend\n    const lg1 = SVG('text',{x:W-padR-10,y:padT+14,'text-anchor':'end','font-size':12,fill:'var(--cyan)'});\n    lg1.textContent = \"½ f(x − ct)\"; svg.appendChild(lg1);\n    const lg2 = SVG('text',{x:W-padR-10,y:padT+30,'text-anchor':'end','font-size':12,fill:'var(--pink)'});\n    lg2.textContent = \"½ f(x + ct)\"; svg.appendChild(lg2);\n    const lg3 = SVG('text',{x:W-padR-10,y:padT+46,'text-anchor':'end','font-size':12,fill:'var(--yellow)'});\n    lg3.textContent = \"u(x, t) = sum\"; svg.appendChild(lg3);\n\n    out.textContent =\n        `c = 1.   u(x, t) = ½[f(x − t) + f(x + t)]`\n      + `\\nLight-cone for the spectator at x = 0:  data inside [−${t.toFixed(2)}, ${t.toFixed(2)}]`\n      + (t===0\n          ? \"\\nAt t = 0 the two halves coincide: u = f.\"\n          : \"\\nLeft and right copies have separated; once they no longer overlap the bump has cleanly split.\");\n  }\n  sel.addEventListener('change', render);\n  tS.addEventListener('input', render);\n  render();"
+            "title": "Which data does u use?",
+            "hint": "choose the start, and drag the point (x, t)",
+            "figure": "wave",
+            "controls": "<div class=\"row\" id=\"wv-k\" role=\"group\" aria-label=\"The start\"><span class=\"small\">start with</span><button type=\"button\" data-v=\"f\">a displacement</button><button type=\"button\" data-v=\"g\">a push</button></div>"
           }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>So waves have <strong>finite speed</strong>. A change of the data at distance $r$ is not felt before the time $r/c$. This also holds in $\\mathbb{R}^n$, where the data in the ball of radius $ct$ round $x$ determine $u(x,t)$.</p>\n<p>In $\\mathbb{R}^3$ more is true. The value $u(x,t)$ depends only on the data on the <em>surface</em> of that ball, or arbitrarily near it. So a short sound is heard as a short sound: it arrives, and then it is over. This is <strong>Huygens' principle</strong>. It holds in every odd dimension $n\\ge3$. In even dimensions, and for a push in dimension $1$, a trace remains.</p>\n<p>The wave equation does not smooth anything. A corner in $f$ stays a corner and travels along the characteristics.</p>"
         },
         {
           "type": "raw",
@@ -145,43 +213,42 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./general-relativity.html#gw\">General relativity</a> · Linearised gravity and gravitational waves</div>\n    <div><a href=\"./microlocal-analysis.html#regularity\">Microlocal analysis</a> · Microlocal regularity and propagation of singularities</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-wave"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
     {
-      "id": "laplace",
+      "id": "compare",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"laplace\">\n<h2>4. Laplace equation and the Dirichlet problem</h2>\n\n<p>$\\Delta u = 0$ is the steady-state limit of $u_t = \\Delta u$: solutions are <strong>harmonic</strong>. They satisfy the <strong>mean-value property</strong></p>\n$$u(x_0) \\;=\\; \\frac{1}{|\\partial B_r(x_0)|}\\!\\int_{\\partial B_r(x_0)}\\! u\\,dS \\;=\\; \\frac{1}{|B_r(x_0)|}\\!\\int_{B_r(x_0)}\\! u\\,dx$$\n<p>for every ball $B_r(x_0)\\subset\\Omega$, which forces the <strong>strong maximum principle</strong>: a non-constant harmonic function attains its extrema only on $\\partial\\Omega$. Consequence: the <strong>Dirichlet problem</strong></p>\n$$\\Delta u = 0 \\text{ in } \\Omega, \\qquad u|_{\\partial\\Omega} = g$$\n<p>has a <em>unique</em> solution (subtract any two solutions; the difference is harmonic with zero boundary data, hence zero by maximum principle).</p>\n\n<h3>Poisson kernel on the disk</h3>\n<p>On the unit disk $\\mathbb{D}\\subset\\mathbb{R}^2$, the unique harmonic extension of a continuous boundary value $g(\\theta)$ is given by the <strong>Poisson integral</strong></p>\n$$u(r,\\theta) \\;=\\; \\frac{1}{2\\pi}\\!\\int_{-\\pi}^{\\pi}\\! P_r(\\theta-\\phi)\\, g(\\phi)\\,d\\phi, \\qquad\nP_r(\\alpha) \\;=\\; \\frac{1-r^2}{1-2r\\cos\\alpha + r^2}.$$\n<p>The kernel is non-negative, integrates to $2\\pi$, and concentrates on $\\alpha=0$ as $r\\to 1^-$ — so $u(r,\\theta)\\to g(\\theta)$ at every point of continuity. The <strong>Neumann problem</strong> $\\partial_\\nu u = g$ on $\\partial\\Omega$ is solvable only when $\\int_{\\partial\\Omega} g\\,dS = 0$ (a divergence-theorem compatibility condition), and is then unique up to a constant.</p>\n\n"
+          "html": "<section id=\"compare\">\n<h2>5. Heat and waves side by side</h2>\n<p>Give both equations the same starting values: $1$ on $[-1,1]$ and $0$ elsewhere. For the wave equation the starting velocity is $0$. Now add a second hump far away, on $[3,4]$, and look at the point $x=0$ a short time later.</p>\n<p>Before you move anything, make a prediction. Which of the two solutions feels the second hump at $x=0$ when $t=\\tfrac14$?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "pde-poisson-disk",
+          "slug": "pde-planes",
           "params": {
-            "widgetId": "w-laplace",
-            "title": "Dirichlet problem on the disk via the Poisson kernel",
-            "hint": "edit the boundary; watch the harmonic interior fill in",
-            "bodyMarkup": "  <svg id=\"lp-svg\" viewBox=\"0 0 580 360\" width=\"580\" height=\"360\"><title>Poisson kernel solution on the unit disk</title></svg>\n  <div class=\"row\">\n    <label for=\"lp-bdy\">boundary $g(\\theta)$</label>\n    <select id=\"lp-bdy\">\n      <option value=\"cos\" selected>$\\cos\\theta$</option>\n      <option value=\"cos2\">$\\cos 2\\theta$</option>\n      <option value=\"step\">step: $+1$ on top, $-1$ on bottom</option>\n      <option value=\"hot\">hot spot near $\\theta = 0$</option>\n    </select>\n  </div>\n  <div class=\"readout\" id=\"lp-out\"></div>",
-            "sectionComment": "============================ §4 Poisson-kernel widget ============================",
-            "bodyScript": "  const svg=$('#lp-svg'), sel=$('#lp-bdy'), out=$('#lp-out');\n  const W=580, H=360;\n  const cx=W/2, cy=H/2;\n  const Rpix = Math.min(W,H)/2 - 28;\n\n  function g(theta, kind){\n    if(kind===\"cos\")  return Math.cos(theta);\n    if(kind===\"cos2\") return Math.cos(2*theta);\n    if(kind===\"step\") return Math.sin(theta) > 0 ? 1 : -1;\n    if(kind===\"hot\")  return Math.exp(-6*(1 - Math.cos(theta)));\n    return 0;\n  }\n\n  // numerically integrate Poisson kernel against g\n  function poisson(r, theta, kind){\n    const N=256;\n    let s=0;\n    for(let k=0;k<N;k++){\n      const phi = -Math.PI + (k+0.5)*(2*Math.PI/N);\n      const denom = 1 - 2*r*Math.cos(theta - phi) + r*r;\n      const P = (1 - r*r)/Math.max(1e-9, denom);\n      s += P * g(phi, kind);\n    }\n    return s/N;\n  }\n\n  // map v ∈ [-1,1] to a theme-aware heatmap: cool side blends --blue, warm side blends --pink, midpoint is --panel.\n  // Uses color-mix at the SVG fill site so the palette swaps with the theme.\n  function heat(v){\n    v = Math.max(-1, Math.min(1, v));\n    const pct = Math.round(Math.abs(v) * 100);\n    const accent = v >= 0 ? 'var(--pink)' : 'var(--blue)';\n    return `color-mix(in srgb, ${accent} ${pct}%, var(--panel))`;\n  }\n\n  function render(){\n    svg.innerHTML=\"\";\n    const kind = sel.value;\n\n    // sample the disk on a polar grid; draw small annular wedges\n    const Nr=18, Nt=64;\n    let vmax = 0;\n    // first pass to find scale (the boundary already lives in a known range so this stabilizes the heat map)\n    for(let i=0;i<Nt;i++){\n      const theta = -Math.PI + (i+0.5)*(2*Math.PI/Nt);\n      const v = Math.abs(g(theta,kind));\n      if(v>vmax) vmax = v;\n    }\n    if(vmax < 1e-6) vmax = 1;\n\n    for(let j=0;j<Nr;j++){\n      const r1 = j/Nr, r2 = (j+1)/Nr;\n      const R1 = r1*Rpix, R2 = r2*Rpix;\n      for(let i=0;i<Nt;i++){\n        const t1 = -Math.PI + i*(2*Math.PI/Nt);\n        const t2 = -Math.PI + (i+1)*(2*Math.PI/Nt);\n        const tm = (t1+t2)/2;\n        const rm = (r1+r2)/2;\n        const v = poisson(rm, tm, kind)/vmax;\n        const x1 = cx + R1*Math.cos(t1), y1 = cy + R1*Math.sin(t1);\n        const x2 = cx + R2*Math.cos(t1), y2 = cy + R2*Math.sin(t1);\n        const x3 = cx + R2*Math.cos(t2), y3 = cy + R2*Math.sin(t2);\n        const x4 = cx + R1*Math.cos(t2), y4 = cy + R1*Math.sin(t2);\n        // approximate annular wedge as a quad (small steps so it's fine)\n        svg.appendChild(SVG('polygon',{\n          points:`${x1},${y1} ${x2},${y2} ${x3},${y3} ${x4},${y4}`,\n          fill:heat(v), stroke:'none'}));\n      }\n    }\n\n    // draw the boundary trace as a colored ring\n    const Nbnd=180;\n    for(let i=0;i<Nbnd;i++){\n      const t1 = -Math.PI + i*(2*Math.PI/Nbnd);\n      const t2 = -Math.PI + (i+1)*(2*Math.PI/Nbnd);\n      const tm = (t1+t2)/2;\n      const v = g(tm,kind)/vmax;\n      const R1 = Rpix, R2 = Rpix+10;\n      const x1 = cx + R1*Math.cos(t1), y1 = cy + R1*Math.sin(t1);\n      const x2 = cx + R2*Math.cos(t1), y2 = cy + R2*Math.sin(t1);\n      const x3 = cx + R2*Math.cos(t2), y3 = cy + R2*Math.sin(t2);\n      const x4 = cx + R1*Math.cos(t2), y4 = cy + R1*Math.sin(t2);\n      svg.appendChild(SVG('polygon',{\n        points:`${x1},${y1} ${x2},${y2} ${x3},${y3} ${x4},${y4}`,\n        fill:heat(v), stroke:'none'}));\n    }\n\n    // outer outline + center dot\n    svg.appendChild(SVG('circle',{cx,cy,r:Rpix,fill:'none',stroke:'var(--ink)','stroke-width':1.4}));\n    svg.appendChild(SVG('circle',{cx,cy,r:2.5,fill:'var(--yellow)'}));\n    const lab = SVG('text',{x:cx, y:cy-8, 'text-anchor':'middle','font-size':11, fill:'var(--mute)'});\n    lab.textContent = \"u(0)\"; svg.appendChild(lab);\n\n    // mean-value readout: u(0) equals boundary average\n    let meanG = 0;\n    const M = 720;\n    for(let k=0;k<M;k++){\n      const phi = -Math.PI + (k+0.5)*(2*Math.PI/M);\n      meanG += g(phi, kind);\n    }\n    meanG /= M;\n    out.textContent =\n        \"Mean-value property:  u(0) = (1/2π) ∫ g(φ) dφ\"\n      + `\\nBoundary average ≈ ${meanG.toFixed(4)}     →  predicted u(0) at center.`\n      + \"\\nPink = positive, blue = negative.  Heat-map shows the harmonic extension.\";\n  }\n  sel.addEventListener('change', render);\n  render();"
+            "widgetId": "w-pde-compare",
+            "title": "Is the far hump felt?",
+            "hint": "switch the far hump on and off, and move the time",
+            "figure": "compare",
+            "controls": "<div class=\"row\" id=\"cm-f\" role=\"group\" aria-label=\"The far hump\"><span class=\"small\">far hump:</span><button type=\"button\" data-v=\"on\">on</button><button type=\"button\" data-v=\"off\">off</button></div><div class=\"row\"><label for=\"cm-t\">time</label><input id=\"cm-t\" type=\"range\" min=\"0\" max=\"20\" step=\"1\" value=\"1\" aria-label=\"The time t, in quarters\"><span id=\"cm-t-v\" class=\"small\"></span></div>"
           }
         },
         {
@@ -190,11 +257,47 @@
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./harmonic-functions.html#laplace-equation\">The Laplace equation</a></li>\n    <li><a href=\"./harmonic-functions.html#poisson\">Poisson kernel</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<table class=\"plain\">\n<thead><tr><th></th><th>heat equation</th><th>wave equation</th></tr></thead>\n<tbody>\n<tr><td>speed</td><td>every place is reached at once</td><td>at most $c$</td></tr>\n<tr><td>jumps and corners</td><td>disappear at once</td><td>travel on</td></tr>\n<tr><td>as $t\\to\\infty$ on a bounded region with $u=0$ on the boundary</td><td>$u\\to0$</td><td>the energy $\\tfrac12\\int u_t^2+c^2|\\nabla u|^2$ stays constant</td></tr>\n<tr><td>backwards in time</td><td>not well posed</td><td>as good as forwards</td></tr>\n</tbody>\n</table>\n<p>Real heat cannot travel infinitely fast. The heat equation is a model, and it is a very good one except at very short times and distances.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./conformal-and-cr-geometry.html#conformal-laplacian\">Conformal and CR geometry</a> · The conformal Laplacian</div>\n    <div><a href=\"./fluid-dynamics.html#equations\">Fluid Dynamics</a> · The Navier–Stokes equations</div>\n    <div><a href=\"./partial-differential-equations.html#weak-solutions\">Partial differential equations</a> · Weak solutions and Galerkin approximation</div>\n    <div><a href=\"./schrodinger-equation.html#hydrogen\">Schrödinger equation</a> · Hydrogen atom</div>\n    <div><a href=\"./spectral-theory.html#weyl-law\">Spectral theory</a> · Weyl's law for the Laplacian</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
+        }
+      ]
+    },
+    {
+      "id": "laplace",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"laplace\">\n<h2>6. The Laplace equation</h2>\n<p>If the temperature no longer changes, then $\\Delta u=0$. Solutions are called <strong>harmonic</strong>. Now there is no time and no starting value. Instead we give the values on the boundary of a region $\\Omega$. This is the <strong>Dirichlet problem</strong>:</p>\n<p style=\"text-align:center\">$\\Delta u=0\\ \\text{ in }\\Omega,\\qquad u=g\\ \\text{ on }\\partial\\Omega.$</p>\n<p>On a grid with step $h$ the second derivatives become differences. In the plane $\\Delta u$ is about $\\tfrac1{h^2}$ times the sum of the four neighbours minus $4u$. So the discrete equation says that every inner value is the mean of its four neighbours.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "pde-planes",
+          "params": {
+            "widgetId": "w-laplace",
+            "title": "Balance the cells",
+            "hint": "tap a cell, and change its value",
+            "figure": "laplace",
+            "controls": "<div class=\"row\" id=\"lp-e\" role=\"group\" aria-label=\"The values outside\"><span class=\"small\">outside:</span><button type=\"button\" data-v=\"top\">4 on top</button><button type=\"button\" data-v=\"both\">4 on top and bottom</button><button type=\"button\" data-v=\"ring\">4 everywhere</button></div><div class=\"row\" id=\"lp-d\" role=\"group\" aria-label=\"Change the chosen cell\"><span class=\"small\">chosen cell:</span><button type=\"button\" data-v=\"-0.5\">$-\\tfrac12$</button><button type=\"button\" data-v=\"0.5\">$+\\tfrac12$</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p><a href=\"./complex-analysis.html#harmonic-functions\" data-auto-inline-link=\"1\" data-concept-id=\"harmonic-functions\" data-blurb=\"If $f = u + iv$ is holomorphic then $u$ and $v$ satisfy Laplace&#39;s equation $\\Delta u = 0$; on simply connected domains every harmonic $u$ has a harmonic conjugate recovering a holomorphic lift.\">Harmonic functions</a> have the same property with circles and spheres.</p>\n<div class=\"ok\"><strong>Mean value property.</strong> If $u$ is harmonic in $\\Omega$, and the closed ball round $x$ with radius $r$ lies in $\\Omega$, then $u(x)$ is the average of $u$ over the sphere of radius $r$, and also the average over the ball.</div>\n<div class=\"ok\"><strong>Maximum principle.</strong> Let $\\Omega$ be bounded, and let $u$ be harmonic in $\\Omega$ and continuous on $\\overline\\Omega$. Then $u$ takes its maximum on the boundary. If $\\Omega$ is connected and $u$ takes it inside as well, then $u$ is constant.</div>\n<p>It follows that the Dirichlet problem has at most one solution that is continuous on $\\overline\\Omega$. The difference of two solutions is harmonic with boundary values $0$, so by the maximum principle, used for the difference and its negative, it is $0$.</p>\n<p>On the unit disk there is a formula for the solution, the <strong>Poisson integral</strong>:</p>\n<p style=\"text-align:center\">$u(r,\\theta)=\\frac1{2\\pi}\\int_{-\\pi}^{\\pi}\\frac{1-r^2}{1-2r\\cos(\\theta-\\varphi)+r^2}\\;g(\\varphi)\\,d\\varphi.$</p>\n<p>It is again an average of the boundary values, with positive weights. For general regions a solution exists if the boundary is not too bad, for example if it is smooth. See <a href=\"./harmonic-functions.html\">harmonic functions</a>.</p>\n<p>In the <strong>Neumann problem</strong> we give the derivative $\\partial_\\nu u=g$ in the direction of the outer normal instead. By the divergence theorem $\\int_{\\partial\\Omega}g\\,dS=\\int_\\Omega\\Delta u\\,dx=0$. So the data must satisfy this condition, and on a connected region the solution is unique up to a constant.</p>"
         },
         {
           "type": "raw",
@@ -207,19 +310,27 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-laplace"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./harmonic-functions.html#laplace-equation\">The Laplace equation</a></li>\n    <li><a href=\"./harmonic-functions.html#poisson\">Poisson kernel</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./conformal-and-cr-geometry.html#conformal-laplacian\">Conformal and CR geometry</a> · The conformal Laplacian</div>\n    <div><a href=\"./fluid-dynamics.html#equations\">Fluid Dynamics</a> · The Navier–Stokes equations</div>\n    <div><a href=\"./partial-differential-equations.html#weak-solutions\">Partial differential equations</a> · Weak solutions and Galerkin approximation</div>\n    <div><a href=\"./schrodinger-equation.html#hydrogen\">Schrödinger equation</a> · Hydrogen atom</div>\n    <div><a href=\"./spectral-theory.html#weyl-law\">Spectral theory</a> · Weyl's law for the Laplacian</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -228,18 +339,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"weak-solutions\">\n<h2>5. Weak solutions and Galerkin approximation</h2>\n\n<p>For irregular data — or simply for the natural Hilbert-space framework — we relax \"$-\\Delta u = f$\" to its <strong>weak</strong> formulation. Multiply by a test function $v\\in C_c^\\infty(\\Omega)$ and integrate by parts:</p>\n$$\\int_\\Omega \\nabla u\\cdot\\nabla v\\,dx \\;=\\; \\int_\\Omega f\\,v\\,dx \\qquad\\text{for every } v\\in C_c^\\infty(\\Omega).$$\n<p>This is well-defined whenever $u,v\\in H^1(\\Omega)$ and $f\\in L^2(\\Omega)$. Closing $C_c^\\infty$ in the $H^1$ norm gives <strong>$H^1_0(\\Omega)$</strong> — Sobolev functions with zero boundary trace, the natural home for Dirichlet conditions.</p>\n\n<p><strong>Definition (weak solution).</strong> $u\\in H^1_0(\\Omega)$ is a weak solution of $-\\Delta u = f$ with zero Dirichlet data if</p>\n$$a(u,v) := \\int_\\Omega \\nabla u\\cdot\\nabla v\\,dx \\;=\\; \\langle f, v\\rangle \\qquad\\forall\\, v\\in H^1_0(\\Omega).$$\n<p>The bilinear form $a$ is bounded ($|a(u,v)|\\le \\|u\\|_{H^1}\\|v\\|_{H^1}$) and coercive ($a(u,u) = \\|\\nabla u\\|_{L^2}^2 \\ge C\\|u\\|_{H^1}^2$ by Poincaré). So existence and uniqueness will follow from Lax–Milgram in §6.</p>\n\n<h3>Galerkin's method</h3>\n<p>Choose a finite-dimensional subspace $V_n = \\mathrm{span}(\\phi_1,\\ldots,\\phi_n)\\subset H^1_0$. Look for $u_n=\\sum_j c_j\\phi_j$ with</p>\n$$a(u_n,\\phi_i) = \\langle f,\\phi_i\\rangle, \\qquad i=1,\\ldots,n.$$\n<p>This is a linear system $A c = b$ with $A_{ij}=a(\\phi_j,\\phi_i)$ and $b_i=\\langle f,\\phi_i\\rangle$. Coercivity makes $A$ positive definite, so $c$ exists uniquely. As $\\bigcup V_n$ becomes dense in $H^1_0$, the discrete solutions converge: $u_n\\to u$ in $H^1_0$. Picking $\\phi_i$ to be hat functions on a triangulation gives the <strong>finite element method</strong>.</p>\n\n"
+          "html": "<section id=\"weak-solutions\">\n<h2>7. Weak solutions</h2>\n<p>Hang a weight on one point of a stretched string. The string has a corner there, so $u''$ does not exist at that point. Still the position of the string is a perfectly good answer. We need a meaning for the equation that allows such answers.</p>\n<p>Take $-u''=f$ on $(0,1)$ with $u(0)=u(1)=0$. Multiply by a smooth function $\\varphi$ that is $0$ at the ends, a <strong>test function</strong>, and integrate by parts:</p>\n<p style=\"text-align:center\">$\\int_0^1u'\\varphi'\\,dx=\\int_0^1f\\,\\varphi\\,dx.$</p>\n<p>Only the first derivative of $u$ is left. We now <em>demand</em> this for all test functions. In the figure $u$ is a broken line, and we test with three hat functions. For a load at one point, the right side is the total load times the value of $\\varphi$ there.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "pde-weak-test",
+          "slug": "pde-planes",
           "params": {
             "widgetId": "w-weak",
-            "title": "Test against $\\phi$: classical vs. weak",
-            "hint": "a kink fails to be $C^2$ but still satisfies $a(u,\\phi)=\\langle f,\\phi\\rangle$",
-            "bodyMarkup": "  <svg id=\"wk-svg\" viewBox=\"0 0 580 320\" width=\"580\" height=\"320\"><title>Weak vs classical solution test</title></svg>\n  <div class=\"row\">\n    <label for=\"wk-fn\">candidate $u$</label>\n    <select id=\"wk-fn\">\n      <option value=\"smooth\" selected>$u(x) = x(1-x)$ (smooth)</option>\n      <option value=\"tent\">tent: peak at $x=\\tfrac12$</option>\n      <option value=\"kinky\">two-piece kinked $u$</option>\n    </select>\n  </div>\n  <div class=\"readout\" id=\"wk-out\"></div>",
-            "sectionComment": "============================ §5 weak vs classical widget ============================",
-            "bodyScript": "  const svg=$('#wk-svg'), sel=$('#wk-fn'), out=$('#wk-out');\n  const W=580, H=320, padL=46, padR=20, padT=20, padB=30;\n  const xmin=0, xmax=1, ymin=-0.4, ymax=0.55;\n  const sx = x => padL + (x-xmin)/(xmax-xmin)*(W-padL-padR);\n  const sy = y => padT + (ymax-y)/(ymax-ymin)*(H-padT-padB);\n\n  function u(x, kind){\n    if(kind===\"smooth\") return x*(1-x);\n    if(kind===\"tent\")   return 0.5 - Math.abs(x - 0.5);\n    if(kind===\"kinky\"){\n      // piecewise linear: rises to 0.4 at 0.4, falls to 0.2 at 0.7, back to 0 at 1\n      if(x < 0.4) return x;\n      if(x < 0.7) return 0.4 - (0.4 - 0.2)*(x - 0.4)/(0.7 - 0.4);\n      return 0.2*(1 - x)/(1 - 0.7);\n    }\n    return 0;\n  }\n  function uPrime(x, kind, h=1e-4){\n    return (u(x+h,kind) - u(x-h,kind))/(2*h);\n  }\n\n  function describe(kind){\n    if(kind===\"smooth\")\n      return {label:\"u = x(1−x)\", note:\"C∞ on (0,1) — both classical and weak forms agree. Classical −u″ = 2 means u solves −u″ = 2 with u(0)=u(1)=0.\"};\n    if(kind===\"tent\")\n      return {label:\"tent: 0.5 − |x − ½|\", note:\"Continuous with one kink — not C¹. Distributional derivative jumps at x=½, so −u″ = 2δ_{½}. Still weakly solves a δ-source problem.\"};\n    if(kind===\"kinky\")\n      return {label:\"piecewise-linear kinky u\", note:\"Not C¹: classical second derivative is undefined at each break. But ∫ u′ φ′ is finite for every φ ∈ H¹₀, so u sits in H¹₀ and pairs against test functions just fine.\"};\n  }\n\n  function render(){\n    svg.innerHTML=\"\";\n    const kind = sel.value;\n    const info = describe(kind);\n\n    // axes\n    svg.appendChild(SVG('line',{x1:padL,y1:sy(0),x2:W-padR,y2:sy(0),stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:sx(0),y1:padT,x2:sx(0),y2:H-padB,stroke:'var(--line)'}));\n    for(const xv of [0.25, 0.5, 0.75, 1]){\n      svg.appendChild(SVG('line',{x1:sx(xv),y1:sy(0)-3,x2:sx(xv),y2:sy(0)+3,stroke:'var(--mute)'}));\n      const t=SVG('text',{x:sx(xv),y:sy(0)+16,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n      t.textContent=String(xv); svg.appendChild(t);\n    }\n\n    // u trace (yellow)\n    const M=400;\n    const ptsU=[], ptsUp=[];\n    for(let i=0;i<=M;i++){\n      const x = xmin + i*(xmax-xmin)/M;\n      ptsU.push([sx(x), sy(u(x,kind))]);\n      ptsUp.push([sx(x), sy(0.18*uPrime(x,kind))]);\n    }\n    function poly(p){ return p.map((q,i)=>`${i===0?'M':'L'}${q[0]} ${q[1]}`).join(' '); }\n    svg.appendChild(SVG('path',{d:poly(ptsU), fill:'none', stroke:'var(--yellow)','stroke-width':2.2}));\n\n    // test function φ (cyan): a single bump centered at 0.5\n    const ptsPhi=[];\n    for(let i=0;i<=M;i++){\n      const x = xmin + i*(xmax-xmin)/M;\n      const phi = Math.sin(Math.PI*x);\n      ptsPhi.push([sx(x), sy(0.3*phi)]);\n    }\n    svg.appendChild(SVG('path',{d:poly(ptsPhi), fill:'none', stroke:'var(--cyan)','stroke-width':1.8,'stroke-dasharray':'5 3'}));\n\n    // u' trace (green, scaled 0.18×)\n    svg.appendChild(SVG('path',{d:poly(ptsUp), fill:'none', stroke:'var(--green)','stroke-width':1.5,'stroke-opacity':0.75}));\n\n    // numerically compute a(u,φ) = ∫ u' φ'\n    const G=2000;\n    const dx=(xmax-xmin)/G;\n    let Auv=0;\n    for(let i=0;i<G;i++){\n      const x = xmin + (i+0.5)*dx;\n      const up = uPrime(x,kind);\n      const pp = Math.PI*Math.cos(Math.PI*x);\n      Auv += up*pp*dx;\n    }\n    // and ⟨f,φ⟩ for the smooth case where f=2\n    let fphi=0;\n    for(let i=0;i<G;i++){\n      const x = xmin + (i+0.5)*dx;\n      fphi += 2*Math.sin(Math.PI*x)*dx;\n    }\n\n    // legend\n    const lg1 = SVG('text',{x:W-padR-10,y:padT+14,'text-anchor':'end','font-size':12,fill:'var(--yellow)'});\n    lg1.textContent = info.label; svg.appendChild(lg1);\n    const lg2 = SVG('text',{x:W-padR-10,y:padT+30,'text-anchor':'end','font-size':12,fill:'var(--cyan)'});\n    lg2.textContent = \"φ(x) = sin πx\"; svg.appendChild(lg2);\n    const lg3 = SVG('text',{x:W-padR-10,y:padT+46,'text-anchor':'end','font-size':12,fill:'var(--green)'});\n    lg3.textContent = \"u′ (scaled)\"; svg.appendChild(lg3);\n\n    out.textContent =\n        `a(u, φ) = ∫₀¹ u′(x) φ′(x) dx ≈ ${Auv.toFixed(4)}`\n      + `\\nFor the smooth example, ⟨f, φ⟩ = ∫ 2 sin(πx) dx = 4/π ≈ ${fphi.toFixed(4)}.`\n      + `\\n${info.note}`;\n  }\n  sel.addEventListener('change', render);\n  render();"
+            "title": "Pass the three tests",
+            "hint": "choose the load, and drag the three points up or down",
+            "figure": "weak",
+            "controls": "<div class=\"row\" id=\"wk-f\" role=\"group\" aria-label=\"The load\"><span class=\"small\">load:</span><button type=\"button\" data-v=\"even\">everywhere</button><button type=\"button\" data-v=\"point\">at one point</button></div>"
           }
         },
         {
@@ -248,11 +362,7 @@
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./measure-theory.html#lp\">Lᵖ spaces</a></li>\n    <li><a href=\"./measure-theory.html#lebesgue\">Lebesgue measure</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./fluid-dynamics.html#energy\">Fluid Dynamics</a> · Energy, weak solutions and scaling</div>\n    <div><a href=\"./numerical-analysis.html#fem\">Numerical analysis</a> · Finite elements &amp; Galerkin formulation</div>\n    <div><a href=\"./partial-differential-equations.html#regularity\">Partial differential equations</a> · Lax–Milgram, elliptic regularity, embedding</div>\n    <div><a href=\"./variational-methods.html#direct-method\">Variational methods</a> · Direct method (Tonelli)</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<p>In $\\mathbb{R}^n$ let $\\Omega$ be bounded and open. The right space is the <strong>Sobolev space</strong> $H^1_0(\\Omega)$. $H^1(\\Omega)$ consists of the functions in $L^2(\\Omega)$ with weak first derivatives in $L^2(\\Omega)$. $H^1_0(\\Omega)$ is the closure of the smooth functions with compact support in it. Its elements are, in a suitable sense, $0$ on the boundary.</p>\n<div class=\"ok\"><strong>Definition.</strong> Let $f\\in L^2(\\Omega)$. A function $u\\in H^1_0(\\Omega)$ is a <strong>weak solution</strong> of $-\\Delta u=f$ with boundary values $0$ if $$\\int_\\Omega\\nabla u\\cdot\\nabla v\\,dx=\\int_\\Omega f\\,v\\,dx\\qquad\\text{for every }v\\in H^1_0(\\Omega).$$</div>\n<p>A solution with two continuous derivatives up to the boundary is also a weak solution. In the other direction, if $f$ is continuous, a weak solution with two continuous derivatives solves the equation at every point.</p>\n<p><strong>Galerkin's method.</strong> What you did in the figure works in general. Choose a subspace $V_n$ of finite dimension, and look for $u_n\\in V_n$ that passes the test for every $v\\in V_n$. This is a system of linear equations with exactly one solution. If the spaces $V_n$ grow and every function in $H^1_0(\\Omega)$ can be approximated by their elements, then $u_n\\to u$ in $H^1_0(\\Omega)$. With broken lines, or with functions that are linear on small triangles, this is the <strong>finite element method</strong>.</p>"
         },
         {
           "type": "raw",
@@ -265,19 +375,27 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-weak"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./measure-theory.html#lp\">Lᵖ spaces</a></li>\n    <li><a href=\"./measure-theory.html#lebesgue\">Lebesgue measure</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./fluid-dynamics.html#energy\">Fluid Dynamics</a> · Energy, weak solutions and scaling</div>\n    <div><a href=\"./numerical-analysis.html#fem\">Numerical analysis</a> · Finite elements &amp; Galerkin formulation</div>\n    <div><a href=\"./partial-differential-equations.html#regularity\">Partial differential equations</a> · Lax–Milgram, elliptic regularity, embedding</div>\n    <div><a href=\"./variational-methods.html#direct-method\">Variational methods</a> · Direct method (Tonelli)</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -286,19 +404,30 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"regularity\">\n<h2>6. Lax–Milgram, elliptic regularity, embedding</h2>\n\n<p>Three theorems wrap up the existence-and-smoothness story for elliptic problems.</p>\n\n<h3>Lax–Milgram</h3>\n<p>Let $H$ be a Hilbert space and $a\\colon H\\times H\\to\\mathbb{R}$ a bilinear form satisfying</p>\n<ul>\n  <li><strong>boundedness:</strong> $|a(u,v)| \\le M\\|u\\|\\,\\|v\\|$,</li>\n  <li><strong>coercivity:</strong> $a(u,u)\\ge \\alpha \\|u\\|^2$ for some $\\alpha>0$.</li>\n</ul>\n<p>Then for every $\\ell\\in H^*$ there exists a unique $u\\in H$ with $a(u,v) = \\ell(v)$ for all $v\\in H$, and $\\|u\\|\\le \\alpha^{-1}\\|\\ell\\|$. When $a$ is symmetric this reduces to the Riesz representation theorem; the asymmetric case is the new content.</p>\n\n<p>Applied to $H=H^1_0(\\Omega)$ with $a(u,v)=\\int\\nabla u\\cdot\\nabla v$ and $\\ell(v)=\\int fv$: existence, uniqueness, and an a-priori estimate $\\|u\\|_{H^1}\\le C\\|f\\|_{L^2}$ — all from coercivity.</p>\n\n<h3>Elliptic regularity</h3>\n<p>The weak solution from Lax–Milgram is in $H^1_0$; we want to know it is actually smooth when $f$ is. <strong>Interior regularity:</strong> if $-\\Delta u = f$ weakly and $f\\in H^k_{\\mathrm{loc}}(\\Omega)$, then $u\\in H^{k+2}_{\\mathrm{loc}}(\\Omega)$. <strong>Boundary regularity:</strong> on a $C^{k+2}$ domain with appropriate boundary data, the gain extends up to $\\partial\\Omega$. Bootstrapping: $f\\in C^\\infty\\Rightarrow u\\in C^\\infty$.</p>\n\n<h3>Sobolev embedding</h3>\n<p>To turn weak derivatives in $L^p$ back into pointwise smoothness, the Sobolev embedding theorem trades $kp$ orders against the dimension $n$:</p>\n\n<table class=\"plain\">\n<thead><tr><th>regime</th><th>condition</th><th>conclusion</th></tr></thead>\n<tbody>\n<tr><td>subcritical</td><td>$kp < n$</td><td>$W^{k,p}\\hookrightarrow L^{p^*}$, $\\;p^* = \\dfrac{np}{n-kp}$</td></tr>\n<tr><td>critical</td><td>$kp = n$</td><td>$W^{k,p}\\hookrightarrow L^q$ for every $q<\\infty$ (BMO at the edge)</td></tr>\n<tr><td>supercritical</td><td>$kp > n$</td><td>$W^{k,p}\\hookrightarrow C^{0,\\gamma}$, $\\;\\gamma = k - n/p \\;(\\bmod 1)$</td></tr>\n</tbody>\n</table>\n\n<p>So once enough weak derivatives lie in $L^p$, weak solutions become Hölder continuous, then $C^k$. Combine with elliptic regularity: a smooth right-hand side gives a smooth weak solution, classically.</p>\n\n"
+          "html": "<section id=\"regularity\">\n<h2>8. Existence and smoothness</h2>\n<p>Is there always a weak solution? Write the left side as $a(u,v)$ and the right side as $\\ell(v)$. Then the question is about a Hilbert space, and derivatives no longer appear in it.</p>\n<div class=\"ok\"><strong>Lax–Milgram theorem.</strong> Let $H$ be a real Hilbert space, and let $a(u,v)$ be linear in $u$ and in $v$. Suppose that there are constants $M$ and $\\alpha\\gt0$ with $$|a(u,v)|\\le M\\|u\\|\\,\\|v\\|\\quad\\text{and}\\quad a(u,u)\\ge\\alpha\\|u\\|^2\\qquad\\text{for all }u,v\\in H.$$ Then for every bounded linear functional $\\ell$ on $H$ there is exactly one $u\\in H$ with $a(u,v)=\\ell(v)$ for all $v\\in H$, and $\\|u\\|\\le\\tfrac1\\alpha\\|\\ell\\|$.</div>\n<p>The second condition is called <strong>coercivity</strong>. If $a$ is symmetric, then $a$ is itself an inner product with an equivalent norm, and the theorem is the <a href=\"./functional-analysis.html#riesz\">Riesz representation theorem</a> for it.</p>\n<p><strong>For $-\\Delta u=f$:</strong> on a bounded $\\Omega$ the <strong>Poincaré inequality</strong> says $\\|u\\|_{L^2}\\le C\\|\\nabla u\\|_{L^2}$ for all $u\\in H^1_0(\\Omega)$. So $a(u,u)=\\|\\nabla u\\|_{L^2}^2$ is at least a constant times $\\|u\\|_{H^1}^2$. Hence there is exactly one weak solution for every $f\\in L^2(\\Omega)$.</p>\n<p>Without coercivity both existence and uniqueness can fail. Change the equation to $-u''-\\lambda u=\\sin\\pi x$ on $(0,1)$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "pde-sobolev-embedding",
+          "slug": "pde-planes",
           "params": {
-            "widgetId": "w-embed",
-            "title": "Sobolev embedding chart: $W^{k,p}(\\mathbb{R}^n)$",
-            "hint": "slide $n$, $k$, $p$; the highlighted cell shows the regime",
-            "bodyMarkup": "  <svg id=\"em-svg\" viewBox=\"0 0 580 320\" width=\"580\" height=\"320\"><title>Sobolev embedding regime chart</title></svg>\n  <div class=\"row\">\n    <label for=\"em-n\">dimension $n$</label>\n    <input type=\"range\" id=\"em-n\" min=\"1\" max=\"6\" step=\"1\" value=\"3\">\n    <span class=\"readout\" id=\"em-n-out\" style=\"min-width:60px;flex:0 0 auto\">n = 3</span>\n  </div>\n  <div class=\"row\">\n    <label for=\"em-k\">order $k$</label>\n    <input type=\"range\" id=\"em-k\" min=\"1\" max=\"5\" step=\"1\" value=\"1\">\n    <span class=\"readout\" id=\"em-k-out\" style=\"min-width:60px;flex:0 0 auto\">k = 1</span>\n  </div>\n  <div class=\"row\">\n    <label for=\"em-p\">exponent $p$</label>\n    <input type=\"range\" id=\"em-p\" min=\"1\" max=\"6\" step=\"0.1\" value=\"2\">\n    <span class=\"readout\" id=\"em-p-out\" style=\"min-width:60px;flex:0 0 auto\">p = 2.0</span>\n  </div>\n  <div class=\"readout\" id=\"em-out\"></div>",
-            "sectionComment": "============================ §6 Sobolev embedding chart ============================",
-            "bodyScript": "  const svg=$('#em-svg'), nS=$('#em-n'), kS=$('#em-k'), pS=$('#em-p'),\n        nO=$('#em-n-out'), kO=$('#em-k-out'), pO=$('#em-p-out'), out=$('#em-out');\n  const W=580, H=320, padL=60, padR=20, padT=30, padB=40;\n  const sx = x => padL + (x/8)*(W-padL-padR);  // p axis 0..8\n  const sy = y => padT + (1 - y/8)*(H-padT-padB);  // kp axis 0..8\n\n  function render(){\n    svg.innerHTML=\"\";\n    const n = parseInt(nS.value);\n    const k = parseInt(kS.value);\n    const p = parseFloat(pS.value);\n    nO.textContent = `n = ${n}`;\n    kO.textContent = `k = ${k}`;\n    pO.textContent = `p = ${p.toFixed(1)}`;\n\n    // axes\n    svg.appendChild(SVG('line',{x1:padL,y1:H-padB,x2:W-padR,y2:H-padB,stroke:'var(--ink)','stroke-width':1.4}));\n    svg.appendChild(SVG('line',{x1:padL,y1:padT,x2:padL,y2:H-padB,stroke:'var(--ink)','stroke-width':1.4}));\n    for(let pv=1; pv<=6; pv++){\n      svg.appendChild(SVG('line',{x1:sx(pv),y1:H-padB,x2:sx(pv),y2:H-padB+5,stroke:'var(--mute)'}));\n      const t=SVG('text',{x:sx(pv),y:H-padB+18,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n      t.textContent=String(pv); svg.appendChild(t);\n    }\n    for(let kpv=1; kpv<=7; kpv++){\n      svg.appendChild(SVG('line',{x1:padL-5,y1:sy(kpv),x2:padL,y2:sy(kpv),stroke:'var(--mute)'}));\n      const t=SVG('text',{x:padL-8,y:sy(kpv)+4,'text-anchor':'end','font-size':11,fill:'var(--mute)'});\n      t.textContent=String(kpv); svg.appendChild(t);\n    }\n    const xlab = SVG('text',{x:W-padR,y:H-padB+34,'text-anchor':'end','font-size':12,fill:'var(--mute)'});\n    xlab.textContent=\"exponent p\";\n    svg.appendChild(xlab);\n    const ylab = SVG('text',{x:padL-50,y:padT-6,'font-size':12,fill:'var(--mute)'});\n    ylab.textContent=\"kp\";\n    svg.appendChild(ylab);\n\n    // critical horizontal line kp = n (bold cyan)\n    const yCrit = sy(n);\n    if(yCrit > padT && yCrit < H-padB){\n      svg.appendChild(SVG('line',{x1:padL,y1:yCrit,x2:W-padR,y2:yCrit,\n        stroke:'var(--cyan)','stroke-width':2,'stroke-dasharray':'6 4'}));\n      const t = SVG('text',{x:W-padR-10,y:yCrit-6,'text-anchor':'end','font-size':12,fill:'var(--cyan)'});\n      t.textContent = `kp = n (= ${n})`;\n      svg.appendChild(t);\n    }\n\n    // shade subcritical (below) and supercritical (above)\n    if(yCrit > padT){\n      svg.appendChild(SVG('rect',{\n        x:padL, y:yCrit, width:W-padR-padL, height:H-padB-yCrit,\n        fill:'var(--blue)','fill-opacity':0.07, stroke:'none'}));\n    }\n    if(yCrit < H-padB){\n      svg.appendChild(SVG('rect',{\n        x:padL, y:padT, width:W-padR-padL, height:yCrit-padT,\n        fill:'var(--green)','fill-opacity':0.07, stroke:'none'}));\n    }\n\n    // the chosen point (k, p)\n    const kp = k*p;\n    const px = sx(p), py = sy(Math.min(7.5, kp));\n    svg.appendChild(SVG('circle',{cx:px,cy:py,r:7,fill:'var(--yellow)',stroke:'#111','stroke-width':1.5}));\n\n    // labels for the regions\n    const tHigh = SVG('text',{x:W-padR-10,y:padT+18,'text-anchor':'end','font-size':12,fill:'var(--green)','font-weight':600});\n    tHigh.textContent = \"supercritical: ↪ Hölder C^{0,γ}\";\n    svg.appendChild(tHigh);\n    const tLow = SVG('text',{x:W-padR-10,y:H-padB-10,'text-anchor':'end','font-size':12,fill:'var(--blue)','font-weight':600});\n    tLow.textContent = \"subcritical: ↪ L^{p*}\";\n    svg.appendChild(tLow);\n\n    // verdict text\n    let regime, detail;\n    if(Math.abs(kp - n) < 1e-6){\n      regime = \"critical\";\n      detail = `kp = n = ${n}.  Embeds into every L^q (q < ∞), but fails to reach L^∞.`;\n    } else if(kp < n){\n      const pstar = (n*p)/(n - k*p);\n      regime = \"subcritical\";\n      detail = `kp = ${kp.toFixed(2)} < n = ${n}.  W^{k,p} ↪ L^{p*} with p* = np/(n−kp) = ${pstar.toFixed(2)}.`;\n    } else {\n      regime = \"supercritical\";\n      const gamma = k - n/p;\n      detail = `kp = ${kp.toFixed(2)} > n = ${n}.  W^{k,p} ↪ C^{0,γ} with γ = k − n/p = ${gamma.toFixed(2)} (mod 1).`;\n    }\n    out.textContent = `(n, k, p) = (${n}, ${k}, ${p.toFixed(1)}) → regime: ${regime}.\\n${detail}`;\n  }\n  for(const el of [nS,kS,pS]) el.addEventListener('input', render);\n  render();"
+            "widgetId": "w-pde-resonance",
+            "title": "When does it go wrong?",
+            "hint": "move the number λ",
+            "figure": "resonance",
+            "controls": "<div class=\"row\"><label for=\"rs-l\">$\\lambda$</label><input id=\"rs-l\" type=\"range\" min=\"0\" max=\"22\" step=\"1\" value=\"4\" aria-label=\"The number lambda, in halves of pi squared\"><span id=\"rs-l-v\" class=\"small\"></span></div>"
           }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The exceptional $\\lambda$ are the eigenvalues of $-u''$. This is the <a href=\"./functional-analysis.html#compact\">Fredholm alternative</a>: if $0$ is the only solution of the equation with right side $0$, then every right side has exactly one solution. Otherwise a right side $f$ has a solution exactly if $\\int fv=0$ for every solution $v$ of the equation with right side $0$.</p>\n<p><strong>Smoothness.</strong> A weak solution has only one weak derivative by definition. For the Laplace equation it has more, because the right side allows it. Let $H^k(\\Omega)$ be the functions whose weak derivatives up to order $k$ lie in $L^2(\\Omega)$.</p>\n<div class=\"ok\"><strong>Elliptic regularity.</strong> Let $u\\in H^1_0(\\Omega)$ be the weak solution of $-\\Delta u=f$ on a bounded region $\\Omega$ with smooth boundary. If $f\\in H^k(\\Omega)$, then $u\\in H^{k+2}(\\Omega)$. If $f$ is smooth on $\\overline\\Omega$, so is $u$.</div>\n<p>Inside $\\Omega$ this holds for any boundary: $u$ is smooth near every point near which $f$ is smooth. For the wave equation nothing like this is true, since corners travel on.</p>"
         },
         {
           "type": "raw",
@@ -310,7 +439,55 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./atiyah-singer-index-theorem.html#elliptic\">The Atiyah–Singer index theorem</a> · Elliptic operators and Fredholm property</div>\n    <div><a href=\"./conformal-and-cr-geometry.html#yamabe-problem\">Conformal and CR geometry</a> · The Yamabe problem and the Yamabe equation</div>\n    <div><a href=\"./variational-methods.html#applications\">Variational methods</a> · Applications: geodesics, minimal surfaces, gauge theory</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
+        }
+      ]
+    },
+    {
+      "id": "embedding",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"embedding\">\n<h2>9. From weak derivatives to continuous functions</h2>\n<p>How many weak derivatives does a function need to be continuous? In one dimension one is enough. In higher dimensions there is less room for a singularity to do harm, because a small ball has a very small volume. The figure tests the functions $|x|^{-\\alpha}$ in the unit ball of $\\mathbb{R}^n$. They are unbounded, and the question is how many of their derivatives are square integrable.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "pde-planes",
+          "params": {
+            "widgetId": "w-embed",
+            "title": "Unbounded, but with derivatives in L²",
+            "hint": "choose the dimension n, the order k and the exponent α",
+            "figure": "embed",
+            "controls": "<div class=\"row\" id=\"em-n\" role=\"group\" aria-label=\"The dimension n\"><span class=\"small\">$n=$</span><button type=\"button\" data-v=\"1\">$1$</button><button type=\"button\" data-v=\"2\">$2$</button><button type=\"button\" data-v=\"3\">$3$</button><button type=\"button\" data-v=\"5\">$5$</button><button type=\"button\" data-v=\"7\">$7$</button></div><div class=\"row\" id=\"em-k\" role=\"group\" aria-label=\"The order k\"><span class=\"small\">$k=$</span><button type=\"button\" data-v=\"1\">$1$</button><button type=\"button\" data-v=\"2\">$2$</button></div><div class=\"row\"><label for=\"em-a\">$\\alpha$</label><input id=\"em-a\" type=\"range\" min=\"1\" max=\"8\" step=\"1\" value=\"4\" aria-label=\"The exponent alpha, in quarters\"><span id=\"em-a-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Sobolev embedding theorem.</strong> Let $\\Omega\\subset\\mathbb{R}^n$ be bounded with smooth boundary.\n<ul>\n  <li>If $2k\\gt n$, every function in $H^k(\\Omega)$ is continuous on $\\overline\\Omega$, after a change on a set of measure $0$. If $2(k-m)\\gt n$, it has $m$ continuous derivatives.</li>\n  <li>If $2k\\lt n$, then $H^k(\\Omega)\\subset L^q(\\Omega)$ for $q=\\dfrac{2n}{n-2k}$, and this is the largest possible $q$.</li>\n  <li>If $2k=n$, then $H^k(\\Omega)\\subset L^q(\\Omega)$ for every $q\\lt\\infty$, but there are unbounded functions in $H^k(\\Omega)$.</li>\n</ul></div>\n<p>For derivatives in $L^p$ instead of $L^2$ replace $2k$ by $kp$ and $\\tfrac{2n}{n-2k}$ by $\\tfrac{np}{n-kp}$. Here $1\\lt p\\lt\\infty$.</p>\n<p>Now the plan of the last three sections is complete. Lax–Milgram gives a weak solution. Regularity gives it more weak derivatives. The embedding theorem turns these into ordinary derivatives. So for a smooth $f$ we get an ordinary smooth solution of $-\\Delta u=f$, without any formula for it. More about these spaces is on the page <a href=\"./sobolev-spaces-distributions.html\">Sobolev spaces and distributions</a>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -319,19 +496,11 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-embed"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -340,7 +509,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"outro\">\n<h2>7. Connections</h2>\n\n<p>PDEs are the engine of modern analysis — every advance in regularity, weak solutions, or function spaces has fed back into the rest of mathematics.</p>\n\n<h3>Functional analysis and Sobolev spaces</h3>\n\n<p><a href=\"./functional-analysis.html\">Functional analysis</a> + <a href=\"./sobolev-spaces-distributions.html\">Sobolev spaces</a> supply the weak-solution machinery: Lax–Milgram, Riesz representation, compact embeddings. Galerkin approximation reduces existence to finite-dimensional linear algebra.</p>\n\n<h3>Harmonic functions and elliptic regularity</h3>\n\n<p><a href=\"./harmonic-functions.html\">Harmonic-function theory</a> is the prototype; maximum principles and Harnack inequalities transfer (with technical work) to general elliptic operators in non-divergence form.</p>\n\n<h3>Stochastic calculus and Feynman–Kac</h3>\n\n<p><a href=\"./stochastic-calculus.html\">Stochastic calculus</a> and <a href=\"./probability-theory.html#brownian\" data-auto-inline-link=\"1\" data-concept-id=\"brownian-motion\" data-blurb=\"The continuous-time Gaussian process $(W_t)_{t\\ge 0}$ with independent stationary increments $W_t-W_s\\sim\\mathcal{N}(0,t-s)$ — the scaling limit of random walks and the fundamental stochastic process.\">Brownian motion</a> give probabilistic representations of solutions to parabolic PDEs; conversely, PDE methods analyse SDEs.</p>\n\n<h3>Differential geometry</h3>\n\n<p>Curvature flows (Ricci, mean-curvature), heat-equation methods (Bochner, Bismut), and the analytic side of <a href=\"./riemannian-geometry.html\">Riemannian geometry</a> all run through PDE theory.</p>\n\n<p class=\"small\" style=\"margin-top:2.5rem\">Open frontiers: regularity for nonlinear elliptic / parabolic systems (de Giorgi–Nash–Moser refinements); free-boundary problems; rough paths and stochastic PDEs; geometric analysis program (Cheeger–Colding, Perelman); gradient flows in metric spaces.</p>\n</section>\n"
+          "html": "<section id=\"outro\">\n<h2>10. Where to go next</h2>\n<ul>\n  <li><strong>Harmonic functions.</strong> The page <a href=\"./harmonic-functions.html\">harmonic functions</a> studies the Laplace equation in more detail.</li>\n  <li><strong>Functional analysis.</strong> The theorems behind weak solutions are on the page <a href=\"./functional-analysis.html\">functional analysis</a>.</li>\n  <li><strong>Calculus of variations.</strong> The weak solution of $-\\Delta u=f$ is also the function with the smallest energy $\\tfrac12\\int|\\nabla u|^2-\\int fu$. See <a href=\"./variational-methods.html\">variational methods</a>.</li>\n  <li><strong>Numerical analysis.</strong> Finite elements and finite differences turn a PDE into linear algebra. See <a href=\"./numerical-analysis.html\">numerical analysis</a>.</li>\n  <li><strong>Probability.</strong> The heat kernel is the density of a Brownian motion, up to a change of the time scale. See <a href=\"./stochastic-calculus.html\">stochastic calculus</a>.</li>\n  <li><strong>Nonlinear equations.</strong> The Navier–Stokes equations are on the page <a href=\"./fluid-dynamics.html\">fluid dynamics</a>, and solitons on the page <a href=\"./integrable-systems.html\">integrable systems</a>. For many nonlinear equations it is not known if smooth data always lead to smooth solutions.</li>\n  <li><strong>Geometry.</strong> The <a href=\"./ricci-flow.html\">Ricci flow</a> is a nonlinear relative of the heat equation. It changes the shape of a space.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }
