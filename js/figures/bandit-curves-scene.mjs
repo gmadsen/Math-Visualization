@@ -6,7 +6,7 @@
 // live figure (bandit-curves.mjs) uses the same call. Unit tests:
 // scripts/test-bandit-curves.mjs.
 
-import { aroundPoint, boxAt, placeLabels, plotFrame } from './layout.mjs';
+import { chartScene, range } from './chart-scene.mjs';
 
 /** @typedef {import('./layout.mjs').Pt} Pt */
 /** @typedef {[number, number]} V */
@@ -87,17 +87,17 @@ export const estimate = (p) => ({ value: LOSS / p, square: LOSS ** 2 / p });
 // The modes.
 // ---------------------------------------------------------------------------
 
-/** @typedef {{ x: V, y: V, square: boolean, title: string, every?: { x?: number, y?: number } }} ChartSpec */
+/** @typedef {import('./chart-scene.mjs').ChartSpec} ChartSpec */
 /** @type {Record<Mode, ChartSpec[]>} */
 export const CHARTS = {
   game: [{ x: [0, 1], y: [0, 1], square: true, title: 'p across, chance of a goal up', every: { x: 0.2, y: 0.2 } }],
-  commit: [{ x: [0, 100], y: [0, 140], square: false, title: 'm across, regret up', every: { x: 20, y: 20 } }, { x: [0, 1], y: [0, 140], square: false, title: 'gap across, regret up', every: { x: 0.2, y: 20 } }],
-  race: [{ x: [0, RACE], y: [0, 120], square: false, title: 'pulls across, regret up', every: { x: 500, y: 20 } }],
-  weigh: [{ x: [-1.4, 12], y: [0, 1], square: false, title: 'estimate across, probability up', every: { x: 2, y: 0.5 } }],
+  commit: [{ x: [0, 100], y: [0, 140], title: 'm across, regret up', every: { x: 20, y: 20 } }, { x: [0, 1], y: [0, 140], title: 'gap across, regret up', every: { x: 0.2, y: 20 } }],
+  race: [{ x: [0, RACE], y: [0, 120], title: 'pulls across, regret up', every: { x: 500, y: 20 } }],
+  weigh: [{ x: [-1.4, 12], y: [0, 1], title: 'estimate across, probability up', every: { x: 2, y: 0.5 } }],
 };
 /** The size the build draws each mode at. @param {Mode} mode @returns {[number, number]} */
 export const sizeOf = (mode) => (mode === 'game' ? [440, 440] : mode === 'weigh' ? [760, 240] : [760, 340]);
-/** @typedef {{ id: string, name?: string, chart: number, bare?: boolean }} FigureMark  one with a `name` is the reader's to move; a `bare` one is a name without a point */
+/** @typedef {import('./chart-scene.mjs').FigureMark} FigureMark */
 /** @type {Record<Mode, FigureMark[]>} */
 export const MARKS = {
   game: [{ id: 'left', chart: 0, bare: true }, { id: 'right', chart: 0, bare: true }, { id: 'p', name: 'p', chart: 0 }],
@@ -206,80 +206,47 @@ export const QUESTION = {
 // The picture.
 // ---------------------------------------------------------------------------
 
-export const LABEL_PX = 14, TICK_PX = 12, RADIUS = 6;
-const PAD = { left: 36, right: 20, top: 28, bottom: 24 };
-/** @param {string} text @param {number} px @returns {[number, number]} */
-const estimateSize = (text, px) => [Math.ceil(text.length * px * 0.62), Math.ceil(px * 1.35)];
 const CURVE = 'stroke-width:2.5';
 const RULE_COLORS = { greedy: 'pink', explore: 'orange', ucb: 'blue', thompson: 'green' };
 
 /**
- * The figure in a w×h px frame, in the form js/figures/panels.mjs draws: the
- * charts side by side, or one above the other when the frame is taller than wide.
+ * The figure in a w×h px frame, in the form js/figures/panels.mjs draws.
  * @param {Mode} mode @param {State} s @param {number} w @param {number} h
- * @param {{ measure?: (text: string, px: number) => [number, number] }} [opts]
+ * @param {{ measure?: import('./chart-scene.mjs').Measure }} [opts]
  */
-export function scene(mode, s, w, h, { measure = estimateSize } = {}) {
-  const specs = CHARTS[mode], stacked = specs.length > 1 && h > w, cw = stacked ? w : w / specs.length, ch = stacked ? h / specs.length : h;
-  const charts = specs.map((c, k) => {
-    const x0 = stacked ? 0 : k * cw, y0 = stacked ? k * ch : 0, aw = cw - PAD.left - PAD.right, ah = ch - PAD.top - PAD.bottom;
-    const side = Math.min(aw, ah), pw = c.square ? side : aw, ph = c.square ? side : ah, left = x0 + PAD.left + (aw - pw) / 2, top = y0 + PAD.top;
-    return plotFrame({ w, h, pad: { left, top, right: w - left - pw, bottom: h - top - ph }, x: c.x, y: c.y, tickPx: TICK_PX, measure, every: c.every });
-  });
-  /** @type {import('./panels.mjs').Stroke[]} */
-  const strokes = [];
-  /** @type {{ id: string, text: string, p: Pt, color: string, r?: number, more?: Pt[] }[]} */
-  const all = [];
-  /** @type {Pt[][]} */
-  const lines = charts.flatMap((c) => c.spines);
-  const px = (/** @type {number} */ c, /** @type {V} */ z) => charts[c].px(z[0], z[1]);
-  /** @param {string} id @param {number} c @param {V[]} zs @param {string} css @param {boolean} [clear]  whether labels keep off it */
-  const curve = (id, c, zs, css, clear = true) => {
-    const ps = zs.map((z) => px(c, z));
-    strokes.push({ id, chart: c, css, d: ps.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join('') });
-    if (clear) for (let i = 1; i < ps.length; i++) lines.push([ps[i - 1], ps[i]]);
-  };
-  const range = (/** @type {number} */ n) => Array.from({ length: n + 1 }, (_, i) => i / n);
-
+export function scene(mode, s, w, h, { measure } = {}) {
+  const fig = chartScene(CHARTS[mode], w, h, measure), { curve, mark } = fig;
   if (mode === 'game') {
-    const top = [...new Set([0, 0.4, 1])];
-    curve('worst', 0, top.map((p) => [p, worst(p)]), 'stroke:color-mix(in srgb, var(--yellow) 45%, var(--panel));stroke-width:9', false);
+    curve('worst', 0, [0, 0.4, 1].map((p) => [p, worst(p)]), 'stroke:color-mix(in srgb, var(--yellow) 45%, var(--panel));stroke-width:9', false);
     curve('left', 0, [[0, scored(0, 0)], [1, scored(1, 0)]], `stroke:var(--blue);${CURVE}`);
     curve('right', 0, [[0, scored(0, 1)], [1, scored(1, 1)]], `stroke:var(--pink);${CURVE}`);
-    all.push({ id: 'p', text: 'p', p: px(0, [s.p, worst(s.p)]), color: 'yellow' });
-    all.push({ id: 'left', text: 'kicker left', p: px(0, [0.8, scored(0.8, 0)]), color: 'blue', r: 0 }, { id: 'right', text: 'kicker right', p: px(0, [0.18, scored(0.18, 1)]), color: 'pink', r: 0, more: [px(0, [0.24, scored(0.24, 1)]), px(0, [0.3, scored(0.3, 1)])] });
+    mark('p', 'p', 'yellow', 0, [[s.p, worst(s.p)]]);
+    mark('left', 'kicker left', 'blue', 0, [[0.8, scored(0.8, 0)]], true);
+    mark('right', 'kicker right', 'pink', 0, [0.18, 0.24, 0.3].map((p) => [p, scored(p, 1)]), true);
   } else if (mode === 'commit') {
     const w0 = worstGap(s.m);
     curve('by-m', 0, Array.from({ length: 100 }, (_, i) => /** @type {V} */ ([i + 1, commitRegret(i + 1, s.gap)])), `stroke:var(--green);${CURVE}`);
     curve('by-gap', 1, range(100).map((g) => [g, g === 0 ? 0 : commitRegret(s.m, g)]), `stroke:var(--violet);${CURVE}`);
-    all.push({ id: 'm', text: 'm', p: px(0, [s.m, commitRegret(s.m, s.gap)]), color: 'yellow' });
-    all.push({ id: 'now', text: 'Δ', p: px(1, [s.gap, commitRegret(s.m, s.gap)]), color: 'yellow' }, { id: 'worst', text: 'worst', p: px(1, [w0.gap, w0.regret]), color: 'pink' });
+    mark('m', 'm', 'yellow', 0, [[s.m, commitRegret(s.m, s.gap)]]);
+    mark('now', 'Δ', 'yellow', 1, [[s.gap, commitRegret(s.m, s.gap)]]);
+    mark('worst', 'worst', 'pink', 1, [[w0.gap, w0.regret]]);
   } else if (mode === 'race') {
     for (const r of RULES) {
-      if (!s.shown) { strokes.push({ id: r, chart: 0, css: `stroke:var(--${RULE_COLORS[r]});${CURVE}`, d: '' }); continue; }
-      const ys = race(r, s.gap);
+      const ys = s.shown ? race(r, s.gap) : [];
       curve(r, 0, ys.map((y, i) => [100 * i, y]), `stroke:var(--${RULE_COLORS[r]});${CURVE}`);
-// The name goes where along its curve it is clear of the others, the far end first.
-      all.push({ id: r, text: RULE_NAMES[r], p: px(0, [1700, ys[17]]), color: RULE_COLORS[r], r: 0, more: [15, 13, 11, 9, 7, 5, 18].map((i) => px(0, [100 * i, ys[i]])) });
+      // The name goes where along its curve it is clear of the others, the far end first.
+      if (s.shown) mark(r, RULE_NAMES[r], RULE_COLORS[r], 0, [17, 15, 13, 11, 9, 7, 5, 18].map((i) => [100 * i, ys[i]]), true);
     }
   } else {
     const e = estimate(s.p);
     curve('mean', 0, [[LOSS, 0], [LOSS, 1]], 'stroke:var(--green);stroke-width:2;stroke-dasharray:5 4');
     curve('stem0', 0, [[0, 0], [0, 1 - s.p]], 'stroke:var(--blue);stroke-width:5');
     curve('stem1', 0, [[e.value, 0], [e.value, s.p]], 'stroke:var(--yellow);stroke-width:5');
-    all.push({ id: 'none', text: 'unseen', p: px(0, [0, 1 - s.p]), color: 'blue' }, { id: 'some', text: 'seen', p: px(0, [e.value, s.p]), color: 'yellow' });
-    all.push({ id: 'mean', text: 'mean', p: px(0, [LOSS, 0.93]), color: 'green', r: 0, more: [0.75, 0.6, 0.45, 0.3].map((y) => px(0, [LOSS, y])) });
+    mark('none', 'unseen', 'blue', 0, [[0, 1 - s.p]]);
+    mark('some', 'seen', 'yellow', 0, [[e.value, s.p]]);
+    mark('mean', 'mean', 'green', 0, [0.93, 0.75, 0.6, 0.45, 0.3].map((y) => [LOSS, y]), true);
   }
-
-  const bare = new Set(MARKS[mode].filter((m) => m.bare).map((m) => m.id)), dots = all.filter((a) => !bare.has(a.id)).map(({ id, p, color }) => ({ id, p, color }));
-  const placed = placeLabels({
-    frame: { x: 0, y: 0, w, h }, lines,
-    boxes: [...charts.flatMap((c) => c.tickLabels.map((t) => t.box)), ...dots.map((d) => boxAt(d.p[0], d.p[1], 2 * RADIUS + 2, 2 * RADIUS + 2)), ...charts.map((c) => boxAt(c.plot.x + c.plot.w / 2, c.plot.y - 14, c.plot.w, 22))],
-    labels: all.map((a) => { const [lw, lh] = measure(a.text, LABEL_PX); return { id: a.id, w: lw, h: lh, candidates: [a.p, ...(a.more ?? [])].flatMap((p) => aroundPoint(p, a.r ?? RADIUS, lw, lh)) }; }),
-  });
-  const labels = all.map((a) => ({ id: a.id, text: a.text, color: a.color, ...placed[a.id] }));
-  const captions = charts.map((c, k) => ({ id: `title${k}`, text: specs[k].title, left: c.plot.x, cy: c.plot.y - 14 }));
-  return { w, h, charts, strokes, dots, labels, captions };
+  return fig.finish();
 }
 
 /** The number under a pixel, in the chart the reader's point is in. @param {Mode} mode @param {ReturnType<typeof scene>} sc @param {Pt} at */

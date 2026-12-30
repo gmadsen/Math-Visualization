@@ -8,8 +8,9 @@
 // bandit-curves-scene.mjs.
 
 import { mountAll } from './board.mjs';
+import { TICK_PX } from './chart-scene.mjs';
 import { setReadout, startPanels } from './panels.mjs';
-import { GOALS, MARKS, QUESTION, SLIDER, TICK_PX, describe, moved, opening, readoutTeX, scene, xAt } from './bandit-curves-scene.mjs';
+import { GOALS, MARKS, QUESTION, SLIDER, describe, moved, opening, readoutTeX, scene, xAt } from './bandit-curves-scene.mjs';
 
 /** @typedef {import('./bandit-curves-scene.mjs').Mode} Mode */
 /** @typedef {import('./bandit-curves-scene.mjs').State} State */

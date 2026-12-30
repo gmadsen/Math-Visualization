@@ -6,7 +6,8 @@
 
 import { escapeHtml } from '../_shared/escape.mjs';
 import { figureWidget, staticPanels } from '../_shared/static-figure.mjs';
-import { LABEL_PX, MARKS, RADIUS, SLIDER, TICK_PX, opening, readoutTeX, scene, sizeOf } from '../../js/figures/bandit-curves-scene.mjs';
+import { LABEL_PX, RADIUS, TICK_PX } from '../../js/figures/chart-scene.mjs';
+import { MARKS, SLIDER, opening, readoutTeX, scene, sizeOf } from '../../js/figures/bandit-curves-scene.mjs';
 
 export function renderMarkup(params) {
   const { widgetId: id, mode, title, hint } = params, [w, h] = sizeOf(mode), s = opening(mode), sl = SLIDER[mode];
