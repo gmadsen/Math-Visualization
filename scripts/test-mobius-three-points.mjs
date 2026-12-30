@@ -4,8 +4,9 @@
 
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { plain, tex } from '../js/figures/complex-text.mjs';
 import { boxesOverlap } from '../js/figures/layout.mjs';
-import { EXAMPLES, HALF, HANDLES, START, collision, imageOfD, opening, plain, ratios, readoutTeX, scene, tex, valueAt, verdict } from '../js/figures/mobius-three-points-scene.mjs';
+import { EXAMPLES, HALF, HANDLES, START, collision, imageOfD, opening, ratios, readoutTeX, scene, valueAt, verdict } from '../js/figures/mobius-three-points-scene.mjs';
 import { value } from '../js/figures/projective-line.mjs';
 
 const near = (a, b, tol = 1e-9) => assert.ok(Math.hypot(a[0] - b[0], a[1] - b[1]) < tol, `${a} vs ${b}`);
@@ -64,7 +65,7 @@ test('collisions name the points and recover; near collisions keep the map and s
   assert.match(readoutTeX(s), /^\$A'\$ and \$B'\$ are the same point/);
   const sc = scene(s, 760, 392);
   assert.equal(sc.hasMap, false);
-  assert.equal(sc.charts[1].grid.re, '', 'no grid without a map');
+  assert.equal(sc.strokes.find((x) => x.id === 're1').d, '', 'no grid without a map');
   assert.ok(!sc.dots.some((d) => d.id === 'D2'));
   const close = withAt('free', { B2: [-1.95, 0] });
   assert.equal(collision(close), null);

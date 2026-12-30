@@ -8,7 +8,7 @@ The verdict solves the cross-ratio equation for the fourth point; the picture ap
 
 Checking publishes a `prediction` outcome (`correct` or `wrong`), "Just show me" one with `shown`.
 
-A **figure module** (see [`../README.md`](../README.md) § "Figure modules"): `renderMarkup` writes the widget with its static form; `js/figures/mobius-three-points.mjs` replaces it with the live JSXGraph figure. Both lay out from `scene()` in `js/figures/mobius-three-points-scene.mjs`, on the mathematics in `js/figures/projective-line.mjs`. `renderScript` returns `''`.
+A **figure module** (see [`../README.md`](../README.md) § "Figure modules"): `renderMarkup` writes the widget with its static form; `js/figures/mobius-three-points.mjs` replaces it with the live JSXGraph figure, drawn by `js/figures/panels.mjs`. Both lay out from `scene()` in `js/figures/mobius-three-points-scene.mjs`, on the mathematics in `js/figures/projective-line.mjs`. `renderScript` returns `''`.
 
 ## Params
 

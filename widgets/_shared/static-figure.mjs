@@ -56,6 +56,29 @@ function attrString(attrs = {}) {
   return Object.entries(attrs).map(([k, v]) => ` ${k}="${v}"`).join('');
 }
 
+/**
+ * The static form of a figure made of panels, from the scene its live form
+ * (js/figures/panels.mjs) draws. `marks` say which points are hollow.
+ */
+export function staticPanels({ id, title, desc, w, h, scene, marks, dotR, labelPx, tickPx }) {
+  const clip = (k) => `${id}-static-${k}`;
+  const parts = [`<title>${escapeHtml(title)}</title>`, `<desc>${escapeHtml(desc)}</desc>`];
+  scene.charts.forEach(({ plot: p }, k) => parts.push(`<clipPath id="${clip(k)}"><rect x="${n(p.x)}" y="${n(p.y)}" width="${n(p.w)}" height="${n(p.h)}"/></clipPath>`));
+  for (const s of scene.strokes) if (s.d) parts.push(`<path d="${s.d}" style="fill:none;${s.css}"${s.chart === null ? '' : ` clip-path="url(#${clip(s.chart)})"`}/>`);
+  for (const c of scene.charts) parts.push(svgPlotFrame({ ...c, zero: null }, tickPx));
+  for (const c of scene.captions) {
+    if (!c.text) continue;
+    const x = c.left === undefined ? w - c.right : c.left;
+    parts.push(`<text x="${n(x)}" y="${n(c.cy + 4)}" font-size="13" text-anchor="${c.left === undefined ? 'end' : 'start'}"${c.italic ? ' font-style="italic"' : ''} fill="var(--ink)">${escapeHtml(c.text)}</text>`);
+  }
+  for (const m of marks) {
+    const d = scene.dots.find((x) => x.id === m.id);
+    if (d) parts.push(svgCircle(d.p, dotR, m.hollow ? { fill: 'var(--panel)', stroke: `var(--${d.color})`, 'stroke-width': 2.5 } : { fill: `var(--${d.color})`, stroke: 'var(--panel)', 'stroke-width': 1.5 }));
+  }
+  for (const l of scene.labels) parts.push(svgText(l.cx, l.cy, `<i>${escapeHtml(l.text)}</i>`, labelPx, { fill: accentText(l.color), class: 'halo' }));
+  return `<svg class="mv-static" viewBox="0 0 ${w} ${h}" role="img">${parts.join('')}</svg>`;
+}
+
 /** The zoom buttons of a plot, for its controls row; js/figures/board.mjs trackView() wires them. */
 export function zoomControls() {
   const button = (does, text, label) => `<button type="button" data-zoom="${does}" aria-label="${label}" title="${label}">${text}</button>`;
