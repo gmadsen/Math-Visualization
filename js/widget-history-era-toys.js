@@ -72,7 +72,7 @@
           const x = 18 + groupCol * 36 + (inGroup === 4 ? 18 : inGroup * 6);
           const ln = svgEl('line', {
             x1: x, y1: 16, x2: x + (inGroup === 4 ? -28 : 0), y2: 64,
-            stroke: '#ffd866', 'stroke-width': 2,
+            stroke: 'var(--yellow)', 'stroke-width': 2,
             'stroke-linecap': 'round'
           });
           slate.appendChild(ln);
@@ -110,7 +110,7 @@
         const ox = 30, oy = 180;
         const tri = svgEl('polygon', {
           points: `${ox},${oy} ${ox + a*sx},${oy} ${ox},${oy - b*sx}`,
-          fill: 'rgba(255,216,102,0.18)',
+          fill: 'color-mix(in srgb, var(--yellow) 18%, transparent)',
           stroke: 'var(--yellow)', 'stroke-width': 1.5
         });
         fig.appendChild(tri);
@@ -157,7 +157,7 @@
         if(step >= 3){
           fig.appendChild(svgEl('polygon', {
             points: `${ax},${ay} ${bx},${by} ${cx},${cy}`,
-            fill:'rgba(255,216,102,0.18)', stroke:'var(--yellow)', 'stroke-width':2
+            fill:'color-mix(in srgb, var(--yellow) 18%, transparent)', stroke:'var(--yellow)', 'stroke-width':2
           }));
           pt(cx, cy, 'var(--pink)');
         }
@@ -184,12 +184,12 @@
         const scale = 18, ox = 24, oy = 20;
         fig.innerHTML = '';
         // x² square
-        fig.appendChild(svgEl('rect', { x:ox, y:oy, width:x*scale, height:x*scale, fill:'rgba(125,224,214,0.25)', stroke:'var(--cyan)', 'stroke-width':1.2 }));
+        fig.appendChild(svgEl('rect', { x:ox, y:oy, width:x*scale, height:x*scale, fill:'color-mix(in srgb, var(--cyan) 25%, transparent)', stroke:'var(--cyan)', 'stroke-width':1.2 }));
         // two b/2 strips (split bx)
         fig.appendChild(svgEl('rect', { x:ox + x*scale, y:oy, width:(b/2)*scale, height:x*scale, fill:'rgba(216,166,87,0.30)', stroke:'var(--ancient-stroke,#d8a657)', 'stroke-width':1.2 }));
         fig.appendChild(svgEl('rect', { x:ox, y:oy + x*scale, width:x*scale, height:(b/2)*scale, fill:'rgba(216,166,87,0.30)', stroke:'#d8a657', 'stroke-width':1.2 }));
         // (b/2)² completion (faint dashed)
-        fig.appendChild(svgEl('rect', { x:ox + x*scale, y:oy + x*scale, width:(b/2)*scale, height:(b/2)*scale, fill:'rgba(255,216,102,0.20)', stroke:'var(--yellow)', 'stroke-dasharray':'3 3', 'stroke-width':1.4 }));
+        fig.appendChild(svgEl('rect', { x:ox + x*scale, y:oy + x*scale, width:(b/2)*scale, height:(b/2)*scale, fill:'color-mix(in srgb, var(--yellow) 20%, transparent)', stroke:'var(--yellow)', 'stroke-dasharray':'3 3', 'stroke-width':1.4 }));
         const r = x*x + b*x;
         const completed = (x + b/2)**2;
         const correction = (b/2)**2;
