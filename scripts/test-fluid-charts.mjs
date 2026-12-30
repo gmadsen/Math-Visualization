@@ -80,5 +80,5 @@ test('readouts are short, points land where their pixels say, labels stay in the
     }
     assert.ok(bad <= 0.03 * all, `${mode} at ${w}×${h}: ${bad} of ${all} labels are crowded`);
   }
-  assert.deepEqual(nudged('pair', opening(), 'b', 0, 1).b, [1, 0.1]);
+  assert.deepEqual(nudged('pair', opening(), 'b', 0, 1).b, [2, 1.1]);
 });

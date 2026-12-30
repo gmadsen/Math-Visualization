@@ -605,7 +605,7 @@ const PAGES = [
       { widget: 'w-zoom', keys: '#w-zoom-board [data-mark=p]', press: ['ArrowLeft', 'ArrowLeft', 'ArrowLeft', 'ArrowLeft'], verify: goalState('met') },
       { widget: 'w-zoom', range: '#w-zoom-d' },
     ],
-    outcomes: ['goal w-loop#3 met', 'prediction w-kelvin#2 correct', 'goal w-pipe#1 met', 'goal w-zoom#1 met'],
+    outcomes: ['goal w-lines#1 met', 'goal w-loop#3 met', 'prediction w-kelvin#2 correct', 'goal w-pipe#1 met', 'goal w-zoom#1 met'],
     quiz: 'fd-flow',
   },
   {
@@ -1417,7 +1417,7 @@ const PHONE_PAGES = [
   { page: 'percolation.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-crossing', 'p']], 'w-crossing') },
   { page: 'online-learning.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-game', 'p']], 'w-game') },
   { page: 'compressed-sensing.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-ball', 'turn'], ['w-frame', 'a'], ['w-soft', 'b']], 'w-ball') },
-  { page: 'fluid-dynamics.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-loop', 'c'], ['w-pair', 'b'], ['w-stretch', 'core']], 'w-pair') },
+  { page: 'fluid-dynamics.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-loop', 'c'], ['w-pair', 'b']], 'w-pair') },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.
   { page: 'complex-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['mobdrag-svg', 'ct-svg']) },

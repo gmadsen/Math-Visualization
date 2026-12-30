@@ -64,7 +64,7 @@ export const power = (d, p) => 1 - d / p;
 
 /** @type {Record<Mode, import('./chart-scene.mjs').ChartSpec[]>} */
 export const CHARTS = {
-  lines: [{ x: [0, 8], y: [-2.4, 2.4], title: 'a view of the flow from above', every: { x: 2, y: 1 } }],
+  lines: [{ x: [0, 8], y: [-2.4, 3], title: 'a view of the flow from above', every: { x: 2, y: 1 } }],
   loop: [{ x: [-3, 3], y: [-3, 3], square: true, title: 'three vortices and a loop', every: { x: 1, y: 1 } }],
   pair: [{ x: [-4, 4], y: [-4, 4], square: true, title: 'two vortices and their paths', every: { x: 2, y: 2 } }],
   pipe: [{ x: [-2.2, 2.2], y: [0, 4.4], title: 'distance from the axis across, speed up', every: { x: 1, y: 1 } }],
@@ -92,7 +92,7 @@ export const SLIDER = {
   zoom: { key: 'd', label: 'dimension $d$', min: 2, max: 4, step: 1 },
 };
 /** @returns {State} */
-export const opening = () => ({ T: 4, A: 1, c: [-1.5, -0.6], r: 0.9, b: [1, 0], g: 0.5, R: 1, mu: 1, core: 1, nu: 0.5, p: 5, d: 3 });
+export const opening = () => ({ T: 4, A: 1, c: [-1.5, -0.6], r: 0.9, b: [2, 1], g: 0.5, R: 1, mu: 1, core: 1, nu: 0.5, p: 5, d: 3 });
 const clamp = (/** @type {number} */ v, /** @type {number} */ lo, /** @type {number} */ hi) => Math.min(hi, Math.max(lo, v));
 const tenth = (/** @type {number} */ v, /** @type {number} */ lo, /** @type {number} */ hi) => +clamp(v, lo, hi).toFixed(1) + 0;
 /** The state after the reader took point `id` to z. @param {Mode} mode @param {State} s @param {string} id @param {V} z @returns {State} */
@@ -272,16 +272,18 @@ export function scene(mode, s, w, h, { measure } = {}) {
   const fig = chartScene(CHARTS[mode], w, h, measure), { curve, mark } = fig;
   if (mode === 'lines') {
     const m = s.A * Math.cos(s.T);
-    for (let k = -8; k <= 8; k += 2) curve(`s${k}`, 0, [[0, k - 4 * m], [8, k + 4 * m]].map(([x, y]) => [x, y / 1.7]), 'stroke:color-mix(in srgb, var(--blue) 60%, var(--panel));stroke-width:1.2', false);
+    /** The line through (4, c) with slope m, as far as it is under the key. @param {number} c @param {number} m @returns {V[]} */
+    const below = (c, m) => { const top = 2.4, x = m === 0 ? Infinity : 4 + (top - c) / m, at = (/** @type {number} */ t) => /** @type {V} */ ([t, c + m * (t - 4)]); const from = m < 0 ? Math.max(0, x) : 0, to = m > 0 ? Math.min(8, x) : 8; return m === 0 && c > top ? [] : from < to ? [at(from), at(to)] : []; };
+    for (let k = -10; k <= 10; k += 2) curve(`s${k}`, 0, below(k / 1.7, m), 'stroke:color-mix(in srgb, var(--blue) 60%, var(--panel));stroke-width:1.2', false);
     curve('path', 0, range(80).map((q) => particle(s.A, 0, q * s.T)), `stroke:var(--green);${CURVE};stroke-dasharray:7 4`);
     curve('dye', 0, range(80).map((q) => particle(s.A, (1 - q) * s.T, s.T)), `stroke:var(--pink);${CURVE}`);
     mark('t', 'particle', 'yellow', 0, [particle(s.A, 0, s.T)]);
-    mark('n-stream', 'streamlines', 'blue', 0, [[4.75, 2.05]], 'right');
-    mark('n-dye', 'dye line', 'pink', 0, [[0.45, 2.05]], 'right');
-    mark('n-path', 'path', 'green', 0, [[3, 2.05]], 'right');
-    curve('k-dye', 0, [[0.1, 2.05], [0.45, 2.05]], `stroke:var(--pink);${CURVE}`, false);
-    curve('k-path', 0, [[2.6, 2.05], [3, 2.05]], `stroke:var(--green);${CURVE};stroke-dasharray:7 4`, false);
-    curve('k-stream', 0, [[4.35, 2.05], [4.75, 2.05]], 'stroke:color-mix(in srgb, var(--blue) 60%, var(--panel));stroke-width:1.2', false);
+    mark('n-stream', 'streamlines', 'blue', 0, [[4.75, 2.72]], 'right');
+    mark('n-dye', 'dye line', 'pink', 0, [[0.45, 2.72]], 'right');
+    mark('n-path', 'path', 'green', 0, [[3, 2.72]], 'right');
+    curve('k-dye', 0, [[0.1, 2.72], [0.45, 2.72]], `stroke:var(--pink);${CURVE}`, false);
+    curve('k-path', 0, [[2.6, 2.72], [3, 2.72]], `stroke:var(--green);${CURVE};stroke-dasharray:7 4`, false);
+    curve('k-stream', 0, [[4.35, 2.72], [4.75, 2.72]], 'stroke:color-mix(in srgb, var(--blue) 60%, var(--panel));stroke-width:1.2', false);
   } else if (mode === 'loop') {
     curve('loop', 0, circle(s.c, s.r), `stroke:var(--yellow);${CURVE}`);
     for (const v of VORTICES) mark(v.id, `${v.g > 0 ? '+' : '\u2212'}${Math.abs(v.g)}`, v.g > 0 ? 'blue' : 'pink', 0, [v.at]);
@@ -293,7 +295,7 @@ export function scene(mode, s, w, h, { measure } = {}) {
     curve('way-a', 0, way(FIRST, va), 'stroke:var(--blue);stroke-width:1.5;stroke-dasharray:5 4');
     curve('way-b', 0, way(s.b, vb), 'stroke:var(--yellow);stroke-width:1.5;stroke-dasharray:5 4');
     const arrow = (/** @type {string} */ id, /** @type {V} */ at, /** @type {V} */ v, /** @type {string} */ color) => {
-      const n = Math.hypot(...v), len = Math.min(2, 8 * n), u = /** @type {V} */ ([v[0] / n, v[1] / n]), tip = /** @type {V} */ ([at[0] + len * u[0], at[1] + len * u[1]]), k = Math.min(0.25, len / 2);
+      const n = Math.hypot(...v), len = Math.min(2, 14 * n), u = /** @type {V} */ ([v[0] / n, v[1] / n]), tip = /** @type {V} */ ([at[0] + len * u[0], at[1] + len * u[1]]), k = Math.min(0.25, len / 2);
       curve(id, 0, n === 0 ? [] : [at, tip, [tip[0] - k * (u[0] - 0.6 * u[1]), tip[1] - k * (u[1] + 0.6 * u[0])], tip, [tip[0] - k * (u[0] + 0.6 * u[1]), tip[1] - k * (u[1] - 0.6 * u[0])]], `stroke:var(--${color});stroke-width:3`);
     };
     arrow('go-a', FIRST, va, 'blue'); arrow('go-b', s.b, vb, 'yellow');
@@ -301,7 +303,7 @@ export function scene(mode, s, w, h, { measure } = {}) {
     mark('a', 'vortex 1', 'blue', 0, [FIRST]);
     mark('b', 'vortex 2', 'yellow', 0, [s.b]);
   } else if (mode === 'pipe') {
-    for (const x of [-s.R, s.R]) curve(x < 0 ? 'wall-l' : 'wall-r', 0, [[x, 0], [x, 4.4]], 'stroke:var(--mute);stroke-width:4', false);
+    for (const x of [-s.R, s.R]) curve(x < 0 ? 'wall-l' : 'wall-r', 0, [[x, 0], [x, 4.4]], 'stroke:var(--mute);stroke-width:4');
     curve('start', 0, range(60).map((q) => { const x = 2 * q - 1; return [x, speed(START, x)]; }), `${THIN};stroke-dasharray:4 4`, false);
     for (let i = -4; i <= 4; i++) { const x = (i * s.R) / 5; curve(`a${i}`, 0, [[x, 0], [x, speed(s, x)]], 'stroke:color-mix(in srgb, var(--blue) 60%, var(--panel));stroke-width:1.5', false); }
     curve('now', 0, range(60).map((q) => { const x = (2 * q - 1) * s.R; return [x, speed(s, x)]; }), `stroke:var(--blue);${CURVE}`);
