@@ -153,7 +153,7 @@ const PAGES = [
     page: 'sheaf-cohomology.html',
     interact: [
       { widget: 'w-branches', keys: '#w-branches-board [data-key="h1"]', press: ['ArrowDown'], verify: goalState('open') },
-      { widget: 'w-cochain', click: '#co-g [data-v="full"]' },
+      { widget: 'w-cochain', click: '#co-g [data-v="hole"]' },
       { widget: 'w-cech-p1', range: '#la-d' },
       { widget: 'w-pic', click: '#w-pic-board [data-key="e1"]', verify: goalState('met') },
       { widget: 'w-sheaf-cohomology-acyclic', range: '#pr-a' },
