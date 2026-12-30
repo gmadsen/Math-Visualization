@@ -14,7 +14,7 @@
             "$\\langle T,\\phi\\rangle = \\int_0^1 \\phi(x)\\,dx$"
           ],
           "answer": 2,
-          "explain": "An infinite sum of derivatives at a point is not a continuous functional on $\\mathcal{D}$: convergence in $\\mathcal{D}$ controls finitely many derivatives uniformly, but bounding $\\sum_k \\phi^{(k)}(0)$ would require all derivatives at once. The first three are $\\delta_0$, $-\\delta_0'$, and a regular distribution from $L^1$, all bona fide elements of $\\mathcal{D}'$."
+          "explain": "An infinite sum of derivatives at a point is not a continuous functional on $\\mathcal{D}$: convergence in $\\mathcal{D}$ controls finitely many derivatives uniformly, but bounding $\\sum_k \\phi^{(k)}(0)$ would require all derivatives at once. The other three are $\\delta_0$, $-\\delta_0'$, and a regular distribution from $L^1$, all bona fide elements of $\\mathcal{D}'$."
         },
         {
           "type": "numeric",
@@ -98,7 +98,7 @@
             "$(u,v) = \\int u\\bar v - \\int \\nabla u\\cdot\\overline{\\nabla v}$"
           ],
           "answer": 2,
-          "explain": "$H^1=W^{1,2}$ collects all $|\\alpha|\\le 1$ derivatives in $L^2$; the natural Hilbert inner product is the sum of the $L^2$ inner products of $u$ and of $\\nabla u$ (option 2). Option 1, the pure-gradient form, is only an inner product on $H^1_0$ via Poincaré, not on $H^1$ itself — without Poincaré, the constants form a non-trivial kernel."
+          "explain": "$H^1=W^{1,2}$ collects all $|\\alpha|\\le 1$ derivatives in $L^2$; the natural Hilbert inner product is the sum of the $L^2$ inner products of $u$ and of $\\nabla u$. The pure-gradient form is only an inner product on $H^1_0$ via Poincaré, not on $H^1$ itself — without Poincaré, the constants form a non-trivial kernel."
         },
         {
           "type": "mcq",
@@ -110,7 +110,7 @@
             "It is a coincidence that holds only in dimension $1$"
           ],
           "answer": 0,
-          "hint": "Plancherel turns $\\partial^\\alpha$ into multiplication by $(i\\xi)^\\alpha$; summing $|\\xi^\\alpha|^2$ over all $|\\alpha|\\le k$ yields a polynomial bounded above and below by constants times…",
+          "hint": "The Fourier transform turns $\\partial^\\alpha$ into multiplication by $(i\\xi)^\\alpha$. On which $L^p$ is the transform an isometry, so that norms can be compared on the Fourier side?",
           "explain": "Plancherel turns $\\partial^\\alpha$ into multiplication by $(i\\xi)^\\alpha$; summing $|\\xi^\\alpha|^2$ over all $|\\alpha|\\le k$ yields a polynomial bounded above and below by constants times $(1+|\\xi|^2)^k$, so the two norms are equivalent. The Fourier transform fails to be bounded on $L^p$ for $p\\ne 2$, and $\\hat u$ need not be smooth."
         }
       ]

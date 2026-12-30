@@ -124,7 +124,7 @@ export const FIGURES = {
         a.show(); d.show(); fig.clear(); Q.frame([0.5, 1, 1.5], [0, 1, 2, 3, 4, 5, 6]); under(Q, 0, [0, 0.5, 1, 1.5]);
         const l = Math.max(0, A() - D()), r = Math.min(1.6, A() + D()), y = 1 / A(); area(Q, 0, 1.6, y - E, Math.min(7, y + E), wash('blue')); area(Q, l, r, 0, 7, wash('yellow'));
         const run = (/** @type {number} */ x0, /** @type {number} */ x1, /** @type {any} */ s) => { if (x1 > x0) Q.line(grid(x0, x1, 80).map((x) => [x, 1 / x]), s); };
-        run(1 / 7, 1.6, { stroke: 'var(--mute)', 'stroke-width': 2 }); run(Math.max(l, 1 / 7), r, GREEN); run(Math.max(l, 1 / 7), Math.min(r, 1 / (y + E)), { stroke: 'var(--pink)', 'stroke-width': 4 }); Q.dot([A(), y], 7, 'var(--yellow)');
+        run(1 / 7, 1.6, { stroke: 'var(--mute)', 'stroke-width': 2 }); run(Math.max(l, 1 / 7), r, GREEN); run(Math.max(l, 1 / 7), Math.min(r, 1 / (y + E)), PINK); run(Math.max(l, 1 / (y - E)), r, PINK); Q.dot([A(), y], 7, 'var(--yellow)');
         const w = lines(fig); w(48, 'f(x) = 1/x', BOLD); w(84, 'blue: within ε = 0.5 of f(a)', ink('blue')); w(108, 'yellow: within δ of a', ink('yellow')); w(150, good() ? 'δ works at this a' : 'δ does not work at this a', bold(good() ? 'green' : 'pink')); if (!good()) w(174, 'pink: outside the blue band', ink('pink'));
       }
       const setup = (/** @type {number} */ x, /** @type {number} */ y) => () => { a.v = x; d.v = y; };
@@ -356,9 +356,9 @@ export const FIGURES = {
       fig.press('ns-b', (/** @type {string} */ v) => { if (v === 'again') path = []; else if (path.length < 5) path = [...path, +v]; change(); });
       const name = (/** @type {number[]} */ [p, q]) => (q === 1 ? String(p) : p + '/' + q);
       function draw() {
-        fig.clear(); Q.frame([], []); for (const [p, q] of LISTED.slice(0, 9)) { Q.line([[p / q, 0], [p / q, 6]], { stroke: 'var(--pink)', 'stroke-width': 1.2, 'stroke-dasharray': '3 4' }); Q.text([p / q, 0], name([p, q]), { fill: 'var(--pink)', 'font-size': 13 }, 0, 17); }
+        fig.clear(); Q.frame([], []); for (const [p, q] of LISTED.slice(0, 9)) { const row = LISTED.slice(0, 9).filter(([m, n]) => m / n < p / q).length % 2; Q.line([[p / q, 0], [p / q, 6]], { stroke: 'var(--pink)', 'stroke-width': 1.2, 'stroke-dasharray': '3 4' }); Q.text([p / q, 0], name([p, q]), { fill: 'var(--pink)', 'font-size': 13 }, 0, 17 + 17 * row); }
         chain().forEach(([a, b], i) => { Q.line([[a, 5.4 - i], [b, 5.4 - i]], { stroke: i === path.length ? 'var(--yellow)' : 'var(--blue)', 'stroke-width': 5 }); if ((b - a) < 0.02) Q.dot([(a + b) / 2, 5.4 - i], 4, i === path.length ? 'var(--yellow)' : 'var(--blue)'); });
-        const [a, b] = now(), l = left(9); fig.write(290, 186, `yellow: [${num(a, 4)}, ${num(b, 4)}]`, { 'font-weight': 700 }); fig.write(290, 212, l.length > 5 ? l.length + ' of these fractions are in it' : l.length ? 'fractions in it: ' + l.map(name).join(', ') : 'none of these fractions is in it', { fill: l.length ? 'var(--pink)' : 'var(--green)' });
+        const [a, b] = now(), l = left(9); fig.write(290, 194, `yellow: [${num(a, 4)}, ${num(b, 4)}]`, { 'font-weight': 700 }); fig.write(290, 220, l.length > 5 ? l.length + ' of these fractions are in it' : l.length ? 'fractions in it: ' + l.map(name).join(', ') : 'none of these fractions is in it', { fill: l.length ? 'var(--pink)' : 'var(--green)' });
       }
       const setup = () => { path = []; };
       const goals = fig.goals({

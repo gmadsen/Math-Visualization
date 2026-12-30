@@ -33,7 +33,7 @@
             "$\\forall x\\,(x < x)$"
           ],
           "answer": 2,
-          "explain": "Choice 3 says 'there is a minimum'; the element $1$ witnesses it (no $y<1$). Choice 1 fails at $x=3$ (no upper element). Choice 2 says $<$ is symmetric, false. Choice 4 says $<$ is reflexive, false."
+          "explain": "The sentence $\\exists x\\,\\forall y\\,(\\neg (y < x))$ says 'there is a minimum'; the element $1$ witnesses it (no $y<1$). The sentence $\\forall x\\,\\exists y\\,(x < y)$ fails at $x=3$ (no upper element). The sentence with $x < y \\to y < x$ says $<$ is symmetric, false, and $\\forall x\\,(x < x)$ says $<$ is reflexive, false."
         }
       ]
     },
@@ -50,7 +50,7 @@
             "Every formula true in $\\mathfrak{A}$ has a witness in $\\mathfrak{B}$."
           ],
           "answer": 1,
-          "explain": "By definition, $\\mathfrak{A}\\equiv\\mathfrak{B}$ iff $\\mathrm{Th}(\\mathfrak{A}) = \\mathrm{Th}(\\mathfrak{B})$ — the same first-order sentences are true in both. Choice 1 is isomorphism (strictly stronger). Cardinality is invisible to first-order logic."
+          "explain": "By definition, $\\mathfrak{A}\\equiv\\mathfrak{B}$ iff $\\mathrm{Th}(\\mathfrak{A}) = \\mathrm{Th}(\\mathfrak{B})$ — the same first-order sentences are true in both. A bijection preserving every relation and operation is an isomorphism (strictly stronger). Cardinality is invisible to first-order logic."
         },
         {
           "type": "mcq",
@@ -65,12 +65,17 @@
           "explain": "$(\\mathbb{Q},<)$ and $(\\mathbb{R},<)$ are both dense linear orders without endpoints, and DLO is a complete theory — so they are elementarily equivalent. $\\mathbb{N}$ has a minimum (false in $\\mathbb{Z}$), $\\mathbb{Z}$ is discrete (every element has an immediate successor; false in $\\mathbb{Q}$), and finite structures of different sizes can always be separated by a sentence counting elements."
         },
         {
-          "type": "numeric",
-          "q": "How many distinct first-order theories (= equivalence classes under $\\equiv$) are there among finite linear orders in the language $\\{<\\}$? (Hint: a finite linear order is determined up to isomorphism by its size, and isomorphic structures are elementarily equivalent.)",
-          "answer": 0,
-          "tol": 0,
-          "explain": "Trick question — there are infinitely many. For each $n\\ge 1$ the sentence 'there are exactly $n$ elements' picks out a unique equivalence class, and these classes are all distinct. Enter $0$ to mean the count is unbounded. (Strictly: countably infinitely many.)",
-          "tol_note": "Author note: this question is designed to be flagged as 'unbounded' — answer 0 is the convention here."
+          "type": "mcq",
+          "q": "Take all nonempty finite linear orders in the language $\\{<\\}$. How many classes do they form under elementary equivalence $\\equiv$?",
+          "choices": [
+            "One",
+            "Two: one for even sizes and one for odd sizes",
+            "Countably infinitely many",
+            "Uncountably many"
+          ],
+          "answer": 2,
+          "explain": "For each $n\\ge 1$ a first-order sentence says 'there are exactly $n$ elements', so orders of different sizes are not elementarily equivalent. Orders of the same finite size are isomorphic, hence elementarily equivalent. So there is one class for each $n\\ge 1$: countably infinitely many.",
+          "hint": "Can a first-order sentence tell a linear order with $3$ elements from one with $4$?"
         }
       ]
     },

@@ -166,7 +166,7 @@
             "title": "Round a small square",
             "hint": "choose a form, drag the corner $p$, and change the side $h$",
             "figure": "square",
-            "controls": "<div class=\"row\" id=\"sq-f\" role=\"group\" aria-label=\"The form\"><span class=\"small\">$\\omega=$</span><button type=\"button\" data-v=\"half\">$\\tfrac12x^2\\,dy$</button><button type=\"button\" data-v=\"exact\">$y\\,dx+x\\,dy$</button></div><div class=\"row\"><label for=\"sq-h\">$h$</label><input id=\"sq-h\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"1\" aria-label=\"The side h: 2, 1, a half, a quarter, an eighth\"><span id=\"sq-h-v\" class=\"small\"></span></div>"
+            "controls": "<div class=\"row\" id=\"sq-f\" role=\"group\" aria-label=\"The form\"><span class=\"small\">$\\omega=$</span><button type=\"button\" data-v=\"half\">$\\tfrac12x^2\\,dy$</button><button type=\"button\" data-v=\"exact\">$y\\,dx+x\\,dy$</button></div><div class=\"row\"><label for=\"sq-h\">$h$</label><input id=\"sq-h\" type=\"range\" min=\"1\" max=\"4\" step=\"1\" value=\"1\" aria-label=\"The side h: 1, a half, a quarter, an eighth\"><span id=\"sq-h-v\" class=\"small\"></span></div>"
           }
         },
         {
@@ -408,15 +408,6 @@
           "html": "\n"
         },
         {
-          "type": "quiz",
-          "concept": "stokes-derham",
-          "html": "<div class=\"quiz\" data-concept=\"stokes-derham\"></div>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
           "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./algebraic-de-rham-cohomology.html#de-rham-curves\">Algebraic de Rham cohomology</a> · De Rham cohomology of a curve</div>\n    <div><a href=\"./characteristic-classes.html#chern-weil\">Characteristic classes</a> · Chern–Weil theory</div>\n    <div><a href=\"./characteristic-classes.html#signature\">Characteristic classes</a> · Hirzebruch signature theorem</div>\n    <div><a href=\"./cohomology-and-duality.html#de-rham\">Cohomology and duality</a> · De Rham cohomology and the de Rham theorem</div>\n    <div><a href=\"./etale-cohomology.html#comparison\">Étale cohomology</a> · Comparison theorems: étale vs. singular, de Rham, crystalline</div>\n    <div><a href=\"./fluid-dynamics.html#vorticity\">Fluid Dynamics</a> · Vorticity and circulation</div>\n    <div class=\"more\">… and 2 more.</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
@@ -459,6 +450,15 @@
         {
           "type": "raw",
           "html": "<p>Two closed forms that differ by an exact form have the same integrals round all closed paths. So we count closed forms only up to exact forms. The <strong>de Rham cohomology</strong> of $M$ is the vector space</p>\n<p style=\"text-align:center\">$H^k_{\\mathrm{dR}}(M)=\\frac{\\{\\text{closed }k\\text{-forms on }M\\}}{\\{\\text{exact }k\\text{-forms on }M\\}}.$</p>\n<p>For $k=0$ only the form $0$ counts as exact.</p>\n<p>For the plane without two points, $H^1_{\\mathrm{dR}}$ has dimension $2$, and $a$ and $b$ are coordinates on it. The degree $0$ is simple. A function with $df=0$ is constant on each connected component, so the dimension of $H^0_{\\mathrm{dR}}(M)$ is the number of components.</p>\n<table class=\"plain\">\n<thead><tr><th>dimension of</th><th>$H^0_{\\mathrm{dR}}$</th><th>$H^1_{\\mathrm{dR}}$</th><th>$H^2_{\\mathrm{dR}}$</th></tr></thead>\n<tbody>\n<tr><td>$\\mathbb R^n$</td><td>$1$</td><td>$0$</td><td>$0$</td></tr>\n<tr><td>circle $S^1$</td><td>$1$</td><td>$1$</td><td>$0$</td></tr>\n<tr><td>plane without a point</td><td>$1$</td><td>$1$</td><td>$0$</td></tr>\n<tr><td>sphere $S^2$</td><td>$1$</td><td>$0$</td><td>$1$</td></tr>\n<tr><td>$\\mathbb R^3$ without a point</td><td>$1$</td><td>$0$</td><td>$1$</td></tr>\n<tr><td>torus $T^2$</td><td>$1$</td><td>$2$</td><td>$1$</td></tr>\n</tbody>\n</table>\n<p>Why is the area form of the sphere not exact? If it were $d\\eta$, then by Stokes its integral over the sphere would be $0$, because the sphere has no boundary. But the integral is the area.</p>\n<div class=\"ok\"><strong>Theorem of de Rham.</strong> For every smooth manifold, integration over chains gives an isomorphism $H^k_{\\mathrm{dR}}(M)\\cong H^k(M;\\mathbb R)$ with singular cohomology.</div>\n<p>So forms, which we made with derivatives, give the same numbers as topology. Two manifolds with different de Rham cohomology are not homeomorphic.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "stokes-derham",
+          "html": "<div class=\"quiz\" data-concept=\"stokes-derham\"></div>"
         },
         {
           "type": "raw",

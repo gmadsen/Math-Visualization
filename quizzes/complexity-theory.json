@@ -173,7 +173,7 @@
             "Every nondeterministic TM has a deterministic equivalent in linear space."
           ],
           "answer": 0,
-          "hint": "Savitch (1970) shows nondeterminism only costs a square in space: simulate by recursive mid-point search through the configuration graph (depth $\\log\\,$\\#configs $= O(f)$, each level uses $O(f)$…",
+          "hint": "To decide whether one configuration reaches another, guess a midpoint and recurse, reusing the space. How deep is the recursion, and how much space does each level use?",
           "explain": "Savitch (1970) shows nondeterminism only costs a square in space: simulate by recursive mid-point search through the configuration graph (depth $\\log\\,$\\#configs $= O(f)$, each level uses $O(f)$ space). The corollary $\\mathsf{PSPACE}=\\mathsf{NPSPACE}$ is the space analogue of the open $\\mathsf{P}$ vs $\\mathsf{NP}$ question."
         },
         {
@@ -186,7 +186,7 @@
             "$\\mathsf{NP}\\subseteq\\mathsf{P}$."
           ],
           "answer": 0,
-          "hint": "All these inclusions are proved (the first by simulation: a $f(n)$-space machine has at most $2^{O(f(n))}$ configurations, hence runs in exponential time; conversely a $T(n)$-time machine uses at…",
+          "hint": "How many configurations does an $f(n)$-space machine have? How many cells can a $T(n)$-time machine visit? Then ask which strict inclusions the hierarchy theorems prove.",
           "explain": "All these inclusions are proved (the first by simulation: a $f(n)$-space machine has at most $2^{O(f(n))}$ configurations, hence runs in exponential time; conversely a $T(n)$-time machine uses at most $T(n)$ space). Whether any of them are strict is open except for $\\mathsf{L}\\subsetneq\\mathsf{PSPACE}$ and $\\mathsf{P}\\subsetneq\\mathsf{EXP}$ (hierarchy theorems)."
         },
         {

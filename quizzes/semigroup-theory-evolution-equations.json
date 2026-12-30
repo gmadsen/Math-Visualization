@@ -15,7 +15,7 @@
           ],
           "answer": 3,
           "hint": "Three of these are the explicit C₀ axioms; one is a continuity statement set in a different topology on $B(X)$ from the one the strong-continuity axiom uses. Sort the four by which topology each statement lives in.",
-          "explain": "The C₀ axiom is STRONG continuity (pointwise in $x$), not norm continuity. Norm continuity is far stronger and forces the generator $A$ to be bounded — it would exclude $A=\\Delta$, $A=d/dx$, and essentially every PDE-relevant generator. The three correct axioms are (0,1,2); (3) is a different (much smaller) class called uniformly continuous semigroups."
+          "explain": "The C₀ axiom is STRONG continuity (pointwise in $x$), not norm continuity. Norm continuity is far stronger and forces the generator $A$ to be bounded — it would exclude $A=\\Delta$, $A=d/dx$, and essentially every PDE-relevant generator. The three correct axioms are the identity at $t=0$, the semigroup law and strong continuity; norm continuity gives a different (much smaller) class called uniformly continuous semigroups."
         },
         {
           "type": "numeric",
@@ -47,7 +47,7 @@
             1
           ],
           "hint": "Pick one concrete test function (say a Schwartz Gaussian) and ask, for each operator on the left, what each right-hand structural property would predict about its image — preservation of one norm, smoothing, reversibility, or norm-continuity in $t$.",
-          "explain": "(0)→2: heat is a parabolic contraction, irreversible. (1)→3: Schrödinger preserves $L^2$ exactly (Plancherel + unitary multiplier), defined for all $t$. (2)→0: wave conserves energy ($\\frac{1}{2}\\|\\nabla u\\|^2+\\frac{1}{2}\\|u_t\\|^2$), reversible. (3)→1: bounded $A$ ⇒ $e^{tA}$ converges in operator norm, giving uniform continuity. Differentiating these four families is exactly the classification project of semigroup theory."
+          "explain": "Heat is a parabolic contraction, irreversible. Schrödinger preserves $L^2$ exactly (Plancherel + unitary multiplier), defined for all $t$. Wave conserves energy ($\\frac{1}{2}\\|\\nabla u\\|^2+\\frac{1}{2}\\|u_t\\|^2$), reversible. Bounded $A$ ⇒ $e^{tA}$ converges in operator norm, giving uniform continuity. Differentiating these four families is exactly the classification project of semigroup theory."
         }
       ]
     },
@@ -65,7 +65,7 @@
           ],
           "answer": 1,
           "hint": "Try $A=d/dx$ on $L^2$ and a non-Sobolev test datum: does the difference quotient converge in $X$? Then use the closed-graph theorem to rule out one of the four options that would force $A$ bounded.",
-          "explain": "$D(A)$ is dense in $X$ (the time-averaged orbit $\\frac{1}{t}\\int_0^t T(s)x\\,ds$ approximates $x$ and lies in $D(A)$), but it is generally a proper subspace because $A$ is unbounded. $A$ is closed but not bounded on $D(A)$. (0) fails when $A$ is unbounded, e.g. $A=d/dx$ has $D(A)=W^{1,2}\\subsetneq L^2$. (2) fails — even for bounded $X$, $D(A)$ is dense. (3) closure of $D(A)$ would force $A$ bounded by closed-graph."
+          "explain": "$D(A)$ is dense in $X$ (the time-averaged orbit $\\frac{1}{t}\\int_0^t T(s)x\\,ds$ approximates $x$ and lies in $D(A)$), but it is generally a proper subspace because $A$ is unbounded. $A$ is closed but not bounded on $D(A)$. $D(A)=X$ fails when $A$ is unbounded, e.g. $A=d/dx$ has $D(A)=W^{1,2}\\subsetneq L^2$. A finite-dimensional $D(A)$ fails, because $D(A)$ is dense. Closure of $D(A)$ would force $A$ bounded by closed-graph."
         },
         {
           "type": "multi-select",
@@ -82,7 +82,7 @@
             3
           ],
           "hint": "Mild solutions exist for any initial datum but classical (differentiable) solutions need more regularity. Which option conflates the two regimes?",
-          "explain": "(0,1,3) are the textbook content. (2) is false: orbits starting outside $D(A)$ are continuous but generally not differentiable. The whole point of $D(A)$ is to record exactly the initial data for which the equation $u'=Au$ holds in the strong sense. Mild solutions $u(t)=T(t)u_0$ exist for any $u_0\\in X$, but classical solutions need $u_0\\in D(A)$."
+          "explain": "The statements about $x\\in D(A)$ are the textbook content. The equation does not hold for every $x\\in X$: orbits starting outside $D(A)$ are continuous but generally not differentiable. The whole point of $D(A)$ is to record exactly the initial data for which the equation $u'=Au$ holds in the strong sense. Mild solutions $u(t)=T(t)u_0$ exist for any $u_0\\in X$, but classical solutions need $u_0\\in D(A)$."
         },
         {
           "type": "matching",
@@ -106,7 +106,7 @@
             1
           ],
           "hint": "For each operator on the left, ask: what regularity must $f$ have so that the natural symbolic action of $A$ on $f$ produces something back in the same space?",
-          "explain": "(0)→2: Δ has its natural Sobolev domain $H^2$. (1)→3: derivative on $L^p$ has domain $W^{1,p}$. (2)→0: multiplication by a bounded function is itself a bounded operator with $D(A)=L^2$. (3)→1: bounded $A$ means $D(A)=X$ trivially. The pattern: $D(A)$ is the natural Sobolev/regularity space the differential operator $A$ requires to land back in $X$."
+          "explain": "Δ has its natural Sobolev domain $H^2$. Derivative on $L^p$ has domain $W^{1,p}$. Multiplication by a bounded function is itself a bounded operator with $D(A)=L^2$. Bounded $A$ means $D(A)=X$ trivially. The pattern: $D(A)$ is the natural Sobolev/regularity space the differential operator $A$ requires to land back in $X$."
         }
       ]
     },
@@ -123,8 +123,8 @@
             "$A$ has compact resolvent."
           ],
           "answer": 1,
-          "hint": "Hille–Yosida sits between two extremes: bounded $A$ (option 0, far too restrictive) and self-adjointness with negative spectrum (option 2, sufficient but not necessary). The actual hypothesis is a single estimate that the closed-graph theorem can verify directly from $A$.",
-          "explain": "The resolvent estimate $\\|(\\lambda-A)^{-1}\\|\\le 1/\\lambda$ for every $\\lambda>0$ is the analytic content of Hille–Yosida in the contraction case. In the scalar case $A=a\\in\\mathbb{R}$, the bound says $1/(\\lambda-a)\\le 1/\\lambda$ for $\\lambda>0$, i.e. $a\\le 0$ — exactly when $e^{ta}\\le 1$. (0) excludes Δ. (2) self-adjointness is sufficient when spectrum is in $(-\\infty,0]$ but not necessary (translation isn't self-adjoint yet generates a contraction group). (3) compact resolvent is unrelated to contraction."
+          "hint": "Hille–Yosida sits between two extremes: bounded $A$ (far too restrictive) and self-adjointness with negative spectrum (sufficient but not necessary). The actual hypothesis is a single estimate that the closed-graph theorem can verify directly from $A$.",
+          "explain": "The resolvent estimate $\\|(\\lambda-A)^{-1}\\|\\le 1/\\lambda$ for every $\\lambda>0$ is the analytic content of Hille–Yosida in the contraction case. In the scalar case $A=a\\in\\mathbb{R}$, the bound says $1/(\\lambda-a)\\le 1/\\lambda$ for $\\lambda>0$, i.e. $a\\le 0$ — exactly when $e^{ta}\\le 1$. Asking for a bounded $A$ excludes Δ. Self-adjointness is sufficient when spectrum is in $(-\\infty,0]$ but not necessary (translation isn't self-adjoint yet generates a contraction group). Compact resolvent is unrelated to contraction."
         },
         {
           "type": "ordering",
@@ -144,7 +144,7 @@
             0
           ],
           "hint": "Each step has a precondition that must already be true. Pick any two steps and ask: which one assumes the other has already happened? E.g. defining $T_n=e^{tA_n}$ presumes $A_n$ is already constructed and bounded.",
-          "explain": "(1) Resolvent bound: this is the input from Hille–Yosida hypothesis. (2) Form $A_n$: bounded by construction once the resolvent is bounded. (3) Strong convergence $A_n\\to A$ on $D(A)$: justifies treating $A_n$ as an approximation. (4) Define $T_n=e^{tA_n}$: only legal because $A_n$ is bounded (series converges in operator norm). (0) Take the strong limit: gives $T(t)$. Skipping (1) leaves $A_n$ undefined; skipping (3) leaves the approximation unjustified; etc."
+          "explain": "(1) Resolvent bound: this is the input from Hille–Yosida hypothesis. (2) Form $A_n$: bounded by construction once the resolvent is bounded. (3) Strong convergence $A_n\\to A$ on $D(A)$: justifies treating $A_n$ as an approximation. (4) Define $T_n=e^{tA_n}$: only legal because $A_n$ is bounded (series converges in operator norm). (5) Take the strong limit: gives $T(t)$. Skipping (1) leaves $A_n$ undefined; skipping (3) leaves the approximation unjustified; etc."
         },
         {
           "type": "spot-the-error",
@@ -157,7 +157,7 @@
           ],
           "answer": 3,
           "hint": "Restate Hille–Yosida from memory before re-reading the proof. The estimate carries a quantifier on $\\lambda$; check that the proof uses that exact quantifier and not a relaxed one.",
-          "explain": "Step 3 is wrong (and the test the proof claims to perform is the wrong test). Hille–Yosida demands $\\|(\\lambda-A)^{-1}\\|\\le 1/\\lambda$ for EVERY $\\lambda>0$, not just for $\\lambda$ large. At $\\lambda=2$, $1/|\\lambda-1|=1$ but the required bound is $1/\\lambda=0.5$ — the estimate fails. And indeed $A=I$ generates $e^{tI}=e^t I$, with $\\|e^{tI}\\|=e^t>1$, so it is NOT a contraction semigroup. The error is taking 'eventually small' as a substitute for 'pointwise bounded by $1/\\lambda$'."
+          "explain": "Step 4 is wrong (and the test the proof claims to perform is the wrong test). Hille–Yosida demands $\\|(\\lambda-A)^{-1}\\|\\le 1/\\lambda$ for EVERY $\\lambda>0$, not just for $\\lambda$ large. At $\\lambda=2$, $1/|\\lambda-1|=1$ but the required bound is $1/\\lambda=0.5$ — the estimate fails. And indeed $A=I$ generates $e^{tI}=e^t I$, with $\\|e^{tI}\\|=e^t>1$, so it is NOT a contraction semigroup. The error is taking 'eventually small' as a substitute for 'pointwise bounded by $1/\\lambda$'."
         }
       ]
     },
@@ -175,7 +175,7 @@
           ],
           "answer": 1,
           "hint": "Holomorphic extension of $T(t)$ off the real axis requires the resolvent estimate to hold somewhere off the real axis too. Three of these options give estimates only on a 1D set or use the wrong topology entirely.",
-          "explain": "Analyticity demands the resolvent estimate on a SECTOR fattened past the imaginary axis (the half-plane $\\mathrm{Re}\\,\\lambda>0$ extended to angle $\\pi/2+\\delta$). This is strictly stronger than Hille–Yosida (which only requires $\\lambda>0$). The fattened sector is what gives the holomorphic extension of $T$ via the Cauchy contour-integral formula $T(z) = \\frac{1}{2\\pi i}\\int_\\Gamma e^{z\\lambda}(\\lambda-A)^{-1}d\\lambda$. (0,3) are weaker; (2) misuses 'holomorphic'."
+          "explain": "Analyticity demands the resolvent estimate on a SECTOR fattened past the imaginary axis (the half-plane $\\mathrm{Re}\\,\\lambda>0$ extended to angle $\\pi/2+\\delta$). This is strictly stronger than Hille–Yosida (which only requires $\\lambda>0$). The fattened sector is what gives the holomorphic extension of $T$ via the Cauchy contour-integral formula $T(z) = \\frac{1}{2\\pi i}\\int_\\Gamma e^{z\\lambda}(\\lambda-A)^{-1}d\\lambda$. Boundedness of $T(t)$ is weaker, a bounded generator is a different condition, and 'holomorphic on the real line' misuses 'holomorphic'."
         },
         {
           "type": "multi-select",
@@ -192,7 +192,7 @@
             2
           ],
           "hint": "Analyticity is incompatible with purely-imaginary spectrum. Compute the spectrum of one well-known group ($e^{itH}$ for self-adjoint $H$) and ask which of the four claims would force its spectrum to leave the imaginary axis.",
-          "explain": "(0,1,2) are the operator-theoretic versions of parabolic regularity, instant smoothing, and maximal regularity. (3) is wrong: unitary semigroups have purely imaginary spectrum (think $e^{itH}$ for a self-adjoint $H$), so the resolvent has no fattened sector and the semigroup is NOT analytic. The Schrödinger group is unitary but not analytic — singularities don't smooth, just disperse."
+          "explain": "The first three are the operator-theoretic versions of parabolic regularity, instant smoothing, and maximal regularity. The semigroup is not unitary: unitary semigroups have purely imaginary spectrum (think $e^{itH}$ for a self-adjoint $H$), so the resolvent has no fattened sector and the semigroup is NOT analytic. The Schrödinger group is unitary but not analytic — singularities don't smooth, just disperse."
         },
         {
           "type": "matching",
@@ -216,7 +216,7 @@
             0
           ],
           "hint": "Pick a single rough initial datum (a step or sawtooth) and trace it through each operator at $t>0$: which classes preserve the singularity, which smooth it, which reverse time?",
-          "explain": "(0)→3: heat is the prototype analytic semigroup, $t\\ge 0$ only, instant smoothing. (1)→2: Schrödinger group, all $t$, unitary, no smoothing. (2)→1: wave is a $C_0$-group preserving energy, finite speed of propagation, no smoothing. (3)→0: bounded $A$ ⇒ uniformly continuous, all $t\\in\\mathbb{R}$, smoothing depends on $A$ (typically none, since $A$ is bounded). The four landscapes — analytic, unitary-dispersive, energy-preserving hyperbolic, uniformly continuous — are the major taxa."
+          "explain": "Heat is the prototype analytic semigroup, $t\\ge 0$ only, instant smoothing. Schrödinger group, all $t$, unitary, no smoothing. Wave is a $C_0$-group preserving energy, finite speed of propagation, no smoothing. Bounded $A$ ⇒ uniformly continuous, all $t\\in\\mathbb{R}$, smoothing depends on $A$ (typically none, since $A$ is bounded). The four landscapes — analytic, unitary-dispersive, energy-preserving hyperbolic, uniformly continuous — are the major taxa."
         }
       ]
     },
@@ -234,7 +234,7 @@
           ],
           "answer": 1,
           "hint": "Differentiate each candidate formally and check whether $u'-Au=f$ falls out. Two of the four options keep the source $f(s)$ outside the action of $T$; one shifts the wrong direction; only one threads $f(s)$ through $T$ correctly.",
-          "explain": "The variation-of-parameters / Duhamel formula propagates the source $f(s)$ forward by the elapsed time $t-s$. Differentiating: $u'(t) = AT(t)u_0 + f(t) + \\int_0^t AT(t-s)f(s)ds = Au(t)+f(t)$. (0) misses the time-shift on $T$. (2) propagates by $s$ instead of $t-s$ — wrong direction. (3) drops the semigroup entirely."
+          "explain": "The variation-of-parameters / Duhamel formula propagates the source $f(s)$ forward by the elapsed time $t-s$. Differentiating: $u'(t) = AT(t)u_0 + f(t) + \\int_0^t AT(t-s)f(s)ds = Au(t)+f(t)$. Putting $T(t)$ outside the integral misses the time-shift on $T$. Using $T(s)$ propagates by $s$ instead of $t-s$ — wrong direction. Integrating $f(t-s)$ alone drops the semigroup entirely."
         },
         {
           "type": "matching",
@@ -258,7 +258,7 @@
             0
           ],
           "hint": "First sort by structural transformation: which PDE is second-order in $t$ and therefore needs a doubled state space? The remaining three keep $X=L^2$ but differ in how $A$ relates to $\\Delta$ — by a constant, a drift, or an imaginary unit.",
-          "explain": "(0)→3: heat — straightforward $A=\\Delta$. (1)→0: wave is second-order in $t$; standard trick is the doubled state $(u,u_t)$ on $H^1\\times L^2$ with the matrix generator. (2)→1: Schrödinger has $A=-i\\Delta$ (skew-symmetric, generates a unitary group). (3)→2: advection-diffusion adds a first-order drift, generator is still 2nd-order elliptic when $b$ is bounded. The choice of $X$ encodes the natural energy/conservation law."
+          "explain": "Heat — straightforward $A=\\Delta$. Wave is second-order in $t$; standard trick is the doubled state $(u,u_t)$ on $H^1\\times L^2$ with the matrix generator. Schrödinger has $A=-i\\Delta$ (skew-symmetric, generates a unitary group). Advection-diffusion adds a first-order drift, generator is still 2nd-order elliptic when $b$ is bounded. The choice of $X$ encodes the natural energy/conservation law."
         },
         {
           "type": "multi-select",
@@ -275,7 +275,7 @@
             3
           ],
           "hint": "What does closedness of $A$ — automatic for $C_0$-generators — buy you for the difference $w$ of two solutions with the same initial datum? If $w$ is a mild solution of $w'=Aw$ with $w(0)=0$, what is $w$?",
-          "explain": "(0,1,3) are the well-posedness package. (2) is wrong: when $A$ generates a $C_0$-semigroup it is automatically closed, and closedness implies uniqueness of mild solutions — two solutions with the same $u_0$ would have a difference $w(t)$ that is a mild solution of $w'=Aw$ with $w(0)=0$, forcing $w\\equiv 0$ by the semigroup law. Linearity, continuity, and existence are all built into the framework once the generator hypothesis is verified."
+          "explain": "Existence, classical regularity and continuous dependence are the well-posedness package. Uniqueness need not be assumed: when $A$ generates a $C_0$-semigroup it is automatically closed, and closedness implies uniqueness of mild solutions — two solutions with the same $u_0$ would have a difference $w(t)$ that is a mild solution of $w'=Aw$ with $w(0)=0$, forcing $w\\equiv 0$ by the semigroup law. Linearity, continuity, and existence are all built into the framework once the generator hypothesis is verified."
         }
       ]
     },
@@ -293,7 +293,7 @@
           ],
           "answer": 1,
           "hint": "Two of these methods need $A$ to commute with a basis (Fourier, spectral diagonalization). The other two work for any $C_0$-generator on any Banach space; among those, only one method's hypothesis matches the regularity assumption stated for $F$.",
-          "explain": "The Duhamel form turns the PDE into an integral equation $u=\\Phi(u)$ on $C([0,T_*];X)$. For $T_*$ small the map $\\Phi$ is a contraction (because $F$ is locally Lipschitz and $\\sup_t\\|T(t)\\|$ is bounded on compacts), so Banach's theorem gives a unique mild solution. (0,3) require structural assumptions like compact resolvent / spectral diagonal. (2) maximum principles give bounds, not existence. The semigroup + fixed-point recipe is universal across $A=\\Delta, -\\Delta+i, etc.$"
+          "explain": "The Duhamel form turns the PDE into an integral equation $u=\\Phi(u)$ on $C([0,T_*];X)$. For $T_*$ small the map $\\Phi$ is a contraction (because $F$ is locally Lipschitz and $\\sup_t\\|T(t)\\|$ is bounded on compacts), so Banach's theorem gives a unique mild solution. Fourier modes and diagonalizing $\\Delta$ require structural assumptions like compact resolvent / spectral diagonal. Maximum principles give bounds, not existence. The semigroup + fixed-point recipe is universal across $A=\\Delta, -\\Delta+i, etc.$"
         },
         {
           "type": "numeric",
@@ -319,7 +319,7 @@
             3
           ],
           "hint": "For each statement, ask: does this fail for parabolic equations, hyperbolic equations, or both? The geometric vs. analytic mechanisms behind controllability differ qualitatively across the two regimes — check each statement on its own merits.",
-          "explain": "(0) and (1) are the heat-equation story: analyticity gives approximate controllability for any nonempty $\\omega$ (Lebeau–Robbiano), but exact controllability fails because $u(T)\\in\\bigcap_k H^k$ is much smoother than a generic $L^2$ target. (2) is the BLR theorem for the wave equation, where finite speed of propagation forces a geometric obstruction. (3) is the Hahn–Banach dual characterization: approximate controllability ⇔ uniqueness for the adjoint observability problem. All four are correct — semigroup theory unifies the controllability question across the parabolic, hyperbolic, and abstract settings."
+          "explain": "The first two are the heat-equation story: analyticity gives approximate controllability for any nonempty $\\omega$ (Lebeau–Robbiano), but exact controllability fails because $u(T)\\in\\bigcap_k H^k$ is much smoother than a generic $L^2$ target. The geometric control condition is the BLR theorem for the wave equation, where finite speed of propagation forces a geometric obstruction. The unique-continuation statement is the Hahn–Banach dual characterization: approximate controllability ⇔ uniqueness for the adjoint observability problem. All four are correct — semigroup theory unifies the controllability question across the parabolic, hyperbolic, and abstract settings."
         }
       ]
     }
