@@ -9,7 +9,7 @@
 
 import { mountAll } from './board.mjs';
 import { setReadout, startPanels } from './panels.mjs';
-import { GOALS, MARKS, SLIDERS, TICK_PX, at, closedPoles, corrected, describe, moved, opening, planned, pointAt, readoutTeX, scene, turns, whichWorks } from './feedback-loop-scene.mjs';
+import { GOALS, MARKS, SLIDERS, TICK_PX, at, closedPoles, corrected, describe, moved, opening, planned, pointAt, readoutTeX, scene, sum, turns, whichWorks } from './feedback-loop-scene.mjs';
 
 /** @typedef {import('./feedback-loop-scene.mjs').Mode} Mode */
 /** @typedef {import('./feedback-loop-scene.mjs').State} State */
@@ -36,7 +36,7 @@ function question(mode, now) {
       explain: () => {
         const { a, k } = now(), p = planned(a, 6), f = corrected(a, k, 6);
         const plan = Math.abs(a - 1) < 1e-9 ? 'The plan fits this system exactly.' : `The plan was made for $a=1$, and by $t=6$ it has let $x$ reach $${Math.abs(p) >= 10 ? p.toFixed(0) : p.toFixed(1)}$.`;
-        const feed = Math.abs(a - k) < 1e-9 ? "With feedback $x'=0$, so $x$ stays at $1$." : f > 1 ? `With feedback $x'=${+(a - k).toFixed(2)}\\,x$, which still grows.` : `With feedback $x'=${+(a - k).toFixed(2)}\\,x$, which decays.`;
+        const feed = Math.abs(a - k) < 1e-9 ? "With feedback $x'=0$, so $x$ stays at $1$." : f > 1 ? `With feedback $x'=${sum([[a - k, 'x']])}$, which still grows.` : `With feedback $x'=${sum([[a - k, 'x']])}$, which decays.`;
         return `${plan} ${feed}`;
       },
     };
