@@ -1,0 +1,302 @@
+{
+  "topic": "transcendence",
+  "title": "Transcendental Numbers",
+  "hero": "<section class=\"hero\">\n  <h1>Transcendental numbers: beyond every equation</h1>\n  <p class=\"sub\">Some numbers are not the root of any polynomial with integer coefficients. How can one prove that? Again and again the answer is an integer that would have to lie between 0 and 1. This page follows the idea from e to π and the squaring of the circle, and on to powers, logarithms and what is still open.</p>\n</section>",
+  "sections": [
+    {
+      "id": "algebraic",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"algebraic\">\n<h2>1. Numbers with an equation</h2>\n<p>The number $\\sqrt2$ is not a fraction. But it is not a stranger either: it satisfies the equation $x^2=2$. Which numbers satisfy an equation of this kind?</p>\n<div class=\"note\"><strong>Definition.</strong> A real or complex number is <strong>algebraic</strong> if it is a root of a polynomial with integer coefficients that is not the zero polynomial. Otherwise it is <strong>transcendental</strong>.</div>\n<p>A fraction $\\frac ab$ is algebraic, because it is the root of $bx-a$. In the figure you look for polynomials with less simple roots. The dot shows the value of your polynomial at the given number. It has to be exactly $0$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "transcendence-cells",
+          "params": {
+            "widgetId": "w-poly",
+            "mode": "poly",
+            "title": "Find the equation of a number",
+            "hint": "press + and − to change the coefficients; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>The smallest possible degree is the <strong>degree</strong> of the algebraic number. So $1+\\sqrt2$ has degree $2$ and $\\sqrt[3]2$ has degree $3$. Sums, products and quotients of algebraic numbers are algebraic again (<a href=\"./algebra.html#extensions\">field extensions</a> show why). So are the roots of polynomials whose coefficients are only algebraic.</p>\n<h3>Are there any others?</h3>\n<p>Give a polynomial $a_nx^n+\\dots+a_0$ with $a_n\\ne0$ the size $n+|a_0|+\\dots+|a_n|$. There are finitely many polynomials of each size, and each has finitely many roots. So we can put all algebraic numbers in one list: first the roots for size $1$, then for size $2$, and so on. But the real numbers <a href=\"./naive-set-theory.html#countable\">cannot be put in a list</a>. Therefore transcendental numbers exist, and in this sense nearly all numbers are transcendental. This is Cantor's argument from 1874.</p>\n<p>It has a strange side. We know that almost every number is transcendental, but is $e$? Is $\\pi$? The argument does not tell. To show it for a given number, we have to exclude <em>every</em> polynomial at once.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "tr-algebraic",
+          "html": "<div class=\"quiz\" data-concept=\"tr-algebraic\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "integer",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"integer\">\n<h2>2. No integer between 0 and 1</h2>\n<p>How can one exclude infinitely many equations? Nearly all proofs on this page use the same small fact:</p>\n<div class=\"note\">There is no integer strictly between $0$ and $1$.</div>\n<p>We try it on an easier question. Why is $e=1+\\frac1{1!}+\\frac1{2!}+\\frac1{3!}+\\dots$ not a fraction?</p>\n<p>Suppose $e=\\frac ab$ with positive integers $a$ and $b$. Multiply by $b!$ and cut the sum after the term $\\frac1{b!}$:</p>\n$$N=b!\\,\\Big(e-1-\\frac1{1!}-\\frac1{2!}-\\dots-\\frac1{b!}\\Big).$$\n<p><strong>$N$ is an integer.</strong> The number $b!\\,e=b!\\cdot\\frac ab$ is an integer, and $b!$ removes all other denominators too.</p>\n<p><strong>$N$ is not $0$.</strong> It is what remains of the sum, and all terms are positive.</p>\n<p><strong>$N$ is less than $1$.</strong> The rest of the sum is</p>\n$$N=\\frac1{b+1}+\\frac1{(b+1)(b+2)}+\\dots\\;\\lt\\;\\frac1{b+1}+\\frac1{(b+1)^2}+\\dots=\\frac1b\\le1.$$\n<p>Such an integer does not exist. So $e$ is irrational. $\\ \\blacksquare$</p>\n<p>These are the three steps of the method: from the equation, build an integer; show that it is not $0$; show that it is small. The art lies in the first step. The integer must be made so that the other two succeed. Often it is the second step that is hard.</p>\n<h3>What about quadratic equations?</h3>\n<p>Suppose $ae^2+be+c=0$. Divide by $e$ to get $ae+b+ce^{-1}=0$. The series of $e^{-1}$ has the same factorials, so a similar argument works. Liouville found this in 1840. For equations of degree $3$ it already fails, because the powers $3^k$ in the series of $e^3$ are not removed so easily. A new idea is needed. It came $33$ years later.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "tr-integer",
+          "html": "<div class=\"quiz\" data-concept=\"tr-integer\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "rates",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"rates\">\n<h2>3. Numbers that fractions come too close to</h2>\n<p>Before that, Liouville found another way to use the integer. It does not treat $e$, but in 1844 it gave the first numbers that were proved to be transcendental.</p>\n<p>Let $\\alpha$ be irrational and a root of the integer polynomial $P$ of degree $d$, the smallest possible. Put a fraction $\\frac aq$ into $P$. The number $q^d\\,P\\big(\\frac aq\\big)$ is an integer, and it is not $0$. So its absolute value is at least $1$, and $\\big|P\\big(\\frac aq\\big)\\big|\\ge\\frac1{q^d}$. But if $\\frac aq$ is very close to $\\alpha$, then $P\\big(\\frac aq\\big)$ is very close to $P(\\alpha)=0$. Therefore a fraction cannot come too close:</p>\n<div class=\"note\"><strong>Liouville's inequality.</strong> If $\\alpha$ is algebraic of degree $d\\ge2$, there is a constant $C>0$ such that $\\big|\\alpha-\\frac aq\\big|>\\frac C{q^d}$ for all fractions $\\frac aq$.</div>\n<p>The details are in the page on <a href=\"./continued-fractions.html#liouville\">continued fractions</a>. Here we compare two numbers. One is $\\sqrt2$, with its best fractions $\\frac32,\\frac75,\\frac{17}{12},\\dots$ The other is Liouville's number</p>\n$$L=\\frac1{10^{1!}}+\\frac1{10^{2!}}+\\frac1{10^{3!}}+\\dots=0.110001000000000000000001000\\dots$$\n<p>Its fractions are the sums of the first terms. The denominator of the $n$-th one is $q=10^{n!}$, and the next term is only $10^{-(n+1)!}=q^{-(n+1)}$.</p>\n<p>In the figure each point is a fraction. Across you see how long its denominator is, and upward how many decimal digits it has right. A fraction with $\\big|\\alpha-\\frac aq\\big|\\lt q^{-\\mu}$ lies above the line with slope $\\mu$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "transcendence-charts",
+          "params": {
+            "widgetId": "w-rate",
+            "mode": "rate",
+            "title": "How good can a fraction be?",
+            "hint": "drag the yellow line to change the exponent $\\mu$; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>For $L$ every exponent is passed, so $L$ is not algebraic of any degree. $\\ \\blacksquare$</p>\n<p>Can we treat $e$ and $\\pi$ in this way? No. The fractions close to $e$ are hardly better than those for $\\sqrt2$: for every exponent greater than $2$ only finitely many of them stay above the line. And <a href=\"./continued-fractions.html#roth\">Roth's theorem</a> of 1955 says that this holds for each irrational algebraic number too. So the exponent can show that a number is transcendental, but it cannot recognise all of them. In fact almost all numbers have the exponent $2$.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "tr-rates",
+          "html": "<div class=\"quiz\" data-concept=\"tr-rates\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "hermite",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"hermite\">\n<h2>4. The number e</h2>\n<p>In 1873 Hermite proved that $e$ is transcendental. It was the first proof for a number that had not been invented for the purpose. We follow a form that Hilbert and others made shorter in 1893.</p>\n<p>In section 2 we compared $e$ with the sums of its series. Hermite compares all the powers $e,e^2,\\dots,e^n$ at the same time with integers. For this he uses a polynomial $f$ that he can choose, and the sum of its derivatives, $F=f+f'+f''+\\dots$ The sum is finite, because $f$ is a polynomial.</p>\n<p>The first step is given. Make the other choices yourself.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "proof-scrubber",
+          "params": {
+            "widgetId": "w-hermite",
+            "title": "Hermite looks for an integer",
+            "hint": "step through; in steps 2 to 5, choose each move before it is shown",
+            "viewBox": "0 6 420 112",
+            "steps": [
+              {
+                "title": "Suppose",
+                "body": "Suppose $a_0+a_1e+\\dots+a_ne^n=0$ with integers $a_k$ and $a_0\\ne0$. We want an integer that cannot exist.",
+                "svgInner": "<text x=\"210\" y=\"56\" font-size=\"15\" text-anchor=\"middle\">a₀ + a₁e + a₂e² + … + aₙeⁿ = 0</text>"
+              },
+              {
+                "title": "The tool",
+                "body": "Integrate from $0$ to $k$ and multiply by $e^k$: $$e^kF(0)-F(k)=e^k\\int_0^k e^{-x}f(x)\\,dx.$$ So $e^k$ is nearly the fraction $\\frac{F(k)}{F(0)}$, if the integral is small.",
+                "svgInner": "<text x=\"210\" y=\"40\" font-size=\"15\" text-anchor=\"middle\">f, a polynomial that we may choose</text><text x=\"210\" y=\"76\" font-size=\"15\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">F = f + f′ + f″ + …</text>",
+                "ask": {
+                  "prompt": "We need a function whose derivative is $e^{-x}f(x)$. Remember that $F-F'=f$. Which one is it?",
+                  "options": [
+                    "$e^{-x}F(x)$",
+                    "$-e^{-x}F(x)$",
+                    "$-e^{-x}f(x)$"
+                  ],
+                  "answer": 1,
+                  "why": "Its derivative is $e^{-x}F(x)-e^{-x}F'(x)=e^{-x}f(x)$."
+                }
+              },
+              {
+                "title": "Add up",
+                "body": "We are left with $$N=\\sum_{k=0}^n a_kF(k)=-\\sum_{k=1}^n a_ke^k\\int_0^k e^{-x}f(x)\\,dx.$$ If $F(0),\\dots,F(n)$ are integers, $N$ is an integer.",
+                "svgInner": "<text x=\"210\" y=\"42\" font-size=\"15\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">N = a₀F(0) + a₁F(1) + … + aₙF(n)</text><path d=\"M45 84H375\" stroke=\"var(--mute)\" stroke-width=\"1.5\"/><path d=\"M90 78V90\" stroke=\"var(--mute)\" stroke-width=\"1.5\"/><text x=\"90\" y=\"108\" font-size=\"13\" text-anchor=\"middle\">−2</text><path d=\"M150 78V90\" stroke=\"var(--mute)\" stroke-width=\"1.5\"/><text x=\"150\" y=\"108\" font-size=\"13\" text-anchor=\"middle\">−1</text><path d=\"M210 78V90\" stroke=\"var(--mute)\" stroke-width=\"1.5\"/><text x=\"210\" y=\"108\" font-size=\"13\" text-anchor=\"middle\">0</text><path d=\"M270 78V90\" stroke=\"var(--mute)\" stroke-width=\"1.5\"/><text x=\"270\" y=\"108\" font-size=\"13\" text-anchor=\"middle\">1</text><path d=\"M330 78V90\" stroke=\"var(--mute)\" stroke-width=\"1.5\"/><text x=\"330\" y=\"108\" font-size=\"13\" text-anchor=\"middle\">2</text><circle cx=\"90\" cy=\"84\" r=\"6\" fill=\"var(--blue)\"/><circle cx=\"150\" cy=\"84\" r=\"6\" fill=\"var(--blue)\"/><circle cx=\"210\" cy=\"84\" r=\"6\" fill=\"var(--blue)\"/><circle cx=\"270\" cy=\"84\" r=\"6\" fill=\"var(--blue)\"/><circle cx=\"330\" cy=\"84\" r=\"6\" fill=\"var(--blue)\"/>",
+                "ask": {
+                  "prompt": "Multiply the equation for $k$ by $a_k$ and add all of them. What becomes of the terms $a_ke^kF(0)$?",
+                  "options": [
+                    "Their sum is $0$.",
+                    "Their sum is $F(0)$.",
+                    "They stay, and we must estimate them."
+                  ],
+                  "answer": 0,
+                  "why": "The sum is $F(0)\\cdot(a_0+a_1e+\\dots+a_ne^n)$, and the bracket is $0$. Only here do we use the equation for $e$."
+                }
+              },
+              {
+                "title": "Choose f",
+                "body": "Take a prime $p$ and $$f(x)=\\frac{x^{p-1}(x-1)^p(x-2)^p\\cdots(x-n)^p}{(p-1)!}.$$ Then all $F(k)$ are integers, and $p$ divides $F(1),\\dots,F(n)$. If $p>n$, it does not divide $F(0)$.",
+                "svgInner": "<text x=\"210\" y=\"42\" font-size=\"15\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">N is an integer, but not 0</text><path d=\"M45 84H375\" stroke=\"var(--mute)\" stroke-width=\"1.5\"/><path d=\"M90 78V90\" stroke=\"var(--mute)\" stroke-width=\"1.5\"/><text x=\"90\" y=\"108\" font-size=\"13\" text-anchor=\"middle\">−2</text><path d=\"M150 78V90\" stroke=\"var(--mute)\" stroke-width=\"1.5\"/><text x=\"150\" y=\"108\" font-size=\"13\" text-anchor=\"middle\">−1</text><path d=\"M210 78V90\" stroke=\"var(--mute)\" stroke-width=\"1.5\"/><text x=\"210\" y=\"108\" font-size=\"13\" text-anchor=\"middle\">0</text><path d=\"M270 78V90\" stroke=\"var(--mute)\" stroke-width=\"1.5\"/><text x=\"270\" y=\"108\" font-size=\"13\" text-anchor=\"middle\">1</text><path d=\"M330 78V90\" stroke=\"var(--mute)\" stroke-width=\"1.5\"/><text x=\"330\" y=\"108\" font-size=\"13\" text-anchor=\"middle\">2</text><circle cx=\"90\" cy=\"84\" r=\"6\" fill=\"var(--blue)\"/><circle cx=\"150\" cy=\"84\" r=\"6\" fill=\"var(--blue)\"/><circle cx=\"270\" cy=\"84\" r=\"6\" fill=\"var(--blue)\"/><circle cx=\"330\" cy=\"84\" r=\"6\" fill=\"var(--blue)\"/>",
+                "ask": {
+                  "prompt": "Say $p$ divides the integers $F(1),\\dots,F(n)$, but neither $F(0)$ nor $a_0$. What do we know about $N$?",
+                  "options": [
+                    "$N$ is a multiple of $p$.",
+                    "$N=a_0F(0)$.",
+                    "$N$ is not a multiple of $p$."
+                  ],
+                  "answer": 2,
+                  "why": "All terms of $N$ except $a_0F(0)$ are multiples of $p$. So $N$ is none, and in particular $N\\ne0$."
+                }
+              },
+              {
+                "title": "The size of N",
+                "body": "Between $0$ and $n$, $|f(x)|$ is at most $K\\frac{M^{p-1}}{(p-1)!}$, where $K$ and $M$ do not depend on $p$. For a large prime $p$ this makes $|N|\\lt1$. $\\ \\blacksquare$",
+                "svgInner": "<text x=\"210\" y=\"42\" font-size=\"15\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">|N| is less than 1</text><rect x=\"162\" y=\"72\" width=\"96\" height=\"24\" rx=\"4\" fill=\"color-mix(in srgb, var(--yellow) 28%, transparent)\" stroke=\"var(--yellow)\"/><path d=\"M45 84H375\" stroke=\"var(--mute)\" stroke-width=\"1.5\"/><path d=\"M90 78V90\" stroke=\"var(--mute)\" stroke-width=\"1.5\"/><text x=\"90\" y=\"108\" font-size=\"13\" text-anchor=\"middle\">−2</text><path d=\"M150 78V90\" stroke=\"var(--mute)\" stroke-width=\"1.5\"/><text x=\"150\" y=\"108\" font-size=\"13\" text-anchor=\"middle\">−1</text><path d=\"M210 78V90\" stroke=\"var(--mute)\" stroke-width=\"1.5\"/><text x=\"210\" y=\"108\" font-size=\"13\" text-anchor=\"middle\">0</text><path d=\"M270 78V90\" stroke=\"var(--mute)\" stroke-width=\"1.5\"/><text x=\"270\" y=\"108\" font-size=\"13\" text-anchor=\"middle\">1</text><path d=\"M330 78V90\" stroke=\"var(--mute)\" stroke-width=\"1.5\"/><text x=\"330\" y=\"108\" font-size=\"13\" text-anchor=\"middle\">2</text><circle cx=\"90\" cy=\"84\" r=\"6\" fill=\"var(--blue)\"/><circle cx=\"150\" cy=\"84\" r=\"6\" fill=\"var(--blue)\"/><circle cx=\"270\" cy=\"84\" r=\"6\" fill=\"var(--blue)\"/><circle cx=\"330\" cy=\"84\" r=\"6\" fill=\"var(--blue)\"/>",
+                "ask": {
+                  "prompt": "There is a prime $p$ in $f$ that we may still choose. How do we make the integrals small?",
+                  "options": [
+                    "Take $p$ large, because $(p-1)!$ grows faster than any power $M^{p-1}$.",
+                    "Take $p$ small, because then the powers are small.",
+                    "Take $p$ close to $n$, because then the integrals cancel."
+                  ],
+                  "answer": 0,
+                  "why": "This is why $f$ is divided by $(p-1)!$. The primes never end, so we can always go far enough."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-hermite"
+        },
+        {
+          "type": "raw",
+          "html": "<h3>Why p divides the one and not the other</h3>\n<p>Differentiate $x^m$ exactly $j$ times. The new coefficient is $m(m-1)\\cdots(m-j+1)$, a multiple of $j!$. So after $j\\ge p$ derivatives of an integer polynomial we can divide by $(p-1)!$, and a factor $p$ is still left.</p>\n<ul>\n<li>At $x=1,\\dots,n$ the polynomial $f$ has a root of order $p$. The first $p-1$ derivatives are $0$ there, and in $F$ only derivatives with $j\\ge p$ count. So $p$ divides $F(1),\\dots,F(n)$.</li>\n<li>At $x=0$ the order is only $p-1$. One more derivative counts, $f^{(p-1)}(0)=\\big((-1)^n\\,n!\\big)^p$. It has no factor $p$ if $p>n$.</li>\n</ul>\n<p>The one missing factor $x$ is the whole trick. It makes $N\\ne0$.</p>\n<h3>How large must the prime be?</h3>\n<p>Put the bound for $f$ into the formula for $N$. This gives</p>\n$$|N|\\le S\\,K\\,\\frac{M^{p-1}}{(p-1)!}\\quad\\text{with}\\quad S=\\sum_{k=1}^n|a_k|\\,k\\,e^k .$$\n<p>In the figure the coefficients $a_k$ are at most $4$ in absolute value. The height of a point is the power of $10$ of this bound. A prime gives a contradiction if its point lies below the green line and if it is larger than $n$ and $|a_0|$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "transcendence-charts",
+          "params": {
+            "widgetId": "w-trap",
+            "mode": "trap",
+            "title": "Trap an integer",
+            "hint": "drag the yellow point to another prime and change the degree; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "quiz",
+          "concept": "tr-hermite",
+          "html": "<div class=\"quiz\" data-concept=\"tr-hermite\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "lindemann",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"lindemann\">\n<h2>5. The number π</h2>\n<p>Is there a relation between $e$ and $\\pi$ that we could use? There is a famous one: $e^{i\\pi}=-1$. In 1882 Lindemann extended Hermite's method to exponents that are algebraic numbers.</p>\n<div class=\"note\"><strong>Lindemann's theorem.</strong> If $\\alpha\\ne0$ is algebraic, then $e^\\alpha$ is transcendental.</div>\n<p>So $\\alpha$ and $e^\\alpha$ are never both algebraic, except for $\\alpha=0$. Now each number that we know well gives a result.</p>\n<ul>\n<li><strong>$\\pi$ is transcendental.</strong> If $\\pi$ were algebraic, then $i\\pi$ would be too, since $i$ is a root of $x^2+1$. Then $e^{i\\pi}$ would be transcendental. But it is $-1$.</li>\n<li><strong>$\\ln2$ is transcendental.</strong> If it were algebraic, then $e^{\\ln2}=2$ would be transcendental.</li>\n<li><strong>$\\cos1$ is transcendental.</strong> The number $z=e^i$ is a root of $z^2-2\\cos(1)\\,z+1$. If $\\cos1$ were algebraic, $e^i$ would be algebraic too.</li>\n</ul>\n<p>And $\\cos1^\\circ$? Here the angle is $\\frac{\\pi}{180}$, which is transcendental, so the theorem says nothing. In fact $\\cos1^\\circ$ is algebraic: $2\\cos1^\\circ=\\zeta+\\zeta^{-1}$, where $\\zeta=e^{2\\pi i/360}$ is a root of $x^{360}-1$.</p>\n<h3>Many exponents together</h3>\n<div class=\"note\"><strong>Lindemann–Weierstrass theorem</strong> (1885). If $\\alpha_1,\\dots,\\alpha_n$ are different algebraic numbers, then\n$$\\beta_1e^{\\alpha_1}+\\beta_2e^{\\alpha_2}+\\dots+\\beta_ne^{\\alpha_n}\\ne0$$\nfor all algebraic numbers $\\beta_1,\\dots,\\beta_n$ that are not all $0$.</div>\n<p>With the exponents $0,1,\\dots,n$ this is Hermite's theorem. With the exponents $0$ and $\\alpha$ it is Lindemann's.</p>\n<p>How does the proof change? The numbers $F(\\alpha_k)$ are no longer integers. But together with each $\\alpha$ we can take all other roots of its polynomial. The sum of a polynomial over all these roots does not depend on their order, so it is a fraction with a denominator that we know. After multiplying by it we have an integer again. The rest goes as in section 4.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "tr-lindemann",
+          "html": "<div class=\"quiz\" data-concept=\"tr-lindemann\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "circle",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"circle\">\n<h2>6. Squaring the circle</h2>\n<p>The Greeks asked: can one construct, with straightedge and compass only, a square with the same area as a given circle? For a circle of radius $1$ the side of the square must be $\\sqrt\\pi$.</p>\n<p>Start with two points at distance $1$. Each new point is a meeting point of lines and circles through or around earlier points. To compute it, we solve linear and quadratic equations whose coefficients come from earlier points. So all lengths that can be constructed are algebraic.</p>\n<p>If $\\sqrt\\pi$ could be constructed, it would be algebraic, and so would its square $\\pi$. By section 5 it is not. A question that had been open for more than two thousand years was answered: <strong>the circle cannot be squared</strong>.</p>\n<h3>Almost</h3>\n<p>The theorem forbids an exact construction. It does not forbid a good one. All numbers in this table can be constructed:</p>\n<table class=\"plain\">\n<thead><tr><th>number</th><th>value</th><th>difference from $\\pi$</th></tr></thead>\n<tbody>\n<tr><td>$\\frac{22}7$</td><td>$3.142857\\dots$</td><td>$+1.3\\cdot10^{-3}$</td></tr>\n<tr><td>$\\sqrt{\\frac{40}3-2\\sqrt3}$ (Kochański, 1685)</td><td>$3.141533\\dots$</td><td>$-5.9\\cdot10^{-5}$</td></tr>\n<tr><td>$\\frac{355}{113}$</td><td>$3.14159292\\dots$</td><td>$+2.7\\cdot10^{-7}$</td></tr>\n<tr><td>$\\sqrt[4]{\\frac{2143}{22}}$ (Ramanujan, 1914)</td><td>$3.1415926525\\dots$</td><td>$-1.0\\cdot10^{-9}$</td></tr>\n</tbody>\n</table>\n<p>The last one is a fourth root, and a fourth root is a square root taken twice. For a circle with a radius of one kilometre, the area would be wrong by about ten square centimetres. But no number that is constructed will ever have the difference $0$.</p>\n<p>The other two Greek problems, doubling a cube and dividing an angle into three equal parts, are of another kind. There the numbers are algebraic, but their degree is $3$, and a construction gives only degrees $1,2,4,8,\\dots$ For the circle no degree at all would do.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "tr-circle",
+          "html": "<div class=\"quiz\" data-concept=\"tr-circle\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "gelfond",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"gelfond\">\n<h2>7. Powers</h2>\n<p>In 1900 Hilbert asked, as the seventh of his famous problems, about powers like $2^{\\sqrt2}$. The base and the exponent are algebraic. Is the power transcendental? He thought that this was harder than the Riemann hypothesis. It took $34$ years.</p>\n<div class=\"note\"><strong>Gelfond–Schneider theorem</strong> (1934). Let $\\alpha$ and $\\beta$ be algebraic, $\\alpha$ neither $0$ nor $1$, and $\\beta$ not rational. Then every value of $\\alpha^\\beta$ is transcendental.</div>\n<p>\"Every value\" is said because $\\alpha^\\beta=e^{\\beta\\log\\alpha}$, and a complex logarithm has many values.</p>\n<ul>\n<li>$2^{\\sqrt2}$ is transcendental, and so is its square root $\\sqrt2^{\\sqrt2}$.</li>\n<li>$e^\\pi$ is transcendental. It is a value of $(-1)^{-i}$, because $\\big(e^{i\\pi}\\big)^{-i}=e^\\pi$.</li>\n<li>$\\log_23$ is transcendental. It is not a fraction, because $2^a=3^b$ is impossible for positive integers: one side is even, the other is odd. If it were algebraic, $2^{\\log_23}=3$ would be transcendental.</li>\n</ul>\n<p>Each condition is needed. We have $\\big(\\sqrt2^{\\sqrt2}\\big)^{\\sqrt2}=\\sqrt2^{\\,2}=2$. The exponent is algebraic and irrational, but the base $\\sqrt2^{\\sqrt2}$ is transcendental. So the theorem does not apply, and the power is an integer.</p>\n<p>The proof has the same three steps as before, but $f$ is not written down. One counts: there are more unknown coefficients than conditions, so there is a polynomial in $e^x$ and $e^{\\beta x}$, with coefficients that are not too large, that is $0$ at many points to a high order. Nobody has to know what it looks like.</p>\n<p>Now sort nine numbers. For some of them no accepted proof is known.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "transcendence-cells",
+          "params": {
+            "widgetId": "w-sort",
+            "mode": "sort",
+            "title": "Nine numbers",
+            "hint": "press a number to change its mark; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "quiz",
+          "concept": "tr-gelfond",
+          "html": "<div class=\"quiz\" data-concept=\"tr-gelfond\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "baker",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"baker\">\n<h2>8. Logarithms and equations</h2>\n<p>The theorem of section 7 can be said with logarithms. If $\\alpha_1$ and $\\alpha_2$ are algebraic, and $\\log\\alpha_1$ is not a rational multiple of $\\log\\alpha_2$, then it is not an algebraic multiple either. In 1966 Baker proved this for any number of logarithms.</p>\n<div class=\"note\"><strong>Baker's theorem.</strong> Let $\\alpha_1,\\dots,\\alpha_n$ be algebraic and not $0$. If no relation $b_1\\log\\alpha_1+\\dots+b_n\\log\\alpha_n=0$ holds with integers $b_k$ that are not all $0$, then\n$$\\beta_0+\\beta_1\\log\\alpha_1+\\dots+\\beta_n\\log\\alpha_n\\ne0$$\nfor all algebraic numbers $\\beta_0,\\dots,\\beta_n$ that are not all $0$.</div>\n<p>One example is $\\displaystyle\\int_0^1\\frac{dx}{1+x^3}=\\frac13\\Big(\\ln2+\\frac\\pi{\\sqrt3}\\Big)$. It is transcendental, because $i\\pi$ is a logarithm of $-1$.</p>\n<h3>Not zero, and not too small</h3>\n<p>Baker also found how close to $0$ such a sum can come. For integers $b_k$ with $|b_k|\\le B$ and $B\\ge2$, the sum $\\Lambda=b_1\\log\\alpha_1+\\dots+b_n\\log\\alpha_n$ is either $0$, or</p>\n$$|\\Lambda|>B^{-C},$$\n<p>where $C$ depends only on the numbers $\\alpha_k$ and can be computed. This turned a theory about strange numbers into a tool for equations.</p>\n<p>How close can a power of $2$ be to a power of $3$? Here $\\Lambda=a\\ln2-b\\ln3$, and it says how much the two differ in proportion:</p>\n<table class=\"plain\">\n<thead><tr><th>$2^a$</th><th>$3^b$</th><th>difference</th><th>in proportion</th></tr></thead>\n<tbody>\n<tr><td>$2^3=8$</td><td>$3^2=9$</td><td>$1$</td><td>$11\\,\\%$</td></tr>\n<tr><td>$2^8=256$</td><td>$3^5=243$</td><td>$13$</td><td>$5.3\\,\\%$</td></tr>\n<tr><td>$2^{19}=524288$</td><td>$3^{12}=531441$</td><td>$7153$</td><td>$1.3\\,\\%$</td></tr>\n<tr><td>$2^{84}$</td><td>$3^{53}$</td><td>about $4\\cdot10^{22}$</td><td>$0.2\\,\\%$</td></tr>\n</tbody>\n</table>\n<p>The proportion becomes small, but only slowly. By Baker's bound it is at least about $a^{-C}$. The numbers themselves grow like $2^a$, much faster. So the difference goes to infinity, and an equation such as $2^a-3^b=5$ has only finitely many solutions. We can even compute a limit for $a$ and check all cases below it.</p>\n<h3>What came out of it</h3>\n<ul>\n<li><strong>Catalan's equation.</strong> $8$ and $9$ are neighbours, and both are powers. Are there other such neighbours? Tijdeman showed with Baker's method in 1976 that there are only finitely many. In 2002 Mihăilescu proved that there are none, with quite different tools.</li>\n<li><strong>Unique factorisation.</strong> For which $d$ do the integers of $\\mathbb Q(\\sqrt{-d})$ factor uniquely into primes? Gauss knew nine values: $1,2,3,7,11,19,43,67,163$. Heegner, Baker and Stark showed that there is no tenth. Heegner's proof of 1952 was accepted only after 1967.</li>\n</ul>\n<p>Baker received the Fields Medal for this work in 1970.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "tr-baker",
+          "html": "<div class=\"quiz\" data-concept=\"tr-baker\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "schanuel",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"schanuel\">\n<h2>9. One conjecture for everything</h2>\n<p>Why is $e+\\pi$ so hard? All our theorems speak about sums of the form $\\beta e^\\alpha$ or $\\beta\\log\\alpha$ with algebraic $\\alpha$ and $\\beta$. In $e+\\pi$ an exponential and a logarithm come together, and no theorem above covers this.</p>\n<p>We know a little. The numbers $e$ and $\\pi$ are the roots of $x^2-(e+\\pi)x+e\\pi$. If $e+\\pi$ and $e\\pi$ were both algebraic, then $e$ would be algebraic. So at least one of them is transcendental. The argument does not say which one.</p>\n<p>Call numbers <strong>algebraically independent</strong> if no polynomial with integer coefficients, except the zero polynomial, gives $0$ when they are put in for its variables. If $e$ and $\\pi$ are algebraically independent, then $e+\\pi$, $e\\pi$ and every other such combination are transcendental. Around 1960 Schanuel stated what we should expect:</p>\n<div class=\"note\"><strong>Schanuel's conjecture.</strong> Let $x_1,\\dots,x_n$ be complex numbers such that no relation $b_1x_1+\\dots+b_nx_n=0$ holds with integers $b_k$ that are not all $0$. Then at least $n$ of the $2n$ numbers\n$$x_1,\\dots,x_n,\\ e^{x_1},\\dots,e^{x_n}$$\nare algebraically independent.</div>\n<p>Take $x_1=1$ and $x_2=i\\pi$. The four numbers are $1$, $i\\pi$, $e$ and $-1$. Two of them must be algebraically independent. The numbers $1$ and $-1$ cannot be among them, so $i\\pi$ and $e$ are, and then $\\pi$ and $e$ are too.</p>\n<table class=\"plain\">\n<thead><tr><th>put in</th><th>the conjecture gives</th></tr></thead>\n<tbody>\n<tr><td>$x_1=\\alpha$, algebraic</td><td>$e^\\alpha$ is transcendental (Lindemann)</td></tr>\n<tr><td>$x_1=\\log\\alpha$, $x_2=\\beta\\log\\alpha$</td><td>$\\alpha^\\beta$ is transcendental (Gelfond, Schneider), and more</td></tr>\n<tr><td>$x_1=1$, $x_2=i\\pi$</td><td>$e$ and $\\pi$ are algebraically independent</td></tr>\n<tr><td>$x_1=1$, $x_2=e$</td><td>$e^e$ is transcendental</td></tr>\n</tbody>\n</table>\n<p>In 1996 Nesterenko proved a case that looks similar: $\\pi$ and $e^\\pi$ are algebraically independent. So $\\pi+e^\\pi$ is transcendental. His proof does not use the exponential function alone. It uses <a href=\"./modular-forms.html\">modular forms</a>.</p>\n<div class=\"note\" id=\"status\"><strong>Status on 30 December 2026.</strong> On 12 December 2026 OpenAI <a href=\"https://github.com/openai/math/blob/main/history.md#december-12-2026\">published a manuscript</a> that claims a proof of Schanuel's conjecture, together with a formal proof in the language Lean. Andrew Sutherland of MIT <a href=\"https://math.mit.edu/~drew/schanuel/\">checked the formal proof by computer</a>, and the checks he lists for it passed, except one extra run that ran out of memory. Such a check shows that the formal statement is proved. Whether this statement is the conjecture, and whether the paper is right, has to be read by people. We know of no finished review. So this page still calls the conjecture and its consequences, such as the case of $e+\\pi$, <em>open</em>.</div>\n<p>The conjecture is about the exponential function only. It says nothing about <a href=\"./zeta-values.html#odd-integer-values-apery\">values of the zeta function</a> such as $\\zeta(3)$, or about Euler's constant $\\gamma$. For these we need other ideas.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "tr-schanuel",
+          "html": "<div class=\"quiz\" data-concept=\"tr-schanuel\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    }
+  ]
+}
