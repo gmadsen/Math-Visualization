@@ -310,6 +310,9 @@ for (const [id, entries] of conceptsById) {
   adj.set(id, []);
   const { topic, entry } = entries[0]; // duplicate? take first; already errored.
   const prereqs = Array.isArray(entry.prereqs) ? entry.prereqs : [];
+  for (const p of Object.keys(entry.why || {})) {
+    if (!prereqs.includes(p)) err(`concepts/${topic}.json: concept "${id}" has a "why" for "${p}", which is not one of its prereqs`);
+  }
   for (const p of prereqs) {
     const r = resolvePrereq(p);
     if (r.kind === 'bad') {

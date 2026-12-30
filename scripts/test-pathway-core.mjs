@@ -131,3 +131,12 @@ test('masteredMarkdown: mastered concepts by field, then topic, in the order giv
   ].join('\n'));
   assert.equal(P.masteredMarkdown([], '2026-12-14'), '# Concepts I have mastered\n\n0 concepts, as of 2026-12-14.\n');
 });
+
+test('uses: the later concepts that use one directly, in route order, each with its reason or none', () => {
+  const g = graph([['a', 'T'], ['b', 'T', ['a']], ['c', 'U', ['b', 'a']], ['x', 'U', ['a']]]);
+  const why = { c: { a: 'c divides by a.' } };
+  const reason = (user, id) => (why[user] || {})[id];
+  const order = P.route('c', g, byTitle).order;
+  assert.deepEqual(P.uses('a', order, g, reason), [{ id: 'b', why: '' }, { id: 'c', why: 'c divides by a.' }]);
+  assert.deepEqual(P.uses('c', order, g, reason), []);
+});
