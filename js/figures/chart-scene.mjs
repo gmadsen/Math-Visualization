@@ -33,7 +33,7 @@ export function chartScene(specs, w, h, measure = estimateSize) {
   });
   /** @type {import('./panels.mjs').Stroke[]} */
   const strokes = [];
-  /** @type {{ id: string, text: string, color: string, at: Pt[], bare: boolean }[]} */
+  /** @type {{ id: string, text: string, color: string, at: Pt[], bare: boolean | 'right' }[]} */
   const marks = [];
   /** @type {Pt[][]} */
   const lines = charts.flatMap((c) => c.spines);
@@ -47,14 +47,14 @@ export function chartScene(specs, w, h, measure = estimateSize) {
       strokes.push({ id, chart, css, d: ps.map((p, i) => `${i ? 'L' : 'M'}${cut(p[0])},${cut(p[1])}`).join('') });
       if (clear) for (let i = 1; i < ps.length; i++) lines.push([ps[i - 1], ps[i]]);
     },
-    /** A point with its name, or with `bare` only the name; it goes beside the first of `at` where there is room. @param {string} id @param {string} text @param {string} color @param {number} chart @param {V[]} at @param {boolean} [bare] */
+    /** A point with its name, or with `bare` only the name; it goes beside the first of `at` where there is room, and with 'right' just to the right of it, as in a key. @param {string} id @param {string} text @param {string} color @param {number} chart @param {V[]} at @param {boolean | 'right'} [bare] */
     mark(id, text, color, chart, at, bare = false) { marks.push({ id, text, color, at: at.map((z) => px(chart, z)), bare }); },
     finish() {
       const dots = marks.filter((m) => !m.bare).map(({ id, at, color }) => ({ id, p: at[0], color }));
       const placed = placeLabels({
         frame: { x: 0, y: 0, w, h }, lines,
         boxes: [...charts.flatMap((c) => c.tickLabels.map((t) => t.box)), ...dots.map((d) => boxAt(d.p[0], d.p[1], 2 * RADIUS + 2, 2 * RADIUS + 2)), ...charts.map((c) => boxAt(c.plot.x + c.plot.w / 2, c.plot.y - 14, c.plot.w, 22))],
-        labels: marks.map((m) => { const [lw, lh] = measure(m.text, LABEL_PX); return { id: m.id, w: lw, h: lh, candidates: m.at.flatMap((p) => aroundPoint(p, m.bare ? 0 : RADIUS, lw, lh)) }; }),
+        labels: marks.map((m) => { const [lw, lh] = measure(m.text, LABEL_PX); return { id: m.id, w: lw, h: lh, candidates: m.bare === 'right' ? [[m.at[0][0] + 4 + lw / 2, m.at[0][1]]] : m.at.flatMap((p) => aroundPoint(p, m.bare ? 0 : RADIUS, lw, lh)) }; }),
       });
       const labels = marks.map((m) => ({ id: m.id, text: m.text, color: m.color, ...placed[m.id] }));
       const captions = charts.map((c, k) => ({ id: `title${k}`, text: specs[k].title, left: c.plot.x, cy: c.plot.y - 14 }));

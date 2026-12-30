@@ -160,7 +160,7 @@ export const GOALS = {
     {
       goal: 'Choose one $m$ for which the regret is less than $30$, whatever the gap is.',
       check: ({ m }) => { const w = worstGap(m); return w.regret < 30 || `at $\\Delta=${w.gap.toFixed(2)}$ the regret is $${w.regret.toFixed(1)}$.`; },
-      why: 'Up to $m=25$ the worst gap is small but not tiny, about $0.12$. From $m=26$ on it is the largest gap, $1$, because every trial of the worse arm costs $1$.',
+      why: 'For $m$ from $18$ to $25$ the worst gap is small but not tiny, about $0.12$. From $m=26$ on it is the largest gap, $1$, because every trial of the worse arm costs $1$.',
       hint: 'The chart on the right shows the regret for every gap. The pink point is its highest place.',
     },
     {
@@ -231,11 +231,13 @@ export function scene(mode, s, w, h, { measure } = {}) {
     mark('now', 'Δ', 'yellow', 1, [[s.gap, commitRegret(s.m, s.gap)]]);
     mark('worst', 'worst', 'pink', 1, [[w0.gap, w0.regret]]);
   } else if (mode === 'race') {
+    // The curves can run close together, so their names stand in a key in the free corner, in the order of the curves' ends.
+    const end = (/** @type {typeof RULES[number]} */ r) => race(r, s.gap)[RACE / 100], order = [...RULES].sort((a, b) => end(b) - end(a));
     for (const r of RULES) {
-      const ys = s.shown ? race(r, s.gap) : [];
-      curve(r, 0, ys.map((y, i) => [100 * i, y]), `stroke:var(--${RULE_COLORS[r]});${CURVE}`);
-      // The name goes where along its curve it is clear of the others, the far end first.
-      if (s.shown) mark(r, RULE_NAMES[r], RULE_COLORS[r], 0, [17, 15, 13, 11, 9, 7, 5, 18].map((i) => [100 * i, ys[i]]), true);
+      const y = 113 - 9.5 * order.indexOf(r);
+      curve(r, 0, s.shown ? race(r, s.gap).map((v, i) => [100 * i, v]) : [], `stroke:var(--${RULE_COLORS[r]});${CURVE}`);
+      curve(`key-${r}`, 0, s.shown ? [[50, y], [170, y]] : [], `stroke:var(--${RULE_COLORS[r]});${CURVE}`, false);
+      if (s.shown) mark(r, RULE_NAMES[r], RULE_COLORS[r], 0, [[170, y]], 'right');
     }
   } else {
     const e = estimate(s.p);
