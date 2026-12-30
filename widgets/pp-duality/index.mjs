@@ -97,6 +97,7 @@ export function renderScript(params) {
     `    out.textContent = 'Projective duality swaps points and lines of P\\u00b2 while preserving incidence. Here it is realised concretely by the pole\\u2013polar map of the conic x\\u00b2+y\\u00b2=1: the point (p\\u2093,p\\u1d67) corresponds to the line p\\u2093x+p\\u1d67y=1, and the pairing p\\u2093X+p\\u1d67Y=1 is symmetric, so P lies on the polar of Q exactly when Q lies on the polar of P. The 3\\u00d73 determinant det[[A\\u2093,A\\u1d67,1],[B\\u2093,B\\u1d67,1],[C\\u2093,C\\u1d67,1]] = '+fmt(D)+' detects collinearity of A,B,C; the very same determinant detects concurrency of the three polar lines \\u2014 so collinear points \\u21d4 concurrent lines, exactly. Drag a point onto the line through the other two (or press \\u201cmake collinear\\u201d) and watch the three polars meet at one point: the pole of line ABC. This collinear\\u2194concurrent swap is the prototype of every dual theorem \\u2014 e.g. Pascal (six points on a conic \\u21d2 three collinear) dualises to Brianchon (six tangents \\u21d2 three concurrent).';\n` +
     `  }\n` +
     `  var drag=-1;\n` +
+    `  dragSurface(svg);\n` +
     `  svg.addEventListener('pointermove', function(ev){ if(drag<0) return; var d=dataFromEvent(ev); if(!d) return; P[drag]=[clamp(d[0],XMIN+0.05,XMAX-0.05), clamp(d[1],YMIN+0.05,YMAX-0.05)]; draw(); });\n` +
     `  function endDrag(){ drag=-1; }\n` +
     `  svg.addEventListener('pointerup', endDrag); svg.addEventListener('pointercancel', endDrag); svg.addEventListener('pointerleave', endDrag);\n` +

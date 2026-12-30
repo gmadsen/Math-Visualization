@@ -55,7 +55,7 @@ export function renderScript(params) {
     `    const h=SVG('circle',{cx:p.x,cy:p.y,r:r,fill:(p.color||'var(--cyan)'),stroke:'var(--bg)','stroke-width':1.5});\n` +
     `    // A point locked on both axes is a fixed marker, not a handle: no grab cursor, no drag.\n` +
     `    const pinned=p.lockX&&p.lockY;\n` +
-    `    if(!pinned){ h.style.cursor='grab'; h.style.touchAction='none'; } HL.appendChild(h);\n` +
+    `    if(!pinned){ h.style.cursor='grab'; } HL.appendChild(h);\n` +
     `    let lab=null; if(p.label){ lab=SVG('text',{x:p.x+r+5,y:p.y-r-3,'font-size':12,fill:(p.color||'var(--cyan)')}); lab.textContent=p.label; HL.appendChild(lab); }\n` +
     `    handles.push({h:h,lab:lab,p:p,r:r});\n` +
     `    if(!pinned) h.addEventListener('pointerdown',function(ev){ ev.preventDefault(); drag=p; h.style.cursor='grabbing'; try{h.setPointerCapture(ev.pointerId);}catch(e){} });\n` +
@@ -66,6 +66,7 @@ export function renderScript(params) {
     `  function endDrag(){ drag=null; for(const o of handles) if(!(o.p.lockX&&o.p.lockY)) o.h.style.cursor='grab'; }\n` +
     `  window.addEventListener('pointerup',endDrag); window.addEventListener('pointercancel',endDrag);\n` +
     `  function render(){ draw(); for(const o of handles){ o.h.setAttribute('cx',o.p.x); o.h.setAttribute('cy',o.p.y); if(o.lab){ o.lab.setAttribute('x',o.p.x+o.r+5); o.lab.setAttribute('y',o.p.y-o.r-3); } } }\n` +
+    `  dragSurface(svg);\n` +
     `  pts.forEach(clampPt); render();\n` +
     `})();\n` +
     `</script>`
