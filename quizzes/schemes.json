@@ -5,80 +5,71 @@
       "title": "Prime spectrum and Zariski topology",
       "questions": [
         {
-          "type": "matching",
-          "q": "Match each ring with its prime spectrum $\\operatorname{Spec}(R)$ as a set of points.",
-          "left": [
-            "$\\{(0)\\}\\cup\\{(p):p\\text{ prime}\\}$ — one generic point plus countably many closed points.",
-            "Two closed points — corresponding to the prime divisors of $12$.",
-            "$\\{(0)\\}\\cup\\{(x-a):a\\in k\\}$ — one generic point plus one closed point for each $a\\in k$.",
-            "A single point."
+          "type": "mcq",
+          "q": "At which points of $\\operatorname{Spec}\\mathbb Z$ is $30$ zero?",
+          "choices": [
+            "At $(30)$",
+            "At $(2)$, $(3)$, $(5)$ and $(0)$",
+            "At $(2)$, $(3)$ and $(5)$",
+            "At all $(p)$ with $p\\gt5$"
           ],
-          "right": [
-            "$R = \\mathbb Z/12\\mathbb Z$",
-            "$R = k[x]$ with $k$ algebraically closed",
-            "$R = \\mathbb Q$",
-            "$R = \\mathbb Z$"
-          ],
-          "answer": [
-            1,
-            2,
-            3,
-            0
-          ],
-          "hint": "$\\operatorname{Spec}(R)=\\{\\text{prime ideals}\\}$. Fields have only $(0)$; $\\mathbb Z/n$'s primes correspond to prime divisors of $n$; $k[x]$ over algebraically closed $k$ has primes $(0)$ and $(x-a)$ for $a\\in k$.",
-          "explain": "$\\operatorname{Spec}\\mathbb Z$: primes $(0)$ (generic) and $(p)$ (closed) for each rational prime $p$. $\\operatorname{Spec}\\mathbb Z/12$: only primes $(2),(3)$ survive — note $(0)$ is not prime in $\\mathbb Z/12$ since $\\mathbb Z/12$ has zero-divisors. $\\operatorname{Spec}{}k[x]$ with $k=\\bar k$: primes are $(0)$ (generic) and $(x-a)$ for $a\\in k$ (closed). $\\operatorname{Spec}\\mathbb Q$: only $(0)$ — every field is a one-point scheme."
+          "answer": 2,
+          "explain": "$30\\in(p)$ exactly if $p\\mid30$. And $30\\notin(0)$. The ideal $(30)$ is not prime."
         },
         {
           "type": "numeric",
-          "q": "How many points does $\\operatorname{Spec}\\mathbb{Z}/12\\mathbb{Z}$ have? (Count prime ideals of $\\mathbb Z/12\\mathbb Z$.)",
+          "q": "How many points does $\\operatorname{Spec}\\mathbb Z/12$ have?",
           "answer": 2,
           "tol": 0.000001,
-          "explain": "Prime ideals of $\\mathbb Z/12$ correspond to primes $p$ with $p\\mid 12$, namely $p=2$ and $p=3$. So there are $2$ points."
+          "explain": "The prime ideals of $\\mathbb Z/12$ are the prime ideals of $\\mathbb Z$ that contain $12$: $(2)$ and $(3)$."
         },
         {
           "type": "mcq",
-          "q": "The Zariski-closed sets of $\\operatorname{Spec}(R)$ are:",
+          "q": "$f\\in R$ is zero at every point of $\\operatorname{Spec}R$. What do we know?",
           "choices": [
-            "$V(I)=\\{\\mathfrak p : I\\subseteq \\mathfrak p\\}$ for ideals $I\\subseteq R$",
-            "finite subsets only",
-            "complements of maximal ideals",
-            "singletons $\\{\\mathfrak p\\}$ for each prime"
+            "$f^n=0$ for some $n$",
+            "$f$ is a unit",
+            "$f=0$",
+            "$R$ is a field"
           ],
           "answer": 0,
-          "explain": "The vanishing loci $V(I)=\\{\\mathfrak p\\supseteq I\\}$ define the Zariski topology. They are closed under arbitrary intersection and finite union."
+          "explain": "The elements that lie in all prime ideals are the nilpotent ones. In $\\mathbb Z/4$ the element $2$ is not $0$, but it is zero at the only point."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "Consider $R=k[x,y]/(xy)$. Which of the following correctly describes $\\operatorname{Spec}(R)$ and its irreducible components?",
+          "q": "Which set is $V(I)\\cup V(J)$?",
           "choices": [
-            "It is irreducible with a single generic point $(xy)$",
-            "It has two irreducible components corresponding to $(x)$ and $(y)$, meeting at the maximal ideal $(x,y)$",
-            "It is smooth everywhere and has one component",
-            "It has no closed points because $k[x,y]/(xy)$ is not Noetherian"
+            "$V(I+J)$",
+            "$V(\\sqrt I+\\sqrt J)$",
+            "$V(I)\\cap V(J)$",
+            "$V(I\\cap J)$"
           ],
-          "answer": 1,
-          "explain": "$xy=0$ means any prime contains $x$ or $y$. The minimal primes are $(x)$ and $(y)$, giving two irreducible components (the two coordinate axes). They meet at the closed point $(x,y)$, making $\\operatorname{Spec}(R)$ reducible."
+          "answer": 3,
+          "explain": "A prime ideal contains $I\\cap J$ exactly if it contains $I$ or $J$, because $IJ\\subseteq I\\cap J$. The sum $I+J$ gives the intersection.",
+          "hint": "At which points are all products of an element of $I$ and an element of $J$ zero?"
         },
         {
           "type": "numeric",
-          "q": "How many points does $\\operatorname{Spec}(\\mathbb{Z}[x]/(x^2+1))$ have that lie over the prime $(2)\\subset\\mathbb{Z}$? (Count prime ideals of $\\mathbb{Z}[x]/(x^2+1)$ above $2$.)",
-          "answer": 1,
+          "q": "How many points does $\\operatorname{Spec}(\\mathbb F_2\\times\\mathbb F_3\\times\\mathbb Z/8)$ have?",
+          "answer": 3,
           "tol": 0.000001,
-          "explain": "Over $(2)$: $\\mathbb{F}_2[x]/(x^2+1)=\\mathbb{F}_2[x]/(x+1)^2$ since $x^2+1=(x+1)^2$ in characteristic $2$. This quotient has a unique prime $(x+1)$, so there is exactly $1$ prime above $2$."
+          "explain": "A prime ideal of a product of rings belongs to a prime ideal of one of the factors. $\\mathbb F_2$, $\\mathbb F_3$ and $\\mathbb Z/8$ have one each.",
+          "hint": "How many prime ideals has each factor?"
         },
         {
           "type": "mcq",
-          "q": "Let $I=(x^2,y)\\subset k[x,y]$. Which statement about $V(I)\\subset\\operatorname{Spec}(k[x,y])$ is correct?",
+          "q": "Why do we take the prime ideals as points, and not only the maximal ones?",
           "choices": [
-            "$V(I)=V(\\sqrt{I})=V((x,y))$ as sets, even though $I\\ne\\sqrt{I}$",
-            "$V(I)=V((x^2,y))$ consists of two distinct closed points",
-            "$V(I)$ is empty because $I$ contains a unit",
-            "$V(I)=V((x,y^2))$ since the two ideals generate the same ring"
+            "Because a ring can have no maximal ideal",
+            "Because the inverse image of a prime ideal is prime, but that of a maximal ideal need not be maximal",
+            "Because the inverse image of a maximal ideal under a homomorphism is always maximal",
+            "Because $V(I)$ is closed only for prime ideals $I$"
           ],
-          "answer": 0,
-          "explain": "The radical $\\sqrt{(x^2,y)}=(x,y)$ because any prime containing $x^2$ must contain $x$. Hence $V(I)=V(\\sqrt{I})=V((x,y))$, the single closed point $(x,y)$. The scheme-theoretic structure differs (nilpotents exist), but the underlying set is the same."
+          "answer": 1,
+          "explain": "For $\\mathbb Z\\to\\mathbb Q$ the inverse image of the maximal ideal $(0)$ is $(0)$, and this is not maximal in $\\mathbb Z$. With prime ideals each homomorphism gives a map of the spectra.",
+          "hint": "Look at the homomorphism $\\mathbb Z\\to\\mathbb Q$."
         }
       ]
     },
@@ -86,80 +77,76 @@
       "title": "Structure sheaf and affine schemes",
       "questions": [
         {
-          "type": "matching",
-          "q": "Match each piece of structure on the affine scheme $X=\\operatorname{Spec}(R)$ with the algebraic object it corresponds to.",
-          "left": [
-            "Global sections $\\mathcal O_X(X)$",
-            "Sections on a distinguished open $\\mathcal O_X(D(f))$ for $f\\in R$",
-            "Stalk $\\mathcal O_{X,\\mathfrak p}$ at a prime $\\mathfrak p$",
-            "Residue field $\\kappa(\\mathfrak p)$ at $\\mathfrak p$"
+          "type": "mcq",
+          "q": "What is $\\mathcal O(D(6))$ on $\\operatorname{Spec}\\mathbb Z$?",
+          "choices": [
+            "$\\mathbb Z/6$",
+            "The fractions whose denominators have only the prime divisors $2$ and $3$",
+            "The fractions whose denominators are not divisible by $2$ or $3$",
+            "$\\mathbb Q$"
           ],
-          "right": [
-            "Localization $R_f = R[f^{-1}]$ — invert $f$ to allow $1/f$ as a function on $D(f)$.",
-            "Localization $R_{\\mathfrak p}$ — a local ring with maximal ideal $\\mathfrak pR_{\\mathfrak p}$.",
-            "$\\operatorname{Frac}(R/\\mathfrak p) = R_{\\mathfrak p}/\\mathfrak pR_{\\mathfrak p}$ — the residue field of the local ring.",
-            "$R$ — the original ring."
-          ],
-          "answer": [
-            1,
-            2,
-            3,
-            0
-          ],
-          "hint": "The structure sheaf of $\\operatorname{Spec}(R)$ is engineered so that global sections give back $R$, distinguished-open sections invert the corresponding element, stalks localize at the prime, and residue fields are quotient + Frac.",
-          "explain": "On $X=\\operatorname{Spec}(R)$: $\\mathcal O_X(X)=R$, $\\mathcal O_X(D(f))=R_f$, $\\mathcal O_{X,\\mathfrak p}=R_{\\mathfrak p}$, and the residue field is $\\kappa(\\mathfrak p)=\\operatorname{Frac}(R/\\mathfrak p)$. The first three are the engine of the equivalence $\\operatorname{CommRing}^{\\mathrm{op}}\\cong\\mathrm{AffSch}$; the residue field captures the value of a 'function' at the point $\\mathfrak p$."
+          "answer": 1,
+          "explain": "$\\mathcal O(D(6))=\\mathbb Z[\\frac16]$. The denominators may be zero only outside $D(6)$, that is, at $(2)$ and $(3)$."
         },
         {
           "type": "mcq",
-          "q": "For the distinguished open $D(f)=\\{\\mathfrak p : f\\notin \\mathfrak p\\}\\subset \\operatorname{Spec}(R)$, the ring of sections is:",
+          "q": "At which points of $\\operatorname{Spec}\\mathbb Z$ does $\\frac{10}{12}$ have a pole?",
           "choices": [
-            "$R/(f)$",
-            "$R[f]$",
-            "the localization $R_f = R[f^{-1}]$",
-            "the quotient field of $R$"
+            "Only at $(2)$",
+            "Only at $(3)$",
+            "At $(2)$, $(3)$ and $(5)$",
+            "At $(2)$ and $(3)$"
           ],
-          "answer": 2,
-          "explain": "$\\mathcal O(D(f))=R_f$: inverting $f$ allows $1/f$ as a regular function exactly on the locus where $f$ does not vanish."
+          "answer": 3,
+          "explain": "$\\frac{10}{12}=\\frac56$, and $6=2\\cdot3$."
         },
         {
           "type": "numeric",
-          "q": "The residue field $\\kappa(\\mathfrak p)$ at the generic point $\\mathfrak p=(0)$ of $\\operatorname{Spec}\\mathbb{Z}$ is $\\mathbb Q$. What is its characteristic?",
-          "answer": 0,
+          "q": "What is the value of $\\frac12$ at the point $(7)$? Give the number from $0$ to $6$.",
+          "answer": 4,
           "tol": 0.000001,
-          "explain": "$\\mathbb Q$ has characteristic $0$. By contrast $\\kappa((p))=\\mathbb F_p$ at a closed point has characteristic $p$ — different points can have residue fields of different characteristics."
+          "explain": "$2\\cdot4=8$, and this is $1$ modulo $7$."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "For $R=k[x]/(x^2)$ (the dual numbers), $\\operatorname{Spec}(R)$ has a single point $\\mathfrak m=(x)$. The stalk $\\mathcal{O}_{\\mathfrak m}$ equals $R_{\\mathfrak m}$. Which statement about sections on the unique non-empty open set is correct?",
+          "q": "$U$ is the affine plane over $K$ without the closed point $(x,y)$. What is $\\mathcal O(U)$?",
           "choices": [
-            "$\\mathcal{O}(\\operatorname{Spec}{}R)=R$ and there are nilpotents: $x^2=0$ in $R$",
-            "$\\mathcal{O}(\\operatorname{Spec}{}R)=k$ because sheaves always see reduced rings",
-            "$\\mathcal{O}(\\operatorname{Spec}{}R)=k[x]$ since we must invert all elements",
-            "The structure sheaf is undefined when $R$ has nilpotents"
+            "$K[x,y]$",
+            "$K[x,y,\\frac1{xy}]$",
+            "$K[x,y,\\frac1x]$",
+            "$K(x,y)$"
           ],
           "answer": 0,
-          "explain": "Global sections of $\\mathcal{O}$ on $\\operatorname{Spec}(R)$ equal $R$ itself. The nilpotent $x$ is a legitimate global section; scheme theory allows non-reduced rings and their nilpotents encode infinitesimal thickening."
+          "explain": "$U=D(x)\\cup D(y)$. A function lies in $K[x,y]_x$ and in $K[x,y]_y$, so its reduced denominator is a constant.",
+          "hint": "Write $U$ as a union of two basic open sets."
         },
         {
           "type": "mcq",
-          "q": "Let $f:\\operatorname{Spec}(B)\\to\\operatorname{Spec}(A)$ be the morphism induced by a ring map $\\phi:A\\to B$. The image of a prime $\\mathfrak q\\subset B$ under $f$ is:",
+          "q": "The sets $D(f_1),\\dots,D(f_k)$ cover $\\operatorname{Spec}R$. Which statement is equivalent to this?",
           "choices": [
-            "$\\phi(\\mathfrak q)$, the direct image ideal",
-            "$\\phi^{-1}(\\mathfrak q)$, the contraction of $\\mathfrak q$ to $A$",
-            "$B/\\mathfrak q$",
-            "The radical $\\sqrt{\\phi(\\mathfrak q)}$"
+            "One of the $f_i$ is a unit",
+            "$f_1\\cdots f_k$ is a unit",
+            "$1=\\sum r_if_i$ with some $r_i\\in R$",
+            "$f_1\\cdots f_k=0$"
           ],
-          "answer": 1,
-          "explain": "The continuous map on spectra sends $\\mathfrak q$ to $f(\\mathfrak q)=\\phi^{-1}(\\mathfrak q)=\\{a\\in A:\\phi(a)\\in\\mathfrak q\\}$, which is prime in $A$ because $\\phi$ is a ring homomorphism."
+          "answer": 2,
+          "explain": "They cover $\\operatorname{Spec}R$ exactly if no prime ideal contains all $f_i$. This means that the ideal $(f_1,\\dots,f_k)$ is $R$. For example $D(2)$ and $D(3)$ cover $\\operatorname{Spec}\\mathbb Z$.",
+          "hint": "What does it mean if a prime ideal contains all $f_i$?"
         },
         {
-          "type": "numeric",
-          "q": "Let $R=\\mathbb{Z}[i]=\\mathbb{Z}[x]/(x^2+1)$. The prime $(3)\\subset\\mathbb{Z}$ splits in $R$ as $(3)=(3,i-?)(3,i+?)$ because $x^2+1=(x-1)(x+1)\\pmod{3}$ is incorrect; in fact $x^2+1$ is irreducible mod $3$. How many primes of $R$ lie over $(3)$?",
-          "answer": 1,
-          "tol": 0.000001,
-          "explain": "$x^2+1\\pmod{3}$: checking $x=0,1,2$ gives $1,2,2$ — no root, so $x^2+1$ is irreducible over $\\mathbb{F}_3$. Thus $(3)$ remains prime in $\\mathbb{Z}[i]$ (it is inert), and there is exactly $1$ prime of $\\mathbb{Z}[i]$ above $3$."
+          "type": "mcq",
+          "q": "$R=\\mathbb Z/12$. Which ring is $\\mathcal O(D(3))=R_3$?",
+          "choices": [
+            "$\\mathbb Z/12$",
+            "$\\mathbb Z/3$",
+            "$\\mathbb Z/4$",
+            "$0$"
+          ],
+          "answer": 2,
+          "explain": "$\\mathbb Z/12\\cong\\mathbb Z/4\\times\\mathbb Z/3$. The element $3$ is a unit in $\\mathbb Z/4$ and $0$ in $\\mathbb Z/3$. So only the factor $\\mathbb Z/4$ remains.",
+          "hint": "Use $\\mathbb Z/12\\cong\\mathbb Z/4\\times\\mathbb Z/3$."
         }
       ]
     },
@@ -168,68 +155,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The projective line $\\mathbb P^1_k$ is built by gluing two copies of $\\mathbb A^1_k=\\operatorname{Spec}{}k[x]$ and $\\operatorname{Spec}{}k[y]$ along the overlap $\\{x\\ne 0\\}\\cong\\{y\\ne 0\\}$ via:",
+          "q": "$U=\\operatorname{Spec}K[x]$ and $V=\\operatorname{Spec}K[y]$ are glued by $y=\\frac1x$. Where is the function $x^2$ not defined?",
           "choices": [
-            "$y=x$",
-            "$y=-x$",
-            "$y=1/x$",
-            "$y=x^2$"
+            "At the point $y=0$",
+            "At the point $x=0$",
+            "At both points",
+            "It is defined everywhere"
           ],
-          "answer": 2,
-          "explain": "The transition is $y=1/x$: on the overlap $\\operatorname{Spec}{}k[x,x^{-1}]=\\operatorname{Spec}{}k[y,y^{-1}]$ with $y$ inverse to $x$. The two origins become $0$ and $\\infty$."
-        },
-        {
-          "type": "numeric",
-          "q": "How many closed points does $\\mathbb P^1_{\\mathbb F_q}$ have over a finite field $\\mathbb F_q$? Give the answer for $q=5$.",
-          "answer": 6,
-          "tol": 0.000001,
-          "explain": "$|\\mathbb P^1(\\mathbb F_q)|=q+1$. For $q=5$ that is $5+1=6$ closed points: the $5$ values of $x\\in\\mathbb F_5$ plus the point at infinity."
+          "answer": 0,
+          "explain": "On $V$ the function is $y^{-2}$. It has a pole at $y=0$, the point at infinity."
         },
         {
           "type": "mcq",
-          "q": "Which statement about $\\mathbb P^1_k$ is TRUE?",
+          "q": "Why is $\\mathbb P^1_K$ not an affine scheme?",
           "choices": [
-            "$\\mathbb P^1_k$ is affine",
-            "$\\mathbb P^1_k$ is not affine but is covered by two affine opens",
-            "$\\mathbb P^1_k$ has no affine open subsets",
-            "$\\mathbb P^1_k$ is disconnected"
+            "Because it is covered by two open sets",
+            "Because it is not reduced",
+            "Because it is not separated",
+            "Because its only functions are the constants, but it has more than one point"
+          ],
+          "answer": 3,
+          "explain": "An affine scheme is $\\operatorname{Spec}$ of its ring of functions. $\\operatorname{Spec}K$ has one point."
+        },
+        {
+          "type": "mcq",
+          "q": "Two affine lines are glued by $y=x$ outside $0$. What do we get?",
+          "choices": [
+            "The affine line",
+            "A line with two origins",
+            "The projective line",
+            "Two lines that cross in one point"
           ],
           "answer": 1,
-          "explain": "$\\mathbb P^1_k$ is the classic non-affine scheme. Global sections of $\\mathcal O$ are just $k$ (too few for an affine of positive dimension), yet it is covered by two affine charts $\\mathbb A^1_k$."
+          "explain": "All points except the two origins are identified. The two origins stay different points."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "To glue two affine schemes $X_1=\\operatorname{Spec}(A_1)$ and $X_2=\\operatorname{Spec}(A_2)$ along open subsets $U_{12}\\subset X_1$ and $U_{21}\\subset X_2$ via an isomorphism $\\varphi:U_{12}\\xrightarrow{\\sim}U_{21}$, which cocycle condition must hold when gluing three affines $X_1,X_2,X_3$?",
+          "q": "$X$ is the line over $K$ with two origins. What is $\\mathcal O(X)$?",
           "choices": [
-            "No condition is needed; any collection of pairwise gluing data yields a scheme",
-            "The overlap isomorphisms must satisfy $\\varphi_{31}=\\varphi_{32}\\circ\\varphi_{21}$ on $U_{12}\\cap U_{13}$",
-            "Each $\\varphi_{ij}$ must be the identity map",
-            "The triple overlaps must be empty"
+            "$K$",
+            "$K[x]$",
+            "$K[x]\\times K[x]$",
+            "$K[x,x^{-1}]$"
           ],
           "answer": 1,
-          "explain": "The cocycle condition $\\varphi_{ki}=\\varphi_{kj}\\circ\\varphi_{ji}$ on triple overlaps ensures the local isomorphisms are consistent; without it the resulting space may fail to be a scheme (or may not even be well-defined as a ringed space)."
+          "explain": "A function is a pair of polynomials $g(x)$, $h(y)$ that agree for $y=x$. So $g=h$ is any polynomial.",
+          "hint": "A function is a pair of polynomials that agree on the overlap."
         },
         {
           "type": "numeric",
-          "q": "The projective space $\\mathbb{P}^n_k$ is covered by $n+1$ standard affine charts $D_+(x_i)\\cong\\mathbb{A}^n_k$. For $n=3$, how many affine charts are in the standard cover?",
-          "answer": 4,
+          "q": "$\\mathbb P^1_K$ is covered by $U=\\operatorname{Spec}K[x]$ and $V=\\operatorname{Spec}K[\\frac1x]$. How many points lie in $U$, but not in $V$?",
+          "answer": 1,
           "tol": 0.000001,
-          "explain": "$\\mathbb{P}^3_k$ is covered by $D_+(x_0),D_+(x_1),D_+(x_2),D_+(x_3)$, giving $n+1=4$ affine charts."
+          "explain": "Only the point $x=0$. The generic point lies in both.",
+          "hint": "Where is $\\frac1x$ not defined?"
         },
         {
           "type": "mcq",
-          "q": "Which is a correct counterexample showing that a scheme obtained by gluing affines need not be separated?",
+          "q": "We want to glue three schemes along isomorphisms $\\varphi_{ij}$. Which condition do we need on the triple overlaps?",
           "choices": [
-            "$\\mathbb{P}^1_k$ — the diagonal $\\Delta\\subset\\mathbb{P}^1_k\\times\\mathbb{P}^1_k$ is not closed",
-            "The affine line with doubled origin: glue two copies of $\\mathbb{A}^1_k$ along $\\mathbb{A}^1_k\\setminus\\{0\\}$ via the identity; the diagonal is not closed",
-            "$\\operatorname{Spec}(k)$ — a point is not separated",
-            "$\\mathbb{A}^2_k$ — it fails the valuative criterion of separatedness"
+            "$\\varphi_{ik}=\\varphi_{jk}\\circ\\varphi_{ij}$",
+            "$\\varphi_{ij}=\\varphi_{jk}$",
+            "$\\varphi_{ij}\\circ\\varphi_{ij}=\\operatorname{id}$",
+            "The triple overlap is empty"
           ],
-          "answer": 1,
-          "hint": "Think of a classic Hausdorff-failure analogue in point-set topology.",
-          "explain": "The line with doubled origin is the standard non-separated scheme: two copies of $\\mathbb{A}^1_k$ glued on the complement of the origin. The two origins cannot be separated by open sets, and the diagonal is not closed in the product, violating separatedness."
+          "answer": 0,
+          "explain": "To go from $i$ to $k$ directly must be the same as to go over $j$. Otherwise a point would be identified with two different points of one piece.",
+          "hint": "Go from the first piece to the third one in two ways."
         }
       ]
     },
@@ -237,69 +231,71 @@
       "title": "Closed subschemes, reducedness, and irreducibility",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Closed subschemes of $\\operatorname{Spec} R$ correspond bijectively to:",
-          "choices": [
-            "prime ideals of $R$",
-            "arbitrary ideals $I\\subseteq R$",
-            "maximal ideals of $R$",
-            "radical ideals of $R$ only"
-          ],
-          "answer": 1,
-          "explain": "Each ideal $I\\subseteq R$ gives a closed subscheme $\\operatorname{Spec}(R/I)\\hookrightarrow\\operatorname{Spec}{}R$, and distinct ideals give distinct subschemes (even when their radicals — hence underlying sets — agree). Radical ideals pick out only the reduced closed subschemes.",
-          "hint": "Different ideals with the same $\\sqrt{I}$ can still define different subschemes."
-        },
-        {
-          "type": "mcq",
-          "q": "The ring $R=k[x,y]/(xy)$ has how many irreducible components when viewed as $\\operatorname{Spec}{}R$?",
-          "choices": [
-            "0",
-            "1",
-            "2",
-            "infinitely many"
-          ],
-          "answer": 2,
-          "explain": "The minimal primes of $k[x,y]/(xy)$ are $(x)$ and $(y)$, corresponding to the two coordinate axes. So $\\operatorname{Spec}{}R$ is the union of two irreducible components meeting at the origin."
-        },
-        {
           "type": "numeric",
-          "q": "The ideal $I=(x^2,xy,y^2)\\subset k[x,y]$ has radical $\\sqrt I = (x,y)$. As a $k$-vector space the quotient $k[x,y]/I$ has what dimension (the length of the fat point)?",
+          "q": "What is the dimension of the ring $K[x]/(x^3)$ as a vector space over $K$?",
           "answer": 3,
           "tol": 0.000001,
-          "explain": "A $k$-basis of $k[x,y]/(x^2,xy,y^2)$ is $\\{1,x,y\\}$, so the quotient has $k$-dimension $3$. The reduced point has length $1$, so this is a non-reduced length-$3$ scheme concentrated at the origin."
+          "explain": "$1,x,x^2$ is a basis. The spectrum is one point, but the ring remembers three dimensions."
+        },
+        {
+          "type": "mcq",
+          "q": "Which two ideals of $K[x]$ give the same closed set, but different closed subschemes?",
+          "choices": [
+            "$(x)$ and $(x-1)$",
+            "$(x)$ and $(x^2-x)$",
+            "$(x)$ and $(2x)$, with $2\\ne0$ in $K$",
+            "$(x)$ and $(x^2)$"
+          ],
+          "answer": 3,
+          "explain": "$\\sqrt{(x^2)}=(x)$, so $V$ is the same. But $K[x]/(x^2)$ has a nilpotent element, and $K[x]/(x)=K$ has none. The ideals $(x)$ and $(2x)$ are equal."
+        },
+        {
+          "type": "mcq",
+          "q": "Which scheme is reduced, but not irreducible?",
+          "choices": [
+            "$\\operatorname{Spec}K[x,y]/(xy)$",
+            "$\\operatorname{Spec}K[x,y]/(y-x^2)$",
+            "$\\operatorname{Spec}K[x,y]/(x^2)$",
+            "$\\operatorname{Spec}K[x]/(x^2)$"
+          ],
+          "answer": 0,
+          "explain": "It is the union of the two axes, and $(xy)$ is its own radical."
         }
       ],
       "hard": [
         {
-          "type": "mcq",
-          "q": "Let $R = k[x,y]/(x^2-y^3)$ (cuspidal cubic). Which statement is TRUE?",
-          "choices": [
-            "$R$ is reduced and $\\operatorname{Spec}{}R$ is irreducible",
-            "$R$ has nilpotents, so $\\operatorname{Spec}{}R$ is non-reduced",
-            "$\\operatorname{Spec}{}R$ is reducible with two components",
-            "$R$ is a field, so $\\operatorname{Spec}{}R$ is a single reduced point"
-          ],
-          "answer": 0,
-          "explain": "$x^2-y^3$ is irreducible in $k[x,y]$ (it is a prime, since $k[x,y]$ is a UFD and the polynomial is irreducible), so $R=k[x,y]/(x^2-y^3)$ is an integral domain — reduced, and $\\operatorname{Spec}{}R$ is irreducible with generic point $(0)$. The cusp at the origin is a singular point, but singular $\\ne$ non-reduced."
-        },
-        {
-          "type": "mcq",
-          "q": "The reduced subscheme underlying the closed subscheme $V(I)\\subset\\operatorname{Spec}{}R$ is:",
-          "choices": [
-            "$\\operatorname{Spec}(R/I)$",
-            "$\\operatorname{Spec}(R/\\sqrt{I})$",
-            "$\\operatorname{Spec}(R_{I})$ (localization at $I$)",
-            "$\\operatorname{Spec}(R/I^2)$"
-          ],
-          "answer": 1,
-          "explain": "Passing to the radical $\\sqrt I$ kills all nilpotents in the quotient. The reduced subscheme with the same underlying set $V(I)$ is $\\operatorname{Spec}(R/\\sqrt I)$; the inclusion $\\sqrt I\\supseteq I$ induces a natural closed immersion $\\operatorname{Spec}(R/\\sqrt I)\\hookrightarrow\\operatorname{Spec}(R/I)$."
-        },
-        {
           "type": "numeric",
-          "q": "How many minimal primes does $R=\\mathbb Z[x]/(6x) = \\mathbb Z[x]/(2\\cdot 3\\cdot x)$ have? (Equivalently, how many irreducible components does $\\operatorname{Spec}{}R$ have?)",
+          "q": "Over $\\mathbb C$, how many points does the closed subscheme of the plane given by $(y-x^2,\\ y^2-y)$ have?",
           "answer": 3,
           "tol": 0.000001,
-          "explain": "In $\\mathbb Z[x]$, the prime $(6x)=(2)\\cap(3)\\cap(x)$ factors as a meet of three minimal primes over $(6x)$: $(2)$, $(3)$, and $(x)$. In $\\mathbb Z[x]/(6x)$ these become the three minimal primes, so $\\operatorname{Spec}{}R$ has $3$ irreducible components."
+          "explain": "With $y=x^2$ we get $x^4-x^2=x^2(x-1)(x+1)$. So $x$ is $0$, $1$ or $-1$. At $0$ the point is double, and the ring has dimension $4$.",
+          "hint": "Put $y=x^2$ into the second equation."
+        },
+        {
+          "type": "mcq",
+          "q": "Which ideal is the radical of $(12)$ in $\\mathbb Z$?",
+          "choices": [
+            "$(12)$",
+            "$(2)$",
+            "$(6)$",
+            "$(4)$"
+          ],
+          "answer": 2,
+          "explain": "The numbers that are zero at $(2)$ and $(3)$ are the multiples of $6$.",
+          "hint": "Which numbers have a power that is divisible by $12$?"
+        },
+        {
+          "type": "mcq",
+          "q": "A morphism $\\operatorname{Spec}K[\\varepsilon]/(\\varepsilon^2)\\to\\operatorname{Spec}K[x]$ over $K$ is given by $x\\mapsto a+b\\varepsilon$. Where does the function $f\\in K[x]$ go?",
+          "choices": [
+            "To $f(a)$",
+            "To $f(a)+f(b)\\,\\varepsilon$",
+            "To $f(a)+b\\,f'(a)\\,\\varepsilon$",
+            "To $f(a+b)$"
+          ],
+          "answer": 2,
+          "explain": "$(a+b\\varepsilon)^n=a^n+n\\,a^{n-1}b\\,\\varepsilon$, because $\\varepsilon^2=0$. So the map picks a point and a direction, and the function is differentiated.",
+          "hint": "Compute $(a+b\\varepsilon)^2$."
         }
       ]
     },
@@ -308,62 +304,60 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "What is the Krull dimension of $\\operatorname{Spec} k[x_1,x_2,x_3,x_4]$?",
-          "answer": 4,
+          "q": "What is the dimension of $\\operatorname{Spec}\\mathbb Z[x]$?",
+          "answer": 2,
           "tol": 0.000001,
-          "explain": "$\\dim k[x_1,\\dots,x_n]=n$, realised by the chain $(0)\\subsetneq(x_1)\\subsetneq(x_1,x_2)\\subsetneq(x_1,x_2,x_3)\\subsetneq(x_1,x_2,x_3,x_4)$. For $n=4$ this gives dimension $4$."
+          "explain": "$(0)\\subset(p)\\subset(p,x)$ is a chain of length $2$, and there is no longer one."
         },
         {
           "type": "numeric",
-          "q": "What is $\\dim\\operatorname{Spec}\\mathbb Z$?",
-          "answer": 1,
+          "q": "What is the dimension of $\\operatorname{Spec}K[x]/(x^5)$?",
+          "answer": 0,
           "tol": 0.000001,
-          "explain": "The longest chain of primes in $\\mathbb Z$ is $(0)\\subsetneq(p)$ for any prime $p$ — length $1$. So $\\dim\\operatorname{Spec}\\mathbb Z=1$; geometrically it is a 'curve' indexed by primes plus a generic point."
+          "explain": "There is only one point. Nilpotent elements do not change the dimension."
         },
         {
           "type": "mcq",
-          "q": "For a finite-type scheme $X$ over a field $k$, the dimension of $X$ at a closed point $x\\in X$ is:",
+          "q": "Which chain of prime ideals in $K[x,y]$ has length $2$?",
           "choices": [
-            "always $0$ because $x$ is a point",
-            "the Krull dimension of the local ring $\\mathcal O_{X,x}$",
-            "the $k$-vector space dimension of $\\mathcal O_{X,x}$",
-            "the number of generators of the maximal ideal $\\mathfrak m_x$"
+            "$(0)\\subset(x)\\subset(x,\\,y-1)$",
+            "$(0)\\subset(x)$",
+            "$(0)\\subset(xy)\\subset(x,\\,y)$",
+            "$(x)\\subset(x,\\,y)$"
           ],
-          "answer": 1,
-          "explain": "Dimension is a local invariant: $\\dim_x X = \\dim \\mathcal O_{X,x}$, the Krull dimension of the local ring at $x$. The global $\\dim X$ is the supremum over closed points (on a finite-type scheme over a field)."
+          "answer": 0,
+          "explain": "It has two steps. The ideal $(xy)$ is not prime."
         }
       ],
       "hard": [
         {
           "type": "numeric",
-          "q": "What is $\\dim\\operatorname{Spec}\\mathbb Z[x_1,x_2]$?",
-          "answer": 3,
+          "q": "What is the dimension of $\\operatorname{Spec}K[x,y,z]/(xz,\\,yz)$?",
+          "answer": 2,
           "tol": 0.000001,
-          "explain": "For a Noetherian ring $A$, $\\dim A[x]=\\dim A + 1$. Starting from $\\dim\\mathbb Z = 1$: $\\dim\\mathbb Z[x_1]=2$, $\\dim\\mathbb Z[x_1,x_2]=3$. A maximal chain is $(0)\\subsetneq(p)\\subsetneq(p,x_1)\\subsetneq(p,x_1,x_2)$ for any prime $p$."
+          "explain": "$xz=yz=0$ means $z=0$ or $x=y=0$. This is a plane together with a line. The dimension is that of the largest component.",
+          "hint": "Which components does it have?"
         },
         {
           "type": "mcq",
-          "q": "Let $X=\\operatorname{Spec}(k[x,y]/(xy))$ be the union of two coordinate axes. Which statement is TRUE?",
+          "q": "$X$ is an integral scheme of finite type over $K$ with the function field $\\kappa(\\eta)=K(s,t)$, where $s$ and $t$ are independent variables. Which scheme can $X$ be?",
           "choices": [
-            "$\\dim X=2$ because $X\\subset\\mathbb A^2_k$",
-            "$\\dim X=1$, and $X$ is equidimensional",
-            "$\\dim X=0$ because $X$ is reducible",
-            "$\\dim X$ is undefined because $X$ is not irreducible"
+            "$\\mathbb P^1_K$",
+            "$\\mathbb A^3_K$",
+            "$\\operatorname{Spec}K(s,t)$",
+            "$\\mathbb P^2_K$"
           ],
-          "answer": 1,
-          "explain": "The two irreducible components are the axes $V(x)$ and $V(y)$, each a copy of $\\mathbb A^1_k$ of dimension $1$. So $\\dim X=\\max=1$, and since both components have the same dimension, $X$ is equidimensional."
+          "answer": 3,
+          "explain": "The dimension is the transcendence degree, and it is $2$. $\\operatorname{Spec}K(s,t)$ has the right field, but it is not of finite type over $K$.",
+          "hint": "What is the dimension of $X$?"
         },
         {
-          "type": "mcq",
-          "q": "For the projective space $\\mathbb P^n_k$, which assertion is correct?",
-          "choices": [
-            "$\\dim\\mathbb P^n_k=n+1$ because of the extra point at infinity",
-            "$\\dim\\mathbb P^n_k=n$; each affine chart $D_+(x_i)\\cong\\mathbb A^n_k$ has dimension $n$ and gluing preserves local dimension",
-            "$\\dim\\mathbb P^n_k=0$ because $\\mathcal O(\\mathbb P^n_k)=k$",
-            "$\\dim\\mathbb P^n_k$ depends on the choice of homogeneous coordinates"
-          ],
-          "answer": 1,
-          "explain": "Dimension is a local notion. $\\mathbb P^n_k$ is covered by $n+1$ open affine charts each isomorphic to $\\mathbb A^n_k$, so $\\dim\\mathbb P^n_k=n$. The fact that global sections are just $k$ is irrelevant to dimension (and is what distinguishes projective from affine)."
+          "type": "numeric",
+          "q": "What is the dimension of the ring $\\mathbb Z_{(3)}[x]$, that is, of $\\operatorname{Spec}\\mathbb Z_{(3)}[x]$?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "$(0)\\subset(3)\\subset(3,x)$ has length $2$, and the dimension is at most that of $\\mathbb Z[x]$.",
+          "hint": "Look for a chain that uses $3$ and $x$."
         }
       ]
     },
@@ -372,67 +366,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "In $\\operatorname{Spec}\\mathbb Z[x]$, the closure of the prime $(x)$ equals:",
+          "q": "$\\mathfrak p$ is a point of $\\operatorname{Spec}R$. When is it a closed point?",
           "choices": [
-            "the single point $(x)$ itself",
-            "the 'axis' $V(x) = \\{\\mathfrak p : x\\in\\mathfrak p\\}$, e.g. all primes of the form $(x,p)$ or $(x)$",
-            "all of $\\operatorname{Spec}\\mathbb Z[x]$",
-            "the empty set"
+            "If $\\mathfrak p=(0)$",
+            "If $\\mathfrak p$ is maximal",
+            "If $\\mathfrak p$ is generated by one element",
+            "Always"
           ],
           "answer": 1,
-          "explain": "The closure of a prime $\\mathfrak p$ is $V(\\mathfrak p)=\\{\\mathfrak q\\supseteq\\mathfrak p\\}$. For $\\mathfrak p=(x)$, these are all primes containing $x$, which are exactly $(x)$ itself together with all $(x,p)$ for $p$ prime — the entire 'vertical axis' of $\\operatorname{Spec}\\mathbb Z[x]$."
+          "explain": "$\\overline{\\{\\mathfrak p\\}}=V(\\mathfrak p)$ consists of the prime ideals that contain $\\mathfrak p$. It is only $\\{\\mathfrak p\\}$ exactly if $\\mathfrak p$ is maximal."
         },
         {
           "type": "mcq",
-          "q": "A generic point of an irreducible closed subset $Z\\subseteq\\operatorname{Spec}{}R$ is:",
+          "q": "Which point lies in the closure of $(x)$ in $\\operatorname{Spec}K[x,y]$?",
           "choices": [
-            "any closed point of $Z$",
-            "the unique point $\\eta\\in Z$ whose closure is all of $Z$",
-            "the set of all maximal ideals in $Z$",
-            "the complement of $Z$ in $\\operatorname{Spec}{}R$"
+            "$(0)$",
+            "$(x,\\,y-5)$",
+            "$(x-1,\\,y)$",
+            "$(y)$"
           ],
           "answer": 1,
-          "explain": "Every irreducible closed subset $Z$ of a scheme has a unique generic point $\\eta$ with $\\overline{\\{\\eta\\}}=Z$. For $Z=V(\\mathfrak p)$ with $\\mathfrak p$ prime minimal with that property, the generic point is exactly $\\mathfrak p$ itself."
+          "explain": "The closure of $(x)$ consists of the prime ideals that contain $x$. This is the $y$-axis with all its points."
         },
         {
-          "type": "numeric",
-          "q": "How many generic points does the scheme $\\operatorname{Spec}(k[x,y]/(xy))$ have? (Count minimal primes.)",
-          "answer": 2,
-          "tol": 0.000001,
-          "explain": "The minimal primes of $k[x,y]/(xy)$ are $(x)$ and $(y)$, one per irreducible component (the two coordinate axes). Each is the generic point of its component, so the scheme has $2$ generic points."
+          "type": "mcq",
+          "q": "$f\\in\\mathbb C[x]$ is not $0$. What do we know about $D(f)$?",
+          "choices": [
+            "It is finite",
+            "It contains $(0)$ and only finitely many closed points",
+            "It contains all closed points, but not $(0)$",
+            "It contains $(0)$ and all but finitely many closed points"
+          ],
+          "answer": 3,
+          "explain": "$f$ has finitely many zeros, and $f\\notin(0)$."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "Let $\\mathfrak p\\leadsto\\mathfrak q$ denote specialization (i.e. $\\mathfrak p\\subseteq\\mathfrak q$). Which statement about specialization in $\\operatorname{Spec}\\mathbb Z[x]$ is correct?",
+          "q": "Which ring has a spectrum with two points, where exactly one of them is open?",
           "choices": [
-            "$(0)\\leadsto(p)\\leadsto(p,x-a)$ for every prime $p$ and integer $a$",
-            "Specialization is symmetric: $\\mathfrak p\\leadsto\\mathfrak q$ implies $\\mathfrak q\\leadsto\\mathfrak p$",
-            "Closed points can specialize to generic points",
-            "$(p,x)\\leadsto(0)$ because the zero ideal is the smallest prime"
+            "$\\mathbb Z_{(5)}$, the fractions without a $5$ in the denominator",
+            "$\\mathbb Q$",
+            "$\\mathbb Z/6$",
+            "$\\mathbb Q[x]/(x^2)$"
           ],
           "answer": 0,
-          "explain": "Specialization flows from smaller (more generic) to larger (more special): $(0)\\subsetneq(p)\\subsetneq(p,x-a)$ gives a chain of specializations from the generic point of the whole spectrum, through the height-$1$ prime $(p)$, down to a closed point. Specialization is antisymmetric, not symmetric; closed points are terminal."
-        },
-        {
-          "type": "numeric",
-          "q": "In $\\operatorname{Spec}\\mathbb Z[x]$, what is the maximum length of a specialization chain $\\mathfrak p_0\\subsetneq\\mathfrak p_1\\subsetneq\\cdots\\subsetneq\\mathfrak p_n$? (Give $n$, the number of strict inclusions.)",
-          "answer": 2,
-          "tol": 0.000001,
-          "explain": "$\\dim\\mathbb Z[x]=2$, achieved by e.g. $(0)\\subsetneq(p)\\subsetneq(p,x-a)$: three primes, two strict inclusions. So the longest specialization chain has length $n=2$."
+          "explain": "$\\mathbb Z_{(5)}$ has the prime ideals $(0)$ and $(5)$, and $D(5)=\\{(0)\\}$. For $\\mathbb Z/6$ there are two points, and both are open. The other two have one point.",
+          "hint": "One of the points must be generic, and the other one closed."
         },
         {
           "type": "mcq",
-          "q": "Which claim about generic points and open dense subsets is TRUE in a Noetherian irreducible scheme $X$ with generic point $\\eta$?",
+          "q": "$X=\\operatorname{Spec}K[x,y]/(xy)$. Which statement is true?",
           "choices": [
-            "An open subset $U\\subseteq X$ is dense iff $\\eta\\in U$",
-            "Every non-empty open subset misses $\\eta$",
-            "$\\eta$ lies in every closed subset of $X$",
-            "$\\eta$ is isolated in the Zariski topology"
+            "The generic point of $X$ is $(x,y)$",
+            "The generic point of $X$ is $(0)$",
+            "$X$ has no generic point",
+            "Every point of $X$ is closed"
           ],
-          "answer": 0,
-          "explain": "Since $\\overline{\\{\\eta\\}}=X$, a closed set $Z\\subsetneq X$ cannot contain $\\eta$. Equivalently, an open $U$ is dense (its complement is a proper closed set) iff $\\eta\\in U$. This is why 'generic' properties — those that hold on a dense open — are exactly the ones that hold at $\\eta$."
+          "answer": 2,
+          "explain": "$(0)$ is not prime here, because $xy=0$. $X$ is the union of two lines with the generic points $(x)$ and $(y)$. No point has the closure $X$.",
+          "hint": "Is $(0)$ a prime ideal in this ring?"
+        },
+        {
+          "type": "numeric",
+          "q": "How many points of $\\operatorname{Spec}\\mathbb Z$ lie in $D(6)$, but not in $D(30)$?",
+          "answer": 1,
+          "tol": 0.000001,
+          "explain": "$D(30)=D(6)\\cap D(5)$. So only the point $(5)$ is in $D(6)$ and not in $D(30)$.",
+          "hint": "At which points is $30$ zero, but not $6$?"
         }
       ]
     },
@@ -440,68 +442,66 @@
       "title": "Residue fields and evaluation at points",
       "questions": [
         {
-          "type": "mcq",
-          "q": "The residue field $\\kappa(\\mathfrak p)$ at a prime $\\mathfrak p\\subset R$ is defined as:",
-          "choices": [
-            "$R/\\mathfrak p$",
-            "$\\operatorname{Frac}(R/\\mathfrak p)$, equivalently $R_{\\mathfrak p}/\\mathfrak p R_{\\mathfrak p}$",
-            "$R_{\\mathfrak p}$",
-            "$\\mathfrak p$ itself as an $R$-module"
-          ],
-          "answer": 1,
-          "explain": "$\\kappa(\\mathfrak p)=\\operatorname{Frac}(R/\\mathfrak p)$, or equivalently the quotient of the local ring $R_{\\mathfrak p}$ by its maximal ideal. For a maximal $\\mathfrak p$, $R/\\mathfrak p$ is already a field, but at non-maximal primes you need the fraction field."
+          "type": "numeric",
+          "q": "What is the value of $f=x^2+1\\in\\mathbb Z[x]$ at the point $(5,\\,x-3)$? Give the number from $0$ to $4$.",
+          "answer": 0,
+          "tol": 0.000001,
+          "explain": "$3^2+1=10$, and this is $0$ modulo $5$."
         },
         {
           "type": "mcq",
-          "q": "At the generic point $(0)\\in\\operatorname{Spec}\\mathbb Z[x]$, the residue field is:",
+          "q": "What is the residue field of $(0)$ in $\\operatorname{Spec}\\mathbb Z$?",
           "choices": [
-            "$\\mathbb F_p$ for some $p$",
+            "$\\mathbb Z$",
+            "$\\mathbb F_2$",
             "$\\mathbb Q$",
-            "$\\mathbb Q(x)$",
-            "$\\mathbb Z[x]$ itself"
+            "The field with one element"
           ],
           "answer": 2,
-          "explain": "$\\kappa((0))=\\operatorname{Frac}(\\mathbb Z[x]/(0))=\\operatorname{Frac}(\\mathbb Z[x])=\\mathbb Q(x)$, the field of rational functions in one variable over $\\mathbb Q$."
+          "explain": "$\\operatorname{Frac}(\\mathbb Z/(0))=\\mathbb Q$."
         },
         {
-          "type": "numeric",
-          "q": "At the maximal ideal $\\mathfrak m=(2,x^2+x+1)\\subset\\mathbb Z[x]$, the residue field is $\\mathbb Z[x]/(2,x^2+x+1)\\cong\\mathbb F_2[x]/(x^2+x+1)$. How many elements does $\\kappa(\\mathfrak m)$ have?",
-          "answer": 4,
-          "tol": 0.000001,
-          "explain": "$x^2+x+1$ has no root in $\\mathbb F_2$ (check $x=0,1$ both give $1$), so it is irreducible. Hence $\\kappa(\\mathfrak m)=\\mathbb F_2[x]/(x^2+x+1)=\\mathbb F_4$, a field of $4$ elements."
+          "type": "mcq",
+          "q": "What is the residue field of the point $(y-x^2)$ in $\\operatorname{Spec}K[x,y]$?",
+          "choices": [
+            "$K(x)$",
+            "$K$",
+            "$K(x,y)$",
+            "$K[x]$"
+          ],
+          "answer": 0,
+          "explain": "$K[x,y]/(y-x^2)\\cong K[x]$, and its field of fractions is $K(x)$. These are the rational functions on the parabola."
         }
       ],
       "hard": [
         {
-          "type": "mcq",
-          "q": "Consider $f=x^2+1\\in\\mathbb Z[x]$, regarded as a 'function' on $\\operatorname{Spec}\\mathbb Z[x]$. At which of the following points does $f$ vanish, in the sense $f\\in\\mathfrak p$?",
-          "choices": [
-            "The closed point $\\mathfrak m=(3,x-1)$ (since $1^2+1=2\\not\\equiv 0\\pmod 3$)",
-            "The closed point $\\mathfrak m=(5,x-2)$ (since $2^2+1=5\\equiv 0\\pmod 5$)",
-            "The generic point $(0)$",
-            "Every prime of $\\mathbb Z[x]$, because $f$ is monic"
-          ],
-          "answer": 1,
-          "explain": "'$f$ vanishes at $\\mathfrak p$' means $f\\in\\mathfrak p$, equivalently $f\\equiv 0$ in $\\kappa(\\mathfrak p)$. At $\\mathfrak m=(5,x-2)$: $\\kappa(\\mathfrak m)=\\mathbb F_5$ and $f\\mapsto 2^2+1=5\\equiv 0$, so yes. At $(3,x-1)$: $f\\mapsto 2\\not\\equiv 0$. At $(0)$: $\\kappa((0))=\\mathbb Q(x)$ and $f=x^2+1\\ne 0$, so $f\\notin(0)$."
+          "type": "numeric",
+          "q": "How many elements does the residue field of $(3,\\,x^2+1)$ in $\\operatorname{Spec}\\mathbb Z[x]$ have?",
+          "answer": 9,
+          "tol": 0.000001,
+          "explain": "$x^2+1$ is irreducible modulo $3$, because $-1$ is not a square there. So $\\mathbb F_3[x]/(x^2+1)$ is a field with $9$ elements.",
+          "hint": "Is $-1$ a square modulo $3$?"
         },
         {
           "type": "mcq",
-          "q": "A $k$-point of a $k$-scheme $X$ — a morphism $\\operatorname{Spec}{}k\\to X$ — corresponds to:",
+          "q": "$f=x^3-x\\in\\mathbb Z[x]$. At which point is $f$ not zero?",
           "choices": [
-            "any closed point $x\\in X$",
-            "a closed point $x$ together with an embedding $\\kappa(x)\\hookrightarrow k$",
-            "a generic point of $X$",
-            "an open subscheme of $X$"
+            "$(3,\\,x-2)$",
+            "$(x-1)$",
+            "$(5,\\,x-4)$",
+            "$(3)$"
           ],
-          "answer": 1,
-          "explain": "A morphism $\\operatorname{Spec}{}k\\to X$ picks out a point $x\\in X$ and, since its image lies in the residue field, a $k$-algebra map $\\kappa(x)\\to k$, i.e. an embedding $\\kappa(x)\\hookrightarrow k$. When $k$ is algebraically closed and $\\kappa(x)=k$ this recovers 'classical points', but in general the extra choice of embedding matters (Galois conjugate points)."
+          "answer": 3,
+          "explain": "$f$ is zero at all three elements of $\\mathbb F_3$, but modulo $3$ it is not the polynomial $0$. At $(5,x-4)$ the value is $64-4=60$, which is $0$ modulo $5$. And $x-1$ divides $f$.",
+          "hint": "The value at $(3)$ is a polynomial modulo $3$."
         },
         {
           "type": "numeric",
-          "q": "In $\\mathbb Z[x]$, consider the maximal ideal $\\mathfrak m=(p)$ of the height-$1$ prime $(p)\\subset\\mathbb Z[x]$ — i.e. the prime $(p)$ itself, height $1$, not a closed point. The residue field $\\kappa((p))=\\mathbb F_p(x)$. What is its transcendence degree over $\\mathbb F_p$?",
-          "answer": 1,
+          "q": "How many ring homomorphisms $\\mathbb R[x]\\to\\mathbb C$ that are the identity on $\\mathbb R$ have the kernel $(x^2+1)$?",
+          "answer": 2,
           "tol": 0.000001,
-          "explain": "$\\kappa((p))=\\operatorname{Frac}(\\mathbb Z[x]/(p))=\\operatorname{Frac}(\\mathbb F_p[x])=\\mathbb F_p(x)$. The transcendence degree of $\\mathbb F_p(x)$ over $\\mathbb F_p$ is $1$ — one transcendental generator $x$. (This matches the intuition that $(p)$ is a 'curve' in $\\operatorname{Spec}\\mathbb Z[x]$.)"
+          "explain": "$x\\mapsto i$ and $x\\mapsto-i$. Both give the same point of the real affine line.",
+          "hint": "Where can $x$ go?"
         }
       ]
     },
@@ -510,78 +510,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A locally ringed space is a pair $(X,\\mathcal O_X)$ where $\\mathcal O_X$ is a sheaf of rings such that:",
+          "q": "Which fraction is a unit in $\\mathbb Z_{(5)}$?",
           "choices": [
-            "$\\mathcal O_X$ is a constant sheaf",
-            "every stalk $\\mathcal O_{X,x}$ is a local ring",
-            "every stalk $\\mathcal O_{X,x}$ is a field",
-            "$\\mathcal O_X$ has global sections equal to $\\mathbb Z$"
+            "$\\frac{10}3$",
+            "$\\frac64$",
+            "$\\frac0{2}$",
+            "$\\frac35$"
           ],
           "answer": 1,
-          "explain": "By definition, 'locally ringed' means every stalk is a local ring (a commutative ring with a unique maximal ideal). Stalks being fields is the much stronger condition that defines a 'sheaf of fields', not the right notion for schemes."
+          "explain": "$\\frac64=\\frac32$ has no $5$ in the numerator or in the denominator. $\\frac{10}3$ lies in the maximal ideal, and $\\frac35$ is not in the ring."
         },
         {
           "type": "mcq",
-          "q": "A morphism of locally ringed spaces $(f, f^\\sharp)\\colon(X,\\mathcal O_X)\\to(Y,\\mathcal O_Y)$ must satisfy, in addition to being a morphism of ringed spaces, that for each $x\\in X$ the induced stalk map:",
+          "q": "Which condition do we add to a map of ringed spaces to get a morphism of locally ringed spaces?",
           "choices": [
-            "$\\mathcal O_{Y,f(x)}\\to\\mathcal O_{X,x}$ is an isomorphism",
-            "$\\mathcal O_{Y,f(x)}\\to\\mathcal O_{X,x}$ sends the maximal ideal into the maximal ideal (is a local homomorphism)",
-            "$\\mathcal O_{Y,f(x)}\\to\\mathcal O_{X,x}$ is surjective",
-            "$\\mathcal O_{X,x}\\to\\mathcal O_{Y,f(x)}$ is injective"
+            "The map of spaces is injective",
+            "Functions that are zero at $\\varphi(x)$ are pulled back to functions that are zero at $x$",
+            "The maps of stalks are isomorphisms",
+            "The maps of stalks are surjective"
           ],
           "answer": 1,
-          "explain": "The extra condition is that each induced stalk map is a local ring homomorphism: $f^\\sharp_x(\\mathfrak m_{f(x)})\\subseteq\\mathfrak m_x$. Without this, maps between $\\operatorname{Spec}$s would not correspond to ring homomorphisms in the right direction."
+          "explain": "This is the condition that $\\mathfrak m_{\\varphi(x)}$ goes into $\\mathfrak m_x$."
         },
         {
           "type": "mcq",
-          "q": "A scheme is a locally ringed space that is:",
+          "q": "What does the homomorphism $\\mathbb Z\\to\\mathbb F_7$ give?",
           "choices": [
-            "compact and Hausdorff",
-            "locally isomorphic (as a locally ringed space) to $\\operatorname{Spec}{}R$ for some commutative ring $R$",
-            "globally isomorphic to $\\operatorname{Spec}{}R$ for a single $R$",
-            "a topological manifold"
+            "The map $\\operatorname{Spec}\\mathbb Z\\to\\operatorname{Spec}\\mathbb F_7$ that sends everything to one point",
+            "The map $\\operatorname{Spec}\\mathbb F_7\\to\\operatorname{Spec}\\mathbb Z$ to the point $(0)$",
+            "No map, because $\\mathbb F_7$ is a field",
+            "The map $\\operatorname{Spec}\\mathbb F_7\\to\\operatorname{Spec}\\mathbb Z$ to the point $(7)$"
           ],
-          "answer": 1,
-          "hint": "A scheme $X$ is a locally ringed space such that every point has an open neighborhood $U$ with $(U,\\mathcal O_X|_U)\\cong(\\operatorname{Spec}{}R,\\mathcal O_{\\operatorname{Spec}{}R})$ for some ring $R$…",
-          "explain": "A scheme $X$ is a locally ringed space such that every point has an open neighborhood $U$ with $(U,\\mathcal O_X|_U)\\cong(\\operatorname{Spec}{}R,\\mathcal O_{\\operatorname{Spec}{}R})$ for some ring $R$ (depending on $U$). Globally isomorphic to a single $\\operatorname{Spec}{}R$ is the stronger 'affine' condition."
+          "answer": 3,
+          "explain": "The inverse image of the ideal $(0)$ of $\\mathbb F_7$ is the kernel $(7)$."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "Consider the ring map $\\iota\\colon k\\hookrightarrow k[x]_{(x)}$ (inclusion of $k$ into the localization at $(x)$). The induced map on spectra sends the unique point of $\\operatorname{Spec}{}k[x]_{(x)}\\cong\\{(0),(x)\\}$ to a point of $\\operatorname{Spec}{}k=\\{*\\}$. Which stalk map fails to be local if we mistakenly use a non-local ring homomorphism here?",
+          "q": "Which of these rings is not local?",
           "choices": [
-            "Any $k$-algebra map $k\\to k[x]_{(x)}$ is automatically local",
-            "The map $k\\to k[x]_{(x)}$ is local (the zero ideal of $k$ maps into $(x)k[x]_{(x)}$); the locality condition is automatic because $k$ is a field",
-            "The map is never local because $k$ is smaller than $k[x]_{(x)}$",
-            "Locality fails whenever the target has more than one prime"
-          ],
-          "answer": 1,
-          "explain": "For a ring map $\\phi\\colon A\\to B$ with $A$ local (maximal ideal $\\mathfrak m_A$) and $B$ local (maximal ideal $\\mathfrak m_B$), $\\phi$ is local iff $\\phi(\\mathfrak m_A)\\subseteq\\mathfrak m_B$. When $A=k$ is a field, $\\mathfrak m_A=(0)$ and $\\phi(0)=0\\in\\mathfrak m_B$ automatically — locality is free. The subtlety only appears when $A$ has a non-zero maximal ideal that could map to a unit."
-        },
-        {
-          "type": "mcq",
-          "q": "Let $X$ be the topological space $\\{\\eta,s\\}$ with $\\{s\\}$ closed (so $\\eta$ is generic). Equip it with a sheaf $\\mathcal O$ such that $\\mathcal O(X)=R$, $\\mathcal O(\\{\\eta\\})=K$ where $R$ is a DVR with fraction field $K$, and restriction is the localization. Is $(X,\\mathcal O)$ a scheme?",
-          "choices": [
-            "Yes — it is canonically isomorphic to $\\operatorname{Spec}{}R$",
-            "No — the stalk at $s$ is not local",
-            "Yes, but only if $R=K$",
-            "No — a DVR has $3$ primes, not $2$"
+            "$\\mathbb Z/10$",
+            "$\\mathbb Q[x]/(x^3)$",
+            "$\\mathbb Z/9$",
+            "$\\mathbb C[x]_{(x-1)}$"
           ],
           "answer": 0,
-          "explain": "A DVR $R$ has exactly two primes: $(0)$ and the unique maximal $\\mathfrak m$. So $\\operatorname{Spec}{}R=\\{(0),\\mathfrak m\\}$ with $\\{\\mathfrak m\\}$ closed and $\\{(0)\\}$ generic, and $\\mathcal O(X)=R$, $\\mathcal O(\\{(0)\\})=\\operatorname{Frac}R=K$. The described $(X,\\mathcal O)$ matches $\\operatorname{Spec}{}R$ exactly, and the stalks are $R_{\\mathfrak m}=R$ and $R_{(0)}=K$, both local."
+          "explain": "$\\mathbb Z/10$ has the maximal ideals $(2)$ and $(5)$. The other rings have exactly one.",
+          "hint": "Count the maximal ideals."
+        },
+        {
+          "type": "numeric",
+          "q": "How many morphisms $\\operatorname{Spec}\\mathbb Q\\to\\operatorname{Spec}\\mathbb Q[x]/(x^3-x)$ over $\\operatorname{Spec}\\mathbb Q$ are there?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "They are the homomorphisms $\\mathbb Q[x]/(x^3-x)\\to\\mathbb Q$ that are the identity on $\\mathbb Q$. So $x$ goes to a root of $x^3-x$: $0$, $1$ or $-1$.",
+          "hint": "Translate into homomorphisms of rings."
         },
         {
           "type": "mcq",
-          "q": "Which of the following is an example of a ringed space that is NOT a locally ringed space?",
+          "q": "$A=K[x]_{(x)}$. How many morphisms $\\operatorname{Spec}K(x)\\to\\operatorname{Spec}A$ belong to the inclusion $A\\to K(x)$, and where does the point go?",
           "choices": [
-            "$(\\operatorname{Spec}\\mathbb Z,\\mathcal O)$ with its usual structure sheaf",
-            "A point $\\{*\\}$ equipped with the ring $\\mathbb Z\\times\\mathbb Z$ (so the unique stalk is $\\mathbb Z\\times\\mathbb Z$, which has two maximal ideals)",
-            "An affine line over $k$ with its usual structure sheaf",
-            "A projective line over $k$ with its usual structure sheaf"
+            "Two, one for each point of $\\operatorname{Spec}A$",
+            "One, and the point goes to $(x)$",
+            "One, and the point goes to $(0)$",
+            "None"
           ],
-          "answer": 1,
-          "explain": "$\\mathbb Z\\times\\mathbb Z$ is a product ring with two maximal ideals $\\mathbb Z\\times 0$ and $0\\times\\mathbb Z$ — it is not local. So the ringed space $(\\{*\\},\\mathbb Z\\times\\mathbb Z)$ fails to be locally ringed. All the other examples are schemes, hence locally ringed."
+          "answer": 2,
+          "explain": "The point goes to the inverse image of the ideal $(0)$, and this is $(0)$. The map to $(x)$ is a map of ringed spaces, but $x\\in\\mathfrak m$ would become a unit.",
+          "hint": "Take the inverse image of the zero ideal."
         }
       ]
     },
@@ -589,80 +586,71 @@
       "title": "Projective schemes and Proj",
       "questions": [
         {
-          "type": "mcq",
-          "q": "For a graded ring $S=\\bigoplus_{d\\ge 0}S_d$, the underlying set of $\\operatorname{Proj}S$ consists of:",
-          "choices": [
-            "all prime ideals of $S$",
-            "all homogeneous prime ideals $\\mathfrak p\\subset S$ not containing the irrelevant ideal $S_+=\\bigoplus_{d>0}S_d$",
-            "all maximal ideals of $S_0$",
-            "all ideals of $S$ containing $S_+$"
-          ],
-          "answer": 1,
-          "explain": "$\\operatorname{Proj}S=\\{\\mathfrak p\\subset S\\text{ homogeneous prime}:\\mathfrak p\\not\\supseteq S_+\\}$. Excluding those containing $S_+$ kills the 'irrelevant' locus that would otherwise give a cone point."
-        },
-        {
-          "type": "matching",
-          "q": "For $S=k[x_0,x_1,\\dots,x_n]$, match each piece of structure on $\\operatorname{Proj}S=\\mathbb P^n_k$ with its affine analog.",
-          "left": [
-            "The full underlying set",
-            "A basic open chart $D_+(x_i)$",
-            "The subset where all of $x_0,\\dots,x_n$ vanish",
-            "The standard cover of $\\mathbb P^n_k$"
-          ],
-          "right": [
-            "Affine $n$-space $\\mathbb A^n_k=\\operatorname{Spec}{}k[x_0/x_i,\\dots,x_n/x_i]$ (dehomogenize by $x_i=1$).",
-            "Empty — excluded by $\\operatorname{Proj}$ since it would correspond to a prime containing $S_+$.",
-            "The $n+1$ charts $D_+(x_0),\\dots,D_+(x_n)$, each isomorphic to $\\mathbb A^n_k$.",
-            "Homogeneous primes of $S$ not containing the irrelevant ideal $S_+=(x_0,\\dots,x_n)$."
-          ],
-          "answer": [
-            1,
-            2,
-            3,
-            0
-          ],
-          "hint": "$\\operatorname{Proj}$ excludes primes containing the irrelevant ideal; each $D_+(x_i)$ is $\\mathbb A^n_k$ obtained by dehomogenizing $x_i\\mapsto 1$; the union covers $\\mathbb P^n_k$.",
-          "explain": "$\\operatorname{Proj}S$ takes only homogeneous primes not containing $S_+$, automatically excising the cone vertex. Each basic open $D_+(x_i)=\\operatorname{Spec}((S_{x_i})_0)$ identifies with $\\mathbb A^n_k$ — dehomogenize by setting $x_i=1$. The $n+1$ such opens cover $\\mathbb P^n_k$ since any homogeneous prime not containing $S_+$ misses some $x_i$. This is the standard atlas presenting $\\mathbb P^n$ as glued affine $n$-spaces."
-        },
-        {
           "type": "numeric",
-          "q": "How many standard affine charts cover $\\mathbb P^5_k=\\operatorname{Proj}k[x_0,\\dots,x_5]$?",
-          "answer": 6,
+          "q": "How many of the standard sets $D_+(X_i)$ cover $\\mathbb P^3$?",
+          "answer": 4,
           "tol": 0.000001,
-          "explain": "$\\mathbb P^n_k$ is covered by $n+1$ charts $D_+(x_i)$ for $i=0,\\dots,n$. For $n=5$, that is $6$ charts."
+          "explain": "One for each of the coordinates $X_0,X_1,X_2,X_3$."
+        },
+        {
+          "type": "mcq",
+          "q": "$S=K[X,Y]$. Which element lies in $S_{(X)}$, the ring of functions on $D_+(X)$?",
+          "choices": [
+            "$\\frac Y{X^2}$",
+            "$\\frac{XY}{X}$",
+            "$\\frac{Y^3}{X^3}$",
+            "$\\frac XY$"
+          ],
+          "answer": 2,
+          "explain": "The fraction must have the degree $0$ and a power of $X$ as its denominator."
+        },
+        {
+          "type": "mcq",
+          "q": "Which homogeneous prime ideal of $K[X,Y,Z]$ is not a point of $\\operatorname{Proj}K[X,Y,Z]$?",
+          "choices": [
+            "$(X,\\,Y,\\,Z)$",
+            "$(X,\\,Y)$",
+            "$(X)$",
+            "$(0)$"
+          ],
+          "answer": 0,
+          "explain": "It contains all elements of positive degree. This would be the point $[0:0:0]$."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "Consider the twisted cubic $C=\\operatorname{Proj}k[s^3,s^2t,st^2,t^3]\\subset\\mathbb P^3_k$, the image of $\\mathbb P^1_k\\hookrightarrow\\mathbb P^3_k$ via $[s:t]\\mapsto[s^3:s^2t:st^2:t^3]$. Which description is correct?",
+          "q": "Which closed subscheme of $\\mathbb P^1_K$ is given by the ideal $(X^2,\\,XY)$ in $K[X,Y]$?",
           "choices": [
-            "$C\\cong\\mathbb P^1_k$ via the parametrization, so $\\dim C=1$",
-            "$\\dim C=3$ since $C\\subset\\mathbb P^3_k$",
-            "$C$ is a single point",
-            "$C$ is empty because the ring is not a polynomial ring"
+            "The two points $X=0$ and $Y=0$",
+            "The double point $X^2=0$",
+            "The empty scheme",
+            "The reduced point $X=0$"
           ],
-          "answer": 0,
-          "explain": "The graded ring $k[s^3,s^2t,st^2,t^3]\\subset k[s,t]$ is the Veronese subalgebra. Its Proj is the image of $\\mathbb P^1_k\\to\\mathbb P^3_k$, which is an embedded copy of $\\mathbb P^1_k$ — the twisted cubic. So $\\dim C=1$."
-        },
-        {
-          "type": "mcq",
-          "q": "Let $S=k[x_0,x_1,x_2]$ and $I=(x_0^2+x_1^2-x_2^2)$. Then $\\operatorname{Proj}(S/I)$ is:",
-          "choices": [
-            "$\\mathbb P^2_k$ itself",
-            "a smooth conic in $\\mathbb P^2_k$ (over an algebraically closed $k$ of characteristic $\\ne 2$), isomorphic to $\\mathbb P^1_k$",
-            "empty because $I$ contains a non-zero element",
-            "$\\operatorname{Spec}{}S/I$, an affine conic"
-          ],
-          "answer": 1,
-          "explain": "$x_0^2+x_1^2-x_2^2$ is a non-degenerate homogeneous quadratic form; over algebraically closed $k$ with $\\operatorname{char}k\\ne 2$ it defines a smooth conic in $\\mathbb P^2_k$. All smooth plane conics are isomorphic to $\\mathbb P^1_k$ (e.g. via stereographic projection from any rational point)."
+          "answer": 3,
+          "explain": "On $D_+(Y)$ we divide by $Y$: with $u=\\frac XY$ the ideal is $(u^2,u)=(u)$. On $D_+(X)$ the ideal is the whole ring. So it is the same subscheme as for $(X)$.",
+          "hint": "Look at the two charts."
         },
         {
           "type": "numeric",
-          "q": "The global sections $H^0(\\mathbb P^n_k,\\mathcal O(d))$ for $d\\ge 0$ is the degree-$d$ part of $k[x_0,\\dots,x_n]$. What is $\\dim_k H^0(\\mathbb P^2_k,\\mathcal O(3))$? (Number of degree-$3$ monomials in $3$ variables.)",
-          "answer": 10,
+          "q": "The conic $XY=Z^2$ over $\\mathbb F_5$: how many points $[X:Y:Z]$ with coordinates in $\\mathbb F_5$ does it have?",
+          "answer": 6,
           "tol": 0.000001,
-          "explain": "The number of degree-$d$ monomials in $n+1$ variables is $\\binom{n+d}{d}$. For $n=2$, $d=3$: $\\binom{5}{3}=10$. The ten monomials are $x_0^3,x_0^2x_1,x_0^2x_2,x_0x_1^2,x_0x_1x_2,x_0x_2^2,x_1^3,x_1^2x_2,x_1x_2^2,x_2^3$."
+          "explain": "The conic is isomorphic to $\\mathbb P^1$, and $\\mathbb P^1$ has $5+1$ points with coordinates in $\\mathbb F_5$.",
+          "hint": "The conic is isomorphic to a scheme that you know."
+        },
+        {
+          "type": "mcq",
+          "q": "What is $\\operatorname{Proj}K[X]$, where $X$ has degree $1$?",
+          "choices": [
+            "The affine line",
+            "One point, $\\operatorname{Spec}K$",
+            "The empty scheme",
+            "The projective line"
+          ],
+          "answer": 1,
+          "explain": "The homogeneous prime ideals are $(0)$ and $(X)$, and $(X)$ contains $S_+$. On $D_+(X)$ the ring of fractions of degree $0$ is $K$. This is $\\mathbb P^0_K$.",
+          "hint": "Which homogeneous prime ideals are there?"
         }
       ]
     },
@@ -671,74 +659,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "For a morphism $f\\colon X\\to Y$ and $y\\in Y$, the scheme-theoretic fiber $X_y$ is defined as:",
+          "q": "$X=\\operatorname{Spec}\\mathbb Z[x]/(x^2-3)$. What is the fibre over $(3)$?",
           "choices": [
-            "$f^{-1}(y)$ with the subspace topology, no extra structure",
-            "the fiber product $X\\times_Y \\operatorname{Spec}\\kappa(y)$",
-            "the affine scheme $\\operatorname{Spec}\\mathcal O_{Y,y}$",
-            "the image of $f$ restricted to a neighborhood of $y$"
+            "Two points with $\\kappa=\\mathbb F_3$",
+            "One point, with the ring $\\mathbb F_3[x]/(x^2)$",
+            "One point, with the ring $\\mathbb F_9$",
+            "The empty scheme"
           ],
           "answer": 1,
-          "explain": "The fiber over $y$ is $X_y = X\\times_Y \\operatorname{Spec}\\kappa(y)$, the base change of $X$ along the inclusion of the residue field at $y$. Its underlying set is $f^{-1}(y)$, but the fiber-product definition records scheme structure, multiplicities, and residue-field extensions."
+          "explain": "Modulo $3$ the equation is $x^2=0$."
         },
         {
           "type": "mcq",
-          "q": "Consider the structural morphism $\\operatorname{Spec}\\mathbb Z[x]\\to\\operatorname{Spec}\\mathbb Z$. The fiber over the closed point $(5)\\in\\operatorname{Spec}\\mathbb Z$ is:",
+          "q": "Which scheme is the fibre of $\\operatorname{Spec}\\mathbb Z[x]\\to\\operatorname{Spec}\\mathbb Z$ over $(p)$?",
           "choices": [
-            "$\\operatorname{Spec}\\mathbb Z$",
-            "$\\operatorname{Spec}\\mathbb F_5$",
-            "$\\operatorname{Spec}\\mathbb F_5[x]=\\mathbb A^1_{\\mathbb F_5}$",
-            "$\\operatorname{Spec}\\mathbb Q[x]$"
+            "$\\operatorname{Spec}\\mathbb F_p$",
+            "$\\operatorname{Spec}\\mathbb Q[x]$",
+            "$p$ points",
+            "The affine line over $\\mathbb F_p$"
           ],
+          "answer": 3,
+          "explain": "$\\mathbb Z[x]\\otimes_{\\mathbb Z}\\mathbb F_p=\\mathbb F_p[x]$. Its spectrum has infinitely many points."
+        },
+        {
+          "type": "numeric",
+          "q": "$X=\\operatorname{Spec}\\mathbb Z[x]/(x^2+1)$. How many points does the fibre over $(13)$ have?",
           "answer": 2,
-          "explain": "The fiber over $(p)$ is $\\operatorname{Spec}(\\mathbb Z[x]\\otimes_{\\mathbb Z}\\mathbb F_p)=\\operatorname{Spec}\\mathbb F_p[x]=\\mathbb A^1_{\\mathbb F_p}$. For $p=5$ this is the affine line over $\\mathbb F_5$.",
-          "hint": "Tensor $\\mathbb Z[x]$ with the residue field $\\kappa((5))=\\mathbb F_5$."
-        },
-        {
-          "type": "mcq",
-          "q": "The <em>generic fiber</em> of a morphism $X\\to Y$ (with $Y$ integral) is the fiber over:",
-          "choices": [
-            "the generic point $\\eta\\in Y$, i.e. $X\\times_Y\\operatorname{Spec}{}K(Y)$ where $K(Y)$ is the function field",
-            "every closed point simultaneously",
-            "a random chosen closed point",
-            "the empty subset of $Y$"
-          ],
-          "answer": 0,
-          "explain": "The generic fiber is $X_\\eta = X\\times_Y \\operatorname{Spec}{}K(Y)$, the fiber over the generic point of $Y$. It carries all properties that hold on a dense open subset of $Y$; 'special fibers' are the fibers over closed points."
+          "tol": 0.000001,
+          "explain": "$5^2=25$, and this is $-1$ modulo $13$. So $x^2+1=(x-5)(x+5)$ modulo $13$."
         }
       ],
       "hard": [
         {
-          "type": "numeric",
-          "q": "Consider $f\\colon\\operatorname{Spec}\\mathbb Z[i]\\to\\operatorname{Spec}\\mathbb Z$. How many closed points does the fiber over $(5)\\in\\operatorname{Spec}\\mathbb Z$ have?",
-          "answer": 2,
-          "tol": 0.000001,
-          "explain": "Fiber over $(5)$ is $\\operatorname{Spec}(\\mathbb Z[i]\\otimes_{\\mathbb Z}\\mathbb F_5)=\\operatorname{Spec}\\mathbb F_5[x]/(x^2+1)$. Over $\\mathbb F_5$, $x^2+1=(x-2)(x+2)$ (since $2^2=4\\equiv-1$), so the fiber is $\\operatorname{Spec}(\\mathbb F_5\\times\\mathbb F_5)$: two closed points. ($5$ splits in $\\mathbb Z[i]$.)"
-        },
-        {
           "type": "mcq",
-          "q": "For the family $X=\\operatorname{Spec}{}k[t,x]/(x^2-t)\\to Y=\\operatorname{Spec}{}k[t]$ (with $k$ algebraically closed of characteristic $\\ne 2$), which statement correctly compares the fibers?",
+          "q": "$X=\\operatorname{Spec}\\mathbb Z[x]/(6x-1)$. Over which points of $\\operatorname{Spec}\\mathbb Z$ is the fibre empty?",
           "choices": [
-            "All fibers are two reduced points",
-            "The fiber over $t=a\\ne 0$ is two reduced closed points ($x=\\pm\\sqrt a$); the fiber over $t=0$ is a single non-reduced point $\\operatorname{Spec}{}k[x]/(x^2)$",
-            "All fibers are empty",
-            "The generic fiber is two reduced points, but every closed-point fiber is empty"
-          ],
-          "answer": 1,
-          "hint": "What happens to the two roots $\\pm\\sqrt{t}$ as $t\\to 0$?",
-          "explain": "Over $t=a\\ne 0$: $k[x]/(x^2-a)\\cong k\\times k$, giving two reduced closed points. Over $t=0$: $k[x]/(x^2)$, a single non-reduced length-$2$ fat point. This is the standard example of a family with a degenerate special fiber — the double cover of $\\mathbb A^1$ ramified at $0$."
-        },
-        {
-          "type": "mcq",
-          "q": "Let $f\\colon\\mathbb P^1_{\\mathbb Z}\\to\\operatorname{Spec}\\mathbb Z$. Which statement about the fibers is TRUE?",
-          "choices": [
-            "The fiber over $(p)$ is $\\mathbb P^1_{\\mathbb F_p}$; the generic fiber is $\\mathbb P^1_{\\mathbb Q}$",
-            "All fibers are $\\operatorname{Spec}\\mathbb Z$",
-            "The generic fiber is empty because $(0)$ is not a closed point",
-            "The fiber over $(p)$ is $\\mathbb A^1_{\\mathbb F_p}$, not $\\mathbb P^1_{\\mathbb F_p}$"
+            "Over $(2)$ and $(3)$",
+            "Only over $(0)$",
+            "Over no point",
+            "Over all points except $(2)$ and $(3)$"
           ],
           "answer": 0,
-          "explain": "Base change commutes with Proj: $\\mathbb P^1_{\\mathbb Z}\\times_{\\operatorname{Spec}\\mathbb Z}\\operatorname{Spec}\\kappa((p))=\\mathbb P^1_{\\mathbb F_p}$, and similarly the generic fiber is $\\mathbb P^1_{\\mathbb Q}$. The fibers are genuine $\\mathbb P^1$'s over each residue field — the 'arithmetic surface' $\\mathbb P^1_{\\mathbb Z}$ is a family of projective lines parametrized by $\\operatorname{Spec}\\mathbb Z$."
+          "explain": "Modulo $2$ or $3$ the equation is $-1=0$. The ring is $\\mathbb Z[\\frac16]$, and $X=D(6)$.",
+          "hint": "Reduce $6x-1$ modulo $p$."
+        },
+        {
+          "type": "numeric",
+          "q": "The map $\\mathbb A^1_{\\mathbb C}\\to\\mathbb A^1_{\\mathbb C}$ is given by $x\\mapsto x^3-3x$. Over how many closed points does the fibre have less than $3$ points?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "A double root needs $3x^2-3=0$, so $x=1$ or $x=-1$. The values are $-2$ and $2$.",
+          "hint": "Where is the derivative of $x^3-3x$ zero?"
+        },
+        {
+          "type": "mcq",
+          "q": "What is $\\operatorname{Spec}\\mathbb C\\times_{\\operatorname{Spec}\\mathbb R}\\operatorname{Spec}\\mathbb C$?",
+          "choices": [
+            "One point",
+            "The affine line over $\\mathbb C$",
+            "Two points",
+            "The empty scheme"
+          ],
+          "answer": 2,
+          "explain": "$\\mathbb C\\otimes_{\\mathbb R}\\mathbb C\\cong\\mathbb C[x]/(x^2+1)\\cong\\mathbb C\\times\\mathbb C$. So a product of schemes can have more points than the product of the sets.",
+          "hint": "Write $\\mathbb C=\\mathbb R[x]/(x^2+1)$."
         }
       ]
     }
