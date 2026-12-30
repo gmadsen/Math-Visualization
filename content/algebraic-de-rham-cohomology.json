@@ -1,31 +1,50 @@
 {
   "topic": "algebraic-de-rham-cohomology",
   "title": "Algebraic de Rham cohomology",
-  "hero": "<section class=\"hero\">\n  <h1>Algebraic de Rham cohomology</h1>\n  <p class=\"sub\">Hypercohomology of $\\Omega^\\bullet_{X/k}$: Hodge filtration, Betti comparison, Hodge diamond.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Algebraic de Rham cohomology</h1>\n  <p class=\"sub\">Differential forms count the holes of a space. Their definition uses limits, but for polynomials we can differentiate by rules alone. So we can write down the de Rham complex over any field. Over the <a href=\"./complex-analysis.html#complex-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"complex-numbers\" data-blurb=\"Arithmetic on $\\mathbb{C} = \\mathbb{R}^2$ with multiplication; polar form $z = re^{i\\theta}$ and the one-point compactification to the Riemann sphere $\\hat{\\mathbb{C}}$ via stereographic projection.\">complex numbers</a> it finds the same holes, and it knows more: it also sees the complex structure.</p>\n</section>",
   "sections": [
     {
       "id": "kahler-differentials",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"kahler-differentials\">\n<h2>1. Kähler differentials $\\Omega^1_{X/k}$</h2>\n\n<p>The classical de Rham theorem identifies smooth de Rham cohomology of a real manifold with its singular cohomology with $\\mathbb{R}$-coefficients, and the proof uses <a href=\"./smooth-manifolds.html#partition\" data-auto-inline-link=\"1\" data-concept-id=\"partition-of-unity\" data-blurb=\"Subordinate partitions of unity exist on any smooth manifold and are the standard device for gluing local constructions into global ones.\">partitions of unity</a> — a tool that is unavailable on a scheme over a general field. Grothendieck's <em>algebraic</em> de Rham cohomology side-steps the analytic input entirely: the differential forms are constructed by a universal property in commutative algebra, the differential is forced by the Leibniz rule, and the resulting cohomology theory matches singular cohomology over $\\mathbb{C}$ but also makes sense over $k = \\overline{\\mathbb{F}_p}$ or a $p$-adic field. The starting point is a single sheaf, $\\Omega^1_{X/k}$, the <strong>module of Kähler differentials</strong>.</p>\n\n<p><strong>Universal property.</strong> For $A$ a $k$-algebra, $\\Omega^1_{A/k}$ is the $A$-module characterised by a $k$-derivation $d\\colon A \\to \\Omega^1_{A/k}$ such that any other $k$-derivation $D\\colon A \\to M$ into an $A$-module factors uniquely through $d$:\n$$\\Hom_A(\\Omega^1_{A/k}, M) \\;\\xrightarrow{\\sim}\\; \\mathrm{Der}_k(A, M), \\qquad \\varphi \\longmapsto \\varphi \\circ d.$$\nConcretely, $\\Omega^1_{A/k}$ is generated as an $A$-module by symbols $\\{da : a \\in A\\}$ subject to the three relations forced by being a $k$-derivation: $k$-linearity ($d\\lambda = 0$ for $\\lambda \\in k$), additivity ($d(a + b) = da + db$), and Leibniz ($d(ab) = a\\,db + b\\,da$). Sheafifying gives the coherent sheaf $\\Omega^1_{X/k}$ on $X$ — for affine $X = \\Spec\\,A$ it is just $\\widetilde{\\Omega^1_{A/k}}$, and the construction glues because the universal property is local.</p>\n\n<p><strong>The smooth case.</strong> When $X/k$ is smooth of dimension $n$, $\\Omega^1_{X/k}$ is locally free of rank $n$ — étale-locally it has a basis $dx_1, \\ldots, dx_n$ for any étale coordinates $x_1, \\ldots, x_n$. The exterior powers $\\Omega^p_{X/k} := \\bigwedge^p \\Omega^1_{X/k}$ are then locally free of rank $\\binom{n}{p}$, and the top-exterior $\\omega_X := \\Omega^n_{X/k}$ is the canonical line bundle. The non-smooth case is exactly where this fails: $\\Omega^1_{X/k}$ retains the universal property but stops being locally free, and the rank jumps at singular points. This is why \"smooth\" is the hypothesis under which de Rham cohomology behaves classically.</p>\n\n<p><strong>Two fundamental exact sequences</strong> control how $\\Omega^1$ moves through morphisms. For $f\\colon X \\to Y$ a morphism of $k$-schemes there is a <em>relative cotangent sequence</em> $f^*\\Omega^1_{Y/k} \\to \\Omega^1_{X/k} \\to \\Omega^1_{X/Y} \\to 0$ (exact on the right), and for $i\\colon Z \\hookrightarrow X$ a closed immersion cut out by an ideal $\\mathcal{I}$ there is a <em>conormal sequence</em> $\\mathcal{I}/\\mathcal{I}^2 \\to i^*\\Omega^1_{X/k} \\to \\Omega^1_{Z/k} \\to 0$ (also right-exact, with leftmost term $\\mathcal{I}/\\mathcal{I}^2$ the conormal sheaf of $Z$ in $X$). Both become left-exact in the smooth setting and underlie almost every $\\Omega$-computation.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "algebraic-de-rham-kahler-scrubber",
-          "params": {
-            "widgetId": "w-kahler-scrub",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-kahler-scrub\"></div>",
-            "bodyScript": "\n<script>\n(function(){\n  if(!window.MVProofScrubber) return;\n  const __h = MVProofScrubber.init('#w-kahler-scrub', {\n    title: \"$\\\\Omega^1_{A/k}$ as the universal recipient of $k$-derivations\",\n    hint: \"drag the slider — or press play\",\n    viewBox: \"0 0 480 220\",\n    autoplayMs: 2400,\n    steps: [\n      {\n        title: \"Set up: derivations into a module\",\n        body: \"Fix a $k$-algebra $A$ and an $A$-module $M$. A <em>$k$-derivation</em> $D\\\\colon A \\\\to M$ is a $k$-linear map satisfying $D(ab) = a\\\\,D(b) + b\\\\,D(a)$ (Leibniz). The set $\\\\mathrm{Der}_k(A, M)$ of such maps is itself an $A$-module — pointwise scaling, pointwise sum.\",\n        svgInner: \"<text x='30' y='60' font-size='14' fill='var(--ink)'>k-algebra A,  A-module M</text><text x='30' y='95' font-size='14' fill='var(--ink)'>D : A → M  k-linear,  D(ab) = a D(b) + b D(a)</text><text x='30' y='130' font-size='13' fill='var(--mute)'>Der_k(A, M) := { all such D }</text>\"\n      },\n      {\n        title: \"Construct $\\\\Omega^1_{A/k}$ by generators and relations\",\n        body: \"Form the free $A$-module on symbols $\\\\{da : a \\\\in A\\\\}$, then quotient by the relations $d\\\\lambda = 0$ for $\\\\lambda \\\\in k$, $d(a+b) - da - db = 0$, and $d(ab) - a\\\\,db - b\\\\,da = 0$. The result is $\\\\Omega^1_{A/k}$; the assignment $a \\\\mapsto da$ is the <strong>universal derivation</strong> $d\\\\colon A \\\\to \\\\Omega^1_{A/k}$.\",\n        svgInner: \"<text x='30' y='60' font-size='13' fill='var(--ink)'>Ω¹_{A/k} := A·{ da : a ∈ A } / relations</text><text x='30' y='95' font-size='12' fill='var(--mute)'>relations: dλ = 0 (λ ∈ k),  d(a+b) = da + db,  d(ab) = a·db + b·da</text><text x='30' y='130' font-size='14' fill='var(--yellow)'>d : A → Ω¹_{A/k},  a ↦ da</text>\"\n      },\n      {\n        title: \"The universal property: any $D$ factors through $d$\",\n        body: \"Given any $k$-derivation $D\\\\colon A \\\\to M$, define $\\\\varphi\\\\colon \\\\Omega^1_{A/k} \\\\to M$ by $\\\\varphi(da) := D(a)$. The relations are exactly the ones enforced on $D$, so $\\\\varphi$ is a well-defined $A$-linear map; it is unique because $\\\\Omega^1_{A/k}$ is generated by the $da$. Hence $\\\\Hom_A(\\\\Omega^1_{A/k}, M) \\\\xrightarrow{\\\\sim} \\\\mathrm{Der}_k(A, M)$.\",\n        svgInner: \"<text x='30' y='50' font-size='13' fill='var(--ink)'>A     →  Ω¹_{A/k}</text><text x='110' y='50' font-size='13' fill='var(--yellow)'>d</text><text x='30' y='100' font-size='13' fill='var(--ink)'>     ↘    ↓ φ  (unique)</text><text x='30' y='150' font-size='13' fill='var(--ink)'>            M</text><text x='90' y='150' font-size='13' fill='var(--mute)'>D</text><text x='250' y='100' font-size='13' fill='var(--green)'>Hom_A(Ω¹_{A/k}, M) ≅ Der_k(A, M)</text>\"\n      },\n      {\n        title: \"Worked example I: $X = \\\\mathbb{A}^1_k = \\\\Spec\\\\,k[x]$\",\n        body: \"On the affine line, $A = k[x]$. The Leibniz rule plus $dk = 0$ force $d(x^n) = n\\\\,x^{n-1}\\\\,dx$, and then every $df$ for $f \\\\in k[x]$ expands as $f'(x)\\\\,dx$. Hence $\\\\Omega^1_{A/k}$ is the free rank-1 module $k[x] \\\\cdot dx$, matching the classical \\\"$dx$ basis\\\" for 1-forms on the line.\",\n        svgInner: \"<text x='30' y='60' font-size='14' fill='var(--ink)'>A = k[x],  d(x^n) = n x^{n−1} dx</text><text x='30' y='100' font-size='14' fill='var(--green)'>Ω¹_{k[x]/k} = k[x]·dx,  rank 1</text><text x='30' y='140' font-size='12' fill='var(--mute)'>locally free of rank dim(A¹) = 1 — A¹ is smooth</text>\"\n      },\n      {\n        title: \"Worked example II: $X = \\\\mathbb{P}^1_k$ via gluing\",\n        body: \"Cover $\\\\mathbb{P}^1$ by $U_0 = \\\\Spec\\\\,k[x]$ and $U_\\\\infty = \\\\Spec\\\\,k[y]$ with $y = 1/x$. On overlap $dy = -dx/x^2$, so the transition function is $-x^{-2}$. The cocycle $\\\\{-x^{-2}\\\\}$ identifies $\\\\Omega^1_{\\\\mathbb{P}^1/k}$ with $\\\\mathcal{O}_{\\\\mathbb{P}^1}(-2)$ — the canonical line bundle of $\\\\mathbb{P}^1$. Its degree is $-2 = 2g - 2$ for $g = 0$. ✓\",\n        svgInner: \"<text x='30' y='55' font-size='13' fill='var(--ink)'>U₀ = Spec k[x], U_∞ = Spec k[1/x]</text><text x='30' y='90' font-size='13' fill='var(--yellow)'>y = 1/x  ⇒  dy = −dx / x²</text><text x='30' y='130' font-size='14' fill='var(--green)'>Ω¹_{ℙ¹/k} ≅ O_{ℙ¹}(−2),  deg = 2g − 2 = −2</text>\"\n      },\n      {\n        title: \"Worked example III: $X = \\\\Spec\\\\,k[x]/(x^2)$ (a fat point)\",\n        body: \"Here $A = k[\\\\epsilon]/(\\\\epsilon^2)$. Compute $d(\\\\epsilon^2) = 2\\\\epsilon\\\\,d\\\\epsilon$, but $\\\\epsilon^2 = 0$ in $A$ so $d(0) = 0$, forcing $2\\\\epsilon\\\\,d\\\\epsilon = 0$. If $\\\\mathrm{char}\\\\,k \\\\ne 2$, the unit $2$ kills $\\\\epsilon\\\\,d\\\\epsilon$, so $\\\\Omega^1_{A/k} = A\\\\,d\\\\epsilon / (\\\\epsilon\\\\,d\\\\epsilon) \\\\cong k$ — a rank-1 module of <em>generic</em> rank but rank 1 over the closed point: the singularity is detected by $\\\\Omega^1$ having torsion.\",\n        svgInner: \"<text x='30' y='55' font-size='13' fill='var(--ink)'>A = k[ε]/(ε²)  (non-reduced fat point)</text><text x='30' y='95' font-size='13' fill='var(--yellow)'>d(ε²) = 2ε·dε = d(0) = 0  ⇒  ε·dε = 0  (char ≠ 2)</text><text x='30' y='135' font-size='13' fill='var(--green)'>Ω¹_{A/k} ≅ k,  not free over A — A isn't smooth</text><text x='30' y='170' font-size='12' fill='var(--mute)'>Ω¹ has ε-torsion: a fingerprint of the singularity.</text>\"\n      }\n    ]\n  });\n  const __r = document.getElementById('w-kahler-scrub');\n  if (__r && __h) {\n    const __mk = (t) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.style.cssText = 'min-width:5rem'; return b; };\n    const __nav = document.createElement('div');\n    __nav.className = 'row';\n    __nav.style.cssText = 'gap:.4rem;justify-content:center;margin-top:.4rem';\n    const __p = __mk('← prev'), __rs = __mk('↻ restart'), __n = __mk('next →');\n    __p.addEventListener('click', () => __h.setStep(__h.step - 1));\n    __n.addEventListener('click', () => __h.setStep(__h.step + 1));\n    __rs.addEventListener('click', () => { __h.stop(); __h.setStep(0); });\n    __nav.append(__p, __rs, __n);\n    __r.appendChild(__nav);\n  }\n})();\n</script>"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-kahler-scrub"
+          "html": "<section id=\"kahler-differentials\">\n<h2>1. Differentials without limits</h2>\n<p>The derivative of a polynomial can be computed without limits. We only need the rules for sums and products. Can we use this to define differential forms on a curve $f(x,y)=0$ over any field?</p>\n<div class=\"ok\"><strong>Definition.</strong> Let $A$ be a commutative algebra over a field $k$. The module $\\Omega^1_{A/k}$ of <strong>Kähler differentials</strong> has a generator $da$ for each $a\\in A$, with the rules\n<p style=\"text-align:center\">$\\displaystyle d(a+b)=da+db,\\qquad d(ab)=a\\,db+b\\,da,\\qquad dc=0\\ \\text{ for }c\\in k.$</p></div>\n<p>For $A=k[x,y]$ every $da$ can be written with $dx$ and $dy$, and there are no other relations: $\\Omega^1_{A/k}$ is free with the basis $dx,dy$, and $df=f_x\\,dx+f_y\\,dy$. If $B=A/(f)$, then $f=0$ in $B$, so there is one new relation:</p>\n<p style=\"text-align:center\">$\\displaystyle \\Omega^1_{B/k}=(B\\,dx\\oplus B\\,dy)\\,/\\,(f_x\\,dx+f_y\\,dy).$</p>\n<p>What does this look like at one point $P$ of the curve? We put the coordinates of $P$ into $f_x$ and $f_y$. What remains is a vector space over $k$ with the generators $dx$ and $dy$ and one relation.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p><strong>Worked example IV: a singular curve.</strong> For the cuspidal cubic $A = k[x, y]/(y^2 - x^3)$, the conormal sequence reads $(y^2 - x^3) / (y^2 - x^3)^2 \\to k[x, y]\\,dx \\oplus k[x, y]\\,dy \\to \\Omega^1_{A/k} \\to 0$. The middle map sends $y^2 - x^3 \\mapsto 2y\\,dy - 3x^2\\,dx$, so $\\Omega^1_{A/k}$ is the cokernel — at the cusp $(0, 0)$ the relation $2y\\,dy - 3x^2\\,dx = 0$ degenerates and $\\Omega^1$ jumps in rank. Smoothness of $\\Omega^1$ is exactly smoothness of $X$.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "derham-planes",
+          "params": {
+            "widgetId": "w-dr-fibre",
+            "title": "Differentials at a point",
+            "hint": "drag the point $P$; choose the curve",
+            "figure": "fibre",
+            "controls": "<div class=\"row\" id=\"ka-c\" role=\"group\" aria-label=\"Choose the curve\"><span class=\"small\">curve</span><button type=\"button\" data-v=\"circle\">$x^2+y^2=1$</button><button type=\"button\" data-v=\"node\">$y^2=x^3+x^2$</button><button type=\"button\" data-v=\"cusp\">$y^2=x^3$</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>So the space of differentials at $P$ has the dimension $1$ if the curve has a tangent there, and the dimension $2$ at a singular point. This is a general fact.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $X$ be an irreducible variety of dimension $n$ over an algebraically closed field. Then the space of differentials has at least the dimension $n$ at every point. $X$ is smooth exactly if it has the dimension $n$ everywhere. In this case $\\Omega^1$ is a vector bundle of rank $n$: near each point it has a basis $dx_1,\\dots,dx_n$.</div>\n<p>On a general variety we use the definition on each affine open set. The modules fit together and give a sheaf $\\Omega^1_X$.</p>\n<h3>The property that explains the definition</h3>\n<p>A <strong>derivation</strong> from $A$ to an $A$-module $M$ is a $k$-linear map $D$ with $D(ab)=a\\,D(b)+b\\,D(a)$. The map $d:A\\to\\Omega^1_{A/k}$ is one of them, and all others come from it: for each derivation $D:A\\to M$ there is exactly one $A$-linear map $\\varphi:\\Omega^1_{A/k}\\to M$ with $D=\\varphi\\circ d$. It sends $da$ to $D(a)$. For $M=k$ at a point $P$ the derivations are the tangent vectors at $P$. So the differentials at $P$ are the dual space of the tangent space.</p>\n<p>For a quotient $B=A/I$ the computation above gives an <a href=\"./homological.html#exact\">exact sequence</a></p>\n<p style=\"text-align:center\">$\\displaystyle I/I^2\\to\\Omega^1_{A/k}\\otimes_AB\\to\\Omega^1_{B/k}\\to0,\\qquad f\\mapsto df.$</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "kahler-differentials",
+          "html": "<div class=\"quiz\" data-concept=\"kahler-differentials\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -37,20 +56,15 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./algebraic-curves-higher-genus.html#canonical-embedding\">Algebraic curves: higher genus</a> · The canonical embedding</div>\n    <div><a href=\"./algebraic-de-rham-cohomology.html#de-rham-complex\">Algebraic de Rham cohomology</a> · The algebraic de Rham complex $\\Omega^\\bullet_{X/k}$</div>\n    <div><a href=\"./calabi-yau-manifolds.html#definition\">Calabi–Yau manifolds</a> · Definition: Ricci-flat Kähler manifolds</div>\n    <div><a href=\"./d-modules.html#dx\">D-modules and the Riemann-Hilbert correspondence</a> · $\\mathcal{D}_X$-modules on a smooth variety</div>\n    <div><a href=\"./deformation-theory.html#cotangent-complex\">Deformation theory</a> · The cotangent complex $L_{X/Y}$</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./algebraic-curves-higher-genus.html#canonical-embedding\">Algebraic curves: higher genus</a> · The canonical embedding</div>\n    <div><a href=\"./algebraic-de-rham-cohomology.html#de-rham-complex\">Algebraic de Rham cohomology</a> · The algebraic de Rham complex</div>\n    <div><a href=\"./calabi-yau-manifolds.html#definition\">Calabi–Yau manifolds</a> · Definition: Ricci-flat Kähler manifolds</div>\n    <div><a href=\"./d-modules.html#dx\">D-modules and the Riemann-Hilbert correspondence</a> · $\\mathcal{D}_X$-modules on a smooth variety</div>\n    <div><a href=\"./deformation-theory.html#cotangent-complex\">Deformation theory</a> · The cotangent complex $L_{X/Y}$</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n\n\n"
-        },
-        {
-          "type": "quiz",
-          "concept": "kahler-differentials",
-          "html": "<div class=\"quiz\" data-concept=\"kahler-differentials\"></div>"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -59,24 +73,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"de-rham-complex\">\n<h2>2. The algebraic de Rham complex $\\Omega^\\bullet_{X/k}$</h2>\n\n<p>The exterior derivative on $\\Omega^1$ extends uniquely to a $k$-linear differential $d\\colon \\Omega^p_{X/k} \\to \\Omega^{p+1}_{X/k}$ on each exterior power, characterised by $d(\\alpha \\wedge \\beta) = d\\alpha \\wedge \\beta + (-1)^{\\deg \\alpha} \\alpha \\wedge d\\beta$ and $d(da) = 0$. The two relations together force $d^2 = 0$ on every $\\Omega^p$ — the same calculation as in smooth de Rham, but now an algebraic identity in $\\Omega^\\bullet_{X/k}$. The result is a complex of <em>quasi-coherent</em> (sometimes coherent, on a smooth $X$) sheaves\n$$\\Omega^\\bullet_{X/k} : \\quad \\mathcal{O}_X \\xrightarrow{d} \\Omega^1_{X/k} \\xrightarrow{d} \\Omega^2_{X/k} \\xrightarrow{d} \\cdots \\xrightarrow{d} \\Omega^n_{X/k}$$\nof length $\\dim X$ on a smooth variety. The differentials are <em>not</em> $\\mathcal{O}_X$-linear (Leibniz costs an $\\mathcal{O}_X$-multiplication) — only $k$-linear — so $\\Omega^\\bullet_{X/k}$ is a complex in $\\mathrm{D}(k\\text{-mod on } X_{\\mathrm{Zar}})$, not in $\\mathrm{D}(\\mathrm{QCoh}(X))$.</p>\n\n<p><strong>Algebraic de Rham cohomology</strong> is the hypercohomology of this complex:\n$$H^n_{\\mathrm{dR}}(X/k) := \\mathbb{H}^n(X, \\Omega^\\bullet_{X/k}).$$\nThe hypercohomology gadget is needed because $\\Omega^\\bullet_{X/k}$ is a complex of sheaves, not a single sheaf — naïvely taking $H^n$ of global sections forgets the higher sheaf cohomology of each individual $\\Omega^p$. There are two equivalent computational handles. (i) The <em>Čech-de-Rham double complex:</em> on an affine cover $\\{U_i\\}$ build the double complex $C^p(\\{U_i\\}, \\Omega^q_{X/k})$ with horizontal differential Čech and vertical differential de Rham; the total complex's cohomology is $H^*_{\\mathrm{dR}}(X/k)$. (ii) The <em>Hodge-to-de-Rham spectral sequence</em>:\n$$E_1^{p, q} = H^q(X, \\Omega^p_{X/k}) \\;\\Longrightarrow\\; H^{p+q}_{\\mathrm{dR}}(X/k),$$\nwhich on a smooth projective variety over $\\mathbb{C}$ degenerates at $E_1$ (Deligne's theorem) — the source of the Hodge decomposition.</p>\n\n<p><strong>Affine vs. projective.</strong> On affine $X = \\Spec\\,A$, every $\\Omega^p$ is acyclic ($H^q(X, \\Omega^p) = 0$ for $q \\ge 1$) and the spectral sequence collapses to give $H^n_{\\mathrm{dR}}(X/k) = H^n(\\Omega^\\bullet_{A/k})$ — the cohomology of <em>global sections</em>, no sheafy correction needed. So computing $H^n_{\\mathrm{dR}}$ on $\\mathbb{A}^n_k$ is just polynomial algebra. On projective $X$ the higher $H^q(X, \\Omega^p)$ generally do not vanish, and the Čech computation or the spectral sequence is genuinely needed — most of the interesting Hodge theory lives there.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "algebraic-de-rham-complex-scrubber",
-          "params": {
-            "widgetId": "w-derham-scrub",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-derham-scrub\"></div>",
-            "bodyScript": "\n<script>\n(function(){\n  if(!window.MVProofScrubber) return;\n  const __h = MVProofScrubber.init('#w-derham-scrub', {\n    title: \"$d^2 = 0$ on $\\\\Omega^\\\\bullet_{X/k}$, then $H^*_{\\mathrm{dR}}(\\\\mathbb{A}^1)$ and $H^*_{\\mathrm{dR}}(\\\\mathbb{P}^1)$\",\n    hint: \"drag the slider — or press play\",\n    viewBox: \"0 0 480 220\",\n    autoplayMs: 2400,\n    steps: [\n      {\n        title: \"Define $d$ on $\\\\Omega^p$ inductively\",\n        body: \"On $\\\\Omega^0 = \\\\mathcal{O}_X$ the differential is the universal derivation $d\\\\colon \\\\mathcal{O}_X \\\\to \\\\Omega^1$ from §1. On $\\\\Omega^p$ for $p \\\\ge 1$, characterise $d$ by $\\\\mathbb{Z}$-linearity, the graded Leibniz rule $d(\\\\alpha \\\\wedge \\\\beta) = d\\\\alpha \\\\wedge \\\\beta + (-1)^{\\\\deg \\\\alpha} \\\\alpha \\\\wedge d\\\\beta$, and the boundary condition $d(da) = 0$ on exact 1-forms.\",\n        svgInner: \"<text x='30' y='60' font-size='13' fill='var(--ink)'>d : Ω⁰ → Ω¹  (universal derivation)</text><text x='30' y='95' font-size='13' fill='var(--ink)'>d(α ∧ β) = dα ∧ β + (−1)^|α| α ∧ dβ</text><text x='30' y='130' font-size='13' fill='var(--yellow)'>d(da) = 0</text>\"\n      },\n      {\n        title: \"Verify $d^2 = 0$ on $\\\\Omega^0$\",\n        body: \"Take $a \\\\in \\\\mathcal{O}_X$. Then $d(da)$ is exactly the imposed boundary condition: zero. So $d^2 = 0$ holds on $\\\\Omega^0$ by fiat.\",\n        svgInner: \"<text x='30' y='80' font-size='14' fill='var(--ink)'>d² : Ω⁰ → Ω²,  d²(a) = d(da) = 0</text><text x='30' y='130' font-size='13' fill='var(--green)'>✓ on Ω⁰ (definitional)</text>\"\n      },\n      {\n        title: \"Verify $d^2 = 0$ on $\\\\Omega^1$\",\n        body: \"An element of $\\\\Omega^1$ is a sum of $a\\\\,db$ for $a, b \\\\in \\\\mathcal{O}_X$. Compute: $d(a\\\\,db) = da \\\\wedge db + a\\\\,d(db) = da \\\\wedge db$. Then $d^2(a\\\\,db) = d(da \\\\wedge db) = d(da) \\\\wedge db - da \\\\wedge d(db) = 0 \\\\wedge db - da \\\\wedge 0 = 0$. The Leibniz rule plus $d(da) = 0$ kills both pieces.\",\n        svgInner: \"<text x='30' y='55' font-size='13' fill='var(--ink)'>d(a db) = da ∧ db + a · d(db) = da ∧ db</text><text x='30' y='95' font-size='13' fill='var(--ink)'>d(da ∧ db) = d(da) ∧ db − da ∧ d(db)</text><text x='30' y='130' font-size='14' fill='var(--green)'>= 0 − 0 = 0  ✓</text>\"\n      },\n      {\n        title: \"Inductive step: $d^2 = 0$ on $\\\\Omega^p$\",\n        body: \"By induction, $d^2 = 0$ on $\\\\Omega^{p-1}$. Any $\\\\omega \\\\in \\\\Omega^p$ locally has the form $\\\\omega = \\\\alpha \\\\wedge db$ with $\\\\alpha \\\\in \\\\Omega^{p-1}$. Then $d\\\\omega = d\\\\alpha \\\\wedge db$ (since $d(db) = 0$), and $d^2\\\\omega = d(d\\\\alpha) \\\\wedge db - d\\\\alpha \\\\wedge d(db) = 0 - 0 = 0$.\",\n        svgInner: \"<text x='30' y='60' font-size='13' fill='var(--ink)'>ω = α ∧ db ∈ Ω^p,  α ∈ Ω^{p−1}</text><text x='30' y='100' font-size='13' fill='var(--ink)'>d²(ω) = d²(α) ∧ db − dα ∧ d(db) = 0</text><text x='30' y='140' font-size='14' fill='var(--green)'>(Ω^•, d) is a chain complex</text>\"\n      },\n      {\n        title: \"Compute $H^*_{\\mathrm{dR}}(\\\\mathbb{A}^1_k)$\",\n        body: \"On $\\\\mathbb{A}^1$, $\\\\Omega^\\\\bullet$ is just $k[x] \\\\xrightarrow{d/dx \\\\cdot dx} k[x]\\\\,dx$. The differential is $f \\\\mapsto f'\\\\,dx$, surjective with kernel $k$ (constants — note $\\\\mathrm{char}\\\\,k = 0$ for the kernel-of-differentiation calculation; in $\\\\mathrm{char}\\\\,p$ it picks up $p$-th powers). So $H^0_{\\mathrm{dR}}(\\\\mathbb{A}^1) = k$ and $H^i_{\\mathrm{dR}}(\\\\mathbb{A}^1) = 0$ for $i \\\\ge 1$ — a point cohomologically, matching $\\\\mathbb{A}^1(\\\\mathbb{C}) \\\\simeq \\\\mathbb{C}$ being contractible.\",\n        svgInner: \"<text x='30' y='60' font-size='13' fill='var(--ink)'>Ω⁰_{A¹} = k[x]  →  Ω¹_{A¹} = k[x] dx</text><text x='30' y='100' font-size='13' fill='var(--yellow)'>f ↦ f' dx,  surjective,  ker = k</text><text x='30' y='140' font-size='14' fill='var(--green)'>H⁰_{\\mathrm{dR}} = k,  H^{≥1}_{\\mathrm{dR}} = 0  (contractible)</text>\"\n      },\n      {\n        title: \"Compute $H^*_{\\mathrm{dR}}(\\\\mathbb{P}^1_k)$\",\n        body: \"Hodge spectral sequence: $E_1^{p,q} = H^q(\\\\mathbb{P}^1, \\\\Omega^p)$. Inputs: $H^0(\\\\mathbb{P}^1, \\\\mathcal{O}) = k$, $H^1(\\\\mathbb{P}^1, \\\\mathcal{O}) = 0$, $H^0(\\\\mathbb{P}^1, \\\\Omega^1) = H^0(\\\\mathcal{O}(-2)) = 0$, $H^1(\\\\mathbb{P}^1, \\\\Omega^1) = H^1(\\\\mathcal{O}(-2)) = k$ (Serre duality). Degenerates at $E_1$, so $H^0_{\\mathrm{dR}} = k$, $H^1_{\\mathrm{dR}} = 0$, $H^2_{\\mathrm{dR}} = k$ — matching $H^*(S^2; \\\\mathbb{C}) = \\\\mathbb{C}, 0, \\\\mathbb{C}$.\",\n        svgInner: \"<text x='30' y='50' font-size='13' fill='var(--ink)'>E₁ table for ℙ¹:</text><text x='30' y='80' font-size='12' fill='var(--mute)'>q=1: 0    k     ←  H¹(O), H¹(Ω¹)</text><text x='30' y='105' font-size='12' fill='var(--mute)'>q=0: k    0     ←  H⁰(O), H⁰(Ω¹)</text><text x='30' y='125' font-size='12' fill='var(--mute)'>     p=0  p=1</text><text x='30' y='160' font-size='14' fill='var(--green)'>H⁰_{\\mathrm{dR}} = k, H¹ = 0, H² = k  ✓ matches S²</text>\"\n      }\n    ]\n  });\n  const __r = document.getElementById('w-derham-scrub');\n  if (__r && __h) {\n    const __mk = (t) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.style.cssText = 'min-width:5rem'; return b; };\n    const __nav = document.createElement('div');\n    __nav.className = 'row';\n    __nav.style.cssText = 'gap:.4rem;justify-content:center;margin-top:.4rem';\n    const __p = __mk('← prev'), __rs = __mk('↻ restart'), __n = __mk('next →');\n    __p.addEventListener('click', () => __h.setStep(__h.step - 1));\n    __n.addEventListener('click', () => __h.setStep(__h.step + 1));\n    __rs.addEventListener('click', () => { __h.stop(); __h.setStep(0); });\n    __nav.append(__p, __rs, __n);\n    __r.appendChild(__nav);\n  }\n})();\n</script>"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-derham-scrub"
+          "html": "<section id=\"de-rham-complex\">\n<h2>2. Which forms have a primitive?</h2>\n<p>From here on $X$ is a smooth variety over $k$. As for <a href=\"./differential-forms.html#wedge\">differential forms</a> on a manifold, we put $\\Omega^p=\\Lambda^p\\Omega^1$ and define $d$ by</p>\n<p style=\"text-align:center\">$\\displaystyle d(a\\,db_1\\wedge\\cdots\\wedge db_p)=da\\wedge db_1\\wedge\\cdots\\wedge db_p.$</p>\n<p>Then $d\\circ d=0$, and we get the <strong>algebraic de Rham complex</strong></p>\n<p style=\"text-align:center\">$\\displaystyle \\mathcal O_X\\xrightarrow{\\ d\\ }\\Omega^1_X\\xrightarrow{\\ d\\ }\\Omega^2_X\\to\\cdots\\to\\Omega^n_X.$</p>\n<div class=\"ok\"><strong>Definition.</strong> For an affine smooth variety $X$ with the ring $A$, the <strong>algebraic de Rham cohomology</strong> is\n<p style=\"text-align:center\">$\\displaystyle H^p_{\\mathrm{dR}}(X/k)=\\frac{\\{\\omega\\in\\Omega^p_{A/k}:d\\omega=0\\}}{\\{d\\eta:\\eta\\in\\Omega^{p-1}_{A/k}\\}}.$</p></div>\n<p>The forms with $d\\omega=0$ are the <strong>closed</strong> forms, and the forms $d\\eta$ are the <strong>exact</strong> ones. On a curve every $1$-form is closed. So $H^1_{\\mathrm{dR}}$ asks a simple question: which forms have a primitive in $A$?</p>\n<p>We take the line without $0$. Its ring is $A=k[x,x^{-1}]$, and its forms are sums of terms $x^n\\,dx$ with whole numbers $n$. Try to integrate them.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "derham-planes",
+          "params": {
+            "widgetId": "w-dr-powers",
+            "title": "Integrate term by term",
+            "hint": "tap the terms of the form $\\omega$; choose the characteristic",
+            "figure": "powers",
+            "controls": "<div class=\"row\" id=\"pw-p\" role=\"group\" aria-label=\"Choose the characteristic\"><span class=\"small\">characteristic</span><button type=\"button\" data-v=\"0\">$0$</button><button type=\"button\" data-v=\"2\">$2$</button><button type=\"button\" data-v=\"3\">$3$</button><button type=\"button\" data-v=\"5\">$5$</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>In characteristic $0$ only one term makes trouble. Every form is exact up to a multiple of $\\frac{dx}x$, so</p>\n<p style=\"text-align:center\">$\\displaystyle H^0_{\\mathrm{dR}}=k,\\qquad H^1_{\\mathrm{dR}}=k\\cdot\\frac{dx}x.$</p>\n<p>For the whole line, with $A=k[x]$, every form has a primitive, and $H^1_{\\mathrm{dR}}=0$. So the class of $\\frac{dx}x$ belongs to the missing point $0$. In the same way all $H^p_{\\mathrm{dR}}$ with $p\\ge1$ are $0$ for the affine space of any dimension.</p>\n<p>In characteristic $p$ this definition gives strange answers. The forms $x^{p-1}dx,\\ x^{2p-1}dx,\\dots$ have no primitive in $k[x]$. So even the line has a cohomology of infinite dimension. <a href=\"./crystalline-cohomology.html\">Crystalline cohomology</a> repairs this. We now stay in characteristic $0$.</p>\n<h3>The logarithm is missing</h3>\n<p>Over $\\mathbb C$ the form $\\frac{dx}x$ does have a primitive near every point $a\\ne0$, the logarithm. It is given by a power series. Two choices of it differ by a multiple of $2\\pi i$, and this is why there is no primitive on all of $\\mathbb C\\smallsetminus\\{0\\}$. For an algebraic form this is different: it does not help to make the set smaller. A nonempty Zariski open set is the line without finitely many points, and its functions are rational functions $g$. The residue of $dg$ at $0$ is always $0$, but the residue of $\\frac{dx}x$ is $1$.</p>\n<p>So there is no algebraic <a href=\"./differential-forms.html#deRham\">Poincaré lemma</a>: in the Zariski topology a closed form need not have a primitive even near a point.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -88,11 +112,50 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./algebraic-de-rham-cohomology.html#comparison-betti\">Algebraic de Rham cohomology</a> · Comparison with Betti cohomology</div>\n    <div><a href=\"./algebraic-de-rham-cohomology.html#hodge-filtration\">Algebraic de Rham cohomology</a> · The Hodge filtration $F^\\bullet$</div>\n    <div><a href=\"./calabi-yau-manifolds.html#period\">Calabi–Yau manifolds</a> · Periods and Picard–Fuchs</div>\n    <div><a href=\"./crystalline-cohomology.html#de-rham-comparison\">Crystalline cohomology</a> · Comparison with de Rham of a lift</div>\n    <div><a href=\"./crystalline-cohomology.html#motivation\">Crystalline cohomology</a> · Why crystalline? — the $\\ell=p$ gap</div>\n    <div><a href=\"./d-modules.html#riemann-hilbert\">D-modules and the Riemann-Hilbert correspondence</a> · The Riemann-Hilbert correspondence</div>\n    <div class=\"more\">… and 2 more.</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./algebraic-de-rham-cohomology.html#comparison-betti\">Algebraic de Rham cohomology</a> · Comparison with Betti cohomology</div>\n    <div><a href=\"./algebraic-de-rham-cohomology.html#hodge-filtration\">Algebraic de Rham cohomology</a> · The Hodge filtration</div>\n    <div><a href=\"./calabi-yau-manifolds.html#period\">Calabi–Yau manifolds</a> · Periods and Picard–Fuchs</div>\n    <div><a href=\"./crystalline-cohomology.html#de-rham-comparison\">Crystalline cohomology</a> · Comparison with de Rham of a lift</div>\n    <div><a href=\"./crystalline-cohomology.html#motivation\">Crystalline cohomology</a> · Why crystalline? — the $\\ell=p$ gap</div>\n    <div><a href=\"./d-modules.html#riemann-hilbert\">D-modules and the Riemann-Hilbert correspondence</a> · The Riemann-Hilbert correspondence</div>\n    <div class=\"more\">… and 2 more.</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
+        }
+      ]
+    },
+    {
+      "id": "hypercohomology",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"hypercohomology\">\n<h2>3. Varieties with more than one chart</h2>\n<p>On the projective line there are few forms. A function without poles is constant, and the only $1$-form without poles is $0$. If we used only the forms on all of $\\mathbb P^1$, we would find $H^2=0$. But the projective line over $\\mathbb C$ is a sphere, and a sphere has $H^2\\ne0$. Where is this class?</p>\n<p>We have lost information, because we did not use the charts. $\\mathbb P^1$ is covered by $U_0$ with the coordinate $x$ and $U_\\infty$ with the coordinate $u=\\frac1x$. On the overlap there are many more forms. We say that a form on the overlap is trivial if it is a difference of a form on $U_0$ and a form on $U_\\infty$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "derham-planes",
+          "params": {
+            "widgetId": "w-dr-overlap",
+            "title": "Forms on the overlap",
+            "hint": "tap the terms $x^m\\cdot\\frac{dx}x$ of a form on the overlap of the two charts",
+            "figure": "overlap"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The term $x^m\\frac{dx}x$ has no pole on $U_0$ if $m\\gt0$. In the other coordinate it is $-u^{-m}\\frac{du}u$, and this has no pole on $U_\\infty$ if $m\\lt0$. Only $\\frac{dx}x$ has a pole on both sides. So the forms on the overlap give the missing class in $H^2$.</p>\n<p>For the general definition we combine two complexes: the de Rham complex, and the <a href=\"./sheaf-cohomology.html#cech\">Čech complex</a> of a cover by affine open sets $U_i$. With two sets $U$ and $V$ it looks as follows.</p>\n<ul>\n<li>A class in $H^1$ is given by $(\\omega_U,\\omega_V,g)$ with closed $1$-forms on $U$ and $V$ and a function $g$ on $U\\cap V$ with $\\omega_V-\\omega_U=dg$. The triple of two functions $a_U,a_V$ is $(da_U,\\,da_V,\\,a_V-a_U)$, and these triples count as $0$.</li>\n<li>If $X$ is a curve, a class in $H^2$ is given by a $1$-form $\\eta$ on $U\\cap V$. The forms $\\omega_V-\\omega_U$ and $dg$ count as $0$.</li>\n</ul>\n<div class=\"ok\"><strong>Definition.</strong> The <strong>algebraic de Rham cohomology</strong> $H^n_{\\mathrm{dR}}(X/k)$ of a smooth variety is the cohomology of this combined complex, the <strong>hypercohomology</strong> $\\mathbb H^n(X,\\Omega^\\bullet_X)$. It does not depend on the cover.</div>\n<p>For an affine variety we may take the cover with one set, and we get the definition of section 2 back. The reason is that the sheaves $\\Omega^p$ have no higher cohomology on an affine variety. The same idea appears in <a href=\"./sheaf-cohomology.html#cech-de-rham\">two ways to see the same hole</a>, with smooth forms in place of algebraic ones.</p>\n<p>For the projective line we find $H^0_{\\mathrm{dR}}=k$, $H^1_{\\mathrm{dR}}=0$ and $H^2_{\\mathrm{dR}}=k$. These are the numbers of the sphere.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -101,7 +164,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -110,36 +177,33 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"comparison-betti\">\n<h2>3. Comparison with Betti cohomology</h2>\n\n<p><strong>Grothendieck's algebraic-de-Rham theorem</strong> (1966): for $X$ a smooth (not necessarily proper) variety over $\\mathbb{C}$, there is a canonical isomorphism\n$$H^*_{\\mathrm{dR}}(X/\\mathbb{C}) \\;\\xrightarrow{\\sim}\\; H^*(X(\\mathbb{C}); \\mathbb{C}),$$\nwhere the right-hand side is the singular cohomology of the underlying complex-analytic space with $\\mathbb{C}$-coefficients. This is striking: the left-hand side is computed entirely in commutative algebra — modules of differentials of polynomial rings, hypercohomology of a complex of coherent sheaves on the Zariski site — while the right-hand side is the topology of $X$ as a CW-complex. The bridge is constructed by comparing the algebraic complex $\\Omega^\\bullet_{X/\\mathbb{C}}$ with the analytic de Rham complex $\\Omega^{\\bullet, \\mathrm{an}}_{X^{\\mathrm{an}}}$ and invoking the Poincaré lemma plus GAGA.</p>\n\n<p><strong>Why is this a theorem at all?</strong> A priori the algebraic forms are vastly more restricted than smooth or analytic forms — only polynomial / rational coefficients are allowed. The miracle is that on a smooth complex variety the inclusion of complexes $\\Omega^\\bullet_{X/\\mathbb{C}} \\hookrightarrow \\Omega^{\\bullet, \\mathrm{an}}_{X^{\\mathrm{an}}}$ is a quasi-isomorphism on each Zariski open: the analytic Poincaré lemma says the analytic complex is a resolution of the constant sheaf $\\underline{\\mathbb{C}}$, and a result of Grothendieck (the ancestor of GAGA in this context) says the algebraic complex on $X^{\\mathrm{an}}$ already computes the same thing. Singular = $H^*(X^{\\mathrm{an}}; \\underline{\\mathbb{C}})$ then closes the loop.</p>\n\n<p><strong>Worked example — the punctured line $\\mathbb{C}^*$.</strong> Take $X = \\Spec\\,\\mathbb{C}[z, z^{-1}]$. As a topological space $X(\\mathbb{C}) = \\mathbb{C}^*$ deformation-retracts onto the unit circle, so $H^0(\\mathbb{C}^*; \\mathbb{C}) = \\mathbb{C}$, $H^1(\\mathbb{C}^*; \\mathbb{C}) = \\mathbb{C}$, all higher $= 0$. Algebraically: $\\Omega^1_{X/\\mathbb{C}} = \\mathbb{C}[z, z^{-1}] \\cdot dz$. The differential $d\\colon \\mathbb{C}[z, z^{-1}] \\to \\mathbb{C}[z, z^{-1}]\\,dz$ sends $z^n \\mapsto n\\,z^{n-1}\\,dz$. Image $= \\mathrm{span}\\{z^{n-1}\\,dz : n \\ne 0\\}$ — every $z^{n-1}\\,dz$ except $z^{-1}\\,dz$. Hence $H^1_{\\mathrm{dR}}(X/\\mathbb{C}) = \\mathbb{C} \\cdot \\frac{dz}{z}$, recovering the topological $H^1$ with explicit algebraic generator $\\omega = \\frac{dz}{z}$.</p>\n\n<p>This generator is the algebraic shadow of the winding-number cocycle: integrating $\\frac{dz}{z}$ over the unit circle gives $2\\pi i$, the canonical pairing between $H^1_{\\mathrm{dR}}$ and $H_1^{\\mathrm{sing}}$. The same form makes sense over any field (it's a regular 1-form on $\\mathbb{G}_m = \\Spec\\,k[z, z^{-1}]$), and its image in $H^1_{\\mathrm{dR}}(\\mathbb{G}_m / k)$ is always the generator — the algebraic theory <em>predicts</em> the Betti answer.</p>\n\n<p><strong>Caveats and refinements.</strong> The comparison <em>fails</em> if $X$ is singular (Grothendieck's theorem is for smooth $X$; you need de Rham of a desingularisation, or use Du Bois / mixed-Hodge complexes). It fails for non-finite-type schemes — the polynomial / rational-functions side becomes too small. Over a non-algebraically-closed base $k \\subset \\mathbb{C}$ the comparison still holds after extending scalars: $H^*_{\\mathrm{dR}}(X/k) \\otimes_k \\mathbb{C} \\xrightarrow{\\sim} H^*(X(\\mathbb{C}); \\mathbb{C})$. And the sharper <em>Deligne</em> version equips both sides with extra structure (mixed Hodge, weight filtration) so that the isomorphism respects more than just dimensions.</p>\n\n"
+          "html": "<section id=\"comparison-betti\">\n<h2>4. The same holes</h2>\n<p>Now let $k=\\mathbb C$. The points of $X$ form a complex manifold $X(\\mathbb C)$, and it has a <a href=\"./algebraic-topology.html#homology\">homology</a> that we can see: circles, surfaces and so on. We can integrate an algebraic form over them. For a closed form the integral depends only on the class of the path, and for an exact form over a closed path it is $0$. The numbers that we get are the <strong>periods</strong>.</p>\n<p>We take the plane without two points, $X=\\mathbb C\\smallsetminus\\{0,1\\}$. Up to exact forms every algebraic form on it is $c_0\\frac{dx}x+c_1\\frac{dx}{x-1}$. The homology is generated by a circle $\\gamma_0$ around $0$ and a circle $\\gamma_1$ around $1$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "algebraic-de-rham-betti-comparison-scrubber",
+          "slug": "derham-planes",
           "params": {
-            "widgetId": "w-betti-scrub",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-betti-scrub\"></div>",
-            "bodyScript": "\n<script>\n(function(){\n  if(!window.MVProofScrubber) return;\n  const __h = MVProofScrubber.init('#w-betti-scrub', {\n    title: \"Comparison on $\\\\mathbb{C}^*$: $H^1_{\\mathrm{dR}} \\\\xrightarrow{\\\\sim} H^1(\\\\mathbb{C}^*; \\\\mathbb{C})$ via $\\\\frac{dz}{z}$\",\n    hint: \"drag the slider — or press play\",\n    viewBox: \"0 0 480 220\",\n    autoplayMs: 2400,\n    steps: [\n      {\n        title: \"Topology side: $H^1(\\\\mathbb{C}^*; \\\\mathbb{C}) = \\\\mathbb{C}$\",\n        body: \"$\\\\mathbb{C}^*$ is homotopy-equivalent to $S^1$. Its singular cohomology is $H^0 = \\\\mathbb{C}$, $H^1 = \\\\mathbb{C}$, all higher $= 0$. The class in $H^1$ is the dual of the loop generator $\\\\gamma$ winding once around the origin.\",\n        svgInner: \"<text x='30' y='60' font-size='14' fill='var(--ink)'>ℂ* ≃ S¹  (homotopy equivalence)</text><circle cx='240' cy='120' r='40' fill='none' stroke='var(--blue)' stroke-width='2'/><circle cx='240' cy='120' r='2' fill='var(--pink)'/><text x='246' y='118' font-size='10' fill='var(--mute)'>0</text><text x='30' y='180' font-size='13' fill='var(--green)'>H⁰ = ℂ,  H¹ = ℂ,  H^{≥2} = 0</text>\"\n      },\n      {\n        title: \"Algebraic side: write down $\\\\Omega^\\\\bullet_{X/\\\\mathbb{C}}$\",\n        body: \"$X = \\\\Spec\\\\,\\\\mathbb{C}[z, z^{-1}]$. Then $\\\\Omega^0_X = \\\\mathbb{C}[z, z^{-1}]$ and $\\\\Omega^1_X = \\\\mathbb{C}[z, z^{-1}] \\\\cdot dz$ — a free rank-1 module since $\\\\mathbb{G}_m$ is smooth of dimension $1$. The complex stops at $\\\\Omega^1$ (no $\\\\Omega^2$ because $\\\\dim X = 1$).\",\n        svgInner: \"<text x='30' y='55' font-size='13' fill='var(--ink)'>X = Spec ℂ[z, z⁻¹]</text><text x='30' y='95' font-size='13' fill='var(--ink)'>Ω⁰ = ℂ[z, z⁻¹]</text><text x='30' y='125' font-size='13' fill='var(--ink)'>Ω¹ = ℂ[z, z⁻¹] · dz</text><text x='30' y='160' font-size='13' fill='var(--mute)'>length-1 complex,  affine ⇒ no sheafy correction</text>\"\n      },\n      {\n        title: \"Compute the differential $d\\\\colon \\\\Omega^0 \\\\to \\\\Omega^1$\",\n        body: \"On the basis $z^n$ ($n \\\\in \\\\mathbb{Z}$), $d(z^n) = n z^{n-1}\\\\,dz$. So the image of $d$ is the span of $\\\\{n z^{n-1}\\\\,dz : n \\\\in \\\\mathbb{Z}\\\\} = \\\\{z^{m}\\\\,dz : m \\\\ne -1\\\\}$ — everything <em>except</em> $z^{-1}\\\\,dz$.\",\n        svgInner: \"<text x='30' y='60' font-size='13' fill='var(--ink)'>d(z^n) = n z^{n−1} dz</text><text x='30' y='100' font-size='13' fill='var(--yellow)'>n = 0:  d(1) = 0</text><text x='30' y='130' font-size='13' fill='var(--yellow)'>n = −1 (m=−2): d(z⁻¹) = −z⁻² dz  — not z⁻¹ dz!</text><text x='30' y='170' font-size='14' fill='var(--green)'>im(d) = span{ z^m dz : m ≠ −1 }</text>\"\n      },\n      {\n        title: \"Read off $H^0_{\\mathrm{dR}}$ and $H^1_{\\mathrm{dR}}$\",\n        body: \"$H^0_{\\mathrm{dR}} = \\\\ker(d) = \\\\mathbb{C}$ (the constants — $d(\\\\sum a_n z^n) = 0 \\\\Leftrightarrow$ all $n a_n = 0$, so only $a_0$ survives). $H^1_{\\mathrm{dR}} = \\\\Omega^1 / \\\\mathrm{im}(d) = \\\\mathbb{C}\\\\,dz/z$ (the missing basis element). One-dimensional, generator $\\\\omega = \\\\frac{dz}{z}$.\",\n        svgInner: \"<text x='30' y='60' font-size='14' fill='var(--ink)'>H⁰_{\\mathrm{dR}}(X/ℂ) = ℂ  (just constants)</text><text x='30' y='110' font-size='14' fill='var(--green)'>H¹_{\\mathrm{dR}}(X/ℂ) = ℂ · dz/z</text><text x='30' y='150' font-size='13' fill='var(--mute)'>generator ω = dz/z = d(log z) — algebraic logarithm</text>\"\n      },\n      {\n        title: \"Pair with the loop: $\\\\int_\\\\gamma \\\\frac{dz}{z} = 2\\\\pi i$\",\n        body: \"The comparison isomorphism $H^1_{\\mathrm{dR}} \\\\cong H^1(\\\\mathbb{C}^*; \\\\mathbb{C})$ is realised by the integration pairing: $\\\\langle [\\\\omega], [\\\\gamma] \\\\rangle = \\\\int_\\\\gamma \\\\omega$. For $\\\\omega = \\\\frac{dz}{z}$ and $\\\\gamma$ the unit circle: $\\\\int_\\\\gamma \\\\frac{dz}{z} = 2\\\\pi i \\\\ne 0$. Non-degenerate, so $[\\\\omega]$ generates $H^1_{\\mathrm{dR}}$ — exactly matching the topological $H^1$.\",\n        svgInner: \"<text x='30' y='55' font-size='13' fill='var(--ink)'>integration pairing  H¹_{\\mathrm{dR}} × H_1^{sing} → ℂ</text><text x='30' y='95' font-size='14' fill='var(--yellow)'>⟨ dz/z , γ ⟩ = ∫_γ dz/z = 2πi</text><text x='30' y='140' font-size='14' fill='var(--green)'>non-degenerate ⇒ Grothendieck comparison ✓</text><text x='30' y='180' font-size='12' fill='var(--mute)'>(over ℚ ⊂ ℂ: get a period in (2πi)·ℚ — transcendental!)</text>\"\n      }\n    ]\n  });\n  const __r = document.getElementById('w-betti-scrub');\n  if (__r && __h) {\n    const __mk = (t) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.style.cssText = 'min-width:5rem'; return b; };\n    const __nav = document.createElement('div');\n    __nav.className = 'row';\n    __nav.style.cssText = 'gap:.4rem;justify-content:center;margin-top:.4rem';\n    const __p = __mk('← prev'), __rs = __mk('↻ restart'), __n = __mk('next →');\n    __p.addEventListener('click', () => __h.setStep(__h.step - 1));\n    __n.addEventListener('click', () => __h.setStep(__h.step + 1));\n    __rs.addEventListener('click', () => { __h.stop(); __h.setStep(0); });\n    __nav.append(__p, __rs, __n);\n    __r.appendChild(__nav);\n  }\n})();\n</script>"
+            "widgetId": "w-dr-periods",
+            "title": "Three integrals",
+            "hint": "drag the point $(c_0,c_1)$",
+            "figure": "periods"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-betti-scrub"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p><strong>Period numbers and transcendence.</strong> The comparison is canonical over $\\mathbb{C}$ but over a smaller field $k$ it relates two distinct $k$-vector spaces: $H^*_{\\mathrm{dR}}(X/k)$ and $H^*(X(\\mathbb{C}); k)$ (when $k \\subset \\mathbb{C}$). The change-of-basis matrix between them, computed via integrals like $\\int_\\gamma \\omega$ for $\\omega \\in \\Omega^\\bullet$ and $\\gamma$ a topological cycle, is the <strong>period matrix</strong> of $X$. For $X = \\mathbb{G}_m$ the period is $2\\pi i$; for elliptic curves the periods are the lattice generators; the Grothendieck period conjecture predicts the transcendence degree of the field generated by all periods of $X$.</p>\n\n"
+          "html": "<p>Two holes, two classes of forms, and the integrals match them perfectly. This is always so.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Grothendieck, 1966). Let $X$ be a smooth variety over $\\mathbb C$. Then integration gives an isomorphism\n<p style=\"text-align:center\">$\\displaystyle H^n_{\\mathrm{dR}}(X/\\mathbb C)\\cong H^n(X(\\mathbb C),\\mathbb C).$</p></div>\n<p>The right side is called the <strong>Betti cohomology</strong> of $X$. The theorem is surprising, because algebraic forms are so rare. The function $e^{1/x}$ is holomorphic on $\\mathbb C\\smallsetminus\\{0\\}$, but it is not algebraic. The theorem says that such forms never give a new class.</p>\n<p><strong>Idea of the proof.</strong> For holomorphic forms there is a Poincaré lemma. So the holomorphic de Rham complex computes $H^n(X(\\mathbb C),\\mathbb C)$. It remains to compare it with the algebraic one. If $X$ is projective, every $\\Omega^p$ has the same cohomology in both worlds, by a theorem of Serre (GAGA). If not, we put $X$ into a smooth projective variety, whose boundary consists of smooth hypersurfaces that cross each other like coordinate planes. There we compare forms with poles along the boundary.</p>\n<p>There is a consequence for topology. An affine smooth variety of dimension $n$ has no $p$-forms for $p\\gt n$. So $H^p(X(\\mathbb C),\\mathbb C)=0$ for $p\\gt n$, although $X(\\mathbb C)$ has the real dimension $2n$.</p>\n<h3>Two kinds of rational classes</h3>\n<p>Suppose that the equations of $X$ have rational coefficients. Then the same complex vector space contains two lattices of rational classes. On one side $H^n_{\\mathrm{dR}}(X/\\mathbb Q)$, the classes of forms with rational coefficients. On the other side $H^n(X(\\mathbb C),\\mathbb Q)$, the classes with rational values on all cycles. Are they the same? For the line without $0$ the first one is generated by $\\frac{dx}x$. But its integral is $2\\pi i$, so $\\frac1{2\\pi i}\\frac{dx}x$ generates the second one. The two are different.</p>\n<p>In general a matrix of periods leads from one to the other. Its entries, such as $2\\pi i$, are among the most interesting numbers of the variety. This is one of the ideas behind <a href=\"./motives.html#cohomology-zoo\">motives</a>.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./complex-analysis.html\">Poincaré lemma — the analytic input</a></li>\n    <li><a href=\"./sheaves.html\">GAGA: Zariski coherent vs. analytic coherent</a></li>\n    <li><a href=\"./algebraic-topology.html\">Singular cohomology with $\\mathbb{C}$-coefficients</a></li>\n    <li><a href=\"./algebraic-topology.html#homology\">Singular homology</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./motives.html#cohomology-zoo\">Motives</a> · The cohomology zoo and the realization problem</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -148,7 +212,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./complex-analysis.html\">Poincaré lemma — the analytic input</a></li>\n    <li><a href=\"./sheaves.html\">GAGA: Zariski coherent vs. analytic coherent</a></li>\n    <li><a href=\"./algebraic-topology.html\">Singular cohomology with $\\mathbb{C}$-coefficients</a></li>\n    <li><a href=\"./algebraic-topology.html#homology\">Singular homology</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./motives.html#cohomology-zoo\">Motives</a> · The cohomology zoo and the realization problem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -157,24 +241,42 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"hodge-filtration\">\n<h2>4. The Hodge filtration $F^\\bullet$</h2>\n\n<p>The de Rham complex $\\Omega^\\bullet_{X/k}$ comes equipped with a tautological decreasing filtration: forget the first $p$ terms. The <strong>trivial truncation</strong> $\\sigma^{\\ge p} \\Omega^\\bullet_{X/k}$ is the subcomplex\n$$0 \\to 0 \\to \\cdots \\to 0 \\to \\Omega^p_{X/k} \\xrightarrow{d} \\Omega^{p+1}_{X/k} \\xrightarrow{d} \\cdots,$$\nwhere the first $p$ entries are zero. The natural inclusion $\\sigma^{\\ge p} \\Omega^\\bullet \\hookrightarrow \\Omega^\\bullet$ induces a map on hypercohomology, and the <strong>Hodge filtration</strong> is its image:\n$$F^p H^n_{\\mathrm{dR}}(X/k) := \\mathrm{im}\\big(\\mathbb{H}^n(X, \\sigma^{\\ge p} \\Omega^\\bullet) \\to H^n_{\\mathrm{dR}}(X/k)\\big).$$\nThis gives a chain $H^n_{\\mathrm{dR}}(X/k) = F^0 \\supseteq F^1 \\supseteq F^2 \\supseteq \\cdots$ that eventually drops to zero (after $n + 1$ steps for $n$-forms with $\\dim X = n$).</p>\n\n<p><strong>The Hodge-to-de-Rham spectral sequence.</strong> The trivial truncation is the canonical filtration whose associated graded computes $H^q$ of the cokernel — i.e. $H^q(X, \\Omega^p_{X/k})$ — and its spectral sequence is exactly the Hodge-to-de-Rham one we met in §2:\n$$E_1^{p, q} = H^q(X, \\Omega^p_{X/k}) \\;\\Longrightarrow\\; H^{p+q}_{\\mathrm{dR}}(X/k).$$\nThe associated graded of $F^\\bullet$ on $H^n_{\\mathrm{dR}}$ is $\\mathrm{gr}^p_F H^n = E_\\infty^{p, n-p}$. <strong>Deligne's degeneration theorem:</strong> for $X$ smooth proper over $\\mathbb{C}$ (and more generally smooth proper over any field of characteristic $0$, by Deligne–Illusie even for many positive-characteristic cases), this spectral sequence degenerates at $E_1$, so $\\mathrm{gr}^p_F H^n_{\\mathrm{dR}}(X/\\mathbb{C}) = H^{n-p}(X, \\Omega^p_X)$.</p>\n\n<p><strong>Hodge decomposition.</strong> Combined with complex conjugation, $E_1$-degeneration upgrades the filtration to a direct-sum decomposition over $\\mathbb{C}$:\n$$H^n(X(\\mathbb{C}); \\mathbb{C}) = H^n_{\\mathrm{dR}}(X/\\mathbb{C}) = \\bigoplus_{p + q = n} H^{p, q}(X), \\qquad H^{p, q}(X) := H^q(X, \\Omega^p_X),$$\nwith $\\overline{H^{p, q}} = H^{q, p}$ (complex conjugation swaps $p$ and $q$, because conjugating an algebraic form swaps \"holomorphic-degree\" and \"antiholomorphic-degree\" in the underlying $C^\\infty$ picture). The Hodge filtration is recovered as $F^p H^n = \\bigoplus_{p' \\ge p} H^{p', n-p'}$.</p>\n\n<p><strong>Worked example — $X = \\mathbb{P}^n$.</strong> Bott vanishing gives $H^q(\\mathbb{P}^n, \\Omega^p) = \\mathbb{C}$ if $p = q \\le n$ and $0$ otherwise. So $H^{2k}_{\\mathrm{dR}}(\\mathbb{P}^n) = H^{k, k}(\\mathbb{P}^n) = \\mathbb{C}$ and all odd-degree $H^{2k+1}_{\\mathrm{dR}}(\\mathbb{P}^n) = 0$, with Hodge filtration $F^k H^{2k} = \\mathbb{C}$, $F^{k+1} H^{2k} = 0$. For $\\mathbb{P}^1$ this gives $F^0 H^0 = F^1 H^2 = \\mathbb{C}$, all other steps trivial — a one-step filtration on each piece.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "algebraic-de-rham-hodge-filtration-scrubber",
-          "params": {
-            "widgetId": "w-hodge-filt-scrub",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-hodge-filt-scrub\"></div>",
-            "bodyScript": "\n<script>\n(function(){\n  if(!window.MVProofScrubber) return;\n  MVProofScrubber.init('#w-hodge-filt-scrub', {\n    title: \"Trivial truncation $\\\\sigma^{\\\\ge p}$ ⇒ Hodge filtration ⇒ Hodge decomposition (preview)\",\n    hint: \"drag the slider — or press play\",\n    viewBox: \"0 0 480 220\",\n    autoplayMs: 2400,\n    steps: [\n      {\n        title: \"Define the trivial truncation $\\\\sigma^{\\\\ge p}$\",\n        body: \"Given a complex $K^\\\\bullet = (\\\\cdots \\\\to K^{p-1} \\\\to K^p \\\\to K^{p+1} \\\\to \\\\cdots)$, the trivial truncation $\\\\sigma^{\\\\ge p} K^\\\\bullet$ replaces all $K^i$ with $i < p$ by zero. The inclusion $\\\\sigma^{\\\\ge p} K^\\\\bullet \\\\hookrightarrow K^\\\\bullet$ is a chain map and the quotient is $\\\\sigma^{< p} K^\\\\bullet$ (degrees $< p$).\",\n        svgInner: \"<text x='30' y='55' font-size='13' fill='var(--ink)'>K• :  K⁰ → K¹ → … → K^p → K^{p+1} → …</text><text x='30' y='95' font-size='13' fill='var(--yellow)'>σ^{≥p}K• :  0 → … → 0 → K^p → K^{p+1} → …</text><text x='30' y='135' font-size='13' fill='var(--mute)'>(no requirement on cohomology — purely degree-wise)</text>\"\n      },\n      {\n        title: \"Apply to $\\\\Omega^\\\\bullet_{X/k}$ and take hypercohomology\",\n        body: \"The Hodge filtration on $H^n_{\\mathrm{dR}}(X/k)$ is $F^p H^n := \\\\mathrm{im}\\\\big(\\\\mathbb{H}^n(X, \\\\sigma^{\\\\ge p} \\\\Omega^\\\\bullet) \\\\to \\\\mathbb{H}^n(X, \\\\Omega^\\\\bullet)\\\\big)$. Decreasing in $p$. Eventually zero: $F^{n+1} H^n = 0$ since $\\\\sigma^{\\\\ge n+1}$ has no terms in degrees $\\\\le n$.\",\n        svgInner: \"<text x='30' y='60' font-size='13' fill='var(--ink)'>F^p H^n_{\\mathrm{dR}}(X) := im( ℍ^n(σ^{≥p}Ω•) → H^n_{\\mathrm{dR}} )</text><text x='30' y='100' font-size='13' fill='var(--ink)'>H^n_{\\mathrm{dR}} = F⁰ ⊇ F¹ ⊇ F² ⊇ … ⊇ F^{n+1} = 0</text><text x='30' y='140' font-size='13' fill='var(--mute)'>well-defined because σ^{≥p}Ω• → Ω• is a chain map</text>\"\n      },\n      {\n        title: \"Hodge-to-de-Rham spectral sequence\",\n        body: \"The filtered complex $(\\\\Omega^\\\\bullet, \\\\sigma^{\\\\ge \\\\cdot})$ has spectral sequence $E_1^{p, q} = H^q(X, \\\\Omega^p_{X/k}) \\\\Rightarrow H^{p+q}_{\\mathrm{dR}}(X/k)$. The differentials $d_r$ go right $r$ and up $-(r-1)$ — encoding what \\\"obstructs\\\" purely Hodge-graded computation.\",\n        svgInner: \"<text x='30' y='50' font-size='13' fill='var(--ink)'>E₁^{p,q} = H^q(X, Ω^p)  ⇒  H^{p+q}_{\\mathrm{dR}}(X)</text><text x='30' y='90' font-size='13' fill='var(--yellow)'>d₁ : E₁^{p,q} → E₁^{p+1,q}  (induced by d on Ω•)</text><text x='30' y='125' font-size='13' fill='var(--yellow)'>d_r : E_r^{p,q} → E_r^{p+r, q-r+1}</text><text x='30' y='165' font-size='13' fill='var(--mute)'>nontrivial higher d_r ↔ filtration not purely graded</text>\"\n      },\n      {\n        title: \"Deligne's degeneration: $E_1 = E_\\\\infty$ for $X$ smooth proper / $\\\\mathbb{C}$\",\n        body: \"Theorem (Deligne 1968): for $X$ smooth proper over $\\\\mathbb{C}$ (and many other settings — Deligne–Illusie covers $\\\\mathrm{char}\\\\,p$ via crystalline lifts), the Hodge-to-de-Rham spectral sequence degenerates at $E_1$. All $d_r = 0$ for $r \\\\ge 1$. Hence $\\\\mathrm{gr}^p_F H^n_{\\mathrm{dR}}(X/\\\\mathbb{C}) = E_\\\\infty^{p, n-p} = E_1^{p, n-p} = H^{n-p}(X, \\\\Omega^p_X)$.\",\n        svgInner: \"<text x='30' y='55' font-size='13' fill='var(--green)'>Theorem (Deligne):  X smooth proper / ℂ  ⇒  E₁ = E_∞</text><text x='30' y='95' font-size='14' fill='var(--yellow)'>gr^p_F H^n_{\\mathrm{dR}} = H^{n−p}(X, Ω^p)</text><text x='30' y='135' font-size='13' fill='var(--mute)'>so dim H^n_{\\mathrm{dR}} = Σ_{p+q=n} h^{p,q}  (Hodge-decomposes!)</text>\"\n      },\n      {\n        title: \"Worked example: $\\\\mathbb{P}^1_\\\\mathbb{C}$\",\n        body: \"From §2 we have $H^0(\\\\mathbb{P}^1, \\\\mathcal{O}) = \\\\mathbb{C}$, $H^1(\\\\mathbb{P}^1, \\\\Omega^1) = \\\\mathbb{C}$, all other $H^q(\\\\Omega^p) = 0$. So $E_1$ has just two non-zero entries; $d_1 = 0$ trivially. $H^0_{\\mathrm{dR}} = H^{0,0} = \\\\mathbb{C}$, $H^2_{\\mathrm{dR}} = H^{1,1} = \\\\mathbb{C}$, $H^1_{\\mathrm{dR}} = 0$. Hodge filtration on $H^2$: $F^0 = F^1 = \\\\mathbb{C}$, $F^2 = 0$ — pure of type $(1,1)$.\",\n        svgInner: \"<text x='30' y='55' font-size='13' fill='var(--ink)'>ℙ¹ Hodge:  h^{0,0} = h^{1,1} = 1,  rest = 0</text><text x='30' y='95' font-size='13' fill='var(--yellow)'>F^0 H² = ℂ,  F¹ H² = ℂ,  F² H² = 0</text><text x='30' y='130' font-size='14' fill='var(--green)'>H²_{\\mathrm{dR}}(ℙ¹) is pure of Hodge type (1,1)  ✓</text>\"\n      }\n    ]\n  });\n})();\n</script>"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-hodge-filt-scrub"
+          "html": "<section id=\"hodge-filtration\">\n<h2>5. What the forms know in addition</h2>\n<p>All tori have the same Betti cohomology, but as complex curves they are different. Can de Rham cohomology see the difference?</p>\n<p>We take the torus $E=\\mathbb C/(\\mathbb Z+\\mathbb Z\\tau)$ with $\\operatorname{Im}\\tau\\gt0$. Its cohomology $H^1$ has the dimension $2$, with the basis $dz$ and $d\\overline z$. A class is determined by its integrals over the two circles of the torus, the images of the paths from $0$ to $1$ and from $0$ to $\\tau$. For $dz$ these are $1$ and $\\tau$. For $d\\overline z$ they are $1$ and $\\overline\\tau$.</p>\n<p>In the figure we choose a class with two whole numbers $m$ and $n$ as integrals. It can be written as $c\\,dz+\\overline c\\,d\\overline z$ with a complex number $c$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p><strong>Why the Hodge filtration is robust.</strong> Three properties make $F^\\bullet$ the right structure to track. (i) <em>Functoriality:</em> $F^\\bullet$ is preserved by pullback along morphisms of smooth proper varieties, so $f^*\\colon H^n_{\\mathrm{dR}}(Y) \\to H^n_{\\mathrm{dR}}(X)$ is a morphism of filtered vector spaces. (ii) <em>Defined over $k$:</em> unlike the Hodge decomposition $H^n = \\bigoplus H^{p,q}$ (which uses complex conjugation and only exists over $\\mathbb{C}$), the filtration $F^p H^n_{\\mathrm{dR}}(X/k)$ is defined for $X/k$ over any base — this is what makes \"Hodge filtration\" a well-formed concept in $p$-adic Hodge theory or over $\\overline{\\mathbb{F}_p}$. (iii) <em>Variation:</em> in a family $X \\to S$, the filtration $F^\\bullet$ varies holomorphically with the parameter (Griffiths transversality: $\\nabla F^p \\subseteq F^{p-1} \\otimes \\Omega^1_S$), giving the structure of a <strong>variation of Hodge structure</strong>.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "derham-planes",
+          "params": {
+            "widgetId": "w-dr-line",
+            "title": "A whole class in two parts",
+            "hint": "drag $\\tau$ and the class $(m,n)$",
+            "figure": "line"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The whole classes know nothing about $\\tau$. But the line of the holomorphic form $dz$ inside $H^1$ consists of the multiples of $(1,\\tau)$. If we change $\\tau$, this line moves. So the pair, the lattice of whole classes and the line, remembers the complex structure.</p>\n<div class=\"ok\"><strong>Definition.</strong> The <strong>Hodge filtration</strong> on $H^n_{\\mathrm{dR}}(X/k)$ is\n<p style=\"text-align:center\">$\\displaystyle H^n_{\\mathrm{dR}}=F^0\\supseteq F^1\\supseteq F^2\\supseteq\\cdots,$</p>\nwhere $F^p$ consists of the classes that we can write with forms of degree $\\ge p$ only.</div>\n<p>In the description of section 3 with two charts, a class in $F^1H^1$ is a triple $(\\omega_U,\\omega_V,g)$ with $g=0$. Then $\\omega_U=\\omega_V$ on the overlap, and we have a $1$-form on all of $X$. For the torus this is a multiple of $dz$.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Hodge). Let $X$ be a smooth projective variety over $\\mathbb C$. Then\n<p style=\"text-align:center\">$\\displaystyle H^n(X(\\mathbb C),\\mathbb C)=\\bigoplus_{p+q=n}H^{p,q},\\qquad H^{p,q}\\cong H^q(X,\\Omega^p),\\qquad\\overline{H^{p,q}}=H^{q,p},$</p>\nand $F^p$ is the sum of the $H^{r,n-r}$ with $r\\ge p$.</div>\n<p>$H^{p,q}$ consists of the classes of closed forms with $p$ factors $dz_i$ and $q$ factors $d\\overline z_i$. For the torus $H^{1,0}$ is the line of $dz$ and $H^{0,1}$ the line of $d\\overline z$. The proof uses harmonic forms, and <a href=\"./hodge-theory.html#decomposition\">Hodge theory</a> tells more about it.</p>\n<p>The filtration is algebraic: we can define it over every field $k$. The decomposition is not. It needs the complex conjugation.</p>\n<h3>From the pieces to the whole</h3>\n<p>The groups $H^q(X,\\Omega^p)$ use one sheaf at a time. The <strong>Hodge-to-de Rham spectral sequence</strong> puts them together:</p>\n<p style=\"text-align:center\">$\\displaystyle E_1^{p,q}=H^q(X,\\Omega^p)\\ \\Longrightarrow\\ H^{p+q}_{\\mathrm{dR}}(X/k).$</p>\n<p>Its differentials could make the result smaller. So we only know $\\dim H^n_{\\mathrm{dR}}\\le\\sum_{p+q=n}\\dim H^q(X,\\Omega^p)$. For a smooth projective variety in characteristic $0$ all differentials are $0$, and we have equality. Over $\\mathbb C$ this follows from Hodge's theorem. Deligne and Illusie found a purely algebraic proof in 1987, and it goes through characteristic $p$. In characteristic $p$ itself equality can fail.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "hodge-filtration",
+          "html": "<div class=\"quiz\" data-concept=\"hodge-filtration\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -186,20 +288,15 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./algebraic-de-rham-cohomology.html#hodge-numbers\">Algebraic de Rham cohomology</a> · Hodge numbers $h^{p,q}(X)$</div>\n    <div><a href=\"./algebraic-de-rham-cohomology.html#de-rham-curves\">Algebraic de Rham cohomology</a> · Worked example: de Rham of a smooth curve</div>\n    <div><a href=\"./hodge-theory.html#filtration\">Hodge theory</a> · The Hodge filtration $F^\\bullet$ — algebraic incarnation</div>\n    <div><a href=\"./mirror-symmetry.html#periods\">Mirror symmetry</a> · B-model: periods and Picard–Fuchs</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./algebraic-de-rham-cohomology.html#de-rham-curves\">Algebraic de Rham cohomology</a> · De Rham cohomology of a curve</div>\n    <div><a href=\"./algebraic-de-rham-cohomology.html#hodge-numbers\">Algebraic de Rham cohomology</a> · Hodge numbers $h^{p,q}$</div>\n    <div><a href=\"./hodge-theory.html#filtration\">Hodge theory</a> · The Hodge filtration $F^\\bullet$ — algebraic incarnation</div>\n    <div><a href=\"./mirror-symmetry.html#periods\">Mirror symmetry</a> · B-model: periods and Picard–Fuchs</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n\n\n"
-        },
-        {
-          "type": "quiz",
-          "concept": "hodge-filtration",
-          "html": "<div class=\"quiz\" data-concept=\"hodge-filtration\"></div>"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -208,45 +305,33 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"hodge-numbers\">\n<h2>5. Hodge numbers $h^{p,q}(X)$</h2>\n\n<p>The <strong>Hodge numbers</strong> of a smooth projective variety $X$ over $\\mathbb{C}$ are the dimensions\n$$h^{p, q}(X) := \\dim_\\mathbb{C} H^q(X, \\Omega^p_X).$$\nEach $h^{p,q}$ is a coherent-sheaf cohomology dimension — computable, in principle, by Čech cohomology on a finite affine cover or by Serre duality plus a vanishing theorem. They are arranged in the <strong>Hodge diamond</strong>: rows indexed by $n = p + q$ (the de Rham degree), columns by $p$ (the holomorphic degree), with row $n$ containing $h^{0, n}, h^{1, n-1}, \\ldots, h^{n, 0}$. By $E_1$-degeneration the $n$-th Betti number is the row sum $b_n = \\sum_{p + q = n} h^{p, q}$, so the diamond simultaneously refines and reconstructs the topology.</p>\n\n<p><strong>Two symmetries make the diamond a diamond.</strong> First, <em>Serre duality</em> on a smooth projective $X$ of dimension $n$ gives $H^q(X, \\Omega^p) \\cong H^{n-q}(X, \\Omega^{n-p})^\\vee$, so\n$$h^{p, q} = h^{n - p, n - q} \\qquad (\\text{Serre duality / antipodal symmetry}).$$\nSecond, <em>complex conjugation</em> acts on $H^n(X(\\mathbb{C}); \\mathbb{C}) = \\bigoplus H^{p, q}$ swapping $H^{p, q}$ with $H^{q, p}$, so\n$$h^{p, q} = h^{q, p} \\qquad (\\text{conjugation / reflection across the diagonal}).$$\nThe Klein four-group generated by these two reflections fixes any cell in the diamond up to its three orbits — exactly the diamond's $D_2$-symmetry.</p>\n\n<p><strong>Worked example — $X = \\mathbb{P}^n_\\mathbb{C}$.</strong> The Bott vanishing theorem gives $h^{p, q}(\\mathbb{P}^n) = 1$ if $p = q \\le n$ and $0$ otherwise. The diamond is concentrated on the diagonal: $h^{0, 0} = h^{1, 1} = \\cdots = h^{n, n} = 1$. So $b_{2k}(\\mathbb{P}^n) = 1$ and $b_{2k+1} = 0$, recovering the cell decomposition of complex projective space. Note both symmetries: $h^{k,k} = h^{n-k, n-k}$ ✓ and $h^{k,k} = h^{k,k}$ ✓ trivially.</p>\n\n<p><strong>Worked example — a K3 surface.</strong> $X$ smooth projective of complex dimension $2$ with $K_X \\cong \\mathcal{O}_X$ and $H^1(X, \\mathcal{O}) = 0$. Serre duality plus the Calabi–Yau hypothesis force the diamond:\n$$\\begin{array}{ccccc}\n& & 1 & & \\\\\n& 0 & & 0 & \\\\\n1 & & 20 & & 1 \\\\\n& 0 & & 0 & \\\\\n& & 1 & &\n\\end{array}$$\n$h^{2, 0} = h^{0, 2} = 1$ are the holomorphic / antiholomorphic 2-forms; $h^{1, 1} = 20$ comes from $\\chi(\\mathcal{O}_X) = 2$ + Euler characteristic $= 24$ + Noether's formula. Total Betti: $1 + 0 + 22 + 0 + 1 = 24$, the topological Euler characteristic of any K3.</p>\n\n"
+          "html": "<section id=\"hodge-numbers\">\n<h2>6. The Hodge diamond</h2>\n<p>We now count. The <strong>Hodge numbers</strong> of a smooth projective variety are $h^{p,q}=\\dim H^q(X,\\Omega^p)$. By the last section the Betti number $b_n$ is the sum of all $h^{p,q}$ with $p+q=n$. We write them in rows, one row for each $n$. There are two symmetries.</p>\n<ul>\n<li>Complex conjugation gives $h^{p,q}=h^{q,p}$. This is the reflection of left and right.</li>\n<li><a href=\"./sheaf-cohomology.html#serre\">Serre duality</a> gives $h^{p,q}=h^{n-p,\\,n-q}$, where $n=\\dim X$. This is a half turn.</li>\n</ul>\n<p>In the figure $X$ is a connected surface, so there are nine numbers, and the top and the bottom are $1$. The top is $h^{0,0}$, and $h^{1,0}$ stands on the right.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "algebraic-de-rham-hodge-diamond-clickgraph",
+          "slug": "derham-planes",
           "params": {
-            "widgetId": "w-hodge-clickgraph",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-hodge-clickgraph\">\n  <div class=\"hd\"><div class=\"ttl\">Which diamonds can a surface have?</div><div class=\"hint\">tap a number to change it; how many of the nine can you choose freely?</div></div>\n  <div class=\"row\"><span class=\"small\">tap adds</span> <button id=\"hd-plus\" type=\"button\" class=\"active\" aria-pressed=\"true\">+1</button> <button id=\"hd-minus\" type=\"button\" aria-pressed=\"false\">−1</button></div>\n  <svg id=\"svg-hodge-clickgraph\" viewBox=\"0 0 460 320\" width=\"460\" height=\"320\"><title>The Hodge diamond of a surface, with lines joining the numbers that Serre duality and conjugation make equal</title></svg>\n  <div class=\"readout\" id=\"hd-readout\" aria-live=\"polite\"></div>\n  <div id=\"hd-teach\"></div>\n</div>",
-            "bodyScript": "\n<script>\n(function(){\n  const svg = $('#svg-hodge-clickgraph'), out = $('#hd-readout'), plus = $('#hd-plus'), minus = $('#hd-minus');\n  if(!svg) return;\n  // h[p][q] for a surface, edited by the reader. A pair is a cell and its image under one symmetry.\n  let h = [[1,1,0],[0,0,0],[0,0,1]], step = 1;\n  const at = (p,q) => [190 + 62*(p - q), 40 + 60*(p + q)], sup = ['⁰','¹','²'];\n  const PAIRS = [[0,0,2,2,'s'],[0,1,2,1,'s'],[1,0,1,2,'s'],[0,2,2,0,'s'],[0,1,1,0,'c'],[0,2,2,0,'c'],[1,2,2,1,'c']];\n  const bad = ([p,q,r,s]) => h[p][q] !== h[r][s];\n  const betti = () => [0,1,2,3,4].map(n=>h.reduce((t,row,p)=>t + (row[n - p] || 0),0));\n  const NAME = { s:'Serre duality', c:'conjugation' }, cell = (p,q) => 'h^{' + p + ',' + q + '}';\n  function flaw(){\n    if(h[0][0] !== 1) return '$h^{0,0}=' + h[0][0] + '$, but a connected surface has $h^{0,0}=1$.';\n    const b = PAIRS.find(bad); if(!b) return true;\n    const [p,q,r,s,k] = b; return NAME[k] + ' wants $' + cell(p,q) + '=' + cell(r,s) + '$, not $' + h[p][q] + '$ and $' + h[r][s] + '$.';\n  }\n  const ink = c => 'color-mix(in srgb, var(--' + c + ') var(--accent-text-mix), var(--ink))';\n  function text(x,y,t,o,to = svg){ const e = SVG('text',{x,y,'text-anchor':'middle','font-size':14,...o}); e.textContent = t; to.appendChild(e); }\n  function draw(focus){\n    svg.querySelectorAll(':scope > :not(title)').forEach(n=>n.remove());\n    for(const P of PAIRS){\n      const [p,q,r,s,k] = P, [x,y] = at(p,q), [u,v] = at(r,s), b = bad(P);\n      const flat = y === v, d = 'M' + x + ' ' + y + (k === 'c' && flat ? 'Q' + (x + u)/2 + ' ' + (y - (Math.abs(x - u) > 150 ? 62 : 34)) + ' ' : k === 's' && Math.abs(x - u) < 1 ? 'Q' + (x + 62) + ' ' + (y + v)/2 + ' ' : 'L') + u + ' ' + v;\n      svg.appendChild(SVG('path',{d,fill:'none',stroke:b ? 'var(--pink)' : k === 's' ? 'var(--yellow)' : 'var(--cyan)','stroke-width':b ? 3 : 1.6,'stroke-opacity':b ? 1 : 0.6,'stroke-dasharray':k === 's' ? '6 4' : 'none'}));\n    }\n    const B = betti();\n    B.forEach((b,n)=>text(410,45 + 60*n,'b' + '₀₁₂₃₄'[n] + ' = ' + b,{'font-weight':700}));\n    text(410,14,'row sums',{fill:'var(--mute)','font-size':13});\n    for(let n = 0; n < 5; n++) for(let p = 0; p < 3; p++){\n      const q = n - p; if(q < 0 || q > 2) continue;\n      const [x,y] = at(p,q), broken = PAIRS.some(P=>bad(P) && ((P[0] === p && P[1] === q) || (P[2] === p && P[3] === q)));\n      const g = SVG('g',{class:'mv-hit',tabindex:0,role:'button','aria-label':'h ' + p + ',' + q + ' is ' + h[p][q],'data-key':p + '' + q});\n      g.appendChild(SVG('circle',{cx:x,cy:y,r:22,fill:'var(--panel2)',stroke:broken ? 'var(--pink)' : 'var(--blue)','stroke-width':broken ? 3 : 1.8}));\n      g.appendChild(SVG('circle',{cx:x,cy:y,r:26,class:'mv-ring'}));\n      text(x,y + 1,h[p][q],{'font-size':18,'font-weight':700},g); text(x,y + 15,'h' + sup[p] + '˒' + sup[q],{'font-size':11,fill:'var(--mute)'},g);\n      const act = e => { e.preventDefault(); h[p][q] = Math.max(0,Math.min(30,h[p][q] + step)); goals.update(); draw(p + '' + q); };\n      g.addEventListener('click',act); g.addEventListener('keydown',e=>{ if(e.key === 'Enter' || e.key === ' ') act(e); });\n      svg.appendChild(g);\n    }\n    text(6,20,'- - Serre duality',{'text-anchor':'start',fill:ink('yellow')}); text(6,40,'— conjugation',{'text-anchor':'start',fill:ink('cyan')});\n    const f = flaw();\n    setMathHTML(out,f === true ? 'Both symmetries hold. $h^{1,0}=q=' + h[1][0] + '$, $h^{2,0}=p_g=' + h[2][0] + '$, $\\\\chi_{\\\\mathrm{top}}=' + (B[0] - B[1] + B[2] - B[3] + B[4]) + '$.' : 'Broken: ' + f);\n    if(focus){ const e = svg.querySelector('[data-key=\"' + focus + '\"]'); if(e) e.focus({preventScroll:true}); }\n  }\n  const need = (ok,msg) => { const f = flaw(); return f !== true ? f : ok ? true : msg; };\n  const bs = () => '$(b_0,\\\\dots,b_4)=(' + betti().join(',') + ')$.';\n  const goals = MVTeach.targets('#hd-teach', {\n    state:()=>h,\n    targets:[\n      { goal:'Repair the diamond so that $b_1=2$.', check:()=>need(betti()[1] === 2,'$b_1=' + betti()[1] + '$.'),\n        hint:'Each pink line joins two numbers that must agree.', why:'One number, $h^{0,1}=1$, forced three others. A product of $\\\\mathbb P^1$ and an elliptic curve has this outer ring, with $h^{1,1}=2$.' },\n      { goal:'Give it the Betti numbers of a product of two elliptic curves, $1,4,6,4,1$, with $p_g=1$.', check:()=>need(betti().join() === '1,4,6,4,1' && h[2][0] === 1,betti().join() === '1,4,6,4,1' ? '$p_g=' + h[2][0] + '$.' : bs()),\n        hint:'$b_1=2h^{1,0}$. Then share out $b_2=2p_g+h^{1,1}$.', why:'$h^{1,1}=4$. With $dz_1,dz_2$ on the two curves, $H^{2,0}$ is spanned by $dz_1\\\\wedge dz_2$ and $H^{1,1}$ by the four $dz_i\\\\wedge d\\\\bar z_j$.' },\n      { goal:'Keep the Betti numbers $1,4,6,4,1$ but change $p_g$.', check:()=>need(betti().join() === '1,4,6,4,1' && h[2][0] !== 1,betti().join() === '1,4,6,4,1' ? '$p_g$ is still $1$.' : bs()),\n        hint:'Move two from $h^{1,1}$ to the ends of its row, or back.', why:'The two symmetries allow it, so Betti numbers alone do not give the Hodge numbers. Whether a surface with this diamond exists is a further question.' },\n      { goal:'Make a diamond with $b_1=1$.', impossible:true, check:()=>need(betti()[1] === 1,'$b_1=' + betti()[1] + '$.'),\n        why:'Conjugation makes $b_1=2h^{1,0}$ even. The Hopf surface $S^1\\\\times S^3$ has $b_1=1$, so it is a compact complex surface that no projective space contains.' }\n    ]\n  });\n  function mode(s){ step = s; plus.classList.toggle('active',s > 0); minus.classList.toggle('active',s < 0); plus.setAttribute('aria-pressed',String(s > 0)); minus.setAttribute('aria-pressed',String(s < 0)); }\n  plus.addEventListener('click',()=>mode(1)); minus.addEventListener('click',()=>mode(-1));\n  draw();\n})();\n</script>"
+            "widgetId": "w-dr-diamond",
+            "title": "Build a diamond",
+            "hint": "tap a number to raise it; after $4$ it goes back to $0$",
+            "figure": "diamond"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-hodge-clickgraph"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Below: scrub through dimensions $n = 1, 2, 3, 4$ and watch the diamond grow from a 4-element diamond (curve) to a 25-cell diamond (4-fold). The widget computes Hodge numbers for $X = \\mathbb{P}^n_\\mathbb{C}$ at each step (entirely diagonal) — exercise: edit the formula in the inline-code-cell on the next concept to plot the diamond of a different family.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "algebraic-de-rham-hodge-pn-explorer",
-          "params": {
-            "widgetId": "w-hodge-pn",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-hodge-pn\">\n  <div class=\"hd\"><div class=\"ttl\">Diamond shape vs. dimension $n$ (illustrated on $\\mathbb{P}^n_\\mathbb{C}$)</div><div class=\"hint\">slide the dimension — diamond inflates with diagonal entries $h^{k,k} = 1$</div></div>\n  <div class=\"row\">\n    <label for=\"pn-n\">complex dimension $n$</label>\n    <input type=\"range\" id=\"pn-n\" min=\"1\" max=\"4\" step=\"1\" value=\"2\">\n    <span class=\"small\" id=\"pn-n-val\">n = 2 → ℙ²</span>\n  </div>\n  <svg id=\"svg-pn-diamond\" viewBox=\"0 0 480 320\" width=\"100%\"><title>Hodge diamond of P^n for n = 1..4 with the diagonal h^{k,k}=1 entries highlighted</title></svg>\n  <div class=\"readout\" id=\"pn-readout\"></div>\n</div>",
-            "bodyScript": "\n<script>\n(function(){\n  const svg = document.getElementById('svg-pn-diamond');\n  const nEl = document.getElementById('pn-n');\n  const nVal = document.getElementById('pn-n-val');\n  const ro = document.getElementById('pn-readout');\n  if(!svg || !nEl) return;\n  function draw(){\n    const n = +nEl.value;\n    nVal.textContent = 'n = ' + n + ' → ℙ' + (n === 1 ? '¹' : n === 2 ? '²' : n === 3 ? '³' : '⁴');\n    svg.innerHTML = '';\n    const W = 480, H = 320, cx = W / 2, topY = 30, dy = (H - 60) / (2 * n + 1);\n    let totalBetti = 0, oddBetti = 0;\n    // each diamond row has p+q = m, rows m=0..2n; row m has min(m, 2n-m) + 1 entries\n    for (let m = 0; m <= 2 * n; m++) {\n      const len = Math.min(m, 2 * n - m) + 1;\n      const yy = topY + m * dy;\n      const totalW = (len - 1) * 50;\n      for (let i = 0; i < len; i++) {\n        // entry h^{p, q} with p + q = m. We index i = 0..len-1. The first entry is h^{p_min, q_max}.\n        const pMin = Math.max(0, m - n);\n        const p = pMin + i;\n        const q = m - p;\n        const xx = cx - totalW / 2 + i * 50;\n        // P^n: h^{p,q} = 1 iff p == q\n        const hpq = (p === q) ? 1 : 0;\n        if (m % 2 === 1) oddBetti += hpq;\n        totalBetti += hpq;\n        const onDiag = (p === q);\n        const c = SVG('circle', {cx: xx, cy: yy, r: 18, fill: onDiag ? 'color-mix(in srgb, var(--green) 28%, var(--panel2))' : 'var(--panel2)', stroke: onDiag ? 'var(--green)' : 'var(--mute)', 'stroke-width': onDiag ? 1.8 : 1.2});\n        svg.appendChild(c);\n        const t = SVG('text', {x: xx, y: yy + 4, 'text-anchor': 'middle', 'font-size': 12, fill: 'var(--ink)'});\n        t.textContent = hpq;\n        svg.appendChild(t);\n        // tiny (p,q) label below\n        const lab = SVG('text', {x: xx, y: yy + 30, 'text-anchor': 'middle', 'font-size': 9, fill: 'var(--mute)'});\n        lab.textContent = '(' + p + ',' + q + ')';\n        svg.appendChild(lab);\n      }\n    }\n    ro.innerHTML = 'For ℙ' + n + ': h^{p,q} = 1 iff p = q ≤ ' + n + ', else 0.\\n' +\n                   'Total Betti  Σ b_i = ' + totalBetti + '  (= n + 1 = ' + (n + 1) + ').\\n' +\n                   'Odd-degree Betti = ' + oddBetti + '  (always 0 for projective space).';\n  }\n  nEl.addEventListener('input', draw);\n  draw();\n})();\n</script>"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-hodge-pn"
+          "html": "<p>So the symmetries leave only three free numbers for a surface: $h^{1,0}$, $h^{2,0}$ and $h^{1,1}$. Here are some examples.</p>\n<table class=\"plain small\" style=\"max-width:480px\">\n<thead><tr><th>Surface</th><th>$h^{1,0}$</th><th>$h^{2,0}$</th><th>$h^{1,1}$</th><th>$b_0,\\dots,b_4$</th></tr></thead>\n<tbody>\n<tr><th>$\\mathbb P^2$</th><td>0</td><td>0</td><td>1</td><td>1, 0, 1, 0, 1</td></tr>\n<tr><th>$\\mathbb P^1\\times\\mathbb P^1$</th><td>0</td><td>0</td><td>2</td><td>1, 0, 2, 0, 1</td></tr>\n<tr><th>Torus $\\mathbb C^2/\\Lambda$</th><td>2</td><td>1</td><td>4</td><td>1, 4, 6, 4, 1</td></tr>\n<tr><th>Quartic in $\\mathbb P^3$ (K3)</th><td>0</td><td>1</td><td>20</td><td>1, 0, 22, 0, 1</td></tr>\n</tbody></table>\n<p>For the projective space $\\mathbb P^n$ we have $h^{p,p}=1$ for $0\\le p\\le n$, and all other Hodge numbers are $0$. The class in $H^{p,p}$ is the class of a linear subspace of codimension $p$. In general every subvariety of codimension $p$ has a class in $H^{p,p}$. The <a href=\"./hodge-theory.html#hodge-conjecture\">Hodge conjecture</a> asks which classes come from subvarieties.</p>\n<p>Hodge numbers tell more than Betti numbers. For example, $h^{n,0}$ is the number of independent $n$-forms on $X$, where $n=\\dim X$. It is $0$ for $\\mathbb P^2$ and $1$ for the torus and the quartic.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./sheaf-cohomology.html\">$H^q(X, \\mathcal{F})$ — what each $h^{p,q}$ literally counts</a></li>\n    <li><a href=\"./algebraic-curves-higher-genus.html\">Hodge diamond for genus-$g$ curves (next section)</a></li>\n    <li><a href=\"./sheaf-cohomology.html#serre\">Picard groups and Serre duality signals</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./calabi-yau-manifolds.html#hodge\">Calabi–Yau manifolds</a> · The Hodge diamond</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -255,7 +340,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./sheaf-cohomology.html\">$H^q(X, \\mathcal{F})$ — what each $h^{p,q}$ literally counts</a></li>\n    <li><a href=\"./algebraic-curves-higher-genus.html\">Hodge diamond for genus-$g$ curves (next section)</a></li>\n    <li><a href=\"./sheaf-cohomology.html#serre\">Picard groups and Serre duality signals</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./calabi-yau-manifolds.html#hodge\">Calabi–Yau manifolds</a> · The Hodge diamond</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -264,49 +369,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"de-rham-curves\">\n<h2>6. Worked example: de Rham of a smooth curve</h2>\n\n<p>Curves are the cleanest place to compute. Let $C$ be a smooth projective curve of genus $g$ over $\\mathbb{C}$. The de Rham complex is short — $\\Omega^\\bullet_C : \\mathcal{O}_C \\xrightarrow{d} \\Omega^1_C$, just two terms — and the Hodge spectral sequence has only two columns. Even better: the spectral sequence degenerates at $E_1$ for trivial dimensional reasons (no room for higher $d_r$), so the Hodge decomposition is automatic on a curve.</p>\n\n<p><strong>The four Hodge numbers.</strong> By Serre duality, $H^1(C, \\mathcal{O}_C) \\cong H^0(C, \\Omega^1_C)^\\vee$ and $H^1(C, \\Omega^1_C) \\cong H^0(C, \\mathcal{O}_C)^\\vee$. The two on-the-right hand sides are easy: $H^0(C, \\mathcal{O}_C) = \\mathbb{C}$ (one global function — the constants) and $H^0(C, \\Omega^1_C) = \\mathbb{C}^g$ (the space of holomorphic 1-forms — this is the analytic <em>definition</em> of $g$, equivalent to the topological/arithmetic ones). So\n$$h^{0, 0} = 1, \\quad h^{1, 0} = g, \\quad h^{0, 1} = g, \\quad h^{1, 1} = 1.$$</p>\n\n<p><strong>The Hodge diamond of $C$:</strong>\n$$\\begin{array}{ccc}\n  & 1 & \\\\\n  g & & g \\\\\n  & 1 &\n\\end{array}$$\nThe four cells encode: top — <a href=\"./point-set-topology.html#connected\" data-auto-inline-link=\"1\" data-concept-id=\"connectedness\" data-blurb=\"No separation into disjoint nonempty opens; path-connected implies connected; components partition the space.\">connectedness</a>; middle row — holomorphic and antiholomorphic 1-forms (their dimensions equal by complex conjugation); bottom — the canonical class. Symmetry: $h^{p, q} = h^{q, p}$ holds (middle row), $h^{p, q} = h^{1-p, 1-q}$ holds (corners ↔ corners).</p>\n\n<p><strong>Computing $H^*_{\\mathrm{dR}}$.</strong> Reading off from the diamond and $E_1$-degeneration:\n$$H^0_{\\mathrm{dR}}(C/\\mathbb{C}) = \\mathbb{C}, \\qquad H^1_{\\mathrm{dR}}(C/\\mathbb{C}) = \\mathbb{C}^{2g}, \\qquad H^2_{\\mathrm{dR}}(C/\\mathbb{C}) = \\mathbb{C}.$$\nThe total Betti is $\\sum_i b_i = 1 + 2g + 1 = 2g + 2$ (sum of all Betti numbers); the Euler characteristic is the <em>alternating</em> sum $\\chi(C) = \\sum (-1)^i b_i = 1 - 2g + 1 = 2 - 2g$ ✓. (The two agree only at $g = 0$.) The Hodge filtration on $H^1_{\\mathrm{dR}}$ has just one nontrivial step: $F^1 H^1 = H^0(C, \\Omega^1_C)$ (the holomorphic 1-forms, dimension $g$), $F^0 H^1 = H^1_{\\mathrm{dR}}$ (everything, dimension $2g$). The quotient $\\mathrm{gr}^0_F = H^1(C, \\mathcal{O}_C)$ has dimension $g$.</p>\n\n"
+          "html": "<section id=\"de-rham-curves\">\n<h2>7. A curve, computed</h2>\n<p>For a smooth projective curve $X$ of genus $g$ the diamond is $1;\\ g,g;\\ 1$. So $H^1_{\\mathrm{dR}}$ has the dimension $2g$, and there is an exact sequence</p>\n<p style=\"text-align:center\">$\\displaystyle 0\\to H^0(X,\\Omega^1)\\to H^1_{\\mathrm{dR}}(X/k)\\to H^1(X,\\mathcal O_X)\\to0.$</p>\n<p>Both ends have the dimension $g$. On the left are the forms without poles, and they are $F^1$. How do we write down the other $g$ classes?</p>\n<p>We remove a point $O$ from $X$. What remains is affine. A form on it may have a pole at $O$, but its residue there is $0$, because the sum of all residues of a form is $0$. So no new class appears, and $H^1_{\\mathrm{dR}}(X)=H^1_{\\mathrm{dR}}(X\\smallsetminus O)$. The right side is a question about primitives, as in section 2.</p>\n<p>Let us do this for the elliptic curve $y^2=x^3-x$, where $O$ is the point at infinity. Its forms are $\\bigl(P(x)+Q(x)\\,y\\bigr)\\frac{dx}y$ with polynomials $P$ and $Q$. The second part $Q(x)\\,dx$ has a primitive. So we only need the forms $x^k\\frac{dx}y$. From $2y\\,dy=(3x^2-1)\\,dx$ we get</p>\n<p style=\"text-align:center\">$\\displaystyle d(x^ny)=\\Bigl(\\bigl(n+\\tfrac32\\bigr)x^{n+2}-\\bigl(n+\\tfrac12\\bigr)x^n\\Bigr)\\frac{dx}y.$</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "algebraic-de-rham-curve-clickable",
+          "slug": "derham-planes",
           "params": {
-            "widgetId": "w-curve-clickable",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-curve-clickable\">\n  <div class=\"hd\"><div class=\"ttl\">Hodge diamond of a smooth projective curve $C$ of genus $g$</div><div class=\"hint\">click any cell to see what it means + an example value</div></div>\n  <svg id=\"svg-curve-clickable\" viewBox=\"0 0 480 240\" width=\"100%\"><title>Hodge diamond for a smooth projective curve, four cells, with clickable readouts</title>\n    <!-- four diamond cells -->\n    <circle class=\"cv-pick\" data-key=\"00\" cx=\"240\" cy=\"40\"  r=\"26\" fill=\"var(--panel2)\" stroke=\"var(--blue)\"  stroke-width=\"1.8\" style=\"cursor:pointer\"/>\n    <text x=\"240\" y=\"46\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\" pointer-events=\"none\">h^(0,0) = 1</text>\n    <circle class=\"cv-pick\" data-key=\"10\" cx=\"160\" cy=\"120\" r=\"26\" fill=\"var(--panel2)\" stroke=\"var(--yellow)\" stroke-width=\"1.8\" style=\"cursor:pointer\"/>\n    <text x=\"160\" y=\"126\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\" pointer-events=\"none\">h^(1,0) = g</text>\n    <circle class=\"cv-pick\" data-key=\"01\" cx=\"320\" cy=\"120\" r=\"26\" fill=\"var(--panel2)\" stroke=\"var(--yellow)\" stroke-width=\"1.8\" style=\"cursor:pointer\"/>\n    <text x=\"320\" y=\"126\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\" pointer-events=\"none\">h^(0,1) = g</text>\n    <circle class=\"cv-pick\" data-key=\"11\" cx=\"240\" cy=\"200\" r=\"26\" fill=\"var(--panel2)\" stroke=\"var(--blue)\"  stroke-width=\"1.8\" style=\"cursor:pointer\"/>\n    <text x=\"240\" y=\"206\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\" pointer-events=\"none\">h^(1,1) = 1</text>\n    <!-- centre annotation -->\n    <text x=\"240\" y=\"124\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--mute)\">H¹_dR(C)</text>\n    <text x=\"240\" y=\"140\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--mute)\">= ℂ^(2g)</text>\n    <!-- arrows showing the symmetries (subtle) -->\n    <path d=\"M 184 138 Q 240 175 296 138\" fill=\"none\" stroke=\"var(--cyan)\" stroke-width=\"1.2\" opacity=\"0.6\" stroke-dasharray=\"3 3\" pointer-events=\"none\"/>\n    <text x=\"240\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"var(--cyan)\" pointer-events=\"none\">conjugation</text>\n    <line x1=\"240\" y1=\"66\" x2=\"240\" y2=\"174\" stroke=\"var(--yellow)\" stroke-width=\"1.0\" opacity=\"0.5\" stroke-dasharray=\"3 3\" pointer-events=\"none\"/>\n    <text x=\"384\" y=\"40\" font-size=\"10\" fill=\"var(--mute)\">click any cell →</text>\n  </svg>\n  <div class=\"readout\" id=\"cv-readout\">click a cell. Top + bottom blue cells (always 1) come from connectedness + canonical bundle; the two yellow $g$ cells are the holomorphic and antiholomorphic 1-forms.</div>\n</div>",
-            "bodyScript": "\n<script>\n(function(){\n  const ro = document.getElementById('cv-readout');\n  if(!ro) return;\n  const TXT = {\n    '00': \"$h^{0,0}(C) = \\\\dim H^0(C, \\\\mathcal{O}_C) = 1$ — global regular functions on a connected projective curve are just constants. Independent of $g$. Generates $H^0_{\\mathrm{dR}}(C) = \\\\mathbb{C}$.\",\n    '10': \"$h^{1,0}(C) = \\\\dim H^0(C, \\\\Omega^1_C) = g$ — the space of <strong>holomorphic 1-forms</strong>. This is the most natural definition of the genus over $\\\\mathbb{C}$. Lives in $F^1 H^1_{\\mathrm{dR}} \\\\subset H^1_{\\mathrm{dR}}(C)$.\",\n    '01': \"$h^{0,1}(C) = \\\\dim H^1(C, \\\\mathcal{O}_C) = g$. By Serre duality, $H^1(C, \\\\mathcal{O}_C) \\\\cong H^0(C, \\\\Omega^1_C)^\\\\vee$ — same dimension. Lives in $H^1_{\\mathrm{dR}} / F^1 = \\\\mathrm{gr}^0_F H^1_{\\mathrm{dR}}$, the antiholomorphic part.\",\n    '11': \"$h^{1,1}(C) = \\\\dim H^1(C, \\\\Omega^1_C) = 1$. Generated by the fundamental class $[\\\\omega]$ with $\\\\int_C \\\\omega = 1$; pairs with $h^{0,0}$ via Serre duality. Generates $H^2_{\\mathrm{dR}}(C) = \\\\mathbb{C}$.\",\n  };\n  document.querySelectorAll('#svg-curve-clickable .cv-pick').forEach(el => {\n    el.addEventListener('click', () => {\n      const k = el.getAttribute('data-key');\n      ro.innerHTML = TXT[k] || '';\n      if(window.renderMathInElement){\n        renderMathInElement(ro, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false});\n      }\n    });\n  });\n})();\n</script>"
+            "widgetId": "w-dr-reduce",
+            "title": "Remove the exact part",
+            "hint": "choose a form; each button removes one term with a multiple of an exact form",
+            "figure": "reduce",
+            "controls": "<div class=\"row\" id=\"re-n\" role=\"group\" aria-label=\"Choose the form\"><span class=\"small\">start with</span><button type=\"button\" data-v=\"1\">$x\\frac{dx}y$</button><button type=\"button\" data-v=\"2\">$x^2\\frac{dx}y$</button><button type=\"button\" data-v=\"3\">$x^3\\frac{dx}y$</button><button type=\"button\" data-v=\"4\">$x^4\\frac{dx}y$</button></div><div class=\"row\" id=\"re-d\" role=\"group\" aria-label=\"Subtract a multiple of an exact form\"><span class=\"small\">subtract a multiple of</span><button type=\"button\" data-v=\"0\">$d(y)$</button><button type=\"button\" data-v=\"1\">$d(xy)$</button><button type=\"button\" data-v=\"2\">$d(x^2y)$</button></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-curve-clickable"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p><strong>Worked example — an elliptic curve.</strong> $g = 1$. Diamond cells $1, 1, 1, 1$. $H^1_{\\mathrm{dR}} = \\mathbb{C}^2$ with $F^1 = \\mathbb{C}\\langle dx/y \\rangle$ and quotient $\\mathbb{C}\\langle x\\,dx/y \\rangle$ (in Weierstrass coordinates $y^2 = x^3 + ax + b$). The first form is holomorphic; the second is a \"second-kind\" form — algebraic, with poles, but representing a non-trivial de Rham class. Only the holomorphic form $dx/y$ produces the period lattice $\\Lambda = \\mathbb{Z}\\omega_1 + \\mathbb{Z}\\omega_2 \\subset \\mathbb{C}$ (with $\\omega_i = \\int_{\\gamma_i} dx/y$ over a basis of $H_1$) that defines the complex torus $\\mathbb{C}/\\Lambda \\cong E$. The second-kind form $x\\,dx/y$ produces the <em>quasi-periods</em> $\\eta_i = \\int_{\\gamma_i} x\\,dx/y$, the partners that satisfy the Legendre relation $\\omega_1 \\eta_2 - \\omega_2 \\eta_1 = 2\\pi i$; together $\\{dx/y, x\\,dx/y\\}$ form a basis of $H^1_{\\mathrm{dR}}(E)$ but only the first gives lattice generators.</p>\n\n<p>Below: a sandbox that computes Hodge numbers for several smooth projective varieties — curves, $\\mathbb{P}^n$, and a couple of surfaces — by formula. Edit the variety list and press Cmd/Ctrl-Enter to re-run.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "algebraic-de-rham-hodge-sandbox",
-          "params": {
-            "widgetId": "w-hodge-sandbox",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-hodge-sandbox\"></div>",
-            "bodyScript": "\n<script>\n(function(){\n  if(!window.MVInlineCodeCell) return;\n  MVInlineCodeCell.init('#w-hodge-sandbox', {\n    title: \"Hodge-number sandbox\",\n    hint: \"edit and Cmd/Ctrl+Enter to run · prints diamonds for the listed varieties\",\n    initialCode: \"// Hodge numbers h^{p,q}(X) = dim H^q(X, Ω^p_X) for several X.\\n// We hard-wire formulas for families with closed-form diamonds.\\n\\nfunction diamondCurve(g){\\n  // smooth proj curve of genus g\\n  return {n: 1, h: [[1, g], [g, 1]]};  // h[p][q]\\n}\\n\\nfunction diamondPn(n){\\n  // P^n_C: h^{p,q} = 1 iff p == q ≤ n, else 0\\n  const h = Array.from({length: n+1}, () => Array(n+1).fill(0));\\n  for (let k = 0; k <= n; k++) h[k][k] = 1;\\n  return {n, h};\\n}\\n\\nfunction diamondK3(){\\n  // K3 surface: h^{0,0}=h^{2,2}=1, h^{1,1}=20, h^{2,0}=h^{0,2}=1, rest 0\\n  return {n: 2, h: [[1, 0, 1], [0, 20, 0], [1, 0, 1]]};\\n}\\n\\nfunction diamondAbelianSurface(){\\n  // Complex abelian surface (g=2 Jacobian): h^{p,q} = C(2,p)·C(2,q)\\n  function C(n, k){ if (k < 0 || k > n) return 0; let r = 1; for (let i = 0; i < k; i++) r = r*(n-i)/(i+1); return r; }\\n  const h = [[1, 2, 1], [2, 4, 2], [1, 2, 1]];\\n  return {n: 2, h};\\n}\\n\\nfunction printDiamond(name, D){\\n  console.log('--- ' + name + '   (dim = ' + D.n + ') ---');\\n  // Print rows  m = p+q  from m=0 to 2n. Row m contains h^{p, m-p} for max(0, m-n) ≤ p ≤ min(n, m).\\n  let bettis = [];\\n  for (let m = 0; m <= 2*D.n; m++){\\n    let row = [];\\n    let total = 0;\\n    for (let p = Math.max(0, m - D.n); p <= Math.min(D.n, m); p++){\\n      const q = m - p;\\n      row.push(D.h[p][q]);\\n      total += D.h[p][q];\\n    }\\n    bettis.push(total);\\n    console.log('  b_' + m + ' = ' + total + '   row: [' + row.join(', ') + ']');\\n  }\\n  const chi = bettis.reduce((a, b, i) => a + (i % 2 === 0 ? b : -b), 0);\\n  console.log('  topological Euler χ = ' + chi);\\n}\\n\\nprintDiamond('curve genus 0 (P^1)', diamondCurve(0));\\nprintDiamond('curve genus 3', diamondCurve(3));\\nprintDiamond('P^2', diamondPn(2));\\nprintDiamond('P^3', diamondPn(3));\\nprintDiamond('K3 surface', diamondK3());\\nprintDiamond('abelian surface', diamondAbelianSurface());\\n\",\n    prelude: \"math\",\n    rows: 16,\n    runLabel: \"Run\",\n  });\n})();\n</script>"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-hodge-sandbox"
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> Let $k$ have characteristic $0$, and let $y^2=f(x)$ be an elliptic curve $E$ with a cubic polynomial $f$. Then the classes of $\\frac{dx}y$ and $x\\frac{dx}y$ are a basis of $H^1_{\\mathrm{dR}}(E/k)$, and $F^1$ is the line of $\\frac{dx}y$.</div>\n<p>The form $\\frac{dx}y$ has no poles at all. The form $x\\frac{dx}y$ has a double pole at $O$. If we integrate the two forms over the two circles of the torus, we get a matrix with four periods. The first row gives the lattice of the <a href=\"./elliptic-curves.html#complex\">complex torus</a>. Its determinant is a rational multiple of $2\\pi i$, whatever the curve is. This is Legendre's relation.</p>\n<p>The same reduction works for $y^2=f(x)$ with a polynomial $f$ of odd degree $2g+1$ without double roots. The basis is $x^k\\frac{dx}y$ with $k=0,\\dots,2g-1$, and the first $g$ forms have no poles. Computer programs use this method to count the points of such a curve over a finite field (Kedlaya's algorithm).</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-curves-higher-genus.html\">Riemann–Roch and Serre duality on curves</a></li>\n    <li><a href=\"./elliptic-curves.html\">Periods of an elliptic curve</a></li>\n    <li><a href=\"./moduli-spaces.html\">Period maps from $\\mathcal{M}_g$</a></li>\n    <li><a href=\"./differential-forms.html#deRham\">Stokes theorem and de Rham cohomology</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -315,7 +405,19 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-curves-higher-genus.html\">Riemann–Roch and Serre duality on curves</a></li>\n    <li><a href=\"./elliptic-curves.html\">Periods of an elliptic curve</a></li>\n    <li><a href=\"./moduli-spaces.html\">Period maps from $\\mathcal{M}_g$</a></li>\n    <li><a href=\"./differential-forms.html#deRham\">Stokes theorem and de Rham cohomology</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -324,7 +426,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"outro\">\n<h2>7. Connections</h2>\n\n<p>Algebraic de Rham cohomology is the algebraic-geometry replacement for the de Rham complex: it works in any characteristic, descends to base fields without sacrificing functoriality, and bridges several theories.</p>\n\n<h3>Smooth manifolds and forms</h3>\n\n<p><a href=\"./differential-forms.html\">Differential forms</a> develops the smooth-manifold side; Grothendieck’s comparison theorem identifies algebraic and analytic de Rham cohomology in characteristic 0. The algebraic side is the only one that descends to $\\mathbb{Q}$.</p>\n\n<h3>Sheaf cohomology and hyperdirect images</h3>\n\n<p>The de Rham complex is computed by <a href=\"./sheaf-cohomology.html\">sheaf cohomology</a> as the hypercohomology of $\\Omega^\\bullet_{X/k}$; the spectral sequence $E_1^{p,q} = H^q(X, \\Omega^p) \\Rightarrow H^{p+q}_{\\mathrm{dR}}(X)$ is the Hodge-de Rham filtration.</p>\n\n<h3>Complex analysis and Hodge theory</h3>\n\n<p>For a smooth projective variety over $\\mathbb{C}$, GAGA reduces algebraic de Rham to <a href=\"./complex-analysis.html\">complex analytic</a> de Rham, which by Hodge theory decomposes into $H^p \\otimes H^q$. The Hodge filtration, period map, and mixed Hodge structures are the modern shape.</p>\n\n<h3>Étale cohomology and motives</h3>\n\n<p><a href=\"./etale-cohomology.html\">Étale cohomology</a> with $\\ell$-adic coefficients is the analogue in positive characteristic; the comparison conjectures (de Rham vs étale vs crystalline) are the heart of $p$-adic Hodge theory.</p>\n\n<p class=\"small\" style=\"margin-top:2.5rem\">Open frontiers: $p$-adic Hodge theory (Fontaine’s theory of period rings, the de Rham — crystalline — étale comparison), Beilinson regulators, mixed motives, and the role of de Rham cohomology in conjectural motive-theoretic interpretations of $L$-functions.</p>\n</section>\n"
+          "html": "<section id=\"outro\">\n<h2>8. Where to go next</h2>\n<p>We have defined forms with rules alone, and they found the holes of a space that has no limits. From here there are several ways to go on.</p>\n<ul>\n<li><strong>More structure.</strong> <a href=\"./hodge-theory.html\">Hodge theory</a> studies the decomposition, also for varieties that are singular or not projective.</li>\n<li><strong>Characteristic $p$.</strong> <a href=\"./crystalline-cohomology.html#de-rham-comparison\">Crystalline cohomology</a> is the de Rham cohomology of a lift to characteristic $0$.</li>\n<li><strong>Forms with coefficients.</strong> <a href=\"./d-modules.html#riemann-hilbert\">D-modules</a> are algebraic differential equations. The de Rham complex belongs to the simplest one.</li>\n<li><strong>Families.</strong> If a curve moves in a family, its periods satisfy a differential equation. <a href=\"./calabi-yau-manifolds.html#period\">Calabi–Yau manifolds</a> are a famous example.</li>\n<li><strong>One theory behind all.</strong> <a href=\"./motives.html\">Motives</a> should explain why so many cohomology theories give the same numbers.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }
