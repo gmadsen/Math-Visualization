@@ -905,7 +905,31 @@ const PHONE_PAGES = [
   // Both were wider than a phone screen until their widest parts were contained.
   { page: 'latex-cheatsheet.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   { page: 'progress.html', phone: true, meta: true, check: phoneWidthCheck },
+  { page: 'mobius-transformations.html', phone: true, check: phoneDragCheck },
 ];
+
+// A finger that lands on a figure's point moves the point, not the page. Sent
+// as raw touches: Playwright's tap has no drag, and a synthetic DOM event
+// would never make the browser scroll.
+async function phoneDragCheck(page) {
+  await phoneWidthCheck(page);
+  const cdp = await page.context().newCDPSession(page);
+  for (const [widget, mark] of [['w-tangent', 'v'], ['w-rigid', 'G']]) {
+    const handle = page.locator(`#${widget}-board [data-mark=${mark}]`);
+    await handle.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await page.waitForTimeout(300);
+    const box = await handle.boundingBox(), said = await handle.getAttribute('aria-label');
+    const x = box.x + box.width / 2, y = box.y + box.height / 2, top = await page.evaluate(() => scrollY);
+    const touch = (type, touchPoints) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints });
+    await touch('touchStart', [{ x, y }]);
+    for (let i = 1; i <= 8; i++) await touch('touchMove', [{ x: x + 3 * i, y: y - 5 * i }]);
+    await touch('touchEnd', []);
+    await page.waitForTimeout(200);
+    const now = await handle.boundingBox(), moved = await page.evaluate(() => scrollY) - top;
+    assert(moved === 0, `${widget}: dragging ${mark} with a finger scrolled the page ${moved}px`);
+    assert(await handle.getAttribute('aria-label') !== said && now.y < box.y - 5, `${widget}: ${mark} did not follow the finger`);
+  }
+}
 
 async function phoneWidthCheck(page) {
   const w = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));

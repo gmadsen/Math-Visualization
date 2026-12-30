@@ -22,8 +22,8 @@ export function renderMarkup(params) {
     board: staticPanels({ id, title: params.title, desc: DESC, w: W, h: H, scene: scene(START, W, H), marks: MARKS, dotR: RADIUS, labelPx: LABEL_PX, tickPx: TICK_PX }),
     controls: [
       `<button type="button" id="${id}-check" disabled>Check my guess</button><button type="button" id="${id}-show">Just show me</button>`
-        + `<label for="${id}-first">$P(z) =$</label><select id="${id}-first">${options(MAPS, START.first)}</select>`
-        + `<label for="${id}-second">$Q(z) =$</label><select id="${id}-second">${options(MAPS, START.second)}</select><button type="button" id="${id}-reset">Reset</button>`,
+        + `<span class="mv-field"><label for="${id}-first">$P(z) =$</label><select id="${id}-first">${options(MAPS, START.first)}</select></span>`
+        + `<span class="mv-field"><label for="${id}-second">$Q(z) =$</label><select id="${id}-second">${options(MAPS, START.second)}</select></span><button type="button" id="${id}-reset">Reset</button>`,
     ],
     readout: escapeHtml(readoutTeX(START)),
   });
