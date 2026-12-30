@@ -124,7 +124,7 @@ export const FIGURES = {
         a.show(); d.show(); fig.clear(); Q.frame([0.5, 1, 1.5], [0, 1, 2, 3, 4, 5, 6]); under(Q, 0, [0, 0.5, 1, 1.5]);
         const l = Math.max(0, A() - D()), r = Math.min(1.6, A() + D()), y = 1 / A(); area(Q, 0, 1.6, y - E, Math.min(7, y + E), wash('blue')); area(Q, l, r, 0, 7, wash('yellow'));
         const run = (/** @type {number} */ x0, /** @type {number} */ x1, /** @type {any} */ s) => { if (x1 > x0) Q.line(grid(x0, x1, 80).map((x) => [x, 1 / x]), s); };
-        run(1 / 7, 1.6, { stroke: 'var(--mute)', 'stroke-width': 2 }); run(Math.max(l, 1 / 7), r, GREEN); run(Math.max(l, 1 / 7), Math.min(r, 1 / (y + E)), { stroke: 'var(--pink)', 'stroke-width': 4 }); Q.dot([A(), y], 7, 'var(--yellow)');
+        run(1 / 7, 1.6, { stroke: 'var(--mute)', 'stroke-width': 2 }); run(Math.max(l, 1 / 7), r, GREEN); run(Math.max(l, 1 / 7), Math.min(r, 1 / (y + E)), PINK); run(Math.max(l, 1 / (y - E)), r, PINK); Q.dot([A(), y], 7, 'var(--yellow)');
         const w = lines(fig); w(48, 'f(x) = 1/x', BOLD); w(84, 'blue: within ε = 0.5 of f(a)', ink('blue')); w(108, 'yellow: within δ of a', ink('yellow')); w(150, good() ? 'δ works at this a' : 'δ does not work at this a', bold(good() ? 'green' : 'pink')); if (!good()) w(174, 'pink: outside the blue band', ink('pink'));
       }
       const setup = (/** @type {number} */ x, /** @type {number} */ y) => () => { a.v = x; d.v = y; };
