@@ -61,7 +61,7 @@
             "The equality always holds for injective $f$ and can never fail."
           ],
           "answer": 0,
-          "explain": "$f^{-1}(f(S))\\supseteq S$ always, with equality iff $f$ is injective on the relevant domain. A non-injective $f$ can collapse elements outside $S$ into $f(S)$, enlarging the preimage. The example above is the minimal witness."
+          "explain": "$f^{-1}(f(S))\\supseteq S$ always, with equality for every $S$ exactly when $f$ is injective. A non-injective $f$ can collapse elements outside $S$ into $f(S)$, enlarging the preimage. The example above is the minimal witness."
         }
       ]
     },
@@ -108,7 +108,7 @@
           "q": "Which of the following correctly describes the relationship between $A\\times B$ and $B\\times A$?",
           "choices": [
             "They are always equal as sets.",
-            "They are always in bijection but equal only when $A=B$ or one of them is empty.",
+            "They are in bijection only when $|A|=|B|$.",
             "They are in bijection via $(a,b)\\mapsto(b,a)$, but as sets $A\\times B\\ne B\\times A$ in general (even when $|A|=|B|>0$ and $A\\ne B$).",
             "They are equal whenever $|A|=|B|$."
           ],
@@ -252,14 +252,14 @@
             "Apply Cantor's theorem to $\\mathbb{Z}$ to get $|\\mathbb{Q}|<|\\mathcal{P}(\\mathbb{Z})|=\\mathfrak{c}$"
           ],
           "answer": 1,
-          "explain": "Writing each rational in lowest terms gives an injection $\\mathbb{Q}\\hookrightarrow\\mathbb{Z}\\times\\mathbb{N}_{>0}$. A countable product of countable sets is countable (shown by the zigzag/Cantor pairing), so $\\mathbb{Z}\\times\\mathbb{N}_{>0}$ is countable, and any subset of a countable set is countable."
+          "explain": "Writing each rational in lowest terms gives an injection $\\mathbb{Q}\\hookrightarrow\\mathbb{Z}\\times\\mathbb{N}_{>0}$. A product of two countable sets is countable (shown by the zigzag/Cantor pairing), so $\\mathbb{Z}\\times\\mathbb{N}_{>0}$ is countable, and any subset of a countable set is countable."
         },
         {
           "type": "numeric",
           "q": "Using the Cantor zigzag pairing $\\langle i,j\\rangle=\\frac{(i+j)(i+j+1)}{2}+i$, compute $\\langle 3,0\\rangle$.",
-          "answer": 6,
+          "answer": 9,
           "tol": 0,
-          "explain": "$\\langle 3,0\\rangle=\\frac{(3+0)(3+0+1)}{2}+3=\\frac{3\\cdot 4}{2}+3=6+0=6$."
+          "explain": "$\\langle 3,0\\rangle=\\frac{(3+0)(3+0+1)}{2}+3=\\frac{3\\cdot 4}{2}+3=6+3=9$."
         }
       ]
     },
@@ -276,7 +276,7 @@
             "Russell's paradox: there is no set of all sets."
           ],
           "answer": 1,
-          "explain": "Zorn's lemma is one of the standard equivalents of AC, alongside the well-ordering theorem and Tukey's lemma. The other choices are theorems of ZF or ZFC but are not equivalent to AC — the continuum hypothesis is independent of ZFC, and Cantor's theorem is provable in ZF with no choice at all."
+          "explain": "Zorn's lemma is one of the standard equivalents of AC, alongside the well-ordering theorem and Tukey's lemma. None of the others is equivalent to AC: Cantor's theorem and the absence of a set of all sets are provable in ZF with no choice, and the continuum hypothesis is independent of ZFC."
         },
         {
           "type": "mcq",
@@ -292,7 +292,7 @@
         },
         {
           "type": "mcq",
-          "q": "Which of these standard results is <em>not</em> known to require (some form of) the axiom of choice?",
+          "q": "Which of these standard results can be proved from ZF together with <em>countable</em> choice alone?",
           "choices": [
             "Every vector space has a basis.",
             "An arbitrary product of compact topological spaces is compact (Tychonoff).",
@@ -300,7 +300,7 @@
             "A countable union of countable sets is countable."
           ],
           "answer": 3,
-          "explain": "The first three all use full AC (or Zorn's lemma, which is equivalent). The countable-union-of-countable-sets statement only needs the weaker <em>countable choice</em>, and over ZF plus <em>countable</em> choice it is provable — but in ZF alone it is not. The question asks for the statement that is 'not known to require <em>AC</em>' (i.e. full choice)."
+          "explain": "The first three are each equivalent to full AC. For a countable union of countable sets it is enough to pick a listing of each of countably many sets, which is <em>countable choice</em>. In ZF alone the statement is not provable."
         }
       ],
       "hard": [
@@ -308,13 +308,13 @@
           "type": "mcq",
           "q": "Which is the correct logical chain showing AC $\\Rightarrow$ Well-Ordering Theorem $\\Rightarrow$ Zorn's Lemma $\\Rightarrow$ AC (the classical equivalence circle)?",
           "choices": [
-            "AC gives a choice function on all non-empty subsets of any set, which is used to build a well-ordering by transfinite recursion; a well-ordering on a poset yields a maximal chain and hence a maximal element; from Zorn one constructs a choice function by taking maximal elements of finite sub-families.",
+            "AC gives a choice function on all non-empty subsets of any set, which is used to build a well-ordering by transfinite recursion; a well-ordering on a poset yields a maximal chain and hence a maximal element; from Zorn one constructs a choice function by taking a maximal partial choice function.",
             "AC is strictly stronger than the Well-Ordering Theorem, and Zorn's Lemma is independent of both.",
-            "Zorn's Lemma implies AC directly without passing through the Well-Ordering Theorem.",
+            "AC implies Zorn's Lemma, but Zorn's Lemma is strictly weaker and does not imply AC.",
             "The three statements are equivalent only for sets of size at most $\\aleph_1$."
           ],
           "answer": 0,
-          "explain": "All three are equivalent over ZF. AC → Well-Ordering: use the choice function to pick the least element at each transfinite stage. Well-Ordering → Zorn: in a well-ordered poset every chain has an upper bound (its supremum in the well-order), so a maximal element exists. Zorn → AC: apply Zorn to the poset of partial choice functions ordered by extension."
+          "explain": "All three are equivalent over ZF. AC → Well-Ordering: use the choice function to pick the next element at each transfinite stage. Well-Ordering → Zorn: well-order the poset's elements and go through them in turn, keeping each one that is comparable with all those kept so far. This gives a maximal chain, and an upper bound of it is a maximal element. Zorn → AC: apply Zorn to the poset of partial choice functions ordered by extension."
         },
         {
           "type": "mcq",
@@ -326,13 +326,13 @@
             "Every surjection has a right inverse (section)."
           ],
           "answer": 2,
-          "explain": "Cantor's diagonal theorem requires no choice whatsoever — the diagonal set $D=\\{a\\mid a\\notin f(a)\\}$ is defined explicitly. The existence of a countably infinite subset of every infinite set requires (at least) Dependent Choice; well-ordering $\\mathbb{R}$ needs full AC; and right inverses for surjections are equivalent to AC."
+          "explain": "Cantor's diagonal theorem requires no choice whatsoever — the diagonal set $D=\\{a\\mid a\\notin f(a)\\}$ is defined explicitly. The existence of a countably infinite subset of every infinite set needs some choice (countable choice is enough); that $\\mathbb{R}$ can be well-ordered is not provable in ZF; and right inverses for surjections are equivalent to AC."
         },
         {
           "type": "mcq",
           "q": "Vitali's construction of a non-measurable subset of $[0,1]$ uses AC in which essential step?",
           "choices": [
-            "Choosing one representative from each coset of $\\mathbb{Q}$ in $\\mathbb{R}/\\mathbb{Q}\\cap[0,1]$, which requires selecting from uncountably many non-empty sets with no definable rule.",
+            "Choosing one representative from each class of $x\\sim y\\iff x-y\\in\\mathbb{Q}$ on $[0,1]$, which requires selecting from uncountably many non-empty sets with no definable rule.",
             "Proving $[0,1]$ is uncountable via Cantor diagonalisation.",
             "Applying the triangle inequality to the Lebesgue outer measure.",
             "Showing that a countable union of measure-zero sets has measure zero."

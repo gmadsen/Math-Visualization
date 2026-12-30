@@ -6,7 +6,7 @@ See [`../README.md`](../README.md) for the registry contract.
 
 ## What it does
 
-The soliton zoo
+Three exact Ricci solitons in dimension 2 (round sphere, Hamilton's cigar, a hyperbolic disc) with rings of marked points. The reader predicts which surface keeps its shape and size, then drags time: the sphere shrinks, the disc grows, and the cigar's points slide towards the tip while the surface stays put.
 
 ## Params
 

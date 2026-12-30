@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-display="theme">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Figures to play with — Interactive Mathematics Notebook</title>
+<script src="./js/theme-toggle.js"></script>
+<script src="./js/breadcrumb.js"></script>
+<script src="./js/display-prefs.js"></script>
+<script defer src="./gallery/start.js"></script>
+<script defer src="./js/gallery.js"></script>
+<link rel="preload" href="./fonts/charis-sil/charis-sil-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./css/topic.css">
+<link rel="stylesheet" href="./css/page.css">
+<!-- What some figures are styled by, as on their topics' pages. -->
+<link rel="stylesheet" href="./css/widget-teach.css">
+<link rel="stylesheet" href="./css/widget-finsets.css">
+<style>
+  .hero .sub{max-width:46rem}
+  .s-b{--accent:var(--blue)} .s-y{--accent:var(--yellow)} .s-p{--accent:var(--pink)} .s-v{--accent:var(--violet)}
+  .s-g{--accent:var(--green)} .s-c{--accent:var(--cyan)} .s-o{--accent:var(--orange)}
+
+  /* The fields beside one field's figures, as topics.html has them. */
+  .gl-panes{display:grid;grid-template-columns:18rem minmax(0,1fr);gap:2.2rem;align-items:start}
+  .gl-rail{position:sticky;top:var(--toc-h,3.4rem);max-height:calc(100vh - var(--toc-h,3.4rem));overflow-y:auto;padding:0.5rem 0.25rem 1rem 0}
+  .gl-rail ul{margin:0;padding:0;list-style:none}
+  .gl-rail a{display:grid;grid-template-columns:0.55rem minmax(0,1fr) auto;column-gap:0.6rem;align-items:center;
+    padding:0.45rem 0.7rem;border-radius:6px;color:var(--ink);text-decoration:none;font-size:0.95rem;line-height:1.3}
+  .gl-rail a:hover{background:var(--panel)}
+  .gl-rail a[aria-current]{background:var(--panel2);box-shadow:inset 3px 0 0 var(--accent,var(--mute))}
+  .gl-rail a:focus-visible{outline:2px solid var(--yellow);outline-offset:-2px}
+  .gl-dot{width:0.55rem;height:0.55rem;border-radius:50%;background:var(--accent,var(--mute))}
+  .gl-count{color:var(--mute);font-size:0.84rem;font-variant-numeric:tabular-nums}
+
+  .gl-pane h2{margin:0.6rem 0 0;padding:0 0 0.35rem;border-bottom:1px solid var(--line);
+    font-family:var(--font-math-display);font-size:1.6rem;font-weight:400;line-height:1.25;color:var(--heading)}
+  .gl-pane h2:focus{outline:none}
+  .gl-lead{margin:0.6rem 0 1.3rem;color:var(--mute);font-size:0.98rem}
+  .gl-lead a,.gl-end a{color:var(--cyan)}
+  .gl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:1.9rem 1.5rem;margin:0;padding:0;list-style:none}
+  .gl-pane h2 + div > .gl-grid:first-child{margin-top:1.3rem}
+  .gl-fig{display:block;color:inherit;text-decoration:none;border-radius:3px}
+  .gl-fig:focus-visible{outline:2px solid var(--yellow);outline-offset:5px}
+  /* On the surface the figures are drawn for: a widget's own panel. */
+  .gl-pic{aspect-ratio:3 / 2;padding:4% 5%;background:var(--panel);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+  .gl-pic svg{display:block;width:100%;height:100%;margin:0;border:0;background:none}
+  .gl-fig:hover .gl-pic,.gl-fig:focus-visible .gl-pic{border-color:var(--accent,var(--mute))}
+  .gl-name{display:block;margin-top:0.55rem;font-family:var(--font-math-display);font-size:1.14rem;line-height:1.25;color:var(--ink)}
+  .gl-fig:hover .gl-name,.gl-fig:focus-visible .gl-name{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:0.18em}
+  .gl-note{display:block;margin-top:0.25rem;color:var(--ink);font-size:0.92rem;line-height:1.45}
+  .gl-topic{display:block;margin-top:0.25rem;color:var(--mute);font-size:0.86rem;font-style:italic;line-height:1.4}
+  .gl-end{margin:2.2rem 0 0;font-size:0.98rem}
+  footer{margin-top:3.5rem;color:var(--mute);font-size:0.9rem}
+
+  @media (max-width:820px){
+    .gl-panes{display:block}
+    .gl-rail{position:static;max-height:none;overflow:visible;padding:0}
+    .gl-rail ul{display:flex;overflow-x:auto;gap:0.3rem;margin:0 -1.5rem;padding:0 1.5rem 0.6rem;scrollbar-width:thin}
+    .gl-rail a{grid-template-columns:0.55rem auto auto;white-space:nowrap;border:1px solid var(--line)}
+    /* Room for the focus ring inside the strip's scroll box. */
+    .gl-pane h2{margin-top:1.1rem}
+  }
+  @media (max-width:520px){
+    .gl-rail ul{margin:0 -1.1rem;padding:0 1.1rem 0.6rem}
+  }
+</style>
+<link rel="stylesheet" href="./css/theme-light.css">
+</head>
+<body class="page-wide">
+<nav class="toc" aria-label="Notebook"><a class="toc-home" href="./index.html"><span class="toc-home-mark" aria-hidden="true">←</span><span class="toc-home-label">Interactive Mathematics Notebook</span></a><div class="breadcrumb"><span class="bc-here">Figures</span></div><div class="toc-more" id="toc-more"><form class="bar-search" role="search" action="./search.html"><input type="search" name="q" placeholder="Search the notebook" aria-label="Search the notebook"></form><span class="nav-links"><a class="nav-link" href="./topics.html">All topics</a><a class="nav-link" href="./pathway.html">Pathway</a><a class="nav-link" href="./mindmap.html">Mindmap</a><a class="nav-link" href="./progress.html">Your progress</a></span><span class="mv-reader-menu"></span></div>
+<button type="button" class="toc-more-btn" aria-expanded="false" aria-controls="toc-more" aria-label="More: search, site pages and display">⋯</button>
+</nav>
+<main>
+
+  <section class="hero">
+    <h1>Figures to play with</h1>
+    <p class="sub">A way into the notebook through its pictures. Choose one, and it opens in the topic it belongs to, ready to drag, step or change.</p>
+  </section>
+
+  <div id="gallery">
+    <noscript><p>The pictures need JavaScript. Every figure is also in its topic: <a href="./topics.html">all topics</a>.</p></noscript>
+  </div>
+
+  <footer>
+    A selection; most topics have more figures. How each kind is built, for authors: the <a href="./widgets.html">widget catalogue</a>.
+  </footer>
+</main>
+</body>
+</html>
