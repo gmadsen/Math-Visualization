@@ -4,7 +4,7 @@
 
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { parse } from '../js/figures/complex-text.mjs';
+import { field, parse } from '../js/figures/complex-text.mjs';
 import { boxesOverlap } from '../js/figures/layout.mjs';
 import * as L from '../js/figures/mobius-lines-scene.mjs';
 import * as O from '../js/figures/mobius-order-scene.mjs';
@@ -19,6 +19,11 @@ test('typed numbers', () => {
   const ok = { 2: [2, 0], '-1.5': [-1.5, 0], '−3': [-3, 0], i: [0, 1], '-i': [0, -1], '12i': [0, 12], '-3i': [0, -3], '1 + 2i': [1, 2], '1-i': [1, -1], '1/2-3/4i': [0.5, -0.75], '.5': [0.5, 0] };
   for (const [t, z] of Object.entries(ok)) assert.deepEqual(parse(t), z, t);
   for (const t of ['', 'x', '2+', '1/0', 'i2', '3+4', '1 2i i', '--1', '1e5']) assert.equal(parse(t), null, t);
+});
+
+test('an editable entry shows the number itself, not a rounded one', () => {
+  for (const z of [[0.001, 0], [-0.003, 0], [1 / 3, -2 / 7], [100000, 0], [1e6, -1e6], [1e-9, 2.5e-8], [0, 1], [0, -1], [-2, 0], [1.5, -1], [0, 0]]) assert.deepEqual(parse(field(z)), z, field(z));
+  assert.deepEqual([[0.001, 0], [1, -1], [0, -2]].map(field), ['0.001', '1−i', '−2i']);
 });
 
 test('M and −3M give the same image at every point', () => {
