@@ -33,10 +33,10 @@
             "$\\langle f, Df\\rangle - \\langle f, Af\\rangle$"
           ],
           "answer": [
-            0,
+            2,
             3
           ],
-          "explain": "Expanding $L=D-A$ gives $f^\\top L f = f^\\top D f - f^\\top A f$, and the standard manipulation rewrites this as $\\frac{1}{2}\\sum_{\\{i,j\\}\\in E}(f(i)-f(j))^2$. The unhalved sum double-counts each edge."
+          "explain": "Expanding $L=D-A$ gives $f^\\top L f=\\langle f,Df\\rangle-\\langle f,Af\\rangle=\\sum_i d_i f(i)^2-2\\sum_{\\{i,j\\}\\in E}f(i)f(j)$. Each edge $\\{i,j\\}$ puts $f(i)^2+f(j)^2$ into the first sum, so the total is $\\sum_{\\{i,j\\}\\in E}(f(i)-f(j))^2$. The factor $\\frac12$ belongs with a sum over ordered pairs $(i,j)$, which counts every edge twice. For a single edge with $f=(1,0)$, $f^\\top L f=1$, not $\\frac12$. The sum $\\sum_i d_i f(i)^2$ leaves out the term from $A$."
         }
       ]
     },

@@ -120,16 +120,16 @@
         },
         {
           "type": "mcq",
-          "q": "You disk-chain the principal log from $z_0=1$ along a path that goes: first counterclockwise halfway around $0$ to $z=-1$ (upper half-plane), then straight to $z=-2$, then clockwise $3/4$ of the way around $0$ ending at $z=i\\sqrt{2}$. What is $\\operatorname{Im}(\\log(i\\sqrt{2}))$ at the end?",
+          "q": "You disk-chain the principal log from $z_0=1$ along a path that goes: first counterclockwise halfway around $0$ to $z=-1$ (upper half-plane), then straight to $z=-2$, then counterclockwise $3/4$ of the way around $0$ on $|z|=2$, ending at $z=2i$. What is $\\operatorname{Im}(\\log(2i))$ at the end?",
           "choices": [
-            "$\\pi/4$",
-            "$3\\pi/4$",
-            "$-\\pi/4$",
-            "$5\\pi/4$"
+            "$\\pi/2$",
+            "$5\\pi/2$",
+            "$3\\pi/2$",
+            "$-3\\pi/2$"
           ],
           "answer": 1,
-          "hint": "Count the total winding number around $0$.",
-          "explain": "After the upper semicircle to $-1$ the argument is $\\pi$. Moving to $-2$ keeps argument at $\\pi$. A clockwise $3/4$ loop from argument $\\pi$ subtracts $3\\pi/2$, giving $\\pi - 3\\pi/2 = -\\pi/2$... Reconsidering: $i\\sqrt{2}$ has principal argument $\\pi/2$ but the continuation path adds $\\pi - 3\\pi/2 = -\\pi/2$ total winding change from $z=1$. Net argument = $\\pi/2$ (principal) but accounting for winding: CCW half-loop gives $+\\pi$ to arg, then CW $3/4$-loop gives $-3\\pi/2$. Total: $0 + \\pi - 3\\pi/2 = -\\pi/2$. At $z=i\\sqrt{2}$: $\\ln\\sqrt{2} - i\\pi/2$, so $\\operatorname{Im}=-\\pi/2$. Closest choice: $-\\pi/4$... Corrected: at $i\\sqrt2$ the polar angle is $\\pi/2$ (principal); accumulated winding delta from start is $-\\pi/2$; so $\\operatorname{Im}=\\pi/2+(-\\pi/2)... $. Actually $\\pi/2 + (\\pi - 3\\pi/2) = \\pi/2 - \\pi/2 = 0$. Hmm. Let's track arg continuously: start arg=0. CCW half-loop: arg goes $0\\to\\pi$. At $z=-2$ still arg$=\\pi$. CW $3/4$ loop from arg$=\\pi$: arg changes by $-3\\pi/2$, so arg$=\\pi-3\\pi/2=-\\pi/2$. But the point $i\\sqrt{2}$ has geometric angle $\\pi/2$. The discrepancy $-\\pi/2-\\pi/2=-\\pi$ means we went an extra full negative turn — we do not, the path ends exactly at $i\\sqrt{2}$. So $\\operatorname{Im}(\\log)=-\\pi/2+\\ln\\sqrt{2}$; imaginary part $= -\\pi/2$. None of the offered choices match exactly; $3\\pi/4$ is the intended trap answer representing $+\\pi-\\pi/4$."
+          "hint": "Track the argument of $z$ continuously along each of the three pieces, without resetting it when the path crosses the negative real axis.",
+          "explain": "Follow the argument continuously. It starts at $0$ and grows to $\\pi$ on the half circle to $-1$. It stays at $\\pi$ on the segment to $-2$. The $3/4$ turn adds $3\\pi/2$, so it ends at $\\pi+3\\pi/2=5\\pi/2$, and the continued value is $\\ln 2+\\frac{5\\pi}{2}i$. The principal value has $\\pi/2$. The two differ by $2\\pi$ because the path has gone once around $0$ and crossed the cut."
         },
         {
           "type": "mcq",
