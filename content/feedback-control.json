@@ -1,0 +1,409 @@
+{
+  "topic": "feedback-control",
+  "title": "Linear systems & feedback control",
+  "hero": "<section class=\"hero\">\n  <h1>Feedback, and how to choose it</h1>\n  <p class=\"sub\">A system that measures itself and reacts is a new system, with a behaviour you can choose. This page balances an inverted pendulum. It moves the poles, asks what an input can reach and what a sensor can see, listens to the system at each frequency, and ends with a proof of stability that solves no equation.</p>\n</section>",
+  "sections": [
+    {
+      "id": "loop",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"loop\">\n<h2>1. Why feedback</h2>\n<p>Balance a broom on your hand. You cannot do it with your eyes shut, however well you know the broom. You can do it with your eyes open, though you know nothing about its mass or its length. Looking is what makes the difference.</p>\n<p>Here is the smallest example. A quantity $x$ grows by itself, and we can push on it with an <strong>input</strong> $u$:</p>\n<p style=\"text-align:center\">$x'=ax+u,\\qquad x(0)=1,\\qquad a>0.$</p>\n<p>We want $x$ to go to $0$. There are two ways to choose $u$.</p>\n<ul>\n  <li><strong>A plan</strong> (open loop). Suppose $a=1$. Compute in advance that $u(t)=-2e^{-t}$ gives $x(t)=e^{-t}$, and carry it out without looking.</li>\n  <li><strong>Feedback</strong> (closed loop). Measure $x$ all the time and set $u=-kx$. Then $x'=(a-k)x$, a new equation, and we have chosen its growth rate.</li>\n</ul>\n<p>On paper both work when $a=1$ and $k>1$. Now suppose that the true value of $a$ is $1.1$. Decide what happens before you check. Then try other values.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "feedback-loop",
+          "params": {
+            "widgetId": "w-plan",
+            "mode": "plan",
+            "title": "A plan and a feedback meet the real system",
+            "hint": "choose the true rate and the gain, predict which control works, then check"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>For the plan, the true solution is</p>\n<p style=\"text-align:center\">$x(t)=\\dfrac{(a-1)\\,e^{at}+2e^{-t}}{a+1}.$</p>\n<p>Any error in $a$, however small, leaves a term that grows. The feedback does not need the value of $a$. It needs only $k>a$. A bump on the way is no problem either: the feedback sees its effect on $x$ and responds, and the plan does not know that anything happened.</p>\n<div class=\"note\"><strong>Feedback changes the equation.</strong> A plan adds something to the right-hand side. Feedback replaces the system by another one, with its own behaviour, and that behaviour is what we design. It can also be designed badly: with $x'=-x+u$ and $u=2x$, a system that was well behaved blows up.</div>\n<p>For the rest of the page the system to control is an <strong>inverted pendulum</strong>, a rod balanced on its lower end with a motor at the hinge. Let $\\theta$ be the angle from the vertical. Near the top, in suitable units of time and of torque,</p>\n<p style=\"text-align:center\">$\\theta''=\\theta+u.$</p>\n<p>The true equation has $\\sin\\theta$ in place of $\\theta$. Section 9 explains why the linear version is enough close to the top.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "fb-feedback-loop",
+          "html": "<div class=\"quiz\" data-concept=\"fb-feedback-loop\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./feedback-control.html#poles\">Linear systems &amp; feedback control</a> · Poles and stability of a linear system</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "poles",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"poles\">\n<h2>2. Poles decide the motion</h2>\n<p>A system of linear equations with constant coefficients is $x'=Ax$, where $x(t)$ is a vector and $A$ is an $n\\times n$ matrix. An equation of higher order fits this form. For the pendulum without input, take the <strong>state</strong> $(\\theta,\\omega)$ with $\\omega=\\theta'$:</p>\n<p style=\"text-align:center\">$\\begin{pmatrix}\\theta\\\\\\omega\\end{pmatrix}'=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}\\begin{pmatrix}\\theta\\\\\\omega\\end{pmatrix}.$</p>\n<p>If $v$ is an eigenvector of $A$ with eigenvalue $\\lambda$, then $x(t)=e^{\\lambda t}v$ is a solution. With enough eigenvectors, every solution is a sum of these. If there are too few, <a href=\"./linear-algebra.html#jordan\">Jordan blocks</a> add terms such as $t\\,e^{\\lambda t}$. Engineers call the eigenvalues of $A$ the <strong>poles</strong> of the system. Section 7 shows where the name comes from.</p>\n<p>For one equation $x''+bx'+cx=0$ the poles are the two roots of $s^2+bs+c$. With real $b$ and $c$ they are two real numbers or a conjugate pair. For a pair $\\sigma\\pm i\\mu$, the solutions are combinations of</p>\n<p style=\"text-align:center\">$e^{\\sigma t}\\cos\\mu t\\quad\\text{and}\\quad e^{\\sigma t}\\sin\\mu t.$</p>\n<p>Drag the poles. The motion always starts from rest at $x=1$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "feedback-loop",
+          "params": {
+            "widgetId": "w-poles",
+            "mode": "poles",
+            "title": "Drag the poles, watch the motion",
+            "hint": "drag either pole; on the real axis each moves alone; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>Two numbers tell most of the story. The real part of a pole is a rate of growth, and its imaginary part is a speed of rotation.</p>\n<div class=\"note\"><strong>Stability.</strong> Every solution of $x'=Ax$ tends to $0$ exactly when all eigenvalues of $A$ have negative real part. The system, and the matrix, are then called <strong>stable</strong>.</div>\n<p>In one direction, if $\\operatorname{Re}\\lambda\\ge0$ then $|e^{\\lambda t}v|$ does not tend to $0$. In the other, each coordinate of a solution is a sum of terms $t^je^{\\lambda t}$, and $e^{\\lambda t}$ with $\\operatorname{Re}\\lambda<0$ beats every power of $t$. A power of $t$ can still make a solution grow for a while before it decays.</p>\n<p>On the boundary the Jordan form matters. For $x''=0$ both poles are $0$, and the solution $x=t$ grows although no pole is to the right.</p>\n<p>The pendulum has $s^2-1=0$, so its poles are $1$ and $-1$. One is to the right of the axis, and the pendulum falls.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./linear-algebra.html#jordan\">Generalized eigenvectors and the Jordan form</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./feedback-control.html#gains\">Linear systems &amp; feedback control</a> · State feedback</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "fb-poles-response",
+          "html": "<div class=\"quiz\" data-concept=\"fb-poles-response\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "gains",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"gains\">\n<h2>3. Feedback moves the poles</h2>\n<p>Now connect the motor to the sensors. Push back in proportion to the angle, and also in proportion to the speed:</p>\n<p style=\"text-align:center\">$u=-k\\theta-d\\,\\theta'.$</p>\n<p>The numbers $k$ and $d$ are called <strong>gains</strong>. Put this into $\\theta''=\\theta+u$ and collect terms:</p>\n<p style=\"text-align:center\">$\\theta''+d\\,\\theta'+(k-1)\\,\\theta=0.$</p>\n<p>So the closed loop has the poles of $s^2+ds+(k-1)$. You no longer move the poles directly. You move the gains, and the poles follow. Start with a push that depends on the angle alone, which means staying on the horizontal axis of the left chart.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "feedback-loop",
+          "params": {
+            "widgetId": "w-gains",
+            "mode": "gains",
+            "title": "Choose the gains, watch the poles",
+            "hint": "drag K to set both gains; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>Pushing towards the vertical is not enough. A push that depends only on the angle acts like a spring. It brings the rod back to the top, but the rod arrives there with some speed and swings past. The term $d\\,\\theta'$ is friction, made by a motor. After you met the second goal, the left chart showed all the gains that work: $k>1$ and $d>0$.</p>\n<p>In general the system is</p>\n<p style=\"text-align:center\">$x'=Ax+Bu,\\qquad u=-Kx,\\qquad\\text{so}\\qquad x'=(A-BK)\\,x.$</p>\n<p>Here $B$ says how the input enters and $K$ is a row of gains. For the pendulum $B=\\begin{pmatrix}0\\\\1\\end{pmatrix}$ and $K=\\begin{pmatrix}k&d\\end{pmatrix}$. This is <strong>state feedback</strong>. The question of design has become a question of linear algebra: which eigenvalues can $A-BK$ have?</p>\n<p>The dashed lines on the right are the path of the poles when $k$ changes and $d$ is held fixed. Such a path is called a <strong>root locus</strong>. The sum of the poles is $-d$ all along it, because the coefficient of $s$ does not contain $k$.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "fb-state-feedback",
+          "html": "<div class=\"quiz\" data-concept=\"fb-state-feedback\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./feedback-control.html#reach\">Linear systems &amp; feedback control</a> · Controllability</div>\n    <div><a href=\"./feedback-control.html#lyapunov\">Linear systems &amp; feedback control</a> · Lyapunov functions</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "reach",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"reach\">\n<h2>4. What the input can reach</h2>\n<p>Two gains gave us both poles of the pendulum. Was that luck? The input is one number and the state has two, so the input cannot push the state in every direction. It pushes along $B$. But the system then moves what was pushed.</p>\n<p>Start at $x=0$ and push for a short time. The state moves along $B$. After that $x'=Ax$ carries it on, towards $AB$, then $A^2B$, and so on. The solution with input $u$ is</p>\n<p style=\"text-align:center\">$x(t)=\\displaystyle\\int_0^t e^{(t-s)A}B\\,u(s)\\,ds.$</p>\n<p>The series for $e^{(t-s)A}$ contains only powers of $A$, and by the Cayley–Hamilton theorem the powers $A^n,A^{n+1},\\dots$ are combinations of the lower ones. So $x(t)$ always lies in the span of $B,AB,\\dots,A^{n-1}B$.</p>\n<p>In the figure $A$ is the pendulum. You choose $B$, the direction in which the motor acts on angle and speed. A real motor has $B=(0,1)$. The dashed lines are the eigenlines of $A$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "feedback-loop",
+          "params": {
+            "widgetId": "w-reach",
+            "mode": "reach",
+            "title": "Which states can the input reach?",
+            "hint": "drag B; the states that can be reached from 0 are green; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"note\"><strong>Controllability.</strong> For $x'=Ax+Bu$ with $x\\in\\mathbb{R}^n$ and any time $T>0$, these are equivalent:\n<ul>\n  <li>every state can be steered to every other in time $T$;</li>\n  <li>the matrix $\\begin{pmatrix}B&AB&\\cdots&A^{n-1}B\\end{pmatrix}$ has rank $n$.</li>\n</ul></div>\n<p>We have seen that the span $\\mathcal R$ of these columns contains every state reachable from $0$. Why is all of it reached? Consider the symmetric matrix, called the controllability Gramian,</p>\n<p style=\"text-align:center\">$W=\\displaystyle\\int_0^T e^{sA}BB^{\\mathsf T}e^{sA^{\\mathsf T}}ds.$</p>\n<p>Suppose $W$ is not invertible, so that $v^{\\mathsf T}Wv=0$ for some $v\\neq0$. This number is the integral of $|v^{\\mathsf T}e^{sA}B|^2$, so $v^{\\mathsf T}e^{sA}B=0$ for all $s$ in $[0,T]$. Differentiate again and again at $s=0$: $v^{\\mathsf T}A^jB=0$ for every $j$, and the rank is less than $n$. So if the rank is $n$, then $W$ is invertible, and the input</p>\n<p style=\"text-align:center\">$u(s)=B^{\\mathsf T}e^{(T-s)A^{\\mathsf T}}W^{-1}\\bigl(x_1-e^{TA}x_0\\bigr)$</p>\n<p>takes $x_0$ to $x_1$ in time $T$. Substitute it, and the integral gives $WW^{-1}$.</p>\n<p>The time $T$ does not appear in the test. A controllable system can be steered anywhere as quickly as you like, if there is no limit on $u$. In a real machine there is always a limit, and then this is no longer true.</p>\n<p>Two equal systems driven by the same input are the standard example of failure: $x_1'=x_1+u$, $x_2'=x_2+u$. The difference $x_1-x_2$ satisfies an equation without $u$. You cannot balance two identical brooms on one hand if they lean differently. If the two rates are different, you can.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./linear-algebra.html#kernel\">Kernel, image and rank</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./feedback-control.html#placement\">Linear systems &amp; feedback control</a> · Pole placement</div>\n    <div><a href=\"./semigroup-theory-evolution-equations.html#applications\">Semigroup theory and evolution equations</a> · Applications: nonlinear PDEs, control, and stochastic flows</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "fb-controllability",
+          "html": "<div class=\"quiz\" data-concept=\"fb-controllability\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "placement",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"placement\">\n<h2>5. Placing the poles</h2>\n<p>For the pendulum we could put the poles anywhere, as long as they were real or a conjugate pair. That is general, and controllability is exactly the condition for it.</p>\n<div class=\"note\"><strong>Pole placement.</strong> The pair $(A,B)$ is controllable if and only if for every monic real polynomial $p$ of degree $n$ there is a real matrix $K$ such that the characteristic polynomial of $A-BK$ is $p$.</div>\n<p>We prove the useful direction when the input is a single number, so $B$ is a column. The idea is to find coordinates in which the system is one equation of order $n$. There, changing the coefficients is easy, as it was for the pendulum. The first steps are given. After that, choose each move yourself. The pictures show $n=3$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "proof-scrubber",
+          "params": {
+            "widgetId": "w-place",
+            "title": "Why a controllable system can be given any poles",
+            "hint": "step through; from step 3 on, choose each next move before it is shown",
+            "viewBox": "20 10 440 140",
+            "steps": [
+              {
+                "title": "A row vector that waits",
+                "body": "$B,AB,\\dots,A^{n-1}B$ is a basis. So there is exactly one row vector $\\ell$ with $\\ell A^jB=0$ for $j\\le n-2$ and $\\ell A^{n-1}B=1$.",
+                "svgInner": "<rect x=\"150\" y=\"44\" width=\"54\" height=\"36\" rx=\"5\" fill=\"var(--panel2)\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"177\" y=\"67\" font-size=\"15\" font-style=\"italic\" text-anchor=\"middle\">?</text><rect x=\"260\" y=\"44\" width=\"54\" height=\"36\" rx=\"5\" fill=\"var(--panel2)\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"287\" y=\"67\" font-size=\"15\" font-style=\"italic\" text-anchor=\"middle\">?</text><rect x=\"370\" y=\"44\" width=\"54\" height=\"36\" rx=\"5\" fill=\"var(--panel2)\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"397\" y=\"67\" font-size=\"15\" font-style=\"italic\" text-anchor=\"middle\">?</text><line x1=\"204\" y1=\"62\" x2=\"252\" y2=\"62\" stroke=\"var(--mute)\" stroke-width=\"2\"/><path d=\"M260 62l-9 -5v10Z\" fill=\"var(--mute)\"/><line x1=\"314\" y1=\"62\" x2=\"362\" y2=\"62\" stroke=\"var(--mute)\" stroke-width=\"2\"/><path d=\"M370 62l-9 -5v10Z\" fill=\"var(--mute)\"/><text x=\"251\" y=\"32\" font-size=\"14\" text-anchor=\"middle\" fill=\"var(--ink)\">we look for three coordinates</text>"
+              },
+              {
+                "title": "New coordinates",
+                "body": "Put $z_1=\\ell x$, $z_2=\\ell Ax$, …, $z_n=\\ell A^{n-1}x$. The rows $\\ell,\\ell A,\\dots,\\ell A^{n-1}$ are independent: apply a relation $\\sum c_j\\ell A^j=0$ to $B$, then to $AB$, and so on. This gives $c_{n-1}=0$, then $c_{n-2}=0$, down to $c_0=0$. So $z$ determines $x$.",
+                "svgInner": "<rect x=\"150\" y=\"44\" width=\"54\" height=\"36\" rx=\"5\" fill=\"var(--panel2)\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"177\" y=\"67\" font-size=\"15\" font-style=\"italic\" text-anchor=\"middle\">z₃</text><rect x=\"260\" y=\"44\" width=\"54\" height=\"36\" rx=\"5\" fill=\"var(--panel2)\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"287\" y=\"67\" font-size=\"15\" font-style=\"italic\" text-anchor=\"middle\">z₂</text><rect x=\"370\" y=\"44\" width=\"54\" height=\"36\" rx=\"5\" fill=\"var(--panel2)\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"397\" y=\"67\" font-size=\"15\" font-style=\"italic\" text-anchor=\"middle\">z₁</text><line x1=\"204\" y1=\"62\" x2=\"252\" y2=\"62\" stroke=\"var(--mute)\" stroke-width=\"2\"/><path d=\"M260 62l-9 -5v10Z\" fill=\"var(--mute)\"/><line x1=\"314\" y1=\"62\" x2=\"362\" y2=\"62\" stroke=\"var(--mute)\" stroke-width=\"2\"/><path d=\"M370 62l-9 -5v10Z\" fill=\"var(--mute)\"/><text x=\"251\" y=\"32\" font-size=\"14\" text-anchor=\"middle\" fill=\"var(--ink)\">z₁ = ℓx,  z₂ = ℓAx,  z₃ = ℓA²x</text>"
+              },
+              {
+                "title": "Differentiate them",
+                "body": "$z_i'=\\ell A^{i-1}(Ax+Bu)=\\ell A^ix+\\ell A^{i-1}B\\,u$. For $i<n$ the last term is $0$, so $z_i'=z_{i+1}$. For $i=n$ it is $u$, so $z_n'=\\ell A^nx+u$.",
+                "svgInner": "<rect x=\"150\" y=\"44\" width=\"54\" height=\"36\" rx=\"5\" fill=\"var(--panel2)\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"177\" y=\"67\" font-size=\"15\" font-style=\"italic\" text-anchor=\"middle\">z₃</text><rect x=\"260\" y=\"44\" width=\"54\" height=\"36\" rx=\"5\" fill=\"var(--panel2)\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"287\" y=\"67\" font-size=\"15\" font-style=\"italic\" text-anchor=\"middle\">z₂</text><rect x=\"370\" y=\"44\" width=\"54\" height=\"36\" rx=\"5\" fill=\"var(--panel2)\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"397\" y=\"67\" font-size=\"15\" font-style=\"italic\" text-anchor=\"middle\">z₁</text><line x1=\"204\" y1=\"62\" x2=\"252\" y2=\"62\" stroke=\"var(--mute)\" stroke-width=\"2\"/><path d=\"M260 62l-9 -5v10Z\" fill=\"var(--mute)\"/><line x1=\"314\" y1=\"62\" x2=\"362\" y2=\"62\" stroke=\"var(--mute)\" stroke-width=\"2\"/><path d=\"M370 62l-9 -5v10Z\" fill=\"var(--mute)\"/><line x1=\"60\" y1=\"62\" x2=\"142\" y2=\"62\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><path d=\"M150 62l-9 -5v10Z\" fill=\"var(--yellow)\"/><text x=\"48\" y=\"67\" font-size=\"14\" text-anchor=\"middle\" fill=\"var(--ink)\">u</text><text x=\"251\" y=\"32\" font-size=\"14\" text-anchor=\"middle\" fill=\"var(--ink)\">each box is the derivative of the next</text>",
+                "ask": {
+                  "prompt": "Differentiate $z_i=\\ell A^{i-1}x$ along $x'=Ax+Bu$. In which of the $z_i'$ does the input appear?",
+                  "options": [
+                    "in all of them",
+                    "only in $z_1'$",
+                    "only in $z_n'$"
+                  ],
+                  "answer": 2,
+                  "why": "The input enters $z_i'$ with the factor $\\ell A^{i-1}B$. We chose $\\ell$ so that this is $0$ until $i=n$."
+                }
+              },
+              {
+                "title": "What the system feeds back by itself",
+                "body": "Let $\\chi_A(s)=s^n+a_{n-1}s^{n-1}+\\dots+a_0$. By Cayley–Hamilton $A^n=-a_{n-1}A^{n-1}-\\dots-a_0$, so $z_n'=-a_0z_1-a_1z_2-\\dots-a_{n-1}z_n+u$.",
+                "svgInner": "<rect x=\"150\" y=\"44\" width=\"54\" height=\"36\" rx=\"5\" fill=\"var(--panel2)\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"177\" y=\"67\" font-size=\"15\" font-style=\"italic\" text-anchor=\"middle\">z₃</text><rect x=\"260\" y=\"44\" width=\"54\" height=\"36\" rx=\"5\" fill=\"var(--panel2)\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"287\" y=\"67\" font-size=\"15\" font-style=\"italic\" text-anchor=\"middle\">z₂</text><rect x=\"370\" y=\"44\" width=\"54\" height=\"36\" rx=\"5\" fill=\"var(--panel2)\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"397\" y=\"67\" font-size=\"15\" font-style=\"italic\" text-anchor=\"middle\">z₁</text><line x1=\"204\" y1=\"62\" x2=\"252\" y2=\"62\" stroke=\"var(--mute)\" stroke-width=\"2\"/><path d=\"M260 62l-9 -5v10Z\" fill=\"var(--mute)\"/><line x1=\"314\" y1=\"62\" x2=\"362\" y2=\"62\" stroke=\"var(--mute)\" stroke-width=\"2\"/><path d=\"M370 62l-9 -5v10Z\" fill=\"var(--mute)\"/><line x1=\"60\" y1=\"62\" x2=\"142\" y2=\"62\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><path d=\"M150 62l-9 -5v10Z\" fill=\"var(--yellow)\"/><text x=\"48\" y=\"67\" font-size=\"14\" text-anchor=\"middle\" fill=\"var(--ink)\">u</text><line x1=\"177\" y1=\"80\" x2=\"177\" y2=\"112\" stroke=\"var(--blue)\" stroke-width=\"2\"/><line x1=\"287\" y1=\"80\" x2=\"287\" y2=\"112\" stroke=\"var(--blue)\" stroke-width=\"2\"/><line x1=\"397\" y1=\"80\" x2=\"397\" y2=\"112\" stroke=\"var(--blue)\" stroke-width=\"2\"/><line x1=\"397\" y1=\"112\" x2=\"105\" y2=\"112\" stroke=\"var(--blue)\" stroke-width=\"2\"/><line x1=\"105\" y1=\"112\" x2=\"105\" y2=\"72\" stroke=\"var(--blue)\" stroke-width=\"2\"/><path d=\"M105 63l-5 9h10Z\" fill=\"var(--blue)\"/><text x=\"251\" y=\"134\" font-size=\"14\" text-anchor=\"middle\" fill=\"var(--ink)\">−a₀z₁ − a₁z₂ − a₂z₃</text>",
+                "ask": {
+                  "prompt": "In $z_n'=\\ell A^nx+u$, the term $\\ell A^nx$ is not one of the coordinates. How can it be written with them?",
+                  "options": [
+                    "it is $0$, like the terms before it",
+                    "by the Cayley–Hamilton theorem, $A^n$ is a combination of lower powers of $A$",
+                    "it is $z_n^{\\,2}$"
+                  ],
+                  "answer": 1,
+                  "why": "$\\chi_A(A)=0$ gives $A^n$ in terms of $1,A,\\dots,A^{n-1}$, and $\\ell A^jx=z_{j+1}$."
+                }
+              },
+              {
+                "title": "Replace the coefficients",
+                "body": "Let the polynomial we want be $p(s)=s^n+b_{n-1}s^{n-1}+\\dots+b_0$. Choose $u=(a_0-b_0)z_1+\\dots+(a_{n-1}-b_{n-1})z_n$. Then $z_n'=-b_0z_1-\\dots-b_{n-1}z_n$.",
+                "svgInner": "<rect x=\"150\" y=\"44\" width=\"54\" height=\"36\" rx=\"5\" fill=\"var(--panel2)\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"177\" y=\"67\" font-size=\"15\" font-style=\"italic\" text-anchor=\"middle\">z₃</text><rect x=\"260\" y=\"44\" width=\"54\" height=\"36\" rx=\"5\" fill=\"var(--panel2)\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"287\" y=\"67\" font-size=\"15\" font-style=\"italic\" text-anchor=\"middle\">z₂</text><rect x=\"370\" y=\"44\" width=\"54\" height=\"36\" rx=\"5\" fill=\"var(--panel2)\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"397\" y=\"67\" font-size=\"15\" font-style=\"italic\" text-anchor=\"middle\">z₁</text><line x1=\"204\" y1=\"62\" x2=\"252\" y2=\"62\" stroke=\"var(--mute)\" stroke-width=\"2\"/><path d=\"M260 62l-9 -5v10Z\" fill=\"var(--mute)\"/><line x1=\"314\" y1=\"62\" x2=\"362\" y2=\"62\" stroke=\"var(--mute)\" stroke-width=\"2\"/><path d=\"M370 62l-9 -5v10Z\" fill=\"var(--mute)\"/><line x1=\"60\" y1=\"62\" x2=\"142\" y2=\"62\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><path d=\"M150 62l-9 -5v10Z\" fill=\"var(--yellow)\"/><text x=\"48\" y=\"67\" font-size=\"14\" text-anchor=\"middle\" fill=\"var(--ink)\">u</text><line x1=\"177\" y1=\"80\" x2=\"177\" y2=\"112\" stroke=\"var(--green)\" stroke-width=\"2\"/><line x1=\"287\" y1=\"80\" x2=\"287\" y2=\"112\" stroke=\"var(--green)\" stroke-width=\"2\"/><line x1=\"397\" y1=\"80\" x2=\"397\" y2=\"112\" stroke=\"var(--green)\" stroke-width=\"2\"/><line x1=\"397\" y1=\"112\" x2=\"105\" y2=\"112\" stroke=\"var(--green)\" stroke-width=\"2\"/><line x1=\"105\" y1=\"112\" x2=\"105\" y2=\"72\" stroke=\"var(--green)\" stroke-width=\"2\"/><path d=\"M105 63l-5 9h10Z\" fill=\"var(--green)\"/><text x=\"251\" y=\"134\" font-size=\"14\" text-anchor=\"middle\" fill=\"var(--ink)\">−b₀z₁ − b₁z₂ − b₂z₃</text>",
+                "ask": {
+                  "prompt": "We want $z_n'=-b_0z_1-\\dots-b_{n-1}z_n$. Which $u$ gives this?",
+                  "options": [
+                    "$u=-\\sum b_jz_{j+1}$",
+                    "$u=\\sum(a_j-b_j)z_{j+1}$",
+                    "$u=\\sum(b_j-a_j)z_{j+1}$"
+                  ],
+                  "answer": 1,
+                  "why": "The first part of $u$ cancels what the system feeds back by itself, and the second part puts in what we want."
+                }
+              },
+              {
+                "title": "Read off the poles",
+                "body": "Now $z_1$ satisfies the single equation $z_1^{(n)}+b_{n-1}z_1^{(n-1)}+\\dots+b_0z_1=0$, so the characteristic polynomial of the closed loop is $p$. In the old coordinates $u=-Kx$ with $K=\\sum(b_j-a_j)\\,\\ell A^j=\\ell\\,p(A)$.",
+                "svgInner": "<rect x=\"150\" y=\"44\" width=\"54\" height=\"36\" rx=\"5\" fill=\"var(--panel2)\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"177\" y=\"67\" font-size=\"15\" font-style=\"italic\" text-anchor=\"middle\">z₃</text><rect x=\"260\" y=\"44\" width=\"54\" height=\"36\" rx=\"5\" fill=\"var(--panel2)\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"287\" y=\"67\" font-size=\"15\" font-style=\"italic\" text-anchor=\"middle\">z₂</text><rect x=\"370\" y=\"44\" width=\"54\" height=\"36\" rx=\"5\" fill=\"var(--panel2)\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"397\" y=\"67\" font-size=\"15\" font-style=\"italic\" text-anchor=\"middle\">z₁</text><line x1=\"204\" y1=\"62\" x2=\"252\" y2=\"62\" stroke=\"var(--mute)\" stroke-width=\"2\"/><path d=\"M260 62l-9 -5v10Z\" fill=\"var(--mute)\"/><line x1=\"314\" y1=\"62\" x2=\"362\" y2=\"62\" stroke=\"var(--mute)\" stroke-width=\"2\"/><path d=\"M370 62l-9 -5v10Z\" fill=\"var(--mute)\"/><line x1=\"177\" y1=\"80\" x2=\"177\" y2=\"112\" stroke=\"var(--green)\" stroke-width=\"2\"/><line x1=\"287\" y1=\"80\" x2=\"287\" y2=\"112\" stroke=\"var(--green)\" stroke-width=\"2\"/><line x1=\"397\" y1=\"80\" x2=\"397\" y2=\"112\" stroke=\"var(--green)\" stroke-width=\"2\"/><line x1=\"397\" y1=\"112\" x2=\"105\" y2=\"112\" stroke=\"var(--green)\" stroke-width=\"2\"/><line x1=\"105\" y1=\"112\" x2=\"105\" y2=\"72\" stroke=\"var(--green)\" stroke-width=\"2\"/><path d=\"M105 63l-5 9h10Z\" fill=\"var(--green)\"/><text x=\"251\" y=\"134\" font-size=\"14\" text-anchor=\"middle\" fill=\"var(--ink)\">poles: the roots of p</text>"
+              }
+            ]
+          }
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-place"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The last formula is called <strong>Ackermann's formula</strong>. Try it on the pendulum. Here $B=(0,1)$ and $AB=(1,0)$, so $\\ell=\\begin{pmatrix}1&0\\end{pmatrix}$. For the poles $-1\\pm i$ we have $p(s)=s^2+2s+2$, and since $A^2=I$,</p>\n<p style=\"text-align:center\">$K=\\ell\\,(A^2+2A+2)=\\begin{pmatrix}1&0\\end{pmatrix}\\begin{pmatrix}3&2\\\\2&3\\end{pmatrix}=\\begin{pmatrix}3&2\\end{pmatrix}.$</p>\n<p>These are the gains you found in section 3.</p>\n<h3>When the system is not controllable</h3>\n<p>The space $\\mathcal R$ of reachable states is sent into itself by $A$, and it contains the image of $B$. So $A$ and $A-BK$ act in the same way on the quotient $\\mathbb{R}^n/\\mathcal R$. The eigenvalues of that quotient map are eigenvalues of $A-BK$ for every $K$: no feedback moves them. This proves the other direction of the theorem.</p>\n<p>All is not lost if those fixed eigenvalues already have negative real part. Then the part that we cannot move dies by itself, and the rest can be stabilized. Such a pair is called <strong>stabilizable</strong>. It was the second goal in section 4.</p>\n<p>How far to the left should the poles go? Further left means faster, but also larger gains, larger inputs, and more trust in noisy measurements. <a href=\"./optimal-control-and-dynamic-programming.html#lqr\">Linear–quadratic control</a> avoids choosing poles. It puts a price on the state and on the input, and computes the best $K$.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./linear-algebra.html#basis\">Change of basis and similarity</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./feedback-control.html#observe\">Linear systems &amp; feedback control</a> · Observability and observers</div>\n    <div><a href=\"./optimal-control-and-dynamic-programming.html#lqr\">Optimal control and dynamic programming</a> · Linear-quadratic regulator (LQR)</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "fb-pole-placement",
+          "html": "<div class=\"quiz\" data-concept=\"fb-pole-placement\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "observe",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"observe\">\n<h2>6. What the output reveals</h2>\n<p>State feedback needs the whole state, and we often measure only part of it. Suppose the sensors give an <strong>output</strong> $y=Cx$, where $C$ has fewer rows than columns. Can we work out $x$ from the record of $y$?</p>\n<p>If the input is known, its contribution to $y$ can be computed and subtracted, so take $u=0$. Then $y(t)=Ce^{tA}x(0)$. Two starting states are indistinguishable when their outputs agree at all times.</p>\n<p>The figure has three systems. In each, the state $a$ is fixed, and you look for a different state $b$ that the sensor cannot tell apart from it. The first system is a cart, $\\theta''=u$, where $\\theta$ is now its position.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "feedback-loop",
+          "params": {
+            "widgetId": "w-hidden",
+            "mode": "hidden",
+            "title": "Two states, one measurement",
+            "hint": "drag b away from a and try to keep the two outputs equal; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>The outputs agree exactly when $Ce^{tA}(b-a)=0$ for all $t$. Differentiate at $t=0$, and use Cayley–Hamilton again: this holds exactly when $b-a$ is in the kernel of</p>\n<p style=\"text-align:center\">$\\begin{pmatrix}C\\\\CA\\\\\\vdots\\\\CA^{n-1}\\end{pmatrix}.$</p>\n<p>If the rank of this matrix is $n$, no two states can be confused, and the system is called <strong>observable</strong>. Transpose the matrix, and it becomes the matrix of section 4 for the pair $(A^{\\mathsf T},C^{\\mathsf T})$. So <em>$(A,C)$ is observable exactly when $(A^{\\mathsf T},C^{\\mathsf T})$ is controllable</em>. Each theorem about reaching has a twin about seeing.</p>\n<h3>An observer</h3>\n<p>To use this, run a copy of the system in the computer. Give it the same input, and correct it by the difference between the output measured and the output it expected:</p>\n<p style=\"text-align:center\">$\\hat x'=A\\hat x+Bu+L\\,(y-C\\hat x).$</p>\n<p>The error $e=x-\\hat x$ satisfies $e'=(A-LC)\\,e$. The input has cancelled. By section 5 applied to the twin system, $L$ can be chosen to give $A-LC$ any poles we like, if $(A,C)$ is observable. So the estimate converges to the state, although nobody knows the state at the start.</p>\n<p>Now feed back the estimate, $u=-K\\hat x$. Written for $x$ and $e$, the whole system is</p>\n<p style=\"text-align:center\">$\\begin{pmatrix}x\\\\e\\end{pmatrix}'=\\begin{pmatrix}A-BK&BK\\\\0&A-LC\\end{pmatrix}\\begin{pmatrix}x\\\\e\\end{pmatrix}.$</p>\n<div class=\"note\"><strong>Separation principle.</strong> The poles of the whole system are those of $A-BK$ together with those of $A-LC$. So $K$ can be designed as if the state were known, and $L$ without thinking about $K$.</div>\n<p>The pendulum with a sensor for the angle alone can therefore be balanced. The observer supplies the speed. A <a href=\"./kalman-filtering-and-state-estimation.html#gain\">Kalman filter</a> has the form of an observer too. Its gain is computed from the size of the noise, not from a choice of poles.</p>\n<p>The principle is about poles, and it does not promise more. If the model is slightly wrong, the loop with an observer can be much more fragile than the loop with the true state.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "fb-observability",
+          "html": "<div class=\"quiz\" data-concept=\"fb-observability\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./feedback-control.html#frequency\">Linear systems &amp; feedback control</a> · Transfer functions and frequency response</div>\n    <div><a href=\"./kalman-filtering-and-state-estimation.html#gain\">Kalman filtering and state estimation</a> · The Kalman gain as optimal mixing</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "frequency",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"frequency\">\n<h2>7. Transfer functions and frequency</h2>\n<p>There is another way to know a system: shake it and listen. Give the system $x'=Ax+Bu$, $y=Cx$ the input $u=e^{st}$, for a complex number $s$, and look for a solution of the same shape, $x=e^{st}v$. We need $sv=Av+B$. If $s$ is not an eigenvalue of $A$, there is one such $v$, and the output is</p>\n<p style=\"text-align:center\">$y=G(s)\\,e^{st},\\qquad G(s)=C\\,(s-A)^{-1}B.$</p>\n<p>The function $G$ is the <strong>transfer function</strong>. For one input and one output it is a quotient of polynomials, with denominator $\\det(s-A)$ before any common factors are cancelled. So its poles, in the sense of complex analysis, are eigenvalues of $A$. That is where the name in section 2 comes from.</p>\n<p>For a differential equation you can read $G$ off directly. From $y''+2\\zeta y'+y=u$ we get</p>\n<p style=\"text-align:center\">$G(s)=\\dfrac{1}{s^2+2\\zeta s+1}.$</p>\n<p>Take $s=i\\omega$ and real parts. If the system is stable, all other parts of the solution die out, and the input $\\cos\\omega t$ gives in the end</p>\n<p style=\"text-align:center\">$y(t)=|G(i\\omega)|\\,\\cos\\bigl(\\omega t+\\arg G(i\\omega)\\bigr).$</p>\n<p>A sine wave goes in, and a sine wave of the same frequency comes out, larger or smaller, and shifted. Move $\\omega$ along the curve and compare the two waves.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "feedback-loop",
+          "params": {
+            "widgetId": "w-frequency",
+            "mode": "frequency",
+            "title": "Shake the system, compare the waves",
+            "hint": "move ω along the curve and set the damping; blue goes in, yellow comes out; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>A slow input is followed closely. Near $\\omega=1$, with little damping, a small input produces a large output: this is <strong>resonance</strong>. A fast input hardly moves the system, and the output lags by almost half a period. The two graphs of $|G(i\\omega)|$ and $\\arg G(i\\omega)$ are called the <strong>Bode plot</strong>. They are usually drawn with logarithmic scales for $\\omega$ and $|G|$.</p>\n<h3>Joining systems together</h3>\n<p>Send the output of $G_1$ into $G_2$, and the transfer functions multiply. With logarithmic scales the magnitudes add, and so do the angles. Close a loop, $u=r-Hy$ with $y=Gu$, and solve for $y$:</p>\n<p style=\"text-align:center\">$y=\\dfrac{G}{1+HG}\\,r.$</p>\n<p>If no factor of $G$ cancels against one of $H$, the poles of the closed loop are the zeros of $1+HG$. For the pendulum, $G=\\frac1{s^2-1}$ and $H=k+ds$ give $\\frac{1}{s^2+ds+k-1}$, as in section 3.</p>\n<div class=\"note\"><strong>A transfer function can hide an instability.</strong> Take the pendulum with $B=(1,-1)$ and $C=\\begin{pmatrix}1&0\\end{pmatrix}$. Then $G(s)=\\dfrac{s-1}{s^2-1}=\\dfrac1{s+1}$, which looks stable. The pendulum still falls. The input cannot reach the part that grows, and the factor $s-1$ has cancelled. An eigenvalue can cancel only if the system is not controllable or not observable.</div>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "fb-transfer-function",
+          "html": "<div class=\"quiz\" data-concept=\"fb-transfer-function\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./feedback-control.html#nyquist\">Linear systems &amp; feedback control</a> · The Nyquist criterion</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "nyquist",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"nyquist\">\n<h2>8. The Nyquist criterion</h2>\n<p>Suppose you have measured $G(i\\omega)$ for a stable system, by shaking it, and you do not know its equations. You want to close the loop with $u=-ky$. Will it be stable? The closed loop has its poles where $1+kG(s)=0$, that is, where</p>\n<p style=\"text-align:center\">$G(s)=-\\dfrac1k.$</p>\n<p>We must know whether any solution lies in the right half-plane, and we only know $G$ on the imaginary axis. This is a job for the <a href=\"./complex-analysis.html#argument-principle\">argument principle</a>. Let $s$ go up the imaginary axis and return along a huge half-circle to the right. If $G(s)\\to0$ for large $s$, the return journey shrinks to the point $0$, and the image is a closed curve, the <strong>Nyquist curve</strong>.</p>\n<p>The path runs clockwise round the right half-plane. So the number of times the image runs clockwise round $-1/k$ is the number $Z$ of solutions of $G(s)=-1/k$ there, minus the number $P$ of poles of $G$ there.</p>\n<p>In the figure</p>\n<p style=\"text-align:center\">$G(s)=\\dfrac{1}{(s+1)^3},$</p>\n<p>which has $P=0$. The solid half of the curve belongs to $\\omega>0$, the dashed half to $\\omega<0$, and the arrow shows the direction. Count the turns round $-1/k$, predict, and check. Try a point inside the small loop, one inside the large loop, and one outside.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "feedback-loop",
+          "params": {
+            "widgetId": "w-nyquist",
+            "mode": "nyquist",
+            "title": "Count the turns, predict the poles",
+            "hint": "slide −1/k along the real axis, count how often the curve runs round it, predict the unstable poles, then check"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"note\"><strong>Nyquist criterion.</strong> Let $G$ be a rational function with $G(s)\\to0$ as $s\\to\\infty$ and no pole on the imaginary axis. Let $P$ be the number of its poles with positive real part, counted with multiplicity, and suppose the curve $G(i\\omega)$ does not pass through $-1/k$. Then $1+kG$ has $Z=N+P$ zeros with positive real part, counted in the same way, where $N$ is the number of times the curve runs clockwise round $-1/k$ as $\\omega$ goes from $-\\infty$ to $\\infty$.</div>\n<p>In the example the curve crosses the negative real axis at $-\\frac18$, when $\\omega=\\sqrt3$. So for $k>0$ the loop is stable exactly when $k<8$. At $k=8$ two poles sit at $\\pm i\\sqrt3$.</p>\n<p>For a system that is unstable to begin with, $P>0$, and the curve <em>must</em> run round the point: $N=-P$, which means $P$ times counterclockwise. The balanced pendulum is of this kind.</p>\n<h3>How much room is left?</h3>\n<p>The curve says more than yes or no. It shows how close you are to trouble. Take $k=4$ in the example.</p>\n<ul>\n  <li><strong>Gain margin.</strong> The gain can be multiplied by $2$ before $k$ reaches $8$.</li>\n  <li><strong>Phase margin.</strong> We have $|4\\,G(i\\omega)|=1$ at $\\omega\\approx1.23$, where the angle is about $-153^\\circ$. Another $27^\\circ$ of lag brings the curve to the critical point.</li>\n  <li><strong>Delay.</strong> If the sensor answers after a time $\\tau$, then $G(i\\omega)$ is multiplied by $e^{-i\\omega\\tau}$. This changes no size and adds a lag of $\\omega\\tau$. At $\\omega\\approx1.23$ the missing $27^\\circ$ are used up when $\\tau\\approx0.38$.</li>\n</ul>\n<p>This explains a familiar experience. In a shower with a long pipe, a correction that would be sensible with a quick answer makes the temperature swing more and more. The information is right, but it is late.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./complex-analysis.html#argument-principle\">Argument principle</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "fb-nyquist",
+          "html": "<div class=\"quiz\" data-concept=\"fb-nyquist\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "lyapunov",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"lyapunov\">\n<h2>9. Lyapunov functions</h2>\n<p>Can we know that a motion comes to rest without solving the equation? A physicist would look at the energy. If friction takes energy away all the time, the motion must die out. Lyapunov saw that the function need not be the energy. Anything that behaves like it will do.</p>\n<p>Let $x'=f(x)$ with $f(0)=0$. Take a function $V$ with $V(0)=0$ and $V(x)>0$ for the other $x$ near $0$. Along a motion,</p>\n<p style=\"text-align:center\">$V'=\\nabla V(x)\\cdot f(x),$</p>\n<p>which can be computed at each point without knowing the motion.</p>\n<div class=\"note\"><strong>Lyapunov's theorem.</strong> Let $f$ and $V$ be continuously differentiable near $0$. If $V'\\le0$ near $0$, then motions that start close enough to $0$ stay as close as you like. If $V'<0$ at every point near $0$ except $0$ itself, they also tend to $0$.</div>\n<p>The picture is the proof. A motion can cross a curve $V=c$ only inwards, so the region inside is a trap. If $V$ decreases strictly, it cannot stop at a positive value, because on the ring between two level curves $V'$ stays below some negative number.</p>\n<p>Below, the system is a spring, $x''=-x$, or a spring with friction, $x''=-x-x'$. You choose $V=x^2+2c\\,xv+m\\,v^2$, where $v=x'$. The ellipse is the curve $V=1$. It is green where the motion crosses it inwards and pink where it does not. Begin without friction.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "feedback-loop",
+          "params": {
+            "widgetId": "w-lyapunov",
+            "mode": "lyapunov",
+            "title": "Shape a function that always falls",
+            "hint": "drag V to change its two coefficients; green arrows go inwards; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>With friction the energy $x^2+v^2$ has $V'=-2v^2$. This is not negative at the points where $v=0$, so the theorem says only that motions stay close. They do tend to $0$. One way to see it is to tilt the ellipse, as you did. Another is <strong>LaSalle's principle</strong>: with $V'\\le0$ and motions that stay bounded, they approach the largest set of whole motions on which $V'=0$. No motion except rest stays on the line $v=0$, so rest is the only place to go.</p>\n<h3>For linear systems there is always one</h3>\n<p>Let $V=x^{\\mathsf T}Px$ with $P$ symmetric. Along $x'=Ax$ we get $V'=x^{\\mathsf T}(A^{\\mathsf T}P+PA)x$.</p>\n<div class=\"note\"><strong>The Lyapunov equation.</strong> Let $Q$ be a symmetric positive definite matrix. All eigenvalues of $A$ have negative real part if and only if there is a symmetric positive definite $P$ with\n$$A^{\\mathsf T}P+PA=-Q.$$\nThen $P$ is unique, and $P=\\int_0^\\infty e^{tA^{\\mathsf T}}Q\\,e^{tA}\\,dt$.</div>\n<p>One direction is Lyapunov's theorem. For the other, the integral converges when $A$ is stable, and $A^{\\mathsf T}P+PA$ is the integral of the derivative of $e^{tA^{\\mathsf T}}Qe^{tA}$, which is $0-Q$. For the spring with friction and $Q=I$ the equation gives $V=\\frac32x^2+xv+v^2$, and indeed $V'=-(x^2+v^2)$.</p>\n<h3>Back to the real pendulum</h3>\n<p>We replaced $\\sin\\theta$ by $\\theta$. Was that allowed? Write the true system with its feedback as $x'=Fx+r(x)$, where $F=A-BK$ is stable and $|r(x)|/|x|\\to0$ as $x\\to0$. Take $P$ for $F$ and $Q=I$. Then</p>\n<p style=\"text-align:center\">$V'=-|x|^2+2\\,x^{\\mathsf T}P\\,r(x),$</p>\n<p>and close to $0$ the second term is smaller than the first. So the feedback designed for the linear equation also balances the true pendulum, if it starts close enough to the top. How close, the linear equation cannot tell. A level curve of $V$ can: every region $V\\le c$ on which $V'<0$ away from $0$ is a safe place to start.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./dynamical-systems.html#fixed\">Fixed points and linearization</a></li>\n    <li><a href=\"./linear-algebra.html#spectral\">The spectral theorem for symmetric maps</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "fb-lyapunov",
+          "html": "<div class=\"quiz\" data-concept=\"fb-lyapunov\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    }
+  ]
+}

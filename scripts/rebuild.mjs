@@ -155,6 +155,7 @@ const STEPS = [
   { name: 'mobius-modular-unit', script: 'test-mobius-modular.mjs', fix: false },
   { name: 'mobius-three-points-unit', script: 'test-mobius-three-points.mjs', fix: false },
   { name: 'linear-plane-unit', script: 'test-linear-plane.mjs', fix: false },
+  { name: 'feedback-loop-unit', script: 'test-feedback-loop.mjs', fix: false },
   { name: 'theme-literals-unit', script: 'test-theme-literals.mjs', fix: false },
   { name: 'colour-schemes-unit', script: 'test-colour-schemes.mjs', fix: false },
   { name: 'slider-svg-2d-unit', script: 'test-slider-svg-2d.mjs', fix: false },

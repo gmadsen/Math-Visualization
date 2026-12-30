@@ -454,6 +454,30 @@ const PAGES = [
     quiz: 'lin-maps',
   },
   {
+    // Control theory & optimization. The figure module js/figures/feedback-loop.mjs: predictions
+    // from choices, goals met by keyboard, mouse and slider, one conceded, an asked proof step.
+    page: 'feedback-control.html',
+    interact: [
+      { widget: 'w-plan', click: '.mv-choice >> nth=1' },
+      { widget: 'w-plan', click: '.mv-commit-reveal' },
+      { widget: 'w-poles', keys: '#w-poles-board [data-mark=p1]', press: ['ArrowLeft'], verify: goalState('met') },
+      { widget: 'w-gains', drag: '#w-gains-board [data-mark=K]', by: [120, 0], verify: goalState('met') },
+      { widget: 'w-gains', click: '.mv-target-tab >> nth=2', verify: goalState('open') },
+      { widget: 'w-gains', click: '.mv-targets-acts .mv-linkbtn', verify: goalState('conceded') },
+      { widget: 'w-reach', keys: '#w-reach-board [data-mark=B]', press: ['ArrowRight', 'ArrowRight'], verify: goalState('met') },
+      { widget: 'w-place', click: '.ps-chip >> nth=2', verify: proofStep(false, 3) },
+      { widget: 'w-place', click: '.ps-ask .mv-choice >> nth=2', verify: proofStep(true, 3) },
+      { widget: 'w-hidden', keys: '#w-hidden-board [data-mark=b]', press: ['ArrowDown', 'ArrowDown'], verify: goalState('met') },
+      { widget: 'w-frequency', range: '#w-frequency-zeta' },
+      { widget: 'w-nyquist', keys: '#w-nyquist-board [data-mark=q]', press: ['ArrowRight'] },
+      { widget: 'w-nyquist', click: '.mv-choice >> nth=0' },
+      { widget: 'w-nyquist', click: '.mv-commit-reveal' },
+      { widget: 'w-lyapunov', drag: '#w-lyapunov-board [data-mark=cm]', by: [30, -30] },
+    ],
+    outcomes: ['prediction w-plan correct', 'goal w-poles#1 met', 'goal w-gains#1 met', 'goal w-gains#3 met', 'goal w-reach#1 met', 'prediction w-place#3 correct', 'goal w-hidden#1 met', 'prediction w-nyquist correct'],
+    quiz: 'fb-feedback-loop',
+  },
+  {
     // Higher categories & toposes. Scrubber widget driven by its step buttons.
     page: 'elementary-topos-theory.html',
     interact: [{ widget: 'w-omega-scrub', click: 'button >> nth=2' }],
@@ -1223,6 +1247,7 @@ const PHONE_PAGES = [
   { page: 'progress.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'mobius-transformations.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-tangent', 'v'], ['w-rigid', 'G'], ['w-torus', 'tau']], 'w-rigid') },
   { page: 'linear-algebra.html', phone: true, check: (page) => phoneDragCheck(page, 'handle', [['w-map', 'g'], ['w-kernel', 'c2'], ['w-project', 'v'], ['w-stretch', 'angle']], 'w-det') },
+  { page: 'feedback-control.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-poles', 'p1'], ['w-gains', 'K'], ['w-reach', 'B'], ['w-hidden', 'b']], 'w-poles') },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.
   { page: 'complex-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['mobdrag-svg', 'ct-svg']) },
