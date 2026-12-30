@@ -1,0 +1,79 @@
+{
+  "topic": "mobius-transformations",
+  "quizzes": {
+    "mobius-three-point-rigidity": {
+      "title": "Three points decide a Möbius map",
+      "questions": [
+        {
+          "type": "complex",
+          "q": "A Möbius map sends $0,1,\\infty$ to $0,1,2$, in that order. Where does it send $i$?",
+          "answer": [
+            1,
+            1
+          ],
+          "tol": 0.001,
+          "hint": "Zero at $0$ and value $2$ at $\\infty$ give $T(z)=\\frac{2z}{z+d}$. Use $T(1)=1$ to find $d$.",
+          "explain": "$T(z)=\\frac{2z}{z+1}$, so $T(i)=\\frac{2i}{1+i}=\\frac{2i(1-i)}{2}=1+i$."
+        },
+        {
+          "type": "mcq",
+          "q": "Is there a Möbius map sending $0,1,2,3$ to $1,2,3,5$, in that order?",
+          "choices": [
+            "Yes: $a,b,c,d$ are four numbers, enough for four conditions",
+            "No: the cross-ratios are $\\tfrac43$ and $\\tfrac32$",
+            "No: a Möbius map cannot send real points to real points",
+            "Yes, but only with complex coefficients"
+          ],
+          "answer": 1,
+          "hint": "The first three points already decide the map. What does it preserve?",
+          "explain": "$[0,1;2,3]=\\frac{(-2)(-2)}{(-3)(-1)}=\\frac43$ and $[1,2;3,5]=\\frac{(-2)(-3)}{(-4)(-1)}=\\frac32$. The first three conditions force $T(z)=z+1$, which sends $3$ to $4$. Four coefficients give only three conditions, because a common factor cancels."
+        },
+        {
+          "type": "mcq",
+          "q": "Two Möbius maps $S$ and $T$ satisfy $S(1)=T(1)$, $S(i)=T(i)$ and $S(-1)=T(-1)$. What follows?",
+          "choices": [
+            "$S=T$ on the unit circle, but they may differ elsewhere",
+            "$S$ and $T$ differ by a rotation",
+            "$S=T$ everywhere",
+            "Nothing: the three common values are not known"
+          ],
+          "answer": 2,
+          "hint": "What does $S^{-1}\\circ T$ do to $1$, $i$ and $-1$?",
+          "explain": "$S^{-1}\\circ T$ fixes three distinct points, so it is the identity. Which three points they are, and what the common values are, does not matter."
+        }
+      ],
+      "hard": [
+        {
+          "type": "multi-select",
+          "q": "Which conditions are met by exactly one Möbius map?",
+          "choices": [
+            "$T$ fixes $0$ and $\\infty$ and sends $1$ to $i$",
+            "$T$ fixes $0$ and $\\infty$",
+            "$T$ sends $0,1,\\infty$ to $2,2,3$",
+            "$T$ sends $0,1,-1$ to $\\infty,1,-1$"
+          ],
+          "answer": [
+            0,
+            3
+          ],
+          "hint": "Count the distinct points whose images are given, and check that the images are distinct.",
+          "explain": "The first is $iz$ and the last is $1/z$: three distinct points with three distinct images. Fixing only $0$ and $\\infty$ leaves every $z\\mapsto az$ with $a\\neq0$. A Möbius map is a bijection, so nothing sends both $0$ and $1$ to $2$."
+        },
+        {
+          "type": "spot-the-error",
+          "q": "This argument claims that any four distinct points can be sent to any other four, in order. Which step is wrong?",
+          "steps": [
+            "Let $N$ be the Möbius map sending $A,B,C$ to $\\infty,0,1$.",
+            "Let $N'$ be the Möbius map sending $A',B',C'$ to $\\infty,0,1$.",
+            "Then $T=N'^{-1}\\circ N$ sends $A,B,C$ to $A',B',C'$.",
+            "$D$ is none of $A,B,C$ and $D'$ is none of $A',B',C'$, so $N(D)=N'(D')$.",
+            "Hence $T(D)=N'^{-1}(N(D))=D'$."
+          ],
+          "answer": 3,
+          "hint": "What are $N(D)$ and $N'(D')$ called?",
+          "explain": "All that follows is that $N(D)$ and $N'(D')$ both avoid $\\infty$, $0$ and $1$. They are the cross-ratios $[A,B;C,D]$ and $[A',B';C',D']$, which can be any two such numbers. When they do agree, the last step is right."
+        }
+      ]
+    }
+  }
+}
