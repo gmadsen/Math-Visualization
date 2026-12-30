@@ -191,7 +191,7 @@ On v1 all-correct, the widget calls `setMastered(conceptId, 'v1', true)` and exp
 
 ## "Next up" panel
 
-After v1 mastery on a concept, the quiz widget renders a small "Next up" block listing up to 3 concepts that just became `ready` (their prereqs include the just-mastered concept and all other prereqs are also v1-mastered). Computed via `window.__MVConcepts` (from `concepts/bundle.js`); skipped silently on pages that don't load the bundle.
+After v1 mastery on a concept, the quiz widget renders a small "Next up" block listing up to 3 concepts that just became `ready` (their prereqs include the just-mastered concept and all other prereqs are also v1-mastered). Computed via `window.__MVConcepts` (on a topic page, from `concepts/pages/<topic>.js`); skipped silently on pages that don't load it.
 
 ## After editing a bank
 

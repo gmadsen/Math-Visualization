@@ -9,7 +9,7 @@ import { mountAll } from './board.mjs';
 import { field, parse, plain } from './complex-text.mjs';
 import { publish, setReadout, startPanels } from './panels.mjs';
 import { mul, scale } from './projective-line.mjs';
-import { CATCH, EXAMPLES, HALF, MARKS, NEAR, START, TICK_PX, isReal, opening, placeAt, readoutTeX, scene, verdict } from './mobius-lines-scene.mjs';
+import { CATCH, EXAMPLES, HALF, MARKS, NEAR, START, TICK_PX, isReal, opening, placeAt, readoutTeX, rescaled, scene, verdict } from './mobius-lines-scene.mjs';
 
 /** @typedef {import('./projective-line.mjs').Cx} Cx */
 /** @typedef {import('./projective-line.mjs').Mat} Mat */
@@ -92,8 +92,7 @@ function mount(widget) {
     draw();
   });
   el('scale').addEventListener('click', () => {
-    const by = Math.max(...state.m.flat().map((z) => Math.hypot(...z))) < 100 ? -3 : -1 / 3;
-    state.m = /** @type {Mat} */ (state.m.map((row) => row.map((z) => /** @type {Cx} */ (scale(z, by).map((v) => +v.toFixed(9) + 0)))));
+    state.m = rescaled(state.m);
     typed = [];
     draw();
   });
