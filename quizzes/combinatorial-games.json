@@ -1,0 +1,334 @@
+{
+  "topic": "combinatorial-games",
+  "quizzes": {
+    "cg-outcomes": {
+      "title": "Lost and won positions of a game",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "A move takes $1$, $3$ or $4$ coins, and the last coin wins. $0$ and $2$ are lost numbers. Which is the next one?",
+          "answer": 7,
+          "tol": 1e-06,
+          "explain": "From $3,4$ one takes all. From $5$ and $6$ one can go to $2$, by taking $3$ or $4$. From $7$ one reaches $6,4,3$, and all are won.",
+          "hint": "From which numbers can you reach $0$ or $2$?"
+        },
+        {
+          "type": "mcq",
+          "q": "When is a position won for the player to move?",
+          "choices": [
+            "if some move leads to a lost position",
+            "if every move leads to a lost position",
+            "if the number of moves is odd"
+          ],
+          "answer": 0,
+          "explain": "One good move is enough. For a lost position all moves must be bad.",
+          "hint": "How many good moves do you need?"
+        },
+        {
+          "type": "mcq",
+          "q": "What does the argument for Chomp show?",
+          "choices": [
+            "that eating the upper right corner wins",
+            "that the first player has a winning move, but not which",
+            "that the second player wins on square bars"
+          ],
+          "answer": 1,
+          "explain": "If the corner alone is not a winning move, the winning answer to it is one. We do not learn which case holds.",
+          "hint": "Does the proof name a move?"
+        }
+      ]
+    },
+    "cg-nim": {
+      "title": "Nim and the nim-sum",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "What is $5\\oplus6$?",
+          "answer": 3,
+          "tol": 1e-06,
+          "explain": "$101\\oplus110=011$.",
+          "hint": "Write both in binary and add without carrying."
+        },
+        {
+          "type": "mcq",
+          "q": "Which position is lost for the player to move?",
+          "choices": [
+            "$1,2,4$",
+            "$2,2,3$",
+            "$1,4,5$"
+          ],
+          "answer": 2,
+          "explain": "$1\\oplus4\\oplus5=0$. The others have the nim-sums $7$ and $3$.",
+          "hint": "Compute the three nim-sums."
+        },
+        {
+          "type": "numeric",
+          "q": "The heaps are $7$, $4$ and $1$. To which size must you reduce the heap of $7$ to win?",
+          "answer": 5,
+          "tol": 1e-06,
+          "explain": "$4\\oplus1=5$, and then the nim-sum is $5\\oplus4\\oplus1=0$.",
+          "hint": "The new size must be the nim-sum of the other two heaps."
+        }
+      ]
+    },
+    "cg-bouton": {
+      "title": "Bouton's theorem",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What must we show to prove that a set $E$ of positions is exactly the set of the lost ones?",
+          "choices": [
+            "No move leads from $E$ to $E$, and from outside $E$ some move leads into $E$.",
+            "Every move from outside $E$ leads into $E$.",
+            "$E$ contains the end position."
+          ],
+          "answer": 0,
+          "explain": "The end position is then in $E$ automatically, because no move leads from it into $E$.",
+          "hint": "Compare with the definition of lost and won."
+        },
+        {
+          "type": "mcq",
+          "q": "Why can the heap with a $1$ in the leftmost odd column always be reduced as needed?",
+          "choices": [
+            "because the leftmost digit that changes goes from $1$ to $0$",
+            "because it is the largest heap",
+            "because all its digits are $1$"
+          ],
+          "answer": 0,
+          "explain": "Then the new number is smaller, whatever the digits further right are.",
+          "hint": "How does one compare two binary numbers?"
+        },
+        {
+          "type": "numeric",
+          "q": "The heaps are $3,5,7$. How many different winning first moves are there?",
+          "answer": 3,
+          "tol": 1e-06,
+          "explain": "The nim-sum is $1$. All three heaps have a $1$ in the last column, so each can be reduced by one coin.",
+          "hint": "Which column is odd, and which heaps have a $1$ there?"
+        }
+      ]
+    },
+    "cg-values": {
+      "title": "Sprague–Grundy theorem",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "A position has options with the values $0,1,1,3,6$. What is its value?",
+          "answer": 2,
+          "tol": 1e-06,
+          "explain": "$2$ is the smallest number that does not occur.",
+          "hint": "Look for the smallest missing number."
+        },
+        {
+          "type": "mcq",
+          "q": "Three independent games have the values $2$, $5$ and $7$. Who wins the sum?",
+          "choices": [
+            "the player who begins",
+            "the player who does not begin",
+            "this depends on the games"
+          ],
+          "answer": 1,
+          "explain": "$2\\oplus5\\oplus7=0$. The values are all we need.",
+          "hint": "Compute the nim-sum."
+        },
+        {
+          "type": "mcq",
+          "q": "A position $G$ has the value $m$ and an option of value $k>m$. Why is this option of no use next to a heap of $m$ coins?",
+          "choices": [
+            "From there the other player can move to value $m$.",
+            "It is not a legal move.",
+            "The heap can be made larger."
+          ],
+          "answer": 0,
+          "explain": "The option has the value $k>m$, so it has itself an option of value $m$.",
+          "hint": "Which options must a position of value $k$ have?"
+        }
+      ]
+    },
+    "cg-kayles": {
+      "title": "Kayles and other splitting games",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "In Kayles $K(0),\\dots,K(3)$ are $0,1,2,3$. What is $K(4)$?",
+          "answer": 1,
+          "tol": 1e-06,
+          "explain": "One pin: $3\\oplus0=3$ and $2\\oplus1=3$. Two pins: $2\\oplus0=2$ and $1\\oplus1=0$. The smallest number that is missing in $0,2,3$ is $1$.",
+          "hint": "Which pairs of rows are left after one throw?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why does the first player win with every single row of pins?",
+          "choices": [
+            "The row has an odd or even number of pins.",
+            "The first player can take the middle and then copy every throw.",
+            "The values repeat with period $12$."
+          ],
+          "answer": 1,
+          "explain": "Two equal rows have the nim-sum $0$.",
+          "hint": "What is the value of two equal rows?"
+        },
+        {
+          "type": "mcq",
+          "q": "What is known about Grundy's game?",
+          "choices": [
+            "Its values have period $12$.",
+            "Its values are proved not to be periodic.",
+            "It is open whether its values become periodic."
+          ],
+          "answer": 2,
+          "explain": "Billions of values have been computed without finding a period, but this proves nothing.",
+          "hint": "What does a long computation prove?"
+        }
+      ]
+    },
+    "cg-partizan": {
+      "title": "Partizan games and their four outcomes",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "In a game Left wins if Left begins, and Right wins if Right begins. What do we write?",
+          "choices": [
+            "$G=0$",
+            "$G>0$",
+            "$G\\parallel0$"
+          ],
+          "answer": 2,
+          "explain": "The first player wins. $G$ is confused with $0$.",
+          "hint": "Who wins, the first or the second player?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which of the four outcomes are possible for an impartial game?",
+          "choices": [
+            "all four",
+            "only that Left wins or that Right wins",
+            "only that the first or that the second player wins"
+          ],
+          "answer": 2,
+          "explain": "Both have the same moves, so it cannot matter what the players are called.",
+          "hint": "Can Left be better off than Right?"
+        },
+        {
+          "type": "mcq",
+          "q": "In Domineering, what is a row of two squares lying side by side?",
+          "choices": [
+            "$\\{\\ \\mid0\\}$",
+            "$\\{0\\mid\\ \\}$",
+            "$\\{0\\mid0\\}$"
+          ],
+          "answer": 0,
+          "explain": "Only Right can place a domino, and nothing is left after that.",
+          "hint": "Who places horizontal dominoes?"
+        }
+      ]
+    },
+    "cg-equality": {
+      "title": "Equality of games",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "How do you check that $G=H$?",
+          "choices": [
+            "by showing that $G$ and $H$ have the same options",
+            "by showing that the same player wins $G$ and $H$",
+            "by showing that the second player wins $G-H$"
+          ],
+          "answer": 2,
+          "explain": "Different options can still give equal games. And the same winner is not enough: Left wins both $1$ and $2$.",
+          "hint": "What does it mean that $G-H=0$?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why does the second player win $G-G$?",
+          "choices": [
+            "$G$ is a number.",
+            "Each move can be copied in the other part.",
+            "The first player has no move."
+          ],
+          "answer": 1,
+          "explain": "After each copy the position is again of the form $H-H$.",
+          "hint": "What can one do in the other part?"
+        },
+        {
+          "type": "mcq",
+          "q": "Left is to move in $h+h-1$, where $h$ is a blue piece with a pink piece on top. Who wins?",
+          "choices": [
+            "Right",
+            "Left",
+            "this depends on the first move"
+          ],
+          "answer": 0,
+          "explain": "$h+h-1=0$, so the player who begins loses.",
+          "hint": "What is $h+h$?"
+        }
+      ]
+    },
+    "cg-numbers": {
+      "title": "Games that are numbers",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "What is the value of the stalk blue, blue, pink, blue, counted from the ground?",
+          "answer": 1.75,
+          "tol": 1e-06,
+          "explain": "$1+1-\\tfrac12+\\tfrac14=\\tfrac74$.",
+          "hint": "From which piece on is each worth half of the one before?"
+        },
+        {
+          "type": "numeric",
+          "q": "Which number is $\\{2\\mid7\\}$?",
+          "answer": 3,
+          "tol": 1e-06,
+          "explain": "It is the integer closest to $0$ between $2$ and $7$.",
+          "hint": "Not the middle, but the simplest number."
+        },
+        {
+          "type": "mcq",
+          "q": "Why is no finite stalk worth $\\tfrac13$?",
+          "choices": [
+            "$\\tfrac13$ is smaller than $\\tfrac12$.",
+            "Only numbers like $1,\\tfrac12,\\tfrac14,\\dots$ are added and subtracted.",
+            "A stalk with a pink piece is negative."
+          ],
+          "answer": 1,
+          "explain": "The denominator of such a sum is a power of $2$.",
+          "hint": "Which denominators are possible?"
+        }
+      ]
+    },
+    "cg-hot": {
+      "title": "Hot games and temperature",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "What is the temperature of the switch $\\{7\\mid1\\}$?",
+          "answer": 3,
+          "tol": 1e-06,
+          "explain": "$(7-1)/2=3$. The mean is $4$.",
+          "hint": "Half of the difference."
+        },
+        {
+          "type": "numeric",
+          "q": "Left begins in $\\{6\\mid0\\}+\\{4\\mid-4\\}+\\{3\\mid1\\}$, and both play well. What is the result?",
+          "answer": 7,
+          "tol": 1e-06,
+          "explain": "The temperatures are $3,4,1$. Left takes $4$, Right takes $0$ in the first, Left takes $3$ in the last.",
+          "hint": "Order the switches by temperature."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does nobody want to move in a number?",
+          "choices": [
+            "A number has no moves.",
+            "Every move makes the position worse for the player who moves.",
+            "The second player always wins a number."
+          ],
+          "answer": 1,
+          "explain": "Left can only go to smaller numbers and Right only to larger ones.",
+          "hint": "Compare a number with the best cuts of a stalk."
+        }
+      ]
+    }
+  }
+}
