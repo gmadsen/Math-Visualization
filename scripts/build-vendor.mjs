@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // ABOUTME: Copies the libraries pages load from the pinned packages in scripts/node_modules into vendor/: KaTeX (every
-// ABOUTME: page), JSXGraph, D3 and Observable Plot (pages with a figure module). Untracked build output; the site makes no CDN request.
+// ABOUTME: page), JSXGraph, D3, Observable Plot and Three.js (pages whose figures use them). Untracked build output; the site makes no CDN request.
 //
 // The exact pin in scripts/package.json is the one place each version lives:
 // the installed package must match it, so a stale node_modules fails here
@@ -12,6 +12,12 @@
 //   vendor/jsxgraph/  the ES-module build (figure modules import it,
 //                     js/figures/board.mjs) and its licence; its source-map
 //                     comment is dropped, since the map is not shipped
+//   vendor/three/     one minified ES module with the parts of Three.js our
+//                     figures use (THREE_PARTS; js/figures/stage.mjs imports
+//                     it), and its licence. Three.js publishes no minified
+//                     build: as published it is 2.1 MB in two files, so
+//                     esbuild packs it here. It packs this library only; no
+//                     code of ours goes through a bundler.
 //   vendor/d3/, vendor/plot/
 //                     D3 and Observable Plot, which reads it: the plain
 //                     (UMD) builds, imported by js/figures/chart.mjs
@@ -21,6 +27,7 @@
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buildSync } from 'esbuild';
 
 const scriptsDir = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(scriptsDir, '..');
@@ -65,6 +72,18 @@ const core = readFileSync(join(jsxgraph.dir, 'distrib', 'jsxgraphcore.mjs'), 'ut
 writeFileSync(join(jsxgraphOut, 'jsxgraphcore.mjs'), core);
 cpSync(join(jsxgraph.dir, 'LICENSE.MIT'), join(jsxgraphOut, 'LICENSE.MIT'));
 
+// What js/figures/ takes from Three.js. Add a name here before importing it there.
+const THREE_PARTS = ['AmbientLight', 'BufferGeometry', 'Color', 'DirectionalLight', 'DoubleSide', 'Float32BufferAttribute', 'Group', 'Line', 'LineBasicMaterial', 'LineSegments',
+  'Mesh', 'MeshBasicMaterial', 'MeshLambertMaterial', 'OrthographicCamera', 'Quaternion', 'Scene', 'SphereGeometry', 'Spherical', 'TubeGeometry', 'CatmullRomCurve3', 'Curve', 'Vector3', 'WebGLRenderer'];
+const three = pinnedPackage('three');
+pinnedPackage('esbuild');
+const threeOut = freshDir('three');
+buildSync({
+  stdin: { contents: `export { ${THREE_PARTS.join(', ')} } from 'three';\nexport { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';\n`, resolveDir: scriptsDir },
+  bundle: true, minify: true, format: 'esm', target: 'es2022', legalComments: 'inline', logLevel: 'warning', outfile: join(threeOut, 'three.mjs'),
+});
+cpSync(join(three.dir, 'LICENSE'), join(threeOut, 'LICENSE'));
+
 const d3 = pinnedPackage('d3'), plot = pinnedPackage('@observablehq/plot');
 for (const [{ dir }, rel, file] of [[d3, 'd3', 'd3.min.js'], [plot, 'plot', 'plot.umd.min.js']]) {
   const out = freshDir(rel);
@@ -73,4 +92,4 @@ for (const [{ dir }, rel, file] of [[d3, 'd3', 'd3.min.js'], [plot, 'plot', 'plo
 }
 
 console.log(`build-vendor: wrote vendor/katex/ (KaTeX ${katex.version}, ${readdirSync(join(katexOut, 'fonts')).length} font files)` +
-  `, vendor/jsxgraph/ (JSXGraph ${jsxgraph.version}), vendor/d3/ (D3 ${d3.version}) and vendor/plot/ (Observable Plot ${plot.version})`);
+  `, vendor/jsxgraph/ (JSXGraph ${jsxgraph.version}), vendor/d3/ (D3 ${d3.version}), vendor/plot/ (Observable Plot ${plot.version}) and vendor/three/ (Three.js ${three.version})`);

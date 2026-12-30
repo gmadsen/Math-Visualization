@@ -225,6 +225,24 @@ const PAGES = [
       { widget: 'w-tangent', keys: '#w-tangent-board [data-mark=v]', press: Array(9).fill('ArrowUp'), verify: figureSays('slope ∞') },
       { widget: 'w-tangent', keys: '#w-tangent-board [data-mark=v]', press: Array(27).fill('ArrowUp'), verify: figureSays('That is all', { themes: true }) },
       { widget: 'w-tangent', click: '#w-tangent-reset', verify: figureSays('found: 0') },
+      // Sphere: the cut moved by the keys and by a drag to N, where the shadow is a line; the camera leaves the readout alone.
+      { widget: 'w-sphere', keys: '#w-sphere-board [data-mark=B]', press: ['ArrowUp'], verify: stageShows('misses N', { names: ['A', 'B', 'C', 'N'] }) },
+      { widget: 'w-sphere', drag: '#w-sphere-board [data-mark=B]', to: '#w-sphere-board [data-mark=N]', verify: stageShows('goes through N. Its shadow is the line Rez=-0.7', { themes: true, names: ['A', 'N'] }) },
+      { widget: 'w-sphere', click: '#w-sphere-reset', verify: stageShows('centre 0.52 and radius 1.22') },
+      { widget: 'w-sphere', range: '#w-sphere-follow', verify: stageShows('The point C casts') },
+      { widget: 'w-sphere', keys: '#w-sphere-board [data-mark=A]', press: Array(21).fill('ArrowRight'), verify: stageShows('misses N') },
+      { widget: 'w-sphere', click: '#w-sphere-pole', verify: stageShows('goes through N') },
+      { widget: 'w-sphere', click: '#w-sphere-reset', verify: stageShows('centre 0.52 and radius 1.22') },
+      { widget: 'w-sphere', turn: '#w-sphere-stage canvas', verify: stageShows('centre 0.52 and radius 1.22') },
+      // 1/z: a wrong guess about the circle through 0, then the radius on either side of the change.
+      { widget: 'w-invert', select: '#w-invert-guess', value: 'beside', verify: figureSays('What is the image') },
+      { widget: 'w-invert', click: '#w-invert-check', verify: figureSays('the line Rew=0.5. Not what you said', { themes: true }) },
+      { widget: 'w-invert', keys: '#w-invert-board [data-mark=r]', press: ['ArrowRight', 'ArrowRight'], verify: figureSays('0 is inside the circle, 0.1') },
+      { widget: 'w-invert', keys: '#w-invert-board [data-mark=r]', press: Array(4).fill('ArrowLeft'), verify: figureSays('0 is outside the circle, 0.1') },
+      { widget: 'w-invert', drag: '#w-invert-board [data-mark=c]', to: '#w-invert-board [data-mark=o]', verify: figureSays('0 is inside the circle, 0.9 from') },
+      { widget: 'w-invert', click: '#w-invert-reset', verify: figureSays('What is the image') },
+      { widget: 'w-invert', select: '#w-invert-guess', value: 'line', verify: figureSays('What is the image') },
+      { widget: 'w-invert', click: '#w-invert-check', verify: figureSays('As you said') },
       { widget: 'w-rigid', drag: '#w-rigid-board [aria-label^="G ="]', by: [60, -60], verify: rigidState({ shown: false, says: 'your guess' }) },
       { widget: 'w-rigid', click: '#w-rigid-check', verify: rigidState({ shown: true, says: 'Not equal' }) },
       { widget: 'w-rigid', drag: '#w-rigid-board [aria-label^="G ="]', to: '#w-rigid-board [data-mark=D2]', verify: rigidState({ shown: true, says: 'Equal: ' }) },
@@ -291,7 +309,7 @@ const PAGES = [
       { widget: 'w-weight', click: '#w-weight-reset', verify: figureSays('is your guess', { there: false }) },
     ],
     quiz: 'mobius-three-point-rigidity',
-    outcomes: ['prediction w-lines wrong', 'prediction w-order correct', 'goal w-tangent#1 met', 'prediction w-rigid wrong', 'prediction w-rigid correct', 'prediction w-orbit wrong', 'prediction w-orbit correct', 'prediction w-period wrong', 'prediction w-period correct', 'prediction w-torus wrong', 'prediction w-torus correct', 'goal w-modular#1 met', 'prediction w-weight wrong'],
+    outcomes: ['prediction w-lines wrong', 'prediction w-order correct', 'goal w-tangent#1 met', 'goal w-sphere#1 met', 'prediction w-invert wrong', 'prediction w-invert correct', 'prediction w-rigid wrong', 'prediction w-rigid correct', 'prediction w-orbit wrong', 'prediction w-orbit correct', 'prediction w-period wrong', 'prediction w-period correct', 'prediction w-torus wrong', 'prediction w-torus correct', 'goal w-modular#1 met', 'prediction w-weight wrong'],
   },
   {
     // Combinatorics & graph theory. graph-edit-2d engine (click empty space
@@ -706,6 +724,26 @@ function figureSays(says, { themes, ...marks } = {}) {
       const problems = await boardLabelProblems(w);
       assert(!problems.length, `labels (${theme}): ${problems.join('; ')}`);
     }
+  };
+}
+// A figure with a picture in space beside its flat view: the readout, the names over the canvas inside it, and something drawn.
+// Where the browser has no WebGL the flat view stands alone, which is what the figure promises.
+function stageShows(says, { themes, names = [] } = {}) {
+  return async (w) => {
+    await figureSays(says, { themes })(w);
+    if ((await w.getAttribute('data-stage')) === 'none') { assert(!(await w.locator('.mv-stage').isVisible()), 'the empty stage is shown'); return; }
+    const got = await w.locator('.mv-stage').evaluate((el) => {
+      const canvas = el.querySelector('canvas'), box = el.getBoundingClientRect(), probe = document.createElement('canvas');
+      probe.width = 80; probe.height = 64;
+      const ctx = probe.getContext('2d');
+      ctx.drawImage(canvas, 0, 0, 80, 64);
+      const drawn = ctx.getImageData(0, 0, 80, 64).data.filter((v, i) => i % 4 === 3 && v > 0).length;
+      const inside = [...el.querySelectorAll('.mv-point')].map((n) => { const r = n.getBoundingClientRect(); return { text: n.textContent, ok: r.left >= box.left - 1 && r.right <= box.right + 1 && r.top >= box.top - 1 && r.bottom <= box.bottom + 1 }; });
+      return { drawn, inside };
+    });
+    assert(got.drawn > 200, `the picture in space is empty (${got.drawn} of 5120 samples drawn)`);
+    for (const n of names) assert(got.inside.some((x) => x.text === n), `no name ${n} in the picture in space (${got.inside.map((x) => x.text)})`);
+    assert(got.inside.every((x) => x.ok), `names leave the picture in space: ${got.inside.filter((x) => !x.ok).map((x) => x.text)}`);
   };
 }
 // w-lines: what the "Guess ∞" button offers, whether G has a dot, and what the field of b shows.
@@ -1750,6 +1788,15 @@ async function interact(page, step) {
     assert(!optLeaks, `${label}: katex-select option shows raw TeX: ${await opt.textContent()}`);
     await opt.click();
     what = 'katex-select option';
+  } else if (step.turn) {
+    // Turns a picture in space: a sideways drag. Without WebGL there is nothing to turn.
+    if ((await widget.getAttribute('data-stage')) === 'none') { if (step.verify) await step.verify(widget); return; }
+    const p = await boxPoint(widget.locator(step.turn), [0.3, 0.5]);
+    await page.mouse.move(p.x, p.y);
+    await page.mouse.down();
+    await page.mouse.move(p.x + 70, p.y + 12, { steps: 5 });
+    await page.mouse.up();
+    what = `turn ${step.turn}`;
   } else if (step.select) {
     await widget.locator(step.select).first().selectOption(step.value);
     what = `select ${step.select} = ${step.value}`;

@@ -16,15 +16,16 @@ const pub = join(appDir, 'public');
 // Build outputs of the repo's own pipeline that the pages load: each topic's
 // part of the concept graph (scripts/build-concepts-bundle.mjs), its quiz bank
 // (scripts/build-quizzes-bundle.mjs) and changelog rows, and the libraries
-// figure modules (js/figures/) import: JSXGraph, D3 and Observable Plot
-// (scripts/build-vendor.mjs copies them from the pins in scripts/package.json,
+// figure modules (js/figures/) import: JSXGraph, D3, Observable Plot and Three.js
+// (scripts/build-vendor.mjs puts them there from the pins in scripts/package.json,
 // the one place their versions live).
 const topics = readdirSync(join(repoRoot, 'content')).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5));
 const changelogs = topics.map((t) => `changelogs/${t}.js`);
 const quizzes = topics.map((t) => `quizzes/${t}.js`);
 const concepts = topics.map((t) => `concepts/pages/${t}.js`);
 const generated = [...concepts, ...quizzes, ...changelogs, 'vendor/jsxgraph/jsxgraphcore.mjs', 'vendor/jsxgraph/LICENSE.MIT',
-  'vendor/d3/d3.min.js', 'vendor/d3/LICENSE', 'vendor/plot/plot.umd.min.js', 'vendor/plot/LICENSE'];
+  'vendor/d3/d3.min.js', 'vendor/d3/LICENSE', 'vendor/plot/plot.umd.min.js', 'vendor/plot/LICENSE',
+  'vendor/three/three.mjs', 'vendor/three/LICENSE'];
 const missing = generated.filter((f) => !existsSync(join(repoRoot, f)));
 if (missing.length) {
   console.error(`sync-legacy-assets: missing ${missing.slice(0, 5).join(', ')}${missing.length > 5 ? ` and ${missing.length - 5} more` : ''} — run \`node scripts/rebuild.mjs --build-outputs\` at the repo root first.`);
