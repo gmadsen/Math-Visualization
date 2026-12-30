@@ -136,7 +136,7 @@ export function readoutTeX(mode, s) {
     return `Sequents: $${size(s.tree)}$. ${!open.length ? 'Every branch is closed: this is a proof.' : bad ? `Nothing is left to press in ${seq(bad)}. With ${falsified(bad)}, the claim is false.` : `Open branches: $${open.length}$.`}`;
   }
   if (mode === 'copies') { const c = cuts(s.apart).length; return `Cuts left: $${c}$. Removed so far: $${s.presses}$. Single steps written down: $${steps(s.apart)}$.`; }
-  return s.necks.length ? `Heads cut: $${s.presses}$. Ordinal now: $${tex(ordinal(s.necks))}$. The next cut makes ${s.presses ? `$${s.presses + 1}$ copies` : '$1$ copy'}.` : `Heads cut: $${s.presses}$. The hydra is dead, and its ordinal is $0$.`;
+  return s.necks.length ? `Heads cut: $${s.presses}$. Ordinal now: $${tex(ordinal(s.necks))}$. ${s.necks.some(Boolean) ? `A cut on a neck now brings ${s.presses ? `$${s.presses + 1}$ copies` : '$1$ copy'}.` : 'No head is on a neck, so nothing grows back.'}` : `Heads cut: $${s.presses}$. The hydra is dead, and its ordinal is $0$.`;
 }
 /** What a button is, for a screen reader. @param {Mode} mode @param {State} s @param {number} k */
 export function describe(mode, s, k) {
@@ -278,14 +278,14 @@ export function draw(mode, s, focus = null) {
     };
     put(s.tree, W / 2, H - 14);
   } else if (mode === 'copies') {
-    const U = 27, X = 44, top = 24, R = 32, lemma = new Set(cuts(s.apart).map((i) => 2 * i));
+    const U = 27, X = 24, top = 24, R = 32, lemma = new Set(cuts(s.apart).map((i) => 2 * i));
     for (let i = 1; i < 16; i++) {
       const d = Math.floor(Math.log2(i)), w = U * LENGTH(i), x = X + w * (i - (1 << d)), y = top + R * (4 - d);
       if (written(s.apart, i)) {
         const shapes = rect(x + 1, y, w - 2, R - 5, lemma.has(i) ? wash('yellow') : wash('blue'), lemma.has(i) ? 'var(--yellow)' : 'var(--blue)') + text(x + w / 2, y + 18, `+${LENGTH(i)}`, MID);
         if (lemma.has(i)) cell(i, shapes, [x + 1, y, w - 2, R - 5]); else out.push(shapes);
         if (i > 7) for (const j of [0, 1]) out.push(rect(x + U * j + 1, y - R, U - 2, R - 5, 'var(--panel)', 'var(--mute)'), text(x + U * (j + 0.5), y - R + 18, '+1', MID, 13));
-      } else if (written(s.apart, i >> 1)) out.push(rect(x + 1, y, w - 2, R - 5, 'none', 'var(--yellow)', ' stroke-dasharray="4 4"'), text(x + w / 2, y + 18, w > 100 ? 'the same lemma' : 'same', MID + SOFT, w > 60 ? 14 : 13));
+      } else if (written(s.apart, i >> 1)) out.push(rect(x + 1, y, w - 2, R - 5, 'none', 'var(--yellow)', ' stroke-dasharray="4 4"'), text(x + w / 2, y + 18, w > 150 ? 'the same lemma' : 'same', MID + SOFT, w > 60 ? 14 : 13));
     }
     for (const x of [0, 4, 8, 12, 16]) out.push(text(X + U * x, H - 4, String(x), MID + SOFT, 13));
   } else {
