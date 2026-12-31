@@ -5,51 +5,58 @@
       "title": "The graduate landscape",
       "questions": [
         {
-          "type": "matching",
-          "q": "Match each graduate-CA result to the question it answers.",
-          "left": [
-            "Picard's theorems",
-            "Weierstrass factorization",
-            "Phragmén-Lindelöf",
-            "Hardy spaces"
-          ],
-          "right": [
-            "How many values can a non-constant entire / essential-singularity map omit?",
-            "Can I build an entire function with prescribed zeros?",
-            "Does maximum modulus survive on an unbounded sector?",
-            "Does a holomorphic function on the disk have boundary values?"
-          ],
-          "answer": [
-            0,
-            1,
-            2,
-            3
-          ],
-          "explain": "These are the four threads of the topic: value distribution, construction, growth control, and boundary behavior."
+          "type": "numeric",
+          "q": "$f(z)=z^5$. What is the slope of $\\log M(r)$ against $\\log r$?",
+          "answer": 5,
+          "tol": 0.001,
+          "explain": "$M(r)=r^5$, so $\\log M(r)=5\\log r$."
         },
         {
           "type": "mcq",
-          "q": "Which classical result is little Picard a sharpening of?",
+          "q": "$f$ is entire and $M(r)\\le10r^2$ for all large $r$. What is $f$?",
           "choices": [
-            "Cauchy's integral theorem",
-            "Liouville's theorem",
-            "The residue theorem",
-            "Schwarz reflection"
+            "A constant, always",
+            "$10z^2$, always",
+            "A polynomial of degree at most $2$",
+            "It can be $e^z$"
           ],
-          "answer": 1,
-          "explain": "Liouville says a bounded entire function is constant — i.e. a non-constant entire function must be unbounded. Little Picard pushes this much further: a non-constant entire function omits at most one value from $\\mathbb{C}$."
+          "answer": 2,
+          "explain": "All coefficients $a_n$ with $n\\gt2$ are $0$."
         },
         {
           "type": "mcq",
-          "q": "Which pairing correctly describes the Weierstrass / Mittag-Leffler duality?",
+          "q": "What is the order of $e^{z^3}$?",
           "choices": [
-            "Weierstrass prescribes poles; Mittag-Leffler prescribes zeros",
-            "Weierstrass prescribes zeros; Mittag-Leffler prescribes principal parts at poles",
-            "Both prescribe zeros — they differ only in growth rate",
-            "Mittag-Leffler is a special case of Weierstrass"
+            "$3$",
+            "$1$",
+            "$\\frac13$",
+            "It is infinite"
           ],
-          "answer": 1,
-          "explain": "Weierstrass realizes any prescribed zero set as an entire function via convergent products of elementary factors. Mittag-Leffler is the dual: prescribe a discrete set of poles and principal parts, get a meromorphic function realizing them via a convergent series of partial fractions."
+          "answer": 0,
+          "explain": "$M(r)=e^{r^3}$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$f$ is entire and $M(r)\\le C\\sqrt r$ for all large $r$. What follows?",
+          "choices": [
+            "$f$ has order $\\frac12$",
+            "$f$ is a polynomial of degree $1$",
+            "$f(z)=C\\sqrt z$",
+            "$f$ is constant"
+          ],
+          "answer": 3,
+          "explain": "The degree is at most $\\frac12$, so it is $0$.",
+          "hint": "Use the theorem of Liouville with growth, with $d=\\frac12$."
+        },
+        {
+          "type": "numeric",
+          "q": "What is the order of $\\cos\\sqrt[4]{z}+\\cosh\\sqrt[4]{z}$, which is an entire function?",
+          "answer": 0.25,
+          "tol": 0.001,
+          "explain": "Its series contains only whole powers of $z$. $M(r)$ is about $\\frac12e^{r^{1/4}}$.",
+          "hint": "How large is $\\cosh\\sqrt[4]r$?"
         }
       ]
     },
@@ -58,41 +65,67 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Which entire function $f:\\mathbb{C}\\to\\mathbb{C}$ shows that little Picard's bound 'at most one omitted value' is sharp?",
+          "q": "Which value does $5+e^z$ leave out?",
           "choices": [
-            "$f(z) = z^2$",
-            "$f(z) = e^z$",
-            "$f(z) = \\sin z$",
-            "$f(z) = z + 1$"
+            "$0$",
+            "$5$",
+            "None",
+            "$-5$"
           ],
           "answer": 1,
-          "explain": "$e^z$ is non-constant entire and never equals $0$ — so it omits exactly one value, showing little Picard's bound cannot be improved. Polynomials $z^2$ and $z+1$ are surjective onto $\\mathbb{C}$ (omit nothing), and $\\sin z$ is also surjective."
+          "explain": "$5+e^z=5$ would mean $e^z=0$."
         },
         {
           "type": "mcq",
-          "q": "True or false: a non-constant entire function $f$ omitting two distinct values $a\\ne b$ can exist if its growth is sub-polynomial.",
+          "q": "$f$ is entire, and $f(z)$ is never $2$ and never $3$. What is $f$?",
           "choices": [
-            "True — growth controls value distribution",
-            "False — little Picard is unconditional"
+            "A polynomial of degree $1$",
+            "Constant",
+            "$2+e^z$",
+            "Not bounded"
           ],
           "answer": 1,
-          "explain": "Little Picard makes no growth hypothesis. Any non-constant entire function — bounded, polynomial-growth, or transcendental — omits at most one value of $\\mathbb{C}$."
+          "explain": "Two values are left out."
         },
         {
-          "type": "multi-select",
-          "q": "Select the entire functions that omit a value in $\\mathbb{C}$.",
+          "type": "mcq",
+          "q": "Why is it not possible that an entire function which is not constant leaves out a whole disk around $a$?",
           "choices": [
-            "$f(z) = e^z$",
-            "$f(z) = z^3 + 7$",
-            "$f(z) = \\cos z$",
-            "$f(z) = e^{e^z}$",
-            "$f(z) = \\sin z + e^z$"
+            "Its derivative is $0$ at $a$",
+            "It has a pole",
+            "Its image is bounded",
+            "$\\frac1{f-a}$ is bounded and entire, so it is constant"
           ],
-          "answer": [
-            0,
-            3
+          "answer": 3,
+          "explain": "This is a direct use of Liouville's theorem."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$f(z)=z+e^{2\\pi iz}$ satisfies $f(z+1)=f(z)+1$. How many values does $f$ leave out?",
+          "choices": [
+            "None",
+            "Two",
+            "One",
+            "Infinitely many"
           ],
-          "explain": "$e^z$ omits $0$. $e^{e^z}$ also omits $0$ (the outer exponential avoids $0$). The polynomial $z^3+7$ is surjective by FTA. $\\cos z$ is surjective on $\\mathbb{C}$. $\\sin z + e^z$ is non-constant entire and by little Picard omits at most one value, but in fact it is surjective — a direct asymptotic argument shows it takes every value."
+          "answer": 0,
+          "explain": "If $f$ never takes $a$, then it never takes $a+1$ either, because $f(z)=a+1$ means $f(z-1)=a$. Two values are too many.",
+          "hint": "Suppose that $f$ leaves out $a$. What about $a+1$?"
+        },
+        {
+          "type": "mcq",
+          "q": "$f$ and $g$ are entire with $e^f+e^g=1$. What follows?",
+          "choices": [
+            "$f=g$",
+            "$f=-g$",
+            "$f$ and $g$ are constant",
+            "Such $f$ and $g$ do not exist"
+          ],
+          "answer": 2,
+          "explain": "$e^f$ is never $0$, and it is never $1$ because $e^g\\ne0$. So $e^f$ is constant. Then $f$ is constant, and $g$ too.",
+          "hint": "Which values does $e^f$ leave out?"
         }
       ]
     },
@@ -101,39 +134,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Near the essential singularity at $z=0$ of $f(z) = e^{1/z}$, which set of values does $f$ take infinitely often in every punctured neighborhood?",
+          "q": "How many solutions has $e^{1/z}=5$ in the disk $|z|\\lt0.001$?",
           "choices": [
-            "$\\mathbb{C}$",
-            "$\\mathbb{C}\\setminus\\{0\\}$",
-            "$\\{|w|=1\\}$",
-            "$\\mathbb{R}$ only"
+            "None",
+            "One",
+            "Infinitely many",
+            "$1000$"
           ],
-          "answer": 1,
-          "explain": "$e^{1/z}$ never equals $0$, so $0$ is the one allowed exceptional value. By great Picard, every other complex value is attained infinitely often in any punctured neighborhood of $0$."
+          "answer": 2,
+          "explain": "The points $\\frac1{\\log5+2\\pi ik}$ tend to $0$."
         },
         {
           "type": "mcq",
-          "q": "Great Picard sharpens which classical theorem?",
+          "q": "Which value does $e^{1/z}$ leave out near $0$?",
           "choices": [
-            "Casorati-Weierstrass",
-            "Liouville",
-            "The residue theorem",
-            "The argument principle"
+            "$0$",
+            "$1$",
+            "$\\frac1e$",
+            "None"
           ],
           "answer": 0,
-          "explain": "Casorati-Weierstrass says the image of any punctured neighborhood of an essential singularity is dense in $\\mathbb{C}$. Great Picard sharpens 'dense' to 'every value, infinitely often, with at most one exception'."
+          "explain": "$e^u$ is never $0$."
+        },
+        {
+          "type": "numeric",
+          "q": "What is the absolute value of the largest solution of $e^{1/z}=1$, up to two digits after the point?",
+          "answer": 0.16,
+          "tol": 0.0051,
+          "explain": "$z=\\frac1{2\\pi ik}$ is largest for $k=\\pm1$: $\\frac1{2\\pi}\\approx0.159$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$f$ is entire and not a polynomial. How often does it take the value $7$?",
+          "choices": [
+            "At least once, but only finitely often",
+            "Exactly once",
+            "Never",
+            "Infinitely often, or $7$ is the one possible exception"
+          ],
+          "answer": 3,
+          "explain": "Apply the great theorem to $f(\\frac1z)$. The exceptional value may be taken finitely often or never.",
+          "hint": "Look at $f(\\frac1z)$ near $0$."
         },
         {
           "type": "mcq",
-          "q": "Suppose $f$ has an essential singularity at $z_0$ and omits two distinct values $a\\ne b$ in some punctured neighborhood of $z_0$. What does great Picard force?",
+          "q": "Does $\\sin z$ take each value infinitely often?",
           "choices": [
-            "$f$ has a pole at $z_0$",
-            "This situation is impossible — great Picard forbids it",
-            "$f$ is bounded near $z_0$",
-            "$f$ is constant"
+            "No, never the value $2$",
+            "Yes, and there is no exception",
+            "No, not the value $0$",
+            "Yes, except for the value $1$"
           ],
           "answer": 1,
-          "explain": "Great Picard says at most one value can be omitted near an essential singularity. Omitting two contradicts the hypothesis that the singularity is essential — so either the assumption was wrong (it's actually a pole or removable) or such an $f$ does not exist."
+          "explain": "$\\sin$ is periodic. So a value that is taken once is taken infinitely often. If $a$ were left out, then $-a$ too because $\\sin$ is odd. This excludes all $a\\ne0$, and $\\sin0=0$.",
+          "hint": "Use the period, and use that $\\sin$ is odd."
         }
       ]
     },
@@ -142,34 +198,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "What is the role of the elementary factor $E_p(z) = (1-z)\\exp(z + z^2/2 + \\cdots + z^p/p)$ in Weierstrass's product?",
+          "q": "Why does the factor $e^{z/n}$ not change the zeros of the product?",
           "choices": [
-            "It produces a removable singularity at $z=1$",
-            "It vanishes at $z=1$ and the exponential correction makes the infinite product converge",
-            "It is the residue of $f$ at $z=1$",
-            "It encodes the principal part of $f$"
+            "It is $1$",
+            "It is never $0$",
+            "It is real",
+            "It is small"
           ],
           "answer": 1,
-          "explain": "$E_p$ has a simple zero at $z=1$ (from the $(1-z)$ factor) and the exponential $\\exp(\\sum_{k=1}^p z^k/k)$ is precisely the truncated Taylor series of $-\\log(1-z)$ — chosen so that $\\log E_p(z) = O(z^{p+1})$ near $0$, which is the rate of decay needed for the product $\\prod E_{p_n}(z/a_n)$ to converge."
+          "explain": "So we may use it to improve the convergence."
         },
         {
           "type": "mcq",
-          "q": "Which famous identity is a Weierstrass-style infinite product expressing $\\sin(\\pi z)$?",
+          "q": "Two entire functions have the same zeros with the same orders. How do they differ?",
           "choices": [
-            "$\\sin(\\pi z) = \\pi z \\prod_{n=1}^\\infty (1 - z/n)$",
-            "$\\sin(\\pi z) = \\pi z \\prod_{n=1}^\\infty (1 - z^2/n^2)$",
-            "$\\sin(\\pi z) = \\prod_{n=1}^\\infty (z - n)$",
-            "$\\sin(\\pi z) = \\pi z \\sum_{n=1}^\\infty (-1)^n z^{2n}/(2n+1)!$"
+            "By adding a constant",
+            "By a constant factor, always",
+            "They are equal",
+            "By a factor $e^{g}$ with an entire $g$"
           ],
-          "answer": 1,
-          "explain": "The zeros of $\\sin(\\pi z)$ are exactly $\\mathbb{Z}$. Pairing $\\pm n$ gives the convergent product $\\sin(\\pi z) = \\pi z \\prod_{n\\ge 1}(1 - z^2/n^2)$. The first option is divergent without the exponential correction; the third has factors that don't go to $1$."
+          "answer": 3,
+          "explain": "The quotient has no zeros and no poles, and it has a logarithm."
         },
         {
           "type": "numeric",
-          "q": "Plugging $z = 1/2$ into $\\sin(\\pi z) = \\pi z \\prod_{n=1}^\\infty(1 - z^2/n^2)$ and rearranging gives $\\prod_{n=1}^\\infty (1 - 1/(4n^2)) = 2/\\pi$. Numerically, what is $2/\\pi$ to three decimals?",
+          "q": "What is $\\prod_{n=1}^{99}\\left(1+\\frac1n\\right)$?",
+          "answer": 100,
+          "tol": 0.001,
+          "explain": "$\\frac21\\cdot\\frac32\\cdots\\frac{100}{99}=100$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Put $z=\\frac12$ into the product for $\\sin\\pi z$. What is $\\prod_{n\\ge1}\\left(1-\\frac1{4n^2}\\right)$, up to three digits after the point?",
           "answer": 0.637,
-          "tol": 0.005,
-          "explain": "$\\sin(\\pi/2) = 1$, so $1 = (\\pi/2) \\prod_{n\\ge 1}(1 - 1/(4n^2))$, giving the Wallis-type product $\\prod_{n\\ge 1}(1-1/(4n^2)) = 2/\\pi \\approx 0.6366$."
+          "tol": 0.001,
+          "explain": "$1=\\frac\\pi2\\prod\\left(1-\\frac1{4n^2}\\right)$, so the product is $\\frac2\\pi$. This is the formula of John Wallis.",
+          "hint": "$\\sin\\frac\\pi2=1$."
+        },
+        {
+          "type": "mcq",
+          "q": "An entire function of order $\\frac12$ has infinitely many zeros $a_n$ and $f(0)=1$. What does the theorem of Hadamard give?",
+          "choices": [
+            "$f=\\prod\\left(1-\\frac z{a_n}\\right)$",
+            "$f=e^{g}$ with a polynomial $g$",
+            "$f=\\prod\\left(1-\\frac z{a_n}\\right)e^{z/a_n}$",
+            "$f$ is a polynomial"
+          ],
+          "answer": 0,
+          "explain": "$p\\le\\frac12$ and $\\deg g\\le\\frac12$, so both are $0$. An example is $\\cos\\sqrt z$.",
+          "hint": "$p$ and the degree of $g$ are whole numbers."
         }
       ]
     },
@@ -178,39 +257,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Mittag-Leffler's theorem prescribes which data to realize as a meromorphic function?",
+          "q": "What is the principal part of $\\frac{1}{z(z-1)}$ at $1$?",
           "choices": [
-            "A discrete set of zeros, with multiplicities",
-            "A discrete pole set together with each principal part",
-            "A continuous boundary value",
-            "A residue at infinity"
+            "$-\\frac1{z-1}$",
+            "$\\frac1{z}$",
+            "$\\frac1{z-1}$",
+            "$\\frac1{(z-1)^2}$"
           ],
-          "answer": 1,
-          "explain": "Mittag-Leffler is dual to Weierstrass: prescribe a discrete pole set $\\{a_n\\}$ together with the principal part $P_n(1/(z-a_n))$ at each, and there is a meromorphic function realizing them, given by a convergent series of partial fractions plus an entire correction."
+          "answer": 2,
+          "explain": "$\\frac1{z(z-1)}=\\frac1{z-1}-\\frac1z$, and $-\\frac1z$ is holomorphic at $1$."
         },
         {
           "type": "mcq",
-          "q": "The classical partial-fraction expansion $\\pi\\cot\\pi z = \\frac{1}{z} + \\sum_{n\\ne 0}\\bigl(\\frac{1}{z-n}+\\frac{1}{n}\\bigr)$ realizes which prescribed data?",
+          "q": "Two functions have the same poles and the same principal parts. What is their difference?",
           "choices": [
-            "Simple poles at $\\mathbb{Z}$, each with residue $1$",
-            "Double poles at $\\mathbb{Z}$",
-            "Zeros at $\\mathbb{Z}$ with the cotangent factor",
-            "An essential singularity at infinity"
+            "$0$, always",
+            "A constant, always",
+            "An entire function",
+            "A polynomial, always"
+          ],
+          "answer": 2,
+          "explain": "The principal parts cancel, and no pole is left."
+        },
+        {
+          "type": "mcq",
+          "q": "Why do we subtract the polynomials $p_n$?",
+          "choices": [
+            "To make the sum converge",
+            "To make the function odd",
+            "To make the function periodic",
+            "To remove the poles"
           ],
           "answer": 0,
-          "explain": "$\\pi\\cot\\pi z$ has simple poles at every integer with residue $1$. The series gives those principal parts; the constant terms $1/n$ are subtracted in pairs $\\pm n$ to make the series converge."
+          "explain": "They have no poles, so they do not change the principal parts."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Put $z=\\frac12$ into $\\sum_n\\frac1{(z-n)^2}=\\frac{\\pi^2}{\\sin^2\\pi z}$. What is $1+\\frac19+\\frac1{25}+\\frac1{49}+\\cdots$, up to two digits after the point?",
+          "answer": 1.23,
+          "tol": 0.006,
+          "explain": "$\\sum_n\\frac4{(1-2n)^2}=\\pi^2$, and each odd square occurs twice. So the sum is $\\frac{\\pi^2}8\\approx1.234$.",
+          "hint": "$\\left(\\frac12-n\\right)^2=\\frac{(1-2n)^2}4$."
         },
         {
           "type": "mcq",
-          "q": "Why are the convergence-correction constants (the '$+1/n$' terms in the cotangent expansion) needed?",
+          "q": "$f$ has simple zeros at $a_1,a_2,\\dots$ and no other zeros. What are the principal parts of $\\frac{f'}f$?",
           "choices": [
-            "To make each partial sum holomorphic",
-            "To make the series of principal parts converge — without them, $\\sum 1/(z-n)$ diverges",
-            "To kill the residue at $z=0$",
-            "To force the function to vanish at infinity"
+            "$\\frac{f'(a_n)}{z-a_n}$",
+            "$\\frac{a_n}{z-a_n}$",
+            "$\\frac1{(z-a_n)^2}$",
+            "$\\frac1{z-a_n}$"
           ],
-          "answer": 1,
-          "explain": "Each principal part $1/(z-n)$ alone gives a series $\\sum 1/(z-n)$ that diverges (it behaves like the harmonic series for $z$ fixed). Subtracting $1/n$ produces $1/(z-n) + 1/n = z/(n(z-n))$, which decays like $1/n^2$ — convergent. The corrections are entire, so they don't change the principal parts."
+          "answer": 3,
+          "explain": "Near $a_n$ we have $f=(z-a_n)h$ with $h(a_n)\\ne0$, and $\\frac{f'}f=\\frac1{z-a_n}+\\frac{h'}h$.",
+          "hint": "Write $f=(z-a_n)h$ and compute."
         }
       ]
     },
@@ -218,40 +320,63 @@
       "title": "Phragmén-Lindelöf principle",
       "questions": [
         {
-          "type": "mcq",
-          "q": "On the right half-plane $\\{\\operatorname{Re} z > 0\\}$, suppose $f$ is holomorphic, bounded by $M$ on the imaginary axis, and satisfies $|f(z)|\\le e^{|z|^\\beta}$ for some $\\beta < 1$. What does Phragmén-Lindelöf conclude?",
-          "choices": [
-            "$|f|\\le M$ throughout the half-plane",
-            "$f$ is identically zero",
-            "$f$ has a pole at infinity",
-            "Nothing — the half-plane is unbounded so max modulus fails"
-          ],
-          "answer": 0,
-          "explain": "The right half-plane is the sector of opening $\\pi$, i.e. $\\alpha = 1$. The hypothesis $\\beta < 1 = \\alpha$ is exactly what Phragmén-Lindelöf needs to extend max-modulus across the unbounded boundary at infinity, giving $|f|\\le M$ throughout."
+          "type": "numeric",
+          "q": "A sector has the opening $45^\\circ$. For which exponent $a=\\frac\\pi\\beta$ is $\\exp(z^a)$ bounded on the edges, but not inside?",
+          "answer": 4,
+          "tol": 0.001,
+          "explain": "$\\beta=\\frac\\pi4$, so $\\frac\\pi\\beta=4$."
         },
         {
           "type": "mcq",
-          "q": "Why does the example $f(z) = e^z$ on the right half-plane not contradict Phragmén-Lindelöf?",
+          "q": "$f$ is bounded by $1$ on the imaginary axis, and $|f(z)|\\le Ce^{\\sqrt{|z|}}$ in the right half-plane. What follows?",
           "choices": [
-            "$|e^z|$ is bounded by $1$ on the imaginary axis but grows like $e^{\\operatorname{Re} z}$ — its growth rate $\\beta = 1$ matches $\\alpha$ exactly, so the strict inequality $\\beta<\\alpha$ fails",
-            "$e^z$ is not entire",
-            "$e^z$ has a pole at infinity, which is excluded",
-            "Phragmén-Lindelöf does not apply to entire functions"
+            "$f$ is constant",
+            "$|f|\\le1$ in the right half-plane",
+            "Nothing",
+            "$f$ has a zero"
           ],
-          "answer": 0,
-          "explain": "$|e^z| = e^{\\operatorname{Re} z}$ grows exactly like $e^{|z|^1}$ in the right half-plane — it sits at the critical exponent $\\beta = \\alpha = 1$. Phragmén-Lindelöf needs strict $\\beta < \\alpha$; the boundary case is exactly where the principle is sharp and $e^z$ is the standard witness."
+          "answer": 1,
+          "explain": "$\\frac12\\lt1=\\frac\\pi\\beta$ for the half-plane."
         },
         {
           "type": "mcq",
-          "q": "Conceptually, what is the 'extra' the growth condition buys you over plain max-modulus?",
+          "q": "Why does the maximum principle alone not work in a sector?",
           "choices": [
-            "It controls $f$ on the missing arc at infinity, closing the unbounded boundary",
-            "It guarantees $f$ has no zeros",
-            "It forces $f$ to be a polynomial",
-            "It replaces holomorphy with harmonicity"
+            "The sector has a corner",
+            "The sector is not bounded",
+            "The function is not continuous",
+            "The function has poles"
+          ],
+          "answer": 1,
+          "explain": "The function can become large far away, where there is no edge."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$f$ is entire of order smaller than $\\frac12$, and bounded on the negative real axis. What follows?",
+          "choices": [
+            "Nothing",
+            "$f$ has order $0$, but need not be constant",
+            "$f$ is a polynomial of degree $1$",
+            "$f$ is constant"
+          ],
+          "answer": 3,
+          "explain": "The plane without the negative axis is a sector with the opening $2\\pi$, and $\\frac\\pi{2\\pi}=\\frac12$. So $f$ is bounded, and Liouville applies. The function $\\cos\\sqrt{-z}$ of order $\\frac12$ shows that the number is sharp.",
+          "hint": "Cut the plane along the negative axis. What is the opening?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why must $b$ be smaller than $\\frac\\pi\\beta$ in the proof?",
+          "choices": [
+            "So that $\\cos b\\theta$ is positive in the whole sector",
+            "So that $z^b$ is holomorphic",
+            "So that $\\varepsilon$ is small",
+            "So that $b\\gt a$"
           ],
           "answer": 0,
-          "explain": "On a bounded domain, max-modulus uses the closed boundary. On an unbounded sector, the boundary is missing the 'arc at infinity'. The growth condition $|f|\\le e^{|z|^\\beta}$ with $\\beta<\\alpha$ forces $f$ to behave well enough out there that the missing arc doesn't ruin the conclusion."
+          "explain": "$|b\\theta|\\le\\frac{b\\beta}2\\lt\\frac\\pi2$. Only then does the factor $\\exp(-\\varepsilon z^b)$ make the function small on each ray.",
+          "hint": "Compute $|\\exp(-\\varepsilon z^b)|$."
         }
       ]
     },
@@ -260,34 +385,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Hadamard's three-circles theorem says that $\\log M(r)$ is what kind of function of $\\log r$?",
+          "q": "For which function is $\\log M(r)$ a straight line against $\\log r$?",
           "choices": [
-            "Linear",
-            "Convex",
-            "Concave",
-            "Periodic"
+            "$1+z$",
+            "$e^z$",
+            "$7z^3$",
+            "$z+\\frac1z$"
           ],
-          "answer": 1,
-          "explain": "$\\log M(r)$ is a convex function of $\\log r$ on the annulus where $f$ is holomorphic. Convexity yields the standard interpolation inequality $M(r_2)^{\\log(r_3/r_1)} \\le M(r_1)^{\\log(r_3/r_2)} M(r_3)^{\\log(r_2/r_1)}$ for $r_1\\lt r_2\\lt r_3$."
+          "answer": 2,
+          "explain": "$\\log M(r)=\\log7+3\\log r$."
         },
         {
           "type": "numeric",
-          "q": "Suppose $f$ is holomorphic on $1\\le|z|\\le 4$, with $M(1) = 1$ and $M(4) = 16$. What is the best (smallest) upper bound on $M(2)$ that Hadamard's three-circles gives?",
+          "q": "$M(1)=1$ and $M(4)=16$. What is the largest possible value of $M(2)$?",
           "answer": 4,
-          "tol": 0.01,
-          "explain": "Convexity of $\\log M$ in $\\log r$ gives $\\log M(2) \\le \\frac{\\log 4 - \\log 2}{\\log 4 - \\log 1}\\log M(1) + \\frac{\\log 2 - \\log 1}{\\log 4 - \\log 1}\\log M(4) = \\tfrac12\\cdot 0 + \\tfrac12\\cdot \\log 16 = \\log 4$. So $M(2)\\le 4$, achieved by $f(z) = z^2$."
+          "tol": 0.001,
+          "explain": "$2$ lies in the middle between $1$ and $4$ on the scale of $\\log r$. So $M(2)\\le\\sqrt{1\\cdot16}=4$, and $z^2$ reaches it."
         },
         {
           "type": "mcq",
-          "q": "Which family of functions saturates the three-circles inequality (i.e., for which is $\\log M(r)$ exactly linear in $\\log r$)?",
+          "q": "What does \"convex\" mean for the curve?",
           "choices": [
-            "Polynomials",
-            "Bounded entire functions",
-            "Power functions $f(z) = z^n$",
-            "Exponential functions $e^z$"
+            "It never lies above its chords",
+            "It never lies below its chords",
+            "It is a line",
+            "It goes down"
+          ],
+          "answer": 0,
+          "explain": "This is the inequality of the theorem."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$f$ is holomorphic for $1\\le|z|\\le9$, with $|f|\\le2$ for $|z|=1$ and $|f|\\le8$ for $|z|=9$. What do we know for $|z|=3$?",
+          "choices": [
+            "$|f|\\le5$",
+            "$|f|\\le3$",
+            "$|f|\\le4$",
+            "$|f|\\le8$, and not more"
           ],
           "answer": 2,
-          "explain": "For $f(z) = z^n$, $M(r) = r^n$, so $\\log M(r) = n\\log r$ — exactly linear in $\\log r$. The three-circles inequality becomes equality, showing the bound is sharp on this family."
+          "explain": "$3$ is the middle on the scale of $\\log r$. So $|f|\\le\\sqrt{2\\cdot8}=4$.",
+          "hint": "Where does $\\log3$ lie between $0$ and $\\log9$?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why may we use $|z|^\\alpha|f(z)|$ also for an $\\alpha$ that is not a whole number?",
+          "choices": [
+            "The absolute value is well defined, and the maximum principle is a local statement",
+            "$z^\\alpha$ is entire",
+            "It is holomorphic",
+            "We may not, and the proof needs a whole number"
+          ],
+          "answer": 0,
+          "explain": "$z^\\alpha$ has several values, but they all have the same absolute value.",
+          "hint": "What happens to $z^\\alpha$ if we go once around $0$?"
         }
       ]
     },
@@ -296,39 +449,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The Hardy space $H^p(\\mathbb{D})$ consists of holomorphic functions $f$ on the unit disk such that what quantity is bounded?",
+          "q": "What is the limit of $\\exp\\left(\\frac{z+1}{z-1}\\right)$ if $z=r$ goes to $1$ on the real line?",
           "choices": [
-            "$\\sup_{r<1} \\int_0^{2\\pi}|f(re^{i\\theta})|^p\\,d\\theta$",
-            "$\\sup_{z\\in\\mathbb{D}}|f(z)|^p$",
-            "$\\int_{\\mathbb{D}}|f(z)|^p\\,dA$",
-            "$\\sum_{n=0}^\\infty|a_n|^p$ where $f = \\sum a_n z^n$"
+            "$1$",
+            "$\\frac1e$",
+            "$\\infty$",
+            "$0$"
           ],
-          "answer": 0,
-          "explain": "$H^p(\\mathbb{D})$ is defined by $\\|f\\|_{H^p}^p = \\sup_{0\\lt r<1}\\frac{1}{2\\pi}\\int_0^{2\\pi}|f(re^{i\\theta})|^p d\\theta < \\infty$. Bounded sup ($H^\\infty$) is the second option but a different space; area integrals define the Bergman space $A^p$, not Hardy."
+          "answer": 3,
+          "explain": "$\\frac{r+1}{r-1}\\to-\\infty$."
         },
         {
           "type": "mcq",
-          "q": "Fatou's boundary theorem says: every $H^p$ function admits which kind of boundary values almost everywhere on $\\partial\\mathbb{D}$?",
+          "q": "$f$ is bounded and holomorphic in the disk. Where does $f$ have limits on allowed ways?",
           "choices": [
-            "Continuous boundary values everywhere",
-            "Non-tangential limits a.e.",
-            "Radial limits everywhere",
-            "Smooth boundary values a.e."
+            "At each point of the circle",
+            "At almost every point of the circle",
+            "Only at $1$",
+            "Possibly nowhere"
           ],
           "answer": 1,
-          "explain": "Fatou's theorem: if $f\\in H^p(\\mathbb{D})$ then for almost every $\\theta\\in[0,2\\pi)$, $\\lim_{z\\to e^{i\\theta}}f(z)$ exists when $z\\to e^{i\\theta}$ non-tangentially (within a Stolz cone). Continuous boundary values fail in general; radial limits also exist a.e. but the stronger non-tangential statement is the standard one."
+          "explain": "This is Fatou's theorem."
         },
         {
           "type": "mcq",
-          "q": "A finite Blaschke product $B(z) = \\prod_{k=1}^n \\frac{z - a_k}{1 - \\overline{a_k}z}$ with $|a_k|<1$ is an example of which kind of $H^\\infty$ function?",
+          "q": "Which way to the point $1$ is <em>not</em> allowed?",
           "choices": [
-            "An outer function",
-            "An inner function (modulus $1$ a.e. on $\\partial\\mathbb{D}$)",
-            "A singular inner function",
-            "Neither inner nor outer"
+            "The straight way",
+            "A circle inside the disk that touches the unit circle at $1$",
+            "A way in a small angle around the real line",
+            "A straight way from $\\frac i2$"
           ],
           "answer": 1,
-          "explain": "Each factor $(z-a_k)/(1-\\overline{a_k}z)$ is a disk automorphism with modulus $1$ on $|z|=1$, so $|B(e^{i\\theta})|=1$ for all $\\theta$ — Blaschke products are inner functions. They are the 'zero-encoding' part of the inner-outer factorization $f = B\\cdot S\\cdot O$, while $S$ is the singular inner factor (no zeros, modulus 1 on the boundary) and $O$ is outer (no zero set, log-modulus is the Poisson integral of its boundary log-modulus)."
+          "explain": "Such a circle leaves each angle with the vertex $1$ inside of the disk."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Does $f(z)=\\sum_{n\\ge1}\\frac{z^n}n=-\\log(1-z)$ lie in $H^2$?",
+          "choices": [
+            "No, because it is not bounded",
+            "Yes, because it is bounded",
+            "No, because $\\sum\\frac1n=\\infty$",
+            "Yes, because $\\sum\\frac1{n^2}\\lt\\infty$"
+          ],
+          "answer": 3,
+          "explain": "For $H^2$ only the sum of the squares $|a_n|^2$ matters. The function is not bounded near $1$.",
+          "hint": "What is the condition for the coefficients?"
+        },
+        {
+          "type": "numeric",
+          "q": "$f(z)=3+4z$. What is $\\sup_{r\\lt1}\\frac1{2\\pi}\\int_0^{2\\pi}|f(re^{i\\theta})|^2d\\theta$?",
+          "answer": 25,
+          "tol": 0.001,
+          "explain": "The mean value is $9+16r^2$, and this tends to $25$.",
+          "hint": "The mean value is $|a_0|^2+|a_1|^2r^2$."
         }
       ]
     },
@@ -336,44 +512,63 @@
       "title": "Bloch's theorem",
       "questions": [
         {
-          "type": "matching",
-          "q": "Match each value-distribution result with the strongest geometric or quantitative conclusion it gives.",
-          "left": [
-            "Liouville",
-            "Little Picard",
-            "Bloch (normalized $f(0)=0$, $f'(0)=1$)",
-            "Great Picard"
+          "type": "mcq",
+          "q": "$f$ is holomorphic in the unit disk with $f(0)=0$ and $f'(0)=1$. What is always true?",
+          "choices": [
+            "The image contains some disk with the radius $0.4$",
+            "The image contains the disk $|w|\\lt0.4$",
+            "$f$ is one-to-one",
+            "The image is bounded"
           ],
-          "right": [
-            "Bounded entire $\\Rightarrow$ $f$ constant",
-            "Non-constant entire $\\Rightarrow$ omits $\\le 1$ value of $\\mathbb{C}$",
-            "$f(\\mathbb{D})$ contains a univalent disk of radius $\\ge B$",
-            "Near an essential singularity, every value taken $\\infty$-often (≤ 1 exception)"
-          ],
-          "answer": [0, 1, 2, 3],
-          "hint": "Order by strength: bounded $\\Rightarrow$ trivial; one omitted value qualitative; a universal univalent radius is the quantitative geometric refinement; great Picard is the local form near essential singularities.",
-          "explain": "The Picard-Bloch progression: qualitative omitted-value statements (Liouville, little Picard, great Picard) versus the quantitative geometric refinement (Bloch). The Bloch constant $B \\ge \\sqrt{3}/4$ is universal — independent of $f$ — which is exactly what makes Bloch quantitative."
+          "answer": 0,
+          "explain": "$0.4\\lt\\frac{\\sqrt3}4$. But the disk need not lie around $f(0)$."
         },
         {
           "type": "mcq",
-          "q": "Why is Bloch's theorem considered a 'quantitative' relative of Picard's theorems?",
+          "q": "Which value does $\\frac{e^{10z}-1}{10}$ leave out?",
           "choices": [
-            "It uses only the residue theorem to prove",
-            "It produces a universal lower bound on a geometric quantity (the radius of a univalent disk in the image), where Picard only gives qualitative omitted-value statements",
-            "It is a special case of the great Picard theorem",
-            "It bounds the number of zeros of $f$"
+            "$0$",
+            "$0.1$",
+            "$-0.1$",
+            "$10$"
           ],
-          "answer": 1,
-          "hint": "Picard says 'cannot omit more than one value'; Bloch promotes that into a numerical guarantee on what $f(\\mathbb{D})$ must contain.",
-          "explain": "Picard says 'a non-constant entire function omits at most one value' — qualitative. Bloch upgrades this to a quantitative geometric statement: every normalized holomorphic function on the disk contains a univalent disk of radius $\\ge B$ in its image. The constant $B$ is universal, independent of $f$ — this is the same value-distribution thread, made effective."
+          "answer": 2,
+          "explain": "$e^{10z}=0$ is impossible."
         },
         {
+          "type": "mcq",
+          "q": "$f$ is entire and not constant. How large are the disks in its image?",
+          "choices": [
+            "At most $\\frac{\\sqrt3}4$",
+            "At most $1$",
+            "As large as we like",
+            "Smaller than some fixed number"
+          ],
+          "answer": 2,
+          "explain": "We can use the theorem on disks of each radius $R$."
+        }
+      ],
+      "hard": [
+        {
           "type": "numeric",
-          "q": "Let $f:\\mathbb{D}\\to\\mathbb{C}$ be holomorphic with $f(0)=0$ and $f'(0)=2$. By Bloch's theorem applied to the rescaled $g(z)=f(z)/2$, what is the guaranteed lower bound on the radius of a univalent sub-disk in $f(\\mathbb{D})$, using the Ahlfors bound $B \\ge \\sqrt{3}/4$? Give your answer to three decimal places.",
-          "answer": 0.866,
+          "q": "$f$ is holomorphic for $|z|\\lt10$, and $f'(0)=2$. The image contains a disk with the radius $R|f'(0)|\\cdot0.43$. What is this number?",
+          "answer": 8.6,
           "tol": 0.01,
-          "hint": "Bloch's lower bound scales linearly with $|f'(0)|$ once you renormalize.",
-          "explain": "Rescale: $g(z) = f(z)/2$ has $g'(0)=1$, so $g(\\mathbb{D})$ contains a univalent disk of radius $\\ge \\sqrt{3}/4$. Pulling back through the factor of $2$ multiplies the radius: $f(\\mathbb{D})$ contains a univalent disk of radius $\\ge 2 \\cdot \\sqrt{3}/4 = \\sqrt{3}/2 \\approx 0.866$. The Ahlfors-Grunsky conjectured upper bound is $\\Gamma(1/3)\\,\\Gamma(11/12)/(\\sqrt{1+\\sqrt{3}}\\,\\Gamma(1/4)) \\approx 0.4719$; with $|f'(0)|=2$ that becomes $\\approx 0.944$."
+          "explain": "$g(z)=\\frac{f(10z)}{20}$ has $g'(0)=1$. We multiply by $20$ again.",
+          "hint": "Here $R=10$."
+        },
+        {
+          "type": "mcq",
+          "q": "Can we also find a fixed disk size, if we know only that $f'(0)=1$ and that $f$ is a smooth map of the disk, not holomorphic?",
+          "choices": [
+            "No",
+            "Yes, but a smaller one",
+            "Yes, the same",
+            "Yes, a larger one"
+          ],
+          "answer": 0,
+          "explain": "Here $f'(0)=1$ means that the derivative at $0$ is the identity. A smooth map can be close to the identity in a tiny disk, and send everything else to points very near to it.",
+          "hint": "How much does the derivative at one point say about a smooth map?"
         }
       ]
     },
@@ -381,44 +576,63 @@
       "title": "Nevanlinna theory",
       "questions": [
         {
-          "type": "matching",
-          "q": "Match each Nevanlinna ingredient with what it measures for a meromorphic $f$.",
-          "left": [
-            "$m(r,a)$",
-            "$N(r,a)$",
-            "$T(r,f) = m(r,\\infty) + N(r,\\infty)$",
-            "$\\delta(a) = \\liminf_{r\\to\\infty} m(r,a)/T(r,f)$"
-          ],
-          "right": [
-            "Proximity: how close $f$ comes to $a$ on the circle $|z|=r$",
-            "Counting: integrated count of $a$-points up to radius $r$ (with multiplicity)",
-            "Nevanlinna height — overall growth of $f$",
-            "The defect at $a$: asymptotic 'avoidance' of $a$"
-          ],
-          "answer": [0, 1, 2, 3],
-          "hint": "Proximity is an integral over the circle; counting is a sum over zeros/poles inside the disk.",
-          "explain": "$m$ and $N$ are the two halves of the first main theorem $m(r,a) + N(r,a) = T(r,f) + O(1)$, which says $T$ is independent of $a \\in \\hat{\\mathbb{C}}$. The defect $\\delta(a)$ records how much $f$ avoids $a$ asymptotically; the second main theorem then bounds $\\sum_a \\delta(a) \\le 2$, recovering Picard."
-        },
-        {
           "type": "mcq",
-          "q": "Nevanlinna's defect relation states that the sum of defects $\\delta(a) = \\liminf_{r\\to\\infty} m(r,a)/T(r,f)$ over all values $a \\in \\hat{\\mathbb{C}}$ is bounded by what?",
+          "q": "What does $N(r,a)$ measure?",
           "choices": [
-            "$0$",
-            "$1$",
-            "$2$",
-            "$\\infty$"
+            "How near $f$ comes to $a$",
+            "The number of poles only",
+            "The maximum of $|f|$",
+            "How often $f$ takes the value $a$"
           ],
-          "answer": 2,
-          "hint": "Picard says a meromorphic function on $\\mathbb{C}$ omits at most two values; the defect bound is the Nevanlinna refinement.",
-          "explain": "$\\sum_a \\delta(a) \\le 2$ for any non-constant meromorphic $f$. A defect $\\delta(a)=1$ means $f$ takes the value $a$ much less often than 'expected' — essentially, omitted asymptotically. The bound $2$ recovers Picard: at most two values can have $\\delta = 1$, hence at most two omitted values for a meromorphic $f$ on $\\mathbb{C}$ (for entire $f$ this further reduces to one)."
+          "answer": 3,
+          "explain": "$m(r,a)$ measures how near $f$ comes to $a$."
         },
         {
           "type": "numeric",
-          "q": "For $f(z) = e^{z^3}$, what is the Nevanlinna order $\\rho(f) = \\limsup_{r\\to\\infty} \\log T(r,f)/\\log r$? (Integer answer.)",
-          "answer": 3,
-          "tol": 0.01,
-          "hint": "For $e^{P(z)}$ with $P$ a polynomial of degree $d$, the characteristic $T(r,f)$ grows like $r^d$.",
-          "explain": "$T(r, e^{z^3}) \\sim r^3/\\pi$, so $\\rho = 3$. In general $\\rho(e^{P(z)}) = \\deg P$ — the order is the Nevanlinna analog of the degree, recovering polynomial degree on $P$ itself ($\\rho(P) = 0$, since $T(r,P) \\sim \\deg(P)\\cdot \\log r$ rather than a positive power of $r$)."
+          "q": "$T(r)=\\frac r\\pi$ for $e^z$. What is $m(r,0)$ for $r=2\\pi$?",
+          "answer": 2,
+          "tol": 0.001,
+          "explain": "$e^z$ is never $0$, so $N(r,0)=0$. Here $m(r,0)$ is the mean value of the positive part of $-r\\cos\\theta$, and this is exactly $\\frac r\\pi=2$."
+        },
+        {
+          "type": "mcq",
+          "q": "How many values in $\\mathbb C\\cup\\{\\infty\\}$ can a meromorphic function on $\\mathbb C$ leave out, if it is not constant?",
+          "choices": [
+            "None",
+            "At most two",
+            "At most three",
+            "At most one"
+          ],
+          "answer": 1,
+          "explain": "$e^z$ leaves out $0$ and $\\infty$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "What is the defect of the value $1$ for $e^z$?",
+          "choices": [
+            "$1$",
+            "$0$",
+            "$\\frac12$",
+            "$2$"
+          ],
+          "answer": 1,
+          "explain": "$N(r,1)$ is about $T(r)$. The values $0$ and $\\infty$ have already used up the whole sum $2$.",
+          "hint": "What is the sum of all defects at most?"
+        },
+        {
+          "type": "mcq",
+          "q": "Four values have the defects $\\frac12$ each. Does this contradict the second main theorem?",
+          "choices": [
+            "Yes, always",
+            "Yes, because a defect is $0$ or $1$",
+            "No, the sum is $2$",
+            "No, there is no bound for the sum"
+          ],
+          "answer": 2,
+          "explain": "The sum of the defects is at most $2$, and here it is exactly $2$.",
+          "hint": "Add the defects."
         }
       ]
     },
@@ -427,42 +641,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The Bergman space $A^2(\\Omega)$ on a bounded domain $\\Omega\\subset\\mathbb{C}$ is a Hilbert space because point evaluation $f \\mapsto f(w)$ is bounded for each $w\\in\\Omega$. What does the Riesz representation theorem then produce?",
+          "q": "What is $\\int_Df(z)\\overline{K_w(z)}\\,dA$ for $f\\in A^2$?",
           "choices": [
-            "A boundary trace operator",
-            "A reproducing kernel $K(z,w)$ such that $f(w) = \\int_\\Omega K(z,w) f(z)\\, dA(z)$ for all $f\\in A^2(\\Omega)$",
-            "An orthonormal basis of monomials",
-            "A spectral decomposition of the Laplacian"
+            "$0$",
+            "$\\|f\\|^2$",
+            "$f'(w)$",
+            "$f(w)$"
           ],
-          "answer": 1,
-          "hint": "Riesz: every bounded linear functional on a Hilbert space is given by inner product with a unique element. What element represents $f \\mapsto f(w)$?",
-          "explain": "Since point evaluation at $w$ is a bounded linear functional on $A^2(\\Omega)$, by Riesz representation it is given by inner product with some $K_w \\in A^2(\\Omega)$. Setting $K(z,w) = \\overline{K_w(z)}$ gives the reproducing-kernel identity $f(w) = \\langle f, K_w\\rangle = \\int_\\Omega K(z,w) f(z)\\,dA(z)$. $K$ is conjugate-symmetric, holomorphic in $z$, anti-holomorphic in $w$."
+          "answer": 3,
+          "explain": "This is the property that defines the kernel."
+        },
+        {
+          "type": "numeric",
+          "q": "What is $\\pi K(w,w)$ for the unit disk and $|w|^2=\\frac12$?",
+          "answer": 4,
+          "tol": 0.001,
+          "explain": "$\\frac1{(1-\\frac12)^2}=4$."
         },
         {
           "type": "mcq",
-          "q": "On the unit disk $\\mathbb{D}$, the Bergman kernel is $K_{\\mathbb{D}}(z,w) = \\frac{1}{\\pi(1 - z\\bar w)^2}$. The associated Bergman metric $\\partial\\bar\\partial \\log K(z,z)\\, dz\\, d\\bar z$ on $\\mathbb{D}$ recovers which classical metric?",
+          "q": "What happens to $K(w,w)$ if $w$ goes to the edge of the unit disk?",
           "choices": [
-            "The Euclidean metric",
-            "The Poincaré (hyperbolic) metric of constant negative curvature",
-            "The spherical metric",
-            "The Apollonian metric"
+            "It grows without a bound",
+            "It tends to $0$",
+            "It tends to $\\frac1\\pi$",
+            "It does not change"
           ],
-          "answer": 1,
-          "hint": "The unique (up to scale) Möbius-invariant metric on $\\mathbb{D}$ is what?",
-          "explain": "$\\log K(z,z) = -\\log\\pi - 2\\log(1-|z|^2)$, so $\\partial\\bar\\partial \\log K = 2/(1-|z|^2)^2\\,dz\\,d\\bar z$. The corresponding line element $ds^2 = 4(dx^2+dy^2)/(1-|z|^2)^2$ is the standard Poincaré metric of constant Gaussian curvature $-1$. This is no accident: the Bergman metric is invariant under biholomorphisms, and the unique (up to scale) negatively-curved $\\mathrm{PSL}_2(\\mathbb{R})$-invariant metric on $\\mathbb{D}$ is the Poincaré metric."
+          "answer": 0,
+          "explain": "$1-|w|^2\\to0$ stands in the denominator."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$\\Omega$ is the disk with the radius $2$ around $0$. What is $K_\\Omega(0,0)$?",
+          "choices": [
+            "$\\frac4\\pi$",
+            "$\\frac1\\pi$",
+            "$\\frac1{4\\pi}$",
+            "$\\frac1{2\\pi}$"
+          ],
+          "answer": 2,
+          "explain": "$\\varphi(z)=\\frac z2$ maps $\\Omega$ to the unit disk. So $K_\\Omega(0,0)=\\frac12\\cdot\\frac1\\pi\\cdot\\frac12$. This is one divided by the area.",
+          "hint": "Use $\\varphi(z)=\\frac z2$ in the formula for $K_\\Omega$."
         },
         {
-          "type": "spot-the-error",
-          "q": "A student claims the Bergman kernel is biholomorphism-invariant. Find the planted flaw in their argument.",
-          "steps": [
-            "Pull-back $f \\mapsto f\\circ\\phi$ sends $A^2(\\Omega_2) \\to A^2(\\Omega_1)$.",
-            "This pull-back is a unitary operator, since holomorphic functions transform by composition.",
-            "Therefore the reproducing kernels agree: $K_{\\Omega_2}(\\phi(z),\\phi(w)) = K_{\\Omega_1}(z,w)$.",
-            "The Bergman metric, built from $\\partial\\bar\\partial \\log K(z,z)$, is then biholomorphism-invariant."
+          "type": "mcq",
+          "q": "Why has the whole plane $\\mathbb C$ only the function $0$ in its Bergman space?",
+          "choices": [
+            "There are no entire functions",
+            "Because of Picard",
+            "By the bound for disks: $|f(w)|^2\\le\\frac{\\|f\\|^2}{\\pi R^2}$ for each $R$",
+            "Because $\\mathbb C$ is not simply connected"
           ],
-          "answer": 1,
-          "hint": "Area measure transforms as $|\\phi'|^2$ — what does the naked pull-back miss?",
-          "explain": "Step 2 is wrong. $f \\mapsto f\\circ\\phi$ alone is NOT a unitary on $A^2$ because $dA$ pulls back with a factor of $|\\phi'|^2$. The correct unitary is $f \\mapsto (f\\circ\\phi)\\,\\phi'$, and the corrected transformation rule is $K_{\\Omega_2}(\\phi(z),\\phi(w))\\,\\phi'(z)\\overline{\\phi'(w)} = K_{\\Omega_1}(z,w)$ — the kernel is NOT biholomorphism-invariant; the Jacobian factors are exact and vanish under $\\partial\\bar\\partial\\log$, so the Bergman metric IS invariant. (Equivalently in division form: $K_{\\phi(\\Omega)}(\\phi(z),\\phi(w)) = K_\\Omega(z,w)/(\\phi'(z)\\overline{\\phi'(w)})$.)"
+          "answer": 2,
+          "explain": "$R\\to\\infty$ gives $f(w)=0$ for each $w$.",
+          "hint": "How large are the disks around $w$ that we can use?"
         }
       ]
     },
@@ -470,39 +704,58 @@
       "title": "Quasiconformal maps and the Beltrami equation",
       "questions": [
         {
-          "type": "mcq",
-          "q": "A homeomorphism $f:\\Omega\\to\\Omega'$ between planar domains is $K$-quasiconformal if its distributional derivatives satisfy the Beltrami equation $\\partial_{\\bar z} f = \\mu\\, \\partial_z f$ for some measurable $\\mu$ with what bound?",
-          "choices": [
-            "$\\|\\mu\\|_\\infty < \\infty$",
-            "$\\|\\mu\\|_\\infty \\le k$ for some $k = (K-1)/(K+1) < 1$",
-            "$\\|\\mu\\|_\\infty = 0$ (so $f$ is conformal)",
-            "$\\|\\mu\\|_2 < 1$"
-          ],
-          "answer": 1,
-          "hint": "Conformal is the special case $\\mu = 0$; quasiconformality needs a finite uniform separation from $\\|\\mu\\|_\\infty = 1$.",
-          "explain": "$K$-quasiconformal means $\\|\\mu\\|_\\infty \\le k = (K-1)/(K+1) < 1$. The dilatation $\\mu_f = \\partial_{\\bar z}f/\\partial_z f$ is the Beltrami coefficient; its essential sup norm bounds the eccentricity of the infinitesimal ellipses $df$ sends round disks to. $K=1$ recovers conformality ($\\mu = 0$); $K\\to\\infty$ corresponds to $\\|\\mu\\|_\\infty\\to 1$, the breakdown of quasiconformality."
+          "type": "numeric",
+          "q": "$|\\mu|=\\frac13$. What is the ratio $K$ of the axes?",
+          "answer": 2,
+          "tol": 0.001,
+          "explain": "$\\frac{1+\\frac13}{1-\\frac13}=2$."
         },
         {
-          "type": "multi-select",
-          "q": "Select every condition that is equivalent to $f$ being $K$-quasiconformal on $\\Omega$ (with $K \\ge 1$, $f$ orientation-preserving).",
+          "type": "mcq",
+          "q": "$f$ is quasiconformal with $\\mu=0$ almost everywhere. What is $f$?",
           "choices": [
-            "$\\partial_{\\bar z}f = \\mu\\,\\partial_z f$ a.e. with $\\|\\mu\\|_\\infty \\le k = (K-1)/(K+1) < 1$",
-            "At a.e. point, $df$ sends round disks to ellipses of axis ratio $\\le K$",
-            "$f \\in W^{1,2}_{\\mathrm{loc}}$ with $|\\partial_z f|^2 + |\\partial_{\\bar z}f|^2 \\le \\frac{K+1/K}{2}\\,J_f$ a.e., where $J_f$ is the Jacobian",
-            "$f$ is conformal",
-            "$f$ is a homeomorphism that is the identity on $\\partial\\Omega$"
+            "Holomorphic",
+            "Constant",
+            "The identity, always",
+            "Not continuous"
           ],
-          "answer": [0, 1, 2],
-          "hint": "Conformal corresponds to $K=1$, the special case — not the general definition. Three equivalent characterizations are correct.",
-          "explain": "The Beltrami equation with $\\|\\mu\\|_\\infty<1$ is the analytic definition; disks going to ellipses is the geometric definition (eccentricity bounded by $K$); the $W^{1,2}_{\\mathrm{loc}}$ inequality is the metric/distortion form, equivalent to the Beltrami inequality after rearranging. Conformal maps are the strict subset $K=1$, not the general case. Being the identity on the boundary has no relation to quasiconformality — many qc maps move boundary points."
+          "answer": 0,
+          "explain": "Then $\\frac{\\partial f}{\\partial\\overline z}=0$ in the weak sense, and this is enough."
+        },
+        {
+          "type": "mcq",
+          "q": "What do we prescribe in the measurable Riemann mapping theorem?",
+          "choices": [
+            "The image of each point",
+            "The derivative $\\frac{\\partial f}{\\partial z}$",
+            "The zeros of $f$",
+            "The ratio and the direction of the small ellipses"
+          ],
+          "answer": 3,
+          "explain": "This is the information in $\\mu$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$f$ is a homeomorphism from $\\mathbb C$ onto the unit disk. Can it be quasiconformal?",
+          "choices": [
+            "Yes, always",
+            "No",
+            "Only for $K=1$",
+            "Yes, for a suitable $\\mu$ with $|\\mu|\\le k\\lt1$"
+          ],
+          "answer": 1,
+          "explain": "Let $g:\\mathbb C\\to\\mathbb C$ be the solution for the same $\\mu$. Then $f\\circ g^{-1}$ is conformal from $\\mathbb C$ to the disk. By Liouville it is constant, and this is a contradiction.",
+          "hint": "Compare $f$ with the solution $g$ on $\\mathbb C$ for the same $\\mu$."
         },
         {
           "type": "numeric",
-          "q": "A quasiconformal map has Beltrami coefficient with $\\|\\mu\\|_\\infty = 0.6$. Infinitesimally $df$ sends round disks to ellipses; what is the maximum axis ratio (the dilatation $K$)?",
-          "answer": 4,
-          "tol": 0.01,
-          "hint": "Invert the standard relation $k = (K-1)/(K+1)$ to recover $K$ from $k$.",
-          "explain": "$k = (K-1)/(K+1) \\Leftrightarrow K = (1+k)/(1-k) = 1.6/0.4 = 4$. So infinitesimal ellipses have axis ratio $\\le 4$ — the geometric content of $K$-quasiconformality. The point: the Beltrami coefficient $\\mu$ encodes the eccentricity directly, with $|\\mu|$ near $0$ meaning nearly conformal and $|\\mu|$ near $1$ meaning extreme distortion."
+          "q": "$f$ stretches by $4$ in the direction of $x$ and does not change $y$. So $f(z)=4x+iy$. What is $|\\mu|$?",
+          "answer": 0.6,
+          "tol": 0.001,
+          "explain": "$f=\\frac52z+\\frac32\\overline z$, so $\\mu=\\frac35$. And indeed $\\frac{1+0.6}{1-0.6}=4$.",
+          "hint": "Solve $\\frac{1+k}{1-k}=4$."
         }
       ]
     },
@@ -511,43 +764,67 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "In $\\mathbb{C}^1$ a holomorphic function on the annulus $1<|z|<2$ may genuinely have an isolated singularity at $z=0$ (e.g. $1/z$, expanded as a Laurent series). What does the Hartogs phenomenon say about the analogous Hartogs figure in $\\mathbb{C}^n$ for $n\\ge 2$?",
+          "q": "$f$ is holomorphic on $\\mathbb C^2\\setminus\\{(0,0)\\}$. What follows?",
           "choices": [
-            "The same — a multivariable Laurent expansion still allows isolated singularities at the origin",
-            "The function extends uniquely to a holomorphic function on the full polydisk; no isolated singularities are possible",
-            "The function extends but only as a meromorphic function, with poles allowed inside the inner polydisk",
-            "The function has a removable singularity in each variable separately, but not jointly"
+            "$f$ is constant",
+            "$f$ extends to $\\mathbb C^2$",
+            "$f$ has a pole at $(0,0)$",
+            "$f$ is bounded"
           ],
           "answer": 1,
-          "hint": "The Bochner-Martinelli kernel solves $\\bar\\partial$ on the shell and exhibits the extension explicitly. A naive $n=1$ Laurent intuition is exactly the trap.",
-          "explain": "Hartogs (1906): for $n\\ge 2$, every holomorphic function on a Hartogs figure (a polydisk minus a smaller inner polydisk) extends uniquely and holomorphically to the full polydisk. This is genuinely new in higher dimensions — $\\mathbb{C}^n$ with $n\\ge 2$ has no isolated singularities of holomorphic functions, in stark contrast to $\\mathbb{C}^1$. The $n=1$ Laurent-series intuition is the cognitive trap; the multi-variable analog of Laurent has no negative-power terms because the boundary integral over the inner torus already vanishes."
+          "explain": "The point is a compact set, and its complement is connected."
         },
         {
-          "type": "multi-select",
-          "q": "Select every condition that is equivalent (for an open $\\Omega \\subset \\mathbb{C}^n$, $n\\ge 2$) to being a domain of holomorphy.",
+          "type": "mcq",
+          "q": "Why does the proof not work in one variable?",
           "choices": [
-            "$\\Omega$ admits a smooth strictly plurisubharmonic exhaustion function",
-            "$\\Omega$ is holomorphically convex: for every compact $K\\subset\\Omega$, the holomorphic hull $\\widehat K$ is also compact in $\\Omega$",
-            "At every smooth boundary point, the Levi form on the holomorphic tangent space is positive semi-definite (Levi pseudoconvexity)",
-            "$\\Omega$ is convex in the Euclidean sense",
-            "$\\Omega$ has smooth boundary"
+            "There is no second variable, whose circle avoids the hole",
+            "Cauchy's formula is false there",
+            "The hole is too small",
+            "Functions of one variable are not continuous"
           ],
-          "answer": [0, 1, 2],
-          "hint": "Levi's problem (Oka-Bremermann-Norguet) gives the equivalence of three intrinsic conditions; convexity is sufficient but not necessary.",
-          "explain": "The three classical characterizations, all equivalent here, are a plurisubharmonic exhaustion, holomorphic convexity and a Levi pseudoconvex boundary. Euclidean convexity is sufficient but strictly stronger — the bidisk is pseudoconvex but not convex. Smoothness of the boundary is irrelevant — any pseudoconvex domain can be approximated by smooth ones, but pseudoconvexity does not require smooth boundary."
+          "answer": 0,
+          "explain": "$\\frac1z$ shows that the statement is false in one variable."
         },
         {
-          "type": "multi-select",
-          "q": "Select the statements that hold in $\\mathbb{C}^n$ for $n\\ge 2$ but FAIL in $n=1$.",
+          "type": "mcq",
+          "q": "Which regions of $\\mathbb C^2$ are not equivalent by a holomorphic map with a holomorphic inverse?",
           "choices": [
-            "Any holomorphic function on a polydisk shell extends to the full polydisk (Hartogs)",
-            "Holomorphic functions cannot have isolated singularities",
-            "Every simply connected proper domain is biholomorphic to the unit ball (Riemann mapping)",
-            "Two simply connected proper domains can fail to be biholomorphic to each other (e.g. bidisk vs. ball)"
+            "Two balls with different radii",
+            "Two products of disks with different radii",
+            "$\\mathbb C^2$ and itself",
+            "The ball and the product of two disks"
           ],
-          "answer": [0, 1, 3],
-          "hint": "Three of these are higher-dimensional novelties; the false statement is the Riemann-mapping-style classification.",
-          "explain": "Hartogs forces extension across compact holes for $n\\ge 2$; in $n=1$ the punctured disk admits $1/z$. Hartogs also implies no isolated singularities for $n\\ge 2$. The Riemann mapping theorem FAILS for $n\\ge 2$ — Poincaré (1907) showed the bidisk and the ball in $\\mathbb{C}^2$ are simply connected but not biholomorphic. That is why two simply connected proper domains can fail to be biholomorphic — biholomorphism classification of simply connected domains genuinely shatters in higher dimensions."
+          "answer": 3,
+          "explain": "This is the result of Poincaré from 1907."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Where can the zeros of a holomorphic function on $\\mathbb C^2$ lie?",
+          "choices": [
+            "On the line $z=0$",
+            "Exactly on the ball $|z|^2+|w|^2\\le1$",
+            "Exactly at one point",
+            "Exactly at two points"
+          ],
+          "answer": 0,
+          "explain": "$f(z,w)=z$ is an example. Isolated zeros are impossible, because $\\frac1f$ would extend. The zeros also can't form a ball, because then $f=0$ everywhere.",
+          "hint": "Apply the theorem of Hartogs to $\\frac1f$."
+        },
+        {
+          "type": "mcq",
+          "q": "We remove the line $z=0$ from $\\mathbb C^2$. Does each holomorphic function extend?",
+          "choices": [
+            "Yes, by Hartogs",
+            "Yes, because the remainder is connected",
+            "No, $\\frac1z$ does not",
+            "No, because the remainder is not connected"
+          ],
+          "answer": 2,
+          "explain": "The line is not compact. So the theorem says nothing here.",
+          "hint": "Is the line compact?"
         }
       ]
     }

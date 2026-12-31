@@ -5,49 +5,63 @@
   "concepts": [
     {
       "id": "aca-overview",
-      "title": "The graduate landscape",
+      "title": "The growth of entire functions",
       "anchor": "overview",
-      "prereqs": [],
-      "blurb": "A map of the four threads that organize the graduate complex-analysis canon: value-distribution (Picard, Bloch, Nevanlinna), construction theorems (Weierstrass, Mittag-Leffler), growth and maximum-modulus controls (Phragmén-Lindelöf, Hadamard), and boundary behavior (Hardy, Fatou). Together they answer 'what makes entire and meromorphic functions special, and how do they behave near infinity or on the boundary?'"
+      "prereqs": [
+        "liouville",
+        "maximum-modulus",
+        "cauchy-integral-formula"
+      ],
+      "blurb": "$M(r)$ is the largest value of $|f|$ on the circle with the radius $r$. An entire function with $M(r)\\le Cr^d$ is a polynomial. The order $\\rho$ compares $M(r)$ with $e^{r^\\rho}$."
     },
     {
       "id": "aca-picard-little",
-      "title": "Little Picard theorem",
+      "title": "The little theorem of Picard",
       "anchor": "picard-little",
       "prereqs": [
+        "aca-overview",
         "liouville",
-        "covering-spaces",
-        "fundamental-group",
-        "upper-half-plane-model"
+        "covering-spaces"
       ],
-      "blurb": "A non-constant entire function omits at most one complex value. Liouville (bounded ⇒ constant) is the trivial case; little Picard is the same idea pushed to its sharpest form — even an unbounded entire map cannot avoid more than one point.",
+      "blurb": "An entire function that is not constant takes every complex value with at most one exception. The proof lifts $f$ through a covering of $\\mathbb C\\setminus\\{0,1\\}$ by the half-plane and uses Liouville.",
       "tags": [
         "foundation"
       ]
     },
     {
       "id": "aca-picard-great",
-      "title": "Great Picard theorem",
+      "title": "The great theorem of Picard",
       "anchor": "picard-great",
       "prereqs": [
         "aca-picard-little",
         "singularity-classification",
-        "laurent-series",
-        "schwarz-lemma"
+        "normal-families"
       ],
-      "blurb": "In every neighborhood of an essential singularity, $f$ takes every complex value (with at most one exception) infinitely often. This sharpens Casorati-Weierstrass dramatically — 'dense' becomes 'every value, infinitely often'.",
+      "blurb": "Near an essential singularity a function takes each complex value infinitely often, with at most one exception. The proof uses normal families.",
       "tags": [
         "foundation"
       ]
     },
     {
-      "id": "aca-weierstrass-factorization",
-      "title": "Weierstrass factorization",
-      "anchor": "weierstrass-factorization",
+      "id": "aca-bloch-theorem",
+      "title": "Bloch's theorem on disks",
+      "anchor": "bloch",
       "prereqs": [
         "aca-picard-little"
       ],
-      "blurb": "Every entire function with prescribed zeros $\\{a_n\\}$ factors as $e^{g(z)}\\prod E_{p_n}(z/a_n)$, where the elementary factors $E_p$ are designed so the product converges. The construction generalizes the polynomial factorization $\\prod(z-a_k)$ to entire functions and produces the canonical $\\sin\\pi z = \\pi z\\prod(1-z^2/n^2)$.",
+      "tags": [
+        "compactness"
+      ],
+      "blurb": "If $f$ is holomorphic in the unit disk and $f'(0)=1$, then $f$ maps some part of the disk one-to-one onto a disk of a fixed size. The best size is Bloch's constant, and it is not known."
+    },
+    {
+      "id": "aca-weierstrass-factorization",
+      "title": "Functions with given zeros (Weierstrass)",
+      "anchor": "weierstrass-factorization",
+      "prereqs": [
+        "aca-overview"
+      ],
+      "blurb": "There is an entire function with any given zeros that go to infinity. It is a product of the factors $E_p(z/a_n)$, and the exponentials in them make the product converge.",
       "tags": [
         "classification",
         "foundation"
@@ -55,13 +69,13 @@
     },
     {
       "id": "aca-mittag-leffler",
-      "title": "Mittag-Leffler theorem",
+      "title": "Functions with given poles (Mittag-Leffler)",
       "anchor": "mittag-leffler",
       "prereqs": [
         "aca-weierstrass-factorization",
         "laurent-series"
       ],
-      "blurb": "Dual to Weierstrass: prescribe a discrete pole set with principal parts and there is a meromorphic function realizing them, given by a convergent series of partial fractions plus a holomorphic correction. The witness is the cotangent partial-fraction expansion $\\pi\\cot\\pi z = 1/z + \\sum_{n\\ne 0}(1/(z-n)+1/n)$.",
+      "blurb": "There is a meromorphic function with any given poles and principal parts. We subtract a polynomial from each principal part, so that the sum converges. An example is $\\pi\\cot\\pi z$.",
       "tags": [
         "classification",
         "duality"
@@ -69,87 +83,72 @@
     },
     {
       "id": "aca-phragmen-lindelof",
-      "title": "Phragmén-Lindelöf principle",
+      "title": "The principle of Phragmén and Lindelöf",
       "anchor": "phragmen-lindelof",
       "prereqs": [
+        "aca-overview",
         "maximum-modulus"
       ],
-      "blurb": "A maximum-modulus principle for unbounded domains, traded for a growth condition. In a sector of opening $\\pi/\\alpha$, if $f$ is bounded by $M$ on the boundary and grows no faster than $e^{|z|^\\beta}$ with $\\beta<\\alpha$, then $|f|\\le M$ throughout. The growth budget is exactly what closes the missing arc at infinity.",
+      "blurb": "A function in a sector with the opening $\\beta$ that is bounded on the edges is bounded inside, if it grows more slowly than $e^{|z|^a}$ for some $a\\lt\\pi/\\beta$.",
       "tags": [
         "foundation"
       ]
     },
     {
       "id": "aca-hadamard-three-circles",
-      "title": "Hadamard's three-circles theorem",
+      "title": "The three circles theorem",
       "anchor": "hadamard-three-circles",
       "prereqs": [
-        "aca-phragmen-lindelof",
+        "aca-overview",
         "maximum-modulus"
       ],
-      "blurb": "If $f$ is holomorphic on the annulus $r_1\\le|z|\\le r_3$ and $M(r) = \\max_{|z|=r}|f(z)|$, then $\\log M(r)$ is convex as a function of $\\log r$. The convex-interpolation inequality $M(r_2)^{\\log(r_3/r_1)} \\le M(r_1)^{\\log(r_3/r_2)} M(r_3)^{\\log(r_2/r_1)}$ is the standard tool for growth bounds and Hadamard-Riesz-Thorin interpolation.",
+      "blurb": "On a ring, $\\log M(r)$ is a convex function of $\\log r$. So the maximum on a middle circle is bounded by the maxima on the two outer circles.",
       "tags": [
         "foundation"
       ]
-    },
-    {
-      "id": "aca-hardy-spaces",
-      "title": "Hardy spaces and Fatou boundary",
-      "anchor": "hardy-spaces",
-      "prereqs": [
-        "aca-mittag-leffler",
-        "lp-spaces",
-        "disk-automorphisms",
-        "hf-poisson-kernel"
-      ],
-      "blurb": "$H^p(\\mathbb{D})$ collects holomorphic functions on the disk whose $L^p$ norm on circles $|z|=r$ stays bounded as $r\\uparrow 1$. Fatou's theorem says every $H^p$ function admits non-tangential boundary values almost everywhere, and the inner-outer factorization $f = B\\cdot S\\cdot O$ decomposes them into a Blaschke product, a singular inner factor, and an outer function.",
-      "tags": [
-        "foundation"
-      ]
-    },
-    {
-      "id": "aca-bloch-theorem",
-      "title": "Bloch's theorem",
-      "anchor": "bloch",
-      "prereqs": [
-        "aca-picard-little",
-        "schwarz-lemma",
-        "normal-families"
-      ],
-      "tags": [
-        "compactness"
-      ],
-      "blurb": "If $f$ is holomorphic on the unit disk with $f(0)=0$ and $f'(0)=1$, then $f(\\mathbb{D})$ contains a univalent (one-sheeted) sub-disk of universal radius $B \\ge \\sqrt{3}/4$. The Bloch constant $B$ and its companion the Landau constant $L$ make the Picard-style 'cannot avoid much' phenomenon quantitative — every normalized holomorphic function on the disk geometrically covers a chunk of the plane no smaller than a fixed lower bound."
     },
     {
       "id": "aca-nevanlinna-theory",
       "title": "Nevanlinna theory",
       "anchor": "nevanlinna",
       "prereqs": [
-        "aca-picard-great",
-        "aca-hadamard-three-circles"
+        "aca-picard-little",
+        "aca-overview"
       ],
       "tags": [
         "classification"
       ],
-      "blurb": "A quantitative refinement of Picard for meromorphic functions: the Nevanlinna characteristic $T(r,f) = m(r,\\infty) + N(r,\\infty)$ measures growth as a sum of a proximity term $m(r,a)$ (how close $f$ comes to $a$ on $|z|=r$) and a counting term $N(r,a)$ (the integrated count of $a$-points). The first main theorem says $m(r,a) + N(r,a) = T(r,f) + O(1)$ is independent of $a$; the second main theorem and the defect relation $\\sum_a \\delta(a) \\le 2$ recover Picard as a corollary — at most two values can have defect $\\delta(a) = 1$."
+      "blurb": "$N(r,a)$ counts how often $f$ takes the value $a$, and $m(r,a)$ measures how near it comes to $a$. Their sum hardly depends on $a$, and the sum of all defects is at most $2$."
+    },
+    {
+      "id": "aca-hardy-spaces",
+      "title": "Fatou: limits at the edge of the disk",
+      "anchor": "hardy-spaces",
+      "prereqs": [
+        "maximum-modulus",
+        "hf-poisson-kernel"
+      ],
+      "blurb": "A bounded holomorphic function in the unit disk has limits at almost every point of the circle, on ways that do not touch the circle. The spaces $H^p$ allow functions that are bounded only in the mean.",
+      "tags": [
+        "foundation"
+      ]
     },
     {
       "id": "aca-bergman-kernel",
-      "title": "Bergman kernels",
+      "title": "The Bergman kernel",
       "anchor": "bergman",
       "prereqs": [
-        "banach-hilbert-spaces",
-        "lp-spaces"
+        "cauchy-integral-formula",
+        "banach-hilbert-spaces"
       ],
       "tags": [
         "duality"
       ],
-      "blurb": "The Bergman space $A^2(\\Omega)$ is the Hilbert space of holomorphic functions on a bounded domain $\\Omega \\subset \\mathbb{C}$ that are square-integrable for area measure. Point evaluation is bounded, so by Riesz representation there is a reproducing kernel $K_\\Omega(z,w)$ — the Bergman kernel — characterized by $f(w) = \\int_\\Omega K(z,w) f(z)\\, dA$. The kernel transforms covariantly under biholomorphisms ($K_{\\phi(\\Omega)}(\\phi(z),\\phi(w)) = K_\\Omega(z,w)/(\\phi'(z)\\overline{\\phi'(w)})$) and its log Hessian $\\partial\\bar\\partial \\log K(z,z)$ gives the Bergman metric — on the unit disk this recovers the standard Poincaré metric of constant Gaussian curvature $-1$."
+      "blurb": "The holomorphic functions with an integrable square form a Hilbert space. The value at $w$ is the inner product with a function $K_w$. For the unit disk $K(z,w)=\\frac1{\\pi(1-z\\overline w)^2}$."
     },
     {
       "id": "aca-quasiconformal-beltrami",
-      "title": "Quasiconformal maps and the Beltrami equation",
+      "title": "Quasiconformal maps",
       "anchor": "quasiconformal",
       "prereqs": [
         "conformal-map",
@@ -160,22 +159,20 @@
         "moduli",
         "lifting"
       ],
-      "blurb": "A $K$-quasiconformal map $f$ is a homeomorphism of planar domains whose distributional derivatives satisfy the Beltrami equation $\\partial_{\\bar z} f = \\mu\\, \\partial_z f$ with $\\|\\mu\\|_\\infty \\le k = (K-1)/(K+1) < 1$. The dilatation $\\mu_f$ measures how far $f$ is from conformal — infinitesimally it sends round disks to ellipses of bounded eccentricity. The measurable Riemann mapping theorem (Morrey-Ahlfors-Bers) inverts this: any measurable $\\mu$ with $\\|\\mu\\|_\\infty < 1$ is the dilatation of a unique normalized quasiconformal homeomorphism, the cornerstone of Teichmüller theory and Thurston-style hyperbolic geometrization."
+      "blurb": "A quasiconformal map sends small circles to ellipses whose axes have a bounded ratio. The coefficient $\\mu$ describes the ellipses, and each measurable $\\mu$ with $|\\mu|\\le k\\lt1$ belongs to a map."
     },
     {
       "id": "aca-several-complex-variables",
-      "title": "Several complex variables",
+      "title": "Two variables: the theorem of Hartogs",
       "anchor": "scv",
       "prereqs": [
-        "holomorphic-function",
         "cauchy-integral-formula",
-        "hf-subharmonic",
-        "sobolev-spaces-wkp"
+        "riemann-mapping"
       ],
       "tags": [
         "cohomology"
       ],
-      "blurb": "Holomorphic functions of $n\\ge 2$ variables behave qualitatively unlike the $n=1$ case. The Hartogs phenomenon forces extension across compact holes: any holomorphic $f$ on a Hartogs figure (a polydisk shell) extends uniquely to the full polydisk — there are no isolated singularities in $\\mathbb{C}^n$ for $n\\ge 2$. A domain $\\Omega \\subset \\mathbb{C}^n$ is a domain of holomorphy iff it is pseudoconvex (Levi's problem), characterized by the existence of a plurisubharmonic exhaustion. The $\\bar\\partial$-Neumann problem solves $\\bar\\partial u = f$ for $\\bar\\partial$-closed $f$ on pseudoconvex domains and is the analytic engine driving the rest of the theory."
+      "blurb": "In two or more variables, a holomorphic function extends over each compact hole whose complement is connected. The integral of Cauchy over a circle that avoids the hole gives the extension."
     }
   ]
 }
