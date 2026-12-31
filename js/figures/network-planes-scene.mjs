@@ -278,8 +278,8 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => ({ set, mode, M, S }),
         targets: [
-          { goal: 'First team: give each person a job that nobody else has.', setup: setup('first', 'pair'), check: () => (set === 'first' && count() === 4) || `$${count()}$ persons have a job.`, hint: 'Person $4$ can do only job $a$. Who has it now, and which other job can this person do?', why: 'The three others all had to change. The old and the new pairs together form a path from person $4$ to job $d$.' },
-          { goal: 'Second team: give each person a job that nobody else has.', setup: setup('second', 'pair'), impossible: true, check: () => `$${count()}$ persons have a job.`, why: 'The persons $1$, $2$ and $4$ can do only the jobs $b$ and $d$. Three persons cannot share two jobs.' },
+          { goal: 'First team: give each person a job that nobody else has.', setup: setup('first', 'pair'), check: () => (set === 'first' && count() === 4) || `$${count()}$ ${count() === 1 ? 'person has' : 'persons have'} a job.`, hint: 'Person $4$ can do only job $a$. Who has it now, and which other job can this person do?', why: 'The three others all had to change. The old and the new pairs together form a path from person $4$ to job $d$.' },
+          { goal: 'Second team: give each person a job that nobody else has.', setup: setup('second', 'pair'), impossible: true, check: () => `$${count()}$ ${count() === 1 ? 'person has' : 'persons have'} a job.`, why: 'The persons $1$, $2$ and $4$ can do only the jobs $b$ and $d$. Three persons cannot share two jobs.' },
           { goal: 'Second team: choose a group of persons that is larger than the set of jobs which they can do.', setup: setup('second', 'group'), check: () => (set === 'second' && S.length > jobs(can(), S).length) || `the group has the size $${S.length}$, and the number of jobs is $${jobs(can(), S).length}$.`, hint: 'Begin with the person who has the fewest possibilities. Who adds only few new jobs?', why: 'Such a group is a proof that not everybody can get a job. Nobody has to try all possibilities.' },
         ],
         onSelect: () => { pick = -1; draw(); },
