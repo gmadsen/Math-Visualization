@@ -912,6 +912,19 @@ const PAGES = [
     quiz: 'sp-filtrations',
   },
   {
+    // Diffusion and score-based models. Plane figures of js/figures/score-planes.mjs.
+    page: 'diffusion-and-score-based-models.html',
+    interact: [
+      { widget: 'w-score-uphill', drag: '#w-score-uphill-board [data-key="x"]', by: [-60, 0] },
+      { widget: 'w-score-walkers', click: '#la-k [data-v="2"]' },
+      { widget: 'w-score-melt', range: '#me-t' },
+      { widget: 'w-score-back', click: '#ba-c [data-v="2"]' },
+      { widget: 'w-score-guess', drag: '#w-score-guess-board [data-key="x"]', by: [-40, 0] },
+      { widget: 'w-score-smooth', drag: '#w-score-smooth-board [data-key="b"]', by: [40, 0] },
+    ],
+    quiz: 'dsm-score',
+  },
+  {
     // p-adic numbers. Plane figures of js/figures/padic-planes.mjs, and an inline-code-cell (Web Worker sandbox).
     page: 'p-adic-numbers.html',
     interact: [
