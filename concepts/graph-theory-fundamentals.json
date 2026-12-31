@@ -10,7 +10,7 @@
       "prereqs": [
         "sets-functions"
       ],
-      "blurb": "A graph is a vertex set with a symmetric edge relation. The handshake lemma — $\\sum_v \\deg(v) = 2|E|$ — forces the number of odd-degree vertices to be even.",
+      "blurb": "A graph has vertices, and edges between some pairs of them. The sum of all degrees is twice the number of edges, so the number of vertices of odd degree is even. Two graphs are isomorphic if they differ only in the names of the vertices.",
       "tags": [
         "foundation"
       ]
@@ -22,7 +22,7 @@
       "prereqs": [
         "gtf-basics"
       ],
-      "blurb": "Connected acyclic graphs are trees: $n$ vertices, $n-1$ edges, a unique path between any two vertices. Cayley's formula counts $n^{n-2}$ labeled trees, and every connected graph has a spanning tree.",
+      "blurb": "A tree is a connected graph without cycles. A tree with $n$ vertices has $n-1$ edges, and there is exactly one path between any two vertices. Each connected graph contains a spanning tree. There are $n^{n-2}$ trees with $n$ named vertices.",
       "tags": [
         "foundation"
       ]
@@ -34,7 +34,7 @@
       "prereqs": [
         "gtf-trees"
       ],
-      "blurb": "Euler's theorem: a connected graph has an Eulerian circuit iff every vertex has even degree (an open trail iff exactly two vertices are odd). Hamiltonicity — visiting every vertex once — has no such easy test and is NP-complete.",
+      "blurb": "A connected graph has a round trip through each edge exactly once if and only if all degrees are even. For a cycle through each vertex exactly once no such simple rule is known, and the question is NP-complete.",
       "tags": [
         "classification"
       ]
@@ -46,7 +46,7 @@
       "prereqs": [
         "gtf-trees"
       ],
-      "blurb": "A connected plane graph satisfies $V - E + F = 2$. The corollary $E \\le 3V - 6$ (and $E \\le 2V - 4$ when triangle-free) certifies non-planarity; Kuratowski–Wagner pin it to forbidden $K_5$ and $K_{3,3}$ minors.",
+      "blurb": "If a connected graph is drawn without crossings, then $V-E+F=2$. So a planar graph with $V\\ge3$ has at most $3V-6$ edges, and $K_5$ and $K_{3,3}$ are not planar. By Kuratowski’s theorem these two are behind each graph that is not planar.",
       "tags": [
         "classification"
       ]
@@ -58,7 +58,7 @@
       "prereqs": [
         "gtf-trees"
       ],
-      "blurb": "The chromatic number $\\chi(G)$ is the fewest colors for a proper vertex coloring. Greedy gives $\\chi \\le \\Delta + 1$; Brooks' theorem sharpens this except for complete graphs and odd cycles, and planar graphs need at most five (in fact four) colors.",
+      "blurb": "The chromatic number is the smallest number of colours such that neighbours have different colours. The greedy method shows that it is at most $\\Delta+1$, where $\\Delta$ is the largest degree. For planar graphs four colours are enough.",
       "tags": [
         "classification"
       ]
@@ -70,7 +70,7 @@
       "prereqs": [
         "gtf-basics"
       ],
-      "blurb": "A matching is a set of disjoint edges. Hall's marriage theorem characterizes when a bipartite graph has a perfect matching ($|N(S)| \\ge |S|$ for all $S$); König's theorem equates maximum matching with minimum vertex cover, both reached by augmenting paths.",
+      "blurb": "A matching is a set of edges without common vertices. In a bipartite graph all vertices of one side can be matched exactly if each group $S$ of them has at least $|S|$ neighbours. In a bipartite graph the largest matching is as large as the smallest vertex cover.",
       "tags": [
         "duality"
       ]

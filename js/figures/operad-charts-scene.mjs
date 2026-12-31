@@ -295,7 +295,7 @@ export function scene(mode, s, w, h, { measure } = {}) {
     graph('f', OPERADS[s.p - 1].f, 'stroke:var(--blue);stroke-width:2.5'); graph('g', (x) => -OPERADS[s.q - 1].f(-x), 'stroke:var(--pink);stroke-width:2.5');
   }
   const out = fig.finish(), size = measure ?? ((/** @type {string} */ t, /** @type {number} */ p) => /** @type {[number, number]} */ ([Math.ceil(t.length * p * 0.62), Math.ceil(p * 1.35)]));
-  for (const { id, text, color, k, z } of names) { const [cx, cy] = px(k, z), [a, b] = size(text, 14); out.labels.push({ id, text, color, cx, cy, box: { x: cx - a / 2, y: cy - b / 2, w: a, h: b } }); }
+  for (const { id, text, color, k, z } of names) { const [cx, cy] = px(k, z), [a, b] = size(text, 14); out.labels.push({ id, text, color, cx, cy, box: { x: cx - a / 2, y: cy - b / 2, w: a, h: b }, ok: true }); }
   if (mode !== 'mirror') for (const c of out.charts) { c.spines = []; c.ticks = []; c.tickLabels = []; } // pictures, not plots: no axes
   return out;
 }
