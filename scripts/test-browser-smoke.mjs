@@ -1262,6 +1262,19 @@ const PAGES = [
     quiz: 'fol-semantics',
   },
   {
+    // Enumerative combinatorics. Plane figures of js/figures/counting-planes.mjs: places, boxes, diagonals and corners to tap, buttons.
+    page: 'enumerative-combinatorics.html',
+    interact: [
+      { widget: 'w-ec-stars', click: '#w-ec-stars-board [data-key="s1"]' },
+      { widget: 'w-ec-regions', click: '#ie-t [data-v="AB"]' },
+      { widget: 'w-ec-product', click: '#gf-a [data-v="fib"]' },
+      { widget: 'w-ec-strands', click: '#pe-s [data-v="2"]' },
+      { widget: 'w-ec-boxes', click: '#w-ec-boxes-board [data-key="c12"]' },
+      { widget: 'w-ec-hexagon', click: '#w-ec-hexagon-board [data-key="p3"]' },
+    ],
+    quiz: 'ec-partition-theory',
+  },
+  {
     // Logic. The figure module js/figures/proof-cells.mjs: a derivation built, cuts removed, heads cut; goals met and conceded.
     page: 'proof-theory.html',
     interact: [
