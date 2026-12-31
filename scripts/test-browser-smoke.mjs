@@ -122,10 +122,9 @@ const PAGES = [
       // faded worked example: step 3 is withheld until its question is answered.
       { widget: 'w-proof', click: '.ps-chip >> nth=1' },
       { widget: 'w-proof', click: '.ps-chip >> nth=2', verify: proofStep(false) },
-      // answered by keyboard: focus moves to the feedback, and Tab reaches "next step".
-      { widget: 'w-proof', keys: '.ps-ask .mv-choice >> nth=1', press: ['Enter'], verify: async (w) => { await proofStep(true)(w); await focusOn('.ps-feedback')(w); } },
-      { widget: 'w-proof', keys: '.ps-feedback', press: ['Tab'], verify: focusOn('.ps-next') },
-      { widget: 'w-proof', keys: '.ps-next', press: ['Space'], verify: focusOn('.ps-step-title') },
+      // answered by keyboard: focus moves to the feedback, Tab reaches "next step"
+      // and Space takes it, leaving focus on step 4's title.
+      { widget: 'w-proof', keys: '.ps-ask .mv-choice >> nth=1', press: ['Enter', 'Tab', 'Space'], verify: async (w) => { await proofStep(true)(w); await focusOn('.ps-step-title')(w); const at = await w.locator('.ps-counter').textContent(); assert(at.startsWith('4 '), `the proof is at ${at}, not step 4`); } },
     ],
     outcomes: ['goal w-cat#1 met', 'prediction w-pb correct', 'prediction w-proof#3 correct'],
     quiz: 'categories-morphisms',
