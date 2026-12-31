@@ -172,7 +172,7 @@ function modeOf(g) {
 // Native <input type=range> "drags" (dragging a slider thumb) leave none of these
 // — they're `input` events — so the slider-driven pages whose HINT says "drag the
 // …" are correctly excluded. Click-driven manipulation that leaves no drag token
-// (grid-world-mdp's edit-grid: click a cell to rewrite it) is caught separately by
+// (q-learning-grid-world's edit-grid: click a cell to rewrite it) is caught separately by
 // the slug-gesture path in topicHasManipulate().
 const DRAG_EVIDENCE_RE =
   /make3DDraggable|getScreenCTM|createSVGPoint|cursor:\s*grab|cursor:\s*grabbing|cursor:\s*move|cursor:\s*(?:ns|ew|nwse|nesw)-resize|pointermove/i;
@@ -214,7 +214,7 @@ for (const f of readdirSync(contentDir)) {
       }
       const meta = (b.meta || (b.slug && widgetMeta.get(b.slug))) || {};
       // A registry slug's meta.gesture is reliable when it IS a dedicated
-      // manipulation slug (draggable-points-2d → drag, grid-world-mdp → edit-grid).
+      // manipulation slug (draggable-points-2d → drag, q-learning-grid-world → edit-grid).
       // Generic slugs (parametric-plot/button-stepper) never report manipulate
       // here; their inline drags are caught by the HTML-evidence scan instead.
       if (b.slug && meta.gesture && modeOf(meta.gesture) === 'manipulate') row.widgets.manipSlug = true;
@@ -533,7 +533,7 @@ The **manip** column marks topics with at least one direct-manipulation gesture
 (✓), only scrub/pick (·), or no widgets (—). It is **body-evidence based**: a topic
 is ✓ if its rendered HTML carries a real drag handler (make3DDraggable, getScreenCTM
 pointer-mapping, cursor:grab, pointermove, mousedown+mousemove) OR it uses a
-dedicated manipulation slug (e.g. grid-world-mdp's click-to-edit). Native
+dedicated manipulation slug (e.g. q-learning-grid-world's click-to-edit). Native
 range-slider "drags" (dragging a slider thumb) do NOT count — the **gesture mix**
 column is the coarser per-slug registry view and can over-report sliders.
 

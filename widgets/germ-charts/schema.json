@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://math-vis.local/widgets/germ-charts/schema.json",
+  "title": "germ-charts widget params",
+  "description": "Five charts about singularities of functions. A figure module (js/figures/germ-charts.mjs, on JSXGraph): the build draws its static form, the module makes it live. The mathematics and the goals live in js/figures/germ-charts-scene.mjs, not in params.",
+  "meta": {
+    "family": "figure-module",
+    "dimension": "2d",
+    "gesture": "drag",
+    "role": "exploratory"
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "widgetId",
+    "mode",
+    "title",
+    "hint"
+  ],
+  "properties": {
+    "widgetId": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+      "description": "DOM id on the outer `<div class=\"widget\">`; the other ids are derived from it (`<id>-board`, `<id>-reset`, `<id>-teach`, `<id>-out`, and one per slider or button)."
+    },
+    "mode": {
+      "enum": [
+        "split",
+        "newton",
+        "valley",
+        "cup",
+        "turn"
+      ],
+      "description": "split: the levels of a cusp that is perturbed. newton: the Newton polygon and the Milnor number. valley: a ball in a landscape with two controls. cup: light in a round cup. turn: the solutions of an equation while its right side turns. Each has three goals, one of them impossible."
+    },
+    "title": {
+      "type": "string",
+      "description": "Widget title (plain text; escaped)."
+    },
+    "hint": {
+      "type": "string",
+      "description": "What the reader can do with the live figure, with $…$ maths. The static form shows its own note instead."
+    }
+  }
+}

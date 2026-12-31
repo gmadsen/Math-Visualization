@@ -6,34 +6,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Which statement about big-O notation is correct?",
+          "q": "What does $f=O(g)$ mean, for functions with positive values?",
           "choices": [
-            "$f(n)=O(g(n))$ means $f(n)\\le g(n)$ for all $n\\ge 0$.",
-            "$f(n)=O(g(n))$ means there exist $c>0$ and $n_0$ with $f(n)\\le c\\,g(n)$ for $n\\ge n_0$.",
-            "$f(n)=O(g(n))$ requires $\\lim_{n\\to\\infty} f(n)/g(n)$ to exist.",
-            "$f(n)=O(g(n))$ implies $g(n)=O(f(n))$."
+            "$f(n)\\le g(n)$ for all $n$",
+            "$f(n)/g(n)\\to0$",
+            "$f(n)\\le c\\,g(n)$ for one constant $c$ and all large $n$",
+            "$f(n)=g(n)$ for all large $n$"
           ],
-          "answer": 1,
-          "explain": "Big-O hides multiplicative constants and lower-order behaviour: only an asymptotic upper bound, up to a constant factor, beyond some $n_0$. The other three are stronger (and false in general)."
+          "answer": 2,
+          "explain": "The constant $c$ and the small values of $n$ do not matter. If $f(n)/g(n)\\to0$, we write $f=o(g)$, which says more."
         },
         {
           "type": "mcq",
-          "q": "Sort the following growth rates from slowest to fastest (asymptotically).",
+          "q": "Which function grows fastest in the end?",
           "choices": [
-            "$\\log n,\\;n,\\;n\\log n,\\;n^2,\\;2^n$",
-            "$n,\\;\\log n,\\;n\\log n,\\;n^2,\\;2^n$",
-            "$\\log n,\\;n^2,\\;n\\log n,\\;n,\\;2^n$",
-            "$\\log n,\\;n,\\;n^2,\\;n\\log n,\\;2^n$"
+            "$2^n$",
+            "$1000\\,n^3$",
+            "$n^2+10^{9}$",
+            "$n^{100}$"
           ],
           "answer": 0,
-          "explain": "$\\log n \\ll n \\ll n\\log n \\ll n^2 \\ll 2^n$ — each grows strictly faster than the previous. The exponential gap from polynomial to $2^n$ is the divide between $\\mathsf{P}$ and the exponential-time problems."
+          "explain": "$2^n$ becomes larger than every power of $n$. For $n^{100}$ this happens at about $n=1000$."
         },
         {
           "type": "numeric",
-          "q": "Suppose an algorithm runs in time $T(n)=3n^2+50n+100$. What is the smallest non-negative integer $k$ such that $T(n)=O(n^k)$?",
-          "answer": 2,
-          "tol": 0,
-          "explain": "The dominant term is $3n^2$, so $T(n)=O(n^2)$. We cannot do $k=1$ because $n^2$ outpaces any constant times $n$. Big-O ignores the coefficient $3$ and the lower-order $50n+100$."
+          "q": "An algorithm needs $2^n$ steps. How many times more steps does it need if $n$ grows from $20$ to $25$?",
+          "answer": 32,
+          "tol": 0.000001,
+          "explain": "$2^{25}/2^{20}=2^5=32$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Which statement is false?",
+          "choices": [
+            "$n^2=O(n^3)$",
+            "$2^{n+1}=O(2^n)$",
+            "$100n=O(n)$",
+            "$2^{2n}=O(2^n)$"
+          ],
+          "answer": 3,
+          "explain": "$2^{2n}/2^n=2^n$ is not bounded. But $2^{n+1}$ is only $2\\cdot2^n$, so here the constant $2$ is enough.",
+          "hint": "Look at the quotient of the two functions."
+        },
+        {
+          "type": "numeric",
+          "q": "An algorithm with $n^2$ steps can treat inputs up to $n=1000$ in one hour. The new computer is $100$ times faster. Up to which $n$ does it get in one hour?",
+          "answer": 10000,
+          "tol": 0.000001,
+          "explain": "We need $n^2=100\\cdot1000^2$, so $n=10\\cdot1000$.",
+          "hint": "By which factor may $n^2$ grow?"
+        },
+        {
+          "type": "mcq",
+          "q": "An algorithm tests if a number $N$ is prime by dividing it by $2,3,4,\\dots$ up to $\\sqrt N$. Why does this not show that the problem is in $\\mathsf P$?",
+          "choices": [
+            "Because $\\sqrt N$ is not an integer",
+            "Because the input has only about $\\log_2N$ signs, and $\\sqrt N$ is exponential in this length",
+            "Because division is not possible in polynomial time",
+            "Because the algorithm can give a wrong answer"
+          ],
+          "answer": 1,
+          "explain": "For $n$ signs $N$ is about $2^n$, and $\\sqrt N$ is about $2^{n/2}$. The problem is in $\\mathsf P$, but this needs another algorithm. It was found in 2002.",
+          "hint": "How long is the input?"
         }
       ]
     },
@@ -42,39 +78,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The verifier definition of NP says $L\\in\\mathsf{NP}$ iff:",
+          "q": "What must a verifier for a language $L$ in $\\mathsf{NP}$ do?",
           "choices": [
-            "There is a polynomial-time algorithm that decides $L$.",
-            "There is a polynomial-time $V(x,w)$ and a polynomial $p$ with $x\\in L\\iff\\exists w,|w|\\le p(|x|),V(x,w)=1$.",
-            "$L$ is decidable by some Turing machine.",
-            "$L$ is in $\\mathrm{DTIME}(2^{n})$."
+            "Find a witness in polynomial time",
+            "Check a given witness in polynomial time",
+            "Try all witnesses",
+            "Prove that there is no witness if the answer is no"
           ],
           "answer": 1,
-          "explain": "NP = problems with a short, polynomially-checkable certificate. The witness $w$ for SAT is a satisfying assignment; for HAM-CYC a Hamiltonian cycle; for CLIQUE a clique. The other options describe $\\mathsf{P}$, computability, and a much weaker time bound."
+          "explain": "The verifier gets the witness for free. Nothing is said about how to find it."
         },
         {
           "type": "mcq",
-          "q": "Which inclusion is currently <em>known</em> (not just conjectured)?",
+          "q": "Why is $\\mathsf P\\subseteq\\mathsf{NP}$?",
           "choices": [
-            "$\\mathsf{P}\\subsetneq\\mathsf{NP}$",
-            "$\\mathsf{NP}\\subsetneq\\mathsf{PSPACE}$",
-            "$\\mathsf{P}\\subseteq\\mathsf{NP}$",
-            "$\\mathsf{NP}=\\mathsf{coNP}$"
+            "This is not known.",
+            "Because every problem in $\\mathsf P$ has exactly one witness",
+            "Because polynomials are smaller than exponential functions",
+            "Because an algorithm that decides $L$ is a verifier that does not need the witness"
           ],
-          "answer": 2,
-          "explain": "$\\mathsf{P}\\subseteq\\mathsf{NP}$ is trivial: a deterministic decider becomes a verifier that ignores the witness. The strict separation $\\mathsf{P}\\subsetneq\\mathsf{NP}$, $\\mathsf{NP}\\subsetneq\\mathsf{PSPACE}$, and $\\mathsf{NP}=\\mathsf{coNP}$ are all open."
+          "answer": 3,
+          "explain": "What is not known is the other inclusion."
         },
         {
+          "type": "numeric",
+          "q": "A list has $10$ numbers. How many choices of some of them are there, if we also count the empty choice?",
+          "answer": 1024,
+          "tol": 0.000001,
+          "explain": "Each number is taken or not, so there are $2^{10}$ choices."
+        }
+      ],
+      "hard": [
+        {
           "type": "mcq",
-          "q": "If $\\mathsf{P}=\\mathsf{NP}$, which is a true consequence?",
+          "q": "Suppose that $\\mathsf P=\\mathsf{NP}$. What follows for $\\mathsf{coNP}$?",
           "choices": [
-            "Every NP-complete problem is solvable in polynomial time.",
-            "The halting problem becomes decidable.",
-            "$\\mathsf{PSPACE}=\\mathsf{P}$.",
-            "Every undecidable problem becomes decidable."
+            "$\\mathsf{coNP}=\\mathsf P$",
+            "$\\mathsf{coNP}$ is empty.",
+            "$\\mathsf{coNP}=\\mathsf{EXP}$",
+            "Nothing"
           ],
           "answer": 0,
-          "explain": "NP-complete problems are exactly the hardest in $\\mathsf{NP}$ under Karp reductions. If $\\mathsf{P}=\\mathsf{NP}$ then every problem in $\\mathsf{NP}$ — including SAT, CLIQUE, HAM-CYC — is in $\\mathsf{P}$. Halting and other undecidable problems lie outside $\\mathsf{NP}$ entirely; PSPACE collapse is a separate (still-open) question."
+          "explain": "If $L$ is in $\\mathsf{coNP}$, its complement is in $\\mathsf{NP}=\\mathsf P$. An algorithm for the complement also decides $L$, if we exchange the answers.",
+          "hint": "What happens in $\\mathsf P$ if we exchange yes and no?"
+        },
+        {
+          "type": "mcq",
+          "q": "Someone claims: “$L$ is in $\\mathsf{NP}$. If $x\\in L$, there is a proof of length $2^{|x|}$, and it can be checked in a time that is polynomial in the length of the proof.” What is wrong?",
+          "choices": [
+            "A proof can never be exponentially long.",
+            "The proof must be unique.",
+            "The checking time must be polynomial in the length of $x$, and here the witness itself is already too long.",
+            "Nothing is wrong."
+          ],
+          "answer": 2,
+          "explain": "Such an argument shows only that $L$ needs at most exponential time with a nondeterministic machine. The bound $p(|x|)$ in the definition excludes long witnesses.",
+          "hint": "Which lengths does the definition of $\\mathsf{NP}$ limit?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which question is not known to have a short witness for the answer yes?",
+          "choices": [
+            "Has this graph a clique with $k$ vertices?",
+            "Is this number a product of two smaller ones?",
+            "Has this graph no Hamilton cycle?",
+            "Can these clauses all be true together?"
+          ],
+          "answer": 2,
+          "explain": "For the others the clique, the two factors and the values are witnesses. For “there is no Hamilton cycle” nobody knows a short proof that works for all graphs.",
+          "hint": "Try to name a witness for each question."
         }
       ]
     },
@@ -83,39 +155,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "What does the Cook–Levin theorem assert?",
+          "q": "What does “$B$ is $\\mathsf{NP}$-hard” mean?",
           "choices": [
-            "SAT is in $\\mathsf{P}$.",
-            "SAT is NP-complete.",
-            "Every problem in $\\mathsf{NP}$ has a polynomial-time algorithm.",
-            "SAT is undecidable."
-          ],
-          "answer": 1,
-          "explain": "Cook (1971) and independently Levin (1973) showed that the boolean satisfiability problem is NP-complete: in $\\mathsf{NP}$, and every $\\mathsf{NP}$ problem reduces to it in polynomial time. The proof encodes the run of a polynomial-time NP machine as a boolean formula."
-        },
-        {
-          "type": "mcq",
-          "q": "$L$ is <strong>NP-hard</strong> means:",
-          "choices": [
-            "$L\\in\\mathsf{NP}$.",
-            "Every $A\\in\\mathsf{NP}$ has a polynomial-time many-one reduction $A\\le_p L$.",
-            "$L$ is undecidable.",
-            "$L$ is decidable in polynomial space."
-          ],
-          "answer": 1,
-          "explain": "NP-hard captures \"at least as hard as everything in $\\mathsf{NP}$\". An NP-hard problem need not be in $\\mathsf{NP}$ (TQBF is PSPACE-complete and so NP-hard but probably not in $\\mathsf{NP}$). NP-complete = NP-hard $\\cap$ $\\mathsf{NP}$."
-        },
-        {
-          "type": "mcq",
-          "q": "If a polynomial-time algorithm for SAT were found, what would follow?",
-          "choices": [
-            "$\\mathsf{P}=\\mathsf{NP}$.",
-            "$\\mathsf{NP}=\\mathsf{PSPACE}$.",
-            "Halting becomes decidable.",
-            "Nothing — SAT is not connected to other NP problems."
+            "Every language in $\\mathsf{NP}$ has a reduction to $B$.",
+            "$B$ is not in $\\mathsf P$.",
+            "$B$ has a reduction to every language in $\\mathsf{NP}$.",
+            "$B$ is in $\\mathsf{NP}$ but not in $\\mathsf P$."
           ],
           "answer": 0,
-          "explain": "SAT is NP-complete, so a polynomial-time decider for SAT, composed with the Karp reduction $A\\le_p\\mathrm{SAT}$ for any $A\\in\\mathsf{NP}$, yields a polynomial-time decider for $A$. Hence $\\mathsf{NP}\\subseteq\\mathsf{P}$, and combined with $\\mathsf{P}\\subseteq\\mathsf{NP}$ we get equality."
+          "explain": "We do not know if an $\\mathsf{NP}$-hard language can be in $\\mathsf P$. This is the open question itself."
+        },
+        {
+          "type": "mcq",
+          "q": "Someone finds an algorithm with polynomial time for <span style=\"font-variant:small-caps\">Sat</span>. What follows?",
+          "choices": [
+            "Only that this problem is in $\\mathsf P$",
+            "$\\mathsf P=\\mathsf{EXP}$",
+            "$\\mathsf{NP}=\\mathsf{EXP}$",
+            "$\\mathsf P=\\mathsf{NP}$"
+          ],
+          "answer": 3,
+          "explain": "Each language in $\\mathsf{NP}$ has a reduction to this problem, and the reduction followed by the algorithm decides it in polynomial time."
+        },
+        {
+          "type": "mcq",
+          "q": "The gate $g$ is “$x$ and $y$”. Which clause says that $g=1$ if $x=1$ and $y=1$?",
+          "choices": [
+            "$\\neg g\\lor x$",
+            "$g\\lor\\neg x\\lor\\neg y$",
+            "$g\\lor x\\lor y$",
+            "$\\neg g\\lor\\neg x\\lor\\neg y$"
+          ],
+          "answer": 1,
+          "explain": "This clause is false only for $g=0$, $x=1$, $y=1$. This is exactly the case that we exclude."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "In the proof of the theorem of Cook and Levin, why is it important that the head moves by at most one place in a step?",
+          "choices": [
+            "So that the machine stops",
+            "So that the content of a place depends only on a few places in the row above, and few clauses are enough for it",
+            "So that the witness is short",
+            "So that the first row contains the input"
+          ],
+          "answer": 1,
+          "explain": "Then there is a fixed number of clauses for each place in the table, and the whole list has polynomial length.",
+          "hint": "How many clauses does one place in the table need?"
+        },
+        {
+          "type": "numeric",
+          "q": "The gate $h$ is “not $z$”. How many of the four pairs of values for $h$ and $z$ make both clauses $h\\lor z$ and $\\neg h\\lor\\neg z$ true?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "$h=1,z=0$ and $h=0,z=1$. These are the two correct cases of the gate.",
+          "hint": "When are $h$ and $z$ different?"
+        },
+        {
+          "type": "mcq",
+          "q": "$A\\le_{\\mathsf P}B$, and $A$ is not in $\\mathsf P$. What follows?",
+          "choices": [
+            "$B$ is in $\\mathsf P$.",
+            "$B$ is not in $\\mathsf P$.",
+            "Nothing about $B$",
+            "$B$ is $\\mathsf{NP}$-complete."
+          ],
+          "answer": 1,
+          "explain": "If $B$ were in $\\mathsf P$, then the reduction would give an algorithm with polynomial time for $A$.",
+          "hint": "Suppose that $B$ is in $\\mathsf P$."
         }
       ]
     },
@@ -124,39 +232,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "$A\\le_p B$ means:",
+          "q": "We want to show that $B$ is $\\mathsf{NP}$-hard, and we know that $A$ is. Which reduction do we need?",
           "choices": [
-            "$A\\subseteq B$.",
-            "There is a polynomial-time computable $f$ with $x\\in A\\iff f(x)\\in B$.",
-            "$|A|\\le|B|$.",
-            "$A$ and $B$ have the same time complexity."
-          ],
-          "answer": 1,
-          "explain": "A Karp (polynomial-time many-one) reduction is a polynomial-time function $f$ that maps yes-instances of $A$ to yes-instances of $B$ and no-instances to no-instances. Hardness then transfers: a polynomial-time decider for $B$ gives one for $A$ via $f$."
-        },
-        {
-          "type": "mcq",
-          "q": "Suppose 3-SAT $\\le_p$ CLIQUE and CLIQUE $\\le_p$ INDEPENDENT-SET. What can you conclude?",
-          "choices": [
-            "INDEPENDENT-SET is in $\\mathsf{P}$.",
-            "3-SAT $\\le_p$ INDEPENDENT-SET.",
-            "INDEPENDENT-SET is undecidable.",
-            "CLIQUE is easier than 3-SAT."
-          ],
-          "answer": 1,
-          "explain": "$\\le_p$ is transitive: composing two polynomial-time reductions stays polynomial. So 3-SAT reduces to INDEPENDENT-SET via the composition. Since 3-SAT is NP-hard, so is INDEPENDENT-SET — but we cannot conclude $\\mathsf{P}$-membership or undecidability from these reductions alone."
-        },
-        {
-          "type": "mcq",
-          "q": "Which of the following is NOT one of Karp's original 21 NP-complete problems (or a standard immediate corollary)?",
-          "choices": [
-            "VERTEX-COVER",
-            "SUBSET-SUM",
-            "HAMILTONIAN-CYCLE",
-            "PRIMALITY"
+            "One from the complement of $A$ to $A$",
+            "One from $B$ to $A$",
+            "One from $B$ to $B$",
+            "One from $A$ to $B$"
           ],
           "answer": 3,
-          "explain": "PRIMALITY (\"is $n$ prime?\") is in $\\mathsf{P}$ by AKS (2002), and was suspected to be in $\\mathsf{P}$ long before. The other three are classical NP-complete problems on Karp's 1972 list."
+          "explain": "Then every language in $\\mathsf{NP}$ has a reduction to $A$ and from there to $B$. A reduction from $B$ to $A$ says only that $B$ is not harder than $A$."
+        },
+        {
+          "type": "numeric",
+          "q": "A list has $5$ clauses with $3$ literals each. How many vertices has the graph in the reduction to <span style=\"font-variant:small-caps\">Clique</span>?",
+          "answer": 15,
+          "tol": 0.000001,
+          "explain": "Each literal in each clause gives a vertex."
+        },
+        {
+          "type": "mcq",
+          "q": "In this graph, which two vertices are not joined?",
+          "choices": [
+            "$a$ in the first clause and $b$ in the second one",
+            "$a$ in the first clause and $a$ in the second one",
+            "$a$ in the first clause and $\\neg a$ in the second one",
+            "$\\neg a$ in the first clause and $\\neg b$ in the second one"
+          ],
+          "answer": 2,
+          "explain": "$a$ and $\\neg a$ cannot both be true. All other pairs come from different clauses and can be true together."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "The graph of a list of $6$ clauses has a clique with $5$ vertices, but none with $6$. What do we know?",
+          "choices": [
+            "Some values make $5$ clauses true, but no values make all $6$ true.",
+            "All clauses can be true together.",
+            "For all values exactly $5$ clauses are true.",
+            "The reduction has made a mistake."
+          ],
+          "answer": 0,
+          "explain": "A clique with $5$ vertices gives values that make $5$ clauses true. Other values can make fewer clauses true.",
+          "hint": "What does a clique with fewer vertices mean?"
+        },
+        {
+          "type": "mcq",
+          "q": "An <strong>independent set</strong> is a set of vertices of which no two are joined. How do we get a reduction from <span style=\"font-variant:small-caps\">Clique</span> to the problem of an independent set with $k$ vertices?",
+          "choices": [
+            "Keep the graph and the number $k$.",
+            "Keep the graph, and replace $k$ by $n-k$.",
+            "Join exactly those pairs of vertices that were not joined before, and keep $k$.",
+            "Remove all edges."
+          ],
+          "answer": 2,
+          "explain": "A set of vertices that were all joined is then a set of which no two are joined, and conversely.",
+          "hint": "How can “all joined” become “none joined”?"
+        },
+        {
+          "type": "mcq",
+          "q": "With at most two literals in each clause <span style=\"font-variant:small-caps\">Sat</span> is in $\\mathsf P$. There is an easy reduction from this problem to <span style=\"font-variant:small-caps\">Sat</span> in general. What does it show?",
+          "choices": [
+            "$\\mathsf P=\\mathsf{NP}$",
+            "That <span style=\"font-variant:small-caps\">Sat</span> is in $\\mathsf P$",
+            "Nothing new: an easy problem is a special case of a hard one",
+            "That the problem with two literals is $\\mathsf{NP}$-hard"
+          ],
+          "answer": 2,
+          "explain": "The reduction goes from the easy problem to the hard one. For a conclusion about hardness we would need the other direction.",
+          "hint": "In which direction does the reduction go?"
         }
       ]
     },
@@ -165,41 +309,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Savitch's theorem says:",
+          "q": "Why is $\\mathsf{NP}\\subseteq\\mathsf{PSPACE}$?",
           "choices": [
-            "$\\mathrm{NSPACE}(f)\\subseteq\\mathrm{DSPACE}(f^2)$ for $f\\ge\\log n$.",
-            "$\\mathrm{NTIME}(f)\\subseteq\\mathrm{DTIME}(f^2)$.",
-            "$\\mathsf{NP}=\\mathsf{P}$.",
-            "Every nondeterministic TM has a deterministic equivalent in linear space."
+            "Because witnesses can be tried one after the other in the same places",
+            "Because all witnesses can be stored at the same time",
+            "Because polynomial memory allows only polynomial time",
+            "Because a verifier needs no memory"
           ],
           "answer": 0,
-          "hint": "To decide whether one configuration reaches another, guess a midpoint and recurse, reusing the space. How deep is the recursion, and how much space does each level use?",
-          "explain": "Savitch (1970) shows nondeterminism only costs a square in space: simulate by recursive mid-point search through the configuration graph (depth $\\log\\,$\\#configs $= O(f)$, each level uses $O(f)$ space). The corollary $\\mathsf{PSPACE}=\\mathsf{NPSPACE}$ is the space analogue of the open $\\mathsf{P}$ vs $\\mathsf{NP}$ question."
+          "explain": "There can be exponentially many witnesses, but we only store one of them at a time."
         },
         {
           "type": "mcq",
-          "q": "Which inclusion chain is currently known to hold?",
+          "q": "Which class is not known to be different from $\\mathsf P$?",
           "choices": [
-            "$\\mathsf{L}\\subseteq\\mathsf{NL}\\subseteq\\mathsf{P}\\subseteq\\mathsf{NP}\\subseteq\\mathsf{PSPACE}\\subseteq\\mathsf{EXP}$.",
-            "$\\mathsf{P}\\subseteq\\mathsf{L}\\subseteq\\mathsf{NL}\\subseteq\\mathsf{NP}$.",
-            "$\\mathsf{PSPACE}\\subseteq\\mathsf{NP}$.",
-            "$\\mathsf{NP}\\subseteq\\mathsf{P}$."
+            "$\\mathsf{EXP}$",
+            "The class of all decidable languages",
+            "The class of all languages",
+            "$\\mathsf{PSPACE}$"
           ],
-          "answer": 0,
-          "hint": "How many configurations does an $f(n)$-space machine have? How many cells can a $T(n)$-time machine visit? Then ask which strict inclusions the hierarchy theorems prove.",
-          "explain": "All these inclusions are proved (the first by simulation: a $f(n)$-space machine has at most $2^{O(f(n))}$ configurations, hence runs in exponential time; conversely a $T(n)$-time machine uses at most $T(n)$ space). Whether any of them are strict is open except for $\\mathsf{L}\\subsetneq\\mathsf{PSPACE}$ and $\\mathsf{P}\\subsetneq\\mathsf{EXP}$ (hierarchy theorems)."
+          "answer": 3,
+          "explain": "$\\mathsf P\\subseteq\\mathsf{PSPACE}$ holds, but it is open if the two are equal. That $\\mathsf P\\ne\\mathsf{EXP}$ is shown in the next section."
+        },
+        {
+          "type": "numeric",
+          "q": "In a game each player always has two possible moves, and a play has $10$ moves. How many ends has the tree?",
+          "answer": 1024,
+          "tol": 0.000001,
+          "explain": "$2^{10}=1024$. To find the winner we do not need to store all of them."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A nondeterministic machine needs $n^3$ places. By the theorem of Savitch a usual machine can do the same with $O(n^k)$ places. Which $k$ does the theorem give?",
+          "answer": 6,
+          "tol": 0.000001,
+          "explain": "$(n^3)^2=n^6$. This is still polynomial.",
+          "hint": "Square the memory."
         },
         {
           "type": "mcq",
-          "q": "Which problem is PSPACE-complete?",
+          "q": "A machine uses at most $s\\ge\\log n$ places and stops on every input. Why is its time at most $2^{O(s)}$?",
           "choices": [
-            "SAT (boolean satisfiability).",
-            "TQBF (truth of fully quantified boolean formulas).",
-            "PRIMALITY.",
-            "Reachability in a directed graph."
+            "Because each place is used only once",
+            "Because a situation cannot repeat, and there are at most $2^{O(s)}$ situations",
+            "Because it must read the whole input",
+            "Because of the theorem of Savitch"
           ],
           "answer": 1,
-          "explain": "TQBF — given $\\forall x_1\\exists x_2\\cdots\\,\\varphi$, is it true? — is the canonical PSPACE-complete problem; the alternation matches polynomial-space alternating computation. SAT is NP-complete, PRIMALITY is in $\\mathsf{P}$, and graph reachability is NL-complete."
+          "explain": "If a situation came back, the machine would run through the same steps again and never stop.",
+          "hint": "What happens if the same situation comes twice?"
+        },
+        {
+          "type": "mcq",
+          "q": "In the proof of the theorem of Savitch we ask twice about a path of half the length. Why does the memory not double each time?",
+          "choices": [
+            "Because the two paths have the same middle",
+            "Because the second question is easier",
+            "Because we answer the questions one after the other and use the same places",
+            "Because the paths are stored on the input tape"
+          ],
+          "answer": 2,
+          "explain": "Only the time doubles. At each level we store one middle situation, so the memory grows by the same amount from level to level.",
+          "hint": "What can be used again, and what cannot?"
         }
       ]
     },
@@ -208,39 +381,80 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The time hierarchy theorem implies which strict inclusion?",
+          "q": "What does the machine $D$ do on the code of a machine $M$ that is fast enough?",
           "choices": [
-            "$\\mathsf{P}\\subsetneq\\mathsf{NP}$.",
-            "$\\mathsf{P}\\subsetneq\\mathsf{EXP}$.",
-            "$\\mathsf{NP}\\subsetneq\\mathsf{PSPACE}$.",
-            "$\\mathsf{L}\\subsetneq\\mathsf{NL}$."
+            "It gives the same answer as $M$.",
+            "It gives the opposite of the answer of $M$.",
+            "It accepts always.",
+            "It runs forever."
           ],
           "answer": 1,
-          "explain": "Hartmanis–Stearns gives $\\mathrm{DTIME}(n^k)\\subsetneq\\mathrm{DTIME}(2^n)$ since $n^k\\log n^k=o(2^n)$. Taking the union over $k$: $\\mathsf{P}=\\bigcup_k\\mathrm{DTIME}(n^k)\\subsetneq\\mathrm{DTIME}(2^n)\\subseteq\\mathsf{EXP}$. The other separations remain open."
+          "explain": "So $D$ and $M$ disagree on this input, and they do not decide the same language."
         },
         {
           "type": "mcq",
-          "q": "What is the role of \"time-constructibility\" in the time hierarchy theorem?",
+          "q": "Which difference can be proved today?",
           "choices": [
-            "It guarantees the time bound is computable.",
-            "It lets the diagonalising machine count its own steps within the budget.",
-            "It is purely a technical convenience — any function works.",
-            "It ensures the function is polynomial."
+            "$\\mathsf P\\ne\\mathsf{NP}$",
+            "$\\mathsf{NP}\\ne\\mathsf{PSPACE}$",
+            "$\\mathsf P\\ne\\mathsf{PSPACE}$",
+            "$\\mathsf P\\ne\\mathsf{EXP}$"
           ],
-          "answer": 1,
-          "explain": "$g$ is time-constructible if there is a TM that, given $1^n$, computes $g(n)$ in time $O(g(n))$. The diagonal machine simulates the $i$-th machine but must <em>stop itself</em> after $g(n)$ steps to stay in $\\mathrm{DTIME}(g)$ — and that requires running its own clock alongside the simulation."
+          "answer": 3,
+          "explain": "It follows from the time hierarchy theorem. The other three are open."
         },
         {
           "type": "mcq",
-          "q": "Why is the space hierarchy theorem cleaner than the time one (no $\\log$ factor)?",
+          "q": "The time hierarchy theorem compares $\\mathrm{TIME}(f)$ and $\\mathrm{TIME}(g)$. Which pair does it separate?",
           "choices": [
-            "Space is bounded by time, so the $\\log$ is absorbed.",
-            "Universal simulation incurs constant space overhead, not logarithmic.",
-            "Space-constructible functions are smaller.",
-            "Space is always polynomial."
+            "$f=n^2$ and $g=n^3$",
+            "$f=n^2$ and $g=5n^2$",
+            "$f=n^3$ and $g=n^2$",
+            "$f=n^2$ and $g=n^2+n$"
           ],
-          "answer": 1,
-          "explain": "A universal TM simulating another in space $f$ uses $O(f)$ tape cells (encode the simulated tape on the universal one with constant overhead). Time simulation, by contrast, costs an extra $\\log f$ factor for tape-management bookkeeping — that is the $f\\log f=o(g)$ in the time theorem."
+          "answer": 0,
+          "explain": "$n^2\\log n^2=2n^2\\log n=o(n^3)$. In the pairs with $5n^2$ and $n^2+n$ both classes are the same."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$\\mathsf P\\ne\\mathsf{EXP}$ and $\\mathsf P\\subseteq\\mathsf{NP}\\subseteq\\mathsf{EXP}$. What follows?",
+          "choices": [
+            "$\\mathsf P\\ne\\mathsf{NP}$",
+            "$\\mathsf{NP}\\ne\\mathsf{EXP}$",
+            "At least one of $\\mathsf P\\ne\\mathsf{NP}$ and $\\mathsf{NP}\\ne\\mathsf{EXP}$ is true.",
+            "Exactly one of $\\mathsf P\\ne\\mathsf{NP}$ and $\\mathsf{NP}\\ne\\mathsf{EXP}$ is true."
+          ],
+          "answer": 2,
+          "explain": "If both were false, all three classes would be equal. It is possible that both are true.",
+          "hint": "What if both inclusions were equalities?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why may the input of $D$ contain extra signs after the code of $M$?",
+          "choices": [
+            "So that $D$ can store its result there",
+            "So that $M$ gets faster",
+            "So that there are inputs that are long enough for the simulation of $M$ to end in time",
+            "So that all codes have the same length"
+          ],
+          "answer": 2,
+          "explain": "The bounds hold only for large $n$. A single short code would perhaps not be long enough.",
+          "hint": "For which $n$ is $c\\,f(n)\\log f(n)\\lt g(n)$?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why is $\\mathsf{NL}\\ne\\mathsf{PSPACE}$?",
+          "choices": [
+            "$\\mathsf{NL}\\subseteq\\mathrm{SPACE}(\\log^2n)$ by Savitch, and $\\log^2n=o(n)$, so the space hierarchy theorem applies.",
+            "Because $\\mathsf{NL}$ has only finitely many languages",
+            "Because $\\mathsf{NL}=\\mathsf P$ and $\\mathsf P\\ne\\mathsf{PSPACE}$",
+            "Because nondeterministic machines are weaker"
+          ],
+          "answer": 0,
+          "explain": "$\\mathrm{SPACE}(\\log^2n)\\subsetneq\\mathrm{SPACE}(n)\\subseteq\\mathsf{PSPACE}$. It is not known if $\\mathsf{NL}=\\mathsf P$.",
+          "hint": "Combine the two theorems on memory."
         }
       ]
     }

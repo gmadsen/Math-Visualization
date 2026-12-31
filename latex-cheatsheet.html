@@ -85,6 +85,13 @@
   .cheat-controls .srow{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
   .cheat-controls input.search{flex:1;min-width:200px;max-width:420px}
   .cheat-controls .chips{display:flex;gap:.4rem;flex-wrap:wrap}
+  /* On a phone the kinds are one row to swipe, so the matches stay close to the search. */
+  @media (max-width:700px){
+    .cheat-controls .srow:has(> .chips){min-width:0;overflow-x:auto;padding-bottom:.3rem}
+    .cheat-controls .chips{flex-wrap:nowrap}
+    .cheat-controls .chip{flex:none}
+  }
+  main.is-filtered > section.cat{margin-top:1.4rem}
   .cheat-controls .chip{font-size:.82rem;padding:.2rem .65rem;border-radius:999px;
     border:1px solid var(--line);background:var(--panel2);color:var(--mute);cursor:pointer;
     user-select:none;transition:color 120ms ease, border-color 120ms ease, background 120ms ease}
@@ -92,9 +99,19 @@
   .cheat-controls .chip[aria-pressed="true"]{color:var(--yellow-soft);background:var(--tint-yellow);border-color:var(--yellow)}
   .cheat-controls .count{color:var(--mute);font-size:.85rem;margin-left:.4rem}
   section.cat.hidden{display:none}
-  section.cat .empty{color:var(--mute);font-style:italic;padding:.6rem .2rem;display:none}
-  section.cat.no-matches .empty{display:block}
-  section.cat.no-matches table.macros{display:none}
+  aside.sidetoc li.hidden, nav.toc a.hidden{display:none}
+  .cheat-said{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);z-index:60;max-width:90vw;
+    padding:.4rem .9rem;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);
+    font-size:.9rem;visibility:hidden}
+  .cheat-said.on{visibility:visible}
+  .cheat-none{margin:1.6rem 0}
+  .cheat-none[hidden]{display:none}
+  .cheat-none button{margin-left:.6rem}
+  /* A command is a button that copies it, drawn as the code it holds. */
+  table.macros .copy{display:inline-block;max-width:100%;padding:0;margin:0;border:0;background:none;
+    color:inherit;font:inherit;text-align:left;cursor:copy}
+  table.macros .copy:hover code{color:var(--yellow)}
+  table.macros .copy:focus-visible{outline:2px solid var(--yellow);outline-offset:2px;border-radius:4px}
 
 </style>
 <link rel="stylesheet" href="./css/theme-light.css">
@@ -126,15 +143,15 @@
 
 <section class="hero">
   <h1>LaTeX / KaTeX macro cheatsheet</h1>
-  <p class="sub">Every command the notebook's maths can use, grouped by kind. Type to search the commands and their notes, or pick one or more kinds to see only those.</p>
+  <p class="sub">Every command the notebook's maths can use, grouped by kind. Type to search the commands and their notes, or pick one or more kinds to see only those. Press a command to copy it.</p>
 
   <div class="widget" id="w-controls">
     <div class="hd"><div class="ttl">Filter the cheatsheet</div><div class="hint">search, or pick kinds</div></div>
     <div class="cheat-controls">
       <div class="srow">
         <input type="text" class="search" id="cheat-search" placeholder="type to filter (e.g. alpha, arrow, mathbb)…" autocomplete="off" aria-label="Filter macros">
-        <button type="button" id="cheat-reset">reset</button>
-        <span class="count" id="cheat-count"></span>
+        <button type="button" id="cheat-reset">Show all</button>
+        <span class="count" id="cheat-count" role="status"></span>
       </div>
       <div class="srow">
         <div class="chips" id="cheat-chips" role="group" aria-label="Show only these kinds"></div>
@@ -142,6 +159,8 @@
     </div>
   </div>
 </section>
+
+<p class="cheat-none" id="cheat-none" hidden><span></span><button type="button">Show all commands</button></p>
 
 <section class="cat" id="greek" data-cat="greek" data-label="Greek">
 <h2>1. Greek letters</h2>
@@ -220,7 +239,6 @@
       <tr><td class="src"><code>\varOmega</code></td><td class="rend">$\varOmega$</td><td class="note">italic uppercase</td></tr>
     </tbody>
   </table>
-  <div class="empty">No matches in this category.</div>
 </div>
 </section>
 
@@ -369,7 +387,6 @@
       <tr><td class="src"><code>\multimap</code></td><td class="rend">$\multimap$</td><td class="note">linear implication</td></tr>
     </tbody>
   </table>
-  <div class="empty">No matches in this category.</div>
 </div>
 </section>
 
@@ -466,7 +483,6 @@
       <tr><td class="src"><code>\xtwoheadleftarrow{}</code></td><td class="rend">$\xtwoheadleftarrow{}$</td><td class="note">labeled two-head L</td></tr>
     </tbody>
   </table>
-  <div class="empty">No matches in this category.</div>
 </div>
 </section>
 
@@ -517,7 +533,6 @@
       <tr><td class="src"><code>\bigwedge</code></td><td class="rend">$\bigwedge$</td><td class="note">big and</td></tr>
     </tbody>
   </table>
-  <div class="empty">No matches in this category.</div>
 </div>
 </section>
 
@@ -653,7 +668,6 @@
       <tr><td class="src"><code>\divideontimes</code></td><td class="rend">$\divideontimes$</td><td class="note">divide-on-times</td></tr>
     </tbody>
   </table>
-  <div class="empty">No matches in this category.</div>
 </div>
 </section>
 
@@ -696,7 +710,6 @@
       <tr><td class="src"><code>\bigm \Bigm \biggm \Biggm</code></td><td class="rend">$\bigm| \Bigm| \biggm| \Biggm|$</td><td class="note">variants: middle</td></tr>
     </tbody>
   </table>
-  <div class="empty">No matches in this category.</div>
 </div>
 </section>
 
@@ -747,7 +760,6 @@
       <tr><td class="src"><code>\nolimits</code></td><td class="rend">$\sum\nolimits_k$</td><td class="note">force side</td></tr>
     </tbody>
   </table>
-  <div class="empty">No matches in this category.</div>
 </div>
 </section>
 
@@ -798,7 +810,6 @@
       <tr><td class="src"><code>\fbox{x}</code></td><td class="rend">$\fbox{x}$</td><td class="note">box (\fbox)</td></tr>
     </tbody>
   </table>
-  <div class="empty">No matches in this category.</div>
 </div>
 </section>
 
@@ -831,7 +842,6 @@
       <tr><td class="src"><code>\begin{subarray}{l} i &lt; n \\ j &gt; 0 \end{subarray}</code></td><td class="rend">$\sum_{\begin{subarray}{l} i &lt; n \\ j &gt; 0 \end{subarray}}$</td><td class="note">subscript stack</td></tr>
     </tbody>
   </table>
-  <div class="empty">No matches in this category.</div>
 </div>
 </section>
 
@@ -929,9 +939,10 @@
       <tr><td class="src"><code>\H{o} \c{c} \v{e} \u{a} \r{o} \b{x} \d{x} \t{ae} \l \o \O \aa \AA \ss</code></td><td class="rend"><span style="font-family:serif">Ö ç ě ă o̊ x̱ ẋ a͡e ł ø Ø å Å ß</span></td><td class="note">text accents &amp; ligatures</td></tr>
     </tbody>
   </table>
-  <div class="empty">No matches in this category.</div>
 </div>
 </section>
+
+<div class="cheat-said" id="cheat-said" role="status"></div>
 
 <footer>Part of the Interactive Mathematics Notebook</footer>
 </main>
@@ -947,6 +958,8 @@
   const resetBtn = $('#cheat-reset');
   const countEl = $('#cheat-count');
   const chipsEl = $('#cheat-chips');
+  const none = $('#cheat-none');
+  const said = $('#cheat-said');
 
   // One chip per section (data-label / data-cat). None picked shows every
   // section; picking some shows only those.
@@ -982,8 +995,16 @@
     });
   });
 
+  // The contents rail and the bar list only the sections on the page.
+  // (js/sidetoc.js builds the rail before the first filter.)
+  function listInContents(sec, on){
+    $$(`aside.sidetoc a[href="#${sec.id}"], nav.toc a[href="#${sec.id}"]`).forEach(a =>
+      (a.closest('aside.sidetoc li') || a).classList.toggle('hidden', !on));
+  }
+
   function apply(){
     const q = (search.value || '').trim().toLowerCase();
+    document.querySelector('main').classList.toggle('is-filtered', !!q || picked.size > 0);
     let shown = 0, total = 0;
     // Reset section counters
     const perSecShown = new Map();
@@ -1000,23 +1021,62 @@
         perSecShown.set(r.sec, (perSecShown.get(r.sec) || 0) + 1);
       }
     }
-    // Toggle sections themselves: hide the ones not picked; mark "no-matches" on a shown one with none.
+    // A section with nothing to show goes, so the first match follows the controls.
     sections.forEach(sec => {
-      const catOn = isOn(sec);
-      sec.classList.toggle('hidden', !catOn);
-      sec.classList.toggle('no-matches', catOn && perSecShown.get(sec) === 0 && !!q);
+      const on = perSecShown.get(sec) > 0;
+      sec.classList.toggle('hidden', !on);
+      listInContents(sec, on);
     });
+    // One way back at a time: the button beside the search, or, with no match, the one in the message.
+    none.hidden = shown > 0;
+    none.firstChild.textContent = `No command matches “${search.value.trim()}”${picked.size ? ' among the kinds you picked' : ''}.`;
+    resetBtn.hidden = !shown || (!q && !picked.size);
     countEl.textContent = q || picked.size
       ? `${shown} of ${total} commands`
       : `${total} commands of ${sections.length} kinds`;
   }
 
-  search.addEventListener('input', apply);
-  resetBtn.addEventListener('click', () => {
+  search.addEventListener('input', () => {
+    apply();
+    // On a small screen the first match can still be below it: bring the search up under the bar.
+    const first = search.value.trim() && (rows.find(r => !r.tr.classList.contains('hidden')) || {}).tr;
+    if (first && first.getBoundingClientRect().bottom > innerHeight * 0.6)
+      scrollBy({ top: search.getBoundingClientRect().top - 90, behavior: 'instant' });
+  });
+  function showAll(){
     search.value = '';
     picked.clear();
     $$('.chip', chipsEl).forEach(c => setChip(c, false));
     apply();
+    search.focus();   // the button pressed is gone
+  }
+  resetBtn.addEventListener('click', showAll);
+  none.querySelector('button').addEventListener('click', showAll);
+
+  // ---- Copying a command ----
+  $$('table.macros td.src > code').forEach(code => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'copy';
+    b.title = 'Copy';
+    code.replaceWith(b);
+    b.appendChild(code);
+  });
+  document.querySelector('main').addEventListener('click', async e => {
+    const b = e.target.closest('.copy');
+    if (!b) return;
+    const text = b.textContent;
+    let done = true;
+    try { await navigator.clipboard.writeText(text); }
+    catch (_) {
+      // No clipboard for a page opened from a file: select the command and use the old way.
+      getSelection().selectAllChildren(b);
+      done = document.execCommand('copy');
+    }
+    said.textContent = done ? `Copied ${text}` : 'Copying failed: your browser blocked the clipboard.';
+    said.classList.add('on');
+    clearTimeout(said.timer);
+    said.timer = setTimeout(() => said.classList.remove('on'), 1800);
   });
 
   apply();

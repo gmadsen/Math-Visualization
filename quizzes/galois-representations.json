@@ -6,72 +6,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A Galois representation of $G_\\mathbb{Q}$ is a:",
+          "q": "Two matrices describe the same map in two different bases. Which of these numbers is always the same for both?",
           "choices": [
-            "any homomorphism $G_\\mathbb{Q}\\to\\mathrm{GL}_n(K)$, no topology required",
-            "continuous homomorphism $\\rho:G_\\mathbb{Q}\\to\\mathrm{GL}_n(K)$ for $K\\in\\{\\mathbb{C},\\bar{\\mathbb{Q}}_\\ell,\\bar{\\mathbb{F}}_\\ell\\}$",
-            "finite-index subgroup of $\\mathrm{GL}_n(\\mathbb{Z})$",
-            "automorphism of $\\bar{\\mathbb{Q}}$ that fixes $\\mathbb{Q}$"
-          ],
-          "answer": 1,
-          "hint": "$G_\\mathbb{Q}$ is a profinite group with a topology. What should a representation respect besides the group law?",
-          "explain": "By definition $\\rho$ is a continuous homomorphism from the profinite group $G_\\mathbb{Q}$ to a linear group; continuity against the target's topology (complex, $\\ell$-adic, or mod-$\\ell$) is what distinguishes Artin, $\\ell$-adic, and residual representations."
-        },
-        {
-          "type": "mcq",
-          "q": "Which statement about Artin representations (coefficients in $\\mathbb{C}$) is correct?",
-          "choices": [
-            "they can have infinite image",
-            "they must be 1-dimensional",
-            "they factor through $\\operatorname{Gal}(L/\\mathbb{Q})$ for some finite Galois $L/\\mathbb{Q}$",
-            "they cannot be irreducible"
+            "The entry in the upper left corner",
+            "The number of zeros",
+            "The trace",
+            "The sum of all entries"
           ],
           "answer": 2,
-          "hint": "$\\mathrm{GL}_n(\\mathbb{C})$ has a neighbourhood of the identity that contains no nontrivial subgroup. What does that do to the image of a small open subgroup of $G_\\mathbb{Q}$?",
-          "explain": "Continuity $G_\\mathbb{Q}\\to\\mathrm{GL}_n(\\mathbb{C})$ with the discrete image topology (any compact subgroup of $\\mathrm{GL}_n(\\mathbb{C})$ is a real Lie group with no small profinite subgroups) forces finite image, i.e. factorisation through some finite $\\operatorname{Gal}(L/\\mathbb{Q})$."
+          "explain": "$\\operatorname{tr}(B^{-1}MB)=\\operatorname{tr}M$. The other three depend on the basis."
         },
         {
           "type": "numeric",
-          "q": "For the $\\ell$-adic cyclotomic character $\\chi:G_\\mathbb{Q}\\to\\mathbb{Z}_\\ell^\\times$, what is $\\chi(\\mathrm{Frob}_p)$ when $p\\ne\\ell$ is unramified? (Take $p=7$.)",
-          "answer": 7,
+          "q": "Frobenius permutes the five roots of a polynomial in a cycle of length $2$ and a cycle of length $3$. What is the trace of the permutation matrix?",
+          "answer": 0,
           "tol": 0.000001,
-          "explain": "On $\\mu_{\\ell^n}$, $\\mathrm{Frob}_p$ acts by $\\zeta\\mapsto\\zeta^p$, so $\\chi(\\mathrm{Frob}_p)=p$. For $p=7$ the value is $7$."
+          "explain": "The trace counts the fixed roots, and there are none."
+        },
+        {
+          "type": "mcq",
+          "q": "What does an element of $G_{\\mathbb Q}$ do with $\\sqrt2$?",
+          "choices": [
+            "It maps it to $\\sqrt2$ or to $-\\sqrt2$.",
+            "It can map it to any real number.",
+            "It maps it to $2$.",
+            "It always fixes it."
+          ],
+          "answer": 0,
+          "explain": "It maps roots of $x^2-2$ to roots of $x^2-2$."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "Let $\\rho:G_\\mathbb{Q}\\to\\mathrm{GL}_2(\\bar{\\mathbb{Q}}_\\ell)$ be an $\\ell$-adic representation and $\\sigma\\in G_\\mathbb{Q}$ an element of infinite order. Which property is NOT guaranteed to hold for $\\rho(\\sigma)$?",
+          "q": "Why has a continuous representation of $G_{\\mathbb Q}$ over $\\mathbb C$ a finite image?",
           "choices": [
-            "$\\rho(\\sigma)$ has finite order",
-            "$\\rho(\\sigma)\\in\\mathrm{GL}_2(\\bar{\\mathbb{Q}}_\\ell)$",
-            "$\\rho$ evaluated on the topological closure $\\overline{\\langle\\sigma\\rangle}$ is continuous",
-            "$\\rho$ is a group homomorphism"
+            "The trace is a whole number.",
+            "$G_{\\mathbb Q}$ is finite.",
+            "$\\operatorname{GL}_n(\\mathbb C)$ is finite.",
+            "Near $I$ there is no subgroup of $\\operatorname{GL}_n(\\mathbb C)$ except $\\{I\\}$."
           ],
-          "answer": 0,
-          "hint": "Continuity forces $\\rho$ to factor through a finite quotient in the complex case only via compactness.",
-          "explain": "For Artin (complex) representations continuity forces finite image, but $\\ell$-adic representations can have infinite image — e.g., the cyclotomic character. An element $\\sigma$ of infinite order in $G_\\mathbb{Q}$ need not map to a matrix of finite order."
-        },
-        {
-          "type": "mcq",
-          "q": "Consider the proof that every continuous $\\rho:G_\\mathbb{Q}\\to\\mathrm{GL}_n(\\mathbb{C})$ has finite image. Which step is the critical one?",
-          "choices": [
-            "Any Hausdorff quotient of a profinite group is profinite, and $\\mathrm{GL}_n(\\mathbb{C})$ contains no infinite profinite subgroup because its subgroups that are both compact and totally disconnected are finite",
-            "The image is a closed subgroup of a compact Lie group, hence finite by dimension counting",
-            "$G_\\mathbb{Q}$ is finite, so any homomorphic image is finite",
-            "All representations of Galois groups have finite image by the Langlands program"
-          ],
-          "answer": 0,
-          "hint": "Compact image plus discreteness of $GL_n(\\mathbb{C})$ subgroup structure restricts the image.",
-          "explain": "The key step: $G_\\mathbb{Q}$ is profinite (compact, totally disconnected), so any continuous image in $\\mathrm{GL}_n(\\mathbb{C})$ must be compact and totally disconnected. But $\\mathrm{GL}_n(\\mathbb{C})$ is a real Lie group; its compact totally disconnected subgroups are finite (they have no small subgroups by a theorem on Lie groups)."
+          "answer": 3,
+          "explain": "The elements that fix a large enough finite extension are mapped to a subgroup near $I$, so to $I$.",
+          "hint": "Which elements of $G_{\\mathbb Q}$ are close to the identity?"
         },
         {
           "type": "numeric",
-          "q": "The mod-$\\ell$ cyclotomic character $\\bar\\chi_\\ell:G_\\mathbb{Q}\\to(\\mathbb{Z}/\\ell\\mathbb{Z})^\\times$ satisfies $\\bar\\chi_\\ell(\\mathrm{Frob}_p)\\equiv p\\pmod{\\ell}$ for $p\\ne\\ell$. For $\\ell=5$ and $p=11$, what is $\\bar\\chi_5(\\mathrm{Frob}_{11})$?",
-          "answer": 1,
+          "q": "A cubic has exactly one root modulo $p$, and $p$ does not divide its discriminant. What is the determinant of the permutation matrix of $\\mathrm{Frob}_p$?",
+          "answer": -1,
           "tol": 0.000001,
-          "hint": "The cyclotomic character acts by $\\ell$-th power on roots of unity.",
-          "explain": "$11\\equiv 1\\pmod{5}$, so $\\bar\\chi_5(\\mathrm{Frob}_{11})=1$."
+          "explain": "Frobenius fixes one root and swaps the other two. A swap has the determinant $-1$.",
+          "hint": "What happens to the two other roots?"
+        },
+        {
+          "type": "mcq",
+          "q": "A cubic $f$ has no roots modulo $p$, and $p$ does not divide its discriminant. In the plane of the triangle, what is the characteristic polynomial of $\\mathrm{Frob}_p$?",
+          "choices": [
+            "$t^2-1$",
+            "$t^2+t+1$",
+            "$t^2-2t+1$",
+            "$t^2$"
+          ],
+          "answer": 1,
+          "explain": "Frobenius is a cycle of all three roots, so a turn by $120^\\circ$. It has the trace $-1$ and the determinant $1$.",
+          "hint": "Which symmetry of the triangle moves all three corners?"
         }
       ]
     },
@@ -79,66 +77,71 @@
       "title": "Frobenius traces and compatibility",
       "questions": [
         {
+          "type": "numeric",
+          "q": "An elliptic curve has $9$ points modulo $7$. What is $a_7$?",
+          "answer": -1,
+          "tol": 0.000001,
+          "explain": "$a_7=7+1-9$."
+        },
+        {
           "type": "mcq",
-          "q": "For an elliptic curve $E/\\mathbb{Q}$ with good reduction at $p$, the characteristic polynomial of $\\rho_{E,\\ell}(\\mathrm{Frob}_p)$ on the Tate module is:",
+          "q": "What is $\\chi_\\ell(\\mathrm{Frob}_p)$ for the cyclotomic character and $p\\ne\\ell$?",
           "choices": [
-            "$t^2 - p\\,t + a_p$",
-            "$t^2 - a_p\\,t + p$",
-            "$t^2 + a_p\\,t - p$",
-            "$t - a_p$"
+            "$\\ell$",
+            "$p$",
+            "$1$",
+            "$p+1$"
           ],
           "answer": 1,
-          "explain": "The determinant is the cyclotomic character, so $\\det=p$, and the trace is the Frobenius trace $a_p$: $\\det(tI-\\rho(\\mathrm{Frob}_p))=t^2-a_p t+p$."
+          "explain": "Frobenius raises roots of $1$ to the power $p$."
         },
         {
-          "type": "numeric",
-          "q": "An elliptic curve $E/\\mathbb{Q}$ has good reduction at $p=11$ and $|\\tilde E(\\mathbb{F}_{11})|=10$. Compute $a_{11}=p+1-|\\tilde E(\\mathbb{F}_p)|$.",
-          "answer": 2,
-          "tol": 0.000001,
-          "explain": "$a_{11}=11+1-10=2$. This is the trace of $\\mathrm{Frob}_{11}$ on $V_\\ell E$."
-        },
-        {
-          "type": "numeric",
-          "q": "By Hasse, $|a_p|\\le 2\\sqrt{p}$. What is the largest integer $a_p$ can be for $p=37$?",
-          "answer": 12,
-          "tol": 0.000001,
-          "explain": "$2\\sqrt{37}\\approx 12.166$, so the largest integer value of $a_p$ is $12$."
+          "type": "mcq",
+          "q": "$E$ is an elliptic curve modulo $p$, and $p\\ne\\ell$. What is $\\det\\rho_{E,\\ell}(\\mathrm{Frob}_p)$?",
+          "choices": [
+            "$\\sqrt p$",
+            "$a_p$",
+            "$1$",
+            "$p$"
+          ],
+          "answer": 3,
+          "explain": "The determinant of $\\rho_{E,\\ell}$ is the cyclotomic character."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "The Weil conjectures (proved by Deligne) state that for a smooth projective variety over $\\mathbb{F}_q$, the eigenvalues of Frobenius on $H^i_{\\text{ét}}$ have absolute value $q^{i/2}$. For an elliptic curve this gives $|\\alpha|=|\\beta|=\\sqrt{p}$ where $t^2-a_p t+p=(t-\\alpha)(t-\\beta)$. Which of the following is a valid chain of implications?",
+          "q": "Which number of points is impossible for an elliptic curve over $\\mathbb F_5$?",
           "choices": [
-            "Weil conjectures $\\Rightarrow$ $|\\alpha|=\\sqrt{p}$ $\\Rightarrow$ $|a_p|=|\\alpha+\\beta|\\le|\\alpha|+|\\beta|=2\\sqrt{p}$ (Hasse bound)",
-            "Hasse bound $\\Rightarrow$ $|a_p|\\le 2\\sqrt{p}$ $\\Rightarrow$ eigenvalues have norm $p$",
-            "GRH $\\Rightarrow$ Weil conjectures $\\Rightarrow$ Hasse bound",
-            "Hasse bound implies the eigenvalues are real"
+            "$11$",
+            "$6$",
+            "$10$",
+            "$2$"
           ],
           "answer": 0,
-          "hint": "Weil II shows Frobenius eigenvalues are algebraic integers of bounded archimedean size.",
-          "explain": "The Weil conjectures give $|\\alpha|=|\\beta|=\\sqrt{p}$; the triangle inequality then recovers Hasse's $|a_p|\\le 2\\sqrt{p}$. This is the correct logical chain: Weil conjectures are the deep statement, and the Hasse bound follows as a corollary."
+          "explain": "$|a_5|\\le2\\sqrt5\\lt4.5$, so the number lies between $2$ and $10$.",
+          "hint": "Use the theorem of Hasse."
         },
         {
           "type": "numeric",
-          "q": "For the elliptic curve $E:y^2=x^3-x$ over $\\mathbb{F}_5$, the points are $(0,0),(1,0),(4,0),(2,1),(2,4),(3,2),(3,3)$ plus the point at infinity, giving $|E(\\mathbb{F}_5)|=8$. Compute $a_5$.",
-          "answer": -2,
+          "q": "For an elliptic curve $a_3=0$ and $\\ell=5$. The matrix $M=\\rho_{E,5}(\\mathrm{Frob}_3)$ satisfies $M^2=cI$. What is $c$?",
+          "answer": -3,
           "tol": 0.000001,
-          "hint": "Use $a_5 = 5 + 1 - |E(\\mathbb{F}_5)|$.",
-          "explain": "$a_5=5+1-|E(\\mathbb{F}_5)|=6-8=-2$. The characteristic polynomial of $\\mathrm{Frob}_5$ is $t^2+2t+5$."
+          "explain": "The characteristic polynomial is $t^2+3$, and a matrix is a root of its own characteristic polynomial.",
+          "hint": "Write down the characteristic polynomial."
         },
         {
           "type": "mcq",
-          "q": "Two $\\ell$-adic representations $\\rho_1,\\rho_2:G_\\mathbb{Q}\\to\\mathrm{GL}_n(\\bar{\\mathbb{Q}}_\\ell)$ that are both unramified outside a finite set $S$ and satisfy $\\operatorname{tr}\\rho_1(\\mathrm{Frob}_p)=\\operatorname{tr}\\rho_2(\\mathrm{Frob}_p)$ for all $p\\notin S$ are related by the Chebotarev density theorem as follows:",
+          "q": "All nine points of order dividing $3$ of an elliptic curve have coordinates in $\\mathbb F_p$, with $p\\ne3$. What follows for $p$?",
           "choices": [
-            "They are isomorphic as representations",
-            "They have the same semisimplification: $\\rho_1^{\\mathrm{ss}}\\cong\\rho_2^{\\mathrm{ss}}$",
-            "They differ by a twist by the cyclotomic character",
-            "They must both be reducible"
+            "$p\\equiv2$ modulo $3$",
+            "$p\\equiv1$ modulo $9$",
+            "$p\\equiv1$ modulo $3$",
+            "Nothing"
           ],
-          "answer": 1,
-          "hint": "Chebotarev density plus traces match uniquely when semisimplifications agree.",
-          "explain": "Chebotarev implies Frobenius elements are dense, so equal traces at almost all primes forces equal characteristic polynomials for all $g\\in G_\\mathbb{Q}$. By Brauer–Nesbitt, two semisimple representations with the same character are isomorphic; hence $\\rho_1^{\\mathrm{ss}}\\cong\\rho_2^{\\mathrm{ss}}$."
+          "answer": 2,
+          "explain": "Then the matrix of Frobenius modulo $3$ is $I$. Its determinant is $1$, and it is also $p$ modulo $3$.",
+          "hint": "Compare two ways to get the determinant."
         }
       ]
     },
@@ -147,70 +150,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Let $\\rho:G_\\mathbb{Q}\\to\\mathrm{GL}_2(\\bar{\\mathbb{Q}}_\\ell)$ be reducible but not semisimple, with an invariant line on which $G_\\mathbb{Q}$ acts by $\\chi_1$ and quotient $\\chi_2$. What is $\\rho^{\\mathrm{ss}}$?",
+          "q": "Which of these maps keeps exactly one line through $0$ in the plane $\\mathbb R^2$?",
           "choices": [
-            "the zero representation",
-            "$\\chi_1\\oplus\\chi_2$",
-            "$\\chi_1\\otimes\\chi_2$",
-            "$\\chi_1$ alone"
+            "$2I$",
+            "The matrix with the rows $(2,0)$ and $(0,3)$",
+            "The matrix with the rows $(2,1)$ and $(0,2)$",
+            "A turn by $90^\\circ$"
           ],
-          "answer": 1,
-          "explain": "Semisimplification replaces a Jordan–Hölder filtration by the direct sum of its graded pieces. The graded pieces here are $\\chi_1$ and $\\chi_2$, so $\\rho^{\\mathrm{ss}}=\\chi_1\\oplus\\chi_2$."
+          "answer": 2,
+          "explain": "Its only eigenvalue is $2$, and it is not $2I$. The second one keeps two lines, and the turn keeps none."
         },
         {
           "type": "mcq",
-          "q": "Why do Frobenius traces fail to distinguish $\\rho$ from $\\rho^{\\mathrm{ss}}$?",
+          "q": "What do $\\rho$ and its semisimplification $\\rho^{\\mathrm{ss}}$ always have in common?",
           "choices": [
-            "because $\\rho$ and $\\rho^{\\mathrm{ss}}$ have the same determinant",
-            "because trace is additive on short exact sequences, so $\\operatorname{tr}\\rho(\\mathrm{Frob}_p)=\\operatorname{tr}\\rho^{\\mathrm{ss}}(\\mathrm{Frob}_p)$",
-            "because Frobenius is unipotent",
-            "because $G_\\mathbb{Q}$ is abelian"
+            "The same matrices",
+            "The same characteristic polynomials",
+            "The same subspaces that are kept",
+            "The same kernel"
           ],
           "answer": 1,
-          "explain": "For any filtration $0\\subset V_1\\subset V$ by $G$-stable subspaces, $\\operatorname{tr}(g\\mid V)=\\operatorname{tr}(g\\mid V_1)+\\operatorname{tr}(g\\mid V/V_1)=\\operatorname{tr}(g\\mid\\mathrm{gr}\\,V)$. So the trace only depends on $\\rho^{\\mathrm{ss}}$."
+          "explain": "The blocks above the diagonal do not enter the characteristic polynomial."
         },
         {
           "type": "numeric",
-          "q": "Suppose $\\rho^{\\mathrm{ss}}=\\chi\\oplus\\mathbf{1}$ where $\\chi$ is the $\\ell$-adic cyclotomic character. Compute $\\operatorname{tr}\\rho(\\mathrm{Frob}_5)$ at an unramified prime $p=5$.",
-          "answer": 6,
+          "q": "All matrices of $\\rho$ have the rows $(\\chi(\\sigma),b(\\sigma))$ and $(0,1)$, where $\\chi$ is the cyclotomic character for $\\ell=5$. What is the trace of $\\rho(\\mathrm{Frob}_7)$?",
+          "answer": 8,
           "tol": 0.000001,
-          "explain": "$\\operatorname{tr}\\rho(\\mathrm{Frob}_5)=\\operatorname{tr}\\rho^{\\mathrm{ss}}(\\mathrm{Frob}_5)=\\chi(\\mathrm{Frob}_5)+1=5+1=6$."
+          "explain": "The trace is $\\chi(\\mathrm{Frob}_7)+1=7+1$."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "Let $\\rho=\\begin{pmatrix}\\chi & *\\\\ 0 & 1\\end{pmatrix}$ be a non-split extension of $\\mathbf{1}$ by $\\chi$ (cyclotomic). Which statement correctly identifies $\\rho$ vs $\\rho^{\\mathrm{ss}}$ and their Frobenius traces?",
+          "q": "Two representations over $\\mathbb Q_\\ell$ have the same trace at every $\\mathrm{Frob}_p$ outside a finite set of primes. Which further condition makes sure that they are isomorphic?",
           "choices": [
-            "$\\rho^{\\mathrm{ss}}=\\chi\\oplus\\mathbf{1}$; $\\operatorname{tr}\\rho(\\mathrm{Frob}_p)=p+1$ for unramified $p$; yet $\\rho\\not\\cong\\rho^{\\mathrm{ss}}$ since the extension class is nontrivial",
-            "$\\rho^{\\mathrm{ss}}=\\chi\\otimes\\mathbf{1}$; trace equals $p-1$",
-            "$\\rho=\\rho^{\\mathrm{ss}}$ because all reducible representations are semisimple",
-            "$\\operatorname{tr}\\rho(\\mathrm{Frob}_p)=0$ for all unramified $p$"
+            "Both have the determinant $1$.",
+            "Both have the same dimension.",
+            "Both are ramified at the same primes.",
+            "Both are semisimple."
           ],
-          "answer": 0,
-          "hint": "Non-split extensions and split ones share the same semisimplification.",
-          "explain": "Semisimplification of a non-split extension $0\\to\\chi\\to\\rho\\to\\mathbf{1}\\to 0$ is $\\chi\\oplus\\mathbf{1}$. Frobenius trace equals $\\chi(\\mathrm{Frob}_p)+1=p+1$ for unramified $p$. The extension itself is nontrivial (e.g., arises in the $\\ell$-adic rep associated to a CM elliptic curve at supersingular primes), so $\\rho\\ncong\\rho^{\\mathrm{ss}}$."
+          "answer": 3,
+          "explain": "Without this condition the blocks above the diagonal can be different.",
+          "hint": "What do the traces not see?"
         },
         {
           "type": "mcq",
-          "q": "Which is the correct counterexample showing that $\\rho^{\\mathrm{ss}}\\cong\\sigma^{\\mathrm{ss}}$ does NOT imply $\\rho\\cong\\sigma$?",
+          "q": "Why are the traces at Frobenius elements enough to know the traces of all $\\sigma$?",
           "choices": [
-            "A non-split extension $0\\to\\chi\\to\\rho\\to\\mathbf{1}\\to 0$ and the split $\\sigma=\\chi\\oplus\\mathbf{1}$ both have $\\rho^{\\mathrm{ss}}\\cong\\sigma^{\\mathrm{ss}}\\cong\\chi\\oplus\\mathbf{1}$, yet $\\rho\\not\\cong\\sigma$ when the extension class is nontrivial in $\\operatorname{Ext}^1_{G}(\\mathbf{1},\\chi)$",
-            "Two irreducible representations with the same dimension but different traces",
-            "The zero representation and any nontrivial representation",
-            "Any two representations of the same dimension are semisimplification-equivalent"
+            "The other traces are $0$.",
+            "Every $\\sigma$ is a Frobenius element.",
+            "By Chebotarev there are Frobenius elements as close to $\\sigma$ as we want, and the trace is continuous.",
+            "The trace of $\\sigma$ is always a whole number."
           ],
-          "answer": 0,
-          "hint": "Find a reducible representation whose semisimplification equals an indecomposable one.",
-          "explain": "Semisimplification loses information about extension classes. A non-split extension and the direct sum share the same semisimplification; this is the canonical counterexample. Extensions are classified by $H^1(G_\\mathbb{Q}, \\chi\\otimes\\mathbf{1}^\\vee)=H^1(G_\\mathbb{Q},\\chi)$, which can be nontrivial."
+          "answer": 2,
+          "explain": "In each finite Galois group every element is a Frobenius for some prime.",
+          "hint": "What does the theorem of Chebotarev say about finite Galois groups?"
         },
         {
-          "type": "numeric",
-          "q": "Let $\\rho^{\\mathrm{ss}}=\\chi^2\\oplus\\chi\\oplus\\mathbf{1}$ where $\\chi$ is the $\\ell$-adic cyclotomic character. Compute $\\operatorname{tr}\\rho(\\mathrm{Frob}_3)$ for the unramified prime $p=3$.",
-          "answer": 13,
-          "tol": 0.000001,
-          "hint": "The determinant multiplies character weights; here $2+1+0=3$.",
-          "explain": "$\\operatorname{tr}\\rho(\\mathrm{Frob}_3)=\\chi(\\mathrm{Frob}_3)^2+\\chi(\\mathrm{Frob}_3)+1=9+3+1=13$."
+          "type": "mcq",
+          "q": "A representation over $\\mathbb C$ has a finite image. Which matrix can be the image of some $\\sigma$?",
+          "choices": [
+            "The one with the rows $(0,-1)$ and $(1,0)$",
+            "The one with the rows $(2,0)$ and $(0,1)$",
+            "The one with the rows $(1,1)$ and $(0,1)$",
+            "The one with the rows $(1,0)$ and $(0,3)$"
+          ],
+          "answer": 0,
+          "explain": "In a finite group some power of each element is $I$. Only the turn by $90^\\circ$ has this property.",
+          "hint": "Look at the powers of each matrix."
         }
       ]
     },
@@ -219,70 +227,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A Galois representation $\\rho:G_\\mathbb{Q}\\to\\mathrm{GL}_n(K)$ is unramified at a prime $p$ when:",
+          "q": "When is a representation $\\rho$ unramified at $p$?",
           "choices": [
-            "$\\rho(\\mathrm{Frob}_p)=I$",
-            "the inertia subgroup $I_p$ is in the kernel of $\\rho$",
-            "$p$ does not divide $n$",
-            "$\\rho$ is irreducible"
+            "If $\\rho(\\mathrm{Frob}_p)=I$",
+            "If $\\rho$ is irreducible",
+            "If $p$ divides the conductor",
+            "If $\\rho(\\sigma)=I$ for all $\\sigma$ in the inertia group $I_p$"
           ],
-          "answer": 1,
-          "explain": "Unramified at $p$ means $\\rho(I_p)=1$; only then does $\\rho$ factor through $D_p/I_p$ and $\\mathrm{Frob}_p$ gets a well-defined image."
-        },
-        {
-          "type": "mcq",
-          "q": "For an elliptic curve $E/\\mathbb{Q}$ with multiplicative reduction at $p$, the conductor exponent $f_p$ of $\\rho_{E,\\ell}$ is:",
-          "choices": [
-            "$f_p=0$",
-            "$f_p=1$",
-            "$f_p\\ge 2$",
-            "$f_p=p$"
-          ],
-          "answer": 1,
-          "explain": "Multiplicative reduction is tame: inertia has a 1-dimensional invariant subspace on $V_\\ell E$, so $f_p=\\dim V-\\dim V^{I_p}=2-1=1$ and the wild term vanishes."
+          "answer": 3,
+          "explain": "Then the matrix of $\\mathrm{Frob}_p$ makes sense, but it need not be $I$."
         },
         {
           "type": "numeric",
-          "q": "A representation $\\rho$ has $\\dim V=3$, $\\dim V^{I_p}=2$, and trivial wild ramification at $p$. What is the Artin conductor exponent $f_p(\\rho)$?",
-          "answer": 1,
+          "q": "A representation of dimension $3$ has a tame ramification at $p$, and the inertia group fixes a line, but no larger space. What is the exponent of $p$ in the conductor?",
+          "answer": 2,
           "tol": 0.000001,
-          "explain": "With trivial wild term, $f_p=\\dim V-\\dim V^{I_p}=3-2=1$."
+          "explain": "$3-1=2$, and nothing is added in the tame case."
+        },
+        {
+          "type": "mcq",
+          "q": "An elliptic curve has the conductor $37$. At which primes is it ramified, if we use $\\rho_{E,\\ell}$ with $\\ell\\ne p$?",
+          "choices": [
+            "At all primes except $37$",
+            "Only at $37$",
+            "At $2$, $3$ and $37$",
+            "At no prime"
+          ],
+          "answer": 1,
+          "explain": "The exponent is $0$ exactly at the unramified primes."
         }
       ],
       "hard": [
         {
+          "type": "numeric",
+          "q": "The six permutations of the three roots of a cubic act on $\\mathbb C^3$. At a prime $p\\ge5$ the inertia group is a mirror, so it swaps two roots. What is the exponent of $p$ in the conductor of this representation of dimension $3$?",
+          "answer": 1,
+          "tol": 0.000001,
+          "explain": "The fixed vectors have two equal entries, so they form a plane, and $3-2=1$. The group has the order $2$, so the ramification is tame.",
+          "hint": "Which vectors $(x,y,z)$ stay the same if two entries are swapped?"
+        },
+        {
           "type": "mcq",
-          "q": "For an elliptic curve $E/\\mathbb{Q}$ with additive reduction at $p$, which statement about the conductor exponent $f_p$ is correct?",
+          "q": "The image of the inertia group at $p$ has the order $6$. For which $p$ is the ramification wild?",
           "choices": [
-            "$f_p=0$ since $E$ has good reduction",
-            "$f_p=1$ since inertia acts on a codimension-1 subspace",
-            "$f_p\\ge 2$ since $\\dim V^{I_p}=0$ and the wild part $\\delta_p\\ge 0$ contributes",
-            "$f_p=p$ by definition of additive reduction"
+            "For all $p\\ge5$",
+            "Only for $p=2$ and $p=3$",
+            "Only for $p=6$",
+            "For no $p$"
+          ],
+          "answer": 1,
+          "explain": "Wild means that $p$ divides the order of the image.",
+          "hint": "What is the definition of wild?"
+        },
+        {
+          "type": "mcq",
+          "q": "An elliptic curve has a cusp modulo $7$, for the best choice of its equation. What is the exponent of $7$ in its conductor?",
+          "choices": [
+            "$0$",
+            "$1$",
+            "$2$",
+            "$7$"
           ],
           "answer": 2,
-          "hint": "Additive reduction forces conductor exponent at least $2$.",
-          "explain": "Additive reduction means $V_\\ell E$ has no inertia invariants ($\\dim V^{I_p}=0$), so the tame part contributes $\\dim V-\\dim V^{I_p}=2$. The wild part $\\delta_p\\ge 0$ (it vanishes only for $p\\ge 5$). Thus $f_p=2+\\delta_p\\ge 2$."
-        },
-        {
-          "type": "numeric",
-          "q": "A 4-dimensional representation $\\rho$ has $\\dim V^{I_p}=1$ and wild conductor exponent $\\delta_p=3$. Compute $f_p(\\rho)$.",
-          "answer": 6,
-          "tol": 0.000001,
-          "hint": "Tame plus wild: $(4 - 1) + 3 = 6$.",
-          "explain": "$f_p=\\dim V-\\dim V^{I_p}+\\delta_p=4-1+3=6$."
-        },
-        {
-          "type": "mcq",
-          "q": "Place the following steps in the correct logical order for the proof that the global conductor $N=\\prod_p p^{f_p}$ is well-defined and finite for a representation $\\rho$ unramified outside $S$:",
-          "choices": [
-            "(1) For $p\\notin S$, $I_p\\subset\\ker\\rho$ so $f_p=0$; (2) For $p\\in S$, $f_p$ is finite since $V$ is finite-dimensional and higher ramification groups act trivially for large enough index; (3) $N=\\prod_{p\\in S}p^{f_p}$ is a finite product of primes each to a finite power",
-            "(1) $N$ is defined as the level of the associated modular form; (2) Finiteness follows from modularity",
-            "(1) Each $f_p$ is infinite; (2) the product is still finite",
-            "(1) Wild ramification is always trivial; (2) $N=\\prod p^{\\dim V - \\dim V^{I_p}}$"
-          ],
-          "answer": 0,
-          "hint": "Well-definedness needs local-global compatibility across places.",
-          "explain": "The key steps: $f_p=0$ for unramified primes by definition; for ramified primes the filtration of higher ramification groups eventually stabilizes (acting trivially) since $\\rho$ factors through a finite extension of the completion, making $f_p$ finite; the conductor $N$ is then a well-defined positive integer."
+          "explain": "For $p\\ge5$ the exponent at a cusp is exactly $2$.",
+          "hint": "For which primes can the exponent at a cusp be larger?"
         }
       ]
     },
@@ -291,71 +299,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Deligne attaches to a weight-$k$ cuspidal eigenform $f$ with character $\\varepsilon$ a 2-dim $\\ell$-adic $\\rho_{f,\\lambda}$ satisfying, for $p\\nmid N\\ell$:",
+          "q": "An elliptic curve $E$ over $\\mathbb Q$ has a rational point of order $5$, and it is an elliptic curve modulo $p$, with $p\\ne5$. What follows?",
           "choices": [
-            "$\\operatorname{tr}\\rho_{f,\\lambda}(\\mathrm{Frob}_p)=a_p(f)$ and $\\det\\rho_{f,\\lambda}(\\mathrm{Frob}_p)=\\varepsilon(p)\\,p^{k-1}$",
-            "$\\operatorname{tr}\\rho_{f,\\lambda}(\\mathrm{Frob}_p)=p$ and $\\det=a_p(f)$",
-            "$\\rho_{f,\\lambda}$ has finite image",
-            "$\\rho_{f,\\lambda}$ is always reducible"
+            "$p\\equiv1$ modulo $5$",
+            "$a_p=5$",
+            "$a_p\\equiv0$ modulo $5$",
+            "$a_p\\equiv1+p$ modulo $5$"
           ],
-          "answer": 0,
-          "hint": "Recall what Eichler–Shimura and Deligne attach to an eigenform: which matrix invariant of Frobenius at an unramified prime $p$ is the coefficient $a_p$?",
-          "explain": "Eichler–Shimura/Deligne: Fourier coefficients at unramified primes are traces of Frobenius, and the determinant is $\\varepsilon\\cdot\\chi^{k-1}$ (the cyclotomic character raised to the $k-1$ power, times the nebentypus)."
-        },
-        {
-          "type": "mcq",
-          "q": "A residual representation $\\bar\\rho:G_\\mathbb{Q}\\to\\mathrm{GL}_2(\\bar{\\mathbb{F}}_\\ell)$ is called modular if:",
-          "choices": [
-            "it has trivial determinant",
-            "it arises as the reduction mod $\\ell$ of some $\\rho_{f,\\lambda}$ for a cuspidal eigenform $f$",
-            "it factors through $\\operatorname{Gal}(\\mathbb{Q}(\\mu_\\ell)/\\mathbb{Q})$",
-            "it is reducible"
-          ],
-          "answer": 1,
-          "explain": "Modularity of a residual (mod-$\\ell$) representation means it comes from a cuspidal eigenform $f$ via $\\bar\\rho\\cong\\bar\\rho_{f,\\lambda}$. Modularity lifting theorems ($R=T$) propagate modularity from $\\bar\\rho$ to its $\\ell$-adic lifts."
+          "answer": 3,
+          "explain": "The number of points $p+1-a_p$ is a multiple of $5$."
         },
         {
           "type": "numeric",
-          "q": "The weight-12 cusp form $\\Delta=\\sum\\tau(n)q^n$ has $\\tau(2)=-24$. By Deligne, what is $\\operatorname{tr}\\rho_{\\Delta,\\ell}(\\mathrm{Frob}_2)$ for $\\ell\\ne 2$?",
-          "answer": -24,
+          "q": "The form $q\\prod(1-q^n)(1-q^{23n})$ has the coefficient $a_p$ at $q^p$. The cubic $x^3-x-1$ has one root modulo $17$. What is $a_{17}$?",
+          "answer": 0,
           "tol": 0.000001,
-          "explain": "Deligne's construction gives $\\operatorname{tr}\\rho_{\\Delta,\\ell}(\\mathrm{Frob}_p)=\\tau(p)$, so the trace at $p=2$ is $\\tau(2)=-24$."
+          "explain": "The coefficient is the number of roots minus $1$."
+        },
+        {
+          "type": "mcq",
+          "q": "What is a deformation of $\\bar\\rho:G_{\\mathbb Q}\\to\\operatorname{GL}_2(\\mathbb F_\\ell)$ to $\\mathbb Z_\\ell$?",
+          "choices": [
+            "A continuous representation to $\\operatorname{GL}_2(\\mathbb Z_\\ell)$ that is $\\bar\\rho$ modulo $\\ell$",
+            "A matrix that commutes with $\\bar\\rho$",
+            "A subspace that $\\bar\\rho$ keeps",
+            "A representation of $G_{\\mathbb Q}$ over $\\mathbb C$ with the same traces"
+          ],
+          "answer": 0,
+          "explain": "For example $\\rho_{E,\\ell}$ is a deformation of the representation on $E[\\ell]$."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "In the $R=T$ modularity lifting theorem, what role does the condition that $\\bar\\rho$ is absolutely irreducible play?",
+          "q": "The map $R\\to T$ is an isomorphism. What does this say?",
           "choices": [
-            "It ensures $R$ and $T$ are both zero, trivializing the problem",
-            "It guarantees that the universal deformation ring $R$ is well-defined and that the map $R\\to T$ can be shown to be an isomorphism via Taylor–Wiles patching",
-            "It makes $\\bar\\rho$ modular automatically without any lifting",
-            "It forces all deformations of $\\bar\\rho$ to have finite image"
+            "There is only one deformation.",
+            "No deformation is irreducible.",
+            "All deformations of the allowed kind come from modular forms.",
+            "Every modular form has weight $2$."
           ],
-          "answer": 1,
-          "hint": "Absolute irreducibility eliminates extra deformations from reducible subreps.",
-          "explain": "Absolute irreducibility of $\\bar\\rho$ is needed for Mazur's deformation theory: it ensures the functor of lifts is representable by a pro-ring $R$. Without it, deformations may not be classified by a single universal object. The $R=T$ theorem then uses Taylor–Wiles patching to show $R\\cong T$, lifting modularity from $\\bar\\rho$ to the $\\ell$-adic representation."
+          "answer": 2,
+          "explain": "$R$ describes all allowed deformations, and $T$ those from modular forms.",
+          "hint": "What do the two rings describe?"
         },
         {
           "type": "numeric",
-          "q": "For $f=\\Delta$ of weight 12, the Weil conjectures give $|\\alpha|=|\\beta|=p^{(k-1)/2}$ for eigenvalues of $\\mathrm{Frob}_p$ on $V_\\ell\\Delta$. Compute $|\\alpha|$ at $p=4$ (i.e., $p=2^2$ — but use $p=2$, $k=12$): $2^{(12-1)/2}=2^{5.5}$. To the nearest integer, what is $\\lfloor 2^{5.5}\\rfloor$?",
-          "answer": 45,
+          "q": "A cusp form of weight $12$ and level $1$ with trivial character has the representation $\\rho_{f,\\ell}$. What is $\\det\\rho_{f,\\ell}(\\mathrm{Frob}_2)$ for $\\ell\\ne2$?",
+          "answer": 2048,
           "tol": 0.000001,
-          "hint": "Use the Ramanujan bound $|a_p| \\le 2 p^{11/2}$ for weight $12$.",
-          "explain": "$2^{5.5}=2^5\\cdot\\sqrt{2}=32\\sqrt{2}\\approx 45.254$, so $\\lfloor 2^{5.5}\\rfloor=45$."
+          "explain": "$p^{k-1}=2^{11}$.",
+          "hint": "Use the formula for the determinant with $k=12$."
         },
         {
           "type": "mcq",
-          "q": "Which sequence of steps correctly outlines the proof of Fermat's Last Theorem via Galois representations?",
+          "q": "An elliptic curve has $5$ points modulo $2$ and $7$ points modulo $3$. What can we say about its rational points of finite order, if they stay different modulo $2$ and modulo $3$?",
           "choices": [
-            "(1) Assume $a^p+b^p=c^p$; (2) Form the Frey curve $E:y^2=x(x-a^p)(x+b^p)$; (3) Ribet's level-lowering shows $\\bar\\rho_{E,p}$ would have to come from a weight-2 form of level 2; (4) No such form exists; (5) Contradiction",
-            "(1) Apply the Hasse bound to get $a_p=0$; (2) Conclude $E$ has no rational points",
-            "(1) Use class field theory to show $\\mathbb{Q}$ has no extensions of degree $p$; (2) Fermat follows",
-            "(1) Assume $a^p+b^p=c^p$; (2) Show $E$ has good reduction everywhere; (3) Modularity gives a contradiction"
+            "There are $35$.",
+            "There are $5$ or $7$.",
+            "There is only the point $0$.",
+            "There are $12$."
           ],
-          "answer": 0,
-          "hint": "Frey curve, modularity, level-lowering, then Ribet plus Wiles.",
-          "explain": "The Wiles–Taylor proof: (1) the Frey curve is semistable; (2) Serre's conjecture (Ribet's theorem) implies $\\bar\\rho_{E,p}$ descends to level 2; (3) there are no cuspidal eigenforms of weight 2 and level 2; (4) Wiles' modularity lifting gives $\\rho_{E,p}$ is modular, so $\\bar\\rho_{E,p}$ modular — contradiction."
+          "answer": 2,
+          "explain": "Their number divides $5$ and $7$, so it is $1$.",
+          "hint": "They form a subgroup modulo each prime."
         }
       ]
     }

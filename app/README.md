@@ -35,7 +35,7 @@ What is on a page:
 - **The history client** (`src/client/history.ts`): records quiz answers, mastery, and widget predictions and goals
   from the `mv:outcome` events the quiz and teaching runtimes publish (`widgets/README.md` § "Outcome events");
   queues them in `localStorage` (`mvnb.history.queue.v1`); sends them when the service is reachable; shows the
-  `static` / `connected` mark in the bottom-right corner (A6), updated in place every 3 s. On a site with no
+  `static` / `connected` mark (A6), in the bottom-right corner or, up to 1180 px wide, in the bar's "more" panel, updated in place every 3 s. On a site with no
   service at all (`status.json` says `absent`: the static build served as plain files) it asks once, then neither
   asks again nor queues; the front answers `connected` or `unreachable`, and only then is there a queue.
 

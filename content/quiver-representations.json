@@ -1,0 +1,331 @@
+{
+  "topic": "quiver-representations",
+  "title": "Quiver representations",
+  "hero": "<section class=\"hero\">\n  <h1>Quiver representations: linear algebra along arrows</h1>\n  <p class=\"sub\">Put a vector space on each point of a diagram and a linear map on each arrow. When can all such pictures be listed? The answer is a short list of graphs that also classifies Lie algebras, and just beyond it a parameter appears that no change of basis can remove.</p>\n</section>",
+  "sections": [
+    {
+      "id": "quivers",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"quivers\">\n<h2>1. Diagrams of vector spaces</h2>\n<p>Linear algebra solves two problems completely. A linear map $V\\to W$ is determined by its rank, if we may choose the bases. A linear map $V\\to V$ is determined by its <a href=\"./linear-algebra.html#jordan\">Jordan form</a>, over the <a href=\"./complex-analysis.html#complex-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"complex-numbers\" data-blurb=\"Arithmetic on $\\mathbb{C} = \\mathbb{R}^2$ with multiplication; polar form $z = re^{i\\theta}$ and the one-point compactification to the Riemann sphere $\\hat{\\mathbb{C}}$ via stereographic projection.\">complex numbers</a>. What about two maps $V\\to W$ at the same time? Or four subspaces of one space? For all such questions there is one language.</p>\n<div class=\"note\"><strong>Definition.</strong> A <strong>quiver</strong> is a finite set of vertices with finitely many arrows between them. Loops and several arrows between the same vertices are allowed. A <strong>representation</strong> $V$ of a quiver puts a finite-dimensional vector space $V_i$ on each vertex $i$ and a linear map $V_s\\to V_t$ on each arrow $s\\to t$. The numbers $d_i=\\dim V_i$ form its <strong>dimension vector</strong> $d$.</div>\n<p>No condition is imposed on the maps. The word is from Pierre Gabriel, 1972: a quiver holds arrows. We work over the field $k=\\mathbb C$.</p>\n<p>A <strong>map of representations</strong> $V\\to W$ consists of linear maps $V_i\\to W_i$ that fit with all arrows. If they are all invertible, $V$ and $W$ are <strong>isomorphic</strong>: they differ only by a choice of bases. We write $\\operatorname{Hom}(V,W)$ for the space of all maps.</p>\n<table class=\"plain\"><thead><tr><th>Quiver</th><th>A representation is</th></tr></thead><tbody>\n<tr><td>one vertex, no arrow</td><td>a vector space</td></tr>\n<tr><td>one vertex, one loop</td><td>a linear map $V\\to V$</td></tr>\n<tr><td>$1\\to2$</td><td>a linear map $V_1\\to V_2$</td></tr>\n<tr><td>two arrows from $1$ to $2$</td><td>a pair of linear maps $V_1\\to V_2$</td></tr>\n<tr><td>four outer vertices with arrows to a middle one</td><td>four maps into one space, for example four subspaces</td></tr>\n</tbody></table>\n<p>Two representations have a <strong>direct sum</strong> $V\\oplus W$: take the sum on each vertex, and let the maps act separately. We call $V\\ne0$ <strong>indecomposable</strong> if it is not isomorphic to a direct sum of two representations that are both not $0$. By the theorem of Krull, Remak and Schmidt each representation is a direct sum of indecomposable ones, and these are determined up to order and isomorphism. So one has to find the indecomposable representations. How many are there?</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./linear-algebra.html#jordan\">Generalized eigenvectors and the Jordan form</a></li>\n    <li><a href=\"./linear-algebra.html#kernel\">Kernel, image and rank</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./quiver-representations.html#intervals\">Quiver representations</a> · Interval decomposition of a chain</div>\n    <div><a href=\"./quiver-representations.html#path-algebra\">Quiver representations</a> · Path algebras</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "qr-quivers",
+          "html": "<div class=\"quiz\" data-concept=\"qr-quivers\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "intervals",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"intervals\">\n<h2>2. A chain falls apart into bars</h2>\n<p>We begin with a chain $1\\to2\\to\\dots\\to n$. For $a\\le b$ let $[a,b]$ be the representation that has a line $k$ on each of the vertices $a,\\dots,b$, with the identity between neighbours, and $0$ elsewhere. We draw it as a bar from $a$ to $b$. For $a=b$ it is a single point, and we write $S_a$.</p>\n<div class=\"note\"><strong>Theorem.</strong> Each representation of the chain is a direct sum of bars $[a,b]$. So there are exactly $\\tfrac{n(n+1)}2$ indecomposable ones.</div>\n<p>For $n=3$ we have two maps $f:V_1\\to V_2$ and $g:V_2\\to V_3$. A bar $[a,b]$ tells the life of a vector: it is born at $a$, that is, it does not come from the left, and it survives until $b$. So the number of the bars $[1,3]$ is the rank of the composite $gf$. The number of the bars $[1,2]$ is the rank of $f$ minus the rank of $gf$. The figure has the dimensions $2,3,2$. Each column is a vertex, and the points in it stand for a basis.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "quiver-charts",
+          "params": {
+            "widgetId": "w-bars",
+            "mode": "bars",
+            "title": "Three ranks, and nothing else",
+            "hint": "choose the ranks with the sliders; the rank of gf stays within what is possible for the other two; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>So a list of ranks knows everything about a representation of a chain. This has an application. In <a href=\"./topological-data-analysis.html#decomposition\">topological data analysis</a> one looks at a cloud of points at more and more scales. The homology groups at these scales form a representation of a long chain, and its bars are the <strong>barcode</strong> of the cloud.</p>\n<p>The directions of the arrows may also be mixed, as in $1\\to2\\leftarrow3$. The number of indecomposable representations stays the same.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "qr-intervals",
+          "html": "<div class=\"quiz\" data-concept=\"qr-intervals\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./quiver-representations.html#gabriel\">Quiver representations</a> · Gabriel’s theorem on finite type</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "path-algebra",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"path-algebra\">\n<h2>3. Paths form an algebra</h2>\n<p>Representations of a group are <a href=\"./commutative-algebra.html#modules\">modules</a> over its group algebra. There is such an algebra for a quiver $Q$ too. The <strong>path algebra</strong> $kQ$ has all paths of the quiver as a basis, together with a path $e_i$ of the length $0$ for each vertex. The product of two paths is the path that runs through both of them, and it is $0$ if they do not fit together.</p>\n<div class=\"note\"><strong>Fact.</strong> A representation of $Q$ is the same as a finite-dimensional module over $kQ$. The algebra $kQ$ has a finite dimension exactly if $Q$ has no oriented cycle.</div>\n<p>For one loop $kQ=k[x]$, the polynomials. For the chain with $n$ vertices $kQ$ consists of the triangular $n\\times n$ matrices.</p>\n<p>From now on let $Q$ have no oriented cycles. Then to each vertex $i$ there belongs a <strong>simple</strong> representation $S_i$, which has $k$ on $i$ and $0$ elsewhere. There is also a <strong>projective</strong> one, $P_i$: on the vertex $j$ it has the space whose basis are the paths from $i$ to $j$. For the chain $P_i=[i,n]$. The property that makes $P_i$ useful is $\\operatorname{Hom}(P_i,V)=V_i$.</p>\n<p>Each representation $V$ has a very short <a href=\"./homological.html#resolutions\">resolution</a> by projective ones:</p>\n$$0\\to\\bigoplus_{s\\to t}P_t\\otimes V_s\\to\\bigoplus_iP_i\\otimes V_i\\to V\\to0.$$\n<p>So there are only two spaces to consider for a pair $V,W$: the maps $\\operatorname{Hom}(V,W)$ and the space $\\operatorname{Ext}^1(V,W)$. The second one describes the ways in which $V$ and $W$ can be parts of a bigger representation $E$, with $W$ inside and $E/W=V$. It is $0$ if only $E=V\\oplus W$ is possible. All higher $\\operatorname{Ext}$ groups are $0$.</p>\n<p>Other algebras need more. An algebra with <strong>relations</strong> is a quotient of $kQ$: certain combinations of paths have to act as $0$. Gabriel showed that this is the general case: each finite-dimensional algebra over $\\mathbb C$ has the same module category as such a quotient, for a quiver that the algebra determines.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./homological.html#resolutions\">Resolutions: projective, injective, flat</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./quiver-representations.html#open\">Quiver representations</a> · The finitistic dimension conjecture</div>\n    <div><a href=\"./quiver-representations.html#form\">Quiver representations</a> · The Tits form of a quiver</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "qr-path-algebra",
+          "html": "<div class=\"quiz\" data-concept=\"qr-path-algebra\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "form",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"form\">\n<h2>4. Counting dimensions</h2>\n<p>Fix a dimension vector $d$ and bases of all spaces. Then a representation is a list of matrices, one for each arrow $s\\to t$, with $d_sd_t$ entries. They form a space $\\operatorname{Rep}_d$. Changes of bases form the group $\\operatorname{GL}_d$, the product of all $\\operatorname{GL}_{d_i}$, of the dimension $\\sum d_i^2$. Two representations are isomorphic exactly if the group carries one to the other. The difference of the two dimensions is the <strong>Tits form</strong></p>\n$$q(d)=\\sum_id_i^2-\\sum_{s\\to t}d_sd_t=\\dim\\operatorname{GL}_d-\\dim\\operatorname{Rep}_d.$$\n<p>It does not depend on the directions of the arrows. If $q(d)$ is negative, the group is too small to reach all representations from a single one. In the figure the quiver has two vertices and $1$ to $4$ arrows from one to the other. So $q(x,y)=x^2+y^2-mxy$. Each point is a dimension vector: it is green if $q=1$, yellow if $q=0$ and pink if $q<0$. On the dashed yellow lines $q$ is $0$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "quiver-charts",
+          "params": {
+            "widgetId": "w-form",
+            "mode": "form",
+            "title": "The group against the matrices",
+            "hint": "choose the number of arrows, and drag the point with the ring; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>The Tits form is also the diagonal of a form in two vectors, the <strong>Euler form</strong>. The resolution of section 3 gives</p>\n$$\\langle d,e\\rangle=\\sum_id_ie_i-\\sum_{s\\to t}d_se_t=\\dim\\operatorname{Hom}(V,W)-\\dim\\operatorname{Ext}^1(V,W)$$\n<p>for all $V$ with the dimension vector $d$ and all $W$ with the dimension vector $e$. The left side only knows dimensions. In particular $q(d)=\\dim\\operatorname{Hom}(V,V)-\\dim\\operatorname{Ext}^1(V,V)$.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "qr-form",
+          "html": "<div class=\"quiz\" data-concept=\"qr-form\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./quiver-representations.html#gabriel\">Quiver representations</a> · Gabriel’s theorem on finite type</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "gabriel",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"gabriel\">\n<h2>5. Gabriel’s theorem</h2>\n<p>For which quivers are there only finitely many indecomposable representations, up to isomorphism? One says that such a quiver has <strong>finite type</strong>. The answer is one of the great surprises of algebra.</p>\n<div class=\"note\"><strong>Theorem</strong> (Gabriel, 1972). A connected quiver has finite type exactly if it becomes one of the graphs $A_n$, $D_n$ ($n\\ge4$), $E_6$, $E_7$, $E_8$ when the directions of its arrows are forgotten. Then $V\\mapsto d$ is a bijection from the indecomposable representations to the <strong>positive roots</strong>, that is, to the vectors $d$ with $d_i\\ge0$ and $q(d)=1$.</div>\n<p>These graphs are the <a href=\"./lie-algebras.html#classification\">Dynkin diagrams</a> without double lines. They classify Lie algebras, and also the simple <a href=\"./singularity-theory.html#ade\">singularities</a>. $A_n$ is a chain with $n$ vertices. $D_4$ has a middle vertex with three neighbours. Why do these graphs occur here? Counting dimensions shows one half.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "proof-scrubber",
+          "params": {
+            "widgetId": "w-count",
+            "title": "Finite type forces a Dynkin diagram",
+            "hint": "step through; in steps 2 to 4, choose each move before it is shown",
+            "viewBox": "0 0 330 122",
+            "steps": [
+              {
+                "title": "Finitely many orbits",
+                "body": "Let $Q$ have finite type, and let $d\\ne0$ be a dimension vector. There are only finitely many ways to write $d$ as a sum of dimension vectors of indecomposables. So $\\operatorname{GL}_d$ has only finitely many orbits in $\\operatorname{Rep}_d$.",
+                "svgInner": "<ellipse cx=\"76\" cy=\"61\" rx=\"60\" ry=\"50\" fill=\"none\" stroke=\"var(--mute)\" stroke-width=\"1.5\"/><path d=\"M34,96L118,26M34,26L118,96\" stroke=\"var(--blue)\" stroke-width=\"2.5\" fill=\"none\"/><circle cx=\"76\" cy=\"61\" r=\"6\" fill=\"var(--pink)\"/><text x=\"154\" y=\"48\" font-size=\"13\" text-anchor=\"start\">the space of all matrices</text><text x=\"154\" y=\"72\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">cut into finitely many orbits</text>"
+              },
+              {
+                "title": "One orbit is as large as the space",
+                "body": "The space is the union of finitely many orbits. So one of them has the same dimension as the whole space.",
+                "svgInner": "<ellipse cx=\"76\" cy=\"61\" rx=\"60\" ry=\"50\" fill=\"color-mix(in srgb, var(--green) 22%, transparent)\" stroke=\"var(--mute)\" stroke-width=\"1.5\"/><path d=\"M34,96L118,26M34,26L118,96\" stroke=\"var(--blue)\" stroke-width=\"2.5\" fill=\"none\"/><circle cx=\"76\" cy=\"61\" r=\"6\" fill=\"var(--pink)\"/><text x=\"154\" y=\"48\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))\">one orbit fills everything</text><text x=\"154\" y=\"72\" font-size=\"13\" text-anchor=\"start\">except for smaller parts</text>",
+                "ask": {
+                  "prompt": "What follows for the dimensions of the orbits?",
+                  "options": [
+                    "One orbit has the dimension of $\\operatorname{Rep}_d$.",
+                    "All orbits have the same dimension.",
+                    "Each orbit is a single point."
+                  ],
+                  "answer": 0,
+                  "why": "A finite union of sets of smaller dimension cannot fill the space. The orbit of $0$, for example, is always a single point."
+                }
+              },
+              {
+                "title": "The scalars do nothing",
+                "body": "Multiply all bases by the same number $c\\ne0$. This changes no matrix. So an orbit has at most the dimension $\\dim\\operatorname{GL}_d-1$, and $\\dim\\operatorname{Rep}_d\\le\\dim\\operatorname{GL}_d-1$.",
+                "svgInner": "<path d=\"M52,61H118M110,56L118,61L110,66\" stroke=\"var(--mute)\" stroke-width=\"2\" fill=\"none\"/><circle cx=\"36\" cy=\"61\" r=\"13\" fill=\"var(--panel)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><text x=\"36\" y=\"66\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">c</text><circle cx=\"134\" cy=\"61\" r=\"13\" fill=\"var(--panel)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><text x=\"134\" y=\"66\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">c</text><text x=\"85\" y=\"50\" font-size=\"14\" text-anchor=\"middle\">A</text><text x=\"172\" y=\"66\" font-size=\"17\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))\">c A c<tspan dy=\"-5\" font-size=\"10\">−1</tspan><tspan dy=\"5\"> = A</tspan></text>",
+                "ask": {
+                  "prompt": "Which elements of $\\operatorname{GL}_d$ act trivially on every representation?",
+                  "options": [
+                    "none but the identity",
+                    "all diagonal matrices",
+                    "the same scalar at every vertex"
+                  ],
+                  "answer": 2,
+                  "why": "A matrix $A$ of an arrow becomes $cAc^{-1}=A$. With different scalars at the two ends it would change."
+                }
+              },
+              {
+                "title": "So q is positive",
+                "body": "This says $q(d)\\ge1$ for all $d\\ne0$. But a closed circle with $1$ on each vertex has $q=0$, and so has a middle $2$ with four neighbours $1$. So have longer chains of $2$s with two $1$s at each end, and three graphs with three arms. A connected graph that contains none of all these is of the type $A$, $D$ or $E$.",
+                "svgInner": "<path d=\"M34,24L76,61\" stroke=\"var(--mute)\" stroke-width=\"2\"/><path d=\"M118,24L76,61\" stroke=\"var(--mute)\" stroke-width=\"2\"/><path d=\"M34,98L76,61\" stroke=\"var(--mute)\" stroke-width=\"2\"/><path d=\"M118,98L76,61\" stroke=\"var(--mute)\" stroke-width=\"2\"/><circle cx=\"34\" cy=\"24\" r=\"13\" fill=\"var(--panel)\" stroke=\"var(--blue)\" stroke-width=\"2\"/><text x=\"34\" y=\"29\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">1</text><circle cx=\"118\" cy=\"24\" r=\"13\" fill=\"var(--panel)\" stroke=\"var(--blue)\" stroke-width=\"2\"/><text x=\"118\" y=\"29\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">1</text><circle cx=\"34\" cy=\"98\" r=\"13\" fill=\"var(--panel)\" stroke=\"var(--blue)\" stroke-width=\"2\"/><text x=\"34\" y=\"103\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">1</text><circle cx=\"118\" cy=\"98\" r=\"13\" fill=\"var(--panel)\" stroke=\"var(--blue)\" stroke-width=\"2\"/><text x=\"118\" y=\"103\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">1</text><circle cx=\"76\" cy=\"61\" r=\"13\" fill=\"var(--panel)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><text x=\"76\" y=\"66\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">2</text><text x=\"158\" y=\"48\" font-size=\"13\" text-anchor=\"start\">squares: 4 + 4 = 8</text><text x=\"158\" y=\"74\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">products: 4 · 2 = 8</text>",
+                "ask": {
+                  "prompt": "A middle vertex has four neighbours. Which $d$ shows that this quiver does not have finite type?",
+                  "options": [
+                    "$1$ in the middle, $1$ on each neighbour",
+                    "$2$ in the middle, $1$ on each neighbour",
+                    "$1$ in the middle, $0$ on each neighbour"
+                  ],
+                  "answer": 1,
+                  "why": "$q=4+4\\cdot1-4\\cdot2=0$. The first vector gives $1+4-4=1$, and the last one $1$."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-count"
+        },
+        {
+          "type": "raw",
+          "html": "<p>For $A_n$ the positive roots are the vectors with $1$ on a connected piece and $0$ elsewhere. These are the bars of section 2. For $D_4$ there are $12$ of them, and the largest has $2$ in the middle and $1$ on the neighbours. For $E_8$ there are $120$, with entries up to $6$.</p>\n<p>The dimension vectors do not depend on the directions of the arrows, but the representations do.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./lie-algebras.html#classification\">Classification of simple Lie algebras</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./quiver-representations.html#ar\">Quiver representations</a> · Auslander–Reiten quivers</div>\n    <div><a href=\"./quiver-representations.html#reflections\">Quiver representations</a> · Reflection functors</div>\n    <div><a href=\"./quiver-representations.html#tame\">Quiver representations</a> · Tame and wild quivers</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "qr-gabriel",
+          "html": "<div class=\"quiz\" data-concept=\"qr-gabriel\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "reflections",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"reflections\">\n<h2>6. Turning arrows around</h2>\n<p>Gabriel checked the list case by case. A year later Bernstein, Gelfand and Ponomarev found a proof that explains why roots occur. Let $i$ be a <strong>sink</strong>, a vertex from which no arrow leaves. Turn all arrows at $i$ around, and replace $V_i$ by the kernel of the map</p>\n$$\\bigoplus_{s\\to i}V_s\\to V_i.$$\n<p>The kernel maps to each $V_s$, so we get a representation of the new quiver. This is a <strong>reflection functor</strong>.</p>\n<div class=\"note\"><strong>Theorem</strong> (Bernstein, Gelfand, Ponomarev, 1973). Let $V$ be indecomposable and different from $S_i$. Then its reflection is indecomposable, and from it $V$ can be recovered by the opposite construction. The dimension at $i$ becomes $\\sum_sd_s-d_i$, and the others stay.</div>\n<p>On dimension vectors this is a reflection $s_i$ that preserves $q$. It generates the <strong>Weyl group</strong> of the diagram, together with the others. Now one can start with an arbitrary indecomposable representation and reflect it at one sink after another. In a Dynkin diagram the vector cannot stay positive forever, because the group is finite. Just before it fails, we have arrived at a simple representation. So each dimension vector is the image of a simple one, and this makes it a root.</p>\n<p><strong>Example.</strong> Take $D_4$ with the middle vertex as the sink and $d=(1;1,1,1)$, the middle first. The reflection at the middle gives $3-1=2$ there. So we get $(2;1,1,1)$, the largest root. Now the arrows leave the middle: we have a plane with three linear maps to $k$. Their kernels are three lines in the plane. If they are different, a linear map takes them to the two axes and the diagonal. So there is only one such representation that is indecomposable.</p>\n<p>With four lines this is no longer so. We come back to this in section 8.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "qr-reflections",
+          "html": "<div class=\"quiz\" data-concept=\"qr-reflections\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "ar",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"ar\">\n<h2>7. A map of all representations</h2>\n<p>We know the indecomposable representations of the chain. How are they connected by maps? A map between two of them that is not invertible is called <strong>irreducible</strong> if it cannot be written as a composition $gf$ through a third representation, unless $f$ has a left inverse or $g$ a right inverse. Draw a point for each indecomposable representation and an arrow from $M$ to $N$ if there is an irreducible map $M\\to N$. This is the <strong>Auslander–Reiten quiver</strong>.</p>\n<p>For the chain with five vertices it has $15$ points and forms a triangle. In the bottom row are the simple ones, and the length of the bars grows upward. An arrow upward makes a bar longer on its left side, and an arrow downward makes it shorter on its right side.</p>\n<p>Two representations at the same height that are neighbours belong together. The left one is called the <strong>translate</strong> $\\tau M$ of the right one, $M$. For $M=[a,b]$ it is $[a+1,b+1]$. The projective representations, on the left edge, have none. Between $\\tau M$ and $M$ there is an exact sequence</p>\n$$0\\to\\tau M\\to E\\to M\\to0,$$\n<p>where $E$ is the sum of the representations between them in the picture. It is called an <strong>almost split sequence</strong>. Maurice Auslander and Idun Reiten showed in 1975 that such a sequence exists for all indecomposable modules over a finite-dimensional algebra that are not projective. For quivers there is also the formula</p>\n$$\\dim\\operatorname{Ext}^1(M,N)=\\dim\\operatorname{Hom}(N,\\tau M).$$\n<p>In the figure $M$ is yellow and $N$ is pink. The blue points are the other representations to which $M$ has a map that is not $0$. The green ring is $\\tau M$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "quiver-charts",
+          "params": {
+            "widgetId": "w-knit",
+            "mode": "knit",
+            "title": "Where do the maps lead?",
+            "hint": "drag M and N to other points, or move them with the arrow keys; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>The dimension vectors in the picture satisfy a simple rule: $\\tau M$ and $M$ together are as large as everything between them. So one can start with the projective representations on the left and <strong>knit</strong> the whole picture with additions and subtractions alone. For a Dynkin diagram this stops after finitely many steps, and it gives all positive roots.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "qr-ar",
+          "html": "<div class=\"quiz\" data-concept=\"qr-ar\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "tame",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"tame\">\n<h2>8. One parameter, or hopeless</h2>\n<p>What comes after the Dynkin diagrams? Take four lines in a plane, a representation with $2$ in the middle and $1$ on four neighbours. A linear map can take the first three to the lines with the slopes $0$, $\\infty$ and $1$. Then nothing is left to choose, and the slope $t$ of the fourth line is an invariant. For lines with arbitrary slopes one can compute it as a <strong>cross-ratio</strong>, a fraction of four $2\\times2$ determinants.</p>\n<p>In the figure the four lines first have the slopes $0,\\infty,1,t$. Then the linear map $(x,y)\\mapsto(x+ky,\\,y)$ moves them.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "quiver-charts",
+          "params": {
+            "widgetId": "w-lines",
+            "mode": "lines",
+            "title": "Four lines have a number",
+            "hint": "move the fourth line with t and apply a linear map with k; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>So here the indecomposable representations of one dimension vector form a family with one parameter. The graphs with this behaviour are the <strong>extended Dynkin diagrams</strong>, those which we met in the last step of section 5. For them $q(d)\\ge0$, and $q$ is $0$ exactly on the multiples of one vector.</p>\n<p><strong>Example.</strong> For two arrows from $1$ to $2$ Leopold Kronecker found the answer in 1890. For $d=(n,n+1)$ and $d=(n+1,n)$ there is one indecomposable representation each. For $d=(n,n)$, $n\\ge1$, there is one for each point of the projective line $\\mathbb P^1$. This is no accident: the derived category of the quiver is the same as the one of the <a href=\"./derived-categories.html#d-coh\">coherent sheaves</a> on $\\mathbb P^1$ (Beilinson, 1978).</p>\n<p>For all other quivers things are worse. A classification would include one of all pairs of square matrices up to a simultaneous change of basis, and with it one of the modules over every finite-dimensional algebra. They are called <strong>wild</strong>. Yuri Drozd proved around 1979 that there is nothing in between: each finite-dimensional algebra over $\\mathbb C$ is either <strong>tame</strong>, so that in each dimension finitely many families with one parameter are enough up to finitely many exceptions, or wild, and never both.</p>\n<div class=\"note\"><strong>Theorem</strong> (Kac, 1980). For each quiver without loops the dimension vectors of the indecomposable representations are the positive roots of a Lie algebra, in general of infinite dimension, that belongs to the graph. For a positive root $d$ with $q(d)=1$ there is exactly one, and for a positive root with $q(d)\\le0$ there are families with $1-q(d)$ parameters.</div>\n<p>Even in the wild case one can do geometry. Alastair King used <a href=\"./geometric-invariant-theory.html#git-quotient\">geometric invariant theory</a> in 1994 to build spaces whose points are the <strong>stable</strong> representations of a given dimension vector. Hiraku Nakajima’s quiver varieties, from the same year, realize representations of Lie algebras in the homology of such spaces. Representations of quivers also stand behind <a href=\"./quantum-groups.html#uq-sl2\">quantum groups</a> (Ringel, 1990) and <a href=\"./cluster-algebras.html#finite-type\">cluster algebras</a>, where the finite types are again given by Dynkin diagrams.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "qr-tame",
+          "html": "<div class=\"quiz\" data-concept=\"qr-tame\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./quiver-representations.html#open\">Quiver representations</a> · The finitistic dimension conjecture</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "open",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"open\">\n<h2>9. Infinite chains of dimensions</h2>\n<p>For a quiver without relations each representation has a resolution of the length $1$. With relations it can be longer, and even infinite. The length of the shortest one is the <strong>projective dimension</strong>. If an algebra has finite dimension, is there a bound for all modules whose projective dimension is finite?</p>\n<p>This question was made known by Hyman Bass in 1960, and the expected answer was yes: the <strong>finitistic dimension conjecture</strong>. It is true for many classes of algebras, for example if the product of any three elements of the radical is $0$. The radical is spanned by the paths that are not of the length $0$. A whole family of conjectures would have followed, among them one of Tadasi Nakayama from 1958.</p>\n<ul>\n<li>In October 2026 OpenAI published a counterexample: a finite-dimensional algebra over $\\mathbb C$ with finitely generated modules of arbitrarily large finite projective dimension. A second manuscript refutes Nakayama’s conjecture, with an algebra over a field of characteristic $2$. A later preprint by another author claims the same over $\\mathbb C$, but says that no person has checked it. For the first one there is a formal proof that a computer has checked.</li>\n<li>Shortly before, Haruhisa Enomoto and René Marczinzik had shown that five of the conjectures in the family are equivalent, Nakayama’s among them, if one asks them for all algebras at once. So they fail together.</li>\n<li>Variants of the counterexamples over other fields followed soon. As of 31 December 2026 we do not know of a version that has appeared in a journal.</li>\n</ul>\n<p>Other questions are open. Brauer and Thrall asked in the 1940s whether an algebra with infinitely many indecomposable modules must have infinitely many of them in the same dimension, and even for infinitely many dimensions. Over $\\mathbb C$ this has been a theorem since the 1980s. A newer version looks only at <strong>bricks</strong>, modules all of whose maps to themselves are multiples of the identity. If an algebra has infinitely many bricks, does it have infinitely many of the same dimension? This is known for many classes of algebras, but not in general as far as we know.</p>\n<p>And for wild quivers one can still count. Victor Kac proved that the number of the representations of dimension vector $d$ over a finite field with $p$ elements that stay indecomposable over all larger fields is a polynomial in $p$. He conjectured that its coefficients are never negative. This was proved in 2013 by Hausel, Letellier and Rodriguez-Villegas, with the topology of quiver varieties.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "qr-open",
+          "html": "<div class=\"quiz\" data-concept=\"qr-open\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    }
+  ]
+}
