@@ -1083,6 +1083,20 @@ const PAGES = [
     quiz: 'tr-algebraic',
   },
   {
+    // Spectral graph theory. Plane figures of js/figures/spectral-planes.mjs: vertices to tap, buttons, a slider.
+    page: 'spectral-graph-theory.html',
+    interact: [
+      { widget: 'w-sgt-energy', click: '#w-sgt-energy-board [data-key="v0"]' },
+      { widget: 'w-sgt-zeros', click: '#w-sgt-zeros-board [data-key="v2"]' },
+      { widget: 'w-sgt-cut', click: '#w-sgt-cut-board [data-key="v1"]' },
+      { widget: 'w-sgt-cheeger', click: '#ch-g [data-v="cross"]' },
+      { widget: 'w-sgt-walk', click: '#wa-p [data-v="true"]' },
+      { widget: 'w-sgt-two', click: '#w-sgt-two-board [data-key="v3"]' },
+      { widget: 'w-sgt-embed', click: '#w-sgt-embed-board [data-key="v2"]' },
+    ],
+    quiz: 'cheeger-inequality',
+  },
+  {
     // Logic. The figure module js/figures/proof-cells.mjs: a derivation built, cuts removed, heads cut; goals met and conceded.
     page: 'proof-theory.html',
     interact: [

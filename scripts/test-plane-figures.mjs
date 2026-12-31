@@ -27,9 +27,11 @@ import { FIGURES as ELLIPTIC, SQUARE as LEMNISCATE, TWO, disc, multiples, onCurv
 import { FIGURES as MODULAR, CUBE, SQUARE, area, below, height, orbit, ratio, tau, turned } from '../js/figures/modular-planes-scene.mjs';
 import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, name, norm, product, roots, smallest } from '../js/figures/integer-planes-scene.mjs';
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
+import * as SPECTRAL from '../js/figures/spectral-planes-scene.mjs';
+import * as GRAPHS from '../js/figures/graph-kit.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'spectral-planes': SPECTRAL.FIGURES, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -173,6 +175,30 @@ test('algebraic de Rham cohomology: differentials at a point, primitives, the pa
   // d(xⁿy) = (n·xⁿ⁻¹(x³ − x) + xⁿ(3x² − 1)/2)·dx/y at a value of x.
   for (const n of [0, 1, 2]) { const x = 1.7, sum = exact(n).reduce((s, c, k) => s + c * x ** k, 0); assert.ok(Math.abs(sum - (n * x ** (n - 1) * (x ** 3 - x) + (x ** n * (3 * x * x - 1)) / 2)) < 1e-9); }
   assert.deepEqual(reduce([0, 0, 0, 1, 0], 1).map(fraction), ['0', '3/5', '0', '0', '0']); assert.deepEqual(reduce(reduce([0, 0, 0, 0, 1], 2), 0).map(fraction), ['5/21', '0', '0', '0', '0']);
+});
+
+test('spectral graph theory: eigenvalues, cuts, walks, groups', () => {
+  const { CUBIC, TRIPLE, WALKS, apart, applied, best, embedding, energy, groups, pace, ratio, steady, walk } = SPECTRAL, { complete, cycle, degrees, eigen, laplacian, pieces, sides } = GRAPHS;
+  const near = (a, b, e = 1e-8) => assert.ok(Math.abs(a - b) < e, a + ' ' + b);
+  // Known spectra, and eigenvectors that are orthonormal.
+  for (const n of [3, 5, 6, 8]) { eigen(laplacian(n, cycle([...Array(n).keys()]))).values.forEach((v, i) => near(v, Array.from({ length: n }, (_, k) => 2 - 2 * Math.cos((2 * Math.PI * k) / n)).sort((a, b) => a - b)[i])); eigen(laplacian(n, complete([...Array(n).keys()]))).values.forEach((v, i) => near(v, i ? n : 0)); }
+  const graphs = Array.from({ length: 80 }, (_, s) => complete([0, 1, 2, 3, 4, 5]).filter((__, i) => ((s * 7919 + 13) * (i + 3) * 31) % 97 < 40 + (s % 30)));
+  for (const E of graphs) {
+    const M = laplacian(6, E), { values, vectors } = eigen(M), f = [1, 3, 0, 2, 2, 1];
+    vectors.forEach((u, i) => { M.forEach((r, k) => near(r.reduce((s, x, j) => s + x * u[j], 0), values[i] * u[k], 1e-6)); vectors.forEach((w, j) => near(u.reduce((s, x, k) => s + x * w[k], 0), +(i === j), 1e-6)); });
+    // Zeros count components; Lf and the energy; the largest eigenvalue 2 needs two sides.
+    assert.equal(values.filter((v) => v < 1e-7).length, pieces(6, E)); near(applied(f, E).reduce((s, x, i) => s + x * f[i], 0), energy(f, E)); assert.equal(applied(f, E).reduce((s, x) => s + x, 0), 0);
+    const nu = eigen(laplacian(6, E, true)).values; if (pieces(6, E) === 1) assert.equal(Math.abs(nu[5] - 2) < 1e-7, sides(6, E) !== null); assert.ok(nu[5] < 2 + 1e-9);
+    if (pieces(6, E) === 1) assert.ok(values[1] / 2 <= best(6, E) + 1e-9);
+  }
+  // Cheeger's inequality on the two cubic graphs, and the lower bound 1 for the second one.
+  for (const E of Object.values(CUBIC)) { const l = eigen(laplacian(8, E)).values[1], h = best(8, E); assert.ok(l / 2 <= h + 1e-9 && h <= Math.sqrt(6 * l)); assert.ok(degrees(8, E).every((x) => x === 3)); }
+  near(best(8, CUBIC.neck), 0.5); near(best(8, CUBIC.cross), 1); near(ratio(8, CUBIC.neck, (i) => i < 4), 0.5);
+  // Walks: the steady distribution stays, the bound of the theorem holds, and the cycle of six never gets below 1/2.
+  for (const { n, E } of Object.values(WALKS)) for (const p of [false, true]) for (let t = 0; t <= 20; t++) { const pi = steady(n, E), d = apart(walk(n, E, t, p), pi); near(walk(n, E, t, p).reduce((s, x) => s + x, 0), 1); assert.ok(d <= pace(n, E, p) ** t / (2 * Math.sqrt(pi[0])) + 1e-9); if (n === 6 && E.length === 6 && !p) assert.ok(d >= 0.5 - 1e-9); }
+  // Three triangles are found, and without the edges between them each one is a point.
+  const g = groups(embedding(9, TRIPLE).at); assert.deepEqual(g.map((x, i) => x === g[3 * Math.floor(i / 3)]), Array(9).fill(true)); assert.equal(new Set(g).size, 3);
+  const z = embedding(9, TRIPLE.slice(0, 9)); assert.ok(z.values[2] < 1e-9 && z.values[3] > 1); for (const i of [1, 2, 4, 5, 7, 8]) near(Math.hypot(z.at[i][0] - z.at[3 * Math.floor(i / 3)][0], z.at[i][1] - z.at[3 * Math.floor(i / 3)][1]), 0, 1e-7);
 });
 
 test('p-adic numbers: distances, nested balls, square roots, Newton polygons, the equation a·x² + b·y² = z²', () => {
