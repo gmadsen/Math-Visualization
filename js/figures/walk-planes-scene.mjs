@@ -231,7 +231,7 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => on,
         targets: [
-          { goal: 'Bring the gap to $0.25$ or more.', setup, check: () => g() > 0.25 - 1e-9 || `it is $${num(g(), 3)}$.`, hint: 'The walker must change sides more often.', why: 'With all four bridges the gap is exactly $0.25$. With one bridge it was $0.057$, so the walk needed about four times as many steps.' },
+          { goal: 'Bring the gap to $0.25$ or more.', setup, check: () => g() > 0.25 - 1e-9 || `it is $${num(g(), 3)}$.`, hint: 'The walker must change sides more often.', why: 'With all four bridges and all lines within the sides the gap is exactly $0.25$. With one bridge it was $0.057$, so the walk needed about four times as many steps.' },
           { goal: 'Keep only one bridge, and bring the gap above $0.1$.', setup, check: () => (bridges() !== 1 ? 'keep exactly one bridge.' : g() > 0.1 || `it is $${num(g(), 3)}$.`), hint: 'At the bridge the walker chooses among all lines there. Which lines keep the walker away from the bridge?', why: 'We can remove lines within the sides. Then a larger part of all steps goes over the bridge. If each side is a star with the end of the bridge in the middle, the gap is $0.125$. More lines do not always make a walk faster.' },
           { goal: 'Make the gap $\\gamma$ larger than $2\\Phi$.', setup, impossible: true, check: () => `the gap is $${num(g(), 3)}$, and $2\\Phi=${num(2 * bottleneck(8, E())[0], 3)}$.`, why: 'If little probability flows out of a set of points in one step, then the walk needs a long time to leave it. The theorem below says it exactly.' },
         ],
