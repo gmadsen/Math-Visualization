@@ -11,19 +11,19 @@ reach into upstream foundations or stay within their own cluster.
 
 | section | concepts | intra edges | cross out | cross in | density |
 |---|---:|---:|---:|---:|---:|
-| Logic & Foundations | 67 | 95 | 9 | 27 | 0.134 |
-| Algebra & homological | 184 | 281 | 26 | 144 | 0.141 |
+| Logic & Foundations | 67 | 95 | 9 | 31 | 0.134 |
+| Algebra & homological | 193 | 296 | 29 | 149 | 0.150 |
 | Higher categories & toposes | 54 | 79 | 30 | 4 | 0.556 |
-| Analysis | 279 | 471 | 71 | 108 | 0.254 |
-| Probability & statistics | 121 | 188 | 31 | 55 | 0.256 |
-| Geometry & topology | 188 | 309 | 44 | 113 | 0.234 |
-| Number theory | 146 | 199 | 62 | 44 | 0.425 |
+| Analysis | 297 | 498 | 79 | 111 | 0.266 |
+| Probability & statistics | 139 | 219 | 35 | 55 | 0.252 |
+| Geometry & topology | 188 | 309 | 44 | 115 | 0.234 |
+| Number theory | 155 | 213 | 65 | 44 | 0.419 |
 | Modular forms & L-functions | 116 | 172 | 64 | 37 | 0.552 |
-| Algebraic geometry | 231 | 354 | 84 | 38 | 0.364 |
+| Algebraic geometry | 231 | 354 | 84 | 39 | 0.364 |
 | Combinatorics & graph theory | 111 | 114 | 42 | 10 | 0.378 |
 | Mathematical physics | 120 | 138 | 70 | 6 | 0.583 |
-| Control theory & optimization | 67 | 72 | 30 | 15 | 0.448 |
-| Learning theory & data science | 74 | 78 | 41 | 3 | 0.554 |
+| Control theory & optimization | 67 | 72 | 30 | 17 | 0.448 |
+| Learning theory & data science | 74 | 78 | 41 | 4 | 0.554 |
 
 ## EMPTY — concepts with no prereqs (8)
 

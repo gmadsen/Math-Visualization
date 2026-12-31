@@ -11,7 +11,7 @@
         "real-differentiation",
         "cauchy-riemann"
       ],
-      "blurb": "A $C^2$ function $u\\colon\\Omega\\subseteq\\mathbb{R}^n\\to\\mathbb{R}$ is harmonic when $\\Delta u = \\sum \\partial_{x_i}^2 u = 0$. In two dimensions every real or imaginary part of a holomorphic function is harmonic, and every harmonic $u$ on a simply connected domain admits a harmonic conjugate.",
+      "blurb": "A function $u$ is harmonic if $\\Delta u=\\sum\\partial^2u/\\partial x_i^2=0$. In the plane the real part of a holomorphic function is harmonic. On a simply connected set every harmonic function is such a real part.",
       "tags": [
         "foundation"
       ]
@@ -24,7 +24,7 @@
         "hf-laplace-equation",
         "cauchy-theorem"
       ],
-      "blurb": "A continuous $u$ is harmonic iff for every closed ball $\\overline{B(x,r)}\\subset\\Omega$ the value $u(x)$ equals the average over the sphere (and equivalently over the ball). The MVP characterises harmonicity and forces $u\\in C^\\infty$.",
+      "blurb": "If $u$ is harmonic and a closed ball lies in the region, then the value at the centre is the mean value on the sphere, and also on the ball. Conversely, a continuous function with this property is harmonic and has derivatives of every order.",
       "tags": [
         "duality"
       ]
@@ -36,7 +36,7 @@
       "prereqs": [
         "hf-mean-value-property"
       ],
-      "blurb": "Weak form: a harmonic $u$ on a bounded $\\Omega$ attains $\\sup u$ on $\\partial\\Omega$. Strong form: an interior maximum forces $u$ to be constant on the connected component. Together they yield uniqueness for the Dirichlet problem.",
+      "blurb": "A harmonic function on a connected open set that has a largest value there is constant. So on a bounded region the largest and the smallest value of a harmonic function that is continuous up to the boundary lie on the boundary, and the Dirichlet problem has at most one solution.",
       "tags": [
         "compactness"
       ]
@@ -49,7 +49,7 @@
         "hf-mean-value-property",
         "lebesgue-measure"
       ],
-      "blurb": "The disk's Dirichlet problem has the explicit solution $u(re^{i\\theta}) = \\tfrac{1}{2\\pi}\\int_0^{2\\pi} P_r(\\theta-\\varphi)\\,g(\\varphi)\\,d\\varphi$ with $P_r(\\theta) = \\tfrac{1-r^2}{1-2r\\cos\\theta+r^2}$. Boundary values are recovered a.e. by Fatou's theorem (for $g \\in L^1$).",
+      "blurb": "For continuous $g$ on the unit circle, the mean value of $\\frac{1-|z|^2}{|w-z|^2}\\,g(w)$ over $|w|=1$ is the harmonic function in the disk with the boundary values $g$. The kernel is positive and has the mean value $1$.",
       "tags": [
         "duality"
       ]
@@ -61,7 +61,7 @@
       "prereqs": [
         "hf-poisson-kernel"
       ],
-      "blurb": "For positive harmonic $u$ on $B(0,R)$ and $|x|=r\\lt R$: $\\tfrac{R-r}{R+r}u(0) \\le u(x) \\le \\tfrac{R+r}{R-r}u(0)$. Consequence: a positive harmonic function on $\\mathbb{R}^n$ is constant (Liouville for harmonic functions).",
+      "blurb": "If $u\\ge0$ is harmonic on a disk of radius $R$, then at the distance $r$ from the centre $x_0$ its value lies between $\\frac{R-r}{R+r}u(x_0)$ and $\\frac{R+r}{R-r}u(x_0)$. So a harmonic function $u\\ge0$ on the whole space is constant.",
       "tags": [
         "foundation"
       ]
@@ -74,7 +74,7 @@
         "hf-maximum-principle",
         "analyticity"
       ],
-      "blurb": "An upper semicontinuous $v$ with $\\Delta v \\ge 0$ (or equivalently $v(x)\\le$ ball average) is subharmonic; max-principle still holds. Perron's method solves the Dirichlet problem on any regular domain by taking the supremum of the family of subharmonic functions bounded above by the boundary data.",
+      "blurb": "A subharmonic function is at most its mean value on each sphere. Perron takes the supremum of all subharmonic functions that lie below the boundary values. It is harmonic, and at regular boundary points it has the right limit.",
       "tags": [
         "foundation",
         "refinement"
