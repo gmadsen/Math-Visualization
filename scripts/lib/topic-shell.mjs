@@ -390,6 +390,8 @@ function renderHead(doc, ctx, bodyText, isTourStop) {
     '<script src="./js/sidetoc.js"></script>',
     // No-op unless the reader arrived through a tour; only stop pages need it.
     ...(isTourStop ? ['<script defer src="./js/tour-banner.js"></script>'] : []),
+    // No-op on direct visits; shows a compact return link when arriving from a collection (#841).
+    '<script defer src="./js/collections-nav.js"></script>',
     '<script src="./js/display-prefs.js"></script>',
     // The quiz-beside and quizzes-only views (html[data-view], set before paint
     // by display-prefs.js). It moves quiz elements, so whatever MVQuiz.init
