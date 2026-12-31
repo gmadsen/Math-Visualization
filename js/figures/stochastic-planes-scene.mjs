@@ -101,7 +101,7 @@ export const FIGURES = {
       const P = fig.plane(290, 142, 1, 282, 134, true), X = [-226, -92, 42, 150], ys = [[0], [64, -64], [96, 32, -32, -96], [112, 80, 48, 16, -16, -48, -80, -112]];
       let h = Array(7).fill(1); const change = () => { goals.update(); draw(); }, G = () => gains(h), names = ['at the start', 'after up', 'after down', 'after up, up', 'after up, down', 'after down, up', 'after down, down'];
       function draw() {
-        fig.clear(); for (let c = 0; c < 3; c++) ys[c].forEach((y, i) => [0, 1].forEach((j) => P.path([[X[c], y], [X[c + 1] - (c === 2 ? 4 : 0), ys[c + 1][2 * i + j]]], pen(j ? 'pink' : 'green', 2))));
+        fig.clear(); for (let c = 0; c < 3; c++) ys[c].forEach((y, i) => [0, 1].forEach((j) => P.path([[X[c], y], [X[c + 1] - (c === 2 ? 12 : 0), ys[c + 1][2 * i + j]]], pen(j ? 'pink' : 'green', 2))));
         let k = 0; for (let c = 0; c < 3; c++) for (const y of ys[c]) { const i = k++, box = corners(X[c] - 25, y - 17, 50, 34); P.path(box, { close: 1, stroke: paint('yellow'), 'stroke-width': 2, fill: 'var(--panel2)' }); P.text([X[c], y], num(h[i]), THICK, 0, 5); P.tap(`h${i}`, `stake ${names[i]}, now ${h[i]}`, null, box, () => { h = h.map((v, j) => (j === i ? STAKES[(STAKES.indexOf(v) + 1) % STAKES.length] : v)); change(); }); }
         const g = G(); ys[3].forEach((y, i) => P.text([176, y], num(g[i]), { ...THICK, ...mid(g[i] > 0 ? 'green' : g[i] < 0 ? 'pink' : 'mute') }, 0, 5)); P.text([238, 0], 'gain', mid('mute'), 0, 5);
         fig.write(290, 306, `average gain over the 8 paths: ${num(g.reduce((s, x) => s + x, 0) / 8, 3)}`, { ...THICK, ...mid('yellow') }); fig.write(290, 330, `${g.filter((x) => x > 0).length} paths win, ${g.filter((x) => x < 0).length} paths lose`, {});
@@ -127,7 +127,7 @@ export const FIGURES = {
       const C = chart(fig, 150, 137, 250, 240, [-0.13, 1.03], [-1.5, 1.5]); let kind = 'path', n = 16; const change = () => { goals.update(); draw(); };
       const a = fig.choice('ro-f', () => kind, (/** @type {string} */ v) => { kind = v; change(); }), b = fig.choice('ro-n', () => n, (/** @type {string} */ v) => { n = +v; change(); }), full = () => (kind === 'path' ? PATH[0] : wavy(FINE)), S = () => steps(thin(full(), n));
       function draw() {
-        a(); b(); fig.clear(); C.frame([0, 0.5, 1], [-1, 0, 1]); under(C, [0, 0.5, 1], -1.5); if (n < FINE) C.line(timed(full()), { ...pen('mute', 1) }); C.line(timed(thin(full(), n)), pen(n > 64 ? 'blue' : 'yellow', n > 64 ? 1.3 : 2.5)); if (n <= 16) timed(thin(full(), n)).forEach((z) => C.dot(z, 4, paint('yellow')));
+        a(); b(); fig.clear(); C.frame([0, 0.5, 1], [-1, 0, 1]); under(C, [0, 0.5, 1], -1.5); if (n < FINE) C.line(timed(full()), { ...pen('mute', 1) }); C.line(timed(thin(full(), n)), pen('yellow', n > 64 ? 1.3 : 2.5)); if (n <= 16) timed(thin(full(), n)).forEach((z) => C.dot(z, 4, paint('yellow')));
         const l = lines(fig, 312), [s, q] = S(); l(46, `${n} pieces`, BOLD); l(86, 'sum of the sizes', START); l(108, `of the steps: ${num(s, 2)}`, bold('pink')); l(148, 'sum of the squares', START); l(170, `of the steps: ${num(q, 3)}`, bold('green')); l(236, 'across: t', mute);
       }
       const setup = () => { kind = 'path'; n = 16; };
@@ -172,7 +172,7 @@ export const FIGURES = {
     height: 300,
     desc: 'The graph of a function f and a point x. A fair step moves x to x + d or x − d. The mean of the two values is the middle of the chord. It lies above the graph where the graph is bent upwards and below where it is bent downwards.',
     draw(fig) {
-      const D = { xs: /** @type {Pt} */ ([-2.9, 2.6]), ys: /** @type {Pt} */ ([-2.9, 3.4]), w: 250, h: 240 }, C = chart(fig, 150, 137, D.w, D.h, D.xs, D.ys); let kind = 'sq', d = 1, x = 0.5; const change = () => { goals.update(); draw(); }, F = () => /** @type {any} */ (BENT)[kind], up = () => lift(F().f, x, d);
+      const D = { xs: /** @type {Pt} */ ([-3.4, 2.6]), ys: /** @type {Pt} */ ([-2.9, 3.4]), w: 250, h: 240 }, C = chart(fig, 150, 137, D.w, D.h, D.xs, D.ys); let kind = 'sq', d = 1, x = 0.5; const change = () => { goals.update(); draw(); }, F = () => /** @type {any} */ (BENT)[kind], up = () => lift(F().f, x, d);
       const a = fig.choice('be-f', () => kind, (/** @type {string} */ v) => { kind = v; change(); }), b = fig.choice('be-d', () => d, (/** @type {string} */ v) => { d = +v; change(); });
       function draw() {
         a(); b(); fig.clear(); C.frame([-2, -1, 0, 1, 2], [-2, 0, 2]); under(C, [-2, 0, 2], -2.9); const f = F().f, y = f(x), m = y + up(); C.line(span(-2.5, 2.5).map((t) => /** @type {Pt} */ ([t, f(t)])), pen('blue')); C.line([[x - d, f(x - d)], [x + d, f(x + d)]], pen('mute', 2, '5 4')); for (const t of [x - d, x + d]) C.dot([t, f(t)], 5, paint('blue')); C.line([[x, y], [x, m]], pen(up() < 0 ? 'pink' : 'green', 4)); C.dot([x, m], 6, paint(near(up(), 0) ? 'mute' : up() < 0 ? 'pink' : 'green'));
