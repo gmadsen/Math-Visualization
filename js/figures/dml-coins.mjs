@@ -157,10 +157,10 @@ export function mountDmlCoins(widget) {
       prompt: 'Starting from $n=4$ flips, as $n$ grows to $40$, which change is easiest to see in the bars while the normal curve stays fixed?',
       options: PREDICTIONS,
       answer: () => predictionAnswer(),
-      explain: () => predictionWhy({ n: STATIC_STATE.n, refN: state.refN ?? START.n }),
+      explain: () => predictionWhy({ n: STATIC_STATE.n, refN: START.n }),
       onReveal: () => {
         stopPlay();
-        state = { n: STATIC_STATE.n, refN: state.refN ?? START.n };
+        state = { n: STATIC_STATE.n, refN: START.n };
         draw();
       },
     });

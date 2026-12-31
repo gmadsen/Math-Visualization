@@ -191,7 +191,11 @@ test('live dml-coins controller supports prediction, stepping, pinning, scrub-pa
     assert.equal(playBtn.textContent, 'Play');
     docHidden = false;
 
-    // Prediction reveal compares pinned n = 4 against n = 40 with exact explanation.
+    // Prediction reveal stays tied to prompt's fixed 4 -> 40 comparison even if user pinned 40 first.
+    scrub.value = '40';
+    scrub.dispatchEvent(new window.Event('input'));
+    pinBtn.click();
+    assert.match(widget.innerHTML, /data-ref-n="40"/);
     const choices = document.querySelectorAll('#w-dml-teach .mv-choice');
     /** @type {HTMLButtonElement} */ (choices[0]).click();
     /** @type {HTMLButtonElement} */ (document.querySelector('#w-dml-teach .mv-commit-reveal')).click();
