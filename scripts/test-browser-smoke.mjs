@@ -749,6 +749,20 @@ const PAGES = [
     quiz: 'pg-actions',
   },
   {
+    // Recursions. The figure module js/figures/recursion-charts.mjs: roots, the gamma function, Lyness, an additive function.
+    page: 'difference-and-functional-equations.html',
+    interact: [
+      { widget: 'w-roots', keys: '#w-roots-q', press: Array(8).fill('ArrowLeft'), verify: goalState('met') },
+      { widget: 'w-gamma', keys: '#w-gamma-c', press: Array(4).fill('ArrowLeft'), verify: goalState('met') },
+      { widget: 'w-lyness', keys: '#w-lyness-a', press: Array(2).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-additive', keys: '#w-additive-v', press: ['ArrowRight'], verify: goalState('met') },
+      { widget: 'w-hyers', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-hyers', click: '.ps-ask .mv-choice >> nth=2', verify: proofStep(true, 2) },
+    ],
+    outcomes: ['goal w-roots#1 met', 'goal w-gamma#1 met', 'goal w-lyness#1 met', 'goal w-additive#1 met', 'prediction w-hyers#2 correct'],
+    quiz: 'dfe-sums',
+  },
+  {
     // Topology. The figure module js/figures/sequence-charts.mjs: pages, circle bundles, loop spaces, the Adams sequence.
     page: 'spectral-sequences.html',
     interact: [
@@ -2369,6 +2383,7 @@ const PHONE_PAGES = [
   { page: 'asymptotic-methods.html', phone: true, check: phoneWidthCheck },
   { page: 'noncommutative-rings.html', phone: true, check: phoneWidthCheck },
   { page: 'spectral-sequences.html', phone: true, check: phoneWidthCheck },
+  { page: 'difference-and-functional-equations.html', phone: true, check: phoneWidthCheck },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'history.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.
