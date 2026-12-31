@@ -749,6 +749,20 @@ const PAGES = [
     quiz: 'pg-actions',
   },
   {
+    // Numbers and chance. The figure module js/figures/integer-charts.mjs: coprime pairs, prime factors, smooth numbers, digits.
+    page: 'probabilistic-number-theory.html',
+    interact: [
+      { widget: 'w-sight', keys: '#w-sight-v', press: Array(2).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-factors', keys: '#w-factors-k', press: ['ArrowRight'], verify: goalState('met') },
+      { widget: 'w-smooth', keys: '#w-smooth-u', press: Array(13).fill('ArrowLeft'), verify: goalState('met') },
+      { widget: 'w-digits', keys: '#w-digits-b', press: Array(8).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-turan', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-turan', click: '.ps-ask .mv-choice >> nth=0', verify: proofStep(true, 2) },
+    ],
+    outcomes: ['goal w-sight#1 met', 'goal w-factors#1 met', 'goal w-smooth#1 met', 'goal w-digits#1 met', 'prediction w-turan#2 correct'],
+    quiz: 'png-chance',
+  },
+  {
     // Recursions. The figure module js/figures/recursion-charts.mjs: roots, the gamma function, Lyness, an additive function.
     page: 'difference-and-functional-equations.html',
     interact: [
@@ -2384,6 +2398,7 @@ const PHONE_PAGES = [
   { page: 'noncommutative-rings.html', phone: true, check: phoneWidthCheck },
   { page: 'spectral-sequences.html', phone: true, check: phoneWidthCheck },
   { page: 'difference-and-functional-equations.html', phone: true, check: phoneWidthCheck },
+  { page: 'probabilistic-number-theory.html', phone: true, check: phoneWidthCheck },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'history.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.
