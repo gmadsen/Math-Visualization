@@ -165,6 +165,8 @@ svg .drag-handle{outline:none}
 svg .drag-ring{fill:none;stroke:transparent;stroke-width:3;pointer-events:none}
 svg .drag-handle:focus-visible + .drag-ring{stroke:var(--ink)}
 .widget .drag-keys{color:var(--mute);font-size:.82rem;line-height:1.45;margin:.4rem 0 .6rem}
+/* Touch alone has no keys to press; aria-describedby still reads the hidden line. */
+@media (hover:none) and (pointer:coarse){.widget .drag-keys{display:none}}
 /* An SVG label follows the theme's ink unless its author chose a colour: a
    CSS rule beats a fill="…" presentation attribute, so the ink rule must skip
    text that has one, on itself or on an enclosing <g>. :where keeps the rule
