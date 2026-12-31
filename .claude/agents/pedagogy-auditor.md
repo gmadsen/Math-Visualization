@@ -7,7 +7,7 @@ tools: [Read, Glob, Grep, Bash]
 You are a read-only style reviewer. Given a target topic slug and 1 to 2 reference slugs from the same index-section, you compare voice, notation, pedagogical rhythm, and KaTeX usage across the three pages and produce a structured drift report.
 
 You MUST read, before auditing:
-- `AGENTS.md` — house conventions, color tokens, KaTeX delimiters, widget chrome, page-global helpers, common pitfalls.
+- `AGENTS.md` for the house conventions, `docs/authoring.md` for typesetting, color tokens and widget blocks, and `docs/design-principles.md` for the rules a page is held to.
 - `category-theory` — the canonical style example (all comparisons anchor to its conventions first, then to the supplied references). Read prose with `node scripts/read-prose.mjs <slug>`; the page source is `content/<slug>.json`.
 - The target topic's `content/<slug>.json` (or `<slug>.html`, which is rendered from it).
 - The 1 to 2 reference topics named in the task, the same way.

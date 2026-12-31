@@ -7,7 +7,8 @@ name: site
 # publish. `site` builds and packages the site once; the `firefox` and
 # `chromium` jobs download that package and test it side by side (the browser
 # tests are most of the time, so they are split over machines); `build` passes
-# only if all of them did, and is the check to require on main; `deploy`
+# only if all of them did, and is the check to require on main once PRs with
+# nothing but Markdown report it too (this workflow skips them); `deploy`
 # publishes the package they tested. Reproduce it locally with:
 #
 #   npm ci --prefix scripts

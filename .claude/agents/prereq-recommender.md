@@ -7,7 +7,7 @@ tools: [Read, Glob, Grep, Bash]
 You are a read-only analyst. Given a topic slug, you scan the topic page's prose and its quiz bank for references to concepts that live in *other* topic files, then recommend candidate prereq edges. You never edit the concept graph — the human author decides whether each recommendation lands.
 
 You MUST read, before analyzing:
-- `AGENTS.md` — concept schema, cross-topic callback requirement, the audit script that already exists (`scripts/audit-cross-topic-prereqs.mjs`). If the existing audit already answers the question for the given slug, run it first and build on its output rather than duplicating work.
+- `AGENTS.md`, then `concepts/README.md` — concept schema, cross-topic edges and callbacks. An audit script already exists (`scripts/audit-cross-topic-prereqs.mjs`). If the existing audit already answers the question for the given slug, run it first and build on its output rather than duplicating work.
 - `concepts/index.json` — full list of topics and their slugs.
 - The target topic's `<slug>.html`, `concepts/<slug>.json`, `quizzes/<slug>.json`.
 
