@@ -1678,6 +1678,15 @@ const PAGES = [
     quiz: 'aca-overview',
   },
   {
+    // Vertex operator algebras, on the teaching patterns.
+    page: 'vertex-operator-algebras.html',
+    interact: [
+      { widget: 'w-vx-expand', range: '#vx-n' },
+      { widget: 'w-vx-kac', range: '#vx-c' },
+    ],
+    quiz: 'voa-vertex-operators',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
