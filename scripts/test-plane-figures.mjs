@@ -426,3 +426,15 @@ for (const { slug, params } of widgets) {
     assert.deepEqual([...wide], []); assert.deepEqual([...low], [], 'text below the height that the page reserves: give the figure `last`');
   });
 }
+
+test('morphisms and fiber products: zeros, pairs, fibers and limits', () => {
+  const near = (/** @type {number} */ x, /** @type {number} */ y, e = 1e-6) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y}`);
+  // The zeros of t^3 - m t^2 - c: they are zeros, and at t = 0 the order is never 1.
+  for (let m = -1.5; m <= 1.5; m += 0.5) for (let c = -1; c <= 1; c += 0.5) { const Z = cubicZeros(m, c), n = Z.reduce((s, z) => s + z.k, 0); assert.ok(n === 1 || n === 3); for (const { t, k } of Z) { near(t ** 3 - m * t * t - c, 0); near(3 * t * t - 2 * m * t, k > 1 ? 0 : 3 * t * t - 2 * m * t); if (Math.abs(t) < 1e-9) assert.ok(k >= 2); } assert.equal(Z.some((z) => Math.abs(z.t) < 1e-9), c === 0); }
+  // Three points on each side: seven and eight pairs never occur.
+  const T = [0, 1, 2].flatMap((a) => [0, 1, 2].flatMap((b) => [0, 1, 2].map((c) => [a, b, c]))), seen = new Set(T.flatMap((X) => T.map((Y) => samePairs(X, Y)))); assert.deepEqual([...seen].sort((a, b) => a - b), [0, 1, 2, 3, 4, 5, 6, 9]);
+  for (const c of [-1, 0, 1.5]) for (const s of [-1, 0, 1, 1.5, 4]) for (const [x, y] of overS(s, c)) { near(x * x, s); near(y * y + c, s); }
+  assert.deepEqual([overS(1, 1).length, overS(2, 1).length, overS(0, 1).length, overS(0, 0).length], [2, 4, 0, 1]);
+  for (const p of [2, 3, 5, 7, 11]) for (let a = 0; a < 7; a++) { const n = Array.from({ length: p }, (_, x) => x).filter((x) => (x * x - a) % p === 0).length; assert.equal(n, { two: 2, one: 0, double: 1 }[fiberOver(p, a)]); }
+  assert.deepEqual([-1, 0, 1].map((n) => ['line', 'two', 'proj'].map((s) => arcLimits(s, n))), [[0, 0, 1], [1, 1, 1], [1, 2, 1]]);
+});
