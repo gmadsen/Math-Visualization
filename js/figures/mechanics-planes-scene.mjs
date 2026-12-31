@@ -87,7 +87,7 @@ export const FIGURES = {
     height: 300,
     desc: 'On the left the plane with the coordinates q and p and two moving points, A and B. On the right the position of each of them as a graph over time.',
     draw(fig) {
-      const V = view(fig, 125, 118, 42, [0, 0], 2.5), C = plot(fig, 422, 118, 300, 210, [0, TAU], [-3, 2.6]), s = fig.control('st-t', 1), out = fig.control('st-t-v'); /** @type {Pt} */ let A = [1, 0], B = /** @type {Pt} */ ([-1, 1]);
+      const V = view(fig, 125, 118, 36, [0, 0], 2.9), C = plot(fig, 422, 118, 300, 210, [0, TAU], [-3, 2.6]), s = fig.control('st-t', 1), out = fig.control('st-t-v'); /** @type {Pt} */ let A = [1, 0], B = /** @type {Pt} */ ([-1, 1]);
       const t = () => (+s.value * Math.PI) / 4, change = () => { goals.update(); draw(); }, now = () => [spring(A, t()), spring(B, t())]; s.addEventListener('input', change);
       const NAMES = ['0', 'π/4', 'π/2', '3π/4', 'π', '5π/4', '3π/2', '7π/4', '2π'];
       function draw() {
@@ -98,7 +98,7 @@ export const FIGURES = {
         }
         const ok = (/** @type {Pt} */ o) => (/** @type {Pt} */ z) => Math.abs(z[0]) <= 1.5 && Math.abs(z[1]) <= 1.5 && abs(sub(z, o)) > 1e-9;
         V.drag('A', 'the starting state A', A, { ok: ok(B) }, (/** @type {Pt} */ z) => { A = z; change(); }); V.drag('B', 'the starting state B', B, { c: 'blue', ok: ok(A) }, (/** @type {Pt} */ z) => { B = z; change(); });
-        V.small([2.3, 0], 'q', 0, -6); V.small([0, 2.2], 'p', 11, 4); C.names('time', 'q', [-2, -1, 1, 2]);
+        V.small([2.9, 0], 'q', -9, -6); V.small([0, 2.9], 'p', 11, 15); C.names('time', 'q', [-2, -1, 1, 2]);
         fig.write(290, 258, `A: ${pair(A)}, now ${pair(a)}`, mid('yellow')); fig.write(290, 282, `B: ${pair(B)}, now ${pair(b)}`, mid('blue'));
       }
       const setup = () => { A = [1, 0]; B = [-1, 1]; s.value = 1; }, half = 'the time is not $\\frac\\pi2$.';
@@ -200,11 +200,11 @@ export const FIGURES = {
     height: 290, last: 214,
     desc: 'A broken line that shows a position over the time from 0 to 4. The ends are fixed at 0, and the three points between them can be moved up and down.',
     draw(fig) {
-      const V = view(fig, 145, 140, 60, [2, 1], 2.2, 2.1); let k = 'ball', v = [1, 1, 1]; const change = () => { goals.update(); draw(); }, show = fig.choice('ac-k', () => k, (/** @type {string} */ x) => { k = x; change(); }), all = () => [0, ...v, 0], S = () => { const [a, b] = action(k, all()); return a - b; };
+      const V = view(fig, 145, 140, 50, [2, 1], 2.4, 2.5); let k = 'ball', v = [1, 1, 1]; const change = () => { goals.update(); draw(); }, show = fig.choice('ac-k', () => k, (/** @type {string} */ x) => { k = x; change(); }), all = () => [0, ...v, 0], S = () => { const [a, b] = action(k, all()); return a - b; };
       function draw() {
         fig.clear(); show(); V.frame(); V.path(all().map((y, i) => [i, y]), { stroke: paint('blue'), 'stroke-width': 3 }); for (const x of [0, 4]) V.dot([x, 0], 6, 'mute');
         v.forEach((y, i) => V.drag(`q${i + 1}`, `the position at the time ${i + 1}`, [i + 1, y], { vert: true, step: 0.25, ok: (/** @type {Pt} */ w) => w[1] >= -1 && w[1] <= 3, say: (/** @type {Pt} */ w) => `q = ${num(w[1])}` }, (/** @type {Pt} */ w) => { v = v.map((o, j) => (j === i ? w[1] : o)); change(); }));
-        V.small([4.2, 0], 'time', -18, 16); V.small([0, 3.1], 'q', 11, 15); const [a, b] = action(k, all()), l = lines(fig, 312);
+        V.small([4.4, 0], 'time', -18, 18); V.small([0, 3.5], 'q', 11, 15); const [a, b] = action(k, all()), l = lines(fig, 312);
         l(46, 'kinetic energy, summed'); l(70, `over the time: ${num(a, 3)}`); l(106, 'potential energy, summed'); l(130, `over the time: ${num(b, 3)}`); l(178, 'the action is the difference', bold('green')); l(202, num(S(), 4), bold('green'));
       }
       const start = (/** @type {string} */ x, /** @type {number[]} */ w) => () => { k = x; v = w; }, other = 'this is the other potential.', now = () => `the action is $${tex(S(), 4)}$.`;
@@ -305,10 +305,10 @@ export const FIGURES = {
     height: 290, last: 238,
     desc: 'A square with the angle q from 0 to 1 and the momentum p from −1/2 to 1/2, both in turns. The points are the states of a rotor after each of 600 kicks.',
     draw(fig) {
-      const V = view(fig, 145, 140, 240, [0.5, 0], 0.5), s = fig.control('ki-k', 2), out = fig.control('ki-k-v'); /** @type {Pt} */ let z = [0.5, 0.35]; const K = () => +s.value / 4, change = () => { goals.update(); draw(); }, W = () => kicked(K(), z), wide = () => spread(W().map((w) => w[1])), turn = () => spread(W().map((w) => w[0])); s.addEventListener('input', change);
+      const V = view(fig, 145, 140, 214, [0.5, 0], 0.56), s = fig.control('ki-k', 2), out = fig.control('ki-k-v'); /** @type {Pt} */ let z = [0.5, 0.35]; const K = () => +s.value / 4, change = () => { goals.update(); draw(); }, W = () => kicked(K(), z), wide = () => spread(W().map((w) => w[1])), turn = () => spread(W().map((w) => w[0])); s.addEventListener('input', change);
       function draw() {
         fig.clear(); out.textContent = num(K()); V.frame(0.25); const w = W(); V.region(specks(w.map(([q, p]) => [q - Math.floor(q), p - Math.floor(p + 0.5)]), 0.005), { fill: paint('blue'), stroke: 'none' });
-        V.drag('z', 'the starting state', z, { step: 0.05, ok: (/** @type {Pt} */ x) => x[0] > 0.04 && x[0] < 0.96 && Math.abs(x[1]) < 0.46 }, (/** @type {Pt} */ x) => { z = [+x[0].toFixed(2), +x[1].toFixed(2)]; change(); }); V.small([1, 0], 'q', -9, -6); V.small([0, 0.5], 'p', 11, 16);
+        V.drag('z', 'the starting state', z, { step: 0.05, ok: (/** @type {Pt} */ x) => x[0] > 0.04 && x[0] < 0.96 && Math.abs(x[1]) < 0.46 }, (/** @type {Pt} */ x) => { z = [+x[0].toFixed(2), +x[1].toFixed(2)]; change(); }); V.small([1, 0], 'q', 7, 4); V.small([0, 0.5], 'p', 0, -4);
         const l = lines(fig, 312); l(46, `strength of the kicks ${num(K())}`); l(70, `start ${pair(z)}`, bold('yellow')); l(118, 'the momentum moves', bold('blue')); l(142, `between ${num(Math.min(...w.map((x) => x[1])))} and ${num(Math.max(...w.map((x) => x[1])))}`, bold('blue')); l(190, turn() < 1 ? 'the angle swings to and fro' : 'the angle goes round'); l(226, 'after 600 kicks');
       }
       const start = (/** @type {number} */ v, /** @type {Pt} */ w) => () => { s.value = v; z = w; };

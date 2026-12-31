@@ -1178,11 +1178,11 @@ const PAGES = [
     // Classical mechanics. Plane figures of js/figures/mechanics-planes.mjs: states and points to drag, sliders, buttons.
     page: 'hamiltonians-classical-mechanics.html',
     interact: [
-      { widget: 'w-hcm-state', drag: '#w-hcm-state-board [data-key="A"]', by: [0, -42] },
+      { widget: 'w-hcm-state', drag: '#w-hcm-state-board [data-key="A"]', by: [0, -36] },
       { widget: 'w-hcm-legendre', click: '#le-k [data-v="pits"]' },
       { widget: 'w-hcm-well', drag: '#w-hcm-well-board [data-key="z"]', by: [33, 0] },
       { widget: 'w-hcm-steps', click: '#sp-k [data-v="new"]' },
-      { widget: 'w-hcm-action', drag: '#w-hcm-action-board [data-key="q2"]', by: [0, -60] },
+      { widget: 'w-hcm-action', drag: '#w-hcm-action-board [data-key="q2"]', by: [0, -50] },
       { widget: 'w-hcm-shift', click: '#sh-k [data-v="wall"]' },
       { widget: 'w-hcm-period', range: '#pe-e' },
       { widget: 'w-hcm-torus', range: '#to-n' },
