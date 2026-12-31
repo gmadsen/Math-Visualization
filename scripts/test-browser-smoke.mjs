@@ -1012,6 +1012,23 @@ const PAGES = [
     quiz: 'sieves',
   },
   {
+    // Characteristic classes, on the teaching patterns.
+    page: 'characteristic-classes.html',
+    interact: [
+      { widget: 'w-cc-strip', click: '#w-cc-strip-board [data-key="f1"]' },
+      { widget: 'w-cc-pascal', range: '#cp-k' },
+      { widget: 'w-cc-wind', click: '#cw-k [data-v="T"]' },
+      { widget: 'w-cc-split', drag: '#w-cc-split-board [data-key="z"]', by: [40, 0] },
+      { widget: 'w-cc-circle', drag: '#w-cc-circle-board [data-key="z"]', by: [40, 0] },
+      { widget: 'w-cc-field', click: '#cf-b [data-v="1"]' },
+      { widget: 'w-cc-surface', range: '#cs-s' },
+      { widget: 'w-cc-lines', range: '#cl-k' },
+      { widget: 'w-cc-form', range: '#cq-b' },
+      { widget: 'w-cc-fixed', click: '#cx-m [data-v="3"]' },
+    ],
+    quiz: 'cc-vector-bundles',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
