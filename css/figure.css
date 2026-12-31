@@ -123,7 +123,9 @@
 .mv-slider > span { min-width: 2.2em; }
 @media (max-width: 700px) {
   .mv-slider { flex-wrap: wrap; row-gap: 0; }
-  .mv-slider input[type="range"] { min-width: 9rem; }
+  .mv-slider input[type="range"] { min-width: 6rem; }
+  /* Narrower than the 9rem of css/topic.css, so that a slider's value stays beside it when the label is long. */
+  .widget[data-figure$="-planes"] .row > input[type="range"] { min-width: 6rem; }
 }
 .widget[data-figure="feedback-loop"] .mv-teach { flex: 1 1 100%; min-width: 0; }
 @media (max-width: 560px) {
