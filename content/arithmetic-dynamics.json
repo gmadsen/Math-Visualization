@@ -22,7 +22,15 @@
         },
         {
           "type": "raw",
-          "html": "<p>Why do we take a square $b^2$ as the denominator? If a prime $p$ divides the denominator of $x$ too often or not often enough, then its power in the denominator grows with each step, and the orbit is infinite. For $x^2+c$ only one power is possible, and this needs a square in the denominator of $c$. So the denominators in a finite orbit are all the same.</p>\n<p>Among the real numbers there can be many more. For $c=-2$ the orbit of each $x$ between $-2$ and $2$ stays there, and infinitely many of these $x$ are periodic. But only few of them are rational. The figure never shows more than eight.</p>\n"
+          "html": "<p>Why do we take a square $b^2$ as the denominator? If a prime $p$ divides the denominator of $x$ too often or not often enough, then its power in the denominator grows with each step, and the orbit is infinite. For $x^2+c$ only one power is possible, and this needs a square in the denominator of $c$. So the denominators in a finite orbit are all the same.</p>\n<p>Among the <a href=\"./real-analysis.html#real-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"real-numbers\" data-blurb=\"The complete ordered field: least-upper-bound property, sequences and Cauchy completeness, and why Q isn&#39;t enough.\">real numbers</a> there can be many more. For $c=-2$ the orbit of each $x$ between $-2$ and $2$ stays there, and infinitely many of these $x$ are periodic. But only few of them are rational. The figure never shows more than eight.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./dynamical-systems.html#maps\">Iterated maps and the logistic family</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./arithmetic-dynamics.html#reduction\">Arithmetic dynamics</a> · Cycles modulo a prime</div>\n    <div><a href=\"./arithmetic-dynamics.html#northcott\">Arithmetic dynamics</a> · Finitely many preperiodic points</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "quiz",
@@ -129,6 +137,10 @@
         },
         {
           "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./arithmetic-dynamics.html#p-adic\">Arithmetic dynamics</a> · Orbits in p-adic distance</div>\n    <div><a href=\"./arithmetic-dynamics.html#uniform\">Arithmetic dynamics</a> · Uniform boundedness of preperiodic points</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
           "html": "</section>"
         }
       ]
@@ -138,7 +150,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"northcott\">\n<h2>3. Why there are only finitely many</h2>\n<p>How complicated is a fraction? The <a href=\"./heights-arithmetic-geometry.html#northcott\">height</a> of $x=\\tfrac pq$ in lowest terms is</p>\n$$h(x)=\\log\\max(|p|,|q|).$$\n<p>So $h(\\tfrac12)=\\log2$, but $h(\\tfrac{501}{1000})=\\log1000$, although the numbers are close to each other. Two facts make the height useful.</p>\n<ul>\n<li>Below each bound there are only finitely many fractions.</li>\n<li>One step of $\\varphi$ multiplies the height by $d$, up to an error that is bounded: there is a number $C$, which depends only on $\\varphi$, with\n$$|h(\\varphi(x))-d\\,h(x)|\\le C\\quad\\text{for all }x.$$</li>\n</ul>\n<p>For $x^2+c$ one inequality is easy to see: the numerator is squared, and so is the denominator. The other one says that not much cancels.</p>\n<div class=\"note\"><strong>Theorem</strong> (Douglas Northcott, 1950). A map $\\varphi$ of degree $d\\ge2$ has only finitely many rational preperiodic points.</div>\n<p>The proof has three lines. If $h(x)\\gt\\tfrac C{d-1}$, then $h(\\varphi(x))\\ge d\\,h(x)-C\\gt h(x)$. So the height grows, and it stays above the bound. It grows at least by a fixed factor from then on, so the orbit is infinite. Hence all preperiodic points have a height of at most $\\tfrac C{d-1}$, and there are only finitely many such fractions.</p>\n<p>The same holds in each <a href=\"./algebraic-number-theory.html#examples\">number field</a>, and in higher dimension. It does not hold over the complex numbers, where there are always infinitely many periodic points.</p>\n"
+          "html": "<section id=\"northcott\">\n<h2>3. Why there are only finitely many</h2>\n<p>How complicated is a fraction? The <a href=\"./heights-arithmetic-geometry.html#northcott\">height</a> of $x=\\tfrac pq$ in lowest terms is</p>\n$$h(x)=\\log\\max(|p|,|q|).$$\n<p>So $h(\\tfrac12)=\\log2$, but $h(\\tfrac{501}{1000})=\\log1000$, although the numbers are close to each other. Two facts make the height useful.</p>\n<ul>\n<li>Below each bound there are only finitely many fractions.</li>\n<li>One step of $\\varphi$ multiplies the height by $d$, up to an error that is bounded: there is a number $C$, which depends only on $\\varphi$, with\n$$|h(\\varphi(x))-d\\,h(x)|\\le C\\quad\\text{for all }x.$$</li>\n</ul>\n<p>For $x^2+c$ one inequality is easy to see: the numerator is squared, and so is the denominator. The other one says that not much cancels.</p>\n<div class=\"note\"><strong>Theorem</strong> (Douglas Northcott, 1950). A map $\\varphi$ of degree $d\\ge2$ has only finitely many rational preperiodic points.</div>\n<p>The proof has three lines. If $h(x)\\gt\\tfrac C{d-1}$, then $h(\\varphi(x))\\ge d\\,h(x)-C\\gt h(x)$. So the height grows, and it stays above the bound. It grows at least by a fixed factor from then on, so the orbit is infinite. Hence all preperiodic points have a height of at most $\\tfrac C{d-1}$, and there are only finitely many such fractions.</p>\n<p>The same holds in each <a href=\"./algebraic-number-theory.html#examples\">number field</a>, and in higher dimension. It does not hold over the <a href=\"./complex-analysis.html#complex-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"complex-numbers\" data-blurb=\"Arithmetic on $\\mathbb{C} = \\mathbb{R}^2$ with multiplication; polar form $z = re^{i\\theta}$ and the one-point compactification to the Riemann sphere $\\hat{\\mathbb{C}}$ via stereographic projection.\">complex numbers</a>, where there are always infinitely many periodic points.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./heights-arithmetic-geometry.html#northcott\">Logarithmic height and Northcott finiteness</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./arithmetic-dynamics.html#canonical\">Arithmetic dynamics</a> · Canonical height of a map</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "quiz",
@@ -179,6 +199,10 @@
         },
         {
           "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./arithmetic-dynamics.html#elliptic\">Arithmetic dynamics</a> · Lattès maps</div>\n    <div><a href=\"./arithmetic-dynamics.html#primes\">Arithmetic dynamics</a> · Whole numbers and primes in orbits</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
           "html": "</section>"
         }
       ]
@@ -189,6 +213,14 @@
         {
           "type": "raw",
           "html": "<section id=\"elliptic\">\n<h2>5. A bridge to elliptic curves</h2>\n<p>Let $E$ be the <a href=\"./elliptic-curves.html#group\">elliptic curve</a> $y^2=x^3+ax+b$. One can add its points. The $x$-coordinate of $2P$ depends only on the $x$-coordinate of $P$:</p>\n$$x(2P)=\\varphi(x(P)),\\qquad\\varphi(x)=\\frac{x^4-2ax^2-8bx+a^2}{4(x^3+ax+b)}.$$\n<p>This is a map of degree $4$. It is called a <strong>Lattès map</strong>, after Samuel Lattès, who studied such maps in 1918. To use $\\varphi$ again and again means to form $2P,4P,8P,\\dots$</p>\n<table class=\"plain\"><thead><tr><th>On the curve</th><th>For the map</th></tr></thead><tbody>\n<tr><td>$P$ has finite order: $nP=0$ for some $n\\ge1$</td><td>$x(P)$ is preperiodic</td></tr>\n<tr><td>the height of Néron and Tate</td><td>the canonical height, up to a constant factor</td></tr>\n<tr><td>there are finitely many rational points of finite order</td><td>the theorem of Northcott</td></tr>\n</tbody></table>\n<p>The first line is easy to see. If $x(P)$ is preperiodic, then two of the points $2^kP$ have the same $x$-coordinate, so $2^kP=\\pm2^lP$, and $P$ has finite order.</p>\n<p>Now a deep theorem comes in. Barry Mazur showed in 1977 that an elliptic curve over $\\mathbb Q$ has at most $16$ rational points of finite order, whatever $a$ and $b$ are. Loïc Merel showed in 1996 that also over number fields there is a bound that depends only on the degree of the field. Is there such a bound for all maps?</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./elliptic-curves.html#group\">Group law on cubic curves</a></li>\n    <li><a href=\"./heights-arithmetic-geometry.html#canonical\">Néron–Tate canonical height</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./arithmetic-dynamics.html#uniform\">Arithmetic dynamics</a> · Uniform boundedness of preperiodic points</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "quiz",
@@ -207,6 +239,14 @@
         {
           "type": "raw",
           "html": "<section id=\"uniform\">\n<h2>6. How many can there be?</h2>\n<p>Northcott’s theorem gives a finite number for each map. But the bound $C$ depends on the coefficients. Morton and Silverman asked for more.</p>\n<div class=\"note\"><strong>Conjecture</strong> (uniform boundedness, Morton and Silverman, 1994). For each $d\\ge2$ and each $D\\ge1$ there is a number $B$ with this property: a map of degree $d$ over a number field of degree $D$ has at most $B$ preperiodic points in this field. (They also stated it for maps in more variables.)</div>\n<p>For the maps of section 5 this contains the theorem of Merel. So it cannot be easy.</p>\n<p>For $x^2+c$ over $\\mathbb Q$ one knows a lot:</p>\n<ul>\n<li>Cycles of the lengths $1$, $2$ and $3$ occur for infinitely many $c$.</li>\n<li>Length $4$ does not occur (Morton, 1998).</li>\n<li>Length $5$ does not occur (Victor Flynn, Bjorn Poonen and Edward Schaefer, 1997).</li>\n<li>Length $6$ does not occur, if the conjecture of Birch and Swinnerton-Dyer holds for one certain variety (Michael Stoll, 2008).</li>\n<li>If there are no cycles longer than $3$, there are at most $9$ preperiodic points (Poonen, 1998). This counts the point $\\infty$, which goes to itself. The value $c=-\\tfrac{29}{16}$ has all $9$.</li>\n</ul>\n<p>The method is always the same. A cycle of length $n$ for some $c$ is a point on a certain curve. The curve does not depend on $c$, and it gets complicated if $n$ grows. From length $4$ on, it has only finitely many rational points by the <a href=\"./heights-arithmetic-geometry.html#mordell-faltings\">theorem of Faltings</a>. The work is to find all of them.</p>\n<p>Nicole Looper took another way in a paper of 2021. She showed that the <a href=\"./heights-arithmetic-geometry.html#vojta\">abc conjecture</a> gives the uniform bound for all polynomials $x^d+c$ with a fixed $d\\ge5$. Section 9 tells what happened in December 2026.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./heights-arithmetic-geometry.html#mordell-faltings\">Heights and Mordell–Faltings</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./arithmetic-dynamics.html#lines\">Arithmetic dynamics</a> · The dynamical Mordell–Lang conjecture</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "quiz",
@@ -257,6 +297,14 @@
         {
           "type": "raw",
           "html": "<p>The first $k$ places of the row know exactly the remainder of $x$ modulo $2^k$. In the limit this gives a perfect dictionary between the $2$-adic whole numbers $\\mathbb Z_2$ and all infinite sequences of “odd” and “even”. One step of $\\varphi$ removes the first place of the sequence. So this map is the <a href=\"./symbolic-dynamics.html\">shift</a> in another dress, and it has cycles of every length in $\\mathbb Z_2$. The same works for each prime $p$ with $\\tfrac{x^p-x}p$.</p>\n<p>All primes together build the canonical height. It is a sum of local parts: one for the usual distance and one for each prime. For $x^2+c$ the part of $p$ says how fast $x$ runs away in the $p$-adic distance.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./p-adic-numbers.html#abs\">p-adic norm and completion</a></li>\n    <li><a href=\"./symbolic-dynamics.html#shifts\">Shift spaces and their entropy</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./arithmetic-dynamics.html#lines\">Arithmetic dynamics</a> · The dynamical Mordell–Lang conjecture</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "quiz",
