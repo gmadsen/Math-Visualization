@@ -321,12 +321,12 @@
           "q": "Why is the core of the vote empty?",
           "choices": [
             "Because nobody votes",
-            "Because one player gets everything",
+            "Because for each split some pair gets less than $12$",
             "Because the coins cannot be divided",
-            "Because for each split some pair gets less than $12$"
+            "Because one player gets everything"
           ],
-          "answer": 3,
-          "explain": "The third player always gets something from a pair, or a pair is left with less."
+          "answer": 1,
+          "explain": "Some player gets more than $0$. Then the other two together get less than $12$."
         }
       ],
       "hard": [
@@ -334,12 +334,12 @@
           "type": "mcq",
           "q": "In a game a player adds exactly $5$ to every group. What does the rule of Shapley give this player?",
           "choices": [
+            "It depends on the others.",
             "$0$",
-            "$5$",
             "$\\frac53$",
-            "It depends on the others."
+            "$5$"
           ],
-          "answer": 1,
+          "answer": 3,
           "explain": "In each order the player adds $5$, so the mean is $5$.",
           "hint": "What is added in each order?"
         },
@@ -355,12 +355,12 @@
           "type": "mcq",
           "q": "Let $u$ be the game in which a group earns $1$ if players 1 and 2 are in it, else $0$. There are three players. What does the rule of Shapley give?",
           "choices": [
-            "$\\frac13,\\frac13,\\frac13$",
+            "$\\frac12,\\frac12,0$",
             "$1,0,0$",
-            "$1,1,0$",
-            "$\\frac12,\\frac12,0$"
+            "$\\frac13,\\frac13,\\frac13$",
+            "$1,1,0$"
           ],
-          "answer": 3,
+          "answer": 0,
           "explain": "Player 3 adds nothing, and players 1 and 2 are alike.",
           "hint": "Use the properties 1, 2 and 3."
         }
@@ -392,12 +392,12 @@
           "type": "mcq",
           "q": "The winner pays the own bid. Why do the buyers not bid their full value?",
           "choices": [
-            "Then a victory would bring them nothing.",
-            "It is forbidden.",
             "They do not know their value.",
+            "It is forbidden.",
+            "Then a victory would bring them nothing.",
             "Then they would never win."
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "The gain would be the value minus the same number."
         }
       ],
@@ -425,7 +425,7 @@
         },
         {
           "type": "mcq",
-          "q": "One buyer controls two letters and bids honestly in one of them. Under the rule with the second bid, what can the second letter do for this buyer?",
+          "q": "One buyer controls two letters and bids honestly in one of them and less in the other. Under the rule with the second bid, what can the lower letter do for this buyer?",
           "choices": [
             "It always lowers the price.",
             "It makes a victory more likely.",
@@ -433,8 +433,8 @@
             "It lets the buyer win for free."
           ],
           "answer": 2,
-          "explain": "If the first letter wins, the second one can be the second highest bid.",
-          "hint": "What if the second letter has the second highest bid?"
+          "explain": "If the honest letter wins, the lower one can be the second highest bid. If the honest letter loses, the lower one loses too.",
+          "hint": "What if the lower letter has the second highest bid?"
         }
       ]
     }

@@ -791,6 +791,19 @@ const PAGES = [
     quiz: 'fourier-series-circle',
   },
   {
+    // Game theory. Plane figures of js/figures/payoff-planes.mjs: rows to press, a point to drag, buttons and sliders.
+    page: 'game-theory.html',
+    interact: [
+      { widget: 'w-gt-strike', click: '#w-gt-strike-board [data-key="3"]' },
+      { widget: 'w-gt-square', drag: '#w-gt-square-board [data-key="z"]', by: [50, 0] },
+      { widget: 'w-gt-kick', range: '#ki-p' },
+      { widget: 'w-gt-bridge', range: '#br-p' },
+      { widget: 'w-gt-share', click: '#sh-g [data-v="vote"]' },
+      { widget: 'w-gt-bid', range: '#bi-b' },
+    ],
+    quiz: 'gt-normal-form',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
