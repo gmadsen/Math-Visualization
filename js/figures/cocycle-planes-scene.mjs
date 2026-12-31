@@ -58,7 +58,7 @@ const ring = (P, z, r, style) => P.path(Array.from({ length: r > 20 ? 72 : 28 },
 const knob = (P, z, t, on, color) => { ring(P, z, 12, { fill: on ? paint(color) : 'var(--inset)', stroke: paint(on ? color : 'mute'), 'stroke-width': 2, 'pointer-events': 'none' }); if (t) P.text(z, t, { ...NUM, fill: on ? 'var(--on-accent)' : 'var(--ink)', 'pointer-events': 'none' }, 0, 5); };
 const SMALL = { ...NUM, 'font-size': 12, 'font-weight': 400, ...mid('mute') };
 /** A slider with its number. @param {any} fig @param {string} id @param {number} start @param {() => void} change */
-function slider(fig, id, start, change) { const s = fig.control(id, start), o = fig.control(id + '-v'); s.addEventListener('input', change); return { get v() { return +s.value; }, set v(x) { s.value = x; }, show(/** @type {string} */ t) { o.textContent = t; } }; }
+function slider(fig, id, start, change) { const s = fig.control(id, start), o = fig.control(id + '-v'); s.addEventListener('input', change); return { get v() { return +s.value; }, set v(x) { s.value = x; }, set max(/** @type {number} */ x) { s.max = String(x); }, show(/** @type {string} */ t) { o.textContent = t; } }; }
 
 const dec = (/** @type {number} */ x, /** @type {number} */ k = 3) => neg(+x.toFixed(k)), pts = (/** @type {number} */ n, /** @type {string} */ w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 /** A smaller knob, for long rows. @param {any} P @param {Pt} z @param {string} t @param {boolean} on @param {string} color */
@@ -100,7 +100,7 @@ export const FIGURES = {
         showM(); fig.clear(); frame(P, 142, 126); const U = 34, X = (/** @type {Pt} */ q) => /** @type {Pt} */ ([U * (q[0] + zeta()[0] * q[1]), U * zeta()[1] * q[1]]); for (const i of range(-7, 7)) for (const j of range(-4, 4)) { const z = X([i, j]); if (Math.abs(z[0]) < 136 && Math.abs(z[1]) < 120) P.dot(z, i || j ? 2.6 : 4.5, paint(i || j ? 'mute' : 'blue')); } P.path([X([0, 0]), X(b)], { stroke: paint('yellow'), 'stroke-width': 2.4 }); const z = X(c()), T = TURNS[m], way = (/** @type {Pt} */ v) => { let q = /** @type {Pt} */ ([0, 0]); return range(1, +m).map(() => { const o = q; q = [T[0] * q[0] + T[1] * q[1] + v[0], T[2] * q[0] + T[3] * q[1] + v[1]]; return X(o); }); }; if (b[0] || b[1]) { P.path(way(b), { close: 1, fill: 'none', stroke: paint('blue'), 'stroke-width': 1.4, 'stroke-dasharray': '4 4' }); } ring(P, z, 8, { fill: 'none', stroke: paint(ok() ? 'green' : 'pink'), 'stroke-width': 3 });
         const lim = (/** @type {Pt} */ q) => way(q).every((y) => Math.abs(y[0]) <= 128 && Math.abs(y[1]) <= 112), near = (/** @type {Pt} */ w) => { const j = Math.round(w[1] / (U * zeta()[1])); return /** @type {Pt} */ ([Math.round(w[0] / U - zeta()[0] * j) || 0, j || 0]); };
         P.drag('b', 'the shift b', X(b), { step: 1, r: 7, color: paint('yellow'), ok: () => true, by: (/** @type {Pt} */ d) => { const q = /** @type {Pt} */ (d[1] ? [b[0], b[1] + Math.sign(d[1])] : [b[0] + Math.sign(d[0]), b[1]]); return X(lim(q) ? q : b); }, say: () => `${b[0]}, ${b[1]}` }, (/** @type {Pt} */ w) => { const q = near(w); if (!lim(q) || (q[0] === b[0] && q[1] === b[1])) return; b = q; change(); });
-        const l = lines(fig, 312); l(48, `turn by ${360 / +m}°, then shift by b`, BOLD); l(84, 'yellow: b', bold('yellow')); l(108, `fixed point: ${ok() ? 'in the lattice' : 'not in the lattice'}`, bold(ok() ? 'green' : 'pink')); l(144, 'blue: the way of the point 0', bold('blue'));
+        const l = lines(fig, 312); l(48, `turn by ${360 / +m}°, then shift by b`, BOLD); l(84, 'yellow: b', bold('yellow')); l(108, `fixed point: ${ok() ? 'in the lattice' : 'not in the lattice'}`, bold(ok() ? 'green' : 'pink')); l(144, 'blue: the path of the point 0', bold('blue'));
       }
       const start = () => { m = '4'; b = [1, 0]; };
       const goals = fig.goals({
@@ -168,12 +168,12 @@ export const FIGURES = {
     height: 300, last: 250,
     desc: 'Bars for the number of elements of the cohomology groups in the degrees zero to six.',
     draw(fig) {
-      const P = fig.plane(152, 140, 1, 142, 126, true), N = slider(fig, 'gc-g', 1, () => change()), M = slider(fig, 'gc-k', 2, () => change()), U = slider(fig, 'gc-u', 1, () => change()); const change = () => { goals.update(); draw(); }, n = () => N.v + 1, m = () => M.v + 2, L = () => actions(n(), m()), u = () => L()[U.v % L().length], s = () => sizes(n(), m(), u());
+      const P = fig.plane(152, 140, 1, 142, 126, true), N = slider(fig, 'gc-g', 1, () => change()), M = slider(fig, 'gc-k', 2, () => change()), U = slider(fig, 'gc-u', 1, () => change()); const change = () => { goals.update(); draw(); }, n = () => N.v + 1, m = () => M.v + 2, L = () => actions(n(), m()), u = () => L()[Math.min(U.v, L().length - 1)], s = () => sizes(n(), m(), u());
       function draw() {
-        N.show(String(n())); M.show(String(m())); U.show(String(u())); fig.clear(); frame(P, 142, 126); const t = s(), h = 14; P.path([[-134, -96], [134, -96]], { stroke: paint('mute'), 'stroke-width': 1.6 }); for (const i of range(0, 6)) { const v = i ? (i % 2 ? t.odd : t.even) : t.fixed, x = -130 + 38 * i; P.path(corners(x, -96, 30, h * v), { close: 1, fill: wash(i ? (i % 2 ? 'pink' : 'blue') : 'yellow', 50), stroke: paint(i ? (i % 2 ? 'pink' : 'blue') : 'yellow'), 'stroke-width': 1.4 }); P.text([x + 15, -110], String(i), { ...SMALL, 'text-anchor': 'middle' }, 0, 4); }
+        N.show(String(n())); M.show(String(m())); U.max = L().length - 1; U.show(String(u())); fig.clear(); frame(P, 142, 126); const t = s(), h = 14; P.path([[-134, -96], [134, -96]], { stroke: paint('mute'), 'stroke-width': 1.6 }); for (const i of range(0, 6)) { const v = i ? (i % 2 ? t.odd : t.even) : t.fixed, x = -130 + 38 * i; P.path(corners(x, -96, 30, h * v), { close: 1, fill: wash(i ? (i % 2 ? 'pink' : 'blue') : 'yellow', 50), stroke: paint(i ? (i % 2 ? 'pink' : 'blue') : 'yellow'), 'stroke-width': 1.4 }); P.text([x + 15, -110], String(i), { ...SMALL, 'text-anchor': 'middle' }, 0, 4); }
         const l = lines(fig, 312); l(48, `the generator multiplies by ${u()}`, BOLD); l(84, `fixed: ${pts(t.fixed, 'element')}`, bold('yellow')); l(108, `odd degrees: ${pts(t.odd, 'element')}`, bold('pink')); l(132, `even degrees ≥ 2: ${pts(t.even, 'element')}`, bold('blue')); l(168, `norm: multiplies by ${t.norm}`); l(192, L().length === 1 ? 'here only u = 1 is possible' : `possible u: ${L().join(', ')}`);
       }
-      const start = () => { N.v = 1; M.v = 2; U.v = 1; };
+      const start = () => { N.v = 1; M.v = 2; U.max = 1; U.v = 1; };
       const goals = fig.goals({
         state: () => [n(), m(), u()],
         targets: [
