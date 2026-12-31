@@ -460,14 +460,15 @@
 
   function search(raw){
     currentQuery = raw;
+    // Nothing on screen belongs to this query until renderResults puts it there.
+    activeIndex = -1;
+    flatHits = [];
     const rawTrim = raw.trim();
     if(!rawTrim){
       resultsEl.innerHTML = '';
       countEl.textContent = '';
       recentSec.style.display = '';
       renderRecent();
-      activeIndex = -1;
-      flatHits = [];
       return;
     }
     recentSec.style.display = 'none';

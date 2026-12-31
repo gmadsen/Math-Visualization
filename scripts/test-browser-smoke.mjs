@@ -2169,6 +2169,10 @@ async function searchEnterCheck(page) {
   got = await pasteThen('Yoneda', 'ArrowDown', 'ArrowDown', 'Enter');
   assert(got.titles.length > 1 && got.opened[0] === got.titles[1], `pasting, two ArrowDowns and Enter opened "${got.opened}", not the second result "${got.titles[1]}"`);
   assert(!got.recent.includes('zzqxj'), 'a query with no results is in the recent searches');
+  await pasteThen('Yoneda', 'ArrowDown');
+  got = await pasteThen(',', 'Enter');
+  assert(got.opened.length === 0 && got.titles.length === 0, `a query of only a comma opened "${got.opened}"`);
+  await pasteThen('Yoneda', 'ArrowDown');
   got = await pasteThen('', 'Enter');
   assert(got.opened.length === 0 && got.titles.length === 0, `Enter in the cleared field opened "${got.opened}"`);
 
