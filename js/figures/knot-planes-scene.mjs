@@ -323,7 +323,7 @@ export const FIGURES = {
           T.forEach((t, i) => P.path(t, { fill: 'none', stroke: paint(C[i]), 'stroke-width': 3 }));
           [...s].forEach((c, i) => { arrow([X(i), 98], c === '1', 9, 'ink'); if (!b) P.tap(`t${i}`, `the arrow ${i + 1} at the top points ${c === '1' ? 'up' : 'down'}: turn it`, false, corners(X(i) - 14, 82, 28, 34), () => { s = [...s].map((x, j) => (j === i ? (x === '1' ? '0' : '1') : x)).join(''); change(); }); });
           const v = b ? right() : left(), keys = ALL.filter((x) => sum([...x].map(Number)) === sum([...s].map(Number))); keys.forEach((x, i) => { const cx = x0 + 45 * (i - (keys.length - 1) / 2), n = v[x] ?? 0; P.path(corners(cx - 9, -88, 18, Math.max(0.5, 6.5 * n)), { close: 1, fill: wash('violet', 45), stroke: paint('violet') }); [...x].forEach((c, j) => arrow([cx + 13 * (j - 1), -106], c === '1', 8, 'ink')); }); });
-        const l = lines(fig, 312), v = left(), sort = Object.entries(v).sort((a, b) => (a[0] < b[0] ? -1 : 1)); l(48, `q = ${dec(q(), 2)}`, BOLD); l(84, 'numbers on the left:'); l(108, sort.map((x) => dec(x[1], 2)).join(', '), bold('violet')); l(144, 'numbers on the right:'); const r = right(); l(168, Object.keys(r).sort().map((x) => dec(r[x], 2)).join(', '), bold('violet')); l(204, `${pts(out(), 'possible result')}`);
+        const l = lines(fig, 312), v = left(), r = right(), list = (/** @type {Record<string, number>} */ m) => ALL.filter((x) => m[x]).map((x) => dec(m[x], 2)).join(', '); l(48, `q = ${dec(q(), 2)}`, BOLD); l(84, 'numbers on the left:'); l(108, list(v), bold('violet')); l(144, 'numbers on the right:'); l(168, list(r), bold('violet')); l(204, `${pts(out(), 'possible result')}`);
       }
       const start = () => { Q.v = 2; s = '010'; };
       const goals = fig.goals({
