@@ -749,6 +749,21 @@ const PAGES = [
     quiz: 'pg-actions',
   },
   {
+    // Hardy spaces. The figure module js/figures/hardy-charts.mjs: means, zeros, an inverse, points on a radius.
+    page: 'hardy-spaces.html',
+    interact: [
+      { widget: 'w-means', keys: '#w-means-p', press: ['ArrowRight', 'ArrowRight'], verify: goalState('open') },
+      { widget: 'w-means', keys: '#w-means-a', press: ['ArrowRight'], verify: goalState('met') },
+      { widget: 'w-zeros', keys: '#w-zeros-board [data-mark=u]', press: Array(2).fill('ArrowDown'), verify: goalState('met') },
+      { widget: 'w-inverse', keys: '#w-inverse-board [data-mark=c]', press: Array(5).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-spread', keys: '#w-spread-q', press: Array(8).fill('ArrowLeft'), verify: goalState('met') },
+      { widget: 'w-beurling', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-beurling', click: '.ps-ask .mv-choice >> nth=0', verify: proofStep(true, 2) },
+    ],
+    outcomes: ['goal w-means#1 met', 'goal w-zeros#1 met', 'goal w-inverse#1 met', 'goal w-spread#1 met', 'prediction w-beurling#2 correct'],
+    quiz: 'hsp-means',
+  },
+  {
     // Seminorms. The figure module js/figures/seminorm-charts.mjs: a gauge, waves, unit balls, polars.
     page: 'topological-vector-spaces.html',
     interact: [
@@ -2430,6 +2445,7 @@ const PHONE_PAGES = [
   { page: 'probabilistic-number-theory.html', phone: true, check: phoneWidthCheck },
   { page: 'metric-geometry.html', phone: true, check: phoneWidthCheck },
   { page: 'topological-vector-spaces.html', phone: true, check: phoneWidthCheck },
+  { page: 'hardy-spaces.html', phone: true, check: phoneWidthCheck },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'history.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.

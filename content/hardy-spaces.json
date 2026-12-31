@@ -1,0 +1,355 @@
+{
+  "topic": "hardy-spaces",
+  "title": "Hardy spaces and Banach algebras of functions",
+  "hero": "<section class=\"hero\">\n  <h1>Hardy spaces: holomorphic functions with values on the circle</h1>\n  <p class=\"sub\">If a holomorphic function in the disc does not grow too fast, it has values on the circle, and one can split it into factors. The bounded ones form an algebra, and the question of who has an inverse there took twenty years.</p>\n</section>",
+  "sections": [
+    {
+      "id": "means",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"means\">\n<h2>1. Functions that stay tame near the circle</h2>\n<p>Let $\\mathbb D$ be the open disc $|z|\\lt1$. A <a href=\"./complex-analysis.html#holomorphic-function\">holomorphic function</a> $f$ on $\\mathbb D$ can behave wildly when $z$ comes near to the unit circle. To keep it under control, we measure its size on each smaller circle. For $0\\lt p\\lt\\infty$ let</p>\n$$M_p(r)=\\Bigl(\\frac1{2\\pi}\\int_0^{2\\pi}|f(re^{it})|^p\\,dt\\Bigr)^{1/p},\\qquad 0\\le r\\lt1.$$\n<div class=\"note\"><strong>Definition.</strong> The <strong>Hardy space</strong> $H^p$ consists of the holomorphic functions on $\\mathbb D$ whose means $M_p(r)$ stay bounded for $r\\to1$. We write $\\|f\\|_p$ for the supremum of these means. The space $H^\\infty$ consists of the bounded holomorphic functions, with $\\|f\\|_\\infty=\\sup|f|$.</div>\n<div class=\"note\"><strong>Theorem</strong> (Godfrey Harold Hardy, 1915). $M_p(r)$ never falls when $r$ grows. So the means have a limit for $r\\to1$, and it is $\\|f\\|_p$.</div>\n<p>For $p=2$ one can see everything in the coefficients. If $f(z)=\\sum a_nz^n$, then $M_2(r)^2=\\sum|a_n|^2r^{2n}$. So $\\|f\\|_2^2=\\sum|a_n|^2$, and $H^2$ is the <a href=\"./functional-analysis.html#hilbert\">Hilbert space</a> of the power series whose coefficients have a finite sum of squares.</p>\n<p>In the figure $f(z)=(1-z)^{-a}$. It is large near the point $1$. On the left you see $|f|$ on the circle with the radius $r$, over the angle $t$ from $-\\pi$ to $\\pi$. On the right the yellow curve is $M_p(r)$ for each $r$. The dashed blue line is its limit, if there is one in the frame.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "hardy-charts",
+          "params": {
+            "widgetId": "w-means",
+            "mode": "means",
+            "title": "Does the mean stay bounded?",
+            "hint": "choose the powers $a$ and $p$ and the radius $r$; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>For this family $f\\in H^p$ holds exactly if $ap\\lt1$. In general $H^\\infty\\subset H^q\\subset H^p$ for $p\\lt q$. For $p\\ge1$ the space $H^p$ is a Banach space. For $p\\lt1$ it is complete, too, but $\\|\\cdot\\|_p$ is not a norm, as in the <a href=\"./topological-vector-spaces.html#nonconvex\">spaces without convexity</a>. The name $H^p$ was given by Frigyes Riesz in 1923, in honour of Hardy.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./complex-analysis.html#holomorphic-function\">Holomorphic functions</a></li>\n    <li><a href=\"./measure-theory.html#lp\">Lᵖ spaces</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./hardy-spaces.html#zeros\">Hardy spaces and Banach algebras of functions</a> · Blaschke products</div>\n    <div><a href=\"./hardy-spaces.html#boundary\">Hardy spaces and Banach algebras of functions</a> · Boundary values of Hardy functions</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "hsp-means",
+          "html": "<div class=\"quiz\" data-concept=\"hsp-means\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "boundary",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"boundary\">\n<h2>2. Values on the circle</h2>\n<p>The functions of $H^p$ are defined only inside the disc. Yet they have values on the circle, if one leaves out a few points.</p>\n<div class=\"note\"><strong>Theorem</strong> (Pierre Fatou, 1906, for $p=\\infty$; F. Riesz, 1923). Let $f\\in H^p$ with $0\\lt p\\le\\infty$. For <a href=\"./measure-theory.html#lebesgue\">almost each</a> $t$ the limit $f^*(e^{it})=\\lim_{r\\to1}f(re^{it})$ exists. The function $f^*$ lies in $L^p$ of the circle, and it has the same norm there: $\\|f^*\\|_p=\\|f\\|_p$.</div>\n<p>Here the measure of the whole circle is $1$. For $p\\ge1$ one gets $f$ back from $f^*$ with the <a href=\"./harmonic-functions.html#poisson\">Poisson kernel</a>. So we may think of $H^p$ as a space of functions on the circle. Which ones? Look at the <a href=\"./harmonic-analysis-fourier.html#fourier-series\">Fourier coefficients</a></p>\n$$\\hat g(n)=\\frac1{2\\pi}\\int_0^{2\\pi}g(e^{it})\\,e^{-int}\\,dt.$$\n<div class=\"note\"><strong>Theorem.</strong> Let $1\\le p\\le\\infty$. The boundary functions of $H^p$ are exactly the functions $g$ in $L^p$ of the circle with $\\hat g(n)=0$ for all $n\\lt0$.</div>\n<p>So $H^p$ is one half of $L^p$: the half without negative frequencies. For engineers a function on the circle is the spectrum of a signal in discrete time, and $H^2$ belongs to the signals that are $0$ before the time $0$.</p>\n<p>This half is very rigid. A function in $L^p$ can vanish on half of the circle. A function in $H^p$ cannot:</p>\n<div class=\"note\"><strong>Theorem</strong> (F. Riesz, 1923, and Gábor Szegő). If $f\\in H^p$ is not $0$, then $\\log|f^*|$ is integrable on the circle. So $f^*$ is $0$ at most on a set of measure $0$.</div>\n<p>Frigyes Riesz and his brother Marcel found in 1916 that even measures obey such a rule. Let $\\mu$ be a complex <a href=\"./measure-theory.html#sigma\">measure</a> on the circle with $\\int z^n\\,d\\mu=0$ for $n=1,2,3,\\dots$ Then $\\mu$ has no point masses and no other part that sits on a set of length $0$. It is $h$ times the length for some $h\\in H^1$.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./harmonic-analysis-fourier.html#fourier-series\">Fourier series on the circle</a></li>\n    <li><a href=\"./harmonic-functions.html#poisson\">Poisson kernel</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./hardy-spaces.html#factors\">Hardy spaces and Banach algebras of functions</a> · Inner and outer functions</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "hsp-boundary",
+          "html": "<div class=\"quiz\" data-concept=\"hsp-boundary\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "zeros",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"zeros\">\n<h2>3. Where may the zeros lie?</h2>\n<p>A holomorphic function on $\\mathbb D$ can have infinitely many zeros, if they run to the circle. How fast must they run? Let $f\\in H^\\infty$ with $|f|\\le1$ and the zeros $a_1,\\dots,a_n$. The function</p>\n$$b_a(z)=\\frac{z-a}{1-\\bar a z}$$\n<p>has its only zero at $a$ and the size $1$ on the whole circle. So one can divide $f$ by $B=b_{a_1}\\cdots b_{a_n}$ without making it larger on the circle. By the <a href=\"./complex-analysis.html#maximum-modulus\">maximum principle</a> $|f/B|\\le1$ in the disc, and at $0$ this says</p>\n$$|f(0)|\\le|a_1|\\,|a_2|\\cdots|a_n|.$$\n<p>If $f(0)\\ne0$, then the product of all $|a_n|$ is not $0$, even if there are infinitely many. That means $\\sum(1-|a_n|)\\lt\\infty$.</p>\n<div class=\"note\"><strong>Theorem</strong> (Wilhelm Blaschke, 1915, for bounded functions; F. Riesz, 1923). The zeros $a_n$ of a function $f\\ne0$ in $H^p$, each counted with its multiplicity, satisfy $\\sum(1-|a_n|)\\lt\\infty$. If points of the disc satisfy this, then there is a bounded function with exactly these zeros:\n$$B(z)=\\prod_n\\frac{|a_n|}{a_n}\\cdot\\frac{a_n-z}{1-\\bar a_nz}\\qquad(\\text{for }a_n=0\\text{ the factor is }z).$$</div>\n<p>This $B$ is called a <strong>Blaschke product</strong>. The factors $|a_n|/a_n$ have the size $1$ and make the product converge. In the figure there are only two zeros $a$ and $b$, and $B=b_a\\cdot b_b$. When $z$ goes around the circle, $B(z)$ goes around the circle, too. At the $16$ yellow spots $B$ has made another eighth of a turn. On the right you see the turns that $B$ has made after each share of the way of $z$; the dashed line would be constant speed.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "hardy-charts",
+          "params": {
+            "widgetId": "w-zeros",
+            "mode": "zeros",
+            "title": "Two zeros and the turns of a product",
+            "hint": "drag the zeros $a$ and $b$; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>A zero near the circle makes $B$ turn quickly there. The speed at the point $w$ of the circle is $\\sum\\frac{1-|a_n|^2}{|w-a_n|^2}$, a sum of Poisson kernels.</p>\n<p>The condition is sharp. The points $1-\\tfrac1{n^2}$ can be the zeros of a bounded function. The points $1-\\tfrac1n$ with $n\\ge2$ cannot, because $\\sum\\tfrac1n$ is infinite. So a function in any $H^p$ that vanishes at all of them is $0$.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./complex-analysis.html#maximum-modulus\">Maximum modulus principle</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./hardy-spaces.html#factors\">Hardy spaces and Banach algebras of functions</a> · Inner and outer functions</div>\n    <div><a href=\"./hardy-spaces.html#corona\">Hardy spaces and Banach algebras of functions</a> · The corona theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "hsp-zeros",
+          "html": "<div class=\"quiz\" data-concept=\"hsp-zeros\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "factors",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"factors\">\n<h2>4. Three factors</h2>\n<p>Take the Blaschke product $B$ of the zeros of $f\\in H^p$. Then $f/B$ lies in $H^p$, has the same norm as $f$, and has no zeros. Can one split it further? There is a function without zeros that looks like a Blaschke product:</p>\n$$S(z)=\\exp\\Bigl(\\frac{z+1}{z-1}\\Bigr).$$\n<p>In the disc the real part of $\\frac{z+1}{z-1}$ is negative, so $|S|\\lt1$. On the circle, apart from the point $1$, the real part is $0$ and $|S|=1$. Along the radius to $1$, however, $S$ tends to $0$ extremely quickly.</p>\n<div class=\"note\"><strong>Definition.</strong> A function $\\theta\\in H^\\infty$ is <strong>inner</strong> if $|\\theta^*|=1$ almost everywhere on the circle. A function $F\\in H^p$ is <strong>outer</strong> if it is not $0$ and $\\log|F(0)|$ is the mean of $\\log|F^*|$ on the circle.</div>\n<p>In general $\\log|f(0)|$ is at most this mean. An outer function is as large inside as its boundary values allow, and it has no zeros. It is known from $|F^*|$ alone, up to a constant factor of the size $1$:</p>\n$$F(z)=c\\cdot\\exp\\Bigl(\\frac1{2\\pi}\\int_0^{2\\pi}\\frac{e^{it}+z}{e^{it}-z}\\,\\log|F^*(e^{it})|\\,dt\\Bigr).$$\n<div class=\"note\"><strong>Theorem</strong> (F. Riesz, 1923, and Vladimir Smirnov, 1928). Each $f\\ne0$ in $H^p$ is a product $f=B\\,S_\\mu\\,F$ of a Blaschke product $B$, an inner function $S_\\mu$ without zeros and an outer function $F\\in H^p$. Up to constants of the size $1$ there is only one way. Here\n$$S_\\mu(z)=\\exp\\Bigl(-\\int\\frac{w+z}{w-z}\\,d\\mu(w)\\Bigr)$$\nfor a finite measure $\\mu\\ge0$ on the circle that sits on a set of length $0$.</div>\n<p>For our $S$ the measure $\\mu$ is the mass $1$ at the point $1$. So an inner function consists of zeros inside the disc and of “zeros on the circle”.</p>\n<p>The theorem has a useful consequence. <strong>Each $f\\in H^1$ is a product $f=gh$ of two functions in $H^2$ with $\\|g\\|_2^2=\\|h\\|_2^2=\\|f\\|_1$.</strong> For the proof take $k=f/B$. It has no zeros, and so it has a holomorphic square root $h$ in the disc. Let $g=Bh$. On the circle $|g|^2=|h|^2=|f|$. $\\square$</p>\n<p>One finds the same factorization, with less detail, in <a href=\"./advanced-complex-analysis.html#hardy-spaces\">advanced complex analysis</a>.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./advanced-complex-analysis.html#hardy-spaces\">Hardy spaces and Fatou boundary</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./hardy-spaces.html#shift\">Hardy spaces and Banach algebras of functions</a> · Beurling’s theorem on the shift</div>\n    <div><a href=\"./hardy-spaces.html#duality\">Hardy spaces and Banach algebras of functions</a> · BMO and Hankel matrices</div>\n    <div><a href=\"./hardy-spaces.html#open\">Hardy spaces and Banach algebras of functions</a> · Bounded holomorphic functions in 2026</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "hsp-factors",
+          "html": "<div class=\"quiz\" data-concept=\"hsp-factors\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "shift",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"shift\">\n<h2>5. The subspaces of the shift</h2>\n<p>On $H^2$ the multiplication by $z$ moves the coefficients one place to the right: $a_0,a_1,a_2,\\dots$ becomes $0,a_0,a_1,\\dots$ This is the <strong>shift</strong>. A subspace $M$ is <strong>invariant</strong> if $zM\\subset M$. For example, all $f$ with $f(\\tfrac12)=0$ form one. If $\\theta$ is inner, then $\\theta H^2=\\{\\theta f:f\\in H^2\\}$ is one, and it is closed, because the multiplication by $\\theta$ does not change norms. Arne Beurling proved that there are no others.</p>\n<div class=\"note\"><strong>Theorem</strong> (Beurling, 1949). Let $M\\ne\\{0\\}$ be a closed subspace of $H^2$ with $zM\\subset M$. Then $M=\\theta H^2$ for an inner function $\\theta$, and $\\theta$ is unique up to a constant factor of the size $1$.</div>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "proof-scrubber",
+          "params": {
+            "widgetId": "w-beurling",
+            "title": "Find the inner function",
+            "hint": "step through; in steps 2 to 4, choose each move before it is shown",
+            "viewBox": "0 0 330 144",
+            "steps": [
+              {
+                "title": "What must be shown",
+                "body": "$M$ is closed, not $\\{0\\}$, and $zM\\subset M$. We look for one function $\\theta\\in M$ with $|\\theta^*|=1$ such that all of $M$ consists of multiples of $\\theta$. The scalar product is $\\langle f,g\\rangle=\\frac1{2\\pi}\\int f^*\\,\\overline{g^*}\\,dt$.",
+                "svgInner": "<ellipse cx=\"104\" cy=\"74\" rx=\"92\" ry=\"60\" fill=\"color-mix(in srgb, var(--yellow) 22%, transparent)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><ellipse cx=\"124\" cy=\"74\" rx=\"62\" ry=\"42\" fill=\"color-mix(in srgb, var(--blue) 22%, transparent)\" stroke=\"var(--blue)\" stroke-width=\"2\"/><text x=\"36\" y=\"92\" font-size=\"18\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">M</text><text x=\"130\" y=\"80\" font-size=\"18\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">zM</text><text x=\"264\" y=\"70\" font-size=\"14\" text-anchor=\"middle\">times z:</text><text x=\"264\" y=\"90\" font-size=\"14\" text-anchor=\"middle\">M goes into M</text>"
+              },
+              {
+                "title": "Find a function outside of zM",
+                "body": "Among all $f\\ne0$ in $M$ choose one whose zero at $0$ has the smallest order $m$. Each function in $zM$ has a zero of order at least $m+1$ there. So $zM\\ne M$. As $zM$ is closed, there is a $\\theta\\in M$ with $\\|\\theta\\|_2=1$ that is orthogonal to $zM$.",
+                "svgInner": "<ellipse cx=\"104\" cy=\"74\" rx=\"92\" ry=\"60\" fill=\"color-mix(in srgb, var(--yellow) 22%, transparent)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><ellipse cx=\"124\" cy=\"74\" rx=\"62\" ry=\"42\" fill=\"color-mix(in srgb, var(--blue) 22%, transparent)\" stroke=\"var(--blue)\" stroke-width=\"2\"/><text x=\"36\" y=\"92\" font-size=\"18\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">M</text><text x=\"130\" y=\"80\" font-size=\"18\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">zM</text><path d=\"M62,74L62,42\" stroke=\"var(--pink)\" stroke-width=\"3\" fill=\"none\"/><path d=\"M62,34L57,46L67,46Z\" fill=\"var(--pink)\"/><text x=\"48\" y=\"56\" font-size=\"18\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">θ</text><text x=\"264\" y=\"70\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">θ is orthogonal</text><text x=\"264\" y=\"90\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">to all of zM</text>",
+                "ask": {
+                  "prompt": "Which function of $M$ is certainly not in $zM$?",
+                  "options": [
+                    "one with the smallest order of the zero at $0$",
+                    "one with the smallest norm among all of them",
+                    "one that has no zeros in the disc"
+                  ],
+                  "answer": 0,
+                  "why": "The multiplication by $z$ raises the order at $0$ by one."
+                }
+              },
+              {
+                "title": "Its size is constant",
+                "body": "For $n\\ge1$ the function $z^n\\theta$ lies in $zM$, so $0=\\langle z^n\\theta,\\theta\\rangle=\\frac1{2\\pi}\\int e^{int}|\\theta^*|^2\\,dt$. The complex conjugate gives the same for $-n$. So $|\\theta^*|^2$ has only one Fourier coefficient, the mean, and this is $1$. Hence $|\\theta^*|=1$, and $\\theta$ is inner.",
+                "svgInner": "<path d=\"M20,110H310\" stroke=\"var(--mute)\" stroke-width=\"1.6\"/><path d=\"M165,110V34\" stroke=\"var(--pink)\" stroke-width=\"9\"/><circle cx=\"33\" cy=\"110\" r=\"4\" fill=\"var(--blue)\"/><circle cx=\"77\" cy=\"110\" r=\"4\" fill=\"var(--blue)\"/><circle cx=\"121\" cy=\"110\" r=\"4\" fill=\"var(--blue)\"/><circle cx=\"209\" cy=\"110\" r=\"4\" fill=\"var(--blue)\"/><circle cx=\"253\" cy=\"110\" r=\"4\" fill=\"var(--blue)\"/><circle cx=\"297\" cy=\"110\" r=\"4\" fill=\"var(--blue)\"/><text x=\"33\" y=\"132\" font-size=\"13\" text-anchor=\"middle\">−3</text><text x=\"77\" y=\"132\" font-size=\"13\" text-anchor=\"middle\">−2</text><text x=\"121\" y=\"132\" font-size=\"13\" text-anchor=\"middle\">−1</text><text x=\"165\" y=\"132\" font-size=\"13\" text-anchor=\"middle\">0</text><text x=\"209\" y=\"132\" font-size=\"13\" text-anchor=\"middle\">1</text><text x=\"253\" y=\"132\" font-size=\"13\" text-anchor=\"middle\">2</text><text x=\"297\" y=\"132\" font-size=\"13\" text-anchor=\"middle\">3</text><text x=\"80\" y=\"44\" font-size=\"14\" text-anchor=\"middle\">the coefficients</text><text x=\"80\" y=\"64\" font-size=\"14\" text-anchor=\"middle\">of |θ|²</text><text x=\"186\" y=\"48\" font-size=\"16\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">1</text>",
+                "ask": {
+                  "prompt": "$\\theta$ is orthogonal to $z\\theta,z^2\\theta,\\dots$ What does this say about $|\\theta^*|^2$?",
+                  "options": [
+                    "Its mean on the circle is $0$.",
+                    "It is $0$ on half of the circle.",
+                    "All its Fourier coefficients for $n\\ne0$ are $0$."
+                  ],
+                  "answer": 2,
+                  "why": "$\\langle z^n\\theta,\\theta\\rangle$ is the integral of $e^{int}|\\theta^*|^2$."
+                }
+              },
+              {
+                "title": "Nothing else is left",
+                "body": "$\\theta H^2\\subset M$, because $M$ is closed and contains all $\\theta z^n$. Let $g\\in M$ be orthogonal to $\\theta H^2$. Then $\\langle g,\\theta z^n\\rangle=0$ for $n\\ge0$, and $\\langle z^ng,\\theta\\rangle=0$ for $n\\ge1$. So all Fourier coefficients of $g^*\\,\\overline{\\theta^*}$ are $0$. Hence $g=0$ and $M=\\theta H^2$. $\\square$",
+                "svgInner": "<rect x=\"16\" y=\"44\" width=\"56\" height=\"48\" rx=\"5\" fill=\"color-mix(in srgb, var(--green) 22%, transparent)\" stroke=\"var(--green)\" stroke-width=\"2\"/><text x=\"44\" y=\"74\" font-size=\"17\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))\">θ</text><rect x=\"78\" y=\"44\" width=\"56\" height=\"48\" rx=\"5\" fill=\"color-mix(in srgb, var(--green) 22%, transparent)\" stroke=\"var(--green)\" stroke-width=\"2\"/><text x=\"106\" y=\"74\" font-size=\"17\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))\">θz</text><rect x=\"140\" y=\"44\" width=\"56\" height=\"48\" rx=\"5\" fill=\"color-mix(in srgb, var(--green) 22%, transparent)\" stroke=\"var(--green)\" stroke-width=\"2\"/><text x=\"168\" y=\"74\" font-size=\"17\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))\">θz²</text><rect x=\"202\" y=\"44\" width=\"56\" height=\"48\" rx=\"5\" fill=\"color-mix(in srgb, var(--green) 22%, transparent)\" stroke=\"var(--green)\" stroke-width=\"2\"/><text x=\"230\" y=\"74\" font-size=\"17\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))\">θz³</text><text x=\"286\" y=\"74\" font-size=\"20\" text-anchor=\"middle\">…</text><text x=\"150\" y=\"122\" font-size=\"14\" text-anchor=\"middle\">together they fill M</text>",
+                "ask": {
+                  "prompt": "Let $g\\in M$. Why is $z^ng$ orthogonal to $\\theta$ for $n\\ge1$?",
+                  "options": [
+                    "because $\\theta$ is an inner function",
+                    "because $z^ng$ lies in $zM$",
+                    "because $g$ is orthogonal to $\\theta$"
+                  ],
+                  "answer": 1,
+                  "why": "We chose $\\theta$ orthogonal to all of $zM$."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-beurling"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The subspaces behave like the ideals of the whole numbers. Let $\\theta_1$ and $\\theta_2$ be inner. Then $\\theta_1H^2\\subset\\theta_2H^2$ holds exactly if $\\theta_1=\\theta_2\\varphi$ for an inner function $\\varphi$, that is, if $\\theta_2$ divides $\\theta_1$. The functions with $f(\\tfrac12)=0$ belong to $\\theta=b_{1/2}$.</p>\n<p>And which $f$ generate everything? The products of $f$ with polynomials are dense in $H^2$ exactly if $f$ is outer.</p>\n<p>For a general operator on a Hilbert space one cannot list the invariant subspaces like this. It can even happen that there are none, apart from $\\{0\\}$ and the whole space: see the <a href=\"./topological-vector-spaces.html#open\">news of 2026</a>.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./functional-analysis.html#hilbert\">Banach and Hilbert spaces</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "hsp-shift",
+          "html": "<div class=\"quiz\" data-concept=\"hsp-shift\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "algebras",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"algebras\">\n<h2>6. When does a function have an inverse?</h2>\n<p>The product of two bounded functions is bounded. So $H^\\infty$ is not only a space but an algebra.</p>\n<div class=\"note\"><strong>Definition.</strong> A <strong>commutative Banach algebra</strong> is a complex Banach space $A$ with a commutative product, a unit $1$ with $\\|1\\|=1$, and $\\|fg\\|\\le\\|f\\|\\,\\|g\\|$. A <strong>character</strong> of $A$ is a linear map $\\chi:A\\to\\mathbb C$ with $\\chi(fg)=\\chi(f)\\chi(g)$ and $\\chi(1)=1$.</div>\n<p>Characters are the “points” of $A$. One always has $|\\chi(f)|\\le\\|f\\|$. If $f$ has an inverse in $A$, then $\\chi(f)\\ne0$, since $\\chi(f)\\chi(1/f)=1$. The converse is the great discovery of Israel Gelfand:</p>\n<div class=\"note\"><strong>Theorem</strong> (Gelfand, 1941). An element $f$ of a commutative Banach algebra $A$ has an inverse in $A$ exactly if $\\chi(f)\\ne0$ for all characters $\\chi$.</div>\n<p>The reason: if $f$ has no inverse, then $f$ lies in a maximal ideal $I$. The quotient $A/I$ is a field and a Banach algebra, and such a field is always $\\mathbb C$. So $A\\to A/I$ is a character with $\\chi(f)=0$. More on this is in <a href=\"./operator-algebras.html#banach-spec\">operator algebras</a>.</p>\n<p>Two examples:</p>\n<ul>\n<li>The <strong>Wiener algebra</strong> $W$ consists of the functions $f=\\sum_{n\\in\\mathbb Z}c_nz^n$ on the circle with the finite norm $\\sum|c_n|$. Its characters are $f\\mapsto f(w)$ for the points $w$ of the circle. For let $w=\\chi(z)$. Then $|w|\\le\\|z\\|=1$ and $|1/w|\\le\\|z^{-1}\\|=1$.</li>\n<li>The <strong>disc algebra</strong> $A(\\mathbb D)$ consists of the continuous functions on the closed disc that are holomorphic inside, with the norm $\\max|f|$. Its characters are $f\\mapsto f(w)$ for the points $w$ of the closed disc.</li>\n</ul>\n<div class=\"note\"><strong>Wiener’s lemma</strong> (Norbert Wiener, 1932). If a function $f$ on the circle has a Fourier series with $\\sum|c_n|\\lt\\infty$ and has no zero, then the Fourier series of $1/f$ has this property, too.</div>\n<p>Wiener needed hard analysis. With Gelfand’s theorem it takes one line: no character of $W$ vanishes at $f$. In the figure $f(z)=z-c$. On the right you see the sizes of the coefficients of $1/f$ on the circle, for each power $z^n$ from $n=-8$ to $8$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "hardy-charts",
+          "params": {
+            "widgetId": "w-inverse",
+            "mode": "inverse",
+            "title": "The inverse of a simple function",
+            "hint": "drag the zero $c$ of $f$; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>So $z-c$ has an inverse in $W$ exactly if $c$ is not on the circle, and an inverse in $A(\\mathbb D)$ exactly if $c$ is outside of the closed disc. The more points an algebra has, the harder it is to be invertible.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./harmonic-analysis-fourier.html#fourier-series\">Fourier series on the circle</a></li>\n    <li><a href=\"./operator-algebras.html#banach-spec\">Spectrum in Banach algebras</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./hardy-spaces.html#corona\">Hardy spaces and Banach algebras of functions</a> · The corona theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "hsp-algebras",
+          "html": "<div class=\"quiz\" data-concept=\"hsp-algebras\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "corona",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"corona\">\n<h2>7. The corona theorem</h2>\n<p>What are the characters of $H^\\infty$? Each point $w$ of $\\mathbb D$ gives $f\\mapsto f(w)$. But there are many more. For example, the functions $f\\in H^\\infty$ with $f(1-\\tfrac1{n^2})\\to0$ for $n\\to\\infty$ form an ideal, which lies in some maximal ideal, and this one belongs to no point of $\\mathbb D$. The set of all characters is so large that nobody can describe it well. Shizuo Kakutani asked in 1941: are they at least all limits of points of the disc? Otherwise there would be a “corona” around the disc that one cannot see from inside. In terms of functions:</p>\n<div class=\"note\"><strong>Corona theorem</strong> (Lennart Carleson, 1962). Let $f_1,\\dots,f_n\\in H^\\infty$ and $\\delta\\gt0$ with $|f_1(z)|+\\dots+|f_n(z)|\\ge\\delta$ for all $z\\in\\mathbb D$. Then there are $g_1,\\dots,g_n\\in H^\\infty$ with $f_1g_1+\\dots+f_ng_n=1$.</div>\n<p>For $n=1$ this is trivial: take $g_1=1/f_1$. For $n=2$ it was already very hard. Carleson’s tools became more important than the theorem. One of them is about free choice of values. A sequence $z_1,z_2,\\dots$ in $\\mathbb D$ is called <strong>interpolating</strong> if for each bounded sequence $w_1,w_2,\\dots$ of numbers there is an $f\\in H^\\infty$ with $f(z_n)=w_n$ for all $n$. The right distance for this question is</p>\n$$\\rho(z,w)=\\Bigl|\\frac{z-w}{1-\\bar wz}\\Bigr|.$$\n<p>It lies between $0$ and $1$, and holomorphic maps of $\\mathbb D$ into itself never enlarge it. That is the <a href=\"./complex-analysis.html#schwarz-lemma\">lemma of Schwarz</a>, in the form of Pick.</p>\n<div class=\"note\"><strong>Theorem</strong> (Carleson, 1958). The sequence is interpolating exactly if there is a $\\delta\\gt0$ with $\\prod_{j\\ne n}\\rho(z_n,z_j)\\ge\\delta$ for each $n$.</div>\n<p>In the figure $z_n=1-q^n$. On the left you see the first ten points. On the right are the ten products $\\prod_{j\\ne n}\\rho(z_n,z_j)$, over all $j$, and the dashed line is their limit for large $n$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "hardy-charts",
+          "params": {
+            "widgetId": "w-spread",
+            "mode": "spread",
+            "title": "Points that are far enough apart",
+            "hint": "choose $q$; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>The points $1-\\tfrac1{n^2}$ are different: there the distance of neighbours tends to $0$, and the sequence is not interpolating.</p>\n<p>The second tool are the <strong>Carleson measures</strong>. Take an arc of the length $h$ on the circle and the box over it, all $z$ in the disc whose distance from the circle is at most $h$ and whose direction lies in the arc. For a measure $\\mu\\ge0$ on $\\mathbb D$ the estimate $\\int|f|^p\\,d\\mu\\le C\\|f\\|_p^p$ holds for all $f\\in H^p$ exactly if $\\mu(\\text{box})\\le C'h$ for all boxes. In 1979 Thomas Wolff used such measures for a proof of the corona theorem that fits on a few pages.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./complex-analysis.html#schwarz-lemma\">Schwarz lemma</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./hardy-spaces.html#open\">Hardy spaces and Banach algebras of functions</a> · Bounded holomorphic functions in 2026</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "hsp-corona",
+          "html": "<div class=\"quiz\" data-concept=\"hsp-corona\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "duality",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"duality\">\n<h2>8. What lies beside bounded functions</h2>\n<p>For $1\\lt p\\lt\\infty$ the map that cuts off the negative frequencies, $\\sum_{n\\in\\mathbb Z}c_nz^n\\mapsto\\sum_{n\\ge0}c_nz^n$, is continuous on $L^p$. Marcel Riesz proved this in 1927. It follows that the dual of $H^p$ is $H^q$ with $\\tfrac1p+\\tfrac1q=1$. For $p=1$ the map is not continuous. If one cuts a bounded function, the result can be unbounded, like $\\log(1-z)$. But it is only just unbounded.</p>\n<div class=\"note\"><strong>Definition</strong> (Fritz John and Louis Nirenberg, 1961). For an integrable function $g$ on the circle and an arc $I$ let $g_I$ be the mean of $g$ on $I$. The function has <strong>bounded mean oscillation</strong>, or lies in <strong>BMO</strong>, if the mean of $|g-g_I|$ on $I$ stays below one bound for all arcs $I$.</div>\n<p>Bounded functions lie in BMO. The function $\\log|t|$ near $t=0$ does, too: on $[0,h]$ the difference from its mean is $\\log\\tfrac th+1$, and this has the same shape for each $h$.</p>\n<div class=\"note\"><strong>Theorem</strong> (Charles Fefferman, 1971). The dual of $H^1$ is the space of the holomorphic functions on $\\mathbb D$ whose boundary functions lie in BMO.</div>\n<p>There is a second way to see this duality. A <strong>Hankel matrix</strong> has the same number along each rising diagonal: its entry in the row $j$ and the column $k$ is $c_{j+k}$, for $j,k=0,1,2,\\dots$ When does it give a continuous operator on $\\ell^2$?</p>\n<div class=\"note\"><strong>Theorem</strong> (Zeev Nehari, 1957). Exactly if there is a bounded function $\\varphi$ on the circle with $\\hat\\varphi(n)=c_n$ for all $n\\ge0$. The norm of the operator is the smallest possible value of $\\sup|\\varphi|$.</div>\n<p><strong>Example.</strong> Hilbert’s matrix has the entries $\\tfrac1{j+k+1}$. For $0\\lt t\\lt2\\pi$ let $\\varphi(e^{it})=i(\\pi-t)e^{-it}$. Then $\\hat\\varphi(n)=\\tfrac1{n+1}$ for $n\\ge0$, and $|\\varphi|\\le\\pi$. So the norm is at most $\\pi$, and in fact it is $\\pi$.</p>\n<p>The bridge between the two theorems is the factorization $f=gh$ of section 4: a functional on $H^1$ is the same as a Hankel form in $g$ and $h$ on $H^2$.</p>\n<p>The dual of $H^1$ gave the space a second life without <a href=\"./complex-analysis.html#complex-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"complex-numbers\" data-blurb=\"Arithmetic on $\\mathbb{C} = \\mathbb{R}^2$ with multiplication; polar form $z = re^{i\\theta}$ and the one-point compactification to the Riemann sphere $\\hat{\\mathbb{C}}$ via stereographic projection.\">complex numbers</a>. On $\\mathbb R^n$ one builds $H^1$ from <strong>atoms</strong>: functions that vanish outside of a ball, are at most $1/(\\text{volume of the ball})$ in size, and have the integral $0$. All sums $\\sum\\lambda_ka_k$ of atoms with $\\sum|\\lambda_k|\\lt\\infty$ form this space. Many operators of analysis that fail on $L^1$ work there.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./functional-analysis.html#opnorm\">Bounded linear operators and the operator norm</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "hsp-duality",
+          "html": "<div class=\"quiz\" data-concept=\"hsp-duality\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "open",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"open\">\n<h2>9. The year 2026</h2>\n<p>Two old questions about functions in the disc were answered in 2026, and a third one is not settled.</p>\n<ul>\n<li><strong>Brennan’s conjecture.</strong> Let $G$ be a region without holes that is not the whole plane, and let $g$ map $G$ one-to-one and holomorphically onto $\\mathbb D$. For which $p$ is $\\iint_G|g'|^p\\,dx\\,dy$ always finite? James Brennan conjectured in 1978: for $\\tfrac43\\lt p\\lt4$. If $f$ is the inverse map of $g$, this is a statement about the means $\\int|f'(re^{it})|^{-2}dt$ of section 1: they must not grow much faster than $\\tfrac1{1-r}$. In October 2026 OpenAI published a proof that an AI model had written. Ten days later Ilia Binder, Oleg Ivrii, István Prause and Stanislav Smirnov wrote that the argument is correct, and gave a shorter version.</li>\n<li><strong>Coefficients without zeros.</strong> Let $f(z)=\\sum a_nz^n$ be holomorphic with $|f|\\le1$ and without zeros in $\\mathbb D$. Jan Krzyż conjectured in 1968 that $|a_n|\\le\\tfrac2e\\approx0.74$ for all $n\\ge1$. The inner function $S(z^n)$ from section 4 reaches this value. On 13 December 2026 a preprint with a proof appeared whose mathematics, by its own account, is almost entirely the work of an AI model. A day later Teng Zhang posted another proof, which completes a plan of Jim Agler and John McCarthy. Both come with a proof in the computer language Lean.</li>\n<li><strong>The corona in more variables.</strong> Does Carleson’s theorem hold for bounded holomorphic functions on a ball in $\\mathbb C^2$, or on the product $\\mathbb D\\times\\mathbb D$? A preprint of October 2026 says yes. We know of no confirmation by others, and many people have looked for a proof since 1962. So we count the question as open.</li>\n</ul>\n<p>How sure is the rest? As of December 2026 we know of no refereed version of the two proofs. The first one has been read by four experts. For the second one there are two proofs that a computer has checked.</p>\n<p>What else remains open? Carleson’s theorem makes sense for each region in the plane. It is true for all regions with finitely many holes, and John Garnett and Peter Jones proved it in 1985 for regions whose border lies on a line. Brian Cole found a Riemann surface for which it is false. Is it true for each region in the plane? As far as we know, nobody can say.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./complex-analysis.html#riemann-mapping\">Riemann mapping theorem</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "hsp-open",
+          "html": "<div class=\"quiz\" data-concept=\"hsp-open\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    }
+  ]
+}

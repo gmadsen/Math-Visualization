@@ -213,6 +213,7 @@ const STEPS = [
   { name: 'integer-charts-unit', script: 'test-integer-charts.mjs', fix: false },
   { name: 'distance-charts-unit', script: 'test-distance-charts.mjs', fix: false },
   { name: 'seminorm-charts-unit', script: 'test-seminorm-charts.mjs', fix: false },
+  { name: 'hardy-charts-unit', script: 'test-hardy-charts.mjs', fix: false },
   { name: 'weigh-cells-unit', script: 'test-weigh-cells.mjs', fix: false },
   { name: 'group-cells-unit', script: 'test-group-cells.mjs', fix: false },
   { name: 'subjects-unit', script: 'test-subjects.mjs', fix: false },
