@@ -335,7 +335,7 @@ export const FIGURES = {
     height: 290, last: 214,
     desc: 'The distance from the minimum with its sign, over sixty steps. Each gradient has an error of plus or minus 1.',
     draw(fig) {
-      const C = chart(fig, 145, 135, 262, 240, [0, 62.5], [-3.4, 3.4]), s = fig.control('no-r', 1), out = fig.control('no-r-v'); let k = 'half'; const change = () => { goals.update(); draw(); }, show = fig.choice('no-k', () => k, (/** @type {string} */ v) => { k = v; change(); }), xs = () => noisy(+s.value, RULES[k]), last = () => xs()[60]; s.addEventListener('input', change);
+      const C = chart(fig, 145, 135, 262, 240, [-6, 62.5], [-3.4, 3.4]), s = fig.control('no-r', 1), out = fig.control('no-r-v'); let k = 'half'; const change = () => { goals.update(); draw(); }, show = fig.choice('no-k', () => k, (/** @type {string} */ v) => { k = v; change(); }), xs = () => noisy(+s.value, RULES[k]), last = () => xs()[60]; s.addEventListener('input', change);
       function draw() {
         fig.clear(); show(); out.textContent = String(s.value); C.frame([20, 40], [-2, 0, 2]); const X = xs(); C.line(X.map((x, i) => [i, x]), { stroke: paint('yellow'), 'stroke-width': 2 }); C.dot([60, X[60]], 6, paint('yellow')); const l = lines(fig, 312), tail = X.slice(31), spread = Math.sqrt(tail.reduce((t, x) => t + x * x, 0) / tail.length); l(46, `run ${s.value}`, bold('yellow')); l(94, 'after 60 steps'); l(118, `x = ${num(last(), 3)}`, BOLD); l(154, 'typical size of x'); l(178, `in the last 30 steps: ${num(spread, 2)}`, bold('green'));
       }
