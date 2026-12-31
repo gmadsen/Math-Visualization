@@ -1103,7 +1103,7 @@ const PAGES = [
     interact: [{ widget: 'w-do', range: 'input[type=range]' }],
   },
   {
-    // Geometry. surface-3d engine (rotatable mesh).
+    // Riemannian geometry, on the teaching patterns.
     page: 'riemannian-geometry.html',
     interact: [
       { widget: 'w-rg-carry', click: '#ca-d [data-v="true"]' },
