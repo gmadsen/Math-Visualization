@@ -159,7 +159,7 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => m,
         targets: [
-          { goal: 'Find a matrix with the determinant $1$ that fixes exactly three vectors.', setup, check: () => (det() === 1 && n() === 3) || now(), hint: 'Put $1$ on the diagonal, and only one of the other two entries is $0$.', why: 'The matrix fixes one basis vector and its multiples. Both eigenvalues are $1$, but it is not the identity.' },
+          { goal: 'Find a matrix with the determinant $1$ that fixes exactly three vectors.', setup, check: () => (det() === 1 && n() === 3) || now(), hint: 'Put $1$ on the diagonal, and only one of the other two entries is $0$.', why: 'The matrix fixes one vector other than $0$ and its multiples. Both eigenvalues are $1$, but it is not the identity.' },
           { goal: 'Find a matrix with the determinant $2$ that fixes exactly three vectors.', setup, check: () => (det() === 2 && n() === 3) || now(), hint: 'Try a diagonal matrix.', why: 'The eigenvalues are $1$ and $2$. So a curve can have exactly three of the nine points over $\\mathbb F_p$ also if $p\\equiv2$ modulo $3$.' },
           { goal: 'Find a matrix with the determinant $2$ that fixes all nine vectors.', setup, impossible: true, check: () => now(), why: 'Only the identity fixes all vectors, and its determinant is $1$. So if all nine points have coordinates in $\\mathbb F_p$, then $p\\equiv1$ modulo $3$.' },
         ],
@@ -258,7 +258,7 @@ export const FIGURES = {
         state: () => [g, v],
         targets: [
           { goal: 'Take the mirror. Find a vector whose average is $0$.', setup: start('two'), check: () => (g !== 'two' ? 'this is another group.' : abs(m()) < 1e-6 || 'the average is not $0$.'), hint: 'The vector must be at a right angle to the pink line.', why: 'The mirror maps this vector to its negative. Every vector is the sum of one on the line and one at a right angle to it, and the average keeps only the first one.' },
-          { goal: 'Take the mirror. Find a vector that it fixes.', setup: start('two'), check: () => (g !== 'two' ? 'this is another group.' : fixed() || 'the mirror moves this vector.'), hint: 'It must lie on the pink line.', why: 'These vectors form a line. So one of the two dimensions is lost, and the exponent below is $1$.' },
+          { goal: 'Take the mirror. Find a vector that it fixes.', setup: start('two'), check: () => (g !== 'two' ? 'this is another group.' : fixed() || 'the mirror moves this vector.'), hint: 'It must lie on the pink line.', why: 'These vectors form a line. So one of the two dimensions is lost, and the exponent below is $1$ if the ramification is tame.' },
           { goal: 'Take the three turns. Find a vector other than $0$ that they fix.', setup: start('three'), impossible: true, check: () => 'the turns move this vector.', why: 'A turn by $120^\\circ$ fixes only the centre. The average of the three images is always $0$, because $1+\\omega+\\omega^2=0$.' },
         ],
         onSelect: () => draw(),
@@ -281,7 +281,7 @@ export const FIGURES = {
         state: () => [c, m()],
         targets: [
           { goal: 'Take the first curve. Find a number $m$ that divides all these numbers of points.', setup: start('11'), check: () => (c !== '11' ? other : all() || now()), hint: 'For $p=2$ there are five points.', why: 'The curve has five points with rational coordinates, and they form a group of order $5$. For each of these primes they stay different modulo $p$, so $5$ divides the number of points.' },
-          { goal: 'Take the second curve. Find the largest $m$ that divides all these numbers.', setup: start('14'), check: () => (c !== '14' ? other : !all() ? now() : m() === 6 || 'there is a larger one.'), hint: 'For $p=3$ there are six points.', why: 'This curve has six rational points of finite order. Modulo $2$ and modulo $3$ the matrices of Frobenius have a fixed vector for every $p$.' },
+          { goal: 'Take the second curve. Find the largest $m$ that divides all these numbers.', setup: start('14'), check: () => (c !== '14' ? other : !all() ? now() : m() === 6 || 'there is a larger one.'), hint: 'For $p=3$ there are six points.', why: 'This curve has six rational points of finite order. They stay different modulo each of these primes, so $6$ divides the number of points. For $p=3$ there are exactly six.' },
           { goal: 'Take the third curve. Find an $m\\ge2$ that divides all these numbers.', setup: start('37'), impossible: true, check: () => (c !== '37' ? other : now()), why: 'There are five points modulo $2$ and seven points modulo $3$. No number above $1$ divides both.' },
         ],
         onSelect: () => draw(),
