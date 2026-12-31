@@ -176,7 +176,7 @@ export const GOALS = {
     {
       goal: 'Let each disc touch exactly four others.',
       check: (s) => { const n = shortest(s).touch; return n === 4 || `it touches $${n}$ others.`; },
-      why: 'The smallest length occurs in two directions. This happens for the square lattice, $z=(0,1)$, or if $z$ lies above the middle of the segment from $0$ to $(1,0)$, but lower than in a regular triangle.',
+      why: 'The smallest length occurs in two directions. This happens for example for the square lattice, $z=(0,1)$, or if $z$ lies above the middle of the segment from $0$ to $(1,0)$, but lower than in a regular triangle.',
       hint: 'Try a square, or put $z$ above the middle of the lower side.',
     },
     {
