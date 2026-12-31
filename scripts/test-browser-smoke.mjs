@@ -399,7 +399,7 @@ const PAGES = [
       // Plane and chart figures of js/figures/analysis-planes.mjs: sliders, buttons, points on a curve, tapped intervals.
       { widget: 'w-cband', range: '#bn-d' },
       { widget: 'w-corner', click: '#cn-f [data-v="abs"]' },
-      { widget: 'w-implicit', keys: '#w-implicit-board [data-key="p"]', press: ['ArrowDown'], verify: goalState('met') },
+      { widget: 'w-implicit', keys: '#w-implicit-board [data-key="p"]', press: ['ArrowDown', 'ArrowDown'], verify: goalState('met') },
       { widget: 'w-rearrange', click: '#re-b [data-v="plus"]', verify: goalState('open') },
       { widget: 'w-variation', drag: '#w-variation-board [data-key="p1"]', by: [60, 0] },
       { widget: 'w-covering', click: '#w-covering-board [data-key="A"]', verify: goalState('open') },
@@ -1358,7 +1358,7 @@ const PAGES = [
       { widget: 'w-reach', keys: '#w-reach-board [data-mark=B]', press: ['ArrowRight', 'ArrowRight'], verify: goalState('met') },
       { widget: 'w-place', click: '.ps-chip >> nth=2', verify: proofStep(false, 3) },
       { widget: 'w-place', click: '.ps-ask .mv-choice >> nth=2', verify: proofStep(true, 3) },
-      { widget: 'w-hidden', keys: '#w-hidden-board [data-mark=b]', press: ['ArrowDown'], verify: goalState('met') },
+      { widget: 'w-hidden', keys: '#w-hidden-board [data-mark=b]', press: ['ArrowDown', 'ArrowDown'], verify: goalState('met') },
       { widget: 'w-frequency', range: '#w-frequency-zeta' },
       { widget: 'w-nyquist', keys: '#w-nyquist-board [data-mark=q]', press: ['ArrowRight'] },
       { widget: 'w-nyquist', click: '.mv-choice >> nth=0' },
