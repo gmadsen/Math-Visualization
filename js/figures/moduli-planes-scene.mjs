@@ -132,7 +132,7 @@ export const FIGURES = {
         state: () => z,
         targets: [
           { goal: 'Make $j=1728$.', setup, check: () => (!off() && near(j(), 1728)) || now(), hint: 'In the formula for $j$ the term $27b^2$ must vanish.', why: 'We have $j=1728$ exactly if $b=0$ and $a\\ne0$. These are the curves $y^2=x^3+ax$.' },
-          { goal: 'Find another pair $(a,b)$ with $j=2304$.', setup, check: () => (!off() && near(j(), 2304) && (z[1] !== 1 || z[0] !== -3)) || (near(j(), 2304) ? 'this is the pair from the start.' : now()), hint: 'It lies on the green curve.', why: 'For $u=i$ the pair $(u^4a,u^6b)$ is $(a,-b)$. The two curves are isomorphic over $\\mathbb C$, although their real parts are mirror images.' },
+          { goal: 'Find another pair $(a,b)$ with $j=2304$.', setup, check: () => (!off() && near(j(), 2304) && (z[1] !== 1 || z[0] !== -3)) || (near(j(), 2304) ? 'this is the pair from the start.' : now()), hint: 'It lies on the green curve.', why: 'For $u=i$ the pair $(u^4a,u^6b)$ is $(a,-b)$. The two curves are isomorphic over $\\mathbb C$, although their real parts are different.' },
           { goal: 'Make a curve with $j\\lt1728$ whose real part has two pieces.', setup, impossible: true, check: () => (off() || parts() === 1 ? 'the real part is one piece, or the curve is singular.' : now()), why: 'There are two pieces if the cubic has three real roots, that is, if $4a^3+27b^2\\lt0$. Then $4a^3\\le4a^3+27b^2\\lt0$, so the quotient is at least $1$, and $j\\ge1728$.' },
         ],
         onSelect: () => draw(),
@@ -208,7 +208,7 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => z,
         targets: [
-          { goal: 'Make exactly three different values.', setup, check: () => n() === 3 || now(), hint: 'Look on the real axis.', why: 'The values are $-1$, $2$ and $\\frac12$. Three roots with the same distance give the curve $y^2=x^3-x$ with $j=1728$ and four automorphisms.' },
+          { goal: 'Make exactly three different values.', setup, check: () => n() === 3 || now(), hint: 'Look on the real axis.', why: 'The values are $-1$, $2$ and $\\frac12$. If one root is in the middle between the two others, we get the curve $y^2=x^3-x$ with $j=1728$ and four automorphisms.' },
           { goal: 'Make exactly two different values.', setup, check: () => n() === 2 || now(), hint: 'The point must lie on all three violet lines.', why: 'The values are $e^{\\pm\\pi i/3}$. The roots $0,1,\\lambda$ are the corners of a triangle with equal sides. This is $j=0$, with six automorphisms.' },
           { goal: 'Make exactly four different values.', setup, impossible: true, check: () => now(), why: 'The six changes of the order form the group $S_3$, and it acts on the numbers $\\lambda$. The number of values divides the order of the group, and $4$ does not divide $6$.' },
         ],
