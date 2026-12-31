@@ -242,7 +242,7 @@ Each concept carries up to three quiz tiers — v1 (required), hard (unlocked af
 - [The étale fundamental group](https://gmadsen.github.io/Math-Visualization/etale-fundamental-group.html) — finite étale covers, fiber functor, $\pi_1^{\acute{e}t}(\mathrm{Spec}\,k) = \mathrm{Gal}(\bar{k}/k)$
 - [Algebraic curves: higher genus](https://gmadsen.github.io/Math-Visualization/algebraic-curves-higher-genus.html) — $g \ge 2$, Riemann–Roch, canonical embedding, hyperelliptic, $\mathcal{M}_g$
 - [Group schemes](https://gmadsen.github.io/Math-Visualization/group-schemes.html) — $\mathbb{G}_a, \mathbb{G}_m, \mu_n, \alpha_p$, Hopf algebras, étale-vs-connected, $\mathrm{Lie}(G)$, torsors
-- [Deformation theory](https://gmadsen.github.io/Math-Visualization/deformation-theory.html) — first-order $H^1(T)$, obstructions $H^2(T)$, Schlessinger, cotangent complex
+- [Deformation theory](https://gmadsen.github.io/Math-Visualization/deformation-theory.html) — dual numbers, deformations of singular points, gluing and $H^1(T)$, obstructions, small rings and Schlessinger, the cotangent complex, counting curves
 - [Algebraic de Rham cohomology](https://gmadsen.github.io/Math-Visualization/algebraic-de-rham-cohomology.html) — Kähler differentials, $H^*_{dR}$, Hodge filtration, Hodge diamond
 - [Calabi–Yau manifolds](https://gmadsen.github.io/Math-Visualization/calabi-yau-manifolds.html) — Ricci-flat Kähler, holonomy $\mathrm{SU}(n)$, mirror pairs, string compactifications
 - [Mirror symmetry](https://gmadsen.github.io/Math-Visualization/mirror-symmetry.html) — Dual polygons, counting curves on the quintic, periods and the mirror map, homological mirror symmetry, dual tori

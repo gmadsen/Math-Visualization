@@ -1611,6 +1611,20 @@ const PAGES = [
     quiz: 'gcgt-cayley-graph',
   },
   {
+    // Deformation theory, on the teaching patterns.
+    page: 'deformation-theory.html',
+    interact: [
+      { widget: 'w-dn-dual', drag: '#w-dn-dual-board [data-key="v"]', by: [20, 20] },
+      { widget: 'w-dn-mono', click: '#dn-s [data-v="c"]' },
+      { widget: 'w-dn-glue', range: '#dn-k' },
+      { widget: 'w-dn-lift', range: '#dn-b' },
+      { widget: 'w-dn-count', range: '#dn-n' },
+      { widget: 'w-dn-two', range: '#dn-t' },
+      { widget: 'w-dn-genus', range: '#dn-g' },
+    ],
+    quiz: 'first-order-deformation',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
