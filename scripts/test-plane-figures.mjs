@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { topicSlugs } from './lib/site-files.mjs';
 import { WIDE, box, div, fmt, layout, mul, narrowHeight, num, record, rich } from '../js/figures/plane-scene.mjs';
 import { EXTRA, FIGURES as MECHANICS, LAGRANGE, PAIRS as MASSES, action as brokenAction, energyOf, kicked, pairMotion, path as centralPath, pits, pitsField, round as roundTrip, spring as springState, step as eulerStep, walk as eulerWalk } from '../js/figures/mechanics-planes-scene.mjs';
+import { FIGURES as BELIEF, belief as tigerBelief, blind as blindSteps, counting as countingSteps, endless as endlessLines, envelope as lineEnvelope, exact as exactLines, gain as listenGain, longer as longerPlans, patience as listenPatience, sampled as sampledLines, top as topLine } from '../js/figures/belief-planes-scene.mjs';
 import { FIGURES as COMPLEX } from '../js/figures/complex-planes-scene.mjs';
 import { FIGURES as PDE, boxHeat, erfc, slopes, twoHumps } from '../js/figures/pde-planes-scene.mjs';
 import { FIGURES as MANIFOLD, MAPS, around, bumps, eight, flow, legs, onCircle, polar, rank, turns } from '../js/figures/manifold-planes-scene.mjs';
@@ -43,7 +44,7 @@ import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, squ
 import { FIGURES as LOGIC, PREMISES, SIZES, between, binders, eliminated, ponens, quantifiers, show, termModel, truth } from '../js/figures/logic-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'symplectic-planes': SYMPLECTIC, 'convex-planes': CONVEX, 'galois-rep-planes': GALOIS_REP, 'hyperbolic-planes': HYPERBOLIC, 'projective-planes': PROJECTIVE, 'information-planes': INFORMATION, 'riemannian-planes': RIEMANNIAN, 'etale-planes': ETALE, 'chow-planes': CHOW, 'moduli-planes': MODULI, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'belief-planes': BELIEF, 'symplectic-planes': SYMPLECTIC, 'convex-planes': CONVEX, 'galois-rep-planes': GALOIS_REP, 'hyperbolic-planes': HYPERBOLIC, 'projective-planes': PROJECTIVE, 'information-planes': INFORMATION, 'riemannian-planes': RIEMANNIAN, 'etale-planes': ETALE, 'chow-planes': CHOW, 'moduli-planes': MODULI, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -91,6 +92,18 @@ const near = (x, y, e = 1e-6) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y
   assert.deepEqual(kicked(0, [0.2, 0.3], 2).at(-1).map((x) => +x.toFixed(9)), [0.8, 0.3]);
   // The formula for 1/r solves u'' + u = 1/v² + 2cu/v², and the body starts at the distance 1.
   for (const [k, v] of [['newton', 1.25], ['extra', 1], ['extra', 1.5]]) { const { P, c } = centralPath(k, v), u = (x) => 1 / P + (1 - 1 / P) * Math.cos(c * x), x = 0.8, d = 1e-3; near(u(0), 1); near((u(x + d) - 2 * u(x) + u(x - d)) / d ** 2 + u(x), (1 + (k === 'extra' ? 2 * EXTRA * u(x) : 0)) / v ** 2, 1e-5); }
+});
+
+test('POMDPs: the numbers behind each figure', () => {
+const near = (x, y, e = 1e-9) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y}`), grid = Array.from({ length: 101 }, (_, i) => i / 100);
+  for (const p of [0.2, 0.5, 0.7]) { const [x, y, z] = blindSteps(p); near(x, 1 + p * y + (1 - p) * x); near(y, 1 + (1 - p) * x); near(z, 1 + p * z); }
+  assert.deepEqual(countingSteps(2), [2, 1, 3]);
+  near(tigerBelief(1, 0.85), 0.85); { let b = 0.5; for (let i = 0; i < 3; i++) b = (0.85 * b) / (0.85 * b + 0.15 * (1 - b)); near(tigerBelief(3, 0.85), b); }
+  // The walk of the lead, step by step.
+  for (const k of [1, 2, 3, 4]) { let d = new Map([[0, 1]]), right = 0, mean = 0; for (let t = 1; t < 400; t++) { const n = new Map(); for (const [x, w] of d) for (const [y, q] of [[x + 1, 0.85], [x - 1, 0.15]]) { if (Math.abs(y) === k) { mean += t * w * q; if (y > 0) right += w * q; } else n.set(y, (n.get(y) ?? 0) + w * q); } d = n; } const [P, n] = listenPatience(k); near(P, right); near(n, mean); near(listenGain(k, 2), 110 * P - 100 - 2 * n); }
+  // Without throwing anything away the best values are the same.
+  { let G = [[0, 0]]; for (let t = 1; t <= 3; t++) { G = longerPlans(G, 1); for (const b of grid) near(topLine(G, b), topLine(exactLines(t), b)); } }
+  { const E = endlessLines(), N = lineEnvelope(longerPlans(E, 0.95)); for (const b of grid) near(topLine(E, b), topLine(N, b), 0.01); for (let m = 3; m <= 13; m++) for (const b of grid) assert.ok(topLine(sampledLines(m), b) <= topLine(E, b) + 0.001); }
 });
 
 test('partial differential equations: 1 − erf, the spread of a warm interval, characteristic slopes', () => {

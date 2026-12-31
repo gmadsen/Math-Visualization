@@ -704,6 +704,19 @@ const PAGES = [
     quiz: 'sm-symplectic-form',
   },
   {
+    // POMDPs. Plane figures of js/figures/belief-planes.mjs: buttons and sliders, and the robot on a grid.
+    page: 'pomdps-and-belief-states.html',
+    interact: [
+      { widget: 'w-pom-same', range: '#sa-p' },
+      { widget: 'w-pom-growl', click: '#gr-g [data-v="l"]' },
+      { widget: 'w-pom-listen', range: '#li-c' },
+      { widget: 'w-pom-plans', range: '#pl-b' },
+      { widget: 'w-pom-many', range: '#ma-t' },
+      { widget: 'w-pom-few', range: '#fe-m' },
+    ],
+    quiz: 'pomdp-model',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [

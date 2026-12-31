@@ -6,43 +6,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "What does a POMDP add to an ordinary MDP $(\\mathcal S,\\mathcal A,T,R,\\gamma)$?",
+          "q": "What does one see in a POMDP?",
           "choices": [
-            "A second discount factor for observations",
-            "An observation set $\\Omega$ and an observation function $Z(o\\mid s',a)$; the agent sees $o$, not the state $s$",
-            "A guarantee that the state is always fully observed",
-            "A continuous action space"
+            "The state",
+            "All future rewards",
+            "An observation that depends on the state",
+            "Nothing at all"
           ],
-          "answer": 1,
-          "explain": "A POMDP is the tuple $(\\mathcal S,\\mathcal A,T,R,\\Omega,Z,\\gamma)$: it keeps the MDP machinery but the agent never sees $s$ directly, only an observation $o$ drawn from $Z(o\\mid s',a)$ after landing in $s'$. The partial observability is the whole point."
-        },
-        {
-          "type": "multi-select",
-          "q": "In the Tiger problem, select every statement that is correct.",
-          "choices": [
-            "There are two hidden states: tiger-left and tiger-right",
-            "The actions are listen, open-left, and open-right",
-            "Listening returns a noisy observation of which side the tiger is on",
-            "Opening a door reveals the true state with no risk"
-          ],
-          "answer": [
-            0,
-            1,
-            2
-          ],
-          "explain": "The Tiger problem has two states (tiger-left / tiger-right), three actions (listen, open-left, open-right), and listening yields a noisy observation correlated with the tiger's side. Opening a door is exactly the risky act — you commit without knowing the true state, which is why gathering evidence by listening first has value."
+          "answer": 2,
+          "explain": "Its chances are $Z(o\\mid s',a)$."
         },
         {
           "type": "mcq",
-          "q": "Why can't the agent in a POMDP simply act with a policy $\\pi(a\\mid s)$ that maps states to actions, as in an MDP?",
+          "q": "Why is it better to count the steps in the row of cells than to go by chance?",
           "choices": [
-            "Because the reward function is unknown",
-            "Because the state $s$ is hidden — the agent never observes it, so a state-indexed policy is unusable",
-            "Because the discount factor is $1$",
-            "Because there are infinitely many states"
+            "The past says something about where one is.",
+            "One goes faster.",
+            "The treasure moves.",
+            "One sees the cells better."
           ],
-          "answer": 1,
-          "explain": "A POMDP policy cannot read $s$ because $s$ is never observed. The agent only has the history of actions and observations to act on; the next section shows that summarizing that history as a belief restores something a policy can map from."
+          "answer": 0,
+          "explain": "After two steps to the right without the treasure one is in cell $4$."
+        },
+        {
+          "type": "numeric",
+          "q": "One goes to the right with the chance $\\frac12$. How many steps does one need from cell $4$ to the treasure on average?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "In each step one goes to the left with the chance $\\frac12$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "One goes to the right with the chance $\\frac12$. How many steps does one need from cell $2$ on average?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "Let $x$ and $y$ be the means from $1$ and $2$. Then $y=1+\\frac12x$ and $x=1+\\frac12y+\\frac12x$. So $x=6$ and $y=4$.",
+          "hint": "Write an equation for each of the cells $1$ and $2$."
+        },
+        {
+          "type": "mcq",
+          "q": "When is a POMDP an ordinary Markov decision process?",
+          "choices": [
+            "If there is only one action",
+            "If all rewards are positive",
+            "If $\\gamma=1$",
+            "If the observation is always the state itself"
+          ],
+          "answer": 3,
+          "explain": "Then nothing is hidden.",
+          "hint": "What must one be able to see?"
         }
       ]
     },
@@ -51,34 +65,57 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "Start at belief $b(\\text{left})=0.5$ in the Tiger problem and take the listen action. Listening keeps the state fixed and returns 'hear-tiger-left' with accuracy $0.85$ (so $Z(\\text{hear-left}\\mid\\text{left})=0.85$, $Z(\\text{hear-left}\\mid\\text{right})=0.15$). After hearing 'tiger-left', what is the updated belief $b'(\\text{left})$?",
-          "answer": 0.85,
-          "tol": 0.01,
-          "explain": "Listen does not change the state, so the predict step leaves $(0.5,0.5)$. The correct step weights by the observation: $b'(\\text{left})\\propto 0.85\\cdot 0.5=0.425$ and $b'(\\text{right})\\propto 0.15\\cdot 0.5=0.075$. Normalizing by $\\eta=1/(0.425+0.075)=2$ gives $b'(\\text{left})=0.85$."
+          "q": "A growl is right with the chance $0.8$. One begins with $\\frac12$ and hears one on the left. What is the chance that the tiger is on the left?",
+          "answer": 0.8,
+          "tol": 0.001,
+          "explain": "$\\frac{0.8\\cdot0.5}{0.8\\cdot0.5+0.2\\cdot0.5}$."
         },
         {
           "type": "mcq",
-          "q": "The belief update $b^{a,o}(s')=\\eta\\,Z(o\\mid s',a)\\sum_s T(s'\\mid s,a)\\,b(s)$ is exactly which classical procedure?",
+          "q": "Growls are right with the chance $0.85$. After which of these do you believe the same as after one growl on the left?",
           "choices": [
-            "Gradient descent on the value function",
-            "Bayes filtering: a predict step (push $b$ through $T$) followed by a correct step (multiply by the observation likelihood $Z$) and renormalize",
-            "Linear programming",
-            "A max over actions"
+            "left, left",
+            "left, right, left",
+            "right, right, left",
+            "left, right"
           ],
           "answer": 1,
-          "explain": "The inner sum $\\sum_s T(s'\\mid s,a)b(s)$ is the prediction (prior pushed through the dynamics); multiplying by $Z(o\\mid s',a)$ is the Bayesian correction by the observation likelihood; $\\eta$ renormalizes. This is precisely recursive Bayes filtering."
+          "explain": "The difference is again one for the left."
         },
         {
           "type": "mcq",
-          "q": "What does it mean that the belief $b$ is a 'sufficient statistic' for the history?",
+          "q": "What does one have to remember to decide well?",
           "choices": [
-            "The belief is always uniform",
-            "Conditioning on $b$ makes future optimal behaviour independent of the full action-observation history — $b$ carries everything the history says about the state",
-            "The belief equals the true state",
-            "The belief never changes once initialized"
+            "All observations in their order",
+            "The last observation only",
+            "The belief",
+            "The number of observations"
+          ],
+          "answer": 2,
+          "explain": "The future depends on the past only through the belief."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "The belief for the left side is $0.2$. One hears a growl on the left, which is right with the chance $0.8$. What is the new belief for the left side?",
+          "answer": 0.5,
+          "tol": 0.001,
+          "explain": "$\\frac{0.8\\cdot0.2}{0.8\\cdot0.2+0.2\\cdot0.8}$.",
+          "hint": "Multiply each chance by the chance of the growl."
+        },
+        {
+          "type": "mcq",
+          "q": "Growls are right with the chance $\\frac12$. What does one learn from ten growls?",
+          "choices": [
+            "Half of the truth",
+            "Nothing",
+            "Nearly everything",
+            "The number of tigers"
           ],
           "answer": 1,
-          "explain": "Two histories that produce the same belief are interchangeable for decision-making: the optimal action and value depend on the history only through $b$. That is exactly what lets us replace the growing history with the fixed-dimensional belief and recover a Markov problem."
+          "explain": "Both states make each growl equally likely.",
+          "hint": "What is $\\frac{q}{1-q}$ for $q=\\frac12$?"
         }
       ]
     },
@@ -87,34 +124,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A POMDP is equivalent to a fully observable MDP over which state space?",
+          "q": "What are the states of the belief MDP?",
           "choices": [
-            "The original finite state set $\\mathcal S$",
-            "The continuous belief simplex $\\Delta(\\mathcal S)$, with the belief update as transition",
-            "The set of observations $\\Omega$",
-            "The set of deterministic policies"
+            "The observations",
+            "The hidden states",
+            "The plans",
+            "The beliefs"
           ],
-          "answer": 1,
-          "explain": "Because the belief is a sufficient statistic, the POMDP becomes an MDP whose 'states' are beliefs $b\\in\\Delta(\\mathcal S)$. The transition is the (stochastic, observation-driven) belief update, and the reward is $\\rho(b,a)=\\sum_s b(s)R(s,a)$. The price of full observability is a continuous state space."
+          "answer": 3,
+          "explain": "One always knows the own belief."
         },
         {
           "type": "numeric",
-          "q": "In the Tiger problem suppose $R(\\text{left},\\text{open-right})=10$ (tiger on the left, you open the right door — safe) and $R(\\text{right},\\text{open-right})=-100$ (tiger on the right — you opened its door). At belief $b(\\text{left})=0.85$, what is the belief-MDP reward $\\rho(b,\\text{open-right})=\\sum_s b(s)\\,R(s,\\text{open-right})$?",
-          "answer": -6.5,
-          "tol": 0.05,
-          "explain": "The belief-MDP reward is the belief-weighted average of the underlying state rewards: $\\rho(b,\\text{open-right})=0.85\\cdot 10 + 0.15\\cdot(-100)=8.5-15=-6.5$. Even at $85\\%$ confidence the tiger is on the left, the small chance of the $-100$ catastrophe drags the expected reward negative — which is why listening more first can be worth it."
+          "q": "The belief for the tiger on the left is $0.1$. The treasure is worth $10$, the tiger costs $100$. What does one win on average by opening the left door?",
+          "answer": -1,
+          "tol": 0.001,
+          "explain": "$0.9\\cdot10-0.1\\cdot100$."
         },
         {
           "type": "mcq",
-          "q": "Why is solving the belief MDP harder than solving the original MDP even though it is 'fully observable'?",
+          "q": "Why can it be good to listen, although it costs something?",
           "choices": [
-            "Because rewards become negative",
-            "Because the state space is now continuous (the whole simplex), so the Bellman equation is over uncountably many beliefs",
-            "Because the discount factor disappears",
-            "Because the Markov property no longer holds"
+            "One can decide better afterwards.",
+            "The treasure grows.",
+            "The tiger goes away.",
+            "It is never good."
           ],
-          "answer": 1,
-          "explain": "The belief MDP is genuinely Markov and the Bellman optimality equation applies, but its state space is the continuous belief simplex. We can no longer just tabulate one value per state; the structure of $V^*$ over that continuum (PWLC) is what the next section exploits."
+          "answer": 0,
+          "explain": "The belief changes, and with it the best action."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "From one belief one takes one action. How many next beliefs are possible at most?",
+          "choices": [
+            "As many as there are states",
+            "Infinitely many",
+            "As many as there are observations",
+            "Exactly one"
+          ],
+          "answer": 2,
+          "explain": "One belief $b^{a,o}$ for each observation $o$.",
+          "hint": "On what does the new belief depend?"
+        },
+        {
+          "type": "numeric",
+          "q": "The lead grows by $0.6$ on average in each listening. At the end it is $2$ with the chance $0.95$ and $-2$ with the chance $0.05$. How many times does one listen on average?",
+          "answer": 3,
+          "tol": 0.001,
+          "explain": "The mean lead at the end is $1.8$, and $\\frac{1.8}{0.6}=3$.",
+          "hint": "Compute the mean lead at the end."
         }
       ]
     },
@@ -123,34 +183,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "For a finite-horizon POMDP, the optimal value function $V^*$ over the belief simplex is:",
+          "q": "What does a plan look like as a function of the belief?",
           "choices": [
-            "Always linear in $b$",
-            "Piecewise-linear and convex (PWLC): the upper envelope $\\max_{\\alpha\\in\\Gamma}\\alpha\\cdot b$ of finitely many linear pieces",
-            "Strictly concave",
-            "Discontinuous everywhere"
+            "It is a parabola.",
+            "It is a bell curve.",
+            "It is linear.",
+            "It jumps."
           ],
-          "answer": 1,
-          "explain": "Each conditional plan has a value that is linear in the belief (an $\\alpha$-vector dotted with $b$), and $V^*$ takes the best plan at each belief, i.e. the pointwise max. A max of linear functions is convex and piecewise-linear — that is the PWLC structure."
-        },
-        {
-          "type": "mcq",
-          "q": "What does a single $\\alpha$-vector represent?",
-          "choices": [
-            "A probability distribution over states",
-            "The value, as a function of the underlying state, of committing to one particular conditional plan; $\\alpha\\cdot b$ is that plan's expected value at belief $b$",
-            "The observation function $Z$",
-            "A single belief point"
-          ],
-          "answer": 1,
-          "explain": "An $\\alpha$-vector is an $|\\mathcal S|$-vector whose $s$-th entry is the value of executing a fixed conditional plan starting from true state $s$. Its dot product with the belief, $\\alpha\\cdot b=\\sum_s\\alpha(s)b(s)$, is that plan's expected value under the belief; the optimal value picks the best $\\alpha$ at each $b$."
+          "answer": 2,
+          "explain": "It is $\\sum_s\\alpha(s)b(s)$."
         },
         {
           "type": "numeric",
-          "q": "Two plans give $\\alpha_L=(10,-100)$ (always open-right: great if tiger is left, disastrous if right) and $\\alpha_R=(-100,10)$ (always open-left), where the belief coordinate is $b=b(\\text{left})$ so $\\alpha\\cdot b = \\alpha(\\text{left})\\,b+\\alpha(\\text{right})(1-b)$. At which belief $b$ do the two lines cross?",
-          "answer": 0.5,
-          "tol": 0.01,
-          "explain": "$\\alpha_L\\cdot b = 10b-100(1-b)=110b-100$ and $\\alpha_R\\cdot b=-100b+10(1-b)=10-110b$. Setting them equal: $110b-100=10-110b\\Rightarrow 220b=110\\Rightarrow b=0.5$. By symmetry the two doors are equally good only at the uniform belief; off-center, the higher-probability side wins."
+          "q": "There are two states. Two plans have the vectors $(4,0)$ and $(0,2)$. What is the best value for the belief $(\\frac12,\\frac12)$?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "The plans win $2$ and $1$."
+        },
+        {
+          "type": "mcq",
+          "q": "What does it mean that $V$ is convex?",
+          "choices": [
+            "Free information does not hurt.",
+            "The belief $\\frac12$ is the best one.",
+            "More steps are always better.",
+            "All plans are equally good."
+          ],
+          "answer": 0,
+          "explain": "The mean of the values after a message is at least the value before."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "For the two plans $(4,0)$ and $(0,2)$ let $b$ be the chance of the first state. For which $b$ are both plans equally good?",
+          "answer": 0.3333,
+          "tol": 0.004,
+          "explain": "$4b=2(1-b)$.",
+          "hint": "Write both values with $b$ and $1-b$."
+        },
+        {
+          "type": "mcq",
+          "q": "Three plans have the vectors $(4,0)$, $(0,4)$ and $(1,1)$. Which one is never the best?",
+          "choices": [
+            "$(4,0)$",
+            "$(0,4)$",
+            "Each one is the best somewhere.",
+            "$(1,1)$"
+          ],
+          "answer": 3,
+          "explain": "At each belief one of the first two wins at least $2$.",
+          "hint": "Look at the belief $\\frac12$ first."
         }
       ]
     },
@@ -158,35 +241,58 @@
       "title": "Exact value iteration",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Roughly why does exact POMDP value iteration blow up?",
-          "choices": [
-            "The discount factor exceeds 1",
-            "One backup can generate up to $|\\mathcal A|\\,|\\Gamma|^{|\\Omega|}$ new $\\alpha$-vectors (a cross-sum over observations), so $|\\Gamma|$ can grow doubly exponentially in the horizon",
-            "The belief becomes negative",
-            "There is no fixed point"
-          ],
-          "answer": 1,
-          "explain": "The DP backup cross-sums one $\\alpha$-vector choice per observation, for each action — giving on the order of $|\\mathcal A|\\,|\\Gamma|^{|\\Omega|}$ candidates per step. Iterated, the count explodes doubly exponentially; finite-horizon POMDP planning is PSPACE-complete."
+          "type": "numeric",
+          "q": "There are $2$ actions, $2$ observations and $3$ old vectors. How many new vectors does one round make before one throws some away?",
+          "answer": 18,
+          "tol": 0.000001,
+          "explain": "$2\\cdot3^2$."
         },
         {
           "type": "mcq",
-          "q": "What does $\\alpha$-vector pruning remove, and how is the test posed?",
+          "q": "Which vectors may one throw away?",
           "choices": [
-            "Vectors with negative entries, by inspection",
-            "An $\\alpha$-vector that is dominated — never the maximizer at any belief on the simplex — detected by an LP feasibility check",
-            "Every vector except the first",
-            "Vectors that sum to more than 1"
+            "All with a negative entry",
+            "Those that are the best at only one belief",
+            "The oldest ones",
+            "Those that are the best at no belief"
           ],
-          "answer": 1,
-          "explain": "If some other $\\alpha'$ satisfies $\\alpha'\\cdot b\\ge\\alpha\\cdot b$ for all $b$ in the simplex, then $\\alpha$ never contributes to the upper envelope and is pruned. 'Is there a belief where $\\alpha$ strictly wins?' is a linear program; if it is infeasible, $\\alpha$ is dominated and discarded."
+          "answer": 3,
+          "explain": "They never change the maximum."
         },
         {
           "type": "numeric",
-          "q": "Suppose a backup generates 12 candidate $\\alpha$-vectors but the pruning LP finds that 9 of them are dominated everywhere on the simplex. How many $\\alpha$-vectors survive into the next $\\Gamma$?",
-          "answer": 3,
-          "tol": 0.001,
-          "explain": "Pruning keeps only the non-dominated vectors: $12-9=3$ survive. Pruning is what keeps the otherwise doubly-exponential set from growing without bound, though in the worst case very few are dominated."
+          "q": "For three actions and two observations, how many plans for $2$ steps are there?",
+          "answer": 27,
+          "tol": 0.000001,
+          "explain": "One first action and one for each of the two observations: $3^3$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why does it not hurt later if one throws away a vector that is nowhere the best?",
+          "choices": [
+            "Because it is $0$",
+            "Because each plan that uses it can use a better one at the same belief",
+            "Because one can add it again",
+            "Because it comes back later"
+          ],
+          "answer": 1,
+          "explain": "For each belief after the observation another plan is at least as good.",
+          "hint": "Where does a new plan use the old vectors?"
+        },
+        {
+          "type": "mcq",
+          "q": "An action has only one possible observation. How many new vectors does it give from $|\\Gamma|$ old ones?",
+          "choices": [
+            "$|\\Gamma|^2$",
+            "$|\\Gamma|$",
+            "$1$",
+            "$2^{|\\Gamma|}$"
+          ],
+          "answer": 1,
+          "explain": "One chooses one old vector.",
+          "hint": "Put $O=1$ in the formula."
         }
       ]
     },
@@ -195,39 +301,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "How does point-based value iteration (PBVI / SARSOP) keep the $\\alpha$-vector set bounded?",
+          "q": "How many vectors does the method keep if it uses $50$ beliefs?",
           "choices": [
-            "It discards the value function entirely",
-            "It backs up $\\alpha$-vectors only at a finite sampled set $B$ of belief points, keeping at most one $\\alpha$-vector per $b\\in B$",
-            "It uses a discount factor of 0",
-            "It enumerates every possible plan"
+            "Exactly $2^{50}$",
+            "As many as there are plans",
+            "At least $50$",
+            "At most $50$"
           ],
-          "answer": 1,
-          "explain": "Instead of representing $V$ exactly everywhere, PBVI maintains $\\alpha$-vectors only for a sampled belief set $B$, keeping at most $|B|$ of them. The set size is fixed by $|B|$, not by the exploding exact backup."
+          "answer": 3,
+          "explain": "One for each belief, and some may be the same."
         },
         {
           "type": "mcq",
-          "q": "The value function produced by point-based methods is a:",
+          "q": "How does its result compare with the best value?",
           "choices": [
-            "Upper bound on $V^*$ that decreases with more points",
-            "Lower bound on $V^*$ that climbs toward $V^*$ as the belief set $B$ grows",
-            "Exact equal to $V^*$ after one backup",
-            "Quantity unrelated to $V^*$"
+            "It is never larger.",
+            "It can be larger or smaller.",
+            "It is always the same.",
+            "It is always larger."
           ],
-          "answer": 1,
-          "explain": "Each $\\alpha$-vector kept by PBVI is the value of a realizable conditional plan, so $\\max_\\alpha\\alpha\\cdot b$ never exceeds $V^*(b)$ — it is a lower bound. Sampling more (and better-placed) belief points adds plans and lifts the bound toward $V^*$, giving the near-optimal behaviour seen in practice."
+          "answer": 0,
+          "explain": "Each vector is what a real policy wins."
         },
         {
           "type": "mcq",
-          "q": "Compared with exact value iteration, point-based methods trade away what for tractability?",
+          "q": "Which beliefs should one choose?",
           "choices": [
-            "The Markov property",
-            "Exact optimality everywhere — they are approximate, near-optimal only near the sampled (typically reachable) beliefs",
-            "The use of a belief state",
-            "The discount factor"
+            "Only the belief $\\frac12$",
+            "Only the certain ones",
+            "Those that one really meets",
+            "Those that never occur"
           ],
-          "answer": 1,
-          "explain": "By only backing up at sampled beliefs, point-based methods give up the exact-everywhere guarantee of full value iteration. In exchange they stay computationally bounded and, by concentrating $B$ on reachable beliefs, are near-optimal where it matters."
+          "answer": 2,
+          "explain": "There a good value matters."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why must one begin with values of real policies?",
+          "choices": [
+            "Otherwise the method stops.",
+            "Otherwise there are too many vectors.",
+            "Otherwise the result may promise too much.",
+            "Otherwise the beliefs change."
+          ],
+          "answer": 2,
+          "explain": "The proof carries &ldquo;value of a real policy&rdquo; from round to round.",
+          "hint": "What does the proof use in the first round?"
+        },
+        {
+          "type": "numeric",
+          "q": "A policy gets $-1$ in each step for ever, and $\\gamma=0.9$. What is its value?",
+          "answer": -10,
+          "tol": 0.001,
+          "explain": "$-\\frac1{1-0.9}$.",
+          "hint": "Add up $1+\\gamma+\\gamma^2+\\dots$"
         }
       ]
     }
