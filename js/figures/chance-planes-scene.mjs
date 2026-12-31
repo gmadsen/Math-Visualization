@@ -80,14 +80,14 @@ export const FIGURES = {
     height: 370,
     desc: 'The number of vertices n runs to the right from 3 to 24. Upwards stands the expected number of sets of k vertices whose edges all have the same colour, on a scale where each line is ten times the line below. A dashed line marks the value 1.',
     draw(fig) {
-      const P = fig.plane(290, 140, 1, 262, 128, true), slider = fig.control('ra-n', 6); let n = 6, k = 4; const X = (/** @type {number} */ m) => -206 + ((m - 3) * 458) / 21, Y = (/** @type {number} */ v) => -20 + 32 * Math.log10(v);
+      const P = fig.plane(290, 140, 1, 262, 128, true), slider = fig.control('ra-n', 6); let n = 6, k = 4; const X = (/** @type {number} */ m) => -190 + ((m - 3) * 430) / 21, Y = (/** @type {number} */ v) => -20 + 32 * Math.log10(v);
       const change = () => { goals.update(); draw(); }, b = fig.choice('ra-k', () => k, (/** @type {string} */ v) => { k = +v; change(); }); slider.addEventListener('input', () => { n = +slider.value; change(); });
       function draw() {
         b(); slider.value = String(n); fig.control('ra-n-v').textContent = String(n); fig.clear(); const v = alike(n, k);
-        for (let e = -2; e <= 3; e++) { P.path([[X(3), Y(10 ** e)], [X(24), Y(10 ** e)]], { stroke: paint(e ? 'line' : 'yellow'), 'stroke-width': e ? 1 : 2.5, ...(e ? {} : { 'stroke-dasharray': '7 5' }) }); P.text([-234, Y(10 ** e)], e < 0 ? `10^{−${-e}}` : String(10 ** e), { 'font-size': 12, ...mid('mute') }, 0, 5); }
+        for (let e = -2; e <= 3; e++) { P.path([[X(3), Y(10 ** e)], [X(24), Y(10 ** e)]], { stroke: paint(e ? 'line' : 'yellow'), 'stroke-width': e ? 1 : 2.5, ...(e ? {} : { 'stroke-dasharray': '7 5' }) }); P.text([-236, Y(10 ** e)], e < 0 ? `10^{−${-e}}` : String(10 ** e), { 'font-size': 12, ...mid('mute') }, 0, 5); }
         for (let m = 3; m <= 24; m += 3) P.text([X(m), Y(0.01)], String(m), { 'font-size': 12, ...mid('mute') }, 0, 23);
         for (let m = 3; m <= 24; m++) { const w = alike(m, k); if (w >= 0.005 && Y(w) < 122) P.dot([X(m), Y(w)], m === n ? 7 : 4, paint(w < 1 ? 'green' : 'pink')); } P.path([[X(n), Y(0.01)], [X(n), 122]], { stroke: paint('mute'), 'stroke-width': 1.5 });
-        fig.write(290, 298, `${choose(n, k)} sets of ${k}, each with chance 2^{−${(k * (k - 1)) / 2 - 1}}`, mid('mute')); fig.write(290, 326, `expected number: ${v < 1000 ? num(v, 2) : num(v, 0)}`, { ...THICK, ...mid(v < 1 ? 'green' : 'pink') }); fig.write(290, 354, v < 1 ? 'some colouring has none of them' : 'the method says nothing here', mid(v < 1 ? 'green' : 'mute'));
+        fig.write(290, 298, `${choose(n, k)} ${choose(n, k) === 1 ? 'set' : 'sets'} of ${k}, each with chance 2^{−${(k * (k - 1)) / 2 - 1}}`, mid('mute')); fig.write(290, 326, `expected number: ${v < 1000 ? num(v, 2) : num(v, 0)}`, { ...THICK, ...mid(v < 1 ? 'green' : 'pink') }); fig.write(290, 354, v < 1 ? 'some colouring has none of them' : 'the method says nothing here', mid(v < 1 ? 'green' : 'mute'));
       }
       const setup = (/** @type {number} */ q) => () => { n = 6; k = q; }, need = (/** @type {number} */ q) => k !== q && `choose $k=${q}$.`, at = (/** @type {number} */ m) => (n === m ? true : n < m ? 'a larger $n$ is possible too.' : 'the expected number is at least $1$.');
       const goals = fig.goals({
@@ -166,7 +166,7 @@ export const FIGURES = {
         fig.clear(); const bad = plain(c);
         SETS.forEach((s, k) => { const R = k % 2 ? 1.66 : 1.42, a0 = s[0] - 2 - 0.32, arc = Array.from({ length: 33 }, (_, i) => /** @type {Pt} */ ([R * Math.sin((2 * Math.PI * (a0 + (4.64 * i) / 32)) / 12), R * Math.cos((2 * Math.PI * (a0 + (4.64 * i) / 32)) / 12)])); P.path(arc, { stroke: paint(bad[k] ? 'pink' : 'green'), 'stroke-width': bad[k] ? 6 : 3 }); const m = (2 * Math.PI * s[2] - 4 * Math.PI) / 12; P.text([0.62 * Math.sin(m), 0.62 * Math.cos(m)], NAMES[k], { ...THICK, ...mid(bad[k] ? 'pink' : 'green') }, 0, 5); });
         at.forEach((z, i) => { P.dot(z, 10, 'var(--panel)'); P.dot(z, 10, paint(c[i] ? 'yellow' : 'blue')); P.tap(`p${i}`, `point ${i + 1}: ${c[i] ? 'yellow' : 'blue'}`, c[i], corners(z[0] - 0.27, z[1] - 0.27, 0.54, 0.54), () => { c = c.map((q, k) => (k === i ? !q : q)); note = 'tap points, or press the button'; change(); }); });
-        const n = bad.filter(Boolean).length; fig.write(290, 340, n ? `bad: ${[...NAMES].filter((_, k) => bad[k]).join(', ')}` : 'no set is bad', { ...THICK, ...mid(n ? 'pink' : 'green') }); fig.write(290, 366, `${c.filter(Boolean).length} points are yellow`, mid('mute')); fig.write(290, 392, note, mid('mute'));
+        const n = bad.filter(Boolean).length; fig.write(290, 340, n ? `bad: ${[...NAMES].filter((_, k) => bad[k]).join(', ')}` : 'no set is bad', { ...THICK, ...mid(n ? 'pink' : 'green') }); fig.write(290, 366, `${c.filter(Boolean).length} ${c.filter(Boolean).length === 1 ? 'point is' : 'points are'} yellow`, mid('mute')); fig.write(290, 392, note, mid('mute'));
       }
       const setup = () => { c = Array(12).fill(false); d = dice(11); note = 'tap points, or press the button'; }, count = () => plain(c).filter(Boolean).length, now = () => (count() ? `$${count()}$ ${count() === 1 ? 'set is' : 'sets are'} bad.` : 'no set is bad.');
       const goals = fig.goals({

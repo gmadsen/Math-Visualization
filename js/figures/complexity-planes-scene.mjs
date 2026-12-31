@@ -60,7 +60,7 @@ export const FIGURES = {
         for (let k = 10; k <= 60; k += 10) P.text([x(k), y(0)], String(k), { 'font-size': 12, ...mid('mute') }, 0, 20);
         const line = (/** @type {(n: number) => number} */ f) => Array.from({ length: 119 }, (_, i) => 1 + i / 2).map((k) => /** @type {Pt} */ ([x(k), y(Math.log10(f(k)))]));
         P.path([[x(0), y(B)], [x(60), y(B)]], { stroke: paint('yellow'), 'stroke-width': 2.5, 'stroke-dasharray': '7 5' }); P.path([[x(n), y(0)], [x(n), y(18)]], { stroke: paint('mute'), 'stroke-width': 1.5 });
-        for (const [f, c, s, at] of /** @type {[(n: number) => number, string, string, Pt][]} */ ([[TIMES.cube, 'green', 'n^3', [55, 5.2]], [TIMES.power, 'pink', '2^n', [44, 13.2]]])) { P.path(line(f), { stroke: paint(c), 'stroke-width': 3 }); P.dot([x(n), y(Math.log10(f(n)))], 6, paint(c)); P.text([x(at[0]), y(at[1])], s, { ...THICK, ...mid(c) }, 0, c === 'pink' ? -8 : -9); }
+        for (const [f, c, s, at] of /** @type {[(n: number) => number, string, string, Pt][]} */ ([[TIMES.cube, 'green', 'n^3', [55, 5.2]], [TIMES.power, 'pink', '2^n', [44, 13.2]]])) { P.path(line(f), { stroke: paint(c), 'stroke-width': 3 }); P.dot([x(n), y(Math.log10(f(n)))], 6, paint(c)); P.text([x(at[0]), y(at[1])], s, { ...THICK, ...mid(c) }, 0, c === 'pink' ? -8 : 21); }
         const can = (/** @type {number} */ s) => (s <= 10 ** B ? 'possible' : 'too many');
         fig.write(290, 328, `n = ${n}`, THICK); fig.write(290, 356, `n^3 = ${big(TIMES.cube(n))} steps: ${can(TIMES.cube(n))}`, mid('green')); fig.write(290, 384, `2^n ${n < 20 ? '=' : '≈'} ${big(TIMES.power(n))} steps: ${can(TIMES.power(n))}`, mid('pink'));
       }

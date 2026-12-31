@@ -98,7 +98,7 @@ export const FIGURES = {
         [[-1.12, 1.22], [-1.62, -0.95], [1.62, -0.95]].forEach(([x, y], i) => P.text([x, y - up], 'ABC'[i], { ...THICK, ...mid(HUE[i]) }, 0, 5));
         counted(k).forEach((x, i) => P.text(at[i], minus(x), { ...THICK, 'font-size': 17, fill: x === 1 ? paint('green') : x ? paint('pink') : paint('mute') }, 0, 6));
         const s = TERMS.flatMap((t, i) => (k[i] ? [k[i] > 0 ? '+' : '−', t] : [])); fig.write(290, 302, s.length ? (s[0] === '+' ? s.slice(1) : s).join(' ') : 'no term is chosen', THICK);
-        const n = counted(k).filter((x) => x === 1).length; fig.write(290, 332, `${n} of 7 regions are counted once`, mid(n === 7 ? 'green' : 'mute'));
+        const n = counted(k).filter((x) => x === 1).length; fig.write(290, 332, `${n} of 7 regions ${n === 1 ? 'is' : 'are'} counted once`, mid(n === 7 ? 'green' : 'mute'));
       }
       const setup = () => { k = [...START]; }, r = () => counted(k), now = () => { const n = r().filter((x) => x === 1).length; return `${n === 1 ? 'one region is' : `$${n}$ regions are`} counted once.`; };
       const goals = fig.goals({
@@ -118,19 +118,19 @@ export const FIGURES = {
     height: 330,
     desc: 'A table with a column for each power of x from 0 to 6. The first row holds the numbers of a sequence, the second row four numbers that the reader chooses, and the third row the coefficients of the product of the two series.',
     draw(fig) {
-      const P = fig.plane(290, 118, 68, 4.1, 1.7, true), X = (/** @type {number} */ i) => -2.65 + i * 1.02, VALUES = [0, 1, -1, -2, 2], ONE = [1, 0, 0, 0, 0, 0, 0]; let a = 'one', b = [1, 0, 0, 0];
+      const P = fig.plane(290, 118, 68, 4.1, 1.7, true), X = (/** @type {number} */ i) => -2.65 + i * 1.02, VALUES = [0, 1, -1], ONE = [1, 0, 0, 0, 0, 0, 0]; let a = 'one', b = [1, 0, 0, 0];
       const change = () => { goals.update(); draw(); }, pick = fig.choice('gf-a', () => a, (/** @type {string} */ v) => { a = v; change(); });
       function draw() {
         pick(); fig.clear(); const A = SERIES[a], c = product(A, b);
         A.forEach((_, i) => P.text([X(i), 1.42], i ? `x^{${i}}` : '1', { 'font-size': 14, ...mid('mute') }, 0, 5));
         for (const [s, y, h] of /** @type {[string, number, string][]} */ ([['A', 0.75, 'blue'], ['B', -0.25, 'yellow'], ['A·B', -1.25, 'ink']])) P.text([-3.62, y], s, { ...THICK, ...mid(h) }, 0, 5);
-        A.forEach((x, i) => { P.text([X(i), 0.75], String(x), { ...mid('blue'), 'font-size': 16 }, 0, 5); P.text([X(i), -1.25], minus(c[i]), { ...THICK, 'font-size': 16, ...mid(c[i] === ONE[i] ? 'green' : 'pink') }, 0, 5); });
+        A.forEach((x, i) => { P.text([X(i), 0.75], String(x), { ...mid('blue'), 'font-size': 16 }, 0, 5); P.text([X(i), -1.25], minus(c[i]), { ...THICK, 'font-size': Math.abs(c[i]) > 9 ? 13 : 16, ...mid(c[i] === ONE[i] ? 'green' : 'pink') }, 0, 5); });
         P.path([[-4, -0.78], [4, -0.78]], { stroke: paint('line'), 'stroke-width': 1.5 });
-        b.forEach((x, i) => cell(P, { key: `b${i}`, label: `coefficient ${i} of B: ${minus(x)}`, on: !!x, box: corners(X(i) - 0.45, -0.65, 0.9, 0.8), s: minus(x), color: 'yellow', act: () => { b = b.map((q, k) => (k === i ? VALUES[(VALUES.indexOf(q) + 1) % 5] : q)); change(); } }));
+        b.forEach((x, i) => cell(P, { key: `b${i}`, label: `coefficient ${i} of B: ${minus(x)}`, on: !!x, box: corners(X(i) - 0.45, -0.65, 0.9, 0.8), s: minus(x), color: 'yellow', act: () => { b = b.map((q, k) => (k === i ? VALUES[(VALUES.indexOf(q) + 1) % 3] : q)); change(); } }));
         const poly = b.flatMap((x, i) => (x ? [`${x < 0 ? '− ' : '+ '}${Math.abs(x) === 1 && i ? '' : Math.abs(x)}${i ? (i === 1 ? 'x' : `x^${i}`) : ''}`] : [])).join(' '); fig.write(290, 272, `B = ${poly ? poly.replace(/^\+ /, '').replace(/^− /, '−') : '0'}`, { ...THICK, ...mid('yellow') });
         const ok = c.every((x, i) => x === ONE[i]); fig.write(290, 302, ok ? 'A·B = 1' : 'A·B is not 1', mid(ok ? 'green' : 'mute'));
       }
-      const setup = (/** @type {string} */ v) => () => { a = v; b = [1, 0, 0, 0]; }, check = (/** @type {string} */ v, /** @type {string} */ name) => () => (a !== v ? `choose the sequence ${name}.` : product(SERIES[a], b).every((x, i) => x === ONE[i]) || `the coefficient of $x^${product(SERIES[a], b).findIndex((x, i) => x !== ONE[i])}$ is not yet right.`);
+      const setup = (/** @type {string} */ v) => () => { a = v; b = [1, 0, 0, 0]; }, check = (/** @type {string} */ v, /** @type {string} */ name) => () => (a !== v ? `choose the sequence ${name}.` : product(SERIES[a], b).every((x, i) => x === ONE[i]) || `${((/** @type {number} */ i) => (i ? `the coefficient of $x${i === 1 ? '' : `^${i}`}$` : 'the constant term'))(product(SERIES[a], b).findIndex((x, i) => x !== ONE[i]))} is not yet right.`);
       const goals = fig.goals({
         state: () => [a, b],
         targets: [
