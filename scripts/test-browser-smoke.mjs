@@ -1847,9 +1847,16 @@ const PAGES = [
     quiz: 'cs-sparse',
   },
   {
-    // Higher categories & toposes. Scrubber widget driven by its step buttons.
+    // Elementary topos theory, on the teaching patterns.
     page: 'elementary-topos-theory.html',
-    interact: [{ widget: 'w-omega-scrub', click: 'button >> nth=2' }],
+    interact: [
+      { widget: 'w-tp-curry', click: '[data-key="m0-0"]' },
+      { widget: 'w-tp-time', click: '[data-key="t2-1"]' },
+      { widget: 'w-tp-logic', range: '#tp-p' },
+      { widget: 'w-tp-power', click: '[data-key="a0"]' },
+      { widget: 'w-tp-orbits', click: '#tp-k [data-v="3"]' },
+    ],
+    quiz: 'topos-definition',
   },
   {
     // Mathematical physics. The figure module js/figures/fluid-charts.mjs: dragged points, sliders, goals met and conceded.
