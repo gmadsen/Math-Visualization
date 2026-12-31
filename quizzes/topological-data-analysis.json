@@ -5,42 +5,66 @@
       "title": "Point clouds and Vietoris–Rips",
       "questions": [
         {
+          "type": "numeric",
+          "q": "Two points have the distance $3$. At which radius $r$ of the discs does the edge between them appear?",
+          "answer": 1.5,
+          "tol": 0.000001,
+          "explain": "The two discs meet when $2r=3$."
+        },
+        {
           "type": "mcq",
-          "q": "The Vietoris–Rips complex $\\mathrm{VR}_\\epsilon(X)$ for a finite point set $X\\subset\\mathbb{R}^d$ contains the simplex $\\sigma\\subseteq X$ iff:",
+          "q": "What does one need to know to compute the Vietoris–Rips complex?",
           "choices": [
-            "$\\bigcap_{x\\in\\sigma} B(x,\\epsilon)\\neq\\emptyset$",
-            "$\\mathrm{diam}(\\sigma)\\le 2\\epsilon$",
-            "every pair $x,y\\in\\sigma$ satisfies $\\|x-y\\|\\le \\epsilon$",
-            "$\\sigma\\subset B(c,\\epsilon)$ for some $c\\in\\mathbb{R}^d$"
+            "The smallest disc around each triangle",
+            "The coordinates of all points",
+            "The distances between all pairs of points",
+            "The number of holes"
           ],
-          "answer": 1,
-          "explain": "The Rips criterion looks only at pairwise distances: every pair within $2\\epsilon$ (i.e. $\\mathrm{diam}\\le 2\\epsilon$). The first option is the Čech complex condition; the third gets the scale factor wrong (the pairwise threshold is $2\\epsilon$, not $\\epsilon$); the fourth is yet another (alpha-style) condition. Rips and Čech interleave via $\\check C_\\epsilon\\subseteq\\mathrm{VR}_\\epsilon\\subseteq\\check C_{\\sqrt 2\\,\\epsilon}$.",
-          "hint": "Rips uses only the distance matrix — what's the simplest pairwise condition?"
+          "answer": 2,
+          "explain": "A cell is there if any two of its points are close enough."
+        },
+        {
+          "type": "mcq",
+          "q": "The radius grows. What can happen to a cell of the complex?",
+          "choices": [
+            "It stays for ever once it is there.",
+            "It can disappear again.",
+            "It disappears when a hole is filled.",
+            "It becomes a point."
+          ],
+          "answer": 0,
+          "explain": "Larger discs still meet. So cells are only added."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Three points form a triangle with equal sides of length $2$. At which radius do the three discs have a common point for the first time? (Two digits after the point.)",
+          "answer": 1.15,
+          "tol": 0.01,
+          "explain": "The centre of the triangle has the distance $\\frac2{\\sqrt3}\\approx1.155$ from the corners.",
+          "hint": "How far is the centre from the corners?"
         },
         {
           "type": "numeric",
-          "q": "Four points sit at the corners of a unit square in $\\mathbb{R}^2$: $(0,0),(1,0),(1,1),(0,1)$. At what value of $\\epsilon$ does $\\mathrm{VR}_\\epsilon$ first contain a $2$-simplex (filled triangle)?",
-          "answer": 0.7071,
-          "tol": 0.01,
-          "explain": "The diameter of any 3-vertex subset includes one diagonal, length $\\sqrt 2$. The Rips condition is $\\mathrm{diam}\\le 2\\epsilon$, so a triangle appears when $\\sqrt 2 \\le 2\\epsilon$, i.e. $\\epsilon = \\sqrt 2/2 \\approx 0.707$.",
-          "hint": "A triangle's diameter is its longest edge — what's the longest pairwise distance in any 3-subset?"
+          "q": "Take the same triangle with three sides of length $2$. At which radius does the Vietoris–Rips complex contain the triangle?",
+          "answer": 1,
+          "tol": 0.000001,
+          "explain": "All three sides appear at $r=1$, and with them the triangle.",
+          "hint": "Only pairs count."
         },
         {
-          "type": "multi-select",
-          "q": "Select every true statement about the filtration $\\{\\mathrm{VR}_\\epsilon(X)\\}_{\\epsilon\\ge 0}$ for a finite point set $X$ of size $n$.",
+          "type": "mcq",
+          "q": "Four points are the corners of a square with side $2$. For which radii $r$ does its Vietoris–Rips complex have a hole?",
           "choices": [
-            "It is monotone: $\\epsilon_1\\le \\epsilon_2 \\Rightarrow \\mathrm{VR}_{\\epsilon_1}\\subseteq \\mathrm{VR}_{\\epsilon_2}$.",
-            "For sufficiently large $\\epsilon$, $\\mathrm{VR}_\\epsilon(X)$ is the full $(n-1)$-simplex on $X$.",
-            "$\\mathrm{VR}_\\epsilon$ has the same homotopy type as $\\bigcup_i B(x_i,\\epsilon)$ for every $\\epsilon$.",
-            "$\\mathrm{VR}_\\epsilon$ depends only on the matrix of pairwise distances of $X$."
+            "$\\sqrt2\\le r\\lt2$",
+            "$1\\le r\\lt2$",
+            "$0\\le r\\lt1$",
+            "$1\\le r\\lt\\sqrt2$"
           ],
-          "answer": [
-            0,
-            1,
-            3
-          ],
-          "explain": "Larger $\\epsilon$ means a weaker diameter condition — every simplex stays. Once $\\epsilon\\ge \\mathrm{diam}(X)/2$ all simplices are in. Rips depends only on distances. The union-of-balls claim is the Čech statement (Nerve Theorem); Rips is only homotopy-equivalent to $\\bigcup B$ up to the $\\check C_\\epsilon \\subseteq \\mathrm{VR}_\\epsilon \\subseteq \\check C_{\\sqrt 2\\epsilon}$ interleaving, not equality.",
-          "hint": "Which statement is actually about the Čech complex, not the Rips complex?"
+          "answer": 3,
+          "explain": "The sides appear at $r=1$. The diagonals have the length $2\\sqrt2$ and appear at $r=\\sqrt2$, and with them all triangles.",
+          "hint": "When do the diagonals appear?"
         }
       ]
     },
@@ -49,40 +73,65 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "For a simplicial complex $K$, what is the relationship $\\partial_{n-1}\\circ\\partial_n$?",
+          "q": "A chain consists of the edges $AB$, $BC$ and $CD$. What is its boundary?",
           "choices": [
-            "It equals the identity on $C_n$.",
-            "It is zero.",
-            "It equals $\\partial_n$.",
-            "It is non-zero in general but zero on cycles."
+            "$A+B+C+D$",
+            "$A+D$",
+            "$0$",
+            "$B+C$"
           ],
           "answer": 1,
-          "explain": "$\\partial\\circ\\partial = 0$ is the defining axiom of a chain complex — each face of a face appears twice with opposite signs and cancels. It is what makes $\\mathrm{im}\\,\\partial_{n+1}\\subseteq\\ker\\partial_n$ and the quotient $H_n = \\ker\\partial_n/\\mathrm{im}\\,\\partial_{n+1}$ well-defined.",
-          "hint": "Compute $\\partial(\\partial[v_0,v_1,v_2])$ explicitly with signs."
+          "explain": "$B$ and $C$ appear twice and disappear. The loose ends $A$ and $D$ remain."
+        },
+        {
+          "type": "mcq",
+          "q": "Which cycles show a hole?",
+          "choices": [
+            "All cycles",
+            "Those that are not the boundary of filled cells",
+            "Those with an even number of edges",
+            "Those that are a boundary"
+          ],
+          "answer": 1,
+          "explain": "A cycle that is a boundary can be filled."
         },
         {
           "type": "numeric",
-          "q": "On a complex $K$ with $|V|=8$ vertices, $|E|=12$ edges, and $|T|=4$ triangles, the Euler characteristic is $\\chi(K) = |V|-|E|+|T|$. Compute $\\chi(K)$ (an integer).",
-          "answer": 0,
-          "tol": 0.001,
-          "explain": "$\\chi = 8 - 12 + 4 = 0$. By the Euler–Poincaré formula $\\chi = \\beta_0 - \\beta_1 + \\beta_2$, so the Betti numbers must satisfy $\\beta_0 - \\beta_1 + \\beta_2 = 0$ (e.g. a torus has $\\beta_0=1, \\beta_1=2, \\beta_2=1$, giving $1-2+1=0$).",
-          "hint": "Plug into $\\chi = V - E + F$."
+          "q": "A complex has cycles of edges that form a space of dimension $5$, and boundaries of triangles that form a space of dimension $3$. What is $\\beta_1$?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "$\\beta_1=\\dim Z_1-\\dim B_1=5-3$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A graph (no triangles) is one piece with $7$ points and $10$ edges. How many independent holes does it have?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "The boundaries of edges form a space of dimension $7-1=6$. So the cycles have the dimension $10-6=4$.",
+          "hint": "What is the dimension of the space of all possible loose ends?"
         },
         {
-          "type": "multi-select",
-          "q": "Which of the following are $\\mathbb{F}_2$-cycles on the boundary of a filled triangle with vertices $A,B,C$ (edges $AB,BC,CA$)?",
+          "type": "numeric",
+          "q": "The surface of a tetrahedron has $4$ points, $6$ edges and $4$ triangles, and it is one piece. What is $\\beta_1$?",
+          "answer": 0,
+          "tol": 0.000001,
+          "explain": "Cycles: $6-3=3$. The four triangles have the sum of boundaries $0$, so only three are independent. $3-3=0$.",
+          "hint": "Are the boundaries of the four triangles independent?"
+        },
+        {
+          "type": "mcq",
+          "q": "Two cycles go around the same hole and around no other one. What is their sum?",
           "choices": [
-            "The empty chain $0$",
-            "$AB$ alone",
-            "$AB + BC + CA$",
-            "$AB + CA$"
+            "A chain with loose ends",
+            "A cycle around this hole",
+            "Always the empty chain",
+            "A boundary of filled cells"
           ],
-          "answer": [
-            0,
-            2
-          ],
-          "explain": "Over $\\mathbb{F}_2$, $\\partial(AB+BC+CA) = (A+B)+(B+C)+(C+A) = 2A+2B+2C = 0$. The empty chain is trivially a cycle. $\\partial(AB) = A+B\\ne 0$ and $\\partial(AB+CA) = (A+B)+(C+A) = B+C\\ne 0$, so those are not cycles.",
-          "hint": "Compute $\\partial c$ for each choice over $\\mathbb{F}_2$ (so $+1 = -1$ and the alternating signs vanish)."
+          "answer": 3,
+          "explain": "Both represent the same element of $H_1$, so their sum represents $0$.",
+          "hint": "What is $1+1$ here?"
         }
       ]
     },
@@ -91,42 +140,65 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A persistence bar $[b, d)$ on the $\\beta_1$ axis means:",
+          "q": "A new edge joins two points that are already in the same piece. What happens?",
           "choices": [
-            "A 1-cycle was born at scale $b$ and killed (became a boundary) at scale $d$.",
-            "A 1-cycle existed at every scale in $[b,d)$ and at no other scale.",
-            "A loop in the data has length $d - b$.",
-            "Two components merged at scale $b$ and split at scale $d$."
+            "A hole is born.",
+            "A piece dies.",
+            "A piece is born.",
+            "Nothing."
           ],
           "answer": 0,
-          "explain": "A $\\beta_1$ bar tracks one independent 1-cycle through the filtration: born at $b$ (first appears as a non-trivial homology class) and killed entering $K_d$ (becomes the boundary of a chain of 2-simplices). The bar's <em>length</em> $d-b$ measures persistence, not the geometric length of any loop in the data.",
-          "hint": "What two events does each persistence bar record?"
+          "explain": "Together with a way between the two points it closes a ring."
+        },
+        {
+          "type": "mcq",
+          "q": "An edge joins a piece that was born at $r=0.2$ with one that was born at $r=0.5$. Which one dies?",
+          "choices": [
+            "Both",
+            "The one born at $0.2$",
+            "The one born at $0.5$",
+            "None"
+          ],
+          "answer": 2,
+          "explain": "The older one survives."
         },
         {
           "type": "numeric",
-          "q": "A persistence diagram has $\\beta_1$ bars $[0.3, 0.5), [0.4, 1.8), [0.6, 0.65)$. What is the longest persistence (the bar's lifetime $d-b$)?",
-          "answer": 1.4,
+          "q": "A cloud has $9$ points at different places. How many bars of dimension $0$ (pieces) does it have, together with the endless one?",
+          "answer": 9,
+          "tol": 0.000001,
+          "explain": "At $r=0$ each point is a piece. Later no piece is born."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Four points are the corners of a square with side $2$. How long is the bar of the hole in the Vietoris–Rips complex? (Two digits after the point.)",
+          "answer": 0.41,
           "tol": 0.01,
-          "explain": "$1.8 - 0.4 = 1.4$. The other lifetimes are $0.2$ and $0.05$.",
-          "hint": "Take the difference $d - b$ for each bar and pick the maximum."
+          "explain": "It is born at $r=1$ and dies at $r=\\sqrt2\\approx1.41$.",
+          "hint": "When do the sides appear, and when the diagonals?"
         },
         {
-          "type": "ordering",
-          "q": "Order these events in the lifecycle of a single persistent $H_1$ class as the filtration parameter $\\epsilon$ grows.",
-          "items": [
-            "The complex contains $n$ isolated vertices",
-            "Enough edges appear that a cycle forms — a class is born",
-            "More edges fill in but the cycle remains a generator of $H_1$",
-            "A triangle (or chain of triangles) is added whose boundary realises the cycle — the class dies"
+          "type": "numeric",
+          "q": "A complex begins empty and gets $5$ points, $8$ edges and $3$ triangles, one after the other. At the end it is one piece. Each triangle ends a hole. How many holes are left?",
+          "answer": 1,
+          "tol": 0.000001,
+          "explain": "$4$ of the edges join pieces, the other $4$ create holes. Three holes are filled.",
+          "hint": "How many edges are needed to join five points?"
+        },
+        {
+          "type": "mcq",
+          "q": "In the method with columns, the column of a cell $\\sigma$ becomes $0$. What does this mean?",
+          "choices": [
+            "$\\sigma$ must be removed.",
+            "$\\sigma$ ends a feature.",
+            "$\\sigma$ gives birth to a feature.",
+            "$\\sigma$ has no sides."
           ],
-          "answer": [
-            0,
-            1,
-            2,
-            3
-          ],
-          "explain": "Filtrations grow monotonically: vertices first, then edges (some of which create cycles), then 2-simplices (some of which kill cycles by exhibiting them as boundaries). The bar $[b, d)$ records the second and fourth events.",
-          "hint": "Filtrations add lower-dimensional simplices before higher-dimensional ones; cycles need edges to be born and triangles to die."
+          "answer": 2,
+          "explain": "Then $\\partial\\sigma$ is a sum of boundaries of earlier cells. So $\\sigma$ together with these cells is a new cycle.",
+          "hint": "What does it mean that $\\partial\\sigma$ is a sum of earlier columns?"
         }
       ]
     },
@@ -134,38 +206,61 @@
       "title": "Stability theorem",
       "questions": [
         {
-          "type": "mcq",
-          "q": "The Cohen-Steiner–Edelsbrunner–Harer stability theorem bounds:",
-          "choices": [
-            "The bottleneck distance between two persistence diagrams by the $L^\\infty$ distance between their generating filtrations.",
-            "The Hausdorff distance between two point clouds by their barcode lengths.",
-            "The Wasserstein-$1$ distance between point clouds by the number of bars in the diagrams.",
-            "The bottleneck distance between two diagrams by the sum of all bar lengths."
-          ],
-          "answer": 0,
-          "explain": "Stability theorem: $W_\\infty(\\mathrm{Dgm}(f),\\mathrm{Dgm}(g))\\le \\|f-g\\|_\\infty$. Two filtrations close in sup-norm give diagrams close in bottleneck distance. The other choices invert the inequality or use the wrong metric.",
-          "hint": "Which direction of inequality does the theorem give — input-norm bounds diagram-distance, or the reverse?"
+          "type": "numeric",
+          "q": "Each point moves by at most $0.3$. By how much can an end of a long bar move at most?",
+          "answer": 0.3,
+          "tol": 0.000001,
+          "explain": "The bottleneck distance is at most $\\delta=0.3$."
         },
         {
           "type": "numeric",
-          "q": "Two distance-to-cloud functions on a complex satisfy $\\|f-g\\|_\\infty = 0.05$. What is the tightest upper bound stability gives on $W_\\infty(\\mathrm{Dgm}(f),\\mathrm{Dgm}(g))$?",
-          "answer": 0.05,
-          "tol": 0.001,
-          "explain": "Stability is $1$-Lipschitz: $W_\\infty\\le \\|f-g\\|_\\infty = 0.05$.",
-          "hint": "Read off the Lipschitz constant of the persistence map."
+          "q": "Each point moves by at most $0.3$. How long can a bar be at most that disappears completely?",
+          "answer": 0.6,
+          "tol": 0.000001,
+          "explain": "Only bars of length at most $2\\delta$ may stay without a partner."
         },
         {
           "type": "mcq",
-          "q": "Practitioners discard persistence bars whose length $d-b$ is below the input noise floor. Stability justifies this because:",
+          "q": "Two clouds have the same barcode. What follows?",
           "choices": [
-            "Short bars cannot move to long bars under small perturbations.",
-            "Short bars can be matched to diagonal points under any perturbation larger than half the bar length.",
-            "Short bars are not part of the persistence diagram in the first place.",
-            "Stability says the number of bars is invariant under perturbations."
+            "Not much: they can look very different.",
+            "They are equal.",
+            "They differ by a small move of the points.",
+            "They have the same number of holes, but not the same number of points."
           ],
-          "answer": 1,
-          "explain": "A bar $[b,d)$ with $d-b$ small is $L^\\infty$-close to a diagonal point $(t,t)$. If the data perturbation is at most $\\varepsilon \\ge (d-b)/2$, the bottleneck matching is allowed to send the bar to the diagonal — i.e. the bar is statistically indistinguishable from noise. So features below the noise floor lose interpretive weight.",
-          "hint": "The bottleneck matching allows unmatched bars to be sent to the diagonal; what's the cost of doing that?"
+          "answer": 0,
+          "explain": "The theorem goes only in one direction."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "One barcode consists of the bar $[1,4)$, the other one of $[1.5,3.8)$. What is their bottleneck distance?",
+          "answer": 0.5,
+          "tol": 0.000001,
+          "explain": "The ends differ by $0.5$ and $0.2$. To leave both bars alone would cost $1.5$, half of the longer length.",
+          "hint": "Compare both ends and take the larger difference."
+        },
+        {
+          "type": "numeric",
+          "q": "One barcode consists of the bars $[1,4)$ and $[2,2.6)$, the other one only of $[1.2,4.1)$. What is their bottleneck distance?",
+          "answer": 0.3,
+          "tol": 0.000001,
+          "explain": "The long bars differ by at most $0.2$. The short one stays alone and has the length $0.6$, so it needs $t\\ge0.3$.",
+          "hint": "What does a bar cost that stays alone?"
+        },
+        {
+          "type": "mcq",
+          "q": "The errors of the data are at most $0.1$. We find holes with the bars $[1,1.15)$ and $[1,1.5)$. What can we say about the exact points?",
+          "choices": [
+            "They have exactly one hole.",
+            "They have both holes.",
+            "They have no hole for certain.",
+            "They have a hole that belongs to $[1,1.5)$. About the other one we know nothing."
+          ],
+          "answer": 3,
+          "explain": "Only bars longer than $2\\cdot0.1=0.2$ are certain to have a partner. The short bar can come from the errors, and further short bars can be missing.",
+          "hint": "Which bars are longer than twice the error?"
         }
       ]
     },
@@ -173,43 +268,66 @@
       "title": "Structure theorem",
       "questions": [
         {
-          "type": "mcq",
-          "q": "What does the Crawley-Boevey / Zomorodian–Carlsson structure theorem assert about a pointwise-finite-dimensional persistence module $M$ over a field?",
-          "choices": [
-            "$M$ admits a unique decomposition $M\\cong\\bigoplus_\\alpha\\mathbb{I}[b_\\alpha,d_\\alpha)$ into interval modules.",
-            "$M$ admits a decomposition into interval modules, but the decomposition is not unique.",
-            "$M$ decomposes uniquely into rank-$1$ projective modules over $k[t]$.",
-            "$M$ is always finitely presented over $k[t,t^{-1}]$."
-          ],
-          "answer": 0,
-          "explain": "The structure theorem: a pointwise-finite-dim persistence module over a field decomposes <em>uniquely</em> (up to reordering) as a direct sum of interval modules $\\mathbb{I}[b,d)$. Uniqueness is what makes the persistence diagram a well-defined invariant. The proof goes via finitely-presented graded $k[t]$-modules, where $k[t]$ is a PID and indecomposables are interval modules.",
-          "hint": "Why is the persistence diagram a complete invariant?"
+          "type": "numeric",
+          "q": "A module is the sum of the bars $[1,3]$, $[2,4]$ and $[2,2]$. What is the dimension of $V_2$?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "All three bars contain $2$."
+        },
+        {
+          "type": "numeric",
+          "q": "A module is the sum of the bars $[1,3]$, $[2,4]$ and $[2,2]$. What is the rank of the map from $V_2$ to $V_3$?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "Two bars contain both $2$ and $3$: $[1,3]$ and $[2,4]$."
         },
         {
           "type": "mcq",
-          "q": "The structure theorem (one-parameter persistence) fails for multi-parameter persistence modules over $\\mathbb{R}^2$. Which is the correct reason?",
+          "q": "Which data determine the bars?",
           "choices": [
-            "The category of $\\mathbb{R}^2$-indexed modules is not abelian.",
-            "Indecomposable two-parameter persistence modules are uncountably many (\"wild\"), so there is no finite list of bar-shaped building blocks.",
-            "Only modules of finite total dimension decompose; two-parameter modules are typically infinite-dimensional.",
-            "Two-parameter modules have no boundary maps."
+            "The ranks of the maps between all pairs of places",
+            "The dimensions of the spaces",
+            "The rank of the map from the first space to the last one",
+            "The sum of all dimensions"
+          ],
+          "answer": 0,
+          "explain": "The dimensions $1,2,2,1$ belong to two different sets of bars."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "We know $r(2,3)=5$, $r(1,3)=2$, $r(2,4)=3$ and $r(1,4)=1$. How many bars begin at $2$ and end at $3$?",
+          "answer": 1,
+          "tol": 0.000001,
+          "explain": "$5-2-3+1=1$.",
+          "hint": "Take away the bars that begin earlier and those that end later. What have you taken away twice?"
+        },
+        {
+          "type": "mcq",
+          "q": "The dimensions are $1,2,1$. Both maps have the rank $1$, and the map from $V_1$ to $V_3$ is $0$. Which bars are there?",
+          "choices": [
+            "$[1,3]$ and $[2,2]$",
+            "$[1,2]$ and $[2,3]$",
+            "$[1,1]$, $[2,2]$, $[2,2]$ and $[3,3]$",
+            "$[1,3]$ only"
           ],
           "answer": 1,
-          "explain": "The classification of indecomposables of $\\mathbb{R}^2$-indexed (or even $A_n\\times A_n$-indexed) persistence modules is <em>wild</em> in the technical sense: there is no countable list of indecomposable shapes that suffices. Hence the field uses surrogate invariants (rank, fibered barcode, persistence landscape, GRIL) rather than a true diagram.",
-          "hint": "What is the moduli of indecomposable $\\mathbb{R}^2$-indexed persistence modules like?"
+          "explain": "One feature goes from $1$ to $2$ and ends there, the other one begins at $2$.",
+          "hint": "Does a bar contain both 1 and 3?"
         },
         {
           "type": "mcq",
-          "q": "A student writes: 'The persistence diagram of $M$ is the multiset of birth–death pairs, and two persistence modules are isomorphic iff their diagrams agree as multisets — this works for $\\mathbb{R}$-indexed, $\\mathbb{R}^2$-indexed, and zigzag persistence modules alike.' Where is the error?",
+          "q": "Put the spaces of a persistence module together to one module over $F[t]$, where $t$ moves one step on. Why does this help?",
           "choices": [
-            "Two $\\mathbb{R}^2$-indexed modules can be non-isomorphic with the same rank invariant; the multiset-of-pairs reading does not classify them.",
-            "Even for $\\mathbb{R}$-indexed modules, the diagram fails to be a complete invariant.",
-            "Zigzag persistence does not admit any decomposition theorem.",
-            "Birth–death pairs are not well-defined for any persistence module."
+            "$F[t]$ has only finitely many elements.",
+            "In $F[t]$ one can divide with remainder, and there is a structure theorem for such modules.",
+            "$F[t]$ is a field.",
+            "All such modules are free."
           ],
-          "answer": 0,
-          "explain": "The structure theorem (and therefore the diagram-as-complete-invariant statement) is one-parameter only. Zigzag persistence does decompose into intervals (via the Auslander–Reiten / $A_n$-quiver classification), so it shares the property. Two-parameter persistence is genuinely different: the rank invariant is a strictly weaker invariant than the module itself.",
-          "hint": "Which of the three settings — $\\mathbb{R}$, $\\mathbb{R}^2$, zigzag — is the odd one out for the structure theorem?"
+          "answer": 1,
+          "explain": "A bar that ends corresponds to a part on which a power of $t$ is zero, an endless bar to a free part.",
+          "hint": "What do the polynomials have in common with the whole numbers?"
         }
       ]
     },
@@ -217,52 +335,71 @@
       "title": "Mapper algorithm",
       "questions": [
         {
-          "type": "ordering",
-          "q": "Order the four steps of the Mapper algorithm.",
-          "items": [
-            "Choose a filter function $f:X\\to\\mathbb{R}^k$.",
-            "Cover the range $f(X)$ by overlapping intervals (or boxes) $U_1,\\dots,U_m$.",
-            "Cluster the preimage $f^{-1}(U_i)\\cap X$ within each cover element.",
-            "Build the nerve: clusters are nodes; edges record cluster overlaps."
+          "type": "mcq",
+          "q": "When does Mapper join two nodes?",
+          "choices": [
+            "If their centres are close",
+            "If their groups have the same size",
+            "If they belong to the same interval",
+            "If their groups share a data point"
           ],
-          "answer": [
-            0,
-            1,
-            2,
-            3
-          ],
-          "explain": "Mapper: filter, cover, cluster, nerve. Each step has tuning choices (which $f$, what overlap, which clusterer) that the user must justify — Mapper is a hypothesis-generating tool, not a unique invariant.",
-          "hint": "You can't cover the range before choosing the filter, can't cluster before fixing the cover, etc."
+          "answer": 3,
+          "explain": "Groups of neighbouring intervals can share points, because the intervals overlap."
         },
         {
           "type": "mcq",
-          "q": "Mapper run with the cover-bin count set very small (e.g. $m=2$) on a complex dataset will:",
+          "q": "What must one choose before one can use Mapper?",
           "choices": [
-            "Recover all branch structure of the data faithfully.",
-            "Collapse most local structure: the output is a near-trivial graph with one or two nodes.",
-            "Crash because clusters cannot be found in two cover elements.",
-            "Be equivalent to running spectral clustering with $k=2$."
+            "The function, the intervals and the rule for groups",
+            "Only the number of holes",
+            "Nothing, the graph depends only on the data",
+            "Only the radius of the discs"
           ],
-          "answer": 1,
-          "explain": "With only two cover bins, the entire dataset is split into two large preimages; clustering inside each produces few large clusters, so the nerve is essentially a single edge or two-node graph. Coarse covers under-fit the topology. Conversely, too many tiny bins over-fit and produce noise-driven nodes.",
-          "hint": "What does the Mapper graph look like when each cover element is enormous?"
+          "answer": 0,
+          "explain": "Each of these choices can change the graph."
         },
         {
-          "type": "multi-select",
-          "q": "Which statements are true of Mapper graphs?",
+          "type": "numeric",
+          "q": "A Mapper graph is one piece with $6$ nodes and $6$ edges. How many independent loops does it have?",
+          "answer": 1,
+          "tol": 0.000001,
+          "explain": "Five edges are enough to join six nodes. The sixth one closes a loop."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A Mapper graph has $9$ nodes, $8$ edges and $2$ pieces. How many independent loops does it have?",
+          "answer": 1,
+          "tol": 0.000001,
+          "explain": "To join $9$ nodes to $2$ pieces one needs $7$ edges. One edge is left over.",
+          "hint": "How many edges does a graph with two pieces and no loop have?"
+        },
+        {
+          "type": "mcq",
+          "q": "The data lie on a circle, and $f$ is the height. There are many small intervals with a small overlap. How many groups does an interval near the middle height have?",
           "choices": [
-            "The graph is a topological invariant of the data — different filters give the same graph up to isomorphism.",
-            "The graph depends on the choice of filter $f$, the cover, and the clustering algorithm.",
-            "A degree-$\\ge 3$ node in the graph suggests a branching in the data not visible from one-dimensional projection.",
-            "Mapper graphs are nerve constructions, so they are full simplicial complexes (with higher-simplex faces for triple intersections), but practitioners often display only the 1-skeleton."
+            "None",
+            "One",
+            "Two: one on the left and one on the right",
+            "As many as there are intervals"
           ],
-          "answer": [
-            1,
-            2,
-            3
+          "answer": 2,
+          "explain": "At a middle height the circle has two separate parts. This makes the loop in the graph.",
+          "hint": "Cut the circle with a horizontal strip."
+        },
+        {
+          "type": "mcq",
+          "q": "The data lie on a circle, and $f$ is the distance from its centre. What does the graph show?",
+          "choices": [
+            "No loop, because all points have nearly the same value",
+            "One loop",
+            "Two loops",
+            "A triangle"
           ],
-          "explain": "Mapper is <em>not</em> a topological invariant — change the filter and you change the graph. Dependence on the filter, the cover and the clustering is the warning every TDA practitioner repeats. Finding branch nodes is what Mapper is for: surfacing structure beyond what $f$ alone reveals. The nerve statement is the technical truth that the graph is the 1-skeleton of the nerve.",
-          "hint": "Which statement would imply you don't need to justify your filter choice?"
+          "answer": 0,
+          "explain": "Seen in this way all points of the circle are the same. The choice of $f$ decides what one can see.",
+          "hint": "Which values does $f$ take?"
         }
       ]
     },
@@ -271,46 +408,80 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Persistent cohomology of a filtration $K_\\bullet$ over a field $k$ has the same barcode as persistent homology. Why do practitioners often compute cohomology instead?",
+          "q": "Why can one stray point spoil a long bar?",
           "choices": [
-            "Cohomology gives more information than homology in this setting.",
-            "Cohomology computations admit a faster reduction algorithm in practice (de Silva–Morozov–Vejdemo-Johansson, 2011).",
-            "Homology cannot be computed over $\\mathbb{F}_2$ but cohomology can.",
-            "Persistent cohomology produces a continuous summary; homology only produces a discrete one."
+            "It changes the distances between the other points.",
+            "It removes other points.",
+            "It can lie in the middle of the hole, and the hole is filled much earlier.",
+            "It makes the bar endless."
           ],
-          "answer": 1,
-          "explain": "Over a field, $H^k\\cong H_k^*$ pointwise so the bars are identical. The computational gain is the <em>cohomology shortcut</em>: the relevant matrix to reduce is sparser when working with cohomology, giving a measurable speed-up. Cohomology also produces explicit cocycles that lift (via Bockstein) to $S^1$-valued circular coordinates on data.",
-          "hint": "Both functors give the same answer here — what else is different?"
+          "answer": 2,
+          "explain": "Stability does not help: compared with the cloud without this point, this is not a small change."
         },
         {
           "type": "mcq",
-          "q": "Persistent cohomology over a field yields the same barcode as persistent homology because:",
+          "q": "What is lost if one follows two numbers at the same time?",
           "choices": [
-            "over a field $H^k\\cong\\mathrm{Hom}(H_k,k)$ has equal dimension in each degree, and the persistence structure dualizes",
-            "cohomology never has torsion",
-            "they are literally the same functor",
-            "zigzag modules are always trivial"
+            "The theorem that everything is a sum of bars",
+            "The linear maps",
+            "The Betti numbers",
+            "The finite dimension of the spaces"
           ],
           "answer": 0,
-          "explain": "Field coefficients make $H^k$ the dual of $H_k$ (same dimension), and the persistence module dualizes, so barcodes coincide. Software (Ripser etc.) computes cohomology because it is computationally faster.",
-          "hint": "Field coefficients make homology and cohomology dual."
+          "explain": "Grids of spaces with maps in two directions do not have such a simple list of building blocks."
         },
         {
-          "type": "multi-select",
-          "q": "Which of these are software libraries commonly used for TDA computations?",
+          "type": "mcq",
+          "q": "What do the bars of cohomology look like?",
           "choices": [
-            "Ripser (Bauer)",
-            "GUDHI (INRIA)",
-            "Dionysus (Morozov)",
-            "PersistencePro (commercial; bundled with Matlab Statistics Toolbox)"
+            "They have the opposite order of dimensions.",
+            "They are twice as long.",
+            "They are always shorter.",
+            "They are the same as those of homology."
           ],
-          "answer": [
-            0,
-            1,
-            2
+          "answer": 3,
+          "explain": "A matrix and its transpose have the same rank, and the ranks determine the bars."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "A circle of points has the radius $2$. We add a point at its centre. At which radius of the discs is the hole filled now in the Vietoris–Rips complex, if the points on the circle are very dense?",
+          "choices": [
+            "At $r=2$",
+            "At $r=1$",
+            "At $r=\\sqrt3$",
+            "Never"
           ],
-          "explain": "Ripser, GUDHI, and Dionysus are the canonical open-source TDA libraries. Ripser is the speed champion for Rips persistence on moderate-scale clouds; GUDHI is the most complete C++/Python library (Rips, Čech, Alpha, Mapper, multi-parameter, Wasserstein); Dionysus emphasises zigzag and cohomology research features. \"PersistencePro\" is fabricated — there is no commercial TDA toolbox in Matlab; legitimate Python wrappers are scikit-tda and giotto-tda.",
-          "hint": "Three of these are open-source research libraries; one is a plausible-sounding invention."
+          "answer": 1,
+          "explain": "The centre has the distance $2$ from all points of the circle. At $2r=2$ all these edges are there, and with them all thin triangles from the centre.",
+          "hint": "When do the edges to the centre appear?"
+        },
+        {
+          "type": "mcq",
+          "q": "A complex grows from $K_1$ to $K_2$ and then loses cells and becomes $K_3$. Which maps of homology do we have?",
+          "choices": [
+            "$H(K_1)\\to H(K_2)\\to H(K_3)$",
+            "$H(K_1)\\to H(K_2)\\leftarrow H(K_3)$",
+            "$H(K_1)\\leftarrow H(K_2)\\leftarrow H(K_3)$",
+            "None"
+          ],
+          "answer": 1,
+          "explain": "A map goes from the smaller complex to the larger one. Here $K_3$ is a part of $K_2$.",
+          "hint": "Which complex is a part of which?"
+        },
+        {
+          "type": "mcq",
+          "q": "We keep the points with at least $k$ neighbours and use discs of radius $r$. Which change adds cells?",
+          "choices": [
+            "$k$ smaller or $r$ smaller",
+            "$k$ larger or $r$ larger",
+            "$k$ larger or $r$ smaller",
+            "$k$ smaller or $r$ larger"
+          ],
+          "answer": 3,
+          "explain": "With a smaller $k$ more points are kept, and with a larger $r$ more discs meet.",
+          "hint": "When are more points kept?"
         }
       ]
     }

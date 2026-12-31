@@ -1584,6 +1584,103 @@ const PAGES = [
     quiz: 'pgm-bayes-nets',
   },
   {
+    // Spectral methods for data. Plane figures of js/figures/data-planes.mjs.
+    page: 'spectral-methods-data.html',
+    interact: [
+      { widget: 'w-spec-layers', click: '#w-spec-layers-board [data-key="l0"]' },
+      { widget: 'w-spec-axis', range: '#ax-a' },
+      { widget: 'w-spec-calm', drag: '#w-spec-calm-board [data-key="f1"]', by: [0, -60] },
+      { widget: 'w-spec-groups', click: '#gp-m [data-v="net"]' },
+      { widget: 'w-spec-surf', click: '#w-spec-surf-board [data-key="p3"]' },
+      { widget: 'w-spec-sketch', range: '#sk-l' },
+      { widget: 'w-spec-places', click: '#w-spec-places-board [data-key="s5"]' },
+    ],
+    quiz: 'svd-eckart-young',
+  },
+  {
+    // Computational molecular biology. Plane figures of js/figures/gene-planes.mjs.
+    page: 'computational-molecular-biology.html',
+    interact: [
+      { widget: 'w-mol-align', click: '#al-go [data-v="b"]' },
+      { widget: 'w-mol-search', click: '#se-go [data-v="A"]' },
+      { widget: 'w-mol-hidden', range: '#hi-a' },
+      { widget: 'w-mol-tree', click: '#tr-k [data-v="ac"]' },
+      { widget: 'w-mol-sample', click: '#w-mol-sample-board [data-key="b5"]' },
+      { widget: 'w-mol-fold', click: '#w-mol-fold-board [data-key="r0"]' },
+      { widget: 'w-mol-couple', range: '#co-c' },
+    ],
+    quiz: 'cmb-sequence-alignment',
+  },
+  {
+    // Deep learning theory. Plane figures of js/figures/net-planes.mjs.
+    page: 'deep-learning-theory.html',
+    interact: [
+      { widget: 'w-net-fit', drag: '#w-net-fit-board [data-key="p0"]', by: [0, -60] },
+      { widget: 'w-net-regions', click: '#w-net-regions-board [data-key="r1"]' },
+      { widget: 'w-net-fold', range: '#fo-n' },
+      { widget: 'w-net-tangent', range: '#ta-m' },
+      { widget: 'w-net-valley', click: '#va-s [data-v="0.2"]' },
+      { widget: 'w-net-peak', drag: '#w-net-peak-board [data-key="p"]', by: [60, 0] },
+      { widget: 'w-net-least', drag: '#w-net-least-board [data-key="z"]', by: [40, 0] },
+    ],
+    quiz: 'dlt-universal-approximation',
+  },
+  {
+    // Information geometry. Plane figures of js/figures/fisher-planes.mjs.
+    page: 'information-geometry.html',
+    interact: [
+      { widget: 'w-ig-pull', drag: '#w-ig-pull-board [data-key="x"]', by: [-60, 0] },
+      { widget: 'w-ig-rulers', drag: '#w-ig-rulers-board [data-key="b"]', by: [40, 0] },
+      { widget: 'w-ig-path', drag: '#w-ig-path-board [data-key="b"]', by: [-40, -30] },
+      { widget: 'w-ig-parabola', drag: '#w-ig-parabola-board [data-key="q"]', by: [40, 0] },
+      { widget: 'w-ig-walks', click: '#wa-k [data-v="ln"]' },
+      { widget: 'w-ig-gap', drag: '#w-ig-gap-board [data-key="t"]', by: [40, 0] },
+      { widget: 'w-ig-triangle', drag: '#w-ig-triangle-board [data-key="q"]', by: [-40, 0] },
+    ],
+    quiz: 'ig-statistical-manifold',
+  },
+  {
+    // Diffusion and score-based models. Plane figures of js/figures/score-planes.mjs.
+    page: 'diffusion-and-score-based-models.html',
+    interact: [
+      { widget: 'w-score-uphill', drag: '#w-score-uphill-board [data-key="x"]', by: [-60, 0] },
+      { widget: 'w-score-walkers', click: '#la-k [data-v="2"]' },
+      { widget: 'w-score-melt', range: '#me-t' },
+      { widget: 'w-score-back', click: '#ba-c [data-v="2"]' },
+      { widget: 'w-score-guess', drag: '#w-score-guess-board [data-key="x"]', by: [-40, 0] },
+      { widget: 'w-score-smooth', drag: '#w-score-smooth-board [data-key="b"]', by: [40, 0] },
+    ],
+    quiz: 'dsm-score',
+  },
+  {
+    // Causal inference. Plane figures of js/figures/cause-planes.mjs.
+    page: 'causal-inference.html',
+    interact: [
+      { widget: 'w-cause-machines', click: '#ma-e [data-v="x"]' },
+      { widget: 'w-cause-surgery', range: '#su-c' },
+      { widget: 'w-cause-simpson', drag: '#w-cause-simpson-board [data-key="s"]', by: [80, 0] },
+      { widget: 'w-cause-paths', click: '#w-cause-paths-board [data-key="C"]' },
+      { widget: 'w-cause-door', click: '#do-d [data-v="0.4"]' },
+      { widget: 'w-cause-types', range: '#ty-r' },
+      { widget: 'w-cause-studies', click: '#st-w [data-v="coin"]' },
+    ],
+    quiz: 'ci-scm',
+  },
+  {
+    // Topological data analysis. Plane figures of js/figures/shape-planes.mjs.
+    page: 'topological-data-analysis.html',
+    interact: [
+      { widget: 'w-tda-balls', range: '#ba-r' },
+      { widget: 'w-tda-cycles', click: '#w-tda-cycles-board [data-key="DE"]' },
+      { widget: 'w-tda-order', click: '#w-tda-order-board [data-key="AB"]' },
+      { widget: 'w-tda-move', drag: '#w-tda-move-board [data-key="p5"]', by: [0, 40] },
+      { widget: 'w-tda-cells', click: '#w-tda-cells-board [data-key="c02"]' },
+      { widget: 'w-tda-mapper', range: '#mp-n' },
+      { widget: 'w-tda-thin', range: '#th-k' },
+    ],
+    quiz: 'point-clouds-filtrations',
+  },
+  {
     // p-adic numbers. Plane figures of js/figures/padic-planes.mjs, and an inline-code-cell (Web Worker sandbox).
     page: 'p-adic-numbers.html',
     interact: [
@@ -2905,11 +3002,6 @@ const PAGES = [
       { widget: 'w-co-noise', range: '#no-r' },
     ],
     quiz: 'co-convex-sets-functions',
-  },
-  {
-    // Learning theory & data science. parametric-plot engine.
-    page: 'causal-inference.html',
-    interact: [{ widget: 'w-do', range: 'input[type=range]' }],
   },
   {
     // Riemannian geometry, on the teaching patterns.
