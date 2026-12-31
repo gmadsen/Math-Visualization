@@ -8,6 +8,7 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { topicSlugs } from './lib/site-files.mjs';
 import { WIDE, box, div, fmt, layout, mul, narrowHeight, num, record, rich } from '../js/figures/plane-scene.mjs';
+import { FIGURES as DECISIONS, backup as bestStep, best as bestValues, errors as stepErrors, improve as improvePolicy, values as policyValues, worth as actionWorth } from '../js/figures/decision-planes-scene.mjs';
 import { FIGURES as COMPLEX } from '../js/figures/complex-planes-scene.mjs';
 import { FIGURES as PDE, boxHeat, erfc, slopes, twoHumps } from '../js/figures/pde-planes-scene.mjs';
 import { FIGURES as MANIFOLD, MAPS, around, bumps, eight, flow, legs, onCircle, polar, rank, turns } from '../js/figures/manifold-planes-scene.mjs';
@@ -31,7 +32,7 @@ import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, n
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'decision-planes': DECISIONS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -59,6 +60,19 @@ test('a handle keeps to its grid, its line and its allowed places, and pixels le
   assert.deepEqual(z, [-0.5, 0]);
   drawn.handles.get('z').by([1, 0]);
   assert.deepEqual(z, [0, 0]);
+});
+
+test('Markov decision processes: the numbers behind each figure', () => {
+const near = (x, y, e = 1e-9) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y}`), policies = ['run', 'rest'].flatMap((g) => ['run', 'repair'].map((w) => ({ g, w })));
+  // The values satisfy the linear equations, for every policy, factor and cost.
+  for (const p of policies) for (const y of [0, 0.3, 0.5, 0.95]) for (const d of [1, 5, 12]) { const V = policyValues(p, y, d); near(actionWorth('g', p.g, V, y, d), V.g); near(actionWorth('w', p.w, V, y, d), V.w); near(actionWorth('b', 'repair', V, y, d), V.b); }
+  assert.deepEqual(policyValues({ g: 'run', w: 'repair' }, 0.5), { g: 6, w: 2, b: -2 }); near(policyValues({ g: 'run', w: 'run' }, 0.5).w, 2);
+  // The best of the four policies solves the equation with the maximum; the switch is at one half.
+  for (const y of [0.2, 0.45, 0.55, 0.9]) { const V = bestValues(y), W = bestStep(V, y); for (const k of 'gwb') near(V[k], W[k]); for (const p of policies) for (const k of 'gwb') assert.ok(policyValues(p, y)[k] <= V[k] + 1e-9); let q = policies[1]; for (let i = 0; i < 5; i++) q = improvePolicy(q, y); assert.equal(q.w, y > 0.5 ? 'repair' : 'run'); assert.equal(q.g, 'run'); }
+  { const F = (d) => policyValues({ g: 'run', w: 'repair' }, 0.4, d).w - policyValues({ g: 'run', w: 'run' }, 0.4, d).w; assert.ok(F(7) < 0 && F(8) > 0); }
+  for (const [y, c] of [[0.9, 0], [0.9, 30], [0.5, 0], [0.5, 30]]) { const e = stepErrors(y, c, 20); e.forEach((v, k) => { assert.ok(v <= y ** k * e[0] + 1e-9); if (k) assert.ok(v <= y * e[k - 1] + 1e-9); }); } near(stepErrors(0.9, 0, 1)[1], 0.9 * stepErrors(0.9, 0, 1)[0]); assert.ok(stepErrors(0.9, 0, 20)[14] > 5 && stepErrors(0.9, 0, 20)[15] < 5);
+  // The averages in the long run.
+  near(0.0001 * policyValues({ g: 'run', w: 'repair' }, 0.9999).w, 7 / 3, 1e-3); near(0.0001 * policyValues({ g: 'run', w: 'run' }, 0.9999).w, 7 / 5, 1e-3);
 });
 
 test('partial differential equations: 1 − erf, the spread of a warm interval, characteristic slopes', () => {
