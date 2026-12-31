@@ -392,7 +392,6 @@ const BOOT_ONLY = [
   'bifurcation-1d',
   'build-a-formula',
   'complex-map-2d',
-  'cup-product-grid',
   'eigenvector-explorer-2d',
   'functional-equation-mirror',
   'grid-world-mdp',

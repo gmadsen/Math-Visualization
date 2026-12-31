@@ -99,6 +99,21 @@ const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 // ---------------------------------------------------------------------------
 const PAGES = [
   {
+    // Cohomology and duality, on the teaching patterns.
+    page: 'cohomology-and-duality.html',
+    interact: [
+      { widget: 'w-du-cuts', range: '#du-w' },
+      { widget: 'w-du-numbers', click: '#du-s [data-v="K"]' },
+      { widget: 'w-du-pair', drag: '#w-du-pair-board [data-key="w"]', by: [0, 31] },
+      { widget: 'w-du-product', click: '#du-y [data-v="T2"]' },
+      { widget: 'w-du-dual', click: '#w-du-dual-board [data-key="v20"]' },
+      { widget: 'w-du-strip', drag: '#w-du-strip-board [data-key="b"]', by: [33, 0] },
+      { widget: 'w-du-pages', range: '#du-m' },
+      { widget: 'w-du-push', drag: '#w-du-push-board [data-key="h2"]', by: [0, 60] },
+    ],
+    quiz: 'cd-poincare-duality',
+  },
+  {
     // The canonical style example (content/category-theory.json) and the
     // pilot for the teaching patterns: one widget per pattern is driven
     // through its real path, and the figure's state is checked, not just
