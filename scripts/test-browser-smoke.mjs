@@ -704,6 +704,93 @@ const PAGES = [
     quiz: 'sm-symplectic-form',
   },
   {
+    // Algebraic curves of higher genus, on the teaching patterns.
+    page: 'algebraic-curves-higher-genus.html',
+    interact: [
+      { widget: 'w-ac-roots', drag: '#w-ac-roots-board [data-key="a"]', by: [30, 0] },
+      { widget: 'w-ac-triangle', range: '#tr-d' },
+      { widget: 'w-ac-divisor', range: '#di-m' },
+      { widget: 'w-ac-poles', range: '#po-n' },
+      { widget: 'w-ac-ladder', drag: '#w-ac-ladder-board [data-key="D"]', by: [34, -34] },
+      { widget: 'w-ac-quartic', click: '#qu-w [data-v="slope"]' },
+      { widget: 'w-ac-infinity', range: '#in-n' },
+      { widget: 'w-ac-forms', drag: '#w-ac-forms-board [data-key="r"]', by: [36, 0] },
+      { widget: 'w-ac-pinch', click: '#w-ac-pinch-board [data-key="c1"]' },
+    ],
+    quiz: 'smooth-projective-curve',
+  },
+  {
+    // Morphisms and fiber products, on the teaching patterns.
+    page: 'morphisms-fiber-products.html',
+    interact: [
+      { widget: 'w-mo-back', range: '#ba-m' },
+      { widget: 'w-mo-closed', range: '#cl-a' },
+      { widget: 'w-mo-pairs', click: '#w-mo-pairs-board [data-key="x0"]' },
+      { widget: 'w-mo-product', range: '#pr-c' },
+      { widget: 'w-mo-fiber', click: '#fi-k [data-v="double"]' },
+      { widget: 'w-mo-family', drag: '#w-mo-family-board [data-key="z"]', by: [34, 0] },
+      { widget: 'w-mo-arc', click: '#ar-k [data-v="two"]' },
+    ],
+    quiz: 'scheme-morphisms',
+  },
+  {
+    // Sobolev spaces and distributions, on the teaching patterns.
+    page: 'sobolev-spaces-distributions.html',
+    interact: [
+      { widget: 'w-so-pair', click: '#pa-k [data-v="point"]' },
+      { widget: 'w-so-weak', click: '#we-k [data-v="step"]' },
+      { widget: 'w-so-power', range: '#po-a' },
+      { widget: 'w-so-embed', drag: '#w-so-embed-board [data-key="t"]', by: [-34, 0] },
+      { widget: 'w-so-trace', drag: '#w-so-trace-board [data-key="v0"]', by: [0, 60] },
+      { widget: 'w-so-charge', range: '#ch-r' },
+      { widget: 'w-so-energy', click: '#en-k [data-v="point"]' },
+    ],
+    quiz: 'test-functions-distributions',
+  },
+  {
+    // Frobenius and reciprocity, on the teaching patterns.
+    page: 'frobenius-and-reciprocity.html',
+    interact: [
+      { widget: 'w-fr-factor', click: '#fa-k [data-v="five"]' },
+      { widget: 'w-fr-above', range: '#ab-p' },
+      { widget: 'w-fr-orbit', click: '#w-fr-orbit-board [data-key="g5"]' },
+      { widget: 'w-fr-move', click: '#mo-s [data-v="r"]' },
+      { widget: 'w-fr-count', range: '#co-n' },
+      { widget: 'w-fr-wheel', range: '#wh-m' },
+      { widget: 'w-fr-form', drag: '#w-fr-form-board [data-key="z"]', by: [24, -24] },
+    ],
+    quiz: 'frobenius-element',
+  },
+  {
+    // Lie algebras, on the teaching patterns.
+    page: 'lie-algebras.html',
+    interact: [
+      { widget: 'w-la-loop', drag: '#w-la-loop-board [data-key="p"]', by: [-40, 40] },
+      { widget: 'w-la-adjoint', range: '#ad-a' },
+      { widget: 'w-la-series', click: '#w-la-series-board [data-key="n2"]' },
+      { widget: 'w-la-roots', click: '#w-la-roots-board [data-key="h1_1_m2"]' },
+      { widget: 'w-la-weights', click: '#w-la-weights-board [data-key="w4"]' },
+      { widget: 'w-la-pair', click: '#pr-k [data-v="g"]' },
+      { widget: 'w-la-arms', range: '#ar-q' },
+    ],
+    quiz: 'la-axioms',
+  },
+  {
+    // Harmonic analysis, on the teaching patterns.
+    page: 'harmonic-analysis-fourier.html',
+    interact: [
+      { widget: 'w-ha-series', range: '#se-m' },
+      { widget: 'w-ha-transform', drag: '#w-ha-transform-board [data-key="s"]', by: [42, 0] },
+      { widget: 'w-ha-convolution', drag: '#w-ha-convolution-board [data-key="x"]', by: [32, 0] },
+      { widget: 'w-ha-decay', range: '#de-k' },
+      { widget: 'w-ha-spread', click: '#sp-k [data-v="wave"]' },
+      { widget: 'w-ha-poisson', range: '#po-t' },
+      { widget: 'w-ha-heat', range: '#he-t' },
+      { widget: 'w-ha-characters', range: '#ch-k' },
+    ],
+    quiz: 'fourier-series-circle',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
@@ -2640,6 +2727,7 @@ const PHONE_PAGES = [
   { page: 'ricci-flow.html', phone: true, check: (page) => phoneSliderCheck(page, '#w-surgery') },
   { page: 'wavelets.html', phone: true, check: (page) => phoneSliderCheck(page, '.widget:has(#den-sigma)') },
   { page: 'mathematical-chaos.html', phone: true, check: (page) => phoneSliderCheck(page, '#w-mchaos-symbolic') },
+  { page: 'microlocal-analysis.html', phone: true, check: async (page) => { await phoneSliderCheck(page, '#ml-symbol'); await symbolFigureCheck(page); } },
   // A shared drag engine's figure, and one whose own script listens for the drag.
   { page: 'complex-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['w-mobius-drag-board', 'w-contour-board']) },
   { page: 'real-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['w-mvt-board']) },
@@ -2825,6 +2913,43 @@ async function phoneSliderCheck(page, widget) {
     }
   }
   await page.setViewportSize(phone);
+}
+
+// No slider on a topic page collapses in a phone's width: a row that does not
+// wrap leaves the track a few px, or none, and only the thumb shows.
+const MIN_TRACK_PX = 110;
+async function sliderWidthCheck(page) {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.waitForTimeout(100);
+  const short = await page.evaluate((min) => [...document.querySelectorAll('.widget input[type=range]')]
+    .filter((e) => e.offsetParent && e.getBoundingClientRect().width < min)
+    .map((e) => `#${e.id} of #${e.closest('.widget').id} (${Math.round(e.getBoundingClientRect().width)} px)`), MIN_TRACK_PX);
+  await page.setViewportSize(VIEWPORT);
+  assert(!short.length, `at 375px wide these sliders have collapsed below ${MIN_TRACK_PX}px: ${short.join(', ')}`);
+}
+
+// Microlocal analysis: every label and curve stays inside the frame, and no
+// exponent is left as markup, in both modes at the ends of both orders.
+async function symbolFigureCheck(page) {
+  for (const width of [320, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const mode of ['classical', 'noncl']) for (const m1 of [-2, 3]) for (const m2 of [-2, 3]) {
+      const bad = await page.evaluate(([mode, m1, m2]) => {
+        document.getElementById(`ml-sym-${mode}`).click();
+        for (const [id, v] of [['ml-sym-m1', m1], ['ml-sym-m2', m2]]) {
+          const e = document.getElementById(id);
+          e.value = v;
+          e.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        const svg = document.getElementById('ml-sym-svg'), f = svg.viewBox.baseVal;
+        return [...svg.querySelectorAll('text, path')].filter((n) => {
+          const b = n.getBBox();
+          return b.x < f.x || b.y < f.y || b.x + b.width > f.x + f.width || b.y + b.height > f.y + f.height || /[\^{}$]/.test(n.textContent);
+        }).map((n) => n.textContent || 'a curve');
+      }, [mode, m1, m2]);
+      assert(!bad.length, `ml-symbol at ${width}px, ${mode}, orders ${m1} and ${m2}: cut off or raw markup: ${bad.join(', ')}`);
+    }
+  }
 }
 
 // A topic's opening on a phone: the title at the phone size, each line of
@@ -3784,6 +3909,7 @@ async function runPage(browser, origin, spec) {
       await page.waitForTimeout(400);
       await checkMasteryPersisted(page, spec.quiz);
     }
+    if (isTopic && !spec.phone && (!spec.part || spec.part[0] === spec.part[1])) await sliderWidthCheck(page);
   } catch (err) {
     failures.push(err instanceof AssertionFailure ? err.message : `${err.name}: ${err.message.split('\n')[0]}`);
   }
