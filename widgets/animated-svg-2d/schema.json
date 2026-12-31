@@ -61,6 +61,20 @@
       "description": "SVG height attribute. Defaults to 380.",
       "default": 380
     },
+    "legend": {
+      "type": "array",
+      "description": "What each colour in the drawing is, as a row of HTML under it, so it stays readable when a phone shrinks the drawing to fit.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "color"],
+        "properties": {
+          "label": { "type": "string" },
+          "color": { "enum": ["yellow", "blue", "green", "pink", "violet", "cyan", "orange"] },
+          "mark": { "enum": ["line", "bar"], "default": "line" }
+        }
+      }
+    },
     "steps": {
       "type": "integer",
       "minimum": 2,

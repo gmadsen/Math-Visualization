@@ -6,46 +6,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Dirac wanted a first-order Hamiltonian $H = \\vec\\alpha\\cdot\\vec p + \\beta m$ whose square reproduces $E^2 = p^2 + m^2$. Squaring gives $H^2 = \\alpha^i\\alpha^j p_ip_j + (\\alpha^i\\beta + \\beta\\alpha^i)p_im + \\beta^2 m^2$. For this to equal $\\vec p^{\\,2} + m^2$, the matrices must satisfy:",
+          "q": "Why can $\\alpha$ and $\\beta$ not be numbers?",
           "choices": [
-            "$[\\alpha^i,\\alpha^j] = 2\\delta^{ij}$ and $\\beta = 1$.",
-            "$\\{\\alpha^i,\\alpha^j\\} = 2\\delta^{ij}$, $\\{\\alpha^i,\\beta\\} = 0$, $\\beta^2 = 1$.",
-            "$\\alpha^i \\alpha^j = \\delta^{ij}$ (commuting matrices) and $\\alpha^i\\beta = \\beta\\alpha^i$.",
-            "$\\alpha^i = \\beta = 1$ (scalars suffice)."
+            "Their squares would be negative.",
+            "The energy would be imaginary.",
+            "From $\\alpha\\beta+\\beta\\alpha=0$ one of them would be $0$, but their squares are $1$.",
+            "Numbers cannot be multiplied by derivatives."
           ],
-          "answer": 1,
-          "hint": "Look at the cross terms. $\\alpha^i\\alpha^j p_ip_j$ is symmetric in $(i,j)$, so only the symmetric part of $\\alpha^i\\alpha^j$ contributes. What identity must this symmetric part satisfy, and what must happen to the linear-in-$p$ cross term so $H^2$ contains no piece linear in $p$?",
-          "explain": "Symmetrizing $p_ip_j$ projects $\\alpha^i\\alpha^j$ onto its symmetric part $\\tfrac12\\{\\alpha^i,\\alpha^j\\}$, which must equal $\\delta^{ij}$. The linear-in-$p$ cross term $\\{\\alpha^i,\\beta\\}p_im$ must vanish (else $H^2 \\ne \\vec p^{\\,2} + m^2$). And $\\beta^2 = 1$ to give the $m^2$ term cleanly. This is the defining Clifford algebra $C\\ell_{0,3}$ (or $C\\ell_{1,3}$ once we promote to $\\gamma$ matrices). The relation $[\\alpha^i,\\alpha^j]=2\\delta^{ij}$ confuses commutators with anticommutators; commuting $\\alpha$'s would give a positive-definite quadratic form $|\\vec p|^2$ only if they all equaled the identity, which kills the cross-term cancellation."
+          "answer": 2,
+          "explain": "For numbers $\\alpha\\beta=\\beta\\alpha$, so $2\\alpha\\beta=0$."
         },
         {
-          "type": "multi-select",
-          "q": "Why is the minimum dimension of the Dirac matrices $4\\times 4$ rather than $2\\times 2$? Select all true statements.",
-          "choices": [
-            "The three Pauli matrices $\\sigma^i$ already satisfy $\\{\\sigma^i,\\sigma^j\\} = 2\\delta^{ij}$ in $2\\times 2$ — they could play the role of $\\vec\\alpha$.",
-            "But there is no $2\\times 2$ matrix that anticommutes with all three Pauli matrices, so $\\beta$ has nowhere to live in dimension 2.",
-            "The next dimension where a fourth matrix anticommuting with three mutually-anticommuting matrices fits is $4$, so $\\psi$ must be a 4-component spinor.",
-            "The dimension is forced to be even because $\\det(\\alpha^i)\\det(\\alpha^j) = -\\det(\\alpha^j)\\det(\\alpha^i)$ requires both determinants to be zero."
-          ],
-          "answer": [
-            0,
-            1,
-            2
-          ],
-          "hint": "Take $\\alpha^i = \\sigma^i$ in $2\\times 2$ and ask: is there any non-trivial $\\beta$ that anticommutes with $\\sigma^1, \\sigma^2,$ and $\\sigma^3$ simultaneously?",
-          "explain": "The Pauli matrices already anticommute pairwise and square to the identity, so they fit as $\\vec\\alpha$ in $2\\times 2$. But $\\{1, \\sigma^1, \\sigma^2, \\sigma^3\\}$ is a basis for $2\\times 2$ Hermitian matrices; any $\\beta = a\\cdot 1 + b_i\\sigma^i$ that anticommutes with all three $\\sigma^j$ must have $a = 0$ AND $b_i = 0$. The next dimension where a fourth Clifford generator fits is 4, where $\\beta = \\sigma^3 \\otimes 1$, $\\alpha^i = \\sigma^1 \\otimes \\sigma^i$ (or similar) works. The determinant argument is wrong — $\\det$ of a product equals the product of $\\det$s scalarly, not with a sign flip."
+          "type": "numeric",
+          "q": "For $m=5$ and $k=12$, what is the positive frequency?",
+          "answer": 13,
+          "tol": 0.000001,
+          "explain": "$\\omega=\\sqrt{144+25}=13$."
         },
         {
-          "type": "spot-the-error",
-          "q": "Find the error in this attempted derivation: \"To linearize $E = \\sqrt{p^2 + m^2}$, write $E = \\alpha p + \\beta m$ with $\\alpha, \\beta$ real numbers. Squaring: $E^2 = \\alpha^2 p^2 + 2\\alpha\\beta\\,pm + \\beta^2 m^2$. To match $p^2 + m^2$, set $\\alpha = 1, \\beta = 1$, and $\\alpha\\beta = 0$. Therefore $\\alpha = 1, \\beta = 1, 1\\cdot 1 = 0$ — contradiction!\"",
-          "steps": [
-            "Posit $E = \\alpha p + \\beta m$ with $\\alpha, \\beta$ real numbers.",
-            "Square: $E^2 = \\alpha^2 p^2 + 2\\alpha\\beta\\,pm + \\beta^2 m^2$.",
-            "Match $E^2 = p^2 + m^2$ termwise: $\\alpha^2 = 1, \\beta^2 = 1, 2\\alpha\\beta = 0$.",
-            "Conclude: \"$\\alpha = 1, \\beta = 1$ and $\\alpha\\beta = 0$ is a contradiction, so no linearization exists.\""
+          "type": "mcq",
+          "q": "Each component of $\\psi$ satisfies the equation of Klein and Gordon. Is $\\psi$ then a solution of the equation of Dirac?",
+          "choices": [
+            "Not always. The components must also fit together.",
+            "Yes, always.",
+            "Never.",
+            "Only if $m=0$."
+          ],
+          "answer": 0,
+          "explain": "For given $k$ and $\\omega$ the squared equation allows every pair $u$. The equation of Dirac allows only the multiples of one pair."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Take $m=3$, $k=4$, $\\omega=5$. For which $c$ is $u=(6,c)$ a solution of $Hu=\\omega u$?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "The first line says $3\\cdot6+4c=5\\cdot6$, so $c=3$.",
+          "hint": "Write down the first line of $Hu=\\omega u$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which $u$ belongs to $\\omega=-m$ for a wave with $k=0$?",
+          "choices": [
+            "$(1,0)$",
+            "$(1,1)$",
+            "$(1,-1)$",
+            "$(0,1)$"
           ],
           "answer": 3,
-          "hint": "The first three steps are correct as a real-number argument. What changes if $\\alpha, \\beta$ are matrices instead of scalars?",
-          "explain": "Step 4 (the conclusion) is the error — but only if $\\alpha,\\beta$ are restricted to numbers. Dirac's insight was that $\\alpha,\\beta$ can be MATRICES, and the cross term $2\\alpha\\beta\\,pm$ becomes $(\\alpha\\beta + \\beta\\alpha)pm$ once you keep operator ordering. For matrices the constraint $\\alpha\\beta + \\beta\\alpha = 0$ (anticommutation) is achievable — it's NOT a contradiction; it just rules out scalars. The correct conclusion is: no scalar linearization, but a matrix linearization exists in dimension $\\geq 4$."
+          "explain": "For $k=0$ the matrix is $H=m\\beta$. It keeps $(1,0)$ and turns $(0,1)$ into $-m\\,(0,1)$.",
+          "hint": "What is $H$ for $k=0$?"
+        },
+        {
+          "type": "mcq",
+          "q": "For $m=0$ and $k=1$, which $u$ belong to the two frequencies?",
+          "choices": [
+            "$(1,0)$ and $(0,1)$",
+            "$(1,1)$ and $(1,-1)$",
+            "$(2,1)$ and $(1,-2)$",
+            "Every $u$ belongs to both."
+          ],
+          "answer": 1,
+          "explain": "Then $H=\\alpha$, which exchanges the two components. $(1,1)$ stays the same, and $(1,-1)$ changes its sign.",
+          "hint": "What does $\\alpha$ do with a pair?"
         }
       ]
     },
@@ -54,48 +78,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Multiplying $i\\partial_t\\psi = (\\vec\\alpha\\cdot\\vec p + \\beta m)\\psi$ on the left by $\\beta$ and defining $\\gamma^0 = \\beta, \\gamma^i = \\beta\\alpha^i$ produces:",
+          "q": "Do the matrices $XY$ and $ZY$ commute?",
           "choices": [
-            "$(i\\gamma^\\mu\\partial_\\mu - m)\\psi = 0$ with $\\{\\gamma^\\mu, \\gamma^\\nu\\} = 2\\eta^{\\mu\\nu}$.",
-            "$(i\\gamma^\\mu\\partial_\\mu + m)\\psi = 0$ with $[\\gamma^\\mu,\\gamma^\\nu] = 2\\eta^{\\mu\\nu}$.",
-            "$\\gamma^\\mu\\gamma^\\nu \\partial_\\mu\\partial_\\nu\\psi = m^2\\psi$ — a second-order equation.",
-            "$\\beta\\psi = 0$ — a constraint, not a dynamical equation."
+            "No, they anticommute: only in the first place the letters are different.",
+            "Yes, because both have the letter $Y$.",
+            "Yes, because in the first place the letters are different.",
+            "They neither commute nor anticommute."
           ],
           "answer": 0,
-          "hint": "Premultiply by $\\beta$. With $\\beta^2 = 1$ the mass term becomes simply $m\\psi$. The two remaining terms each acquire a factor of $\\beta$ times something — what's the natural way to package those into Lorentz-covariant indices?",
-          "explain": "The pre-multiplication gives $i\\gamma^0\\partial_t\\psi + i\\gamma^i\\partial_i\\psi - m\\psi = 0$, i.e., $(i\\gamma^\\mu\\partial_\\mu - m)\\psi = 0$. The Clifford relation $\\{\\alpha^i,\\alpha^j\\} = 2\\delta^{ij}$ and $\\{\\alpha^i,\\beta\\} = 0$ translate (after a short calculation using $\\beta^2 = 1$) to $\\{\\gamma^\\mu,\\gamma^\\nu\\} = 2\\eta^{\\mu\\nu}$ in mostly-plus signature $\\eta = \\mathrm{diag}(+,-,-,-)$ (or mostly-minus, depending on convention)."
+          "explain": "$XZ=-ZX$ in the first place gives the sign $-1$. In the second place $YY=YY$."
         },
         {
           "type": "numeric",
-          "q": "What is the trace $\\operatorname{tr}(\\gamma^0\\gamma^0)$ for the standard $4\\times 4$ Dirac representation? (Use $(\\gamma^0)^2 = \\eta^{00}\\,1 = +1$ in mostly-plus or $-1$ in mostly-minus; assume mostly-plus signature so $(\\gamma^0)^2 = 1$.)",
+          "q": "What is the smallest number of components of $\\psi$ in three directions of space, if $m\\ne0$?",
           "answer": 4,
-          "tol": 0.01,
-          "hint": "Use $\\{\\gamma^\\mu, \\gamma^\\nu\\} = 2\\eta^{\\mu\\nu}$ at $\\mu=\\nu=0$ to evaluate $(\\gamma^0)^2$, then take the trace.",
-          "explain": "From $\\{\\gamma^0,\\gamma^0\\} = 2(\\gamma^0)^2 = 2\\eta^{00}\\,1$, in mostly-plus signature $\\eta^{00} = +1$ gives $(\\gamma^0)^2 = 1_{4\\times 4}$. Its trace is $4$. More generally $\\operatorname{tr}(\\gamma^\\mu\\gamma^\\nu) = 4\\eta^{\\mu\\nu}$ — a constraint that fixes most $\\gamma$-matrix trace identities used in cross-section calculations."
+          "tol": 0.000001,
+          "explain": "Four matrices must anticommute in pairs. This is impossible with $2\\times2$ and $3\\times3$ matrices."
         },
         {
-          "type": "matching",
-          "q": "Match each $\\gamma$-matrix object on the left to its physical/algebraic role on the right.",
-          "left": [
-            "$\\gamma^\\mu$",
-            "$\\bar\\psi = \\psi^\\dagger\\gamma^0$",
-            "$\\gamma^5 = i\\gamma^0\\gamma^1\\gamma^2\\gamma^3$",
-            "$\\sigma^{\\mu\\nu} = \\tfrac{i}{2}[\\gamma^\\mu,\\gamma^\\nu]$"
+          "type": "mcq",
+          "q": "What is $(\\gamma^1)^2$?",
+          "choices": [
+            "$1$",
+            "$-1$",
+            "$0$",
+            "$\\beta$"
           ],
-          "right": [
-            "Lorentz-generator on spinors: $\\tfrac{1}{4}[\\sigma^{\\mu\\nu}]$ generates $\\mathrm{Spin}(1,3)$ rotations and boosts.",
-            "Chirality projector: $P_{L,R} = \\tfrac{1}{2}(1\\mp\\gamma^5)$ split $\\psi$ into left- and right-handed Weyl components.",
-            "The Dirac adjoint, used to build Lorentz-covariant bilinears like $\\bar\\psi\\psi$, $\\bar\\psi\\gamma^\\mu\\psi$.",
-            "Generators of the Clifford algebra $\\{\\gamma^\\mu,\\gamma^\\nu\\} = 2\\eta^{\\mu\\nu}$; carry the spacetime index."
+          "answer": 1,
+          "explain": "$\\beta\\alpha_1\\beta\\alpha_1=-\\beta\\beta\\alpha_1\\alpha_1=-1$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "A particle without mass moves in three directions of space. How many components does $\\psi$ need at least?",
+          "choices": [
+            "One",
+            "Three",
+            "Four",
+            "Two"
           ],
-          "answer": [
-            3,
-            2,
-            1,
-            0
+          "answer": 3,
+          "explain": "Without $\\beta$ only three matrices must anticommute, and $X,Y,Z$ do this. The equation with two components was found by Weyl in 1929.",
+          "hint": "Which matrices are still needed?"
+        },
+        {
+          "type": "numeric",
+          "q": "What is the trace of $\\alpha_1\\alpha_2$?",
+          "answer": 0,
+          "tol": 0.000001,
+          "explain": "$\\operatorname{tr}(\\alpha_1\\alpha_2)=\\operatorname{tr}(\\alpha_2\\alpha_1)=-\\operatorname{tr}(\\alpha_1\\alpha_2)$.",
+          "hint": "Use $\\operatorname{tr}(AB)=\\operatorname{tr}(BA)$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why do the components of $\\psi$ change for another observer, but the value of a field of Klein and Gordon does not?",
+          "choices": [
+            "Because the matrices in the equation are fixed, and a change of the components must make up for the change of $t$ and $x$.",
+            "Because the electron has a charge.",
+            "Because the electron has a mass.",
+            "Because $\\psi$ is complex."
           ],
-          "hint": "Two of these four objects carry a single spacetime index; one squares to $1$ and anticommutes with all $\\gamma^\\mu$; one is built so that $\\bar\\psi\\psi$ is a scalar. Sort by these structural cues.",
-          "explain": "The four $\\gamma^\\mu$ matrices are the Clifford generators. $\\bar\\psi = \\psi^\\dagger\\gamma^0$ is constructed precisely so that $\\bar\\psi\\psi$ is a Lorentz scalar (the naive $\\psi^\\dagger\\psi$ is not — the extra $\\gamma^0$ undoes the boost-induced mismatch). $\\gamma^5$ anticommutes with every $\\gamma^\\mu$ and squares to $1$, so $P_{L,R} = \\tfrac{1}{2}(1\\mp\\gamma^5)$ are projection operators onto the Weyl components. $\\sigma^{\\mu\\nu}/2$ generates the Lorentz transformation of the spinor: $\\psi \\to \\exp(-\\tfrac{i}{4}\\omega_{\\mu\\nu}\\sigma^{\\mu\\nu})\\psi$."
+          "answer": 0,
+          "explain": "In the proof $e^{-\\eta\\alpha/2}$ stands between the old and the new components. In the equation of Klein and Gordon there is no matrix.",
+          "hint": "What is in one equation and not in the other?"
         }
       ]
     },
@@ -104,49 +150,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The orbital angular momentum $\\vec L = \\vec x \\times \\vec p$ does NOT commute with the Dirac Hamiltonian $H = \\vec\\alpha\\cdot\\vec p + \\beta m$. What additional operator $\\vec S$ must be added so that $\\vec J = \\vec L + \\vec S$ is conserved?",
+          "q": "Which quantity is conserved for a free electron?",
           "choices": [
-            "$\\vec S = \\tfrac{1}{2}\\vec\\sigma$ acting on the upper 2-spinor only.",
-            "$\\vec S = \\tfrac{1}{2}\\vec\\Sigma$ where $\\Sigma^i = \\mathrm{diag}(\\sigma^i, \\sigma^i)$ is the $4\\times 4$ block-diagonal spin operator.",
-            "$\\vec S = 0$ — angular momentum is conserved without a spin term.",
-            "$\\vec S = \\vec\\alpha$ (the Dirac matrices themselves)."
+            "$L$ alone",
+            "$\\frac12\\Sigma$ alone",
+            "$L+\\frac12\\Sigma$",
+            "$L-\\frac12\\Sigma$"
           ],
-          "answer": 1,
-          "hint": "$[\\vec L, H] = i\\vec\\alpha \\times \\vec p$ doesn't vanish. To cancel it, $[\\vec S, H]$ must equal $-i\\vec\\alpha\\times\\vec p$. Computing $[\\Sigma^i, \\alpha^j]$ uses $\\{\\alpha^i,\\alpha^j\\} = 2\\delta^{ij}$ and the relation $\\Sigma^i = -\\tfrac{i}{2}\\epsilon^{ijk}\\alpha^j\\alpha^k$.",
-          "explain": "$[\\vec L, H] = i\\vec\\alpha \\times \\vec p \\ne 0$ — orbital angular momentum is NOT separately conserved. The extra $\\vec\\Sigma/2$ exactly cancels this commutator: $[\\Sigma^i/2, H] = -i\\epsilon^{ijk}\\alpha^j p^k$, so $\\vec J = \\vec L + \\vec\\Sigma/2$ has $[\\vec J, H] = 0$. The eigenvalues of $\\Sigma^z$ are $\\pm 1$, so spin eigenvalues are $\\pm 1/2$ — Dirac's particle is automatically spin-½. Acting on the upper 2-spinor only is wrong because the spin must act on BOTH 2-spinor halves; $\\vec S = 0$ is empirically false (electrons have spin)."
+          "answer": 2,
+          "explain": "The two parts do not commute with $H$, but the extra terms cancel in the sum."
         },
         {
-          "type": "ordering",
-          "q": "Order the steps that show spin-½ emerges from the Dirac equation, NOT from a spin assumption added by hand.",
-          "items": [
-            "Conclude: a Dirac particle is automatically spin-½, with no input beyond the Clifford algebra structure.",
-            "Compute $[\\vec L, H] = i\\vec\\alpha\\times\\vec p \\ne 0$ — orbital angular momentum is NOT conserved.",
-            "Diagonalize $\\Sigma^z$ on a rest-frame spinor: eigenvalues $\\pm 1$, so $S^z$ eigenvalues $\\pm 1/2$.",
-            "Define $\\Sigma^i = \\tfrac{1}{2}\\epsilon^{ijk}[\\gamma^j\\gamma^k] / (-2i) = \\sigma^{ij}\\epsilon_{ijk}/2$ (i.e., the spin matrix from the Lorentz generators).",
-            "Verify $\\vec J = \\vec L + \\tfrac{1}{2}\\vec\\Sigma$ commutes with $H$: $[\\vec J, H] = 0$."
-          ],
-          "answer": [
-            1,
-            3,
-            4,
-            2,
-            0
-          ],
-          "hint": "Start by noticing $\\vec L$ alone fails to commute. Then construct the missing piece. Then diagonalize. End at the conclusion.",
-          "explain": "(1) $[\\vec L, H] \\ne 0$ flags that the naive Newtonian angular momentum is not enough. (2) Build the spin-matrix from the Lorentz-spinor generators. (3) Verify that $\\vec L + \\tfrac{1}{2}\\vec\\Sigma$ does commute with $H$. (4) Diagonalize $\\Sigma^z$ in the rest frame; its eigenvalues $\\pm 1$ give spin $\\pm 1/2$. (5) The spin-½ structure is forced by the algebra, not assumed. This is the conceptual highlight: Dirac wrote the equation to fix the probability problem of Klein-Gordon, and spin emerged as a free byproduct."
+          "type": "numeric",
+          "q": "By how many degrees must we turn an electron until its pair of numbers is back at its start?",
+          "answer": 720,
+          "tol": 0.000001,
+          "explain": "The pair turns by half the angle."
         },
         {
           "type": "mcq",
-          "q": "The Lorentz transformation of a Dirac spinor is generated by $\\sigma^{\\mu\\nu}/2$, where $\\sigma^{\\mu\\nu} = \\tfrac{i}{2}[\\gamma^\\mu,\\gamma^\\nu]$. The double-cover of $\\mathrm{SO}^+(1,3)$ that acts on spinors is:",
+          "q": "An electron is “up”. We turn it by $90^\\circ$ round the second axis. What is the chance to find “up” now?",
           "choices": [
-            "$\\mathrm{SO}(4)$ — Euclidean rotations in 4D.",
-            "$\\mathrm{Spin}(1,3) \\cong \\mathrm{SL}(2,\\mathbb{C})$.",
-            "$\\mathrm{U}(1)$ — phase rotations.",
-            "$\\mathrm{Sp}(4,\\mathbb{R})$ — symplectic transformations."
+            "$0$",
+            "$\\frac12$",
+            "$1$",
+            "$\\frac1{\\sqrt2}$"
           ],
           "answer": 1,
-          "hint": "Spinor representations live on the universal cover (or the connected double cover) of the rotation group. For $\\mathrm{SO}^+(1,3)$ (proper orthochronous Lorentz transformations), this double cover is the same group that acts on Weyl spinors via $2\\times 2$ complex matrices.",
-          "explain": "$\\mathrm{Spin}(1,3) \\cong \\mathrm{SL}(2,\\mathbb{C})$ is the double cover of the proper orthochronous Lorentz group. A $2\\pi$ rotation in $\\mathrm{SO}(3) \\subset \\mathrm{SO}^+(1,3)$ lifts to $-1$ in the spin group, so a Dirac spinor picks up a sign — this is the classic $4\\pi$ periodicity of fermions, observed experimentally in neutron interferometry. The Dirac representation of $\\mathrm{Spin}(1,3)$ is the direct sum of the two Weyl reps $(1/2, 0) \\oplus (0, 1/2)$, which is exactly the 4-component decomposition of $\\psi$."
+          "explain": "$\\cos^245^\\circ=\\frac12$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "An electron is “up”. We turn it by $60^\\circ$ round the second axis. What is the chance of “up”?",
+          "answer": 0.75,
+          "tol": 0.000001,
+          "explain": "$\\cos^230^\\circ=\\frac34$.",
+          "hint": "Halve the angle first."
+        },
+        {
+          "type": "mcq",
+          "q": "How can one see the sign after a turn of $360^\\circ$?",
+          "choices": [
+            "One measures the direction of the spin.",
+            "One measures the chance of “up”.",
+            "One turns only one half of a beam and adds both halves.",
+            "It cannot be seen in any way."
+          ],
+          "answer": 2,
+          "explain": "A sign alone changes no chance. But in $u+u$ and $u-u$ it makes a large difference.",
+          "hint": "When does a factor $-1$ change $|u|^2$ of a sum?"
+        },
+        {
+          "type": "mcq",
+          "q": "What is $e^{-i\\varphi Y/2}$ for $\\varphi=360^\\circ$?",
+          "choices": [
+            "$-1$",
+            "$1$",
+            "$Y$",
+            "$-iY$"
+          ],
+          "answer": 0,
+          "explain": "$\\cos180^\\circ=-1$ and $\\sin180^\\circ=0$.",
+          "hint": "Put $\\frac\\varphi2=180^\\circ$ into the matrix."
         }
       ]
     },
@@ -154,48 +221,66 @@
       "title": "Positive-definite probability current",
       "questions": [
         {
-          "type": "mcq",
-          "q": "The conserved Dirac current is $j^\\mu = \\bar\\psi\\gamma^\\mu\\psi$ with $\\bar\\psi = \\psi^\\dagger\\gamma^0$. What is the time component $j^0$ in terms of $\\psi$ alone (using $(\\gamma^0)^2 = 1$)?",
-          "choices": [
-            "$j^0 = \\psi^\\dagger\\gamma^0\\gamma^0\\psi = \\psi^\\dagger\\psi \\geq 0$.",
-            "$j^0 = i(\\psi^*\\partial_t\\psi - \\psi\\partial_t\\psi^*)$, which can be negative.",
-            "$j^0 = \\bar\\psi\\psi$ (a Lorentz scalar, not the time component).",
-            "$j^0 = \\psi^\\dagger\\beta\\psi$, the scalar bilinear $\\bar\\psi\\psi$, which can be negative on superpositions of positive- and negative-energy spinors."
-          ],
-          "answer": 0,
-          "hint": "Expand $\\bar\\psi$ using its definition. The two $\\gamma^0$ factors that result satisfy a simple Clifford relation.",
-          "explain": "$j^0 = \\psi^\\dagger\\gamma^0\\gamma^0\\psi = \\psi^\\dagger\\,1\\,\\psi = \\psi^\\dagger\\psi = |\\psi_1|^2 + |\\psi_2|^2 + |\\psi_3|^2 + |\\psi_4|^2 \\geq 0$. This is exactly the positive-definite probability density Dirac was after — it never goes negative, recovering the Born rule $\\int j^0\\,d^3x = 1$ at face value. The form $i(\\psi^*\\partial_t\\psi - \\psi\\partial_t\\psi^*)$ is the Klein-Gordon current's failure mode (which Dirac's first-order equation is engineered to avoid). The scalar $\\bar\\psi\\psi$ is a different bilinear (it is Lorentz-invariant but is not a current density)."
-        },
-        {
-          "type": "multi-select",
-          "q": "Why is $j^\\mu = \\bar\\psi\\gamma^\\mu\\psi$ a 'good' probability current? Select all true statements.",
-          "choices": [
-            "$j^0 = \\psi^\\dagger\\psi \\geq 0$ pointwise, so the Born rule applies cleanly.",
-            "$\\partial_\\mu j^\\mu = 0$ as a consequence of the Dirac equation (multiply by $\\bar\\psi$ from the left and the conjugate equation by $\\psi$ from the right, subtract).",
-            "$j^\\mu$ transforms as a Lorentz vector, so $\\partial_\\mu j^\\mu = 0$ is frame-independent.",
-            "$j^\\mu$ is gauge-invariant under $\\psi \\to e^{i\\alpha}\\psi$ (a global $U(1)$ phase), so the conservation has no anomaly at the classical level."
-          ],
-          "answer": [
-            0,
-            1,
-            2,
-            3
-          ],
-          "hint": "Three of these are immediate from the definition of $\\bar\\psi\\gamma^\\mu\\psi$; the fourth requires a short manipulation using both the Dirac equation and its conjugate.",
-          "explain": "All four hold. $\\psi^\\dagger\\psi$ is a sum of squared moduli. For conservation, multiply $(i\\gamma^\\mu\\partial_\\mu - m)\\psi = 0$ by $\\bar\\psi$ on the left; multiply $\\bar\\psi(i\\overleftarrow\\partial_\\mu\\gamma^\\mu + m) = 0$ by $\\psi$ on the right; add. The mass terms cancel, leaving $\\partial_\\mu(\\bar\\psi\\gamma^\\mu\\psi) = 0$. $\\bar\\psi\\gamma^\\mu\\psi$ is the canonical Lorentz-vector bilinear (the $\\bar\\psi$ already absorbs the Lorentz transformation of $\\psi$ to make the bilinear covariant). Under a phase change, $\\bar\\psi\\gamma^\\mu\\psi \\to \\bar\\psi\\,e^{-i\\alpha} \\gamma^\\mu e^{i\\alpha}\\psi = \\bar\\psi\\gamma^\\mu\\psi$ — phases cancel."
+          "type": "numeric",
+          "q": "At one place $\\psi=(3,4i)$ (one direction of space). What is the density $\\rho$ there?",
+          "answer": 25,
+          "tol": 0.000001,
+          "explain": "$|3|^2+|4i|^2=9+16$."
         },
         {
           "type": "mcq",
-          "q": "How does Dirac's first-order structure 'fix' the Klein-Gordon probability problem at the level of the equation?",
+          "q": "Why is $\\rho$ never negative?",
           "choices": [
-            "It removes the negative-energy branch entirely; only positive-energy plane-wave solutions exist.",
-            "Because Dirac is first-order in $\\partial_t$, the Cauchy data is just $\\psi(0,\\vec x)$ (one slot), not $(\\phi, \\partial_t\\phi)$. The current $j^0 = \\psi^\\dagger\\psi$ depends only on $\\psi$ at the same instant, with no $\\partial_t\\psi$ that could flip sign.",
-            "It introduces $\\hbar^2$ into the equation, which makes $j^0$ positive on dimensional grounds.",
-            "It works only for massless particles; for massive Dirac particles $j^0$ is also indefinite."
+            "Because all frequencies are positive.",
+            "Because the integral of $\\rho$ is $1$.",
+            "Because $m\\gt0$.",
+            "Because it is a sum of squares of absolute values."
+          ],
+          "answer": 3,
+          "explain": "$\\rho=\\psi^\\dagger\\psi$. This also holds for waves with negative frequency."
+        },
+        {
+          "type": "numeric",
+          "q": "At one place $\\psi=(1,1)$ (one direction of space). What is the speed $\\frac{|j|}\\rho$ there?",
+          "answer": 1,
+          "tol": 0.000001,
+          "explain": "$\\rho=2$, and $j=\\psi^\\dagger\\alpha\\psi=1\\cdot1+1\\cdot1=2$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A wave has $k=5$ and $m=12$ and positive frequency. What is $\\frac j\\rho$? (Two decimals)",
+          "answer": 0.385,
+          "tol": 0.006,
+          "explain": "$\\frac k\\omega=\\frac5{13}\\approx0.385$.",
+          "hint": "It is the speed of a particle with this momentum."
+        },
+        {
+          "type": "mcq",
+          "q": "At one place $\\psi=(1,i)$ (one direction of space). What is the current $j$?",
+          "choices": [
+            "$2$",
+            "$0$",
+            "$2i$",
+            "$-2$"
           ],
           "answer": 1,
-          "hint": "Compare the structure of the Schrödinger equation ($i\\partial_t\\psi = H\\psi$, first-order, $|\\psi|^2 \\geq 0$) to the KG equation ($\\partial_t^2\\phi$, second-order, $j^0$ depends on $\\partial_t\\phi$). Which feature of the first-order structure makes $j^0$ positive?",
-          "explain": "Schrödinger and Dirac are first-order in $\\partial_t$, so $j^0$ is a quadratic form in $\\psi$ alone — guaranteed positive when the form is positive-definite, as $\\psi^\\dagger\\psi$ is. KG's $j^0 = i(\\phi^*\\partial_t\\phi - \\phi\\partial_t\\phi^*)$ involves $\\partial_t\\phi$, whose sign can flip on superpositions of positive- and negative-energy modes. The negative-energy branch is not removed — Dirac DOES have negative-energy solutions; the resolution there is the sea / antiparticles (next concept). Nor does it work only for massless particles: massive Dirac particles (electrons) have positive $j^0$."
+          "explain": "$j=\\overline{\\psi_1}\\psi_2+\\overline{\\psi_2}\\psi_1=i-i=0$.",
+          "hint": "Do not forget the conjugates in $\\psi^\\dagger$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which property of $\\alpha$ makes sure that nothing flows faster than light?",
+          "choices": [
+            "Its trace is $0$.",
+            "Its eigenvalues are $1$ and $-1$.",
+            "It anticommutes with $\\beta$.",
+            "It has two rows."
+          ],
+          "answer": 1,
+          "explain": "So $\\psi^\\dagger\\alpha\\psi$ lies between $-\\psi^\\dagger\\psi$ and $\\psi^\\dagger\\psi$.",
+          "hint": "Which property bounds $\\psi^\\dagger\\alpha\\psi$?"
         }
       ]
     },
@@ -203,48 +288,71 @@
       "title": "Negative-energy sea and the prediction of antimatter",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Plane-wave solutions of the Dirac equation $(i\\gamma^\\mu\\partial_\\mu - m)\\psi = 0$ have energies:",
-          "choices": [
-            "$E = +\\sqrt{p^2 + m^2}$ only (negative branch is removed by the first-order structure).",
-            "$E = \\pm\\sqrt{p^2 + m^2}$ — both branches are present, each 2-fold degenerate (spin $\\pm 1/2$).",
-            "$E = m$ only (the rest-frame energy is the unique solution).",
-            "$E$ depends on the choice of $\\gamma$-matrix representation; different reps give different spectra."
-          ],
-          "answer": 1,
-          "hint": "Substitute $\\psi = u(p)e^{-ip\\cdot x}$ into the Dirac equation and reduce to an algebraic eigenvalue problem on the 4-spinor $u(p)$. What is the algebraic structure of its mass-shell condition?",
-          "explain": "The Dirac equation has the same mass shell as KG (both square to give $E^2 = p^2 + m^2$), so the energy branches are the same. The 2-fold degeneracy on each branch is spin: at each momentum, two linearly independent positive-energy spinors (spin up and down) and two negative-energy ones. Keeping only $E = +\\sqrt{p^2+m^2}$ confuses 'first-order' with 'positive-energy only'; first-order in $\\partial_t$ means the Cauchy problem needs only $\\psi(0,\\vec x)$, but the spectrum still has both signs."
+          "type": "numeric",
+          "q": "A level with the momentum $2$ loses its electron. Which momentum does the positron have?",
+          "answer": -2,
+          "tol": 0.000001,
+          "explain": "The total momentum of the full sea is $0$. Without the electron it is $-2$."
         },
         {
           "type": "mcq",
-          "q": "Dirac's 1928 'hole theory' interpretation of the negative-energy solutions was:",
+          "q": "Why can an electron not fall into the sea?",
           "choices": [
-            "All negative-energy states are filled with electrons (the 'Dirac sea'); the Pauli exclusion principle keeps positive-energy electrons from cascading down. A hole in the sea behaves as a positive-energy particle of opposite charge — the positron.",
-            "Negative-energy states are tachyons traveling faster than light.",
-            "The negative-energy modes are unphysical and must be projected out by hand.",
-            "The 'sea' is a metaphor for vacuum fluctuations, equivalent to modern QFT with no extra physics."
+            "The energy there is too low.",
+            "The states there have the wrong charge.",
+            "Light cannot carry away so much energy.",
+            "All states there are full, and two electrons cannot be in the same state."
+          ],
+          "answer": 3,
+          "explain": "This is the rule of Pauli."
+        },
+        {
+          "type": "mcq",
+          "q": "Why is the hole not a proton?",
+          "choices": [
+            "It must have the same mass as the electron.",
+            "It has a negative charge.",
+            "Protons were not known in 1930.",
+            "It has no momentum."
           ],
           "answer": 0,
-          "hint": "Dirac was specifically a fermion theorist — the Pauli principle is essential to the picture. What stops electrons from falling into negative-energy states forever?",
-          "explain": "Dirac's sea: the vacuum is not empty but is a Pauli-filled sea of negative-energy electrons. The exclusion principle blocks any positive-energy electron from radiating its way down. Excite a sea-electron to a positive-energy state; the resulting hole carries the OPPOSITE quantum numbers (positive charge, etc.) and behaves as a new particle — the positron, predicted in 1928 and observed by Anderson in 1932. The picture works only for fermions. Modern QFT uses creation/annihilation operators directly without the sea, but the antiparticle prediction is a robust consequence."
+          "explain": "The energies of the hole are $\\sqrt{p^2+m^2}$ with the mass $m$ of the electron."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "The mass of the muon is $105.7$, in million electron volts. What is the smallest energy that makes a muon and its antiparticle at rest? (In the same unit)",
+          "answer": 211.4,
+          "tol": 0.05,
+          "explain": "$2m$.",
+          "hint": "Two particles are made."
         },
         {
-          "type": "ordering",
-          "q": "Order the historical/conceptual steps from negative-energy puzzle to confirmed antimatter.",
-          "items": [
-            "Anderson observes a positive electron in cosmic-ray cloud-chamber tracks (1932), confirming Dirac.",
-            "Dirac writes down $(i\\gamma^\\mu\\partial_\\mu - m)\\psi = 0$ and notes the negative-energy plane-wave solutions $E = -\\sqrt{p^2+m^2}$ (1928).",
-            "Modern QFT replaces the sea with field-theoretic creation/annihilation operators $b_p^\\dagger$ for antiparticles; the 'sea' becomes a heuristic, but the prediction of a positron stands.",
-            "Dirac proposes the 'hole theory': all negative-energy states are filled; a hole appears as a positive-energy particle of opposite charge."
+          "type": "mcq",
+          "q": "Why does the idea of a full sea not work for pions?",
+          "choices": [
+            "Pions have no mass.",
+            "Pions have no antiparticles.",
+            "Many pions can be in the same state, so their states never get full.",
+            "Pions have only positive frequencies."
           ],
-          "answer": [
-            1,
-            3,
-            0,
-            2
+          "answer": 2,
+          "explain": "The rule of Pauli holds for particles with the spin $\\frac12$, but not for particles without spin.",
+          "hint": "Which rule keeps the sea full?"
+        },
+        {
+          "type": "mcq",
+          "q": "An electron and a positron at rest meet and vanish. Why must at least two particles of light appear?",
+          "choices": [
+            "Because there were two particles before.",
+            "Because the charge must be conserved.",
+            "Because the momentum is $0$ before, and one particle of light always has a momentum.",
+            "Because light always comes in pairs."
           ],
-          "hint": "This is a four-step arc: a puzzle, a bold interpretation, an experimental vindication, and a modern reframing. The real challenge is which of these came in 1928 vs. 1932 vs. the 1940s/50s — date the items.",
-          "explain": "(1) The equation predates the interpretation. (2) Dirac's sea was the bridge from puzzle to prediction. (3) Anderson's experimental discovery confirmed the picture quickly. (4) QFT supersedes the sea with operator language but preserves the antiparticle prediction. The historical compression is striking: ~4 years from equation to discovery."
+          "answer": 2,
+          "explain": "Two particles of light can fly in opposite directions with the momenta $q$ and $-q$.",
+          "hint": "Compare the momentum before and after."
         }
       ]
     },
@@ -252,38 +360,71 @@
       "title": "Non-relativistic limit and Pauli equation",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Splitting the 4-spinor as $\\psi = (\\varphi, \\chi)^T$ in the standard representation and assuming $|\\chi| \\ll |\\varphi|$ at low momentum, the leading-order non-relativistic equation for $\\varphi$ is:",
-          "choices": [
-            "The Klein-Gordon equation $(\\Box + m^2)\\varphi = 0$.",
-            "The Pauli equation $i\\partial_t\\varphi = \\bigl(\\tfrac{p^2}{2m} + \\tfrac{e}{2m}\\vec\\sigma\\cdot\\vec B + V\\bigr)\\varphi$, including a spin-magnetic-moment term with gyromagnetic ratio $g = 2$ (sign convention: $\\vec\\pi = \\vec p - e\\vec A$, so for the physical electron $e<0$ the coefficient is negative and the term reads $-\\vec\\mu\\cdot\\vec B$).",
-            "The free Schrödinger equation $i\\partial_t\\varphi = -\\tfrac{\\nabla^2}{2m}\\varphi$ — no spin coupling.",
-            "A first-order equation in $\\varphi$ with no $p^2/(2m)$ term (which only appears at $O(1/m^2)$)."
-          ],
-          "answer": 1,
-          "hint": "The lower 2-spinor $\\chi$ is suppressed by $|\\vec p|/m$ in the rest frame. Solve the bottom-block equation for $\\chi$ in terms of $\\varphi$, substitute back, and minimally-couple to electromagnetism via $\\vec p \\to \\vec p - e\\vec A$. The $(\\vec\\sigma\\cdot\\vec\\pi)^2$ identity is the key.",
-          "explain": "In the standard representation, the bottom block of the Dirac equation gives $\\chi \\approx \\tfrac{1}{2m}\\vec\\sigma\\cdot\\vec\\pi\\,\\varphi$ where $\\vec\\pi = \\vec p - e\\vec A$. Substituting back into the top block: $i\\partial_t\\varphi = \\bigl(\\tfrac{(\\vec\\sigma\\cdot\\vec\\pi)^2}{2m} + e\\Phi\\bigr)\\varphi$. The Pauli identity $(\\vec\\sigma\\cdot\\vec\\pi)^2 = \\vec\\pi^2 + e\\vec\\sigma\\cdot\\vec B$ (using $\\vec\\pi\\times\\vec\\pi = -ie\\vec B$) produces both the kinetic term AND the spin-magnetic coupling automatically — Dirac's structure forces $g = 2$ exactly. The free Schrödinger equation misses the spin coupling. The first-order answer confuses the 'first-order' character of the Dirac equation with the order of the resulting Schrödinger equation (which IS second-order in $\\nabla$)."
+          "type": "numeric",
+          "q": "Which value of $g$ does the equation of Dirac give?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "The term $-\\frac e{2m}\\sigma\\cdot B$ is $-g\\frac e{2m}S\\cdot B$ with $S=\\frac12\\sigma$."
         },
+        {
+          "type": "mcq",
+          "q": "What is small if the electron is slow?",
+          "choices": [
+            "The pair $\\chi$",
+            "The energy $m$",
+            "The spin",
+            "The pair $\\varphi$"
+          ],
+          "answer": 0,
+          "explain": "$\\chi\\approx\\frac{\\sigma\\cdot\\pi}{2m}\\varphi$ is smaller than $\\varphi$ by about the factor $\\frac{|p|}{2m}$."
+        },
+        {
+          "type": "mcq",
+          "q": "Without a magnetic field, what is $(\\sigma\\cdot p)^2$?",
+          "choices": [
+            "$2p^2$",
+            "$0$",
+            "$\\sigma\\cdot p$",
+            "$p^2$"
+          ],
+          "answer": 3,
+          "explain": "The components of $p$ commute, so the mixed terms cancel. The squares of $X,Y,Z$ are $1$."
+        }
+      ],
+      "hard": [
         {
           "type": "numeric",
-          "q": "The classical magnetic moment of a charged spinning sphere predicts gyromagnetic ratio $g = 1$. The Dirac equation predicts $g = 2$ exactly (at tree level). What is the 'anomalous' part $a_e = (g - 2)/2$ (the leading-order Schwinger 1948 result), to four decimal places, in terms of the fine-structure constant $\\alpha \\approx 1/137.036$?",
-          "answer": 0.0012,
-          "tol": 0.0001,
-          "hint": "Schwinger computed the one-loop QED correction $a_e = \\alpha/(2\\pi)$. Plug in $\\alpha = 1/137.036$.",
-          "explain": "$a_e = \\alpha/(2\\pi) = 1/(137.036 \\times 2\\pi) \\approx 1/861.0 \\approx 0.001161$. Modern measurements give $a_e \\approx 0.00115965218$ — agreement to one part in $10^{12}$, the most precise quantitative confirmation in physics. Dirac gets $g = 2$ at tree level; QED loops add $\\alpha/(2\\pi) + O(\\alpha^2)$ corrections. The Pauli equation already encodes $g = 2$ as a kinematic consequence of the Dirac structure, before any quantization."
+          "q": "A charge has $\\frac{eB}m=1$ and $g=2$. What is the third lowest energy for the spin “down”?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "The energies are $n+\\frac12+\\frac12=n+1$, so $1,2,3,\\dots$",
+          "hint": "The spin “down” adds $\\frac g4$."
         },
         {
-          "type": "spot-the-error",
-          "q": "Find the error: \"In the non-relativistic limit, the Dirac 4-spinor $\\psi = (\\varphi, \\chi)^T$ has $\\chi = 0$ identically, since the upper and lower components decouple at low momentum. The Pauli equation is therefore the equation for $\\varphi$ alone with no contribution from $\\chi$.\"",
-          "steps": [
-            "Split the 4-spinor as $\\psi = (\\varphi, \\chi)^T$ in the standard representation.",
-            "Note that at low momentum $|\\chi|/|\\varphi| \\sim |\\vec p|/m \\ll 1$.",
-            "Conclude $\\chi = 0$ identically.",
-            "Derive the Pauli equation for $\\varphi$ with no contribution from $\\chi$."
+          "type": "mcq",
+          "q": "Why is no energy negative for $g=2$?",
+          "choices": [
+            "Because the field is positive.",
+            "Because the operator is a square, $\\frac{(\\sigma\\cdot\\pi)^2}{2m}$.",
+            "Because the spin is always “down”.",
+            "Because the charge moves on circles."
           ],
-          "answer": 2,
-          "hint": "$|\\chi|/|\\varphi| \\sim |\\vec p|/m$ is small, but how small is the leading $\\chi$ in absolute terms when you act on it with $\\vec\\sigma\\cdot\\vec\\pi$? An order-of-magnitude check on the bottom-block equation will show whether $\\chi$ is exactly zero or just suppressed.",
-          "explain": "Step 3 is the error. $\\chi$ is suppressed but NOT zero — to leading order $\\chi \\approx (\\vec\\sigma\\cdot\\vec\\pi/2m)\\varphi$, which is small but contributes the spin-magnetic moment when substituted back. If one set $\\chi = 0$ identically, the Pauli term $+(e/2m)\\vec\\sigma\\cdot\\vec B\\,\\varphi$ would never appear, $g = 0$, and the splitting of the hydrogen $2P_{1/2}/2P_{3/2}$ levels (the spin-orbit coupling, which lives at the next order in $1/m$) would be missing. The correct procedure is the systematic Foldy-Wouthuysen expansion in powers of $1/m$, keeping $\\chi$ at each order."
+          "answer": 1,
+          "explain": "For a state $\\varphi$ the mean energy is $\\frac1{2m}\\|\\sigma\\cdot\\pi\\,\\varphi\\|^2\\ge0$.",
+          "hint": "Look at the operator before we multiplied it out."
+        },
+        {
+          "type": "mcq",
+          "q": "Without the terms with $XY$ and $YX$ there would be no magnet. Why do they not cancel in a magnetic field?",
+          "choices": [
+            "Because $X$ and $Y$ commute.",
+            "Because $\\pi_1$ and $\\pi_2$ do not commute.",
+            "Because $e$ is negative.",
+            "Because $B$ is large."
+          ],
+          "answer": 1,
+          "explain": "$XY=-YX$ gives $iZ(\\pi_1\\pi_2-\\pi_2\\pi_1)$, and this is $-eZB_3$.",
+          "hint": "What is $\\pi_1\\pi_2-\\pi_2\\pi_1$?"
         }
       ]
     }

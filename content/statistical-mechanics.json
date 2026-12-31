@@ -1,64 +1,41 @@
 {
   "topic": "statistical-mechanics",
   "title": "Statistical mechanics",
-  "hero": "<section class=\"hero\">\n  <h1>Statistical mechanics</h1>\n  <p class=\"sub\">From a Hamiltonian to a probability measure on <a href=\"./hamiltonians-classical-mechanics.html#phase-space\" data-auto-inline-link=\"1\" data-concept-id=\"hcm-phase-space\" data-blurb=\"The state of a system is its position $q$ together with its momentum $p=\\frac{\\partial L}{\\partial v}$. All states form the phase space $T^*Q$, which carries the symplectic form $\\omega=\\sum dq_i\\wedge dp_i$.\">phase space</a>: microstates, the Boltzmann distribution, and the partition function. Entropy as the variational principle that picks out canonical equilibrium; the Ising model and the renormalization group as the route from microscopic spins to universal critical exponents; large deviations as the modern probabilistic skeleton of equilibrium thermodynamics.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Statistical mechanics</h1>\n  <p class=\"sub\">A cup of tea has too many molecules to follow. But we can count in how many ways they can share their energy. On this page we find out how temperature comes from counting, why a magnet loses its force at one exact temperature, and how rare it is that a large body leaves its usual state.</p>\n</section>",
   "sections": [
     {
       "id": "microstates-ensembles",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"microstates-ensembles\">\n<h2>1. Microstates and ensembles</h2>\n\n<p>A classical mechanical system with $N$ particles in three dimensions has phase space $\\Gamma = \\mathbb{R}^{6N}$ — three position and three momentum coordinates per particle. A <strong>microstate</strong> is a single point $(q, p)\\in\\Gamma$. The Hamiltonian $H(q, p)$ generates the deterministic flow</p>\n\n$$\\dot q_i = \\frac{\\partial H}{\\partial p_i}, \\qquad \\dot p_i = -\\frac{\\partial H}{\\partial q_i}.$$\n\n<p>For one mole of gas $N \\approx 6\\times 10^{23}$, so $\\Gamma$ has $\\sim 10^{24}$ dimensions. Direct integration of the trajectory is hopeless — and unnecessary, because the macroscopic observables we measure (pressure, temperature, density) are averages over enormous numbers of microstates. Statistical mechanics replaces the deterministic trajectory by a <strong>probability measure</strong> on $\\Gamma$, called an <em>ensemble</em>.</p>\n\n<div class=\"note\"><strong>Liouville's theorem.</strong> The Hamiltonian flow on $\\Gamma$ preserves the symplectic volume $d\\Gamma = \\prod_i dq_i\\,dp_i$. Equivalently, the velocity field $V = (\\partial H/\\partial p, -\\partial H/\\partial q)$ is divergence-free:\n$$\\nabla\\cdot V \\;=\\; \\sum_i\\!\\left(\\frac{\\partial^2 H}{\\partial q_i\\partial p_i} - \\frac{\\partial^2 H}{\\partial p_i\\partial q_i}\\right) \\;=\\; 0.$$\nA probability density $\\rho(q, p, t)$ carried by the flow satisfies the <em>Liouville equation</em> $\\partial_t\\rho + \\{\\rho, H\\} = 0$; in particular, any density $\\rho = \\rho(H)$ that depends only on conserved quantities is stationary.</div>\n\n<p>The simplest stationary density is the one supported on a single energy shell — the <strong>microcanonical ensemble</strong>. Fix energy $E$ (and possibly other conserved quantities like total momentum) and put the uniform Liouville measure on a thin shell $\\{E \\le H(q,p) \\le E + \\Delta E\\}$:</p>\n\n$$\\rho_{\\mathrm{mc}}(q, p) \\;=\\; \\frac{\\mathbf{1}\\{E \\le H \\le E + \\Delta E\\}}{\\Omega(E)\\,\\Delta E}, \\qquad \\Omega(E) = \\int_\\Gamma \\delta(H(q, p) - E)\\, d\\Gamma.$$\n\n<p>Boltzmann's <strong>tombstone formula</strong> defines entropy from this microstate count:</p>\n\n$$S(E) \\;=\\; k_B \\log\\Omega(E),$$\n\n<p>and inverse temperature emerges as the conjugate variable</p>\n\n$$\\frac{1}{T} \\;=\\; \\frac{\\partial S}{\\partial E}.$$\n\n<p>This is a <em>derivation</em>, not a postulate: temperature is the rate at which microstate count grows with energy, and two systems brought into thermal contact equilibrate at common $\\partial S/\\partial E$ because the joint $\\Omega_1(E_1)\\Omega_2(E - E_1)$ is dominated by the saddle point that equates the two slopes.</p>\n\n<div class=\"note\"><strong>Ergodic hypothesis.</strong> The microcanonical ensemble is the right ensemble at fixed $E$ if the dynamics is <em>ergodic</em>: time averages along a typical trajectory converge to ensemble averages over the energy shell,\n$$\\lim_{T\\to\\infty}\\frac{1}{T}\\int_0^T f(\\Phi_t(q_0, p_0))\\,dt \\;=\\; \\int_{\\{H=E\\}} f\\, d\\rho_{\\mathrm{mc}} \\quad \\text{for $\\rho_{\\mathrm{mc}}$-a.e. $(q_0, p_0)$}.$$\nErgodicity is delicate (KAM theory shows that integrable Hamiltonians are <em>not</em> ergodic — invariant tori block phase-space mixing), but the laboratory observation that macroscopic systems do reach thermal equilibrium suggests it is generically a good approximation, and the maximum-entropy derivation in §3 sidesteps this issue entirely.</div>\n\n"
+          "html": "<section id=\"microstates-ensembles\">\n<h2>1. Counting the ways</h2>\n<p>A cup of tea has about $10^{25}$ molecules. Nobody can follow them all. Still we can say with certainty that the tea gets cold and does not get hotter by itself. How can we know this, if we know nothing about the single molecules?</p>\n<p>We begin with a small model. A body has $n$ places, and it has $q$ equal units of energy. Each place can hold any number of units. A complete description, which place has how many units, is called a <strong>microstate</strong>. The number of microstates is $\\binom{n+q-1}q$. (Write the units as $q$ stars and put $n-1$ bars between them.)</p>\n<p>Now two bodies A and B touch each other, and units can go from one to the other. Together they have as many units as places. We assume that all microstates of both together have the same chance. Which share of the energy will A have? The curve in the figure shows the number of ways for each share, divided by the largest number.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "ensemble-planes",
           "params": {
-            "widgetId": "w-phase",
-            "title": "Phase portrait of a harmonic oscillator",
-            "hint": "slide energy — the shell is an ellipse",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "phase-E",
-                "label": "energy $E$:",
-                "min": 0.1,
-                "max": 3,
-                "value": "1.0",
-                "format": "separate",
-                "step": 0.05
-              },
-              {
-                "type": "span",
-                "id": "phase-Eval",
-                "text": "1.00"
-              }
-            ],
-            "svg": {
-              "id": "phase-svg",
-              "viewBox": "-180 -130 360 260",
-              "width": "100%",
-              "height": 260,
-              "title": "Phase-space ellipses of constant energy for a harmonic oscillator"
-            },
-            "readout": {
-              "id": "phase-out"
-            },
-            "bodyScript": "<script>\n/* =============================== SECTION 1 widget =============================== */\n(function(){\n  const svg = document.getElementById('phase-svg');\n  const out = document.getElementById('phase-out');\n  const slider = document.getElementById('phase-E');\n  const lbl = document.getElementById('phase-Eval');\n  const omega = 1.0;\n  const PX = 50;   // px per unit: the E = 3 shell (radius √6) then stays inside the 260-high frame\n  function render(){\n    const E = parseFloat(slider.value);\n    lbl.textContent = E.toFixed(2);\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    // axes\n    svg.appendChild(SVG('line',{x1:-160,y1:0,x2:160,y2:0,stroke:'var(--mute)','stroke-width':0.8,'stroke-dasharray':'3 3'}));\n    svg.appendChild(SVG('line',{x1:0,y1:-110,x2:0,y2:110,stroke:'var(--mute)','stroke-width':0.8,'stroke-dasharray':'3 3'}));\n    const xl = SVG('text',{x:155,y:-6,'font-size':11,fill:'var(--mute)'}); xl.textContent='q'; svg.appendChild(xl);\n    const yl = SVG('text',{x:6,y:-100,'font-size':11,fill:'var(--mute)'}); yl.textContent='p'; svg.appendChild(yl);\n    // draw a few faint shells (constant energy contours)\n    for(let k=1; k<=5; k++){\n      const Ek = k*0.5;\n      const a = PX*Math.sqrt(2*Ek/omega/omega);\n      const b = PX*Math.sqrt(2*Ek);\n      svg.appendChild(SVG('ellipse',{cx:0,cy:0,rx:a,ry:b,\n        fill:'none',stroke:'var(--line)','stroke-width':0.7}));\n    }\n    // active shell (energy E) highlighted\n    const a0 = PX*Math.sqrt(2*E/omega/omega);\n    const b0 = PX*Math.sqrt(2*E);\n    svg.appendChild(SVG('ellipse',{cx:0,cy:0,rx:a0,ry:b0,\n      fill:'color-mix(in srgb, var(--yellow) 10%, transparent)',stroke:'var(--yellow)','stroke-width':2.2}));\n    // 12 evenly spaced points on the active shell — uniform in the angle parameter\n    // (the actual Liouville-uniform measure for the harmonic oscillator).\n    for(let i=0; i<12; i++){\n      const t = i/12 * 2*Math.PI;\n      const q = a0*Math.cos(t), p = b0*Math.sin(t);\n      svg.appendChild(SVG('circle',{cx:q,cy:-p,r:3,fill:'var(--cyan)'}));\n    }\n    // tiny arrow indicating the flow direction\n    ensureArrow(svg, 'arr-phase', 'var(--pink)');\n    const t1 = Math.PI/4, dt = 0.06;\n    const q1 = a0*Math.cos(t1), p1 = b0*Math.sin(t1);\n    const q2 = a0*Math.cos(t1+dt), p2 = b0*Math.sin(t1+dt);\n    svg.appendChild(SVG('line',{x1:q1,y1:-p1,x2:q2,y2:-p2,\n      stroke:'var(--pink)','stroke-width':2,'marker-end':'url(#arr-phase)'}));\n    const Omega = 2*Math.PI*Math.sqrt(2*E/omega/omega)*Math.sqrt(2*E)*0.5;\n    out.textContent =\n      `H = ½ p² + ½ ω²q²,  ω = ${omega.toFixed(2)},  E = ${E.toFixed(2)}\\n` +\n      `shell: ellipse with semi-axes a = √(2E)/ω = ${(Math.sqrt(2*E)/omega).toFixed(3)}, b = √(2E) = ${Math.sqrt(2*E).toFixed(3)}\\n` +\n      `enclosed area = πab = 2πE/ω = ${(2*Math.PI*E/omega).toFixed(3)}\\n` +\n      `Ω(E) = (2π/ω) — energy-shell volume per unit dE; for the harmonic oscillator it is constant in E.\\n` +\n      `Liouville: the flow rotates (q, p) at angular speed ω, preserving the ellipse.`;\n  }\n  slider.addEventListener('input', render);\n  render();\n})();\n</script>",
-            "wrapperHasId": true
+            "widgetId": "w-sm-share",
+            "title": "Two bodies share their energy",
+            "hint": "choose the size and the share of A",
+            "figure": "share",
+            "controls": "<div class=\"row\" id=\"sh-s\" role=\"group\" aria-label=\"The size\"><span class=\"small\">places together:</span><button type=\"button\" data-v=\"1\">$20$</button><button type=\"button\" data-v=\"10\">$200$</button><button type=\"button\" data-v=\"100\">$2000$</button></div><div class=\"row\"><label for=\"sh-q\">share of A</label><input id=\"sh-q\" type=\"range\" min=\"0\" max=\"20\" step=\"1\" value=\"14\" aria-label=\"The share of A, in steps of 5 percent\"><span id=\"sh-q-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n<p class=\"small\">For $H = \\tfrac{1}{2}p^2 + \\tfrac{1}{2}\\omega^2 q^2$, energy shells are ellipses; the flow rotates points around the origin at angular frequency $\\omega$, preserving area (Liouville). The microcanonical ensemble at energy $E$ is the uniform measure on the shell — a 1D circle in this 2D phase space. Density $\\Omega(E)$ grows linearly with $E$ here; for $N$ oscillators it grows as $E^{N-1}/(N-1)!$, giving $S(E) = N k_B(\\log(E/N\\hbar\\omega) + 1)$ in the thermodynamic limit.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./hamiltonians-classical-mechanics.html#hamilton-eq\">Hamilton's equations</a></li>\n    <li><a href=\"./probability-theory.html#rv\">Random variables</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>The hill for $2000$ places is already very narrow. Its width goes down like $\\frac1{\\sqrt n}$. For a real body, all shares that we can tell apart from the best one have practically no chance. So the energy goes to the best share and stays there. No law says that the tea <em>must not</em> get hotter. There are only very few ways for it.</p>\n<h3>Entropy and temperature</h3>\n<p>At the best share a unit that goes over brings A as much as it costs B. The numbers of ways are multiplied, so we take their logarithms.</p>\n<div class=\"ok\"><strong>Definition</strong> (Boltzmann)<strong>.</strong> Let $\\Omega(E)$ be the number of microstates with the energy $E$. The <strong>entropy</strong> of the body is $S(E)=\\ln\\Omega(E)$, and its <strong>temperature</strong> $T$ is given by\n<p style=\"text-align:center\">$\\displaystyle \\frac1T=\\frac{dS}{dE}.$</p></div>\n<p>So $\\frac1T$ says how much the entropy grows with one more unit of energy. Two bodies that touch have the largest number of ways $\\Omega_A\\Omega_B$ when $\\frac{dS_A}{dE}=\\frac{dS_B}{dE}$. That is, when their temperatures are equal. Before that, energy goes from the body with the larger $T$ to the other one, because there it brings more. We measure the temperature in units of energy. In the usual units $S=k\\ln\\Omega$ with Boltzmann's constant $k=1.38\\cdot10^{-23}$ joules per kelvin.</p>\n<h3>Why should all microstates have the same chance?</h3>\n<p>For a gas a microstate is a point in the space of all positions and momenta, and the ways are measured by a volume. By the <a href=\"./hamiltonians-classical-mechanics.html#hamilton-eq\">theorem of Liouville</a> the motion does not change this volume. So if the points are spread evenly over all states with an energy between $E$ and $E+\\delta$, they stay spread evenly. This distribution is called the <strong>microcanonical ensemble</strong>. That one single motion comes near all states of its energy, for the right part of the time, is called the ergodic hypothesis. It has been proved only for a few systems, and for some it is false. The <a href=\"./hamiltonians-classical-mechanics.html#integrable\">motions on tori</a> are an example. For us the equal chances are an assumption, and it agrees with the experiments.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./statistical-mechanics.html#boltzmann-canonical\">Statistical mechanics</a> · Boltzmann distribution and the canonical ensemble</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -67,15 +44,27 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-phase"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n<!-- =============================================================== -->\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./hamiltonians-classical-mechanics.html#hamilton-eq\">Hamilton's equations</a></li>\n    <li><a href=\"./probability-theory.html#rv\">Random variables</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./statistical-mechanics.html#boltzmann-canonical\">Statistical mechanics</a> · The distribution of Boltzmann</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -84,49 +73,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"boltzmann-canonical\">\n<h2>2. Boltzmann distribution and the canonical ensemble</h2>\n\n<p>The microcanonical ensemble fixes the total energy of an isolated system. In the laboratory we more often hold the <em>temperature</em> fixed by coupling the system to a much larger heat bath. The corresponding ensemble is the <strong>canonical ensemble</strong>, and its derivation is one of the cleanest arguments in physics.</p>\n\n<p>Take a system $S$ with Hamiltonian $H_S$ in contact with a bath $B$ with Hamiltonian $H_B$, the combined system isolated and at total energy $E_{\\mathrm{tot}}$. Assume the coupling is weak so the joint Hamiltonian decomposes as $H_S + H_B$. The probability that $S$ is in microstate $i$ with energy $E_i$ is proportional to the number of bath microstates compatible with that condition:</p>\n\n$$P_i \\;\\propto\\; \\Omega_B(E_{\\mathrm{tot}} - E_i) \\;=\\; \\exp\\!\\bigl(S_B(E_{\\mathrm{tot}} - E_i)/k_B\\bigr).$$\n\n<p>For a large bath, $E_i \\ll E_{\\mathrm{tot}}$ and we can Taylor-expand:</p>\n\n$$S_B(E_{\\mathrm{tot}} - E_i) \\;\\approx\\; S_B(E_{\\mathrm{tot}}) - E_i\\,\\frac{\\partial S_B}{\\partial E}\\bigg|_{E_{\\mathrm{tot}}} \\;=\\; S_B(E_{\\mathrm{tot}}) - E_i/T.$$\n\n<p>Higher-order corrections are suppressed by powers of $1/N_{\\mathrm{bath}}$, so they vanish exactly in the thermodynamic limit. Substituting and absorbing the bath-only term into the normalization:</p>\n\n<div class=\"note\"><strong>Boltzmann distribution.</strong> A system in contact with a heat bath at temperature $T = 1/(k_B\\beta)$ is described by the canonical density operator\n$$\\rho \\;=\\; \\frac{e^{-\\beta H}}{Z(\\beta)}, \\qquad Z(\\beta) = \\tr\\,e^{-\\beta H},$$\nwhere the partition function $Z$ is the normalization. For a discrete spectrum, $p_i = e^{-\\beta E_i}/Z$.</div>\n\n<p>The <strong>partition function</strong> $Z(\\beta)$ is the central object — its logarithm is a generating function for thermodynamic averages. Direct differentiation gives:</p>\n\n<table class=\"plain\">\n<thead><tr><th>quantity</th><th>formula</th></tr></thead>\n<tbody>\n<tr><td>mean energy</td><td>$\\langle E\\rangle = -\\partial_\\beta\\log Z$</td></tr>\n<tr><td>energy variance</td><td>$\\mathrm{Var}(E) = \\partial_\\beta^2\\log Z$</td></tr>\n<tr><td>Helmholtz free energy</td><td>$F = -k_B T\\log Z$</td></tr>\n<tr><td>entropy</td><td>$S = -\\partial F/\\partial T$</td></tr>\n<tr><td>heat capacity</td><td>$C_V = k_B\\beta^2\\,\\mathrm{Var}(E)$</td></tr>\n</tbody>\n</table>\n\n<p>The last identity is the first <strong>fluctuation-response</strong> relation we meet: the heat capacity, an apparently dynamical quantity (how much energy you need to add to raise temperature by a degree), equals an equilibrium fluctuation (the variance of energy). All linear-response coefficients have this structure (§7).</p>\n\n<div class=\"note\"><strong>Worked example: two-level system.</strong> A spin in a magnetic field has energies $E_\\pm = \\pm\\Delta/2$. Then $Z = e^{\\beta\\Delta/2} + e^{-\\beta\\Delta/2} = 2\\cosh(\\beta\\Delta/2)$, $\\langle E\\rangle = -\\tfrac{\\Delta}{2}\\tanh(\\beta\\Delta/2)$, $C_V = k_B(\\beta\\Delta/2)^2\\mathrm{sech}^2(\\beta\\Delta/2)$ — the <em>Schottky anomaly</em>: a peak in $C_V$ at $k_BT \\approx \\Delta/2.4$, with $C_V\\to 0$ in both the low-$T$ (gap freezes out fluctuations) and high-$T$ (level populations both saturate at $1/2$) limits.</div>\n\n"
+          "html": "<section id=\"boltzmann-canonical\">\n<h2>2. A small system in a warm room</h2>\n<p>A single atom in a warm room can take energy from the air and give it back. Suppose the atom has one state with the energy $0$ and $g$ states with the energy $1$. How often do we find it above? Guess first: what happens at a low temperature, and what at a high temperature?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "ensemble-planes",
           "params": {
-            "widgetId": "w-boltz",
-            "title": "Boltzmann distribution on a 4-level system",
-            "hint": "slide $\\beta$ — populations redistribute",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "boltz-beta",
-                "label": "$\\beta$ ($1/k_BT$):",
-                "min": 0.05,
-                "max": 3,
-                "value": "1.0",
-                "format": "separate",
-                "step": 0.05
-              },
-              {
-                "type": "span",
-                "id": "boltz-bval",
-                "text": "1.00"
-              }
-            ],
-            "svg": {
-              "id": "boltz-svg",
-              "viewBox": "0 0 360 220",
-              "width": "100%",
-              "height": 220,
-              "title": "Bar chart of Boltzmann probabilities at varying temperature"
-            },
-            "readout": {
-              "id": "boltz-out"
-            },
-            "bodyScript": "<script>\n(function(){\n  const svg = document.getElementById('boltz-svg');\n  const out = document.getElementById('boltz-out');\n  const slider = document.getElementById('boltz-beta');\n  const lbl = document.getElementById('boltz-bval');\n  const E = [0, 1, 2, 3];\n  function render(){\n    const beta = parseFloat(slider.value);\n    lbl.textContent = beta.toFixed(2);\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const __vb = (svg.getAttribute(\"viewBox\") || \"0 0 100 100\").split(/\\s+/);\n    const w = parseFloat(__vb[2]) || 100, h = parseFloat(__vb[3]) || 100;\n    const padL = 50, padR = 20, padT = 20, padB = 40;\n    const W = w - padL - padR, H = h - padT - padB;\n    const N = E.length;\n    const bw = W/(N+1);\n    // axes\n    svg.appendChild(SVG('line',{x1:padL,y1:padT+H,x2:padL+W,y2:padT+H,stroke:'var(--mute)','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:padL,y1:padT,x2:padL,y2:padT+H,stroke:'var(--mute)','stroke-width':1}));\n    // axis labels\n    const xl = SVG('text',{x:padL+W/2,y:padT+H+30,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n    xl.textContent = 'energy level Eᵢ'; svg.appendChild(xl);\n    const yl = SVG('text',{x:padL-30,y:padT-6,'font-size':11,fill:'var(--mute)'});\n    yl.textContent = 'pᵢ'; svg.appendChild(yl);\n    // probabilities\n    const w_i = E.map(e=>Math.exp(-beta*e));\n    const Z = w_i.reduce((a,b)=>a+b, 0);\n    const p = w_i.map(x=>x/Z);\n    const meanE = E.reduce((a,e,i)=>a+e*p[i],0);\n    const varE = E.reduce((a,e,i)=>a+(e-meanE)*(e-meanE)*p[i],0);\n    // bars\n    const colors = ['var(--cyan)','var(--blue)','var(--violet)','var(--pink)'];\n    for(let i=0;i<N;i++){\n      const x = padL + (i+0.5)*bw;\n      const bh = p[i]*H;\n      svg.appendChild(SVG('rect',{x:x, y:padT+H-bh, width:bw*0.7, height:bh,\n        fill:colors[i], stroke:'var(--ink)','stroke-width':0.7}));\n      const t = SVG('text',{x:x+bw*0.35,y:padT+H+18,'text-anchor':'middle','font-size':11,fill:'var(--ink)'});\n      t.textContent = 'E='+E[i]; svg.appendChild(t);\n      const pl = SVG('text',{x:x+bw*0.35,y:padT+H-bh-4,'text-anchor':'middle','font-size':10,fill:colors[i]});\n      pl.textContent = p[i].toFixed(3); svg.appendChild(pl);\n    }\n    // y-tick at p=0.5\n    svg.appendChild(SVG('line',{x1:padL-3,y1:padT+H/2,x2:padL,y2:padT+H/2,stroke:'var(--mute)','stroke-width':1}));\n    const ytk = SVG('text',{x:padL-6,y:padT+H/2+3,'text-anchor':'end','font-size':10,fill:'var(--mute)'});\n    ytk.textContent='0.5'; svg.appendChild(ytk);\n    // readout\n    out.textContent =\n      `β = ${beta.toFixed(2)}     T = 1/(k_B·β) ∝ ${(1/beta).toFixed(2)}\\n` +\n      `Z(β) = Σ e^{-β Eᵢ} = ${Z.toFixed(3)}\\n` +\n      `pᵢ = (${p.map(x=>x.toFixed(3)).join(', ')})\\n` +\n      `⟨E⟩ = ${meanE.toFixed(3)},  Var(E) = ${varE.toFixed(3)},  C_V/k_B = β²·Var(E) = ${(beta*beta*varE).toFixed(3)}\\n` +\n      `F = -log(Z)/β = ${(-Math.log(Z)/beta).toFixed(3)}`;\n  }\n  slider.addEventListener('input', render);\n  render();\n})();\n</script>",
-            "wrapperHasId": true
+            "widgetId": "w-sm-levels",
+            "title": "One state below, several above",
+            "hint": "choose the number of upper states and the temperature",
+            "figure": "levels",
+            "controls": "<div class=\"row\" id=\"lv-g\" role=\"group\" aria-label=\"The number of upper states\"><span class=\"small\">upper states:</span><button type=\"button\" data-v=\"1\">$1$</button><button type=\"button\" data-v=\"4\">$4$</button><button type=\"button\" data-v=\"8\">$8$</button></div><div class=\"row\"><label for=\"lv-t\">$T$</label><input id=\"lv-t\" type=\"range\" min=\"1\" max=\"30\" step=\"1\" value=\"5\" aria-label=\"The temperature, in tenths\"><span id=\"lv-t-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n<p class=\"small\">The four levels have energies $E = (0, 1, 2, 3)$ in arbitrary units. At $\\beta\\to 0$ (high $T$) all populations equalize; at $\\beta\\to\\infty$ (low $T$) the system collapses into the ground state. The crossover $\\beta\\sim 1/\\Delta E$ is where energy gaps first matter — the Schottky regime.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>The distribution of Boltzmann.</strong> A small system is in contact with a very large body of the temperature $T$. Then the chance of a state with the energy $E_i$ is\n<p style=\"text-align:center\">$\\displaystyle p_i=\\frac{e^{-E_i/T}}Z,\\qquad Z=\\sum_ie^{-E_i/T}.$</p>\nThis is also called the <strong>canonical ensemble</strong>. The number $Z$ is the <strong>partition function</strong>.</div>\n<p><strong>Why.</strong> Let the whole energy be $E$. If the small system is in the state $i$, the large body has the energy $E-E_i$, and there are $\\Omega(E-E_i)$ ways for this. All ways have the same chance, so $p_i$ is proportional to\n<p style=\"text-align:center\">$\\displaystyle \\Omega(E-E_i)=e^{S(E-E_i)}\\approx e^{S(E)-E_i/T}.$</p>\nHere $\\frac1T$ is the slope of $S$. The larger the body, the less its temperature changes when it gives away $E_i$, and in the limit the formula is exact. The factor $e^{S(E)}$ is the same for all $i$. $\\square$</p>\n<p>In the figure the sum over the upper states gives $p=\\frac{g\\,e^{-1/T}}{1+g\\,e^{-1/T}}$. A single state above is always less likely than the state below. But $g$ states together can win.</p>\n<p>The partition function knows all means. We write $\\beta=\\frac1T$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> For a finite number of states,\n<p style=\"text-align:center\">$\\displaystyle \\langle E\\rangle=-\\frac{d}{d\\beta}\\ln Z,\\qquad\\langle E^2\\rangle-\\langle E\\rangle^2=\\frac{d^2}{d\\beta^2}\\ln Z=T^2\\,\\frac{d\\langle E\\rangle}{dT}.$</p></div>\n<p><strong>Proof.</strong> The derivative of $Z=\\sum e^{-\\beta E_i}$ is $-\\sum E_ie^{-\\beta E_i}$. Dividing by $-Z$ gives $\\langle E\\rangle$. In the same way $\\frac{Z''}Z=\\langle E^2\\rangle$, and $(\\ln Z)''=\\frac{Z''}Z-\\bigl(\\frac{Z'}Z\\bigr)^2$. For the last step, $\\frac{d}{d\\beta}=-T^2\\frac{d}{dT}$. $\\square$</p>\n<p>The left side of the second formula says how much the energy goes up and down by itself. The right side contains the <strong>heat capacity</strong> $\\frac{d\\langle E\\rangle}{dT}$, the energy that we need to make the system warmer by one degree. So a system that takes up much heat is one whose energy varies much. We will see this pattern again in section 7.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -135,19 +109,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./statistical-mechanics.html#entropy-gibbs\">Statistical mechanics</a> · Entropy and the Gibbs distribution</div>\n    <div><a href=\"./statistical-mechanics.html#grand-canonical\">Statistical mechanics</a> · Grand canonical ensemble and chemical potential</div>\n    <div><a href=\"./statistical-mechanics.html#large-deviations-equilibrium\">Statistical mechanics</a> · Large deviations and equilibrium fluctuations</div>\n    <div><a href=\"./statistical-mechanics.html#ising-phase-transitions\">Statistical mechanics</a> · The Ising model and phase transitions</div>\n    <div><a href=\"./stochastic-pdes.html#equilibrium\">Stochastic PDEs</a> · Equilibrium of a stochastic PDE</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-boltz"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./statistical-mechanics.html#grand-canonical\">Statistical mechanics</a> · Changing numbers of particles</div>\n    <div><a href=\"./statistical-mechanics.html#large-deviations-equilibrium\">Statistical mechanics</a> · Large deviations and noise</div>\n    <div><a href=\"./statistical-mechanics.html#entropy-gibbs\">Statistical mechanics</a> · Largest entropy and free energy</div>\n    <div><a href=\"./statistical-mechanics.html#ising-phase-transitions\">Statistical mechanics</a> · The Ising model</div>\n    <div><a href=\"./stochastic-pdes.html#equilibrium\">Stochastic PDEs</a> · Equilibrium of a stochastic PDE</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n<!-- =============================================================== -->\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -156,83 +130,33 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"entropy-gibbs\">\n<h2>3. Entropy and the Gibbs distribution</h2>\n\n<p>The Boltzmann distribution can also be derived without ever mentioning a heat bath. It is the unique distribution that <em>maximizes entropy</em> at fixed mean energy — a variational characterization that makes statistical mechanics a special case of information theory.</p>\n\n<div class=\"note\"><strong>Gibbs entropy.</strong> For a probability distribution $\\{p_i\\}$ on a discrete set of microstates,\n$$S(\\{p_i\\}) \\;=\\; -k_B \\sum_i p_i \\log p_i.$$\nFor a continuous density $\\rho(q,p)$ on phase space (with $h$ a reference scale, classically the Planck constant), $S = -k_B\\int \\rho\\log(\\rho\\, h^{3N} N!)\\, d\\Gamma$ — the same formula relative to a measure.</div>\n\n<p>The entropy is concave in $\\{p_i\\}$, vanishes for any deterministic $p_i = \\delta_{i,k}$, and achieves its global maximum $k_B\\log N$ at the uniform distribution. To find the maximum subject to constraints we use Lagrange multipliers.</p>\n\n<div class=\"note\"><strong>Theorem (Gibbs/Jaynes).</strong> Among all distributions $\\{p_i\\}$ on $\\{E_i\\}$ satisfying $\\sum p_i = 1$ and $\\sum p_i E_i = U$, the unique maximizer of Gibbs entropy is the Boltzmann distribution\n$$p_i^* \\;=\\; \\frac{e^{-\\beta E_i}}{Z(\\beta)},$$\nwhere $\\beta$ is the Lagrange multiplier conjugate to $U$, determined implicitly by $-\\partial_\\beta\\log Z = U$.</div>\n\n<p><em>Proof sketch.</em> The Lagrangian $\\mathcal{L} = -k_B\\sum p_i\\log p_i - k_B\\alpha(\\sum p_i - 1) - k_B\\beta(\\sum p_i E_i - U)$ has stationary points where $-\\log p_i - 1 - \\alpha - \\beta E_i = 0$, so $p_i \\propto e^{-\\beta E_i}$; normalization fixes the proportionality constant. Concavity of $-x\\log x$ guarantees this is the unique global maximum. $\\square$</p>\n\n<p>This derivation is operationally identical to the heat-bath argument of §2 but conceptually different: it does not require physical contact with anything. The Boltzmann distribution is the <em>least biased</em> distribution consistent with knowledge of the mean energy alone — Jaynes's <em>maximum-entropy principle</em>. The same principle, applied to other constraints, generates the grand canonical ensemble (§4), the maximum-entropy distributions of mathematical statistics, and prior selection in Bayesian inference.</p>\n\n<div class=\"note\"><strong>Boltzmann's $S = k_B\\log\\Omega$ as a special case.</strong> The microcanonical ensemble is uniform on $\\Omega$ accessible states, $p_i = 1/\\Omega$. Then $S = -k_B\\sum (1/\\Omega)\\log(1/\\Omega) = k_B\\log\\Omega$ — the tombstone formula recovered. Boltzmann and Gibbs entropies agree whenever the microcanonical distribution is approximately uniform on the energy shell, which is exactly the ergodic regime.</div>\n\n<p>The <strong>second law</strong>, in the form most relevant to statistical mechanics, becomes a precise statement: when two systems initially in canonical equilibrium at different $\\beta$ are coupled and allowed to relax to a new equilibrium, the total Gibbs entropy is non-decreasing. The proof uses the Klein inequality for relative entropy: $D(\\rho\\|\\sigma) = \\tr\\,\\rho(\\log\\rho - \\log\\sigma)\\ge 0$ with equality iff $\\rho = \\sigma$. Setting $\\sigma$ equal to the equilibrium state of the joint system gives entropy non-decrease. This is the same <a href=\"./information-theory.html#kl-divergence\" data-auto-inline-link=\"1\" data-concept-id=\"it-kl-divergence\" data-blurb=\"$D(p\\,\\|\\,q)=\\sum_i p_i\\log(p_i/q_i)$ measures the inefficiency of coding $p$-distributed data with a $q$-tuned codebook; Gibbs&#39; inequality gives $D(p\\,\\|\\,q)\\ge 0$ with equality iff $p=q$, and $D$ is the canonical rate function of Sanov&#39;s theorem.\">Kullback-Leibler divergence</a> that drives information theory and statistical inference — yet another bridge.</p>\n\n"
+          "html": "<section id=\"entropy-gibbs\">\n<h2>3. The most even distribution</h2>\n<p>There is another way to the same formula, without a large body. Suppose we know only the mean energy of a system. Which chances should we give to its states? We should not claim more than we know. So we look for the most even distribution with this mean.</p>\n<div class=\"ok\"><strong>Definition.</strong> The <strong>entropy</strong> of a distribution $p_1,\\dots,p_n$ is\n<p style=\"text-align:center\">$\\displaystyle S(p)=-\\sum_ip_i\\ln p_i,\\qquad\\text{with }0\\ln0=0.$</p></div>\n<p>It is $0$ if one state has the chance $1$, and it is $\\ln n$ if all $n$ states have the same chance. In the second case it is the logarithm of the number of states, as in section 1. In <a href=\"./information-theory.html#entropy\">information theory</a> it is, up to a constant factor, the mean number of questions per state that we need to find a long sequence of states.</p>\n<p>The figure has three states with the energies $0$, $1$ and $2$. Each point of the triangle is a distribution: $p_1$ is the chance of the energy $1$, $p_2$ the chance of the energy $2$, and the rest belongs to the energy $0$. All chances are multiples of $\\frac1{21}$. On the dashed line the mean energy is the same as for the yellow point. The green curve shows the distributions of Boltzmann for all temperatures.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "ensemble-planes",
           "params": {
-            "widgetId": "w-gibbs",
-            "title": "Maximum-entropy fitting",
-            "hint": "slide a 4-bin distribution; entropy and the implied $\\beta$ update live",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "g-p1",
-                "label": "$p_1$ (E=0):",
-                "min": 0.01,
-                "max": 0.97,
-                "value": 0.4,
-                "format": "separate",
-                "step": 0.01
-              },
-              {
-                "type": "span",
-                "id": "g-p1v",
-                "text": "0.40"
-              },
-              {
-                "type": "slider",
-                "id": "g-p2",
-                "label": "$p_2$ (E=1):",
-                "min": 0.01,
-                "max": 0.97,
-                "value": 0.3,
-                "format": "separate",
-                "step": 0.01
-              },
-              {
-                "type": "span",
-                "id": "g-p2v",
-                "text": "0.30"
-              },
-              {
-                "type": "slider",
-                "id": "g-p3",
-                "label": "$p_3$ (E=2):",
-                "min": 0.01,
-                "max": 0.97,
-                "value": 0.2,
-                "format": "separate",
-                "step": 0.01
-              },
-              {
-                "type": "span",
-                "id": "g-p3v",
-                "text": "0.20"
-              }
-            ],
-            "svg": {
-              "id": "g-svg",
-              "viewBox": "0 0 360 200",
-              "width": "100%",
-              "height": 200,
-              "title": "Probability bars compared with the canonical distribution at the matching β"
-            },
-            "readout": {
-              "id": "g-out"
-            },
-            "bodyScript": "<script>\n(function(){\n  const sliders = ['g-p1','g-p2','g-p3'].map(id=>document.getElementById(id));\n  const labels = ['g-p1v','g-p2v','g-p3v'].map(id=>document.getElementById(id));\n  const svg = document.getElementById('g-svg');\n  const out = document.getElementById('g-out');\n  const E = [0,1,2,3];\n  function render(){\n    let p = sliders.map(s=>parseFloat(s.value));\n    let s = p[0]+p[1]+p[2];\n    if(s > 0.99){ const r = 0.99/s; p = p.map(x=>x*r); s = 0.99; }\n    p.push(1 - s);\n    sliders.forEach((sl,i)=>labels[i].textContent = p[i].toFixed(2));\n    // mean energy\n    const meanE = p.reduce((a,pi,i)=>a+pi*E[i],0);\n    // Gibbs entropy\n    const Sg = -p.reduce((a,pi)=>a+(pi>1e-12?pi*Math.log(pi):0),0);\n    // find β so that ⟨E⟩_can(β) = meanE  via bisection on β\n    function meanCan(beta){\n      const w = E.map(e=>Math.exp(-beta*e));\n      const Z = w.reduce((a,b)=>a+b,0);\n      return E.reduce((a,e,i)=>a+e*w[i]/Z,0);\n    }\n    // bracket β: meanCan is decreasing in β; β=-10 → near max E (=3), β=+10 → near 0\n    let lo=-10, hi=10;\n    for(let k=0;k<60;k++){\n      const mid=(lo+hi)/2;\n      if(meanCan(mid) > meanE) lo = mid;\n      else hi = mid;\n    }\n    const beta = (lo+hi)/2;\n    // canonical p\n    const w = E.map(e=>Math.exp(-beta*e));\n    const Z = w.reduce((a,b)=>a+b,0);\n    const pcan = w.map(x=>x/Z);\n    const Smax = -pcan.reduce((a,pi)=>a+(pi>1e-12?pi*Math.log(pi):0),0);\n    // draw\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const __vb = (svg.getAttribute(\"viewBox\") || \"0 0 100 100\").split(/\\s+/);\n    const W = parseFloat(__vb[2]) || 100, H = parseFloat(__vb[3]) || 100;\n    const padL=44, padR=14, padT=14, padB=36;\n    const Wp = W-padL-padR, Hp = H-padT-padB;\n    svg.appendChild(SVG('line',{x1:padL,y1:padT+Hp,x2:padL+Wp,y2:padT+Hp,stroke:'var(--mute)','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:padL,y1:padT,x2:padL,y2:padT+Hp,stroke:'var(--mute)','stroke-width':1}));\n    const N = 4, bw = Wp/(N+1);\n    for(let i=0;i<N;i++){\n      const x = padL + (i+0.4)*bw;\n      const h1 = p[i]*Hp;\n      const h2 = pcan[i]*Hp;\n      svg.appendChild(SVG('rect',{x:x, y:padT+Hp-h1, width:bw*0.45, height:h1,\n        fill:'var(--pink)', opacity:0.85}));\n      svg.appendChild(SVG('rect',{x:x+bw*0.5, y:padT+Hp-h2, width:bw*0.45, height:h2,\n        fill:'var(--yellow)', opacity:0.85}));\n      const t = SVG('text',{x:x+bw*0.45,y:padT+Hp+16,'text-anchor':'middle','font-size':11,fill:'var(--ink)'});\n      t.textContent = 'E='+E[i]; svg.appendChild(t);\n    }\n    // legend\n    svg.appendChild(SVG('rect',{x:padL+Wp-110,y:padT,width:10,height:10,fill:'var(--pink)'}));\n    const lt1 = SVG('text',{x:padL+Wp-95,y:padT+9,'font-size':10,fill:'var(--ink)'}); lt1.textContent='your pᵢ'; svg.appendChild(lt1);\n    svg.appendChild(SVG('rect',{x:padL+Wp-110,y:padT+14,width:10,height:10,fill:'var(--yellow)'}));\n    const lt2 = SVG('text',{x:padL+Wp-95,y:padT+23,'font-size':10,fill:'var(--ink)'}); lt2.textContent='canonical'; svg.appendChild(lt2);\n    out.textContent =\n      `your distribution: (${p.map(x=>x.toFixed(2)).join(', ')})\\n` +\n      `⟨E⟩ = ${meanE.toFixed(3)}\\n` +\n      `Gibbs entropy S/k_B = -Σ pᵢ log pᵢ = ${Sg.toFixed(3)}\\n` +\n      `matching canonical β = ${beta.toFixed(3)}  ${Math.abs(beta) < 0.005 ? '(β ≈ 0 — uniform / infinite-T limit)' : ('(T ∝ ' + (1/Math.abs(beta)).toFixed(2) + ', sign: ' + (beta>0?'positive':'negative — population inversion') + ')')}\\n` +\n      `canonical entropy at this β: S/k_B = ${Smax.toFixed(3)}\\n` +\n      `entropy gap (your S < max S): ${(Smax-Sg).toFixed(3)}`;\n  }\n  sliders.forEach(s=>s.addEventListener('input',render));\n  render();\n})();\n</script>",
-            "wrapperHasId": true
+            "widgetId": "w-sm-mix",
+            "title": "All distributions on three states",
+            "hint": "drag the yellow point",
+            "figure": "mix"
           }
         },
         {
           "type": "raw",
-          "html": "\n<p class=\"small\">The orange empirical bars are your distribution $\\{p_i\\}$ (the slider for $p_4$ is forced by normalization). The thin yellow bars overlay the canonical distribution at the unique $\\beta$ matching your $\\langle E\\rangle$. The bigger the gap between the two, the further your distribution is from the maximum-entropy fit at the same mean energy.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./information-theory.html#entropy\">Shannon entropy</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<div class=\"ok\"><strong>Theorem</strong> (Gibbs)<strong>.</strong> Let $q_i=\\frac{e^{-\\beta E_i}}Z$ be the distribution of Boltzmann with the mean energy $U$. Every other distribution $p$ with the same mean energy has a smaller entropy.</div>\n<p><strong>Proof.</strong> We have $-\\ln q_i=\\beta E_i+\\ln Z$. The means of $E$ for $p$ and $q$ are the same, so\n<p style=\"text-align:center\">$\\displaystyle -\\sum_ip_i\\ln q_i=\\beta U+\\ln Z=-\\sum_iq_i\\ln q_i=S(q).$</p>\nTherefore $S(p)-S(q)=\\sum_ip_i\\ln\\frac{q_i}{p_i}$, where the sum runs over the states with $p_i\\gt0$. Now $\\ln x\\le x-1$, with equality only for $x=1$. So the sum is at most $\\sum_i(q_i-p_i)\\le0$, and it is $0$ only for $p=q$. $\\square$</p>\n<p>The number $D(p\\,\\|\\,q)=\\sum_ip_i\\ln\\frac{p_i}{q_i}$ in this proof is the <a href=\"./information-theory.html#kl-divergence\">relative entropy</a>. It also tells us what a system at a fixed temperature does. The <strong>free energy</strong> of a distribution is $F(p)=U(p)-T\\,S(p)$, where $U(p)$ is its mean energy. The same computation gives, now for all distributions $p$,\n<p style=\"text-align:center\">$\\displaystyle F(p)=-T\\ln Z+T\\,D(p\\,\\|\\,q).$</p>\nSo at a fixed temperature $T\\gt0$ the distribution of Boltzmann is the one with the smallest free energy, and $-T\\ln Z$ is this smallest value. (For the negative temperatures in the figure above the sign turns round: there $T\\,D\\le0$, and the free energy is largest.) From now on $T$ is positive. A low energy is good, and a large entropy is good. The temperature is the price at which one is exchanged for the other. At low $T$ the energy wins, and at high $T$ the entropy wins. This contest is behind everything that follows.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -241,15 +165,19 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-gibbs"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n<!-- =============================================================== -->\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./information-theory.html#entropy\">Shannon entropy</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -258,64 +186,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"grand-canonical\">\n<h2>4. Grand canonical ensemble and chemical potential</h2>\n\n<p>The canonical ensemble fixes the particle number $N$. To describe systems that exchange particles with a reservoir — gas in contact with a vapor, electrons in a wire connected to a battery — we relax that constraint. The reservoir fixes both temperature and a new intensive variable, the <strong>chemical potential</strong> $\\mu$, which acts as a Lagrange multiplier conjugate to $N$.</p>\n\n<p>Repeating the heat-bath argument (or the maximum-entropy derivation) at fixed $\\langle E\\rangle$ <em>and</em> fixed $\\langle N\\rangle$ gives the <strong>grand canonical density operator</strong></p>\n\n$$\\rho \\;=\\; \\frac{e^{-\\beta(H - \\mu N)}}{\\Xi(\\beta, \\mu)}, \\qquad \\Xi(\\beta, \\mu) = \\tr\\,e^{-\\beta(H - \\mu N)}.$$\n\n<p>The <strong>grand partition function</strong> $\\Xi$ generates a new free energy, the <strong>grand potential</strong></p>\n\n$$\\Omega(\\beta, \\mu) \\;=\\; -k_B T\\log\\Xi \\;=\\; F - \\mu N \\;=\\; -PV.$$\n\n<p>The last equality $\\Omega = -PV$ is a thermodynamic identity for a homogeneous system, derived by Euler's relation: in the thermodynamic limit, $\\Omega$ is extensive and depends only on the intensive variables $T, \\mu$ (and $V$ as the size), so $\\Omega = -PV$ where $P$ is the pressure.</p>\n\n<p>For a single-species ideal gas of non-interacting particles in single-particle eigenstates of energy $\\epsilon_k$, the grand partition function factorizes over modes:</p>\n\n$$\\Xi \\;=\\; \\prod_k \\Xi_k, \\qquad \\Xi_k = \\sum_{n=0}^{n_{\\mathrm{max}}} e^{-\\beta(\\epsilon_k - \\mu)n}.$$\n\n<p>The sum depends on quantum statistics:</p>\n\n<table class=\"plain\">\n<thead><tr><th>statistics</th><th>$n_{\\mathrm{max}}$</th><th>$\\Xi_k$</th><th>$\\bar n_k$</th></tr></thead>\n<tbody>\n<tr><td>Fermi-Dirac (fermions)</td><td>$1$</td><td>$1 + e^{-\\beta(\\epsilon_k-\\mu)}$</td><td>$\\dfrac{1}{e^{\\beta(\\epsilon_k-\\mu)}+1}$</td></tr>\n<tr><td>Bose-Einstein (bosons)</td><td>$\\infty$</td><td>$\\dfrac{1}{1 - e^{-\\beta(\\epsilon_k-\\mu)}}$</td><td>$\\dfrac{1}{e^{\\beta(\\epsilon_k-\\mu)}-1}$</td></tr>\n<tr><td>Maxwell-Boltzmann (classical)</td><td>—</td><td>$e^{e^{-\\beta(\\epsilon_k-\\mu)}}$</td><td>$e^{-\\beta(\\epsilon_k-\\mu)}$</td></tr>\n</tbody>\n</table>\n\n<p>For bosons, $\\mu < \\min_k \\epsilon_k$ is required for convergence; pushing $\\mu\\to\\min_k\\epsilon_k$ from below at low $T$ produces <em>Bose-Einstein condensation</em> — a macroscopic occupancy of the ground state. For fermions, the low-$T$ limit forces $\\bar n_k \\to \\mathbf{1}\\{\\epsilon_k < \\mu\\}$ — the Fermi sea, with $\\mu_{T=0} = \\epsilon_F$ (the Fermi energy). The classical limit recovers Maxwell-Boltzmann when $e^{\\beta\\mu}\\ll 1$ (low density / high temperature).</p>\n\n<div class=\"note\"><strong>Ensemble equivalence.</strong> Microcanonical, canonical, and grand canonical descriptions differ by which extensive variables they hold strictly fixed. In the thermodynamic limit, intensive thermodynamic quantities (energy density, pressure, magnetization per spin) computed from any of the three coincide — for short-range interactions. Long-range interactions (3D self-gravitating gas, mean-field models) violate equivalence, so canonical and microcanonical specific heats can have <em>opposite signs</em>. The reason: ensemble equivalence requires concavity of $S(E)$, which can fail when the energy is non-extensive.</div>\n\n"
+          "html": "<section id=\"grand-canonical\">\n<h2>4. When particles come and go</h2>\n<p>Water in an open cup gives molecules to the air and gets some back. Here not only the energy changes but also the number $N$ of particles. The large body around now has two numbers, the temperature $T$ and the <strong>chemical potential</strong> $\\mu$. It says how easily the environment gives particles away: with each particle that leaves, its free energy falls by $\\mu$. As in section 2 we find that the chance of a state with the energy $E$ and $N$ particles is proportional to\n<p style=\"text-align:center\">$\\displaystyle e^{-(E-\\mu N)/T}.$</p>\nThis is the <strong>grand canonical ensemble</strong>. In quantum mechanics it leads to a surprise. A gas has states for one particle, each with its energy $\\varepsilon$. Equal particles cannot be told apart. So we ask only how many particles are in each state. For <strong>fermions</strong>, such as electrons, this number is $0$ or $1$. For <strong>bosons</strong>, such as the particles of light, it is any number. We look at one state. With $x=\\frac{\\varepsilon-\\mu}T$ the weight for $n$ particles is $e^{-nx}$. How many particles are there on average?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "ensemble-planes",
           "params": {
-            "widgetId": "w-occ",
-            "title": "Ideal-gas occupation curves",
-            "hint": "slide $T$ and $\\mu$ — Fermi/Bose/MB compared",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "occ-T",
-                "label": "$T$:",
-                "min": 0.05,
-                "max": 2,
-                "value": 0.3,
-                "format": "separate",
-                "step": 0.02
-              },
-              {
-                "type": "span",
-                "id": "occ-Tval",
-                "text": "0.30"
-              },
-              {
-                "type": "slider",
-                "id": "occ-mu",
-                "label": "$\\mu$:",
-                "min": -2,
-                "max": 2,
-                "value": 0.5,
-                "format": "separate",
-                "step": 0.02
-              },
-              {
-                "type": "span",
-                "id": "occ-muval",
-                "text": "0.50"
-              }
-            ],
-            "svg": {
-              "id": "occ-svg",
-              "viewBox": "0 0 360 220",
-              "width": "100%",
-              "height": 240,
-              "title": "Fermi, Bose, and Maxwell-Boltzmann occupation as a function of energy"
-            },
-            "readout": {
-              "id": "occ-out"
-            },
-            "bodyScript": "<script>\n(function(){\n  const svg = document.getElementById('occ-svg');\n  const out = document.getElementById('occ-out');\n  const sT = document.getElementById('occ-T'), sMu = document.getElementById('occ-mu');\n  const lT = document.getElementById('occ-Tval'), lMu = document.getElementById('occ-muval');\n  function render(){\n    const T = parseFloat(sT.value), mu = parseFloat(sMu.value);\n    lT.textContent = T.toFixed(2); lMu.textContent = mu.toFixed(2);\n    const beta = 1/T;\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const __vb = (svg.getAttribute(\"viewBox\") || \"0 0 100 100\").split(/\\s+/);\n    const W = parseFloat(__vb[2]) || 100, H = parseFloat(__vb[3]) || 100;\n    const padL=44, padR=14, padT=14, padB=36;\n    const Wp = W-padL-padR, Hp = H-padT-padB;\n    const xMin = -2, xMax = 4;\n    const yMax = 2.5;\n    const X = e => padL + (e - xMin)/(xMax - xMin)*Wp;\n    const Y = n => padT + Hp - Math.min(n, yMax)/yMax*Hp;\n    // axes\n    svg.appendChild(SVG('line',{x1:padL,y1:padT+Hp,x2:padL+Wp,y2:padT+Hp,stroke:'var(--mute)','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:padL,y1:padT,x2:padL,y2:padT+Hp,stroke:'var(--mute)','stroke-width':1}));\n    // x ticks\n    for(let v = -2; v <= 4; v++){\n      svg.appendChild(SVG('line',{x1:X(v),y1:padT+Hp,x2:X(v),y2:padT+Hp+3,stroke:'var(--mute)','stroke-width':1}));\n      const t = SVG('text',{x:X(v),y:padT+Hp+16,'text-anchor':'middle','font-size':10,fill:'var(--mute)'});\n      t.textContent = v.toString(); svg.appendChild(t);\n    }\n    const xl = SVG('text',{x:padL+Wp,y:padT+Hp+30,'text-anchor':'end','font-size':11,fill:'var(--mute)'});\n    xl.textContent = 'energy ε'; svg.appendChild(xl);\n    // y ticks at 1, 2\n    for(const yv of [0.5, 1, 1.5, 2]){\n      svg.appendChild(SVG('line',{x1:padL-3,y1:Y(yv),x2:padL,y2:Y(yv),stroke:'var(--mute)','stroke-width':1}));\n      const t = SVG('text',{x:padL-6,y:Y(yv)+3,'text-anchor':'end','font-size':10,fill:'var(--mute)'});\n      t.textContent = yv.toString(); svg.appendChild(t);\n    }\n    // chemical potential marker\n    if(mu >= xMin && mu <= xMax){\n      svg.appendChild(SVG('line',{x1:X(mu),y1:padT,x2:X(mu),y2:padT+Hp,stroke:'var(--violet)','stroke-width':1,'stroke-dasharray':'3 2'}));\n      const t = SVG('text',{x:X(mu)+4,y:padT+10,'font-size':10,fill:'var(--violet)'});\n      t.textContent = 'μ'; svg.appendChild(t);\n    }\n    // y=1\n    svg.appendChild(SVG('line',{x1:padL,y1:Y(1),x2:padL+Wp,y2:Y(1),stroke:'var(--line)','stroke-width':0.5,'stroke-dasharray':'3 2'}));\n    // curves\n    function plot(fn, color, label, yLab){\n      const pts = [];\n      for(let i=0;i<=200;i++){\n        const e = xMin + (xMax-xMin)*i/200;\n        let n = fn(e);\n        if(!isFinite(n) || n < 0) continue;\n        if(n > yMax) n = yMax;\n        pts.push([X(e), Y(n)]);\n      }\n      if(pts.length<2) return;\n      const d = 'M' + pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' L');\n      svg.appendChild(SVG('path',{d,fill:'none',stroke:color,'stroke-width':2}));\n      const lab = SVG('text',{x:X(xMax)-6,y:yLab,'text-anchor':'end','font-size':11,fill:color,'font-weight':600});\n      lab.textContent = label; svg.appendChild(lab);\n    }\n    plot(e=>1/(Math.exp(beta*(e-mu))+1), 'var(--cyan)', 'Fermi-Dirac', padT+18);\n    plot(e=> e>mu+1e-3 ? 1/(Math.exp(beta*(e-mu))-1) : NaN, 'var(--pink)', 'Bose-Einstein', padT+34);\n    plot(e=>Math.exp(-beta*(e-mu)), 'var(--yellow)', 'Maxwell-Boltzmann', padT+50);\n    out.textContent =\n      `T = ${T.toFixed(2)},  β = ${beta.toFixed(2)},  μ = ${mu.toFixed(2)}\\n` +\n      `at ε = μ:\\n` +\n      `  Fermi:  n = 1/(e⁰+1) = 0.500\\n` +\n      `  Bose:   n = 1/(e⁰-1) → ∞   (BEC threshold at μ → εmin from below)\\n` +\n      `  MB:     n = e⁰ = 1.000\\n` +\n      `at ε = μ + 5T:  all three within ${(Math.exp(-5)*100).toFixed(2)}% of each other (classical limit)`;\n  }\n  sT.addEventListener('input', render);\n  sMu.addEventListener('input', render);\n  render();\n})();\n</script>",
-            "wrapperHasId": true
+            "widgetId": "w-sm-fill",
+            "title": "How full is one state?",
+            "hint": "choose the particles and $x$",
+            "figure": "fill",
+            "controls": "<div class=\"row\" id=\"fi-k\" role=\"group\" aria-label=\"The kind of particles\"><button type=\"button\" data-v=\"fermi\">fermions</button><button type=\"button\" data-v=\"bose\">bosons</button><button type=\"button\" data-v=\"few\">classical</button></div><div class=\"row\"><label for=\"fi-x\">$x$</label><input id=\"fi-x\" type=\"range\" min=\"-12\" max=\"16\" step=\"1\" value=\"4\" aria-label=\"The number x, in quarters\"><span id=\"fi-x-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n<p class=\"small\">Cyan: Fermi-Dirac, capped at $1$. Pink: Bose-Einstein, divergent as $\\epsilon\\to\\mu^+$. Yellow: Maxwell-Boltzmann, $e^{-\\beta(\\epsilon-\\mu)}$. The three converge at $\\epsilon\\gg\\mu+k_BT$ (classical limit). The Fermi distribution sharpens to a step function as $T\\to 0$; the Bose-Einstein distribution diverges at $\\mu$.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> The mean number of particles in the state is\n<p style=\"text-align:center\">$\\displaystyle \\langle n\\rangle=\\frac1{e^x+1}\\text{ for fermions},\\qquad\\langle n\\rangle=\\frac1{e^x-1}\\text{ for bosons if }x\\gt0.$</p>\nFor bosons with $x\\le0$ there is no such distribution.</div>\n<p><strong>Proof.</strong> Let $y=e^{-x}$. For fermions the weights are $1$ and $y$, so $\\langle n\\rangle=\\frac y{1+y}$. For bosons the weights are $1,y,y^2,\\dots$ Their sum is $\\frac1{1-y}$ if $y\\lt1$ and infinite if $y\\ge1$. We have $\\sum_nn\\,y^n=\\frac y{(1-y)^2}$, so $\\langle n\\rangle=\\frac y{1-y}$. $\\square$</p>\n<p>If $x$ is large, there is almost never more than one particle, and both formulas are close to $e^{-x}$. This is the number for <strong>classical</strong> particles, and it is good for air at room temperature.</p>\n<p><strong>Fermions</strong> at a low temperature fill all states with $\\varepsilon\\lt\\mu$ and leave the others empty. So the electrons in a metal have high energies even in the cold, because the low states are taken. The same effect carries a white dwarf, a star without any fire, against its own weight.</p>\n<p><strong>Bosons</strong> like to be together. For them $\\mu$ must be below all the energies $\\varepsilon$. If we cool a gas of bosons and keep the number of particles, $\\mu$ goes up towards the lowest energy. In a box in three dimensions the higher states can hold only a limited number at a given temperature. The others all go into the lowest state. This is the <strong>condensate of Bose and Einstein</strong>. It was predicted in 1925 and made with cold atoms in 1995.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -324,15 +222,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-occ"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n<!-- =============================================================== -->\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -341,94 +235,57 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"ising-phase-transitions\">\n<h2>5. The Ising model and phase transitions</h2>\n\n<p>So far the canonical formalism has been general but abstract. The <strong>Ising model</strong> is the simplest concrete arena where the canonical machinery produces a sharp <em>phase transition</em> — a discontinuity (or non-analyticity) in thermodynamic quantities as a function of intensive variables.</p>\n\n<p>Place a spin $\\sigma_i\\in\\{+1, -1\\}$ at each site $i$ of a $d$-dimensional lattice. The Hamiltonian is</p>\n\n$$H \\;=\\; -J\\sum_{\\langle i, j\\rangle}\\sigma_i\\sigma_j \\;-\\; h\\sum_i \\sigma_i,$$\n\n<p>where $\\langle i, j\\rangle$ runs over nearest-neighbor pairs, $J > 0$ is the ferromagnetic coupling (parallel spins lower energy), and $h$ is an external field. The partition function is a sum over all $2^N$ spin configurations:</p>\n\n$$Z(\\beta, h) \\;=\\; \\sum_{\\{\\sigma\\}} e^{-\\beta H(\\sigma)}.$$\n\n<p>The <strong>order parameter</strong> is the magnetization per spin $m = \\langle\\sigma_i\\rangle$. At high temperature ($\\beta J\\ll 1$), thermal fluctuations destroy alignment and $m\\to 0$; at low temperature ($\\beta J\\gg 1$), the energetic preference for aligned spins wins and $|m|\\to 1$. Somewhere in between is a <strong>critical point</strong> $T_c$ separating the two regimes.</p>\n\n<div class=\"note\"><strong>Mean-field theory.</strong> Replace each neighbor of $\\sigma_i$ by its average $\\langle\\sigma\\rangle = m$. The effective single-spin Hamiltonian is $H_i = -(qJm + h)\\sigma_i$ with $q$ the coordination number; thermal averaging gives the self-consistency\n$$m \\;=\\; \\tanh\\bigl(\\beta(qJm + h)\\bigr).$$\nAt $h = 0$, this has only the trivial solution $m = 0$ for $\\beta qJ \\le 1$, but bifurcates to $m = \\pm m_0(\\beta)\\ne 0$ for $\\beta qJ > 1$. The mean-field critical temperature is $k_BT_c^{\\mathrm{MF}} = qJ$, with critical exponent $m\\sim(T_c-T)^{1/2}$ near the transition.</div>\n\n<p>Mean-field theory is exact in <em>infinite</em> dimensions and increasingly accurate as $d$ grows, but in low dimensions it overestimates $T_c$ and gets the critical exponents wrong because it ignores fluctuations. The classical results:</p>\n\n<table class=\"plain\">\n<thead><tr><th>dimension</th><th>$T_c/J$</th><th>magnetization exponent $\\beta$</th><th>method</th></tr></thead>\n<tbody>\n<tr><td>$d = 1$</td><td>$0$ (no transition)</td><td>—</td><td>Peierls argument</td></tr>\n<tr><td>$d = 2$ (square)</td><td>$2/\\log(1+\\sqrt 2)\\approx 2.27$</td><td>$1/8$</td><td>Onsager 1944</td></tr>\n<tr><td>$d = 3$</td><td>$\\approx 4.51$</td><td>$\\approx 0.326$</td><td>Monte Carlo, $\\epsilon$-expansion</td></tr>\n<tr><td>$d \\ge 4$</td><td>—</td><td>$1/2$ (mean-field)</td><td>Gaussian FP governs for $d \\ge 4$</td></tr>\n</tbody>\n</table>\n\n<p>The 1D Ising model has <em>no phase transition</em> at any positive $T$: a single domain wall costs constant energy $2J$ but contributes $k_B\\log L$ entropy from its position, so $\\Delta F = 2J - k_BT\\log L\\to -\\infty$ for any $T > 0$ as $L\\to\\infty$. Domain walls always proliferate (Peierls). In $d\\ge 2$ the wall energy scales with the wall <em>length</em>, beating the entropy at low temperature — and a phase transition is possible.</p>\n\n<p>Onsager's 1944 exact solution of the 2D Ising model on the square lattice was a tour de force: the partition function reduces to a free-fermion problem, and <em>Kramers-Wannier duality</em> $\\sinh(2\\beta J)\\sinh(2\\beta J^*) = 1$ pins the critical temperature self-dually. The exact magnetization $m\\sim(T_c-T)^{1/8}$ is one of the most-quoted critical exponents in physics, and 2D Ising is the prototype of the broader class of two-dimensional <em>conformal field theories</em> classified by Belavin-Polyakov-Zamolodchikov.</p>\n\n"
+          "html": "<section id=\"ising-phase-transitions\">\n<h2>5. A magnet, all at once</h2>\n<p>If we heat a magnet of iron, it gets slowly weaker, and at $770$ degrees Celsius it stops being a magnet. Why at one exact temperature? The model of Ising is the simplest one with this effect. On each point $i$ of a lattice sits an arrow $\\sigma_i$ that points up ($1$) or down ($-1$). Neighbours like to agree:\n<p style=\"text-align:center\">$\\displaystyle E=-\\sum_{i\\sim j}\\sigma_i\\sigma_j-h\\sum_i\\sigma_i.$</p>\nThe first sum runs over the pairs of neighbours, and $h$ is a <strong>field</strong> from outside. In the figure there is no field. A round goes through all arrows, and each one is chosen new by the rule of Boltzmann from what its four neighbours do. We see the arrows after $300$ rounds. (Opposite sides of the square are glued. The random numbers are always the same, so you get the same picture again.)</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "ensemble-planes",
           "params": {
-            "widgetId": "w-ising",
-            "title": "2D Ising — Metropolis",
-            "hint": "slide $T$ — domains form below $T_c\\approx 2.27 J$",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "ising-T",
-                "label": "$T/J$:",
-                "min": 0.5,
-                "max": 5,
-                "value": 2.27,
-                "format": "separate",
-                "step": 0.05
-              },
-              {
-                "type": "span",
-                "id": "ising-Tval",
-                "text": "2.27"
-              },
-              {
-                "type": "button",
-                "id": "ising-reset",
-                "text": "randomize"
-              },
-              {
-                "type": "button",
-                "id": "ising-pause",
-                "text": "pause"
-              }
-            ],
-            "svg": {
-              "id": "ising-svg",
-              "viewBox": "0 0 320 320",
-              "width": "100%",
-              "height": 320,
-              "title": "Live 24×24 Ising lattice with magnetization readout"
-            },
-            "readout": {
-              "id": "ising-out"
-            },
-            "bodyScript": "<script>\n(function(){\n  const svg = document.getElementById('ising-svg');\n  const out = document.getElementById('ising-out');\n  const sT = document.getElementById('ising-T');\n  const lT = document.getElementById('ising-Tval');\n  const btnR = document.getElementById('ising-reset');\n  const btnP = document.getElementById('ising-pause');\n  const N = 24;\n  let s = new Int8Array(N*N);\n  // Start paused so jsdom and headless tests don't loop forever; user clicks \"resume\" to play.\n  let paused = true;\n  function init(){\n    for(let i=0;i<N*N;i++) s[i] = Math.random()<0.5 ? 1 : -1;\n  }\n  init();\n  function nbr_sum(x,y){\n    return s[((x+1)%N)*N + y] + s[((x-1+N)%N)*N + y] + s[x*N + (y+1)%N] + s[x*N + (y-1+N)%N];\n  }\n  function step(){\n    const T = parseFloat(sT.value);\n    lT.textContent = T.toFixed(2);\n    const beta = 1/T;\n    for(let k=0;k<N*N;k++){\n      const x = (Math.random()*N)|0, y = (Math.random()*N)|0;\n      const idx = x*N+y;\n      const dE = 2*s[idx]*nbr_sum(x,y);\n      if(dE <= 0 || Math.random() < Math.exp(-beta*dE)) s[idx] = -s[idx];\n    }\n  }\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    // Parse viewBox via attribute (jsdom doesn't populate svg.viewBox.baseVal).\n    const vb = (svg.getAttribute('viewBox') || '0 0 360 360').split(/\\s+/);\n    const W = parseFloat(vb[2]) || 360;\n    const cell = W/N;\n    let m = 0;\n    for(let x=0;x<N;x++){\n      for(let y=0;y<N;y++){\n        m += s[x*N+y];\n        const fill = s[x*N+y]>0 ? 'var(--cyan)' : 'var(--pink)';\n        svg.appendChild(SVG('rect',{x:x*cell,y:y*cell,width:cell,height:cell,fill,stroke:'none'}));\n      }\n    }\n    m /= N*N;\n    let E = 0;\n    for(let x=0;x<N;x++) for(let y=0;y<N;y++)\n      E -= s[x*N+y]*(s[((x+1)%N)*N+y] + s[x*N+(y+1)%N]);\n    E /= N*N;\n    out.textContent =\n      `T = ${parseFloat(sT.value).toFixed(2)} J/k_B    (T_c ≈ 2.27 J/k_B)\\n` +\n      `magnetization m = ⟨σ⟩ = ${m.toFixed(3)}\\n` +\n      `energy density E/N = ${E.toFixed(3)} J\\n` +\n      (parseFloat(sT.value) < 1.8 && Math.abs(m) < 0.4 ? '→ ordered phase, slowly equilibrating (try \"reset\" + give it 30s).' :\n       Math.abs(m) > 0.4 ? '→ ordered phase (broken symmetry, m ≠ 0).' :\n       parseFloat(sT.value) > 2.6 ? '→ disordered (paramagnet) with finite-size noise.' :\n       Math.abs(m) < 0.1 ? '→ disordered phase (paramagnet, m ≈ 0).' :\n       '→ near criticality — large fluctuations.');\n  }\n  // Lazy-start the loop on first \"resume\" click so the page is quiescent on\n  // initial paint (no battery / CPU spin until the user opts in).\n  let timer = null;\n  function ensureTimer(){\n    if(timer) return;\n    timer = setInterval(()=>{ if(!paused){ step(); render(); }}, 80);\n  }\n  sT.addEventListener('input', ()=>{ render(); });\n  btnR.addEventListener('click', ()=>{ init(); render(); });\n  btnP.addEventListener('click', ()=>{\n    paused = !paused;\n    btnP.textContent = paused?'resume':'pause';\n    if(!paused) ensureTimer();\n  });\n  // Initial paint shows the random configuration; nothing animates until user clicks.\n  if(btnP) btnP.textContent = 'resume';\n  render();\n})();\n</script>",
-            "wrapperHasId": true
-          }
-        },
-        {
-          "type": "widget",
-          "slug": "xy-parameter-pad",
-          "params": {
-            "widgetId": "w-ising-pad",
-            "svgId": "ising-pad-svg",
-            "outputId": "ising-pad-out",
-            "title": "Mean-field phase diagram: scrub the (T, h) plane",
-            "hint": "drag the puck across the $(T,h)$ plane (temperature $T$ in units of $T_c$, external field $h$). The shaded regions are the <strong>phases</strong>: a high-$T$ <strong>paramagnet</strong> (no spontaneous order) and, below $T_c$, two <strong>ferromagnetic</strong> phases. The bold line at $h=0,\\ T\\lt T_c$ is the <strong>first-order coexistence line</strong> — there the two magnetized states $\\pm m_0$ are both stable, so the spontaneous magnetization jumps as you cross it; it ends at the <strong>critical point</strong> $(T_c,0)$, where the transition turns continuous. The readout reports the self-consistent mean-field magnetization $m=\\tanh\\!\\big((m+h)/T\\big)$ at the puck.",
-            "svgTitle": "Drag a puck across the temperature-field plane of the mean-field Ising model; phases are shaded, with the coexistence line and critical point marked.",
-            "x0": 0.15,
-            "x1": 2.5,
-            "y0": -1.2,
-            "y1": 1.2,
-            "xInit": 0.6,
-            "yInit": 0,
-            "xLabel": "T / Tc",
-            "yLabel": "field h",
-            "regimes": [
-              {
-                "label": "paramagnet (disordered)",
-                "color": "var(--mute)"
-              },
-              {
-                "label": "ferromagnet ↑",
-                "color": "var(--pink)"
-              },
-              {
-                "label": "ferromagnet ↓",
-                "color": "var(--cyan)"
-              }
-            ],
-            "bodyScript": "function classify(T,h){ if(T>=1) return 0; return h>=0?1:2; }\nfunction value(T,h){ var m=h>0?0.95:(h<0?-0.95:0.95); for(var i=0;i<2000;i++){ var mn=Math.tanh((m+h)/T); if(Math.abs(mn-m)<1e-7){ m=mn; break; } m=mn; } return m; }\nfunction readout(T,h){ var m=value(T,h); return 'mean-field magnetization m \\u2248 <b style=\"color:var(--yellow)\">'+(m<0?'\\u2212':'')+Math.abs(m).toFixed(3)+'</b>'; }\nfunction decorate(D){\n  D.add(D.SVG('line',{x1:D.PX(D.x0),y1:D.PY(0),x2:D.PX(1),y2:D.PY(0),stroke:'var(--ink)','stroke-width':2.5}));\n  D.add(D.SVG('circle',{cx:D.PX(1),cy:D.PY(0),r:5,fill:'var(--yellow)',stroke:'var(--ink)','stroke-width':1.4}));\n  var t=D.SVG('text',{x:D.PX(1)+8,y:D.PY(0)-7,'font-size':11,fill:'var(--ink)'}); t.textContent='critical point (Tc,0)'; D.add(t);\n  var t2=D.SVG('text',{x:D.PX((D.x0+1)/2),y:D.PY(0)-6,'font-size':10,fill:'var(--mute)','text-anchor':'middle'}); t2.textContent='coexistence line (1st-order)'; D.add(t2);\n}"
+            "widgetId": "w-sm-magnet",
+            "title": "Arrows that like to agree",
+            "hint": "choose the start and the temperature",
+            "figure": "magnet",
+            "controls": "<div class=\"row\" id=\"mg-k\" role=\"group\" aria-label=\"The start\"><span class=\"small\">start:</span><button type=\"button\" data-v=\"up\">all up</button><button type=\"button\" data-v=\"mixed\">mixed</button></div><div class=\"row\"><label for=\"mg-t\">$T$</label><input id=\"mg-t\" type=\"range\" min=\"0\" max=\"12\" step=\"1\" value=\"6\" aria-label=\"The temperature, in quarters from 1 on\"><span id=\"mg-t-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n<p class=\"small\">A $24\\times 24$ square lattice with periodic boundary conditions, $J = 1$, $h = 0$. Each frame performs $\\sim N$ Metropolis updates. Below $T_c\\approx 2.27$ the system spontaneously magnetizes — large monochrome domains form. Above $T_c$ the spins look uncorrelated. Watch the magnetization fluctuate near $T_c$ — those critical fluctuations are what mean-field misses.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem</strong> (Peierls 1936, Onsager 1944, Yang 1952)<strong>.</strong> In the infinite square lattice without a field let the arrows far outside point up. Then the mean of the arrow in the middle is\n<p style=\"text-align:center\">$\\displaystyle m=\\Bigl(1-\\frac1{\\sinh^4(2/T)}\\Bigr)^{1/8}\\text{ for }T\\lt T_c=\\frac2{\\ln(1+\\sqrt2)}\\approx2.27,$</p>\nand $0$ for $T\\ge T_c$. On a line, in one dimension, the mean is $0$ for every $T\\gt0$.</div>\n<p>The formula is hard to prove. But the idea of Peierls shows why there is an order in two dimensions and none in one. <strong>On a line</strong> a border between a part “up” and a part “down” costs the energy $2$, no matter how long the parts are. So there are borders again and again, at every temperature, and the arrows do not know what those far away do. <strong>In the plane</strong> an arrow that points down in the middle is surrounded by a closed border. A border of the length $\\ell$ costs the energy $2\\ell$, so its chance is at most $e^{-2\\ell/T}$. There are at most $\\ell\\,3^\\ell$ such borders of the length $\\ell$ round the middle, because at each corner a border has at most three ways to go on. So the chance that the middle points down is at most\n<p style=\"text-align:center\">$\\displaystyle \\sum_{\\ell\\ge4}\\ell\\,\\bigl(3e^{-2/T}\\bigr)^\\ell.$</p>\nFor small $T$ this is less than $\\frac12$. Then the mean is positive, although no field acts and the arrows outside are as far away as we like.</p>\n<h3>A simple estimate</h3>\n<p>What if each arrow feels only the <em>mean</em> $m$ of the others? We choose the units so that the arrow feels the field $m+h$. A single arrow in the field $H$ has the weights $e^{H/T}$ and $e^{-H/T}$, and its mean is $\\tanh\\frac HT$. But every arrow is like the others, so this mean must be $m$ again:\n<p style=\"text-align:center\">$\\displaystyle m=\\tanh\\frac{m+h}T.$</p>\nThis is called <strong>mean-field theory</strong>. The figure shows both sides of the equation over $m$. We call a solution <strong>stable</strong> if $m$ comes back to it when we change $m$ a little and let the arrows answer again and again.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "ensemble-planes",
+          "params": {
+            "widgetId": "w-sm-mean",
+            "title": "Which means are possible?",
+            "hint": "choose the temperature and the field",
+            "figure": "mean",
+            "controls": "<div class=\"row\"><label for=\"mf-t\">$T$</label><input id=\"mf-t\" type=\"range\" min=\"3\" max=\"20\" step=\"1\" value=\"12\" aria-label=\"The temperature, in tenths\"><span id=\"mf-t-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"mf-h\">$h$</label><input id=\"mf-h\" type=\"range\" min=\"-5\" max=\"5\" step=\"1\" value=\"0\" aria-label=\"The field, in tenths\"><span id=\"mf-h-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>So this theory has a sudden change at $T=1$. Just below it, $\\tanh u\\approx u-\\frac{u^3}3$ gives $m\\approx\\sqrt{3(1-T)}$. The exponent here is $\\frac12$, but in the exact formula for the plane it is $\\frac18$. And for a line the simple theory predicts a magnet that does not exist. The mean forgets that neighbours vary together. The more neighbours each arrow has, the smaller is this error.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -437,23 +294,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./conformal-field-theory.html#critical\">Conformal field theory</a> · Scaling dimension of a field</div>\n    <div><a href=\"./statistical-mechanics.html#renormalization-group\">Statistical mechanics</a> · The renormalization group</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-ising"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-ising-pad"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n<!-- =============================================================== -->\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -462,55 +315,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"renormalization-group\">\n<h2>6. The renormalization group</h2>\n\n<p>How can two systems with completely different microscopic Hamiltonians — say, the 3D Ising model and the liquid-vapor transition in water at the critical density — share <em>identical</em> critical exponents? This empirical fact, called <strong>universality</strong>, is the central puzzle of critical phenomena. The answer is the <strong>renormalization group</strong> (RG), Kadanoff and Wilson's Nobel-winning reformulation of statistical mechanics from a flow on the space of theories.</p>\n\n<p>The basic move is <em>coarse-graining</em> followed by <em>rescaling</em>. Given a lattice theory at scale $a$ with couplings $K = (K_1, K_2, \\dots)$:</p>\n\n<ol>\n<li><strong>Coarse-grain.</strong> Group spins into blocks of side $b$, replacing each block with a representative (e.g. majority spin, sum, average — the choice doesn't matter for the universal output). The effective theory describes the block variables.</li>\n<li><strong>Rescale.</strong> Measure all distances in units of the new lattice spacing $a' = ba$, restoring the original cutoff. Couplings update accordingly: $K\\mapsto K' = R_b(K)$.</li>\n</ol>\n\n<p>Iterating gives a <strong>discrete dynamical system</strong> on coupling space. <em>Fixed points</em> $K^* = R_b(K^*)$ are scale-invariant theories — exactly the critical theories. Linearizing near $K^*$,</p>\n\n$$K' - K^* \\;=\\; M(K - K^*) + O((K-K^*)^2), \\qquad M_{ij} = \\frac{\\partial K'_i}{\\partial K_j}\\bigg|_{K^*},$$\n\n<p>and the eigenvalues $\\lambda_a = b^{y_a}$ classify directions of flow:</p>\n\n<table class=\"plain\">\n<thead><tr><th>$y_a$</th><th>direction</th><th>flow behaviour</th><th>physical meaning</th></tr></thead>\n<tbody>\n<tr><td>$y_a > 0$</td><td>relevant</td><td>grows under iteration</td><td>tunes you off criticality (e.g. $T - T_c$, magnetic field)</td></tr>\n<tr><td>$y_a < 0$</td><td>irrelevant</td><td>flows into $K^*$</td><td>microscopic detail that washes out at long distances</td></tr>\n<tr><td>$y_a = 0$</td><td>marginal</td><td>logarithmic flow</td><td>requires nonlinear analysis (e.g. Kosterlitz-Thouless)</td></tr>\n</tbody>\n</table>\n\n<p><strong>Universality is automatic:</strong> any two theories that flow to the same fixed point have identical long-distance behaviour, because the irrelevant differences die out under iteration. The set of all theories flowing to a given fixed point is its <em>universality class</em>; its critical exponents are determined by the relevant eigenvalues alone.</p>\n\n<div class=\"note\"><strong>Critical exponents from eigenvalues.</strong> For Ising-type theories with two relevant directions (temperature and field), one shows\n$$\\nu = \\frac{1}{y_t}, \\qquad \\beta = \\frac{d - y_h}{y_t}, \\qquad \\gamma = \\frac{2 y_h - d}{y_t}, \\qquad \\eta = d + 2 - 2 y_h$$\nin $d$ dimensions. The exponents satisfy four scaling relations — Rushbrooke $\\alpha + 2\\beta + \\gamma = 2$, Widom $\\gamma = \\beta(\\delta - 1)$, Fisher $\\gamma = \\nu(2-\\eta)$, and Josephson (hyperscaling) $\\nu d = 2 - \\alpha$ — which reduce six exponents to the two RG eigenvalues $y_t, y_h$ when hyperscaling holds (i.e., below the upper critical dimension $d &lt; 4$ for $\\phi^4$). This explains why measurements of any two exponents determine the rest.</div>\n\n<p><strong>Wilson-Fisher fixed point.</strong> For the $\\phi^4$ scalar field theory, $\\phi^4$ is marginal at $d = 4$ (its eigenvalue is exactly zero in mean-field). Wilson and Fisher (1972) noticed that perturbing about $d = 4$ — formally treating $\\epsilon = 4 - d$ as a small parameter — gives a new fixed point at coupling $g^* = O(\\epsilon)$, away from the Gaussian fixed point. Critical exponents have an $\\epsilon$-expansion:</p>\n\n$$\\nu \\;=\\; \\tfrac{1}{2} + \\tfrac{1}{12}\\epsilon + O(\\epsilon^2), \\qquad \\eta \\;=\\; \\tfrac{1}{54}\\epsilon^2 + O(\\epsilon^3).$$\n\n<p>Setting $\\epsilon = 1$ (so $d = 3$) gives $\\nu \\approx 0.5833$, surprisingly close to the Monte Carlo value $\\nu \\approx 0.6299$ for the 3D Ising universality class. Higher orders bring the perturbative answer into agreement with Monte Carlo to several decimal places, even though the series is asymptotic and divergent. This is the technical bridge from statistical mechanics to <em>quantum field theory</em>: the same machinery, applied to coupling constants of QFT, becomes the renormalization of QED or QCD.</p>\n\n"
+          "html": "<section id=\"renormalization-group\">\n<h2>6. Looking from further away</h2>\n<p>We look at the arrows on a line and leave out every second one. What do the others look like? They are again arrows on a line that like to agree, but less than before. We write $K=\\frac1T$, so that a pair of neighbours has the weight $e^{K\\sigma\\sigma'}$. We call $K$ the <strong>coupling</strong>.</p>\n<div class=\"ok\"><strong>Theorem.</strong> If we sum over every second arrow of the line, the others have the weights of an Ising model on a line again, with the coupling\n<p style=\"text-align:center\">$\\displaystyle K'=\\tfrac12\\ln\\cosh2K.$</p></div>\n<p><strong>Proof.</strong> Let the arrow $s$ stand between $a$ and $b$. The sum over $s=\\pm1$ of $e^{Ks(a+b)}$ is $2\\cosh(K(a+b))$. For $a=b$ this is $2\\cosh2K$, and for $a\\ne b$ it is $2$. We want to write it as $Ce^{K'ab}$. So $Ce^{K'}=2\\cosh2K$ and $Ce^{-K'}=2$. The quotient gives $e^{2K'}=\\cosh2K$. $\\square$</p>\n<p>We can do this step again and again. On a square lattice it is not so simple, because new couplings between other arrows appear. A rough but useful way out (Migdal and Kadanoff) first moves half of the couplings to the side. This doubles the others, and then we proceed as on a line. The result is $K'=\\frac12\\ln\\cosh4K$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "ensemble-planes",
           "params": {
-            "widgetId": "w-rg",
-            "title": "RG flow on a 2-coupling plane",
-            "layout": [
-              {
-                "kind": "svg",
-                "id": "rg-svg",
-                "viewBox": "-180 -130 360 260",
-                "width": "100%",
-                "height": 260,
-                "titleText": "Schematic RG flow with Gaussian and Wilson-Fisher fixed points"
-              },
-              {
-                "kind": "row",
-                "children": [
-                  {
-                    "kind": "button",
-                    "id": "rg-clear",
-                    "label": "clear trajectories"
-                  },
-                  {
-                    "kind": "span",
-                    "attrs": " class=\"small\"",
-                    "content": "Click on the diagram to launch a flow."
-                  }
-                ]
-              },
-              {
-                "kind": "readout",
-                "id": "rg-out",
-                "content": "click anywhere on the plot…"
-              }
-            ],
-            "hint": "click to drop a starting point — flow renders",
-            "bodyScript": "  const svg = document.getElementById('rg-svg');\n  const out = document.getElementById('rg-out');\n  const btn = document.getElementById('rg-clear');\n  // simple toy flow: dt/dl = 2 t,    du/dl = ε u - 3 u² (Wilson-Fisher with ε > 0)\n  const eps = 0.5;\n  // scale axes: pixels per unit\n  const px = 40;\n  const trajs = [];\n  function drawAxes(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    svg.appendChild(SVG('line',{x1:-160,y1:0,x2:160,y2:0,stroke:'var(--mute)','stroke-width':0.7,'stroke-dasharray':'3 3'}));\n    svg.appendChild(SVG('line',{x1:0,y1:-110,x2:0,y2:110,stroke:'var(--mute)','stroke-width':0.7,'stroke-dasharray':'3 3'}));\n    const xl = SVG('text',{x:155,y:-6,'font-size':11,fill:'var(--mute)'}); xl.textContent='t (relevant)'; svg.appendChild(xl);\n    const yl = SVG('text',{x:6,y:-100,'font-size':11,fill:'var(--mute)'}); yl.textContent='u'; svg.appendChild(yl);\n    // Gaussian FP\n    svg.appendChild(SVG('circle',{cx:0,cy:0,r:5,fill:'var(--pink)','stroke':'var(--ink)','stroke-width':1}));\n    const gl = SVG('text',{x:8,y:14,'font-size':10,fill:'var(--pink)'}); gl.textContent='Gaussian'; svg.appendChild(gl);\n    // Wilson-Fisher FP at (0, ε/3)\n    const uw = eps/3;\n    svg.appendChild(SVG('circle',{cx:0,cy:-uw*px*4,r:6,fill:'var(--yellow)','stroke':'var(--ink)','stroke-width':1}));\n    const wl = SVG('text',{x:8,y:-uw*px*4,'font-size':10,fill:'var(--yellow)'}); wl.textContent='Wilson-Fisher'; svg.appendChild(wl);\n    // critical surface (t=0 axis) highlighted faintly\n    svg.appendChild(SVG('line',{x1:0,y1:-110,x2:0,y2:110,stroke:'var(--cyan)','stroke-width':1.2,opacity:0.4}));\n    // arrow markers (background flow field)\n    ensureArrow(svg,'arr-rg','var(--mute)');\n    for(let xi = -3.5; xi <= 3.5; xi += 1){\n      for(let yi = 0.3; yi <= 2.0; yi += 0.5){\n        const t = xi*0.7, u = yi*0.4;\n        const dt = 2*t, du = eps*u - 3*u*u;\n        const L = Math.hypot(dt,du)+1e-9;\n        const ux = dt/L, uy = -du/L;\n        const x1 = t*px*0.5, y1 = -u*px*4;\n        const x2 = x1 + ux*8, y2 = y1 + uy*8;\n        svg.appendChild(SVG('line',{x1,y1,x2,y2,stroke:'var(--mute)','stroke-width':0.8,opacity:0.4,'marker-end':'url(#arr-rg)'}));\n      }\n    }\n    // re-render trajectories\n    for(const T of trajs) drawTraj(T);\n  }\n  function flow(t0, u0){\n    const dl = 0.04; const N = 200;\n    const pts = [[t0, u0]];\n    let t = t0, u = u0;\n    for(let i=0;i<N;i++){\n      const dt = 2*t, du = eps*u - 3*u*u;\n      t += dt*dl; u += du*dl;\n      if(Math.abs(t) > 5 || u < -1 || u > 5) break;\n      pts.push([t, u]);\n    }\n    return pts;\n  }\n  function drawTraj(pts){\n    if(pts.length<2) return;\n    const d = 'M' + pts.map(p=>(p[0]*px*0.5).toFixed(1)+','+(-p[1]*px*4).toFixed(1)).join(' L');\n    svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--cyan)','stroke-width':1.6}));\n    const last = pts[pts.length-1];\n    svg.appendChild(SVG('circle',{cx:last[0]*px*0.5,cy:-last[1]*px*4,r:3,fill:'var(--blue)'}));\n    const start = pts[0];\n    svg.appendChild(SVG('circle',{cx:start[0]*px*0.5,cy:-start[1]*px*4,r:3,fill:'var(--green)'}));\n  }\n  svg.addEventListener('click', (e)=>{\n    const rect = svg.getBoundingClientRect();\n    const xS = (e.clientX - rect.left) / rect.width * 360 - 180;\n    const yS = (e.clientY - rect.top) / rect.height * 260 - 130;\n    const t0 = xS/(px*0.5);\n    const u0 = -yS/(px*4);\n    const pts = flow(t0, u0);\n    trajs.push(pts);\n    drawAxes();\n    const last = pts[pts.length-1];\n    out.textContent =\n      `start: (t, u) = (${t0.toFixed(3)}, ${u0.toFixed(3)})\\n` +\n      `end:   (t, u) = (${last[0].toFixed(3)}, ${last[1].toFixed(3)})\\n` +\n      (Math.abs(last[0])<0.05 && Math.abs(last[1] - eps/3)<0.05 ?\n        '→ flowed to Wilson-Fisher fixed point (critical).' :\n       Math.abs(last[0]) > 2 ?\n        '→ flowed away to high/low T (off-critical).' :\n       Math.abs(last[1]) < 0.05 && Math.abs(last[0]) < 0.05 ?\n        '→ stuck near Gaussian FP (unstable in u when ε > 0).' :\n        '→ still flowing.');\n  });\n  btn.addEventListener('click', ()=>{ trajs.length = 0; drawAxes(); out.textContent = 'cleared.'; });\n  drawAxes();"
+            "widgetId": "w-sm-flow",
+            "title": "The coupling after each step",
+            "hint": "choose the lattice, the start and the number of steps",
+            "figure": "flow",
+            "controls": "<div class=\"row\" id=\"fl-d\" role=\"group\" aria-label=\"The lattice\"><button type=\"button\" data-v=\"1\">line</button><button type=\"button\" data-v=\"2\">square</button></div><div class=\"row\"><label for=\"fl-k\">$K$</label><input id=\"fl-k\" type=\"range\" min=\"0\" max=\"12\" step=\"1\" value=\"6\" aria-label=\"The coupling at the start, in tenths\"><span id=\"fl-k-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"fl-n\">steps</label><input id=\"fl-n\" type=\"range\" min=\"0\" max=\"8\" step=\"1\" value=\"1\" aria-label=\"The number of steps\"><span id=\"fl-n-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n<p class=\"small\">The horizontal axis is the temperature-like coupling $t$; the vertical axis is the quartic coupling $u$. The Gaussian fixed point is at the origin; the Wilson-Fisher fixed point sits at $(0, u^*)$ for $\\epsilon = 4-d > 0$. The basin of attraction of WF is the critical surface $t = 0$; trajectories with $t \\ne 0$ flow away to high or low temperature. Each iteration of the schematic flow is one RG step.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./percolation.html#critical-point\">Critical behaviour and universality</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>On the line all couplings go to $0$. In the square there is a border $K^*\\approx0.305$. Below it the coupling goes to $0$: seen from far away the arrows are independent, as at a very high temperature. Above it the coupling grows without end: seen from far away all arrows agree. Exactly at $K^*$ the picture looks the same from every distance. This is the <strong>critical point</strong>. (The exact value is $K_c=\\frac1{2.27}\\approx0.44$, so our rough step is not very good at this.)</p>\n<p>The slope at $K^*$ tells us how things change near the critical point. Let $\\lambda$ be this slope, here $\\lambda\\approx1.68$. The <strong>correlation length</strong> $\\xi$ is the distance up to which arrows know of each other. After a step all distances are half as long, so $\\xi(K')=\\frac12\\xi(K)$, and near $K^*$ we have $K'-K^*\\approx\\lambda(K-K^*)$. Both together give\n<p style=\"text-align:center\">$\\displaystyle \\xi\\approx C\\,|K-K^*|^{-\\nu},\\qquad\\nu=\\frac{\\ln2}{\\ln\\lambda}.$</p>\nWe get $\\nu\\approx1.34$. The exact value for the square lattice is $1$.</p>\n<p>The exponent depends only on the behaviour near the fixed point $K^*$. Other lattices and other materials start at other places, but many of them come to the same fixed point after some steps. Then they have the same exponents. This is called <strong>universality</strong>. Water at its critical point and a magnet of Ising's kind in three dimensions have the same exponents, although they have nothing else in common. Kadanoff had the idea of the steps in 1966, and Wilson made it a method in 1971. It is called the <strong>renormalization group</strong>. The same step helps with the <a href=\"./percolation.html#critical-point\">critical point of percolation</a> and with the infinite numbers in <a href=\"./quantum-field-theory.html#renormalization\">quantum field theory</a>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -519,15 +351,19 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-rg"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n<!-- =============================================================== -->\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./percolation.html#critical-point\">Critical behaviour and universality</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -536,58 +372,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"large-deviations-equilibrium\">\n<h2>7. Large deviations and equilibrium fluctuations</h2>\n\n<p>The thermodynamic potentials of §2-§4 — entropy $S(E)$, free energy $F(\\beta)$, grand potential $\\Omega(\\beta,\\mu)$ — are linked by Legendre transforms. From a probabilistic standpoint, this Legendre structure is exactly the structure of <strong>large-deviation rate functions</strong>. Modern mathematical statistical mechanics begins from this observation.</p>\n\n<p>Let $X_1, X_2, \\dots$ be i.i.d. real-valued random variables with cumulant generating function $\\Lambda(\\theta) = \\log\\mathbb{E}[e^{\\theta X_1}]$, finite on a neighborhood of $0$. The <strong>Cramér-Chernoff theorem</strong> says: the empirical mean $\\bar X_n = \\frac{1}{n}\\sum_{i=1}^n X_i$ satisfies a large-deviation principle,</p>\n\n$$\\frac{1}{n}\\log P(\\bar X_n \\approx x) \\;\\xrightarrow{n\\to\\infty}\\; -I(x),$$\n\n<p>where the <strong>rate function</strong> $I$ is the Legendre transform of $\\Lambda$:</p>\n\n$$I(x) \\;=\\; \\Lambda^*(x) \\;=\\; \\sup_{\\theta\\in\\mathbb{R}}\\bigl(\\theta x - \\Lambda(\\theta)\\bigr).$$\n\n<p>The rate is convex, vanishes at $\\mu = \\mathbb{E}[X_1]$, and recovers Gaussian behaviour $I(x)\\approx (x-\\mu)^2/(2\\sigma^2)$ near the mean (the <a href=\"./probability-theory.html#clt\" data-auto-inline-link=\"1\" data-concept-id=\"central-limit-theorem\" data-blurb=\"For i.i.d.\\ $X_n$ with mean $\\mu$ and variance $0&lt;\\sigma^2&lt;\\infty$, $\\sqrt N(\\bar X_N-\\mu)/\\sigma$ converges in distribution to $\\mathcal{N}(0,1)$.\">central limit theorem</a>). Far from the mean it is exponentially decaying with a non-Gaussian shape — large deviations are dominated by the <em>most likely improbable path</em> rather than by the typical fluctuation.</p>\n\n<div class=\"note\"><strong>Gärtner-Ellis theorem.</strong> The Cramér theorem extends from i.i.d. sums to general dependent sequences whenever the limit\n$$\\Lambda(\\theta) \\;=\\; \\lim_{n\\to\\infty}\\frac{1}{n}\\log\\mathbb{E}\\bigl[e^{n\\theta\\,Y_n}\\bigr]$$\nexists and is differentiable. Then $Y_n$ satisfies a large-deviation principle with rate $I = \\Lambda^*$. This is the workhorse of equilibrium statistical mechanics: in the canonical ensemble, the empirical mean energy $\\bar E_n$ has CGF $\\Lambda(\\theta) = -(\\beta-\\theta) f(\\beta - \\theta) + \\beta f(\\beta)$ where $f$ is the free energy density, and the rate function is the <em>entropy density</em> as a function of energy. Free energy and entropy are Legendre dual rate functions.</div>\n\n<p>The bridge to thermodynamics is now sharp:</p>\n\n<table class=\"plain\">\n<thead><tr><th>statistical mechanics</th><th>large deviations</th></tr></thead>\n<tbody>\n<tr><td>free energy $\\beta f(\\beta)$</td><td>cumulant generating function $\\Lambda(\\theta)$</td></tr>\n<tr><td>entropy density $s(\\epsilon)$</td><td>rate function $I(x)$</td></tr>\n<tr><td>Legendre relation $\\beta f = \\beta\\epsilon - s$</td><td>Legendre relation $\\Lambda = (\\Lambda^*)^* = I^*$</td></tr>\n<tr><td>$\\partial s/\\partial\\epsilon = \\beta$ defines temperature</td><td>$I'(x) = \\theta^*(x)$ defines the conjugate variable</td></tr>\n<tr><td>concavity of $s(\\epsilon)$ &amp; $\\Leftrightarrow$ ensemble equivalence</td><td>convex duality $I = \\Lambda^*$ requires concave $s$</td></tr>\n</tbody>\n</table>\n\n<p>Phase transitions are non-analyticities of $\\beta f(\\beta)$ — equivalently, breakdowns of Legendre duality between $\\Lambda$ and $I$. When $s(\\epsilon)$ has a flat segment (latent heat), the dual $\\Lambda$ has a corner; ensemble inequivalence appears in exactly this regime.</p>\n\n<p><strong>Fluctuation-dissipation.</strong> A second triumph of the formalism: equilibrium fluctuations encode the <em>response</em> of the system to small external perturbations. Consider a system with Hamiltonian $H$ perturbed to $H - hB$ for small $h$. To linear order the change in the equilibrium average of $A$ is</p>\n\n$$\\delta\\langle A\\rangle \\;=\\; h\\,\\beta\\bigl(\\langle AB\\rangle_0 - \\langle A\\rangle_0\\langle B\\rangle_0\\bigr) \\;+\\; O(h^2),$$\n\n<p>where averages with subscript $0$ are computed in the unperturbed Gibbs measure. The <strong>response coefficient</strong> $\\chi_{AB} = \\beta\\,\\mathrm{Cov}(A, B)$ is exactly an equilibrium fluctuation. Specializing: heat capacity = energy-energy variance, magnetic susceptibility = magnetization-magnetization variance, conductivity = current-current correlation (Kubo). The slogan: <em>noise equals response</em>.</p>\n\n"
+          "html": "<section id=\"large-deviations-equilibrium\">\n<h2>7. How rare is a large deviation?</h2>\n<p>We saw that a large body practically never leaves its best state. But how rare exactly is a deviation? We take $n$ arrows, and each of them is coupled to all others in the same way. The energy depends only on the mean $m$ of all arrows. It is $-n\\bigl(\\frac{m^2}2+hm\\bigr)$. There are $\\binom nk$ microstates with $k$ arrows up, and for them $m=\\frac{2k}n-1$. So we can compute the chance of each mean exactly. The curve shows these chances, divided by the largest one.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "ensemble-planes",
           "params": {
-            "widgetId": "w-cramer",
-            "title": "Cramér rate function for Bernoulli($p=1/2$)",
-            "hint": "slide $n$ — histogram concentrates at the mean",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "cramer-n",
-                "label": "$n$:",
-                "min": 2,
-                "max": 200,
-                "value": 20,
-                "format": "separate",
-                "step": 1
-              },
-              {
-                "type": "span",
-                "id": "cramer-nval",
-                "text": "20"
-              },
-              {
-                "type": "button",
-                "id": "cramer-resample",
-                "text": "resample 5000"
-              }
-            ],
-            "svg": {
-              "id": "cramer-svg",
-              "viewBox": "0 0 360 230",
-              "width": "100%",
-              "height": 230,
-              "title": "Empirical mean of n Bernoulli(1/2) draws vs Cramér rate function"
-            },
-            "readout": {
-              "id": "cramer-out"
-            },
-            "bodyScript": "<script>\n(function(){\n  const svg = document.getElementById('cramer-svg');\n  const out = document.getElementById('cramer-out');\n  const sN = document.getElementById('cramer-n');\n  const lN = document.getElementById('cramer-nval');\n  const btn = document.getElementById('cramer-resample');\n  let samples = [];\n  function resample(){\n    const n = parseInt(sN.value, 10);\n    samples = [];\n    for(let i=0;i<5000;i++){\n      let s = 0;\n      for(let k=0;k<n;k++) s += (Math.random()<0.5 ? 1 : 0);\n      samples.push(s/n);\n    }\n  }\n  function I(x){\n    if(x <= 0 || x >= 1) return Infinity;\n    return x*Math.log(2*x) + (1-x)*Math.log(2*(1-x));\n  }\n  function render(){\n    const n = parseInt(sN.value, 10);\n    lN.textContent = n.toString();\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const __vb = (svg.getAttribute(\"viewBox\") || \"0 0 100 100\").split(/\\s+/);\n    const W = parseFloat(__vb[2]) || 100, H = parseFloat(__vb[3]) || 100;\n    const padL=40, padR=14, padT=14, padB=36;\n    const Wp = W-padL-padR, Hp = H-padT-padB;\n    const X = x => padL + x*Wp;\n    const NB = 30;\n    const counts = new Array(NB).fill(0);\n    for(const v of samples){\n      const b = Math.min(NB-1, Math.floor(v*NB));\n      counts[b]++;\n    }\n    const maxC = Math.max(1, ...counts);\n    // axes\n    svg.appendChild(SVG('line',{x1:padL,y1:padT+Hp,x2:padL+Wp,y2:padT+Hp,stroke:'var(--mute)','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:padL,y1:padT,x2:padL,y2:padT+Hp,stroke:'var(--mute)','stroke-width':1}));\n    // x ticks\n    for(const xv of [0,0.25,0.5,0.75,1]){\n      svg.appendChild(SVG('line',{x1:X(xv),y1:padT+Hp,x2:X(xv),y2:padT+Hp+3,stroke:'var(--mute)','stroke-width':1}));\n      const t = SVG('text',{x:X(xv),y:padT+Hp+16,'text-anchor':'middle','font-size':10,fill:'var(--mute)'});\n      t.textContent = xv.toString(); svg.appendChild(t);\n    }\n    const xl = SVG('text',{x:padL+Wp,y:padT+Hp+30,'text-anchor':'end','font-size':11,fill:'var(--mute)'});\n    xl.textContent = 'X̄_n'; svg.appendChild(xl);\n    // histogram\n    for(let b=0;b<NB;b++){\n      const x0 = X(b/NB), x1 = X((b+1)/NB);\n      const h = counts[b]/maxC*Hp;\n      svg.appendChild(SVG('rect',{x:x0,y:padT+Hp-h,width:(x1-x0)*0.95,height:h,fill:'var(--cyan)',opacity:0.5}));\n    }\n    // Cramér theory curve\n    // density ∝ e^{-n I(x)}, normalize peak to 1\n    const pts = [];\n    let yMax = 0;\n    const xs = [];\n    for(let i=0;i<=200;i++){\n      const x = i/200;\n      const r = Math.exp(-n*I(x));\n      xs.push([x, r]);\n      if(r>yMax) yMax = r;\n    }\n    if(yMax > 0){\n      for(const [x, r] of xs){\n        const yPx = padT + Hp - (r/yMax)*Hp;\n        pts.push([X(x), yPx]);\n      }\n      const d = 'M' + pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' L');\n      svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--yellow)','stroke-width':2}));\n    }\n    // mean line\n    svg.appendChild(SVG('line',{x1:X(0.5),y1:padT,x2:X(0.5),y2:padT+Hp,stroke:'var(--violet)','stroke-width':1,'stroke-dasharray':'3 2'}));\n    // sample stats\n    const meanS = samples.reduce((a,b)=>a+b,0)/samples.length;\n    const varS = samples.reduce((a,b)=>a+(b-meanS)*(b-meanS),0)/samples.length;\n    const sdS = Math.sqrt(varS);\n    out.textContent =\n      `n = ${n}\\nsample mean = ${meanS.toFixed(4)}  (theoretical: 0.5)\\nsample sd = ${sdS.toFixed(4)}  (CLT: 1/(2√n) = ${(0.5/Math.sqrt(n)).toFixed(4)})\\n` +\n      `tail at X̄ = 0.7: theory rate -log P/n ≈ I(0.7) = ${I(0.7).toFixed(4)}\\n` +\n      `→ Cramér: P(X̄_n ≥ 0.7) ≈ exp(-n · ${I(0.7).toFixed(3)}) = ${Math.exp(-n*I(0.7)).toExponential(2)}`;\n  }\n  function refresh(){ resample(); render(); }\n  sN.addEventListener('input', refresh);\n  btn.addEventListener('click', refresh);\n  refresh();\n})();\n</script>",
-            "wrapperHasId": true
+            "widgetId": "w-sm-wells",
+            "title": "The chances of the mean",
+            "hint": "choose the number of arrows, the field and the temperature",
+            "figure": "wells",
+            "controls": "<div class=\"row\" id=\"we-n\" role=\"group\" aria-label=\"The number of arrows\"><span class=\"small\">arrows:</span><button type=\"button\" data-v=\"20\">$20$</button><button type=\"button\" data-v=\"100\">$100$</button><button type=\"button\" data-v=\"500\">$500$</button></div><div class=\"row\" id=\"we-h\" role=\"group\" aria-label=\"The field\"><span class=\"small\">$h=$</span><button type=\"button\" data-v=\"0\">$0$</button><button type=\"button\" data-v=\"0.05\">$0.05$</button></div><div class=\"row\"><label for=\"we-t\">$T$</label><input id=\"we-t\" type=\"range\" min=\"5\" max=\"20\" step=\"1\" value=\"15\" aria-label=\"The temperature, in tenths\"><span id=\"we-t-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n<p class=\"small\">5000 samples of $\\bar X_n$, the empirical mean of $n$ Bernoulli$(1/2)$ draws. The cyan histogram is the empirical distribution of $\\bar X_n$; the yellow Cramér curve is the prediction $\\propto e^{-n I(x)}$ with $I(x) = x\\log(2x) + (1-x)\\log(2(1-x))$ (the entropy of a $\\mathrm{Ber}(x)$ relative to $\\mathrm{Ber}(1/2)$). Near the mean $1/2$ the histogram is approximately Gaussian; in the tails the Cramér rate dominates.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./large-deviations.html#cramer\">Cramér's theorem</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>For large $n$ we have $\\binom nk\\approx e^{n\\,s(m)}$. Here $s(m)$ is the entropy of one arrow with the mean $m$, that is, of the chances $\\frac{1+m}2$ and $\\frac{1-m}2$. With the weight of Boltzmann this gives the following.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $f(m)=-\\frac{m^2}2-hm-T\\,s(m)$ be the free energy for each arrow. For large $n$ the chance of a mean near $m$ is about\n<p style=\"text-align:center\">$\\displaystyle e^{-n\\,I(m)},\\qquad I(m)=\\frac{f(m)-\\min f}T.$</p>\nMore exactly: $-\\frac1n$ times the logarithm of the chance tends to $I(m)$. The tops of the hills, and the bottom of the valley between two hills, lie, in the limit, at the solutions of $m=\\tanh\\frac{m+h}T$.</div>\n<p><strong>Proof.</strong> By the formula of Stirling, $\\frac1n\\ln\\binom nk$ differs from $s(m)$ by at most a constant times $\\frac{\\ln n}n$. So the weight of $m$ is $e^{-nf(m)/T}$ up to a factor that is not larger than a power of $n$. There are only $n+1$ values of $m$, so the sum of all weights is $e^{-n\\min f/T}$ up to such a factor. This gives $I$. For the last claim, $s'(m)=-\\frac12\\ln\\frac{1+m}{1-m}$. This is $-u$ for $m=\\tanh u$. So $f'(m)=0$ means $m+h=Tu$. $\\square$</p>\n<p>So here mean-field theory is exact in the limit. A statement of the form “the chance is about $e^{-nI}$” is called a <a href=\"./large-deviations.html\">large deviation principle</a>. Without any coupling it is the <a href=\"./large-deviations.html#cramer\">theorem of Cramér</a> for coins. The free energy of physics is the rate at which the chances of deviations become small.</p>\n<h3>Noise and answer</h3>\n<p>The pattern of section 2 is general. Let $M$ be a quantity, such as the sum of all arrows, and let the energy contain the term $-hM$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> For a finite number of states, $\\displaystyle\\frac{d\\langle M\\rangle}{dh}=\\frac{\\langle M^2\\rangle-\\langle M\\rangle^2}T$.</div>\n<p><strong>Proof.</strong> The weights are $e^{-(E_i-hM_i)/T}$. So $\\langle M\\rangle=T\\frac{d}{dh}\\ln Z$, and the second derivative of $\\ln Z$ gives the variance divided by $T^2$, as in section 2. $\\square$</p>\n<p>The left side is the <strong>answer</strong> of the system to a small push. The right side is its <strong>noise</strong>, the variation without any push. So we can find out how a system will react if we only watch it. Near a critical point the arrows vary together over long distances. The noise is large, and so is the answer.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -596,15 +408,19 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-cramer"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n<!-- =============================================================== -->\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./large-deviations.html#cramer\">Cramér's theorem</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -613,7 +429,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>8. Connections</h2>\n\n<p>Statistical mechanics is unusual among graduate subjects: it is at once a settled body of techniques (canonical ensemble, partition functions, mean-field), a still-active research area (ensemble inequivalence in long-range systems, glasses, non-equilibrium steady states, fluctuation theorems), and a continuous source of mathematical structures absorbed by adjacent fields. The renormalization group propagated from criticality into quantum field theory; large deviations migrated from rare-event analysis into Donsker-Varadhan theory of <a href=\"./probability-theory.html#markov\" data-auto-inline-link=\"1\" data-concept-id=\"markov-chains\" data-blurb=\"A memoryless stochastic process on a state space; steps compose by multiplying transition matrices, and a finite chain that is irreducible and aperiodic converges to its unique stationary distribution.\">Markov chains</a> and KPZ universality; the Ising-CFT bridge motivates entire programs in conformal bootstrap and integrable systems.</p>\n\n<ul>\n<li><a href=\"./hamiltonians-classical-mechanics.html#hamilton-eq\">Hamiltonians &amp; classical mechanics — Liouville's theorem</a> — the volume-preservation property that makes the microcanonical ensemble dynamically consistent.</li>\n<li><a href=\"./information-theory.html#entropy\">Information theory — Shannon entropy</a> — the same $-\\sum p_i\\log p_i$ as Gibbs entropy; statistical mechanics is the maximum-entropy formalism applied to fixed mean energy.</li>\n<li><a href=\"./large-deviations.html#cramer\">Large deviations — Cramér's theorem</a> — the rigorous probabilistic backbone of equilibrium thermodynamic potentials as Legendre transforms of cumulant generating functions.</li>\n<li><a href=\"./gauge-theory.html#lattice-gauge\">Gauge theory — lattice gauge theory</a> — Wilson's lattice formulation borrows the partition-function language wholesale; confinement is a phase transition of the lattice theory.</li>\n<li><a href=\"./stochastic-calculus.html#sde\">Stochastic calculus — Langevin and Fokker-Planck</a> — non-equilibrium statistical mechanics adds white noise to Hamiltonian flow; equilibrium recovers Boltzmann from the fluctuation-dissipation balance.</li>\n<li><a href=\"./dynamical-systems.html#ergodic\">Dynamical systems — ergodic theory</a> — the rigorous ergodic hypothesis that justifies the microcanonical assumption is a question of mixing on the energy shell.</li>\n</ul>\n</section>\n\n"
+          "html": "<section id=\"connections\">\n<h2>8. Where to go next</h2>\n<ul>\n<li>Entropy as a measure of information: <a href=\"./information-theory.html\">information theory</a>.</li>\n<li>Exact rates for rare events: <a href=\"./large-deviations.html\">large deviations</a>.</li>\n<li>Another model with a sudden change: <a href=\"./percolation.html\">percolation</a>.</li>\n<li>The critical point of the square lattice and its symmetries: <a href=\"./conformal-field-theory.html\">conformal field theory</a>.</li>\n<li>Particles that are pushed by random forces: <a href=\"./stochastic-calculus.html\">stochastic calculus</a>.</li>\n<li>Long motions and their time means: <a href=\"./dynamical-systems.html\">dynamical systems</a>.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }
