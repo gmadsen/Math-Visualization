@@ -662,6 +662,21 @@ const PAGES = [
     quiz: 'sc-ito-integral',
   },
   {
+    // Mathematical biology. Plane figures of js/figures/life-planes.mjs.
+    page: 'mathematical-biology.html',
+    interact: [
+      { widget: 'w-life-drift', range: '#dr-n' },
+      { widget: 'w-life-moran', range: '#mo-r' },
+      { widget: 'w-life-limit', range: '#li-n' },
+      { widget: 'w-life-tree', click: '#tr-go [data-v="new"]' },
+      { widget: 'w-life-web', click: '#we-go [data-v="go"]' },
+      { widget: 'w-life-crowd', range: '#cr-e' },
+      { widget: 'w-life-game', drag: '#w-life-game-board [data-key="p"]', by: [20, -10] },
+      { widget: 'w-life-load', drag: '#w-life-load-board [data-key="q"]', by: [0, -40] },
+    ],
+    quiz: 'mb-wright-fisher',
+  },
+  {
     // p-adic numbers. Plane figures of js/figures/padic-planes.mjs, and an inline-code-cell (Web Worker sandbox).
     page: 'p-adic-numbers.html',
     interact: [
