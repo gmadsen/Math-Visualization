@@ -6,42 +6,65 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "On the cotangent bundle $T^*Q$ with canonical coordinates $(q^i,p_i)$, the tautological 1-form is $\\theta=\\sum p_i\\,dq^i$. The canonical symplectic form is then:",
+          "q": "Which data decide the whole motion of a mass on a spring?",
           "choices": [
-            "$\\omega = d\\theta = \\sum dp_i\\wedge dq^i$",
-            "$\\omega = \\theta\\wedge\\theta$",
-            "$\\omega = \\sum p_i\\,dp_i + q^i\\,dq^i$",
-            "$\\omega = -d^2\\theta = 0$"
+            "The position at one time",
+            "The energy",
+            "The position and the momentum at one time",
+            "The momentum at one time"
+          ],
+          "answer": 2,
+          "explain": "Two masses can have the same position and different momenta, and then they move apart. The energy is the same for all states on a circle."
+        },
+        {
+          "type": "numeric",
+          "q": "A system has the Lagrange function $L=\\frac32v^2$. What is the momentum for the velocity $v=2$?",
+          "answer": 6,
+          "tol": 0.000001,
+          "explain": "$p=\\frac{\\partial L}{\\partial v}=3v$."
+        },
+        {
+          "type": "numeric",
+          "q": "Two points move freely in space. What is the dimension of their phase space?",
+          "answer": 12,
+          "tol": 0.000001,
+          "explain": "There are $6$ positions, and each has a momentum."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "For which $L$ can we not use $p$ instead of $v$?",
+          "choices": [
+            "$L=v^4-2v^2$",
+            "$L=\\frac{v^2}2+qv$",
+            "$L=(1+q^2)v^2$",
+            "$L=v^2-q^4$"
           ],
           "answer": 0,
-          "hint": "$\\omega$ is by definition the exterior derivative of the tautological 1-form (up to sign convention).",
-          "explain": "By construction $\\omega = -d\\theta = \\sum dq^i\\wedge dp_i = \\sum dp_i\\wedge dq^i$ depending on sign convention. Either sign gives a closed non-degenerate 2-form. Note $\\theta\\wedge\\theta=0$ since $\\theta$ is a 1-form."
+          "explain": "The slope $4v^3-4v$ takes the value $0$ at $v=-1,0,1$. For the others the slope is $2v$, $v+q$ and $2(1+q^2)v$, and each value occurs once.",
+          "hint": "Compute $\\frac{\\partial L}{\\partial v}$ and ask whether it takes a value twice."
+        },
+        {
+          "type": "numeric",
+          "q": "Let $L=\\frac{v^2}2+3v$. What is $H$ as a function of $p$, at $p=5$?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "$p=v+3$, so $v=2$, and $H=pv-L=10-(2+6)=2$. In general $H=\\frac{(p-3)^2}2$.",
+          "hint": "Find $v$ for $p=5$ first."
         },
         {
           "type": "mcq",
-          "q": "If $\\dim Q = n$, what is $\\dim T^*Q$, and why is this the right dimension for phase space?",
+          "q": "Why is the momentum a cotangent vector and not a tangent vector?",
           "choices": [
-            "$n$ — only positions are physical.",
-            "$2n$ — a state needs both position and conjugate momentum.",
-            "$n+1$ — one extra dimension for time.",
-            "$n^2$ — momenta form a matrix."
+            "It is always larger than the velocity.",
+            "It has more components than the velocity.",
+            "It is constant along the motion.",
+            "It takes a velocity and gives the number $\\sum p_iv_i$, which does not depend on the coordinates."
           ],
-          "answer": 1,
-          "hint": "Newton's second law is second-order in $q$; converting to first order doubles the variables.",
-          "explain": "Each fibre $T^*_qQ$ has dimension $n$, so $T^*Q$ has dimension $2n$. This matches the phase-space dimension demanded by mechanics: a second-order ODE in $q$ becomes a first-order system in $(q,p)$, which is what Hamilton's equations realise on $T^*Q$."
-        },
-        {
-          "type": "mcq",
-          "q": "Why are the canonical coordinates $(q^i,p_i)$ on $T^*Q$ automatically Darboux coordinates?",
-          "choices": [
-            "Because $T^*Q$ is contractible.",
-            "Because $\\omega = \\sum dp_i\\wedge dq^i$ already has the Darboux normal form in those coordinates.",
-            "Because every chart is a Darboux chart.",
-            "Because Hamilton's equations require it."
-          ],
-          "answer": 1,
-          "hint": "Darboux's theorem promises such coordinates exist; on $T^*Q$ they're already built in.",
-          "explain": "Darboux's theorem says any symplectic manifold has local coordinates in which $\\omega = \\sum dp_i\\wedge dq^i$. On $T^*Q$ the construction $\\omega = -d\\theta$ produces this form directly in the natural fibred coordinates — no further straightening needed."
+          "answer": 3,
+          "explain": "A cotangent vector is a linear function on the tangent vectors. Without a metric there is no natural way to turn one into the other.",
+          "hint": "What can one do with a momentum and a velocity?"
         }
       ]
     },
@@ -50,42 +73,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "For the simple harmonic oscillator $H = \\tfrac{p^2}{2m} + \\tfrac{1}{2}m\\omega^2 q^2$, Hamilton's equations are:",
+          "q": "Let $H=\\frac{p^2}{2m}+V(q)$. What are the equations of Hamilton?",
           "choices": [
-            "$\\dot q = m\\omega^2 q,\\ \\dot p = -p/m$",
-            "$\\dot q = p/m,\\ \\dot p = -m\\omega^2 q$",
-            "$\\dot q = -m\\omega^2 q,\\ \\dot p = p/m$",
-            "$\\dot q = p,\\ \\dot p = q$"
+            "$\\dot q=V'(q)$, $\\dot p=\\frac pm$",
+            "$\\dot q=-\\frac pm$, $\\dot p=V'(q)$",
+            "$\\dot q=\\frac pm$, $\\dot p=-V'(q)$",
+            "$\\dot q=p$, $\\dot p=q$"
           ],
+          "answer": 2,
+          "explain": "$\\dot q=\\frac{\\partial H}{\\partial p}$ and $\\dot p=-\\frac{\\partial H}{\\partial q}$. The second equation says that the change of the momentum is the force."
+        },
+        {
+          "type": "numeric",
+          "q": "A ball moves in the potential $V=\\frac{q^4}4-\\frac{q^2}2$ with the mass $1$. It starts at $q=0$ with $p=1$. What is its momentum when it arrives at $q=\\sqrt2$ for the first time?",
           "answer": 1,
-          "hint": "$\\dot q = \\partial H/\\partial p,\\ \\dot p = -\\partial H/\\partial q$.",
-          "explain": "Differentiating: $\\partial H/\\partial p = p/m$ so $\\dot q = p/m$. And $\\partial H/\\partial q = m\\omega^2 q$, so $\\dot p = -m\\omega^2 q$. Eliminating $p$ recovers $\\ddot q + \\omega^2 q = 0$."
+          "tol": 0.000001,
+          "explain": "The energy is $\\frac12$. At $q=\\sqrt2$ the potential is $1-1=0$, so $p^2=1$. The ball comes from the left, so $p=1$. On the way back it is there with $p=-1$."
         },
         {
           "type": "mcq",
-          "q": "Why is the Hamiltonian $H$ automatically conserved along trajectories of $X_H$?",
+          "q": "What does the theorem of Liouville say?",
           "choices": [
-            "Because $\\omega$ is non-degenerate.",
-            "Because $X_H(H) = dH(X_H) = \\omega(X_H,X_H) = 0$ by antisymmetry of $\\omega$.",
-            "Because $H$ is positive.",
-            "It's not — $H$ can change in time."
+            "The flow preserves the distance of two states.",
+            "The flow preserves the volume in the phase space.",
+            "The flow preserves the momentum.",
+            "Every motion comes back to its start."
           ],
           "answer": 1,
-          "hint": "Apply the defining identity $\\iota_{X_H}\\omega = dH$ to $X_H$ itself.",
-          "explain": "By definition $\\iota_{X_H}\\omega = dH$, so $dH(X_H) = \\omega(X_H,X_H) = 0$ since $\\omega$ is alternating. Hence $H$ is constant along the flow — energy conservation is geometric, not a separate axiom."
+          "explain": "The divergence of the velocity $(\\dot q,\\dot p)$ is $0$. Distances may grow."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "A ball in the potential with two pits $V=\\frac{q^4}4-\\frac{q^2}2$ starts with the energy $-\\frac18$. What does it do?",
+          "choices": [
+            "It passes the hill again and again.",
+            "It swings in one pit for ever.",
+            "It comes to rest at the bottom of a pit.",
+            "It comes to rest on the top of the hill."
+          ],
+          "answer": 1,
+          "explain": "The top of the hill has the energy $0$. The energy at the bottoms is $-\\frac14$, so the ball is not at rest there. Without friction it never stops.",
+          "hint": "Compare the energy with the height of the hill and of the bottoms."
         },
         {
           "type": "mcq",
-          "q": "Liouville's theorem says the Hamiltonian flow preserves which structure?",
+          "q": "Friction gives $\\dot q=p$, $\\dot p=-q-p$. Is there a function $H$ with these equations as its equations of Hamilton?",
           "choices": [
-            "Euclidean distance in phase space.",
-            "The phase-space volume form $\\omega^n/n!$.",
-            "The number of trajectories passing through a point.",
-            "The Hamiltonian's value at the origin."
+            "Yes, $H=\\frac{p^2+q^2}2$",
+            "Yes, $H=\\frac{p^2+q^2}2+pq$",
+            "No, because the equations are linear",
+            "No, because the divergence of the velocity is $-1$ and not $0$"
           ],
-          "answer": 1,
-          "hint": "Phase-space volume is the top exterior power of $\\omega$.",
-          "explain": "$\\mathcal{L}_{X_H}\\omega = d(\\iota_{X_H}\\omega) + \\iota_{X_H}d\\omega = d(dH) + 0 = 0$. So $X_H$ preserves $\\omega$, hence its top power $\\omega^n/n!$ — the phase-space volume. Distances and trajectory counts are not preserved in general."
+          "answer": 3,
+          "explain": "For every $H$ the divergence is $\\frac{\\partial^2H}{\\partial q\\partial p}-\\frac{\\partial^2H}{\\partial p\\partial q}=0$.",
+          "hint": "Compute $\\frac{\\partial\\dot q}{\\partial q}+\\frac{\\partial\\dot p}{\\partial p}$."
+        },
+        {
+          "type": "numeric",
+          "q": "Let $H=qp$. A motion starts at $q=1$, $p=6$. What is $p$ when $q=3$?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "$H=6$ is constant along the motion, so $p=\\frac6q$.",
+          "hint": "Which quantity is conserved?"
         }
       ]
     },
@@ -94,42 +145,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A diffeomorphism $\\varphi\\colon T^*Q\\to T^*Q$ is called canonical (symplectic) when:",
+          "q": "When is a map of the phase space canonical?",
           "choices": [
-            "$\\varphi$ preserves the Hamiltonian.",
-            "$\\varphi^*\\omega = \\omega$.",
-            "$\\varphi$ is linear in $(q,p)$.",
-            "$\\varphi$ is a translation."
+            "If it preserves the form $\\omega$",
+            "If it preserves the energy",
+            "If it is linear",
+            "If it preserves all distances"
           ],
-          "answer": 1,
-          "hint": "The defining condition is preservation of the symplectic form, not of any particular Hamiltonian.",
-          "explain": "Canonical/symplectic means $\\varphi^*\\omega=\\omega$. This implies that Hamilton's equations transform covariantly: if $\\varphi^*\\omega=\\omega$ then the flow of $X_H$ pulls back to the flow of $X_{H\\circ\\varphi}$. Linearity is unnecessary; preserving a specific $H$ is a stronger condition."
+          "answer": 0,
+          "explain": "This is the condition $\\Phi^*\\omega=\\omega$. No energy function occurs in it."
+        },
+        {
+          "type": "numeric",
+          "q": "The map $Q=3q$, $P=ap$ is canonical. What is $a$?",
+          "answer": 0.3333333333333333,
+          "tol": 0.001,
+          "explain": "Areas are multiplied by $3a$, so $3a=1$."
         },
         {
           "type": "mcq",
-          "q": "A type-1 generating function $S(q,Q)$ defines a canonical transformation by which formulas?",
+          "q": "What is the function $W$ in the equation of Hamilton and Jacobi?",
           "choices": [
-            "$p = \\partial S/\\partial q,\\ P = -\\partial S/\\partial Q$",
-            "$p = -\\partial S/\\partial Q,\\ P = \\partial S/\\partial q$",
-            "$p = \\partial S/\\partial t,\\ P = \\partial S/\\partial t$",
-            "$p = qQ,\\ P = q+Q$"
+            "The energy at the end of the motion",
+            "The time that the motion needs",
+            "The action of the motion, as a function of its end and its time",
+            "The momentum at the start"
           ],
-          "answer": 0,
-          "hint": "Old momentum is the partial of $S$ with respect to old position; new momentum is the negative partial in the new position.",
-          "explain": "The condition $p\\,dq - P\\,dQ = dS$ on a Lagrangian graph in $T^*(Q\\times Q)$ unpacks to $p = \\partial S/\\partial q,\\ P = -\\partial S/\\partial Q$. Different sign conventions exist; this is the standard one."
+          "answer": 2,
+          "explain": "Its derivatives are the momentum at the end and minus the energy."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A free mass $m=2$ starts at $0$ and has the action $W=\\frac{x^2}t$. With which momentum does it arrive at $x=3$ after the time $t=2$?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "$\\frac{\\partial W}{\\partial x}=\\frac{2x}t=3$. This is $m$ times the velocity $\\frac32$.",
+          "hint": "Which derivative of $W$ is the momentum?"
         },
         {
           "type": "mcq",
-          "q": "The Hamilton–Jacobi equation $\\partial S/\\partial t + H(q,\\partial S/\\partial q,t) = 0$ comes from looking for a generating function $S$ such that:",
+          "q": "Which canonical map does the function $S(q,Q)=qQ$ give?",
           "choices": [
-            "the new Hamiltonian $K$ vanishes identically, so the new coordinates are constants of motion.",
-            "$S$ is harmonic.",
-            "$S$ is positive.",
-            "$S$ depends only on $t$."
+            "$Q=q$, $P=p$",
+            "$Q=p$, $P=q$",
+            "$Q=p$, $P=-q$",
+            "$Q=-q$, $P=-p$"
           ],
-          "answer": 0,
-          "hint": "If $K=0$ then $\\dot Q = \\dot P = 0$.",
-          "explain": "Choosing $S$ so the transformed Hamiltonian $K = H + \\partial S/\\partial t$ vanishes makes the new coordinates $(Q,P)$ constants of motion: integrating Hamilton's equations is reduced to solving the (single, nonlinear, first-order) Hamilton–Jacobi PDE."
+          "answer": 2,
+          "explain": "$p=\\frac{\\partial S}{\\partial q}=Q$ and $P=-\\frac{\\partial S}{\\partial Q}=-q$. This is a turn by a right angle. The map $Q=p$, $P=q$ is a reflection and changes the sign of areas.",
+          "hint": "Use $p=\\frac{\\partial S}{\\partial q}$ and $P=-\\frac{\\partial S}{\\partial Q}$."
+        },
+        {
+          "type": "mcq",
+          "q": "A rule for a computer preserves areas in the phase space of the spring exactly. What follows?",
+          "choices": [
+            "It computes the exact motion.",
+            "It preserves the energy exactly.",
+            "Small regions keep their area, but the energy can still have an error.",
+            "The computed points stay on a circle."
+          ],
+          "answer": 2,
+          "explain": "The second rule of this section is an example. Its points lie on an ellipse and not on a circle.",
+          "hint": "Think of the second rule for the spring."
         }
       ]
     },
@@ -138,42 +217,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "If $f\\in C^\\infty(T^*Q)$ satisfies $\\{f,H\\}=0$, then along the flow of $X_H$:",
+          "q": "The energy of a system does not change when we shift all its parts in the direction $x$. What is conserved?",
           "choices": [
-            "$f$ grows linearly in time.",
-            "$f$ is conserved: $\\dot f = 0$.",
-            "$f$ vanishes identically.",
-            "$f$ equals $H$."
+            "The total momentum in the direction $x$",
+            "The position of the first part",
+            "The angular momentum round the $x$-axis",
+            "The volume of the system"
           ],
-          "answer": 1,
-          "hint": "Recall $\\dot f = X_H(f) = \\{f,H\\}$.",
-          "explain": "Along the Hamiltonian flow, $\\dot f = X_H(f) = \\omega(X_f,X_H) = \\{f,H\\}$. So $\\{f,H\\}=0$ exactly means $f$ is a first integral. This is Noether in Poisson form: symmetries (functions Poisson-commuting with $H$) are conserved quantities."
+          "answer": 0,
+          "explain": "The flow of the total momentum is the shift. The shift preserves $H$, so $\\{f,H\\}=0$."
         },
         {
-          "type": "mcq",
-          "q": "For a free particle in $\\mathbb{R}^3$ with $H = |p|^2/(2m)$, which symmetry corresponds to conservation of linear momentum $p_i$?",
-          "choices": [
-            "Time translation.",
-            "Spatial translation $q^i\\mapsto q^i + a$.",
-            "Rotation about the origin.",
-            "Galilean boost."
-          ],
-          "answer": 1,
-          "hint": "Translation in $q^i$ is generated by $p_i$.",
-          "explain": "The flow of $X_{p_i}$ is the translation $q^i \\mapsto q^i + t$, leaving all $p_j$ and $|p|^2$ unchanged. Since $\\{p_i,H\\} = 0$, the translation is a symmetry and $p_i$ is conserved. Time translation gives energy conservation; rotations give angular momentum."
-        },
-        {
-          "type": "mcq",
-          "q": "Which conserved quantity does the rotational symmetry $q\\mapsto Rq,\\ p\\mapsto Rp$ ($R\\in SO(3)$) of a central-potential Hamiltonian $H = |p|^2/(2m) + V(|q|)$ produce?",
-          "choices": [
-            "Energy $H$.",
-            "Linear momentum $p$.",
-            "Angular momentum $L = q\\times p$.",
-            "The Laplace–Runge–Lenz vector."
-          ],
+          "type": "numeric",
+          "q": "Two masses with the momenta $4$ and $-1$ interact only by a spring between them. Later the first one has the momentum $1$. What is the momentum of the second one?",
           "answer": 2,
-          "hint": "Rotations are generated by angular momentum components.",
-          "explain": "Each component $L_i$ generates rotations about axis $i$ via the Poisson bracket. For a rotationally symmetric $H$, $\\{L_i,H\\}=0$, so $L=q\\times p$ is conserved. The LRL vector is the additional Kepler-specific symmetry beyond rotations."
+          "tol": 0.000001,
+          "explain": "The sum $3$ is conserved."
+        },
+        {
+          "type": "mcq",
+          "q": "A function $f(q,p)$ has $\\{f,H\\}=0$. What does this mean?",
+          "choices": [
+            "$f$ is constant along each motion.",
+            "$f$ grows with constant speed.",
+            "$f$ is $0$.",
+            "$f$ is a multiple of $H$."
+          ],
+          "answer": 0,
+          "explain": "$\\{f,H\\}$ is the speed with which $f$ changes along a motion."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "A mass moves in space in the potential $V=x^2+y^2$. Which quantity is not conserved?",
+          "choices": [
+            "The momentum in the direction $z$",
+            "The angular momentum round the $z$-axis",
+            "The energy",
+            "The momentum in the direction $x$"
+          ],
+          "answer": 3,
+          "explain": "Shifts in the direction $z$ and rotations round the $z$-axis preserve $V$. A shift in the direction $x$ does not.",
+          "hint": "Which motions of space preserve $x^2+y^2$?"
+        },
+        {
+          "type": "numeric",
+          "q": "Let $H=\\frac{p^2}2+q$ and $f=qp$. What is $\\{f,H\\}$ at $q=1$, $p=3$?",
+          "answer": 8,
+          "tol": 0.000001,
+          "explain": "$\\frac{\\partial f}{\\partial q}\\frac{\\partial H}{\\partial p}-\\frac{\\partial f}{\\partial p}\\frac{\\partial H}{\\partial q}=p\\cdot p-q\\cdot1=9-1$.",
+          "hint": "$\\{f,H\\}=\\frac{\\partial f}{\\partial q}\\frac{\\partial H}{\\partial p}-\\frac{\\partial f}{\\partial p}\\frac{\\partial H}{\\partial q}$"
+        },
+        {
+          "type": "mcq",
+          "q": "What is the flow of the function $f=\\frac{q^2+p^2}2$?",
+          "choices": [
+            "A shift of $q$",
+            "A rotation of the plane of $q$ and $p$",
+            "A stretch of $q$ and a shrinking of $p$",
+            "A shift of $p$"
+          ],
+          "answer": 1,
+          "explain": "$\\dot q=p$, $\\dot p=-q$. If the energy depends only on $q^2+p^2$, this rotation preserves it.",
+          "hint": "Write down the equations of Hamilton with $f$ in the place of $H$."
         }
       ]
     },
@@ -181,43 +288,71 @@
       "title": "Integrability and KAM",
       "questions": [
         {
-          "type": "mcq",
-          "q": "A Hamiltonian system on a $2n$-dimensional symplectic manifold is Liouville integrable when there exist:",
-          "choices": [
-            "$2n$ constants of motion of any kind.",
-            "$n$ functionally independent first integrals $f_1=H,f_2,\\dots,f_n$ that pairwise Poisson-commute.",
-            "A single conserved energy.",
-            "$n$ first integrals that anti-commute."
-          ],
-          "answer": 1,
-          "hint": "Count: $n$ commuting integrals on a $2n$-manifold.",
-          "explain": "Liouville–Arnold requires $n$ functionally independent first integrals in involution ($\\{f_i,f_j\\}=0$). On a regular compact common level set, the joint flows give a free $\\mathbb{R}^n$ action whose orbits are tori $T^n$; action-angle coordinates linearise the dynamics on each torus."
+          "type": "numeric",
+          "q": "For a system with $H=\\frac{p^2}{2m}+V(q)$ and one position $q$, the area inside the curve of the energy $E$ is $A(E)=6E$. How long does one round take?",
+          "answer": 6,
+          "tol": 0.000001,
+          "explain": "The time is $\\frac{dA}{dE}$."
         },
         {
           "type": "mcq",
-          "q": "In action-angle coordinates $(I,\\theta)$, an integrable Hamiltonian becomes $H=H(I)$ alone. Hamilton's equations then read:",
+          "q": "How many conserved functions with brackets $0$ make a system with $n$ positions integrable?",
           "choices": [
-            "$\\dot I = 0,\\ \\dot\\theta = \\partial H/\\partial I$ — actions are constant, angles wind at frequencies $\\omega(I)$.",
-            "$\\dot I = -I,\\ \\dot\\theta = \\theta$.",
-            "Both $I$ and $\\theta$ oscillate.",
-            "$\\dot I = \\theta,\\ \\dot\\theta = I$."
+            "$1$",
+            "$n$",
+            "$n^2$",
+            "$2n$"
+          ],
+          "answer": 1,
+          "explain": "The energy is one of them. The derivatives must be linearly independent at almost every point."
+        },
+        {
+          "type": "mcq",
+          "q": "Two angles on a torus have the speeds $1$ and $\\sqrt2$. What is true?",
+          "choices": [
+            "The path closes after some time.",
+            "The path stops.",
+            "The path stays away from its start.",
+            "The path never closes, but it comes back as near as one wants."
+          ],
+          "answer": 3,
+          "explain": "If the path closed after $n$ turns, $n\\sqrt2$ would be a whole number. Good fractions for $\\sqrt2$ give good returns."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "For $V=\\frac{q^4}4$ the area inside the curve of the energy $E$ is $cE^{3/4}$. The energy grows from $1$ to $16$. By which factor does the time of one round change?",
+          "answer": 0.5,
+          "tol": 0.000001,
+          "explain": "$T=\\frac34cE^{-1/4}$, and $16^{-1/4}=\\frac12$.",
+          "hint": "Take the derivative of the area."
+        },
+        {
+          "type": "mcq",
+          "q": "Which tori survive a small disturbance by the theorem of Kolmogorov, Arnold and Moser?",
+          "choices": [
+            "Those whose speeds are far from all rational relations",
+            "All of them",
+            "Those on which all paths are closed",
+            "None of them"
           ],
           "answer": 0,
-          "hint": "Since $H$ is independent of $\\theta$, $\\partial H/\\partial\\theta = 0$.",
-          "explain": "$\\dot I_i = -\\partial H/\\partial\\theta_i = 0$ and $\\dot\\theta_i = \\partial H/\\partial I_i = \\omega_i(I)$. Each invariant torus carries a linear flow with frequency vector $\\omega(I)$; the dynamics is quasi-periodic."
+          "explain": "The condition $|k\\cdot w|\\ge\\gamma|k|^{-\\tau}$ says that no whole numbers $k$ nearly give a relation. Tori with relations are in general destroyed.",
+          "hint": "What does the condition on $k_1w_1+\\dots+k_nw_n$ say?"
         },
         {
           "type": "mcq",
-          "q": "The KAM theorem (Kolmogorov–Arnold–Moser) says that under a small non-degenerate perturbation $H_\\varepsilon = H_0(I) + \\varepsilon H_1(I,\\theta)$ of an integrable $H_0$:",
+          "q": "For the rotor with small kicks some curves from left to right survive. Why can the momentum of a point then not grow for ever?",
           "choices": [
-            "All invariant tori are destroyed for any $\\varepsilon>0$.",
-            "Most invariant tori survive — those with sufficiently Diophantine (badly approximable) frequency vectors.",
-            "Only the tori with rational frequencies survive.",
-            "The system becomes chaotic everywhere."
+            "The kicks become weaker.",
+            "The energy is conserved.",
+            "A point cannot get from one side of such a curve to the other one.",
+            "Every point lies on such a curve."
           ],
-          "answer": 1,
-          "hint": "Resonant (rational-frequency) tori are exactly the ones that break.",
-          "explain": "KAM: tori whose frequency vectors $\\omega(I)$ satisfy a Diophantine condition $|k\\cdot\\omega| \\geq \\gamma|k|^{-\\tau}$ persist as smooth deformations for small $\\varepsilon$. The rationally resonant tori shatter into Birkhoff zones with thin chaotic layers — visible in numerical experiments as the gradual onset of disorder."
+          "answer": 2,
+          "explain": "The map is continuous and carries the curve to itself, and so it carries each side to itself. The same curves repeat in each turn of $p$.",
+          "hint": "What does the map do with the region below the curve?"
         }
       ]
     },
@@ -226,42 +361,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The 1D harmonic oscillator $H = \\tfrac{p^2}{2m} + \\tfrac{1}{2}m\\omega^2 q^2$ has phase portrait consisting of:",
+          "q": "A planet has the energy $H=\\frac{|p|^2}2-\\frac1r\\lt0$ and an angular momentum that is not $0$. What is its path?",
           "choices": [
-            "Parabolas opening upward.",
-            "Concentric ellipses (level sets of $H$) traversed at angular frequency $\\omega$.",
-            "Straight lines.",
-            "A single fixed point."
+            "A spiral into the centre",
+            "An ellipse with the centre of the force in its middle",
+            "An ellipse with the centre of the force in a focus",
+            "A hyperbola"
           ],
-          "answer": 1,
-          "hint": "Level sets of a positive-definite quadratic form are ellipses.",
-          "explain": "Since $H$ is a positive-definite quadratic form in $(q,p)$, each level set $\\{H=E\\}$ is an ellipse. The flow rotates at angular frequency $\\omega$ in the appropriately scaled coordinates $(q,p/m\\omega)$ — the iconic phase portrait of the harmonic oscillator."
+          "answer": 2,
+          "explain": "For the spring potential $\\frac{r^2}2$ the centre of the force is in the middle of the ellipse. For gravity it is in a focus."
         },
         {
           "type": "mcq",
-          "q": "What makes the Kepler problem $H = |p|^2/(2m) - k/|q|$ super-integrable?",
+          "q": "Which conserved quantity does gravity $V=-\\frac kr$ have, but not every potential $V(r)$?",
           "choices": [
-            "It admits no conserved quantities.",
-            "Beyond energy and angular momentum, the Laplace–Runge–Lenz vector $A = p\\times L - mk\\hat q$ is also conserved, giving more independent integrals than dimensions of phase space allow generically.",
-            "It has only one degree of freedom.",
-            "The orbits are not closed."
+            "The vector of Laplace, Runge and Lenz",
+            "The energy",
+            "The angular momentum",
+            "The total mass"
           ],
+          "answer": 0,
+          "explain": "It points along the long axis of the ellipse, so the ellipse does not turn."
+        },
+        {
+          "type": "numeric",
+          "q": "A body of mass $1$ moves with $V=-\\frac1r$ on a circle with the radius $1$. What is its speed?",
           "answer": 1,
-          "hint": "Closed orbits are a strong constraint — only the harmonic oscillator and the Kepler/Coulomb potential have all bounded orbits closed (Bertrand's theorem).",
-          "explain": "Generic integrable systems on a $2n$-manifold have $n$ commuting integrals. Kepler has $n+1$: $H$, $L = q\\times p$, and the LRL vector $A$. The extra symmetry is hidden $SO(4)$ (for bound states), and it's why Kepler orbits close into ellipses rather than precessing."
+          "tol": 0.000001,
+          "explain": "The force $\\frac1{r^2}=1$ must be $\\frac{v^2}r$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A body of mass $1$ with $V=-\\frac1r$ is at the distance $2$ from the centre. What is the smallest speed with which it can leave for ever?",
+          "answer": 1,
+          "tol": 0.000001,
+          "explain": "The energy $\\frac{v^2}2-\\frac12$ must be at least $0$.",
+          "hint": "What sign must the energy have?"
         },
         {
           "type": "mcq",
-          "q": "Geodesic flow on a Riemannian manifold $(M,g)$ is the Hamiltonian flow on $T^*M$ for which Hamiltonian?",
+          "q": "Which potential makes all bounded paths closed?",
           "choices": [
-            "$H = 0$.",
-            "$H(q,p) = \\tfrac{1}{2} g^{ij}(q) p_i p_j$, the dual metric on cotangent fibres.",
-            "$H(q,p) = |q|^2$.",
-            "$H(q,p) = p_1 p_2\\cdots p_n$."
+            "$V=-\\frac1r-\\frac1{r^2}$",
+            "$V=r$",
+            "$V=r^4$",
+            "$V=3r^2$"
+          ],
+          "answer": 3,
+          "explain": "By the theorem of Bertrand only $-\\frac kr$ and $kr^2$ have this property. For $3r^2$ both coordinates swing with the same period.",
+          "hint": "Remember the theorem of Bertrand."
+        },
+        {
+          "type": "mcq",
+          "q": "For $H=\\frac12\\sum g^{ij}(q)p_ip_j$ on a curved space, what are the motions?",
+          "choices": [
+            "Curves that fall to the lowest point",
+            "Geodesics with constant speed",
+            "Points at rest",
+            "Closed curves only"
           ],
           "answer": 1,
-          "hint": "Kinetic energy with no potential.",
-          "explain": "Take the Riemannian metric $g_{ij}$, raise indices to $g^{ij}$, and form $H = \\tfrac{1}{2} g^{ij}p_ip_j$. Hamilton's equations reproduce the geodesic equation; trajectories project to geodesics on $M$. Geometric mechanics often starts here."
+          "explain": "There is no potential, so the kinetic energy, and with it the speed, is constant. The equations of Euler and Lagrange are the equations of a geodesic.",
+          "hint": "There is only kinetic energy. What does this say about the speed?"
         }
       ]
     }
