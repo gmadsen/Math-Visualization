@@ -1,82 +1,41 @@
 {
   "topic": "optimal-control-and-dynamic-programming",
   "title": "Optimal control and dynamic programming",
-  "hero": "<section class=\"hero\">\n  <h1>Optimal control and dynamic programming</h1>\n  <p class=\"sub\">Two ways to ask the same question. <em>Pontryagin</em>: among all control trajectories, which one minimises cost? — answered by adjoint co-states and a pointwise Hamiltonian maximisation. <em>Bellman</em>: how good is the best policy from <em>here</em>? — answered by a value function that satisfies a first-order PDE, <a href=\"./mathematical-finance.html#hjb\" data-auto-inline-link=\"1\" data-concept-id=\"mf-hjb\" data-blurb=\"Dynamic programming for a controlled diffusion $dX_t=b(t,X_t,u_t)\\,dt+\\sigma(t,X_t,u_t)\\,dB_t$ with running cost $f$ gives the value function $V(t,x)$ satisfying $\\partial_t V+\\sup_u\\{\\mathcal{L}^uV+f\\}=0$; the supremum over admissible controls collapses the curse of dimensionality into a nonlinear PDE, and Merton&#39;s problem is its prototypical closed-form instance.\">the Hamilton–Jacobi–Bellman equation</a>. The two views are dual: HJB characteristics <em>are</em> Pontryagin extremals. Together they give the optimal-feedback law that closes the loop on every modern controller from autopilots to portfolio rebalancing.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Optimal control and dynamic programming</h1>\n  <p class=\"sub\">How do we steer a car, a rocket or a game so that the cost is as small as possible? There are two great ideas: to follow one path with a price for each part of the state, and to compute the best cost for every state, from the end backwards.</p>\n</section>",
   "sections": [
     {
       "id": "problem",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"problem\">\n<h2>1. The optimal-control problem</h2>\n\n<p>A controlled dynamical system is an ODE whose right-hand side is steerable:</p>\n$$\\dot x(t) \\;=\\; f(x(t),\\,u(t),\\,t), \\qquad x(0) = x_0,\\quad t\\in[0,T].$$\n<p>Here $x(t)\\in\\mathbb{R}^n$ is the <strong>state</strong> (position, velocity, account balance, temperature profile…) and $u(t)\\in U\\subset\\mathbb{R}^m$ is the <strong>control</strong> (steering angle, thrust, trading rate, valve setting). The <em>admissible</em> controls are measurable $u\\colon[0,T]\\to U$; the set $U$ may be a box, a sphere, or a finite menu of discrete settings.</p>\n\n<p>The reward of running policy $u(\\cdot)$ from $x_0$ is the <strong>cost functional</strong> in <em>Bolza form</em>:</p>\n$$J\\bigl[u(\\cdot)\\bigr] \\;=\\; \\int_0^T L\\bigl(x(t),u(t),t\\bigr)\\,dt \\;+\\; \\Phi\\bigl(x(T)\\bigr).$$\n<p>$L$ is the <strong>running cost</strong> (fuel burned per second, control effort squared, <a href=\"./online-learning.html#regret\" data-auto-inline-link=\"1\" data-concept-id=\"ol-regret\" data-blurb=\"Regret compares your total loss with that of the best single expert, not with a rival who sees the future. Every rule without randomness can be forced to a regret of $\\frac T2$ by two experts.\">regret</a> accumulated); $\\Phi$ is the <strong>terminal cost</strong> (distance to target, payoff at expiry). The optimal-control problem is</p>\n$$u^*(\\cdot) \\;=\\; \\operatorname*{arg\\,min}_{u(\\cdot)\\,\\in\\,\\mathcal{U}_{\\rm ad}} J[u(\\cdot)] \\quad\\text{subject to}\\quad \\dot x = f(x,u,t),\\ x(0)=x_0.$$\n\n<h3>Existence, controllability, reachability</h3>\n<p>Two preliminaries decide whether the optimisation even makes sense.</p>\n<ul>\n  <li><strong>Reachability.</strong> The <em>reachable set</em> $\\mathcal{R}_T(x_0)$ is the set of states $x(T)$ producible by some admissible control. If the target lies outside $\\mathcal{R}_T(x_0)$, the constrained problem is infeasible.</li>\n  <li><strong>Controllability.</strong> A system is <em>locally controllable</em> at $x_0$ if $\\mathcal{R}_T(x_0)$ contains a neighbourhood of $x_0$ for every $T>0$. For linear time-invariant $\\dot x = Ax + Bu$, the <em>Kalman rank condition</em> $\\operatorname{rank}[B \\mid AB \\mid \\cdots \\mid A^{n-1}B] = n$ is the textbook criterion.</li>\n  <li><strong>Existence of an optimal control.</strong> By Filippov's theorem, if $U$ is compact, $f$ and $L$ are continuous with $f$ linear-in-$u$ (or $f(x,U,t)$ convex), and the reachable set is bounded, a minimiser exists. The convexity of $f$-in-$u$ is the optimal-control analog of weak lower semicontinuity in the calculus of variations.</li>\n</ul>\n\n<p>One slogan to keep at hand: <em>without <a href=\"./feedback-control.html#reach\" data-auto-inline-link=\"1\" data-concept-id=\"fb-controllability\" data-blurb=\"Every state can be steered to every other exactly when $(B\\ AB\\ \\cdots\\ A^{n-1}B)$ has rank $n$. The states reachable from $0$ form a subspace that $A$ sends into itself.\">controllability</a>, the question is wrong; without convexity, the answer might not exist.</em></p>\n\n"
+          "html": "<section id=\"problem\">\n<h2>1. A car that must stop</h2>\n<p>A car stands on a straight road. It should come to a mark at the place $0$. In each step we may push it forward, push it back, or let it roll. Let $x_n$ be its place and $v_n$ its speed before the step $n+1$. The push $u_{n+1}$ is $-1$, $0$ or $1$, and\n<p style=\"text-align:center\">$\\displaystyle x_{n+1}=x_n+v_n,\\qquad v_{n+1}=v_n+u_{n+1}.$</p>\nSo a push changes the speed at once, but the place only one step later. We have three steps. From which starts can the car reach the mark? And from which ones can it <em>stop</em> there? Each push that is not $0$ costs one unit of fuel.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "steering-planes",
           "params": {
-            "widgetId": "w-reach",
-            "title": "Reachable set of a double integrator",
-            "hint": "drag T &amp; bound · watch the funnel sweep",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "reach-T",
-                "label": "horizon $T$",
-                "min": 0.5,
-                "max": 3,
-                "value": 1.5,
-                "format": "separate",
-                "step": 0.05
-              },
-              {
-                "type": "span",
-                "id": "reach-T-out",
-                "class": "readout",
-                "text": "T = 1.50"
-              },
-              {
-                "type": "slider",
-                "id": "reach-U",
-                "label": "bound $|u|\\le u_{\\mathrm{max}}$",
-                "min": 0.2,
-                "max": 2,
-                "value": 1,
-                "format": "separate",
-                "step": 0.05
-              },
-              {
-                "type": "span",
-                "id": "reach-U-out",
-                "class": "readout",
-                "text": "u_max = 1.00"
-              }
-            ],
-            "svg": {
-              "id": "reach-svg",
-              "viewBox": "0 0 580 320",
-              "width": 580,
-              "height": 320,
-              "title": "Reachable set in (position, velocity) of a double integrator with bounded control"
-            },
-            "readout": {
-              "id": "reach-out"
-            },
-            "bodyScript": "<script>\n/* ============================ §1 reachable-set widget ============================ */\n(function(){\n  const svg = $(\"#reach-svg\"), TS=$(\"#reach-T\"), TO=$(\"#reach-T-out\"),\n        US=$(\"#reach-U\"), UO=$(\"#reach-U-out\"), out=$(\"#reach-out\");\n  const W=580, H=320, padL=46, padR=20, padT=20, padB=40;\n  function plant(T, umax){\n    // double integrator with |u|<=umax, x(0)=0, xdot(0)=0\n    // reachable set boundary: for x = (q, qdot)\n    // Apply bang-bang u=+/-umax over a fraction s of the horizon, then switch.\n    // Resulting (q, qdot) sweeps the boundary as the switch time varies.\n    const pts = [];\n    const N = 60;\n    for(let i=0;i<=N;i++){\n      const s = i/N; // switch fraction\n      // u = +umax on [0, sT], -umax on [sT, T]: qdot(T) = umax*sT - umax*(T-sT) = umax*(2s-1)*T\n      // q(T) = ... computed below\n      const t1 = s*T, t2 = T - t1;\n      // segment 1: qdot = umax*t, q = umax*t^2/2; ends at (q1, qdot1)\n      const q1 = umax*t1*t1/2, qd1 = umax*t1;\n      // segment 2: qdot = qd1 - umax*tau, q = q1 + qd1*tau - umax*tau^2/2; tau in [0,t2]\n      const q2 = q1 + qd1*t2 - umax*t2*t2/2;\n      const qd2 = qd1 - umax*t2;\n      pts.push([q2, qd2]);\n    }\n    // mirror by swapping signs of u (symmetric boundary)\n    const all = pts.concat(pts.slice().reverse().map(p=>[-p[0],-p[1]]));\n    return all;\n  }\n  function sample(T, umax){\n    // sample interior with piecewise-constant random u\n    const pts = [];\n    for(let k=0;k<200;k++){\n      let q=0, qd=0;\n      const steps = 8;\n      const dt = T/steps;\n      for(let i=0;i<steps;i++){\n        const u = umax*(2*Math.random()-1);\n        q += qd*dt + 0.5*u*dt*dt;\n        qd += u*dt;\n      }\n      pts.push([q,qd]);\n    }\n    return pts;\n  }\n  function render(){\n    svg.innerHTML = \"\";\n    const T = parseFloat(TS.value), umax = parseFloat(US.value);\n    TO.textContent = `T = ${T.toFixed(2)}`;\n    UO.textContent = `u_max = ${umax.toFixed(2)}`;\n    const bnd = plant(T, umax);\n    const smp = sample(T, umax);\n    // determine plot range from boundary\n    let xmin=Infinity, xmax=-Infinity, ymin=Infinity, ymax=-Infinity;\n    for(const p of bnd){\n      if(p[0]<xmin) xmin=p[0]; if(p[0]>xmax) xmax=p[0];\n      if(p[1]<ymin) ymin=p[1]; if(p[1]>ymax) ymax=p[1];\n    }\n    const pad = 0.2;\n    const dx=(xmax-xmin)||1, dy=(ymax-ymin)||1;\n    xmin -= pad*dx; xmax += pad*dx; ymin -= pad*dy; ymax += pad*dy;\n    const sx = x => padL + (x-xmin)/(xmax-xmin)*(W-padL-padR);\n    const sy = y => padT + (ymax-y)/(ymax-ymin)*(H-padT-padB);\n    // frame\n    svg.appendChild(SVG(\"rect\",{x:padL,y:padT,width:W-padL-padR,height:H-padT-padB,\n      fill:\"none\",stroke:\"var(--line)\"}));\n    // axes through origin\n    svg.appendChild(SVG(\"line\",{x1:padL,y1:sy(0),x2:W-padR,y2:sy(0),\n      stroke:\"var(--line)\",\"stroke-dasharray\":\"2,3\"}));\n    svg.appendChild(SVG(\"line\",{x1:sx(0),y1:padT,x2:sx(0),y2:H-padB,\n      stroke:\"var(--line)\",\"stroke-dasharray\":\"2,3\"}));\n    // axis labels\n    const xl = SVG(\"text\",{x:W-padR-6, y:sy(0)-6, \"text-anchor\":\"end\",\"font-size\":11,fill:\"var(--mute)\"});\n    xl.textContent = \"position q\"; svg.appendChild(xl);\n    const yl = SVG(\"text\",{x:sx(0)+6, y:padT+12, \"text-anchor\":\"start\",\"font-size\":11,fill:\"var(--mute)\"});\n    yl.textContent = \"velocity dq/dt\"; svg.appendChild(yl);\n    // sampled interior\n    const g = SVG(\"g\",{fill:\"var(--yellow)\",\"fill-opacity\":0.35});\n    for(const p of smp){\n      g.appendChild(SVG(\"circle\",{cx:sx(p[0]),cy:sy(p[1]),r:1.8}));\n    }\n    svg.appendChild(g);\n    // boundary\n    const d = bnd.map((p,i)=>`${i===0?\"M\":\"L\"}${sx(p[0])} ${sy(p[1])}`).join(\" \")+\" Z\";\n    svg.appendChild(SVG(\"path\",{d, fill:\"none\", stroke:\"var(--cyan)\",\"stroke-width\":1.8}));\n    // legend\n    const lg = SVG(\"text\",{x:padL+10,y:padT+16,\"font-size\":11,fill:\"var(--cyan)\"});\n    lg.textContent = \"boundary ∂R_T(0)\"; svg.appendChild(lg);\n    const lg2 = SVG(\"text\",{x:padL+10,y:padT+30,\"font-size\":11,fill:\"var(--yellow)\"});\n    lg2.textContent = \"sampled interior\"; svg.appendChild(lg2);\n    out.textContent = `reachable set at T=${T.toFixed(2)}: q ∈ [${xmin.toFixed(2)}, ${xmax.toFixed(2)}], dq/dt ∈ [${ymin.toFixed(2)}, ${ymax.toFixed(2)}]    corners reached by bang-bang u = ±u_max`;\n  }\n  TS.addEventListener(\"input\", render);\n  US.addEventListener(\"input\", render);\n  render();\n})();\n</script>",
-            "wrapperHasId": true,
-            "trailingProse": "Plant $\\ddot q = u$, $|u|\\le u_{\\mathrm{max}}$, started at the origin. The reachable set in $(q,\\dot q)$ at time $T$ is a parallelogram-like region traced by all admissible inputs. The two extremal corners come from bang-bang controls $u\\equiv +u_{\\mathrm{max}}$ and $u\\equiv -u_{\\mathrm{max}}$ (Pontryagin already at work). The yellow filled region is $\\mathcal{R}_T(0)$ sampled by random piecewise-constant $u(\\cdot)$; the cyan outline is the exact boundary (a quadratic curve in $(q,\\dot q)$)."
+            "widgetId": "w-oc-push",
+            "title": "Three pushes for a car",
+            "hint": "drag the start and choose the pushes",
+            "figure": "push",
+            "controls": "<div class=\"row\" id=\"pu-1\" role=\"group\" aria-label=\"The push number 1\"><span class=\"small\">push 1</span><button type=\"button\" data-v=\"-1\">$-1$</button><button type=\"button\" data-v=\"0\">$0$</button><button type=\"button\" data-v=\"1\">$1$</button></div><div class=\"row\" id=\"pu-2\" role=\"group\" aria-label=\"The push number 2\"><span class=\"small\">push 2</span><button type=\"button\" data-v=\"-1\">$-1$</button><button type=\"button\" data-v=\"0\">$0$</button><button type=\"button\" data-v=\"1\">$1$</button></div><div class=\"row\" id=\"pu-3\" role=\"group\" aria-label=\"The push number 3\"><span class=\"small\">push 3</span><button type=\"button\" data-v=\"-1\">$-1$</button><button type=\"button\" data-v=\"0\">$0$</button><button type=\"button\" data-v=\"1\">$1$</button></div><div class=\"row\" id=\"pu-k\" role=\"group\" aria-label=\"What the figure shows\"><span class=\"small\">show</span><button type=\"button\" data-v=\"path\">my way</button><button type=\"button\" data-v=\"all\">all starts</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./dynamical-systems.html#orbits\">Orbits, flows, and vector fields</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>This is a problem of <strong>optimal control</strong>. It has four parts:</p>\n<ul>\n<li>a <strong>state</strong> $x$: all that we must know now to compute the future, here the place <em>and</em> the speed;</li>\n<li>a <strong>control</strong> $u$ from a set $U$ of allowed values;</li>\n<li>a rule for the next state, $x_{n+1}=f(x_n,u_{n+1})$, or in continuous time $\\dot x=f(x,u)$;</li>\n<li>a <strong>cost</strong> that should be as small as possible, in continuous time\n<p style=\"text-align:center\">$\\displaystyle J=\\int_0^TL\\bigl(x(t),u(t)\\bigr)\\,dt+\\Phi\\bigl(x(T)\\bigr).$</p></li>\n</ul>\n<p>Here $L$ is the price per time on the way, for example for fuel, and $\\Phi$ is the price of the state at the end. There may also be a condition at the end, such as “the car rests”. As the figure shows, such a condition makes the set of possible starts smaller.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let the place $x_0$ and the speed $v_0$ be whole numbers. In three steps the car can reach the mark exactly if $|x_0+3v_0|\\le3$. To rest there it needs a start from a smaller set. From rest it can do this only if $|x_0|\\le2$.</div>\n<p><strong>Proof.</strong> We compute $x_3=x_0+3v_0+2u_1+u_2$ and $v_3=v_0+u_1+u_2+u_3$. The number $2u_1+u_2$ takes all whole values from $-3$ to $3$. This gives the first claim. For $v_0=0$ and $v_3=0$ we need $u_1+u_2=-u_3$, so $|u_1+u_2|\\le1$. Then $2u_1+u_2=u_1+(u_1+u_2)$ is at most $2$. The pushes $1,0,-1$ and $1,-1,0$ give $2$ and $1$. $\\square$</p>\n<p>Which states can be reached at all, if there is no limit on the pushes? For linear systems there is a simple test with the rank of a matrix. It is on the page about <a href=\"./feedback-control.html#reach\">feedback control</a>.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./optimal-control-and-dynamic-programming.html#euler-lagrange\">Optimal control and dynamic programming</a> · Euler–Lagrange detour and Bolza form</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -85,7 +44,27 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./dynamical-systems.html#orbits\">Orbits, flows, and vector fields</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./optimal-control-and-dynamic-programming.html#euler-lagrange\">Optimal control and dynamic programming</a> · The best path without a limit on the control</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -94,30 +73,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"euler-lagrange\">\n<h2>2. The Euler–Lagrange detour and Bolza form</h2>\n\n<p>Strip away the control constraint $u\\in U$ and the problem reduces to <em>calculus of variations</em>: minimise $\\int_0^T L(x,\\dot x,t)\\,dt$ over curves $x\\colon[0,T]\\to\\mathbb{R}^n$ with fixed endpoints. The first-order necessary condition is the <strong>Euler–Lagrange equation</strong></p>\n$$\\boxed{\\;\\frac{d}{dt}\\,\\partial_{\\dot x} L \\;=\\; \\partial_x L.\\;}$$\n\n<p>To see how it lives inside optimal control: take $f(x,u,t)=u$ (so $\\dot x = u$ — the control <em>is</em> the velocity), no terminal cost, and impose no control constraint. Then the minimisation</p>\n$$\\min_{u}\\int_0^T L(x,u,t)\\,dt \\quad\\text{s.t.}\\quad \\dot x = u$$\n<p>is precisely the calculus-of-variations problem $\\min_x \\int_0^T L(x,\\dot x,t)\\,dt$. The Euler–Lagrange equation governs every smooth extremal.</p>\n\n<h3>Bolza, Mayer, Lagrange — the same cost in three dresses</h3>\n<p>Three classical formulations of the cost are equivalent up to a state-augmentation:</p>\n<table class=\"plain\">\n<thead><tr><th>name</th><th>cost</th><th>character</th></tr></thead>\n<tbody>\n<tr><td><em>Lagrange</em></td><td>$\\displaystyle\\int_0^T L(x,u,t)\\,dt$</td><td>integral only</td></tr>\n<tr><td><em>Mayer</em></td><td>$\\Phi(x(T))$</td><td>terminal only</td></tr>\n<tr><td><em>Bolza</em></td><td>$\\displaystyle\\int_0^T L\\,dt + \\Phi(x(T))$</td><td>both</td></tr>\n</tbody>\n</table>\n<p>The trick that converts among them: append the running integral as a new state. Let $x_{n+1}(t)=\\int_0^t L(x,u,s)\\,ds$ with $\\dot x_{n+1}=L$, $x_{n+1}(0)=0$. Then a Lagrange cost becomes a Mayer terminal cost $\\Phi(x(T),x_{n+1}(T)) = x_{n+1}(T)$. Conversely a Mayer cost is trivially Bolza with $L\\equiv 0$. <em>Bolza is the universal container.</em></p>\n\n<h3>Why control breaks Euler–Lagrange</h3>\n<p>The variational derivation rests on perturbing $x$ freely. When $u\\in U$ is a closed set, you can't perturb $u^*$ in every direction — only into $U$. The Euler–Lagrange \"set the derivative to zero\" becomes \"maximise (or minimise) over the admissible cone.\" The correct replacement is the <strong>Pontryagin <a href=\"./harmonic-functions.html#maximum\" data-auto-inline-link=\"1\" data-concept-id=\"hf-maximum-principle\" data-blurb=\"Weak form: a harmonic $u$ on a bounded $\\Omega$ attains $\\sup u$ on $\\partial\\Omega$. Strong form: an interior maximum forces $u$ to be constant on the connected component. Together they yield uniqueness for the Dirichlet problem.\">maximum principle</a></strong>, which we meet next.</p>\n\n"
+          "html": "<section id=\"euler-lagrange\">\n<h2>2. When everything is allowed</h2>\n<p>First we take away the limit on the control. Then we can use an old idea: at the best path a small change makes no difference in the first order.</p>\n<p>Let the control be the speed itself, $\\dot x=u$. The path starts at $x(0)=1$ and lasts for the time $1$. It costs something to be away from $0$, and it costs something to move:\n<p style=\"text-align:center\">$\\displaystyle J=\\tfrac12\\int_0^1\\bigl(x^2+\\dot x^2\\bigr)dt+\\tfrac s2\\,x(1)^2.$</p>\nThe number $s$ is the price for the distance at the end. If the path goes to $0$ fast, the motion is expensive. If it stays near $1$, the distance is expensive. Where should it end, and which form should it have?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "oc-bolza",
+          "slug": "steering-planes",
           "params": {
-            "widgetId": "w-bolza",
-            "title": "Bolza ↔ Mayer state-augmentation",
-            "hint": "flip the toggle · same trajectory, two costs",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-bolza\">\n  <div class=\"hd\"><div class=\"ttl\">Bolza ↔ Mayer state-augmentation</div><div class=\"hint\">flip the toggle · same trajectory, two costs</div></div>\n  <svg id=\"bolza-svg\" viewBox=\"0 0 580 280\" width=\"580\" height=\"280\"><title>Equivalence of Bolza, Lagrange, and Mayer cost formulations via state augmentation</title></svg>\n  <div class=\"row\">\n    <button id=\"bolza-mode-bolza\" class=\"active\">Bolza</button>\n    <button id=\"bolza-mode-mayer\">Mayer (augmented)</button>\n  </div>\n  <div class=\"readout\" id=\"bolza-out\"></div>\n  <div class=\"note small\">Same plant $\\dot q = u$, same control $u(t)=\\sin(\\pi t)$, same horizon $T=1$. Yellow trajectory is the original state $q(t)$; cyan trajectory in <em>Mayer</em> mode is the augmented running-cost coordinate $x_{n+1}(t)=\\int_0^t L\\,ds$ with $L=u^2+(q-0.5)^2$. The Bolza cost $\\int L\\,dt + \\Phi(q(T))$ collapses to the single terminal evaluation $x_{n+1}(T)+\\Phi(q(T))$ in Mayer form.</div>\n</div>",
-            "bodyScript": "<script>\n/* ============================ §2 Bolza/Mayer widget ============================ */\n(function(){\n  const svg = $(\"#bolza-svg\"), bB=$(\"#bolza-mode-bolza\"), bM=$(\"#bolza-mode-mayer\"),\n        out = $(\"#bolza-out\");\n  const W=580, H=280, padL=46, padR=20, padT=20, padB=40;\n  let mode = \"bolza\";\n  // plant: qdot = u, u(t) = sin(pi t), q(0)=0; T=1; L = u^2 + (q-0.5)^2; Phi = q(T)^2/4\n  function simulate(){\n    const N = 200, T = 1, dt = T/N;\n    const qs = [0], xs = [0]; // xs[k] = augmented running-cost coord at t_k\n    let q = 0, x = 0;\n    for(let k=0;k<N;k++){\n      const t = k*dt;\n      const u = Math.sin(Math.PI*t);\n      const L = u*u + (q-0.5)*(q-0.5);\n      q = q + u*dt;\n      x = x + L*dt;\n      qs.push(q); xs.push(x);\n    }\n    return { qs, xs, T };\n  }\n  function render(){\n    svg.innerHTML = \"\";\n    const { qs, xs, T } = simulate();\n    const sx = t => padL + t*(W-padL-padR);\n    let qmin=Infinity,qmax=-Infinity, xmin=0, xmax=-Infinity;\n    for(let i=0;i<qs.length;i++){\n      if(qs[i]<qmin) qmin=qs[i]; if(qs[i]>qmax) qmax=qs[i];\n      if(xs[i]>xmax) xmax=xs[i];\n    }\n    const ymin = Math.min(qmin, xmin)-0.1;\n    const ymax = Math.max(qmax, xmax)+0.1;\n    const sy = y => padT + (ymax-y)/(ymax-ymin)*(H-padT-padB);\n    svg.appendChild(SVG(\"rect\",{x:padL,y:padT,width:W-padL-padR,height:H-padT-padB,\n      fill:\"none\",stroke:\"var(--line)\"}));\n    svg.appendChild(SVG(\"line\",{x1:padL,y1:sy(0),x2:W-padR,y2:sy(0),\n      stroke:\"var(--line)\",\"stroke-dasharray\":\"2,3\"}));\n    // q(t)\n    let pq = \"\";\n    for(let i=0;i<qs.length;i++){\n      const t = i/(qs.length-1);\n      pq += (i===0?\"M\":\"L\")+sx(t)+\" \"+sy(qs[i])+\" \";\n    }\n    svg.appendChild(SVG(\"path\",{d:pq,fill:\"none\",stroke:\"var(--yellow)\",\"stroke-width\":2}));\n    // augmented coord x_{n+1}(t) only in mayer mode\n    if(mode === \"mayer\"){\n      let px = \"\";\n      for(let i=0;i<xs.length;i++){\n        const t = i/(xs.length-1);\n        px += (i===0?\"M\":\"L\")+sx(t)+\" \"+sy(xs[i])+\" \";\n      }\n      svg.appendChild(SVG(\"path\",{d:px,fill:\"none\",stroke:\"var(--cyan)\",\"stroke-width\":2}));\n      const lc = SVG(\"text\",{x:padL+10,y:padT+30,\"font-size\":11,fill:\"var(--cyan)\"});\n      lc.textContent = \"x_{n+1}(t) = ∫₀ᵗ L ds\"; svg.appendChild(lc);\n    }\n    const ly = SVG(\"text\",{x:padL+10,y:padT+16,\"font-size\":11,fill:\"var(--yellow)\"});\n    ly.textContent = \"q(t)\"; svg.appendChild(ly);\n    // x-axis\n    const xl = SVG(\"text\",{x:W-padR-6,y:sy(0)-6,\"text-anchor\":\"end\",\"font-size\":11,fill:\"var(--mute)\"});\n    xl.textContent = \"t\"; svg.appendChild(xl);\n    const Lint = xs[xs.length-1];\n    const Phi = qs[qs.length-1]*qs[qs.length-1]/4;\n    const total = Lint + Phi;\n    if(mode === \"bolza\"){\n      out.textContent = `Bolza cost  =  ∫₀ᵀ L dt  +  Φ(q(T))  =  ${Lint.toFixed(4)}  +  ${Phi.toFixed(4)}  =  ${total.toFixed(4)}`;\n    } else {\n      out.textContent = `Mayer cost (augmented)  =  x_{n+1}(T) + Φ(q(T))  =  ${Lint.toFixed(4)}  +  ${Phi.toFixed(4)}  =  ${total.toFixed(4)}    [same number, terminal-only form]`;\n    }\n  }\n  bB.addEventListener(\"click\", () => { mode=\"bolza\"; bB.classList.add(\"active\"); bM.classList.remove(\"active\"); render(); });\n  bM.addEventListener(\"click\", () => { mode=\"mayer\"; bM.classList.add(\"active\"); bB.classList.remove(\"active\"); render(); });\n  render();\n})();\n</script>"
+            "widgetId": "w-oc-path",
+            "title": "The cheapest path",
+            "hint": "choose the end, the bend and the price $s$",
+            "figure": "path",
+            "controls": "<div class=\"row\" id=\"pa-s\" role=\"group\" aria-label=\"The price s at the end\"><span class=\"small\">$s=$</span><button type=\"button\" data-v=\"0\">$0$</button><button type=\"button\" data-v=\"1\">$1$</button><button type=\"button\" data-v=\"4\">$4$</button></div><div class=\"row\"><label for=\"pa-e\">end</label><input id=\"pa-e\" type=\"range\" min=\"0\" max=\"24\" step=\"1\" value=\"18\" aria-label=\"The end of the path, in twentieths\"><span id=\"pa-e-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"pa-b\">bend</label><input id=\"pa-b\" type=\"range\" min=\"-6\" max=\"6\" step=\"1\" value=\"4\" aria-label=\"The bend of the path, in tenths\"><span id=\"pa-b-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./variational-methods.html#euler-lagrange\">Euler–Lagrange equations</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<div class=\"ok\"><strong>Theorem</strong> (Euler and Lagrange)<strong>.</strong> Let $J=\\int_0^TL(x,\\dot x)\\,dt+\\Phi(x(T))$ with the fixed start $x(0)$. If a smooth path $x(t)$ is the cheapest one, then\n<p style=\"text-align:center\">$\\displaystyle \\frac d{dt}\\frac{\\partial L}{\\partial\\dot x}=\\frac{\\partial L}{\\partial x}\\quad\\text{on the way, and}\\quad\\frac{\\partial L}{\\partial\\dot x}=-\\Phi'(x)\\quad\\text{at the end.}$</p></div>\n<p><strong>Proof.</strong> We change the path to $x+\\varepsilon h$ with a smooth function $h$ and $h(0)=0$. The derivative of $J$ for $\\varepsilon=0$ must be $0$:\n<p style=\"text-align:center\">$\\displaystyle 0=\\int_0^T\\Bigl(\\frac{\\partial L}{\\partial x}h+\\frac{\\partial L}{\\partial\\dot x}\\dot h\\Bigr)dt+\\Phi'h(T)=\\int_0^T\\Bigl(\\frac{\\partial L}{\\partial x}-\\frac d{dt}\\frac{\\partial L}{\\partial\\dot x}\\Bigr)h\\,dt+\\Bigl(\\frac{\\partial L}{\\partial\\dot x}+\\Phi'\\Bigr)h(T).$</p>\nIn the second step we integrated by parts. First we take all $h$ with $h(T)=0$. Then the integral is $0$ for all of them, so the bracket in it is $0$. Now we take an $h$ with $h(T)=1$, and get the second condition. $\\square$</p>\n<p>In the example the equation is $\\ddot x=x$. Its solutions are sums of $e^t$ and $e^{-t}$. The dashed paths in the figure are such solutions. At the end $\\dot x=-s\\,x$. More about this method is on the page about <a href=\"./variational-methods.html#euler-lagrange\">variational methods</a>.</p>\n<p>The price at the end is no real extra. We can add a new state $y$ with $y(0)=0$ and $\\dot y=L$. Then the whole cost is $y(T)+\\Phi(x(T))$, which depends only on the end. And if $\\Phi$ is smooth, we can also write it as an integral, because $\\Phi(x(T))=\\Phi(x(0))+\\int_0^T\\Phi'(x)\\,\\dot x\\,dt$. The three forms of the cost are called after Mayer, Lagrange and Bolza.</p>\n<p>But in the proof we needed changes in <em>both</em> directions, $\\varepsilon\\gt0$ and $\\varepsilon\\lt0$. A car at full power cannot do this. It can only push less, not more.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./optimal-control-and-dynamic-programming.html#pontryagin\">Optimal control and dynamic programming</a> · Pontryagin's maximum principle</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -126,7 +109,27 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./variational-methods.html#euler-lagrange\">Euler–Lagrange equations</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./optimal-control-and-dynamic-programming.html#pontryagin\">Optimal control and dynamic programming</a> · The principle of Pontryagin</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -135,30 +138,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"pontryagin\">\n<h2>3. Pontryagin's maximum principle</h2>\n\n<p>Pontryagin's principle (Soviet school, 1956) is the central <em>necessary condition</em> for an optimal control. It introduces a <strong>co-state</strong> $\\lambda(t)\\in\\mathbb{R}^n$ — the Lagrange multiplier dual to the dynamics constraint $\\dot x = f$ — and packs the optimisation into pointwise Hamiltonian maximisation.</p>\n\n<h3>The control Hamiltonian</h3>\n<p>Define</p>\n$$H(x, u, \\lambda, t) \\;=\\; \\lambda^\\top f(x,u,t) \\;-\\; L(x,u,t).$$\n<p>(Sign convention: many texts write $H = \\lambda^\\top f + L$ and <em>minimise</em>; we use the cleaner \"maximise $H$\" form. The two are equivalent under $\\lambda \\mapsto -\\lambda$.)</p>\n\n<div class=\"note\"><strong>Pontryagin's Maximum Principle.</strong> If $u^*(\\cdot)$ is optimal with state trajectory $x^*(\\cdot)$, then there exists an absolutely continuous co-state $\\lambda^*(\\cdot)$ such that\n$$\\dot x^* \\;=\\; \\partial_\\lambda H \\;=\\; f(x^*,u^*,t),$$\n$$\\dot \\lambda^* \\;=\\; -\\partial_x H \\;=\\; -\\lambda^{*\\top}\\partial_x f + \\partial_x L,$$\n$$u^*(t) \\;=\\; \\operatorname*{arg\\,max}_{u\\in U} H(x^*(t),\\,u,\\,\\lambda^*(t),\\,t)\\quad\\text{a.e.}\\,t,$$\nwith the <em>transversality condition</em> $\\lambda^*(T) = -\\partial_x \\Phi(x^*(T))$.</div>\n\n<h3>The geometric content</h3>\n<p>Three observations make the principle memorable:</p>\n<ol>\n  <li><strong>It's Hamilton's equations.</strong> The state-costate flow $(\\dot x, \\dot\\lambda) = (\\partial_\\lambda H, -\\partial_x H)$ is the canonical Hamiltonian flow on the cotangent bundle $T^*\\mathbb{R}^n$ with $H$ as Hamiltonian. The co-state $\\lambda$ <em>is</em> the conjugate momentum; in mechanics this recovers Hamilton's principle of stationary action.</li>\n  <li><strong>It's pointwise.</strong> The optimisation over $u\\in U$ happens independently at each $t$ — no integrals, no infinite-dimensional optimisation. This is what makes Pontryagin computable.</li>\n  <li><strong>It generates \"bang-bang\" controls.</strong> When $H$ is affine in $u$ on a box $U=[u_{\\mathrm{min}},u_{\\mathrm{max}}]$, the maximiser is at an endpoint: $u^*(t)\\in\\{u_{\\mathrm{min}},u_{\\mathrm{max}}\\}$, switching when $\\partial_u H$ crosses zero. The switching set is determined by the co-state.</li>\n</ol>\n\n<h3>Variational derivation in one frame</h3>\n<p>Suppose $(x^*,u^*)$ is optimal. Augment the cost by the dynamics multiplier:</p>\n$$\\widetilde J = \\int_0^T \\!\\!\\bigl[\\,L(x,u,t) + \\lambda^\\top(f(x,u,t)-\\dot x)\\,\\bigr]\\,dt + \\Phi(x(T)).$$\n<p>Integrate the $\\lambda^\\top\\dot x$ term by parts and identify the integrand as $\\lambda^\\top f - L = H$ (with sign), then collect coefficients of $\\delta x$, $\\delta u$, $\\delta x(T)$:</p>\n<ul>\n  <li>Coefficient of $\\delta x$ vanishes $\\Rightarrow$ $\\dot \\lambda = -\\partial_x H$.</li>\n  <li>Coefficient of $\\delta x(T)$ vanishes $\\Rightarrow$ $\\lambda(T)=-\\partial_x \\Phi$.</li>\n  <li>$\\delta u$ is constrained ($u\\in U$); the directional derivative of $\\widetilde J$ along admissible $\\delta u$ must be non-negative $\\Rightarrow$ $u^*$ <em>maximises</em> $H$ over $U$ pointwise.</li>\n</ul>\n<p>The last is the only step that distinguishes the principle from a calculus-of-variations argument — the constraint $U$ becomes pointwise maximisation rather than $\\partial_u H = 0$.</p>\n\n"
+          "html": "<section id=\"pontryagin\">\n<h2>3. Full power</h2>\n<p>Now the car moves in continuous time: $\\dot x=v$ and $\\dot v=u$ with $-1\\le u\\le1$. It should come to rest at $0$ as soon as possible. What is the best plan? A driver in a hurry would say: full power, and then full brakes. The figure lets us try this. We choose the first push and the time of the switch.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "oc-pmp",
+          "slug": "steering-planes",
           "params": {
-            "widgetId": "w-pmp",
-            "title": "Pontryagin proof scrubber",
-            "hint": "step through the variational derivation",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-pmp\">\n  <div class=\"hd\"><div class=\"ttl\">Pontryagin proof scrubber</div><div class=\"hint\">step through the variational derivation</div></div>\n  <div class=\"row\">\n    <button id=\"pmp-prev\">‹ prev</button>\n    <span class=\"readout\" id=\"pmp-step\" style=\"min-width:60px;flex:0 0 auto;text-align:center\">1 / 5</span>\n    <button id=\"pmp-next\">next ›</button>\n  </div>\n  <div class=\"readout\" id=\"pmp-body\" style=\"min-height:6em\"></div>\n  <svg id=\"pmp-svg\" viewBox=\"0 0 580 200\" width=\"580\" height=\"200\"><title>Pontryagin maximum principle: state-costate Hamiltonian flow diagram</title></svg>\n  <div class=\"note small\">Steps walk through (1) the augmented cost, (2) integration by parts to expose $H$, (3) the $\\delta x$ coefficient giving $\\dot\\lambda$, (4) the $\\delta x(T)$ coefficient giving the transversality condition, (5) pointwise maximisation of $H$ over $U$.</div>\n</div>",
-            "bodyScript": "<script>\n/* ============================ §3 Pontryagin proof scrubber ============================ */\n(function(){\n  const svg = $(\"#pmp-svg\"), prev=$(\"#pmp-prev\"), next=$(\"#pmp-next\"),\n        stepO=$(\"#pmp-step\"), body=$(\"#pmp-body\");\n  const STEPS = [\n    {\n      title: \"Augmented cost\",\n      body: \"Adjoin the dynamics constraint with a co-state multiplier λ(t):\\n  J̃[x,u,λ] = ∫₀ᵀ [ L(x,u,t) + λᵀ(f(x,u,t) − ẋ) ] dt + Φ(x(T))\\nAt the optimum, the constraint holds so J̃ = J. The co-state λ is the price tag the optimum puts on the dynamics.\"\n    },\n    {\n      title: \"Integration by parts\",\n      body: \"Treat the ẋ term: ∫₀ᵀ λᵀ ẋ dt = [λᵀ x]₀ᵀ − ∫₀ᵀ λ̇ᵀ x dt.\\nDefine the control Hamiltonian H(x,u,λ,t) = λᵀ f − L. Then\\n  J̃ = − ∫₀ᵀ [ H + λ̇ᵀ x ] dt + λ(T)ᵀ x(T) − λ(0)ᵀ x(0) + Φ(x(T))\\n(with x(0) fixed, the λ(0)ᵀ x(0) term is constant and drops out).\"\n    },\n    {\n      title: \"δx coefficient → co-state ODE\",\n      body: \"Vary x → x + δx. Linearising J̃ at the optimum:\\n  δJ̃ = − ∫₀ᵀ [ ∂_x H · δx + λ̇ᵀ δx ] dt + (λ(T) + ∂_x Φ)ᵀ δx(T)\\nFor an interior optimum the integrand must vanish for all admissible δx, giving the co-state ODE\\n  λ̇ = − ∂_x H        (running backward in time).\"\n    },\n    {\n      title: \"δx(T) coefficient → transversality\",\n      body: \"The terminal coefficient of δx(T) is λ(T) + ∂_x Φ.\\nFor a free terminal state this must vanish:\\n  λ(T) = − ∂_x Φ(x(T))      (transversality condition).\\nFor fixed terminal state x(T)=x_T the variation δx(T)=0 and this condition is replaced by the corresponding terminal constraint.\"\n    },\n    {\n      title: \"δu pointwise → H-maximisation\",\n      body: \"The variation δu is constrained to U: only directions into U are allowed.\\nThe directional derivative of J̃ along admissible δu reduces to\\n  − ∫₀ᵀ ∂_u H(x*,u*,λ*,t) · δu(t) dt ≥ 0   for all admissible δu.\\nThis is the variational inequality that u* maximises H pointwise over U:\\n  u*(t) = argmax_{u∈U} H(x*(t), u, λ*(t), t).\\nWhen U is open and H is C¹ in u, this collapses to ∂_u H = 0 — but the box / discrete / sphere cases are exactly the new content.\"\n    }\n  ];\n  let idx = 0;\n  function draw(){\n    svg.innerHTML = \"\";\n    const W=580, H=200;\n    const k = idx;\n    // diagram: time line with state x*(t) and co-state lambda*(t)\n    svg.appendChild(SVG(\"line\",{x1:60,y1:100,x2:520,y2:100,stroke:\"var(--mute)\",\"stroke-width\":1}));\n    svg.appendChild(SVG(\"text\",{x:60,y:118,\"font-size\":11,fill:\"var(--mute)\"})).textContent=\"t=0\";\n    svg.appendChild(SVG(\"text\",{x:520,y:118,\"font-size\":11,fill:\"var(--mute)\",\"text-anchor\":\"end\"})).textContent=\"t=T\";\n    // state trajectory (yellow, forward)\n    const xs = [];\n    for(let i=0;i<=40;i++){\n      const t = i/40;\n      const x = 60 + t*460;\n      const y = 100 - 30*Math.sin(2*Math.PI*t);\n      xs.push([x,y]);\n    }\n    if(k>=0){\n      const d = xs.map((p,i)=>`${i===0?\"M\":\"L\"}${p[0]} ${p[1]}`).join(\" \");\n      svg.appendChild(SVG(\"path\",{d,fill:\"none\",stroke:\"var(--yellow)\",\"stroke-width\":2}));\n      const tx = SVG(\"text\",{x:200,y:50,\"font-size\":12,fill:\"var(--yellow)\"});\n      tx.textContent = \"x*(t)\"; svg.appendChild(tx);\n    }\n    // co-state trajectory (cyan, backward) appears at step 3+\n    if(k>=2){\n      const ls = [];\n      for(let i=0;i<=40;i++){\n        const t = i/40;\n        const x = 60 + t*460;\n        const y = 100 + 28*Math.cos(1.5*Math.PI*t) - 5;\n        ls.push([x,y]);\n      }\n      const d = ls.map((p,i)=>`${i===0?\"M\":\"L\"}${p[0]} ${p[1]}`).join(\" \");\n      svg.appendChild(SVG(\"path\",{d,fill:\"none\",stroke:\"var(--cyan)\",\"stroke-width\":2,\"stroke-dasharray\":\"5,3\"}));\n      const tl = SVG(\"text\",{x:200,y:170,\"font-size\":12,fill:\"var(--cyan)\"});\n      tl.textContent = \"λ*(t) — flows backward from λ(T) = −∂_x Φ\"; svg.appendChild(tl);\n    }\n    // terminal arrow at step 4+\n    if(k>=3){\n      svg.appendChild(SVG(\"circle\",{cx:520,cy:75,r:5,fill:\"var(--pink)\"}));\n      const tt = SVG(\"text\",{x:520,y:65,\"font-size\":11,fill:\"var(--pink)\",\"text-anchor\":\"end\"});\n      tt.textContent = \"λ(T) = −∂_x Φ\"; svg.appendChild(tt);\n    }\n    // u-arrows at step 5\n    if(k>=4){\n      for(let i=1;i<=4;i++){\n        const x = 60 + (i/5)*460;\n        svg.appendChild(SVG(\"line\",{x1:x,y1:100,x2:x,y2:130,stroke:\"var(--green)\",\"stroke-width\":1.5}));\n        svg.appendChild(SVG(\"circle\",{cx:x,cy:130,r:3,fill:\"var(--green)\"}));\n      }\n      const tu = SVG(\"text\",{x:300,y:150,\"font-size\":11,fill:\"var(--green)\",\"text-anchor\":\"middle\"});\n      tu.textContent = \"u*(t) = argmax_{u∈U} H\"; svg.appendChild(tu);\n    }\n  }\n  function update(){\n    idx = Math.max(0, Math.min(STEPS.length-1, idx));\n    stepO.textContent = `${idx+1} / ${STEPS.length}`;\n    body.textContent = `${STEPS[idx].title}\\n\\n${STEPS[idx].body}`;\n    draw();\n  }\n  prev.addEventListener(\"click\", () => { idx--; update(); });\n  next.addEventListener(\"click\", () => { idx++; update(); });\n  update();\n})();\n</script>"
+            "widgetId": "w-oc-switch",
+            "title": "One switch",
+            "hint": "drag the start, choose the first push and the time of the switch",
+            "figure": "switch",
+            "controls": "<div class=\"row\" id=\"sw-u\" role=\"group\" aria-label=\"The first push\"><span class=\"small\">first push</span><button type=\"button\" data-v=\"1\">$1$</button><button type=\"button\" data-v=\"-1\">$-1$</button></div><div class=\"row\"><label for=\"sw-t\">switch</label><input id=\"sw-t\" type=\"range\" min=\"0\" max=\"40\" step=\"1\" value=\"10\" aria-label=\"The time of the switch, in tenths\"><span id=\"sw-t-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./hamiltonians-classical-mechanics.html#hamilton-eq\">Hamilton's equations</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>But why should it not be better to switch five times, or to use half power for a while? We need a condition that works with a limit on $u$. It was found in the 1950s in Moscow, by Pontryagin and his students.</p>\n<p>The idea is a price for each part of the state. Let $\\lambda_i(t)$ say how much it would help to have a little more of $x_i$ at the time $t$. A control $u$ is good if it moves the state in a valuable direction and is not too expensive. This is measured by the <strong>Hamiltonian</strong>\n<p style=\"text-align:center\">$\\displaystyle H(x,u,\\lambda)=\\lambda\\cdot f(x,u)-L(x,u).$</p></p>\n<div class=\"ok\"><strong>Theorem</strong> (Pontryagin)<strong>.</strong> Let $u(t)$ with the path $x(t)$ be the best control for the cost $J=\\int_0^TL\\,dt+\\Phi(x(T))$, where $T$ is fixed and the end is free. Let\n<p style=\"text-align:center\">$\\displaystyle \\dot\\lambda=-\\frac{\\partial H}{\\partial x},\\qquad\\lambda(T)=-\\Phi'(x(T)).$</p>\nThen at almost every time $t$ the value $u(t)$ makes $H(x(t),u,\\lambda(t))$ as large as possible among all $u$ in $U$.</div>\n<p><strong>Idea of the proof.</strong> Near the time $t$ we replace the control during a very short time $\\varepsilon$ by another value $w$ from $U$. Such a change is always allowed! It moves the state by about $\\varepsilon\\,(f(x,w)-f(x,u))$. The equation for $\\lambda$ is made so that this movement lowers the later cost by $\\varepsilon\\,\\lambda\\cdot(f(x,w)-f(x,u))$. On the other side, the price during the short time grows by $\\varepsilon\\,(L(x,w)-L(x,u))$. So in the first order $J$ changes by $-\\varepsilon\\,(H(x,w,\\lambda)-H(x,u,\\lambda))$. The control $u$ is the best, so this is not negative, and $H$ is not larger for $w$. $\\square$</p>\n<p>The state satisfies $\\dot x=\\frac{\\partial H}{\\partial\\lambda}$. Together with the equation for $\\lambda$ these are the <a href=\"./hamiltonians-classical-mechanics.html#hamilton-eq\">equations of Hamilton</a>. In mechanics $\\lambda$ is the momentum.</p>\n<p>If the end is given and the time is free, as for our car, there is a similar theorem. The number $\\lambda$ at the end is then free, and $H=\\lambda\\cdot f-\\lambda_0L$ with a constant $\\lambda_0\\ge0$. The numbers $\\lambda$ and $\\lambda_0$ are not both $0$, and $H=0$ along the best path. For the car $L=1$, and $H=\\lambda_1v+\\lambda_2u-\\lambda_0$. So:</p>\n<ul>\n<li>$u=1$ if $\\lambda_2\\gt0$, and $u=-1$ if $\\lambda_2\\lt0$. Half power is never needed.</li>\n<li>$\\dot\\lambda_1=0$ and $\\dot\\lambda_2=-\\lambda_1$. So $\\lambda_2$ is a linear function of the time, and it changes its sign at most once.</li>\n</ul>\n<p>Can $\\lambda_2$ be $0$ all the time? Then $\\lambda_1=0$ too, and $H=-\\lambda_0$. Since $H=0$, all these numbers would be $0$, and this is excluded. So one switch is always enough. The driver was right! A control that uses only the limits is called <em>bang-bang</em>.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./optimal-control-and-dynamic-programming.html#hjb\">Optimal control and dynamic programming</a> · Hamilton-Jacobi-Bellman equation</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -167,7 +174,27 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./hamiltonians-classical-mechanics.html#hamilton-eq\">Hamilton's equations</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./optimal-control-and-dynamic-programming.html#hjb\">Optimal control and dynamic programming</a> · The equation of Hamilton, Jacobi and Bellman</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -176,75 +203,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"hjb\">\n<h2>4. The Hamilton–Jacobi–Bellman equation</h2>\n\n<p>Bellman's view inverts the direction of thought. Rather than \"find <em>the</em> optimal trajectory from $x_0$,\" ask: <em>for every state $x$ and time $t$, what is the optimal cost-to-go?</em> Define the <strong>value function</strong></p>\n$$V(x,t) \\;=\\; \\inf_{u(\\cdot)} \\Big\\{ \\int_t^T L(x(s),u(s),s)\\,ds + \\Phi(x(T))\\ \\Big|\\ x(t)=x \\Big\\}.$$\n<p>By Bellman's <em>principle of optimality</em> — \"the tail of an optimal trajectory is optimal for the sub-problem\" — for any $\\delta t>0$,</p>\n$$V(x,t) \\;=\\; \\inf_{u\\,\\in\\,U}\\Big\\{ L(x,u,t)\\delta t + V\\bigl(x+f(x,u,t)\\delta t,\\ t+\\delta t\\bigr)\\Big\\} + o(\\delta t).$$\n<p>Taylor-expand $V$ to first order: $V(x+f\\delta t, t+\\delta t) = V + \\partial_t V\\,\\delta t + \\partial_x V \\cdot f\\,\\delta t + o(\\delta t)$. Substitute, divide by $\\delta t$, send $\\delta t\\to 0$:</p>\n$$\\boxed{\\;-\\partial_t V(x,t) \\;=\\; \\inf_{u\\in U}\\Big\\{\\, L(x,u,t) + \\partial_x V(x,t)\\cdot f(x,u,t)\\,\\Big\\},\\qquad V(x,T)=\\Phi(x).\\;}$$\n<p>This is the <strong>Hamilton–Jacobi–Bellman equation</strong> — a first-order nonlinear PDE in $V(x,t)$ over $\\mathbb{R}^n\\times[0,T]$, terminal condition at $t=T$. The infimand on the right is precisely the (negated) control Hamiltonian: $\\inf_u\\{L + \\partial_x V\\cdot f\\} = -\\sup_u\\{ -L + (-\\partial_x V)\\cdot f\\}$. Pontryagin reappears with $\\lambda(t) = -\\partial_x V(x^*(t),t)$.</p>\n\n<h3>From the value to the optimal feedback</h3>\n<p>If $V$ is known, the optimal control at $(x,t)$ is the pointwise minimiser:</p>\n$$u^*(x,t) \\;=\\; \\operatorname*{arg\\,min}_{u\\in U}\\Big\\{ L(x,u,t) + \\partial_x V(x,t)\\cdot f(x,u,t)\\Big\\}.$$\n<p>This is a <em>feedback law</em> — a function of the current state, not a pre-computed open-loop schedule. Feedback is robust to noise and modelling error; open-loop schedules are not. The HJB approach <em>natively</em> yields feedback.</p>\n\n<h3>Two pathologies and one rescue</h3>\n<ul>\n  <li><strong>Classical solutions may not exist.</strong> Even smooth $f,L,\\Phi$ can produce a $V$ that is only Lipschitz, with shocks in $\\partial_x V$ where multiple trajectories collide.</li>\n  <li><strong>The PDE is nonlinear.</strong> Closed-form $V$ is rare; numerical methods (semi-Lagrangian, fast marching) are standard.</li>\n  <li><strong>Viscosity solutions.</strong> Crandall &amp; Lions (1983) introduced the <em>viscosity solution</em>: a Lipschitz $V$ that satisfies one-sided differential inequalities at every test point. Existence + uniqueness + stability hold; the optimal-control $V$ is the unique viscosity solution of HJB.</li>\n</ul>\n\n<p>Pontryagin and HJB are not alternatives — they are dual descriptions of the same flow. Pontryagin's $(x^*(t),\\lambda^*(t))$ traces a <em>characteristic curve</em> of the HJB PDE; HJB is the \"global\" PDE whose pointwise method-of-characteristics gives Pontryagin's ODEs.</p>\n\n"
+          "html": "<section id=\"hjb\">\n<h2>4. A cost for every place</h2>\n<p>Pontryagin follows one path. Bellman had another idea around 1950: ask for the best cost from <em>every</em> state at the same time. Then we know what to do wherever we are.</p>\n<p>Somebody stands in a corridor of the length $10$ and wants to leave it. Each metre costs $1$. At the left end one pays the price $a$ to get out, at the right end the price $b$. What is the least cost from the place $x$?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "steering-planes",
           "params": {
-            "widgetId": "w-hjb",
-            "title": "HJB value function: target-reaching in 1D",
-            "hint": "slide $T$ · watch $V(x,t)$ propagate backward",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "hjb-T",
-                "label": "horizon $T$",
-                "min": 0.3,
-                "max": 2.5,
-                "value": 1,
-                "format": "separate",
-                "step": 0.05
-              },
-              {
-                "type": "span",
-                "id": "hjb-T-out",
-                "class": "readout",
-                "text": "T = 1.00"
-              },
-              {
-                "type": "slider",
-                "id": "hjb-t",
-                "label": "time slice $t$",
-                "min": 0,
-                "max": 1,
-                "value": 0,
-                "format": "separate",
-                "step": 0.02
-              },
-              {
-                "type": "span",
-                "id": "hjb-t-out",
-                "class": "readout",
-                "text": "t/T = 0.00"
-              }
-            ],
-            "svg": {
-              "id": "hjb-svg",
-              "viewBox": "0 0 580 320",
-              "width": 580,
-              "height": 320,
-              "title": "HJB value function plotted versus state x for various times t"
-            },
-            "readout": {
-              "id": "hjb-out"
-            },
-            "bodyScript": "<script>\n/* ============================ §4 HJB value-function widget ============================ */\n(function(){\n  const svg = $(\"#hjb-svg\"), TS=$(\"#hjb-T\"), TO=$(\"#hjb-T-out\"),\n        tS=$(\"#hjb-t\"), tO=$(\"#hjb-t-out\"), out=$(\"#hjb-out\");\n  const W=580, H=320, padL=46, padR=20, padT=20, padB=40;\n  function V(x, t, T){\n    // closed-form HJB solution for: xdot=u, |u|<=1, L=u^2/2, Phi(x)=x^2/2\n    // V(x,t) = x^2 / (2 * (1 + (T-t)))  on its quadratic regime\n    const tau = T - t;\n    return x*x/(2*(1+tau));\n  }\n  function render(){\n    svg.innerHTML = \"\";\n    const T = parseFloat(TS.value);\n    const frac = parseFloat(tS.value);\n    const t = frac*T;\n    TO.textContent = `T = ${T.toFixed(2)}`;\n    tO.textContent = `t/T = ${frac.toFixed(2)}`;\n    const xmin=-3, xmax=3, ymin=0, ymax=4.5;\n    const sx = x => padL + (x-xmin)/(xmax-xmin)*(W-padL-padR);\n    const sy = y => padT + (ymax-y)/(ymax-ymin)*(H-padT-padB);\n    svg.appendChild(SVG(\"rect\",{x:padL,y:padT,width:W-padL-padR,height:H-padT-padB,\n      fill:\"none\",stroke:\"var(--line)\"}));\n    svg.appendChild(SVG(\"line\",{x1:padL,y1:sy(0),x2:W-padR,y2:sy(0),stroke:\"var(--line)\",\"stroke-dasharray\":\"2,3\"}));\n    svg.appendChild(SVG(\"line\",{x1:sx(0),y1:padT,x2:sx(0),y2:H-padB,stroke:\"var(--line)\",\"stroke-dasharray\":\"2,3\"}));\n    // terminal V(x,T) = Phi\n    let d1 = \"\";\n    for(let i=0;i<=120;i++){\n      const x = xmin + i*(xmax-xmin)/120;\n      const v = V(x, T, T); // = x^2/2\n      d1 += (i===0?\"M\":\"L\") + sx(x) + \" \" + sy(v) + \" \";\n    }\n    svg.appendChild(SVG(\"path\",{d:d1,fill:\"none\",stroke:\"var(--cyan)\",\"stroke-width\":1.5,\"stroke-dasharray\":\"5,3\"}));\n    // intermediate slices (faint)\n    for(let kk=1;kk<5;kk++){\n      const tk = T*(1-kk*0.2);\n      let dk = \"\";\n      for(let i=0;i<=120;i++){\n        const x = xmin + i*(xmax-xmin)/120;\n        const v = V(x, tk, T);\n        dk += (i===0?\"M\":\"L\") + sx(x) + \" \" + sy(v) + \" \";\n      }\n      svg.appendChild(SVG(\"path\",{d:dk,fill:\"none\",stroke:\"var(--violet)\",\"stroke-width\":1,\"stroke-opacity\":0.35}));\n    }\n    // current V(x, t)\n    let d2 = \"\";\n    for(let i=0;i<=120;i++){\n      const x = xmin + i*(xmax-xmin)/120;\n      const v = V(x, t, T);\n      d2 += (i===0?\"M\":\"L\") + sx(x) + \" \" + sy(v) + \" \";\n    }\n    svg.appendChild(SVG(\"path\",{d:d2,fill:\"none\",stroke:\"var(--yellow)\",\"stroke-width\":2.2}));\n    // legend\n    const l1 = SVG(\"text\",{x:padL+10,y:padT+16,\"font-size\":11,fill:\"var(--yellow)\"});\n    l1.textContent = `V(x, t)  at t = ${t.toFixed(2)}`; svg.appendChild(l1);\n    const l2 = SVG(\"text\",{x:padL+10,y:padT+30,\"font-size\":11,fill:\"var(--cyan)\"});\n    l2.textContent = \"V(x, T) = Φ(x) = x²/2\"; svg.appendChild(l2);\n    const l3 = SVG(\"text\",{x:padL+10,y:padT+44,\"font-size\":11,fill:\"var(--violet)\"});\n    l3.textContent = \"intermediate slices\"; svg.appendChild(l3);\n    // x-axis labels\n    for(const xt of [-3,-2,-1,0,1,2,3]){\n      svg.appendChild(SVG(\"line\",{x1:sx(xt),y1:H-padB,x2:sx(xt),y2:H-padB+4,stroke:\"var(--mute)\"}));\n      const tk = SVG(\"text\",{x:sx(xt),y:H-padB+16,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--mute)\"});\n      tk.textContent = xt; svg.appendChild(tk);\n    }\n    const xl = SVG(\"text\",{x:W-padR-6,y:sy(0)-6,\"text-anchor\":\"end\",\"font-size\":11,fill:\"var(--mute)\"});\n    xl.textContent = \"state x\"; svg.appendChild(xl);\n    const yl = SVG(\"text\",{x:sx(0)+6,y:padT+12,\"font-size\":11,fill:\"var(--mute)\"});\n    yl.textContent = \"value V\"; svg.appendChild(yl);\n    const u_at_1 = -V(1, t, T)*2/(1+0.0001)*0; // optimal u = -V_x = -x/(1+(T-t)) (clipped to [-1,1])\n    const optU = function(x){ const raw = -x/(1+(T-t)); return Math.max(-1,Math.min(1,raw)); };\n    out.textContent = `V(0, t) = 0    V(±1, t) = ${V(1,t,T).toFixed(4)}    V(±2, t) = ${V(2,t,T).toFixed(4)}    u*(x=1, t) = ${optU(1).toFixed(4)}    u*(x=2, t) = ${optU(2).toFixed(4)}`;\n  }\n  TS.addEventListener(\"input\", render);\n  tS.addEventListener(\"input\", render);\n  render();\n})();\n</script>",
-            "wrapperHasId": true,
-            "trailingProse": "Plant $\\dot x=u$, $u\\in[-1,1]$. Running cost $L=u^2/2$, terminal cost $\\Phi(x)=x^2/2$. The HJB equation $-V_t = \\min_u\\{L + V_x u\\} = -V_x^2/2$ on $|V_x|\\le 1$ has closed form $V(x,t)=x^2/(2(1+(T-t)))$. Yellow: $V(x,t)$ at the selected slice. Cyan dashed: $V(x,T)=\\Phi(x)$. The curve flattens as $t$ moves away from $T$ — every state becomes cheap when you have more horizon to spend."
+            "widgetId": "w-oc-value",
+            "title": "Two exits",
+            "hint": "choose both prices and the place",
+            "figure": "value",
+            "controls": "<div class=\"row\"><label for=\"va-a\">$a$</label><input id=\"va-a\" type=\"range\" min=\"0\" max=\"12\" step=\"1\" value=\"2\" aria-label=\"The price of the left exit\"><span id=\"va-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"va-b\">$b$</label><input id=\"va-b\" type=\"range\" min=\"0\" max=\"12\" step=\"1\" value=\"4\" aria-label=\"The price of the right exit\"><span id=\"va-b-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"va-x\">$x$</label><input id=\"va-x\" type=\"range\" min=\"0\" max=\"10\" step=\"1\" value=\"5\" aria-label=\"The place\"><span id=\"va-x-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./partial-differential-equations.html#classification\">Classification: elliptic / parabolic / hyperbolic</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>The least cost from the state $x$ at the time $t$ is called the <strong>value</strong> $V(x,t)$. In a problem with the end time $T$ we have $V(x,T)=\\Phi(x)$. What happens during a short time $h$? We choose $u$, pay $L(x,u)\\,h$, and from the new state on we do the best that is possible. So\n<p style=\"text-align:center\">$\\displaystyle V(x,t)=\\min_{u\\in U}\\bigl(L(x,u)\\,h+V(x+f(x,u)\\,h,\\;t+h)\\bigr)$</p>\nup to an error that is small compared with $h$. This is the <strong>principle of Bellman</strong>: the rest of a best way is a best way. If $V$ has derivatives, the last term is $V+h\\,\\bigl(\\partial_tV+\\partial_xV\\cdot f\\bigr)$ up to such an error. We subtract $V$, divide by $h$, and get the <strong>equation of Hamilton, Jacobi and Bellman</strong>:\n<p style=\"text-align:center\">$\\displaystyle -\\partial_tV=\\min_{u\\in U}\\bigl(L(x,u)+\\partial_xV\\cdot f(x,u)\\bigr),\\qquad V(x,T)=\\Phi(x).$</p></p>\n<div class=\"ok\"><strong>Theorem</strong> (the test)<strong>.</strong> Let $W(x,t)$ be a function with continuous derivatives that satisfies this equation. Then no control costs less than $W(x_0,0)$ from the start $x_0$. A control that takes a minimum in the equation at every time costs exactly $W(x_0,0)$. So it is the best one.</div>\n<p><strong>Proof.</strong> Take any control with its path $x(t)$. By the chain rule and the equation\n<p style=\"text-align:center\">$\\displaystyle \\frac d{dt}W(x(t),t)=\\partial_tW+\\partial_xW\\cdot f(x,u)\\ge-L(x,u).$</p>\nWe integrate from $0$ to $T$: $\\Phi(x(T))-W(x_0,0)\\ge-\\int_0^TL\\,dt$. This is $J\\ge W(x_0,0)$. If $u$ always takes the minimum, there is equality in each step. $\\square$</p>\n<p>This gives a rule $u=u(x,t)$ for each state, a <strong>feedback</strong>. If the wind moves the car, the rule still knows what to do. A plan that was made at the start does not. Compared with section 3, the price is $\\lambda=-\\partial_xV$ along the best path, where $V$ is smooth.</p>\n<p>In the corridor the time plays no role, and the equation is $|V'(x)|=1$. But $V$ has a kink, and there it has no derivative. So is it a solution? If we only ask for the equation at all places without a kink, there are far too many solutions, for example zigzag lines. In 1983 Crandall and Lions found the right notion, the <em>viscosity solution</em>. For our equation it allows kinks that point upwards and forbids those that point downwards. Then $V$ is the only solution.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./optimal-control-and-dynamic-programming.html#dp\">Optimal control and dynamic programming</a> · Discrete-time DP and the Bellman equation</div>\n    <div><a href=\"./optimal-control-and-dynamic-programming.html#lqr\">Optimal control and dynamic programming</a> · Linear-quadratic regulator (LQR)</div>\n    <div><a href=\"./optimal-control-and-dynamic-programming.html#stochastic\">Optimal control and dynamic programming</a> · Stochastic dynamic programming</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -253,7 +239,27 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./partial-differential-equations.html#classification\">Classification: elliptic / parabolic / hyperbolic</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./optimal-control-and-dynamic-programming.html#dp\">Optimal control and dynamic programming</a> · Dynamic programming</div>\n    <div><a href=\"./optimal-control-and-dynamic-programming.html#stochastic\">Optimal control and dynamic programming</a> · Dynamic programming with chance</div>\n    <div><a href=\"./optimal-control-and-dynamic-programming.html#lqr\">Optimal control and dynamic programming</a> · The linear-quadratic regulator</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -262,87 +268,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"lqr\">\n<h2>5. Linear-quadratic regulator (LQR)</h2>\n\n<p>The one case where everything collapses to closed form, and the workhorse of practical control: linear dynamics, quadratic cost.</p>\n$$\\dot x = A(t)\\,x + B(t)\\,u, \\qquad J = \\tfrac12\\int_0^T\\!\\!\\bigl(x^\\top Q\\,x + u^\\top R\\,u\\bigr)\\,dt + \\tfrac12\\,x(T)^\\top S\\,x(T),$$\n<p>with $Q\\succeq 0$, $R\\succ 0$, $S\\succeq 0$. The control is unconstrained ($U=\\mathbb{R}^m$). Now plug a quadratic ansatz $V(x,t) = \\tfrac12 x^\\top P(t)\\,x$ into HJB.</p>\n\n<h3>The Riccati ODE</h3>\n<p>$\\partial_t V = \\tfrac12 x^\\top \\dot P x$, $\\partial_x V = P x$. The HJB minimisation $\\min_u\\{u^\\top R u/2 + (Px)^\\top(Ax + Bu) + x^\\top Q x/2\\}$ has unconstrained minimiser</p>\n$$u^*(x,t) \\;=\\; -R^{-1}B^\\top P(t)\\,x.$$\n<p>Substituting back and matching the $x^\\top(\\cdot)x$ coefficient:</p>\n$$\\boxed{\\;-\\dot P \\;=\\; A^\\top P + P\\,A \\;-\\; P\\,B R^{-1}B^\\top P \\;+\\; Q,\\qquad P(T)=S.\\;}$$\n<p>This is the <strong>continuous-time Riccati differential equation</strong>. It is a matrix ODE running <em>backward</em> in time from $P(T)=S$; once solved, the optimal control is the <em>state-linear feedback</em> $u^*(t)=-K(t)\\,x(t)$ with gain $K=R^{-1}B^\\top P$.</p>\n\n<h3>Infinite horizon: the algebraic Riccati equation</h3>\n<p>If $A,B,Q,R$ are constant and we take $T\\to\\infty$ (with discount or a stabilisability hypothesis), $P(t)$ converges to a fixed point $\\bar P$ satisfying the <strong>algebraic Riccati equation</strong></p>\n$$A^\\top \\bar P + \\bar P A - \\bar P B R^{-1}B^\\top \\bar P + Q = 0,$$\n<p>and the feedback $u^* = -R^{-1}B^\\top \\bar P\\,x$ is the <em>steady-state LQR controller</em>. Among all stabilising linear feedbacks, this one minimises the $\\mathcal{H}_2$ cost. It's the answer your textbook autopilot is computing.</p>\n\n<h3>The closed-loop spectrum and root-locus</h3>\n<p>The closed-loop matrix is $A_{\\rm cl} = A - BR^{-1}B^\\top \\bar P$. Its eigenvalues — the modes of $\\dot x = A_{\\rm cl}x$ — sit in the left half-plane (open-loop stable) for any controllable $(A,B)$ and weight $(Q,R)$. As $R\\to 0$ (\"cheap control\") the modes race leftward; as $R\\to\\infty$ (\"expensive control\") they snap back to the open-loop eigenvalues, possibly unstable.</p>\n\n"
+          "html": "<section id=\"lqr\">\n<h2>5. The rule with one number</h2>\n<p>A stick that stands on a hand falls faster and faster. We take a simple model: the distance $x$ from the right position satisfies $\\dot x=x+u$. Without a push $u$ it grows like $e^t$. Our rule is $u=-kx$, so we push back in proportion to the error. How strong should we push? Errors cost something, and pushes cost something too:\n<p style=\"text-align:center\">$\\displaystyle J=\\int_0^\\infty\\bigl(3x^2+r\\,u^2\\bigr)dt.$</p></p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "steering-planes",
           "params": {
-            "widgetId": "w-lqr",
-            "title": "1D LQR: Riccati ODE phase &amp; closed-loop spectrum",
-            "hint": "slide $q,r$ · watch the Riccati flow and the feedback gain",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "lqr-a",
-                "label": "$A$ (drift)",
-                "min": -2,
-                "max": 2,
-                "value": 0.5,
-                "format": "separate",
-                "step": 0.05
-              },
-              {
-                "type": "span",
-                "id": "lqr-a-out",
-                "class": "readout",
-                "text": "A = 0.50"
-              },
-              {
-                "type": "slider",
-                "id": "lqr-q",
-                "label": "$Q$ (state weight)",
-                "min": 0.1,
-                "max": 5,
-                "value": 1,
-                "format": "separate",
-                "step": 0.1
-              },
-              {
-                "type": "span",
-                "id": "lqr-q-out",
-                "class": "readout",
-                "text": "Q = 1.0"
-              },
-              {
-                "type": "slider",
-                "id": "lqr-r",
-                "label": "$R$ (control cost)",
-                "min": 0.05,
-                "max": 5,
-                "value": 1,
-                "format": "separate",
-                "step": 0.05
-              },
-              {
-                "type": "span",
-                "id": "lqr-r-out",
-                "class": "readout",
-                "text": "R = 1.0"
-              }
-            ],
-            "svg": {
-              "id": "lqr-svg",
-              "viewBox": "0 0 580 320",
-              "width": 580,
-              "height": 320,
-              "title": "Riccati ODE solution and closed-loop pole for 1D LQR"
-            },
-            "readout": {
-              "id": "lqr-out"
-            },
-            "bodyScript": "<script>\n/* ============================ §5 LQR Riccati widget ============================ */\n(function(){\n  const svg = $(\"#lqr-svg\"), aS=$(\"#lqr-a\"), aO=$(\"#lqr-a-out\"),\n        qS=$(\"#lqr-q\"), qO=$(\"#lqr-q-out\"),\n        rS=$(\"#lqr-r\"), rO=$(\"#lqr-r-out\"), out=$(\"#lqr-out\");\n  const W=580, H=320, padL=50, padR=20, padT=20, padB=80;\n  function render(){\n    svg.innerHTML = \"\";\n    const A = parseFloat(aS.value), Q = parseFloat(qS.value), R = parseFloat(rS.value);\n    aO.textContent = `A = ${A.toFixed(2)}`;\n    qO.textContent = `Q = ${Q.toFixed(1)}`;\n    rO.textContent = `R = ${R.toFixed(1)}`;\n    // Riccati: -dP/dt = 2AP - P^2/R + Q, P(T)=0, T=4.\n    // Reparametrise with s = T - t (elapsed time); ds = -dt gives dP/ds = +(2AP - P^2/R + Q),\n    // and P(T)=0 becomes P(s=0)=0 — a standard forward IVP in s. Plot is P vs s.\n    const T = 4, N = 400, ds = T/N;\n    const Ps = [0];\n    let P = 0;\n    for(let i=0;i<N;i++){\n      // forward step in s = T − t: dP/ds = 2AP - P^2/R + Q\n      const rhs = 2*A*P - P*P/R + Q;\n      // Heun (improved Euler)\n      const Pmid = P + rhs*ds;\n      const rhs2 = 2*A*Pmid - Pmid*Pmid/R + Q;\n      P = P + ds*(rhs + rhs2)/2;\n      Ps.push(P);\n    }\n    const Pbar = R*(A + Math.sqrt(A*A + Q/R));\n    const Acl = A - Pbar/R;\n    // plot Ps vs integration time (so it starts at 0 and approaches Pbar)\n    const pmax = Math.max(Pbar*1.1, ...Ps)+0.01;\n    const pmin = 0;\n    const sx = t => padL + t/T*(W-padL-padR);\n    const sy = p => padT + (pmax-p)/(pmax-pmin)*(H-padT-padB);\n    svg.appendChild(SVG(\"rect\",{x:padL,y:padT,width:W-padL-padR,height:H-padT-padB,\n      fill:\"none\",stroke:\"var(--line)\"}));\n    // axis ticks\n    for(let i=0;i<=4;i++){\n      const tt = i*T/4;\n      svg.appendChild(SVG(\"line\",{x1:sx(tt),y1:H-padB,x2:sx(tt),y2:H-padB+4,stroke:\"var(--mute)\"}));\n      const tk = SVG(\"text\",{x:sx(tt),y:H-padB+16,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--mute)\"});\n      tk.textContent = tt.toFixed(1); svg.appendChild(tk);\n    }\n    const xl = SVG(\"text\",{x:W-padR-6,y:H-padB+30,\"text-anchor\":\"end\",\"font-size\":11,fill:\"var(--mute)\"});\n    xl.textContent = \"integration time (T − t)\"; svg.appendChild(xl);\n    // Pbar dashed line\n    svg.appendChild(SVG(\"line\",{x1:padL,y1:sy(Pbar),x2:W-padR,y2:sy(Pbar),\n      stroke:\"var(--cyan)\",\"stroke-width\":1,\"stroke-dasharray\":\"4,3\"}));\n    const lc = SVG(\"text\",{x:W-padR-6,y:sy(Pbar)-4,\"font-size\":11,fill:\"var(--cyan)\",\"text-anchor\":\"end\"});\n    lc.textContent = `P̄ = ${Pbar.toFixed(4)}`; svg.appendChild(lc);\n    // P(s) curve, s = T − t\n    let d = \"\";\n    for(let i=0;i<Ps.length;i++){\n      const ss = i*ds;\n      d += (i===0?\"M\":\"L\") + sx(ss) + \" \" + sy(Ps[i]) + \" \";\n    }\n    svg.appendChild(SVG(\"path\",{d,fill:\"none\",stroke:\"var(--yellow)\",\"stroke-width\":2}));\n    const ly = SVG(\"text\",{x:padL+10,y:padT+16,\"font-size\":11,fill:\"var(--yellow)\"});\n    ly.textContent = \"P(s) from P(s=0)=0,  s = T − t\"; svg.appendChild(ly);\n    // closed-loop pole panel\n    const panelY = H-padB+44;\n    svg.appendChild(SVG(\"text\",{x:padL,y:panelY,\"font-size\":11,fill:\"var(--mute)\"})).textContent = \"closed-loop pole on the real line:\";\n    const lineY = panelY+18;\n    svg.appendChild(SVG(\"line\",{x1:padL+10,y1:lineY,x2:W-padR-10,y2:lineY,stroke:\"var(--line)\"}));\n    // origin tick\n    const origin = (padL+10 + (W-padR-10))/2;\n    svg.appendChild(SVG(\"line\",{x1:origin,y1:lineY-4,x2:origin,y2:lineY+4,stroke:\"var(--mute)\"}));\n    svg.appendChild(SVG(\"text\",{x:origin,y:lineY+18,\"text-anchor\":\"middle\",\"font-size\":10,fill:\"var(--mute)\"})).textContent = \"0\";\n    // map Acl to the line: pad out range to [-3, 3]\n    const scale = ((W-padR-10) - (padL+10))/6; // 6 units wide\n    // A pole past ±3 (small R gives A − K ≈ −10) sits at the line's end as a hollow marker.\n    const onLine = Math.abs(Acl) <= 3;\n    const polX = origin + Math.max(-3, Math.min(3, Acl))*scale;\n    svg.appendChild(SVG(\"circle\",{cx:polX,cy:lineY,r:5,fill:onLine?\"var(--pink)\":\"none\",stroke:\"var(--pink)\",\"stroke-width\":1.5}));\n    const anc = polX < padL+90 ? \"start\" : polX > W-padR-90 ? \"end\" : \"middle\";\n    svg.appendChild(SVG(\"text\",{x:polX + (anc===\"start\"?-6:anc===\"end\"?6:0),y:lineY-8,\"text-anchor\":anc,\"font-size\":11,fill:\"var(--pink)\"})).textContent = `A − K = ${Acl.toFixed(3)}${onLine ? \"\" : \" (off the line)\"}`;\n    out.textContent = `Riccati root P̄ = ${Pbar.toFixed(4)}    feedback gain K = P̄/R = ${(Pbar/R).toFixed(4)}    closed-loop pole A_cl = A − K = ${Acl.toFixed(4)}    (stable iff A_cl < 0)`;\n  }\n  aS.addEventListener(\"input\", render);\n  qS.addEventListener(\"input\", render);\n  rS.addEventListener(\"input\", render);\n  render();\n})();\n</script>",
-            "wrapperHasId": true,
-            "trailingProse": "Scalar plant $\\dot x = Ax + u$, cost $\\int (Qx^2 + Ru^2)/2\\,dt$. Riccati: $-\\dot P = 2AP - P^2/R + Q$. Yellow: backward-integrated $P(t)$ from $P(T)=0$; the curve always converges to the algebraic-Riccati root $\\bar P = R(A + \\sqrt{A^2+Q/R})$. Cyan: closed-loop pole $A_{\\rm cl} = A - \\bar P / R$ on the real line (always strictly negative ⇒ stable, as promised)."
+            "widgetId": "w-oc-gain",
+            "title": "How strong should we push?",
+            "hint": "choose $k$ and the price $r$ of the push",
+            "figure": "gain",
+            "controls": "<div class=\"row\" id=\"ga-r\" role=\"group\" aria-label=\"The price of the push\"><span class=\"small\">$r=$</span><button type=\"button\" data-v=\"0.2\">$0.2$</button><button type=\"button\" data-v=\"1\">$1$</button><button type=\"button\" data-v=\"2.4\">$2.4$</button></div><div class=\"row\"><label for=\"ga-k\">$k$</label><input id=\"ga-k\" type=\"range\" min=\"0\" max=\"60\" step=\"1\" value=\"15\" aria-label=\"The number k, in tenths\"><span id=\"ga-k-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./feedback-control.html#placement\">Pole placement</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>Is a rule of the form $u=-kx$ really the best one, or could a cleverer rule do better? For linear equations and squares in the cost there is a complete answer. The problem is called the <strong>linear-quadratic regulator</strong>, LQR. The state is now a vector $x$ with $n$ numbers and the control a vector $u$ with $m$ numbers.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Kalman 1960)<strong>.</strong> Let $\\dot x=Ax+Bu$ and\n<p style=\"text-align:center\">$\\displaystyle J=\\int_0^T\\bigl(x^\\top Qx+u^\\top Ru\\bigr)dt+x(T)^\\top S\\,x(T)$</p>\nwith symmetric matrices $Q$, $R$, $S$, where $Q$ and $S$ are $\\ge0$ and $R\\gt0$. Let the symmetric matrix $P(t)$ solve the <strong>equation of Riccati</strong>\n<p style=\"text-align:center\">$\\displaystyle -\\dot P=A^\\top P+PA-PBR^{-1}B^\\top P+Q,\\qquad P(T)=S.$</p>\nThen $u=-R^{-1}B^\\top P(t)\\,x$ is the best control among all, and it costs $x_0^\\top P(0)\\,x_0$.</div>\n<p><strong>Proof.</strong> Along any path we compute the derivative of $x^\\top Px$ and use the equation for $\\dot P$. With $K=R^{-1}B^\\top P$ we find\n<p style=\"text-align:center\">$\\displaystyle \\frac d{dt}\\bigl(x^\\top Px\\bigr)+x^\\top Qx+u^\\top Ru=(u+Kx)^\\top R\\,(u+Kx).$</p>\nWe integrate from $0$ to $T$. The left side gives $J-x_0^\\top P(0)\\,x_0$. The right side is never negative, and it is $0$ for $u=-Kx$. $\\square$</p>\n<p>The matrix $P$ is computed backwards in time, and it exists on the whole way: its value stays between $0$ and the cost of doing nothing. For a long time $T$ it comes near to a constant matrix, if the system can be controlled and all errors show in the cost. In our example with $A=B=1$ and $Q=3$ the constant $P$ solves $2P-\\frac{P^2}r+3=0$. So $k=\\frac Pr=1+\\sqrt{1+\\frac3r}$. For $r=1$ this is $3$. For very large $r$ it comes near to $2$.</p>\n<p>The page about <a href=\"./feedback-control.html#placement\">feedback control</a> chooses $k$ in another way, from the speed at which the error should vanish. Here the costs decide.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -351,7 +304,19 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./feedback-control.html#placement\">Pole placement</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -360,61 +325,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"dp\">\n<h2>6. Discrete-time DP and the Bellman equation</h2>\n\n<p>Discrete time replaces the ODE $\\dot x = f(x,u,t)$ with a recurrence $x_{n+1} = f(x_n, u_n)$, and the integral cost with a sum. The value function becomes</p>\n$$V_n(x) \\;=\\; \\min_{u\\in U}\\Big\\{\\, c(x,u) + V_{n+1}\\bigl(f(x,u)\\bigr)\\Big\\},\\qquad V_N(x) = \\Phi(x).$$\n<p>This is <strong>Bellman's equation</strong> — the discrete-time HJB. It is solved by <em>backward recursion</em>: start with $V_N=\\Phi$ and step $n=N-1, N-2, \\ldots, 0$.</p>\n\n<h3>Why this is a big deal</h3>\n<p>Naïve search over all length-$N$ control sequences from a state space of size $|X|$ with $|U|$ controls per step costs $O(|U|^N)$. Backward DP reduces it to $O(N\\cdot|X|\\cdot|U|)$ — exponential to polynomial. <em>This</em> is Bellman's \"principle of optimality\" in action: never re-solve a subproblem you've already solved.</p>\n\n<h3>Infinite horizon: value iteration &amp; policy iteration</h3>\n<p>Drop time-dependence and discount with $\\gamma\\in[0,1)$:</p>\n$$V(x) \\;=\\; \\min_{u}\\Big\\{ c(x,u) + \\gamma\\,V\\bigl(f(x,u)\\bigr)\\Big\\}.$$\n<p>Define the Bellman operator $T\\colon V\\mapsto TV$ on the right. Then $T$ is a $\\gamma$-contraction in sup-norm: $\\|TV - TV'\\|_\\infty \\le \\gamma\\|V-V'\\|_\\infty$. By the Banach fixed-point theorem, iterating $V_{k+1}=TV_k$ from any seed converges geometrically to the unique fixed point — the <em>true</em> value function. This is <strong><a href=\"./markov-decision-processes.html#value-iteration\" data-auto-inline-link=\"1\" data-concept-id=\"mdp-value-iteration\" data-blurb=\"If one uses the equation for the best values again and again as a rule, the largest error gets smaller at least by the factor $\\gamma$ in each step, from every start.\">value iteration</a></strong>; convergence rate is $\\gamma^k$.</p>\n\n<p>An accelerated cousin: <strong><a href=\"./markov-decision-processes.html#policy-iteration\" data-auto-inline-link=\"1\" data-concept-id=\"mdp-policy-iteration\" data-blurb=\"Compute the values of a policy, take the best action for these values in each state, and repeat. The values never get smaller, and after finitely many rounds the policy is a best one.\">policy iteration</a></strong> alternates (i) <em>policy evaluation</em>: solve the linear system $V^\\pi = c^\\pi + \\gamma P^\\pi V^\\pi$ for the value of the current policy $\\pi$, and (ii) <em>policy improvement</em>: $\\pi'(x) = \\arg\\min_u\\{c(x,u)+\\gamma V^\\pi(f(x,u))\\}$. Howard (1960): policy iteration converges in finitely many steps on finite state spaces, with monotone improvement at each step.</p>\n\n<h3>The contraction-mapping proof in one line</h3>\n<p>For any $V, V'$ and any state $x$, let $u^*$ achieve $\\min$ in $TV(x)$:</p>\n$$TV(x) - TV'(x) \\;\\le\\; \\gamma\\bigl(V(f(x,u^*)) - V'(f(x,u^*))\\bigr) \\;\\le\\; \\gamma\\|V-V'\\|_\\infty.$$\n<p>By symmetry $|TV(x)-TV'(x)|\\le\\gamma\\|V-V'\\|_\\infty$, then take the sup over $x$. Banach gives the rest.</p>\n\n"
+          "html": "<section id=\"dp\">\n<h2>6. From the end to the start</h2>\n<p>A way goes through four columns. Each cell has a price. One step goes to the next column and at most one row up or down. There are not many ways here, but with $50$ columns there would be more than $10^{18}$. How can we find the cheapest one without trying them all?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "steering-planes",
           "params": {
-            "widgetId": "w-vi",
-            "title": "Value iteration on a 5×5 grid world",
-            "hint": "edit the code · hit Run · watch $V$ converge",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "vi-iters",
-                "label": "iterations",
-                "min": 0,
-                "max": 40,
-                "value": 0,
-                "format": "separate",
-                "step": 1
-              },
-              {
-                "type": "span",
-                "id": "vi-iters-out",
-                "class": "readout",
-                "text": "k = 0"
-              },
-              {
-                "type": "button",
-                "id": "vi-step",
-                "text": "step"
-              },
-              {
-                "type": "button",
-                "id": "vi-reset",
-                "text": "reset"
-              }
-            ],
-            "svg": {
-              "id": "vi-svg",
-              "viewBox": "0 0 580 320",
-              "width": 580,
-              "height": 320,
-              "title": "Value iteration on a 5x5 grid world with one goal and one obstacle"
-            },
-            "readout": {
-              "id": "vi-out"
-            },
-            "bodyScript": "<script>\n/* ============================ §6 value-iteration grid widget ============================ */\n(function(){\n  const svg = $(\"#vi-svg\"), itS=$(\"#vi-iters\"), itO=$(\"#vi-iters-out\"),\n        bStep=$(\"#vi-step\"), bReset=$(\"#vi-reset\"), out=$(\"#vi-out\");\n  const W=580, H=320, GRID=5;\n  const cellW = 240/GRID, cellH = 240/GRID;\n  const ox = 30, oy = 30;\n  const goal = [4,4];\n  const obstacle = [2,2];\n  const gamma = 0.95;\n  let V = null;\n  let k = 0;\n  function reset(){\n    V = [];\n    for(let r=0;r<GRID;r++){\n      const row = [];\n      for(let c=0;c<GRID;c++) row.push(r===goal[0] && c===goal[1] ? 0 : 0);\n      V.push(row);\n    }\n    k = 0;\n  }\n  function step(){\n    const Vn = [];\n    for(let r=0;r<GRID;r++){\n      const row = [];\n      for(let c=0;c<GRID;c++){\n        if(r===goal[0] && c===goal[1]){ row.push(0); continue; }\n        // four actions: up, down, left, right\n        const nb = [[r-1,c],[r+1,c],[r,c-1],[r,c+1]];\n        let best = Infinity;\n        for(const [r2,c2] of nb){\n          if(r2<0||r2>=GRID||c2<0||c2>=GRID) continue;\n          // cost: 1 to move; +10 to enter obstacle\n          const isObs = (r2===obstacle[0] && c2===obstacle[1]);\n          const cost = 1 + (isObs ? 10 : 0);\n          const val = cost + gamma*V[r2][c2];\n          if(val < best) best = val;\n        }\n        row.push(best===Infinity ? 0 : best);\n      }\n      Vn.push(row);\n    }\n    V = Vn;\n    k++;\n  }\n  function greedyAction(r,c){\n    if(r===goal[0] && c===goal[1]) return null;\n    const nb = [[\"↑\",r-1,c],[\"↓\",r+1,c],[\"←\",r,c-1],[\"→\",r,c+1]];\n    let best = Infinity, choice = null;\n    for(const [s,r2,c2] of nb){\n      if(r2<0||r2>=GRID||c2<0||c2>=GRID) continue;\n      const isObs = (r2===obstacle[0] && c2===obstacle[1]);\n      const cost = 1 + (isObs ? 10 : 0);\n      const val = cost + gamma*V[r2][c2];\n      if(val < best){ best = val; choice = s; }\n    }\n    return choice;\n  }\n  function render(){\n    svg.innerHTML = \"\";\n    // grid\n    let vmax = 0;\n    for(let r=0;r<GRID;r++) for(let c=0;c<GRID;c++) if(V[r][c]>vmax) vmax=V[r][c];\n    if(vmax===0) vmax = 1;\n    for(let r=0;r<GRID;r++){\n      for(let c=0;c<GRID;c++){\n        const x = ox + c*cellW, y = oy + r*cellH;\n        const isGoal = (r===goal[0] && c===goal[1]);\n        const isObs = (r===obstacle[0] && c===obstacle[1]);\n        let fill = \"var(--panel2)\";\n        const a = Math.min(1, V[r][c]/vmax);\n        // value as a yellow tint\n        if(!isGoal && !isObs){\n          fill = `color-mix(in srgb, var(--yellow) ${(a*40).toFixed(0)}%, var(--panel2))`;\n        }\n        if(isGoal) fill = \"var(--yellow)\";\n        if(isObs) fill = \"var(--bg)\";\n        svg.appendChild(SVG(\"rect\",{x,y,width:cellW,height:cellH,fill,stroke:\"var(--line)\",\"stroke-width\":1}));\n        if(isObs){\n          svg.appendChild(SVG(\"text\",{x:x+cellW/2,y:y+cellH/2+5,\"text-anchor\":\"middle\",\"font-size\":14,fill:\"var(--pink)\",\"font-weight\":600})).textContent = \"✕\";\n        } else if(isGoal){\n          svg.appendChild(SVG(\"text\",{x:x+cellW/2,y:y+cellH/2+5,\"text-anchor\":\"middle\",\"font-size\":14,fill:\"var(--on-accent)\",\"font-weight\":700})).textContent = \"G\";\n        } else {\n          svg.appendChild(SVG(\"text\",{x:x+cellW/2,y:y+cellH/2+5,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--ink)\"})).textContent = V[r][c].toFixed(1);\n          // greedy action arrow\n          if(k>0){\n            const a = greedyAction(r,c);\n            if(a){\n              svg.appendChild(SVG(\"text\",{x:x+cellW-8,y:y+cellH-8,\"text-anchor\":\"end\",\"font-size\":12,fill:\"var(--cyan)\"})).textContent = a;\n            }\n          }\n        }\n      }\n    }\n    // right panel: values\n    const rx = ox + GRID*cellW + 20;\n    svg.appendChild(SVG(\"text\",{x:rx,y:oy+10,\"font-size\":12,fill:\"var(--mute)\"})).textContent = \"value heatmap\";\n    svg.appendChild(SVG(\"text\",{x:rx,y:oy+30,\"font-size\":11,fill:\"var(--yellow)\"})).textContent = \"yellow = goal\";\n    svg.appendChild(SVG(\"text\",{x:rx,y:oy+46,\"font-size\":11,fill:\"var(--pink)\"})).textContent = \"✕ = obstacle (cost 10)\";\n    svg.appendChild(SVG(\"text\",{x:rx,y:oy+62,\"font-size\":11,fill:\"var(--cyan)\"})).textContent = \"arrow = greedy action\";\n    svg.appendChild(SVG(\"text\",{x:rx,y:oy+80,\"font-size\":11,fill:\"var(--mute)\"})).textContent = `iteration k = ${k}`;\n    svg.appendChild(SVG(\"text\",{x:rx,y:oy+96,\"font-size\":11,fill:\"var(--mute)\"})).textContent = `γ = ${gamma}`;\n    itO.textContent = `k = ${k}`;\n    let total = 0;\n    for(let r=0;r<GRID;r++) for(let c=0;c<GRID;c++) total += V[r][c];\n    out.textContent = `Σ V across cells = ${total.toFixed(2)}    iteration k = ${k}    converged ≈ k=25 (γ=0.95 contraction)`;\n  }\n  bStep.addEventListener(\"click\", () => { step(); render(); });\n  bReset.addEventListener(\"click\", () => { reset(); render(); });\n  itS.addEventListener(\"input\", () => {\n    const target = parseInt(itS.value);\n    if(target < k){ reset(); }\n    while(k < target) step();\n    render();\n  });\n  reset();\n  render();\n})();\n</script>",
-            "wrapperHasId": true,
-            "trailingProse": "Agent moves N/S/E/W with cost 1, falls off the grid is forbidden (move ignored). The outer yellow square is the goal (reward 0, absorbing); the dark square is an obstacle (cost 10 to enter). Discount $\\gamma=0.95$. Click \"step\" to apply the Bellman operator once: $V_{k+1}(x)\\leftarrow\\min_u\\{c+\\gamma V_k(x')\\}$. Watch the value front sweep out from the goal, shaped by the obstacle. After ~25 iterations $V$ stabilises; arrows show the greedy policy."
+            "widgetId": "w-oc-road",
+            "title": "Four columns",
+            "hint": "press one cell in each column",
+            "figure": "road",
+            "controls": "<div class=\"row\"><label for=\"ro-n\">computed</label><input id=\"ro-n\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"0\" aria-label=\"How many columns are computed from the end\"><span id=\"ro-n-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>For a problem with $N$ steps we write $V_n(x)$ for the least cost from the state $x$, if $n$ steps are already done.</p>\n<div class=\"ok\"><strong>Theorem</strong> (the equation of Bellman)<strong>.</strong> Let the step from $x$ with the control $u$ cost $c(x,u)$ and lead to $f(x,u)$, and let the state $x$ at the end cost $\\Phi(x)$. Then\n<p style=\"text-align:center\">$\\displaystyle V_N=\\Phi,\\qquad V_n(x)=\\min_u\\bigl(c(x,u)+V_{n+1}(f(x,u))\\bigr).$</p></div>\n<p><strong>Proof.</strong> A way from $x$ starts with some $u$. The rest of it is a way from $f(x,u)$, and it costs at least $V_{n+1}(f(x,u))$. So the whole way costs at least the minimum on the right. If we take the $u$ with the minimum and then a best rest, we get exactly this number. $\\square$</p>\n<p>So we compute $V_N$, then $V_{N-1}$, and so on. This is <strong>dynamic programming</strong>. With $M$ states and $K$ controls it needs about $N\\cdot M\\cdot K$ small steps. To try all ways one would need about $K^N$. In the figure this is $4\\cdot3\\cdot3$ or less, and for $50$ columns still less than $450$.</p>\n<p>There is a price: we need a number for every state. If the state consists of $10$ numbers and each can have $100$ values, there are $100^{10}=10^{20}$ states. Bellman called this the <em>curse of dimensionality</em>.</p>\n<p>Often there is no last step. Then a cost that comes later counts less, by the factor $\\gamma\\lt1$ for each step. If the costs are bounded, then $V(x)=\\min_u\\bigl(c(x,u)+\\gamma V(f(x,u))\\bigr)$. If we put any bounded function $V$ into the right side, we get a new one. For two functions $V$ and $W$ the largest difference afterwards is at most $\\gamma$ times the one before. So by repeating this we come to the only bounded solution. The page about <a href=\"./markov-decision-processes.html#value-iteration\">Markov decision processes</a> does this in detail.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -423,11 +361,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./markov-decision-processes.html#bellman-optimality\">Markov decision processes</a> · The equation for the best values</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -436,87 +382,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"stochastic\">\n<h2>7. Stochastic dynamic programming</h2>\n\n<p>Real systems are noisy. The state equation becomes a controlled <em>stochastic</em> differential equation</p>\n$$dx_t \\;=\\; b(x_t, u_t, t)\\,dt + \\sigma(x_t, u_t, t)\\,dW_t,\\qquad x_0 = x,$$\n<p>driven by a <a href=\"./probability-theory.html#brownian\" data-auto-inline-link=\"1\" data-concept-id=\"brownian-motion\" data-blurb=\"The continuous-time Gaussian process $(W_t)_{t\\ge 0}$ with independent stationary increments $W_t-W_s\\sim\\mathcal{N}(0,t-s)$ — the scaling limit of random walks and the fundamental stochastic process.\">Brownian motion</a> $W_t\\in\\mathbb{R}^d$. The control $u_t$ is now <em>adapted</em> (depends only on the history of $W$ up to time $t$). The cost is</p>\n$$J[u] \\;=\\; \\mathbb{E}\\Big[\\int_0^T L(x_t,u_t,t)\\,dt + \\Phi(x_T)\\Big].$$\n\n<h3>The controlled generator and stochastic HJB</h3>\n<p>For a fixed control $u$, the controlled diffusion has infinitesimal generator</p>\n$$\\mathcal{L}^u \\phi(x) \\;=\\; b(x,u,t)\\cdot\\nabla\\phi(x) + \\tfrac12 \\tr\\!\\bigl(\\sigma\\sigma^\\top\\,D^2\\phi(x)\\bigr).$$\n<p>Bellman's principle now uses <a href=\"./stochastic-calculus.html#ito-formula\" data-auto-inline-link=\"1\" data-concept-id=\"sc-ito-formula\" data-blurb=\"$df(B_t)=f&#39;(B_t)\\,dB_t+\\frac12f&#39;&#39;(B_t)\\,dt$. The second term is new: the squares of the steps of a Brownian path do not disappear in the limit, they add up to the time.\">Itô's formula</a> in place of the chain rule: $V(x_{t+\\delta},t+\\delta) - V(x_t,t) = (\\partial_t V + \\mathcal{L}^u V)\\delta t + \\text{martingale}$. The optimality condition is</p>\n$$\\boxed{\\;-\\partial_t V \\;=\\; \\inf_{u\\in U}\\Big\\{\\, L(x,u,t) + \\mathcal{L}^u V(x,t)\\,\\Big\\}, \\qquad V(x,T)=\\Phi(x).\\;}$$\n<p>This is the <strong>stochastic HJB equation</strong> — now a <em>second-order</em> nonlinear PDE because $\\mathcal{L}^u$ carries the diffusion's Laplacian-like term. The infimand expands to</p>\n$$L(x,u,t) + b(x,u,t)\\cdot\\nabla V + \\tfrac12 \\tr(\\sigma\\sigma^\\top D^2 V).$$\n<p>Deterministic control is the $\\sigma\\to 0$ limit — the second-order term vanishes and we recover the first-order HJB of §4. Curvature in the controls (Brownian noise) is paid for by curvature in the value (a Laplacian).</p>\n\n<h3>Merton's portfolio problem</h3>\n<p>Robert Merton's 1969 PhD example, the canonical entry point to mathematical finance. An investor has wealth $X_t$, splits it between a risk-free bond (rate $r$) and a risky asset (drift $\\mu$, vol $\\sigma$). Let $u_t\\in[0,1]$ be the fraction in the risky asset; consumption $c_t\\ge 0$. Wealth evolves</p>\n$$dX_t = \\bigl((r + u_t(\\mu-r))X_t - c_t\\bigr)dt + u_t\\sigma X_t\\,dW_t.$$\n<p>Maximise expected discounted utility of consumption $\\mathbb{E}\\!\\int_0^\\infty e^{-\\rho t}\\frac{c_t^{1-\\gamma}}{1-\\gamma}\\,dt$ (CRRA preferences, $\\gamma\\in(0,1)\\cup(1,\\infty)$). HJB plus the ansatz $V(X)=KX^{1-\\gamma}/(1-\\gamma)$ collapses to closed form:</p>\n$$u^* \\;=\\; \\frac{\\mu - r}{\\gamma\\,\\sigma^2},\\qquad c^* = \\text{constant fraction}\\cdot X.$$\n<p>The optimal risky-asset fraction $u^*$ is <em>independent of wealth and horizon</em> — a striking consequence of the CRRA structure. <em>Mean-variance investing recovers Markowitz</em>; the $\\gamma$ that calibrates risk aversion makes it the bridge between behaviour and dynamics.</p>\n\n"
+          "html": "<section id=\"stochastic\">\n<h2>7. When chance takes part</h2>\n<p>You throw a die and may keep the result as your points. Or you throw again, and then the old result is lost. You have two or three throws. When should you stop?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "steering-planes",
           "params": {
-            "widgetId": "w-merton",
-            "title": "Merton's optimal risky fraction",
-            "hint": "slide drift, vol, risk aversion · the formula updates",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "mer-mu",
-                "label": "drift $\\mu-r$ (excess return)",
-                "min": 0,
-                "max": 0.15,
-                "value": 0.06,
-                "format": "separate",
-                "step": 0.005
-              },
-              {
-                "type": "span",
-                "id": "mer-mu-out",
-                "class": "readout",
-                "text": "μ−r = 0.06"
-              },
-              {
-                "type": "slider",
-                "id": "mer-sig",
-                "label": "volatility $\\sigma$",
-                "min": 0.05,
-                "max": 0.4,
-                "value": 0.18,
-                "format": "separate",
-                "step": 0.01
-              },
-              {
-                "type": "span",
-                "id": "mer-sig-out",
-                "class": "readout",
-                "text": "σ = 0.18"
-              },
-              {
-                "type": "slider",
-                "id": "mer-gam",
-                "label": "risk aversion $\\gamma$",
-                "min": 0.5,
-                "max": 6,
-                "value": 2,
-                "format": "separate",
-                "step": 0.1
-              },
-              {
-                "type": "span",
-                "id": "mer-gam-out",
-                "class": "readout",
-                "text": "γ = 2.0"
-              }
-            ],
-            "svg": {
-              "id": "merton-svg",
-              "viewBox": "0 0 580 240",
-              "width": 580,
-              "height": 240,
-              "title": "Merton optimal risky fraction as function of drift, vol, and risk aversion"
-            },
-            "readout": {
-              "id": "mer-out"
-            },
-            "bodyScript": "<script>\n/* ============================ §7 Merton portfolio widget ============================ */\n(function(){\n  const svg = $(\"#merton-svg\"), muS=$(\"#mer-mu\"), muO=$(\"#mer-mu-out\"),\n        sgS=$(\"#mer-sig\"), sgO=$(\"#mer-sig-out\"),\n        gmS=$(\"#mer-gam\"), gmO=$(\"#mer-gam-out\"), out=$(\"#mer-out\");\n  const W=580, H=240, padL=46, padR=20, padT=20, padB=40;\n  function simulate(mu, sigma, r, gamma, u, T, N){\n    // Geometric Brownian wealth under fixed u (mix risky), no consumption\n    // dX = (r + u(mu-r))X dt + u sigma X dW\n    let X = 1;\n    const xs = [1];\n    const dt = T/N;\n    for(let i=0;i<N;i++){\n      const dW = Math.sqrt(dt)*gaussian();\n      const drift = (r + u*(mu - r))*X*dt;\n      const diff = u*sigma*X*dW;\n      X = X + drift + diff;\n      X = Math.max(X, 0.01);\n      xs.push(X);\n    }\n    return xs;\n  }\n  function gaussian(){\n    let u=0, v=0;\n    while(u===0) u = Math.random();\n    while(v===0) v = Math.random();\n    return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);\n  }\n  function render(){\n    svg.innerHTML = \"\";\n    const muMinusR = parseFloat(muS.value); // excess return\n    const sigma = parseFloat(sgS.value);\n    const gamma = parseFloat(gmS.value);\n    const r = 0.02;\n    const mu = r + muMinusR;\n    muO.textContent = `μ−r = ${muMinusR.toFixed(3)}`;\n    sgO.textContent = `σ = ${sigma.toFixed(2)}`;\n    gmO.textContent = `γ = ${gamma.toFixed(1)}`;\n    const uStar = (mu - r)/(gamma*sigma*sigma);\n    const T = 5, N = 250;\n    // use a fixed seed-ish path by deriving multiple paths and showing one\n    const path1 = simulate(mu, sigma, r, gamma, uStar, T, N);\n    const path2 = simulate(mu, sigma, r, gamma, 1.0, T, N);\n    const all = path1.concat(path2);\n    let ymin=Infinity, ymax=-Infinity;\n    for(const v of all){ if(v<ymin) ymin=v; if(v>ymax) ymax=v; }\n    ymin = Math.min(ymin, 0.5); ymax = Math.max(ymax, 2.0);\n    const sx = t => padL + t/T*(W-padL-padR);\n    const sy = y => padT + (ymax-y)/(ymax-ymin)*(H-padT-padB);\n    svg.appendChild(SVG(\"rect\",{x:padL,y:padT,width:W-padL-padR,height:H-padT-padB,fill:\"none\",stroke:\"var(--line)\"}));\n    svg.appendChild(SVG(\"line\",{x1:padL,y1:sy(1),x2:W-padR,y2:sy(1),stroke:\"var(--line)\",\"stroke-dasharray\":\"2,3\"}));\n    function plot(xs, color){\n      let d = \"\";\n      for(let i=0;i<xs.length;i++){\n        const t = i*T/N;\n        d += (i===0?\"M\":\"L\") + sx(t) + \" \" + sy(xs[i]) + \" \";\n      }\n      svg.appendChild(SVG(\"path\",{d,fill:\"none\",stroke:color,\"stroke-width\":1.8}));\n    }\n    plot(path2, \"var(--cyan)\");\n    plot(path1, \"var(--yellow)\");\n    const l1 = SVG(\"text\",{x:padL+10,y:padT+16,\"font-size\":11,fill:\"var(--yellow)\"});\n    l1.textContent = `Merton u* = ${uStar.toFixed(3)}`; svg.appendChild(l1);\n    const l2 = SVG(\"text\",{x:padL+10,y:padT+30,\"font-size\":11,fill:\"var(--cyan)\"});\n    l2.textContent = \"passive u = 1.0 (100% risky)\"; svg.appendChild(l2);\n    const xl = SVG(\"text\",{x:W-padR-6,y:sy(1)-6,\"text-anchor\":\"end\",\"font-size\":11,fill:\"var(--mute)\"});\n    xl.textContent = \"t (years)\"; svg.appendChild(xl);\n    const yl = SVG(\"text\",{x:padL+4,y:padT+10,\"font-size\":11,fill:\"var(--mute)\"});\n    yl.textContent = \"wealth X\"; svg.appendChild(yl);\n    out.textContent = `Merton optimal risky fraction  u* = (μ−r)/(γσ²)  =  ${muMinusR.toFixed(3)}/(${gamma.toFixed(1)}·${(sigma*sigma).toFixed(4)})  =  ${uStar.toFixed(4)}    (independent of wealth, horizon — the CRRA gift)`;\n  }\n  muS.addEventListener(\"input\", render);\n  sgS.addEventListener(\"input\", render);\n  gmS.addEventListener(\"input\", render);\n  render();\n})();\n</script>",
-            "wrapperHasId": true,
-            "trailingProse": "Yellow curve: simulated wealth path under $u^*=(\\mu-r)/(\\gamma\\sigma^2)$ on $[0,T=5]$ years, 250 steps. Cyan curve: a passive 100%-risky path for comparison. The optimal fraction $u^*$ is the value at upper-right; tweaking $\\gamma$ shows the variance-aversion trade-off — high $\\gamma$ shrinks the risky position even when the Sharpe is generous."
+            "widgetId": "w-oc-dice",
+            "title": "Stop or throw again",
+            "hint": "choose the number of throws and the results at which you stop",
+            "figure": "dice",
+            "controls": "<div class=\"row\" id=\"di-n\" role=\"group\" aria-label=\"The number of throws\"><span class=\"small\">throws</span><button type=\"button\" data-v=\"2\">$2$</button><button type=\"button\" data-v=\"3\">$3$</button></div><div class=\"row\"><label for=\"di-a\">1st: from</label><input id=\"di-a\" type=\"range\" min=\"1\" max=\"6\" step=\"1\" value=\"6\" aria-label=\"The first throw: stop from this result on\"><span id=\"di-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"di-b\">2nd: from</label><input id=\"di-b\" type=\"range\" min=\"1\" max=\"6\" step=\"1\" value=\"6\" aria-label=\"The second throw: stop from this result on\"><span id=\"di-b-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./stochastic-calculus.html#feynman-kac\">Feynman–Kac formula</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>A plan that is fixed before the start makes no sense here. We need a rule that looks at the state. And we cannot make every result good. We want the best <em>mean</em>. The equation of Bellman needs only one change. If the next state $X'$ is random and its chances depend on $x$ and $u$, then\n<p style=\"text-align:center\">$\\displaystyle V_n(x)=\\min_u\\,\\operatorname E\\bigl[c(x,u)+V_{n+1}(X')\\bigr],$</p>\nwhere $\\operatorname E$ is the mean. For points that should be large we write $\\max$. The proof is the same as before, because the mean of the whole is the mean of the means after the first step. The rule may even look at all that has happened before: this does not help, because the state contains all that matters for the future.</p>\n<p>In continuous time the state may follow a <a href=\"./stochastic-calculus.html#sde\">stochastic differential equation</a> $dX=f(X,u)\\,dt+\\sigma\\,dB$ with a <a href=\"./probability-theory.html#brownian\" data-auto-inline-link=\"1\" data-concept-id=\"brownian-motion\" data-blurb=\"The continuous-time Gaussian process $(W_t)_{t\\ge 0}$ with independent stationary increments $W_t-W_s\\sim\\mathcal{N}(0,t-s)$ — the scaling limit of random walks and the fundamental stochastic process.\">Brownian motion</a> $B$ and a number $\\sigma$. Then $(dB)^2$ counts like $dt$, and the <a href=\"./stochastic-calculus.html#ito-formula\">formula of Itô</a> adds one term:\n<p style=\"text-align:center\">$\\displaystyle -\\partial_tV=\\min_{u\\in U}\\Bigl(L(x,u)+\\partial_xV\\cdot f(x,u)+\\tfrac12\\sigma^2\\,\\partial_x^2V\\Bigr).$</p>\nThe new term makes $V$ smooth if $\\sigma\\ne0$, so kinks like the one in section 4 disappear. If there is no choice of $u$, the equation is linear, and its solution is the mean that <a href=\"./stochastic-calculus.html#feynman-kac\">Feynman and Kac</a> describe.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Add the noise $\\sigma\\,dB$ to the problem of section 5 with one number as state, so $dX=(AX+Bu)\\,dt+\\sigma\\,dB$. The best rule stays the same, $u=-R^{-1}BP(t)\\,x$. Only the least cost grows, by $\\sigma^2\\int_0^TP(t)\\,dt$.</div>\n<p><strong>Proof.</strong> We try $V(x,t)=P(t)\\,x^2+q(t)$. The new term is $\\frac12\\sigma^2\\cdot2P=\\sigma^2P$, and it does not contain $x$ or $u$. So the minimum is at the same $u$. The terms with $x^2$ give the equation of Riccati as before, and the rest is $-\\dot q=\\sigma^2P$ with $q(T)=0$. By the test of section 4, now for means, this is the best. $\\square$</p>\n<p>So here one may compute the rule as if there were no noise. In general this is false: with the die, a player who thinks that every throw gives $3.5$ would stop at $4$ also with two more throws left.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -525,7 +418,19 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./stochastic-calculus.html#feynman-kac\">Feynman–Kac formula</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -534,67 +439,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>Optimal control is the meeting place of calculus of variations, PDE theory, and probability. Its deepest open questions sit at the boundaries: high-dimensional HJB (the \"curse of dimensionality\") is partially tamed by deep-learning approximations; the regularity theory of viscosity solutions still has loose ends in degenerate-diffusion stochastic control; mean-field control on measure spaces (McKean–Vlasov dynamics, mean-field games) is an active frontier where optimal control meets statistical physics.</p>\n\n<ul>\n  <li><a href=\"./variational-methods.html#euler-lagrange\">Variational methods — Euler–Lagrange equations</a> — the unconstrained ancestor; Pontryagin reduces to E–L when $U$ is open and $H$ is differentiable in $u$.</li>\n  <li><a href=\"./hamiltonians-classical-mechanics.html#hamilton-eq\">Hamiltonians — Hamilton's equations</a> — the state–costate pair $(x,\\lambda)$ is the canonical phase-space pair; Pontryagin's flow is a Hamiltonian flow with $H$ as Hamiltonian.</li>\n  <li><a href=\"./partial-differential-equations.html#classification\">PDEs — first-order nonlinear</a> — HJB is exactly the kind of nonlinear first-order PDE that viscosity solutions were invented to handle.</li>\n  <li><a href=\"./dynamical-systems.html#fixed\">Dynamical systems — fixed points and linearisation</a> — the closed-loop LQR system $\\dot x=A_{\\rm cl}x$ is the linearised dynamics; LQR stabilises every controllable equilibrium.</li>\n  <li><a href=\"./stochastic-calculus.html#feynman-kac\">Stochastic calculus — Feynman–Kac</a> — the stochastic HJB's linearisation under a fixed control is a Feynman–Kac PDE; this is the bridge to mathematical finance and the Merton problem.</li>\n</ul>\n\n</section>\n\n"
+          "html": "<section id=\"connections\">\n<h2>8. Where to go next</h2>\n<ul>\n<li>Decisions with chance, and what to do when they never end: <a href=\"./markov-decision-processes.html\">Markov decision processes</a>.</li>\n<li>What if we do not know the rules and must learn them by trying: <a href=\"./reinforcement-learning.html\">reinforcement learning</a>.</li>\n<li>What if we do not see the state exactly: <a href=\"./kalman-filtering-and-state-estimation.html\">the filter of Kalman</a>.</li>\n<li>What if a second player steers against us: <a href=\"./game-theory.html\">game theory</a>.</li>\n<li>Prices and risks as a problem of control: <a href=\"./mathematical-finance.html\">mathematical finance</a>.</li>\n</ul>"
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-reach"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-bolza"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-pmp"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-hjb"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-lqr"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-vi"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-merton"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n\n\n\n"
+          "html": "</section>\n"
         }
       ]
     }

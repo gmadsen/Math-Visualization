@@ -1,37 +1,41 @@
 {
   "topic": "dirac-equation",
   "title": "Dirac equation",
-  "hero": "<section class=\"hero\">\n  <h1>Dirac equation</h1>\n  <p class=\"sub\">The first-order relativistic wave equation Dirac wrote in 1928 to fix Klein-Gordon's probability problem — and which gave physics spin-½, the prediction of antimatter, and the gyromagnetic ratio $g=2$ as free byproducts of its algebraic structure.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>The Dirac equation</h1>\n  <p class=\"sub\">Dirac looked for a root of the energy $p^2+m^2$. He found it with matrices. The equation that he wrote down in 1928 describes the electron. It also gave him two things that he had not asked for: the spin and a new particle, the positron.</p>\n</section>",
   "sections": [
     {
       "id": "derivation",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"derivation\">\n<h2>1. From $E^2=p^2+m^2$ to a first-order operator</h2>\n\n<p>Klein-Gordon's $j^0 = i(\\phi^*\\partial_t\\phi - \\phi\\,\\partial_t\\phi^*)$ failed as a probability density because it could go negative on a superposition of positive- and negative-energy modes (see the §5 widget on the <a href=\"./klein-gordon-equation.html#current\">Klein-Gordon page</a>). Dirac's 1928 strategy was to insist on a <em>first-order</em> equation in time, $i\\partial_t\\psi = H\\psi$, so that the conserved time-component would be $\\psi^\\dagger\\psi \\ge 0$ — exactly Schrödinger's positive density, but for a relativistic particle.</p>\n\n<p>To stay relativistic, $H$ must square to the Klein-Gordon operator $\\vec p^{\\,2} + m^2$, so that energy eigenvalues live on the relativistic mass shell $E^2 = p^2 + m^2$. Dirac wrote</p>\n\n$$H \\;=\\; \\vec\\alpha\\cdot\\vec p + \\beta\\,m \\;=\\; \\alpha^1 p_1 + \\alpha^2 p_2 + \\alpha^3 p_3 + \\beta\\,m,$$\n\n<p>where $\\alpha^i$ and $\\beta$ are objects to be determined. Squaring (carefully — these are operators, ordering matters):</p>\n\n$$H^2 \\;=\\; \\alpha^i\\alpha^j\\,p_ip_j \\;+\\; (\\alpha^i\\beta + \\beta\\alpha^i)\\,p_i m \\;+\\; \\beta^2\\,m^2.$$\n\n<p>Demanding $H^2 = \\vec p^{\\,2} + m^2$ gives three constraints. The first term must yield $p_ip_i$, but $p_ip_j$ is symmetric in $(i,j)$, so only the symmetric part of $\\alpha^i\\alpha^j$ contributes — that's the <strong>anticommutator</strong> $\\{\\alpha^i,\\alpha^j\\} = \\alpha^i\\alpha^j + \\alpha^j\\alpha^i$. The middle term must vanish (else $H^2$ has linear-in-$p$ pieces). The last gives $\\beta^2 = 1$. Together:</p>\n\n$$\\boxed{\\;\\{\\alpha^i,\\alpha^j\\} \\;=\\; 2\\delta^{ij},\\qquad \\{\\alpha^i,\\beta\\} \\;=\\; 0,\\qquad \\beta^2 \\;=\\; 1.\\;}$$\n\n<p>This is a <strong>Clifford algebra</strong> — three mutually anticommuting matrices that all square to $1$, plus a fourth that anticommutes with all three and also squares to $1$. The Pauli matrices $\\sigma^i$ already satisfy $\\{\\sigma^i,\\sigma^j\\} = 2\\delta^{ij}$ in $2\\times 2$, but in dimension $2$ there is no fourth matrix anticommuting with all three (the basis $\\{1,\\sigma^1,\\sigma^2,\\sigma^3\\}$ is exhausted, and any candidate $\\beta = a\\,1 + b_i\\sigma^i$ that anticommutes with every $\\sigma^j$ forces $a = b_i = 0$). The minimum dimension where four mutually-anticommuting Hermitian matrices fit is <strong>4</strong>, so $\\psi$ must be a 4-component <strong>spinor</strong>:</p>\n\n$$\\psi \\;=\\; \\begin{pmatrix}\\psi_1\\\\\\psi_2\\\\\\psi_3\\\\\\psi_4\\end{pmatrix},\\qquad \\alpha^i,\\,\\beta \\in M_4(\\mathbb{C}).$$\n\n<p>Dirac's wavefunction is no longer a single complex amplitude (Schrödinger) or a single Lorentz scalar (Klein-Gordon) but carries internal structure — four amplitudes per spacetime point. We will shortly discover that two of those amplitudes encode spin orientation, and the other two the antiparticle channel.</p>\n\n"
+          "html": "<section id=\"derivation\">\n<h2>1. A root of an energy</h2>\n<p>An electron can be nearly as fast as light. Then its energy $E$ and its momentum $p$ satisfy $E^2=p^2+m^2$. On this page the speed of light and $\\hbar$ are $1$. The <a href=\"./klein-gordon-equation.html\">equation of Klein and Gordon</a> belongs to this formula. But it has two derivatives in time, and <a href=\"./klein-gordon-equation.html#current\">its density can be negative</a>. The <a href=\"./schrodinger-equation.html#time-dep\">equation of Schrödinger</a> has only one derivative in time, $i\\,\\partial_t\\psi=H\\psi$, and its density $|\\psi|^2$ is a chance.</p>\n<p>In 1928 Dirac wanted both: one derivative in time, and the right energy. So $H$ must be a root of $p^2+m^2$. He tried the simplest form. For one direction of space it is\n<p style=\"text-align:center\">$\\displaystyle H=\\alpha\\,p+\\beta\\,m,\\qquad H^2=\\alpha^2p^2+(\\alpha\\beta+\\beta\\alpha)\\,pm+\\beta^2m^2.$</p>\nThis is $p^2+m^2$ if $\\alpha^2=1$, $\\beta^2=1$ and $\\alpha\\beta+\\beta\\alpha=0$. Numbers cannot do this, because then $2\\alpha\\beta=0$. But matrices can! We take\n<p style=\"text-align:center\">$\\displaystyle \\alpha=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix},\\qquad\\beta=\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}.$</p>\nSo the wave $\\psi$ must have two components. We try $\\psi=u\\,e^{i(kx-\\omega t)}$ with a fixed pair of numbers $u=(u_1,u_2)$. The operator $p=-i\\partial_x$ gives the number $k$, and $i\\partial_t$ gives $\\omega$. What is left is an equation for the pair:\n<p style=\"text-align:center\">$\\displaystyle Hu=\\omega u,\\qquad H=\\begin{pmatrix}m&k\\\\k&-m\\end{pmatrix}.$</p>\nThe figure has $m=3$. If we apply $H$ twice, we get the <strong>squared equation</strong> $(k^2+m^2)u=\\omega^2u$. Is it enough to satisfy this one?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "dirac-clifford",
+          "slug": "spinor-planes",
           "params": {
-            "widgetId": "dirac-clifford",
-            "title": "Why $4\\times 4$? Try the Pauli matrices and watch it fail",
-            "hint": "click two generators; widget computes the anticommutator",
-            "bodyMarkup": "<div class=\"widget\" id=\"dirac-clifford\">\n  <div class=\"hd\"><div class=\"ttl\">Why $4\\times 4$? Try the Pauli matrices and watch it fail</div><div class=\"hint\">click two generators; widget computes the anticommutator</div></div>\n  <div class=\"row\">\n    <span class=\"small\">Pick two generators from $\\{\\alpha^1,\\alpha^2,\\alpha^3,\\beta\\}$:</span>\n  </div>\n  <div class=\"row\">\n    <button class=\"cliff-btn\" data-id=\"a1\">α¹</button>\n    <button class=\"cliff-btn\" data-id=\"a2\">α²</button>\n    <button class=\"cliff-btn\" data-id=\"a3\">α³</button>\n    <button class=\"cliff-btn\" data-id=\"b\">β</button>\n    <button id=\"cliff-reset\">reset</button>\n  </div>\n  <div class=\"row\">\n    <span class=\"small\">Representation:</span>\n    <button id=\"cliff-rep-2\" class=\"active\">2×2 (Pauli for α; no candidate for β)</button>\n    <button id=\"cliff-rep-4\">4×4 (Dirac standard)</button>\n  </div>\n  <svg id=\"cliff-svg\" viewBox=\"-220 -110 440 220\" width=\"100%\" height=\"260\"><title>Clifford anticommutator card</title></svg>\n  <div id=\"cliff-out\" class=\"readout\"></div>\n</div>",
-            "bodyScript": "<script>\n(function(){\n  const svg = document.getElementById('cliff-svg');\n  const out = document.getElementById('cliff-out');\n  const reset = document.getElementById('cliff-reset');\n  const rep2 = document.getElementById('cliff-rep-2');\n  const rep4 = document.getElementById('cliff-rep-4');\n  const buttons = document.querySelectorAll('.cliff-btn');\n  let picked = [];\n  let rep = 2;\n  function btnLabel(id){ return id==='b'?'β':'α'+(id==='a1'?'¹':id==='a2'?'²':'³'); }\n  function idx(id){ return id==='a1'?'1':id==='a2'?'2':'3'; }\n  function pick(id){\n    if(picked.includes(id)){ picked = picked.filter(x=>x!==id); }\n    else { if(picked.length>=2) picked.shift(); picked.push(id); }\n    buttons.forEach(b=>{ if(picked.includes(b.dataset.id)) b.classList.add('active'); else b.classList.remove('active'); });\n    draw();\n  }\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const t1 = SVG('text',{x:0,y:-90,'text-anchor':'middle','font-size':13,fill:'var(--mute)'});\n    t1.textContent = `Representation: ${rep}×${rep}    Picked: ${picked.map(btnLabel).join(', ') || '— click two buttons —'}`;\n    svg.appendChild(t1);\n    if(picked.length<2){\n      const t2 = SVG('text',{x:0,y:-50,'text-anchor':'middle','font-size':12,fill:'var(--ink)'});\n      t2.textContent = 'Pick two generators to compute their anticommutator {A,B} = AB + BA.';\n      svg.appendChild(t2);\n      out.textContent = `Clifford constraint:  {α^i, α^j} = 2δ^{ij},  {α^i, β} = 0,  β² = 1.    Pick two generators above to test these.`;\n      return;\n    }\n    const [A,B] = picked;\n    const expected = (A===B) ? 2 : 0;\n    let comment = '', fails = false;\n    if(rep===2){\n      if(A==='b' || B==='b'){ comment = 'β has no 2×2 representative anticommuting with all three Pauli matrices — basis exhausted.'; fails = true; }\n      else if(A===B){ comment = `{σ^${idx(A)}, σ^${idx(A)}} = 2·1 = 2  ✓ matches 2δ^{ii}=2.`; }\n      else { comment = `{σ^${idx(A)}, σ^${idx(B)}} = 0 (Pauli matrices anticommute)  ✓ matches 2δ^{ij}=0 for i≠j.`; }\n    } else {\n      if(A===B) comment = `In the standard 4×4 Dirac representation, ${btnLabel(A)}² = 1₄, so {${btnLabel(A)},${btnLabel(A)}} = 2·1₄ ✓`;\n      else comment = `In the standard 4×4 Dirac representation, ${btnLabel(A)} and ${btnLabel(B)} anticommute, so {${btnLabel(A)},${btnLabel(B)}} = 0 ✓`;\n    }\n    const boxColor = fails ? 'var(--pink)' : 'var(--cyan)';\n    svg.appendChild(SVG('rect',{x:-180,y:-50,width:80,height:50,rx:6,fill:'var(--panel2)',stroke:boxColor,'stroke-width':1.4}));\n    const lA = SVG('text',{x:-140,y:-22,'text-anchor':'middle','font-size':14,fill:boxColor,'font-weight':600}); lA.textContent = btnLabel(A); svg.appendChild(lA);\n    svg.appendChild(SVG('rect',{x:-80,y:-50,width:80,height:50,rx:6,fill:'var(--panel2)',stroke:boxColor,'stroke-width':1.4}));\n    const lB = SVG('text',{x:-40,y:-22,'text-anchor':'middle','font-size':14,fill:boxColor,'font-weight':600}); lB.textContent = btnLabel(B); svg.appendChild(lB);\n    const opT = SVG('text',{x:30,y:-22,'text-anchor':'middle','font-size':14,fill:'var(--mute)'}); opT.textContent = '{·,·}'; svg.appendChild(opT);\n    const verdict = fails ? 'FAILS' : 'OK';\n    const verdictColor = fails ? 'var(--pink)' : 'var(--green)';\n    svg.appendChild(SVG('rect',{x:80,y:-50,width:120,height:50,rx:6,fill:'var(--panel2)',stroke:verdictColor,'stroke-width':1.4}));\n    const lv = SVG('text',{x:140,y:-30,'text-anchor':'middle','font-size':12,fill:verdictColor,'font-weight':700}); lv.textContent = verdict; svg.appendChild(lv);\n    const lvE = SVG('text',{x:140,y:-12,'text-anchor':'middle','font-size':10,fill:'var(--mute)'}); lvE.textContent = `target ${expected}`; svg.appendChild(lvE);\n    const lines = [];\n    let s = comment;\n    while(s.length > 60){ lines.push(s.slice(0,60)); s = s.slice(60); }\n    lines.push(s);\n    for(let i=0;i<lines.length;i++){\n      const ct = SVG('text',{x:0,y:30+i*18,'text-anchor':'middle','font-size':11,fill:'var(--ink)'});\n      ct.textContent = lines[i];\n      svg.appendChild(ct);\n    }\n    out.textContent = `Rep: ${rep}×${rep}    Generators: ${btnLabel(A)}, ${btnLabel(B)}    Expected {${btnLabel(A)},${btnLabel(B)}} = ${expected}    ${comment}    ${fails ? 'Conclusion: 2×2 cannot host all four generators — minimum dimension is 4.' : ''}`;\n  }\n  buttons.forEach(b => b.addEventListener('click', () => pick(b.dataset.id)));\n  reset.addEventListener('click', () => { picked = []; buttons.forEach(b=>b.classList.remove('active')); draw(); });\n  rep2.addEventListener('click', () => { rep=2; rep2.classList.add('active'); rep4.classList.remove('active'); draw(); });\n  rep4.addEventListener('click', () => { rep=4; rep4.classList.add('active'); rep2.classList.remove('active'); draw(); });\n  draw();\n})();\n</script>"
+            "widgetId": "w-dir-wave",
+            "title": "Does this wave satisfy the equation?",
+            "hint": "choose $k$ and $\\omega$ and drag $u$",
+            "figure": "wave",
+            "controls": "<div class=\"row\"><label for=\"wa-k\">$k$</label><input id=\"wa-k\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"4\" aria-label=\"The wave number k\"><span id=\"wa-k-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"wa-w\">$\\omega$</label><input id=\"wa-w\" type=\"range\" min=\"-5\" max=\"5\" step=\"1\" value=\"5\" aria-label=\"The frequency\"><span id=\"wa-w-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "dirac-clifford"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./klein-gordon-equation.html#derivation\">From E²=p²+m² to a wave operator</a></li>\n    <li><a href=\"./special-relativity.html#energy-momentum\">Relativistic energy-momentum</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> Let $\\psi$ be a solution of $i\\,\\partial_t\\psi=(\\alpha p+\\beta m)\\psi$. Then each component of $\\psi$ satisfies the equation of Klein and Gordon. The converse is false.</div>\n<p><strong>Proof.</strong> We apply $i\\partial_t$ once more: $-\\partial_t^2\\psi=H(i\\partial_t\\psi)=H^2\\psi=(-\\partial_x^2+m^2)\\psi$. In $H^2$ no matrix is left, so this holds for each component alone. For the converse, take $k=4$, $\\omega=5$, $m=3$ and $u=(1,0)$. The squared equation holds, but $Hu=(3,4)$ is not $(5,0)$. $\\square$</p>\n<p>For each $k$ there are two frequencies, $\\omega=\\sqrt{k^2+m^2}$ and $\\omega=-\\sqrt{k^2+m^2}$. For each of them only the multiples of one vector $u$ are allowed. The two vectors are at a right angle, because the matrix $H$ is symmetric.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./dirac-equation.html#equation\">Dirac equation</a> · The Dirac equation in covariant form</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -40,7 +44,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./klein-gordon-equation.html#derivation\">From E²=p²+m² to a wave operator</a></li>\n    <li><a href=\"./special-relativity.html#energy-momentum\">Relativistic energy-momentum</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./dirac-equation.html#equation\">Dirac equation</a> · The equation of Dirac in space</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -49,22 +73,33 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"equation\">\n<h2>2. The Dirac equation in covariant form</h2>\n\n<p>Multiply $i\\partial_t\\psi = (\\vec\\alpha\\cdot\\vec p + \\beta m)\\psi$ on the left by $\\beta$:</p>\n\n$$i\\beta\\,\\partial_t\\psi \\;=\\; \\beta\\vec\\alpha\\cdot\\vec p\\,\\psi + \\beta^2 m\\psi \\;=\\; \\beta\\vec\\alpha\\cdot\\vec p\\,\\psi + m\\psi.$$\n\n<p>Define the four <strong>gamma matrices</strong> $\\gamma^0 = \\beta$ and $\\gamma^i = \\beta\\alpha^i$. Substituting $\\vec p = -i\\vec\\nabla$ and rearranging:</p>\n\n$$\\boxed{\\;(i\\gamma^\\mu\\partial_\\mu - m)\\,\\psi(x) \\;=\\; 0.\\;}$$\n\n<p>This is the <strong>Dirac equation</strong> in manifestly Lorentz-covariant form. The Clifford algebra of the $\\alpha^i,\\beta$ translates to $\\{\\gamma^\\mu,\\gamma^\\nu\\} = 2\\eta^{\\mu\\nu}\\,1_{4\\times 4}$ with $\\eta = \\mathrm{diag}(+1,-1,-1,-1)$. The Dirac matrices $\\sigma^{\\mu\\nu} = \\tfrac{i}{2}[\\gamma^\\mu,\\gamma^\\nu]$ generate the spinor representation of the Lorentz group: $\\psi \\to \\exp\\bigl(-\\tfrac{i}{4}\\omega_{\\mu\\nu}\\sigma^{\\mu\\nu}\\bigr)\\psi$. The fifth gamma matrix $\\gamma^5 = i\\gamma^0\\gamma^1\\gamma^2\\gamma^3$ anticommutes with every $\\gamma^\\mu$ and squares to $1$; the projectors $P_{L,R} = \\tfrac{1}{2}(1\\mp\\gamma^5)$ split $\\psi$ into <strong>chiral components</strong> — the building blocks of the Standard Model's left-handed weak-interacting spinors.</p>\n\n<p>The standard (\"Dirac\") representation in $2\\times 2$ block form is</p>\n\n$$\\gamma^0 \\;=\\; \\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix},\\qquad \\gamma^i \\;=\\; \\begin{pmatrix}0&\\sigma^i\\\\-\\sigma^i&0\\end{pmatrix},$$\n\n<p>where $\\sigma^i$ are the $2\\times 2$ Pauli matrices. The Dirac adjoint $\\bar\\psi = \\psi^\\dagger\\gamma^0$ is engineered so that $\\bar\\psi\\psi$ is a Lorentz scalar and $\\bar\\psi\\gamma^\\mu\\psi$ a Lorentz vector. This single first-order equation is the relativistic equation of motion for every spin-½ field in the Standard Model — electrons, muons, taus, quarks (after gauge-coupling), and neutrinos (where the Majorana variant identifies $\\psi$ with its charge conjugate).</p>\n\n"
+          "html": "<section id=\"equation\">\n<h2>2. Three directions need four components</h2>\n<p>In space the momentum has three components, and Dirac's form is\n<p style=\"text-align:center\">$\\displaystyle H=\\alpha_1p_1+\\alpha_2p_2+\\alpha_3p_3+\\beta m.$</p>\nNow $H^2=p_1^2+p_2^2+p_3^2+m^2$ asks for four matrices. The square of each is $1$, and each pair <strong>anticommutes</strong>: $AB=-BA$. Are $2\\times2$ matrices enough?</p>\n<p>Good candidates are the matrices of Pauli,\n<p style=\"text-align:center\">$\\displaystyle X=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix},\\qquad Y=\\begin{pmatrix}0&-i\\\\i&0\\end{pmatrix},\\qquad Z=\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}.$</p>\nTheir squares are $1$, and each pair anticommutes. But there are only three of them.</p>\n<div class=\"ok\"><strong>Theorem.</strong> There are no four $2\\times2$ matrices $A_1,A_2,A_3,A_4$ with the square $1$ of which each pair anticommutes.</div>\n<p><strong>Proof.</strong> The trace of a matrix is the sum of its diagonal, and $\\operatorname{tr}(AB)=\\operatorname{tr}(BA)$. So for $i\\ne j$ we get $\\operatorname{tr}(A_iA_j)=-\\operatorname{tr}(A_jA_i)$, and this must be $0$. Also $\\operatorname{tr}A_i=\\operatorname{tr}(A_iA_jA_j)=-\\operatorname{tr}(A_jA_iA_j)=-\\operatorname{tr}A_i$, so $\\operatorname{tr}A_i=0$.</p>\n<p>Suppose $c_0+c_1A_1+c_2A_2+c_3A_3+c_4A_4=0$. The trace gives $c_0=0$. We multiply by $A_i$ and take the trace again: this gives $2c_i=0$. So the five matrices $1,A_1,\\dots,A_4$ are independent. But the space of all $2\\times2$ matrices has only dimension $4$. $\\square$</p>\n<p>With $3\\times3$ matrices it does not work either. The eigenvalues of $A_i$ are $1$ and $-1$, and their sum, the trace, is $0$. So the size must be even. What about $4\\times4$?</p>\n<p>We build $4\\times4$ matrices from two letters. The matrix $PQ$ has $2\\times2$ blocks. In the row $i$ and column $j$ of blocks stands the entry $p_{ij}$ of $P$ times the matrix $Q$. For example $X1$ and $1X$ are\n<p style=\"text-align:center\">$\\displaystyle X1=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix},\\qquad 1X=\\begin{pmatrix}X&0\\\\0&X\\end{pmatrix},$</p>\nwhere $0$ and $1$ in the first one are $2\\times2$ blocks too. The rule for products is simple: $PQ$ times $RS$ is $(PR)(QS)$. So two such matrices anticommute exactly if in just one of the two places there are two different letters from $X,Y,Z$. Otherwise they commute.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "dirac-gamma-matrices",
+          "slug": "spinor-planes",
           "params": {
-            "widgetId": "dirac-gamma-matrices",
-            "title": "$\\gamma$-matrix grid: pick two and watch the Clifford relation appear",
-            "hint": "visualizes the standard Dirac representation; $\\eta^{\\mu\\nu} = \\tfrac12\\{\\gamma^\\mu,\\gamma^\\nu\\}$",
-            "bodyMarkup": "<div class=\"widget\" id=\"dirac-gamma-matrices\">\n  <div class=\"hd\"><div class=\"ttl\">$\\gamma$-matrix grid: pick two and watch the Clifford relation appear</div><div class=\"hint\">visualizes the standard Dirac representation; $\\eta^{\\mu\\nu} = \\tfrac12\\{\\gamma^\\mu,\\gamma^\\nu\\}$</div></div>\n  <div class=\"row\">\n    <span class=\"small\">Click two of the four matrices:</span>\n  </div>\n  <div class=\"row\">\n    <button class=\"gam-btn\" data-id=\"0\">γ⁰</button>\n    <button class=\"gam-btn\" data-id=\"1\">γ¹</button>\n    <button class=\"gam-btn\" data-id=\"2\">γ²</button>\n    <button class=\"gam-btn\" data-id=\"3\">γ³</button>\n    <button id=\"gam-reset\">reset</button>\n  </div>\n  <svg id=\"gam-svg\" viewBox=\"-220 -130 440 280\" width=\"100%\" height=\"320\"><title>Standard Dirac γ-matrices and their anticommutators</title></svg>\n  <div id=\"gam-out\" class=\"readout\"></div>\n</div>",
-            "bodyScript": "<script>\n(function(){\n  const svg = document.getElementById('gam-svg');\n  const out = document.getElementById('gam-out');\n  const reset = document.getElementById('gam-reset');\n  const buttons = document.querySelectorAll('.gam-btn');\n  function makeGamma(){\n    const G = [];\n    const g0 = Array.from({length:4},()=>Array.from({length:4},()=>({re:0,im:0})));\n    g0[0][0]={re:1,im:0}; g0[1][1]={re:1,im:0}; g0[2][2]={re:-1,im:0}; g0[3][3]={re:-1,im:0};\n    G.push(g0);\n    const g1 = Array.from({length:4},()=>Array.from({length:4},()=>({re:0,im:0})));\n    g1[0][3]={re:1,im:0}; g1[1][2]={re:1,im:0};\n    g1[2][1]={re:-1,im:0}; g1[3][0]={re:-1,im:0};\n    G.push(g1);\n    const g2 = Array.from({length:4},()=>Array.from({length:4},()=>({re:0,im:0})));\n    g2[0][3]={re:0,im:-1}; g2[1][2]={re:0,im:1};\n    g2[2][1]={re:0,im:1}; g2[3][0]={re:0,im:-1};\n    G.push(g2);\n    const g3 = Array.from({length:4},()=>Array.from({length:4},()=>({re:0,im:0})));\n    g3[0][2]={re:1,im:0}; g3[1][3]={re:-1,im:0};\n    g3[2][0]={re:-1,im:0}; g3[3][1]={re:1,im:0};\n    G.push(g3);\n    return G;\n  }\n  const GAM = makeGamma();\n  function mul(A,B){\n    const C = Array.from({length:4},()=>Array.from({length:4},()=>({re:0,im:0})));\n    for(let i=0;i<4;i++)for(let j=0;j<4;j++)for(let k=0;k<4;k++){\n      const a=A[i][k], b=B[k][j];\n      C[i][j].re += a.re*b.re - a.im*b.im;\n      C[i][j].im += a.re*b.im + a.im*b.re;\n    }\n    return C;\n  }\n  function add(A,B){\n    const C = Array.from({length:4},()=>Array.from({length:4},()=>({re:0,im:0})));\n    for(let i=0;i<4;i++)for(let j=0;j<4;j++){ C[i][j].re=A[i][j].re+B[i][j].re; C[i][j].im=A[i][j].im+B[i][j].im; }\n    return C;\n  }\n  function isProportionalToIdentity(M){\n    let c0 = M[0][0];\n    for(let i=0;i<4;i++)for(let j=0;j<4;j++){\n      if(i===j){ if(Math.abs(M[i][j].re - c0.re) > 1e-9 || Math.abs(M[i][j].im - c0.im) > 1e-9) return null; }\n      else { if(Math.abs(M[i][j].re) > 1e-9 || Math.abs(M[i][j].im) > 1e-9) return null; }\n    }\n    return c0;\n  }\n  let picked = [];\n  function drawMatrix(M, x, y, label, color){\n    const cell = 16;\n    svg.appendChild(SVG('rect',{x:x-2,y:y-2,width:cell*4+4,height:cell*4+4,rx:4,fill:'var(--panel2)',stroke:color,'stroke-width':1.2}));\n    for(let i=0;i<4;i++)for(let j=0;j<4;j++){\n      const v = M[i][j];\n      const sx = x + j*cell, sy = y + i*cell;\n      let cellFill = 'transparent', txt = '';\n      if(Math.abs(v.re) > 1e-9 && Math.abs(v.im) < 1e-9){\n        cellFill = v.re > 0 ? 'color-mix(in srgb, var(--cyan) 32%, transparent)' : 'color-mix(in srgb, var(--pink) 32%, transparent)';\n        txt = (v.re === 1 ? '+1' : v.re === -1 ? '−1' : v.re.toFixed(0));\n      } else if(Math.abs(v.im) > 1e-9 && Math.abs(v.re) < 1e-9){\n        cellFill = v.im > 0 ? 'color-mix(in srgb, var(--blue) 32%, transparent)' : 'color-mix(in srgb, var(--violet) 32%, transparent)';\n        txt = (v.im === 1 ? '+i' : v.im === -1 ? '−i' : v.im.toFixed(0)+'i');\n      }\n      svg.appendChild(SVG('rect',{x:sx,y:sy,width:cell,height:cell,fill:cellFill,stroke:'var(--line)','stroke-width':0.5}));\n      if(txt){\n        const t = SVG('text',{x:sx+cell/2,y:sy+cell/2+3,'text-anchor':'middle','font-size':9,fill:'var(--ink)'});\n        t.textContent = txt;\n        svg.appendChild(t);\n      }\n    }\n    const lbl = SVG('text',{x:x+cell*2,y:y-6,'text-anchor':'middle','font-size':11,fill:color,'font-weight':600});\n    lbl.textContent = label;\n    svg.appendChild(lbl);\n  }\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    if(picked.length===0){\n      const t = SVG('text',{x:0,y:-110,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n      t.textContent = 'Click a matrix above. Click two to compute their anticommutator.';\n      svg.appendChild(t);\n      for(let k=0;k<4;k++){ drawMatrix(GAM[k], -200+k*100, -80, 'γ'+'⁰¹²³'[k], k===0?'var(--cyan)':'var(--violet)'); }\n      out.textContent = `Standard Dirac rep:  γ⁰ = diag(+1,+1,−1,−1),  γⁱ = ((0,σⁱ);(−σⁱ,0)).    Click two to verify {γ^μ,γ^ν} = 2η^{μν}·𝟙.`;\n      return;\n    }\n    if(picked.length===1){\n      const k = picked[0];\n      drawMatrix(GAM[k], -50, -60, 'γ'+'⁰¹²³'[k], 'var(--cyan)');\n      const t = SVG('text',{x:0,y:60,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n      t.textContent = `Pick a second matrix to compute the anticommutator.`;\n      svg.appendChild(t);\n      out.textContent = `γ${'⁰¹²³'[k]} chosen — pick another.`;\n      return;\n    }\n    const [m,n] = picked;\n    const A = GAM[m], B = GAM[n];\n    const AB = mul(A,B), BA = mul(B,A);\n    const anticomm = add(AB,BA);\n    drawMatrix(A, -190, -100, 'γ'+'⁰¹²³'[m], 'var(--cyan)');\n    drawMatrix(B, -80, -100, 'γ'+'⁰¹²³'[n], 'var(--cyan)');\n    drawMatrix(anticomm, 30, -100, '{γ'+'⁰¹²³'[m]+',γ'+'⁰¹²³'[n]+'}', 'var(--yellow)');\n    const c = isProportionalToIdentity(anticomm);\n    const eta = (m===n) ? (m===0 ? 1 : -1) : 0;\n    const target = 2*eta;\n    let verdict = '';\n    if(c !== null && Math.abs(c.re - target) < 1e-9 && Math.abs(c.im) < 1e-9){\n      verdict = `= ${target}·𝟙₄  ✓ matches 2η^{${m}${n}} = ${target}`;\n    } else {\n      verdict = c === null ? '(not proportional to identity — check arithmetic)' : `c = ${c.re.toFixed(2)}+${c.im.toFixed(2)}i — expected ${target}`;\n    }\n    const vt = SVG('text',{x:0,y:50,'text-anchor':'middle','font-size':12,fill:'var(--green)','font-weight':600});\n    vt.textContent = verdict;\n    svg.appendChild(vt);\n    const vt2 = SVG('text',{x:0,y:70,'text-anchor':'middle','font-size':10,fill:'var(--mute)'});\n    vt2.textContent = `η^{${m}${n}} = ${eta} (mostly-minus signature: η⁰⁰=+1, ηⁱⁱ=−1).`;\n    svg.appendChild(vt2);\n    out.textContent = `Picked γ${'⁰¹²³'[m]} and γ${'⁰¹²³'[n]}.    target 2η^{${m}${n}} = ${target}    ${verdict.includes('✓') ? '✓ Clifford relation verified' : ''}`;\n  }\n  buttons.forEach(b => b.addEventListener('click', () => {\n    const id = parseInt(b.dataset.id);\n    if(picked.includes(id)) picked = picked.filter(x=>x!==id);\n    else { if(picked.length>=2) picked.shift(); picked.push(id); }\n    buttons.forEach(b=>{ if(picked.includes(parseInt(b.dataset.id))) b.classList.add('active'); else b.classList.remove('active'); });\n    draw();\n  }));\n  reset.addEventListener('click', () => { picked = []; buttons.forEach(b=>b.classList.remove('active')); draw(); });\n  draw();\n})();\n</script>"
+            "widgetId": "w-dir-pairs",
+            "title": "Matrices that anticommute",
+            "hint": "press a matrix to choose it or to take it away",
+            "figure": "pairs"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "dirac-gamma-matrices"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>So $\\psi$ has four components. Such a quadruple is called a <strong>spinor</strong>. The usual choice is $\\alpha_1=XX$, $\\alpha_2=XY$, $\\alpha_3=XZ$ and $\\beta=Z1$. Sections 3 and 5 will show what the four components are for: two directions of the spin, for each of the two signs of the energy.</p>\n<div class=\"ok\"><strong>The equation of Dirac</strong> (1928)<strong>.</strong> With $\\gamma^0=\\beta$ and $\\gamma^j=\\beta\\alpha_j$ it reads\n<p style=\"text-align:center\">$\\displaystyle \\bigl(i\\gamma^0\\partial_t+i\\gamma^1\\partial_1+i\\gamma^2\\partial_2+i\\gamma^3\\partial_3-m\\bigr)\\psi=0.$</p></div>\n<p>We get it from $i\\partial_t\\psi=H\\psi$ if we multiply by $\\beta$ from the left. Now time and space look alike. The squares are $(\\gamma^0)^2=1$ and $(\\gamma^j)^2=\\beta\\alpha_j\\beta\\alpha_j=-1$. These are the signs of $t^2-x^2-y^2-z^2$ in <a href=\"./special-relativity.html#lorentz\">special relativity</a>. A family of matrices with such rules is called a <strong>Clifford algebra</strong>.</p>\n<p>Does every observer find the same equation? For <a href=\"./klein-gordon-equation.html#equation\" data-auto-inline-link=\"1\" data-concept-id=\"kg-equation\" data-blurb=\"The equation $(\\Box+m^2)\\varphi=0$ with $\\Box=\\partial_t^2-\\Delta$ has the same form for all observers who move with constant speed.\">the equation of Klein and Gordon</a> this was easy, because $\\varphi$ was only a number at each event. Here the components must change too.</p>\n<div class=\"ok\"><strong>Theorem.</strong> An observer moves with the speed $v=\\tanh\\eta$ in the direction $x$. If $\\psi$ satisfies the equation of Dirac, then $\\psi'=e^{-\\eta\\alpha_1/2}\\,\\psi$ satisfies the same equation in the coordinates $t',x'$ of this observer.</div>\n<p><strong>Proof</strong> for one direction of space, with $\\alpha=\\alpha_1$. The equation says $(\\partial_t+\\alpha\\,\\partial_x+i\\beta m)\\psi=0$. The formulas of Lorentz give $\\partial_t=\\cosh\\eta\\,\\partial_{t'}-\\sinh\\eta\\,\\partial_{x'}$ and $\\partial_x=\\cosh\\eta\\,\\partial_{x'}-\\sinh\\eta\\,\\partial_{t'}$. Because $\\alpha^2=1$, we have $\\cosh\\eta-\\alpha\\sinh\\eta=e^{-\\eta\\alpha}$. So\n<p style=\"text-align:center\">$\\displaystyle \\partial_t+\\alpha\\,\\partial_x=e^{-\\eta\\alpha}\\,(\\partial_{t'}+\\alpha\\,\\partial_{x'}).$</p>\nWe multiply the equation by $e^{\\eta\\alpha/2}$ from the left. In the first part $e^{-\\eta\\alpha/2}$ is left, and it commutes with $\\alpha$. In the last part $e^{\\eta\\alpha/2}\\beta=\\beta e^{-\\eta\\alpha/2}$, because $\\alpha\\beta=-\\beta\\alpha$. Together this is $(\\partial_{t'}+\\alpha\\,\\partial_{x'}+i\\beta m)\\,e^{-\\eta\\alpha/2}\\psi=0$. In space $\\alpha_2$ and $\\alpha_3$ also anticommute with $\\alpha_1$, so their terms behave like the one with $\\beta$. $\\square$</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -73,11 +108,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./dirac-equation.html#antiparticles\">Dirac equation</a> · Negative-energy sea and the prediction of antimatter</div>\n    <div><a href=\"./dirac-equation.html#non-rel-limit\">Dirac equation</a> · Non-relativistic limit and Pauli equation</div>\n    <div><a href=\"./dirac-equation.html#positive-current\">Dirac equation</a> · Positive-definite probability current</div>\n    <div><a href=\"./dirac-equation.html#spin-half\">Dirac equation</a> · Spin-½ from the Dirac equation</div>\n    <div><a href=\"./quantum-field-theory.html#canonical-quantization\">Quantum field theory</a> · From classical fields to operator-valued distributions</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./dirac-equation.html#positive-current\">Dirac equation</a> · A density that is never negative</div>\n    <div><a href=\"./dirac-equation.html#spin-half\">Dirac equation</a> · Spin one half</div>\n    <div><a href=\"./dirac-equation.html#antiparticles\">Dirac equation</a> · The sea and the positron</div>\n    <div><a href=\"./dirac-equation.html#non-rel-limit\">Dirac equation</a> · The slow electron and its magnet</div>\n    <div><a href=\"./quantum-field-theory.html#canonical-quantization\">Quantum field theory</a> · From classical fields to operator-valued distributions</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -86,26 +129,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"spin-half\">\n<h2>3. Spin-½ from the Dirac equation</h2>\n\n<p>One of Dirac's first checks was: does this equation describe the electron, including its spin? Spin is not an input — it must emerge from the algebra. Compute the commutator of the orbital angular momentum $\\vec L = \\vec x \\times \\vec p$ with the Dirac Hamiltonian $H = \\vec\\alpha\\cdot\\vec p + \\beta m$:</p>\n\n$$[L^i, H] \\;=\\; [\\epsilon^{ijk} x^j p^k,\\, \\alpha^\\ell p^\\ell + \\beta m] \\;=\\; i\\epsilon^{ijk}\\alpha^j p^k \\;\\ne\\; 0.$$\n\n<p>Orbital angular momentum is <em>not</em> separately conserved. To find the missing piece, define the $4\\times 4$ <strong>spin matrix</strong></p>\n\n$$\\Sigma^i \\;=\\; \\begin{pmatrix}\\sigma^i & 0\\\\ 0 & \\sigma^i\\end{pmatrix} \\;=\\; -\\tfrac{i}{2}\\epsilon^{ijk}\\alpha^j\\alpha^k.$$\n\n<p>A direct computation gives $[\\Sigma^i/2,\\, H] = -i\\epsilon^{ijk}\\alpha^j p^k$, exactly the negative of $[L^i, H]$. Therefore</p>\n\n$$\\boxed{\\;\\vec J \\;=\\; \\vec L + \\tfrac{1}{2}\\vec\\Sigma\\quad\\text{commutes with } H,\\;}$$\n\n<p>and is the conserved angular momentum on a Dirac spinor. The eigenvalues of $\\Sigma^z$ on a rest-frame spinor $(1,0,0,0)^T$ or $(0,1,0,0)^T$ are $\\pm 1$, so the spin operator $S^z = \\Sigma^z/2$ has eigenvalues $\\pm 1/2$ — a <strong>spin-½ particle</strong>. Spin-½ falls out of the algebraic structure of $H$, with no input beyond $H^2 = \\vec p^{\\,2} + m^2$.</p>\n\n<p>The spinor representation of the Lorentz group $\\mathrm{SO}^+(1,3)$ does not exist — the group is not simply connected. What does exist is the <strong>double cover</strong> $\\mathrm{Spin}(1,3) \\cong \\mathrm{SL}(2,\\mathbb{C})$, the same group that acts on Weyl spinors via $2\\times 2$ complex matrices of unit determinant. A $2\\pi$ rotation in $\\mathrm{SO}(3) \\subset \\mathrm{SO}^+(1,3)$ lifts to $-1$ in $\\mathrm{Spin}$; a Dirac spinor picks up a sign under a $2\\pi$ rotation and only returns to itself under $4\\pi$. This $4\\pi$ periodicity has been measured directly in neutron-interferometry experiments (Werner, Rauch et al., 1975). Under a boost of rapidity $\\xi$, the Lorentz transformation rotates the spinor's lower component into its upper with a rapidity-dependent angle — what the widget below visualises.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "dirac-spin",
-          "params": {
-            "widgetId": "dirac-spin",
-            "title": "Spinor under boosts: rest-frame spin-up boosted to a moving frame",
-            "hint": "drag the white dot for boost direction; slide rapidity",
-            "bodyMarkup": "<div class=\"widget\" id=\"dirac-spin\">\n  <div class=\"hd\"><div class=\"ttl\">Spinor under boosts: rest-frame spin-up boosted to a moving frame</div><div class=\"hint\">drag the white dot for boost direction; slide rapidity</div></div>\n  <div class=\"row\">\n    <label for=\"spin-rapidity\">Rapidity $\\xi$ along $\\hat n$</label>\n    <input id=\"spin-rapidity\" type=\"range\" min=\"0\" max=\"2\" step=\"0.02\" value=\"0.6\">\n  </div>\n  <div class=\"row\">\n    <span class=\"small\">Drag the white dot to set the boost direction $\\hat n$.</span>\n  </div>\n  <svg id=\"spin-svg\" viewBox=\"-220 -130 440 260\" width=\"100%\" height=\"280\" style=\"touch-action:none\"><title>Boost of a rest-frame spin-up Dirac spinor</title></svg>\n  <div id=\"spin-out\" class=\"readout\"></div>\n</div>",
-            "bodyScript": "<script>\n(function(){\n  const svg = document.getElementById('spin-svg');\n  const out = document.getElementById('spin-out');\n  const xiIn = document.getElementById('spin-rapidity');\n  let theta = 0;\n  function boostedSpinor(xi, theta){\n    const ch = Math.cosh(xi/2), sh = Math.sinh(xi/2);\n    const nx = Math.cos(theta), ny = Math.sin(theta);\n    return { phi: [{re:ch,im:0},{re:0,im:0}], chi: [{re:0,im:0},{re:sh*nx,im:sh*ny}] };\n  }\n  function magn(c){ return Math.hypot(c.re, c.im); }\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const cx = -130, cy = 0, R = 70;\n    svg.appendChild(SVG('circle',{cx,cy,r:R,fill:'none',stroke:'var(--line)','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:cx-R,y1:cy,x2:cx+R,y2:cy,stroke:'var(--line)','stroke-width':0.5,'stroke-dasharray':'2 3'}));\n    svg.appendChild(SVG('line',{x1:cx,y1:cy-R,x2:cx,y2:cy+R,stroke:'var(--line)','stroke-width':0.5,'stroke-dasharray':'2 3'}));\n    const tx = SVG('text',{x:cx+R+8,y:cy+4,'font-size':10,fill:'var(--mute)'}); tx.textContent='x'; svg.appendChild(tx);\n    const ty = SVG('text',{x:cx-3,y:cy-R-4,'font-size':10,fill:'var(--mute)'}); ty.textContent='y'; svg.appendChild(ty);\n    const dotX = cx + R*Math.cos(theta), dotY = cy + R*Math.sin(theta);\n    ensureArrow(svg,'spin-arr','var(--yellow)');\n    svg.appendChild(SVG('line',{x1:cx,y1:cy,x2:dotX,y2:dotY,stroke:'var(--yellow)','stroke-width':2,'marker-end':'url(#spin-arr)'}));\n    const dot = SVG('circle',{cx:dotX,cy:dotY,r:7,fill:'var(--yellow)',stroke:'var(--ink)','stroke-width':1.5,style:'cursor:grab'});\n    svg.appendChild(dot);\n    const tlbl = SVG('text',{x:cx,y:cy-R-18,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n    tlbl.textContent='boost direction n̂';\n    svg.appendChild(tlbl);\n    dot.addEventListener('pointerdown', (e) => {\n      dot.setPointerCapture(e.pointerId);\n      const onMove = (e2) => {\n        const pt = svg.createSVGPoint(); pt.x = e2.clientX; pt.y = e2.clientY;\n        const ctm = svg.getScreenCTM(); if(!ctm) return;\n        const local = pt.matrixTransform(ctm.inverse());\n        theta = Math.atan2(local.y - cy, local.x - cx);\n        draw();\n      };\n      const onUp = () => { svg.removeEventListener('pointermove', onMove); svg.removeEventListener('pointerup', onUp); svg.removeEventListener('pointercancel', onUp); };\n      svg.addEventListener('pointermove', onMove);\n      svg.addEventListener('pointerup', onUp);\n      svg.addEventListener('pointercancel', onUp);\n    });\n    const xi = parseFloat(xiIn.value);\n    const sp = boostedSpinor(xi, theta);\n    const components = [sp.phi[0], sp.phi[1], sp.chi[0], sp.chi[1]];\n    const labels = ['ψ₁ (φ↑)', 'ψ₂ (φ↓)', 'ψ₃ (χ↑)', 'ψ₄ (χ↓)'];\n    const colors = ['var(--cyan)','var(--cyan)','var(--pink)','var(--pink)'];\n    const barX = 30, barY0 = -80, barW = 160, barH = 22;\n    const hd = SVG('text',{x:barX, y:barY0-12, 'font-size':11, fill:'var(--mute)'});\n    hd.textContent = '4-spinor magnitudes |ψᵢ|';\n    svg.appendChild(hd);\n    let maxMag = 0;\n    for(const c of components) maxMag = Math.max(maxMag, magn(c));\n    if(maxMag < 1e-9) maxMag = 1;\n    for(let i=0;i<4;i++){\n      const m = magn(components[i]);\n      const w = (m / maxMag) * barW;\n      svg.appendChild(SVG('rect',{x:barX,y:barY0+i*30,width:barW,height:barH,fill:'var(--panel2)',stroke:'var(--line)','stroke-width':0.5}));\n      svg.appendChild(SVG('rect',{x:barX,y:barY0+i*30,width:w,height:barH,fill:colors[i],'fill-opacity':'0.55'}));\n      const t = SVG('text',{x:barX-4,y:barY0+i*30+barH-6,'text-anchor':'end','font-size':10,fill:colors[i]});\n      t.textContent=labels[i];\n      svg.appendChild(t);\n      const tv = SVG('text',{x:barX+barW+4,y:barY0+i*30+barH-6,'font-size':10,fill:'var(--ink)'});\n      tv.textContent=m.toFixed(3);\n      svg.appendChild(tv);\n    }\n    const v = xi > 1e-3 ? Math.tanh(xi) : 0;\n    const upMag2 = magn(sp.phi[0])**2 + magn(sp.phi[1])**2;\n    const lowMag2 = magn(sp.chi[0])**2 + magn(sp.chi[1])**2;\n    out.textContent = `Boost direction: (cos θ, sin θ) = (${Math.cos(theta).toFixed(2)}, ${Math.sin(theta).toFixed(2)}).    Rapidity ξ = ${xi.toFixed(2)}, β = tanh ξ = ${v.toFixed(3)}.    |φ|² = ${upMag2.toFixed(3)}, |χ|² = ${lowMag2.toFixed(3)}.    At ξ=0: pure rest-frame spin-up. At large ξ: lower 2-spinor χ catches up (boost mixes upper and lower 2-spinors).`;\n  }\n  xiIn.addEventListener('input', draw);\n  draw();\n})();\n</script>"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "dirac-spin"
+          "html": "<section id=\"spin-half\">\n<h2>3. The electron turns</h2>\n<p>Two components would have been enough for the two signs of the energy, but we have four. What does the other pair do? We look for the angular momentum. In a problem without a preferred direction something like $L=x\\times p$ should be conserved. A quantity is conserved if its operator commutes with $H$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> $L_3=x_1p_2-x_2p_1$ does not commute with $H=\\alpha_1p_1+\\alpha_2p_2+\\alpha_3p_3+\\beta m$. But $J_3=L_3+\\frac12\\Sigma_3$ does, where $\\Sigma_3=-i\\alpha_1\\alpha_2$. The same holds for the other two directions.</div>\n<p><strong>Proof.</strong> We write $[A,B]=AB-BA$. From $[x_1,p_1]=[x_2,p_2]=i$ we get\n<p style=\"text-align:center\">$\\displaystyle [L_3,H]=i(\\alpha_1p_2-\\alpha_2p_1).$</p>\nThe matrix $\\alpha_1\\alpha_2$ commutes with $\\alpha_3$ and with $\\beta$, because it passes two matrices that anticommute with them. For $\\alpha_1$ we find $[\\Sigma_3,\\alpha_1]=-i(\\alpha_1\\alpha_2\\alpha_1-\\alpha_1\\alpha_1\\alpha_2)=2i\\alpha_2$, and in the same way $[\\Sigma_3,\\alpha_2]=-2i\\alpha_1$. So $\\bigl[\\frac12\\Sigma_3,H\\bigr]=i(\\alpha_2p_1-\\alpha_1p_2)$, and this is $-[L_3,H]$. $\\square$</p>\n<p>So the electron has an angular momentum of its own, even at rest. It is called <strong>spin</strong>. With the usual choice $\\Sigma_3=1Z$, and its values are $1$ and $-1$. So $\\frac12\\Sigma_3$ has the values $\\frac12$ and $-\\frac12$, “up” and “down”. Nobody put the spin into the equation. It came with the matrices.</p>\n<p>What happens to the spin if we turn the electron? We take one of the two pairs of components, $u=(u_1,u_2)$, where $u_1$ belongs to “up” and $u_2$ to “down”. At the start $u=(1,0)$. A turn by the angle $\\varphi$ round the second axis is $e^{-i\\varphi Y/2}$. If we measure up or down afterwards, the chance of “up” is $|u_1|^2$.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./lie-algebras.html#sl2-roots\">$\\mathfrak{sl}_2$-triples, root spaces, weights</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "spinor-planes",
+          "params": {
+            "widgetId": "w-dir-turn",
+            "title": "A turn in space and a turn of the pair",
+            "hint": "turn the electron",
+            "figure": "turn",
+            "controls": "<div class=\"row\"><label for=\"tu-a\">angle</label><input id=\"tu-a\" type=\"range\" min=\"0\" max=\"24\" step=\"1\" value=\"3\" aria-label=\"The angle, in steps of 30 degrees\"><span id=\"tu-a-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The figure shows\n<p style=\"text-align:center\">$\\displaystyle e^{-i\\varphi Y/2}=\\begin{pmatrix}\\cos\\frac\\varphi2&-\\sin\\frac\\varphi2\\\\\\sin\\frac\\varphi2&\\cos\\frac\\varphi2\\end{pmatrix},$</p>\nbecause $(-iY)^2=-1$. The angle is halved, since $\\Sigma$ comes with the factor $\\frac12$. After a full turn $u$ has become $-u$. This is not a mistake of the theory. In 1975 two groups split a beam of neutrons, which also have the spin $\\frac12$. They turned the neutrons in one half with a magnet and put both halves together again. The two halves cancelled after a turn of $360^\\circ$ and agreed after $720^\\circ$.</p>\n<p>In the language of groups, the turns of space form the group $SO(3)$, and the matrices for the pair form $SU(2)$. To each turn belong two matrices, $A$ and $-A$. More about this is in <a href=\"./lie-groups.html\">Lie groups</a> and <a href=\"./lie-algebras.html#sl2-roots\">Lie algebras</a>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -114,7 +165,19 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./lie-algebras.html#sl2-roots\">$\\mathfrak{sl}_2$-triples, root spaces, weights</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -123,54 +186,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"positive-current\">\n<h2>4. Positive-definite probability current</h2>\n\n<p>Now the payoff. The conserved current of the Dirac equation is</p>\n\n$$j^\\mu \\;=\\; \\bar\\psi\\,\\gamma^\\mu\\,\\psi,\\qquad \\bar\\psi \\;=\\; \\psi^\\dagger\\,\\gamma^0.$$\n\n<p>Conservation $\\partial_\\mu j^\\mu = 0$ follows directly from the equation: multiply $(i\\gamma^\\mu\\partial_\\mu - m)\\psi = 0$ by $\\bar\\psi$ on the left, take the conjugate $\\bar\\psi(i\\overleftarrow\\partial_\\mu\\gamma^\\mu + m) = 0$ and multiply by $\\psi$ on the right, then add. The mass terms cancel and what remains is $\\partial_\\mu(\\bar\\psi\\gamma^\\mu\\psi) = 0$.</p>\n\n<p>The time component is</p>\n\n$$j^0 \\;=\\; \\bar\\psi\\,\\gamma^0\\,\\psi \\;=\\; \\psi^\\dagger\\,\\gamma^0\\,\\gamma^0\\,\\psi \\;=\\; \\psi^\\dagger\\,\\psi \\;=\\; |\\psi_1|^2 + |\\psi_2|^2 + |\\psi_3|^2 + |\\psi_4|^2 \\;\\ge\\; 0,$$\n\n<p>using $(\\gamma^0)^2 = 1$. Pointwise positive — exactly the property Klein-Gordon's $j^0$ failed to have. Integrating gives the total probability $\\int j^0\\,d^3 x = \\int \\psi^\\dagger\\psi\\,d^3 x$, conserved by $\\partial_\\mu j^\\mu = 0$ and bounded below by $0$. The Born rule applies cleanly.</p>\n\n<p>The widget below evaluates $\\psi^\\dagger\\psi$ literally on a superposition $\\psi = a\\,u(p_+,\\uparrow)e^{ip_+x} + b\\,e^{i\\varphi}\\,v(p_-,\\uparrow)e^{-ip_-x}$ of explicit 4-component $u, v$ spinors and shows it never dips below zero — while the Klein-Gordon $j^0$ on the same superposition does.</p>\n\n<p>This was the <em>original</em> motivation for the Dirac equation. Klein-Gordon's $j^0$ involves $\\partial_t\\phi$, independent Cauchy data on a second-order PDE that can flip sign on a positive-and-negative-energy superposition. Dirac's first-order structure has only $\\psi$ at fixed time, so $j^0$ is a positive-definite quadratic form. The 4-current $j^\\mu$ is also gauge-invariant under global $U(1)$ phase rotation $\\psi \\to e^{i\\alpha}\\psi$ and transforms as a Lorentz vector. Promoting the global $U(1)$ to a local symmetry forces minimal coupling $\\partial_\\mu \\to D_\\mu = \\partial_\\mu - ieA_\\mu$, producing QED.</p>\n\n"
+          "html": "<section id=\"positive-current\">\n<h2>4. A density that is never negative</h2>\n<p>Now we come to what Dirac wanted. The density should be a sum of squares, $\\rho=|\\psi_1|^2+|\\psi_2|^2+\\dots$ Is it conserved?</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $\\psi$ be a solution of the equation of Dirac, and let $\\psi^\\dagger$ be the row of the conjugate components. We put $\\rho=\\psi^\\dagger\\psi$ and $j_k=\\psi^\\dagger\\alpha_k\\psi$. Then\n<p style=\"text-align:center\">$\\displaystyle \\frac{\\partial\\rho}{\\partial t}+\\operatorname{div}j=0,\\qquad\\rho\\ge0,\\qquad|j|\\le\\rho.$</p></div>\n<p><strong>Proof</strong> for one direction. The equation says $\\partial_t\\psi=-\\alpha\\,\\partial_x\\psi-im\\beta\\psi$. The matrices $\\alpha$ and $\\beta$ are equal to their conjugate transposes, so $\\partial_t\\psi^\\dagger=-\\partial_x\\psi^\\dagger\\,\\alpha+im\\,\\psi^\\dagger\\beta$. We put both into $\\partial_t\\rho=(\\partial_t\\psi^\\dagger)\\psi+\\psi^\\dagger\\partial_t\\psi$. The terms with $m$ cancel, and the rest is $-\\partial_x(\\psi^\\dagger\\alpha\\psi)$. The matrix $\\alpha$ has only the eigenvalues $1$ and $-1$, so $|\\psi^\\dagger\\alpha\\psi|\\le\\psi^\\dagger\\psi$. In space the same argument works for the matrix $n_1\\alpha_1+n_2\\alpha_2+n_3\\alpha_3$, where $n$ is the direction of $j$. Its square is also $1$. $\\square$</p>\n<p>So $\\rho$ is the density of a chance, as for the equation of Schrödinger. And the quotient $\\frac{|j|}\\rho$, the speed at which the chance flows, is never more than the speed of light. In the figure we add two waves in one direction of space, with $m=3$. The first one is $(1,0)\\,e^{-3it}$, an electron at rest. The second one has $k=4$ and the strength $b$. All is seen at the time $0$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "spinor-planes",
           "params": {
-            "widgetId": "dirac-current",
-            "title": "$j^0$ comparison: Klein-Gordon vs Dirac",
-            "hint": "slide weight / phase; KG dips negative, Dirac never does",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "cur-r",
-                "label": "$|B|/|A|$ — antiparticle weight",
-                "min": 0,
-                "max": 2,
-                "value": 0.7,
-                "format": "separate",
-                "step": 0.01
-              },
-              {
-                "type": "slider",
-                "id": "cur-phi",
-                "label": "relative phase $\\arg(B/A)$",
-                "min": 0,
-                "max": 6.28,
-                "value": 0.5,
-                "format": "separate",
-                "step": 0.02
-              }
-            ],
-            "svg": {
-              "id": "cur-svg",
-              "viewBox": "-220 -130 440 260",
-              "width": "100%",
-              "height": 280,
-              "title": "j^0 for KG and Dirac superpositions"
-            },
-            "readout": {
-              "id": "cur-out"
-            },
-            "bodyScript": "<script>\n(function(){\n  const svg = document.getElementById('cur-svg');\n  const out = document.getElementById('cur-out');\n  const rIn = document.getElementById('cur-r');\n  const phiIn = document.getElementById('cur-phi');\n  const W = 200, H = 110;\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const r = parseFloat(rIn.value);\n    const ph = parseFloat(phiIn.value);\n    const m = 1.0;\n    const p_plus = 1.0, p_minus = -0.4;\n    const E_plus = Math.sqrt(p_plus*p_plus + m*m);\n    const E_minus = -Math.sqrt(p_minus*p_minus + m*m);\n    svg.appendChild(SVG('line',{x1:-W,y1:0,x2:W,y2:0,stroke:'var(--line)','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:0,y1:-H,x2:0,y2:H,stroke:'var(--line)','stroke-width':0.5}));\n    const lx = SVG('text',{x:W-4,y:-6,'text-anchor':'end','font-size':11,fill:'var(--mute)'}); lx.textContent='x'; svg.appendChild(lx);\n    const ly = SVG('text',{x:6,y:-H+12,'font-size':11,fill:'var(--mute)'}); ly.textContent='j⁰(x)'; svg.appendChild(ly);\n    const samplesKG = [], samplesD = [];\n    let minKG = Infinity, maxKG = -Infinity, minD = Infinity, maxD = -Infinity;\n    for(let i=0;i<=200;i++){\n      const x = -10 + 20*i/200;\n      const A_re = Math.cos(p_plus*x), A_im = Math.sin(p_plus*x);\n      const B_re = r*Math.cos(ph + p_minus*x), B_im = r*Math.sin(ph + p_minus*x);\n      const phi_re = A_re + B_re, phi_im = A_im + B_im;\n      const dt_re = E_plus*Math.sin(p_plus*x) + E_minus*r*Math.sin(ph + p_minus*x);\n      const dt_im = -E_plus*Math.cos(p_plus*x) - E_minus*r*Math.cos(ph + p_minus*x);\n      const j0_KG = -2*(phi_re*dt_im - phi_im*dt_re);\n      // Real ψ†ψ on a 4-spinor superposition: ψ = a·u(p_+,↑)·e^{i p_+ x}\n      //                                            + b·e^{iφ}·v(p_-,↑)·e^{-i p_- x}\n      // Standard Dirac rep, p along x-axis, m=1; normalisation absorbed into the\n      // weights. Compute the four complex components of ψ then sum |ψ_i|^2.\n      const Np_plus  = Math.sqrt((E_plus  + m) / (2*m));\n      const Np_minus = Math.sqrt((Math.abs(E_minus) + m) / (2*m));\n      // u(p_+,↑): upper=(1,0); lower=(p_+/(E_+ +m))·σ^x·(1,0)=(0, p_+/(E_+ +m))\n      const u0 = {re: Np_plus, im: 0};\n      const u1 = {re: 0, im: 0};\n      const u2 = {re: 0, im: 0};\n      const u3 = {re: Np_plus * p_plus / (E_plus + m), im: 0};\n      // v(p_-,↑): upper=(p_-/(|E_-|+m))·σ^x·(1,0)=(0, p_-/...); lower=(1,0)\n      const v0 = {re: 0, im: 0};\n      const v1 = {re: Np_minus * p_minus / (Math.abs(E_minus) + m), im: 0};\n      const v2 = {re: Np_minus, im: 0};\n      const v3 = {re: 0, im: 0};\n      // Plane-wave phases (t=0 slice): u carries e^{i p_+ x}; v carries e^{-i p_- x}·e^{iφ}.\n      const phaseA_c = Math.cos(p_plus * x), phaseA_s = Math.sin(p_plus * x);\n      const phaseB_c = Math.cos(-p_minus * x + ph), phaseB_s = Math.sin(-p_minus * x + ph);\n      // Each 4-spinor component:  ψ_i = u_i·(phaseA) + r·v_i·(phaseB)\n      function combine(uc, vc){\n        const ur = uc.re * phaseA_c - uc.im * phaseA_s;\n        const ui = uc.re * phaseA_s + uc.im * phaseA_c;\n        const vr_ = r * (vc.re * phaseB_c - vc.im * phaseB_s);\n        const vi_ = r * (vc.re * phaseB_s + vc.im * phaseB_c);\n        return {re: ur + vr_, im: ui + vi_};\n      }\n      const psi0 = combine(u0, v0);\n      const psi1 = combine(u1, v1);\n      const psi2 = combine(u2, v2);\n      const psi3 = combine(u3, v3);\n      const j0_D = psi0.re*psi0.re + psi0.im*psi0.im\n                 + psi1.re*psi1.re + psi1.im*psi1.im\n                 + psi2.re*psi2.re + psi2.im*psi2.im\n                 + psi3.re*psi3.re + psi3.im*psi3.im;\n      samplesKG.push([x, j0_KG]);\n      samplesD.push([x, j0_D]);\n      if(j0_KG < minKG) minKG = j0_KG;\n      if(j0_KG > maxKG) maxKG = j0_KG;\n      if(j0_D < minD) minD = j0_D;\n      if(j0_D > maxD) maxD = j0_D;\n    }\n    const range = Math.max(Math.abs(minKG), Math.abs(maxKG), maxD, 1);\n    const scale = (H-15)/range;\n    function pathFrom(samples){\n      const path = [];\n      for(let i=0;i<samples.length;i++){ const [x,j0]=samples[i]; path.push(`${i===0?'M':'L'}${(x/10*W).toFixed(1)} ${(-j0*scale).toFixed(2)}`); }\n      return path.join(' ');\n    }\n    const kgNeg = [];\n    let inNeg = false;\n    for(let i=0;i<samplesKG.length;i++){\n      const [x,j0] = samplesKG[i];\n      const sx = x/10*W, sy = -j0*scale;\n      if(j0 < 0){\n        if(!inNeg){ kgNeg.push(`M${sx.toFixed(1)} 0`); inNeg = true; }\n        kgNeg.push(`L${sx.toFixed(1)} ${sy.toFixed(2)}`);\n      } else if(inNeg){\n        const sxprev = i>0 ? samplesKG[i-1][0]/10*W : sx;\n        kgNeg.push(`L${sxprev.toFixed(1)} 0 Z`);\n        inNeg = false;\n      }\n    }\n    if(inNeg){ const lastSx = samplesKG[samplesKG.length-1][0]/10*W; kgNeg.push(`L${lastSx.toFixed(1)} 0 Z`); }\n    if(kgNeg.length){ svg.appendChild(SVG('path',{d:kgNeg.join(' '),fill:'var(--pink)','fill-opacity':'0.18',stroke:'none'})); }\n    svg.appendChild(SVG('path',{d:pathFrom(samplesKG),fill:'none',stroke:'var(--pink)','stroke-width':2,'stroke-dasharray':'5 3'}));\n    svg.appendChild(SVG('path',{d:pathFrom(samplesD),fill:'none',stroke:'var(--cyan)','stroke-width':2}));\n    svg.appendChild(SVG('line',{x1:-W,y1:0,x2:W,y2:0,stroke:'var(--mute)','stroke-width':0.5,'stroke-dasharray':'2 3'}));\n    const lg = SVG('g',{transform:`translate(${-W+10},${-H+8})`});\n    lg.appendChild(SVG('line',{x1:0,y1:0,x2:18,y2:0,stroke:'var(--cyan)','stroke-width':2}));\n    const lg1 = SVG('text',{x:24,y:4,'font-size':11,fill:'var(--cyan)'}); lg1.textContent='Dirac j⁰ = ψ†ψ ≥ 0'; lg.appendChild(lg1);\n    lg.appendChild(SVG('line',{x1:0,y1:14,x2:18,y2:14,stroke:'var(--pink)','stroke-dasharray':'5 3','stroke-width':2}));\n    const lg2 = SVG('text',{x:24,y:18,'font-size':11,fill:'var(--pink)'}); lg2.textContent='KG j⁰ (can dip negative)'; lg.appendChild(lg2);\n    svg.appendChild(lg);\n    const negNote = minKG < -0.05 ? `KG j⁰ < 0 in shaded regions — disqualified as a probability density.` : `KG j⁰ stays non-negative here; tweak the phase or weight to tip it negative.`;\n    out.textContent = `|B|/|A| = ${r.toFixed(2)}    arg(B/A) = ${ph.toFixed(2)}    Dirac j⁰: min = ${minD.toFixed(2)}, max = ${maxD.toFixed(2)} (always ≥ 0)    KG j⁰: min = ${minKG.toFixed(2)}, max = ${maxKG.toFixed(2)}    ${negNote}`;\n  }\n  rIn.addEventListener('input', draw);\n  phiIn.addEventListener('input', draw);\n  draw();\n})();\n</script>",
-            "wrapperHasId": true
+            "widgetId": "w-dir-current",
+            "title": "Density and current of two waves",
+            "hint": "choose the second frequency and $b$",
+            "figure": "current",
+            "controls": "<div class=\"row\" id=\"cu-w\" role=\"group\" aria-label=\"The second frequency\"><span class=\"small\">second $\\omega=$</span><button type=\"button\" data-v=\"5\">$5$</button><button type=\"button\" data-v=\"-5\">$-5$</button></div><div class=\"row\"><label for=\"cu-b\">$b$</label><input id=\"cu-b\" type=\"range\" min=\"0\" max=\"12\" step=\"1\" value=\"10\" aria-label=\"The strength b, in eighths\"><span id=\"cu-b-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "dirac-current"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>For the equation of Klein and Gordon a sum of two such waves could have a negative density. Here this is impossible, even with a negative frequency. What is the difference? There the density needed $\\varphi$ and $\\partial_t\\varphi$, two independent functions. Here it needs only $\\psi$.</p>\n<p>For one single wave with $\\omega=\\sqrt{k^2+m^2}$ the speed is $\\frac j\\rho=\\frac k\\omega$. This is the speed of a particle with the momentum $k$ and the energy $\\omega$. For our second wave with $\\omega=5$ it is $\\frac45$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -179,7 +222,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -188,48 +235,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"antiparticles\">\n<h2>5. Negative-energy sea and the prediction of antimatter</h2>\n\n<p>The Dirac equation does not solve every Klein-Gordon problem by fiat. Substituting a plane-wave ansatz $\\psi = u(p)e^{-ip\\cdot x}$ into $(i\\gamma^\\mu\\partial_\\mu - m)\\psi = 0$ gives the algebraic equation $(\\gamma^\\mu p_\\mu - m)u(p) = 0$. Multiplying by $(\\gamma^\\nu p_\\nu + m)$ and using the Clifford algebra reduces this to $(p^2 - m^2)u(p) = 0$ — the same mass-shell condition as Klein-Gordon. The energy spectrum is</p>\n\n$$E \\;=\\; \\pm\\sqrt{|\\vec p|^2 + m^2},$$\n\n<p>with each branch 2-fold degenerate (spin $\\pm 1/2$): two positive-energy spinors $u_+(p,s)$ and two negative-energy spinors $v(p,s)$ per momentum $\\vec p$. The first-order structure does not eliminate the negative branch; it just turns the Cauchy problem into a single $\\psi$-condition.</p>\n\n<p>For a single Dirac particle this is fatal: an electron in a positive-energy state could emit photons and cascade down through the negative-energy continuum forever. Dirac's 1928 resolution — <strong>hole theory</strong> — relied on the Pauli exclusion principle: imagine all negative-energy states already filled with electrons (the <strong>Dirac sea</strong>). Pauli blocking prevents any positive-energy electron from radiating into a negative-energy state. The vacuum is not empty but is the filled sea.</p>\n\n<p>Promote a sea electron to a positive-energy state: the result is a positive-energy electron PLUS a <strong>hole</strong> in the sea. The hole — a missing negative-charge negative-energy electron — looks like a positive-energy <em>positive-charge</em> particle. Dirac initially identified this with the proton (wrong: mass mismatch), then concluded by 1931 it was a new species: the <strong>positron</strong>. Carl Anderson found it in cosmic-ray cloud-chamber tracks in 1932. Antimatter was a mathematical prediction, confirmed within four years.</p>\n\n<p>Modern <strong>quantum field theory</strong> drops the sea metaphor: $\\psi$ is reinterpreted as an operator-valued field with creation operators $a_p^\\dagger$ for electrons and $b_p^\\dagger$ for positrons:</p>\n\n$$\\psi(x) \\;=\\; \\sum_s \\int\\frac{d^3p}{(2\\pi)^3}\\bigl[\\,a_{p,s}\\,u_s(p)\\,e^{-ip\\cdot x} + b_{p,s}^\\dagger\\,v_s(p)\\,e^{+ip\\cdot x}\\,\\bigr].$$\n\n<p>The \"negative-energy sea\" disappears as a literal picture, but the antiparticle prediction stands. (For bosons, where Pauli does not apply, the Stückelberg-Feynman reinterpretation we saw on the <a href=\"./klein-gordon-equation.html#negative-energy\">Klein-Gordon page</a> plays the analogous role.)</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "dirac-sea",
-            "title": "Dirac sea: click a filled negative-energy state to create a positron",
-            "layout": [
-              {
-                "kind": "row",
-                "buttons": [
-                  {
-                    "id": "sea-reset",
-                    "label": "refill sea"
-                  }
-                ]
-              },
-              {
-                "kind": "svg",
-                "id": "sea-svg",
-                "viewBox": "-220 -130 440 260",
-                "width": "100%",
-                "height": 280,
-                "titleText": "Dirac sea with electron-positron pair production"
-              },
-              {
-                "kind": "readout",
-                "id": "sea-out"
-              }
-            ],
-            "hint": "conservation: every excitation pairs an electron above with a hole below",
-            "bodyScript": "  const svg = document.getElementById('sea-svg');\n  const out = document.getElementById('sea-out');\n  const reset = document.getElementById('sea-reset');\n  let neg = [true,true,true,true,true,true,true,true];\n  let pos = [false,false,false,false];\n  function totalCharge(){\n    let q = 0;\n    for(const f of neg) if(!f) q += 1;\n    for(const o of pos) if(o) q -= 1;\n    return q;\n  }\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    svg.appendChild(SVG('line',{x1:-10,y1:-100,x2:-10,y2:100,stroke:'var(--line)','stroke-width':1}));\n    const elE = SVG('text',{x:-22,y:-90,'text-anchor':'end','font-size':11,fill:'var(--mute)'}); elE.textContent='+E'; svg.appendChild(elE);\n    const elE2 = SVG('text',{x:-22,y:98,'text-anchor':'end','font-size':11,fill:'var(--mute)'}); elE2.textContent='−E'; svg.appendChild(elE2);\n    svg.appendChild(SVG('line',{x1:-30,y1:-22,x2:30,y2:-22,stroke:'var(--cyan)','stroke-width':1.4}));\n    const gp = SVG('text',{x:-36,y:-18,'text-anchor':'end','font-size':10,fill:'var(--cyan)'}); gp.textContent='+m'; svg.appendChild(gp);\n    svg.appendChild(SVG('line',{x1:-30,y1:22,x2:30,y2:22,stroke:'var(--pink)','stroke-width':1.4}));\n    const gp2 = SVG('text',{x:-36,y:26,'text-anchor':'end','font-size':10,fill:'var(--pink)'}); gp2.textContent='−m'; svg.appendChild(gp2);\n    svg.appendChild(SVG('rect',{x:-30,y:-22,width:60,height:44,fill:'var(--mute)','fill-opacity':'0.08'}));\n    const gtxt = SVG('text',{x:0,y:4,'text-anchor':'middle','font-size':10,fill:'var(--mute)','font-style':'italic'});\n    gtxt.textContent='gap 2m';\n    svg.appendChild(gtxt);\n    for(let k=0;k<neg.length;k++){\n      const y = 28 + k*8;\n      const filled = neg[k];\n      const cx0 = -90 + (k%4)*18, cy0 = y;\n      const c = SVG('circle',{cx:cx0,cy:cy0,r:5,fill:filled?'var(--pink)':'transparent',stroke:filled?'var(--pink)':'var(--mute)','stroke-width':1.5,style:'cursor:pointer'});\n      c.dataset.kind='neg'; c.dataset.idx=k;\n      svg.appendChild(c);\n    }\n    const lblNeg = SVG('text',{x:-90,y:108,'text-anchor':'start','font-size':10,fill:'var(--mute)'});\n    lblNeg.textContent='Dirac sea (negative-energy electrons)';\n    svg.appendChild(lblNeg);\n    for(let k=0;k<pos.length;k++){\n      const y = -28 - k*16;\n      const occ = pos[k];\n      const cx0 = -90 + (k%4)*18, cy0 = y;\n      svg.appendChild(SVG('circle',{cx:cx0,cy:cy0,r:5,fill:occ?'var(--cyan)':'transparent',stroke:occ?'var(--cyan)':'var(--mute)','stroke-width':1.5}));\n    }\n    const lblPos = SVG('text',{x:-90,y:-100,'text-anchor':'start','font-size':10,fill:'var(--mute)'});\n    lblPos.textContent='Positive-energy electrons (created by sea excitation)';\n    svg.appendChild(lblPos);\n    [...svg.querySelectorAll('[data-kind=\"neg\"]')].forEach(c => {\n      c.addEventListener('click', () => {\n        const k = parseInt(c.dataset.idx);\n        if(neg[k]){\n          let target = pos.findIndex(o => !o);\n          if(target === -1){ return; }\n          neg[k] = false;\n          pos[target] = true;\n        } else {\n          let src = pos.findIndex(o => o);\n          if(src === -1){ return; }\n          pos[src] = false;\n          neg[k] = true;\n        }\n        draw();\n      });\n    });\n    for(let k=0;k<neg.length;k++){\n      if(!neg[k]){\n        const cx0 = -90 + (k%4)*18, cy0 = 28 + k*8;\n        const t = SVG('text',{x:cx0+12,y:cy0+4,'font-size':10,fill:'var(--yellow)','font-weight':600});\n        t.textContent='+e (positron)';\n        svg.appendChild(t);\n      }\n    }\n    for(let k=0;k<pos.length;k++){\n      if(pos[k]){\n        const cx0 = -90 + (k%4)*18, cy0 = -28 - k*16;\n        const t = SVG('text',{x:cx0+12,y:cy0+4,'font-size':10,fill:'var(--cyan)','font-weight':600});\n        t.textContent='−e (electron)';\n        svg.appendChild(t);\n      }\n    }\n    const dq = totalCharge();\n    const filledCount = neg.filter(f=>f).length;\n    const emptyCount = neg.length - filledCount;\n    const occCount = pos.filter(o=>o).length;\n    out.textContent = `Sea filled: ${filledCount}/${neg.length}.    Holes (positrons): ${emptyCount}.    Positive-energy electrons: ${occCount}.    Net charge: Δq = ${dq} (always 0 — every excitation pairs +e hole with −e electron).    Click a sea state to excite an e⁻e⁺ pair (energy cost ≥ 2m).`;\n  }\n  reset.addEventListener('click', () => { neg = neg.map(()=>true); pos = pos.map(()=>false); draw(); });\n  draw();"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "dirac-sea"
+          "html": "<section id=\"antiparticles\">\n<h2>5. The electrons below zero</h2>\n<p>One problem has not gone away. For each momentum there are the energies $\\sqrt{p^2+m^2}$ and $-\\sqrt{p^2+m^2}$. An electron could fall deeper and deeper and send out light without end. Why does it not do this?</p>\n<p>In 1930 Dirac gave a bold answer. Two electrons cannot be in the same state. This is the rule of Pauli. So let all states with negative energy be <em>full</em>. Then no electron can fall into them. What we call empty space is this full <strong>sea</strong>. We do not notice it, because it is the same everywhere.</p>\n<p>But light with enough energy can lift an electron out of the sea. Then a <strong>hole</strong> is left. A missing electron with the energy $-E$, the momentum $p$ and negative charge looks like something with the energy $E$, the momentum $-p$ and positive charge. The figure shows levels for some momenta, with $m=3$.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./klein-gordon-equation.html#negative-energy\">Negative-energy solutions and antiparticles</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "spinor-planes",
+          "params": {
+            "widgetId": "w-dir-sea",
+            "title": "An electron and a hole",
+            "hint": "choose the level of the hole and the level of the electron",
+            "figure": "sea",
+            "controls": "<div class=\"row\"><label for=\"se-h\">from</label><input id=\"se-h\" type=\"range\" min=\"-4\" max=\"4\" step=\"1\" value=\"2\" aria-label=\"The momentum of the level that is left\"><span id=\"se-h-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"se-e\">to</label><input id=\"se-e\" type=\"range\" min=\"-4\" max=\"4\" step=\"1\" value=\"-1\" aria-label=\"The momentum of the electron afterwards\"><span id=\"se-e-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>What is the hole? At first Dirac thought of the proton, the only positive elementary particle known then. But the hole must have the same mass as the electron, and the proton is $1836$ times as heavy. In 1931 he wrote that it must be a new particle. In 1932 Anderson found it in a cloud chamber: a track with the curvature of an electron, but bent to the other side. It is the <strong>positron</strong>. Today hospitals use positrons every day, in the scanners called PET.</p>\n<p>The sea has served its purpose. In <a href=\"./quantum-field-theory.html#canonical-quantization\">quantum field theory</a> it is not needed any more. There $\\psi$ is an operator. Its part with $e^{-i\\omega t}$ removes an electron, and its part with $e^{i\\omega t}$ makes a positron. Both have positive energy. This also explains particles without the rule of Pauli, such as the pions $\\pi^+$ and $\\pi^-$, for which a full sea would make no sense.</p>\n<table class=\"plain small\">\n<thead><tr><th>Particle</th><th>Antiparticle</th><th>Equation</th></tr></thead>\n<tbody>\n<tr><td>electron</td><td>positron</td><td>Dirac</td></tr>\n<tr><td>proton</td><td>antiproton (found 1955)</td><td>Dirac, but it is made of quarks</td></tr>\n<tr><td>pion $\\pi^+$</td><td>pion $\\pi^-$</td><td>Klein and Gordon</td></tr>\n</tbody></table>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -238,7 +271,19 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./klein-gordon-equation.html#negative-energy\">Negative-energy solutions and antiparticles</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -247,48 +292,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"non-rel-limit\">\n<h2>6. Non-relativistic limit and Pauli equation</h2>\n\n<p>How does the Dirac equation reduce to non-relativistic quantum mechanics? Write the 4-spinor in $2\\times 2$ block form $\\psi = (\\varphi, \\chi)^T$ where $\\varphi$ and $\\chi$ are 2-spinors. In the standard Dirac representation, the Hamiltonian-form equation $i\\partial_t\\psi = (\\vec\\alpha\\cdot\\vec\\pi + \\beta m)\\psi$ — with minimal-coupled momentum $\\vec\\pi = \\vec p - e\\vec A$ and added scalar potential $V = e\\Phi$ — separates into</p>\n\n$$i\\partial_t\\varphi \\;=\\; \\vec\\sigma\\cdot\\vec\\pi\\,\\chi + (V + m)\\varphi,\\qquad i\\partial_t\\chi \\;=\\; \\vec\\sigma\\cdot\\vec\\pi\\,\\varphi + (V - m)\\chi.$$\n\n<p>Factor out the rest-energy oscillation: $\\varphi = e^{-imt}\\tilde\\varphi,\\ \\chi = e^{-imt}\\tilde\\chi$. The bottom equation becomes $i\\partial_t\\tilde\\chi = \\vec\\sigma\\cdot\\vec\\pi\\,\\tilde\\varphi + (V - 2m)\\tilde\\chi$. In the non-relativistic regime, $|i\\partial_t\\tilde\\chi| \\ll m|\\tilde\\chi|$ and $|V| \\ll m$; the dominant term on the right is $-2m\\tilde\\chi$, so</p>\n\n$$\\tilde\\chi \\;\\approx\\; \\frac{1}{2m}\\,\\vec\\sigma\\cdot\\vec\\pi\\,\\tilde\\varphi \\quad\\Longrightarrow\\quad |\\tilde\\chi|/|\\tilde\\varphi| \\;\\sim\\; |\\vec p|/m \\;\\ll\\; 1.$$\n\n<p>The lower 2-spinor is suppressed by the small parameter $|\\vec p|/m$ — but it is <em>not zero</em>. Substituting back into the upper equation:</p>\n\n$$i\\partial_t\\tilde\\varphi \\;=\\; \\frac{(\\vec\\sigma\\cdot\\vec\\pi)^2}{2m}\\,\\tilde\\varphi + V\\tilde\\varphi.$$\n\n<p>Apply the Pauli identity $(\\vec\\sigma\\cdot\\vec a)(\\vec\\sigma\\cdot\\vec b) = \\vec a\\cdot\\vec b\\,1 + i\\vec\\sigma\\cdot(\\vec a\\times\\vec b)$. With $\\vec a = \\vec b = \\vec\\pi$, the cross-product piece gives $\\vec\\pi\\times\\vec\\pi = -ie\\vec B$, so</p>\n\n$$\\boxed{\\;i\\partial_t\\tilde\\varphi \\;=\\; \\biggl[\\,\\frac{(\\vec p - e\\vec A)^2}{2m} \\;+\\; \\frac{e}{2m}\\,\\vec\\sigma\\cdot\\vec B \\;+\\; V\\,\\biggr]\\tilde\\varphi.\\;}$$\n\n<p>This is the <strong>Pauli equation</strong> (1927) — Schrödinger's equation augmented by an explicit <strong>spin-magnetic-moment coupling</strong> $+(e/2m)\\vec\\sigma\\cdot\\vec B$ (with $\\vec\\pi = \\vec p - e\\vec A$ and $e$ taken as a generic charge parameter; for the physical electron $e<0$, so the coefficient is negative and the term reads $-\\vec\\mu\\cdot\\vec B$). The magnetic moment of the electron is $\\vec\\mu = (e/2m)\\vec\\sigma = g(e/2m)\\vec S$ with <strong>gyromagnetic ratio</strong> $g = 2$ — exactly. A classical spinning charged sphere would give $g = 1$; relativistic Dirac kinematics doubles this. QED loop corrections add $g = 2(1 + \\alpha/(2\\pi) + \\ldots)$, the celebrated anomalous magnetic moment, verified to twelve decimal places.</p>\n\n<p>Pauli wrote his equation in 1927 as a phenomenological extension of Schrödinger to accommodate spin; Dirac's equation, written one year later, derives the spin term from first principles — every algebraic constraint imposed by the Clifford structure paid dividends in physics.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "slider-svg-2d",
-          "params": {
-            "widgetId": "dirac-pauli",
-            "title": "Lower-spinor decimation: $|\\chi|/|\\varphi|$ vs boost",
-            "hint": "slide $\\beta = v/c$; $\\chi$ vanishes as $\\beta \\to 0$ — Pauli emerges",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "pauli-beta",
-                "label": "$\\beta = v/c$",
-                "min": 0,
-                "max": 0.99,
-                "value": 0.4,
-                "format": "separate",
-                "step": 0.005
-              }
-            ],
-            "svg": {
-              "id": "pauli-svg",
-              "viewBox": "-220 -130 440 280",
-              "width": "100%",
-              "height": 320,
-              "title": "Lower-spinor amplitude vs boost"
-            },
-            "readout": {
-              "id": "pauli-out"
-            },
-            "bodyScript": "<script>\n(function(){\n  const svg = document.getElementById('pauli-svg');\n  const out = document.getElementById('pauli-out');\n  const bIn = document.getElementById('pauli-beta');\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const beta = parseFloat(bIn.value);\n    const gamma = 1/Math.sqrt(1 - beta*beta);\n    const ratio = (beta < 1e-9) ? 0 : (gamma * beta) / (gamma + 1);\n    const W = 200;\n    const hd = SVG('text',{x:0, y:-100, 'text-anchor':'middle', 'font-size':12, fill:'var(--mute)'});\n    hd.textContent = '|χ|/|φ| (lower-to-upper spinor magnitude ratio)';\n    svg.appendChild(hd);\n    svg.appendChild(SVG('rect',{x:-W,y:-70,width:W*2*1.0,height:30,fill:'var(--cyan)','fill-opacity':'0.5',stroke:'var(--cyan)','stroke-width':1.4}));\n    const tphi = SVG('text',{x:-W-6,y:-50,'text-anchor':'end','font-size':11,fill:'var(--cyan)'}); tphi.textContent='|φ| (upper)'; svg.appendChild(tphi);\n    const tphiv = SVG('text',{x:-W+6,y:-50,'font-size':11,fill:'var(--ink)'}); tphiv.textContent='1.000'; svg.appendChild(tphiv);\n    svg.appendChild(SVG('rect',{x:-W,y:-26,width:W*2*ratio,height:30,fill:'var(--pink)','fill-opacity':'0.5',stroke:'var(--pink)','stroke-width':1.4}));\n    const tchi = SVG('text',{x:-W-6,y:-6,'text-anchor':'end','font-size':11,fill:'var(--pink)'}); tchi.textContent='|χ| (lower)'; svg.appendChild(tchi);\n    const tchiv = SVG('text',{x:-W+6+W*2*ratio+4,y:-6,'font-size':11,fill:'var(--pink)'}); tchiv.textContent=ratio.toFixed(3); svg.appendChild(tchiv);\n    svg.appendChild(SVG('line',{x1:-W,y1:120,x2:W,y2:120,stroke:'var(--line)','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:-W,y1:30,x2:-W,y2:120,stroke:'var(--line)','stroke-width':1}));\n    const lx = SVG('text',{x:W-4,y:130,'text-anchor':'end','font-size':10,fill:'var(--mute)'}); lx.textContent='β'; svg.appendChild(lx);\n    const ly = SVG('text',{x:-W+4,y:42,'font-size':10,fill:'var(--mute)'}); ly.textContent='|χ|/|φ|'; svg.appendChild(ly);\n    const path = [];\n    for(let i=0;i<=200;i++){\n      const b = i/200 * 0.99;\n      const g = 1/Math.sqrt(1-b*b);\n      const r = (b<1e-9)?0:(g*b)/(g+1);\n      const sx = -W + 2*W*(b/0.99);\n      const sy = 120 - 90*Math.min(r,1);\n      path.push(`${i===0?'M':'L'}${sx.toFixed(1)} ${sy.toFixed(2)}`);\n    }\n    svg.appendChild(SVG('path',{d:path.join(' '),fill:'none',stroke:'var(--violet)','stroke-width':2}));\n    const sx = -W + 2*W*(beta/0.99);\n    const sy = 120 - 90*Math.min(ratio,1);\n    svg.appendChild(SVG('circle',{cx:sx,cy:sy,r:5,fill:'var(--violet)',stroke:'var(--ink)','stroke-width':1.5}));\n    const regime = beta < 0.05 ? 'Pauli (non-relativistic) — Schrödinger + spin-magnetic moment with g = 2'\n                : beta < 0.3 ? 'mildly relativistic — Pauli is a good approximation'\n                             : 'fully relativistic — full Dirac required';\n    const rT = SVG('text',{x:0,y:140,'text-anchor':'middle','font-size':11,fill:'var(--violet)'});\n    rT.textContent = regime;\n    svg.appendChild(rT);\n    // Derive g=2 from leading-NR expansion: χ/φ ≈ β/2 + O(β^3) at small β.\n    const chiPhi = ratio;\n    const slope = (beta < 1e-3) ? 0.5 : (chiPhi / beta);\n    out.textContent = `β = v/c = ${beta.toFixed(3)}, γ = ${gamma.toFixed(3)}, |χ|/|φ| = γβ/(γ+1) = ${ratio.toFixed(4)} ≈ ${slope.toFixed(3)}·β: ${regime}.`;\n  }\n  bIn.addEventListener('input', draw);\n  draw();\n})();\n</script>",
-            "wrapperHasId": true
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "dirac-pauli"
+          "html": "<section id=\"non-rel-limit\">\n<h2>6. A slow electron in a magnetic field</h2>\n<p>For a slow electron the equation of Dirac should become the equation of Schrödinger. We write $\\psi=(\\varphi,\\chi)$, where $\\varphi$ and $\\chi$ have two components each. A particle with the charge $e$ in a magnetic field $B$ has in place of $p$ the operator $\\pi=p-eA$. Here $A$ is the vector potential, with $B=\\operatorname{rot}A$. With the usual choice of the matrices the equation is\n<p style=\"text-align:center\">$\\displaystyle i\\partial_t\\varphi=(\\sigma\\cdot\\pi)\\,\\chi+m\\varphi,\\qquad i\\partial_t\\chi=(\\sigma\\cdot\\pi)\\,\\varphi-m\\chi.$</p>\nHere $\\sigma\\cdot\\pi=X\\pi_1+Y\\pi_2+Z\\pi_3$. The energy is nearly $m$. So in the second equation we may replace $i\\partial_t\\chi$ by $m\\chi$, and find\n<p style=\"text-align:center\">$\\displaystyle \\chi\\approx\\frac{\\sigma\\cdot\\pi}{2m}\\,\\varphi.$</p>\nThis is small, of the size $\\frac{|p|}{2m}$. We put it into the first equation. If we count the energy from $m$ on, we get $i\\partial_t\\varphi=\\frac{(\\sigma\\cdot\\pi)^2}{2m}\\varphi$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> $(\\sigma\\cdot\\pi)^2=\\pi^2-e\\,\\sigma\\cdot B$. So a slow particle satisfies the <strong>equation of Pauli</strong>\n<p style=\"text-align:center\">$\\displaystyle i\\partial_t\\varphi=\\Bigl(\\frac{(p-eA)^2}{2m}-\\frac e{2m}\\,\\sigma\\cdot B\\Bigr)\\varphi.$</p></div>\n<p><strong>Proof.</strong> The squares give $\\pi_1^2+\\pi_2^2+\\pi_3^2$. From $XY=-YX=iZ$ the mixed terms with $X$ and $Y$ give $iZ(\\pi_1\\pi_2-\\pi_2\\pi_1)$. With $p=-i\\nabla$ we find\n<p style=\"text-align:center\">$\\displaystyle \\pi_1\\pi_2-\\pi_2\\pi_1=-e\\bigl([p_1,A_2]-[p_2,A_1]\\bigr)=ie\\,(\\partial_1A_2-\\partial_2A_1)=ie\\,B_3.$</p>\nSo these terms are $-e\\,ZB_3$, and the other two pairs give $-e\\,XB_1$ and $-e\\,YB_2$. $\\square$</p>\n<p>The new term says that the electron is a small magnet. One writes the energy of such a magnet as $-g\\,\\frac e{2m}\\,S\\cdot B$ with the spin $S=\\frac12\\sigma$. A charge that moves on a circle has $g=1$. The equation of Dirac gives $g=2$. Why does this matter? A charge in a field of the strength $B$ moves on circles, and in quantum mechanics its energies are $\\frac{eB}m\\bigl(n+\\frac12\\bigr)$, as for the <a href=\"./schrodinger-equation.html#ho\">oscillator</a>. The spin adds $-\\frac g4\\frac{eB}m$ for “up” and $\\frac g4\\frac{eB}m$ for “down”, if $eB\\gt0$. The motion along the field is left out.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./schrodinger-equation.html#time-dep\">Time-dependent Schrödinger equation</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "spinor-planes",
+          "params": {
+            "widgetId": "w-dir-levels",
+            "title": "Energies for both directions of the spin",
+            "hint": "choose $g$ and the strength of the field",
+            "figure": "levels",
+            "controls": "<div class=\"row\"><label for=\"le-g\">$g$</label><input id=\"le-g\" type=\"range\" min=\"0\" max=\"12\" step=\"1\" value=\"4\" aria-label=\"The number g, in quarters\"><span id=\"le-g-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"le-f\">strength</label><input id=\"le-f\" type=\"range\" min=\"1\" max=\"3\" step=\"1\" value=\"2\" aria-label=\"The strength of the field\"><span id=\"le-f-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>For $g=2$ each level except the lowest one appears for both directions of the spin. The lowest energy is exactly $0$. There is a reason: $(\\sigma\\cdot\\pi)^2$ is a square, so it has no negative value.</p>\n<p>The measured value is $g=2.002319\\dots$ The small difference comes from the electromagnetic field of the electron itself. In 1948 Schwinger computed its first part, $\\frac\\alpha\\pi\\approx0.00232$, where $\\alpha\\approx\\frac1{137}$ measures the strength of the electric force. Today theory and experiment agree in about twelve digits. Few numbers in science are known so well.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -297,7 +328,19 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n\n<!-- ═══════════════════════════════════════════════════════════════════\n     Connections outro.\n═══════════════════════════════════════════════════════════════════ -->\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./schrodinger-equation.html#time-dep\">Time-dependent Schrödinger equation</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -306,7 +349,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>The Dirac equation anchors the spin-½ half of the Standard Model. It is not the end of the story — adding gauge interactions promotes $\\partial_\\mu \\to D_\\mu = \\partial_\\mu - igT^a A^a_\\mu$ and produces QED, the electroweak theory, and QCD; Majorana variants are studied for neutrinos; the curved-spacetime Dirac equation introduces the <strong>spin connection</strong> (the gauge field that couples spinors to spacetime curvature, $\\omega^{ab}_\\mu$ in standard notation) and probes the geometry of $\\mathrm{Spin}$ structures on a manifold (an obstruction-theoretic concept that does not apply to scalars). The open frontier includes: the strong-CP problem, the Majorana-vs-Dirac neutrino question (awaiting neutrinoless-double-beta-decay experiments), and Dirac operators on lattices in topological-insulator condensed-matter physics.</p>\n\n<ul>\n<li><a href=\"./klein-gordon-equation.html#equation\">Klein-Gordon equation</a> — the previous step in the relativistic-wave hierarchy. Each component of a Dirac spinor satisfies $(\\Box + m^2)\\psi_a = 0$ as a consequence of $(i\\gamma^\\mu\\partial_\\mu - m)\\psi = 0$ multiplied by $(i\\gamma^\\nu\\partial_\\nu + m)$.</li>\n<li><a href=\"./special-relativity.html#energy-momentum\">Special relativity — relativistic energy-momentum</a> — $E^2 = p^2 + m^2$ is the constraint Dirac was linearizing.</li>\n<li><a href=\"./schrodinger-equation.html#time-dep\">Schrödinger equation</a> — recovered as the non-relativistic limit, with the Pauli spin-magnetic correction as a free byproduct.</li>\n<li><a href=\"./representation-theory.html#def\">Representation theory</a> — the Dirac spinor is the simplest non-trivial finite-dimensional representation of $\\mathrm{Spin}(1,3) = \\mathrm{SL}(2,\\mathbb{C})$, decomposing as $(1/2,0) \\oplus (0,1/2)$ in the Weyl basis.</li>\n<li><a href=\"./quaternions-octonions-and-division-algebras.html#rotations\">Quaternions, octonions, and division algebras</a> — the Pauli matrices are the imaginary quaternions, and the Clifford algebras generalize this to higher dimensions; the Dirac-Clifford algebra is $C\\ell_{1,3}(\\mathbb{R})$.</li>\n<li><a href=\"./lie-algebras.html#sl2-roots\">Lie algebras — $\\mathfrak{sl}_2$ and root systems</a> — $\\mathrm{Spin}(1,3) \\cong \\mathrm{SL}(2,\\mathbb{C})$ has Lie algebra $\\mathfrak{sl}_2(\\mathbb{C})$, whose complexification splits as $\\mathfrak{sl}_2(\\mathbb{C})_{\\mathbb{C}} \\cong \\mathfrak{su}(2)_{\\mathbb{C}} \\oplus \\mathfrak{su}(2)_{\\mathbb{C}}$ (after complexification only — as a <em>real</em> Lie algebra $\\mathfrak{sl}_2(\\mathbb{C}) = \\mathfrak{so}(1,3)$ is non-compact and not isomorphic to the compact $\\mathfrak{su}(2)\\oplus\\mathfrak{su}(2) = \\mathfrak{so}(4)$), and the spinor reps are the fundamental reps of the two $\\mathfrak{su}(2)$ factors.</li>\n</ul>\n</section>\n\n"
+          "html": "<section id=\"connections\">\n<h2>7. Where to go next</h2>\n<ul>\n<li>The step from one electron to fields that make and remove particles: <a href=\"./quantum-field-theory.html\">quantum field theory</a>.</li>\n<li>Where the potential $A$ comes from, and what replaces it for other forces: <a href=\"./gauge-theory.html\">gauge theory</a>.</li>\n<li>The groups behind the half angle: <a href=\"./lie-groups.html\">Lie groups</a> and <a href=\"./lie-algebras.html\">Lie algebras</a>.</li>\n<li>The operator of Dirac on a curved space, and what the number of its solutions says about the space: <a href=\"./atiyah-singer-index-theorem.html\">the index theorem</a>.</li>\n<li>The equation for particles without spin: <a href=\"./klein-gordon-equation.html\">the equation of Klein and Gordon</a>.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }
