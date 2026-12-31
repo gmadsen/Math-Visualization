@@ -15,6 +15,7 @@ import { COVER, CURVES, FIGURES as ANALYSIS, LISTED, SWING, TERMS, covers, greed
 import { FIGURES as COHOMOLOGY, cech, degree, jumps, line as onLine, sections, sequence, top as topDegree } from '../js/figures/cohomology-planes-scene.mjs';
 import { CURVES as CUBICS, FIELDS, FIGURES as LFUNCTIONS, FORMS as EIGENFORMS, atOne, classNumber, corrected, curveCoefficients, curvePoints, etaProduct, kept, kronecker, lambda, onAxis, powers as primePowers, product as eulerProduct, trace as curveTrace, zeta } from '../js/figures/lfunction-planes-scene.mjs';
 import { CLASSES, FIELDS as ADJOINED, FIGURES as GALOIS, ROOTS4, SERIES, SIGNS, auto, conjugates, factored, fixed, generated, kept as keptRelations, order as orderOf, phi, powerOfTwo, realRoots } from '../js/figures/galois-planes-scene.mjs';
+import { FIGURES as RIEMANNIAN, apart, boxArea, carried, ricci, segment, spread, triangle } from '../js/figures/riemannian-planes-scene.mjs';
 import { FIGURES as ETALE, curve as curveNumbers, cycles, fixed as fixedPoints, parts, solutions as rootsModulo, surface as surfaceNumbers, torsion } from '../js/figures/etale-planes-scene.mjs';
 import { FIGURES as SHEAVES, agrees, axioms, equalOn, fibres, runs, zeroIn } from '../js/figures/sheaf-planes-scene.mjs';
 import { FIGURES as DIRICHLET, combine, complete, divisorSums, multiplicative, perron, powers, primePowers as splitPowers, series } from '../js/figures/dirichlet-planes-scene.mjs';
@@ -31,7 +32,7 @@ import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, n
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'etale-planes': ETALE, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'etale-planes': ETALE, 'riemannian-planes': RIEMANNIAN, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -376,6 +377,15 @@ for (const [page, figures] of Object.entries(PAGES)) {
     });
   }
 }
+
+test('Riemannian geometry: transport, hyperbolic lengths, angle sums against areas, Ricci curvatures', () => {
+  const near = (/** @type {number} */ x, /** @type {number} */ y) => assert.ok(Math.abs(x - y) < 1e-6, `${x} is not ${y}`);
+  for (const phi of [30, 90, 120]) for (const back of [false, true]) { const { at, v } = carried(phi, back, 12); near(at[2], 1); near(Math.atan2(v[1], v[0]), ((back ? -phi : phi) * Math.PI) / 180); }
+  near(segment([0, 1], [0, Math.E]), 1); near(apart([0, 1], [0, Math.E]), 1); near(apart([-1.5, 0.5], [1.5, 0.5]), 2 * Math.asinh(3));
+  for (const k of [1, -1]) { const { angles, area } = triangle(k, [[-0.5, -0.35], [0.55, -0.3], [0.05, 0.6]]); near((angles.reduce((x, y) => x + y) * Math.PI) / 180 - Math.PI, k * area); }
+  near(triangle(1, [[0, 0], [1, 0], [0, 1]]).area, Math.PI / 2); near(triangle(0, [[0, 0], [1, 0], [0, 1]]).area, 2); near(spread(4, Math.PI / 2), 0); near(spread(-1, 1), Math.sinh(1)); near(boxArea([0, 0.25], [1, 0.5]), 2);
+  assert.deepEqual(ricci([1, -1, 2]), { ric: [0, 3, 1], scalar: 4 });
+});
 
 test('étale cohomology: branches, roots over finite fields, fixed points, numbers of points and torsion', () => {
   assert.deepEqual([parts(3, [1.5, 0], 1.1), parts(3, [1, 0], 1.1)], [3, 1]);
