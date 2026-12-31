@@ -1643,6 +1643,15 @@ const PAGES = [
     quiz: 'as-index',
   },
   {
+    // Positivity and ample line bundles, on the teaching patterns.
+    page: 'positivity-and-ample-line-bundles.html',
+    interact: [
+      { widget: 'w-pl-poles', range: '#pl-a' },
+      { widget: 'w-pl-cone', range: '#pl-x' },
+    ],
+    quiz: 'pal-picard',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
