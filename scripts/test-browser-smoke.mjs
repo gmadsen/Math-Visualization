@@ -186,6 +186,18 @@ const PAGES = [
     quiz: 'k-vector-bundles',
   },
   {
+    // Fixed-point theorems, on the teaching patterns.
+    page: 'fixed-point-theorems.html',
+    interact: [
+      { widget: 'w-fp-cobweb', drag: '#w-fp-cobweb-board [data-key="x"]', by: [60, 0] },
+      { widget: 'w-fp-disk', range: '#fp-a' },
+      { widget: 'w-fp-circle', range: '#fp-d' },
+      { widget: 'w-fp-jump', range: '#fp-l' },
+      { widget: 'w-fp-picard', range: '#fp-n' },
+    ],
+    quiz: 'fpt-banach',
+  },
+  {
     // The canonical style example (content/category-theory.json) and the
     // pilot for the teaching patterns: one widget per pattern is driven
     // through its real path, and the figure's state is checked, not just
