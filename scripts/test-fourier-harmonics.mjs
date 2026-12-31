@@ -109,6 +109,14 @@ test('the text about the muted term k = 1 gives the values of the jump at x = 1/
   assert.notEqual(F.PREDICTIONS[0].value, F.predictionAnswer());
 });
 
+test('the tent with 8 terms: its small error is not shown as zero, and its bars keep their true heights', () => {
+  const tent = /** @type {import('../js/figures/fourier-harmonics-scene.mjs').State} */ ({ target: 'tent', nTerms: 8, selectedK: 1, mutedKs: [], phase: 0.25 });
+  assert.match(F.readoutTeX(tent), /mean square error less than \$0\.001\$/);
+  const heights = [...F.drawSvgInner(tent).matchAll(/data-spec-k[^>]* height="([\d.]+)"/g)].map((m) => Number(m[1]));
+  assert.equal(heights.length, 8);
+  assert.ok(heights[2] > heights[3] && heights[3] > heights[5], `bars: ${heights}`);
+});
+
 test('SVG includes non-colour selection/mute cues, distinct full vs. muted curves, and mean square error readout label', () => {
   const svgMuted = F.drawSvgInner({ target: 'jump', nTerms: 4, selectedK: 3, mutedKs: [3], phase: 0.25 });
   assert.match(svgMuted, /data-layer="full-sum"/);
