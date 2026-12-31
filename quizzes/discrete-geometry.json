@@ -90,9 +90,9 @@
           "type": "mcq",
           "q": "Four discs in the plane meet in pairs. Do they have a common point?",
           "choices": [
-            "Always, by Helly’s theorem.",
+            "Always. This is Helly’s theorem in the plane.",
             "Not always. Pairs are enough only on a line.",
-            "Never."
+            "Never. Three discs have no common point."
           ],
           "answer": 1,
           "explain": "In the plane one has to test triples. Three equal discs that touch each other in a triangle have no common point.",
@@ -135,8 +135,8 @@
           "type": "mcq",
           "q": "Why does Székely’s proof count crossings?",
           "choices": [
-            "Each incidence is a crossing.",
-            "The crossings are the points of the set.",
+            "Each incidence is a crossing, and a point lies on few lines.",
+            "The crossings are the points of the set, and there are only $n$ of them.",
             "Lines cross in few points, but a graph with many edges must have many crossings."
           ],
           "answer": 2,
@@ -161,8 +161,8 @@
           "q": "Why did Erdős choose a grid and a special distance?",
           "choices": [
             "Some whole numbers are a sum of two squares in many ways, so the distance occurs in many directions.",
-            "In a grid all distances are whole numbers.",
-            "Only grids have repeated distances."
+            "In a square grid all distances are whole numbers, and there are only a few whole numbers up to $n$.",
+            "Only grids have distances that occur more than once, and all other sets have none."
           ],
           "answer": 0,
           "explain": "For example, $25$ gives twelve directions.",
@@ -172,9 +172,9 @@
           "type": "mcq",
           "q": "From where does the upper bound $Cn^{4/3}$ come?",
           "choices": [
-            "from the area of the circles",
+            "from the areas of the unit circles around the points",
             "from incidences between the points and unit circles around them",
-            "from the number of triangles"
+            "from the number of triangles with the side $1$"
           ],
           "answer": 1,
           "explain": "Two unit circles meet in at most two points. So the counting of crossings works as for lines.",
@@ -198,8 +198,8 @@
           "q": "What is known about $g(n)$ for large $n$?",
           "choices": [
             "It lies between multiples of $\\tfrac n{\\log n}$ and $\\tfrac n{\\sqrt{\\log n}}$.",
-            "It is exactly $\\lfloor\\tfrac n2\\rfloor$.",
-            "It is smaller than $\\sqrt n$."
+            "It is exactly $\\lfloor\\tfrac n2\\rfloor$, as for a regular polygon.",
+            "It is smaller than $\\sqrt n$, as for points on a line."
           ],
           "answer": 0,
           "explain": "The lower bound is the theorem of Guth and Katz, and the upper bound is the square grid.",
@@ -264,8 +264,8 @@
           "q": "Why does a set of tiles without periodic tilings matter for algorithms?",
           "choices": [
             "A search for a period may then run forever, although a tiling exists.",
-            "Computers cannot draw it.",
-            "It needs infinitely many shapes."
+            "A computer cannot draw it, because its angles are not rational.",
+            "It needs infinitely many shapes, and no list of them exists."
           ],
           "answer": 0,
           "explain": "Wang’s method stops only if there is a period, or if no tiling exists.",
@@ -300,8 +300,8 @@
           "type": "mcq",
           "q": "What was wrong in Erdős’s conjecture on unit distances?",
           "choices": [
-            "The number of pairs grows only like $n$.",
-            "There are sets with more than $n^{4/3}$ pairs.",
+            "For every set the number of pairs is at most a multiple of $n$.",
+            "There are sets with more than $n^{4/3}\\log n$ pairs for each large $n$.",
             "There are sets with at least $n^{1+\\varepsilon}$ pairs for a fixed $\\varepsilon\\gt0$."
           ],
           "answer": 2,
@@ -312,8 +312,8 @@
           "type": "mcq",
           "q": "What is new in the sets that refute it?",
           "choices": [
-            "They are random.",
-            "They lie on a circle.",
+            "They are chosen at random in a large disc.",
+            "They lie on a circle with a rational radius.",
             "They come from number fields of larger and larger degree."
           ],
           "answer": 2,
