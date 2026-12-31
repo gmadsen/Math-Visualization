@@ -166,6 +166,8 @@ Outputs marked *(untracked)* are gitignored build outputs, never committed.
 | [`test-series-cells.mjs`](./test-series-cells.mjs) | The differential equations page's board (`series-cells`), no browser: every state against Hermite's equation, goals, and the keyboard's way through the buttons. |
 | [`test-function-charts.mjs`](./test-function-charts.mjs) | The special functions page's charts (`function-charts`), no browser: Gamma, Legendre and Bessel values, areas and two-point rules against sums, goals, and labels in frame and apart. |
 | [`test-hyper-cells.mjs`](./test-hyper-cells.mjs) | The special functions page's board (`hyper-cells`), no browser: every state against the hypergeometric equation, named functions against their series, goals, and the keyboard's way through the buttons. |
+| [`test-transform-charts.mjs`](./test-transform-charts.mjs) | The integral transforms page's charts (`transform-charts`), no browser: areas, steps and errors against numerical integrals, goals, and labels in frame and apart. |
+| [`test-shadow-cells.mjs`](./test-shadow-cells.mjs) | The integral transforms page's board (`shadow-cells`), no browser: all 512 pictures and their sums, goals, and the keyboard's way through the cells. |
 | [`test-subjects.mjs`](./test-subjects.mjs) | Unit tests for `lib/subjects.mjs`: unknown and missing subject codes, counts, and areas without a topic. |
 | [`test-audit-accessibility.mjs`](./test-audit-accessibility.mjs) | Unit tests for `audit-accessibility.mjs:checkSvgViewbox()` and `checkSvgLabeling()` (widget figures need a name on the element) — bare-svg violation, viewBox skip, tiny-icon skip, `<defs>`/thumb skip, `<script>`/`<pre>`/comment skip, mixed, unbalanced-`<script>` boundary. |
 | [`test-slider-svg-2d.mjs`](./test-slider-svg-2d.mjs) | Unit tests for `widgets/slider-svg-2d/index.mjs` — renderer output shape, SVG `<title>` HTML-escaping, readout suffix invariant, plus a coupling assertion that `'bodyScript' ∈ XSS_LINT_SKIP_KEYS` in `validate-widget-params.mjs` so a future rename of the allowlist constant can't silently break every migrated slider widget. |
@@ -345,44 +347,46 @@ CI: [`.github/workflows/verify.yml`](../.github/workflows/verify.yml) runs `rebu
 84. `test-series-cells.mjs`
 85. `test-function-charts.mjs`
 86. `test-hyper-cells.mjs`
-87. `test-subjects.mjs`
-88. `test-theme-literals.mjs`
-89. `test-colour-schemes.mjs`
-90. `test-slider-svg-2d.mjs`
-91. `test-inline-links-detect.mjs`
-92. `test-katex-mathml.mjs`
-93. `validate-concepts.mjs`
-94. `audit-concept-latex.mjs`
-95. `validate-katex.mjs`
-96. `validate-katex-mathml.mjs`
-97. `audit-no-inline-widgets.mjs`
-98. `color-vars.mjs --gate`
-99. `audit-callbacks.mjs --fix --strict`
-100. `inject-used-in-backlinks.mjs --fix`
-101. `build-section-map.mjs --fix`
-102. `inject-index-stats.mjs --fix`
-103. `inject-plan-snapshot.mjs --fix`
-104. `fix-a11y.mjs --fix`
-105. `audit-inline-links.mjs --fix --strict`
-106. `build-pages.mjs` (`--check` under `--no-fix`)
-107. `smoke-test.mjs`
-108. `validate-tour-anchors.mjs`
-109. `test-topic-jsdom.mjs`
-110. `stats-coverage.mjs`
-111. `stats-subjects.mjs`
-112. `audit-notation.mjs`
-113. `audit-draft-index-cards.mjs`
-114. `audit-slug-flavored-titles.mjs`
-115. `audit-starter-concepts.mjs`
-116. `audit-worked-examples.mjs`
-117. `audit-blurb-question-alignment.mjs`
-118. `audit-hint-leakage.mjs`
-119. `audit-widget-interactivity.mjs --strict`
-120. `audit-math-rendering-leaks.mjs --strict`
-121. `test-validate-quiz-references.mjs`
-122. `validate-quiz-references.mjs`
-123. `audit-doc-drift.mjs`
+87. `test-transform-charts.mjs`
+88. `test-shadow-cells.mjs`
+89. `test-subjects.mjs`
+90. `test-theme-literals.mjs`
+91. `test-colour-schemes.mjs`
+92. `test-slider-svg-2d.mjs`
+93. `test-inline-links-detect.mjs`
+94. `test-katex-mathml.mjs`
+95. `validate-concepts.mjs`
+96. `audit-concept-latex.mjs`
+97. `validate-katex.mjs`
+98. `validate-katex-mathml.mjs`
+99. `audit-no-inline-widgets.mjs`
+100. `color-vars.mjs --gate`
+101. `audit-callbacks.mjs --fix --strict`
+102. `inject-used-in-backlinks.mjs --fix`
+103. `build-section-map.mjs --fix`
+104. `inject-index-stats.mjs --fix`
+105. `inject-plan-snapshot.mjs --fix`
+106. `fix-a11y.mjs --fix`
+107. `audit-inline-links.mjs --fix --strict`
+108. `build-pages.mjs` (`--check` under `--no-fix`)
+109. `smoke-test.mjs`
+110. `validate-tour-anchors.mjs`
+111. `test-topic-jsdom.mjs`
+112. `stats-coverage.mjs`
+113. `stats-subjects.mjs`
+114. `audit-notation.mjs`
+115. `audit-draft-index-cards.mjs`
+116. `audit-slug-flavored-titles.mjs`
+117. `audit-starter-concepts.mjs`
+118. `audit-worked-examples.mjs`
+119. `audit-blurb-question-alignment.mjs`
+120. `audit-hint-leakage.mjs`
+121. `audit-widget-interactivity.mjs --strict`
+122. `audit-math-rendering-leaks.mjs --strict`
+123. `test-validate-quiz-references.mjs`
+124. `validate-quiz-references.mjs`
+125. `audit-doc-drift.mjs`
 
 The topic pages are rendered twice. First, so every later step that reads them finds them, even in a fresh clone. Again after the fixers, because they may edit content JSON: smoke and topic-jsdom then check the pages as the fixers left them, not as they were before — otherwise a fixer's edit that broke a page would pass its first rebuild and only fail the next one. Under `--no-fix` nothing edits the JSON, and the second render runs with `--check`: a separate process must produce the same bytes, which is CI's proof that rendering is deterministic.
 
-`--only <step>` runs one step. Valid names: `pages`, `vendor`, `concepts`, `quizzes`, `widgets-bundle`, `search`, `home-index`, `gallery`, `section-indexes`, `meta-pages`, `meta-nav`, `changelogs`, `recent-updates`, `tours-data`, `schema`, `widget-params`, `widget-renderers`, `widget-hydration`, `gesture-engines`, `teach-patterns-unit`, `multi-iife-split`, `html-walk`, `json-block-writer-unit`, `ajv`, `doc-drift-unit`, `progress-unit`, `quiz-events-unit`, `page-helpers-unit`, `page-concepts-unit`, `mindmap-core-unit`, `home-core-unit`, `gallery-unit`, `topics-core-unit`, `pathway-core-unit`, `dropped-condition-unit`, `widget-design-rules-unit`, `page-history-unit`, `maths-check-unit`, `plan-snapshot-unit`, `tour-anchors-unit`, `built-site-unit`, `site-pages-unit`, `static-server-unit`, `a11y-unit`, `figure-a11y-unit`, `topic-shell-unit`, `figure-layout-unit`, `plane-figures-unit`, `projective-line-unit`, `mobius-coordinates-unit`, `mobius-circles-unit`, `mobius-dynamics-unit`, `mobius-celestial-unit`, `mobius-periods-unit`, `mobius-modular-unit`, `mobius-three-points-unit`, `linear-plane-unit`, `feedback-loop-unit`, `percolation-grid-unit`, `percolation-curves-unit`, `online-experts-unit`, `bandit-curves-unit`, `sparse-cells-unit`, `sparse-charts-unit`, `fluid-charts-unit`, `proof-cells-unit`, `transcendence-cells-unit`, `transcendence-charts-unit`, `borel-cells-unit`, `game-cells-unit`, `queue-cells-unit`, `queue-curves-unit`, `extreme-cells-unit`, `extreme-curves-unit`, `approx-curves-unit`, `teich-charts-unit`, `noise-charts-unit`, `growth-cells-unit`, `conformal-charts-unit`, `kac-cells-unit`, `root-charts-unit`, `digit-cells-unit`, `ode-charts-unit`, `series-cells-unit`, `function-charts-unit`, `hyper-cells-unit`, `subjects-unit`, `theme-literals-unit`, `colour-schemes-unit`, `slider-svg-2d-unit`, `inline-links-detect-unit`, `katex-mathml-unit`, `validate`, `concept-latex`, `katex`, `katex-mathml`, `no-inline-widgets`, `theme-literals`, `callbacks`, `backlinks`, `section-map`, `index-stats`, `plan-snapshot`, `a11y`, `inline-links`, `rerender`, `smoke`, `tour-anchors`, `topic-jsdom`, `stats`, `subjects`, `notation`, `draft-cards`, `slug-titles`, `starter`, `worked-examples`, `blurb-question`, `hint-leakage`, `widget-interactivity`, `math-leaks`, `quiz-references-unit`, `quiz-references`, `doc-drift`.
+`--only <step>` runs one step. Valid names: `pages`, `vendor`, `concepts`, `quizzes`, `widgets-bundle`, `search`, `home-index`, `gallery`, `section-indexes`, `meta-pages`, `meta-nav`, `changelogs`, `recent-updates`, `tours-data`, `schema`, `widget-params`, `widget-renderers`, `widget-hydration`, `gesture-engines`, `teach-patterns-unit`, `multi-iife-split`, `html-walk`, `json-block-writer-unit`, `ajv`, `doc-drift-unit`, `progress-unit`, `quiz-events-unit`, `page-helpers-unit`, `page-concepts-unit`, `mindmap-core-unit`, `home-core-unit`, `gallery-unit`, `topics-core-unit`, `pathway-core-unit`, `dropped-condition-unit`, `widget-design-rules-unit`, `page-history-unit`, `maths-check-unit`, `plan-snapshot-unit`, `tour-anchors-unit`, `built-site-unit`, `site-pages-unit`, `static-server-unit`, `a11y-unit`, `figure-a11y-unit`, `topic-shell-unit`, `figure-layout-unit`, `plane-figures-unit`, `projective-line-unit`, `mobius-coordinates-unit`, `mobius-circles-unit`, `mobius-dynamics-unit`, `mobius-celestial-unit`, `mobius-periods-unit`, `mobius-modular-unit`, `mobius-three-points-unit`, `linear-plane-unit`, `feedback-loop-unit`, `percolation-grid-unit`, `percolation-curves-unit`, `online-experts-unit`, `bandit-curves-unit`, `sparse-cells-unit`, `sparse-charts-unit`, `fluid-charts-unit`, `proof-cells-unit`, `transcendence-cells-unit`, `transcendence-charts-unit`, `borel-cells-unit`, `game-cells-unit`, `queue-cells-unit`, `queue-curves-unit`, `extreme-cells-unit`, `extreme-curves-unit`, `approx-curves-unit`, `teich-charts-unit`, `noise-charts-unit`, `growth-cells-unit`, `conformal-charts-unit`, `kac-cells-unit`, `root-charts-unit`, `digit-cells-unit`, `ode-charts-unit`, `series-cells-unit`, `function-charts-unit`, `hyper-cells-unit`, `transform-charts-unit`, `shadow-cells-unit`, `subjects-unit`, `theme-literals-unit`, `colour-schemes-unit`, `slider-svg-2d-unit`, `inline-links-detect-unit`, `katex-mathml-unit`, `validate`, `concept-latex`, `katex`, `katex-mathml`, `no-inline-widgets`, `theme-literals`, `callbacks`, `backlinks`, `section-map`, `index-stats`, `plan-snapshot`, `a11y`, `inline-links`, `rerender`, `smoke`, `tour-anchors`, `topic-jsdom`, `stats`, `subjects`, `notation`, `draft-cards`, `slug-titles`, `starter`, `worked-examples`, `blurb-question`, `hint-leakage`, `widget-interactivity`, `math-leaks`, `quiz-references-unit`, `quiz-references`, `doc-drift`.
