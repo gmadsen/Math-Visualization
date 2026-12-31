@@ -3,7 +3,7 @@
 // ABOUTME: a browser: the arithmetic, the layouts, pixels and points of a plane, and every figure's opening picture.
 
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { topicSlugs } from './lib/site-files.mjs';
@@ -1169,6 +1169,7 @@ test('differential forms: integrals along steps, small squares, Stokes on square
   assert.deepEqual(fits('hill', [0, 2, 1, -1]), [true, true, true, true]); assert.deepEqual(fits('turn', [0, 1, 2, 3]), [true, true, true, false]);
 });
 
+Object.assign(PAGES, { 'code-planes': CODE.FIGURES, 'design-planes': DESIGN.FIGURES, 'expander-planes': EXPANDER.FIGURES, 'forcing-planes': FORCING.FIGURES, 'matroid-planes': MATROID.FIGURES, 'model-planes': MODEL.FIGURES, 'partition-planes': PARTITION.FIGURES, 'polytope-planes': POLYTOPE.FIGURES, 'ramsey-planes': RAMSEY.FIGURES, 'tableau-planes': TABLEAU.FIGURES });
 for (const [page, figures] of Object.entries(PAGES)) {
   for (const [name, { draw, desc, height, last }] of Object.entries(figures)) {
     test(`${page} ${name}: the opening picture is whole, and lies inside its frame on a wide and a narrow board`, () => {
@@ -1221,6 +1222,11 @@ function controlsOf(html = '') {
   return { acts, dead: () => (html.match(/<button/g) ?? []).length - live.size, absent, control(id) { if (!html.includes(` id="${id}"`)) absent.add(id); if (!found.has(id)) found.set(id, plain()); return found.get(id); } };
 }
 const widgets = topicSlugs(ROOT).flatMap((slug) => JSON.parse(readFileSync(new URL(`../content/${slug}.json`, import.meta.url), 'utf8')).sections.flatMap((s) => s.blocks)).filter((b) => b.type === 'widget' && PAGES[b.slug]);
+
+test('every module of plane figures is in PAGES, so that the tests of all figures reach it', () => {
+  const folder = new URL('../js/figures/', import.meta.url), names = readdirSync(folder).flatMap((f) => [...readFileSync(new URL(f, folder), 'utf8').matchAll(/^mountPlanes\('([^']+)'/gm)].map((m) => m[1]));
+  assert.ok(names.length > 100); assert.deepEqual(names.filter((n) => !PAGES[n]), []);
+});
 
 for (const { slug, params } of widgets) {
   test(`${params.widgetId}: every line of text fits a narrow board, whatever the reader does`, () => {
