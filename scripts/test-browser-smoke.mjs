@@ -1587,6 +1587,15 @@ const PAGES = [
     quiz: 'hasse-bound-angle',
   },
   {
+    // Mathematics and cryptography, on the teaching patterns.
+    page: 'mathematics-and-cryptography.html',
+    interact: [
+      { widget: 'w-kc-powers', range: '#kc-n' },
+      { widget: 'w-kc-curve', range: '#kc-j' },
+    ],
+    quiz: 'crypto-rsa',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [

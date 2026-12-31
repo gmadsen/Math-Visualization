@@ -6,34 +6,52 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "Compute $\\phi(35)$.",
-          "answer": 24,
-          "tol": 0.5,
-          "explain": "$35=5\\cdot 7$, so $\\phi(35)=(5-1)(7-1)=24$."
+          "q": "How many units are there modulo $15$?",
+          "answer": 8,
+          "tol": 0.001,
+          "explain": "$1,2,4,7,8,11,13,14$."
+        },
+        {
+          "type": "numeric",
+          "q": "What is $3^{100}$ modulo $101$?",
+          "answer": 1,
+          "tol": 0.001,
+          "explain": "$101$ is a prime, so this is the theorem of Fermat."
         },
         {
           "type": "mcq",
-          "q": "By Fermat–Euler, $7^{40} \\bmod 100$ equals which of the following?",
+          "q": "When is $a$ a unit modulo $n$?",
           "choices": [
-            "$0$",
-            "$1$",
-            "$7$",
-            "$49$"
+            "If $a$ is a prime",
+            "If $a$ divides $n$",
+            "If $a$ and $n$ have no common factor",
+            "If $a$ is odd"
           ],
-          "answer": 1,
-          "explain": "$\\gcd(7,100)=1$ and $\\phi(100)=40$, so $7^{40}\\equiv 1 \\pmod{100}$."
+          "answer": 2,
+          "explain": "Exactly then there is a $b$ with $ab\\equiv1$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "What is the last digit of $7^{2026}$?",
+          "answer": 9,
+          "tol": 0.001,
+          "explain": "The powers of $7$ modulo $10$ are $7,9,3,1$ and then repeat. $2026=4\\cdot506+2$.",
+          "hint": "Find the order of $7$ modulo $10$."
         },
         {
           "type": "mcq",
-          "q": "Which integer is a primitive root modulo $7$?",
+          "q": "Why is there no primitive root modulo $15$?",
           "choices": [
-            "$2$",
-            "$3$",
-            "$6$",
-            "$1$"
+            "$a^4\\equiv1$ for all units, but there are $8$ of them",
+            "There are only four units",
+            "$15$ is odd",
+            "$15$ is too small"
           ],
-          "answer": 1,
-          "explain": "Powers of $3$ mod $7$ cycle through $3,2,6,4,5,1$ — all six nonzero residues. The order of $3$ is $\\phi(7)=6$, so $3$ is primitive. ($2$ has order $3$; $6\\equiv -1$ has order $2$.)"
+          "answer": 0,
+          "explain": "The powers of one unit reach at most $4$ numbers.",
+          "hint": "Look at $a$ modulo $3$ and modulo $5$."
         }
       ]
     },
@@ -42,34 +60,57 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "RSA toy: $p=11,q=13$, so $n=143$ and $\\phi(n)=120$. Take $e=7$. Compute the private exponent $d=e^{-1} \\bmod 120$.",
-          "answer": 103,
-          "tol": 0.5,
-          "explain": "Extended Euclid: $7\\cdot 103=721=6\\cdot 120+1$, so $7\\cdot 103\\equiv 1 \\pmod{120}$, giving $d=103$."
+          "q": "$n=5\\cdot11=55$ and $e=3$. What is the smallest $d\\gt0$ with $ed\\equiv1$ modulo $40$?",
+          "answer": 27,
+          "tol": 0.001,
+          "explain": "$3\\cdot27=81=2\\cdot40+1$."
         },
         {
           "type": "mcq",
-          "q": "Why is RSA decryption $c^d\\equiv m \\pmod n$ correct?",
+          "q": "What does Bob publish?",
           "choices": [
-            "Because $c=m^e$ and $ed\\equiv 1 \\pmod n$",
-            "Because $ed\\equiv 1 \\pmod{\\phi(n)}$, so $m^{ed}=m^{1+k\\phi(n)}\\equiv m \\pmod n$ by Fermat–Euler",
-            "Because $d$ is the multiplicative inverse of $c$ mod $n$",
-            "Because every $m$ is a primitive root mod $n$"
+            "$p$ and $q$",
+            "$n$ and $d$",
+            "$e$ and $d$",
+            "$n$ and $e$"
           ],
-          "answer": 1,
-          "explain": "The key identity is $ed\\equiv 1 \\pmod{\\phi(n)}$ (not mod $n$); Fermat–Euler then collapses $m^{k\\phi(n)}$ to $1$ when $\\gcd(m,n)=1$, and a CRT argument handles the remaining cases."
+          "answer": 3,
+          "explain": "With $n$ and $e$ everybody can encrypt."
         },
         {
           "type": "mcq",
-          "q": "Knowing $\\phi(n)$ for an RSA modulus $n=pq$ is equivalent to knowing what?",
+          "q": "An attacker learns $(p-1)(q-1)$. What can the attacker do?",
           "choices": [
-            "Just the public exponent $e$",
-            "The factorization of $n$ into $p$ and $q$",
-            "The discrete log of $e$ base $2$",
-            "Nothing extra — $\\phi(n)$ is public"
+            "Compute $d$, but not $p$ and $q$",
+            "Compute $d$, and also $p$ and $q$",
+            "Nothing without $m$",
+            "Only find $e$"
           ],
           "answer": 1,
-          "explain": "From $n=pq$ and $\\phi(n)=(p-1)(q-1)=n-(p+q)+1$ one recovers $p+q$, and combined with $pq=n$ this gives a quadratic whose roots are $p$ and $q$. So $\\phi(n)$ and the factorization are polynomial-time equivalent."
+          "explain": "$p+q=n+1-(p-1)(q-1)$, and $pq=n$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$n=33$. Why does $e=5$ not work?",
+          "choices": [
+            "$5$ is a prime",
+            "$5$ and $(p-1)(q-1)=20$ have a common factor",
+            "$5$ divides $33$",
+            "$5$ is too small"
+          ],
+          "answer": 1,
+          "explain": "Then no $d$ with $5d\\equiv1$ modulo $20$ exists, and different messages give the same result.",
+          "hint": "Try to find $d$."
+        },
+        {
+          "type": "numeric",
+          "q": "$n=pq=143$ and $(p-1)(q-1)=120$. What is the larger prime?",
+          "answer": 13,
+          "tol": 0.001,
+          "explain": "$p+q=143+1-120=24$ and $pq=143$, so $p$ and $q$ are $11$ and $13$.",
+          "hint": "First find $p+q$."
         }
       ]
     },
@@ -78,34 +119,52 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "In $(\\mathbb{Z}/23)^\\times$ with primitive root $g=5$, find $\\log_5 10$ (i.e. the smallest $x\\ge 0$ with $5^x \\equiv 10 \\pmod{23}$).",
+          "q": "$p=11$, $g=2$. Alice sends $2^a\\equiv9$. What is $a$, with $1\\le a\\le10$?",
+          "answer": 6,
+          "tol": 0.001,
+          "explain": "The powers are $2,4,8,5,10,9$."
+        },
+        {
+          "type": "numeric",
+          "q": "$p=11$, $g=2$, $a=3$, $b=4$. What is the common secret number?",
+          "answer": 4,
+          "tol": 0.001,
+          "explain": "$2^{12}=2^{10}\\cdot2^2\\equiv4$."
+        },
+        {
+          "type": "mcq",
+          "q": "What does an attacker see in the exchange?",
+          "choices": [
+            "$a$ and $b$",
+            "$g^{ab}$",
+            "Nothing",
+            "$g$, $g^a$ and $g^b$"
+          ],
           "answer": 3,
+          "explain": "The secrets $a$ and $b$ never leave their owners."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "$g$ has the order $10^{12}$. How many numbers are in the list of the baby steps if $k$ is as small as possible?",
+          "answer": 1000000,
           "tol": 0.5,
-          "explain": "$5^1=5,\\ 5^2=25\\equiv 2,\\ 5^3=10 \\pmod{23}$. So $\\log_5 10 = 3$."
+          "explain": "$k=\\sqrt{10^{12}}=10^6$.",
+          "hint": "We need $k^2\\ge N$."
         },
         {
           "type": "mcq",
-          "q": "In Diffie–Hellman, Alice sends $A=g^a$, Bob sends $B=g^b$. The shared secret is:",
+          "q": "An attacker can change the messages between Alice and Bob. What helps?",
           "choices": [
-            "$g^{a+b}$, computed as $A\\cdot B$",
-            "$g^{ab}$, computed by Alice as $B^a$ and by Bob as $A^b$",
-            "$g^{a/b}$, computed using Euclid",
-            "$g^{a\\oplus b}$"
+            "Signatures on the numbers that are sent",
+            "Another number $g$",
+            "Sending the numbers twice",
+            "A larger prime"
           ],
-          "answer": 1,
-          "explain": "Both parties compute $g^{ab}$: Alice raises Bob's $B=g^b$ to her secret $a$, Bob raises $A=g^a$ to his secret $b$. The eavesdropper sees $g^a, g^b$ and faces the computational Diffie–Hellman problem to recover $g^{ab}$."
-        },
-        {
-          "type": "mcq",
-          "q": "What is the asymptotic complexity of the index calculus for the discrete log in $\\mathbb{F}_p^\\times$?",
-          "choices": [
-            "Polynomial in $\\log p$",
-            "Sub-exponential, of the form $L_p[1/3, c]$",
-            "Fully exponential, $\\Theta(p)$",
-            "Square-root, $O(\\sqrt p)$"
-          ],
-          "answer": 1,
-          "explain": "Index calculus runs in sub-exponential time $L_p[1/3,c]=\\exp((c+o(1))(\\log p)^{1/3}(\\log\\log p)^{2/3})$. This is faster than Pollard's $\\rho$ ($O(\\sqrt p)$) on $\\mathbb{F}_p^\\times$ but exploits the smooth-factorization structure unique to the multiplicative group of a field."
+          "answer": 0,
+          "explain": "The attacker does not need any logarithm. Alice must know who sent the number.",
+          "hint": "Which question does the exchange not answer?"
         }
       ]
     },
@@ -113,40 +172,58 @@
       "title": "Elliptic-curve cryptography",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Why does ECC achieve smaller key sizes than finite-field DH for the same security level?",
-          "choices": [
-            "Elliptic-curve points are encoded with fewer bits per element",
-            "On a generic curve $E(\\mathbb{F}_p)$ no index-calculus attack is known, so the best DLP algorithm is $O(\\sqrt p)$ Pollard $\\rho$ rather than sub-exponential",
-            "Elliptic curves have a faster group law than $(\\mathbb{Z}/p)^\\times$",
-            "Elliptic curves are post-quantum secure"
-          ],
-          "answer": 1,
-          "explain": "On generic elliptic curves no sub-exponential DLP algorithm is known, so a key length matching $O(\\sqrt p)$ rather than $L_p[1/3]$ suffices. 256-bit ECC ≈ 3072-bit RSA/DH. (ECC is not post-quantum — Shor breaks it just as it breaks RSA.)"
+          "type": "numeric",
+          "q": "On the curve of the figure $19P=O$. Which number $k$ between $0$ and $18$ has $kP=12P+15P$?",
+          "answer": 8,
+          "tol": 0.001,
+          "explain": "$27=19+8$."
         },
         {
           "type": "mcq",
-          "q": "By Hasse's theorem, the order $\\#E(\\mathbb{F}_p)$ satisfies which bound?",
+          "q": "Why can keys be shorter on elliptic curves than for RSA?",
           "choices": [
-            "$\\#E(\\mathbb{F}_p) = p$ exactly",
-            "$|\\#E(\\mathbb{F}_p) - (p+1)| \\le 2\\sqrt p$",
-            "$\\#E(\\mathbb{F}_p) \\le \\log p$",
-            "$\\#E(\\mathbb{F}_p) = p^2$"
+            "Curves have more points than numbers",
+            "Points have two coordinates",
+            "The faster methods for products of small primes don't work for points",
+            "The keys are computed faster"
           ],
-          "answer": 1,
-          "explain": "Hasse: $\\#E(\\mathbb{F}_p)=p+1-a_p$ with $|a_p|\\le 2\\sqrt p$. So the curve order is approximately $p$, with a $\\sqrt p$-sized fluctuation."
+          "answer": 2,
+          "explain": "In public the known attacks on well chosen curves need about $\\sqrt N$ steps."
+        },
+        {
+          "type": "numeric",
+          "q": "A curve modulo $101$ has $N$ points. What is the largest $N$ that the theorem of Hasse allows?",
+          "answer": 122,
+          "tol": 0.001,
+          "explain": "$p+1+2\\sqrt p=102+20.0998\\dots$, and $N$ is a whole number."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Which attack always takes about $\\sqrt N$ steps in a group with $N$ elements, with a list of $\\sqrt N$ elements?",
+          "choices": [
+            "Factoring",
+            "Adding noise",
+            "Baby steps and giant steps",
+            "The number field sieve"
+          ],
+          "answer": 2,
+          "explain": "It uses only the group operation, so it works on each curve.",
+          "hint": "It was explained in section 3."
         },
         {
           "type": "mcq",
-          "q": "The MOV attack reduces the elliptic-curve discrete log on a curve $E/\\mathbb{F}_p$ to the discrete log in which group?",
+          "q": "The figure's curve has $19$ points. What do we know about a point $Q\\ne O$?",
           "choices": [
-            "$(\\mathbb{Z}/p)^\\times$",
-            "$\\mathbb{F}_{p^k}^\\times$ for some embedding degree $k$, via the Weil pairing",
-            "$\\mathbb{Z}/(p-1)\\mathbb{Z}$",
-            "$E(\\mathbb{Q})$"
+            "All points are multiples of $Q$",
+            "$Q$ is on the $x$-axis",
+            "$Q$ has the order $2$",
+            "$Q$ has the order $17$"
           ],
-          "answer": 1,
-          "explain": "The Weil/Tate pairing embeds $E[\\ell]$ into $\\mathbb{F}_{p^k}^\\times$ where $k$ is the smallest integer with $\\ell\\mid p^k-1$. When $k$ is small, sub-exponential index calculus on $\\mathbb{F}_{p^k}^\\times$ beats $O(\\sqrt p)$ on $E$. Standard curves (P-256, Curve25519) have $k$ astronomically large."
+          "answer": 0,
+          "explain": "$19$ is a prime. By Lagrange each $Q\\ne O$ has the order $19$.",
+          "hint": "Which orders are possible in a group with $19$ elements?"
         }
       ]
     },
@@ -155,39 +232,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Why is RSA / ECC considered \"quantum-broken\" in principle?",
+          "q": "Why are samples without noise easy?",
           "choices": [
-            "Quantum computers can brute-force any cipher",
-            "Shor's algorithm factors integers and computes discrete logs in polynomial time on a fault-tolerant quantum computer",
-            "Quantum computers solve every NP problem in polynomial time",
-            "Grover's algorithm fully breaks RSA"
+            "They are small",
+            "They are all equal",
+            "There are too few of them",
+            "They are linear equations"
           ],
-          "answer": 1,
-          "explain": "Shor (1994) gives polynomial-time quantum algorithms for integer factorization and the discrete log in any abelian group — so RSA, DH, and ECC all fall once a sufficiently large fault-tolerant quantum machine exists. Grover gives only a quadratic speedup on generic search, far weaker."
+          "answer": 3,
+          "explain": "We solve them by elimination."
+        },
+        {
+          "type": "numeric",
+          "q": "$q=29$, $a=5$, $s=11$ and $e=-2$. What is $b$ modulo $29$?",
+          "answer": 24,
+          "tol": 0.001,
+          "explain": "$55-2=53=29+24$."
         },
         {
           "type": "mcq",
-          "q": "The Learning With Errors (LWE) problem asks the solver to:",
+          "q": "What does Shor's method break?",
           "choices": [
-            "Factor a random matrix",
-            "Recover a secret vector $\\mathbf{s}\\in\\mathbb{Z}_q^n$ from samples $(\\mathbf{a}_i, \\langle\\mathbf{a}_i,\\mathbf{s}\\rangle + e_i \\bmod q)$ where $e_i$ is small Gaussian noise",
-            "Find the shortest vector in $\\mathbb{R}^n$",
-            "Decide whether $P=NP$"
+            "Only RSA",
+            "RSA and discrete logarithms, also on elliptic curves",
+            "All ciphers",
+            "Learning with errors"
           ],
           "answer": 1,
-          "explain": "LWE is exactly noisy linear algebra mod $q$: without the error term you would solve for $\\mathbf{s}$ by Gaussian elimination, but small Gaussian $e_i$ destroys that. Regev showed (quantum reduction) that average-case LWE is at least as hard as worst-case approximate-SVP / GapSVP."
-        },
+          "explain": "Factoring and discrete logarithms become fast on a large quantum computer."
+        }
+      ],
+      "hard": [
         {
           "type": "mcq",
-          "q": "Which cryptosystem was selected by NIST in 2022/2024 as the primary post-quantum key-encapsulation standard (FIPS 203)?",
+          "q": "What does the theorem of Regev say?",
           "choices": [
-            "NTRU",
-            "CRYSTALS-Kyber",
-            "SIKE (supersingular isogeny)",
-            "McEliece"
+            "LWE is hard",
+            "Random samples of LWE are as hard as the worst cases of a lattice problem",
+            "Lattice problems are easy for quantum computers",
+            "RSA is as hard as LWE"
           ],
           "answer": 1,
-          "explain": "CRYSTALS-Kyber, a Module-LWE KEM, became FIPS 203 in 2024. SIKE was a candidate but was broken in 2022 by the Castryck–Decru attack. Classic McEliece (code-based) and HQC are alternates; NTRU is closely related to Kyber but not the chosen primary standard."
+          "explain": "It connects two problems. That the lattice problem is hard is an assumption.",
+          "hint": "Does the theorem contain the word \"if\"?"
+        },
+        {
+          "type": "numeric",
+          "q": "$q=29$, one secret number, noise level $0$. The sample is $a=2$, $b=7$. What is $s$?",
+          "answer": 18,
+          "tol": 0.001,
+          "explain": "$2\\cdot18=36=29+7$.",
+          "hint": "Find an even number that is $7$ modulo $29$."
         }
       ]
     },
@@ -195,40 +290,127 @@
       "title": "Zero-knowledge proofs",
       "questions": [
         {
-          "type": "mcq",
-          "q": "An interactive proof system has three properties. Which set is correct?",
-          "choices": [
-            "Confidentiality, integrity, availability",
-            "Completeness, soundness, zero-knowledge",
-            "Polynomial, deterministic, verifiable",
-            "Public, private, hashed"
-          ],
-          "answer": 1,
-          "explain": "Completeness (true statements are accepted by an honest prover), soundness (false statements are rejected with high probability against any prover), and zero-knowledge (the verifier learns nothing beyond the truth of the statement — formalised by transcript simulatability)."
+          "type": "numeric",
+          "q": "The secret is $x=7$, and we compute modulo $11$. Peggy has $r=5$ and gets the question $c=3$. What is her answer $s$?",
+          "answer": 4,
+          "tol": 0.001,
+          "explain": "$5+3\\cdot7=26=2\\cdot11+4$."
         },
         {
           "type": "mcq",
-          "q": "Schnorr's protocol proves knowledge of a discrete log $x$ with $h=g^x$. The prover sends $t=g^r$, the verifier sends a random challenge $c$, the prover replies with $s=r+cx$. The verifier accepts iff:",
+          "q": "What does it mean that the proof is sound?",
           "choices": [
-            "$g^s = t \\cdot h^c$",
-            "$g^s = t + h^c$",
-            "$h^s = g^c$",
-            "$s = r \\cdot c$"
+            "Peggy can answer each question",
+            "Victor learns the secret",
+            "Someone who doesn't know the secret almost never passes",
+            "The messages are short"
+          ],
+          "answer": 2,
+          "explain": "Two answers after the same first message would give the secret."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does Victor learn nothing?",
+          "choices": [
+            "Because he could have made the conversation alone",
+            "Because the messages are encrypted",
+            "Because he does not look",
+            "Because $r$ is public"
           ],
           "answer": 0,
-          "explain": "$g^s = g^{r+cx} = g^r \\cdot (g^x)^c = t\\cdot h^c$. Soundness: a prover who can answer two distinct challenges $c\\ne c'$ for the same $t$ reveals $x=(s-s')/(c-c')$. Zero-knowledge: the simulator picks $s, c$ first and sets $t = g^s/h^c$."
+          "explain": "He chooses $c$ and $s$ first and then computes $t$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Modulo $11$: with the same $r$ the question $1$ has the answer $9$, and the question $3$ has the answer $4$. What is the secret $x$?",
+          "answer": 3,
+          "tol": 0.001,
+          "explain": "$2x\\equiv4-9=-5\\equiv6$, so $x=3$.",
+          "hint": "Subtract the two answers."
         },
         {
           "type": "mcq",
-          "q": "The acronym SNARK in zk-SNARK stands for which property set?",
+          "q": "Somebody can fake conversations. Why can't this person convince Victor?",
           "choices": [
-            "Symmetric, Non-interactive, Authenticated, Robust, Keyed",
-            "Succinct, Non-interactive Argument of Knowledge",
-            "Stateless Non-malleable Random-Access Knowledge",
-            "Sound, Negligible, Adaptive, Ring-based, Knowledgeable"
+            "Fake conversations are wrong",
+            "Victor knows $x$",
+            "The fake needs too much time",
+            "In the real conversation $t$ must be sent before $c$ is known"
           ],
-          "answer": 1,
-          "explain": "Succinct (proof size and verification time poly-logarithmic in the witness), Non-interactive (one message from prover to verifier, often via Fiat–Shamir), Argument of Knowledge (computational soundness, with an extractor pulling out a witness from any convincing prover). Groth16 and PLONK are the workhorses."
+          "answer": 3,
+          "explain": "The fake chooses $t$ last. The order of the messages matters.",
+          "hint": "In which order are the numbers chosen?"
+        }
+      ]
+    },
+    "crypto-claims": {
+      "title": "Proofs and assumptions in cryptography",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "\"Nobody can factor large numbers fast.\" What kind of statement is this?",
+          "choices": [
+            "A theorem",
+            "A definition",
+            "A promise about one program",
+            "An assumption"
+          ],
+          "answer": 3,
+          "explain": "Many people have searched for a fast method. This is no proof."
+        },
+        {
+          "type": "mcq",
+          "q": "Which cipher is secret without an assumption about hard problems?",
+          "choices": [
+            "The one-time pad",
+            "The exchange of Diffie and Hellman",
+            "RSA",
+            "A cipher from LWE"
+          ],
+          "answer": 0,
+          "explain": "Each message of the same length fits equally well to what the attacker sees."
+        },
+        {
+          "type": "mcq",
+          "q": "A program for RSA is slower for some keys than for others. What can go wrong?",
+          "choices": [
+            "The theorem about RSA becomes false",
+            "Decryption gives a wrong message",
+            "The time can reveal something about the key",
+            "Factoring becomes easy"
+          ],
+          "answer": 2,
+          "explain": "The theorem speaks only about the numbers that are sent."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Someone proves: \"If LWE is hard, then this cipher is secure.\" Then somebody finds a fast method for LWE. What happens?",
+          "choices": [
+            "The cipher is still secure by the theorem",
+            "The theorem was wrong",
+            "The theorem stays true, but it no longer helps",
+            "Nothing can be said about the theorem"
+          ],
+          "answer": 2,
+          "explain": "An \"if\" with a false condition is still true.",
+          "hint": "What does the theorem say if LWE is easy?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why can a cipher with a public key never be secret against an attacker with unlimited time?",
+          "choices": [
+            "Because the public key determines the secret one, and all possibilities can be tried",
+            "Because random numbers are never perfect",
+            "Because messages can be lost",
+            "Because primes are rare"
+          ],
+          "answer": 0,
+          "explain": "So its secrecy always depends on an assumption about time.",
+          "hint": "What does the attacker know?"
         }
       ]
     }
