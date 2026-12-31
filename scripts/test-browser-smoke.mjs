@@ -3856,6 +3856,23 @@ const META_PAGES = [
         `lucky widget at ${landed.url} is not in view below the nav (top ${landed.top}, nav bottom ${landed.navBottom}, viewport ${landed.vh})`);
       await page.goBack({ waitUntil: 'load' });
 
+      // Quiet figure preview (#798): shows a pre-rendered gallery SVG and opens at its widget below the sticky nav.
+      assert(await page.locator('#figure-preview-art svg').count() === 1, 'home figure preview did not render its gallery SVG');
+      await Promise.all([page.waitForURL(/\/complex-analysis\.html#w-res-contour$/, { timeout: NAV_TIMEOUT_MS }), page.locator('#preview-open').click()]);
+      await page.waitForLoadState('load');
+      await page.waitForTimeout(400);
+      const previewLanded = await page.evaluate(() => {
+        const t = document.getElementById('w-res-contour');
+        const nav = document.querySelector('nav.toc');
+        if (!t) return { ok: false };
+        const r = t.getBoundingClientRect();
+        return { ok: t.classList.contains('widget') && t.matches(':target'), top: r.top, navBottom: nav ? nav.getBoundingClientRect().bottom : 0, vh: innerHeight };
+      });
+      assert(previewLanded.ok, 'home figure preview link did not target #w-res-contour');
+      assert(previewLanded.top >= previewLanded.navBottom - 1 && previewLanded.top < previewLanded.vh,
+        `home figure preview target not visible below sticky nav (top ${previewLanded.top}, nav bottom ${previewLanded.navBottom})`);
+      await page.goBack({ waitUntil: 'load' });
+
       // Continue appears once the reader has mastered something, with links to
       // real concept anchors.
       await page.evaluate(() => localStorage.setItem('mvnb.progress.v1', JSON.stringify(
