@@ -15,6 +15,7 @@ import { COVER, CURVES, FIGURES as ANALYSIS, LISTED, SWING, TERMS, covers, greed
 import { FIGURES as COHOMOLOGY, cech, degree, jumps, line as onLine, sections, sequence, top as topDegree } from '../js/figures/cohomology-planes-scene.mjs';
 import { CURVES as CUBICS, FIELDS, FIGURES as LFUNCTIONS, FORMS as EIGENFORMS, atOne, classNumber, corrected, curveCoefficients, curvePoints, etaProduct, kept, kronecker, lambda, onAxis, powers as primePowers, product as eulerProduct, trace as curveTrace, zeta } from '../js/figures/lfunction-planes-scene.mjs';
 import { CLASSES, FIELDS as ADJOINED, FIGURES as GALOIS, ROOTS4, SERIES, SIGNS, auto, conjugates, factored, fixed, generated, kept as keptRelations, order as orderOf, phi, powerOfTwo, realRoots } from '../js/figures/galois-planes-scene.mjs';
+import { CURVES as PLANE, FIGURES as DERHAM, exact, fibre as differentials, fraction, hasPrimitive, hodge, part, reduce } from '../js/figures/derham-planes-scene.mjs';
 import { FIGURES as PADIC, ball, nearest as nearestNumber, order, place, sides, size, solvable, squares, val as power, witness } from '../js/figures/padic-planes-scene.mjs';
 import { FIGURES as SURFACES, CHANGES, angle, corner, exists, follow, glued, hurwitz, missing, nearest, sheet } from '../js/figures/riemann-planes-scene.mjs';
 import { FIGURES as LIE, after, closure, conjugated, equal, kinds, parked, rotation, traceExp } from '../js/figures/lie-planes-scene.mjs';
@@ -27,7 +28,7 @@ import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, n
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'complex-planes': COMPLEX, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'complex-planes': COMPLEX, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -158,6 +159,19 @@ test('Galois theory: permutations, automorphisms, fixed fields, derived series, 
   for (const [name, sizes] of Object.entries(CLASSES)) { const G = GROUPS[name], seen = new Set(), out = []; for (const a of G) { if (seen.has(key(a))) continue; const c = new Set(G.map((g) => key(then(then(g, a), inverse(g))))); c.forEach((x) => seen.add(x)); out.push(c.size); } assert.deepEqual(out.sort((a, b) => a - b), sizes); }
   assert.deepEqual([0, 2, 4, 6, 8, 10].map((a) => realRoots(a).length), [1, 1, 3, 3, 3, 3]);
   assert.deepEqual(Array.from({ length: 58 }, (_, i) => i + 3).filter((n) => powerOfTwo(phi(n))), [3, 4, 5, 6, 8, 10, 12, 15, 16, 17, 20, 24, 30, 32, 34, 40, 48, 51, 60]); assert.equal(factored(60), '2^2 · 3 · 5');
+});
+
+test('algebraic de Rham cohomology: differentials at a point, primitives, the part of type (1, 0), Hodge numbers, reduction by exact forms', () => {
+  // Every point lies on its curve, and only the double point and the cusp have two independent differentials.
+  const value = /** @type {Record<string, (x: number, y: number) => number>} */ ({ circle: (x, y) => x * x + y * y - 1, node: (x, y) => y * y - x ** 3 - x * x, cusp: (x, y) => y * y - x ** 3 });
+  for (const [k, { points: all, df }] of Object.entries(PLANE)) for (const z of all) { assert.ok(Math.abs(value[k](...z)) < 1e-9); assert.equal(differentials(df(z)), k !== 'circle' && Math.hypot(...z) < 1e-9 ? 2 : 1); }
+  assert.deepEqual([-2, -1, 0, 2].map((n) => hasPrimitive(n, 0)), [true, false, true, true]); assert.deepEqual([-1, 1, 2, 5].map((n) => hasPrimitive(n, 3)), [false, true, false, false]);
+  // The integrals of c·dz + its conjugate over the paths to 1 and τ are m and n again.
+  for (const t of [[0, 1], [0.5, 2], [-1.5, 0.5]]) for (const [m, n] of [[1, 1], [0, 2], [-3, 1]]) { const [a, b] = part([t[0], t[1]], [m, n]); assert.ok(Math.abs(2 * a - m) < 1e-9 && Math.abs(2 * (a * t[0] - b * t[1]) - n) < 1e-9); }
+  assert.deepEqual(hodge([[1, 2, 1], [2, 4, 2], [1, 2, 1]]), { b: [1, 4, 6, 4, 1], mirror: true, serre: true }); assert.equal(hodge([[1, 1, 0], [0, 0, 0], [0, 0, 1]]).mirror, false);
+  // d(xⁿy) = (n·xⁿ⁻¹(x³ − x) + xⁿ(3x² − 1)/2)·dx/y at a value of x.
+  for (const n of [0, 1, 2]) { const x = 1.7, sum = exact(n).reduce((s, c, k) => s + c * x ** k, 0); assert.ok(Math.abs(sum - (n * x ** (n - 1) * (x ** 3 - x) + (x ** n * (3 * x * x - 1)) / 2)) < 1e-9); }
+  assert.deepEqual(reduce([0, 0, 0, 1, 0], 1).map(fraction), ['0', '3/5', '0', '0', '0']); assert.deepEqual(reduce(reduce([0, 0, 0, 0, 1], 2), 0).map(fraction), ['5/21', '0', '0', '0', '0']);
 });
 
 test('p-adic numbers: distances, nested balls, square roots, Newton polygons, the equation a·x² + b·y² = z²', () => {
