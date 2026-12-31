@@ -5,6 +5,7 @@
 // change; js/figures/plane-scene.mjs record() says what `fig` offers.
 
 import { abs, add, circle, num, pol, sub } from './plane-scene.mjs';
+import { nameDots } from './plane-chart.mjs';
 
 /** @typedef {[number, number]} Pt */
 
@@ -202,7 +203,9 @@ export const FIGURES = {
       const from = (/** @type {number} */ i, /** @type {number} */ k) => Array.from({ length: 3 ** k }, (_, n) => n).find((n) => order(n, k) === i) ?? 0;
       function draw() {
         fig.clear(); tree(P, () => false); [1, 2].forEach((k) => P.path([node(x[k - 1], k), node(x[k], k + 1)], { stroke: paint(fits(k) ? 'green' : 'pink'), 'stroke-width': 3, ...(fits(k) ? {} : { 'stroke-dasharray': '5 5' }) }));
-        x.forEach((v, i) => { const k = i + 1, n = 3 ** k, z = node(v, k); P.text(z, String(v), { ...THICK, class: 'halo' }, k === 3 ? 0 : z[0] > 0 ? -20 : 20, k === 3 ? 24 : -4); P.drag('x' + k, `the residue mod ${n}`, z, { step: 1, flat: true, color: paint(C[i]), say: () => `${v} mod ${n}`, ok: (/** @type {Pt} */ w) => Math.abs(w[0]) < WIDTH / 2 && Math.floor((w[0] / WIDTH + 0.5) * n) !== order(v, k), by: (/** @type {Pt} */ d) => node(from(mod(order(v, k) + d[0] + d[1], n), k), k) }, (/** @type {Pt} */ w) => { const m = from(Math.floor((w[0] / WIDTH + 0.5) * n), k); x = x.map((o, j) => (j === i ? m : o)); change(); }); });
+        x.forEach((v, i) => { const k = i + 1, n = 3 ** k, z = node(v, k); P.drag('x' + k, `the residue mod ${n}`, z, { step: 1, flat: true, color: paint(C[i]), say: () => `${v} mod ${n}`, ok: (/** @type {Pt} */ w) => Math.abs(w[0]) < WIDTH / 2 && Math.floor((w[0] / WIDTH + 0.5) * n) !== order(v, k), by: (/** @type {Pt} */ d) => node(from(mod(order(v, k) + d[0] + d[1], n), k), k) }, (/** @type {Pt} */ w) => { const m = from(Math.floor((w[0] / WIDTH + 0.5) * n), k); x = x.map((o, j) => (j === i ? m : o)); change(); }); });
+        const nodes = [1, 2, 3].flatMap((k) => Array.from({ length: 3 ** k }, (_, n) => ({ n, k })));
+        nameDots(P, 272, 124, nodes.map(({ n, k }) => [node(n, k), x[k - 1] === n ? 10 : 4]), x.map((v, i) => [node(v, i + 1), String(v), { ...THICK, class: 'halo' }]), [...nodes.map(({ n, k }) => [node(n % 3 ** (k - 1), k - 1), node(n, k)]), [node(x[0], 1), node(x[1], 2)], [node(x[1], 2), node(x[2], 3)]]);
         fig.write(290, 280, `${x[0]} mod 3,  ${x[1]} mod 9,  ${x[2]} mod 27`, THICK); fig.write(290, 308, `squares: ${x.map((v, i) => mod(v * v, 3 ** (i + 1))).join(', ')}`); fig.write(290, 336, fine() ? 'compatible' : 'not compatible', { ...THICK, ...mid(fine() ? 'green' : 'pink') });
       }
       const setup = () => { x = [0, 0, 0]; }, now = () => (fine() ? 'the tower is compatible.' : `the residue mod $${fits(1) ? 27 : 9}$ does not lie above the residue mod $${fits(1) ? 9 : 3}$.`), sq = (/** @type {number} */ c) => (fine() ? (root(c) ? true : `the squares are $${x.map((v, i) => mod(v * v, 3 ** (i + 1))).join(',\\ ')}$, but $${c}$ gives $${[3, 9, 27].map((n) => c % n).join(',\\ ')}$.`) : now());

@@ -39,7 +39,7 @@ export function arrow(P, p, v, color, at = (z) => z, w = 3) {
 const PLACES = [[0, -13], [0, 23], [18, 5], [-18, 5], [16, -9], [-16, -9], [16, 19], [-16, 19], [0, -30], [0, 40]];
 const FARTHER = [[24, 5], [-24, 5], [20, -14], [-20, -14], [20, 25], [-20, 25], [30, -20], [-30, -20], [30, 32], [-30, 32]];
 /** Does the segment from p to q meet the box round (x, y) with the half sizes w and h? @param {Pt} p @param {Pt} q @param {number} x @param {number} y @param {number} w @param {number} h */
-function meets(p, q, x, y, w, h) {
+export function meets(p, q, x, y, w, h) {
   let a = 0, b = 1;
   for (const [s, d, m, r] of [[p[0], q[0] - p[0], x, w], [p[1], q[1] - p[1], y, h]]) {
     if (Math.abs(d) < 1e-9) { if (Math.abs(s - m) >= r) return false; } else { const t = [(m - r - s) / d, (m + r - s) / d].sort((u, v) => u - v); a = Math.max(a, t[0]); b = Math.min(b, t[1]); }
