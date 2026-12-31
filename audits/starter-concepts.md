@@ -19,7 +19,7 @@ reach into upstream foundations or stay within their own cluster.
 | Geometry & topology | 206 | 333 | 54 | 120 | 0.262 |
 | Number theory | 173 | 232 | 78 | 44 | 0.451 |
 | Modular forms & L-functions | 116 | 173 | 64 | 41 | 0.552 |
-| Algebraic geometry | 231 | 354 | 84 | 39 | 0.364 |
+| Algebraic geometry | 235 | 359 | 84 | 39 | 0.357 |
 | Combinatorics & graph theory | 120 | 122 | 46 | 10 | 0.383 |
 | Mathematical physics | 129 | 147 | 78 | 7 | 0.605 |
 | Control theory & optimization | 67 | 72 | 30 | 19 | 0.448 |

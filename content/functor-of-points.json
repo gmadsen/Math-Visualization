@@ -1,54 +1,50 @@
 {
   "topic": "functor-of-points",
   "title": "Functor of points — schemes through their $R$-valued points",
-  "css": "  /* page colours beyond the shared tokens; light values on the next line */\n  :root{--fop-panel:#11151d;}\n  html[data-theme=\"light\"]{--fop-panel:var(--inset);}\n  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}\n  @media (max-width:720px){ .two-col{grid-template-columns:1fr} }",
-  "hero": "<section class=\"hero\">\n  <h1>The functor of points</h1>\n  <p class=\"sub\">A scheme is what it does to rings. Instead of gluing local affines, think of a scheme $X$ as the rule $R \\mapsto X(R)$ sending a commutative ring to the set of its $R$-points. This is the change of posture that makes moduli problems natural — and points directly at stacks.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Functor of points</h1>\n  <p class=\"sub\">What are the points of the equation $x^2=0$? With numbers there is only one. But we may also put in other things than numbers, for example something so small that its square is zero. This page looks at an equation through all rings at once. This view shows tangent vectors, lines and families, and it also shows where spaces are no longer enough.</p>\n</section>",
   "sections": [
     {
       "id": "reframe",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"reframe\">\n<h2>1. The reframe</h2>\n\n<p>You already have two pictures of a scheme $X$:</p>\n<ul>\n  <li>a locally ringed space $(|X|, \\mathcal{O}_X)$ glued from spectra;</li>\n  <li>the category object $X \\in \\mathsf{Sch}$, determined up to isomorphism by its morphisms in and out.</li>\n</ul>\n\n<p>The second picture, pushed hard, becomes the <em>functor of points</em>. The Yoneda lemma says the hom-functor\n$$h_X = \\Hom_{\\mathsf{Sch}}(-, X) : \\mathsf{Sch}^{\\mathrm{op}} \\to \\mathsf{Set}$$\ndetermines $X$ up to unique isomorphism. Equivalently, by adjunction $\\Spec \\dashv \\Gamma$, we may restrict this functor to affine test objects and regard $X$ as a covariant functor on commutative rings:</p>\n\n$$X \\ \\leftrightarrow\\  h_X\\big|_{\\mathrm{CRing}} : \\mathrm{CRing} \\to \\mathsf{Set}, \\qquad R \\mapsto X(R) := \\Hom_{\\mathsf{Sch}}(\\Spec R,\\, X).$$\n\n<div class=\"note\"><strong>Why this is a reframe, not a repackaging.</strong> The usual picture asks \"what are the solutions of these equations in a fixed ring $k$?\" The functor-of-points picture asks \"what is the rule that takes any ring $R$ and returns the set of $R$-solutions?\" The solution rule — with its naturality in $R$ — <em>is</em> the scheme.</div>\n\n<p>A morphism of schemes $X \\to Y$ is, in this language, a natural transformation $h_X \\Rightarrow h_Y$, i.e. a family of set maps $X(R) \\to Y(R)$ compatible with ring homs $R \\to R'$.</p>\n\n<p>Two reasons to bother:</p>\n<ol>\n  <li><em>Moduli problems arrive as functors.</em> \"Elliptic curves over $R$,\" \"vector bundles on $S$ of rank $n$,\" \"subschemes of $\\mathbb{P}^n$ of Hilbert polynomial $P$\" — each is naturally a functor $\\mathrm{CRing} \\to \\mathsf{Set}$ or into groupoids. Asking whether it's a scheme means asking whether the functor is representable.</li>\n  <li><em>Constructions become algebra.</em> Fibered products, group schemes, affine bundles, loop spaces — each is trivial to describe at the level of $R$-points, then lifted by representability.</li>\n</ol>\n\n"
+          "html": "<section id=\"reframe\">\n<h2>1. The solutions in every ring</h2>\n<p>An equation such as $xy=1$ has solutions in the <a href=\"./real-analysis.html#real-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"real-numbers\" data-blurb=\"The complete ordered field: least-upper-bound property, sequences and Cauchy completeness, and why Q isn&#39;t enough.\">real numbers</a>. They form a hyperbola. But we can also look for solutions in other rings. All rings on this page are commutative and have a $1$. In $\\mathbb Z/n$, the ring of remainders modulo $n$, we can list all pairs and test them.</p>\n<p>Let $X$ stand for the equations, and let $X(R)$ be the set of their solutions with coordinates in the ring $R$. We call them the <strong>points of $X$ with values in $R$</strong>. How does $X(R)$ change with $R$?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "probe-planes",
           "params": {
-            "widgetId": "w-compare",
-            "title": "Two postures on $V(y^2 - x^3 - 1)$",
-            "hint": "hover / click a ring",
-            "svgId": "compare-svg",
-            "viewBox": "0 0 640 220",
-            "readoutId": "compare-out",
-            "bodyScript": "  const svg = $('#compare-svg'), out = $('#compare-out');\n  const RINGS = [\n    {k:'Z', name:'\\u2124'},\n    {k:'Q', name:'\\u211A'},\n    {k:'R', name:'\\u211D'},\n    {k:'F2', name:'\\ud835\\udd3d\\u2082'},\n    {k:'F3', name:'\\ud835\\udd3d\\u2083'},\n    {k:'F5', name:'\\ud835\\udd3d\\u2085'},\n    {k:'F7', name:'\\ud835\\udd3d\\u2087'}\n  ];\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    svg.appendChild(SVG('rect',{x:20,y:20,width:260,height:180,rx:10,\n      fill:'var(--fop-panel)',stroke:'var(--line)'}));\n    const t1 = SVG('text',{x:150,y:50,'text-anchor':'middle','font-size':13,fill:'var(--mute)'});\n    t1.textContent = 'OLD: fix a ring';\n    svg.appendChild(t1);\n    const t1b = SVG('text',{x:150,y:80,'text-anchor':'middle','font-size':14,fill:'var(--ink)'});\n    t1b.textContent = 'X(R) for one chosen R';\n    svg.appendChild(t1b);\n    svg.appendChild(SVG('rect',{x:360,y:20,width:260,height:180,rx:10,\n      fill:'var(--fop-panel)',stroke:'var(--line)'}));\n    const t2 = SVG('text',{x:490,y:50,'text-anchor':'middle','font-size':13,fill:'var(--mute)'});\n    t2.textContent = 'NEW: vary the ring';\n    svg.appendChild(t2);\n    const t2b = SVG('text',{x:490,y:80,'text-anchor':'middle','font-size':14,fill:'var(--ink)'});\n    t2b.textContent = 'the functor R \\u21a6 X(R)';\n    svg.appendChild(t2b);\n    RINGS.forEach((r,i)=>{\n      const x = 380 + (i%4)*55;\n      const y = 120 + Math.floor(i/4)*40;\n      const g = SVG('g',{style:'cursor:pointer'});\n      const rect = SVG('rect',{x:x-22,y:y-14,width:44,height:26,rx:6,\n        fill:'var(--panel2)',stroke:'var(--line)','data-k':r.k});\n      const lab = SVG('text',{x,y:y+5,'text-anchor':'middle','font-size':13,fill:'var(--yellow)'});\n      lab.textContent = r.name;\n      g.appendChild(rect); g.appendChild(lab);\n      g.addEventListener('click', ()=> show(r));\n      svg.appendChild(g);\n    });\n    const arr = SVG('text',{x:320,y:115,'text-anchor':'middle','font-size':24,fill:'var(--cyan)'});\n    arr.textContent = '\\u27fa';\n    svg.appendChild(arr);\n    const sub1 = SVG('text',{x:150,y:120,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n    sub1.textContent = 'a single set of solutions';\n    svg.appendChild(sub1);\n    const sub2 = SVG('text',{x:150,y:170,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n    sub2.textContent = '(e.g. rational points)';\n    svg.appendChild(sub2);\n  }\n  function show(r){\n    const counts = count(r.k);\n    out.textContent = `X(${r.name}) = { (a,b) in ${r.name}^2 : b^2 = a^3 + 1 }` +\n      (counts.finite ? `    |X(${r.name})| = ${counts.size}` : '    (infinite; try a finite field)');\n  }\n  function count(k){\n    if(k==='Z' || k==='Q') return {finite:false};\n    if(k==='R') return {finite:false};\n    const p = +k.slice(1);\n    let n = 0;\n    for(let a=0;a<p;a++) for(let b=0;b<p;b++){\n      if(((b*b - a*a*a - 1) % p + p) % p === 0) n++;\n    }\n    return {finite:true, size:n};\n  }\n  render();",
-            "layout": [
-              {
-                "kind": "svg",
-                "id": "compare-svg",
-                "viewBox": "0 0 640 220",
-                "width": 640,
-                "height": 220
-              },
-              {
-                "kind": "readout",
-                "id": "compare-out",
-                "content": "select a ring to compare the two viewpoints"
-              }
-            ]
+            "widgetId": "w-xp-rings",
+            "title": "Solutions modulo n",
+            "hint": "yellow: the solutions $(x,y)$ in $\\mathbb Z/n$, with $x$ to the right and $y$ up",
+            "figure": "rings",
+            "controls": "<div class=\"row\" id=\"xp-e\" role=\"group\" aria-label=\"The equation\"><span class=\"small\">equation</span><button type=\"button\" data-v=\"h\">$xy=1$</button><button type=\"button\" data-v=\"c\">$x^2+y^2=1$</button><button type=\"button\" data-v=\"k\">$y^2=x^3$</button></div><div class=\"row\"><label for=\"xp-n\">$n$</label><input id=\"xp-n\" type=\"range\" min=\"2\" max=\"13\" step=\"1\" value=\"7\" aria-label=\"The number n\"><span id=\"xp-n-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-compare"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>The sets for different rings are connected. A homomorphism $\\varphi:R\\to R'$ sends solutions to solutions, because it respects sums and products. So it gives a map $X(R)\\to X(R')$. In other words, $X$ is a <a href=\"./category-theory.html#nat\">functor</a> from rings to sets. It is called the <strong>functor of points</strong> of $X$.</p>\n<p>Now let $f_1,\\dots,f_r$ be polynomials with whole coefficients, and let</p>\n<p style=\"text-align:center\">$\\displaystyle A=\\mathbb Z[x_1,\\dots,x_n]/(f_1,\\dots,f_r) .$</p>\n<p>A homomorphism $A\\to R$ is given by the images of $x_1,\\dots,x_n$. These can be any elements of $R$ that satisfy the equations. So</p>\n<p style=\"text-align:center\">$\\displaystyle X(R)=\\operatorname{Hom}(A,R)=\\operatorname{Hom}(\\operatorname{Spec}R,\\operatorname{Spec}A) .$</p>\n<p>The second equality is the rule for <a href=\"./morphisms-fiber-products.html#morphism\">maps between affine schemes</a>. A solution in $R$ is the same as a map from $\\operatorname{Spec}R$ to $X$.</p>\n<div class=\"ok\"><strong>Definition.</strong> Let $X$ be a scheme. For each scheme $T$ let $X(T)$ be the set of maps $T\\to X$. We write $X(R)$ for $X(\\operatorname{Spec}R)$. The functor $h_X:T\\mapsto X(T)$ is the <strong>functor of points</strong> of $X$.</div>\n<p>We can think of $T$ as a probe that we send into $X$. A map $T'\\to T$ turns a point with values in $T$ into one with values in $T'$, so $h_X$ is a functor that reverses the arrows.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "yoneda-functor-points",
+          "html": "<div class=\"quiz\" data-concept=\"yoneda-functor-points\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -60,61 +56,117 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./functor-of-points.html#base-change\">Functor of points</a> · Base change as pullback of functors</div>\n    <div><a href=\"./functor-of-points.html#repr\">Functor of points</a> · Representability and moduli functors</div>\n    <div><a href=\"./functor-of-points.html#yoneda-embedding\">Functor of points</a> · The Yoneda embedding for schemes</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./functor-of-points.html#base-change\">Functor of points</a> · Base change as pairs of points</div>\n    <div><a href=\"./functor-of-points.html#doubled-point\">Functor of points</a> · Points with values in dual numbers</div>\n    <div><a href=\"./functor-of-points.html#repr\">Functor of points</a> · Representable functors</div>\n    <div><a href=\"./functor-of-points.html#yoneda-embedding\">Functor of points</a> · The Yoneda embedding for schemes</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n\n"
-        },
-        {
-          "type": "quiz",
-          "concept": "yoneda-functor-points",
-          "html": "<div class=\"quiz\" data-concept=\"yoneda-functor-points\"></div>"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "</section>\n"
         }
       ]
     },
     {
-      "id": "affine",
+      "id": "doubled-point",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"affine\">\n<h2>2. Worked example: an affine cubic</h2>\n\n<p>Let $X = \\Spec\\mathbb{Z}[x,y]/(y^2 - x^3 - 1)$. Because $X$ is affine, its $R$-points are spectacularly concrete:</p>\n\n$$X(R) \\;=\\; \\Hom_{\\mathrm{CRing}}(\\mathbb{Z}[x,y]/(y^2-x^3-1),\\, R) \\;=\\; \\{(a,b) \\in R^2 : b^2 = a^3 + 1\\}.$$\n\n<p>So the functor $X$ is the <em>solution-set functor</em> of the affine equation $y^2 = x^3 + 1$. Two examples you can verify by hand:</p>\n\n<ul>\n  <li>$X(\\mathbb{F}_2) = \\{(0,1),(1,0)\\}$. Two points.</li>\n  <li>$X(\\mathbb{F}_3) = \\{(0,1),(0,2),(2,0)\\}$. Three points (check: $a=0$ gives $b^2=1$, so $b\\in\\{1,2\\}$; $a=1$ gives $b^2=2$, which has no solution mod $3$; $a=2$ gives $b^2=8+1\\equiv 0$, so $b=0$). The widget below does the brute force over a range of finite fields.</li>\n</ul>\n\n<div class=\"note\"><strong>The point.</strong> As the ring $R$ varies, $X(R)$ is literally the set of solutions in $R$. There is no hidden infrastructure: the scheme <em>is</em> this rule, and a morphism $X \\to Y$ is a rule that turns $R$-solutions of one equation into $R$-solutions of the other, naturally in $R$.</div>\n\n"
+          "html": "<section id=\"doubled-point\">\n<h2>2. A point and a doubled point</h2>\n<p>Take the two equations $x=0$ and $x^2=0$ in one unknown. In every field both have only the solution $0$. So fields do not see a difference. But the two rings $\\mathbb Z[x]/(x)$ and $\\mathbb Z[x]/(x^2)$ are different. Which probe shows it?</p>\n<p>Let $k$ be a field. The ring of <strong>dual numbers</strong> is $k[\\varepsilon]=k[x]/(x^2)$. Its elements are $a+b\\varepsilon$ with $a,b\\in k$, and we multiply with the rule $\\varepsilon^2=0$. The number $\\varepsilon$ is not $0$, but its square is. We write $\\mathbb F_p$ for the field $\\mathbb Z/p$ with $p$ elements.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "id": "w-points",
-          "slug": "clickable-diagram",
+          "slug": "probe-planes",
           "params": {
-            "interaction": "svg-diagram",
-            "widgetId": "w-points",
-            "title": "W1 · $R$-points of $y^2 = x^3 + 1$",
-            "hint": "pick a ring",
-            "svgId": "pt-svg",
-            "svgViewBox": "0 0 640 260",
-            "svgWidthAttr": "640",
-            "svgHeightAttr": "260",
-            "svgTitle": "W1 · $R$-points of $y^2 = x^3 + 1$",
-            "outputId": "pt-out",
-            "layout": "controls-first",
-            "controlsLiteral": "    <label for=\"pt-ring\">ring $R$:</label>\n    <select id=\"pt-ring\">\n      <option value=\"F2\">𝔽₂</option>\n      <option value=\"F3\" selected>𝔽₃</option>\n      <option value=\"F5\">𝔽₅</option>\n      <option value=\"F7\">𝔽₇</option>\n      <option value=\"F11\">𝔽₁₁</option>\n      <option value=\"F13\">𝔽₁₃</option>\n      <option value=\"R\">ℝ (plot)</option>\n      <option value=\"Q\">ℚ (small-height search)</option>\n      <option value=\"Z\">ℤ (small-height search)</option>\n    </select>",
-            "scriptBodyLiteral": "(function(){\n  const svg = $('#pt-svg'), out = $('#pt-out'), sel = $('#pt-ring');\n  function compute(k){\n    if(k==='R'){\n      return {kind:'plot'};\n    }\n    if(k==='Q' || k==='Z'){\n      const hits = [];\n      for(let a=-6; a<=6; a++) for(let b=-6; b<=6; b++){\n        if(b*b === a*a*a + 1) hits.push([a,b]);\n      }\n      return {kind:'list', field:k==='Q'?'\\u211A':'\\u2124', pts:hits, note:'(integer solutions with |a|,|b| \\u2264 6)'};\n    }\n    const p = +k.slice(1);\n    const pts = [];\n    for(let a=0;a<p;a++) for(let b=0;b<p;b++){\n      if(((b*b - a*a*a - 1) % p + p) % p === 0) pts.push([a,b]);\n    }\n    return {kind:'finite', p, pts};\n  }\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const res = compute(sel.value);\n    if(res.kind==='plot'){\n      // draw y^2 = x^3 + 1 over R\n      const cx=320, cy=130, sx=40, sy=40;\n      // axes\n      svg.appendChild(SVG('line',{x1:40,y1:cy,x2:600,y2:cy,stroke:'var(--line)'}));\n      svg.appendChild(SVG('line',{x1:cx,y1:20,x2:cx,y2:240,stroke:'var(--line)'}));\n      const pts = [];\n      for(let t=-1; t<=4; t+=0.02){\n        const xv = t;\n        const rhs = xv*xv*xv + 1;\n        if(rhs<0) continue;\n        const yv = Math.sqrt(rhs);\n        const px = cx + xv*sx, py = cy - yv*sy;\n        pts.push([px,py]);\n      }\n      if(pts.length){\n        const dUp = 'M '+pts.map(p=>p.join(' ')).join(' L ');\n        svg.appendChild(SVG('path',{d:dUp,stroke:'var(--yellow)','stroke-width':2,fill:'none'}));\n        const dDown = 'M '+pts.map(p=>[p[0], 2*cy-p[1]].join(' ')).join(' L ');\n        svg.appendChild(SVG('path',{d:dDown,stroke:'var(--yellow)','stroke-width':2,fill:'none'}));\n      }\n      // axis ticks\n      for(let i=-1;i<=5;i++){\n        const tx = SVG('text',{x:cx+i*sx,y:cy+14,'text-anchor':'middle','font-size':10,fill:'var(--mute)'});\n        tx.textContent = i; svg.appendChild(tx);\n      }\n      const label = SVG('text',{x:500,y:40,'text-anchor':'end','font-size':12,fill:'var(--mute)'});\n      label.textContent = 'smooth real curve (no rational points on this branch matter here)';\n      svg.appendChild(label);\n      out.textContent = 'X(\\u211D) is the solution locus of y^2 = x^3 + 1 in \\u211D^2.  One connected component.  Uncountable.';\n      return;\n    }\n    if(res.kind==='list'){\n      out.textContent = `X(${res.field}) small search: ${res.pts.length} solutions\\n  ` +\n        res.pts.map(([a,b])=>`(${a},${b})`).join('  ') + `\\n${res.note}`;\n      // Plot the lattice\n      const cx=320, cy=130, sx=30, sy=30;\n      svg.appendChild(SVG('line',{x1:40,y1:cy,x2:600,y2:cy,stroke:'var(--line)'}));\n      svg.appendChild(SVG('line',{x1:cx,y1:20,x2:cx,y2:240,stroke:'var(--line)'}));\n      for(let i=-6;i<=6;i++){\n        const tx = SVG('text',{x:cx+i*sx,y:cy+14,'text-anchor':'middle','font-size':10,fill:'var(--mute)'});\n        tx.textContent = i; svg.appendChild(tx);\n      }\n      for(const [a,b] of res.pts){\n        svg.appendChild(SVG('circle',{cx:cx+a*sx,cy:cy-b*sy,r:5,fill:'var(--yellow)',stroke:'var(--ink)'}));\n      }\n      return;\n    }\n    // finite field\n    const p = res.p;\n    // Grid at most 205 high so the axis caption under it stays in the 260-high frame.\n    const cell = Math.min(28, Math.floor(205/p));\n    const gridW = p*cell, gridH = p*cell;\n    const ox = 320 - gridW/2, oy = 130 - gridH/2;\n    svg.appendChild(SVG('rect',{x:ox,y:oy,width:gridW,height:gridH,fill:'var(--bg)',stroke:'var(--line)'}));\n    for(let i=0;i<=p;i++){\n      svg.appendChild(SVG('line',{x1:ox+i*cell,y1:oy,x2:ox+i*cell,y2:oy+gridH,stroke:'var(--line)','stroke-width':0.5}));\n      svg.appendChild(SVG('line',{x1:ox,y1:oy+i*cell,x2:ox+gridW,y2:oy+i*cell,stroke:'var(--line)','stroke-width':0.5}));\n    }\n    for(const [a,b] of res.pts){\n      svg.appendChild(SVG('circle',{\n        cx:ox + a*cell + cell/2,\n        cy:oy + (p-1-b)*cell + cell/2,\n        r:Math.max(3, cell/3),\n        fill:'var(--yellow)'\n      }));\n    }\n    const axlab = SVG('text',{x:320, y:oy+gridH+22,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n    axlab.textContent = `x \\u2208 \\ud835\\udd3d_${p}  (horizontal),   y (vertical)`;\n    svg.appendChild(axlab);\n    out.textContent = `X(\\ud835\\udd3d_${p}) has ${res.pts.length} solutions:\\n  ` +\n      res.pts.map(([a,b])=>`(${a},${b})`).join('  ');\n  }\n  sel.addEventListener('change', render);\n  render();\n})();"
+            "widgetId": "w-xp-double",
+            "title": "Two equations, two kinds of probes",
+            "hint": "yellow: the solutions; dark: elements that are not in the chosen ring",
+            "figure": "double",
+            "controls": "<div class=\"row\" id=\"xp-m\" role=\"group\" aria-label=\"The equation\"><span class=\"small\">equation</span><button type=\"button\" data-v=\"1\">$x=0$</button><button type=\"button\" data-v=\"2\">$x^2=0$</button></div><div class=\"row\" id=\"xp-p\" role=\"group\" aria-label=\"The field\"><span class=\"small\">field</span><button type=\"button\" data-v=\"3\">$\\mathbb F_3$</button><button type=\"button\" data-v=\"5\">$\\mathbb F_5$</button><button type=\"button\" data-v=\"7\">$\\mathbb F_7$</button></div><div class=\"row\" id=\"xp-d\" role=\"group\" aria-label=\"The ring\"><span class=\"small\">ring</span><button type=\"button\" data-v=\"f\">the field</button><button type=\"button\" data-v=\"e\">with $\\varepsilon$</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-points"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Experiment a bit: the count $|X(\\mathbb{F}_p)|$ fluctuates as a function of $p$ in a way that encodes deep arithmetic (this curve has $L$-function tied to a modular form). All of that is hiding inside the functor — you cannot see it by looking at the space $|X|$.</p>\n</section>\n\n"
+          "html": "<p>So we have found the probe. We can compute the solutions: $(a+b\\varepsilon)^2=a^2+2ab\\varepsilon$. This is $0$ exactly if $a=0$.</p>\n<div class=\"ok\"><strong>Proposition.</strong> Let $X$ be the scheme of $x=0$ and $D$ the scheme of $x^2=0$. For each ring without nilpotent elements except $0$ both have one point. But $D(k[\\varepsilon])$ has one point $b\\varepsilon$ for each $b\\in k$.</div>\n<p>An element is called <strong>nilpotent</strong> if one of its powers is $0$. So points with values in fields are not enough. They cannot tell a scheme from the reduced scheme, in which all nilpotent functions are set to $0$. This is why we use all rings as probes.</p>\n<p>Where do such doubled points come from? Intersect the parabola $y=x^2$ with the line $y=0$. The equations give $x^2=0$. The line touches the parabola, and the doubled point remembers that two intersections have come together.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "nilpotent-probes",
+          "html": "<div class=\"quiz\" data-concept=\"nilpotent-probes\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./functor-of-points.html#tangent-points\">Functor of points</a> · Tangent vectors as points</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
+        }
+      ]
+    },
+    {
+      "id": "tangent-points",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"tangent-points\">\n<h2>3. Tangent vectors are points</h2>\n<p>Let us send the probe $\\operatorname{Spec}k[\\varepsilon]$ into a curve $f(x,y)=0$. A point with values in $k[\\varepsilon]$ is a pair $P+\\varepsilon v$. Here $P$ and $v$ are pairs of numbers in $k$. We put it into $f$ and use $\\varepsilon^2=0$. All higher terms disappear:</p>\n<p style=\"text-align:center\">$\\displaystyle f(P+\\varepsilon v)=f(P)+\\varepsilon\\,\\Bigl(\\frac{\\partial f}{\\partial x}(P)\\,v_1+\\frac{\\partial f}{\\partial y}(P)\\,v_2\\Bigr) .$</p>\n<p>So $P$ must lie on the curve, and the number in the bracket must be $0$. We call this number $c$. Take the curve with $f=y^2-x^3-x^2$. It crosses itself at $(0,0)$. Its points are $(s^2-1,\\,s^3-s)$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "probe-planes",
+          "params": {
+            "widgetId": "w-xp-tangent",
+            "title": "An arrow at a curve",
+            "hint": "choose the point $P$ with the slider, and drag the end of the arrow $v$",
+            "figure": "tangent",
+            "controls": "<div class=\"row\"><label for=\"xp-t\">$P$</label><input id=\"xp-t\" type=\"range\" min=\"-5\" max=\"5\" step=\"1\" value=\"2\" aria-label=\"The point P on the curve\"><span id=\"xp-t-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> Let $X$ be a scheme over $k$ and $P\\in X(k)$. The points of $X$ with values in $k[\\varepsilon]$, over $k$, that become $P$ for $\\varepsilon=0$ are the vectors of the <a href=\"./schemes.html#dimension\">tangent space</a> $T_PX$.</div>\n<p><strong>Proof</strong> for $X$ in the plane with one equation $f$. This is the computation above. The solutions $v$ of $\\frac{\\partial f}{\\partial x}(P)v_1+\\frac{\\partial f}{\\partial y}(P)v_2=0$ form the tangent space. $\\square$</p>\n<p>\"Over $k$\" means that numbers of $k$ stay as they are. At a smooth point of a curve the tangent space is a line. At the crossing it is the whole plane. So the probe $k[\\varepsilon]$ finds singular points.</p>\n<p>The same method works for matrices. A matrix $1+\\varepsilon v$ always has the inverse $1-\\varepsilon v$. So the tangent space of $GL_n$ at $1$ consists of all matrices $v$. This is <a href=\"./group-schemes.html#lie-algebra\">the Lie algebra</a> of $GL_n$. Probes with $\\varepsilon^3=0$ or higher powers ask how far a vector can be continued. This is the beginning of <a href=\"./deformation-theory.html#first-order-deformation\">deformation theory</a>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "dual-number-points",
+          "html": "<div class=\"quiz\" data-concept=\"dual-number-points\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -123,39 +175,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"repr\">\n<h2>3. Representable functors</h2>\n\n<p>A functor $F : \\mathrm{CRing} \\to \\mathsf{Set}$ is <strong>representable</strong> if there is a scheme $X$ with a natural isomorphism $F \\cong h_X$. When $X$ is affine, $X = \\Spec A$ for some ring $A$, and Yoneda plus the $\\Spec \\dashv \\Gamma$ adjunction collapses to:</p>\n\n$$F \\text{ representable by } \\Spec A \\quad\\Longleftrightarrow\\quad F(R) \\cong \\Hom_{\\mathrm{CRing}}(A, R) \\text{ naturally in } R.$$\n\n<p>That is: representing a set-valued functor on rings means writing its value on $R$ as ring homs out of a fixed ring $A$. The universal element of $F$ is the image of $\\mathrm{id}_A$; every other element of $F(R)$ is obtained by \"plugging\" the universal element into the map $A \\to R$.</p>\n\n<div class=\"two-col\">\n  <div class=\"note\"><strong>Example.</strong> The affine line $\\mathbb{A}^1$. As a functor, $\\mathbb{A}^1(R) = R$ (the underlying set of $R$). Representable by $\\mathbb{Z}[t]$: a homomorphism $\\mathbb{Z}[t] \\to R$ is just a choice of element of $R$.</div>\n  <div class=\"note\"><strong>Example.</strong> The multiplicative group $\\mathbb{G}_m$. $\\mathbb{G}_m(R) = R^\\times$. Representable by $\\mathbb{Z}[t, t^{-1}]$: forcing $t$ to become a unit.</div>\n</div>\n\n"
+          "html": "<section id=\"repr\">\n<h2>4. Which functors come from a space?</h2>\n<p>So far we had a space and looked at its functor. Now we turn the question around. We write down a functor from rings to sets, and we ask if there is a scheme behind it. The functor is called <strong>representable</strong> if it is isomorphic to $h_X$ for a scheme $X$.</p>\n<p>Take the functor $GL_2$. It sends $R$ to the set of matrices with entries in $R$ that have an inverse. A matrix over a ring has an inverse exactly if its determinant is a <strong>unit</strong>, that is, an element with an inverse in $R$. Can we say this with equations?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "id": "w-repr",
-          "slug": "clickable-diagram",
+          "slug": "probe-planes",
           "params": {
-            "interaction": "svg-diagram",
-            "widgetId": "w-repr",
-            "title": "W2 · Yoneda embedding visualizer",
-            "hint": "pick a functor; see its representing ring and the lift of a ring morphism",
-            "svgId": "yo-svg",
-            "svgViewBox": "0 0 640 300",
-            "svgWidthAttr": "640",
-            "svgHeightAttr": "300",
-            "svgTitle": "W2 · Yoneda embedding visualizer",
-            "outputId": "yo-out",
-            "layout": "controls-first",
-            "controlsLiteral": "    <label for=\"yo-fun\">functor $F$:</label>\n    <select id=\"yo-fun\">\n      <option value=\"A1\" selected>𝔸¹ : R ↦ R</option>\n      <option value=\"Gm\">𝔾ₘ : R ↦ R×</option>\n      <option value=\"mu2\">μ₂ : R ↦ {x : x² = 1}</option>\n      <option value=\"mu3\">μ₃ : R ↦ {x : x³ = 1}</option>\n    </select>\n    <label>rings:</label>\n    <button class=\"active\" data-rings=\"small\">ℤ → 𝔽₅</button>\n    <button data-rings=\"f5f7\">𝔽₅ → 𝔽₇ (no hom: discrete)</button>\n    <button data-rings=\"zq\">ℤ → ℚ</button>",
-            "scriptBodyLiteral": "(function(){\n  const svg = $('#yo-svg'), out = $('#yo-out'), sel = $('#yo-fun');\n  const btns = $$('#w-repr button[data-rings]');\n  let mode = 'small';\n  btns.forEach(b=>b.addEventListener('click', ()=>{\n    btns.forEach(x=>x.classList.remove('active')); b.classList.add('active');\n    mode = b.dataset.rings; render();\n  }));\n  const FUN = {\n    A1: {repr:'\\u2124[t]', fmt:'F(R) = R',\n         vals:(R)=> R.elems.slice(),\n         push:(x, map)=> map(x)},\n    Gm: {repr:'\\u2124[t, t\\u207b\\u00b9]', fmt:'F(R) = R^\\u00d7',\n         vals:(R)=> R.units.slice(),\n         push:(x, map)=> map(x)},\n    mu2:{repr:'\\u2124[t]/(t\\u00b2 \\u2212 1)', fmt:'F(R) = { x : x\\u00b2 = 1 }',\n         vals:(R)=> R.elems.filter(x=> R.mul(x,x)===R.one),\n         push:(x, map)=> map(x)},\n    mu3:{repr:'\\u2124[t]/(t\\u00b3 \\u2212 1)', fmt:'F(R) = { x : x\\u00b3 = 1 }',\n         vals:(R)=> R.elems.filter(x=> R.mul(R.mul(x,x),x)===R.one),\n         push:(x, map)=> map(x)}\n  };\n  function FpRing(p){\n    const elems = [...Array(p).keys()];\n    return {\n      name:'\\ud835\\udd3d_'+p, elems,\n      one:1,\n      mul:(a,b)=>((a*b)%p+p)%p,\n      units: elems.filter(x=> x!==0)\n    };\n  }\n  function Zring(){\n    return { name:'\\u2124', elems:[-2,-1,0,1,2], one:1,\n      mul:(a,b)=>a*b,\n      units:[-1,1] };\n  }\n  function Qring(){\n    // display-only stand-in\n    return { name:'\\u211A', elems:['-1','0','1/2','1','2'], one:'1',\n      mul:(a,b)=>a+'\\u00b7'+b, units:['-1','1/2','1','2'] };\n  }\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const fun = FUN[sel.value];\n    let R1, R2, mapLabel, mapFn;\n    if(mode==='small'){\n      R1 = Zring(); R2 = FpRing(5);\n      mapLabel = '\\u2124 \\u2192 \\ud835\\udd3d\\u2085 (mod 5)';\n      mapFn = (x)=> ((x%5)+5)%5;\n    } else if(mode==='f5f7'){\n      R1 = FpRing(5); R2 = FpRing(7);\n      mapLabel = 'no ring map \\ud835\\udd3d\\u2085 \\u2192 \\ud835\\udd3d\\u2087 in CRing';\n      mapFn = null;\n    } else {\n      R1 = Zring(); R2 = Qring();\n      mapLabel = '\\u2124 \\u21aa \\u211A (inclusion)';\n      mapFn = (x)=> String(x);\n    }\n    // header: the representing ring\n    const hdr = SVG('text',{x:320,y:26,'text-anchor':'middle','font-size':13,fill:'var(--yellow)'});\n    hdr.textContent = `F is represented by A = ${fun.repr}      (so F(R) = Hom(A, R))`;\n    svg.appendChild(hdr);\n    // left panel: R1 and F(R1)\n    drawPanel(40, 55, 260, R1, fun, 'left');\n    drawPanel(340, 55, 260, R2, fun, 'right');\n    // arrow between rings\n    if(mapFn){\n      drawArrow(svg, [305,110], [335,110], {color:'var(--cyan)', markerId:'yo-ringmap', label:'map', width:2});\n      drawArrow(svg, [305,220], [335,220], {color:'var(--violet)', markerId:'yo-funmap', label:'F(map)', width:2, dash:'4 3'});\n    } else {\n      const x = SVG('text',{x:320, y:115, 'text-anchor':'middle', 'font-size':14, fill:'var(--pink)'});\n      x.textContent = '\\u2717'; svg.appendChild(x);\n    }\n    const lab = SVG('text',{x:320, y:285, 'text-anchor':'middle', 'font-size':12, fill:'var(--mute)'});\n    lab.textContent = mapLabel;\n    svg.appendChild(lab);\n    // compute readout\n    const v1 = fun.vals(R1), v2 = fun.vals(R2);\n    let lines = [`F = ${fun.fmt}`,\n                 `F(${R1.name}) = { ${v1.join(', ')} }   (${v1.length} elements shown)`,\n                 `F(${R2.name}) = { ${v2.join(', ')} }   (${v2.length} elements)`];\n    if(mapFn){\n      const img = v1.map(x=>`${x} \\u21a6 ${mapFn(x)}`);\n      lines.push(`F(map): ${img.join(',  ')}`);\n    }\n    out.textContent = lines.join('\\n');\n  }\n  function drawPanel(x, y, w, R, fun, side){\n    const h = 220;\n    svg.appendChild(SVG('rect',{x,y,width:w,height:h,rx:10,fill:'var(--panel)',stroke:'var(--line)'}));\n    // ring node\n    svg.appendChild(SVG('circle',{cx:x+w/2, cy:y+55, r:22, fill:'var(--panel2)',stroke:'var(--blue)'}));\n    const t = SVG('text',{x:x+w/2, y:y+60,'text-anchor':'middle','font-size':15,fill:'var(--ink)'});\n    t.textContent = R.name; svg.appendChild(t);\n    const lab = SVG('text',{x:x+w/2, y:y+95,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n    lab.textContent = 'ring'; svg.appendChild(lab);\n    // F(R) set\n    const vals = fun.vals(R);\n    const setX = x+w/2, setY = y+165;\n    svg.appendChild(SVG('ellipse',{cx:setX, cy:setY, rx:w/2-20, ry:28,\n      fill:'color-mix(in srgb, var(--green) 12%, transparent)', stroke:'var(--green)','stroke-width':1.2}));\n    const capt = SVG('text',{x:setX, y:setY-34,'text-anchor':'middle','font-size':11,fill:'var(--green)'});\n    capt.textContent = `F(${R.name})`; svg.appendChild(capt);\n    const n = Math.min(vals.length, 7);\n    for(let i=0;i<n;i++){\n      const px = setX + (i - (n-1)/2) * Math.min(28, (w-60)/Math.max(n,1));\n      svg.appendChild(SVG('circle',{cx:px, cy:setY+2, r:3, fill:'var(--yellow)'}));\n      const tt = SVG('text',{x:px, y:setY-10, 'text-anchor':'middle','font-size':10, fill:'var(--yellow)'});\n      tt.textContent = String(vals[i]); svg.appendChild(tt);\n    }\n    if(vals.length>n){\n      const more = SVG('text',{x:setX + n*15, y:setY+5,'text-anchor':'middle','font-size':10, fill:'var(--mute)'});\n      more.textContent = '\\u2026'; svg.appendChild(more);\n    }\n  }\n  sel.addEventListener('change', render);\n  render();\n})();"
+            "widgetId": "w-xp-matrix",
+            "title": "Matrices with an inverse",
+            "hint": "click an entry of the matrix to add $1$; yellow: the number $t$ with $t\\cdot\\det=1$",
+            "figure": "matrix",
+            "controls": "<div class=\"row\"><label for=\"xp-r\">$n$</label><input id=\"xp-r\" type=\"range\" min=\"2\" max=\"10\" step=\"1\" value=\"6\" aria-label=\"The number n of the ring\"><span id=\"xp-r-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-repr"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Representability is a <em>theorem</em>, not a definition: you exhibit the pair $(A, \\xi)$ where $\\xi \\in F(A)$ is universal, and then verify that \"map out of $A$\" is really the same as \"element of $F(R)$.\"</p>\n\n<div class=\"ok\"><strong>Yoneda uniqueness.</strong> If both $X$ and $Y$ represent $F$, then $h_X \\cong h_Y$, hence $X \\cong Y$ in $\\mathsf{Sch}$ by Yoneda. The representing scheme is unique up to unique isomorphism.</div>\n\n"
+          "html": "<p>The trick is a fifth unknown $t$. The condition is $t\\,(ad-bc)=1$, and $t$ is determined by the matrix. So</p>\n<p style=\"text-align:center\">$\\displaystyle GL_2(R)=\\operatorname{Hom}\\bigl(\\mathbb Z[a,b,c,d,t]/(t(ad-bc)-1),\\,R\\bigr) .$</p>\n<p>The functor is representable by an affine scheme. Here are more examples:</p>\n<table class=\"plain small\" style=\"max-width:480px\">\n<thead><tr><th>functor</th><th>points in $R$</th><th>ring</th></tr></thead>\n<tbody>\n<tr><th>$\\mathbb A^1$</th><td>all elements of $R$</td><td>$\\mathbb Z[x]$</td></tr>\n<tr><th>$\\mathbb G_m$</th><td>the units of $R$</td><td>$\\mathbb Z[t,t^{-1}]$</td></tr>\n<tr><th>$\\mu_n$</th><td>the $x$ with $x^n=1$</td><td>$\\mathbb Z[x]/(x^n-1)$</td></tr>\n<tr><th>$GL_n$</th><td>matrices with inverse</td><td>as above, with $n^2+1$ unknowns</td></tr>\n</tbody></table>\n<p>The matrices in $GL_2(R)$ form a group for each $R$, and the homomorphisms respect it. So the scheme $GL_2$ is <a href=\"./group-schemes.html#group-scheme-definition\">a group scheme</a>. No formula with coordinates is needed to see this.</p>\n<p>A representable functor must satisfy a condition. Let a scheme $T$ be covered by open sets $U_i$. Then a map $T\\to X$ is the same as maps $U_i\\to X$ that agree on all $U_i\\cap U_j$. So $h_X$ is <a href=\"./sheaves.html#sheaves\">a sheaf</a>.</p>\n<div class=\"ok\"><strong>Theorem.</strong> A functor $F$ on schemes is representable by a scheme exactly if it is a sheaf for open coverings and is covered by open subfunctors that are representable.</div>\n<p>The second condition says that $F$ can be glued from schemes. An example follows in section 6.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -168,186 +215,235 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./functor-of-points.html#stacks\">Functor of points</a> · When functors require stacks</div>\n    <div><a href=\"./moduli-spaces.html#what\">Moduli spaces</a> · Moduli problems and parameters</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./functor-of-points.html#projective-points\">Functor of points</a> · Points of projective space in a ring</div>\n    <div><a href=\"./functor-of-points.html#twists\">Functor of points</a> · Twists of elliptic curves</div>\n    <div><a href=\"./moduli-spaces.html#what\">Moduli spaces</a> · Moduli problems and parameters</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
     {
-      "id": "gln",
+      "id": "yoneda-embedding",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"gln\">\n<h2>4. $\\mathrm{GL}_n$ as a functor, first</h2>\n\n<p>The cleanest advertisement for the functor-of-points posture is $\\mathrm{GL}_n$. Define it by what it does to rings:</p>\n\n$$\\mathrm{GL}_n(R) \\;=\\; \\{\\,n\\times n \\text{ matrices } M \\text{ with entries in } R \\text{ such that } \\det(M) \\in R^\\times\\,\\}.$$\n\n<p>This is clearly a functor (ring maps induce matrix maps preserving units). Is it representable? Yes — by</p>\n\n$$\\mathrm{GL}_n \\;\\cong\\; \\Spec\\mathbb{Z}[x_{11}, \\ldots, x_{nn}, t] \\big/ (t \\cdot \\det(X) - 1).$$\n\n<p>The variable $t$ is a formal inverse of <a href=\"./linear-algebra.html#det\" data-auto-inline-link=\"1\" data-concept-id=\"lin-determinant\" data-blurb=\"The signed factor by which a linear map scales volume: the one alternating multilinear function of the columns that is $1$ on the identity. It is multiplicative, and non-zero exactly when the map is invertible.\">the determinant</a>; forcing $t \\cdot \\det = 1$ makes $\\det$ a unit. Note how much less painful this is than trying to describe $\\mathrm{GL}_n$ as a locally ringed space first.</p>\n\n"
+          "html": "<section id=\"yoneda-embedding\">\n<h2>5. The functor knows the space</h2>\n<p>Is $X$ determined by its functor? And what is a map $X\\to Y$ in this language? Such a map gives a map of sets $X(R)\\to Y(R)$ for each ring $R$. These maps must fit together: if we apply the map and then a homomorphism $R\\to R'$, we get the same as in the other order. A family of maps with this property is <a href=\"./category-theory.html#nat\">a natural transformation</a>.</p>\n<p>We test this for $X=Y=\\mathbb A^1$, so $X(R)=R$. We write down a rule that makes sense in every ring, and we compare the two orders for $\\mathbb Z/n\\to\\mathbb Z/m$. The third rule sends $0$ to $0$ and everything else to $1$. The fourth sends a unit to its inverse and everything else to $0$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "id": "w-gln",
-          "slug": "clickable-diagram",
+          "slug": "probe-planes",
           "params": {
-            "interaction": "svg-diagram",
-            "widgetId": "w-gln",
-            "title": "W3 · $\\mathrm{GL}_n(\\mathbb{F}_q)$",
-            "hint": "try small $n$, $q$",
-            "svgId": "gln-svg",
-            "svgViewBox": "0 0 640 236",
-            "svgWidthAttr": "640",
-            "svgHeightAttr": "236",
-            "svgTitle": "W3 · $\\mathrm{GL}_n(\\mathbb{F}_q)$",
-            "outputId": "gln-out",
-            "layout": "controls-first",
-            "controlsLiteral": "    <label for=\"gln-n\">$n$:</label>\n    <select id=\"gln-n\"><option>1</option><option selected>2</option><option>3</option></select>\n    <label for=\"gln-q\">$q$:</label>\n    <select id=\"gln-q\"><option selected>2</option><option>3</option><option>5</option><option>7</option></select>\n    <button id=\"gln-sample\">sample a random matrix</button>",
-            "scriptBodyLiteral": "(function(){\n  const svg = $('#gln-svg'), out = $('#gln-out');\n  const selN = $('#gln-n'), selQ = $('#gln-q'), btn = $('#gln-sample');\n  function order(n, q){\n    let prod = 1n;\n    const Q = BigInt(q);\n    let qi = 1n;\n    for(let i=0;i<n;i++){\n      const qn = Q**BigInt(n);\n      prod *= (qn - qi);\n      qi *= Q;\n    }\n    return prod;\n  }\n  function det2(M, p){\n    const [a,b,c,d] = [M[0][0],M[0][1],M[1][0],M[1][1]];\n    return ((a*d - b*c)%p + p)%p;\n  }\n  function det3(M, p){\n    const m = M;\n    let s = 0;\n    s += m[0][0]*m[1][1]*m[2][2];\n    s += m[0][1]*m[1][2]*m[2][0];\n    s += m[0][2]*m[1][0]*m[2][1];\n    s -= m[0][2]*m[1][1]*m[2][0];\n    s -= m[0][0]*m[1][2]*m[2][1];\n    s -= m[0][1]*m[1][0]*m[2][2];\n    return ((s%p)+p)%p;\n  }\n  function randMat(n, p){\n    const M = [];\n    for(let i=0;i<n;i++){ const row=[]; for(let j=0;j<n;j++) row.push(Math.floor(Math.random()*p)); M.push(row); }\n    return M;\n  }\n  let sampled = null;\n  function sample(){\n    const n = +selN.value, p = +selQ.value;\n    // sample until invertible\n    let M, det, tries=0;\n    do {\n      M = randMat(n, p);\n      if(n===1) det = ((M[0][0]%p)+p)%p;\n      else if(n===2) det = det2(M, p);\n      else det = det3(M, p);\n      tries++;\n    } while(det===0 && tries<60);\n    sampled = {M, det, n, p};\n    render();\n  }\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const n = +selN.value, q = +selQ.value;\n    const total = q ** (n*n);\n    const ord = order(n, q);\n    // bar: invertible fraction\n    const W = 560, H = 26;\n    svg.appendChild(SVG('rect',{x:40,y:30,width:W,height:H,fill:'var(--fop-panel)',stroke:'var(--line)',rx:6}));\n    const frac = Number(ord) / (total);\n    svg.appendChild(SVG('rect',{x:40,y:30,width:W*frac,height:H,fill:'var(--yellow)',rx:6}));\n    const labl = SVG('text',{x:320,y:48,'text-anchor':'middle','font-size':12,fill:'var(--ink)',class:'halo'});\n    labl.textContent = `|GL_${n}(\\ud835\\udd3d_${q})| / q^(n\\u00b2) = ${ord}/${total}`;\n    svg.appendChild(labl);\n    // sampled matrix\n    if(sampled && sampled.n===n && sampled.p===q){\n      const M = sampled.M;\n      const cell = 36;\n      const ox = 320 - (n*cell)/2, oy = 90;\n      for(let i=0;i<n;i++) for(let j=0;j<n;j++){\n        svg.appendChild(SVG('rect',{x:ox+j*cell, y:oy+i*cell, width:cell, height:cell,\n          fill:'var(--panel2)', stroke:'var(--line)'}));\n        const t = SVG('text',{x:ox+j*cell+cell/2, y:oy+i*cell+cell/2+5, 'text-anchor':'middle','font-size':14,\n          fill:'var(--yellow)'});\n        t.textContent = M[i][j]; svg.appendChild(t);\n      }\n      const cap = SVG('text',{x:320, y:oy + n*cell + 20, 'text-anchor':'middle','font-size':12,\n        fill: sampled.det===0 ? 'var(--pink)' : 'var(--green)'});\n      cap.textContent = sampled.det===0 ? 'singular (not in GL_n)' : `det = ${sampled.det} \\u2208 \\ud835\\udd3d_${q}^\\u00d7`;\n      svg.appendChild(cap);\n    }\n    out.textContent = `GL_${n}(\\ud835\\udd3d_${q}) = invertible ${n}\\u00d7${n} matrices over \\ud835\\udd3d_${q}\\n` +\n      `order formula: \\u220f_{i=0}^{n-1}(q^n - q^i) = ${ord}\\n` +\n      `ambient: all matrices = q^{n\\u00b2} = ${total}\\n` +\n      `represented by \\u2124[x_{ij}, t] / (t\\u00b7det(X) - 1)`;\n  }\n  selN.addEventListener('change', ()=>{sampled=null; render();});\n  selQ.addEventListener('change', ()=>{sampled=null; render();});\n  btn.addEventListener('click', sample);\n  render();\n})();"
+            "widgetId": "w-xp-natural",
+            "title": "Do the two orders agree?",
+            "hint": "top row: the numbers $x$ in $\\mathbb Z/n$; pink: the two results are different",
+            "figure": "natural",
+            "controls": "<div class=\"row\" id=\"xp-k\" role=\"group\" aria-label=\"The rule\"><span class=\"small\">rule</span><button type=\"button\" data-v=\"s\">$x^2$</button><button type=\"button\" data-v=\"p\">$x+1$</button><button type=\"button\" data-v=\"z\">$0$ or $1$</button><button type=\"button\" data-v=\"i\">$\\frac1x$ or $0$</button></div><div class=\"row\" id=\"xp-g\" role=\"group\" aria-label=\"The two rings\"><span class=\"small\">rings</span><button type=\"button\" data-v=\"a\">$6\\to3$</button><button type=\"button\" data-v=\"b\">$6\\to2$</button><button type=\"button\" data-v=\"c\">$8\\to4$</button><button type=\"button\" data-v=\"d\">$9\\to3$</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-gln"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Everything works the same way for $\\mathrm{SL}_n$, $\\mathrm{O}_n$, $\\mathrm{Sp}_{2n}$: describe the group of $R$-points as a set of matrices cut out by polynomial conditions; write down the representing ring by adjoining formal inverses of determinant-type functions. That's it.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "id": "w-repr2",
-          "slug": "clickable-diagram",
-          "params": {
-            "interaction": "svg-diagram",
-            "widgetId": "w-repr2",
-            "title": "W4 · representing scheme decoder",
-            "hint": "pick the functor; read off the ring",
-            "svgId": "dec-svg",
-            "svgViewBox": "0 0 640 180",
-            "svgWidthAttr": "640",
-            "svgHeightAttr": "180",
-            "svgTitle": "W4 · representing scheme decoder",
-            "outputId": "dec-out",
-            "layout": "controls-first",
-            "controlsLiteral": "    <label for=\"dec-fun\">functor:</label>\n    <select id=\"dec-fun\">\n      <option value=\"A1\">R ↦ R      (affine line 𝔸¹)</option>\n      <option value=\"Gm\">R ↦ R×     (multiplicative group 𝔾ₘ)</option>\n      <option value=\"mu2\">R ↦ {x : x² = 1}   (μ₂)</option>\n      <option value=\"mun\">R ↦ {x : xⁿ = 1}   (μₙ, pick n)</option>\n      <option value=\"Ga\">R ↦ (R, +)    (additive group 𝔾ₐ)</option>\n      <option value=\"sln\">R ↦ {M : det M = 1} (SL_n, pick n)</option>\n    </select>\n    <label for=\"dec-n\">$n$:</label>\n    <select id=\"dec-n\"><option>2</option><option>3</option><option>4</option></select>",
-            "scriptBodyLiteral": "(function(){\n  const svg = $('#dec-svg'), out = $('#dec-out'), sel = $('#dec-fun'), selN = $('#dec-n');\n  const TABLE = {\n    A1: {name:'\\ud835\\udd38\\u00b9', ring:'\\u2124[t]', desc:'a hom \\u2124[t]\\u2192R is a choice of element t\\u21a6r.'},\n    Gm: {name:'\\ud835\\udd3e_m', ring:'\\u2124[t, t\\u207b\\u00b9]',\n         desc:'forcing t invertible: homs out land in R\\u00d7.'},\n    Ga: {name:'\\ud835\\udd3e_a', ring:'\\u2124[t]',\n         desc:'same underlying functor as \\ud835\\udd38\\u00b9; the group structure is the coaddition t \\u21a6 t\\u22971 + 1\\u2297t on the Hopf algebra.'},\n    mu2:{name:'\\u03bc\\u2082', ring:'\\u2124[t]/(t\\u00b2 \\u2212 1)',\n         desc:'enforces t\\u00b2 = 1.'},\n    mun:{name:'\\u03bc_n', ringFn:(n)=>`\\u2124[t]/(t^${n} \\u2212 1)`,\n         desc:'enforces t^n = 1; a group scheme.'},\n    sln:{name:'SL_n', ringFn:(n)=>`\\u2124[x_{ij}]_{1\\u2264i,j\\u2264${n}} / (det(X) \\u2212 1)`,\n         desc:'closed subscheme of \\ud835\\udd38^{n\\u00b2} carved out by the single equation det(X) = 1.'}\n  };\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const key = sel.value, n = +selN.value;\n    const T = TABLE[key];\n    const ring = T.ringFn ? T.ringFn(n) : T.ring;\n    // LHS\n    svg.appendChild(SVG('rect',{x:30,y:30,width:260,height:120,rx:10,fill:'var(--fop-panel)',stroke:'var(--line)'}));\n    const f1 = SVG('text',{x:160,y:60,'text-anchor':'middle','font-size':13,fill:'var(--mute)'});\n    f1.textContent = 'functor'; svg.appendChild(f1);\n    const f2 = SVG('text',{x:160,y:90,'text-anchor':'middle','font-size':16,fill:'var(--cyan)'});\n    f2.textContent = T.name; svg.appendChild(f2);\n    const f3 = SVG('text',{x:160,y:120,'text-anchor':'middle','font-size':12,fill:'var(--ink)'});\n    f3.textContent = descValue(key, n); svg.appendChild(f3);\n    // arrow\n    drawArrow(svg, [295,95], [345,95], {color:'var(--yellow)', markerId:'dec-arr', label:'Spec', width:2});\n    // RHS\n    svg.appendChild(SVG('rect',{x:350,y:30,width:260,height:120,rx:10,fill:'var(--fop-panel)',stroke:'var(--line)'}));\n    const g1 = SVG('text',{x:480,y:60,'text-anchor':'middle','font-size':13,fill:'var(--mute)'});\n    g1.textContent = 'representing ring A'; svg.appendChild(g1);\n    const g2 = SVG('text',{x:480,y:95,'text-anchor':'middle','font-size':14,fill:'var(--yellow)'});\n    g2.textContent = ring; svg.appendChild(g2);\n    const g3 = SVG('text',{x:480,y:125,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n    g3.textContent = 'so X = Spec A'; svg.appendChild(g3);\n    out.textContent = `${T.name}(R) = ${descValue(key, n)}\\nrepresented by A = ${ring}.\\nYoneda: ${T.desc}`;\n  }\n  function descValue(k, n){\n    switch(k){\n      case 'A1': return 'R';\n      case 'Gm': return 'R\\u00d7';\n      case 'Ga': return '(R, +)';\n      case 'mu2': return '{x \\u2208 R : x\\u00b2 = 1}';\n      case 'mun': return `{x \\u2208 R : x^${n} = 1}`;\n      case 'sln': return `{M \\u2208 M_${n}(R) : det M = 1}`;\n    }\n  }\n  sel.addEventListener('change', render);\n  selN.addEventListener('change', render);\n  render();\n})();"
-          }
+          "html": "<div class=\"ok\"><strong>Yoneda's lemma for schemes.</strong> The natural transformations $h_X\\to h_Y$ are exactly the maps $X\\to Y$. More generally, for each functor $F$ that reverses arrows, the natural transformations $h_X\\to F$ are the elements of $F(X)$.</div>\n<p><strong>Proof.</strong> Let $\\alpha:h_X\\to F$ be natural. We apply it to the identity of $X$, which is an element of $h_X(X)$. This gives $u\\in F(X)$. Now let $g:T\\to X$ be any point. It arises from the identity by composing with $g$. So $\\alpha(g)=F(g)(u)$, and $\\alpha$ is determined by $u$. Conversely, each $u\\in F(X)$ gives a natural transformation by this formula. $\\square$</p>\n<p>In our example the identity is the element $x$ of $\\mathbb Z[x]$. A natural rule $R\\to R$ is determined by what it does to this one element, and the result is a polynomial. So the natural rules are exactly the polynomials with whole coefficients.</p>\n<p>So if $h_X$ and $h_Y$ are isomorphic, then $X$ and $Y$ are isomorphic. The rings are enough as probes, because each scheme $T$ is glued from affine ones. We can think of schemes as special functors from rings to sets. Compare <a href=\"./category-theory.html#yoneda-deep\">the general lemma</a>.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-repr2"
+          "type": "quiz",
+          "concept": "yoneda-embedding-ag",
+          "html": "<div class=\"quiz\" data-concept=\"yoneda-embedding-ag\"></div>"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./category-theory.html#univ\">Universal properties and representability</a></li>\n    <li><a href=\"./category-theory.html#yoneda-deep\">The Yoneda lemma</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
     {
-      "id": "moduli",
+      "id": "projective-points",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"moduli\">\n<h2>5. Moduli problems as functors</h2>\n\n<p>The functor-of-points language is most useful when the functor is <em>natural</em> but the space isn't yet constructed. A <strong>moduli problem</strong> is exactly this: define a functor whose $R$-points are \"families of objects of type $T$ over $\\Spec R$, up to isomorphism,\" then ask whether it's representable.</p>\n\n<p>The testbed is the moduli of elliptic curves $\\mathcal{M}_{1,1}$:</p>\n\n$$\\mathcal{M}_{1,1}(R) \\;=\\; \\left\\{ \\begin{array}{c} \\text{elliptic curves } E/R \\\\ \\text{(smooth proper genus-1 with a section)} \\end{array} \\right\\} \\Big/ \\cong_R.$$\n\n<p>Over an algebraically closed field, elliptic curves are classified up to isomorphism by the $j$-invariant, so one hopes $\\mathcal{M}_{1,1}$ should \"be\" $\\mathbb{A}^1_j$. Over a general ring the situation is subtler, but it is irresistible to slide a parameter and watch a family of curves.</p>\n\n"
+          "html": "<section id=\"projective-points\">\n<h2>6. Points of the projective line</h2>\n<p>Over a field $k$ the points of the projective line $\\mathbb P^1$ are the lines through $0$ in $k^2$. We write them as $(x:y)$, where $x$ and $y$ are not both $0$. Pairs that differ by a factor $\\ne0$ are the same point. What are the points with values in a ring?</p>\n<p>In $\\mathbb Z/n$ we demand that $x$ and $y$ together generate $1$: there are $r,s$ with $rx+sy=1$. Two pairs are the same point if they differ by a unit.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "probe-planes",
           "params": {
-            "widgetId": "w-family",
-            "title": "W5 · family $y^2 = x^3 + tx + 1$",
-            "hint": "scrub $t$; see the curve and $j$-invariant",
-            "svgId": "fam-svg",
-            "viewBox": "0 0 640 260",
-            "readoutId": "fam-out",
-            "bodyScript": "  const svg = $('#fam-svg'), out = $('#fam-out');\n  const slider = $('#fam-t'), tv=$('#fam-tv'), jv=$('#fam-jv'), dv=$('#fam-disc');\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const t = +slider.value;\n    const a = t, b = 1;\n    const disc = -16*(4*a*a*a + 27*b*b);\n    const j = Math.abs(disc) < 1e-9 ? null : -1728 * 64 * a*a*a / disc;\n    tv.textContent = `t = ${t.toFixed(2)}`;\n    jv.textContent = j===null ? 'j = singular' : `j = ${j.toFixed(2)}`;\n    dv.textContent = `\\u0394 = ${disc.toFixed(2)}`;\n    // axes\n    const cx=320, cy=130, sx=50, sy=50;\n    svg.appendChild(SVG('line',{x1:40,y1:cy,x2:600,y2:cy,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:cx,y1:20,x2:cx,y2:240,stroke:'var(--line)'}));\n    for(let i=-5;i<=5;i++){\n      const tx = SVG('text',{x:cx+i*sx/2,y:cy+14,'text-anchor':'middle','font-size':9,fill:'var(--mute)'});\n      tx.textContent = (i/2).toFixed(1); svg.appendChild(tx);\n    }\n    const singular = Math.abs(disc) < 1e-2;\n    function drawSeg(pts){\n      if(pts.length < 2) return;\n      const d = 'M ' + pts.map(p=>p.join(' ')).join(' L ');\n      svg.appendChild(SVG('path',{d, stroke: singular?'var(--pink)':'var(--yellow)', 'stroke-width':2, fill:'none'}));\n    }\n    // plot y^2 = x^3 + t*x + 1 for x in range\n    const ptsU = [], ptsL = [];\n    for(let xv=-3; xv<=3; xv+=0.01){\n      const rhs = xv*xv*xv + a*xv + b;\n      if(rhs < 0) { if(ptsU.length){ drawSeg(ptsU); ptsU.length=0; } continue; }\n      const yv = Math.sqrt(rhs);\n      ptsU.push([cx+xv*sx, cy - yv*sy]);\n      ptsL.push([cx+xv*sx, cy + yv*sy]);\n    }\n    drawSeg(ptsU);\n    drawSeg(ptsL);\n    const cap = SVG('text',{x:500, y:40, 'text-anchor':'end','font-size':12,\n      fill: singular ? 'var(--pink)' : 'var(--green)'});\n    cap.textContent = singular ? 'singular fiber: node/cusp (curve degenerates)' : 'smooth elliptic curve';\n    svg.appendChild(cap);\n    out.textContent = `E_t : y\\u00b2 = x\\u00b3 + (${t.toFixed(2)})x + 1\\n` +\n      `discriminant \\u0394 = -16(4t\\u00b3 + 27)\\n` +\n      `j(E_t) = -1728 \\u00b7 (4t)\\u00b3 / \\u0394   (when \\u0394 \\u2260 0)\\n` +\n      (singular ? 'at \\u0394 = 0 the family degenerates; this point is missing from \\ud835\\udcdc_{1,1}.' :\n        'smooth elliptic curve \\u2014 well-defined isomorphism class.');\n  }\n  slider.addEventListener('input', render);\n  render();",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"fam-t\">$t$:</label>\n    <input id=\"fam-t\" type=\"range\" min=\"-2\" max=\"2\" step=\"0.01\" value=\"0\">\n    <span id=\"fam-tv\" class=\"pill\">t = 0</span>\n    <span id=\"fam-jv\" class=\"pill\">j = 0</span>\n    <span id=\"fam-disc\" class=\"pill\">Δ = ?</span>\n  </div>"
-              },
-              {
-                "kind": "svg",
-                "id": "fam-svg",
-                "viewBox": "0 0 640 260",
-                "width": 640,
-                "height": 260
-              },
-              {
-                "kind": "readout",
-                "id": "fam-out"
-              }
-            ]
+            "widgetId": "w-xp-proj",
+            "title": "The projective line modulo n",
+            "hint": "blue: all pairs that generate $1$; yellow: the pairs of one point",
+            "figure": "proj",
+            "controls": "<div class=\"row\"><label for=\"xp-q\">$n$</label><input id=\"xp-q\" type=\"range\" min=\"2\" max=\"13\" step=\"1\" value=\"5\" aria-label=\"The number n\"><span id=\"xp-q-v\" class=\"small\"></span></div><div class=\"row\" id=\"xp-j\" role=\"group\" aria-label=\"Go to the next point\"><button type=\"button\" data-v=\"j\">next point</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-family"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Imagine repeating this for every commutative ring $R$. The functor $\\mathcal{M}_{1,1}$ sends $R$ to <em>isomorphism classes</em> of elliptic curves over $R$. This looks good: sending a parameter family over $\\Spec R$ to its isomorphism class is clearly functorial in $R$. The shock is that $\\mathcal{M}_{1,1}$ is <strong>not representable</strong> as a scheme.</p>\n</section>\n\n"
+          "html": "<p>The point $(2:3)$ modulo $6$ is new. It lies neither in the affine line where $y$ is a unit, nor in the one where $x$ is a unit. But modulo $2$ it is $(0:1)$, and modulo $3$ it is $(1:0)$. The space $\\operatorname{Spec}\\mathbb Z/6$ has two points, and they go to different parts of $\\mathbb P^1$.</p>\n<p>In a general ring there may be no pair of coordinates at all. The right definition uses lines instead of coordinates.</p>\n<div class=\"ok\"><strong>Theorem.</strong> $\\mathbb P^n(R)$ is the set of submodules $L\\subseteq R^{n+1}$ such that $L$ has rank $1$ and is a direct summand: $R^{n+1}=L\\oplus M$ for some $M$.</div>\n<p>Such a module $L$ is <a href=\"./commutative-algebra.html#localize\">locally</a> free with one generator. If it has one generator on all of $\\operatorname{Spec}R$, this generator is $(x_0,\\dots,x_n)$, and we are back at coordinates. For $R=\\mathbb Z/n$ this is always the case.</p>\n<p><strong>Why is the functor representable?</strong> Let $U_i$ be the part of all $L$ that project isomorphically onto the $i$-th coordinate. Then $L$ has exactly one generator with $x_i=1$, and the other $n$ coordinates are free. So $U_i\\cong\\mathbb A^n$. The $U_i$ are open and cover the functor, and we can use the theorem of section 4.</p>\n<p>So $\\mathbb P^n$ solves a <a href=\"./moduli-spaces.html#what\">moduli problem</a>: it is the space of lines. With submodules of rank $r$ one gets the <strong>Grassmannian</strong>, the space of all $r$-dimensional subspaces.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "projective-functor",
+          "html": "<div class=\"quiz\" data-concept=\"projective-functor\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
     {
-      "id": "fail",
+      "id": "base-change",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"fail\">\n<h2>6. Why representability fails</h2>\n\n<p>The obstruction is automorphisms. A generic elliptic curve has only the automorphism $[-1]$ (order 2). But certain curves have extra automorphisms:</p>\n\n<ul>\n  <li>$y^2 = x^3 + x$ has $\\mathrm{Aut} \\cong \\mathbb{Z}/4$ (coming from $x \\mapsto -x$, $y \\mapsto \\pm i y$), over any field containing $i$.</li>\n  <li>$y^2 = x^3 + 1$ has $\\mathrm{Aut} \\cong \\mathbb{Z}/6$ (via $x \\mapsto \\zeta_3 x$), over any field containing $\\zeta_3$.</li>\n</ul>\n\n<p>Here is the precise form of the obstruction. Suppose $\\mathcal{M}_{1,1}$ were representable, say $\\mathcal{M}_{1,1} \\cong h_M$ for a scheme $M$. Then for any scheme $S$ and any family of elliptic curves $\\mathcal{E} \\to S$, there would be a unique classifying morphism $S \\to M$. In particular, given an isomorphism class of family $[\\mathcal{E}]$, the <em>family itself</em> would be reconstructible up to isomorphism from its classifying map.</p>\n\n<p>It isn't. You can glue two families along different isomorphisms of their fibers and get non-isomorphic total spaces with the same \"pointwise\" classifying data — a non-trivial <em>twist</em> by a $\\mathrm{Aut}$-valued cocycle.</p>\n\n"
+          "html": "<section id=\"base-change\">\n<h2>7. Pairs with the same image</h2>\n<p>Let $f:X\\to S$ and $g:S'\\to S$ be two maps. We look for a space whose points are the pairs with the same image. As a functor it is easy to write down:</p>\n<p style=\"text-align:center\">$\\displaystyle (X\\times_SS')(T)=\\{(x,s')\\in X(T)\\times S'(T):\\ f(x)=g(s')\\} .$</p>\n<p>This is <a href=\"./morphisms-fiber-products.html#fiber\">the fiber product</a>. It is also called the <strong>base change</strong> of $X$ along $g$. Take $X=S=\\mathbb A^1$ and $f(x)=x^2$. We choose $g$ and list the pairs over $\\mathbb F_p$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "probe-planes",
           "params": {
-            "widgetId": "w-twist",
-            "title": "W6 · the automorphism twist",
-            "hint": "two families over a 2-point base",
-            "svgId": "tw-svg",
-            "viewBox": "0 0 640 280",
-            "readoutId": "tw-out",
-            "bodyScript": "  const svg = $('#tw-svg'), out = $('#tw-out');\n  const btns = $$('#w-twist button[data-iso]');\n  let iso = 'id';\n  btns.forEach(b=>b.addEventListener('click', ()=>{\n    btns.forEach(x=>x.classList.remove('active')); b.classList.add('active');\n    iso = b.dataset.iso; render();\n  }));\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    // Base: two points p0, p1\n    svg.appendChild(SVG('line',{x1:60,y1:240,x2:580,y2:240,stroke:'var(--line)'}));\n    const basePts = [ [180, 240], [460, 240] ];\n    basePts.forEach((p,i)=>{\n      svg.appendChild(SVG('circle',{cx:p[0],cy:p[1],r:6,fill:'var(--blue)'}));\n      const t = SVG('text',{x:p[0], y:p[1]+22,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n      t.textContent = i===0 ? 'p\\u2080' : 'p\\u2081'; svg.appendChild(t);\n    });\n    const caption = SVG('text',{x:320, y:262, 'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n    caption.textContent = 'base S (two-point scheme, e.g. Spec k \\u2294 Spec k)';\n    svg.appendChild(caption);\n    // Two fibers above each base point\n    const fiberX = (x, label, color)=>{\n      svg.appendChild(SVG('line',{x1:x,y1:200,x2:x,y2:40,stroke:'var(--line)','stroke-dasharray':'2 4'}));\n      // draw a schematic elliptic curve oval\n      svg.appendChild(SVG('ellipse',{cx:x, cy:115, rx:32, ry:60, fill:'color-mix(in srgb, var(--blue) 10%, transparent)', stroke:color, 'stroke-width':1.5}));\n      const lab = SVG('text',{x, y:40, 'text-anchor':'middle','font-size':11, fill:color});\n      lab.textContent = label; svg.appendChild(lab);\n    };\n    // Family A: same E at both base points, glued by identity\n    // Family B: same E, glued by [-1]\n    fiberX(180, 'E', 'var(--yellow)');\n    fiberX(460, 'E', 'var(--yellow)');\n    // A small marked point on each fiber to show the gluing\n    // on p0: mark a point at \"north\"; on p1: mark based on iso\n    svg.appendChild(SVG('circle',{cx:180, cy:70, r:4, fill:'var(--pink)'}));\n    const p2y = (iso==='id') ? 70 : 160; // identity: north; [-1]: south (the image under hyperelliptic involution)\n    svg.appendChild(SVG('circle',{cx:460, cy:p2y, r:4, fill:'var(--pink)'}));\n    // Gluing arc\n    drawArrow(svg, [186, 70], [454, p2y], {color:'var(--cyan)', curve:-30, markerId:'tw-arr',\n      label: iso==='id' ? 'glue by id' : 'glue by [-1]', width:1.8});\n    const kind = SVG('text',{x:320, y:25, 'text-anchor':'middle','font-size':13, fill:'var(--yellow)'});\n    kind.textContent = iso==='id' ? 'trivial family: E \\u00d7 S' :\n      'twisted family: same fibers, different gluing';\n    svg.appendChild(kind);\n    out.textContent = iso==='id'\n      ? 'Family A = E \\u00d7 S: fibers E over both p\\u2080 and p\\u2081, identified canonically.\\n' +\n        'isomorphism class at each fiber: [E].'\n      : 'Family B: fibers E over both points, but the total space is glued via the nontrivial automorphism [-1].\\n' +\n        'It has the same pointwise isomorphism classes as A, but A \\u2262 B as families.\\n' +\n        'If \\ud835\\udcdc_{1,1} were representable, each family would have a unique classifying map S\\u2192M, \\n' +\n        'so A and B would give the same map \\u21d2 A \\u2245 B. Contradiction. Hence \\ud835\\udcdc_{1,1} is NOT representable.';\n  }\n  render();",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label>pick the isomorphism identifying fibers:</label>\n    <button class=\"active\" data-iso=\"id\">identity</button>\n    <button data-iso=\"neg\">[-1] (hyperelliptic involution)</button>\n  </div>"
-              },
-              {
-                "kind": "svg",
-                "id": "tw-svg",
-                "viewBox": "0 0 640 280",
-                "width": 640,
-                "height": 280
-              },
-              {
-                "kind": "readout",
-                "id": "tw-out"
-              }
-            ]
+            "widgetId": "w-xp-fibre",
+            "title": "Pairs over a field with p elements",
+            "hint": "the coordinate $z$ belongs to $S'$; if $S'$ is a point, there is only one row",
+            "figure": "fibre",
+            "controls": "<div class=\"row\" id=\"xp-a\" role=\"group\" aria-label=\"The prime number\"><span class=\"small\">$p$</span><button type=\"button\" data-v=\"5\">$5$</button><button type=\"button\" data-v=\"7\">$7$</button><button type=\"button\" data-v=\"11\">$11$</button></div><div class=\"row\" id=\"xp-b\" role=\"group\" aria-label=\"The map from S prime to S\"><span class=\"small\">$S^\\prime\\to S$</span><button type=\"button\" data-v=\"c\">a point</button><button type=\"button\" data-v=\"l\">$s=z$</button><button type=\"button\" data-v=\"q\">$s=z^2$</button></div><div class=\"row\"><label for=\"xp-c\">$s$</label><input id=\"xp-c\" type=\"range\" min=\"0\" max=\"10\" step=\"1\" value=\"3\" aria-label=\"The point s\"><span id=\"xp-c-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-twist"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<div class=\"bad\"><strong>The sheaf-of-sets argument also fails.</strong> One might hope to fix this by sheafifying the presheaf of isomorphism classes. But the isomorphism-class assignment is not a sheaf: for a cover $\\{U_i \\to S\\}$, specifying a compatible family of classes on each $U_i$ does <em>not</em> uniquely assemble to a class on $S$ — the gluing requires remembering the automorphisms you used to identify overlaps. Sheafification literally forgets this information, producing a functor that no longer captures the moduli problem.</div>\n\n<p>This is the content of the slogan \"moduli of objects with automorphisms is not a scheme.\" The presence of $\\mathrm{Aut} \\neq 1$ on some fibers is not a nuisance to be quotiented away; it is structural data that the functor-of-points-to-SETS <em>cannot</em> remember.</p>\n\n<p>Contrast with a rigidified problem: elliptic curves <em>with full level-$N$ structure</em> (a basis for the $N$-torsion) for $N \\ge 3$ has no automorphisms (over a base where $N$ is invertible), and the corresponding moduli functor <em>is</em> representable — by the modular curve $Y(N)$. The automorphism obstruction has been eliminated by adding structure.</p>\n</section>\n\n"
+          "html": "<p>For a point $S'\\to S$ the base change is the <strong>fibre</strong> over this point. For the map $s=z$ nothing happens: $S'\\cong S$, and we get $X$ back. For $s=z^2$ the equation $x^2=z^2$ gives two crossing lines, although $X$ is a smooth line.</p>\n<div class=\"ok\"><strong>Theorem.</strong> The fiber product of schemes exists. For affine schemes it is\n<p style=\"text-align:center\">$\\displaystyle \\operatorname{Spec}A\\times_{\\operatorname{Spec}C}\\operatorname{Spec}B=\\operatorname{Spec}(A\\otimes_CB) .$</p></div>\n<p><strong>Proof</strong> of the formula. A homomorphism $A\\otimes_CB\\to R$ is the same as two homomorphisms $A\\to R$ and $B\\to R$ that agree on $C$. These are exactly the pairs with the same image. $\\square$</p>\n<p>A second use: we change the numbers. A real equation is a scheme $X$ over $\\operatorname{Spec}\\mathbb R$. Its base change to $\\mathbb C$ is written $X_{\\mathbb C}$. It is given by the same equation. The equation $x^2+1=0$ has no point with values in $\\mathbb R$, but two with values in $\\mathbb C$.</p>\n<p>One can also go back. Let $Y$ be an affine scheme over $\\mathbb C$, of finite type. The functor $R\\mapsto Y(R\\otimes_{\\mathbb R}\\mathbb C)$ on algebras over $\\mathbb R$ is representable. It is called the <strong>Weil restriction</strong> of $Y$. For the units, $Y=\\mathbb G_m$, we write $x=a+bi$. This number is a unit exactly if $a^2+b^2$ is one. So the Weil restriction is given by $t(a^2+b^2)=1$, an equation with real coefficients.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "base-change-interpretation",
+          "html": "<div class=\"quiz\" data-concept=\"base-change-interpretation\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./morphisms-fiber-products.html#fiber\">Fiber products and base change</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./functor-of-points.html#twists\">Functor of points</a> · Twists of elliptic curves</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
+        }
+      ]
+    },
+    {
+      "id": "twists",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"twists\">\n<h2>8. Two curves that become equal</h2>\n<p>Now we ask for a space of all <a href=\"./elliptic-curves.html#intro\">elliptic curves</a>. The functor $F$ sends a ring $R$ to the set of elliptic curves over $R$, up to isomorphism. Is it representable?</p>\n<p>Let $p\\ge5$ be a prime number, and let $d$ be a number in $\\mathbb F_p$ that is not a square. We compare</p>\n<p style=\"text-align:center\">$\\displaystyle E:\\ y^2=x^3+ax+b,\\qquad E':\\ d\\,y^2=x^3+ax+b .$</p>\n<p>We need $4a^3+27b^2\\ne0$, otherwise the curve is singular. The curve $E'$ is called a <strong>twist</strong> of $E$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "probe-planes",
+          "params": {
+            "widgetId": "w-xp-twist",
+            "title": "A curve and its twist",
+            "hint": "blue: points of $E$, yellow: points of $E'$ in the plane over $\\mathbb F_p$",
+            "figure": "twist",
+            "controls": "<div class=\"row\" id=\"xp-i\" role=\"group\" aria-label=\"The prime number\"><span class=\"small\">$p$</span><button type=\"button\" data-v=\"5\">$5$</button><button type=\"button\" data-v=\"7\">$7$</button><button type=\"button\" data-v=\"11\">$11$</button></div><div class=\"row\"><label for=\"xp-f\">$a$</label><input id=\"xp-f\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"1\" aria-label=\"The number a\"><span id=\"xp-f-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"xp-h\">$b$</label><input id=\"xp-h\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"1\" aria-label=\"The number b\"><span id=\"xp-h-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>So $E$ and $E'$ are often not isomorphic over $\\mathbb F_p$, because they have different numbers of points. But let $K$ be a field that contains $\\mathbb F_p$ and a square root $w$ of $d$. Over $K$ the rule $(x,y)\\mapsto(x,wy)$ is an isomorphism $E'\\to E$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> The functor $F$ is not representable.</div>\n<p><strong>Proof.</strong> Suppose $F=h_M$. The map $\\mathbb F_p\\to K$ is injective, so $\\operatorname{Spec}K\\to\\operatorname{Spec}\\mathbb F_p$ has the following property: two different points in $M(\\mathbb F_p)$ stay different in $M(K)$. For a point is a point of the space $M$ together with a homomorphism from its <a href=\"./schemes.html#residue-field\">residue field</a> to $\\mathbb F_p$. We can recover both from the point in $M(K)$. But for $p=7$, $a=1$ and $b=1$ we have $N\\ne N'$, so $E$ and $E'$ are different in $F(\\mathbb F_7)$, and they are equal in $F(K)$. $\\square$</p>\n<p>What is behind this? The curve $E$ has the automorphism $(x,y)\\mapsto(x,-y)$. It is the reason that $w$ and $-w$ are equally good, and that the isomorphism over $K$ does not exist over $\\mathbb F_p$. The number $j$ is the same for $E$ and $E'$. The line of all $j$ is only <a href=\"./moduli-spaces.html#finecoarse\">a coarse moduli space</a>. It knows the curves over an algebraically closed field, but not the families.</p>\n<p>One way out is to choose more data. A point of order $N\\ge4$ on $E$ is not fixed by any automorphism except the identity. If $N$ is invertible, the elliptic curves with such a point do have a space, <a href=\"./moduli-spaces.html#level\">a modular curve</a>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "twists-moduli",
+          "html": "<div class=\"quiz\" data-concept=\"twists-moduli\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./functor-of-points.html#stacks\">Functor of points</a> · From functors to stacks</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -356,28 +452,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"stacks\">\n<h2>7. Preview: the fix is to target groupoids</h2>\n\n<p>The moral: if your objects have automorphisms, sets are the wrong target. The answer is to replace</p>\n\n$$\\mathrm{CRing} \\to \\mathsf{Set}$$\n\n<p>by</p>\n\n$$\\mathrm{CRing} \\to \\mathsf{Grpd},$$\n\n<p>sending $R$ to the <em>groupoid</em> of elliptic curves over $R$ with their isomorphisms. A lax-functorial, sheafy version of this is an <strong>algebraic stack</strong>. The scheme / functor-of-points story is the special case where every object has trivial automorphism groupoid.</p>\n\n<div class=\"note\">\n<strong>Sketch.</strong> An algebraic stack is a category fibered in groupoids $\\mathcal{X} \\to \\mathsf{Sch}$ satisfying a descent condition plus a representability / smoothness condition on the diagonal. Morphisms $S \\to \\mathcal{X}$ are not \"elements of a set\" but <em>objects</em> of the groupoid fiber $\\mathcal{X}(S)$, and two such morphisms are equal when they are isomorphic. The isomorphisms <em>are</em> now encoded, so the sheaf condition returns.\n</div>\n\n<p>The twist widget above is the key picture: the \"twisted family\" and the \"product family\" had the same classes at each point, but they are distinct objects of the groupoid fiber, because gluing by $[-1]$ is a different 2-arrow from gluing by $\\mathrm{id}$. Upgrading the target category captures exactly that information.</p>\n\n<p>The functor-of-points perspective is then the base camp from which stacks become a modest and natural extension — not a new abstraction, but the same game played in a 2-category.</p>\n\n"
+          "html": "<section id=\"stacks\">\n<h2>9. Keep the isomorphisms</h2>\n<p>The second way out is to change the kind of answer. In section 8 we threw away the isomorphisms and kept only a set. A simple picture shows what is lost. Let $S$ be a circle. A family of sets with $n$ points over $S$ is a covering of the circle. Over a small arc it is always trivial, that is, $n$ copies of the arc. But when we close the circle, we may glue with a permutation. We take the shift by $k$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "functor-of-points-groupoid-target",
+          "slug": "probe-planes",
           "params": {
-            "widgetId": "w-grpdtarget",
-            "title": "If objects have automorphisms, Set is the wrong target — use Grpd",
-            "hint": "toggle the target: Set forgets automorphisms (not a sheaf); Grpd is a stack"
+            "widgetId": "w-xp-circle",
+            "title": "A family over a circle",
+            "hint": "$n$ points over each place of the circle $S$; one color for each connected piece",
+            "figure": "circle",
+            "controls": "<div class=\"row\"><label for=\"xp-u\">$n$</label><input id=\"xp-u\" type=\"range\" min=\"1\" max=\"6\" step=\"1\" value=\"4\" aria-label=\"The number n of points\"><span id=\"xp-u-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"xp-w\">$k$</label><input id=\"xp-w\" type=\"range\" min=\"0\" max=\"5\" step=\"1\" value=\"1\" aria-label=\"The shift k\"><span id=\"xp-w-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-grpdtarget"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>Suppose a space $M$ represented the sets with $n$ points. All fibres are isomorphic, so $M$ would have one point, and there would be only one family: the trivial one. But there are others. So an object with automorphisms always makes trouble, if we can glue with them.</p>\n<p>The answer is to keep all isomorphisms. A <strong>groupoid</strong> is a category in which each arrow has an inverse. Instead of a set $F(T)$ we take the groupoid $\\mathcal F(T)$: its objects are the families over $T$, and its arrows are the isomorphisms. The gluing condition of a sheaf becomes this:</p>\n<ul>\n  <li>Isomorphisms of families over $T$ can be given on a covering, if they agree on the intersections $U_i\\cap U_j$.</li>\n  <li>Families on the $U_i$ can be glued with isomorphisms $\\varphi_{ij}$ over $U_i\\cap U_j$, if $\\varphi_{jk}\\varphi_{ij}=\\varphi_{ik}$ on all $U_i\\cap U_j\\cap U_k$.</li>\n</ul>\n<div class=\"ok\"><strong>Definition.</strong> A <strong>stack</strong> is a rule that sends each $T$ to a groupoid $\\mathcal F(T)$, is compatible with maps $T'\\to T$, and satisfies these two gluing conditions.</div>\n<p>For algebraic geometry one uses finer coverings than open sets, for example <a href=\"./grothendieck-topologies-sites.html#examples-of-sites\">étale coverings</a>. In section 8 the map $\\operatorname{Spec}K\\to\\operatorname{Spec}\\mathbb F_p$ is such a covering, and the twist $E'$ arises by gluing $E$ with $(x,y)\\mapsto(x,-y)$.</p>\n<p>A scheme is a special stack, in which the only arrows are identities. The elliptic curves form a stack $\\mathcal M_{1,1}$, and it is almost as good as a space: there is an étale map from a scheme onto it. Such <a href=\"./stacks.html#artin\">algebraic stacks</a> have a dimension, a tangent space and a geometry of their own.</p>\n<p>So we end where we began. A space is what its probes see. If the probes see sets, we may find a scheme. If they see objects with symmetries, we should not forget the symmetries.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -394,101 +496,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n\n</section>\n\n"
-        }
-      ]
-    },
-    {
-      "id": "yoneda-embedding",
-      "blocks": [
-        {
-          "type": "raw",
-          "html": "<section id=\"yoneda-embedding\">\n<h2>8. The Yoneda embedding for schemes</h2>\n\n<p>The functor-of-points reframe of §1 is justified by a single theorem: the assignment</p>\n\n$$h_{(-)}: \\mathsf{Sch} \\to \\mathrm{Fun}(\\mathsf{Sch}^{\\mathrm{op}}, \\mathsf{Set}), \\qquad X \\longmapsto h_X = \\Hom_{\\mathsf{Sch}}(-, X)$$\n\n<p>is <strong>fully faithful</strong>. This is the Yoneda lemma in its representable form: for any presheaf $F$ on $\\mathsf{Sch}$, $\\mathrm{Nat}(h_X, F) \\cong F(X)$ naturally in $X$, with the isomorphism sending a natural transformation $\\eta$ to $\\eta_X(\\mathrm{id}_X) \\in F(X)$. Taking $F = h_Y$ yields $\\mathrm{Nat}(h_X, h_Y) \\cong \\Hom_{\\mathsf{Sch}}(X,Y)$, so a natural transformation between representable functors is the same data as a scheme morphism — no more, no less.</p>\n\n<p>Two consequences make this workhorse. First, to define a morphism $X \\to Y$ you may equivalently give a rule that to each test ring $R$ assigns a function $X(R) \\to Y(R)$ natural in $R$; second, to define a scheme at all it is sometimes cleaner to write down the functor $R \\mapsto X(R)$ directly and then <em>prove</em> representability by exhibiting a representing scheme. The identity $\\mathrm{id}_X \\in h_X(X)$ is the universal element: every $R$-point $x \\in X(R)$ is the pushforward of $\\mathrm{id}_X$ along the classifying map $\\Spec\\,R \\to X$, and every natural transformation out of $h_X$ is determined by its value there.</p>\n\n<div class=\"note\">\n<strong>Why \"embedding\".</strong> Full faithfulness means $\\mathsf{Sch}$ sits inside presheaves on rings as a reflective subcategory. Presheaves that land in that subcategory are exactly the representable ones — equivalently, those satisfying Zariski (or fppf, fpqc, …) descent plus a local representability condition. Objects that satisfy descent but are not representable are precisely the <em>algebraic spaces</em> and <em>stacks</em> from §7: the embedding picture tells you where the generalization lives.\n</div>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "functor-of-points-yoneda",
-          "params": {
-            "widgetId": "w-yoneda",
-            "title": "A scheme is its functor of points: R ↦ X(R) determines X",
-            "hint": "pick a scheme; its R-points over every ring determine it (Yoneda)"
-          }
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-yoneda"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./category-theory.html#univ\">Universal properties and representability</a></li>\n    <li><a href=\"./category-theory.html#yoneda-deep\">The Yoneda lemma</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "quiz",
-          "concept": "yoneda-embedding-ag",
-          "html": "<div class=\"quiz\" data-concept=\"yoneda-embedding-ag\"></div>"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n</section>\n\n"
-        }
-      ]
-    },
-    {
-      "id": "base-change",
-      "blocks": [
-        {
-          "type": "raw",
-          "html": "<section id=\"base-change\">\n<h2>9. Base change as pullback of functors</h2>\n\n<p>Representable functors preserve limits, so fiber products of schemes are computed pointwise on their functors of points:</p>\n\n$$(X \\times_S Y)(T) \\;=\\; X(T) \\times_{S(T)} Y(T).$$\n\n<p>Nothing about this equality is subtle — both sides are sets and it is an identity of sets, natural in the test scheme $T$. But the consequences for <strong>base change</strong> are immediate. Given $X \\to S$ and a morphism $S' \\to S$, the base-changed scheme $X_{S'} = X \\times_S S'$ has functor of points $X_{S'}(T) = X(T) \\times_{S(T)} S'(T)$; for affine $T = \\Spec\\,R$ and $S = \\Spec\\,k$ this simplifies to $X_k(R) = X(R)$ where $R$ is regarded with its given $k$-algebra structure. Extending scalars is literally restricting the functor to a slice category.</p>\n\n<p>Three practical payoffs. (i) <em>Computing fibers.</em> The fiber $X_s$ of $X \\to S$ over a point $s: \\Spec\\,\\kappa(s) \\to S$ has $X_s(R) = \\{x \\in X(R) : x \\text{ maps to } s\\}$ — exactly solving the original equations over the residue field. (ii) <em>Weil restriction.</em> If $L/k$ is a finite extension and $X$ is an $L$-scheme, the Weil restriction $\\mathrm{Res}_{L/k} X$ represents the functor $R \\mapsto X(R \\otimes_k L)$; the functor of points makes this <em>definition</em>, not a theorem. (iii) <em>Twists and descent.</em> Base-change agreement between two schemes over $L$ that become isomorphic over $\\bar k$ is exactly equality of their functors restricted to $\\bar k$-algebras, with Galois descent controlling when the common functor descends to a $k$-scheme.</p>\n\n<div class=\"note\">\n<strong>Worked fiber.</strong> Let $X = \\Spec\\,\\mathbb{Z}[x]/(x^2 - p)$ with the obvious map to $\\Spec\\,\\mathbb{Z}$. For a prime $\\ell \\ne p$ with $p$ a square mod $\\ell$, the fiber $X_{\\mathbb{F}_\\ell}$ has $X_{\\mathbb{F}_\\ell}(\\mathbb{F}_\\ell) = \\{\\pm\\sqrt{p}\\} \\subset \\mathbb{F}_\\ell$, two points; for $\\ell = p$ it has the single fat point $\\Spec\\,\\mathbb{F}_p[x]/(x^2)$. The functor of points reads these off without setting up any sheaves.\n</div>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "functor-of-points-base-change",
-          "params": {
-            "widgetId": "w-basechange",
-            "title": "Base change pointwise: the fiber X_a is { x : x² = a }",
-            "hint": "pick a base field and a value a; the fiber is computed pointwise on functors"
-          }
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-basechange"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./morphisms-fiber-products.html#fiber\">Fiber products and base change</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "quiz",
-          "concept": "base-change-interpretation",
-          "html": "<div class=\"quiz\" data-concept=\"base-change-interpretation\"></div>"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n<div class=\"row\" style=\"justify-content:space-between;margin-top:2rem;border-top:1px solid var(--line);padding-top:1rem\">\n  <div><a href=\"./elliptic-curves.html\" style=\"color:var(--mute)\">← elliptic curves</a></div>\n  <div><a href=\"./schemes.html\" style=\"color:var(--mute)\">schemes</a></div>\n  <div><a href=\"./morphisms-fiber-products.html\" style=\"color:var(--mute)\">morphisms &amp; fiber products</a></div>\n  <div><a href=\"./category-theory.html\" style=\"color:var(--mute)\">category theory &amp; Yoneda →</a></div>\n</div>\n\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     }
