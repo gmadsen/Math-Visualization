@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { boxesOverlap } from '../js/figures/layout.mjs';
-import { GOALS, SLIDERS, SLOPES, WIDE, cycles, describe, digits, growth, letter, moved, next, nudged, oneToOne, onto, opening, path, readoutTeX, rows, scene, set, sizeOf, words } from '../js/figures/shift-charts-scene.mjs';
+import { GOALS, SLIDERS, SLOPES, WIDE, cycles, describe, digits, growth, letter, moved, next, nudged, oneToOne, onto, opening, path, readoutTeX, rows, scene, set, sizeOf, wordList, words } from '../js/figures/shift-charts-scene.mjs';
 
 const MODES = ['graph', 'word', 'code', 'rule'];
 /** All states of a mode. */
@@ -27,6 +27,20 @@ test('graph: closed walks counted one by one, and the growth of all walks', () =
 
 test('words: n + 1 for an irrational slope, the denominator at most for a rational one', () => {
   for (const s of states('word')) { const { q, v } = SLOPES[s.s]; assert.equal(words(s), q ? Math.min(q, s.n + 1) : s.n + 1); if (q) { assert.ok(Math.abs(v * q - Math.round(v * q)) < 1e-9); for (let k = 0; k < 40; k++) assert.equal(letter(v, k), letter(v, k + q)); } }
+});
+
+test('words: the picture lists each word once and frames the first one, as long as the slider says', () => {
+  const drawn = (sc, id) => (sc.strokes.find((x) => x.id === id)?.d.match(/Z/g) || []).length;
+  for (const s of states('word')) {
+    const list = wordList(s), long = Array.from({ length: 400 }, (_, k) => letter(SLOPES[s.s].v, k)).join('');
+    assert.equal(new Set(list).size, list.length); assert.ok(list.every((w) => w.length === s.n && long.includes(w)) && long.startsWith(list[0]));
+    const sc = scene('word', s, ...sizeOf('word')); assert.equal(drawn(sc, 'ones') + drawn(sc, 'zeros'), 16 + s.n * list.length); assert.equal(drawn(sc, 'word'), 2);
+    if (s.n < 9) assert.notEqual(sc.strokes.find((x) => x.id === 'word').d, scene('word', { ...s, n: s.n + 1 }, ...sizeOf('word')).strokes.find((x) => x.id === 'word').d);
+  }
+});
+
+test('words: one step across is as long as one step up, in every frame, so a slope looks as steep as it is', () => {
+  for (const [w, h] of [sizeOf('word'), [640, 360], [320, 256]]) { const { kx, ky } = scene('word', opening('word'), w, h).charts[0]; assert.ok(Math.abs(kx - ky) < 1e-9, `${kx} ${ky} at ${w}`); }
 });
 
 test('digits: they give the number back, and the period fits the denominator', () => {

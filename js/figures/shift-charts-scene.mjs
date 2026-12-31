@@ -41,8 +41,10 @@ const START = 0.1;
 export const height = (/** @type {number} */ v, /** @type {number} */ k) => Math.floor(k * v + START);
 /** Letter k of the word of a slope: 1 if the staircase under the line goes up after step k. @param {number} v @param {number} k */
 export const letter = (v, k) => height(v, k + 1) - height(v, k);
+/** The different words of length n in the sequence, in the order in which they first occur. @param {State} s @returns {string[]} */
+export function wordList({ s, n }) { const all = new Set(), w = Array.from({ length: 300 + n }, (_, k) => letter(SLOPES[s].v, k)).join(''); for (let i = 0; i < 300; i++) all.add(w.slice(i, i + n)); return [...all]; }
 /** The number of different words of length n in the sequence. @param {State} s */
-export function words({ s, n }) { const all = new Set(), w = Array.from({ length: 300 + n }, (_, k) => letter(SLOPES[s].v, k)).join(''); for (let i = 0; i < 300; i++) all.add(w.slice(i, i + n)); return all.size; }
+export const words = (s) => wordList(s).length;
 
 /** The orbit of k/m under doubling, as numerators: how many steps come before the cycle, and how long the cycle is. @param {State} s */
 export function path({ k, m }) { const seen = /** @type {number[]} */ ([]); let x = k; while (!seen.includes(x)) { seen.push(x); x = (2 * x) % m; } const at = seen.indexOf(x); return { orbit: seen, before: at, period: seen.length - at }; }
@@ -75,7 +77,7 @@ export function rows(r) { const out = [FIRST]; while (out.length < DEEP) { const
 /** @type {Record<Mode, import('./chart-scene.mjs').ChartSpec[]>} */
 export const CHARTS = {
   graph: [{ x: [-3, 3], y: [-3, 3], square: true, title: '' }],
-  word: [{ x: [0, 16], y: [-2, 14], square: true, title: '' }],
+  word: [{ x: [-0.3, 27], y: [-2, 14.2], even: true, left: 12, title: '' }],
   code: [{ x: [0, 1], y: [0, 1], square: true, title: '', every: { x: 0.5, y: 0.5 } }],
   rule: [{ x: [0, WIDE], y: [0, DEEP], square: true, title: '' }],
 };
@@ -203,7 +205,7 @@ export const GOALS = {
 // The picture.
 // ---------------------------------------------------------------------------
 
-const TITLES = { graph: 'a graph with two vertices', word: 'the staircase under the line', code: 'the map and the way of x', rule: 'the first row and what follows' };
+const TITLES = { graph: 'a graph with two vertices', word: 'the staircase, and each word once', code: 'the map and the way of x', rule: 'the first row and what follows' };
 const range = (/** @type {number} */ n) => Array.from({ length: n + 1 }, (_, i) => i / n);
 /**
  * The figure in a w×h px frame, in the form js/figures/panels.mjs draws.
@@ -239,7 +241,12 @@ export function scene(mode, s, w, h, { measure } = {}) {
     curve('line', 0, [[0, START], [L, L * v + START]], 'stroke:var(--yellow);stroke-width:2.5');
     const steps = /** @type {V[]} */ ([[0, 0]]); for (let k = 0; k < L; k++) { steps.push([k + 1, height(v, k)]); if (letter(v, k)) steps.push([k + 1, height(v, k + 1)]); }
     curve('stairs', 0, steps, 'stroke:var(--green);stroke-width:3;stroke-linejoin:round');
-    for (const [one, id, color] of /** @type {const} */ ([[1, 'ones', 'pink'], [0, 'zeros', 'blue']])) loops(id, Array.from({ length: L }, (_, k) => k).filter((k) => letter(v, k) === one).map((k) => [[k + 0.08, -1.7], [k + 0.92, -1.7], [k + 0.92, -0.7], [k + 0.08, -0.7]]), `stroke:none;fill:var(--${color})`);
+    // The letters under the staircase, and to the right the different words of length n, one in a row. The first word is framed in both places.
+    const box = (/** @type {number} */ x, /** @type {number} */ y, /** @type {number} */ wide, /** @type {number} */ e) => /** @type {V[]} */ ([[x + e, y + e], [x + wide - e, y + e], [x + wide - e, y + 1 - e], [x + e, y + 1 - e]]);
+    const list = wordList(s), X = 17.6, row = (/** @type {number} */ i) => 12.8 - 1.45 * i;
+    const cells = [...Array.from({ length: L }, (_, k) => ({ one: letter(v, k), at: box(k, -1.7, 1, 0.08) })), ...list.flatMap((w, i) => [...w].map((c, k) => ({ one: +c, at: box(X + k, row(i), 1, 0.08) })))];
+    for (const [one, id, color] of /** @type {const} */ ([[1, 'ones', 'pink'], [0, 'zeros', 'blue']])) loops(id, cells.filter((c) => c.one === one).map((c) => c.at), `stroke:none;fill:var(--${color})`);
+    loops('word', [box(0, -1.7, s.n, -0.1), box(X, row(0), s.n, -0.1)], 'stroke:var(--ink);stroke-width:2;fill:none');
   } else if (mode === 'code') {
     curve('same', 0, [[0, 0], [1, 1]], `stroke:var(--mute);stroke-width:1.5${DASH}`); curve('up0', 0, [[0, 0], [0.5, 1]], 'stroke:var(--blue);stroke-width:3'); curve('up1', 0, [[0.5, 0], [1, 1]], 'stroke:var(--pink);stroke-width:3');
     const { orbit } = path(s), way = /** @type {V[]} */ ([[s.k / s.m, 0]]); for (const k of orbit) { const x = k / s.m, y = ((2 * k) % s.m) / s.m; way.push([x, y], [y, y]); }

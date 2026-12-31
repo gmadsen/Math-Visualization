@@ -17,7 +17,7 @@ import { GOALS, MARKS, SLIDERS, describe, moved, nudged, opening, pointAt, reado
 
 const DESCRIPTIONS = {
   graph: 'A graph with the two vertices 1 and 2, and the arrows that you chose.',
-  word: 'A line with a staircase below it on a grid. Under it, a row of cells: pink where the staircase goes up, blue where it does not.',
+  word: 'A line with a staircase below it on a grid. Under it, a row of cells: pink where the staircase goes up, blue where it does not. Beside it, the different words of the chosen length, one in a row; the first is framed, also under the staircase.',
   code: 'The graph of the map that doubles x, with the diagonal, and the way of the point x between them.',
   rule: 'Rows of cells. The yellow row at the top is given, and each blue row below comes from the row above it.',
 };
