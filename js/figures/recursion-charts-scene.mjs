@@ -61,7 +61,8 @@ export function level({ a, s }) {
 export const VALUES = [[-1, '−1', '-1'], [0, '0', '0'], [1, '1', '1'], [Math.SQRT2, '√2', '\\sqrt2'], [2, '2', '2']];
 export const TOP = 6, NEAR = 0.1;
 /** The points (m + n√2, m + n·value) with −1 ≤ x ≤ 1. @param {State} s @returns {V[]} */
-export function graph({ v, n: most }) { /** @type {V[]} */ const out = []; for (let m = -most; m <= most; m++) for (let n = -most; n <= most; n++) { const x = m + n * Math.SQRT2; if (Math.abs(x) <= 1) out.push([x, m + n * VALUES[v][0]]); } return out; }
+export function graph({ v, n: most }) {
+  /** @type {V[]} */ const out = []; for (let m = -most; m <= most; m++) for (let n = -most; n <= most; n++) { const x = m + n * Math.SQRT2; if (Math.abs(x) <= 1) out.push([x, m + n * VALUES[v][0]]); } return out; }
 /** The largest value on the short interval around 0. @param {State} s */
 export const peak = (s) => Math.max(...graph(s).filter(([x]) => Math.abs(x) < NEAR).map(([, y]) => Math.abs(y)));
 
@@ -125,7 +126,7 @@ export const GOALS = {
     },
     {
       goal: 'Make a sequence that tends to $0$ and changes its sign again and again.',
-      check: (s) => { const a = terms(s, 200), late = a.slice(20, 60); if (size(s) >= 1 - 1e-9) return 'it does not tend to $0$.'; return late.some((v, i) => i && v * late[i - 1] < 0) || 'its later terms do not change their sign.'; },
+      check: (s) => { const a = terms(s, 200), late = a.slice(20, 60).filter((v) => v !== 0); if (size(s) >= 1 - 1e-9) return 'it does not tend to $0$.'; return late.some((v, i) => i && v * late[i - 1] < 0) || 'its later terms do not change their sign.'; },
       why: 'Both roots lie inside the circle, so the powers become small. The root with the largest modulus is not positive, and so the sign changes.',
       hint: 'Put both roots inside the circle, away from the positive axis.',
     },

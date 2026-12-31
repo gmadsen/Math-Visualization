@@ -6,39 +6,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Which axiom of ZFC blocks Russell's paradoxical collection $R = \\{x : x \\notin x\\}$ from being a set?",
+          "q": "Which axiom replaces the forbidden “set of all $x$ with a property”?",
           "choices": [
+            "Pairing",
+            "Separation",
             "Extensionality",
-            "Separation (restricted comprehension)",
-            "Power set",
             "Choice"
           ],
           "answer": 1,
-          "explain": "Naive comprehension $\\{x : \\varphi(x)\\}$ is replaced by Separation: $\\{x \\in A : \\varphi(x)\\}$ for an already-given set $A$. Without an ambient set, Russell's $R$ never gets formed; Regularity additionally rules out $x \\in x$."
+          "explain": "It forms the set of all elements with this property <em>of a given set</em>."
+        },
+        {
+          "type": "numeric",
+          "q": "How many elements has $\\mathcal P(\\{\\emptyset,\\{\\emptyset\\}\\})$?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "A set with two elements has $2^2=4$ subsets."
         },
         {
           "type": "mcq",
-          "q": "Which ZFC axiom asserts the existence of an infinite set?",
+          "q": "$x=\\{\\{\\emptyset\\},\\{\\{\\emptyset\\}\\}\\}$. What is $\\bigcup x$?",
           "choices": [
-            "Pairing",
-            "Union",
-            "Infinity",
-            "Replacement"
+            "$\\emptyset$",
+            "$x$",
+            "$\\{\\emptyset,\\{\\emptyset\\}\\}$",
+            "$\\{\\{\\{\\emptyset\\}\\}\\}$"
           ],
           "answer": 2,
-          "explain": "Infinity posits a set $I$ with $\\emptyset \\in I$ and $x \\in I \\Rightarrow x \\cup \\{x\\} \\in I$. The intersection of all such $I$ is $\\omega$, the set of finite von Neumann ordinals."
+          "explain": "The elements of the elements of $x$ are $\\emptyset$, from the first one, and $\\{\\emptyset\\}$, from the second one."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Suppose that there were a set $x$ with $x\\in x$. Which set would contradict the axiom of regularity?",
+          "choices": [
+            "$\\mathcal P(\\emptyset)$",
+            "$\\emptyset$",
+            "$\\{x\\}$",
+            "$\\bigcup\\emptyset$"
+          ],
+          "answer": 2,
+          "explain": "The only element of $\\{x\\}$ is $x$. It has the element $x$ in common with $\\{x\\}$. So $\\{x\\}$ would have no element of the kind that the axiom asks for.",
+          "hint": "Look for a set with only one element."
         },
         {
           "type": "mcq",
-          "q": "Replacement strictly extends Separation. Which of the following requires Replacement (not just Separation)?",
+          "q": "Why is the collection of all sets with exactly one element not a set?",
           "choices": [
-            "Forming $\\{n \\in \\omega : n \\text{ is even}\\}$",
-            "Forming $\\{V_n : n \\in \\omega\\}$ where $V_0=\\emptyset, V_{n+1}=\\mathcal P(V_n)$, and then taking $V_\\omega = \\bigcup V_n$",
-            "Forming $A \\cap B$ from given sets $A,B$",
-            "Forming $\\mathcal{P}(A)$ from a given set $A$"
+            "Because its union would be a set that contains all sets",
+            "Because separation forbids it",
+            "Because it is empty",
+            "Because it is infinite"
           ],
-          "answer": 1,
-          "explain": "Separation only filters elements out of an already-given set. Iterating $\\mathcal P$ along $\\omega$ produces the function $n \\mapsto V_n$; collecting its image into a set is exactly Replacement. Power Set then closes us off; Union assembles $V_\\omega$."
+          "answer": 0,
+          "explain": "Every set $x$ is an element of $\\{x\\}$. So the union of all these sets would contain every set, and such a set does not exist.",
+          "hint": "What is the union of all sets $\\{x\\}$?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which axiom do we need to see that $\\{\\mathbb N,\\ \\mathcal P(\\mathbb N),\\ \\mathcal P(\\mathcal P(\\mathbb N)),\\dots\\}$ is a set?",
+          "choices": [
+            "Separation",
+            "Pairing",
+            "Power set",
+            "Replacement"
+          ],
+          "answer": 3,
+          "explain": "Separation could only cut it out of a larger set that we already have. Replacement collects the values of a rule on the set $\\mathbb N$, here the rule that applies $\\mathcal P$ to $\\mathbb N$ exactly $n$ times.",
+          "hint": "The set is made of the values of a rule."
         }
       ]
     },
@@ -46,35 +82,71 @@
       "title": "Von Neumann ordinals",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Under the von Neumann encoding, which set is the ordinal $3$?",
-          "choices": [
-            "$\\{3\\}$",
-            "$\\{\\{\\{\\emptyset\\}\\}\\}$",
-            "$\\{\\emptyset, \\{\\emptyset\\}, \\{\\emptyset, \\{\\emptyset\\}\\}\\}$",
-            "$\\{1,2,3\\}$"
-          ],
-          "answer": 2,
-          "explain": "$0=\\emptyset$, $1=\\{0\\}=\\{\\emptyset\\}$, $2=\\{0,1\\}=\\{\\emptyset,\\{\\emptyset\\}\\}$, $3=\\{0,1,2\\}=\\{\\emptyset,\\{\\emptyset\\},\\{\\emptyset,\\{\\emptyset\\}\\}\\}$. Each ordinal is the set of all smaller ordinals."
+          "type": "numeric",
+          "q": "How many elements has the ordinal $5$?",
+          "answer": 5,
+          "tol": 0.000001,
+          "explain": "$5=\\{0,1,2,3,4\\}$."
         },
         {
           "type": "mcq",
-          "q": "Which statement is true of every ordinal $\\alpha$?",
+          "q": "Which of these sets is an ordinal?",
           "choices": [
-            "$\\alpha \\in \\alpha$",
-            "$\\alpha$ is transitive and well-ordered by $\\in$",
-            "$\\alpha$ has a maximum element",
-            "$\\alpha$ is finite"
+            "$\\{1,2\\}$",
+            "$\\{0,1\\}$",
+            "$\\{0,2\\}$",
+            "$\\{\\{1\\}\\}$"
           ],
           "answer": 1,
-          "explain": "An ordinal is by definition a transitive set well-ordered by $\\in$. Regularity rules out $\\alpha\\in\\alpha$. Successor ordinals have a maximum; limit ordinals (like $\\omega$) do not."
+          "explain": "$\\{0,1\\}=2$. In the other sets there is an element whose elements are missing, for example $0\\in1$ but $0\\notin\\{1,2\\}$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which ordinal is a limit?",
+          "choices": [
+            "$0$",
+            "$\\omega$",
+            "$\\omega+1$",
+            "$17$"
+          ],
+          "answer": 1,
+          "explain": "$\\omega$ has no largest element. $\\omega+1$ has the largest element $\\omega$, and $17$ has the largest element $16$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why is there no infinite sequence $\\alpha_0\\gt\\alpha_1\\gt\\alpha_2\\gt\\dots$ of ordinals?",
+          "choices": [
+            "Because ordinals below $\\omega$ are finite",
+            "Because every ordinal is a successor",
+            "Because the set of its members would have no smallest element",
+            "There is one, for example below $\\omega$."
+          ],
+          "answer": 2,
+          "explain": "Every nonempty set of ordinals has a smallest element. From $\\omega$ we can go down as many steps as we like, but we must say the first step, and then only finitely many remain.",
+          "hint": "Which property does every nonempty set of ordinals have?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why are the ordinals together not a set?",
+          "choices": [
+            "Because there are infinitely many of them",
+            "Because of the axiom of infinity",
+            "Because ordinals are not sets",
+            "Because this set would be an ordinal and so an element of itself"
+          ],
+          "answer": 3,
+          "explain": "It would be transitive and well-ordered by $\\in$. But then it would be an element $\\alpha$ of itself with $\\alpha\\in\\alpha$, and this is impossible for ordinals.",
+          "hint": "Would the set of all ordinals be an ordinal?"
         },
         {
           "type": "numeric",
-          "q": "Among the ordinals $\\omega,\\;\\omega+1,\\;\\omega\\cdot 2,\\;\\omega^2$, how many are limit ordinals? (Recall: a limit ordinal is nonzero and not a successor.)",
-          "answer": 3,
-          "tol": 0,
-          "explain": "$\\omega$, $\\omega\\cdot 2 = \\omega+\\omega$, and $\\omega^2$ are all limits — none has an immediate predecessor. Only $\\omega+1$ is a successor (its predecessor is $\\omega$). So the count is $3$."
+          "q": "How many elements has $V_4$?",
+          "answer": 16,
+          "tol": 0.000001,
+          "explain": "$V_0=\\emptyset$, and then the numbers of elements are $1$, $2$, $4$ and $2^4=16$.",
+          "hint": "$V_{\\alpha+1}=\\mathcal P(V_\\alpha)$, and we begin with $V_0=\\emptyset$."
         }
       ]
     },
@@ -83,34 +155,80 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Which equality holds in ordinal arithmetic?",
+          "q": "What is $5+\\omega$?",
           "choices": [
-            "$1 + \\omega = \\omega + 1$",
-            "$1 + \\omega = \\omega$",
-            "$\\omega \\cdot 2 = 2 \\cdot \\omega$",
-            "$\\omega^2 = 2^\\omega$"
+            "$\\omega$",
+            "$\\omega+5$",
+            "$\\omega\\cdot5$",
+            "It is not defined."
           ],
-          "answer": 1,
-          "explain": "$1+\\omega$ is order type $\\bullet,0,1,2,\\dots$, which has the same order type as $\\omega$. But $\\omega+1$ has a maximum, so $\\omega+1\\ne\\omega$. Likewise $2\\cdot\\omega = \\omega \\ne \\omega\\cdot 2 = \\omega+\\omega$, and $2^\\omega = \\omega$ as ordinals (not $2^{\\aleph_0}$ as cardinals)."
+          "answer": 0,
+          "explain": "Five points before $\\omega$ do not change the order type. We just count them first."
         },
         {
           "type": "mcq",
-          "q": "What is $\\varepsilon_0$?",
+          "q": "What does $\\omega\\cdot2$ look like?",
           "choices": [
-            "The first uncountable ordinal",
-            "The cardinality of the continuum",
-            "The least ordinal $\\alpha$ with $\\omega^\\alpha = \\alpha$",
-            "An inaccessible cardinal"
+            "Two copies of $\\omega$, one after the other",
+            "$\\omega$ and then two more points",
+            "Infinitely many pairs, one after the other",
+            "The same as $\\omega$"
           ],
-          "answer": 2,
-          "explain": "$\\varepsilon_0$ is the supremum (and limit) of the tower $\\omega,\\;\\omega^\\omega,\\;\\omega^{\\omega^\\omega},\\dots$ — equivalently the least fixed point of $\\alpha\\mapsto\\omega^\\alpha$. It is countable but already too large for Peano arithmetic to prove well-founded (Gentzen)."
+          "answer": 0,
+          "explain": "$\\alpha\\cdot\\beta$ consists of $\\beta$ copies of $\\alpha$. Infinitely many pairs are $2\\cdot\\omega=\\omega$."
         },
         {
-          "type": "numeric",
-          "q": "Compute the ordinal $(\\omega + 3) + (\\omega + 5)$ in Cantor normal form, and enter the coefficient of $\\omega^1$. (E.g. for $\\omega\\cdot 4 + 7$, enter $4$.)",
+          "type": "mcq",
+          "q": "Which of these ordinals is the largest?",
+          "choices": [
+            "$\\omega+100$",
+            "$100\\cdot\\omega$",
+            "$\\omega\\cdot2$",
+            "$100+\\omega$"
+          ],
           "answer": 2,
-          "tol": 0,
-          "explain": "$(\\omega+3)+(\\omega+5) = \\omega + (3+\\omega) + 5 = \\omega + \\omega + 5 = \\omega\\cdot 2 + 5$. The lower term $3$ is absorbed by the next $\\omega$ on its right because addition is left-distributive but not commutative. The coefficient of $\\omega^1$ is $2$."
+          "explain": "$100\\cdot\\omega=100+\\omega=\\omega$, and $\\omega+100\\lt\\omega+\\omega=\\omega\\cdot2$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Compute $(\\omega+1)+\\omega$.",
+          "choices": [
+            "$\\omega+1$",
+            "$\\omega\\cdot2+1$",
+            "$\\omega\\cdot2$",
+            "$\\omega$"
+          ],
+          "answer": 2,
+          "explain": "$(\\omega+1)+\\omega=\\omega+(1+\\omega)=\\omega+\\omega$.",
+          "hint": "Use the associative law."
+        },
+        {
+          "type": "mcq",
+          "q": "Compute $(\\omega+1)\\cdot2$.",
+          "choices": [
+            "$\\omega\\cdot2+1$",
+            "$\\omega\\cdot2+2$",
+            "$\\omega\\cdot2$",
+            "$\\omega+2$"
+          ],
+          "answer": 0,
+          "explain": "These are two copies: $(\\omega+1)+(\\omega+1)=\\omega+(1+\\omega)+1=\\omega+\\omega+1$. The $1$ in the middle disappears.",
+          "hint": "Write down two copies of $\\omega+1$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which equation says why $\\varepsilon_0$ is special?",
+          "choices": [
+            "$\\varepsilon_0=\\omega\\cdot\\varepsilon_0+1$",
+            "$\\varepsilon_0=\\varepsilon_0+1$",
+            "$\\varepsilon_0=\\omega^\\omega$",
+            "$\\varepsilon_0=\\omega^{\\varepsilon_0}$"
+          ],
+          "answer": 3,
+          "explain": "It is the smallest ordinal with this property. So its Cantor normal form is $\\omega^{\\varepsilon_0}$, and the exponent is not smaller than the ordinal itself.",
+          "hint": "It is the supremum of $\\omega,\\omega^\\omega,\\omega^{\\omega^\\omega},\\dots$ What happens if we put it into the exponent?"
         }
       ]
     },
@@ -119,39 +237,80 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Why is $|\\mathbb R| = 2^{\\aleph_0}$?",
+          "q": "Which of these ordinals is a cardinal?",
           "choices": [
-            "Because $\\mathbb R$ is countable",
-            "Because there is an injection $\\mathbb R \\hookrightarrow \\mathcal P(\\mathbb Q)$ via Dedekind cuts and $2^{\\aleph_0}\\hookrightarrow\\mathbb R$ via binary expansions; Cantor–Schröder–Bernstein closes the gap",
-            "Because $\\mathbb R$ has dimension $2$ over $\\mathbb Q$",
-            "Because $\\mathbb R$ is well-ordered by the standard order"
+            "$\\omega+1$",
+            "$\\omega$",
+            "$\\omega\\cdot2$",
+            "$\\omega^2$"
           ],
           "answer": 1,
-          "explain": "$\\mathbb R\\hookrightarrow\\mathcal P(\\mathbb Q)\\cong 2^{\\aleph_0}$ by sending $r\\mapsto\\{q\\in\\mathbb Q: q\\lt r\\}$. Conversely $2^{\\aleph_0}\\hookrightarrow\\mathbb R$ via binary expansions (after fixing the $0.0\\overline 1=0.1\\overline 0$ ambiguity). Cantor–Schröder–Bernstein gives the bijection."
+          "explain": "All four are countable, and $\\omega$ is the smallest of the infinite countable ordinals."
         },
         {
           "type": "mcq",
-          "q": "What is $\\operatorname{cf}(\\aleph_\\omega)$?",
+          "q": "$X$ is an infinite set. What do we always know about $\\mathcal P(X)$?",
           "choices": [
-            "$\\aleph_0$",
+            "It has the same cardinality as $X$.",
+            "It has a larger cardinality than $X$.",
+            "It has the next larger cardinality after $X$.",
+            "It is countable."
+          ],
+          "answer": 1,
+          "explain": "This is Cantor’s theorem. That it is the next larger one is not proved: for $X=\\mathbb N$ this is the continuum hypothesis."
+        },
+        {
+          "type": "mcq",
+          "q": "What is the cofinality of $\\aleph_\\omega$?",
+          "choices": [
+            "$1$",
+            "$\\aleph_1$",
             "$\\aleph_\\omega$",
-            "$\\aleph_{\\omega+1}$",
-            "$\\aleph_1$"
+            "$\\aleph_0$"
+          ],
+          "answer": 3,
+          "explain": "$\\aleph_\\omega$ is the supremum of the countably many ordinals $\\aleph_0,\\aleph_1,\\aleph_2,\\dots$ Finitely many smaller ordinals are not enough."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "A set $A$ of countable ordinals is itself countable. What do we know about $\\sup A$?",
+          "choices": [
+            "$\\sup A$ is countable.",
+            "$\\sup A=\\aleph_1$",
+            "$\\sup A$ can be any ordinal.",
+            "$A$ has a largest element."
           ],
           "answer": 0,
-          "explain": "$\\aleph_\\omega = \\sup_n \\aleph_n$ is the limit of a countable sequence, so its cofinality is $\\omega = \\aleph_0$. This makes $\\aleph_\\omega$ a singular cardinal — by König's theorem, $2^{\\aleph_0} \\ne \\aleph_\\omega$."
+          "explain": "$\\aleph_1$ is regular, so countably many smaller ordinals do not reach it. The supremum is smaller than $\\aleph_1$, and so it is countable.",
+          "hint": "Is $\\aleph_1$ regular?"
         },
         {
           "type": "mcq",
-          "q": "Which cardinal is regular?",
+          "q": "In the proof of Cantor’s theorem let $X=\\{1,2,3\\}$, $f(1)=\\{1,2\\}$, $f(2)=\\{3\\}$, $f(3)=\\emptyset$. What is $D$?",
           "choices": [
-            "$\\aleph_\\omega$",
-            "$\\aleph_{\\omega_1}$",
-            "$\\aleph_1$",
-            "$\\aleph_{\\omega+\\omega}$"
+            "$\\{1\\}$",
+            "$\\{1,2,3\\}$",
+            "$\\{2,3\\}$",
+            "$\\emptyset$"
           ],
           "answer": 2,
-          "explain": "Successor cardinals $\\aleph_{\\alpha+1}$ are regular (in ZFC). Limit cardinals $\\aleph_\\lambda$ have $\\operatorname{cf}(\\aleph_\\lambda) = \\operatorname{cf}(\\lambda)$, so $\\aleph_\\omega$ and $\\aleph_{\\omega+\\omega}$ have cofinality $\\omega$ — singular. $\\aleph_{\\omega_1}$ is singular too (cofinality $\\omega_1 < \\aleph_{\\omega_1}$)."
+          "explain": "$1\\in f(1)$, so $1\\notin D$. But $2\\notin f(2)$ and $3\\notin f(3)$. The set $\\{2,3\\}$ is really not a value of $f$.",
+          "hint": "Ask for each $x$ if $x\\in f(x)$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which cardinal can not be $2^{\\aleph_1}$, by the theorem of König?",
+          "choices": [
+            "$\\aleph_2$",
+            "$\\aleph_{\\omega+1}$",
+            "$\\aleph_\\omega$",
+            "$\\aleph_5$"
+          ],
+          "answer": 2,
+          "explain": "The cofinality of $2^{\\aleph_1}$ is larger than $\\aleph_1$, and the cofinality of $\\aleph_\\omega$ is $\\aleph_0$. The other three are regular and larger than $\\aleph_1$.",
+          "hint": "$\\operatorname{cf}(2^\\kappa)\\gt\\kappa$."
         }
       ]
     },
@@ -160,39 +319,80 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Which is NOT equivalent to AC over ZF?",
+          "q": "For which family can we choose without the axiom of choice?",
           "choices": [
-            "Zorn's lemma",
-            "Every set can be well-ordered",
-            "Every vector space has a basis",
-            "Every infinite set is in bijection with $\\omega$"
-          ],
-          "answer": 3,
-          "explain": "AC is equivalent to Zorn's lemma, the well-ordering theorem, Tychonoff's theorem, and 'every vector space has a basis'. But 'every infinite set is countable' is false — Cantor showed $\\mathbb R$ is uncountable, no choice needed."
-        },
-        {
-          "type": "mcq",
-          "q": "Tychonoff's theorem (every product of compact spaces is compact) is equivalent to AC. Which restricted form is provable in ZF without choice?",
-          "choices": [
-            "The product of countably many compact Hausdorff spaces is compact",
-            "The product of any family of finite discrete spaces is compact",
-            "The product of two compact spaces is compact",
-            "All of the above need full AC"
-          ],
-          "answer": 2,
-          "explain": "Finite products of compact spaces are compact in ZF. Countable products of compact Hausdorff spaces need countable choice (DC). The general Tychonoff theorem is equivalent to AC (Kelley 1950)."
-        },
-        {
-          "type": "mcq",
-          "q": "Which construction is known to require AC?",
-          "choices": [
-            "A bijection $\\mathbb N\\times\\mathbb N\\to\\mathbb N$",
-            "A non-measurable subset of $\\mathbb R$ (Vitali)",
-            "The supremum of a bounded set of reals",
-            "A continuous function $\\mathbb R\\to\\mathbb R$"
+            "All nonempty sets of real numbers",
+            "All nonempty sets of natural numbers",
+            "All nonempty sets of functions $\\mathbb R\\to\\mathbb R$",
+            "All nonempty sets of sets of real numbers"
           ],
           "answer": 1,
-          "explain": "Vitali's construction picks one representative from each coset of $\\mathbb Q$ in $\\mathbb R/\\mathbb Q$, an uncountable family of non-empty sets — this is exactly a choice function. Solovay (1970) showed it is consistent with ZF+DC that every set of reals is Lebesgue measurable, so the non-measurable set really requires AC."
+          "explain": "We take the smallest number in each set. For the other families no rule is known."
+        },
+        {
+          "type": "mcq",
+          "q": "Which statement is equivalent to the axiom of choice?",
+          "choices": [
+            "Every set has a well-order.",
+            "Every set is countable.",
+            "Every subset of $\\mathbb N$ has a smallest element.",
+            "There is an infinite set."
+          ],
+          "answer": 0,
+          "explain": "From a well-order of $X$ we get the rule “take the smallest element” for all nonempty subsets of $X$."
+        },
+        {
+          "type": "mcq",
+          "q": "What does the axiom of choice tell us about the choice function?",
+          "choices": [
+            "It is computable.",
+            "It is the only one.",
+            "A formula for it",
+            "Only that there is one"
+          ],
+          "answer": 3,
+          "explain": "This is why some mathematicians did not trust the axiom."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "In the proof that every set $X$ has a well-order we choose elements $x_0,x_1,x_2,\\dots$ by transfinite recursion. Why does this stop?",
+          "choices": [
+            "Because $X$ is countable",
+            "Because after $\\omega$ steps all elements are taken",
+            "Because otherwise the ordinals would form a set",
+            "Because the axiom of choice allows only finitely many choices"
+          ],
+          "answer": 2,
+          "explain": "If it did not stop, there would be an injective rule from all ordinals into $X$. The opposite rule from a subset of $X$ onto the ordinals would make them a set, by replacement. The number of steps can be much larger than $\\omega$.",
+          "hint": "What do we know about the collection of all ordinals?"
+        },
+        {
+          "type": "mcq",
+          "q": "Let $X_i$ be a pair of shoes for each $i\\in\\mathbb N$, a left one and a right one. Do we need the axiom of choice to take one shoe from each pair?",
+          "choices": [
+            "No, “take the left one” is a rule.",
+            "Yes, because there are infinitely many pairs",
+            "Yes, because shoes are not numbers",
+            "No, because the axiom is not needed for countably many sets"
+          ],
+          "answer": 0,
+          "explain": "For countably many sets the axiom may be needed, namely if no rule is given. Russell’s example is pairs of socks, where we cannot say which one is the left one.",
+          "hint": "Is there a rule?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which conclusion is wrong?",
+          "choices": [
+            "A vector space has a basis, by Zorn’s lemma.",
+            "$X$ is finite and not empty, so we can choose one element without the axiom.",
+            "$\\mathbb R$ has a well-order, by the axiom of choice.",
+            "$\\mathbb R$ has a well-order, so its usual order $\\lt$ is one."
+          ],
+          "answer": 3,
+          "explain": "The usual order is not a well-order: the interval $(0,1)$ has no smallest element. The axiom gives some other order, which we cannot describe.",
+          "hint": "Has every nonempty set of real numbers a smallest element?"
         }
       ]
     },
@@ -201,40 +401,80 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "What does the continuum hypothesis (CH) assert?",
+          "q": "What does the continuum hypothesis say?",
           "choices": [
-            "$|\\mathbb R| = \\aleph_0$",
-            "$|\\mathbb R| = \\aleph_1$, i.e. there is no set of size strictly between $\\aleph_0$ and $2^{\\aleph_0}$",
-            "$2^{\\aleph_0} = \\aleph_\\omega$",
-            "Every infinite subset of $\\mathbb R$ is countable"
-          ],
-          "answer": 1,
-          "explain": "CH is the statement $2^{\\aleph_0}=\\aleph_1$. Equivalently: every infinite subset of $\\mathbb R$ is either countable or in bijection with $\\mathbb R$ — there is no cardinality in between."
-        },
-        {
-          "type": "mcq",
-          "q": "What is the status of CH in ZFC?",
-          "choices": [
-            "Provable",
-            "Refutable",
-            "Independent: consistent and consistent-with-negation, both established (Gödel 1940 + Cohen 1963)",
-            "An open problem"
+            "$\\mathbb R$ is uncountable.",
+            "There is no largest cardinal.",
+            "Every infinite set of real numbers has the size of $\\mathbb N$ or the size of $\\mathbb R$.",
+            "Every set of real numbers is countable."
           ],
           "answer": 2,
-          "explain": "Gödel (1940) built the constructible universe $L$, an inner model of ZFC where CH (and GCH) hold; this shows ZFC + CH is consistent. Cohen (1963) introduced forcing to build a model where CH fails. Neither half can prove CH itself."
+          "explain": "The first two statements are theorems. The last one is false for $\\mathbb R$ itself."
         },
         {
           "type": "mcq",
-          "q": "The technique Cohen invented to refute CH is now ubiquitous in set theory. What is its name?",
+          "q": "What did Cohen show in 1963?",
           "choices": [
-            "Compactness",
-            "Forcing",
-            "Ultrapowers",
-            "Diagonalization"
+            "If ZFC is free of contradictions, it does not prove CH.",
+            "CH is false.",
+            "CH is true.",
+            "ZFC is free of contradictions."
+          ],
+          "answer": 0,
+          "explain": "Together with the result of Gödel this shows that ZFC does not decide CH."
+        },
+        {
+          "type": "mcq",
+          "q": "Which value of $2^{\\aleph_0}$ is excluded by the axioms?",
+          "choices": [
+            "$\\aleph_{\\omega+1}$",
+            "$\\aleph_1$",
+            "$\\aleph_2$",
+            "$\\aleph_\\omega$"
+          ],
+          "answer": 3,
+          "explain": "Its cofinality is $\\aleph_0$, but by König the cofinality of $2^{\\aleph_0}$ is uncountable."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "In Gödel’s universe $L$ the continuum hypothesis is true. What follows?",
+          "choices": [
+            "CH is a theorem of ZFC.",
+            "ZFC does not prove that CH is false, if it is free of contradictions.",
+            "ZFC is free of contradictions.",
+            "CH is true in every universe."
           ],
           "answer": 1,
-          "hint": "Cohen started from a model $M$ of ZFC and adjoined a new generic object $G$, chosen so that statements such as $\\neg$CH must hold in the larger model $M[G]$. What is that way of making a statement hold called?",
-          "explain": "Forcing adjoins to a ground model $M$ a generic filter $G$ on a partial order $\\mathbb P\\in M$, producing a larger model $M[G]\\models$ ZFC where carefully chosen statements (like $\\neg$CH) are forced to hold. It is the standard tool for independence results."
+          "explain": "Everything that ZFC proves is true in every model of ZFC. If ZFC proved the negation of CH, then CH would be false in $L$.",
+          "hint": "What holds in every model?"
+        },
+        {
+          "type": "mcq",
+          "q": "Suppose that $2^{\\aleph_0}=\\aleph_3$. How many infinite cardinals are smaller than $|\\mathbb R|$?",
+          "choices": [
+            "One",
+            "Three",
+            "Two",
+            "Infinitely many"
+          ],
+          "answer": 1,
+          "explain": "$\\aleph_0,\\aleph_1,\\aleph_2$. Two of them lie between $|\\mathbb N|$ and $|\\mathbb R|$.",
+          "hint": "Do not forget $\\aleph_0$."
+        },
+        {
+          "type": "mcq",
+          "q": "Someone says: “CH cannot be decided, so there is a set of real numbers of which nobody can say if it is countable.” What is wrong?",
+          "choices": [
+            "Nothing is wrong.",
+            "CH has been decided.",
+            "All sets of real numbers are countable.",
+            "That ZFC does not decide CH is a statement about proofs from the axioms, not about one given set."
+          ],
+          "answer": 3,
+          "explain": "In some models there is a set of a size between $\\mathbb N$ and $\\mathbb R$, in others there is none. No single set is named by this.",
+          "hint": "What does the theorem of Gödel and Cohen speak about?"
         }
       ]
     },
@@ -243,40 +483,80 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "An (uncountable) inaccessible cardinal $\\kappa$ is required to be:",
+          "q": "Which axiom fails in $V_\\omega$?",
           "choices": [
-            "Regular and a strong limit ($\\lambda<\\kappa\\Rightarrow 2^\\lambda<\\kappa$)",
-            "Singular and a limit cardinal",
-            "A successor cardinal $\\aleph_{\\alpha+1}$",
-            "Equal to $\\aleph_\\omega$"
+            "Infinity",
+            "Union",
+            "Pairing",
+            "Power set"
           ],
           "answer": 0,
-          "explain": "Inaccessible = uncountable + regular + strong limit. Both conditions ensure $V_\\kappa$ is closed under power-set and unions of size $<\\kappa$, so $V_\\kappa\\models$ ZFC."
+          "explain": "All sets in $V_\\omega$ are finite."
         },
         {
           "type": "mcq",
-          "q": "Why is the existence of an inaccessible cardinal strictly stronger than ZFC?",
+          "q": "Which cardinal is regular and uncountable, but surely not inaccessible?",
           "choices": [
-            "Because $V_\\kappa\\models$ ZFC, so ZFC + 'an inaccessible exists' proves Con(ZFC), which by Gödel's second incompleteness theorem ZFC alone cannot",
-            "Because inaccessibles are easy to construct from $\\omega$",
-            "Because the axiom of choice fails at $\\kappa$",
-            "Because $V_\\kappa$ has size $\\aleph_0$"
+            "$\\aleph_\\omega$",
+            "$\\aleph_0$",
+            "$\\aleph_1$",
+            "There is none."
           ],
-          "answer": 0,
-          "explain": "If ZFC + Inaccessible $\\vdash$ Con(ZFC), then ZFC alone cannot prove the existence of an inaccessible — else ZFC would prove Con(ZFC), violating Gödel II. So 'an inaccessible exists' has strictly higher consistency strength than ZFC."
+          "answer": 2,
+          "explain": "$2^{\\aleph_0}\\ge\\aleph_1$, although $\\aleph_0\\lt\\aleph_1$. The cardinal $\\aleph_0$ is countable, and $\\aleph_\\omega$ is not regular."
         },
         {
           "type": "mcq",
-          "q": "What is the connection between inaccessibles and Grothendieck universes?",
+          "q": "$\\kappa$ is inaccessible. What is $V_\\kappa$?",
           "choices": [
-            "There is no connection",
-            "A Grothendieck universe is exactly $V_\\kappa$ for $\\kappa$ inaccessible (uncountable case)",
-            "Every Grothendieck universe is countable",
-            "Grothendieck universes need only ZF, not ZFC"
+            "A finite set",
+            "The class of all sets",
+            "A set in which all axioms of ZFC hold",
+            "An ordinal"
+          ],
+          "answer": 2,
+          "explain": "It is a set, but it looks like a whole universe from inside."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why does ZFC not prove that there is an inaccessible cardinal, if it is free of contradictions?",
+          "choices": [
+            "Because inaccessible cardinals contradict the axiom of choice",
+            "Because then ZFC would prove that ZFC is free of contradictions",
+            "Because nobody has found a proof yet",
+            "Because $V_\\kappa$ is not a set"
           ],
           "answer": 1,
-          "hint": "A Grothendieck universe is a transitive set closed under pairs, unions and power sets. For which $\\kappa$ does $V_\\kappa$ have those closure properties?",
-          "explain": "A Grothendieck universe $\\mathcal U$ is a transitive set closed under pairs, unions, power-sets, and replacement-like indexing — exactly the closure conditions $V_\\kappa$ has when $\\kappa$ is inaccessible. SGA assumes 'every set lies in a Grothendieck universe' for category-theoretic foundations; this is the universe axiom, equivalent to a proper class of inaccessibles."
+          "explain": "An inaccessible $\\kappa$ gives the model $V_\\kappa$, and a theory with a model is free of contradictions. By Gödel’s second incompleteness theorem ZFC cannot prove this about itself.",
+          "hint": "What would $V_\\kappa$ tell us about ZFC?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which condition on $\\kappa$ do we use for the axiom of replacement in $V_\\kappa$?",
+          "choices": [
+            "$\\kappa$ is regular.",
+            "$\\kappa$ is a limit.",
+            "$\\kappa$ is a successor.",
+            "$\\kappa$ is countable."
+          ],
+          "answer": 0,
+          "explain": "Fewer than $\\kappa$ values lie in fewer than $\\kappa$ stages, and by regularity the supremum of these stages is smaller than $\\kappa$. For $\\omega+\\omega$ replacement fails, although it is a limit. We also use $2^\\lambda\\lt\\kappa$, to see that each set in $V_\\kappa$ has fewer than $\\kappa$ elements.",
+          "hint": "The values must not climb up to $\\kappa$."
+        },
+        {
+          "type": "mcq",
+          "q": "In $V_{\\omega+\\omega}$ replacement fails. Which rule shows this?",
+          "choices": [
+            "$n\\mapsto n+1$ for $n\\in\\omega$",
+            "$n\\mapsto\\{n\\}$ for $n\\in\\omega$",
+            "$n\\mapsto\\omega$ for $n\\in\\omega$",
+            "$n\\mapsto\\omega+n$ for $n\\in\\omega$"
+          ],
+          "answer": 3,
+          "explain": "Each value $\\omega+n$ is in $V_{\\omega+\\omega}$, but the set of all values is not in any $V_{\\omega+m}$. For the other rules the values stay in one stage.",
+          "hint": "The values must lie higher and higher."
         }
       ]
     }

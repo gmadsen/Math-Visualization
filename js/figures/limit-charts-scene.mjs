@@ -49,7 +49,8 @@ export const laplace = (s) => (s.a === 0 ? 2 : 1) * Math.sqrt((2 * Math.PI) / (s
 
 const HALF = 2;
 /** The integrals of e^(i x (t−c)²) from −2 to T, for T up to 2: a path in the plane. @param {State} s @returns {V[]} */
-export function path({ x, c }) { const N = 1200, h = (2 * HALF) / N; /** @type {V[]} */ const out = [[0, 0]]; let re = 0, im = 0; for (let i = 0; i < N; i++) { const p = x * (-HALF + (i + 0.5) * h - c) ** 2; re += Math.cos(p) * h; im += Math.sin(p) * h; out.push([re, im]); } return out; }
+export function path({ x, c }) { const N = 1200, h = (2 * HALF) / N;
+  /** @type {V[]} */ const out = [[0, 0]]; let re = 0, im = 0; for (let i = 0; i < N; i++) { const p = x * (-HALF + (i + 0.5) * h - c) ** 2; re += Math.cos(p) * h; im += Math.sin(p) * h; out.push([re, im]); } return out; }
 /** The size of the whole integral. @param {State} s */
 export const total = (s) => { const p = path(s); return Math.hypot(...p[p.length - 1]); };
 /** What the method of stationary phase predicts for a stationary point inside. @param {number} x */
@@ -170,7 +171,7 @@ export const GOALS = {
       goal: 'Take $x\\ge6$ and come within $0.05$ of $\\sqrt{\\pi/x}$.',
       check: (s) => (s.x < 6 ? '$x$ is too small.' : Math.abs(total(s) - predicted(s.x)) <= 0.05 || `the difference is $${Math.abs(total(s) - predicted(s.x)).toFixed(3)}$.`),
       why: 'Only the piece near $c$, where the swinging pauses, brings the sum forward. The two spirals before and after it hardly do.',
-      hint: 'Put $c$ into the middle.',
+      hint: 'Put $c$ near the middle, and try a larger $x$.',
     },
     {
       goal: 'Take $c$ between $-1$ and $1$ and make the size smaller than $0.3$.',

@@ -1,26 +1,28 @@
 {
   "topic": "harmonic-functions",
   "title": "Harmonic functions",
-  "helpers": "// shared HSL → hex helper for the heatmap widgets\nfunction hslToHex(h, s, l){\n  s/=100; l/=100;\n  const k = n => (n + h/30) % 12;\n  const a = s*Math.min(l, 1-l);\n  const f = n => {\n    const c = l - a*Math.max(-1, Math.min(k(n)-3, Math.min(9-k(n), 1)));\n    return Math.round(255*c).toString(16).padStart(2,\"0\");\n  };\n  return \"#\"+f(0)+f(8)+f(4);\n}\nfunction heatColor(t){\n  // t in [-1,1]: blue (cold) → white → red (hot)\n  const tc = Math.max(-1, Math.min(1, t));\n  if(tc >= 0){\n    const l = 100 - 35*tc; // 100 → 65\n    return hslToHex(15, 80, l);\n  } else {\n    const l = 100 + 35*tc; // 100 → 65\n    return hslToHex(210, 70, l);\n  }\n}",
-  "hero": "<section class=\"hero\">\n  <h1>Harmonic functions</h1>\n  <p class=\"sub\">Solutions of $\\Delta u = 0$ — averaging, rigidity, and the Dirichlet problem. The bridge between complex analysis, electrostatics, and elliptic PDE.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Harmonic functions</h1>\n  <p class=\"sub\">Heat a metal plate at its edge and wait. In the end the temperature at each point is the mean value of the temperatures around it. Functions with this property are called harmonic. They have no peaks inside, they are determined by their values on the edge, and they are as smooth as polynomials.</p>\n</section>",
   "sections": [
     {
       "id": "laplace-equation",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"laplace-equation\">\n<h2>1. Laplace's equation</h2>\n<p>What physical situations force a function to satisfy a \"no curvature on average\" condition? Steady-state heat: temperature in a body whose boundary temperature is held fixed. Electrostatic potential: voltage outside the supports of charges. Gravitational potential: outside a mass distribution. Velocity potential: of an incompressible irrotational fluid. In each case, the second-order operator that vanishes is the Laplacian — and the function it kills is called <em>harmonic</em>.</p>\n<p>Concretely: a function $u\\colon \\Omega \\subseteq \\mathbb{R}^n \\to \\mathbb{R}$ of class $C^2$ is <strong>harmonic</strong> when</p>\n<p>$\\Delta u \\;=\\; \\sum_{i=1}^n \\frac{\\partial^2 u}{\\partial x_i^2} \\;=\\; 0.$</p>\n<p>This is the simplest elliptic PDE.</p>\n<p>In two dimensions there is a magic bridge to <a href=\"./complex-analysis.html#analyticity\">complex analysis</a>: if $f = u + iv$ is holomorphic on an open $\\Omega \\subseteq \\mathbb{C}$, then differentiating the Cauchy–Riemann equations $u_x = v_y$, $u_y = -v_x$ once more gives $u_{xx} + u_{yy} = v_{yx} - v_{xy} = 0$. Both the real and imaginary part of any holomorphic function are harmonic. Conversely, on a simply connected $\\Omega$, every harmonic $u$ has a <em>harmonic conjugate</em> $v$ — the unique-up-to-constant real function making $u + iv$ holomorphic.</p>\n\n<div class=\"note\"><strong>Examples.</strong> Some staple harmonic functions on $\\mathbb{R}^2$: linear $ax + by + c$; the real and imaginary parts of $z^n$ (so $\\mathrm{Re}\\,z^2 = x^2 - y^2$, $\\mathrm{Im}\\,z^2 = 2xy$, etc.); $\\log|z|$ on $\\mathbb{R}^2 \\setminus \\{0\\}$; and $\\arg z$ on any simply connected slit domain. Linear combinations are harmonic too. Polynomial harmonic functions of degree $\\le n$ form a finite-dimensional space — the spherical harmonics in disguise.</div>\n\n"
+          "html": "<section id=\"laplace-equation\">\n<h2>1. Laplace's equation</h2>\n<p>Let $u(x,y)$ be the temperature of a plate at the point $(x,y)$. If $u$ bends up in the direction of $x$, so $u_{xx}\\gt0$, then the neighbours to the left and right are warmer on average, and heat flows in. If $u$ bends down in the direction of $y$, heat flows out in this direction. After a long time nothing changes any more. Then the two effects must cancel at every point.</p>\n<p>In the figure $u=ax^2+cy^2$, plus one more term if you want. Here $u_{xx}$ and $u_{yy}$ are the second derivatives.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "harmonic-functions-laplacian-heatmap",
+          "slug": "potential-planes",
           "params": {
-            "widgetId": "w-laplace",
-            "title": "Pick a function — meet its Laplacian",
-            "hint": "choose a candidate $u$; the heatmap shows $\\Delta u$. Harmonic ⇔ uniformly white.",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"lap-fn\">$u(x,y) =$</label>\n    <select id=\"lap-fn\">\n      <option value=\"x2y2\">x² + y²</option>\n      <option value=\"x2my2\" selected>x² − y² (= Re z²)</option>\n      <option value=\"2xy\">2xy (= Im z²)</option>\n      <option value=\"x2y\">x²y</option>\n      <option value=\"exp\">eˣ cos y</option>\n      <option value=\"log\">½ log(x² + y²)</option>\n      <option value=\"re_z3\">Re z³ = x³ − 3xy²</option>\n    </select>\n  </div>\n  <svg id=\"lap-svg\" viewBox=\"0 0 760 320\" width=\"760\" height=\"320\"><title>Function and its Laplacian, side by side</title></svg>\n  <div class=\"readout\" id=\"lap-readout\"></div>",
-            "sectionComment": "---------- Section 1: Laplace heatmap ----------",
-            "bodyScript": "  const svg = document.getElementById(\"lap-svg\");\n  if(!svg) return;\n  const fns = {\n    x2y2:    {u:(x,y)=>x*x+y*y,           lap:(x,y)=>4,                 lbl:\"x² + y²\",         delLbl:\"Δu = 4\"},\n    x2my2:   {u:(x,y)=>x*x-y*y,           lap:(x,y)=>0,                 lbl:\"x² − y²\",          delLbl:\"Δu = 0  ✓ harmonic\"},\n    \"2xy\":   {u:(x,y)=>2*x*y,             lap:(x,y)=>0,                 lbl:\"2xy\",             delLbl:\"Δu = 0  ✓ harmonic\"},\n    x2y:     {u:(x,y)=>x*x*y,             lap:(x,y)=>2*y,               lbl:\"x² y\",            delLbl:\"Δu = 2y\"},\n    exp:     {u:(x,y)=>Math.exp(x)*Math.cos(y), lap:(x,y)=>0,           lbl:\"eˣ cos y\",        delLbl:\"Δu = 0  ✓ harmonic\"},\n    log:     {u:(x,y)=>0.5*Math.log(x*x+y*y+1e-9), lap:(x,y)=>(x*x+y*y<1e-3?NaN:0), lbl:\"½ log(x²+y²)\", delLbl:\"Δu = 0 off origin\"},\n    re_z3:   {u:(x,y)=>x*x*x-3*x*y*y,     lap:(x,y)=>0,                 lbl:\"x³ − 3xy²\",       delLbl:\"Δu = 0  ✓ harmonic\"}\n  };\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const sel = document.getElementById(\"lap-fn\").value;\n    const cur = fns[sel];\n    const N = 36;\n    const cellW = 280/N, cellH = 280/N;\n    const xMin=-2, xMax=2, yMin=-2, yMax=2;\n    let uMin=Infinity, uMax=-Infinity, lMin=Infinity, lMax=-Infinity;\n    const grid = [];\n    for(let j=0;j<N;j++){\n      const y = yMax - (j+0.5)*(yMax-yMin)/N;\n      const row=[];\n      for(let i=0;i<N;i++){\n        const x = xMin + (i+0.5)*(xMax-xMin)/N;\n        const u = cur.u(x,y), l = cur.lap(x,y);\n        if(isFinite(u)){ uMin=Math.min(uMin,u); uMax=Math.max(uMax,u); }\n        if(isFinite(l)){ lMin=Math.min(lMin,l); lMax=Math.max(lMax,l); }\n        row.push({u,l});\n      }\n      grid.push(row);\n    }\n    const uAbs = Math.max(Math.abs(uMin), Math.abs(uMax), 1e-3);\n    const lAbs = Math.max(Math.abs(lMin), Math.abs(lMax), 1e-3);\n    // left panel: u\n    const xLeft = 60;\n    const xRight = 420;\n    const top = 20;\n    for(let j=0;j<N;j++){\n      for(let i=0;i<N;i++){\n        const cell = grid[j][i];\n        const tu = cell.u/uAbs;\n        const tl = cell.l/lAbs;\n        if(isFinite(cell.u)){\n          svg.appendChild(SVG(\"rect\",{x:xLeft+i*cellW, y:top+j*cellH, width:cellW+0.6, height:cellH+0.6,\n            fill:heatColor(tu)}));\n        }\n        if(isFinite(cell.l)){\n          svg.appendChild(SVG(\"rect\",{x:xRight+i*cellW, y:top+j*cellH, width:cellW+0.6, height:cellH+0.6,\n            fill:heatColor(tl)}));\n        }\n      }\n    }\n    // borders + axes labels\n    for(const [xx, ttl] of [[xLeft, \"u(x,y) = \"+cur.lbl], [xRight, \"Δu(x,y)\"]]){\n      svg.appendChild(SVG(\"rect\",{x:xx, y:top, width:280, height:280, fill:\"none\", stroke:\"var(--line)\", \"stroke-width\":1}));\n      const t = SVG(\"text\",{x:xx+140, y:top+296, \"text-anchor\":\"middle\", \"font-size\":13, fill:\"var(--mute)\"});\n      t.textContent = ttl;\n      svg.appendChild(t);\n    }\n    // axis ticks\n    for(let xx of [xLeft, xRight]){\n      const yA = top+280;\n      const labels = [-2,-1,0,1,2];\n      for(const v of labels){\n        const px = xx + (v-xMin)/(xMax-xMin)*280;\n        svg.appendChild(SVG(\"line\",{x1:px, y1:yA, x2:px, y2:yA+4, stroke:\"var(--mute)\"}));\n      }\n    }\n    // colorbar legend\n    const cbX = 720, cbY = top+10, cbH = 260, cbW = 14;\n    for(let k=0;k<60;k++){\n      const t = 1 - 2*k/59;\n      svg.appendChild(SVG(\"rect\",{x:cbX, y:cbY+k*(cbH/60), width:cbW, height:cbH/60+0.6, fill:heatColor(t)}));\n    }\n    const tHi = SVG(\"text\",{x:cbX+7, y:cbY-4, \"text-anchor\":\"middle\", \"font-size\":10, fill:\"var(--mute)\"});\n    tHi.textContent = \"+max\"; svg.appendChild(tHi);\n    const t0 = SVG(\"text\",{x:cbX+7, y:cbY+cbH/2+3, \"text-anchor\":\"middle\", \"font-size\":10, fill:\"var(--on-accent)\"});\n    t0.textContent = \"0\"; svg.appendChild(t0);\n    const tLo = SVG(\"text\",{x:cbX+7, y:cbY+cbH+12, \"text-anchor\":\"middle\", \"font-size\":10, fill:\"var(--mute)\"});\n    tLo.textContent = \"−max\"; svg.appendChild(tLo);\n\n    document.getElementById(\"lap-readout\").textContent =\n      cur.delLbl + \" · range over [-2,2]²: u ∈ [\"+uMin.toFixed(2)+\", \"+uMax.toFixed(2)+\"], Δu ∈ [\"+lMin.toFixed(2)+\", \"+lMax.toFixed(2)+\"]\";\n  }\n  document.getElementById(\"lap-fn\").addEventListener(\"change\", draw);\n  draw();"
+            "widgetId": "w-hf-bend",
+            "title": "Bending up, bending down",
+            "hint": "choose $a$, $c$ and an extra term; drag the point $z$",
+            "figure": "bend",
+            "controls": "<div class=\"row\"><label for=\"be-a\">$a$</label><input id=\"be-a\" type=\"range\" min=\"-2\" max=\"2\" step=\"1\" value=\"1\" aria-label=\"The number a\"><span id=\"be-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"be-c\">$c$</label><input id=\"be-c\" type=\"range\" min=\"-2\" max=\"2\" step=\"1\" value=\"1\" aria-label=\"The number c\"><span id=\"be-c-v\" class=\"small\"></span></div><div class=\"row\" id=\"be-k\" role=\"group\" aria-label=\"The extra term\"><span class=\"small\">extra</span><button type=\"button\" data-v=\"none\">none</button><button type=\"button\" data-v=\"xy\">$2xy$</button><button type=\"button\" data-v=\"wave\">$x^3-3xy^2$</button><button type=\"button\" data-v=\"cube\">$x^3$</button></div>"
           }
         },
         {
@@ -28,20 +30,35 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-laplace"
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Definition.</strong> Let $\\Omega\\subset\\mathbb R^n$ be open. A function $u\\colon\\Omega\\to\\mathbb R$ with continuous second derivatives is <strong>harmonic</strong> if\n<p style=\"text-align:center\">$\\displaystyle \\Delta u=\\frac{\\partial^2u}{\\partial x_1^2}+\\dots+\\frac{\\partial^2u}{\\partial x_n^2}=0$</p> at every point of $\\Omega$. This is <strong>Laplace's equation</strong>.</div>\n<p>On a line this means $u''=0$, so $u(x)=ax+b$. From dimension $2$ on there are many more <a href=\"./complex-analysis.html#harmonic-functions\" data-auto-inline-link=\"1\" data-concept-id=\"harmonic-functions\" data-blurb=\"If $f = u + iv$ is holomorphic then $u$ and $v$ satisfy Laplace&#39;s equation $\\Delta u = 0$; on simply connected domains every harmonic $u$ has a harmonic conjugate recovering a holomorphic lift.\">harmonic functions</a>. Sums and multiples of harmonic functions are harmonic. The same equation holds for the electric potential in empty space, and for the potential of gravity.</p>\n<p><strong>Examples.</strong> $\\ln|z|$ is harmonic in the plane without $0$, and $\\frac1{|x|}$ is harmonic in $\\mathbb R^3$ without $0$. Every function $ax+by+c$ is harmonic, and so are $x^2-y^2$ and $2xy$.</p>\n<h3>Two dimensions and complex numbers</h3>\n<p>If $f=u+iv$ is <a href=\"./complex-analysis.html#cauchy-riemann\">holomorphic</a>, then $u_x=v_y$ and $u_y=-v_x$. So $u_{xx}+u_{yy}=v_{yx}-v_{xy}=0$: the real part $u$ is harmonic, and $v$ is too. For example, $z^3$ gives $x^3-3xy^2$. The function $v$ is called a <strong>harmonic conjugate</strong> of $u$.</p>\n<p>Now let $u$ be given. Can we find $v$? Its derivatives must be $v_x=-u_y$ and $v_y=u_x$. If we go along a circle and add up the changes of $v$, we get the integral of the outward derivative of $u$. After one round $v$ must have its first value again.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "potential-planes",
+          "params": {
+            "widgetId": "w-hf-loop",
+            "title": "Does v close up?",
+            "hint": "choose $u$; drag the centre of the circle; choose the radius",
+            "figure": "loop",
+            "controls": "<div class=\"row\" id=\"lo-k\" role=\"group\" aria-label=\"The function u\"><span class=\"small\">$u=$</span><button type=\"button\" data-v=\"saddle\">$x^2-y^2$</button><button type=\"button\" data-v=\"log\">$\\ln|z|$</button><button type=\"button\" data-v=\"two\">$\\ln|z-\\tfrac12|-\\ln|z+\\tfrac12|$</button></div><div class=\"row\"><label for=\"lo-r\">radius</label><input id=\"lo-r\" type=\"range\" min=\"0\" max=\"2\" step=\"1\" value=\"0\" aria-label=\"The radius\"><span id=\"lo-r-v\" class=\"small\"></span></div>"
+          }
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./real-analysis.html#real-differentiation\">Differentiation</a></li>\n    <li><a href=\"./complex-analysis.html#cauchy-riemann\">Cauchy–Riemann equations</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./electromagnetism.html#gauss\">Electromagnetism</a> · Gauss’s law for the electric flux</div>\n    <div><a href=\"./harmonic-functions.html#mvp\">Harmonic functions</a> · Mean value property</div>\n    <div><a href=\"./partial-differential-equations.html#laplace\">Partial differential equations</a> · Laplace equation and the Dirichlet problem</div>\n    <div><a href=\"./special-functions.html#sphere\">Special functions</a> · Spherical harmonics and Legendre polynomials</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> Let $\\Omega\\subset\\mathbb C$ be open and <a href=\"./algebraic-topology.html#pi1\">simply connected</a>, that is, connected and without holes. Then each harmonic function $u$ on $\\Omega$ is the real part of a holomorphic function. The conjugate $v$ is unique up to a constant.</div>\n<p><strong>Proof.</strong> The function $g=u_x-iu_y$ satisfies the Cauchy–Riemann equations, because $\\Delta u=0$ and $u_{xy}=u_{yx}$. So it is holomorphic. On a simply connected set it has an antiderivative $f$. The real part of $f$ has the same first derivatives as $u$, so we can choose the constant such that $\\operatorname{Re}f=u$. $\\square$</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -50,7 +67,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./real-analysis.html#real-differentiation\">Differentiation</a></li>\n    <li><a href=\"./complex-analysis.html#cauchy-riemann\">Cauchy–Riemann equations</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./electromagnetism.html#gauss\">Electromagnetism</a> · Gauss’s law for the electric flux</div>\n    <div><a href=\"./harmonic-functions.html#mvp\">Harmonic functions</a> · Mean value property</div>\n    <div><a href=\"./partial-differential-equations.html#laplace\">Partial differential equations</a> · Laplace equation and the Dirichlet problem</div>\n    <div><a href=\"./special-functions.html#sphere\">Special functions</a> · Spherical harmonics and Legendre polynomials</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -59,18 +96,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"mvp\">\n<h2>2. The mean value property</h2>\n<p>Here is the single property that distils what \"harmonic\" really means. If $u$ is harmonic on $\\Omega$ and the closed ball $\\overline{B(x_0, r)} \\subset \\Omega$, then</p>\n<p>$$u(x_0) \\;=\\; \\frac{1}{|\\partial B(x_0,r)|}\\int_{\\partial B(x_0,r)} u\\,dS \\;=\\; \\frac{1}{|B(x_0,r)|}\\int_{B(x_0,r)} u\\,dV.$$</p>\n<p>The value at the center equals the spherical average — and equivalently the volume average over the ball. <strong>Harmonic = balanced.</strong></p>\n<p>The proof is one application of the divergence theorem: differentiate the average $\\overline u(r) = \\tfrac{1}{|\\partial B(x_0,r)|}\\int_{\\partial B(x_0,r)} u\\,dS$ with respect to $r$, get $\\overline u'(r) = \\tfrac{r}{n} \\cdot \\overline{\\Delta u}(r) = 0$, so the average is independent of $r$. Sending $r \\to 0$ recovers $u(x_0)$.</p>\n<div class=\"note\"><strong>Converse — Koebe's theorem.</strong> The MVP <em>characterises</em> harmonicity. If $u$ is continuous on $\\Omega$ and satisfies $u(x) = $ ball average for every admissible ball, then $u$ is harmonic — and in particular $C^\\infty$. So a single integral identity, applied at every scale, forces all derivatives to exist and a PDE to hold. This is the cleanest example of <em>elliptic regularity</em>.</div>\n<p>Two consequences fall out for free:</p>\n<p>(i) <strong>Smoothing.</strong> Convolution with a radial bump, or even just averaging on small balls, takes a continuous harmonic function to itself — but for a generic $u$ it strictly improves regularity. Iterated averaging is therefore a route to constructing harmonic approximations.</p>\n<p>(ii) <strong>Real analyticity.</strong> Going further: every harmonic function on a connected open set is real-analytic. Knowing $u$ on a tiny open ball pins it down everywhere, exactly as for <a href=\"./complex-analysis.html#holomorphic-function\" data-auto-inline-link=\"1\" data-concept-id=\"holomorphic-function\" data-blurb=\"Complex-differentiable on an open set; infinitely more rigid than real.\">holomorphic functions</a>.</p>\n\n"
+          "html": "<section id=\"mvp\">\n<h2>2. Every value is a mean value</h2>\n<p>If the temperature at a point were lower than the mean value on a small circle around it, heat would flow in. So for a harmonic function we expect that both are equal. For which circles? We compare the value at the centre with the mean value on the circle.</p>\n<p>The three functions are $x^2-y^2$ and $\\ln|z|$, which are harmonic, and $x^2+y^2$, which is not. For $\\ln|z|$ the region is the plane without $0$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "harmonic-functions-mvp-circle",
+          "slug": "potential-planes",
           "params": {
-            "widgetId": "w-mvp",
-            "title": "Center value vs. circle average",
-            "hint": "drag the center / change the radius; compare $u(x_0)$ with the boundary average",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"mvp-fn\">$u =$</label>\n    <select id=\"mvp-fn\">\n      <option value=\"harm\" selected>x² − y² (harmonic)</option>\n      <option value=\"re_z3\">x³ − 3xy² (harmonic)</option>\n      <option value=\"non1\">x² + y² (NOT harmonic)</option>\n      <option value=\"non2\">x² y (NOT harmonic)</option>\n    </select>\n    <label for=\"mvp-r\">r:</label>\n    <input id=\"mvp-r\" type=\"range\" min=\"0.2\" max=\"2.0\" step=\"0.05\" value=\"1.0\">\n    <span class=\"small\" id=\"mvp-rlabel\">1.00</span>\n  </div>\n  <svg id=\"mvp-svg\" viewBox=\"0 0 600 320\" width=\"600\" height=\"320\" style=\"touch-action:none\"><title>Mean value property visualizer</title></svg>\n  <div class=\"readout\" id=\"mvp-readout\"></div>",
-            "sectionComment": "---------- Section 2: MVP center vs. circle average ----------",
-            "bodyScript": "  const svg = document.getElementById(\"mvp-svg\");\n  if(!svg) return;\n  const fns = {\n    harm:   {u:(x,y)=>x*x-y*y,         lbl:\"x² − y²\",     harm:true},\n    re_z3:  {u:(x,y)=>x*x*x-3*x*y*y,   lbl:\"x³ − 3xy²\",   harm:true},\n    non1:   {u:(x,y)=>x*x+y*y,         lbl:\"x² + y²\",     harm:false},\n    non2:   {u:(x,y)=>x*x*y,           lbl:\"x² y\",        harm:false}\n  };\n  let cx = 0.5, cy = 0.3;\n  let dragging = false;\n  function plot(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const fn = fns[document.getElementById(\"mvp-fn\").value];\n    const r  = parseFloat(document.getElementById(\"mvp-r\").value);\n    document.getElementById(\"mvp-rlabel\").textContent = r.toFixed(2);\n    const xMin=-3, xMax=3, yMin=-3, yMax=3;\n    const W=300, H=300, padX=40, padY=10;\n    function px(x){return padX + (x-xMin)/(xMax-xMin)*W;}\n    function py(y){return padY + (yMax-y)/(yMax-yMin)*H;}\n    // heatmap of u\n    const N = 60;\n    let uMin=Infinity, uMax=-Infinity;\n    const cells = [];\n    for(let j=0;j<N;j++){\n      const y = yMax - (j+0.5)*(yMax-yMin)/N;\n      const row=[];\n      for(let i=0;i<N;i++){\n        const x = xMin + (i+0.5)*(xMax-xMin)/N;\n        const u = fn.u(x,y);\n        uMin=Math.min(uMin,u); uMax=Math.max(uMax,u);\n        row.push(u);\n      }\n      cells.push(row);\n    }\n    const uAbs = Math.max(Math.abs(uMin), Math.abs(uMax), 1e-3);\n    for(let j=0;j<N;j++){\n      for(let i=0;i<N;i++){\n        const x0 = xMin + i*(xMax-xMin)/N;\n        const x1 = xMin + (i+1)*(xMax-xMin)/N;\n        const y0 = yMax - j*(yMax-yMin)/N;\n        const y1 = yMax - (j+1)*(yMax-yMin)/N;\n        svg.appendChild(SVG(\"rect\",{x:px(x0), y:py(y0), width:px(x1)-px(x0)+0.6, height:py(y1)-py(y0)+0.6,\n          fill:heatColor(cells[j][i]/uAbs)}));\n      }\n    }\n    svg.appendChild(SVG(\"rect\",{x:padX, y:padY, width:W, height:H, fill:\"none\", stroke:\"var(--line)\"}));\n    // sample circle\n    const samples = 200;\n    let sum = 0;\n    for(let k=0;k<samples;k++){\n      const t = 2*Math.PI*k/samples;\n      sum += fn.u(cx+r*Math.cos(t), cy+r*Math.sin(t));\n    }\n    const avg = sum/samples;\n    const center = fn.u(cx, cy);\n    // draw circle\n    svg.appendChild(SVG(\"circle\",{cx:px(cx), cy:py(cy), r:Math.abs(px(cx+r)-px(cx)),\n      fill:\"none\", stroke:\"var(--yellow)\", \"stroke-width\":2, \"stroke-dasharray\":\"4 3\"}));\n    svg.appendChild(SVG(\"circle\",{cx:px(cx), cy:py(cy), r:5, fill:\"var(--yellow)\"}));\n    // info panel right\n    const ix = padX + W + 30;\n    const labels = [\n      \"u = \" + fn.lbl,\n      \"harmonic? \" + (fn.harm?\"YES\":\"no\"),\n      \"\",\n      \"center  u(x₀)        = \" + center.toFixed(3),\n      \"circle average      = \" + avg.toFixed(3),\n      \"difference          = \" + (avg - center).toFixed(4)\n    ];\n    let yy = padY + 30;\n    for(const s of labels){\n      const t = SVG(\"text\",{x:ix, y:yy, \"font-size\":13, fill:s.startsWith(\"difference\")?(fn.harm?\"var(--green)\":\"var(--pink)\"):\"var(--ink)\", \"font-family\":\"ui-monospace,monospace\"});\n      t.textContent = s; svg.appendChild(t);\n      yy += 18;\n    }\n    // verdict\n    const verdict = fn.harm ? \"MVP holds: avg = u(x₀) (up to discretisation)\" : \"MVP fails: avg ≠ u(x₀) — not harmonic\";\n    const tv = SVG(\"text\",{x:ix, y:yy+14, \"font-size\":12, fill:fn.harm?\"var(--green)\":\"var(--pink)\", \"font-style\":\"italic\"});\n    tv.textContent = verdict; svg.appendChild(tv);\n  }\n  function svgPoint(evt){\n    const rect = svg.getBoundingClientRect();\n    const xMin=-3, xMax=3, yMin=-3, yMax=3;\n    const W=300, H=300, padX=40, padY=10;\n    const sx = (evt.clientX-rect.left)*(svg.viewBox.baseVal.width/rect.width);\n    const sy = (evt.clientY-rect.top )*(svg.viewBox.baseVal.height/rect.height);\n    const x = xMin + (sx-padX)/W*(xMax-xMin);\n    const y = yMax - (sy-padY)/H*(yMax-yMin);\n    return [x,y];\n  }\n  svg.addEventListener(\"pointerdown\", e=>{ dragging=true; const [x,y]=svgPoint(e); cx=x; cy=y; plot(); });\n  svg.addEventListener(\"pointermove\", e=>{ if(!dragging) return; const [x,y]=svgPoint(e); cx=x; cy=y; plot(); });\n  window.addEventListener(\"pointerup\", ()=>{ dragging=false; });\n  window.addEventListener(\"pointercancel\", ()=>{ dragging=false; });\n  document.getElementById(\"mvp-fn\").addEventListener(\"change\", plot);\n  document.getElementById(\"mvp-r\").addEventListener(\"input\", plot);\n  plot();"
+            "widgetId": "w-hf-mean",
+            "title": "The centre and the circle",
+            "hint": "choose $u$; drag the centre; choose the radius",
+            "figure": "mean",
+            "controls": "<div class=\"row\" id=\"me-k\" role=\"group\" aria-label=\"The function u\"><span class=\"small\">$u=$</span><button type=\"button\" data-v=\"saddle\">$x^2-y^2$</button><button type=\"button\" data-v=\"log\">$\\ln|z|$</button><button type=\"button\" data-v=\"bowl\">$x^2+y^2$</button></div><div class=\"row\"><label for=\"me-r\">radius</label><input id=\"me-r\" type=\"range\" min=\"0\" max=\"2\" step=\"1\" value=\"0\" aria-label=\"The radius\"><span id=\"me-r-v\" class=\"small\"></span></div>"
           }
         },
         {
@@ -78,20 +118,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-mvp"
+          "type": "raw",
+          "html": "<p>We write $B(x_0,r)$ for the ball of radius $r$ round $x_0$. In the plane this is a disk, and its boundary is a circle.</p>\n<div class=\"ok\"><strong>Theorem (mean value property).</strong> Let $u$ be harmonic on $\\Omega$, and let the closed ball $\\overline{B(x_0,r)}$ be a subset of $\\Omega$. Then $u(x_0)$ is the mean value of $u$ on the sphere $\\partial B(x_0,r)$. It is also the mean value of $u$ on the whole ball.</div>\n<p><strong>Proof.</strong> Let $m(s)$ be the mean value on the sphere of radius $s$, for $0\\lt s\\le r$. We write a point of the sphere as $x_0+s\\,\\omega$ with $|\\omega|=1$ and differentiate:</p>\n<p style=\"text-align:center\">$\\displaystyle m'(s)=\\text{mean value of }\\frac{\\partial u}{\\partial\\nu}\\text{ on }\\partial B(x_0,s)=\\frac{1}{|\\partial B(x_0,s)|}\\int_{B(x_0,s)}\\Delta u\\,dx=0.$</p>\n<p>Here $\\frac{\\partial u}{\\partial\\nu}$ is the outward derivative, and the second step is the divergence theorem. We need it on the whole ball, and this is why the ball must lie in $\\Omega$. So $m$ is constant. For $s\\to0$ it goes to $u(x_0)$, because $u$ is continuous. The ball consists of spheres, so its mean value is the same number. $\\square$</p>\n<div class=\"ok\"><strong>Theorem (converse).</strong> Let $u$ be continuous on $\\Omega$, and let $u(x_0)$ be the mean value on $\\partial B(x_0,r)$ for every closed ball in $\\Omega$. Then $u$ has derivatives of every order and is harmonic.</div>\n<p>This is surprising: we assume only that $u$ is continuous. <strong>The idea of the proof:</strong> take a smooth function $\\varphi\\ge0$ that depends only on $|x|$, is $0$ outside of a small ball, and has the integral $1$. The integral $\\int u(x-y)\\,\\varphi(y)\\,dy$ is a weighted mean of values of $u$ on spheres round $x$. So it equals $u(x)$. But the integral is a smooth function of $x$, because we can move the derivatives to $\\varphi$. Now $u$ has second derivatives, and if $\\Delta u$ were positive at a point, then the formula for $m'(s)$ would show that the mean values grow there.</p>\n<p>In particular, harmonic functions have derivatives of every order. Even more is true. They are given by power series near each point. So on a connected open set, a harmonic function that is $0$ on a small ball is $0$ everywhere.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./complex-analysis.html#cauchy-theorem\">Cauchy's theorem</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./harmonic-functions.html#maximum\">Harmonic functions</a> · Maximum principle</div>\n    <div><a href=\"./harmonic-functions.html#poisson\">Harmonic functions</a> · Poisson kernel</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -100,7 +132,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./complex-analysis.html#cauchy-theorem\">Cauchy's theorem</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./harmonic-functions.html#maximum\">Harmonic functions</a> · Maximum principle</div>\n    <div><a href=\"./harmonic-functions.html#poisson\">Harmonic functions</a> · Poisson kernel</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -109,18 +161,20 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"maximum\">\n<h2>3. The maximum principle</h2>\n<p>From the mean value property the maximum principle drops out almost for free. If $u$ takes a value at $x_0$ which is its supremum on $\\Omega$, then $u(x_0) = $ the average over any small ball around $x_0$, but the average can equal the maximum only if $u$ is constant on that ball. A <a href=\"./point-set-topology.html#connected\" data-auto-inline-link=\"1\" data-concept-id=\"connectedness\" data-blurb=\"No separation into disjoint nonempty opens; path-connected implies connected; components partition the space.\">connectedness</a> argument propagates the constancy.</p>\n<p><strong>Weak maximum principle.</strong> Let $u$ be harmonic on a bounded $\\Omega$ and continuous on $\\overline\\Omega$. Then</p>\n<p>$$\\max_{\\overline\\Omega} u \\;=\\; \\max_{\\partial\\Omega} u, \\qquad \\min_{\\overline\\Omega} u \\;=\\; \\min_{\\partial\\Omega} u.$$</p>\n<p><strong>Strong maximum principle.</strong> If $u$ attains its supremum at any interior point of a connected $\\Omega$, then $u$ is constant on $\\Omega$.</p>\n<p>The strong form sharpens the weak: not only does the boundary realise the extremes, the interior can <em>never</em> do so unless $u$ is trivial.</p>\n\n<div class=\"ok\"><strong>Uniqueness for the Dirichlet problem.</strong> Suppose $u_1, u_2$ are both harmonic on $\\Omega$ and continuous up to $\\partial\\Omega$, with $u_1 = u_2$ on $\\partial\\Omega$. The difference $w = u_1 - u_2$ is harmonic and zero on $\\partial\\Omega$. The weak maximum principle, applied to $\\pm w$, forces $|w| \\le 0$ on $\\overline\\Omega$. So $u_1 = u_2$. <em>Boundary values determine harmonic functions.</em></div>\n\n"
+          "html": "<section id=\"maximum\">\n<h2>3. No peaks inside</h2>\n<p>Can the warmest point of the plate lie inside? We look at the harmonic function $u=x^2-y^2+x$ on the unit disk. The small circle round $z$ shows where $u$ is larger than $u(z)$ and where it is smaller.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "harmonic-functions-maximum-locator",
+          "slug": "potential-planes",
           "params": {
-            "widgetId": "w-maxp",
-            "title": "Where does the max live?",
-            "hint": "isolines of harmonic vs. non-harmonic; the orange tracker dot tracks the running max as you scan",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"max-fn\">$u =$</label>\n    <select id=\"max-fn\">\n      <option value=\"harm\" selected>x² − y² (harmonic)</option>\n      <option value=\"re_z3\">x³ − 3xy² (harmonic)</option>\n      <option value=\"cosex\">eˣ cos y (harmonic)</option>\n      <option value=\"bump\">x² + y² (NOT harmonic, has interior min)</option>\n      <option value=\"bell\">−(x² + y²) (NOT harmonic, has interior max)</option>\n    </select>\n    <label for=\"max-r\">scan radius:</label>\n    <input id=\"max-r\" type=\"range\" min=\"0.2\" max=\"1.8\" step=\"0.02\" value=\"1.0\">\n    <span class=\"small\" id=\"max-rlabel\">1.00</span>\n  </div>\n  <svg id=\"max-svg\" viewBox=\"0 0 600 360\" width=\"600\" height=\"360\"><title>Maximum principle visualizer</title></svg>\n  <div class=\"readout\" id=\"max-readout\"></div>",
-            "sectionComment": "---------- Section 3: Maximum principle ----------",
-            "bodyScript": "  const svg = document.getElementById(\"max-svg\");\n  if(!svg) return;\n  const fns = {\n    harm:   {u:(x,y)=>x*x-y*y,           lbl:\"x² − y²\",     harm:true},\n    re_z3:  {u:(x,y)=>x*x*x-3*x*y*y,     lbl:\"x³ − 3xy²\",   harm:true},\n    cosex:  {u:(x,y)=>Math.exp(x)*Math.cos(y), lbl:\"eˣ cos y\", harm:true},\n    bump:   {u:(x,y)=>x*x+y*y,           lbl:\"x² + y²\",     harm:false},\n    bell:   {u:(x,y)=>-(x*x+y*y),        lbl:\"−(x² + y²)\",  harm:false}\n  };\n  function plot(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const fn = fns[document.getElementById(\"max-fn\").value];\n    const R  = parseFloat(document.getElementById(\"max-r\").value);\n    document.getElementById(\"max-rlabel\").textContent = R.toFixed(2);\n    const xMin=-2, xMax=2, yMin=-2, yMax=2;\n    const W=300, H=300, padX=40, padY=20;\n    function px(x){return padX + (x-xMin)/(xMax-xMin)*W;}\n    function py(y){return padY + (yMax-y)/(yMax-yMin)*H;}\n    // heatmap\n    const N=60;\n    let uMin=Infinity,uMax=-Infinity;\n    const cells=[];\n    for(let j=0;j<N;j++){\n      const y = yMax - (j+0.5)*(yMax-yMin)/N;\n      const row=[];\n      for(let i=0;i<N;i++){\n        const x = xMin + (i+0.5)*(xMax-xMin)/N;\n        const u = fn.u(x,y);\n        if(x*x+y*y <= R*R){\n          uMin=Math.min(uMin,u); uMax=Math.max(uMax,u);\n        }\n        row.push(u);\n      }\n      cells.push(row);\n    }\n    const uAbs = Math.max(Math.abs(uMin), Math.abs(uMax), 1e-3);\n    for(let j=0;j<N;j++){\n      for(let i=0;i<N;i++){\n        const x0 = xMin + i*(xMax-xMin)/N;\n        const x1 = xMin + (i+1)*(xMax-xMin)/N;\n        const y0 = yMax - j*(yMax-yMin)/N;\n        const y1 = yMax - (j+1)*(yMax-yMin)/N;\n        const xc = (x0+x1)/2, yc=(y0+y1)/2;\n        const inside = (xc*xc+yc*yc <= R*R);\n        svg.appendChild(SVG(\"rect\",{x:px(x0), y:py(y0),\n          width:px(x1)-px(x0)+0.6, height:py(y1)-py(y0)+0.6,\n          fill:inside?heatColor(cells[j][i]/uAbs):\"var(--bg)\",\n          opacity:inside?1:0.4}));\n      }\n    }\n    svg.appendChild(SVG(\"rect\",{x:padX, y:padY, width:W, height:H, fill:\"none\", stroke:\"var(--line)\"}));\n    // domain circle\n    svg.appendChild(SVG(\"circle\",{cx:px(0), cy:py(0), r:Math.abs(px(R)-px(0)),\n      fill:\"none\", stroke:\"var(--yellow)\", \"stroke-width\":2}));\n    // find boundary max + interior max (numerically)\n    let bMax=-Infinity, bx=0, by=0, iMax=-Infinity, ix=0, iy=0;\n    for(let k=0;k<360;k++){\n      const t = 2*Math.PI*k/360;\n      const x = R*Math.cos(t), y = R*Math.sin(t);\n      const u = fn.u(x,y);\n      if(u>bMax){ bMax=u; bx=x; by=y; }\n    }\n    const M = 80;\n    for(let j=0;j<M;j++){\n      for(let i=0;i<M;i++){\n        const x = -R + 2*R*(i+0.5)/M, y = -R + 2*R*(j+0.5)/M;\n        if(x*x+y*y <= R*R*0.97){\n          const u = fn.u(x,y);\n          if(u>iMax){ iMax=u; ix=x; iy=y; }\n        }\n      }\n    }\n    // mark max points\n    svg.appendChild(SVG(\"circle\",{cx:px(bx), cy:py(by), r:7, fill:\"var(--yellow)\", stroke:\"#111\", \"stroke-width\":1.5}));\n    const tb = SVG(\"text\",{x:px(bx)+12, y:py(by)+4, \"font-size\":11, fill:\"var(--yellow)\"});\n    tb.textContent = \"boundary max\"; svg.appendChild(tb);\n    if(Math.abs(iMax-bMax) > 1e-3 && (ix*ix+iy*iy) < R*R*0.85){\n      svg.appendChild(SVG(\"circle\",{cx:px(ix), cy:py(iy), r:7, fill:\"var(--pink)\", stroke:\"#111\", \"stroke-width\":1.5}));\n      const ti = SVG(\"text\",{x:px(ix)+12, y:py(iy)+4, \"font-size\":11, fill:\"var(--pink)\"});\n      ti.textContent = \"interior max!\"; svg.appendChild(ti);\n    }\n    // summary\n    const sx = padX+W+30;\n    const lines = [\n      \"u = \" + fn.lbl,\n      \"harmonic? \" + (fn.harm?\"YES\":\"no\"),\n      \"\",\n      \"max on ∂B(0,R) = \" + bMax.toFixed(3),\n      \"max on B(0,R)  = \" + iMax.toFixed(3),\n      \"\"\n    ];\n    let yy = padY+20;\n    for(const s of lines){\n      const t = SVG(\"text\",{x:sx, y:yy, \"font-size\":13, fill:\"var(--ink)\", \"font-family\":\"ui-monospace,monospace\"});\n      t.textContent = s; svg.appendChild(t);\n      yy += 18;\n    }\n    // Two short lines: the panel right of the plot is only about 230 wide.\n    const verdict = fn.harm\n      ? [\"Max attained on the boundary ✓\", \"(maximum principle)\"]\n      : [\"Interior max above the boundary max:\", \"not harmonic\"];\n    verdict.forEach((ln, k) => {\n      const tv = SVG(\"text\",{x:sx, y:yy+8+16*k, \"font-size\":12, fill:fn.harm?\"var(--green)\":\"var(--pink)\", \"font-style\":\"italic\"});\n      tv.textContent = ln; svg.appendChild(tv);\n    });\n  }\n  document.getElementById(\"max-fn\").addEventListener(\"change\", plot);\n  document.getElementById(\"max-r\").addEventListener(\"input\", plot);\n  plot();"
+            "widgetId": "w-hf-peak",
+            "title": "Look for the top",
+            "hint": "drag the point $z$, also to the edge",
+            "figure": "peak"
           }
         },
         {
@@ -128,48 +182,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-maxp"
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem (strong maximum principle).</strong> Let $u$ be harmonic on a connected open set $\\Omega$. If $u$ has a largest value in $\\Omega$, then $u$ is constant. The same holds for a smallest value.</div>\n<p><strong>Proof.</strong> Let $M$ be the largest value and $A=\\{x\\in\\Omega:u(x)=M\\}$. This set is closed in $\\Omega$, because $u$ is continuous. Let $x_0\\in A$ and take a small ball round it. The mean value of $u$ on the ball is $M$, and no value is larger than $M$. So $u=M$ on the whole ball, and $A$ is open. Because $\\Omega$ is <a href=\"./point-set-topology.html#connected\">connected</a> and $A$ is not empty, $A=\\Omega$. For the smallest value we use $-u$. $\\square$</p>\n<div class=\"ok\"><strong>Theorem (weak maximum principle).</strong> Let $\\Omega$ be bounded, and let $u$ be harmonic on $\\Omega$ and continuous on $\\overline\\Omega$. Then the largest and the smallest value of $u$ on $\\overline\\Omega$ are taken on the boundary $\\partial\\Omega$.</div>\n<p>They exist, because $\\overline\\Omega$ is compact. If one of them is taken inside, then $u$ is constant on a whole connected component of $\\Omega$, and so also at its boundary points.</p>\n<h3>The values on the edge decide</h3>\n<p>The <strong>Dirichlet problem</strong> asks for a function $u$ that is harmonic on $\\Omega$, continuous on $\\overline\\Omega$, and equal to a given continuous function $g$ on $\\partial\\Omega$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> If $\\Omega$ is bounded, then the Dirichlet problem has at most one solution. If $u_1$ and $u_2$ are solutions for $g_1$ and $g_2$, then $|u_1-u_2|\\le\\max_{\\partial\\Omega}|g_1-g_2|$ on $\\overline\\Omega$.</div>\n<p><strong>Proof.</strong> The function $u_1-u_2$ is harmonic, and on the boundary it is $g_1-g_2$. By the weak maximum principle it lies between the smallest and the largest value of $g_1-g_2$. $\\square$</p>\n<p>So a small error on the edge gives a small error inside. For sets that are not bounded the first part can be false: on the half-plane $y\\gt0$ both $0$ and $y$ are harmonic and $0$ on the boundary.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<p>A harmonic function has no interior peaks or pits: by the mean-value property its value at a point is the average over any surrounding sphere, so it can only reach its extremes on the boundary. Drag the harmonic surface $z=\\operatorname{Re}(e^{u+iv})$ around and look for an interior summit — there is none.</p>\n"
-        },
-        {
-          "type": "widget",
-          "slug": "surface-3d",
-          "params": {
-            "widgetId": "w-harm-3d",
-            "svgId": "hm-svg",
-            "outputId": "hm-out",
-            "title": "The maximum principle, in 3D",
-            "hint": "rotate and look underneath",
-            "viewBox": "0 0 600 360",
-            "svgWidth": 600,
-            "svgHeight": 360,
-            "svgTitle": "A harmonic surface with no interior extremum",
-            "uRange": [
-              -1.2,
-              1.2
-            ],
-            "vRange": [
-              -2.6,
-              2.6
-            ],
-            "nu": 24,
-            "nv": 40,
-            "initialYaw": 0.7,
-            "initialPitch": 0.5,
-            "bodyScript": "\n  function surf(u,v){ return [u, v, Math.exp(u)*Math.cos(v)]; }\n  function colorOf(u,v,p){ return p[2]>0?'var(--cyan)':'var(--pink)'; }\n  function readoutText(){ return 'A harmonic surface  z = e^u cos v = Re(e^{u+iv})  (Δz = 0).\\nDrag to look underneath: there is NO interior peak or pit — a harmonic function attains its max and min only on the boundary.\\nThat is the maximum principle, a direct consequence of the mean-value property.'; }\n"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-harm-3d"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -178,11 +196,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./harmonic-functions.html#subharmonic\">Harmonic functions</a> · Subharmonic functions and Perron's method</div>\n    <div><a href=\"./partial-differential-equations.html#heat\">Partial differential equations</a> · Heat equation and the heat kernel</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -191,18 +217,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"poisson\">\n<h2>4. The Poisson kernel and the disk Dirichlet problem</h2>\n<p>For the <em>unit disk</em> $\\mathbb{D} = \\{|z| < 1\\}$ the Dirichlet problem has an explicit, beautiful solution. Given continuous boundary data $g\\colon \\partial \\mathbb{D} \\to \\mathbb{R}$, the unique harmonic extension is</p>\n<p>$$u(re^{i\\theta}) \\;=\\; \\frac{1}{2\\pi}\\int_0^{2\\pi} P_r(\\theta - \\varphi)\\,g(\\varphi)\\,d\\varphi, \\qquad P_r(\\theta) \\;=\\; \\frac{1 - r^2}{1 - 2r\\cos\\theta + r^2}.$$</p>\n<p>The kernel $P_r$ is the <strong>Poisson kernel</strong>. Three facts make it useful:</p>\n<p>(i) <strong>Positivity.</strong> $1 - 2r\\cos\\theta + r^2 = |1 - re^{i\\theta}|^2 > 0$, so $P_r > 0$.<br>\n(ii) <strong>Mass one.</strong> $\\frac{1}{2\\pi}\\int_0^{2\\pi} P_r(\\theta)\\,d\\theta = 1$ for every $r \\in [0,1)$.<br>\n(iii) <strong>Concentration.</strong> As $r \\to 1^-$, $P_r$ concentrates a unit mass at $\\theta = 0$ — it is an <em>approximate identity</em>.</p>\n<p>So $u = P_r * g$ is convolution against an approximate identity: the values of $u$ deep in the disk are weighted averages of $g$ over the whole circle, while values close to the boundary look at nearby boundary points only.</p>\n<div class=\"note\"><strong>Boundary recovery.</strong> Convergence to the boundary data has different flavours depending on how regular $g$ is:\n<br>• If $g$ is continuous, $u(re^{i\\theta}) \\to g(\\theta)$ uniformly as $r \\to 1^-$.\n<br>• If $g \\in L^p$ for $1 \\le p < \\infty$, the radial limit equals $g$ <em>almost everywhere</em> — this is <strong>Fatou's theorem</strong>, the cleanest example of a measure-theoretic boundary value.\n<br>The MVP is the special case $r = 0$: $u(0) = \\frac{1}{2\\pi}\\int g$, the simplest boundary integral.</div>\n\n"
+          "html": "<section id=\"poisson\">\n<h2>4. A formula for the disk</h2>\n<p>We know that there is at most one solution. For the unit disk $D$ in the plane we can write it down. The mean value property gives the value in the middle: $u(0)=\\frac1{2\\pi}\\int_0^{2\\pi}g(e^{it})\\,dt$. For another point $z$ the parts of the circle must count differently. The weight is the <strong>Poisson kernel</strong></p>\n<p style=\"text-align:center\">$\\displaystyle P(z,e^{it})=\\frac{1-|z|^2}{|e^{it}-z|^2},\\qquad\\text{for }z=re^{i\\theta}:\\quad\\frac{1-r^2}{1-2r\\cos(t-\\theta)+r^2}.$</p>\n<p>In the figure $g$ is $1$ on the green arc and $0$ on the rest. The arc is measured in percent of the circle. The area under the whole curve is scaled to be $1$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "harmonic-functions-poisson-extension",
+          "slug": "potential-planes",
           "params": {
-            "widgetId": "w-poisson",
-            "title": "Poisson extension on the disk",
-            "hint": "paint boundary values $g(\\theta)$; watch the harmonic interior light up",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"poi-data\">$g(\\theta) =$</label>\n    <select id=\"poi-data\">\n      <option value=\"cos\" selected>cos θ</option>\n      <option value=\"cos2\">cos 2θ</option>\n      <option value=\"step\">step: +1 on top, −1 on bottom</option>\n      <option value=\"bump\">bump near θ = 0</option>\n      <option value=\"3cos2\">2 + 3 cos 2θ</option>\n    </select>\n    <label for=\"poi-r\">radial slice r:</label>\n    <input id=\"poi-r\" type=\"range\" min=\"0\" max=\"0.98\" step=\"0.01\" value=\"0.5\">\n    <span class=\"small\" id=\"poi-rlabel\">0.50</span>\n  </div>\n  <svg id=\"poi-svg\" viewBox=\"0 0 720 360\" width=\"720\" height=\"360\"><title>Poisson kernel disk extension</title></svg>\n  <div class=\"readout\" id=\"poi-readout\"></div>",
-            "sectionComment": "---------- Section 4: Poisson kernel disk extension ----------",
-            "bodyScript": "  const svg = document.getElementById(\"poi-svg\");\n  if(!svg) return;\n  const datasets = {\n    cos:   th=>Math.cos(th),\n    cos2:  th=>Math.cos(2*th),\n    step:  th=>(Math.sin(th)>0?1:-1),\n    bump:  th=>Math.exp(-Math.pow((((th+Math.PI)%(2*Math.PI))-Math.PI)/0.5, 2)),\n    \"3cos2\": th=>2 + 3*Math.cos(2*th)\n  };\n  function poisson(r, theta, g){\n    const N = 360;\n    let s = 0;\n    for(let k=0;k<N;k++){\n      const phi = 2*Math.PI*k/N;\n      const Pr = (1 - r*r)/(1 - 2*r*Math.cos(theta-phi) + r*r);\n      s += Pr * g(phi);\n    }\n    return s/N;\n  }\n  function plot(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const g = datasets[document.getElementById(\"poi-data\").value];\n    const r0 = parseFloat(document.getElementById(\"poi-r\").value);\n    document.getElementById(\"poi-rlabel\").textContent = r0.toFixed(2);\n    // left: disk heatmap of u\n    // R = 140 leaves room above the disk for its title.\n    const cx = 180, cy = 180, R = 140;\n    // sample boundary range\n    let gMin=Infinity,gMax=-Infinity;\n    for(let k=0;k<400;k++){ const v=g(2*Math.PI*k/400); gMin=Math.min(gMin,v); gMax=Math.max(gMax,v); }\n    const gAbs = Math.max(Math.abs(gMin), Math.abs(gMax), 1e-3);\n    const N = 50;\n    for(let j=0;j<N;j++){\n      const py = 1 - 2*(j+0.5)/N;\n      for(let i=0;i<N;i++){\n        const px = -1 + 2*(i+0.5)/N;\n        const r = Math.hypot(px,py);\n        if(r >= 0.985) continue;\n        const th = Math.atan2(py, px);\n        const u = poisson(r, th, g);\n        const X = cx + px*R, Y = cy - py*R;\n        const dx = (2/N)*R*0.55;\n        svg.appendChild(SVG(\"rect\",{x:X-dx, y:Y-dx, width:2*dx+0.6, height:2*dx+0.6,\n          fill:heatColor(u/gAbs)}));\n      }\n    }\n    // disk boundary\n    svg.appendChild(SVG(\"circle\",{cx, cy, r:R, fill:\"none\", stroke:\"var(--line)\", \"stroke-width\":1}));\n    // boundary data colored ring\n    const M = 120;\n    for(let k=0;k<M;k++){\n      const t1 = 2*Math.PI*k/M, t2 = 2*Math.PI*(k+1)/M;\n      const tm = (t1+t2)/2;\n      const v = g(tm)/gAbs;\n      const x1 = cx+R*Math.cos(t1), y1 = cy-R*Math.sin(t1);\n      const x2 = cx+(R+12)*Math.cos(t1), y2 = cy-(R+12)*Math.sin(t1);\n      const x3 = cx+(R+12)*Math.cos(t2), y3 = cy-(R+12)*Math.sin(t2);\n      const x4 = cx+R*Math.cos(t2), y4 = cy-R*Math.sin(t2);\n      svg.appendChild(SVG(\"path\",{d:`M${x1} ${y1} L${x2} ${y2} A12 12 0 0 0 ${x3} ${y3} L${x4} ${y4} Z`,\n        fill:heatColor(v), stroke:\"none\"}));\n    }\n    // radial slice circle\n    svg.appendChild(SVG(\"circle\",{cx, cy, r:R*r0, fill:\"none\", stroke:\"var(--yellow)\", \"stroke-width\":1.5, \"stroke-dasharray\":\"3 3\"}));\n    // labels\n    const tL = SVG(\"text\",{x:cx, y:cy-R-22, \"text-anchor\":\"middle\", \"font-size\":13, fill:\"var(--mute)\"});\n    tL.textContent = \"u(reⁱᶿ) on the disk\"; svg.appendChild(tL);\n\n    // right: radial slice u(r₀ e^{iθ}) vs θ (and boundary g)\n    const px0 = 380, py0 = 30, pW = 320, pH = 280;\n    svg.appendChild(SVG(\"rect\",{x:px0, y:py0, width:pW, height:pH, fill:\"var(--bg)\", stroke:\"var(--line)\"}));\n    // axes\n    const yMid = py0+pH/2;\n    svg.appendChild(SVG(\"line\",{x1:px0, y1:yMid, x2:px0+pW, y2:yMid, stroke:\"var(--line)\", \"stroke-dasharray\":\"3 3\"}));\n    // tick markers θ ∈ [0, 2π]\n    for(let k=0;k<=4;k++){\n      const x = px0 + pW*k/4;\n      svg.appendChild(SVG(\"line\",{x1:x, y1:py0+pH-2, x2:x, y2:py0+pH+4, stroke:\"var(--mute)\"}));\n      const t = SVG(\"text\",{x, y:py0+pH+16, \"text-anchor\":\"middle\", \"font-size\":10, fill:\"var(--mute)\"});\n      t.textContent = [\"0\",\"π/2\",\"π\",\"3π/2\",\"2π\"][k];\n      svg.appendChild(t);\n    }\n    // plot boundary g and slice\n    const samp = 200;\n    let dG = \"M\", dU = \"M\";\n    for(let k=0;k<=samp;k++){\n      const th = 2*Math.PI*k/samp;\n      const gv = g(th)/gAbs;\n      const uv = poisson(r0, th, g)/gAbs;\n      const X = px0 + pW*k/samp;\n      const Yg = yMid - gv*(pH/2-10);\n      const Yu = yMid - uv*(pH/2-10);\n      dG += (k===0?\"\":\"L\") + X + \" \" + Yg + \" \";\n      dU += (k===0?\"\":\"L\") + X + \" \" + Yu + \" \";\n    }\n    svg.appendChild(SVG(\"path\",{d:dG, fill:\"none\", stroke:\"var(--mute)\", \"stroke-width\":1.5, \"stroke-dasharray\":\"4 3\"}));\n    svg.appendChild(SVG(\"path\",{d:dU, fill:\"none\", stroke:\"var(--yellow)\", \"stroke-width\":2}));\n    const lg = SVG(\"text\",{x:px0+8, y:py0+18, \"font-size\":11, fill:\"var(--mute)\"});\n    lg.textContent = \"boundary g(θ)\"; svg.appendChild(lg);\n    const lu = SVG(\"text\",{x:px0+8, y:py0+34, \"font-size\":11, fill:\"var(--yellow)\"});\n    lu.textContent = \"u at radius r = \" + r0.toFixed(2); svg.appendChild(lu);\n    // u(0) by mvp\n    const uCenter = poisson(0, 0, g);\n    const tc = SVG(\"text\",{x:px0+pW-8, y:py0+18, \"text-anchor\":\"end\", \"font-size\":11, fill:\"var(--cyan)\"});\n    tc.textContent = \"u(0) = avg(g) = \" + uCenter.toFixed(3); svg.appendChild(tc);\n\n    document.getElementById(\"poi-readout\").textContent =\n      \"At r = \"+r0.toFixed(2)+\", the slice is the convolution P_r * g. As r → 1, P_r concentrates at θ = 0 and the yellow curve overlays the dashed boundary; as r → 0, the slice flattens to the constant u(0) = \"+uCenter.toFixed(3)+\".\";\n  }\n  document.getElementById(\"poi-data\").addEventListener(\"change\", plot);\n  document.getElementById(\"poi-r\").addEventListener(\"input\", plot);\n  plot();"
+            "widgetId": "w-hf-kernel",
+            "title": "How much does each part count?",
+            "hint": "drag the point $z$; choose the length of the green arc",
+            "figure": "kernel",
+            "controls": "<div class=\"row\"><label for=\"ke-b\">arc</label><input id=\"ke-b\" type=\"range\" min=\"0\" max=\"11\" step=\"1\" value=\"3\" aria-label=\"Half of the arc\"><span id=\"ke-b-v\" class=\"small\"></span></div>"
           }
         },
         {
@@ -210,24 +239,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-poisson"
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem (Poisson).</strong> Let $g$ be continuous on the unit circle. Then\n<p style=\"text-align:center\">$\\displaystyle u(z)=\\frac1{2\\pi}\\int_0^{2\\pi}P(z,e^{it})\\,g(e^{it})\\,dt\\qquad(|z|\\lt1)$</p> is harmonic on $D$, and together with $g$ on the circle it is continuous on $\\overline D$. So it is the solution of the Dirichlet problem.</div>\n<p><strong>Proof.</strong> We use three properties of the kernel.</p>\n<ul><li><strong>It is harmonic in $z$.</strong> For $|w|=1$ we have $P(z,w)=\\operatorname{Re}\\frac{w+z}{w-z}$, the real part of a holomorphic function of $z$. We can differentiate under the integral, so $u$ is harmonic.</li>\n<li><strong>It is positive with the mean value $1$.</strong> The mean value over the circle is $1$, since the integral for $g=1$ is a harmonic function that depends only on $|z|$. By the mean value property it is equal to its value at $0$, which is $1$.</li>\n<li><strong>It concentrates.</strong> If $z\\to w_0$ with $|w_0|=1$, then $P(z,w)\\to0$ uniformly for all $w$ on the circle outside of any fixed arc round $w_0$, because $1-|z|^2\\to0$.</li></ul>\n<p>So $u(z)-g(w_0)$ is the mean value of $P(z,w)\\,(g(w)-g(w_0))$. On a small arc round $w_0$ the difference $g(w)-g(w_0)$ is small, and the weights have at most the mean value $1$. On the rest the weights go to $0$. $\\square$</p>\n<p>For a disk of radius $R$ round $x_0$ we use the function $u(x_0+Rz)$. There is a similar formula for balls in $\\mathbb R^n$.</p>\n<p><strong>A step on the edge.</strong> In the figure $g$ is not continuous. The formula still gives a harmonic function, and it has the right limit at each point of the circle except the two ends of the arc. In general, if $g$ is only <a href=\"./measure-theory.html#lebesgue\">integrable</a>, then $u(re^{it})\\to g(e^{it})$ for $r\\to1$ and almost every $t$. This is a theorem of Fatou.</p>\n<p><strong>Removable points.</strong> Let $u$ be harmonic and bounded on the disk without its centre. Then $u$ can be extended to a harmonic function on the whole disk. To see this, take the solution $h$ on a smaller disk with the same values on its boundary circle, of radius $r_0$. For each $\\varepsilon\\gt0$ the function $h-u+\\varepsilon\\ln\\frac{r_0}{|z|}$ is large near $0$ and is $0$ on the circle. So it is $\\ge0$, and for $\\varepsilon\\to0$ we get $h\\ge u$. In the same way $h\\le u$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./measure-theory.html#lebesgue\">Lebesgue measure</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./advanced-complex-analysis.html#hardy-spaces\">Advanced complex analysis</a> · Hardy spaces and Fatou boundary</div>\n    <div><a href=\"./hardy-spaces.html#boundary\">Hardy spaces and Banach algebras of functions</a> · Boundary values of Hardy functions</div>\n    <div><a href=\"./harmonic-functions.html#harnack\">Harmonic functions</a> · Harnack's inequality</div>\n    <div><a href=\"./partial-differential-equations.html#laplace\">Partial differential equations</a> · Laplace equation and the Dirichlet problem</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -236,7 +253,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./measure-theory.html#lebesgue\">Lebesgue measure</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./advanced-complex-analysis.html#hardy-spaces\">Advanced complex analysis</a> · Hardy spaces and Fatou boundary</div>\n    <div><a href=\"./hardy-spaces.html#boundary\">Hardy spaces and Banach algebras of functions</a> · Boundary values of Hardy functions</div>\n    <div><a href=\"./harmonic-functions.html#harnack\">Harmonic functions</a> · Harnack's inequality</div>\n    <div><a href=\"./partial-differential-equations.html#laplace\">Partial differential equations</a> · Laplace equation and the Dirichlet problem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -245,18 +282,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"harnack\">\n<h2>5. Harnack's inequality</h2>\n<p>The Poisson formula gives an <em>uniform</em> control on the oscillation of positive <a href=\"./complex-analysis.html#harmonic-functions\" data-auto-inline-link=\"1\" data-concept-id=\"harmonic-functions\" data-blurb=\"If $f = u + iv$ is holomorphic then $u$ and $v$ satisfy Laplace&#39;s equation $\\Delta u = 0$; on simply connected domains every harmonic $u$ has a harmonic conjugate recovering a holomorphic lift.\">harmonic functions</a>. Suppose $u \\ge 0$ is harmonic on $B(0, R)$ in $\\mathbb{R}^n$. Then for every $|x| = r < R$,</p>\n<p>$$\\frac{R - r}{R + r}\\cdot\\Big(\\frac{R}{R+r}\\Big)^{\\!n-2} u(0) \\;\\le\\; u(x) \\;\\le\\; \\frac{R + r}{R - r}\\cdot\\Big(\\frac{R}{R-r}\\Big)^{\\!n-2} u(0).$$</p>\n<p>In two dimensions this collapses to the textbook form</p>\n<p>$$\\frac{R - r}{R + r}\\,u(0) \\;\\le\\; u(x) \\;\\le\\; \\frac{R + r}{R - r}\\,u(0).$$</p>\n<p>The proof on the disk is one line from the Poisson kernel. For $|y| = R$ and $|x| = r$,</p>\n<p>$$P_{r/R}(\\theta) \\cdot \\frac{1}{R^{n-2}} \\;\\le\\; \\text{Poisson kernel}(x, y) \\;\\le\\; \\text{(upper)},$$</p>\n<p>and the <em>positivity</em> of $u$ on the boundary lets us pull the bound through the integral. Without positivity the bound is meaningless: the Poisson kernel at one point can be huge, and a sign-changing $u$ can have $u(0) = 0$ while $u$ is large elsewhere.</p>\n\n<div class=\"ok\"><strong>Liouville for harmonic functions.</strong> If $u \\ge 0$ is harmonic on all of $\\mathbb{R}^n$, apply Harnack on $B(0, R)$ with $r$ fixed and let $R \\to \\infty$. The factor $\\tfrac{R-r}{R+r}$ tends to $1$, and the upper bound's $\\tfrac{R+r}{R-r}$ also tends to $1$. Both bounds pinch to $u(0)$, so $u(x) = u(0)$ for every $x$ — a positive harmonic function on $\\mathbb{R}^n$ is constant. The complex-analysis Liouville (bounded entire ⇒ constant) is the analogous statement for holomorphic functions; both are theorems about rigidity from a one-sided bound.</div>\n\n"
+          "html": "<section id=\"harnack\">\n<h2>5. Positive functions cannot jump</h2>\n<p>Suppose that we know two things about a harmonic function on the unit disk: it is positive, and $u(0)=1$. How large can it be at a point with $|z|=r$? The figure shows $u$ along a radius, up to $r=0.9$, and two green curves, the bounds $\\frac{1-r}{1+r}$ below and $\\frac{1+r}{1-r}$ above. The scale going up is logarithmic: equal steps mean equal factors.</p>\n<p>The positive function is the kernel $\\frac{1-|z|^2}{|w-z|^2}$ with a fixed point $w$ on the circle, its <strong>pole</strong>. The angle is the one between the radius and the direction of $w$. The other function is $1+3x$, where the angle is measured from the positive $x$-axis.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "harmonic-functions-harnack-corridor",
+          "slug": "potential-planes",
           "params": {
-            "widgetId": "w-harnack",
-            "title": "Harnack bounds on positive harmonic functions",
-            "hint": "$u(0)$ pins down a corridor for $u(x)$; slide $r$, watch the corridor shrink to a point at $r = 0$",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"har-data\">boundary mass concentration:</label>\n    <select id=\"har-data\">\n      <option value=\"uniform\">uniform g(θ) = 1</option>\n      <option value=\"bump1\" selected>bump near θ = 0</option>\n      <option value=\"bump2\">narrow bump near θ = 0</option>\n      <option value=\"two\">two opposite bumps</option>\n    </select>\n    <label for=\"har-r\">R = 1, r:</label>\n    <input id=\"har-r\" type=\"range\" min=\"0.01\" max=\"0.95\" step=\"0.01\" value=\"0.5\">\n    <span class=\"small\" id=\"har-rlabel\">0.50</span>\n  </div>\n  <svg id=\"har-svg\" viewBox=\"0 0 720 360\" width=\"720\" height=\"360\"><title>Harnack inequality corridor</title></svg>\n  <div class=\"readout\" id=\"har-readout\"></div>",
-            "sectionComment": "---------- Section 5: Harnack corridor ----------",
-            "bodyScript": "  const svg = document.getElementById(\"har-svg\");\n  if(!svg) return;\n  const datasets = {\n    uniform:  th=>1,\n    bump1:    th=>1 + 4*Math.exp(-Math.pow((((th+Math.PI)%(2*Math.PI))-Math.PI)/0.6, 2)),\n    bump2:    th=>1 + 12*Math.exp(-Math.pow((((th+Math.PI)%(2*Math.PI))-Math.PI)/0.2, 2)),\n    two:      th=>1 + 4*Math.exp(-Math.pow((((th+Math.PI)%(2*Math.PI))-Math.PI)/0.4, 2))\n                    + 4*Math.exp(-Math.pow((((th)%(2*Math.PI))-Math.PI)/0.4, 2))\n  };\n  function poisson(r, theta, g){\n    const N = 400;\n    let s = 0;\n    for(let k=0;k<N;k++){\n      const phi = 2*Math.PI*k/N;\n      const Pr = (1 - r*r)/(1 - 2*r*Math.cos(theta-phi) + r*r);\n      s += Pr * g(phi);\n    }\n    return s/N;\n  }\n  function plot(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const g = datasets[document.getElementById(\"har-data\").value];\n    const r = parseFloat(document.getElementById(\"har-r\").value);\n    document.getElementById(\"har-rlabel\").textContent = r.toFixed(2);\n    // left: disk + sample circle of radius r where u is sampled\n    const cx = 180, cy = 180, R = 150;\n    let gMin=Infinity,gMax=-Infinity;\n    for(let k=0;k<400;k++){ const v=g(2*Math.PI*k/400); gMin=Math.min(gMin,v); gMax=Math.max(gMax,v); }\n    const gAbs = Math.max(Math.abs(gMin), Math.abs(gMax), 1e-3);\n    const N = 44;\n    for(let j=0;j<N;j++){\n      const py = 1 - 2*(j+0.5)/N;\n      for(let i=0;i<N;i++){\n        const px = -1 + 2*(i+0.5)/N;\n        const rr = Math.hypot(px,py);\n        if(rr >= 0.985) continue;\n        const th = Math.atan2(py, px);\n        const u = poisson(rr, th, g);\n        const X = cx + px*R, Y = cy - py*R;\n        const dx = (2/N)*R*0.55;\n        svg.appendChild(SVG(\"rect\",{x:X-dx, y:Y-dx, width:2*dx+0.6, height:2*dx+0.6,\n          fill:heatColor(u/gAbs)}));\n      }\n    }\n    svg.appendChild(SVG(\"circle\",{cx, cy, r:R, fill:\"none\", stroke:\"var(--line)\"}));\n    svg.appendChild(SVG(\"circle\",{cx, cy, r:R*r, fill:\"none\", stroke:\"var(--yellow)\", \"stroke-width\":2, \"stroke-dasharray\":\"3 3\"}));\n    // sample u at center and on circle of radius r\n    const u0 = poisson(0, 0, g);\n    let uSampMin=Infinity, uSampMax=-Infinity;\n    for(let k=0;k<200;k++){\n      const th = 2*Math.PI*k/200;\n      const uu = poisson(r, th, g);\n      uSampMin = Math.min(uSampMin, uu);\n      uSampMax = Math.max(uSampMax, uu);\n    }\n    // Harnack bounds (n=2)\n    const lo = (1 - r)/(1 + r) * u0;\n    const hi = (1 + r)/(1 - r) * u0;\n    // right: bar graph\n    const px0 = 380, py0 = 30, pW = 320, pH = 280;\n    const yMax = Math.max(hi*1.05, uSampMax*1.05, 5);\n    function bary(v){ return py0 + pH - (v/yMax)*pH; }\n    svg.appendChild(SVG(\"rect\",{x:px0, y:py0, width:pW, height:pH, fill:\"var(--bg)\", stroke:\"var(--line)\"}));\n    // Harnack corridor band\n    svg.appendChild(SVG(\"rect\",{x:px0+30, y:bary(hi), width:pW-60, height:bary(lo)-bary(hi),\n      fill:\"var(--cyan)\", opacity:0.15}));\n    // bounds lines\n    svg.appendChild(SVG(\"line\",{x1:px0+30, y1:bary(lo), x2:px0+pW-30, y2:bary(lo), stroke:\"var(--cyan)\", \"stroke-width\":2, \"stroke-dasharray\":\"4 3\"}));\n    svg.appendChild(SVG(\"line\",{x1:px0+30, y1:bary(hi), x2:px0+pW-30, y2:bary(hi), stroke:\"var(--cyan)\", \"stroke-width\":2, \"stroke-dasharray\":\"4 3\"}));\n    // u(0) line\n    svg.appendChild(SVG(\"line\",{x1:px0+30, y1:bary(u0), x2:px0+pW-30, y2:bary(u0), stroke:\"var(--violet)\", \"stroke-width\":2}));\n    // sample range bracket\n    svg.appendChild(SVG(\"rect\",{x:px0+pW/2-20, y:bary(uSampMax), width:40, height:bary(uSampMin)-bary(uSampMax),\n      fill:\"var(--yellow)\", opacity:0.85}));\n    // labels\n    const yL = py0+10;\n    const lt = SVG(\"text\",{x:px0+8, y:yL, \"font-size\":11, fill:\"var(--cyan)\"}); lt.textContent = \"Harnack corridor\"; svg.appendChild(lt);\n    const lv = SVG(\"text\",{x:px0+8, y:yL+16, \"font-size\":11, fill:\"var(--violet)\"}); lv.textContent = \"u(0)\"; svg.appendChild(lv);\n    const ly = SVG(\"text\",{x:px0+8, y:yL+32, \"font-size\":11, fill:\"var(--yellow)\"}); ly.textContent = \"actual range of u on |x|=r\"; svg.appendChild(ly);\n    // numerics\n    let yy = py0+pH-100;\n    const lines = [\n      \"u(0)             = \" + u0.toFixed(3),\n      \"lower Harnack    = \" + lo.toFixed(3),\n      \"upper Harnack    = \" + hi.toFixed(3),\n      \"min u on |x|=r   = \" + uSampMin.toFixed(3),\n      \"max u on |x|=r   = \" + uSampMax.toFixed(3)\n    ];\n    for(const s of lines){\n      const t = SVG(\"text\",{x:px0+pW-8, y:yy, \"text-anchor\":\"end\", \"font-size\":11, fill:\"var(--ink)\", \"font-family\":\"ui-monospace,monospace\"});\n      t.textContent = s; svg.appendChild(t);\n      yy += 16;\n    }\n    const ok = (uSampMin >= lo - 1e-6) && (uSampMax <= hi + 1e-6);\n    const tv = SVG(\"text\",{x:px0+pW-8, y:py0+pH+18, \"text-anchor\":\"end\", \"font-size\":12,\n      fill:ok?\"var(--green)\":\"var(--pink)\", \"font-style\":\"italic\"});\n    tv.textContent = ok ? \"actual range ⊆ Harnack corridor  ✓\" : \"anomaly: corridor breached\"; svg.appendChild(tv);\n    document.getElementById(\"har-readout\").textContent =\n      \"Bound: (\"+((1-r)/(1+r)).toFixed(3)+\") u(0) ≤ u(x) ≤ (\"+((1+r)/(1-r)).toFixed(3)+\") u(0). As r→0 the corridor collapses to {u(0)}; as r→1 it widens unboundedly.\";\n  }\n  document.getElementById(\"har-data\").addEventListener(\"change\", plot);\n  document.getElementById(\"har-r\").addEventListener(\"input\", plot);\n  plot();"
+            "widgetId": "w-hf-harnack",
+            "title": "Between two bounds",
+            "hint": "choose the function, the distance $r$ and the angle",
+            "figure": "harnack",
+            "controls": "<div class=\"row\" id=\"ha-k\" role=\"group\" aria-label=\"The function\"><button type=\"button\" data-v=\"pos\">kernel</button><button type=\"button\" data-v=\"neg\">$1+3x$</button></div><div class=\"row\"><label for=\"ha-r\">$r$</label><input id=\"ha-r\" type=\"range\" min=\"0\" max=\"9\" step=\"1\" value=\"5\" aria-label=\"The distance r\"><span id=\"ha-r-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"ha-a\">angle</label><input id=\"ha-a\" type=\"range\" min=\"0\" max=\"12\" step=\"1\" value=\"3\" aria-label=\"The angle\"><span id=\"ha-a-v\" class=\"small\"></span></div>"
           }
         },
         {
@@ -264,12 +304,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-harnack"
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem (Harnack's inequality).</strong> Let $u\\ge0$ be harmonic on the disk $B(x_0,R)$ in the plane, and let $|x-x_0|=r\\lt R$. Then\n<p style=\"text-align:center\">$\\displaystyle \\frac{R-r}{R+r}\\,u(x_0)\\le u(x)\\le\\frac{R+r}{R-r}\\,u(x_0).$</p></div>\n<p><strong>Proof.</strong> First let $R=1$, $x_0=0$, and let $u$ be continuous on the closed disk. For $|w|=1$ and $|z|=r$ we have $1-r\\le|w-z|\\le1+r$. So</p>\n<p style=\"text-align:center\">$\\displaystyle \\frac{1-r}{1+r}=\\frac{1-r^2}{(1+r)^2}\\le P(z,w)\\le\\frac{1-r^2}{(1-r)^2}=\\frac{1+r}{1-r}.$</p>\n<p>We multiply by $u(w)\\ge0$ and take the mean value over the circle. The mean value of $u(w)$ is $u(0)$. This gives the claim. In general we apply it to slightly smaller disks and go to the limit. $\\square$</p>\n<p>In $\\mathbb R^n$ the bounds are $\\frac{R^{n-2}(R-r)}{(R+r)^{n-1}}\\,u(x_0)$ and $\\frac{R^{n-2}(R+r)}{(R-r)^{n-1}}\\,u(x_0)$.</p>\n<p><strong>Consequence 1.</strong> Let $K$ be a compact subset of a connected open set $\\Omega$. Then there is a constant $C$ with $\\max_Ku\\le C\\min_Ku$ for <em>every</em> harmonic $u\\ge0$ on $\\Omega$. We connect the points of $K$ by chains of overlapping balls and use the theorem in each of them.</p>\n<p><strong>Consequence 2 (Liouville).</strong> A harmonic function on all of $\\mathbb R^n$ with $u\\ge0$ is constant. For we can fix $x$ and let $R\\to\\infty$. Both bounds go to $u(x_0)$. If $u$ is only bounded from below, we add a constant.</p>\n<p><strong>Consequence 3.</strong> Let $u_1\\le u_2\\le\\dots$ be harmonic on a connected open set. If the values at one point are bounded, then the sequence converges everywhere to a harmonic function, uniformly on compact sets. We apply the inequality to the differences $u_m-u_n\\ge0$. The limit has the mean value property, so it is harmonic by section 2.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -278,7 +318,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -287,18 +331,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"subharmonic\">\n<h2>6. Subharmonic functions and Perron's method</h2>\n<p>Replace $\\Delta v = 0$ with the inequality $\\Delta v \\ge 0$ — equivalently, replace the MVP equation $v(x) = $ ball average by the inequality $v(x) \\le $ ball average. The resulting class of upper semicontinuous functions is the class of <strong>subharmonic functions</strong>. (Sign convention is a coin-flip; we follow the standard \"sub\" = below convention, so $v$ is subharmonic when its values sit below the harmonic majorant.)</p>\n<p>Examples:</p>\n<p>• If $f$ is holomorphic, $\\log|f|$ is subharmonic — the elementary proof is the Jensen formula.<br>\n• Any convex function of a harmonic function is subharmonic (Jensen's inequality at the level of averages).<br>\n• Maxima of finitely many subharmonic functions are subharmonic.</p>\n<p>The maximum principle still holds for subharmonic functions: $\\sup_{\\overline\\Omega} v = \\sup_{\\partial\\Omega} v$. This is the property that makes them useful — they let us <em>build</em> harmonic functions from below.</p>\n\n<h3>Perron's method</h3>\n<p>Given continuous boundary data $g$ on $\\partial \\Omega$, define the <em>Perron family</em></p>\n<p>$$\\mathcal{S}_g \\;=\\; \\{v\\colon\\Omega\\to\\mathbb{R} \\;:\\; v \\text{ subharmonic},\\ \\limsup_{y\\to\\zeta} v(y) \\le g(\\zeta)\\ \\forall\\zeta\\in\\partial\\Omega\\}.$$</p>\n<p>and set</p>\n<p>$$u(x) \\;=\\; \\sup\\,\\{v(x) \\;:\\; v \\in \\mathcal{S}_g\\}.$$</p>\n<p>Two near-miraculous facts:</p>\n<p>(i) <strong>$u$ is harmonic on $\\Omega$.</strong> The proof is \"harmonic lifting\": on any small ball $B \\subset\\Omega$, replace $v$ by its Poisson integral on $B$, get a larger element of $\\mathcal{S}_g$, and conclude that $u$ equals the Poisson integral of itself on every small ball.<br>\n(ii) <strong>$u$ achieves $g$ on $\\partial\\Omega$ at every <em>regular boundary point</em>.</strong> A boundary point $\\zeta$ is regular when there is a <em>barrier</em> — a subharmonic function near $\\zeta$ that vanishes at $\\zeta$ and is strictly negative everywhere else. For \"nice\" domains (e.g. bounded with $C^1$ boundary in $\\mathbb{R}^n$, or simply connected planar domains with more than one boundary point) every boundary point is regular.</p>\n\n<div class=\"note\"><strong>The classical bad point: Lebesgue spine.</strong> In $\\mathbb{R}^3$ remove a thin spike pointing into a region. The tip of the spike is a boundary point that admits no barrier — Perron's $u$ exists, but it does not achieve the boundary value at the tip. Pathologies of this kind delineate the boundary regularity theory and motivate Wiener's criterion.</div>\n\n"
+          "html": "<section id=\"subharmonic\">\n<h2>6. From below to the solution</h2>\n<p>For a region of any shape there is no formula. But we can start with a function that is too small and lift it, step by step. We try this on a small board. A cell inside has four neighbours, and a <strong>lift</strong> replaces its value by the mean value of the neighbours.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "harmonic-functions-perron-supremum",
+          "slug": "potential-planes",
           "params": {
-            "widgetId": "w-perron",
-            "title": "Perron's sup of subharmonic competitors",
-            "hint": "add competing subharmonic candidates, watch the supremum approach the harmonic Poisson extension",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"per-data\">boundary data:</label>\n    <select id=\"per-data\">\n      <option value=\"cos\" selected>cos θ</option>\n      <option value=\"cos2\">cos 2θ</option>\n      <option value=\"step\">step ±1</option>\n    </select>\n    <label for=\"per-n\">family size:</label>\n    <input id=\"per-n\" type=\"range\" min=\"1\" max=\"20\" step=\"1\" value=\"6\">\n    <span class=\"small\" id=\"per-nlabel\">6</span>\n  </div>\n  <svg id=\"per-svg\" viewBox=\"0 0 720 320\" width=\"720\" height=\"320\"><title>Perron supremum visualizer</title></svg>\n  <div class=\"readout\" id=\"per-readout\"></div>",
-            "sectionComment": "---------- Section 6: Perron supremum ----------",
-            "bodyScript": "  const svg = document.getElementById(\"per-svg\");\n  if(!svg) return;\n  const datasets = {\n    cos:   th=>Math.cos(th),\n    cos2:  th=>Math.cos(2*th),\n    step:  th=>(Math.sin(th)>0?1:-1)\n  };\n  function poisson(r, theta, g){\n    const N = 200;\n    let s = 0;\n    for(let k=0;k<N;k++){\n      const phi = 2*Math.PI*k/N;\n      const Pr = (1 - r*r)/(1 - 2*r*Math.cos(theta-phi) + r*r);\n      s += Pr * g(phi);\n    }\n    return s/N;\n  }\n  // genuine subharmonic competitor: v_k(z) = g(θ_k) + M*(|z − e^{iθ_k}|^2 − 4). Since Δ(|z−w|^2) = 4 > 0, each v_k is SUBHARMONIC; on the unit disk |z−w|^2 ∈ [0,4] so v_k ≤ g(θ_k) on ∂D, with v_k(e^{iθ_k}) = g(θ_k) − 4M and v_k = g(θ_k) at the antipode. Max-of-subharmonic is subharmonic.\n  function buildSub(family, x, y){\n    let best = -Infinity;\n    for(const c of family){\n      // candidate v(z) = g(θ_k) + M*(|z − e^{iθ_k}|^2 − 4)\n      const dx = x - Math.cos(c.th), dy = y - Math.sin(c.th);\n      const d2 = dx*dx + dy*dy;\n      const v = c.val + c.M*(d2 - 4);\n      if(v>best) best=v;\n    }\n    return best;\n  }\n  function plot(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const g = datasets[document.getElementById(\"per-data\").value];\n    const n = parseInt(document.getElementById(\"per-n\").value, 10);\n    document.getElementById(\"per-nlabel\").textContent = String(n);\n    // sample boundary range\n    let gMin=Infinity,gMax=-Infinity;\n    for(let k=0;k<400;k++){ const v=g(2*Math.PI*k/400); gMin=Math.min(gMin,v); gMax=Math.max(gMax,v); }\n    const gAbs = Math.max(Math.abs(gMin), Math.abs(gMax), 1e-3);\n    // build family: n equally spaced θ_k, each contributes a subharmonic paraboloid v_k = g(θ_k) + M(|z-e^{iθ_k}|² − 4)\n    const family = [];\n    const M = 1.5;\n    for(let k=0;k<n;k++){\n      const th = 2*Math.PI*k/n;\n      family.push({th, val:g(th), M});\n    }\n    // diametral plot u along the real diameter [-1,1]\n    const px0 = 50, py0 = 30, pW = 300, pH = 240;\n    svg.appendChild(SVG(\"rect\",{x:px0, y:py0, width:pW, height:pH, fill:\"var(--bg)\", stroke:\"var(--line)\"}));\n    const yMid = py0+pH/2;\n    svg.appendChild(SVG(\"line\",{x1:px0, y1:yMid, x2:px0+pW, y2:yMid, stroke:\"var(--line)\", \"stroke-dasharray\":\"3 3\"}));\n    // exact harmonic Poisson extension on diameter (along the x-axis, θ = 0 / π)\n    const samp = 200;\n    let dExact = \"M\", dPerron = \"M\";\n    for(let k=0;k<=samp;k++){\n      const x = -0.99 + 1.98*k/samp;\n      // Poisson at point (x,0)\n      const r = Math.abs(x), th = (x>=0?0:Math.PI);\n      const ue = poisson(r, th, g)/gAbs;\n      const us = buildSub(family, x, 0)/gAbs;\n      const X = px0 + pW*k/samp;\n      const Ye = yMid - ue*(pH/2-10);\n      const Ys = yMid - us*(pH/2-10);\n      dExact += (k===0?\"\":\"L\") + X + \" \" + Ye + \" \";\n      dPerron += (k===0?\"\":\"L\") + X + \" \" + Ys + \" \";\n    }\n    svg.appendChild(SVG(\"path\",{d:dExact, fill:\"none\", stroke:\"var(--cyan)\", \"stroke-width\":2}));\n    svg.appendChild(SVG(\"path\",{d:dPerron, fill:\"none\", stroke:\"var(--yellow)\", \"stroke-width\":1.8, \"stroke-dasharray\":\"4 3\"}));\n    // labels\n    const tg = SVG(\"text\",{x:px0+8, y:py0+16, \"font-size\":11, fill:\"var(--cyan)\"}); tg.textContent = \"harmonic Poisson extension u(x,0)\"; svg.appendChild(tg);\n    const tp = SVG(\"text\",{x:px0+8, y:py0+32, \"font-size\":11, fill:\"var(--yellow)\"}); tp.textContent = \"Perron sup of \"+n+\" subharmonic competitors\"; svg.appendChild(tp);\n    // x ticks\n    for(const v of [-1,-0.5,0,0.5,1]){\n      const X = px0 + pW*(v+1)/2;\n      svg.appendChild(SVG(\"line\",{x1:X, y1:py0+pH-2, x2:X, y2:py0+pH+4, stroke:\"var(--mute)\"}));\n      const tt = SVG(\"text\",{x:X, y:py0+pH+16, \"text-anchor\":\"middle\", \"font-size\":10, fill:\"var(--mute)\"});\n      tt.textContent = String(v); svg.appendChild(tt);\n    }\n    // disk picture on right showing competitor locations\n    const cx = 530, cy = 170, R = 110;\n    svg.appendChild(SVG(\"circle\",{cx, cy, r:R, fill:\"none\", stroke:\"var(--line)\"}));\n    for(const c of family){\n      const X = cx + R*Math.cos(c.th), Y = cy - R*Math.sin(c.th);\n      const v = c.val/gAbs;\n      svg.appendChild(SVG(\"circle\",{cx:X, cy:Y, r:5, fill:heatColor(v), stroke:\"var(--ink)\", \"stroke-width\":1}));\n    }\n    const td = SVG(\"text\",{x:cx, y:cy-R-12, \"text-anchor\":\"middle\", \"font-size\":12, fill:\"var(--mute)\"});\n    td.textContent = \"competitor pegs on ∂D\"; svg.appendChild(td);\n    document.getElementById(\"per-readout\").textContent =\n      \"As n grows, the Perron supremum (yellow) climbs toward the harmonic Poisson extension (cyan). For continuous g and a regular domain, equality holds in the limit — that's Perron's theorem.\";\n  }\n  document.getElementById(\"per-data\").addEventListener(\"change\", plot);\n  document.getElementById(\"per-n\").addEventListener(\"input\", plot);\n  plot();"
+            "widgetId": "w-hf-lift",
+            "title": "Lift the cells",
+            "hint": "tap an inner cell to lift it",
+            "figure": "lift",
+            "controls": "<div class=\"row\" id=\"li-b\" role=\"group\" aria-label=\"Actions\"><button type=\"button\" data-v=\"all\">lift all once</button><button type=\"button\" data-v=\"again\">start again</button></div>"
           }
         },
         {
@@ -306,20 +353,35 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-perron"
+          "type": "raw",
+          "html": "<p>On the board each value is at most the mean value of its neighbours, at the start and after every lift. For functions on an open set we have the same notion.</p>\n<div class=\"ok\"><strong>Definition.</strong> A continuous function $v\\colon\\Omega\\to\\mathbb R$ is <strong>subharmonic</strong> if $v(x_0)$ is at most the mean value of $v$ on $\\partial B(x_0,r)$, for every closed ball $\\overline{B(x_0,r)}\\subset\\Omega$.</div>\n<p>One often allows functions that are only upper semicontinuous and may have the value $-\\infty$. We do not need this here, except for one example below.</p>\n<p><strong>Properties.</strong></p>\n<ul><li>If $v$ has continuous second derivatives, then it is subharmonic exactly if $\\Delta v\\ge0$. This follows from the formula for $m'(s)$ in section 2. On a line these are the convex functions.</li>\n<li>The maximum of two subharmonic functions is subharmonic, and so is a sum.</li>\n<li>A subharmonic function on a connected open set that has a largest value there is constant. The proof is the one of section 3.</li>\n<li>If $v$ is subharmonic, $h$ is harmonic, both are continuous on $\\overline\\Omega$ with $\\Omega$ bounded, and $v\\le h$ on the boundary, then $v\\le h$ everywhere. For $v-h$ is subharmonic.</li></ul>\n<p><strong>Examples.</strong> $x^2+y^2$ and $|x|$ are subharmonic. If $f$ is holomorphic and not constant $0$ on a connected open set, then $\\ln|f|$ is subharmonic, with the value $-\\infty$ at the zeros of $f$. Away from the zeros it is harmonic.</p>\n<h3>Perron's method</h3>\n<p>Let $\\Omega$ be bounded and $g$ continuous on $\\partial\\Omega$. Take <em>all</em> functions $v$ that are continuous on $\\overline\\Omega$, subharmonic on $\\Omega$, and satisfy $v\\le g$ on $\\partial\\Omega$. Let $u(x)$ be the supremum of all values $v(x)$.</p>\n<div class=\"ok\"><strong>Theorem (Perron).</strong> The function $u$ is harmonic on $\\Omega$. If the Dirichlet problem for $g$ has a solution, then $u$ is this solution.</div>\n<p><strong>Idea of the proof.</strong> The lift for functions works like this. Take a ball in $\\Omega$ and replace $v$ in the ball by the harmonic function with the same values on its boundary sphere, which exists by the formula of Poisson. The new function is at least as large, and it is again one of the allowed functions. So near a point we can use only functions $v$ that are harmonic in a ball. We choose them such that they grow and their values at the point go to $u$. By consequence 3 of section 5 the limit is harmonic, and one shows that it is $u$. If there is a solution $h$, then $v\\le h$ for all $v$, and $h$ is one of them. So $u=h$.</p>\n<h3>Does the solution take the right values on the edge?</h3>\n<p>Not always. Take the disk without its middle point. The boundary is the circle and the point $0$. We want $u=0$ on the circle and $u=1$ at the point. To see what happens, we first cut out a small disk of radius $\\varepsilon$ instead of the point. We do the same with a ball in space.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "potential-planes",
+          "params": {
+            "widgetId": "w-hf-hole",
+            "title": "A small hole",
+            "hint": "choose the disk or the ball; make the radius $\\varepsilon$ of the hole smaller",
+            "figure": "hole",
+            "controls": "<div class=\"row\" id=\"ho-d\" role=\"group\" aria-label=\"The region\"><button type=\"button\" data-v=\"plane\">disk</button><button type=\"button\" data-v=\"space\">ball</button></div><div class=\"row\"><label for=\"ho-k\">$\\varepsilon$</label><input id=\"ho-k\" type=\"range\" min=\"1\" max=\"6\" step=\"1\" value=\"1\" aria-label=\"The size of the hole\"><span id=\"ho-k-v\" class=\"small\"></span></div>"
+          }
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./complex-analysis.html#analyticity\">Analyticity = holomorphy</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./advanced-complex-analysis.html#scv\">Advanced complex analysis</a> · Several complex variables</div>\n    <div><a href=\"./several-complex-variables.html#psh\">Several complex variables &amp; Stein manifolds</a> · Plurisubharmonic functions and the Levi form</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<p>In the limit the hole has no effect. This agrees with section 4: a bounded harmonic function on the disk without the middle point extends to the whole disk. It is $0$ on the circle, so it is $0$ everywhere, and it cannot go to $1$ at the point.</p>\n<div class=\"ok\"><strong>Definition.</strong> A point $p\\in\\partial\\Omega$ is <strong>regular</strong> if, for every continuous $g$, the function $u$ of Perron satisfies $u(x)\\to g(p)$ for $x\\to p$.</div>\n<div class=\"ok\"><strong>Theorem.</strong> A point $p\\in\\partial\\Omega$ is regular if there is a <strong>barrier</strong>: a continuous function $b$ on $\\overline\\Omega$ that is subharmonic on $\\Omega$, with $b(p)=0$ and $b\\lt0$ at all other points. If all boundary points are regular, then the Dirichlet problem has a solution for every continuous $g$.</div>\n<p><strong>Example.</strong> Suppose that a closed ball touches $\\overline\\Omega$ from outside, only at $p$. Let its centre be $c$ and its radius $\\rho$. In the plane $b(x)=\\ln\\frac{\\rho}{|x-c|}$ is a barrier, and in space $b(x)=\\frac1{|x-c|}-\\frac1\\rho$. So all points of a smooth boundary are regular, and all corners of a square too.</p>\n<p>In the plane a point is always regular if it lies on a connected piece of the complement of $\\Omega$ that has more than one point. In space this is false. Lebesgue found a ball into which a very thin spike is pushed from outside, and the tip of the spike is not regular. The spike is a connected set, but it is too thin to hold the temperature.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -328,7 +390,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./complex-analysis.html#analyticity\">Analyticity = holomorphy</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./advanced-complex-analysis.html#scv\">Advanced complex analysis</a> · Several complex variables</div>\n    <div><a href=\"./several-complex-variables.html#psh\">Several complex variables &amp; Stein manifolds</a> · Plurisubharmonic functions and the Levi form</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -337,7 +419,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"outro\">\n<h2>7. Connections</h2>\n\n<p>Harmonic functions are the genus-zero case of every theorem about elliptic and parabolic PDEs — once mean-value, maximum, and Harnack are internalised, the analysis of broader linear and nonlinear equations becomes incremental.</p>\n\n<h3>Complex analysis</h3>\n\n<p>The real and imaginary parts of a holomorphic function are conjugate harmonic functions; <a href=\"./complex-analysis.html#analyticity\">analyticity</a> and the Cauchy–Riemann equations are the genus-1 enrichment. The Poisson integral on the disk is the harmonic counterpart of the <a href=\"./complex-analysis.html#cauchy-integral-formula\" data-auto-inline-link=\"1\" data-concept-id=\"cauchy-integral-formula\" data-blurb=\"$f(a) = \\tfrac{1}{2\\pi i}\\oint f(z)/(z-a)\\,dz$: boundary values determine interior values on a closed disk, and differentiation under the integral makes holomorphic functions $C^\\infty$.\">Cauchy integral formula</a>.</p>\n\n<h3>Partial differential equations</h3>\n\n<p><a href=\"./partial-differential-equations.html#laplace\">The Laplace equation</a> is just one — the elliptic — vertex of the elliptic / parabolic / hyperbolic triangle. Heat-equation regularity is parabolic Harnack; the Cauchy problem for the wave equation has no maximum principle. Harmonic theory is the test case for every weak-solution / regularity machine.</p>\n\n<h3>Probability and Brownian motion</h3>\n\n<p>A function $u$ is harmonic on a domain $\\Omega$ iff $u(B_t)$ is a martingale until $B_t$ exits $\\Omega$. Mean-value and maximum principles fall out of optional stopping; Dirichlet problems become Brownian-motion exit-distribution computations. <a href=\"./stochastic-calculus.html#feynman-kac\">Feynman–Kac</a> is the conceptual peak.</p>\n\n<h3>Geometric analysis</h3>\n\n<p>Riemannian-manifold harmonic functions (defined by the Laplace–Beltrami operator) sit at the heart of <a href=\"./riemannian-geometry.html\">Riemannian geometry</a>; harmonic forms compute de Rham cohomology (Hodge theory); harmonic maps generalise to nonlinear targets and feed minimal-surface theory.</p>\n\n<p class=\"small\" style=\"margin-top:2.5rem\">Open frontiers: non-divergence-form regularity (Krylov–Safonov), free-boundary problems (obstacle problem, Stefan), harmonic measure and the Wolff distortion theorem, and the Calderón–Zygmund machinery that turns harmonic theory into a singular-integral / $L^p$ theory of operators.</p>\n</section>\n"
+          "html": "<section id=\"outro\">\n<h2>7. Where to go next</h2>\n<ul>\n<li><strong>Random walks.</strong> A walker starts at a cell of the board in section 6 and goes to a random neighbour in each step, until the walker reaches the edge. The expected value at the end is the solution. With <a href=\"./stochastic-calculus.html\">Brownian motion</a> instead of a walk this is true for the Dirichlet problem, and the Poisson kernel tells where the motion leaves the disk.</li>\n<li><strong>Complex analysis.</strong> If $u$ is harmonic and $f$ is holomorphic, then $u\\circ f$ is harmonic. So a <a href=\"./complex-analysis.html\">conformal map</a> carries solutions from the disk to other regions. Functions with boundary values are studied further on the page on <a href=\"./advanced-complex-analysis.html#hardy-spaces\">Hardy spaces</a>.</li>\n<li><strong>Other equations.</strong> The <a href=\"./partial-differential-equations.html#heat\">heat equation</a> also has a maximum principle. The wave equation has none.</li>\n<li><strong>Curved spaces.</strong> On a <a href=\"./riemannian-geometry.html\">Riemannian manifold</a> there is an operator like $\\Delta$ too. On a closed manifold all harmonic functions are constant on each component, but there are harmonic differential forms, and they count the holes of the manifold.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

@@ -70,9 +70,9 @@ export const ratio = (s) => ratios(s.s)[s.k * PER];
 
 /** @type {Record<Mode, import('./chart-scene.mjs').ChartSpec[]>} */
 const CHARTS = {
-  means: [{ x: [0, 3], y: [0, 10], title: 'the numbers', every: { x: 1, y: 2 } }, { x: [-5, 5], y: [0, 10], title: 'mean for each p', every: { x: 2, y: 2 } }],
+  means: [{ x: [0, 3], y: [0, 10], title: 'the numbers', every: { x: 1, y: 2 } }, { x: [-5, 5], y: [0, 10], title: 'mean for each p', every: { x: 5, y: 2 } }],
   young: [{ x: [0, 2.4], y: [0, 2.4], square: true, title: 'two areas', every: { x: 1, y: 1 } }, { x: [0, 3], y: [0, 2.8], title: 'both sides', every: { x: 1, y: 1 } }],
-  spread: [{ x: [-6.6, 6.6], y: [-4.9, 8.3], square: true, title: 'the triples' }, { x: [0, 3.1], y: [0, 13], title: 'sums of the largest', every: { x: 1, y: 4 } }],
+  spread: [{ x: [-6.6, 6.6], y: [-4.9, 8.3], square: true, title: 'the triples' }, { x: [0, 3.1], y: [0, 13], title: 'largest sums', every: { x: 1, y: 4 } }],
   hardy: [{ x: [0, 10.9], y: [0, 1.1], title: 'the first ten', every: { x: 2, y: 0.5 } }, { x: [0, 5.3], y: [0, 4.4], title: 'ratio over log N', every: { x: 1, y: 1 } }],
 };
 /** The size the build draws each mode at. @param {Mode} _mode @returns {[number, number]} */
@@ -242,7 +242,7 @@ export function scene(mode, s, w, h, { measure } = {}) {
     curve('curve', 0, power(e, 2.4), bold); curve('box', 0, [[0, v], [u, v], [u, 0]], 'stroke:var(--pink);stroke-width:2;stroke-dasharray:5 4', false); mark('w', '(u, v)', 'pink', 0, [s.w]);
     region('product', 1, u * v ? box(1, 0, u * v, 0.35) : [], 'pink'); region('sumA', 1, A ? box(2, 0, A, 0.35) : [], 'blue'); region('sumB', 1, B ? box(2, A, A + B, 0.35) : [], 'green');
   } else if (mode === 'spread') {
-    region('triangle', 0, [place([12, 0, 0]), place([0, 12, 0]), place([0, 0, 12])], 'mute', 'stroke-width:1.6;fill:none');
+    curve('triangle', 0, [place([12, 0, 0]), place([0, 12, 0]), place([0, 0, 12]), place([12, 0, 0])], 'stroke:var(--mute);stroke-width:1.6;stroke-linejoin:round');
     const [a, b, c] = [...s.x].sort((i, j) => j - i), hex = /** @type {T[]} */ ([[a, b, c], [b, a, c], [c, a, b], [c, b, a], [b, c, a], [a, c, b]]); region('hexagon', 0, hex.map(place), 'pink');
     dots('even', 0, [[0, 0]], 'ink', 6); mark('x', 'x', 'pink', 0, [place(s.x)]); mark('y', 'y', 'blue', 0, [place(s.y)]);
     curve('sumsx', 1, sums(s.x).map((v, i) => [i, v]), 'stroke:var(--pink);stroke-width:3;stroke-linejoin:round'); curve('sumsy', 1, sums(s.y).map((v, i) => [i, v]), flat);

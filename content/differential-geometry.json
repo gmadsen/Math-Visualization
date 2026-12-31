@@ -651,61 +651,16 @@
         {
           "type": "widget",
           "id": "w-hol",
-          "slug": "surface-viewer",
+          "slug": "holonomy-sphere",
           "params": {
-            "interaction": "standard",
             "widgetId": "w-hol",
-            "svgId": "hl-svg",
             "title": "Parallel transport and holonomy on the sphere",
-            "hint": "transport a tangent vector around a loop · drag to rotate",
-            "viewBox": "-240 -180 480 360",
-            "svgWidth": "100%",
-            "svgStyle": "max-width:640px;height:auto",
-            "outputId": "hl-out",
-            "controls": [
-              {
-                "kind": "select",
-                "id": "hl-pick",
-                "label": "loop:",
-                "options": [
-                  {
-                    "value": "triangle",
-                    "label": "octant triangle (3 right angles)",
-                    "selected": true
-                  },
-                  {
-                    "value": "latitude",
-                    "label": "latitude circle at θ₀"
-                  },
-                  {
-                    "value": "small",
-                    "label": "small geodesic triangle"
-                  }
-                ]
-              },
-              {
-                "kind": "slider",
-                "id": "hl-theta",
-                "label": "θ₀:",
-                "min": 100,
-                "max": 1400,
-                "step": 5,
-                "init": 700
-              }
-            ],
-            "initialYaw": 0.6,
-            "initialPitch": 0.5,
-            "sectionComment": "====================== §8 Holonomy (parallel transport) ======================",
-            "bodyScript": "  const svg=$('#hl-svg'), pick=$('#hl-pick'), thetaS=$('#hl-theta'), out=$('#hl-out');\n\n  function draw(){\n    svg.innerHTML='';\n    const key = pick.value;\n    const yaw = view.yaw, pitch = view.pitch;\n    // decimate wireframe density during drag\n    const Nlat = view.dragging ? 30 : 60;\n    const Nmer = view.dragging ? 30 : 60;\n    // draw sphere wireframe\n    const R = 1;\n    // latitudes\n    for(let k=-4;k<=4;k++){\n      const lat = k*Math.PI/10;\n      let d='';\n      for(let j=0;j<=Nlat;j++){\n        const lon = -Math.PI + 2*Math.PI*j/Nlat;\n        const P=[R*Math.cos(lat)*Math.cos(lon), R*Math.cos(lat)*Math.sin(lon), R*Math.sin(lat)];\n        const pp = proj3(P,yaw,pitch);\n        d += (j===0?'M':'L') + pp[0]*140 + ' ' + (-pp[1]*140) + ' ';\n      }\n      svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--line)','stroke-width':0.7}));\n    }\n    // meridians\n    for(let k=0;k<12;k++){\n      const lon = k*Math.PI/6;\n      let d='';\n      for(let j=0;j<=Nmer;j++){\n        const lat = -Math.PI/2 + Math.PI*j/Nmer;\n        const P=[R*Math.cos(lat)*Math.cos(lon), R*Math.cos(lat)*Math.sin(lon), R*Math.sin(lat)];\n        const pp = proj3(P,yaw,pitch);\n        d += (j===0?'M':'L') + pp[0]*140 + ' ' + (-pp[1]*140) + ' ';\n      }\n      svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--line)','stroke-width':0.6}));\n    }\n    svg.appendChild(SVG('circle',{cx:0,cy:0,r:140,fill:'none',stroke:'var(--line)','stroke-width':1}));\n\n    let holonomyAngle = 0;\n    let areaEnclosed = 0;\n\n    if(key === 'triangle'){\n      // octant: equator from (1,0,0) to (0,1,0), then to north pole (0,0,1), then back to (1,0,0)\n      // three geodesic arcs — each a quarter-circle\n      const arcs = [\n        { // equator, from e1 to e2\n          P:(t)=>[Math.cos(t), Math.sin(t), 0], tMin:0, tMax:Math.PI/2\n        },\n        { // meridian at lon=π/2, from e2 to N\n          P:(t)=>[0, Math.cos(t), Math.sin(t)], tMin:0, tMax:Math.PI/2\n        },\n        { // meridian at lon=0, from N back to e1\n          P:(t)=>[Math.sin(t), 0, Math.cos(t)], tMin:0, tMax:Math.PI/2\n        }\n      ];\n      drawArcs(arcs, yaw, pitch);\n      holonomyAngle = Math.PI/2;  // area = π/2, K=1, so ∫K dA = π/2\n      areaEnclosed = Math.PI/2;\n    } else if(key === 'latitude'){\n      const lat = Math.PI/2 - (+thetaS.value/1000);  // θ₀ = polar angle\n      let d='';\n      for(let j=0;j<=80;j++){\n        const lon = 2*Math.PI*j/80;\n        const P = [R*Math.cos(lat)*Math.cos(lon), R*Math.cos(lat)*Math.sin(lon), R*Math.sin(lat)];\n        const pp = proj3(P,yaw,pitch);\n        d += (j===0?'M':'L') + pp[0]*140 + ' ' + (-pp[1]*140) + ' ';\n      }\n      svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--cyan)','stroke-width':2.5}));\n      // enclosed area above latitude θ₀ (measured from north pole with polar angle θ = π/2 − lat):\n      // A = 2π R² (1 − cos θ) where θ = polar angle from pole\n      const polar = Math.PI/2 - lat;\n      areaEnclosed = 2*Math.PI*(1 - Math.cos(polar));\n      holonomyAngle = areaEnclosed;  // ∫K dA on unit sphere\n      // draw rotated vector on latitude\n      const lon0 = 0;\n      const P0 = [R*Math.cos(lat)*Math.cos(lon0), R*Math.cos(lat)*Math.sin(lon0), R*Math.sin(lat)];\n      const pp0 = proj3(P0,yaw,pitch);\n      // initial tangent vector pointing east (∂/∂φ direction)\n      const east = [-Math.sin(lon0), Math.cos(lon0), 0];\n      const ppEast = proj3(vadd(P0, vscl(east, 0.3)), yaw, pitch);\n      drawArrow(svg, [pp0[0]*140, -pp0[1]*140], [ppEast[0]*140, -ppEast[1]*140],\n        {color:'var(--yellow)', markerId:'hl-v0', width:2.2, pad2:6});\n      // after transport: rotated by -holonomyAngle in tangent plane\n      const north = vcross(vnorm(P0), east);\n      const rotV = vadd(vscl(east, Math.cos(holonomyAngle)), vscl(north, Math.sin(holonomyAngle)));\n      const ppR = proj3(vadd(P0, vscl(rotV, 0.3)), yaw, pitch);\n      drawArrow(svg, [pp0[0]*140, -pp0[1]*140], [ppR[0]*140, -ppR[1]*140],\n        {color:'var(--pink)', markerId:'hl-vR', width:2.2, pad2:6});\n    } else {\n      // small geodesic triangle near north pole\n      const eps = +thetaS.value/2000;\n      const arcs = [\n        {P:(t)=>{const lat=Math.PI/2 - eps, lon=2*Math.PI*t/3;\n          return [Math.cos(lat)*Math.cos(lon), Math.cos(lat)*Math.sin(lon), Math.sin(lat)];},\n          tMin:0, tMax:1},\n        {P:(t)=>{const lat=Math.PI/2 - eps, lon=2*Math.PI*(1+t)/3;\n          return [Math.cos(lat)*Math.cos(lon), Math.cos(lat)*Math.sin(lon), Math.sin(lat)];},\n          tMin:0, tMax:1},\n        {P:(t)=>{const lat=Math.PI/2 - eps, lon=2*Math.PI*(2+t)/3;\n          return [Math.cos(lat)*Math.cos(lon), Math.cos(lat)*Math.sin(lon), Math.sin(lat)];},\n          tMin:0, tMax:1},\n      ];\n      drawArcs(arcs, yaw, pitch);\n      areaEnclosed = 2*Math.PI*(1 - Math.cos(eps));\n      holonomyAngle = areaEnclosed;\n    }\n\n    function drawArcs(arcs, yaw, pitch){\n      for(const a of arcs){\n        let d='';\n        for(let j=0;j<=40;j++){\n          const t = a.tMin + (a.tMax-a.tMin)*j/40;\n          const pp = proj3(a.P(t), yaw, pitch);\n          d += (j===0?'M':'L') + pp[0]*140 + ' ' + (-pp[1]*140) + ' ';\n        }\n        svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--cyan)','stroke-width':2.5}));\n      }\n    }\n\n    out.textContent =\n      `loop type: ${key}\\n` +\n      `enclosed area = ${areaEnclosed.toFixed(4)}\\n` +\n      `∫ K dA = ${areaEnclosed.toFixed(4)}   (K ≡ 1 on unit sphere)\\n` +\n      `holonomy angle = ${holonomyAngle.toFixed(4)} rad = ${(holonomyAngle*180/Math.PI).toFixed(2)}°\\n` +\n      `(cyan = loop, yellow = initial vector, pink = transported vector)\\n` +\n      `yaw ${yaw.toFixed(2)} · pitch ${pitch.toFixed(2)} — drag to rotate`;\n  }\n  pick.addEventListener('change',draw);\n  thetaS.addEventListener('input',draw);\n  const view = make3DDraggable(svg, draw, { yaw: 0.6, pitch: 0.5 });\n  draw();"
+            "hint": "predict whether $v_0$ returns unchanged, then step or play around the loop and compare $v(1)$ with $v_0$"
           }
         },
         {
           "type": "raw",
           "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-hol"
         },
         {
           "type": "raw",

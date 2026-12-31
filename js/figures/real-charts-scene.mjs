@@ -71,9 +71,12 @@ export function ovals(s) {
     }
     if (!inn && !edge) holes++;
   }
-  const out = { ovals: parts[0] + parts[1] - 1, nested: holes > 0, crossed: s.e === 0 && s.d === 0 };
+  const dot = s.e === 16 && s.d === 0 ? 1 : 0; // the single point in the middle is not an oval
+  const out = { ovals: parts[0] + parts[1] - 1 - dot, nested: holes > dot, crossed: s.e === 0 && s.d === 0 };
   known.set(key, out); return out;
 }
+/** The points of the curve with no other point near them: where the left side is lowest, with the value −9, and at 0, where it has a hill of the height 16. @param {State} s @returns {V[]} */
+export const single = ({ e, d }) => (d ? [] : e === -9 ? [[Math.sqrt(2.5), 0], [-Math.sqrt(2.5), 0], [0, Math.sqrt(2.5)], [0, -Math.sqrt(2.5)]] : e === 16 ? [[0, 0]] : []);
 /** @type {Map<string, [V, V][]>} */
 const drawn = new Map();
 /** The curve level = 0 as short pieces. @param {State} s @returns {[V, V][]} */
@@ -263,9 +266,9 @@ export function scene(mode, s, w, h, { measure } = {}) {
   /** Upright lines that fill the region between two graphs. @param {string} id @param {number} k @param {(x: number) => [number, number] | null} span */
   const wash = (id, k, span) => { const { x: [l, r] } = CHARTS[mode][k], n = 160, wide = Math.abs(px(k, [r, 0])[0] - px(k, [l, 0])[0]) / n; strokes.push({ id, chart: k, css: `stroke:var(--blue);stroke-opacity:0.25;stroke-width:${(wide + 0.02).toFixed(2)}`, d: Array.from({ length: n }, (_, i) => { const x = l + ((r - l) * (i + 0.5)) / n, y = span(x); if (!y) return ''; const p = px(k, [x, y[0]]), q = px(k, [x, y[1]]); return `M${p[0].toFixed(2)},${p[1].toFixed(1)}L${q[0].toFixed(2)},${q[1].toFixed(1)}`; }).join('') }); };
   if (mode === 'sturm') {
-    hor('h', 0, 0);
+    curve('h', 0, [[CHARTS.sturm[0].x[0], 0], [CHARTS.sturm[0].x[1], 0]], AXIS); // the names a and b keep clear of it
     graph('p2', 0, CHAIN[2], `stroke:var(--violet);stroke-width:1.5${DASH}`); graph('p1', 0, CHAIN[1], `stroke:var(--green);stroke-width:1.5${DASH}`); graph('p0', 0, CHAIN[0], 'stroke:var(--blue);stroke-width:2.5');
-    curve('span', 0, s.a < s.b ? [[s.a, 0], [s.b, 0]] : [], 'stroke:var(--yellow);stroke-width:4', false);
+    curve('span', 0, s.a < s.b ? [[s.a, 0], [s.b, 0]] : [], 'stroke:var(--yellow);stroke-width:4');
     mark('a', 'a', 'yellow', 0, [[s.a, 0]]); mark('b', 'b', 'yellow', 0, [[s.b, 0]]);
   } else if (mode === 'cusp') {
     hor('h', 0, 0); hor('h1', 1, 0); ver('v1', 1, 0);
@@ -285,6 +288,9 @@ export function scene(mode, s, w, h, { measure } = {}) {
     const ring = (/** @type {number} */ u, /** @type {number} */ v) => range(90).map((k) => /** @type {V} */ ([u * Math.cos(2 * Math.PI * k), v * Math.sin(2 * Math.PI * k)]));
     curve('e1', 0, ring(2, 1), `${AXIS}${DASH}`, false); curve('e2', 0, ring(1, 2), `${AXIS}${DASH}`, false);
     strokes.push({ id: 'curve', chart: 0, css: 'stroke:var(--blue);stroke-width:2.5;stroke-linecap:round', d: pieces(s).map(([p, q]) => { const u = px(0, p), v = px(0, q); return `M${u[0].toFixed(1)},${u[1].toFixed(1)}L${v[0].toFixed(1)},${v[1].toFixed(1)}`; }).join('') });
+    // Single points of the curve, where no sign changes.
+    const lone = single(s);
+    if (lone.length) strokes.push({ id: 'points', chart: 0, css: 'stroke:var(--blue);stroke-width:8;stroke-linecap:round', d: lone.map((z) => { const p = px(0, z); return `M${p[0].toFixed(1)},${p[1].toFixed(1)}l0.1,0`; }).join('') });
   }
   return fig.finish();
 }

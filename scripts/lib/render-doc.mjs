@@ -160,11 +160,12 @@ export async function renderDocWithRanges(doc) {
  * `section`, `body` parts) plus `blocks`, the rendered section blocks (the
  * block ranges of renderDocWithRanges(), without offsets) that fill the
  * `sections` part. For a renderer that writes its own <head> and <body>
- * around the template's (the Astro build).
+ * around the template's (the Astro build). `barExtra` is markup of that
+ * renderer's own for the end of the top bar's panel.
  */
-export async function renderDocPage(doc) {
+export async function renderDocPage(doc, { barExtra = '' } = {}) {
   const blocks = await renderSections(doc, buildWidgetById(doc));
-  const page = shellPage(doc, blocks.map((r) => r.render).join(''), loadShellContext(repoRoot));
+  const page = shellPage(doc, blocks.map((r) => r.render).join(''), { ...loadShellContext(repoRoot), barExtra });
   return { ...page, blocks };
 }
 

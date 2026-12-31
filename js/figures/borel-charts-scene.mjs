@@ -220,8 +220,16 @@ export const GOALS = {
 const TITLES = { matrix: 'the columns of g and the lines it keeps', orbit: 'the orbit of z', flags: 'two flags', roots: 'two vectors and their reflections' };
 /** The part of the line through two points with |x|, |y| ≤ r. @param {V} p @param {V} q @param {number} r @returns {[V, V]} */
 function across(p, q, r) { const e = [q[0] - p[0], q[1] - p[1]]; let lo = -Infinity, hi = Infinity; for (const i of [0, 1]) if (e[i]) { const u = (-r - p[i]) / e[i], v = (r - p[i]) / e[i]; lo = Math.max(lo, Math.min(u, v)); hi = Math.min(hi, Math.max(u, v)); } return [[p[0] + lo * e[0], p[1] + lo * e[1]], [p[0] + hi * e[0], p[1] + hi * e[1]]]; }
-/** The two branches of the orbit, for t > 0 and t < 0, in the square with half side r. @param {State} s @param {number} r @returns {V[][]} */
-export function branches({ z, a, b }, r) {
+/** The greatest common divisor. @param {number} m @param {number} n @returns {number} */
+const gcd = (m, n) => (n ? gcd(n, m % n) : Math.abs(m));
+/**
+ * The real points of the orbit over the complex numbers, in the square with half side r, as two branches. If g divides both
+ * exponents, then t^g takes every value other than 0, so t^g = u runs through the real numbers u > 0 and u < 0. The exponent
+ * of a coordinate 0 plays no part.
+ * @param {State} s @param {number} r @returns {V[][]}
+ */
+export function branches({ z, a: m, b: n }, r) {
+  const g = gcd(z[0] ? m : 0, z[1] ? n : 0) || 1, a = z[0] ? m / g : 0, b = z[1] ? n / g : 0;
   return [1, -1].map((sign) => {
     const out = /** @type {V[]} */ ([]);
     for (let k = -400; k <= 400; k++) { const t = Math.exp(k / 60), p = /** @type {V} */ ([z[0] * sign ** a * t ** a, z[1] * sign ** b * t ** b]); if (Math.abs(p[0]) <= r && Math.abs(p[1]) <= r) out.push(p); }
@@ -287,7 +295,7 @@ export function scene(mode, s, w, h, { measure } = {}) {
       const z = /** @type {V} */ ([c[0] + (d + a / 4) * Math.cos((k * Math.PI) / 12), c[1] + d * Math.sin((k * Math.PI) / 12)]); if (z[0] - a / 2 < 1 || z[0] + a / 2 > w - 1 || z[1] - b / 2 < 24 || z[1] + b / 2 > h - 1) continue;
       const v = Math.min(...walls.map((x) => far(z, x)), ...others.map((x) => Math.hypot(z[0] - x[0], z[1] - x[1]) - 6), ...done.map((l) => Math.hypot(z[0] - l.cx, z[1] - l.cy) - 10)) - d / 8; if (v > most + 1e-9) { most = v; best = z; }
     }
-    out.labels.push({ id, text, color, cx: best[0], cy: best[1], box: { x: best[0] - a / 2, y: best[1] - b / 2, w: a, h: b } });
+    out.labels.push({ id, text, color, cx: best[0], cy: best[1], box: { x: best[0] - a / 2, y: best[1] - b / 2, w: a, h: b }, ok: true });
   }
   for (const c of out.charts) { c.spines = []; c.ticks = []; c.tickLabels = []; } // pictures, not plots: no axes
   return out;

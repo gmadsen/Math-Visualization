@@ -1,138 +1,41 @@
 {
   "topic": "harmonic-analysis-fourier",
   "title": "Harmonic analysis & Fourier theory",
-  "hero": "<section class=\"hero\">\n  <h1>Harmonic analysis &amp; Fourier theory</h1>\n  <p class=\"sub\">Decompose a function into waves, watch what survives. From the Hilbert basis $\\{e^{2\\pi inx}\\}$ on the circle to the self-dual Gaussian on $\\mathbb{R}$, and onward to Schwartz distributions, the uncertainty principle, and Pontryagin duality on locally compact abelian groups.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Harmonic analysis and Fourier theory</h1>\n  <p class=\"sub\">A sound consists of pure tones. In the same way we can build a function from simple waves. The Fourier transform tells how much of each wave we need. It turns derivatives into products, it shows why a short signal has no exact frequency, and it works on every commutative group with a suitable topology.</p>\n</section>",
   "sections": [
     {
       "id": "fourier-series",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"fourier-series\">\n<h2>1. Fourier series on the circle</h2>\n\n<p>Let $\\mathbb{T} = \\mathbb{R}/\\mathbb{Z}$ be the circle of circumference $1$. The exponentials</p>\n$$e_n(x) := e^{2\\pi i n x},\\qquad n\\in\\mathbb{Z}$$\n<p>are continuous, periodic, and pairwise orthogonal in $L^2(\\mathbb{T})$:</p>\n$$\\langle e_m, e_n\\rangle = \\int_0^1 e^{2\\pi i (m-n)x}\\,dx = \\delta_{mn}.$$\n<p>Stone–Weierstrass says trigonometric polynomials are dense in $C(\\mathbb{T})$, hence in $L^2(\\mathbb{T})$. So $\\{e_n\\}_{n\\in\\mathbb{Z}}$ is an <strong>orthonormal Hilbert basis</strong> of $L^2(\\mathbb{T})$, and every $f\\in L^2(\\mathbb{T})$ has the expansion</p>\n$$f(x) \\;=\\; \\sum_{n\\in\\mathbb{Z}} \\hat f(n)\\, e_n(x),\\qquad \\hat f(n) = \\int_0^1 f(x)\\, e^{-2\\pi i n x}\\,dx,$$\n<p>convergent in $L^2$. Pythagoras becomes <strong>Parseval / Plancherel</strong>:</p>\n$$\\int_0^1 |f(x)|^2\\,dx \\;=\\; \\sum_{n\\in\\mathbb{Z}} |\\hat f(n)|^2.$$\n\n<h3>Widget — sliding partial sums</h3>\n<p>Pick a function and watch the partial sum $S_N f = \\sum_{|n|\\le N} \\hat f(n) e_n$ approach $f$. Pay attention to the Gibbs overshoot near jumps of the square wave — about $9\\%$ even as $N\\to\\infty$.</p>\n\n"
+          "html": "<section id=\"fourier-series\">\n<h2>1. A sum of waves near a jump</h2>\n<p>A function of period $1$ is the same as a function on the circle $\\mathbb T=\\mathbb R/\\mathbb Z$. The simplest ones are the waves $\\sin(2\\pi kx)$ and $\\cos(2\\pi kx)$ with a whole number $k$. Can we build every periodic function from them? We try it with a function that is $1$ for $0\\lt x\\lt\\frac12$ and $-1$ for $-\\frac12\\lt x\\lt0$, and with a tent:</p>\n<p style=\"text-align:center\">$\\displaystyle \\frac4\\pi\\Bigl(\\sin2\\pi x+\\tfrac13\\sin6\\pi x+\\tfrac15\\sin10\\pi x+\\dots\\Bigr),$</p>\n<p style=\"text-align:center\">$\\displaystyle \\frac8{\\pi^2}\\Bigl(\\cos2\\pi x+\\tfrac19\\cos6\\pi x+\\tfrac1{25}\\cos10\\pi x+\\dots\\Bigr).$</p>\n<p>We add the first $m$ terms. The mean square error is the integral of the square of the difference over one period.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "harmonic-partial-sum",
+          "slug": "harmonic-planes",
           "params": {
-            "widgetId": "w-fs",
-            "title": "Partial Fourier sum $S_N f$",
-            "hint": "slide $N$, switch target",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"fs-fn\">target $f$</label>\n    <select id=\"fs-fn\">\n      <option value=\"square\">square wave</option>\n      <option value=\"triangle\" selected>triangle wave</option>\n      <option value=\"sawtooth\">sawtooth</option>\n      <option value=\"bump\">smooth bump</option>\n    </select>\n    <label for=\"fs-N\">$N$</label>\n    <input type=\"range\" id=\"fs-N\" min=\"1\" max=\"60\" step=\"1\" value=\"6\">\n    <span class=\"readout\" id=\"fs-N-out\" style=\"min-width:54px;flex:0 0 auto\">N = 6</span>\n  </div>\n  <svg id=\"fs-svg\" viewBox=\"0 0 620 280\" width=\"620\" height=\"280\"><title>Partial Fourier sum</title></svg>\n  <div class=\"readout\" id=\"fs-note\">Smooth bumps converge fast (exponentially in $N$). Discontinuous square wave shows the $\\sim 9\\%$ Gibbs overshoot regardless of $N$.</div>",
-            "sectionComment": "=============================== §1 Fourier-series widget ===============================",
-            "bodyScript": "  const svg = $('#fs-svg'), Nslider = $('#fs-N'), Nout = $('#fs-N-out'),\n        fnSel = $('#fs-fn'), note = $('#fs-note');\n  const W = 620, H = 280, padX = 28, padY = 22;\n  const x0 = padX, x1 = W - padX, midY = H/2;\n  const ampPx = (H/2 - padY);\n\n  const targets = {\n    square:   x => x < 0.5 ? 1 : -1,\n    triangle: x => 1 - 4*Math.abs(x - 0.5),\n    sawtooth: x => 2*x - 1,\n    bump:     x => Math.exp(-30*(x-0.5)*(x-0.5)) - 0.32365   // mean = √(π/30)·erf(√30/2)\n  };\n  // Numerical Fourier coefficients for the chosen target on [0,1].\n  // For symmetric/antisymmetric simple waves the closed forms exist,\n  // but a single quadrature works uniformly for all targets in the demo.\n  function coeffs(fn, N){\n    const M = 4096;\n    const re = new Array(2*N+1).fill(0), im = new Array(2*N+1).fill(0);\n    for(let k=0;k<M;k++){\n      const xk = (k+0.5)/M;\n      const fk = fn(xk);\n      for(let n=-N;n<=N;n++){\n        const phase = 2*Math.PI*n*xk;\n        re[n+N] += fk*Math.cos(phase)/M;\n        im[n+N] += -fk*Math.sin(phase)/M;\n      }\n    }\n    return {re, im};\n  }\n  function partial(c, N, x){\n    let s = 0;\n    for(let n=-N;n<=N;n++){\n      const phase = 2*Math.PI*n*x;\n      s += c.re[n+N]*Math.cos(phase) - c.im[n+N]*Math.sin(phase);\n    }\n    return s;\n  }\n\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const N = parseInt(Nslider.value, 10);\n    const fnName = fnSel.value;\n    const fn = targets[fnName];\n    Nout.textContent = `N = ${N}`;\n    // axes\n    const ax = SVG('line',{x1:x0,y1:midY,x2:x1,y2:midY,stroke:'var(--line)','stroke-width':1});\n    const ay = SVG('line',{x1:x0,y1:padY,x2:x0,y2:H-padY,stroke:'var(--line)','stroke-width':1});\n    svg.appendChild(ax); svg.appendChild(ay);\n    // x labels\n    [0,0.5,1].forEach(xx => {\n      const tx = SVG('text',{x:x0+(x1-x0)*xx, y:midY+16, 'font-size':11, fill:'var(--mute)','text-anchor':'middle'});\n      tx.textContent = xx === 0 ? '0' : (xx === 0.5 ? '½' : '1');\n      svg.appendChild(tx);\n    });\n\n    // target (dashed pink)\n    const Mp = 600;\n    let dT = '';\n    for(let i=0;i<=Mp;i++){\n      const xi = i/Mp;\n      const yi = fn(xi);\n      const px = x0 + (x1-x0)*xi;\n      const py = midY - ampPx*yi*0.85;\n      dT += (i===0?'M':'L') + px.toFixed(1) + ' ' + py.toFixed(1) + ' ';\n    }\n    svg.appendChild(SVG('path',{d:dT, fill:'none', stroke:'var(--pink)', 'stroke-width':1.4,\n      'stroke-dasharray':'4 3', opacity:'0.85'}));\n\n    // partial sum (yellow)\n    const c = coeffs(fn, N);\n    let dS = '';\n    for(let i=0;i<=Mp;i++){\n      const xi = i/Mp;\n      const yi = partial(c, N, xi);\n      const px = x0 + (x1-x0)*xi;\n      const py = midY - ampPx*yi*0.85;\n      dS += (i===0?'M':'L') + px.toFixed(1) + ' ' + py.toFixed(1) + ' ';\n    }\n    svg.appendChild(SVG('path',{d:dS, fill:'none', stroke:'var(--yellow)', 'stroke-width':1.8}));\n\n    // legend\n    const lg1 = SVG('text',{x:x1-180,y:padY+12,'font-size':12,fill:'var(--pink)'});\n    lg1.textContent = '— f(x)  (target, dashed)';\n    const lg2 = SVG('text',{x:x1-180,y:padY+30,'font-size':12,fill:'var(--yellow)'});\n    lg2.textContent = `— S_${N} f(x)  (partial sum)`;\n    svg.appendChild(lg1); svg.appendChild(lg2);\n\n    // contextual note\n    if(fnName === 'square'){\n      note.textContent = `Square wave at N = ${N}: Gibbs overshoot near the jumps stays at ~9% even as N grows. Mean-square error → 0; pointwise at the jump = mean of the two limits.`;\n    } else if(fnName === 'triangle'){\n      note.textContent = `Triangle wave at N = ${N}: continuous & piecewise-linear, so |hat f(n)| = O(1/n²). Convergence is uniform.`;\n    } else if(fnName === 'sawtooth'){\n      note.textContent = `Sawtooth at N = ${N}: jumps once per period, |hat f(n)| = O(1/n). Pointwise convergence to mean at the jump (Dirichlet).`;\n    } else {\n      note.textContent = `Smooth bump at N = ${N}: f ∈ C^∞ ⇒ |hat f(n)| decays faster than any polynomial. Convergence is exponentially fast.`;\n    }\n  }\n  Nslider.addEventListener('input', render);\n  fnSel.addEventListener('change', render);\n  render();"
+            "widgetId": "w-ha-series",
+            "title": "Height and width of a peak",
+            "hint": "choose the function and the number $m$ of terms",
+            "figure": "series",
+            "controls": "<div class=\"row\" id=\"se-k\" role=\"group\" aria-label=\"The function\"><button type=\"button\" data-v=\"jump\">a jump</button><button type=\"button\" data-v=\"tent\">a tent</button></div><div class=\"row\"><label for=\"se-m\">$m$</label><input id=\"se-m\" type=\"range\" min=\"1\" max=\"12\" step=\"1\" value=\"1\" aria-label=\"The number of terms\"><span id=\"se-m-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<h3>Pointwise convergence is harder than $L^2$ convergence</h3>\n<p>For $f\\in L^2(\\mathbb{T})$, $S_N f \\to f$ in $L^2$. The deeper question — <em>pointwise</em> a.e. — is the celebrated <strong>Carleson theorem</strong> (1966): for $f\\in L^2(\\mathbb{T})$, $S_N f(x) \\to f(x)$ for almost every $x$. Hunt later extended this to $L^p$ for $p>1$. In sharp contrast Kolmogorov constructed an $f\\in L^1(\\mathbb{T})$ whose Fourier series diverges <em>everywhere</em> — the $L^1$ side of the dichotomy is genuinely worse.</p>\n\n<div class=\"note\"><strong>Smoothness $\\to$ decay.</strong> If $f\\in C^k(\\mathbb{T})$ then $\\hat f(n) = O(|n|^{-k})$ — integration by parts $k$ times. Conversely, sufficiently fast decay of $\\hat f(n)$ forces $f$ to have many derivatives. This is the prototype of the <em>Schwartz duality</em> we'll exploit on $\\mathbb{R}$.</div>\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n  <p>The partial sums above rebuild a fixed function. Now invert it: draw the function, watch its spectrum. Sixty-four samples on the circle, the coefficients $c_k = \\frac1M\\sum_j f_j e^{-2\\pi i jk/M}$ — the Riemann-sum discretization of §1’s $\\hat f(k)$ — recomputed on every stroke, and $|c_k|$ shown as bars. Only the magnitudes appear: slide your spike sideways and the bars stay put — <em>phase</em> carries position. A near-sine is one bar. A sharp spike is the opposite — <em>every</em> bar lights up, because a feature narrow in $x$ must be wide in $k$. This is the exact dual of the wavelets page’s scalogram experiment: there the spike stayed local; here the global basis makes it pay everywhere. The readout runs the matching 95%-energy count (64 wavelet coefficients there, 32 one-sided harmonics here), so the two pages disagree about the same drawing — and remember the strip is a circle — a drawing with $f(0)\\neq f(1)$ hides a cliff at the seam, and the spectrum will say so. That disagreement <em>is</em> <a href=\"./wavelets.html#vs-fourier\" data-auto-inline-link=\"1\" data-concept-id=\"w-wavelet-vs-fourier\" data-blurb=\"Each wavelet $\\psi_{j,k}$ occupies a Heisenberg box of area $\\Delta x\\,\\Delta\\xi\\gtrsim 1$ centred at $(2^{-j}k,\\,2^j\\xi_0)$: high-frequency atoms are short and many, low-frequency atoms are long and few. This dyadic tiling tracks transients sharply where windowed Fourier (Gabor) — using a fixed-width window for every frequency — cannot.\">time–frequency localisation</a>.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "sketch-curve-2d",
-          "params": {
-            "widgetId": "w-fourier-sketch",
-            "svgId": "fourier-sketch-svg",
-            "outputId": "fourier-sketch-out",
-            "title": "Draw the function — the spectrum responds",
-            "hint": "sketch in the upper strip (one period on the circle); bars below are $|c_k|$ for all 32 harmonics. Draw a sharp spike and watch every one light up — narrow in $x$ means wide in $k$",
-            "svgTitle": "A sketchable periodic function whose Fourier coefficient magnitudes are displayed live as a bar spectrum, demonstrating that localized features spread across all frequencies",
-            "viewBox": "0 0 640 420",
-            "svgWidth": 640,
-            "svgHeight": 420,
-            "samples": 64,
-            "x0": 0,
-            "x1": 1,
-            "ymin": -1,
-            "ymax": 1,
-            "padB": 160,
-            "initialY": [
-              0,
-              0.059,
-              0.117,
-              0.174,
-              0.23,
-              0.283,
-              0.333,
-              0.381,
-              0.424,
-              0.464,
-              0.499,
-              0.529,
-              0.554,
-              0.574,
-              0.588,
-              0.597,
-              0.6,
-              0.597,
-              0.588,
-              0.574,
-              0.554,
-              0.529,
-              0.499,
-              0.464,
-              0.424,
-              0.381,
-              0.333,
-              0.283,
-              0.23,
-              0.174,
-              0.117,
-              0.059,
-              0,
-              -0.059,
-              -0.117,
-              -0.174,
-              -0.23,
-              -0.283,
-              -0.333,
-              -0.381,
-              -0.424,
-              -0.464,
-              -0.499,
-              -0.529,
-              -0.554,
-              -0.574,
-              -0.588,
-              -0.597,
-              -0.6,
-              -0.597,
-              -0.588,
-              -0.574,
-              -0.554,
-              -0.529,
-              -0.499,
-              -0.464,
-              -0.424,
-              -0.381,
-              -0.333,
-              -0.283,
-              -0.23,
-              -0.174,
-              -0.117,
-              -0.059
-            ],
-            "bodyScript": "\n  // DFT of the 64 samples read as one period on the circle:\n  // c_k = (1/M) sum_j f_j e^{-2 pi i jk/M}. Bars show |c_k| for k = 1..32\n  // (DC drawn separately); the readout runs the same 95%-energy sparsity\n  // count as the wavelets page's scalogram — the dual experiment.\n  const KSHOW=32; // all non-DC bins — energy can never hide above the display\n  function dft(ys){\n    const mags=[];\n    for(var k=0;k<=M/2;k++){\n      var re=0, im=0;\n      for(var j=0;j<M;j++){ const th=-2*Math.PI*j*k/M; re+=ys[j]*Math.cos(th); im+=ys[j]*Math.sin(th); }\n      mags.push(Math.hypot(re,im)/M);\n    }\n    return mags; // |c_0| .. |c_32|\n  }\n  function draw(ys){\n    G.innerHTML='';\n    var d2='';\n    for(var i=0;i<M;i++){ d2+=(i?'L':'M')+X(i).toFixed(1)+' '+Y(ys[i]).toFixed(1)+' '; }\n    G.appendChild(SVG('path',{d:d2,fill:'none',stroke:'var(--cyan)','stroke-width':2,'pointer-events':'none'}));\n    const mags=dft(ys);\n    // spectrum bars under the strip\n    const bx0=48, bx1=616, top=Y(-1)+24, BH=92, base=top+BH;\n    var maxM=0; for(var k0=1;k0<mags.length;k0++) maxM=Math.max(maxM,mags[k0]);\n    if(maxM<1e-6){ out.innerHTML='draw a signal \\u2014 the spectrum is empty (a constant is pure DC)'; return; }\n    const bw=(bx1-bx0)/KSHOW;\n    for(var k=1;k<=KSHOW;k++){\n      const h=BH*(mags[k]/maxM);\n      G.appendChild(SVG('rect',{x:(bx0+(k-1)*bw+2).toFixed(1),y:(base-h).toFixed(1),width:(bw-4).toFixed(1),height:Math.max(h,0.5).toFixed(1),\n        fill:'var(--violet)','fill-opacity':0.8,'pointer-events':'none'}));\n      if(k%8===0||k===1){\n        var kl=SVG('text',{x:(bx0+(k-1)*bw+bw/2).toFixed(1),y:base+13,'font-size':9,fill:'var(--mute)','text-anchor':'middle','pointer-events':'none'});\n        kl.textContent='k='+k; G.appendChild(kl);\n      }\n    }\n    G.appendChild(SVG('line',{x1:bx0,y1:base,x2:bx1,y2:base,stroke:'var(--line)','stroke-width':1,'pointer-events':'none'}));\n    var lg=SVG('text',{x:bx0,y:top-6,'font-size':11,fill:'var(--mute)','pointer-events':'none'});\n    lg.textContent='|c\\u2096| \\u2014 magnitude of the k-th Fourier coefficient'; G.appendChild(lg);\n    // sparsity over the non-DC harmonics (k = 1..32): #bars carrying 95% of energy\n    var tot=0; const sq=[];\n    for(var k2=1;k2<mags.length;k2++){ const e=mags[k2]*mags[k2]; sq.push(e); tot+=e; }\n    sq.sort(function(a,b){ return b-a; });\n    var acc=0, k95=0;\n    for(var s2=0;s2<sq.length;s2++){ acc+=sq[s2]; k95++; if(acc>=0.95*tot) break; }\n    // dominant harmonic + high-frequency share\n    var kStar=1, mStar=0, hi=0;\n    for(var k3=1;k3<mags.length;k3++){ if(mags[k3]>mStar){ mStar=mags[k3]; kStar=k3; }\n      if(k3>10) hi+=mags[k3]*mags[k3]; }\n    var msg='95% of the (non-DC) energy needs <b>'+k95+'</b> of 32 harmonics';\n    if(mStar*mStar>=0.7*tot&&k95<=2){\n      msg+=' \\u00b7 <span class=\"ok\">nearly a pure tone: one bar at k = '+kStar+'</span>';\n    } else if(hi>=0.35*tot||k95>=12){\n      msg+=' \\u00b7 <span class=\"bad\">spread far up the spectrum \\u2014 a feature narrow in x pays the global price in k (\\u0394x\\u00b7\\u0394\\u03be \\u2273 1, \\u00a75)</span>';\n    } else {\n      msg+=' \\u00b7 a fast-decaying spectrum \\u2014 the low harmonics carry it';\n    }\n    out.innerHTML=msg;\n  }\n"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-fourier-sketch"
+          "html": "<h3>Coefficients</h3>\n<p>It is easier to compute with $e_n(x)=e^{2\\pi inx}=\\cos2\\pi nx+i\\sin2\\pi nx$ for all whole numbers $n$. On the space $L^2(\\mathbb T)$ of the square-integrable functions we have the scalar product $\\langle f,g\\rangle=\\int_0^1f\\,\\overline g\\,dx$, and</p>\n<p style=\"text-align:center\">$\\displaystyle \\langle e_n,e_m\\rangle=\\int_0^1e^{2\\pi i(n-m)x}\\,dx=\\begin{cases}1&n=m\\\\0&n\\ne m.\\end{cases}$</p>\n<p>So the $e_n$ are orthonormal. The <strong>Fourier coefficients</strong> of $f$ are the numbers $\\hat f(n)=\\langle f,e_n\\rangle=\\int_0^1f(x)\\,e^{-2\\pi inx}\\,dx$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> The functions $e_n$ form an orthonormal basis of the <a href=\"./functional-analysis.html#hilbert\">Hilbert space</a> $L^2(\\mathbb T)$. So for each $f\\in L^2(\\mathbb T)$\n<p style=\"text-align:center\">$\\displaystyle f=\\sum_{n\\in\\mathbb Z}\\hat f(n)\\,e_n,\\qquad\\int_0^1|f|^2\\,dx=\\sum_{n\\in\\mathbb Z}|\\hat f(n)|^2.$</p>\nThe series converges in the mean square. The second formula is called <strong>Parseval's formula</strong>.</div>\n<p>This does not say that the sums converge at each point. If $\\sum|\\hat f(n)|$ is finite, as for the tent, then the series converges uniformly, that is, with the same error bound for all $x$. At a jump it cannot, because a uniform limit of continuous functions is continuous. For all $f\\in L^2(\\mathbb T)$ the series converges at almost every point. This is a deep theorem of Carleson.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./functional-analysis.html#hilbert\">Banach and Hilbert spaces</a></li>\n    <li><a href=\"./measure-theory.html#lp\">Lᵖ spaces</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./approximation-theory.html#mean\">Approximation Theory</a> · Approximation in the mean</div>\n    <div><a href=\"./hardy-spaces.html#boundary\">Hardy spaces and Banach algebras of functions</a> · Boundary values of Hardy functions</div>\n    <div><a href=\"./hardy-spaces.html#algebras\">Hardy spaces and Banach algebras of functions</a> · Characters and Wiener’s lemma</div>\n    <div><a href=\"./harmonic-analysis-fourier.html#fourier-transform\">Harmonic analysis &amp; Fourier theory</a> · Fourier transform on $\\mathbb{R}$</div>\n    <div><a href=\"./harmonic-analysis-fourier.html#pontryagin\">Harmonic analysis &amp; Fourier theory</a> · Pontryagin duality (teaser)</div>\n    <div><a href=\"./ordinary-differential-equations.html#sturm\">Ordinary differential equations</a> · Sturm–Liouville problems</div>\n    <div class=\"more\">… and 1 more.</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -141,19 +44,27 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-fs"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./functional-analysis.html#hilbert\">Banach and Hilbert spaces</a></li>\n    <li><a href=\"./measure-theory.html#lp\">Lᵖ spaces</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./approximation-theory.html#mean\">Approximation Theory</a> · Approximation in the mean</div>\n    <div><a href=\"./hardy-spaces.html#boundary\">Hardy spaces and Banach algebras of functions</a> · Boundary values of Hardy functions</div>\n    <div><a href=\"./hardy-spaces.html#algebras\">Hardy spaces and Banach algebras of functions</a> · Characters and Wiener’s lemma</div>\n    <div><a href=\"./harmonic-analysis-fourier.html#fourier-transform\">Harmonic analysis &amp; Fourier theory</a> · Fourier transform on $\\mathbb{R}$</div>\n    <div><a href=\"./harmonic-analysis-fourier.html#pontryagin\">Harmonic analysis &amp; Fourier theory</a> · Pontryagin duality (teaser)</div>\n    <div><a href=\"./ordinary-differential-equations.html#sturm\">Ordinary differential equations</a> · Sturm–Liouville problems</div>\n    <div class=\"more\">… and 1 more.</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -162,31 +73,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"fourier-transform\">\n<h2>2. Fourier transform on $\\mathbb{R}$</h2>\n\n<p>On the line we can no longer index by $\\mathbb{Z}$ — the dual variable $\\xi$ is itself continuous. With our chosen normalization (no extra $2\\pi$ factors floating around), define</p>\n$$\\hat f(\\xi) \\;:=\\; \\int_{\\mathbb{R}} f(x)\\, e^{-2\\pi i \\xi x}\\,dx,\\qquad f\\in L^1(\\mathbb{R}).$$\n<p>This integral converges absolutely; by dominated convergence, $\\hat f$ is continuous. The <strong>Riemann–Lebesgue lemma</strong> adds that $\\hat f(\\xi)\\to 0$ as $|\\xi|\\to\\infty$. So the transform sends $L^1(\\mathbb{R})$ continuously into $C_0(\\mathbb{R})$, with $\\|\\hat f\\|_\\infty \\le \\|f\\|_1$. (The image is dense but not all of $C_0$; surjectivity fails for subtle reasons.)</p>\n\n<h3>The big four properties</h3>\n<table class=\"plain\">\n<thead><tr><th>operation in $x$</th><th>operation in $\\xi$</th></tr></thead>\n<tbody>\n<tr><td>$\\tau_a f(x) = f(x-a)$ (translation)</td><td>$e^{-2\\pi i a \\xi}\\,\\hat f(\\xi)$ (modulation)</td></tr>\n<tr><td>$e^{2\\pi i b x} f(x)$ (modulation)</td><td>$\\hat f(\\xi - b)$ (translation)</td></tr>\n<tr><td>$f(\\lambda x)$, $\\lambda > 0$ (dilation)</td><td>$\\lambda^{-1}\\hat f(\\xi/\\lambda)$</td></tr>\n<tr><td>$\\overline{f(x)}$</td><td>$\\overline{\\hat f(-\\xi)}$</td></tr>\n<tr><td>$f'(x)$</td><td>$2\\pi i \\xi\\,\\hat f(\\xi)$</td></tr>\n<tr><td>$-2\\pi i x f(x)$</td><td>$\\hat f'(\\xi)$</td></tr>\n</tbody>\n</table>\n<p>The \"differentiation $\\leftrightarrow$ multiplication by polynomial\" interchange is the engine that turns linear constant-coefficient PDEs into algebraic equations on the Fourier side.</p>\n\n<h3>Inversion and Plancherel</h3>\n<p>If $f$ <em>and</em> $\\hat f$ are both in $L^1$, the <strong>inversion formula</strong></p>\n$$f(x) \\;=\\; \\int_{\\mathbb{R}} \\hat f(\\xi)\\, e^{2\\pi i \\xi x}\\,d\\xi$$\n<p>recovers $f$ from its transform. The harder content is <strong>Plancherel</strong>: although the Fourier transform is initially defined only on $L^1$, it extends uniquely to a unitary isomorphism</p>\n$$\\mathcal{F}\\colon L^2(\\mathbb{R}) \\xrightarrow{\\;\\sim\\;} L^2(\\mathbb{R}),\\qquad \\|\\hat f\\|_2 = \\|f\\|_2.$$\n<p>The route is to first prove this on $L^1\\cap L^2$ — where both definitions agree — then density-extend. With Plancherel, $L^2(\\mathbb{R})$ becomes the natural home for spectral analysis.</p>\n\n<h3>Widget — Fourier transform of a tent</h3>\n<p>The triangular tent $\\Lambda(x) = \\max(1-|x|, 0)$ has $\\hat\\Lambda(\\xi) = \\mathrm{sinc}^2(\\xi)$, with $\\mathrm{sinc}(\\xi) = \\sin(\\pi\\xi)/(\\pi\\xi)$. The widget overlays the tent and its transform; you can pull the width with a slider and watch the $\\xi$-side widen and narrow inversely.</p>\n\n"
+          "html": "<section id=\"fourier-transform\">\n<h2>2. All frequencies</h2>\n<p>A function on the whole line has no period. So we need waves of all frequencies $s\\in\\mathbb R$, and the sum becomes an integral. A function $f$ with $\\int|f|\\,dx\\lt\\infty$ is called integrable. Its <strong>Fourier transform</strong> is</p>\n<p style=\"text-align:center\">$\\displaystyle \\hat f(s)=\\int_{-\\infty}^\\infty f(x)\\,e^{-2\\pi isx}\\,dx.$</p>\n<p>If $f(-x)=f(x)$, then the part with the sine is $0$, and $\\hat f(s)=\\int f(x)\\cos(2\\pi sx)\\,dx$. This is an area, and areas below the axis count as negative. The figure shows it for a box, which is $1$ on $[-a,a]$ and $0$ elsewhere, and for a tent.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "harmonic-tent-transform",
+          "slug": "harmonic-planes",
           "params": {
-            "widgetId": "w-ft",
-            "title": "$f$ vs $\\hat f$ for a scaled tent",
-            "hint": "drag width: narrower $f$ ⇒ wider $\\hat f$",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"ft-w\">width $a$</label>\n    <input type=\"range\" id=\"ft-w\" min=\"0.3\" max=\"3.0\" step=\"0.01\" value=\"1.0\">\n    <span class=\"readout\" id=\"ft-w-out\" style=\"min-width:64px;flex:0 0 auto\">a = 1.00</span>\n  </div>\n  <svg id=\"ft-svg\" viewBox=\"0 0 620 320\" width=\"620\" height=\"320\"><title>Tent and its Fourier transform</title></svg>\n  <div class=\"readout\" id=\"ft-note\">Tent of half-width a (top) ↔ a · sinc²(a ξ) (bottom). Squeezing the tent stretches the transform — Heisenberg in miniature.</div>",
-            "sectionComment": "=============================== §2 Fourier-transform widget ===============================",
-            "bodyScript": "  const svg = $('#ft-svg'), wSl = $('#ft-w'), wOut = $('#ft-w-out'), note = $('#ft-note');\n  const W=620, H=320, midX=W/2;\n  const yTop = 50, yMid1 = 130;     // panel 1: f\n  const yMid2 = 200, yBot = 280;    // panel 2: hat f\n  const xPadL = 28, xPadR = 28;\n  const xRange = 4;                 // domain in either direction (for both panels)\n\n  function xToPx(x){ return midX + (x/xRange) * (W/2 - xPadR); }\n  function clearAndDrawAxes(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    // panel 1 axis (f)\n    svg.appendChild(SVG('line',{x1:xPadL, y1:yMid1, x2:W-xPadR, y2:yMid1, stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:midX, y1:yTop, x2:midX, y2:yMid1+8, stroke:'var(--line)'}));\n    // panel 2 axis (hat f)\n    svg.appendChild(SVG('line',{x1:xPadL, y1:yBot, x2:W-xPadR, y2:yBot, stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:midX, y1:yMid2, x2:midX, y2:yBot+8, stroke:'var(--line)'}));\n    // labels\n    const l1 = SVG('text',{x:xPadL+4, y:yTop+12,'font-size':12,fill:'var(--mute)'}); l1.textContent='f(x) — tent';\n    svg.appendChild(l1);\n    const l2 = SVG('text',{x:xPadL+4, y:yMid2+12,'font-size':12,fill:'var(--mute)'}); l2.textContent='hat f(ξ) — sinc²';\n    svg.appendChild(l2);\n    // x-axis tick labels at -2 and 2\n    [-2, 2].forEach(xx => {\n      const t = SVG('text',{x:xToPx(xx), y:yMid1+16,'font-size':11,fill:'var(--mute)','text-anchor':'middle'});\n      t.textContent = String(xx);\n      svg.appendChild(t);\n      const t2 = SVG('text',{x:xToPx(xx), y:yBot+16,'font-size':11,fill:'var(--mute)','text-anchor':'middle'});\n      t2.textContent = String(xx);\n      svg.appendChild(t2);\n    });\n  }\n\n  function plot(yFn, yMin, yMax, color, panelTop, panelBot){\n    // sample x in [-xRange, xRange], project to pixel\n    const N = 600;\n    const ampPx = (panelBot - panelTop) * 0.85;\n    let d = '';\n    for(let i=0;i<=N;i++){\n      const xi = -xRange + 2*xRange*(i/N);\n      const yi = yFn(xi);\n      const py = panelBot - ampPx * (yi - yMin)/(yMax - yMin);\n      const px = xToPx(xi);\n      d += (i===0?'M':'L') + px.toFixed(1) + ' ' + py.toFixed(1) + ' ';\n    }\n    svg.appendChild(SVG('path',{d, fill:'none', stroke:color, 'stroke-width':1.8}));\n  }\n\n  function tent(a){\n    return x => Math.max(0, 1 - Math.abs(x)/a);\n  }\n  function sinc2(a){\n    // F[Λ(x/a)·a] (continuous version) = a · sinc²(a ξ); we plot a · sinc²(a ξ)\n    return xi => {\n      const u = a*xi;\n      if(Math.abs(u) < 1e-9) return a;\n      const s = Math.sin(Math.PI*u)/(Math.PI*u);\n      return a * s * s;\n    };\n  }\n\n  function render(){\n    clearAndDrawAxes();\n    const a = parseFloat(wSl.value);\n    wOut.textContent = `a = ${a.toFixed(2)}`;\n    // top panel: tent goes from 0 to 1 in y\n    plot(tent(a), 0, 1.05, 'var(--yellow)', yTop, yMid1);\n    // bottom panel: sinc² goes from a small negative to a (max at xi=0)\n    plot(sinc2(a), -0.25, Math.max(1.05, 1.05*a), 'var(--cyan)', yMid2, yBot);\n    note.textContent = `Width a = ${a.toFixed(2)}: tent supported on [-${a.toFixed(2)}, ${a.toFixed(2)}], transform peaks at hat f(0) = ${a.toFixed(2)} with first zeros at ξ = ±${(1/a).toFixed(3)}.`;\n  }\n  wSl.addEventListener('input', render);\n  render();"
+            "widgetId": "w-ha-transform",
+            "title": "A frequency and an area",
+            "hint": "choose $f$ and $a$; drag the yellow point",
+            "figure": "transform",
+            "controls": "<div class=\"row\" id=\"tr-k\" role=\"group\" aria-label=\"The function f\"><button type=\"button\" data-v=\"box\">box</button><button type=\"button\" data-v=\"tent\">tent</button></div><div class=\"row\"><label for=\"tr-a\">$a$</label><input id=\"tr-a\" type=\"range\" min=\"1\" max=\"3\" step=\"1\" value=\"2\" aria-label=\"The number a\"><span id=\"tr-a-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./measure-theory.html#convergence\">Monotone and dominated convergence</a></li>\n    <li><a href=\"./measure-theory.html#integral\">Lebesgue integral</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>For the box we can compute the integral:</p>\n<p style=\"text-align:center\">$\\displaystyle \\hat f(s)=\\int_{-a}^a\\cos(2\\pi sx)\\,dx=\\frac{\\sin2\\pi as}{\\pi s}.$</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $\\int|f|\\,dx\\lt\\infty$.\n<ul><li>$\\hat f$ is continuous, $|\\hat f(s)|\\le\\int|f|\\,dx$, and $\\hat f(s)\\to0$ for $|s|\\to\\infty$ (Riemann–Lebesgue).</li>\n<li>If also $\\int|\\hat f|\\,ds\\lt\\infty$, then $f(x)=\\int\\hat f(s)\\,e^{2\\pi isx}\\,ds$ for almost all $x$ (inversion formula).</li>\n<li>If also $\\int|f|^2\\,dx\\lt\\infty$, then $\\int|f|^2\\,dx=\\int|\\hat f|^2\\,ds$ (Plancherel).</li></ul></div>\n<p>By the last point the transform extends to all of $L^2(\\mathbb R)$, and it is a unitary map of this Hilbert space to itself. The condition in the second point does not always hold. For the box $\\int|\\hat f|\\,ds=\\infty$. It cannot be finite, because then $f$ would be equal to a continuous function almost everywhere.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./harmonic-analysis-fourier.html#convolution\">Harmonic analysis &amp; Fourier theory</a> · Convolution and the convolution theorem</div>\n    <div><a href=\"./harmonic-analysis-fourier.html#heat\">Harmonic analysis &amp; Fourier theory</a> · Heat kernel and the Gaussian eigenfunction</div>\n    <div><a href=\"./harmonic-analysis-fourier.html#uncertainty\">Harmonic analysis &amp; Fourier theory</a> · Heisenberg uncertainty</div>\n    <div><a href=\"./harmonic-analysis-fourier.html#poisson\">Harmonic analysis &amp; Fourier theory</a> · Poisson summation</div>\n    <div><a href=\"./harmonic-analysis-fourier.html#pontryagin\">Harmonic analysis &amp; Fourier theory</a> · Pontryagin duality (teaser)</div>\n    <div><a href=\"./harmonic-analysis-fourier.html#schwartz\">Harmonic analysis &amp; Fourier theory</a> · Schwartz space and tempered distributions</div>\n    <div class=\"more\">… and 7 more.</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -195,19 +109,27 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-ft"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./measure-theory.html#convergence\">Monotone and dominated convergence</a></li>\n    <li><a href=\"./measure-theory.html#integral\">Lebesgue integral</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./harmonic-analysis-fourier.html#convolution\">Harmonic analysis &amp; Fourier theory</a> · Convolution and the convolution theorem</div>\n    <div><a href=\"./harmonic-analysis-fourier.html#heat\">Harmonic analysis &amp; Fourier theory</a> · Heat kernel and the Gaussian eigenfunction</div>\n    <div><a href=\"./harmonic-analysis-fourier.html#uncertainty\">Harmonic analysis &amp; Fourier theory</a> · Heisenberg uncertainty</div>\n    <div><a href=\"./harmonic-analysis-fourier.html#poisson\">Harmonic analysis &amp; Fourier theory</a> · Poisson summation</div>\n    <div><a href=\"./harmonic-analysis-fourier.html#pontryagin\">Harmonic analysis &amp; Fourier theory</a> · Pontryagin duality (teaser)</div>\n    <div><a href=\"./harmonic-analysis-fourier.html#schwartz\">Harmonic analysis &amp; Fourier theory</a> · Schwartz space and tempered distributions</div>\n    <div class=\"more\">… and 7 more.</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -216,23 +138,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"convolution\">\n<h2>3. Convolution and the convolution theorem</h2>\n\n<p>Define the <strong>convolution</strong> of $f, g\\in L^1(\\mathbb{R})$ by</p>\n$$(f*g)(x) \\;=\\; \\int_{\\mathbb{R}} f(y)\\, g(x-y)\\,dy.$$\n<p>By Fubini–Tonelli the integral converges a.e. and $\\|f*g\\|_1 \\le \\|f\\|_1\\,\\|g\\|_1$ (<strong>Young's inequality</strong> at the corner $p=q=r=1$). Convolution is commutative, associative, and bilinear; equipped with $*$, $L^1(\\mathbb{R})$ becomes a commutative Banach algebra.</p>\n\n<p>The <strong>convolution theorem</strong> is the algebraic shadow of all this:</p>\n$$\\widehat{f*g}(\\xi) \\;=\\; \\hat f(\\xi)\\,\\hat g(\\xi).$$\n<p>Proof: substitute and swap the order of integration (Fubini), then change variables $y\\mapsto y$ and $x-y \\mapsto z$. The dual identity $\\widehat{fg} = \\hat f * \\hat g$ also holds (with appropriate hypotheses on $f, g$), so the Fourier transform <em>swaps</em> the two operations.</p>\n\n<h3>Why $L^1$ has no unit</h3>\n<p>If $L^1(\\mathbb{R})$ had a unit $e$ for convolution, then $\\hat e \\cdot \\hat f = \\hat f$ for every $f$, forcing $\\hat e \\equiv 1$. But $\\hat e \\in C_0$ (Riemann–Lebesgue), so $\\hat e \\equiv 1$ is impossible. The convolution unit is morally the Dirac delta $\\delta$ — a tempered distribution, not an $L^1$ function. We approximate it via <strong>approximate identities</strong>: families $\\varphi_\\varepsilon(x) = \\varepsilon^{-1}\\varphi(x/\\varepsilon)$ with $\\int\\varphi = 1$ supported in shrinking neighborhoods, satisfying $\\varphi_\\varepsilon * f \\to f$ in $L^p$ (and pointwise a.e.) as $\\varepsilon\\to 0^+$.</p>\n\n<div class=\"note\"><strong>Two faces of multiplication.</strong> On the function side, multiplication $fg$ is pointwise. On the Fourier side, multiplication $\\hat f\\,\\hat g$ is also pointwise — but it corresponds to <em>convolution</em> on the function side. So \"what is multiplication?\" depends on which world you are in. The Banach algebra $(L^1, *)$ and the algebra $C_0$ under pointwise product are intertwined by $\\mathcal{F}$.</div>\n\n<h3>Widget — sliding box ★ box</h3>\n<p>The convolution of two indicator functions of intervals is a tent. Drag the right interval across the left; the readout traces $(\\mathbf{1}_A * \\mathbf{1}_B)(t)$ as a function of the shift $t$.</p>\n\n"
+          "html": "<section id=\"convolution\">\n<h2>3. Convolution</h2>\n<p>The <strong>convolution</strong> of two functions is</p>\n<p style=\"text-align:center\">$\\displaystyle (f*g)(x)=\\int_{-\\infty}^\\infty f(y)\\,g(x-y)\\,dy.$</p>\n<p>Suppose that $f\\ge0$ and $\\int f\\,dy=1$. Then $(f*g)(x)$ is a mean value of $g$ near $x$, and $f$ gives the weights. In the figure $f$ and $g$ are boxes of height $1$ round $0$. The box of $g(x-y)$, as a function of $y$, lies round $x$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "harmonic-convolution",
+          "slug": "harmonic-planes",
           "params": {
-            "widgetId": "w-conv",
-            "title": "$\\mathbf{1}_{[-1,1]} * \\mathbf{1}_{[-1,1]}$",
-            "hint": "drag $t$ to slide the second box",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"conv-t\">shift $t$</label>\n    <input type=\"range\" id=\"conv-t\" min=\"-3.0\" max=\"3.0\" step=\"0.01\" value=\"0.7\">\n    <span class=\"readout\" id=\"conv-t-out\" style=\"min-width:64px;flex:0 0 auto\">t = 0.70</span>\n  </div>\n  <svg id=\"conv-svg\" viewBox=\"0 0 620 320\" width=\"620\" height=\"320\"><title>Convolution of two box functions</title></svg>\n  <div class=\"readout\" id=\"conv-note\">Top: f (cyan) and g shifted by t (yellow). Bottom: the convolution (f * g)(t) is the area of the overlap. The tent peaks at t=0 with value 2.</div>",
-            "sectionComment": "=============================== §3 Convolution widget ===============================",
-            "bodyScript": "  const svg = $('#conv-svg'), tSl = $('#conv-t'), tOut = $('#conv-t-out'), note = $('#conv-note');\n  const W=620, H=320, midX=W/2;\n  const xRange = 4;\n  function xToPx(x){ return midX + (x/xRange) * (W/2 - 28); }\n\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const t = parseFloat(tSl.value);\n    tOut.textContent = `t = ${t.toFixed(2)}`;\n    const yTopBase = 100, yTopHi = 60;\n    const yBotBase = 280, yBotHi = 170;\n\n    // panel 1 axis\n    svg.appendChild(SVG('line',{x1:24, y1:yTopBase, x2:W-24, y2:yTopBase, stroke:'var(--line)'}));\n    // panel 2 axis\n    svg.appendChild(SVG('line',{x1:24, y1:yBotBase, x2:W-24, y2:yBotBase, stroke:'var(--line)'}));\n\n    // tick labels\n    [-3,-2,-1,0,1,2,3].forEach(xx => {\n      const t1 = SVG('text',{x:xToPx(xx), y:yTopBase+14,'font-size':10,fill:'var(--mute)','text-anchor':'middle'});\n      t1.textContent = String(xx); svg.appendChild(t1);\n      const t2 = SVG('text',{x:xToPx(xx), y:yBotBase+14,'font-size':10,fill:'var(--mute)','text-anchor':'middle'});\n      t2.textContent = String(xx); svg.appendChild(t2);\n    });\n\n    // overlap region: max(-1, t-1) <= x <= min(1, t+1)\n    const a = Math.max(-1, t-1), b = Math.min(1, t+1);\n    if(b > a){\n      const x1 = xToPx(a), x2 = xToPx(b);\n      svg.appendChild(SVG('rect',{x:x1, y:yTopHi, width:x2-x1, height:yTopBase-yTopHi,\n        fill:'var(--violet)', opacity:'0.32'}));\n    }\n\n    // f = 1 on [-1,1] in cyan\n    svg.appendChild(SVG('rect',{x:xToPx(-1), y:yTopHi, width:xToPx(1)-xToPx(-1), height:yTopBase-yTopHi,\n      fill:'none', stroke:'var(--cyan)', 'stroke-width':2}));\n    // g shifted by t = 1 on [t-1, t+1] in yellow\n    svg.appendChild(SVG('rect',{x:xToPx(t-1), y:yTopHi, width:xToPx(t+1)-xToPx(t-1), height:yTopBase-yTopHi,\n      fill:'none', stroke:'var(--yellow)', 'stroke-width':2}));\n\n    // labels for f, g(.-t)\n    const lblF = SVG('text',{x:xToPx(-1)+6, y:yTopHi-6,'font-size':11,fill:'var(--cyan)'});\n    lblF.textContent='f'; svg.appendChild(lblF);\n    const lblG = SVG('text',{x:xToPx(t+1)-6, y:yTopHi-6,'font-size':11,fill:'var(--yellow)','text-anchor':'end'});\n    lblG.textContent='g(·−t)'; svg.appendChild(lblG);\n\n    // bottom: tent  (f*g)(t) = max(0, 2 - |t|) on |t|<=2\n    let d = '';\n    const ampPx = yBotBase - yBotHi;\n    for(let i=0;i<=400;i++){\n      const ti = -3 + 6*(i/400);\n      const yi = Math.max(0, 2 - Math.abs(ti));\n      const py = yBotBase - ampPx * (yi/2.0);\n      const px = xToPx(ti);\n      d += (i===0?'M':'L') + px.toFixed(1) + ' ' + py.toFixed(1) + ' ';\n    }\n    svg.appendChild(SVG('path',{d, fill:'none', stroke:'var(--violet)', 'stroke-width':1.8}));\n\n    // marker at current t\n    const yT = Math.max(0, 2 - Math.abs(t));\n    const py = yBotBase - ampPx * (yT/2.0);\n    svg.appendChild(SVG('circle',{cx:xToPx(t), cy:py, r:5, fill:'var(--violet)'}));\n    const valLbl = SVG('text',{x:xToPx(t)+8, y:py-4,'font-size':12,fill:'var(--violet)'});\n    valLbl.textContent = `(f*g)(${t.toFixed(2)}) = ${yT.toFixed(2)}`;\n    svg.appendChild(valLbl);\n\n    note.textContent = `t = ${t.toFixed(2)}: overlap interval = [${a.toFixed(2)}, ${b.toFixed(2)}], length = ${Math.max(0, b-a).toFixed(2)} = (f*g)(t).`;\n  }\n  tSl.addEventListener('input', render);\n  render();"
+            "widgetId": "w-ha-convolution",
+            "title": "The overlap of two boxes",
+            "hint": "choose the widths; drag the pink point",
+            "figure": "convolution",
+            "controls": "<div class=\"row\"><label for=\"co-a\">$f$</label><input id=\"co-a\" type=\"range\" min=\"1\" max=\"3\" step=\"1\" value=\"1\" aria-label=\"The width of f\"><span id=\"co-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"co-b\">$g$</label><input id=\"co-b\" type=\"range\" min=\"1\" max=\"3\" step=\"1\" value=\"1\" aria-label=\"The width of g\"><span id=\"co-b-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> If $\\int|f|\\,dx$ and $\\int|g|\\,dx$ are finite, then $f*g=g*f$ and\n<p style=\"text-align:center\">$\\displaystyle \\widehat{f*g}=\\hat f\\cdot\\hat g.$</p></div>\n<p><strong>Proof.</strong> We insert $e^{-2\\pi isx}=e^{-2\\pi isy}\\,e^{-2\\pi is(x-y)}$ and change the order of the integrals, which <a href=\"./measure-theory.html#fubini\">Fubini's theorem</a> allows:</p>\n<p style=\"text-align:center\">$\\displaystyle \\iint f(y)\\,g(x-y)\\,e^{-2\\pi isx}\\,dy\\,dx=\\int f(y)\\,e^{-2\\pi isy}\\Bigl(\\int g(x-y)\\,e^{-2\\pi is(x-y)}\\,dx\\Bigr)dy=\\hat f(s)\\,\\hat g(s).$</p>\n<p>The first formula follows from the substitution $y\\mapsto x-y$. $\\square$</p>\n<p>For example, a box of width $a$ convolved with itself is a tent on $[-a,a]$ of height $a$. So the transform of a tent is a square. Other operations become simple too:</p>\n<table class=\"plain small\" style=\"max-width:480px\">\n<thead><tr><th>function</th><th>transform</th></tr></thead>\n<tbody>\n<tr><th>$f(x-a)$</th><td>$e^{-2\\pi ias}\\hat f(s)$</td></tr>\n<tr><th>$e^{2\\pi iax}f(x)$</th><td>$\\hat f(s-a)$</td></tr>\n<tr><th>$f(x/w)$ with $w\\gt0$</th><td>$w\\,\\hat f(ws)$</td></tr>\n<tr><th>$f'(x)$</th><td>$2\\pi is\\,\\hat f(s)$</td></tr>\n</tbody></table>\n<p>In the last row we assume that $f$ is differentiable with a continuous derivative, and that $f$ and $f'$ are integrable. It follows by partial integration. So differential equations become equations without derivatives.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -241,23 +174,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./harmonic-analysis-fourier.html#heat\">Harmonic analysis &amp; Fourier theory</a> · Heat kernel and the Gaussian eigenfunction</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-conv"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -266,7 +195,7 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"schwartz\">\n<h2>4. Schwartz space and tempered distributions</h2>\n\n<p>The Fourier transform behaves cleanly on $L^1$ and $L^2$, but neither space is closed under both differentiation and multiplication by polynomials. We want a single space that <em>is</em>, and on which $\\mathcal{F}$ is an automorphism. That space is <strong>Schwartz space</strong>:</p>\n$$\\mathcal{S}(\\mathbb{R}^n) \\;=\\; \\{f\\in C^\\infty(\\mathbb{R}^n) : \\|f\\|_{\\alpha,\\beta} := \\sup_{x}|x^\\alpha\\,\\partial^\\beta f(x)| < \\infty\\quad\\forall \\alpha,\\beta\\}.$$\n<p>Smooth, with every derivative decaying faster than every polynomial. Examples: $e^{-\\pi x^2}$ and any polynomial times a Gaussian; non-examples: $1/(1+x^2)$ (only $C^\\infty$, but decays only like $x^{-2}$).</p>\n\n<p>The relations</p>\n$$\\widehat{x^\\alpha f} = \\tfrac{1}{(-2\\pi i)^{|\\alpha|}}\\partial^\\alpha \\hat f,\\qquad \\widehat{\\partial^\\beta f} = (2\\pi i\\xi)^\\beta \\hat f$$\n<p>show $\\mathcal{F}$ maps each seminorm $\\|\\cdot\\|_{\\alpha,\\beta}$ continuously to $\\|\\cdot\\|_{\\beta,\\alpha}$. Combined with the inversion formula on $\\mathcal{S}$, this gives:</p>\n\n<div class=\"ok\"><strong>Theorem (Schwartz).</strong> $\\mathcal{F}\\colon \\mathcal{S}(\\mathbb{R}^n) \\to \\mathcal{S}(\\mathbb{R}^n)$ is a topological isomorphism with $\\mathcal{F}^4 = \\mathrm{id}$.</div>\n\n<h3>Tempered distributions</h3>\n<p>The <strong>tempered distributions</strong> $\\mathcal{S}'(\\mathbb{R}^n)$ are continuous linear functionals on $\\mathcal{S}$. Every $f\\in L^1_{\\mathrm{loc}}$ of polynomial growth defines a tempered distribution via $\\langle f,\\varphi\\rangle = \\int f\\varphi$, but $\\mathcal{S}'$ contains much more:</p>\n\n<table class=\"plain\">\n<thead><tr><th>$T\\in\\mathcal{S}'(\\mathbb{R})$</th><th>action on $\\varphi$</th><th>$\\hat T$</th></tr></thead>\n<tbody>\n<tr><td>$\\delta$ (Dirac at $0$)</td><td>$\\varphi(0)$</td><td>$\\hat\\delta = 1$ (constant function)</td></tr>\n<tr><td>$1$ (constant)</td><td>$\\int\\varphi$</td><td>$\\hat 1 = \\delta$</td></tr>\n<tr><td>$x$ (polynomial)</td><td>$\\int x\\,\\varphi$</td><td>$\\widehat{x} = \\tfrac{1}{-2\\pi i}\\delta'$</td></tr>\n<tr><td>$\\mathrm{p.v.}\\,1/x$</td><td>$\\lim_{\\varepsilon\\to 0}\\int_{|x|>\\varepsilon}\\varphi(x)/x\\,dx$</td><td>$-i\\pi\\,\\mathrm{sgn}(\\xi)$</td></tr>\n<tr><td>$e^{2\\pi i b x}$ (constant magnitude)</td><td>$\\int e^{2\\pi i b x}\\varphi(x)\\,dx$</td><td>$\\delta_{b}$</td></tr>\n</tbody>\n</table>\n\n<p>The Fourier transform extends to $\\mathcal{S}'$ by duality:</p>\n$$\\langle \\hat T, \\varphi\\rangle \\;:=\\; \\langle T, \\hat\\varphi\\rangle.$$\n<p>This is the right setting for the inversion formula on $L^2$ (where $f$ may not be in $L^1$), for $\\widehat{\\partial^\\alpha f} = (2\\pi i \\xi)^\\alpha \\hat f$ to hold for tempered distributions, and for Sobolev spaces $H^s = \\{f\\in\\mathcal{S}': (1+|\\xi|^2)^{s/2}\\hat f \\in L^2\\}$ to make sense for any real $s$.</p>\n\n"
+          "html": "<section id=\"schwartz\">\n<h2>4. Smooth functions and fast decay</h2>\n<p>The last row of the table says more. The transform of $f'$ is bounded, so $s\\,\\hat f(s)$ is bounded. If $f$ has $k$ integrable continuous derivatives, then $s^k\\hat f(s)$ is bounded. So a smooth function has a transform that decays fast. What happens at a jump or at a corner?</p>"
         },
         {
           "type": "raw",
@@ -274,28 +203,26 @@
         },
         {
           "type": "widget",
-          "slug": "harmonic-schwartz",
+          "slug": "harmonic-planes",
           "params": {
-            "widgetId": "w-harmonic-schwartz",
-            "title": "Is it in Schwartz space $\\mathcal{S}$?",
-            "hint": "Schwartz = smooth AND decays faster than every polynomial. Pick a function."
+            "widgetId": "w-ha-decay",
+            "title": "Multiply by a power of s",
+            "hint": "choose $f$ and $k$; the graph shows $s^k\\hat f(s)$",
+            "figure": "decay",
+            "controls": "<div class=\"row\" id=\"de-f\" role=\"group\" aria-label=\"The function f\"><button type=\"button\" data-v=\"box\">box</button><button type=\"button\" data-v=\"corner\">$e^{-2\\pi|x|}$</button><button type=\"button\" data-v=\"gauss\">$e^{-\\pi x^2}$</button></div><div class=\"row\"><label for=\"de-k\">$k$</label><input id=\"de-k\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"0\" aria-label=\"The power k\"><span id=\"de-k-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-harmonic-schwartz"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<div class=\"ok\"><strong>Definition.</strong> The <strong>Schwartz space</strong> $\\mathcal S(\\mathbb R)$ consists of all infinitely differentiable functions $f$ for which $x^kf^{(m)}(x)$ is bounded for all $k,m\\ge0$.</div>\n<div class=\"ok\"><strong>Theorem.</strong> The Fourier transform is a bijection from $\\mathcal S(\\mathbb R)$ to itself.</div>\n<p>The reason is the table, read in both directions: a derivative of $f$ becomes a power of $s$, and a power of $x$ becomes a derivative of $\\hat f$.</p>\n<h3>Transforms of things that are no functions</h3>\n<p>What is the transform of the constant function $1$? The integral does not converge. We use a detour. For Schwartz functions $f$ and $g$ we have $\\int\\hat f\\,g\\,ds=\\int f\\,\\hat g\\,dx$. A <strong>tempered distribution</strong> $T$ is a continuous linear map $\\mathcal S(\\mathbb R)\\to\\mathbb C$. A bounded function $u$ gives the distribution $g\\mapsto\\int u\\,g\\,dx$, and a point $a$ gives $\\delta_a(g)=g(a)$. We define</p>\n<p style=\"text-align:center\">$\\displaystyle \\hat T(g)=T(\\hat g).$</p>\n<p>For $T=\\delta_0$ we get $\\hat T(g)=\\hat g(0)=\\int g\\,dx$. So $\\hat\\delta_0=1$. In the same way $\\hat1=\\delta_0$: a constant function contains only the frequency $0$. The wave $e^{2\\pi iax}$ has the transform $\\delta_a$.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./functional-analysis.html#distributions\">Distributions and test functions</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./harmonic-analysis-fourier.html#uncertainty\">Harmonic analysis &amp; Fourier theory</a> · Heisenberg uncertainty</div>\n    <div><a href=\"./harmonic-analysis-fourier.html#poisson\">Harmonic analysis &amp; Fourier theory</a> · Poisson summation</div>\n    <div><a href=\"./microlocal-analysis.html#wavefront\">Microlocal analysis</a> · The wavefront set: where × in which direction</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -304,7 +231,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./functional-analysis.html#distributions\">Distributions and test functions</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./harmonic-analysis-fourier.html#uncertainty\">Harmonic analysis &amp; Fourier theory</a> · Heisenberg uncertainty</div>\n    <div><a href=\"./harmonic-analysis-fourier.html#poisson\">Harmonic analysis &amp; Fourier theory</a> · Poisson summation</div>\n    <div><a href=\"./microlocal-analysis.html#wavefront\">Microlocal analysis</a> · The wavefront set: where × in which direction</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -313,23 +260,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"uncertainty\">\n<h2>5. Heisenberg uncertainty</h2>\n\n<p>You cannot simultaneously concentrate $f$ and $\\hat f$. Any attempt to localize one spreads the other.</p>\n\n<div class=\"note\"><strong>Heisenberg's inequality.</strong> For $f\\in\\mathcal{S}(\\mathbb{R})$ with $\\|f\\|_2 = 1$,\n$$\\Big(\\int x^2|f(x)|^2\\,dx\\Big)^{1/2}\\;\\Big(\\int \\xi^2|\\hat f(\\xi)|^2\\,d\\xi\\Big)^{1/2}\\;\\ge\\;\\frac{1}{4\\pi}.$$\nEquality iff $f$ is a Gaussian $f(x) = c\\,e^{-\\pi a x^2}$ for some $a>0$.</div>\n\n<p>The proof is a one-line application of Cauchy–Schwarz to the operator identity</p>\n$$\\left[\\frac{d}{dx},\\, x\\right] = 1,\\qquad\\text{i.e.}\\qquad \\tfrac{d}{dx}(xf) - x f' = f,$$\n<p>integrated against $\\bar f$ and combined with $\\widehat{f'} = 2\\pi i \\xi \\hat f$ and Plancherel. The constant $1/(4\\pi)$ comes out of the $2\\pi$ in the Fourier exponent — change conventions and you change the constant, but the inequality and its physical content stand.</p>\n\n<h3>Reading: position / momentum</h3>\n<p>Think of $|f(x)|^2$ as a position density and $|\\hat f(\\xi)|^2$ (which is also a probability density, by Plancherel and $\\|f\\|_2 = 1$) as a \"momentum\" density. Their standard deviations $\\sigma_x$ and $\\sigma_\\xi$ satisfy</p>\n$$\\sigma_x\\,\\sigma_\\xi \\;\\ge\\; \\frac{1}{4\\pi}.$$\n<p>Heisenberg's $\\hbar/2$ in physics is the same statement under the convention $\\hat f(p) = \\int f(x) e^{-ipx/\\hbar}\\,dx/\\sqrt{2\\pi\\hbar}$.</p>\n\n<h3>Widget — Gaussians saturate the bound</h3>\n<p>For the family $f_a(x) = (2a)^{1/4} e^{-\\pi a x^2}$ (so $\\|f_a\\|_2 = 1$), the variances are explicit and the product is exactly $1/(4\\pi)$.</p>\n\n"
+          "html": "<section id=\"uncertainty\">\n<h2>5. Narrow here, wide there</h2>\n<p>A function with $\\int|f|^2\\,dx=1$ gives a probability density $|f|^2$. By Plancherel $|\\hat f|^2$ is a density too. How far do they spread? We take functions for which both densities have the mean value $0$. Then the <strong>spreads</strong> are the standard deviations</p>\n<p style=\"text-align:center\">$\\displaystyle \\Delta x=\\Bigl(\\int x^2|f(x)|^2\\,dx\\Bigr)^{1/2},\\qquad\\Delta s=\\Bigl(\\int s^2|\\hat f(s)|^2\\,ds\\Bigr)^{1/2}.$</p>\n<p>If $\\int|f|^2\\,dx$ is not $1$, we first divide by it. In the figure the function is stretched by the factor $w$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "harmonic-uncertainty",
+          "slug": "harmonic-planes",
           "params": {
-            "widgetId": "w-unc",
-            "title": "Gaussian family $f_a$",
-            "hint": "slide $a$: $f$ narrows ⇒ $\\hat f$ widens",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"unc-a\">scale $a$</label>\n    <input type=\"range\" id=\"unc-a\" min=\"0.2\" max=\"6.0\" step=\"0.01\" value=\"1.0\">\n    <span class=\"readout\" id=\"unc-a-out\" style=\"min-width:60px;flex:0 0 auto\">a = 1.00</span>\n  </div>\n  <div class=\"row\">\n    <span class=\"readout\" id=\"unc-stats\" style=\"flex:1\">σ_x = …, σ_ξ = …, product = …</span>\n  </div>\n  <svg id=\"unc-svg\" viewBox=\"0 0 620 320\" width=\"620\" height=\"320\"><title>Gaussian and its Fourier transform</title></svg>\n  <div class=\"readout\" id=\"unc-note\">σ_x · σ_ξ = 1/(4π) ≈ 0.0796 for every a > 0. Gaussians live exactly on the Heisenberg bound; nothing else does.</div>",
-            "sectionComment": "=============================== §5 Uncertainty widget ===============================",
-            "bodyScript": "  const svg = $('#unc-svg'), aSl = $('#unc-a'), aOut = $('#unc-a-out'),\n        stats = $('#unc-stats'), note = $('#unc-note');\n  const W=620, H=320, midX=W/2;\n  const yTop=50, yMid1=140, yMid2=180, yBot=270;\n  function xToPx(x){ return midX + (x/3.0) * (W/2 - 28); }\n\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const a = parseFloat(aSl.value);\n    aOut.textContent = `a = ${a.toFixed(2)}`;\n    // axes\n    svg.appendChild(SVG('line',{x1:24, y1:yMid1, x2:W-24, y2:yMid1, stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:24, y1:yBot, x2:W-24, y2:yBot, stroke:'var(--line)'}));\n    [-3,-2,-1,0,1,2,3].forEach(xx => {\n      const t1 = SVG('text',{x:xToPx(xx), y:yMid1+14,'font-size':10,fill:'var(--mute)','text-anchor':'middle'});\n      t1.textContent = String(xx); svg.appendChild(t1);\n      const t2 = SVG('text',{x:xToPx(xx), y:yBot+14,'font-size':10,fill:'var(--mute)','text-anchor':'middle'});\n      t2.textContent = String(xx); svg.appendChild(t2);\n    });\n    // f_a(x) = (2a)^{1/4} e^{-π a x^2}\n    const Cx = Math.pow(2*a, 0.25);\n    function fA(x){ return Cx * Math.exp(-Math.PI*a*x*x); }\n    // hat f_a(ξ) = (2/a)^{1/4} e^{-π ξ^2 / a}\n    const Cxi = Math.pow(2/a, 0.25);\n    function fhat(xi){ return Cxi * Math.exp(-Math.PI*xi*xi/a); }\n\n    // peak heights to scale to panel\n    const peakF = Cx;\n    const peakG = Cxi;\n    function plot(fn, peak, color, top, bot){\n      const ampPx = bot - top - 6;\n      let d='';\n      const N=400;\n      for(let i=0;i<=N;i++){\n        const xi = -3 + 6*(i/N);\n        const yi = fn(xi);\n        const px = xToPx(xi);\n        const py = bot - ampPx * (yi / peak);\n        d += (i===0?'M':'L') + px.toFixed(1) + ' ' + py.toFixed(1) + ' ';\n      }\n      svg.appendChild(SVG('path',{d, fill:'none', stroke:color, 'stroke-width':1.8}));\n    }\n    plot(fA, peakF, 'var(--yellow)', yTop, yMid1);\n    plot(fhat, peakG, 'var(--cyan)', yMid2, yBot);\n\n    // panel labels\n    const l1 = SVG('text',{x:24,y:yTop+10,'font-size':12,fill:'var(--yellow)'});\n    l1.textContent='f_a(x) = (2a)^{1/4} exp(−π a x²)'; svg.appendChild(l1);\n    const l2 = SVG('text',{x:24,y:yMid2+10,'font-size':12,fill:'var(--cyan)'});\n    l2.textContent='hat f_a(ξ) = (2/a)^{1/4} exp(−π ξ²/a)'; svg.appendChild(l2);\n\n    // variances:  ∫ x² |f_a|² dx for ‖f_a‖₂ = 1\n    //   = (2a)^{1/2} · ∫ x² exp(-2π a x²) dx\n    //   = (2a)^{1/2} · 1/(4 (2π a)^{3/2}) · √π · 2  ... we cheat to a clean form:\n    // For Gaussian f_a(x) = (2a)^{1/4} exp(-π a x²), σ_x² = 1/(4π a), σ_ξ² = a/(4π).\n    const sx = Math.sqrt(1/(4*Math.PI*a));\n    const sxi = Math.sqrt(a/(4*Math.PI));\n    const prod = sx*sxi;\n    stats.textContent = `σ_x = ${sx.toFixed(4)},  σ_ξ = ${sxi.toFixed(4)},  σ_x · σ_ξ = ${prod.toFixed(4)}  (Heisenberg bound = ${(1/(4*Math.PI)).toFixed(4)})`;\n    note.textContent = `Saturating Heisenberg with equality: σ_x · σ_ξ = 1/(4π) ≈ 0.0796 exactly, for every a. Increasing a sharpens f and broadens hat f.`;\n  }\n  aSl.addEventListener('input', render);\n  render();"
+            "widgetId": "w-ha-spread",
+            "title": "Two spreads and their product",
+            "hint": "choose the function and its width $w$",
+            "figure": "spread",
+            "controls": "<div class=\"row\" id=\"sp-k\" role=\"group\" aria-label=\"The function\"><button type=\"button\" data-v=\"tent\">tent</button><button type=\"button\" data-v=\"gauss\">$e^{-\\pi x^2}$</button><button type=\"button\" data-v=\"wave\">$x\\,e^{-\\pi x^2}$</button></div><div class=\"row\"><label for=\"sp-w\">$w$</label><input id=\"sp-w\" type=\"range\" min=\"1\" max=\"6\" step=\"1\" value=\"2\" aria-label=\"The width w\"><span id=\"sp-w-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem (Heisenberg, Weyl).</strong> Let $\\int|f|^2\\,dx=1$. Then\n<p style=\"text-align:center\">$\\displaystyle \\Delta x\\cdot\\Delta s\\ge\\frac1{4\\pi}.$</p></div>\n<p><strong>Proof</strong> for a real Schwartz function $f$. By partial integration $\\int x\\,f f'\\,dx=-\\frac12\\int f^2\\,dx=-\\frac12$. The inequality of Cauchy and Schwarz gives</p>\n<p style=\"text-align:center\">$\\displaystyle \\tfrac14\\le\\int x^2f^2\\,dx\\cdot\\int(f')^2\\,dx=(\\Delta x)^2\\cdot4\\pi^2(\\Delta s)^2.$</p>\n<p>In the last step we used the transform $2\\pi is\\,\\hat f(s)$ of $f'$ and Plancherel. There is equality exactly if $f'$ is a multiple of $xf$, that is, $f=c\\,e^{-bx^2}$. $\\square$</p>\n<p>In quantum mechanics $|f|^2$ is the density of the position of a particle, and $|\\hat f|^2$ belongs to its momentum. So this is the uncertainty principle. For sounds it says that a short tone has no exact pitch.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -338,19 +296,11 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-unc"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -359,7 +309,7 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"poisson\">\n<h2>6. Poisson summation</h2>\n\n<p>One identity binds Fourier series and the Fourier transform on $\\mathbb{R}$ — and binds the function on $\\mathbb{R}$ to its periodization on $\\mathbb{T}$.</p>\n\n<div class=\"ok\"><strong>Poisson summation.</strong> For Schwartz $f\\in\\mathcal{S}(\\mathbb{R})$,\n$$\\sum_{n\\in\\mathbb{Z}} f(n) \\;=\\; \\sum_{n\\in\\mathbb{Z}} \\hat f(n).$$\nMore generally, $\\sum_n f(x + n) = \\sum_n \\hat f(n)\\,e^{2\\pi i n x}$.</div>\n\n<p>Proof sketch: define $F(x) = \\sum_n f(x+n)$ on $\\mathbb{T}$. Schwartz decay makes the sum and all its derivatives uniformly convergent, so $F\\in C^\\infty(\\mathbb{T})$. Compute its Fourier coefficient:</p>\n$$\\hat F(k) = \\int_0^1 F(x) e^{-2\\pi i k x}\\,dx = \\int_{\\mathbb{R}} f(x) e^{-2\\pi i k x}\\,dx = \\hat f(k).$$\n<p>The Fourier expansion $F(x) = \\sum_k \\hat F(k) e^{2\\pi i k x} = \\sum_k \\hat f(k) e^{2\\pi i k x}$ is the second identity above; setting $x=0$ gives the first.</p>\n\n<h3>The theta function and $\\zeta(s)$</h3>\n<p>Apply Poisson summation to $f_t(x) = e^{-\\pi t x^2}$, which has $\\hat f_t(\\xi) = t^{-1/2} e^{-\\pi \\xi^2/t}$. The result is the <strong>modular transformation</strong> of Jacobi's theta function</p>\n$$\\theta(t) := \\sum_{n\\in\\mathbb{Z}} e^{-\\pi n^2 t},\\qquad \\theta(1/t) \\;=\\; \\sqrt t\\, \\theta(t),\\quad t > 0.$$\n<p>Riemann's 1859 derivation of the functional equation $\\xi(s) = \\xi(1-s)$ for $\\xi(s) = \\pi^{-s/2}\\Gamma(s/2)\\zeta(s)$ uses exactly this. Poisson summation is the analytic seed of all such functional equations — see <a href=\"./dirichlet-series-euler-products.html\">Dirichlet series &amp; Euler products</a> for the L-function story.</p>\n\n<h3>Sampling theorem</h3>\n<p>If $\\hat f$ is supported in $[-W, W]$ (band-limited), Poisson summation on the dilated $f(x/2W)$ recovers the <strong>Shannon–Nyquist sampling theorem</strong>: $f$ is determined by its values on the lattice $\\frac{1}{2W}\\mathbb{Z}$, with explicit reconstruction</p>\n$$f(x) = \\sum_{n\\in\\mathbb{Z}} f\\!\\left(\\frac{n}{2W}\\right) \\mathrm{sinc}\\big(2W x - n\\big).$$\n<p>Lower the sampling rate and you get aliasing — the high frequencies fold back onto the lattice in exactly the Poisson-summation pattern.</p>\n\n"
+          "html": "<section id=\"poisson\">\n<h2>6. Poisson's formula</h2>\n<p>Let $f$ be a Schwartz function. We can make a function of period $1$ from it: $F(x)=\\sum_{n\\in\\mathbb Z}f(x+n)$. Its Fourier coefficients are</p>\n<p style=\"text-align:center\">$\\displaystyle \\hat F(k)=\\int_0^1\\sum_nf(x+n)\\,e^{-2\\pi ikx}\\,dx=\\int_{-\\infty}^\\infty f(x)\\,e^{-2\\pi ikx}\\,dx=\\hat f(k),$</p>\n<p>because $e^{-2\\pi ikx}$ has the period $1$. We insert $x=0$ in the Fourier series of $F$ and get:</p>\n<div class=\"ok\"><strong>Theorem (Poisson).</strong> For each Schwartz function $f$\n<p style=\"text-align:center\">$\\displaystyle \\sum_{n\\in\\mathbb Z}f(n)=\\sum_{k\\in\\mathbb Z}\\hat f(k).$</p></div>\n<p>In the figure $f(x)=e^{-\\pi tx^2}$ with a number $t\\gt0$. The transform is $\\hat f(s)=\\frac1{\\sqrt t}\\,e^{-\\pi s^2/t}$, as we will see in the next section.</p>"
         },
         {
           "type": "raw",
@@ -367,28 +317,26 @@
         },
         {
           "type": "widget",
-          "slug": "harmonic-poisson",
+          "slug": "harmonic-planes",
           "params": {
-            "widgetId": "w-harmonic-poisson",
-            "title": "Poisson summation and the theta functional equation",
-            "hint": "Slide t: Σf(n) = Σf̂(n) for the Gaussian gives θ(1/t) = √t·θ(t). Self-dual at t=1."
+            "widgetId": "w-ha-poisson",
+            "title": "Two sums with the same value",
+            "hint": "choose $t$",
+            "figure": "poisson",
+            "controls": "<div class=\"row\"><label for=\"po-t\">$t$</label><input id=\"po-t\" type=\"range\" min=\"-2\" max=\"2\" step=\"1\" value=\"-1\" aria-label=\"The number t\"><span id=\"po-t-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-harmonic-poisson"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>So the function $\\vartheta(t)=\\sum_ne^{-\\pi tn^2}$ satisfies $\\vartheta(1/t)=\\sqrt t\\,\\vartheta(t)$. This is the reason why <a href=\"./modular-forms.html\">theta series are modular forms</a>, and Riemann used it to continue the <a href=\"./L-functions.html\">zeta function</a> to all <a href=\"./complex-analysis.html#complex-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"complex-numbers\" data-blurb=\"Arithmetic on $\\mathbb{C} = \\mathbb{R}^2$ with multiplication; polar form $z = re^{i\\theta}$ and the one-point compactification to the Riemann sphere $\\hat{\\mathbb{C}}$ via stereographic projection.\">complex numbers</a> $s\\ne1$.</p>\n<p>In the language of section 4: the distribution $\\sum_n\\delta_n$ is its own Fourier transform. One can see such a formula with X-rays: a regular arrangement of atoms in a crystal gives a regular pattern of points.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./complex-analysis.html#analytic-continuation\">Analytic continuation</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./adeles-and-ideles.html#tate\">Adèles and idèles</a> · Tate's thesis sketch</div>\n    <div><a href=\"./theta-functions.html#trans\">Theta functions</a> · Theta transformation law</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -397,7 +345,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./complex-analysis.html#analytic-continuation\">Analytic continuation</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./adeles-and-ideles.html#tate\">Adèles and idèles</a> · Tate's thesis sketch</div>\n    <div><a href=\"./theta-functions.html#trans\">Theta functions</a> · Theta transformation law</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -406,23 +374,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"heat\">\n<h2>7. Heat kernel and the Gaussian eigenfunction</h2>\n\n<p>The Gaussian $g(x) = e^{-\\pi x^2}$ is the most important function in Fourier analysis. It satisfies</p>\n$$\\hat g \\;=\\; g.$$\n<p>The Gaussian is its own Fourier transform: an eigenfunction of $\\mathcal{F}$ with eigenvalue $1$. (Proof: $g$ solves $g' + 2\\pi x g = 0$; differentiating $\\hat g$ via $\\widehat{xf}$ gives $\\hat g$ solving the same ODE, and matching values at $0$.) Together with translates, dilates, and Hermite polynomials, this seeds an orthonormal basis of $L^2(\\mathbb{R})$ on which $\\mathcal{F}$ has eigenvalues $\\{1, -i, -1, i\\}$ — and thus $\\mathcal{F}^4 = \\mathrm{id}$ globally on $L^2$.</p>\n\n<h3>Heat equation as multiplication on the Fourier side</h3>\n<p>Consider the <strong>heat equation</strong> on $\\mathbb{R}$ with initial datum $u(0,\\cdot) = f$:</p>\n$$\\partial_t u \\;=\\; \\partial_x^2 u,\\qquad x\\in\\mathbb{R},\\ t>0.$$\n<p>Apply $\\mathcal{F}$ in $x$:</p>\n$$\\partial_t \\hat u(t,\\xi) \\;=\\; -4\\pi^2 \\xi^2\\, \\hat u(t, \\xi),\\qquad \\hat u(0,\\xi) = \\hat f(\\xi).$$\n<p>This is a pointwise ODE in $\\xi$. Solution: $\\hat u(t,\\xi) = e^{-4\\pi^2 t \\xi^2}\\,\\hat f(\\xi)$. Inverting:</p>\n$$u(t, x) \\;=\\; (K_t * f)(x),\\qquad K_t(x) = \\frac{1}{\\sqrt{4\\pi t}}\\, e^{-x^2/(4t)}.$$\n<p>$K_t$ is the <strong>heat kernel</strong>: a Gaussian of standard deviation $\\sigma = \\sqrt{2t}$, with mass $1$ for every $t>0$ and $K_t \\to \\delta$ as $t \\to 0^+$. So the heat semigroup $e^{t\\partial_x^2}$ is convolution with $K_t$, which on the Fourier side is multiplication by $e^{-4\\pi^2 t \\xi^2}$ — exponential damping of high frequencies.</p>\n\n<div class=\"note\"><strong>Probability connection.</strong> The same kernel $K_t$ is the density of standard Brownian motion at time $2t$. Convolution with $K_t$ in PDE land is taking expectation over a Brownian step in probability land — see <a href=\"./probability-theory.html\">probability theory</a> for the random-walk picture.</div>\n\n<h3>Widget — heat-equation evolution</h3>\n<p>Pick an initial profile and watch the solution at times $t = 0.05, 0.2, 1$. The high-frequency wiggles damp first; the bell broadens.</p>\n\n"
+          "html": "<section id=\"heat\">\n<h2>7. Heat and the bell curve</h2>\n<div class=\"ok\"><strong>Theorem.</strong> The function $g(x)=e^{-\\pi x^2}$ is its own Fourier transform, $\\hat g=g$.</div>\n<p><strong>Proof.</strong> We have $g'=-2\\pi xg$. With the table this becomes the same equation $\\hat g'=-2\\pi s\\,\\hat g$ for $\\hat g$. So $\\hat g=c\\,g$ with a constant $c=\\hat g(0)=\\int e^{-\\pi x^2}\\,dx=1$. $\\square$</p>\n<p>Now let $u(x,t)$ be the temperature at the point $x$ of a long rod at the time $t$. It satisfies the <a href=\"./partial-differential-equations.html#heat\">heat equation</a> $\\partial_tu=\\partial_x^2u$. We take the Fourier transform in $x$. Each derivative $\\partial_x$ becomes the factor $2\\pi is$:</p>\n<p style=\"text-align:center\">$\\displaystyle \\partial_t\\hat u=-4\\pi^2s^2\\,\\hat u,\\qquad\\text{so}\\qquad\\hat u(s,t)=e^{-4\\pi^2s^2t}\\,\\hat u(s,0).$</p>\n<p>A product of transforms belongs to a convolution. So for $t\\gt0$ we have $u(\\cdot,t)=K_t*u(\\cdot,0)$ with the <strong>heat kernel</strong></p>\n<p style=\"text-align:center\">$\\displaystyle K_t(x)=\\frac1{\\sqrt{4\\pi t}}\\,e^{-x^2/4t}.$</p>\n<p>At the start, a part of the rod has the temperature $1$, and the rest has $0$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "harmonic-heat-evolution",
+          "slug": "harmonic-planes",
           "params": {
-            "widgetId": "w-heat",
-            "title": "$u(t, x) = (K_t * f)(x)$",
-            "hint": "slide $t$ to evolve",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"heat-fn\">initial $f$</label>\n    <select id=\"heat-fn\">\n      <option value=\"bump\" selected>centered Gaussian</option>\n      <option value=\"two\">two bumps</option>\n      <option value=\"step\">smoothed step</option>\n    </select>\n    <label for=\"heat-t\">time $t$</label>\n    <input type=\"range\" id=\"heat-t\" min=\"0\" max=\"2\" step=\"0.005\" value=\"0.1\">\n    <span class=\"readout\" id=\"heat-t-out\" style=\"min-width:64px;flex:0 0 auto\">t = 0.10</span>\n  </div>\n  <svg id=\"heat-svg\" viewBox=\"0 0 620 280\" width=\"620\" height=\"280\"><title>Heat equation solution</title></svg>\n  <div class=\"readout\" id=\"heat-note\">u(t, x) = K_t * f. As t grows, fine features wash out — high frequencies die first.</div>",
-            "sectionComment": "=============================== §7 Heat-kernel widget ===============================",
-            "bodyScript": "  const svg = $('#heat-svg'), tSl = $('#heat-t'), tOut = $('#heat-t-out'),\n        fnSel = $('#heat-fn'), note = $('#heat-note');\n  const W=620, H=280, midX=W/2, padY=18;\n  const xRange = 5;\n  function xToPx(x){ return midX + (x/xRange) * (W/2 - 24); }\n\n  const initials = {\n    bump: x => Math.exp(-(x*x)*4),\n    two:  x => Math.exp(-((x-1.2)*(x-1.2))*8) + 0.7*Math.exp(-((x+1.5)*(x+1.5))*6),\n    step: x => 0.5 + 0.5*Math.tanh(6*x),\n  };\n\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const t = parseFloat(tSl.value);\n    tOut.textContent = `t = ${t.toFixed(2)}`;\n    const fn = initials[fnSel.value];\n\n    // axis\n    svg.appendChild(SVG('line',{x1:24, y1:H-padY, x2:W-24, y2:H-padY, stroke:'var(--line)'}));\n    [-4,-2,0,2,4].forEach(xx => {\n      const tx = SVG('text',{x:xToPx(xx), y:H-padY+14,'font-size':10,fill:'var(--mute)','text-anchor':'middle'});\n      tx.textContent = String(xx); svg.appendChild(tx);\n    });\n\n    // sample u(t,·) by direct convolution: u(t,x) = ∫ K_t(y) f(x-y) dy via discretization\n    const Mp = 240;       // plot resolution\n    const Mc = 600;       // convolution quadrature resolution\n    const yMin = 0, yMax = 1.2;\n    const ampPx = (H-padY) - 30;\n\n    // ranges and step sizes\n    const dy = 12.0/Mc;   // integrate y over [-6, 6]\n    // PDE is u_t = u_xx (no 4π factor); kernel K_t(x) = 1/√(4πt) exp(-x²/(4t)),\n    // so the kernel variance is 2t (used inline in uAt).\n\n    function uAt(x){\n      if(t < 1e-6) return fn(x);\n      let s = 0;\n      const C = 1.0/Math.sqrt(4*Math.PI*t);\n      for(let i=0;i<Mc;i++){\n        const yi = -6 + dy*(i+0.5);\n        s += C * Math.exp(-yi*yi/(4*t)) * fn(x-yi);\n      }\n      return s*dy;\n    }\n\n    let dInit='', dCur='';\n    for(let i=0;i<=Mp;i++){\n      const xi = -xRange + 2*xRange*(i/Mp);\n      const yiInit = fn(xi);\n      const yiCur  = uAt(xi);\n      const px = xToPx(xi);\n      const pyI = (H-padY) - ampPx*Math.max(0, Math.min(yiInit, yMax))/yMax;\n      const pyC = (H-padY) - ampPx*Math.max(0, Math.min(yiCur,  yMax))/yMax;\n      dInit += (i===0?'M':'L') + px.toFixed(1) + ' ' + pyI.toFixed(1) + ' ';\n      dCur  += (i===0?'M':'L') + px.toFixed(1) + ' ' + pyC.toFixed(1) + ' ';\n    }\n    // initial dashed\n    svg.appendChild(SVG('path',{d:dInit, fill:'none', stroke:'var(--mute)', 'stroke-width':1.2,\n      'stroke-dasharray':'4 3'}));\n    // current solid\n    svg.appendChild(SVG('path',{d:dCur,  fill:'none', stroke:'var(--cyan)', 'stroke-width':2}));\n\n    // legend\n    const lg1 = SVG('text',{x:W-200,y:padY+10,'font-size':12,fill:'var(--mute)'});\n    lg1.textContent='— f(x)  (initial, dashed)'; svg.appendChild(lg1);\n    const lg2 = SVG('text',{x:W-200,y:padY+28,'font-size':12,fill:'var(--cyan)'});\n    lg2.textContent=`— u(t, x), t = ${t.toFixed(2)}`; svg.appendChild(lg2);\n\n    if(t < 1e-6){\n      note.textContent = 'At t = 0: u = f. Sliding t > 0 convolves with the heat kernel.';\n    } else {\n      note.textContent = `t = ${t.toFixed(2)}: kernel std deviation σ = √(2t) = ${Math.sqrt(2*t).toFixed(3)}. High frequencies damp by e^{-4π² t ξ²}.`;\n    }\n  }\n  tSl.addEventListener('input', render);\n  fnSel.addEventListener('change', render);\n  render();"
+            "widgetId": "w-ha-heat",
+            "title": "A warm piece of a rod",
+            "hint": "choose the start and the time $t$",
+            "figure": "heat",
+            "controls": "<div class=\"row\" id=\"he-k\" role=\"group\" aria-label=\"The start\"><button type=\"button\" data-v=\"one\">one warm piece</button><button type=\"button\" data-v=\"two\">two warm pieces</button></div><div class=\"row\"><label for=\"he-t\">$t$</label><input id=\"he-t\" type=\"range\" min=\"0\" max=\"16\" step=\"1\" value=\"0\" aria-label=\"The time t\"><span id=\"he-t-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>For each $t\\gt0$ the solution is infinitely differentiable, also if the start has jumps, because its transform decays very fast. The total heat $\\int u\\,dx=\\hat u(0,t)$ does not change. As a function of $x$, the kernel $K_t$ is the density of a normal distribution with the variance $2t$. This is the distribution of a <a href=\"./probability-theory.html#brownian\">Brownian motion</a> at the time $2t$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -431,19 +410,11 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-heat"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -452,7 +423,7 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"pontryagin\">\n<h2>8. Pontryagin duality (teaser)</h2>\n\n<p>Fourier series on $\\mathbb{T}$ and the Fourier transform on $\\mathbb{R}$ are not two theorems — they are <em>one</em> theorem in two key signatures. The unifying frame is <strong>Pontryagin duality</strong> on locally compact abelian (LCA) groups.</p>\n\n<p>For $G$ an LCA group, the <strong>dual group</strong> is</p>\n$$\\widehat G \\;=\\; \\Hom_{\\mathrm{cts}}(G,\\, U(1)) \\;=\\; \\{\\text{continuous group homomorphisms } \\chi\\colon G\\to U(1)\\}.$$\n<p>Endow $\\widehat G$ with the compact-open topology. It is also LCA, and the canonical map $G\\to\\widehat{\\widehat G}$, $g\\mapsto (\\chi\\mapsto \\chi(g))$, is a topological group isomorphism. The classical Fourier theorems are special cases:</p>\n\n<table class=\"plain\">\n<thead><tr><th>$G$</th><th>$\\widehat G$</th><th>\"Fourier transform\"</th></tr></thead>\n<tbody>\n<tr><td>$\\mathbb{R}$</td><td>$\\mathbb{R}$ (self-dual via $\\chi_\\xi(x) = e^{2\\pi i \\xi x}$)</td><td>continuous Fourier transform</td></tr>\n<tr><td>$\\mathbb{T} = \\mathbb{R}/\\mathbb{Z}$</td><td>$\\mathbb{Z}$ (via $\\chi_n(x) = e^{2\\pi i n x}$)</td><td>Fourier <em>series</em>: $\\hat f \\in \\ell^2(\\mathbb{Z})$</td></tr>\n<tr><td>$\\mathbb{Z}$</td><td>$\\mathbb{T}$</td><td>discrete-time Fourier transform</td></tr>\n<tr><td>$\\mathbb{Z}/N$</td><td>$\\mathbb{Z}/N$ (self-dual finite)</td><td>discrete Fourier transform (DFT)</td></tr>\n<tr><td>$\\mathbb{Q}_p$</td><td>$\\mathbb{Q}_p$ (self-dual via additive characters)</td><td>$p$-adic Fourier analysis</td></tr>\n<tr><td>$\\mathbb{A}_K = \\prod'_v K_v$ (adèles)</td><td>$\\mathbb{A}_K$ (self-dual)</td><td>adelic harmonic analysis (Tate's thesis)</td></tr>\n</tbody>\n</table>\n\n<p>The <strong>Plancherel theorem</strong> says: with appropriately compatible Haar measures on $G$ and $\\widehat G$, the Fourier transform $\\mathcal{F}\\colon L^1(G)\\cap L^2(G) \\to L^2(\\widehat G)$ extends to a unitary isomorphism $L^2(G)\\xrightarrow{\\sim} L^2(\\widehat G)$. Setting $G = \\mathbb{R}$ recovers classical Plancherel; $G = \\mathbb{T}$ recovers Parseval; $G = \\mathbb{Z}/N$ is unitarity of the DFT matrix divided by $\\sqrt N$.</p>\n\n<div class=\"note\"><strong>Looking ahead.</strong> Tate (1950) used Pontryagin duality on the adèles $\\mathbb{A}_K$ to give a unified, conceptual proof of the analytic continuation and functional equation of Hecke L-functions — the same Poisson-summation idea (§6) lifted to LCA groups. This is the bridge from harmonic analysis to modern automorphic forms.</div>\n\n"
+          "html": "<section id=\"pontryagin\">\n<h2>8. The same theory on other groups</h2>\n<p>Why do we use the waves $e^{2\\pi isx}$? They turn sums into products: $e^{2\\pi is(x+y)}=e^{2\\pi isx}\\,e^{2\\pi isy}$. Let $G$ be a commutative group with a topology. A <strong>character</strong> of $G$ is a continuous homomorphism $\\chi\\colon G\\to\\{z\\in\\mathbb C:|z|=1\\}$. The product of two characters is a character again. So they form a group, the <strong>dual group</strong> $\\hat G$.</p>\n<p>The group $\\mathbb Z/n$ has exactly $n$ characters, $\\chi_k(j)=e^{2\\pi ikj/n}$ for $k=0,\\dots,n-1$, because $\\chi(1)$ must be an $n$-th root of unity.</p>"
         },
         {
           "type": "raw",
@@ -460,20 +431,26 @@
         },
         {
           "type": "widget",
-          "slug": "harmonic-pontryagin",
+          "slug": "harmonic-planes",
           "params": {
-            "widgetId": "w-harmonic-pontryagin",
-            "title": "Pontryagin duality: G and its dual Ĝ",
-            "hint": "Pick a group: dualizing swaps discrete ↔ compact (ℤ ↔ T) and fixes ℝ, ℤ/N."
+            "widgetId": "w-ha-characters",
+            "title": "A character of a finite group",
+            "hint": "choose $n$ and $k$; bold: how often a value occurs",
+            "figure": "characters",
+            "controls": "<div class=\"row\"><label for=\"ch-n\">$n$</label><input id=\"ch-n\" type=\"range\" min=\"2\" max=\"8\" step=\"1\" value=\"6\" aria-label=\"The order n\"><span id=\"ch-n-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"ch-k\">$k$</label><input id=\"ch-k\" type=\"range\" min=\"0\" max=\"7\" step=\"1\" value=\"1\" aria-label=\"The number k\"><span id=\"ch-k-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-harmonic-pontryagin"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>If the sum of all values of each character $\\chi\\ne1$ is $0$, then different characters are orthogonal. This gives the <strong>discrete Fourier transform</strong> of a function on $\\mathbb Z/n$:</p>\n<p style=\"text-align:center\">$\\displaystyle \\hat f(k)=\\sum_{j=0}^{n-1}f(j)\\,e^{-2\\pi ijk/n},\\qquad f(j)=\\frac1n\\sum_{k=0}^{n-1}\\hat f(k)\\,e^{2\\pi ijk/n}.$</p>\n<p>All cases of this page are one theorem. A group is <strong>locally compact</strong> if each point has a compact neighbourhood. Such a commutative Hausdorff group has a measure that does not change under translations, the <a href=\"./locally-compact-groups.html#haar\" data-auto-inline-link=\"1\" data-concept-id=\"ha-haar\" data-blurb=\"Each locally compact group has a left invariant measure, and only one up to a factor.\">Haar measure</a>.</p>\n<table class=\"plain small\" style=\"max-width:480px\">\n<thead><tr><th>group $G$</th><th>dual group $\\hat G$</th><th>name</th></tr></thead>\n<tbody>\n<tr><th>$\\mathbb T$</th><td>$\\mathbb Z$</td><td>Fourier series</td></tr>\n<tr><th>$\\mathbb R$</th><td>$\\mathbb R$</td><td>Fourier transform</td></tr>\n<tr><th>$\\mathbb Z/n$</th><td>$\\mathbb Z/n$</td><td>discrete transform</td></tr>\n<tr><th>$\\mathbb Z$</th><td>$\\mathbb T$</td><td>series as a function</td></tr>\n</tbody></table>\n<div class=\"ok\"><strong>Theorem (Pontryagin).</strong> Let $G$ be a locally compact commutative Hausdorff group. Then $\\hat G$ is one too, and the map $G\\to\\hat{\\hat G}$ that sends $x$ to $\\chi\\mapsto\\chi(x)$ is an isomorphism. With a suitable Haar measure on $\\hat G$, the transform $\\hat f(\\chi)=\\int_Gf\\,\\overline\\chi\\,dx$ extends to a unitary map $L^2(G)\\to L^2(\\hat G)$.</div>\n<p><a href=\"./algebraic-number-theory.html\">Number theory</a> uses this theorem for the groups $\\mathbb Q_p$ and for the adeles. For groups that are not commutative, <a href=\"./representation-theory.html\">representations</a> take the place of the characters.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -486,7 +463,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

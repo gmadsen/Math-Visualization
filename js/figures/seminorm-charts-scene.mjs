@@ -178,7 +178,8 @@ export const GOALS = {
 // ---------------------------------------------------------------------------
 /** The parts of a line of points with |y| or y within bounds, cut at the bounds. @param {V[]} zs @param {number} lo @param {number} hi @returns {V[][]} */
 export function within(zs, lo, hi) {
-  /** @type {V[][]} */ const out = []; /** @type {V[]} */ let part = [];
+  /** @type {V[][]} */ const out = [];
+  /** @type {V[]} */ let part = [];
   const at = (/** @type {V} */ a, /** @type {V} */ b, /** @type {number} */ v) => /** @type {V} */ ([a[0] + ((b[0] - a[0]) * (v - a[1])) / (b[1] - a[1]), v]);
   zs.forEach((z, i) => {
     const q = zs[i - 1], here = z[1] >= lo && z[1] <= hi;

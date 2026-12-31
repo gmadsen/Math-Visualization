@@ -1,44 +1,41 @@
 {
   "topic": "schrodinger-equation",
   "title": "Schrödinger equation",
-  "hero": "<section class=\"hero\">\n  <h1>Schrödinger equation</h1>\n  <p class=\"sub\">A self-adjoint Hamiltonian on $L^2$, a unitary one-parameter group, and the spectral theorem in disguise — quantum mechanics is functional analysis with a physical interpretation.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>The Schrödinger equation</h1>\n  <p class=\"sub\">In quantum mechanics a particle is a wave. The wave says where we may find the particle, and one equation says how the wave moves. On this page we find out why an atom can have only some energies, and how a particle can pass a wall that is too high for it.</p>\n</section>",
   "sections": [
     {
       "id": "time-dep",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"time-dep\">\n<h2>1. Time-dependent Schrödinger equation</h2>\n<p>The state of a quantum particle is a unit vector $\\psi \\in L^2(\\mathbb{R}^n)$, evolving by</p>\n$$ i\\hbar\\,\\partial_t \\psi = H\\psi, \\qquad H = -\\frac{\\hbar^2}{2m}\\Delta + V(x). $$\n<p>$H$ is the <em>Hamiltonian</em>: kinetic energy $-\\frac{\\hbar^2}{2m}\\Delta$ plus potential $V$. Self-adjointness of $H$ on its natural domain (Sobolev space $H^2$ for nice $V$) is the analytic content; once you have it, Stone's theorem hands you a one-parameter unitary group $U_t = e^{-itH/\\hbar}$ and the solution is simply $\\psi(t) = U_t \\psi(0)$. Unitarity of $U_t$ gives the conservation law</p>\n$$ \\tfrac{d}{dt}\\|\\psi(t)\\|^2 = \\tfrac{d}{dt}\\langle \\psi, \\psi\\rangle = \\langle (-iH/\\hbar)\\psi,\\psi\\rangle + \\langle \\psi,(-iH/\\hbar)\\psi\\rangle = 0, $$\n<p>so $\\int |\\psi(x,t)|^2\\,dx \\equiv 1$: total probability is preserved forever. Strip away the physics and Schrödinger evolution is a <em>structure theorem</em>: every self-adjoint operator generates a one-parameter unitary group, and that group is the dynamics.</p>\n\n"
+          "html": "<section id=\"time-dep\">\n<h2>1. A particle as a wave</h2>\n<p>In classical mechanics a particle has a place and a momentum. If we know both, we know its whole future. In quantum mechanics it has a <strong>wave function</strong> $\\psi(x,t)$ instead. Its values are <a href=\"./complex-analysis.html#complex-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"complex-numbers\" data-blurb=\"Arithmetic on $\\mathbb{C} = \\mathbb{R}^2$ with multiplication; polar form $z = re^{i\\theta}$ and the one-point compactification to the Riemann sphere $\\hat{\\mathbb{C}}$ via stereographic projection.\">complex numbers</a>. We may think of a small arrow at each place $x$. The number $|\\psi(x,t)|^2$ is the density of the chance to find the particle at $x$. So the chance to find it between $a$ and $b$ is $\\int_a^b|\\psi|^2dx$, and the integral over the whole line is $1$.</p>\n<p>The figure shows a free particle. The wave has a place, but only roughly, and we call the size of the hill its <strong>width</strong>. (Exactly: the width is the standard deviation of the place.) The number $k$ says how the arrows turn along the line at the start: by the angle $k$ on each unit of length.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "schrodinger-figure",
+          "slug": "quantum-planes",
           "params": {
-            "title": "Free wavepacket spreading",
-            "hint": "Slide $t$; the Gaussian's width grows as $\\sqrt{1+t^2/16}$ but $\\int|\\psi|^2 = 1$.",
-            "svg": {
-              "id": "se-pkt",
-              "viewBox": "0 0 640 280",
-              "width": 640,
-              "height": 280
-            },
-            "readoutId": "se-pkt-read",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"se-t\">$t$</label>\n    <input type=\"range\" id=\"se-t\" min=\"0\" max=\"40\" step=\"0.5\" value=\"0\">\n    <span id=\"se-t-val\" class=\"small\">t = 0.0</span>\n  </div>\n",
-            "bodyScript": "  const svg = document.getElementById(\"se-pkt\");\n  const out = document.getElementById(\"se-pkt-read\");\n  const tIn = document.getElementById(\"se-t\");\n  const tLab = document.getElementById(\"se-t-val\");\n  const W = 640, H = 280, padL = 60, padR = 30, padT = 20, padB = 40;\n  const xMin = -8, xMax = 8;\n  function xPx(x){ return padL + (x-xMin)/(xMax-xMin)*(W-padL-padR); }\n  function yPx(p){ return H - padB - p*(H-padT-padB)/0.5; }\n  function clear(){ while(svg.firstChild) svg.removeChild(svg.firstChild); }\n  function axes(){\n    svg.appendChild(SVG(\"line\",{x1:padL,y1:H-padB,x2:W-padR,y2:H-padB,stroke:\"var(--line)\"}));\n    svg.appendChild(SVG(\"line\",{x1:padL,y1:padT,x2:padL,y2:H-padB,stroke:\"var(--line)\"}));\n    for(let xv=-8;xv<=8;xv+=2){\n      const x = xPx(xv);\n      svg.appendChild(SVG(\"line\",{x1:x,y1:H-padB,x2:x,y2:H-padB+4,stroke:\"var(--line)\"}));\n      const t = SVG(\"text\",{x,y:H-padB+18,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--mute)\"});\n      t.textContent = xv; svg.appendChild(t);\n    }\n    const xl = SVG(\"text\",{x:W-padR,y:H-padB-6,\"text-anchor\":\"end\",\"font-size\":12,fill:\"var(--mute)\"});\n    xl.textContent = \"x\"; svg.appendChild(xl);\n    const yl = SVG(\"text\",{x:padL+6,y:padT+10,\"font-size\":12,fill:\"var(--mute)\"});\n    yl.textContent = \"|ψ(x,t)|²\"; svg.appendChild(yl);\n  }\n  function draw(t){\n    clear(); axes();\n    // free Gaussian: |psi|^2 = (1/sqrt(pi*sigma_t^2)) exp(-x^2/sigma_t^2), sigma_t^2 = 1 + t^2/16\n    const sigma2 = 1 + (t*t)/16;\n    const sigma = Math.sqrt(sigma2);\n    const norm = 1/Math.sqrt(Math.PI*sigma2);\n    let pts = [];\n    let total = 0;\n    const dx = 16/200;\n    for(let i=0;i<=200;i++){\n      const x = xMin + i*dx;\n      const p = norm * Math.exp(-x*x/sigma2);\n      pts.push([xPx(x), yPx(p)]);\n      total += p*dx;\n    }\n    const path = SVG(\"path\",{\n      d: \"M\"+pts.map(p=>p.join(\" \")).join(\" L\"),\n      fill:\"none\", stroke:\"var(--cyan)\", \"stroke-width\":2.2\n    });\n    svg.appendChild(path);\n    // shaded fill under curve\n    const fill = SVG(\"path\",{\n      d: \"M\"+pts.map(p=>p.join(\" \")).join(\" L\")+` L${xPx(xMax)} ${yPx(0)} L${xPx(xMin)} ${yPx(0)} Z`,\n      fill:\"var(--cyan)\", opacity:0.12\n    });\n    svg.appendChild(fill);\n    out.textContent = `t = ${t.toFixed(1)}    width σ(t) = √(1 + t²/16) = ${sigma.toFixed(3)}    ∫|ψ|² dx ≈ ${total.toFixed(4)}`;\n  }\n  function update(){\n    const t = parseFloat(tIn.value);\n    tLab.textContent = \"t = \"+t.toFixed(1);\n    draw(t);\n  }\n  tIn.addEventListener(\"input\", update);\n  update();",
-            "widgetId": "w-figure-time-dep"
+            "widgetId": "w-sch-packet",
+            "title": "A hill that moves and spreads",
+            "hint": "choose the width at the start, $k$ and the time",
+            "figure": "packet",
+            "controls": "<div class=\"row\"><label for=\"pa-s\">width</label><input id=\"pa-s\" type=\"range\" min=\"3\" max=\"8\" step=\"1\" value=\"4\" aria-label=\"The width at the start, in quarters\"><span id=\"pa-s-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"pa-k\">$k$</label><input id=\"pa-k\" type=\"range\" min=\"0\" max=\"5\" step=\"1\" value=\"2\" aria-label=\"The number k, in halves\"><span id=\"pa-k-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"pa-t\">time</label><input id=\"pa-t\" type=\"range\" min=\"0\" max=\"8\" step=\"1\" value=\"0\" aria-label=\"The time, in quarters\"><span id=\"pa-t-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-figure-time-dep"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<div class=\"ok\"><strong>The equation of Schrödinger</strong> (1926)<strong>.</strong> A particle with the mass $m$ in the potential $V$ satisfies\n<p style=\"text-align:center\">$\\displaystyle i\\hbar\\,\\frac{\\partial\\psi}{\\partial t}=H\\psi,\\qquad H\\psi=-\\frac{\\hbar^2}{2m}\\frac{\\partial^2\\psi}{\\partial x^2}+V\\psi.$</p></div>\n<p>Here $\\hbar\\approx1.05\\cdot10^{-34}$ joule seconds is a constant of nature. $H$ is the <strong>Hamilton operator</strong>. It has the same form as the energy $\\frac{p^2}{2m}+V$ in <a href=\"./hamiltonians-classical-mechanics.html#phase-space\">classical mechanics</a>. One cannot prove the equation, but one can see why it is natural. Experiments show that a wave $e^{i(kx-\\omega t)}$ belongs to the momentum $p=\\hbar k$ and the energy $E=\\hbar\\omega$. For this wave the equation without potential says $\\hbar\\omega=\\frac{\\hbar^2k^2}{2m}$, and this is $E=\\frac{p^2}{2m}$.</p>\n<p>From now on we choose the units so that $\\hbar=1$ and $2m=1$. Then the equation is</p>\n<p style=\"text-align:center\">$\\displaystyle i\\psi_t=-\\psi''+V\\psi,$</p>\n<p>where $'$ means the derivative with respect to $x$. In these units a free wave with the number $k$ has the energy $k^2$, and the hill in the figure moves with the speed $2k$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $\\psi$ be a solution that goes to $0$ fast enough for large $|x|$, together with its derivatives, and let $V$ be real. Then $\\int|\\psi|^2dx$ does not depend on the time.</div>\n<p><strong>Proof.</strong> We have $\\psi_t=i(\\psi''-V\\psi)$. So</p>\n<p style=\"text-align:center\">$\\displaystyle \\frac{\\partial}{\\partial t}|\\psi|^2=2\\operatorname{Re}(\\overline\\psi\\,\\psi_t)=-2\\operatorname{Im}(\\overline\\psi\\,\\psi'')=-\\frac{\\partial j}{\\partial x}\\qquad\\text{with}\\qquad j=2\\operatorname{Im}(\\overline\\psi\\,\\psi').$</p>\n<p>In the second step the term with $V$ is gone, because $V|\\psi|^2$ is real. In the third step we used that $\\overline{\\psi'}\\psi'$ is real. Now we integrate over the line. The right side gives the values of $j$ at both ends, and these are $0$. $\\square$</p>\n<p>The number $j$ is the <strong>current</strong>: it says how much of the chance flows past a place per unit of time. We need it again for the wall in section 5.</p>\n<p>The general reason for the theorem is that $H$ is symmetric for the inner product $\\langle\\varphi,\\psi\\rangle=\\int\\overline\\varphi\\,\\psi\\,dx$. If $H$ is even <a href=\"./spectral-theory.html#unbounded\">self-adjoint</a>, then the theorem of Stone gives operators $e^{-itH}$ that keep all lengths, and $\\psi(t)=e^{-itH}\\psi(0)$ is the solution for every start of length $1$.</p>\n<h3>Why does the hill spread?</h3>\n<p>A hill with the width $s$ is a mix of waves with many numbers $k$. For the hill in the figure these numbers have the standard deviation $\\frac1{2s}$. Each part moves with its own speed $2k$. So after the time $t$ the speeds alone give a width of $\\frac ts$, and together with the start the width is $\\sqrt{s^2+\\frac{t^2}{s^2}}$. For every wave function the product of the two standard deviations, of $x$ and of $k$, is at least $\\frac12$. This is the <a href=\"./harmonic-analysis-fourier.html#uncertainty\">uncertainty principle</a>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -47,49 +44,27 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./functional-analysis.html#bounded\">Bounded operators and adjoints</a></li>\n    <li><a href=\"./functional-analysis.html#hilbert\">Banach and Hilbert spaces</a></li>\n    <li><a href=\"./partial-differential-equations.html#classification\">Classification: elliptic / parabolic / hyperbolic</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./dirac-equation.html#non-rel-limit\">Dirac equation</a> · Non-relativistic limit and Pauli equation</div>\n    <div><a href=\"./klein-gordon-equation.html#non-rel-limit\">Klein-Gordon equation</a> · Non-relativistic limit and applications</div>\n    <div><a href=\"./schrodinger-equation.html#path-integral\">Schrödinger equation</a> · Path integral and the classical limit</div>\n    <div><a href=\"./schrodinger-equation.html#stationary\">Schrödinger equation</a> · Stationary states and the eigenvalue problem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n<p>Below is what time evolution actually looks like in a confined system. A Gaussian wavepacket launched in the infinite square well $[0,\\pi]$ decomposes as $\\psi_0 = \\sum_n c_n\\varphi_n$ with $\\varphi_n=\\sqrt{2/\\pi}\\sin(nx)$, $E_n = n^2$. Each mode picks up a phase $e^{-iE_n t}$, and you recover $\\psi(x,t)$ by summation. The packet reflects off the walls, scrambles into a comb of delta-like spikes (a fractional revival), and at $T_{\\mathrm{rev}}=2\\pi$ — the smallest time at which $e^{-iE_n T} = 1$ for every $n$, since all $E_n$ are integers — every phase resyncs and the original Gaussian reassembles itself. This is the simplest example of a <em>quantum revival</em>.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "schrodinger-figure",
-          "params": {
-            "title": "Wave packet in an infinite square well",
-            "hint": "Gaussian launched on $[0,\\pi]$. Watch it reflect off the walls and recohere at the revival $T_{\\mathrm{rev}}=2\\pi$.",
-            "svg": {
-              "id": "se-well",
-              "viewBox": "0 0 640 280",
-              "width": 640,
-              "height": 280
-            },
-            "readoutId": "se-well-read",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"se-well-k\">$k_0$</label>\n    <input type=\"range\" id=\"se-well-k\" min=\"0\" max=\"20\" step=\"0.5\" value=\"6\">\n    <span id=\"se-well-k-val\" class=\"small\">k₀ = 6.0</span>\n  </div>\n  <div class=\"row\">\n    <label for=\"se-well-t\">$t$</label>\n    <input type=\"range\" id=\"se-well-t\" min=\"0\" max=\"6.283\" step=\"0.025\" value=\"0\">\n    <span id=\"se-well-t-val\" class=\"small\">t = 0.000</span>\n    <button id=\"se-well-play\">Play</button>\n  </div>\n",
-            "bodyScript": "  const svg = document.getElementById(\"se-well\");\n  const out = document.getElementById(\"se-well-read\");\n  const kIn = document.getElementById(\"se-well-k\");\n  const kLab = document.getElementById(\"se-well-k-val\");\n  const tIn = document.getElementById(\"se-well-t\");\n  const tLab = document.getElementById(\"se-well-t-val\");\n  const btn = document.getElementById(\"se-well-play\");\n  const W = 640, H = 280, padL = 50, padR = 30, padT = 20, padB = 40;\n  const L = Math.PI, sigma = 0.45, x0 = L/2;\n  const Nmodes = 40, Nx = 240;\n  // Eigenstates phi_n(x) = sqrt(2/L) sin(n x); energies E_n = n^2 (units hbar=2m=1).\n  // Initial Gaussian psi0 ~ exp(-(x-x0)^2/(2 sigma^2)) exp(i k0 x), normalized over [0,L].\n  function computeCoeffs(k0){\n    const dx = L / Nx;\n    const psiR = new Array(Nx+1), psiI = new Array(Nx+1);\n    let normSq = 0;\n    for(let i=0;i<=Nx;i++){\n      const x = i*dx;\n      const env = Math.exp(-((x-x0)*(x-x0))/(2*sigma*sigma));\n      psiR[i] = env*Math.cos(k0*x);\n      psiI[i] = env*Math.sin(k0*x);\n      normSq += (psiR[i]*psiR[i] + psiI[i]*psiI[i]) * dx;\n    }\n    const norm = 1/Math.sqrt(normSq);\n    for(let i=0;i<=Nx;i++){ psiR[i]*=norm; psiI[i]*=norm; }\n    const A = Math.sqrt(2/L);\n    const cR = new Array(Nmodes+1), cI = new Array(Nmodes+1);\n    for(let n=1;n<=Nmodes;n++){\n      let sR = 0, sI = 0;\n      for(let i=0;i<=Nx;i++){\n        const x = i*dx;\n        const phin = A*Math.sin(n*x);\n        sR += phin*psiR[i]*dx;\n        sI += phin*psiI[i]*dx;\n      }\n      cR[n] = sR; cI[n] = sI;\n    }\n    return {cR, cI};\n  }\n  let k0 = parseFloat(kIn.value);\n  let coeffs = computeCoeffs(k0);\n  function xPx(x){ return padL + (x/L)*(W-padL-padR); }\n  function yPx(p, scale){ return H - padB - p*(H-padT-padB)/scale; }\n  function clear(){ while(svg.firstChild) svg.removeChild(svg.firstChild); }\n  function axes(){\n    svg.appendChild(SVG(\"rect\",{x:0,y:padT,width:padL,height:H-padT-padB,fill:\"var(--violet)\",opacity:0.10}));\n    svg.appendChild(SVG(\"rect\",{x:W-padR,y:padT,width:padR,height:H-padT-padB,fill:\"var(--violet)\",opacity:0.10}));\n    svg.appendChild(SVG(\"line\",{x1:padL,y1:H-padB,x2:W-padR,y2:H-padB,stroke:\"var(--line)\"}));\n    svg.appendChild(SVG(\"line\",{x1:padL,y1:padT,x2:padL,y2:H-padB,stroke:\"var(--violet)\",\"stroke-width\":2}));\n    svg.appendChild(SVG(\"line\",{x1:W-padR,y1:padT,x2:W-padR,y2:H-padB,stroke:\"var(--violet)\",\"stroke-width\":2}));\n    [0, L/4, L/2, 3*L/4, L].forEach((xv,i)=>{\n      const x = xPx(xv);\n      svg.appendChild(SVG(\"line\",{x1:x,y1:H-padB,x2:x,y2:H-padB+4,stroke:\"var(--line)\"}));\n      const t = SVG(\"text\",{x,y:H-padB+18,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--mute)\"});\n      t.textContent = [\"0\",\"π/4\",\"π/2\",\"3π/4\",\"π\"][i];\n      svg.appendChild(t);\n    });\n    const xl = SVG(\"text\",{x:W-padR,y:H-padB-6,\"text-anchor\":\"end\",\"font-size\":12,fill:\"var(--mute)\"});\n    xl.textContent = \"x\"; svg.appendChild(xl);\n    const yl = SVG(\"text\",{x:padL+6,y:padT+12,\"font-size\":12,fill:\"var(--mute)\"});\n    yl.textContent = \"|ψ(x,t)|²\"; svg.appendChild(yl);\n  }\n  function draw(t){\n    clear(); axes();\n    const A = Math.sqrt(2/L);\n    let pts = [];\n    let total = 0;\n    let pmax = 0;\n    const xs = new Array(Nx+1), p2 = new Array(Nx+1);\n    const dx = L/Nx;\n    for(let i=0;i<=Nx;i++){\n      const x = i*dx;\n      let pr = 0, pi = 0;\n      for(let n=1;n<=Nmodes;n++){\n        const a = n*n*t;\n        const ca = Math.cos(a), sa = Math.sin(a);\n        const phin = A*Math.sin(n*x);\n        // (cR + i cI)(cos a - i sin a) = (cR cos a + cI sin a) + i(cI cos a - cR sin a)\n        pr += (coeffs.cR[n]*ca + coeffs.cI[n]*sa) * phin;\n        pi += (coeffs.cI[n]*ca - coeffs.cR[n]*sa) * phin;\n      }\n      const p = pr*pr + pi*pi;\n      xs[i] = x; p2[i] = p;\n      total += p*dx;\n      if(p>pmax) pmax = p;\n    }\n    const scale = Math.max(pmax, 1.5);\n    for(let i=0;i<=Nx;i++){ pts.push([xPx(xs[i]), yPx(p2[i], scale)]); }\n    svg.appendChild(SVG(\"path\",{\n      d: \"M\"+pts.map(p=>p.join(\" \")).join(\" L\"),\n      fill:\"none\", stroke:\"var(--cyan)\", \"stroke-width\":2.2\n    }));\n    svg.appendChild(SVG(\"path\",{\n      d: \"M\"+pts.map(p=>p.join(\" \")).join(\" L\")+` L${xPx(L)} ${yPx(0,scale)} L${xPx(0)} ${yPx(0,scale)} Z`,\n      fill:\"var(--cyan)\", opacity:0.12\n    }));\n    out.textContent = `t = ${t.toFixed(3)}    ∫|ψ|² dx ≈ ${total.toFixed(4)}    revival period T_rev = 2π ≈ 6.283`;\n  }\n  function update(){\n    const t = parseFloat(tIn.value);\n    tLab.textContent = \"t = \" + t.toFixed(3);\n    draw(t);\n  }\n  let raf = null;\n  function stepAnim(){\n    let t = parseFloat(tIn.value);\n    t += 0.025;\n    if(t > parseFloat(tIn.max)) t = parseFloat(tIn.min);\n    tIn.value = t;\n    update();\n    raf = requestAnimationFrame(stepAnim);\n  }\n  kIn.addEventListener(\"input\", ()=>{\n    k0 = parseFloat(kIn.value);\n    kLab.textContent = \"k₀ = \" + k0.toFixed(1);\n    coeffs = computeCoeffs(k0);\n    update();\n  });\n  tIn.addEventListener(\"input\", update);\n  btn.addEventListener(\"click\", ()=>{\n    if(raf){ cancelAnimationFrame(raf); raf = null; btn.textContent = \"Play\"; btn.classList.remove(\"active\"); }\n    else { btn.textContent = \"Pause\"; btn.classList.add(\"active\"); stepAnim(); }\n  });\n  update();",
-            "widgetId": "w-figure-time-dep-2"
-          }
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./dirac-equation.html#non-rel-limit\">Dirac equation</a> · The slow electron and its magnet</div>\n    <div><a href=\"./klein-gordon-equation.html#non-rel-limit\">Klein-Gordon equation</a> · Slow particles</div>\n    <div><a href=\"./schrodinger-equation.html#stationary\">Schrödinger equation</a> · Stationary states</div>\n    <div><a href=\"./schrodinger-equation.html#path-integral\">Schrödinger equation</a> · The sum over all paths</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-figure-time-dep-2"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -98,37 +73,66 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"stationary\">\n<h2>2. Stationary states and the eigenvalue problem</h2>\n<p>Look for solutions of the special form $\\psi(x,t) = e^{-iEt/\\hbar}\\varphi(x)$. Plugging into the time-dependent equation, the time derivative on the left gives $E\\,\\psi$, and the right gives $H\\varphi$ times the same phase. Strip the phase:</p>\n$$ H\\varphi = E\\varphi. $$\n<p>This is the <em>time-independent Schrödinger equation</em> — an eigenvalue problem for a self-adjoint operator. By the spectral theorem, $H$ admits a resolution into eigenstates plus continuous-spectrum generalized eigenfunctions, and any state decomposes</p>\n$$ \\psi = \\sum_{n} c_n \\varphi_n + \\int c(E)\\,\\varphi_E\\,dE. $$\n<p>The discrete sum runs over <em>bound states</em> — eigenvalues with $L^2$ eigenfunctions. The integral runs over <em>scattering states</em> — generalized eigenfunctions that are not in $L^2$ but participate in the spectral measure. A bound state evolves only by the phase $e^{-iE_n t/\\hbar}$, so the probability density $|\\varphi_n|^2$ doesn't change with time — that's why they're called <em>stationary</em>.</p>\n\n"
+          "html": "<section id=\"stationary\">\n<h2>2. States that stand still</h2>\n<p>Now the particle is in a box between two walls, at $0$ and at $\\pi$. In the box $V=0$, and the wave must be $0$ at the walls. We look at the waves $\\varphi_n=\\sqrt{\\frac2\\pi}\\sin(nx)$. In the figure you can take one of them, or two of them in equal parts, for example $\\frac1{\\sqrt2}(\\varphi_1+\\varphi_2)$. Which of the pictures change with time?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "schrodinger-figure",
+          "slug": "quantum-planes",
           "params": {
-            "title": "Superposition of two energy eigenstates",
-            "hint": "$\\psi(x,t) = c_1 e^{-iE_1 t/\\hbar}\\varphi_1 + c_2 e^{-iE_2 t/\\hbar}\\varphi_2$. Watch $|\\psi|^2$ beat at frequency $|E_2-E_1|/\\hbar$.",
-            "svg": {
-              "id": "se-stat",
-              "viewBox": "0 0 640 260",
-              "width": 640,
-              "height": 260
-            },
-            "readoutId": "se-stat-read",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"se-mix\">|c₂|²</label>\n    <input type=\"range\" id=\"se-mix\" min=\"0\" max=\"1\" step=\"0.02\" value=\"0.5\">\n    <span id=\"se-mix-val\" class=\"small\">|c₂|² = 0.50</span>\n    <button id=\"se-anim\">Animate</button>\n  </div>\n",
-            "bodyScript": "  const svg = document.getElementById(\"se-stat\");\n  const out = document.getElementById(\"se-stat-read\");\n  const mixIn = document.getElementById(\"se-mix\");\n  const mixLab = document.getElementById(\"se-mix-val\");\n  const btn = document.getElementById(\"se-anim\");\n  const W = 640, H = 260, padL = 50, padR = 30, padT = 20, padB = 30;\n  const xMin = 0, xMax = Math.PI;\n  let t = 0, animId = null;\n  // infinite-well eigenstates on [0,π]: phi_n(x) = sqrt(2/π) sin(n x), E_n = n^2 (in units)\n  function xPx(x){ return padL + (x-xMin)/(xMax-xMin)*(W-padL-padR); }\n  function yPx(p, scale=1.0){ return H/2 - p*(H-padT-padB)/(2*scale); }\n  function clear(){ while(svg.firstChild) svg.removeChild(svg.firstChild); }\n  function axes(){\n    svg.appendChild(SVG(\"line\",{x1:padL,y1:H/2,x2:W-padR,y2:H/2,stroke:\"var(--line)\"}));\n    svg.appendChild(SVG(\"line\",{x1:padL,y1:padT,x2:padL,y2:H-padB,stroke:\"var(--line)\"}));\n    const xl = SVG(\"text\",{x:W-padR,y:H/2-6,\"text-anchor\":\"end\",\"font-size\":12,fill:\"var(--mute)\"});\n    xl.textContent = \"x ∈ [0, π]\"; svg.appendChild(xl);\n    const yl = SVG(\"text\",{x:padL+6,y:padT+10,\"font-size\":12,fill:\"var(--mute)\"});\n    yl.textContent = \"|ψ(x,t)|²  (cyan) and Re ψ (yellow)\"; svg.appendChild(yl);\n  }\n  function draw(){\n    clear(); axes();\n    const a2 = parseFloat(mixIn.value);\n    const a1 = Math.sqrt(1-a2);\n    const a2s = Math.sqrt(a2);\n    const E1 = 1, E2 = 4;\n    let ptsP = [], ptsR = [];\n    const N = 200;\n    for(let i=0;i<=N;i++){\n      const x = xMin + (i/N)*(xMax-xMin);\n      const phi1 = Math.sqrt(2/Math.PI)*Math.sin(x);\n      const phi2 = Math.sqrt(2/Math.PI)*Math.sin(2*x);\n      // psi = a1 e^{-iE1 t} phi1 + a2s e^{-iE2 t} phi2\n      const cr = a1*Math.cos(-E1*t)*phi1 + a2s*Math.cos(-E2*t)*phi2;\n      const ci = a1*Math.sin(-E1*t)*phi1 + a2s*Math.sin(-E2*t)*phi2;\n      const p2 = cr*cr + ci*ci;\n      ptsP.push([xPx(x), yPx(p2, 1.5)]);\n      ptsR.push([xPx(x), yPx(cr, 1.5)]);\n    }\n    svg.appendChild(SVG(\"path\",{d:\"M\"+ptsR.map(p=>p.join(\" \")).join(\" L\"),fill:\"none\",stroke:\"var(--yellow)\",\"stroke-width\":1.5,opacity:0.7}));\n    svg.appendChild(SVG(\"path\",{d:\"M\"+ptsP.map(p=>p.join(\" \")).join(\" L\"),fill:\"none\",stroke:\"var(--cyan)\",\"stroke-width\":2.4}));\n    const beatPeriod = 2*Math.PI/Math.abs(E2-E1);\n    out.textContent = `|c₁|² = ${(1-a2).toFixed(2)}, |c₂|² = ${a2.toFixed(2)} | E₁=1, E₂=4 | beat period = 2π/|E₂-E₁| ≈ ${beatPeriod.toFixed(3)} | t = ${t.toFixed(2)}`;\n  }\n  function step(){\n    t += 0.04;\n    draw();\n    animId = requestAnimationFrame(step);\n  }\n  mixIn.addEventListener(\"input\", ()=>{\n    mixLab.textContent = \"|c₂|² = \"+parseFloat(mixIn.value).toFixed(2);\n    draw();\n  });\n  btn.addEventListener(\"click\", ()=>{\n    if(animId){ cancelAnimationFrame(animId); animId = null; btn.textContent = \"Animate\"; btn.classList.remove(\"active\"); }\n    else { btn.textContent = \"Pause\"; btn.classList.add(\"active\"); step(); }\n  });\n  draw();",
-            "widgetId": "w-figure-stationary"
+            "widgetId": "w-sch-box",
+            "title": "A particle in a box",
+            "hint": "choose the state and the time",
+            "figure": "box",
+            "controls": "<div class=\"row\" id=\"bx-k\" role=\"group\" aria-label=\"The state at the start\"><span class=\"small\">start:</span><button type=\"button\" data-v=\"one\">$\\varphi_1$</button><button type=\"button\" data-v=\"two\">$\\varphi_2$</button><button type=\"button\" data-v=\"both\">$\\varphi_1$ and $\\varphi_2$</button><button type=\"button\" data-v=\"far\">$\\varphi_1$ and $\\varphi_3$</button></div><div class=\"row\"><label for=\"bx-t\">time</label><input id=\"bx-t\" type=\"range\" min=\"0\" max=\"24\" step=\"1\" value=\"0\" aria-label=\"The time, in parts of pi/24\"><span id=\"bx-t-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-figure-stationary"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> If $H\\varphi=E\\varphi$ with a real number $E$, then $\\psi(x,t)=e^{-iEt}\\varphi(x)$ is a solution, and $|\\psi|^2$ does not change with time.</div>\n<p><strong>Proof.</strong> $i\\psi_t=E\\psi=H\\psi$. The number $e^{-iEt}$ has the size $1$, so $|\\psi|^2=|\\varphi|^2$. $\\square$</p>\n<p>So $\\varphi$ is an eigenvector of $H$ and $E$ is the eigenvalue. Such a state is called <strong>stationary</strong>, and $E$ is its energy. In the box $-\\varphi_n''=n^2\\varphi_n$, so $\\varphi_n$ has the energy $n^2$.</p>\n<p><strong>Are there other energies in the box?</strong> No. A solution of $-\\varphi''=E\\varphi$ with $\\varphi(0)=0$ is a multiple of $\\sin(\\sqrt E\\,x)$ for $E\\gt0$, of $x$ for $E=0$, and of $\\sinh(\\sqrt{-E}\\,x)$ for $E\\lt0$. The last two are not $0$ at $\\pi$, and the first one is $0$ there only if $\\sqrt E$ is a whole number.</p>\n<p>Each start is a sum $\\sum c_n\\varphi_n$ (a Fourier series), and its future is $\\sum c_ne^{-in^2t}\\varphi_n$. For two states the density contains the term $2\\operatorname{Re}\\bigl(\\overline{c_1}c_2\\,e^{-i(E_2-E_1)t}\\bigr)\\varphi_1\\varphi_2$. So the picture moves with the <em>difference</em> of the energies. If one measures the energy, the result is $n^2$ with the chance $|c_n|^2$.</p>\n<h3>Why only some energies?</h3>\n<p>In most potentials there are no walls. Take $V(x)=x^2$, the potential of a spring. Then $H\\varphi=E\\varphi$ is $\\varphi''=(x^2-E)\\varphi$. For every number $E$ this equation has solutions. We start far on the left with the solution that is small there, and follow it to the right.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "quantum-planes",
+          "params": {
+            "widgetId": "w-sch-shoot",
+            "title": "Which energies are allowed?",
+            "hint": "choose the energy",
+            "figure": "shoot",
+            "controls": "<div class=\"row\"><label for=\"so-e\">$E$</label><input id=\"so-e\" type=\"range\" min=\"0\" max=\"30\" step=\"1\" value=\"2\" aria-label=\"The energy, in quarters\"><span id=\"so-e-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>Where $E\\gt x^2$, the curve bends towards the axis like a wave. Outside, it bends away from the axis. On the right almost every solution runs away to $\\infty$ or $-\\infty$, and then $\\int|\\varphi|^2dx$ is not finite. Only for special energies it comes back to $0$.</p>\n<div class=\"ok\"><strong>Theorem</strong> (without proof)<strong>.</strong> Let $V$ be continuous with $V(x)\\to\\infty$ for $x\\to\\pm\\infty$. Then the allowed energies form a sequence $E_0\\lt E_1\\lt E_2\\lt\\dots$ that goes to $\\infty$. For each one the solution is unique up to a factor, and the solution for $E_n$ has exactly $n$ zeros. Every wave function is a sum $\\sum c_n\\varphi_n$.</div>\n<p>If $V$ goes to $0$ fast enough far outside, the situation is different. Below $0$ there can be allowed energies with a gap between them. Their states are called <strong>bound</strong>. Above $0$ every energy is possible, but the solutions are waves that never become small. They are the subject of section 5. This division is an example of the <a href=\"./spectral-theory.html#self-adjoint\">spectrum of an operator</a> with a discrete and a continuous part.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "se-stationary",
+          "html": "<div class=\"quiz\" data-concept=\"se-stationary\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -140,16 +144,15 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./asymptotic-methods.html#wkb\">Asymptotic methods</a> · WKB approximation</div>\n    <div><a href=\"./schrodinger-equation.html#ho\">Schrödinger equation</a> · Harmonic oscillator and ladder operators</div>\n    <div><a href=\"./schrodinger-equation.html#hydrogen\">Schrödinger equation</a> · Hydrogen atom</div>\n    <div><a href=\"./schrodinger-equation.html#scattering\">Schrödinger equation</a> · Scattering states and barrier transmission</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "quiz",
-          "concept": "se-stationary",
-          "html": "<div class=\"quiz\" data-concept=\"se-stationary\"></div>"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./asymptotic-methods.html#wkb\">Asymptotic methods</a> · WKB approximation</div>\n    <div><a href=\"./schrodinger-equation.html#ho\">Schrödinger equation</a> · Harmonic oscillator and ladder operators</div>\n    <div><a href=\"./schrodinger-equation.html#scattering\">Schrödinger equation</a> · Scattering and tunnelling</div>\n    <div><a href=\"./schrodinger-equation.html#hydrogen\">Schrödinger equation</a> · The hydrogen atom</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -158,37 +161,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"ho\">\n<h2>3. Harmonic oscillator and ladder operators</h2>\n<p>The simplest non-trivial Hamiltonian after the free particle is the harmonic oscillator,</p>\n$$ H = \\frac{p^2}{2m} + \\tfrac{1}{2}m\\omega^2 x^2, \\qquad p = -i\\hbar\\,\\partial_x. $$\n<p>Define the dimensionless ladder operators</p>\n$$ a = \\sqrt{\\tfrac{m\\omega}{2\\hbar}}\\Bigl(x + \\tfrac{i}{m\\omega}p\\Bigr), \\qquad a^\\dagger = \\sqrt{\\tfrac{m\\omega}{2\\hbar}}\\Bigl(x - \\tfrac{i}{m\\omega}p\\Bigr). $$\n<p>The canonical commutator $[x,p] = i\\hbar$ collapses to the textbook identity $[a,a^\\dagger] = 1$, and a short calculation gives $H = \\hbar\\omega(a^\\dagger a + \\tfrac{1}{2})$. Now $a^\\dagger a$ has non-negative eigenvalues, and $a$ lowers any eigenvalue by 1 while $a^\\dagger$ raises it by 1. The lowest state $\\varphi_0$ must be killed by $a$ (else lowering would produce a negative eigenvalue), and successive states are $\\varphi_n = (a^\\dagger)^n \\varphi_0 / \\sqrt{n!}$. The spectrum is</p>\n$$ E_n = \\hbar\\omega\\bigl(n + \\tfrac{1}{2}\\bigr), \\qquad n = 0, 1, 2, \\dots $$\n<p>The eigenfunctions are Hermite polynomials times a Gaussian. The same algebra reappears wherever you see equally-spaced spectra: photons of frequency $\\omega$ in QED, phonons in a crystal, second quantization in general.</p>\n\n"
+          "html": "<section id=\"ho\">\n<h2>3. The ladder of the oscillator</h2>\n<p>For the spring, $H=-\\frac{d^2}{dx^2}+x^2$, one can find all energies without solving a differential equation of second order. We try to write $H$ as a product, as in $x^2-d^2=(x-d)(x+d)$. Let</p>\n<p style=\"text-align:center\">$\\displaystyle a=\\frac1{\\sqrt2}\\Bigl(x+\\frac d{dx}\\Bigr),\\qquad a^\\dagger=\\frac1{\\sqrt2}\\Bigl(x-\\frac d{dx}\\Bigr).$</p>\n<p>By the rule for products, $\\frac d{dx}(x\\varphi)=\\varphi+x\\varphi'$. So the order matters:</p>\n<p style=\"text-align:center\">$\\displaystyle H=2a^\\dagger a+1,\\qquad aa^\\dagger-a^\\dagger a=1.$</p>\n<p>In the figure we start with the state $\\varphi_0=\\pi^{-1/4}e^{-x^2/2}$, which has the energy $1$. All states $\\varphi_n$ in the figure have the length $1$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "schrodinger-figure",
+          "slug": "quantum-planes",
           "params": {
-            "title": "Energy ladder $E_n = \\hbar\\omega(n+\\tfrac{1}{2})$",
-            "hint": "Click a level to see its wavefunction (Hermite × Gaussian).",
-            "svg": {
-              "id": "se-ladder",
-              "viewBox": "0 0 640 320",
-              "width": 640,
-              "height": 320
-            },
-            "readoutId": "se-ladder-read",
-            "bodyMarkup": "",
-            "bodyScript": "  const svg = document.getElementById(\"se-ladder\");\n  const out = document.getElementById(\"se-ladder-read\");\n  const W = 640, H = 320;\n  const leftW = 280, midW = W - leftW;\n  const padT = 20, padB = 30;\n  const Nlvl = 6;\n  let selected = 2;\n  function clear(){ while(svg.firstChild) svg.removeChild(svg.firstChild); }\n  // Hermite polynomial H_n(x) by recursion\n  function hermite(n, x){\n    if(n===0) return 1;\n    if(n===1) return 2*x;\n    let h0 = 1, h1 = 2*x;\n    for(let k=1;k<n;k++){\n      const h2 = 2*x*h1 - 2*k*h0;\n      h0 = h1; h1 = h2;\n    }\n    return h1;\n  }\n  function factorial(n){ let f=1; for(let i=2;i<=n;i++) f*=i; return f; }\n  function psi(n, x){\n    // unnormalized for plotting: H_n(x) * e^{-x^2/2}\n    return hermite(n, x) * Math.exp(-x*x/2);\n  }\n  function draw(){\n    clear();\n    // potential parabola V = x^2/2 (in units hbar=omega=m=1)\n    // y maps energy: 0 at bottom, E_max at top\n    const Emax = Nlvl + 1;\n    function eY(E){ return H - padB - (E/Emax)*(H-padT-padB); }\n    function xPxL(x){ return 30 + (x+4)/8 * (leftW-50); }\n    // V(x) curve\n    let vp = [];\n    for(let i=0;i<=80;i++){\n      const x = -4 + 8*i/80;\n      const V = 0.5*x*x;\n      vp.push([xPxL(x), eY(V)]);\n    }\n    svg.appendChild(SVG(\"path\",{d:\"M\"+vp.map(p=>p.join(\" \")).join(\" L\"),fill:\"none\",stroke:\"var(--mute)\",\"stroke-width\":1.5,\"stroke-dasharray\":\"4 3\"}));\n    // levels\n    for(let n=0;n<Nlvl;n++){\n      const E = n + 0.5;\n      const y = eY(E);\n      const turning = Math.sqrt(2*E);\n      const x0 = xPxL(-turning), x1 = xPxL(turning);\n      const color = (n===selected) ? \"var(--yellow)\" : \"var(--cyan)\";\n      const line = SVG(\"line\",{x1:x0,y1:y,x2:x1,y2:y,stroke:color,\"stroke-width\":(n===selected?3:2)});\n      line.style.cursor = \"pointer\";\n      line.dataset.n = n;\n      line.addEventListener(\"click\", e=>{ selected = parseInt(e.target.dataset.n); draw(); });\n      svg.appendChild(line);\n      // label E_n\n      const lab = SVG(\"text\",{x:x1+8,y:y+4,\"font-size\":12,fill:color});\n      lab.textContent = `E${n} = ${(n+0.5).toFixed(1)} ℏω`;\n      svg.appendChild(lab);\n      // invisible wide hit area for clicks\n      const hit = SVG(\"rect\",{x:x0,y:y-8,width:x1-x0,height:16,fill:\"transparent\"});\n      hit.style.cursor = \"pointer\";\n      hit.dataset.n = n;\n      hit.addEventListener(\"click\", e=>{ selected = parseInt(e.target.dataset.n); draw(); });\n      svg.appendChild(hit);\n    }\n    // labels\n    const tt = SVG(\"text\",{x:30,y:padT+12,\"font-size\":12,fill:\"var(--mute)\"});\n    tt.textContent = \"V(x) = ½x²\"; svg.appendChild(tt);\n    // Right panel: wavefunction of selected\n    const padR = 30, axisX0 = leftW + 30, axisX1 = W - padR;\n    const cyW = axisX1 - axisX0;\n    const cyMid = H/2;\n    function xPxR(x){ return axisX0 + (x+4)/8 * cyW; }\n    svg.appendChild(SVG(\"line\",{x1:axisX0,y1:cyMid,x2:axisX1,y2:cyMid,stroke:\"var(--line)\"}));\n    svg.appendChild(SVG(\"line\",{x1:axisX0,y1:padT,x2:axisX0,y2:H-padB,stroke:\"var(--line)\"}));\n    // Hermite × Gaussian, normalized to fit panel\n    let pts = [];\n    let maxAbs = 0;\n    for(let i=0;i<=200;i++){\n      const x = -4 + 8*i/200;\n      const v = psi(selected, x);\n      if(Math.abs(v) > maxAbs) maxAbs = Math.abs(v);\n      pts.push([x, v]);\n    }\n    const ampScale = (H/2 - padT - 10)/maxAbs;\n    const path = SVG(\"path\",{\n      d: \"M\"+pts.map(([x,v])=>[xPxR(x), cyMid - v*ampScale].join(\" \")).join(\" L\"),\n      fill:\"none\", stroke:\"var(--yellow)\", \"stroke-width\":2\n    });\n    svg.appendChild(path);\n    const ttl = SVG(\"text\",{x:axisX0,y:padT+12,\"font-size\":12,fill:\"var(--mute)\"});\n    ttl.textContent = `φ${selected}(x) = H${selected}(x) e^{-x²/2}`;\n    svg.appendChild(ttl);\n    // node count = n\n    out.textContent = `Selected n = ${selected}: E${selected} = ${(selected+0.5).toFixed(2)} ℏω. Wavefunction has ${selected} node${selected===1?\"\":\"s\"} (zeros). Classical turning points at x = ±√(2E) = ±${Math.sqrt(2*(selected+0.5)).toFixed(3)}.`;\n  }\n  draw();",
-            "widgetId": "w-figure-ho"
+            "widgetId": "w-sch-ladder",
+            "title": "Up and down",
+            "hint": "apply $a^\\dagger$ or $a$",
+            "figure": "ladder",
+            "controls": "<div class=\"row\" id=\"la-p\" role=\"group\" aria-label=\"Apply an operator\"><button type=\"button\" data-v=\"up\">apply $a^\\dagger$</button><button type=\"button\" data-v=\"down\">apply $a$</button><button type=\"button\" data-v=\"new\">start again</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-figure-ho"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> The allowed energies of $H=-\\frac{d^2}{dx^2}+x^2$ are exactly $1,3,5,7,\\dots$ The state with the energy $2n+1$ is\n<p style=\"text-align:center\">$\\displaystyle \\varphi_n=\\frac1{\\sqrt{n!}}(a^\\dagger)^n\\varphi_0,\\qquad a^\\dagger\\varphi_n=\\sqrt{n+1}\\,\\varphi_{n+1},\\qquad a\\varphi_n=\\sqrt n\\,\\varphi_{n-1}.$</p></div>\n<p><strong>Proof.</strong> From the two rules we get $Ha=a(H-2)$ and $Ha^\\dagger=a^\\dagger(H+2)$. So if $H\\varphi=E\\varphi$, then $H(a\\varphi)=(E-2)a\\varphi$ and $H(a^\\dagger\\varphi)=(E+2)a^\\dagger\\varphi$. The operators go down and up in steps of $2$, if the result is not $0$.</p>\n<p>Integration by parts gives $\\langle\\varphi,a^\\dagger\\psi\\rangle=\\langle a\\varphi,\\psi\\rangle$. So for a state $\\varphi$ of length $1$ we have $E=\\langle\\varphi,H\\varphi\\rangle=2\\|a\\varphi\\|^2+1\\ge1$. If we go down from $\\varphi$ again and again, the energy would fall below $1$. This is impossible, so at some point we get $0$. Let $\\psi$ be the last vector that is not $0$. Then $a\\psi=0$, so $H\\psi=\\psi$, and the energy of $\\psi$ is $1$. We came down in steps of $2$, so $E$ is an odd number. The equation $a\\psi=0$ is $\\psi'=-x\\psi$, and its solutions are the multiples of $e^{-x^2/2}$.</p>\n<p>In the other direction, $\\|a^\\dagger\\varphi_n\\|^2=\\langle\\varphi_n,aa^\\dagger\\varphi_n\\rangle=\\langle\\varphi_n,(a^\\dagger a+1)\\varphi_n\\rangle=n+1$. So a step up never gives $0$, and all odd numbers are allowed. This also gives the factors. By the theorem of section 2 there is only one state for each energy. $\\square$</p>\n<p>After $n$ steps up the state is the Gauss function times a polynomial of degree $n$. These are the <strong>Hermite polynomials</strong>. In the usual units, with the frequency $\\omega$, the energies are</p>\n<p style=\"text-align:center\">$\\displaystyle E_n=\\hbar\\omega\\bigl(n+\\tfrac12\\bigr),\\qquad n=0,1,2,\\dots$</p>\n<p>All steps have the same size $\\hbar\\omega$. So one can also say: there are $n$ equal pieces of energy. For the oscillations of light such a piece is a <strong>photon</strong>. This is the start of <a href=\"./quantum-field-theory.html#fock-space\">quantum field theory</a>, where $a^\\dagger$ makes a particle and $a$ removes one.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -197,7 +197,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -206,41 +210,30 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"hydrogen\">\n<h2>4. Hydrogen atom</h2>\n<p>For an electron in the Coulomb field of a proton, $V(r) = -e^2/r$. Spherical symmetry — $[H, L^2] = [H, L_z] = 0$ — means simultaneous eigenfunctions of $H, L^2, L_z$ exist, and separation of variables gives</p>\n$$ \\varphi_{n\\ell m}(r,\\theta,\\phi) = R_{n\\ell}(r)\\,Y_\\ell^m(\\theta,\\phi), $$\n<p>with the angular part the spherical harmonics $Y_\\ell^m$. The radial equation reduces to a 1D Schrödinger problem with effective potential $V_\\mathrm{eff}(r) = -e^2/r + \\hbar^2 \\ell(\\ell+1)/(2mr^2)$. Bound-state energies turn out to depend only on the principal quantum number $n = n_r + \\ell + 1$, not on $\\ell$:</p>\n$$ E_n = -\\frac{E_0}{n^2}, \\qquad E_0 = \\frac{me^4}{2\\hbar^2} \\approx 13.6\\,\\mathrm{eV}. $$\n<p>The accidental degeneracy across $\\ell$ at fixed $n$ — total multiplicity $n^2$ — is no accident: it comes from a hidden $\\mathrm{SO}(4)$ symmetry generated by angular momentum together with the conserved Runge–Lenz vector. The continuous spectrum $[0, \\infty)$ is the scattering regime: ionized electrons.</p>\n\n"
+          "html": "<section id=\"hydrogen\">\n<h2>4. The hydrogen atom</h2>\n<p>In a hydrogen atom one electron moves in the field of the nucleus. If we measure lengths in units of $0.529\\cdot10^{-10}$ metres (the <strong>Bohr radius</strong>) and energies in units of $13.6$ electron volts, the operator is</p>\n<p style=\"text-align:center\">$\\displaystyle H=-\\Delta-\\frac2r,\\qquad\\Delta=\\frac{\\partial^2}{\\partial x^2}+\\frac{\\partial^2}{\\partial y^2}+\\frac{\\partial^2}{\\partial z^2}.$</p>\n<p>In classical physics the electron would send out light, lose energy and fall into the nucleus. In quantum mechanics there is a lowest energy.</p>\n<p>The potential depends only on the distance $r$. So we look for solutions $\\frac{u(r)}r\\,Y$, where $Y$ depends only on the direction. On the unit sphere the <a href=\"./partial-differential-equations.html#laplace\">Laplace operator</a> has the eigenvalues $-\\ell(\\ell+1)$ with $\\ell=0,1,2,\\dots$, and for each $\\ell$ there are $2\\ell+1$ independent functions $Y$. They are called <strong>spherical harmonics</strong>, and $\\ell$ measures the angular momentum: for $\\ell=0$ the state is the same in all directions. For $u$ there remains an equation in one variable:</p>\n<p style=\"text-align:center\">$\\displaystyle -u''+\\Bigl(\\frac{\\ell(\\ell+1)}{r^2}-\\frac2r\\Bigr)u=Eu.$</p>\n<p>The figure shows $u^2$. This is the density of the chance to find the electron at the distance $r$, in any direction. The states have two numbers, $\\ell$ and another whole number $n\\gt\\ell$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "schrodinger-figure",
+          "slug": "quantum-planes",
           "params": {
-            "title": "Hydrogen spectrum and Lyman/Balmer/Paschen series",
-            "hint": "$E_n = -13.6/n^2$ eV; transition $n\\to m$ emits $|E_n - E_m|$.",
-            "svg": {
-              "id": "se-hyd",
-              "viewBox": "0 0 640 340",
-              "width": 640,
-              "height": 340
-            },
-            "readoutId": "se-hyd-read",
-            "bodyMarkup": "  <div class=\"row\">\n    <button id=\"hyd-lyman\" class=\"active\">Lyman (m=1, UV)</button>\n    <button id=\"hyd-balmer\">Balmer (m=2, visible)</button>\n    <button id=\"hyd-paschen\">Paschen (m=3, IR)</button>\n  </div>\n",
-            "bodyScript": "  const svg = document.getElementById(\"se-hyd\");\n  const out = document.getElementById(\"se-hyd-read\");\n  const W = 640, H = 340, padT = 20, padB = 30;\n  let series = 1;\n  const E0 = 13.6;\n  function E(n){ return -E0/(n*n); }\n  function clear(){ while(svg.firstChild) svg.removeChild(svg.firstChild); }\n  function eY(e){\n    // map energies in [-13.6, 0] to vertical pixels; -13.6 -> H-padB, 0 -> padT+10\n    const yMax = H - padB - 30;\n    const yMin = padT + 30;\n    return yMin + (1 - (e + E0)/E0) * (yMax - yMin);\n  }\n  function draw(){\n    clear();\n    const xL = 80, xR = W - 60;\n    // ionization line at E=0\n    svg.appendChild(SVG(\"line\",{x1:xL-10,y1:eY(0),x2:xR+10,y2:eY(0),stroke:\"var(--mute)\",\"stroke-dasharray\":\"4 3\"}));\n    // Above the line's right end: beside it, past the eV column, it ran off the frame.\n    const il = SVG(\"text\",{x:xR,y:eY(0)-6,\"font-size\":12,fill:\"var(--mute)\",\"text-anchor\":\"end\"});\n    il.textContent = \"E = 0 (ionization)\"; svg.appendChild(il);\n    // levels n=1..6\n    for(let n=1;n<=6;n++){\n      const e = E(n);\n      const y = eY(e);\n      svg.appendChild(SVG(\"line\",{x1:xL,y1:y,x2:xR,y2:y,stroke:\"var(--cyan)\",\"stroke-width\":2,opacity:0.6}));\n      const lab = SVG(\"text\",{x:xL-8,y:y+4,\"text-anchor\":\"end\",\"font-size\":12,fill:\"var(--mute)\"});\n      lab.textContent = `n=${n}`; svg.appendChild(lab);\n      const eLab = SVG(\"text\",{x:xR+8,y:y+4,\"font-size\":11,fill:\"var(--cyan)\"});\n      eLab.textContent = e.toFixed(2)+\" eV\"; svg.appendChild(eLab);\n    }\n    // transitions n=2..6 -> m=series\n    const colors = {1:\"var(--violet)\", 2:\"var(--yellow)\", 3:\"var(--pink)\"};\n    const color = colors[series];\n    const m = series;\n    let lines = [];\n    for(let n=m+1;n<=6;n++){\n      const x = xL + (n-m)*40 + 60;\n      const yA = eY(E(n));\n      const yB = eY(E(m));\n      ensureArrow(svg, \"hyd-arr-\"+m, color);\n      svg.appendChild(SVG(\"line\",{x1:x,y1:yA,x2:x,y2:yB,stroke:color,\"stroke-width\":2,\"marker-end\":`url(#hyd-arr-${m})`}));\n      const dE = Math.abs(E(n)-E(m));\n      const wl = 1240/dE; // hc/E in nm with E in eV\n      lines.push(`${n}→${m}: ΔE=${dE.toFixed(2)} eV, λ=${wl.toFixed(1)} nm`);\n      const t = SVG(\"text\",{x:x,y:yB+18,\"text-anchor\":\"middle\",\"font-size\":10,fill:color});\n      t.textContent = `${n}→${m}`;\n      svg.appendChild(t);\n    }\n    out.textContent = lines.join(\"    \");\n  }\n  document.getElementById(\"hyd-lyman\").addEventListener(\"click\",()=>{series=1;setActive();draw();});\n  document.getElementById(\"hyd-balmer\").addEventListener(\"click\",()=>{series=2;setActive();draw();});\n  document.getElementById(\"hyd-paschen\").addEventListener(\"click\",()=>{series=3;setActive();draw();});\n  function setActive(){\n    document.getElementById(\"hyd-lyman\").classList.toggle(\"active\", series===1);\n    document.getElementById(\"hyd-balmer\").classList.toggle(\"active\", series===2);\n    document.getElementById(\"hyd-paschen\").classList.toggle(\"active\", series===3);\n  }\n  draw();",
-            "widgetId": "w-figure-hydrogen"
+            "widgetId": "w-sch-atom",
+            "title": "How far away is the electron?",
+            "hint": "choose $n$ and $\\ell$",
+            "figure": "atom",
+            "controls": "<div class=\"row\" id=\"at-n\" role=\"group\" aria-label=\"The number n\"><span class=\"small\">$n=$</span><button type=\"button\" data-v=\"1\">$1$</button><button type=\"button\" data-v=\"2\">$2$</button><button type=\"button\" data-v=\"3\">$3$</button><button type=\"button\" data-v=\"4\">$4$</button></div><div class=\"row\" id=\"at-l\" role=\"group\" aria-label=\"The number l\"><span class=\"small\">$\\ell=$</span><button type=\"button\" data-v=\"0\">$0$</button><button type=\"button\" data-v=\"1\">$1$</button><button type=\"button\" data-v=\"2\">$2$</button><button type=\"button\" data-v=\"3\">$3$</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-figure-hydrogen"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./partial-differential-equations.html#laplace\">Laplace equation and the Dirichlet problem</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> The energies of the bound states are\n<p style=\"text-align:center\">$\\displaystyle E_n=-\\frac1{n^2},\\qquad n=1,2,3,\\dots$</p>\nFor each $n$ the number $\\ell$ can be $0,1,\\dots,n-1$, and there are $n^2$ independent states with the energy $E_n$.</div>\n<p><strong>Proof.</strong> Let $E=-\\kappa^2$ with $\\kappa\\gt0$. For large $r$ the equation is nearly $u''=\\kappa^2u$, and near $0$ it is nearly $u''=\\frac{\\ell(\\ell+1)}{r^2}u$. The last equation has the solutions $r^{\\ell+1}$ and $r^{-\\ell}$. Those with a part $r^{-\\ell}$ are not allowed: for $\\ell\\ge1$ the integral of $u^2$ is infinite, and for $\\ell=0$ the function $\\frac ur$ does not satisfy the equation at the point $r=0$. This suggests $u=r^{\\ell+1}e^{-\\kappa r}\\sum_kc_kr^k$. We put this into the equation and compare the powers of $r$:</p>\n<p style=\"text-align:center\">$\\displaystyle c_{k+1}=\\frac{2\\bigl(\\kappa(k+\\ell+1)-1\\bigr)}{(k+1)(k+2\\ell+2)}\\,c_k.$</p>\n<p>If the series does not stop, then $c_{k+1}\\approx\\frac{2\\kappa}kc_k$ for large $k$. So the sum grows like $e^{2\\kappa r}$, and $u$ grows like $e^{\\kappa r}$. This is not a state. The series stops exactly if $\\kappa(k+\\ell+1)=1$ for some $k\\ge0$. With $n=k+\\ell+1$ this gives $\\kappa=\\frac1n$, and $\\ell\\le n-1$.</p>\n<p>For the number of states we add $2\\ell+1$ for $\\ell=0,\\dots,n-1$. The sum of the first $n$ odd numbers is $n^2$. $\\square$</p>\n<p>The polynomial has the degree $k=n-\\ell-1$, and it has this number of zeros at distances $r\\gt0$. The mean distance is $\\frac12\\bigl(3n^2-\\ell(\\ell+1)\\bigr)$.</p>\n<p>These energies can be seen. When the electron goes from $n=3$ to $n=2$, the atom sends out light with the energy $13.6\\cdot\\bigl(\\frac14-\\frac19\\bigr)\\approx1.89$ electron volts. This is red light. Balmer found the formula for these colours in 1885. Bohr explained it in 1913 with a first model, and quantum mechanics followed in 1926.</p>\n<p>Why does the energy not depend on $\\ell$? For any potential that depends only on $r$, the $2\\ell+1$ states with the same $\\ell$ and the same $u$ have the same energy, because of the rotations. For the potential $-\\frac2r$ there is more symmetry. In classical mechanics the ellipse of a planet does not turn, and the direction of its long axis is conserved. In quantum mechanics this gives new operators that commute with $H$. Together with the rotations they form the symmetry $SO(4)$, and it connects the states with different $\\ell$.</p>"
         },
         {
           "type": "raw",
@@ -253,7 +246,19 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./partial-differential-equations.html#laplace\">Laplace equation and the Dirichlet problem</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -262,44 +267,30 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"scattering\">\n<h2>5. Scattering states and barrier transmission</h2>\n<p>For a potential that decays at infinity, the spectrum of $H = -\\frac{\\hbar^2}{2m}\\Delta + V$ above the asymptotic value of $V$ is purely continuous. The generalized eigenstates are plane-wave solutions $e^{ikx}$ — not in $L^2$, but participating in the spectral measure. Physically, they describe a particle of definite momentum $p = \\hbar k$.</p>\n\n<p>Send a wave $e^{ikx}$ from the left into a barrier. After it interacts with the potential it splits into a transmitted piece $t\\,e^{ikx}$ on the right and a reflected piece $r\\,e^{-ikx}$ on the left ($t,r$ are complex amplitudes). Define the transmission and reflection <em>probabilities</em> $T = |t|^2$ and $R = |r|^2$. Probability conservation — equivalently, unitarity of the S-matrix — gives</p>\n$$ T + R = 1. $$\n<p>The startling feature: even when the energy $E$ is <em>below</em> the barrier height $V_0$, the transmission probability $T > 0$. The wavefunction inside the barrier decays exponentially, $\\psi(x) \\propto e^{-\\kappa x}$ with $\\kappa = \\sqrt{2m(V_0-E)}/\\hbar$, but it doesn't reach zero, so a thin enough barrier always lets some amplitude through. This is <em>quantum tunneling</em> — the engine of $\\alpha$-decay, the scanning tunneling microscope, and Josephson junctions.</p>\n\n"
+          "html": "<section id=\"scattering\">\n<h2>5. Through a wall</h2>\n<p>A ball with too little energy does not come over a hill. What does a wave do? A wave $e^{ikx}$ with the energy $E=k^2$ comes from the left. Between $0$ and $a$ there is a wall of the height $4$. In front of the wall the potential is $0$, and behind it we can choose $0$ or $2$. In front there is also a wave that goes back, and behind there is only a wave that goes on:</p>\n<p style=\"text-align:center\">$\\displaystyle \\varphi(x)=e^{ikx}+r\\,e^{-ikx}\\quad(x\\lt0),\\qquad\\varphi(x)=t\\,e^{ik'(x-a)}\\quad(x\\gt a),$</p>\n<p>where $k'^2=E-V$ behind the wall. If $E$ is smaller than the potential there, the wave behind it only dies out. At $0$ and at $a$ the values and the slopes of the pieces must fit together. This determines $r$ and $t$. The figure shows the real part of $\\varphi$ in blue and $|\\varphi|^2$ in green.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "quantum-planes",
           "params": {
-            "widgetId": "w-figure-scattering",
-            "title": "Get the particle through",
-            "hint": "set the energy and the width: how much of the wave comes out on the right?",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"se-E\">$E/V_0=$ <output id=\"se-Ev\"></output></label><input type=\"range\" id=\"se-E\" min=\"0.05\" max=\"2\" step=\"0.01\" value=\"0.5\">\n  </div>\n  <div class=\"row\">\n    <label for=\"se-a\">barrier width $a=$ <output id=\"se-av\"></output></label><input type=\"range\" id=\"se-a\" min=\"0.5\" max=\"4\" step=\"0.1\" value=\"2\">\n  </div>\n  <svg id=\"se-tun\" viewBox=\"0 0 640 310\" width=\"640\" height=\"310\"><title>A rectangular barrier with the energy level, and below it the probability density of the scattering state</title></svg>\n  <div class=\"readout\" id=\"se-tun-read\"></div>\n  <div id=\"se-teach\"></div>"
-              }
-            ],
-            "sectionComment": "§5 Scattering: transmission through a rectangular barrier",
-            "bodyScript": "  const svg = $('#se-tun'), out = $('#se-tun-read'), Ein = $('#se-E'), Ain = $('#se-a');\n  if(!svg) return;\n  const add=(u,v)=>[u[0]+v[0],u[1]+v[1]], sub=(u,v)=>[u[0]-v[0],u[1]-v[1]], mul=(u,v)=>[u[0]*v[0]-u[1]*v[1],u[0]*v[1]+u[1]*v[0]];\n  const div=(u,v)=>{ const n=v[0]*v[0]+v[1]*v[1]; return [(u[0]*v[0]+u[1]*v[1])/n,(u[1]*v[0]-u[0]*v[1])/n]; };\n  const exp=u=>{ const m=Math.exp(u[0]); return [m*Math.cos(u[1]),m*Math.sin(u[1])]; }, abs2=u=>u[0]*u[0]+u[1]*u[1];\n  // Units ħ = 2m = V₀ = 1. e^{ikx} + r e^{−ikx} on the left, A e^{qx} + B e^{−qx} inside, t e^{ikx} on the right,\n  // with q² = 1 − E. Match ψ and ψ′ at x = a/2 with t = 1, then at x = −a/2, and rescale.\n  function solve(E,a){\n    if(Math.abs(E - 1) < 1e-9) E = 1 + 1e-9;\n    const ik=[0,Math.sqrt(E)], q=E < 1 ? [Math.sqrt(1 - E),0] : [0,Math.sqrt(E - 1)], h=a/2, w=div(ik,q), at=(z,x)=>exp(mul(z,[x,0]));\n    const A=mul(mul(at(ik,h),at(q,-h)),[(1+w[0])/2,w[1]/2]), B=mul(mul(at(ik,h),at(q,h)),[(1-w[0])/2,-w[1]/2]);\n    const f=x=>add(mul(A,at(q,x)),mul(B,at(q,-x))), g=x=>mul(q,sub(mul(A,at(q,x)),mul(B,at(q,-x))));\n    const eL=at(ik,-h), t=div(mul([2,0],eL),add(f(-h),div(g(-h),ik))), r=mul(sub(mul(t,f(-h)),eL),eL);\n    return {T:abs2(t), R:abs2(r), psi:x=>x < -h ? add(at(ik,x),mul(r,at(ik,-x))) : mul(t,x <= h ? f(x) : at(ik,x))};\n  }\n  const st = () => { const E = +Ein.value, a = +Ain.value; return {E,a,...solve(E,a)}; };\n  function text(x,y,s,o){ const t = SVG('text',{x,y,'font-size':14,...o}); t.textContent = s; svg.appendChild(t); }\n  const X = x => 60 + (x + 8)*34;\n  const line = (x1,y1,x2,y2,o) => svg.appendChild(SVG('line',{x1,y1,x2,y2,...o}));\n  function draw(){\n    svg.querySelectorAll(':scope > :not(title)').forEach(n=>n.remove());\n    const s = st(), V = v => 130 - v*50, P = p => 285 - p*27, l = X(-s.a/2), w = s.a*34;\n    $('#se-Ev').textContent = s.E.toFixed(2); $('#se-av').textContent = s.a.toFixed(1);\n    svg.appendChild(SVG('rect',{x:l,y:V(1),width:w,height:50,fill:'var(--tint-violet)',stroke:'var(--violet)','stroke-width':2}));\n    svg.appendChild(SVG('rect',{x:l,y:P(4),width:w,height:108,fill:'var(--tint-violet)'}));\n    line(60,V(0),604,V(0),{stroke:'var(--line)'}); line(60,P(0),604,P(0),{stroke:'var(--line)'});\n    line(60,V(s.E),604,V(s.E),{stroke:'var(--yellow)','stroke-width':2,'stroke-dasharray':'6 4'});\n    text(52,V(s.E) + 5,'E',{'text-anchor':'end',fill:'var(--yellow)','font-weight':700});\n    text(l + w + 8,V(0) - 8,'V₀ = 1',{fill:'var(--violet)',class:'halo'});\n    text(52,P(1) + 5,'1',{'text-anchor':'end',fill:'var(--mute)'}); text(52,P(0) + 5,'0',{'text-anchor':'end',fill:'var(--mute)'});\n    text(60,168,'|ψ|², for an incoming wave of size 1',{fill:'var(--mute)',class:'halo'});\n    line(60,P(1),604,P(1),{stroke:'var(--mute)','stroke-dasharray':'2 5'});\n    const pts = Array.from({length:641},(_,i)=>-8 + i/40).map(x=>X(x).toFixed(1) + ' ' + P(abs2(s.psi(x))).toFixed(1));\n    svg.appendChild(SVG('path',{d:'M' + pts.join('L'),fill:'none',stroke:'var(--cyan)','stroke-width':2.5}));\n    text(596,P(s.T) - 8,'T',{'text-anchor':'end',fill:'var(--cyan)','font-weight':700,class:'halo'});\n    text(150,304,'reflected and incoming waves overlap',{'text-anchor':'middle','font-size':12,fill:'var(--mute)'}); text(520,304,'transmitted',{'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n    const show = v => v >= 0.001 ? v.toFixed(3) : v.toExponential(1).replace(/e-(\\d+)/,'\\\\times 10^{-$1}');\n    setMathHTML(out,'$T = ' + show(s.T) + '$, $R = ' + show(s.R) + '$');\n  }\n  const pc = v => (100*v).toFixed(v < 0.01 ? 2 : 1) + '%', below = s => s.E < 1 ? '' : 'the energy is not below the barrier.';\n  const goals = MVTeach.targets('#se-teach',{ state:st, targets:[\n    { goal:'With $E \\\\lt V_0$, get at least half of the wave through.', check:s=>below(s) || (s.T >= 0.5 ? true : 'only ' + pc(s.T) + ' gets through.'), hint:'Inside, the wave decays like $e^{-\\\\kappa x}$. Which control shortens the decay?', why:'A thin barrier ends before the decay has finished.' },\n    { goal:'With $E \\\\ge 1.1\\\\,V_0$, more than enough to pass over, have at least a tenth reflected.', check:s=>s.E < 1.1 ? 'the energy is below $1.1\\\\,V_0$.' : s.R >= 0.1 ? true : 'only ' + pc(s.R) + ' is reflected.', hint:'Stay just above $1.1$ and change the width.', why:'A classical particle would always pass. A wave reflects at each edge.' },\n    { goal:'With $E \\\\gt V_0$, let everything through: $T \\\\ge 0.999$.', check:s=>s.E <= 1 ? 'the energy is not above the barrier.' : s.T >= 0.999 ? true : pc(s.R) + ' is still reflected.', hint:'Watch the ripples on the left. They vanish when nothing is reflected.', why:'The barrier holds a whole number of half wavelengths, so the reflections from its two edges cancel.' },\n    { goal:'With $E \\\\lt V_0$, let everything through: $T \\\\ge 0.999$.', impossible:true, check:s=>below(s) || (s.T >= 0.999 ? true : pc(s.R) + ' is reflected.'), why:'Below $V_0$, $\\\\tfrac1T = 1 + \\\\tfrac{V_0^2\\\\sinh^2(\\\\kappa a)}{4E(V_0-E)}$, and $\\\\sinh$ has no zero for $a \\\\gt 0$. Above $V_0$ it becomes $\\\\sin$, which has.' }\n  ]});\n  const change = () => { goals.update(); draw(); };\n  Ein.addEventListener('input',change); Ain.addEventListener('input',change); draw();"
+            "widgetId": "w-sch-wall",
+            "title": "A wave meets a wall",
+            "hint": "choose the energy, the width $a$ and the height behind the wall",
+            "figure": "wall",
+            "controls": "<div class=\"row\"><label for=\"wa-e\">$E$</label><input id=\"wa-e\" type=\"range\" min=\"1\" max=\"32\" step=\"1\" value=\"8\" aria-label=\"The energy, in quarters\"><span id=\"wa-e-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"wa-a\">$a$</label><input id=\"wa-a\" type=\"range\" min=\"0\" max=\"20\" step=\"1\" value=\"10\" aria-label=\"The width of the wall, in tenths\"><span id=\"wa-a-v\" class=\"small\"></span></div><div class=\"row\" id=\"wa-u\" role=\"group\" aria-label=\"The potential behind the wall\"><span class=\"small\">height behind:</span><button type=\"button\" data-v=\"zero\">$0$</button><button type=\"button\" data-v=\"two\">$2$</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-figure-scattering"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./spectral-theory.html#self-adjoint\">Spectrum of self-adjoint operators</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./integrable-systems.html#ist\">Integrable systems</a> · The inverse scattering transform</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> Let $k'\\gt0$ be real, and let\n<p style=\"text-align:center\">$\\displaystyle R=|r|^2,\\qquad T=\\frac{k'}k\\,|t|^2.$</p>\nThen $R+T=1$.</div>\n<p><strong>Proof.</strong> Let $j=2\\operatorname{Im}(\\overline\\varphi\\,\\varphi')$ be the current of section 1. Its derivative is $2\\operatorname{Im}(\\overline\\varphi\\,\\varphi'')$, and $\\varphi''=(V-E)\\varphi$ with a real factor. So the derivative is $0$, and $j$ is the same everywhere. In front of the wall we compute $j=2k(1-|r|^2)$, and behind it $j=2k'|t|^2$. $\\square$</p>\n<p>$R$ is the chance that the particle comes back, and $T$ is the chance that it goes through. For $T$ the size $|t|^2$ is not enough. It is a density, and what flows is the density times the speed. If the potential is the same on both sides, then $k'=k$ and $T=|t|^2$.</p>\n<p>For a wall of the height $V_0$ with the potential $0$ on both sides the calculation gives</p>\n<p style=\"text-align:center\">$\\displaystyle T=\\frac1{1+\\dfrac{V_0^2\\sinh^2(\\kappa a)}{4E(V_0-E)}}\\qquad\\text{for }0\\lt E\\lt V_0,\\quad\\kappa=\\sqrt{V_0-E}.$</p>\n<p>This is never $0$. The wave in the wall dies out like $e^{-\\kappa x}$, but it does not reach $0$. The particle can pass a wall that is too high for a ball. This is called <strong>tunnelling</strong>. For a thick wall $T$ is about a constant times $e^{-2\\kappa a}$, so it is very sensitive to $a$. The scanning tunnelling microscope uses this: electrons pass the gap between a needle and a surface, and a change of the gap by the size of an atom changes the current by a factor of some hundreds up to about a thousand. The decay of heavy atomic nuclei that send out alpha particles is also tunnelling.</p>\n<p>For $E\\gt V_0$ a ball always passes, but the wave is partly sent back. In the formula $\\sinh^2(\\kappa a)$ becomes $\\sin^2(k_1a)$ with $k_1=\\sqrt{E-V_0}$, and $V_0-E$ becomes $E-V_0$. So $T=1$ exactly when $k_1a$ is a multiple of $\\pi$.</p>\n<h3>Waves that are not states</h3>\n<p>The wave $e^{ikx}$ is not a state, because $\\int|e^{ikx}|^2dx$ is infinite. It describes a particle with an exact momentum and no place at all. Real particles are mixes of such waves, like the hill in section 1. So the energies above $0$ are not eigenvalues. They form the continuous part of the spectrum.</p>"
         },
         {
           "type": "raw",
@@ -312,7 +303,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./spectral-theory.html#self-adjoint\">Spectrum of self-adjoint operators</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./integrable-systems.html#ist\">Integrable systems</a> · The inverse scattering transform</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -321,37 +332,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"path-integral\">\n<h2>6. Path integral and the classical limit</h2>\n<p>Feynman re-derived quantum mechanics in 1948 by writing the propagator $K(x_f, t_f; x_i, t_i) = \\langle x_f | e^{-iH(t_f-t_i)/\\hbar}| x_i\\rangle$ as an integral over <em>all</em> paths $q(t)$ from $x_i$ to $x_f$:</p>\n$$ K(x_f, t_f; x_i, t_i) = \\int_{q(t_i)=x_i}^{q(t_f)=x_f} e^{i S[q]/\\hbar}\\,\\mathcal{D}q, \\qquad S[q] = \\int_{t_i}^{t_f} L(q,\\dot q)\\,dt. $$\n<p>Each path is weighted by the phase $e^{iS/\\hbar}$ where $S$ is the classical action. The Schrödinger equation is recovered by deriving the propagator's evolution from short-time slices. The integral is heuristic — there's no honest <a href=\"./measure-theory.html#lebesgue\" data-auto-inline-link=\"1\" data-concept-id=\"lebesgue-measure\" data-blurb=\"Apply Carathéodory to the length premeasure on intervals to get a translation-invariant complete measure on R; null sets and outer/inner regularity; non-measurable Vitali sets.\">Lebesgue measure</a> $\\mathcal{D}q$ on path space — but rigorous via Wick rotation $t \\to -i\\tau$, which converts the oscillatory integral into the Wiener integral over Brownian paths.</p>\n\n<p>The classical limit is geometric: as $\\hbar \\to 0$, the phase $e^{iS/\\hbar}$ oscillates faster and faster, and contributions from neighboring paths cancel — except where $\\delta S = 0$. The stationary points of $S$ are exactly the solutions of the Euler–Lagrange equation. So <em>quantum mechanics says: take all paths; classical mechanics says: take only the stationary one.</em> Stationary phase makes that the same statement at $\\hbar \\to 0$.</p>\n\n"
+          "html": "<section id=\"path-integral\">\n<h2>6. The sum over all paths</h2>\n<p>There is another way to compute the future of a wave, found by Feynman in 1948. A particle goes from a start to an end. It can take every path. Each path gives an arrow of length $1$ in the plane of complex numbers, $e^{iS/\\hbar}$. Its angle is given by the <strong>action</strong> $S$ of the path, the integral of the kinetic minus the potential energy over the time. Then all arrows are added.</p>\n<p>In the figure a free particle starts at $0$ and must be at $0$ again at the time $1$. We look only at paths of two straight pieces with a middle point $y$ at half of the time. In our units $2m=1$, such a path has the action $y^2$. The arrows are drawn one after the other, so that one can see their sum. Paths near the straight one are yellow in the picture on the right. Here we do not set $\\hbar=1$, because we want to change it.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "schrodinger-figure",
+          "slug": "quantum-planes",
           "params": {
-            "title": "Stationary phase: $\\hbar \\to 0$ classical limit",
-            "hint": "Lower $\\hbar$; only the path with $\\delta S = 0$ (yellow) survives.",
-            "svg": {
-              "id": "se-path",
-              "viewBox": "0 0 640 320",
-              "width": 640,
-              "height": 320
-            },
-            "readoutId": "se-path-read",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"se-h\">$\\hbar$</label>\n    <input type=\"range\" id=\"se-h\" min=\"0.02\" max=\"1.5\" step=\"0.02\" value=\"0.6\">\n    <span id=\"se-h-val\" class=\"small\">ℏ = 0.60</span>\n  </div>\n",
-            "bodyScript": "  const svg = document.getElementById(\"se-path\");\n  const out = document.getElementById(\"se-path-read\");\n  const hIn = document.getElementById(\"se-h\"), hLab = document.getElementById(\"se-h-val\");\n  const W = 640, H = 320, padL = 50, padR = 40, padT = 30, padB = 80;\n  // sample paths q_alpha(t) = alpha*t*(1-t) (fixed endpoints 0 at t=0, t=1)\n  // action S[alpha] = alpha^2/12 (for free particle action ½ ∫ q'² dt with the obvious analog)\n  // the stationary path is alpha = 0\n  const tMin = 0, tMax = 1;\n  const aMin = -3, aMax = 3;\n  function tx(t){ return padL + t*(W-padL-padR); }\n  function ty(q){ return H/2 - 60 - q*60; }\n  function clear(){ while(svg.firstChild) svg.removeChild(svg.firstChild); }\n  function action(alpha){\n    // path q(t) = alpha*t*(1-t), q'(t) = alpha*(1-2t)\n    // S = ∫_0^1 ½ q'^2 dt = ½ * alpha^2 * ∫(1-2t)^2 dt = ½ * alpha^2 * 1/3 = alpha^2/6\n    return alpha*alpha/6;\n  }\n  function draw(){\n    clear();\n    const hbar = parseFloat(hIn.value);\n    // top half: family of paths\n    const N = 21;\n    const ttl = SVG(\"text\",{x:padL,y:padT-10,\"font-size\":12,fill:\"var(--mute)\"});\n    ttl.textContent = \"paths q(t) = α·t(1-t),  α ∈ [-3, 3]\"; svg.appendChild(ttl);\n    // axis\n    svg.appendChild(SVG(\"line\",{x1:tx(0),y1:ty(0),x2:tx(1),y2:ty(0),stroke:\"var(--line)\"}));\n    for(let i=0;i<N;i++){\n      const alpha = aMin + (i/(N-1))*(aMax-aMin);\n      let pts = [];\n      for(let j=0;j<=40;j++){\n        const t = j/40;\n        const q = alpha*t*(1-t);\n        pts.push([tx(t), ty(q)]);\n      }\n      const isStat = Math.abs(alpha) < 0.18;\n      const color = isStat ? \"var(--yellow)\" : \"var(--cyan)\";\n      const opacity = isStat ? 1.0 : 0.35;\n      svg.appendChild(SVG(\"path\",{d:\"M\"+pts.map(p=>p.join(\" \")).join(\" L\"),fill:\"none\",stroke:color,\"stroke-width\":isStat?2.4:1.2,opacity}));\n    }\n    // endpoints\n    svg.appendChild(SVG(\"circle\",{cx:tx(0),cy:ty(0),r:4,fill:\"var(--ink)\"}));\n    svg.appendChild(SVG(\"circle\",{cx:tx(1),cy:ty(0),r:4,fill:\"var(--ink)\"}));\n    const en1 = SVG(\"text\",{x:tx(0)-12,y:ty(0)+4,\"font-size\":11,fill:\"var(--mute)\",\"text-anchor\":\"end\"}); en1.textContent=\"x_i\"; svg.appendChild(en1);\n    const en2 = SVG(\"text\",{x:tx(1)+12,y:ty(0)+4,\"font-size\":11,fill:\"var(--mute)\"}); en2.textContent=\"x_f\"; svg.appendChild(en2);\n    // bottom half: cos(S/hbar) integrand vs alpha — visualizes oscillation\n    const bx0 = padL, bx1 = W - padR, by0 = H - padB - 70, by1 = H - 12;\n    const ttlB = SVG(\"text\",{x:bx0,y:by0-4,\"font-size\":12,fill:\"var(--mute)\"});\n    ttlB.textContent = `Re e^{i S(α)/ℏ} = cos(α²/(6ℏ)) — phase oscillation along family`; svg.appendChild(ttlB);\n    svg.appendChild(SVG(\"line\",{x1:bx0,y1:(by0+by1)/2,x2:bx1,y2:(by0+by1)/2,stroke:\"var(--line)\"}));\n    let pts = [];\n    const M = 600;\n    for(let i=0;i<=M;i++){\n      const alpha = aMin + (i/M)*(aMax-aMin);\n      const phase = Math.cos(action(alpha)/hbar);\n      const x = bx0 + (alpha-aMin)/(aMax-aMin)*(bx1-bx0);\n      const y = (by0+by1)/2 - phase*((by1-by0)/2 - 6);\n      pts.push([x,y]);\n    }\n    svg.appendChild(SVG(\"path\",{d:\"M\"+pts.map(p=>p.join(\" \")).join(\" L\"),fill:\"none\",stroke:\"var(--pink)\",\"stroke-width\":1.6}));\n    // alpha = 0 marker\n    const x0 = bx0 + (0-aMin)/(aMax-aMin)*(bx1-bx0);\n    svg.appendChild(SVG(\"line\",{x1:x0,y1:by0,x2:x0,y2:by1,stroke:\"var(--yellow)\",\"stroke-width\":1.5,\"stroke-dasharray\":\"3 3\"}));\n    const xt = SVG(\"text\",{x:x0,y:by1+12,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--yellow)\"});\n    xt.textContent = \"α=0 (δS=0)\"; svg.appendChild(xt);\n    // axis labels\n    [-3,-2,-1,0,1,2,3].forEach(a=>{\n      const x = bx0 + (a-aMin)/(aMax-aMin)*(bx1-bx0);\n      svg.appendChild(SVG(\"line\",{x1:x,y1:by1,x2:x,y2:by1+3,stroke:\"var(--line)\"}));\n      if(a!==0){\n        const t = SVG(\"text\",{x,y:by1+12,\"text-anchor\":\"middle\",\"font-size\":10,fill:\"var(--mute)\"});\n        t.textContent = a; svg.appendChild(t);\n      }\n    });\n    // count oscillations as |alpha| ranges\n    const oscAtEdge = Math.floor(action(aMax)/(hbar*Math.PI));\n    out.textContent = `ℏ = ${hbar.toFixed(2)}. As ℏ→0 the phase wraps faster (≈ ${oscAtEdge} half-cycles between α=0 and α=3); off-stationary contributions cancel. The yellow path (α=0) survives — that's the classical solution.`;\n  }\n  hIn.addEventListener(\"input\", ()=>{ hLab.textContent = \"ℏ = \"+parseFloat(hIn.value).toFixed(2); draw(); });\n  draw();",
-            "widgetId": "w-figure-path-integral"
+            "widgetId": "w-sch-paths",
+            "title": "Adding arrows",
+            "hint": "choose $\\hbar$ and which paths take part",
+            "figure": "paths",
+            "controls": "<div class=\"row\" id=\"pt-h\" role=\"group\" aria-label=\"The constant h-bar\"><span class=\"small\">$\\hbar=$</span><button type=\"button\" data-v=\"one\">$1$</button><button type=\"button\" data-v=\"half\">$\\frac14$</button><button type=\"button\" data-v=\"small\">$\\frac1{16}$</button></div><div class=\"row\"><label for=\"pt-a\">paths up to</label><input id=\"pt-a\" type=\"range\" min=\"2\" max=\"30\" step=\"1\" value=\"6\" aria-label=\"The largest height of a path, in tenths\"><span id=\"pt-a-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-figure-path-integral"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>The sum of all arrows in the figure is the integral</p>\n<p style=\"text-align:center\">$\\displaystyle \\int_{-\\infty}^\\infty e^{iy^2/\\hbar}\\,dy=\\sqrt{\\pi\\hbar}\\;e^{i\\pi/4}.$</p>\n<p><strong>How much do the paths with $|y|\\gt b$ give?</strong> We write $e^{iy^2/\\hbar}=\\frac\\hbar{2iy}\\cdot\\frac d{dy}e^{iy^2/\\hbar}$ and integrate by parts. So the part from $b$ to $\\infty$ has at most the size $\\frac\\hbar b$, and both sides together at most $\\frac{2\\hbar}b$. The whole sum has the size $\\sqrt{\\pi\\hbar}$. For small $\\hbar$ the quotient is as small as we like. Only a thin bundle of paths round $y=0$ counts, and its width is about $\\sqrt\\hbar$.</p>\n<p>Why is it this path? At $y=0$ the action has the derivative $0$. Near it all arrows point almost in the same direction. Elsewhere the action changes quickly from one path to the next, and the arrows cancel. By the <a href=\"./hamiltonians-classical-mechanics.html#canonical\">principle of stationary action</a> the paths where the action does not change to first order are exactly the paths of classical mechanics. So this explains how the old mechanics comes out of the new one when $\\hbar$ is small compared with the actions.</p>\n<h3>From two pieces to all paths</h3>\n<p>For the free particle the wave at the time $t$ that starts at the point $x_0$ is the function</p>\n<p style=\"text-align:center\">$\\displaystyle K_t(x,x_0)=\\frac1{\\sqrt{4\\pi it}}\\;e^{i(x-x_0)^2/4t}\\qquad(\\hbar=1).$</p>\n<p>The exponent is $i$ times the action of the straight path. If we stop at the time $\\frac t2$, we get $K_t(x,x_0)=\\int K_{t/2}(x,y)\\,K_{t/2}(y,x_0)\\,dy$. This is the sum over all middle points, as in the figure. With $N$ stops we sum over all paths with $N$ corners. With a potential, each piece also gets the factor $e^{-iV\\tau}$, where $\\tau$ is the time of the piece. For $N\\to\\infty$ this gives the right solution for a large class of potentials (the product formula of Trotter). One writes</p>\n<p style=\"text-align:center\">$\\displaystyle K_t(x,x_0)=\\int_{q(0)=x_0}^{q(t)=x}e^{iS[q]/\\hbar}\\,\\mathcal Dq.$</p>\n<p>The right side is a name for this limit. There is no measure $\\mathcal Dq$ on the space of paths that treats all paths equally. If one replaces the time $t$ by $-it$, the arrows become positive weights $e^{-S/\\hbar}$, with the plus sign for the potential in $S$. Then there is a true measure. For the free particle it is the measure of <a href=\"./probability-theory.html#brownian\">Brownian motion</a>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -360,7 +368,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -369,7 +381,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>The Schrödinger equation is the meeting point of three frameworks: the spectral theorem (eigenstates as the diagonalization of $H$), elliptic PDE theory (regularity and self-adjoint extensions of $-\\Delta + V$), and the path-integral / functional-integral approach that powers quantum field theory. Open frontiers: rigorous many-body Schrödinger operators (Coulomb stability of matter, BCS theory), nonlinear Schrödinger equations (Bose–Einstein condensates, soliton dynamics), and the still-mysterious measurement problem in the foundations.</p>\n\n<ul>\n<li><a href=\"./spectral-theory.html#unbounded\">Spectral theory — unbounded self-adjoint operators</a> — the rigorous home of $-\\Delta + V$ and Stone's theorem $H \\leftrightarrow e^{-itH/\\hbar}$.</li>\n<li><a href=\"./functional-analysis.html#hilbert\">Functional analysis — Hilbert spaces</a> — $L^2$ as the state space, where the inner product encodes probabilities $|\\langle\\varphi,\\psi\\rangle|^2$.</li>\n<li><a href=\"./partial-differential-equations.html#classification\">PDE classification</a> — Schrödinger sits between parabolic (heat) and hyperbolic (wave) by the imaginary unit, with infinite-speed propagation but conservation of $L^2$.</li>\n<li><a href=\"./harmonic-analysis-fourier.html\">Harmonic analysis</a> — the Fourier transform diagonalizes the free Hamiltonian and underlies the momentum representation.</li>\n<li><a href=\"./operator-algebras.html\">Operator algebras</a> — observables as a $C^*$-algebra; states as positive linear functionals; the Heisenberg-picture dual to wave mechanics.</li>\n</ul>\n</section>\n\n"
+          "html": "<section id=\"connections\">\n<h2>7. Where to go next</h2>\n<ul>\n<li><a href=\"./quantum-information.html#entanglement\">States of several particles</a>, and <a href=\"./quantum-information.html#measurement\">what a measurement does</a>.</li>\n<li>Waves for fast particles, where $E^2=p^2+m^2$: <a href=\"./klein-gordon-equation.html\">the equation of Klein and Gordon</a> and <a href=\"./dirac-equation.html\">the equation of Dirac</a>.</li>\n<li>The sum over paths for fields: <a href=\"./quantum-field-theory.html#path-integral\">quantum field theory</a>.</li>\n<li>Operators like $H$ in general: <a href=\"./spectral-theory.html#unbounded\">spectral theory</a>.</li>\n<li>A valley that lets every wave through without sending anything back, and what it has to do with waves in water: <a href=\"./integrable-systems.html\">integrable systems</a>.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

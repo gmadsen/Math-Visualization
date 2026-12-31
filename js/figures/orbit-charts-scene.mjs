@@ -236,7 +236,7 @@ export function scene(mode, s, w, h, { measure } = {}) {
     const n = agree(s); if (n < LENGTH) strokes.push({ id: 'differ', chart: 0, css: 'stroke:var(--pink);stroke-width:2;stroke-dasharray:5 4', d: (([a, b]) => `M${a[0].toFixed(1)},${a[1].toFixed(1)}L${b[0].toFixed(1)},${b[1].toFixed(1)}`)([px(0, [n - 0.5, 0.05]), px(0, [n - 0.5, 2.95])]) });
   }
   const out = fig.finish(), size = measure ?? ((/** @type {string} */ t) => /** @type {[number, number]} */ ([8 * t.length, 17]));
-  if (mode === 'bits') for (const [id, text, y] of /** @type {[string, string, number][]} */ ([['n-x', 'x', 2.2], ['n-y', 'y', 0.9]])) { const [a, b] = size(text, 14), [x0, cy] = px(0, [-0.5, y]), cx = x0 - a / 2 - 8; out.labels.push({ id, text, color: 'yellow', cx, cy, box: { x: cx - a / 2, y: cy - b / 2, w: a, h: b } }); }
+  if (mode === 'bits') for (const [id, text, y] of /** @type {[string, string, number][]} */ ([['n-x', 'x', 2.2], ['n-y', 'y', 0.9]])) { const [a, b] = size(text, 14), [x0, cy] = px(0, [-0.5, y]), cx = x0 - a / 2 - 8; out.labels.push({ id, text, color: 'yellow', cx, cy, box: { x: cx - a / 2, y: cy - b / 2, w: a, h: b }, ok: true }); }
   if (mode === 'points' || mode === 'bits') for (const c of out.charts) { c.spines = c.spines.filter((l) => Math.abs(l[0][1] - l[l.length - 1][1]) < 0.5); c.ticks = c.ticks.filter((l) => Math.abs(l[0][0] - l[1][0]) < 0.5); const low = c.plot.y + c.plot.h; c.tickLabels = c.tickLabels.filter((t) => t.box.y > low); } // only the horizontal axis
   return out;
 }

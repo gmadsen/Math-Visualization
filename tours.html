@@ -112,6 +112,7 @@
 
   /* Tour-card heading colors */
   section.tour h2{color:var(--ink)}
+  section.tour h2:focus-visible{outline:2px solid var(--yellow);outline-offset:4px}
   section.tour[data-color="cyan"] h2{border-bottom-color:color-mix(in srgb, var(--cyan) 50%, var(--line))}
   section.tour[data-color="yellow"] h2{border-bottom-color:color-mix(in srgb, var(--yellow) 50%, var(--line))}
   section.tour[data-color="violet"] h2{border-bottom-color:color-mix(in srgb, var(--violet) 50%, var(--line))}
@@ -172,6 +173,7 @@
 <link rel="stylesheet" media="print" href="./css/print.css">
 <script src="./js/theme-toggle.js"></script>
 <script src="./js/breadcrumb.js"></script>
+<script defer src="./js/collections-nav.js"></script>
 <script src="./js/display-prefs.js"></script>
 <script src="./js/sidetoc.js"></script>
 </head>
@@ -808,10 +810,17 @@ const SVG = (tag,attrs={})=>{
 (function(){
   // The page's own sections are the list of tours: id, heading, colour.
   const tourOf = (id) => id ? document.querySelector(`section.tour[id="${CSS.escape(id)}"]`) : null;
-  // History strategy: pushState on user-driven navigation (card click, back
-  // button) so the browser back arrow returns to the prior view; replaceState
-  // only for hash-sync side-effects (popstate, hashchange echo).
-  function applyState(id){
+  const cardOf = (id) => id ? document.querySelector(`.tour-card[data-tour="${CSS.escape(id)}"]`) : null;
+  const inUrl = () => { const t = tourOf(location.hash.slice(1)); return t ? t.id : null; };
+  // The address is the state: #<tour> is that tour, no fragment the overview.
+  // Opening a tour adds a history entry, and the overview's own entry
+  // remembers the card and scroll position it was left from. Closing the tour
+  // goes back to that entry when it is the one before, so Escape, "All tours"
+  // and Back all return there and none adds an entry.
+  let shown = null;
+  function applyState(id, {jump = true} = {}){
+    const left = history.state || {}, card = id ? null : cardOf(left.card || shown);
+    shown = id;
     const tour = tourOf(id), valid = !!tour;
     document.querySelectorAll('section.tour').forEach(s => {
       s.classList.toggle('is-active', valid && s.id === id);
@@ -825,42 +834,58 @@ const SVG = (tag,attrs={})=>{
         crumb.style.color = `var(--${tour.dataset.color})`;
       }
     }
-    // Smooth scroll feels less jarring than 'instant' when the page swaps
-    // between two long sections; reduced-motion is auto-honored by the UA.
-    try { window.scrollTo({top:0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); }
-    catch(_) { window.scrollTo(0, 0); }
+    // The heading or the card takes the focus. The page swaps one long view
+    // for another, so it jumps: to the top of a tour, or to where the overview
+    // was left (not on a reload or a return to the page, where the browser
+    // restores the reader's place in the tour). Again on the next frame, after
+    // the browser's own restoring of the scroll position on Back and Forward.
+    const target = valid ? tour.querySelector('h2') : card;
+    if(valid) target.setAttribute('tabindex', '-1');
+    const place = () => {
+      if(shown !== id) return;
+      if(target) target.focus({preventScroll: true});
+      if(!jump) return;
+      window.scrollTo({top: id ? 0 : left.y || 0, behavior: 'instant'});
+      if(!card) return;
+      const r = card.getBoundingClientRect();
+      if(r.top < 60 || r.bottom > innerHeight) card.scrollIntoView({block: 'center', behavior: 'instant'});
+    };
+    place();
+    requestAnimationFrame(place);
+    // The browser's own jump to the fragment, at the end of loading, takes the focus away.
+    if(document.readyState !== 'complete') addEventListener('load', () => requestAnimationFrame(place), {once: true});
   }
-  function showTour(id, opts){
+  function openTour(id){
+    if(id === shown) return;
+    const fromOverview = !shown;
+    if(fromOverview) history.replaceState({card: id, y: scrollY}, '');
+    history.pushState({fromOverview}, '', '#' + id);
     applyState(id);
-    if(opts && opts.replaceUrl){
-      try { history.replaceState(null,'', id ? '#'+id : location.pathname); } catch(_) {}
-    } else if(!opts || opts.pushUrl !== false){
-      try { history.pushState({tour:id||null}, '', id ? '#'+id : location.pathname); } catch(_) {}
-    }
+  }
+  function closeTour(){
+    if(!shown) return;
+    if(history.state && history.state.fromOverview){ history.back(); return; }
+    history.pushState({card: shown}, '', location.pathname + location.search);
+    applyState(null);
   }
   function init(){
     document.querySelectorAll('.tour-card').forEach(card => {
       card.addEventListener('click', e => {
+        if(e.ctrlKey || e.metaKey || e.shiftKey) return;   // a new tab or window
         e.preventDefault();
-        const id = card.dataset.tour;
-        if(id) showTour(id);
+        openTour(card.dataset.tour);
       });
     });
     const back = document.querySelector('#tour-back .back-btn');
-    if(back) back.addEventListener('click', () => showTour(null));
-    // Initial render reflects the URL but doesn't push — the page just loaded.
-    const initial = (location.hash || '').replace(/^#/,'');
-    if(tourOf(initial)) showTour(initial, {replaceUrl: true});
-    // Browser back/forward: re-apply state from the URL without pushing again.
-    window.addEventListener('popstate', () => {
-      const h = (location.hash || '').replace(/^#/,'');
-      applyState(tourOf(h) ? h : null);
-    });
+    if(back) back.addEventListener('click', closeTour);
+    const arrived = (performance.getEntriesByType('navigation')[0] || {}).type;
+    if(inUrl()) applyState(inUrl(), {jump: arrived !== 'reload' && arrived !== 'back_forward'});
+    // Back, Forward, an edited address, and the links from one tour to the next.
+    window.addEventListener('popstate', () => { if(inUrl() || shown) applyState(inUrl()); });
     document.addEventListener('keydown', e => {
-      if(e.key === 'Escape' && document.body.classList.contains('tour-active')){
-        showTour(null);
-      }
-    });
+      // Escape closes an open menu of the bar first; heard on the way down, before the menu closes itself.
+      if(e.key === 'Escape' && !document.querySelector('nav.toc .toc-more [aria-expanded="true"], .toc-more-btn[aria-expanded="true"]')) closeTour();
+    }, true);
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
@@ -1030,8 +1055,8 @@ const SVG = (tag,attrs={})=>{
           if(card) card.click(); // routes through the switcher (state + URL)
           const sec = document.getElementById(last.tour);
           const li = sec && sec.querySelectorAll(':scope > ol.tour > li')[stop - 1];
-          // wait out the switcher's smooth scroll-to-top before scrolling down
-          if(li) setTimeout(() => li.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }), 400);
+          // after the switcher has put the page at the tour's top
+          if(li) setTimeout(() => li.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }), 100);
         });
         const dismiss = document.createElement('button');
         dismiss.type = 'button';

@@ -194,6 +194,31 @@ const DRIVERS = {
       if (Math.abs(dx) + Math.abs(dy) > 2) moved = true;
     }
     assert.ok(moved, 'at least one handle should follow a 30px drag');
+
+    // Every movable point answers the arrow keys, within its locks and bounds, and says where it is.
+    const press = (h, key, more) => h.dispatchEvent(new w.KeyboardEvent('keydown', { key, bubbles: true, cancelable: true, ...more }));
+    draggable.forEach((p, i) => {
+      const h = handles[i];
+      const at = () => [Number(h.getAttribute('cx')), Number(h.getAttribute('cy'))];
+      assert.equal(h.getAttribute('tabindex'), '0', `${p.id} is a tab stop`);
+      assert.ok(h.getAttribute('aria-label'), `${p.id} has a name`);
+      const [x0, y0] = at();
+      const said = h.getAttribute('aria-valuetext');
+      for (let k = 0; k < 4; k++) press(h, 'ArrowLeft');
+      const [x1, y1] = at();
+      if (p.lockX) assert.ok(x1 === x0 && y1 > y0, `${p.id}: locked in x, Left lowers it`);
+      else assert.ok(x1 < x0 && y1 === y0, `${p.id}: Left moves it left only`);
+      assert.notEqual(h.getAttribute('aria-valuetext'), said, `${p.id}: its spoken value follows the move`);
+      press(h, 'ArrowRight', { shiftKey: true });
+      assert.ok(Math.abs(at()[0] - x1 + (at()[1] - y1) * -1 - 1) < 1e-6, `${p.id}: Shift moves it by 1`);
+      for (let k = 0; k < 400; k++) press(h, 'ArrowUp');
+      const r = p.r || 7;
+      if (p.lockY) assert.deepEqual(at(), [p.maxX ?? vb.x + vb.w - r, y0], `${p.id}: Up stops at its right end, still on its line`);
+      else assert.equal(at()[1], p.minY ?? vb.y + r, `${p.id}: Up stops at its top bound`);
+      assert.ok(press(h, 'Tab'), `${p.id}: Tab is left to the browser`);
+      assert.ok(press(h, 'ArrowLeft', { altKey: true }), `${p.id}: browser shortcuts are left alone`);
+    });
+    assert.equal(svg.querySelectorAll('[tabindex]').length, draggable.length, 'pinned points are not tab stops');
   },
 
   // Build the graph: click empty space (adds a vertex), then drag between two
@@ -282,28 +307,6 @@ const DRIVERS = {
     assert.notEqual(host.innerHTML, before, 'sketching a stroke should re-render the widget');
   },
 
-  // Drag the puck across the pad; the engine reports the live (x, y) + regime.
-  'xy-parameter-pad'({ w, doc, params }) {
-    const svg = doc.getElementById(params.svgId);
-    const out = doc.getElementById(params.outputId);
-    const vb = parseViewBox(svg);
-    // pads are hard-coded in the engine (padL=52, padR=16, padT=16, padB=44);
-    // if the engine's numbers drift, the clicks below land outside the pad,
-    // the readout stays put, and this test fails loudly — acceptable coupling.
-    const bx0 = 52;
-    const bx1 = vb.w - 16;
-    const by1 = 16;
-    const by0 = vb.h - 44;
-    const before = out.innerHTML;
-    ptr(w, svg, 'pointerdown', bx0 + 0.27 * (bx1 - bx0), by1 + 0.66 * (by0 - by1));
-    const afterDown = out.innerHTML;
-    assert.notEqual(afterDown, before, 'pointerdown on the pad should update the readout');
-    assert.match(afterDown, /<b>/, 'readout should report the live coordinates');
-    ptr(w, w, 'pointermove', bx0 + 0.48 * (bx1 - bx0), by1 + 0.33 * (by0 - by1));
-    ptr(w, w, 'pointerup', bx0 + 0.48 * (bx1 - bx0), by1 + 0.33 * (by0 - by1));
-    assert.notEqual(out.innerHTML, afterDown, 'dragging the puck should keep updating the readout');
-  },
-
   // Scrub the timeline (deterministic, no rAF) and toggle Play/Pause labels.
   'animated-svg-2d'({ w, doc, params }) {
     const host = doc.getElementById(params.widgetId);
@@ -363,25 +366,17 @@ const BOOT_ONLY = [
   'ramsey-two-coloring',
   'bayes-mass-updater',
   'belief-grid-localization',
-  'best-response-explorer-2d',
-  'bifurcation-1d',
   'build-a-formula',
   'complex-map-2d',
   'cup-product-grid',
   'eigenvector-explorer-2d',
-  'fold-the-polygon',
   'functional-equation-mirror',
-  'grid-world-mdp',
   'knot-crossing-toggle',
   'osculating-circle-2d',
   'q-learning-grid-world',
   'sampling-box',
-  'shatter-arena',
-  'simplicial-glue',
-  'three-body-launcher',
   'torus-orbit-explorer',
   'unroll-the-cover',
-  'weight-ladder-sl2',
 ];
 
 // The classic pre-program renderer families: self-contained too, but not

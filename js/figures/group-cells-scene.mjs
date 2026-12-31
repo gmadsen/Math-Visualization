@@ -10,7 +10,8 @@
 /**
  * puzzle: the tile in each place. blocks: 1 for each chosen corner.
  * fano: where the points 1, 2 and 4 go, as far as chosen. tree: the leaves from left to right.
- * @typedef {{ v: number[] }} State
+ * taken: the place that was pressed last, if a point is already there.
+ * @typedef {{ v: number[], taken?: number }} State
  */
 
 // ---------------------------------------------------------------------------
@@ -59,7 +60,7 @@ export function pressed(mode, s, k) {
   if (mode === 'puzzle') return { v: move(s.v, k - 1) };
   if (mode === 'blocks') return { v: s.v.map((x, i) => (i === k - 1 ? 1 - x : x)) };
   if (mode === 'tree') return { v: swap(s.v, k) };
-  return s.v.length === 3 ? { v: [k] } : s.v.includes(k) ? s : { v: [...s.v, k] };
+  return s.v.length === 3 ? { v: [k] } : s.v.includes(k) ? { ...s, taken: k } : { v: [...s.v, k] };
 }
 /** Where the points of the Fano plane are drawn. @type {[number, number][]} */
 const FANO = [[0, 0], [40, 270], [290, 270], [165, 270], [165, 53.5], [102.5, 161.75], [227.5, 161.75], [165, 197.8]];
@@ -78,13 +79,15 @@ export function neighbour(mode, k, dx, dy) {
 }
 /** @param {Mode} _mode @param {State} _s @param {number} k */
 export const settle = (_mode, _s, k) => (k < 1 ? 1 : k);
+/** @type {Record<Mode, [number, number]>} */
+const SIZES = { puzzle: [330, 170], blocks: [330, 270], fano: [330, 306], tree: [330, 250] };
 /** @param {Mode} mode @returns {[number, number]} */
-export const sizeOf = (mode) => ({ puzzle: [330, 170], blocks: [330, 270], fano: [330, 306], tree: [330, 250] })[mode];
+export const sizeOf = (mode) => SIZES[mode];
 
 /** The place of a tile in a sentence: "1 → 3". */
 const goes = (/** @type {number[]} */ m) => [1, 2, 3, 4, 5, 6, 7].map((p) => `${p}\\to${m[p]}`).join(',\\ ');
 /** @param {Mode} mode @param {State} s */
-export function readoutTeX(mode, { v }) {
+export function readoutTeX(mode, { v, taken }) {
   if (mode === 'puzzle') { const n = DISTANCE.get(v.join('')); return `The order is $${v.join('\\,')}$. ${n === 0 ? 'This is the start.' : `From the start it takes at least $${n}$ ${n === 1 ? 'move' : 'moves'}.`}`; }
   if (mode === 'blocks') {
     if (!v.includes(1)) return 'No corner is chosen.';
@@ -95,7 +98,8 @@ export function readoutTeX(mode, { v }) {
   const m = symmetry(v);
   if (m) return `$${goes(m)}$.`;
   if (v.length === 3) return `$1$ and $2$ go to $${v[0]}$ and $${v[1]}$, so $3$ goes to $${v[0] ^ v[1]}$. Then $4$ cannot go there.`;
-  return `Press the place for $${v.length === 1 ? 2 : 4}$.`;
+  const next = v.length === 1 ? 2 : 4;
+  return taken ? `Point $${v[0] === taken ? 1 : 2}$ is already there. Press another place for $${next}$.` : `Press the place for $${next}$.`;
 }
 
 /** @typedef {{ goal: string, check: (s: State) => true | string, why: string, impossible?: boolean, hint?: string }} Goal */
