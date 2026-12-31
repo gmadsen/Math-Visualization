@@ -213,7 +213,7 @@ Each concept carries up to three quiz tiers — v1 (required), hard (unlocked af
 - [L-functions](./L-functions.html) — functional equations and arithmetic avatars
 - [Galois representations](https://gmadsen.github.io/Math-Visualization/galois-representations.html) — linear actions of Galois groups, Frobenius traces, modularity
 - [Moonshine](https://gmadsen.github.io/Math-Visualization/moonshine.html) — $j$-function coefficients and the monster, McKay–Thompson series
-- [Sato–Tate](https://gmadsen.github.io/Math-Visualization/sato-tate.html) — Frobenius angles, the semicircular measure, symmetric-power $L$-functions
+- [Sato–Tate](https://gmadsen.github.io/Math-Visualization/sato-tate.html) — counting points modulo primes, Weyl's test, random matrices, the law of Sato and Tate, complex multiplication, symmetric powers
 - [Birch & Swinnerton-Dyer](https://gmadsen.github.io/Math-Visualization/bsd.html) — Mordell–Weil, $L$-function order of vanishing, rank equality
 - [Modularity & FLT](https://gmadsen.github.io/Math-Visualization/modularity-and-flt.html) — From a solution of Fermat's equation to an elliptic curve, the modularity theorem, what the p-torsion sees, Ribet's theorem, the map of the proof, deformation rings and R = T
 - [Modular curves](https://gmadsen.github.io/Math-Visualization/modular-curves.html) — $X(N)$, $X_0(N)$, $Y_1(N)$, moduli of elliptic curves with level structure
