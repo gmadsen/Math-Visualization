@@ -257,8 +257,11 @@ export function readoutTeX(rawState, cutoffNote = '') {
   const sums = state.mutedKs.length
     ? `Sum without the muted terms $${signed(activeSum(state, state.phase))}$, sum of all ${state.nTerms} terms $${full}$`
     : `Sum of the first ${state.nTerms === 1 ? 'term' : `${state.nTerms} terms`} $${full}$`;
-  return `${term} ${sums}; mean square error $${meanSquareError(state).toFixed(3)}$.${cutoffNote ? ` ${cutoffNote}` : ''}`;
+  return `${term} ${sums}; mean square error ${errorTeX(meanSquareError(state))}.${cutoffNote ? ` ${cutoffNote}` : ''}`;
 }
+
+/** The error with three decimals; a smaller one is not shown as zero. @param {number} v */
+const errorTeX = (v) => (v < 0.001 ? 'less than $0.001$' : `$${v.toFixed(3)}$`);
 
 /** Two decimals, and never −0.00. @param {number} v */
 const signed = (v) => (Math.abs(v) < 0.005 ? '0.00' : v.toFixed(2));
@@ -477,7 +480,7 @@ export function drawSvgInner(rawState, layout = 'wide') {
     const t = terms[i];
     const cx = SPEC.x0 + slotW * (i + 0.5);
     const bw = Math.min(44, slotW * 0.58);
-    const bh = Math.max(4, (t.coeff / maxC) * specH);
+    const bh = Math.max(0.5, (t.coeff / maxC) * specH);
     const yTop = SPEC.y1 - bh;
     const fill = t.muted ? 'none' : (t.selected ? 'var(--pink)' : 'var(--blue)');
     const stroke = t.selected ? 'var(--pink)' : 'var(--blue)';

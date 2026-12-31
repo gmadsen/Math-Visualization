@@ -6,7 +6,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { galleryFiles, galleryIssues, MAX_FIGURES } from './lib/gallery.mjs';
+import { galleryFiles, featuredPicture, galleryIssues, MAX_FIGURES } from './lib/gallery.mjs';
 import { pictureWidgets } from './lib/figure-snapshot.mjs';
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -35,6 +35,11 @@ test('each way a list can be wrong is reported', () => {
   only(list([fig('a', 'w', { note: 'x'.repeat(101) })]), /101 characters/);
   only(list([fig('a', 'w', { name: 'The $\\zeta$ function' })]), /plain text/);
   only({ fields: list([fig('a', 'w')]).fields.reverse() }, /in its order/);
+});
+
+test('the picture on the home page shows the plane without its text', () => {
+  const svg = '<svg viewBox="0 0 640 300" width="640" height="300"><path d="M0 0"/><text x="1" y="2">+1</text><circle r="9"/></svg>';
+  assert.equal(featuredPicture(svg), '<svg viewBox="44 4 292 292"><path d="M0 0"/><circle r="9"/></svg>');
 });
 
 test('the files: each field in its own, the first of each on the opening view', () => {

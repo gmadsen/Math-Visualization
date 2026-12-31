@@ -3883,6 +3883,7 @@ const META_PAGES = [
 
       // Quiet figure preview (#798): shows a pre-rendered gallery SVG and opens at its widget below the sticky nav.
       assert(await page.locator('#figure-preview-art svg').count() === 1, 'home figure preview did not render its gallery SVG');
+      assert(await page.locator('#figure-preview-art text').count() === 0, 'home figure preview has text, which is too small to read there');
       await Promise.all([page.waitForURL(/\/complex-analysis\.html#w-res-contour$/, { timeout: NAV_TIMEOUT_MS }), page.locator('#preview-open').click()]);
       await page.waitForLoadState('load');
       await page.waitForTimeout(400);
