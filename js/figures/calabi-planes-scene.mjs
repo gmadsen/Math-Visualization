@@ -71,7 +71,7 @@ export const FIGURES = {
         state: () => [A.v, B.v],
         targets: [
           { goal: 'Make a form without zeros whose only pole is at $\\infty$.', setup: start, check: () => (O()[0] === 0 && O()[1] === 0) || 'at $0$ and at $1$ there must be neither a zero nor a pole.', hint: 'The function in front of $dz$ must be constant.', why: 'The form $dz$ looks harmless, but it has a pole of order $2$ at $\\infty$. With $u=1/z$ we get $dz=-u^{-2}\\,du$.' },
-          { goal: 'Make a form that has neither a zero nor a pole at $\\infty$.', setup: start, check: () => O()[2] === 0 || `at $\\infty$ there is a ${what(O()[2])}.`, hint: 'The three orders have the sum $-2$.', why: 'Then the poles have moved to $0$ and $1$. For example $\\frac{dz}{z(z-1)}$ has two simple poles.' },
+          { goal: 'Make a form that has neither a zero nor a pole at $\\infty$.', setup: start, check: () => O()[2] === 0 || `at $\\infty$ there is a ${what(O()[2])}.`, hint: 'The three orders have the sum $-2$.', why: 'Then all poles are at $0$ or $1$. For example $\\frac{dz}{z(z-1)}$ has two simple poles.' },
           { goal: 'Make a form that has no pole at all.', setup: start, impossible: true, check: () => { const k = O().findIndex((x) => x < 0); return `at $${['0', '1', '\\infty'][k]}$ there is a ${what(O()[k])}.`; }, why: 'The sum of the three orders is always $-2$. So at least one of them is negative.' },
         ],
         onSelect: () => draw(),
@@ -132,7 +132,7 @@ export const FIGURES = {
   // Chern classes and the Euler characteristic.
   chern: {
     height: 300, last: 250,
-    desc: 'The coefficients of a power series, one row for each power of h. The first one belongs to the first Chern class, and the last one gives the Euler characteristic.',
+    desc: 'The coefficients of a power series, one row for each power of h. The second one belongs to the first Chern class, and the last one gives the Euler characteristic.',
     draw(fig) {
       const P = fig.plane(152, 140, 1, 142, 126, true), SN = slider(fig, 'cy-cn', 2, () => change()), SD = slider(fig, 'cy-cd', 2, () => change()), change = () => { goals.update(); draw(); }, C = () => chern(SN.v, [SD.v]), chi = () => euler(SN.v, [SD.v]);
       function draw() {
