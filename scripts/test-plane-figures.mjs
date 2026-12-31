@@ -13,6 +13,7 @@ import { FIGURES as PDE, boxHeat, erfc, slopes, twoHumps } from '../js/figures/p
 import { FIGURES as MANIFOLD, MAPS, around, bumps, eight, flow, legs, onCircle, polar, rank, turns } from '../js/figures/manifold-planes-scene.mjs';
 import { COVER, CURVES, FIGURES as ANALYSIS, LISTED, SWING, TERMS, covers, greedy, keeps, mean, partial, rate, smooth, ROUGH, stage, sums, total, variation } from '../js/figures/analysis-planes-scene.mjs';
 import { FIGURES as COHOMOLOGY, cech, degree, jumps, line as onLine, sections, sequence, top as topDegree } from '../js/figures/cohomology-planes-scene.mjs';
+import { FIGURES as SCHEMES, TILES, chainOf, cubic, fibre, meet, primesOf, valueAt } from '../js/figures/scheme-planes-scene.mjs';
 import { FIGURES as REPRESENTATIONS, INDUCED, TABLES, clebsch, dimension, fourier, inPower, inner, integrand, orbit as orbitOfColours, partsS3, smaller, spanOfLetters } from '../js/figures/representation-planes-scene.mjs';
 import { FIGURES as ELLIPTIC, SQUARE as LEMNISCATE, TWO, disc, multiples, onCurve, plus, points, roots as cubicRoots, tower } from '../js/figures/elliptic-planes-scene.mjs';
 import { FIGURES as MODULAR, CUBE, SQUARE, area, below, height, orbit, ratio, tau, turned } from '../js/figures/modular-planes-scene.mjs';
@@ -20,7 +21,7 @@ import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, n
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'complex-planes': COMPLEX, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'complex-planes': COMPLEX, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -114,6 +115,25 @@ test('two humps of a wave: no spike where two halves meet, and the far one reach
   }
   assert.equal(twoHumps(0, 1, true), 0.5);
   for (const [t, effect] of [[2.75, 0], [3, 0.5], [3.75, 0.5], [4, 0]]) assert.equal(twoHumps(0, t, true) - twoHumps(0, t, false), effect);
+});
+
+test('schemes: primes, values of fractions, zeros, intersections, chains, fibres', () => {
+  assert.deepEqual(primesOf(-60), [2, 3, 5]); assert.deepEqual(primesOf(1), []);
+  for (const p of [2, 3, 5, 7]) for (let a = -9; a <= 9; a++) for (let b = 1; b <= 12; b++) { const v = valueAt(a, b, p); if (v !== null) assert.equal(Math.abs((v * b - a) % p), 0, `${a}/${b} at ${p}`); if (b % p) assert.notEqual(v, null); }
+  assert.equal(valueAt(6, 2, 2), 1); assert.equal(valueAt(3, 6, 3), 2); assert.equal(valueAt(1, 6, 3), null);
+  for (let x = -4; x <= 4; x++) assert.deepEqual(cubic([x, 0]), [x ** 3 + x * x + 3 * x - 5, 0]);
+  for (const z of [[-1, 2], [-1, -2]]) assert.ok(Math.hypot(...cubic(z)) < 1e-12);
+  for (let m = -2; m <= 2; m++) for (let c = -4; c <= 4; c++) { const { kind, x } = meet(m, c); assert.equal(x.length, { two: 2, double: 1, complex: 0 }[kind]); for (const t of x) assert.ok(Math.abs(t * t - m * t - c) < 1e-9); }
+  // A prime (f) lies in (x − a, y − b) if f(a, b) = 0, and the lengths of all chains are at most 2.
+  assert.deepEqual(TILES[1].in, [4]); assert.deepEqual(TILES[2].in, [4, 5]);
+  const all = Array.from({ length: 64 }, (_, k) => [0, 1, 2, 3, 4, 5].filter((i) => k & (1 << i))).filter((s) => s.length).map((s) => chainOf(s)).filter((n) => typeof n === 'number'); assert.equal(Math.max(...all), 2);
+  // The fibre against the ring itself: idempotents and nilpotents of F_p[x]/(x² − d).
+  for (const p of [2, 3, 5, 7, 11]) for (let d = -12; d <= 12; d++) {
+    const m = (n) => ((n % p) + p) % p; let nil = 0, idem = 0;
+    for (let a = 0; a < p; a++) for (let b = 0; b < p; b++) { const s = [m(a * a + d * b * b), m(2 * a * b)]; if ((a || b) && !s[0] && !s[1]) nil++; if (s[0] === a && s[1] === b) idem++; }
+    assert.equal(fibre(d, p), nil ? 'double' : idem === 4 ? 'two' : 'one', `${d} ${p}`);
+  }
+  assert.deepEqual([4, 2, 0, -4].map((d) => fibre(d, 0)), ['two', 'one', 'double', 'one']);
 });
 
 test('sheaf cohomology: covers of the circle, exact dimensions, monomials on the plane, sections on a curve', () => {
