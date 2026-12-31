@@ -6,65 +6,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Euler's proof of $\\zeta(2)=\\pi^2/6$ starts from the Weierstrass product $\\sin(\\pi x)=\\pi x\\prod_{n=1}^{\\infty}(1-x^2/n^2)$. Which coefficient comparison yields $\\zeta(2)$?",
+          "q": "Why does the product for $\\frac{\\sin\\pi x}{\\pi x}$ give the value of $\\zeta(2)$?",
           "choices": [
-            "Comparing the coefficient of $x$ in the Taylor expansion of $\\sin(\\pi x)$ and the product",
-            "Comparing the coefficient of $x^2$ in $\\sin(\\pi x)/(\\pi x)$ from Taylor with the elementary symmetric polynomial $-\\sum 1/n^2$ from the product",
-            "Taking the logarithmic derivative at $x=1$ of both sides",
-            "Matching the coefficient of $x^4$ and dividing by $\\pi^2$"
+            "Its zeros are the squares",
+            "Its value at $x=2$ is $\\zeta(2)$",
+            "Its coefficient of $x^2$ is $-\\zeta(2)$, and the power series of the sine gives the same coefficient as $-\\frac{\\pi^2}6$",
+            "Its derivative at $0$ is $\\zeta(2)$"
           ],
-          "answer": 1,
-          "explain": "Dividing both sides by $\\pi x$ gives $\\sin(\\pi x)/(\\pi x)=\\prod_{n=1}^\\infty(1-x^2/n^2)$. The Taylor expansion gives coefficient of $x^2$ as $-\\pi^2/6$, while the product gives $-\\sum_{n=1}^\\infty 1/n^2 = -\\zeta(2)$. Equating: $\\zeta(2)=\\pi^2/6$."
+          "answer": 2,
+          "explain": "We compute the same coefficient in two ways."
         },
         {
           "type": "numeric",
-          "q": "The partial sum $\\sum_{n=1}^{4} 1/n^2 = 1 + 1/4 + 1/9 + 1/16$. Enter this value as a decimal to four places.",
-          "answer": 1.4236,
-          "tol": 0.0005,
-          "explain": "$1+0.25+0.1111+0.0625=1.4236$. Compare with $\\pi^2/6\\approx 1.6449$; the series converges slowly."
+          "q": "What is $\\frac{\\pi^2}{\\zeta(2)}$?",
+          "answer": 6,
+          "tol": 0.001,
+          "explain": "$\\zeta(2)=\\frac{\\pi^2}6$."
         },
         {
-          "type": "numeric",
-          "q": "Euler's result: $\\zeta(2)=\\pi^2/6$. Compute this to four decimal places.",
-          "answer": 1.6449,
-          "tol": 0.0005,
-          "explain": "$\\pi^2\\approx 9.8696$, so $\\pi^2/6\\approx 1.6449$. This is the exact sum of the reciprocals of all perfect squares."
+          "type": "mcq",
+          "q": "How fast does $1+\\frac14+\\dots+\\frac1{N^2}$ approach its limit?",
+          "choices": [
+            "The difference is about $\\frac1N$",
+            "The difference is about $\\frac1{N^2}$",
+            "The difference is about $2^{-N}$",
+            "It reaches the limit for some $N$"
+          ],
+          "answer": 0,
+          "explain": "One needs about $100$ terms for an error of $\\frac1{100}$."
         }
       ],
       "hard": [
         {
-          "type": "mcq",
-          "q": "Euler's proof uses the factorisation $\\sin(\\pi x)/(\\pi x)=\\prod_{n=1}^\\infty(1-x^2/n^2)$. Which step in the proof is NOT rigorous without further justification?",
-          "choices": [
-            "Identifying the zeros of $\\sin(\\pi x)$ at $x=\\pm 1,\\pm 2,\\ldots$",
-            "Interchanging the infinite product with its power-series expansion to equate coefficients",
-            "Using the Taylor series $\\sin(\\pi x)=\\pi x-\\pi^3 x^3/6+\\cdots$",
-            "Concluding $\\zeta(2)=\\pi^2/6$ from the coefficient of $x^2$"
-          ],
-          "answer": 1,
-          "hint": "Euler assumed the sine factorization had standard convergence properties.",
-          "explain": "Euler treated the infinite product like a finite polynomial to compare coefficients — this exchange of limit and sum requires uniform convergence, which Euler did not verify. Weierstrass's factorisation theorem later provided the rigorous foundation."
-        },
-        {
-          "type": "mcq",
-          "q": "Which of the following is the correct ordering of steps in Euler's coefficient-comparison proof of $\\zeta(2)=\\pi^2/6$?",
-          "choices": [
-            "Write down the product → divide by $\\pi x$ → expand the product's $x^2$ term → match with Taylor → conclude",
-            "Compute $\\zeta(2)$ numerically → guess $\\pi^2/6$ → verify one partial sum",
-            "Take the logarithmic derivative of $\\sin(\\pi x)$ → integrate → evaluate at $x=1$",
-            "Use the functional equation $\\xi(s)=\\xi(1-s)$ at $s=2$ to derive the value"
-          ],
-          "answer": 0,
-          "hint": "Expand the product first, then match the $x^2$ coefficient with the series.",
-          "explain": "The proof proceeds: write $\\sin(\\pi x)=\\pi x\\prod(1-x^2/n^2)$, divide by $\\pi x$, note the elementary symmetric polynomial in $\\{-1/n^2\\}$ gives $-\\zeta(2)$ as the $x^2$ coefficient, equate with $-\\pi^2/6$ from the Taylor series."
-        },
-        {
           "type": "numeric",
-          "q": "The alternating series $\\eta(2)=\\sum_{n=1}^\\infty(-1)^{n+1}/n^2$ satisfies $\\eta(2)=(1-2^{1-2})\\zeta(2)=\\zeta(2)/2$. Using $\\zeta(2)=\\pi^2/6$, what is $\\eta(2)$ to four decimal places?",
-          "answer": 0.8225,
-          "tol": 0.0005,
-          "hint": "Compute $\\pi^2/12$ directly.",
-          "explain": "$\\eta(2)=\\pi^2/12\\approx 9.8696/12\\approx 0.8225$. Alternatively: $1-1/4+1/9-1/16+\\cdots=\\pi^2/12$."
+          "q": "What is $\\frac{\\pi^2}{1+\\frac19+\\frac1{25}+\\frac1{49}+\\dots}$, with all odd squares?",
+          "answer": 8,
+          "tol": 0.001,
+          "explain": "The even squares give $\\frac14\\zeta(2)$. So the odd ones give $\\frac34\\cdot\\frac{\\pi^2}6=\\frac{\\pi^2}8$.",
+          "hint": "Which part of $\\zeta(2)$ do the even squares give?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why are the zeros of $\\frac{\\sin\\pi x}{\\pi x}$ not enough to prove the product formula?",
+          "choices": [
+            "Because it has infinitely many zeros",
+            "Because some zeros are negative",
+            "Because the sine is not a polynomial and has no zeros",
+            "Because other functions, for example $e^x\\frac{\\sin\\pi x}{\\pi x}$, have the same zeros"
+          ],
+          "answer": 3,
+          "explain": "One must also show that no such factor appears.",
+          "hint": "Is a function determined by its zeros?"
         }
       ]
     },
@@ -72,71 +64,58 @@
       "title": "Even zeta values",
       "questions": [
         {
-          "type": "mcq",
-          "q": "The closed-form formula for even zeta values is $\\zeta(2n)=(-1)^{n+1}\\dfrac{B_{2n}(2\\pi)^{2n}}{2(2n)!}$. Using $B_4=-1/30$, which is $\\zeta(4)$?",
-          "choices": [
-            "$\\pi^4/90$",
-            "$\\pi^4/45$",
-            "$\\pi^4/120$",
-            "$\\pi^4/60$"
-          ],
-          "answer": 0,
-          "explain": "With $n=2$: $(-1)^3 \\cdot (-1/30)(2\\pi)^4/(2\\cdot 24) = (1/30)\\cdot 16\\pi^4/48 = 16\\pi^4/1440 = \\pi^4/90$."
-        },
-        {
           "type": "numeric",
-          "q": "Compute $\\zeta(6)=\\pi^6/945$ to four decimal places.",
-          "answer": 1.0173,
-          "tol": 0.0005,
-          "explain": "$\\pi^6\\approx 961.39$, so $\\pi^6/945\\approx 1.0173$. This uses $B_6=1/42$ and $n=3$ in the formula."
+          "q": "$\\zeta(4)=\\frac{\\pi^4}q$. What is $q$?",
+          "answer": 90,
+          "tol": 0.001,
+          "explain": "$\\zeta(2)^2-\\frac{\\pi^4}{60}=\\frac{\\pi^4}{90}$."
         },
         {
           "type": "mcq",
-          "q": "For which values of $n$ does the closed-form $\\zeta(2n)=(-1)^{n+1}B_{2n}(2\\pi)^{2n}/(2(2n)!)$ apply?",
+          "q": "What is known about $\\zeta(2n)$?",
           "choices": [
-            "All positive integers $n\\ge 1$",
-            "Only even positive integers $n=2,4,6,\\ldots$",
-            "Only positive integers $n\\ge 2$",
-            "All integers including negative ones"
+            "It is a fraction",
+            "It is $\\pi$ divided by a whole number",
+            "It is a fraction times $\\pi^{2n}$",
+            "Only its first digits are known"
           ],
-          "answer": 0,
-          "explain": "The formula holds for all positive integers $n\\ge 1$, giving $\\zeta(2),\\zeta(4),\\zeta(6),\\ldots$ in terms of Bernoulli numbers and $\\pi$. It does not extend to odd arguments, where no analogous rational-times-power-of-$\\pi$ formula is known."
+          "answer": 2,
+          "explain": "The fraction contains the Bernoulli number $B_{2n}$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does the product tell us nothing about $\\zeta(3)$?",
+          "choices": [
+            "$\\zeta(3)$ is a divergent sum",
+            "It contains only even powers of $x$",
+            "It has no zero at $3$",
+            "It converges only for small $x$"
+          ],
+          "answer": 1,
+          "explain": "Only $\\zeta(2),\\zeta(4),\\zeta(6),\\dots$ appear in its coefficients."
         }
       ],
       "hard": [
         {
-          "type": "mcq",
-          "q": "The Bernoulli numbers satisfy $B_0=1, B_1=-1/2$, and $B_{2k+1}=0$ for $k\\ge 1$. Using the formula $\\zeta(2n)=(-1)^{n+1}B_{2n}(2\\pi)^{2n}/(2(2n)!)$, the sign of $\\zeta(2n)$ depends on $(-1)^{n+1}B_{2n}$. Which pattern do the signs of $B_{2n}$ follow?",
-          "choices": [
-            "$B_{2n}$ is always positive",
-            "$B_{2n}$ alternates: $B_2>0,B_4<0,B_6>0,\\ldots$",
-            "$B_{2n}$ is always negative",
-            "$B_{2n}$ alternates: $B_2>0,B_4<0$ is false since $B_4=1/30>0$"
-          ],
-          "answer": 1,
-          "hint": "Use $B_2 = 1/6$ and simplify $(2\\pi)^2 \\cdot B_2 / (2 \\cdot 2!)$.",
-          "explain": "$B_2=1/6>0$, $B_4=-1/30<0$, $B_6=1/42>0$, alternating. This alternation, combined with $(-1)^{n+1}$, ensures $\\zeta(2n)>0$ for all $n\\ge 1$, consistent with the series of positive terms."
-        },
-        {
           "type": "numeric",
-          "q": "From the formula with $B_6=1/42$, compute $\\zeta(6)=(-1)^4\\cdot(1/42)\\cdot(2\\pi)^6/(2\\cdot 720)$. Simplify: $(2\\pi)^6=64\\pi^6$ and $2\\cdot720=1440$. What is the denominator of $\\zeta(6)$ expressed as $\\pi^6/N$?",
+          "q": "$B_6=\\frac1{42}$. What is $\\frac{\\pi^6}{\\zeta(6)}$?",
           "answer": 945,
-          "tol": 0.5,
-          "hint": "Compute $64\\pi^6 / (42 \\cdot 1440)$ and simplify.",
-          "explain": "$\\zeta(6)=(1/42)\\cdot 64\\pi^6/1440=64\\pi^6/60480=\\pi^6/945$. So $N=945$."
+          "tol": 0.001,
+          "explain": "$\\zeta(6)=\\frac{(2\\pi)^6}{2\\cdot720\\cdot42}=\\frac{64\\,\\pi^6}{60480}=\\frac{\\pi^6}{945}$.",
+          "hint": "Put $n=3$ into the formula."
         },
         {
           "type": "mcq",
-          "q": "Which statement about $\\zeta(2n)$ as $n\\to\\infty$ is correct?",
+          "q": "Why is $\\zeta(2n)$ irrational?",
           "choices": [
-            "$\\zeta(2n)\\to\\infty$ since Bernoulli numbers grow faster than $(2\\pi)^{2n}$",
-            "$\\zeta(2n)\\to 1$ since for large $s$ the series $\\sum n^{-s}$ is dominated by its first term",
-            "$\\zeta(2n)$ oscillates with no limit",
-            "$\\zeta(2n)\\to 0$ since $\\pi^{2n}/(2n)!\\to 0$"
+            "Because it is an infinite sum",
+            "Because otherwise $\\pi$ would be a zero of a polynomial with whole coefficients",
+            "Because its digits have no pattern that we know",
+            "Because the Bernoulli numbers are irrational"
           ],
           "answer": 1,
-          "hint": "As $n \\to \\infty$, $\\zeta(2n) \\to 1$.",
-          "explain": "For large real $s$, $\\zeta(s)=1+2^{-s}+3^{-s}+\\cdots\\to 1$ because every term beyond the first vanishes exponentially. Equivalently, $|B_{2n}|\\sim 2(2n)!/(2\\pi)^{2n}$ (Stirling), so the formula gives $\\zeta(2n)\\to 1$."
+          "explain": "If $\\zeta(2n)$ were a fraction, $\\pi^{2n}$ would be one too. Lindemann proved that this is impossible.",
+          "hint": "What would follow for $\\pi^{2n}$?"
         }
       ]
     },
@@ -145,66 +124,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "What did Roger Apéry prove in 1978 about $\\zeta(3)=\\sum_{n=1}^{\\infty}1/n^3$?",
+          "q": "Which numbers $p,q$ prove that $\\alpha$ is irrational?",
           "choices": [
-            "It equals $\\pi^3/32$",
-            "It is irrational",
-            "It is transcendental",
-            "It equals a rational multiple of $\\ln 2$"
+            "Those for which $\\frac pq$ approaches $\\alpha$",
+            "Those for which $q\\alpha-p$ is larger than $1$",
+            "Those for which $q$ is prime",
+            "Those for which $q\\alpha-p$ approaches $0$ but is never $0$"
           ],
-          "answer": 1,
-          "hint": "Apéry found rational approximations to $\\zeta(3)$ that converge very fast. What does that show about $\\zeta(3)$, and what does it leave open?",
-          "explain": "Apéry proved irrationality using an accelerated series $\\zeta(3)=5/2\\sum_{n=1}^{\\infty}(-1)^{n+1}/(n^3\\binom{2n}{n})$ and showing the implied rational approximations converge too fast for $\\zeta(3)$ to be rational. Transcendence remains open."
+          "answer": 3,
+          "explain": "If $\\alpha=\\frac uv$, the number $q\\alpha-p$ is $0$ or has a distance of at least $\\frac1v$ from $0$."
         },
         {
           "type": "numeric",
-          "q": "The Apéry series converges via $\\zeta(3)=5/2\\sum_{n=1}^{\\infty}(-1)^{n+1}/\\bigl(n^3\\tbinom{2n}{n}\\bigr)$. The first term ($n=1$) contributes $5/2 \\cdot 1/(1^3\\cdot 2)$. What is this?",
-          "answer": 1.25,
-          "tol": 0.000001,
-          "explain": "$5/2\\cdot 1/2 = 5/4 = 1.25$. Compare with $\\zeta(3)\\approx 1.2021$; the first term alone over-estimates, but convergence is rapid."
+          "q": "Compute $b_1=\\binom10^2\\binom10^2+\\binom11^2\\binom21^2$.",
+          "answer": 5,
+          "tol": 0.001,
+          "explain": "$1+1\\cdot4=5$."
         },
         {
-          "type": "numeric",
-          "q": "The value $\\zeta(3)\\approx 1.2021$ is known as Apéry's constant. Enter this value to four decimal places.",
-          "answer": 1.2021,
-          "tol": 0.0005,
-          "explain": "$\\zeta(3)=1+1/8+1/27+1/64+\\cdots\\approx 1.20206$. No closed form in terms of $\\pi$ is known."
+          "type": "mcq",
+          "q": "What did Zudilin prove about $\\zeta(5),\\zeta(7),\\zeta(9),\\zeta(11)$?",
+          "choices": [
+            "At least one of them is irrational",
+            "$\\zeta(5)$ is irrational",
+            "All of them are irrational",
+            "Exactly one of them is irrational"
+          ],
+          "answer": 0,
+          "explain": "The proof does not tell us which one."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "Apéry's irrationality proof for $\\zeta(3)$ constructs integer sequences $a_n,b_n$ such that $0<|b_n\\zeta(3)-a_n|\\to 0$ faster than $1/b_n$. Which property of the convergents rules out $\\zeta(3)$ being rational?",
+          "q": "Why do the sums of the first $n$ terms not prove that $\\zeta(3)$ is irrational?",
           "choices": [
-            "If $\\zeta(3)=p/q$ then $|b_n\\zeta(3)-a_n|=|b_n p/q-a_n|\\ge 1/q$ for all large $n$, contradicting the rate of approach to $0$",
-            "The sequence $a_n/b_n$ converges to an irrational limit by the ratio test",
-            "Rational numbers have eventually periodic continued fractions, but Apéry's sequence is not periodic",
-            "The denominators $b_n$ grow too slowly to approximate any rational number"
+            "Their common denominators grow faster than the sums approach $\\zeta(3)$",
+            "They do not approach $\\zeta(3)$",
+            "They are not fractions",
+            "They are larger than $\\zeta(3)$"
           ],
           "answer": 0,
-          "hint": "Rapid decay faster than any rational approximation forces irrationality.",
-          "explain": "If $\\zeta(3)=p/q$, then $b_n\\zeta(3)-a_n=(b_n p-a_n q)/q$ is a nonzero integer multiple of $1/q$ for all but finitely many $n$ (since $b_n p-a_n q\\in\\mathbb{Z}$ and eventually nonzero). But Apéry showed $|b_n\\zeta(3)-a_n|\\to 0$ faster than $q^{-1}$, a contradiction."
+          "explain": "The error is about $\\frac1{2n^2}$, but $d_n^3$ grows like $e^{3n}$.",
+          "hint": "Compare the error with the denominator."
         },
         {
           "type": "mcq",
-          "q": "Which step correctly orders the logical chain of Apéry's proof?",
+          "q": "Suppose that $d_n^3$ grew by a factor of $40$ in each step. What would happen to Apéry's proof?",
           "choices": [
-            "Define $a_n,b_n$ → verify integer recurrence → show $b_n\\zeta(3)-a_n\\to 0$ faster than $b_n^{-1}$ → conclude irrationality by Dirichlet-type argument",
-            "Assume rationality → use continued fractions → derive a contradiction from the Euler product",
-            "Compute $\\zeta(3)$ numerically → show it has infinite decimal expansion → conclude irrationality",
-            "Show $\\zeta(3)$ is transcendental → deduce irrationality as a special case"
+            "Nothing",
+            "It would prove more",
+            "It would fail, because the distance would grow by a factor of about $\\frac{40}{34}$",
+            "The numbers $b_n$ would not be whole"
           ],
-          "answer": 0,
-          "hint": "Construct sequences first, bound them, then conclude irrationality.",
-          "explain": "Apéry's route: (1) explicit integer sequences satisfying a three-term recurrence, (2) verification that $b_n\\in\\mathbb{Z}$ (using properties of LCMs), (3) asymptotic bound showing the approximation is too good, (4) contradiction with rationality. Transcendence of $\\zeta(3)$ remains unknown."
-        },
-        {
-          "type": "numeric",
-          "q": "The accelerated series $\\zeta(3)=5/2\\sum_{n=1}^\\infty(-1)^{n+1}/(n^3\\binom{2n}{n})$ has second term ($n=2$): $5/2\\cdot(-1)^3/(8\\binom{4}{2})=5/2\\cdot(-1)/(8\\cdot 6)$. What is this term to six decimal places?",
-          "answer": -0.052083,
-          "tol": 0.000005,
-          "hint": "The term is $-5 / (2 \\cdot 8 \\cdot 6) = -5/96$.",
-          "explain": "$5/2\\cdot(-1)/48=-5/96\\approx -0.052083$. Adding to the first term $1.25$ gives $\\approx 1.197917$, already close to $\\zeta(3)\\approx 1.202057$."
+          "answer": 2,
+          "explain": "The proof works because $e^3\\approx20$ is smaller than $34$.",
+          "hint": "The number $b_n\\zeta(3)-a_n$ gets smaller by a factor of about $34$."
         }
       ]
     },
@@ -213,70 +188,52 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Using the formula $\\zeta(-n)=-B_{n+1}/(n+1)$ and $B_2=1/6$, what is $\\zeta(-1)$?",
+          "q": "What does $\\zeta(-1)=-\\frac1{12}$ mean?",
           "choices": [
-            "$1/12$",
-            "$-1/12$",
-            "$0$",
-            "$-1/6$"
+            "The sums $1+2+\\dots+n$ approach $-\\frac1{12}$",
+            "It is only a joke",
+            "The analytic continuation of $\\zeta$ has this value at $-1$",
+            "The sum $1+2+3+\\dots$ converges very slowly"
           ],
-          "answer": 1,
-          "explain": "$\\zeta(-1)=-B_2/2=-1/12$. This is the analytic continuation value behind the regularisation $1+2+3+\\cdots \\mapsto -1/12$."
-        },
-        {
-          "type": "numeric",
-          "q": "Since $B_3=0$, what is $\\zeta(-2)$ using $\\zeta(-n)=-B_{n+1}/(n+1)$?",
-          "answer": 0,
-          "tol": 1e-9,
-          "explain": "$\\zeta(-2)=-B_3/3=0$. Similarly all $\\zeta(-2k)=0$ for $k\\ge 1$ are the trivial zeros of $\\zeta$."
+          "answer": 2,
+          "explain": "The ordinary sum diverges at $s=-1$."
         },
         {
           "type": "mcq",
-          "q": "Where are the trivial zeros of the Riemann zeta function?",
+          "q": "Where does the alternating sum $1-2^{-s}+3^{-s}-\\dots$ converge, for real $s$?",
           "choices": [
-            "At $s=0,-1,-2,-3,\\ldots$",
-            "At $s=-2,-4,-6,\\ldots$ (negative even integers)",
-            "At $s=-1,-3,-5,\\ldots$ (negative odd integers)",
-            "At $s=1/2+it$ for real $t$"
+            "For $s\\gt0$",
+            "Only for $s\\gt1$",
+            "For all $s$",
+            "Only for $s\\lt0$"
           ],
-          "answer": 1,
-          "explain": "Trivial zeros occur at $s=-2,-4,-6,\\ldots$ because $B_{2k+1}=0$ for $k\\ge 1$, making $\\zeta(-2k)=0$. The zeros at $s=1/2+it$ are the non-trivial zeros, whose distribution is the subject of the Riemann Hypothesis."
+          "answer": 0,
+          "explain": "The terms then go to $0$, and they get smaller in each step."
+        },
+        {
+          "type": "numeric",
+          "q": "What is $\\zeta(-4)$?",
+          "answer": 0,
+          "tol": 0.0001,
+          "explain": "$B_5=0$, so this is a trivial zero."
         }
       ],
       "hard": [
         {
-          "type": "mcq",
-          "q": "Which of the following is the correct logical chain connecting analytic continuation to the value $\\zeta(-1)=-1/12$?",
-          "choices": [
-            "The Dirichlet series $\\sum n^{-s}$ converges at $s=-1$ and equals $-1/12$",
-            "Define $\\zeta(s)$ by analytic continuation from $\\mathrm{Re}(s)>1$; the continuation is unique by the identity theorem; evaluate the resulting function at $s=-1$ to get $-B_2/2=-1/12$",
-            "Sum the divergent series $1+2+3+\\cdots$ by Cesàro summation to get $-1/12$",
-            "Apply the Euler–Maclaurin formula directly at $s=-1$ without continuation"
-          ],
-          "answer": 1,
-          "hint": "Use the functional equation to relate $\\zeta(-1)$ to $\\zeta(2)$ via the gamma factor.",
-          "explain": "The Dirichlet series diverges for $\\mathrm{Re}(s)\\le 1$. The correct path is: (1) prove $\\zeta(s)$ extends to a meromorphic function on $\\mathbb{C}$; (2) the extension is unique by the identity theorem for analytic functions; (3) the extended function satisfies $\\zeta(-n)=-B_{n+1}/(n+1)$, giving $\\zeta(-1)=-1/12$."
+          "type": "numeric",
+          "q": "$B_4=-\\frac1{30}$. What is $\\frac1{\\zeta(-3)}$?",
+          "answer": 120,
+          "tol": 0.001,
+          "explain": "$\\zeta(-3)=-\\frac{B_4}4=\\frac1{120}$.",
+          "hint": "Put $n=3$ into the formula."
         },
         {
           "type": "numeric",
-          "q": "Using $\\zeta(-n)=-B_{n+1}/(n+1)$ and $B_4=-1/30$, compute $\\zeta(-3)$ as a fraction. What is its decimal value to six places?",
-          "answer": 0.008333,
-          "tol": 0.000005,
-          "hint": "Compute $-(-1/30)/4 = 1/120$.",
-          "explain": "$\\zeta(-3)=-B_4/4=-(-1/30)/4=1/120\\approx 0.008333$. Note: this is positive, consistent with the formula since $B_4<0$."
-        },
-        {
-          "type": "mcq",
-          "q": "Which is a counterexample showing that $\\zeta(-2k)=0$ for $k\\ge 1$ does NOT mean $\\zeta(s)$ vanishes identically near $s=-2$?",
-          "choices": [
-            "The Laurent expansion of $\\zeta(s)$ near $s=-2$ shows a simple pole",
-            "$\\zeta(-2)=0$ but $\\zeta'(-2)\\ne 0$, so the zero is simple and $\\zeta$ is nonzero in a punctured neighbourhood of $s=-2$",
-            "$\\zeta(s)=0$ for all $s$ near $-2$ by continuity",
-            "$\\zeta(-2)=0$ implies $\\zeta(-2-\\epsilon)=0$ for all small $\\epsilon>0$"
-          ],
-          "answer": 1,
-          "hint": "Trivial zeros are isolated; the function is not identically zero near them.",
-          "explain": "Each trivial zero $s=-2k$ is a simple zero: $\\zeta'(-2k)\\ne 0$, as seen from the functional equation. In a punctured neighbourhood $\\zeta(s)\\ne 0$; the zero is isolated, not an extended vanishing."
+          "q": "Use the sum of differences for $s=0$: all $a_n=1$. What is $\\zeta(0)$?",
+          "answer": -0.5,
+          "tol": 0.0001,
+          "explain": "The sum of differences is $\\frac12$, and we divide by $1-2=-1$.",
+          "hint": "All differences are $0$. What is $1-2^{1-0}$?"
         }
       ]
     },
@@ -285,70 +242,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The completed zeta function is $\\xi(s)=\\pi^{-s/2}\\Gamma(s/2)\\zeta(s)$. The functional equation states:",
+          "q": "Which two values does the theorem connect?",
           "choices": [
-            "$\\xi(s)=\\xi(s+1)$",
-            "$\\xi(s)=\\xi(1-s)$",
-            "$\\xi(s)=\\overline{\\xi(s)}$",
-            "$\\xi(s)=\\xi(-s)$"
+            "$\\zeta(s)$ and $\\zeta(-s)$",
+            "$\\zeta(s)$ and $\\zeta(2s)$",
+            "$\\zeta(s)$ and $\\zeta(\\frac1s)$",
+            "$\\zeta(s)$ and $\\zeta(1-s)$"
           ],
-          "answer": 1,
-          "explain": "Riemann showed $\\xi(s)=\\xi(1-s)$. This maps $s\\leftrightarrow 1-s$, reflecting the critical strip about $\\mathrm{Re}(s)=1/2$, and forces zeros to be symmetric about that line."
-        },
-        {
-          "type": "mcq",
-          "q": "Which statement is an immediate consequence of the functional equation $\\xi(s)=\\xi(1-s)$?",
-          "choices": [
-            "All non-trivial zeros lie on $\\mathrm{Re}(s)=1/2$",
-            "Non-trivial zeros come in pairs $\\{\\rho,\\,1-\\rho\\}$",
-            "$\\zeta(s)$ has no zeros in $\\mathrm{Re}(s)>1$",
-            "$\\zeta(s)$ extends to an entire function"
-          ],
-          "answer": 1,
-          "explain": "The symmetry $s\\mapsto 1-s$ directly implies that if $\\rho$ is a zero, so is $1-\\rho$. The Riemann Hypothesis (zeros on $\\mathrm{Re}(s)=1/2$) is a much stronger claim and does not follow from the symmetry. The absence of zeros in $\\mathrm{Re}(s)>1$ follows from the Euler product, not the functional equation."
+          "answer": 3,
+          "explain": "The mirror changes $s$ into $1-s$."
         },
         {
           "type": "numeric",
-          "q": "Using $\\zeta(1-s)=2(2\\pi)^{-s}\\cos(\\pi s/2)\\Gamma(s)\\zeta(s)$ at $s=2$: $\\cos(\\pi)=-1$ and $\\Gamma(2)=1$. Combined with $\\zeta(2)=\\pi^2/6$, what is $\\zeta(-1)$?",
-          "answer": -0.08333,
-          "tol": 0.0005,
-          "explain": "$\\zeta(-1)=2(2\\pi)^{-2}\\cos(\\pi)\\cdot 1\\cdot\\pi^2/6 = 2\\cdot(-1)/(4\\pi^2)\\cdot\\pi^2/6 = -2/24 = -1/12\\approx -0.0833$."
+          "q": "Which argument is the mirror image of $s=4$?",
+          "answer": -3,
+          "tol": 0.001,
+          "explain": "$1-4=-3$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which rule makes the proof work?",
+          "choices": [
+            "$\\theta(t+1)=\\theta(t)$",
+            "$\\theta(\\frac1t)=\\sqrt t\\,\\theta(t)$",
+            "$\\Gamma(n)=(n-1)!$",
+            "$\\sin\\pi x=0$ for whole $x$"
+          ],
+          "answer": 1,
+          "explain": "It exchanges small and large $t$."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "The functional equation $\\xi(s)=\\xi(1-s)$ involves the completed function $\\xi(s)=\\pi^{-s/2}\\Gamma(s/2)\\zeta(s)$. Which step in deriving the functional equation uses the Poisson summation formula?",
+          "q": "Why is $\\zeta(-2)=0$?",
           "choices": [
-            "Showing $\\Gamma(s/2)$ has simple poles at $s=0,-2,-4,\\ldots$",
-            "Relating the theta function $\\theta(t)=\\sum_{n=-\\infty}^\\infty e^{-\\pi n^2 t}$ at $t$ and $1/t$ via $\\theta(1/t)=t^{1/2}\\theta(t)$",
-            "Verifying that $\\zeta(s)$ has a simple pole at $s=1$",
-            "Expressing $\\Gamma(s/2)$ as a Mellin transform of $e^{-t}$"
+            "Because $1+4+9+\\dots$ is $0$",
+            "Because $\\Gamma(\\frac s2)$ has a pole at $s=-2$, but $\\xi$ is finite there",
+            "Because $\\xi(-2)=0$",
+            "Because $-2$ is even and $\\zeta$ is an odd function"
           ],
           "answer": 1,
-          "hint": "Mellin transform of theta gives $\\xi$; splitting the integral at $1$ is crucial.",
-          "explain": "Riemann's proof writes $\\xi(s)$ as a Mellin transform of $\\theta(t)-1$, then splits the integral at $t=1$ and transforms the $[0,1]$ part using $\\theta(1/t)=t^{1/2}\\theta(t)$. This identity for $\\theta$ is exactly Poisson summation applied to the Gaussian."
+          "explain": "$\\xi(-2)=\\xi(3)$ is a positive number. So $\\zeta$ must cancel the pole.",
+          "hint": "Look at the factor in front of $\\zeta$."
         },
         {
           "type": "mcq",
-          "q": "The functional equation forces zeros to be symmetric about $\\mathrm{Re}(s)=1/2$. Combined with complex conjugate symmetry $\\zeta(\\bar{s})=\\overline{\\zeta(s)}$, if $\\rho=\\sigma+it$ is a non-trivial zero, which set of four zeros must all exist?",
+          "q": "$\\zeta$ has a zero at $s=\\frac12+it$. Where does the theorem give another one?",
           "choices": [
-            "$\\{\\rho,\\,\\bar{\\rho},\\,1-\\rho,\\,1-\\bar{\\rho}\\}$",
-            "$\\{\\rho,\\,-\\rho,\\,1/\\rho,\\,-1/\\rho\\}$",
-            "$\\{\\rho,\\,\\rho+1,\\,\\rho-1,\\,1-\\rho\\}$",
-            "$\\{\\rho,\\,i\\rho,\\,-\\rho,\\,-i\\rho\\}$"
+            "At $\\frac12+2it$",
+            "At $1+it$",
+            "At $-\\frac12+it$",
+            "At $\\frac12-it$"
           ],
-          "answer": 0,
-          "hint": "Zeros come in quadruples off the critical line and pairs on it.",
-          "explain": "The functional equation gives $1-\\rho$; complex conjugation (using $\\zeta(\\bar{s})=\\overline{\\zeta(s)}$) gives $\\bar{\\rho}$ and $\\overline{1-\\rho}=1-\\bar{\\rho}$. So zeros come in quadruples $\\{\\rho,\\bar\\rho,1-\\rho,1-\\bar\\rho\\}$, collapsing to pairs on the critical line when $\\sigma=1/2$."
-        },
-        {
-          "type": "numeric",
-          "q": "Using the reflection formula $\\zeta(1-s)=2(2\\pi)^{-s}\\cos(\\pi s/2)\\Gamma(s)\\zeta(s)$ at $s=4$ with $\\cos(2\\pi)=1$, $\\Gamma(4)=6$, and $\\zeta(4)=\\pi^4/90$, what is $\\zeta(-3)$ to six decimal places?",
-          "answer": 0.008333,
-          "tol": 0.000005,
-          "hint": "Apply the reflection formula carefully, reading off $\\zeta(-3)$.",
-          "explain": "$\\zeta(-3)=2(2\\pi)^{-4}\\cdot 1\\cdot 6\\cdot\\pi^4/90=2\\cdot 6\\pi^4/(90\\cdot 16\\pi^4)=12/1440=1/120\\approx 0.008333$."
+          "answer": 3,
+          "explain": "$1-(\\frac12+it)=\\frac12-it$.",
+          "hint": "Compute $1-s$."
         }
       ]
     },
@@ -357,40 +306,52 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Euler's identity $\\zeta(2,1)=\\zeta(3)$ says that $\\sum_{n>m\\ge 1} 1/(n^2 m)$ equals $\\sum_{n\\ge 1} 1/n^3$. Which feature of the algebra of multiple zeta values does this most directly illustrate?",
+          "q": "Which formula is right?",
           "choices": [
-            "An MZV of depth $2$ can equal an MZV of depth $1$ at the same weight, so depth is not a $\\mathbb{Q}$-linear invariant",
-            "Every MZV of weight $w$ equals $\\zeta(w)$",
-            "The shuffle product is commutative",
-            "Multiple zeta values are always rational"
+            "$\\zeta(2)\\,\\zeta(3)=\\zeta(2,3)+\\zeta(3,2)+\\zeta(5)$",
+            "$\\zeta(2)\\,\\zeta(3)=\\zeta(2,3)$",
+            "$\\zeta(2)\\,\\zeta(3)=\\zeta(6)$",
+            "$\\zeta(2)\\,\\zeta(3)=\\zeta(2,3)+\\zeta(3,2)$"
           ],
           "answer": 0,
-          "explain": "Both sides have weight $3$ but different depths ($2$ versus $1$). The identity shows that the weight-$3$ $\\mathbb{Q}$-span has dimension $1$ — at least three different-looking expressions ($\\zeta(3)$, $\\zeta(2,1)$, and any rational combination) collapse to the same line — which is exactly the kind of collapse that Zagier's dimension conjecture quantifies."
+          "explain": "These are the two triangles and the diagonal."
         },
         {
           "type": "numeric",
-          "q": "Zagier's conjecture predicts $d_n=d_{n-2}+d_{n-3}$ with $d_0=1$, $d_1=0$, $d_2=1$. Compute $d_8$.",
-          "answer": 4,
-          "tol": 0.5,
-          "explain": "Iterate: $d_3=d_1+d_0=1$, $d_4=d_2+d_1=1$, $d_5=d_3+d_2=2$, $d_6=d_4+d_3=2$, $d_7=d_5+d_4=3$, $d_8=d_6+d_5=4$. Compare with $2^{8-2}=64$: the conjecture predicts MZVs of weight $8$ collapse from $64$ formal generators to a $4$-dimensional $\\mathbb{Q}$-span."
+          "q": "Which weight has $\\zeta(3,1,2)$?",
+          "answer": 6,
+          "tol": 0.001,
+          "explain": "$3+1+2$."
         },
         {
-          "type": "matching",
-          "q": "Match each ingredient of MZV theory to its precise role.",
-          "left": [
-            "Stuffle product",
-            "Shuffle product",
-            "Double-shuffle relation",
-            "Brown's theorem"
+          "type": "mcq",
+          "q": "Which single value is equal to $\\zeta(2,1)$?",
+          "choices": [
+            "$2\\,\\zeta(3)$",
+            "$\\zeta(2)$",
+            "$\\zeta(3)$",
+            "$\\zeta(5)$"
           ],
-          "right": [
-            "Comes from multiplying nested sums and allowing index collisions",
-            "Comes from multiplying iterated Chen integrals over $\\{0,1\\}$-words",
-            "The difference of stuffle and shuffle expansions of $\\zeta(a)\\zeta(b)$ — a non-trivial linear identity",
-            "The MZVs $\\zeta(s_1,\\ldots,s_k)$ with $s_i\\in\\{2,3\\}$ span the $\\mathbb{Q}$-algebra of MZVs"
-          ],
-          "answer": [0, 1, 2, 3],
-          "explain": "Stuffle is the series-side product (nested sums + collisions), shuffle is the integral-side product (Chen integrals + letter shuffles). Their disagreement when computing $\\zeta(a)\\zeta(b)$ is exactly the double-shuffle relation, the engine generating MZV identities. Brown (2012) proved the spanning half of Hoffman's conjecture; linear independence is the still-open transcendence question."
+          "answer": 2,
+          "explain": "Both have the weight $3$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "$\\zeta(2,2)=\\frac{\\pi^4}q$. What is $q$?",
+          "answer": 120,
+          "tol": 0.001,
+          "explain": "$\\frac12\\bigl(\\frac{\\pi^4}{36}-\\frac{\\pi^4}{90}\\bigr)=\\frac{\\pi^4}{120}$. This is the coefficient of $x^4$ in section 2.",
+          "hint": "$\\zeta(2)^2=2\\,\\zeta(2,2)+\\zeta(4)$."
+        },
+        {
+          "type": "numeric",
+          "q": "How many values with only the exponents $2$ and $3$ have the weight $8$?",
+          "answer": 4,
+          "tol": 0.001,
+          "explain": "$(2,2,2,2)$ and the three orders of $2,3,3$. This is $d_8=4$.",
+          "hint": "Write $8$ as a sum of twos and threes, in every order."
         }
       ]
     },
@@ -399,34 +360,67 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Smyth's identity $m(1+x+y) = L'(\\chi_{-3},-1)$ identifies the Mahler measure of $1+x+y$ with the derivative of an $L$-function at $s=-1$. Why does the right-hand side require analytic continuation?",
+          "q": "What is the Mahler measure of a polynomial?",
           "choices": [
-            "Because the integral $m(1+x+y)$ is divergent",
-            "Because the Dirichlet series $\\sum_{n\\ge 1}\\chi_{-3}(n)/n^s$ defining $L(\\chi_{-3},s)$ converges only for $\\mathrm{Re}(s)>0$, so $L(\\chi_{-3},-1)$ and its derivative are not given by the series",
-            "Because the polynomial $1+x+y$ is irreducible",
-            "Because $\\chi_{-3}$ is not multiplicative"
+            "Its largest coefficient",
+            "The number of its zeros",
+            "The mean of $\\log|P|$ if each variable runs through the circle of radius $1$",
+            "Its value at $1$"
           ],
-          "answer": 1,
-          "explain": "Dirichlet $L$-series for non-principal characters converge for $\\mathrm{Re}(s)>0$; at $s=-1$ the defining series diverges and only the analytic continuation $L(\\chi_{-3},s)$ extending to $\\mathbb{C}$ gives a meaningful value. Smyth's identity is striking precisely because a tame Riemann integral on $T^2$ equals a quantity whose definition requires the full machinery of analytic continuation."
-        },
-        {
-          "type": "numeric",
-          "q": "Smyth showed $m(1+x+y+z) = (7/(2\\pi^2))\\,\\zeta(3)$. Using $\\zeta(3)\\approx 1.20206$ and $\\pi^2\\approx 9.8696$, compute $m(1+x+y+z)$ to four decimal places.",
-          "answer": 0.4263,
-          "tol": 0.0010,
-          "explain": "$7\\cdot 1.20206/(2\\cdot 9.8696) = 8.41442/19.7392 \\approx 0.4263$. This is the laptop-checkable value Smyth matched against direct numerical integration of $\\log|1+e^{2\\pi i\\alpha}+e^{2\\pi i\\beta}+e^{2\\pi i\\gamma}|$ over $[0,1]^3$."
+          "answer": 2,
+          "explain": "This is the definition."
         },
         {
           "type": "mcq",
-          "q": "Boyd's conjectures predict $m(P)\\stackrel{?}{=} r\\,L'(E,0)$ for many two-variable polynomials $P$, where $E$ is the elliptic curve $\\{P=0\\}$ and $r\\in\\mathbb{Q}^\\times$. Within which broader conjectural framework does Deninger place these identities?",
+          "q": "What is $m(x-3)$?",
           "choices": [
-            "The Riemann hypothesis for elliptic-curve $L$-functions",
-            "Beilinson's regulator conjectures, where $m(P)$ is a height pairing realising a regulator and hence (conjecturally) a special $L$-value up to $\\mathbb{Q}^\\times$",
-            "The Langlands functoriality conjecture",
-            "The Hodge conjecture for abelian varieties"
+            "$\\log3$",
+            "$3$",
+            "$\\log2$",
+            "$0$"
+          ],
+          "answer": 0,
+          "explain": "This is Jensen’s formula with $a=3$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which value appears in $m(1+x+y+z)$?",
+          "choices": [
+            "$\\zeta(5)$",
+            "$\\zeta(2)$",
+            "$\\zeta(-1)$",
+            "$\\zeta(3)$"
+          ],
+          "answer": 3,
+          "explain": "$m(1+x+y+z)=\\frac{7\\zeta(3)}{2\\pi^2}$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "What is $m(5+x+y)$?",
+          "choices": [
+            "$0$",
+            "$\\log5$",
+            "Smaller than $\\log5$",
+            "Larger than $\\log5$"
           ],
           "answer": 1,
-          "explain": "Deninger interprets $\\log|P|$ on the unit torus as a Deligne cohomology class; pairing with the torus cycle on $V=\\{P=0\\}$ realises Beilinson's regulator. Beilinson's conjecture then predicts the pairing equals $r\\cdot L'(V,0)$ for some $r\\in\\mathbb{Q}^\\times$, recovering Boyd's empirical pattern. This embeds Smyth/Boyd in the same speculative landscape as BSD and the rest of the regulator program."
+          "explain": "$|5+x|\\gt1$ on the whole circle. So we need no cut, and Jensen’s formula gives $\\log5$.",
+          "hint": "Is $|5+x|$ ever smaller than $1$?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why is the mean for $k=1$ larger than $\\log1=0$?",
+          "choices": [
+            "Because $|1+x|\\gt1$ on the whole circle",
+            "Because the negative part of $\\log|1+x|$ is replaced by $0$",
+            "Because the circle has the length $2\\pi$",
+            "Because $\\log$ is a convex function"
+          ],
+          "answer": 1,
+          "explain": "The mean of $\\log|1+x|$ itself is $0$. Without its negative part it is $0.3231$.",
+          "hint": "What is the mean of $\\log|1+x|$?"
         }
       ]
     }

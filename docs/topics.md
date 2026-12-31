@@ -183,7 +183,7 @@
 - [Hecke operators](https://gmadsen.github.io/Math-Visualization/hecke-operators.html) — Hecke algebra, eigenforms, coefficient multiplicativity
 - [Dirichlet series & Euler products](https://gmadsen.github.io/Math-Visualization/dirichlet-series-euler-products.html) — analytic continuation and Euler factorizations
 - [Analytic continuation](https://gmadsen.github.io/Math-Visualization/analytic-continuation.html) — power series and their disks, chains of disks, monodromy, reflection, natural boundaries, the zeta function beyond its series and its symmetry
-- [Zeta values](https://gmadsen.github.io/Math-Visualization/zeta-values.html) — $\zeta(2)=\pi^2/6$, Apéry's $\zeta(3)$, $\zeta(-2n)=0$ trivial zeros
+- [Zeta values](https://gmadsen.github.io/Math-Visualization/zeta-values.html) — the Basel problem, Bernoulli numbers, Apéry's theorem on $\zeta(3)$, values at negative numbers and three ways to define them, the functional equation, multiple zeta values, Mahler measure
 - [L-functions](https://gmadsen.github.io/Math-Visualization/L-functions.html) — functional equations and arithmetic avatars
 - [Automorphic forms (adelic)](https://gmadsen.github.io/Math-Visualization/automorphic-forms-adelic.html) — matrices at all places, strong approximation, modular forms on the adelic group, Satake parameters, newforms, $L$-functions, Eisenstein series, functoriality
 - [Moonshine](https://gmadsen.github.io/Math-Visualization/moonshine.html) — $j$-function coefficients and the monster, McKay–Thompson series

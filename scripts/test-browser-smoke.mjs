@@ -1679,6 +1679,15 @@ const PAGES = [
     quiz: 'aca-overview',
   },
   {
+    // Zeta values, on the teaching patterns.
+    page: 'zeta-values.html',
+    interact: [
+      { widget: 'w-zv-product', range: '#zv-n' },
+      { widget: 'w-zv-mirror', range: '#zv-m' },
+    ],
+    quiz: 'basel-problem',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
