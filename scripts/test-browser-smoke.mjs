@@ -1626,6 +1626,24 @@ const PAGES = [
     ],
     quiz: 'galois-rep-definition',
   },
+  {
+    // The shared drag engine (widgets/draggable-points-2d): the same point moved by mouse and by arrow keys.
+    page: 'kalman-filtering-and-state-estimation.html',
+    interact: [
+      { widget: 'w-kf-drag-obs', drag: '.drag-handle >> nth=3', by: [0, -40], capture: kfCurves, verify: kfBothMove },
+      { widget: 'w-kf-drag-obs', keys: '.drag-handle >> nth=3', press: Array(6).fill('ArrowDown'), capture: kfCurves, verify: kfBothMove },
+      { widget: 'w-kf-drag-obs', keys: '.drag-handle >> nth=0', press: ['ArrowUp'], verify: tabsThrough(8) },
+    ],
+  },
+  {
+    // Its points on a line: the two end nodes are pinned, so they are not tab stops, and Home stops at the bound.
+    page: 'numerical-analysis.html',
+    interact: [
+      { widget: 'w-runge-nodes', keys: '.drag-handle >> nth=0', press: ['ArrowRight', 'ArrowUp', 'Shift+ArrowLeft'], verify: handleAt({ x: 130.5, y: 200.6, says: 'x = -0.72' }) },
+      { widget: 'w-runge-nodes', keys: '.drag-handle >> nth=0', press: ['Home', 'ArrowLeft'], verify: handleAt({ x: 54, y: 200.6, says: 'x = -0.99' }) },
+      { widget: 'w-runge-nodes', keys: '.drag-handle >> nth=0', press: ['ArrowRight'], verify: tabsThrough(7) },
+    ],
+  },
 ];
 
 // Figure-state checks for the category-theory teaching patterns.
@@ -1644,6 +1662,43 @@ function catGoal(state, dashed) {
   };
 }
 // w-mvt: the figure module replaced its static form with the live board.
+// The Kalman figure's filter and smoother curves, and what the moved observation says of itself.
+async function kfCurves(w) {
+  const d = (color) => w.locator(`svg path[stroke="var(--${color})"]`).first().getAttribute('d');
+  return { filter: await d('yellow'), smoother: await d('violet'), says: await w.locator('.drag-handle').nth(3).getAttribute('aria-valuetext') };
+}
+async function kfBothMove(w, before) {
+  const now = await kfCurves(w);
+  for (const k of ['filter', 'smoother', 'says']) assert(now[k] !== before[k], `w-kf-drag-obs: moving an observation left the ${k} as it was`);
+}
+function handleAt({ x, y, says }) {
+  return async (w) => {
+    const h = w.locator('.drag-handle').first();
+    const [cx, cy, text] = [Number(await h.getAttribute('cx')), Number(await h.getAttribute('cy')), await h.getAttribute('aria-valuetext')];
+    assert(Math.abs(cx - x) < 0.01 && Math.abs(cy - y) < 0.01, `the point is at (${cx}, ${cy}), not (${x}, ${y})`);
+    assert(text === says, `the point says "${text}", not "${says}"`);
+  };
+}
+// From the first of n points, Tab visits each with a visible ring and a name of its own, then leaves the figure.
+function tabsThrough(n) {
+  return async (w) => {
+    const page = w.page(), names = new Set();
+    await page.keyboard.press('Shift+Tab');
+    for (let i = 0; i < n; i++) {
+      await page.keyboard.press('Tab');
+      const at = await page.evaluate(() => {
+        const e = document.activeElement, ring = e.nextElementSibling;
+        return { name: e.getAttribute('aria-label'), handle: e.matches('.drag-handle'), ring: !!ring && getComputedStyle(ring).stroke };
+      });
+      assert(at.handle, `Tab ${i + 1} of ${n} is not on a point`);
+      assert(at.ring && !/, 0\)$/.test(at.ring), `${at.name} shows no focus ring (${at.ring})`);
+      names.add(at.name);
+    }
+    assert(names.size === n, `${n} points share ${names.size} names`);
+    await page.keyboard.press('Tab');
+    assert(await w.locator('svg').first().evaluate((svg) => !svg.contains(document.activeElement)), 'Tab after the last point did not leave the figure');
+  };
+}
 async function mvtLive(page) {
   const state = await page.locator('#w-mvt').getAttribute('data-figure-state');
   assert(state === 'live', `w-mvt is "${state}", not live: the figure module did not start`);
@@ -2756,12 +2811,18 @@ async function barFocusCheck(page) {
     assert(w.bar <= w.page, `the top bar is ${w.bar}px wide in a ${w.page}px window`);
     assert(await more.isVisible() || await page.locator('.mv-reader-btn').isVisible(), `at ${width}px the bar shows neither "more" nor Display`);
   }
-  await page.setViewportSize({ width: 768, height: 800 });
+  // The page hears of a new size in the frame after it: act once that has run,
+  // or the late event closes the panel this opens.
+  const resized = async (/** @type {number} */ width) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.waitForFunction((w) => innerWidth === w, width);
+    await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+  };
+  await resized(768);
   await more.focus();
   await page.keyboard.press('Enter');
   await page.locator('#toc-more input[type=radio]:checked').first().focus();
-  await page.setViewportSize({ width: 1280, height: 800 });
-  await page.waitForTimeout(100);
+  await resized(1280);
   const grown = await page.evaluate(() => ({ open: document.querySelector('.toc-more-btn').getAttribute('aria-expanded'),
     on: document.activeElement.className }));
   assert(grown.open === 'false' && grown.on === 'mv-reader-btn', `growing the window left "more" expanded=${grown.open}, focus on "${grown.on}"`);
