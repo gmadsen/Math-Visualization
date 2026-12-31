@@ -1043,6 +1043,20 @@ const PAGES = [
     quiz: 'idele-class-groups',
   },
   {
+    // Infinity-categories, on the teaching patterns.
+    page: 'infinity-categories.html',
+    interact: [
+      { widget: 'w-ic-brackets', drag: '#w-ic-brackets-board [data-key="p"]', by: [0, -21] },
+      { widget: 'w-ic-arrows', click: '[data-key="e1"]' },
+      { widget: 'w-ic-tetra', click: '[data-key="t1"]' },
+      { widget: 'w-ic-between', range: '#ic-n' },
+      { widget: 'w-ic-cones', click: '[data-key="j1"]' },
+      { widget: 'w-ic-colours', click: '[data-key="k1"]' },
+      { widget: 'w-ic-extend', click: '[data-key="q1"]' },
+    ],
+    quiz: 'quasi-category',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
