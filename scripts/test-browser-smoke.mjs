@@ -749,6 +749,24 @@ const PAGES = [
     quiz: 'pg-actions',
   },
   {
+    // Geometry and topology. The figure module js/figures/germ-charts.mjs: levels, a Newton polygon, a ball in a landscape, light in a cup, monodromy.
+    page: 'singularity-theory.html',
+    interact: [
+      { widget: 'w-morse', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-morse', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true, 2) },
+      { widget: 'w-split', keys: '#w-split-e', press: Array(4).fill('ArrowRight') },
+      { widget: 'w-split', keys: '#w-split-t', press: Array(8).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-newton', keys: '#w-newton-m', press: Array(2).fill('ArrowLeft') },
+      { widget: 'w-newton', keys: '#w-newton-n', press: ['ArrowRight'] },
+      { widget: 'w-newton', keys: '[data-mark="pq"]', press: Array(3).fill('ArrowLeft'), verify: goalState('met') },
+      { widget: 'w-valley', keys: '#w-valley-b', press: Array(10).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-cup', keys: '[data-mark="P"]', press: Array(15).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-turn', keys: '#w-turn-s', press: Array(12).fill('ArrowRight'), verify: goalState('met') },
+    ],
+    outcomes: ['prediction w-morse#2 correct', 'goal w-split#1 met', 'goal w-newton#1 met', 'goal w-valley#1 met', 'goal w-cup#1 met', 'goal w-turn#1 met'],
+    quiz: 'sgt-germs',
+  },
+  {
     // Mathematical physics. The figure module js/figures/solid-charts.mjs: strain, the stress on a cut, buckling, a hole in a plate, a balloon.
     page: 'elasticity.html',
     interact: [
@@ -2097,6 +2115,7 @@ const PHONE_PAGES = [
   { page: 'complex-dynamics.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-pair', 'c'], ['w-newton', 'start']], 'w-pair') },
   { page: 'real-algebraic-geometry.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-cusp', 'pq'], ['w-bound', 'tm']], 'w-cusp') },
   { page: 'elasticity.html', phone: true, check: phoneWidthCheck },
+  { page: 'singularity-theory.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-newton', 'pq'], ['w-valley', 'ab'], ['w-cup', 'P']], 'w-split') },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'history.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.

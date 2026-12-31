@@ -193,6 +193,7 @@ const STEPS = [
   { name: 'julia-charts-unit', script: 'test-julia-charts.mjs', fix: false },
   { name: 'real-charts-unit', script: 'test-real-charts.mjs', fix: false },
   { name: 'solid-charts-unit', script: 'test-solid-charts.mjs', fix: false },
+  { name: 'germ-charts-unit', script: 'test-germ-charts.mjs', fix: false },
   { name: 'weigh-cells-unit', script: 'test-weigh-cells.mjs', fix: false },
   { name: 'group-cells-unit', script: 'test-group-cells.mjs', fix: false },
   { name: 'subjects-unit', script: 'test-subjects.mjs', fix: false },

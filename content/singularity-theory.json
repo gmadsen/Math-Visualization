@@ -1,0 +1,309 @@
+{
+  "topic": "singularity-theory",
+  "title": "Singularity theory",
+  "hero": "<section class=\"hero\">\n  <h1>Where functions stop being boring</h1>\n  <p class=\"sub\">Near most points a function is a straight slope in the right coordinates. At its critical points there is a hidden order: a number that counts, a list with the letters A, D and E, a ball that jumps, the bright curve in a cup of coffee, and a knot.</p>\n</section>",
+  "sections": [
+    {
+      "id": "germs",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"germs\">\n<h2>1. What does a function look like at a point?</h2>\n<p>At most points a function is boring. If the derivative of $f$ at a point is not $0$, then by the <a href=\"./real-analysis.html#inverse-function-theorem\">implicit function theorem</a> we can choose coordinates near the point in which $f$ is simply the first coordinate plus a constant. All interesting things happen at the <strong>critical points</strong>, where all partial derivatives are $0$. Singularity theory asks what a function can look like there.</p>\n<p>We only look at a small neighbourhood of the point, as small as we like. Two functions that agree near the point count as the same. Such a class is called a <strong>germ</strong>. We put the point at $0$ and let $f(0)=0$. And we do not care about the choice of coordinates.</p>\n<div class=\"note\"><strong>Definition.</strong> Two germs $f$ and $g$ are <strong>equivalent</strong> if $g=f\\circ\\varphi$, where $\\varphi$ is an invertible change of coordinates near $0$ with $\\varphi(0)=0$. For real smooth functions $\\varphi$ and its inverse are smooth, for complex functions they are holomorphic.</div>\n<p>The simplest critical points are those where the matrix of the second derivatives is invertible. They are called <strong>nondegenerate</strong>, or Morse points, and <a href=\"./morse-theory.html#morse-functions\">Morse theory</a> is built on them. There the answer is short.</p>\n<div class=\"note\"><strong>Morse lemma.</strong> Near a nondegenerate critical point there are coordinates in which $f=\\pm u_1^2\\pm u_2^2\\pm\\dots\\pm u_n^2$.</div>\n<p>So all terms of higher order can be removed by bending the coordinates. Here is the proof for two variables. The drawing shows three levels of a saddle in the coordinates that we have reached.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "proof-scrubber",
+          "params": {
+            "widgetId": "w-morse",
+            "title": "Bend the coordinates until only squares are left",
+            "hint": "step through; in steps 2 to 4, choose each move before it is shown",
+            "viewBox": "0 0 330 122",
+            "steps": [
+              {
+                "title": "What is given",
+                "body": "Let $f$ be smooth near $0$, with $f(0)=0$, both partial derivatives $0$ at $0$, and an invertible matrix of second derivatives there.",
+                "svgInner": "<path d=\"M35.5,135.4L39.5,129.7L43.4,124.3L47.2,119.2L51.0,114.3L54.6,109.7L58.2,105.3L61.7,101.1L65.2,97.1L68.5,93.3L71.8,89.7L75.0,86.2L78.1,83.0L81.1,79.8L84.0,76.8L86.9,74.0L89.7,71.2L92.4,68.5L95.0,65.9L97.5,63.4L100.0,61.0L102.4,58.6L104.7,56.3L106.9,53.9L109.0,51.6L111.1,49.3L113.0,47.0L114.9,44.7L116.7,42.3L118.4,39.9L120.1,37.4L121.7,34.8L123.1,32.2L124.5,29.5L125.9,26.7L127.1,23.7L128.3,20.7L129.3,17.5L130.3,14.1L131.2,10.6L132.1,6.9\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2.5\"/><path d=\"M35.5,38.8L39.5,38.0L43.4,37.4L47.2,37.1L51.0,37.0L54.6,37.2L58.2,37.6L61.7,38.3L65.2,39.1L68.5,40.2L71.8,41.4L75.0,42.8L78.1,44.3L81.1,46.0L84.0,47.9L86.9,49.8L89.7,51.9L92.4,54.0L95.0,56.3L97.5,58.6L100.0,61.0L102.4,63.4L104.7,65.9L106.9,68.4L109.0,70.9L111.1,73.5L113.0,76.0L114.9,78.5L116.7,80.9L118.4,83.3L120.1,85.7L121.7,88.0L123.1,90.2L124.5,92.3L125.9,94.3L127.1,96.2L128.3,98.0L129.3,99.6L130.3,101.0L131.2,102.3L132.1,103.5\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2.5\"/><path d=\"M42.4,125.0L45.3,120.6L48.2,116.4L51.0,112.5L53.7,108.6L56.4,105.0L58.9,101.4L61.4,98.0L63.7,94.8L65.9,91.7L68.0,88.7L70.0,85.8L71.8,83.0L73.5,80.3L75.0,77.8L76.3,75.3L77.4,72.9L78.3,70.6L78.9,68.3L79.3,66.2L79.4,64.1L79.3,62.1L78.9,60.1L78.3,58.3L77.4,56.5L76.3,54.8L75.0,53.1L73.5,51.6L71.8,50.2L70.0,48.8L68.0,47.6L65.9,46.5L63.7,45.5L61.4,44.7L58.9,44.0L56.4,43.4L53.7,42.9L51.0,42.7L48.2,42.5L45.3,42.6L42.4,42.8\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.8\"/><path d=\"M44.3,124.1L47.5,120.1L50.6,116.4L53.7,112.8L56.7,109.5L59.7,106.3L62.6,103.3L65.4,100.5L68.2,97.9L70.9,95.4L73.6,93.1L76.2,91.0L78.8,89.1L81.3,87.4L83.7,85.9L86.1,84.6L88.4,83.5L90.6,82.7L92.8,82.1L95.0,81.7L97.1,81.6L99.1,81.7L101.0,82.0L103.0,82.6L104.8,83.4L106.6,84.3L108.3,85.4L110.0,86.6L111.6,87.9L113.2,89.2L114.7,90.7L116.1,92.1L117.5,93.6L118.8,95.1L120.0,96.6L121.3,98.0L122.4,99.4L123.5,100.8L124.5,102.1L125.5,103.3L126.4,104.4\" fill=\"none\" stroke=\"var(--green)\" stroke-width=\"1.8\"/><path d=\"M134.2,97.5L133.5,96.3L132.8,95.0L132.0,93.6L131.3,92.1L130.4,90.6L129.6,88.9L128.7,87.2L127.9,85.4L127.0,83.6L126.1,81.7L125.3,79.8L124.4,77.8L123.7,75.9L122.9,73.9L122.3,71.8L121.7,69.8L121.2,67.8L120.9,65.7L120.6,63.7L120.6,61.6L120.6,59.6L120.9,57.5L121.2,55.4L121.7,53.4L122.3,51.3L122.9,49.2L123.7,47.1L124.4,45.0L125.3,42.9L126.1,40.7L127.0,38.4L127.9,36.2L128.7,33.8L129.6,31.4L130.4,29.0L131.3,26.4L132.0,23.8L132.8,21.1L133.5,18.3L134.2,15.4\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.8\"/><path d=\"M44.3,32.2L47.5,31.9L50.6,31.8L53.7,31.8L56.7,32.0L59.7,32.2L62.6,32.6L65.4,33.1L68.2,33.7L70.9,34.3L73.6,35.0L76.2,35.7L78.8,36.5L81.3,37.2L83.7,37.9L86.1,38.6L88.4,39.2L90.6,39.7L92.8,40.1L95.0,40.3L97.1,40.4L99.1,40.3L101.0,40.1L103.0,39.7L104.8,39.1L106.6,38.3L108.3,37.4L110.0,36.4L111.6,35.2L113.2,33.9L114.7,32.5L116.1,31.0L117.5,29.4L118.8,27.7L120.0,25.9L121.3,24.0L122.4,21.9L123.5,19.8L124.5,17.5L125.5,15.1L126.4,12.6\" fill=\"none\" stroke=\"var(--green)\" stroke-width=\"1.8\"/><text x=\"182\" y=\"54\" font-size=\"15\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">f(0) = 0</text><text x=\"182\" y=\"78\" font-size=\"13\" text-anchor=\"start\">both derivatives 0</text>"
+              },
+              {
+                "title": "Write it like a quadratic form",
+                "body": "Then $f=a\\,x^2+2b\\,xy+c\\,y^2$, where $a$, $b$, $c$ are smooth <em>functions</em> of $x$ and $y$. At $0$ they are half of the second derivatives, so $ac-b^2\\ne0$ there.",
+                "svgInner": "<path d=\"M35.5,135.4L39.5,129.7L43.4,124.3L47.2,119.2L51.0,114.3L54.6,109.7L58.2,105.3L61.7,101.1L65.2,97.1L68.5,93.3L71.8,89.7L75.0,86.2L78.1,83.0L81.1,79.8L84.0,76.8L86.9,74.0L89.7,71.2L92.4,68.5L95.0,65.9L97.5,63.4L100.0,61.0L102.4,58.6L104.7,56.3L106.9,53.9L109.0,51.6L111.1,49.3L113.0,47.0L114.9,44.7L116.7,42.3L118.4,39.9L120.1,37.4L121.7,34.8L123.1,32.2L124.5,29.5L125.9,26.7L127.1,23.7L128.3,20.7L129.3,17.5L130.3,14.1L131.2,10.6L132.1,6.9\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2.5\"/><path d=\"M35.5,38.8L39.5,38.0L43.4,37.4L47.2,37.1L51.0,37.0L54.6,37.2L58.2,37.6L61.7,38.3L65.2,39.1L68.5,40.2L71.8,41.4L75.0,42.8L78.1,44.3L81.1,46.0L84.0,47.9L86.9,49.8L89.7,51.9L92.4,54.0L95.0,56.3L97.5,58.6L100.0,61.0L102.4,63.4L104.7,65.9L106.9,68.4L109.0,70.9L111.1,73.5L113.0,76.0L114.9,78.5L116.7,80.9L118.4,83.3L120.1,85.7L121.7,88.0L123.1,90.2L124.5,92.3L125.9,94.3L127.1,96.2L128.3,98.0L129.3,99.6L130.3,101.0L131.2,102.3L132.1,103.5\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2.5\"/><path d=\"M42.4,125.0L45.3,120.6L48.2,116.4L51.0,112.5L53.7,108.6L56.4,105.0L58.9,101.4L61.4,98.0L63.7,94.8L65.9,91.7L68.0,88.7L70.0,85.8L71.8,83.0L73.5,80.3L75.0,77.8L76.3,75.3L77.4,72.9L78.3,70.6L78.9,68.3L79.3,66.2L79.4,64.1L79.3,62.1L78.9,60.1L78.3,58.3L77.4,56.5L76.3,54.8L75.0,53.1L73.5,51.6L71.8,50.2L70.0,48.8L68.0,47.6L65.9,46.5L63.7,45.5L61.4,44.7L58.9,44.0L56.4,43.4L53.7,42.9L51.0,42.7L48.2,42.5L45.3,42.6L42.4,42.8\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.8\"/><path d=\"M44.3,124.1L47.5,120.1L50.6,116.4L53.7,112.8L56.7,109.5L59.7,106.3L62.6,103.3L65.4,100.5L68.2,97.9L70.9,95.4L73.6,93.1L76.2,91.0L78.8,89.1L81.3,87.4L83.7,85.9L86.1,84.6L88.4,83.5L90.6,82.7L92.8,82.1L95.0,81.7L97.1,81.6L99.1,81.7L101.0,82.0L103.0,82.6L104.8,83.4L106.6,84.3L108.3,85.4L110.0,86.6L111.6,87.9L113.2,89.2L114.7,90.7L116.1,92.1L117.5,93.6L118.8,95.1L120.0,96.6L121.3,98.0L122.4,99.4L123.5,100.8L124.5,102.1L125.5,103.3L126.4,104.4\" fill=\"none\" stroke=\"var(--green)\" stroke-width=\"1.8\"/><path d=\"M134.2,97.5L133.5,96.3L132.8,95.0L132.0,93.6L131.3,92.1L130.4,90.6L129.6,88.9L128.7,87.2L127.9,85.4L127.0,83.6L126.1,81.7L125.3,79.8L124.4,77.8L123.7,75.9L122.9,73.9L122.3,71.8L121.7,69.8L121.2,67.8L120.9,65.7L120.6,63.7L120.6,61.6L120.6,59.6L120.9,57.5L121.2,55.4L121.7,53.4L122.3,51.3L122.9,49.2L123.7,47.1L124.4,45.0L125.3,42.9L126.1,40.7L127.0,38.4L127.9,36.2L128.7,33.8L129.6,31.4L130.4,29.0L131.3,26.4L132.0,23.8L132.8,21.1L133.5,18.3L134.2,15.4\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.8\"/><path d=\"M44.3,32.2L47.5,31.9L50.6,31.8L53.7,31.8L56.7,32.0L59.7,32.2L62.6,32.6L65.4,33.1L68.2,33.7L70.9,34.3L73.6,35.0L76.2,35.7L78.8,36.5L81.3,37.2L83.7,37.9L86.1,38.6L88.4,39.2L90.6,39.7L92.8,40.1L95.0,40.3L97.1,40.4L99.1,40.3L101.0,40.1L103.0,39.7L104.8,39.1L106.6,38.3L108.3,37.4L110.0,36.4L111.6,35.2L113.2,33.9L114.7,32.5L116.1,31.0L117.5,29.4L118.8,27.7L120.0,25.9L121.3,24.0L122.4,21.9L123.5,19.8L124.5,17.5L125.5,15.1L126.4,12.6\" fill=\"none\" stroke=\"var(--green)\" stroke-width=\"1.8\"/><text x=\"182\" y=\"54\" font-size=\"15\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">a x<tspan dy=\"-5\" font-size=\"10\">2</tspan><tspan dy=\"5\">&#8203;</tspan> + 2b xy + c y<tspan dy=\"-5\" font-size=\"10\">2</tspan><tspan dy=\"5\">&#8203;</tspan></text><text x=\"182\" y=\"78\" font-size=\"13\" text-anchor=\"start\">a, b, c are functions</text>",
+                "ask": {
+                  "prompt": "A function with $g(0)=0$ can be written as $g=x\\,g_1+y\\,g_2$ with smooth $g_1$, $g_2$. How does this help?",
+                  "options": [
+                    "It shows that $f$ is a polynomial.",
+                    "Use it for $f$, and then for the two factors.",
+                    "Use it for the matrix of second derivatives."
+                  ],
+                  "answer": 1,
+                  "why": "Integrate $\\tfrac d{dt}\\,g(tx,ty)$ from $0$ to $1$ to get $g_1$ and $g_2$. For $f$ both factors are $0$ at $0$ again, since they are the partial derivatives there."
+                }
+              },
+              {
+                "title": "Complete the square",
+                "body": "We may assume $a(0)\\ne0$. If not, a linear change of the coordinates helps. Then $f=a\\bigl(x+\\tfrac bay\\bigr)^2+\\bigl(c-\\tfrac{b^2}a\\bigr)y^2$ near $0$.",
+                "svgInner": "<path d=\"M43.6,122.4L46.8,118.3L50.0,114.4L53.1,110.6L56.2,107.0L59.2,103.4L62.2,100.0L65.2,96.7L68.1,93.5L71.0,90.4L73.8,87.4L76.6,84.5L79.4,81.6L82.1,78.9L84.8,76.2L87.4,73.5L90.0,70.9L92.6,68.4L95.1,65.9L97.6,63.4L100.0,61.0L102.4,58.6L104.7,56.2L107.1,53.8L109.3,51.5L111.6,49.1L113.8,46.8L115.9,44.4L118.0,42.0L120.1,39.6L122.1,37.1L124.1,34.6L126.1,32.1L128.0,29.6L129.8,26.9L131.7,24.3L133.4,21.5L135.2,18.7L136.9,15.8L138.6,12.8L140.2,9.8\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2.5\"/><path d=\"M43.6,25.8L46.8,26.5L50.0,27.5L53.1,28.5L56.2,29.7L59.2,31.0L62.2,32.4L65.2,33.9L68.1,35.6L71.0,37.3L73.8,39.1L76.6,41.0L79.4,43.0L82.1,45.1L84.8,47.2L87.4,49.4L90.0,51.6L92.6,53.9L95.1,56.2L97.6,58.6L100.0,61.0L102.4,63.4L104.7,65.9L107.1,68.3L109.3,70.8L111.6,73.3L113.8,75.7L115.9,78.2L118.0,80.6L120.1,83.0L122.1,85.4L124.1,87.8L126.1,90.1L128.0,92.3L129.8,94.6L131.7,96.7L133.4,98.8L135.2,100.8L136.9,102.8L138.6,104.6L140.2,106.4\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2.5\"/><path d=\"M48.2,113.5L50.6,110.3L53.0,107.2L55.3,104.2L57.5,101.2L59.7,98.4L61.8,95.6L63.8,92.9L65.8,90.2L67.7,87.6L69.5,85.1L71.2,82.6L72.7,80.2L74.2,77.9L75.5,75.5L76.6,73.3L77.6,71.0L78.4,68.9L79.0,66.7L79.3,64.6L79.4,62.5L79.3,60.5L79.0,58.5L78.4,56.5L77.6,54.6L76.6,52.7L75.5,50.9L74.2,49.1L72.7,47.4L71.2,45.7L69.5,44.0L67.7,42.5L65.8,40.9L63.8,39.5L61.8,38.1L59.7,36.8L57.5,35.5L55.3,34.4L53.0,33.3L50.6,32.3L48.2,31.4\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.8\"/><path d=\"M51.6,115.5L54.2,112.6L56.8,109.8L59.4,107.2L61.9,104.6L64.4,102.2L66.9,99.8L69.4,97.6L71.8,95.5L74.2,93.5L76.5,91.6L78.9,89.8L81.2,88.2L83.4,86.8L85.7,85.4L87.9,84.3L90.1,83.3L92.2,82.6L94.4,82.0L96.5,81.7L98.5,81.6L100.6,81.7L102.6,82.0L104.6,82.5L106.5,83.3L108.4,84.1L110.3,85.2L112.2,86.3L114.0,87.6L115.8,88.9L117.6,90.4L119.3,91.8L121.1,93.4L122.7,94.9L124.4,96.5L126.0,98.0L127.6,99.6L129.2,101.1L130.7,102.7L132.2,104.2L133.7,105.7\" fill=\"none\" stroke=\"var(--green)\" stroke-width=\"1.8\"/><path d=\"M140.1,99.8L138.8,98.2L137.5,96.5L136.3,94.8L135.0,93.0L133.7,91.2L132.5,89.3L131.2,87.4L130.0,85.5L128.8,83.6L127.6,81.6L126.5,79.6L125.4,77.6L124.4,75.6L123.4,73.6L122.6,71.6L121.9,69.5L121.3,67.5L120.9,65.4L120.7,63.4L120.6,61.3L120.7,59.3L120.9,57.2L121.3,55.1L121.9,53.1L122.6,51.0L123.4,49.0L124.4,46.9L125.4,44.8L126.5,42.7L127.6,40.6L128.8,38.4L130.0,36.3L131.2,34.1L132.5,31.8L133.7,29.6L135.0,27.3L136.3,25.0L137.5,22.6L138.8,20.1L140.1,17.7\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.8\"/><path d=\"M51.6,23.6L54.2,24.4L56.8,25.3L59.4,26.2L61.9,27.1L64.4,28.1L66.9,29.1L69.4,30.2L71.8,31.3L74.2,32.4L76.5,33.5L78.9,34.5L81.2,35.6L83.4,36.6L85.7,37.5L87.9,38.3L90.1,39.0L92.2,39.6L94.4,40.1L96.5,40.3L98.5,40.4L100.6,40.3L102.6,40.1L104.6,39.6L106.5,39.0L108.4,38.2L110.3,37.2L112.2,36.1L114.0,34.9L115.8,33.6L117.6,32.2L119.3,30.7L121.1,29.2L122.7,27.5L124.4,25.8L126.0,24.0L127.6,22.1L129.2,20.1L130.7,18.1L132.2,16.0L133.7,13.8\" fill=\"none\" stroke=\"var(--green)\" stroke-width=\"1.8\"/><text x=\"182\" y=\"54\" font-size=\"15\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">a (x + by/a)<tspan dy=\"-5\" font-size=\"10\">2</tspan><tspan dy=\"5\">&#8203;</tspan> + …</text><text x=\"182\" y=\"78\" font-size=\"13\" text-anchor=\"start\">no mixed term</text>",
+                "ask": {
+                  "prompt": "How do we get rid of the mixed term?",
+                  "options": [
+                    "as for numbers, although $a,b,c$ are functions",
+                    "by a rotation with a constant angle",
+                    "by leaving out the terms of order $3$"
+                  ],
+                  "answer": 0,
+                  "why": "Completing the square only needs that we can divide by $a$, and $a\\ne0$ near $0$."
+                }
+              },
+              {
+                "title": "Use them as coordinates",
+                "body": "Let $u=\\sqrt{|a|}\\,\\bigl(x+\\tfrac bay\\bigr)$ and $v=\\sqrt{\\bigl|c-\\tfrac{b^2}a\\bigr|}\\;y$. Then $f=\\pm u^2\\pm v^2$. The derivative of $(x,y)\\mapsto(u,v)$ at $0$ is invertible, so by the inverse function theorem $u$ and $v$ are coordinates near $0$.",
+                "svgInner": "<path d=\"M51.7,109.3L54.1,106.9L56.5,104.5L58.9,102.1L61.4,99.6L63.8,97.2L66.2,94.8L68.6,92.4L71.0,90.0L73.4,87.6L75.8,85.2L78.3,82.7L80.7,80.3L83.1,77.9L85.5,75.5L87.9,73.1L90.3,70.7L92.8,68.2L95.2,65.8L97.6,63.4L100.0,61.0L102.4,58.6L104.8,56.2L107.2,53.8L109.7,51.3L112.1,48.9L114.5,46.5L116.9,44.1L119.3,41.7L121.7,39.3L124.1,36.9L126.6,34.4L129.0,32.0L131.4,29.6L133.8,27.2L136.2,24.8L138.6,22.4L141.1,19.9L143.5,17.5L145.9,15.1L148.3,12.7\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2.5\"/><path d=\"M51.7,12.7L54.1,15.1L56.5,17.5L58.9,19.9L61.4,22.4L63.8,24.8L66.2,27.2L68.6,29.6L71.0,32.0L73.4,34.4L75.8,36.8L78.3,39.3L80.7,41.7L83.1,44.1L85.5,46.5L87.9,48.9L90.3,51.3L92.8,53.8L95.2,56.2L97.6,58.6L100.0,61.0L102.4,63.4L104.8,65.8L107.2,68.2L109.7,70.7L112.1,73.1L114.5,75.5L116.9,77.9L119.3,80.3L121.7,82.7L124.1,85.1L126.6,87.6L129.0,90.0L131.4,92.4L133.8,94.8L136.2,97.2L138.6,99.6L141.1,102.1L143.5,104.5L145.9,106.9L148.3,109.3\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2.5\"/><path d=\"M54.1,102.1L55.9,100.0L57.7,97.9L59.5,95.9L61.2,93.8L63.0,91.8L64.7,89.7L66.3,87.7L67.9,85.6L69.5,83.6L70.9,81.5L72.4,79.5L73.7,77.4L74.9,75.4L76.0,73.3L77.0,71.3L77.9,69.2L78.5,67.2L79.0,65.1L79.3,63.1L79.4,61.0L79.3,58.9L79.0,56.9L78.5,54.8L77.9,52.8L77.0,50.7L76.0,48.7L74.9,46.6L73.7,44.6L72.4,42.5L70.9,40.5L69.5,38.4L67.9,36.4L66.3,34.3L64.7,32.3L63.0,30.2L61.2,28.2L59.5,26.1L57.7,24.1L55.9,22.0L54.1,19.9\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.8\"/><path d=\"M58.9,106.9L61.0,105.1L63.1,103.3L65.1,101.5L67.2,99.8L69.2,98.0L71.3,96.3L73.3,94.7L75.4,93.1L77.4,91.5L79.5,90.1L81.5,88.6L83.6,87.3L85.6,86.1L87.7,85.0L89.7,84.0L91.8,83.1L93.8,82.5L95.9,82.0L97.9,81.7L100.0,81.6L102.1,81.7L104.1,82.0L106.2,82.5L108.2,83.1L110.3,84.0L112.3,85.0L114.4,86.1L116.4,87.3L118.5,88.6L120.5,90.1L122.6,91.5L124.6,93.1L126.7,94.7L128.7,96.3L130.8,98.0L132.8,99.8L134.9,101.5L136.9,103.3L139.0,105.1L141.1,106.9\" fill=\"none\" stroke=\"var(--green)\" stroke-width=\"1.8\"/><path d=\"M145.9,102.1L144.1,100.0L142.3,97.9L140.5,95.9L138.8,93.8L137.0,91.8L135.3,89.7L133.7,87.7L132.1,85.6L130.5,83.6L129.1,81.5L127.6,79.5L126.3,77.4L125.1,75.4L124.0,73.3L123.0,71.3L122.1,69.2L121.5,67.2L121.0,65.1L120.7,63.1L120.6,61.0L120.7,58.9L121.0,56.9L121.5,54.8L122.1,52.8L123.0,50.7L124.0,48.7L125.1,46.6L126.3,44.6L127.6,42.5L129.1,40.5L130.5,38.4L132.1,36.4L133.7,34.3L135.3,32.3L137.0,30.2L138.8,28.2L140.5,26.1L142.3,24.1L144.1,22.0L145.9,19.9\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.8\"/><path d=\"M58.9,15.1L61.0,16.9L63.1,18.7L65.1,20.5L67.2,22.2L69.2,24.0L71.3,25.7L73.3,27.3L75.4,28.9L77.4,30.5L79.5,31.9L81.5,33.4L83.6,34.7L85.6,35.9L87.7,37.0L89.7,38.0L91.8,38.9L93.8,39.5L95.9,40.0L97.9,40.3L100.0,40.4L102.1,40.3L104.1,40.0L106.2,39.5L108.2,38.9L110.3,38.0L112.3,37.0L114.4,35.9L116.4,34.7L118.5,33.4L120.5,31.9L122.6,30.5L124.6,28.9L126.7,27.3L128.7,25.7L130.8,24.0L132.8,22.2L134.9,20.5L136.9,18.7L139.0,16.9L141.1,15.1\" fill=\"none\" stroke=\"var(--green)\" stroke-width=\"1.8\"/><text x=\"182\" y=\"54\" font-size=\"15\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))\">± u<tspan dy=\"-5\" font-size=\"10\">2</tspan><tspan dy=\"5\">&#8203;</tspan> ± v<tspan dy=\"-5\" font-size=\"10\">2</tspan><tspan dy=\"5\">&#8203;</tspan></text><text x=\"182\" y=\"78\" font-size=\"13\" text-anchor=\"start\">only squares</text>",
+                "ask": {
+                  "prompt": "Why may we take the root of $\\bigl|c-\\tfrac{b^2}a\\bigr|$ and still have a smooth function?",
+                  "options": [
+                    "The root is smooth everywhere.",
+                    "The number is $1$ at the origin.",
+                    "$ac-b^2\\ne0$, so it stays away from $0$."
+                  ],
+                  "answer": 2,
+                  "why": "The root is smooth except at $0$. Here the condition on the second derivatives enters."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-morse"
+        },
+        {
+          "type": "raw",
+          "html": "<p>For complex functions the signs disappear, because $-v^2=(iv)^2$. So there is exactly one type of nondegenerate critical point in each dimension.</p>\n<p>If the matrix of second derivatives has the rank $n-c$, one can still split off $n-c$ squares. What remains is a function of only $c$ variables without terms of degree $2$. The number $c$ is called the <strong>corank</strong>. So for the harder questions few variables are often enough.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "sgt-germs",
+          "html": "<div class=\"quiz\" data-concept=\"sgt-germs\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "milnor",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"milnor\">\n<h2>2. How many critical points are hidden in one?</h2>\n<p>The function $x^3$ has one critical point, at $0$. Change it a little to $x^3-3\\varepsilon x$ and there are two, at $\\pm\\sqrt\\varepsilon$. They are real or complex, according to the sign of $\\varepsilon$. So two simple critical points were hidden in the one at $0$. We can count them without any perturbation.</p>\n<p>From here on $f$ is holomorphic near $0$ in $\\mathbb C^n$. Let $\\mathcal O$ be the ring of all convergent power series in $x_1,\\dots,x_n$, and let $J=(\\partial_1f,\\dots,\\partial_nf)$ be the ideal of all combinations of the partial derivatives.</p>\n<div class=\"note\"><strong>Definition.</strong> The <strong>Milnor number</strong> of $f$ is $\\mu=\\dim_{\\mathbb C}\\mathcal O/J$, the number of independent power series modulo the partial derivatives.</div>\n<p>It is finite exactly if $0$ is the only critical point near $0$. We say that $f$ has an <strong>isolated singularity</strong>.</p>\n<p><strong>Example.</strong> Let $f=x^3+y^4$. Then $J=(x^2,y^3)$. What is left are the combinations of $1,x,y,xy,y^2,xy^2$, so $\\mu=6$. In the same way $x^a+y^b$ has $\\mu=(a-1)(b-1)$. A nondegenerate point has $\\mu=1$. And $f=x^2y$ has no finite $\\mu$, since all points with $x=0$ are critical.</p>\n<div class=\"note\"><strong>Theorem.</strong> After a general small perturbation, exactly $\\mu$ critical points lie near $0$, and all of them are nondegenerate.</div>\n<p>The reason is a count of solutions. The gradient $\\nabla f$ is a map from $\\mathbb C^n$ to $\\mathbb C^n$, and $\\mu$ is the <a href=\"./bezout.html#mult\">multiplicity</a> of its zero at $0$. So for a general small vector $c$ the equation $\\nabla f=c$ has $\\mu$ different solutions near $0$. These are the critical points of $f-c_1x_1-\\dots-c_nx_n$.</p>\n<p>In the figure we take $f=y^2-x^3$ with $\\mu=2$ and perturb it to $f=y^2-x^3+3\\varepsilon x$. On the left is the <strong>level</strong> $f=t$, that is, the curve of all points at which $f$ has the value $t$. The critical points are green. On the right you see $f$ on the $x$ axis. The value of $f$ at a critical point is a <strong>critical value</strong>.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "germ-charts",
+          "params": {
+            "widgetId": "w-split",
+            "mode": "split",
+            "title": "The cusp falls apart",
+            "hint": "choose the perturbation and the level with the sliders; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>For $\\varepsilon\\lt0$ the two critical points are still there, but they are complex. This is why the theory likes complex numbers: over $\\mathbb C$ no critical point gets lost.</p>\n<p>A second number belongs to the <em>curve</em> $f=0$ and not to the function. The <strong>Tjurina number</strong> is $\\tau=\\dim\\mathcal O/(f,\\partial_1f,\\dots,\\partial_nf)$. Always $\\tau\\le\\mu$. If we can give the variables weights so that all terms of $f$ have the same weight, then $f$ is a combination of its derivatives, by Euler’s formula, and $\\tau=\\mu$. Kyoji Saito proved in 1971 that the converse holds as well: if $\\tau=\\mu$, such weights exist after a change of coordinates.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "sgt-milnor",
+          "html": "<div class=\"quiz\" data-concept=\"sgt-milnor\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "determinacy",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"determinacy\">\n<h2>3. Only finitely many terms matter</h2>\n<p>A power series has infinitely many coefficients. How many of them must we know?</p>\n<p>In one variable the answer is easy. If $f=x^k\\,h(x)$ with $h(0)\\ne0$, take the new coordinate $u=x\\,\\sqrt[k]{h(x)}$. Then $f=u^k$. So the first term decides everything. In several variables the lowest terms need not be enough. The germs $x^2y+y^4$ and $x^2y+y^5$ agree up to the order $3$, but their Milnor numbers are $5$ and $6$.</p>\n<div class=\"note\"><strong>Definition.</strong> A germ $f$ is <strong>$k$-determined</strong> if every germ with the same terms up to the degree $k$ is equivalent to $f$.</div>\n<div class=\"note\"><strong>Theorem</strong> (Tougeron, Mather, 1960s). A germ with an isolated singularity is $(\\mu+1)$-determined. So it is equivalent to a polynomial.</div>\n<p>The idea of the proof is worth knowing, because it is used everywhere in the theory. Join $f$ and $f+h$ by the path $f_s=f+s\\,h$, where $h$ contains only terms of high degree. We look for changes of coordinates $\\varphi_s$ with $f_s\\circ\\varphi_s=f$. Differentiate by $s$. If $\\varphi_s$ moves the points with the velocity $v=(v_1,\\dots,v_n)$, we need</p>\n$$h+\\sum_iv_i\\,\\partial_if_s=0.$$\n<p>So $h$ must be a combination of the partial derivatives. Can terms of high degree always be written in this way? Look at the power series that begin with the degree $k$ or higher, modulo $J$. For $k=0,1,2,\\dots$ they form smaller and smaller subspaces of $\\mathcal O/J$, and once two neighbours are equal, all that follow are $0$. Since the dimension is $\\mu$ at the start, it is $0$ after at most $\\mu$ steps. So each product of $\\mu$ coordinates lies in $J$, and terms of the degree $\\mu+2$ have coefficients $v_i$ that begin with the degree $2$. Then we solve a <a href=\"./ordinary-differential-equations.html#picard\">differential equation</a> and get $\\varphi_s$.</p>\n<p>The ideal $J$ has a simple meaning now. It contains the directions in which $f$ changes only by a change of coordinates. So $\\mathcal O/J$ contains the changes that are really new. We will use this in section 5.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "sgt-determinacy",
+          "html": "<div class=\"quiz\" data-concept=\"sgt-determinacy\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "simple",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"simple\">\n<h2>4. The list of simple singularities</h2>\n<p>Can we list all types? In general not. Take four lines through $0$ in the plane, the zeros of $x^4+y^4+a\\,x^2y^2$. A change of coordinates acts on the lines through its linear part, and a linear map keeps the <a href=\"./projective-plane.html#cross-ratio\">cross-ratio</a> of four lines. So different values of $a$ usually give different types, and there is a whole continuum of them.</p>\n<div class=\"note\"><strong>Definition.</strong> A singularity is <strong>simple</strong> if all small perturbations of it, near the origin, belong to only finitely many types.</div>\n<div class=\"note\"><strong>Theorem</strong> (Vladimir Arnold, 1972). The simple singularities in two complex variables are exactly the following. With more variables one adds squares, and nothing new appears.</div>\n<table class=\"plain\"><thead><tr><th>Name</th><th>Function</th><th>The curve $f=0$</th></tr></thead><tbody>\n<tr><td>$A_k$, $k\\ge1$</td><td>$x^{k+1}+y^2$</td><td>crossing, cusp, two branches that touch, …</td></tr>\n<tr><td>$D_k$, $k\\ge4$</td><td>$x^2y+y^{k-1}$</td><td>three lines for $k=4$</td></tr>\n<tr><td>$E_6$</td><td>$x^3+y^4$</td><td>one branch</td></tr>\n<tr><td>$E_7$</td><td>$x^3+xy^3$</td><td>a cusp and a line</td></tr>\n<tr><td>$E_8$</td><td>$x^3+y^5$</td><td>one branch</td></tr>\n</tbody></table>\n<p>The number in the name is $\\mu$. But why these letters? They come from the <a href=\"./lie-algebras.html#classification\">classification of Lie algebras</a>, and the same list appears for the finite groups of rotations and for the <a href=\"./resolution-of-singularities.html#surfaces\">resolution of surface singularities</a>. One reason: the critical points into which $f$ falls apart are connected like the dots of the Dynkin diagram with that name. We come back to this in section 8.</p>\n<p>There is a picture that lets us read off $\\mu$. Mark each term $x^py^q$ of $f$ as the point $(p,q)$. The <strong>Newton polygon</strong> is the broken line from the vertical to the horizontal axis that bounds the points from below. Let it end at $(0,b)$ and $(a,0)$, and let $S$ be the area under it. Kouchnirenko proved in 1976 that for general coefficients</p>\n$$\\mu=2S-a-b+1.$$\n<p>In the figure $f$ has the terms $x^a$ and $y^b$ and one additional term, the yellow point, all with general coefficients. The two blue points show $x^a$ and $y^b$. If the additional term lies on an axis below a blue point, the polygon ends there.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "germ-charts",
+          "params": {
+            "widgetId": "w-newton",
+            "mode": "newton",
+            "title": "Read the type from the powers",
+            "hint": "choose a and b with the sliders and drag the yellow point; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>The formula for $x^a+y^b$ is $2\\cdot\\tfrac{ab}2-a-b+1=(a-1)(b-1)$, as in section 2.</p>\n<p>After the simple singularities come those with one continuous parameter, a <strong>modulus</strong>. The first three families are the cubic cones $x^3+y^3+z^3+a\\,xyz$ with $\\mu=8$, the four lines above with $\\mu=9$, and $x^3+y^6+a\\,x^2y^2$ with $\\mu=10$. In each of them an <a href=\"./elliptic-curves.html\">elliptic curve</a> is hidden, and the parameter $a$ tells which one.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "sgt-ade",
+          "html": "<div class=\"quiz\" data-concept=\"sgt-ade\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "catastrophes",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"catastrophes\">\n<h2>5. Smooth causes, sudden effects</h2>\n<p>Many systems settle in a state in which some quantity is as small as possible, for example the energy. Suppose that this quantity depends on controls that we change slowly. Then the state usually changes slowly too. But at times it jumps. When?</p>\n<p>Take one state $x$ and the height</p>\n$$V(x)=\\tfrac14x^4+\\tfrac a2x^2+b\\,x$$\n<p>with the controls $a$ and $b$. A ball rests at the bottom of a valley. The critical points of $V$ are the solutions of $x^3+ax+b=0$. There are three real ones if $4a^3+27b^2\\lt0$, namely two valleys and a hill between them. If this number is positive, there is only one valley. On the border $4a^3+27b^2=0$ a valley and the hill meet, and $V$ has a degenerate critical point. On the left of the figure the border is blue.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "germ-charts",
+          "params": {
+            "widgetId": "w-valley",
+            "mode": "valley",
+            "title": "A ball that stays as long as it can",
+            "hint": "drag the yellow controls, or use the sliders; the ball stays in its valley as long as the valley exists; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>Move $b$ back and forth at a fixed negative $a$. The ball jumps at another place on the way back than on the way there. This is called <strong>hysteresis</strong>, and magnets do it. And there is a third effect: go around the tip of the border, through $a>0$, and you reach the other valley without any jump.</p>\n<p>How special is this example? We ask for a family that contains <em>all</em> possible small changes of $f$.</p>\n<div class=\"note\"><strong>Theorem</strong> (on unfoldings). Let $f$ have an isolated singularity, and let $g_1,\\dots,g_\\mu$ be a basis of $\\mathcal O/J$. Then every small deformation of $f$, with any number of parameters, comes from the family $f+s_1g_1+\\dots+s_\\mu g_\\mu$ by a change of the coordinates and a map between the parameters.</div>\n<p>Such a family with the least number of parameters is called the <strong>miniversal unfolding</strong>. For $f=x^4$ we have $J=(x^3)$, and the basis is $1,x,x^2$. Adding a constant does not move the ball. So $x^4+a\\,x^2+b\\,x$ is, up to factors, the whole truth about $x^4$, and with two controls nothing more complicated than our figure occurs, except by a coincidence that a small change destroys.</p>\n<p>René Thom drew the conclusion that made the theory famous. If a height depends on at most four controls and is not special, then its degenerate critical points belong to only seven types, however many state variables there are. He called them the <strong>elementary catastrophes</strong>: in Arnold’s list they are $A_2$, $A_3$, $A_4$, $A_5$, two real forms of $D_4$, and $D_5$. Thom’s book of 1972 led to applications from biology to the stock exchange. Many of them were criticized, and rightly: the theorem says which jumps are possible, but not that a given system has such a height at all.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "sgt-catastrophes",
+          "html": "<div class=\"quiz\" data-concept=\"sgt-catastrophes\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "caustics",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"caustics\">\n<h2>6. The bright curve in the cup</h2>\n<p>On a sunny morning there is a bright curve with a sharp tip in your cup of coffee. It is a <strong>caustic</strong>. The light comes in parallel rays and is reflected at the round wall. Where does the curve come from?</p>\n<p>By Fermat’s principle, light goes from the sun to a point $P$ over those points of the wall for which the length of the way is stationary, that is, has the derivative $0$. Let $w$ be the angle of the point of the wall, seen from the centre, and let $L(w)$ be the length of the way over it. So the rays through $P$ are the critical points of $L$, and the two coordinates of $P$ are the controls. We are back in section 5.</p>\n<p>In the figure the light comes from the left and hits the right half of the wall. The rays through $P$ are yellow. On the right is $L(w)$, with its critical points in green.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "germ-charts",
+          "params": {
+            "widgetId": "w-cup",
+            "mode": "cup",
+            "title": "Which rays meet here?",
+            "hint": "move the point P with the sliders, or drag it; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>On the bright curve two critical points of $L$ meet. There the derivative of $L$ stays close to $0$ in a larger range of angles than elsewhere, so more light arrives. Beyond the curve these two rays do not exist. At the tip, halfway between the centre and the wall, three critical points meet. For parallel light and a round wall the curve is one half of a <strong>nephroid</strong>. But in a cup that is slightly bent the picture is almost the same: a curve with a tip. By section 5, folds ($A_2$) and tips ($A_3$) are all that a generic picture with two controls can show.</p>\n<p>The same is true for maps. Look at a smooth surface from far away, for example at a torus made of glass. Its outline is the set of critical values of a map from the surface to the plane.</p>\n<div class=\"note\"><strong>Theorem</strong> (Hassler Whitney, 1955). For a general smooth map from the plane to the plane, each point has coordinates in which the map is one of these three: $(x,y)\\mapsto(x,y)$, the <strong>fold</strong> $(x,y)\\mapsto(x^2,y)$, or the <strong>cusp</strong> $(x,y)\\mapsto(x^3+xy,\\,y)$. A small change of the map does not destroy these forms.</div>\n<p>So the outline of a general smooth body consists of smooth curves that can cross and can have tips. For maps from a surface to space there is one more form, besides sheets that cross: the <strong>Whitney umbrella</strong> $(x,y)\\mapsto(x^2,\\,xy,\\,y)$. Its image satisfies $Y^2=XZ^2$.</p>\n<p>Are the good maps, those which a small change does not alter, always dense among all maps? John Mather answered this around 1970: it depends only on the two dimensions. From $n$ dimensions to $n$ dimensions it is true for $n\\le8$ and false from $n=9$ on.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "sgt-caustics",
+          "html": "<div class=\"quiz\" data-concept=\"sgt-caustics\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "fibre",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"fibre\">\n<h2>7. A knot around each singular point</h2>\n<p>Now let $f(x,y)$ be a polynomial in two <em>complex</em> variables with an isolated singularity at $0$. The curve $f=0$ is a surface in $\\mathbb C^2=\\mathbb R^4$. We cannot see it, but we can cut it with a small sphere of dimension $3$ around $0$. The cut is a curve in the sphere, that is, a <a href=\"./knot-polynomials.html#knots\">knot</a> or a link of several closed curves. It is called the <strong>link</strong> of the singularity, and it does not depend on the size of the sphere if this is small enough. The part of the curve inside of the ball looks like the cone over the link.</p>\n<p><strong>Example.</strong> For a smooth point the link is a circle without a knot. For $y^2=x^3$ it is the trefoil. To see this, put $x=re^{2i\\varphi}$ and $y=r^{3/2}e^{3i\\varphi}$. While $\\varphi$ makes one turn, $x$ turns twice and $y$ three times. In general $x^p=y^q$, for $p$ and $q$ without a common divisor, gives the torus knot of the type $(p,q)$.</p>\n<p>What about the levels nearby? Take a small ball $B$ around $0$ and a value $t\\ne0$ that is much smaller still. The set $F_t=\\{x\\in B:f(x)=t\\}$ is the <strong>Milnor fibre</strong>. It is smooth.</p>\n<div class=\"note\"><strong>Theorem</strong> (John Milnor, 1968). For an isolated singularity in $\\mathbb C^n$ with $n\\ge2$ the Milnor fibre has the homotopy type of $\\mu$ spheres of dimension $n-1$ that are joined at one point.</div>\n<p>So the algebraic number $\\mu$ from section 2 is a topological one. The spheres are called <strong>vanishing cycles</strong>, because they shrink to a point when the level becomes critical. In the figure of section 2 you saw one of the two for the cusp, the oval. The Milnor fibre of the cusp is a torus with a hole. Its edge is the trefoil.</p>\n<p>For a curve with one branch, the edge of the Milnor fibre is one circle, so the fibre is a surface of some genus $g$ with one hole, and $\\mu=2g$. For $x^p=y^q$ this gives $g=\\tfrac{(p-1)(q-1)}2$. Milnor conjectured that one cannot untie this knot with fewer than $g$ crossing changes. Kronheimer and Mrowka proved it in 1993, with methods from physics.</p>\n<p>In higher dimensions the links are full of surprises. Egbert Brieskorn found in 1966 that the links of</p>\n$$x_1^{6k-1}+x_2^3+x_3^2+x_4^2+x_5^2=0,\\qquad k=1,\\dots,28,$$\n<p>are all homeomorphic to the sphere $S^7$, but no two of them are diffeomorphic if the orientation is kept. They are exactly the $28$ smooth structures on this sphere, which Milnor and Kervaire had counted before.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "sgt-fibre",
+          "html": "<div class=\"quiz\" data-concept=\"sgt-fibre\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "monodromy",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"monodromy\">\n<h2>8. Once around the critical value</h2>\n<p>Let the value $t$ run once around $0$ on a small circle. The Milnor fibre $F_t$ changes with it, and at the end it is again the fibre with which we began. But its points need not come back to where they were. The resulting map of the fibre to itself, up to deformation, is called the <strong>monodromy</strong>.</p>\n<p>The simplest case has only one variable: $f=x^n$. The fibre consists of the $n$ solutions of $x^n=t$. In the figure $t$ runs around on the left. The rings on the right show where the solutions were at the start.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "germ-charts",
+          "params": {
+            "widgetId": "w-turn",
+            "mode": "turn",
+            "title": "The solutions change places",
+            "hint": "choose n and turn the level t with the sliders; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>So for $f=x^n$ the monodromy is a cyclic permutation of $n$ points. Here $\\mu=n-1$, and the vanishing cycles are differences of two neighbouring points. The singularity is $A_{n-1}$.</p>\n<p>For a nondegenerate critical point in more variables there is one vanishing cycle $\\delta$. The monodromy acts on the homology of the fibre by the formula of Picard and Lefschetz: a cycle $c$ goes to $c\\pm\\langle c,\\delta\\rangle\\,\\delta$, where $\\langle c,\\delta\\rangle$ counts how often the two meet, with signs. For curves this is a <strong>Dehn twist</strong>: cut the surface along $\\delta$, turn one side by a full turn, and glue it again.</p>\n<p>A more complicated singularity falls apart into $\\mu$ nondegenerate ones. Each of them gives a vanishing cycle and a twist, and the monodromy is the product of all $\\mu$ twists. How the cycles meet can be drawn as a diagram: a dot for each cycle, a line for two that meet once. For the simple singularities in three variables one can choose the cycles so that the <em>Dynkin diagram</em> with the same name appears. The twists are then the reflections of the <a href=\"./lie-algebras.html#classification\">Weyl group</a>.</p>\n<p>What can the monodromy be like in general?</p>\n<div class=\"note\"><strong>Monodromy theorem.</strong> All eigenvalues of the monodromy on the homology of the Milnor fibre are roots of unity.</div>\n<p>For $f=x_1^{a_1}+\\dots+x_n^{a_n}$ one knows them all. They are the products $\\omega_1\\cdots\\omega_n$, where $\\omega_i\\ne1$ and $\\omega_i^{a_i}=1$. This gives $(a_1-1)\\cdots(a_n-1)$ eigenvalues, which is $\\mu$ again.</p>\n<p><strong>Example.</strong> For the cusp $x^2+y^3$ they are $-e^{\\pm2\\pi i/3}$, that is, $e^{\\pm\\pi i/3}$, the roots of $\\lambda^2-\\lambda+1$. This is the <a href=\"./knot-polynomials.html#alexander\">Alexander polynomial</a> of the trefoil. It is no accident: for a curve with one branch the characteristic polynomial of the monodromy is always the Alexander polynomial of the knot.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "sgt-monodromy",
+          "html": "<div class=\"quiz\" data-concept=\"sgt-monodromy\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "open",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"open\">\n<h2>9. How much does the topology know?</h2>\n<p>For curves the topology knows a lot. Take two curves with singular points in $\\mathbb C^2$. If there is a homeomorphism of a neighbourhood that maps one to the other, then their branches have the same characteristic exponents and meet each other with the same multiplicities. In more dimensions simple questions are open, and in 2026 much has moved.</p>\n<p>The <strong>multiplicity</strong> of $f$ at $0$ is the lowest degree of its terms. A general line near $0$ meets $f=0$ in as many points. Is it a topological property?</p>\n<div class=\"note\"><strong>Zariski’s question</strong> (1971). Let $f$ and $g$ have no multiple factors, and let a homeomorphism of neighbourhoods of $0$ in $\\mathbb C^n$ map $f=0$ to $g=0$. Do $f$ and $g$ have the same multiplicity?</div>\n<ul>\n<li>For $n=2$ the answer is yes. For $n=3$ it is not known in general.</li>\n<li>In September 2026 OpenAI published manuscripts with counterexamples: one with the multiplicities $4$ and $5$ in $\\mathbb C^4$, and one with the multiplicities $2$ and $3$ in a very high dimension. The proofs were found by an AI model. As of 31 December 2026 we know of no independent check.</li>\n<li>If one demands that distances change at most by a bounded factor in both directions, the answer is yes for $n\\le3$. A preprint of 2026 extends this to $n=4$.</li>\n</ul>\n<p>A second question is about families. Let $f_s$ depend continuously on $s$, and let the Milnor number $\\mu(f_s)$ at $0$ be constant. Does the topological type stay the same? Lê Dũng Tráng and Chakravarthi Ramanujam proved in 1976 that it does if $n\\ne3$. Just for surfaces in $\\mathbb C^3$ their method fails: it uses a theorem on <a href=\"./surgery-theory.html#h-cobordism\">h-cobordisms</a> that needs more dimensions. A proof for $n=3$ is contained in the manuscripts of September 2026 too, and for it we know of no independent check either.</p>\n<p>Singularities also remain a tool. The <a href=\"./resolution-of-singularities.html#statement\">resolution</a> of singularities removes them, and invariants like $\\mu$ measure how hard that is. In physics, caustics and the integrals $\\int e^{if/h}$ near degenerate critical points show the same list: each type has its own power of $h$, for instance $h^{1/2}$ for $A_1$, $h^{1/3}$ for $A_2$ and $h^{1/4}$ for $A_3$ in one variable. This is why the bright curve in the cup is bright, and why its tip is even brighter.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "sgt-open",
+          "html": "<div class=\"quiz\" data-concept=\"sgt-open\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    }
+  ]
+}

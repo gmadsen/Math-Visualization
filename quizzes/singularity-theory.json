@@ -1,0 +1,342 @@
+{
+  "topic": "singularity-theory",
+  "quizzes": {
+    "sgt-germs": {
+      "title": "Germs and the Morse lemma",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Near $0$, which function is equivalent to $x^2+y^2$ over the real numbers?",
+          "choices": [
+            "$x^2+y^2+x^3-5xy^2$",
+            "$x^2-y^2$",
+            "$x^2+y^4$"
+          ],
+          "answer": 0,
+          "explain": "Its second derivatives at $0$ are those of $x^2+y^2$, so by the Morse lemma the higher terms can be removed. The first one is a saddle, and the second one is degenerate.",
+          "hint": "Look at the terms of degree $2$."
+        },
+        {
+          "type": "mcq",
+          "q": "What does the derivative of $f$ at $0$ have to be if $f$ is not equivalent to a coordinate plus a constant?",
+          "choices": [
+            "$0$",
+            "invertible",
+            "positive"
+          ],
+          "answer": 0,
+          "explain": "If some partial derivative is not $0$, the implicit function theorem gives coordinates in which $f$ is the first coordinate plus a constant.",
+          "hint": "Which points are boring?"
+        },
+        {
+          "type": "numeric",
+          "q": "What is the corank of $x^2+y^3+z^4$ at $0$?",
+          "answer": 2,
+          "tol": 1e-06,
+          "explain": "The matrix of second derivatives has the rank $1$, and $3-1=2$. The function of the two variables $y,z$ remains.",
+          "hint": "How many variables do not occur in the terms of degree $2$?"
+        }
+      ]
+    },
+    "sgt-milnor": {
+      "title": "The Milnor number",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "What is the Milnor number of $x^3+y^3$?",
+          "answer": 4,
+          "tol": 1e-06,
+          "explain": "$J=(x^2,y^2)$, and $1,x,y,xy$ are left.",
+          "hint": "Use $(a-1)(b-1)$."
+        },
+        {
+          "type": "mcq",
+          "q": "A singularity has $\\mu=5$. What do we see after a general small perturbation?",
+          "choices": [
+            "five nondegenerate critical points",
+            "one critical point with $\\mu=5$",
+            "no critical point any more"
+          ],
+          "answer": 0,
+          "explain": "They may be complex. Together they carry the whole Milnor number.",
+          "hint": "What does $\\mu$ count?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why is the Milnor number of $x^2y^2$ not finite?",
+          "choices": [
+            "Its degree is even.",
+            "It has no terms of degree $2$.",
+            "All points on both axes are critical."
+          ],
+          "answer": 2,
+          "explain": "The derivatives $2xy^2$ and $2x^2y$ are $0$ wherever $x=0$ or $y=0$. So $0$ is not an isolated critical point.",
+          "hint": "Where are both derivatives $0$?"
+        }
+      ]
+    },
+    "sgt-determinacy": {
+      "title": "Finite determinacy",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which function of one variable is equivalent to $x^3$ near $0$?",
+          "choices": [
+            "$x^3+7x^5$",
+            "$x^3+x^2$",
+            "$x^4+x^5$"
+          ],
+          "answer": 0,
+          "explain": "$x^3(1+7x^2)=u^3$ with $u=x\\sqrt[3]{1+7x^2}$. The others begin with $x^2$ and $x^4$.",
+          "hint": "What is the lowest term?"
+        },
+        {
+          "type": "numeric",
+          "q": "$f$ has $\\mu=6$. Up to which degree do the terms of $f$ surely decide its type?",
+          "answer": 7,
+          "tol": 1e-06,
+          "explain": "A germ with an isolated singularity is $(\\mu+1)$-determined. Often fewer terms are enough.",
+          "hint": "Use the theorem."
+        },
+        {
+          "type": "mcq",
+          "q": "In the proof, what does it mean that $h$ lies in the ideal $J$?",
+          "choices": [
+            "Adding a small multiple of $h$ can be undone, to first order, by moving the coordinates.",
+            "$h$ has only critical points.",
+            "$h$ is $0$ near the origin."
+          ],
+          "answer": 0,
+          "explain": "If $h=-\\sum v_i\\,\\partial_if$, then moving the points with the velocity $v$ changes $f$ by just the opposite of $h$.",
+          "hint": "Read the equation for $v$."
+        }
+      ]
+    },
+    "sgt-ade": {
+      "title": "Simple singularities and the ADE list",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What is the name of the cusp $y^2=x^3$, that is, of $x^3+y^2$?",
+          "choices": [
+            "$A_2$",
+            "$A_3$",
+            "$D_3$"
+          ],
+          "answer": 0,
+          "explain": "$A_k$ is $x^{k+1}+y^2$, so $k=2$. Its Milnor number is $2$.",
+          "hint": "Compare with the first line of the table."
+        },
+        {
+          "type": "mcq",
+          "q": "Why is $x^4+y^4+a\\,x^2y^2$ not simple?",
+          "choices": [
+            "Its Milnor number is infinite.",
+            "A small change of $a$ usually gives a new type.",
+            "It has a critical point at $0$."
+          ],
+          "answer": 1,
+          "explain": "The cross-ratio of the four lines changes with $a$, and no change of coordinates can alter it.",
+          "hint": "What stays the same under a linear map?"
+        },
+        {
+          "type": "numeric",
+          "q": "$f$ has the terms $x^5$, $xy^2$ and $y^4$ with general coefficients. What is $\\mu$?",
+          "answer": 6,
+          "tol": 1e-06,
+          "explain": "The polygon goes from $(0,4)$ over $(1,2)$ to $(5,0)$. The area under it is $3+4=7$, so $\\mu=14-5-4+1=6$. This is $D_6$.",
+          "hint": "Compute the area under the broken line in two parts."
+        }
+      ]
+    },
+    "sgt-catastrophes": {
+      "title": "Unfoldings and elementary catastrophes",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "When does the ball jump?",
+          "choices": [
+            "when another valley becomes deeper",
+            "when its own valley disappears",
+            "when $a$ becomes negative"
+          ],
+          "answer": 1,
+          "explain": "A deeper valley elsewhere does not concern the ball. It leaves only when there is no valley any more where it is.",
+          "hint": "Remember the first goal of the figure."
+        },
+        {
+          "type": "numeric",
+          "q": "For $V=\\tfrac14x^4-\\tfrac32x^2+bx$ the control $a$ is $-3$. At which positive $b$ does the right valley disappear?",
+          "answer": 2,
+          "tol": 1e-06,
+          "explain": "$4a^3+27b^2=0$ gives $27b^2=108$, so $b=2$.",
+          "hint": "Use the equation of the border."
+        },
+        {
+          "type": "mcq",
+          "q": "How many parameters does the miniversal unfolding of $x^3+y^3$ need, counting the constant?",
+          "choices": [
+            "$2$",
+            "$4$",
+            "$3$"
+          ],
+          "answer": 1,
+          "explain": "As many as $\\mu$. One basis of $\\mathcal O/J$ is $1,x,y,xy$.",
+          "hint": "Compute $\\mu$."
+        }
+      ]
+    },
+    "sgt-caustics": {
+      "title": "Caustics and stable maps",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What is a ray through $P$, in the language of functions?",
+          "choices": [
+            "a zero of $L(w)$",
+            "a value of $w$ at which $L$ jumps",
+            "a critical point of the length $L(w)$ of the way"
+          ],
+          "answer": 2,
+          "explain": "By Fermat’s principle the way of the light is stationary.",
+          "hint": "What does Fermat’s principle say?"
+        },
+        {
+          "type": "mcq",
+          "q": "$P$ lies on the bright curve, but not on its tip. What is special about $L$?",
+          "choices": [
+            "Two of its critical points have become one.",
+            "It has no critical point.",
+            "It is constant."
+          ],
+          "answer": 0,
+          "explain": "There $L$ has a degenerate critical point of the type $A_2$.",
+          "hint": "How many rays are there on each side of the curve?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which of these is <em>not</em> a form of a general smooth map of the plane to the plane near a point?",
+          "choices": [
+            "$(x,y)\\mapsto(x^2,y)$",
+            "$(x,y)\\mapsto(x^2,y^2)$",
+            "$(x,y)\\mapsto(x^3+xy,y)$"
+          ],
+          "answer": 1,
+          "explain": "The others are the fold and the cusp. The map $(x^2,y^2)$ falls apart into folds and cusps after a small change.",
+          "hint": "Compare with Whitney’s theorem."
+        }
+      ]
+    },
+    "sgt-fibre": {
+      "title": "The Milnor fibre and the link",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "What is the genus of the Milnor fibre of $x^3=y^4$?",
+          "answer": 3,
+          "tol": 1e-06,
+          "explain": "$g=\\tfrac{(3-1)(4-1)}2=3$, and $\\mu=6=2g$.",
+          "hint": "The curve has one branch, so $\\mu=2g$."
+        },
+        {
+          "type": "mcq",
+          "q": "What is the link of the crossing $xy=0$ in $\\mathbb C^2$?",
+          "choices": [
+            "a single circle without a knot",
+            "two circles that are linked once",
+            "a trefoil"
+          ],
+          "answer": 1,
+          "explain": "Each of the two lines cuts the sphere in a great circle, and these two are linked. This is the Hopf link.",
+          "hint": "Each branch gives one closed curve."
+        },
+        {
+          "type": "mcq",
+          "q": "Which space has the homotopy type of the Milnor fibre of $x^2+y^2+z^2$?",
+          "choices": [
+            "a torus",
+            "two circles that are joined at a point",
+            "a sphere $S^2$"
+          ],
+          "answer": 2,
+          "explain": "Here $n=3$ and $\\mu=1$, so there is one sphere of dimension $2$.",
+          "hint": "Use Milnor’s theorem with $n=3$."
+        }
+      ]
+    },
+    "sgt-monodromy": {
+      "title": "Monodromy of a singularity",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "How many turns of $t$ bring each solution of $x^5=t$ back to its place for the first time?",
+          "answer": 5,
+          "tol": 1e-06,
+          "explain": "Each turn of $t$ moves a solution by the fifth part of a turn.",
+          "hint": "Try it in the figure."
+        },
+        {
+          "type": "mcq",
+          "q": "Which number can be an eigenvalue of a monodromy on the homology of a Milnor fibre?",
+          "choices": [
+            "$2$",
+            "$e^{2\\pi i/5}$",
+            "$\\tfrac12+\\tfrac12i$"
+          ],
+          "answer": 1,
+          "explain": "All eigenvalues are roots of unity. The two others do not have the size $1$.",
+          "hint": "What does the monodromy theorem say?"
+        },
+        {
+          "type": "mcq",
+          "q": "Near a nondegenerate critical point of a function of two complex variables, what does the monodromy do to a cycle that does not meet $\\delta$?",
+          "choices": [
+            "It turns it into $\\delta$.",
+            "It changes its direction.",
+            "It leaves it as it is."
+          ],
+          "answer": 2,
+          "explain": "In the formula $c\\mapsto c\\pm\\langle c,\\delta\\rangle\\,\\delta$ the number $\\langle c,\\delta\\rangle$ is $0$.",
+          "hint": "Put the number of meetings into the formula."
+        }
+      ]
+    },
+    "sgt-open": {
+      "title": "Zariski’s question and constant Milnor number",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "What is the multiplicity of $x^2y+y^5+z^4$ at $0$?",
+          "answer": 3,
+          "tol": 1e-06,
+          "explain": "The lowest degree of a term is $3$, from $x^2y$.",
+          "hint": "Look for the term of the lowest degree."
+        },
+        {
+          "type": "mcq",
+          "q": "In which case has Zariski’s question been answered with yes for a long time?",
+          "choices": [
+            "for all $n\\ge4$",
+            "for surfaces in $\\mathbb C^3$",
+            "for curves in $\\mathbb C^2$"
+          ],
+          "answer": 2,
+          "explain": "For curves the topology determines the characteristic exponents, and these determine the multiplicity.",
+          "hint": "In which dimension does the topology know most?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why does the method of Lê and Ramanujam not work for $n=3$?",
+          "choices": [
+            "There $\\mu$ is never constant.",
+            "Surfaces have no Milnor fibre.",
+            "The h-cobordism theorem that it uses needs a higher dimension."
+          ],
+          "answer": 2,
+          "explain": "The link has the dimension $3$ there, and the theorem is available only for larger dimensions.",
+          "hint": "Which tool do they use?"
+        }
+      ]
+    }
+  }
+}
