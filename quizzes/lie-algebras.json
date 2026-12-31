@@ -6,37 +6,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Which identity, beyond bilinearity and skew-symmetry $[x,y]=-[y,x]$, is the defining axiom of a Lie algebra?",
+          "q": "Which law must the bracket of a Lie algebra satisfy?",
           "choices": [
-            "Associativity: $[[x,y],z]=[x,[y,z]]$",
-            "Jacobi: $[x,[y,z]]+[y,[z,x]]+[z,[x,y]]=0$",
-            "Leibniz product: $[xy,z]=x[y,z]+[x,z]y$",
-            "Bracket squares to zero: $[x,x]=0$ alone"
+            "$[x,y]=[y,x]$",
+            "$[x,[y,z]]=[[x,y],z]$",
+            "$[x,x]=0$",
+            "$[x,y]=xy$"
           ],
-          "answer": 1,
-          "explain": "The Jacobi identity is the third bracket axiom. ($[x,x]=0$ is equivalent to skew-symmetry in characteristic $\\neq 2$ and is therefore not the extra defining condition.) Lie algebras are typically not associative — $\\operatorname{ad}$ is a derivation, not a homomorphism.",
-          "hint": "It is the cyclic-sum identity that makes $\\operatorname{ad}(x)$ a derivation of the bracket."
+          "answer": 2,
+          "explain": "The second law is the Jacobi identity. The bracket is in general not associative."
         },
         {
           "type": "numeric",
-          "q": "What is $\\dim_{\\mathbb C}\\mathfrak{sl}_3(\\mathbb C)$?",
-          "answer": 8,
-          "tol": 0,
-          "explain": "$\\mathfrak{sl}_n$ is the traceless matrices: $\\dim\\mathfrak{sl}_n=n^2-1$. For $n=3$ that is $9-1=8$.",
-          "hint": "$n^2$ matrix entries minus one trace constraint."
+          "q": "What is the dimension of $\\mathfrak{sl}_4$?",
+          "answer": 15,
+          "tol": 0.000001,
+          "explain": "There are $16$ entries and one condition, the trace $0$."
         },
         {
           "type": "mcq",
-          "q": "Which set of matrices forms a Lie subalgebra of $\\mathfrak{gl}_n$ under the commutator $[X,Y]=XY-YX$?",
+          "q": "What is $[e,f]$ in $\\mathfrak{sl}_2$?",
           "choices": [
-            "Invertible matrices (i.e. $\\mathrm{GL}_n$)",
-            "Symmetric matrices $X=X^\\top$",
-            "Skew-symmetric matrices $X=-X^\\top$",
-            "Matrices of trace $1$"
+            "$0$",
+            "$2e$",
+            "$h$",
+            "$-2f$"
           ],
           "answer": 2,
-          "explain": "If $X^\\top=-X$ and $Y^\\top=-Y$, then $[X,Y]^\\top=(XY-YX)^\\top=Y^\\top X^\\top - X^\\top Y^\\top = YX-XY=-[X,Y]$, so the skew-symmetric matrices $\\mathfrak{so}_n$ are bracket-closed. Invertibility is not preserved (and $0$ is not invertible); symmetric matrices are not bracket-closed; trace-$1$ is not even a subspace.",
-          "hint": "Compute $[X,Y]^\\top$ when $X,Y$ are skew."
+          "explain": "$ef-fe=\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why is $[x,y]$ skew-symmetric if $x$ and $y$ are? Here skew-symmetric means $x^{\\mathsf T}=-x$.",
+          "choices": [
+            "Because $(xy-yx)^{\\mathsf T}=yx-xy$",
+            "Because $xy$ is skew-symmetric",
+            "Because the trace of $xy$ is $0$",
+            "Because $x$ and $y$ commute"
+          ],
+          "answer": 0,
+          "explain": "We have $(xy)^{\\mathsf T}=y^{\\mathsf T}x^{\\mathsf T}=yx$. So $\\mathfrak{so}_n$ is closed under the bracket.",
+          "hint": "Compute the transpose of $xy$."
+        },
+        {
+          "type": "numeric",
+          "q": "We go round the loop with two matrices $X,Y$ and the time $t=0.01$. The vector $[X,Y]p$ has the length $3$. How long is the gap, approximately? Give a decimal number.",
+          "answer": 0.0003,
+          "tol": 0.000001,
+          "explain": "The gap is about $t^2\\,[X,Y]p$, so its length is about $0.0001\\cdot3$.",
+          "hint": "Which power of $t$ stands before the bracket?"
+        },
+        {
+          "type": "mcq",
+          "q": "There are no $n\\times n$ matrices over $\\mathbb C$ with $xy-yx=1$. Why?",
+          "choices": [
+            "Because $x$ and $y$ would have to be invertible",
+            "Because the identity matrix is not skew-symmetric",
+            "Because of the Jacobi identity",
+            "Because the left side has the trace $0$ and the right side has the trace $n$"
+          ],
+          "answer": 3,
+          "explain": "$\\operatorname{tr}(xy)=\\operatorname{tr}(yx)$ for all matrices.",
+          "hint": "Which number is the same for $xy$ and $yx$?"
         }
       ]
     },
@@ -45,42 +78,65 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Why is $\\operatorname{ad}\\colon\\mathfrak g\\to\\mathrm{End}(\\mathfrak g)$ a Lie algebra homomorphism?",
+          "q": "What is $\\operatorname{ad}x$?",
           "choices": [
-            "Because $\\operatorname{ad}(x)\\operatorname{ad}(y)=\\operatorname{ad}(xy)$ by associativity",
-            "Because $[\\operatorname{ad}(x),\\operatorname{ad}(y)]=\\operatorname{ad}([x,y])$ — exactly the Jacobi identity",
-            "Because the Killing form is bilinear",
-            "Because every derivation is inner"
+            "The linear map $y\\mapsto xy$",
+            "The linear map $y\\mapsto[x,y]$",
+            "The transpose of $x$",
+            "The number $\\operatorname{tr}x$"
           ],
           "answer": 1,
-          "explain": "Apply both sides to $z$: $[\\operatorname{ad}(x),\\operatorname{ad}(y)]\\,z=[x,[y,z]]-[y,[x,z]]$, while $\\operatorname{ad}([x,y])\\,z=[[x,y],z]$. These agree iff $[x,[y,z]]+[y,[z,x]]+[z,[x,y]]=0$, the Jacobi identity. So $\\operatorname{ad}$ is a Lie homomorphism precisely because of Jacobi.",
-          "hint": "Expand $[\\operatorname{ad}(x),\\operatorname{ad}(y)]$ acting on a third element $z$."
+          "explain": "It is a linear map from $\\mathfrak g$ to $\\mathfrak g$."
+        },
+        {
+          "type": "numeric",
+          "q": "What is the largest eigenvalue of $\\operatorname{ad}h$ on $\\mathfrak{sl}_2$?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "$[h,e]=2e$, $[h,h]=0$ and $[h,f]=-2f$."
+        },
+        {
+          "type": "numeric",
+          "q": "What is $B(h,h)$ for $h\\in\\mathfrak{sl}_2$?",
+          "answer": 8,
+          "tol": 0.000001,
+          "explain": "$\\operatorname{ad}h$ has the eigenvalues $2,0,-2$. The trace of the square is $4+0+4$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "What does the Jacobi identity say about $\\operatorname{ad}$?",
+          "choices": [
+            "$\\operatorname{ad}x\\operatorname{ad}y=\\operatorname{ad}y\\operatorname{ad}x$",
+            "$\\operatorname{ad}[x,y]=\\operatorname{ad}x\\operatorname{ad}y-\\operatorname{ad}y\\operatorname{ad}x$",
+            "$\\operatorname{ad}(xy)=\\operatorname{ad}x\\operatorname{ad}y$",
+            "$\\operatorname{ad}x=0$ for some $x\\ne0$"
+          ],
+          "answer": 1,
+          "explain": "So $\\operatorname{ad}$ is a representation of $\\mathfrak g$ on itself.",
+          "hint": "Apply both sides to $z$."
         },
         {
           "type": "mcq",
-          "q": "The Killing form $B(x,y)=\\operatorname{tr}(\\operatorname{ad}(x)\\operatorname{ad}(y))$ is $\\mathfrak g$-invariant in the sense:",
+          "q": "For which $x$ is $\\operatorname{ad}x$ invertible?",
           "choices": [
-            "$B([z,x],y)+B(x,[z,y])=0$ for all $x,y,z$",
-            "$B([z,x],y)=B(x,[z,y])$ for all $x,y,z$",
-            "$B(x,y)=0$ whenever $[x,y]=0$",
-            "$B$ is positive-definite on every Lie algebra"
+            "For all $x\\ne0$",
+            "For $x$ with $B(x,x)\\ne0$",
+            "Only for $x=h$",
+            "Never, if $\\mathfrak g\\ne0$"
           ],
-          "answer": 0,
-          "explain": "Invariance means $B$ is annihilated by the adjoint action: differentiating $B(\\mathrm{Ad}(g)x,\\mathrm{Ad}(g)y)=B(x,y)$ gives $B([z,x],y)+B(x,[z,y])=0$. Equivalently, $\\operatorname{ad}(z)$ is skew with respect to $B$. The Killing form is rarely positive-definite (it is on compact real forms only).",
-          "hint": "Differentiate the group-level identity $B(\\mathrm{Ad}(g)x,\\mathrm{Ad}(g)y)=B(x,y)$ at $g=e$."
+          "answer": 3,
+          "explain": "For $x\\ne0$ the vector $x$ is in the kernel, because $[x,x]=0$. For $x=0$ the map is $0$.",
+          "hint": "What is $\\operatorname{ad}x(x)$?"
         },
         {
-          "type": "mcq",
-          "q": "For abelian $\\mathfrak g$ (so $[x,y]=0$ identically), the Killing form is:",
-          "choices": [
-            "Identically zero",
-            "Nondegenerate",
-            "Positive-definite",
-            "The standard inner product on $\\mathbb R^n$"
-          ],
-          "answer": 0,
-          "explain": "If $\\mathfrak g$ is abelian then $\\operatorname{ad}(x)=0$ for every $x$, so $B(x,y)=\\operatorname{tr}(0\\cdot 0)=0$ identically. This is the cleanest example of a degenerate Killing form — abelian Lie algebras are the opposite of semisimple.",
-          "hint": "$\\operatorname{ad}(x)=[x,-]$; what is it when the bracket vanishes?"
+          "type": "numeric",
+          "q": "On $\\mathfrak{sl}_3$ we have $B(x,y)=6\\operatorname{tr}(xy)$. What is $B(x,x)$ for the diagonal matrix $x$ with the entries $1,1,-2$?",
+          "answer": 36,
+          "tol": 0.000001,
+          "explain": "$\\operatorname{tr}(x^2)=1+1+4=6$.",
+          "hint": "First compute the trace of $x^2$."
         }
       ]
     },
@@ -89,42 +145,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The derived series of $\\mathfrak g$ is $\\mathfrak g^{(0)}=\\mathfrak g$, $\\mathfrak g^{(k+1)}=[\\mathfrak g^{(k)},\\mathfrak g^{(k)}]$. $\\mathfrak g$ is solvable iff:",
+          "q": "When is $\\mathfrak g$ solvable?",
           "choices": [
-            "$\\mathfrak g^{(k)}=\\mathfrak g$ for all $k$",
-            "$\\mathfrak g^{(k)}=0$ for some $k$",
-            "Every $\\operatorname{ad}(x)$ is nilpotent",
-            "The Killing form is nondegenerate"
+            "If the series $D\\to[D,D]$ that starts with $\\mathfrak g$ reaches $0$",
+            "If $\\mathfrak g$ has no ideals",
+            "If the Killing form is not degenerate",
+            "If $[\\mathfrak g,\\mathfrak g]=\\mathfrak g$"
           ],
-          "answer": 1,
-          "explain": "Solvability of a Lie algebra is the direct analogue of solvability of a group: the derived series eventually terminates at $0$. Nilpotence is the stronger condition that the lower-central series $\\mathfrak g^0=\\mathfrak g$, $\\mathfrak g^{k+1}=[\\mathfrak g,\\mathfrak g^k]$ terminates; nilpotent implies solvable but not conversely.",
-          "hint": "Each step of the derived series replaces $\\mathfrak h$ by $[\\mathfrak h,\\mathfrak h]$ — solvability says you eventually hit $0$."
+          "answer": 0,
+          "explain": "This is the derived series."
         },
         {
           "type": "mcq",
-          "q": "Engel's theorem says: $\\mathfrak g$ is nilpotent iff",
+          "q": "Which statement is true?",
           "choices": [
-            "$\\mathfrak g$ is abelian",
-            "$\\operatorname{ad}(x)$ is a nilpotent endomorphism for every $x\\in\\mathfrak g$",
-            "Every element of $\\mathfrak g$ is itself a nilpotent matrix",
-            "$\\mathfrak g$ has trivial center"
+            "Every solvable Lie algebra is nilpotent.",
+            "Every nilpotent Lie algebra is solvable.",
+            "$\\mathfrak{sl}_2$ is solvable.",
+            "Every solvable Lie algebra is commutative."
           ],
           "answer": 1,
-          "explain": "Engel: $\\mathfrak g$ is nilpotent precisely when each $\\operatorname{ad}(x)$ is a nilpotent endomorphism — pointwise nilpotence of the adjoint forces uniform nilpotence of the lower-central series. (Even though abstract elements need not be matrices, $\\operatorname{ad}(x)$ always is.) Lie's theorem is the parallel statement for solvable: every solvable rep over $\\mathbb C$ is upper-triangularizable.",
-          "hint": "It is a statement purely about the operators $\\operatorname{ad}(x)$, not about the abstract elements."
+          "explain": "The derived series lies in the central series. So if the second one reaches $0$, the first one does too."
         },
         {
+          "type": "numeric",
+          "q": "Let $\\mathfrak g$ be the space of the upper triangular $3\\times3$ matrices with $0$ on the diagonal. What is the dimension of $[\\mathfrak g,\\mathfrak g]$?",
+          "answer": 1,
+          "tol": 0.000001,
+          "explain": "The only bracket that is not $0$ is $[E_{12},E_{23}]=E_{13}$, up to factors."
+        }
+      ],
+      "hard": [
+        {
           "type": "mcq",
-          "q": "Which of the following Lie algebras is solvable but not nilpotent?",
+          "q": "Why is the Lie algebra of all upper triangular $2\\times2$ matrices not nilpotent?",
           "choices": [
-            "$\\mathfrak{sl}_2(\\mathbb C)$",
-            "Strictly upper-triangular $3\\times 3$ matrices (Heisenberg)",
-            "Upper-triangular $2\\times 2$ matrices",
-            "Diagonal matrices (any size)"
+            "Because it is not closed under the bracket",
+            "Because its dimension is odd",
+            "Because $[E_{11},E_{12}]=E_{12}$, so $E_{12}$ stays in every term of the central series",
+            "Because it contains $\\mathfrak{sl}_2$"
           ],
           "answer": 2,
-          "explain": "Upper-triangular $2\\times 2$ matrices form the Borel $\\mathfrak b_2$. Its derived algebra is the strictly upper-triangular line, which is abelian, so the derived series terminates — solvable. But $\\operatorname{ad}(\\mathrm{diag}(a,b))$ acting on $E_{12}$ has eigenvalue $a-b\\neq 0$, so $\\operatorname{ad}$ is not nilpotent. The Heisenberg algebra is nilpotent (so also solvable); diagonals are abelian; $\\mathfrak{sl}_2$ is semisimple, not solvable.",
-          "hint": "Look at a Borel — derived once, then abelian, but $\\operatorname{ad}$ has nonzero eigenvalues."
+          "explain": "It is solvable: $[\\mathfrak g,\\mathfrak g]$ is generated by $E_{12}$ and is commutative.",
+          "hint": "Compute the bracket of a diagonal matrix with $E_{12}$."
+        },
+        {
+          "type": "numeric",
+          "q": "Let $\\mathfrak g$ be the space of all upper triangular $4\\times4$ matrices. What is the dimension of $[\\mathfrak g,\\mathfrak g]$?",
+          "answer": 6,
+          "tol": 0.000001,
+          "explain": "These are the upper triangular matrices with $0$ on the diagonal.",
+          "hint": "Which entries can a bracket of two upper triangular matrices have on the diagonal?"
+        },
+        {
+          "type": "mcq",
+          "q": "A solvable Lie algebra of matrices over $\\mathbb C$ is given. What does the theorem of Lie say?",
+          "choices": [
+            "All matrices are diagonal in a suitable basis.",
+            "All matrices are nilpotent.",
+            "There is a common eigenvector of all matrices.",
+            "All matrices commute."
+          ],
+          "answer": 2,
+          "explain": "In a basis in which all matrices are upper triangular, the first basis vector is a common eigenvector.",
+          "hint": "Look at the first column of an upper triangular matrix."
         }
       ]
     },
@@ -133,37 +217,65 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Cartan's criterion characterizes semisimple Lie algebras as those with:",
+          "q": "Which condition says that $\\mathfrak g$ is semisimple?",
           "choices": [
-            "Trivial center",
-            "Nondegenerate Killing form",
-            "Only inner derivations",
-            "Finite-dimensional adjoint representation"
-          ],
-          "answer": 1,
-          "explain": "A finite-dimensional Lie algebra over a field of characteristic zero is semisimple iff its Killing form $B$ is nondegenerate. Equivalently, the radical (largest solvable ideal) is zero. Trivial center is necessary but not sufficient; semisimple Lie algebras do have only inner derivations, but that is a consequence, not the criterion.",
-          "hint": "It is the bilinear-form condition on $B(x,y)=\\operatorname{tr}(\\operatorname{ad}(x)\\operatorname{ad}(y))$."
-        },
-        {
-          "type": "mcq",
-          "q": "A Cartan subalgebra $\\mathfrak h\\subset\\mathfrak g$ of a complex semisimple Lie algebra is:",
-          "choices": [
-            "A maximal abelian subalgebra",
-            "A maximal solvable subalgebra (a Borel)",
-            "A self-normalizing nilpotent subalgebra; equivalently for semisimple $\\mathfrak g$, a maximal toral one",
-            "The center of $\\mathfrak g$"
+            "It is solvable.",
+            "Its Killing form is $0$.",
+            "Its Killing form is not degenerate.",
+            "It has the dimension $3$."
           ],
           "answer": 2,
-          "explain": "The general definition is: $\\mathfrak h$ is nilpotent and equals its own normalizer. For complex semisimple $\\mathfrak g$ this is equivalent to being a maximal toral (ad-diagonalizable) subalgebra — the diagonal matrices in $\\mathfrak{sl}_n$. Borels are maximal solvable, strictly larger than $\\mathfrak h$. Maximal abelian is too weak in general (though it coincides with Cartan in the semisimple case).",
-          "hint": "Two equivalent characterizations: nilpotent and self-normalizing, or maximal toral (in the semisimple case)."
+          "explain": "This is Cartan's criterion."
         },
         {
           "type": "numeric",
-          "q": "The root system $A_2$ (associated with $\\mathfrak{sl}_3$) has how many roots?",
+          "q": "How many roots has $\\mathfrak{sl}_3$?",
           "answer": 6,
-          "tol": 0,
-          "explain": "$\\mathfrak{sl}_3$ has Cartan subalgebra of rank $2$ and dimension $8=2+6$. The six nonzero roots are $\\pm(\\alpha_1)$, $\\pm(\\alpha_2)$, $\\pm(\\alpha_1+\\alpha_2)$ — the vertices of a regular hexagon in $\\mathfrak h^*$.",
-          "hint": "$\\dim\\mathfrak{sl}_3=8$; subtract the rank."
+          "tol": 0.000001,
+          "explain": "One for each $E_{ij}$ with $i\\ne j$."
+        },
+        {
+          "type": "numeric",
+          "q": "A semisimple Lie algebra has the rank $2$ and $12$ roots. What is its dimension?",
+          "answer": 14,
+          "tol": 0.000001,
+          "explain": "The rank plus the number of roots. This is $G_2$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Let $x\\in\\mathfrak g_\\alpha$ and $y\\in\\mathfrak g_\\beta$. Where does $[x,y]$ lie?",
+          "choices": [
+            "In $\\mathfrak g_{\\alpha+\\beta}$",
+            "In $\\mathfrak g_{\\alpha-\\beta}$",
+            "In $\\mathfrak g_{\\alpha\\beta}$",
+            "In $\\mathfrak h$ in all cases"
+          ],
+          "answer": 0,
+          "explain": "The eigenvalues of $\\operatorname{ad}h$ add. For $\\beta=-\\alpha$ the bracket lies in $\\mathfrak g_0=\\mathfrak h$.",
+          "hint": "Apply $\\operatorname{ad}h$ with the product rule."
+        },
+        {
+          "type": "numeric",
+          "q": "Let $h\\in\\mathfrak{sl}_3$ be the diagonal matrix with the entries $1,1,-2$. What is the dimension of the space of the matrices in $\\mathfrak{sl}_3$ that commute with $h$?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "The diagonal matrices give $2$, and $E_{12}$ and $E_{21}$ give two more.",
+          "hint": "For which roots is $\\alpha(h)=0$?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why is $\\mathfrak{gl}_2$ not semisimple?",
+          "choices": [
+            "It has the dimension $4$.",
+            "It is solvable.",
+            "It contains no diagonal matrices.",
+            "The multiples of the identity matrix form a solvable ideal."
+          ],
+          "answer": 3,
+          "explain": "This ideal is commutative. The Killing form is $0$ on it, because $\\operatorname{ad}$ of the identity matrix is $0$.",
+          "hint": "Which matrices commute with all matrices?"
         }
       ]
     },
@@ -171,43 +283,71 @@
       "title": "$\\mathfrak{sl}_2$-triples and weight strings",
       "questions": [
         {
-          "type": "mcq",
-          "q": "In the standard $\\mathfrak{sl}_2$-triple $\\{e,h,f\\}$, the bracket relations are:",
-          "choices": [
-            "$[h,e]=2e$, $[h,f]=-2f$, $[e,f]=h$",
-            "$[h,e]=e$, $[h,f]=-f$, $[e,f]=2h$",
-            "$[e,h]=2e$, $[f,h]=2f$, $[e,f]=-h$",
-            "$[h,e]=2f$, $[h,f]=2e$, $[e,f]=h$"
-          ],
-          "answer": 0,
-          "explain": "With the standard generators $e=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$, $h=\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}$, $f=\\begin{pmatrix}0&0\\\\1&0\\end{pmatrix}$ one computes directly $[h,e]=2e$, $[h,f]=-2f$, $[e,f]=h$. The factor $2$ on the diagonal action is exactly the root pairing $\\alpha(h)=2$.",
-          "hint": "Compute with the standard upper/lower triangular and diagonal $2\\times 2$ matrices."
+          "type": "numeric",
+          "q": "What is the dimension of $V_5$?",
+          "answer": 6,
+          "tol": 0.000001,
+          "explain": "$V_n$ has the dimension $n+1$."
         },
         {
           "type": "mcq",
-          "q": "Which sequence of weights occurs in the irreducible $\\mathfrak{sl}_2$-representation $V_4$ of dimension $5$?",
+          "q": "$hv=3v$. What do we know about $ev$?",
           "choices": [
-            "$0,1,2,3,4$",
-            "$4,2,0,-2,-4$",
-            "$-2,-1,0,1,2$",
-            "$1,2,3,4,5$"
+            "It has the weight $6$ or is $0$.",
+            "It has the weight $5$ or is $0$.",
+            "It has the weight $1$ or is $0$.",
+            "It is always $0$."
           ],
           "answer": 1,
-          "explain": "$V_n$ has highest weight $n$ and weights $n,n-2,\\dots,-n$, each with multiplicity $1$. For $n=4$: $\\{4,2,0,-2,-4\\}$. The action of $f$ steps from $V_n$ down by $2$ at a time, so weights are integers of the same parity as $n$.",
-          "hint": "Highest weight is $n=4$; the $f$-orbit subtracts $2$ at each step."
+          "explain": "$e$ raises the weight by $2$."
         },
         {
           "type": "mcq",
-          "q": "In the Clebsch–Gordan rule $V_m\\otimes V_n=\\bigoplus_{k=0}^{\\min(m,n)}V_{m+n-2k}$, the decomposition of $V_2\\otimes V_2$ is:",
+          "q": "Which are the weights of $V_3$?",
           "choices": [
-            "$V_4\\oplus V_2\\oplus V_0$",
-            "$V_4\\oplus V_0$",
-            "$V_2\\oplus V_2\\oplus V_2$",
-            "$V_4$ only"
+            "$3,2,1,0$",
+            "$3,1,-1,-3$",
+            "$1,2,3$",
+            "$3,0,-3$"
+          ],
+          "answer": 1,
+          "explain": "They go from $n$ to $-n$ in steps of $2$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A representation of $\\mathfrak{sl}_2$ has the weight $0$ three times, the weights $2$ and $-2$ two times each, and no other weights. How many irreducible parts has it?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "It is $V_2\\oplus V_2\\oplus V_0$. Each part with even weights contains the weight $0$ once.",
+          "hint": "How often does the weight $0$ occur in each $V_n$ with even $n$?"
+        },
+        {
+          "type": "mcq",
+          "q": "How does $V_1\\otimes V_2$ decompose? Its weights are the sums of a weight of $V_1$ and a weight of $V_2$.",
+          "choices": [
+            "$V_2$",
+            "$V_2\\oplus V_1$",
+            "$V_3\\oplus V_2$",
+            "$V_3\\oplus V_1$"
+          ],
+          "answer": 3,
+          "explain": "The sums are $3,1,1,-1,-1,-3$. Without the weights of $V_3$ the numbers $1,-1$ remain.",
+          "hint": "Write down the six sums."
+        },
+        {
+          "type": "mcq",
+          "q": "Why is $n(\\beta,\\alpha)=\\beta(h_\\alpha)$ a whole number for two roots $\\alpha,\\beta$?",
+          "choices": [
+            "Because it is a weight of a representation of $\\mathfrak{sl}_2$",
+            "Because all roots have the same length",
+            "Because $\\mathfrak h$ has a finite dimension",
+            "Because the Killing form is symmetric"
           ],
           "answer": 0,
-          "explain": "With $m=n=2$ and $k=0,1,2$: $V_{4}\\oplus V_{2}\\oplus V_{0}$. This matches the spin-$1\\otimes$ spin-$1$ decomposition into spin-$2$, spin-$1$, spin-$0$ familiar from physics. Dimensions: $5+3+1=9=3\\cdot 3$.",
-          "hint": "$k$ runs from $0$ to $\\min(m,n)=2$; dimensions must add to $9$."
+          "explain": "The copy of $\\mathfrak{sl}_2$ that belongs to $\\alpha$ acts on $\\mathfrak g$, and all weights are whole numbers.",
+          "hint": "Which algebra acts here, and on which space?"
         }
       ]
     },
@@ -216,37 +356,65 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Which classical series corresponds to the symplectic Lie algebra $\\mathfrak{sp}_{2n}$?",
+          "q": "Which Lie algebra belongs to the diagram $A_n$?",
           "choices": [
-            "$A_n$",
-            "$B_n$",
-            "$C_n$",
-            "$D_n$"
+            "$\\mathfrak{sl}_n$",
+            "$\\mathfrak{so}_n$",
+            "$\\mathfrak{sl}_{n+1}$",
+            "$\\mathfrak{sp}_{2n}$"
           ],
           "answer": 2,
-          "explain": "The Cartan labels for the four classical infinite series are $A_n=\\mathfrak{sl}_{n+1}$, $B_n=\\mathfrak{so}_{2n+1}$, $C_n=\\mathfrak{sp}_{2n}$, $D_n=\\mathfrak{so}_{2n}$. So symplectic is $C_n$.",
-          "hint": "Mnemonic: A special-linear, B/D orthogonal (odd/even), C symplectic."
+          "explain": "The number of nodes is the rank, and $\\mathfrak{sl}_{n+1}$ has the rank $n$."
         },
         {
           "type": "numeric",
-          "q": "How many exceptional simple complex Lie algebras are there?",
+          "q": "Two roots $\\alpha,\\beta$ have the angle $120^\\circ$. What is $n(\\alpha,\\beta)\\,n(\\beta,\\alpha)$?",
+          "answer": 1,
+          "tol": 0.000001,
+          "explain": "$4\\cos^2120^\\circ=4\\cdot\\frac14=1$."
+        },
+        {
+          "type": "numeric",
+          "q": "How many exceptional simple Lie algebras are there?",
           "answer": 5,
-          "tol": 0,
-          "explain": "The exceptions are $G_2$, $F_4$, $E_6$, $E_7$, $E_8$ — five total. Together with the four classical series $A,B,C,D$ they exhaust the simple complex Lie algebras (Killing–Cartan classification, late 19th century).",
-          "hint": "$G_2$, $F_4$, and the $E$-series."
+          "tol": 0.000001,
+          "explain": "$E_6$, $E_7$, $E_8$, $F_4$ and $G_2$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "What is the determinant of the Cartan matrix of $A_2$, $\\begin{pmatrix}2&-1\\\\-1&2\\end{pmatrix}$?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "$4-1=3$. In general $A_n$ has the determinant $n+1$.",
+          "hint": "Use the formula for $2\\times2$ matrices."
         },
         {
           "type": "mcq",
-          "q": "A Dynkin diagram for a simple complex Lie algebra is connected. Which feature distinguishes the diagram of $G_2$ from those of the classical $A,B,C,D$ series?",
+          "q": "Why is there no root system with a diagram whose three arms have $3$ nodes each, with the middle counted in each arm?",
           "choices": [
-            "It has a trivalent branch node",
-            "It has a triple-bond edge between its two nodes",
-            "It is a closed cycle",
-            "It has more than one connected component"
+            "The arms must have different lengths.",
+            "The number of nodes would be odd.",
+            "The determinant of the Cartan matrix would be $0$.",
+            "A node can have at most two neighbours."
           ],
-          "answer": 1,
-          "explain": "$G_2$ is the unique simple Lie algebra of rank $2$ with a triple bond — the two simple roots have ratio $\\sqrt 3$ in length and their angle is $150^\\circ$. $A_2$ has a single bond, $B_2=C_2$ has a double bond. Trivalent branch nodes appear in $D_n,E_6,E_7,E_8$. A simple Lie algebra has connected Dynkin diagram by definition.",
-          "hint": "Among rank-$2$ root systems, the bond multiplicities are $1,2,3$ for $A_2,B_2,G_2$."
+          "answer": 2,
+          "explain": "$\\frac13+\\frac13+\\frac13-1=0$. But a matrix that comes from a scalar product has a positive determinant.",
+          "hint": "Compute $\\frac1p+\\frac1q+\\frac1r$."
+        },
+        {
+          "type": "mcq",
+          "q": "Two roots satisfy $n(\\alpha,\\beta)=-1$ and $n(\\beta,\\alpha)=-2$. What is their angle?",
+          "choices": [
+            "$135^\\circ$",
+            "$120^\\circ$",
+            "$150^\\circ$",
+            "$90^\\circ$"
+          ],
+          "answer": 0,
+          "explain": "$4\\cos^2\\theta=2$ and the numbers are negative, so $\\cos\\theta=-\\frac{\\sqrt2}2$.",
+          "hint": "The product of the two numbers is $4\\cos^2\\theta$."
         }
       ]
     }

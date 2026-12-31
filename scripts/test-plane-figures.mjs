@@ -16,6 +16,7 @@ import { FIGURES as COHOMOLOGY, cech, degree, jumps, line as onLine, sections, s
 import { CURVES as CUBICS, FIELDS, FIGURES as LFUNCTIONS, FORMS as EIGENFORMS, atOne, classNumber, corrected, curveCoefficients, curvePoints, etaProduct, kept, kronecker, lambda, onAxis, powers as primePowers, product as eulerProduct, trace as curveTrace, zeta } from '../js/figures/lfunction-planes-scene.mjs';
 import { CLASSES, FIELDS as ADJOINED, FIGURES as GALOIS, ROOTS4, SERIES, SIGNS, auto, conjugates, factored, fixed, generated, kept as keptRelations, order as orderOf, phi, powerOfTwo, realRoots } from '../js/figures/galois-planes-scene.mjs';
 import { FIGURES as DIRICHLET, combine, complete, divisorSums, multiplicative, perron, powers, primePowers as splitPowers, series } from '../js/figures/dirichlet-planes-scene.mjs';
+import { FIGURES as LIEALG, GRID as DIAGONAL, PAIR as FLOWS, RANK2, SIX as ROOTS_SL3, ad, bracket as commutator, cartan, det as armsDet, killing, series as twoSeries, split as intoParts, spot, type as armsType, way } from '../js/figures/liealg-planes-scene.mjs';
 import { CURVES as PLANE, FIGURES as DERHAM, exact, fibre as differentials, fraction, hasPrimitive, hodge, part, reduce } from '../js/figures/derham-planes-scene.mjs';
 import { FIGURES as PADIC, ball, nearest as nearestNumber, order, place, sides, size, solvable, squares, val as power, witness } from '../js/figures/padic-planes-scene.mjs';
 import { FIGURES as SURFACES, CHANGES, angle, corner, exists, follow, glued, hurwitz, missing, nearest, sheet } from '../js/figures/riemann-planes-scene.mjs';
@@ -29,7 +30,7 @@ import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, n
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'liealg-planes': LIEALG, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -417,3 +418,21 @@ for (const { slug, params } of widgets) {
     assert.deepEqual([...wide], []); assert.deepEqual([...low], [], 'text below the height that the page reserves: give the figure `last`');
   });
 }
+
+test('Lie algebras: the loop, ad and the Killing form, the two series, roots, weights and diagrams', () => {
+  // The gap of the loop is t² [X, Y]p plus terms with t³: half the time, at least a third less error.
+  for (const k of Object.keys(FLOWS)) { const p = /** @type {[number, number]} */ ([1, -0.5]), [a, b, c, d] = commutator(FLOWS[k].X, FLOWS[k].Y), off = (/** @type {number} */ t) => { const w = way(k, t, p); return Math.hypot((w[4][0] - p[0]) / t ** 2 - a * p[0] - b * p[1], (w[4][1] - p[1]) / t ** 2 - c * p[0] - d * p[1]); }; assert.ok(off(0.05) <= 0.66 * off(0.1) + 1e-9); assert.ok(off(0.01) < 0.05); }
+  // ad [x, y] = ad x ad y − ad y ad x, and B(x, x) = 8(b² + ac).
+  const mult = (/** @type {number[][]} */ m, /** @type {number[][]} */ n) => m.map((r) => [0, 1, 2].map((j) => r.reduce((s, x, i) => s + x * n[i][j], 0))), apply = (/** @type {number[][]} */ m, /** @type {number[]} */ v) => m.map((r) => r.reduce((s, x, i) => s + x * v[i], 0));
+  for (const x of [[1, 0, 0], [2, -1, 1], [0, 1, -2]]) for (const y of [[0, 0, 1], [1, 1, 1]]) { const A = ad(x[0], x[1], x[2]), B = ad(y[0], y[1], y[2]), z = apply(A, y), P = mult(A, B), Q = mult(B, A); assert.deepEqual(ad(z[0], z[1], z[2]), P.map((r, i) => r.map((v, j) => v - Q[i][j] + 0))); assert.equal(killing(x[0], x[1], x[2]), 8 * (x[1] ** 2 + x[0] * x[2])); }
+  // Triangular matrices, and a choice that is not closed.
+  const strict = twoSeries([1, 2, 5]), upper = twoSeries([0, 1, 2, 4, 5, 8]), open = twoSeries([1, 5]); assert.deepEqual([strict.derived, strict.central], [[3, 1, 0], [3, 1, 0]]); assert.deepEqual([upper.derived, upper.central], [[6, 3, 1, 0], [6, 3, 3]]); assert.deepEqual([open.closed, open.missing], [false, [2]]);
+  // The value of a root is the scalar product of its arrow with h, and 0, 2 or 6 roots vanish at a point.
+  assert.equal(DIAGONAL.length, 19); for (const h of DIAGONAL) { const zeros = ROOTS_SL3.filter(([i, j]) => { const a = spot([0, 1, 2].map((q) => +(q === i) - +(q === j))), z = spot(h); assert.ok(Math.abs(a[0] * z[0] + a[1] * z[1] - (h[i] - h[j])) < 1e-9); return h[i] === h[j]; }).length; assert.ok([0, 2, 6].includes(zeros)); }
+  assert.deepEqual([intoParts([0, 0, 1, 0, 2, 0, 1, 0, 0]), intoParts([0, 1, 0, 0, 0, 0, 0, 1, 0]), intoParts([1, 0, 1, 0, 1, 0, 1, 0, 1])], [[1, 0, 1, 0, 0], null, [0, 0, 0, 0, 1]]);
+  // The three root systems: whole numbers, products below 4, and every reflection keeps the set.
+  for (const R of Object.values(RANK2)) for (const a of R) for (const b of R) { const n = cartan(b, a), m = [b[0] - n * a[0], b[1] - n * a[1]]; assert.ok(Number.isInteger(n)); assert.ok(R.some((c) => Math.hypot(c[0] - m[0], c[1] - m[1]) < 1e-6)); assert.ok(n * cartan(a, b) < 4 || Math.abs(a[0] * b[1] - a[1] * b[0]) < 1e-9); }
+  // The determinant of the Cartan matrix with three arms, by elimination, is positive exactly for the listed types.
+  for (let p = 1; p < 5; p++) for (let q = 1; q < 7; q++) for (let r = 1; r < 4; r++) { const n = p + q + r - 2, M = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (i === j ? 2 : 0))); let at = 1; for (const k of [p, q, r]) for (let j = 1, last = 0; j < k; j++, last = at++) M[at][last] = M[last][at] = -1; let D = 1; for (let i = n - 1; i >= 0; i--) { D *= M[i][i]; for (let j = 0; j < i; j++) { const f = M[j][i] / M[i][i]; for (let c = 0; c < n; c++) M[j][c] -= f * M[i][c]; } } assert.ok(Math.abs(D - armsDet([p, q, r])) < 1e-6 * (1 + Math.abs(D))); assert.equal(armsDet([p, q, r]) > 0, armsType([p, q, r]) !== ''); }
+  assert.deepEqual([[2, 3, 5], [2, 2, 3], [1, 2, 2]].map((k) => armsType(k)), ['E_8', 'D_5', 'A_3']);
+});
