@@ -1,52 +1,41 @@
 {
   "topic": "p-adic-numbers",
   "title": "p-adic numbers — trees, ultrametrics, and Hensel's lemma",
-  "katexMacros": {
-    "\\Sha": "\\text{Ш}"
-  },
-  "helpers": "// small number-theory helpers\nfunction isPrime(n){ n=Math.abs(n|0); if(n<2) return false; if(n<4) return true; if(n%2===0) return false;\n  for(let k=3;k*k<=n;k+=2) if(n%k===0) return false; return true; }\nfunction vpInt(n,p){ n=Math.abs(n|0); if(n===0) return Infinity; let v=0; while(n%p===0){ n=n/p; v++; } return v; }\nfunction vpRat(a,b,p){ return vpInt(a,p)-vpInt(b,p); }\nfunction gcd(a,b){ a=Math.abs(a|0); b=Math.abs(b|0); while(b){ [a,b]=[b,a%b]; } return a; }\nfunction modpow(base, exp, mod){\n  base = ((base%mod)+mod)%mod;\n  let r = 1 % mod;\n  while(exp>0){\n    if(exp & 1) r = (r*base) % mod;\n    base = (base*base) % mod;\n    exp = Math.floor(exp/2);\n  }\n  return r;\n}\n// p-adic digits of a non-negative integer n < p^depth\nfunction digitsOfInt(n, p, depth){\n  const out = [];\n  let x = n;\n  for(let i=0;i<depth;i++){ out.push(x%p); x = Math.floor(x/p); }\n  return out; // little-endian: a_0, a_1, ...\n}\n// p-adic digits of a rational a/b with gcd(b,p)=1, up to given depth (in Z_p)\nfunction digitsOfRatInZp(a, b, p, depth){\n  // find inverse of b mod p^depth then multiply by a, reduce\n  let mod = 1; for(let i=0;i<depth;i++) mod *= p;\n  // guard against overflow for large depths\n  const A = ((a % mod)+mod)%mod;\n  const B = ((b % mod)+mod)%mod;\n  // extended Euclid mod\n  function eea(x,y){ // returns [g,s,t] with s*x+t*y=g\n    if(y===0) return [x,1,0];\n    const [g,s1,t1] = eea(y, x%y);\n    return [g, t1, s1 - Math.floor(x/y)*t1];\n  }\n  const [g,s,] = eea(B, mod);\n  if(g!==1) return null;\n  const Binv = ((s%mod)+mod)%mod;\n  let N = (A*Binv) % mod;\n  return digitsOfInt(N, p, depth);\n}",
-  "hero": "<section class=\"hero\">\n  <h1>p-adic numbers: trees, ultrametrics, and Hensel</h1>\n  <p class=\"sub\">A parallel universe of \"size\" on the rationals, built from divisibility by a prime. The number line is replaced by a rooted tree, triangles become isosceles, and power series converge when their coefficients grow. This page keeps one image at the center: $\\mathbb{Z}_p$ as a Cantor-set-like tree.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>p-adic numbers</h1>\n  <p class=\"sub\">For a prime $p$ we can call a number small if it is divisible by a high power of $p$. This gives a second way to measure distances between fractions, and with it another way to fill the gaps between them. The result is a field in which we can do analysis and solve equations one digit at a time.</p>\n</section>",
   "sections": [
     {
       "id": "abs",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"abs\">\n<h2>1. The other absolute value</h2>\n<p>On the rationals $\\mathbb{Q}$ we are used to one measure of size, the usual absolute value $|x|_\\infty$. But a prime $p$ secretly supplies another one. For a nonzero integer $n$, let the <strong>$p$-adic valuation</strong> be\n$$v_p(n) = \\max\\{k\\ge 0 : p^k \\mid n\\},$$\nextended to $\\mathbb{Q}^\\times$ by $v_p(a/b) = v_p(a)-v_p(b)$, and set $v_p(0)=\\infty$. The <strong>$p$-adic absolute value</strong> is\n$$|x|_p = p^{-v_p(x)}, \\qquad |0|_p=0.$$\nSo $|p|_p = 1/p$ is <em>small</em>, while $1/p$ is large: divisibility by $p$ makes a number tiny.</p>\n\n<div class=\"note\"><strong>Ostrowski's theorem.</strong> Every nontrivial absolute value on $\\mathbb{Q}$ is equivalent either to $|\\cdot|_\\infty$ or to $|\\cdot|_p$ for a unique prime $p$. So the list is complete: one Archimedean place, one place for each prime, and nothing else.</div>\n\n<p>The product formula neatly ties them together: for every nonzero rational $x$,\n$$\\prod_{v} |x|_v = 1,$$\nwhere $v$ ranges over $\\infty$ and all primes. Decrease somewhere, increase somewhere else.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w1",
-            "titleTag": "span",
-            "hintTag": "span",
-            "title": "W1 · $v_p$ and $|\\cdot|_p$ calculator",
-            "hint": "enter $p$ prime and $a/b$",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"w1-p\">$p=$</label><input type=\"number\" id=\"w1-p\" value=\"7\" min=\"2\" step=\"1\" style=\"width:70px\">\n    <label for=\"w1-a\">$a=$</label><input type=\"number\" id=\"w1-a\" value=\"98\" step=\"1\" style=\"width:110px\">\n    <label for=\"w1-b\">$b=$</label><input type=\"number\" id=\"w1-b\" value=\"3\" step=\"1\" style=\"width:110px\">\n    <button id=\"w1-go\">compute</button>\n  </div>"
-              },
-              {
-                "kind": "readout",
-                "id": "w1-out"
-              },
-              {
-                "kind": "raw",
-                "html": "<svg id=\"w1-svg\" viewBox=\"0 0 720 160\" width=\"720\" height=\"160\" aria-label=\"bar chart\"></svg>"
-              }
-            ],
-            "bodyScript": "  const out = $('#w1-out'), svg = $('#w1-svg');\n  function go(){\n    const p = parseInt($('#w1-p').value,10);\n    const a = parseInt($('#w1-a').value,10);\n    const b = parseInt($('#w1-b').value,10);\n    svg.innerHTML = '';\n    if(!isPrime(p) || !Number.isFinite(a) || !Number.isFinite(b) || b===0){\n      out.textContent = 'need a prime p and integers a,b with b\\u22600';\n      return;\n    }\n    const va = (a===0) ? '\\u221E' : vpInt(a,p);\n    const vb = vpInt(b,p);\n    const v  = (a===0) ? '\\u221E' : (vpInt(a,p) - vb);\n    const absVal = (a===0) ? 0 : Math.pow(p, -v);\n    out.textContent =\n      `x = ${a}/${b}\\n` +\n      `v_${p}(${a}) = ${va}    v_${p}(${b}) = ${vb}    v_${p}(x) = ${v}\\n` +\n      `|x|_${p} = ${p}^(-${v}) = ${absVal.toPrecision(6)}\\n` +\n      `|x|_\\u221E = ${Math.abs(a/b).toPrecision(6)}`;\n    // bar chart: plot |x|_q for q in [2,3,5,7,11,13] (primes) plus infinity\n    const primes = [2,3,5,7,11,13].filter(q=>q!==null);\n    const W = 720, H = 160, pad = 30;\n    const n = primes.length + 1;\n    const bw = (W - 2*pad)/n * 0.6;\n    const step = (W - 2*pad)/n;\n    // each |x|_q\n    const vals = primes.map(q=>{\n      if(a===0) return 0;\n      const vq = vpInt(a,q) - vpInt(b,q);\n      return Math.pow(q, -vq);\n    });\n    const infVal = Math.abs(a/b);\n    const all = [...vals, infVal];\n    const maxV = Math.max(1e-6, ...all);\n    primes.concat(['\\u221E']).forEach((q, i) => {\n      const x = pad + step*i + step*0.2;\n      const val = (q==='\\u221E') ? infVal : vals[i];\n      const h = (H-pad-20) * (val / maxV);\n      const color = (q===p) ? 'var(--yellow)' : (q==='\\u221E' ? 'var(--pink)' : 'var(--blue)');\n      svg.appendChild(SVG('rect',{x,y:H-pad-h,width:bw,height:h,fill:color,opacity:0.85}));\n      const t1 = SVG('text',{x:x+bw/2,y:H-pad+14,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n      t1.textContent = (q==='\\u221E') ? '|x|\\u221E' : `|x|_${q}`;\n      svg.appendChild(t1);\n      const t2 = SVG('text',{x:x+bw/2,y:H-pad-h-4,'text-anchor':'middle','font-size':10,fill:'var(--ink)'});\n      t2.textContent = val.toPrecision(3);\n      svg.appendChild(t2);\n    });\n  }\n  $('#w1-go').addEventListener('click', go);\n  go();"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w1"
+          "html": "<section id=\"abs\">\n<h2>1. Another way to measure</h2>\n<p>How far is $4$ from $20$? On the number line the distance is $16$. But if we care about divisibility by $2$, then $4$ and $20$ are very similar: they have the same remainder mod $2$, mod $4$, mod $8$ and mod $16$. Can we make a distance out of this?</p>\n<div class=\"ok\"><strong>Definition.</strong> Let $p$ be a prime. The <strong>$p$-adic valuation</strong> $v_p(n)$ of an integer $n\\ne0$ is the largest $k$ for which $p^k$ divides $n$. For a fraction, $v_p(\\frac ab)=v_p(a)-v_p(b)$. The <strong>$p$-adic absolute value</strong> is $|x|_p=p^{-v_p(x)}$ for $x\\ne0$, and $|0|_p=0$.</div>\n<p>For example, $|12|_2=\\frac14$, $|12|_3=\\frac13$, $|12|_5=1$ and $|\\frac1{25}|_5=25$. The distance of $x$ and $y$ is $|x-y|_p$. The base $p$ in $p^{-v_p(x)}$ is a convention, and we will soon see why it is a good one.</p>\n<p>In the figure each cell stands for a whole number. A stronger colour means that the number is closer to $x$ for the chosen prime.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "padic-planes",
+          "params": {
+            "widgetId": "w-near",
+            "title": "Two kinds of distance",
+            "hint": "drag $x$ and $y$; choose the prime for the colours",
+            "figure": "near",
+            "controls": "<div class=\"row\" id=\"ne-p\" role=\"group\" aria-label=\"Choose the prime\"><span class=\"small\">prime</span><button type=\"button\" data-v=\"2\">$2$</button><button type=\"button\" data-v=\"3\">$3$</button><button type=\"button\" data-v=\"5\">$5$</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> For all fractions $x$ and $y$\n<p style=\"text-align:center\">$\\displaystyle |xy|_p=|x|_p\\,|y|_p\\qquad\\text{and}\\qquad|x+y|_p\\le\\max(|x|_p,|y|_p).$</p></div>\n<p><strong>Proof.</strong> The exponents of $p$ add when we multiply. For the second rule let $p^k$ be the smaller of the two powers of $p$ in $x$ and $y$. Then $x=p^kx'$ and $y=p^ky'$, where the denominators of $x'$ and $y'$ are not divisible by $p$. So $x+y=p^k(x'+y')$, and the denominator of $x'+y'$ is not divisible by $p$ either. $\\square$</p>\n<p>The second rule is stronger than the usual triangle inequality $|x+y|\\le|x|+|y|$. An absolute value with this property is called <strong>non-Archimedean</strong>. It means that a sum of small numbers is never large, no matter how many we add. In section 3 we look at its strange geometry.</p>\n<h3>All absolute values together</h3>\n<div class=\"ok\"><strong>Theorem</strong> (the product formula). For each fraction $x\\ne0$\n<p style=\"text-align:center\">$\\displaystyle |x|\\cdot\\prod_p|x|_p=1,$</p>\nwhere the product is over all primes. Only finitely many factors are not $1$.</div>\n<p><strong>Proof.</strong> Both sides are multiplicative, so it is enough to look at $x=-1$ and at a prime $x=q$. All absolute values of $-1$ are $1$. For $q$ we have $|q|=q$, $|q|_q=\\frac1q$, and all others are $1$. $\\square$</p>\n<p>An <strong>absolute value</strong> on a field is a function with values $\\ge0$ that is $0$ only at $0$, is multiplicative and satisfies the triangle inequality. Are there others on $\\mathbb Q$? If we replace $|x|_p$ by $|x|_p^s$ with $s\\gt0$, then the same sequences converge. We do not count this as something new. And there is the trivial one, with $|x|=1$ for all $x\\ne0$.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Ostrowski, 1916). Every nontrivial absolute value on $\\mathbb Q$ is a power of the usual one or of $|\\cdot|_p$ for exactly one prime $p$.</div>\n<p>So the list is complete: one absolute value for each prime, and one more. Such a class of absolute values is called a <strong>place</strong> of $\\mathbb Q$, and the usual absolute value is the place $\\infty$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -62,7 +51,47 @@
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
+        }
+      ]
+    },
+    {
+      "id": "qp",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"qp\">\n<h2>2. Filling the gaps</h2>\n<p>The <a href=\"./real-analysis.html#real-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"real-numbers\" data-blurb=\"The complete ordered field: least-upper-bound property, sequences and Cauchy completeness, and why Q isn&#39;t enough.\">real numbers</a> fill the gaps of $\\mathbb Q$. We take the sequences of fractions whose terms get arbitrarily close to each other, the Cauchy sequences, and say that two of them are the same number if their difference goes to $0$. We can do the same with the distance $|x-y|_p$.</p>\n<div class=\"ok\"><strong>Definition.</strong> The field $\\mathbb Q_p$ of <strong>$p$-adic numbers</strong> is the completion of $\\mathbb Q$ for the absolute value $|\\cdot|_p$. The numbers with $|x|_p\\le1$ form the ring $\\mathbb Z_p$ of <strong>$p$-adic integers</strong>.</div>\n<p>In $\\mathbb Q_p$ every Cauchy sequence converges, and $\\mathbb Q$ is dense in it. The absolute value extends to $\\mathbb Q_p$, and its values are still $0$ and the powers of $p$. $\\mathbb Z_p$ is a ring, because sums and products of numbers with $|x|_p\\le1$ have this property again.</p>\n<p>Infinite sums are easier here than in $\\mathbb R$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> A series $\\sum a_n$ in $\\mathbb Q_p$ converges if and only if $a_n\\to0$.</div>\n<p><strong>Proof.</strong> If the series converges, then $a_n\\to0$ as in $\\mathbb R$. Now let $a_n\\to0$. The difference of two partial sums is $a_{m+1}+\\cdots+a_n$, and its absolute value is at most the largest $|a_i|_p$ with $i\\gt m$. So the partial sums are a Cauchy sequence. $\\square$</p>\n<p>In $\\mathbb R$ this is false: the harmonic series diverges. In the figure we look at the geometric series $1+r+r^2+\\cdots$ with $r=2^a3^b5^c$. It converges if and only if the absolute value of $r$ is smaller than $1$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "padic-planes",
+          "params": {
+            "widgetId": "w-ratio",
+            "title": "One series in four fields",
+            "hint": "move the exponents of $r=2^a3^b5^c$",
+            "figure": "ratio",
+            "controls": "<div class=\"row\"><label for=\"ra-2\">$a$</label><input id=\"ra-2\" type=\"range\" min=\"-2\" max=\"2\" step=\"1\" value=\"0\" aria-label=\"The exponent a of 2\"><span id=\"ra-2-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"ra-3\">$b$</label><input id=\"ra-3\" type=\"range\" min=\"-2\" max=\"2\" step=\"1\" value=\"0\" aria-label=\"The exponent b of 3\"><span id=\"ra-3-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"ra-5\">$c$</label><input id=\"ra-5\" type=\"range\" min=\"-2\" max=\"2\" step=\"1\" value=\"0\" aria-label=\"The exponent c of 5\"><span id=\"ra-5-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>Another example is $\\sum n!$. It diverges in $\\mathbb R$, but it converges in every $\\mathbb Q_p$, because $n!$ is divisible by higher and higher powers of $p$.</p>\n<h3>Units and powers of $p$</h3>\n<p>A number $u\\in\\mathbb Z_p$ has an inverse in $\\mathbb Z_p$ exactly if $|u|_p=1$. These numbers are the <strong>units</strong>. Every $x\\ne0$ in $\\mathbb Q_p$ can be written in exactly one way as $x=p^nu$ with a unit $u$, where $n=v_p(x)$. So we get $\\mathbb Q_p$ from $\\mathbb Z_p$ if we allow division by $p$. And the ideals of $\\mathbb Z_p$ other than $0$ are $\\mathbb Z_p\\supset p\\,\\mathbb Z_p\\supset p^2\\mathbb Z_p\\supset\\cdots$. Up to units, $p$ is the only prime in $\\mathbb Z_p$, so its ideals are much easier to describe than those of $\\mathbb Z$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -71,7 +100,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -80,45 +113,56 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"ultra\">\n<h2>2. The ultrametric inequality</h2>\n<p>The $p$-adic absolute value satisfies more than the triangle inequality. For all $x,y\\in\\mathbb{Q}$,\n$$|x+y|_p \\le \\max(|x|_p,|y|_p).$$\nCall an absolute value with this property <strong>non-Archimedean</strong>, or an <strong>ultrametric</strong>. Three small but dramatic consequences:</p>\n<ul>\n  <li><strong>Every triangle is isosceles.</strong> If $|x|_p \\ne |y|_p$, then $|x+y|_p = \\max(|x|_p,|y|_p)$. So among three pairwise distances, the two largest must be equal.</li>\n  <li><strong>Every point inside a ball is its center.</strong> If $y$ lies in $\\overline{B}(x,r) = \\{z : |z-x|_p \\le r\\}$, then $\\overline{B}(y,r) = \\overline{B}(x,r)$.</li>\n  <li><strong>Balls are clopen.</strong> A $p$-adic ball is both open and closed. The topology is totally disconnected — no nontrivial connected sets.</li>\n</ul>\n\n<p>A short reason for ultrametricity: $v_p(x+y) \\ge \\min(v_p(x),v_p(y))$ (factors of $p$ survive addition), and exponentiating by $-\\log p$ flips the inequality.</p>\n\n"
+          "html": "<section id=\"ultra\">\n<h2>3. A strange geometry</h2>\n<p>We take three numbers and measure their three $3$-adic distances. The picture shows the numbers from $0$ to $26$. Two numbers in different large circles have the distance $1$. In the same large circle, but in different small circles, they have the distance $\\frac13$, and in the same small circle $\\frac19$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "padic-planes",
           "params": {
-            "widgetId": "w4",
-            "titleTag": "span",
-            "hintTag": "span",
-            "title": "W4 · Ultrametric triangle",
-            "hint": "three integers in $\\mathbb{Z}_p$",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"w4-p\">$p=$</label><input type=\"number\" id=\"w4-p\" value=\"2\" min=\"2\" step=\"1\" style=\"width:70px\">\n    <label for=\"w4-a\">$a=$</label><input type=\"number\" id=\"w4-a\" value=\"17\" step=\"1\" style=\"width:90px\">\n    <label for=\"w4-b\">$b=$</label><input type=\"number\" id=\"w4-b\" value=\"5\" step=\"1\" style=\"width:90px\">\n    <label for=\"w4-c\">$c=$</label><input type=\"number\" id=\"w4-c\" value=\"6\" step=\"1\" style=\"width:90px\">\n    <button id=\"w4-go\">check</button>\n  </div>"
-              },
-              {
-                "kind": "readout",
-                "id": "w4-out"
-              }
-            ],
-            "bodyScript": "  const out = $('#w4-out');\n  function go(){\n    const p = parseInt($('#w4-p').value,10);\n    const a = parseInt($('#w4-a').value,10);\n    const b = parseInt($('#w4-b').value,10);\n    const c = parseInt($('#w4-c').value,10);\n    if(!isPrime(p)){ out.textContent='p must be prime'; return; }\n    function d(x,y){ if(x===y) return 0; return Math.pow(p, -vpInt(x-y,p)); }\n    const dab = d(a,b), dbc = d(b,c), dac = d(a,c);\n    const arr = [dab,dbc,dac].slice().sort((u,v)=>v-u);\n    const isIsoc = Math.abs(arr[0]-arr[1]) < 1e-12;\n    out.textContent =\n      `|a-b|_${p} = ${dab.toPrecision(4)}\\n` +\n      `|b-c|_${p} = ${dbc.toPrecision(4)}\\n` +\n      `|a-c|_${p} = ${dac.toPrecision(4)}\\n` +\n      `sorted: ${arr.map(x=>x.toPrecision(4)).join(' \\u2265 ')}\\n` +\n      (isIsoc ? 'two largest agree \\u2014 isosceles, as forced by the ultrametric.' :\n                'distances strict \\u2014 this would violate the ultrametric if inputs were valid!');\n  }\n  $('#w4-go').addEventListener('click', go);\n  go();"
+            "widgetId": "w-triangle",
+            "title": "Triangles",
+            "hint": "drag the three numbers",
+            "figure": "triangle"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w4"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Totally disconnected topology is the structural punchline. In $\\mathbb{R}$, connected intervals are the building blocks of analysis; in $\\mathbb{Q}_p$, the only connected subsets are single points. Instead the building blocks are <em>balls</em>, and the collection of balls forms a basis of clopens that is nested rather than overlapping: any two balls are either disjoint or one contains the other.</p>\n\n"
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> If $|x|_p\\ne|y|_p$, then $|x+y|_p=\\max(|x|_p,|y|_p)$. So in every triangle at least two sides are equal, and the third one is not longer.</div>\n<p><strong>Proof.</strong> Let $|x|_p\\gt|y|_p$. Then $|x+y|_p\\le|x|_p$. On the other hand $x=(x+y)-y$, so $|x|_p\\le\\max(|x+y|_p,|y|_p)$. The maximum cannot be $|y|_p$, so $|x|_p\\le|x+y|_p$. For the triangle we use this for the two differences whose sum is the third one. $\\square$</p>\n<p>The <strong>ball</strong> with the centre $x$ and the radius $r$ is the set of all $z$ with $|z-x|_p\\le r$. If $r=p^{-k}$ and $x$ is an integer, then the integers in this ball are the numbers $z=x$ mod $p^k$.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./point-set-topology.html#metric\">Metric spaces</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "padic-planes",
+          "params": {
+            "widgetId": "w-balls",
+            "title": "Two balls",
+            "hint": "drag the centres $x$ and $y$; choose the radii",
+            "figure": "balls",
+            "controls": "<div class=\"row\" id=\"ba-r\" role=\"group\" aria-label=\"Choose the yellow radius\"><span class=\"small\">yellow radius</span><button type=\"button\" data-v=\"0\">$1$</button><button type=\"button\" data-v=\"1\">$\\frac13$</button><button type=\"button\" data-v=\"2\">$\\frac19$</button></div><div class=\"row\" id=\"ba-s\" role=\"group\" aria-label=\"Choose the blue radius\"><span class=\"small\">blue radius</span><button type=\"button\" data-v=\"0\">$1$</button><button type=\"button\" data-v=\"1\">$\\frac13$</button><button type=\"button\" data-v=\"2\">$\\frac19$</button></div>"
+          }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> Every point of a ball in $\\mathbb Q_p$ is a centre of it. Two balls are disjoint, or one contains the other. Every ball of radius $r\\gt0$ is open and closed.</div>\n<p><strong>Proof.</strong> Let $|y-x|_p\\le r$. If $|z-x|_p\\le r$, then $|z-y|_p\\le\\max(|z-x|_p,|x-y|_p)\\le r$, and also the other way round. This is the first claim, and the second one follows from it: a common point is a centre of both balls. A ball is open, because it contains the ball of the same radius around each of its points. If $y$ is not in the ball, then the ball of radius $r$ around $y$ is disjoint from it. So the complement is open too. $\\square$</p>\n<p>For two points $x\\ne y$ there is a ball that contains $x$ and not $y$. It is open and its complement is open. So no connected set contains two points: $\\mathbb Q_p$ is <strong>totally disconnected</strong>. There are no intervals and no paths.</p>\n<h3 id=\"tree\">The tree</h3>\n<p>The ball $\\mathbb Z_p$ consists of $p$ balls of radius $\\frac1p$, one for each remainder mod $p$. Each of them consists of $p$ balls of radius $\\frac1{p^2}$, and so on. If we draw a line from each ball to the $p$ balls inside it, we get a tree. A $p$-adic integer is an infinite path from the root down. Two numbers are close to each other if their paths stay together for a long time.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -127,7 +171,19 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./point-set-topology.html#metric\">Metric spaces</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -136,37 +192,80 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"expand\">\n<h2>3. p-adic expansions</h2>\n<p>Every $x\\in \\mathbb{Z}_p$ (the $p$-adic integers, to be defined precisely in a moment) has a unique expansion\n$$x = a_0 + a_1 p + a_2 p^2 + a_3 p^3 + \\cdots, \\qquad a_i \\in \\{0,1,\\ldots,p-1\\}.$$\nFor a non-negative integer $n$, the expansion terminates: it is exactly the base-$p$ representation. For a rational $a/b$ with $\\gcd(b,p)=1$, the expansion is eventually periodic. Rationals with $p\\mid b$ need a finite <em>negative</em> tail and live in $\\mathbb{Q}_p\\setminus\\mathbb{Z}_p$.</p>\n<p>The ring structure on these expansions is usual base-$p$ arithmetic with carries propagating to the <em>right</em> — toward higher powers of $p$. Addition and multiplication do not depend on \"where the expansion ends\" because $p^n\\to 0$ in $|\\cdot|_p$.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w2",
-            "titleTag": "span",
-            "hintTag": "span",
-            "title": "W2 · p-adic expansion",
-            "hint": "integer or rational $a/b$ with $\\gcd(b,p)=1$",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"w2-p\">$p=$</label><input type=\"number\" id=\"w2-p\" value=\"5\" min=\"2\" step=\"1\" style=\"width:70px\">\n    <label for=\"w2-a\">$a=$</label><input type=\"number\" id=\"w2-a\" value=\"-1\" step=\"1\" style=\"width:110px\">\n    <label for=\"w2-b\">$b=$</label><input type=\"number\" id=\"w2-b\" value=\"1\" step=\"1\" style=\"width:110px\">\n    <label for=\"w2-d\">digits</label><input type=\"number\" id=\"w2-d\" value=\"10\" min=\"1\" max=\"14\" step=\"1\" style=\"width:70px\">\n    <button id=\"w2-go\">expand</button>\n  </div>"
-              },
-              {
-                "kind": "readout",
-                "id": "w2-out"
-              }
-            ],
-            "bodyScript": "  const out = $('#w2-out');\n  function go(){\n    const p = parseInt($('#w2-p').value,10);\n    const a = parseInt($('#w2-a').value,10);\n    const b = parseInt($('#w2-b').value,10);\n    const D = Math.max(1, Math.min(14, parseInt($('#w2-d').value,10)||10));\n    if(!isPrime(p)){ out.textContent='p must be prime'; return; }\n    if(b===0){ out.textContent='b cannot be zero'; return; }\n    if(vpInt(b,p)>0){ out.textContent=`gcd(b,p) must be 1; your b has v_${p}(b)=${vpInt(b,p)}.\\nfor such x the expansion begins at p^{-k}; try b coprime to p.`; return; }\n    const digs = digitsOfRatInZp(a, b, p, D);\n    if(!digs){ out.textContent='inversion failed'; return; }\n    // check periodicity on the first half\n    let period = null;\n    for(let L=1; L<=Math.floor(D/2); L++){\n      let ok = true;\n      for(let i=0;i+L<D;i++){\n        if(digs[i]!==digs[i+L]){ ok=false; break; }\n      }\n      if(ok){ period=L; break; }\n    }\n    const line = digs.map((d,i)=> (i===0?'':' + ') + (d===0 && i>0 ? '0' : d) + (i===0?'':'\\u00b7'+p+(i===1?'':'^'+i))).join('');\n    const vec = digs.join(' ');\n    out.textContent =\n      `x = ${a}/${b}  in base ${p}\\n` +\n      `digits a_0 a_1 a_2 ... : ${vec}  + O(${p}^${D})\\n` +\n      `x \\u2248 ${line} + \\u2026\\n` +\n      (period ? `eventually periodic, period \\u2264 ${period}` : 'no short period detected in window');\n  }\n  $('#w2-go').addEventListener('click', go);\n  go();"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w2"
+          "html": "<section id=\"expand\">\n<h2>4. Digits</h2>\n<p>To name a path in the tree, we choose a number from $0$ to $p-1$ at each step. These are the digits of the number. A real number has infinitely many digits to the right of the point, and they belong to smaller and smaller powers of $10$. Here the small powers are $p,p^2,p^3,\\dots$</p>\n<div class=\"ok\"><strong>Theorem.</strong> Every $x\\in\\mathbb Z_p$ can be written in exactly one way as\n<p style=\"text-align:center\">$\\displaystyle x=a_0+a_1p+a_2p^2+a_3p^3+\\cdots,\\qquad a_i\\in\\{0,1,\\dots,p-1\\}.$</p></div>\n<p><strong>Proof.</strong> There is a fraction $\\frac ab$ with $|x-\\frac ab|_p\\lt1$, and $p$ does not divide $b$, because $|\\frac ab|_p\\le1$. So we can solve $b\\,a_0=a$ mod $p$ with exactly one digit $a_0$. Then $|x-a_0|_p\\lt1$, that is, $x=a_0+p\\,x_1$ with $x_1\\in\\mathbb Z_p$. Now we do the same with $x_1$, and so on. The rest after $n$ steps is $p^nx_n$, and it goes to $0$. $\\square$</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p class=\"small\">Example: in $\\mathbb{Z}_5$, $-1 = 4 + 4\\cdot 5 + 4\\cdot 5^2 + \\cdots$ because $(p-1)\\sum_{i\\ge 0} p^i = -1$ under $|\\cdot|_p$. Every negative integer has an infinite expansion.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "padic-planes",
+          "params": {
+            "widgetId": "w-digits",
+            "title": "Find the digits",
+            "hint": "click a cell to change its digit",
+            "figure": "digits"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>For an integer $n\\ge0$ this is the usual way to write $n$ in base $p$, and only finitely many digits are not $0$. We calculate as usual, digit by digit, and carry to the next higher power of $p$. For $-1$ all digits are $p-1$. We can also see it with the geometric series:</p>\n<p style=\"text-align:center\">$\\displaystyle (p-1)(1+p+p^2+\\cdots)=(p-1)\\cdot\\frac1{1-p}=-1.$</p>\n<p>$\\mathbb Z_p$ contains every fraction whose denominator is not divisible by $p$. And as for decimal numbers, the digits of $x$ are periodic from some place on if and only if $x$ is a fraction. So most $p$-adic integers are not fractions.</p>\n<p>For $x\\in\\mathbb Q_p$ we write $x=p^nu$ and get an expansion that begins with $a_n\\,p^n$, where $n=v_p(x)$ can be negative. There are only finitely many negative powers. For example, in $\\mathbb Q_3$ we have $\\frac56=\\frac13\\cdot\\frac52=1\\cdot3^{-1}+2+3+3^2+\\cdots$, because $\\frac52=1+\\frac32=1+3\\cdot\\frac12$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./iwasawa-theory.html#iwasawa-algebra\">Iwasawa theory</a> · Iwasawa algebra $\\Lambda$</div>\n    <div><a href=\"./p-adic-numbers.html#hensel\">p-adic numbers</a> · Hensel lifting</div>\n    <div><a href=\"./perfectoid-spaces.html#digits\">Perfectoid spaces</a> · Sums with and without carrying</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
+        }
+      ]
+    },
+    {
+      "id": "inv",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"inv\">\n<h2>5. A tower of remainders</h2>\n<p>There is a second way to describe a path in the tree. We do not give the digits, but the points through which the path goes: the remainder mod $p$, then mod $p^2$, then mod $p^3$, and so on. These remainders must fit together: $x_{n+1}$ must have the remainder $x_n$ mod $p^n$. We call such a tower of remainders <strong>compatible</strong>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "padic-planes",
+          "params": {
+            "widgetId": "w-tower",
+            "title": "Remainders that fit together",
+            "hint": "drag the residue in each row",
+            "figure": "tower"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> $\\mathbb Z_p$ is the ring of all sequences $(x_1,x_2,x_3,\\dots)$ with $x_n\\in\\mathbb Z/p^n$ and $x_{n+1}=x_n$ mod $p^n$ for all $n$. We add and multiply them in each row. This ring is called the <strong>inverse limit</strong>:\n<p style=\"text-align:center\">$\\displaystyle \\mathbb Z_p=\\varprojlim\\,\\mathbb Z/p^n.$</p></div>\n<p><strong>Proof.</strong> The number $x=a_0+a_1p+\\cdots$ gives the remainders $x_n=a_0+\\cdots+a_{n-1}p^{n-1}$. From a compatible sequence we read the digits one after another. Sums and products of numbers give sums and products of remainders. $\\square$</p>\n<p>In particular $\\mathbb Z_p/p^n\\mathbb Z_p=\\mathbb Z/p^n$. So to calculate in $\\mathbb Z_p$ up to an error $p^n$ means to calculate mod $p^n$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> $\\mathbb Z_p$ is compact.</div>\n<p><strong>Proof.</strong> Take any sequence in $\\mathbb Z_p$. There are only $p$ balls of radius $\\frac1p$, so one of them contains infinitely many terms. Inside it one of the $p$ smaller balls contains infinitely many terms, and so on. We get a path in the tree, and a part of the sequence converges to it. $\\square$</p>\n<p>So every closed ball in $\\mathbb Q_p$ is compact, as in $\\mathbb R$. A field with a nontrivial absolute value that is complete and in which the closed balls are compact is called a <strong>local field</strong>. As a topological space $\\mathbb Z_p$ is homeomorphic to the Cantor set.</p>\n<p>The tower also gives a method to solve equations. A polynomial equation with integer coefficients has a solution in $\\mathbb Z_p$ if and only if it has a solution mod $p^n$ for every $n$. This is again an argument with infinitely many points in one of finitely many branches.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -179,159 +278,7 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./iwasawa-theory.html#iwasawa-algebra\">Iwasawa theory</a> · Iwasawa algebra $\\Lambda$</div>\n    <div><a href=\"./p-adic-numbers.html#hensel\">p-adic numbers</a> · Hensel lifting</div>\n    <div><a href=\"./perfectoid-spaces.html#digits\">Perfectoid spaces</a> · Sums with and without carrying</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n\n\n\n</section>\n\n"
-        }
-      ]
-    },
-    {
-      "id": "inv",
-      "blocks": [
-        {
-          "type": "raw",
-          "html": "<section id=\"inv\">\n<h2>4. $\\mathbb{Z}_p$ as an inverse limit</h2>\n<p>The cleanest definition: set\n$$\\mathbb{Z}_p = \\varprojlim_{n} \\mathbb{Z}/p^n\\mathbb{Z}.$$\nAn element is a compatible tower $(x_1,x_2,x_3,\\ldots)$ with $x_n\\in \\mathbb{Z}/p^n$ and $x_{n+1}\\equiv x_n\\pmod{p^n}$. Compatibility is exactly the statement that the digits $a_0,a_1,\\ldots$ are consistent across precisions.</p>\n<p>Concretely,</p>\n<table class=\"plain\">\n<thead><tr><th>$n$</th><th>$x_n \\in \\mathbb{Z}/p^n$</th><th>meaning</th></tr></thead>\n<tbody>\n<tr><td>1</td><td>$a_0$</td><td>residue mod $p$</td></tr>\n<tr><td>2</td><td>$a_0 + a_1 p$</td><td>residue mod $p^2$</td></tr>\n<tr><td>3</td><td>$a_0 + a_1 p + a_2 p^2$</td><td>residue mod $p^3$</td></tr>\n<tr><td>$\\vdots$</td><td>$\\vdots$</td><td>$\\vdots$</td></tr>\n</tbody>\n</table>\n<p>The topology is the projective-limit topology from the discrete $\\mathbb{Z}/p^n$, making $\\mathbb{Z}_p$ compact, Hausdorff, and totally disconnected — homeomorphic to a Cantor set. It is also a commutative ring, integral domain, and in fact a complete DVR with residue field $\\mathbb{F}_p$.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w2b",
-            "titleTag": "span",
-            "hintTag": "span",
-            "title": "Inverse system view",
-            "hint": "a compatible tower",
-            "layout": [
-              {
-                "kind": "svg",
-                "id": "w2b-svg",
-                "viewBox": "0 0 720 160",
-                "width": 720,
-                "height": 160
-              }
-            ],
-            "bodyScript": "  const svg = $('#w2b-svg');\n  const labels = ['\\u2124/p','\\u2124/p\\u00b2','\\u2124/p\\u00b3','\\u2124/p\\u2074','\\u2124/p\\u2075'];\n  const y = 70;\n  const xs = [80, 200, 330, 460, 590];\n  labels.forEach((L,i)=>drawNode(svg, xs[i], y, L, {r:28,fontSize:13, stroke:'var(--cyan)'}));\n  for(let i=labels.length-1;i>0;i--){\n    drawArrow(svg, [xs[i], y], [xs[i-1], y], {color:'var(--mute)', curve:0, markerId:'w2b-arr'});\n  }\n  const zp = SVG('text',{x:700, y:y+5, 'text-anchor':'end', 'font-size':14, fill:'var(--yellow)', 'font-weight':600});\n  zp.textContent = '\\u2190 \\u2124_p';\n  svg.appendChild(zp);\n  const cap = SVG('text',{x:360, y:130, 'text-anchor':'middle','font-size':12, fill:'var(--mute)'});\n  cap.textContent = 'reduction maps \\u2124/p^{n+1} \\u2192 \\u2124/p^n';\n  svg.appendChild(cap);"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w2b"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n\n"
-        }
-      ]
-    },
-    {
-      "id": "tree",
-      "blocks": [
-        {
-          "type": "raw",
-          "html": "<section id=\"tree\">\n<h2>5. The p-adic tree</h2>\n<p>Here is the picture to imprint. Represent $\\mathbb{Z}_p$ as a rooted tree: the root is the full ring; at level 1 the root has $p$ children, one for each residue class mod $p$; each of those has $p$ children, one for each residue mod $p^2$ refining the parent; and so on. Each infinite downward path corresponds to a unique element of $\\mathbb{Z}_p$, namely the compatible tower of its residues.</p>\n\n<p><strong>Distance is shared depth.</strong> Two elements $x,y\\in\\mathbb{Z}_p$ are close iff they agree modulo a high power of $p$, iff their paths in the tree share a long initial segment. Explicitly,\n$$|x-y|_p = p^{-n} \\iff x\\equiv y\\pmod{p^n},\\ x\\not\\equiv y\\pmod{p^{n+1}}.$$\nThat is why $\\mathbb{Z}_p$ is homeomorphic to a Cantor set: its leaves at infinity are exactly the branches of a complete infinite tree.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w3",
-            "titleTag": "span",
-            "hintTag": "span",
-            "title": "W3 · The p-adic tree",
-            "hint": "click a node to expand, hover to see its coset",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"w3-p\">$p=$</label>\n    <select id=\"w3-p\"><option>2</option><option selected>3</option><option>5</option></select>\n    <label for=\"w3-d\">max depth</label>\n    <select id=\"w3-d\"><option>3</option><option selected>4</option><option>5</option></select>\n    <button id=\"w3-reset\">reset</button>\n    <span class=\"pill\" id=\"w3-info\">hover a node</span>\n  </div>"
-              },
-              {
-                "kind": "svg",
-                "id": "w3-svg",
-                "viewBox": "0 0 760 420",
-                "width": 760,
-                "height": 420
-              }
-            ],
-            "bodyScript": "  const svg = $('#w3-svg'), info = $('#w3-info');\n  let p = 3, maxDepth = 4;\n  // state: each node keyed by its digit tuple string, { expanded: bool }\n  let state = new Map();\n\n  function keyFor(digits){ return digits.join(','); }\n  function valueOf(digits){ // lift residue in Z/p^n given digits\n    let s = 0, pw = 1;\n    for(const d of digits){ s += d*pw; pw*=p; }\n    return s;\n  }\n  function powP(n){ let r=1; for(let i=0;i<n;i++) r*=p; return r; }\n\n  function render(){\n    svg.innerHTML = '';\n    const W = 760, H = 420;\n    // compute positions: at depth d, node gets an x-slot proportional to its cumulative digits\n    // We'll walk and place visible nodes in rows.\n    const rowY = d => 40 + d*(H-80)/Math.max(1,maxDepth);\n\n    // root\n    const rootX = W/2;\n    const rootY = rowY(0);\n    const nodes = []; // {x,y,digits,depth}\n    const edges = []; // {x1,y1,x2,y2}\n\n    function visit(digits, xMin, xMax){\n      const depth = digits.length;\n      const x = (xMin+xMax)/2;\n      const y = rowY(depth);\n      nodes.push({x,y,digits:digits.slice(),depth});\n      const st = state.get(keyFor(digits));\n      if(st && st.expanded && depth < maxDepth){\n        const w = (xMax - xMin);\n        for(let d=0; d<p; d++){\n          const cxMin = xMin + w*d/p;\n          const cxMax = xMin + w*(d+1)/p;\n          const childDigits = digits.concat([d]);\n          const cx = (cxMin+cxMax)/2;\n          const cy = rowY(depth+1);\n          edges.push({x1:x,y1:y,x2:cx,y2:cy, lbl:String(d)});\n          visit(childDigits, cxMin, cxMax);\n        }\n      }\n    }\n    visit([], 40, W-40);\n\n    // draw edges first\n    edges.forEach(e=>{\n      const ln = SVG('line',{x1:e.x1,y1:e.y1,x2:e.x2,y2:e.y2,stroke:'var(--line)','stroke-width':1.2});\n      svg.appendChild(ln);\n      const tx = (e.x1+e.x2)/2 + 6;\n      const ty = (e.y1+e.y2)/2;\n      const t = SVG('text',{x:tx,y:ty,'font-size':10,fill:'var(--mute)'});\n      t.textContent = e.lbl;\n      svg.appendChild(t);\n    });\n    // draw nodes\n    nodes.forEach(n=>{\n      const isRoot = n.depth===0;\n      const st = state.get(keyFor(n.digits)) || {};\n      const leafAtMax = n.depth === maxDepth;\n      const expanded = !!st.expanded;\n      const color = isRoot ? 'var(--yellow)' : (leafAtMax ? 'var(--violet)' : (expanded ? 'var(--cyan)' : 'var(--blue)'));\n      const r = isRoot ? 22 : 14;\n      const circ = SVG('circle',{cx:n.x,cy:n.y,r, fill:'var(--panel2)', stroke:color,'stroke-width':1.8, style:'cursor:pointer'});\n      svg.appendChild(circ);\n      const label = isRoot ? '\\u2124_p' : String(valueOf(n.digits));\n      const t = SVG('text',{x:n.x,y:n.y+4,'text-anchor':'middle','font-size':isRoot?13:11, fill:'var(--ink)','font-weight':600, style:'cursor:pointer;pointer-events:none'});\n      t.textContent = label;\n      svg.appendChild(t);\n      // interactions\n      circ.addEventListener('click', ()=>{\n        if(n.depth === maxDepth) return;\n        const k = keyFor(n.digits);\n        const s = state.get(k) || {expanded:false};\n        s.expanded = !s.expanded;\n        state.set(k, s);\n        render();\n      });\n      circ.addEventListener('mouseenter', ()=>{\n        if(isRoot){ info.textContent = '\\u2124_p (whole ring)'; return; }\n        const val = valueOf(n.digits);\n        const mod = powP(n.depth);\n        info.textContent = `${val} + ${p}^${n.depth}\\u2124_p  (coset in \\u2124/${p}^${n.depth} = ${val})`;\n      });\n    });\n  }\n\n  function reset(){\n    state = new Map();\n    state.set('', {expanded:true}); // root expanded by default\n    render();\n  }\n  $('#w3-p').addEventListener('change', ()=>{ p = parseInt($('#w3-p').value,10); reset(); });\n  $('#w3-d').addEventListener('change', ()=>{ maxDepth = parseInt($('#w3-d').value,10); reset(); });\n  $('#w3-reset').addEventListener('click', reset);\n  p = parseInt($('#w3-p').value,10);\n  maxDepth = parseInt($('#w3-d').value,10);\n  reset();"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w3"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n<p>Convergence becomes visual: a sequence $x_n\\to x$ iff, for every $k$, eventually all $x_n$ lie in the same subtree of depth $k$ as $x$.</p>\n</section>\n\n"
-        }
-      ]
-    },
-    {
-      "id": "qp",
-      "blocks": [
-        {
-          "type": "raw",
-          "html": "<section id=\"qp\">\n<h2>6. $\\mathbb{Q}_p$ and completion</h2>\n<p>Define $\\mathbb{Q}_p$ as the completion of $\\mathbb{Q}$ with respect to $|\\cdot|_p$ — the same Cauchy-sequence construction that produces $\\mathbb{R}$ from $|\\cdot|_\\infty$. It is a field, and $\\mathbb{Z}_p$ sits inside as the closed unit ball $\\{x : |x|_p \\le 1\\}$.</p>\n\n<p>Elements of $\\mathbb{Q}_p$ have expansions</p>\n$$x = \\sum_{i=N}^{\\infty} a_i p^i, \\qquad a_i \\in \\{0,\\ldots,p-1\\},\\ N\\in\\mathbb{Z},$$\n<p>where $N = v_p(x)$ is the location of the first nonzero digit. The left-infinite part is unavailable; all the action is to the <em>right</em>, toward higher powers of $p$.</p>\n\n<div class=\"note\"><strong>Structure summary.</strong> $\\mathbb{Q}_p$ is a complete non-Archimedean local field with residue field $\\mathbb{F}_p$, uniformizer $p$, and ring of integers $\\mathbb{Z}_p = \\{|x|_p\\le 1\\}$. Its unit group is $\\mathbb{Z}_p^\\times = \\{|x|_p=1\\}$, and $\\mathbb{Q}_p^\\times \\cong p^{\\mathbb{Z}}\\times \\mathbb{Z}_p^\\times$.</div>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w6",
-            "titleTag": "span",
-            "hintTag": "span",
-            "title": "W6 · Convergence comparison",
-            "hint": "same series, two absolute values",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"w6-series\">series</label>\n    <select id=\"w6-series\">\n      <option value=\"pn\">$\\sum p^n$</option>\n      <option value=\"factp\">$\\sum n! \\cdot p^n$</option>\n      <option value=\"fact\">$\\sum n!$</option>\n      <option value=\"invn\">$\\sum 1/n$</option>\n    </select>\n    <label for=\"w6-p\">$p=$</label><input type=\"number\" id=\"w6-p\" value=\"3\" min=\"2\" step=\"1\" style=\"width:70px\">\n    <label for=\"w6-N\">terms</label><input type=\"number\" id=\"w6-N\" value=\"12\" min=\"2\" max=\"24\" step=\"1\" style=\"width:80px\">\n    <button id=\"w6-go\">plot</button>\n  </div>"
-              },
-              {
-                "kind": "svg",
-                "id": "w6-svg",
-                "viewBox": "0 0 720 240",
-                "width": 720,
-                "height": 240
-              },
-              {
-                "kind": "readout",
-                "id": "w6-out"
-              }
-            ],
-            "bodyScript": "  const svg = $('#w6-svg'), out = $('#w6-out');\n  function term(n, series, p){\n    if(series==='pn') return 1;      // multiplied by p^n below\n    if(series==='factp'){ let f=1; for(let i=1;i<=n;i++) f*=i; return f; }\n    if(series==='fact'){ let f=1; for(let i=1;i<=n;i++) f*=i; return f; }\n    if(series==='invn') return n===0 ? 0 : 1/n;\n    return 0;\n  }\n  function power(n, series, p){ // multiplier by power of p\n    if(series==='pn') return Math.pow(p,n);\n    if(series==='factp') return Math.pow(p,n);\n    return 1;\n  }\n  function termValue(n, series, p){ return term(n,series,p) * power(n,series,p); }\n\n  // For |.|_p we track v_p of the *partial sum*, not just the term.\n  // Over Z, vp(sum) can be computed incrementally but we just use BigInt-like accumulation.\n  function run(){\n    const series = $('#w6-series').value;\n    const p = parseInt($('#w6-p').value,10);\n    const N = Math.max(2, Math.min(24, parseInt($('#w6-N').value,10)||12));\n    if(!isPrime(p)){ out.textContent='p must be prime'; return; }\n    svg.innerHTML = '';\n    const W = 720, H = 240, padL=40, padR=20, padT=20, padB=30;\n    const innerW = W-padL-padR, innerH = H-padT-padB;\n    // axes\n    svg.appendChild(SVG('line',{x1:padL,y1:H-padB,x2:W-padR,y2:H-padB,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:padL,y1:padT,x2:padL,y2:H-padB,stroke:'var(--line)'}));\n\n    // accumulate\n    let sumReal = 0;\n    const absInf = [], absP = [];\n    // for vp we need integer arithmetic when possible\n    let intNum = 0, intDen = 1; // track rational sum for exact v_p when terms are rational/integer\n    const trackRat = (series==='pn' || series==='factp' || series==='fact' || series==='invn');\n\n    for(let n=0;n<=N;n++){\n      const tv = termValue(n, series, p);\n      sumReal += tv;\n      absInf.push(Math.abs(sumReal));\n      // v_p of partial sum\n      let vp = 0;\n      if(series==='invn'){\n        // sum_{k=1..n} 1/k has denominator = lcm; v_p computed via rational\n        if(n>=1){\n          // increment: intNum/intDen += 1/n\n          // new = (intNum*n + intDen)/(intDen*n)\n          const newNum = intNum*n + intDen;\n          const newDen = intDen*n;\n          const g = gcd(newNum, newDen);\n          intNum = newNum/g; intDen = newDen/g;\n        }\n        if(intNum===0) vp = Infinity;\n        else vp = vpInt(intNum, p) - vpInt(intDen, p);\n      } else {\n        // integer series: track integer sum\n        if(n===0){\n          intNum = tv; intDen = 1;\n        } else {\n          intNum = intNum + tv; intDen = 1;\n        }\n        vp = (intNum===0) ? Infinity : vpInt(intNum, p);\n      }\n      const absv = (vp===Infinity) ? 0 : Math.pow(p, -vp);\n      absP.push(absv);\n    }\n    // plot two lines: blue = log(|S_n|_\\infty + 1), yellow = |S_n|_p (scaled)\n    // Use log scale for inf, linear for p\n    const infMax = Math.max(1, ...absInf);\n    const pMax = Math.max(1e-6, ...absP);\n    // draw infinity curve (log scale)\n    function logScale(v){ return Math.log(1+v) / Math.log(1+infMax); }\n    // plot\n    const step = innerW / N;\n    // |.|_\\infty curve\n    let d1 = '';\n    absInf.forEach((v,i)=>{\n      const x = padL + step*i;\n      const y = H-padB - innerH*logScale(v);\n      d1 += (i===0?'M':'L') + x + ' ' + y + ' ';\n    });\n    svg.appendChild(SVG('path',{d:d1,fill:'none',stroke:'var(--pink)','stroke-width':2}));\n    // |.|_p curve\n    let d2 = '';\n    absP.forEach((v,i)=>{\n      const x = padL + step*i;\n      const y = H-padB - innerH*(v/pMax);\n      d2 += (i===0?'M':'L') + x + ' ' + y + ' ';\n    });\n    svg.appendChild(SVG('path',{d:d2,fill:'none',stroke:'var(--yellow)','stroke-width':2}));\n    // legend\n    const lg1 = SVG('text',{x:padL+10,y:padT+14,'font-size':12,fill:'var(--pink)'});\n    lg1.textContent = '|S_n|_\\u221E  (log scale)';\n    svg.appendChild(lg1);\n    const lg2 = SVG('text',{x:padL+10,y:padT+30,'font-size':12,fill:'var(--yellow)'});\n    lg2.textContent = `|S_n|_${p}`;\n    svg.appendChild(lg2);\n    // final diagnosis\n    const finInf = absInf[absInf.length-1];\n    const finP   = absP[absP.length-1];\n    const trendP = (absP.length>2 && absP[absP.length-1] < absP[1]);\n    out.textContent =\n      `N=${N}  p=${p}  series=${series}\\n` +\n      `|S_N|_\\u221E = ${finInf.toExponential(3)}   |S_N|_${p} = ${finP.toExponential(3)}\\n` +\n      (trendP ? `p-adically the partial sums are shrinking \\u2192 convergent in \\u211A_${p}.` :\n                `p-adically no shrinkage detected in this window.`);\n  }\n  $('#w6-go').addEventListener('click', run);\n  run();"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w6"
-        },
-        {
-          "type": "widget",
-          "slug": "modular-arithmetic-clock",
-          "params": {
-            "widgetId": "w-padic-mult-clock",
-            "title": "Multiplication mod 7 — the cyclic structure",
-            "hint": "drag a · when gcd(a,7)=1 the orbit visits every nonzero residue, so $(\\mathbb{Z}/7)^\\times$ is cyclic",
-            "kind": "multiplication",
-            "params": {
-              "n": 7,
-              "a": 3
-            }
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-padic-mult-clock"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n<p class=\"small\">Striking cases: $\\sum p^n$ diverges in $\\mathbb{R}$ but converges to $1/(1-p)$ in $\\mathbb{Q}_p$; $\\sum n!$ diverges in $\\mathbb{R}$ but <em>converges</em> in every $\\mathbb{Q}_p$ because $v_p(n!)\\to\\infty$.</p>\n</section>\n\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -340,41 +287,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"hensel\">\n<h2>7. Hensel's lemma</h2>\n<p><strong>Hensel's lemma (first form).</strong> Let $f(x)\\in\\mathbb{Z}_p[x]$ and $x_0\\in\\mathbb{Z}_p$ with $f(x_0)\\equiv 0\\pmod p$ and $f'(x_0)\\not\\equiv 0\\pmod p$. Then there is a unique $x\\in\\mathbb{Z}_p$ with $f(x)=0$ and $x\\equiv x_0\\pmod p$.</p>\n\n<p>Think of this as Newton's method with automatic quadratic convergence. Given $x_n$ with $f(x_n)\\equiv 0\\pmod{p^{n+1}}$, set\n$$x_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)}.$$\nSince $f'(x_n)$ is a unit mod $p$, this is well-defined in $\\mathbb{Z}_p$; a Taylor-expansion argument shows $f(x_{n+1})\\equiv 0\\pmod{p^{2n+2}}$.</p>\n\n<p><strong>Example.</strong> In $\\mathbb{Z}_7$, does $\\sqrt{2}$ exist? Try $f(x)=x^2-2$. We need $x_0^2\\equiv 2\\pmod 7$. Since $3^2=9\\equiv 2\\pmod 7$, take $x_0=3$. Then $f'(3)=6\\not\\equiv 0\\pmod 7$. Hensel says a unique lift exists, and the Newton iteration gives it digit by digit.</p>\n\n"
+          "html": "<section id=\"hensel\">\n<h2>6. From a remainder to a solution</h2>\n<p>It is easy to solve an equation mod $p$: we try all $p$ remainders. When does such a solution give a solution in $\\mathbb Z_p$? We look at the equation $x^2=c$ for $p=3$. We go from the solutions mod $3^n$ to the solutions mod $3^{n+1}$. A solution mod $3^{n+1}$ that has the remainder $a$ mod $3^n$ is called a <strong>lift</strong> of $a$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "padic-planes",
           "params": {
-            "widgetId": "w5",
-            "titleTag": "span",
-            "hintTag": "span",
-            "title": "W5 · Hensel lift step-by-step",
-            "hint": "$f(x)=x^2-k$, solve $x^2=k$ in $\\mathbb{Z}_p$",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"w5-p\">$p=$</label><input type=\"number\" id=\"w5-p\" value=\"7\" min=\"2\" step=\"1\" style=\"width:70px\">\n    <label for=\"w5-k\">$k=$</label><input type=\"number\" id=\"w5-k\" value=\"2\" step=\"1\" style=\"width:80px\">\n    <label for=\"w5-x0\">$x_0=$</label><input type=\"number\" id=\"w5-x0\" value=\"3\" step=\"1\" style=\"width:80px\">\n    <label for=\"w5-n\">steps</label><input type=\"number\" id=\"w5-n\" value=\"6\" min=\"1\" max=\"12\" step=\"1\" style=\"width:70px\">\n    <button id=\"w5-go\">lift</button>\n  </div>"
-              },
-              {
-                "kind": "readout",
-                "id": "w5-out"
-              }
-            ],
-            "bodyScript": "  const out = $('#w5-out');\n  function go(){\n    const p = parseInt($('#w5-p').value,10);\n    const k = parseInt($('#w5-k').value,10);\n    const x0 = parseInt($('#w5-x0').value,10);\n    const N = Math.max(1, Math.min(12, parseInt($('#w5-n').value,10)||6));\n    if(!isPrime(p)){ out.textContent='p must be prime'; return; }\n    // Check hypotheses\n    const f0 = ((x0*x0 - k) % p + p) % p;\n    if(f0 !== 0){ out.textContent=`Hensel needs f(x_0) \\u2261 0 (mod p).  Here ${x0}\\u00b2-${k} \\u2261 ${f0} (mod ${p}).`; return; }\n    const df0 = ((2*x0) % p + p) % p;\n    if(df0 === 0){ out.textContent=`Hensel needs f'(x_0) \\u2262 0 (mod p).  Here 2\\u00b7${x0} \\u2261 0 (mod ${p}).`; return; }\n    // Iterate Newton-in-Z/p^n form: lift modulo p^{n} increasing.\n    // We compute x_n \\in Z/p^{n+1} such that x_n^2 \\equiv k (mod p^{n+1}).\n    const lines = [`f(x)=x\\u00b2-${k},  p=${p},  x_0=${x0}  (seed mod ${p})`];\n    let pn = p; // modulus starts at p (we have x_0 mod p)\n    let x  = ((x0 % pn) + pn) % pn;\n    lines.push(`n=0   x_0 \\u2261 ${x} (mod ${pn})   f(x_0) \\u2261 ${(x*x - k) % pn} (mod ${pn})`);\n    for(let n=1; n<=N; n++){\n      const newPn = pn * p;\n      // lift: find a in {0,..,p-1} with (x + a*pn)^2 \\u2261 k (mod newPn)\n      // (x^2 - k) + 2*x*a*pn \\u2261 0 (mod p^{n+1})\n      // a \\u2261 -((x^2 - k)/pn) * (2x)^{-1}  (mod p)\n      const delta = (x*x - k);\n      // make sure delta is divisible by pn\n      const deltaOverPn = Math.round(delta / pn);\n      // inverse of 2x mod p\n      const inv2x = modpow(((2*x)%p+p)%p, p-2, p);\n      let a = ((-deltaOverPn * inv2x) % p + p) % p;\n      const xNew = x + a*pn;\n      const fv = (xNew*xNew - k);\n      lines.push(`n=${n}   digit a_${n} = ${a}   x_${n} \\u2261 ${xNew} (mod ${newPn})   f(x_${n}) \\u2261 ${((fv % newPn)+newPn)%newPn} (mod ${newPn})`);\n      x = xNew; pn = newPn;\n    }\n    lines.push(`\\nLift converges: sqrt(${k}) \\u2208 \\u2124_${p} with digits a_0 a_1 ... giving x = ${x} (mod ${pn}).`);\n    out.textContent = lines.join('\\n');\n  }\n  $('#w5-go').addEventListener('click', go);\n  go();"
+            "widgetId": "w-lift",
+            "title": "Which solutions go on?",
+            "hint": "move $c$",
+            "figure": "lift",
+            "controls": "<div class=\"row\"><label for=\"li-c\">$c$</label><input id=\"li-c\" type=\"range\" min=\"0\" max=\"26\" step=\"1\" value=\"2\" aria-label=\"The number c\"><span id=\"li-c-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w5"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The take-away: in $\\mathbb{Z}_p$, \"approximate solution mod $p$\" plus \"derivative is a unit\" always promotes to an exact root. This is why $p$-adic fields behave so well for deformation arguments.</p>\n\n"
+          "html": "<div class=\"ok\"><strong>Hensel's lemma.</strong> Let $f$ be a polynomial with coefficients in $\\mathbb Z_p$, and let $a\\in\\mathbb Z_p$ with $f(a)=0$ mod $p$ and $f'(a)\\ne0$ mod $p$. Then there is exactly one $x\\in\\mathbb Z_p$ with $f(x)=0$ and $x=a$ mod $p$.</div>\n<p><strong>Proof.</strong> Suppose that $a_n$ is a solution mod $p^n$ with $a_n=a$ mod $p$. We look for a solution mod $p^{n+1}$ of the form $a_n+p^nt$. The Taylor formula gives</p>\n<p style=\"text-align:center\">$\\displaystyle f(a_n+p^nt)=f(a_n)+p^nt\\,f'(a_n)\\quad\\text{mod }p^{n+1},$</p>\n<p>because the other terms contain $p^{2n}$. Now $f(a_n)=p^nb$, so we need $b+t\\,f'(a_n)=0$ mod $p$. Since $f'(a_n)=f'(a)\\ne0$ mod $p$, there is exactly one $t$ mod $p$. So in each step there is exactly one way to go on, and the $a_n$ converge to the solution $x$. $\\square$</p>\n<p>This is Newton's method. The step $a\\mapsto a-\\frac{f(a)}{f'(a)}$ even doubles the number of correct digits each time. In $\\mathbb R$ we need a good starting point. Here a solution mod $p$ is good enough.</p>\n<p><strong>Example.</strong> Is there a $\\sqrt2$ in $\\mathbb Z_7$? Mod $7$ we have $3^2=2$, and $f'(3)=6\\ne0$ for $f(x)=x^2-2$. So there is exactly one square root of $2$ that begins with the digit $3$. The other one begins with $4$. Here is a program that finds the first digits. Change the prime, or the starting value.</p>"
         },
         {
           "type": "raw",
-          "html": "\n<p>Try the lift yourself. The sandbox below uses BigInt so the modulus $p^{k+1}$ can grow without overflow; edit the seed, the prime, or the polynomial and re-run with Cmd/Ctrl-Enter.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "widget",
@@ -383,15 +323,31 @@
             "widgetId": "w-hensel-sandbox",
             "title": "Hensel-lift sandbox",
             "hint": "edit and Cmd/Ctrl+Enter to run · prelude includes gcd, mod, factor, isPrime, primes, pow",
-            "initialCode": "// Hensel-lift sqrt(2) inside Z_7 starting from x = 3 (since 3^2 = 9 = 2 mod 7).\n// Newton step:  x  <-  x - (x^2 - 2) * (2x)^(-1)   (mod p^(k+1))\n// We use BigInt so the modulus p^(k+1) can grow without rounding.\nlet x = 3n;\nconst p = 7n;\nfor (let k = 0; k < 5; k++) {\n  const pk = p ** BigInt(k + 1);\n  // (2x) is a unit mod p (p is odd) so it is a unit mod p^(k+1) too.\n  // Tiny invert-by-search: pedagogical, not asymptotic — pk stays small.\n  let inv = 0n;\n  for (let t = 1n; t < pk; t++) {\n    if ((2n * x * t) % pk === 1n) { inv = t; break; }\n  }\n  const f = ((x * x - 2n) % pk + pk) % pk;\n  x = ((x - f * inv) % pk + pk) % pk;\n  console.log('mod ' + pk + ': x = ' + x + ', x^2 mod pk = ' + ((x * x) % pk));\n}\n// Try changing the seed (e.g. x = 4n  <- since 4^2 = 16 = 2 mod 7) or the prime.\n",
+            "initialCode": "// Hensel-lift sqrt(2) inside Z_7 starting from x = 3 (since 3^2 = 9 = 2 mod 7).\n// Newton step:  x  <-  x - (x^2 - 2) * (2x)^(-1)   (mod p^(k+1))\n// We use BigInt so the modulus p^(k+1) can grow without rounding.\nlet x = 3n;\nconst p = 7n;\nfor (let k = 0; k < 5; k++) {\n  const pk = p ** BigInt(k + 1);\n  // (2x) is a unit mod p (p is odd) so it is a unit mod p^(k+1) too.\n  // Tiny invert-by-search: pedagogical, not asymptotic — pk stays small.\n  let inv = 0n;\n  for (let t = 1n; t < pk; t++) {\n    if ((2n * x * t) % pk === 1n) { inv = t; break; }\n  }\n  const f = ((x * x - 2n) % pk + pk) % pk;\n  x = ((x - f * inv) % pk + pk) % pk;\n  console.log('mod ' + pk + ': x = ' + x + ', x^2 mod pk = ' + ((x * x) % pk));\n}\n// Start with 4n instead of 3n, or choose another odd prime together with a solution of x^2 = 2 mod p.\n",
             "prelude": "math",
             "rows": 14,
             "runLabel": "Run"
           }
         },
         {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
           "type": "widget-script",
           "ref": "w-hensel-sandbox"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<h3>Squares</h3>\n<p>For an odd prime $p$ we can now find all squares in $\\mathbb Q_p$. A unit is a square if and only if it is a square mod $p$, because $f'(a)=2a$ is a unit. And $p^nu$ is a square if and only if $n$ is even and $u$ is a square. So if $u$ is a unit that is not a square, then every number $x\\ne0$ is a square times one of the four numbers $1,\\ u,\\ p,\\ up$.</p>\n<p>For $p=2$ the derivative $2a$ is never a unit. But there is a stronger form of the lemma: it is enough that $|f(a)|_p\\lt|f'(a)|_p^2$. With $a=1$ it follows that a unit $u\\in\\mathbb Z_2$ is a square if $u=1$ mod $8$. This is also necessary, because the square of every odd number is $1$ mod $8$. So $\\sqrt{17}$ is in $\\mathbb Q_2$, but $\\sqrt5$ is not.</p>\n<p><strong>Another example.</strong> The polynomial $x^{p-1}-1$ has $p-1$ different roots mod $p$, by Fermat's little theorem. Its derivative is not $0$ there. So $\\mathbb Z_p$ contains $p-1$ solutions of $x^{p-1}=1$, one for each remainder other than $0$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -408,7 +364,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -417,15 +377,20 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"newton-polygons\">\n<h2>8. Newton polygons</h2>\n<p>For $f(x) = a_0 + a_1 x + \\cdots + a_n x^n \\in \\mathbb{Q}_p[x]$ with $a_0 a_n \\ne 0$, plot the points $(i, v_p(a_i))$ in the plane (skipping $i$ with $a_i = 0$, which sit at height $+\\infty$). The <strong>Newton polygon</strong> of $f$ is the lower convex hull of this finite point set, read from $(0, v_p(a_0))$ on the left to $(n, v_p(a_n))$ on the right. It is a piecewise-linear graph with finitely many segments of strictly increasing slope.</p>\n\n<p><strong>Newton-polygon theorem.</strong> Let the segments of the polygon have geometric slopes $-m_1 < -m_2 < \\cdots < -m_r$ and horizontal lengths $\\ell_1, \\ldots, \\ell_r$ (so $\\ell_1 + \\cdots + \\ell_r = n$). Then $f$ has exactly $\\ell_j$ roots in $\\overline{\\mathbb{Q}_p}$ of $p$-adic valuation $m_j$, counted with multiplicity. In other words: the slopes (negated) read off the valuations of the roots, and the horizontal lengths count the roots at each valuation.</p>\n\n<p><strong>Worked example.</strong> Take $f(x) = x^3 - x - p$, so $(a_0,a_1,a_2,a_3) = (-p,-1,0,1)$ and the relevant points are $(0,1)$, $(1,0)$, $(3,0)$. The lower hull goes from $(0,1)$ to $(1,0)$ &mdash; slope $-1$, length $1$ &mdash; then horizontally to $(3,0)$ &mdash; slope $0$, length $2$. So $f$ has one root of valuation $1$ and two roots of valuation $0$ (units). The unit roots come from reducing $f \\bmod p$: $f \\equiv x^3-x = x(x-1)(x+1) \\pmod p$, two of whose roots ($\\pm 1$) lift by Hensel. The third root is the small one of valuation $1$.</p>\n\n<p><strong>Eisenstein as a corollary.</strong> If $f(x) = x^n + a_{n-1}x^{n-1} + \\cdots + a_0$ has $v_p(a_i) \\ge 1$ for $i&lt;n$ and $v_p(a_0) = 1$, the polygon is a single segment from $(0,1)$ to $(n,0)$ of slope $-1/n$. Every root has valuation $1/n$, which is not an integer, so $f$ cannot factor over $\\mathbb{Q}_p$ &mdash; that is the Eisenstein irreducibility test, recovered from a single-slope-of-$1/n$ polygon.</p>\n\n<div class=\"note\"><strong>Use cases.</strong> Newton polygons factor a polynomial over $\\mathbb{Q}_p$ into pieces whose roots share a common valuation, classify ramification of the resulting extensions, and feed directly into the next section. They also detect irreducibility (single slope with $\\gcd(\\text{numerator},n)=1$) and locate $p$-adic roots without computing them.</div>\n\n"
+          "html": "<section id=\"newton-polygons\">\n<h2>7. Roots from a picture</h2>\n<p>A polynomial over $\\mathbb Q_p$ may have no roots in $\\mathbb Q_p$, but it has roots in a larger field. In section 8 we will see that $v_p$ extends to such a field in exactly one way. The values can then be fractions, for example $v_p(\\sqrt p)=\\frac12$. We can read the valuations of the roots from the coefficients, without calculating the roots.</p>\n<div class=\"ok\"><strong>Definition.</strong> Let $f=a_0+a_1x+\\cdots+a_nx^n$ with $a_0a_n\\ne0$. For each $a_i\\ne0$ draw the point $(i,v_p(a_i))$. The <strong>Newton polygon</strong> of $f$ is the lower edge of the convex hull of these points. Think of a rope that is stretched below the points.</div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "padic-newton-polygon",
+          "slug": "padic-planes",
           "params": {
             "widgetId": "w-padic-newton",
-            "title": "The Newton polygon reads root valuations off its slopes",
-            "hint": "set each v_p(a_i); the lower-hull slopes give the root valuations"
+            "title": "A rope below the points",
+            "hint": "drag the points up and down",
+            "figure": "newton"
           }
         },
         {
@@ -433,12 +398,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-padic-newton"
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> If the Newton polygon has a side of length $\\ell$ (measured along the horizontal axis) and slope $-m$, then $f$ has exactly $\\ell$ roots of valuation $m$, counted with multiplicity.</div>\n<p><strong>Proof.</strong> We may divide by $a_n$, so let $a_n=1$. Let $m_1\\le m_2\\le\\dots\\le m_n$ be the valuations of the roots. Up to the sign, $a_{n-k}$ is the sum of all products of $k$ roots. The smallest possible valuation of such a product is $m_1+\\cdots+m_k$, so the point over $n-k$ is at this height or above it. If $m_k\\lt m_{k+1}$, only one product has this valuation, so the point is exactly at this height. These points are the corners, and between two of them the slope is $-m_k$. $\\square$</p>\n<p><strong>Example.</strong> Let $f=x^3-x-p$. The points are $(0,1)$, $(1,0)$ and $(3,0)$. So there is one root of valuation $1$, and there are two roots of valuation $0$. Mod $p$ we have $f=x(x-1)(x+1)$. For $p\\ne2$ these are three different roots, and Hensel's lemma gives three roots in $\\mathbb Z_p$.</p>\n<h3>Irreducible polynomials</h3>\n<p>The extension of $v_p$ is unique, so two roots of an irreducible polynomial over $\\mathbb Q_p$ have the same valuation. So if the polygon has two sides of different slopes, then $f$ is a product of two polynomials over $\\mathbb Q_p$, with these two groups of roots. In the other direction we get <strong>Eisenstein's criterion</strong>: let $a_n=1$, let $p$ divide $a_0,\\dots,a_{n-1}$, and let $p^2$ not divide $a_0$. Then all roots have the valuation $\\frac1n$. A factor of degree $k$ has a constant term of valuation $\\frac kn$, and this is an integer only for $k=0$ and $k=n$. So $f$ is irreducible over $\\mathbb Q_p$. If its coefficients are in $\\mathbb Q$, it is then also irreducible over $\\mathbb Q$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -447,7 +412,15 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebra.html#extensions\">Field extensions and minimal polynomials</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -455,7 +428,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -464,15 +441,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"padic-ramification\">\n<h2>9. Extensions of $\\mathbb{Q}_p$ and ramification</h2>\n<p>A finite extension $L/\\mathbb{Q}_p$ inherits a unique absolute value extending $|\\cdot|_p$. Its valuation ring $\\mathcal{O}_L = \\{x\\in L : |x|\\le 1\\}$ has a unique maximal ideal $\\mathfrak{m}_L = (\\pi)$ generated by a <strong>uniformizer</strong>, and the residue field $\\mathcal{O}_L/\\mathfrak{m}_L$ is a finite extension $\\mathbb{F}_{p^f}$ of $\\mathbb{F}_p$. Two invariants control everything: the <strong>ramification index</strong> $e = v_L(p)$ and the <strong>residue degree</strong> $f = [\\mathbb{F}_{p^f}:\\mathbb{F}_p]$.</p>\n\n<p>They satisfy the fundamental identity $ef = [L:\\mathbb{Q}_p]$, and the extension splits canonically as $\\mathbb{Q}_p \\subseteq L^{ur} \\subseteq L$, where $L^{ur}$ is the maximal unramified subextension (degree $f$, lifted from $\\mathbb{F}_{p^f}/\\mathbb{F}_p$) and $L/L^{ur}$ is totally ramified of degree $e$, generated by an Eisenstein uniformizer $\\pi$.</p>\n\n<p><strong>Tame versus wild.</strong> The extension is <strong>tamely ramified</strong> when $\\gcd(e,p)=1$ and <strong>wildly ramified</strong> when $p\\mid e$. Tame extensions are obtained by adjoining an $e$-th root of a uniformizer, governed by characters of $\\mu_{e}\\subset \\mathbb{F}_{p^f}^\\times$. Wild ramification is genuinely $p$-adic &mdash; for example $\\mathbb{Q}_p(\\zeta_{p^n})/\\mathbb{Q}_p$ is totally ramified of degree $p^{n-1}(p-1)$ and wildly so for $n\\ge 2$.</p>\n\n<p><strong>Krasner's lemma.</strong> If $\\alpha\\in\\overline{\\mathbb{Q}_p}$ has conjugates $\\alpha=\\alpha_1,\\ldots,\\alpha_n$ over $\\mathbb{Q}_p$ and $\\beta$ satisfies $|\\beta-\\alpha|<|\\alpha-\\alpha_i|$ for $i\\ge 2$, then $\\mathbb{Q}_p(\\alpha)\\subseteq \\mathbb{Q}_p(\\beta)$. The corollary used everywhere: two Eisenstein polynomials of the same degree whose coefficients are sufficiently close $p$-adically define the <em>same</em> extension. Roots are continuous in coefficients, and the assignment polynomial $\\mapsto$ extension factors through a small open ball.</p>\n\n<div class=\"note\"><strong>Looking ahead.</strong> Local class field theory packages all abelian extensions of $\\mathbb{Q}_p$ into the units $\\mathbb{Z}_p^\\times$ via the local reciprocity map $\\mathbb{Q}_p^\\times \\to \\Gal(\\mathbb{Q}_p^{ab}/\\mathbb{Q}_p)$. Newton polygons and the $e,f$ decomposition are the local computations that feed it.</div>\n\n"
+          "html": "<section id=\"padic-ramification\">\n<h2>8. Larger fields</h2>\n<p>The field $\\mathbb R$ has only one larger finite extension, $\\mathbb C$. The field $\\mathbb Q_p$ has many. For $p=3$ the numbers $2$, $3$ and $6$ are not squares in $\\mathbb Q_3$, so we get three quadratic fields. How do we measure the size of a number there? The numbers $\\alpha=a+b\\sqrt d$ and $a-b\\sqrt d$ should have the same size, and their product is $a^2-db^2$. We call this product the <strong>norm</strong> of $\\alpha$. So the valuation of $\\alpha$ must be $\\frac12v_3(a^2-db^2)$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "padic-ramification-tower",
+          "slug": "padic-planes",
           "params": {
             "widgetId": "w-padic-ram",
-            "title": "Ramification of extensions of $\\mathbb{Q}_p$",
-            "hint": "set e and f; tame ⟺ gcd(e,p)=1"
+            "title": "New sizes",
+            "hint": "drag the number; choose the field",
+            "figure": "values",
+            "controls": "<div class=\"row\" id=\"va-d\" role=\"group\" aria-label=\"Choose the field\"><span class=\"small\">field</span><button type=\"button\" data-v=\"2\">$\\mathbb Q_3(\\sqrt2)$</button><button type=\"button\" data-v=\"3\">$\\mathbb Q_3(\\sqrt3)$</button><button type=\"button\" data-v=\"6\">$\\mathbb Q_3(\\sqrt6)$</button></div>"
           }
         },
         {
@@ -480,20 +463,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-padic-ram"
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> Let $L$ be an extension of $\\mathbb Q_p$ of degree $n$. Then $|\\cdot|_p$ extends in exactly one way to an absolute value of $L$. It is $|\\alpha|=|N(\\alpha)|_p^{1/n}$, and $L$ is complete. Here $N(\\alpha)$, the norm, is the product of the $n$ images of $\\alpha$ under the embeddings of $L$ into an algebraic closure $\\overline{\\mathbb Q_p}$.</div>\n<p>As in $\\mathbb Q_p$, the numbers with $|\\alpha|\\le1$ form a ring $\\mathcal O_L$, and the numbers with $|\\alpha|\\lt1$ form its only maximal ideal $\\mathfrak m$. This ideal has one generator $\\pi$, a <strong>uniformizer</strong>: a number with the largest absolute value below $1$. Two numbers describe the extension.</p>\n<ul>\n<li>The <strong>ramification index</strong> $e$ says how fine the sizes are: the valuations in $L$ are the multiples of $\\frac1e$, and $p=\\pi^eu$ with a unit $u$.</li>\n<li>The <strong>residue degree</strong> $f$ says how many new remainders there are: $\\mathcal O_L/\\mathfrak m$ is the field with $p^f$ elements.</li>\n</ul>\n<div class=\"ok\"><strong>Theorem.</strong> $e\\,f=[L:\\mathbb Q_p]$.</div>\n<p>This is the local form of the formula for <a href=\"./algebraic-number-theory.html#ramification\">primes in number fields</a>. There a prime can also split into several primes. Here there is only one.</p>\n<table class=\"plain small\" style=\"max-width:480px\">\n<thead><tr><th>Field</th><th>$e$</th><th>$f$</th><th>Uniformizer</th><th>Remainders</th></tr></thead>\n<tbody>\n<tr><th>$\\mathbb Q_3(\\sqrt2)$</th><td>$1$</td><td>$2$</td><td>$3$</td><td>$\\mathbb F_9$</td></tr>\n<tr><th>$\\mathbb Q_3(\\sqrt3)$</th><td>$2$</td><td>$1$</td><td>$\\sqrt3$</td><td>$\\mathbb F_3$</td></tr>\n<tr><th>$\\mathbb Q_3(\\sqrt6)$</th><td>$2$</td><td>$1$</td><td>$\\sqrt6$</td><td>$\\mathbb F_3$</td></tr>\n</tbody></table>\n<p>By our list of the squares, every odd prime $p$ gives exactly three quadratic fields: one with $e=1$ and two with $e=2$.</p>\n<h3>Two kinds of extensions</h3>\n<p>If $e=1$, the extension is <strong>unramified</strong>. For each $f$ there is exactly one such field. We get it by adding the roots of unity of order $p^f-1$, and it belongs to the field with $p^f$ elements. If $f=1$, the extension is <strong>totally ramified</strong>. Then $\\pi$ is a root of an Eisenstein polynomial of degree $e$, and $L=\\mathbb Q_p(\\pi)$. In the other direction, a root of an Eisenstein polynomial of degree $n$ has the valuation $\\frac1n$, so it gives a totally ramified extension.</p>\n<p>Every $L$ consists of these two steps: $\\mathbb Q_p\\subseteq L^{\\rm ur}\\subseteq L$, where the first step is unramified of degree $f$ and the second one is totally ramified of degree $e$.</p>\n<p>The ramification is <strong>tame</strong> if $p$ does not divide $e$, and <strong>wild</strong> if it does. If $L$ is totally and tamely ramified, then $L=\\mathbb Q_p(\\sqrt[e]{\\pi_0})$ for some $\\pi_0\\in\\mathbb Z_p$ of valuation $1$. Wild extensions are much more complicated. For example, adding the roots of unity of order $p^n$ gives a totally ramified extension of degree $p^{n-1}(p-1)$. For $n=1$ it is tame, and for $n\\ge2$ it is wild.</p>\n<h3>Close polynomials give the same field</h3>\n<div class=\"ok\"><strong>Krasner's lemma.</strong> Let $\\alpha$ and $\\beta$ be algebraic over $\\mathbb Q_p$. If $\\beta$ is closer to $\\alpha$ than every other root $\\alpha'$ of the minimal polynomial of $\\alpha$, that is, $|\\beta-\\alpha|\\lt|\\alpha'-\\alpha|$ for all $\\alpha'$, then $\\mathbb Q_p(\\alpha)\\subseteq\\mathbb Q_p(\\beta)$.</div>\n<p><strong>Proof.</strong> Let $\\sigma$ be an automorphism of $\\overline{\\mathbb Q_p}$ that fixes $\\mathbb Q_p(\\beta)$. It keeps the absolute value, so $|\\beta-\\sigma\\alpha|=|\\beta-\\alpha|$, and $|\\alpha-\\sigma\\alpha|\\le\\max(|\\alpha-\\beta|,|\\beta-\\sigma\\alpha|)=|\\beta-\\alpha|$. So $\\sigma\\alpha$ is not one of the other roots, that is, $\\sigma\\alpha=\\alpha$. This is true for all $\\sigma$, so $\\alpha\\in\\mathbb Q_p(\\beta)$. $\\square$</p>\n<p>If we change the coefficients of an irreducible polynomial only a little, its roots also move only a little. So the new polynomial gives the same fields. The Eisenstein polynomials of a given degree form a compact set, so they give only finitely many fields. The same works over each unramified field, and there is one of these for each degree. So $\\mathbb Q_p$ has only finitely many extensions of each degree in $\\overline{\\mathbb Q_p}$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebra.html#extensions\">Field extensions and minimal polynomials</a></li>\n    <li><a href=\"./algebraic-number-theory.html#ramification\">Ideal factorization and ramification</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./perfectoid-spaces.html#roots\">Perfectoid spaces</a> · Adjoining all p-power roots of p</div>\n    <div><a href=\"./positive-characteristic-ag.html#artin-schreier\">Positive-characteristic algebraic geometry</a> · Wild ramification and Artin–Schreier covers</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -502,7 +477,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebra.html#extensions\">Field extensions and minimal polynomials</a></li>\n    <li><a href=\"./algebraic-number-theory.html#ramification\">Ideal factorization and ramification</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./perfectoid-spaces.html#roots\">Perfectoid spaces</a> · Adjoining all p-power roots of p</div>\n    <div><a href=\"./positive-characteristic-ag.html#artin-schreier\">Positive-characteristic algebraic geometry</a> · Wild ramification and Artin–Schreier covers</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -511,45 +506,33 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"localglobal\">\n<h2>10. The local&ndash;global (Hasse) principle</h2>\n<p>Having built one completion per prime plus the Archimedean place $\\mathbb{R}$, a natural question is how much a global problem over $\\mathbb{Q}$ is controlled by its behavior at each completion. For an equation $f(x_1,\\ldots,x_n)=0$ with rational coefficients, say it satisfies the <strong>local&ndash;global principle</strong> if\n$$f=0\\ \\text{has a nonzero rational solution}\\iff f=0\\ \\text{has a nonzero solution in }\\mathbb{R}\\ \\text{and in every }\\mathbb{Q}_p.$$\nThe left-to-right direction is automatic; the deep content is the reverse direction, which says local solvability at every place is <em>sufficient</em> for global solvability.</p>\n\n<p><strong>Hasse&ndash;Minkowski.</strong> For a quadratic form $Q(x_1,\\ldots,x_n)$ over $\\mathbb{Q}$, $Q$ represents zero nontrivially over $\\mathbb{Q}$ iff it does so over $\\mathbb{R}$ and over every $\\mathbb{Q}_p$. Checking $\\mathbb{R}$ is a signature condition; checking $\\mathbb{Q}_p$ reduces to finitely many Hilbert symbols, via Hensel's lemma on the non-zero-discriminant primes. So an infinite question becomes a finite calculation.</p>\n\n<p><strong>Failure for higher degree.</strong> The principle fails for cubics: Selmer's famous $3x^3+4y^3+5z^3=0$ has solutions in $\\mathbb{R}$ and every $\\mathbb{Q}_p$ but none in $\\mathbb{Q}$. The gap between \"locally solvable\" and \"globally solvable\" is organized: for Brauer&ndash;Severi varieties it is controlled by the Brauer group of $\\mathbb{Q}$, and for elliptic curves by the Tate&ndash;Shafarevich group $\\text{Ш}(E/\\mathbb{Q})$. Obstruction theory turns the failure itself into arithmetic.</p>\n\n<div class=\"note\"><strong>Heuristic.</strong> Think of solving $f=0$ at each place as asking local witnesses. For quadratic forms over $\\mathbb{Q}$ the witnesses always assemble into a global solution. For higher degree they might not, and the difference lives in cohomology groups attached to $G_\\mathbb{Q}$.</div>\n\n"
+          "html": "<section id=\"localglobal\">\n<h2>9. All primes together</h2>\n<p>We want to know if an equation has a rational solution. If it has one, then it also has a solution in $\\mathbb R$ and in every $\\mathbb Q_p$, because these fields contain $\\mathbb Q$. So one field without a solution is enough to prove that there is no rational solution. For example, $x^2+y^2=3$ has no rational solution. After multiplication by a common denominator we would have $x^2+y^2=3z^2$ with integers that have no common factor. Mod $3$ the squares are $0$ and $1$, so $3$ divides $x$ and $y$. Then $9$ divides $3z^2$, and $3$ divides $z$ too.</p>\n<p>The question is if these tests are enough. We look at the equation $ax^2+by^2=z^2$, and a solution must not be $(0,0,0)$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "padic-planes",
           "params": {
-            "widgetId": "w7",
-            "titleTag": "span",
-            "hintTag": "span",
-            "title": "W7 &middot; Local solvability check",
-            "hint": "$ax^2+by^2=c$ over $\\mathbb{R}$ and $\\mathbb{Q}_p$",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"w7-a\">$a=$</label><input type=\"number\" id=\"w7-a\" value=\"1\" step=\"1\" style=\"width:80px\">\n    <label for=\"w7-b\">$b=$</label><input type=\"number\" id=\"w7-b\" value=\"-2\" step=\"1\" style=\"width:80px\">\n    <label for=\"w7-c\">$c=$</label><input type=\"number\" id=\"w7-c\" value=\"1\" step=\"1\" style=\"width:80px\">\n    <label for=\"w7-p\">$p=$</label><input type=\"number\" id=\"w7-p\" value=\"7\" min=\"2\" step=\"1\" style=\"width:70px\">\n    <button id=\"w7-go\">check</button>\n  </div>"
-              },
-              {
-                "kind": "readout",
-                "id": "w7-out"
-              }
-            ],
-            "bodyScript": "  const out = $('#w7-out');\n  function go(){\n    const a = parseInt($('#w7-a').value,10);\n    const b = parseInt($('#w7-b').value,10);\n    const c = parseInt($('#w7-c').value,10);\n    const p = parseInt($('#w7-p').value,10);\n    if(!isPrime(p)){ out.textContent='p must be prime'; return; }\n    if(a===0 || b===0){ out.textContent='need a,b nonzero'; return; }\n    const lines = [];\n    // Real solvability: ax^2+by^2=c has real solutions iff c,a,b not forced to wrong signs.\n    // Over R, ax^2 takes all values of sign(a)*[0,\\u221E) and similarly for b, so ax^2+by^2 takes:\n    //   if a>0,b>0: [0,\\u221E); if a<0,b<0: (-\\u221E,0]; otherwise all of R.\n    let realOK;\n    if(a>0 && b>0) realOK = (c>=0);\n    else if(a<0 && b<0) realOK = (c<=0);\n    else realOK = true;\n    lines.push(`over \\u211d: ax\\u00b2+by\\u00b2 with (a,b)=(${a},${b}) reaches ${realOK?'c='+c+' \\u2713':'c='+c+' \\u2717 (sign obstruction)'}`);\n    // p-adic solvability heuristic: search modulo p^k for small k.\n    // For good primes (p odd, not dividing abc, and not p=2 special), Hensel usually lifts any smooth point.\n    // We do a brute search mod p^3, full residue range so the search is exhaustive\n    // for every selectable prime (e.g. p=13 needs 2197 cells per axis).\n    let pk = p*p*p; // p^3\n    let found = null;\n    let aborted = false;\n    // Hard cell-pair budget keeps the UI responsive even if the user picks a huge prime.\n    const MAX_PAIRS = 250000;\n    let tried = 0;\n    outer:\n    for(let x=0;x<pk;x++){\n      for(let y=0;y<pk;y++){\n        if(tried++ >= MAX_PAIRS){ aborted = true; break outer; }\n        if(((a*x*x + b*y*y - c) % pk + pk) % pk === 0){\n          // also require (x,y) not both \\u2261 0 mod p, to rule out trivial scaling\n          if(!(x%p===0 && y%p===0)){\n            found = [x,y]; break outer;\n          }\n        }\n      }\n    }\n    if(found){\n      lines.push(`over \\u211a_${p}: primitive solution mod ${p}\\u00b3 at (x,y)\\u2261(${found[0]},${found[1]}), Hensel lifts \\u2713`);\n    } else if(aborted){\n      lines.push(`over \\u211a_${p}: search aborted after ${MAX_PAIRS.toLocaleString()} pairs (window too small for p=${p}); inconclusive.`);\n    } else {\n      lines.push(`over \\u211a_${p}: no primitive solution found mod ${p}\\u00b3 in full residue range (genuine obstruction at this prime).`);\n    }\n    lines.push('');\n    if(aborted){\n      lines.push(`status at this place: inconclusive \\u2014 cannot conclude anything about \\u211a-solvability from a partial search.`);\n    } else if(realOK && found){\n      lines.push(`status: \\u211d \\u2713 and \\u211a_${p} \\u2713. Hasse\\u2013Minkowski needs solvability at every place (\\u211d and every \\u211a_q); this widget only checks one prime, so a global \\u211a-solution is consistent with the evidence but not yet proved.`);\n    } else if(!realOK && !found){\n      lines.push(`status: obstructed at \\u211d and \\u211a_${p}. Hasse\\u2013Minkowski rules out a global \\u211a-solution as soon as any single place is obstructed.`);\n    } else if(!realOK){\n      lines.push(`status: \\u211d obstruction. Hasse\\u2013Minkowski rules out a global \\u211a-solution as soon as any single place is obstructed.`);\n    } else {\n      lines.push(`status: \\u211a_${p} obstruction. Hasse\\u2013Minkowski rules out a global \\u211a-solution as soon as any single place is obstructed.`);\n    }\n    out.textContent = lines.join('\\n');\n  }\n  $('#w7-go').addEventListener('click', go);\n  go();"
+            "widgetId": "w-places",
+            "title": "Four tests",
+            "hint": "drag the point $(a,b)$",
+            "figure": "places"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w7"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p class=\"small\">Ostrowski told us there are no other places to check: $\\mathbb{R}$ plus one $\\mathbb{Q}_p$ per prime is the complete list. \"Solving at every place\" is therefore a finite, mechanisable check for quadratic forms.</p>\n\n"
+          "html": "<p>Why are four fields enough here? If the odd prime $p$ does not divide $a$ and $b$, there is always a solution in $\\mathbb Q_p$. Mod $p$ the numbers $ax^2$ take $\\frac{p+1}2$ values, and the numbers $1-by^2$ too. Together this is more than $p$, so they have a common value, and we get a solution of $ax^2+by^2=1$ mod $p$. In it $x$ or $y$ is not $0$ mod $p$, and we lift this one with Hensel's lemma. So there are only finitely many primes to test.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Hasse and Minkowski). A quadratic form $Q(x_1,\\dots,x_n)$ with rational coefficients has a rational zero other than $(0,\\dots,0)$ if and only if it has one in $\\mathbb R$ and in $\\mathbb Q_p$ for every prime $p$.</div>\n<p>One says that quadratic forms satisfy the <strong>local-global principle</strong>. The figure shows one more law.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Hilbert). For all rational numbers $a,b\\ne0$ the number of places of $\\mathbb Q$ where $ax^2+by^2=z^2$ has only the solution $(0,0,0)$ is finite and even.</div>\n<p>For two different odd primes $a=p$ and $b=q$ this is the law of <a href=\"./quadratic-reciprocity.html#reciprocity\">quadratic reciprocity</a>.</p>\n<h3>When it fails</h3>\n<p>For other equations the principle can fail. Selmer showed that $3x^3+4y^3+5z^3=0$ has a solution other than $(0,0,0)$ in $\\mathbb R$ and in every $\\mathbb Q_p$, but none in $\\mathbb Q$. This equation describes a curve of genus $1$. For an <a href=\"./elliptic-curves.html\">elliptic curve</a> $E$ the curves of this kind that belong to it form a group, the <strong>Tate-Shafarevich group</strong> of $E$. It measures how far the principle fails.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-number-theory.html#ramification\">Ideal factorization and ramification</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -558,7 +541,19 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-number-theory.html#ramification\">Ideal factorization and ramification</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -567,7 +562,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"why\">\n<h2>11. Why care</h2>\n<p>$p$-adic numbers are not exotic formalism; they reorganize number theory, algebraic geometry, and representation theory.</p>\n<ul>\n  <li><strong>Local-global (Hasse) principle.</strong> For quadratic forms over $\\mathbb{Q}$, a form represents zero globally iff it does so over $\\mathbb{R}$ and every $\\mathbb{Q}_p$. \"Check the problem at every place.\" It fails for higher-degree forms, but the failure itself is organized (Brauer groups, Tate–Shafarevich). See the sibling page on <a href=\"./quadratic-reciprocity.html\">quadratic reciprocity</a>.</li>\n  <li><strong>Reduction of elliptic curves.</strong> An elliptic curve $E/\\mathbb{Q}$ reduces mod $p$ for each prime, and whether the reduction is good, multiplicative, or additive is controlled by $p$-adic geometry. Forward to <a href=\"./elliptic-curves.html\">elliptic curves</a>.</li>\n  <li><strong>$\\ell$-adic Galois representations.</strong> The étale cohomology of a variety over $\\mathbb{Q}$ produces continuous representations $\\rho\\colon G_\\mathbb{Q}\\to\\mathrm{GL}_n(\\mathbb{Q}_\\ell)$ carrying deep arithmetic information (Frobenius traces $=$ point counts). Forward-linked in the <a href=\"./galois.html\">Galois</a> and <a href=\"./algebraic-number-theory.html\">ANT</a> pages.</li>\n  <li><strong>Completion = localization + analysis.</strong> Doing analysis at a prime ideal lets you use calculus (Newton's method, Taylor series, $p$-adic $L$-functions) exactly where the combinatorics of primes lives.</li>\n</ul>\n\n<div class=\"ok\"><strong>Mental picture to leave with.</strong> The rationals have one \"place at infinity\" (Euclidean distance) and one place per prime. Each place has a completion; together they form the <em>adèles</em>. Every global arithmetic phenomenon factors through its behavior at each place, and the $p$-adic places are rooted trees, not lines.</div>\n\n<p class=\"small\">Siblings in Wave 1: <a href=\"./quadratic-reciprocity.html\">quadratic reciprocity</a>, <a href=\"./additive-number-theory.html#question\">sums of squares</a>, <a href=\"./projective-plane.html\">projective plane</a>, <a href=\"./upper-half-plane-hyperbolic.html\">upper half-plane and hyperbolic geometry</a>.</p>\n</section>\n"
+          "html": "<section id=\"why\">\n<h2>10. Where to go next</h2>\n<p>There is a field $\\mathbb Q_p$ for each prime $p$, and there is $\\mathbb R$. Number theory often works in two steps: first we solve a problem in each of these fields, where we have limits, digits and Hensel's lemma. Then we try to put the answers together.</p>\n<ul>\n<li><strong>All fields at once.</strong> The <a href=\"./adeles-and-ideles.html\">adèles</a> put $\\mathbb R$ and all $\\mathbb Q_p$ into one ring.</li>\n<li><strong>Elliptic curves.</strong> For each $p$ we can look at an <a href=\"./elliptic-curves.html#torsion\">elliptic curve</a> mod $p$. The points over $\\mathbb Q_p$ connect this with the points over $\\mathbb Q$.</li>\n<li><strong>Representations.</strong> <a href=\"./galois-representations.html\">Galois representations</a> send symmetries of algebraic numbers to matrices with entries in $\\mathbb Q_\\ell$.</li>\n<li><strong>Valuations and pictures.</strong> <a href=\"./tropical-geometry.html#trop-tropicalization\">Tropical geometry</a> does with equations in several variables what the Newton polygon does with one.</li>\n<li><strong>Abelian extensions.</strong> <a href=\"./class-field-theory.html\">Class field theory</a> describes all abelian extensions of $\\mathbb Q_p$ with the group $\\mathbb Q_p^\\times$.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

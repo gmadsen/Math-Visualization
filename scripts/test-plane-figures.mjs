@@ -15,6 +15,7 @@ import { COVER, CURVES, FIGURES as ANALYSIS, LISTED, SWING, TERMS, covers, greed
 import { FIGURES as COHOMOLOGY, cech, degree, jumps, line as onLine, sections, sequence, top as topDegree } from '../js/figures/cohomology-planes-scene.mjs';
 import { CURVES as CUBICS, FIELDS, FIGURES as LFUNCTIONS, FORMS as EIGENFORMS, atOne, classNumber, corrected, curveCoefficients, curvePoints, etaProduct, kept, kronecker, lambda, onAxis, powers as primePowers, product as eulerProduct, trace as curveTrace, zeta } from '../js/figures/lfunction-planes-scene.mjs';
 import { CLASSES, FIELDS as ADJOINED, FIGURES as GALOIS, ROOTS4, SERIES, SIGNS, auto, conjugates, factored, fixed, generated, kept as keptRelations, order as orderOf, phi, powerOfTwo, realRoots } from '../js/figures/galois-planes-scene.mjs';
+import { FIGURES as PADIC, ball, nearest as nearestNumber, order, place, sides, size, solvable, squares, val as power, witness } from '../js/figures/padic-planes-scene.mjs';
 import { FIGURES as SURFACES, CHANGES, angle, corner, exists, follow, glued, hurwitz, missing, nearest, sheet } from '../js/figures/riemann-planes-scene.mjs';
 import { FIGURES as LIE, after, closure, conjugated, equal, kinds, parked, rotation, traceExp } from '../js/figures/lie-planes-scene.mjs';
 import { EQUATIONS, FIGURES as RINGS, NONZERO, PLANE_CURVES, above, away, bezout, colength, components, depth5, factors, fibreDim, minimal, primes as primeFactors, quotient, times, val } from '../js/figures/ring-planes-scene.mjs';
@@ -26,7 +27,7 @@ import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, n
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'complex-planes': COMPLEX, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'complex-planes': COMPLEX, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -157,6 +158,20 @@ test('Galois theory: permutations, automorphisms, fixed fields, derived series, 
   for (const [name, sizes] of Object.entries(CLASSES)) { const G = GROUPS[name], seen = new Set(), out = []; for (const a of G) { if (seen.has(key(a))) continue; const c = new Set(G.map((g) => key(then(then(g, a), inverse(g))))); c.forEach((x) => seen.add(x)); out.push(c.size); } assert.deepEqual(out.sort((a, b) => a - b), sizes); }
   assert.deepEqual([0, 2, 4, 6, 8, 10].map((a) => realRoots(a).length), [1, 1, 3, 3, 3, 3]);
   assert.deepEqual(Array.from({ length: 58 }, (_, i) => i + 3).filter((n) => powerOfTwo(phi(n))), [3, 4, 5, 6, 8, 10, 12, 15, 16, 17, 20, 24, 30, 32, 34, 40, 48, 51, 60]); assert.equal(factored(60), '2^2 · 3 · 5');
+});
+
+test('p-adic numbers: distances, nested balls, square roots, Newton polygons, the equation a·x² + b·y² = z²', () => {
+  assert.deepEqual([power(48, 2), power(-18, 3), power(0, 5)], [4, 2, Infinity]); assert.deepEqual([size(2, 3), size(0, 3), size(-1, 5), size(Infinity, 2)], ['1/9', '1', '5', '0']);
+  // Every number is found again from its place, and the ball of radius 3^−k round n holds exactly the numbers n mod 3^k.
+  for (let n = 0; n < 27; n++) { assert.equal(nearestNumber(place(n)), n); for (const k of [0, 1, 2, 3]) { const [c, r] = ball(n, k); for (let m = 0; m < 27; m++) assert.equal(Math.hypot(place(m)[0] - c[0], place(m)[1] - c[1]) < r, (m - n) % 3 ** k === 0, `${n} ${k} ${m}`); } }
+  assert.deepEqual([0, 1, 2, 3, 4, 5, 6, 7, 8].map((n) => order(n, 2)), [0, 3, 6, 1, 4, 7, 2, 5, 8]);
+  // A square that 3 does not divide has two roots at each step; 3 has a root mod 3 only; 9 has six roots mod 27.
+  for (let c = 0; c < 27; c++) if (c % 3) for (const k of [1, 2, 3]) assert.equal(squares(c, k).length, c % 3 === 1 ? 2 : 0);
+  assert.deepEqual([squares(3, 1), squares(3, 2), squares(9, 3)], [[0], [], [3, 6, 12, 15, 21, 24]]); assert.deepEqual(squares(7, 3), [13, 14]);
+  const falls = (/** @type {number[]} */ v) => sides(v).map((q) => [q.n, q.fall / q.n]);
+  assert.deepEqual(falls([1, 4, 1, 1, 0]), [[4, 1 / 4]]); assert.deepEqual(falls([4, 2, 0, 0, 0]), [[2, 2], [2, 0]]); assert.deepEqual(falls([0, 3, 1, 2, 4]), [[2, -0.5], [1, -1], [1, -2]]);
+  // The number of fields without a solution is even, and there is a small rational solution exactly if it is 0.
+  for (let a = -5; a <= 5; a++) for (let b = -5; b <= 5; b++) { if (!a || !b) continue; const bad = [0, 2, 3, 5].filter((p) => !solvable(a, b, p)).length, w = witness(a, b); assert.equal(bad % 2, 0); assert.equal(!!w, bad === 0); if (w) assert.equal(a * w[0] ** 2 + b * w[1] ** 2, w[2] ** 2); }
 });
 
 test('Riemann surfaces: charts, continuation, covers, gluings, hyperbolic polygons, divisors', () => {
