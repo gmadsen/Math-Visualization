@@ -1102,6 +1102,20 @@ const PAGES = [
     quiz: 'tr-algebraic',
   },
   {
+    // ZFC and ordinals. Plane figures of js/figures/zfc-planes.mjs: points and boxes to tap, buttons.
+    page: 'zfc-and-ordinals.html',
+    interact: [
+      { widget: 'w-zfc-build', click: '#bu-s [data-v="power"]' },
+      { widget: 'w-zfc-ordinals', click: '#w-zfc-ordinals-board [data-key="v0"]' },
+      { widget: 'w-zfc-sums', click: '#w-zfc-sums-board [data-key="b0"]' },
+      { widget: 'w-zfc-counting', click: '#w-zfc-counting-board [data-key="r3"]' },
+      { widget: 'w-zfc-choice', click: '#ch-r [data-v="near"]' },
+      { widget: 'w-zfc-continuum', click: '#w-zfc-continuum-board [data-key="a2"]' },
+      { widget: 'w-zfc-stages', click: '#st-a [data-v="3"]' },
+    ],
+    quiz: 'ordinal-arithmetic',
+  },
+  {
     // Logic. The figure module js/figures/proof-cells.mjs: a derivation built, cuts removed, heads cut; goals met and conceded.
     page: 'proof-theory.html',
     interact: [

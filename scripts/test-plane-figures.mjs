@@ -27,9 +27,10 @@ import { FIGURES as ELLIPTIC, SQUARE as LEMNISCATE, TWO, disc, multiples, onCurv
 import { FIGURES as MODULAR, CUBE, SQUARE, area, below, height, orbit, ratio, tau, turned } from '../js/figures/modular-planes-scene.mjs';
 import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, name, norm, product, roots, smallest } from '../js/figures/integer-planes-scene.mjs';
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
+import * as ZFC from '../js/figures/zfc-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'zfc-planes': ZFC.FIGURES, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -173,6 +174,19 @@ test('algebraic de Rham cohomology: differentials at a point, primitives, the pa
   // d(xⁿy) = (n·xⁿ⁻¹(x³ − x) + xⁿ(3x² − 1)/2)·dx/y at a value of x.
   for (const n of [0, 1, 2]) { const x = 1.7, sum = exact(n).reduce((s, c, k) => s + c * x ** k, 0); assert.ok(Math.abs(sum - (n * x ** (n - 1) * (x ** 3 - x) + (x ** n * (3 * x * x - 1)) / 2)) < 1e-9); }
   assert.deepEqual(reduce([0, 0, 0, 1, 0], 1).map(fraction), ['0', '3/5', '0', '0', '0']); assert.deepEqual(reduce(reduce([0, 0, 0, 0, 1], 2), 0).map(fraction), ['5/21', '0', '0', '0', '0']);
+});
+
+test('ZFC: finite sets, ordinals, sums, rules for counting and choosing, axioms below a height', () => {
+  const { ALEPHS, FAMILIES, FIVE, RULES, STAGES, STEPS, axioms, elements, leaves, make, ordinal, rank, rule, sum, written } = ZFC, bit = (m, i) => !!((m >> i) & 1);
+  assert.deepEqual(FIVE.map((s) => elements(s).length), [0, 1, 2, 3, 1]); assert.equal(STEPS.power(FIVE[1]), FIVE[2]); assert.equal(elements(STEPS.power(FIVE[2])).length, 4); assert.ok(elements(STEPS.power(FIVE[2])).includes(FIVE[4])); assert.equal(STEPS.union(FIVE[3]), FIVE[2]); assert.equal(STEPS.union(FIVE[0]), FIVE[0]); assert.equal(make([FIVE[1], FIVE[0], FIVE[1]]), FIVE[2]); assert.deepEqual([rank(FIVE[3]), leaves(FIVE[3])], [3, 4]);
+  // Of the 32 sets only 0, 1, 2, 3 and 4 are ordinals, and none of them contains {1}.
+  const good = Array.from({ length: 32 }, (_, m) => FIVE.map((__, i) => bit(m, i))).filter((on) => { const r = ordinal(on); return r.transitive && r.ordered; }); assert.deepEqual(good.map((on) => on.map(Number).join('')).sort(), ['00000', '10000', '11000', '11100', '11110']);
+  const w = Infinity; assert.equal(written(sum([1, 2, w])), 'ω'); assert.equal(written(sum([w, 1, 2])), 'ω + 3'); assert.equal(written(sum([w, 1, w])), 'ω·2'); assert.equal(written(sum([0, 0, 0])), '0'); for (const a of [0, 1, 2, w]) for (const b of [0, 1, 2, w]) assert.notEqual(written(sum([a, b, 1])), 'ω');
+  // The rules that are bijections, by the residues.
+  const all = [1, 2, 3].flatMap((a) => [0, 1, 2].flatMap((b) => [1, 2, 3].flatMap((c) => [0, 1, 2].map((d) => [a, b, c, d])))); assert.deepEqual(all.filter((r) => rule(r).twice === undefined && rule(r).missed === undefined), [[2, 0, 2, 1], [2, 1, 2, 0]]);
+  for (const r of all) if (rule(r).twice === undefined) assert.ok(r[0] === r[2] && r[0] > 1);
+  const works = (f, q) => FAMILIES[f].filter((s) => RULES[q](s) !== null).length; assert.deepEqual(['natural', 'whole', 'real'].map((f) => ['least', 'near', 'middle'].map((q) => works(f, q))), [[3, 3, 0], [1, 3, 0], [0, 1, 2]]);
+  assert.equal(ALEPHS.filter((a) => a.limit).length, 1); assert.deepEqual(STAGES.map((_, i) => Object.values(axioms(i)).filter((x) => !x).length), [4, 1, 3, 1, 0]);
 });
 
 test('p-adic numbers: distances, nested balls, square roots, Newton polygons, the equation a·x² + b·y² = z²', () => {
