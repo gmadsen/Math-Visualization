@@ -710,6 +710,23 @@ const PAGES = [
     quiz: 'ol-regret',
   },
   {
+    // Analysis. The figure modules js/figures/ode-charts.mjs and series-cells.mjs: a slope field, Picard steps, resonance, a string, Hermite's equation.
+    page: 'ordinary-differential-equations.html',
+    interact: [
+      { widget: 'w-slope', keys: '#w-slope-board [data-mark=p]', press: Array(10).fill('ArrowUp'), verify: goalState('met') },
+      { widget: 'w-wait', keys: '#w-wait-board [data-mark=c]', press: ['PageUp'], verify: goalState('met') },
+      { widget: 'w-iterate', keys: '#w-iterate-n', press: Array(4).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-contract', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-contract', click: '.ps-ask .mv-choice >> nth=0', verify: proofStep(true, 2) },
+      { widget: 'w-resonance', keys: '#w-resonance-g', press: Array(4).fill('ArrowLeft') },
+      { widget: 'w-resonance', keys: '#w-resonance-board [data-mark=w]', press: ['PageUp'], verify: goalState('met') },
+      { widget: 'w-shoot', keys: '#w-shoot-l', press: Array(16).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-series', click: '[data-cell="14"]', verify: goalState('met') },
+    ],
+    outcomes: ['goal w-slope#1 met', 'goal w-wait#1 met', 'goal w-iterate#1 met', 'prediction w-contract#2 correct', 'goal w-resonance#1 met', 'goal w-shoot#1 met', 'goal w-series#1 met'],
+    quiz: 'ode-fields',
+  },
+  {
     // Algebraic geometry. The figure modules js/figures/root-charts.mjs and digit-cells.mjs: digits, roots of 2, powers, ramification.
     page: 'perfectoid-spaces.html',
     interact: [
@@ -1921,6 +1938,7 @@ const PHONE_PAGES = [
   { page: 'stochastic-pdes.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-dims', 'n']], 'w-average') },
   { page: 'conformal-field-theory.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-cross', 'z']], 'w-ring') },
   { page: 'perfectoid-spaces.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-values', 'x']], 'w-values') },
+  { page: 'ordinary-differential-equations.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-slope', 'p']], 'w-slope') },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'history.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.
