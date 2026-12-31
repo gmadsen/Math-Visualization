@@ -4,7 +4,7 @@
 // Each `draw(fig)` keeps its own state and draws the whole picture after each
 // change; js/figures/plane-scene.mjs record() says what `fig` offers.
 
-import { abs, circle, div, fmt, mul, num, pol, sub } from './plane-scene.mjs';
+import { abs, add, circle, div, fmt, mul, num, pol, sub } from './plane-scene.mjs';
 import { arrow, nameDots } from './plane-chart.mjs';
 
 /** @typedef {[number, number]} Pt */
@@ -26,7 +26,7 @@ function inside(P, zs, a, style) {
 }
 
 /** The name of a chart in its upper left corner. @param {any} P @param {string} s @param {number} a */
-const named = (P, s, a) => P.text([-a, a], s, { ...THICK, 'font-style': 'italic', fill: 'var(--mute)' }, 14, 21);
+const named = (P, s, a) => P.text([0, -a], s, { ...THICK, 'font-style': 'italic', fill: 'var(--mute)' }, 0, 17);
 
 // ---- mathematics, tested in scripts/test-plane-figures.mjs ----
 
@@ -65,16 +65,19 @@ export const exists = (zeros, poles) => zeros.length === poles.length && [0, 1].
 /** Two orders from `on` whose sum is missing, for a surface of genus g. @param {boolean[]} on on[n]: does the order n occur? @returns {[number, number] | null} */
 export function missing(on) { for (let a = 1; a < on.length; a++) for (let b = a; a + b < on.length; b++) if (on[a] && on[b] && !on[a + b]) return [a, b]; return null; }
 
+/** The two axes in a box. @param {number} a @returns {Pt[][]} */
+const axes = (a) => [[[-a, 0], [a, 0]], [[0, -a], [0, a]]];
+
 export const FIGURES = {
   // Which maps may change charts: what happens to a right angle.
   charts: {
     height: 330,
     desc: 'On the left a point z with two short arrows at a right angle, to the right and up. On the right the image of the point and the directions of the images of the arrows.',
     draw(fig) {
-      const P = fig.plane(140, 125, 58, 2), Q = fig.plane(430, 125, 44, 2.64); let m = 'inv'; /** @type {Pt} */ let z = [1, 0.5]; const change = () => { goals.update(); draw(); }, b = fig.choice('ch-m', () => m, (/** @type {string} */ v) => { m = v; change(); }), arms = () => CHANGES[m].arms(z), turn = () => Math.round(angle(...arms()) * 10) / 10;
+      const P = fig.plane(140, 125, 48, 2.4), Q = fig.plane(430, 125, 37.5, 3.1); let m = 'inv'; /** @type {Pt} */ let z = [1, 0.5]; const change = () => { goals.update(); draw(); }, b = fig.choice('ch-m', () => m, (/** @type {string} */ v) => { m = v; change(); }), arms = () => CHANGES[m].arms(z), turn = () => Math.round(angle(...arms()) * 10) / 10;
       function draw() {
-        b(); fig.clear(); named(P, 'z', 2); named(Q, 'w', 2.64); arrow(P, z, [0.4, 0], paint('yellow')); arrow(P, z, [0, 0.4], paint('blue')); P.drag('z', 'the point z', z, { ok: (v) => abs(v) >= 0.5 && abs(v) <= 1.5, step: 0.5, color: paint('green'), r: 7 }, (v) => { z = v; change(); });
-        const w = CHANGES[m].f(z); arms().forEach((d, i) => arrow(Q, w, [(0.55 * d[0]) / abs(d), (0.55 * d[1]) / abs(d)], paint(i ? 'blue' : 'yellow'))); Q.dot(w, 7, paint('green'));
+        b(); fig.clear(); named(P, 'z', 2.4); named(Q, 'w', 3.1); arrow(P, z, [0.85, 0], paint('yellow')); arrow(P, z, [0, 0.85], paint('blue')); P.drag('z', 'the point z', z, { ok: (v) => abs(v) >= 0.5 && abs(v) <= 1.5, step: 0.5, color: paint('green'), r: 5 }, (v) => { z = v; change(); });
+        const w = CHANGES[m].f(z); arms().forEach((d, i) => arrow(Q, w, [(0.9 * d[0]) / abs(d), (0.9 * d[1]) / abs(d)], paint(i ? 'blue' : 'yellow'))); Q.dot(w, 5, paint('green'));
         fig.write(290, 278, `${CHANGES[m].say} = ${fmt(w)}`, THICK); fig.write(290, 306, `from yellow to blue: ${turn() < 0 ? '' : '+'}${num(turn(), 1)}°`, { ...THICK, ...mid(turn() === 90 ? 'green' : 'pink') });
       }
       const setup = () => { m = 'inv'; z = [1, 0.5]; }, now = () => `the angle is $${num(turn(), 1).replace('−', '-')}^\\circ$.`;
@@ -101,7 +104,7 @@ export const FIGURES = {
         const line = flat() ? Array.from({ length: 1601 }, (_, i) => /** @type {Pt} */ ([((i - 800) / 200) * e[0], (-(i - 800) / 200) * e[1]])) : circle([o[0] / (2 * far() ** 2), -o[1] / (2 * far() ** 2)], r(), 2400);
         inside(Q, line, 2.64, { stroke: paint('blue'), 'stroke-width': 3 }); Q.dot([0, 0], 6, paint('pink')); const of = (/** @type {Pt} */ z) => /** @type {Pt} */ (abs(z) ? div(one, z) : [0, 0]);
         for (const [k, c, z, set] of /** @type {[string, string, Pt, (z: Pt) => void][]} */ ([['A', 'yellow', a, (z) => { a = z; }], ['B', 'green', b, (z) => { b = z; }]])) { const w = /** @type {Pt} */ (abs(z) ? div(one, z) : [0, 0]); if (abs(z)) { Q.dot(w, 6, paint(c)); } P.drag(k, `the point ${k}`, z, { ok: (v) => abs(sub(v, k === 'A' ? b : a)) > 0 && Math.abs(v[0]) <= 2 && Math.abs(v[1]) <= 2, step: 0.5, color: paint(c) }, (v) => { set(v); change(); }); }
-        nameDots(P, 2.23, 2.23, [[a, 9], [b, 9]], [[a, 'A', THICK], [b, 'B', THICK]]); nameDots(Q, 2.64, 2.64, [[[0, 0], 6], [of(a), 6], [of(b), 6]], [[[0, 0], '∞', { ...THICK, ...mid('pink') }], ...[a, b].flatMap((z, i) => (abs(z) ? [/** @type {[Pt, string, any]} */ ([of(z), 'AB'[i], THICK])] : []))]);
+        nameDots(P, 2.23, 2.23, [[a, 9], [b, 9]], [[a, 'A', THICK], [b, 'B', THICK]], [[sub(o, [6 * e[0], 6 * e[1]]), add(o, [6 * e[0], 6 * e[1]])], ...axes(2.23)]); nameDots(Q, 2.64, 2.64, [[[0, 0], 6], [of(a), 6], [of(b), 6]], [[[0, 0], '∞', { ...THICK, ...mid('pink') }], ...[a, b].flatMap((z, i) => (abs(z) ? [/** @type {[Pt, string, any]} */ ([of(z), 'AB'[i], THICK])] : []))], [line.filter((q, i) => i % 8 === 0 && Math.abs(q[0]) < 9 && Math.abs(q[1]) < 9), ...axes(2.64)]);
         fig.write(290, 278, `distance of the line from z = 0: ${num(far(), 3)}`, THICK); fig.write(290, 306, flat() ? 'in the chart w: a line through w = 0' : `in the chart w: a circle of radius ${num(r(), 3)}`, { ...THICK, ...mid('blue') });
       }
       const setup = () => { a = [1, 1]; b = [1, -1]; }, now = () => (flat() ? 'the image is a line.' : `the image is a circle of radius $${num(r(), 3)}$.`);
@@ -132,7 +135,7 @@ export const FIGURES = {
       function draw() {
         b(); fig.clear(); named(P, 'z', 2.36); for (const c of M[m].cuts) P.path(c, { stroke: paint('mute'), 'stroke-width': 3, 'stroke-dasharray': '6 5' }); for (const [p, q, s] of trail) P.path([p, q], { stroke: paint(s ? 'yellow' : 'blue'), 'stroke-width': 3 });
         for (const a of M[m].roots) P.dot([a, 0], 6, paint('pink')); P.ring(M[m].start, 0.2, { stroke: paint('mute'), 'stroke-width': 1.5 }); const on = same(w, sheet(z, M[m].roots)); P.drag('z', 'the point z', z, { ok: free, step: 0.5, color: paint(on ? 'yellow' : 'blue') }, (v) => { walk(v); change(); });
-        panel(Q, 1.1, 1.1); named(Q, 'w', 1.1); Q.path([[-1.1, 0], [1.1, 0]], { stroke: 'var(--line)', 'stroke-width': 1 }); Q.path([[0, -1.1], [0, 1.1]], { stroke: 'var(--line)', 'stroke-width': 1 }); const at = (/** @type {Pt} */ v, k = 1) => /** @type {Pt} */ ([(k * v[0]) / M[m].size, (k * v[1]) / M[m].size]); Q.ring(at(first()), 0.09, { stroke: paint('mute'), 'stroke-width': 1.5 }); Q.dot(at(w, -1), 5, paint('mute')); Q.dot(at(w), 7, paint(on ? 'yellow' : 'blue')); nameDots(Q, 1.1, 1.1, [[at(w), 7], [at(w, -1), 5]], [[at(w), 'w', THICK]]);
+        panel(Q, 1.1, 1.1); named(Q, 'w', 1.1); Q.path([[-1.1, 0], [1.1, 0]], { stroke: 'var(--line)', 'stroke-width': 1 }); Q.path([[0, -1.1], [0, 1.1]], { stroke: 'var(--line)', 'stroke-width': 1 }); const at = (/** @type {Pt} */ v, k = 1) => /** @type {Pt} */ ([(k * v[0]) / M[m].size, (k * v[1]) / M[m].size]); Q.ring(at(first()), 0.09, { stroke: paint('mute'), 'stroke-width': 1.5 }); Q.dot(at(w, -1), 5, paint('mute')); Q.dot(at(w), 7, paint(on ? 'yellow' : 'blue')); nameDots(Q, 1.1, 1.1, [[at(w), 7], [at(w, -1), 5]], [[at(w), 'w', THICK]], [circle(at(first()), 0.09, 24)]);
         fig.write(290, 278, `z = ${fmt(z)},  w = ${fmt(w)}`, THICK); fig.write(290, 306, trail.length && back() ? (kept() ? 'z is back, and w too' : 'z is back, but w has the other sign') : `${M[m].say}: walk back to the ring`, { ...THICK, ...mid(trail.length && back() ? (kept() ? 'green' : 'pink') : 'mute') });
       }
       const other = (/** @type {string} */ k) => m !== k && `choose $${M[k].tex}$.`, now = () => (!trail.length ? '$z$ has not moved.' : back() ? `$z$ is back, and $w$ ${kept() ? 'has its first value' : 'has the other sign'}.` : '$z$ is not back.');
@@ -158,7 +161,7 @@ export const FIGURES = {
       function draw() {
         b(); fig.clear(); panel(Q, 140, 105); const y = (/** @type {number} */ i) => 60 - i * 36, C = ['yellow', 'blue', 'green', 'violet'];
         for (let i = 0; i < n; i++) for (let j = 0; j <= 6; j++) Q.path([[j ? -115 + (j - 1) * 46 + 14 : -138, y(i)], [j < 6 ? -115 + j * 46 - 14 : 138, y(i)]], { stroke: paint(C[i]), 'stroke-width': 2.5 });
-        over().forEach((p, j) => { const x = -115 + j * 46; let i = 0; for (const e of p) { const c = y(i + (e - 1) / 2); for (let s = 0; s < e; s++) Q.path([[x - 14, y(i + s)], [x, c], [x + 14, y(i + s)]], { stroke: paint(C[i + s]), 'stroke-width': 2.5 }); if (e > 1) { Q.dot([x, c], 6, paint('pink')); Q.text([x, c], `${e}`, { ...THICK, ...mid('pink') }, 0, -11); } i += e; } Q.dot([x, -84], 4, paint(at[j] ? 'pink' : 'mute')); Q.tap('c' + j, `place ${j + 1}: the sheets meet as ${p.join(' + ')}`, null, corners(x - 22, -103, 44, 206), () => { at = at.map((v, h) => (h === j ? (v + 1) % PARTS[n].length : v)); change(); }); });
+        over().forEach((p, j) => { const x = -115 + j * 46; let i = 0; for (const e of p) { const c = y(i + (e - 1) / 2); for (let s = 0; s < e; s++) Q.path([[x - 14, y(i + s)], [x, c], [x + 14, y(i + s)]], { stroke: paint(C[i + s]), 'stroke-width': 2.5 }); if (e > 1) { Q.dot([x, c], 6, paint('pink')); } i += e; } Q.dot([x, -84], 4, paint(at[j] ? 'pink' : 'mute')); if (at[j]) Q.text([x, -84], p.filter((e) => e > 1).join('+'), { ...THICK, ...mid('pink') }, 0, 19); Q.tap('c' + j, `place ${j + 1}: the sheets meet as ${p.join(' + ')}`, null, corners(x - 22, -103, 44, 206), () => { at = at.map((v, h) => (h === j ? (v + 1) % PARTS[n].length : v)); change(); }); });
         Q.path([[-138, -84], [138, -84]], { stroke: paint('mute'), 'stroke-width': 1.5 });
         const l = lines(fig, 310); l(48, `n = ${n} sheets`, BOLD); l(78, `sum of all e − 1: ${S()}`, bold('pink')); l(118, `2g − 2 = −${2 * n} + ${S()} = ${num(k())}`, BOLD); l(158, good() ? `genus g = ${g()}` : k() % 2 ? 'an odd number: no surface' : 'less than −2: no connected surface', bold(good() ? 'green' : 'pink')); l(210, 'bottom line: the sphere', ink('mute'));
       }
@@ -236,7 +239,8 @@ export const FIGURES = {
         b(); fig.clear(); P.path(corners(-0.5, -0.5, 1, 1), { close: 1, fill: 'var(--inset)', stroke: 'none' }); for (let i = 1; i < 8; i++) for (const s of [[[i / 8 - 0.5, -0.5], [i / 8 - 0.5, 0.5]], [[-0.5, i / 8 - 0.5], [0.5, i / 8 - 0.5]]]) P.path(s, { stroke: 'var(--line)', 'stroke-width': 0.7 });
         for (const y of [-0.5, 0.5]) { P.path([[-0.5, y], [0.5, y]], { stroke: paint('yellow'), 'stroke-width': 2.5 }); arrow(P, [-0.5, y], [0.55, 0], paint('yellow'), undefined, 2.5); } for (const x of [-0.5, 0.5]) { P.path([[x, -0.5], [x, 0.5]], { stroke: paint('blue'), 'stroke-width': 2.5 }); arrow(P, [x, -0.5], [0, 0.55], paint('blue'), undefined, 2.5); }
         P.ring(at(sum(Z())), 0.052, { stroke: paint('green'), 'stroke-width': 2.5 }); P.ring(at(sum(O())), 0.068, { stroke: paint('pink'), 'stroke-width': 2.5 });
-        for (const [l, set, c, names, bad] of /** @type {[Pt[], (p: Pt[]) => void, string, string, () => Pt[]][]} */ ([[ps, (p) => { ps = p; }, 'pink', 'PQ', Z], [zs, (p) => { zs = p; }, 'green', 'AB', O]])) l.slice(0, two).forEach((p, i) => { P.text(at(p), names[i], THICK, i ? 15 : -15, -6); P.drag(names[i], `the ${c === 'pink' ? 'pole' : 'zero'} ${names[i]}`, at(p), { step: 0.125, color: paint(c), r: 7, say: () => `(${p[0]}/8, ${p[1]}/8)`, ok: (v) => { const q = /** @type {Pt} */ ([Math.round((v[0] + 0.5) * 8), Math.round((v[1] + 0.5) * 8)]); return q.every((x) => x >= 0 && x < 8) && !bad().some((o) => eq(o, q)); } }, (v) => { set(l.map((o, j) => (j === i ? [Math.round((v[0] + 0.5) * 8), Math.round((v[1] + 0.5) * 8)] : o))); change(); }); });
+        for (const [l, set, c, names, bad] of /** @type {[Pt[], (p: Pt[]) => void, string, string, () => Pt[]][]} */ ([[ps, (p) => { ps = p; }, 'pink', 'PQ', Z], [zs, (p) => { zs = p; }, 'green', 'AB', O]])) l.slice(0, two).forEach((p, i) => { P.drag(names[i], `the ${c === 'pink' ? 'pole' : 'zero'} ${names[i]}`, at(p), { step: 0.125, color: paint(c), r: 7, say: () => `(${p[0]}/8, ${p[1]}/8)`, ok: (v) => { const q = /** @type {Pt} */ ([Math.round((v[0] + 0.5) * 8), Math.round((v[1] + 0.5) * 8)]); return q.every((x) => x >= 0 && x < 8) && !bad().some((o) => eq(o, q)); } }, (v) => { set(l.map((o, j) => (j === i ? [Math.round((v[0] + 0.5) * 8), Math.round((v[1] + 0.5) * 8)] : o))); change(); }); });
+        nameDots(P, 0.58, 0.58, [...Z(), ...O()].map((p) => [at(p), 7]), [...O().map((p, i) => [at(p), 'PQ'[i], THICK]), ...(two === 2 && eq(zs[0], zs[1]) ? [[at(zs[0]), 'A = B', THICK]] : Z().map((p, i) => [at(p), 'AB'[i], THICK]))], [circle(at(sum(Z())), 0.052, 24), circle(at(sum(O())), 0.068, 24), corners(-0.5, -0.5, 1, 1), [[-0.5, -0.5], [-0.5, 0.5]]]);
         const l = lines(fig, 310), say = (/** @type {Pt} */ [x, y]) => `(${num(x / 8, 3)}, ${num(y / 8, 3)})`; l(52, `zeros: ${two === 2 ? 'A and B' : 'A'}`, bold('green')); l(78, `their sum: ${say(sum(Z()))}`, ink('green')); l(114, `poles: ${two === 2 ? 'P and Q' : 'P'}`, bold('pink')); l(140, `their sum: ${say(sum(O()))}`, ink('pink')); l(184, good() ? 'there is such a function' : 'there is no such function', bold(good() ? 'green' : 'pink'));
       }
       const setup = (/** @type {number} */ k) => () => { two = k; zs = [[2, 5], [5, 5]]; ps = [[1, 3], [3, 1]]; }, now = () => `the two sums are ${good() ? '' : 'not '}equal.`, need = (/** @type {number} */ k) => two !== k && `choose ${k === 2 ? 'two zeros and two poles' : 'one zero and one pole'}.`;
