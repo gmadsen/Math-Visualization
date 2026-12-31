@@ -80,12 +80,12 @@ export const FIGURES = {
     height: 370,
     desc: 'The number of vertices n runs to the right from 3 to 24. Upwards stands the expected number of sets of k vertices whose edges all have the same colour, on a scale where each line is ten times the line below. A dashed line marks the value 1.',
     draw(fig) {
-      const P = fig.plane(290, 140, 1, 262, 128, true), slider = fig.control('ra-n', 6); let n = 6, k = 4; const X = (/** @type {number} */ m) => -218 + ((m - 3) * 470) / 21, Y = (/** @type {number} */ v) => -20 + 32 * Math.log10(v);
+      const P = fig.plane(290, 140, 1, 262, 128, true), slider = fig.control('ra-n', 6); let n = 6, k = 4; const X = (/** @type {number} */ m) => -206 + ((m - 3) * 458) / 21, Y = (/** @type {number} */ v) => -20 + 32 * Math.log10(v);
       const change = () => { goals.update(); draw(); }, b = fig.choice('ra-k', () => k, (/** @type {string} */ v) => { k = +v; change(); }); slider.addEventListener('input', () => { n = +slider.value; change(); });
       function draw() {
         b(); slider.value = String(n); fig.control('ra-n-v').textContent = String(n); fig.clear(); const v = alike(n, k);
-        for (let e = -2; e <= 3; e++) { P.path([[X(3), Y(10 ** e)], [X(24), Y(10 ** e)]], { stroke: paint(e ? 'line' : 'yellow'), 'stroke-width': e ? 1 : 2.5, ...(e ? {} : { 'stroke-dasharray': '7 5' }) }); P.text([-242, Y(10 ** e)], e < 0 ? `10^{−${-e}}` : String(10 ** e), { 'font-size': 12, ...mid('mute') }, 0, 5); }
-        for (let m = 3; m <= 24; m += 3) P.text([X(m), Y(0.01)], String(m), { 'font-size': 12, ...mid('mute') }, 0, 20);
+        for (let e = -2; e <= 3; e++) { P.path([[X(3), Y(10 ** e)], [X(24), Y(10 ** e)]], { stroke: paint(e ? 'line' : 'yellow'), 'stroke-width': e ? 1 : 2.5, ...(e ? {} : { 'stroke-dasharray': '7 5' }) }); P.text([-234, Y(10 ** e)], e < 0 ? `10^{−${-e}}` : String(10 ** e), { 'font-size': 12, ...mid('mute') }, 0, 5); }
+        for (let m = 3; m <= 24; m += 3) P.text([X(m), Y(0.01)], String(m), { 'font-size': 12, ...mid('mute') }, 0, 23);
         for (let m = 3; m <= 24; m++) { const w = alike(m, k); if (w >= 0.005 && Y(w) < 122) P.dot([X(m), Y(w)], m === n ? 7 : 4, paint(w < 1 ? 'green' : 'pink')); } P.path([[X(n), Y(0.01)], [X(n), 122]], { stroke: paint('mute'), 'stroke-width': 1.5 });
         fig.write(290, 298, `${choose(n, k)} sets of ${k}, each with chance 2^{−${(k * (k - 1)) / 2 - 1}}`, mid('mute')); fig.write(290, 326, `expected number: ${v < 1000 ? num(v, 2) : num(v, 0)}`, { ...THICK, ...mid(v < 1 ? 'green' : 'pink') }); fig.write(290, 354, v < 1 ? 'some colouring has none of them' : 'the method says nothing here', mid(v < 1 ? 'green' : 'mute'));
       }
