@@ -5,71 +5,43 @@
       "title": "Symplectic forms",
       "questions": [
         {
-          "type": "numeric",
-          "q": "In the plane let $\\omega=dq\\wedge dp$, $u=(3,1)$ and $v=(1,2)$. What is $\\omega(u,v)$?",
-          "answer": 5,
-          "tol": 0.000001,
-          "explain": "$u_qv_p-u_pv_q=3\\cdot2-1\\cdot1$."
-        },
-        {
           "type": "mcq",
-          "q": "What does it mean that $\\omega$ is non-degenerate?",
+          "q": "A symplectic form $\\omega$ on $M$ is a 2-form satisfying which two conditions?",
           "choices": [
-            "$\\omega(u,v)\\ne0$ for all $u\\ne0$ and $v\\ne0$",
-            "$\\omega(u,u)\\gt0$ for all $u\\ne0$",
-            "For each $u\\ne0$ there is a $v$ with $\\omega(u,v)\\ne0$.",
-            "$d\\omega=0$"
-          ],
-          "answer": 2,
-          "explain": "$\\omega(u,u)$ is always $0$, so the first two are impossible. The last one says that $\\omega$ is closed."
-        },
-        {
-          "type": "mcq",
-          "q": "Which space cannot have a symplectic form?",
-          "choices": [
-            "The sphere $S^2$",
-            "$\\mathbb R^4$",
-            "$\\mathbb R^3$",
-            "The torus"
-          ],
-          "answer": 2,
-          "explain": "The dimension must be even. On $S^2$ and on the torus one can take an area form."
-        }
-      ],
-      "hard": [
-        {
-          "type": "mcq",
-          "q": "A linear map of $\\mathbb R^4$ multiplies $q_1,p_1,q_2,p_2$ by $3,\\frac13,1,1$. What is true?",
-          "choices": [
-            "It preserves $\\omega_0$ and the volume.",
-            "It preserves neither of them.",
-            "It preserves $\\omega_0$, but not the volume.",
-            "It preserves the volume, but not $\\omega_0$."
+            "Closed and pointwise non-degenerate",
+            "Exact and pointwise positive definite",
+            "Harmonic and integer-valued",
+            "Closed and rank one"
           ],
           "answer": 0,
-          "explain": "The areas in both planes are multiplied by $1$, and then the volume is preserved too.",
-          "hint": "Compute the factor for the area in each of the two planes."
-        },
-        {
-          "type": "numeric",
-          "q": "In $\\mathbb R^4$ let $u=(1,0,1,0)$ and $v=(0,2,0,-2)$ in the order $q_1,p_1,q_2,p_2$. What is $\\omega_0(u,v)$?",
-          "answer": 0,
-          "tol": 0.000001,
-          "explain": "The areas in the two planes are $2$ and $-2$.",
-          "hint": "Add the areas in the two planes with their signs."
+          "hint": "$d\\omega=0$ plus invertibility of $\\omega_p\\colon T_pM\\to T_p^*M$.",
+          "explain": "By definition $\\omega$ is symplectic when $d\\omega=0$ (closed) and $\\omega_p$ is non-degenerate at every $p$ (the induced map $T_pM\\to T_p^*M$, $v\\mapsto \\iota_v\\omega$, is an isomorphism). Positive definiteness is the wrong condition — $\\omega$ is alternating, not symmetric."
         },
         {
           "type": "mcq",
-          "q": "Why is the symplectic form of a compact manifold without boundary never exact?",
+          "q": "Why must a symplectic manifold have even dimension?",
           "choices": [
-            "Exact forms are never closed.",
-            "The manifold would have an odd dimension.",
-            "Every form on a compact manifold is $0$ somewhere.",
-            "Then the volume $\\int\\omega^n$ would be $0$ by the theorem of Stokes."
+            "Closed forms only exist in even dimensions.",
+            "An alternating non-degenerate bilinear form on $\\mathbb{R}^d$ exists only when $d$ is even.",
+            "Stokes's theorem fails in odd dimensions.",
+            "The Lie bracket vanishes in odd dimensions."
           ],
-          "answer": 3,
-          "explain": "$\\omega=d\\alpha$ gives $\\omega^n=d(\\alpha\\wedge\\omega^{n-1})$. But $\\omega^n$ is a volume form.",
-          "hint": "What is $d(\\alpha\\wedge\\omega^{n-1})$ for $\\omega=d\\alpha$?"
+          "answer": 1,
+          "hint": "Think about the determinant of an antisymmetric matrix in odd size.",
+          "explain": "An antisymmetric $d\\times d$ matrix $A$ satisfies $\\det A = (-1)^d\\det A$, so $\\det A = 0$ when $d$ is odd. Non-degeneracy of $\\omega_p$ (an antisymmetric bilinear form on $T_pM$) is impossible in odd dimension."
+        },
+        {
+          "type": "mcq",
+          "q": "On a symplectic $2n$-manifold, the top exterior power $\\omega^n = \\omega\\wedge\\cdots\\wedge\\omega$ is...",
+          "choices": [
+            "always zero",
+            "a nowhere-vanishing volume form, so $M$ is canonically oriented",
+            "exact whenever $M$ is closed",
+            "a closed 1-form"
+          ],
+          "answer": 1,
+          "hint": "Non-degeneracy of $\\omega$ is equivalent to $\\omega^n\\ne 0$ pointwise.",
+          "explain": "Non-degeneracy of $\\omega$ at $p$ is equivalent to $\\omega_p^n\\ne 0\\in\\Lambda^{2n}T_p^*M$. So $\\omega^n$ is a nowhere-vanishing top form — a volume form — and it gives $M$ a canonical orientation. (When $M$ is closed, $\\omega$ cannot itself be exact: if $\\omega=d\\alpha$ then $\\omega^n=d(\\alpha\\wedge\\omega^{n-1})$ would integrate to $0$.)"
         }
       ]
     },
@@ -78,70 +50,42 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "What does the theorem of Darboux say about two symplectic manifolds of the same dimension?",
+          "q": "Darboux's theorem states that around every point of $(M^{2n},\\omega)$ there is a chart in which $\\omega$ equals which canonical form?",
           "choices": [
-            "They are the same as a whole.",
-            "Small pieces of them look the same.",
-            "They have the same volume.",
-            "They have the same curvature."
+            "$\\sum_i x_i\\,dx_i$",
+            "$\\sum_i dq_i\\wedge dp_i$",
+            "$dx_1\\wedge dx_2\\wedge\\cdots\\wedge dx_{2n}$",
+            "$\\sum_i p_i\\,dq_i$"
           ],
           "answer": 1,
-          "explain": "Near every point there are coordinates in which the form is $\\sum dq_i\\wedge dp_i$."
-        },
-        {
-          "type": "numeric",
-          "q": "Take the sphere of radius $1$. The band between two heights that differ by $\\frac12$ has the area $c\\cdot\\pi$. What is $c$?",
-          "answer": 1,
-          "tol": 0.000001,
-          "explain": "The area is $2\\pi$ times the height of the band."
+          "hint": "Pairs of coordinates wedged together.",
+          "explain": "Darboux: there exist local coordinates $(p_1,\\dots,p_n,q_1,\\dots,q_n)$ in which $\\omega = \\sum_{i=1}^n dq_i\\wedge dp_i$. The form $\\sum p_i\\,dq_i$ is the Liouville/tautological 1-form whose exterior derivative (up to sign) is the canonical $\\omega$ on $T^*N$."
         },
         {
           "type": "mcq",
-          "q": "Which map of the sphere without the poles to the plane preserves all areas?",
+          "q": "What is the most striking pedagogical consequence of Darboux's theorem?",
           "choices": [
-            "$(\\theta,\\varphi)$ with the geographical latitude $\\varphi$",
-            "$(\\theta,z)$ with the height $z$",
-            "The projection from a pole",
-            "No map does."
+            "Symplectic manifolds are classified by their dimension.",
+            "There are no local invariants — all symplectic manifolds of dimension $2n$ are locally the same.",
+            "Every symplectic manifold is parallelisable.",
+            "Symplectic manifolds admit a Riemannian metric uniquely."
           ],
           "answer": 1,
-          "explain": "The area form is $d\\theta\\wedge dz$. There is no map that preserves all lengths, but this one preserves areas."
-        }
-      ],
-      "hard": [
-        {
-          "type": "mcq",
-          "q": "Where does the proof of Moser use that $\\omega$ is closed?",
-          "choices": [
-            "Nowhere",
-            "To make the dimension even",
-            "To choose the point $0$",
-            "To write $\\omega-\\omega_0$ as $d\\alpha$ on a small ball"
-          ],
-          "answer": 3,
-          "explain": "Every closed form on a ball is exact. Without $d\\omega=0$ the theorem is wrong, because $\\sum dq_i\\wedge dp_i$ is closed.",
-          "hint": "Which forms on a ball are exact?"
+          "hint": "Compare with the Riemannian case (curvature) or the Kähler case (complex structure).",
+          "explain": "Darboux says there is no symplectic analogue of curvature: locally every $(M^{2n},\\omega)$ looks like $(\\mathbb{R}^{2n},\\omega_0)$. All symplectic invariants are global. Dimension alone does not classify globally — Gromov capacities, symplectic homology, and Floer-theoretic invariants distinguish symplectic manifolds with the same dimension."
         },
         {
           "type": "mcq",
-          "q": "Why does the equation $\\iota_{X_t}\\omega_t=-\\alpha$ have exactly one solution $X_t$?",
+          "q": "Which of the following is NOT a corollary of Darboux's theorem?",
           "choices": [
-            "Because $\\omega_t$ is non-degenerate",
-            "Because $\\alpha$ is $0$ at one point",
-            "Because the ball is small",
-            "Because $\\alpha$ is closed"
+            "Every symplectic manifold of dimension $2$ is locally area-preserving-equivalent to $(\\mathbb{R}^2, dx\\wedge dy)$.",
+            "Every symplectic chart can be chosen so that $\\omega = \\sum dq_i\\wedge dp_i$ on its domain.",
+            "Every closed symplectic manifold is symplectomorphic to a torus.",
+            "There is no local symplectic curvature invariant."
           ],
-          "answer": 0,
-          "explain": "Then $X\\mapsto\\iota_X\\omega_t$ is an invertible linear map from vectors to one-forms.",
-          "hint": "Which property makes $X\\mapsto\\iota_X\\omega_t$ invertible?"
-        },
-        {
-          "type": "numeric",
-          "q": "On the plane with the coordinates $x\\gt0$ and $y$ let $\\omega=x\\,dx\\wedge dy$. The coordinates $Q=c\\,x^2$ and $P=y$ satisfy $\\omega=dQ\\wedge dP$. What is $c$?",
-          "answer": 0.5,
-          "tol": 0.000001,
-          "explain": "$dQ=2cx\\,dx$, so $2c=1$.",
-          "hint": "Compute $dQ$."
+          "answer": 2,
+          "hint": "Darboux is local; classification of closed symplectic manifolds is wide open.",
+          "explain": "Darboux gives local equivalence only. Globally, classifying closed symplectic manifolds is a hard, open problem (think Kähler vs non-Kähler, Gromov non-squeezing, exotic symplectic structures on $\\mathbb{R}^{2n}$). Tori are very far from being the only example."
         }
       ]
     },
@@ -150,70 +94,42 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Let $H=\\frac{p^2}2+q^2$. What are the equations of motion?",
+          "q": "Given $H\\colon M\\to\\mathbb{R}$, the Hamiltonian vector field $X_H$ is defined by which equation?",
           "choices": [
-            "$\\dot q=2q,\\ \\dot p=p$",
-            "$\\dot q=-p,\\ \\dot p=2q$",
-            "$\\dot q=p,\\ \\dot p=-2q$",
-            "$\\dot q=p,\\ \\dot p=2q$"
+            "$X_H = \\nabla H$",
+            "$\\iota_{X_H}\\omega = dH$",
+            "$dX_H = H\\cdot\\omega$",
+            "$\\mathcal{L}_{X_H} H = \\omega$"
           ],
-          "answer": 2,
-          "explain": "$\\dot q=\\frac{\\partial H}{\\partial p}$ and $\\dot p=-\\frac{\\partial H}{\\partial q}$."
+          "answer": 1,
+          "hint": "Use non-degeneracy of $\\omega$ to invert the differential of $H$.",
+          "explain": "The defining identity is $\\iota_{X_H}\\omega = dH$. Non-degeneracy of $\\omega$ means the bundle map $TM\\to T^*M$, $v\\mapsto\\iota_v\\omega$, is an isomorphism, so $dH$ has a unique pre-image $X_H$. The gradient $\\nabla H$ requires a metric, not a symplectic form."
         },
         {
           "type": "mcq",
-          "q": "Why is $H$ constant along its own motion?",
+          "q": "Why is the energy $H$ conserved along the flow of $X_H$?",
           "choices": [
-            "Because $d\\omega=0$",
-            "Because $H$ is a constant function",
-            "Because $\\omega(X_H,X_H)=0$",
-            "Because the motion is periodic"
+            "Because $X_H$ is the gradient of $H$.",
+            "Because $X_H(H) = dH(X_H) = \\omega(X_H,X_H) = 0$ by antisymmetry.",
+            "Because $X_H$ vanishes wherever $H$ does.",
+            "Because $\\omega$ is exact."
           ],
-          "answer": 2,
-          "explain": "The speed of change is $dH(X_H)=\\omega(X_H,X_H)$."
+          "answer": 1,
+          "hint": "Use the defining identity $\\iota_{X_H}\\omega = dH$ and that $\\omega$ is alternating.",
+          "explain": "$\\dot H = X_H(H) = dH(X_H) = (\\iota_{X_H}\\omega)(X_H) = \\omega(X_H,X_H) = 0$ since $\\omega$ is alternating. Energy conservation is automatic — built into the geometry, not an extra hypothesis."
         },
         {
-          "type": "numeric",
-          "q": "A Hamiltonian motion of the plane carries a region with the area $3$ along. What is its area after the time $10$?",
-          "answer": 3,
-          "tol": 0.000001,
-          "explain": "The flow preserves $\\omega=dq\\wedge dp$, which measures the area."
-        }
-      ],
-      "hard": [
-        {
           "type": "mcq",
-          "q": "Which motion of the plane is Hamiltonian?",
+          "q": "The flow of $X_H$ preserves the symplectic form $\\omega$ because Cartan's magic formula gives $\\mathcal{L}_{X_H}\\omega = $...",
           "choices": [
-            "$\\dot q=q,\\ \\dot p=-p$",
-            "$\\dot q=-q,\\ \\dot p=0$",
-            "$\\dot q=0,\\ \\dot p=-p$",
-            "$\\dot q=q,\\ \\dot p=p$"
+            "$d(\\iota_{X_H}\\omega) + \\iota_{X_H}d\\omega = ddH + 0 = 0$",
+            "$X_H\\cdot\\omega \\ne 0$",
+            "$\\iota_{X_H}\\omega = H$",
+            "$dH\\wedge\\omega$"
           ],
           "answer": 0,
-          "explain": "For $H=qp$ we get $\\dot q=q$ and $\\dot p=-p$. The other three change areas.",
-          "hint": "Compute $\\frac{\\partial\\dot q}{\\partial q}+\\frac{\\partial\\dot p}{\\partial p}$."
-        },
-        {
-          "type": "mcq",
-          "q": "A point $x$ of a system attracts all points near it. What do you know?",
-          "choices": [
-            "The energy has a minimum at $x$.",
-            "The energy has a maximum at $x$.",
-            "The system is a pendulum without friction.",
-            "The system is not Hamiltonian."
-          ],
-          "answer": 3,
-          "explain": "A small region round $x$ would shrink, but a Hamiltonian flow preserves the volume.",
-          "hint": "What happens with the volume of a small ball round $x$?"
-        },
-        {
-          "type": "numeric",
-          "q": "A pendulum with $H=\\frac{p^2}2-\\cos q$ starts at $q=0$. The momentum must be larger than which number so that it goes over the top?",
-          "answer": 2,
-          "tol": 0.000001,
-          "explain": "At the top $q=\\pi$ the potential is $1$. We need $\\frac{p^2}2-1\\gt1$.",
-          "hint": "Compare the energy at the start with the energy at rest at the top."
+          "hint": "Cartan: $\\mathcal{L}_X = d\\iota_X + \\iota_X d$. Use $d\\omega=0$.",
+          "explain": "Cartan's formula gives $\\mathcal{L}_{X_H}\\omega = d(\\iota_{X_H}\\omega) + \\iota_{X_H}d\\omega = d(dH) + \\iota_{X_H}\\cdot 0 = 0+0 = 0$. So the flow $\\Phi_t^{X_H}$ is a symplectomorphism for every $t$ — Liouville's theorem in geometric form."
         }
       ]
     },
@@ -222,70 +138,42 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "What does $\\{f,H\\}=0$ mean?",
+          "q": "On a symplectic manifold the Poisson bracket of $f,g\\in C^\\infty(M)$ is defined as...",
           "choices": [
-            "$f$ and $H$ are equal.",
-            "$f$ is constant along the motion of $H$.",
-            "$f$ is constant everywhere.",
-            "The motion of $H$ is periodic."
+            "$\\{f,g\\} = fg - gf$",
+            "$\\{f,g\\} = \\omega(X_g, X_f)$",
+            "$\\{f,g\\} = df\\wedge dg$",
+            "$\\{f,g\\} = \\nabla f\\cdot\\nabla g$"
           ],
           "answer": 1,
-          "explain": "$\\{f,H\\}$ is the speed with which $f$ changes along the motion of $H$."
-        },
-        {
-          "type": "numeric",
-          "q": "Let $f=q^2$ and $g=p$. What is $\\{f,g\\}$ at the point $q=3$, $p=5$?",
-          "answer": 6,
-          "tol": 0.000001,
-          "explain": "$\\frac{\\partial f}{\\partial q}\\frac{\\partial g}{\\partial p}=2q\\cdot1$."
+          "hint": "Plug the two Hamiltonian vector fields into $\\omega$.",
+          "explain": "By definition $\\{f,g\\} = \\omega(X_g,X_f) = X_f(g) = -X_g(f)$. Using $\\iota_{X_g}\\omega = dg$ and antisymmetry of $\\omega$: $\\omega(X_g,X_f) = -\\omega(X_f,X_g) = -df(X_g) = -X_g(f) = X_f(g)$. The bracket of ordinary functions (commutative product) is identically zero — they need to come from $\\omega$ to interact."
         },
         {
           "type": "mcq",
-          "q": "Which motion does the angular momentum $J=xp_y-yp_x$ generate?",
+          "q": "Which structural property does $(C^\\infty(M),\\{\\cdot,\\cdot\\})$ NOT satisfy automatically?",
           "choices": [
-            "The shift in the direction of $x$",
-            "The rotation",
-            "The motion of a free point",
-            "No motion"
-          ],
-          "answer": 1,
-          "explain": "$\\dot x=\\frac{\\partial J}{\\partial p_x}=-y$ and $\\dot y=\\frac{\\partial J}{\\partial p_y}=x$."
-        }
-      ],
-      "hard": [
-        {
-          "type": "mcq",
-          "q": "$f$ and $g$ are both conserved by the motion of $H$. What follows from the Jacobi identity?",
-          "choices": [
-            "$\\{f,g\\}=0$",
-            "$fg=H$",
-            "$f$ is a function of $g$.",
-            "$\\{f,g\\}$ is conserved too."
+            "Antisymmetry: $\\{f,g\\} = -\\{g,f\\}$",
+            "Jacobi identity",
+            "Leibniz rule: $\\{f,gh\\} = \\{f,g\\}h + g\\{f,h\\}$",
+            "Commutativity: $\\{f,g\\} = \\{g,f\\}$"
           ],
           "answer": 3,
-          "explain": "$\\{H,\\{f,g\\}\\}=-\\{f,\\{g,H\\}\\}-\\{g,\\{H,f\\}\\}=0$.",
-          "hint": "Put $h=H$ into the identity."
+          "hint": "It's a Lie bracket, not a commutative product.",
+          "explain": "Antisymmetry, Jacobi, and Leibniz hold (the first two make it a Lie algebra; Leibniz makes it a Poisson algebra). Commutativity fails — the whole point of the bracket is to be antisymmetric, the opposite of commutative."
         },
         {
           "type": "mcq",
-          "q": "For $H=\\frac{p_x^2+p_y^2}2+V(y)$, which function is conserved?",
+          "q": "Quantisation replaces the Poisson bracket of classical observables with which quantum object?",
           "choices": [
-            "$p_x$",
-            "$p_y$",
-            "$x$",
-            "$xp_y-yp_x$, for every $V$"
+            "The product of operators $\\hat A\\hat B$",
+            "The commutator divided by $i\\hbar$, $[\\hat A,\\hat B]/(i\\hbar)$",
+            "The trace of $\\hat A\\hat B$",
+            "The expectation value $\\langle\\hat A\\hat B\\rangle$"
           ],
-          "answer": 0,
-          "explain": "$V$ does not depend on $x$, so a shift in the direction of $x$ preserves $H$. This shift is generated by $p_x$.",
-          "hint": "Which motion does not change $H$?"
-        },
-        {
-          "type": "numeric",
-          "q": "What is $\\{q^2,p^2\\}$ at the point $q=1$, $p=-1$?",
-          "answer": -4,
-          "tol": 0.000001,
-          "explain": "The bracket is $2q\\cdot2p=4qp$.",
-          "hint": "Only one of the two products is not $0$."
+          "answer": 1,
+          "hint": "Dirac's correspondence principle.",
+          "explain": "The Dirac correspondence: $\\{f,g\\}\\leadsto [\\hat A,\\hat B]/(i\\hbar)$ where $\\hat A,\\hat B$ are the operators quantising $f,g$. To leading order in $\\hbar$ the quantum commutator reproduces the classical bracket — that is what makes geometric quantisation a quantisation."
         }
       ]
     },
@@ -293,71 +181,43 @@
       "title": "Lagrangian submanifolds",
       "questions": [
         {
-          "type": "numeric",
-          "q": "What is the dimension of a Lagrangian submanifold in a symplectic manifold of dimension $6$?",
-          "answer": 3,
-          "tol": 0.000001,
-          "explain": "It is half of the dimension."
-        },
-        {
           "type": "mcq",
-          "q": "Which curves in a symplectic surface are Lagrangian?",
+          "q": "A submanifold $L$ of a symplectic $(M^{2n},\\omega)$ is Lagrangian when which two conditions hold?",
           "choices": [
-            "Only straight lines",
-            "Only closed curves",
-            "All smooth curves",
-            "None"
+            "$\\dim L = 2n$ and $\\omega|_L = \\omega$",
+            "$\\dim L = n$ and $\\omega|_L = 0$",
+            "$\\dim L = n+1$ and $L$ is closed",
+            "$\\dim L = 1$ and $\\omega|_L\\ne 0$"
           ],
-          "answer": 2,
-          "explain": "Two vectors tangent to a curve at one point are parallel, so $\\omega$ is $0$ on them. The dimension $1$ is half of $2$."
-        },
-        {
-          "type": "mcq",
-          "q": "The graph of a one-form $\\alpha$ in $T^*N$ is Lagrangian. What do you know?",
-          "choices": [
-            "$\\alpha=0$",
-            "$\\alpha$ is never $0$.",
-            "$d\\alpha=0$",
-            "$N$ is compact."
-          ],
-          "answer": 2,
-          "explain": "On the graph the form $\\omega$ becomes $-d\\alpha$."
-        }
-      ],
-      "hard": [
-        {
-          "type": "mcq",
-          "q": "For which matrix is the plane $p=Aq$ in $\\mathbb R^4$ Lagrangian?",
-          "choices": [
-            "The matrix with the rows $(1,2)$ and $(2,5)$",
-            "The matrix with the rows $(1,2)$ and $(-2,1)$",
-            "The matrix with the rows $(0,1)$ and $(0,0)$",
-            "The matrix with the rows $(1,1)$ and $(0,1)$"
-          ],
-          "answer": 0,
-          "explain": "The matrix must be symmetric. Then $p$ is the gradient of $\\frac12q\\cdot Aq$.",
-          "hint": "When is $q\\mapsto Aq$ a gradient?"
-        },
-        {
-          "type": "mcq",
-          "q": "What is a fixed point of a symplectomorphism $\\Phi\\colon M\\to M$ in $M\\times M$?",
-          "choices": [
-            "A point where the graph is not smooth",
-            "A Lagrangian submanifold",
-            "A point where $\\omega$ is $0$",
-            "A common point of the graph and the diagonal"
-          ],
-          "answer": 3,
-          "explain": "The graph consists of the points $(x,\\Phi(x))$, the diagonal of the points $(x,x)$. Both are Lagrangian for $\\omega_1-\\omega_2$.",
-          "hint": "When does $(x,\\Phi(x))$ lie on the diagonal?"
-        },
-        {
-          "type": "numeric",
-          "q": "In $\\mathbb R^4$ with $q_1,p_1,q_2,p_2$ the vectors $u=(1,0,0,1)$ and $v=(0,1,c,0)$ span a Lagrangian plane. What is $c$?",
           "answer": 1,
-          "tol": 0.000001,
-          "explain": "$\\omega_0(u,v)=1\\cdot1+(0\\cdot0-1\\cdot c)=1-c$.",
-          "hint": "Compute the areas in the planes $(q_1,p_1)$ and $(q_2,p_2)$."
+          "hint": "Half the dimension of $M$, and $\\omega$ vanishes on tangent vectors of $L$.",
+          "explain": "A Lagrangian is a maximal isotropic submanifold: $\\omega$ vanishes on $TL\\times TL$ (\"isotropic\") and $\\dim L = \\frac12\\dim M = n$ (\"maximal\"). Smaller-than-$n$ isotropics exist but are not Lagrangian."
+        },
+        {
+          "type": "mcq",
+          "q": "On the cotangent bundle $T^*N$ with its canonical $\\omega = -d\\lambda$, the zero section $\\{(x,0):x\\in N\\}$ is...",
+          "choices": [
+            "an open subset",
+            "a Lagrangian submanifold",
+            "a symplectic submanifold of half-rank",
+            "never embedded"
+          ],
+          "answer": 1,
+          "hint": "Compute $\\dim$ and check $\\omega$ on tangent vectors of the zero section.",
+          "explain": "The zero section has dimension $\\dim N = n = \\frac12\\dim T^*N$, and its tangent vectors all have momentum coordinate zero, so $\\omega = \\sum dq_i\\wedge dp_i$ vanishes on them. More generally the graph of any closed 1-form $\\alpha\\in\\Omega^1(N)$ is a Lagrangian in $T^*N$."
+        },
+        {
+          "type": "mcq",
+          "q": "A canonical relation between $(M_1,\\omega_1)$ and $(M_2,\\omega_2)$ is a Lagrangian submanifold of which symplectic manifold?",
+          "choices": [
+            "$(M_1\\times M_2,\\omega_1+\\omega_2)$",
+            "$(M_1\\times M_2,\\omega_1\\ominus\\omega_2)$ — i.e. $\\omega_1$ on the first factor minus $\\omega_2$ on the second",
+            "$(M_1\\sqcup M_2, \\omega_1\\sqcup\\omega_2)$",
+            "$(\\mathrm{Hom}(M_1,M_2),0)$"
+          ],
+          "answer": 1,
+          "hint": "Graphs of symplectomorphisms are the prototype — try $\\omega_1 - f^*\\omega_2$.",
+          "explain": "The product $(M_1\\times M_2,\\omega_1\\ominus\\omega_2 := \\pi_1^*\\omega_1 - \\pi_2^*\\omega_2)$ is the right symplectic structure: the graph of a symplectomorphism $f\\colon M_1\\to M_2$ is then a Lagrangian. Canonical relations compose Lagrangians and turn $\\mathbf{Symp}$ into a symplectic category."
         }
       ]
     },
@@ -366,70 +226,42 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "What are the generators of the complex for the orbits of a Hamiltonian flow?",
+          "q": "Hamiltonian Floer homology applies Morse-theoretic ideas to which functional, on which space?",
           "choices": [
-            "The points of $M$",
-            "The orbits that close after the time $1$",
-            "The solutions of the equation of Cauchy and Riemann",
-            "The Lagrangian submanifolds"
+            "The Dirichlet energy on the loop space of a Riemannian manifold",
+            "The symplectic action functional on the free loop space of a symplectic manifold",
+            "The Euler characteristic on configuration space",
+            "The Chern–Simons functional on a 3-manifold"
           ],
           "answer": 1,
-          "explain": "They are the critical points of the action. The solutions of the equation give the boundary map."
-        },
-        {
-          "type": "numeric",
-          "q": "The torus of dimension $2$ has the Betti numbers $1,2,1$. How many orbits of period $1$ does a Hamiltonian flow on it have at least, if all of them are non-degenerate?",
-          "answer": 4,
-          "tol": 0.000001,
-          "explain": "The number is at least $\\sum_kb_k=1+2+1$."
+          "hint": "Hamiltonian flow has periodic orbits; those should be the critical points.",
+          "explain": "Floer studied $\\mathcal{A}_H(\\gamma) = \\int_{D^2}\\bar u^*\\omega - \\int_0^1 H(t,\\gamma(t))\\,dt$ on the free loop space $\\mathcal{L}M$. Critical points of $\\mathcal{A}_H$ are exactly the 1-periodic orbits of $X_{H_t}$, recovering Hamiltonian dynamics as a variational problem."
         },
         {
           "type": "mcq",
-          "q": "The graph of $df$ on the circle always meets the circle $p=0$. Why?",
+          "q": "In Lagrangian Floer homology of two Lagrangians $L_0,L_1\\subset M$, the chain complex is generated by...",
           "choices": [
-            "$f$ is $0$ somewhere.",
-            "$f$ has a maximum and a minimum, and there $f'=0$.",
-            "The graph is closed.",
-            "$f$ is a linear function."
+            "the connected components of $L_0\\cup L_1$",
+            "the transverse intersection points $L_0\\pitchfork L_1$",
+            "the closed geodesics on $M$",
+            "the symplectic capacities of $M$"
           ],
           "answer": 1,
-          "explain": "The integral of $f'$ over the circle is $0$ too, so $f'$ cannot have only one sign."
-        }
-      ],
-      "hard": [
-        {
-          "type": "mcq",
-          "q": "On the torus with the coordinates $q$ and $p$ the shift $q\\mapsto q+\\frac12$ preserves $\\omega$, but it has no fixed point. Why is this no contradiction to the conjecture of Arnold?",
-          "choices": [
-            "The torus is not compact.",
-            "The shift is not smooth.",
-            "The fixed points are degenerate.",
-            "The shift is not the time-$1$ map of a Hamiltonian flow on the torus."
-          ],
-          "answer": 3,
-          "explain": "It would need $\\frac{\\partial H}{\\partial p}=\\frac12$, so $H=\\frac p2$, and this is no function on the torus.",
-          "hint": "Which $H$ would give $\\dot q=\\frac12$?"
+          "hint": "Where does the action functional on paths from $L_0$ to $L_1$ have its critical points?",
+          "explain": "The action functional on paths $\\gamma\\colon [0,1]\\to M$ with $\\gamma(0)\\in L_0,\\gamma(1)\\in L_1$ has critical points exactly at constant paths sitting at intersection points of $L_0$ and $L_1$. Generically the intersection is transverse and finite, giving a finite-rank chain complex."
         },
         {
           "type": "mcq",
-          "q": "Can a symplectomorphism send the ball of radius $2$ in $\\mathbb R^4$ into the cylinder $q_1^2+p_1^2\\lt1$?",
+          "q": "What does Hamiltonian Floer homology of a closed symplectic manifold $M$ compute (Arnold conjecture)?",
           "choices": [
-            "No, by the theorem of Gromov",
-            "Yes, because the cylinder has an infinite volume",
-            "Yes, but only a linear one",
-            "No, because the volume of the cylinder is too small"
+            "It vanishes identically.",
+            "It recovers the singular homology $H_*(M;\\mathbb{Z}/2)$ (or $\\mathbb{Z}$ under suitable hypotheses).",
+            "It computes the fundamental group $\\pi_1(M)$.",
+            "It is unrelated to the topology of $M$."
           ],
-          "answer": 0,
-          "explain": "The theorem gives $r\\le R$, and $2\\gt1$. A map that only preserves the volume could do it.",
-          "hint": "What does the non-squeezing theorem say?"
-        },
-        {
-          "type": "numeric",
-          "q": "On a compact symplectic manifold all orbits of period $1$ are non-degenerate, and there are $8$ of them. The Betti numbers add up to $4$. What is the rank of the boundary map $\\partial$ of the complex?",
-          "answer": 2,
-          "tol": 0.000001,
-          "explain": "The homology has the dimension $8-2r$, where $r$ is the rank of $\\partial$. So $8-2r=4$.",
-          "hint": "The kernel has the dimension $8-r$, and the image has the dimension $r$."
+          "answer": 1,
+          "hint": "The Arnold conjecture lower-bounds periodic orbit counts by Betti numbers.",
+          "explain": "Floer (and later Fukaya–Ono, Liu–Tian) proved $HF_*(M;H) \\cong H_*(M)$ as an invariant. Comparing chain ranks gives the Arnold lower bound: the number of 1-periodic orbits of any non-degenerate $H$ is at least $\\sum_k b_k(M)$ — the Morse-inequality analogue, in infinite dimensions."
         }
       ]
     }

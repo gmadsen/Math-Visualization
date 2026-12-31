@@ -590,31 +590,18 @@ const PAGES = [
     quiz: 'gtf-basics',
   },
   {
-    // Étale cohomology. Plane figures of js/figures/etale-planes.mjs: points to drag, tapped cells, sliders, buttons.
-    page: 'etale-cohomology.html',
+    // Frobenius and reciprocity, on the teaching patterns.
+    page: 'frobenius-and-reciprocity.html',
     interact: [
-      { widget: 'w-et-cover', drag: '#w-et-cover-board [data-key="t"]', by: [-60, 0] },
-      { widget: 'w-et-roots', click: '#ro-p [data-v="7"]' },
-      { widget: 'w-et-circle', click: '#ci-m [data-v="-1"]' },
-      { widget: 'w-et-counts', drag: '#w-et-counts-board [data-key="α"]', by: [-70, 0] },
-      { widget: 'w-et-surface', click: '#w-et-surface-board [data-key="minus"]' },
-      { widget: 'w-et-torsion', click: '#to-o [data-v="false"]' },
+      { widget: 'w-fr-factor', click: '#fa-k [data-v="five"]' },
+      { widget: 'w-fr-above', range: '#ab-p' },
+      { widget: 'w-fr-orbit', click: '#w-fr-orbit-board [data-key="g5"]' },
+      { widget: 'w-fr-move', click: '#mo-s [data-v="r"]' },
+      { widget: 'w-fr-count', range: '#co-n' },
+      { widget: 'w-fr-wheel', range: '#wh-m' },
+      { widget: 'w-fr-form', drag: '#w-fr-form-board [data-key="z"]', by: [24, -24] },
     ],
-    quiz: 'etale-morphism',
-  },
-  {
-    // Sheaves. Plane figures of js/figures/sheaf-planes.mjs: points to drag, tapped cells, buttons.
-    page: 'sheaves.html',
-    interact: [
-      { widget: 'w-sv-glue', drag: '#w-sv-glue-board [data-key="s2"]', by: [0, 60] },
-      { widget: 'w-sv-two', click: '#w-sv-two-board [data-key="m10"]' },
-      { widget: 'w-sv-germs', drag: '#w-sv-germs-board [data-key="x"]', by: [70, 0] },
-      { widget: 'w-sv-lift', click: '#li-c [data-v="true"]' },
-      { widget: 'w-sv-parts', click: '#w-sv-parts-board [data-key="u5"]' },
-      { widget: 'w-sv-units', click: '#un-r [data-v="0.25"]' },
-      { widget: 'w-sv-tilde', click: '#w-sv-tilde-board [data-key="k3"]' },
-    ],
-    quiz: 'presheaf-sheaf-axioms',
+    quiz: 'frobenius-element',
   },
   {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
@@ -829,6 +816,57 @@ const PAGES = [
     ],
     outcomes: ['goal w-leader#3 met', 'prediction w-descent#2 correct', 'goal w-commit#1 met', 'prediction w-race correct'],
     quiz: 'ol-regret',
+  },
+  {
+    // Algebra. The figure module js/figures/group-cells.mjs: a tile puzzle, blocks of a hexagon, the Fano plane, a tree of swaps.
+    page: 'permutation-groups.html',
+    interact: [
+      { widget: 'w-puzzle', click: '[data-cell="3"]' },
+      { widget: 'w-puzzle', click: '[data-cell="1"]', verify: goalState('met') },
+      { widget: 'w-blocks', keys: '#w-blocks-board [data-cell="1"]', press: ['ArrowRight', 'Enter', 'ArrowRight', 'ArrowRight', 'Enter'], verify: goalState('met') },
+      { widget: 'w-fano', click: '[data-cell="1"]' },
+      { widget: 'w-fano', click: '[data-cell="2"]' },
+      { widget: 'w-fano', click: '[data-cell="7"]', verify: goalState('met') },
+      { widget: 'w-jordan', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-jordan', click: '.ps-ask .mv-choice >> nth=2', verify: proofStep(true, 2) },
+      { widget: 'w-tree', click: '[data-cell="1"]' },
+      { widget: 'w-tree', click: '[data-cell="3"]' },
+      { widget: 'w-tree', click: '[data-cell="7"]', verify: goalState('met') },
+    ],
+    outcomes: ['goal w-puzzle#1 met', 'goal w-blocks#1 met', 'goal w-fano#1 met', 'prediction w-jordan#2 correct', 'goal w-tree#1 met'],
+    quiz: 'pg-actions',
+  },
+  {
+    // Analysis. The figure module js/figures/julia-charts.mjs: an orbit near a fixed point, the Mandelbrot set beside a filled Julia set, Newton's method.
+    page: 'complex-dynamics.html',
+    interact: [
+      { widget: 'w-spiral', keys: '#w-spiral-d', press: Array(3).fill('ArrowLeft'), verify: goalState('met') },
+      { widget: 'w-crit', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-crit', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true, 2) },
+      { widget: 'w-pair', keys: '#w-pair-p', press: Array(8).fill('ArrowRight') },
+      { widget: 'w-pair', keys: '#w-pair-q', press: Array(5).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-newton', keys: '#w-newton-x', press: Array(2).fill('ArrowLeft') },
+      { widget: 'w-newton', keys: '#w-newton-y', press: Array(2).fill('ArrowRight'), verify: goalState('met') },
+    ],
+    outcomes: ['goal w-spiral#1 met', 'prediction w-crit#2 correct', 'goal w-pair#1 met', 'goal w-newton#1 met'],
+    quiz: 'cd-orbits',
+  },
+  {
+    // Probability & statistics. The figure modules js/figures/regression-charts.mjs and weigh-cells.mjs: a line through data, a lever, three groups, shrinking, a weighing plan.
+    page: 'linear-models.html',
+    interact: [
+      { widget: 'w-line', keys: '#w-line-b', press: Array(2).fill('ArrowRight') },
+      { widget: 'w-line', keys: '#w-line-a', press: Array(2).fill('ArrowLeft'), verify: goalState('met') },
+      { widget: 'w-short', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-short', click: '.ps-ask .mv-choice >> nth=0', verify: proofStep(true, 2) },
+      { widget: 'w-lever', keys: '#w-lever-z', press: Array(7).fill('ArrowLeft') },
+      { widget: 'w-lever', keys: '#w-lever-u', press: Array(6).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-groups', keys: '#w-groups-m', press: Array(4).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-shrink', keys: '#w-shrink-l', press: Array(4).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-plan', keys: '#w-plan-board [data-cell="10"]', press: ['ArrowRight', 'Enter', 'ArrowDown', 'ArrowRight', 'Enter', 'ArrowDown', 'ArrowLeft', 'ArrowLeft', 'Enter', 'ArrowDown', 'Enter', 'ArrowRight', 'Enter', 'ArrowRight', 'Enter'], verify: goalState('met') },
+    ],
+    outcomes: ['goal w-line#1 met', 'prediction w-short#2 correct', 'goal w-lever#1 met', 'goal w-groups#1 met', 'goal w-shrink#1 met', 'goal w-plan#1 met'],
+    quiz: 'lm-model',
   },
   {
     // Mathematical physics. The figure module js/figures/field-charts.mjs: flux out of a loop, polarised light, a moving observer, a pushed charge.
@@ -1156,97 +1194,13 @@ const PAGES = [
     interact: [{ widget: 'w-kepler-orbits-applications', range: '#kp-E' }],
   },
   {
-    // Frobenius and reciprocity, on the teaching patterns.
-    page: 'frobenius-and-reciprocity.html',
-    interact: [
-      { widget: 'w-fr-factor', click: '#fa-k [data-v="five"]' },
-      { widget: 'w-fr-above', range: '#ab-p' },
-      { widget: 'w-fr-orbit', click: '#w-fr-orbit-board [data-key="g5"]' },
-      { widget: 'w-fr-move', click: '#mo-s [data-v="r"]' },
-      { widget: 'w-fr-count', range: '#co-n' },
-      { widget: 'w-fr-wheel', range: '#wh-m' },
-      { widget: 'w-fr-form', drag: '#w-fr-form-board [data-key="z"]', by: [24, -24] },
-    ],
-    quiz: 'frobenius-element',
-  },
-  {
-    // Sobolev spaces and distributions, on the teaching patterns.
-    page: 'sobolev-spaces-distributions.html',
-    interact: [
-      { widget: 'w-so-pair', click: '#pa-k [data-v="point"]' },
-      { widget: 'w-so-weak', click: '#we-k [data-v="step"]' },
-      { widget: 'w-so-power', range: '#po-a' },
-      { widget: 'w-so-embed', drag: '#w-so-embed-board [data-key="t"]', by: [-34, 0] },
-      { widget: 'w-so-trace', drag: '#w-so-trace-board [data-key="v0"]', by: [0, 60] },
-      { widget: 'w-so-charge', range: '#ch-r' },
-      { widget: 'w-so-energy', click: '#en-k [data-v="point"]' },
-    ],
-    quiz: 'test-functions-distributions',
-  },
-  {
-    // Morphisms and fiber products, on the teaching patterns.
-    page: 'morphisms-fiber-products.html',
-    interact: [
-      { widget: 'w-mo-back', range: '#ba-m' },
-      { widget: 'w-mo-closed', range: '#cl-a' },
-      { widget: 'w-mo-pairs', click: '#w-mo-pairs-board [data-key="x0"]' },
-      { widget: 'w-mo-product', range: '#pr-c' },
-      { widget: 'w-mo-fiber', click: '#fi-k [data-v="double"]' },
-      { widget: 'w-mo-family', drag: '#w-mo-family-board [data-key="z"]', by: [34, 0] },
-      { widget: 'w-mo-arc', click: '#ar-k [data-v="two"]' },
-    ],
-    quiz: 'scheme-morphisms',
-  },
-  {
-    // Algebraic curves of higher genus, on the teaching patterns.
-    page: 'algebraic-curves-higher-genus.html',
-    interact: [
-      { widget: 'w-ac-roots', drag: '#w-ac-roots-board [data-key="a"]', by: [30, 0] },
-      { widget: 'w-ac-triangle', range: '#tr-d' },
-      { widget: 'w-ac-divisor', range: '#di-m' },
-      { widget: 'w-ac-poles', range: '#po-n' },
-      { widget: 'w-ac-ladder', drag: '#w-ac-ladder-board [data-key="D"]', by: [34, -34] },
-      { widget: 'w-ac-quartic', click: '#qu-w [data-v="slope"]' },
-      { widget: 'w-ac-infinity', range: '#in-n' },
-      { widget: 'w-ac-forms', drag: '#w-ac-forms-board [data-key="r"]', by: [36, 0] },
-      { widget: 'w-ac-pinch', click: '#w-ac-pinch-board [data-key="c1"]' },
-    ],
-    quiz: 'smooth-projective-curve',
-  },
-  {
-    // Symplectic manifolds, on the teaching patterns.
-    page: 'symplectic-manifolds.html',
-    interact: [
-      { widget: 'w-sy-area', drag: '#w-sy-area-board [data-key="v"]', by: [-40, 0] },
-      { widget: 'w-sy-fourmap', range: '#fm-b' },
-      { widget: 'w-sy-band', drag: '#w-sy-band-board [data-key="a"]', by: [0, -25] },
-      { widget: 'w-sy-flow', click: '#fl-h [data-v="hill"]' },
-      { widget: 'w-sy-blob', range: '#bl-t' },
-      { widget: 'w-sy-bracket', drag: '#w-sy-bracket-board [data-key="z"]', by: [-40, 0] },
-      { widget: 'w-sy-noether', click: '#no-f [data-v="narrow"]' },
-      { widget: 'w-sy-graph', range: '#gr-b' },
-      { widget: 'w-sy-shadow', range: '#sh-s' },
-      { widget: 'w-sy-section', range: '#se-b' },
-    ],
-    quiz: 'sm-symplectic-form',
-  },
-  {
-    // Convex optimization, on the teaching patterns.
+    // Control theory & optimization. sketch-curve-2d (draw with the mouse)
+    // and a second inline-code-cell instance.
     page: 'convex-optimization.html',
     interact: [
-      { widget: 'w-co-separate', drag: '#w-co-separate-board [data-key="c"]', by: [32, 0] },
-      { widget: 'w-co-chord', drag: '#w-co-chord-board [data-key="a"]', by: [-60, 0] },
-      { widget: 'w-co-conjugate', range: '#cj-y' },
-      { widget: 'w-co-subgradient', range: '#su-g' },
-      { widget: 'w-co-wall', drag: '#w-co-wall-board [data-key="q"]', by: [75, 0] },
-      { widget: 'w-co-price', click: '#pr-k [data-v="hill"]' },
-      { widget: 'w-co-slice', range: '#sl-z' },
-      { widget: 'w-co-descent', range: '#de-s' },
-      { widget: 'w-co-prox', click: '#px-l [data-v="2"]' },
-      { widget: 'w-co-central', range: '#ce-k' },
-      { widget: 'w-co-noise', range: '#no-r' },
+      { widget: 'w-cvx-sketch', drag: 'svg', at: [0.2, 0.3], by: [300, 120] },
+      { widget: 'cv-w-subgrad', range: '#cv-sub-x' },
     ],
-    quiz: 'co-convex-sets-functions',
   },
   {
     // Learning theory & data science. parametric-plot engine.
@@ -1254,59 +1208,9 @@ const PAGES = [
     interact: [{ widget: 'w-do', range: 'input[type=range]' }],
   },
   {
-    // The upper half-plane, on the teaching patterns.
-    page: 'upper-half-plane-hyperbolic.html',
-    interact: [
-      { widget: 'w-uhp-parallel', range: '#pa-c' },
-      { widget: 'w-uhp-ruler', range: '#ru-h' },
-      { widget: 'w-uhp-inversion', drag: '#w-uhp-inversion-board [data-key="P"]', by: [40, 0] },
-      { widget: 'w-uhp-types', range: '#ty-t' },
-      { widget: 'w-uhp-triangle', drag: '#w-uhp-triangle-board [data-key="A"]', by: [-40, 0] },
-      { widget: 'w-uhp-tile', click: '#ti-m [data-v="S"]' },
-      { widget: 'w-uhp-tile', click: '#ti-m [data-v="R"]' },
-    ],
-    quiz: 'upper-half-plane-model',
-  },
-  {
-    // The projective plane, on the teaching patterns.
-    page: 'projective-plane.html',
-    interact: [
-      { widget: 'w-pp-charts', click: '#cx-c [data-v="X"]' },
-      { widget: 'w-pp-seven', click: '#w-pp-seven-board [data-key="p3"]' },
-      { widget: 'w-pp-infinity', click: '#in-c [data-v="parabola"]' },
-      { widget: 'w-pp-conic', range: '#cn-c' },
-      { widget: 'w-pp-polar', drag: '#w-pp-polar-board [data-key="P"]', by: [-47, 47] },
-      { widget: 'w-pp-ratio', range: '#cr-s' },
-    ],
-    quiz: 'projective-points-lines',
-  },
-  {
-    // Information theory, on the teaching patterns.
-    page: 'information-theory.html',
-    interact: [
-      { widget: 'w-it-lengths', click: '#w-it-lengths-board [data-key="A"]' },
-      { widget: 'w-it-simplex', drag: '#w-it-simplex-board [data-key="q"]', by: [40, 0] },
-      { widget: 'w-it-merge', click: '#w-it-merge-board [data-key="n3"]' },
-      { widget: 'w-it-repeat', click: '#re-n [data-v="5"]' },
-      { widget: 'w-it-distortion', drag: '#w-it-distortion-board [data-key="z"]', by: [-40, 0] },
-      { widget: 'w-it-typical', click: '#ty-n [data-v="200"]' },
-      { widget: 'w-it-fisher', click: '#fi-n [data-v="100"]' },
-    ],
-    quiz: 'it-shannon-entropy',
-  },
-  {
-    // Riemannian geometry, on the teaching patterns.
+    // Geometry. surface-3d engine (rotatable mesh).
     page: 'riemannian-geometry.html',
-    interact: [
-      { widget: 'w-rg-carry', click: '#ca-d [data-v="true"]' },
-      { widget: 'w-rg-paths', drag: '#w-rg-paths-board [data-key="M"]', by: [0, -90] },
-      { widget: 'w-rg-cylinder', click: '#cy-k [data-v="1"]' },
-      { widget: 'w-rg-triangle', drag: '#w-rg-triangle-board [data-key="c"]', by: [-40, 20] },
-      { widget: 'w-rg-spread', click: '#sp-k [data-v="-1"]' },
-      { widget: 'w-rg-ricci', click: '#w-rg-ricci-board [data-key="k0"]' },
-      { widget: 'w-rg-area', drag: '#w-rg-area-board [data-key="b"]', by: [60, 0] },
-    ],
-    quiz: 'riemannian-metrics',
+    interact: [{ widget: 'w-curv-3d', drag: 'svg', by: [140, -40] }],
   },
   {
     // Probability theory, on the teaching patterns: a sigma-algebra built from sets, product rules,
@@ -1441,22 +1345,50 @@ const PAGES = [
     quiz: 'open-sets',
   },
   {
-    // Galois representations, on the teaching patterns.
+    // Modular forms & L-functions. Readouts rewritten through setMathHTML must
+    // come out typeset (a hand-rolled TeX-to-text helper once printed
+    // "mathbbQ" here); the semisimplification slider moves the matrix but
+    // not the trace.
     page: 'galois-representations.html',
     interact: [
-      { widget: 'w-gr-cubic', range: '#cu-p' },
-      { widget: 'w-gr-basis', drag: '#w-gr-basis-board [data-key="v"]', by: [60, 0] },
-      { widget: 'w-gr-clock', range: '#cl-p' },
-      { widget: 'w-gr-torsion', click: '#to-m [data-v="0"]' },
-      { widget: 'w-gr-hasse', click: '#ha-c [data-v="37"]' },
-      { widget: 'w-gr-block', drag: '#w-gr-block-board [data-key="w"]', by: [-40, 0] },
-      { widget: 'w-gr-powers', range: '#pw-k' },
-      { widget: 'w-gr-inertia', click: '#in-g [data-v="three"]' },
-      { widget: 'w-gr-congruence', range: '#co-m' },
+      { widget: 'w-profinite', click: 'button[data-pf="abelian"]', verify: typesetReadout('#pf-text') },
+      { widget: 'w-profinite', click: 'button[data-pf="cyclo"]', verify: typesetReadout('#pf-text') },
+      { widget: 'w-profinite', click: 'button[data-pf="all"]', verify: typesetReadout('#pf-text') },
+      {
+        widget: 'w-ssrep', range: 'input[type=range]',
+        capture: (w) => texOf(w, ['#w-ssrep-mat', '#w-ssrep-trace']),
+        verify: async (w, [mat, trace]) => {
+          const [mat2, trace2] = await texOf(w, ['#w-ssrep-mat', '#w-ssrep-trace']);
+          assert(trace2 === trace, `trace/det changed with b: "${trace}" → "${trace2}"`);
+          assert(mat2 !== mat, `matrix did not change with b: "${mat}"`);
+        },
+      },
     ],
-    quiz: 'galois-rep-definition',
   },
 ];
+
+// TeX source of the first typeset formula in each of `sels` (inside widget w).
+function texOf(w, sels) {
+  return Promise.all(sels.map((sel) => w.locator(`${sel} .katex annotation`).first().textContent()));
+}
+
+// The readout `sel` shows typeset maths and none of the words a TeX command
+// leaves behind when its backslash is stripped.
+function typesetReadout(sel) {
+  return async (w) => {
+    const r = w.locator(sel);
+    assert((await r.locator('.katex').count()) > 0, `${sel} has no typeset maths`);
+    const visible = await r.evaluate((el) => {
+      const c = el.cloneNode(true);
+      c.querySelectorAll('.katex').forEach((k) => k.remove());
+      return c.textContent;
+    });
+    // The command words are glued to what followed them ("mathbbQ"), so no
+    // trailing word boundary; frac and text only count before a capital or brace.
+    const leak = visible.match(/\$|\\[a-zA-Z]+|\b(mathbb|mathrm|mathcal|mathfrak|operatorname|widehat)|\b(frac|text)(?=[A-Z{])/);
+    assert(!leak, `${sel} shows raw TeX "${leak && leak[0]}": ${visible.trim().slice(0, 120)}`);
+  };
+}
 
 // Figure-state checks for the category-theory teaching patterns.
 function goalState(state) {
@@ -2218,6 +2150,9 @@ const PHONE_PAGES = [
   { page: 'special-functions.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-nodes', 'b']], 'w-nodes') },
   { page: 'integral-transforms.html', phone: true, check: phoneWidthCheck },
   { page: 'electromagnetism.html', phone: true, check: phoneWidthCheck },
+  { page: 'linear-models.html', phone: true, check: phoneWidthCheck },
+  { page: 'permutation-groups.html', phone: true, check: phoneWidthCheck },
+  { page: 'complex-dynamics.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-pair', 'c'], ['w-newton', 'start']], 'w-pair') },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'history.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.

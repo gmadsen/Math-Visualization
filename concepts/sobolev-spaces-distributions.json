@@ -11,7 +11,7 @@
         "bump-functions",
         "lp-spaces"
       ],
-      "blurb": "A test function has derivatives of all orders and is $0$ outside of a compact set. A distribution is a continuous linear map from test functions to numbers. Every locally integrable function gives one, and $\\varphi\\mapsto\\varphi(0)$ is one that no function gives.",
+      "blurb": "Test functions are smooth and compactly supported; their continuous-dual $\\mathcal{D}'(\\Omega)$ — distributions — contains $L^1_{\\mathrm{loc}}$, the Dirac delta, and the principal-value $1/x$ as a single class.",
       "tags": [
         "duality"
       ]
@@ -24,7 +24,7 @@
         "test-functions-distributions",
         "real-differentiation"
       ],
-      "blurb": "The derivative of a distribution goes to the test function: $\\langle\\partial_iT,\\varphi\\rangle=-\\langle T,\\partial_i\\varphi\\rangle$. So every distribution has derivatives of all orders. The derivative of a step is $\\delta_0$, and a corner does no harm.",
+      "blurb": "The pairing $\\langle\\partial^\\alpha T,\\phi\\rangle = (-1)^{|\\alpha|}\\langle T,\\partial^\\alpha\\phi\\rangle$ defines a derivative on every distribution; the Heaviside step has $H'=\\delta_0$, $(\\log|x|)'=\\mathrm{p.v.}\\,1/x$, and $|x|'=\\operatorname{sgn}(x)$.",
       "tags": [
         "duality"
       ]
@@ -38,7 +38,7 @@
         "lp-spaces",
         "banach-hilbert-spaces"
       ],
-      "blurb": "$W^{k,p}(\\Omega)$ contains the functions in $L^p$ whose weak derivatives up to the order $k$ are in $L^p$. It is a Banach space, and $H^k=W^{k,2}$ is a Hilbert space. With the Fourier transform we can also define $H^s$ for real $s\\ge0$.",
+      "blurb": "$W^{k,p}(\\Omega)$ collects $L^p$ functions whose distributional derivatives up to order $k$ all lie in $L^p$; $H^k=W^{k,2}$ is Hilbert, and the Fourier-multiplier definition extends the scale to fractional $H^s$.",
       "tags": [
         "completion"
       ]
@@ -51,7 +51,7 @@
         "sobolev-spaces-wkp",
         "compactness"
       ],
-      "blurb": "On a good bounded set in $\\mathbb R^n$ the number $k-\\frac np$ decides what derivatives in $L^p$ give: a better exponent $q$ if it is negative, continuous functions if it is positive. Below the largest exponent the inclusion is compact.",
+      "blurb": "Three regimes by $kp$ vs $n$: subcritical $W^{k,p}\\hookrightarrow L^{p^*}$ with $p^*=np/(n-kp)$; supercritical $W^{k,p}\\hookrightarrow C^{0,\\gamma}$ (Morrey, Hölder); and the Rellich–Kondrachov upgrade to compact embeddings strictly below the critical exponent.",
       "tags": [
         "compactness"
       ]
@@ -63,7 +63,7 @@
       "prereqs": [
         "sobolev-spaces-wkp"
       ],
-      "blurb": "A function in $L^p(\\Omega)$ has no values on the boundary, but a function in $W^{1,p}(\\Omega)$ has a trace in $L^p(\\partial\\Omega)$. For $p=2$ the traces are the functions in $H^{1/2}(\\partial\\Omega)$. The functions with trace $0$ form $W^{1,p}_0(\\Omega)$.",
+      "blurb": "On a bounded Lipschitz domain the restriction $u\\mapsto u|_{\\partial\\Omega}$ extends from $C^\\infty(\\overline\\Omega)$ to a bounded surjection $W^{1,p}(\\Omega)\\to W^{1-1/p,p}(\\partial\\Omega)$, losing exactly $1/p$ of a derivative; the kernel is $W^{1,p}_0$ (specialising to $H^1_0$ at $p=2$), the right space for Dirichlet conditions.",
       "tags": [
         "duality"
       ]
@@ -75,7 +75,7 @@
       "prereqs": [
         "distributional-derivative"
       ],
-      "blurb": "A fundamental solution of the Laplace operator satisfies $\\Delta E=\\delta_0$. In $\\mathbb R^3$ it is $-\\frac1{4\\pi|x|}$, the potential of a point charge. Then $u=E*f$ solves $\\Delta u=f$ for every test function $f$.",
+      "blurb": "On $\\mathbb{R}^3$, $E(x)=-1/(4\\pi|x|)$ satisfies $\\Delta E = \\delta_0$ as distributions; convolution with $E$ inverts $\\Delta$ on nice sources, the Newtonian/Coulomb potential of physics.",
       "tags": [
         "duality"
       ]
@@ -89,7 +89,7 @@
         "trace-theorem",
         "riesz-representation"
       ],
-      "blurb": "A weak solution of $-\\Delta u=f$ with $u=0$ on the boundary is a $u\\in H^1_0(\\Omega)$ with $\\int\\nabla u\\cdot\\nabla v=\\int fv$ for all $v\\in H^1_0(\\Omega)$. There is exactly one, and it has the smallest energy.",
+      "blurb": "Multiplying $-\\Delta u=f$ by a test function and integrating by parts produces a coercive bilinear form on $H^1_0(\\Omega)$; Lax–Milgram (a non-symmetric Riesz) gives a unique weak solution, equivalently the minimiser of the Dirichlet energy.",
       "tags": [
         "universal-property"
       ]

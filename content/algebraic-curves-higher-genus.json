@@ -1,72 +1,31 @@
 {
   "topic": "algebraic-curves-higher-genus",
   "title": "Algebraic curves: higher genus",
-  "hero": "<section class=\"hero\">\n  <h1>Algebraic curves of higher genus</h1>\n  <p class=\"sub\">The genus of a curve is a single number. It tells how many regular forms the curve has, which functions exist on it, in which projective space it lives most naturally, and on how many parameters it depends. For the genus $0$ and $1$ the answers are special. From genus $2$ on they follow one pattern, and we can see most of it on curves with the simple equation $y^2=f(x)$.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Algebraic curves: higher genus</h1>\n  <p class=\"sub\">Genus $g \\ge 2$: Riemann–Roch, the canonical embedding, and $\\mathcal{M}_g$.</p>\n</section>",
   "sections": [
     {
       "id": "smooth-projective-curve",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"smooth-projective-curve\">\n<h2>1. Smooth curves and their genus</h2>\n<p>We work over the <a href=\"./complex-analysis.html#complex-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"complex-numbers\" data-blurb=\"Arithmetic on $\\mathbb{C} = \\mathbb{R}^2$ with multiplication; polar form $z = re^{i\\theta}$ and the one-point compactification to the Riemann sphere $\\hat{\\mathbb{C}}$ via stereographic projection.\">complex numbers</a>. Everything stays true over every algebraically closed field of characteristic $0$, with other words for the pictures.</p>\n<div class=\"ok\"><strong>Definition.</strong> A <strong>smooth projective curve</strong> is a closed subset $C$ of a projective space that is given by homogeneous polynomials, is irreducible, has the dimension $1$, and has no singular points.</div>\n<p>For a curve $F(x,y)=0$ in the plane a point is singular if $F$ and both derivatives $F_x$, $F_y$ are $0$ there. We test this for $y^2=f(x)$ with $f=(x^2-4)(x-a)(x-b)(x-c)$.</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "<section id=\"smooth-projective-curve\">\n<h2>1. Smooth projective curves and their genus</h2>\n\n<p>A <strong>smooth projective curve</strong> over an algebraically closed field $k$ is a smooth projective integral $k$-scheme of dimension $1$. Concretely: a one-dimensional scheme that locally looks like $\\Spec\\, A$ with $A$ a regular ring of <a href=\"./commutative-algebra.html#dim\" data-auto-inline-link=\"1\" data-concept-id=\"krull-dimension-ca\" data-blurb=\"The dimension of a ring is the length of the longest chain of prime ideals. In a Noetherian ring, a prime ideal that is minimal over $r$ elements has height at most $r$.\">Krull dimension</a> $1$, no embedded points, no nodes, no cusps. Over $k = \\mathbb{C}$ the GAGA equivalence identifies smooth projective curves with compact Riemann surfaces — the same data wears two coats, algebraic and analytic.</p>\n\n<p>The single most important invariant is the <strong>genus</strong> $g = \\dim_k H^0(C, \\Omega^1_C)$, the dimension of the space of regular (= holomorphic) $1$-forms. Three other quantities give the same number, by deep theorems each worth its own name: the topological genus of $C(\\mathbb{C})$ (number of handles), the arithmetic genus $1 - \\chi(\\mathcal{O}_C) = 1 - h^0(\\mathcal{O}_C) + h^1(\\mathcal{O}_C) = h^1(\\mathcal{O}_C)$, and $1 - \\tfrac12\\chi_{\\mathrm{top}}$. That all four agree on a smooth projective curve is the curve case of the Hirzebruch–Riemann–Roch theorem; in higher dimensions arithmetic and geometric genera diverge.</p>\n\n<p>Genus partitions curves into ladders of qualitatively different worlds. Genus $0$ is rigid: the unique smooth projective curve of genus $0$ over $\\bar k$ is $\\mathbb{P}^1$; there is no moduli. Genus $1$ is the territory of <a href=\"./elliptic-curves.html#complex\">elliptic curves</a> — a one-parameter family classified by the $j$-invariant, every such curve a complex torus $\\mathbb{C}/\\Lambda$. From genus $2$ onward the moduli space $\\mathcal{M}_g$ has dimension $3g - 3$ and the geometry stratifies further: hyperelliptic vs. non-hyperelliptic, generic vs. special Weierstrass points, $\\theta$-divisor pathologies. Everything below is the catalogue of the new structure that appears once we cross the $g \\ge 2$ threshold.</p>\n\n<p>The numerology is rigid enough to be worth memorizing in advance:</p>\n<table class=\"plain\">\n  <thead><tr><th>quantity</th><th>value</th><th>character</th></tr></thead>\n  <tbody>\n    <tr><td>genus $g$</td><td>$g \\ge 0$</td><td>topological / analytic / algebraic — all agree</td></tr>\n    <tr><td>$\\chi_{\\mathrm{top}}$</td><td>$2 - 2g$</td><td>topological</td></tr>\n    <tr><td>$\\dim H^0(C, \\Omega^1_C)$</td><td>$g$</td><td>Hodge</td></tr>\n    <tr><td>$\\deg K_C$</td><td>$2g - 2$</td><td>algebro-geometric (canonical divisor)</td></tr>\n    <tr><td>$\\dim \\mathcal{M}_g$ ($g \\ge 2$)</td><td>$3g - 3$</td><td>moduli-theoretic</td></tr>\n  </tbody>\n</table>\n\n"
         },
         {
           "type": "widget",
-          "slug": "curve-planes",
+          "slug": "algebraic-curves-riemann-hurwitz-cover",
           "params": {
-            "widgetId": "w-ac-roots",
-            "title": "When is the curve smooth?",
-            "hint": "drag the three coloured roots; $y$ is drawn smaller than it is",
-            "figure": "roots"
+            "widgetId": "w-rh-cover",
+            "bodyMarkup": "<div class=\"widget\" id=\"w-rh-cover\">\n  <div class=\"hd\"><div class=\"ttl\">Riemann–Hurwitz: cover degree vs. genus</div><div class=\"hint\">click a branch point — pick degree $d$ and number of branch points</div></div>\n  <svg id=\"svg-rh-cover\" viewBox=\"0 0 520 260\" width=\"520\" height=\"260\"><title>Riemann–Hurwitz cover with adjustable branch points</title></svg>\n  <div class=\"row\">\n    <label for=\"rh-d\">cover degree $d$</label>\n    <input type=\"range\" id=\"rh-d\" min=\"2\" max=\"5\" step=\"1\" value=\"3\">\n    <span class=\"small\" id=\"rh-d-val\">d = 3</span>\n  </div>\n  <div class=\"row\">\n    <label for=\"rh-b\">branch points $b$ (each simple)</label>\n    <input type=\"range\" id=\"rh-b\" min=\"0\" max=\"10\" step=\"2\" value=\"4\">\n    <span class=\"small\" id=\"rh-b-val\">b = 4</span>\n  </div>\n  <div class=\"readout\" id=\"out-rh-cover\"></div>\n</div>",
+            "bodyScript": "\n<script>\n(function(){\n  const svg = $('#svg-rh-cover');\n  const out = $('#out-rh-cover');\n  const dEl = $('#rh-d'), bEl = $('#rh-b');\n  const dValEl = $('#rh-d-val'), bValEl = $('#rh-b-val');\n\n  function draw(){\n    svg.innerHTML = '';\n    const d = +dEl.value, b = +bEl.value;\n    dValEl.textContent = 'd = ' + d;\n    bValEl.textContent = 'b = ' + b;\n\n    // upper line: P^1 base with branch points marked\n    svg.appendChild(SVG('text',{x:18,y:208,'font-size':12,fill:'var(--mute)'}));\n    const baseY = 200;\n    const baseLine = SVG('line',{x1:60,y1:baseY,x2:480,y2:baseY,stroke:'var(--blue)','stroke-width':2});\n    svg.appendChild(baseLine);\n    const tBase = SVG('text',{x:495,y:baseY+4,'font-size':12,fill:'var(--blue)'});\n    tBase.textContent = 'ℙ¹';\n    svg.appendChild(tBase);\n\n    // branch points evenly spaced on base\n    const branches = [];\n    for(let i=0;i<b;i++){\n      const x = 90 + (i+1) * (380 / (b+1));\n      branches.push(x);\n      const c = SVG('circle',{cx:x,cy:baseY,r:5,fill:'var(--pink)','stroke':'var(--ink)','stroke-width':1});\n      c.style.cursor = 'pointer';\n      c.dataset.idx = i;\n      svg.appendChild(c);\n    }\n\n    // cover sheets — d horizontal slabs above base, with merging dots over branch points\n    const topY = 50, sheetGap = 22;\n    for(let s=0;s<d;s++){\n      const y = topY + s*sheetGap;\n      svg.appendChild(SVG('line',{x1:60,y1:y,x2:480,y2:y,stroke:'var(--yellow)','stroke-width':1.4,opacity:0.85}));\n    }\n    const tCov = SVG('text',{x:495,y:topY+4,'font-size':12,fill:'var(--yellow)'});\n    tCov.textContent = 'C';\n    svg.appendChild(tCov);\n\n    // mark fibres above each branch point: simple branch ⇒ two sheets meet, others stay separate\n    branches.forEach((x,i)=>{\n      // ramification dot at top\n      const ramY = topY + 0.5*sheetGap;\n      svg.appendChild(SVG('circle',{cx:x,cy:ramY,r:4,fill:'var(--pink)'}));\n      // remaining d-2 sheets just have ordinary dots\n      for(let s=2;s<d;s++){\n        svg.appendChild(SVG('circle',{cx:x,cy:topY+s*sheetGap,r:2.5,fill:'var(--yellow)'}));\n      }\n      // dashed projection arrow\n      svg.appendChild(SVG('line',{x1:x,y1:topY+(d-1)*sheetGap+6,x2:x,y2:baseY-7,stroke:'var(--mute)','stroke-width':1,'stroke-dasharray':'3 3'}));\n    });\n\n    // legend at left\n    svg.appendChild(SVG('text',{x:10,y:topY+8,'font-size':11,fill:'var(--mute)'})).textContent = 'C';\n    svg.appendChild(SVG('text',{x:10,y:baseY+5,'font-size':11,fill:'var(--mute)'})).textContent = 'P¹';\n    svg.appendChild(SVG('text',{x:10,y:(topY+baseY)/2,'font-size':11,fill:'var(--mute)','font-style':'italic'})).textContent = 'π';\n\n    // genus from Riemann–Hurwitz: 2g_C - 2 = d(2 g_{P^1} - 2) + sum_p (e_p - 1).\n    // base is P^1 (g=0), each simple branch contributes (2-1) = 1 to ramification, with d-2 unramified sheets above.\n    // So: 2g - 2 = d(-2) + b ⇒ g = (b - 2d + 2)/2 = b/2 - d + 1.\n    const g = (b - 2*d + 2)/2;\n    let line1 = `degree d = ${d},  branch points b = ${b}`;\n    let line2 = `Riemann–Hurwitz:  2g − 2 = d(2·0 − 2) + b`;\n    let line3 = `              = −2d + b = ${-2*d + b}`;\n    let line4 = `cover genus  g = (b − 2d + 2)/2 = ${g}`;\n    if(g < 0) line4 += '   ✗ impossible (need b ≥ 2d − 2)';\n    out.textContent = [line1, line2, line3, line4].join('\\n');\n  }\n\n  dEl.addEventListener('input', draw);\n  bEl.addEventListener('input', draw);\n  // click a branch point: increment b by 2 (must stay even-ish for simple branching with no extra constraint),\n  // or decrement on shift-click\n  svg.addEventListener('click', e=>{\n    const t = e.target;\n    if(t && t.tagName==='circle' && t.dataset.idx!==undefined){\n      const cur = +bEl.value;\n      const next = e.shiftKey ? Math.max(0, cur-2) : Math.min(10, cur+2);\n      bEl.value = next;\n      draw();\n    }\n  });\n  draw();\n})();\n</script>"
           }
         },
         {
-          "type": "raw",
-          "html": "\n"
+          "type": "widget-script",
+          "ref": "w-rh-cover"
         },
         {
           "type": "raw",
-          "html": "<p>A singular point at which two smooth branches cross, with different directions, is called a <strong>node</strong>. So $y^2=f(x)$ is smooth in the plane exactly if $f$ has no double root. At infinity we must look with other coordinates, and we do this in section 5. There we find a smooth projective curve with one or two points at infinity.</p>\n<h3>The genus</h3>\n<p>A smooth projective curve over $\\mathbb C$ is a compact <a href=\"./riemann-surfaces.html\">Riemann surface</a>, and every compact Riemann surface comes from such a curve. The number of its holes is the genus. Here is a definition that does not use the topology.</p>\n<div class=\"ok\"><strong>Definition.</strong> A <strong>regular form</strong> on $C$ is a differential form that can be written as $h\\,dt$ near every point, where $t$ is a local coordinate and $h$ is a function without a pole. The <strong>genus</strong> $g$ of $C$ is the dimension of the vector space $H^0(C,\\Omega^1)$ of all regular forms.</div>\n<div class=\"ok\"><strong>Theorem.</strong> Over $\\mathbb C$ this number is the number of holes of the surface.</div>\n<p>We use this theorem without proof. On the projective line there is no regular form except $0$, so $g=0$. On an <a href=\"./elliptic-curves.html\">elliptic curve</a> there is one up to a factor, $\\frac{dx}y$, so $g=1$.</p>\n<p><strong>Plane curves.</strong> Let $F=0$ be a smooth projective curve of degree $d$ in the plane. On the curve $F_x\\,dx+F_y\\,dy=0$, so</p>\n<p style=\"text-align:center\">$\\displaystyle \\frac{dx}{F_y}=-\\frac{dy}{F_x}.$</p>\n<p>At each point of the affine part one of the two denominators is not $0$. So this form has no pole there, and no zero. At infinity a computation in other coordinates shows that it has zeros if $d\\gt3$. They allow us to multiply it with a polynomial $h(x,y)$ of degree at most $d-3$. In this way we get all regular forms. The figure counts the monomials.</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "widget",
-          "slug": "curve-planes",
-          "params": {
-            "widgetId": "w-ac-triangle",
-            "title": "Count the forms",
-            "hint": "choose the degree and the number of nodes",
-            "figure": "triangle",
-            "controls": "<div class=\"row\"><label for=\"tr-d\">degree $d$</label><input id=\"tr-d\" type=\"range\" min=\"1\" max=\"6\" step=\"1\" value=\"3\" aria-label=\"The degree of the curve\"><span id=\"tr-d-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"tr-n\">nodes</label><input id=\"tr-n\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"0\" aria-label=\"The number of nodes\"><span id=\"tr-n-v\" class=\"small\"></span></div>"
-          }
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "<div class=\"ok\"><strong>Theorem.</strong> A smooth plane curve of degree $d$ has the genus $\\dfrac{(d-1)(d-2)}2$. If the curve is irreducible and has $\\delta$ nodes and no other singular points, then the smooth curve that we get by pulling the nodes apart has the genus $\\dfrac{(d-1)(d-2)}2-\\delta$.</div>\n<p>In the second case the polynomial $h$ must be $0$ at each node, and every node takes away one dimension.</p>\n<p><strong>Three worlds.</strong> The genus decides about many other properties of a curve.</p>\n<table class=\"plain small\" style=\"max-width:480px\">\n<thead><tr><th></th><th>genus $0$</th><th>genus $1$</th><th>genus $\\ge2$</th></tr></thead>\n<tbody>\n<tr><th>example</th><td>the projective line</td><td>a cubic curve</td><td>a quartic curve</td></tr>\n<tr><th>automorphisms</th><td>dimension $3$</td><td>dimension $1$</td><td>at most $84(g-1)$</td></tr>\n<tr><th>constant curvature</th><td>positive</td><td>zero</td><td>negative</td></tr>\n</tbody></table>\n<p>The bound $84(g-1)$ is a theorem of Hurwitz. The next sections show what else changes at $g=2$.</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "quiz",
-          "concept": "smooth-projective-curve",
-          "html": "<div class=\"quiz\" data-concept=\"smooth-projective-curve\"></div>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "\n\n<p>The widget evaluates the <strong>Riemann–Hurwitz formula</strong>: for a degree-$d$ cover $\\pi\\colon C \\to \\mathbb{P}^1$ with simple branching at $b$ points, the cover's genus is $g = b/2 - d + 1$. Two visceral consequences: (i) covers of $\\mathbb{P}^1$ realise every genus $g \\ge 0$ as soon as $d \\ge 2$ and $b = 2g + 2d - 2$; (ii) requiring $g \\ge 0$ forces $b \\ge 2d - 2$, the bottom of the moduli stratification. The hyperelliptic case ($d = 2$, $b = 2g+2$) is the leftmost edge of this picture and reappears in §5.</p>\n\n"
         },
         {
           "type": "raw",
@@ -82,11 +41,16 @@
         },
         {
           "type": "raw",
-          "html": "\n"
+          "html": "\n\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "smooth-projective-curve",
+          "html": "<div class=\"quiz\" data-concept=\"smooth-projective-curve\"></div>"
         },
         {
           "type": "raw",
-          "html": "</section>\n"
+          "html": "\n</section>\n\n"
         }
       ]
     },
@@ -95,34 +59,36 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"divisors\">\n<h2>2. Zeros and poles</h2>\n<p>A function on a curve has zeros and poles. On $y^2=f(x)$ with $f=x(x^2-1)(x^2-4)$ there are five points $P_e=(e,0)$, one for each root $e$ of $f$, and one point $P_\\infty$ at infinity. What is the order of the function $x-e$ at $P_e$?</p>\n<p>Near $P_e$ we have $f'(e)\\ne0$, so $x-e$ is close to $y^2/f'(e)$. This means that $y$ is a local coordinate, and $x-e$ has a <em>double</em> zero. At infinity $x$ has a pole of order $2$ and $y$ has a pole of order $5$, so that $y^2$ and $x^5$ both have the order $10$. The figure shows the orders of</p>\n<p style=\"text-align:center\">$\\displaystyle x^{a}\\,(x-1)^{b}\\,(x-2)^{c}\\,y^{m}.$</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "<section id=\"divisors\">\n<h2>2. Divisors on curves</h2>\n\n<p>A <strong>divisor</strong> on a smooth projective curve $C$ is a finite formal $\\mathbb{Z}$-sum $D = \\sum_p n_p [p]$ over closed points. Divisors form a free abelian group $\\mathrm{Div}(C)$; the <strong>degree map</strong> $\\deg\\colon \\mathrm{Div}(C) \\to \\mathbb{Z}$, $\\deg D = \\sum n_p \\deg(p/k)$, is a homomorphism. The principal divisors $\\mathrm{div}(f) = \\sum_p \\mathrm{ord}_p(f) \\cdot [p]$ for $f \\in k(C)^\\times$ form a subgroup of degree $0$, and the <strong>Picard group</strong> $\\mathrm{Pic}(C) = \\mathrm{Div}(C)/\\mathrm{Princ}(C)$ classifies isomorphism classes of line bundles on $C$ — equivalently, divisors up to <em>linear equivalence</em>.</p>\n\n<p>The degree map descends to $\\deg\\colon \\mathrm{Pic}(C) \\to \\mathbb{Z}$, splitting the Picard group into degree slices: $\\mathrm{Pic}(C) = \\bigsqcup_d \\mathrm{Pic}^d(C)$. Each slice is a torsor over the kernel $\\mathrm{Pic}^0(C)$, the <strong>Jacobian</strong>. Over $\\mathbb{C}$ a stunning fact: $\\mathrm{Pic}^0(C) \\cong \\mathbb{C}^g / \\Lambda_C$, a $g$-dimensional complex torus, where $\\Lambda_C \\subset \\mathbb{C}^g$ is the period lattice of integrals of holomorphic $1$-forms over a basis of $H_1(C, \\mathbb{Z}) \\cong \\mathbb{Z}^{2g}$. For $g = 1$ this lattice is exactly the lattice of <a href=\"./elliptic-curves.html#complex\">$\\mathbb{C}/\\Lambda$</a> from the elliptic-curves topic; the elliptic curve <em>is</em> its own Jacobian, the only genus where this happens.</p>\n\n<p>For $g \\ge 2$ the Jacobian acquires extra structure: a principal polarization (the $\\theta$-divisor), an Abel–Jacobi map $\\mathrm{AJ}\\colon C \\to \\mathrm{Jac}(C)$, $p \\mapsto \\int_{p_0}^p \\omega$, and via the symmetric powers $\\mathrm{Sym}^d C \\to \\mathrm{Pic}^d(C)$ a description of effective divisors as fibres of a proper map. The widget below is a 2D slice of the period lattice — a faithful picture only for $g = 1$, but a useful ladder for visualising what \"complex torus of dimension $g$\" means.</p>\n\n"
         },
         {
           "type": "widget",
-          "slug": "curve-planes",
+          "slug": "algebraic-curves-jacobian-lattice",
           "params": {
-            "widgetId": "w-ac-divisor",
-            "title": "The orders of a function",
-            "hint": "choose the exponents; green numbers are zeros, pink numbers are poles",
-            "figure": "divisor",
-            "controls": "<div class=\"row\"><label for=\"di-a\">$x$</label><input id=\"di-a\" type=\"range\" min=\"-1\" max=\"1\" step=\"1\" value=\"1\" aria-label=\"The exponent of x\"><span id=\"di-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"di-b\">$x-1$</label><input id=\"di-b\" type=\"range\" min=\"-1\" max=\"1\" step=\"1\" value=\"0\" aria-label=\"The exponent of x-1\"><span id=\"di-b-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"di-c\">$x-2$</label><input id=\"di-c\" type=\"range\" min=\"-1\" max=\"1\" step=\"1\" value=\"0\" aria-label=\"The exponent of x-2\"><span id=\"di-c-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"di-m\">$y$</label><input id=\"di-m\" type=\"range\" min=\"-1\" max=\"1\" step=\"1\" value=\"0\" aria-label=\"The exponent of y\"><span id=\"di-m-v\" class=\"small\"></span></div>"
+            "widgetId": "w-jacobian-lattice",
+            "bodyMarkup": "<div class=\"widget\" id=\"w-jacobian-lattice\"></div>",
+            "bodyScript": "\n<script>\n(function(){\n  if(!window.MVLatticeVisualizer) return;\n  MVLatticeVisualizer.init('#w-jacobian-lattice', {\n    title: \"Period lattice slice — Pic⁰(C) = Cᵍ / Λ\",\n    hint: \"drag v₁, v₂ — picture a 2D coordinate plane inside Jac(C)\",\n    basis: {\"v1\":{\"x\":1,\"y\":0},\"v2\":{\"x\":0.45,\"y\":1.05}},\n    viewWindow: {\"xRange\":[-3,3],\"yRange\":[-3,3]},\n  });\n})();\n</script>"
           }
         },
         {
-          "type": "raw",
-          "html": "\n"
+          "type": "widget-script",
+          "ref": "w-jacobian-lattice"
         },
         {
           "type": "raw",
-          "html": "<div class=\"ok\"><strong>Definition.</strong> A <strong>divisor</strong> on $C$ is a finite sum $D=\\sum n_P\\,P$ of points with integer coefficients. Its <strong>degree</strong> is $\\deg D=\\sum n_P$. The divisor of a function $f\\ne0$ is $\\operatorname{div}(f)=\\sum_P\\operatorname{ord}_P(f)\\,P$. Two divisors are <strong>linearly equivalent</strong>, $D\\sim D'$, if $D-D'$ is the divisor of a function.</div>\n<div class=\"ok\"><strong>Theorem.</strong> The divisor of a function has the degree $0$.</div>\n<p>So a function has as many zeros as poles, if we count them with their orders. The reason is that a function $f$ that is not constant is a map $C\\to\\mathbb P^1$. Every value is taken equally often, namely as often as the <strong>degree</strong> of the map says. This holds for the values $0$ and $\\infty$ in particular.</p>\n<div class=\"ok\"><strong>Theorem.</strong> If $C$ has a genus $g\\ge1$ and $P\\ne Q$ are two points, then $P\\not\\sim Q$.</div>\n<p><strong>Proof.</strong> A function with the divisor $P-Q$ takes the value $0$ once. So its map $C\\to\\mathbb P^1$ has the degree $1$. A map of degree $1$ between smooth projective curves is an isomorphism, but $\\mathbb P^1$ has the genus $0$. $\\square$</p>\n<h3>The group of classes</h3>\n<p>The classes of divisors form a group, the <strong>Picard group</strong> $\\operatorname{Pic}(C)$. The classes of degree $0$ form the subgroup $\\operatorname{Pic}^0(C)$. It is called the <strong>Jacobian</strong> of $C$. By the last theorem, the map $P\\mapsto P-P_0$ puts the whole curve into this group, if $g\\ge1$.</p>\n<ul>\n<li>For $g=0$ the group $\\operatorname{Pic}^0(C)$ is $0$.</li>\n<li>For $g=1$ every class of degree $0$ has the form $P-P_0$ with exactly one $P$. So the curve itself becomes a group. This is the addition on an elliptic curve.</li>\n<li>For $g\\ge2$ the group is larger than the curve. Every class of degree $0$ has the form $P_1+\\dots+P_g-g\\,P_0$, so we need $g$ points.</li>\n</ul>\n<p>Over $\\mathbb C$ we can integrate the regular forms along paths. This gives an isomorphism of $\\operatorname{Pic}^0(C)$ with a torus $\\mathbb C^g/\\Lambda$, where $\\Lambda\\cong\\mathbb Z^{2g}$ contains the integrals over closed curves.</p>\n<p><strong>Example.</strong> On the curve of the figure $\\operatorname{div}(x-e)=2P_e-2P_\\infty$. So the class of $P_e-P_\\infty$ has the order $2$ in the Jacobian. The function $y$ gives one relation, $P_{-2}+P_{-1}+P_0+P_1+P_2\\sim5P_\\infty$. Together the five classes generate a group with $2^4=16$ elements. This is the whole set of elements with $2D\\sim0$, because a torus $\\mathbb C^2/\\Lambda$ has $2^4$ of them.</p>"
+          "html": "\n\n<p>What you see is one $\\mathbb{C}/\\langle v_1, v_2\\rangle$ factor; for genus $g$ the Jacobian is $g$ such complex-dimensional factors glued together with non-trivial periods $\\Omega \\in M_{g \\times 2g}(\\mathbb{C})$. Slide $v_1, v_2$ and read the covolume — the area of one fundamental parallelogram in this 2D slice. The full Jacobian's $g$-dimensional volume is $|\\det(\\mathrm{Im}\\, \\tau)|$ for a Riemann period matrix $\\tau$ in the Siegel upper half-space.</p>\n"
         },
         {
           "type": "raw",
-          "html": "\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./sheaves.html\">Line bundles &amp; the Picard group</a></li>\n    <li><a href=\"./elliptic-curves.html#complex\">$\\mathrm{Pic}^0(E) = E$ (genus 1)</a></li>\n    <li><a href=\"./moduli-spaces.html\">$\\mathrm{Jac}(C)$ as a moduli space</a></li>\n    <li><a href=\"./sheaf-cohomology.html#serre\">Picard groups and Serre duality signals</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./abelian-varieties.html#jacobian\">Abelian varieties</a> · Jacobians of curves and Torelli</div>\n    <div><a href=\"./algebraic-curves-higher-genus.html#riemann-roch\">Algebraic curves: higher genus</a> · Riemann–Roch on curves</div>\n    <div><a href=\"./brill-noether.html#wrd-locus\">Brill–Noether theory</a> · $W^r_d(C)$ — the Brill–Noether locus</div>\n    <div><a href=\"./brill-noether.html#special-divisors\">Brill–Noether theory</a> · Special divisors and linear series</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n\n"
         },
         {
           "type": "quiz",
@@ -131,27 +97,7 @@
         },
         {
           "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./sheaves.html\">Line bundles &amp; the Picard group</a></li>\n    <li><a href=\"./elliptic-curves.html#complex\">$\\mathrm{Pic}^0(E) = E$ (genus 1)</a></li>\n    <li><a href=\"./moduli-spaces.html\">$\\mathrm{Jac}(C)$ as a moduli space</a></li>\n    <li><a href=\"./sheaf-cohomology.html#serre\">Picard groups and Serre duality signals</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./abelian-varieties.html#jacobian\">Abelian varieties</a> · Jacobians of curves and Torelli</div>\n    <div><a href=\"./algebraic-curves-higher-genus.html#riemann-roch\">Algebraic curves: higher genus</a> · Riemann–Roch on curves</div>\n    <div><a href=\"./brill-noether.html#wrd-locus\">Brill–Noether theory</a> · $W^r_d(C)$ — the Brill–Noether locus</div>\n    <div><a href=\"./brill-noether.html#special-divisors\">Brill–Noether theory</a> · Special divisors and linear series</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "</section>\n"
+          "html": "\n</section>\n\n"
         }
       ]
     },
@@ -160,65 +106,24 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"riemann-roch\">\n<h2>3. Which functions exist?</h2>\n<p>We fix a point and ask for functions that have a pole only there. On $y^2=f(x)$ with $\\deg f=2g+1$ we take the point at infinity. The genus of this curve is $g$, as section 5 will show. The function $x$ has a pole of order $2$ and $y$ has a pole of order $2g+1$. Every function that has a pole only at infinity is a polynomial $p(x)+q(x)\\,y$. We write $\\ell(nP_\\infty)$ for the number of linearly independent functions that have a pole of order at most $n$ at $P_\\infty$ and no other pole.</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "<section id=\"riemann-roch\">\n<h2>3. Riemann–Roch on curves</h2>\n\n<p>For a divisor $D$ on a smooth projective curve $C$ of genus $g$, the <strong>Riemann–Roch theorem</strong> equates two dimension counts:\n$$h^0(D) - h^0(K - D) = \\deg D - g + 1,$$\nwhere $K = K_C$ is the canonical divisor (any divisor of a regular $1$-form $\\omega \\in H^0(C, \\Omega^1_C)$). The first term $h^0(D) = \\dim_k H^0(C, \\mathcal{O}_C(D))$ counts global sections of $\\mathcal{O}_C(D)$ — equivalently, rational functions $f$ with $\\mathrm{div}(f) + D \\ge 0$. The second term, $h^0(K - D) = h^1(D)$ by Serre duality, is the obstruction term.</p>\n\n<p>The reason genus controls everything: Riemann–Roch is exactly the statement $\\chi(\\mathcal{O}_C(D)) = \\deg D + 1 - g$, that is, the Euler characteristic of any line bundle is degree-shifted-by-genus. Three immediate consequences are worth keeping at the front of the mind:</p>\n<ul>\n  <li><strong>Vanishing.</strong> If $\\deg D > 2g - 2$, then $\\deg(K - D) < 0$ so $h^0(K - D) = 0$ and Riemann–Roch becomes the equality $h^0(D) = \\deg D - g + 1$.</li>\n  <li><strong>Canonical bundle.</strong> Setting $D = K$ gives $h^0(K) - h^0(0) = (2g - 2) - g + 1$, i.e. $h^0(K) = g$ — recovering the definition of genus.</li>\n  <li><strong>Inequality.</strong> Always $h^0(D) \\ge \\deg D - g + 1$, useful for proving sections exist when degrees are large.</li>\n</ul>\n\n"
         },
         {
           "type": "widget",
-          "slug": "curve-planes",
+          "slug": "algebraic-curves-riemann-roch-scrubber",
           "params": {
-            "widgetId": "w-ac-poles",
-            "title": "Poles at infinity",
-            "hint": "choose the genus and the largest order $n$",
-            "figure": "poles",
-            "controls": "<div class=\"row\"><label for=\"po-g\">genus $g$</label><input id=\"po-g\" type=\"range\" min=\"1\" max=\"4\" step=\"1\" value=\"2\" aria-label=\"The genus\"><span id=\"po-g-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"po-n\">$n$</label><input id=\"po-n\" type=\"range\" min=\"0\" max=\"10\" step=\"1\" value=\"2\" aria-label=\"The largest order of the pole\"><span id=\"po-n-v\" class=\"small\"></span></div>"
+            "widgetId": "w-rr-scrub",
+            "bodyMarkup": "<div class=\"widget\" id=\"w-rr-scrub\"></div>",
+            "bodyScript": "\n<script>\n(function(){\n  if(!window.MVProofScrubber) return;\n  MVProofScrubber.init('#w-rr-scrub', {\n    title: \"Riemann–Roch worked out: $D = 3[p]$ on a genus-2 curve\",\n    hint: \"drag the slider — or press play\",\n    viewBox: \"0 0 460 200\",\n    autoplayMs: 2400,\n    steps: [\n      {\n        title: \"Setup\",\n        body: \"Take $C$ a smooth projective curve of genus $g = 2$ over $k = \\\\bar k$, and a single closed point $p \\\\in C$. We compute $h^0(C, \\\\mathcal{O}_C(3[p]))$ and $h^0(C, \\\\mathcal{O}_C(K - 3[p]))$ via Riemann–Roch.\",\n        svgInner: \"<text x='30' y='80' font-size='14' fill='var(--ink)'>C : smooth proj. curve, g = 2</text><text x='30' y='110' font-size='14' fill='var(--ink)'>D = 3[p],  deg D = 3</text><text x='30' y='140' font-size='13' fill='var(--mute)'>K = canonical, deg K = 2g − 2 = 2</text>\"\n      },\n      {\n        title: \"Plug into Riemann–Roch\",\n        body: \"$h^0(D) - h^0(K - D) = \\\\deg D - g + 1 = 3 - 2 + 1 = 2$. So we know the difference; we still need to pin down $h^0(K - D)$ separately.\",\n        svgInner: \"<text x='30' y='80' font-size='14' fill='var(--yellow)'>h⁰(D) − h⁰(K − D) = 3 − 2 + 1 = 2</text><text x='30' y='130' font-size='13' fill='var(--mute)'>need h⁰(K − D) to finish.</text>\"\n      },\n      {\n        title: \"Use the degree of K − D\",\n        body: \"$\\\\deg(K - D) = \\\\deg K - \\\\deg D = 2 - 3 = -1 < 0$. A line bundle of negative degree on a curve has no nonzero global sections — any $f \\\\ne 0$ with $\\\\mathrm{div}(f) + (K - D) \\\\ge 0$ would give a positive-degree principal divisor, contradicting $\\\\deg \\\\mathrm{div}(f) = 0$.\",\n        svgInner: \"<text x='30' y='80' font-size='14' fill='var(--ink)'>deg(K − D) = 2 − 3 = −1</text><text x='30' y='120' font-size='14' fill='var(--green)'>⇒ h⁰(K − D) = 0  (negative-degree vanishing)</text>\"\n      },\n      {\n        title: \"Solve for h⁰(D)\",\n        body: \"Substituting $h^0(K - D) = 0$ into the Riemann–Roch equation gives $h^0(D) = 2$. So $|3[p]|$ is a $g^1_3$: a $1$-dimensional linear system of degree-$3$ effective divisors. The associated map $C \\\\to \\\\mathbb{P}^1$ has degree $3$.\",\n        svgInner: \"<text x='30' y='80' font-size='15' fill='var(--yellow)'>h⁰(D) = 2</text><text x='30' y='120' font-size='13' fill='var(--mute)'>linear system |3[p]| has dim 2 − 1 = 1</text><text x='30' y='150' font-size='13' fill='var(--mute)'>= a g¹₃ on C.</text>\"\n      },\n      {\n        title: \"Sanity check via the degree threshold\",\n        body: \"We had $\\\\deg D = 3 > 2g - 2 = 2$, so we are in the vanishing range and Riemann–Roch reduces to the formula $h^0(D) = \\\\deg D - g + 1 = 3 - 2 + 1 = 2$ — same answer, no separate $h^0(K - D)$ needed once you know you're past the bound.\",\n        svgInner: \"<text x='30' y='80' font-size='14' fill='var(--ink)'>deg D = 3 &gt; 2g − 2 = 2</text><text x='30' y='120' font-size='14' fill='var(--green)'>⇒ h⁰(D) = deg D − g + 1 = 2  ✓</text>\"\n      }\n    ]\n  });\n})();\n</script>"
           }
         },
         {
-          "type": "raw",
-          "html": "\n"
+          "type": "widget-script",
+          "ref": "w-rr-scrub"
         },
         {
           "type": "raw",
-          "html": "<p>The orders of $p(x)$ are even, and the orders of $q(x)y$ are odd and at least $2g+1$. So they never cancel, and the missing orders are $1,3,\\dots,2g-1$. These are $g$ numbers. The same happens on every curve and at every point: exactly $g$ orders are missing, and all of them are smaller than $2g$.</p>\n<div class=\"ok\"><strong>Definition.</strong> For a divisor $D$ let $L(D)$ be the vector space of all functions $f$ with $\\operatorname{div}(f)+D\\ge0$, together with $0$. Its dimension is $\\ell(D)$. A <strong>canonical divisor</strong> $K$ is the divisor of a form $\\omega\\ne0$.</div>\n<p>For $D=nP$ these are the functions with a pole of order at most $n$ at $P$ and no other pole. The quotient of two forms is a function, so all canonical divisors are equivalent. And $L(K)$ consists of the functions $f$ for which $f\\omega$ is regular. So $\\ell(K)=g$.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Riemann–Roch)<strong>.</strong> For every divisor $D$ on a smooth projective curve of genus $g$\n<p style=\"text-align:center\">$\\displaystyle \\ell(D)-\\ell(K-D)=\\deg D+1-g.$</p></div>\n<p>A proof uses <a href=\"./sheaf-cohomology.html#serre\">sheaf cohomology</a>, where the two terms on the left are the dimensions of $H^0$ and $H^1$. Three consequences:</p>\n<ul>\n<li><strong>The degree of $K$.</strong> For $D=K$ we get $g-1=\\deg K+1-g$, so $\\deg K=2g-2$.</li>\n<li><strong>Large degree.</strong> If $\\deg D\\gt2g-2$, then $K-D$ has a negative degree and $\\ell(K-D)=0$. So $\\ell(D)=\\deg D+1-g$.</li>\n<li><strong>Small degree.</strong> If $0\\le\\deg D\\le2g-2$, then the degree does not decide. It depends on the curve and on $D$.</li>\n</ul>\n<p>In the third case $D$ and its partner $K-D$ share the work. The figure shows which pairs of numbers occur for the genus $4$.</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "widget",
-          "slug": "curve-planes",
-          "params": {
-            "widgetId": "w-ac-ladder",
-            "title": "A divisor and its partner",
-            "hint": "drag the yellow point $D$ on a curve of genus $4$",
-            "figure": "ladder"
-          }
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "<div class=\"ok\"><strong>Theorem</strong> (Clifford)<strong>.</strong> If $\\ell(D)\\ge1$ and $\\ell(K-D)\\ge1$, then $\\ell(D)\\le\\frac12\\deg D+1$.</div>\n<p><strong>Proof.</strong> The products of functions of $L(D)$ and $L(K-D)$ lie in $L(K)$. For two spaces of functions of dimension $a\\ge1$ and $b\\ge1$ the products span a space of dimension at least $a+b-1$. So $\\ell(D)+\\ell(K-D)\\le g+1$. We add the equation of Riemann–Roch and get $2\\,\\ell(D)\\le\\deg D+2$. $\\square$</p>\n<p>The bound $a+b-1$ holds because the field is algebraically closed. We take any point and count the different orders of the functions at this point: there are $a$ orders in the first space and $b$ orders in the second one, and the sums of orders take at least $a+b-1$ values.</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "quiz",
-          "concept": "riemann-roch-curves",
-          "html": "<div class=\"quiz\" data-concept=\"riemann-roch-curves\"></div>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "\n\n<p><strong>Worked example:</strong> for $D = nq$ with $q \\in C$ a fixed point on a genus-$g$ curve, the dimensions $h^0(nq)$ as $n$ grows are determined by the <em>Weierstrass gap sequence</em>: there are exactly $g$ \"gap\" values $1 \\le n_1 < \\cdots < n_g \\le 2g - 1$ where $h^0(nq) = h^0((n-1)q)$, and at all other $n$ the dimension goes up by $1$. For a generic point $q$ the gaps are $\\{1, 2, \\ldots, g\\}$; for a Weierstrass point they jump (e.g. on a hyperelliptic curve the gaps at a Weierstrass point are $\\{1, 3, 5, \\ldots, 2g-1\\}$). The worked $g = 2$, $D = 3[p]$ case in the scrubber above puts us at $n = 3 = 2g - 1$, the last possible gap value.</p>\n\n"
         },
         {
           "type": "raw",
@@ -234,11 +139,16 @@
         },
         {
           "type": "raw",
-          "html": "\n"
+          "html": "\n\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "riemann-roch-curves",
+          "html": "<div class=\"quiz\" data-concept=\"riemann-roch-curves\"></div>"
         },
         {
           "type": "raw",
-          "html": "</section>\n"
+          "html": "\n</section>\n\n"
         }
       ]
     },
@@ -247,30 +157,32 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"canonical-embedding\">\n<h2>4. The curve in its own space</h2>\n<p>A curve can be put into a projective space in many ways. If $g\\ge2$, there is one way that needs no choice. Let $\\omega_1,\\dots,\\omega_g$ be a basis of the regular forms. The quotients of these forms are functions, so</p>\n<p style=\"text-align:center\">$\\displaystyle \\varphi_K\\colon C\\to\\mathbb P^{g-1},\\qquad P\\mapsto[\\omega_1(P):\\dots:\\omega_g(P)]$</p>\n<p>makes sense. It is called the <strong>canonical map</strong>. Another basis only changes the coordinates of $\\mathbb P^{g-1}$. The hyperplanes of this space cut out the zeros of the regular forms, and there are $2g-2$ of them.</p>\n<p><strong>Example.</strong> On a smooth plane curve of degree $4$ the regular forms are $h\\frac{dx}{F_y}$ with $h=a+bx+cy$. So the canonical map is $[1:x:y]$. This is the plane curve itself, and the zeros of a form are the common points with the line $h=0$. The curve in the figure is $144(x^4+y^4)-225(x^2+y^2)+350x^2y^2+81=0$.</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "<section id=\"canonical-embedding\">\n<h2>4. The canonical embedding</h2>\n\n<p>On a curve $C$ of genus $g \\ge 2$ the canonical linear system $|K|$ is base-point-free (Riemann–Roch + a short argument), and it has dimension $g - 1$ since $h^0(K) = g$. Choose a basis $\\omega_1, \\ldots, \\omega_g$ of $H^0(C, \\Omega^1_C)$. The <strong>canonical map</strong>\n$$\\varphi_K\\colon C \\to \\mathbb{P}^{g-1}, \\qquad p \\longmapsto [\\omega_1(p) : \\cdots : \\omega_g(p)]$$\nis a morphism whose image is intrinsic to $C$ up to projective isomorphism — different basis choices differ by elements of $\\mathrm{PGL}_g$.</p>\n\n<p><strong>Max Noether's theorem</strong> (or \"Enriques–Babbage\") says: $\\varphi_K$ is an embedding if and only if $C$ is non-hyperelliptic, in which case the image is a smooth projective curve of degree $\\deg K = 2g - 2$ in $\\mathbb{P}^{g-1}$. When $C$ is hyperelliptic, $\\varphi_K$ is the composition $C \\xrightarrow{2:1} \\mathbb{P}^1 \\hookrightarrow \\mathbb{P}^{g-1}$ where the second map is the rational normal curve of degree $g - 1$; the canonical map factors through the hyperelliptic involution and is no longer injective.</p>\n\n<p>The canonical model is the most natural way to put an abstract curve into projective space: it is functorial in the sense that any automorphism of $C$ extends to a projective automorphism of the canonical image. For low genus the canonical image is concrete:</p>\n<ul>\n  <li><strong>$g = 2$:</strong> $\\varphi_K\\colon C \\to \\mathbb{P}^1$ is the unique $g^1_2$ — every genus-$2$ curve is hyperelliptic, no non-hyperelliptic case exists.</li>\n  <li><strong>$g = 3$:</strong> non-hyperelliptic ⇒ $\\varphi_K(C)$ is a smooth quartic in $\\mathbb{P}^2$ ($\\deg = 4$, $\\dim = 1$); hyperelliptic ⇒ image is a smooth conic $= \\mathbb{P}^1$ in $\\mathbb{P}^2$, mapped $2:1$.</li>\n  <li><strong>$g = 4$:</strong> non-hyperelliptic ⇒ $\\varphi_K(C) \\subset \\mathbb{P}^3$ is the intersection of a unique quadric and a cubic (Petri's theorem in low genus).</li>\n  <li><strong>$g \\ge 4$ generic:</strong> the canonical image is the intersection of all the quadrics through it (Noether–Enriques–Petri).</li>\n</ul>\n\n"
         },
         {
           "type": "widget",
-          "slug": "curve-planes",
+          "slug": "algebraic-curves-canonical-embedding-scrubber",
           "params": {
-            "widgetId": "w-ac-quartic",
-            "title": "The zeros of a form",
-            "hint": "choose the direction of the line and move it",
-            "figure": "quartic",
-            "controls": "<div class=\"row\" id=\"qu-w\" role=\"group\" aria-label=\"The direction of the line\"><button type=\"button\" data-v=\"flat\">$y=b$</button><button type=\"button\" data-v=\"slope\">$y=x+b$</button></div><div class=\"row\"><label for=\"qu-b\">$b$</label><input id=\"qu-b\" type=\"range\" min=\"-11\" max=\"11\" step=\"1\" value=\"5\" aria-label=\"The position of the line\"><span id=\"qu-b-v\" class=\"small\"></span></div>"
+            "widgetId": "w-canon-scrub",
+            "bodyMarkup": "<div class=\"widget\" id=\"w-canon-scrub\"></div>",
+            "bodyScript": "\n<script>\n(function(){\n  if(!window.MVProofScrubber) return;\n  MVProofScrubber.init('#w-canon-scrub', {\n    title: \"The canonical embedding for genus 3, walked\",\n    hint: \"drag the slider — or press play\",\n    viewBox: \"0 0 460 220\",\n    autoplayMs: 2400,\n    steps: [\n      {\n        title: \"Take a non-hyperelliptic curve of genus 3\",\n        body: \"Let $C$ be smooth projective of genus $3$. The space $H^0(C, \\\\Omega^1_C)$ has dimension $g = 3$; pick a basis $\\\\omega_1, \\\\omega_2, \\\\omega_3$.\",\n        svgInner: \"<text x='30' y='80' font-size='14' fill='var(--ink)'>g = 3,  h⁰(K) = 3</text><text x='30' y='115' font-size='13' fill='var(--ink)'>basis ω₁, ω₂, ω₃ ∈ H⁰(C, Ω¹)</text>\"\n      },\n      {\n        title: \"Define the canonical map to P²\",\n        body: \"Set $\\\\varphi_K(p) = [\\\\omega_1(p) : \\\\omega_2(p) : \\\\omega_3(p)]$. Since $|K|$ is base-point-free for $g \\\\ge 2$, this is a morphism $\\\\varphi_K\\\\colon C \\\\to \\\\mathbb{P}^{g-1} = \\\\mathbb{P}^2$.\",\n        svgInner: \"<text x='30' y='80' font-size='14' fill='var(--ink)'>φ_K : C → P²</text><text x='30' y='115' font-size='13' fill='var(--mute)'>p ↦ [ω₁(p) : ω₂(p) : ω₃(p)]</text>\"\n      },\n      {\n        title: \"Compute the degree of the image\",\n        body: \"If $\\\\varphi_K$ is an embedding, then $\\\\deg \\\\varphi_K(C) = \\\\deg K_C = 2g - 2 = 4$. So the image is a curve of degree $4$ in $\\\\mathbb{P}^2$ — a plane quartic.\",\n        svgInner: \"<text x='30' y='80' font-size='14' fill='var(--ink)'>deg φ_K(C) = deg K = 2g − 2 = 4</text><text x='30' y='120' font-size='13' fill='var(--yellow)'>image is a smooth plane quartic in P²</text>\"\n      },\n      {\n        title: \"When IS it an embedding?\",\n        body: \"Max Noether's criterion: $\\\\varphi_K$ is an embedding ⇔ $|K - p - q|$ has dimension $g - 3$ for every two points $p, q$ (separates points + tangent vectors). This fails iff $|K - p - q|$ has the wrong dimension, which by Riemann–Roch happens iff $|p + q|$ is a $g^1_2$ — iff $C$ is hyperelliptic.\",\n        svgInner: \"<text x='30' y='80' font-size='14' fill='var(--ink)'>φ_K embedding ⇔ C non-hyperelliptic</text><text x='30' y='120' font-size='13' fill='var(--mute)'>(failure ⇔ ∃ a g¹₂ ⇔ degree-2 map to P¹)</text>\"\n      },\n      {\n        title: \"Result for genus 3\",\n        body: \"Every smooth projective genus-$3$ curve is either: (a) <em>non-hyperelliptic</em> ⇒ $\\\\varphi_K$ embeds $C$ as a smooth quartic in $\\\\mathbb{P}^2$; or (b) <em>hyperelliptic</em> ⇒ $\\\\varphi_K$ factors as $C \\\\xrightarrow{2:1} \\\\mathbb{P}^1 \\\\hookrightarrow \\\\mathbb{P}^2$ (image is a smooth conic). Generic curves of genus $3$ are non-hyperelliptic — the hyperelliptic locus has codimension $g - 2 = 1$ in $\\\\mathcal{M}_3$.\",\n        svgInner: \"<text x='30' y='60' font-size='13' fill='var(--green)'>non-hyperelliptic ⇒ smooth quartic ⊂ P²</text><text x='30' y='95' font-size='13' fill='var(--pink)'>hyperelliptic ⇒ image is a conic, 2:1 cover</text><text x='30' y='150' font-size='13' fill='var(--mute)'>codim of hyperelliptic locus in M₃: g − 2 = 1</text>\"\n      }\n    ]\n  });\n})();\n</script>"
           }
         },
         {
-          "type": "raw",
-          "html": "\n"
+          "type": "widget-script",
+          "ref": "w-canon-scrub"
         },
         {
           "type": "raw",
-          "html": "<p>For a bitangent $2P+2Q=\\operatorname{div}(\\omega)$, so $D=P+Q$ is half of a canonical divisor: $2D\\sim K$.</p>\n<div class=\"ok\"><strong>Definition.</strong> A curve of genus $g\\ge2$ is called <strong>hyperelliptic</strong> if there is a map $C\\to\\mathbb P^1$ of degree $2$.</div>\n<div class=\"ok\"><strong>Theorem.</strong> Let $g\\ge2$. The canonical map is an embedding exactly if $C$ is not hyperelliptic. Then the image is a smooth curve of degree $2g-2$ in $\\mathbb P^{g-1}$.</div>\n<p><strong>Proof.</strong> First, the forms have no common zero. If $P$ were one, then $\\ell(K-P)=\\ell(K)=g$, and Riemann–Roch for $D=P$ would give $\\ell(P)=g+(1+1-g)=2$. Then there would be a function with a single simple pole, and we know that it does not exist.</p>\n<p>The map is an embedding if it separates any two points $P,Q$ and does not kill tangent directions, which is the case $P=Q$. Both mean that the condition to be $0$ at $P$ and the condition to be $0$ at $Q$ are independent: $\\ell(K-P-Q)=g-2$ for all $P,Q$. By Riemann–Roch for $D=P+Q$</p>\n<p style=\"text-align:center\">$\\displaystyle \\ell(K-P-Q)=\\ell(P+Q)+g-3.$</p>\n<p>So the condition is $\\ell(P+Q)=1$: only the constants have at most simple poles in $P$ and $Q$. If $\\ell(P+Q)=2$, there is a function with two poles, so a map to $\\mathbb P^1$ of degree $2$. And every map of degree $2$ gives such a divisor, the points over $\\infty$. $\\square$</p>\n<p>For a small genus we know the image.</p>\n<table class=\"plain small\" style=\"max-width:480px\">\n<thead><tr><th>genus</th><th>the canonical image, if $C$ is not hyperelliptic</th></tr></thead>\n<tbody>\n<tr><th>$3$</th><td>a smooth curve of degree $4$ in the plane</td></tr>\n<tr><th>$4$</th><td>the common points of a quadric and a cubic surface in $\\mathbb P^3$, degree $6$</td></tr>\n<tr><th>$5$</th><td>in general the common points of three quadrics in $\\mathbb P^4$, degree $8$</td></tr>\n</tbody></table>\n<p>In particular all smooth plane curves of degree $4$ have the genus $3$, and two of them are isomorphic only if a linear change of coordinates carries one to the other one. For a larger genus the equations are still simple. By a theorem of Noether, Enriques and Petri the image is given by quadrics if $g\\ge4$, except if $C$ has a map of degree $3$ to $\\mathbb P^1$ or is a plane curve of degree $5$.</p>"
+          "html": "\n\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./projective-plane.html\">Plane curves and degree</a></li>\n    <li><a href=\"./bezout.html\">Quartics in $\\mathbb{P}^2$ and intersection numbers</a></li>\n    <li><a href=\"./moduli-spaces.html\">$\\mathcal{M}_g$ stratified by Brill–Noether loci</a></li>\n    <li><a href=\"./algebraic-de-rham-cohomology.html#kahler-differentials\">Kähler differentials $\\Omega^1_{X/k}$</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./brill-noether.html#petri\">Brill–Noether theory</a> · Petri's theorem (smoothness)</div>\n    <div><a href=\"./mmp-and-birational-geometry.html#kodaira-dimension\">MMP and birational geometry</a> · Kodaira dimension and the canonical ring</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
@@ -283,27 +195,7 @@
         },
         {
           "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./projective-plane.html\">Plane curves and degree</a></li>\n    <li><a href=\"./bezout.html\">Quartics in $\\mathbb{P}^2$ and intersection numbers</a></li>\n    <li><a href=\"./moduli-spaces.html\">$\\mathcal{M}_g$ stratified by Brill–Noether loci</a></li>\n    <li><a href=\"./algebraic-de-rham-cohomology.html#kahler-differentials\">Kähler differentials $\\Omega^1_{X/k}$</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./brill-noether.html#petri\">Brill–Noether theory</a> · Petri's theorem (smoothness)</div>\n    <div><a href=\"./mmp-and-birational-geometry.html#kodaira-dimension\">MMP and birational geometry</a> · Kodaira dimension and the canonical ring</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "</section>\n"
+          "html": "\n</section>\n\n"
         }
       ]
     },
@@ -312,52 +204,28 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"hyperelliptic\">\n<h2>5. Curves with a mirror</h2>\n<p>A map $C\\to\\mathbb P^1$ of degree $2$ has two points over most values. We call the function $x$. Then the other functions are generated by one more function $y$, and we can choose it so that $y^2=f(x)$, where $f$ is a polynomial without double roots. What happens over $x=\\infty$? We put $u=\\frac1x$.</p>\n<ul>\n<li>If $\\deg f=2m$, let $v=\\frac y{x^m}$. Then $v^2=\\frac{f(x)}{x^{2m}}$. At $u=0$ this is the leading coefficient of $f$, which is not $0$.</li>\n<li>If $\\deg f=2m-1$, let again $v=\\frac y{x^m}$. Now $v^2$ has a simple zero at $u=0$.</li>\n</ul>\n<p>A value of $x$ over which there is only one point is called a <strong>branch point</strong>. All roots of $f$ are branch points. Is $\\infty$ one too?</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "<section id=\"hyperelliptic\">\n<h2>5. Hyperelliptic curves</h2>\n\n<p>A smooth projective curve $C$ of genus $g \\ge 2$ is <strong>hyperelliptic</strong> if it admits a degree-$2$ map $\\pi\\colon C \\to \\mathbb{P}^1$. Equivalently — by Riemann–Hurwitz with $d = 2$ and $b = 2g + 2$ branch points, each with simple ramification — every hyperelliptic curve is birational to an affine model\n$$y^2 = f(x), \\qquad f(x) \\in k[x] \\text{ separable of degree } 2g+1 \\text{ or } 2g+2.$$\nThe map $\\pi$ is the projection $(x, y) \\mapsto x$, the involution $\\sigma\\colon (x, y) \\mapsto (x, -y)$ (the \"hyperelliptic involution\") generates $\\Gal(C/\\mathbb{P}^1) = \\mathbb{Z}/2$, and the $2g+2$ branch points are the roots of $f$ together with $\\infty$ (if $\\deg f$ is odd).</p>\n\n<p>Three different characterisations agree, and switching between them is the recurring move:</p>\n<ul>\n  <li><strong>Geometric:</strong> $\\exists$ a degree-$2$ map $C \\to \\mathbb{P}^1$ — equivalently, $C$ carries a $g^1_2$ (a $1$-dimensional linear system of degree $2$).</li>\n  <li><strong>Canonical:</strong> the canonical map $\\varphi_K\\colon C \\to \\mathbb{P}^{g-1}$ is not an embedding — it factors through $\\mathbb{P}^1$.</li>\n  <li><strong>Riemann–Roch:</strong> there exist two distinct points $p, q$ with $h^0(p + q) = 2$, i.e. $|p + q|$ separates points up to the hyperelliptic involution.</li>\n</ul>\n\n<p>Every genus-$2$ curve is hyperelliptic — its canonical map is exactly the unique $g^1_2$. From genus $3$ onward \"generic\" curves are non-hyperelliptic; hyperellipticity is a closed codimension-$(g-2)$ condition in $\\mathcal{M}_g$. So in $\\mathcal{M}_3$ hyperelliptic curves form a divisor (codim $1$); in $\\mathcal{M}_4$ they form a locus of dimension $2g - 1 = 7$, codimension $2$; in higher genus they are increasingly special.</p>\n\n"
         },
         {
           "type": "widget",
-          "slug": "curve-planes",
+          "slug": "algebraic-curves-hyperelliptic-cover",
           "params": {
-            "widgetId": "w-ac-infinity",
-            "title": "Look at infinity",
-            "hint": "choose the degree of $f$; the two pictures have different scales",
-            "figure": "infinity",
-            "controls": "<div class=\"row\"><label for=\"in-n\">degree $n$</label><input id=\"in-n\" type=\"range\" min=\"3\" max=\"8\" step=\"1\" value=\"3\" aria-label=\"The degree of f\"><span id=\"in-n-v\" class=\"small\"></span></div>"
+            "widgetId": "w-hyper-cover",
+            "bodyMarkup": "<div class=\"widget\" id=\"w-hyper-cover\">\n  <div class=\"hd\"><div class=\"ttl\">Build a double cover of the line</div><div class=\"hint\">tap a point of the line to make it a root of $f$, tap again for a double or triple root; where do the two sheets meet?</div></div>\n  <svg id=\"svg-hyper-cover\" viewBox=\"0 0 640 300\" width=\"640\" height=\"300\"><title>The curve y² = f(x) over the projective line, with real values of y solid and imaginary values dashed</title></svg>\n  <div class=\"readout\" id=\"out-hyper-cover\" aria-live=\"polite\"></div>\n  <div id=\"hyper-teach\"></div>\n</div>",
+            "bodyScript": "\n<script>\n/* y² = f(x) with f = ∏ (x − k)^m_k, k = −4..4, chosen by the reader. Branch points: roots of odd\n   multiplicity, and ∞ when deg f is odd. The genus is that of the smooth model. */\n(function(){\n  const svg = $('#svg-hyper-cover'), out = $('#out-hyper-cover');\n  const K = [-4,-3,-2,-1,0,1,2,3,4], X = x => 290 + x*56, XI = 590, MID = 118, BASE = 252;\n  let m = [0,1,0,1,0,1,0,1,0];\n  const layer = SVG('g',{}); svg.appendChild(layer);\n  function facts(){\n    const deg = m.reduce((s,v)=>s + v, 0), odd = m.filter(v=>v % 2).length, b = odd + deg % 2;\n    return { deg, inf:deg % 2 === 1, b, split:b === 0, g:b/2 - 1 };\n  }\n  const f = x => K.reduce((p,k,i)=>p*Math.pow(x - k, m[i]), 1);\n  // Heights are squashed to fit: only zeros, signs and crossings are to scale.\n  const H = v => 74*Math.pow(v,0.8)/(1.5 + Math.pow(v,0.8));\n  // Follows one square root of f through a double root, where it changes sign.\n  const flip = x => K.reduce((s,k,i)=>m[i] === 2 && x < k ? -s : s, 1);\n  function text(x,y,s,o){ const t = SVG('text',{x,y,'font-size':14,'text-anchor':'middle',fill:'var(--ink)',...o}); t.textContent = s; layer.appendChild(t); }\n  const ink = h => 'color-mix(in srgb, ' + h + ' var(--accent-text-mix), var(--ink))';\n  function draw(){\n    layer.innerHTML = '';\n    const F = facts();\n    layer.appendChild(SVG('line',{x1:30,y1:BASE,x2:XI,y2:BASE,stroke:'var(--blue)','stroke-width':2}));\n    text(14,BASE+5,'ℙ¹',{fill:ink('var(--blue)')}); text(14,MID+5,'C',{fill:ink('var(--yellow)')});\n    // both square roots, in pieces between consecutive roots; imaginary where f < 0\n    const cuts = [-4.6, ...K.filter((k,i)=>m[i]), 4.6];\n    for(let c = 0; c + 1 < cuts.length; c++){\n      const [a,b] = [cuts[c],cuts[c+1]], neg = f((a + b)/2) < 0, fl = flip((a + b)/2);\n      for(const s of [1,-1]){\n        let d = '';\n        for(let j = 0; j <= 60; j++){ const x = a + (b - a)*(1 - Math.cos(Math.PI*j/60))/2; d += (j ? 'L' : 'M') + X(x).toFixed(1) + ' ' + (MID - s*fl*H(Math.sqrt(Math.abs(f(x))))).toFixed(1); }\n        layer.appendChild(SVG('path',{d,fill:'none',stroke:neg ? 'var(--violet)' : s > 0 ? 'var(--yellow)' : 'var(--orange)','stroke-width':2.2,'stroke-dasharray':neg ? '5 5' : 'none'}));\n      }\n    }\n    K.forEach((k,i)=>{\n      const branch = m[i] % 2 === 1, x = X(k);\n      if(m[i]) layer.appendChild(SVG('line',{x1:x,y1:MID+8,x2:x,y2:BASE-14,stroke:'var(--mute)','stroke-width':1,'stroke-dasharray':'3 4'}));\n      if(m[i]) layer.appendChild(SVG('circle',{cx:x,cy:MID,r:6,fill:branch ? 'var(--pink)' : 'var(--panel)',stroke:branch ? 'var(--pink)' : 'var(--ink)','stroke-width':2}));\n      const g = SVG('g',{class:'mv-hit',tabindex:0,role:'button','aria-label':'x = ' + k + ', root of multiplicity ' + m[i] + (branch ? ', a branch point' : '')});\n      g.appendChild(SVG('circle',{cx:x,cy:BASE,r:12,fill:branch ? 'var(--pink)' : 'var(--panel2)',stroke:branch ? 'var(--pink)' : m[i] ? 'var(--ink)' : 'var(--mute)','stroke-width':1.8}));\n      g.appendChild(SVG('circle',{cx:x,cy:BASE,r:17,class:'mv-ring'}));\n      const t = SVG('text',{x,y:BASE+5,'text-anchor':'middle','font-size':13,'font-weight':700,fill:branch ? 'var(--on-accent)' : 'var(--ink)'}); t.textContent = m[i] || ''; g.appendChild(t);\n      const act = e => { e.preventDefault(); m[i] = (m[i] + 1) % 4; goals.update(); draw(); const n = layer.querySelectorAll('.mv-hit')[i]; if(n) n.focus({preventScroll:true}); };\n      g.addEventListener('click',act);\n      g.addEventListener('keydown',e=>{ if(e.key === 'Enter' || e.key === ' ') act(e); });\n      layer.appendChild(g);\n      text(x,BASE+32,String(k).replace('-','−'),{fill:'var(--mute)','font-size':13});\n    });\n    // the point at infinity\n    if(F.inf) layer.appendChild(SVG('circle',{cx:XI,cy:MID,r:6,fill:'var(--pink)'}));\n    else for(const s of [1,-1]) layer.appendChild(SVG('circle',{cx:XI,cy:MID - s*60,r:5,fill:s > 0 ? 'var(--yellow)' : 'var(--orange)'}));\n    layer.appendChild(SVG('line',{x1:XI,y1:F.inf ? MID+8 : MID+68,x2:XI,y2:BASE-14,stroke:'var(--mute)','stroke-width':1,'stroke-dasharray':'3 4'}));\n    layer.appendChild(SVG('circle',{cx:XI,cy:BASE,r:12,fill:F.inf ? 'var(--pink)' : 'var(--panel2)',stroke:F.inf ? 'var(--pink)' : 'var(--mute)','stroke-width':1.8}));\n    text(XI,BASE+32,'∞',{fill:'var(--mute)','font-size':15});\n    text(330,20,'solid: y real, dashed: y imaginary',{fill:'var(--mute)','font-size':13});\n    setMathHTML(out, '$\\\\deg f=' + F.deg + '$, branch points (pink): $' + F.b + '$' + (F.inf ? ', counting $\\\\infty$' : '') + '<br>' +\n      (F.split ? 'no branching: $f$ is a square and $C$ is two copies of $\\\\mathbb P^1$' : 'Riemann–Hurwitz: $2g-2=2(-2)+' + F.b + '=' + (F.b - 4) + '$, so $g=' + F.g + '$'));\n  }\n  const now = F => F.split ? 'there are no branch points at all.' : 'the genus is $' + F.g + '$.';\n  const goals = MVTeach.targets('#hyper-teach', {\n    state: facts,\n    targets: [\n      { goal:'Make a curve of genus $2$ with $\\\\infty$ <em>not</em> a branch point.', check:F=>F.g !== 2 ? now(F) : F.inf ? 'the genus is $2$, but the degree is odd, so $\\\\infty$ is a branch point.' : true,\n        hint:'Count: $2g+2$ branch points, all of them finite.', why:'Six simple roots: the model of degree $2g+2$.' },\n      { goal:'Make a curve of genus $2$ that <em>is</em> branched at $\\\\infty$.', check:F=>F.g !== 2 ? now(F) : !F.inf ? 'the genus is $2$, but the degree is even.' : true,\n        hint:'Take one root away.', why:'The model of degree $2g+1$: the sixth branch point has moved to $\\\\infty$.' },\n      { goal:'Make $\\\\deg f=6$ but genus only $1$.', check:F=>F.deg !== 6 ? 'the degree is $' + F.deg + '$.' : F.g !== 1 ? now(F) : true,\n        hint:'Let two roots come together.', why:'Two roots that meet no longer branch separately: a double root gives no branch point, a triple root one instead of three. The plane curve is singular there, and its smooth model has lost one handle.' },\n      { goal:'Make a cover with exactly $5$ branch points, counting $\\\\infty$.', impossible:true, check:F=>F.b === 5 ? true : 'there are $' + F.b + '$.',\n        why:'If an odd number of roots have odd multiplicity then $\\\\deg f$ is odd, and $\\\\infty$ joins them. Riemann–Hurwitz says the same: $2g-2=-4+b$ makes $b$ even.' }\n    ],\n    onSelect: () => draw()\n  });\n})();\n</script>"
           }
         },
         {
-          "type": "raw",
-          "html": "\n"
+          "type": "widget-script",
+          "ref": "w-hyper-cover"
         },
         {
           "type": "raw",
-          "html": "<p>In both cases the curve is smooth near infinity. The formula of <a href=\"./riemann-surfaces.html#rh\">Riemann and Hurwitz</a> for a map of degree $2$ with $b$ branch points is $2g-2=2\\cdot(-2)+b$, so $b=2g+2$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Every hyperelliptic curve of genus $g$ has an equation $y^2=f(x)$, where $f$ has no double root and the degree $2g+1$ or $2g+2$. The map $x$ has exactly $2g+2$ branch points. The regular forms are\n<p style=\"text-align:center\">$\\displaystyle h(x)\\,\\frac{dx}y,\\qquad h\\text{ a polynomial of degree at most }g-1.$</p></div>\n<p>The degree is odd exactly if we choose the coordinate $x$ so that a branch point goes to $\\infty$. A Möbius transformation of $x$ always makes this possible, so the two forms of the equation describe the same curves.</p>\n<p>The map $\\sigma(x,y)=(x,-y)$ exchanges the two points over $x$. It is called the <strong>hyperelliptic involution</strong>. Its fixed points are the $2g+2$ points over the branch points. The next figure shows what $\\sigma$ does with the zeros of the forms.</p>"
+          "html": "\n\n<p>Each branch point of the cover is a <strong>Weierstrass point</strong> of $C$: a point where the gap sequence of $|np|$ deviates from the generic $\\{1, 2, \\ldots, g\\}$. On a hyperelliptic curve the gap sequence at any branch point is $\\{1, 3, 5, \\ldots, 2g-1\\}$, the maximum-jump pattern allowed. Generic curves have only finitely many Weierstrass points (with multiplicity, the count is $g^3 - g$); hyperelliptic curves concentrate them at the $2g+2$ ramification points.</p>\n\n"
         },
         {
           "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "widget",
-          "slug": "curve-planes",
-          "params": {
-            "widgetId": "w-ac-forms",
-            "title": "Zeros in pairs",
-            "hint": "drag $r$ and $s$; $y$ is drawn smaller than it is",
-            "figure": "forms"
-          }
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "<p>So the canonical map of a hyperelliptic curve is $[1:x:\\dots:x^{g-1}]$. It cannot distinguish $(x,y)$ from $(x,-y)$. The image is a curve of degree $g-1$ that is isomorphic to $\\mathbb P^1$, and the curve covers it twice. For $g=3$ this is a conic in the plane.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Every curve of genus $2$ is hyperelliptic. A smooth plane curve of degree $d\\ge4$ is never hyperelliptic.</div>\n<p><strong>Proof.</strong> For $g=2$ the canonical map goes to $\\mathbb P^1$, and its degree is $2g-2=2$. On a smooth plane curve of degree $d\\ge4$ the regular forms contain $h=1,x,y$. These three already separate all points and all tangent directions. So the canonical map is an embedding. $\\square$</p>\n<p><strong>Special points.</strong> At a fixed point $P$ of $\\sigma$ there is a function with a double pole at $P$ and no other pole, so the missing orders are $1,3,\\dots,2g-1$. At most points of a curve the missing orders are $1,2,\\dots,g$. The points where they are different are called <strong>Weierstrass points</strong>. We give such a point the weight $\\sum n_i-\\sum i$, where $n_1\\lt\\dots\\lt n_g$ are the missing orders. On every curve of genus $g\\ge2$ the weights add up to $g^3-g$. On a hyperelliptic curve each of the $2g+2$ fixed points has the weight $g^2-\\frac{g(g+1)}2=\\frac{g(g-1)}2$. The product is $g^3-g$, so there are no other Weierstrass points.</p>"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./riemann-surfaces.html#branched\">Branched covers and ramification</a></li>\n    <li><a href=\"./elliptic-curves.html#group\">$g = 1$ as the \"hyperelliptic\" boundary case ($y^2 = $ cubic, $b = 4$)</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
@@ -370,19 +238,7 @@
         },
         {
           "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./riemann-surfaces.html#branched\">Branched covers and ramification</a></li>\n    <li><a href=\"./elliptic-curves.html#group\">$g = 1$ as the \"hyperelliptic\" boundary case ($y^2 = $ cubic, $b = 4$)</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "</section>\n"
+          "html": "\n</section>\n\n"
         }
       ]
     },
@@ -391,29 +247,32 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"moduli-of-curves-genus-g\">\n<h2>6. All curves of one genus</h2>\n<p>On how many parameters does a curve of genus $g$ depend? We count for the curves that we know.</p>\n<ul>\n<li><strong>Hyperelliptic curves.</strong> The $2g+2$ branch points decide. A Möbius transformation moves three of them to $0,1,\\infty$. So $2g-1$ parameters are left.</li>\n<li><strong>Plane curves of degree $4$.</strong> A polynomial has $15$ coefficients, and a common factor does not matter: $14$. The changes of coordinates in the plane have the dimension $8$. So $6$ parameters are left.</li>\n</ul>\n<p>For the genus $3$ the first number is $5$ and the second one is $6$. So most curves of genus $3$ are plane curves of degree $4$, and the hyperelliptic ones are special.</p>\n<div class=\"ok\"><strong>Theorem.</strong> For $g\\ge2$ there is a space $\\mathcal M_g$ whose points are the smooth projective curves of genus $g$ up to isomorphism. It is irreducible and has the dimension $3g-3$.</div>\n<p>The dimension comes from Riemann–Roch. The small changes of a curve form the space $H^1(C,T)$, where $T$ is the bundle of tangent vectors. By duality it has the same dimension as the space of quadratic forms $h\\,dt^2$, which is $\\ell(2K)$. The degree $4g-4$ is larger than $2g-2$. So $\\ell(2K)=4g-4+1-g=3g-3$.</p>\n<table class=\"plain small\" style=\"max-width:480px\">\n<thead><tr><th>genus</th><th>all curves</th><th>hyperelliptic curves</th></tr></thead>\n<tbody>\n<tr><th>$2$</th><td>$3$</td><td>$3$</td></tr>\n<tr><th>$3$</th><td>$6$</td><td>$5$</td></tr>\n<tr><th>$4$</th><td>$9$</td><td>$7$</td></tr>\n<tr><th>$g\\ge2$</th><td>$3g-3$</td><td>$2g-1$</td></tr>\n</tbody></table>\n<p>Some curves have automorphisms, and this disturbs the space at their points. A <a href=\"./moduli-spaces.html\">moduli stack</a> keeps the information about the automorphisms, and there $\\mathcal M_g$ is smooth.</p>\n<h3>Curves with nodes</h3>\n<p>$\\mathcal M_g$ is not compact. If two roots of $f$ come together in $y^2=f(x)$, the smooth curves approach a curve with a node, as we saw in the first figure. On the surface a closed curve becomes shorter and shorter, until it is a point.</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "<section id=\"moduli-of-curves-genus-g\">\n<h2>6. Moduli of higher-genus curves $\\mathcal{M}_g$</h2>\n\n<p>$\\mathcal{M}_g$ is the <strong>moduli space</strong> (or rather, the moduli stack — Deligne–Mumford for $g \\ge 2$) parametrising smooth projective curves of genus $g$ up to isomorphism. For $g \\ge 2$ it has dimension $3g - 3$ as an algebraic stack over any base; over $\\mathbb{C}$ it is a complex orbifold of complex dimension $3g - 3$ and $\\mathrm{Teich}_g \\to \\mathcal{M}_g$ is its universal cover by Teichmüller space.</p>\n\n<p>The dimension count is the deformation-theoretic statement $\\dim T_C \\mathcal{M}_g = h^1(C, T_C) = 3g - 3$ for $g \\ge 2$. Three little tables of low-genus dimensions and structure:</p>\n<table class=\"plain\">\n  <thead><tr><th>genus $g$</th><th>$\\dim \\mathcal{M}_g$</th><th>hyperelliptic locus codim</th><th>shape</th></tr></thead>\n  <tbody>\n    <tr><td>$0$</td><td>$0$</td><td>n/a</td><td>$\\mathcal{M}_0 = \\mathrm{pt}$</td></tr>\n    <tr><td>$1$</td><td>$1$</td><td>n/a</td><td>$\\mathcal{M}_{1,1} \\cong \\mathbb{A}^1_j$</td></tr>\n    <tr><td>$2$</td><td>$3$</td><td>$0$ — all curves are hyperelliptic</td><td>$\\mathcal{M}_2 = \\mathcal{H}_2$, $3$-dim'l</td></tr>\n    <tr><td>$3$</td><td>$6$</td><td>$1$ — divisor $\\mathcal{H}_3 \\subset \\mathcal{M}_3$</td><td>generic = plane quartic</td></tr>\n    <tr><td>$g \\ge 2$</td><td>$3g - 3$</td><td>$g - 2$</td><td>open in $\\overline{\\mathcal{M}}_g$</td></tr>\n  </tbody>\n</table>\n\n<p>The Deligne–Mumford <strong>compactification</strong> $\\overline{\\mathcal{M}}_g$ adjoins <em>stable nodal curves</em> at the boundary: connected genus-$g$ curves with at worst nodal singularities and finite automorphism group. The boundary $\\partial\\overline{\\mathcal{M}}_g = \\overline{\\mathcal{M}}_g \\setminus \\mathcal{M}_g$ decomposes as a union of <strong>boundary divisors</strong> $\\Delta_0, \\Delta_1, \\ldots, \\Delta_{\\lfloor g/2\\rfloor}$:</p>\n<ul>\n  <li>$\\Delta_0$: irreducible curves with one self-node (pinching a non-separating cycle in $C$ — geometric genus drops by $1$).</li>\n  <li>$\\Delta_i$ for $1 \\le i \\le \\lfloor g/2 \\rfloor$: nodal unions $C_1 \\cup_p C_2$ with $g(C_1) = i$, $g(C_2) = g - i$ (pinching a separating cycle).</li>\n</ul>\n\n"
         },
         {
           "type": "widget",
-          "slug": "curve-planes",
+          "slug": "algebraic-curves-moduli-boundary",
           "params": {
-            "widgetId": "w-ac-pinch",
-            "title": "Pinch a surface",
-            "hint": "click the six blue curves",
-            "figure": "pinch"
+            "widgetId": "w-mg-boundary",
+            "bodyMarkup": "<div class=\"widget\" id=\"w-mg-boundary\">\n  <div class=\"hd\"><div class=\"ttl\">$\\overline{\\mathcal{M}}_g$ and its boundary divisors</div><div class=\"hint\">click a node — see what nodal curve it parametrises</div></div>\n  <svg id=\"svg-mg-boundary\" viewBox=\"0 0 540 320\" width=\"540\" height=\"320\"><title>Mg-bar boundary divisor graph</title></svg>\n  <div class=\"row\">\n    <label for=\"mg-g\">genus $g$</label>\n    <input type=\"range\" id=\"mg-g\" min=\"2\" max=\"6\" step=\"1\" value=\"4\">\n    <span class=\"small\" id=\"mg-g-val\">g = 4 → ⌊g/2⌋ + 1 = 3 boundary divisors</span>\n  </div>\n  <div class=\"readout\" id=\"out-mg-boundary\"></div>\n</div>",
+            "bodyScript": "\n<script>\n(function(){\n  const svg = $('#svg-mg-boundary');\n  const out = $('#out-mg-boundary');\n  const gEl = $('#mg-g'), gValEl = $('#mg-g-val');\n  let selected = null;\n\n  function draw(){\n    svg.innerHTML = '';\n    const g = +gEl.value;\n    const half = Math.floor(g/2);\n    gValEl.textContent = `g = ${g} → ⌊g/2⌋ + 1 = ${half+1} boundary divisors`;\n\n    // central node: smooth Mg\n    const cx = 270, cy = 150;\n    drawNode(svg, cx, cy, 'M_g', {r:30, stroke:'var(--violet)', fill:'var(--panel2)', textColor:'var(--violet)', fontSize:13});\n    const sub = SVG('text',{x:cx,y:cy+20,'text-anchor':'middle','font-size':10,fill:'var(--mute)'});\n    sub.textContent = `dim ${3*g-3}`;\n    svg.appendChild(sub);\n\n    // boundary nodes around: Δ_0, Δ_1, ..., Δ_{half}\n    const nodes = [];\n    nodes.push({key:'D0', label:'Δ₀', cx:120, cy:60, color:'var(--pink)', sub:'irreducible nodal'});\n    for(let i=1;i<=half;i++){\n      // place around center\n      const angle = -Math.PI/2 + (i / (half+0.4)) * Math.PI;\n      const r = 140;\n      const x = cx + r*Math.cos(angle);\n      const y = cy + r*Math.sin(angle);\n      nodes.push({key:`D${i}`, label:`Δ_${i}`, cx:x, cy:y, color:i===selected?'var(--cyan)':'var(--blue)', sub:`(${i}, ${g-i})`});\n    }\n    if(selected==='D0') nodes[0].color = 'var(--cyan)';\n\n    // edges: smooth → each boundary divisor (closure relation)\n    nodes.forEach(n=>{\n      drawArrow(svg, [cx,cy], [n.cx,n.cy], {color:'var(--mute)', markerId:'mg-arr', dash:'3 3', curve:6});\n    });\n\n    // draw nodes and tag with click handlers\n    nodes.forEach(n=>{\n      const grp = SVG('g',{});\n      const c = SVG('circle',{cx:n.cx,cy:n.cy,r:24,fill:'var(--panel2)','stroke':n.color,'stroke-width':2});\n      c.style.cursor='pointer';\n      c.dataset.key = n.key;\n      grp.appendChild(c);\n      const lab = SVG('text',{x:n.cx,y:n.cy+4,'text-anchor':'middle','font-size':13,fill:n.color,'font-weight':600});\n      lab.textContent = n.label;\n      lab.style.pointerEvents='none';\n      grp.appendChild(lab);\n      const t2 = SVG('text',{x:n.cx,y:n.cy+38,'text-anchor':'middle','font-size':10,fill:'var(--mute)'});\n      t2.textContent = n.sub;\n      t2.style.pointerEvents='none';\n      grp.appendChild(t2);\n      svg.appendChild(grp);\n    });\n\n    // small inset diagrams for the selected boundary class\n    let lines = [];\n    lines.push(`smooth Mg dim = 3g − 3 = ${3*g-3}`);\n    lines.push(`Mg-bar = Mg ∪ ⋃_{i=0..⌊g/2⌋} Δ_i`);\n    if(selected==='D0'){\n      lines.push('');\n      lines.push('Δ₀: pinch a non-separating loop on C');\n      lines.push(`→ irreducible curve of geometric genus ${g-1} with one node`);\n      lines.push('arithmetic genus stays at g (conductor formula).');\n      // sketch in lower-left\n      const ix = 380, iy = 250;\n      svg.appendChild(SVG('path',{d:`M ${ix} ${iy} q 30 -30 60 0 q 30 30 0 0 q -30 30 -60 0 q -30 -30 0 0 z`,fill:'none',stroke:'var(--pink)','stroke-width':1.6}));\n      svg.appendChild(SVG('circle',{cx:ix+30,cy:iy,r:3,fill:'var(--pink)'}));\n      svg.appendChild(SVG('text',{x:ix+30,y:iy+24,'text-anchor':'middle','font-size':10,fill:'var(--pink)'})).textContent='1 self-node';\n    } else if(selected && selected.startsWith('D')){\n      const i = +selected.slice(1);\n      lines.push('');\n      lines.push(`Δ_${i}: pinch a separating curve splitting C into`);\n      lines.push(`(C₁, C₂) of genera (${i}, ${g-i})`);\n      lines.push(`dim Δ_${i} = dim M_{${i},1} + dim M_{${g-i},1} = (3i−2) + (3(g−i)−2) = 3g − 4 (codim 1 in Mg-bar)`);\n      const ix = 360, iy = 245;\n      svg.appendChild(SVG('circle',{cx:ix,cy:iy,r:18,fill:'none',stroke:'var(--blue)','stroke-width':1.6}));\n      svg.appendChild(SVG('text',{x:ix,y:iy+4,'text-anchor':'middle','font-size':10,fill:'var(--blue)'})).textContent=`g=${i}`;\n      svg.appendChild(SVG('circle',{cx:ix+50,cy:iy,r:18,fill:'none',stroke:'var(--blue)','stroke-width':1.6}));\n      svg.appendChild(SVG('text',{x:ix+50,y:iy+4,'text-anchor':'middle','font-size':10,fill:'var(--blue)'})).textContent=`g=${g-i}`;\n      svg.appendChild(SVG('circle',{cx:ix+25,cy:iy,r:3,fill:'var(--pink)'}));\n      svg.appendChild(SVG('text',{x:ix+25,y:iy+24,'text-anchor':'middle','font-size':10,fill:'var(--pink)'})).textContent='1 node';\n    } else {\n      lines.push('');\n      lines.push('click a Δ_i to see the corresponding nodal curve');\n    }\n    out.textContent = lines.join('\\n');\n  }\n\n  gEl.addEventListener('input', ()=>{ selected=null; draw(); });\n  svg.addEventListener('click', e=>{\n    const t = e.target;\n    if(t && t.tagName==='circle' && t.dataset.key){\n      selected = t.dataset.key;\n      draw();\n    }\n  });\n  draw();\n})();\n</script>"
           }
         },
         {
-          "type": "raw",
-          "html": "\n"
+          "type": "widget-script",
+          "ref": "w-mg-boundary"
         },
         {
           "type": "raw",
-          "html": "<div class=\"ok\"><strong>Definition.</strong> A <strong>stable curve</strong> of genus $g\\ge2$ is a connected projective curve that has at most nodes as singular points and has only finitely many automorphisms. Its genus is $\\sum g_i+\\delta-\\nu+1$, for $\\nu$ pieces with the genera $g_i$ (after the nodes are pulled apart) and $\\delta$ nodes.</div>\n<p>For an automorphism group that is finite, every piece of genus $0$ needs at least three special points on it, and every piece of genus $1$ needs at least one. The special points are the two sides of the nodes.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Deligne and Mumford)<strong>.</strong> The stable curves of genus $g\\ge2$ form a compact space $\\overline{\\mathcal M}_g$ that contains $\\mathcal M_g$ as an open dense part. The curves with at least $\\delta$ nodes form a closed part of codimension $\\delta$.</div>\n<p>The part with at least one node has several components. $\\Delta_0$ contains the limits of curves in which the pinched curve does not separate the surface. For $1\\le i\\le\\frac g2$, $\\Delta_i$ contains the curves that consist of two parts with the genera $i$ and $g-i$. At most $3g-3$ nodes are possible. Then every piece is a sphere with three special points, and nothing can move any more.</p>\n<p>The page on <a href=\"./teichmueller-theory.html#pants\">Teichmüller theory</a> uses the same $3g-3$ curves on the surface. There the length and the twist at each curve are the parameters.</p>"
+          "html": "\n\n<p>Each boundary divisor has codimension $1$ in $\\overline{\\mathcal{M}}_g$, so $\\dim \\Delta_i = 3g - 4$. The combinatorics of how boundary strata intersect — pinching $k$ disjoint cycles produces a stratum of codimension $k$, parametrised by a stable graph — make $\\overline{\\mathcal{M}}_g$ a textbook example of a stratified Deligne–Mumford stack. The boundary classes $\\delta_0, \\delta_1, \\ldots, \\delta_{\\lfloor g/2 \\rfloor} \\in \\mathrm{Pic}(\\overline{\\mathcal{M}}_g)$ together with the Hodge class $\\lambda$ generate a finite-rank piece of the Picard group; the relations between them (Mumford, Cornalba–Harris) are the engine of intersection theory on the moduli of curves.</p>\n\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./moduli-spaces.html\">Moduli spaces in general</a></li>\n    <li><a href=\"./stacks.html\">Deligne–Mumford stacks</a></li>\n    <li><a href=\"./deformation-theory.html\">$h^1(C, T_C) = 3g - 3$ deformation count</a></li>\n    <li><a href=\"./stacks.html#fib\">Groupoids, fibered categories, descent</a></li>\n    <li><a href=\"./stacks.html#coarse\">Deligne–Mumford stacks and coarse spaces</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./brill-noether.html#bn-in-mg\">Brill–Noether theory</a> · Brill–Noether loci in $\\mathcal{M}_g$</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
@@ -426,27 +285,7 @@
         },
         {
           "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./moduli-spaces.html\">Moduli spaces in general</a></li>\n    <li><a href=\"./stacks.html\">Deligne–Mumford stacks</a></li>\n    <li><a href=\"./deformation-theory.html\">$h^1(C, T_C) = 3g - 3$ deformation count</a></li>\n    <li><a href=\"./stacks.html#fib\">Groupoids, fibered categories, descent</a></li>\n    <li><a href=\"./stacks.html#coarse\">Deligne–Mumford stacks and coarse spaces</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./brill-noether.html#bn-in-mg\">Brill–Noether theory</a> · Brill–Noether loci in $\\mathcal{M}_g$</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "</section>\n"
+          "html": "\n</section>\n\n"
         }
       ]
     },
@@ -455,15 +294,7 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"outro\">\n<h2>7. Where to go next</h2>\n<p>The genus also decides about rational points. Let $C$ be a smooth projective curve whose equations have rational coefficients. If $g=0$ and there is one rational point, then there are infinitely many. If $g=1$ and there is one, they form a group that can be finite or infinite. For $g\\ge2$ there is a famous result.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Faltings, 1983)<strong>.</strong> A smooth projective curve of genus $g\\ge2$ over $\\mathbb Q$, or over a finite extension of $\\mathbb Q$, has only finitely many points with coordinates in this field.</div>\n<p>For example, $x^n+y^n=1$ has the genus $\\frac{(n-1)(n-2)}2$. For each $n\\ge4$ it has only finitely many rational solutions.</p>\n<ul>\n<li><a href=\"./riemann-surfaces.html\">Riemann surfaces</a> show the same curves with the methods of analysis.</li>\n<li><a href=\"./elliptic-curves.html\">Elliptic curves</a> are the case $g=1$, in which the curve is its own Jacobian.</li>\n<li><a href=\"./sheaf-cohomology.html#serre\">Sheaf cohomology</a> explains the two terms in the theorem of Riemann and Roch.</li>\n<li><a href=\"./moduli-spaces.html#higher\">Moduli spaces</a> treat $\\mathcal M_g$ and $\\overline{\\mathcal M}_g$ as spaces of their own.</li>\n<li><a href=\"./intersection-theory-chow.html\">Intersection theory</a> replaces points on curves by subvarieties of higher dimension.</li>\n</ul>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "</section>\n"
+          "html": "<section id=\"outro\">\n<h2>7. Connections</h2>\n\n<p>Higher-genus curves sit between elliptic curves and the full theory of moduli — the elementary side has long been understood, the global theory remains active.</p>\n\n<h3>Elliptic curves as the genus-1 case</h3>\n\n<p><a href=\"./elliptic-curves.html\">Elliptic curves</a> are the genus-1 anchor; everything in this page generalises away the abelian-group structure (no longer present), the rational uniformisation (replaced by Riemann–Roch), and the modular-curve story (becomes the full $\\mathcal{M}_g$).</p>\n\n<h3>Riemann surfaces and the analytic picture</h3>\n\n<p><a href=\"./riemann-surfaces.html\">Riemann surfaces</a> develops the complex-analytic side: a smooth projective curve over $\\mathbb{C}$ is a compact Riemann surface, and the genus matches the topological genus. Period maps, Torelli, uniformisation by $\\mathbb{H}/\\Gamma$ all live there.</p>\n\n<h3>Moduli of curves</h3>\n\n<p><a href=\"./moduli-spaces.html\">Moduli spaces</a> $\\mathcal{M}_g$ and their compactifications $\\overline{\\mathcal{M}}_g$ are central objects of modern algebraic geometry; the canonical class, intersection numbers (Mumford’s $\\kappa$ classes), and tautological rings are the language in which their geometry is studied.</p>\n\n<h3>Sheaf cohomology and Riemann–Roch</h3>\n\n<p><a href=\"./sheaf-cohomology.html\">Sheaf cohomology</a> in dimension 1 — Serre duality, the structure of $H^0$ and $H^1$ — is exactly Riemann–Roch in its modern formulation, and the engine behind the Brill–Noether theory of special divisors.</p>\n\n<p class=\"small\" style=\"margin-top:2.5rem\">Open frontiers: tropical curves and Berkovich analytifications; arithmetic of curves over number fields (Mordell, Faltings, the conjecture of Vojta); the Tate module and rational points on Jacobians as a bridge to the BSD circle of ideas.</p>\n</section>\n"
         }
       ]
     }

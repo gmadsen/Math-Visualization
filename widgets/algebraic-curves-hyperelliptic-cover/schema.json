@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://math-vis.local/widgets/algebraic-curves-hyperelliptic-cover/schema.json",
+  "title": "algebraic-curves-hyperelliptic-cover widget params",
+  "description": "Build a double cover y^2 = f(x) of the projective line by choosing the roots of f and their multiplicities. The figure draws both square roots, real and imaginary, marks the branch points (infinity included) and solves Riemann-Hurwitz for the genus. Four goals, one of them impossible (an odd number of branch points).",
+  "meta": {
+    "family": "algebraic-curves-hyperelliptic-cover",
+    "dimension": "2d",
+    "gesture": "click",
+    "role": "exploratory"
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "widgetId",
+    "bodyMarkup",
+    "bodyScript"
+  ],
+  "properties": {
+    "widgetId": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+      "description": "DOM id for the widget host element. Must match the id baked into bodyMarkup."
+    },
+    "bodyMarkup": {
+      "type": "string",
+      "description": "ARTIFACT. Verbatim widget host bytes (the inline `<div class=\"widget\" id=\"...\"></div>`). Carried through unchanged so existing pages render byte for byte as authored.",
+      "x-artifact": true
+    },
+    "bodyScript": {
+      "type": "string",
+      "description": "ARTIFACT. Verbatim driving script bytes including the leading newline + `<script>` tag and trailing `</script>`. Carries the IIFE that wires up the widget; preserved byte-for-byte.",
+      "x-artifact": true
+    }
+  }
+}

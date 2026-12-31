@@ -1,41 +1,34 @@
 {
   "topic": "sobolev-spaces-distributions",
   "title": "Sobolev spaces & distributions",
-  "hero": "<section class=\"hero\">\n  <h1>Sobolev spaces and distributions</h1>\n  <p class=\"sub\">A function with a jump has no derivative at the jump. But we can ask what the function does to smooth test functions, and there we can integrate by parts. In this way every function gets derivatives of all orders. If these derivatives are functions again, we can measure them. This gives spaces in which differential equations have solutions.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Sobolev spaces &amp; distributions</h1>\n  <p class=\"sub\">A duality lifts differentiation off functions and onto $C_c^\\infty$ via integration by parts. The dual classes — distributions, then $W^{k,p}$ — are the natural workshop for PDE: they make $\\delta$, the derivative of a step, the Laplace fundamental solution, and the variational $-\\Delta u = f$ all one calculation away.</p>\n</section>",
   "sections": [
     {
       "id": "test-functions",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"test-functions\">\n<h2>1. Test functions</h2>\n<p>A measurement never gives the value of a function at one point. It gives a mean value over a small region. We make such measurements with smooth bumps $\\varphi$. The figure shows two ways to get a number from a bump. A map from functions to numbers is called a <strong>functional</strong>.</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "<section id=\"test-functions\">\n<h2>1. Test functions and the space of distributions</h2>\n\n<p>Fix an open set $\\Omega\\subseteq\\mathbb{R}^n$. The <strong>test-function space</strong> is</p>\n$$\\mathcal{D}(\\Omega) \\;=\\; C_c^\\infty(\\Omega) \\;=\\; \\{\\phi\\in C^\\infty(\\Omega) : \\operatorname{supp}\\phi \\text{ compact in } \\Omega\\}.$$\n<p>A sequence $\\phi_k\\to\\phi$ in $\\mathcal{D}$ when (i) all $\\operatorname{supp}\\phi_k$ live in a single compact $K\\subset\\Omega$ and (ii) $\\partial^\\alpha\\phi_k\\to\\partial^\\alpha\\phi$ uniformly for every multi-index $\\alpha$. Bump functions exist (e.g. mollifying $\\mathbf{1}_{B_1}$ with the model bump $e^{-1/(1-|x|^2)}\\mathbf{1}_{|x|<1}$), so $\\mathcal{D}$ is non-trivial — surprisingly so given the strength of \"smooth, compactly supported\".</p>\n\n<p>The <strong>space of distributions</strong> on $\\Omega$ is the topological dual</p>\n$$\\mathcal{D}'(\\Omega) \\;=\\; \\{T\\colon\\mathcal{D}(\\Omega)\\to\\mathbb{R}\\;\\text{linear and continuous}\\}.$$\n<p>Every $f\\in L^1_{\\mathrm{loc}}(\\Omega)$ embeds as the <em>regular</em> distribution</p>\n$$\\langle T_f,\\phi\\rangle \\;=\\; \\int_\\Omega f(x)\\,\\phi(x)\\,dx.$$\n<p>The map $f\\mapsto T_f$ is injective up to a.e. equality, so functions sit inside $\\mathcal{D}'$ as a proper subspace.</p>\n\n<h3>Three distributions that aren't functions</h3>\n<table class=\"plain\">\n<thead><tr><th>distribution</th><th>pairing $\\langle T,\\phi\\rangle$</th><th>character</th></tr></thead>\n<tbody>\n<tr><td>Dirac delta $\\delta_a$</td><td>$\\phi(a)$</td><td>point evaluation; not regular</td></tr>\n<tr><td>Heaviside $H$</td><td>$\\int_0^\\infty \\phi$</td><td>regular ($H\\in L^1_{\\mathrm{loc}}$)</td></tr>\n<tr><td>principal value $\\mathrm{p.v.}\\,\\tfrac1x$</td><td>$\\lim_{\\varepsilon\\to 0^+}\\int_{|x|>\\varepsilon}\\phi(x)/x\\,dx$</td><td>regularised; $1/x\\notin L^1_{\\mathrm{loc}}(\\mathbb{R})$</td></tr>\n</tbody>\n</table>\n\n<p>The point-evaluation pairing for $\\delta_a$ is impossible to write as $\\int f\\phi$ for any locally integrable $f$ — the support of $\\delta_a$ is a single point, but no $L^1_{\\mathrm{loc}}$ function can concentrate mass on a null set. The principal value handles the same logarithmic singularity that drowns the naive integral $\\int \\phi/x$ by symmetric cancellation.</p>\n\n"
         },
         {
           "type": "widget",
-          "slug": "sobolev-planes",
+          "slug": "sobolev-pairing",
           "params": {
-            "widgetId": "w-so-pair",
-            "title": "A number for each bump",
-            "hint": "move the bump and change its width",
-            "figure": "pair",
-            "controls": "<div class=\"row\" id=\"pa-k\" role=\"group\" aria-label=\"The functional\"><button type=\"button\" data-v=\"step\">area to the right of 0</button><button type=\"button\" data-v=\"point\">$\\varphi(0)$</button></div><div class=\"row\"><label for=\"pa-w\">half width</label><input id=\"pa-w\" type=\"range\" min=\"1\" max=\"4\" step=\"1\" value=\"2\" aria-label=\"The half width of the bump, in quarters\"><span id=\"pa-w-v\" class=\"small\"></span></div>"
+            "widgetId": "w-pairing",
+            "title": "Distributional pairing $\\langle T,\\phi\\rangle$",
+            "hint": "choose $T$, slide the test function, watch the pairing",
+            "bodyMarkup": "  <svg id=\"pair-svg\" viewBox=\"0 0 580 300\" width=\"580\" height=\"300\"><title>Distributional pairing visualizer</title></svg>\n  <div class=\"row\">\n    <label for=\"pair-T\">distribution</label>\n    <select id=\"pair-T\">\n      <option value=\"delta\" selected>$\\delta_0$ (point at 0)</option>\n      <option value=\"heaviside\">Heaviside $H$</option>\n      <option value=\"onex\">$f(x) = 1+x$ (regular)</option>\n    </select>\n  </div>\n  <div class=\"row\">\n    <label for=\"pair-x0\">test centre $x_0$</label>\n    <input type=\"range\" id=\"pair-x0\" min=\"-2\" max=\"2\" step=\"0.05\" value=\"0\">\n    <span class=\"readout\" id=\"pair-x0-out\" style=\"min-width:90px;flex:0 0 auto\">x₀ = 0.00</span>\n  </div>\n  <div class=\"readout\" id=\"pair-out\"></div>\n  <div class=\"note small\">$\\phi(x) = e^{-(x-x_0)^2}\\mathbf{1}_{|x-x_0|<1.5}$ is a fixed bump centred at $x_0$.  The yellow trace is $\\phi$; the cyan shading or marker is $T$.</div>",
+            "sectionComment": "============================ §1 distribution-pairing widget ============================",
+            "bodyScript": "  const svg = $('#pair-svg'), Tsel = $('#pair-T'),\n        xS = $('#pair-x0'), xO = $('#pair-x0-out'),\n        out = $('#pair-out');\n  const W=580, H=300, padL=46, padR=20, padT=20, padB=30;\n  const xmin=-3, xmax=3, ymin=-0.5, ymax=2;\n\n  const sx = x => padL + (x-xmin)/(xmax-xmin)*(W-padL-padR);\n  const sy = y => padT + (ymax-y)/(ymax-ymin)*(H-padT-padB);\n\n  function phi(x, x0){\n    const d = x - x0;\n    return Math.abs(d) < 1.5 ? Math.exp(-d*d) : 0;\n  }\n  function f(x){ return 1 + x; }\n\n  function render(){\n    svg.innerHTML='';\n    const x0 = parseFloat(xS.value);\n    xO.textContent = `x₀ = ${x0.toFixed(2)}`;\n    const T = Tsel.value;\n\n    // axes\n    svg.appendChild(SVG('line',{x1:padL,y1:sy(0),x2:W-padR,y2:sy(0),stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:sx(0),y1:padT,x2:sx(0),y2:H-padB,stroke:'var(--line)'}));\n    // tick labels\n    for(const xv of [-2,-1,1,2]){\n      svg.appendChild(SVG('line',{x1:sx(xv),y1:sy(0)-3,x2:sx(xv),y2:sy(0)+3,stroke:'var(--mute)'}));\n      const t = SVG('text',{x:sx(xv),y:sy(0)+16,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n      t.textContent=String(xv); svg.appendChild(t);\n    }\n\n    // test function trace (yellow)\n    const M=400;\n    let pts=[];\n    for(let i=0;i<=M;i++){\n      const x = xmin + i*(xmax-xmin)/M;\n      pts.push([sx(x), sy(phi(x,x0))]);\n    }\n    const pd = pts.map((p,i)=>`${i===0?'M':'L'}${p[0]} ${p[1]}`).join(' ');\n    svg.appendChild(SVG('path',{d:pd, fill:'var(--yellow)','fill-opacity':0.16,\n      stroke:'var(--yellow)','stroke-width':2}));\n\n    // pairing visual + numeric\n    let pairing=0, summary='';\n    if(T==='delta'){\n      // mark δ_0 at the origin\n      svg.appendChild(SVG('line',{x1:sx(0),y1:sy(0),x2:sx(0),y2:sy(1.4),\n        stroke:'var(--cyan)','stroke-width':2.4}));\n      svg.appendChild(SVG('polygon',{\n        points:`${sx(0)-6},${sy(1.4)} ${sx(0)+6},${sy(1.4)} ${sx(0)},${sy(1.55)}`,\n        fill:'var(--cyan)'}));\n      const tl = SVG('text',{x:sx(0)+10,y:sy(1.4),'font-size':12,fill:'var(--cyan)','font-style':'italic'});\n      tl.textContent='δ₀'; svg.appendChild(tl);\n      pairing = phi(0, x0);\n      summary = `⟨δ₀, φ⟩ = φ(0) = ${pairing.toFixed(4)}`;\n    } else if(T==='heaviside'){\n      // shade {x>0, 0<y<1}\n      svg.appendChild(SVG('rect',{\n        x:sx(0), y:sy(1), width:sx(xmax)-sx(0), height:sy(0)-sy(1),\n        fill:'var(--cyan)','fill-opacity':0.10, stroke:'none'}));\n      svg.appendChild(SVG('line',{x1:sx(0),y1:sy(1),x2:sx(xmax),y2:sy(1),\n        stroke:'var(--cyan)','stroke-width':2}));\n      // pairing: ∫_0^∞ φ\n      const G=2000, dx=(xmax-xmin)/G;\n      let s=0;\n      for(let i=0;i<G;i++){\n        const x = xmin + (i+0.5)*dx;\n        if(x>0) s += phi(x,x0)*dx;\n      }\n      pairing=s;\n      summary = `⟨H, φ⟩ = ∫₀^∞ φ ≈ ${pairing.toFixed(4)}`;\n    } else {\n      // f(x)=1+x: draw line\n      const a=[sx(xmin), sy(f(xmin))], b=[sx(xmax), sy(Math.max(ymin, Math.min(ymax,f(xmax))))];\n      svg.appendChild(SVG('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],\n        stroke:'var(--cyan)','stroke-width':2}));\n      const G=2000, dx=(xmax-xmin)/G;\n      let s=0;\n      for(let i=0;i<G;i++){\n        const x = xmin + (i+0.5)*dx;\n        s += f(x)*phi(x,x0)*dx;\n      }\n      pairing=s;\n      summary = `⟨T_f, φ⟩ = ∫(1+x)φ ≈ ${pairing.toFixed(4)}`;\n    }\n    out.textContent = summary;\n  }\n  Tsel.addEventListener('change', render);\n  xS.addEventListener('input', render);\n  render();"
           }
         },
         {
           "type": "raw",
-          "html": "\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./measure-theory.html#lp\">Lᵖ spaces</a></li>\n    <li><a href=\"./real-analysis.html#bump-functions\">Bump functions & mollification</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "<p>Let $\\Omega\\subseteq\\mathbb R^n$ be an open set. A <strong>test function</strong> is a function $\\varphi\\colon\\Omega\\to\\mathbb R$ with derivatives of all orders that is $0$ outside of a compact subset of $\\Omega$. The space of all test functions is $\\mathcal D(\\Omega)$. We say that $\\varphi_k\\to\\varphi$ in $\\mathcal D(\\Omega)$ if all $\\varphi_k$ are $0$ outside of one common compact set, and all derivatives converge uniformly.</p>\n<div class=\"ok\"><strong>Definition.</strong> A <strong>distribution</strong> on $\\Omega$ is a linear map $T\\colon\\mathcal D(\\Omega)\\to\\mathbb R$ such that $\\varphi_k\\to\\varphi$ implies $T(\\varphi_k)\\to T(\\varphi)$. We write $\\langle T,\\varphi\\rangle$ for $T(\\varphi)$.</div>\n<p>Let $f$ be a function whose absolute value has a finite integral over each compact subset of $\\Omega$. Then $f$ gives a distribution:</p>\n<p style=\"text-align:center\">$\\displaystyle \\langle T_f,\\varphi\\rangle=\\int_\\Omega f\\varphi\\,dx.$</p>\n<p>If two functions give the same distribution, they are equal almost everywhere. So we do not lose anything, and we write $f$ for $T_f$. Two distributions that are not functions:</p>\n<ul>\n<li>The <strong>delta distribution</strong> $\\langle\\delta_a,\\varphi\\rangle=\\varphi(a)$. It is a unit mass at the point $a$.</li>\n<li>The integral of $\\frac1x\\varphi(x)$ over $\\mathbb R$ need not exist. But the limit $\\displaystyle\\lim_{\\varepsilon\\to0}\\int_{|x|\\gt\\varepsilon}\\frac{\\varphi(x)}x\\,dx$ exists, because the two sides of $0$ nearly cancel. It is called the <strong>principal value</strong> of $\\frac1x$.</li>\n</ul>\n<p><strong>Why is $\\delta_0$ not a function?</strong> Suppose that $\\varphi(0)=\\int f\\varphi\\,dx$ for all $\\varphi$. We take bumps $\\varphi_k$ with values between $0$ and $1$, with $\\varphi_k(0)=1$, and with the value $0$ outside of $(-\\frac1k,\\frac1k)$. Then the left side is $1$, and the right side is at most $\\int_{-1/k}^{1/k}|f|\\,dx$. This goes to $0$. $\\square$</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./microlocal-analysis.html#wavefront\">Microlocal analysis</a> · The wavefront set: where × in which direction</div>\n    <div><a href=\"./sobolev-spaces-distributions.html#weak-derivative\">Sobolev spaces &amp; distributions</a> · Distributional and weak derivatives</div>\n    <div><a href=\"./stochastic-pdes.html#noise\">Stochastic PDEs</a> · White noise in space and time</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "quiz",
@@ -44,27 +37,19 @@
         },
         {
           "type": "raw",
-          "html": "\n"
+          "html": ""
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-pairing"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./measure-theory.html#lp\">Lᵖ spaces</a></li>\n    <li><a href=\"./real-analysis.html#bump-functions\">Bump functions & mollification</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n\n"
         },
         {
           "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./microlocal-analysis.html#wavefront\">Microlocal analysis</a> · The wavefront set: where × in which direction</div>\n    <div><a href=\"./sobolev-spaces-distributions.html#weak-derivative\">Sobolev spaces &amp; distributions</a> · Distributional and weak derivatives</div>\n    <div><a href=\"./stochastic-pdes.html#noise\">Stochastic PDEs</a> · White noise in space and time</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "</section>\n"
+          "html": "\n</section>\n"
         }
       ]
     },
@@ -73,34 +58,27 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"weak-derivative\">\n<h2>2. The derivative goes to the test function</h2>\n<p>If $f$ is differentiable, we can integrate by parts. There are no boundary terms, because $\\varphi$ is $0$ far away:</p>\n<p style=\"text-align:center\">$\\displaystyle \\int f'\\varphi\\,dx=-\\int f\\varphi'\\,dx.$</p>\n<p>The right side makes sense for every $f$. We compare the two sides for a function with a corner and for a function with a jump. The jump belongs to the <strong>step</strong> $H$ with $H(x)=0$ for $x\\lt0$ and $H(x)=1$ for $x\\gt0$. With the slider $\\varepsilon$ we replace the function by a smooth one.</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "<section id=\"weak-derivative\">\n<h2>2. Distributional and weak derivatives</h2>\n\n<p>Differentiation is defined on every distribution by <em>moving the derivative onto the test function</em>. For $T\\in\\mathcal{D}'(\\Omega)$ and a multi-index $\\alpha$, set</p>\n$$\\langle \\partial^\\alpha T, \\phi\\rangle \\;=\\; (-1)^{|\\alpha|}\\,\\langle T, \\partial^\\alpha \\phi\\rangle, \\qquad \\phi\\in\\mathcal{D}.$$\n<p>The sign comes from formal integration by parts: when $T=T_f$ is regular and $f\\in C^{|\\alpha|}$, the boundary terms vanish because $\\phi$ has compact support, recovering the classical $\\partial^\\alpha f$. So distributional differentiation is consistent with — and strictly extends — the classical operator.</p>\n\n<p>Two consequences are immediate:</p>\n<ul>\n  <li><strong>Every distribution is $C^\\infty$</strong>. There is no analogue of \"$T$ is once-differentiable but not twice\" — every order exists, automatically.</li>\n  <li><strong>Differentiation is continuous</strong> on $\\mathcal{D}'$: if $T_k\\to T$ as distributions, then $\\partial^\\alpha T_k\\to\\partial^\\alpha T$. Term-by-term differentiation of distributional series is free.</li>\n</ul>\n\n<p>Three calculations every analyst keeps on hand:</p>\n\n<div class=\"note\">\n<p><strong>(a) Heaviside derivative.</strong> Let $H(x)=\\mathbf{1}_{x>0}$. For any $\\phi\\in C_c^\\infty(\\mathbb{R})$,</p>\n$$\\langle H',\\phi\\rangle = -\\langle H,\\phi'\\rangle = -\\int_0^\\infty \\phi'(x)\\,dx = \\phi(0) = \\langle\\delta_0,\\phi\\rangle,$$\n<p>so $H' = \\delta_0$ in $\\mathcal{D}'(\\mathbb{R})$. Pointwise the classical derivative is $0$ on $\\mathbb{R}\\setminus\\{0\\}$ and undefined at $0$ — the distributional answer captures the jump.</p>\n</div>\n\n<div class=\"note\">\n<p><strong>(b) Log derivative.</strong> $(\\log|x|)' = \\mathrm{p.v.}\\,\\tfrac{1}{x}$ in $\\mathcal{D}'(\\mathbb{R})$. The logarithm is locally integrable; differentiating it classically away from $0$ gives $1/x$, which is <em>not</em> locally integrable, so it must be regularised — and the principal value is exactly the regularisation that respects integration by parts.</p>\n</div>\n\n<div class=\"note\">\n<p><strong>(c) Weak derivative on intervals.</strong> A function $u\\in L^1_{\\mathrm{loc}}(a,b)$ has weak derivative $v\\in L^1_{\\mathrm{loc}}(a,b)$ if $\\int u\\,\\phi' = -\\int v\\,\\phi$ for every $\\phi\\in C_c^\\infty(a,b)$. When this $v$ exists in $L^p$, $u$ has a Sobolev-class derivative — the bridge from §1 to §3.</p>\n</div>\n\n"
         },
         {
           "type": "widget",
-          "slug": "sobolev-planes",
+          "slug": "sobolev-weak-derivative",
           "params": {
-            "widgetId": "w-so-weak",
-            "title": "Does the derivative tell everything?",
-            "hint": "move the bump; $\\varepsilon$ makes the function smooth",
-            "figure": "weak",
-            "controls": "<div class=\"row\" id=\"we-k\" role=\"group\" aria-label=\"The function\"><button type=\"button\" data-v=\"abs\">$|x|$</button><button type=\"button\" data-v=\"step\">step $H$</button></div><div class=\"row\"><label for=\"we-e\">$\\varepsilon$</label><input id=\"we-e\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"0\" aria-label=\"The number ε, one of 0, 0.1, 0.25, 0.5, 1\"><span id=\"we-e-v\" class=\"small\"></span></div>"
+            "widgetId": "w-weakd",
+            "title": "Distributional derivative of jumps and kinks",
+            "hint": "switch the function; the green trace shows the distributional derivative",
+            "bodyMarkup": "  <svg id=\"wd-svg\" viewBox=\"0 0 580 320\" width=\"580\" height=\"320\"><title>Distributional derivative visualizer</title></svg>\n  <div class=\"row\">\n    <label for=\"wd-fn\">function $f$</label>\n    <select id=\"wd-fn\">\n      <option value=\"step\" selected>$H(x)$ (Heaviside step)</option>\n      <option value=\"abs\">$|x|$ (kink at 0)</option>\n      <option value=\"ramp\">ramp: $0,\\, x>0$</option>\n      <option value=\"quadstep\">$x^2 H(x)$ (smooth on each side, jump in 2nd derivative)</option>\n    </select>\n  </div>\n  <div class=\"readout\" id=\"wd-out\"></div>",
+            "sectionComment": "============================ §2 weak-derivative widget ============================",
+            "bodyScript": "  const svg=$('#wd-svg'), sel=$('#wd-fn'), out=$('#wd-out');\n  const W=580, H=320, padL=46, padR=20, padT=20, padB=30;\n  const xmin=-2.2, xmax=2.2, ymin=-1.5, ymax=2;\n  const sx = x => padL + (x-xmin)/(xmax-xmin)*(W-padL-padR);\n  const sy = y => padT + (ymax-y)/(ymax-ymin)*(H-padT-padB);\n\n  function f(x, kind){\n    if(kind==='step') return x>0?1:0;\n    if(kind==='abs')  return Math.abs(x);\n    if(kind==='ramp') return x>0?x:0;\n    if(kind==='quadstep') return x>0?x*x:0;\n    return 0;\n  }\n  function describe(kind){\n    if(kind==='step')     return {fLabel:'H(x)', dLabel:\"H' = δ₀\", dKind:'delta', tale:\"Pointwise derivative is 0 wherever defined; jump of size 1 at the origin contributes a delta of weight 1.\"};\n    if(kind==='abs')      return {fLabel:'|x|',  dLabel:\"|x|' = sgn(x)\", dKind:'sgn', tale:\"Continuous but not C¹: classical derivative is sgn(x) away from 0, and that is precisely the weak derivative — no point mass.\"};\n    if(kind==='ramp')     return {fLabel:'max(x,0)', dLabel:\"(x_+)' = H(x)\", dKind:'heaviside', tale:\"Continuous, no kink in value but a kink in slope: weak derivative is the Heaviside step. Differentiating again would produce δ₀.\"};\n    if(kind==='quadstep') return {fLabel:'x²H(x)', dLabel:\"(x²H)' = 2x·H(x)\", dKind:'2xH', tale:\"C¹ globally — no jump, no kink in the first derivative — so the distributional derivative is just the classical 2x·H(x).\"};\n  }\n\n  function render(){\n    svg.innerHTML='';\n    const kind = sel.value;\n    const info = describe(kind);\n\n    // axes\n    svg.appendChild(SVG('line',{x1:padL,y1:sy(0),x2:W-padR,y2:sy(0),stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:sx(0),y1:padT,x2:sx(0),y2:H-padB,stroke:'var(--line)'}));\n    for(const xv of [-2,-1,1,2]){\n      svg.appendChild(SVG('line',{x1:sx(xv),y1:sy(0)-3,x2:sx(xv),y2:sy(0)+3,stroke:'var(--mute)'}));\n      const t = SVG('text',{x:sx(xv),y:sy(0)+16,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n      t.textContent=String(xv); svg.appendChild(t);\n    }\n\n    // f trace (yellow)\n    const M=600;\n    let leftPts=[], rightPts=[];\n    for(let i=0;i<=M;i++){\n      const x = xmin + i*(xmax-xmin)/M;\n      const pt = [sx(x), sy(f(x,kind))];\n      if(x<0) leftPts.push(pt);\n      else rightPts.push(pt);\n    }\n    if(leftPts.length){\n      const d = leftPts.map((p,i)=>`${i===0?'M':'L'}${p[0]} ${p[1]}`).join(' ');\n      svg.appendChild(SVG('path',{d, fill:'none', stroke:'var(--yellow)','stroke-width':2.2}));\n    }\n    if(rightPts.length){\n      const d = rightPts.map((p,i)=>`${i===0?'M':'L'}${p[0]} ${p[1]}`).join(' ');\n      svg.appendChild(SVG('path',{d, fill:'none', stroke:'var(--yellow)','stroke-width':2.2}));\n    }\n    // legend\n    const lg1 = SVG('text',{x:W-padR-100,y:padT+14,'font-size':12,fill:'var(--yellow)'});\n    lg1.textContent = `f = ${info.fLabel}`; svg.appendChild(lg1);\n\n    // distributional derivative trace (green)\n    if(info.dKind==='sgn'){\n      // sgn(x): −1 on x<0, +1 on x>0; mark the open dot at 0\n      svg.appendChild(SVG('line',{x1:sx(xmin),y1:sy(-1),x2:sx(0)-1,y2:sy(-1),\n        stroke:'var(--green)','stroke-width':2.2}));\n      svg.appendChild(SVG('line',{x1:sx(0)+1,y1:sy(1),x2:sx(xmax),y2:sy(1),\n        stroke:'var(--green)','stroke-width':2.2}));\n    } else if(info.dKind==='heaviside'){\n      svg.appendChild(SVG('line',{x1:sx(xmin),y1:sy(0),x2:sx(0)-1,y2:sy(0),\n        stroke:'var(--green)','stroke-width':2.2}));\n      svg.appendChild(SVG('line',{x1:sx(0)+1,y1:sy(1),x2:sx(xmax),y2:sy(1),\n        stroke:'var(--green)','stroke-width':2.2}));\n    } else if(info.dKind==='2xH'){\n      // 0 for x<0; 2x for x>0\n      svg.appendChild(SVG('line',{x1:sx(xmin),y1:sy(0),x2:sx(0),y2:sy(0),\n        stroke:'var(--green)','stroke-width':2.2}));\n      const pts=[];\n      for(let i=0;i<=200;i++){\n        const x=i*xmax/200;\n        pts.push([sx(x), sy(2*x)]);\n      }\n      const d = pts.map((p,i)=>`${i===0?'M':'L'}${p[0]} ${p[1]}`).join(' ');\n      svg.appendChild(SVG('path',{d, fill:'none', stroke:'var(--green)','stroke-width':2.2}));\n    } else if(info.dKind==='delta'){\n      // both sides zero, plus a delta arrow at 0\n      svg.appendChild(SVG('line',{x1:sx(xmin),y1:sy(0),x2:sx(0)-1,y2:sy(0),\n        stroke:'var(--green)','stroke-width':2.2}));\n      svg.appendChild(SVG('line',{x1:sx(0)+1,y1:sy(0),x2:sx(xmax),y2:sy(0),\n        stroke:'var(--green)','stroke-width':2.2}));\n      svg.appendChild(SVG('line',{x1:sx(0),y1:sy(0),x2:sx(0),y2:sy(1.6),\n        stroke:'var(--green)','stroke-width':2.5}));\n      svg.appendChild(SVG('polygon',{\n        points:`${sx(0)-6},${sy(1.6)} ${sx(0)+6},${sy(1.6)} ${sx(0)},${sy(1.78)}`,\n        fill:'var(--green)'}));\n      const tl = SVG('text',{x:sx(0)+10,y:sy(1.55),'font-size':12,fill:'var(--green)'});\n      tl.textContent='δ₀'; svg.appendChild(tl);\n    }\n    const lg2 = SVG('text',{x:W-padR-100,y:padT+30,'font-size':12,fill:'var(--green)'});\n    lg2.textContent = info.dLabel; svg.appendChild(lg2);\n\n    out.textContent = info.tale;\n  }\n  sel.addEventListener('change', render);\n  render();"
           }
         },
         {
           "type": "raw",
-          "html": "\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./real-analysis.html#real-differentiation\">Differentiation</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "<div class=\"ok\"><strong>Definition.</strong> The derivative of a distribution $T$ in the direction $x_i$ is the distribution\n<p style=\"text-align:center\">$\\displaystyle \\langle\\partial_iT,\\varphi\\rangle=-\\langle T,\\partial_i\\varphi\\rangle.$</p></div>\n<p>So every distribution has derivatives of all orders. For $k$ derivatives we get the sign $(-1)^k$. If $f$ has continuous derivatives, the new derivative is the old one. Three examples on $\\mathbb R$:</p>\n<ul>\n<li>$|x|'=\\operatorname{sgn}(x)$, the function with the values $-1$ and $1$.</li>\n<li>$H'=\\delta_0$, because $-\\int_0^\\infty\\varphi'\\,dx=\\varphi(0)$.</li>\n<li>$(\\log|x|)'$ is the principal value of $\\frac1x$. To see this, integrate by parts over $|x|\\gt\\varepsilon$. The boundary terms are $(\\varphi(-\\varepsilon)-\\varphi(\\varepsilon))\\log\\varepsilon$, and they go to $0$.</li>\n</ul>\n<p>If the distribution $\\partial_if$ is a function $g$ (again with a finite integral of $|g|$ over compact sets), then $g$ is called the <strong>weak derivative</strong> of $f$. So $|x|$ has a weak derivative, and $H$ has none.</p>\n<p>Derivatives and limits always commute here. If $\\langle T_k,\\varphi\\rangle\\to\\langle T,\\varphi\\rangle$ for all $\\varphi$, then also $\\langle\\partial_iT_k,\\varphi\\rangle\\to\\langle\\partial_iT,\\varphi\\rangle$, because $\\partial_i\\varphi$ is a test function too. For example $\\frac1k\\sin(k^2x)$ goes to $0$ uniformly. Its derivative $k\\cos(k^2x)$ becomes larger and larger, but it goes to $0$ as a distribution.</p>\n<p>We cannot do everything with distributions. There is no good product of two distributions. A product with a smooth function $a$ is possible: $\\langle aT,\\varphi\\rangle=\\langle T,a\\varphi\\rangle$.</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./geometric-measure-theory.html#bv-functions\">Geometric measure theory</a> · Functions of bounded variation</div>\n    <div><a href=\"./sobolev-spaces-distributions.html#fundamental\">Sobolev spaces &amp; distributions</a> · Fundamental solution $\\Delta E = \\delta$</div>\n    <div><a href=\"./sobolev-spaces-distributions.html#sobolev\">Sobolev spaces &amp; distributions</a> · Sobolev spaces $W^{k,p}$ and $H^s$</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "quiz",
@@ -109,27 +87,19 @@
         },
         {
           "type": "raw",
-          "html": "\n"
+          "html": ""
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-weakd"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./real-analysis.html#real-differentiation\">Differentiation</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n\n"
         },
         {
           "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./geometric-measure-theory.html#bv-functions\">Geometric measure theory</a> · Functions of bounded variation</div>\n    <div><a href=\"./sobolev-spaces-distributions.html#fundamental\">Sobolev spaces &amp; distributions</a> · Fundamental solution $\\Delta E = \\delta$</div>\n    <div><a href=\"./sobolev-spaces-distributions.html#sobolev\">Sobolev spaces &amp; distributions</a> · Sobolev spaces $W^{k,p}$ and $H^s$</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "</section>\n"
+          "html": "\n</section>\n"
         }
       ]
     },
@@ -138,34 +108,27 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"sobolev\">\n<h2>3. Functions with derivatives that we can measure</h2>\n<p>Let $p\\ge1$. The space $L^p(\\Omega)$ contains the functions for which $\\int_\\Omega|u|^p\\,dx$ is finite. We now ask the same for the weak derivatives.</p>\n<div class=\"ok\"><strong>Definition.</strong> The <strong>Sobolev space</strong> $W^{k,p}(\\Omega)$ contains the functions $u\\in L^p(\\Omega)$ whose weak derivatives up to the order $k$ exist and lie in $L^p(\\Omega)$. The norm is\n<p style=\"text-align:center\">$\\displaystyle \\|u\\|_{W^{k,p}}=\\Bigl(\\sum_{|\\alpha|\\le k}\\int_\\Omega|\\partial^\\alpha u|^p\\,dx\\Bigr)^{1/p}.$</p>\nFor $p=2$ we write $H^k(\\Omega)$.</div>\n<p>Here $\\alpha=(\\alpha_1,\\dots,\\alpha_n)$ says how often we differentiate in each direction, and $|\\alpha|=\\alpha_1+\\dots+\\alpha_n$. Which powers $u=|x|^\\alpha$, now with a number $\\alpha$, lie in $W^{1,p}$ of the unit ball? In polar coordinates the integral of $|\\nabla u|^p$ is a constant times $\\int_0^1r^{n-1}|u'(r)|^p\\,dr$.</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "<section id=\"sobolev\">\n<h2>3. Sobolev spaces $W^{k,p}$ and $H^s$</h2>\n\n<p>With distributional derivatives in hand, define</p>\n$$W^{k,p}(\\Omega) \\;=\\; \\{u\\in L^p(\\Omega) : \\partial^\\alpha u\\in L^p(\\Omega)\\text{ for every } |\\alpha|\\le k\\},$$\n<p>where $\\partial^\\alpha u$ is the distributional derivative. Equip it with</p>\n$$\\|u\\|_{W^{k,p}} \\;=\\; \\Bigl(\\sum_{|\\alpha|\\le k}\\|\\partial^\\alpha u\\|_{L^p}^p\\Bigr)^{1/p}.$$\n<p>$W^{k,p}(\\Omega)$ is a Banach space; for $p=2$ it is a Hilbert space, and we write $H^k(\\Omega) = W^{k,2}(\\Omega)$ with inner product $(u,v)_{H^k}=\\sum_{|\\alpha|\\le k}\\int \\partial^\\alpha u\\,\\overline{\\partial^\\alpha v}$.</p>\n\n<p>Two characteristic membership tests illustrate the strength of the Banach norm:</p>\n\n<table class=\"plain\">\n<thead><tr><th>function on $(0,1)$</th><th>$L^p$?</th><th>weak deriv.</th><th>$W^{1,p}$?</th></tr></thead>\n<tbody>\n<tr><td>$u(x)=x^{1/2}$</td><td>$\\in L^p$ for all $p$</td><td>$\\tfrac12 x^{-1/2}$</td><td>$\\in W^{1,p}$ iff $p<2$</td></tr>\n<tr><td>$u(x)=\\log\\log(2/x)$ (small $x$)</td><td>$\\in L^p$ for all $p<\\infty$</td><td>not $L^p$ for any $p$</td><td>$\\notin W^{1,p}$ for any $p$</td></tr>\n<tr><td>$u(x)=|x-\\tfrac12|$</td><td>$\\in L^p$ for all $p$</td><td>$\\operatorname{sgn}(x-\\tfrac12)\\in L^\\infty$</td><td>$\\in W^{1,p}$ for every $p$</td></tr>\n</tbody>\n</table>\n\n<p>The point of the table is that <strong>$W^{1,p}$ allows kinks but not too-violent unboundedness</strong> in the derivative. The kink in $|x-1/2|$ is fine; the spike in $x^{1/2}$ is fine for small $p$ only; the slow spiral of $\\log\\log(2/x)$ is too bad in any $L^p$.</p>\n\n<h3>Fractional and Hilbert-scale Sobolev spaces $H^s$</h3>\n\n<p>For $s\\in\\mathbb{R}$, the fractional space $H^s(\\mathbb{R}^n)$ is defined via the Fourier transform on tempered distributions:</p>\n$$H^s(\\mathbb{R}^n) \\;=\\; \\bigl\\{u\\in\\mathcal{S}'(\\mathbb{R}^n) : (1+|\\xi|^2)^{s/2}\\hat u(\\xi)\\in L^2(\\mathbb{R}^n)\\bigr\\}.$$\n<p>For non-negative integer $s=k$ this agrees with $H^k$ (Plancherel + the multiplier $|\\xi|^{|\\alpha|}$ corresponds to $\\partial^\\alpha$). The family $\\{H^s\\}_{s\\in\\mathbb{R}}$ forms a <strong>Hilbert scale</strong>: $H^t\\hookrightarrow H^s$ for $t>s$, and the operator $\\Lambda^s u = \\mathcal{F}^{-1}\\bigl[(1+|\\xi|^2)^{s/2}\\hat u\\bigr]$ is an isometric isomorphism $H^s\\to L^2$.</p>\n\n"
         },
         {
           "type": "widget",
-          "slug": "sobolev-planes",
+          "slug": "sobolev-fractional-power",
           "params": {
-            "widgetId": "w-so-power",
-            "title": "How steep may a function be?",
-            "hint": "choose the dimension, $\\alpha$ and $p$",
-            "figure": "power",
-            "controls": "<div class=\"row\" id=\"po-n\" role=\"group\" aria-label=\"The dimension\"><span class=\"small\">dimension $n$</span><button type=\"button\" data-v=\"1\">1</button><button type=\"button\" data-v=\"2\">2</button><button type=\"button\" data-v=\"3\">3</button></div><div class=\"row\"><label for=\"po-a\">$\\alpha$</label><input id=\"po-a\" type=\"range\" min=\"-4\" max=\"4\" step=\"1\" value=\"2\" aria-label=\"The exponent alpha, in quarters\"><span id=\"po-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"po-p\">$p$</label><input id=\"po-p\" type=\"range\" min=\"1\" max=\"4\" step=\"1\" value=\"2\" aria-label=\"The number p\"><span id=\"po-p-v\" class=\"small\"></span></div>"
+            "widgetId": "w-frac",
+            "title": "$x^\\alpha\\in W^{1,p}(0,1)$?",
+            "hint": "slide $\\alpha$ and $p$; the badge says whether $\\|u'\\|_{L^p}$ is finite",
+            "bodyMarkup": "  <svg id=\"frac-svg\" viewBox=\"0 0 580 280\" width=\"580\" height=\"280\"><title>Sobolev membership chart</title></svg>\n  <div class=\"row\">\n    <label for=\"frac-alpha\">$\\alpha$</label>\n    <input type=\"range\" id=\"frac-alpha\" min=\"0.05\" max=\"2\" step=\"0.01\" value=\"0.5\">\n    <span class=\"readout\" id=\"frac-alpha-out\" style=\"min-width:80px;flex:0 0 auto\">α = 0.50</span>\n  </div>\n  <div class=\"row\">\n    <label for=\"frac-p\">$p$</label>\n    <input type=\"range\" id=\"frac-p\" min=\"1\" max=\"6\" step=\"0.05\" value=\"2\">\n    <span class=\"readout\" id=\"frac-p-out\" style=\"min-width:80px;flex:0 0 auto\">p = 2.00</span>\n  </div>\n  <div class=\"readout\" id=\"frac-out\"></div>",
+            "sectionComment": "============================ §3 fractional-power widget ============================",
+            "bodyScript": "  const svg=$('#frac-svg'),\n        aS=$('#frac-alpha'), aO=$('#frac-alpha-out'),\n        pS=$('#frac-p'),     pO=$('#frac-p-out'),\n        out=$('#frac-out');\n  const W=580, H=280, padL=46, padR=20, padT=20, padB=30;\n  const xmin=0, xmax=1, ymin=0, ymax=1.4;\n  const sx = x => padL + (x-xmin)/(xmax-xmin)*(W-padL-padR);\n  const sy = y => padT + (ymax-y)/(ymax-ymin)*(H-padT-padB);\n\n  function render(){\n    svg.innerHTML='';\n    const a = parseFloat(aS.value), p = parseFloat(pS.value);\n    aO.textContent = `α = ${a.toFixed(2)}`;\n    pO.textContent = `p = ${p.toFixed(2)}`;\n\n    // axes\n    svg.appendChild(SVG('line',{x1:padL,y1:sy(0),x2:W-padR,y2:sy(0),stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:sx(0),y1:padT,x2:sx(0),y2:H-padB,stroke:'var(--line)'}));\n\n    // u(x) = x^α\n    const M=400;\n    let upts=[];\n    for(let i=0;i<=M;i++){\n      const x = i/M;\n      upts.push([sx(x), sy(Math.min(ymax-0.05, Math.pow(x,a)))]);\n    }\n    const ud = upts.map((p2,i)=>`${i===0?'M':'L'}${p2[0]} ${p2[1]}`).join(' ');\n    svg.appendChild(SVG('path',{d:ud, fill:'none', stroke:'var(--yellow)','stroke-width':2.2}));\n\n    // u'(x) = α x^(α-1); we draw it clipped to ymax\n    let dpts=[];\n    for(let i=2;i<=M;i++){\n      const x = i/M;\n      let dy = a*Math.pow(x, a-1);\n      if(!isFinite(dy) || dy>ymax) dy=ymax;\n      dpts.push([sx(x), sy(dy)]);\n    }\n    const dd = dpts.map((p2,i)=>`${i===0?'M':'L'}${p2[0]} ${p2[1]}`).join(' ');\n    svg.appendChild(SVG('path',{d:dd, fill:'none', stroke:'var(--green)','stroke-width':2.2}));\n\n    // legend\n    const lg1 = SVG('text',{x:W-padR-180,y:padT+14,'font-size':12,fill:'var(--yellow)'});\n    lg1.textContent = `u = x^α`; svg.appendChild(lg1);\n    const lg2 = SVG('text',{x:W-padR-180,y:padT+30,'font-size':12,fill:'var(--green)'});\n    lg2.textContent = `u' = α x^(α-1)`; svg.appendChild(lg2);\n\n    // ∫_0^1 |u'|^p = α^p ∫_0^1 x^{p(α-1)} dx, finite iff p(α-1) > -1, i.e. p < 1/(1-α) when α<1\n    // (also automatic when α≥1)\n    const exponent = p*(a-1);\n    let normFinite, integral;\n    if(exponent > -1){\n      integral = Math.pow(a, p) / (exponent + 1); // analytic integral\n      normFinite = true;\n    } else {\n      integral = Infinity;\n      normFinite = false;\n    }\n    const verdict = normFinite\n      ? `‖u'‖_{L^p}^p = α^p / (p(α-1)+1) ≈ ${integral.toFixed(4)}`\n      : `‖u'‖_{L^p}^p = +∞  (exponent p(α-1) = ${exponent.toFixed(2)} ≤ -1)`;\n    const badge = normFinite ? '✓ u ∈ W¹,ᵖ(0,1)' : '✗ u ∉ W¹,ᵖ(0,1)';\n    out.textContent = `${badge}\\n${verdict}\\nthreshold: u ∈ W¹,ᵖ ⇔ p < 1/(1-α) when α<1, else always`;\n  }\n  aS.addEventListener('input', render);\n  pS.addEventListener('input', render);\n  render();"
           }
         },
         {
           "type": "raw",
-          "html": "\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./functional-analysis.html#hilbert\">Banach and Hilbert spaces</a></li>\n    <li><a href=\"./measure-theory.html#lp\">Lᵖ spaces</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "<p>We see: for $\\alpha\\ne0$ the function $|x|^\\alpha$ lies in $W^{1,p}$ of the unit ball exactly if $(\\alpha-1)p\\gt-n$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> $W^{k,p}(\\Omega)$ is a <a href=\"./functional-analysis.html\">Banach space</a>, and $H^k(\\Omega)$ is a Hilbert space.</div>\n<p><strong>Proof.</strong> Let $(u_j)$ be a Cauchy sequence. Then for each $\\alpha$ the functions $\\partial^\\alpha u_j$ form a Cauchy sequence in $L^p$. This space is complete, so $\\partial^\\alpha u_j\\to v_\\alpha$ in $L^p$. Convergence in $L^p$ implies convergence as distributions. There we can exchange the limit and the derivative, so $v_\\alpha=\\partial^\\alpha v_0$. Hence $u_j\\to v_0$ in $W^{k,p}$. $\\square$</p>\n<p>With classical derivatives this would be wrong. The functions $\\sqrt{x^2+\\varepsilon^2}$ are smooth, and for $\\varepsilon\\to0$ they go to $|x|$ in $H^1(-1,1)$. This limit has a corner.</p>\n<p>For $p\\lt\\infty$ the smooth functions in $W^{k,p}(\\Omega)$ are dense, for every open set $\\Omega$. This is the theorem of Meyers and Serrin. So we can prove an inequality for smooth functions and then go to the limit.</p>\n<h3>Half a derivative</h3>\n<p>On $\\mathbb R^n$ and for $p=2$ the <a href=\"./harmonic-analysis-fourier.html\">Fourier transform</a> $\\hat u$ helps. Here $\\hat u(\\xi)=\\int u(x)\\,e^{-ix\\cdot\\xi}\\,dx$. The linked page has $2\\pi$ in the exponent. This changes constants, but not the spaces. The transform changes the derivative $\\partial_j$ into the multiplication by $i\\xi_j$, and it keeps the $L^2$ norm up to a constant. So $u\\in H^k(\\mathbb R^n)$ exactly if $(1+|\\xi|^2)^{k/2}\\,\\hat u$ is in $L^2$. The number $k$ need not be a whole number here. For a real number $s\\ge0$ we define</p>\n<p style=\"text-align:center\">$\\displaystyle H^s(\\mathbb R^n)=\\Bigl\\{u\\in L^2(\\mathbb R^n):\\int(1+|\\xi|^2)^s\\,|\\hat u(\\xi)|^2\\,d\\xi\\lt\\infty\\Bigr\\}.$</p>\n<p>For example, let $u$ be $1$ on $(-1,1)$ and $0$ elsewhere. Then $|\\hat u(\\xi)|$ is a constant times $\\frac{|\\sin\\xi|}{|\\xi|}$, and $u$ lies in $H^s(\\mathbb R)$ exactly for $s\\lt\\frac12$. A jump costs half a derivative.</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./advanced-complex-analysis.html#quasiconformal\">Advanced complex analysis</a> · Quasiconformal maps and the Beltrami equation</div>\n    <div><a href=\"./advanced-complex-analysis.html#scv\">Advanced complex analysis</a> · Several complex variables</div>\n    <div><a href=\"./conformal-and-cr-geometry.html#yamabe-problem\">Conformal and CR geometry</a> · The Yamabe problem and the Yamabe equation</div>\n    <div><a href=\"./microlocal-analysis.html#elliptic\">Microlocal analysis</a> · Elliptic regularity via the parametrix</div>\n    <div><a href=\"./microlocal-analysis.html#pseudo-diff\">Microlocal analysis</a> · Pseudodifferential operators and the symbol calculus</div>\n    <div><a href=\"./several-complex-variables.html#dbar\">Several complex variables &amp; Stein manifolds</a> · The $\\bar\\partial$-equation and Hörmander's $L^2$ estimates</div>\n    <div class=\"more\">… and 3 more.</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "quiz",
@@ -174,27 +137,19 @@
         },
         {
           "type": "raw",
-          "html": "\n"
+          "html": ""
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-frac"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./functional-analysis.html#hilbert\">Banach and Hilbert spaces</a></li>\n    <li><a href=\"./measure-theory.html#lp\">Lᵖ spaces</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n\n"
         },
         {
           "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./advanced-complex-analysis.html#quasiconformal\">Advanced complex analysis</a> · Quasiconformal maps and the Beltrami equation</div>\n    <div><a href=\"./advanced-complex-analysis.html#scv\">Advanced complex analysis</a> · Several complex variables</div>\n    <div><a href=\"./conformal-and-cr-geometry.html#yamabe-problem\">Conformal and CR geometry</a> · The Yamabe problem and the Yamabe equation</div>\n    <div><a href=\"./microlocal-analysis.html#elliptic\">Microlocal analysis</a> · Elliptic regularity via the parametrix</div>\n    <div><a href=\"./microlocal-analysis.html#pseudo-diff\">Microlocal analysis</a> · Pseudodifferential operators and the symbol calculus</div>\n    <div><a href=\"./several-complex-variables.html#dbar\">Several complex variables &amp; Stein manifolds</a> · The $\\bar\\partial$-equation and Hörmander's $L^2$ estimates</div>\n    <div class=\"more\">… and 3 more.</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "</section>\n"
+          "html": "\n</section>\n"
         }
       ]
     },
@@ -203,34 +158,23 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"embeddings\">\n<h2>4. Derivatives pay for better functions</h2>\n<p>If the first derivatives of $u$ lie in $L^p$, then $u$ itself is better than a function in $L^p$. How much better? We look at the units. We replace $u(x)$ by $u(\\lambda x)$, which is narrower for $\\lambda\\gt1$. Then the $L^p$ norm of the $k$-th derivatives is multiplied by $\\lambda^{k-n/p}$. An inequality between two such norms on $\\mathbb R^n$ can hold for all $\\lambda$ only if both have the same number $k-\\frac np$. On a bounded set we can lose something, but we cannot win.</p>\n<p>In the figure each point is a space $W^{k,p}$ on a bounded set with a smooth boundary. For $k=0$ it is $L^p$. The lines of the same number $k-\\frac np$ have the slope $n$. An inclusion of a space $X$ in a space $Y$ is called <strong>compact</strong> if every sequence with bounded norms in $X$ has a part that converges in $Y$.</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "<section id=\"embeddings\">\n<h2>4. Sobolev embeddings: Sobolev–Morrey–Rellich</h2>\n\n<p>The defining bound on $\\|\\partial^\\alpha u\\|_{L^p}$ controls $u$ itself in <em>better</em> norms — that is the content of the embedding theorems. Throughout, $\\Omega\\subseteq\\mathbb{R}^n$ is bounded with sufficiently smooth boundary (Lipschitz suffices); the regularity assumption matters mostly for the first inclusion.</p>\n\n<p>Set the <strong>Sobolev exponent</strong> $p^* = \\dfrac{np}{n-kp}$ when $kp&lt;n$. Then:</p>\n\n<table class=\"plain\">\n<thead><tr><th>regime</th><th>embedding</th><th>name</th></tr></thead>\n<tbody>\n<tr><td>$kp&lt;n$</td><td>$W^{k,p}(\\Omega)\\hookrightarrow L^{p^*}(\\Omega)$</td><td>Sobolev (subcritical)</td></tr>\n<tr><td>$kp=n$</td><td>$W^{k,p}\\hookrightarrow L^q$ for all $q<\\infty$ (not $L^\\infty$)</td><td>borderline / Trudinger–Moser</td></tr>\n<tr><td>$kp>n$</td><td>$W^{k,p}\\hookrightarrow C^{0,\\gamma}$ with $\\gamma = k - n/p$ (mod 1)</td><td>Morrey (Hölder continuity)</td></tr>\n</tbody>\n</table>\n\n<p>And separately, the <strong>Rellich–Kondrachov</strong> theorem upgrades a bounded inclusion to a <em>compact</em> one: the inclusion $W^{k,p}(\\Omega)\\hookrightarrow L^q(\\Omega)$ is compact whenever $q&lt;p^*$ in the subcritical regime, and is <em>never</em> compact at the endpoint $q=p^*$ — bubbling examples like $u_\\varepsilon(x) = \\varepsilon^{-(n-p)/p}\\,\\eta(x/\\varepsilon)$ on $\\mathbb{R}^n$ keep $\\|u_\\varepsilon\\|_{W^{1,p}}$ and $\\|u_\\varepsilon\\|_{L^{p^*}}$ both bounded but converge weakly to $0$ without any subsequence converging strongly in $L^{p^*}$.</p>\n\n<div class=\"ok\"><p><strong>Why Rellich is the workhorse.</strong> Compactness rescues weak-to-strong upgrades for solutions of elliptic PDEs: a sequence with bounded $W^{1,p}$ norm has an $L^q$-convergent subsequence whenever $q&lt;p^*$, and this single fact powers regularity bootstrapping, the direct method of the calculus of variations, and the existence of minimisers for non-convex variational integrals.</p></div>\n\n"
         },
         {
           "type": "widget",
-          "slug": "sobolev-planes",
+          "slug": "sobolev-embedding-exponent",
           "params": {
-            "widgetId": "w-so-embed",
-            "title": "Which space contains which?",
-            "hint": "move the yellow and the pink space",
-            "figure": "embed",
-            "controls": "<div class=\"row\" id=\"em-n\" role=\"group\" aria-label=\"The dimension\"><span class=\"small\">dimension $n$</span><button type=\"button\" data-v=\"1\">1</button><button type=\"button\" data-v=\"2\">2</button><button type=\"button\" data-v=\"3\">3</button></div>"
+            "widgetId": "w-emb",
+            "title": "Sobolev exponent $p^* = np/(n-kp)$",
+            "hint": "vary $n$, $k$, $p$; verdict + Hölder index appear",
+            "bodyMarkup": "  <svg id=\"emb-svg\" viewBox=\"0 0 580 220\" width=\"580\" height=\"220\"><title>Sobolev exponent regime chart</title></svg>\n  <div class=\"row\">\n    <label for=\"emb-n\">$n$ (dim)</label>\n    <input type=\"range\" id=\"emb-n\" min=\"1\" max=\"6\" step=\"1\" value=\"3\">\n    <span class=\"readout\" id=\"emb-n-out\" style=\"min-width:60px;flex:0 0 auto\">n = 3</span>\n  </div>\n  <div class=\"row\">\n    <label for=\"emb-k\">$k$</label>\n    <input type=\"range\" id=\"emb-k\" min=\"1\" max=\"4\" step=\"1\" value=\"1\">\n    <span class=\"readout\" id=\"emb-k-out\" style=\"min-width:60px;flex:0 0 auto\">k = 1</span>\n  </div>\n  <div class=\"row\">\n    <label for=\"emb-p\">$p$</label>\n    <input type=\"range\" id=\"emb-p\" min=\"1\" max=\"6\" step=\"0.1\" value=\"2\">\n    <span class=\"readout\" id=\"emb-p-out\" style=\"min-width:80px;flex:0 0 auto\">p = 2.0</span>\n  </div>\n  <div class=\"readout\" id=\"emb-out\"></div>",
+            "sectionComment": "============================ §4 embedding-regime widget ============================",
+            "bodyScript": "  const svg=$('#emb-svg'),\n        nS=$('#emb-n'), nO=$('#emb-n-out'),\n        kS=$('#emb-k'), kO=$('#emb-k-out'),\n        pS=$('#emb-p'), pO=$('#emb-p-out'),\n        out=$('#emb-out');\n  const W=580, H=220, padL=20, padR=20, padT=30, padB=20;\n\n  function render(){\n    svg.innerHTML='';\n    const n = parseInt(nS.value), k = parseInt(kS.value), p = parseFloat(pS.value);\n    nO.textContent = `n = ${n}`;\n    kO.textContent = `k = ${k}`;\n    pO.textContent = `p = ${p.toFixed(1)}`;\n\n    const kp = k*p;\n    let regime, verdict;\n    if(kp < n){\n      const pstar = (n*p)/(n-kp);\n      regime = 'subcritical';\n      verdict = `kp = ${kp.toFixed(1)} < ${n}\\nW^{k,p} ↪ L^{p*} with p* = np/(n-kp) = ${pstar.toFixed(3)}\\nRellich: W^{k,p} ↪ L^q is compact for q < ${pstar.toFixed(3)}`;\n    } else if(Math.abs(kp - n) < 1e-9){\n      regime = 'borderline';\n      verdict = `kp = ${kp.toFixed(1)} = ${n}\\nW^{k,p} ↪ L^q for every q < ∞ (but NOT L^∞)\\nTrudinger–Moser: exponential integrability`;\n    } else {\n      regime = 'supercritical';\n      const gamma = k - n/p;\n      const intPart = Math.floor(gamma);\n      const holderExp = gamma - intPart;\n      verdict = `kp = ${kp.toFixed(1)} > ${n}\\nMorrey: W^{k,p} ↪ C^{${intPart},${holderExp.toFixed(2)}}\\nclassical Hölder regularity, exponent γ = ${gamma.toFixed(2)}`;\n    }\n\n    // bar diagram\n    const lo=padL+10, hi=W-padR-10;\n    const yBar=H/2 - 6;\n    svg.appendChild(SVG('line',{x1:lo,y1:yBar,x2:hi,y2:yBar,stroke:'var(--line)','stroke-width':2}));\n    // tick at kp = n\n    const xN = lo + (hi-lo)*0.5;\n    svg.appendChild(SVG('line',{x1:xN,y1:yBar-10,x2:xN,y2:yBar+10,stroke:'var(--mute)'}));\n    const tl = SVG('text',{x:xN,y:yBar-16,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n    tl.textContent = `kp = n`; svg.appendChild(tl);\n    // marker for current kp\n    const tt = Math.max(0.05, Math.min(0.95, kp/(2*n)));\n    const xM = lo + (hi-lo)*tt;\n    svg.appendChild(SVG('circle',{cx:xM,cy:yBar,r:6, fill:'var(--cyan)'}));\n    const cap = SVG('text',{x:xM,y:yBar+24,'text-anchor':'middle','font-size':12,fill:'var(--cyan)'});\n    cap.textContent = `kp = ${kp.toFixed(1)}`; svg.appendChild(cap);\n    // regime label\n    const reg = SVG('text',{x:W/2,y:padT,'text-anchor':'middle','font-size':14,fill:'var(--yellow)','font-weight':600});\n    reg.textContent = `regime: ${regime}`; svg.appendChild(reg);\n\n    out.textContent = verdict;\n  }\n  nS.addEventListener('input', render);\n  kS.addEventListener('input', render);\n  pS.addEventListener('input', render);\n  render();"
           }
         },
         {
           "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "<div class=\"ok\"><strong>Theorem</strong> (Sobolev, Morrey, Rellich and Kondrachov)<strong>.</strong> Let $\\Omega\\subset\\mathbb R^n$ be bounded with a smooth boundary, $k\\ge1$ and $1\\le p\\lt\\infty$.\n<ul>\n<li>If $k-\\frac np\\lt0$, then $W^{k,p}(\\Omega)\\subset L^q(\\Omega)$ for all $q\\ge1$ with $-\\frac nq\\le k-\\frac np$. The largest exponent is $p^*=\\frac{np}{n-kp}$. For $q\\lt p^*$ the inclusion is compact.</li>\n<li>If $k-\\frac np=0$, then $W^{k,p}(\\Omega)\\subset L^q(\\Omega)$ for all $q\\lt\\infty$, and these inclusions are compact.</li>\n<li>If $k-\\frac np\\gt0$, then all functions in $W^{k,p}(\\Omega)$ are continuous on $\\overline\\Omega$, after a change on a set of measure $0$. The inclusion in the space of continuous functions is compact.</li>\n</ul></div>\n<p><strong>Proof for $n=1$, $k=1$ and $p\\gt1$.</strong> For smooth functions $u$ on $(0,1)$ the inequality of Hölder gives</p>\n<p style=\"text-align:center\">$\\displaystyle |u(x)-u(y)|=\\Bigl|\\int_y^xu'\\,dt\\Bigr|\\le|x-y|^{1-1/p}\\,\\|u'\\|_{L^p}.$</p>\n<p>By the density of smooth functions this holds in $W^{1,p}$. So functions with bounded norms are equally continuous, and they are also bounded. By the theorem of Arzelà and Ascoli a part of the sequence converges uniformly. $\\square$</p>\n<p>In general, for $k=1$ and $p\\gt n$ the same inequality holds with the exponent $1-\\frac np$ and a constant. We say that $u$ is <strong>Hölder continuous</strong> with this exponent.</p>\n<p>In the case $k-\\frac np=0$ the functions need not be bounded. For $n=2$ the function $\\log\\log\\frac e{|x|}$ lies in $H^1$ of the unit disk, but it goes to $\\infty$ at $0$. The case $p=1$, $k=n$ is an exception: these functions are continuous. For example, this holds for $W^{1,1}(0,1)$.</p>\n<p><strong>Why is the inclusion for $q=p^*$ not compact?</strong> We take a bump $\\eta$ and $u_j(x)=j^{(n-p)/p}\\,\\eta(jx)$ for $k=1$ and $p\\lt n$. The bumps become narrower and higher. The norms of $u_j$ in $L^{p^*}$ and of $\\nabla u_j$ in $L^p$ do not change. But the $u_j$ go to $0$ at every point $x\\ne0$. So the limit could only be $0$, and its norm is wrong.</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./point-set-topology.html#compact\">Compactness</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "quiz",
@@ -239,19 +183,19 @@
         },
         {
           "type": "raw",
-          "html": "\n"
+          "html": ""
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-emb"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./point-set-topology.html#compact\">Compactness</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n\n"
         },
         {
           "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "</section>\n"
+          "html": "\n</section>\n"
         }
       ]
     },
@@ -260,33 +204,23 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"trace\">\n<h2>5. Values on the boundary</h2>\n<p>A boundary condition says for example $u=0$ on $\\partial\\Omega$. For a function in $L^p(\\Omega)$ this has no meaning, because the boundary has measure $0$, and we may change the function there. For a function with a derivative the situation is better. We look at the interval $[0,1]$ and the value at the end $0$.</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "<section id=\"trace\">\n<h2>5. The trace theorem</h2>\n\n<p>A function in $L^p(\\Omega)$ has no boundary values: the boundary $\\partial\\Omega$ has measure zero, so $u$ is defined only up to a.e. equivalence and any pointwise restriction is meaningless. <strong>Sobolev regularity changes that</strong>: $W^{1,p}$ functions on a Lipschitz domain admit a well-defined boundary trace, and the trace operator is continuous.</p>\n\n<p>For $\\Omega\\subset\\mathbb{R}^n$ bounded with Lipschitz boundary and $1\\le p<\\infty$, define $\\operatorname{Tr}\\colon C^\\infty(\\overline\\Omega)\\to L^p(\\partial\\Omega)$ as ordinary restriction $u\\mapsto u|_{\\partial\\Omega}$. Then:</p>\n\n<div class=\"note\">\n<p><strong>Trace theorem.</strong> $\\operatorname{Tr}$ extends uniquely to a bounded operator</p>\n$$\\operatorname{Tr}\\colon W^{1,p}(\\Omega) \\;\\to\\; W^{1-\\tfrac1p,\\,p}(\\partial\\Omega) \\;\\hookrightarrow\\; L^p(\\partial\\Omega),$$\n<p>and the image is exactly $W^{1-1/p,p}(\\partial\\Omega)$. For $p=2$ this reads $\\operatorname{Tr}\\colon H^1(\\Omega)\\to H^{1/2}(\\partial\\Omega)$.</p>\n</div>\n\n<p>Two consequences worth memorising:</p>\n<ul>\n  <li><strong>Loss of half a derivative.</strong> The boundary inherits half a derivative less than the bulk. Trying to push to $H^1$ on the boundary fails — unboundedly so; one really does drop to $H^{1/2}$.</li>\n  <li><strong>$H^1_0(\\Omega)$ kernel.</strong> The closure of $C_c^\\infty(\\Omega)$ in $H^1(\\Omega)$ is exactly $\\ker\\operatorname{Tr}$. This is the right space for Dirichlet boundary conditions: \"$u=0$ on $\\partial\\Omega$\" means $u\\in H^1_0$, with no pointwise interpretation needed.</li>\n</ul>\n\n<h3>Why half a derivative?</h3>\n\n<p>The cleanest hint comes from the half-space $\\Omega = \\mathbb{R}^n_+ = \\{x_n>0\\}$. By Fourier transform in the tangential variables $x'\\in\\mathbb{R}^{n-1}$, an $H^1$ function on $\\mathbb{R}^n_+$ has $|\\xi'|\\,\\hat u\\in L^2$ in the tangential directions and $\\partial_n u\\in L^2$ in the normal direction. Restricting to the boundary $\\{x_n=0\\}$ averages the normal direction and leaves the tangential $|\\xi'|$ paired with $1/2$ a normal derivative — hence the symbol $|\\xi'|^{1/2}$ shows up on the boundary trace, defining $H^{1/2}(\\partial\\mathbb{R}^n_+)$.</p>\n\n"
         },
         {
           "type": "widget",
-          "slug": "sobolev-planes",
+          "slug": "sobolev-trace",
           "params": {
-            "widgetId": "w-so-trace",
-            "title": "What does the value at the end cost?",
-            "hint": "move the three yellow points up and down",
-            "figure": "trace"
+            "widgetId": "w-trace",
+            "title": "Half-space trace: norm balance",
+            "hint": "slide the bulk smoothness; boundary smoothness drops by 1/2",
+            "bodyMarkup": "  <svg id=\"trace-svg\" viewBox=\"0 0 580 240\" width=\"580\" height=\"240\"><title>Trace theorem half-derivative loss</title></svg>\n  <div class=\"row\">\n    <label for=\"trace-s\">bulk smoothness $s$</label>\n    <input type=\"range\" id=\"trace-s\" min=\"0.6\" max=\"3\" step=\"0.05\" value=\"1\">\n    <span class=\"readout\" id=\"trace-s-out\" style=\"min-width:80px;flex:0 0 auto\">s = 1.00</span>\n  </div>\n  <div class=\"readout\" id=\"trace-out\"></div>",
+            "sectionComment": "============================ §5 trace half-derivative widget ============================",
+            "bodyScript": "  const svg=$('#trace-svg'), sS=$('#trace-s'), sO=$('#trace-s-out'), out=$('#trace-out');\n  const W=580, H=240;\n\n  function render(){\n    svg.innerHTML='';\n    const s = parseFloat(sS.value);\n    sO.textContent = `s = ${s.toFixed(2)}`;\n    const t = s - 0.5;\n    const ok = t > 0;\n\n    // two horizontal axes labelled bulk vs boundary\n    const yBulk = 70, yBnd = 170;\n    const lo=60, hi=W-60;\n    svg.appendChild(SVG('line',{x1:lo,y1:yBulk,x2:hi,y2:yBulk,stroke:'var(--line)','stroke-width':2}));\n    svg.appendChild(SVG('line',{x1:lo,y1:yBnd,x2:hi,y2:yBnd,stroke:'var(--line)','stroke-width':2}));\n    // labels\n    const lA = SVG('text',{x:lo-8,y:yBulk+5,'text-anchor':'end','font-size':12,fill:'var(--mute)'});\n    lA.textContent = 'H^s(Ω)'; svg.appendChild(lA);\n    const lB = SVG('text',{x:lo-8,y:yBnd+5,'text-anchor':'end','font-size':12,fill:'var(--mute)'});\n    lB.textContent = 'H^t(∂Ω)'; svg.appendChild(lB);\n    // tick at s = 1/2 reference on top axis\n    function xOfS(v){ return lo + (hi-lo)*Math.min(3,Math.max(0,v))/3; }\n    const xS_ = xOfS(s), xT = xOfS(t);\n\n    svg.appendChild(SVG('circle',{cx:xS_,cy:yBulk,r:7,fill:'var(--yellow)'}));\n    const tu = SVG('text',{x:xS_, y:yBulk-12,'text-anchor':'middle','font-size':12,fill:'var(--yellow)'});\n    tu.textContent = `s = ${s.toFixed(2)}`; svg.appendChild(tu);\n\n    if(ok){\n      svg.appendChild(SVG('circle',{cx:xT,cy:yBnd,r:7,fill:'var(--cyan)'}));\n      const tb = SVG('text',{x:xT, y:yBnd+24,'text-anchor':'middle','font-size':12,fill:'var(--cyan)'});\n      tb.textContent = `t = s − 1/2 = ${t.toFixed(2)}`; svg.appendChild(tb);\n      // arrow from bulk dot down to boundary dot\n      drawArrow(svg, [xS_, yBulk+6], [xT, yBnd-6],\n        {color:'var(--mute)', curve:0, label:'Tr', labelSide:1, markerId:'arr-trace'});\n    } else {\n      // boundary trace not defined for s ≤ 1/2 at level of L^p\n      const tx = SVG('text',{x:(lo+hi)/2,y:yBnd-12,'text-anchor':'middle','font-size':12,fill:'var(--pink)'});\n      tx.textContent = 'no L^p trace when s ≤ 1/2'; svg.appendChild(tx);\n    }\n\n    out.textContent = ok\n      ? `Tr: H^s(Ω) → H^{s−1/2}(∂Ω) is bounded and surjective.\\nFor s = ${s.toFixed(2)}, boundary lives in H^{${t.toFixed(2)}}(∂Ω).`\n      : `s ≤ 1/2 is below the trace threshold: H^s functions need not have any boundary values. C_c^∞(Ω) is dense in H^s(Ω) for s ≤ 1/2.`;\n  }\n  sS.addEventListener('input', render);\n  render();"
           }
         },
         {
           "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "<div class=\"ok\"><strong>Trace theorem.</strong> Let $\\Omega\\subset\\mathbb R^n$ be bounded with a smooth boundary and $1\\le p\\lt\\infty$. There is a constant $C$ with\n<p style=\"text-align:center\">$\\displaystyle \\int_{\\partial\\Omega}|u|^p\\,dS\\le C\\,\\|u\\|_{W^{1,p}}^p$</p>\nfor all functions $u$ that are smooth on $\\overline\\Omega$. So the restriction to the boundary extends to a continuous linear map $\\operatorname{Tr}\\colon W^{1,p}(\\Omega)\\to L^p(\\partial\\Omega)$, the <strong>trace</strong>.</div>\n<p><strong>Proof for the square $(0,1)^2$ and its lower side, $p=2$.</strong> We take a function $\\chi(y)$ on $[0,1]$ that is $1$ at $0$ and $0$ at $1$, for example $1-y$. For $v=\\chi u$ we get for each $x$</p>\n<p style=\"text-align:center\">$\\displaystyle u(x,0)^2=-\\int_0^12v\\,\\partial_yv\\,dy\\le\\int_0^1\\bigl(v^2+(\\partial_yv)^2\\bigr)\\,dy.$</p>\n<p>Now $v^2\\le u^2$, and $(\\partial_yv)^2=(\\chi\\,\\partial_yu-u)^2\\le2(\\partial_yu)^2+2u^2$. We integrate over $x$ and get the inequality with $C=3$. The extension exists because the functions that are smooth up to the boundary are dense in $W^{1,2}(\\Omega)$ if the boundary is smooth, or if $\\Omega$ is a square. For a curved boundary we use coordinates in which the boundary is flat. $\\square$</p>\n<p>Which functions on the boundary are traces? For $p=2$ they are exactly the functions in $H^{1/2}(\\partial\\Omega)$. So a trace has half a derivative less than $u$. For example, a function on the boundary of a disk with a jump is no trace of a function in $H^1$.</p>\n<div class=\"ok\"><strong>Definition and theorem.</strong> $W^{1,p}_0(\\Omega)$ is the closure of the test functions $\\mathcal D(\\Omega)$ in $W^{1,p}(\\Omega)$. If $\\Omega$ is bounded with a smooth boundary and $p\\lt\\infty$, it contains exactly the functions with the trace $0$. For $p=2$ we write $H^1_0(\\Omega)$.</div>\n<p>So $u\\in H^1_0(\\Omega)$ is the exact form of the condition $u=0$ on $\\partial\\Omega$.</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "\n\n"
         },
         {
           "type": "quiz",
@@ -295,19 +229,23 @@
         },
         {
           "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./sobolev-spaces-distributions.html#variational\">Sobolev spaces &amp; distributions</a> · Variational Poisson problem &amp; Lax–Milgram</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n"
+          "html": ""
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-trace"
         },
         {
           "type": "raw",
-          "html": "</section>\n"
+          "html": "\n\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n</section>\n"
         }
       ]
     },
@@ -316,34 +254,23 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"fundamental\">\n<h2>6. The potential of a point</h2>\n<p>How does a single point charge act? We want to solve $\\Delta E=\\delta_0$. Here $\\Delta=\\partial_1^2+\\dots+\\partial_n^2$ is the <strong>Laplace operator</strong>. We first spread the charge $1$ evenly over the ball of radius $\\varepsilon$ and look for a solution $u$ that depends only on the distance $r$ from $0$.</p>\n<p>By the theorem of Gauss the integral of $\\Delta u$ over a ball is the slope $u'(r)$ times the area of its boundary. This area is $\\omega r^{n-1}$, where $\\omega$ is the area of the unit sphere ($2$, $2\\pi$ and $4\\pi$ in the dimensions $1$, $2$ and $3$). So</p>\n<p style=\"text-align:center\">$\\displaystyle u'(r)=\\frac{\\text{charge inside the sphere of radius }r}{\\omega\\,r^{n-1}}.$</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "<section id=\"fundamental\">\n<h2>6. Fundamental solutions: $\\Delta E = \\delta$</h2>\n\n<p>A <strong>fundamental solution</strong> for a constant-coefficient differential operator $L$ on $\\mathbb{R}^n$ is a distribution $E\\in\\mathcal{D}'(\\mathbb{R}^n)$ satisfying</p>\n$$L E \\;=\\; \\delta_0 \\quad \\text{in } \\mathcal{D}'(\\mathbb{R}^n).$$\n<p>Once you have one, you can solve $L u = f$ for nice $f$ by convolution: $u = E * f$ formally satisfies $L(E*f) = (LE)*f = \\delta * f = f$. Distribution theory is the framework where this calculation is rigorous.</p>\n\n<h3>The Newtonian / Coulomb potential</h3>\n\n<p>For the Laplacian $\\Delta = \\sum\\partial_i^2$ on $\\mathbb{R}^n$ with $n\\ge 3$, the fundamental solution is</p>\n$$E_n(x) \\;=\\; -\\,\\frac{1}{(n-2)\\,\\omega_{n-1}}\\;\\frac{1}{|x|^{n-2}},$$\n<p>where $\\omega_{n-1}$ is the surface area of the unit sphere in $\\mathbb{R}^n$ ($\\omega_2 = 4\\pi$). For $n=3$ this is the famous</p>\n$$E_3(x) \\;=\\; -\\,\\frac{1}{4\\pi\\,|x|}, \\qquad \\Delta E_3 = \\delta_0,$$\n<p>with the sign convention $\\Delta = \\partial_1^2+\\partial_2^2+\\partial_3^2$. (For $n=2$ the answer is $\\tfrac{1}{2\\pi}\\log|x|$, which lives outside $L^1_{\\mathrm{loc}}$ at infinity but is locally integrable; for $n=1$ it is $\\tfrac12 |x|$.)</p>\n\n<p>The verification has two ingredients: away from the origin, $\\Delta(|x|^{2-n}) = 0$ by direct computation, so $E_3$ is harmonic on $\\mathbb{R}^3\\setminus\\{0\\}$. The delta concentration at the origin is detected by integration against a test function $\\phi$:</p>\n$$\\langle \\Delta E_3, \\phi\\rangle = \\langle E_3, \\Delta\\phi\\rangle = \\int_{\\mathbb{R}^3} -\\frac{\\Delta\\phi(x)}{4\\pi|x|}\\,dx \\;=\\; \\phi(0) \\;=\\; \\langle\\delta_0,\\phi\\rangle,$$\n<p>where the punchline integral evaluation uses Green's identity on $\\mathbb{R}^3\\setminus B_\\varepsilon$ and lets $\\varepsilon\\to 0$. The boundary term on $\\partial B_\\varepsilon$ contributes $\\phi(0)$ as the surface area $4\\pi\\varepsilon^2$ exactly cancels the $1/(4\\pi\\varepsilon^2)$ from differentiating $1/|x|$ in the radial direction.</p>\n\n<div class=\"note\">\n<p><strong>How to remember the dimension.</strong> The constant in $E_n$ is set so that the radial flux of $\\nabla E_n$ across any small sphere around $0$ equals $1$ — Gauss's flux law for a unit point source. In $n=3$ the gradient has size $\\tfrac{1}{4\\pi r^2}$, the sphere has area $4\\pi r^2$, and the product is $1$.</p>\n</div>\n\n"
         },
         {
           "type": "widget",
-          "slug": "sobolev-planes",
+          "slug": "sobolev-newtonian-potential",
           "params": {
-            "widgetId": "w-so-charge",
-            "title": "From a ball to a point",
-            "hint": "choose the dimension, $\\varepsilon$ and $r$; the potential is multiplied by $\\omega$",
-            "figure": "charge",
-            "controls": "<div class=\"row\" id=\"ch-n\" role=\"group\" aria-label=\"The dimension\"><span class=\"small\">dimension $n$</span><button type=\"button\" data-v=\"1\">1</button><button type=\"button\" data-v=\"2\">2</button><button type=\"button\" data-v=\"3\">3</button></div><div class=\"row\"><label for=\"ch-e\">$\\varepsilon$</label><input id=\"ch-e\" type=\"range\" min=\"1\" max=\"8\" step=\"1\" value=\"4\" aria-label=\"The radius of the ball, in quarters\"><span id=\"ch-e-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"ch-r\">$r$</label><input id=\"ch-r\" type=\"range\" min=\"1\" max=\"8\" step=\"1\" value=\"2\" aria-label=\"The radius of the sphere, in quarters\"><span id=\"ch-r-v\" class=\"small\"></span></div>"
+            "widgetId": "w-fund",
+            "title": "Newtonian potential $E_3 = -1/(4\\pi r)$",
+            "hint": "drag the slider to change radius; flux across sphere stays 1",
+            "bodyMarkup": "  <svg id=\"fund-svg\" viewBox=\"0 0 580 280\" width=\"580\" height=\"280\"><title>Newtonian potential and flux</title></svg>\n  <div class=\"row\">\n    <label for=\"fund-r\">radius $r$</label>\n    <input type=\"range\" id=\"fund-r\" min=\"0.1\" max=\"2.5\" step=\"0.01\" value=\"1\">\n    <span class=\"readout\" id=\"fund-r-out\" style=\"min-width:80px;flex:0 0 auto\">r = 1.00</span>\n  </div>\n  <div class=\"readout\" id=\"fund-out\"></div>",
+            "sectionComment": "============================ §6 Newtonian potential widget ============================",
+            "bodyScript": "  const svg=$('#fund-svg'), rS=$('#fund-r'), rO=$('#fund-r-out'), out=$('#fund-out');\n  const W=580, H=280, padL=46, padR=20, padT=20, padB=30;\n  const xmin=0, xmax=3, ymin=-2.5, ymax=0.5;\n  const sx = x => padL + (x-xmin)/(xmax-xmin)*(W-padL-padR);\n  const sy = y => padT + (ymax-y)/(ymax-ymin)*(H-padT-padB);\n\n  function render(){\n    svg.innerHTML='';\n    const r = parseFloat(rS.value);\n    rO.textContent = `r = ${r.toFixed(2)}`;\n\n    // axes\n    svg.appendChild(SVG('line',{x1:padL,y1:sy(0),x2:W-padR,y2:sy(0),stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:sx(0),y1:padT,x2:sx(0),y2:H-padB,stroke:'var(--line)'}));\n    for(const xv of [1,2,3]){\n      svg.appendChild(SVG('line',{x1:sx(xv),y1:sy(0)-3,x2:sx(xv),y2:sy(0)+3,stroke:'var(--mute)'}));\n      const t = SVG('text',{x:sx(xv),y:sy(0)+16,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n      t.textContent=String(xv); svg.appendChild(t);\n    }\n\n    // E_3(r) = -1/(4πr); plot vs radial r\n    const M=400;\n    let pts=[];\n    for(let i=2;i<=M;i++){\n      const x = i*xmax/M;\n      const y = -1/(4*Math.PI*x);\n      pts.push([sx(x), sy(Math.max(ymin+0.05, y))]);\n    }\n    const d = pts.map((p2,i)=>`${i===0?'M':'L'}${p2[0]} ${p2[1]}`).join(' ');\n    svg.appendChild(SVG('path',{d, fill:'none', stroke:'var(--yellow)','stroke-width':2.2}));\n\n    // dot at chosen r\n    const yR = -1/(4*Math.PI*r);\n    svg.appendChild(SVG('circle',{cx:sx(r),cy:sy(yR),r:5,fill:'var(--cyan)'}));\n    svg.appendChild(SVG('line',{x1:sx(r),y1:sy(0),x2:sx(r),y2:sy(yR),\n      stroke:'var(--cyan)','stroke-width':1.4,'stroke-dasharray':'3 3'}));\n\n    // legend\n    const lg = SVG('text',{x:W-padR-200,y:padT+14,'font-size':12,fill:'var(--yellow)'});\n    lg.textContent = `E₃(r) = −1/(4πr)`; svg.appendChild(lg);\n\n    // flux: ∫_{|x|=r} ∂_n E dS = (4πr²)·(1/(4πr²)) = 1, independent of r\n    out.textContent =\n      `E₃(r) = ${yR.toFixed(4)}\\n` +\n      `∇E₃ has magnitude 1/(4πr²) = ${(1/(4*Math.PI*r*r)).toFixed(4)} on |x|=r\\n` +\n      `flux across sphere of radius r:  ∫_{S_r} ∇E·n dS = (4πr²)·1/(4πr²) = 1   (independent of r)\\n` +\n      `→ Δ E₃ has unit mass concentrated at the origin: Δ E₃ = δ₀.`;\n  }\n  rS.addEventListener('input', render);\n  render();"
           }
         },
         {
           "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "<div class=\"ok\"><strong>Theorem.</strong> The following functions satisfy $\\Delta E=\\delta_0$ on $\\mathbb R^n$:\n<p style=\"text-align:center\">$\\displaystyle E(x)=\\tfrac12|x|\\ \\ (n=1),\\qquad E(x)=\\frac1{2\\pi}\\log|x|\\ \\ (n=2),\\qquad E(x)=-\\frac1{(n-2)\\,\\omega\\,|x|^{n-2}}\\ \\ (n\\ge3).$</p>\nFor $n=3$ this is $E(x)=-\\dfrac1{4\\pi|x|}$.</div>\n<p><strong>Proof for $n=3$.</strong> For $x\\ne0$ we have $\\Delta E=0$. Let $\\varphi$ be a test function. We integrate $E\\,\\Delta\\varphi$ over $|x|\\gt\\varepsilon$ and use Green's formula. The integral over the outer region of $\\varphi\\,\\Delta E$ is $0$, and two integrals over the sphere $|x|=\\varepsilon$ remain:</p>\n<p style=\"text-align:center\">$\\displaystyle \\int_{|x|\\gt\\varepsilon}E\\,\\Delta\\varphi\\,dx=\\int_{|x|=\\varepsilon}\\Bigl(\\varphi\\,\\partial_rE-E\\,\\partial_r\\varphi\\Bigr)dS.$</p>\n<p>In the first part $\\partial_rE=\\frac1{4\\pi\\varepsilon^2}$, and the sphere has the area $4\\pi\\varepsilon^2$. So this part is the mean value of $\\varphi$ on the sphere, and it goes to $\\varphi(0)$. In the second part $|E|=\\frac1{4\\pi\\varepsilon}$, so it is at most $\\varepsilon\\max|\\nabla\\varphi|$ and goes to $0$. Therefore $\\langle\\Delta E,\\varphi\\rangle=\\langle E,\\Delta\\varphi\\rangle=\\varphi(0)$. $\\square$</p>\n<p>A function $E$ with $\\Delta E=\\delta_0$ is called a <strong>fundamental solution</strong>. It solves the equation for every other charge too. If $f$ is a test function, we put</p>\n<p style=\"text-align:center\">$\\displaystyle u(x)=(E*f)(x)=\\int_{\\mathbb R^n}E(x-y)\\,f(y)\\,dy.$</p>\n<p>This adds the potentials of all the small charges $f(y)\\,dy$, and $\\Delta u=f$. The fundamental solution is not unique: we can add every function $h$ with $\\Delta h=0$.</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "\n\n"
         },
         {
           "type": "quiz",
@@ -352,11 +279,19 @@
         },
         {
           "type": "raw",
-          "html": "\n"
+          "html": ""
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-fund"
         },
         {
           "type": "raw",
-          "html": "</section>\n"
+          "html": "\n\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n</section>\n"
         }
       ]
     },
@@ -365,34 +300,23 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"variational\">\n<h2>7. A solution by the smallest energy</h2>\n<p>We come to a boundary value problem: $-\\Delta u=f$ in $\\Omega$ and $u=0$ on $\\partial\\Omega$. For $n=1$ this is a string under the load $f$. The string takes the shape with the smallest energy</p>\n<p style=\"text-align:center\">$\\displaystyle J(v)=\\frac12\\int_\\Omega|\\nabla v|^2\\,dx-\\int_\\Omega fv\\,dx.$</p>\n<p>The first part is the cost of the deformation, the second part is the work of the load. In the figure the string is a broken line. A load of size $4$ that hangs at the middle has the work $4\\,v(\\frac12)$.</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "<section id=\"variational\">\n<h2>7. Variational $-\\Delta u = f$ via Lax–Milgram</h2>\n\n<p>The Sobolev/distributional machinery turns the Dirichlet problem</p>\n$$\\begin{cases} -\\Delta u = f & \\text{in } \\Omega, \\\\ u = 0 & \\text{on } \\partial\\Omega \\end{cases}$$\n<p>on a bounded $\\Omega\\subset\\mathbb{R}^n$ with $f\\in L^2(\\Omega)$ into a Hilbert-space optimisation. Multiply by a test function $v\\in C_c^\\infty(\\Omega)$, integrate by parts, and use the boundary condition to drop the boundary term:</p>\n$$\\int_\\Omega \\nabla u \\cdot \\nabla v\\,dx \\;=\\; \\int_\\Omega f\\,v\\,dx \\quad \\forall v\\in C_c^\\infty(\\Omega).$$\n<p>Density of $C_c^\\infty$ in $H^1_0$ (the trace-zero space from §5) extends the test class to $v\\in H^1_0(\\Omega)$. The <strong>weak formulation</strong> is: find $u\\in H^1_0(\\Omega)$ such that</p>\n$$a(u,v) \\;=\\; L(v) \\quad \\forall v\\in H^1_0(\\Omega), \\qquad a(u,v)=\\int\\nabla u\\cdot\\nabla v, \\;\\; L(v)=\\int f\\,v.$$\n\n<h3>Lax–Milgram applied</h3>\n\n<p>The bilinear form $a$ is continuous on $H^1_0\\times H^1_0$ and <strong>coercive</strong>:</p>\n$$a(u,u) = \\|\\nabla u\\|_{L^2}^2 \\;\\ge\\; \\tfrac{1}{1+C^2}\\,\\|u\\|_{H^1}^2,$$\n<p>where $C$ is the Poincaré constant ($\\|u\\|_{L^2}\\le C\\|\\nabla u\\|_{L^2}$ on $H^1_0$ for bounded $\\Omega$). $L$ is bounded by Cauchy–Schwarz: $|L(v)|\\le \\|f\\|_{L^2}\\|v\\|_{L^2}\\le \\|f\\|_{L^2}\\|v\\|_{H^1}$.</p>\n\n<p><strong>Lax–Milgram</strong> (a generalisation of the Riesz representation theorem to non-symmetric coercive $a$) then gives a unique $u\\in H^1_0$ with $a(u,\\cdot)=L$. When $a$ is symmetric (as here), this $u$ is the unique minimiser of</p>\n$$J(v) \\;=\\; \\tfrac12\\,a(v,v) - L(v) \\;=\\; \\tfrac12\\int|\\nabla v|^2 - \\int f\\,v,$$\n<p>recovering the classical Dirichlet principle \"the equilibrium minimises energy\". Higher regularity (Schauder, $L^p$, or $H^s$ estimates) then upgrades the abstract weak solution back to a classical one when $f$ and $\\partial\\Omega$ are sufficiently smooth — but the existence step alone needed only Hilbert duality on $H^1_0$.</p>\n\n<div class=\"ok\"><p><strong>The chain in summary.</strong> $-\\Delta u = f$ in distributions  ⟺  $a(u,v)=L(v)$ for all $v\\in H^1_0$  ⟸  Lax–Milgram on the coercive form  ⟸  Riesz representation on $H^1_0$. Each arrow uses a different ingredient from §§1–5: distributional formulation, the trace theorem to define $H^1_0$, the Sobolev/Poincaré bound to make $a$ coercive, Hilbert structure to invoke Riesz.</p></div>\n\n"
         },
         {
           "type": "widget",
-          "slug": "sobolev-planes",
+          "slug": "sobolev-variational",
           "params": {
-            "widgetId": "w-so-energy",
-            "title": "Let the string find its shape",
-            "hint": "move the three points",
-            "figure": "energy",
-            "controls": "<div class=\"row\" id=\"en-k\" role=\"group\" aria-label=\"The load\"><button type=\"button\" data-v=\"even\">even load</button><button type=\"button\" data-v=\"point\">load at the middle</button></div>"
+            "widgetId": "w-var",
+            "title": "Energy minimisation $J(v) = \\tfrac12\\|\\nabla v\\|^2 - \\int fv$",
+            "hint": "approximate $u$ by $u_a(x) = a\\sin(\\pi x/L)$; find the optimal $a$",
+            "bodyMarkup": "  <svg id=\"var-svg\" viewBox=\"0 0 580 320\" width=\"580\" height=\"320\"><title>Variational principle for the 1D Poisson problem</title></svg>\n  <div class=\"row\">\n    <label for=\"var-a\">amplitude $a$</label>\n    <input type=\"range\" id=\"var-a\" min=\"-0.5\" max=\"1.5\" step=\"0.01\" value=\"0\">\n    <span class=\"readout\" id=\"var-a-out\" style=\"min-width:80px;flex:0 0 auto\">a = 0.00</span>\n  </div>\n  <div class=\"row\">\n    <label for=\"var-f\">source $f$</label>\n    <select id=\"var-f\">\n      <option value=\"const\" selected>$f = 1$</option>\n      <option value=\"sin\">$f = \\sin(\\pi x/L)$</option>\n      <option value=\"bump\">$f = 4(x/L)(1-x/L)$</option>\n    </select>\n  </div>\n  <div class=\"readout\" id=\"var-out\"></div>",
+            "sectionComment": "============================ §7 variational widget ============================",
+            "bodyScript": "  const svg=$('#var-svg'), aS=$('#var-a'), aO=$('#var-a-out'),\n        fSel=$('#var-f'), out=$('#var-out');\n  const L=1; // domain (0, L)\n  const W=580, H=320, padL=46, padR=20, padT=20, padB=30;\n  const xmin=0, xmax=L, ymin=-0.5, ymax=1.6;\n  const sx = x => padL + (x-xmin)/(xmax-xmin)*(W-padL-padR);\n  const sy = y => padT + (ymax-y)/(ymax-ymin)*(H-padT-padB);\n\n  function fOf(x, kind){\n    if(kind==='const') return 1;\n    if(kind==='sin')   return Math.sin(Math.PI*x/L);\n    if(kind==='bump')  return 4*(x/L)*(1-x/L);\n    return 0;\n  }\n  function uExact(x, kind){\n    // -u'' = f, u(0)=u(L)=0. Closed forms:\n    if(kind==='const') return 0.5*x*(L-x);                       // u = x(L-x)/2\n    if(kind==='sin')   return (L*L/(Math.PI*Math.PI))*Math.sin(Math.PI*x/L);\n    if(kind==='bump'){\n      // -u'' = f = 4(x/L)(1-x/L) = 4x/L − 4x²/L²\n      // ⇒ u'' = -4x/L + 4x²/L²\n      // u = -(2/(3L)) x³ + (1/(3L²)) x⁴ + Cx + D, with u(0)=u(L)=0\n      // at x=0: D=0; at x=L: -(2L²/3) + (L²/3) + CL = 0 → C = L/3\n      return -(2/(3*L))*x*x*x + (1/(3*L*L))*x*x*x*x + (L/3)*x;\n    }\n  }\n\n  function render(){\n    svg.innerHTML='';\n    const a = parseFloat(aS.value);\n    aO.textContent = `a = ${a.toFixed(2)}`;\n    const kind = fSel.value;\n\n    // axes\n    svg.appendChild(SVG('line',{x1:padL,y1:sy(0),x2:W-padR,y2:sy(0),stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:sx(0),y1:padT,x2:sx(0),y2:H-padB,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:sx(L),y1:padT,x2:sx(L),y2:H-padB,stroke:'var(--line)','stroke-dasharray':'2 4'}));\n\n    // exact solution u (yellow)\n    const M=400;\n    let upts=[], appx=[], fpts=[];\n    for(let i=0;i<=M;i++){\n      const x = xmin + i*(xmax-xmin)/M;\n      upts.push([sx(x), sy(uExact(x,kind))]);\n      appx.push([sx(x), sy(a*Math.sin(Math.PI*x/L))]);\n      fpts.push([sx(x), sy(0.4*fOf(x,kind))]); // scaled f for visibility\n    }\n    const ud = upts.map((p,i)=>`${i===0?'M':'L'}${p[0]} ${p[1]}`).join(' ');\n    svg.appendChild(SVG('path',{d:ud, fill:'none', stroke:'var(--yellow)','stroke-width':2.4}));\n    const ad = appx.map((p,i)=>`${i===0?'M':'L'}${p[0]} ${p[1]}`).join(' ');\n    svg.appendChild(SVG('path',{d:ad, fill:'none', stroke:'var(--cyan)','stroke-width':2.4,'stroke-dasharray':'5 4'}));\n    const fd = fpts.map((p,i)=>`${i===0?'M':'L'}${p[0]} ${p[1]}`).join(' ');\n    svg.appendChild(SVG('path',{d:fd, fill:'none', stroke:'var(--mute)','stroke-width':1.4}));\n\n    // legend\n    const lg1 = SVG('text',{x:W-padR-200,y:padT+14,'font-size':12,fill:'var(--yellow)'});\n    lg1.textContent='exact u'; svg.appendChild(lg1);\n    const lg2 = SVG('text',{x:W-padR-200,y:padT+30,'font-size':12,fill:'var(--cyan)'});\n    lg2.textContent='trial a sin(πx/L)'; svg.appendChild(lg2);\n    const lg3 = SVG('text',{x:W-padR-200,y:padT+46,'font-size':12,fill:'var(--mute)'});\n    lg3.textContent='source f (scaled)'; svg.appendChild(lg3);\n\n    // J(u_a) = (1/2) ∫ (a π/L cos)² − ∫ f · a sin\n    // ∫_0^L (π/L)² cos²(πx/L) dx = (π/L)² · L/2 = π²/(2L)\n    // → ½ a² π²/(2L) = a² π²/(4L)\n    const term1 = a*a * Math.PI*Math.PI / (4*L);\n    const G=2000, dx=L/G;\n    let lin=0;\n    for(let i=0;i<G;i++){\n      const x = (i+0.5)*dx;\n      lin += fOf(x,kind)*a*Math.sin(Math.PI*x/L)*dx;\n    }\n    const J = term1 - lin;\n\n    // optimum a* = ⟨f, sin(πx/L)⟩ / (π²/(2L))\n    let inner=0;\n    for(let i=0;i<G;i++){\n      const x = (i+0.5)*dx;\n      inner += fOf(x,kind)*Math.sin(Math.PI*x/L)*dx;\n    }\n    const aStar = inner / (Math.PI*Math.PI/(2*L));\n\n    out.textContent =\n      `J(u_a) = ½ a² π²/(2L) − ⟨f, a sin(πx/L)⟩ = ${J.toFixed(5)}\\n` +\n      `optimum (Lax–Milgram on the 1-D trial space):  a* = ${aStar.toFixed(4)}\\n` +\n      `⟨f, sin(πx/L)⟩ = ${inner.toFixed(4)},   π²/(2L) = ${(Math.PI*Math.PI/(2*L)).toFixed(4)}\\n` +\n      `slide a toward a* and J shrinks to its minimum.`;\n  }\n  aS.addEventListener('input', render);\n  fSel.addEventListener('change', render);\n  render();"
           }
         },
         {
           "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "<p>To find the equation for the smallest energy, we multiply $-\\Delta u=f$ by a test function $v$ and integrate by parts:</p>\n<p style=\"text-align:center\">$\\displaystyle \\int_\\Omega\\nabla u\\cdot\\nabla v\\,dx=\\int_\\Omega fv\\,dx.$</p>\n<div class=\"ok\"><strong>Definition.</strong> A <strong>weak solution</strong> is a function $u\\in H^1_0(\\Omega)$ that satisfies this equation for all $v\\in H^1_0(\\Omega)$.</div>\n<div class=\"ok\"><strong>Theorem.</strong> Let $\\Omega$ be bounded and $f\\in L^2(\\Omega)$. There is exactly one weak solution $u$. It is also the only function in $H^1_0(\\Omega)$ with the smallest energy.</div>\n<p><strong>Proof.</strong> We need the inequality of Poincaré: there is a constant $C$ with $\\|v\\|_{L^2}\\le C\\|\\nabla v\\|_{L^2}$ for all $v\\in H^1_0(\\Omega)$. To see it, let $\\Omega$ lie between $x_1=0$ and $x_1=L$. For a test function $v$ we have $v(x)=\\int_0^{x_1}\\partial_1v\\,dt$, so $|v(x)|^2\\le L\\int_0^L|\\partial_1v|^2\\,dt$. We integrate over $\\Omega$ and get $C=L$. The general case follows by a limit.</p>\n<p>So $(u,v)=\\int\\nabla u\\cdot\\nabla v\\,dx$ is a scalar product on $H^1_0(\\Omega)$, and its norm is equivalent to the old one. The map $v\\mapsto\\int fv\\,dx$ is linear, and it is continuous, because $|\\int fv|\\le\\|f\\|_{L^2}\\,C\\,\\|\\nabla v\\|_{L^2}$. By the <a href=\"./functional-analysis.html#riesz\">representation theorem of Riesz</a> there is exactly one $u$ with $(u,v)=\\int fv\\,dx$ for all $v$. This is the weak solution. For $w\\in H^1_0(\\Omega)$ we get</p>\n<p style=\"text-align:center\">$\\displaystyle J(u+w)=J(u)+\\underbrace{(u,w)-\\int fw\\,dx}_{=\\,0}+\\frac12\\int|\\nabla w|^2\\,dx\\ \\ge\\ J(u),$</p>\n<p>with equality only for $w=0$. $\\square$</p>\n<p>For an equation like $-\\Delta u+b\\cdot\\nabla u=f$ the left side is not symmetric in $u$ and $v$. So it is no scalar product, and we cannot use the theorem of Riesz directly. Then the <strong>theorem of Lax and Milgram</strong> replaces the theorem of Riesz. Let $V$ be a Hilbert space, let $a(u,v)$ be linear in both variables with $|a(u,v)|\\le M\\|u\\|\\|v\\|$, and suppose that $a(u,u)\\ge c\\|u\\|^2$ with $c\\gt0$. Then for each continuous linear map $\\ell\\colon V\\to\\mathbb R$ there is exactly one $u$ with $a(u,v)=\\ell(v)$ for all $v$.</p>\n<p>The weak solution has only one derivative at first. But the equation gives it more. For $f\\in L^2(\\Omega)$ and a smooth boundary, $u$ lies in $H^2(\\Omega)$. If $f$ is smooth on $\\overline\\Omega$, then $u$ is smooth too. The page on <a href=\"./partial-differential-equations.html#regularity\">partial differential equations</a> continues here.</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./functional-analysis.html#riesz\">Riesz representation theorem</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "quiz",
@@ -400,37 +324,16 @@
           "html": "<div class=\"quiz\" data-concept=\"variational-poisson\"></div>"
         },
         {
-          "type": "raw",
-          "html": "\n"
+          "type": "widget-script",
+          "ref": "w-var"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./functional-analysis.html#riesz\">Riesz representation theorem</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n\n"
         },
         {
           "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "</section>\n"
-        }
-      ]
-    },
-    {
-      "id": "coda",
-      "blocks": [
-        {
-          "type": "raw",
-          "html": "<section id=\"coda\">\n<h2>8. Where to go next</h2>\n<ul>\n<li><a href=\"./partial-differential-equations.html\">Partial differential equations</a> are the main use of these spaces.</li>\n<li><a href=\"./variational-methods.html\">Variational methods</a> look for the smallest value of other energies. There the compact inclusions of section 4 give the limit of a sequence.</li>\n<li><a href=\"./microlocal-analysis.html\">Microlocal analysis</a> asks at which points and in which directions a distribution is not smooth.</li>\n<li><a href=\"./functional-analysis.html\">Functional analysis</a> contains the general theorems on Hilbert and Banach spaces.</li>\n</ul>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "</section>\n"
+          "html": "\n</section>\n"
         }
       ]
     }
