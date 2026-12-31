@@ -4,7 +4,8 @@
 // Each `draw(fig)` keeps its own state and draws the whole picture after each
 // change; js/figures/plane-scene.mjs record() says what `fig` offers.
 
-import { num } from './plane-scene.mjs';
+import { circle, num } from './plane-scene.mjs';
+import { nameDots } from './plane-chart.mjs';
 
 /** @typedef {[number, number]} Pt */
 
@@ -65,12 +66,14 @@ export const FIGURES = {
       function draw() {
         mv.textContent = num(M()); av.textContent = num(A()); fig.clear(); G.path(corners(-5, -5, 10, 10), { close: 1, stroke: paint('line'), fill: 'var(--inset)' }); V.path(corners(-2, -2, 4, 4), { close: 1, stroke: paint('line'), fill: 'var(--inset)' }); V.path(corners(-2, -2, 4, 2 + H), { close: 1, stroke: 'none', fill: wash('green', 10) });
         V.path([[-2, H], [2, H]], { stroke: paint('green'), 'stroke-width': 2 });
+        /** @type {Pt[][]} */ const ground = [];
         for (const [s, b, c] of /** @type {[number, number, string][]} */ ([[M0, A0, 'blue'], [M(), A(), 'yellow']])) {
           const g = chord(1, -s, b + 4.4 * s, 5), w = chord(1, b, s + b * H, 2); // the eye is at (0, −4.4)
+          if (g) ground.push(g);
           if (g) G.path(g.map((z) => /** @type {Pt} */ (z)), { stroke: paint(c), 'stroke-width': 2.5 });
           if (w) { const [p, q] = w[0][1] < w[1][1] ? w : [w[1], w[0]], cut = (/** @type {Pt} */ z) => (z[1] <= H ? z : /** @type {Pt} */ ([s, H])); if (p[1] < H) V.path([p, cut(q)], { stroke: paint(c), 'stroke-width': 2.5 }); }
         }
-        G.dot([0, -4.4], 5, paint('ink')); G.text([0, -4.4], 'you', HALO, 26, 5); V.text([-2, H], 'horizon', { ...START, ...mid('green') }, 6, -7);
+        G.dot([0, -4.4], 5, paint('ink')); nameDots(G, 5, 5, [[[0, -4.4], 6]], [[[0, -4.4], 'you', HALO]], ground); V.text([-2, H], 'horizon', { ...START, ...mid('green') }, 6, -7);
         if (!same()) { if (par()) { V.dot([M0, H], 7, paint('pink')); } else if (!side()) { const [u, v] = meet(); if (v < 0 && Math.abs(u) <= 1.85 && v + H >= -1.85) V.dot([u, v + H], 7, paint('pink')); } }
         fig.write(295, 260, 'left: from above, right: what you see'); fig.write(295, 284, same() ? 'the two lines are equal' : par() ? 'parallel: they meet on the horizon' : side() ? 'parallel only in the picture' : meet()[1] < 0 ? 'they meet in front of you' : 'they meet behind you', { ...THICK, ...mid('pink') });
       }
@@ -228,7 +231,7 @@ export const FIGURES = {
       const P = fig.plane(145, 145, 47, 2.75); let p = /** @type {Pt} */ ([1.5, 1.5]); const Q = /** @type {Pt} */ ([1.5, 0.5]), change = () => { goals.update(); draw(); }, dot = () => p[0] * Q[0] + p[1] * Q[1], self = () => p[0] ** 2 + p[1] ** 2;
       function draw() {
         fig.clear(); P.ring([0, 0], 1, { stroke: paint('mute'), 'stroke-width': 2 }); const g = chord(...Q, 1, 2.7), h = chord(...p, 1, 2.7); if (g) P.path(g, { stroke: paint('green'), 'stroke-width': 2.5 }); if (h) P.path(h, { stroke: paint('yellow'), 'stroke-width': 2.5 }); P.dot(Q, 7, paint('green')); const same = near(p[0], Q[0]) && near(p[1], Q[1]);
-        P.drag('P', 'the point P', p, { step: 0.5, r: 9, ok: (/** @type {Pt} */ z) => Math.abs(z[0]) <= 2.5 && Math.abs(z[1]) <= 2.5 }, (/** @type {Pt} */ z) => { p = z; change(); }); if (!same) P.text(Q, 'Q', { ...HALO, ...mid('green') }, p[0] === 2 && p[1] === 0.5 ? -15 : 15, p[0] === 2 && p[1] === 0.5 ? 18 : 18); P.text(p, 'P', { ...HALO, ...mid('yellow') }, p[0] === 1.5 && p[1] === 0 ? 0 : -15, p[0] === 1.5 && p[1] === 0 ? 24 : -9);
+        P.drag('P', 'the point P', p, { step: 0.5, r: 9, ok: (/** @type {Pt} */ z) => Math.abs(z[0]) <= 2.5 && Math.abs(z[1]) <= 2.5 }, (/** @type {Pt} */ z) => { p = z; change(); }); nameDots(P, 2.75, 2.75, [[Q, 7], [p, 10]], [[p, 'P', { ...HALO, ...mid('yellow') }], ...(same ? [] : [/** @type {[Pt, string, any]} */ ([Q, 'Q', { ...HALO, ...mid('green') }])])], [circle([0, 0], 1), ...(g ? [g] : []), ...(h ? [h] : []), [[-2.75, 0], [2.75, 0]], [[0, -2.75], [0, 2.75]]]);
         const sum = (/** @type {Pt} */ [a, b]) => { const t = [a ? `${a === 1 ? '' : a === -1 ? '−' : num(a)}x` : '', b ? `${b === 1 ? '' : b === -1 ? '−' : num(b)}y` : ''].filter(Boolean).join(' + ').replace('+ −', '− '); return t ? `${t} = 1` : '0 = 1'; };
         const l = lines(fig, 312); l(46, `P = (${num(p[0])}, ${num(p[1])})`, bold('yellow')); l(70, `its line: ${self() ? sum(p) : 'at infinity'}`, bold('yellow')); l(110, 'Q = (1.5, 0.5)', bold('green')); l(134, `its line: ${sum(Q)}`, bold('green')); l(174, `P lies on Q’s line: ${near(dot(), 1) ? 'yes' : 'no'}`); l(198, `Q lies on P’s line: ${near(dot(), 1) ? 'yes' : 'no'}`); l(222, `P lies on its own line: ${near(self(), 1) ? 'yes' : 'no'}`);
       }
