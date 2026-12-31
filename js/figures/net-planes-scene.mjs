@@ -151,7 +151,7 @@ export const FIGURES = {
     height: 300,
     desc: 'The function that comes from folding the interval from 0 to 1 several times. Each fold is a layer with two units. The reader chooses the number of layers and a level, and sees at how many places the function has this value.',
     draw(fig) {
-      const D = { xs: /** @type {Pt} */ ([-0.16, 1.18]), ys: /** @type {Pt} */ ([-0.08, 1.1]), ...D3 }, C = chart(fig, 150, 137, D.w, D.h, D.xs, D.ys); let c = 0.5; const change = () => { goals.update(); draw(); }, s = slider(fig, 'fo-n', 1, (v) => `${v} ${v === 1 ? 'layer' : 'layers'}`, change), L = () => s.get(), at = () => hits(L(), c);
+      const D = { xs: /** @type {Pt} */ ([-0.16, 1.18]), ys: /** @type {Pt} */ ([-0.08, 1.1]), ...D3 }, C = chart(fig, 150, 137, D.w, D.h, D.xs, D.ys); let c = 0.5; const change = () => { goals.update(); draw(); }, s = slider(fig, 'fo-n', 1, (v) => `${v}`, change), L = () => s.get(), at = () => hits(L(), c);
       function draw() {
         s.show(); fig.clear(); C.frame([0, 0.5, 1], [0, 0.5, 1]); under(C, [0, 0.5, 1], -0.08); const n = 2 ** L(); C.line(Array.from({ length: n + 1 }, (_, i) => /** @type {Pt} */ ([i / n, i % 2])), pen('blue', 2.5)); C.line([[0, c], [1.08, c]], pen('yellow', 2)); at().forEach((x) => C.dot([x, c], 4, paint('yellow')));
         handle(C, D, 'c', 'the level', [1.08, c], { sy: 0.1, y: [0, 1], say: () => `level ${num(c)}` }, (z) => { c = +z[1].toFixed(1) + 0; change(); });
