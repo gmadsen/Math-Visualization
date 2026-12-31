@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { topicSlugs } from './lib/site-files.mjs';
 import { WIDE, box, div, fmt, layout, mul, narrowHeight, num, record, rich } from '../js/figures/plane-scene.mjs';
 import { EXTRA, FIGURES as MECHANICS, LAGRANGE, PAIRS as MASSES, action as brokenAction, energyOf, kicked, pairMotion, path as centralPath, pits, pitsField, round as roundTrip, spring as springState, step as eulerStep, walk as eulerWalk } from '../js/figures/mechanics-planes-scene.mjs';
+import { FIGURES as SPINOR, MASS as spinorMass, apply as spinorApply, commute as lettersCommute, energy as seaEnergy, flow as spinorFlow, level as spinLevel, vector as spinorVector } from '../js/figures/spinor-planes-scene.mjs';
 import { FIGURES as COMPLEX } from '../js/figures/complex-planes-scene.mjs';
 import { FIGURES as PDE, boxHeat, erfc, slopes, twoHumps } from '../js/figures/pde-planes-scene.mjs';
 import { FIGURES as MANIFOLD, MAPS, around, bumps, eight, flow, legs, onCircle, polar, rank, turns } from '../js/figures/manifold-planes-scene.mjs';
@@ -33,7 +34,7 @@ import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, squ
 import { FIGURES as LOGIC, PREMISES, SIZES, between, binders, eliminated, ponens, quantifiers, show, termModel, truth } from '../js/figures/logic-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'spinor-planes': SPINOR, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -81,6 +82,19 @@ const near = (x, y, e = 1e-6) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y
   assert.deepEqual(kicked(0, [0.2, 0.3], 2).at(-1).map((x) => +x.toFixed(9)), [0.8, 0.3]);
   // The formula for 1/r solves u'' + u = 1/v² + 2cu/v², and the body starts at the distance 1.
   for (const [k, v] of [['newton', 1.25], ['extra', 1], ['extra', 1.5]]) { const { P, c } = centralPath(k, v), u = (x) => 1 / P + (1 - 1 / P) * Math.cos(c * x), x = 0.8, d = 1e-3; near(u(0), 1); near((u(x + d) - 2 * u(x) + u(x - d)) / d ** 2 + u(x), (1 + (k === 'extra' ? 2 * EXTRA * u(x) : 0)) / v ** 2, 1e-5); }
+});
+
+test('Dirac equation: the numbers behind each figure', () => {
+const near = (x, y, e = 1e-6) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y}`);
+  // H has the square k² + m², and the two vectors belong to the frequencies 5 and −5.
+  for (const k of [0, 1.5, 4]) for (const u of [[1, 0], [0.5, -2]]) spinorApply(k, spinorApply(k, u)).forEach((v, i) => near(v, (k * k + spinorMass ** 2) * u[i])); for (const w of [5, -5]) { const u = spinorVector(w); near(Math.hypot(...u), 1); spinorApply(4, u).forEach((v, i) => near(v, w * u[i])); }
+  // The rule for two letters agrees with the real 4 × 4 matrices.
+  { const c = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]], O = [0, 0], E = [1, 0], P = { 1: [[E, O], [O, E]], X: [[O, E], [E, O]], Y: [[O, [0, -1]], [[0, 1], O]], Z: [[E, O], [O, [-1, 0]]] }, big = (s) => [0, 1, 2, 3].map((i) => [0, 1, 2, 3].map((j) => c(P[s[0]][i >> 1][j >> 1], P[s[1]][i & 1][j & 1]))), mul = (a, b) => a.map((r) => b[0].map((_, j) => r.reduce((t, v, l) => { const z = c(v, b[l][j]); return [t[0] + z[0], t[1] + z[1]]; }, O))), all = [...'1XYZ'].flatMap((a) => [...'1XYZ'].map((b) => a + b));
+    for (const a of all) { mul(big(a), big(a)).forEach((r, i) => r.forEach((v, j) => near(Math.hypot(v[0] - (i === j ? 1 : 0), v[1]), 0))); for (const b of all) { const s = lettersCommute(a, b) ? 1 : -1, y = mul(big(b), big(a)); mul(big(a), big(b)).forEach((r, i) => r.forEach((v, j) => near(Math.hypot(v[0] - s * y[i][j][0], v[1] - s * y[i][j][1]), 0))); } }
+    const F = ['XX', 'XY', 'XZ', 'Z1', 'Y1']; for (const a of F) for (const b of F) assert.equal(lettersCommute(a, b), a === b); let most = 0; const grow = (S, i) => { most = Math.max(most, S.length); for (let j = i; j < 16; j++) if (S.every((s) => !lettersCommute(s, all[j]))) grow([...S, all[j]], j + 1); }; grow([], 0); assert.equal(most, 5); }
+  // The current stays between −ρ and ρ, one wave alone has the speed k/ω, and the pair of levels for g = 2.
+  for (const w of [5, -5]) for (const b of [0, 0.75, 1.5]) for (let x = 0; x < 1.6; x += 0.1) { const [r, j] = spinorFlow(w, b, x); assert.ok(r > 0 && Math.abs(j) <= r + 1e-12); } { const [r, j] = spinorFlow(5, 1e6, 0.3); near(j / r, 0.8, 1e-5); }
+  near(seaEnergy(4), 5); for (const n of [0, 1, 4]) near(spinLevel(1.5, 2, 1, n + 1), spinLevel(1.5, 2, -1, n)); near(spinLevel(3, 2, 1, 0), 0);
 });
 
 test('partial differential equations: 1 − erf, the spread of a warm interval, characteristic slopes', () => {
