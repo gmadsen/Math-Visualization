@@ -747,6 +747,21 @@ const PAGES = [
     quiz: 'ol-regret',
   },
   {
+    // Analysis. The figure modules js/figures/transform-charts.mjs and shadow-cells.mjs: a damped area, shadows of nine cells, steps for an integral equation, an error.
+    page: 'integral-transforms.html',
+    interact: [
+      { widget: 'w-laplace', keys: '#w-laplace-s', press: ['ArrowLeft'], verify: goalState('met') },
+      { widget: 'w-shadow', keys: '#w-shadow-board [data-cell="10"]', press: ['ArrowRight', 'Enter', 'ArrowDown', 'Enter', 'ArrowRight', 'Enter'], verify: goalState('met') },
+      { widget: 'w-memory', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-memory', click: '.ps-ask .mv-choice >> nth=2', verify: proofStep(true, 2) },
+      { widget: 'w-steps', keys: '#w-steps-n', press: Array(3).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-ripple', keys: '#w-ripple-w', press: Array(15).fill('ArrowRight') },
+      { widget: 'w-ripple', keys: '#w-ripple-e', press: Array(2).fill('ArrowRight'), verify: goalState('met') },
+    ],
+    outcomes: ['goal w-laplace#1 met', 'goal w-shadow#1 met', 'prediction w-memory#2 correct', 'goal w-steps#1 met', 'goal w-ripple#1 met'],
+    quiz: 'kr-kernel',
+  },
+  {
     // Analysis. The figure modules js/figures/function-charts.mjs and hyper-cells.mjs: Gamma, Legendre, a rule with two nodes, a multipole series, Bessel, Gauss's series.
     page: 'special-functions.html',
     interact: [
@@ -1994,6 +2009,7 @@ const PHONE_PAGES = [
   { page: 'perfectoid-spaces.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-values', 'x']], 'w-values') },
   { page: 'ordinary-differential-equations.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-slope', 'p']], 'w-slope') },
   { page: 'special-functions.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-nodes', 'b']], 'w-nodes') },
+  { page: 'integral-transforms.html', phone: true, check: phoneWidthCheck },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'history.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.
