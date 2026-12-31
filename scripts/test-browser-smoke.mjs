@@ -704,6 +704,93 @@ const PAGES = [
     quiz: 'sm-symplectic-form',
   },
   {
+    // Combinatorial optimization. Plane figures of js/figures/optimum-planes.mjs: points to drag, vertices and edges to tap, sliders, buttons.
+    page: 'combinatorial-optimization.html',
+    interact: [
+      { widget: 'w-co-corner', drag: '#w-co-corner-board [data-key="x"]', by: [52, 0] },
+      { widget: 'w-co-prices', drag: '#w-co-prices-board [data-key="x"]', by: [46, 0] },
+      { widget: 'w-co-flow', click: '#fl-p [data-v="sbat"]' },
+      { widget: 'w-co-match', click: '#w-co-match-board [data-key="L4R2"]' },
+      { widget: 'w-co-whole', click: '#wh-k [data-v="good"]' },
+      { widget: 'w-co-cycle', click: '#w-co-cycle-board [data-key="e3"]' },
+      { widget: 'w-co-cover', click: '#w-co-cover-board [data-key="A"]' },
+      { widget: 'w-co-angle', range: '#an-t' },
+    ],
+    quiz: 'lp-simplex',
+  },
+  {
+    // Special relativity. Plane figures of js/figures/spacetime-planes.mjs: events and velocities to drag, sliders, buttons.
+    page: 'special-relativity.html',
+    interact: [
+      { widget: 'w-sr-flash', range: '#fl-v' },
+      { widget: 'w-sr-boost', drag: '#w-sr-boost-board [data-key="P"]', by: [0, -40] },
+      { widget: 'w-sr-speeds', range: '#sp-u' },
+      { widget: 'w-sr-interval', range: '#in-v' },
+      { widget: 'w-sr-turn', drag: '#w-sr-turn-board [data-key="v"]', by: [0, -38] },
+      { widget: 'w-sr-twins', drag: '#w-sr-twins-board [data-key="z"]', by: [24, 0] },
+      { widget: 'w-sr-rod', click: '#ro-k [data-v="rod"]' },
+      { widget: 'w-sr-mass', drag: '#w-sr-mass-board [data-key="p"]', by: [-32, 0] },
+      { widget: 'w-sr-order', range: '#or-v' },
+      { widget: 'w-sr-message', range: '#me-v' },
+    ],
+    quiz: 'sr-postulates',
+  },
+  {
+    // Schrödinger equation. Plane figures of js/figures/quantum-planes.mjs: sliders and buttons.
+    page: 'schrodinger-equation.html',
+    interact: [
+      { widget: 'w-sch-packet', range: '#pa-t' },
+      { widget: 'w-sch-box', click: '#bx-k [data-v="both"]' },
+      { widget: 'w-sch-shoot', range: '#so-e' },
+      { widget: 'w-sch-ladder', click: '#la-p [data-v="up"]' },
+      { widget: 'w-sch-atom', click: '#at-n [data-v="2"]' },
+      { widget: 'w-sch-wall', range: '#wa-e' },
+      { widget: 'w-sch-paths', click: '#pt-h [data-v="half"]' },
+    ],
+    quiz: 'se-time-dependent',
+  },
+  {
+    // Markov decision processes. Plane figures of js/figures/decision-planes.mjs: buttons and sliders.
+    page: 'markov-decision-processes.html',
+    interact: [
+      { widget: 'w-mdp-machine', click: '#ma-a [data-v="run"]' },
+      { widget: 'w-mdp-value', range: '#va-y' },
+      { widget: 'w-mdp-change', range: '#ch-y' },
+      { widget: 'w-mdp-steps', range: '#st-k' },
+      { widget: 'w-mdp-improve', click: '#im-go [data-v="go"]' },
+      { widget: 'w-mdp-late', range: '#la-y' },
+    ],
+    quiz: 'mdp-formulation',
+  },
+  {
+    // Klein-Gordon equation. Plane figures of js/figures/field-planes.mjs: sliders and buttons.
+    page: 'klein-gordon-equation.html',
+    interact: [
+      { widget: 'w-kg-wave', click: '#wv-m [data-v="3"]' },
+      { widget: 'w-kg-frames', range: '#fr-v' },
+      { widget: 'w-kg-packet', range: '#gr-t' },
+      { widget: 'w-kg-turn', range: '#tu-r' },
+      { widget: 'w-kg-charge', click: '#ch-w [data-v="-4"]' },
+      { widget: 'w-kg-slow', range: '#sl-k' },
+    ],
+    quiz: 'kg-derivation',
+  },
+  {
+    // Statistical mechanics. Plane figures of js/figures/ensemble-planes.mjs: a draggable distribution, sliders and buttons.
+    page: 'statistical-mechanics.html',
+    interact: [
+      { widget: 'w-sm-share', click: '#sh-s [data-v="100"]' },
+      { widget: 'w-sm-levels', range: '#lv-t' },
+      { widget: 'w-sm-mix', drag: '#w-sm-mix-board [data-key="p"]', by: [0, -57] },
+      { widget: 'w-sm-fill', click: '#fi-k [data-v="bose"]' },
+      { widget: 'w-sm-magnet', range: '#mg-t' },
+      { widget: 'w-sm-mean', range: '#mf-t' },
+      { widget: 'w-sm-flow', click: '#fl-d [data-v="1"]' },
+      { widget: 'w-sm-wells', click: '#we-n [data-v="500"]' },
+    ],
+    quiz: 'microstates-ensembles',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
