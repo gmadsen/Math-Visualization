@@ -120,7 +120,7 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => [k, W.v, s],
         targets: [
-          { goal: 'Find a frequency $s$ with $\\hat f(s)=0$.', setup, check: () => Math.abs(H()) < 1e-9 || `$\\hat f(s)=${H().toFixed(3)}$.`, hint: 'The positive and the negative area must cancel.', why: 'For the box on $[-a,a]$ this happens if $2as$ is a whole number different from $0$. Then whole periods of the wave fit into the box.' },
+          { goal: 'Find a frequency $s$ with $\\hat f(s)=0$.', setup, check: () => Math.abs(H()) < 1e-9 || `$\\hat f(s)=${H().toFixed(3)}$.`, hint: 'The positive and the negative area must cancel.', why: 'For the box on $[-a,a]$ this happens if $2as$ is a whole number different from $0$. Then whole periods of the wave fit into the box. For the tent it happens if $as$ is a whole number different from $0$.' },
           { goal: 'Make $\\hat f(s)=3$.', setup, check: () => Math.abs(H() - 3) < 1e-9 || `$\\hat f(s)=${H().toFixed(3)}$.`, hint: 'For which $s$ is the wave constant?', why: 'We have $\\hat f(0)=\\int f\\,dx$, the area of the whole box. And $|\\hat f(s)|\\le\\int|f|\\,dx$ for all $s$.' },
           { goal: 'Take the tent. Make $\\hat f(s)\\lt0$.', setup, impossible: true, check: () => (k !== 'tent' ? 'choose the tent.' : `$\\hat f(s)=${H().toFixed(3)}$.`), why: 'The tent on $[-a,a]$ is, up to a factor, the convolution of a box with itself, as the next section shows. So its transform is a square, and never negative.' },
         ],
@@ -181,12 +181,12 @@ export const FIGURES = {
   // The spreads of a function and of its transform.
   spread: {
     height: 330, last: 246,
-    desc: 'Above: |f|² in blue. Below: the square of the absolute value of its transform in violet. The bars have the half-width of the spread.',
+    desc: 'Above: |f|² in blue. Below: the square of the absolute value of its transform in violet. Both curves are scaled so that their highest point is at 1. The bars have the half-width of the spread.',
     draw(fig) {
       const P = fig.plane(152, 158, 1, 142, 146, true), A = chart(P, [-116, 24, 252, 116], [-3, 3], [0, 1.2]), B = chart(P, [-116, -128, 252, 116], [-3, 3], [0, 1.2]), W = slider(fig, 'sp-w', 2, () => change()); let k = 'gauss'; const change = () => { goals.update(); draw(); }, show = fig.choice('sp-k', () => k, (/** @type {string} */ v) => { k = v; change(); }), w = () => W.v / 2, D = () => [SPREAD[k].dx * w(), SPREAD[k].ds / w()], Q = () => D()[0] * D()[1] * 4 * PI;
       function draw() {
         show(); W.show(num(w())); fig.clear(); const F = SPREAD[k], u = w(), [dx, ds] = D(); for (const [C, f, d, c] of /** @type {[any, (x: number) => number, number, string][]} */ ([[A, (x) => F.f(x / u) ** 2, dx, 'blue'], [B, (s) => F.hat(s * u) ** 2, ds, 'violet']])) { C.frame([-2, 0, 2], [0, 1]); const l = C.at(-d, 0), r = C.at(d, 1); P.path(corners(l[0], l[1], r[0] - l[0], r[1] - l[1]), { close: 1, fill: wash(c, 22), stroke: 'none' }); C.graph(f, { stroke: paint(c), 'stroke-width': 2.5 }); }
-        const l = lines(fig, 312), q = Q(); l(48, 'above: |f(x)|²', bold('blue')); l(72, `Δx = ${num(dx, 3)}`, bold('blue')); l(180, 'below: |transform|²', bold('violet')); l(204, `Δs = ${num(ds, 3)}`, bold('violet')); l(120, `4π · Δx · Δs = ${num(q, 3)}`, bold(near(q, 1) ? 'green' : 'pink')); l(240, near(q, 1) ? 'as small as possible' : 'larger than 1');
+        const l = lines(fig, 312), q = Q(); l(48, 'above: |f(x)|², scaled', bold('blue')); l(72, `Δx = ${num(dx, 3)}`, bold('blue')); l(180, 'below: |transform|², scaled', bold('violet')); l(204, `Δs = ${num(ds, 3)}`, bold('violet')); l(120, `4π · Δx · Δs = ${num(q, 3)}`, bold(near(q, 1) ? 'green' : 'pink')); l(240, near(q, 1) ? 'as small as possible' : 'larger than 1');
       }
       const setup = () => { k = 'tent'; W.v = 2; }, now = () => `$\\Delta x=${D()[0].toFixed(3)}$ and $\\Delta s=${D()[1].toFixed(3)}$.`; setup();
       const goals = fig.goals({
@@ -263,7 +263,7 @@ export const FIGURES = {
         state: () => [N.v, K.v],
         targets: [
           { goal: 'Take $\\mathbb Z/6$. Find a character with exactly three values.', setup, check: () => (N.v !== 6 ? 'choose $n=6$.' : V().length === 3 || `there are $${V().length}$ values.`), hint: 'The number of values is $6$ divided by the largest common divisor of $k$ and $6$.', why: 'For $k=2$ or $k=4$ the character is $1$ at $0$ and $3$. So it belongs to the quotient group $\\mathbb Z/3$.' },
-          { goal: 'Find a character with only real values that is not constant.', setup, check: () => (zero() ? 'this character is constant.' : V().length === 2 || 'some values are not real.'), hint: 'The only real numbers of absolute value $1$ are $1$ and $-1$.', why: 'We need $k=\\frac n2$, so $n$ must be even. Then $\\chi(j)=(-1)^j$.' },
+          { goal: 'Find a character with only real values that is not constant.', setup, check: () => (zero() ? 'this character is constant.' : V().length === 2 || 'some values are not real.'), hint: 'The only real numbers of absolute value $1$ are $1$ and $-1$.', why: 'We need $k=\\frac n2$ or a number that differs from it by a multiple of $n$. So $n$ must be even. Then $\\chi(j)=(-1)^j$.' },
           { goal: 'Find a character that is not constant and whose values have a sum other than $0$.', setup, impossible: true, check: () => (zero() ? 'this character is constant.' : 'the sum is $0$.'), why: 'Let $S$ be the sum and $\\chi(a)\\ne1$. If we replace $j$ by $j+a$, the sum does not change, but each term gets the factor $\\chi(a)$. So $S=\\chi(a)\\,S$ and $S=0$.' },
         ],
         onSelect: () => draw(),
