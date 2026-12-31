@@ -172,7 +172,7 @@
 - [Continued fractions & Diophantine approximation](https://gmadsen.github.io/Math-Visualization/continued-fractions.html) — Euclid's algorithm with squares, convergents as nearest grid points, the golden ratio, periodic lists and Pell's equation, Liouville, Roth, Markoff numbers, and the subspace theorem
 - [Transcendental numbers](https://gmadsen.github.io/Math-Visualization/transcendence.html) — algebraic and transcendental numbers, integers between 0 and 1, Liouville's inequality, Hermite's proof for e, Lindemann–Weierstrass and π, squaring the circle, Gelfond–Schneider, Baker's logarithms, Schanuel's conjecture and its status
 - [Dirichlet's unit theorem](https://gmadsen.github.io/Math-Visualization/dirichlet-unit-theorem.html) — logarithmic embedding of units, the regulator $R_K$, analytic class number formula, real quadratic units & Pell, $S$-units
-- [Complex multiplication of elliptic curves](https://gmadsen.github.io/Math-Visualization/complex-multiplication.html) — CM elliptic curves, Hilbert class polynomial, Heegner points on modular curves, the main theorem of CM (explicit CFT for imaginary quadratic), CM abelian varieties (Shimura–Taniyama), Heegner numbers and Gross–Zagier
+- [Complex multiplication of elliptic curves](https://gmadsen.github.io/Math-Visualization/complex-multiplication.html) — lattices with extra multipliers, the Hilbert class polynomial, Heegner points, the main theorem and ray class fields, CM types and the formula of Shimura and Taniyama, the nine fields with class number one
 - [Arithmetic statistics](https://gmadsen.github.io/Math-Visualization/arithmetic-statistics.html) — Counting number fields, Cohen–Lenstra heuristics, Bhargava's Selmer averages
 
 ### Modular forms & L-functions
