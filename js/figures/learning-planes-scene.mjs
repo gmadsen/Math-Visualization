@@ -117,7 +117,7 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => [m, seed, a],
         targets: [
-          { goal: 'Take $10$ examples and find a threshold with the fewest errors on the sample.', setup, check: () => (m !== 10 ? 'take $10$ examples.' : low() || `this rule has the share $${num(H(), 3)}$ of errors, and $${num(best(s()).low, 3)}$ is possible.`), hint: 'The yellow curve must be as low as possible.', why: 'This is what a computer does: it knows only the sample. The best threshold for the sample is usually not $0.5$.' },
+          { goal: 'Take $10$ examples and find a threshold with the fewest errors on the sample.', setup, check: () => (m !== 10 ? 'take $10$ examples.' : low() || `this rule has the share $${num(H(), 3)}$ of errors, and $${num(best(s()).low, 3)}$ is possible.`), hint: 'The yellow curve must be as low as possible.', why: 'This is what a computer does: it knows only the sample. Several thresholds can be equally good for the sample, and often $0.5$ is not one of them.' },
           { goal: 'With $10$ examples, find a sample and a threshold with the fewest errors on it, but with a true risk of $0.3$ or more.', setup, check: () => (m !== 10 ? 'take $10$ examples.' : !low() ? 'another threshold has fewer errors on this sample.' : risk(a) >= 0.3 - 1e-9 || `the true risk is $${num(risk(a), 3)}$.`), hint: 'Where is the yellow curve lowest? If all these places lie near $0.5$, take new examples.', why: 'By chance a small sample can favour a bad threshold. On the sample we cannot see this.' },
           { goal: 'Find a threshold with a true risk below $0.2$.', setup, impossible: true, check: () => `the true risk is $${num(risk(a), 3)}$.`, why: 'Even at $a=0.5$ one of five labels is wrong, because the labels are random. No rule can predict this.' },
         ],
@@ -266,7 +266,7 @@ export const FIGURES = {
         state: () => [s.get()],
         targets: [
           { goal: 'Find the degree with the smallest sum.', setup, check: () => s.get() === 3 || 'another degree has a smaller sum.', hint: 'Try each degree from $0$ to $5$.', why: 'Degree $3$ follows the curve well enough. More degrees change the bias very little, and each of them costs variance.' },
-          { goal: 'Make the variance more than $100$ times as large as the square of the bias.', setup, check: () => P().variance > 100 * P().bias || 'the bias is still too large, compared with the variance.', hint: 'Choose a large degree.', why: 'Now the mean of all samples is almost exactly right. But a single sample gives a curve that is far off, and we have only one sample.' },
+          { goal: 'Make the variance more than $100$ times as large as the square of the bias.', setup, check: () => P().variance > 100 * P().bias || 'the bias is still too large, compared with the variance.', hint: 'Choose a large degree.', why: 'Now the mean of all samples is almost exactly right. But the curve from a single sample is further off than for degree $3$, and we have only one sample.' },
           { goal: 'Find a degree with a smaller bias and a smaller variance than degree $3$.', setup, impossible: true, check: () => `this degree has ${P().bias < parts(3).bias ? 'no smaller variance' : 'no smaller bias'}.`, why: 'A larger degree makes the variance larger, by the same amount for each step. A smaller degree makes the bias larger.' },
         ],
         onSelect: () => draw(),
