@@ -159,7 +159,7 @@ export const FIGURES = {
         state: () => [f, +s.value],
         targets: [
           { goal: 'Take $\\frac{x^2}2$. Find a slope at which the conjugate is $2$.', setup: start('sq'), check: () => (f !== 'sq' ? other : near(star(), 2) || now()), hint: 'Which slopes make the line cut the axis at $-2$?', why: 'The line touches at $x=y$, so $f^*(y)=y\\cdot y-\\frac{y^2}2=\\frac{y^2}2$. This function is its own conjugate.' },
-          { goal: 'Take $|x|$. Find a slope at which the conjugate is infinite.', setup: start('abs'), check: () => (f !== 'abs' ? other : star() === Infinity || now()), hint: 'The line must be steeper than the graph.', why: 'For $y\\gt1$ the difference $yx-|x|=(y-1)x$ grows without a bound for large $x$.' },
+          { goal: 'Take $|x|$. Find a slope at which the conjugate is infinite.', setup: start('abs'), check: () => (f !== 'abs' ? other : star() === Infinity || now()), hint: 'The line must be steeper than the graph.', why: 'For $y\\gt1$ the difference $yx-|x|=(y-1)x$ grows without a bound for large $x$. For $y\\lt-1$ it grows for $x\\to-\\infty$.' },
           { goal: 'Take $|x|$. Find a slope at which the conjugate is finite, but not $0$.', setup: start('abs'), impossible: true, check: () => (f !== 'abs' ? other : now()), why: 'If $|y|\\le1$, then $yx\\le|x|$ with equality at $0$, so the maximum of $yx-|x|$ is $0$. If $|y|\\gt1$, there is no maximum.' },
         ],
         onSelect: () => draw(),
@@ -194,7 +194,7 @@ export const FIGURES = {
   // The nearest point of a triangle and the walls that hold it.
   wall: {
     height: 300, last: 214,
-    desc: 'A triangle with three sides, a point q and the point p of the triangle nearest to q. Arrows at p show how much each side pushes back.',
+    desc: 'A triangle with three sides, a point q and the point p of the triangle nearest to q. When p is a corner held by two sides, two arrows at p point out of the triangle and add up to q − p. The sides push back with the opposite arrows.',
     draw(fig) {
       const V = view(fig, 145, 145, 50, [1.4, 1.4], 2.7, 2.7); /** @type {Pt} */ let q = [1, 1]; const change = () => { goals.update(); draw(); }, C = ['pink', 'violet', 'blue'];
       function draw() {
