@@ -749,6 +749,20 @@ const PAGES = [
     quiz: 'pg-actions',
   },
   {
+    // Analysis. The figure module js/figures/haar-charts.mjs: dx/x, left and right translates, a transform, borders of sets.
+    page: 'locally-compact-groups.html',
+    interact: [
+      { widget: 'w-scale', keys: '[data-mark="q"]', press: Array(4).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-affine', keys: '#w-affine-s', press: Array(4).fill('ArrowLeft'), verify: goalState('met') },
+      { widget: 'w-finite', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-finite', click: '.ps-ask .mv-choice >> nth=2', verify: proofStep(true, 2) },
+      { widget: 'w-dual', keys: '#w-dual-d', press: Array(3).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-border', keys: '#w-border-n', press: Array(3).fill('ArrowRight'), verify: goalState('met') },
+    ],
+    outcomes: ['goal w-scale#1 met', 'goal w-affine#1 met', 'prediction w-finite#2 correct', 'goal w-dual#1 met', 'goal w-border#1 met'],
+    quiz: 'ha-groups',
+  },
+  {
     // Algebra. The figure module js/figures/table-charts.mjs: laws of a table, a congruence, three lattices, two-input functions.
     page: 'universal-algebra.html',
     interact: [
@@ -2262,6 +2276,7 @@ const PHONE_PAGES = [
   { page: 'linear-algebraic-groups.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-matrix', 'v'], ['w-orbit', 'z'], ['w-flags', 'q'], ['w-roots', 'b']], 'w-matrix') },
   { page: 'symbolic-dynamics.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-code', 'x']], 'w-code') },
   { page: 'universal-algebra.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-glue', 'v']], 'w-glue') },
+  { page: 'locally-compact-groups.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-scale', 'q']], 'w-scale') },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'history.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.
