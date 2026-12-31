@@ -1,0 +1,353 @@
+{
+  "topic": "linear-models",
+  "title": "Linear models and the design of experiments",
+  "hero": "<section class=\"hero\">\n  <h1>The nearest point on a plane</h1>\n  <p class=\"sub\">To fit a line through data is to drop a perpendicular in a space with many dimensions. From this one picture follow the size of the error, the comparison of groups, and the plan for a good experiment.</p>\n</section>",
+  "sections": [
+    {
+      "id": "model",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"model\">\n<h2>1. A line plus chance</h2>\n<p>Does more light make plants grow more? We measure $n$ plants. Plant $i$ got the light $x_i$ and grew to the height $y_i$. The points $(x_i,y_i)$ do not lie on a line, even if the rule behind them is a line, because plants differ and rulers are not exact. So we write down the rule and the chance separately:</p>\n$$y_i=\\beta_0+\\beta_1x_i+\\varepsilon_i.$$\n<p>The numbers $\\beta_0,\\beta_1$ are fixed but unknown. The $\\varepsilon_i$ are <a href=\"./probability-theory.html#rv\">random</a>. We see only $x_i$ and $y_i$, and we ask three questions. What are good guesses for the $\\beta$’s? How wrong can the guesses be? And which $x_i$ should we have chosen?</p>\n<p>With more than one influence it is best to use a matrix. Row $i$ of $X$ holds what we know about case $i$, and there is one column for each unknown number:</p>\n$$y=X\\beta+\\varepsilon,\\qquad X=\\begin{pmatrix}1&x_1\\\\1&x_2\\\\\\vdots&\\vdots\\\\1&x_n\\end{pmatrix}\\ \\text{in the example.}$$\n<p>This is the <strong>linear model</strong>. The word “linear” is about $\\beta$, not about $x$. With the columns $1,x,x^2$ the model is a parabola, and it is still linear. With a column of zeros and ones it compares two groups. Only a rule like $y=e^{\\beta x}$, where $\\beta$ stands inside a function, is not linear.</p>\n<p>We assume in this page that $X$ has $n$ rows and $p$ columns with $p\\lt n$, and that the columns are linearly independent. About the chance we assume that each $\\varepsilon_i$ has the mean $0$ and the same variance $\\sigma^2$, and that no two are correlated.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./linear-algebra.html#maps\">Linear maps and matrices</a></li>\n    <li><a href=\"./probability-theory.html#expectation\">Expectation, variance, and moments</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./linear-models.html#projection\">Linear models and the design of experiments</a> · Least squares and the normal equations</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "lm-model",
+          "html": "<div class=\"quiz\" data-concept=\"lm-model\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "projection",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"projection\">\n<h2>2. Least squares is a projection</h2>\n<p>For a guess $b$ the vector $Xb$ is what the rule would give, and $y-Xb$ is what is left over. Its entries are the <strong>residuals</strong>. Legendre proposed in 1805 to make the sum of their squares as small as possible. Gauss published the same idea in 1809 and said that he had long used it.</p>\n<p>Try it with five points. The pink strokes are the residuals.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "regression-charts",
+          "params": {
+            "widgetId": "w-line",
+            "mode": "line",
+            "title": "Five points and a line",
+            "hint": "move the line with the sliders and watch the two sums; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>Now change the point of view. The five heights together are <em>one</em> vector $y$ in a space with five dimensions. All vectors $Xb$ form a plane in it, spanned by the columns of $X$. The sum of the squares is $|y-Xb|^2$, the square of a distance. So we look for the point of the plane that is nearest to $y$, and we know that point: it is the <a href=\"./linear-algebra.html#projection\">orthogonal projection</a> $\\hat y$ of $y$.</p>\n<p>At the nearest point the residual $y-X\\hat\\beta$ is at a right angle to every column of $X$. This gives the <strong>normal equations</strong></p>\n$$X^{\\mathsf T}(y-X\\hat\\beta)=0,\\qquad\\text{so}\\qquad\\hat\\beta=(X^{\\mathsf T}X)^{-1}X^{\\mathsf T}y.$$\n<p>For the column of ones the equation says that the residuals add up to $0$. This was the second goal of the figure. For the column $x$ it says $\\sum x_i\\,(y_i-\\hat y_i)=0$. For a line one gets</p>\n$$\\hat\\beta_1=\\frac{\\sum(x_i-\\bar x)(y_i-\\bar y)}{\\sum(x_i-\\bar x)^2},\\qquad\\hat\\beta_0=\\bar y-\\hat\\beta_1\\bar x,$$\n<p>with the means $\\bar x$ and $\\bar y$. In the figure $\\bar x=\\bar y=2$, and the two sums are $5$ and $10$. So the slope is $\\tfrac12$ and the height at $0$ is $1$.</p>\n<p>The matrix $H=X(X^{\\mathsf T}X)^{-1}X^{\\mathsf T}$ takes $y$ to $\\hat y$. It is a projection onto a space of the dimension $p$, so $H^2=H=H^{\\mathsf T}$, and its trace is $p$. The residuals live in the space at a right angle to it, which has the dimension $n-p$.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./linear-algebra.html#projection\">Inner products and orthogonal projection</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./linear-models.html#leverage\">Linear models and the design of experiments</a> · Leverage and influential points</div>\n    <div><a href=\"./linear-models.html#several\">Linear models and the design of experiments</a> · Regression with several predictors</div>\n    <div><a href=\"./linear-models.html#gauss-markov\">Linear models and the design of experiments</a> · The Gauss–Markov theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "lm-projection",
+          "html": "<div class=\"quiz\" data-concept=\"lm-projection\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "gauss-markov",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"gauss-markov\">\n<h2>3. Why squares?</h2>\n<p>One could also add up the sizes of the residuals, or make the largest one small. What is special about squares? Here is one answer. It needs only the assumptions of section 1, and nothing about the exact distribution of the errors.</p>\n<p>We want to know some number $\\theta=c_1\\beta_1+\\dots+c_p\\beta_p$, for example the slope, or the height of the line at a new $x$. Look at all estimates of the form $w_1y_1+\\dots+w_ny_n$, with weights $w$ that do not depend on $y$. Such an estimate is <a href=\"./mathematical-statistics.html#estimators\">unbiased</a> if its mean is $\\theta$, whatever $\\beta$ is.</p>\n<div class=\"note\"><strong>Theorem</strong> (Gauss–Markov). Among all unbiased estimates of this form, $c\\cdot\\hat\\beta$ has the smallest variance.</div>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "proof-scrubber",
+          "params": {
+            "widgetId": "w-short",
+            "title": "The shortest weights",
+            "hint": "step through; in steps 2 to 4, choose each move before it is shown",
+            "viewBox": "0 0 330 122",
+            "steps": [
+              {
+                "title": "Right on average",
+                "body": "The mean of $w\\cdot y$ is $w\\cdot X\\beta=(X^{\\mathsf T}w)\\cdot\\beta$. It is $c\\cdot\\beta$ for all $\\beta$ exactly when $X^{\\mathsf T}w=c$. These $w$ form a line or a plane or a larger flat space. In the picture it is the blue line.",
+                "svgInner": "<path d=\"M147,14L193,106\" fill=\"none\" stroke=\"var(--cyan)\" stroke-width=\"2.5\"/><text x=\"204\" y=\"108\" font-size=\"14\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--cyan) var(--accent-text-mix), var(--ink))\">right on average</text><circle cx=\"60\" cy=\"100\" r=\"4\" fill=\"var(--ink)\"/><text x=\"46\" y=\"104\" font-size=\"14\" text-anchor=\"middle\">0</text>"
+              },
+              {
+                "title": "The error",
+                "body": "The errors are uncorrelated with the variance $\\sigma^2$. So the variance of $w\\cdot y$ is $w_1^2\\sigma^2+\\dots+w_n^2\\sigma^2=\\sigma^2|w|^2$. The error of an estimate is the length of its weights.",
+                "svgInner": "<path d=\"M147,14L193,106\" fill=\"none\" stroke=\"var(--cyan)\" stroke-width=\"2.5\"/><text x=\"204\" y=\"108\" font-size=\"14\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--cyan) var(--accent-text-mix), var(--ink))\">right on average</text><path d=\"M60,100L180,80\" fill=\"none\" stroke=\"var(--violet)\" stroke-width=\"2.5\"/><circle cx=\"180\" cy=\"80\" r=\"4\" fill=\"var(--violet)\"/><text x=\"196\" y=\"80\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--violet) var(--accent-text-mix), var(--ink))\">w</text><circle cx=\"60\" cy=\"100\" r=\"4\" fill=\"var(--ink)\"/><text x=\"46\" y=\"104\" font-size=\"14\" text-anchor=\"middle\">0</text>",
+                "ask": {
+                  "prompt": "What is the variance of $w\\cdot y$?",
+                  "options": [
+                    "$\\sigma^2\\,|w|^2$",
+                    "$\\sigma^2\\,(w_1+\\dots+w_n)$",
+                    "$\\sigma^2$, for all $w$"
+                  ],
+                  "answer": 0,
+                  "why": "Variances of uncorrelated numbers add up, and a factor $w_i$ comes out as $w_i^2$."
+                }
+              },
+              {
+                "title": "The shortest one",
+                "body": "Let $w_0$ be the foot of the perpendicular from $0$. For every other $w$ on the blue line, Pythagoras gives $|w|^2=|w_0|^2+|w-w_0|^2>|w_0|^2$.",
+                "svgInner": "<path d=\"M147,14L193,106\" fill=\"none\" stroke=\"var(--cyan)\" stroke-width=\"2.5\"/><text x=\"204\" y=\"108\" font-size=\"14\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--cyan) var(--accent-text-mix), var(--ink))\">right on average</text><path d=\"M60,100L180,80\" fill=\"none\" stroke=\"var(--violet)\" stroke-width=\"2.5\"/><circle cx=\"180\" cy=\"80\" r=\"4\" fill=\"var(--violet)\"/><text x=\"196\" y=\"80\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--violet) var(--accent-text-mix), var(--ink))\">w</text><path d=\"M60,100L164,48\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"3\"/><path d=\"M153,53.5L148.500,44.5L159.500,39\" fill=\"none\" stroke=\"var(--mute)\" stroke-width=\"1.5\"/><circle cx=\"164\" cy=\"48\" r=\"4\" fill=\"var(--yellow)\"/><text x=\"186\" y=\"54\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">w<tspan dy=\"3\" font-size=\"10\">0</tspan><tspan dy=\"-3\">&#8203;</tspan></text><circle cx=\"60\" cy=\"100\" r=\"4\" fill=\"var(--ink)\"/><text x=\"46\" y=\"104\" font-size=\"14\" text-anchor=\"middle\">0</text>",
+                "ask": {
+                  "prompt": "Which point of the blue line is the best?",
+                  "options": [
+                    "the point nearest to $y$",
+                    "any point, they are equally good",
+                    "the foot of the perpendicular from $0$"
+                  ],
+                  "answer": 2,
+                  "why": "We want the shortest $w$, that is, the point nearest to $0$."
+                }
+              },
+              {
+                "title": "It is least squares",
+                "body": "The differences of permitted weights are the $d$ with $X^{\\mathsf T}d=0$, that is, all vectors at a right angle to the columns of $X$. So $w_0$ is a combination of the columns, $w_0=Xv$. From $X^{\\mathsf T}Xv=c$ we get $w_0\\cdot y=c\\cdot(X^{\\mathsf T}X)^{-1}X^{\\mathsf T}y=c\\cdot\\hat\\beta$.",
+                "svgInner": "<path d=\"M147,14L193,106\" fill=\"none\" stroke=\"var(--cyan)\" stroke-width=\"2.5\"/><text x=\"204\" y=\"108\" font-size=\"14\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--cyan) var(--accent-text-mix), var(--ink))\">right on average</text><path d=\"M36,112L228,16\" fill=\"none\" stroke=\"var(--green)\" stroke-width=\"1.8\" stroke-dasharray=\"6 4\"/><text x=\"234\" y=\"20\" font-size=\"14\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))\">columns of X</text><path d=\"M60,100L180,80\" fill=\"none\" stroke=\"var(--violet)\" stroke-width=\"2.5\"/><circle cx=\"180\" cy=\"80\" r=\"4\" fill=\"var(--violet)\"/><text x=\"196\" y=\"80\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--violet) var(--accent-text-mix), var(--ink))\">w</text><path d=\"M60,100L164,48\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"3\"/><path d=\"M153,53.5L148.500,44.5L159.500,39\" fill=\"none\" stroke=\"var(--mute)\" stroke-width=\"1.5\"/><circle cx=\"164\" cy=\"48\" r=\"4\" fill=\"var(--yellow)\"/><text x=\"186\" y=\"54\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">w<tspan dy=\"3\" font-size=\"10\">0</tspan><tspan dy=\"-3\">&#8203;</tspan></text><circle cx=\"60\" cy=\"100\" r=\"4\" fill=\"var(--ink)\"/><text x=\"46\" y=\"104\" font-size=\"14\" text-anchor=\"middle\">0</text>",
+                "ask": {
+                  "prompt": "$w_0$ is at a right angle to the blue line. Where does it lie?",
+                  "options": [
+                    "at a right angle to the columns of $X$",
+                    "in the space spanned by the columns of $X$",
+                    "in the direction of $y$"
+                  ],
+                  "answer": 1,
+                  "why": "The blue line runs at a right angle to all columns, and $w_0$ at a right angle to the blue line."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-short"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The proof also gives the size of the error. The covariance matrix of $\\hat\\beta$ is</p>\n$$\\operatorname{Cov}(\\hat\\beta)=\\sigma^2\\,(X^{\\mathsf T}X)^{-1}.$$\n<p>For the slope of a line the variance is $\\sigma^2/\\sum(x_i-\\bar x)^2$. It does not contain $y$. So we know before the experiment how exact it will be, up to the factor $\\sigma^2$, and we can choose $X$ well. This is the subject of the last section.</p>\n<p>The theorem has two limits. It speaks only about estimates that are linear in $y$. If some errors are very large, a method that is not linear, such as the sum of the sizes $|y_i-(Xb)_i|$, can be much better. And it speaks only about unbiased estimates. In section 8 we give this up and win.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./mathematical-statistics.html#estimators\">Point estimators: bias, consistency, MSE, sufficiency</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./linear-models.html#noise\">Linear models and the design of experiments</a> · Error bars and Student’s t distribution</div>\n    <div><a href=\"./linear-models.html#shrinkage\">Linear models and the design of experiments</a> · Ridge regression and shrinkage</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "lm-gauss-markov",
+          "html": "<div class=\"quiz\" data-concept=\"lm-gauss-markov\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "noise",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"noise\">\n<h2>4. How sure are we?</h2>\n<p>To say how far $\\hat\\beta$ may be from $\\beta$ we need $\\sigma^2$, and we do not know it. But the residuals show it. If the errors were known we would take the mean of their squares. The residuals are a little smaller than the errors, because the line was fitted to the data. They live in a space with only $n-p$ dimensions, and for this reason</p>\n$$s^2=\\frac{|y-X\\hat\\beta|^2}{n-p}$$\n<p>has the mean $\\sigma^2$. One says that there are $n-p$ <strong>degrees of freedom</strong>. If $n=p$, the rule fits perfectly, and we learn nothing about the error.</p>\n<p>Now assume also that the errors are normal and independent. The density of $\\varepsilon$ is then the same in all directions. So the parts of $\\varepsilon$ in two spaces at a right angle are independent. One part moves $\\hat\\beta$, the other one makes the residuals. Hence:</p>\n<ul>\n<li>$\\hat\\beta$ is normal with the mean $\\beta$ and the covariance $\\sigma^2(X^{\\mathsf T}X)^{-1}$,</li>\n<li>$(n-p)\\,s^2/\\sigma^2$ is distributed like the sum of the squares of $n-p$ independent standard normal numbers (the $\\chi^2$ distribution),</li>\n<li>and the two are independent.</li>\n</ul>\n<p>So for each coefficient $\\dfrac{\\hat\\beta_j-\\beta_j}{s\\sqrt{q_j}}$, where $q_j$ is the entry $j$ on the diagonal of $(X^{\\mathsf T}X)^{-1}$, has a distribution without any unknown number in it. It is <strong>Student’s $t$ distribution</strong> with $n-p$ degrees of freedom. The chemist Gosset, who wrote as “Student”, found it in 1908 for the mean of a few measurements in a brewery.</p>\n<p><strong>Example.</strong> In the figure of section 2 we have $n=5$ and $p=2$, and the smallest sum of squares is $1$. So $s^2=\\tfrac13$. For the slope $q=\\tfrac1{10}$, and the estimated error is $\\sqrt{\\tfrac1{30}}\\approx0.18$. For $3$ degrees of freedom $95\\%$ of the $t$ distribution lies between $-3.18$ and $3.18$. This gives the interval</p>\n$$0.5\\pm3.18\\cdot0.18\\approx0.5\\pm0.58.$$\n<p>It contains $0$. Five points with this spread do not prove that $y$ rises with $x$. What does the $95\\%$ mean? If one repeats the experiment many times, the interval computed in this way contains the true slope in $95\\%$ of all cases. It is a statement about the method, not about this one interval.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./mathematical-statistics.html#testing\">Hypothesis testing: Neyman–Pearson and likelihood ratios</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./linear-models.html#anova\">Linear models and the design of experiments</a> · Analysis of variance</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "lm-noise",
+          "html": "<div class=\"quiz\" data-concept=\"lm-noise\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "several",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"several\">\n<h2>5. “All else being equal”</h2>\n<p>Among children at a school, those with larger shoes read better. Must we buy larger shoes? No, older children have larger feet and read better. If we put the age into the model as another column,</p>\n$$\\text{reading}=\\beta_0+\\beta_1\\,\\text{shoe size}+\\beta_2\\,\\text{age}+\\varepsilon,$$\n<p>then $\\hat\\beta_1$ will be near $0$. The coefficient of one column has a meaning only together with the other columns: it compares cases in which the others are equal. This can be made exact.</p>\n<div class=\"note\"><strong>Theorem</strong> (Frisch, Waugh, Lovell). Fit the column $x_j$ by all the other columns, and let $r$ be its residual. Then $\\hat\\beta_j=\\dfrac{r\\cdot y}{r\\cdot r}$.</div>\n<p><strong>Proof.</strong> Write $y=X\\hat\\beta+e$ and take the inner product with $r$. The vector $r$ is a combination of the columns of $X$, so $r\\cdot e=0$. It is at a right angle to all columns except $x_j$, so only $\\hat\\beta_j\\,(r\\cdot x_j)$ remains. And $r\\cdot x_j=r\\cdot r$, because $x_j-r$ is at a right angle to $r$. $\\square$</p>\n<p>So $\\hat\\beta_j$ uses only that part of $x_j$ which the other columns do not explain. If shoe size and age go together very closely, little is left, and the estimate becomes uncertain. The variance of $\\hat\\beta_j$ is $\\sigma^2/|r|^2$. If the model has a column of ones and $R_j^2$ is the part of the variation of $x_j$ that the others explain, then</p>\n$$\\operatorname{Var}(\\hat\\beta_j)=\\frac{\\sigma^2}{\\sum_i(x_{ij}-\\bar x_j)^2}\\cdot\\frac1{1-R_j^2}.$$\n<p>For $R_j^2=0.9$ the last factor is $10$, and for $0.99$ it is $100$. The fit as a whole may still be good. The data then tell us what the two columns do together, but not which one does it.</p>\n<p>And no such calculation shows by itself that a change of $x_j$ <em>makes</em> $y$ change. Something important may be missing in $X$. When a coefficient can be read as a cause is the question of <a href=\"./causal-inference.html#confounding\">causal inference</a>.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "lm-several",
+          "html": "<div class=\"quiz\" data-concept=\"lm-several\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./linear-models.html#design\">Linear models and the design of experiments</a> · Design of experiments</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "leverage",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"leverage\">\n<h2>6. Points with a long lever</h2>\n<p>Do all points have the same say? In $\\hat y=Hy$ the number $h_{ii}$, the entry $i$ on the diagonal of $H$, says how much $\\hat y_i$ moves if only $y_i$ moves by $1$. It is called the <strong>leverage</strong> of the point. In the figure one point is yours.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "regression-charts",
+          "params": {
+            "widgetId": "w-lever",
+            "mode": "lever",
+            "title": "One point against five",
+            "hint": "move the pink point with the sliders; the pink stroke is its residual; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>For a line the leverage is</p>\n$$h_{ii}=\\frac1n+\\frac{(x_i-\\bar x)^2}{\\sum_k(x_k-\\bar x)^2}.$$\n<p>It depends only on the places $x$, not on the heights. It always lies between $0$ and $1$, and all leverages together add up to $p$, the trace of $H$. The variance of a residual is $\\sigma^2(1-h_{ii})$. So a point with a leverage near $1$ has almost no residual, whatever its height. This is why one should not look for bad points by looking for large residuals alone.</p>\n<p>There is a simple cure: leave the point out, fit again, and look at how far it is from the new line. One does not even need to fit again. If $e_i$ is the usual residual, then the distance to the line without the point is</p>\n$$\\frac{e_i}{1-h_{ii}}.$$\n<p>In 1973 Francis Anscombe published four sets of eleven points. All four have nearly the same means, the same line and the same $s^2$. One looks like a line with chance, one is a clean curve, one is a line with a single wrong point, and in one the slope comes from a single point with the leverage $1$. The numbers do not show this. A picture does at once. So always draw the data.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "lm-leverage",
+          "html": "<div class=\"quiz\" data-concept=\"lm-leverage\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "anova",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"anova\">\n<h2>7. Comparing groups</h2>\n<p>Three kinds of fertiliser are tried on four fields each. The mean harvests differ. Is this more than chance? Fields with the same fertiliser differ too, and that shows how large chance is. <strong>Analysis of variance</strong> compares the two.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "regression-charts",
+          "params": {
+            "widgetId": "w-groups",
+            "mode": "groups",
+            "title": "Between the groups and within",
+            "hint": "move the means apart and change the spread inside the groups with the sliders; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>Behind it is again the theorem of Pythagoras. Let there be $k$ groups and $n$ measurements. Split the vector $y$ into three parts: the mean of all, the differences between the group means and the mean of all, and the differences inside the groups. The three parts are at right angles, so their squares add up:</p>\n<table class=\"plain\"><thead><tr><th>part</th><th>sum of squares</th><th>dimension</th></tr></thead><tbody>\n<tr><td>mean of all</td><td>$n\\,\\bar y^2$</td><td>$1$</td></tr>\n<tr><td>between the groups</td><td>$\\sum_gn_g(\\bar y_g-\\bar y)^2$</td><td>$k-1$</td></tr>\n<tr><td>within the groups</td><td>$\\sum_g\\sum_{i\\in g}(y_i-\\bar y_g)^2$</td><td>$n-k$</td></tr>\n</tbody></table>\n<p>If all true means are equal, then chance spreads evenly over all dimensions. The two sums, each divided by its dimension, should be about equally large. Their ratio is</p>\n$$F=\\frac{\\text{between}/(k-1)}{\\text{within}/(n-k)}.$$\n<p>For normal errors its distribution is known, and it is named after Fisher. With $k=3$ and $n=12$ the ratio exceeds $4.26$ by chance in $5\\%$ of the cases. A larger value speaks against equal means. It does not say which mean is different, nor whether the difference is large enough to matter.</p>\n<p>The same test compares any two linear models, one inside the other. Let the small one have $p_0$ columns and the large one $p$. The question is whether the additional columns explain more than chance would. The part of $y$ between the two spaces has $p-p_0$ dimensions, the residual of the large model $n-p$, and one again compares the two squares per dimension.</p>\n<p>A warning: if nothing is true and one makes $20$ independent tests at the level $5\\%$, then at least one of them reports a discovery with the probability $1-0.95^{20}\\approx0.64$. Who looks at many questions must ask for more evidence in each.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "lm-anova",
+          "html": "<div class=\"quiz\" data-concept=\"lm-anova\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./linear-models.html#design\">Linear models and the design of experiments</a> · Design of experiments</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "shrinkage",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"shrinkage\">\n<h2>8. A little wrong on purpose</h2>\n<p>Least squares is right on average. But being right on average is not the same as being near the truth. The mean squared error of an estimate is its variance plus the square of its <a href=\"./mathematical-statistics.html#estimators\">bias</a>. Perhaps a small bias buys a much smaller variance.</p>\n<p><strong>Ridge regression</strong> adds a price for large coefficients. For $\\lambda\\ge0$ one makes</p>\n$$|y-Xb|^2+\\lambda|b|^2$$\n<p>as small as possible. The solution is $\\hat\\beta_\\lambda=(X^{\\mathsf T}X+\\lambda I)^{-1}X^{\\mathsf T}y$. If the columns of $X$ are orthonormal, this is simply $\\hat\\beta/(1+\\lambda)$: each coefficient is pulled toward $0$. The figure shows what this does to the error of one coefficient, with $\\sigma^2=1$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "regression-charts",
+          "params": {
+            "widgetId": "w-shrink",
+            "mode": "shrink",
+            "title": "Bias against variance",
+            "hint": "choose the true coefficient and the penalty with the sliders; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>In general the <a href=\"./linear-algebra.html#singular\">singular values</a> $s_k$ of $X$ decide. In the direction of the singular vector $k$ the least squares estimate is multiplied by $\\tfrac{s_k^2}{s_k^2+\\lambda}$. Directions that the data show well are nearly left alone. Directions about which the data say little, with small $s_k$, are pulled strongly to $0$. So ridge regression helps just where section 5 had its problem. For the same reason the method appears again for <a href=\"./integral-transforms.html#first-kind\">ill-posed equations</a>.</p>\n<p>The best $\\lambda$ depends on $\\beta$, which we do not know. In practice one leaves out a part of the data, fits with several $\\lambda$ on the rest, and takes the one that predicts the left-out part best. But is there an estimate that is better than least squares <em>whatever</em> $\\beta$ is? In 1956 Charles Stein found that there is. Let $y$ have $p$ independent normal entries with the means $\\beta_1,\\dots,\\beta_p$ and the variance $\\sigma^2$. If $p\\ge3$, then the <strong>James–Stein estimate</strong></p>\n$$\\left(1-\\frac{(p-2)\\,\\sigma^2}{|y|^2}\\right)y$$\n<p>has a smaller mean of $|\\hat\\beta-\\beta|^2$ than $y$ itself, for every $\\beta$. The $p$ numbers may have nothing to do with each other: the weight of a cat, the height of a tower, the price of tea. This does not mean that each single estimate gets better. Only the sum of the squared errors does.</p>\n<p>If one takes $\\lambda\\sum|b_j|$ in place of $\\lambda|b|^2$, many coefficients become exactly $0$. This is the <strong>lasso</strong>, and it chooses the columns by itself. Why it can find the right ones is a subject of <a href=\"./compressed-sensing.html\">compressed sensing</a>.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./linear-algebra.html#singular\">Singular values and directions</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "lm-shrinkage",
+          "html": "<div class=\"quiz\" data-concept=\"lm-shrinkage\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"design\">\n<h2>9. Choosing the experiment</h2>\n<p>So far $X$ was given. In an experiment we choose it. The covariance $\\sigma^2(X^{\\mathsf T}X)^{-1}$ tells us in advance what we will get for our work. For a line the variance of the slope is $\\sigma^2/\\sum(x_i-\\bar x)^2$. So put half of the measurements at each end of the possible range, if you are sure that the rule is a line. If you are not, you need some in the middle to find out.</p>\n<p>A more surprising case comes from Yates (1935) and Hotelling (1944). A pair of scales shows the weight in the left pan minus the weight in the right pan, with an error of the variance $\\sigma^2$. We have three objects and four weighings. How should we use them?</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "weigh-cells",
+          "params": {
+            "widgetId": "w-plan",
+            "mode": "plan",
+            "title": "Four weighings of three objects",
+            "hint": "press a cell to put the object in the left pan, then in the right one, then away, or reach it with the arrow keys and press Enter; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>To weigh one object at a time is a waste. In the best plan every weighing works for every object. The columns of $X$ are then at right angles and have only entries $\\pm1$, so $X^{\\mathsf T}X=nI$. A square matrix of this kind is a <strong>Hadamard matrix</strong>. It can exist only for $n=1$, $n=2$ and multiples of $4$. Whether there is one for every multiple of $4$ is an old open question.</p>\n<p>The same idea is used for experiments with several factors, such as temperature, pressure and time. Give each factor a low and a high value. To change one factor at a time wastes measurements, like weighing one object at a time. In a <strong>factorial experiment</strong> one tries all combinations, $8$ for three factors. Then each of the $8$ results counts for each factor. One also sees whether the effect of one factor depends on another one, and a series of single changes would miss that.</p>\n<p>Good columns do not help against influences that we do not know. Ronald Fisher worked with field trials from 1919 on and gave three rules:</p>\n<ul>\n<li><strong>Randomise.</strong> Let chance decide which field gets which fertiliser. Then no unknown property of the fields can go together with the fertiliser, except by chance, and chance is what the tests account for. This is what allows us to speak of a cause.</li>\n<li><strong>Repeat.</strong> Without repetition there is no measure of the error.</li>\n<li><strong>Form blocks.</strong> Compare things under equal conditions. If a field becomes wetter to one side, divide it into strips, and use every fertiliser once in each strip. The strips become columns of $X$, and their differences leave the error. With two such directions one uses a <a href=\"./designs.html#latin-squares\">Latin square</a>.</li>\n</ul>\n<p>In his book of 1935 Fisher explains the first rule with tea. A lady says that she can taste whether the milk or the tea was poured first. She gets eight cups in random order, four of each kind, and must find the four with the milk first. If she only guesses, she is completely right with the probability $1/\\binom84=\\tfrac1{70}$. This number needs no assumption about cups, tea or errors. It comes only from the random order, which we made ourselves.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "lm-design",
+          "html": "<div class=\"quiz\" data-concept=\"lm-design\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    }
+  ]
+}

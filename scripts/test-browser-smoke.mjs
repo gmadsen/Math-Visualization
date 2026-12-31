@@ -710,6 +710,23 @@ const PAGES = [
     quiz: 'ol-regret',
   },
   {
+    // Probability & statistics. The figure modules js/figures/regression-charts.mjs and weigh-cells.mjs: a line through data, a lever, three groups, shrinking, a weighing plan.
+    page: 'linear-models.html',
+    interact: [
+      { widget: 'w-line', keys: '#w-line-b', press: Array(2).fill('ArrowRight') },
+      { widget: 'w-line', keys: '#w-line-a', press: Array(2).fill('ArrowLeft'), verify: goalState('met') },
+      { widget: 'w-short', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-short', click: '.ps-ask .mv-choice >> nth=0', verify: proofStep(true, 2) },
+      { widget: 'w-lever', keys: '#w-lever-z', press: Array(7).fill('ArrowLeft') },
+      { widget: 'w-lever', keys: '#w-lever-u', press: Array(6).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-groups', keys: '#w-groups-m', press: Array(4).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-shrink', keys: '#w-shrink-l', press: Array(4).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-plan', keys: '#w-plan-board [data-cell="10"]', press: ['ArrowRight', 'Enter', 'ArrowDown', 'ArrowRight', 'Enter', 'ArrowDown', 'ArrowLeft', 'ArrowLeft', 'Enter', 'ArrowDown', 'Enter', 'ArrowRight', 'Enter', 'ArrowRight', 'Enter'], verify: goalState('met') },
+    ],
+    outcomes: ['goal w-line#1 met', 'prediction w-short#2 correct', 'goal w-lever#1 met', 'goal w-groups#1 met', 'goal w-shrink#1 met', 'goal w-plan#1 met'],
+    quiz: 'lm-model',
+  },
+  {
     // Mathematical physics. The figure module js/figures/field-charts.mjs: flux out of a loop, polarised light, a moving observer, a pushed charge.
     page: 'electromagnetism.html',
     interact: [
@@ -1990,6 +2007,7 @@ const PHONE_PAGES = [
   { page: 'special-functions.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-nodes', 'b']], 'w-nodes') },
   { page: 'integral-transforms.html', phone: true, check: phoneWidthCheck },
   { page: 'electromagnetism.html', phone: true, check: phoneWidthCheck },
+  { page: 'linear-models.html', phone: true, check: phoneWidthCheck },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'history.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.
