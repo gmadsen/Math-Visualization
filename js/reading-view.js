@@ -204,7 +204,12 @@
       if (moving) return;
       var s = q.closest('main > section');
       holdPlace(current === 'beside' && s ? { s: s, frac: 0 } : { el: q });
-      if (current === 'beside') showCurrentPane();
+      if (current === 'beside') {
+        showCurrentPane();
+        // A pane can hold several quizzes and scrolls by itself.
+        var inner = q.closest('.quiz-pane-inner');
+        if (inner) inner.scrollTop += q.getBoundingClientRect().top - inner.getBoundingClientRect().top;
+      }
       q.setAttribute('tabindex', '-1');
       q.focus({ preventScroll: true });
     }

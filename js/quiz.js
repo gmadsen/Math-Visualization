@@ -1097,15 +1097,16 @@
   }
 
   // A reader sent here by the review queue: <topic>.html?review=<concept>&row=<row>#<section>.
-  // Shows that concept's quiz, even if the reader keeps quizzes hidden (for
-  // this visit: the preference is not touched), focuses it, and ends it with
+  // Shows that concept's quiz, even if the reader keeps quizzes hidden (the
+  // others stay hidden), focuses it, and ends it with
   // the way back to the same place in the queue. A concept with no quiz here
   // leaves the reader at its section.
   function arriveForReview(){
     const params = new URLSearchParams(location.search), id = params.get('review');
     const host = id && [...document.querySelectorAll('.widget.quiz[data-concept]')].find(q => q.getAttribute('data-concept') === id);
     if(!host) return;
-    document.documentElement.removeAttribute('data-hide-quizzes');
+    // Beats css/topic.css's html[data-hide-quizzes] rule for this one quiz; the attribute is the reader's setting.
+    host.style.setProperty('display', 'block', 'important');
     const back = document.createElement('p');
     back.style.cssText = 'margin:1rem 0 0;border-top:1px solid var(--line);padding-top:.7rem';
     const a = document.createElement('a');

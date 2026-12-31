@@ -2134,6 +2134,8 @@ const META_PAGES = [
       for (let i = 0; i < 30 && !(await arrived()); i++) await page.waitForTimeout(100);
       await page.waitForTimeout(500);
       assert(await arrived(), 'Re-quiz did not bring the quiz to the top of the screen with the focus on it');
+      const kept = await page.evaluate(() => { MVDisplay.setScheme('paper'); MVDisplay.setScheme('default'); return JSON.parse(localStorage.getItem('mvnb.display')).quizzesHidden; });
+      assert(kept, 'arriving from the queue and changing the colours cleared the reader\'s "hide quizzes"');
       await answerQuiz(page, 'naive-set-theory', 'sets-functions');
       await page.locator('.quiz[data-concept="sets-functions"] a[href*="review.html"]').click();
       await page.waitForURL(/review\.html/);
