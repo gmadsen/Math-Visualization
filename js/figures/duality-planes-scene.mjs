@@ -90,7 +90,7 @@ export const FIGURES = {
         state: () => [Sp.v, Sq.v, Sw.v],
         targets: [
           { goal: 'Make the signed number $2$ for the blue cut and $-1$ for the green cut.', setup: start, check: () => { const [a, b] = now(); return (a === 2 && b === -1) || `the numbers are $${a}$ and $${b}$.`; }, hint: 'The signed numbers are $p$ and $q$.', why: 'The loop goes twice to the right and once down. The wave can add crossings, but always one of each sign.' },
-          { goal: 'Cross the blue cut at least twice, with the signed number $0$.', setup: start, check: () => { const X = crossings(z(), 0); return sum(X) !== 0 ? `the signed number is $${sum(X)}$.` : X.length >= 2 || 'the loop does not cross the blue cut.'; }, hint: 'Do not go around the torus to the right. Use the wave.', why: 'The loop goes to the other side of the cut and comes back. We can pull it off the cut, and then the two crossings disappear together.' },
+          { goal: 'Cross the blue cut at least twice, with the signed number $0$.', setup: start, check: () => { const X = crossings(z(), 0); return sum(X) !== 0 ? `the signed number is $${sum(X)}$.` : X.length >= 2 || 'the loop does not cross the blue cut.'; }, hint: 'Do not go around the torus to the right. Use the wave.', why: 'The loop goes to the other side of the cut and comes back, twice. We can pull it off the cut, and then the crossings disappear in pairs.' },
           { goal: 'Take $p=1$. Make the signed number of the blue cut different from $1$.', setup: start, impossible: true, check: () => (Sp.v !== 1 ? 'take $p=1$.' : 'the signed number is $1$.'), why: 'Cut the torus open at the blue circle. A loop that starts at the left side and ends at the right side makes one more step to the right than to the left, whatever else it does.' },
         ],
         onSelect: () => draw(),
@@ -262,7 +262,7 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => [k, ...h],
         targets: [
-          { goal: 'On the projective plane, make three common points.', setup: start('P'), check: () => (k !== 'P' ? 'take the projective plane.' : n() === 3 || 'there is only one common point.'), hint: 'Move one of the three points to the other side of the blue line.', why: 'Two new points have appeared together. The number stays odd.' },
+          { goal: 'On the projective plane, make three common points.', setup: start('P'), check: () => (k !== 'P' ? 'take the projective plane.' : n() === 3 || 'there is only one common point.'), hint: 'Move the left or the middle point to the other side of the blue line.', why: 'Two new points have appeared together. The number stays odd.' },
           { goal: 'On the torus, make a copy without a common point.', setup: start('T'), check: () => (k !== 'T' ? 'take the torus.' : n() === 0 || `there are $${n()}$ common points.`), hint: 'Put all three points above the blue line.', why: 'On the torus the copy can stay on one side of the circle. So the intersection number of the circle with itself is $0$.' },
           { goal: 'On the projective plane, make a copy without a common point.', setup: start('P'), impossible: true, check: () => (k !== 'P' ? 'take the projective plane.' : n() === 1 ? 'there is a common point.' : `there are $${n()}$ common points.`), why: 'The copy starts above the line and ends below it. By the intermediate value theorem it must cross the line, and the number of crossings is odd. So the line meets itself once, modulo $2$.' },
         ],
